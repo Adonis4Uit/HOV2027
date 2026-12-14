@@ -1,0 +1,27 @@
+/* House of Venus — design tokens. Light = Ivory Silk, Dark = Nocturne. */
+:root {
+  --hov-bg: #F4EFE6;
+  --hov-surface: #EBE4D8;
+  --hov-ink: #141113;
+  --hov-muted: #6F665C;
+  --hov-hairline: #D6CCBD;
+  --hov-gold: #A8834F;
+  --hov-plum: #5E3F52;
+  --hov-celeste: #9DB0C3;
+  --hov-rose: #C4A09A;
+
+  --hov-font-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --hov-font-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --hov-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --hov-rule: 1px solid var(--hov-hairline);
+  --hov-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-theme="dark"] {
+  --hov-bg: #0C0B0D;
+  --hov-surface: #17151A;
+  --hov-ink: #EDE6DA;
+  --hov-muted: #9A929E;
+  --hov-hairline: #2B2730;
+  --hov-gold: #C9A46A;
+}

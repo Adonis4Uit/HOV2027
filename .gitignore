@@ -1,0 +1,29 @@
+# deps
+node_modules/
+.pnpm-store/
+# builds
+.next/
+dist/
+build/
+out/
+.turbo/
+coverage/
+*.tsbuildinfo
+# env & secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# os/editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+# data
+/data/geonames/*.txt
+/data/geonames/*.zip

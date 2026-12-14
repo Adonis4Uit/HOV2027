@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "@hov/ui/tokens.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-bg: var(--hov-bg);
+  --color-surface: var(--hov-surface);
+  --color-ink: var(--hov-ink);
+  --color-muted: var(--hov-muted);
+  --color-hairline: var(--hov-hairline);
+  --color-gold: var(--hov-gold);
+  --color-plum: var(--hov-plum);
+  --color-celeste: var(--hov-celeste);
+  --font-display: var(--font-bodoni), var(--hov-font-display);
+  --font-sans: var(--font-inter-tight), var(--hov-font-sans);
+  --font-mono: var(--font-jetbrains), var(--hov-font-mono);
+}
+
+html { background: var(--hov-bg); color: var(--hov-ink); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--hov-gold); color: var(--hov-bg); }
