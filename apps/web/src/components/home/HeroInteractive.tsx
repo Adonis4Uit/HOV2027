@@ -1,0 +1,165 @@
+"use client";
+import type { Sign } from "@hov/astro/zodiac";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { EclipticWheel } from "./EclipticWheel";
+
+type T = {
+  kicker: string;
+  title1: string;
+  title2: string;
+  lead: string;
+  cta: string;
+  secondary: string;
+  finderLabel: string;
+  finderSubmit: string;
+  resultKicker: string;
+  resultTitle: string; // contains {sign}
+  resultCta: string;
+  reset: string;
+  skyNow: string; // contains {sign}
+};
+
+export function HeroInteractive({
+  t,
+  labels,
+  dna,
+  now,
+}: {
+  t: T;
+  labels: Record<Sign, string>;
+  dna: Record<Sign, string>;
+  now: { longitude: number; sign: Sign; degree: number; minutes: number };
+}) {
+  const [lon, setLon] = useState(now.longitude);
+  const [result, setResult] = useState<{ sign: Sign; degree: number } | null>(null);
+  const [date, setDate] = useState("");
+  const [busy, setBusy] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+
+  // Quiet parallax: the wheel leans toward the pointer.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const onMove = (e: PointerEvent) => {
+      const x = e.clientX / innerWidth - 0.5;
+      const y = e.clientY / innerHeight - 0.5;
+      el.style.transform = `translate3d(${x * -24}px, ${y * -18}px, 0)`;
+    };
+    addEventListener("pointermove", onMove);
+    return () => removeEventListener("pointermove", onMove);
+  }, []);
+
+  async function reveal(e: React.FormEvent) {
+    e.preventDefault();
+    if (!date) return;
+    setBusy(true);
+    // The astronomy engine loads only when someone asks for it.
+    const { eclipticLongitude, toZodiac } = await import("@hov/astro");
+    const l = eclipticLongitude("Venus", new Date(`${date}T12:00:00Z`));
+    const z = toZodiac(l);
+    // Spin forward at least one full turn for drama, landing on the birth Venus.
+    setLon((prev) => prev + 360 + ((l - (prev % 360) + 360) % 360));
+    setResult({ sign: z.sign, degree: Math.floor(z.degree) });
+    setBusy(false);
+  }
+
+  function resetSky() {
+    setResult(null);
+    setDate("");
+    setLon((prev) => prev + ((now.longitude - (prev % 360) + 360) % 360));
+  }
+
+  const fill = (s: string, sign: Sign) => s.replace("{sign}", labels[sign]);
+
+  return (
+    <section className="relative overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
+      <div className="absolute inset-y-0 right-0 w-full md:w-[56%]">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_35%,#6b4a5f_0%,#2a1d26_45%,#0C0B0D_80%)]" />
+        <div className="hov-grain absolute inset-0 opacity-[0.07]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0D] via-[#0C0B0D]/40 to-transparent md:via-transparent" />
+        <div ref={stage} className="absolute inset-0 transition-transform duration-700 ease-out">
+          <EclipticWheel
+            venusLongitude={lon}
+            activeSign={result?.sign ?? now.sign}
+            labels={labels}
+            className="absolute top-1/2 left-1/2 w-[120%] max-w-none -translate-x-1/2 -translate-y-1/2 text-[#EDE6DA]/40 md:w-[95%] md:text-[#EDE6DA]/70"
+          />
+        </div>
+        <p className="absolute right-6 bottom-6 hidden font-mono text-[10px] tracking-widest text-[#EDE6DA]/50 uppercase md:block">
+          {fill(t.skyNow, now.sign)} {now.degree}°{String(now.minutes).padStart(2, "0")}′
+        </p>
+      </div>
+
+      <div className="relative mx-auto flex min-h-[calc(100svh-var(--hov-header-h)-36px)] max-w-[1440px] flex-col justify-end px-6 pt-24 pb-14 md:pb-20">
+        {!result ? (
+          <div key="intro">
+            <p className="hov-rise text-[11px] tracking-[0.32em] text-[#EDE6DA]/60 uppercase">{t.kicker}</p>
+            <h1 className="mt-6 max-w-[11ch] font-display text-[clamp(3.6rem,10.5vw,10.5rem)] leading-[0.86] tracking-[-0.035em]">
+              <span className="hov-mask"><span>{t.title1}</span></span>{" "}
+              <span className="hov-mask [--d:180ms]"><em className="font-normal text-[#C9A46A] italic">{t.title2}</em></span>
+            </h1>
+          </div>
+        ) : (
+          <div key={result.sign} aria-live="polite">
+            <p className="hov-rise text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{t.resultKicker}</p>
+            <h1 className="mt-6 max-w-[12ch] font-display text-[clamp(3.2rem,9vw,9rem)] leading-[0.88] tracking-[-0.03em]">
+              <span className="hov-mask"><span>{fill(t.resultTitle, result.sign).split(labels[result.sign])[0]?.trim()}</span></span>{" "}
+              <span className="hov-mask [--d:160ms]">
+                <em className="font-normal text-[#C9A46A] italic">{labels[result.sign]}</em>
+              </span>
+              <span className="hov-mask ml-4 align-top font-mono text-base tracking-normal text-[#EDE6DA]/60 not-italic [--d:300ms]">
+                <span>{result.degree}°</span>
+              </span>
+            </h1>
+            <p className="hov-rise mt-6 text-[11px] tracking-[0.28em] text-[#EDE6DA]/70 uppercase [animation-delay:400ms]">
+              {dna[result.sign]}
+            </p>
+          </div>
+        )}
+
+        <div className="hov-rise mt-12 grid gap-10 border-t border-[#EDE6DA]/20 pt-8 [animation-delay:260ms] md:grid-cols-12">
+          <form onSubmit={reveal} className="md:col-span-6">
+            <label htmlFor="hero-birth-date" className="block text-[11px] tracking-[0.28em] text-[#EDE6DA]/60 uppercase">
+              {t.finderLabel}
+            </label>
+            <div className="mt-3 flex max-w-md items-end border-b border-[#EDE6DA]/50 focus-within:border-[#C9A46A]">
+              <input
+                id="hero-birth-date"
+                type="date"
+                required
+                min="1920-01-01"
+                max="2015-12-31"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className="h-12 flex-1 bg-transparent font-mono text-base text-[#EDE6DA] [color-scheme:dark] focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={busy}
+                className="h-12 px-2 text-[11px] tracking-[0.28em] uppercase transition-colors hover:text-[#C9A46A] disabled:opacity-50"
+              >
+                {t.finderSubmit} →
+              </button>
+            </div>
+            {result ? (
+              <button type="button" onClick={resetSky} className="mt-4 text-xs text-[#EDE6DA]/60 underline-offset-4 hover:underline">
+                {t.reset}
+              </button>
+            ) : (
+              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#EDE6DA]/70">{t.lead}</p>
+            )}
+          </form>
+          <div className="flex flex-wrap items-center gap-8 md:col-span-6 md:justify-end">
+            <Button href={result ? `/shop?venus=${result.sign}` : "/calculator"} variant="pearl">
+              {result ? fill(t.resultCta, result.sign) : t.cta}
+            </Button>
+            <Button href="/shop" variant="link" className="border-[#C9A46A] text-[#EDE6DA]">
+              {t.secondary} <span aria-hidden>→</span>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

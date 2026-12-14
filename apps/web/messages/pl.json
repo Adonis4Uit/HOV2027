@@ -22,7 +22,14 @@
       "title2": "Wenus.",
       "lead": "Unikatowe vintage i couture, wybrane dla planety, która rządzi Twoim gustem. Powiedz nam, kiedy się urodziłaś lub urodziłeś, a my powiemy, co nosić.",
       "cta": "Oblicz swoją Wenus",
-      "secondary": "Wejdź do butiku"
+      "secondary": "Wejdź do butiku",
+      "finderLabel": "Twoja data urodzenia",
+      "finderSubmit": "Odkryj",
+      "resultKicker": "Twoja Wenus",
+      "resultTitle": "Wenus w znaku {sign}",
+      "resultCta": "Kupuj dla Wenus w znaku {sign}",
+      "reset": "Wróć do dzisiejszego nieba",
+      "skyNow": "Dziś · Wenus w znaku {sign}"
     },
     "manifesto": {
       "line1": "Słońce to to, kim jesteś.",
@@ -65,7 +72,17 @@
       "kicker": "The Venusian Journal",
       "title": "Czytaj niebo, potem garderobę",
       "cta": "Wszystkie artykuły"
-    }
+    },
+    "ribbon": [
+      "Vintage 1 z 1",
+      "Gorseciarstwo",
+      "Jedwab i skóra",
+      "Couture z archiwum",
+      "Wełna gotowana",
+      "Satyna Y2K",
+      "Sztuczne futro",
+      "Czytaj niebo"
+    ]
   },
   "Footer": {
     "newsletterTitle": "Listy od Wenus, przy każdym tranzycie.",

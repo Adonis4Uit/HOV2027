@@ -22,7 +22,14 @@
       "title2": "Venus.",
       "lead": "One-of-a-kind vintage and couture, chosen for the planet that rules your taste. Tell us when you were born; we will tell you what to wear.",
       "cta": "Calculate your Venus",
-      "secondary": "Enter the boutique"
+      "secondary": "Enter the boutique",
+      "finderLabel": "Your date of birth",
+      "finderSubmit": "Reveal",
+      "resultKicker": "Your Venus",
+      "resultTitle": "Venus in {sign}",
+      "resultCta": "Shop for Venus in {sign}",
+      "reset": "Back to tonight's sky",
+      "skyNow": "Tonight · Venus in {sign}"
     },
     "manifesto": {
       "line1": "Your Sun is who you are.",
@@ -65,7 +72,17 @@
       "kicker": "The Venusian Journal",
       "title": "Read the sky, then the wardrobe",
       "cta": "All stories"
-    }
+    },
+    "ribbon": [
+      "Vintage 1 of 1",
+      "Corsetry",
+      "Silk & leather",
+      "Archive couture",
+      "Boiled wool",
+      "Y2K satin",
+      "Faux fur",
+      "Read the sky"
+    ]
   },
   "Footer": {
     "newsletterTitle": "Letters from Venus, at every transit.",

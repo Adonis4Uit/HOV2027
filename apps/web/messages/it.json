@@ -22,7 +22,14 @@
       "title2": "Venere.",
       "lead": "Vintage e couture unici, scelti per il pianeta che governa il tuo gusto. Dicci quando sei nata o nato: ti diremo cosa indossare.",
       "cta": "Calcola la tua Venere",
-      "secondary": "Entra nella boutique"
+      "secondary": "Entra nella boutique",
+      "finderLabel": "La tua data di nascita",
+      "finderSubmit": "Rivela",
+      "resultKicker": "La tua Venere",
+      "resultTitle": "Venere in {sign}",
+      "resultCta": "Shop per Venere in {sign}",
+      "reset": "Torna al cielo di stasera",
+      "skyNow": "Stasera · Venere in {sign}"
     },
     "manifesto": {
       "line1": "Il Sole è chi sei.",
@@ -65,7 +72,17 @@
       "kicker": "The Venusian Journal",
       "title": "Leggi il cielo, poi il guardaroba",
       "cta": "Tutte le storie"
-    }
+    },
+    "ribbon": [
+      "Vintage 1 di 1",
+      "Corsetteria",
+      "Seta e pelle",
+      "Couture d'archivio",
+      "Lana cotta",
+      "Raso Y2K",
+      "Ecopelliccia",
+      "Leggi il cielo"
+    ]
   },
   "Footer": {
     "newsletterTitle": "Lettere da Venere, a ogni transito.",
