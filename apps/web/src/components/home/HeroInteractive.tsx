@@ -1,7 +1,9 @@
 "use client";
 import type { Sign } from "@hov/astro/zodiac";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { MEDIA } from "@/lib/media";
 import { EclipticWheel } from "./EclipticWheel";
 
 type T = {
@@ -76,14 +78,25 @@ export function HeroInteractive({
     <section className="relative overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
       <div className="absolute inset-y-0 right-0 w-full md:w-[56%]">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_35%,#6b4a5f_0%,#2a1d26_45%,#0C0B0D_80%)]" />
+        <Image
+          src={MEDIA.hero.src}
+          alt={MEDIA.hero.alt}
+          fill
+          preload
+          sizes="(min-width: 768px) 56vw, 100vw"
+          quality={85}
+          className="hov-hero-photo object-cover object-[70%_center]"
+        />
         <div className="hov-grain absolute inset-0 opacity-[0.07]" />
+        {/* Left fade blends the photo into the type column; bottom fade keeps the form legible on mobile. */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0D] via-[#0C0B0D]/40 to-transparent md:via-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-[#0C0B0D]/70 to-transparent md:hidden" />
         <div ref={stage} className="absolute inset-0 transition-transform duration-700 ease-out">
           <EclipticWheel
             venusLongitude={lon}
             activeSign={result?.sign ?? now.sign}
             labels={labels}
-            className="absolute top-1/2 left-1/2 w-[120%] max-w-none -translate-x-1/2 -translate-y-1/2 text-[#EDE6DA]/40 md:w-[95%] md:text-[#EDE6DA]/70"
+            className="absolute top-1/2 left-1/2 w-[120%] max-w-none -translate-x-1/2 -translate-y-1/2 text-[#EDE6DA]/30 mix-blend-screen md:w-[95%] md:text-[#EDE6DA]/55"
           />
         </div>
         <p className="absolute right-6 bottom-6 hidden font-mono text-[10px] tracking-widest text-[#EDE6DA]/50 uppercase md:block">

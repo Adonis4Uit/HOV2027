@@ -31,6 +31,9 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 .hov-rise { animation: hov-rise 1.1s var(--hov-ease) both; }
 .hov-drift { animation: hov-drift 600s linear infinite; }
 .hov-pulse { transform-box: fill-box; transform-origin: center; animation: hov-pulse 3.2s ease-in-out infinite; }
+/* Hero photo settles in: a slow fade from a slight zoom, like a print coming up in the tray. */
+@keyframes hov-settle { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+.hov-hero-photo { animation: hov-settle 2.4s var(--hov-ease) both; }
 
 @supports (animation-timeline: view()) {
   .hov-reveal {
@@ -41,7 +44,7 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hov-rise, .hov-drift, .hov-pulse, .hov-reveal { animation: none !important; }
+  .hov-rise, .hov-drift, .hov-pulse, .hov-reveal, .hov-hero-photo { animation: none !important; }
 }
 
 /* Line-mask headline reveal: each .hov-mask clips a child that rises into place. */
