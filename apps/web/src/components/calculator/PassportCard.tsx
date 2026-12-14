@@ -60,7 +60,8 @@ export function PassportCard({
 }) {
   const fmtDate = new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
   const born = fmtDate.format(new Date(`${date}T12:00:00Z`));
-  const issued = fmtDate.format(new Date());
+  // Issued today in the reader's own time zone (the birth date stays in UTC so it never shifts a day).
+  const issued = new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric" }).format(new Date());
   const pos = (p: { sign: string; degree: number } | null) => (p ? `${signs[p.sign]} ${formatDegree(p.degree)}` : "—");
   const [l1, l2] = mrz(name, chart, date);
   const venusTitle = t.venusIn.replace("{sign}", "\u0000").split("\u0000");
