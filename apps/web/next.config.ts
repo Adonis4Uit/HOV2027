@@ -10,6 +10,8 @@ const config: NextConfig = {
   // Monorepo: trace workspace packages from the repo root.
   outputFileTracingRoot: path.join(import.meta.dirname, "../.."),
   transpilePackages: ["@hov/ui", "@hov/api-client"],
+  // Shared hosts (Hostinger) block loopback TCP between Turbopack and its PostCSS workers.
+  experimental: { turbopackPluginRuntimeStrategy: "workerThreads" },
   images: {
     formats: ["image/avif", "image/webp"],
   },
