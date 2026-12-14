@@ -1,7 +1,120 @@
 {
+  "Nav": {
+    "shop": "Shop",
+    "venus": "Venere",
+    "drops": "Drop",
+    "atelier": "Atelier",
+    "journal": "Journal",
+    "menu": "Menu",
+    "themeLight": "Modalità chiara",
+    "themeDark": "Modalità scura",
+    "account": "Account",
+    "bag": "Borsa"
+  },
+  "Transit": {
+    "now": "Venere in {sign}",
+    "next": "Entra in {sign} tra"
+  },
   "Home": {
-    "kicker": "Vintage · Couture · Venere",
-    "title": "Vesti il pianeta sotto cui sei nata.",
-    "cta": "Calcola la tua Venere"
+    "hero": {
+      "kicker": "Vintage 1 di 1 · Couture · Astrologia",
+      "title1": "Vesti la tua",
+      "title2": "Venere.",
+      "lead": "Vintage e couture unici, scelti per il pianeta che governa il tuo gusto. Dicci quando sei nata o nato: ti diremo cosa indossare.",
+      "cta": "Calcola la tua Venere",
+      "secondary": "Entra nella boutique"
+    },
+    "manifesto": {
+      "line1": "Il Sole è chi sei.",
+      "line2": "La tua Venere",
+      "line3": "è ciò che ami indossare.",
+      "lead": "Ogni pezzo della House è unico, scelto a mano dagli archivi di tutta Europa e letto secondo il cielo della tua nascita."
+    },
+    "arrivals": {
+      "kicker": "Nuovi in boutique",
+      "title": "I pezzi unici della settimana",
+      "cta": "Vedi tutti",
+      "match": "Venus Match"
+    },
+    "drop": {
+      "kicker": "Venus Transit Drop",
+      "title": "Venere entra in {sign}",
+      "lead": "Una capsule tagliata per il nuovo cielo. Accesso anticipato prima per chi ha Venere in {sign}.",
+      "opens": "Apertura",
+      "cta": "Entra in lista"
+    },
+    "signs": {
+      "kicker": "La guida di stile",
+      "title": "Dodici Veneri, dodici guardaroba",
+      "cta": "Leggi la guida"
+    },
+    "passport": {
+      "kicker": "Astro-Style Passport",
+      "title": "Il tuo tema, su misura.",
+      "lead": "Data, ora e città di nascita. In pochi secondi calcoliamo Venere, Ascendente, Sole e Luna, e tutta la House si riorganizza intorno a te.",
+      "cta": "Crea il passaporto",
+      "rows": {
+        "venus": "Venere",
+        "ascendant": "Ascendente",
+        "sun": "Sole",
+        "moon": "Luna",
+        "element": "Elemento"
+      }
+    },
+    "journal": {
+      "kicker": "The Venusian Journal",
+      "title": "Leggi il cielo, poi il guardaroba",
+      "cta": "Tutte le storie"
+    }
+  },
+  "Footer": {
+    "newsletterTitle": "Lettere da Venere, a ogni transito.",
+    "email": "Indirizzo email",
+    "subscribe": "Iscriviti",
+    "newsletterNote": "Drop, nuovi pezzi unici e la previsione della tua Venere. Niente rumore.",
+    "boutique": "Boutique",
+    "shopAll": "Tutti i pezzi",
+    "sold": "The Sold Archive",
+    "drops": "Transit Drops",
+    "gift": "Venus Gift Finder",
+    "house": "La House",
+    "guide": "Guida a Venere",
+    "journal": "Journal",
+    "sourcing": "Astro-Sourcing",
+    "about": "Chi siamo",
+    "care": "Assistenza",
+    "shipping": "Spedizioni",
+    "returns": "Resi",
+    "privacy": "Privacy (GDPR)",
+    "terms": "Termini",
+    "shipsTo": "Spedizioni in Polonia e UE · PLN / EUR"
+  },
+  "Signs": {
+    "aries": "Ariete",
+    "taurus": "Toro",
+    "gemini": "Gemelli",
+    "cancer": "Cancro",
+    "leo": "Leone",
+    "virgo": "Vergine",
+    "libra": "Bilancia",
+    "scorpio": "Scorpione",
+    "sagittarius": "Sagittario",
+    "capricorn": "Capricorno",
+    "aquarius": "Acquario",
+    "pisces": "Pesci"
+  },
+  "SignDNA": {
+    "aries": "Sartoria tagliente",
+    "taurus": "Cashmere e peso",
+    "gemini": "Stampe e gioco",
+    "cancer": "Seta morbida",
+    "leo": "Oro e dramma",
+    "virgo": "Lino preciso",
+    "libra": "Equilibrio couture",
+    "scorpio": "Pelle e pizzo",
+    "sagittarius": "Suede da viaggio",
+    "capricorn": "Lana d'archivio",
+    "aquarius": "Vintage futuro",
+    "pisces": "Trasparenze fluide"
   }
 }

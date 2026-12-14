@@ -1,0 +1,48 @@
+import { Link } from "@/i18n/navigation";
+import { Placeholder } from "./Placeholder";
+
+export function ProductCard({
+  slug,
+  title,
+  maker,
+  era,
+  size,
+  price,
+  match,
+  tone,
+  matchLabel,
+}: {
+  slug: string;
+  title: string;
+  maker: string;
+  era: string;
+  size: string;
+  price: string;
+  match: number;
+  tone: "ink" | "plum" | "gold" | "celeste";
+  matchLabel: string;
+}) {
+  return (
+    <Link href={`/shop/${slug}`} className="group block">
+      <div className="relative overflow-hidden">
+        <Placeholder
+          tone={tone}
+          className="aspect-[3/4] transition-transform duration-[1200ms] ease-[var(--hov-ease)] group-hover:scale-[1.03]"
+        />
+        <span className="absolute top-3 left-3 bg-bg/90 px-2 py-1 font-mono text-[10px] tracking-wider text-ink">
+          {match}% {matchLabel}
+        </span>
+        <span className="absolute top-3 right-3 font-mono text-[10px] tracking-widest text-white/80 uppercase">1/1</span>
+      </div>
+      <div className="mt-4 flex items-start justify-between gap-4 border-t border-hairline pt-3">
+        <div>
+          <p className="text-[11px] tracking-[0.2em] text-muted uppercase">
+            {era} · {maker} · {size}
+          </p>
+          <h3 className="mt-1 font-display text-lg leading-snug">{title}</h3>
+        </div>
+        <p className="font-mono text-xs whitespace-nowrap">{price}</p>
+      </div>
+    </Link>
+  );
+}

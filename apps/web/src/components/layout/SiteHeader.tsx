@@ -1,0 +1,56 @@
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { CurrencySwitch } from "./CurrencySwitch";
+import { LocaleSwitch } from "./LocaleSwitch";
+import { MobileMenu } from "./MobileMenu";
+import { ThemeToggle } from "./ThemeToggle";
+
+export async function SiteHeader() {
+  const t = await getTranslations("Nav");
+  const nav = [
+    { href: "/shop", label: t("shop") },
+    { href: "/venus", label: t("venus") },
+    { href: "/drops", label: t("drops") },
+    { href: "/atelier", label: t("atelier") },
+    { href: "/journal", label: t("journal") },
+  ];
+  return (
+    <header className="sticky top-0 z-50 border-b border-hairline bg-bg/85 backdrop-blur-md">
+      <div className="mx-auto grid h-[var(--hov-header-h)] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-6">
+        <div className="flex items-center gap-6">
+          <MobileMenu items={nav} label={t("menu")} />
+          <nav className="hidden gap-7 lg:flex">
+            {nav.map((it) => (
+              <Link
+                key={it.href}
+                href={it.href}
+                className="text-[11px] tracking-[0.24em] uppercase transition-colors hover:text-muted"
+              >
+                {it.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        <Link href="/" className="text-center font-display text-[17px] leading-none tracking-[0.14em] whitespace-nowrap uppercase sm:text-[22px] sm:tracking-[0.18em] md:text-[26px]">
+          House of Venus
+        </Link>
+
+        <div className="flex items-center justify-end gap-3 sm:gap-5">
+          <div className="hidden items-center gap-5 md:flex">
+            <LocaleSwitch />
+            <span className="h-3 w-px bg-hairline" />
+            <CurrencySwitch />
+          </div>
+          <ThemeToggle labels={{ light: t("themeLight"), dark: t("themeDark") }} />
+          <Link href="/account" className="hidden text-[11px] tracking-[0.24em] uppercase sm:block">
+            {t("account")}
+          </Link>
+          <button type="button" className="text-[11px] tracking-[0.24em] uppercase">
+            <span className="hidden sm:inline">{t("bag")} </span><span className="font-mono">(0)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}

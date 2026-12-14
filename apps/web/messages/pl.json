@@ -1,7 +1,120 @@
 {
+  "Nav": {
+    "shop": "Sklep",
+    "venus": "Wenus",
+    "drops": "Dropy",
+    "atelier": "Atelier",
+    "journal": "Journal",
+    "menu": "Menu",
+    "themeLight": "Tryb jasny",
+    "themeDark": "Tryb ciemny",
+    "account": "Konto",
+    "bag": "Koszyk"
+  },
+  "Transit": {
+    "now": "Wenus w znaku {sign}",
+    "next": "Wejdzie w {sign} za"
+  },
   "Home": {
-    "kicker": "Vintage · Couture · Wenus",
-    "title": "Ubierz się według planety, pod którą się urodziłaś.",
-    "cta": "Oblicz swoją Wenus"
+    "hero": {
+      "kicker": "Vintage 1 z 1 · Couture · Astrologia",
+      "title1": "Ubierz swoją",
+      "title2": "Wenus.",
+      "lead": "Unikatowe vintage i couture, wybrane dla planety, która rządzi Twoim gustem. Powiedz nam, kiedy się urodziłaś lub urodziłeś, a my powiemy, co nosić.",
+      "cta": "Oblicz swoją Wenus",
+      "secondary": "Wejdź do butiku"
+    },
+    "manifesto": {
+      "line1": "Słońce to to, kim jesteś.",
+      "line2": "Wenus",
+      "line3": "to to, co kochasz nosić.",
+      "lead": "Każdy element w Domu jest unikatowy, wybrany ręcznie z archiwów w całej Europie i odczytany według nieba Twoich narodzin."
+    },
+    "arrivals": {
+      "kicker": "Nowości w butiku",
+      "title": "Unikaty tego tygodnia",
+      "cta": "Zobacz wszystkie",
+      "match": "Venus Match"
+    },
+    "drop": {
+      "kicker": "Venus Transit Drop",
+      "title": "Wenus wchodzi w {sign}",
+      "lead": "Kapsuła skrojona na nowe niebo. Wcześniejszy dostęp najpierw dla osób z Wenus w znaku {sign}.",
+      "opens": "Otwarcie",
+      "cta": "Dołącz do listy"
+    },
+    "signs": {
+      "kicker": "Przewodnik stylu",
+      "title": "Dwanaście Wenus, dwanaście garderób",
+      "cta": "Czytaj przewodnik"
+    },
+    "passport": {
+      "kicker": "Astro-Style Passport",
+      "title": "Twój horoskop, szyty na miarę.",
+      "lead": "Data, godzina i miasto urodzenia. W kilka sekund wyznaczamy Twoją Wenus, Ascendent, Słońce i Księżyc, a cały Dom układa się wokół Ciebie.",
+      "cta": "Utwórz paszport",
+      "rows": {
+        "venus": "Wenus",
+        "ascendant": "Ascendent",
+        "sun": "Słońce",
+        "moon": "Księżyc",
+        "element": "Żywioł"
+      }
+    },
+    "journal": {
+      "kicker": "The Venusian Journal",
+      "title": "Czytaj niebo, potem garderobę",
+      "cta": "Wszystkie artykuły"
+    }
+  },
+  "Footer": {
+    "newsletterTitle": "Listy od Wenus, przy każdym tranzycie.",
+    "email": "Adres e-mail",
+    "subscribe": "Zapisz się",
+    "newsletterNote": "Dropy, nowe unikaty i prognoza Twojej Wenus. Bez szumu.",
+    "boutique": "Butik",
+    "shopAll": "Wszystkie",
+    "sold": "Archiwum sprzedanych",
+    "drops": "Transit Drops",
+    "gift": "Prezent według Wenus",
+    "house": "Dom",
+    "guide": "Przewodnik Wenus",
+    "journal": "Journal",
+    "sourcing": "Astro-Sourcing",
+    "about": "O nas",
+    "care": "Obsługa klienta",
+    "shipping": "Dostawa",
+    "returns": "Zwroty",
+    "privacy": "Prywatność (RODO)",
+    "terms": "Regulamin",
+    "shipsTo": "Wysyłka do Polski i UE · PLN / EUR"
+  },
+  "Signs": {
+    "aries": "Baran",
+    "taurus": "Byk",
+    "gemini": "Bliźnięta",
+    "cancer": "Rak",
+    "leo": "Lew",
+    "virgo": "Panna",
+    "libra": "Waga",
+    "scorpio": "Skorpion",
+    "sagittarius": "Strzelec",
+    "capricorn": "Koziorożec",
+    "aquarius": "Wodnik",
+    "pisces": "Ryby"
+  },
+  "SignDNA": {
+    "aries": "Ostry krój",
+    "taurus": "Kaszmir i ciężar",
+    "gemini": "Wzory i gra",
+    "cancer": "Miękki jedwab",
+    "leo": "Złoto i dramat",
+    "virgo": "Precyzyjny len",
+    "libra": "Balans couture",
+    "scorpio": "Skóra i koronka",
+    "sagittarius": "Zamsz podróżny",
+    "capricorn": "Wełna z archiwum",
+    "aquarius": "Vintage przyszłości",
+    "pisces": "Przejrzystość i płynność"
   }
 }

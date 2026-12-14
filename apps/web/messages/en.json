@@ -1,7 +1,120 @@
 {
+  "Nav": {
+    "shop": "Shop",
+    "venus": "Venus",
+    "drops": "Drops",
+    "atelier": "Atelier",
+    "journal": "Journal",
+    "menu": "Menu",
+    "themeLight": "Switch to light",
+    "themeDark": "Switch to dark",
+    "account": "Account",
+    "bag": "Bag"
+  },
+  "Transit": {
+    "now": "Venus in {sign}",
+    "next": "Enters {sign} in"
+  },
   "Home": {
-    "kicker": "Vintage · Couture · Venus",
-    "title": "Dress the planet you were born under.",
-    "cta": "Calculate your Venus"
+    "hero": {
+      "kicker": "Vintage 1 of 1 · Couture · Astrology",
+      "title1": "Dress your",
+      "title2": "Venus.",
+      "lead": "One-of-a-kind vintage and couture, chosen for the planet that rules your taste. Tell us when you were born; we will tell you what to wear.",
+      "cta": "Calculate your Venus",
+      "secondary": "Enter the boutique"
+    },
+    "manifesto": {
+      "line1": "Your Sun is who you are.",
+      "line2": "Your Venus",
+      "line3": "is what you love to wear.",
+      "lead": "Every piece in the House is unique, hand-selected from archives across Europe, and read against the sky you were born under."
+    },
+    "arrivals": {
+      "kicker": "New in the boutique",
+      "title": "This week's 1 of 1",
+      "cta": "View all pieces",
+      "match": "Venus Match"
+    },
+    "drop": {
+      "kicker": "Venus Transit Drop",
+      "title": "Venus enters {sign}",
+      "lead": "A capsule cut for the new sky. Early access opens first to those born with Venus in {sign}.",
+      "opens": "Opens",
+      "cta": "Join the list"
+    },
+    "signs": {
+      "kicker": "The style guide",
+      "title": "Twelve Venuses, twelve wardrobes",
+      "cta": "Read the guide"
+    },
+    "passport": {
+      "kicker": "Astro-Style Passport",
+      "title": "Your chart, tailored.",
+      "lead": "Date, time and city of birth. In seconds we place your Venus, Ascendant, Sun and Moon, and the whole House rearranges itself around you.",
+      "cta": "Create your passport",
+      "rows": {
+        "venus": "Venus",
+        "ascendant": "Ascendant",
+        "sun": "Sun",
+        "moon": "Moon",
+        "element": "Element"
+      }
+    },
+    "journal": {
+      "kicker": "The Venusian Journal",
+      "title": "Read the sky, then the wardrobe",
+      "cta": "All stories"
+    }
+  },
+  "Footer": {
+    "newsletterTitle": "Letters from Venus, at every transit.",
+    "email": "Email address",
+    "subscribe": "Subscribe",
+    "newsletterNote": "Drops, new 1 of 1 arrivals and your Venus forecast. No noise.",
+    "boutique": "Boutique",
+    "shopAll": "All pieces",
+    "sold": "The Sold Archive",
+    "drops": "Transit Drops",
+    "gift": "Venus Gift Finder",
+    "house": "The House",
+    "guide": "Venus guide",
+    "journal": "Journal",
+    "sourcing": "Astro-Sourcing",
+    "about": "About",
+    "care": "Client care",
+    "shipping": "Shipping",
+    "returns": "Returns",
+    "privacy": "Privacy (GDPR)",
+    "terms": "Terms",
+    "shipsTo": "Ships to Poland & the EU · PLN / EUR"
+  },
+  "Signs": {
+    "aries": "Aries",
+    "taurus": "Taurus",
+    "gemini": "Gemini",
+    "cancer": "Cancer",
+    "leo": "Leo",
+    "virgo": "Virgo",
+    "libra": "Libra",
+    "scorpio": "Scorpio",
+    "sagittarius": "Sagittarius",
+    "capricorn": "Capricorn",
+    "aquarius": "Aquarius",
+    "pisces": "Pisces"
+  },
+  "SignDNA": {
+    "aries": "Sharp tailoring",
+    "taurus": "Cashmere & weight",
+    "gemini": "Prints & play",
+    "cancer": "Soft silk",
+    "leo": "Gold & drama",
+    "virgo": "Precise linen",
+    "libra": "Couture balance",
+    "scorpio": "Leather & lace",
+    "sagittarius": "Travel suede",
+    "capricorn": "Archive wool",
+    "aquarius": "Future vintage",
+    "pisces": "Sheer & fluid"
   }
 }
