@@ -85,12 +85,13 @@ export function HeroInteractive({
           preload
           sizes="(min-width: 768px) 56vw, 100vw"
           quality={85}
-          className="hov-hero-photo object-cover object-[70%_center]"
+          placeholder="blur"
+          className="hov-hero-photo object-cover object-[62%_18%]"
         />
         <div className="hov-grain absolute inset-0 opacity-[0.07]" />
         {/* Left fade blends the photo into the type column; bottom fade keeps the form legible on mobile. */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0D] via-[#0C0B0D]/40 to-transparent md:via-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-[#0C0B0D]/70 to-transparent md:hidden" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-[#0C0B0D]/70 to-transparent md:inset-x-0 md:top-auto md:h-1/3 md:via-[#0C0B0D]/30" />
         <div ref={stage} className="absolute inset-0 transition-transform duration-700 ease-out">
           <EclipticWheel
             venusLongitude={lon}
