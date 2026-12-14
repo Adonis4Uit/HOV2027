@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
+import { PRODUCT_IMAGES } from "@/lib/media";
 import { Placeholder } from "./Placeholder";
 
 export function ProductCard({
@@ -24,13 +26,27 @@ export function ProductCard({
   matchLabel: string;
   note: string;
 }) {
+  const image = PRODUCT_IMAGES[slug];
   return (
     <Link href={`/shop/${slug}`} className="group block">
       <div className="relative overflow-hidden">
-        <Placeholder
-          tone={tone}
-          className="aspect-[3/4] transition-transform duration-[1400ms] ease-[var(--hov-ease)] group-hover:scale-[1.05]"
-        />
+        {image ? (
+          <div className="relative aspect-[3/4] bg-[#0C0B0D]">
+            <Image
+              src={image}
+              alt={title}
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1024px) 25vw, 50vw"
+              className="object-cover transition-transform duration-[1400ms] ease-[var(--hov-ease)] group-hover:scale-[1.05]"
+            />
+          </div>
+        ) : (
+          <Placeholder
+            tone={tone}
+            className="aspect-[3/4] transition-transform duration-[1400ms] ease-[var(--hov-ease)] group-hover:scale-[1.05]"
+          />
+        )}
         <span className="absolute top-3 left-3 bg-bg/90 px-2 py-1 font-mono text-[10px] tracking-wider text-ink">
           {match}% {matchLabel}
         </span>
