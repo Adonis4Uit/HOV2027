@@ -9,11 +9,14 @@
     "themeLight": "Tryb jasny",
     "themeDark": "Tryb ciemny",
     "account": "Konto",
-    "bag": "Koszyk"
+    "bag": "Koszyk",
+    "close": "Zamknij menu",
+    "calculator": "Oblicz swoją Wenus",
+    "menuNote": "Vintage 1 of 1 · czytane z Twojego nieba"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
-    "next": "Wejdzie w {sign} za"
+    "next": "Wejdzie w znak {sign} za"
   },
   "Home": {
     "hero": {
@@ -29,7 +32,8 @@
       "resultTitle": "Wenus w znaku {sign}",
       "resultCta": "Kupuj dla Wenus w znaku {sign}",
       "reset": "Wróć do dzisiejszego nieba",
-      "skyNow": "Dziś · Wenus w znaku {sign}"
+      "skyNow": "Dziś · Wenus w znaku {sign}",
+      "resultPassport": "Otwórz pełny paszport"
     },
     "manifesto": {
       "line1": "Słońce to to, kim jesteś.",
@@ -45,7 +49,7 @@
     },
     "drop": {
       "kicker": "Venus Transit Drop",
-      "title": "Wenus wchodzi w {sign}",
+      "title": "Wenus wchodzi w znak {sign}",
       "lead": "Kapsuła skrojona na nowe niebo. Wcześniejszy dostęp najpierw dla osób z Wenus w znaku {sign}.",
       "opens": "Otwarcie",
       "cta": "Dołącz do listy"
@@ -133,5 +137,172 @@
     "capricorn": "Wełna z archiwum",
     "aquarius": "Vintage przyszłości",
     "pisces": "Przejrzystość i płynność"
+  },
+  "Calculator": {
+    "metaTitle": "Astro-Style Passport · Oblicz swoją Wenus",
+    "metaDescription": "Oblicz znak swojej Wenus, Ascendent, Słońce i Księżyc i odczytaj je jak garderobę: archetyp, paleta, tkaniny i ikoniczny element.",
+    "kicker": "Astro-Style Passport",
+    "title1": "Twój horoskop,",
+    "title2": "szyty na miarę.",
+    "lead": "Data, godzina i miejsce urodzenia. Ustalamy Twoją Wenus, Ascendent, Słońce i Księżyc, a potem czytamy je jak garderobę.",
+    "form": {
+      "date": "Data urodzenia",
+      "time": "Godzina urodzenia",
+      "optional": "opcjonalnie",
+      "timeUnknown": "Nie znam godziny",
+      "timeHint": "Dodaj godzinę i miasto, aby poznać Ascendent: to, jak świat widzi Cię najpierw.",
+      "city": "Miejsce urodzenia",
+      "cityPlaceholder": "Zacznij pisać, np. Kraków",
+      "cityNone": "Nie znaleziono miasta. Spróbuj nazwy angielskiej albo większego miasta w pobliżu.",
+      "cityHint": "Potrzebne do Ascendentu i strefy czasowej dnia Twoich urodzin.",
+      "name": "Imię w paszporcie",
+      "namePlaceholder": "Opcjonalnie",
+      "submit": "Utwórz mój paszport",
+      "computing": "Czytamy niebo…",
+      "privacy": "Liczone na naszym serwerze, nigdy nie zapisywane."
+    },
+    "errors": {
+      "generic": "Coś poszło nie tak. Sprawdź dane i spróbuj ponownie.",
+      "city": "Wybierz miasto z podpowiedzi.",
+      "date": "Podaj poprawną datę od 1900 roku do dziś.",
+      "time": "Podaj godzinę w formacie GG:MM."
+    },
+    "result": {
+      "kicker": "Twój paszport",
+      "venusIn": "Wenus w znaku {sign}",
+      "passportTitle": "Astro-Style Passport",
+      "holder": "Posiadacz",
+      "anonymous": "Wenusjanka",
+      "born": "Urodzenie",
+      "place": "Miejsce",
+      "issued": "Wydano",
+      "venus": "Wenus",
+      "sun": "Słońce",
+      "moon": "Księżyc",
+      "ascendant": "Ascendent",
+      "element": "Żywioł",
+      "decan": "Dekanat {n}",
+      "timeUnknown": "Godzina nieznana",
+      "moonUncertain": "Tego dnia zmienia znak",
+      "ascHint": "Dodaj godzinę i miasto urodzenia",
+      "venusRole": "Co kochasz nosić",
+      "sunRole": "Kim jesteś",
+      "moonRole": "Co daje Ci ukojenie",
+      "ascRole": "Jak widzą Cię najpierw",
+      "archetype": "Archetyp",
+      "essence": "Twoja Wenus",
+      "fabrics": "Tkaniny",
+      "palette": "Paleta",
+      "signature": "Ikoniczny element",
+      "elementTitle": "Dominujący żywioł",
+      "elementLead": "Wenus liczy się trzy razy, Słońce i Ascendent dwa, Księżyc raz.",
+      "ctaShop": "Kupuj dla Wenus w znaku {sign}",
+      "ctaGuide": "Przewodnik: Wenus w znaku {sign}",
+      "share": "Kopiuj link do paszportu",
+      "copied": "Link skopiowany",
+      "edit": "Zmień dane",
+      "again": "Oblicz inny horoskop"
+    },
+    "elements": {
+      "fire": "Ogień",
+      "earth": "Ziemia",
+      "air": "Powietrze",
+      "water": "Woda"
+    },
+    "elementText": {
+      "fire": "Ubierasz się, by być widziana i działać. Wybieraj strukturę i kolor, które niosą ciepło.",
+      "earth": "Ubierasz się dla dotyku i trwałości. Inwestuj w ciężar, krój i rzemiosło.",
+      "air": "Ubierasz się dla idei i ruchu. Wybieraj linię, wzór i lekkość.",
+      "water": "Ubierasz się dla uczuć. Wybieraj miękkość, głębię i rzeczy z pamięcią."
+    },
+    "footnote": "Zodiak tropikalny, pozycje geocentryczne liczone z astronomy-engine. Dane miast © GeoNames, CC BY 4.0."
+  },
+  "Style": {
+    "aries": {
+      "archetype": "Pojedynkowiczka",
+      "essence": "Ubierasz się, by przybyć pierwsza: czyste linie, mocne ramiona, nic, co spowalnia.",
+      "fabrics": "Gabardyna wełniana · Lakierowana skóra · Sztywna bawełna",
+      "signature": "Ostry czarny smoking"
+    },
+    "taurus": {
+      "archetype": "Kolekcjonerka",
+      "essence": "Wybierasz dotykiem: ciężar, ciepło i złoto, które przetrwa każdy trend.",
+      "fabrics": "Kaszmir · Wielbłądzia wełna · Ciężki jedwab",
+      "signature": "Oversize'owy płaszcz z kaszmiru"
+    },
+    "gemini": {
+      "archetype": "Narratorka",
+      "essence": "Dwa nastroje dziennie to norma: wzory, apaszki i rzeczy, które zaczynają rozmowę.",
+      "fabrics": "Drukowany jedwab · Cienka dzianina · Popelina",
+      "signature": "Graficzna jedwabna bluzka z lat 60."
+    },
+    "cancer": {
+      "archetype": "Strażniczka",
+      "essence": "Miękkość jest Twoją zbroją: perły, jasny jedwab i ubrania z historią.",
+      "fabrics": "Jedwab charmeuse · Kaszmir · Koronka",
+      "signature": "Perłowoszara kopertowa bluzka z jedwabiu"
+    },
+    "leo": {
+      "archetype": "Władczyni",
+      "essence": "Zostałaś stworzona do światła: złoto, objętość i wejście, którego nikt nie zapomni.",
+      "fabrics": "Lamé · Aksamit · Sztuczne futro",
+      "signature": "Złota suknia z lamé z lat 70."
+    },
+    "virgo": {
+      "archetype": "Purystka",
+      "essence": "Precyzja to przyjemność: idealne szwy, uczciwy len, nic zbędnego.",
+      "fabrics": "Len · Popelina · Cienka wełna",
+      "signature": "Lniana sukienka koszulowa w kolorze kości słoniowej"
+    },
+    "libra": {
+      "archetype": "Dyplomatka",
+      "essence": "Równowaga to piękno: proporcje couture, miękki kolor i jedna idealna kokarda.",
+      "fabrics": "Jedwabna tafta · Satyna · Organza",
+      "signature": "Gorset couture w kolorze pudrowego różu"
+    },
+    "scorpio": {
+      "archetype": "Wtajemniczona",
+      "essence": "Odsłaniasz się powoli: skóra, czarna koronka i spojrzenie, które robi resztę.",
+      "fabrics": "Skóra · Koronka · Aksamit",
+      "signature": "Czarny skórzany gorset"
+    },
+    "sagittarius": {
+      "archetype": "Podróżniczka",
+      "essence": "Ubrania na gdzie indziej: zamsz, jedwabne apaszki i kieszenie na paszport.",
+      "fabrics": "Zamsz · Jedwabny twill · Prana bawełna",
+      "signature": "Zamszowa kurtka safari vintage"
+    },
+    "capricorn": {
+      "archetype": "Architektka",
+      "essence": "Struktura, która przetrwa sezony: archiwalna wełna, wysokie kołnierze, cichy autorytet.",
+      "fabrics": "Wełna gotowana · Tweed · Cienka skóra",
+      "signature": "Strukturalny wełniany płaszcz z lat 40."
+    },
+    "aquarius": {
+      "archetype": "Futurystka",
+      "essence": "Wczorajsza wizja jutra: metaliczne tkaniny, geometria i chłodny dystans.",
+      "fabrics": "Metaliczny dżersej · Winyl · Jedwab techniczny",
+      "signature": "Srebrna sukienka space age z lat 60."
+    },
+    "pisces": {
+      "archetype": "Marzycielka",
+      "essence": "Ubierasz się jak woda: przejrzyste warstwy, mglisty kolor, tkanina, która płynie za Tobą.",
+      "fabrics": "Szyfon · Żorżeta · Satyna",
+      "signature": "Warstwowa suknia z jedwabnej żorżety"
+    }
+  },
+  "SignsIn": {
+    "aries": "Barana",
+    "taurus": "Byka",
+    "gemini": "Bliźniąt",
+    "cancer": "Raka",
+    "leo": "Lwa",
+    "virgo": "Panny",
+    "libra": "Wagi",
+    "scorpio": "Skorpiona",
+    "sagittarius": "Strzelca",
+    "capricorn": "Koziorożca",
+    "aquarius": "Wodnika",
+    "pisces": "Ryb"
   }
 }

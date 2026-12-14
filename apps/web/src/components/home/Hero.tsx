@@ -6,13 +6,15 @@ import { HeroInteractive } from "./HeroInteractive";
 export async function Hero() {
   const t = await getTranslations("Home.hero");
   const s = await getTranslations("Signs");
+  const sIn = await getTranslations("SignsIn");
   const d = await getTranslations("SignDNA");
   const v = venusNow();
   const labels = Object.fromEntries(SIGNS.map((k) => [k, s(k)])) as Record<Sign, string>;
+  const inLabels = Object.fromEntries(SIGNS.map((k) => [k, sIn(k)])) as Record<Sign, string>;
   const dna = Object.fromEntries(SIGNS.map((k) => [k, d(k)])) as Record<Sign, string>;
   const keys = [
     "kicker", "title1", "title2", "lead", "cta", "secondary", "finderLabel",
-    "finderSubmit", "resultKicker", "resultTitle", "resultCta", "reset", "skyNow",
+    "finderSubmit", "resultKicker", "resultTitle", "resultCta", "resultPassport", "reset", "skyNow",
   ] as const;
   // Raw strings with {sign} placeholders are filled on the client.
   const strings = Object.fromEntries(keys.map((k) => [k, t.raw(k) as string])) as Record<(typeof keys)[number], string>;
@@ -20,6 +22,7 @@ export async function Hero() {
     <HeroInteractive
       t={strings}
       labels={labels}
+      inLabels={inLabels}
       dna={dna}
       now={{ longitude: v.longitude, sign: v.sign, degree: v.degree, minutes: v.minutes }}
     />

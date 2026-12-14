@@ -9,7 +9,10 @@
     "themeLight": "Modalità chiara",
     "themeDark": "Modalità scura",
     "account": "Account",
-    "bag": "Borsa"
+    "bag": "Borsa",
+    "close": "Chiudi menu",
+    "calculator": "Calcola la tua Venere",
+    "menuNote": "Vintage 1 of 1 · letto nel tuo cielo"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -29,7 +32,8 @@
       "resultTitle": "Venere in {sign}",
       "resultCta": "Shop per Venere in {sign}",
       "reset": "Torna al cielo di stasera",
-      "skyNow": "Stasera · Venere in {sign}"
+      "skyNow": "Stasera · Venere in {sign}",
+      "resultPassport": "Apri il passaporto completo"
     },
     "manifesto": {
       "line1": "Il Sole è chi sei.",
@@ -133,5 +137,172 @@
     "capricorn": "Lana d'archivio",
     "aquarius": "Vintage futuro",
     "pisces": "Trasparenze fluide"
+  },
+  "Calculator": {
+    "metaTitle": "Astro-Style Passport · Calcola la tua Venere",
+    "metaDescription": "Calcola il segno della tua Venere, Ascendente, Sole e Luna e leggili come un guardaroba: archetipo, palette, tessuti e capo firma.",
+    "kicker": "Astro-Style Passport",
+    "title1": "Il tuo tema,",
+    "title2": "su misura.",
+    "lead": "Data, ora e città di nascita. Collochiamo Venere, Ascendente, Sole e Luna, poi li leggiamo come un guardaroba.",
+    "form": {
+      "date": "Data di nascita",
+      "time": "Ora di nascita",
+      "optional": "facoltativa",
+      "timeUnknown": "Non conosco l'ora",
+      "timeHint": "Aggiungi ora e città per scoprire l'Ascendente: come il mondo ti vede per prima cosa.",
+      "city": "Città di nascita",
+      "cityPlaceholder": "Inizia a scrivere, es. Cracovia",
+      "cityNone": "Nessuna città trovata. Prova il nome inglese o una città più grande vicina.",
+      "cityHint": "Serve per l'Ascendente e per il fuso orario del giorno in cui sei nata.",
+      "name": "Nome sul passaporto",
+      "namePlaceholder": "Facoltativo",
+      "submit": "Crea il mio passaporto",
+      "computing": "Leggiamo il cielo…",
+      "privacy": "Calcolato sul nostro server, mai salvato."
+    },
+    "errors": {
+      "generic": "Qualcosa è andato storto. Controlla i dati e riprova.",
+      "city": "Scegli la città dai suggerimenti.",
+      "date": "Inserisci una data valida dal 1900 a oggi.",
+      "time": "Inserisci l'ora come HH:MM."
+    },
+    "result": {
+      "kicker": "Il tuo passaporto",
+      "venusIn": "Venere in {sign}",
+      "passportTitle": "Astro-Style Passport",
+      "holder": "Titolare",
+      "anonymous": "Venusiana",
+      "born": "Nascita",
+      "place": "Luogo",
+      "issued": "Emesso",
+      "venus": "Venere",
+      "sun": "Sole",
+      "moon": "Luna",
+      "ascendant": "Ascendente",
+      "element": "Elemento",
+      "decan": "Decade {n}",
+      "timeUnknown": "Ora sconosciuta",
+      "moonUncertain": "Cambia segno in questo giorno",
+      "ascHint": "Aggiungi ora e città di nascita",
+      "venusRole": "Cosa ami indossare",
+      "sunRole": "Chi sei",
+      "moonRole": "Cosa ti conforta",
+      "ascRole": "Come ti vedono per prima cosa",
+      "archetype": "Archetipo",
+      "essence": "La tua Venere",
+      "fabrics": "Tessuti",
+      "palette": "Palette",
+      "signature": "Capo firma",
+      "elementTitle": "Elemento dominante",
+      "elementLead": "Venere conta tre volte, Sole e Ascendente due, la Luna una.",
+      "ctaShop": "Shop per Venere in {sign}",
+      "ctaGuide": "Leggi la guida a Venere in {sign}",
+      "share": "Copia il link del passaporto",
+      "copied": "Link copiato",
+      "edit": "Modifica i dati",
+      "again": "Calcola un altro tema"
+    },
+    "elements": {
+      "fire": "Fuoco",
+      "earth": "Terra",
+      "air": "Aria",
+      "water": "Acqua"
+    },
+    "elementText": {
+      "fire": "Ti vesti per essere vista e per agire. Scegli struttura e colori che portano calore.",
+      "earth": "Ti vesti per il tatto e la durata. Investi in peso, taglio e artigianato.",
+      "air": "Ti vesti per le idee e il movimento. Scegli linea, stampa e leggerezza.",
+      "water": "Ti vesti per sentire. Scegli morbidezza, profondità e capi con una memoria."
+    },
+    "footnote": "Zodiaco tropicale, posizioni geocentriche calcolate con astronomy-engine. Dati delle città © GeoNames, CC BY 4.0."
+  },
+  "Style": {
+    "aries": {
+      "archetype": "La Duellante",
+      "essence": "Ti vesti per arrivare per prima: linee pulite, spalle decise, niente che ti rallenti.",
+      "fabrics": "Gabardine di lana · Vernice · Cotone croccante",
+      "signature": "Uno smoking nero tagliente"
+    },
+    "taurus": {
+      "archetype": "La Collezionista",
+      "essence": "Scegli con il tatto: peso, calore e oro che sopravvivono a ogni moda.",
+      "fabrics": "Cashmere · Cammello · Seta pesante",
+      "signature": "Un cappotto oversize in cashmere"
+    },
+    "gemini": {
+      "archetype": "La Narratrice",
+      "essence": "Due umori al giorno sono normali: stampe, foulard e capi che aprono una conversazione.",
+      "fabrics": "Seta stampata · Maglia fine · Popeline",
+      "signature": "Una blusa in seta grafica anni '60"
+    },
+    "cancer": {
+      "archetype": "La Custode",
+      "essence": "La morbidezza è la tua armatura: perle, seta chiara e abiti con un passato.",
+      "fabrics": "Charmeuse di seta · Cashmere · Pizzo",
+      "signature": "Una blusa a portafoglio in seta grigio perla"
+    },
+    "leo": {
+      "archetype": "La Sovrana",
+      "essence": "Sei fatta per la luce: oro, volume e un'entrata che nessuno dimentica.",
+      "fabrics": "Lamé · Velluto · Ecopelliccia",
+      "signature": "Un abito in lamé oro anni '70"
+    },
+    "virgo": {
+      "archetype": "La Purista",
+      "essence": "La precisione è un piacere: cuciture perfette, lino onesto, nulla di superfluo.",
+      "fabrics": "Lino · Popeline · Lana fine",
+      "signature": "Uno chemisier in lino avorio"
+    },
+    "libra": {
+      "archetype": "La Diplomatica",
+      "essence": "L'equilibrio è bellezza: proporzioni couture, colori morbidi e un fiocco perfetto.",
+      "fabrics": "Taffetà di seta · Raso · Organza",
+      "signature": "Un corpetto couture rosa cipria"
+    },
+    "scorpio": {
+      "archetype": "L'Iniziata",
+      "essence": "Ti riveli piano: pelle, pizzo nero e uno sguardo che fa il resto.",
+      "fabrics": "Pelle · Pizzo · Velluto",
+      "signature": "Un corsetto in pelle nera"
+    },
+    "sagittarius": {
+      "archetype": "La Viaggiatrice",
+      "essence": "Abiti per un altrove: suede, foulard di seta e tasche per il passaporto.",
+      "fabrics": "Suede · Twill di seta · Cotone lavato",
+      "signature": "Una sahariana vintage in suede"
+    },
+    "capricorn": {
+      "archetype": "L'Architetta",
+      "essence": "Struttura che sopravvive alle stagioni: lana d'archivio, colli alti, autorità silenziosa.",
+      "fabrics": "Lana cotta · Tweed · Pelle fine",
+      "signature": "Un cappotto in lana strutturato anni '40"
+    },
+    "aquarius": {
+      "archetype": "La Futurista",
+      "essence": "L'idea di domani di ieri: metallici, geometrie e una fredda distanza.",
+      "fabrics": "Jersey metallico · Vinile · Seta tecnica",
+      "signature": "Un abito space age argento anni '60"
+    },
+    "pisces": {
+      "archetype": "La Sognatrice",
+      "essence": "Ti vesti come l'acqua: strati trasparenti, colori nebbiosi, tessuti che ti seguono.",
+      "fabrics": "Chiffon · Georgette · Raso",
+      "signature": "Un abito a strati in georgette di seta"
+    }
+  },
+  "SignsIn": {
+    "aries": "Ariete",
+    "taurus": "Toro",
+    "gemini": "Gemelli",
+    "cancer": "Cancro",
+    "leo": "Leone",
+    "virgo": "Vergine",
+    "libra": "Bilancia",
+    "scorpio": "Scorpione",
+    "sagittarius": "Sagittario",
+    "capricorn": "Capricorno",
+    "aquarius": "Acquario",
+    "pisces": "Pesci"
   }
 }

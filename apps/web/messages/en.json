@@ -9,7 +9,10 @@
     "themeLight": "Switch to light",
     "themeDark": "Switch to dark",
     "account": "Account",
-    "bag": "Bag"
+    "bag": "Bag",
+    "close": "Close menu",
+    "calculator": "Calculate your Venus",
+    "menuNote": "Vintage 1 of 1 · read against your sky"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -29,7 +32,8 @@
       "resultTitle": "Venus in {sign}",
       "resultCta": "Shop for Venus in {sign}",
       "reset": "Back to tonight's sky",
-      "skyNow": "Tonight · Venus in {sign}"
+      "skyNow": "Tonight · Venus in {sign}",
+      "resultPassport": "Open your full passport"
     },
     "manifesto": {
       "line1": "Your Sun is who you are.",
@@ -133,5 +137,172 @@
     "capricorn": "Archive wool",
     "aquarius": "Future vintage",
     "pisces": "Sheer & fluid"
+  },
+  "Calculator": {
+    "metaTitle": "Astro-Style Passport · Calculate your Venus",
+    "metaDescription": "Calculate your Venus sign, Ascendant, Sun and Moon, and read them as a wardrobe: archetype, palette, fabrics and signature piece.",
+    "kicker": "Astro-Style Passport",
+    "title1": "Your chart,",
+    "title2": "tailored.",
+    "lead": "Date, time and city of birth. We place your Venus, Ascendant, Sun and Moon, then read them as a wardrobe.",
+    "form": {
+      "date": "Date of birth",
+      "time": "Time of birth",
+      "optional": "optional",
+      "timeUnknown": "I don't know the time",
+      "timeHint": "Add the time and city to reveal your Ascendant: how the world sees you first.",
+      "city": "City of birth",
+      "cityPlaceholder": "Start typing, e.g. Kraków",
+      "cityNone": "No city found. Try the English name or a larger city nearby.",
+      "cityHint": "Needed for the Ascendant and for the time zone of the day you were born.",
+      "name": "Name on the passport",
+      "namePlaceholder": "Optional",
+      "submit": "Create my passport",
+      "computing": "Reading the sky…",
+      "privacy": "Calculated on our server, never stored."
+    },
+    "errors": {
+      "generic": "Something went wrong. Check the details and try again.",
+      "city": "Choose your city from the suggestions.",
+      "date": "Enter a valid date between 1900 and today.",
+      "time": "Enter a time as HH:MM."
+    },
+    "result": {
+      "kicker": "Your passport",
+      "venusIn": "Venus in {sign}",
+      "passportTitle": "Astro-Style Passport",
+      "holder": "Holder",
+      "anonymous": "Venusian",
+      "born": "Born",
+      "place": "Place",
+      "issued": "Issued",
+      "venus": "Venus",
+      "sun": "Sun",
+      "moon": "Moon",
+      "ascendant": "Ascendant",
+      "element": "Element",
+      "decan": "Decan {n}",
+      "timeUnknown": "Time unknown",
+      "moonUncertain": "Changes sign this day",
+      "ascHint": "Add your birth time and city",
+      "venusRole": "What you love to wear",
+      "sunRole": "Who you are",
+      "moonRole": "What comforts you",
+      "ascRole": "How you are seen first",
+      "archetype": "Archetype",
+      "essence": "Your Venus",
+      "fabrics": "Fabrics",
+      "palette": "Palette",
+      "signature": "Signature piece",
+      "elementTitle": "Dominant element",
+      "elementLead": "Venus counts three times, Sun and Ascendant twice, the Moon once.",
+      "ctaShop": "Shop for Venus in {sign}",
+      "ctaGuide": "Read the Venus in {sign} guide",
+      "share": "Copy passport link",
+      "copied": "Link copied",
+      "edit": "Change details",
+      "again": "Calculate another chart"
+    },
+    "elements": {
+      "fire": "Fire",
+      "earth": "Earth",
+      "air": "Air",
+      "water": "Water"
+    },
+    "elementText": {
+      "fire": "You dress to be seen and to act. Choose structure and colour that carry heat.",
+      "earth": "You dress for touch and permanence. Invest in weight, cut and craft.",
+      "air": "You dress for ideas and movement. Choose line, print and lightness.",
+      "water": "You dress for feeling. Choose softness, depth and pieces with a memory."
+    },
+    "footnote": "Tropical zodiac, geocentric positions computed with astronomy-engine. City data © GeoNames, CC BY 4.0."
+  },
+  "Style": {
+    "aries": {
+      "archetype": "The Duelist",
+      "essence": "You dress to arrive first: clean lines, strong shoulders, nothing that slows you down.",
+      "fabrics": "Wool gabardine · Patent leather · Crisp cotton",
+      "signature": "A sharp black tuxedo jacket"
+    },
+    "taurus": {
+      "archetype": "The Collector",
+      "essence": "You choose by touch: weight, warmth and gold that outlast any trend.",
+      "fabrics": "Cashmere · Camel hair · Heavy silk",
+      "signature": "An oversized cashmere coat"
+    },
+    "gemini": {
+      "archetype": "The Storyteller",
+      "essence": "Two moods a day is normal: prints, scarves and pieces that start a conversation.",
+      "fabrics": "Printed silk · Fine knit · Cotton poplin",
+      "signature": "A 1960s graphic silk blouse"
+    },
+    "cancer": {
+      "archetype": "The Keeper",
+      "essence": "Softness is your armour: pearls, pale silk and clothes with a past.",
+      "fabrics": "Silk charmeuse · Cashmere · Lace",
+      "signature": "A pearl-grey silk wrap blouse"
+    },
+    "leo": {
+      "archetype": "The Sovereign",
+      "essence": "You were made to be lit: gold, volume and an entrance nobody forgets.",
+      "fabrics": "Lamé · Velvet · Faux fur",
+      "signature": "A 1970s gold lamé gown"
+    },
+    "virgo": {
+      "archetype": "The Purist",
+      "essence": "Precision is pleasure: perfect seams, honest linen, nothing extra.",
+      "fabrics": "Linen · Poplin · Fine wool",
+      "signature": "An ivory linen shirt-dress"
+    },
+    "libra": {
+      "archetype": "The Diplomat",
+      "essence": "Balance is beauty: couture proportions, soft colour and one perfect bow.",
+      "fabrics": "Silk taffeta · Satin · Organza",
+      "signature": "A dusty-rose couture bodice"
+    },
+    "scorpio": {
+      "archetype": "The Initiate",
+      "essence": "You reveal slowly: leather, black lace and a gaze that does the rest.",
+      "fabrics": "Leather · Lace · Velvet",
+      "signature": "A black leather corset"
+    },
+    "sagittarius": {
+      "archetype": "The Voyager",
+      "essence": "Clothes for somewhere else: suede, silk scarves and pockets for a passport.",
+      "fabrics": "Suede · Silk twill · Washed cotton",
+      "signature": "A vintage suede safari jacket"
+    },
+    "capricorn": {
+      "archetype": "The Architect",
+      "essence": "Structure that outlives seasons: archive wool, high collars, quiet authority.",
+      "fabrics": "Boiled wool · Tweed · Fine leather",
+      "signature": "A structured 1940s wool coat"
+    },
+    "aquarius": {
+      "archetype": "The Futurist",
+      "essence": "Yesterday's idea of tomorrow: metallics, geometry and a cool distance.",
+      "fabrics": "Metallic jersey · Vinyl · Technical silk",
+      "signature": "A 1960s silver space-age dress"
+    },
+    "pisces": {
+      "archetype": "The Dreamer",
+      "essence": "You dress like water: sheer layers, misty colour, fabric that moves after you.",
+      "fabrics": "Chiffon · Georgette · Satin",
+      "signature": "A layered silk georgette gown"
+    }
+  },
+  "SignsIn": {
+    "aries": "Aries",
+    "taurus": "Taurus",
+    "gemini": "Gemini",
+    "cancer": "Cancer",
+    "leo": "Leo",
+    "virgo": "Virgo",
+    "libra": "Libra",
+    "scorpio": "Scorpio",
+    "sagittarius": "Sagittarius",
+    "capricorn": "Capricorn",
+    "aquarius": "Aquarius",
+    "pisces": "Pisces"
   }
 }

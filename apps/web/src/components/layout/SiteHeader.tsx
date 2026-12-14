@@ -18,7 +18,16 @@ export async function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-hairline bg-bg/85 backdrop-blur-md">
       <div className="mx-auto grid h-[var(--hov-header-h)] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-6">
         <div className="flex items-center gap-6">
-          <MobileMenu items={nav} label={t("menu")} />
+          <MobileMenu
+            items={nav}
+            secondary={[
+              { href: "/calculator", label: t("calculator") },
+              { href: "/account", label: t("account") },
+            ]}
+            label={t("menu")}
+            closeLabel={t("close")}
+            footnote={t("menuNote")}
+          />
           <nav className="hidden gap-7 lg:flex">
             {nav.map((it) => (
               <Link

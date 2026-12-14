@@ -1,19 +1,35 @@
-import { getTranslations } from "next-intl/server";
+import Image from "next/image";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/Button";
 import { Placeholder } from "@/components/ui/Placeholder";
+import { DROP_IMAGES } from "@/lib/media";
 import { venusNow } from "@/lib/transit";
 import { Countdown } from "./Countdown";
 
 export async function DropFeature() {
   const t = await getTranslations("Home.drop");
-  const s = await getTranslations("Signs");
+  const s = await getTranslations("SignsIn");
+  const locale = await getLocale();
   const v = venusNow();
   if (!v.nextSign || !v.nextDate) return null;
   const date = new Date(v.nextDate);
   return (
     <section className="mt-32 bg-plum text-[#F4EFE6]">
       <div className="mx-auto grid max-w-[1440px] gap-x-6 md:grid-cols-12">
-        <Placeholder tone="gold" className="aspect-[4/5] md:col-span-6 md:aspect-auto md:min-h-[720px]" label="Capsule · Higgsfield" />
+        {DROP_IMAGES[v.nextSign] ? (
+          <div className="relative aspect-[4/5] overflow-hidden md:col-span-6 md:aspect-auto md:min-h-[720px]">
+            <Image
+              src={DROP_IMAGES[v.nextSign]!}
+              alt=""
+              fill
+              placeholder="blur"
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        ) : (
+          <Placeholder tone="gold" className="aspect-[4/5] md:col-span-6 md:aspect-auto md:min-h-[720px]" />
+        )}
         <div className="flex flex-col justify-between gap-16 px-6 py-16 md:col-span-5 md:col-start-8 md:px-0 md:py-20">
           <p className="text-[11px] tracking-[0.32em] uppercase opacity-70">{t("kicker")}</p>
           <div>
@@ -24,7 +40,7 @@ export async function DropFeature() {
           </div>
           <div className="border-t border-[#F4EFE6]/25 pt-6">
             <p className="text-[11px] tracking-[0.28em] uppercase opacity-60">
-              {t("opens")} · {date.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "Europe/Warsaw" })}
+              {t("opens")} · {date.toLocaleDateString(locale, { day: "2-digit", month: "short", year: "numeric", timeZone: "Europe/Warsaw" })}
             </p>
             <p className="mt-3 text-3xl md:text-4xl">
               <Countdown to={v.nextDate} units={{ d: "d", h: "h", m: "m", s: "s" }} />

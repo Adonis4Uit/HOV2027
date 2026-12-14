@@ -5,7 +5,7 @@ import { Countdown } from "./Countdown";
 
 export async function TransitBar() {
   const t = await getTranslations("Transit");
-  const s = await getTranslations("Signs");
+  const s = await getTranslations("SignsIn");
   const v = venusNow();
   return (
     <div className="border-b border-hairline bg-ink text-bg">
@@ -17,8 +17,10 @@ export async function TransitBar() {
           </span>
         </span>
         {v.nextDate && v.nextSign && (
-          <Link href="/drops" className="flex items-center gap-3 hover:opacity-70">
-            <span className="opacity-70">{t("next", { sign: s(v.nextSign) })}</span>
+          <Link href="/drops" className="flex items-center gap-3 whitespace-nowrap hover:opacity-70">
+            {/* On phones the countdown stands alone so the bar keeps to two clean lines. */}
+            <span className="sr-only opacity-70 sm:not-sr-only">{t("next", { sign: s(v.nextSign) })}</span>
+            <span aria-hidden className="text-gold sm:hidden">→</span>
             <Countdown to={v.nextDate} units={{ d: "d", h: "h", m: "m", s: "s" }} />
           </Link>
         )}

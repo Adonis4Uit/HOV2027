@@ -18,6 +18,7 @@ type T = {
   resultKicker: string;
   resultTitle: string; // contains {sign}
   resultCta: string;
+  resultPassport: string;
   reset: string;
   skyNow: string; // contains {sign}
 };
@@ -25,11 +26,14 @@ type T = {
 export function HeroInteractive({
   t,
   labels,
+  inLabels,
   dna,
   now,
 }: {
   t: T;
   labels: Record<Sign, string>;
+  /** Sign names as they read inside a sentence (Polish genitive). */
+  inLabels: Record<Sign, string>;
   dna: Record<Sign, string>;
   now: { longitude: number; sign: Sign; degree: number; minutes: number };
 }) {
@@ -72,7 +76,7 @@ export function HeroInteractive({
     setLon((prev) => prev + ((now.longitude - (prev % 360) + 360) % 360));
   }
 
-  const fill = (s: string, sign: Sign) => s.replace("{sign}", labels[sign]);
+  const fill = (s: string, sign: Sign) => s.replace("{sign}", inLabels[sign]);
 
   return (
     <section className="relative overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
@@ -118,9 +122,9 @@ export function HeroInteractive({
           <div key={result.sign} aria-live="polite">
             <p className="hov-rise text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{t.resultKicker}</p>
             <h1 className="mt-6 max-w-[12ch] font-display text-[clamp(3.2rem,9vw,9rem)] leading-[0.88] tracking-[-0.03em]">
-              <span className="hov-mask"><span>{fill(t.resultTitle, result.sign).split(labels[result.sign])[0]?.trim()}</span></span>{" "}
+              <span className="hov-mask"><span>{fill(t.resultTitle, result.sign).split(inLabels[result.sign])[0]?.trim()}</span></span>{" "}
               <span className="hov-mask [--d:160ms]">
-                <em className="font-normal text-[#C9A46A] italic">{labels[result.sign]}</em>
+                <em className="font-normal text-[#C9A46A] italic">{inLabels[result.sign]}</em>
               </span>
               <span className="hov-mask ml-4 align-top font-mono text-base tracking-normal text-[#EDE6DA]/60 not-italic [--d:300ms]">
                 <span>{result.degree}°</span>
@@ -165,11 +169,11 @@ export function HeroInteractive({
             )}
           </form>
           <div className="flex flex-wrap items-center gap-8 md:col-span-6 md:justify-end">
-            <Button href={result ? `/shop?venus=${result.sign}` : "/calculator"} variant="pearl">
-              {result ? fill(t.resultCta, result.sign) : t.cta}
+            <Button href={result ? `/calculator?d=${date}` : "/calculator"} variant="pearl">
+              {result ? t.resultPassport : t.cta}
             </Button>
-            <Button href="/shop" variant="link" className="border-[#C9A46A] text-[#EDE6DA]">
-              {t.secondary} <span aria-hidden>→</span>
+            <Button href={result ? `/shop?venus=${result.sign}` : "/shop"} variant="link" className="border-[#C9A46A] text-[#EDE6DA]">
+              {result ? fill(t.resultCta, result.sign) : t.secondary} <span aria-hidden>→</span>
             </Button>
           </div>
         </div>

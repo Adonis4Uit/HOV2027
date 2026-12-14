@@ -1,5 +1,9 @@
 import type { StaticImageData } from "next/image";
+import dropSagittarius from "../../public/media/drops/sagittarius-capsule.jpg";
 import heroTrenchEclipse from "../../public/media/hero/hero-trench-eclipse.jpg";
+import jCorsetry from "../../public/media/journal/corsetry-archive.jpg";
+import jEarthWool from "../../public/media/journal/earth-venus-wool.jpg";
+import jScorpio from "../../public/media/journal/venus-in-scorpio-wardrobe.jpg";
 import p1974FauxFur from "../../public/media/products/1974-faux-fur-coat.jpg";
 import p1987SilkCorset from "../../public/media/products/1987-silk-corset-gown.jpg";
 import p1996LeatherTrench from "../../public/media/products/1996-leather-trench.jpg";
@@ -41,4 +45,16 @@ export const PRODUCT_IMAGES: Record<string, StaticImageData> = {
 /** One portrait per Venus sign archetype. */
 export const VENUS_PORTRAITS: Record<string, StaticImageData> = {
   aries, taurus, gemini, cancer, leo, virgo, libra, scorpio, sagittarius, capricorn, aquarius, pisces,
+};
+
+/** Transit Drop capsule images by the sign Venus enters (Higgsfield 8229cb07). */
+export const DROP_IMAGES: Partial<Record<string, StaticImageData>> = {
+  sagittarius: dropSagittarius,
+};
+
+/** Journal covers by article slug (Higgsfield 80469504, a33167d4, 159151af). */
+export const JOURNAL_IMAGES: Partial<Record<string, StaticImageData>> = {
+  "venus-in-scorpio-wardrobe": jScorpio,
+  "corsetry-archive": jCorsetry,
+  "earth-venus-wool": jEarthWool,
 };
