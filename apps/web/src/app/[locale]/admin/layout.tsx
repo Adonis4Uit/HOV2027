@@ -14,6 +14,9 @@ export default async function AdminLayout({ children, params }: { children: Reac
   const { user, profile, role, d, lang } = await getAdmin();
   if (!user) return redirect({ href: "/login?next=/admin", locale });
   if (role === "customer") return redirect({ href: "/account", locale });
+  // The dashboard opens in the language chosen in the profile (English unless another was chosen).
+  const preferred = ["pl", "en", "it"].includes(profile?.locale) ? profile!.locale : "en";
+  if (preferred !== locale) return redirect({ href: "/admin", locale: preferred });
   const sections = (Object.keys(ACCESS) as (keyof typeof ACCESS)[]).filter((s) => role === "admin" || (ACCESS[s] as string[]).includes(role));
   return (
     <AdminShell sections={sections} d={{ nav: d.nav, roles: d.roles, brand: d.brand, backToSite: d.backToSite }} lang={lang} user={{ name: profile?.full_name ?? user.email ?? "", role }}>

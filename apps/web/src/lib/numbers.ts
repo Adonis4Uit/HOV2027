@@ -68,3 +68,15 @@ export const NUMBERS: Record<number, NumberMeaning> = {
 };
 
 export const meaning = (n: number) => NUMBERS[n] ?? NUMBERS[((n - 1) % 9) + 1]!;
+
+export type NumberPatch = Partial<Record<keyof NumberMeaning, Partial<T>>>;
+export function applyNumberPatches(patches: Record<number, NumberPatch>): Record<number, NumberMeaning> {
+  const out: Record<number, NumberMeaning> = {};
+  for (const [k, base] of Object.entries(NUMBERS)) {
+    const o = patches[Number(k)];
+    const m = (b: T, x?: Partial<T>): T => ({ en: x?.en?.trim() || b.en, pl: x?.pl?.trim() || b.pl, it: x?.it?.trim() || b.it });
+    out[Number(k)] = o ? { title: m(base.title, o.title), essence: m(base.essence, o.essence), style: m(base.style, o.style) } : base;
+  }
+  return out;
+}
+export const meaningIn = (set: Record<number, NumberMeaning>, n: number) => set[n] ?? set[((n - 1) % 9) + 1]!;

@@ -12,7 +12,7 @@ import { formatMoney, useBag } from "./BagProvider";
 export function BagDrawer() {
   const t = useTranslations("Bag");
   const locale = useLocale();
-  const { items, open, setOpen, remove, currency } = useBag();
+  const { items, open, setOpen, remove, currency, priceOf, itemPrice } = useBag();
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   useEffect(() => setMounted(true), []);
@@ -29,7 +29,7 @@ export function BagDrawer() {
   }, [open, setOpen]);
   if (!mounted) return null;
 
-  const total = items.reduce((s, i) => s + (currency === "EUR" ? i.priceEur : i.price), 0);
+  const total = items.reduce((s, i) => s + itemPrice(i), 0);
 
   return createPortal(
     <div className={cn("fixed inset-0 z-[90]", open ? "pointer-events-auto" : "pointer-events-none")} aria-hidden={!open}>
@@ -77,7 +77,7 @@ export function BagDrawer() {
                   <div className="flex min-w-0 flex-1 flex-col">
                     <p className="truncate text-[10px] tracking-[0.2em] text-muted uppercase">{i.meta}</p>
                     <Link href={`/shop/${i.slug}`} className="mt-1 font-display text-lg leading-snug">{i.title}</Link>
-                    <p className="mt-1 font-mono text-xs">{formatMoney(currency === "EUR" ? i.priceEur : i.price, currency, locale)}</p>
+                    <p className="mt-1 font-mono text-xs">{formatMoney(itemPrice(i), currency, locale)}</p>
                     <button type="button" onClick={() => remove(i.id)} className="mt-auto self-start text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">
                       {t("remove")}
                     </button>

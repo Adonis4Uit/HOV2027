@@ -1,9 +1,11 @@
 import type { Sign } from "@hov/astro/zodiac";
+import { getSettings, toEur } from "./settings";
 import { createPublicClient } from "./supabase/public";
 
 /** Every piece is a 1 of 1. Pieces live in the database; the list below is the offline fallback. */
-export type Category = "dresses" | "coats" | "tailoring" | "tops" | "knitwear" | "accessories";
-export type Era = "50s" | "60s" | "70s" | "80s" | "90s" | "Y2K";
+/** A category slug; the list lives in the database (see lib/categories). */
+export type Category = string;
+export type Era = string;
 export type Tone = "plum" | "ink" | "gold" | "celeste";
 export type ProductStatus = "draft" | "available" | "reserved" | "sold";
 
@@ -19,6 +21,8 @@ export interface Product {
   size: string;
   price: number; // PLN
   priceEur: number;
+  /** True when the euro price was set by hand rather than from the NBP rate. */
+  eurFixed?: boolean;
   fabric: string;
   color: string;
   condition: string;
@@ -85,8 +89,8 @@ const FALLBACK: Product[] = [
 ];
 
 export const CATEGORIES: Category[] = ["dresses", "coats", "tailoring", "tops", "knitwear", "accessories"];
-export const ERAS: Era[] = ["50s", "60s", "70s", "80s", "90s", "Y2K"];
-export const SIZES = ["XS", "S", "M", "L", "XL"] as const;
+export const ERAS: Era[] = ["Pre-1950", "50s", "60s", "70s", "80s", "90s", "Y2K", "2010s", "Contemporary"];
+export const SIZES = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "One size"] as const;
 
 /** Every published piece (not drafts), in shop order. Falls back to the built-in list offline. */
 export async function listProducts(): Promise<Product[]> {
@@ -98,7 +102,8 @@ export async function listProducts(): Promise<Product[]> {
       .order("sort", { ascending: true })
       .order("created_at", { ascending: false });
     if (error || !data) throw error ?? new Error("no data");
-    return (data as Row[]).map(fromRow);
+    const { fx } = await getSettings();
+    return (data as Row[]).map(fromRow).map((p) => (p.priceEur > 0 ? { ...p, eurFixed: true } : { ...p, priceEur: toEur(p.price, fx.eur_pln) }));
   } catch {
     return FALLBACK.map((p) => ({ ...p, images: [`/media/products/${p.slug}.jpg`], status: p.sold ? "sold" : "available" }));
   }

@@ -6,7 +6,7 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { signNames } from "@/lib/i18n-helpers";
-import { GUIDE_LOOKS } from "@/lib/imagery";
+import { getSiteImages, ph } from "@/lib/site-media";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 
@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function GuideIndex({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const { looks: GUIDE_LOOKS } = await getSiteImages();
   const t = await getTranslations("Guide");
   const tStyle = await getTranslations("Style");
   const tc = await getTranslations("Calculator");
@@ -49,7 +50,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
             <li key={s}>
               <Link href={`/venus/${s}`} className="group block" data-cursor="view">
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#0C0B0D]" data-reveal="curtain" style={{ ["--rd" as string]: `${(i % 4) * 80}ms` }}>
-                  <Image src={GUIDE_LOOKS[s]!} alt="" fill placeholder="blur" sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-[1600ms] ease-[var(--hov-ease)] group-hover:scale-[1.06]" />
+                  <Image src={GUIDE_LOOKS[s]!} alt="" fill placeholder={ph(GUIDE_LOOKS[s]!)} sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-[1600ms] ease-[var(--hov-ease)] group-hover:scale-[1.06]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <span className="absolute top-3 left-3 font-mono text-[10px] tracking-[0.2em] text-white/70">{NUMERALS[i]}</span>
                   <Icon name={ZODIAC_ICONS[s]} className="absolute top-3 right-3 h-6 w-6 text-[#C9A46A]" />

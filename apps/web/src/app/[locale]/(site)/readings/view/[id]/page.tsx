@@ -1,3 +1,4 @@
+import { getOracleHelpers } from "@/lib/oracle";
 import { computeChart } from "@hov/astro";
 import type { Sign } from "@hov/astro/zodiac";
 import Image from "next/image";
@@ -8,13 +9,13 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { PrintButton } from "@/components/readings/PrintButton";
 import { Link, redirect } from "@/i18n/navigation";
 import { cityById } from "@/lib/cities";
-import { VENUS_PORTRAITS } from "@/lib/media";
-import { meaning } from "@/lib/numbers";
+import { getSiteImages, ph } from "@/lib/site-media";
+
 import { destinyMatrix, numerology, reduce, type MatrixPointKey } from "@/lib/numerology";
 import { getSettings } from "@/lib/settings";
 import { PALETTES } from "@/lib/style";
 import { getSession } from "@/lib/supabase/server";
-import { arcanum, pickLang } from "@/lib/tarot";
+import { pickLang } from "@/lib/tarot";
 
 export const dynamic = "force-dynamic";
 export const metadata = { robots: { index: false } };
@@ -25,6 +26,8 @@ const PURPOSES: MatrixPointKey[] = ["sky", "earth", "personal", "male", "female"
 export default async function ReadingView({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
+  const { portraits } = await getSiteImages();
+  const { arcanum, meaning } = await getOracleHelpers();
   const { supabase, user } = await getSession();
   if (!user) return redirect({ href: `/login?next=/readings/view/${id}`, locale });
   const { data: r } = await supabase.from("readings").select("*").eq("id", id).maybeSingle();
@@ -93,7 +96,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
           <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("sections.astral")}</p>
           <div className="mt-8 grid grid-cols-1 items-start gap-10 md:grid-cols-[240px_1fr]">
             <div className="relative aspect-[3/4] overflow-hidden bg-[#0C0B0D]">
-              <Image src={VENUS_PORTRAITS[chart.venus.sign]!} alt="" fill sizes="240px" placeholder="blur" className="object-cover" />
+              <Image src={portraits[chart.venus.sign]!} alt="" fill sizes="240px" placeholder={ph(portraits[chart.venus.sign]!)} className="object-cover" />
             </div>
             <div className="space-y-10">
               {(["venus", "sun", "moon", "ascendant"] as const).map((k) => {

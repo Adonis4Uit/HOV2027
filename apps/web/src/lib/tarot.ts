@@ -28,7 +28,7 @@ type T = Record<Lang, string>;
 export type Arcanum = {
   n: number;
   numeral: string;
-  image: StaticImageData;
+  image: StaticImageData | string;
   name: T; // classical name
   title: T; // the house's name for it
   style: T; // what it means for the wardrobe
@@ -179,3 +179,28 @@ const IMAGES = [c01, c02, c03, c04, c05, c06, c07, c08, c09, c10, c11, c12, c13,
 export const ARCANA: Arcanum[] = raw.map((a) => ({ ...a, numeral: ROMAN[a.n]!, image: IMAGES[a.n - 1]! }));
 export const arcanum = (n: number) => ARCANA[((n - 1) % 22 + 22) % 22]!;
 export const pickLang = (locale: string): Lang => (locale === "pl" || locale === "it" ? locale : "en");
+
+/** Merges the dashboard's edits (site_content "tarot.N") over the built-in deck. */
+export type ArcanumPatch = Partial<{ image: string; name: Partial<T>; title: Partial<T>; style: Partial<T>; shadow: Partial<T>; keywords: Partial<Record<Lang, string[]>> }>;
+const mergeT = (base: T, o?: Partial<T>): T => ({ en: o?.en?.trim() || base.en, pl: o?.pl?.trim() || base.pl, it: o?.it?.trim() || base.it });
+export function applyArcanaPatches(patches: Record<number, ArcanumPatch>): Arcanum[] {
+  return ARCANA.map((a) => {
+    const o = patches[a.n];
+    if (!o) return a;
+    const kw = (l: Lang) => {
+      const k = (o.keywords?.[l] ?? []).map((x) => x.trim()).filter(Boolean);
+      return (k.length ? [k[0] ?? "", k[1] ?? "", k[2] ?? ""] : a.keywords[l]) as [string, string, string];
+    };
+    return {
+      ...a,
+      image: o.image || a.image,
+      name: mergeT(a.name, o.name),
+      title: mergeT(a.title, o.title),
+      style: mergeT(a.style, o.style),
+      shadow: mergeT(a.shadow, o.shadow),
+      keywords: { en: kw("en"), pl: kw("pl"), it: kw("it") },
+    };
+  });
+}
+export const arcanumIn = (deck: Arcanum[], n: number) => deck[((n - 1) % 22 + 22) % 22]!;
+export const placeholderFor = (src: StaticImageData | string) => (typeof src === "string" ? "empty" : "blur");

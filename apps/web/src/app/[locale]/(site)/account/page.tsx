@@ -1,17 +1,20 @@
+import { getOracleHelpers } from "@/lib/oracle";
 import Image from "next/image";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Panel, StatusBadge } from "@/components/account/ui";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
-import { VENUS_PORTRAITS } from "@/lib/media";
+import { getSiteImages, ph } from "@/lib/site-media";
 import { destinyMatrix, numerology } from "@/lib/numerology";
 import { getSession } from "@/lib/supabase/server";
-import { arcanum, pickLang } from "@/lib/tarot";
+import { pickLang } from "@/lib/tarot";
 import type { Sign } from "@hov/astro/zodiac";
 
 export default async function AccountOverview({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const { portraits } = await getSiteImages();
+  const { arcanum } = await getOracleHelpers();
   const { supabase, user, profile } = await getSession();
   if (!user) return null;
   const t = await getTranslations("Account");
@@ -49,7 +52,7 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
         {birth && venus ? (
           <div className="grid grid-cols-1 gap-8 md:grid-cols-[180px_1fr_160px] md:items-center">
             <div className="relative aspect-[3/4] overflow-hidden bg-[#0C0B0D]">
-              <Image src={VENUS_PORTRAITS[venus]!} alt="" fill sizes="180px" className="object-cover" placeholder="blur" />
+              <Image src={portraits[venus]!} alt="" fill sizes="180px" className="object-cover" placeholder={ph(portraits[venus]!)} />
             </div>
             <dl className="grid grid-cols-2 gap-x-6 gap-y-5">
               {(["sun", "moon", "venus", "ascendant"] as const).map((k) => {

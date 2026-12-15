@@ -1,10 +1,11 @@
+import { getOracleHelpers } from "@/lib/oracle";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ReadingOrder } from "@/components/readings/ReadingOrder";
 import { ArcanumCard } from "@/components/matrix/ArcanumCard";
-import { getSettings, type ReadingKind } from "@/lib/settings";
-import { arcanum, pickLang } from "@/lib/tarot";
+import { getSettings, toEur, type ReadingKind } from "@/lib/settings";
+import { pickLang } from "@/lib/tarot";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -15,13 +16,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ReadingsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ kind?: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const { arcanum } = await getOracleHelpers();
   const { kind } = await searchParams;
   const t = await getTranslations("Readings");
   const fmt = await getFormatter();
   const s = await getSettings();
   const lang = pickLang(locale);
   const money = Object.fromEntries(
-    (Object.keys(s.readingPrices) as ReadingKind[]).flatMap((k) => (["PLN", "EUR"] as const).map((c) => [`${k}-${c}`, fmt.number(s.readingPrices[k][c], { style: "currency", currency: c, maximumFractionDigits: 0 })])),
+    (Object.keys(s.readingPrices) as ReadingKind[]).flatMap((k) => (["PLN", "EUR"] as const).map((c) => [`${k}-${c}`, fmt.number(c === "EUR" ? toEur(s.readingPrices[k].PLN, s.fx.eur_pln) : s.readingPrices[k].PLN, { style: "currency", currency: c, maximumFractionDigits: 0 })])),
   );
   return (
     <>

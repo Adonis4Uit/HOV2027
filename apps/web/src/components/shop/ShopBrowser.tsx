@@ -5,10 +5,11 @@ import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { ProductCard, type ProductCardLabels } from "@/components/ui/ProductCard";
-import { CATEGORIES, ERAS, SIZES, type Category, type Era, type Product } from "@/lib/catalog";
+import { ERAS, SIZES, type Product } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 
-export type Filters = { cat: Category | null; era: Era | null; venus: Sign | null; size: string | null; sort: "new" | "asc" | "desc" };
+export type Filters = { cat: string | null; era: string | null; venus: Sign | null; size: string | null; sort: "new" | "asc" | "desc" | "old" | "young"; q: string; min: number | null; max: number | null; isNew: boolean };
+export const EMPTY_FILTERS: Filters = { cat: null, era: null, venus: null, size: null, sort: "new", q: "", min: null, max: null, isNew: false };
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -35,6 +36,8 @@ export function ShopBrowser({
   signsIn,
   labels,
   editorial,
+  categories,
+  currency = "PLN",
 }: {
   products: Product[];
   prices: Record<string, string>;
@@ -42,7 +45,9 @@ export function ShopBrowser({
   signs: Record<Sign, string>;
   signsIn: Record<Sign, string>;
   labels: ProductCardLabels;
-  editorial: { image: StaticImageData; quote: string; caption: string };
+  editorial: { image: StaticImageData | string; quote: string; caption: string };
+  categories: { slug: string; label: string; count: number }[];
+  currency?: string;
 }) {
   const t = useTranslations("Shop");
   const [f, setF] = useState<Filters>(initial);
@@ -55,6 +60,10 @@ export function ShopBrowser({
     if (f.venus) q.set("venus", f.venus);
     if (f.size) q.set("size", f.size);
     if (f.sort !== "new") q.set("sort", f.sort);
+    if (f.q) q.set("q", f.q);
+    if (f.min != null) q.set("min", String(f.min));
+    if (f.max != null) q.set("max", String(f.max));
+    if (f.isNew) q.set("new", "1");
     const qs = q.toString();
     history.replaceState(null, "", `${location.pathname}${qs ? `?${qs}` : ""}`);
   }, [f]);
@@ -65,17 +74,27 @@ export function ShopBrowser({
         (!f.cat || p.category === f.cat) &&
         (!f.era || p.era === f.era) &&
         (!f.venus || p.venus.includes(f.venus)) &&
-        (!f.size || p.size === f.size),
+        (!f.size || p.size === f.size) &&
+        (!f.isNew || p.isNew) &&
+        (f.min == null || p.price >= f.min) &&
+        (f.max == null || p.price <= f.max) &&
+        (!f.q || `${p.title} ${p.maker} ${p.origin} ${p.fabric} ${p.color} ${p.year}`.toLowerCase().includes(f.q.toLowerCase())),
     );
     if (f.sort === "asc") r.sort((a, b) => a.price - b.price);
     else if (f.sort === "desc") r.sort((a, b) => b.price - a.price);
+    else if (f.sort === "old") r.sort((a, b) => (a.year || 9999) - (b.year || 9999));
+    else if (f.sort === "young") r.sort((a, b) => (b.year || 0) - (a.year || 0));
     else r.sort((a, b) => Number(!!b.isNew) - Number(!!a.isNew));
     return r;
   }, [products, f]);
 
   const set = <K extends keyof Filters>(k: K, v: Filters[K]) => setF((prev) => ({ ...prev, [k]: prev[k] === v ? (k === "sort" ? "new" : null) : v }));
-  const active = [f.era, f.venus, f.size].filter(Boolean).length + (f.sort !== "new" ? 1 : 0);
-  const clear = () => setF({ cat: null, era: null, venus: null, size: null, sort: "new" });
+  const active = [f.era, f.venus, f.size, f.q, f.isNew].filter(Boolean).length + (f.sort !== "new" ? 1 : 0) + (f.min != null || f.max != null ? 1 : 0);
+  const clear = () => setF(EMPTY_FILTERS);
+  const eras = ERAS.filter((e) => products.some((p) => p.era === e));
+  const sizes = [...new Set([...SIZES.filter((s) => products.some((p) => p.size === s)), ...products.map((p) => p.size).filter(Boolean)])];
+  const top = Math.max(0, ...products.map((p) => p.price));
+  const bands = [500, 1000, 2000, 3500].filter((b) => b < top);
 
   return (
     <div>
@@ -84,9 +103,9 @@ export function ShopBrowser({
         <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-6 py-3">
           <div className="-mx-1 flex flex-1 gap-2 overflow-x-auto px-1 [scrollbar-width:none]" data-lenis-prevent>
             <Chip active={!f.cat} onClick={() => setF((p) => ({ ...p, cat: null }))}>{t("all")}</Chip>
-            {CATEGORIES.map((c) => (
-              <Chip key={c} active={f.cat === c} onClick={() => set("cat", c)}>
-                {t(`categories.${c}`)}
+            {categories.map((c) => (
+              <Chip key={c.slug} active={f.cat === c.slug} onClick={() => set("cat", c.slug)}>
+                {c.label} <span className="font-mono text-[9px] opacity-50">{c.count}</span>
               </Chip>
             ))}
           </div>
@@ -108,6 +127,33 @@ export function ShopBrowser({
         <div className={cn("grid transition-[grid-template-rows] duration-700 ease-[var(--hov-ease)]", panel ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
           <div className="overflow-hidden">
             <div className="mx-auto grid max-w-[1440px] gap-8 border-t border-hairline px-6 py-8 md:grid-cols-12">
+              <div className="grid gap-6 md:col-span-12 md:grid-cols-12">
+                <label className="relative md:col-span-5">
+                  <Icon name="search" className="pointer-events-none absolute top-1/2 left-0 h-4 w-4 -translate-y-1/2 text-muted" />
+                  <input value={f.q} onChange={(e) => setF((p) => ({ ...p, q: e.target.value }))} placeholder={t("searchPh")} className="h-11 w-full border-b border-hairline bg-transparent pl-7 text-[15px] placeholder:text-muted focus:border-ink focus:outline-none" />
+                </label>
+                <fieldset className="md:col-span-5">
+                  <legend className="mb-3 text-[11px] tracking-[0.28em] text-muted uppercase">{t("price")} · zł</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {bands.map((b, i) => {
+                      const lo = i === 0 ? null : bands[i - 1]!;
+                      return (
+                        <Chip key={b} active={f.min === lo && f.max === b} onClick={() => setF((p) => (p.min === lo && p.max === b ? { ...p, min: null, max: null } : { ...p, min: lo, max: b }))}>
+                          {lo ? `${lo}–${b}` : `≤ ${b}`}
+                        </Chip>
+                      );
+                    })}
+                    {bands.length > 0 && (
+                      <Chip active={f.min === bands.at(-1)! && f.max == null} onClick={() => setF((p) => (p.min === bands.at(-1)! && p.max == null ? { ...p, min: null } : { ...p, min: bands.at(-1)!, max: null }))}>
+                        {bands.at(-1)}+
+                      </Chip>
+                    )}
+                  </div>
+                </fieldset>
+                <div className="flex items-end md:col-span-2">
+                  <Chip active={f.isNew} onClick={() => setF((p) => ({ ...p, isNew: !p.isNew }))}><Icon name="star" className="h-3.5 w-3.5" /> {t("onlyNew")}</Chip>
+                </div>
+              </div>
               <fieldset className="md:col-span-7">
                 <legend className="mb-4 text-[11px] tracking-[0.28em] text-muted uppercase">{t("venus")}</legend>
                 <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
@@ -132,7 +178,7 @@ export function ShopBrowser({
                 <fieldset>
                   <legend className="mb-4 text-[11px] tracking-[0.28em] text-muted uppercase">{t("era")}</legend>
                   <div className="flex flex-wrap gap-2">
-                    {ERAS.map((e) => (
+                    {eras.map((e) => (
                       <Chip key={e} active={f.era === e} onClick={() => set("era", e)}>{e}</Chip>
                     ))}
                   </div>
@@ -140,7 +186,7 @@ export function ShopBrowser({
                 <fieldset>
                   <legend className="mb-4 text-[11px] tracking-[0.28em] text-muted uppercase">{t("size")}</legend>
                   <div className="flex flex-wrap gap-2">
-                    {SIZES.map((s) => (
+                    {sizes.map((s) => (
                       <Chip key={s} active={f.size === s} onClick={() => set("size", s)}>{s}</Chip>
                     ))}
                   </div>
@@ -151,6 +197,8 @@ export function ShopBrowser({
                     <Chip active={f.sort === "new"} onClick={() => setF((p) => ({ ...p, sort: "new" }))}>{t("sortNew")}</Chip>
                     <Chip active={f.sort === "asc"} onClick={() => setF((p) => ({ ...p, sort: "asc" }))}>{t("sortAsc")}</Chip>
                     <Chip active={f.sort === "desc"} onClick={() => setF((p) => ({ ...p, sort: "desc" }))}>{t("sortDesc")}</Chip>
+                    <Chip active={f.sort === "old"} onClick={() => setF((p) => ({ ...p, sort: "old" }))}>{t("sortOld")}</Chip>
+                    <Chip active={f.sort === "young"} onClick={() => setF((p) => ({ ...p, sort: "young" }))}>{t("sortYoung")}</Chip>
                   </div>
                 </fieldset>
               </div>
@@ -189,7 +237,7 @@ export function ShopBrowser({
                 {i === 3 && list.length > 6 && (
                   <figure className="col-span-2 row-span-1 grid overflow-hidden bg-[#0C0B0D] text-[#EDE6DA] md:col-span-3 md:grid-cols-2 lg:col-span-4" data-reveal>
                     <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[420px]">
-                      <Image src={editorial.image} alt="" fill placeholder="blur" sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" data-parallax="0.06" />
+                      <Image src={editorial.image} alt="" fill placeholder={typeof editorial.image === "string" ? "empty" : "blur"} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" data-parallax="0.06" />
                     </div>
                     <figcaption className="flex flex-col justify-center gap-6 p-8 md:p-14">
                       <Icon name="venus" className="h-8 w-8 text-[#C9A46A]" />

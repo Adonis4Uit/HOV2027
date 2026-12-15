@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { EclipticWheel } from "@/components/home/EclipticWheel";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
-import { VENUS_PORTRAITS } from "@/lib/media";
+import type { StaticImageData } from "next/image";
 import { PALETTES, formatDegree } from "@/lib/style";
 import { CityField, type CityOption } from "./CityField";
 import { PassportCard } from "./PassportCard";
@@ -24,7 +24,7 @@ const ELEMENTS: Element[] = ["fire", "earth", "air", "water"];
 const ELEMENT_HUE: Record<Element, string> = { fire: "#B4472E", earth: "#A8834F", air: "#9DB0C3", water: "#7D5A74" };
 const TODAY = new Date().toISOString().slice(0, 10);
 
-export function CalculatorExperience({ initial, initialCity }: { initial: Initial; initialCity: CityOption | null }) {
+export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PORTRAITS }: { initial: Initial; initialCity: CityOption | null; portraits: Record<string, StaticImageData | string> }) {
   const t = useTranslations("Calculator");
   const ts = useTranslations("Signs");
   const tsIn = useTranslations("SignsIn");
@@ -320,7 +320,7 @@ export function CalculatorExperience({ initial, initialCity }: { initial: Initia
                       src={VENUS_PORTRAITS[venus]!}
                       alt={tStyle(`${venus}.archetype`)}
                       fill
-                      placeholder="blur"
+                      placeholder={typeof VENUS_PORTRAITS[venus] === "string" ? "empty" : "blur"}
                       sizes="(min-width: 768px) 384px, 100vw"
                       className="object-cover"
                     />

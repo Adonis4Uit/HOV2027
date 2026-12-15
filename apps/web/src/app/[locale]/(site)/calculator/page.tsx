@@ -1,3 +1,4 @@
+import { getSiteImages } from "@/lib/site-media";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CalculatorExperience } from "@/components/calculator/CalculatorExperience";
@@ -27,6 +28,7 @@ export default async function CalculatorPage({
   const name = (q.n ?? "").slice(0, 40);
   return (
     <CalculatorExperience
+      portraits={(await getSiteImages()).portraits}
       initial={{ date, time: city ? time : "", cityId: city?.id ?? null, name }}
       initialCity={city ? { id: city.id, name: city.name, country: city.country, region: city.region, timeZone: city.timeZone } : null}
     />

@@ -5,7 +5,7 @@ import { Mark } from "@/components/brand/Logo";
 import { Icon, type IconName } from "@/components/icons/Icon";
 
 /** An oracle card that tilts toward the pointer and catches a moving sheen, like foil under light. */
-export function OracleCard({ image, title, numeral, icon }: { image: StaticImageData; title: string; numeral: string; icon: IconName }) {
+export function OracleCard({ image, title, numeral, icon }: { image: StaticImageData | string; title: string; numeral: string; icon: IconName }) {
   const ref = useRef<HTMLDivElement>(null);
   const move = (e: React.PointerEvent) => {
     const el = ref.current;
@@ -28,7 +28,7 @@ export function OracleCard({ image, title, numeral, icon }: { image: StaticImage
       className="relative aspect-[2/3] w-full max-w-[360px] overflow-hidden border border-[#C9A46A]/40 bg-[#0C0B0D] shadow-[0_50px_100px_-30px_rgba(0,0,0,.9)] transition-transform duration-500 ease-out will-change-transform"
       data-reveal
     >
-      <Image src={image} alt="" fill placeholder="blur" sizes="360px" className="object-cover" />
+      <Image src={image} alt="" fill placeholder={typeof image === "string" ? "empty" : "blur"} sizes="360px" className="object-cover" />
       <div
         className="pointer-events-none absolute inset-0 opacity-70 mix-blend-soft-light"
         style={{ background: "radial-gradient(circle at var(--sx,50%) var(--sy,30%), rgba(255,240,210,.55), transparent 45%)" }}

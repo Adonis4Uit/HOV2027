@@ -15,14 +15,19 @@ type BagState = {
   currency: Currency;
   setCurrency: (c: Currency) => void;
   enabled: boolean;
+  eurRate: number;
+  /** A PLN amount in the chosen currency, at the official rate. */
+  priceOf: (pln: number) => number;
+  /** A piece's price in the chosen currency: its own euro price if one was set, else the official rate. */
+  itemPrice: (i: BagItem) => number;
 };
 
 const Ctx = createContext<BagState | null>(null);
-const BAG_KEY = "hov-bag";
+const BAG_KEY = "hov-bag-v2"; // v2: euro prices follow the NBP rate or the piece's own euro price
 const CUR_KEY = "hov-currency";
 
 /** The bag (1-of-1 pieces, so no quantities) and the chosen currency, kept in this browser. */
-export function BagProvider({ children, enabled }: { children: React.ReactNode; enabled: boolean }) {
+export function BagProvider({ children, enabled, eurRate = 4.3 }: { children: React.ReactNode; enabled: boolean; eurRate?: number }) {
   const [items, setItems] = useState<BagItem[]>([]);
   const [open, setOpen] = useState(false);
   const [currency, setCur] = useState<Currency>("PLN");
@@ -71,9 +76,12 @@ export function BagProvider({ children, enabled }: { children: React.ReactNode; 
         } catch {}
       },
       enabled,
+      eurRate,
+      priceOf: (pln: number) => (currency === "EUR" ? Math.round(pln / eurRate) : pln),
+      itemPrice: (i: BagItem) => (currency === "EUR" ? i.priceEur || Math.round(i.price / eurRate) : i.price),
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [items, open, currency, enabled, add],
+    [items, open, currency, enabled, add, eurRate],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

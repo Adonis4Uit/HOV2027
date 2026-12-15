@@ -2,7 +2,7 @@
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { buttonClass, fieldClass, labelClass } from "@/components/auth/AuthShell";
-import { useRouter } from "@/i18n/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { saveSettings } from "@/lib/actions/account";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
@@ -11,6 +11,7 @@ type Initial = { full_name: string; phone: string; locale: string; newsletter: b
 export function SettingsForm({ email, initial }: { email: string; initial: Initial }) {
   const t = useTranslations("Account.settings");
   const router = useRouter();
+  const path = usePathname();
   const [pending, start] = useTransition();
   const [msg, setMsg] = useState("");
   const [pw, setPw] = useState("");
@@ -33,7 +34,8 @@ export function SettingsForm({ email, initial }: { email: string; initial: Initi
               address: { line1: s("line1"), line2: s("line2"), city: s("city"), postcode: s("postcode"), country: s("country") },
             });
             setMsg(r.ok ? t("saved") : t("error"));
-            router.refresh();
+            if (r.ok && s("locale") !== initial.locale) router.replace(path, { locale: s("locale") });
+            else router.refresh();
           });
         }}
       >

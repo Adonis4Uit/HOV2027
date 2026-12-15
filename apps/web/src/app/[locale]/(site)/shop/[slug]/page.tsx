@@ -11,7 +11,7 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { forSign, listProducts, productBySlug } from "@/lib/catalog";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
-import { GUIDE_LOOKS } from "@/lib/imagery";
+import { getSiteImages, ph } from "@/lib/site-media";
 import { PRODUCT_CREDITS, productImage, unsplashHomeUrl, unsplashProfileUrl } from "@/lib/media";
 
 export const revalidate = 60;
@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ProductPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
+  const { looks: GUIDE_LOOKS } = await getSiteImages();
   const p = await productBySlug(slug);
   if (!p) notFound();
   const t = await getTranslations("Shop");
@@ -50,7 +51,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
     [t("product.condition"), p.condition],
     [t("product.measurements"), p.measurements],
     [t("product.era"), `${p.year} · ${p.era}`],
-    [t("product.origin"), `${p.maker}, ${p.origin}`],
+    [t("product.origin"), [p.maker, p.origin].filter(Boolean).join(", ")],
   ];
   const promises: [IconName, string, string][] = [
     ["shield", t("product.authenticity"), t("product.authenticityText")],
@@ -99,14 +100,14 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
         <div className="col-span-12 lg:col-span-5">
           <div className="lg:sticky lg:top-[calc(var(--hov-header-h)+2rem)]">
             <p className="hov-rise text-[11px] tracking-[0.28em] text-muted uppercase">
-              {p.era} · {p.maker} · {p.size}
+              {[p.era, p.maker, p.size].filter(Boolean).join(" · ")}
             </p>
             <h1 className="mt-4 font-display text-[clamp(2.6rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.02em]">
               <span className="hov-mask"><span>{p.title}</span></span>
             </h1>
             <p className="hov-rise mt-6 flex items-baseline gap-4 [animation-delay:200ms]">
               <span className={p.sold ? "font-mono text-xl text-muted line-through" : "font-mono text-xl"}>{pln.format(p.price)}</span>
-              <span className="font-mono text-xs text-muted">≈ {eur.format(p.priceEur)}</span>
+              <span className="font-mono text-xs text-muted">{p.eurFixed ? "" : "≈ "}{eur.format(p.priceEur)}</span>
             </p>
 
             <div className="hov-rise mt-8 flex flex-wrap gap-2 [animation-delay:280ms]">
@@ -171,7 +172,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
       <section className="mt-28 bg-[#0C0B0D] text-[#EDE6DA]">
         <Link href={`/venus/${sign}`} className="group mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-6 px-6 py-16 md:py-24" data-cursor="view">
           <div className="relative col-span-12 aspect-[4/5] overflow-hidden md:col-span-4" data-reveal="curtain">
-            <Image src={GUIDE_LOOKS[sign]!} alt="" fill placeholder="blur" sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-[1600ms] ease-[var(--hov-ease)] group-hover:scale-105" />
+            <Image src={GUIDE_LOOKS[sign]!} alt="" fill placeholder={ph(GUIDE_LOOKS[sign]!)} sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-[1600ms] ease-[var(--hov-ease)] group-hover:scale-105" />
           </div>
           <div className="col-span-12 md:col-span-7 md:col-start-6">
             <Icon name={ZODIAC_ICONS[sign]} className="h-10 w-10 text-[#C9A46A]" />

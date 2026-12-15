@@ -3,7 +3,7 @@ import type { Sign } from "@hov/astro/zodiac";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { MEDIA } from "@/lib/media";
+import type { StaticImageData } from "next/image";
 import { CityField, type CityOption } from "@/components/calculator/CityField";
 import { cn } from "@/lib/cn";
 import { EclipticWheel } from "./EclipticWheel";
@@ -26,6 +26,7 @@ type T = {
 };
 
 export function HeroInteractive({
+  image,
   t,
   more,
   labels,
@@ -35,6 +36,7 @@ export function HeroInteractive({
 }: {
   t: T;
   /** Optional time and place panel that opens under the date once Venus is revealed. */
+  image: { src: StaticImageData | string; alt: string };
   more: { title: string; lead: string; time: string; city: string; open: string; later: string; placeholder: string; none: string; hint: string };
   labels: Record<Sign, string>;
   /** Sign names as they read inside a sentence (Polish genitive). */
@@ -102,13 +104,13 @@ export function HeroInteractive({
       <div className="absolute inset-y-0 right-0 w-full md:w-[56%]">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_35%,#6b4a5f_0%,#2a1d26_45%,#0C0B0D_80%)]" />
         <Image
-          src={MEDIA.hero.src}
-          alt={MEDIA.hero.alt}
+          src={image.src}
+          alt={image.alt}
           fill
           preload
           sizes="(min-width: 768px) 56vw, 100vw"
           quality={85}
-          placeholder="blur"
+          placeholder={typeof image.src === "string" ? "empty" : "blur"}
           className="hov-hero-photo object-cover object-[62%_18%]"
         />
         <div className="hov-grain absolute inset-0 opacity-[0.07]" />

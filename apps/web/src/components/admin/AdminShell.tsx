@@ -3,9 +3,15 @@ import { useEffect, useState } from "react";
 import { Mark } from "@/components/brand/Logo";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { setMyLocale } from "@/lib/actions/account";
 import { cn } from "@/lib/cn";
 
 const ICONS: Record<string, IconName> = {
+  categories: "filter",
+  pages: "reading",
+  content: "edit",
+  oracle: "tarot",
+  media: "upload",
   overview: "dashboard", products: "shop", orders: "orders", readings: "reading", users: "users", journal: "journal", newsletter: "mail", settings: "settings",
 };
 
@@ -18,9 +24,9 @@ export function AdminShell({ sections, d, lang, user, children }: { sections: st
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
   const href = (s: string) => (s === "overview" ? "/admin" : `/admin/${s}`);
-  const setLang = (l: string) => {
-    document.cookie = `hov-admin-lang=${l}; path=/; max-age=31536000; samesite=lax`;
-    router.refresh();
+  const setLang = async (l: string) => {
+    await setMyLocale(l);
+    router.replace(path, { locale: l });
   };
   const rail = (
     <div className="flex h-full flex-col bg-[#111014] text-[#EDE8E0]">
@@ -52,7 +58,7 @@ export function AdminShell({ sections, d, lang, user, children }: { sections: st
       </nav>
       <div className="space-y-4 border-t border-white/10 px-6 py-5">
         <div className="flex gap-1 text-[10px] tracking-[0.2em] uppercase">
-          {["it", "en", "pl"].map((l) => (
+          {["pl", "en", "it"].map((l) => (
             <button key={l} type="button" onClick={() => setLang(l)} className={cn("rounded px-2 py-1", l === lang ? "bg-white/15 text-white" : "text-white/40 hover:text-white")}>
               {l}
             </button>

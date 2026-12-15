@@ -28,12 +28,22 @@ const slugify = (s: string) =>
 export async function setSetting(key: string, value: unknown): Promise<Result> {
   const g = await guard("settings");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods"];
+  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx"];
   if (!allowed.includes(key)) return { ok: false, error: "key" };
   const { error } = await g.supabase.from("site_settings").upsert({ key, value });
   if (error) return { ok: false, error: error.message };
   refresh();
   return { ok: true };
+}
+
+/** Pull today's official EUR rate from the National Bank of Poland now. */
+export async function refreshFx(): Promise<Result & { rate?: number }> {
+  const g = await guard("settings");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const { data, error } = await g.supabase.rpc("admin_refresh_fx");
+  if (error) return { ok: false, error: error.message };
+  refresh();
+  return { ok: true, rate: Number(data) };
 }
 
 // Products ------------------------------------------------------------------------
@@ -53,9 +63,9 @@ export async function saveProduct(p: ProductInput): Promise<Result> {
     maker: str(p.maker, 120) || null,
     origin: str(p.origin, 120) || null,
     year: p.year && p.year > 1800 && p.year < 2100 ? Math.round(p.year) : null,
-    era: str(p.era, 10) || null,
+    era: str(p.era, 20) || null,
     category: str(p.category, 30) || "dresses",
-    size: str(p.size, 10) || null,
+    size: str(p.size, 30) || null,
     price: Math.max(0, Number(p.price) || 0),
     price_eur: p.price_eur ? Math.max(0, Number(p.price_eur)) : null,
     fabric: str(p.fabric, 200) || null,
@@ -64,7 +74,7 @@ export async function saveProduct(p: ProductInput): Promise<Result> {
     measurements: str(p.measurements, 200) || null,
     venus: (p.venus ?? []).filter((s) => /^[a-z]+$/.test(s)).slice(0, 12),
     tone: ["plum", "ink", "gold", "celeste"].includes(p.tone) ? p.tone : "plum",
-    note: str(p.note, 600) || null,
+    note: str(p.note, 2000) || null,
     images: (p.images ?? []).filter((u) => typeof u === "string" && (u.startsWith("/media/") || u.startsWith("https://"))).slice(0, 12),
     status: ["draft", "available", "reserved", "sold"].includes(p.status) ? p.status : "draft",
     is_new: !!p.is_new,
@@ -164,6 +174,93 @@ export async function deleteArticle(id: string): Promise<Result> {
   const g = await guard("journal");
   if (!g.ok) return { ok: false, error: "forbidden" };
   const { error } = await g.supabase.from("articles").delete().eq("id", id);
+  if (error) return { ok: false, error: error.message };
+  refresh();
+  return { ok: true };
+}
+
+// Categories ------------------
+export type CategoryInput = { slug: string; name: Record<string, string>; sort: number; visible: boolean };
+
+export async function saveCategory(c: CategoryInput): Promise<Result> {
+  const g = await guard("categories");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const slug = slugify(c.slug).slice(0, 40);
+  if (slug.length < 2) return { ok: false, error: "slug" };
+  const name = Object.fromEntries(["pl", "en", "it"].map((l) => [l, str(c.name?.[l], 60)]));
+  if (!name.pl && !name.en && !name.it) return { ok: false, error: "name" };
+  const { error } = await g.supabase.from("product_categories").upsert({ slug, name, sort: Math.round(Number(c.sort) || 100), visible: !!c.visible, updated_at: new Date().toISOString() });
+  if (error) return { ok: false, error: error.message };
+  refresh();
+  return { ok: true };
+}
+
+export async function deleteCategory(slug: string): Promise<Result> {
+  const g = await guard("categories");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const { count } = await g.supabase.from("products").select("id", { count: "exact", head: true }).eq("category", slug);
+  if (count) return { ok: false, error: "in_use" };
+  const { error } = await g.supabase.from("product_categories").delete().eq("slug", slug);
+  if (error) return { ok: false, error: error.message };
+  refresh();
+  return { ok: true };
+}
+
+// Site texts ------------------
+/** Saves one text in up to three languages; an empty value removes the edit (original text returns). */
+export async function saveMessage(key: string, values: Record<string, string>): Promise<Result> {
+  const g = await guard("content");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  if (!/^[A-Za-z0-9_.-]{1,200}$/.test(key)) return { ok: false, error: "key" };
+  for (const locale of ["pl", "en", "it"]) {
+    if (!(locale in values)) continue;
+    const v = String(values[locale] ?? "").slice(0, 20000);
+    const { error } = v.trim()
+      ? await g.supabase.from("site_messages").upsert({ locale, key, value: v, updated_at: new Date().toISOString() })
+      : await g.supabase.from("site_messages").delete().eq("locale", locale).eq("key", key);
+    if (error) return { ok: false, error: error.message };
+  }
+  refresh();
+  return { ok: true };
+}
+
+// Oracle and other structured content ------------------
+export async function saveContent(key: string, value: Record<string, unknown> | null): Promise<Result> {
+  const g = await guard("oracle");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  if (!/^(tarot|number|matrix)\.[a-z0-9_-]{1,40}$/.test(key)) return { ok: false, error: "key" };
+  const json = value ? JSON.stringify(value) : "";
+  if (json.length > 50000) return { ok: false, error: "too_long" };
+  const { error } = value
+    ? await g.supabase.from("site_content").upsert({ key, value, updated_at: new Date().toISOString() })
+    : await g.supabase.from("site_content").delete().eq("key", key);
+  if (error) return { ok: false, error: error.message };
+  refresh();
+  return { ok: true };
+}
+
+// Site images ------------------
+export async function saveMedia(key: string, url: string | null): Promise<Result> {
+  const g = await guard("media");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  if (!/^[a-z0-9_.-]{1,60}$/.test(key)) return { ok: false, error: "key" };
+  if (url && !/^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\//.test(url)) return { ok: false, error: "url" };
+  const { error } = url
+    ? await g.supabase.from("site_media").upsert({ key, url, updated_at: new Date().toISOString() })
+    : await g.supabase.from("site_media").delete().eq("key", key);
+  if (error) return { ok: false, error: error.message };
+  refresh();
+  return { ok: true };
+}
+
+// Text pages ------------------
+export async function savePage(p: { slug: string; title: Record<string, string>; body: Record<string, string> }): Promise<Result> {
+  const g = await guard("pages");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const slug = slugify(p.slug).slice(0, 60);
+  if (!slug) return { ok: false, error: "slug" };
+  const pick = (o: Record<string, string>, n: number) => Object.fromEntries(["pl", "en", "it"].map((l) => [l, String(o?.[l] ?? "").slice(0, n)]));
+  const { error } = await g.supabase.from("site_pages").upsert({ slug, title: pick(p.title, 160), body: pick(p.body, 60000), updated_at: new Date().toISOString() });
   if (error) return { ok: false, error: error.message };
   refresh();
   return { ok: true };

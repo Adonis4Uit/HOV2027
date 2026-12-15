@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
-import { VENUS_PORTRAITS } from "@/lib/media";
+import type { StaticImageData } from "next/image";
 import { PALETTES } from "@/lib/style";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
@@ -18,8 +18,10 @@ const TONE: Record<string, string> = {
 
 export function VenusIndex({
   items,
+  portraits: VENUS_PORTRAITS,
 }: {
   items: { sign: Sign; name: string; dna: string; element: string; archetype?: string }[];
+  portraits: Record<string, StaticImageData | string>;
 }) {
   const [active, setActive] = useState<number | null>(null);
   const card = useRef<HTMLDivElement>(null);

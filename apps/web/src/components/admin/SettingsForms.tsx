@@ -1,7 +1,7 @@
 "use client";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
+import { refreshFx, setSetting } from "@/lib/actions/admin";
 import type { AdminDict } from "@/lib/admin-i18n";
 import type { SiteSettings } from "@/lib/settings";
 import { ShopSwitch } from "./ShopSwitch";
@@ -64,21 +64,18 @@ export function SettingsForms({ s, d }: { s: SiteSettings; d: AdminDict }) {
       <Section
         title={t.prices}
         d={d}
-        onSave={(f) =>
-          setSetting(
-            "reading_prices",
-            Object.fromEntries((["matrix", "astral", "numerology", "complete"] as const).map((k) => [k, { PLN: num(f, `${k}-PLN`), EUR: num(f, `${k}-EUR`) }])),
-          )
-        }
+        onSave={(f) => setSetting("reading_prices", Object.fromEntries((["matrix", "astral", "numerology", "complete"] as const).map((k) => [k, { PLN: num(f, `${k}-PLN`), EUR: Math.round(num(f, `${k}-PLN`) / s.fx.eur_pln) }])))}
       >
         {(["matrix", "astral", "numerology", "complete"] as const).map((k) => (
-          <div key={k} className="grid grid-cols-[1fr_110px_110px] items-end gap-3">
+          <div key={k} className="grid grid-cols-[1fr_130px_90px] items-end gap-3">
             <p className="pb-2.5 text-sm">{d.readings.kinds[k]}</p>
             <Field label="PLN"><input name={`${k}-PLN`} type="number" min={0} defaultValue={s.readingPrices[k].PLN} className={inputClass} /></Field>
-            <Field label="EUR"><input name={`${k}-EUR`} type="number" min={0} defaultValue={s.readingPrices[k].EUR} className={inputClass} /></Field>
+            <p className="pb-2.5 text-right font-mono text-xs text-black/50 dark:text-white/50">≈ €{Math.round(s.readingPrices[k].PLN / s.fx.eur_pln)}</p>
           </div>
         ))}
       </Section>
+
+      <FxSection s={s} d={d} />
 
       <Section title={t.payment} d={d} onSave={(f) => setSetting("payment", { iban: txt(f, "iban"), holder: txt(f, "holder"), blik_phone: txt(f, "blik_phone"), note: txt(f, "note") })}>
         <Field label={t.iban}><input name="iban" defaultValue={s.payment.iban} className={`${inputClass} font-mono`} /></Field>
@@ -106,5 +103,64 @@ export function SettingsForms({ s, d }: { s: SiteSettings; d: AdminDict }) {
         </div>
       </Section>
     </div>
+  );
+}
+
+function FxSection({ s, d }: { s: SiteSettings; d: AdminDict }) {
+  const t = d.settings;
+  const [mode, setMode] = useState(s.fx.mode);
+  const [rate, setRate] = useState(String(s.fx.eur_pln));
+  const [msg, setMsg] = useState("");
+  const [pending, start] = useTransition();
+  const router = useRouter();
+  return (
+    <Card title={t.fx}>
+      <div className="space-y-5">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="font-display text-4xl">1 € = {Number(rate).toFixed(4)} zł</p>
+            <p className="mt-1 text-xs text-black/50 dark:text-white/50">{s.fx.source}{s.fx.updated_at ? ` · ${new Date(s.fx.updated_at).toLocaleString()}` : ""}</p>
+          </div>
+          <button
+            type="button"
+            disabled={pending || mode !== "auto"}
+            className={btnPrimary}
+            onClick={() => start(async () => {
+              const r = await refreshFx();
+              if (r.ok && r.rate) setRate(String(r.rate));
+              setMsg(r.ok ? d.common.saved : d.common.error);
+              router.refresh();
+            })}
+          >
+            {t.fxRefresh}
+          </button>
+        </div>
+        <div className="flex gap-2">
+          {(["auto", "manual"] as const).map((m) => (
+            <button key={m} type="button" onClick={() => setMode(m)} className={`rounded-full border px-3 py-1.5 text-xs ${mode === m ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15"}`}>
+              {m === "auto" ? t.fxAuto : t.fxManual}
+            </button>
+          ))}
+        </div>
+        {mode === "manual" && (
+          <Field label={t.fxRate}><input type="number" step="0.0001" min={3} max={7} value={rate} onChange={(e) => setRate(e.target.value)} className={inputClass} /></Field>
+        )}
+        <p className="text-xs leading-relaxed text-black/50 dark:text-white/50">{t.fxHelp}</p>
+        <button
+          type="button"
+          disabled={pending}
+          className={btnPrimary}
+          onClick={() => start(async () => {
+            const r = await setSetting("fx", { mode, eur_pln: Number(rate) || s.fx.eur_pln, source: mode === "auto" ? s.fx.source : "manual", updated_at: new Date().toISOString() });
+            if (r.ok && mode === "auto") await refreshFx();
+            setMsg(r.ok ? d.common.saved : d.common.error);
+            router.refresh();
+          })}
+        >
+          {pending ? d.common.saving : d.common.save}
+        </button>
+        {msg && <p className="text-sm text-[#8A6A33] dark:text-[#C6A15B]">{msg}</p>}
+      </div>
+    </Card>
   );
 }

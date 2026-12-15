@@ -7,6 +7,7 @@ import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
 import { Markdown } from "@/lib/markdown";
 import { ImageUploader } from "./ImageUploader";
+import { RichEditor } from "./RichEditor";
 import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass, textareaClass } from "./ui";
 
 const LANGS = ["it", "en", "pl"] as const;
@@ -57,7 +58,7 @@ export function ArticleEditor({ initial, d }: { initial: ArticleInput; d: AdminD
           <div className="space-y-5">
             <Field label={f.title}><input value={a.title[lang] ?? ""} onChange={(e) => setL("title", e.target.value)} className={`${inputClass} h-12 font-display text-xl`} /></Field>
             <Field label={f.excerpt}><textarea rows={2} value={a.excerpt[lang] ?? ""} onChange={(e) => setL("excerpt", e.target.value)} className={textareaClass} /></Field>
-            <Field label={f.body} help={d.journal.bodyHelp}><textarea rows={22} value={a.body[lang] ?? ""} onChange={(e) => setL("body", e.target.value)} className={`${textareaClass} font-mono text-[13px]`} /></Field>
+            <Field label={f.body} help={d.journal.bodyHelp}><RichEditor value={a.body[lang] ?? ""} onChange={(v) => setL("body", v)} labels={d.editor} folder="journal" /></Field>
           </div>
         )}
       </Card>

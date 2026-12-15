@@ -1,0 +1,22 @@
+import { setRequestLocale } from "next-intl/server";
+import { NoAccess } from "@/components/admin/NoAccess";
+import { OracleEditor } from "@/components/admin/OracleEditor";
+import { PageHead } from "@/components/admin/ui";
+import { getAdmin } from "@/lib/admin";
+
+export const dynamic = "force-dynamic";
+
+export default async function AdminOracle({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const { supabase, d, allowed } = await getAdmin();
+  if (!allowed("oracle")) return <NoAccess text={d.common.noAccess} />;
+  const { data } = await supabase.from("site_content").select("key, value");
+  const patches = Object.fromEntries((data ?? []).map((r) => [r.key, r.value as Record<string, unknown>]));
+  return (
+    <>
+      <PageHead title={d.oracle.title} lead={d.oracle.lead} />
+      <OracleEditor patches={patches} d={d} />
+    </>
+  );
+}

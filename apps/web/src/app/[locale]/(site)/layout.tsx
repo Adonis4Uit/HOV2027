@@ -7,15 +7,18 @@ import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { Intro } from "@/components/motion/Intro";
 import { MotionRoot } from "@/components/motion/MotionRoot";
 import { getSettings } from "@/lib/settings";
+import { getOracle } from "@/lib/oracle";
+import { OracleProvider } from "@/components/matrix/OracleProvider";
 
 /** The public site: header, footer, bag and motion. The admin has its own shell. */
 export default async function SiteLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, settings] = await Promise.all([getTranslations("Nav"), getSettings()]);
+  const [t, settings, oracle] = await Promise.all([getTranslations("Nav"), getSettings(), getOracle()]);
   const note = settings.announcement.enabled ? settings.announcement[locale as "en" | "pl" | "it"] : "";
   return (
-    <BagProvider enabled={settings.shopEnabled}>
+    <OracleProvider value={oracle}>
+    <BagProvider enabled={settings.shopEnabled} eurRate={settings.fx.eur_pln}>
       <SmoothScroll />
       <Intro />
       <MotionRoot viewLabel={t("view")} />
@@ -27,5 +30,6 @@ export default async function SiteLayout({ children, params }: { children: React
       <SiteFooter shopEnabled={settings.shopEnabled} contact={settings.contact} paymentMethods={settings.paymentMethods} />
       <BagDrawer />
     </BagProvider>
+    </OracleProvider>
   );
 }

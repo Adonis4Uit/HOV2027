@@ -3,15 +3,16 @@ import { getSettings } from "@/lib/settings";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ShopBrowser, type Filters } from "@/components/shop/ShopBrowser";
+import { EMPTY_FILTERS, ShopBrowser, type Filters } from "@/components/shop/ShopBrowser";
 import { Link } from "@/i18n/navigation";
-import { CATEGORIES, ERAS, SIZES, available, type Category, type Era } from "@/lib/catalog";
+import { available } from "@/lib/catalog";
+import { categoryLabel, getCategories } from "@/lib/categories";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
-import { ATELIER_IMAGES } from "@/lib/imagery";
+import { getSiteImages } from "@/lib/site-media";
 
 export const revalidate = 60;
 
-type Search = { cat?: string; era?: string; venus?: string; size?: string; sort?: string };
+type Search = { cat?: string; era?: string; venus?: string; size?: string; sort?: string; q?: string; min?: string; max?: string; new?: string };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -31,13 +32,24 @@ export default async function ShopPage({ params, searchParams }: { params: Promi
   const fmt = priceFormatter(locale);
   const products = await available();
   const prices = Object.fromEntries(products.map((p) => [p.slug, fmt.format(p.price)]));
+  const cats = (await getCategories())
+    .filter((c) => c.visible)
+    .map((c) => ({ slug: c.slug, label: categoryLabel(c, c.slug, locale), count: products.filter((p) => p.category === c.slug).length }))
+    .filter((c) => c.count > 0);
+  const num = (v?: string) => (v && /^\d+$/.test(v) ? Number(v) : null);
   const initial: Filters = {
-    cat: CATEGORIES.includes(q.cat as Category) ? (q.cat as Category) : null,
-    era: ERAS.includes(q.era as Era) ? (q.era as Era) : null,
+    ...EMPTY_FILTERS,
+    cat: cats.some((c) => c.slug === q.cat) ? q.cat! : null,
+    era: products.some((p) => p.era === q.era) ? q.era! : null,
     venus: SIGNS.includes(q.venus as Sign) ? (q.venus as Sign) : null,
-    size: (SIZES as readonly string[]).includes(q.size ?? "") ? q.size! : null,
-    sort: q.sort === "asc" || q.sort === "desc" ? q.sort : "new",
+    size: products.some((p) => p.size === q.size) ? q.size! : null,
+    sort: (["asc", "desc", "old", "young"] as const).find((x) => x === q.sort) ?? "new",
+    q: (q.q ?? "").slice(0, 60),
+    min: num(q.min),
+    max: num(q.max),
+    isNew: q.new === "1",
   };
+
 
   return (
     <>
@@ -63,7 +75,8 @@ export default async function ShopPage({ params, searchParams }: { params: Promi
         signs={signs}
         signsIn={signsIn}
         labels={labels}
-        editorial={{ image: ATELIER_IMAGES.fitting, quote: `${tm("line1")} ${tm("line2")} ${tm("line3")}`, caption: "House of Venus · Kraków" }}
+        categories={cats}
+        editorial={{ image: (await getSiteImages()).atelier.fitting, quote: `${tm("line1")} ${tm("line2")} ${tm("line3")}`, caption: "House of Venus · Kraków" }}
       />
     </>
   );

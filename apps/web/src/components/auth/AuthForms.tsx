@@ -27,6 +27,7 @@ function Message({ kind, children }: { kind: "error" | "ok"; children: React.Rea
 
 export function LoginForm() {
   const t = useTranslations("Auth");
+  const locale = useLocale();
   const router = useRouter();
   const next = safeNext(useSearchParams().get("next"));
   const [busy, setBusy] = useState(false);
@@ -39,10 +40,16 @@ export function LoginForm() {
         const f = new FormData(e.currentTarget);
         setBusy(true);
         setError("");
-        const { error } = await supabaseBrowser().auth.signInWithPassword({ email: String(f.get("email")).trim(), password: String(f.get("password")) });
+        const sb = supabaseBrowser();
+        const { data, error } = await sb.auth.signInWithPassword({ email: String(f.get("email")).trim(), password: String(f.get("password")) });
+        if (error) {
+          setBusy(false);
+          return setError(error.message.includes("confirm") ? t("errors.unconfirmed") : t("errors.credentials"));
+        }
+        const { data: p } = await sb.from("profiles").select("locale").eq("id", data.user.id).single();
         setBusy(false);
-        if (error) return setError(error.message.includes("confirm") ? t("errors.unconfirmed") : t("errors.credentials"));
-        router.replace(next);
+        const preferred = ["pl", "en", "it"].includes(p?.locale) ? p!.locale : locale;
+        router.replace(next, { locale: preferred });
         router.refresh();
       }}
     >
@@ -94,13 +101,13 @@ export function RegisterForm() {
           password,
           options: {
             emailRedirectTo: callbackUrl(locale, next),
-            data: { full_name: String(f.get("name")).trim(), locale, newsletter: f.get("newsletter") === "on" },
+            data: { full_name: String(f.get("name")).trim(), locale: String(f.get("locale") || locale), newsletter: f.get("newsletter") === "on" },
           },
         });
         setBusy(false);
         if (error) return setError(error.message.toLowerCase().includes("registered") ? t("errors.exists") : error.message);
         if (data.session) {
-          router.replace(next);
+          router.replace(next, { locale: String(f.get("locale") || locale) });
           router.refresh();
         } else setSent(email);
       }}
@@ -117,6 +124,15 @@ export function RegisterForm() {
         <span className={labelClass}>{t("password")}</span>
         <input name="password" type="password" autoComplete="new-password" required minLength={8} className={fieldClass} />
         <span className="mt-2 block text-xs text-muted">{t("passwordHint")}</span>
+      </label>
+      <label className="block">
+        <span className={labelClass}>{t("language")}</span>
+        <select name="locale" defaultValue={locale} className={fieldClass}>
+          <option value="pl">Polski</option>
+          <option value="en">English</option>
+          <option value="it">Italiano</option>
+        </select>
+        <span className="mt-2 block text-xs text-muted">{t("languageHint")}</span>
       </label>
       <label className="flex items-start gap-3 text-sm text-muted">
         <input type="checkbox" name="newsletter" className="mt-1 accent-[var(--hov-gold,#B08D57)]" />

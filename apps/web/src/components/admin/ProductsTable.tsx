@@ -13,12 +13,13 @@ export type Row = { id: string; slug: string; title: string; era: string | null;
 export function ProductsTable({ rows, d }: { rows: Row[]; d: { search: string; all: string; none: string; status: Record<string, string>; categories: Record<string, string> } }) {
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("all");
+  const [cat, setCat] = useState("all");
   const list = useMemo(
     () =>
       rows.filter(
-        (r) => (status === "all" || r.status === status) && (!q || `${r.title} ${r.slug} ${r.era} ${r.category}`.toLowerCase().includes(q.toLowerCase())),
+        (r) => (status === "all" || r.status === status) && (cat === "all" || r.category === cat) && (!q || `${r.title} ${r.slug} ${r.era} ${r.category}`.toLowerCase().includes(q.toLowerCase())),
       ),
-    [rows, q, status],
+    [rows, q, status, cat],
   );
   const counts = rows.reduce<Record<string, number>>((m, r) => ((m[r.status] = (m[r.status] ?? 0) + 1), m), {});
   return (
@@ -36,9 +37,15 @@ export function ProductsTable({ rows, d }: { rows: Row[]; d: { search: string; a
             </button>
           ))}
         </div>
-        <div className="relative md:w-72">
+        <div className="flex gap-2">
+        <select value={cat} onChange={(e) => setCat(e.target.value)} className={cn(inputClass, "w-40")} aria-label="category">
+          <option value="all">{d.all}</option>
+          {Object.entries(d.categories).filter(([k]) => rows.some((r) => r.category === k)).map(([k, v]) => <option key={k} value={k}>{v} ({rows.filter((r) => r.category === k).length})</option>)}
+        </select>
+        <div className="relative flex-1 md:w-64">
           <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-black/40" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={d.search} className={`${inputClass} pl-9`} />
+        </div>
         </div>
       </div>
       {list.length === 0 ? (

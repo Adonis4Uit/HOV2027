@@ -2,31 +2,106 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
+import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
-import { btnGhost } from "./ui";
 
-/** Uploads to the public "media" bucket and keeps an ordered list of URLs; the first is the cover. */
-export function ImageUploader({ value, onChange, folder, labels, max = 12 }: { value: string[]; onChange: (v: string[]) => void; folder: string; labels: { upload: string; uploading: string; help: string }; max?: number }) {
+type Labels = { upload: string; uploading: string; help: string; setCover?: string; dropHere?: string };
+
+/**
+ * Uploads to the public "media" bucket and keeps an ordered list of URLs; the first is the cover.
+ * Drag a photo onto another to reorder (mouse), or use the buttons, always visible on touch screens.
+ * Files can be dropped or pasted anywhere on the zone.
+ */
+export function ImageUploader({ value, onChange, folder, labels, max = 12 }: { value: string[]; onChange: (v: string[]) => void; folder: string; labels: Labels; max?: number }) {
   const input = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(0);
   const [error, setError] = useState("");
+  const [dragFrom, setDragFrom] = useState<number | null>(null);
+  const [over, setOver] = useState(false);
+
   const move = (i: number, j: number) => {
-    if (j < 0 || j >= value.length) return;
+    if (j < 0 || j >= value.length || i === j) return;
     const next = [...value];
-    [next[i], next[j]] = [next[j]!, next[i]!];
+    const [x] = next.splice(i, 1);
+    next.splice(j, 0, x!);
     onChange(next);
   };
+
+  const upload = async (all: File[]) => {
+    const files = all.filter((f) => f.type.startsWith("image/")).slice(0, max - value.length);
+    if (!files.length) return;
+    setBusy(files.length);
+    setError("");
+    const sb = supabaseBrowser();
+    const urls: string[] = [];
+    for (const f of files) {
+      if (f.size > 10 * 1024 * 1024) {
+        setError(`${f.name}: > 10 MB`);
+        setBusy((n) => n - 1);
+        continue;
+      }
+      const ext = (f.name.split(".").pop() ?? "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+      const path = `${folder}/${crypto.randomUUID()}.${ext}`;
+      const { error } = await sb.storage.from("media").upload(path, f, { contentType: f.type, cacheControl: "31536000" });
+      if (error) setError(error.message);
+      else urls.push(sb.storage.from("media").getPublicUrl(path).data.publicUrl);
+      setBusy((n) => n - 1);
+    }
+    onChange([...value, ...urls]);
+    setBusy(0);
+  };
+
   return (
-    <div>
-      <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+    <div
+      onDragOver={(e) => {
+        if (e.dataTransfer.types.includes("Files")) {
+          e.preventDefault();
+          setOver(true);
+        }
+      }}
+      onDragLeave={() => setOver(false)}
+      onDrop={(e) => {
+        setOver(false);
+        if (e.dataTransfer.files.length) {
+          e.preventDefault();
+          void upload(Array.from(e.dataTransfer.files));
+        }
+      }}
+      onPaste={(e) => {
+        if (e.clipboardData.files.length) void upload(Array.from(e.clipboardData.files));
+      }}
+      className={cn("rounded-lg transition", over && "bg-[#B08D57]/10 ring-2 ring-[#B08D57] ring-offset-4 ring-offset-white dark:ring-offset-[#17151A]")}
+    >
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
         {value.map((src, i) => (
-          <div key={src} className="group relative aspect-[3/4] overflow-hidden rounded-md bg-[#0C0B0D] ring-1 ring-black/5">
-            <Image src={src} alt="" fill sizes="160px" className="object-cover" />
-            {i === 0 && <span className="absolute top-1.5 left-1.5 rounded bg-[#B08D57] px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-black uppercase">cover</span>}
-            <div className="absolute inset-x-0 bottom-0 flex justify-between bg-black/60 p-1 opacity-0 transition group-hover:opacity-100 focus-within:opacity-100">
-              <button type="button" onClick={() => move(i, i - 1)} className="rounded p-1 text-white hover:bg-white/20" aria-label="←"><Icon name="arrow" className="h-3.5 w-3.5 rotate-180" /></button>
-              <button type="button" onClick={() => onChange(value.filter((_, k) => k !== i))} className="rounded p-1 text-white hover:bg-red-500/60" aria-label="remove"><Icon name="trash" className="h-3.5 w-3.5" /></button>
-              <button type="button" onClick={() => move(i, i + 1)} className="rounded p-1 text-white hover:bg-white/20" aria-label="→"><Icon name="arrow" className="h-3.5 w-3.5" /></button>
+          <div
+            key={src}
+            draggable
+            onDragStart={() => setDragFrom(i)}
+            onDragEnd={() => setDragFrom(null)}
+            onDragOver={(e) => dragFrom !== null && e.preventDefault()}
+            onDrop={(e) => {
+              if (dragFrom === null) return;
+              e.preventDefault();
+              e.stopPropagation();
+              move(dragFrom, i);
+              setDragFrom(null);
+            }}
+            className={cn("group relative aspect-[3/4] cursor-grab overflow-hidden rounded-md bg-[#0C0B0D] ring-1 ring-black/5 active:cursor-grabbing", dragFrom === i && "opacity-40")}
+          >
+            <Image src={src} alt="" fill sizes="(min-width: 1024px) 200px, 45vw" className="pointer-events-none object-cover" />
+            {i === 0 ? (
+              <span className="absolute top-2 left-2 rounded bg-[#B08D57] px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-black uppercase">cover</span>
+            ) : (
+              <button type="button" onClick={() => move(i, 0)} className="absolute top-2 left-2 rounded bg-black/60 px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-white uppercase opacity-100 transition hover:bg-[#B08D57] hover:text-black md:opacity-0 md:group-hover:opacity-100">
+                {labels.setCover ?? "cover"}
+              </button>
+            )}
+            <span className="absolute top-2 right-2 rounded bg-black/60 px-1.5 font-mono text-[10px] text-white">{i + 1}</span>
+            <div className="absolute inset-x-0 bottom-0 flex justify-between bg-gradient-to-t from-black/75 to-transparent p-1.5 pt-6 opacity-100 transition md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100">
+              <button type="button" disabled={i === 0} onClick={() => move(i, i - 1)} className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-white/30 disabled:opacity-30" aria-label="←"><Icon name="arrow" className="h-3.5 w-3.5 rotate-180" /></button>
+              <button type="button" onClick={() => onChange(value.filter((_, k) => k !== i))} className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-red-500/80" aria-label="remove"><Icon name="trash" className="h-3.5 w-3.5" /></button>
+              <button type="button" disabled={i === value.length - 1} onClick={() => move(i, i + 1)} className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-white/30 disabled:opacity-30" aria-label="→"><Icon name="arrow" className="h-3.5 w-3.5" /></button>
             </div>
           </div>
         ))}
@@ -34,43 +109,18 @@ export function ImageUploader({ value, onChange, folder, labels, max = 12 }: { v
           <button
             type="button"
             onClick={() => input.current?.click()}
-            disabled={busy}
-            className="flex aspect-[3/4] flex-col items-center justify-center gap-2 rounded-md border border-dashed border-black/15 text-xs text-black/50 transition hover:border-[#B08D57] hover:text-[#B08D57] disabled:opacity-50 dark:border-white/20 dark:text-white/50"
+            disabled={busy > 0}
+            className="flex aspect-[3/4] flex-col items-center justify-center gap-2 rounded-md border border-dashed border-black/20 p-3 text-center text-xs text-black/55 transition hover:border-[#B08D57] hover:bg-[#B08D57]/5 hover:text-[#8A6A33] disabled:opacity-60 dark:border-white/20 dark:text-white/55"
           >
-            <Icon name="upload" className="h-5 w-5" />
-            {busy ? labels.uploading : labels.upload}
+            {busy > 0 ? <span className="h-5 w-5 animate-spin rounded-full border-2 border-current border-t-transparent" /> : <Icon name="upload" className="h-5 w-5" />}
+            <span className="font-medium">{busy > 0 ? `${labels.uploading} ${busy}` : labels.upload}</span>
+            {busy === 0 && labels.dropHere && <span className="hidden text-[10px] leading-snug opacity-70 md:block">{labels.dropHere}</span>}
           </button>
         )}
       </div>
-      <input
-        ref={input}
-        type="file"
-        accept="image/jpeg,image/png,image/webp,image/avif"
-        multiple
-        hidden
-        onChange={async (e) => {
-          const files = Array.from(e.target.files ?? []).slice(0, max - value.length);
-          e.target.value = "";
-          if (!files.length) return;
-          setBusy(true);
-          setError("");
-          const sb = supabaseBrowser();
-          const urls: string[] = [];
-          for (const f of files) {
-            if (f.size > 10 * 1024 * 1024) continue;
-            const ext = (f.name.split(".").pop() ?? "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-            const path = `${folder}/${crypto.randomUUID()}.${ext}`;
-            const { error } = await sb.storage.from("media").upload(path, f, { contentType: f.type, cacheControl: "31536000" });
-            if (error) setError(error.message);
-            else urls.push(sb.storage.from("media").getPublicUrl(path).data.publicUrl);
-          }
-          onChange([...value, ...urls]);
-          setBusy(false);
-        }}
-      />
-      <p className="mt-2 text-xs text-black/45 dark:text-white/45">{labels.help}</p>
-      {error && <p className="mt-2 text-xs text-red-700">{error}</p>}
-      <span className={`${btnGhost} hidden`} />
+      <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden onChange={(e) => { const fs = Array.from(e.target.files ?? []); e.target.value = ""; void upload(fs); }} />
+      {labels.help && <p className="mt-3 text-xs leading-relaxed text-black/50 dark:text-white/50">{labels.help}</p>}
+      {error && <p className="mt-2 text-xs text-red-700 dark:text-red-300">{error}</p>}
     </div>
   );
 }

@@ -15,14 +15,14 @@ type Method = "pl" | "eu" | "pickup";
 export function CheckoutForm({ shipping, payment, initial }: { shipping: Shipping; payment: Payment; initial: Record<string, string> }) {
   const t = useTranslations("Checkout");
   const locale = useLocale();
-  const { items, currency, clear, remove } = useBag();
+  const { items, currency, clear, remove, priceOf, itemPrice } = useBag();
   const [method, setMethod] = useState<Method>(initial.country && !/pol|pl/i.test(initial.country) ? "eu" : "pl");
   const [pending, start] = useTransition();
   const [error, setError] = useState("");
   const [done, setDone] = useState<{ number: number; total: number } | null>(null);
 
-  const subtotal = items.reduce((s, i) => s + (currency === "EUR" ? i.priceEur : i.price), 0);
-  const rate = (pln: number) => (currency === "EUR" ? Math.round(pln / 4.3) : pln);
+  const subtotal = items.reduce((s, i) => s + itemPrice(i), 0);
+  const rate = priceOf;
   const ship = method === "pickup" || subtotal >= rate(shipping.free_over) ? 0 : rate(method === "eu" ? shipping.eu : shipping.pl);
   const money = (n: number) => formatMoney(n, currency, locale);
 
@@ -121,7 +121,7 @@ export function CheckoutForm({ shipping, payment, initial }: { shipping: Shippin
                 <p className="truncate font-display">{i.title}</p>
                 <button type="button" onClick={() => remove(i.id)} className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{t("remove")}</button>
               </div>
-              <p className="font-mono text-sm">{money(currency === "EUR" ? i.priceEur : i.price)}</p>
+              <p className="font-mono text-sm">{money(itemPrice(i))}</p>
             </li>
           ))}
         </ul>

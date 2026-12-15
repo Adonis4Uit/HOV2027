@@ -20,7 +20,11 @@
     "readings": "Pełne odczyty",
     "login": "Zaloguj się",
     "myAccount": "Moje konto",
-    "admin": "Admin"
+    "admin": "Admin",
+    "language": "Język",
+    "currency": "Waluta",
+    "light": "Jasny",
+    "dark": "Ciemny"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -456,7 +460,12 @@
       "lead": "Butik jest na chwilę zamknięty, przygotowujemy kolejne rzeczy. Niebo jest jednak otwarte: odczytaj swoją Matrycę, liczby i Journal.",
       "matrix": "Odczytaj Matrycę",
       "journal": "Journal"
-    }
+    },
+    "sortOld": "Najstarsze",
+    "sortYoung": "Najnowsza epoka",
+    "searchPh": "Szukaj tkaniny, koloru, miasta…",
+    "price": "Cena",
+    "onlyNew": "Tylko nowości"
   },
   "Guide": {
     "metaTitle": "Przewodnik Wenus · Dwanaście Wenus, dwanaście garderób",
@@ -653,7 +662,9 @@
       "kicker": "Konto",
       "title": "Wybierz nowe hasło",
       "lead": ""
-    }
+    },
+    "language": "Język",
+    "languageHint": "Dla strony i wszystkich e-maili, które wysyłamy. Możesz go zmienić w każdej chwili na swoim koncie."
   },
   "Account": {
     "kicker": "Twoje konto",
@@ -765,7 +776,7 @@
       "postcode": "Kod pocztowy",
       "city": "Miasto",
       "country": "Kraj",
-      "language": "Język e-maili",
+      "language": "Język strony i e-maili",
       "newsletter": "Listy od Wenus (newsletter)",
       "save": "Zapisz",
       "saving": "Zapisuję…",

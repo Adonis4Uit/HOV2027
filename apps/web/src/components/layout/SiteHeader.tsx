@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { CurrencySwitch } from "./CurrencySwitch";
 import { HeaderActions } from "./HeaderActions";
 import { LocaleSwitch } from "./LocaleSwitch";
+import { PrefsMenu } from "./PrefsMenu";
 import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -19,8 +20,8 @@ export async function SiteHeader({ shopEnabled = true }: { shopEnabled?: boolean
   ];
   return (
     <header className="sticky top-0 z-50 border-b border-hairline bg-bg/85 backdrop-blur-md">
-      <div className="mx-auto grid h-[var(--hov-header-h)] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-6">
-        <div className="flex items-center gap-6">
+      <div className="mx-auto grid h-[var(--hov-header-h)] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6">
+        <div className="flex items-center gap-1.5 sm:gap-6">
           <MobileMenu
             items={nav}
             secondary={[
@@ -34,6 +35,7 @@ export async function SiteHeader({ shopEnabled = true }: { shopEnabled?: boolean
             closeLabel={t("close")}
             footnote={t("menuNote")}
           />
+          <PrefsMenu className="md:hidden" />
           <nav className="hidden gap-7 lg:flex">
             {nav.map((it) => (
               <Link
@@ -48,16 +50,16 @@ export async function SiteHeader({ shopEnabled = true }: { shopEnabled?: boolean
         </div>
 
         <Link href="/" aria-label="House of Venus" className="group block transition-opacity hover:opacity-80">
-          <Logo className="h-[34px] w-auto sm:h-[40px]" />
+          <Logo className="h-[30px] w-auto sm:h-[40px]" />
         </Link>
 
-        <div className="flex items-center justify-end gap-3 sm:gap-5">
+        <div className="flex items-center justify-end gap-2 sm:gap-5">
           <div className="hidden items-center gap-5 md:flex">
             <LocaleSwitch />
             <span className="h-3 w-px bg-hairline" />
             <CurrencySwitch />
           </div>
-          <ThemeToggle labels={{ light: t("themeLight"), dark: t("themeDark") }} />
+          <span className="hidden md:contents"><ThemeToggle labels={{ light: t("themeLight"), dark: t("themeDark") }} /></span>
 <HeaderActions />
         </div>
       </div>

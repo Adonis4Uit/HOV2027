@@ -11,8 +11,7 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { forSign } from "@/lib/catalog";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
-import { GUIDE_LOOKS, GUIDE_STILLS, ORACLE_CARDS } from "@/lib/imagery";
-import { VENUS_PORTRAITS } from "@/lib/media";
+import { getSiteImages, ph } from "@/lib/site-media";
 import { PALETTES } from "@/lib/style";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
@@ -35,6 +34,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
   const { locale, sign } = await params;
   if (!isSign(sign)) notFound();
   setRequestLocale(locale);
+  const { looks: GUIDE_LOOKS, stills: GUIDE_STILLS, oracle: ORACLE_CARDS, portraits: VENUS_PORTRAITS } = await getSiteImages();
   const t = await getTranslations("Guide");
   const tp = await getTranslations("Shop.product");
   const tStyle = await getTranslations("Style");
@@ -77,7 +77,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
           </div>
           <div className="relative col-span-12 aspect-[4/5] md:col-span-6 md:aspect-auto md:min-h-[88vh]">
             <div className="absolute inset-0 overflow-hidden" data-reveal="curtain">
-              <Image src={GUIDE_LOOKS[sign]!} alt={tStyle(`${sign}.archetype`)} fill preload placeholder="blur" sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top" />
+              <Image src={GUIDE_LOOKS[sign]!} alt={tStyle(`${sign}.archetype`)} fill preload placeholder={ph(GUIDE_LOOKS[sign]!)} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top" />
             </div>
             <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0D] via-transparent to-transparent md:via-[#0C0B0D]/10" />
           </div>
@@ -109,10 +109,10 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
         </div>
         <div className="col-span-12 grid grid-cols-2 gap-4 md:col-span-6 md:col-start-7">
           <div className="relative col-span-2 aspect-square overflow-hidden" data-reveal="curtain">
-            <Image src={GUIDE_STILLS[sign]!} alt="" fill placeholder="blur" sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+            <Image src={GUIDE_STILLS[sign]!} alt="" fill placeholder={ph(GUIDE_STILLS[sign]!)} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </div>
           <div className="relative aspect-[3/4] overflow-hidden" data-reveal="curtain" style={{ ["--rd" as string]: "120ms" }}>
-            <Image src={VENUS_PORTRAITS[sign]!} alt="" fill placeholder="blur" sizes="25vw" className="object-cover" />
+            <Image src={VENUS_PORTRAITS[sign]!} alt="" fill placeholder={ph(VENUS_PORTRAITS[sign]!)} sizes="25vw" className="object-cover" />
           </div>
           <div className="flex flex-col justify-end gap-3 border border-hairline p-5">
             {PALETTES[sign].map((hex) => (

@@ -7,7 +7,8 @@ import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { destinyMatrix, type MatrixPointKey } from "@/lib/numerology";
 import { supabaseBrowser } from "@/lib/supabase/client";
-import { arcanum, pickLang } from "@/lib/tarot";
+import { pickLang } from "@/lib/tarot";
+import { useOracle } from "./OracleProvider";
 import { ArcanumCard } from "./ArcanumCard";
 import { MatrixDiagram } from "./MatrixDiagram";
 
@@ -16,6 +17,7 @@ const ALL: MatrixPointKey[] = ["core", "personality", "talent", "material", "kar
 
 export function MatrixExperience() {
   const t = useTranslations("Matrix");
+  const { arcanum } = useOracle();
   const lang = pickLang(useLocale());
   const params = useSearchParams();
   const { user } = useAuth();

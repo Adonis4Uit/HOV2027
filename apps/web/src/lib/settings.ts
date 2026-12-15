@@ -5,6 +5,7 @@ export type ReadingKind = "matrix" | "astral" | "numerology" | "complete";
 export type ReadingPrices = Record<ReadingKind, { PLN: number; EUR: number }>;
 export type Shipping = { pl: number; eu: number; free_over: number };
 export type Contact = { email: string; phone: string; address: string; instagram: string; pinterest: string; tiktok: string; facebook: string };
+export type Fx = { mode: "auto" | "manual"; eur_pln: number; source: string; updated_at: string | null };
 export type Payment = { iban: string; holder: string; blik_phone: string; note: string };
 
 export type SiteSettings = {
@@ -15,6 +16,7 @@ export type SiteSettings = {
   payment: Payment;
   contact: Contact;
   paymentMethods: string[];
+  fx: Fx;
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -28,6 +30,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   },
   shipping: { pl: 25, eu: 60, free_over: 1500 },
   payment: { iban: "", holder: "House of Venus", blik_phone: "", note: "" },
+  fx: { mode: "auto", eur_pln: 4.3, source: "default", updated_at: null },
   paymentMethods: ["Visa", "Mastercard", "BLIK", "Przelewy24", "PayPal", "Apple Pay", "Google Pay"],
   contact: { email: "hello@houseofvenus.pl", phone: "", address: "Kraków, Polska", instagram: "", pinterest: "", tiktok: "", facebook: "" },
 };
@@ -44,6 +47,7 @@ export async function getSettings(): Promise<SiteSettings> {
       readingPrices: { ...DEFAULT_SETTINGS.readingPrices, ...((m.reading_prices as ReadingPrices) ?? {}) },
       shipping: { ...DEFAULT_SETTINGS.shipping, ...((m.shipping as Shipping) ?? {}) },
       payment: { ...DEFAULT_SETTINGS.payment, ...((m.payment as Payment) ?? {}) },
+      fx: { ...DEFAULT_SETTINGS.fx, ...((m.fx as Fx) ?? {}), eur_pln: Number((m.fx as Fx)?.eur_pln) || DEFAULT_SETTINGS.fx.eur_pln },
       paymentMethods: Array.isArray(m.payment_methods) ? (m.payment_methods as string[]) : DEFAULT_SETTINGS.paymentMethods,
       contact: { ...DEFAULT_SETTINGS.contact, ...((m.contact as Contact) ?? {}) },
     };
@@ -51,3 +55,6 @@ export async function getSettings(): Promise<SiteSettings> {
     return DEFAULT_SETTINGS;
   }
 }
+
+/** Euro price from the PLN price at the official rate (rounded like the database does). */
+export const toEur = (pln: number, rate: number) => Math.round(pln / rate);

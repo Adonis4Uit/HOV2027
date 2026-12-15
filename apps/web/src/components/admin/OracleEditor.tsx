@@ -1,0 +1,204 @@
+"use client";
+import Image from "next/image";
+import { useState, useTransition } from "react";
+import { Icon } from "@/components/icons/Icon";
+import { Link, useRouter } from "@/i18n/navigation";
+import { saveContent } from "@/lib/actions/admin";
+import type { AdminDict } from "@/lib/admin-i18n";
+import { cn } from "@/lib/cn";
+import { NUMBERS } from "@/lib/numbers";
+import { ARCANA, placeholderFor, type Lang } from "@/lib/tarot";
+import { ImageUploader } from "./ImageUploader";
+import { btnGhost, btnPrimary, Card, Field, inputClass, textareaClass } from "./ui";
+
+const LANGS: Lang[] = ["pl", "en", "it"];
+type T = Record<Lang, string>;
+type Patch = Record<string, unknown>;
+
+/** Venus Tarot and numbers: images, names and meanings in three languages, over the built-in texts. */
+export function OracleEditor({ patches, d }: { patches: Record<string, Patch>; d: AdminDict }) {
+  const t = d.oracle;
+  const [tab, setTab] = useState<"tarot" | "numbers" | "matrix">("tarot");
+  const [card, setCard] = useState(1);
+  const [num, setNum] = useState(6);
+  return (
+    <div className="space-y-4">
+      <div className="flex gap-1 rounded-full bg-black/5 p-1 text-sm sm:w-fit dark:bg-white/10">
+        {(["tarot", "numbers", "matrix"] as const).map((k) => (
+          <button key={k} type="button" onClick={() => setTab(k)} className={cn("flex-1 rounded-full px-4 py-1.5 transition sm:flex-none", tab === k ? "bg-white shadow-sm dark:bg-[#2A272E]" : "text-black/55 dark:text-white/55")}>{t[k]}</button>
+        ))}
+      </div>
+
+      {tab === "tarot" && (
+        <>
+          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2" data-lenis-prevent>
+            {ARCANA.map((a) => {
+              const p = patches[`tarot.${a.n}`];
+              const img = (p?.image as string) || a.image;
+              return (
+                <button key={a.n} type="button" onClick={() => setCard(a.n)} className={cn("relative aspect-[2/3] w-16 shrink-0 overflow-hidden rounded-md ring-2 transition", card === a.n ? "ring-[#B08D57]" : "ring-transparent opacity-70 hover:opacity-100")}>
+                  <Image src={img} alt="" fill sizes="64px" placeholder={placeholderFor(img)} className="object-cover" />
+                  <span className="absolute inset-x-0 bottom-0 bg-black/60 font-mono text-[9px] text-white">{a.numeral}</span>
+                  {p && <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-[#C6A15B]" />}
+                </button>
+              );
+            })}
+          </div>
+          <TarotForm key={card} n={card} patch={patches[`tarot.${card}`] ?? {}} d={d} />
+        </>
+      )}
+
+      {tab === "numbers" && (
+        <>
+          <div className="flex flex-wrap gap-2">
+            {Object.keys(NUMBERS).map((k) => (
+              <button key={k} type="button" onClick={() => setNum(Number(k))} className={cn("relative h-11 w-11 rounded-full border font-display text-lg transition", num === Number(k) ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>
+                {k}
+                {patches[`number.${k}`] && <span className="absolute top-0 right-0 h-2 w-2 rounded-full bg-[#C6A15B]" />}
+              </button>
+            ))}
+          </div>
+          <NumberForm key={num} n={num} patch={patches[`number.${num}`] ?? {}} d={d} />
+        </>
+      )}
+
+      {tab === "matrix" && (
+        <Card>
+          <p className="text-sm leading-relaxed text-black/65 dark:text-white/65">{t.matrixHelp}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {["Matrix", "Tarot", "Numerology", "Readings"].map((ns) => (
+              <Link key={ns} href={`/admin/content?ns=${ns}`} className={btnGhost}><Icon name="edit" className="h-4 w-4" /> {ns}</Link>
+            ))}
+          </div>
+        </Card>
+      )}
+    </div>
+  );
+}
+
+function useSave(key: string, d: AdminDict) {
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  const [msg, setMsg] = useState("");
+  const save = (value: Patch | null) =>
+    start(async () => {
+      const r = await saveContent(key, value);
+      setMsg(r.ok ? d.common.saved : `${d.common.error} (${r.error})`);
+      if (r.ok) router.refresh();
+    });
+  return { pending, msg, save };
+}
+
+/** Keeps only the languages that differ from the built-in text. */
+const diff = (base: T, v: T) => {
+  const o: Partial<T> = {};
+  for (const l of LANGS) if (v[l].trim() && v[l].trim() !== base[l]) o[l] = v[l].trim();
+  return Object.keys(o).length ? o : undefined;
+};
+const pick = (base: T, p: unknown): T => ({ ...base, ...((p as Partial<T>) ?? {}) });
+
+function TarotForm({ n, patch, d }: { n: number; patch: Patch; d: AdminDict }) {
+  const t = d.oracle;
+  const a = ARCANA[n - 1]!;
+  const { pending, msg, save } = useSave(`tarot.${n}`, d);
+  const [image, setImage] = useState<string[]>(patch.image ? [patch.image as string] : []);
+  const [v, setV] = useState({
+    name: pick(a.name, patch.name),
+    title: pick(a.title, patch.title),
+    style: pick(a.style, patch.style),
+    shadow: pick(a.shadow, patch.shadow),
+    keywords: Object.fromEntries(LANGS.map((l) => [l, ((patch.keywords as Record<Lang, string[]>)?.[l] ?? a.keywords[l]).join(", ")])) as T,
+  });
+  const field = (k: "name" | "title" | "style" | "shadow" | "keywords", l: Lang, multiline = false) => {
+    const base = k === "keywords" ? a.keywords[l].join(", ") : a[k][l];
+    const P = { value: v[k][l], placeholder: base, onChange: (e: { target: { value: string } }) => setV({ ...v, [k]: { ...v[k], [l]: e.target.value } }) };
+    return multiline ? <textarea rows={3} {...P} className={textareaClass} /> : <input {...P} className={inputClass} />;
+  };
+  const submit = () => {
+    const kw: Partial<Record<Lang, string[]>> = {};
+    for (const l of LANGS) {
+      const list = v.keywords[l].split(",").map((x) => x.trim()).filter(Boolean);
+      if (list.join(", ") !== a.keywords[l].join(", ") && list.length) kw[l] = list.slice(0, 3);
+    }
+    const out: Patch = {};
+    if (image[0]) out.image = image[0];
+    for (const k of ["name", "title", "style", "shadow"] as const) {
+      const x = diff(a[k], v[k]);
+      if (x) out[k] = x;
+    }
+    if (Object.keys(kw).length) out.keywords = kw;
+    save(Object.keys(out).length ? out : null);
+  };
+  return (
+    <div className="grid gap-4 xl:grid-cols-[260px_minmax(0,1fr)]">
+      <Card title={`${a.numeral} · ${t.image}`}>
+        <div className="relative mx-auto mb-4 aspect-[2/3] w-40 overflow-hidden rounded-lg">
+          <Image src={image[0] || a.image} alt="" fill sizes="160px" placeholder={placeholderFor(image[0] || a.image)} className="object-cover" />
+        </div>
+        <ImageUploader value={image} onChange={setImage} folder="tarot" max={1} labels={{ upload: d.common.upload, uploading: d.common.uploading, help: "2:3" }} />
+      </Card>
+      <Card>
+        <div className="space-y-6">
+          {LANGS.map((l) => (
+            <fieldset key={l} className="grid gap-4 sm:grid-cols-2">
+              <legend className="mb-2 text-xs font-semibold tracking-wider uppercase">{l}</legend>
+              <Field label={t.name}>{field("name", l)}</Field>
+              <Field label={t.cardTitle}>{field("title", l)}</Field>
+              <Field label={t.style} className="sm:col-span-2">{field("style", l, true)}</Field>
+              <Field label={t.shadow}>{field("shadow", l)}</Field>
+              <Field label={t.keywords}>{field("keywords", l)}</Field>
+            </fieldset>
+          ))}
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" disabled={pending} onClick={submit} className={btnPrimary}><Icon name="check" className="h-4 w-4" /> {pending ? d.common.saving : d.common.save}</button>
+            {Object.keys(patch).length > 0 && <button type="button" disabled={pending} onClick={() => save(null)} className={btnGhost}>{t.resetAll}</button>}
+            {msg && <span className="text-sm text-[#8A6A33] dark:text-[#C6A15B]">{msg}</span>}
+          </div>
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+function NumberForm({ n, patch, d }: { n: number; patch: Patch; d: AdminDict }) {
+  const t = d.oracle;
+  const base = NUMBERS[n]!;
+  const { pending, msg, save } = useSave(`number.${n}`, d);
+  const [v, setV] = useState({ title: pick(base.title, patch.title), essence: pick(base.essence, patch.essence), style: pick(base.style, patch.style) });
+  const labels = { title: t.numTitle, essence: t.essence, style: t.style };
+  return (
+    <Card title={`${n}`}>
+      <div className="space-y-6">
+        {LANGS.map((l) => (
+          <fieldset key={l} className="grid gap-4 sm:grid-cols-3">
+            <legend className="mb-2 text-xs font-semibold tracking-wider uppercase">{l}</legend>
+            {(["title", "essence", "style"] as const).map((k) => (
+              <Field key={k} label={labels[k]}>
+                <textarea rows={k === "title" ? 1 : 3} value={v[k][l]} placeholder={base[k][l]} onChange={(e) => setV({ ...v, [k]: { ...v[k], [l]: e.target.value } })} className={textareaClass} />
+              </Field>
+            ))}
+          </fieldset>
+        ))}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            disabled={pending}
+            onClick={() => {
+              const out: Patch = {};
+              for (const k of ["title", "essence", "style"] as const) {
+                const x = diff(base[k], v[k]);
+                if (x) out[k] = x;
+              }
+              save(Object.keys(out).length ? out : null);
+            }}
+            className={btnPrimary}
+          >
+            <Icon name="check" className="h-4 w-4" /> {pending ? d.common.saving : d.common.save}
+          </button>
+          {Object.keys(patch).length > 0 && <button type="button" disabled={pending} onClick={() => save(null)} className={btnGhost}>{t.resetAll}</button>}
+          {msg && <span className="text-sm text-[#8A6A33] dark:text-[#C6A15B]">{msg}</span>}
+        </div>
+      </div>
+    </Card>
+  );
+}

@@ -5,6 +5,8 @@ import { ProductEditor } from "@/components/admin/ProductEditor";
 import { PageHead } from "@/components/admin/ui";
 import { Link } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
+import { getSettings } from "@/lib/settings";
+import { getCategories, categoryLabel } from "@/lib/categories";
 import type { ProductInput } from "@/lib/actions/admin";
 import { SIGNS } from "@hov/astro/zodiac";
 
@@ -27,7 +29,7 @@ export default async function EditProduct({ params }: { params: Promise<{ locale
     <>
       <Link href="/admin/products" className="mb-4 inline-block text-xs text-black/50 hover:text-black dark:text-white/50">← {d.products.title}</Link>
       <PageHead title={data.title} lead={d.products.editTitle} />
-      <ProductEditor d={d} initial={initial} signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))} />
+      <ProductEditor eurRate={(await getSettings()).fx.eur_pln} categories={(await getCategories()).map((c) => ({ slug: c.slug, label: categoryLabel(c, c.slug, locale) + (c.visible ? "" : " · —") }))} d={d} initial={initial} signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))} />
     </>
   );
 }

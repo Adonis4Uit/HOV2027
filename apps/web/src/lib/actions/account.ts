@@ -1,6 +1,7 @@
 "use server";
 import { computeChart } from "@hov/astro";
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { cityById } from "@/lib/cities";
 import { createClient } from "@/lib/supabase/server";
 
@@ -77,5 +78,16 @@ export async function cancelMyOrder(orderId: string): Promise<Result> {
   if (error) return { ok: false, error: "cancel" };
   revalidatePath("/[locale]/account", "layout");
   revalidatePath("/[locale]/shop", "layout");
+  return { ok: true };
+}
+
+/** Saves the preferred language (site, dashboard and e-mails) and remembers it in this browser. */
+export async function setMyLocale(locale: string): Promise<Result> {
+  if (!["pl", "en", "it"].includes(locale)) return { ok: false, error: "locale" };
+  const { supabase, user } = await me();
+  if (!user) return { ok: false, error: "auth" };
+  const { error } = await supabase.from("profiles").update({ locale }).eq("id", user.id);
+  if (error) return { ok: false, error: "save" };
+  (await cookies()).set("NEXT_LOCALE", locale, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
   return { ok: true };
 }

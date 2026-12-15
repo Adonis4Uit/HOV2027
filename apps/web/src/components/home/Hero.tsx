@@ -1,6 +1,7 @@
 import { SIGNS, type Sign } from "@hov/astro";
 import { getTranslations } from "next-intl/server";
 import { venusNow } from "@/lib/transit";
+import { getSiteImages } from "@/lib/site-media";
 import { HeroInteractive } from "./HeroInteractive";
 
 export async function Hero() {
@@ -10,6 +11,7 @@ export async function Hero() {
   const sIn = await getTranslations("SignsIn");
   const d = await getTranslations("SignDNA");
   const v = venusNow();
+  const img = await getSiteImages();
   const labels = Object.fromEntries(SIGNS.map((k) => [k, s(k)])) as Record<Sign, string>;
   const inLabels = Object.fromEntries(SIGNS.map((k) => [k, sIn(k)])) as Record<Sign, string>;
   const dna = Object.fromEntries(SIGNS.map((k) => [k, d(k)])) as Record<Sign, string>;
@@ -22,6 +24,7 @@ export async function Hero() {
   const more = tHome.raw("heroMore") as React.ComponentProps<typeof HeroInteractive>["more"];
   return (
     <HeroInteractive
+      image={{ src: img.hero, alt: img.heroAlt }}
       more={more}
       t={strings}
       labels={labels}

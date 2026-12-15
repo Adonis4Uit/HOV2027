@@ -4,7 +4,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/icons/Icon";
-import { ARCANA, pickLang, type Arcanum } from "@/lib/tarot";
+import { pickLang, type Arcanum } from "@/lib/tarot";
+import { useOracle } from "./OracleProvider";
 import { ArcanumCard } from "./ArcanumCard";
 
 function Detail({ a, onClose }: { a: Arcanum; onClose: () => void }) {
@@ -43,6 +44,7 @@ function Detail({ a, onClose }: { a: Arcanum; onClose: () => void }) {
 /** Card of the day (same for everyone on a given date), a draw, and the whole deck. */
 export function TarotDeck() {
   const t = useTranslations("Tarot");
+  const { arcana: ARCANA } = useOracle();
   const lang = pickLang(useLocale());
   const [open, setOpen] = useState<Arcanum | null>(null);
   const [drawn, setDrawn] = useState<Arcanum | null>(null);

@@ -1,8 +1,8 @@
 import { defineRouting } from "next-intl/routing";
 
-/** Italian is ready: add "it" here once messages/it.json is translated. */
+/** Polish is the house language; English and Italian follow. The visitor's choice is kept in the NEXT_LOCALE cookie. */
 export const routing = defineRouting({
-  locales: ["en", "pl"],
-  defaultLocale: "en",
+  locales: ["pl", "en", "it"],
+  defaultLocale: "pl",
   localePrefix: "always",
 });

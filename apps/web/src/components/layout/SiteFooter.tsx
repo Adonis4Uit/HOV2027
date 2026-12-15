@@ -5,6 +5,7 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import type { Contact } from "@/lib/settings";
 import { NewsletterForm } from "./NewsletterForm";
+import { PaymentMarks } from "./PaymentMarks";
 
 /** The twelve glyphs turning slowly around the house mark: the footer's signature. */
 function ZodiacSeal() {
@@ -101,13 +102,7 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
       <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 border-t border-hairline px-6 py-6 lg:flex-row">
         <span className="font-mono text-[10px] tracking-wider text-muted uppercase">© {new Date().getFullYear()} House of Venus · houseofvenus.pl</span>
         {shopEnabled && paymentMethods.length > 0 && (
-          <ul aria-label={t("payments")} className="flex flex-wrap items-center justify-center gap-1.5">
-            {paymentMethods.map((m) => (
-              <li key={m} className="flex h-6 items-center rounded-[3px] border border-hairline bg-bg px-2 text-[9px] font-semibold tracking-[0.08em] text-ink/80 uppercase">
-                {m}
-              </li>
-            ))}
-          </ul>
+          <PaymentMarks methods={paymentMethods} label={t("payments")} />
         )}
         <span className="font-mono text-[10px] tracking-wider text-muted uppercase">{t("shipsTo")}</span>
       </div>

@@ -1,0 +1,30 @@
+import { applyNumberPatches, type NumberMeaning, type NumberPatch } from "./numbers";
+import { createPublicClient } from "./supabase/public";
+import { applyArcanaPatches, type Arcanum, type ArcanumPatch } from "./tarot";
+
+export type OracleData = { arcana: Arcanum[]; numbers: Record<number, NumberMeaning> };
+
+/** The tarot deck and number meanings with every edit made in the dashboard applied. */
+export async function getOracle(): Promise<OracleData> {
+  const tarot: Record<number, ArcanumPatch> = {};
+  const nums: Record<number, NumberPatch> = {};
+  try {
+    const { data } = await createPublicClient().from("site_content").select("key, value").or("key.like.tarot.%,key.like.number.%");
+    for (const r of data ?? []) {
+      const [kind, id] = String(r.key).split(".");
+      if (kind === "tarot") tarot[Number(id)] = r.value as ArcanumPatch;
+      if (kind === "number") nums[Number(id)] = r.value as NumberPatch;
+    }
+  } catch {
+    /* built-in deck */
+  }
+  return { arcana: applyArcanaPatches(tarot), numbers: applyNumberPatches(nums) };
+}
+
+/** Lookup helpers over the edited deck, for server pages. */
+export async function getOracleHelpers() {
+  const { arcanumIn } = await import("./tarot");
+  const { meaningIn } = await import("./numbers");
+  const o = await getOracle();
+  return { ...o, arcanum: (n: number) => arcanumIn(o.arcana, n), meaning: (n: number) => meaningIn(o.numbers, n) };
+}

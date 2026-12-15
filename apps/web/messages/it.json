@@ -20,7 +20,11 @@
     "readings": "Letture approfondite",
     "login": "Accedi",
     "myAccount": "Il mio account",
-    "admin": "Admin"
+    "admin": "Admin",
+    "language": "Lingua",
+    "currency": "Valuta",
+    "light": "Chiaro",
+    "dark": "Scuro"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -456,7 +460,12 @@
       "lead": "La boutique è chiusa per un momento mentre prepariamo i prossimi capi. Intanto il cielo è aperto: leggi la tua Matrice, i tuoi numeri e il Journal.",
       "matrix": "Leggi la tua Matrice",
       "journal": "Il Journal"
-    }
+    },
+    "sortOld": "Più antichi",
+    "sortYoung": "Epoca più recente",
+    "searchPh": "Cerca tessuto, colore, città…",
+    "price": "Prezzo",
+    "onlyNew": "Solo novità"
   },
   "Guide": {
     "metaTitle": "La guida di Venere · Dodici Veneri, dodici guardaroba",
@@ -653,7 +662,9 @@
       "kicker": "Account",
       "title": "Scegli una nuova password",
       "lead": ""
-    }
+    },
+    "language": "Lingua",
+    "languageHint": "Per il sito e per ogni e-mail che ti inviamo. Puoi cambiarla in qualsiasi momento dal tuo account."
   },
   "Account": {
     "kicker": "Il tuo account",
@@ -765,7 +776,7 @@
       "postcode": "CAP",
       "city": "Città",
       "country": "Paese",
-      "language": "Lingua delle email",
+      "language": "Lingua del sito e delle e-mail",
       "newsletter": "Lettere di Venere (newsletter)",
       "save": "Salva",
       "saving": "Salvataggio…",

@@ -7,13 +7,14 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { meaning } from "@/lib/numbers";
 import { NUMBER_PLANET, numerology, reduce, SIGN_NUMBER } from "@/lib/numerology";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { pickLang } from "@/lib/tarot";
+import { useOracle } from "./OracleProvider";
 
 export function NumerologyExperience({ signNames }: { signNames: Record<string, string> }) {
   const t = useTranslations("Numerology");
+  const { meaning } = useOracle();
   const lang = pickLang(useLocale());
   const params = useSearchParams();
   const { user, profile } = useAuth();

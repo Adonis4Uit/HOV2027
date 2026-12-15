@@ -2,7 +2,7 @@ import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import type { StaticImageData } from "next/image";
 import { getTranslations } from "next-intl/server";
 import { signNames } from "@/lib/i18n-helpers";
-import { ORACLE_CARDS } from "@/lib/imagery";
+import { getSiteImages } from "@/lib/site-media";
 import { DailyOracle } from "./DailyOracle";
 
 /** The day's card is the same for everyone on a given date (Warsaw time). */
@@ -16,7 +16,7 @@ export async function HomeOracle() {
   const archetypes = Object.fromEntries(SIGNS.map((k) => [k, st(`${k}.archetype`)])) as Record<Sign, string>;
   return (
     <DailyOracle
-      cards={ORACLE_CARDS as Record<Sign, StaticImageData>}
+      cards={(await getSiteImages()).oracle as Record<Sign, StaticImageData>}
       daily={daily}
       signs={signs}
       signsIn={signsIn}

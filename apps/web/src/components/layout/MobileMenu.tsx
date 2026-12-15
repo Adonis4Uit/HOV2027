@@ -5,8 +5,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { cn } from "@/lib/cn";
-import { CurrencySwitch } from "./CurrencySwitch";
-import { LocaleSwitch } from "./LocaleSwitch";
+import { PrefsPanel } from "./PrefsMenu";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
@@ -78,7 +77,8 @@ export function MobileMenu({
               open ? "visible opacity-100" : "invisible opacity-0",
             )}
           >
-            <nav className="flex flex-col px-6 pt-6">
+            <PrefsPanel className="border-b border-hairline px-6 pt-5 pb-5" />
+            <nav className="flex flex-col px-6 pt-2">
               {items.map((it, i) => (
                 <Link
                   key={it.href}
@@ -118,11 +118,7 @@ export function MobileMenu({
               ))}
             </div>
 
-            <div className="mt-auto flex items-center justify-between border-t border-hairline px-6 py-5">
-              <LocaleSwitch />
-              <CurrencySwitch />
-            </div>
-            <p className="px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
+            <p className="mt-auto border-t border-hairline px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
               {footnote}
             </p>
           </div>,

@@ -20,7 +20,11 @@
     "readings": "Deep readings",
     "login": "Sign in",
     "myAccount": "My account",
-    "admin": "Admin"
+    "admin": "Admin",
+    "language": "Language",
+    "currency": "Currency",
+    "light": "Light",
+    "dark": "Dark"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -456,7 +460,12 @@
       "lead": "The boutique is closed for a moment while we prepare the next pieces. Meanwhile the sky is open: read your Matrix, your numbers and the Journal.",
       "matrix": "Read your Matrix",
       "journal": "The Journal"
-    }
+    },
+    "sortOld": "Oldest first",
+    "sortYoung": "Newest era",
+    "searchPh": "Search fabric, colour, city…",
+    "price": "Price",
+    "onlyNew": "New only"
   },
   "Guide": {
     "metaTitle": "The Venus guide · Twelve Venuses, twelve wardrobes",
@@ -653,7 +662,9 @@
       "kicker": "Account",
       "title": "Choose a new password",
       "lead": ""
-    }
+    },
+    "language": "Language",
+    "languageHint": "For the site and for every e-mail we send you. You can change it any time in your account."
   },
   "Account": {
     "kicker": "Your account",
@@ -765,7 +776,7 @@
       "postcode": "Postcode",
       "city": "City",
       "country": "Country",
-      "language": "Language for emails",
+      "language": "Language of the site and e-mails",
       "newsletter": "Letters from Venus (newsletter)",
       "save": "Save",
       "saving": "Saving…",

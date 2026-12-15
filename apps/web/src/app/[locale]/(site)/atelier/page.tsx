@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Icon, type IconName } from "@/components/icons/Icon";
-import { ATELIER_IMAGES } from "@/lib/imagery";
+import { getSiteImages, ph } from "@/lib/site-media";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -17,11 +17,12 @@ export default async function AtelierPage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   const t = await getTranslations("Atelier");
   const steps = t.raw("steps") as { title: string; text: string }[];
+  const { atelier: ATELIER_IMAGES } = await getSiteImages();
   const imgs = [ATELIER_IMAGES.archive, ATELIER_IMAGES.repair, ATELIER_IMAGES.fitting, ATELIER_IMAGES.packaging];
   return (
     <>
       <section className="relative min-h-[80svh] overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
-        <Image src={ATELIER_IMAGES.repair} alt="" fill preload placeholder="blur" sizes="100vw" className="scale-110 object-cover opacity-60" data-parallax="0.12" />
+        <Image src={ATELIER_IMAGES.repair} alt="" fill preload placeholder={ph(ATELIER_IMAGES.repair)} sizes="100vw" className="scale-110 object-cover opacity-60" data-parallax="0.12" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-[#0C0B0D]/40 to-transparent" />
         <div className="relative mx-auto flex min-h-[80svh] max-w-[1440px] flex-col justify-end px-6 pb-16">
           <p className="hov-rise text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{t("kicker")}</p>
@@ -45,7 +46,7 @@ export default async function AtelierPage({ params }: { params: Promise<{ locale
               <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted" data-reveal>{s.text}</p>
             </div>
             <div className="relative col-span-12 aspect-[16/10] overflow-hidden md:col-span-5 md:col-start-8" data-reveal="curtain">
-              <Image src={imgs[i]!} alt="" fill placeholder="blur" sizes="(min-width: 768px) 42vw, 100vw" className="object-cover" />
+              <Image src={imgs[i]!} alt="" fill placeholder={ph(imgs[i]!)} sizes="(min-width: 768px) 42vw, 100vw" className="object-cover" />
             </div>
           </div>
         ))}
