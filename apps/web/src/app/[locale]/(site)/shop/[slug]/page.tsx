@@ -18,6 +18,7 @@ import { getSiteImages, ph } from "@/lib/site-media";
 import { PRODUCT_CREDITS, productImage, unsplashHomeUrl, unsplashProfileUrl } from "@/lib/media";
 import { sectionOn } from "@/lib/settings";
 import { ProductReviews } from "@/components/salon/ProductReviews";
+import { BackLink } from "@/components/ui/BackLink";
 
 export const revalidate = 60;
 
@@ -68,9 +69,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   return (
     <>
       <nav className="mx-auto max-w-[1440px] px-6 pt-8">
-        <Link href="/shop" className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase hover:text-ink">
-          ← {t("product.back")}
-        </Link>
+        <BackLink href="/shop">{t("product.back")}</BackLink>
       </nav>
       <article className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-12 px-6 pt-8">
         <div className="col-span-12 lg:col-span-7">

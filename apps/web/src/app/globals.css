@@ -267,3 +267,12 @@ html[data-bottombar] .hov-dock { bottom: calc(5rem + env(safe-area-inset-bottom)
 .hov-sway { animation: hov-sway 7s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .hov-sway { animation: none; } }
 @keyframes hov-spark { from { opacity: 1; transform: rotate(var(--a)) translateX(0); } to { opacity: 0; transform: rotate(var(--a)) translateX(16px); } }
+.hov-shine::after { content: ""; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); animation: hov-shine 3.4s ease-in-out infinite; pointer-events: none; }
+/* Navigation veil: the Venus orb between header and bottom bar while the next page arrives (NavMotion). */
+.hov-veil { position: fixed; inset: 0; z-index: 44; display: flex; align-items: center; justify-content: center; background: var(--color-bg); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .32s var(--hov-ease), visibility 0s .32s; }
+.hov-veil[data-on] { opacity: 1; visibility: visible; transition: opacity .16s ease-out, visibility 0s; }
+.hov-veil__orb { position: relative; width: 6rem; height: 6rem; transform: scale(.86); opacity: 0; transition: transform .45s var(--hov-ease), opacity .3s; }
+.hov-veil[data-on] .hov-veil__orb { transform: scale(1); opacity: 1; transition-delay: .06s; }
+@media (prefers-reduced-motion: reduce) { .hov-veil, .hov-veil__orb { transition: none; } }
+/* The bottom bar is its own layer: it never moves or blinks while pages change under it. */
+.hov-bottombar { transform: translateZ(0); contain: layout paint; }

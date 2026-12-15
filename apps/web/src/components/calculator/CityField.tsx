@@ -144,8 +144,9 @@ export function CityField({
         />
         {loading && <span className="h-3 w-3 animate-spin rounded-full border border-[#C9A46A] border-t-transparent" aria-hidden />}
         {value && !loading && (
-          <span className="font-mono text-[10px] tracking-widest whitespace-nowrap text-[#C9A46A] uppercase">
-            {value.country} · {value.timeZone.split("/").pop()?.replace(/_/g, " ")}
+          <span title={value.timeZone} className="flex animate-[hov-pop_.4s_ease-out] items-center gap-1.5 text-[11px] whitespace-nowrap text-[#C9A46A]">
+            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><path d="M3 8.5l3 3 7-7" /></svg>
+            {regionName(value.country)}
           </span>
         )}
       </div>

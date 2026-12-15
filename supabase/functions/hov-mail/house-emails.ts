@@ -57,7 +57,7 @@ export type MailVars = {
     tracking?: string | null;
     bank?: { iban?: string; holder?: string; blik?: string; note?: string } | null;
   };
-  reading?: { number: number | string; kind: string; price: number; currency: string };
+  reading?: { number: number | string; kind: string; price: number; currency: string; forName?: string | null; bank?: { iban?: string; holder?: string; blik?: string; note?: string } | null };
   newsletter?: { kicker: string; title: string; italic: string; text: string; button: string; href: string; pieces?: { title: string; meta: string; image: string; href: string }[] };
 };
 
@@ -310,14 +310,15 @@ ${row(L.total, money(o.total, o.currency, l), true)}
 }
 
 function bankBox(p: Palette, v: MailVars, l: Locale): string {
-  const b = v.order?.bank;
+  const b = v.order?.bank ?? v.reading?.bank;
   if (!b || (!b.iban && !b.blik)) return "";
+  const ref = v.order ? `HOV-${v.order.number}` : `HOV-R${v.reading?.number}`;
   const L = LABELS[l];
   const line = (k: string, val: string) => `<tr><td align="left" style="text-align:left;padding:6px 0;font:500 10px/1.4 ${SANS};letter-spacing:2px;text-transform:uppercase;color:${p.muted};">${k}</td><td align="right" style="padding:6px 0;font:500 13px/1.4 ${MONO};color:${p.ink};">${esc(val)}</td></tr>`;
   return `<div style="margin:24px 0 0;padding:20px 22px;background:${p.soft};border-left:3px solid ${p.gold};text-align:left;">
 <div style="font:400 20px/1.2 ${SERIF};color:${p.ink};">${L.transfer}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px;">
-${b.holder ? line(L.holder, b.holder) : ""}${b.iban ? line(L.iban, b.iban) : ""}${line(L.title, `HOV-${v.order?.number}`)}${b.blik ? line(L.blik, b.blik) : ""}
+${b.holder ? line(L.holder, b.holder) : ""}${b.iban ? line(L.iban, b.iban) : ""}${line(L.title, ref)}${b.blik ? line(L.blik, b.blik) : ""}
 </table>${b.note ? `<p style="margin:10px 0 0;font:400 12px/1.6 ${SANS};color:${p.muted};">${esc(b.note)}</p>` : ""}</div>`;
 }
 
@@ -425,6 +426,12 @@ export function renderEmail(kind: Kind, locale: Locale, design: Design, vars: Ma
   if (kind === "reauthentication") extra += codeBox(p, L.code, vars.token || "000000");
   if (kind.startsWith("order_")) extra += orderTable(p, vars, locale);
   if (kind === "order_reserved") extra += bankBox(p, vars, locale);
+  if (kind === "reading_received" && vars.reading) {
+    const r = vars.reading;
+    const line = (k: string, val: string, strong = false) => `<tr><td align="left" style="text-align:left;padding:10px 0;border-bottom:1px solid ${p.line};font:500 10px/1.4 ${SANS};letter-spacing:2px;text-transform:uppercase;color:${p.muted};">${k}</td><td align="right" style="padding:10px 0;border-bottom:1px solid ${p.line};font:${strong ? 600 : 400} ${strong ? 16 : 14}px/1.4 ${strong ? SERIF : SANS};color:${p.ink};">${esc(val)}</td></tr>`;
+    extra += `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:28px 0 0;">${line(L.piece === "Capo" ? "Lettura" : L.piece === "Rzecz" ? "Czytanie" : "Reading", readingLabel(r.kind, locale))}${r.forName ? line(locale === "it" ? "Per" : locale === "pl" ? "Dla" : "For", r.forName) : ""}${line(L.total, money(r.price, r.currency, locale), true)}</table>`;
+    extra += bankBox(p, vars, locale);
+  }
   if (kind === "newsletter") extra += piecesGrid(p, vars);
   const auth = ["signup", "invite", "magiclink", "recovery", "email_change_new", "email_change_current"].includes(kind);
 

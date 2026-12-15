@@ -43,13 +43,15 @@ export async function placeOrder(input: {
 }
 
 /** Orders a paid reading; it unlocks once the team confirms the payment. */
-export async function orderReading(input: { kind: string; currency: "PLN" | "EUR"; subject: Record<string, string> }) {
+export async function orderReading(input: { kind: string; currency: "PLN" | "EUR"; subject: Record<string, string>; email?: string; note?: string }) {
   const supabase = await createClient();
   const { data: u } = await supabase.auth.getUser();
   if (!u.user) return { ok: false as const, error: "auth" };
   const subject = Object.fromEntries(Object.entries(input.subject ?? {}).slice(0, 8).map(([k, v]) => [k.slice(0, 20), String(v).slice(0, 160)]));
-  const { data, error } = await supabase.rpc("order_reading", { p_kind: input.kind, p_subject: subject, p_currency: input.currency === "EUR" ? "EUR" : "PLN" });
-  if (error) return { ok: false as const, error: "generic" };
+  const email = String(input.email ?? "").trim().slice(0, 200);
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { ok: false as const, error: "email" };
+  const { data, error } = await supabase.rpc("order_reading_v2", { p_kind: input.kind, p_subject: subject, p_currency: input.currency === "EUR" ? "EUR" : "PLN", p_email: email || null, p_note: String(input.note ?? "").slice(0, 1000) || null });
+  if (error) return { ok: false as const, error: error.message.includes("bad_email") ? "email" : "generic" };
   const row = (data as { reading_id: string; reading_number: number }[])[0]!;
   revalidatePath("/[locale]/account", "layout");
   return { ok: true as const, id: row.reading_id, number: row.reading_number };

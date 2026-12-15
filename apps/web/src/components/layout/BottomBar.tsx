@@ -55,7 +55,12 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
   const { sections } = useSiteUi();
   const [mode] = useMobileNav();
   const [sheet, setSheet] = useState(false);
-  useEffect(() => setSheet(false), [path]);
+  // The tapped tab lights up at once; the page follows.
+  const [pending, setPending] = useState<number | null>(null);
+  useEffect(() => {
+    setSheet(false);
+    setPending(null);
+  }, [path]);
   const on = mode === "bar" && !path.startsWith("/admin") && !path.startsWith("/checkout");
 
   useEffect(() => {
@@ -82,9 +87,10 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
       : { href: "/readings", label: t("tabs.readings"), icon: "reading", match: (p) => p.startsWith("/readings") },
     { href: user ? "/account" : "#account", label: t("tabs.profile"), icon: "account", match: (p) => p.startsWith("/account") || p.startsWith("/login") || p.startsWith("/register") },
   ];
-  const activeIndex = tabs.findIndex((x) => x.match(path));
+  const here = tabs.findIndex((x) => x.match(path));
+  const activeIndex = pending ?? here;
   return (
-    <nav aria-label={t("menu")} className="fixed inset-x-0 bottom-0 z-[45] border-t border-hairline bg-bg/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 md:hidden">
+    <nav aria-label={t("menu")} className="hov-bottombar fixed inset-x-0 bottom-0 z-[45] border-t border-hairline bg-bg/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 md:hidden">
       <ul className="relative mx-auto grid h-16 max-w-md grid-cols-5">
         {/* One indicator that glides from tab to tab. */}
         <li aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/5 transition-transform duration-500 ease-[cubic-bezier(.2,.9,.25,1.15)]" style={{ transform: `translateX(${Math.max(activeIndex, 0) * 100}%)`, opacity: activeIndex < 0 ? 0 : 1 }}>
@@ -101,6 +107,13 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
                   if (x.href === "#account") {
                     e.preventDefault();
                     setSheet((v) => !v);
+                    return;
+                  }
+                  if (i !== here) setPending(i);
+                  else if (path === x.href && window.scrollY > 0) {
+                    // Tapping the tab you are on takes you back to its top, like an app.
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
                   }
                 }}
                 data-tab-index={i} aria-current={active ? "page" : undefined} className={cn("relative flex h-full flex-col items-center justify-center gap-1 text-[9px] tracking-[0.16em] uppercase transition-[color,transform] duration-200 active:scale-90", active ? "text-ink" : "text-muted")}>

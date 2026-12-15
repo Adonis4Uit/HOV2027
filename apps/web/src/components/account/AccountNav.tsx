@@ -1,5 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
+import { useEffect, useRef } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
@@ -23,8 +24,19 @@ export function AccountNav() {
   const router = useRouter();
   const { signOut, profile } = useAuth();
   const staff = !!profile && profile.role !== "customer";
+  // The strip follows where you are: the open tab is brought into view (at once on arrival, gliding after).
+  const nav = useRef<HTMLElement>(null);
+  const moved = useRef(false);
+  useEffect(() => {
+    const el = nav.current;
+    const a = el?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!el || !a || el.scrollWidth <= el.clientWidth) return;
+    const left = a.offsetLeft - (el.clientWidth - a.offsetWidth) / 2;
+    el.scrollTo({ left: Math.max(0, left), behavior: moved.current ? "smooth" : "auto" });
+    moved.current = true;
+  }, [path]);
   return (
-    <nav className="-mx-6 overflow-x-auto px-6 lg:mx-0 lg:overflow-visible lg:px-0">
+    <nav ref={nav} data-no-hint className="-mx-6 overflow-x-auto scroll-smooth px-6 [scrollbar-width:none] lg:mx-0 lg:overflow-visible lg:px-0">
       <ul className="flex gap-2 lg:flex-col lg:gap-1">
         {staff && (
           <li className="lg:mb-4">
@@ -40,6 +52,7 @@ export function AccountNav() {
             <li key={href}>
               <Link
                 href={href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-3 border px-4 py-3 text-[11px] tracking-[0.2em] whitespace-nowrap uppercase transition-colors lg:border-0 lg:border-l-2",
                   active ? "border-gold bg-gold/10 text-ink" : "border-hairline text-muted hover:text-ink lg:border-transparent",

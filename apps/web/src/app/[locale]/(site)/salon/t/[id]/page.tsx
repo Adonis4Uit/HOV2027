@@ -11,6 +11,7 @@ import { Link } from "@/i18n/navigation";
 import { me, tx, type Category, type Post, type Thread } from "@/lib/community";
 import { sectionOn } from "@/lib/settings";
 import type { Sign } from "@hov/astro/zodiac";
+import { BackLink } from "@/components/ui/BackLink";
 
 export const dynamic = "force-dynamic";
 
@@ -50,7 +51,7 @@ export default async function ThreadPage({ params }: { params: Promise<{ locale:
   return (
     <div className="mx-auto grid max-w-[1200px] gap-12 px-6 pt-12 pb-24 md:pt-20 lg:grid-cols-[1fr_300px]">
       <article>
-        <Link href={c ? `/salon/${c.slug}` : "/salon"} className="text-[11px] tracking-[0.24em] text-muted uppercase hover:text-gold">← {c ? tx(c.name, locale) : t("back")}</Link>
+        <BackLink href={c ? `/salon/${c.slug}` : "/salon"}>{c ? tx(c.name, locale) : t("back")}</BackLink>
         <h1 className="mt-6 font-display text-[clamp(2.2rem,5vw,4rem)] leading-[0.95]">{th.title}</h1>
         <div className="mt-6 flex flex-wrap gap-2">
           {th.pinned && <span className="rounded-full bg-gold px-2 py-0.5 text-[9px] tracking-[0.14em] text-black uppercase">{t("pinned")}</span>}

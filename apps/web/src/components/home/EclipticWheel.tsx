@@ -7,7 +7,7 @@ const rad = (d: number) => (d * Math.PI) / 180;
 /** Aries rises on the left; signs run counter-clockwise, as on a natal chart. */
 const pt = (lon: number, r: number) => {
   const a = rad(180 + lon);
-  return [C + r * Math.cos(a), C - r * Math.sin(a)] as const;
+  return [Math.round((C + r * Math.cos(a)) * 1000) / 1000, Math.round((C - r * Math.sin(a)) * 1000) / 1000] as const;
 };
 
 /**

@@ -3,7 +3,9 @@ import { normalizeHome, normalizeSections, SECTIONS_DEFAULT, HOME_DEFAULT, type 
 import { createPublicClient } from "./supabase/public";
 
 export type Announcement = { enabled: boolean; en?: string; pl?: string; it?: string };
-export type ReadingKind = "matrix" | "astral" | "numerology" | "complete";
+export type { ReadingKind } from "./reading-kinds";
+import type { ReadingKind } from "./reading-kinds";
+export { READING_KINDS } from "./reading-kinds";
 export type ReadingPrices = Record<ReadingKind, { PLN: number; EUR: number }>;
 export type Shipping = { pl: number; eu: number; free_over: number };
 export type Contact = { email: string; phone: string; address: string; instagram: string; pinterest: string; tiktok: string; facebook: string; company?: string; nip?: string; regon?: string; legal_visible?: boolean };

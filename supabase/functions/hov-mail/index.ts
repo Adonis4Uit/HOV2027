@@ -180,13 +180,17 @@ async function onEvent(event: string, ref: string) {
   }
 
   if (kind.startsWith("reading_")) {
-    const { data: r } = await db.from("readings").select("id, number, kind, price, currency, user_id").eq("id", ref).maybeSingle();
+    const { data: r } = await db.from("readings").select("id, number, kind, price, currency, user_id, contact_email, subject").eq("id", ref).maybeSingle();
     if (!r) throw new Error("reading_not_found");
     const { data: p } = await db.from("profiles").select("email, locale, full_name, gender").eq("id", r.user_id).maybeSingle();
-    if (!p?.email) throw new Error("no_email");
-    const locale = pickLocale(p.locale);
+    // The address chosen at checkout wins; otherwise the account's.
+    const to = (r.contact_email as string | null) || p?.email;
+    if (!to) throw new Error("no_email");
+    const locale = pickLocale((r.subject as { locale?: string } | null)?.locale, p?.locale);
+    const { data: pay } = await db.from("site_settings").select("value").eq("key", "payment").maybeSingle();
+    const b = (pay?.value ?? {}) as { iban?: string; holder?: string; blik_phone?: string; note?: string };
     const url = kind === "reading_ready" ? `${SITE}/${locale}/readings/view/${r.id}` : `${SITE}/${locale}/account/readings`;
-    return send({ kind, to: p.email, locale, vars: { name: p.full_name, gender: p.gender, url, reading: { number: r.number, kind: r.kind, price: Number(r.price), currency: r.currency } }, ref });
+    return send({ kind, to, locale, vars: { name: p?.full_name, gender: p?.gender, url, reading: { number: r.number, kind: r.kind, price: Number(r.price), currency: r.currency, forName: (r.subject as { name?: string } | null)?.name ?? null, bank: { iban: b.iban, holder: b.holder, blik: b.blik_phone, note: b.note } } }, ref });
   }
 
   if (kind === "newsletter_welcome") {

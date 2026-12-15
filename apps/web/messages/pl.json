@@ -278,7 +278,8 @@
       "namePlaceholder": "Opcjonalnie",
       "submit": "Utwórz mój paszport",
       "computing": "Czytamy niebo…",
-      "privacy": "Liczone na naszym serwerze, nigdy nie zapisywane."
+      "privacy": "Liczone na naszym serwerze, nigdy nie zapisywane.",
+      "privacyIn": "Obliczane na naszym serwerze. Zapisywane tylko na Twoim koncie."
     },
     "errors": {
       "generic": "Coś poszło nie tak. Sprawdź dane i spróbuj ponownie.",
@@ -2461,5 +2462,195 @@
     "bandTitle": "Słowa Wenus z naszego domu",
     "all": "Wszystkie opinie",
     "house": "Dom"
+  },
+  "ForWhom": {
+    "guest": "Dane zostają tylko w tej przeglądarce.",
+    "signIn": "Zaloguj się, by zachować je w profilu astralnym.",
+    "me": "Dla mnie",
+    "other": "Dla kogoś",
+    "reset": "Wyczyść",
+    "meHint": "Uzupełnione z Twojego profilu astralnego. Zmień coś i oblicz: profil się zaktualizuje.",
+    "meFirst": "Oblicz raz, a dane zapiszą się w Twoim profilu astralnym, gotowe w każdym narzędziu.",
+    "otherHint": "Partner, przyjaciółka, klientka: Twój profil zostaje bez zmian.",
+    "open": "Mój profil astralny",
+    "saved": "Zapisano w Twoim profilu astralnym.",
+    "error": "Nie udało się zapisać. Spróbuj ponownie.",
+    "keepLabel": "Zachowaj tę osobę",
+    "keepPh": "Imię",
+    "keep": "Zapisz",
+    "kept": "Zapisano wśród Twoich osób."
+  },
+  "ReadingOrder": {
+    "discover": "Dowiedz się więcej",
+    "details": "Szczegóły",
+    "choose": "Dotknij, aby wybrać",
+    "chosen": "Wybrane",
+    "next": "Dalej",
+    "step2": "Język i e-mail",
+    "lang": "Język czytania",
+    "email": "E-mail do potwierdzenia",
+    "emailHint": "Tu wyślemy potwierdzenie, dane do płatności i wiadomość, że czytanie jest gotowe. Może być inny niż e-mail konta.",
+    "note": "Pytanie do naszej astrolożki",
+    "notePh": "Coś, czemu mamy się dokładnie przyjrzeć (miłość, praca, zmiana stylu…)",
+    "review": "Sprawdź zamówienie",
+    "summary": "Podsumowanie",
+    "for": "Dla",
+    "total": "Razem",
+    "payHow": "Jak działa płatność",
+    "payText": "Teraz nic nie jest pobierane. Po zamówieniu dostaniesz dane do płatności na ekranie i e-mailem, z własnym tytułem przelewu. Gdy płatność dotrze, czytanie otworzy się w Twoim koncie.",
+    "noCharge": "Na tej stronie nie pobieramy płatności.",
+    "edit": "Zmień",
+    "doneLead": "Wysłaliśmy potwierdzenie i dane do płatności na {email}. Czytanie otworzy się w Twoim koncie, gdy potwierdzimy płatność.",
+    "more": "Inne czytania",
+    "errName": "Wpisz imię osoby, dla której jest czytanie.",
+    "errDate": "Dodaj datę urodzenia.",
+    "errCity": "Z godziną urodzenia potrzebujemy też miasta.",
+    "errEmail": "Sprawdź adres e-mail.",
+    "steps": [
+      {
+        "t": "Zamówione",
+        "d": "Wybierasz czytanie i osobę, dla której jest."
+      },
+      {
+        "t": "Płatność",
+        "d": "Przelew lub BLIK z Twoim tytułem. Dane na ekranie i w e-mailu."
+      },
+      {
+        "t": "Przygotowujemy",
+        "d": "Astrolożka czyta niebo i dodaje osobistą notę, zwykle w ciągu doby."
+      },
+      {
+        "t": "Otwiera się",
+        "d": "Dostajesz e-mail; czytanie czeka w Twoim koncie, do zachowania lub druku."
+      }
+    ]
+  },
+  "ReadingDetail": {
+    "kicker": "Pogłębione czytanie",
+    "back": "Wszystkie czytania",
+    "orderNow": "Zamów teraz",
+    "inside": "Co zawiera",
+    "how": "Jak to działa",
+    "forWho": "Dla kogo",
+    "needs": "Czego potrzebujemy",
+    "faqTitle": "Pytania",
+    "orderTitle": "Zamów to czytanie",
+    "others": "Pozostałe czytania",
+    "ready": "Zwykle gotowe w ciągu doby od płatności",
+    "needsDate": "Data urodzenia",
+    "needsTime": "Godzina i miasto urodzenia (opcjonalnie, dla Ascendentu)",
+    "needsName": "Imię i nazwisko (dla liczb imienia)",
+    "faq": [
+      {
+        "q": "Czy mogę zamówić je dla kogoś innego?",
+        "a": "Tak. W pierwszym kroku wybierz „Dla kogoś”: Twój profil astralny zostaje bez zmian, a osobę możesz zapisać wśród swoich kart."
+      },
+      {
+        "q": "W jakim języku je dostanę?",
+        "a": "W tym, który wybierzesz przy zamówieniu: polskim, angielskim lub włoskim."
+      },
+      {
+        "q": "Jak zapłacić?",
+        "a": "Przelewem lub BLIK-iem z własnym tytułem. Na stronie nic nie jest pobierane: dane dostajesz na ekranie i e-mailem."
+      },
+      {
+        "q": "Gdzie je znajdę?",
+        "a": "W koncie, w zakładce Czytania. Wyślemy też e-mail, gdy się otworzy. Możesz je wydrukować lub zapisać jako PDF."
+      }
+    ],
+    "k": {
+      "complete": {
+        "lead": "Twój profil astralny, Matryca Przeznaczenia i liczby, czytane razem i jedno przez drugie. Gdzie się zgadzają, mówimy, czemu ufać; gdzie się rozchodzą, jak ubrać to napięcie.",
+        "chapters": [
+          {
+            "t": "Portret stylu astralnego",
+            "d": "Słońce, Księżyc, Wenus i Ascendent jako jedna tożsamość stylu, z paletami i tkaninami."
+          },
+          {
+            "t": "Matryca Przeznaczenia",
+            "d": "Wszystkie punkty oktagramu z arkanami, celami oraz liniami miłości i pieniędzy."
+          },
+          {
+            "t": "Twoje liczby",
+            "d": "Droga życia, ekspresja, dusza, osobowość i trzy nadchodzące lata osobiste."
+          },
+          {
+            "t": "Czytanie krzyżowe",
+            "d": "Co Wenus, karty i liczby mówią razem i gdzie się nie zgadzają."
+          },
+          {
+            "t": "Osobista nota",
+            "d": "Napisana dla Ciebie przez naszą astrolożkę, z rzeczami, których warto szukać."
+          }
+        ],
+        "forWho": "Dla tych, którzy chcą raz zobaczyć całość: punkt zwrotny, nowa garderoba, prezent dla kogoś bliskiego."
+      },
+      "matrix": {
+        "lead": "Data urodzenia narysowana jako oktagram dwudziestu dwóch arkanów i czytana przez Tarot Wenus: czego masz się nauczyć, co niesiesz z rodziny i jak płyną w Twoim życiu miłość i pieniądze.",
+        "chapters": [
+          {
+            "t": "Jedenaście punktów",
+            "d": "Każdy punkt matrycy z kartą, jej światłem i cieniem."
+          },
+          {
+            "t": "Siedem celów",
+            "d": "Niebo i ziemia, męskie i kobiece, osobisty, społeczny i duchowy."
+          },
+          {
+            "t": "Linie miłości i pieniędzy",
+            "d": "Jak przyciągasz, jak wydajesz, co blokuje przepływ."
+          },
+          {
+            "t": "Rodowe narożniki",
+            "d": "Co przekazują Ci obie strony rodziny."
+          }
+        ],
+        "forWho": "Dla tych, którzy kochają karty i chcą przeczytać swoje życie jak rozkład."
+      },
+      "astral": {
+        "lead": "Słońce, Księżyc, Wenus i Ascendent wyliczone z godziną i miastem urodzenia, a potem czytane jak garderoba: kolory, które Cię rozświetlają, tkaniny, które są Tobą, rzeczy, które mówią, kim jesteś, zanim się odezwiesz.",
+        "chapters": [
+          {
+            "t": "Archetyp Wenus",
+            "d": "Znak i stopień Wenus jako portret gustu i pragnienia."
+          },
+          {
+            "t": "Palety i tkaniny",
+            "d": "Dla każdego położenia: kolory, faktury, sylwetki."
+          },
+          {
+            "t": "Ascendent",
+            "d": "Jak widzą Cię od pierwszego spojrzenia, z godziną i miejscem urodzenia."
+          },
+          {
+            "t": "Rzeczy-podpisy",
+            "d": "Kilka rzeczy, których warto szukać, i te, z którymi się pożegnać."
+          }
+        ],
+        "forWho": "Dla tych, którzy budują garderobę na miarę własnego nieba."
+      },
+      "numerology": {
+        "lead": "Każda liczba z daty urodzenia i imienia, czytana dla życia i stylu, oraz nadchodzące lata osobiste.",
+        "chapters": [
+          {
+            "t": "Cztery liczby główne",
+            "d": "Droga życia, ekspresja, dusza i osobowość."
+          },
+          {
+            "t": "Liczba dnia urodzin",
+            "d": "Dar, z którym się urodziłaś."
+          },
+          {
+            "t": "Trzy lata osobiste",
+            "d": "Czego każdy z trzech lat wymaga od Ciebie i od garderoby."
+          },
+          {
+            "t": "Odległość od szóstki",
+            "d": "Jak daleko jesteś od liczby Wenus i jak się zbliżyć."
+          }
+        ],
+        "forWho": "Dla tych, którzy lubią jasną strukturę i planują nadchodzące lata."
+      }
+    }
   }
 }

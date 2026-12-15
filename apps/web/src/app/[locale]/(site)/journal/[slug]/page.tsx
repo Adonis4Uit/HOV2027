@@ -13,6 +13,7 @@ import { ArrivalsGrid } from "@/components/home/ArrivalsGrid";
 import { SIGNS } from "@hov/astro/zodiac";
 import { available } from "@/lib/catalog";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
+import { BackLink } from "@/components/ui/BackLink";
 
 export const revalidate = 60;
 
@@ -56,7 +57,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
     <article>
       <ReadingProgress />
       <header className="mx-auto max-w-[900px] px-6 pt-16 text-center md:pt-24">
-        <Link href="/journal" className="text-[11px] tracking-[0.28em] text-muted uppercase hover:text-ink">← {t("kicker")}</Link>
+        <BackLink href="/journal">{t("kicker")}</BackLink>
         <p className="hov-rise mt-10 text-[11px] tracking-[0.32em] text-gold uppercase">{tag(a.category)}</p>
         <h1 className="mt-6 font-display text-[clamp(2.6rem,6vw,5.4rem)] leading-[0.98] tracking-[-0.02em]">
           <span className="hov-mask"><span>{tr(a.title, locale)}</span></span>

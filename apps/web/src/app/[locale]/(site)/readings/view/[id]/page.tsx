@@ -16,6 +16,7 @@ import { getSettings } from "@/lib/settings";
 import { PALETTES } from "@/lib/style";
 import { getSession } from "@/lib/supabase/server";
 import { pickLang } from "@/lib/tarot";
+import { BackLink } from "@/components/ui/BackLink";
 
 export const dynamic = "force-dynamic";
 export const metadata = { robots: { index: false } };
@@ -80,7 +81,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
         <p className="mt-4 font-display text-xl italic">{subject.name}{date ? ` · ${fmt.dateTime(new Date(`${date}T12:00:00Z`), { dateStyle: "long" })}` : ""}{subject.city ? ` · ${subject.city}` : ""}</p>
         <div className="mt-8 flex justify-center gap-3 print:hidden">
           <PrintButton label={t("print")} />
-          <Link href="/account/readings" className="inline-flex h-11 items-center px-6 text-[11px] tracking-[0.24em] text-muted uppercase hover:text-ink">← {t("back")}</Link>
+          <BackLink href="/account/readings">{t("back")}</BackLink>
         </div>
       </header>
 

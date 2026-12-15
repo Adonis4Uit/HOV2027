@@ -34,7 +34,7 @@ export async function Manifesto() {
           {Array.from({ length: 72 }, (_, k) => {
             const a = (k * 5 * Math.PI) / 180;
             const r1 = k % 6 === 0 ? 92 : 99;
-            return <line key={k} x1={Math.cos(a) * r1} y1={Math.sin(a) * r1} x2={Math.cos(a) * 104} y2={Math.sin(a) * 104} stroke="currentColor" strokeWidth="0.25" />;
+            return <line key={k} x1={+(Math.cos(a) * r1).toFixed(3)} y1={+(Math.sin(a) * r1).toFixed(3)} x2={+(Math.cos(a) * 104).toFixed(3)} y2={+(Math.sin(a) * 104).toFixed(3)} stroke="currentColor" strokeWidth="0.25" />;
           })}
         </svg>
       </div>

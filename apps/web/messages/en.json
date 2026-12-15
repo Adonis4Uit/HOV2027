@@ -278,7 +278,8 @@
       "namePlaceholder": "Optional",
       "submit": "Create my passport",
       "computing": "Reading the sky…",
-      "privacy": "Calculated on our server, never stored."
+      "privacy": "Calculated on our server, never stored.",
+      "privacyIn": "Calculated on our server. Kept only in your account."
     },
     "errors": {
       "generic": "Something went wrong. Check the details and try again.",
@@ -2461,5 +2462,195 @@
     "bandTitle": "Said by the house's Venuses",
     "all": "All reviews",
     "house": "The house"
+  },
+  "ForWhom": {
+    "guest": "This stays in this browser only.",
+    "signIn": "Sign in to keep it in your astral profile.",
+    "me": "For me",
+    "other": "Someone else",
+    "reset": "Clear",
+    "meHint": "Filled from your astral profile. Change anything and calculate: your profile is updated.",
+    "meFirst": "Calculate once and it is saved in your astral profile, ready in every tool.",
+    "otherHint": "A partner, a friend, a client: nothing is changed in your profile.",
+    "open": "My astral profile",
+    "saved": "Saved in your astral profile.",
+    "error": "Could not save. Try again.",
+    "keepLabel": "Keep this person",
+    "keepPh": "Name",
+    "keep": "Save",
+    "kept": "Saved among your people."
+  },
+  "ReadingOrder": {
+    "discover": "Discover more",
+    "details": "Details",
+    "choose": "Tap to choose",
+    "chosen": "Chosen",
+    "next": "Continue",
+    "step2": "Language and e-mail",
+    "lang": "Language of the reading",
+    "email": "Confirmation e-mail",
+    "emailHint": "We send the confirmation, the payment details and the news that your reading is ready here. It can differ from your account e-mail.",
+    "note": "A question for our astrologer",
+    "notePh": "Something you would like us to look at closely (love, work, a change of style…)",
+    "review": "Review the order",
+    "summary": "Summary",
+    "for": "For",
+    "total": "Total",
+    "payHow": "How payment works",
+    "payText": "Nothing is charged now. After you order you get the payment details on screen and by e-mail, with your own reference. As soon as the payment is in, the reading opens in your account.",
+    "noCharge": "No payment is taken on this page.",
+    "edit": "Edit",
+    "doneLead": "We sent the confirmation and the payment details to {email}. Your reading opens in your account as soon as we confirm the payment.",
+    "more": "Other readings",
+    "errName": "Write the name of the person the reading is for.",
+    "errDate": "Add the date of birth.",
+    "errCity": "With a birth time we also need the city.",
+    "errEmail": "Check the e-mail address.",
+    "steps": [
+      {
+        "t": "Ordered",
+        "d": "You choose the reading and who it is for."
+      },
+      {
+        "t": "Payment",
+        "d": "Transfer or BLIK with your reference. Details on screen and by e-mail."
+      },
+      {
+        "t": "We prepare it",
+        "d": "Our astrologer reads it and adds a personal note, usually within a day."
+      },
+      {
+        "t": "It opens",
+        "d": "You get an e-mail; the reading waits in your account, to keep or print."
+      }
+    ]
+  },
+  "ReadingDetail": {
+    "kicker": "Deep reading",
+    "back": "All readings",
+    "orderNow": "Order now",
+    "inside": "What is inside",
+    "how": "How it works",
+    "forWho": "Who it is for",
+    "needs": "What we need",
+    "faqTitle": "Questions",
+    "orderTitle": "Order this reading",
+    "others": "The other readings",
+    "ready": "Usually ready within a day of payment",
+    "needsDate": "Date of birth",
+    "needsTime": "Time and city of birth (optional, for the Ascendant)",
+    "needsName": "Full name (for the numbers of the name)",
+    "faq": [
+      {
+        "q": "Can I order it for someone else?",
+        "a": "Yes. Choose \"Someone else\" in the first step: your astral profile is not touched, and you can keep the person among your saved charts."
+      },
+      {
+        "q": "In which language will I receive it?",
+        "a": "In the one you choose at checkout: Polish, English or Italian."
+      },
+      {
+        "q": "How do I pay?",
+        "a": "By bank transfer or BLIK with your own reference. Nothing is charged on the site: you receive the details on screen and by e-mail."
+      },
+      {
+        "q": "Where do I find it?",
+        "a": "In your account, under Readings. We also send you an e-mail the moment it opens. You can print it or save it as a PDF."
+      }
+    ],
+    "k": {
+      "complete": {
+        "lead": "Your astral profile, your Destiny Matrix and your numbers, read together and against each other. Where the three agree, we tell you what to trust; where they pull apart, we tell you how to dress the tension.",
+        "chapters": [
+          {
+            "t": "Astral style portrait",
+            "d": "Sun, Moon, Venus and Ascendant as one style identity, with palettes and fabrics."
+          },
+          {
+            "t": "The Destiny Matrix",
+            "d": "All the points of your octagram with their arcana, purposes and lines of love and money."
+          },
+          {
+            "t": "Your numbers",
+            "d": "Life path, expression, soul, outer self and the three personal years ahead."
+          },
+          {
+            "t": "The cross-reading",
+            "d": "What Venus, the cards and the numbers say together, and where they disagree."
+          },
+          {
+            "t": "A personal note",
+            "d": "Written by our astrologer for you, with the pieces to look for."
+          }
+        ],
+        "forWho": "For anyone who wants the whole picture once: a turning point, a new wardrobe, a gift for someone you love."
+      },
+      "matrix": {
+        "lead": "Your date of birth drawn as an octagram of twenty-two arcana, read through the Venus Tarot: what you came to learn, what you carry from your family, and how love and money move through your life.",
+        "chapters": [
+          {
+            "t": "The eleven points",
+            "d": "Each point of your matrix with its card, its light and its shadow."
+          },
+          {
+            "t": "Your seven purposes",
+            "d": "Sky and earth, masculine and feminine, personal, social and spiritual."
+          },
+          {
+            "t": "Love and money lines",
+            "d": "How you attract, how you spend, what blocks the flow."
+          },
+          {
+            "t": "Ancestral corners",
+            "d": "What the families on both sides hand down to you."
+          }
+        ],
+        "forWho": "For those who love the cards and want to read their own life as a spread."
+      },
+      "astral": {
+        "lead": "Sun, Moon, Venus and Ascendant placed with your birth time and city, then read as a wardrobe: the colours that light you, the fabrics that feel like you, the pieces that say who you are before you speak.",
+        "chapters": [
+          {
+            "t": "Venus archetype",
+            "d": "Your Venus sign and degree as a portrait of taste and desire."
+          },
+          {
+            "t": "Palettes and fabrics",
+            "d": "For each placement: colours, textures, silhouettes."
+          },
+          {
+            "t": "The Ascendant",
+            "d": "How you are seen at first sight, with your birth time and place."
+          },
+          {
+            "t": "Signature pieces",
+            "d": "The few pieces to look for, and the ones to let go."
+          }
+        ],
+        "forWho": "For those building or rebuilding a wardrobe that feels like their own sky."
+      },
+      "numerology": {
+        "lead": "Every number in your date of birth and your name, read for your life and your style, and the personal years that are coming.",
+        "chapters": [
+          {
+            "t": "The four core numbers",
+            "d": "Life path, expression, soul and outer self."
+          },
+          {
+            "t": "Birthday number",
+            "d": "The gift you were born with."
+          },
+          {
+            "t": "Three personal years",
+            "d": "What each of the next three years asks of you, and of your wardrobe."
+          },
+          {
+            "t": "Distance from the six",
+            "d": "How far you stand from Venus's number, and how to come closer."
+          }
+        ],
+        "forWho": "For those who like a clear structure and want to plan the years ahead."
+      }
+    }
   }
 }

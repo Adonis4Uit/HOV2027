@@ -278,7 +278,8 @@
       "namePlaceholder": "Facoltativo",
       "submit": "Crea il mio passaporto",
       "computing": "Leggiamo il cielo…",
-      "privacy": "Calcolato sul nostro server, mai salvato."
+      "privacy": "Calcolato sul nostro server, mai salvato.",
+      "privacyIn": "Calcolato sul nostro server. Conservato solo nel tuo account."
     },
     "errors": {
       "generic": "Qualcosa è andato storto. Controlla i dati e riprova.",
@@ -2461,5 +2462,195 @@
     "bandTitle": "Parole delle Veneri della maison",
     "all": "Tutte le recensioni",
     "house": "La maison"
+  },
+  "ForWhom": {
+    "guest": "Resta solo in questo browser.",
+    "signIn": "Accedi per tenerlo nel tuo profilo astrale.",
+    "me": "Per me",
+    "other": "Per un'altra persona",
+    "reset": "Azzera",
+    "meHint": "Compilato dal tuo profilo astrale. Cambia qualcosa e calcola: il profilo si aggiorna.",
+    "meFirst": "Calcola una volta e resta salvato nel tuo profilo astrale, pronto in ogni strumento.",
+    "otherHint": "Partner, amica, cliente: il tuo profilo non viene toccato.",
+    "open": "Mio profilo astrale",
+    "saved": "Salvato nel tuo profilo astrale.",
+    "error": "Salvataggio non riuscito. Riprova.",
+    "keepLabel": "Tieni questa persona",
+    "keepPh": "Nome",
+    "keep": "Salva",
+    "kept": "Salvata tra le tue persone."
+  },
+  "ReadingOrder": {
+    "discover": "Scopri di più",
+    "details": "Dettagli",
+    "choose": "Tocca per scegliere",
+    "chosen": "Scelta",
+    "next": "Continua",
+    "step2": "Lingua ed e-mail",
+    "lang": "Lingua della lettura",
+    "email": "E-mail di conferma",
+    "emailHint": "Qui inviamo la conferma, i dati per il pagamento e l'avviso quando la lettura è pronta. Può essere diversa dall'e-mail dell'account.",
+    "note": "Una domanda per la nostra astrologa",
+    "notePh": "Qualcosa da guardare con attenzione (amore, lavoro, un cambio di stile…)",
+    "review": "Rivedi l'ordine",
+    "summary": "Riepilogo",
+    "for": "Per",
+    "total": "Totale",
+    "payHow": "Come funziona il pagamento",
+    "payText": "Ora non paghi nulla. Dopo l'ordine ricevi i dati per il pagamento a schermo e via e-mail, con la tua causale. Appena arriva il pagamento, la lettura si apre nel tuo account.",
+    "noCharge": "Su questa pagina non viene addebitato nulla.",
+    "edit": "Modifica",
+    "doneLead": "Abbiamo inviato conferma e dati per il pagamento a {email}. La lettura si apre nel tuo account appena confermiamo il pagamento.",
+    "more": "Altre letture",
+    "errName": "Scrivi il nome della persona a cui è dedicata la lettura.",
+    "errDate": "Aggiungi la data di nascita.",
+    "errCity": "Con l'ora di nascita serve anche la città.",
+    "errEmail": "Controlla l'indirizzo e-mail.",
+    "steps": [
+      {
+        "t": "Ordinata",
+        "d": "Scegli la lettura e per chi è."
+      },
+      {
+        "t": "Pagamento",
+        "d": "Bonifico o BLIK con la tua causale. Dati a schermo e via e-mail."
+      },
+      {
+        "t": "La prepariamo",
+        "d": "La nostra astrologa legge il cielo e aggiunge una nota personale, di solito entro un giorno."
+      },
+      {
+        "t": "Si apre",
+        "d": "Ricevi un'e-mail; la lettura ti aspetta nell'account, da conservare o stampare."
+      }
+    ]
+  },
+  "ReadingDetail": {
+    "kicker": "Lettura approfondita",
+    "back": "Tutte le letture",
+    "orderNow": "Ordina ora",
+    "inside": "Cosa contiene",
+    "how": "Come funziona",
+    "forWho": "Per chi è",
+    "needs": "Cosa ci serve",
+    "faqTitle": "Domande",
+    "orderTitle": "Ordina questa lettura",
+    "others": "Le altre letture",
+    "ready": "Di solito pronta entro un giorno dal pagamento",
+    "needsDate": "Data di nascita",
+    "needsTime": "Ora e città di nascita (facoltative, per l'Ascendente)",
+    "needsName": "Nome e cognome (per i numeri del nome)",
+    "faq": [
+      {
+        "q": "Posso ordinarla per un'altra persona?",
+        "a": "Sì. Nel primo passo scegli «Per un'altra persona»: il tuo profilo astrale non viene toccato e puoi salvare la persona tra le tue carte."
+      },
+      {
+        "q": "In che lingua la ricevo?",
+        "a": "In quella che scegli all'ordine: polacco, inglese o italiano."
+      },
+      {
+        "q": "Come si paga?",
+        "a": "Con bonifico o BLIK con la tua causale. Sul sito non viene addebitato nulla: ricevi i dati a schermo e via e-mail."
+      },
+      {
+        "q": "Dove la trovo?",
+        "a": "Nel tuo account, alla voce Letture. Ti scriviamo anche un'e-mail quando si apre. Puoi stamparla o salvarla in PDF."
+      }
+    ],
+    "k": {
+      "complete": {
+        "lead": "Il tuo profilo astrale, la Matrice del Destino e i tuoi numeri, letti insieme e l'uno attraverso l'altro. Dove concordano ti diciamo di cosa fidarti; dove si separano, come vestire quella tensione.",
+        "chapters": [
+          {
+            "t": "Ritratto di stile astrale",
+            "d": "Sole, Luna, Venere e Ascendente come un'unica identità di stile, con palette e tessuti."
+          },
+          {
+            "t": "La Matrice del Destino",
+            "d": "Tutti i punti dell'ottagramma con i loro arcani, gli scopi e le linee di amore e denaro."
+          },
+          {
+            "t": "I tuoi numeri",
+            "d": "Sentiero di vita, espressione, anima, personalità e i tre anni personali in arrivo."
+          },
+          {
+            "t": "La lettura incrociata",
+            "d": "Cosa dicono insieme Venere, le carte e i numeri, e dove non sono d'accordo."
+          },
+          {
+            "t": "Una nota personale",
+            "d": "Scritta per te dalla nostra astrologa, con i capi da cercare."
+          }
+        ],
+        "forWho": "Per chi vuole il quadro completo una volta: una svolta, un nuovo guardaroba, un regalo per chi ami."
+      },
+      "matrix": {
+        "lead": "La data di nascita disegnata come un ottagramma di ventidue arcani e letta con i Tarocchi di Venere: cosa sei venuta a imparare, cosa porti dalla famiglia e come scorrono amore e denaro nella tua vita.",
+        "chapters": [
+          {
+            "t": "Gli undici punti",
+            "d": "Ogni punto della matrice con la sua carta, la sua luce e la sua ombra."
+          },
+          {
+            "t": "I sette scopi",
+            "d": "Cielo e terra, maschile e femminile, personale, sociale e spirituale."
+          },
+          {
+            "t": "Linee di amore e denaro",
+            "d": "Come attrai, come spendi, cosa blocca il flusso."
+          },
+          {
+            "t": "Gli angoli degli antenati",
+            "d": "Cosa ti tramandano le due famiglie."
+          }
+        ],
+        "forWho": "Per chi ama le carte e vuole leggere la propria vita come una stesa."
+      },
+      "astral": {
+        "lead": "Sole, Luna, Venere e Ascendente calcolati con ora e città di nascita, poi letti come un guardaroba: i colori che ti illuminano, i tessuti che ti somigliano, i capi che dicono chi sei prima che tu parli.",
+        "chapters": [
+          {
+            "t": "Archetipo di Venere",
+            "d": "Segno e grado di Venere come ritratto di gusto e desiderio."
+          },
+          {
+            "t": "Palette e tessuti",
+            "d": "Per ogni posizione: colori, texture, silhouette."
+          },
+          {
+            "t": "L'Ascendente",
+            "d": "Come ti vedono a prima vista, con ora e luogo di nascita."
+          },
+          {
+            "t": "Capi firma",
+            "d": "I pochi capi da cercare e quelli da lasciare andare."
+          }
+        ],
+        "forWho": "Per chi costruisce o ricostruisce un guardaroba a misura del proprio cielo."
+      },
+      "numerology": {
+        "lead": "Ogni numero della data di nascita e del nome, letto per la vita e per lo stile, e gli anni personali che arrivano.",
+        "chapters": [
+          {
+            "t": "I quattro numeri principali",
+            "d": "Sentiero di vita, espressione, anima e personalità."
+          },
+          {
+            "t": "Numero del compleanno",
+            "d": "Il dono con cui sei nata."
+          },
+          {
+            "t": "Tre anni personali",
+            "d": "Cosa ti chiede ciascuno dei prossimi tre anni, e cosa chiede al guardaroba."
+          },
+          {
+            "t": "Distanza dal sei",
+            "d": "Quanto sei lontana dal numero di Venere e come avvicinarti."
+          }
+        ],
+        "forWho": "Per chi ama una struttura chiara e vuole pianificare gli anni a venire."
+      }
+    }
   }
 }

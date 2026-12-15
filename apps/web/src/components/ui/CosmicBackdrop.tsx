@@ -8,7 +8,8 @@ const STARS = Array.from({ length: 70 }, (_, i) => {
     const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453;
     return x - Math.floor(x);
   };
-  return { x: r(1) * 100, y: r(2) * 100, s: 0.6 + r(3) * 1.8, d: r(4) * 6, o: 0.25 + r(5) * 0.6 };
+  const f = (n: number) => Math.round(n * 1000) / 1000;
+  return { x: f(r(1) * 100), y: f(r(2) * 100), s: f(0.6 + r(3) * 1.8), d: f(r(4) * 6), o: f(0.25 + r(5) * 0.6) };
 });
 
 
@@ -46,12 +47,12 @@ export function CosmicBackdrop({ className, wheel = "right", tone = "plum" }: { 
             {Array.from({ length: 72 }, (_, k) => {
               const a = (k * 5 * Math.PI) / 180;
               const r1 = k % 6 === 0 ? 92 : 98;
-              return <line key={k} x1={Math.cos(a) * r1} y1={Math.sin(a) * r1} x2={Math.cos(a) * 104} y2={Math.sin(a) * 104} stroke="currentColor" strokeWidth={k % 6 === 0 ? 0.35 : 0.2} />;
+              return <line key={k} x1={+(Math.cos(a) * r1).toFixed(3)} y1={+(Math.sin(a) * r1).toFixed(3)} x2={+(Math.cos(a) * 104).toFixed(3)} y2={+(Math.sin(a) * 104).toFixed(3)} stroke="currentColor" strokeWidth={k % 6 === 0 ? 0.35 : 0.2} />;
             })}
             {SIGNS.map((s, k) => {
               const a = ((k * 30 + 15) * Math.PI) / 180;
-              const x = Math.cos(a) * 78;
-              const y = Math.sin(a) * 78;
+              const x = +(Math.cos(a) * 78).toFixed(3);
+              const y = +(Math.sin(a) * 78).toFixed(3);
               return (
                 <g key={s} transform={`translate(${x - 6} ${y - 6}) scale(0.5)`} fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
                   {iconPaths(ZODIAC_ICONS[s])}

@@ -105,6 +105,7 @@ export function HeroInteractive({
     const q = new URLSearchParams({ d: date });
     if (city) q.set("c", String(city.id));
     if (city && time) q.set("t", time);
+    q.set("me", "1");
     return `/calculator?${q}`;
   })();
   const panelOpen = !!result && !later;

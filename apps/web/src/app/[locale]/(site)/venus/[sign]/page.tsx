@@ -19,6 +19,7 @@ import { available, forSign } from "@/lib/catalog";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { getSiteImages, ph } from "@/lib/site-media";
 import { PALETTES } from "@/lib/style";
+import { BackLink } from "@/components/ui/BackLink";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 const isSign = (s: string): s is Sign => (SIGNS as readonly string[]).includes(s);
@@ -282,7 +283,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
         ))}
       </nav>
       <div className="mx-auto max-w-[1440px] px-6 pt-10">
-        <Link href="/venus" className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase hover:text-ink">← {t("allSigns")}</Link>
+        <BackLink href="/venus">{t("allSigns")}</BackLink>
       </div>
     </>
   );

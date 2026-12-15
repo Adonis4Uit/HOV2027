@@ -273,7 +273,7 @@ export function Orbits({ className, label = false, aspect = "aspect-[2/1]", inte
     <>
       <button type="button" onClick={() => setOpen(true)} className={cn("group relative block w-full cursor-zoom-in", className)} aria-label={labels?.open ?? "Open"}>
         <SolarCanvas label={label} aspect={aspect} names={names} />
-        <span className="pointer-events-none absolute right-3 bottom-3 flex items-center gap-2 rounded-full border border-[#C9A46A]/40 bg-black/40 px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-[#EDE6DA] uppercase opacity-70 backdrop-blur transition group-hover:opacity-100">
+        <span className="pointer-events-none absolute top-3 right-3 flex sm:top-auto sm:bottom-3 items-center gap-2 rounded-full border border-[#C9A46A]/40 bg-black/40 px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-[#EDE6DA] uppercase opacity-70 backdrop-blur transition group-hover:opacity-100">
           <Icon name="search" className="h-3.5 w-3.5 text-[#C9A46A]" /> {labels?.open ?? "Open"}
         </span>
       </button>

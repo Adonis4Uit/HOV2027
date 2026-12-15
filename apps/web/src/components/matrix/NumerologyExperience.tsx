@@ -6,7 +6,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { rememberBirth, useBirth } from "@/components/auth/useBirth";
+import { useBirth } from "@/components/auth/useBirth";
+import { ForWhomBar, useForWhom } from "@/components/auth/ForWhom";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -41,6 +42,11 @@ export function NumerologyExperience({ signNames }: { signNames: Record<string, 
     });
   }, [user, shown]);
 
+  const fw = useForWhom((p) => {
+    setDate(p.date);
+    setName(p.name);
+    setShown(p.date ? { date: p.date, name: p.name } : null);
+  });
   const n = useMemo(() => (shown ? numerology(shown.date, shown.name) : null), [shown]);
   const venus = profile?.venus_sign as Sign | null;
 
@@ -74,13 +80,14 @@ export function NumerologyExperience({ signNames }: { signNames: Record<string, 
 
   return (
     <div>
+      <ForWhomBar fw={fw} className="mx-auto mb-6 max-w-3xl" />
       <form
         className="mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
         onSubmit={(e) => {
           e.preventDefault();
           if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
             setShown({ date, name });
-            rememberBirth({ date });
+            void fw.after({ date, time: "", city: null, name }, { dateOnly: true });
           }
         }}
       >

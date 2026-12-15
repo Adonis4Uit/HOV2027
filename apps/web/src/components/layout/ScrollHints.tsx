@@ -43,6 +43,16 @@ export function ScrollHints() {
         if ((ox !== "auto" && ox !== "scroll") || el.scrollWidth <= el.clientWidth + 8 || el.clientHeight < 24) return;
         tracked.add(el);
         el.setAttribute("data-hscroll", "");
+        // A strip that holds the current choice opens on it, not on its first item.
+        const cur = el.querySelector<HTMLElement>('[aria-current="page"],[aria-current="true"],[aria-selected="true"],[data-active="true"]');
+        if (cur && el.scrollLeft <= 4) {
+          const r = cur.getBoundingClientRect();
+          const box = el.getBoundingClientRect();
+          if (r.right > box.right - 8 || r.left < box.left) {
+            el.scrollLeft += r.left - box.left - (box.width - r.width) / 2;
+            seen.add(el);
+          }
+        }
         mark(el);
         el.addEventListener("scroll", () => mark(el), { passive: true });
         io.observe(el);

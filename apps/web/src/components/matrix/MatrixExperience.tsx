@@ -3,7 +3,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { rememberBirth, useBirth } from "@/components/auth/useBirth";
+import { useBirth } from "@/components/auth/useBirth";
+import { ForWhomBar, useForWhom } from "@/components/auth/ForWhom";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { destinyMatrix, type MatrixPointKey } from "@/lib/numerology";
@@ -30,6 +31,11 @@ export function MatrixExperience() {
   }, [birth.ready, birth.date, birth.fromProfile]);
   const [shown, setShown] = useState(/^\d{4}-\d{2}-\d{2}$/.test(params.get("d") ?? "") ? params.get("d")! : "");
   const [sel, setSel] = useState<MatrixPointKey>("core");
+  const fw = useForWhom((p) => {
+    setDate(p.date);
+    setShown(p.date);
+    setSel("core");
+  });
 
   // Signed-in visitors with a saved profile see their own matrix straight away.
   useEffect(() => {
@@ -54,13 +60,14 @@ export function MatrixExperience() {
 
   return (
     <div>
+      <ForWhomBar fw={fw} className="mx-auto mb-6 max-w-xl" />
       <form
         className="mx-auto flex max-w-xl flex-col gap-4 sm:flex-row sm:items-end"
         onSubmit={(e) => {
           e.preventDefault();
           if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
             setShown(date);
-            rememberBirth({ date });
+            void fw.after({ date, time: "", city: null, name: "" }, { dateOnly: true });
             setSel("core");
             const u = new URL(window.location.href);
             u.searchParams.set("d", date);

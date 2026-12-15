@@ -10,6 +10,7 @@ import { me, tx, type Category, type Thread } from "@/lib/community";
 import { sectionOn } from "@/lib/settings";
 import { getSiteImages } from "@/lib/site-media";
 import { RichText } from "@/components/salon/RichText";
+import { BackLink } from "@/components/ui/BackLink";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +26,7 @@ export default async function Room({ params }: { params: Promise<{ locale: strin
   const threads = (data ?? []) as unknown as Thread[];
   return (
     <div className="mx-auto max-w-[1100px] px-6 pt-12 pb-24 md:pt-20">
-      <Link href="/salon" className="text-[11px] tracking-[0.24em] text-muted uppercase hover:text-gold">← {t("back")}</Link>
+      <BackLink href="/salon">{t("back")}</BackLink>
       <header className="relative mt-8 overflow-hidden rounded-3xl border border-hairline">
         {cat.image && (
           <span aria-hidden className="absolute inset-y-0 right-0 w-full sm:w-[70%] [mask-image:linear-gradient(to_left,#000_35%,transparent)]">

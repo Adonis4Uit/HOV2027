@@ -11,7 +11,8 @@ import { cn } from "@/lib/cn";
 import type { StaticImageData } from "next/image";
 import { PALETTES, formatDegree } from "@/lib/style";
 import { CityField, type CityOption } from "./CityField";
-import { rememberBirth, useBirth } from "@/components/auth/useBirth";
+import { useBirth } from "@/components/auth/useBirth";
+import { ForWhomBar, useForWhom } from "@/components/auth/ForWhom";
 import { PassportCard } from "./PassportCard";
 import { CosmicBackdrop } from "@/components/ui/CosmicBackdrop";
 import { Orbits } from "@/components/ui/Orbits";
@@ -51,6 +52,15 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
   const resultRef = useRef<HTMLDivElement>(null);
   const autoRan = useRef(false);
   const birth = useBirth();
+  const fw = useForWhom((p) => {
+    setDate(p.date);
+    setTime(p.time);
+    setTimeUnknown(!p.time);
+    setCity(p.city);
+    setName(p.name);
+    setResult(null);
+    setError(null);
+  });
   const filled = useRef(!!initial.date);
   // No shared link: fill the form with the account's (or this browser's) birth data.
   useEffect(() => {
@@ -64,7 +74,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
     if (birth.city) setCity(birth.city);
   }, [birth.ready, birth.date, birth.time, birth.city]);
 
-  async function compute(scroll: boolean) {
+  async function compute(scroll: boolean, auto = false) {
     setError(null);
     if (!date || date < "1900-01-01" || date > TODAY) return setError(t("errors.date"));
     const useTime = !timeUnknown && time;
@@ -84,7 +94,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
       }
       const r: Result = { chart: data.chart, city: data.city, date, time: useTime ? time : "", name: name.trim() };
       setResult(r);
-      rememberBirth({ date, time: r.time || undefined, city: city ?? undefined });
+      void fw.after({ date, time: r.time, city: city ?? null, name: r.name }, { auto });
       // Sweep Venus round the wheel at least once before it settles on the birth position.
       setWheelLon((prev) => prev + 360 + ((r.chart.venus.longitude - (prev % 360) + 360) % 360));
       const q = new URLSearchParams({ d: date });
@@ -104,7 +114,8 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
   useEffect(() => {
     if (autoRan.current || !initial.date) return;
     autoRan.current = true;
-    void compute(false);
+    // From the Home finder (me=1) the data is the visitor's own; a shared link may be someone else's.
+    void compute(false, new URLSearchParams(location.search).get("me") !== "1");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -166,6 +177,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
             noValidate
             className="hov-rise col-span-12 border border-[#EDE6DA]/12 bg-[#0C0B0D]/70 p-6 backdrop-blur-sm [animation-delay:200ms] md:p-10 lg:col-span-6 lg:col-start-7"
           >
+            <ForWhomBar fw={fw} tone="dark" className="mb-8 border-b border-[#EDE6DA]/12 pb-6" />
             <div className="grid gap-8 sm:grid-cols-2">
               <div>
                 <label htmlFor="calc-date" className={labelCls}>{label(t("form.date"))}</label>
@@ -226,7 +238,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
               >
                 {busy ? t("form.computing") : t("form.submit")}
               </button>
-              <p className="font-mono text-[10px] tracking-[0.2em] text-[#EDE6DA]/40 uppercase">{t("form.privacy")}</p>
+              <p className="font-mono text-[10px] tracking-[0.2em] text-[#EDE6DA]/40 uppercase">{fw.signedIn ? t("form.privacyIn") : t("form.privacy")}</p>
             </div>
           </form>
         </div>

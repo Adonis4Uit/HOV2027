@@ -133,7 +133,7 @@ function ChartForm({ initial, city: initialCity = null, onDone }: { initial?: Sa
         <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className={fieldClass} />
       </label>
       <div className="md:col-span-2">
-        <CityField label={tc("city")} hint={tc("cityHint")} placeholder={tc("cityPlaceholder")} emptyText={tc("cityNone")} value={city} onChange={setCity} />
+        <CityField tone="light" label={tc("city")} hint={tc("cityHint")} placeholder={tc("cityPlaceholder")} emptyText={tc("cityNone")} value={city} onChange={setCity} />
       </div>
       <div className="flex flex-wrap items-center gap-3 md:col-span-2">
         <button type="submit" disabled={pending} className={`${buttonClass} w-auto px-8`}>
