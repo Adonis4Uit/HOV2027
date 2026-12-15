@@ -1356,7 +1356,15 @@
     "meTitle": "Your astral profile",
     "meText": "Save your birth data once: the passport, the Matrix and the numbers fill themselves in everywhere.",
     "meCta": "Open my profile",
-    "guestCta": "Create an account"
+    "guestCta": "Create an account",
+    "earth": "Earth",
+    "sky3d": {
+      "open": "Explore in 3D",
+      "close": "Close",
+      "hint": "Drag to turn · scroll or pinch to zoom · hover a planet",
+      "speed": "Time"
+    },
+    "wheelHint": "Hover a sign"
   },
   "Maintenance": {
     "title": "House of Venus · Back soon",

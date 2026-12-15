@@ -1356,7 +1356,15 @@
     "meTitle": "Twój profil astralny",
     "meText": "Zapisz dane urodzenia raz: paszport, Matryca i liczby wypełnią się same w każdym miejscu.",
     "meCta": "Otwórz mój profil",
-    "guestCta": "Załóż konto"
+    "guestCta": "Załóż konto",
+    "earth": "Ziemia",
+    "sky3d": {
+      "open": "Odkryj w 3D",
+      "close": "Zamknij",
+      "hint": "Przeciągnij, aby obrócić · kółko lub szczypnięcie, aby przybliżyć · najedź na planetę",
+      "speed": "Czas"
+    },
+    "wheelHint": "Najedź na znak"
   },
   "Maintenance": {
     "title": "House of Venus · Wracamy wkrótce",

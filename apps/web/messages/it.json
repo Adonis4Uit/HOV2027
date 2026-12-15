@@ -1356,7 +1356,15 @@
     "meTitle": "Il tuo profilo astrale",
     "meText": "Salva una volta i dati di nascita: passaporto, Matrice e numeri si compilano da soli ovunque.",
     "meCta": "Apri il mio profilo",
-    "guestCta": "Crea un account"
+    "guestCta": "Crea un account",
+    "earth": "Terra",
+    "sky3d": {
+      "open": "Esplora in 3D",
+      "close": "Chiudi",
+      "hint": "Trascina per ruotare · rotella o pinch per lo zoom · passa su un pianeta",
+      "speed": "Tempo"
+    },
+    "wheelHint": "Passa su un segno"
   },
   "Maintenance": {
     "title": "House of Venus · Torniamo presto",

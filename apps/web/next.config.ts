@@ -14,7 +14,11 @@ const config: NextConfig = {
   experimental: { turbopackPluginRuntimeStrategy: "workerThreads" },
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [{ protocol: "https", hostname: "kwtphyuywrnlxulanqsd.supabase.co", pathname: "/storage/v1/object/public/**" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "kwtphyuywrnlxulanqsd.supabase.co", pathname: "/storage/v1/object/public/**" },
+      // Public-domain tarot scans (Rider–Waite–Smith 1909).
+      { protocol: "https", hostname: "upload.wikimedia.org", pathname: "/wikipedia/commons/**" },
+    ],
   },
 };
 

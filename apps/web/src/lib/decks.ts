@@ -39,6 +39,7 @@ export function pickable(decks: Deck[]) {
 
 /** The deck's images laid over the arcana (cards it lacks keep the house image). */
 export function withDeck(arcana: Arcanum[], deck: Deck | undefined): Arcanum[] {
+  if (deck?.slug === "rws") return arcana.map((a) => ({ ...a, image: RWS_HD[a.n] ?? deck.cards[String(a.n)] ?? a.image }));
   if (!deck || !Object.keys(deck.cards ?? {}).length) return arcana;
   return arcana.map((a) => (deck.cards[String(a.n)] ? { ...a, image: deck.cards[String(a.n)]! } : a));
 }
@@ -53,4 +54,41 @@ export const ARCANUM_SKY: Record<number, { sign?: string; planet?: string; eleme
   11: { sign: "libra" }, 12: { element: "water" }, 13: { sign: "scorpio" }, 14: { sign: "sagittarius" }, 15: { sign: "capricorn" },
   16: { planet: "mars" }, 17: { sign: "aquarius" }, 18: { sign: "pisces" }, 19: { planet: "sun" }, 20: { element: "fire" },
   21: { planet: "saturn" }, 22: { element: "air" },
+};
+
+/** Classic decks print their own frame and English name: show them whole, never with the house caption. */
+export const CLASSIC_DECKS = ["rws"];
+export const isClassic = (deck?: { slug: string } | null) => !!deck && CLASSIC_DECKS.includes(deck.slug);
+/** Card proportions per deck (width / height). The 1909 cards are narrower than the house cards. */
+export const deckRatio = (deck?: { slug: string } | null) => (deck?.slug === "rws" ? 0.57 : 2 / 3);
+
+/** Public-domain high resolution scans of the 1909 Rider–Waite–Smith deck (Wikimedia Commons). */
+export const RWS_HD: Record<number, string> = {
+  1: "https://upload.wikimedia.org/wikipedia/commons/d/de/RWS_Tarot_01_Magician.jpg",
+  2: "https://upload.wikimedia.org/wikipedia/commons/8/88/RWS_Tarot_02_High_Priestess.jpg",
+  3: "https://upload.wikimedia.org/wikipedia/commons/d/d2/RWS_Tarot_03_Empress.jpg",
+  4: "https://upload.wikimedia.org/wikipedia/commons/c/c3/RWS_Tarot_04_Emperor.jpg",
+  5: "https://upload.wikimedia.org/wikipedia/commons/8/8d/RWS_Tarot_05_Hierophant.jpg",
+  6: "https://upload.wikimedia.org/wikipedia/commons/3/3a/TheLovers.jpg",
+  7: "https://upload.wikimedia.org/wikipedia/commons/9/9b/RWS_Tarot_07_Chariot.jpg",
+  8: "https://upload.wikimedia.org/wikipedia/commons/e/e0/RWS_Tarot_11_Justice.jpg",
+  9: "https://upload.wikimedia.org/wikipedia/commons/4/4d/RWS_Tarot_09_Hermit.jpg",
+  10: "https://upload.wikimedia.org/wikipedia/commons/3/3c/RWS_Tarot_10_Wheel_of_Fortune.jpg",
+  11: "https://upload.wikimedia.org/wikipedia/commons/f/f5/RWS_Tarot_08_Strength.jpg",
+  12: "https://upload.wikimedia.org/wikipedia/commons/2/2b/RWS_Tarot_12_Hanged_Man.jpg",
+  13: "https://upload.wikimedia.org/wikipedia/commons/d/d7/RWS_Tarot_13_Death.jpg",
+  14: "https://upload.wikimedia.org/wikipedia/commons/f/f8/RWS_Tarot_14_Temperance.jpg",
+  15: "https://upload.wikimedia.org/wikipedia/commons/5/55/RWS_Tarot_15_Devil.jpg",
+  16: "https://upload.wikimedia.org/wikipedia/commons/5/53/RWS_Tarot_16_Tower.jpg",
+  17: "https://upload.wikimedia.org/wikipedia/commons/d/db/RWS_Tarot_17_Star.jpg",
+  18: "https://upload.wikimedia.org/wikipedia/commons/7/7f/RWS_Tarot_18_Moon.jpg",
+  19: "https://upload.wikimedia.org/wikipedia/commons/1/17/RWS_Tarot_19_Sun.jpg",
+  20: "https://upload.wikimedia.org/wikipedia/commons/d/dd/RWS_Tarot_20_Judgement.jpg",
+  21: "https://upload.wikimedia.org/wikipedia/commons/f/ff/RWS_Tarot_21_World.jpg",
+  22: "https://upload.wikimedia.org/wikipedia/commons/9/90/RWS_Tarot_00_Fool.jpg",
+};
+/** Local copy used when a remote scan cannot be loaded. */
+export const localCard = (src: string) => {
+  const n = Object.entries(RWS_HD).find(([, u]) => u === src)?.[0];
+  return n ? `/media/decks/rws/${String(n).padStart(2, "0")}.webp` : null;
 };

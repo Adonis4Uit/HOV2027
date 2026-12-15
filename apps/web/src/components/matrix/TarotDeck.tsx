@@ -73,12 +73,13 @@ export function TarotDeck({ signs }: { signs: Record<string, string> }) {
       <TarotReading onOpen={setOpen} signs={signs} />
 
       <section className="mx-auto mt-28 max-w-[1440px] px-6">
-        <p className="mb-10 text-[11px] tracking-[0.32em] text-muted uppercase">{t("deck")}</p>
+        <p className="mb-10 text-center text-[11px] tracking-[0.32em] text-muted uppercase">{t("deck")}{deck ? ` · ${deck.name[lang] || deck.name.en}` : ""}</p>
         <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6" data-stagger>
           {ARCANA.map((a) => (
             <button key={a.n} type="button" onClick={() => setOpen(a)} className="text-left" data-cursor="view">
               <ArcanumCard a={a} lang={lang} sizes="(min-width:1024px) 16vw, (min-width:640px) 30vw, 45vw" />
-              <p className="mt-3 text-[10px] tracking-[0.2em] text-muted uppercase">{a.name[lang]}</p>
+              <p className="mt-3 text-center font-display text-base leading-tight">{a.title[lang]}</p>
+              <p className="mt-1 text-center font-mono text-[9px] tracking-[0.2em] text-muted uppercase">{a.numeral} · {a.name.en}</p>
             </button>
           ))}
         </div>

@@ -5,7 +5,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon, ZODIAC_ICONS, type IconName } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { ARCANUM_SKY } from "@/lib/decks";
+import { ARCANUM_SKY, deckRatio, isClassic } from "@/lib/decks";
+import { CardImage } from "./CardImage";
 import { pickLang, placeholderFor, type Arcanum } from "@/lib/tarot";
 import { useOracle } from "./OracleProvider";
 
@@ -42,16 +43,16 @@ export function CardBack({ src, className }: { src?: string | null; className?: 
   );
 }
 
-function Flip({ a, back, flipped, lang, onOpen, delay = 0 }: { a: Arcanum | null; back?: string | null; flipped: boolean; lang: "en" | "pl" | "it"; onOpen?: () => void; delay?: number }) {
+function Flip({ a, back, flipped, lang, onOpen, delay = 0, ratio = 2 / 3, classic = false }: { a: Arcanum | null; back?: string | null; flipped: boolean; lang: "en" | "pl" | "it"; onOpen?: () => void; delay?: number; ratio?: number; classic?: boolean }) {
   return (
-    <button type="button" onClick={onOpen} disabled={!flipped} className="group relative aspect-[2/3] w-full [perspective:1200px]" aria-label={a && flipped ? a.title[lang] : undefined}>
+    <button type="button" onClick={onOpen} disabled={!flipped} style={{ aspectRatio: ratio }} className="group relative w-full [perspective:1200px]" aria-label={a && flipped ? (classic ? a.name.en : a.title[lang]) : undefined}>
       <span
         className="absolute inset-0 transition-transform duration-[900ms] ease-[cubic-bezier(.2,.8,.2,1)] [transform-style:preserve-3d]"
         style={{ transform: flipped ? "rotateY(180deg)" : "none", transitionDelay: `${delay}ms` }}
       >
         <span className="absolute inset-0 [backface-visibility:hidden]"><CardBack src={back} /></span>
         <span className="absolute inset-0 overflow-hidden rounded-[9px] shadow-[0_24px_50px_-20px_rgba(0,0,0,0.7)] [backface-visibility:hidden] [transform:rotateY(180deg)]">
-          {a && <Image src={a.image} alt={a.title[lang]} fill sizes="220px" placeholder={placeholderFor(a.image)} className="object-cover" />}
+          {a && <CardImage src={a.image} alt={classic ? a.name.en : a.title[lang]} sizes="(min-width: 768px) 260px, 40vw" fit={classic ? "contain" : "cover"} className={classic ? "bg-[#F3EEE6]" : undefined} />}
           <span className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100 [background:linear-gradient(115deg,transparent_35%,rgba(255,236,190,0.45)_50%,transparent_65%)]" />
         </span>
       </span>
@@ -127,29 +128,33 @@ export function TarotReading({ onOpen, signs }: { onOpen: (a: Arcanum) => void; 
         <h2 className="mx-auto mt-4 max-w-3xl text-center font-display text-[clamp(2.2rem,5vw,4.2rem)] leading-[1]">{t("readingTitle")}</h2>
 
         {/* Deck and spread */}
-        <div className="mx-auto mt-12 grid max-w-4xl gap-8 md:grid-cols-2">
+        <div className="mx-auto mt-14 flex max-w-5xl flex-col items-center gap-12">
           {decks.length > 1 && (
-            <div>
-              <p className="mb-3 text-[10px] tracking-[0.28em] text-white/50 uppercase">{t("chooseDeck")}</p>
-              <div className="flex gap-3">
-                {decks.map((d) => (
-                  <button key={d.slug} type="button" disabled={busy} onClick={() => setDeck(d.slug)} className={cn("group w-24 text-left transition", deck?.slug === d.slug ? "opacity-100" : "opacity-50 hover:opacity-90")}>
-                    <span className={cn("relative block aspect-[2/3] overflow-hidden rounded-md ring-2 transition", deck?.slug === d.slug ? "ring-[#C6A15B]" : "ring-transparent")}>
-                      {d.cover ? <Image src={d.cover} alt="" fill sizes="96px" className="object-cover" /> : <CardBack src={d.back} />}
-                    </span>
-                    <span className="mt-2 block text-[11px] leading-tight">{d.name[lang] || d.name.en}</span>
-                  </button>
-                ))}
+            <div className="w-full text-center">
+              <p className="mb-6 text-[10px] tracking-[0.32em] text-[#C6A15B] uppercase">{t("chooseDeck")}</p>
+              <div className="flex flex-wrap items-end justify-center gap-6 md:gap-10">
+                {decks.map((d) => {
+                  const on = deck?.slug === d.slug;
+                  return (
+                    <button key={d.slug} type="button" disabled={busy} onClick={() => setDeck(d.slug)} className={cn("group flex w-28 flex-col items-center transition duration-500 md:w-36", on ? "opacity-100" : "opacity-55 hover:opacity-95")}>
+                      <span style={{ aspectRatio: deckRatio(d) }} className={cn("relative block w-full overflow-hidden rounded-[8px] bg-[#1A1320] shadow-[0_20px_40px_-18px_rgba(0,0,0,0.8)] ring-2 transition duration-500 group-hover:-translate-y-1.5", on ? "-translate-y-2 ring-[#C6A15B] shadow-[0_24px_50px_-16px_rgba(198,161,91,0.55)]" : "ring-white/5")}>
+                        {d.cover ? <CardImage src={d.cover} alt="" sizes="144px" fit={isClassic(d) ? "contain" : "cover"} className={isClassic(d) ? "bg-[#F3EEE6]" : undefined} /> : <CardBack src={d.back} />}
+                      </span>
+                      <span className={cn("mt-3 block w-full text-center text-[11px] leading-tight transition-colors", on ? "text-[#E3C98F]" : "text-white/70")}>{d.name[lang] || d.name.en}</span>
+                      <span className={cn("mt-1 h-px bg-[#C6A15B] transition-all duration-500", on ? "w-8" : "w-0")} />
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )}
-          <div className={cn(decks.length <= 1 && "md:col-span-2 md:mx-auto")}>
-            <p className="mb-3 text-[10px] tracking-[0.28em] text-white/50 uppercase">{t("chooseSpread")}</p>
-            <div className="grid grid-cols-3 gap-2">
+          <div className="w-full max-w-2xl text-center">
+            <p className="mb-6 text-[10px] tracking-[0.32em] text-[#C6A15B] uppercase">{t("chooseSpread")}</p>
+            <div className="grid grid-cols-3 gap-3">
               {(Object.keys(SPREADS) as SpreadKey[]).map((k) => (
-                <button key={k} type="button" disabled={busy} onClick={() => { setSpread(k); setPhase("idle"); setPicked([]); setRevealed(0); }} className={cn("flex flex-col items-center gap-2 border px-2 py-4 transition", spread === k ? "border-[#C6A15B] bg-[#C6A15B]/10" : "border-white/15 hover:border-white/40")}>
-                  <span className="flex gap-0.5">{Array.from({ length: SPREADS[k] }).map((_, i) => <span key={i} className="h-5 w-3 rounded-[2px] border border-[#C6A15B]/70" />)}</span>
-                  <span className="text-[10px] tracking-[0.16em] uppercase">{t(`spreads.${k}`)}</span>
+                <button key={k} type="button" disabled={busy} onClick={() => { setSpread(k); setPhase("idle"); setPicked([]); setRevealed(0); }} className={cn("flex flex-col items-center gap-4 border px-2 py-5 transition duration-500", spread === k ? "border-[#C6A15B] bg-[#C6A15B]/10 shadow-[0_0_40px_-12px_rgba(198,161,91,0.5)]" : "border-white/15 hover:border-white/40")}>
+                  <SpreadIcon n={SPREADS[k]} on={spread === k} />
+                  <span className="text-[10px] tracking-[0.18em] uppercase">{t(`spreads.${k}`)}</span>
                 </button>
               ))}
             </div>
@@ -213,10 +218,15 @@ export function TarotReading({ onOpen, signs }: { onOpen: (a: Arcanum) => void; 
                 return (
                   <div key={i} className="text-center">
                     <div className={cn("transition-all duration-700", a ? "translate-y-0 opacity-100" : "translate-y-3 opacity-30")}>
-                      {a ? <Flip a={a} back={deck?.back} flipped={revealed > i} lang={lang} onOpen={() => onOpen(a)} /> : <span className="block aspect-[2/3] rounded-[9px] border border-dashed border-white/20" />}
+                      {a ? <Flip a={a} back={deck?.back} flipped={revealed > i} lang={lang} onOpen={() => onOpen(a)} ratio={deckRatio(deck)} classic={isClassic(deck)} /> : <span style={{ aspectRatio: deckRatio(deck) }} className="block rounded-[9px] border border-dashed border-white/20" />}
                     </div>
                     <p className="mt-3 text-[10px] tracking-[0.24em] text-[#C6A15B] uppercase">{positions[i]}</p>
-                    {a && revealed > i && <p className="mt-1 animate-[hov-fade_0.8s_both] font-display text-lg leading-tight">{a.title[lang]}</p>}
+                    {a && revealed > i && (
+                      <>
+                        <p className="mt-1 animate-[hov-fade_0.8s_both] font-display text-lg leading-tight">{a.title[lang]}</p>
+                        <p className="mt-0.5 animate-[hov-fade_0.8s_both] font-mono text-[10px] tracking-[0.2em] text-white/50 uppercase">{a.numeral} · {a.name.en}</p>
+                      </>
+                    )}
                   </div>
                 );
               })}
@@ -263,4 +273,20 @@ export function TarotReading({ onOpen, signs }: { onOpen: (a: Arcanum) => void; 
       </div>
     </section>
   );
+}
+
+/** Mini cards laid out as the spread: one, a row of three, or the five-card cross. */
+function SpreadIcon({ n, on }: { n: number; on: boolean }) {
+  const card = (k: number, style?: React.CSSProperties) => (
+    <span key={k} style={style} className={cn("block h-7 w-[18px] rounded-[3px] border transition-all duration-500", on ? "border-[#E3C98F] bg-gradient-to-b from-[#C6A15B]/60 to-[#6E2340]/50" : "border-[#C6A15B]/60 bg-white/[0.03]")} />
+  );
+  if (n === 5)
+    return (
+      <span className="grid grid-cols-3 grid-rows-3 gap-0.5 [&>*]:h-4 [&>*]:w-[11px]">
+        <span />{card(0)}<span />
+        {card(1)}{card(2)}{card(3)}
+        <span />{card(4)}<span />
+      </span>
+    );
+  return <span className="flex h-[52px] items-center gap-1">{Array.from({ length: n }).map((_, k) => card(k, n === 3 ? { transform: `rotate(${(k - 1) * 8}deg) translateY(${Math.abs(k - 1) * 3}px)` } : undefined))}</span>;
 }

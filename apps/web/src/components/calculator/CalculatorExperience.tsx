@@ -136,7 +136,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
       <section className="relative overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
         <CosmicBackdrop wheel="none" tone="plum" />
         <div className="pointer-events-none absolute bottom-6 left-[-6%] hidden w-[46%] text-[#EDE6DA] opacity-70 lg:block" aria-hidden>
-          <Orbits className="w-full" label />
+          <Orbits label aspect="aspect-[3/2]" />
         </div>
         <div className="pointer-events-none absolute top-1/2 right-[-30%] w-[110%] -translate-y-1/2 text-[#EDE6DA]/10 md:right-[-12%] md:w-[62%]" aria-hidden>
           <EclipticWheel venusLongitude={wheelLon} activeSign={venus ?? null} labels={signs} className="w-full" />

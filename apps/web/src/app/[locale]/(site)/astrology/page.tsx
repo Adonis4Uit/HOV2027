@@ -7,13 +7,14 @@ import { Icon, type IconName } from "@/components/icons/Icon";
 import { CosmicBackdrop } from "@/components/ui/CosmicBackdrop";
 import { Orbits } from "@/components/ui/Orbits";
 import { SignGlyph } from "@/components/ui/SignGlyph";
+import { EmblemWheel } from "@/components/ui/EmblemWheel";
 import { Link } from "@/i18n/navigation";
 import { signNames } from "@/lib/i18n-helpers";
 import type { SectionKey } from "@/lib/sections";
 import { getSettings } from "@/lib/settings";
 import { getSiteImages, ph, type Img } from "@/lib/site-media";
 import { BODY_GLYPH, skyNow } from "@/lib/sky";
-import { ARCANA, placeholderFor } from "@/lib/tarot";
+import { ARCANA } from "@/lib/tarot";
 
 /** The planets move: refresh the page every hour. */
 export const revalidate = 3600;
@@ -40,9 +41,12 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
   if (!settings.sections.astrology) notFound();
   const t = await getTranslations("Astrology");
   const { signs } = await signNames();
+  const tStyle = await getTranslations("Style");
+  const archetypes = Object.fromEntries(SIGNS.map((s) => [s, tStyle(`${s}.archetype`)]));
   const imgs = await getSiteImages();
   const sky = skyNow();
   const phases = t.raw("phases") as string[];
+  const bodyNames = Object.fromEntries(["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Earth"].map((b) => [b, b === "Earth" ? t("earth") : t(`bodies.${b}`)]));
   const tools = TOOLS.filter((x) => settings.sections[x.key]);
   const toolImage: Partial<Record<SectionKey, Img | undefined>> = {
     venus: imgs.looks.libra,
@@ -57,7 +61,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
     <>
       {/* ——— Hero ——— */}
       <header className="relative overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
-        <CosmicBackdrop wheel="right" />
+        <CosmicBackdrop wheel="none" />
         <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-6 px-6 pt-16 pb-16 md:pt-24 md:pb-24">
           <div className="col-span-12 lg:col-span-7">
             <p className="hov-rise text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{t("kicker")}</p>
@@ -78,7 +82,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
             </div>
           </div>
           <div className="col-span-12 text-[#EDE6DA] lg:col-span-5">
-            <Orbits className="mx-auto w-full max-w-[560px]" label />
+            <Orbits className="mx-auto max-w-[720px]" aspect="aspect-[6/5]" label interactive names={bodyNames} labels={{ open: t("sky3d.open"), close: t("sky3d.close"), hint: t("sky3d.hint"), speed: t("sky3d.speed") }} />
           </div>
         </div>
       </header>
@@ -124,7 +128,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
               </li>
             ))}
             <li className="hidden bg-[#0C0B0D] p-6 text-[#EDE6DA] lg:block">
-              <Orbits className="h-full w-full opacity-80" />
+              <Orbits className="opacity-90" aspect="aspect-square" interactive names={bodyNames} labels={{ open: t("sky3d.open"), close: t("sky3d.close"), hint: t("sky3d.hint"), speed: t("sky3d.speed") }} />
             </li>
           </ol>
         </div>
@@ -170,27 +174,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
             <p className="text-[11px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("wheelKicker")}</p>
             <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.95]" data-reveal="mask">{t("wheelTitle")}</h2>
             <p className="mx-auto mt-5 max-w-md text-[15px] text-[#EDE6DA]/65">{t("wheelLead")}</p>
-            <div className="relative mx-auto mt-14 aspect-square w-full max-w-[640px]">
-              <div className="hov-spin-slow absolute inset-0" style={{ animationDuration: "160s" }}>
-                {SIGNS.map((s, k) => {
-                  const a = (k / 12) * 360;
-                  return (
-                    <div key={s} className="absolute top-1/2 left-1/2 h-[18%] w-[18%]" style={{ transform: `translate(-50%, -50%) rotate(${a}deg) translateY(-205%) rotate(-${a}deg)` }}>
-                      <div className="hov-spin-rev h-full w-full" style={{ animationDuration: "160s" }}>
-                        <Link href={`/venus/${s}`} className="group block h-full w-full" aria-label={signs[s]}>
-                          <SignGlyph sign={s} variant="emblem" className="h-full w-full transition-transform duration-500 group-hover:scale-125" />
-                        </Link>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-              <div className="absolute inset-[30%] flex items-center justify-center rounded-full border border-[#C9A46A]/25">
-                <div className="relative h-[70%] w-[70%] overflow-hidden rounded-full">
-                  <Image src={ARCANA[2]!.image} alt="" fill sizes="200px" placeholder={placeholderFor(ARCANA[2]!.image)} className="object-cover opacity-80" />
-                </div>
-              </div>
-            </div>
+            <EmblemWheel names={signs} archetypes={archetypes} center={ARCANA[2]!.image} hint={t("wheelHint")} />
           </div>
         </section>
       )}
