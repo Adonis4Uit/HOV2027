@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { emblemSrc } from "./SignGlyph";
+import { useSiteUi } from "./SiteUi";
 
 /**
  * The twelve emblems turning round a centre image. Hovering (or focusing) a sign stops the wheel,
@@ -12,6 +13,8 @@ import { emblemSrc } from "./SignGlyph";
  */
 export function EmblemWheel({ names, archetypes, center, hint }: { names: Record<string, string>; archetypes: Record<string, string>; center: StaticImageData | string; hint: string }) {
   const [active, setActive] = useState<Sign | null>(null);
+  const { emblems } = useSiteUi();
+  const em = (x: Sign) => emblems?.[x] || emblemSrc(x);
   const paused = active ? "paused" : "running";
   return (
     <div className="relative mx-auto mt-14 aspect-square w-full max-w-[680px]" onMouseLeave={() => setActive(null)}>
@@ -34,7 +37,7 @@ export function EmblemWheel({ names, archetypes, center, hint }: { names: Record
                 >
                   <span className={cn("absolute inset-0 rounded-full transition-all duration-500", on ? "bg-[radial-gradient(circle,rgba(201,164,106,0.55),transparent_68%)] blur-md" : "opacity-0")} />
                   <span className={cn("relative block h-full w-full transition-all duration-500 ease-[var(--hov-ease)]", on ? "scale-[1.32] drop-shadow-[0_0_24px_rgba(232,196,120,0.75)]" : active ? "scale-90 opacity-45 saturate-50" : "")}>
-                    <Image src={emblemSrc(s)} alt="" fill sizes="140px" className="object-contain" />
+                    <Image src={em(s)} alt="" fill sizes="140px" className="object-contain" />
                   </span>
                   {/* floating name */}
                   <span className={cn("pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 whitespace-nowrap transition-all duration-500 ease-[var(--hov-ease)]", on ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0")}>
@@ -58,7 +61,7 @@ export function EmblemWheel({ names, archetypes, center, hint }: { names: Record
           {active && (
             <>
               <span key={active} className="hov-swap relative h-[34%] w-[34%]">
-                <Image src={emblemSrc(active)} alt="" fill sizes="120px" className="object-contain drop-shadow-[0_0_20px_rgba(232,196,120,0.6)]" />
+                <Image src={em(active)} alt="" fill sizes="120px" className="object-contain drop-shadow-[0_0_20px_rgba(232,196,120,0.6)]" />
               </span>
               <span key={`${active}-n`} className="hov-swap mt-2 font-display text-[clamp(1.6rem,3.4vw,2.6rem)] leading-none italic text-[#E7C98E]">{names[active]}</span>
               <span key={`${active}-a`} className="hov-swap mt-2 max-w-[80%] text-[10px] tracking-[0.24em] text-[#EDE6DA]/70 uppercase [animation-delay:120ms]">{archetypes[active]}</span>

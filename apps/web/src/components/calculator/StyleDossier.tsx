@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { Orbits } from "@/components/ui/Orbits";
-import { emblemSrc } from "@/components/ui/SignGlyph";
+import { useEmblem } from "@/components/ui/SignGlyph";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -195,6 +195,7 @@ export function StyleDossier({ chart, names }: { chart: AstroChart; names: Recor
 
 /** A tall card with the sign's emblem that tilts in 3D under the pointer, with a holographic sheen. */
 function TiltCard({ sign, label, title, role }: { sign: Sign; label: string; title: string; role: string }) {
+  const src = useEmblem(sign);
   return (
     <div
       className="group relative mx-auto aspect-[3/4] w-full max-w-[420px] [perspective:1100px]"
@@ -217,7 +218,7 @@ function TiltCard({ sign, label, title, role }: { sign: Sign; label: string; tit
         <div className="absolute inset-3 rounded-[12px] border border-[#C9A46A]/40" />
         <div key={sign} className="hov-card-in absolute inset-[14%] [transform:translateZ(60px)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={emblemSrc(sign)} alt="" className="h-full w-full object-contain drop-shadow-[0_20px_40px_rgba(201,164,106,0.45)]" />
+          <img src={src} alt="" className="h-full w-full object-contain drop-shadow-[0_20px_40px_rgba(201,164,106,0.45)]" />
         </div>
         <div className="absolute inset-x-0 bottom-8 text-center [transform:translateZ(40px)]">
           <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{role}</p>

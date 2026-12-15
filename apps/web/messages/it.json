@@ -100,7 +100,9 @@
         "sun": "Sole",
         "moon": "Luna",
         "element": "Elemento"
-      }
+      },
+      "preview": "Anteprima dal vivo · il cielo continua a girare",
+      "ctaMine": "Apri il mio dossier di stile"
     },
     "journal": {
       "kicker": "The Venusian Journal",
@@ -1401,7 +1403,13 @@
       "hint": "Trascina per ruotare · rotella o pinch per lo zoom · passa su un pianeta",
       "speed": "Tempo"
     },
-    "wheelHint": "Passa su un segno"
+    "wheelHint": "Passa su un segno",
+    "meLogin": "Accedi",
+    "meHello": "Il tuo cielo, {name}",
+    "meNoChart": "Mancano ancora i dati di nascita: inseriscili una volta e passaporto, Matrice e numeri si compilano ovunque.",
+    "meAdd": "Aggiungi i miei dati di nascita",
+    "meCalc": "Prova il calcolatore",
+    "meDossier": "Il mio dossier di stile"
   },
   "Maintenance": {
     "title": "House of Venus · Torniamo presto",
@@ -1921,5 +1929,135 @@
     "done": "Fatto: non riceverai più le lettere. Puoi iscriverti di nuovo quando vuoi.",
     "invalid": "Questo link non è valido oppure l'iscrizione è già stata annullata.",
     "wait": "Un momento…"
+  },
+  "SignRitual": {
+    "aries": {
+      "love": "Si innamora in fretta e ama la caccia: vesti per la prima mossa, non per la lunga attesa.",
+      "beauty": "Labbra decise, viso nudo, dieci minuti netti.",
+      "scent": "Pepe rosa · zenzero · cedro affumicato",
+      "stone": "Diamante, diaspro rosso · oro rosa",
+      "focus": "L'Ariete governa la testa: orecchini importanti, un taglio netto, un cappello che entra per primo."
+    },
+    "taurus": {
+      "love": "Ama lentamente e per sempre: texture che invitano a toccare ancora.",
+      "beauty": "Creme ricche, labbra di velluto, tutto ciò che profuma di lusso.",
+      "scent": "Iris · tonka · sandalo",
+      "stone": "Smeraldo, quarzo rosa · oro giallo",
+      "focus": "Il Toro governa la gola: girocolli, foulard di seta, un bel colletto."
+    },
+    "gemini": {
+      "love": "Seduce prima con le parole: indossa un dettaglio che apra la conversazione.",
+      "beauty": "Eyeliner giocoso, due toni di blush, mescola e abbina.",
+      "scent": "Bergamotto · menta · muschio bianco",
+      "stone": "Agata, citrino · metalli misti",
+      "focus": "I Gemelli governano mani e braccia: anelli sovrapposti, bracciali, guanti con una storia."
+    },
+    "cancer": {
+      "love": "Ama come tornare a casa: capi così morbidi da voler essere abbracciati.",
+      "beauty": "Prima l'idratazione, pelle luminosa, un balsamo in ogni tasca.",
+      "scent": "Foglia di fico · latte · gelsomino",
+      "stone": "Perla, pietra di luna · argento",
+      "focus": "Il Cancro governa il petto: scollature in pizzo, un medaglione, un cardigan come un abbraccio."
+    },
+    "leo": {
+      "love": "Ama a voce alta: fatevi vedere insieme, vesti per l'ingresso.",
+      "beauty": "Bagliore dorato, sopracciglia definite, luce sugli zigomi.",
+      "scent": "Ambra · fiori d'arancio · benzoino",
+      "stone": "Citrino, peridoto · oro giallo",
+      "focus": "Il Leone governa cuore e schiena: schiene scoperte, un pendente sul cuore, una cappa."
+    },
+    "virgo": {
+      "love": "Dimostra amore nei dettagli: vince ciò che è perfetto da vicino.",
+      "beauty": "Pelle pulita, sopracciglia curate, un rituale fatto bene.",
+      "scent": "Neroli · tè verde · vetiver",
+      "stone": "Zaffiro, giada · oro bianco",
+      "focus": "La Vergine governa il ventre: vita alta, una cintura perfetta, una camicia croccante infilata."
+    },
+    "libra": {
+      "love": "Ama in armonia: completi coordinati, bellezza condivisa, niente di duro.",
+      "beauty": "Guance rosa tenue, labbra lucide, simmetria ovunque.",
+      "scent": "Rosa · peonia · legno di cashmere",
+      "stone": "Opale, quarzo rosa · oro rosa",
+      "focus": "La Bilancia governa la parte bassa della schiena e la pelle: scolli profondi, seta sulla pelle."
+    },
+    "scorpio": {
+      "love": "Ama in profondità e in privato: rivela piano, mai tutto insieme.",
+      "beauty": "Occhi smoky, labbra frutti di bosco scuri, pelle come raso.",
+      "scent": "Oud · orchidea nera · cuoio",
+      "stone": "Topazio, ossidiana · argento brunito",
+      "focus": "Lo Scorpione governa i fianchi: corsetteria, vita segnata, una fodera che conosci solo tu."
+    },
+    "sagittarius": {
+      "love": "Ama la libertà in compagnia: abiti che viaggiano bene insieme.",
+      "beauty": "Bronzo baciato dal sole, lentiggini benvenute, veloce e luminoso.",
+      "scent": "Cardamomo · bergamotto · cedro",
+      "stone": "Turchese, lapislazzuli · ottone",
+      "focus": "Il Sagittario governa le cosce: pantaloni ampi, stivali da equitazione, uno spacco che cammina."
+    },
+    "capricorn": {
+      "love": "Ama a lungo termine: investi in capi che invecchiano con te.",
+      "beauty": "Pelle opaca, sopracciglia strutturate, un rosso senza tempo la sera.",
+      "scent": "Vetiver · cuoio · tabacco",
+      "stone": "Granato, onice · oro antico",
+      "focus": "Il Capricorno governa ginocchia e ossa: spalle strutturate, stivali al ginocchio, un orologio serio."
+    },
+    "aquarius": {
+      "love": "Ama prima da amico: l'originalità è il miglior flirt.",
+      "beauty": "Eyeliner grafico, un tocco metallico, il colore inatteso.",
+      "scent": "Aldeidi · violetta · ozono",
+      "stone": "Ametista, labradorite · acciaio",
+      "focus": "L'Acquario governa le caviglie: scarpe insolite, cavigliere, pantaloni alla caviglia."
+    },
+    "pisces": {
+      "love": "Ama come in un sogno: fluido, romantico, un po' irreale.",
+      "beauty": "Illuminante iridescente, palpebre ad acquerello, effetto flou.",
+      "scent": "Ninfea · ambretta · sale marino",
+      "stone": "Acquamarina, perla · argento",
+      "focus": "I Pesci governano i piedi: ballerine, sandali bellissimi, un orlo che fluttua."
+    }
+  },
+  "SignPage": {
+    "ritualsKicker": "Rituali",
+    "ritualsTitle": "Oltre il guardaroba",
+    "love": "In amore",
+    "beauty": "Rituale di bellezza",
+    "scent": "Note olfattive",
+    "stone": "Pietre e metallo",
+    "day": "Il giorno per indossarlo",
+    "focus": "Dove mettere l'accento",
+    "dayText": "{day}: il giorno di {planet}, sovrano del segno.",
+    "nav": {
+      "wardrobe": "Guardaroba",
+      "palette": "Palette",
+      "rituals": "Rituali",
+      "pieces": "Capi",
+      "oracle": "Oracolo",
+      "affinity": "Affinità",
+      "sky": "Cielo"
+    },
+    "paletteKicker": "Laboratorio palette",
+    "paletteTitle": "Tre colori, una firma",
+    "paletteLead": "Tocca un colore per copiarlo. La formula qui sotto veste la capsule nei colori del segno: mescola per un nuovo outfit.",
+    "roles": [
+      "Base · 60%",
+      "Struttura · 30%",
+      "Accento · 10%"
+    ],
+    "formula": "Formula outfit",
+    "shuffle": "Mescola",
+    "copied": "Copiato",
+    "piecesKicker": "Scelti per questa Venere",
+    "drag": "Trascina o scorri",
+    "morePieces": "Nuovi capi per questa Venere arrivano a ogni transito.",
+    "moreCta": "Vedi tutti i capi",
+    "alsoKicker": "Dallo stesso elemento",
+    "alsoTitle": "Anche per questa Venere",
+    "visitsKicker": "Le visite di Venere",
+    "visitsTitle": "Quando Venere ritorna",
+    "visitStay": "dal {from} al {to}",
+    "visitNow": "Adesso",
+    "wheelHint": "Passa su un segno per vedere come incontra questa Venere",
+    "gifts": "Trova un regalo per questa Venere",
+    "scanner": "Scansiona il tuo guardaroba"
   }
 }

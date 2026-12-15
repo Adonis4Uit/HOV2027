@@ -1,7 +1,7 @@
 "use client";
 import { useTheme } from "next-themes";
 import type { User } from "@supabase/supabase-js";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { saveAstroProfile } from "@/lib/actions/account";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
@@ -37,6 +37,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
   const { setTheme } = useTheme();
+  // next-themes gives a new setTheme on every theme change: keep it in a ref so `load` (and the auth
+  // subscription) does not re-run on a toggle and put the old saved theme back.
+  const setThemeRef = useRef(setTheme);
+  setThemeRef.current = setTheme;
+  const themeAppliedFor = useRef<string | null>(null);
 
   const load = useCallback(async (u: User | null) => {
     setUser(u);
@@ -63,10 +68,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     }
     // The saved theme follows the account across devices.
+    // The saved theme is applied once per signed-in account, not on every token refresh.
     const th = (data as { theme?: string } | null)?.theme;
-    if (th === "light" || th === "dark") setTheme(th);
+    if ((th === "light" || th === "dark") && themeAppliedFor.current !== u.id) setThemeRef.current(th);
+    themeAppliedFor.current = u.id;
     setLoading(false);
-  }, [setTheme]);
+  }, []);
 
   useEffect(() => {
     const sb = supabaseBrowser();

@@ -8,6 +8,7 @@ import { CosmicBackdrop } from "@/components/ui/CosmicBackdrop";
 import { Orbits } from "@/components/ui/Orbits";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { EmblemWheel } from "@/components/ui/EmblemWheel";
+import { MyAstroCard } from "@/components/astrology/MyAstroCard";
 import { Link } from "@/i18n/navigation";
 import { signNames } from "@/lib/i18n-helpers";
 import type { SectionKey } from "@/lib/sections";
@@ -182,12 +183,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       {/* ——— Personal ——— */}
       <section className="mx-auto max-w-[1100px] px-6 pt-20 text-center md:pt-28">
         <Icon name="venus" className="mx-auto h-10 w-10 text-gold" />
-        <h2 className="mt-6 font-display text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">{t("meTitle")}</h2>
-        <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted">{t("meText")}</p>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Link href="/account/profile" className="inline-flex h-12 items-center gap-3 bg-ink px-8 text-[11px] tracking-[0.24em] text-bg uppercase hover:bg-plum">{t("meCta")}</Link>
-          <Link href="/register" className="inline-flex h-12 items-center gap-3 border border-ink px-8 text-[11px] tracking-[0.24em] uppercase hover:bg-ink hover:text-bg">{t("guestCta")}</Link>
-        </div>
+        <MyAstroCard />
       </section>
     </>
   );

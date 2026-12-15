@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/Button";
+import { PassportRows } from "./PassportRows";
 
 export async function CalculatorBand() {
   const t = await getTranslations("Home.passport");
@@ -15,14 +16,7 @@ export async function CalculatorBand() {
             {t("cta")}
           </Button>
         </div>
-        <dl className="col-span-12 self-end border-t border-bg/20 md:col-span-5 md:col-start-8">
-          {rows.map((r) => (
-            <div key={r} className="flex items-baseline justify-between border-b border-bg/20 py-4">
-              <dt className="text-[11px] tracking-[0.28em] uppercase opacity-60">{t(`rows.${r}`)}</dt>
-              <dd className="font-mono text-sm opacity-40">— · —°</dd>
-            </div>
-          ))}
-        </dl>
+        <PassportRows labels={Object.fromEntries(rows.map((r) => [r, t(`rows.${r}`)]))} cta={t("cta")} ctaMine={t("ctaMine")} preview={t("preview")} />
       </div>
     </section>
   );

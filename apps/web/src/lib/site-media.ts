@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import { ATELIER_IMAGES, GUIDE_LOOKS, GUIDE_STILLS, ORACLE_CARDS } from "./imagery";
+import { EMBLEMS } from "./emblems";
 import { MEDIA, VENUS_PORTRAITS } from "./media";
 import { createPublicClient } from "./supabase/public";
 
@@ -14,7 +15,14 @@ export const MEDIA_SLOTS: { group: string; key: string; label: string; original:
   ...SIGN_KEYS.map((s) => ({ group: "looks", key: `look.${s}`, label: s, original: GUIDE_LOOKS[s]! })),
   ...SIGN_KEYS.map((s) => ({ group: "stills", key: `still.${s}`, label: s, original: GUIDE_STILLS[s]! })),
   ...SIGN_KEYS.map((s) => ({ group: "oracle", key: `oracle.${s}`, label: s, original: ORACLE_CARDS[s]! })),
+  ...SIGN_KEYS.map((s) => ({ group: "emblems", key: `emblem.${s}`, label: s, original: EMBLEMS[s] })),
 ];
+
+/** Replaced emblems only (sign → URL), for client components through SiteUi. */
+export async function getEmblemOverrides(): Promise<Record<string, string>> {
+  const o = await getMediaOverrides();
+  return Object.fromEntries(SIGN_KEYS.filter((s) => o[`emblem.${s}`]).map((s) => [s, o[`emblem.${s}`]!]));
+}
 
 export async function getMediaOverrides(): Promise<Record<string, string>> {
   try {
@@ -37,6 +45,7 @@ export async function getSiteImages() {
     looks: bySign("look", GUIDE_LOOKS),
     stills: bySign("still", GUIDE_STILLS),
     oracle: bySign("oracle", ORACLE_CARDS),
+    emblems: bySign("emblem", EMBLEMS),
     atelier: {
       repair: (o["atelier.repair"] || ATELIER_IMAGES.repair) as Img,
       fitting: (o["atelier.fitting"] || ATELIER_IMAGES.fitting) as Img,

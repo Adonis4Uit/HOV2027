@@ -13,6 +13,7 @@ import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { Intro } from "@/components/motion/Intro";
 import { MotionRoot } from "@/components/motion/MotionRoot";
 import { getSettings } from "@/lib/settings";
+import { getEmblemOverrides } from "@/lib/site-media";
 import { getOracle } from "@/lib/oracle";
 import { OracleProvider } from "@/components/matrix/OracleProvider";
 import { SiteUiProvider } from "@/components/ui/SiteUi";
@@ -21,10 +22,10 @@ import { SiteUiProvider } from "@/components/ui/SiteUi";
 export default async function SiteLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, settings, oracle, tm] = await Promise.all([getTranslations("Nav"), getSettings(), getOracle(), getTranslations("Maintenance")]);
+  const [t, settings, oracle, tm, emblems] = await Promise.all([getTranslations("Nav"), getSettings(), getOracle(), getTranslations("Maintenance"), getEmblemOverrides()]);
   const note = settings.announcement.enabled ? settings.announcement[locale as "en" | "pl" | "it"] : "";
   return (
-    <SiteUiProvider value={{ zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav }}>
+    <SiteUiProvider value={{ zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems }}>
     <OracleProvider value={oracle}>
     <BagProvider enabled={settings.shopEnabled} eurRate={settings.fx.eur_pln}>
       {settings.maintenance.enabled && (

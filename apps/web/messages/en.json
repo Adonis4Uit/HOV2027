@@ -100,7 +100,9 @@
         "sun": "Sun",
         "moon": "Moon",
         "element": "Element"
-      }
+      },
+      "preview": "Live preview · the sky keeps turning",
+      "ctaMine": "Open my style dossier"
     },
     "journal": {
       "kicker": "The Venusian Journal",
@@ -1401,7 +1403,13 @@
       "hint": "Drag to turn · scroll or pinch to zoom · hover a planet",
       "speed": "Time"
     },
-    "wheelHint": "Hover a sign"
+    "wheelHint": "Hover a sign",
+    "meLogin": "Sign in",
+    "meHello": "Your sky, {name}",
+    "meNoChart": "Your birth data is still missing: add it once and the passport, Matrix and numbers fill in everywhere.",
+    "meAdd": "Add my birth data",
+    "meCalc": "Try the calculator",
+    "meDossier": "My style dossier"
   },
   "Maintenance": {
     "title": "House of Venus · Back soon",
@@ -1921,5 +1929,135 @@
     "done": "Done: you won't receive the letters any more. You can sign up again any time.",
     "invalid": "This link is not valid or you are already unsubscribed.",
     "wait": "One moment…"
+  },
+  "SignRitual": {
+    "aries": {
+      "love": "Falls fast and loves the chase: dress for the first move, not the long wait.",
+      "beauty": "Bold lip, bare face, ten minutes flat.",
+      "scent": "Pink pepper · ginger · smoked cedar",
+      "stone": "Diamond, red jasper · rose gold",
+      "focus": "Aries rules the head: statement earrings, a sharp haircut, a hat that enters first."
+    },
+    "taurus": {
+      "love": "Loves slowly and for good: textures that invite a second touch.",
+      "beauty": "Rich creams, a velvet lip, everything that smells expensive.",
+      "scent": "Iris · tonka · sandalwood",
+      "stone": "Emerald, rose quartz · yellow gold",
+      "focus": "Taurus rules the throat: chokers, silk scarves, a beautiful collar."
+    },
+    "gemini": {
+      "love": "Flirts with words first: wear one detail that starts a conversation.",
+      "beauty": "A playful liner, two tones of blush, mix and match.",
+      "scent": "Bergamot · mint · white musk",
+      "stone": "Agate, citrine · mixed metals",
+      "focus": "Gemini rules hands and arms: rings stacked, bangles, gloves with a story."
+    },
+    "cancer": {
+      "love": "Loves like coming home: pieces soft enough to be held.",
+      "beauty": "Hydration first, dewy skin, a balm in every pocket.",
+      "scent": "Fig leaf · milk · jasmine",
+      "stone": "Pearl, moonstone · silver",
+      "focus": "Cancer rules the chest: lace necklines, a locket, a cardigan worn like a hug."
+    },
+    "leo": {
+      "love": "Loves out loud: be seen together, dress for the entrance.",
+      "beauty": "Golden glow, defined brows, a shimmer on the high points.",
+      "scent": "Amber · orange blossom · benzoin",
+      "stone": "Citrine, peridot · yellow gold",
+      "focus": "Leo rules heart and back: open backs, a pendant over the heart, a cape."
+    },
+    "virgo": {
+      "love": "Shows love in details: what is perfect up close wins.",
+      "beauty": "Clean skin, groomed brows, a ritual done right.",
+      "scent": "Neroli · green tea · vetiver",
+      "stone": "Sapphire, jade · white gold",
+      "focus": "Virgo rules the belly: high waists, a perfect belt, a tucked crisp shirt."
+    },
+    "libra": {
+      "love": "Loves in harmony: matching sets, shared beauty, nothing harsh.",
+      "beauty": "Soft rose cheeks, a glossy lip, symmetry everywhere.",
+      "scent": "Rose · peony · cashmere wood",
+      "stone": "Opal, rose quartz · rose gold",
+      "focus": "Libra rules the lower back and skin: low backs, silk against the skin."
+    },
+    "scorpio": {
+      "love": "Loves deeply and privately: reveal slowly, never all at once.",
+      "beauty": "Smoky eye, dark berry lip, skin like satin.",
+      "scent": "Oud · black orchid · leather",
+      "stone": "Topaz, obsidian · blackened silver",
+      "focus": "Scorpio rules the hips: corsetry, a fitted waist, a lining only you know."
+    },
+    "sagittarius": {
+      "love": "Loves freedom with company: clothes that travel well together.",
+      "beauty": "Sun-kissed bronze, freckles welcome, quick and glowing.",
+      "scent": "Cardamom · bergamot · cedar",
+      "stone": "Turquoise, lapis · brass",
+      "focus": "Sagittarius rules the thighs: wide trousers, riding boots, a slit that walks."
+    },
+    "capricorn": {
+      "love": "Loves for the long run: invest in pieces that age with you.",
+      "beauty": "Matte skin, structured brows, a timeless red at night.",
+      "scent": "Vetiver · leather · tobacco",
+      "stone": "Garnet, onyx · old gold",
+      "focus": "Capricorn rules knees and bones: structured shoulders, knee-high boots, a serious watch."
+    },
+    "aquarius": {
+      "love": "Loves as a friend first: originality is the best flirt.",
+      "beauty": "Graphic liner, a metallic touch, the unexpected colour.",
+      "scent": "Aldehydes · violet · ozone",
+      "stone": "Amethyst, labradorite · steel",
+      "focus": "Aquarius rules the ankles: unusual shoes, anklets, cropped trousers."
+    },
+    "pisces": {
+      "love": "Loves like a dream: flowing, romantic, a little unreal.",
+      "beauty": "Iridescent highlight, watercolour lids, soft focus.",
+      "scent": "Water lily · ambrette · sea salt",
+      "stone": "Aquamarine, pearl · silver",
+      "focus": "Pisces rules the feet: ballet flats, beautiful sandals, a hem that floats."
+    }
+  },
+  "SignPage": {
+    "ritualsKicker": "Rituals",
+    "ritualsTitle": "Beyond the wardrobe",
+    "love": "In love",
+    "beauty": "Beauty ritual",
+    "scent": "Scent notes",
+    "stone": "Stones & metal",
+    "day": "Day to wear it",
+    "focus": "Where to put the accent",
+    "dayText": "{day}: the day of {planet}, ruler of the sign.",
+    "nav": {
+      "wardrobe": "Wardrobe",
+      "palette": "Palette",
+      "rituals": "Rituals",
+      "pieces": "Pieces",
+      "oracle": "Oracle",
+      "affinity": "Affinity",
+      "sky": "Sky"
+    },
+    "paletteKicker": "Palette lab",
+    "paletteTitle": "Three colours, one signature",
+    "paletteLead": "Tap a colour to copy it. The formula below dresses the capsule in the sign's colours: shuffle it for a new outfit.",
+    "roles": [
+      "Base · 60%",
+      "Structure · 30%",
+      "Accent · 10%"
+    ],
+    "formula": "Outfit formula",
+    "shuffle": "Shuffle",
+    "copied": "Copied",
+    "piecesKicker": "Chosen for this Venus",
+    "drag": "Drag or scroll",
+    "morePieces": "New pieces for this Venus arrive with every transit.",
+    "moreCta": "See all pieces",
+    "alsoKicker": "From the same element",
+    "alsoTitle": "Also for this Venus",
+    "visitsKicker": "Venus visits",
+    "visitsTitle": "When Venus comes back",
+    "visitStay": "from {from} to {to}",
+    "visitNow": "Now",
+    "wheelHint": "Hover a sign to see how it meets this Venus",
+    "gifts": "Find a gift for this Venus",
+    "scanner": "Scan your wardrobe"
   }
 }

@@ -100,7 +100,9 @@
         "sun": "Słońce",
         "moon": "Księżyc",
         "element": "Żywioł"
-      }
+      },
+      "preview": "Podgląd na żywo · niebo wciąż się obraca",
+      "ctaMine": "Otwórz moje dossier stylu"
     },
     "journal": {
       "kicker": "The Venusian Journal",
@@ -1401,7 +1403,13 @@
       "hint": "Przeciągnij, aby obrócić · kółko lub szczypnięcie, aby przybliżyć · najedź na planetę",
       "speed": "Czas"
     },
-    "wheelHint": "Najedź na znak"
+    "wheelHint": "Najedź na znak",
+    "meLogin": "Zaloguj się",
+    "meHello": "Twoje niebo, {name}",
+    "meNoChart": "Brakuje jeszcze danych urodzenia: dodaj je raz, a paszport, Matryca i liczby wypełnią się wszędzie.",
+    "meAdd": "Dodaj dane urodzenia",
+    "meCalc": "Wypróbuj kalkulator",
+    "meDossier": "Moje dossier stylu"
   },
   "Maintenance": {
     "title": "House of Venus · Wracamy wkrótce",
@@ -1921,5 +1929,135 @@
     "done": "Gotowe: listy nie będą już przychodzić. W każdej chwili możesz zapisać się ponownie.",
     "invalid": "Ten link jest nieważny albo już się wypisano.",
     "wait": "Chwila…"
+  },
+  "SignRitual": {
+    "aries": {
+      "love": "Zakochuje się szybko i lubi pościg: ubieraj się na pierwszy ruch, nie na długie czekanie.",
+      "beauty": "Mocne usta, czysta twarz, dziesięć minut.",
+      "scent": "Różowy pieprz · imbir · wędzony cedr",
+      "stone": "Diament, czerwony jaspis · różowe złoto",
+      "focus": "Baran rządzi głową: wyraziste kolczyki, ostra fryzura, kapelusz, który wchodzi pierwszy."
+    },
+    "taurus": {
+      "love": "Kocha powoli i na zawsze: faktury, które zapraszają do dotyku.",
+      "beauty": "Bogate kremy, aksamitne usta, wszystko, co pachnie luksusem.",
+      "scent": "Irys · tonka · drzewo sandałowe",
+      "stone": "Szmaragd, kwarc różowy · żółte złoto",
+      "focus": "Byk rządzi szyją: chokery, jedwabne apaszki, piękny kołnierz."
+    },
+    "gemini": {
+      "love": "Flirtuje najpierw słowami: noś jeden detal, który zaczyna rozmowę.",
+      "beauty": "Zabawna kreska, dwa odcienie różu, mieszaj i łącz.",
+      "scent": "Bergamotka · mięta · białe piżmo",
+      "stone": "Agat, cytryn · mieszane metale",
+      "focus": "Bliźnięta rządzą dłońmi i ramionami: pierścionki warstwami, bransolety, rękawiczki z historią."
+    },
+    "cancer": {
+      "love": "Kocha jak powrót do domu: rzeczy tak miękkie, że chce się je przytulić.",
+      "beauty": "Najpierw nawilżenie, świeża skóra, balsam w każdej kieszeni.",
+      "scent": "Liść figowca · mleko · jaśmin",
+      "stone": "Perła, kamień księżycowy · srebro",
+      "focus": "Rak rządzi klatką piersiową: koronkowe dekolty, medalion, kardigan jak uścisk."
+    },
+    "leo": {
+      "love": "Kocha głośno: bądźcie widoczni razem, ubieraj się na wejście.",
+      "beauty": "Złoty blask, wyraźne brwi, rozświetlenie na kościach policzkowych.",
+      "scent": "Ambra · kwiat pomarańczy · benzoes",
+      "stone": "Cytryn, perydot · żółte złoto",
+      "focus": "Lew rządzi sercem i plecami: odkryte plecy, wisior na sercu, peleryna."
+    },
+    "virgo": {
+      "love": "Okazuje miłość w detalach: wygrywa to, co idealne z bliska.",
+      "beauty": "Czysta skóra, zadbane brwi, rytuał zrobiony jak należy.",
+      "scent": "Neroli · zielona herbata · wetiweria",
+      "stone": "Szafir, jadeit · białe złoto",
+      "focus": "Panna rządzi brzuchem: wysoki stan, idealny pasek, wpuszczona sztywna koszula."
+    },
+    "libra": {
+      "love": "Kocha w harmonii: komplety, wspólne piękno, nic ostrego.",
+      "beauty": "Różowe policzki, błyszczące usta, symetria we wszystkim.",
+      "scent": "Róża · piwonia · drzewo kaszmirowe",
+      "stone": "Opal, kwarc różowy · różowe złoto",
+      "focus": "Waga rządzi dolną częścią pleców i skórą: głębokie wycięcia, jedwab na skórze."
+    },
+    "scorpio": {
+      "love": "Kocha głęboko i dyskretnie: odsłaniaj powoli, nigdy wszystkiego naraz.",
+      "beauty": "Przydymione oko, ciemne jagodowe usta, skóra jak satyna.",
+      "scent": "Oud · czarna orchidea · skóra",
+      "stone": "Topaz, obsydian · oksydowane srebro",
+      "focus": "Skorpion rządzi biodrami: gorsety, dopasowana talia, podszewka znana tylko tobie."
+    },
+    "sagittarius": {
+      "love": "Kocha wolność we dwoje: ubrania, które dobrze podróżują razem.",
+      "beauty": "Muśnięty słońcem brąz, piegi mile widziane, szybko i promiennie.",
+      "scent": "Kardamon · bergamotka · cedr",
+      "stone": "Turkus, lapis lazuli · mosiądz",
+      "focus": "Strzelec rządzi udami: szerokie spodnie, oficerki, rozcięcie, które idzie."
+    },
+    "capricorn": {
+      "love": "Kocha na długo: inwestuj w rzeczy, które starzeją się razem z tobą.",
+      "beauty": "Matowa skóra, wyrazista linia brwi, ponadczasowa czerwień wieczorem.",
+      "scent": "Wetiweria · skóra · tytoń",
+      "stone": "Granat, onyks · stare złoto",
+      "focus": "Koziorożec rządzi kolanami i kośćmi: wyraziste ramiona, kozaki do kolan, poważny zegarek."
+    },
+    "aquarius": {
+      "love": "Kocha najpierw jak przyjaciel: oryginalność to najlepszy flirt.",
+      "beauty": "Graficzna kreska, metaliczny akcent, nieoczekiwany kolor.",
+      "scent": "Aldehydy · fiołek · ozon",
+      "stone": "Ametyst, labradoryt · stal",
+      "focus": "Wodnik rządzi kostkami: nietypowe buty, bransoletki na kostkę, krótsze spodnie."
+    },
+    "pisces": {
+      "love": "Kocha jak we śnie: płynnie, romantycznie, trochę nierealnie.",
+      "beauty": "Opalizujący rozświetlacz, akwarelowe powieki, miękka ostrość.",
+      "scent": "Lilia wodna · ambreta · sól morska",
+      "stone": "Akwamaryn, perła · srebro",
+      "focus": "Ryby rządzą stopami: baleriny, piękne sandały, rąbek, który płynie."
+    }
+  },
+  "SignPage": {
+    "ritualsKicker": "Rytuały",
+    "ritualsTitle": "Poza garderobą",
+    "love": "W miłości",
+    "beauty": "Rytuał piękna",
+    "scent": "Nuty zapachowe",
+    "stone": "Kamienie i metal",
+    "day": "Dzień, by to nosić",
+    "focus": "Gdzie postawić akcent",
+    "dayText": "{day}: dzień planety {planet}, władcy znaku.",
+    "nav": {
+      "wardrobe": "Garderoba",
+      "palette": "Paleta",
+      "rituals": "Rytuały",
+      "pieces": "Rzeczy",
+      "oracle": "Wyrocznia",
+      "affinity": "Pokrewieństwa",
+      "sky": "Niebo"
+    },
+    "paletteKicker": "Laboratorium palety",
+    "paletteTitle": "Trzy kolory, jeden podpis",
+    "paletteLead": "Dotknij koloru, aby go skopiować. Formuła poniżej ubiera kapsułę w kolory znaku: przetasuj, aby dostać nowy strój.",
+    "roles": [
+      "Baza · 60%",
+      "Struktura · 30%",
+      "Akcent · 10%"
+    ],
+    "formula": "Formuła stroju",
+    "shuffle": "Przetasuj",
+    "copied": "Skopiowano",
+    "piecesKicker": "Wybrane dla tej Wenus",
+    "drag": "Przeciągnij lub przewiń",
+    "morePieces": "Nowe rzeczy dla tej Wenus przychodzą z każdym tranzytem.",
+    "moreCta": "Zobacz wszystkie rzeczy",
+    "alsoKicker": "Z tego samego żywiołu",
+    "alsoTitle": "Także dla tej Wenus",
+    "visitsKicker": "Wizyty Wenus",
+    "visitsTitle": "Kiedy Wenus wraca",
+    "visitStay": "od {from} do {to}",
+    "visitNow": "Teraz",
+    "wheelHint": "Najedź na znak, aby zobaczyć, jak spotyka tę Wenus",
+    "gifts": "Znajdź prezent dla tej Wenus",
+    "scanner": "Zeskanuj swoją szafę"
   }
 }
