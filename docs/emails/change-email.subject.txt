@@ -1,1 +1,0 @@
-{{ if eq .Data.locale "pl" }}Potwierdź nowy e-mail · House of Venus{{ else if eq .Data.locale "it" }}Conferma la nuova email · House of Venus{{ else }}Confirm your new e-mail · House of Venus{{ end }}

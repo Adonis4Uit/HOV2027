@@ -672,7 +672,8 @@
       "unconfirmed": "Conferma prima la tua email: controlla la casella.",
       "short": "La password deve avere almeno 8 caratteri.",
       "exists": "Esiste già un account con questa email. Accedi.",
-      "resetExpired": "Il link è scaduto. Richiedine uno nuovo."
+      "resetExpired": "Il link è scaduto. Richiedine uno nuovo.",
+      "link": "Questo link è scaduto o è già stato usato. Accedi o chiedine uno nuovo."
     },
     "login": {
       "kicker": "Il tuo account",
@@ -690,7 +691,8 @@
       "lead": ""
     },
     "language": "Lingua",
-    "languageHint": "Per il sito e per ogni e-mail che ti inviamo. Puoi cambiarla in qualsiasi momento dal tuo account."
+    "languageHint": "Per il sito e per ogni e-mail che ti inviamo. Puoi cambiarla in qualsiasi momento dal tuo account.",
+    "forgotLink": "Password dimenticata?"
   },
   "Account": {
     "kicker": "Il tuo account",

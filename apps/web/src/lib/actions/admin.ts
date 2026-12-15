@@ -26,14 +26,22 @@ const slugify = (s: string) =>
 
 // Settings ------------------------------------------------------------------------
 export async function setSetting(key: string, value: unknown): Promise<Result> {
-  const g = await guard(key === "decks_limit" ? "oracle" : "settings");
+  const g = await guard(key === "decks_limit" ? "oracle" : key === "emails" ? "emails" : "settings");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit"];
+  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "emails"];
   if (!allowed.includes(key)) return { ok: false, error: "key" };
   const { error } = await g.supabase.from("site_settings").upsert({ key, value });
   if (error) return { ok: false, error: error.message };
   refresh();
   return { ok: true };
+}
+
+/** Resend key or Send-Email-hook secret, stored in Supabase Vault (write only, admins). */
+export async function setMailSecret(name: "resend_api_key" | "send_email_hook_secret", value: string): Promise<Result> {
+  const g = await guard("settings");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const { error } = await g.supabase.rpc("admin_set_mail_secret", { p_name: name, p_value: value });
+  return error ? { ok: false, error: error.message } : { ok: true };
 }
 
 /** Pull today's official EUR rate from the National Bank of Poland now. */

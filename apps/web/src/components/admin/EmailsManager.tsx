@@ -1,63 +1,105 @@
 "use client";
 import { useLocale } from "next-intl";
-import { useEffect, useState } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
+import { setMailSecret, setSetting } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
-import index from "../../../public/email-templates/index.json";
+import {
+  DEFAULT_MAIL_SETTINGS, DESIGN_NAMES, DESIGNS, GROUPS, KIND_NAMES, LOCALES, designFor, renderEmail, sampleVars,
+  type Design, type Kind, type Locale, type MailSettings,
+} from "@/lib/emails/house-emails";
+import { supabaseBrowser } from "@/lib/supabase/client";
 import { useToast } from "./Toaster";
-import { btnGhost, btnPrimary, Card } from "./ui";
+import { btnGhost, btnPrimary, Card, inputClass } from "./ui";
 
-type Tpl = { slug: string; where: string; target: string; subject: string; langs: string[] };
-const TEMPLATES = index as Tpl[];
+export type MailStatus = { resend: boolean; hook: boolean; sent_24h: number; errors_24h: number } | null;
+export type MailLogRow = { id: number; kind: string; to_email: string; locale: string | null; design: string | null; status: string; error: string | null; created_at: string };
+
+const FN_URL = "https://kwtphyuywrnlxulanqsd.supabase.co/functions/v1/hov-mail";
+const ACCOUNT_KINDS = new Set(GROUPS[0]!.kinds);
 
 const L = {
   pl: {
-    preview: "Podgląd", code: "Kod HTML", copy: "Kopiuj HTML", copySubject: "Kopiuj temat", copied: "Skopiowano", download: "Pobierz .html", desktop: "Komputer", mobile: "Telefon", subject: "Temat", pasteIn: "Wklej w",
-    names: { "confirm-signup": "Potwierdzenie rejestracji", "reset-password": "Reset hasła", "magic-link": "Link logowania", "change-email": "Zmiana e-maila", invite: "Zaproszenie", reauthentication: "Kod weryfikacyjny", newsletter: "Newsletter", "order-reserved": "Zamówienie zarezerwowane" } as Record<string, string>,
-    guideTitle: "Jak to ustawić",
-    supabase: ["Otwórz Supabase › Authentication › Email Templates.", "Wybierz szablon o tej samej nazwie (kolumna „Wklej w”).", "Wklej temat i kod HTML, zapisz.", "Języki wybierają się same z konta klientki (pl / en / it). Potwierdzenie rejestracji jest po angielsku.", "Nadawca: Authentication › SMTP Settings z Brevo lub Resend (instrukcja poniżej)."],
-    provider: ["W Brevo: Kampanie › Szablony › Importuj HTML; w Resend: Broadcasts › New.", "Zastąp pola [[…]] treścią i linkami do zdjęć (prawy klik na zdjęciu w Obrazach › Kopiuj adres).", "Wyślij test do siebie przed wysyłką."],
-    smtpTitle: "Wysyłka e-maili (SMTP)",
-    smtp: ["Zalecamy Brevo: darmowe 300 e-maili dziennie, newsletter i SMTP w jednym, firma z UE.", "Alternatywa: Resend (3000/miesiąc, 100 dziennie za darmo), najlepszy do automatycznych e-maili.", "Dodaj domenę houseofvenus.pl u dostawcy i wpisz jego rekordy DNS (SPF, DKIM, DMARC) w Hostinger › DNS.", "W Supabase › Authentication › SMTP: host, port, login i hasło od dostawcy; nadawca noreply@houseofvenus.pl, nazwa House of Venus."],
+    groups: { account: "Konto (Supabase Auth)", house: "Życie domu (automatyczne)", campaign: "Kampanie" },
+    preview: "Podgląd", code: "Kod HTML", copy: "Kopiuj HTML", copied: "Skopiowano", download: "Pobierz .html", desktop: "Komputer", mobile: "Telefon", subject: "Temat", preheader: "Zajawka w skrzynce",
+    design: "Wygląd", useHere: "Ustaw dla tego e-maila", useAll: "Ustaw dla wszystkich", current: "W użyciu", on: "Wysyłany", off: "Wyłączony", saved: "Zapisano",
+    test: "Wyślij test do mnie", testSent: "Test wysłany na", testFail: "Test nie wyszedł",
+    langNote: "Język wybiera się sam: strona, z której klientka wysłała prośbę (pl / en / it), a potem język zapisany w jej koncie.",
+    conn: "Połączenie", connLead: "E-maile wychodzą z hello@houseofvenus.pl przez Resend. Klucze trzymamy w sejfie Supabase (Vault): po zapisaniu nie da się ich odczytać.",
+    resend: "Klucz API Resend", hook: "Sekret hooka Supabase", set: "Ustawiony", missing: "Brak", save: "Zapisz", replace: "Zastąp",
+    sent24: "Wysłane (24 h)", err24: "Błędy (24 h)",
+    hookSteps: ["Supabase › Authentication › Hooks › „Send Email hook” › Add.", "Typ: HTTPS. URL:", "Kliknij „Generate secret”, skopiuj sekret (v1,whsec_…) i wklej go tutaj.", "Zapisz hook w Supabase. Od tej chwili wszystkie e-maile konta wychodzą z tych szablonów, w języku klientki."],
+    log: "Ostatnie wysyłki", empty: "Jeszcze nic nie wysłano.", newsletterNote: "Układ do kampanii: skopiuj HTML do Resend › Broadcasts albo Brevo i zastąp pola [[…]].",
   },
   en: {
-    preview: "Preview", code: "HTML code", copy: "Copy HTML", copySubject: "Copy subject", copied: "Copied", download: "Download .html", desktop: "Desktop", mobile: "Phone", subject: "Subject", pasteIn: "Paste in",
-    names: { "confirm-signup": "Sign-up confirmation", "reset-password": "Password reset", "magic-link": "Sign-in link", "change-email": "E-mail change", invite: "Invitation", reauthentication: "Verification code", newsletter: "Newsletter", "order-reserved": "Order reserved" } as Record<string, string>,
-    guideTitle: "How to set it up",
-    supabase: ["Open Supabase › Authentication › Email Templates.", "Pick the template with the same name (“Paste in”).", "Paste the subject and the HTML code, then save.", "The language follows the customer's account (pl / en / it). The sign-up confirmation is in English.", "Sender: Authentication › SMTP Settings with Brevo or Resend (see below)."],
-    provider: ["Brevo: Campaigns › Templates › Import HTML; Resend: Broadcasts › New.", "Replace the [[…]] fields with your text and image links (Images › right click › Copy address).", "Send yourself a test before the real send."],
-    smtpTitle: "Sending e-mails (SMTP)",
-    smtp: ["We recommend Brevo: 300 free e-mails a day, newsletter and SMTP together, EU company.", "Alternative: Resend (3,000/month, 100/day free), best for automatic e-mails.", "Add houseofvenus.pl at the provider and enter its DNS records (SPF, DKIM, DMARC) in Hostinger › DNS.", "In Supabase › Authentication › SMTP: host, port, login and password from the provider; sender noreply@houseofvenus.pl, name House of Venus."],
+    groups: { account: "Account (Supabase Auth)", house: "House life (automatic)", campaign: "Campaigns" },
+    preview: "Preview", code: "HTML code", copy: "Copy HTML", copied: "Copied", download: "Download .html", desktop: "Desktop", mobile: "Phone", subject: "Subject", preheader: "Inbox preview text",
+    design: "Design", useHere: "Use for this e-mail", useAll: "Use for all", current: "In use", on: "Sent", off: "Switched off", saved: "Saved",
+    test: "Send me a test", testSent: "Test sent to", testFail: "Test failed",
+    langNote: "The language picks itself: the page the customer asked from (pl / en / it), then the language saved in her account.",
+    conn: "Connection", connLead: "E-mails leave from hello@houseofvenus.pl through Resend. Keys are kept in the Supabase safe (Vault): once saved they cannot be read back.",
+    resend: "Resend API key", hook: "Supabase hook secret", set: "Set", missing: "Missing", save: "Save", replace: "Replace",
+    sent24: "Sent (24 h)", err24: "Errors (24 h)",
+    hookSteps: ["Supabase › Authentication › Hooks › “Send Email hook” › Add.", "Type: HTTPS. URL:", "Click “Generate secret”, copy it (v1,whsec_…) and paste it here.", "Save the hook in Supabase. From then on every account e-mail uses these templates, in the customer's language."],
+    log: "Latest sends", empty: "Nothing sent yet.", newsletterNote: "Campaign layout: copy the HTML into Resend › Broadcasts or Brevo and replace the [[…]] fields.",
   },
   it: {
-    preview: "Anteprima", code: "Codice HTML", copy: "Copia HTML", copySubject: "Copia oggetto", copied: "Copiato", download: "Scarica .html", desktop: "Desktop", mobile: "Telefono", subject: "Oggetto", pasteIn: "Incolla in",
-    names: { "confirm-signup": "Conferma registrazione", "reset-password": "Reimposta password", "magic-link": "Link di accesso", "change-email": "Cambio email", invite: "Invito", reauthentication: "Codice di verifica", newsletter: "Newsletter", "order-reserved": "Ordine riservato" } as Record<string, string>,
-    guideTitle: "Come impostarla",
-    supabase: ["Apri Supabase › Authentication › Email Templates.", "Scegli il modello con lo stesso nome (colonna “Incolla in”).", "Incolla l'oggetto e il codice HTML, poi salva.", "La lingua segue l'account della cliente (pl / en / it). La conferma di registrazione è in inglese.", "Mittente: Authentication › SMTP Settings con Brevo o Resend (vedi sotto)."],
-    provider: ["Brevo: Campagne › Modelli › Importa HTML; Resend: Broadcasts › New.", "Sostituisci i campi [[…]] con testi e link delle foto (Immagini › tasto destro › Copia indirizzo).", "Manda un test a te stesso prima dell'invio vero."],
-    smtpTitle: "Invio delle email (SMTP)",
-    smtp: ["Consigliato Brevo: 300 email al giorno gratis, newsletter e SMTP insieme, azienda europea.", "Alternativa: Resend (3.000 al mese, 100 al giorno gratis), il migliore per le email automatiche.", "Aggiungi houseofvenus.pl dal fornitore e inserisci i suoi record DNS (SPF, DKIM, DMARC) in Hostinger › DNS.", "In Supabase › Authentication › SMTP: host, porta, login e password del fornitore; mittente noreply@houseofvenus.pl, nome House of Venus."],
+    groups: { account: "Account (Supabase Auth)", house: "Vita della casa (automatiche)", campaign: "Campagne" },
+    preview: "Anteprima", code: "Codice HTML", copy: "Copia HTML", copied: "Copiato", download: "Scarica .html", desktop: "Desktop", mobile: "Telefono", subject: "Oggetto", preheader: "Anteprima in casella",
+    design: "Stile", useHere: "Usa per questa email", useAll: "Usa per tutte", current: "In uso", on: "Inviata", off: "Disattivata", saved: "Salvato",
+    test: "Mandami un test", testSent: "Test inviato a", testFail: "Test non riuscito",
+    langNote: "La lingua si sceglie da sola: la pagina da cui la cliente ha fatto la richiesta (pl / en / it), poi la lingua salvata nel suo account.",
+    conn: "Collegamento", connLead: "Le email partono da hello@houseofvenus.pl tramite Resend. Le chiavi stanno nella cassaforte di Supabase (Vault): una volta salvate non si possono rileggere.",
+    resend: "Chiave API Resend", hook: "Segreto dell'hook Supabase", set: "Impostata", missing: "Manca", save: "Salva", replace: "Sostituisci",
+    sent24: "Inviate (24 h)", err24: "Errori (24 h)",
+    hookSteps: ["Supabase › Authentication › Hooks › “Send Email hook” › Add.", "Tipo: HTTPS. URL:", "Clicca “Generate secret”, copialo (v1,whsec_…) e incollalo qui.", "Salva l'hook in Supabase. Da quel momento tutte le email dell'account usano questi modelli, nella lingua della cliente."],
+    log: "Ultimi invii", empty: "Ancora nessun invio.", newsletterNote: "Layout per campagne: copia l'HTML in Resend › Broadcasts o Brevo e sostituisci i campi [[…]].",
   },
 };
 
-/** The house e-mails: preview each one (per language, desktop or phone), copy its code and subject, with the setup guide. */
-export function EmailsManager() {
+const SWATCH: Record<Design, [string, string, string]> = { noir: ["#0C0B0D", "#F6F1E9", "#C9A46A"], atelier: ["#FBF8F2", "#7A2948", "#B08D57"], celeste: ["#0B0910", "#15111C", "#D9B87A"] };
+
+function Pills<T extends string>({ items, value, onChange, label }: { items: readonly T[]; value: T; onChange: (v: T) => void; label?: (v: T) => string }) {
+  return (
+    <div className="flex gap-1 rounded-full bg-black/5 p-0.5 text-xs dark:bg-white/10">
+      {items.map((x) => (
+        <button key={x} type="button" onClick={() => onChange(x)} className={cn("rounded-full px-3 py-1.5 transition", value === x && "bg-white shadow-sm dark:bg-[#2A272E]")}>{label ? label(x) : x}</button>
+      ))}
+    </div>
+  );
+}
+
+/** The house e-mails: every message, three languages, three designs; live preview, test send, connection and log. */
+export function EmailsManager({ initial, status, log }: { initial: Partial<MailSettings> | null; status: MailStatus; log: MailLogRow[] }) {
   const loc = useLocale();
   const t = L[(loc in L ? loc : "en") as keyof typeof L];
+  const ui = (loc in L ? loc : "en") as Locale;
   const toast = useToast();
-  const [sel, setSel] = useState(TEMPLATES[0]!.slug);
-  const tpl = TEMPLATES.find((x) => x.slug === sel)!;
-  const [lang, setLang] = useState(loc);
+  const [cfg, setCfg] = useState<MailSettings>({ ...DEFAULT_MAIL_SETTINGS, ...(initial ?? {}) });
+  const [kind, setKind] = useState<Kind>("recovery");
+  const [lang, setLang] = useState<Locale>(ui);
+  const [design, setDesign] = useState<Design>(designFor("recovery", cfg));
   const [tab, setTab] = useState<"preview" | "code">("preview");
   const [width, setWidth] = useState<"desktop" | "mobile">("desktop");
-  const [code, setCode] = useState("");
-  const l = tpl.langs.includes(lang) ? lang : tpl.langs[0]!;
+  const [busy, start] = useTransition();
+  const [testing, setTesting] = useState(false);
+  const [secrets, setSecrets] = useState({ resend_api_key: "", send_email_hook_secret: "" });
+  const [st, setSt] = useState(status);
 
-  useEffect(() => {
-    setCode("");
-    void fetch(`/email-templates/${sel}.html`).then((r) => r.text()).then(setCode).catch(() => setCode(""));
-  }, [sel]);
+  const r = useMemo(() => renderEmail(kind, lang, design, sampleVars(kind, lang, typeof window === "undefined" ? undefined : window.location.origin)), [kind, lang, design]);
+  const inUse = designFor(kind, cfg);
 
+  const pick = (k: Kind) => {
+    setKind(k);
+    setDesign(designFor(k, cfg));
+  };
+  const save = (next: MailSettings) => {
+    setCfg(next);
+    start(async () => {
+      const res = await setSetting("emails", next);
+      toast(res.ok ? t.saved : res.error, res.ok ? "ok" : "error");
+    });
+  };
   const copy = async (v: string) => {
     try {
       await navigator.clipboard.writeText(v);
@@ -66,67 +108,166 @@ export function EmailsManager() {
       toast("Clipboard blocked", "error");
     }
   };
-  const steps = tpl.where === "supabase" ? t.supabase : t.provider;
+  const test = async () => {
+    setTesting(true);
+    const { data, error } = await supabaseBrowser().functions.invoke("hov-mail", { body: { test: true, kind, locale: lang, design } });
+    setTesting(false);
+    if (error || !data?.ok) toast(`${t.testFail}: ${error?.message ?? JSON.stringify(data?.error ?? "")}`, "error");
+    else toast(`${t.testSent} ${data.to}`);
+  };
+  const saveSecret = (name: "resend_api_key" | "send_email_hook_secret") =>
+    start(async () => {
+      const res = await setMailSecret(name, secrets[name]);
+      if (res.ok) {
+        setSecrets((s) => ({ ...s, [name]: "" }));
+        setSt((s) => (s ? { ...s, [name === "resend_api_key" ? "resend" : "hook"]: true } : s));
+      }
+      toast(res.ok ? t.saved : res.error, res.ok ? "ok" : "error");
+    });
+
+  const isOff = cfg.off?.includes(kind);
+  const fmt = new Intl.DateTimeFormat(loc, { dateStyle: "short", timeStyle: "short" });
 
   return (
-    <div className="grid gap-4 xl:grid-cols-[260px_minmax(0,1fr)]">
-      <aside className="space-y-1 xl:sticky xl:top-6 xl:self-start">
-        {TEMPLATES.map((x) => (
-          <button key={x.slug} type="button" onClick={() => setSel(x.slug)} className={cn("block w-full rounded-lg px-3 py-2.5 text-left transition", sel === x.slug ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "hover:bg-black/5 dark:hover:bg-white/10")}>
-            <span className="block text-sm font-medium">{t.names[x.slug] ?? x.slug}</span>
-            <span className="block text-[10px] tracking-[0.1em] uppercase opacity-60">{x.where === "supabase" ? "Supabase" : "Brevo / Resend"} · {x.langs.join(" ")}</span>
-          </button>
+    <div className="grid gap-4 xl:grid-cols-[270px_minmax(0,1fr)]">
+      <aside className="space-y-4 xl:sticky xl:top-6 xl:self-start">
+        {GROUPS.map((g) => (
+          <div key={g.id}>
+            <p className="mb-1.5 px-3 text-[10px] font-medium tracking-[0.14em] text-black/45 uppercase dark:text-white/45">{t.groups[g.id]}</p>
+            <div className="space-y-0.5">
+              {g.kinds.map((k) => (
+                <button key={k} type="button" onClick={() => pick(k)} className={cn("flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition", kind === k ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "hover:bg-black/5 dark:hover:bg-white/10")}>
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full border border-black/10" style={{ background: SWATCH[designFor(k, cfg)][0] }} />
+                  <span className={cn("flex-1", cfg.off?.includes(k) && "line-through opacity-50")}>{KIND_NAMES[k][ui]}</span>
+                </button>
+              ))}
+            </div>
+          </div>
         ))}
       </aside>
 
       <div className="min-w-0 space-y-4">
         <Card>
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex gap-1 rounded-full bg-black/5 p-0.5 text-xs dark:bg-white/10">
-              {(["preview", "code"] as const).map((k) => (
-                <button key={k} type="button" onClick={() => setTab(k)} className={cn("rounded-full px-3 py-1.5", tab === k && "bg-white shadow-sm dark:bg-[#2A272E]")}>{t[k]}</button>
-              ))}
-            </div>
-            {tab === "preview" && tpl.langs.length > 1 && (
-              <div className="flex gap-1 rounded-full bg-black/5 p-0.5 text-xs uppercase dark:bg-white/10">
-                {tpl.langs.map((x) => (
-                  <button key={x} type="button" onClick={() => setLang(x)} className={cn("rounded-full px-3 py-1.5", l === x && "bg-white shadow-sm dark:bg-[#2A272E]")}>{x}</button>
-                ))}
-              </div>
-            )}
-            {tab === "preview" && (
-              <div className="flex gap-1 rounded-full bg-black/5 p-0.5 text-xs dark:bg-white/10">
-                {(["desktop", "mobile"] as const).map((w) => (
-                  <button key={w} type="button" onClick={() => setWidth(w)} className={cn("rounded-full px-3 py-1.5", width === w && "bg-white shadow-sm dark:bg-[#2A272E]")}>{t[w]}</button>
-                ))}
-              </div>
-            )}
+            <Pills items={["preview", "code"] as const} value={tab} onChange={setTab} label={(x) => t[x]} />
+            <Pills items={LOCALES} value={lang} onChange={setLang} label={(x) => x.toUpperCase()} />
+            {tab === "preview" && <Pills items={["desktop", "mobile"] as const} value={width} onChange={setWidth} label={(x) => t[x]} />}
             <div className="ml-auto flex flex-wrap gap-2">
-              {tpl.subject && <button type="button" onClick={() => copy(tpl.subject)} className={btnGhost}>{t.copySubject}</button>}
-              <a href={`/email-templates/${sel}.html`} download={`${sel}.html`} className={btnGhost}><Icon name="upload" className="h-4 w-4 rotate-180" /> {t.download}</a>
-              <button type="button" disabled={!code} onClick={() => copy(code)} className={btnPrimary}><Icon name="check" className="h-4 w-4" /> {t.copy}</button>
+              {kind !== "newsletter" && (
+                <button type="button" disabled={testing} onClick={test} className={btnGhost}><Icon name="mail" className="h-4 w-4" /> {testing ? "…" : t.test}</button>
+              )}
+              <button type="button" onClick={() => {
+                const a = document.createElement("a");
+                a.href = URL.createObjectURL(new Blob([r.html], { type: "text/html" }));
+                a.download = `${kind}.${design}.${lang}.html`;
+                a.click();
+              }} className={btnGhost}><Icon name="upload" className="h-4 w-4 rotate-180" /> {t.download}</button>
+              <button type="button" onClick={() => copy(r.html)} className={btnPrimary}><Icon name="check" className="h-4 w-4" /> {t.copy}</button>
             </div>
           </div>
-          <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
-            <div><dt className="text-[10px] tracking-[0.12em] text-black/45 uppercase dark:text-white/45">{t.pasteIn}</dt><dd className="font-medium">{tpl.where === "supabase" ? `Supabase › Email Templates › ${tpl.target}` : tpl.target}</dd></div>
-            {tpl.subject && <div><dt className="text-[10px] tracking-[0.12em] text-black/45 uppercase dark:text-white/45">{t.subject}</dt><dd className="truncate font-mono text-xs" title={tpl.subject}>{tpl.subject}</dd></div>}
+
+          <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+            <div>
+              <dt className="text-[10px] tracking-[0.12em] text-black/45 uppercase dark:text-white/45">{t.subject} · {lang.toUpperCase()}</dt>
+              <dd className="mt-0.5 font-medium">{r.subject}</dd>
+            </div>
+            <div>
+              <dt className="text-[10px] tracking-[0.12em] text-black/45 uppercase dark:text-white/45">{t.preheader}</dt>
+              <dd className="mt-0.5 text-black/70 dark:text-white/70">{r.preheader}</dd>
+            </div>
           </dl>
+
+          <div className="mt-5 border-t border-black/10 pt-4 dark:border-white/10">
+            <p className="text-[10px] font-medium tracking-[0.12em] text-black/45 uppercase dark:text-white/45">{t.design}</p>
+            <div className="mt-2 grid gap-2 sm:grid-cols-3">
+              {DESIGNS.map((d) => (
+                <button key={d} type="button" onClick={() => setDesign(d)} className={cn("group flex items-center gap-3 rounded-xl border p-2.5 text-left transition", design === d ? "border-[#C6A15B] ring-2 ring-[#C6A15B]/30" : "border-black/10 hover:border-black/30 dark:border-white/10")}>
+                  <span className="flex h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-black/10">
+                    {SWATCH[d].map((c) => <span key={c} className="flex-1" style={{ background: c }} />)}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-medium">{DESIGN_NAMES[d][ui]}</span>
+                    {inUse === d && <span className="text-[10px] tracking-[0.1em] text-[#9B7A3D] uppercase">● {t.current}</span>}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <button type="button" disabled={busy || inUse === design} onClick={() => save({ ...cfg, per: { ...cfg.per, [kind]: design } })} className={btnGhost}>{t.useHere}</button>
+              <button type="button" disabled={busy} onClick={() => save({ ...cfg, design, per: {} })} className={btnGhost}>{t.useAll}</button>
+              {!ACCOUNT_KINDS.has(kind) && kind !== "newsletter" && (
+                <label className="ml-auto flex cursor-pointer items-center gap-2 text-sm">
+                  <input type="checkbox" checked={!isOff} onChange={(e) => save({ ...cfg, off: e.target.checked ? (cfg.off ?? []).filter((x) => x !== kind) : [...(cfg.off ?? []), kind] })} className="h-4 w-4 accent-[#C6A15B]" />
+                  {isOff ? t.off : t.on}
+                </label>
+              )}
+            </div>
+            <p className="mt-3 text-xs text-black/55 dark:text-white/55">{kind === "newsletter" ? t.newsletterNote : t.langNote}</p>
+          </div>
         </Card>
 
         {tab === "preview" ? (
-          <div className="flex justify-center rounded-xl bg-[#E9E4DC] p-4 dark:bg-black/40">
-            <iframe key={`${sel}-${l}`} title={sel} src={`/email-templates/${sel}.preview.${l}.html`} className={cn("h-[760px] rounded-lg bg-white shadow-xl transition-all duration-500", width === "mobile" ? "w-[380px]" : "w-full max-w-[720px]")} />
+          <div className="flex justify-center rounded-xl bg-[#E9E4DC] p-3 sm:p-4 dark:bg-black/40">
+            <iframe key={`${kind}-${lang}-${design}`} title={kind} srcDoc={r.html} className={cn("h-[780px] rounded-lg bg-white shadow-xl transition-all duration-500", width === "mobile" ? "w-[375px]" : "w-full max-w-[720px]")} />
           </div>
         ) : (
-          <pre className="max-h-[760px] overflow-auto rounded-xl bg-[#111014] p-5 font-mono text-[11px] leading-relaxed text-[#EDE8E0]" data-lenis-prevent>{code || "…"}</pre>
+          <pre className="max-h-[780px] overflow-auto rounded-xl bg-[#111014] p-5 font-mono text-[11px] leading-relaxed text-[#EDE8E0]" data-lenis-prevent>{r.html}</pre>
         )}
 
         <div className="grid gap-4 lg:grid-cols-2">
-          <Card title={t.guideTitle}>
-            <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed">{steps.map((s) => <li key={s}>{s}</li>)}</ol>
+          <Card title={t.conn}>
+            <p className="text-sm leading-relaxed text-black/65 dark:text-white/65">{t.connLead}</p>
+            {st && (
+              <div className="mt-3 flex flex-wrap gap-2 text-xs">
+                <span className="rounded-full bg-black/5 px-3 py-1 dark:bg-white/10">{t.sent24}: <b>{st.sent_24h}</b></span>
+                <span className={cn("rounded-full px-3 py-1", st.errors_24h ? "bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-200" : "bg-black/5 dark:bg-white/10")}>{t.err24}: <b>{st.errors_24h}</b></span>
+              </div>
+            )}
+            {(["resend_api_key", "send_email_hook_secret"] as const).map((name) => {
+              const ok = name === "resend_api_key" ? st?.resend : st?.hook;
+              return (
+                <div key={name} className="mt-4">
+                  <p className="flex items-center gap-2 text-sm font-medium">
+                    {name === "resend_api_key" ? t.resend : t.hook}
+                    <span className={cn("rounded-full px-2 py-0.5 text-[10px] tracking-[0.08em] uppercase", ok ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200" : "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200")}>{ok ? t.set : t.missing}</span>
+                  </p>
+                  <div className="mt-1.5 flex gap-2">
+                    <input type="password" autoComplete="off" value={secrets[name]} onChange={(e) => setSecrets((s) => ({ ...s, [name]: e.target.value }))} placeholder={name === "resend_api_key" ? "re_…" : "v1,whsec_…"} className={inputClass} />
+                    <button type="button" disabled={busy || secrets[name].length < 10} onClick={() => saveSecret(name)} className={btnPrimary}>{ok ? t.replace : t.save}</button>
+                  </div>
+                </div>
+              );
+            })}
+            <ol className="mt-5 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed">
+              {t.hookSteps.map((s, i) => (
+                <li key={s}>
+                  {s}
+                  {i === 1 && (
+                    <button type="button" onClick={() => copy(FN_URL)} className="mt-1 block w-full truncate rounded bg-black/5 px-2 py-1 text-left font-mono text-[11px] dark:bg-white/10">{FN_URL}</button>
+                  )}
+                </li>
+              ))}
+            </ol>
           </Card>
-          <Card title={t.smtpTitle}>
-            <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed">{t.smtp.map((s) => <li key={s}>{s}</li>)}</ol>
+
+          <Card title={t.log}>
+            {log.length === 0 ? (
+              <p className="text-sm text-black/55 dark:text-white/55">{t.empty}</p>
+            ) : (
+              <ul className="max-h-[420px] divide-y divide-black/5 overflow-auto text-sm dark:divide-white/10" data-lenis-prevent>
+                {log.map((x) => (
+                  <li key={x.id} className="flex items-start gap-3 py-2">
+                    <span className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", x.status === "sent" ? "bg-emerald-500" : x.status === "skipped" ? "bg-black/25" : "bg-red-500")} title={x.status} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-medium">{KIND_NAMES[x.kind as Kind]?.[ui] ?? x.kind} <span className="font-normal text-black/45 uppercase dark:text-white/45">· {x.locale}</span></span>
+                      <span className="block truncate text-xs text-black/55 dark:text-white/55">{x.to_email}</span>
+                      {x.error && <span className="block truncate text-xs text-red-700 dark:text-red-300" title={x.error}>{x.error}</span>}
+                    </span>
+                    <span className="shrink-0 text-xs text-black/45 dark:text-white/45">{fmt.format(new Date(x.created_at))}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </Card>
         </div>
       </div>

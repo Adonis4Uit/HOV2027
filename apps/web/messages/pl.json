@@ -672,7 +672,8 @@
       "unconfirmed": "Najpierw potwierdź e-mail: sprawdź skrzynkę.",
       "short": "Hasło musi mieć co najmniej 8 znaków.",
       "exists": "Konto z tym e-mailem już istnieje. Zaloguj się.",
-      "resetExpired": "Link wygasł. Poproś o nowy."
+      "resetExpired": "Link wygasł. Poproś o nowy.",
+      "link": "Ten link wygasł albo został już użyty. Zaloguj się lub poproś o nowy."
     },
     "login": {
       "kicker": "Twoje konto",
@@ -690,7 +691,8 @@
       "lead": ""
     },
     "language": "Język",
-    "languageHint": "Dla strony i wszystkich e-maili, które wysyłamy. Możesz go zmienić w każdej chwili na swoim koncie."
+    "languageHint": "Dla strony i wszystkich e-maili, które wysyłamy. Możesz go zmienić w każdej chwili na swoim koncie.",
+    "forgotLink": "Nie pamiętasz hasła?"
   },
   "Account": {
     "kicker": "Twoje konto",

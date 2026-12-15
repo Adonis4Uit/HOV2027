@@ -1,0 +1,485 @@
+/**
+ * House of Venus e-mails: every message in three languages (pl, en, it) and three designs.
+ *
+ * ONE SOURCE for two places:
+ *  - the dashboard (Admin › E-mails) renders previews with it;
+ *  - the Supabase Edge Function `hov-mail` sends with it (a copy is made by
+ *    `apps/web/scripts/sync-mail-function.mjs` into `supabase/functions/hov-mail/`).
+ * So this file must stay dependency-free and run in Node, browsers and Deno.
+ */
+
+export const LOCALES = ["pl", "en", "it"] as const;
+export type Locale = (typeof LOCALES)[number];
+
+export const DESIGNS = ["noir", "atelier", "celeste"] as const;
+export type Design = (typeof DESIGNS)[number];
+
+export const KINDS = [
+  // Accounts (Supabase Auth, through the send-email hook)
+  "signup", "invite", "magiclink", "recovery", "email_change_current", "email_change_new", "reauthentication",
+  "password_changed", "email_changed", "security_notice",
+  // House life (database events)
+  "welcome", "newsletter_welcome",
+  "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled",
+  "reading_received", "reading_ready",
+  // Campaign layout (sent from Resend Broadcasts or Brevo)
+  "newsletter",
+] as const;
+export type Kind = (typeof KINDS)[number];
+
+export const GROUPS: { id: "account" | "house" | "campaign"; kinds: Kind[] }[] = [
+  { id: "account", kinds: ["signup", "recovery", "magiclink", "email_change_new", "email_change_current", "reauthentication", "invite", "password_changed", "email_changed", "security_notice"] },
+  { id: "house", kinds: ["welcome", "newsletter_welcome", "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled", "reading_received", "reading_ready"] },
+  { id: "campaign", kinds: ["newsletter"] },
+];
+
+export type OrderLine = { title: string; price: number; image?: string | null };
+export type MailVars = {
+  site?: string;
+  name?: string | null;
+  url?: string;
+  token?: string;
+  email?: string;
+  newEmail?: string;
+  order?: {
+    number: number | string;
+    items: OrderLine[];
+    currency: string;
+    subtotal: number;
+    shipping: number;
+    discount?: number;
+    total: number;
+    method?: string | null;
+    tracking?: string | null;
+    bank?: { iban?: string; holder?: string; blik?: string; note?: string } | null;
+  };
+  reading?: { number: number | string; kind: string; price: number; currency: string };
+  newsletter?: { kicker: string; title: string; italic: string; text: string; button: string; href: string; pieces?: { title: string; meta: string; image: string; href: string }[] };
+};
+
+export type MailSettings = {
+  /** Design used when a message has none of its own. */
+  design: Design;
+  /** Per-message design. */
+  per?: Partial<Record<Kind, Design>>;
+  /** Messages switched off (house events only: account e-mails always go out). */
+  off?: Kind[];
+  from?: string;
+  replyTo?: string;
+};
+export const DEFAULT_MAIL_SETTINGS: MailSettings = { design: "noir", per: {}, off: [], from: "House of Venus <hello@houseofvenus.pl>", replyTo: "hello@houseofvenus.pl" };
+
+export const SITE = "https://houseofvenus.pl";
+
+export function designFor(kind: Kind, s?: Partial<MailSettings> | null): Design {
+  const d = s?.per?.[kind] ?? s?.design;
+  return d && (DESIGNS as readonly string[]).includes(d) ? d : "noir";
+}
+
+export function pickLocale(...candidates: (string | null | undefined)[]): Locale {
+  for (const c of candidates) {
+    const v = (c ?? "").slice(0, 2).toLowerCase();
+    if ((LOCALES as readonly string[]).includes(v)) return v as Locale;
+  }
+  return "pl";
+}
+
+// ————————————————————————————————————————————————————————— palettes and fonts
+
+const SERIF = "'Bodoni Moda','Didot','Bodoni 72',Georgia,'Times New Roman',serif";
+const SANS = "'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif";
+const MONO = "'SFMono-Regular',Consolas,'Liberation Mono',monospace";
+
+type Palette = {
+  page: string; card: string; ink: string; text: string; muted: string; accent: string; gold: string;
+  line: string; soft: string; btnBg: string; btnText: string; band: string; bandText: string; logo: string; scheme: "light" | "dark";
+};
+const P: Record<Design, Palette> = {
+  noir: { page: "#F6F1E9", card: "#FFFFFF", ink: "#0C0B0D", text: "#3B3536", muted: "#7A716A", accent: "#6E2340", gold: "#C9A46A", line: "#EEE7DC", soft: "#F6F1E9", btnBg: "#0C0B0D", btnText: "#FFFFFF", band: "#0C0B0D", bandText: "#C9A46A", logo: "email-logo-white.png", scheme: "light" },
+  atelier: { page: "#EFE8DC", card: "#FBF8F2", ink: "#1A1416", text: "#3F3739", muted: "#857A70", accent: "#7A2948", gold: "#B08D57", line: "#E4D9C7", soft: "#F3ECE0", btnBg: "#7A2948", btnText: "#FBF8F2", band: "#FBF8F2", bandText: "#B08D57", logo: "email-logo-black.png", scheme: "light" },
+  celeste: { page: "#0B0910", card: "#15111C", ink: "#F4EEE4", text: "#CFC6BC", muted: "#8E8497", accent: "#E3B8C9", gold: "#D9B87A", line: "#2A2333", soft: "#1D1726", btnBg: "#D9B87A", btnText: "#0B0910", band: "#0B0910", bandText: "#D9B87A", logo: "email-logo-white.png", scheme: "dark" },
+};
+
+const esc = (s: unknown) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+export function money(n: number, currency: string, locale: Locale): string {
+  try {
+    return new Intl.NumberFormat(locale === "pl" ? "pl-PL" : locale === "it" ? "it-IT" : "en-GB", { style: "currency", currency, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+  } catch {
+    return `${n} ${currency}`;
+  }
+}
+
+// ————————————————————————————————————————————————————————— copy
+
+type Copy = {
+  subject: string; pre: string; kicker: string; title: string; italic: string; text: string;
+  button?: string; small?: string;
+};
+type CopyFn = (v: MailVars, l: Locale) => Copy;
+
+const hi = (v: MailVars, l: Locale) => {
+  const n = (v.name ?? "").trim().split(/\s+/)[0];
+  if (!n) return "";
+  return { pl: `${esc(n)}, `, en: `${esc(n)}, `, it: `${esc(n)}, ` }[l];
+};
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+const READING_KINDS: Record<string, Record<Locale, string>> = {
+  astral: { pl: "Czytanie astralne", en: "Astral reading", it: "Lettura astrale" },
+  matrix: { pl: "Matryca Przeznaczenia", en: "Destiny Matrix reading", it: "Lettura della Matrice" },
+  numerology: { pl: "Numerologia", en: "Numerology reading", it: "Lettura numerologica" },
+  complete: { pl: "Pełny portret", en: "The complete portrait", it: "Il ritratto completo" },
+};
+export const readingLabel = (k: string, l: Locale) => READING_KINDS[k]?.[l] ?? k;
+
+const C: Record<Kind, Record<Locale, CopyFn>> = {
+  signup: {
+    pl: (v) => ({ subject: "Potwierdź swój e-mail · House of Venus", pre: "Jedno kliknięcie i twoja Wenus czeka.", kicker: "Witamy w domu", title: "Twoja Wenus", italic: "czeka.", text: `${cap(hi(v, "pl"))}dziękujemy, że dołączasz do House of Venus. Potwierdź e-mail, aby otworzyć konto: profil astralny, zapisane rzeczy, czytania i Matryca Przeznaczenia będą na ciebie czekać.`, button: "Potwierdzam e-mail", small: "Nie zakładałaś konta? Zignoruj tę wiadomość." }),
+    en: (v) => ({ subject: "Confirm your e-mail · House of Venus", pre: "One click and your Venus is waiting.", kicker: "Welcome to the house", title: "Your Venus", italic: "is waiting.", text: `${cap(hi(v, "en"))}thank you for joining House of Venus. Confirm your e-mail to open your account: your astral profile, saved pieces, readings and the Destiny Matrix will be ready for you.`, button: "Confirm my e-mail", small: "Didn't create an account? You can ignore this e-mail." }),
+    it: (v) => ({ subject: "Conferma la tua email · House of Venus", pre: "Un clic e la tua Venere ti aspetta.", kicker: "Benvenuta in casa", title: "La tua Venere", italic: "ti aspetta.", text: `${cap(hi(v, "it"))}grazie di essere entrata in House of Venus. Conferma l'email per aprire il tuo account: profilo astrale, capi salvati, letture e Matrice del Destino saranno pronti per te.`, button: "Confermo l'email", small: "Non hai creato un account? Ignora questa email." }),
+  },
+  invite: {
+    pl: () => ({ subject: "Zaproszenie · House of Venus", pre: "Dom otwiera się dla ciebie.", kicker: "Zaproszenie", title: "Dom", italic: "otwiera się dla ciebie.", text: "Zaproszono cię do House of Venus. Przyjmij zaproszenie, ustaw hasło i wejdź.", button: "Przyjmuję zaproszenie", small: "Nie spodziewałaś się tego? Zignoruj tę wiadomość." }),
+    en: () => ({ subject: "You're invited · House of Venus", pre: "The house opens for you.", kicker: "An invitation", title: "The house", italic: "opens for you.", text: "You have been invited to House of Venus. Accept, choose a password and come in.", button: "Accept the invitation", small: "Not expecting this? You can ignore this e-mail." }),
+    it: () => ({ subject: "Sei invitata · House of Venus", pre: "La casa si apre per te.", kicker: "Un invito", title: "La casa", italic: "si apre per te.", text: "Sei stata invitata in House of Venus. Accetta, scegli una password ed entra.", button: "Accetto l'invito", small: "Non te lo aspettavi? Ignora questa email." }),
+  },
+  magiclink: {
+    pl: () => ({ subject: "Twój link logowania · House of Venus", pre: "Wejdź jednym kliknięciem.", kicker: "Logowanie", title: "Wejdź", italic: "do domu.", text: "Kliknij, aby zalogować się bez hasła. Link jest jednorazowy i działa przez godzinę.", button: "Zaloguj się", small: "Nie prosiłaś o link? Zignoruj tę wiadomość." }),
+    en: () => ({ subject: "Your sign-in link · House of Venus", pre: "Step inside with one click.", kicker: "Sign in", title: "Step", italic: "inside.", text: "Click to sign in without a password. The link works once, for one hour.", button: "Sign in", small: "Didn't ask for it? Ignore this e-mail." }),
+    it: () => ({ subject: "Il tuo link di accesso · House of Venus", pre: "Entra con un clic.", kicker: "Accesso", title: "Entra", italic: "in casa.", text: "Clicca per accedere senza password. Il link vale una sola volta, per un'ora.", button: "Accedi", small: "Non l'hai chiesto? Ignora questa email." }),
+  },
+  recovery: {
+    pl: (v) => ({ subject: "Nowe hasło · House of Venus", pre: "Ustaw nowe hasło do konta.", kicker: "Twoje konto", title: "Nowe", italic: "hasło.", text: `${cap(hi(v, "pl"))}poproszono o zmianę hasła do twojego konta House of Venus. Kliknij poniżej, aby ustawić nowe. Link działa przez godzinę i tylko raz.`, button: "Ustaw nowe hasło", small: "Jeśli to nie ty, zignoruj tę wiadomość: hasło się nie zmieni." }),
+    en: (v) => ({ subject: "Reset your password · House of Venus", pre: "Choose a new password.", kicker: "Your account", title: "A new", italic: "password.", text: `${cap(hi(v, "en"))}someone asked to reset the password of your House of Venus account. Click below to choose a new one. The link works once, for one hour.`, button: "Choose a new password", small: "If it wasn't you, ignore this e-mail: your password stays the same." }),
+    it: (v) => ({ subject: "Nuova password · House of Venus", pre: "Scegli una nuova password.", kicker: "Il tuo account", title: "Una nuova", italic: "password.", text: `${cap(hi(v, "it"))}è stato chiesto di reimpostare la password del tuo account House of Venus. Clicca qui sotto per sceglierne una nuova. Il link vale una sola volta, per un'ora.`, button: "Scegli una nuova password", small: "Se non sei stata tu, ignora questa email: la password resta la stessa." }),
+  },
+  email_change_new: {
+    pl: (v) => ({ subject: "Potwierdź nowy e-mail · House of Venus", pre: "Jeszcze jedno kliknięcie.", kicker: "Twoje konto", title: "Nowy", italic: "adres.", text: `Potwierdź, że od teraz piszemy na ${esc(v.newEmail || v.email)}.`, button: "Potwierdzam nowy adres", small: "Jeśli to nie ty, napisz do nas: hello@houseofvenus.pl" }),
+    en: (v) => ({ subject: "Confirm your new e-mail · House of Venus", pre: "One more click.", kicker: "Your account", title: "A new", italic: "address.", text: `Confirm that from now on we write to ${esc(v.newEmail || v.email)}.`, button: "Confirm the new address", small: "If it wasn't you, write to us: hello@houseofvenus.pl" }),
+    it: (v) => ({ subject: "Conferma la nuova email · House of Venus", pre: "Ancora un clic.", kicker: "Il tuo account", title: "Un nuovo", italic: "indirizzo.", text: `Conferma che da ora in poi ti scriviamo a ${esc(v.newEmail || v.email)}.`, button: "Confermo il nuovo indirizzo", small: "Se non sei stata tu, scrivici: hello@houseofvenus.pl" }),
+  },
+  email_change_current: {
+    pl: (v) => ({ subject: "Zmiana adresu e-mail · House of Venus", pre: "Potwierdź zmianę z obecnego adresu.", kicker: "Bezpieczeństwo", title: "Zmiana", italic: "adresu.", text: `Poproszono o zmianę e-maila konta z ${esc(v.email)} na ${esc(v.newEmail)}. Potwierdź z tego adresu, aby zmiana weszła w życie.`, button: "Potwierdzam zmianę", small: "To nie ty? Nic nie klikaj i zmień hasło." }),
+    en: (v) => ({ subject: "E-mail change requested · House of Venus", pre: "Confirm the change from your current address.", kicker: "Security", title: "A change of", italic: "address.", text: `Someone asked to change your account e-mail from ${esc(v.email)} to ${esc(v.newEmail)}. Confirm from this address for the change to take effect.`, button: "Confirm the change", small: "Not you? Don't click anything and change your password." }),
+    it: (v) => ({ subject: "Cambio email richiesto · House of Venus", pre: "Conferma il cambio dall'indirizzo attuale.", kicker: "Sicurezza", title: "Cambio di", italic: "indirizzo.", text: `È stato chiesto di cambiare l'email del tuo account da ${esc(v.email)} a ${esc(v.newEmail)}. Conferma da questo indirizzo perché il cambio sia valido.`, button: "Confermo il cambio", small: "Non sei stata tu? Non cliccare nulla e cambia la password." }),
+  },
+  reauthentication: {
+    pl: () => ({ subject: "Kod weryfikacyjny · House of Venus", pre: "Twój jednorazowy kod.", kicker: "Bezpieczeństwo", title: "Twój", italic: "kod.", text: "Wpisz ten kod, aby potwierdzić operację. Działa kilka minut.", small: "Jeśli to nie ty, zmień hasło i napisz do nas." }),
+    en: () => ({ subject: "Your verification code · House of Venus", pre: "Your one-time code.", kicker: "Security", title: "Your", italic: "code.", text: "Enter this code to confirm the action. It works for a few minutes.", small: "If it wasn't you, change your password and write to us." }),
+    it: () => ({ subject: "Codice di verifica · House of Venus", pre: "Il tuo codice monouso.", kicker: "Sicurezza", title: "Il tuo", italic: "codice.", text: "Inserisci questo codice per confermare l'operazione. Vale pochi minuti.", small: "Se non sei stata tu, cambia la password e scrivici." }),
+  },
+  password_changed: {
+    pl: (v) => ({ subject: "Hasło zostało zmienione · House of Venus", pre: "Twoje hasło jest nowe.", kicker: "Bezpieczeństwo", title: "Hasło", italic: "zmienione.", text: `${cap(hi(v, "pl"))}hasło do twojego konta właśnie się zmieniło. Jeśli to ty, wszystko w porządku.`, button: "Moje konto", small: "To nie ty? Ustaw nowe hasło od razu i napisz do nas: hello@houseofvenus.pl" }),
+    en: (v) => ({ subject: "Your password was changed · House of Venus", pre: "Your password is new.", kicker: "Security", title: "Password", italic: "changed.", text: `${cap(hi(v, "en"))}the password of your account has just been changed. If it was you, all is well.`, button: "My account", small: "Not you? Reset your password right away and write to us: hello@houseofvenus.pl" }),
+    it: (v) => ({ subject: "Password cambiata · House of Venus", pre: "La tua password è nuova.", kicker: "Sicurezza", title: "Password", italic: "cambiata.", text: `${cap(hi(v, "it"))}la password del tuo account è appena stata cambiata. Se sei stata tu, va tutto bene.`, button: "Il mio account", small: "Non sei stata tu? Reimposta subito la password e scrivici: hello@houseofvenus.pl" }),
+  },
+  email_changed: {
+    pl: (v) => ({ subject: "E-mail konta zmieniony · House of Venus", pre: "Piszemy teraz na nowy adres.", kicker: "Bezpieczeństwo", title: "Nowy", italic: "adres.", text: `E-mail konta zmienił się na ${esc(v.newEmail || v.email)}.`, small: "To nie ty? Napisz od razu: hello@houseofvenus.pl" }),
+    en: (v) => ({ subject: "Your account e-mail changed · House of Venus", pre: "We now write to your new address.", kicker: "Security", title: "A new", italic: "address.", text: `Your account e-mail is now ${esc(v.newEmail || v.email)}.`, small: "Not you? Write to us right away: hello@houseofvenus.pl" }),
+    it: (v) => ({ subject: "Email dell'account cambiata · House of Venus", pre: "Ora ti scriviamo al nuovo indirizzo.", kicker: "Sicurezza", title: "Un nuovo", italic: "indirizzo.", text: `L'email del tuo account ora è ${esc(v.newEmail || v.email)}.`, small: "Non sei stata tu? Scrivici subito: hello@houseofvenus.pl" }),
+  },
+  security_notice: {
+    pl: () => ({ subject: "Zmiana na koncie · House of Venus", pre: "Coś zmieniło się w ustawieniach konta.", kicker: "Bezpieczeństwo", title: "Zmiana", italic: "na koncie.", text: "W ustawieniach bezpieczeństwa twojego konta zaszła zmiana. Jeśli to ty, nie musisz nic robić.", button: "Moje konto", small: "To nie ty? Zmień hasło i napisz do nas." }),
+    en: () => ({ subject: "A change to your account · House of Venus", pre: "Something changed in your account settings.", kicker: "Security", title: "A change", italic: "to your account.", text: "A security setting of your account has changed. If it was you, there is nothing to do.", button: "My account", small: "Not you? Change your password and write to us." }),
+    it: () => ({ subject: "Una modifica al tuo account · House of Venus", pre: "Qualcosa è cambiato nelle impostazioni.", kicker: "Sicurezza", title: "Una modifica", italic: "al tuo account.", text: "Un'impostazione di sicurezza del tuo account è cambiata. Se sei stata tu, non serve fare nulla.", button: "Il mio account", small: "Non sei stata tu? Cambia la password e scrivici." }),
+  },
+  welcome: {
+    pl: (v) => ({ subject: "Witaj w House of Venus", pre: "Twój profil astralny jest gotowy do odkrycia.", kicker: "Konto otwarte", title: "Witaj", italic: "w domu.", text: `${cap(hi(v, "pl"))}twoje konto jest aktywne. Zacznij od kalkulatora: data, godzina i miejsce urodzenia odsłonią twoją Wenus, a z nią kolory, tkaniny i rzeczy, które do ciebie mówią.`, button: "Odkryj swoją Wenus", small: "Wszystko o koncie, zamówieniach i czytaniach znajdziesz w zakładce Profil." }),
+    en: (v) => ({ subject: "Welcome to House of Venus", pre: "Your astral profile is ready to be discovered.", kicker: "Account open", title: "Welcome", italic: "home.", text: `${cap(hi(v, "en"))}your account is active. Start with the calculator: your date, time and place of birth reveal your Venus, and with it the colours, fabrics and pieces that speak to you.`, button: "Discover your Venus", small: "Your account, orders and readings are always under Profile." }),
+    it: (v) => ({ subject: "Benvenuta in House of Venus", pre: "Il tuo profilo astrale è pronto da scoprire.", kicker: "Account aperto", title: "Benvenuta", italic: "a casa.", text: `${cap(hi(v, "it"))}il tuo account è attivo. Comincia dal calcolatore: data, ora e luogo di nascita rivelano la tua Venere e con lei i colori, i tessuti e i capi che ti parlano.`, button: "Scopri la tua Venere", small: "Account, ordini e letture sono sempre in Profilo." }),
+  },
+  newsletter_welcome: {
+    pl: () => ({ subject: "Listy od Wenus: jesteś na liście", pre: "Nowe rzeczy 1 of 1, dropy i prognoza twojej Wenus.", kicker: "Listy od Wenus", title: "Jesteś", italic: "na liście.", text: "Dziękujemy. Będziemy pisać rzadko i tylko z powodem: nowe rzeczy 1 of 1, dropy na wejście Wenus w nowy znak i krótka prognoza dla twojej Wenus.", button: "Zobacz, co nowego", small: "Wypisać się możesz w każdej chwili: odpowiedz na tę wiadomość słowem „wypisz” lub zmień zgodę w profilu." }),
+    en: () => ({ subject: "Letters from Venus: you're on the list", pre: "New 1 of 1 arrivals, drops and your Venus forecast.", kicker: "Letters from Venus", title: "You're", italic: "on the list.", text: "Thank you. We write rarely and only with a reason: new 1 of 1 arrivals, drops timed to Venus entering a new sign and a short forecast for your Venus.", button: "See what's new", small: "You can leave any time: reply with “unsubscribe” or switch it off in your profile." }),
+    it: () => ({ subject: "Lettere da Venere: sei nella lista", pre: "Nuovi pezzi 1 of 1, drop e la previsione della tua Venere.", kicker: "Lettere da Venere", title: "Sei", italic: "nella lista.", text: "Grazie. Scriviamo di rado e solo con un motivo: nuovi pezzi 1 of 1, drop all'ingresso di Venere in un nuovo segno e una breve previsione per la tua Venere.", button: "Guarda le novità", small: "Puoi uscire quando vuoi: rispondi “cancella” o disattivala nel profilo." }),
+  },
+  order_reserved: {
+    pl: (v) => ({ subject: `Zamówienie HOV-${v.order?.number} zarezerwowane`, pre: "Trzymamy twoją rzecz przez 48 godzin.", kicker: `Zamówienie HOV-${v.order?.number}`, title: "Zarezerwowane", italic: "dla ciebie.", text: `${cap(hi(v, "pl"))}dziękujemy. Twoja rzecz czeka na ciebie przez 48 godzin, aż dotrze płatność. Dane do przelewu są poniżej.`, button: "Moje zamówienie", small: "Każda rzecz jest jedyna: po 48 godzinach bez płatności wraca do sprzedaży." }),
+    en: (v) => ({ subject: `Order HOV-${v.order?.number} reserved`, pre: "Your piece is held for 48 hours.", kicker: `Order HOV-${v.order?.number}`, title: "Reserved", italic: "for you.", text: `${cap(hi(v, "en"))}thank you. Your piece is held for 48 hours while we wait for the payment. The transfer details are below.`, button: "My order", small: "Every piece is one of a kind: after 48 hours without payment it goes back on sale." }),
+    it: (v) => ({ subject: `Ordine HOV-${v.order?.number} riservato`, pre: "Il tuo capo è tenuto da parte per 48 ore.", kicker: `Ordine HOV-${v.order?.number}`, title: "Riservato", italic: "per te.", text: `${cap(hi(v, "it"))}grazie. Il tuo capo resta da parte per 48 ore, in attesa del pagamento. I dati del bonifico sono qui sotto.`, button: "Il mio ordine", small: "Ogni capo è unico: dopo 48 ore senza pagamento torna in vendita." }),
+  },
+  order_paid: {
+    pl: (v) => ({ subject: `Płatność otrzymana · HOV-${v.order?.number}`, pre: "Twoja rzecz jest twoja.", kicker: `Zamówienie HOV-${v.order?.number}`, title: "Jest", italic: "twoja.", text: `${cap(hi(v, "pl"))}płatność dotarła. Pakujemy twoją rzecz w bibułę i zapach domu; napiszemy, gdy wyruszy w drogę.`, button: "Moje zamówienie" }),
+    en: (v) => ({ subject: `Payment received · HOV-${v.order?.number}`, pre: "Your piece is yours.", kicker: `Order HOV-${v.order?.number}`, title: "It's", italic: "yours.", text: `${cap(hi(v, "en"))}your payment has arrived. We are wrapping your piece in tissue and the scent of the house; we will write when it is on its way.`, button: "My order" }),
+    it: (v) => ({ subject: `Pagamento ricevuto · HOV-${v.order?.number}`, pre: "Il capo è tuo.", kicker: `Ordine HOV-${v.order?.number}`, title: "È", italic: "tuo.", text: `${cap(hi(v, "it"))}il pagamento è arrivato. Stiamo avvolgendo il tuo capo nella carta velina e nel profumo della casa; ti scriviamo quando parte.`, button: "Il mio ordine" }),
+  },
+  order_shipped: {
+    pl: (v) => ({ subject: `W drodze · HOV-${v.order?.number}`, pre: "Twoja paczka wyruszyła.", kicker: `Zamówienie HOV-${v.order?.number}`, title: "W", italic: "drodze.", text: `Twoja rzecz wyjechała z Warszawy.${v.order?.tracking ? ` Numer przesyłki: <b>${esc(v.order.tracking)}</b>.` : ""}`, button: "Śledź zamówienie" }),
+    en: (v) => ({ subject: `On its way · HOV-${v.order?.number}`, pre: "Your parcel has left.", kicker: `Order HOV-${v.order?.number}`, title: "On its", italic: "way.", text: `Your piece has left Warsaw.${v.order?.tracking ? ` Tracking number: <b>${esc(v.order.tracking)}</b>.` : ""}`, button: "Follow my order" }),
+    it: (v) => ({ subject: `In viaggio · HOV-${v.order?.number}`, pre: "Il tuo pacco è partito.", kicker: `Ordine HOV-${v.order?.number}`, title: "In", italic: "viaggio.", text: `Il tuo capo è partito da Varsavia.${v.order?.tracking ? ` Numero di spedizione: <b>${esc(v.order.tracking)}</b>.` : ""}`, button: "Segui l'ordine" }),
+  },
+  order_delivered: {
+    pl: (v) => ({ subject: `Dostarczone · HOV-${v.order?.number}`, pre: "Niech ci dobrze służy.", kicker: `Zamówienie HOV-${v.order?.number}`, title: "Jest", italic: "u ciebie.", text: `${cap(hi(v, "pl"))}twoja rzecz dotarła. Niech nosi się dobrze i długo. Jeśli chcesz, pokaż nam ją na sobie: oznacz @houseofvenus.`, button: "Zobacz nowe rzeczy" }),
+    en: (v) => ({ subject: `Delivered · HOV-${v.order?.number}`, pre: "Wear it well.", kicker: `Order HOV-${v.order?.number}`, title: "It's", italic: "with you.", text: `${cap(hi(v, "en"))}your piece has arrived. May it be worn well and for a long time. If you like, show it to us: tag @houseofvenus.`, button: "See new arrivals" }),
+    it: (v) => ({ subject: `Consegnato · HOV-${v.order?.number}`, pre: "Portalo bene.", kicker: `Ordine HOV-${v.order?.number}`, title: "È", italic: "da te.", text: `${cap(hi(v, "it"))}il tuo capo è arrivato. Che sia portato bene e a lungo. Se ti va, mostracelo: tagga @houseofvenus.`, button: "Guarda le novità" }),
+  },
+  order_cancelled: {
+    pl: (v) => ({ subject: `Zamówienie HOV-${v.order?.number} anulowane`, pre: "Rezerwacja wygasła.", kicker: `Zamówienie HOV-${v.order?.number}`, title: "Rezerwacja", italic: "zakończona.", text: "Zamówienie zostało anulowane, a rzecz wróciła do sprzedaży. Jeśli wpłata była w drodze, zwrócimy ją w ciągu kilku dni.", button: "Wróć do sklepu", small: "Pytania? Odpowiedz na tę wiadomość." }),
+    en: (v) => ({ subject: `Order HOV-${v.order?.number} cancelled`, pre: "The reservation has ended.", kicker: `Order HOV-${v.order?.number}`, title: "Reservation", italic: "ended.", text: "The order has been cancelled and the piece is back on sale. If a payment was on its way, we will return it within a few days.", button: "Back to the shop", small: "Questions? Reply to this e-mail." }),
+    it: (v) => ({ subject: `Ordine HOV-${v.order?.number} annullato`, pre: "La prenotazione è finita.", kicker: `Ordine HOV-${v.order?.number}`, title: "Prenotazione", italic: "conclusa.", text: "L'ordine è stato annullato e il capo è tornato in vendita. Se un pagamento era in arrivo, lo restituiamo entro pochi giorni.", button: "Torna allo shop", small: "Domande? Rispondi a questa email." }),
+  },
+  reading_received: {
+    pl: (v) => ({ subject: `${readingLabel(v.reading?.kind ?? "", "pl")} · zamówienie R-${v.reading?.number}`, pre: "Zaczynamy czytać twoje niebo.", kicker: `Czytanie R-${v.reading?.number}`, title: "Twoje niebo", italic: "jest w naszych rękach.", text: `${cap(hi(v, "pl"))}dziękujemy za zamówienie: ${readingLabel(v.reading?.kind ?? "", "pl")}. Po zaksięgowaniu płatności czytanie otworzy się w twoim profilu i napiszemy do ciebie.`, button: "Moje czytania" }),
+    en: (v) => ({ subject: `${readingLabel(v.reading?.kind ?? "", "en")} · order R-${v.reading?.number}`, pre: "We begin reading your sky.", kicker: `Reading R-${v.reading?.number}`, title: "Your sky", italic: "is in our hands.", text: `${cap(hi(v, "en"))}thank you for ordering: ${readingLabel(v.reading?.kind ?? "", "en")}. Once the payment is in, the reading opens in your profile and we will write to you.`, button: "My readings" }),
+    it: (v) => ({ subject: `${readingLabel(v.reading?.kind ?? "", "it")} · ordine R-${v.reading?.number}`, pre: "Cominciamo a leggere il tuo cielo.", kicker: `Lettura R-${v.reading?.number}`, title: "Il tuo cielo", italic: "è nelle nostre mani.", text: `${cap(hi(v, "it"))}grazie per l'ordine: ${readingLabel(v.reading?.kind ?? "", "it")}. Appena arriva il pagamento, la lettura si apre nel tuo profilo e ti scriviamo.`, button: "Le mie letture" }),
+  },
+  reading_ready: {
+    pl: (v) => ({ subject: "Twoje czytanie jest gotowe · House of Venus", pre: "Otwórz je w profilu.", kicker: `Czytanie R-${v.reading?.number}`, title: "Gotowe", italic: "do czytania.", text: `${cap(hi(v, "pl"))}${readingLabel(v.reading?.kind ?? "", "pl")} czeka w twoim profilu. Czytaj powoli, wracaj do niego przy każdym nowym księżycu.`, button: "Otwórz czytanie" }),
+    en: (v) => ({ subject: "Your reading is ready · House of Venus", pre: "Open it in your profile.", kicker: `Reading R-${v.reading?.number}`, title: "Ready", italic: "to be read.", text: `${cap(hi(v, "en"))}your ${readingLabel(v.reading?.kind ?? "", "en").toLowerCase()} is waiting in your profile. Read it slowly, come back to it at every new moon.`, button: "Open my reading" }),
+    it: (v) => ({ subject: "La tua lettura è pronta · House of Venus", pre: "Aprila nel tuo profilo.", kicker: `Lettura R-${v.reading?.number}`, title: "Pronta", italic: "da leggere.", text: `${cap(hi(v, "it"))}la tua ${readingLabel(v.reading?.kind ?? "", "it").toLowerCase()} ti aspetta nel profilo. Leggila piano, tornaci a ogni luna nuova.`, button: "Apri la lettura" }),
+  },
+  newsletter: {
+    pl: (v) => nl(v, "pl"), en: (v) => nl(v, "en"), it: (v) => nl(v, "it"),
+  },
+};
+
+function nl(v: MailVars, l: Locale): Copy {
+  const n = v.newsletter;
+  const ph = { pl: "Wypisz się", en: "Unsubscribe", it: "Disiscriviti" }[l];
+  return {
+    subject: n?.title ? `${n.title} ${n.italic}`.trim() : "[[Subject]]",
+    pre: n?.kicker || "[[Preheader]]",
+    kicker: n?.kicker || "[[Kicker · e.g. Venus enters Capricorn]]",
+    title: n?.title || "[[Title]]",
+    italic: n?.italic || "[[in italics.]]",
+    text: n?.text || "[[Opening paragraph: two or three sentences in the house voice.]]",
+    button: n?.button || "[[Button]]",
+    small: `<a href="{{{RESEND_UNSUBSCRIBE_URL}}}">${ph}</a>`,
+  };
+}
+
+/** The main link of a message when the caller did not give one. */
+function defaultHref(kind: Kind, l: Locale, site: string): string {
+  const m: Partial<Record<Kind, string>> = {
+    welcome: "/calculator", newsletter_welcome: "/shop", order_delivered: "/shop", order_cancelled: "/shop",
+    order_reserved: "/account/orders", order_paid: "/account/orders", order_shipped: "/account/orders",
+    reading_received: "/account/readings", reading_ready: "/account/readings", password_changed: "/account", security_notice: "/account",
+  };
+  return `${site}/${l}${m[kind] ?? "/account"}`;
+}
+
+// ————————————————————————————————————————————————————————— blocks
+
+const LABELS = {
+  pl: { code: "Kod", piece: "Rzecz", subtotal: "Rzeczy", shipping: "Dostawa", discount: "Rabat", total: "Razem", transfer: "Przelew", holder: "Odbiorca", iban: "Numer konta", title: "Tytuł przelewu", blik: "BLIK na telefon", fallback: "Jeśli przycisk nie działa, skopiuj ten link:", tag: "Vintage · Couture · Astrologia", city: "Warszawa", free: "gratis" },
+  en: { code: "Code", piece: "Piece", subtotal: "Pieces", shipping: "Shipping", discount: "Discount", total: "Total", transfer: "Bank transfer", holder: "Holder", iban: "Account number", title: "Reference", blik: "BLIK to phone", fallback: "If the button doesn't work, copy this link:", tag: "Vintage · Couture · Astrology", city: "Warsaw", free: "free" },
+  it: { code: "Codice", piece: "Capo", subtotal: "Capi", shipping: "Spedizione", discount: "Sconto", total: "Totale", transfer: "Bonifico", holder: "Intestatario", iban: "IBAN", title: "Causale", blik: "BLIK al telefono", fallback: "Se il pulsante non funziona, copia questo link:", tag: "Vintage · Couture · Astrologia", city: "Varsavia", free: "gratis" },
+} as const;
+
+function button(p: Palette, d: Design, label: string, href: string, center: boolean): string {
+  const radius = d === "celeste" ? "999px" : "0";
+  return `<table role="presentation" cellpadding="0" cellspacing="0" ${center ? 'align="center" ' : ""}style="margin:34px ${center ? "auto" : "0"} 0;"><tr><td style="background:${p.btnBg};border-radius:${radius};">
+<a href="${esc(href)}" style="display:inline-block;padding:17px 34px;font:600 11px/1 ${SANS};letter-spacing:3px;text-transform:uppercase;color:${p.btnText};text-decoration:none;border-radius:${radius};">${esc(label)} &rarr;</a>
+</td></tr></table>`;
+}
+
+function codeBox(p: Palette, label: string, token: string): string {
+  return `<div style="margin:30px 0 0;padding:24px;text-align:center;background:${p.soft};border:1px solid ${p.line};">
+<div style="font:500 10px/1 ${SANS};letter-spacing:3px;text-transform:uppercase;color:${p.muted};">${esc(label)}</div>
+<div style="margin-top:14px;font:600 34px/1 ${MONO};letter-spacing:10px;color:${p.ink};">${esc(token)}</div></div>`;
+}
+
+function orderTable(p: Palette, v: MailVars, l: Locale): string {
+  const o = v.order;
+  if (!o) return "";
+  const L = LABELS[l];
+  const row = (a: string, b: string, strong = false) =>
+    `<tr><td align="left" style="text-align:left;padding:10px 0;border-bottom:1px solid ${p.line};font:${strong ? 600 : 400} 14px/1.5 ${SANS};color:${p.ink};">${a}</td><td align="right" style="padding:10px 0;border-bottom:1px solid ${p.line};font:${strong ? 600 : 400} 14px/1.5 ${MONO};color:${p.ink};white-space:nowrap;">${b}</td></tr>`;
+  const items = o.items
+    .map(
+      (i) => `<tr><td align="left" style="text-align:left;padding:12px 0;border-bottom:1px solid ${p.line};"><table role="presentation" cellpadding="0" cellspacing="0"><tr>
+${i.image ? `<td style="padding-right:14px;"><img src="${esc(i.image)}" width="56" height="70" alt="" style="display:block;width:56px;height:70px;object-fit:cover;border:0;"></td>` : ""}
+<td style="text-align:left;font:400 18px/1.25 ${SERIF};color:${p.ink};">${esc(i.title)}<div style="margin-top:4px;font:500 9px/1 ${SANS};letter-spacing:2px;text-transform:uppercase;color:${p.gold};">1 of 1</div></td></tr></table></td>
+<td align="right" style="padding:12px 0;border-bottom:1px solid ${p.line};font:400 14px/1.5 ${MONO};color:${p.ink};white-space:nowrap;vertical-align:middle;">${money(i.price, o.currency, l)}</td></tr>`,
+    )
+    .join("");
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:30px 0 0;border-top:1px solid ${p.line};">
+${items}
+${row(L.subtotal, money(o.subtotal, o.currency, l))}
+${row(L.shipping + (o.method ? ` · ${esc(o.method)}` : ""), o.shipping ? money(o.shipping, o.currency, l) : L.free)}
+${o.discount ? row(L.discount, `−${money(o.discount, o.currency, l)}`) : ""}
+${row(L.total, money(o.total, o.currency, l), true)}
+</table>`;
+}
+
+function bankBox(p: Palette, v: MailVars, l: Locale): string {
+  const b = v.order?.bank;
+  if (!b || (!b.iban && !b.blik)) return "";
+  const L = LABELS[l];
+  const line = (k: string, val: string) => `<tr><td align="left" style="text-align:left;padding:6px 0;font:500 10px/1.4 ${SANS};letter-spacing:2px;text-transform:uppercase;color:${p.muted};">${k}</td><td align="right" style="padding:6px 0;font:500 13px/1.4 ${MONO};color:${p.ink};">${esc(val)}</td></tr>`;
+  return `<div style="margin:24px 0 0;padding:20px 22px;background:${p.soft};border-left:3px solid ${p.gold};text-align:left;">
+<div style="font:400 20px/1.2 ${SERIF};color:${p.ink};">${L.transfer}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px;">
+${b.holder ? line(L.holder, b.holder) : ""}${b.iban ? line(L.iban, b.iban) : ""}${line(L.title, `HOV-${v.order?.number}`)}${b.blik ? line(L.blik, b.blik) : ""}
+</table>${b.note ? `<p style="margin:10px 0 0;font:400 12px/1.6 ${SANS};color:${p.muted};">${esc(b.note)}</p>` : ""}</div>`;
+}
+
+function piecesGrid(p: Palette, v: MailVars): string {
+  const list = v.newsletter?.pieces ?? [
+    { title: "[[Piece 1]]", meta: "[[1987 · Paris · 4 200 zł]]", image: "[[IMAGE 1 URL]]", href: "[[LINK 1]]" },
+    { title: "[[Piece 2]]", meta: "[[1974 · Milan · 2 900 zł]]", image: "[[IMAGE 2 URL]]", href: "[[LINK 2]]" },
+  ];
+  const cell = (x: (typeof list)[number], side: "l" | "r") =>
+    `<td width="50%" class="stack" style="padding-${side === "l" ? "right" : "left"}:8px;vertical-align:top;"><a href="${esc(x.href)}" style="text-decoration:none;"><img src="${esc(x.image)}" width="248" alt="" style="display:block;width:100%;height:auto;border:0;"><div style="margin-top:12px;font:400 20px/1.2 ${SERIF};color:${p.ink};">${esc(x.title)}</div><div style="margin-top:4px;font:400 12px/1.5 ${SANS};color:${p.muted};">${esc(x.meta)}</div></a></td>`;
+  let rows = "";
+  for (let i = 0; i < list.length; i += 2) rows += `<tr>${cell(list[i]!, "l")}${list[i + 1] ? cell(list[i + 1]!, "r") : "<td></td>"}</tr>`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:36px 0 0;">${rows}</table>`;
+}
+
+// ————————————————————————————————————————————————————————— shells (the three designs)
+
+function header(p: Palette, d: Design, site: string, l: Locale): string {
+  const L = LABELS[l];
+  if (d === "atelier")
+    return `<tr><td align="center" style="padding:44px 24px 10px;">
+<a href="${site}" style="text-decoration:none;"><img src="${site}/brand/${p.logo}" width="170" alt="House of Venus" style="display:block;width:170px;max-width:55%;height:auto;border:0;margin:0 auto;"></a>
+<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:20px auto 0;"><tr>
+<td style="width:46px;border-top:1px solid ${p.gold};font-size:0;">&nbsp;</td><td style="padding:0 12px;font:400 16px/1 ${SERIF};color:${p.gold};">&#9792;</td><td style="width:46px;border-top:1px solid ${p.gold};font-size:0;">&nbsp;</td></tr></table>
+<div style="margin-top:14px;font:500 9px/1 ${SANS};letter-spacing:4px;text-transform:uppercase;color:${p.muted};">${L.tag}</div>
+</td></tr>`;
+  if (d === "celeste")
+    return `<tr><td align="center" style="padding:40px 24px 28px;background:${p.band};">
+<div style="font:400 12px/1 ${SERIF};letter-spacing:14px;color:${p.gold};opacity:.8;">&#10022; &#10023; &#10022;</div>
+<a href="${site}" style="text-decoration:none;"><img src="${site}/brand/${p.logo}" width="190" alt="House of Venus" style="display:block;width:190px;max-width:60%;height:auto;border:0;margin:18px auto 0;"></a>
+<div style="margin-top:16px;font:500 10px/1 ${SANS};letter-spacing:4px;text-transform:uppercase;color:${p.bandText};">${L.tag}</div>
+</td></tr>`;
+  return `<tr><td align="center" style="background:${p.band};padding:34px 24px 30px;">
+<a href="${site}" style="text-decoration:none;"><img src="${site}/brand/${p.logo}" width="200" alt="House of Venus" style="display:block;width:200px;max-width:60%;height:auto;border:0;margin:0 auto;"></a>
+<div style="margin-top:18px;font:500 10px/1 ${SANS};letter-spacing:4px;text-transform:uppercase;color:${p.bandText};">${L.tag}</div>
+</td></tr>
+<tr><td style="height:3px;background:${p.gold};background-image:linear-gradient(90deg,${p.accent},${p.gold},${p.accent});font-size:0;line-height:0;">&nbsp;</td></tr>`;
+}
+
+function footer(p: Palette, site: string, l: Locale): string {
+  return `<tr><td align="center" style="padding:30px 24px 10px;font:400 11px/1.8 ${SANS};color:${p.muted};">
+<div style="font:400 22px/1 ${SERIF};color:${p.gold};">&#9792;</div>
+<div style="margin-top:10px;letter-spacing:2px;text-transform:uppercase;">House of Venus · ${LABELS[l].city}</div>
+<div><a href="${site}/${l}" style="color:${p.muted};">houseofvenus.pl</a> · <a href="mailto:hello@houseofvenus.pl" style="color:${p.muted};">hello@houseofvenus.pl</a> · <a href="https://instagram.com/houseofvenus" style="color:${p.muted};">Instagram</a></div>
+</td></tr>`;
+}
+
+function shell(d: Design, l: Locale, site: string, pre: string, inner: string): string {
+  const p = P[d];
+  const center = d === "atelier";
+  const cardStyle =
+    d === "atelier"
+      ? `background:${p.card};padding:44px 48px 40px;border:1px solid ${p.line};outline:1px solid ${p.gold};outline-offset:-8px;text-align:center;`
+      : d === "celeste"
+        ? `background:${p.card};padding:48px 48px 40px;border:1px solid ${p.line};border-radius:18px;`
+        : `background:${p.card};padding:48px 48px 40px;`;
+  return `<!doctype html>
+<html lang="${l}" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="${p.scheme === "dark" ? "dark" : "light only"}"><meta name="supported-color-schemes" content="${p.scheme === "dark" ? "dark" : "light only"}">
+<title>House of Venus</title>
+<style>
+  @media (max-width:620px) { .card { padding:32px 22px !important; } .h1 { font-size:34px !important; } .stack { display:block !important; width:100% !important; padding:0 0 18px !important; } }
+  a { color:${p.accent}; }
+</style>
+</head>
+<body style="margin:0;padding:0;background:${p.page};-webkit-text-size-adjust:100%;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${esc(pre)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${p.page};">
+  <tr><td align="center" style="padding:32px 12px;">
+    <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;">
+      ${header(p, d, site, l)}
+      <tr><td class="card" style="${cardStyle}"${center ? ' align="center"' : ""}>
+${inner}
+      </td></tr>
+      ${footer(p, site, l)}
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>`;
+}
+
+// ————————————————————————————————————————————————————————— render
+
+export type Rendered = { subject: string; html: string; text: string; preheader: string };
+
+export function renderEmail(kind: Kind, locale: Locale, design: Design, vars: MailVars = {}): Rendered {
+  const site = (vars.site || SITE).replace(/\/$/, "");
+  const p = P[design];
+  const center = design === "atelier";
+  const c = C[kind][locale](vars, locale);
+  const href = vars.url || defaultHref(kind, locale, site);
+  const L = LABELS[locale];
+
+  let extra = "";
+  if (kind === "reauthentication") extra += codeBox(p, L.code, vars.token || "000000");
+  if (kind.startsWith("order_")) extra += orderTable(p, vars, locale);
+  if (kind === "order_reserved") extra += bankBox(p, vars, locale);
+  if (kind === "newsletter") extra += piecesGrid(p, vars);
+  const auth = ["signup", "invite", "magiclink", "recovery", "email_change_new", "email_change_current"].includes(kind);
+
+  const kicker = `<div style="font:500 10px/1 ${SANS};letter-spacing:4px;text-transform:uppercase;color:${p.gold};">${esc(c.kicker)}</div>`;
+  const h1 = `<h1 class="h1" style="margin:18px 0 0;font:400 ${design === "atelier" ? 46 : 42}px/1.05 ${SERIF};color:${p.ink};letter-spacing:-0.5px;">${esc(c.title)} <em style="color:${p.accent};">${esc(c.italic)}</em></h1>`;
+  const text = `<p style="margin:22px 0 0;font:400 15px/1.75 ${SANS};color:${p.text};">${c.text}</p>`;
+  const btn = c.button ? button(p, design, c.button, href, center) : "";
+  const fallback = auth
+    ? `<p style="margin:26px 0 0;font:400 11px/1.6 ${SANS};color:${p.muted};word-break:break-all;">${L.fallback}<br><a href="${esc(href)}" style="color:${p.muted};">${esc(href)}</a></p>`
+    : "";
+  const small = c.small ? `<p style="margin:30px 0 0;padding-top:22px;border-top:1px solid ${p.line};font:400 12px/1.7 ${SANS};color:${p.muted};">${c.small}</p>` : "";
+  const html = shell(design, locale, site, c.pre, kicker + h1 + text + btn + extra + fallback + small);
+
+  const plain = [
+    c.kicker.toUpperCase(),
+    `${c.title} ${c.italic}`,
+    "",
+    c.text.replace(/<[^>]+>/g, ""),
+    c.button ? `\n${c.button}: ${href}` : "",
+    vars.token && kind === "reauthentication" ? `\n${L.code}: ${vars.token}` : "",
+    vars.order ? `\n${vars.order.items.map((i) => `· ${i.title} — ${money(i.price, vars.order!.currency, locale)}`).join("\n")}\n${L.total}: ${money(vars.order.total, vars.order.currency, locale)}` : "",
+    c.small ? `\n${c.small.replace(/<[^>]+>/g, "")}` : "",
+    "\n— House of Venus · houseofvenus.pl",
+  ].join("\n");
+
+  return { subject: c.subject, html, text: plain.trim(), preheader: c.pre };
+}
+
+/** Sample data for previews and test sends. */
+export function sampleVars(kind: Kind, l: Locale, site = SITE): MailVars {
+  const base: MailVars = { site, name: { pl: "Anna Nowak", en: "Anna Nowak", it: "Anna Rossi" }[l], email: "anna@example.com", newEmail: "anna.nowak@example.com", token: "482913" };
+  if (["signup", "invite", "magiclink", "recovery", "email_change_new", "email_change_current"].includes(kind)) base.url = `${site}/api/auth/confirm?token_hash=sample&type=recovery&next=/${l}/account`;
+  if (kind.startsWith("order_"))
+    base.order = {
+      number: 1042, currency: "PLN", subtotal: 4200, shipping: 25, discount: 0, total: 4225, method: "InPost", tracking: kind === "order_shipped" ? "6203 5410 0187 22" : null,
+      items: [{ title: "Silk Corset Gown", price: 4200, image: `${site}/media/products/1987-silk-corset-gown.jpg` }],
+      bank: { holder: "House of Venus", iban: "PL00 0000 0000 0000 0000 0000 0000", note: "" },
+    };
+  if (kind.startsWith("reading_")) base.reading = { number: 207, kind: "complete", price: 299, currency: "PLN" };
+  return base;
+}
+
+/** Message names for the dashboard. */
+export const KIND_NAMES: Record<Kind, Record<Locale, string>> = {
+  signup: { pl: "Potwierdzenie rejestracji", en: "Sign-up confirmation", it: "Conferma registrazione" },
+  invite: { pl: "Zaproszenie", en: "Invitation", it: "Invito" },
+  magiclink: { pl: "Link logowania", en: "Sign-in link", it: "Link di accesso" },
+  recovery: { pl: "Reset hasła", en: "Password reset", it: "Reimposta password" },
+  email_change_new: { pl: "Zmiana e-maila (nowy adres)", en: "E-mail change (new address)", it: "Cambio email (nuovo indirizzo)" },
+  email_change_current: { pl: "Zmiana e-maila (stary adres)", en: "E-mail change (current address)", it: "Cambio email (indirizzo attuale)" },
+  reauthentication: { pl: "Kod weryfikacyjny", en: "Verification code", it: "Codice di verifica" },
+  password_changed: { pl: "Hasło zmienione", en: "Password changed", it: "Password cambiata" },
+  email_changed: { pl: "E-mail zmieniony", en: "E-mail changed", it: "Email cambiata" },
+  security_notice: { pl: "Inna zmiana bezpieczeństwa", en: "Other security change", it: "Altra modifica di sicurezza" },
+  welcome: { pl: "Powitanie (konto aktywne)", en: "Welcome (account active)", it: "Benvenuto (account attivo)" },
+  newsletter_welcome: { pl: "Zapis do newslettera", en: "Newsletter sign-up", it: "Iscrizione newsletter" },
+  order_reserved: { pl: "Zamówienie zarezerwowane", en: "Order reserved", it: "Ordine riservato" },
+  order_paid: { pl: "Płatność otrzymana", en: "Payment received", it: "Pagamento ricevuto" },
+  order_shipped: { pl: "Wysłane", en: "Shipped", it: "Spedito" },
+  order_delivered: { pl: "Dostarczone", en: "Delivered", it: "Consegnato" },
+  order_cancelled: { pl: "Anulowane", en: "Cancelled", it: "Annullato" },
+  reading_received: { pl: "Czytanie zamówione", en: "Reading ordered", it: "Lettura ordinata" },
+  reading_ready: { pl: "Czytanie gotowe", en: "Reading ready", it: "Lettura pronta" },
+  newsletter: { pl: "Newsletter (układ kampanii)", en: "Newsletter (campaign layout)", it: "Newsletter (layout campagna)" },
+};
+
+export const DESIGN_NAMES: Record<Design, Record<Locale, string>> = {
+  noir: { pl: "Noir · czarny pas", en: "Noir · black band", it: "Noir · fascia nera" },
+  atelier: { pl: "Atelier · krem i złoto", en: "Atelier · cream and gold", it: "Atelier · crema e oro" },
+  celeste: { pl: "Celeste · nocne niebo", en: "Celeste · night sky", it: "Celeste · cielo notturno" },
+};

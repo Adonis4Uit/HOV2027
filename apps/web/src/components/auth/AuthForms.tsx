@@ -29,9 +29,10 @@ export function LoginForm() {
   const t = useTranslations("Auth");
   const locale = useLocale();
   const router = useRouter();
-  const next = safeNext(useSearchParams().get("next"));
+  const params = useSearchParams();
+  const next = safeNext(params.get("next"));
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(params.get("error") === "link" ? t("errors.link") : "");
   return (
     <form
       className="space-y-7"
@@ -60,7 +61,7 @@ export function LoginForm() {
       <label className="block">
         <span className="flex items-center justify-between">
           <span className={labelClass}>{t("password")}</span>
-          <Link href="/forgot-password" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{t("forgot")}</Link>
+          <Link href="/forgot-password" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{t("forgotLink")}</Link>
         </span>
         <input name="password" type="password" autoComplete="current-password" required className={fieldClass} />
       </label>
@@ -161,6 +162,7 @@ export function RegisterForm() {
 export function ForgotForm() {
   const t = useTranslations("Auth");
   const locale = useLocale();
+  const expired = useSearchParams().get("error") === "link";
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   if (sent) return <Message kind="ok"><Icon name="mail" className="mt-0.5 h-4 w-4 text-gold" /> {t("resetSent")}</Message>;
@@ -177,6 +179,7 @@ export function ForgotForm() {
         setSent(true);
       }}
     >
+      {expired && <Message kind="error">{t("errors.resetExpired")}</Message>}
       <label className="block">
         <span className={labelClass}>{t("email")}</span>
         <input name="email" type="email" autoComplete="email" required className={fieldClass} />

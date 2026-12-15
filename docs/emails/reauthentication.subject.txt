@@ -1,1 +1,0 @@
-{{ if eq .Data.locale "pl" }}Kod weryfikacyjny · House of Venus{{ else if eq .Data.locale "it" }}Codice di verifica · House of Venus{{ else }}Your verification code · House of Venus{{ end }}

@@ -1,0 +1,257 @@
+// House of Venus mail function (Supabase Edge Function `hov-mail`, verify_jwt off: it checks callers itself).
+//
+// Three callers:
+//  1. Supabase Auth "Send Email" hook (Standard Webhooks signature): sign-up, password reset, magic link,
+//     e-mail change, reauthentication and security notices, in the visitor's language.
+//  2. The database (triggers -> public.mail_event, header x-hov-key): orders, readings, newsletter, welcome.
+//  3. The dashboard (signed-in admin, Authorization: Bearer <jwt>): test sends.
+//
+// Secrets: RESEND_API_KEY / SEND_EMAIL_HOOK_SECRET from the function env, or from Vault
+// (`resend_api_key`, `send_email_hook_secret`, set in Admin › E-mails). `hov_mail_key` lives in Vault.
+// Templates: ./house-emails.ts is a copy of apps/web/src/lib/emails/house-emails.ts (scripts/sync-mail-function.mjs).
+
+import { Webhook } from "https://esm.sh/standardwebhooks@1.0.0";
+import { createClient } from "jsr:@supabase/supabase-js@2";
+import {
+  DEFAULT_MAIL_SETTINGS, KINDS, LOCALES, DESIGNS, SITE, designFor, pickLocale, renderEmail, sampleVars,
+  type Design, type Kind, type Locale, type MailSettings, type MailVars,
+} from "./house-emails.ts";
+
+const URL_ = Deno.env.get("SUPABASE_URL")!;
+const db = createClient(URL_, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+
+const cache = new Map<string, string | null>();
+async function secret(name: "resend_api_key" | "send_email_hook_secret" | "hov_mail_key"): Promise<string | null> {
+  const env = { resend_api_key: "RESEND_API_KEY", send_email_hook_secret: "SEND_EMAIL_HOOK_SECRET", hov_mail_key: "HOV_MAIL_KEY" }[name];
+  const fromEnv = Deno.env.get(env);
+  if (fromEnv) return fromEnv;
+  if (cache.has(name)) return cache.get(name)!;
+  const { data } = await db.rpc("mail_secret", { p_name: name });
+  cache.set(name, (data as string | null) ?? null);
+  return (data as string | null) ?? null;
+}
+
+async function settings(): Promise<MailSettings> {
+  const { data } = await db.from("site_settings").select("value").eq("key", "emails").maybeSingle();
+  return { ...DEFAULT_MAIL_SETTINGS, ...((data?.value as Partial<MailSettings>) ?? {}) };
+}
+
+async function log(row: { kind: string; to_email: string; locale?: string; design?: string; status: "sent" | "error" | "skipped"; error?: string; provider_id?: string; ref?: string }) {
+  await db.from("email_log").insert(row).then(() => undefined, () => undefined);
+}
+
+async function send(opts: { kind: Kind; to: string; locale: Locale; vars: MailVars; ref?: string; subjectPrefix?: string; design?: Design; force?: boolean }) {
+  const s = await settings();
+  const design = opts.design ?? designFor(opts.kind, s);
+  if (!opts.force && s.off?.includes(opts.kind)) {
+    await log({ kind: opts.kind, to_email: opts.to, locale: opts.locale, design, status: "skipped", ref: opts.ref });
+    return { skipped: true };
+  }
+  const key = await secret("resend_api_key");
+  if (!key) {
+    await log({ kind: opts.kind, to_email: opts.to, locale: opts.locale, design, status: "error", error: "no_resend_key", ref: opts.ref });
+    throw new Error("Resend API key missing: Admin › E-mails › Connection");
+  }
+  const r = renderEmail(opts.kind, opts.locale, design, { site: SITE, ...opts.vars });
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: s.from || DEFAULT_MAIL_SETTINGS.from,
+      to: [opts.to],
+      reply_to: s.replyTo || DEFAULT_MAIL_SETTINGS.replyTo,
+      subject: (opts.subjectPrefix ?? "") + r.subject,
+      html: r.html,
+      text: r.text,
+      tags: [{ name: "kind", value: opts.kind }, { name: "locale", value: opts.locale }],
+    }),
+  });
+  const out = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    await log({ kind: opts.kind, to_email: opts.to, locale: opts.locale, design, status: "error", error: JSON.stringify(out).slice(0, 500), ref: opts.ref });
+    throw new Error(`Resend ${res.status}: ${(out as { message?: string }).message ?? ""}`);
+  }
+  await log({ kind: opts.kind, to_email: opts.to, locale: opts.locale, design, status: "sent", provider_id: (out as { id?: string }).id, ref: opts.ref });
+  return out;
+}
+
+// ———————————————————————————————————————————————— 1. Auth hook
+
+const ALLOWED_HOSTS = /^(www\.)?houseofvenus\.pl$|\.hostingersite\.com$|^localhost(:\d+)?$|^127\.0\.0\.1(:\d+)?$/;
+
+function where(redirectTo: string | undefined) {
+  let origin = SITE;
+  let next: string | null = null;
+  try {
+    if (redirectTo) {
+      const u = new URL(redirectTo);
+      if (ALLOWED_HOSTS.test(u.host)) origin = u.origin;
+      const n = u.searchParams.get("next");
+      if (n && n.startsWith("/") && !n.startsWith("//")) next = n;
+      else if (/^\/(pl|en|it)(\/|$)/.test(u.pathname)) next = u.pathname;
+    }
+  } catch { /* bad url: house defaults */ }
+  const pathLocale = next?.match(/^\/(pl|en|it)(\/|$)/)?.[1] ?? null;
+  return { origin, next, pathLocale };
+}
+
+type HookUser = { id: string; email: string; new_email?: string; user_metadata?: Record<string, unknown> };
+type HookData = { token: string; token_hash: string; redirect_to: string; email_action_type: string; site_url: string; token_new: string; token_hash_new: string; old_email?: string };
+
+async function onHook(user: HookUser, d: HookData) {
+  const { data: profile } = await db.from("profiles").select("locale, full_name").eq("id", user.id).maybeSingle();
+  const meta = user.user_metadata ?? {};
+  const w = where(d.redirect_to);
+  const type = d.email_action_type;
+  // Sign-up: the language chosen in the form wins. Otherwise the language of the page the request came from.
+  const locale = type === "signup"
+    ? pickLocale(meta.locale as string, w.pathLocale, profile?.locale)
+    : pickLocale(w.pathLocale, profile?.locale, meta.locale as string);
+  const name = (profile?.full_name as string) || (meta.full_name as string) || null;
+  const link = (hash: string, verifyType: string, next: string) =>
+    `${w.origin}/api/auth/confirm?token_hash=${encodeURIComponent(hash)}&type=${verifyType}&next=${encodeURIComponent(next)}`;
+  const base: MailVars = { site: SITE, name, email: user.email, newEmail: user.new_email };
+
+  switch (type) {
+    case "signup":
+      return send({ kind: "signup", to: user.email, locale, vars: { ...base, url: link(d.token_hash, "signup", w.next ?? `/${locale}/account`) } });
+    case "invite":
+      return send({ kind: "invite", to: user.email, locale, vars: { ...base, url: link(d.token_hash, "invite", `/${locale}/reset-password`) } });
+    case "magiclink":
+    case "email":
+      return send({ kind: "magiclink", to: user.email, locale, vars: { ...base, url: link(d.token_hash, type, w.next ?? `/${locale}/account`) } });
+    case "recovery":
+      return send({ kind: "recovery", to: user.email, locale, vars: { ...base, url: link(d.token_hash, "recovery", `/${locale}/reset-password`) } });
+    case "email_change": {
+      const next = `/${locale}/account`;
+      // Names are reversed by Supabase: token_hash_new goes to the CURRENT address, token_hash to the NEW one.
+      if (d.token_hash && d.token_hash_new) {
+        await send({ kind: "email_change_current", to: user.email, locale, vars: { ...base, url: link(d.token_hash_new, "email_change", next) } });
+        return send({ kind: "email_change_new", to: user.new_email || user.email, locale, vars: { ...base, url: link(d.token_hash, "email_change", next) } });
+      }
+      return send({ kind: "email_change_new", to: user.new_email || user.email, locale, vars: { ...base, url: link(d.token_hash || d.token_hash_new, "email_change", next) } });
+    }
+    case "reauthentication":
+      return send({ kind: "reauthentication", to: user.email, locale, vars: { ...base, token: d.token } });
+    case "password_changed_notification":
+      return send({ kind: "password_changed", to: user.email, locale, vars: base });
+    case "email_changed_notification":
+      return send({ kind: "email_changed", to: d.old_email || user.email, locale, vars: { ...base, newEmail: user.email } });
+    default:
+      return send({ kind: "security_notice", to: user.email, locale, vars: base });
+  }
+}
+
+// ———————————————————————————————————————————————— 2. Database events
+
+const abs = (u: string | null | undefined) => (!u ? null : u.startsWith("http") ? u : `${SITE}${u.startsWith("/") ? "" : "/"}${u}`);
+
+async function onEvent(event: string, ref: string) {
+  if (!(KINDS as readonly string[]).includes(event)) throw new Error("bad_event");
+  const kind = event as Kind;
+
+  if (kind.startsWith("order_")) {
+    const { data: o } = await db.from("orders").select("*, order_items(title, price, image)").eq("id", ref).maybeSingle();
+    if (!o) throw new Error("order_not_found");
+    const { data: p } = o.user_id ? await db.from("profiles").select("locale, full_name").eq("id", o.user_id).maybeSingle() : { data: null };
+    const { data: pay } = await db.from("site_settings").select("value").eq("key", "payment").maybeSingle();
+    const b = (pay?.value ?? {}) as { iban?: string; holder?: string; blik_phone?: string; note?: string };
+    const locale = pickLocale(p?.locale, (o.shipping_address as { locale?: string } | null)?.locale);
+    const vars: MailVars = {
+      name: p?.full_name || (o.shipping_address as { name?: string } | null)?.name || null,
+      order: {
+        number: o.number, currency: o.currency, subtotal: Number(o.subtotal), shipping: Number(o.shipping), discount: Number(o.discount ?? 0), total: Number(o.total),
+        method: o.shipping_method, tracking: o.tracking,
+        items: (o.order_items ?? []).map((i: { title: string; price: number; image: string | null }) => ({ title: i.title, price: Number(i.price), image: abs(i.image) })),
+        bank: { iban: b.iban, holder: b.holder, blik: b.blik_phone, note: b.note },
+      },
+    };
+    return send({ kind, to: o.email, locale, vars, ref });
+  }
+
+  if (kind.startsWith("reading_")) {
+    const { data: r } = await db.from("readings").select("id, number, kind, price, currency, user_id").eq("id", ref).maybeSingle();
+    if (!r) throw new Error("reading_not_found");
+    const { data: p } = await db.from("profiles").select("email, locale, full_name").eq("id", r.user_id).maybeSingle();
+    if (!p?.email) throw new Error("no_email");
+    const locale = pickLocale(p.locale);
+    const url = kind === "reading_ready" ? `${SITE}/${locale}/readings/view/${r.id}` : `${SITE}/${locale}/account/readings`;
+    return send({ kind, to: p.email, locale, vars: { name: p.full_name, url, reading: { number: r.number, kind: r.kind, price: Number(r.price), currency: r.currency } }, ref });
+  }
+
+  if (kind === "newsletter_welcome") {
+    const { data: n } = await db.from("newsletter").select("email, locale").eq("email", ref).maybeSingle();
+    if (!n) throw new Error("subscriber_not_found");
+    return send({ kind, to: n.email, locale: pickLocale(n.locale), vars: {}, ref });
+  }
+
+  if (kind === "welcome") {
+    const { data: p } = await db.from("profiles").select("email, locale, full_name").eq("id", ref).maybeSingle();
+    if (!p?.email) throw new Error("no_profile");
+    return send({ kind, to: p.email, locale: pickLocale(p.locale), vars: { name: p.full_name }, ref });
+  }
+  throw new Error("unsupported_event");
+}
+
+// ———————————————————————————————————————————————— 3. Dashboard test
+
+async function onTest(jwt: string, body: { kind?: string; locale?: string; design?: string; to?: string }) {
+  const { data: u } = await db.auth.getUser(jwt);
+  if (!u.user) return json({ error: "auth" }, 401);
+  const { data: p } = await db.from("profiles").select("role, email").eq("id", u.user.id).maybeSingle();
+  if (p?.role !== "admin") return json({ error: "forbidden" }, 403);
+  const kind = (KINDS as readonly string[]).includes(body.kind ?? "") ? (body.kind as Kind) : "recovery";
+  const locale = (LOCALES as readonly string[]).includes(body.locale ?? "") ? (body.locale as Locale) : "pl";
+  const design = (DESIGNS as readonly string[]).includes(body.design ?? "") ? (body.design as Design) : undefined;
+  const to = p.email || u.user.email!;
+  const out = await send({ kind, to, locale, design, vars: sampleVars(kind, locale, SITE), subjectPrefix: "[TEST] ", force: true, ref: "test" });
+  return json({ ok: true, to, out });
+}
+
+// ———————————————————————————————————————————————— router
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method !== "POST") return json({ error: "method" }, 405);
+  const payload = await req.text();
+  const headers = Object.fromEntries(req.headers);
+
+  try {
+    // 1. Auth hook
+    if (headers["webhook-signature"]) {
+      const raw = await secret("send_email_hook_secret");
+      if (!raw) return json({ error: { http_code: 500, message: "Hook secret missing: Admin › E-mails › Connection" } }, 500);
+      const wh = new Webhook(raw.replace(/^v1,whsec_/, ""));
+      const { user, email_data } = wh.verify(payload, headers) as { user: HookUser; email_data: HookData };
+      await onHook(user, email_data);
+      return json({});
+    }
+
+    const body = payload ? JSON.parse(payload) : {};
+
+    // 2. Database
+    if (headers["x-hov-key"]) {
+      const key = await secret("hov_mail_key");
+      if (!key || headers["x-hov-key"] !== key) return json({ error: "key" }, 401);
+      await onEvent(String(body.event), String(body.ref));
+      return json({ ok: true });
+    }
+
+    // 3. Dashboard
+    const auth = headers["authorization"]?.replace(/^Bearer\s+/i, "");
+    if (auth && body.test) return await onTest(auth, body);
+
+    return json({ error: "unknown_caller" }, 400);
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e);
+    console.error("hov-mail", message);
+    return json({ error: { http_code: 500, message } }, 500);
+  }
+});

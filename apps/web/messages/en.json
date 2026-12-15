@@ -672,7 +672,8 @@
       "unconfirmed": "Please confirm your email first: check your inbox.",
       "short": "The password needs at least 8 characters.",
       "exists": "An account with this email already exists. Sign in instead.",
-      "resetExpired": "This link has expired. Ask for a new one."
+      "resetExpired": "This link has expired. Ask for a new one.",
+      "link": "This link has expired or was already used. Sign in, or ask for a new one."
     },
     "login": {
       "kicker": "Your account",
@@ -690,7 +691,8 @@
       "lead": ""
     },
     "language": "Language",
-    "languageHint": "For the site and for every e-mail we send you. You can change it any time in your account."
+    "languageHint": "For the site and for every e-mail we send you. You can change it any time in your account.",
+    "forgotLink": "Forgot password?"
   },
   "Account": {
     "kicker": "Your account",
