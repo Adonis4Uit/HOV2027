@@ -805,17 +805,279 @@
   "Readings": {
     "kinds": {
       "matrix": {
-        "title": "Lettura della Matrice del destino"
+        "title": "Lettura della Matrice del destino",
+        "desc": "Tutti i punti del tuo ottagramma dei 22 arcani letti attraverso i Tarocchi di Venere.",
+        "includes": [
+          "11 punti della matrice con le loro carte",
+          "I tuoi 7 scopi di vita",
+          "Linee dell'amore e del denaro",
+          "Angoli ancestrali"
+        ]
       },
       "astral": {
-        "title": "Lettura astrale di stile"
+        "title": "Lettura astrale di stile",
+        "desc": "Sole, Luna, Venere e Ascendente letti come un'identità di stile completa.",
+        "includes": [
+          "Archetipo e ritratto di Venere",
+          "Palette e tessuti per ogni posizione",
+          "Ascendente con ora e luogo di nascita",
+          "Capi firma"
+        ]
       },
       "numerology": {
-        "title": "Lettura numerologica"
+        "title": "Lettura numerologica",
+        "desc": "Ogni numero dalla tua data di nascita e dal tuo nome, e gli anni che verranno.",
+        "includes": [
+          "Destino, espressione, anima e personalità",
+          "Numero del giorno di nascita",
+          "I tuoi prossimi tre anni personali",
+          "La tua distanza dal sei di Venere"
+        ]
       },
       "complete": {
-        "title": "La lettura completa di Venere"
+        "title": "La lettura completa di Venere",
+        "desc": "Tutto insieme: profilo astrale, Matrice del destino e numerologia, letti in un'unica lettura.",
+        "includes": [
+          "Le tre letture in una",
+          "Incrocio di Venere, carte e numeri",
+          "Nota personale della nostra astrologa",
+          "Un ricordo da stampare"
+        ]
+      }
+    },
+    "metaTitle": "Letture approfondite",
+    "kicker": "L'Oracolo · Letture a pagamento",
+    "title1": "Letta",
+    "title2": "per intero",
+    "lead": "La tua Venere, la tua Matrice del destino e i tuoi numeri, interpretati in profondità per il tuo guardaroba e la tua vita, con una nota personale della nostra astrologa. Nel tuo account, da conservare o stampare.",
+    "best": "La più completa",
+    "forWhom": "Per chi è",
+    "signIn": "Accedi per ordinare: la tua lettura ti aspetterà nel tuo account.",
+    "login": "Accedi",
+    "register": "Crea account",
+    "name": "Nome e cognome",
+    "ordering": "Ordino…",
+    "order": "Ordina · {price}",
+    "how": "Dopo l'ordine ricevi i dati di pagamento. La lettura si sblocca nel tuo account appena confermiamo il pagamento, di solito entro un giorno.",
+    "error": "Qualcosa è andato storto. Riprova.",
+    "thanks": "Grazie. La lettura n. {number} è ordinata.",
+    "thanksLead": "Paga con i dati qui sotto; la lettura si apre nel tuo account appena la confermiamo.",
+    "toAccount": "Vai alle mie letture",
+    "waiting": "La lettura si apre appena il pagamento è confermato.",
+    "print": "Stampa o salva in PDF",
+    "back": "Le mie letture",
+    "note": "Una nota dalla nostra astrologa",
+    "shadow": "Ombra",
+    "sections": {
+      "astral": "Il tuo profilo astrale di stile",
+      "matrix": "La tua Matrice del destino",
+      "purposes": "I tuoi scopi",
+      "numerology": "I tuoi numeri",
+      "years": "Gli anni che verranno"
+    },
+    "texts": {
+      "timeKnown": "Calcolato con ora e luogo di nascita.",
+      "timeUnknown": "Senza l'ora di nascita l'Ascendente non è mostrato e la Luna potrebbe trovarsi nel segno vicino."
+    },
+    "purposes": {
+      "sky": {
+        "title": "Linea del cielo",
+        "text": "Le qualità spirituali che sei venuta a sviluppare."
+      },
+      "earth": {
+        "title": "Linea della terra",
+        "text": "Le abilità materiali che sei chiamata a padroneggiare."
+      },
+      "personal": {
+        "title": "Scopo personale (20–40)",
+        "text": "Trovare te stessa: lo stile davvero tuo."
+      },
+      "male": {
+        "title": "Linea maschile",
+        "text": "Come agisci, decidi e guidi."
+      },
+      "female": {
+        "title": "Linea femminile",
+        "text": "Come accogli, crei e ti prendi cura."
+      },
+      "social": {
+        "title": "Scopo sociale (40–60)",
+        "text": "Ciò che porti agli altri e come ti vedono."
+      },
+      "spiritual": {
+        "title": "Scopo spirituale (60+)",
+        "text": "La saggezza che tramandi."
+      }
+    },
+    "years": {
+      "1": "Un anno di inizi: investi in un nuovo capo firma.",
+      "2": "Un anno di relazioni: ammorbidisci, abbina, collabora.",
+      "3": "Un anno di espressione: colore, stampe e farsi vedere.",
+      "4": "Un anno di fondamenta: costruisci la capsula, ripara, fai sistemare.",
+      "5": "Un anno di cambiamento: viaggia leggera, mescola epoche, sperimenta.",
+      "6": "L'anno di Venere: amore, bellezza e casa; romanticismo nel guardaroba.",
+      "7": "Un anno di lavoro interiore: meno scelte, più profonde; capi d'archivio.",
+      "8": "Un anno di potere: investi nella qualità e nella tua immagine.",
+      "9": "Un anno di chiusure: seleziona, regala, fai spazio al nuovo."
+    },
+    "footer": "Questa lettura è uno strumento di conoscenza di sé e di stile, non una previsione né una consulenza professionale. Con amore, House of Venus."
+  },
+  "Matrix": {
+    "metaTitle": "Matrice del destino",
+    "kicker": "L'Oracolo · 22 arcani",
+    "title1": "La tua Matrice",
+    "title2": "del destino",
+    "lead": "La tua data di nascita letta come 22 arcani su un ottagramma. Ogni punto è una carta dei nostri Tarocchi di Venere, e ogni carta è un modo di vestire.",
+    "date": "Data di nascita",
+    "calculate": "Leggi la mia matrice",
+    "shadow": "Ombra",
+    "lockedKicker": "Lettura approfondita",
+    "lockedTitle": "Questo punto è letto per intero nella lettura della tua Matrice, con le carte delle linee dell'amore e del denaro e gli angoli ancestrali.",
+    "unlock": "Sblocca la lettura completa",
+    "toTarot": "I Tarocchi di Venere",
+    "toNumerology": "Numerologia",
+    "points": {
+      "core": {
+        "title": "Centro",
+        "text": "Il cuore della matrice: la tua zona di comfort e la tua firma di stile naturale, l'energia a cui torni quando ti vesti solo per te."
+      },
+      "personality": {
+        "title": "Personalità",
+        "text": "Il giorno di nascita: come ti presenti, la prima impressione che danno i tuoi abiti prima che tu parli."
+      },
+      "talent": {
+        "title": "Talento",
+        "text": "Il mese: il tuo dono, l'istinto creativo che si vede nel modo in cui componi un look."
+      },
+      "material": {
+        "title": "Materia",
+        "text": "L'anno: il tuo rapporto con il denaro, la qualità e i capi in cui investi."
+      },
+      "karmic": {
+        "title": "Coda karmica",
+        "text": "La lezione che porti: abitudini nel vestire ereditate dal passato che chiedono di essere lasciate o trasformate."
+      },
+      "love": {
+        "title": "Linea dell'amore",
+        "text": "Come attrai e come ami; i codici della seduzione nel tuo guardaroba."
+      },
+      "money": {
+        "title": "Linea del denaro",
+        "text": "Dove scorre l'abbondanza: il lavoro, lo stile e le scelte che ti portano prosperità."
+      },
+      "fatherAncestry": {
+        "title": "Linea paterna",
+        "text": "Forze e schemi ereditati dal lato di tuo padre."
+      },
+      "motherAncestry": {
+        "title": "Linea materna",
+        "text": "Forze e schemi ereditati dal lato di tua madre: spesso le tue prime lezioni di bellezza."
+      },
+      "fatherKarma": {
+        "title": "Karma paterno",
+        "text": "Ciò che la linea paterna ti chiede di completare."
+      },
+      "motherKarma": {
+        "title": "Karma materno",
+        "text": "Ciò che la linea materna ti chiede di guarire."
+      }
+    },
+    "about": {
+      "how": {
+        "title": "Come si calcola",
+        "text": "Giorno, mese e anno vengono ridotti a numeri da 1 a 22 e poi combinati negli angoli, nel centro e nelle linee dell'ottagramma. Il metodo è numerologico: la stessa data dà sempre la stessa matrice."
+      },
+      "cards": {
+        "title": "I nostri Tarocchi di Venere",
+        "text": "I 22 Arcani Maggiori ridisegnati dalla maison come figurini di moda. Ogni carta ha uno stile, un'ombra e una palette, così ogni punto della matrice diventa un modo di vestire."
+      },
+      "deep": {
+        "title": "La lettura approfondita",
+        "text": "La lettura completa interpreta tutti i punti, i tuoi scopi e le linee ancestrali, incrociati con la tua Venere e i tuoi numeri, con una nota personale della nostra astrologa."
       }
     }
+  },
+  "Tarot": {
+    "metaTitle": "I Tarocchi di Venere",
+    "kicker": "L'Oracolo · 22 Arcani Maggiori",
+    "title1": "I Tarocchi",
+    "title2": "di Venere",
+    "lead": "Il nostro mazzo: i 22 Arcani Maggiori ridisegnati come figurini di moda. Ogni carta è uno stile, un'ombra e una palette. È l'alfabeto della tua Matrice del destino.",
+    "toMatrix": "Trova le tue carte nella Matrice",
+    "daily": "Carta del giorno",
+    "drawKicker": "Chiedi al mazzo",
+    "draw": "Pesca una carta",
+    "again": "Pesca ancora",
+    "drawHint": "Pensa a cosa indosserai domani, poi pesca.",
+    "deck": "Le 22 carte",
+    "shadow": "Ombra",
+    "palette": "Palette",
+    "close": "Chiudi"
+  },
+  "Numerology": {
+    "metaTitle": "Numerologia di Venere",
+    "kicker": "L'Oracolo · Numeri",
+    "title1": "I numeri",
+    "title2": "di Venere",
+    "lead": "La tua data di nascita e il tuo nome, ridotti ai numeri che danno forma a come ami, scegli e ti vesti. Il sei appartiene a Venere: leggiamo quanto le sei vicina.",
+    "date": "Data di nascita",
+    "name": "Nome completo di nascita",
+    "namePlaceholder": "Facoltativo, per i numeri del nome",
+    "calculate": "Calcola",
+    "numbers": {
+      "lifePath": {
+        "title": "Numero del destino",
+        "hint": "Dalla data completa"
+      },
+      "birthday": {
+        "title": "Numero del giorno",
+        "hint": "Dal giorno di nascita"
+      },
+      "personalYear": {
+        "title": "Anno personale",
+        "hint": "Questo anno solare"
+      },
+      "expression": {
+        "title": "Espressione",
+        "hint": "Dal nome completo"
+      },
+      "soulUrge": {
+        "title": "Desiderio dell'anima",
+        "hint": "Dalle vocali"
+      },
+      "personality": {
+        "title": "Personalità esterna",
+        "hint": "Dalle consonanti"
+      }
+    },
+    "locked": "Letto per intero nella lettura numerologica.",
+    "venusKicker": "La tua distanza dal sei di Venere",
+    "venusText": "Nella numerologia classica il sei è governato da Venere: amore, bellezza, armonia. Più il tuo numero del destino è vicino al sei sul cerchio dei nove, più Venere parla in modo naturale attraverso le tue scelte.",
+    "resonance": {
+      "1": "Venere è una voce che impari ad ascoltare: il tuo stile nasce dal contrasto.",
+      "2": "Venere appare quando la scegli: la bellezza come decisione.",
+      "3": "Venere cammina accanto a te: equilibrio tra istinto e gusto.",
+      "4": "Venere è vicina: l'armonia arriva facile nel tuo guardaroba.",
+      "5": "Venere è a casa: ti governa il suo numero."
+    },
+    "deepTitle": "La lettura numerologica interpreta tutti i tuoi numeri, quelli del nome e i tuoi prossimi anni, incrociati con la tua Venere.",
+    "deepCta": "Scopri le letture approfondite",
+    "signsKicker": "Segni e numeri",
+    "signsTitle": "Ogni segno porta un numero, ogni numero un pianeta.",
+    "signsLead": "Ogni segno zodiacale prende il numero del suo pianeta governatore. Toro e Bilancia, entrambi governati da Venere, condividono il suo sei.",
+    "yourVenus": "La tua Venere",
+    "venusRuled": "Governato da Venere",
+    "planets": {
+      "sun": "Sole",
+      "moon": "Luna",
+      "jupiter": "Giove",
+      "uranus": "Urano",
+      "mercury": "Mercurio",
+      "venus": "Venere",
+      "neptune": "Nettuno",
+      "saturn": "Saturno",
+      "mars": "Marte"
+    },
+    "reduceNote": "I numeri si riducono sommando le cifre (1990 → {example}), mantenendo i numeri maestri 11, 22 e 33."
   }
 }

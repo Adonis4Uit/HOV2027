@@ -1,0 +1,116 @@
+"use client";
+import { useLocale, useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { Icon } from "@/components/icons/Icon";
+import { Link } from "@/i18n/navigation";
+import { destinyMatrix, type MatrixPointKey } from "@/lib/numerology";
+import { supabaseBrowser } from "@/lib/supabase/client";
+import { arcanum, pickLang } from "@/lib/tarot";
+import { ArcanumCard } from "./ArcanumCard";
+import { MatrixDiagram } from "./MatrixDiagram";
+
+const FREE: MatrixPointKey[] = ["core", "personality", "talent"];
+const ALL: MatrixPointKey[] = ["core", "personality", "talent", "material", "karmic", "love", "money", "fatherAncestry", "motherAncestry", "fatherKarma", "motherKarma"];
+
+export function MatrixExperience() {
+  const t = useTranslations("Matrix");
+  const lang = pickLang(useLocale());
+  const params = useSearchParams();
+  const { user } = useAuth();
+  const [date, setDate] = useState(params.get("d") ?? "");
+  const [shown, setShown] = useState(/^\d{4}-\d{2}-\d{2}$/.test(params.get("d") ?? "") ? params.get("d")! : "");
+  const [sel, setSel] = useState<MatrixPointKey>("core");
+
+  // Signed-in visitors with a saved profile see their own matrix straight away.
+  useEffect(() => {
+    if (shown || !user) return;
+    supabaseBrowser()
+      .from("profiles")
+      .select("birth_date")
+      .eq("id", user.id)
+      .single()
+      .then(({ data }) => {
+        if (data?.birth_date) {
+          setDate(data.birth_date);
+          setShown(data.birth_date);
+        }
+      });
+  }, [user, shown]);
+
+  const m = useMemo(() => (shown ? destinyMatrix(shown) : null), [shown]);
+  const locked = useMemo(() => new Set(ALL.filter((k) => !FREE.includes(k))), []);
+  const card = m ? arcanum(m[sel]) : null;
+  const isLocked = locked.has(sel);
+
+  return (
+    <div>
+      <form
+        className="mx-auto flex max-w-xl flex-col gap-4 sm:flex-row sm:items-end"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+            setShown(date);
+            setSel("core");
+            const u = new URL(window.location.href);
+            u.searchParams.set("d", date);
+            window.history.replaceState(null, "", u);
+          }
+        }}
+      >
+        <label className="block flex-1">
+          <span className="block text-[10px] tracking-[0.24em] text-muted uppercase">{t("date")}</span>
+          <input type="date" required min="1900-01-01" max={new Date().toISOString().slice(0, 10)} value={date} onChange={(e) => setDate(e.target.value)} className="h-12 w-full border-b border-ink bg-transparent text-lg focus:outline-none" />
+        </label>
+        <button type="submit" data-magnetic className="inline-flex h-12 items-center justify-center gap-3 bg-ink px-8 text-[11px] tracking-[0.28em] text-bg uppercase hover:bg-plum">
+          <Icon name="matrix" className="h-4 w-4" /> {t("calculate")}
+        </button>
+      </form>
+
+      {m && card && (
+        <div className="mt-16 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.1fr_1fr]" key={shown}>
+          <div className="flex flex-col items-center">
+            <MatrixDiagram m={m} selected={sel} onSelect={setSel} locked={locked} />
+            <div className="mt-8 flex flex-wrap justify-center gap-2">
+              {ALL.map((k) => (
+                <button key={k} type="button" onClick={() => setSel(k)} className={`flex items-center gap-2 border px-3 py-1.5 text-[10px] tracking-[0.18em] uppercase transition-colors ${sel === k ? "border-gold bg-gold/10" : "border-hairline text-muted hover:text-ink"}`}>
+                  {locked.has(k) && <Icon name="lock" className="h-3 w-3 text-gold" />}
+                  {t(`points.${k}.title`)} <span className="font-mono text-ink">{m[k]}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-[200px_1fr] lg:sticky lg:top-[calc(var(--hov-header-h)+2rem)]" key={sel}>
+            <ArcanumCard a={card} lang={lang} className="hov-rise mx-auto w-[200px] sm:mx-0" sizes="200px" />
+            <div className="hov-rise [animation-delay:120ms]">
+              <p className="text-[10px] tracking-[0.28em] text-gold uppercase">{t(`points.${sel}.title`)}</p>
+              <h2 className="mt-3 font-display text-4xl leading-none">{card.numeral} · {card.title[lang]}</h2>
+              <p className="mt-2 font-display text-lg text-muted italic">{card.name[lang]}</p>
+              <p className="mt-5 text-[15px] leading-relaxed text-muted">{t(`points.${sel}.text`)}</p>
+              {isLocked ? (
+                <div className="mt-8 border border-gold/50 bg-gold/5 p-6">
+                  <p className="flex items-center gap-2 text-[10px] tracking-[0.24em] text-gold uppercase"><Icon name="lock" className="h-3.5 w-3.5" /> {t("lockedKicker")}</p>
+                  <p className="mt-3 font-display text-xl leading-snug">{t("lockedTitle")}</p>
+                  <Link href="/readings?kind=matrix" className="mt-5 inline-flex h-11 items-center gap-3 bg-ink px-6 text-[11px] tracking-[0.24em] text-bg uppercase hover:bg-plum">{t("unlock")} <Icon name="arrow" className="h-4 w-4" /></Link>
+                </div>
+              ) : (
+                <>
+                  <p className="mt-6 font-display text-2xl leading-snug">{card.style[lang]}</p>
+                  <p className="mt-4 text-sm text-muted"><span className="text-[10px] tracking-[0.24em] uppercase">{t("shadow")}</span> · {card.shadow[lang]}</p>
+                  <p className="mt-6 flex flex-wrap gap-2">
+                    {card.keywords[lang].map((k) => <span key={k} className="border border-hairline px-3 py-1 text-[10px] tracking-[0.2em] uppercase">{k}</span>)}
+                  </p>
+                  <p className="mt-6 flex gap-2">
+                    {card.palette.map((c) => <span key={c} className="h-8 w-8 rounded-full ring-1 ring-hairline" style={{ background: c }} title={c} />)}
+                  </p>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -805,17 +805,279 @@
   "Readings": {
     "kinds": {
       "matrix": {
-        "title": "Odczyt Matrycy przeznaczenia"
+        "title": "Odczyt Matrycy przeznaczenia",
+        "desc": "Wszystkie punkty twojego ośmiokąta 22 arkanów odczytane przez Tarot Wenus.",
+        "includes": [
+          "11 punktów matrycy z kartami",
+          "7 twoich przeznaczeń",
+          "Linie miłości i pieniędzy",
+          "Narożniki rodowe"
+        ]
       },
       "astral": {
-        "title": "Astralny odczyt stylu"
+        "title": "Astralny odczyt stylu",
+        "desc": "Twoje Słońce, Księżyc, Wenus i Ascendent odczytane jako pełna tożsamość stylu.",
+        "includes": [
+          "Archetyp i portret Wenus",
+          "Palety i tkaniny dla każdej pozycji",
+          "Ascendent z godziną i miejscem urodzenia",
+          "Rzeczy-podpisy"
+        ]
       },
       "numerology": {
-        "title": "Odczyt numerologiczny"
+        "title": "Odczyt numerologiczny",
+        "desc": "Każda liczba z twojej daty urodzenia i imienia oraz nadchodzące lata.",
+        "includes": [
+          "Droga życia, ekspresja, dusza i osobowość",
+          "Liczba dnia urodzenia",
+          "Twoje trzy kolejne lata osobiste",
+          "Twoja odległość od szóstki Wenus"
+        ]
       },
       "complete": {
-        "title": "Pełny odczyt Wenus"
+        "title": "Pełny odczyt Wenus",
+        "desc": "Wszystko razem: profil astralny, Matryca przeznaczenia i numerologia, odczytane w jednym.",
+        "includes": [
+          "Trzy odczyty w jednym",
+          "Zestawienie Wenus, kart i liczb",
+          "Osobista notatka astrolożki",
+          "Pamiątka do wydruku"
+        ]
+      }
+    },
+    "metaTitle": "Pełne odczyty",
+    "kicker": "Wyrocznia · Płatne odczyty",
+    "title1": "Odczytane",
+    "title2": "w całości",
+    "lead": "Twoja Wenus, Matryca przeznaczenia i liczby, zinterpretowane w głąb dla twojej garderoby i życia, z osobistą notatką naszej astrolożki. Na twoim koncie, gotowe do zachowania lub wydruku.",
+    "best": "Najpełniejszy",
+    "forWhom": "Dla kogo",
+    "signIn": "Zaloguj się, aby zamówić: odczyt będzie czekał na twoim koncie.",
+    "login": "Zaloguj się",
+    "register": "Załóż konto",
+    "name": "Imię i nazwisko",
+    "ordering": "Zamawiam…",
+    "order": "Zamów · {price}",
+    "how": "Po zamówieniu otrzymasz dane do płatności. Odczyt odblokuje się na twoim koncie po potwierdzeniu płatności, zwykle w ciągu doby.",
+    "error": "Coś poszło nie tak. Spróbuj ponownie.",
+    "thanks": "Dziękujemy. Odczyt nr {number} zamówiony.",
+    "thanksLead": "Zapłać według danych poniżej; odczyt otworzy się na twoim koncie, gdy tylko go potwierdzimy.",
+    "toAccount": "Przejdź do moich odczytów",
+    "waiting": "Odczyt otworzy się po potwierdzeniu płatności.",
+    "print": "Drukuj lub zapisz jako PDF",
+    "back": "Moje odczyty",
+    "note": "Notatka od naszej astrolożki",
+    "shadow": "Cień",
+    "sections": {
+      "astral": "Twój astralny profil stylu",
+      "matrix": "Twoja Matryca przeznaczenia",
+      "purposes": "Twoje przeznaczenia",
+      "numerology": "Twoje liczby",
+      "years": "Nadchodzące lata"
+    },
+    "texts": {
+      "timeKnown": "Obliczone z godziną i miejscem urodzenia.",
+      "timeUnknown": "Bez godziny urodzenia Ascendent nie jest pokazany, a Księżyc może leżeć w sąsiednim znaku."
+    },
+    "purposes": {
+      "sky": {
+        "title": "Linia nieba",
+        "text": "Duchowe cechy, które przyszłaś rozwinąć."
+      },
+      "earth": {
+        "title": "Linia ziemi",
+        "text": "Materialne umiejętności, które masz opanować."
+      },
+      "personal": {
+        "title": "Cel osobisty (20–40)",
+        "text": "Odnaleźć siebie: styl, który naprawdę jest twój."
+      },
+      "male": {
+        "title": "Linia męska",
+        "text": "Jak działasz, decydujesz i prowadzisz."
+      },
+      "female": {
+        "title": "Linia żeńska",
+        "text": "Jak przyjmujesz, tworzysz i się troszczysz."
+      },
+      "social": {
+        "title": "Cel społeczny (40–60)",
+        "text": "Co wnosisz innym i jak cię widzą."
+      },
+      "spiritual": {
+        "title": "Cel duchowy (60+)",
+        "text": "Mądrość, którą przekazujesz."
+      }
+    },
+    "years": {
+      "1": "Rok początków: zainwestuj w jedną nową rzecz-podpis.",
+      "2": "Rok partnerstw: zmiękcz, łącz, współpracuj.",
+      "3": "Rok ekspresji: kolor, wzory i bycie widzianą.",
+      "4": "Rok fundamentów: zbuduj kapsułę, naprawiaj, przerabiaj.",
+      "5": "Rok zmian: podróżuj lekko, mieszaj epoki, eksperymentuj.",
+      "6": "Rok Wenus: miłość, piękno i dom; romantyzm w garderobie.",
+      "7": "Rok pracy wewnętrznej: mniej, głębiej; rzeczy z archiwum.",
+      "8": "Rok mocy: inwestuj w jakość i swój wizerunek.",
+      "9": "Rok zamknięć: selekcjonuj, oddawaj, zrób miejsce na nowe."
+    },
+    "footer": "Ten odczyt to narzędzie samopoznania i stylu, nie przepowiednia ani porada specjalistyczna. Z miłością, House of Venus."
+  },
+  "Matrix": {
+    "metaTitle": "Matryca przeznaczenia",
+    "kicker": "Wyrocznia · 22 arkana",
+    "title1": "Twoja Matryca",
+    "title2": "przeznaczenia",
+    "lead": "Twoja data urodzenia odczytana jako 22 arkana na ośmiokącie. Każdy punkt to karta z naszego Tarota Wenus, a każda karta to sposób ubierania się.",
+    "date": "Data urodzenia",
+    "calculate": "Odczytaj matrycę",
+    "shadow": "Cień",
+    "lockedKicker": "Pełny odczyt",
+    "lockedTitle": "Ten punkt jest odczytany w całości w odczycie twojej Matrycy, razem z kartami linii miłości i pieniędzy oraz rodowymi narożnikami.",
+    "unlock": "Odblokuj pełny odczyt",
+    "toTarot": "Tarot Wenus",
+    "toNumerology": "Numerologia",
+    "points": {
+      "core": {
+        "title": "Centrum",
+        "text": "Środek matrycy: twoja strefa komfortu i naturalny podpis stylu, energia, do której wracasz, gdy ubierasz się tylko dla siebie."
+      },
+      "personality": {
+        "title": "Osobowość",
+        "text": "Dzień urodzenia: jak się przedstawiasz, pierwsze wrażenie, które dają twoje ubrania, zanim się odezwiesz."
+      },
+      "talent": {
+        "title": "Talent",
+        "text": "Miesiąc: twój dar, twórczy instynkt widoczny w tym, jak składasz look."
+      },
+      "material": {
+        "title": "Materia",
+        "text": "Rok: twoja relacja z pieniędzmi, jakością i rzeczami, w które inwestujesz."
+      },
+      "karmic": {
+        "title": "Ogon karmiczny",
+        "text": "Lekcja, którą niesiesz: nawyki ubierania odziedziczone z przeszłości, które proszą o uwolnienie lub przemianę."
+      },
+      "love": {
+        "title": "Linia miłości",
+        "text": "Jak przyciągasz i jak kochasz; kody uwodzenia w twojej garderobie."
+      },
+      "money": {
+        "title": "Linia pieniędzy",
+        "text": "Gdzie płynie obfitość: praca, styl i wybory, które przynoszą ci dobrobyt."
+      },
+      "fatherAncestry": {
+        "title": "Linia ojca",
+        "text": "Siły i wzorce odziedziczone po stronie ojca."
+      },
+      "motherAncestry": {
+        "title": "Linia matki",
+        "text": "Siły i wzorce odziedziczone po stronie matki: często twoje pierwsze lekcje piękna."
+      },
+      "fatherKarma": {
+        "title": "Karma ojca",
+        "text": "Co linia ojca prosi, byś dokończyła."
+      },
+      "motherKarma": {
+        "title": "Karma matki",
+        "text": "Co linia matki prosi, byś uzdrowiła."
+      }
+    },
+    "about": {
+      "how": {
+        "title": "Jak to liczymy",
+        "text": "Dzień, miesiąc i rok sprowadzamy do liczb od 1 do 22, a potem łączymy w narożniki, centrum i linie ośmiokąta. Metoda jest numerologiczna: ta sama data zawsze daje tę samą matrycę."
+      },
+      "cards": {
+        "title": "Nasz Tarot Wenus",
+        "text": "22 Wielkie Arkana narysowane przez dom jak ryciny modowe. Każda karta ma styl, cień i paletę, więc każdy punkt matrycy staje się sposobem ubierania."
+      },
+      "deep": {
+        "title": "Pełny odczyt",
+        "text": "Pełny odczyt interpretuje wszystkie punkty, twoje przeznaczenia i linie rodowe, w zestawieniu z twoją Wenus i liczbami, z osobistą notatką naszej astrolożki."
       }
     }
+  },
+  "Tarot": {
+    "metaTitle": "Tarot Wenus",
+    "kicker": "Wyrocznia · 22 Wielkie Arkana",
+    "title1": "Tarot",
+    "title2": "Wenus",
+    "lead": "Nasza własna talia: 22 Wielkie Arkana narysowane jak ryciny modowe. Każda karta to styl, cień i paleta. To alfabet twojej Matrycy przeznaczenia.",
+    "toMatrix": "Znajdź swoje karty w Matrycy",
+    "daily": "Karta dnia",
+    "drawKicker": "Zapytaj talię",
+    "draw": "Wylosuj kartę",
+    "again": "Losuj ponownie",
+    "drawHint": "Pomyśl, co włożysz jutro, i losuj.",
+    "deck": "22 karty",
+    "shadow": "Cień",
+    "palette": "Paleta",
+    "close": "Zamknij"
+  },
+  "Numerology": {
+    "metaTitle": "Numerologia Wenus",
+    "kicker": "Wyrocznia · Liczby",
+    "title1": "Liczby",
+    "title2": "Wenus",
+    "lead": "Twoja data urodzenia i imię sprowadzone do liczb, które kształtują to, jak kochasz, wybierasz i się ubierasz. Szóstka należy do Wenus: sprawdzamy, jak blisko niej stoisz.",
+    "date": "Data urodzenia",
+    "name": "Pełne imię i nazwisko z urodzenia",
+    "namePlaceholder": "Opcjonalnie, dla liczb imienia",
+    "calculate": "Oblicz",
+    "numbers": {
+      "lifePath": {
+        "title": "Droga życia",
+        "hint": "Z pełnej daty"
+      },
+      "birthday": {
+        "title": "Liczba dnia",
+        "hint": "Z dnia urodzenia"
+      },
+      "personalYear": {
+        "title": "Rok osobisty",
+        "hint": "Ten rok kalendarzowy"
+      },
+      "expression": {
+        "title": "Ekspresja",
+        "hint": "Z pełnego imienia"
+      },
+      "soulUrge": {
+        "title": "Pragnienie duszy",
+        "hint": "Z samogłosek"
+      },
+      "personality": {
+        "title": "Osobowość zewnętrzna",
+        "hint": "Ze spółgłosek"
+      }
+    },
+    "locked": "Odczytana w całości w odczycie numerologicznym.",
+    "venusKicker": "Twoja odległość od szóstki Wenus",
+    "venusText": "W klasycznej numerologii szóstką rządzi Wenus: miłość, piękno, harmonia. Im bliżej szóstki na kole dziewiątki jest twoja droga życia, tym naturalniej Wenus mówi przez twoje wybory.",
+    "resonance": {
+      "1": "Wenus to głos, którego uczysz się słuchać: twój styl rośnie z kontrastu.",
+      "2": "Wenus pojawia się, gdy ją wybierasz: piękno jako decyzja.",
+      "3": "Wenus idzie obok ciebie: równowaga instynktu i gustu.",
+      "4": "Wenus jest blisko: harmonia przychodzi twojej garderobie łatwo.",
+      "5": "Wenus jest w domu: rządzi tobą jej liczba."
+    },
+    "deepTitle": "Odczyt numerologiczny interpretuje wszystkie twoje liczby, liczby imienia i nadchodzące lata, w zestawieniu z twoją Wenus.",
+    "deepCta": "Zobacz pełne odczyty",
+    "signsKicker": "Znaki i liczby",
+    "signsTitle": "Każdy znak ma swoją liczbę, każda liczba planetę.",
+    "signsLead": "Każdy znak zodiaku przyjmuje liczbę swojej planety władającej. Byk i Waga, oba rządzone przez Wenus, dzielą jej szóstkę.",
+    "yourVenus": "Twoja Wenus",
+    "venusRuled": "Rządzony przez Wenus",
+    "planets": {
+      "sun": "Słońce",
+      "moon": "Księżyc",
+      "jupiter": "Jowisz",
+      "uranus": "Uran",
+      "mercury": "Merkury",
+      "venus": "Wenus",
+      "neptune": "Neptun",
+      "saturn": "Saturn",
+      "mars": "Mars"
+    },
+    "reduceNote": "Liczby redukujemy, sumując cyfry (1990 → {example}), zachowując liczby mistrzowskie 11, 22 i 33."
   }
 }

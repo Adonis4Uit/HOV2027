@@ -805,17 +805,279 @@
   "Readings": {
     "kinds": {
       "matrix": {
-        "title": "Destiny Matrix reading"
+        "title": "Destiny Matrix reading",
+        "desc": "All 22-arcana points of your octagram read through the Venus Tarot.",
+        "includes": [
+          "11 matrix points with their cards",
+          "Your 7 life purposes",
+          "Love and money lines",
+          "Ancestral corners"
+        ]
       },
       "astral": {
-        "title": "Astral style reading"
+        "title": "Astral style reading",
+        "desc": "Your Sun, Moon, Venus and Ascendant read as a complete style identity.",
+        "includes": [
+          "Venus archetype and portrait",
+          "Palettes and fabrics for each placement",
+          "Ascendant with birth time and city",
+          "Signature pieces"
+        ]
       },
       "numerology": {
-        "title": "Numerology reading"
+        "title": "Numerology reading",
+        "desc": "Every number from your birth date and name, and the years ahead.",
+        "includes": [
+          "Life path, expression, soul and outer self",
+          "Birthday number",
+          "Your next three personal years",
+          "Your distance from Venus's six"
+        ]
       },
       "complete": {
-        "title": "The complete Venus reading"
+        "title": "The complete Venus reading",
+        "desc": "Everything together: astral profile, Destiny Matrix and numerology, cross-read in one reading.",
+        "includes": [
+          "The three readings in one",
+          "Cross-reading of Venus, cards and numbers",
+          "Personal note from our astrologer",
+          "Printable keepsake"
+        ]
+      }
+    },
+    "metaTitle": "Deep readings",
+    "kicker": "The Oracle · Paid readings",
+    "title1": "Read",
+    "title2": "in full",
+    "lead": "Your Venus, your Destiny Matrix and your numbers, interpreted in depth for your wardrobe and your life, with a personal note from our astrologer. Delivered to your account, ready to keep or print.",
+    "best": "Most complete",
+    "forWhom": "Who is it for",
+    "signIn": "Sign in to order: your reading will wait for you in your account.",
+    "login": "Sign in",
+    "register": "Create account",
+    "name": "Full name",
+    "ordering": "Ordering…",
+    "order": "Order · {price}",
+    "how": "After ordering you receive the payment details. Your reading unlocks in your account as soon as the payment is confirmed, usually within a day.",
+    "error": "Something went wrong. Try again.",
+    "thanks": "Thank you. Reading #{number} is ordered.",
+    "thanksLead": "Pay with the details below; your reading opens in your account as soon as we confirm it.",
+    "toAccount": "Go to my readings",
+    "waiting": "Your reading opens as soon as the payment is confirmed.",
+    "print": "Print or save as PDF",
+    "back": "My readings",
+    "note": "A note from our astrologer",
+    "shadow": "Shadow",
+    "sections": {
+      "astral": "Your astral style profile",
+      "matrix": "Your Destiny Matrix",
+      "purposes": "Your purposes",
+      "numerology": "Your numbers",
+      "years": "The years ahead"
+    },
+    "texts": {
+      "timeKnown": "Calculated with your birth time and place.",
+      "timeUnknown": "Without a birth time the Ascendant is not shown and the Moon may sit in the neighbouring sign."
+    },
+    "purposes": {
+      "sky": {
+        "title": "Sky line",
+        "text": "The spiritual qualities you came to develop."
+      },
+      "earth": {
+        "title": "Earth line",
+        "text": "The material skills you are asked to master."
+      },
+      "personal": {
+        "title": "Personal purpose (20–40)",
+        "text": "Finding yourself: the style that is truly yours."
+      },
+      "male": {
+        "title": "Masculine line",
+        "text": "How you act, decide and lead."
+      },
+      "female": {
+        "title": "Feminine line",
+        "text": "How you receive, create and care."
+      },
+      "social": {
+        "title": "Social purpose (40–60)",
+        "text": "What you bring to others and how you are seen."
+      },
+      "spiritual": {
+        "title": "Spiritual purpose (60+)",
+        "text": "The wisdom you pass on."
+      }
+    },
+    "years": {
+      "1": "A year of beginnings: invest in one new signature piece.",
+      "2": "A year of partnerships: soften, pair, collaborate.",
+      "3": "A year of expression: colour, prints and being seen.",
+      "4": "A year of foundations: build the capsule, repair, tailor.",
+      "5": "A year of change: travel light, mix eras, experiment.",
+      "6": "Venus's year: love, beauty and home; romance in the wardrobe.",
+      "7": "A year of inner work: fewer, deeper choices; archive pieces.",
+      "8": "A year of power: invest in quality and in your image.",
+      "9": "A year of closure: edit, give away, make room for the new."
+    },
+    "footer": "This reading is a tool for self-knowledge and style, not a prediction or professional advice. With love, House of Venus."
+  },
+  "Matrix": {
+    "metaTitle": "Destiny Matrix",
+    "kicker": "The Oracle · 22 arcana",
+    "title1": "Your Destiny",
+    "title2": "Matrix",
+    "lead": "Your birth date, read as 22 arcana on an octagram. Each point is a card from our Venus Tarot, and each card is a way of dressing.",
+    "date": "Date of birth",
+    "calculate": "Read my matrix",
+    "shadow": "Shadow",
+    "lockedKicker": "Deep reading",
+    "lockedTitle": "This point is read in full in your Destiny Matrix reading, with the cards of your love and money lines and your ancestral corners.",
+    "unlock": "Unlock the full reading",
+    "toTarot": "The Venus Tarot",
+    "toNumerology": "Numerology",
+    "points": {
+      "core": {
+        "title": "Core",
+        "text": "The centre of the matrix: your comfort zone and natural style signature, the energy you return to when you dress only for yourself."
+      },
+      "personality": {
+        "title": "Personality",
+        "text": "The day you were born: how you present yourself, the first impression your clothes give before you speak."
+      },
+      "talent": {
+        "title": "Talent",
+        "text": "The month: your gift, the creative instinct that shows in the way you put a look together."
+      },
+      "material": {
+        "title": "Material",
+        "text": "The year: your relationship with money, quality and the pieces you invest in."
+      },
+      "karmic": {
+        "title": "Karmic tail",
+        "text": "The lesson you carry: habits of dress inherited from the past that are asking to be released or transformed."
+      },
+      "love": {
+        "title": "Love line",
+        "text": "How you attract and how you love; the codes of seduction in your wardrobe."
+      },
+      "money": {
+        "title": "Money line",
+        "text": "Where abundance flows: the work, style and choices that bring you prosperity."
+      },
+      "fatherAncestry": {
+        "title": "Father's line",
+        "text": "Strengths and patterns inherited from your father's side."
+      },
+      "motherAncestry": {
+        "title": "Mother's line",
+        "text": "Strengths and patterns inherited from your mother's side: often your first lessons in beauty."
+      },
+      "fatherKarma": {
+        "title": "Father's karma",
+        "text": "What the paternal line asks you to complete."
+      },
+      "motherKarma": {
+        "title": "Mother's karma",
+        "text": "What the maternal line asks you to heal."
+      }
+    },
+    "about": {
+      "how": {
+        "title": "How it is calculated",
+        "text": "Day, month and year are reduced to numbers from 1 to 22, then combined into the octagram's corners, centre and lines. The method is numerological: the same date always gives the same matrix."
+      },
+      "cards": {
+        "title": "Our Venus Tarot",
+        "text": "The 22 Major Arcana redrawn by the house as fashion plates. Each card carries a style, a shadow and a palette, so every point of your matrix becomes a way to dress."
+      },
+      "deep": {
+        "title": "The deep reading",
+        "text": "The full reading interprets all points, your purposes and your ancestral lines, cross-read with your Venus sign and numbers, with a personal note from our astrologer."
       }
     }
+  },
+  "Tarot": {
+    "metaTitle": "The Venus Tarot",
+    "kicker": "The Oracle · 22 Major Arcana",
+    "title1": "The Venus",
+    "title2": "Tarot",
+    "lead": "Our own deck: the 22 Major Arcana redrawn as fashion plates. Every card is a style, a shadow and a palette. It is the alphabet of your Destiny Matrix.",
+    "toMatrix": "Find your cards in the Destiny Matrix",
+    "daily": "Card of the day",
+    "drawKicker": "Ask the deck",
+    "draw": "Draw a card",
+    "again": "Draw again",
+    "drawHint": "Think of what you'll wear tomorrow, then draw.",
+    "deck": "The 22 cards",
+    "shadow": "Shadow",
+    "palette": "Palette",
+    "close": "Close"
+  },
+  "Numerology": {
+    "metaTitle": "Numerology of Venus",
+    "kicker": "The Oracle · Numbers",
+    "title1": "The numbers",
+    "title2": "of Venus",
+    "lead": "Your birth date and your name, reduced to the numbers that shape how you love, choose and dress. Six belongs to Venus: we read how close you stand to it.",
+    "date": "Date of birth",
+    "name": "Full birth name",
+    "namePlaceholder": "Optional, for the name numbers",
+    "calculate": "Calculate",
+    "numbers": {
+      "lifePath": {
+        "title": "Life path",
+        "hint": "From the full date"
+      },
+      "birthday": {
+        "title": "Birthday number",
+        "hint": "From the day"
+      },
+      "personalYear": {
+        "title": "Personal year",
+        "hint": "This calendar year"
+      },
+      "expression": {
+        "title": "Expression",
+        "hint": "From the full name"
+      },
+      "soulUrge": {
+        "title": "Soul's desire",
+        "hint": "From the vowels"
+      },
+      "personality": {
+        "title": "Outer self",
+        "hint": "From the consonants"
+      }
+    },
+    "locked": "Read in full in your numerology reading.",
+    "venusKicker": "Your distance from Venus's number six",
+    "venusText": "In classical numerology six is ruled by Venus: love, beauty, harmony. The closer your life path is to six on the circle of nine, the more naturally Venus speaks through your choices.",
+    "resonance": {
+      "1": "Venus is a voice you learn to hear: your style grows from contrast.",
+      "2": "Venus appears when you choose her: beauty as a decision.",
+      "3": "Venus walks beside you: balance between instinct and taste.",
+      "4": "Venus is close: harmony comes easily to your wardrobe.",
+      "5": "Venus is home: you are ruled by her number."
+    },
+    "deepTitle": "The numerology reading interprets all your numbers, the name numbers and your coming years, crossed with your Venus sign.",
+    "deepCta": "See the deep readings",
+    "signsKicker": "Signs and numbers",
+    "signsTitle": "Every sign carries a number, every number a planet.",
+    "signsLead": "Each zodiac sign takes the number of its ruling planet. Taurus and Libra, both ruled by Venus, share her six.",
+    "yourVenus": "Your Venus sign",
+    "venusRuled": "Ruled by Venus",
+    "planets": {
+      "sun": "Sun",
+      "moon": "Moon",
+      "jupiter": "Jupiter",
+      "uranus": "Uranus",
+      "mercury": "Mercury",
+      "venus": "Venus",
+      "neptune": "Neptune",
+      "saturn": "Saturn",
+      "mars": "Mars"
+    },
+    "reduceNote": "Numbers are reduced by adding their digits (1990 → {example}), keeping the master numbers 11, 22 and 33."
   }
 }
