@@ -19,6 +19,7 @@ export const SECTION_KEYS = [
   "gifts",
   "about",
   "social",
+  "community",
 ] as const;
 export type SectionKey = (typeof SECTION_KEYS)[number];
 export type Sections = Record<SectionKey, boolean>;
@@ -41,6 +42,7 @@ export const SECTIONS_DEFAULT: Sections = {
   gifts: true,
   about: true,
   social: true,
+  community: true,
 };
 
 /** Address prefix of each section (newsletter has no page of its own). */
@@ -60,6 +62,7 @@ export const SECTION_PATHS: Partial<Record<SectionKey, string>> = {
   gifts: "/gifts",
   about: "/about",
   social: "/social",
+  community: "/salon",
 };
 
 export const normalizeSections = (v: unknown): Sections => {
@@ -100,6 +103,7 @@ export const HOME_BLOCK_KEYS = [
   "calculator",
   "journal",
   "social",
+  "reviews",
 ] as const;
 export type HomeBlockKey = (typeof HOME_BLOCK_KEYS)[number];
 export type HomeBlock = { key: HomeBlockKey; visible: boolean };

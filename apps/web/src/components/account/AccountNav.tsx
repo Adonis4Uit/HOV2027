@@ -11,6 +11,8 @@ const TABS: [string, string, IconName][] = [
   ["/account/profile", "profile", "venus"],
   ["/account/readings", "readings", "reading"],
   ["/account/wishlist", "wishlist", "heart"],
+  ["/account/community", "community", "users"],
+  ["/account/messages", "messages", "mail"],
   ["/account/settings", "settings", "settings"],
 ];
 

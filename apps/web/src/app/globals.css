@@ -91,13 +91,14 @@ html.lenis, html.lenis body { height: auto; }
 /* Page enter, on every navigation (template.tsx remounts). */
 @keyframes hov-page-in { from { opacity: 0; transform: translateY(14px); } }
 /* backwards, not both: a kept transform would trap position:fixed children (hover cards, drawers). */
-.hov-page { animation: hov-page-in .9s var(--hov-ease) backwards; }
+/* On the page's first child, so it plays when the real page replaces the loading shell, not on the shell. */
+.hov-page > * { animation: hov-page-in .7s var(--hov-ease) backwards; }
 /* Phones and tablets: pages slide in like an app, from the side the visitor came from (NavMotion). */
 @keyframes hov-page-fwd { from { opacity: 0; transform: translateX(44px); } }
 @keyframes hov-page-back { from { opacity: 0; transform: translateX(-44px); } }
 @media (max-width: 1023px) {
-  html[data-navdir="fwd"] .hov-page { animation: hov-page-fwd .55s cubic-bezier(.2, .8, .2, 1) backwards; }
-  html[data-navdir="back"] .hov-page { animation: hov-page-back .55s cubic-bezier(.2, .8, .2, 1) backwards; }
+  html[data-navdir="fwd"] .hov-page > * { animation: hov-page-fwd .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+  html[data-navdir="back"] .hov-page > * { animation: hov-page-back .5s cubic-bezier(.2, .8, .2, 1) backwards; }
 }
 /* Loading line under the top edge while the next page is on its way. */
 @keyframes hov-navline { 0% { transform: scaleX(0); } 40% { transform: scaleX(.55); } 100% { transform: scaleX(.92); } }
@@ -125,7 +126,7 @@ html.lenis, html.lenis body { height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal], .js [data-reveal] img, .js [data-stagger] > * { opacity: 1 !important; transform: none !important; clip-path: none !important; translate: none !important; transition: none !important; }
-  .hov-page, .hov-intro, .hov-intro__mark, html[data-navdir] .hov-page { animation: none !important; }
+  .hov-page > *, .hov-intro, .hov-intro__mark, html[data-navdir] .hov-page > * { animation: none !important; }
   .hov-intro { display: none; }
 }
 

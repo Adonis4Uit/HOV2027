@@ -22,6 +22,7 @@ export const DOCK_DEFAULT: FloatDock = {
     { href: "/matrix", icon: "matrix", label: { pl: "Matryca", en: "Matrix", it: "Matrice" } },
     { href: "/journal", icon: "journal", label: { pl: "Journal", en: "Journal", it: "Journal" } },
     { href: "/social", icon: "social", label: { pl: "Social", en: "Social", it: "Social" } },
+    { href: "/salon", icon: "users", label: { pl: "Salon", en: "Salon", it: "Salotto" } },
     { href: "/account", icon: "account", label: { pl: "Konto", en: "Account", it: "Account" } },
   ],
 };

@@ -65,10 +65,25 @@ function ScrollManager() {
       popped.current = false;
       let y = 0;
       try { y = JSON.parse(sessionStorage.getItem("hov.scroll") ?? "{}")[`${location.pathname}?${location.search.slice(1)}`] ?? 0; } catch { /* none */ }
-      // Twice: once now, once after images and lazy parts have taken their space.
-      requestAnimationFrame(() => scrollToY(y));
-      const id = window.setTimeout(() => scrollToY(y), 350);
-      return () => window.clearTimeout(id);
+      // The page may still be streaming (loading shell): wait until it is tall enough, then restore,
+      // and once more after images and lazy parts have taken their space.
+      let raf = 0;
+      let again = 0;
+      const start = performance.now();
+      const tryRestore = () => {
+        const tall = document.documentElement.scrollHeight >= y + window.innerHeight * 0.6;
+        if (tall || performance.now() - start > 2500) {
+          scrollToY(y);
+          again = window.setTimeout(() => scrollToY(y), 450);
+          return;
+        }
+        raf = requestAnimationFrame(tryRestore);
+      };
+      raf = requestAnimationFrame(tryRestore);
+      return () => {
+        cancelAnimationFrame(raf);
+        window.clearTimeout(again);
+      };
     }
     placeNewPage();
     requestAnimationFrame(placeNewPage);

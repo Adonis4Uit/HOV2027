@@ -16,6 +16,8 @@ import { forSign, listProducts, productBySlug } from "@/lib/catalog";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { getSiteImages, ph } from "@/lib/site-media";
 import { PRODUCT_CREDITS, productImage, unsplashHomeUrl, unsplashProfileUrl } from "@/lib/media";
+import { sectionOn } from "@/lib/settings";
+import { ProductReviews } from "@/components/salon/ProductReviews";
 
 export const revalidate = 60;
 
@@ -208,6 +210,8 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
           </div>
         </Link>
       </section>
+
+      {(await sectionOn("community")) && p.id && <ProductReviews productId={p.id} />}
 
       {related.length > 0 && (
         <section className="mx-auto max-w-[1440px] px-6 pt-24">
