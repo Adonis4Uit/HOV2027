@@ -61,7 +61,8 @@ export function ProductCard({
         )}
         <span className="absolute top-3 left-3 flex items-center gap-1.5 bg-bg/90 px-2 py-1 font-mono text-[10px] tracking-wider text-ink">
           <Icon name={ZODIAC_ICONS[sign]} className="h-3.5 w-3.5 text-gold" />
-          {labels.forVenus.replace("{sign}", signsIn[sign] ?? sign)}
+          {/* Narrow cards on phones keep only the glyph, so the badge never runs into the 1 of 1 label. */}
+          <span className="sr-only sm:not-sr-only">{labels.forVenus.replace("{sign}", signsIn[sign] ?? sign)}</span>
         </span>
         <span className="absolute top-3 right-3 font-mono text-[10px] tracking-widest text-white/85 uppercase mix-blend-difference">
           {p.sold ? labels.sold : p.isNew ? labels.isNew : labels.oneOfOne}

@@ -19,23 +19,34 @@ export function MotionRoot({ viewLabel }: { viewLabel: string }) {
     html.classList.add("js");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    // Curtain and mask reveals hide their element with clip-path, and Chrome measures an
+    // observed element *after* its own clip-path: a fully clipped element never intersects.
+    // So those are watched through their parent, which is never clipped.
+    const waiting = new Map<Element, Element[]>();
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-in");
-            io.unobserve(e.target);
-          }
+          if (!e.isIntersecting) continue;
+          for (const el of waiting.get(e.target) ?? []) el.classList.add("is-in");
+          waiting.delete(e.target);
+          io.unobserve(e.target);
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0 },
     );
     const scan = () => {
       document.querySelectorAll("[data-reveal]:not(.is-in), [data-stagger]:not(.is-in)").forEach((el) => {
         if (el.hasAttribute("data-stagger"))
           Array.from(el.children).forEach((c, i) => (c as HTMLElement).style.setProperty("--i", String(i)));
-        if (reduced) el.classList.add("is-in");
-        else io.observe(el);
+        if (reduced) return el.classList.add("is-in");
+        const clipped = el.matches('[data-reveal="curtain"], [data-reveal="mask"]');
+        const target = (clipped && el.parentElement) || el;
+        const list = waiting.get(target) ?? [];
+        if (!list.includes(el)) list.push(el);
+        if (!waiting.has(target)) {
+          waiting.set(target, list);
+          io.observe(target);
+        }
       });
     };
     scan();
