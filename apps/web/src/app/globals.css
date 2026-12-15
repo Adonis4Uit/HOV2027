@@ -88,7 +88,8 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Page enter, on every navigation (template.tsx remounts). */
 @keyframes hov-page-in { from { opacity: 0; transform: translateY(14px); } }
-.hov-page { animation: hov-page-in .9s var(--hov-ease) both; }
+/* backwards, not both: a kept transform would trap position:fixed children (hover cards, drawers). */
+.hov-page { animation: hov-page-in .9s var(--hov-ease) backwards; }
 
 /* Custom cursor (fine pointers only). */
 .hov-cursor-on, .hov-cursor-on a, .hov-cursor-on button { cursor: none; }

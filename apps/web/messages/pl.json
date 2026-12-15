@@ -123,6 +123,41 @@
       "title": "Każda rzecz przechodzi przez nasze ręce",
       "lead": "Sprawdzona, datowana, ręcznie naprawiona i zarchiwizowana w bibule w Krakowie, zanim do Ciebie trafi.",
       "cta": "Zajrzyj do Atelier"
+    },
+    "oracleTrio": {
+      "kicker": "Wyrocznia",
+      "title": "Troje drzwi do twojego stylu",
+      "cta": "Pełne odczyty",
+      "matrix": {
+        "title": "Matryca przeznaczenia",
+        "text": "Twoja data urodzenia jako 22 arkana na ośmiokącie: karty, które urodziłaś się nosić.",
+        "cta": "Odczytaj matrycę",
+        "tag": "22 arkana"
+      },
+      "tarot": {
+        "title": "Tarot Wenus",
+        "text": "Nasza własna talia 22 rycin modowych. Wylosuj kartę dnia.",
+        "cta": "Otwórz talię",
+        "tag": "22 karty"
+      },
+      "numerology": {
+        "title": "Liczby Wenus",
+        "text": "Szóstka to liczba Wenus. Sprawdź, jak blisko niej stoisz.",
+        "cta": "Oblicz swoje liczby"
+      }
+    },
+    "readings": {
+      "kicker": "Pełne odczyty",
+      "title": "Twoje niebo, odczytane w całości.",
+      "lead": "Wenus, Matryca i liczby zinterpretowane razem dla twojej garderoby i życia, z osobistą notatką naszej astrolożki.",
+      "points": [
+        "Pełny astralny profil stylu",
+        "Wszystkie punkty 22 arkanów i twoje przeznaczenia",
+        "Każda liczba i trzy kolejne lata",
+        "Do wydruku, na zawsze twój"
+      ],
+      "cta": "Wybierz odczyt",
+      "from": "od {price}"
     }
   },
   "Footer": {

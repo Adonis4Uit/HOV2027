@@ -123,6 +123,41 @@
       "title": "Ogni capo passa dalle nostre mani",
       "lead": "Ispezionato, datato, riparato a mano e archiviato in carta velina a Cracovia prima di arrivare a te.",
       "cta": "Dentro l'Atelier"
+    },
+    "oracleTrio": {
+      "kicker": "L'Oracolo",
+      "title": "Tre porte verso il tuo stile",
+      "cta": "Letture approfondite",
+      "matrix": {
+        "title": "Matrice del destino",
+        "text": "La tua data di nascita come 22 arcani su un ottagramma: le carte che sei nata per indossare.",
+        "cta": "Leggi la tua matrice",
+        "tag": "22 arcani"
+      },
+      "tarot": {
+        "title": "Tarocchi di Venere",
+        "text": "Il nostro mazzo di 22 figurini di moda. Pesca la carta del giorno.",
+        "cta": "Apri il mazzo",
+        "tag": "22 carte"
+      },
+      "numerology": {
+        "title": "I numeri di Venere",
+        "text": "Il sei è il numero di Venere. Scopri quanto le sei vicina.",
+        "cta": "Calcola i tuoi numeri"
+      }
+    },
+    "readings": {
+      "kicker": "Letture approfondite",
+      "title": "Il tuo cielo, letto per intero.",
+      "lead": "Venere, Matrice e numeri interpretati insieme per il tuo guardaroba e la tua vita, con una nota personale della nostra astrologa.",
+      "points": [
+        "Il profilo astrale di stile completo",
+        "Tutti i punti dei 22 arcani e i tuoi scopi",
+        "Ogni numero, e i tuoi prossimi tre anni",
+        "Da stampare, tuo per sempre"
+      ],
+      "cta": "Scegli la tua lettura",
+      "from": "da {price}"
     }
   },
   "Footer": {

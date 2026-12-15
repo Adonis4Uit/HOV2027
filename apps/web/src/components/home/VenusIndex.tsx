@@ -2,8 +2,10 @@
 import type { Sign } from "@hov/astro/zodiac";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { VENUS_PORTRAITS } from "@/lib/media";
+import { PALETTES } from "@/lib/style";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 /** Per-element studio tones, shown under each portrait while it loads. */
@@ -17,7 +19,7 @@ const TONE: Record<string, string> = {
 export function VenusIndex({
   items,
 }: {
-  items: { sign: Sign; name: string; dna: string; element: string }[];
+  items: { sign: Sign; name: string; dna: string; element: string; archetype?: string }[];
 }) {
   const [active, setActive] = useState<number | null>(null);
   const card = useRef<HTMLDivElement>(null);
@@ -59,7 +61,10 @@ export function VenusIndex({
                 active !== null && active !== i ? "opacity-30" : "opacity-100"
               } hover:pl-3`}
             >
-              <span className="w-10 font-mono text-[11px] text-muted">{NUMERALS[i]}</span>
+              <span className="relative -my-2 block aspect-[3/4] w-12 shrink-0 self-center overflow-hidden md:hidden" style={{ background: TONE[it.element] }}>
+                {VENUS_PORTRAITS[it.sign] && <Image src={VENUS_PORTRAITS[it.sign]!} alt="" fill sizes="48px" className="object-cover" />}
+              </span>
+              <span className="hidden w-10 font-mono text-[11px] text-muted md:block">{NUMERALS[i]}</span>
               <span className="font-display text-[clamp(2.2rem,4.2vw,4rem)] leading-none tracking-[-0.02em] transition-[font-style] group-hover:italic">
                 {it.name}
               </span>
@@ -71,24 +76,33 @@ export function VenusIndex({
       <div
         ref={card}
         aria-hidden
-        className={`pointer-events-none fixed top-0 left-0 z-30 hidden aspect-[3/4] w-[260px] overflow-hidden transition-[opacity,scale] duration-500 md:block ${
+        className={`pointer-events-none fixed top-0 left-0 z-30 hidden w-[300px] transition-[opacity,scale] duration-500 md:block ${
           current ? "scale-100 opacity-100" : "scale-90 opacity-0"
         }`}
       >
-        {items.map((it, i) => (
-          <div
-            key={it.sign}
-            className="absolute inset-0 transition-opacity duration-500"
-            style={{ background: TONE[it.element], opacity: active === i ? 1 : 0 }}
-          >
-            {VENUS_PORTRAITS[it.sign] && (
-              <Image src={VENUS_PORTRAITS[it.sign]!} alt="" fill sizes="260px" className="object-cover" />
-            )}
-            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
-            <span className="absolute bottom-3 left-3 font-display text-2xl text-white/90 italic">{it.name}</span>
-            <span className="absolute top-3 right-3 font-mono text-[10px] text-white/70">{NUMERALS[i]}</span>
-          </div>
-        ))}
+        <div className="relative aspect-[3/4] overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)]">
+          {items.map((it, i) => (
+            <div
+              key={it.sign}
+              className="absolute inset-0 transition-[opacity,transform] duration-700 ease-[var(--hov-ease)]"
+              style={{ background: TONE[it.element], opacity: active === i ? 1 : 0, transform: active === i ? "scale(1)" : "scale(1.08)" }}
+            >
+              {VENUS_PORTRAITS[it.sign] && <Image src={VENUS_PORTRAITS[it.sign]!} alt="" fill sizes="300px" className="object-cover" />}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+              <span className="absolute top-3 left-3 flex h-10 w-10 items-center justify-center rounded-full border border-white/50 text-white">
+                <Icon name={ZODIAC_ICONS[it.sign]} className={`h-5 w-5 ${active === i ? "animate-[spin_12s_linear_infinite]" : ""}`} />
+              </span>
+              <span className="absolute top-4 right-4 font-mono text-[10px] text-white/70">{NUMERALS[i]}</span>
+              <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+                <p className="font-display text-3xl leading-none italic">{it.name}</p>
+                {it.archetype && <p className="mt-1 text-[10px] tracking-[0.24em] text-white/70 uppercase">{it.archetype}</p>}
+                <p className="mt-3 flex gap-1.5">
+                  {PALETTES[it.sign].map((c) => <span key={c} className="h-4 w-4 rounded-full ring-1 ring-white/40" style={{ background: c }} />)}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

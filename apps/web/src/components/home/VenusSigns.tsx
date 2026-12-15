@@ -13,7 +13,7 @@ export async function VenusSigns() {
   const d = await getTranslations("SignDNA");
   const st = await getTranslations("Style");
   const tl = await getTranslations("Home.looks");
-  const items = SIGNS.map((sign) => ({ sign, name: s(sign), dna: d(sign), element: ELEMENT_OF[sign] }));
+  const items = SIGNS.map((sign) => ({ sign, name: s(sign), dna: d(sign), element: ELEMENT_OF[sign], archetype: st(`${sign}.archetype`) }));
   const signs = Object.fromEntries(SIGNS.map((k) => [k, s(k)])) as Record<Sign, string>;
   const archetypes = Object.fromEntries(SIGNS.map((k) => [k, st(`${k}.archetype`)])) as Record<Sign, string>;
   return (

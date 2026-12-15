@@ -7,6 +7,8 @@ import { DropFeature } from "@/components/home/DropFeature";
 import { Hero } from "@/components/home/Hero";
 import { Journal } from "@/components/home/Journal";
 import { Marquee } from "@/components/home/Marquee";
+import { OracleTrio } from "@/components/home/OracleTrio";
+import { ReadingsBand } from "@/components/home/ReadingsBand";
 import { Manifesto } from "@/components/home/Manifesto";
 import { TransitBar } from "@/components/home/TransitBar";
 import { VenusSigns } from "@/components/home/VenusSigns";
@@ -30,7 +32,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {shopEnabled && <Arrivals locale={locale} />}
       {shopEnabled && <DropFeature />}
       <VenusSigns />
+      <OracleTrio />
       <HomeOracle />
+      <ReadingsBand />
       <AtelierBand />
       <CalculatorBand />
       <Journal locale={locale} />

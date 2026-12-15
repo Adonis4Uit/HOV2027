@@ -123,6 +123,41 @@
       "title": "Every piece passes through our hands",
       "lead": "Inspected, dated, repaired by hand and archived in tissue in Kraków before it reaches you.",
       "cta": "Inside the Atelier"
+    },
+    "oracleTrio": {
+      "kicker": "The Oracle",
+      "title": "Three doors to your style",
+      "cta": "Deep readings",
+      "matrix": {
+        "title": "Destiny Matrix",
+        "text": "Your birth date as 22 arcana on an octagram: the cards you were born to wear.",
+        "cta": "Read your matrix",
+        "tag": "22 arcana"
+      },
+      "tarot": {
+        "title": "Venus Tarot",
+        "text": "Our own deck of 22 fashion plates. Draw the card of the day.",
+        "cta": "Open the deck",
+        "tag": "22 cards"
+      },
+      "numerology": {
+        "title": "Numbers of Venus",
+        "text": "Six is Venus's number. Find out how close you stand to it.",
+        "cta": "Calculate your numbers"
+      }
+    },
+    "readings": {
+      "kicker": "Deep readings",
+      "title": "Your sky, read in full.",
+      "lead": "Venus, Matrix and numbers interpreted together for your wardrobe and your life, with a personal note from our astrologer.",
+      "points": [
+        "The complete astral style profile",
+        "All 22-arcana points and your life purposes",
+        "Every number, and your next three years",
+        "Printable, yours to keep"
+      ],
+      "cta": "Choose your reading",
+      "from": "from {price}"
     }
   },
   "Footer": {
