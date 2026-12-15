@@ -13,7 +13,7 @@ import { Link } from "@/i18n/navigation";
 import { signNames } from "@/lib/i18n-helpers";
 import type { SectionKey } from "@/lib/sections";
 import { getSettings } from "@/lib/settings";
-import { getSiteImages, ph, type Img } from "@/lib/site-media";
+import { getSiteImages, getUiMedia, ph, type Img } from "@/lib/site-media";
 import { BODY_GLYPH, skyNow } from "@/lib/sky";
 import { ARCANA } from "@/lib/tarot";
 
@@ -44,7 +44,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
   const { signs } = await signNames();
   const tStyle = await getTranslations("Style");
   const archetypes = Object.fromEntries(SIGNS.map((s) => [s, tStyle(`${s}.archetype`)]));
-  const imgs = await getSiteImages();
+  const [imgs, ui] = await Promise.all([getSiteImages(), getUiMedia()]);
   const sky = skyNow();
   const phases = t.raw("phases") as string[];
   const bodyNames = Object.fromEntries(["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Earth"].map((b) => [b, b === "Earth" ? t("earth") : t(`bodies.${b}`)]));
@@ -61,7 +61,12 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
   return (
     <>
       {/* ——— Hero ——— */}
-      <header className="relative overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
+      <header className="relative isolate overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <Image src={imgs.pages.astrology} alt="" fill preload sizes="100vw" className="hov-kenburns object-cover opacity-45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0D] via-[#0C0B0D]/70 to-[#0C0B0D]/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-transparent to-transparent" />
+        </div>
         <CosmicBackdrop wheel="none" />
         <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-6 px-6 pt-16 pb-16 md:pt-24 md:pb-24">
           <div className="col-span-12 lg:col-span-7">
@@ -102,7 +107,13 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
             </div>
             {/* Moon phase */}
             <div className="col-span-12 flex items-center gap-6 md:col-span-6 md:col-start-7 md:justify-end">
-              <MoonDisc angle={sky.moon.angle} />
+              {ui[`moon.${sky.moon.step}`] ? (
+                <span className="relative h-24 w-24 shrink-0 animate-[hov-float_8s_ease-in-out_infinite] drop-shadow-[0_10px_30px_rgba(201,164,106,.35)] md:h-28 md:w-28">
+                  <Image src={ui[`moon.${sky.moon.step}`]!} alt="" fill sizes="112px" className="object-contain" />
+                </span>
+              ) : (
+                <MoonDisc angle={sky.moon.angle} />
+              )}
               <div>
                 <p className="text-[10px] tracking-[0.28em] text-muted uppercase">{t("moonTitle")}</p>
                 <p className="mt-2 font-display text-3xl leading-tight">{phases[sky.moon.step]}</p>
@@ -115,7 +126,13 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
             {sky.planets.map((p, i) => (
               <li key={p.body} className="group relative bg-bg p-6 transition-colors hover:bg-surface" style={{ ["--i" as string]: i }}>
                 <div className="flex items-start justify-between gap-4">
-                  <span className={`font-display text-4xl leading-none ${p.body === "Venus" ? "text-gold" : ""}`}>{BODY_GLYPH[p.body]}{"︎"}</span>
+                  {ui[`planet.${p.body.toLowerCase()}`] ? (
+                    <span className="relative h-16 w-16 transition-transform duration-700 group-hover:-translate-y-1 group-hover:rotate-6">
+                      <Image src={ui[`planet.${p.body.toLowerCase()}`]!} alt={BODY_GLYPH[p.body]} fill sizes="64px" className="object-contain drop-shadow-[0_6px_16px_rgba(201,164,106,.3)]" />
+                    </span>
+                  ) : (
+                    <span className={`font-display text-4xl leading-none ${p.body === "Venus" ? "text-gold" : ""}`}>{BODY_GLYPH[p.body]}{"︎"}</span>
+                  )}
                   <Link href={`/venus/${p.sign}`} aria-label={signs[p.sign]} className="flex h-12 w-12 items-center justify-center rounded-full border border-hairline transition-transform duration-700 group-hover:rotate-[30deg] group-hover:border-gold">
                     <SignGlyph sign={p.sign} large className="h-8 w-8 text-gold" />
                   </Link>
@@ -175,7 +192,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
             <p className="text-[11px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("wheelKicker")}</p>
             <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.95]" data-reveal="mask">{t("wheelTitle")}</h2>
             <p className="mx-auto mt-5 max-w-md text-[15px] text-[#EDE6DA]/65">{t("wheelLead")}</p>
-            <EmblemWheel names={signs} archetypes={archetypes} center={ARCANA[2]!.image} hint={t("wheelHint")} />
+            <EmblemWheel names={signs} archetypes={archetypes} center={ARCANA[2]!.image} hint={t("wheelHint")} hintTouch={t("wheelHintTouch")} openLabel={t("wheelOpen")} />
           </div>
         </section>
       )}

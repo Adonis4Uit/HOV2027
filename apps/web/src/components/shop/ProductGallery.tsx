@@ -85,9 +85,10 @@ function Gallery({ images, alt, badge, zoomLabel, of = "of", sold }: { images: S
                 type="button"
                 onClick={() => strip.current?.scrollTo({ left: k * strip.current.clientWidth, behavior: "smooth" })}
                 aria-label={`${k + 1} / ${images.length}`}
-                className={cn("relative aspect-[3/4] w-16 shrink-0 overflow-hidden bg-[#0C0B0D] transition-all duration-500", k === i ? "opacity-100 ring-1 ring-gold ring-offset-2 ring-offset-bg" : "opacity-50")}
+                className={cn("relative aspect-[3/4] w-16 shrink-0 overflow-hidden bg-[#0C0B0D] transition-all duration-500", k === i ? "opacity-100" : "opacity-50")}
               >
                 <Thumb src={src} sizes="128px" className={cn("object-cover transition-transform duration-700", k === i && "scale-110")} />
+                <span aria-hidden className={cn("pointer-events-none absolute inset-0 z-10 border-2 border-gold transition-opacity duration-500 [box-shadow:inset_0_0_0_2px_rgba(12,11,13,.35)]", k === i ? "opacity-100" : "opacity-0")} />
               </button>
             ))}
           </div>
@@ -105,10 +106,11 @@ function Gallery({ images, alt, badge, zoomLabel, of = "of", sold }: { images: S
                 onMouseEnter={() => setI(k)}
                 onFocus={() => setI(k)}
                 onClick={() => setI(k)}
-                className={cn("relative aspect-[3/4] w-full shrink-0 overflow-hidden bg-[#0C0B0D] transition", k === i ? "opacity-100 outline outline-1 outline-offset-2 outline-gold" : "opacity-55 hover:opacity-100")}
+                className={cn("relative aspect-[3/4] w-full shrink-0 overflow-hidden bg-[#0C0B0D] transition", k === i ? "opacity-100" : "opacity-55 hover:opacity-100")}
                 aria-label={`${k + 1}`}
               >
                 <Thumb src={src} sizes="160px" className="object-cover" />
+                <span aria-hidden className={cn("pointer-events-none absolute inset-0 z-10 border-2 border-gold transition-opacity duration-500 [box-shadow:inset_0_0_0_2px_rgba(12,11,13,.35)]", k === i ? "opacity-100" : "opacity-0")} />
               </button>
             ))}
           </div>

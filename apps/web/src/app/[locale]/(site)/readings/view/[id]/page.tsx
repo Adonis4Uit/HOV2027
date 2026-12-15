@@ -26,7 +26,7 @@ const PURPOSES: MatrixPointKey[] = ["sky", "earth", "personal", "male", "female"
 export default async function ReadingView({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
-  const { portraits } = await getSiteImages();
+  const { portraits, purposes: purposeImgs } = await getSiteImages();
   const { arcanum, meaning } = await getOracleHelpers();
   const { supabase, user } = await getSession();
   if (!user) return redirect({ href: `/login?next=/readings/view/${id}`, locale });
@@ -147,10 +147,15 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
             {PURPOSES.map((k) => {
               const a = arcanum(m[k]);
               return (
-                <div key={k} className="border border-hairline p-5 break-inside-avoid">
-                  <p className="text-[10px] tracking-[0.24em] text-gold uppercase">{t(`purposes.${k}.title`)} · {a.numeral} {a.title[lang]}</p>
-                  <p className="mt-2 text-sm text-muted">{t(`purposes.${k}.text`)}</p>
-                  <p className="mt-2 text-[15px] leading-relaxed">{a.style[lang]}</p>
+                <div key={k} className="grid grid-cols-[84px_1fr] gap-5 border border-hairline p-4 break-inside-avoid sm:grid-cols-[104px_1fr]">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-[#0C0B0D]">
+                    <Image src={purposeImgs[k as keyof typeof purposeImgs]} alt="" fill sizes="104px" className="object-cover" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] tracking-[0.24em] text-gold uppercase">{t(`purposes.${k}.title`)} · {a.numeral} {a.title[lang]}</p>
+                    <p className="mt-2 text-sm text-muted">{t(`purposes.${k}.text`)}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed">{a.style[lang]}</p>
+                  </div>
                 </div>
               );
             })}

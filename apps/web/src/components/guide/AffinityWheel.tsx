@@ -1,6 +1,6 @@
 "use client";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { emblemSrc } from "@/components/ui/SignGlyph";
 import { useSiteUi } from "@/components/ui/SiteUi";
 import { useRouter } from "@/i18n/navigation";
@@ -8,10 +8,17 @@ import { useRouter } from "@/i18n/navigation";
 type Rel = "self" | "harmony" | "complement" | "magnetic" | "other";
 
 /** The zodiac as a wheel of emblems: lines from this Venus to the signs it meets; hover tells how. */
-export function AffinityWheel({ sign, harmony, complement, opposite, names, labels }: { sign: Sign; harmony: Sign[]; complement: Sign[]; opposite: Sign; names: Record<string, string>; labels: { harmony: string; complement: string; magnetic: string; hint: string } }) {
+export function AffinityWheel({ sign, harmony, complement, opposite, names, labels }: { sign: Sign; harmony: Sign[]; complement: Sign[]; opposite: Sign; names: Record<string, string>; labels: { harmony: string; complement: string; magnetic: string; hint: string; hintTouch?: string; open?: string } }) {
   const router = useRouter();
   const { emblems } = useSiteUi();
   const [hover, setHover] = useState<Sign | null>(null);
+  const [touch, setTouch] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  useEffect(() => setTouch(window.matchMedia("(hover: none)").matches), []);
+  const go = (s: Sign) => {
+    setLeaving(true);
+    window.setTimeout(() => router.push(`/venus/${s}`), 320);
+  };
   const rel = (s: Sign): Rel => (s === sign ? "self" : harmony.includes(s) ? "harmony" : complement.includes(s) ? "complement" : s === opposite ? "magnetic" : "other");
   const C = 250, R = 190;
   const pos = (s: Sign) => {
@@ -55,11 +62,11 @@ export function AffinityWheel({ sign, harmony, complement, opposite, names, labe
             onBlur={() => setHover(null)}
             onClick={() => {
               // Touch screens have no hover: the first tap shows the bond, the second opens the sign.
-              if (hover !== s && window.matchMedia("(hover: none)").matches) return setHover(s);
-              if (s !== sign) router.push(`/venus/${s}`);
+              if (hover !== s && touch) return setHover(s);
+              if (s !== sign) go(s);
             }}
             aria-label={names[s]}
-            className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-500 hover:scale-125"
+            className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-500 hover:scale-125 ${touch && hover === s && s !== sign ? "scale-125 ring-2 ring-gold ring-offset-2 ring-offset-bg" : ""}`}
             style={{ left: `${(p.x / 500) * 100}%`, top: `${(p.y / 500) * 100}%`, width: big ? "17%" : "11%", opacity: r === "other" ? 0.35 : 1, filter: big ? "drop-shadow(0 0 18px rgba(201,164,106,.6))" : undefined }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -68,7 +75,15 @@ export function AffinityWheel({ sign, harmony, complement, opposite, names, labe
         );
       })}
     </div>
-    <p className="mt-4 text-center text-[10px] tracking-[0.24em] text-muted uppercase">{labels.hint}</p>
+    {touch && hover && hover !== sign && (
+      <div className="mt-4 flex justify-center">
+        <button type="button" onClick={() => go(hover)} className="inline-flex h-10 animate-[hov-fade_.4s_both] items-center gap-2 rounded-full bg-ink px-5 text-[10px] tracking-[0.22em] text-bg uppercase">
+          {leaving && <span className="h-3 w-3 animate-spin rounded-full border border-bg border-t-transparent" />}
+          {labels.open ?? "Open"} · {names[hover]} →
+        </button>
+      </div>
+    )}
+    <p className="mt-4 text-center text-[10px] tracking-[0.24em] text-muted uppercase">{touch && labels.hintTouch ? labels.hintTouch : labels.hint}</p>
     </>
   );
 }

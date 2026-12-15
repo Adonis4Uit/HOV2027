@@ -37,7 +37,7 @@ export async function setSetting(key: string, value: unknown): Promise<Result> {
 }
 
 /** Resend key or Send-Email-hook secret, stored in Supabase Vault (write only, admins). */
-export async function setMailSecret(name: "resend_api_key" | "send_email_hook_secret", value: string): Promise<Result> {
+export async function setMailSecret(name: "resend_api_key" | "send_email_hook_secret" | "instagram_token", value: string): Promise<Result> {
   const g = await guard("settings");
   if (!g.ok) return { ok: false, error: "forbidden" };
   const { error } = await g.supabase.rpc("admin_set_mail_secret", { p_name: name, p_value: value });

@@ -1,0 +1,20 @@
+# Generated editorial media (Higgsfield, 2026-12-15)
+
+All live in Supabase Storage, bucket `media`, folder `gen/` (public URL
+`https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/<folder>/<name>.png`), copied there by the
+Edge Function `hov-import` (pg_net call with header `x-hov-key`). Every one is a slot in Admin › Images and can be replaced.
+
+| Folder | Files | Used by |
+|---|---|---|
+| hero | astrology, matrix, numerology, tarot, readings, gifts, scanner, drops, shop, journal, auth, mirror, social, calculator, account, checkout, newsletter, venus, warsaw | `PageHero` on inner pages, 404 (mirror), login (auth), footer newsletter, about chapter IV (warsaw), calculator + Venus guide heroes |
+| planets | venus, mars, mercury, sun, moon, jupiter, saturn, earth, ascendant, venus-pendant | astrology live sky, Style dossier, sign deep dive (ruler) |
+| numbers | 1–9, 11, 22, 33 | numerology cards |
+| moon | 0 (new) … 4 (full) … 7 (waning crescent) | astrology moon phase |
+| elements | fire, earth, air, water | sign deep dive |
+| readings | sky, earth, personal, male, female, social, spiritual (destiny lines); kind-complete/matrix/astral/numerology | matrix "seven lines", reading view, reading order cards |
+| journal | glossary, sizes, care | journal guides |
+| drops | 9 signs without a bundled capsule | drops page |
+| empty | bag, wishlist, orders | empty states |
+| gifts | voucher | (spare) |
+
+Higgsfield credits: plan renewed 2026-12-15 (1000 credits). Owner asked: use cheap models and few credits from now on, propose before big batches.

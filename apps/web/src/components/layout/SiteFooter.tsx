@@ -8,6 +8,9 @@ import { labelOf, type FooterCol, type PaymentMethod } from "@/lib/site-structur
 import { NewsletterForm } from "./NewsletterForm";
 import { linkAllowed, SECTIONS_DEFAULT, type Sections } from "@/lib/sections";
 import { PaymentMarks } from "./PaymentMarks";
+import { SocialIcon, SOCIAL_NAMES } from "@/components/icons/SocialIcons";
+import Image from "next/image";
+import { getSiteImages } from "@/lib/site-media";
 
 /** The twelve glyphs turning slowly around the house mark: the footer's signature. */
 function ZodiacSeal() {
@@ -36,13 +39,9 @@ function ZodiacSeal() {
 }
 
 export async function SiteFooter({ shopEnabled = true, contact, paymentMethods = [], columns, locale, sections = SECTIONS_DEFAULT }: { shopEnabled?: boolean; contact: Contact; paymentMethods?: PaymentMethod[]; columns: FooterCol[]; locale: string; sections?: Sections }) {
-  const socials = [
-    ["Instagram", contact.instagram],
-    ["Pinterest", contact.pinterest],
-    ["TikTok", contact.tiktok],
-    ["Facebook", contact.facebook],
-  ].filter(([, url]) => url);
+  const socials = (["instagram", "tiktok", "facebook", "pinterest"] as const).map((n) => [n, contact[n]] as const).filter(([, url]) => url);
   const t = await getTranslations("Footer");
+  const newsletterImg = (await getSiteImages()).pages.newsletter;
   const tr = (k: string) => t(k as Parameters<typeof t>[0]);
   const cols = columns
     .filter((c) => c.visible !== false && (shopEnabled || !c.shopOnly))
@@ -56,11 +55,17 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
       <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-14 px-6 py-20">
         <div className="col-span-12 lg:col-span-4">
           {sections.newsletter && (
-            <>
-              <p className="font-display text-3xl leading-tight md:text-4xl">{t("newsletterTitle")}</p>
-              <NewsletterForm />
-              <p className="mt-4 max-w-md text-xs text-muted">{t("newsletterNote")}</p>
-            </>
+            <div className="relative isolate -mx-6 overflow-hidden px-6 py-8 sm:mx-0 sm:p-8">
+              <div aria-hidden className="absolute inset-0 -z-10 bg-[#0C0B0D]">
+                <Image src={newsletterImg} alt="" fill sizes="(min-width: 1024px) 34vw, 100vw" className="object-cover opacity-55" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-[#0C0B0D]/60 to-[#0C0B0D]/20" />
+              </div>
+              <div className="text-[#EDE6DA] [&_form]:border-[#EDE6DA]/60 [&_input]:text-[#EDE6DA] [&_input]:placeholder:text-[#EDE6DA]/50">
+                <p className="font-display text-3xl leading-tight md:text-4xl">{t("newsletterTitle")}</p>
+                <NewsletterForm />
+                <p className="mt-4 max-w-md text-xs text-[#EDE6DA]/60">{t("newsletterNote")}</p>
+              </div>
+            </div>
           )}
         </div>
         <div className="col-span-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:col-span-7 lg:col-start-6" data-stagger>
@@ -94,11 +99,14 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
             <Logo className="h-9 w-auto text-ink md:h-11" />
           </div>
           <div className="order-3 flex flex-col items-center gap-3 text-center md:max-w-xs md:items-end md:text-right">
-            <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[11px] tracking-[0.24em] uppercase md:justify-end">
-              {socials.map(([name, url]) => (
-                <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-gold">{name}</a>
+            <div className="flex flex-wrap justify-center gap-2.5 md:justify-end">
+              {socials.map(([n, url]) => (
+                <a key={n} href={url} target="_blank" rel="noopener noreferrer" aria-label={SOCIAL_NAMES[n]} title={SOCIAL_NAMES[n]} className="group flex h-11 w-11 items-center justify-center rounded-full border border-hairline transition-all duration-500 hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-bg">
+                  <SocialIcon network={n} className="h-[18px] w-[18px] transition-transform duration-500 group-hover:scale-110" />
+                </a>
               ))}
             </div>
+            {sections.social !== false && <Link href="/social" className="text-[10px] tracking-[0.28em] text-muted uppercase hover:text-gold">@houseofvenus.pl · Social →</Link>}
             {contact.email && <a href={`mailto:${contact.email}`} className="text-sm transition-colors hover:text-gold">{contact.email}</a>}
             {contact.phone && <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="font-mono text-xs text-muted hover:text-ink">{contact.phone}</a>}
             <p className="font-mono text-[10px] tracking-[0.24em] text-muted uppercase">{contact.address || t("signature")}</p>

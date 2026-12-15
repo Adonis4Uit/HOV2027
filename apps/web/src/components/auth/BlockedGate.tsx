@@ -13,7 +13,7 @@ export function BlockedGate() {
         <p className="font-display text-5xl text-gold">♀</p>
         <h2 id="hov-blocked" className="mt-6 font-display text-4xl">{t("title")}</h2>
         <p className="mt-4 text-muted">{t("lead")}</p>
-        <p className="mt-6 text-sm">{t("contact")} <a href="mailto:hello@houseofvenus.pl" className="border-b border-ink">hello@houseofvenus.pl</a></p>
+        <p className="mt-6 text-sm">{t("contact")} <a href="mailto:hov@houseofvenus.pl" className="border-b border-ink">hov@houseofvenus.pl</a></p>
         <button type="button" onClick={() => void signOut()} className="mt-8 inline-flex h-12 items-center bg-ink px-8 text-[11px] tracking-[0.25em] text-bg uppercase">{t("signOut")}</button>
       </div>
     </div>

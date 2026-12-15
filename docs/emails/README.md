@@ -26,5 +26,5 @@ Links in auth e-mails go to `/api/auth/confirm?token_hash=…&type=…&next=/<lo
 `admin_set_mail_secret`), `hov_mail_key` (created by the migration). Read only by the function via `mail_secret()`.
 **Log:** table `email_log` (status sent / error / skipped), shown in Admin › E-mails.
 
-Sender: `House of Venus <hello@houseofvenus.pl>` via Resend (domain `houseofvenus.pl` verified, id
+Sender: `House of Venus <hov@houseofvenus.pl>` via Resend (domain `houseofvenus.pl` verified, id
 `08ad1ea2-4858-44c8-b678-d2f9459fe784`, eu-west-1).

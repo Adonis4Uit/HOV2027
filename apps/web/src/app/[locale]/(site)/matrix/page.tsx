@@ -7,6 +7,9 @@ import { Icon } from "@/components/icons/Icon";
 import { MatrixExperience } from "@/components/matrix/MatrixExperience";
 import { Link } from "@/i18n/navigation";
 import { ArcanaRibbon } from "@/components/matrix/ArcanaRibbon";
+import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
+import { getSiteImages, PURPOSE_KEYS } from "@/lib/site-media";
+import Image from "next/image";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -19,18 +22,17 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
   setRequestLocale(locale);
   if (!(await sectionOn("matrix"))) notFound();
   const t = await getTranslations("Matrix");
+  const imgs = await getSiteImages();
+  const heroImg = imgs.pages;
+  const tr = await getTranslations("Readings");
   return (
     <>
-      <header className="mx-auto max-w-[1100px] px-6 pt-16 text-center md:pt-24">
-        <p className="hov-rise text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>
-        <h1 className="mt-6 font-display text-[clamp(3rem,8vw,7.5rem)] leading-[0.88] tracking-[-0.03em]">
-          <span className="hov-mask"><span>{t("title1")}</span></span>{" "}
-          <span className="hov-mask [--d:160ms]"><em className="font-normal text-plum dark:text-gold">{t("title2")}</em></span>
-        </h1>
-        <p className="hov-rise mx-auto mt-8 max-w-2xl text-[16px] leading-relaxed text-muted [animation-delay:300ms]">{t("lead")}</p>
-      </header>
+      <PageHero image={heroImg.matrix} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
+        <a href="#calc" className={heroBtn}>{t("calculate")}</a>
+        <a href="#lines" className={heroBtnGhost}>{t("linesKicker")}</a>
+      </PageHero>
       <ArcanaRibbon locale={locale} className="mt-10" />
-      <section className="mx-auto max-w-[1440px] px-6 pt-8">
+      <section id="calc" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-8">
         <Suspense>
           <MatrixExperience />
         </Suspense>
@@ -43,6 +45,37 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
             <p className="mt-3 text-[15px] leading-relaxed text-muted">{t(`about.${k}.text`)}</p>
           </div>
         ))}
+      </section>
+      {/* The seven lines of purpose, each with its picture (Admin › Images › Destiny lines). */}
+      <section id="lines" className="mt-28 scroll-mt-24 bg-[#0C0B0D] py-20 text-[#EDE6DA] md:py-28">
+        <div className="mx-auto max-w-[1440px] px-6">
+          <div className="grid gap-6 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-7">
+              <p className="text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase" data-reveal="rise">{t("linesKicker")}</p>
+              <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.02em]" data-reveal="rise">{t("linesTitle")}</h2>
+            </div>
+            <p className="text-[15px] leading-relaxed text-[#EDE6DA]/70 md:col-span-5" data-reveal="rise">{t("linesLead")}</p>
+          </div>
+          <div className="-mx-6 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0 lg:gap-5">
+            {PURPOSE_KEYS.map((k, i) => (
+              <article key={k} className={`group relative w-[72vw] shrink-0 snap-start overflow-hidden bg-black sm:w-[46vw] md:w-auto ${i === 0 ? "md:col-span-2 md:row-span-2" : ""}`} data-reveal="rise" style={{ ["--rd" as string]: `${i * 70}ms` }}>
+                <div className={`relative ${i === 0 ? "aspect-[4/5] md:aspect-auto md:h-full md:min-h-[520px]" : "aspect-[4/5]"}`}>
+                  <Image src={imgs.purposes[k]} alt="" fill sizes="(min-width: 768px) 25vw, 72vw" className="object-cover opacity-80 transition-transform duration-[1400ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
+                    <p className="font-mono text-[10px] tracking-[0.3em] text-[#C9A46A]">0{i + 1}</p>
+                    <h3 className={`mt-2 font-display leading-tight ${i === 0 ? "text-3xl md:text-4xl" : "text-xl"}`}>{tr(`purposes.${k}.title`)}</h3>
+                    <p className="mt-2 text-[13px] leading-relaxed text-[#EDE6DA]/70">{tr(`purposes.${k}.text`)}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="mt-12 flex flex-wrap items-center gap-6" data-reveal="rise">
+            <Link href="/readings?kind=matrix" className={heroBtn}>{t("linesCta")}</Link>
+            <p className="max-w-md text-sm text-[#EDE6DA]/55">{t("linesNote")}</p>
+          </div>
+        </div>
       </section>
       <div className="mx-auto mt-16 flex max-w-[1440px] flex-wrap gap-4 px-6">
         <Link href="/tarot" className="inline-flex h-12 items-center gap-3 border border-ink px-8 text-[11px] tracking-[0.24em] uppercase hover:bg-ink hover:text-bg"><Icon name="tarot" className="h-4 w-4" /> {t("toTarot")}</Link>

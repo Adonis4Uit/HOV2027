@@ -106,7 +106,7 @@ the Devil of decks 1–2, Wheel and Sun of deck 4, Sun of deck 5).
   new DKIM at `resend._domainkey` (old one replaced), CNAME `rsend` → `send.forge.rmta.net`; `send` MX/SPF were
   already there. Verification started; check with Resend `get-domain`. Next: the owner creates an API key in
   Resend and pastes it into Supabase › Auth › SMTP (host smtp.resend.com, port 465, user `resend`,
-  sender `hello@houseofvenus.pl`).
+  sender `hov@houseofvenus.pl`).
 - **Product gallery** (`components/shop/ProductGallery.tsx`): photo counter top right, thumbnails under the
   swipe on phones, zoom button, focus-pull transition (`.hov-photo-in`). "1 of 1" badge = unique piece (✦).
 

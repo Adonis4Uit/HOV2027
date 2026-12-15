@@ -23,14 +23,19 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
   const { locale } = await params;
   setRequestLocale(locale);
   if (!(await sectionOn("venus"))) notFound();
-  const { looks: GUIDE_LOOKS } = await getSiteImages();
+  const { looks: GUIDE_LOOKS, pages: { venus: venusCover } } = await getSiteImages();
   const t = await getTranslations("Guide");
   const tStyle = await getTranslations("Style");
   const tc = await getTranslations("Calculator");
   const { signs } = await signNames();
   return (
     <>
-      <header className="relative overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
+      <header className="relative isolate overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <Image src={venusCover} alt="" fill preload sizes="100vw" className="hov-kenburns object-cover opacity-40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0D] via-[#0C0B0D]/70 to-[#0C0B0D]/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-transparent to-transparent" />
+        </div>
         <CosmicBackdrop wheel="right" />
         <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 gap-6 px-6 pt-16 pb-14 md:pt-24 md:pb-20">
           <div className="col-span-12 md:col-span-8">

@@ -40,7 +40,8 @@
     "navMenu": "Solo menu",
     "about": "Chi siamo",
     "gifts": "Trova regalo",
-    "scanner": "Scanner"
+    "scanner": "Scanner",
+    "social": "Social"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -466,11 +467,11 @@
       "era": "Epoca",
       "origin": "Provenienza",
       "care": "Cura",
-      "careText": "Solo lavaggio a secco professionale. Conservato in carta velina acid-free nel nostro atelier di Varsavia.",
+      "careText": "Segui l'etichetta di manutenzione. Conservato in carta velina acid-free a Varsavia fino alla spedizione.",
       "shipping": "Spedizioni e resi",
       "shippingText": "Consegna assicurata in Polonia e UE in 2–5 giorni, in confezione regalo. Resi entro 14 giorni.",
       "authenticity": "Autenticità",
-      "authenticityText": "Ispezionato e datato dal nostro atelier. Ogni capo arriva con la sua scheda d'archivio.",
+      "authenticityText": "Controllato e datato dalla maison. Ogni capo arriva con la sua scheda d'archivio.",
       "related": "Anche per Venere in {sign}",
       "back": "Torna alla boutique",
       "photosSoon": "Foto in arrivo",
@@ -503,7 +504,8 @@
     "mineCtaBtn": "Calcola la mia Venere",
     "matchMain": "Scelto per la tua Venere in {sign}: è il suo primo segno.",
     "matchAlso": "Risuona anche con la tua Venere in {sign}.",
-    "matchElsewhere": "La tua Venere in {sign}: guarda i capi per te"
+    "matchElsewhere": "La tua Venere in {sign}: guarda i capi per te",
+    "browse": "Vedi i capi"
   },
   "Guide": {
     "metaTitle": "La guida di Venere · Dodici Veneri, dodici guardaroba",
@@ -1051,7 +1053,7 @@
         "note": "Corriere assicurato, 3–6 giorni"
       },
       "pickup": {
-        "title": "Ritiro in atelier",
+        "title": "Ritiro a Varsavia",
         "note": "Varsavia, su appuntamento"
       }
     },
@@ -1063,7 +1065,7 @@
       "postcode": "CAP",
       "city": "Città",
       "country": "Paese",
-      "notes": "Note per l'atelier (facoltative)"
+      "notes": "Note per noi (facoltative)"
     },
     "errors": {
       "auth": "Accedi di nuovo.",
@@ -1283,7 +1285,12 @@
         "title": "La lettura approfondita",
         "text": "La lettura completa interpreta tutti i punti, i tuoi scopi e le linee ancestrali, incrociati con la tua Venere e i tuoi numeri, con una nota personale della nostra astrologa."
       }
-    }
+    },
+    "linesKicker": "Le sette linee",
+    "linesTitle": "Sette linee del destino, un solo guardaroba",
+    "linesLead": "La matrice legge la data di nascita come sette linee: cosa sei qui per imparare, padroneggiare, donare. Ognuna ha la sua chiave di stile.",
+    "linesCta": "Ordina la lettura completa della matrice",
+    "linesNote": "I tuoi arcani personali per ogni linea, scritti dalla maison e consegnati nel tuo account."
   },
   "Tarot": {
     "metaTitle": "I Tarocchi di Venere",
@@ -1513,7 +1520,9 @@
     "meNoChart": "Mancano ancora i dati di nascita: inseriscili una volta e passaporto, Matrice e numeri si compilano ovunque.",
     "meAdd": "Aggiungi i miei dati di nascita",
     "meCalc": "Prova il calcolatore",
-    "meDossier": "Il mio dossier di stile"
+    "meDossier": "Il mio dossier di stile",
+    "wheelHintTouch": "Tocca un segno · tocca di nuovo per aprirlo",
+    "wheelOpen": "Apri"
   },
   "Maintenance": {
     "title": "House of Venus · Torniamo presto",
@@ -1539,7 +1548,7 @@
       {
         "k": "II",
         "title": "Gli archivi",
-        "text": "Giriamo archivi, mercatini e atelier d'Europa, da Parigi a Milano, cercando capi con un passato e un futuro."
+        "text": "Cerchiamo negli archivi, nei mercatini e negli showroom d'Europa, da Parigi a Milano, capi con un passato e un futuro, vintage e contemporanei."
       },
       {
         "k": "III",
@@ -1549,7 +1558,7 @@
       {
         "k": "IV",
         "title": "La casa",
-        "text": "A Varsavia ogni capo è controllato, datato, riparato a mano e archiviato in carta velina prima di arrivare a te."
+        "text": "A Varsavia ogni capo, vintage o nuovo, è controllato, datato, fotografato e descritto con onestà prima di arrivare a te."
       }
     ],
     "valuesKicker": "In cosa crediamo",
@@ -1568,8 +1577,8 @@
         "text": "Il vintage è il modo più bello di comprare meno nuovo."
       },
       {
-        "title": "Fatto a mano",
-        "text": "Riparazioni, cura e confezione sono fatte a mano a Varsavia."
+        "title": "Scelti con cura",
+        "text": "Ogni capo è controllato, descritto con onestà e impacchettato a mano a Varsavia."
       }
     ],
     "numbers": [
@@ -1595,15 +1604,15 @@
     "process": [
       {
         "title": "Trovato",
-        "text": "Scelto negli archivi e negli atelier di tutta Europa."
+        "text": "Scelto negli archivi, nei mercatini e negli showroom di tutta Europa."
       },
       {
         "title": "Letto",
         "text": "Datato, misurato e abbinato ai suoi segni di Venere."
       },
       {
-        "title": "Restaurato",
-        "text": "Pulito e riparato a mano, senza cambiarne lo spirito."
+        "title": "Descritto",
+        "text": "Fotografato, misurato e descritto con onestà, segni del tempo compresi."
       },
       {
         "title": "Spedito",
@@ -2162,7 +2171,9 @@
     "visitNow": "Adesso",
     "wheelHint": "Passa su un segno per vedere come incontra questa Venere",
     "gifts": "Trova un regalo per questa Venere",
-    "scanner": "Scansiona il tuo guardaroba"
+    "scanner": "Scansiona il tuo guardaroba",
+    "wheelHintTouch": "Tocca un segno per vedere il legame · tocca di nuovo per aprirlo",
+    "wheelOpen": "Apri"
   },
   "Dock": {
     "top": "Torna su",
@@ -2181,5 +2192,42 @@
     "ios1": "Tocca Condividi nella barra di Safari",
     "ios2": "Scegli “Aggiungi alla schermata Home”",
     "ios3": "Apri House of Venus dalla schermata Home"
+  },
+  "NotFound": {
+    "kicker": "Persa tra le stelle",
+    "title1": "Questa pagina",
+    "title2": "si è allontanata.",
+    "lead": "L'indirizzo può essere cambiato, oppure il capo ha già trovato una nuova casa. Lo specchio mostra ancora la strada del ritorno.",
+    "home": "Torna alla home",
+    "venus": "La guida di Venere",
+    "journal": "Il Journal",
+    "detour": "Una deviazione per oggi",
+    "detourSign": "Venere in {sign}"
+  },
+  "Social": {
+    "metaTitle": "Social",
+    "kicker": "Social · @houseofvenus.pl",
+    "title1": "La maison,",
+    "title2": "ogni giorno.",
+    "lead": "I capi nuovi prima che arrivino nello shop, il cielo della settimana, il dietro le quinte da Varsavia. Seguici su Instagram e TikTok.",
+    "follow": "Segui",
+    "followOn": "Segui su {network}",
+    "seeAll": "Vedi tutti i post",
+    "all": "Tutti",
+    "latest": "Ultimi post",
+    "open": "Apri su {network}",
+    "pinned": "In evidenza",
+    "video": "Video",
+    "reel": "Reel",
+    "carousel": "Galleria",
+    "emptyTitle": "I primi post stanno arrivando.",
+    "emptyLead": "Segui la maison adesso e scopri in anteprima i nuovi capi.",
+    "bandKicker": "Social",
+    "bandTitle1": "Segui",
+    "bandTitle2": "la maison.",
+    "bandLead": "Le anteprime dei nostri ultimi post. Tocca per aprirli sul social.",
+    "tagTitle": "Indossi un capo della maison?",
+    "tagLead": "Tagga @houseofvenus.pl su Instagram o TikTok: condividiamo volentieri i tuoi look.",
+    "profiles": "I nostri profili"
   }
 }

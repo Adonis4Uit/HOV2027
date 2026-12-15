@@ -15,6 +15,7 @@ import { VenusSigns } from "@/components/home/VenusSigns";
 import { Fragment } from "react";
 import { getSettings } from "@/lib/settings";
 import { HOME_BLOCK_NEEDS, type HomeBlockKey } from "@/lib/sections";
+import { SocialBand } from "@/components/social/SocialBand";
 
 /** Venus moves ~1°/day: refresh the live sky hourly. */
 export const revalidate = 3600;
@@ -43,6 +44,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     atelier: <AtelierBand />,
     calculator: <CalculatorBand />,
     journal: <Journal locale={locale} />,
+    social: <SocialBand />,
   };
   return (
     <>

@@ -1,8 +1,8 @@
 "use client";
 import Image, { type StaticImageData } from "next/image";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
-import { useState } from "react";
-import { Link } from "@/i18n/navigation";
+import { useEffect, useState } from "react";
+import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { emblemSrc } from "./SignGlyph";
 import { useSiteUi } from "./SiteUi";
@@ -11,8 +11,17 @@ import { useSiteUi } from "./SiteUi";
  * The twelve emblems turning round a centre image. Hovering (or focusing) a sign stops the wheel,
  * lights the emblem, floats its name above it and reveals the sign and its archetype in the centre.
  */
-export function EmblemWheel({ names, archetypes, center, hint }: { names: Record<string, string>; archetypes: Record<string, string>; center: StaticImageData | string; hint: string }) {
+export function EmblemWheel({ names, archetypes, center, hint, hintTouch, openLabel }: { names: Record<string, string>; archetypes: Record<string, string>; center: StaticImageData | string; hint: string; hintTouch?: string; openLabel?: string }) {
   const [active, setActive] = useState<Sign | null>(null);
+  const [leaving, setLeaving] = useState<Sign | null>(null);
+  const [touch, setTouch] = useState(false);
+  const router = useRouter();
+  useEffect(() => setTouch(window.matchMedia("(hover: none)").matches), []);
+  // Phones: the first tap lights the sign up (name, centre), the second opens it with a short exit.
+  const go = (s: Sign) => {
+    setLeaving(s);
+    window.setTimeout(() => router.push(`/venus/${s}`), 320);
+  };
   const { emblems } = useSiteUi();
   const em = (x: Sign) => emblems?.[x] || emblemSrc(x);
   const paused = active ? "paused" : "running";
@@ -30,10 +39,16 @@ export function EmblemWheel({ names, archetypes, center, hint }: { names: Record
                 <Link
                   href={`/venus/${s}`}
                   aria-label={names[s]}
-                  onMouseEnter={() => setActive(s)}
+                  onMouseEnter={() => !touch && setActive(s)}
                   onFocus={() => setActive(s)}
-                  onBlur={() => setActive(null)}
-                  className="group relative block h-full w-full"
+                  onBlur={() => !touch && setActive(null)}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+                    e.preventDefault();
+                    if (touch && active !== s) return setActive(s);
+                    go(s);
+                  }}
+                  className={cn("group relative block h-full w-full transition-transform duration-300", leaving === s && "scale-125")}
                 >
                   <span className={cn("absolute inset-0 rounded-full transition-all duration-500", on ? "bg-[radial-gradient(circle,rgba(201,164,106,0.55),transparent_68%)] blur-md" : "opacity-0")} />
                   <span className={cn("relative block h-full w-full transition-all duration-500 ease-[var(--hov-ease)]", on ? "scale-[1.32] drop-shadow-[0_0_24px_rgba(232,196,120,0.75)]" : active ? "scale-90 opacity-45 saturate-50" : "")}>
@@ -65,11 +80,17 @@ export function EmblemWheel({ names, archetypes, center, hint }: { names: Record
               </span>
               <span key={`${active}-n`} className="hov-swap mt-2 font-display text-[clamp(1.6rem,3.4vw,2.6rem)] leading-none italic text-[#E7C98E]">{names[active]}</span>
               <span key={`${active}-a`} className="hov-swap mt-2 max-w-[80%] text-[10px] tracking-[0.24em] text-[#EDE6DA]/70 uppercase [animation-delay:120ms]">{archetypes[active]}</span>
+              {touch && (
+                <button type="button" onClick={() => go(active)} className="pointer-events-auto mt-3 inline-flex h-8 items-center gap-2 rounded-full bg-[#C9A46A] px-4 text-[10px] tracking-[0.22em] text-[#0C0B0D] uppercase">
+                  {leaving ? <span className="h-3 w-3 animate-spin rounded-full border border-[#0C0B0D] border-t-transparent" /> : null}
+                  {openLabel ?? "Open"} →
+                </button>
+              )}
             </>
           )}
         </div>
       </div>
-      <p className={cn("pointer-events-none absolute inset-x-0 -bottom-8 text-center font-mono text-[10px] tracking-[0.24em] text-[#EDE6DA]/40 uppercase transition-opacity", active && "opacity-0")}>{hint}</p>
+      <p className={cn("pointer-events-none absolute inset-x-0 -bottom-8 text-center font-mono text-[10px] tracking-[0.24em] text-[#EDE6DA]/40 uppercase transition-opacity", active && "opacity-0")}>{touch && hintTouch ? hintTouch : hint}</p>
     </div>
   );
 }

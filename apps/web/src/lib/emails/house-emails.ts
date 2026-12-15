@@ -71,7 +71,7 @@ export type MailSettings = {
   from?: string;
   replyTo?: string;
 };
-export const DEFAULT_MAIL_SETTINGS: MailSettings = { design: "noir", per: {}, off: [], from: "House of Venus <hello@houseofvenus.pl>", replyTo: "hello@houseofvenus.pl" };
+export const DEFAULT_MAIL_SETTINGS: MailSettings = { design: "noir", per: {}, off: [], from: "House of Venus <hov@houseofvenus.pl>", replyTo: "hov@houseofvenus.pl" };
 
 export const SITE = "https://houseofvenus.pl";
 
@@ -161,9 +161,9 @@ const C: Record<Kind, Record<Locale, CopyFn>> = {
     it: (v) => ({ subject: "Nuova password · House of Venus", pre: "Scegli una nuova password.", kicker: "Il tuo account", title: "Una nuova", italic: "password.", text: `${cap(hi(v, "it"))}è stato chiesto di reimpostare la password del tuo account House of Venus. Clicca qui sotto per sceglierne una nuova. Il link vale una sola volta, per un'ora.`, button: "Scegli una nuova password", small: `${g(v, "Se non sei stata tu", "Se non sei stato tu", "Se la richiesta non è tua")}, ignora questa email: la password resta la stessa.` }),
   },
   email_change_new: {
-    pl: (v) => ({ subject: "Potwierdź nowy e-mail · House of Venus", pre: "Jeszcze jedno kliknięcie.", kicker: "Twoje konto", title: "Nowy", italic: "adres.", text: `Potwierdź, że od teraz piszemy na ${esc(v.newEmail || v.email)}.`, button: "Potwierdzam nowy adres", small: "Jeśli to nie ty, napisz do nas: hello@houseofvenus.pl" }),
-    en: (v) => ({ subject: "Confirm your new e-mail · House of Venus", pre: "One more click.", kicker: "Your account", title: "A new", italic: "address.", text: `Confirm that from now on we write to ${esc(v.newEmail || v.email)}.`, button: "Confirm the new address", small: "If it wasn't you, write to us: hello@houseofvenus.pl" }),
-    it: (v) => ({ subject: "Conferma la nuova email · House of Venus", pre: "Ancora un clic.", kicker: "Il tuo account", title: "Un nuovo", italic: "indirizzo.", text: `Conferma che da ora in poi ti scriviamo a ${esc(v.newEmail || v.email)}.`, button: "Confermo il nuovo indirizzo", small: "Se la richiesta non è tua, scrivici: hello@houseofvenus.pl" }),
+    pl: (v) => ({ subject: "Potwierdź nowy e-mail · House of Venus", pre: "Jeszcze jedno kliknięcie.", kicker: "Twoje konto", title: "Nowy", italic: "adres.", text: `Potwierdź, że od teraz piszemy na ${esc(v.newEmail || v.email)}.`, button: "Potwierdzam nowy adres", small: "Jeśli to nie ty, napisz do nas: hov@houseofvenus.pl" }),
+    en: (v) => ({ subject: "Confirm your new e-mail · House of Venus", pre: "One more click.", kicker: "Your account", title: "A new", italic: "address.", text: `Confirm that from now on we write to ${esc(v.newEmail || v.email)}.`, button: "Confirm the new address", small: "If it wasn't you, write to us: hov@houseofvenus.pl" }),
+    it: (v) => ({ subject: "Conferma la nuova email · House of Venus", pre: "Ancora un clic.", kicker: "Il tuo account", title: "Un nuovo", italic: "indirizzo.", text: `Conferma che da ora in poi ti scriviamo a ${esc(v.newEmail || v.email)}.`, button: "Confermo il nuovo indirizzo", small: "Se la richiesta non è tua, scrivici: hov@houseofvenus.pl" }),
   },
   email_change_current: {
     pl: (v) => ({ subject: "Zmiana adresu e-mail · House of Venus", pre: "Potwierdź zmianę z obecnego adresu.", kicker: "Bezpieczeństwo", title: "Zmiana", italic: "adresu.", text: `Poproszono o zmianę e-maila konta z ${esc(v.email)} na ${esc(v.newEmail)}. Potwierdź z tego adresu, aby zmiana weszła w życie.`, button: "Potwierdzam zmianę", small: "To nie ty? Nic nie klikaj i zmień hasło." }),
@@ -176,14 +176,14 @@ const C: Record<Kind, Record<Locale, CopyFn>> = {
     it: () => ({ subject: "Codice di verifica · House of Venus", pre: "Il tuo codice monouso.", kicker: "Sicurezza", title: "Il tuo", italic: "codice.", text: "Inserisci questo codice per confermare l'operazione. Vale pochi minuti.", small: "Se non l'hai chiesto tu, cambia la password e scrivici." }),
   },
   password_changed: {
-    pl: (v) => ({ subject: "Hasło zostało zmienione · House of Venus", pre: "Twoje hasło jest nowe.", kicker: "Bezpieczeństwo", title: "Hasło", italic: "zmienione.", text: `${cap(hi(v, "pl"))}hasło do twojego konta właśnie się zmieniło. Jeśli to ty, wszystko w porządku.`, button: "Moje konto", small: "To nie ty? Ustaw nowe hasło od razu i napisz do nas: hello@houseofvenus.pl" }),
-    en: (v) => ({ subject: "Your password was changed · House of Venus", pre: "Your password is new.", kicker: "Security", title: "Password", italic: "changed.", text: `${cap(hi(v, "en"))}the password of your account has just been changed. If it was you, all is well.`, button: "My account", small: "Not you? Reset your password right away and write to us: hello@houseofvenus.pl" }),
-    it: (v) => ({ subject: "Password cambiata · House of Venus", pre: "La tua password è nuova.", kicker: "Sicurezza", title: "Password", italic: "cambiata.", text: `${cap(hi(v, "it"))}la password del tuo account è appena stata cambiata. Se l'hai fatto tu, va tutto bene.`, button: "Il mio account", small: "Non sei tu? Reimposta subito la password e scrivici: hello@houseofvenus.pl" }),
+    pl: (v) => ({ subject: "Hasło zostało zmienione · House of Venus", pre: "Twoje hasło jest nowe.", kicker: "Bezpieczeństwo", title: "Hasło", italic: "zmienione.", text: `${cap(hi(v, "pl"))}hasło do twojego konta właśnie się zmieniło. Jeśli to ty, wszystko w porządku.`, button: "Moje konto", small: "To nie ty? Ustaw nowe hasło od razu i napisz do nas: hov@houseofvenus.pl" }),
+    en: (v) => ({ subject: "Your password was changed · House of Venus", pre: "Your password is new.", kicker: "Security", title: "Password", italic: "changed.", text: `${cap(hi(v, "en"))}the password of your account has just been changed. If it was you, all is well.`, button: "My account", small: "Not you? Reset your password right away and write to us: hov@houseofvenus.pl" }),
+    it: (v) => ({ subject: "Password cambiata · House of Venus", pre: "La tua password è nuova.", kicker: "Sicurezza", title: "Password", italic: "cambiata.", text: `${cap(hi(v, "it"))}la password del tuo account è appena stata cambiata. Se l'hai fatto tu, va tutto bene.`, button: "Il mio account", small: "Non sei tu? Reimposta subito la password e scrivici: hov@houseofvenus.pl" }),
   },
   email_changed: {
-    pl: (v) => ({ subject: "E-mail konta zmieniony · House of Venus", pre: "Piszemy teraz na nowy adres.", kicker: "Bezpieczeństwo", title: "Nowy", italic: "adres.", text: `E-mail konta zmienił się na ${esc(v.newEmail || v.email)}.`, small: "To nie ty? Napisz od razu: hello@houseofvenus.pl" }),
-    en: (v) => ({ subject: "Your account e-mail changed · House of Venus", pre: "We now write to your new address.", kicker: "Security", title: "A new", italic: "address.", text: `Your account e-mail is now ${esc(v.newEmail || v.email)}.`, small: "Not you? Write to us right away: hello@houseofvenus.pl" }),
-    it: (v) => ({ subject: "Email dell'account cambiata · House of Venus", pre: "Ora ti scriviamo al nuovo indirizzo.", kicker: "Sicurezza", title: "Un nuovo", italic: "indirizzo.", text: `L'email del tuo account ora è ${esc(v.newEmail || v.email)}.`, small: "Non sei tu? Scrivici subito: hello@houseofvenus.pl" }),
+    pl: (v) => ({ subject: "E-mail konta zmieniony · House of Venus", pre: "Piszemy teraz na nowy adres.", kicker: "Bezpieczeństwo", title: "Nowy", italic: "adres.", text: `E-mail konta zmienił się na ${esc(v.newEmail || v.email)}.`, small: "To nie ty? Napisz od razu: hov@houseofvenus.pl" }),
+    en: (v) => ({ subject: "Your account e-mail changed · House of Venus", pre: "We now write to your new address.", kicker: "Security", title: "A new", italic: "address.", text: `Your account e-mail is now ${esc(v.newEmail || v.email)}.`, small: "Not you? Write to us right away: hov@houseofvenus.pl" }),
+    it: (v) => ({ subject: "Email dell'account cambiata · House of Venus", pre: "Ora ti scriviamo al nuovo indirizzo.", kicker: "Sicurezza", title: "Un nuovo", italic: "indirizzo.", text: `L'email del tuo account ora è ${esc(v.newEmail || v.email)}.`, small: "Non sei tu? Scrivici subito: hov@houseofvenus.pl" }),
   },
   security_notice: {
     pl: () => ({ subject: "Zmiana na koncie · House of Venus", pre: "Coś zmieniło się w ustawieniach konta.", kicker: "Bezpieczeństwo", title: "Zmiana", italic: "na koncie.", text: "W ustawieniach bezpieczeństwa twojego konta zaszła zmiana. Jeśli to ty, nie musisz nic robić.", button: "Moje konto", small: "To nie ty? Zmień hasło i napisz do nas." }),
@@ -357,11 +357,18 @@ function header(p: Palette, d: Design, site: string, l: Locale): string {
 <tr><td style="height:3px;background:${p.gold};background-image:linear-gradient(90deg,${p.accent},${p.gold},${p.accent});font-size:0;line-height:0;">&nbsp;</td></tr>`;
 }
 
+/** The house's social profiles, linked under every e-mail. */
+export const SOCIAL = { instagram: "https://www.instagram.com/houseofvenus.pl", tiktok: "https://www.tiktok.com/@houseofvenus.pl" };
+
 function footer(p: Palette, site: string, l: Locale): string {
   return `<tr><td align="center" style="padding:30px 24px 10px;font:400 11px/1.8 ${SANS};color:${p.muted};">
 <div style="font:400 22px/1 ${SERIF};color:${p.gold};">&#9792;</div>
 <div style="margin-top:10px;letter-spacing:2px;text-transform:uppercase;">House of Venus · ${LABELS[l].city}</div>
-<div><a href="${site}/${l}" style="color:${p.muted};">houseofvenus.pl</a> · <a href="mailto:hello@houseofvenus.pl" style="color:${p.muted};">hello@houseofvenus.pl</a> · <a href="https://instagram.com/houseofvenus" style="color:${p.muted};">Instagram</a></div>
+<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:14px auto 12px;"><tr>
+<td style="padding:0 6px;"><a href="${SOCIAL.instagram}" title="Instagram"><img src="${site}/brand/social/instagram.png" width="30" height="30" alt="Instagram" style="display:block;border:0;width:30px;height:30px;"></a></td>
+<td style="padding:0 6px;"><a href="${SOCIAL.tiktok}" title="TikTok"><img src="${site}/brand/social/tiktok.png" width="30" height="30" alt="TikTok" style="display:block;border:0;width:30px;height:30px;"></a></td>
+</tr></table>
+<div><a href="${site}/${l}" style="color:${p.muted};">houseofvenus.pl</a> · <a href="mailto:hov@houseofvenus.pl" style="color:${p.muted};">hov@houseofvenus.pl</a> · <a href="${SOCIAL.instagram}" style="color:${p.muted};">@houseofvenus.pl</a></div>
 </td></tr>`;
 }
 

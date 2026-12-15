@@ -30,7 +30,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const values = t.raw("values") as { title: string; text: string }[];
   const numbers = t.raw("numbers") as { n: number; label: string }[];
   const process = t.raw("process") as { title: string; text: string }[];
-  const chapterImages = [img.portraits.libra!, img.atelier.archive, img.looks.pisces!, img.atelier.repair];
+  const chapterImages = [img.portraits.libra!, img.atelier.archive, img.looks.pisces!, img.pages.warsaw];
   const c = settings.contact;
 
   return (
@@ -48,7 +48,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <p className="hov-rise mt-8 max-w-lg text-[16px] leading-relaxed text-[#EDE6DA]/70 [animation-delay:300ms]">{t("lead")}</p>
           </div>
           <div className="col-span-12 lg:col-span-6">
-            <ParallaxStack images={[img.hero, img.atelier.fitting, img.portraits.scorpio!]} />
+            <ParallaxStack images={[img.hero, img.looks.taurus!, img.portraits.scorpio!]} />
           </div>
         </div>
       </header>

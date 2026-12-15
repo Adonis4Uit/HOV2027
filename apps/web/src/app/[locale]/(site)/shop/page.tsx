@@ -9,6 +9,7 @@ import { available } from "@/lib/catalog";
 import { categoryLabel, getCategories } from "@/lib/categories";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { getSiteImages } from "@/lib/site-media";
+import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 
 export const revalidate = 60;
 
@@ -53,23 +54,14 @@ export default async function ShopPage({ params, searchParams }: { params: Promi
   };
 
 
+  const heroImg = (await getSiteImages()).pages;
   return (
     <>
-      <header className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-8 px-6 pt-16 pb-12 md:pt-24">
-        <div className="col-span-12 md:col-span-8">
-          <p className="hov-rise text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>
-          <h1 className="mt-6 font-display text-[clamp(3.2rem,8vw,8rem)] leading-[0.88] tracking-[-0.03em]">
-            <span className="hov-mask"><span>{t("title1")}</span></span>{" "}
-            <span className="hov-mask [--d:160ms]"><em className="font-normal text-plum dark:text-gold">{t("title2")}</em></span>
-          </h1>
-        </div>
-        <div className="col-span-12 flex flex-col justify-end gap-6 md:col-span-4">
-          <p className="hov-rise max-w-sm text-[15px] leading-relaxed text-muted [animation-delay:300ms]">{t("lead")}</p>
-          <Link href="/shop/sold" className="hov-rise w-fit border-b border-gold pb-1 text-[11px] tracking-[0.28em] uppercase [animation-delay:400ms]">
-            {t("soldArchive")} →
-          </Link>
-        </div>
-      </header>
+      <PageHero image={heroImg.shop} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-12">
+        <a href="#pieces" className={heroBtn}>{t("browse")}</a>
+        <Link href="/shop/sold" className={heroBtnGhost}>{t("soldArchive")} →</Link>
+      </PageHero>
+      <div id="pieces" className="scroll-mt-20" />
       <ShopBrowser
         products={products}
         prices={prices}

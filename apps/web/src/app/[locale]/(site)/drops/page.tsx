@@ -9,8 +9,9 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Button } from "@/components/ui/Button";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { signNames } from "@/lib/i18n-helpers";
-import { DROP_CAPSULES } from "@/lib/imagery";
 import { upcomingIngresses } from "@/lib/transit";
+import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
+import { getSiteImages } from "@/lib/site-media";
 
 export const revalidate = 3600;
 
@@ -31,29 +32,19 @@ export default async function DropsPage({ params }: { params: Promise<{ locale: 
   const { signs, signsIn } = await signNames();
   const drops = upcomingIngresses(3);
   const fmt = new Intl.DateTimeFormat(lang, { day: "2-digit", month: "long", year: "numeric", timeZone: "Europe/Warsaw" });
+  const { pages: heroImg, drops: dropImgs } = await getSiteImages();
   return (
     <>
-      <header className="bg-plum text-[#F4EFE6]">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-6 px-6 pt-16 pb-20 md:pt-24">
-          <div className="col-span-12 md:col-span-8">
-            <p className="hov-rise text-[11px] tracking-[0.32em] uppercase opacity-70">{t("kicker")}</p>
-            <h1 className="mt-6 font-display text-[clamp(3.2rem,8vw,8rem)] leading-[0.88] tracking-[-0.03em]">
-              <span className="hov-mask"><span>{t("title1")}</span></span>{" "}
-              <span className="hov-mask [--d:160ms]"><em className="font-normal">{t("title2")}</em></span>
-            </h1>
-          </div>
-          <p className="hov-rise col-span-12 self-end text-[15px] leading-relaxed opacity-80 [animation-delay:300ms] md:col-span-4">{t("lead")}</p>
-        </div>
-      </header>
+      <PageHero image={heroImg.drops} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} />
 
       <div className="mx-auto max-w-[1440px] px-6">
         {drops.map((d, i) => {
-          const img = DROP_CAPSULES[d.sign];
+          const img = dropImgs[d.sign as keyof typeof dropImgs];
           return (
             <section key={d.date} className="grid grid-cols-12 items-center gap-6 border-b border-hairline py-16 md:py-24">
               <div className={`relative col-span-12 aspect-[4/5] overflow-hidden md:col-span-5 ${i % 2 ? "md:order-2 md:col-start-8" : ""}`} data-reveal="curtain">
                 {img ? (
-                  <Image src={img} alt="" fill placeholder="blur" sizes="(min-width: 768px) 42vw, 100vw" className="object-cover" />
+                  <Image src={img} alt="" fill placeholder={typeof img === "string" ? "empty" : "blur"} sizes="(min-width: 768px) 42vw, 100vw" className="object-cover" />
                 ) : (
                   <Placeholder tone="plum" className="absolute inset-0" />
                 )}

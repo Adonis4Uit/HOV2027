@@ -40,7 +40,8 @@
     "navMenu": "Tylko menu",
     "about": "O nas",
     "gifts": "Pomysł na prezent",
-    "scanner": "Skaner"
+    "scanner": "Skaner",
+    "social": "Social"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -466,11 +467,11 @@
       "era": "Epoka",
       "origin": "Pochodzenie",
       "care": "Pielęgnacja",
-      "careText": "Tylko profesjonalne czyszczenie chemiczne. Przechowywane w bezkwasowej bibule w naszym atelier w Warszawie.",
+      "careText": "Postępuj zgodnie z metką. Do wysyłki przechowywane w bezkwasowej bibułce w Warszawie.",
       "shipping": "Dostawa i zwroty",
       "shippingText": "Ubezpieczona dostawa w Polsce i UE w 2–5 dni, w ozdobnym opakowaniu. Zwroty do 14 dni.",
       "authenticity": "Autentyczność",
-      "authenticityText": "Sprawdzone i datowane przez nasze atelier. Każda rzecz ma swoją kartę archiwalną.",
+      "authenticityText": "Sprawdzone i datowane przez dom. Każda rzecz ma swoją kartę archiwalną.",
       "related": "Również dla Wenus w znaku {sign}",
       "back": "Wróć do butiku",
       "photosSoon": "Zdjęcia wkrótce",
@@ -503,7 +504,8 @@
     "mineCtaBtn": "Oblicz moją Wenus",
     "matchMain": "Wybrane dla twojej Wenus w znaku {sign}: to jej pierwszy znak.",
     "matchAlso": "Rezonuje też z twoją Wenus w znaku {sign}.",
-    "matchElsewhere": "Twoja Wenus w znaku {sign}: zobacz rzeczy dla ciebie"
+    "matchElsewhere": "Twoja Wenus w znaku {sign}: zobacz rzeczy dla ciebie",
+    "browse": "Zobacz rzeczy"
   },
   "Guide": {
     "metaTitle": "Przewodnik Wenus · Dwanaście Wenus, dwanaście garderób",
@@ -1051,7 +1053,7 @@
         "note": "Ubezpieczony kurier, 3–6 dni"
       },
       "pickup": {
-        "title": "Odbiór w atelier",
+        "title": "Odbiór w Warszawie",
         "note": "Warszawa, po umówieniu"
       }
     },
@@ -1063,7 +1065,7 @@
       "postcode": "Kod pocztowy",
       "city": "Miasto",
       "country": "Kraj",
-      "notes": "Uwagi dla atelier (opcjonalnie)"
+      "notes": "Uwagi dla nas (opcjonalnie)"
     },
     "errors": {
       "auth": "Zaloguj się ponownie.",
@@ -1283,7 +1285,12 @@
         "title": "Pełny odczyt",
         "text": "Pełny odczyt interpretuje wszystkie punkty, twoje przeznaczenia i linie rodowe, w zestawieniu z twoją Wenus i liczbami, z osobistą notatką naszej astrolożki."
       }
-    }
+    },
+    "linesKicker": "Siedem linii",
+    "linesTitle": "Siedem linii przeznaczenia, jedna garderoba",
+    "linesLead": "Matryca czyta datę urodzenia jako siedem linii: czego masz się nauczyć, co opanować, co dać innym. Każda ma swój klucz stylu.",
+    "linesCta": "Zamów pełny odczyt matrycy",
+    "linesNote": "Twoje osobiste arkana dla każdej linii, napisane przez dom i dostarczone na Twoje konto."
   },
   "Tarot": {
     "metaTitle": "Tarot Wenus",
@@ -1513,7 +1520,9 @@
     "meNoChart": "Brakuje jeszcze danych urodzenia: dodaj je raz, a paszport, Matryca i liczby wypełnią się wszędzie.",
     "meAdd": "Dodaj dane urodzenia",
     "meCalc": "Wypróbuj kalkulator",
-    "meDossier": "Moje dossier stylu"
+    "meDossier": "Moje dossier stylu",
+    "wheelHintTouch": "Dotknij znaku · dotknij ponownie, aby otworzyć",
+    "wheelOpen": "Otwórz"
   },
   "Maintenance": {
     "title": "House of Venus · Wracamy wkrótce",
@@ -1539,7 +1548,7 @@
       {
         "k": "II",
         "title": "Archiwa",
-        "text": "Jeździmy po archiwach, pchlich targach i pracowniach Europy, od Paryża po Mediolan, szukając rzeczy z przeszłością i przyszłością."
+        "text": "Przeszukujemy archiwa, pchle targi i showroomy Europy, od Paryża po Mediolan, szukając rzeczy z przeszłością i przyszłością, vintage i współczesnych."
       },
       {
         "k": "III",
@@ -1549,7 +1558,7 @@
       {
         "k": "IV",
         "title": "Dom",
-        "text": "W Warszawie każda rzecz jest sprawdzona, datowana, ręcznie naprawiona i zarchiwizowana w bibule, zanim do ciebie trafi."
+        "text": "W Warszawie każda rzecz, vintage czy nowa, jest sprawdzona, datowana, sfotografowana i uczciwie opisana, zanim do Ciebie trafi."
       }
     ],
     "valuesKicker": "W co wierzymy",
@@ -1568,8 +1577,8 @@
         "text": "Vintage to najpiękniejszy sposób, by kupować mniej nowego."
       },
       {
-        "title": "Ręczna robota",
-        "text": "Naprawy, pielęgnację i pakowanie robimy ręcznie w Warszawie."
+        "title": "Wybrane z troską",
+        "text": "Każda rzecz jest sprawdzona, uczciwie opisana i ręcznie zapakowana w Warszawie."
       }
     ],
     "numbers": [
@@ -1595,15 +1604,15 @@
     "process": [
       {
         "title": "Znaleziona",
-        "text": "Wybrana w archiwach i pracowniach w całej Europie."
+        "text": "Wybrane w archiwach, na targach i w showroomach Europy."
       },
       {
         "title": "Odczytana",
         "text": "Datowana, zmierzona i dopasowana do znaków Wenus."
       },
       {
-        "title": "Odnowiona",
-        "text": "Czyszczona i naprawiana ręcznie, bez zmiany ducha."
+        "title": "Opisane",
+        "text": "Sfotografowane, zmierzone i uczciwie opisane, razem ze śladami czasu."
       },
       {
         "title": "Wysłana",
@@ -2162,7 +2171,9 @@
     "visitNow": "Teraz",
     "wheelHint": "Najedź na znak, aby zobaczyć, jak spotyka tę Wenus",
     "gifts": "Znajdź prezent dla tej Wenus",
-    "scanner": "Zeskanuj swoją szafę"
+    "scanner": "Zeskanuj swoją szafę",
+    "wheelHintTouch": "Dotknij znaku, by zobaczyć relację · dotknij ponownie, aby otworzyć",
+    "wheelOpen": "Otwórz"
   },
   "Dock": {
     "top": "Wróć na górę",
@@ -2181,5 +2192,42 @@
     "ios1": "Dotknij „Udostępnij” na pasku Safari",
     "ios2": "Wybierz „Do ekranu początkowego”",
     "ios3": "Otwórz House of Venus z ekranu głównego"
+  },
+  "NotFound": {
+    "kicker": "Zagubiona wśród gwiazd",
+    "title1": "Ta strona",
+    "title2": "odpłynęła.",
+    "lead": "Adres mógł się zmienić albo rzecz znalazła już nowy dom. Lustro wciąż pokazuje drogę powrotną.",
+    "home": "Wróć na start",
+    "venus": "Przewodnik Wenus",
+    "journal": "Journal",
+    "detour": "Objazd na dziś",
+    "detourSign": "Wenus w znaku {sign}"
+  },
+  "Social": {
+    "metaTitle": "Social",
+    "kicker": "Social · @houseofvenus.pl",
+    "title1": "Dom,",
+    "title2": "każdego dnia.",
+    "lead": "Nowe rzeczy, zanim trafią do sklepu, niebo tygodnia, kulisy z Warszawy. Obserwuj nas na Instagramie i TikToku.",
+    "follow": "Obserwuj",
+    "followOn": "Obserwuj na {network}",
+    "seeAll": "Wszystkie posty",
+    "all": "Wszystko",
+    "latest": "Najnowsze posty",
+    "open": "Otwórz na {network}",
+    "pinned": "Przypięty",
+    "video": "Wideo",
+    "reel": "Rolka",
+    "carousel": "Galeria",
+    "emptyTitle": "Pierwsze posty są w drodze.",
+    "emptyLead": "Obserwuj dom już teraz i zobacz nowe rzeczy jako pierwsza osoba.",
+    "bandKicker": "Social",
+    "bandTitle1": "Obserwuj",
+    "bandTitle2": "nasz dom.",
+    "bandLead": "Podgląd najnowszych postów. Dotknij, aby otworzyć w aplikacji.",
+    "tagTitle": "Nosisz rzecz od nas?",
+    "tagLead": "Oznacz @houseofvenus.pl na Instagramie lub TikToku: chętnie pokażemy Twoje stylizacje.",
+    "profiles": "Nasze profile"
   }
 }

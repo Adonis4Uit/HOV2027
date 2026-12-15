@@ -12,7 +12,7 @@ import { ZoomButton } from "./Lightbox";
 import { libraryLabels, MediaLibrary } from "./MediaLibrary";
 import { useToast } from "./Toaster";
 
-type Slot = { group: string; key: string; label: string; original: StaticImageData };
+type Slot = { group: string; key: string; label: string; original: StaticImageData | string };
 
 /** Every editorial image, grouped; each can be replaced by an upload or returned to the original. */
 export function MediaManager({ slots, overrides, signNames, d }: { slots: Slot[]; overrides: Record<string, string>; signNames: Record<string, string>; d: AdminDict }) {
@@ -76,7 +76,7 @@ function Tile({ slot, url, label, d }: { slot: Slot; url?: string; label: string
   };
   return (
     <figure className="overflow-hidden rounded-xl border border-black/[0.06] bg-white dark:border-white/10 dark:bg-white/[0.03]">
-      <div className={cn("relative aspect-[3/4] bg-[#0C0B0D]", slot.key === "hero" && "aspect-[4/3]")}>
+      <div className={cn("relative aspect-[3/4] bg-[#0C0B0D]", (slot.key === "hero" || slot.group === "pages") && "aspect-[4/3]", (slot.group === "planets" || slot.group === "emblems") && "aspect-square")}>
         <Image src={src} alt="" fill sizes="240px" aria-hidden className="scale-110 object-cover opacity-40 blur-xl" />
         <Image src={src} alt="" fill sizes="240px" className={cn("object-contain transition", pending && "opacity-40")} placeholder={typeof src === "string" ? "empty" : "blur"} />
         <ZoomButton images={[typeof src === "string" ? src : src.src]} className="absolute top-2 right-2" />

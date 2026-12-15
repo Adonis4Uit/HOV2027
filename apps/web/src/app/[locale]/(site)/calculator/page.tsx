@@ -32,6 +32,7 @@ export default async function CalculatorPage({
   return (
     <CalculatorExperience
       portraits={(await getSiteImages()).portraits}
+      cover={(await getSiteImages()).pages.calculator}
       initial={{ date, time: city ? time : "", cityId: city?.id ?? null, name }}
       initialCity={city ? { id: city.id, name: city.name, country: city.country, region: city.region, timeZone: city.timeZone } : null}
     />

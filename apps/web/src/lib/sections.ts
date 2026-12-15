@@ -18,6 +18,7 @@ export const SECTION_KEYS = [
   "scanner",
   "gifts",
   "about",
+  "social",
 ] as const;
 export type SectionKey = (typeof SECTION_KEYS)[number];
 export type Sections = Record<SectionKey, boolean>;
@@ -39,6 +40,7 @@ export const SECTIONS_DEFAULT: Sections = {
   scanner: true,
   gifts: true,
   about: true,
+  social: true,
 };
 
 /** Address prefix of each section (newsletter has no page of its own). */
@@ -57,6 +59,7 @@ export const SECTION_PATHS: Partial<Record<SectionKey, string>> = {
   scanner: "/scanner",
   gifts: "/gifts",
   about: "/about",
+  social: "/social",
 };
 
 export const normalizeSections = (v: unknown): Sections => {
@@ -95,6 +98,7 @@ export const HOME_BLOCK_KEYS = [
   "atelier",
   "calculator",
   "journal",
+  "social",
 ] as const;
 export type HomeBlockKey = (typeof HOME_BLOCK_KEYS)[number];
 export type HomeBlock = { key: HomeBlockKey; visible: boolean };
@@ -110,6 +114,7 @@ export const HOME_BLOCK_NEEDS: Partial<Record<HomeBlockKey, SectionKey | "shop">
   atelier: "atelier",
   calculator: "calculator",
   journal: "journal",
+  social: "social",
 };
 
 export const HOME_DEFAULT: HomeBlock[] = HOME_BLOCK_KEYS.map((key) => ({ key, visible: true }));

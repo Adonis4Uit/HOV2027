@@ -11,6 +11,8 @@ import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
 import { coverOf, listArticles, minutesOf, tr, type Article } from "@/lib/articles";
 import { upcomingIngresses } from "@/lib/transit";
+import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
+import { getSiteImages } from "@/lib/site-media";
 
 export const revalidate = 60;
 
@@ -50,21 +52,10 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
   const glossary = t.raw("glossary") as [string, string][];
   const care = t.raw("care") as string[];
 
+  const { pages: heroImg, guides: guideImgs } = await getSiteImages();
   return (
     <>
-      <header className="relative mx-auto grid max-w-[1440px] grid-cols-12 gap-6 overflow-hidden px-6 pt-16 pb-16 md:pt-24">
-        <div aria-hidden className="pointer-events-none absolute -top-10 right-0 hidden h-[420px] w-[420px] opacity-[0.07] md:block">
-          <div className="h-full w-full animate-[hov-spin_120s_linear_infinite] rounded-full border border-dashed border-current" />
-        </div>
-        <div className="col-span-12 md:col-span-8">
-          <p className="hov-rise text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")} · N° {String(all.length).padStart(2, "0")}</p>
-          <h1 className="mt-6 font-display text-[clamp(3.2rem,8vw,8rem)] leading-[0.88] tracking-[-0.03em]">
-            <span className="hov-mask"><span>{t("title1")}</span></span>{" "}
-            <span className="hov-mask [--d:160ms]"><em className="font-normal text-plum dark:text-gold">{t("title2")}</em></span>
-          </h1>
-        </div>
-        <p className="hov-rise col-span-12 self-end text-[15px] leading-relaxed text-muted [animation-delay:300ms] md:col-span-4">{t("lead")}</p>
-      </header>
+      <PageHero image={heroImg.journal} kicker={<>{t("kicker")} · N° {String(all.length).padStart(2, "0")}</>} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-16" />
 
       {/* Cover story and the latest */}
       {lead && (
@@ -148,14 +139,14 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
         <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{t("guidesTitle")}</h2>
         <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h3 className="font-display text-3xl">{t("glossaryTitle")}</h3>
-            <p className="mt-2 mb-6 text-sm text-muted">{t("glossaryLead")}</p>
+            <GuideCover src={guideImgs.glossary} n="01" title={t("glossaryTitle")} />
+            <p className="mt-4 mb-6 text-sm text-muted">{t("glossaryLead")}</p>
             <Glossary terms={glossary} placeholder={t("search")} />
           </div>
           <div className="space-y-10 lg:col-span-6 lg:col-start-7">
             <div>
-              <h3 className="font-display text-3xl">{t("sizeTitle")}</h3>
-              <p className="mt-2 text-sm text-muted">{t("sizeLead")}</p>
+              <GuideCover src={guideImgs.sizes} n="02" title={t("sizeTitle")} />
+              <p className="mt-4 text-sm text-muted">{t("sizeLead")}</p>
               <div className="hov-noscrollbar mt-6 overflow-x-auto border border-hairline">
                 <table className="w-full min-w-[520px] text-sm">
                   <thead className="bg-surface text-[10px] tracking-[0.2em] text-muted uppercase">
@@ -173,7 +164,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
               <p className="mt-3 text-xs text-muted">{t("sizeNote")}</p>
             </div>
             <div className="bg-surface p-7">
-              <h3 className="font-display text-3xl">{t("careTitle")}</h3>
+              <div className="-mx-7 -mt-7 mb-2"><GuideCover src={guideImgs.care} n="03" title={t("careTitle")} /></div>
               <ol className="mt-6 space-y-4" data-stagger>
                 {care.map((c, i) => (
                   <li key={c} className="flex gap-4 border-b border-hairline pb-4" style={{ ["--i" as string]: i }}>
@@ -196,5 +187,19 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
         </div>
       </section>
     </>
+  );
+}
+
+/** A guide's picture header (Admin › Images › Journal guides). */
+function GuideCover({ src, n, title }: { src: string; n: string; title: string }) {
+  return (
+    <div className="group relative aspect-[16/8] overflow-hidden bg-[#0C0B0D]" data-reveal="curtain">
+      <Image src={src} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover opacity-85 transition-transform duration-[1600ms] ease-[var(--hov-ease)] group-hover:scale-105" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 flex items-end gap-4 p-5 text-[#EDE6DA]">
+        <span className="font-mono text-[11px] text-[#C9A46A]">{n}</span>
+        <h3 className="font-display text-3xl leading-none">{title}</h3>
+      </div>
+    </div>
   );
 }

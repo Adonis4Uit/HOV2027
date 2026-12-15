@@ -2,7 +2,7 @@
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import Image, { type StaticImageData } from "next/image";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { ProductCard, type ProductCardLabels } from "@/components/ui/ProductCard";
@@ -126,6 +126,11 @@ export function ShopBrowser({
               </Chip>
             ))}
           </div>
+          {f.venus && (
+            <button type="button" onClick={() => setF((p) => ({ ...p, venus: null }))} className="hidden h-10 shrink-0 items-center gap-2 border border-gold bg-gold/10 px-3 text-[11px] tracking-[0.16em] uppercase sm:flex" aria-label={t("all")}>
+              <Icon name={ZODIAC_ICONS[f.venus]} className="h-4 w-4 text-gold" /> {signs[f.venus]} <span aria-hidden className="text-muted">×</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setPanel((o) => !o)}
@@ -233,6 +238,7 @@ export function ShopBrowser({
         </div>
       </div>
 
+      <ZodiacStrip value={f.venus} onPick={(v) => setF((p) => ({ ...p, venus: v }))} names={signs} allLabel={t("all")} label={t("venus")} />
       <div className="mx-auto max-w-[1440px] px-6 pt-10">
         <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase" aria-live="polite">
           {t("results", { n: list.length })}
@@ -284,6 +290,40 @@ export function ShopBrowser({
             ))}
           </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+/** Under the bar: every Venus sign in a scrolling row, in step with the sign chosen in the filters (or arriving from a sign page). */
+function ZodiacStrip({ value, onPick, names, allLabel, label }: { value: Sign | null; onPick: (v: Sign | null) => void; names: Record<Sign, string>; allLabel: string; label: string }) {
+  const row = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = row.current?.querySelector<HTMLElement>(`[data-sign="${value ?? "all"}"]`);
+    el?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }, [value]);
+  return (
+    <div className="mx-auto mt-5 max-w-[1440px] px-6">
+      <p className="mb-2 flex items-center gap-2 text-[10px] tracking-[0.28em] text-muted uppercase"><Icon name="venus" className="h-3.5 w-3.5 text-gold" /> {label}</p>
+      <div ref={row} className="hov-noscrollbar -mx-6 flex gap-2 overflow-x-auto px-6 pb-2" data-lenis-prevent>
+        {([null, ...SIGNS] as (Sign | null)[]).map((s) => {
+          const on = value === s;
+          return (
+            <button
+              key={s ?? "all"}
+              data-sign={s ?? "all"}
+              type="button"
+              onClick={() => onPick(s)}
+              aria-pressed={on}
+              className={cn("group flex shrink-0 items-center gap-2 rounded-full border py-1.5 pr-4 pl-1.5 text-[10px] tracking-[0.16em] uppercase transition-all duration-300", on ? "border-gold bg-ink text-bg shadow-[0_8px_20px_-10px_rgba(201,164,106,.8)]" : "border-hairline text-muted hover:border-ink hover:text-ink")}
+            >
+              <span className={cn("flex h-7 w-7 items-center justify-center rounded-full transition-colors", on ? "bg-gold text-[#0C0B0D]" : "bg-surface text-gold group-hover:bg-gold/15")}>
+                {s ? <Icon name={ZODIAC_ICONS[s]} className="h-4 w-4" /> : <span className="font-display text-sm leading-none">✦</span>}
+              </span>
+              {s ? names[s] : allLabel}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

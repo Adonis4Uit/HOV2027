@@ -16,7 +16,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations("Auth.login");
   return (
-    <AuthShell image={(await getSiteImages()).portraits.libra!} kicker={t("kicker")} title={t("title")} lead={t("lead")}>
+    <AuthShell image={(await getSiteImages()).pages.auth} kicker={t("kicker")} title={t("title")} lead={t("lead")}>
       <Suspense>
         <LoginForm />
       </Suspense>

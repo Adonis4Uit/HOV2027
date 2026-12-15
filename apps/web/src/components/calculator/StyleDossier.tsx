@@ -1,4 +1,6 @@
 "use client";
+import Image from "next/image";
+import { useSiteUi } from "@/components/ui/SiteUi";
 import type { AstroChart } from "@hov/astro";
 import { ELEMENT_OF, type Sign } from "@hov/astro/zodiac";
 import { useTranslations } from "next-intl";
@@ -18,6 +20,7 @@ type Key = "venus" | "sun" | "moon" | "ascendant";
  * fabrics, palette), a 60/30/10 colour mix to copy, capsule wardrobe, metals, do/avoid and the sky in 3D.
  */
 export function StyleDossier({ chart, names }: { chart: AstroChart; names: Record<string, string> }) {
+  const { planets } = useSiteUi();
   const t = useTranslations("Dossier");
   const tStyle = useTranslations("Style");
   const tDeep = useTranslations("SignDeep");
@@ -70,6 +73,11 @@ export function StyleDossier({ chart, names }: { chart: AstroChart; names: Recor
           </div>
           <div key={tab} className="hov-swap mt-8 grid gap-8 sm:grid-cols-2">
             <div className="sm:col-span-2">
+              {planets?.[tab] && (
+                <span className="relative float-right ml-4 h-20 w-20 animate-[hov-float_7s_ease-in-out_infinite] drop-shadow-[0_8px_22px_rgba(201,164,106,.35)] md:h-24 md:w-24">
+                  <Image src={planets[tab]!} alt="" fill sizes="96px" className="object-contain" />
+                </span>
+              )}
               <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("essence")}</p>
               <p className="mt-3 font-display text-[clamp(1.6rem,3vw,2.4rem)] leading-snug italic">“{tStyle(`${s}.essence`)}”</p>
               <p className="mt-3 text-[11px] tracking-[0.24em] uppercase">{tStyle(`${s}.archetype`)}</p>
@@ -109,7 +117,13 @@ export function StyleDossier({ chart, names }: { chart: AstroChart; names: Recor
                   <SignGlyph sign={sg} className={cn("absolute -right-6 -bottom-6 h-44 w-44 opacity-10 transition-transform duration-[1.4s] ease-[var(--hov-ease)] group-hover:rotate-12 group-hover:scale-110", k === "mars" ? "text-[#C9A46A]" : "text-gold")} />
                   <p className={cn("text-[10px] tracking-[0.28em] uppercase", k === "mars" ? "text-[#C9A46A]" : "text-muted")}>{t(k === "mars" ? "marsRole" : "mercuryRole")}</p>
                   <p className="mt-4 flex items-center gap-3 font-display text-3xl leading-tight">
-                    <span className={cn("font-sans text-2xl", k === "mars" ? "text-[#C9A46A]" : "text-gold")}>{k === "mars" ? "♂" : "☿"}</span>
+                    {planets?.[k] ? (
+                      <span className="relative h-14 w-14 shrink-0 animate-[hov-float_6s_ease-in-out_infinite] drop-shadow-[0_6px_18px_rgba(201,164,106,.35)]">
+                        <Image src={planets[k]!} alt="" fill sizes="56px" className="object-contain" />
+                      </span>
+                    ) : (
+                      <span className={cn("font-sans text-2xl", k === "mars" ? "text-[#C9A46A]" : "text-gold")}>{k === "mars" ? "♂" : "☿"}</span>
+                    )}
                     {t(k === "mars" ? "marsIn" : "mercuryIn", { sign: tIn(sg) })}
                     <span className="font-mono text-xs opacity-60">{Math.floor(chart[k]!.degree)}°</span>
                   </p>

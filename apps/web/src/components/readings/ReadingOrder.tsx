@@ -1,4 +1,6 @@
 "use client";
+import Image from "next/image";
+import { useSiteUi } from "@/components/ui/SiteUi";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, useTransition } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -21,6 +23,7 @@ export function ReadingOrder({ prices, payment, initialKind, money }: { prices: 
   const { user, profile } = useAuth();
   const { currency } = useBag();
   const [kind, setKind] = useState<ReadingKind>(initialKind);
+  const { media } = useSiteUi();
   const [city, setCity] = useState<CityOption | null>(null);
   const [done, setDone] = useState<{ number: number } | null>(null);
   const [error, setError] = useState("");
@@ -56,9 +59,16 @@ export function ReadingOrder({ prices, payment, initialKind, money }: { prices: 
             key={k}
             type="button"
             onClick={() => setKind(k)}
-            className={cn("relative flex flex-col border p-6 text-left transition-colors", kind === k ? "border-gold bg-gold/5" : "border-hairline hover:border-ink", k === "complete" && "sm:col-span-2")}
+            className={cn("group relative flex flex-col border p-6 text-left transition-colors", kind === k ? "border-gold bg-gold/5" : "border-hairline hover:border-ink", k === "complete" && "sm:col-span-2")}
           >
-            {k === "complete" && <span className="absolute -top-3 left-6 bg-gold px-3 py-1 text-[9px] font-semibold tracking-[0.24em] text-ink uppercase">{t("best")}</span>}
+            {k === "complete" && <span className="absolute -top-3 left-6 z-10 bg-gold px-3 py-1 text-[9px] font-semibold tracking-[0.24em] text-ink uppercase">{t("best")}</span>}
+            {media?.[`kind.${k}`] && (
+              <span className={cn("relative -mx-6 -mt-6 mb-5 block overflow-hidden bg-[#0C0B0D]", k === "complete" ? "aspect-[16/7]" : "aspect-[16/9]")}>
+                <Image src={media[`kind.${k}`]!} alt="" fill sizes="(min-width: 640px) 40vw, 100vw" className={cn("object-cover transition-transform duration-[1400ms] ease-[var(--hov-ease)] group-hover:scale-105", kind === k ? "opacity-100" : "opacity-80")} />
+                <span className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                {kind === k && <span className="absolute right-4 bottom-4 flex h-8 w-8 items-center justify-center rounded-full bg-gold text-ink"><Icon name="check" className="h-4 w-4" /></span>}
+              </span>
+            )}
             <span className="flex items-baseline justify-between gap-4">
               <span className="font-display text-2xl">{t(`kinds.${k}.title`)}</span>
               <span className="font-mono text-lg">{price(k)}</span>

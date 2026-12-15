@@ -1,4 +1,5 @@
 "use client";
+import { useUiMedia } from "@/components/ui/SiteUi";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -10,6 +11,7 @@ import { formatMoney, useBag } from "./BagProvider";
 
 /** Slide-in bag panel, portalled to <body> (the header's backdrop-filter would trap it). */
 export function BagDrawer() {
+  const emptyImg = useUiMedia("empty.bag");
   const t = useTranslations("Bag");
   const locale = useLocale();
   const { items, open, setOpen, remove, currency, priceOf, itemPrice } = useBag();
@@ -60,7 +62,11 @@ export function BagDrawer() {
 
         {items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-6 px-10 text-center">
-            <Icon name="venus" className="h-10 w-10 text-gold" />
+            {emptyImg ? (
+              <span className="relative block h-44 w-44 overflow-hidden rounded-full ring-1 ring-hairline"><Image src={emptyImg} alt="" fill sizes="176px" className="object-cover" /></span>
+            ) : (
+              <Icon name="venus" className="h-10 w-10 text-gold" />
+            )}
             <p className="font-display text-2xl italic">{t("empty")}</p>
             <Link href="/shop" className="border-b border-ink pb-1 text-[11px] tracking-[0.24em] uppercase">
               {t("browse")}

@@ -27,3 +27,4 @@ pnpm-debug.log*
 # data
 /data/geonames/*.txt
 /data/geonames/*.zip
+apps/web/AGENTS.md

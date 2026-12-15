@@ -250,3 +250,14 @@ html[data-bottombar] .hov-dock { bottom: calc(5rem + env(safe-area-inset-bottom)
 @keyframes hov-photo { from { opacity: 0; filter: blur(10px); transform: scale(1.06); } to { opacity: 1; filter: blur(0); } }
 .hov-photo-in { animation: hov-photo .8s var(--hov-ease) both; }
 @media (prefers-reduced-motion: reduce) { .hov-photo-in { animation: none; } }
+
+/* PageHero: slow drift of the cover picture, scroll cue line. */
+@keyframes hov-kenburns { from { transform: scale(1.12) translate3d(0, 0, 0); } to { transform: scale(1.02) translate3d(-1.5%, -1%, 0); } }
+.hov-kenburns { animation: hov-kenburns 18s cubic-bezier(.2,.6,.2,1) both; will-change: transform; }
+@keyframes hov-scrollcue { 0% { transform: scaleY(0); transform-origin: top; } 45% { transform: scaleY(1); transform-origin: top; } 55% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+@media (prefers-reduced-motion: reduce) { .hov-kenburns { animation: none; transform: scale(1.04); } }
+
+/* Touch screens have no hover: a quick press feedback on everything tappable in the page. */
+@media (hover: none) {
+  main a:active, main button:active, footer a:active { opacity: .72; transition: opacity .08s; }
+}

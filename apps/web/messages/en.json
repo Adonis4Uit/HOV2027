@@ -40,7 +40,8 @@
     "navMenu": "Menu only",
     "about": "About",
     "gifts": "Gift finder",
-    "scanner": "Scanner"
+    "scanner": "Scanner",
+    "social": "Social"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -466,11 +467,11 @@
       "era": "Era",
       "origin": "Origin",
       "care": "Care",
-      "careText": "Professional dry clean only. Stored in acid-free tissue in our Warsaw atelier.",
+      "careText": "Follow the care label. Kept in acid-free tissue in Warsaw until it ships.",
       "shipping": "Shipping & returns",
       "shippingText": "Insured delivery across Poland and the EU in 2 to 5 days, gift-wrapped. Returns within 14 days.",
       "authenticity": "Authenticity",
-      "authenticityText": "Inspected and dated by our atelier. Every piece ships with its archive card.",
+      "authenticityText": "Checked and dated by the house. Every piece ships with its archive card.",
       "related": "Also for Venus in {sign}",
       "back": "Back to the boutique",
       "photosSoon": "Photos coming soon",
@@ -503,7 +504,8 @@
     "mineCtaBtn": "Calculate my Venus",
     "matchMain": "Chosen for your Venus in {sign}: it is its first sign.",
     "matchAlso": "It also resonates with your Venus in {sign}.",
-    "matchElsewhere": "Your Venus in {sign}: see the pieces for you"
+    "matchElsewhere": "Your Venus in {sign}: see the pieces for you",
+    "browse": "See the pieces"
   },
   "Guide": {
     "metaTitle": "The Venus guide · Twelve Venuses, twelve wardrobes",
@@ -1051,7 +1053,7 @@
         "note": "Insured courier, 3–6 days"
       },
       "pickup": {
-        "title": "Atelier pick-up",
+        "title": "Pick-up in Warsaw",
         "note": "Warsaw, by appointment"
       }
     },
@@ -1063,7 +1065,7 @@
       "postcode": "Postcode",
       "city": "City",
       "country": "Country",
-      "notes": "Notes for the atelier (optional)"
+      "notes": "Notes for the house (optional)"
     },
     "errors": {
       "auth": "Please sign in again.",
@@ -1283,7 +1285,12 @@
         "title": "The deep reading",
         "text": "The full reading interprets all points, your purposes and your ancestral lines, cross-read with your Venus sign and numbers, with a personal note from our astrologer."
       }
-    }
+    },
+    "linesKicker": "The seven lines",
+    "linesTitle": "Seven lines of purpose, one wardrobe",
+    "linesLead": "The matrix reads your date of birth as seven lines: what you came to learn, to master, to give. Each one has its own style key.",
+    "linesCta": "Order the full matrix reading",
+    "linesNote": "Your personal arcana for every line, written by the house and delivered to your account."
   },
   "Tarot": {
     "metaTitle": "The Venus Tarot",
@@ -1513,7 +1520,9 @@
     "meNoChart": "Your birth data is still missing: add it once and the passport, Matrix and numbers fill in everywhere.",
     "meAdd": "Add my birth data",
     "meCalc": "Try the calculator",
-    "meDossier": "My style dossier"
+    "meDossier": "My style dossier",
+    "wheelHintTouch": "Tap a sign · tap again to open it",
+    "wheelOpen": "Open"
   },
   "Maintenance": {
     "title": "House of Venus · Back soon",
@@ -1539,7 +1548,7 @@
       {
         "k": "II",
         "title": "The archives",
-        "text": "We travel to the archives, flea markets and ateliers of Europe, from Paris to Milan, looking for pieces with a past and a future."
+        "text": "We search the archives, flea markets and showrooms of Europe, from Paris to Milan, for pieces with a past and a future, vintage and contemporary."
       },
       {
         "k": "III",
@@ -1549,7 +1558,7 @@
       {
         "k": "IV",
         "title": "The house",
-        "text": "In Warsaw every piece is inspected, dated, repaired by hand and archived in tissue before it reaches you."
+        "text": "In Warsaw every piece, vintage or new, is checked, dated, photographed and described honestly before it reaches you."
       }
     ],
     "valuesKicker": "What we believe",
@@ -1568,8 +1577,8 @@
         "text": "Vintage is the most beautiful way to wear less new."
       },
       {
-        "title": "Made by hand",
-        "text": "Repairs, care and packing are done by hand in Warsaw."
+        "title": "Chosen with care",
+        "text": "Every piece is checked, described honestly and packed by hand in Warsaw."
       }
     ],
     "numbers": [
@@ -1595,15 +1604,15 @@
     "process": [
       {
         "title": "Found",
-        "text": "Chosen in archives and ateliers across Europe."
+        "text": "Chosen in archives, markets and showrooms across Europe."
       },
       {
         "title": "Read",
         "text": "Dated, measured and matched to its Venus signs."
       },
       {
-        "title": "Restored",
-        "text": "Cleaned and repaired by hand, never altered in spirit."
+        "title": "Described",
+        "text": "Photographed, measured and described honestly, flaws included."
       },
       {
         "title": "Sent",
@@ -2162,7 +2171,9 @@
     "visitNow": "Now",
     "wheelHint": "Hover a sign to see how it meets this Venus",
     "gifts": "Find a gift for this Venus",
-    "scanner": "Scan your wardrobe"
+    "scanner": "Scan your wardrobe",
+    "wheelHintTouch": "Tap a sign to see the bond · tap again to open it",
+    "wheelOpen": "Open"
   },
   "Dock": {
     "top": "Back to the top",
@@ -2181,5 +2192,42 @@
     "ios1": "Tap Share in Safari's bar",
     "ios2": "Choose “Add to Home Screen”",
     "ios3": "Open House of Venus from your home screen"
+  },
+  "NotFound": {
+    "kicker": "Lost in the stars",
+    "title1": "This page",
+    "title2": "has drifted away.",
+    "lead": "The address may have changed, or the piece has found its new home. The mirror still shows the way back.",
+    "home": "Back home",
+    "venus": "The Venus guide",
+    "journal": "The Journal",
+    "detour": "A detour for today",
+    "detourSign": "Venus in {sign}"
+  },
+  "Social": {
+    "metaTitle": "Social",
+    "kicker": "Social · @houseofvenus.pl",
+    "title1": "The house,",
+    "title2": "every day.",
+    "lead": "New pieces before they reach the shop, the sky of the week, behind the scenes in Warsaw. Follow along on Instagram and TikTok.",
+    "follow": "Follow",
+    "followOn": "Follow on {network}",
+    "seeAll": "See all posts",
+    "all": "All",
+    "latest": "Latest posts",
+    "open": "Open on {network}",
+    "pinned": "Pinned",
+    "video": "Video",
+    "reel": "Reel",
+    "carousel": "Gallery",
+    "emptyTitle": "Our first posts are on their way.",
+    "emptyLead": "Follow the house now and be the first to see the new pieces.",
+    "bandKicker": "Social",
+    "bandTitle1": "Follow",
+    "bandTitle2": "the house.",
+    "bandLead": "Previews of our latest posts. Tap one to open it on its network.",
+    "tagTitle": "Wearing a piece from the house?",
+    "tagLead": "Tag @houseofvenus.pl on Instagram or TikTok: we love to share your looks.",
+    "profiles": "Our profiles"
   }
 }

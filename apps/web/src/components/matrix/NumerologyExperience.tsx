@@ -1,4 +1,6 @@
 "use client";
+import Image from "next/image";
+import { useSiteUi } from "@/components/ui/SiteUi";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
@@ -42,13 +44,20 @@ export function NumerologyExperience({ signNames }: { signNames: Record<string, 
   const n = useMemo(() => (shown ? numerology(shown.date, shown.name) : null), [shown]);
   const venus = profile?.venus_sign as Sign | null;
 
+  const { media } = useSiteUi();
   const NumberCard = ({ k, value, locked }: { k: string; value: number | null; locked?: boolean }) => {
     if (value == null) return null;
     const m = meaning(value);
     return (
       <div className={cn("relative border border-hairline p-6", value === 6 || value === 33 ? "border-gold" : "")} data-reveal="rise">
         <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t(`numbers.${k}.title`)}</p>
-        <p className="mt-4 font-display text-7xl leading-none">{value}</p>
+        {media?.[`number.${value}`] ? (
+          <span className="relative mt-4 block h-24 w-24 animate-[hov-float_7s_ease-in-out_infinite] drop-shadow-[0_10px_24px_rgba(201,164,106,.35)]">
+            <Image src={media[`number.${value}`]!} alt={String(value)} fill sizes="96px" className="object-contain" />
+          </span>
+        ) : (
+          <p className="mt-4 font-display text-7xl leading-none">{value}</p>
+        )}
         <p className="mt-3 font-display text-xl italic">{m.title[lang]}</p>
         {locked ? (
           <p className="mt-4 flex items-start gap-2 text-sm text-muted"><Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0 text-gold" /> {t("locked")}</p>

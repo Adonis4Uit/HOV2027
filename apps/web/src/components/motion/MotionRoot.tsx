@@ -37,7 +37,10 @@ export function MotionRoot({ viewLabel }: { viewLabel: string }) {
     const scan = () => {
       document.querySelectorAll("[data-reveal]:not(.is-in), [data-stagger]:not(.is-in)").forEach((el) => {
         if (el.hasAttribute("data-stagger"))
-          Array.from(el.children).forEach((c, i) => (c as HTMLElement).style.setProperty("--i", String(i)));
+          Array.from(el.children).forEach((c, i) => {
+            const st = (c as HTMLElement).style;
+            if (!st.getPropertyValue("--i")) st.setProperty("--i", String(i));
+          });
         if (reduced) return el.classList.add("is-in");
         const clipped = el.matches('[data-reveal="curtain"], [data-reveal="mask"]');
         const target = (clipped && el.parentElement) || el;
@@ -49,8 +52,15 @@ export function MotionRoot({ viewLabel }: { viewLabel: string }) {
         }
       });
     };
-    scan();
-    const mo = new MutationObserver(scan);
+    // Wait for React to hydrate before touching the markup (classes added earlier cause hydration warnings);
+    // streamed content is scanned a beat after it lands.
+    let pending = 0;
+    const later = () => {
+      clearTimeout(pending);
+      pending = window.setTimeout(scan, 220);
+    };
+    later();
+    const mo = new MutationObserver(later);
     mo.observe(document.body, { childList: true, subtree: true });
 
     let raf = 0;
@@ -71,6 +81,7 @@ export function MotionRoot({ viewLabel }: { viewLabel: string }) {
       raf = requestAnimationFrame(tick);
       const refresh = setInterval(() => (items = layers()), 1500);
       return () => {
+        clearTimeout(pending);
         io.disconnect();
         mo.disconnect();
         cancelAnimationFrame(raf);

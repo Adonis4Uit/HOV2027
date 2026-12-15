@@ -195,7 +195,7 @@ async function onEvent(event: string, ref: string) {
     const locale = pickLocale(n.locale);
     const unsub = `${SITE}/${locale}/unsubscribe?t=${n.token}`;
     // One-click unsubscribe (RFC 8058): Gmail and Apple Mail show their own "Unsubscribe" button.
-    const headers = { "List-Unsubscribe": `<${SITE}/api/unsubscribe?t=${n.token}>, <mailto:hello@houseofvenus.pl?subject=unsubscribe>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" };
+    const headers = { "List-Unsubscribe": `<${SITE}/api/unsubscribe?t=${n.token}>, <mailto:hov@houseofvenus.pl?subject=unsubscribe>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" };
     return send({ kind, to: n.email, locale, vars: { unsub }, ref, headers });
   }
 

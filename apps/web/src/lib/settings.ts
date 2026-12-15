@@ -74,7 +74,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   maintenance: { enabled: false },
   decksLimit: 3,
   floatDock: DOCK_DEFAULT,
-  contact: { email: "hello@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "", pinterest: "", tiktok: "", facebook: "", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
+  contact: { email: "hov@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "https://www.instagram.com/houseofvenus.pl", pinterest: "", tiktok: "https://www.tiktok.com/@houseofvenus.pl", facebook: "https://www.instagram.com/houseofvenus.pl", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
 };
 
 /** Site-wide switches, read on the server (cached, refreshed when the admin saves). */

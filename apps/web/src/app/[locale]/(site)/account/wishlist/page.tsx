@@ -6,6 +6,8 @@ import { Link } from "@/i18n/navigation";
 import { fromRow } from "@/lib/catalog";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { getSession } from "@/lib/supabase/server";
+import { getUiMedia } from "@/lib/site-media";
+import Image from "next/image";
 
 export default async function WishlistPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -22,6 +24,7 @@ export default async function WishlistPage({ params }: { params: Promise<{ local
   if (!items.length)
     return (
       <div className="border border-dashed border-hairline p-12 text-center">
+        <span className="relative mx-auto mb-6 block h-40 w-40 overflow-hidden rounded-full ring-1 ring-hairline"><Image src={(await getUiMedia())["empty.wishlist"]!} alt="" fill sizes="160px" className="object-cover" /></span>
         <p className="font-display text-2xl italic">{t("wishlistEmpty")}</p>
         <Link href="/shop" className="mt-6 inline-block border-b border-ink pb-1 text-[11px] tracking-[0.24em] uppercase">{t("orders.browse")}</Link>
       </div>

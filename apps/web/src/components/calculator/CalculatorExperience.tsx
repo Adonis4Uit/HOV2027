@@ -28,7 +28,7 @@ const ELEMENTS: Element[] = ["fire", "earth", "air", "water"];
 const ELEMENT_HUE: Record<Element, string> = { fire: "#B4472E", earth: "#A8834F", air: "#9DB0C3", water: "#7D5A74" };
 const TODAY = new Date().toISOString().slice(0, 10);
 
-export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PORTRAITS }: { initial: Initial; initialCity: CityOption | null; portraits: Record<string, StaticImageData | string> }) {
+export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PORTRAITS, cover }: { initial: Initial; initialCity: CityOption | null; portraits: Record<string, StaticImageData | string>; cover?: string }) {
   const t = useTranslations("Calculator");
   const ts = useTranslations("Signs");
   const tsIn = useTranslations("SignsIn");
@@ -134,7 +134,13 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
   return (
     <>
       {/* ——— Intro and form ——— */}
-      <section className="relative overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
+      <section className="relative isolate overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
+        {cover && (
+          <div aria-hidden className="absolute inset-0 -z-10">
+            <Image src={cover} alt="" fill preload sizes="100vw" className="hov-kenburns object-cover opacity-35" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0D] via-[#0C0B0D]/75 to-[#0C0B0D]/40" />
+          </div>
+        )}
         <CosmicBackdrop wheel="none" tone="plum" />
         <div className="pointer-events-none absolute bottom-6 left-[-6%] hidden w-[46%] text-[#EDE6DA] opacity-70 lg:block" aria-hidden>
           <Orbits label aspect="aspect-[3/2]" />

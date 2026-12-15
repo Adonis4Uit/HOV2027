@@ -7,6 +7,8 @@ import { ReadingOrder } from "@/components/readings/ReadingOrder";
 import { ArcanumCard } from "@/components/matrix/ArcanumCard";
 import { getSettings, toEur, type ReadingKind, sectionOn } from "@/lib/settings";
 import { pickLang } from "@/lib/tarot";
+import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
+import { getSiteImages } from "@/lib/site-media";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -27,25 +29,17 @@ export default async function ReadingsPage({ params, searchParams }: { params: P
   const money = Object.fromEntries(
     (Object.keys(s.readingPrices) as ReadingKind[]).flatMap((k) => (["PLN", "EUR"] as const).map((c) => [`${k}-${c}`, fmt.number(c === "EUR" ? toEur(s.readingPrices[k].PLN, s.fx.eur_pln) : s.readingPrices[k].PLN, { style: "currency", currency: c, maximumFractionDigits: 0 })])),
   );
+  const heroImg = (await getSiteImages()).pages;
   return (
     <>
-      <header className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-6 pt-16 pb-20 md:pt-24 lg:grid-cols-[1fr_auto]">
-        <div>
-          <p className="hov-rise text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>
-          <h1 className="mt-6 font-display text-[clamp(3rem,7vw,6.5rem)] leading-[0.9] tracking-[-0.03em]">
-            <span className="hov-mask"><span>{t("title1")}</span></span>{" "}
-            <span className="hov-mask [--d:160ms]"><em className="font-normal text-plum dark:text-gold">{t("title2")}</em></span>
-          </h1>
-          <p className="hov-rise mt-8 max-w-2xl text-[16px] leading-relaxed text-muted [animation-delay:300ms]">{t("lead")}</p>
-        </div>
-        <div className="hidden gap-4 lg:flex">
+      <PageHero image={heroImg.readings} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-20"
+        aside={<div className="flex gap-4">
           {[2, 3, 17].map((n, i) => (
             <div key={n} className="w-[150px]" style={{ transform: `rotate(${(i - 1) * 6}deg) translateY(${i === 1 ? -16 : 0}px)` }}>
               <ArcanumCard a={arcanum(n)} lang={lang} sizes="150px" />
             </div>
           ))}
-        </div>
-      </header>
+        </div>} />
       <section className="mx-auto max-w-[1440px] px-6">
         <Suspense>
           <ReadingOrder prices={s.readingPrices} payment={s.payment} money={money} initialKind={(["matrix", "astral", "numerology", "complete"].includes(kind ?? "") ? kind : "complete") as ReadingKind} />

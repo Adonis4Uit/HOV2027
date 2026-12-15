@@ -13,6 +13,7 @@ import { ARCANA, pickLang } from "@/lib/tarot";
 import { upcomingIngresses, venusNow } from "@/lib/transit";
 import { AffinityWheel } from "./AffinityWheel";
 import { YourVenusBanner } from "./YourVenusBanner";
+import { getUiMedia } from "@/lib/site-media";
 
 const MODALITY: Record<Sign, "cardinal" | "fixed" | "mutable"> = {
   aries: "cardinal", cancer: "cardinal", libra: "cardinal", capricorn: "cardinal",
@@ -37,7 +38,7 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
   const tc = await getTranslations("Calculator");
   const tPage = await getTranslations("SignPage");
   const fmt = await getFormatter();
-  const { sections } = await getSettings();
+  const [{ sections }, ui] = await Promise.all([getSettings(), getUiMedia()]);
   const lang = pickLang(locale);
   const names = Object.fromEntries(SIGNS.map((s) => [s, ts(s)])) as Record<Sign, string>;
   const el = ELEMENT_OF[sign];
@@ -72,9 +73,9 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("glanceKicker")}</p>
         <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden border border-hairline bg-hairline sm:grid-cols-3 lg:grid-cols-6" data-stagger>
           {[
-            [t("element"), tc(`elements.${el}`), <Icon key="e" name={el} className="h-6 w-6 text-gold" />],
+            [t("element"), tc(`elements.${el}`), ui[`element.${el}`] ? <span key="e" className="relative block h-12 w-12"><Image src={ui[`element.${el}`]!} alt="" fill sizes="48px" className="object-contain" /></span> : <Icon key="e" name={el} className="h-6 w-6 text-gold" />],
             [t("modality"), t(`modalities.${MODALITY[sign]}.title`), <span key="m" className="font-display text-2xl text-gold italic">{MODALITY[sign] === "cardinal" ? "↗" : MODALITY[sign] === "fixed" ? "◆" : "∞"}</span>],
-            [t("ruler"), RULER[sign].map((r) => t(`planets.${r}`)).join(" · "), <Icon key="r" name={RULER[sign][0] === "venus" ? "venus" : RULER[sign][0] === "moon" ? "moon" : RULER[sign][0] === "sun" ? "sun" : "star"} className="h-6 w-6 text-gold" />],
+            [t("ruler"), RULER[sign].map((r) => t(`planets.${r}`)).join(" · "), ui[`planet.${RULER[sign][0]}`] ? <span key="r" className="relative block h-12 w-12"><Image src={ui[`planet.${RULER[sign][0]}`]!} alt="" fill sizes="48px" className="object-contain" /></span> : <Icon key="r" name={RULER[sign][0] === "venus" ? "venus" : RULER[sign][0] === "moon" ? "moon" : RULER[sign][0] === "sun" ? "sun" : "star"} className="h-6 w-6 text-gold" />],
             [t("opposite"), names[opposite], <SignGlyph key="o" sign={opposite} className="h-6 w-6 text-gold" />],
             [t("dignity"), t(`dignities.${dignity}`), <Icon key="d" name="venus" className={dignity === "domicile" || dignity === "exaltation" ? "h-6 w-6 text-gold" : "h-6 w-6 text-muted"} />],
             [t("palette"), pal.join(" "), <span key="p" className="flex">{pal.map((c) => <span key={c} className="-ml-1 h-6 w-6 rounded-full ring-2 ring-bg first:ml-0" style={{ background: c }} />)}</span>],
@@ -122,7 +123,7 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("compatKicker")}</p>
         <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.4rem)] leading-none" data-reveal="mask">{t("compatTitle")}</h2>
         <div className="mt-10">
-          <AffinityWheel sign={sign} harmony={harmony} complement={complement} opposite={opposite} names={names} labels={{ harmony: t("harmony"), complement: t("complement"), magnetic: t("magnetic"), hint: tPage("wheelHint") }} />
+          <AffinityWheel sign={sign} harmony={harmony} complement={complement} opposite={opposite} names={names} labels={{ harmony: t("harmony"), complement: t("complement"), magnetic: t("magnetic"), hint: tPage("wheelHint"), hintTouch: tPage("wheelHintTouch"), open: tPage("wheelOpen") }} />
         </div>
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
           {[

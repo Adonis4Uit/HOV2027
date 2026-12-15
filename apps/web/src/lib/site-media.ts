@@ -1,14 +1,32 @@
+import { cache } from "react";
 import type { StaticImageData } from "next/image";
-import { ATELIER_IMAGES, GUIDE_LOOKS, GUIDE_STILLS, ORACLE_CARDS } from "./imagery";
+import { ATELIER_IMAGES, DROP_CAPSULES, GUIDE_LOOKS, GUIDE_STILLS, ORACLE_CARDS } from "./imagery";
 import { EMBLEMS } from "./emblems";
 import { MEDIA, VENUS_PORTRAITS } from "./media";
 import { createPublicClient } from "./supabase/public";
 
 export type Img = StaticImageData | string;
+/** Generated editorial images kept in Storage (bucket media, folder gen/), imported with the hov-import function. */
+const GEN = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen";
+export const PAGE_HERO_KEYS = ["astrology", "matrix", "numerology", "tarot", "readings", "gifts", "scanner", "drops", "shop", "journal", "auth", "mirror", "social", "calculator", "account", "checkout", "newsletter", "venus", "warsaw"] as const;
+export const PLANET_KEYS = ["venus", "mars", "mercury", "sun", "moon", "jupiter", "saturn", "earth", "ascendant"] as const;
+export const NUMBER_KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "11", "22", "33"] as const;
+export const MOON_KEYS = ["0", "1", "2", "3", "4", "5", "6", "7"] as const;
+export const ELEMENT_KEYS = ["fire", "earth", "air", "water"] as const;
+export const KIND_KEYS = ["complete", "matrix", "astral", "numerology"] as const;
+export const EMPTY_KEYS = ["bag", "wishlist", "orders"] as const;
+export const DECOR_KEYS = ["venus-pendant", "voucher"] as const;
+export const PURPOSE_KEYS = ["sky", "earth", "personal", "male", "female", "social", "spiritual"] as const;
+export const GUIDE_KEYS = ["glossary", "sizes", "care"] as const;
+export type PageHeroKey = (typeof PAGE_HERO_KEYS)[number];
+export type PlanetKey = (typeof PLANET_KEYS)[number];
+const MOON_LABELS = ["new moon", "waxing crescent", "first quarter", "waxing gibbous", "full moon", "waning gibbous", "last quarter", "waning crescent"];
+const gen = (folder: string, k: string) => `${GEN}/${folder}/${k}.png`;
+
 export const SIGN_KEYS = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"] as const;
 
 /** Every replaceable image of the site: its key, its group in the dashboard and the built-in original. */
-export const MEDIA_SLOTS: { group: string; key: string; label: string; original: StaticImageData }[] = [
+export const MEDIA_SLOTS: { group: string; key: string; label: string; original: Img }[] = [
   { group: "home", key: "hero", label: "Hero", original: MEDIA.hero.src },
   ...(["repair", "fitting", "archive", "packaging"] as const).map((k) => ({ group: "atelier", key: `atelier.${k}`, label: k, original: ATELIER_IMAGES[k] })),
   ...SIGN_KEYS.map((s) => ({ group: "portraits", key: `portrait.${s}`, label: s, original: VENUS_PORTRAITS[s]! })),
@@ -16,7 +34,34 @@ export const MEDIA_SLOTS: { group: string; key: string; label: string; original:
   ...SIGN_KEYS.map((s) => ({ group: "stills", key: `still.${s}`, label: s, original: GUIDE_STILLS[s]! })),
   ...SIGN_KEYS.map((s) => ({ group: "oracle", key: `oracle.${s}`, label: s, original: ORACLE_CARDS[s]! })),
   ...SIGN_KEYS.map((s) => ({ group: "emblems", key: `emblem.${s}`, label: s, original: EMBLEMS[s] })),
+  ...PAGE_HERO_KEYS.map((k) => ({ group: "pages", key: `page.${k}`, label: k, original: gen("hero", k) })),
+  ...PLANET_KEYS.map((k) => ({ group: "planets", key: `planet.${k}`, label: k, original: gen("planets", k) })),
+  ...PURPOSE_KEYS.map((k) => ({ group: "purposes", key: `purpose.${k}`, label: k, original: gen("readings", k) })),
+  ...GUIDE_KEYS.map((k) => ({ group: "guides", key: `guide.${k}`, label: k, original: gen("journal", k) })),
+  ...SIGN_KEYS.map((s) => ({ group: "drops", key: `drop.${s}`, label: s, original: (DROP_CAPSULES[s] ?? gen("drops", s)) as Img })),
+  ...NUMBER_KEYS.map((k) => ({ group: "numbers", key: `number.${k}`, label: k, original: gen("numbers", k) })),
+  ...MOON_KEYS.map((k) => ({ group: "moon", key: `moon.${k}`, label: MOON_LABELS[Number(k)]!, original: gen("moon", k) })),
+  ...ELEMENT_KEYS.map((k) => ({ group: "elements", key: `element.${k}`, label: k, original: gen("elements", k) })),
+  ...KIND_KEYS.map((k) => ({ group: "kinds", key: `kind.${k}`, label: k, original: gen("readings", `kind-${k}`) })),
+  ...EMPTY_KEYS.map((k) => ({ group: "empty", key: `empty.${k}`, label: k, original: gen("empty", k) })),
+  ...DECOR_KEYS.map((k) => ({ group: "decor", key: `decor.${k}`, label: k, original: k === "voucher" ? gen("gifts", k) : gen("planets", k) })),
 ];
+
+/** Small decorative pictures (medallions, moon phases, empty states…) for client components, keyed like "number.7". */
+export async function getUiMedia(): Promise<Record<string, string>> {
+  const o = await getMediaOverrides();
+  const out: Record<string, string> = {};
+  const put = (prefix: string, keys: readonly string[], folder: string, file = (k: string) => k) => keys.forEach((k) => (out[`${prefix}.${k}`] = o[`${prefix}.${k}`] || gen(folder, file(k))));
+  put("planet", PLANET_KEYS, "planets");
+  put("number", NUMBER_KEYS, "numbers");
+  put("moon", MOON_KEYS, "moon");
+  put("element", ELEMENT_KEYS, "elements");
+  put("kind", KIND_KEYS, "readings", (k) => `kind-${k}`);
+  put("empty", EMPTY_KEYS, "empty");
+  out["decor.venus-pendant"] = o["decor.venus-pendant"] || gen("planets", "venus-pendant");
+  out["decor.voucher"] = o["decor.voucher"] || gen("gifts", "voucher");
+  return out;
+}
 
 /** Replaced emblems only (sign → URL), for client components through SiteUi. */
 export async function getEmblemOverrides(): Promise<Record<string, string>> {
@@ -24,14 +69,14 @@ export async function getEmblemOverrides(): Promise<Record<string, string>> {
   return Object.fromEntries(SIGN_KEYS.filter((s) => o[`emblem.${s}`]).map((s) => [s, o[`emblem.${s}`]!]));
 }
 
-export async function getMediaOverrides(): Promise<Record<string, string>> {
+export const getMediaOverrides = cache(async function getMediaOverrides(): Promise<Record<string, string>> {
   try {
     const { data } = await createPublicClient().from("site_media").select("key, url");
     return Object.fromEntries((data ?? []).map((r) => [r.key, r.url]));
   } catch {
     return {};
   }
-}
+});
 
 /** The site's editorial images with the dashboard's replacements applied. */
 export async function getSiteImages() {
@@ -46,6 +91,11 @@ export async function getSiteImages() {
     stills: bySign("still", GUIDE_STILLS),
     oracle: bySign("oracle", ORACLE_CARDS),
     emblems: bySign("emblem", EMBLEMS),
+    pages: Object.fromEntries(PAGE_HERO_KEYS.map((k) => [k, o[`page.${k}`] || gen("hero", k)])) as Record<PageHeroKey, string>,
+    planets: Object.fromEntries(PLANET_KEYS.map((k) => [k, o[`planet.${k}`] || gen("planets", k)])) as Record<PlanetKey, string>,
+    purposes: Object.fromEntries(PURPOSE_KEYS.map((k) => [k, o[`purpose.${k}`] || gen("readings", k)])) as Record<(typeof PURPOSE_KEYS)[number], string>,
+    drops: Object.fromEntries(SIGN_KEYS.map((k) => [k, (o[`drop.${k}`] || DROP_CAPSULES[k] || gen("drops", k)) as Img])) as Record<(typeof SIGN_KEYS)[number], Img>,
+    guides: Object.fromEntries(GUIDE_KEYS.map((k) => [k, o[`guide.${k}`] || gen("journal", k)])) as Record<(typeof GUIDE_KEYS)[number], string>,
     atelier: {
       repair: (o["atelier.repair"] || ATELIER_IMAGES.repair) as Img,
       fitting: (o["atelier.fitting"] || ATELIER_IMAGES.fitting) as Img,
