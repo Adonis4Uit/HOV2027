@@ -328,9 +328,15 @@ At the end of every session update this file + push, and send the owner an Itali
     "No posts yet"); Instagram add without cover is a normal success message.
   - Errors: branded `(site)/error.tsx` (reloads once by itself on a stale chunk after a deploy) + `/api/client-error` →
     table `client_errors` (RLS: anyone inserts, staff read/delete). Check it when a page "couldn't load".
-  - `/api/ping` for a keep-awake job: Hostinger stops the Node app after 300 s without requests (cold starts). A pg_cron
-    job hitting it every 4 min needs the owner's OK (not created yet).
+  - `/api/ping` + pg_cron job `hov-keep-awake` (every 4 min, `net.http_get`) approved by the owner and created: Hostinger
+    stops the Node app after 300 s without requests, so first visits were cold starts.
   - Texts: brand kickers translated (pl/it), aria-labels translated (namespace `A11y`), new namespaces ArticleTools, SkyIcs,
     VenusVisit, YourDay, GiftReading, ErrorPage + keys in Salon, Share, MoonCal, Calculator.result, Shop.product, Matrix.
-  - Next: /hovapp (astrology web app, base of the future APK) and the 3D mannequin try-on page — see the owner's request
-    of 15/12 20:35; approach to be agreed.
+  - Next — owner's decisions of 15/12 (20:35–20:50):
+    - `/hovapp`: a full interactive astrology web app (Venus signs and how to dress them, astrology, numerology, tarot,
+      wardrobe scanner, self scanner with user data…), visually stunning, the base of the future APK. Paid: single
+      readings, a Premium subscription AND credit packs. Payments: Stripe + Przelewy24 + manual transfer/BLIK (keys only
+      as Hostinger env / Supabase secrets, never in chat or code).
+    - 3D mannequin try-on page (name to choose; also inside /hovapp): HYBRID — interactive 3D mannequin (male/female,
+      skin/colour variants, rotate, poses) + photorealistic AI renders of each piece worn, generated in admin from the
+      packshots when a piece is uploaded (Higgsfield, cheap models first; visitors don't spend credits).
