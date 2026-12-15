@@ -296,3 +296,38 @@ At the end of every session update this file + push, and send the owner an Itali
   - Account › My astral profile: birthday countdown, solar return, arcanum of the coming year. About: timeline + FAQ.
     Footer: Moon phase + Venus sign chip. Home blocks `weekAhead`, `venusNow`, `quiz` (switch/order in Admin › Sections).
   - All texts in messages (Admin › Texts); 12 new images in `decor.*` (Admin › Images), see docs/media/generated.md.
+- Session 7 (15/12 night, commit c7323a6) — round 2 + owner's screenshots:
+  - Journal post tools (`components/journal/ArticleTools.tsx`): save (localStorage `hov.journal.saved`, "Saved" chip in
+    JournalBrowser), listen (speechSynthesis in the page language), text size A−/A+ (`hov.journal.size`).
+  - Sky calendar feed `/api/sky-ics?locale=pl|en|it` (new/full moons with sign, Venus ingresses, next Mercury/Venus/Mars
+    retrogrades, ~1 year); button "Add moons to my calendar" in MoonCalendar. `components/ui/AddToCalendar.tsx` (client
+    .ics) on Drops and on the Venus sign page (`components/venus/VenusVisit.tsx`: "Venus is here until…/returns on…",
+    `venusVisit()` in `lib/sky.ts`).
+  - Calculator: passport as a 1080×1350 PNG (`calculator/PassportImage.tsx`, canvas; share sheet on phones), link to
+    Venus compatibility (`/venus#compat`); signed-in (or remembered) birth data now computes the passport + dossier at
+    once; `/calculator#dossier` scrolls to the dossier (used by "My style dossier" on /astrology).
+  - Account overview: "Your day" (`components/account/YourDay.tsx`: Moon sign vs your Venus, phase, personal day).
+  - Gifts page: "Gift a reading" band (`components/gifts/GiftReading.tsx`, image slot `decor.voucher`) → `/readings?for=other`
+    opens ReadingOrder in "someone else" mode without the buyer's birth data.
+  - Empty bag shows recently seen pieces (`RecentMini`); 404 has a search field (`SearchField`); product page "Ask about
+    this piece" (mailto to contact e-mail); Matrix "Print or save PDF" (`components/ui/PrintButton.tsx`, prints only
+    `[data-print-area]`).
+  - Salon room (`salon/[slug]/page.tsx`): posts heading + count first, 5 per page (`components/salon/ThreadPager.tsx`,
+    animated pages, `?p=`), "Write a post" button → composer at the bottom (`#write`); excerpt no longer repeats a title
+    made from the first words.
+  - Armillary rewritten (`components/sky/Armillary.tsx`): two canvases with real perspective (rings pass behind/in front),
+    sign tokens facing the viewer, glowing violet/bordeaux Venus with gold ♀ at the centre, dashed ray to Venus's sign.
+  - Matrix ribbon: taps use the browser click (tolerant), the zoomed card is no longer clipped, the black "Open" pill is
+    replaced by a gold "Open · IV ↗" line; phone arrows off by default, switch "ribbonArrows" in Admin › Sections ›
+    Floating buttons (`settings.float_dock.ribbonArrows`).
+  - Account strip and all strips: the current tab moves only if hidden, landing at the strip's left padding.
+  - Social: the "add a link in Admin" hint only for staff; Admin › Social list refreshes after adding a link (was stuck on
+    "No posts yet"); Instagram add without cover is a normal success message.
+  - Errors: branded `(site)/error.tsx` (reloads once by itself on a stale chunk after a deploy) + `/api/client-error` →
+    table `client_errors` (RLS: anyone inserts, staff read/delete). Check it when a page "couldn't load".
+  - `/api/ping` for a keep-awake job: Hostinger stops the Node app after 300 s without requests (cold starts). A pg_cron
+    job hitting it every 4 min needs the owner's OK (not created yet).
+  - Texts: brand kickers translated (pl/it), aria-labels translated (namespace `A11y`), new namespaces ArticleTools, SkyIcs,
+    VenusVisit, YourDay, GiftReading, ErrorPage + keys in Salon, Share, MoonCal, Calculator.result, Shop.product, Matrix.
+  - Next: /hovapp (astrology web app, base of the future APK) and the 3D mannequin try-on page — see the owner's request
+    of 15/12 20:35; approach to be agreed.
