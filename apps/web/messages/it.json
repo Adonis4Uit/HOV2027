@@ -2387,7 +2387,21 @@
     "private": "Questa pagina è privata.",
     "you": "Tu",
     "edit_page": "Modifica la mia pagina",
-    "rules": "Regole della casa: gentilezza, niente spam, niente dati personali altrui. I moderatori possono nascondere o rimuovere i messaggi."
+    "rules": "Regole della casa: gentilezza, niente spam, niente dati personali altrui. I moderatori possono nascondere o rimuovere i messaggi.",
+    "sayHello": "Presentati",
+    "helloLead": "Nuova persona qui? Presentati: chi sei, la tua Venere, cosa ami indossare.",
+    "sky": "Il tuo cielo",
+    "skyOf": "Cielo",
+    "sun": "Sole",
+    "moon": "Luna",
+    "venus": "Venere",
+    "asc": "Ascendente",
+    "calc": "Calcola il tuo tema",
+    "free": "Disponibile",
+    "taken": "Già preso",
+    "editNames": "Modifica nomi",
+    "open": "Entra",
+    "lastIn": "Ultima"
   },
   "Community": {
     "title": "La mia pagina nel Salotto",
@@ -2409,7 +2423,8 @@
     "send": "Invia",
     "writeMsg": "Scrivi un messaggio…",
     "pick": "Scegli",
-    "needPage": "Crea prima la tua pagina nel Salotto."
+    "needPage": "Crea prima la tua pagina nel Salotto.",
+    "showSigns": "Mostra i miei segni (Sole, Luna, Venere, Ascendente)"
   },
   "Reviews": {
     "kicker": "Recensioni",

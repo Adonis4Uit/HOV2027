@@ -1,8 +1,9 @@
 import { createClient } from "./supabase/server";
 
 /** The Salon: forum, public member pages, walls, messages and reviews. Reads go through RLS with the visitor's session. */
-export type Member = { id: string; handle: string; display_name: string; bio: string | null; avatar_url: string | null; cover_url: string | null; venus_sign: string | null; visible: boolean; banned: boolean; show_purchases: boolean; created_at: string };
-export type Category = { id: string; slug: string; name: Record<string, string>; description: Record<string, string>; icon: string | null; sort: number; visible: boolean; locked: boolean };
+export type Member = { id: string; handle: string; display_name: string; bio: string | null; avatar_url: string | null; cover_url: string | null; venus_sign: string | null; visible: boolean; banned: boolean; show_purchases: boolean; show_signs?: boolean; created_at: string };
+export type Category = { id: string; slug: string; name: Record<string, string>; description: Record<string, string>; icon: string | null; image?: string | null; sort: number; visible: boolean; locked: boolean };
+export type Signs = { sun: string | null; moon: string | null; venus: string | null; ascendant: string | null; element: string | null };
 export type Thread = { id: string; category_id: string; author_id: string; title: string; body: string; pinned: boolean; locked: boolean; hidden: boolean; reply_count: number; last_post_at: string; created_at: string; edited_at: string | null; author?: Pick<Member, "handle" | "display_name" | "avatar_url" | "venus_sign"> | null };
 export type Post = { id: string; thread_id: string; author_id: string; body: string; hidden: boolean; created_at: string; edited_at: string | null; author?: Thread["author"] };
 export type Review = { id: string; author_id: string | null; product_id: string | null; rating: number; title: string | null; body: string | null; status: string; verified: boolean; reply: string | null; created_at: string; is_sample: boolean; sample_name: string | null; sample_sign: string | null; featured: boolean };

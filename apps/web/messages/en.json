@@ -2387,7 +2387,21 @@
     "private": "This page is private.",
     "you": "You",
     "edit_page": "Edit my page",
-    "rules": "House rules: kindness, no spam, no personal data of others. Moderators may hide or remove posts."
+    "rules": "House rules: kindness, no spam, no personal data of others. Moderators may hide or remove posts.",
+    "sayHello": "Say hello",
+    "helloLead": "New here? Introduce yourself: who you are, your Venus, what you love to wear.",
+    "sky": "Your sky",
+    "skyOf": "Sky",
+    "sun": "Sun",
+    "moon": "Moon",
+    "venus": "Venus",
+    "asc": "Ascendant",
+    "calc": "Calculate your chart",
+    "free": "Available",
+    "taken": "Taken",
+    "editNames": "Edit names",
+    "open": "Enter",
+    "lastIn": "Latest"
   },
   "Community": {
     "title": "My Salon page",
@@ -2409,7 +2423,8 @@
     "send": "Send",
     "writeMsg": "Write a message…",
     "pick": "Choose",
-    "needPage": "Create your Salon page first."
+    "needPage": "Create your Salon page first.",
+    "showSigns": "Show my signs (Sun, Moon, Venus, Ascendant)"
   },
   "Reviews": {
     "kicker": "Reviews",

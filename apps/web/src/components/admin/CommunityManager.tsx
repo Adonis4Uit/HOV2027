@@ -186,10 +186,11 @@ function Rooms({ rooms, t, run }: { rooms: Category[]; t: (k: K) => string; run:
           <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
             <input value={c.slug} onChange={(e) => upd(i, { slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-") })} className={cn(inputClass, "w-40 font-mono")} />
             <input value={c.icon ?? ""} onChange={(e) => upd(i, { icon: e.target.value })} placeholder="icon" className={cn(inputClass, "w-28")} />
+            <input value={c.image ?? ""} onChange={(e) => upd(i, { image: e.target.value })} placeholder="image URL (Admin › Images › Library)" className={cn(inputClass, "min-w-[220px] flex-1")} />
             <input type="number" value={c.sort} onChange={(e) => upd(i, { sort: Number(e.target.value) })} className={cn(inputClass, "w-20")} />
             <label className="flex items-center gap-1.5"><input type="checkbox" checked={c.visible} onChange={(e) => upd(i, { visible: e.target.checked })} /> {t("visible")}</label>
             <label className="flex items-center gap-1.5"><input type="checkbox" checked={c.locked} onChange={(e) => upd(i, { locked: e.target.checked })} /> {t("locked")}</label>
-            <button type="button" className={cn(btnPrimary, "ml-auto h-9")} onClick={() => run(c.id.startsWith("new-") ? sb.from("forum_categories").insert({ slug: c.slug, name: c.name, description: c.description, icon: c.icon, sort: c.sort, visible: c.visible, locked: c.locked }) : sb.from("forum_categories").update({ slug: c.slug, name: c.name, description: c.description, icon: c.icon, sort: c.sort, visible: c.visible, locked: c.locked }).eq("id", c.id))}>{t("save")}</button>
+            <button type="button" className={cn(btnPrimary, "ml-auto h-9")} onClick={() => run(c.id.startsWith("new-") ? sb.from("forum_categories").insert({ slug: c.slug, name: c.name, description: c.description, icon: c.icon, image: c.image || null, sort: c.sort, visible: c.visible, locked: c.locked }) : sb.from("forum_categories").update({ slug: c.slug, name: c.name, description: c.description, icon: c.icon, image: c.image || null, sort: c.sort, visible: c.visible, locked: c.locked }).eq("id", c.id))}>{t("save")}</button>
             {!c.id.startsWith("new-") && <button type="button" className={cn(btnDanger, "h-9")} onClick={() => confirm(t("sure")) && run(sb.from("forum_categories").delete().eq("id", c.id))}>{t("del")}</button>}
           </div>
         </Card>

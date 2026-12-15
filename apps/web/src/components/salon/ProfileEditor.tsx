@@ -13,7 +13,7 @@ export function ProfileEditor({ m }: { m: Member }) {
   const ts = useTranslations("Salon");
   const router = useRouter();
   const sb = supabaseBrowser();
-  const [f, setF] = useState({ handle: m.handle, display_name: m.display_name, bio: m.bio ?? "", visible: m.visible, show_purchases: m.show_purchases, avatar_url: m.avatar_url, cover_url: m.cover_url });
+  const [f, setF] = useState({ handle: m.handle, display_name: m.display_name, bio: m.bio ?? "", visible: m.visible, show_purchases: m.show_purchases, show_signs: m.show_signs ?? true, avatar_url: m.avatar_url, cover_url: m.cover_url });
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
   const av = useRef<HTMLInputElement>(null);
@@ -70,6 +70,7 @@ export function ProfileEditor({ m }: { m: Member }) {
       </label>
       <div className="space-y-3 text-sm">
         <label className="flex items-center gap-3"><input type="checkbox" checked={f.visible} onChange={(e) => setF({ ...f, visible: e.target.checked })} /> {t("visible")}</label>
+        <label className="flex items-center gap-3"><input type="checkbox" checked={f.show_signs} onChange={(e) => setF({ ...f, show_signs: e.target.checked })} /> {t("showSigns")}</label>
         <label className="flex items-center gap-3"><input type="checkbox" checked={f.show_purchases} onChange={(e) => setF({ ...f, show_purchases: e.target.checked })} /> {t("showPurchases")}</label>
       </div>
       <div className="flex flex-wrap items-center gap-4">

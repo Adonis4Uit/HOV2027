@@ -2387,7 +2387,21 @@
     "private": "Ta strona jest prywatna.",
     "you": "Ty",
     "edit_page": "Edytuj moją stronę",
-    "rules": "Zasady domu: życzliwość, bez spamu, bez cudzych danych osobowych. Moderatorzy mogą ukrywać lub usuwać wpisy."
+    "rules": "Zasady domu: życzliwość, bez spamu, bez cudzych danych osobowych. Moderatorzy mogą ukrywać lub usuwać wpisy.",
+    "sayHello": "Przywitaj się",
+    "helloLead": "Pierwszy raz tutaj? Przedstaw się: kim jesteś, jaka jest Twoja Wenus, co kochasz nosić.",
+    "sky": "Twoje niebo",
+    "skyOf": "Niebo",
+    "sun": "Słońce",
+    "moon": "Księżyc",
+    "venus": "Wenus",
+    "asc": "Ascendent",
+    "calc": "Oblicz swój horoskop",
+    "free": "Wolna",
+    "taken": "Zajęta",
+    "editNames": "Edytuj nazwy",
+    "open": "Wejdź",
+    "lastIn": "Ostatnio"
   },
   "Community": {
     "title": "Moja strona w Salonie",
@@ -2409,7 +2423,8 @@
     "send": "Wyślij",
     "writeMsg": "Napisz wiadomość…",
     "pick": "Wybierz",
-    "needPage": "Najpierw utwórz swoją stronę w Salonie."
+    "needPage": "Najpierw utwórz swoją stronę w Salonie.",
+    "showSigns": "Pokaż moje znaki (Słońce, Księżyc, Wenus, Ascendent)"
   },
   "Reviews": {
     "kicker": "Opinie",

@@ -7,7 +7,9 @@ import { SalonJoin } from "@/components/salon/SalonJoin";
 import { PageHero } from "@/components/ui/PageHero";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
-import { me, tx, type Category, type Member, type Thread } from "@/lib/community";
+import { me, tx, type Category, type Member, type Signs, type Thread } from "@/lib/community";
+import Image from "next/image";
+import { SalonMe } from "@/components/salon/SalonMe";
 import { sectionOn } from "@/lib/settings";
 import { getSiteImages } from "@/lib/site-media";
 import type { Sign } from "@hov/astro/zodiac";
@@ -34,14 +36,16 @@ export default async function Salon({ params }: { params: Promise<{ locale: stri
   const { data: all } = await sb.from("forum_threads").select("category_id").eq("hidden", false).limit(2000);
   (all ?? []).forEach((r) => counts.set(r.category_id, (counts.get(r.category_id) ?? 0) + 1));
   const categories = (cats ?? []) as Category[];
+  const welcome = categories.find((c) => c.slug === "welcome");
+  const rooms = categories.filter((c) => c.slug !== "welcome");
+  const { data: sg } = member ? await sb.rpc("member_signs", { p_member: member.id }).maybeSingle() : { data: null };
+  const mySigns = (sg ?? { sun: null, moon: null, venus: null, ascendant: null, element: null }) as Signs;
   const threads = (latest ?? []) as unknown as Thread[];
   return (
     <>
       <PageHero image={imgs.pages.warsaw} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
         {member ? (
-          <Link href={`/u/${member.handle}`} className="inline-flex h-12 items-center gap-3 rounded-full bg-[#EDE6DA] py-1 pr-6 pl-1 text-[11px] tracking-[0.2em] text-[#0C0B0D] uppercase hover:bg-[#C9A46A]">
-            <Avatar src={member.avatar_url} name={member.display_name} size={40} /> {member.display_name}
-          </Link>
+          <SalonMe m={member} signs={mySigns} />
         ) : (
           <div className="w-full max-w-xl rounded-2xl border border-[#EDE6DA]/15 bg-[#0C0B0D]/55 p-5 backdrop-blur-md">
             <p className="mb-4 text-sm text-[#EDE6DA]/75">{t("joinLead")}</p>
@@ -55,19 +59,49 @@ export default async function Salon({ params }: { params: Promise<{ locale: stri
           <h2 className="font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]">{t("rooms")}</h2>
           {user && member && <span className="hidden text-[11px] text-muted md:block">{t("rules")}</span>}
         </div>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
-          {categories.map((c, i) => (
-            <Link key={c.id} href={`/salon/${c.slug}`} className="group relative overflow-hidden border border-hairline p-7 transition-all duration-500 hover:-translate-y-1 hover:border-gold hover:shadow-[0_30px_60px_-35px_rgba(0,0,0,.5)]" style={{ ["--i" as string]: i }}>
-              <span aria-hidden className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(201,164,106,.18),transparent_65%)] transition-transform duration-700 group-hover:scale-150" />
-              <span className="relative flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 text-gold transition-transform duration-700 group-hover:rotate-12"><Icon name={(c.icon ?? "star") as IconName} className="h-5 w-5" /></span>
-              <h3 className="relative mt-6 font-display text-3xl">{tx(c.name, locale)}</h3>
-              <p className="relative mt-2 text-sm leading-relaxed text-muted">{tx(c.description, locale)}</p>
-              <p className="relative mt-6 flex items-center justify-between text-[10px] tracking-[0.24em] text-muted uppercase">
-                <span>{counts.get(c.id) ?? 0} {t("threads")}{c.locked ? ` · ${t("locked")}` : ""}</span>
-                <span className="transition-transform duration-500 group-hover:translate-x-1">→</span>
-              </p>
-            </Link>
-          ))}
+        {welcome && (
+          <Link href={`/salon/${welcome.slug}`} className="group relative mt-10 block overflow-hidden rounded-3xl border border-gold/40 bg-bg transition-shadow duration-700 hover:shadow-[0_40px_90px_-45px_rgba(110,35,64,.6)]">
+            {welcome.image && (
+              <span aria-hidden className="absolute inset-y-0 right-0 w-full sm:w-2/3 [mask-image:linear-gradient(to_left,#000_35%,transparent)]">
+                <Image src={welcome.image} alt="" fill sizes="(min-width: 640px) 66vw, 100vw" className="object-cover transition-transform duration-[1600ms] ease-[var(--hov-ease)] group-hover:scale-105" />
+              </span>
+            )}
+            <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-bg via-bg/85 to-transparent sm:via-bg/70" />
+            <span className="relative flex flex-col gap-5 p-7 md:p-12">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold text-[#0C0B0D] shadow-[0_10px_30px_-10px_rgba(201,164,106,.9)] transition-transform duration-700 group-hover:rotate-12"><span className="font-display text-2xl">♀</span></span>
+              <span className="font-display text-[clamp(2.2rem,5vw,4rem)] leading-[0.95]">{tx(welcome.name, locale)}</span>
+              <span className="max-w-md text-[15px] leading-relaxed text-muted">{t("helloLead")}</span>
+              <span className="flex flex-wrap items-center gap-4">
+                <span className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-6 text-[10px] tracking-[0.24em] text-bg uppercase transition-colors group-hover:bg-plum">{t("sayHello")} →</span>
+                <span className="text-[10px] tracking-[0.24em] text-muted uppercase">{counts.get(welcome.id) ?? 0} {t("threads")}</span>
+              </span>
+            </span>
+          </Link>
+        )}
+        <div className="mt-6 grid gap-5 md:grid-cols-2" data-stagger>
+          {rooms.map((c, i) => {
+            const last = threads.find((th) => th.category_id === c.id);
+            return (
+              <Link key={c.id} href={`/salon/${c.slug}`} className="group relative min-h-[240px] overflow-hidden rounded-3xl border border-hairline bg-bg transition-all duration-700 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_30px_70px_-40px_rgba(0,0,0,.55)]" style={{ ["--i" as string]: i }}>
+                {c.image && (
+                  <span aria-hidden className="absolute inset-y-0 right-0 w-[72%] [mask-image:linear-gradient(to_left,#000_30%,transparent)]">
+                    <Image src={c.image} alt="" fill sizes="(min-width: 768px) 36vw, 72vw" className="object-cover opacity-90 saturate-[.85] transition-transform duration-[1600ms] ease-[var(--hov-ease)] group-hover:scale-110" />
+                  </span>
+                )}
+                <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-bg from-30% via-bg/75 to-transparent" />
+                <span className="relative flex h-full min-h-[240px] flex-col p-7">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 bg-bg/80 text-gold backdrop-blur transition-transform duration-700 group-hover:rotate-12"><Icon name={(c.icon ?? "star") as IconName} className="h-5 w-5" /></span>
+                  <span className="mt-5 max-w-[70%] font-display text-3xl leading-tight">{tx(c.name, locale)}</span>
+                  <span className="mt-2 max-w-[62%] text-sm leading-relaxed text-muted">{tx(c.description, locale)}</span>
+                  {last && <span className="mt-4 max-w-[62%] truncate text-[12px]"><span className="text-[9px] tracking-[0.2em] text-gold uppercase">{t("lastIn")} · </span>{last.title}</span>}
+                  <span className="mt-auto flex items-center justify-between pt-6 text-[10px] tracking-[0.24em] text-muted uppercase">
+                    <span>{counts.get(c.id) ?? 0} {t("threads")}{c.locked ? ` · ${t("locked")}` : ""}</span>
+                    <span className="inline-flex h-9 items-center gap-1.5 rounded-full bg-bg/85 px-4 text-ink backdrop-blur transition-all duration-500 group-hover:bg-ink group-hover:text-bg">{t("open")} →</span>
+                  </span>
+                </span>
+              </Link>
+            );
+          })}
         </div>
       </section>
 

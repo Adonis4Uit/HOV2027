@@ -7,7 +7,8 @@ import { Avatar, Stars } from "@/components/salon/Avatar";
 import { Composer } from "@/components/salon/Composer";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
-import { me, type Member } from "@/lib/community";
+import { me, type Member, type Signs } from "@/lib/community";
+import { SkyRow } from "@/components/salon/SkyRow";
 import { sectionOn } from "@/lib/settings";
 import { getSiteImages } from "@/lib/site-media";
 import type { Sign } from "@hov/astro/zodiac";
@@ -36,6 +37,7 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
     sb.from("reviews").select("id, rating, title, body, verified, created_at, product_id").eq("author_id", m.id).eq("status", "approved").order("created_at", { ascending: false }).limit(20),
     sb.rpc("member_purchases", { p_member: m.id }),
   ]);
+  const { data: sg } = await sb.rpc("member_signs", { p_member: m.id }).maybeSingle();
   const prodIds = [...new Set((reviews ?? []).map((r) => r.product_id).filter(Boolean))] as string[];
   const { data: prods } = prodIds.length ? await sb.from("products").select("id, slug, title").in("id", prodIds) : { data: [] };
   const sign = m.venus_sign as Sign | null;
@@ -73,6 +75,7 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
             {sign && <Link href={`/venus/${sign}`} className="inline-flex h-11 items-center border border-hairline px-4 text-[10px] tracking-[0.22em] uppercase hover:border-gold">♀ {tin(sign)}</Link>}
           </div>
         </div>
+        {sg ? <div className="mt-8 flex justify-center md:justify-start"><SkyRow signs={sg as Signs} /></div> : null}
         {m.bio && <p className="mx-auto mt-8 max-w-2xl text-center font-display text-2xl leading-snug italic md:mx-0 md:text-left">{m.bio}</p>}
 
         <nav className="hov-noscrollbar sticky top-[var(--hov-header-h)] z-20 -mx-6 mt-10 flex gap-2 overflow-x-auto border-y border-hairline bg-bg/95 px-6 py-3 backdrop-blur">
