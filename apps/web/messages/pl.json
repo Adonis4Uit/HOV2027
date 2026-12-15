@@ -119,7 +119,7 @@
       "city": "Miejsce urodzenia",
       "open": "Otwórz mój pełny paszport",
       "later": "Później",
-      "placeholder": "Zacznij pisać, np. Kraków",
+      "placeholder": "Zacznij pisać, np. Warszawa",
       "none": "Nie znaleziono miasta. Spróbuj nazwy angielskiej.",
       "hint": "Do Ascendentu i strefy czasowej dnia urodzin."
     },
@@ -138,7 +138,7 @@
     "atelier": {
       "kicker": "Atelier",
       "title": "Każda rzecz przechodzi przez nasze ręce",
-      "lead": "Sprawdzona, datowana, ręcznie naprawiona i zarchiwizowana w bibule w Krakowie, zanim do Ciebie trafi.",
+      "lead": "Sprawdzona, datowana, ręcznie naprawiona i zarchiwizowana w bibule w Warszawie, zanim do Ciebie trafi.",
       "cta": "Zajrzyj do Atelier"
     },
     "oracleTrio": {
@@ -210,7 +210,7 @@
     "readings": "Pełne odczyty",
     "account": "Moje konto",
     "motto": "Słońce to to, kim jesteś. Wenus to to, co kochasz nosić.",
-    "place": "Kraków · od 2026",
+    "place": "Warszawa · od 2026",
     "signature": "Vintage 1 of 1 · czytane z twojego nieba",
     "matrixCta": "Odczytaj swoją matrycę",
     "payments": "Akceptowane metody płatności",
@@ -258,7 +258,7 @@
       "timeUnknown": "Nie znam godziny",
       "timeHint": "Dodaj godzinę i miasto, aby poznać Ascendent: to, jak świat widzi Cię najpierw.",
       "city": "Miejsce urodzenia",
-      "cityPlaceholder": "Zacznij pisać, np. Kraków",
+      "cityPlaceholder": "Zacznij pisać, np. Warszawa",
       "cityNone": "Nie znaleziono miasta. Spróbuj nazwy angielskiej albo większego miasta w pobliżu.",
       "cityHint": "Potrzebne do Ascendentu i strefy czasowej dnia Twoich urodzin.",
       "name": "Imię w paszporcie",
@@ -457,7 +457,7 @@
       "era": "Epoka",
       "origin": "Pochodzenie",
       "care": "Pielęgnacja",
-      "careText": "Tylko profesjonalne czyszczenie chemiczne. Przechowywane w bezkwasowej bibule w naszym atelier w Krakowie.",
+      "careText": "Tylko profesjonalne czyszczenie chemiczne. Przechowywane w bezkwasowej bibule w naszym atelier w Warszawie.",
       "shipping": "Dostawa i zwroty",
       "shippingText": "Ubezpieczona dostawa w Polsce i UE w 2–5 dni, w ozdobnym opakowaniu. Zwroty do 14 dni.",
       "authenticity": "Autentyczność",
@@ -601,7 +601,7 @@
     "kicker": "Atelier",
     "title1": "Gdzie każdą rzecz",
     "title2": "czytamy dwa razy.",
-    "lead": "Raz dla jej historii, raz dla nieba, do którego należy. Nasze krakowskie atelier sprawdza, datuje, naprawia i archiwizuje każde 1 of 1, zanim trafi do sprzedaży.",
+    "lead": "Raz dla jej historii, raz dla nieba, do którego należy. Nasze warszawskie atelier sprawdza, datuje, naprawia i archiwizuje każde 1 of 1, zanim trafi do sprzedaży.",
     "steps": [
       {
         "title": "Poszukiwania",
@@ -906,7 +906,7 @@
       },
       "pickup": {
         "title": "Odbiór w atelier",
-        "note": "Kraków, po umówieniu"
+        "note": "Warszawa, po umówieniu"
       }
     },
     "fields": {

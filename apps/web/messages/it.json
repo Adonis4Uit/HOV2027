@@ -119,7 +119,7 @@
       "city": "Città di nascita",
       "open": "Apri il mio passaporto completo",
       "later": "Più tardi",
-      "placeholder": "Inizia a scrivere, es. Cracovia",
+      "placeholder": "Inizia a scrivere, es. Varsavia",
       "none": "Nessuna città trovata. Prova il nome inglese.",
       "hint": "Per l'Ascendente e il fuso orario del giorno di nascita."
     },
@@ -138,7 +138,7 @@
     "atelier": {
       "kicker": "L'Atelier",
       "title": "Ogni capo passa dalle nostre mani",
-      "lead": "Ispezionato, datato, riparato a mano e archiviato in carta velina a Cracovia prima di arrivare a te.",
+      "lead": "Ispezionato, datato, riparato a mano e archiviato in carta velina a Varsavia prima di arrivare a te.",
       "cta": "Dentro l'Atelier"
     },
     "oracleTrio": {
@@ -210,7 +210,7 @@
     "readings": "Letture approfondite",
     "account": "Il mio account",
     "motto": "Il tuo Sole è chi sei. La tua Venere è ciò che ami indossare.",
-    "place": "Cracovia · dal 2026",
+    "place": "Varsavia · dal 2026",
     "signature": "Vintage 1 of 1 · letto nel tuo cielo",
     "matrixCta": "Leggi la tua matrice",
     "payments": "Metodi di pagamento accettati",
@@ -258,7 +258,7 @@
       "timeUnknown": "Non conosco l'ora",
       "timeHint": "Aggiungi ora e città per scoprire l'Ascendente: come il mondo ti vede per prima cosa.",
       "city": "Città di nascita",
-      "cityPlaceholder": "Inizia a scrivere, es. Cracovia",
+      "cityPlaceholder": "Inizia a scrivere, es. Varsavia",
       "cityNone": "Nessuna città trovata. Prova il nome inglese o una città più grande vicina.",
       "cityHint": "Serve per l'Ascendente e per il fuso orario del giorno in cui sei nata.",
       "name": "Nome sul passaporto",
@@ -457,7 +457,7 @@
       "era": "Epoca",
       "origin": "Provenienza",
       "care": "Cura",
-      "careText": "Solo lavaggio a secco professionale. Conservato in carta velina acid-free nel nostro atelier di Cracovia.",
+      "careText": "Solo lavaggio a secco professionale. Conservato in carta velina acid-free nel nostro atelier di Varsavia.",
       "shipping": "Spedizioni e resi",
       "shippingText": "Consegna assicurata in Polonia e UE in 2–5 giorni, in confezione regalo. Resi entro 14 giorni.",
       "authenticity": "Autenticità",
@@ -601,7 +601,7 @@
     "kicker": "L'Atelier",
     "title1": "Dove ogni capo",
     "title2": "si legge due volte.",
-    "lead": "Una volta per la sua storia, una per il cielo a cui appartiene. Il nostro atelier di Cracovia ispeziona, data, ripara e archivia ogni 1 of 1 prima di proporlo.",
+    "lead": "Una volta per la sua storia, una per il cielo a cui appartiene. Il nostro atelier di Varsavia ispeziona, data, ripara e archivia ogni 1 of 1 prima di proporlo.",
     "steps": [
       {
         "title": "Ricerca",
@@ -906,7 +906,7 @@
       },
       "pickup": {
         "title": "Ritiro in atelier",
-        "note": "Cracovia, su appuntamento"
+        "note": "Varsavia, su appuntamento"
       }
     },
     "fields": {

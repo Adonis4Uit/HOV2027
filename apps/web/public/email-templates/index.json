@@ -1,0 +1,82 @@
+[
+ {
+  "slug": "confirm-signup",
+  "where": "supabase",
+  "target": "Confirm signup",
+  "subject": "Confirm your e-mail · House of Venus",
+  "langs": [
+   "en"
+  ]
+ },
+ {
+  "slug": "reset-password",
+  "where": "supabase",
+  "target": "Reset Password",
+  "subject": "{{ if eq .Data.locale \"pl\" }}Nowe hasło · House of Venus{{ else if eq .Data.locale \"it\" }}Nuova password · House of Venus{{ else }}Reset your password · House of Venus{{ end }}",
+  "langs": [
+   "pl",
+   "en",
+   "it"
+  ]
+ },
+ {
+  "slug": "magic-link",
+  "where": "supabase",
+  "target": "Magic Link",
+  "subject": "{{ if eq .Data.locale \"pl\" }}Twój link logowania · House of Venus{{ else if eq .Data.locale \"it\" }}Il tuo link di accesso · House of Venus{{ else }}Your sign-in link · House of Venus{{ end }}",
+  "langs": [
+   "pl",
+   "en",
+   "it"
+  ]
+ },
+ {
+  "slug": "change-email",
+  "where": "supabase",
+  "target": "Change Email Address",
+  "subject": "{{ if eq .Data.locale \"pl\" }}Potwierdź nowy e-mail · House of Venus{{ else if eq .Data.locale \"it\" }}Conferma la nuova email · House of Venus{{ else }}Confirm your new e-mail · House of Venus{{ end }}",
+  "langs": [
+   "pl",
+   "en",
+   "it"
+  ]
+ },
+ {
+  "slug": "invite",
+  "where": "supabase",
+  "target": "Invite user",
+  "subject": "You're invited · House of Venus",
+  "langs": [
+   "en"
+  ]
+ },
+ {
+  "slug": "reauthentication",
+  "where": "supabase",
+  "target": "Reauthentication",
+  "subject": "{{ if eq .Data.locale \"pl\" }}Kod weryfikacyjny · House of Venus{{ else if eq .Data.locale \"it\" }}Codice di verifica · House of Venus{{ else }}Your verification code · House of Venus{{ end }}",
+  "langs": [
+   "pl",
+   "en",
+   "it"
+  ]
+ },
+ {
+  "slug": "newsletter",
+  "where": "provider",
+  "target": "Newsletter (Brevo / Resend)",
+  "subject": "",
+  "langs": [
+   "en"
+  ]
+ },
+ {
+  "slug": "order-reserved",
+  "where": "provider",
+  "target": "Order reserved (Brevo / Resend)",
+  "subject": "",
+  "langs": [
+   "en"
+  ]
+ }
+]

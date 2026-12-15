@@ -79,7 +79,7 @@ export default async function ShopPage({ params, searchParams }: { params: Promi
         signsIn={signsIn}
         labels={labels}
         categories={cats}
-        editorial={{ image: (await getSiteImages()).atelier.fitting, quote: `${tm("line1")} ${tm("line2")} ${tm("line3")}`, caption: "House of Venus · Kraków" }}
+        editorial={{ image: (await getSiteImages()).atelier.fitting, quote: `${tm("line1")} ${tm("line2")} ${tm("line3")}`, caption: "House of Venus · Warszawa" }}
       />
     </>
   );

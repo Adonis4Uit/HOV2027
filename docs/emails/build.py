@@ -43,7 +43,7 @@ def shell(preheader: str, body: str, lang_attr: str = "en") -> str:
       </td></tr>
       <tr><td align="center" style="padding:28px 24px 8px;font:400 11px/1.7 {FONT_SANS};color:{MUTED};">
         <div style="font:400 22px/1 {FONT_DISPLAY};color:{GOLD};">&#9792;</div>
-        <div style="margin-top:10px;letter-spacing:2px;text-transform:uppercase;">House of Venus · Kraków</div>
+        <div style="margin-top:10px;letter-spacing:2px;text-transform:uppercase;">House of Venus · Warszawa</div>
         <div><a href="{SITE}" style="color:{MUTED};">houseofvenus.pl</a> · <a href="mailto:hello@houseofvenus.pl" style="color:{MUTED};">hello@houseofvenus.pl</a></div>
       </td></tr>
     </table>
@@ -183,3 +183,42 @@ for name, (subject, html) in templates.items():
 (OUT / "newsletter.html").write_text(newsletter)
 (OUT / "order-reserved.html").write_text(order)
 print("written:", ", ".join(sorted(p.name for p in OUT.glob("*.html"))))
+
+# ——— Copies for the dashboard (Admin › E-mails): raw HTML to paste, and previews per language ———
+import json, re
+
+PUB = OUT.parent.parent / "apps" / "web" / "public" / "email-templates"
+PUB.mkdir(parents=True, exist_ok=True)
+COND = re.compile(r'\{\{ if eq \.Data\.locale "pl" \}\}(.*?)\{\{ else if eq \.Data\.locale "it" \}\}(.*?)\{\{ else \}\}(.*?)\{\{ end \}\}', re.S)
+SAMPLE = {"{{ .ConfirmationURL }}": f"{SITE}/pl/account", "{{ .Token }}": "482 913", "{{ .Email }}": "anna@example.com", "{{ .NewEmail }}": "anna.nowak@example.com"}
+
+
+def preview(html: str, lang: str) -> str:
+    html = COND.sub(lambda m: {"pl": m.group(1), "it": m.group(2)}.get(lang, m.group(3)), html)
+    for k, v in SAMPLE.items():
+        html = html.replace(k, v)
+    return html
+
+
+index = []
+PURPOSE = {
+    "confirm-signup": ("supabase", "Confirm signup"),
+    "reset-password": ("supabase", "Reset Password"),
+    "magic-link": ("supabase", "Magic Link"),
+    "change-email": ("supabase", "Change Email Address"),
+    "invite": ("supabase", "Invite user"),
+    "reauthentication": ("supabase", "Reauthentication"),
+    "newsletter": ("provider", "Newsletter (Brevo / Resend)"),
+    "order-reserved": ("provider", "Order reserved (Brevo / Resend)"),
+}
+for slug, (where, target) in PURPOSE.items():
+    raw = (OUT / f"{slug}.html").read_text()
+    subj_file = OUT / f"{slug}.subject.txt"
+    subject = subj_file.read_text().strip() if subj_file.exists() else ""
+    (PUB / f"{slug}.html").write_text(raw)
+    langs = ["pl", "en", "it"] if "{{ if eq .Data.locale" in raw else ["en"]
+    for lang in langs:
+        (PUB / f"{slug}.preview.{lang}.html").write_text(preview(raw, lang))
+    index.append({"slug": slug, "where": where, "target": target, "subject": subject, "langs": langs})
+(PUB / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
+print("dashboard copies:", len(index))

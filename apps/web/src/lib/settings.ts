@@ -53,7 +53,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   zodiacStyle: "line",
   mobileNav: "choice",
   maintenance: { enabled: false },
-  contact: { email: "hello@houseofvenus.pl", phone: "", address: "Kraków, Polska", instagram: "", pinterest: "", tiktok: "", facebook: "" },
+  contact: { email: "hello@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "", pinterest: "", tiktok: "", facebook: "" },
 };
 
 /** Site-wide switches, read on the server (cached, refreshed when the admin saves). */
