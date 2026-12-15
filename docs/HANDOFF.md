@@ -176,3 +176,16 @@ the Devil of decks 1–2, Wheel and Sun of deck 4, Sun of deck 5).
 
 ## Session-end rule
 At the end of every session update this file + push, and send the owner an Italian summary.
+
+## Session 3 — late fixes (commit d0c2e90, deployed)
+- **Scroll hints everywhere** — `components/layout/ScrollHints.tsx` (mounted in `(site)/layout.tsx`): every
+  horizontally scrollable strip inside `main`/`nav` gets `data-hscroll` → faded edges (CSS in `globals.css`,
+  edges switch off at start/end) and a one-time "peek" slide when it enters view. Opt out with `data-no-hint`
+  (SignChapterNav has its own fades + nudge). Applies to the Venus sign strip, rails, chips, galleries.
+- Product gallery: single live counter top-left (`1 of 2` → `2 of 2`), thumbnails fall back to `unoptimized` on error.
+- Sign page mobile: PaletteLab vertical panels, PiecesRail extra cards with images, chapter nav fades/nudge/auto-scroll,
+  `#affinity` anchor + AffinityWheel touch logic, emblem bottom-right on mobile.
+- FloatDock sphere menu = vertical planet chain (labels 9px, left), editable in Admin › Sections.
+- InstallPrompt (toggle in Admin › Sections › float dock), app name "House of Venus" (manifest + metadata).
+- Next: mobile polish pass page by page; mega upgrade of remaining pages (shop, astrology, matrix, tarot, numerology,
+  readings, about, account, drops); gift finder saved-chart picker.
