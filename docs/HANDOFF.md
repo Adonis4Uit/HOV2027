@@ -248,3 +248,24 @@ At the end of every session update this file + push, and send the owner an Itali
   editable in Admin › Salon), member card in the Salon header (`SalonMe`: names with live availability, `SkyRow`),
   `member_signs()` RPC + `community_profiles.show_signs`, likes (`salon_likes`, `components/salon/Like.tsx`), search
   `/salon?q=`, unread messages envelope in the header (`MessagesBell`).
+- Session 5c (15/12 evening):
+  - Footer/newsletter spacing reduced (`SiteFooter.tsx`), tighter page ends on tarot/numerology/salon/social/reviews band.
+  - Salon: thread title optional (first words used), errors shown, emoji tray (`components/salon/EmojiPicker.tsx`),
+    house glyph codes `:venus: :leo:…` drawn as icons + typed faces → emoji (`lib/emoji.ts`, `components/salon/RichText.tsx`).
+  - Fan menu (FloatDock) smaller, new item `/account/profile` "My astral profile"; AccountMenu/Account.nav label renamed.
+  - "For me / someone else" (`components/auth/ForWhom.tsx`, messages `ForWhom`) in calculator, matrix, numerology and reading
+    order: "me" saves to the astral profile after each calculation (`saveAstroProfile`), "someone else" never touches it and
+    can be kept in `saved_charts`. Links from the Home finder carry `me=1`; shared links never overwrite a profile.
+    `/api/cities?id=` added.
+  - Readings: `ReadingOrder.tsx` rewritten as 3 steps (who → language + confirmation e-mail + note → summary/payment),
+    thanks view scrolls to top. New detail pages `readings/[kind]/page.tsx` (messages `ReadingDetail`, `ReadingOrder`).
+    DB: `readings.contact_email`, `readings.note`, RPC `order_reading_v2` (old `order_reading` left in place; can be dropped
+    later). `hov-mail` v5 (pinned 30fd78b): reading e-mails go to `contact_email`, in the language of the order, with summary
+    and bank box. Admin › Readings shows e-mail, language and note.
+  - Navigation: `NavMotion.tsx` shows a veil with the Venus orb on every internal navigation (min 480 ms, rapid taps safe,
+    scroll-to-top except hash/back); `loading.tsx` is now a blank tall shell. BottomBar: optimistic active tab, same-tab tap
+    scrolls to top, own layer. AccountNav and other strips open on the current item.
+  - `components/ui/BackLink.tsx` (44px round arrow) used on shop product, journal post, salon, venus sign, reading view.
+  - Hydration fixes: rounded trig coordinates (CosmicBackdrop, EclipticWheel, Manifesto).
+  - Owner to do: bank details (IBAN/BLIK) are empty in Admin › Settings › Payment, so the reading/ order screens say
+    "details will be sent by e-mail". Instagram still needs a Creator account + token.
