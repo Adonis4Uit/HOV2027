@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export function Countdown({ to, units }: { to: string; units: { d: string; h: string; m: string; s: string } }) {
+export function Countdown({ to, units, compact = false, className }: { to: string; units: { d: string; h: string; m: string; s: string }; compact?: boolean; className?: string }) {
   const target = new Date(to).getTime();
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
@@ -17,8 +17,8 @@ export function Countdown({ to, units }: { to: string; units: { d: string; h: st
   const m = Math.floor((ms / 60_000) % 60);
   const s = Math.floor((ms / 1000) % 60);
   return (
-    <span className="font-mono tabular-nums" suppressHydrationWarning>
-      {now === null ? "—" : `${d}${units.d} ${pad(h)}${units.h} ${pad(m)}${units.m} ${pad(s)}${units.s}`}
+    <span className={className ?? "font-mono tabular-nums"} suppressHydrationWarning>
+      {now === null ? "—" : compact ? `${d}${units.d} ${pad(h)}:${pad(m)}:${pad(s)}` : `${d}${units.d} ${pad(h)}${units.h} ${pad(m)}${units.m} ${pad(s)}${units.s}`}
     </span>
   );
 }
