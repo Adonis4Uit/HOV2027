@@ -389,7 +389,8 @@
       "related": "Anche per Venere in {sign}",
       "back": "Torna alla boutique",
       "photosSoon": "Foto in arrivo",
-      "venusIn": "Venere in {sign}"
+      "venusIn": "Venere in {sign}",
+      "photoCredit": "Foto di <who>{name}</who> su <site>Unsplash</site>"
     }
   },
   "Guide": {

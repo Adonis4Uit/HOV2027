@@ -389,7 +389,8 @@
       "related": "Also for Venus in {sign}",
       "back": "Back to the boutique",
       "photosSoon": "Photos coming soon",
-      "venusIn": "Venus in {sign}"
+      "venusIn": "Venus in {sign}",
+      "photoCredit": "Photo by <who>{name}</who> on <site>Unsplash</site>"
     }
   },
   "Guide": {

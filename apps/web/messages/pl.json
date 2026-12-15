@@ -389,7 +389,8 @@
       "related": "Również dla Wenus w znaku {sign}",
       "back": "Wróć do butiku",
       "photosSoon": "Zdjęcia wkrótce",
-      "venusIn": "Wenus w znaku {sign}"
+      "venusIn": "Wenus w znaku {sign}",
+      "photoCredit": "Zdjęcie: <who>{name}</who>, <site>Unsplash</site>"
     }
   },
   "Guide": {

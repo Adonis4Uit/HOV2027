@@ -10,7 +10,7 @@ import { routing } from "@/i18n/routing";
 import { CATALOG, forSign, productBySlug } from "@/lib/catalog";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { GUIDE_LOOKS } from "@/lib/imagery";
-import { PRODUCT_IMAGES } from "@/lib/media";
+import { PRODUCT_CREDITS, PRODUCT_IMAGES, unsplashHomeUrl, unsplashProfileUrl } from "@/lib/media";
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => CATALOG.map((p) => ({ locale, slug: p.slug })));
@@ -36,6 +36,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const eur = priceFormatter(locale, "EUR");
   const sign = p.venus[0]!;
   const image = PRODUCT_IMAGES[p.slug];
+  const credit = PRODUCT_CREDITS[p.slug];
   const related = forSign(sign).filter((r) => r.slug !== p.slug).slice(0, 4);
 
   const details: [string, string][] = [
@@ -79,6 +80,15 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
               {p.sold ? t("sold") : t("oneOfOne")}
             </span>
           </div>
+          {image && credit && (
+            <p className="mt-3 font-mono text-[10px] tracking-[0.16em] text-muted uppercase">
+              {t.rich("product.photoCredit", {
+                name: credit.name,
+                who: (chunks) => <a href={unsplashProfileUrl(credit)} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-ink hover:underline">{chunks}</a>,
+                site: (chunks) => <a href={unsplashHomeUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-ink hover:underline">{chunks}</a>,
+              })}
+            </p>
+          )}
         </div>
 
         <div className="col-span-12 lg:col-span-5">
