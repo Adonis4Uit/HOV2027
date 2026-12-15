@@ -281,7 +281,7 @@ function SaleCard({ p, set }: { p: ProductInput; set: <K extends keyof ProductIn
         </div>
         <Field label={L.price}>
           <div className="relative">
-            <input type="number" inputMode="numeric" min={0} value={sale ?? ""} onChange={(e) => set("sale_price", e.target.value ? Number(e.target.value) : null)} className={cn(inputClass, "pr-12 font-mono text-lg", sale && sale >= p.price && "border-red-500")} />
+            <input type="number" inputMode="numeric" min={0} value={sale ?? ""} onChange={(e) => set("sale_price", e.target.value ? Number(e.target.value) : null)} className={cn(inputClass, "pr-12 font-mono text-lg", sale != null && sale >= p.price ? "border-red-500" : null)} />
             <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-black/45 dark:text-white/45">zł</span>
           </div>
         </Field>
