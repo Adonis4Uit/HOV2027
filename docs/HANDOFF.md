@@ -362,3 +362,7 @@ At the end of every session update this file + push, and send the owner an Itali
     posts" also play in the viewer. Admin › Social posts: views Large / List / Details (remembered in the browser),
     reorder by the ⠿ handle with finger or mouse (pointer events, auto-scroll), then "Save order"; "Edit" opens the
     full card in list views.
+- Build pitfall (15/12): `localbuild.sh` is compile-only, so it does not catch prerender errors. A client component that
+  calls `useSearchParams()` (MatrixExperience, NumerologyExperience, AuthForms) must sit inside `<Suspense>` on any
+  static page, or the Hostinger build fails ("missing-suspense-with-csr-bailout"). Deployed: a50ecb7 (CDN purged).
+  Keep-awake job verified (HTTP 200 every 4 minutes in `net._http_response`).
