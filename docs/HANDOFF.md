@@ -70,13 +70,45 @@ the Devil of decks 1–2, Wheel and Sun of deck 4, Sun of deck 5).
   to bring new AI images into the site use a Supabase Edge Function that fetches the URL into Storage,
   or ask the owner to upload them. The only zodiac set found in Higgsfield is the 12 emblems (already in repo).
 
+## Done (session 2, second half — 2026-12-15, last commit a9b3549, build published)
+- **Maintenance mode** (`site_settings.maintenance`, `components/layout/MaintenanceGate.tsx`): visitors see a
+  maintenance page, staff browse under a top strip. Switch in Admin › Sections.
+- **Discounts**: tables `discount_codes`, `discount_redemptions`; RPCs `check_discount`, `discount_for`,
+  `place_order(…, p_code)`, `my_referral_code`; `profiles.referred_by`, `orders.discount/discount_code`.
+  Admin › Discounts (`components/admin/DiscountsManager.tsx`), code field at checkout, `ReferralCard` in account,
+  `RefCapture` stores `?ref=`. Settings key `referral`.
+- **Sales on pieces**: `products.sale_price, sale_price_eur, sale_starts_at, sale_ends_at, sale_label`;
+  `piece_price()` honours the window. ProductEditor `SaleCard` (quick %, label, scheduled start/end).
+  Shop: sale filter, struck-through prices, countdown badge, "coming" teaser (`lib/catalog.ts withSale`).
+- **Admin E-mails** (`/admin/emails`, HTML + preview + mini guide) and **Admin Guides** (`/admin/guides`,
+  `lib/admin-guides.ts`). **Users detail** `/admin/users/[id]` (stats, orders, readings, charts, referrals,
+  notes in `customer_notes`), CSV export.
+- **Footer legal line**: company / NIP / REGON with on/off (`contact.legal_visible`, placeholder NIP `PL0000000000`).
+- **About page** `/about`; home Manifesto with aurora and `VenusCycler`.
+- **Tarot**: RWS shown whole in HD (Wikimedia scans via next/image remotePatterns, fallback `localCard`),
+  original English name under cards, centred deck picker. **Deck limit** setting `decks_limit`
+  (default 3, 0 = all) in Admin › Oracle.
+- **Planets**: `components/ui/Orbits.tsx` rewritten as a canvas 3D scene (Venus bloom/flare/trail, Saturn
+  rings, shading); `interactive` opens a full-screen explorer (drag, zoom, speed). `EmblemWheel` shows the
+  sign name on hover.
+- **Venus sign pages**: `components/guide/SignDeepDive.tsx` + `YourVenusBanner.tsx` (identity, dignity,
+  palette, wear/avoid/care, compatibility, tarot, transit, journal, readings).
+- **Gift finder** `/gifts` (`components/tools/GiftFinder.tsx`) and **Clothes scanner** `/scanner`
+  (`components/tools/Scanner.tsx`, colours read in the browser with k-means, no upload, no API key),
+  shared `ToolsShared.tsx`. Sections `gifts` and `scanner` are ON; links in nav and footer.
+- **Calculator style dossier** `components/calculator/StyleDossier.tsx` under the passport: 3D tilt emblem
+  card, tabs Venus/Sun/Moon/Ascendant (essence, fabrics, signature, palette copy), 60/30/10 palette mix,
+  capsule wardrobe, metals/stones, wear/avoid/care, fabric atelier (flipping swatches with CSS textures
+  `.hov-fab-*` in globals.css), 3D sky. Messages namespace `Dossier`.
+- **Transit bar** (`components/home/TransitBar.tsx`): one compact line on phones (sign, next glyph, short timer).
+- **Resend**: `create-domain` failed ("houseofvenus.pl registered to another team"). Waiting for the owner's
+  OK for a domain claim (TXT record in Hostinger DNS), then DKIM/SPF + API key for Supabase SMTP.
+
 ## Next (owner's requests, in order)
 1. Owner: paste the Supabase e-mail templates (Admin › E-mails) and set SMTP (Brevo); real NIP/REGON in Settings.
-2. **Users management upgrade** (filters, detail page with orders/readings/charts/referrals, notes, block,
-   newsletter flag, CSV) and **shop management** upgrade (bulk status/sale, stock views, low-photo warnings).
-3. **Clothes scanner** (`/scanner`, section `scanner`): photo → Venus sign, fabrics, colours, scan animation
-   (needs an AI vision call server-side; key in Hostinger env vars).
-4. **Gift finder** (`/gifts`, section `gifts`): pick the recipient's birth date or saved chart → pieces.
+2. **Users**: block / newsletter flag still to do. **Shop management** upgrade (bulk status/sale, stock views, low-photo warnings).
+3. Resend domain claim + SMTP (see above). Optional: scanner v2 with an AI vision call (key in Hostinger env).
+4. Calculator: Mars/Mercury placements in `@hov/astro` chart to extend the dossier; saved-chart picker in Gift finder.
 5. **Venus personal across the site**: "for you" badges/sorting in shop from `profiles.venus_sign`.
 6. More home interactions (e.g. DropFeature/Journal motion), mobile polish pass on every page, Atelier content
    when the owner wants it back on.

@@ -65,3 +65,6 @@ Storage: public bucket `media` (staff upload/update/delete).
   job id (index: deck×100 + card n; 99 = card back; decks 1 Noir Déco, 2 Atelier Sketch,
   3 Celeste, 4 Rose Baroque, 5 Angels).
 - Text strings: merge `{"en":{},"pl":{},"it":{}}` into `messages/*.json` (keep the 3 in parity).
+- Tools: `components/tools/*` (gift finder, scanner), calculator dossier `components/calculator/StyleDossier.tsx`,
+  canvas 3D sky `components/ui/Orbits.tsx`. Discounts/referrals in DB RPCs (`place_order` applies the code).
+  Settings keys added: `maintenance`, `referral`, `decks_limit`, `sections`, `home_blocks`, `zodiac_style`, `mobile_nav`.
