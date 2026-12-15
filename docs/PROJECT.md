@@ -25,9 +25,11 @@ shop_enabled, announcement, shipping, reading_prices, payment, contact, payment_
 nav_extra, footer, hero_video), `products` (price PLN, optional price_eur), `product_categories`,
 `wishlist`, `orders`, `order_items`, `readings`, `articles`, `newsletter`, `site_pages`,
 `site_media` (image overrides), `site_messages` (text overrides per locale),
-`site_content` (oracle patches `tarot.N`, `number.N`), `tarot_decks`.
+`site_content` (oracle patches `tarot.N`, `number.N`), `tarot_decks`, `saved_charts`, `discount_codes`,
+`discount_redemptions`. Settings keys also: sections, home_blocks, zodiac_style, mobile_nav, maintenance, referral.
 Functions: `is_admin`, `is_staff`, `has_role`, `place_order`, `set_order_status`,
-`cancel_my_order`, `order_reading`, `admin_stats`, `refresh_fx`/`eur_rate`/`admin_refresh_fx`
+`cancel_my_order`, `order_reading`, `admin_stats`, `piece_price`, `discount_for`, `check_discount`,
+`my_referral_code` (place_order takes `p_code`), `refresh_fx`/`eur_rate`/`admin_refresh_fx`
 (NBP rate, cron `hov-refresh-fx` every 6 h), `admin_media_list`.
 Roles: customer (Venus User), moderator, editor, shop_manager, astrologer, admin.
 adonis.gagliardi@gmail.com is admin automatically (trigger `handle_new_user`).
@@ -42,13 +44,19 @@ Storage: public bucket `media` (staff upload/update/delete).
   `lib/admin-i18n.ts` dashboard dictionary (it/en/pl) and `ACCESS` per role.
 - Dashboard `app/[locale]/admin/*`: overview, products (+ editor), categories, orders, readings,
   users, journal (rich editor), pages, content (texts), oracle (decks, tarot, numbers), media
-  (images), site (site editor: nav, footer, payments, hero video, live preview), newsletter,
-  settings (shop switch, shipping, reading prices, FX, contacts, bank transfer).
+  (images), site (site editor: nav, footer, payments, hero video, live preview), sections (switches,
+  home blocks, zodiac style, mobile nav, maintenance), discounts, emails, guides, newsletter,
+  settings (shop switch, shipping, reading prices, FX, contacts + company/NIP, bank transfer).
+  Shared admin UI: `Lightbox.tsx` (zoom), `Toaster.tsx` (notifications), providers in `AdminShell`.
 - Image library: `components/admin/MediaLibrary.tsx` (uploads via `admin_media_list` + bundled
   `lib/bundled-media.json`), used by every `ImageUploader` and by Images.
 - Public: home (hero with video loop `public/media/hero/hero-loop*.mp4`), shop (filters),
   product, venus guide, calculator, matrix, tarot (reading table), numerology, readings (paid),
-  journal, atelier, drops, account, auth pages, `/shipping` `/privacy` `/terms` `/p/[slug]`.
+  journal, atelier, drops, astrology (hub), about, account, auth pages, `/shipping` `/privacy` `/terms` `/p/[slug]`.
+  Site-wide client context `components/ui/SiteUi.tsx` (zodiac style, sections, mobile nav); maintenance gate,
+  phone bottom bar, service worker and referral capture are mounted in `app/[locale]/(site)/layout.tsx`.
+- Build check: no npm in the Claude sandbox; push to `main` and read the Hostinger build log
+  (`hosting_get-deployment`). Syntax-only local check: TypeScript `transpileModule` on changed files.
 - Assets: `public/media/{hero,products,venus,guide,oracle,tarot,decks,emblems,atelier,journal}`,
   `public/payments/*.svg` (MPL-2.0 `payment-icons`, CC0 `simple-icons`).
 
