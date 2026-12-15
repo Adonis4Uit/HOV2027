@@ -24,19 +24,15 @@ plus `https://www.houseofvenus.pl/**` and, until DNS is done,
 - Hero video loops (still = default, halo) selectable in the site editor.
 - Zodiac emblems ready in `public/media/emblems/*.webp` (not used in pages yet).
 
-## In progress
-**5 new tarot decks** generated on Higgsfield (115 images: 22 cards + back each):
-1 `noir-deco`, 2 `atelier-sketch`, 3 `celeste`, 4 `rose-baroque`, 5 `angels`.
-Job ids: `docs/decks/higgsfield-jobs.txt` (index = deck×100 + card n, 99 = back; card n uses
-our numbering: 1 Magician … 21 World, 22 Fool). Downloader: `docs/decks/fetch_jobs.py`.
-To finish: convert to WebP into `public/media/decks/<slug>/NN.webp` (+ `back.webp`), then
-`insert into tarot_decks (slug, name, description, cover, back, cards, builtin, active, sort)`
-with `cards` = {"1": "/media/decks/<slug>/01.webp", …}, `builtin=true`, `active=false`
-(the owner picks up to 3 active in the dashboard), cover = card 3 (Empress).
-If the files already exist in the repo, only the DB rows may be missing: check `tarot_decks`.
+## Tarot decks (done at the end of session 1)
+7 decks in `tarot_decks` and `public/media/decks/<slug>/NN.webp` + `back.webp`:
+`venus` (house, default), `rws` (1909, active), `angels` (active), `noir-deco`, `atelier-sketch`,
+`celeste`, `rose-baroque` (inactive: the owner chooses up to 3 active in Admin › Oracle › Decks).
+Higgsfield job ids in `docs/decks/higgsfield-jobs.txt` (5 cards regenerated after a safety flag:
+the Devil of decks 1–2, Wheel and Sun of deck 4, Sun of deck 5).
 
 ## Next (owner's requests, in order)
-1. Finish decks (above). Card titles in the images are English (classic style).
+1. Check the decks on the site; card titles printed in the images are English (classic style).
 2. **Astrology hub page** (`/astrology`): Matrix, tarot, numerology, planets in transit, Venus;
    richer, animated **Matrix** page; **calculator** with animated planets/orbits; use emblems in
    the astral profile and Venus pages; fuller astral profile page.
