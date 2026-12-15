@@ -22,6 +22,7 @@ import { PALETTES } from "@/lib/style";
 import { BackLink } from "@/components/ui/BackLink";
 import { Decans } from "@/components/venus/Decans";
 import { ShareButton } from "@/components/ui/ShareButton";
+import { VenusVisit } from "@/components/venus/VenusVisit";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 const isSign = (s: string): s is Sign => (SIGNS as readonly string[]).includes(s);
@@ -268,7 +269,8 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
 
       {/* The three faces of the sign, and a way to send the chapter to someone. */}
       <section className="mx-auto max-w-[1440px] px-6 pt-20 md:pt-28">
-        <Decans sign={sign} />
+        <VenusVisit sign={sign} signIn={signsIn[sign]} />
+        <div className="mt-16"><Decans sign={sign} /></div>
         <div className="mt-10 flex justify-center"><ShareButton /></div>
       </section>
 

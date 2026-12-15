@@ -134,3 +134,24 @@ export function solarReturn(natalLon: number, from = new Date()): Date {
   }
   return new Date(from.getTime() + 365 * DAY);
 }
+
+export type Visit = { here: boolean; enter: string | null; leave: string | null };
+/** When Venus is next in a sign: whether she is there now, when she arrives, and when she leaves. */
+export function venusVisit(sign: Sign, from = new Date()): Visit {
+  const z = toZodiac(eclipticLongitude("Venus", from));
+  if (z.sign === sign) {
+    const n = nextIngress("Venus", from, 400);
+    return { here: true, enter: null, leave: n ? n.date.toISOString() : null };
+  }
+  let t = from;
+  for (let i = 0; i < 16; i++) {
+    const n = nextIngress("Venus", t, 400);
+    if (!n) break;
+    if (toZodiac(n.longitude + 0.01).sign === sign) {
+      const out = nextIngress("Venus", new Date(n.date.getTime() + DAY), 400);
+      return { here: false, enter: n.date.toISOString(), leave: out ? out.date.toISOString() : null };
+    }
+    t = new Date(n.date.getTime() + DAY / 4);
+  }
+  return { here: false, enter: null, leave: null };
+}

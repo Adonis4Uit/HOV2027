@@ -4,6 +4,7 @@ import { SIGNS } from "@hov/astro/zodiac";
 import { Link } from "@/i18n/navigation";
 import { heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { SignGlyph } from "@/components/ui/SignGlyph";
+import { SearchField } from "@/components/search/SearchPalette";
 import { getSiteImages } from "@/lib/site-media";
 
 export default async function NotFound() {
@@ -24,7 +25,8 @@ export default async function NotFound() {
           <span className="hov-mask [--d:160ms]"><em className="font-normal text-[#C9A46A]">{t("title2")}</em></span>
         </h1>
         <p className="hov-rise mt-7 max-w-xl text-[16px] leading-relaxed text-[#EDE6DA]/75 [animation-delay:300ms]">{t("lead")}</p>
-        <div className="hov-rise mt-10 flex flex-wrap justify-center gap-3 [animation-delay:420ms]">
+        <SearchField className="hov-rise mt-10 max-w-lg border-[#EDE6DA]/30 text-[#EDE6DA] hover:border-[#C9A46A] [animation-delay:360ms]" />
+        <div className="hov-rise mt-8 flex flex-wrap justify-center gap-3 [animation-delay:420ms]">
           <Link href="/" className={heroBtn}>{t("home")}</Link>
           <Link href="/venus" className={heroBtnGhost}>{t("venus")}</Link>
           <Link href="/journal" className={heroBtnGhost}>{t("journal")}</Link>

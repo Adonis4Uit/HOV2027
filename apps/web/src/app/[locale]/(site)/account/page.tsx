@@ -10,6 +10,7 @@ import { destinyMatrix, numerology } from "@/lib/numerology";
 import { getSession } from "@/lib/supabase/server";
 import { pickLang } from "@/lib/tarot";
 import type { Sign } from "@hov/astro/zodiac";
+import { YourDay } from "@/components/account/YourDay";
 
 export default async function AccountOverview({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -49,6 +50,7 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
           <span className="flex items-center gap-3 text-[11px] tracking-[0.24em] uppercase">{t("overview.adminCta")} <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
         </Link>
       )}
+      {birth && venus && <div className="xl:col-span-2"><YourDay venus={venus} birthDate={birth} /></div>}
       <div className="xl:col-span-2"><ReferralCard /></div>
       <Panel title={t("overview.astro")} className="xl:col-span-2" action={<Link href="/account/profile" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{birth ? t("edit") : t("overview.setUp")}</Link>}>
         {birth && venus ? (

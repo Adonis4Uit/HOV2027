@@ -19,7 +19,7 @@ const config: NextConfig = {
     minimumCacheTTL: 2678400,
     deviceSizes: [390, 640, 828, 1080, 1440, 1920],
     imageSizes: [64, 96, 128, 192, 256, 384],
-    qualities: [75, 85, 90],
+    qualities: [40, 75, 85, 90],
     remotePatterns: [
       { protocol: "https", hostname: "kwtphyuywrnlxulanqsd.supabase.co", pathname: "/storage/v1/object/public/**" },
       // Public-domain tarot scans (Rider–Waite–Smith 1909).

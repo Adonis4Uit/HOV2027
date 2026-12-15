@@ -92,7 +92,7 @@
       "cta": "Czytaj przewodnik"
     },
     "passport": {
-      "kicker": "Astro-Style Passport",
+      "kicker": "Paszport Astro-Stylu",
       "title": "Twój horoskop, szyty na miarę.",
       "lead": "Data, godzina i miasto urodzenia. W kilka sekund wyznaczamy Twoją Wenus, Ascendent, Słońce i Księżyc, a cały Dom układa się wokół Ciebie.",
       "cta": "Utwórz paszport",
@@ -107,7 +107,7 @@
       "ctaMine": "Otwórz moje dossier stylu"
     },
     "journal": {
-      "kicker": "The Venusian Journal",
+      "kicker": "Dziennik Wenus",
       "title": "Czytaj niebo, potem garderobę",
       "cta": "Wszystkie artykuły"
     },
@@ -260,7 +260,7 @@
   "Calculator": {
     "metaTitle": "Astro-Style Passport · Oblicz swoją Wenus",
     "metaDescription": "Oblicz znak swojej Wenus, Ascendent, Słońce i Księżyc i odczytaj je jak garderobę: archetyp, paleta, tkaniny i ikoniczny element.",
-    "kicker": "Astro-Style Passport",
+    "kicker": "Paszport Astro-Stylu",
     "title1": "Twój horoskop,",
     "title2": "szyty na miarę.",
     "lead": "Data, godzina i miejsce urodzenia. Ustalamy Twoją Wenus, Ascendent, Słońce i Księżyc, a potem czytamy je jak garderobę.",
@@ -290,7 +290,7 @@
     "result": {
       "kicker": "Twój paszport",
       "venusIn": "Wenus w znaku {sign}",
-      "passportTitle": "Astro-Style Passport",
+      "passportTitle": "Paszport Astro-Stylu",
       "holder": "Posiadacz",
       "anonymous": "Wenusjanka",
       "born": "Urodzenie",
@@ -321,7 +321,10 @@
       "share": "Kopiuj link do paszportu",
       "copied": "Link skopiowany",
       "edit": "Zmień dane",
-      "again": "Oblicz inny horoskop"
+      "again": "Oblicz inny horoskop",
+      "png": "Zapisz jako obraz",
+      "pngDone": "Zapisano",
+      "compat": "Zgodność Wenus z kimś"
     },
     "elements": {
       "fire": "Ogień",
@@ -485,7 +488,10 @@
       "saleLabel": "Cena specjalna",
       "saleEnds": "koniec za",
       "saleFrom": "od",
-      "photoOf": "z"
+      "photoOf": "z",
+      "ask": "Zapytaj o tę rzecz",
+      "askSubject": "Pytanie o: {title}",
+      "askBody": "Dzień dobry House of Venus,\n\nmam pytanie o „{title}” ({url}):\n\n"
     },
     "closed": {
       "kicker": "Butik",
@@ -601,7 +607,7 @@
   },
   "Journal": {
     "metaTitle": "Journal Wenus",
-    "kicker": "The Venusian Journal",
+    "kicker": "Dziennik Wenus",
     "title1": "Czytaj niebo,",
     "title2": "potem garderobę.",
     "lead": "Tranzyty, archiwa i historie stojące za rzeczami. Nowe listy przy każdym wejściu Wenus w znak.",
@@ -721,8 +727,8 @@
     ]
   },
   "Drops": {
-    "metaTitle": "Venus Transit Drops",
-    "kicker": "Venus Transit Drops",
+    "metaTitle": "Dropy Tranzytów Wenus",
+    "kicker": "Dropy Tranzytów Wenus",
     "title1": "Kapsuły skrojone",
     "title2": "na nowe niebo.",
     "lead": "Za każdym razem, gdy Wenus zmienia znak, otwiera się mała kapsuła. Wcześniejszy dostęp najpierw dla osób z Wenus w tym znaku.",
@@ -1317,7 +1323,8 @@
       "palette": "Paleta",
       "readMine": "Moja matryca",
       "tarot": "Tarot Wenus"
-    }
+    },
+    "diagram": "Matryca Przeznaczenia"
   },
   "Tarot": {
     "metaTitle": "Tarot Wenus",
@@ -2376,7 +2383,7 @@
     "replies": "odpowiedzi",
     "latest": "Najnowsze wątki",
     "members": "Członkowie",
-    "newThread": "Nowy wątek",
+    "newThread": "Napisz nowy post",
     "titlePh": "Tytuł (albo użyjemy pierwszych słów)",
     "bodyPh": "Napisz…",
     "publish": "Opublikuj",
@@ -2446,7 +2453,15 @@
       "magic": "Niebo i magia",
       "hands": "Dłonie"
     },
-    "allMembers": "Wszyscy członkowie"
+    "allMembers": "Wszyscy członkowie",
+    "threadsKicker": "W tym pokoju",
+    "threadsTitle": "{n, plural, =0 {Jeszcze bez postów} one {# post} few {# posty} many {# postów} other {# postu}}",
+    "write": "Napisz post",
+    "pager": {
+      "prev": "Poprzednia",
+      "next": "Następna",
+      "page": "Strona {n} z {total}"
+    }
   },
   "Community": {
     "title": "Moja strona w Salonie",
@@ -2717,7 +2732,8 @@
       "earth": "Księżyc w znaku ziemi: wełna, skóra, wielbłądzi beż, rzeczy na lata.",
       "air": "Księżyc w znaku powietrza: lekkie warstwy, printy, szal w ruchu.",
       "water": "Księżyc w znaku wody: jedwab, aksamit, głębokie granaty i śliwki."
-    }
+    },
+    "ics": "Dodaj księżyce do kalendarza"
   },
   "Retro": {
     "kicker": "Retrogradacje",
@@ -2956,7 +2972,9 @@
   },
   "Share": {
     "share": "Udostępnij",
-    "copied": "Link skopiowany"
+    "copied": "Link skopiowany",
+    "calendar": "Dodaj do kalendarza",
+    "print": "Drukuj lub zapisz PDF"
   },
   "VenusCompat": {
     "kicker": "Wenus z Wenus",
@@ -3155,5 +3173,108 @@
         "a": "Oczywiście: napisz na adres poniżej albo dołącz do Salonu."
       }
     ]
+  },
+  "ArticleTools": {
+    "save": "Zapisz",
+    "saved": "Zapisane",
+    "listen": "Posłuchaj",
+    "pause": "Pauza",
+    "resume": "Wznów",
+    "stop": "Stop",
+    "size": "Wielkość tekstu",
+    "smaller": "Mniejszy tekst",
+    "bigger": "Większy tekst",
+    "savedList": "Zapisane"
+  },
+  "SkyIcs": {
+    "name": "House of Venus · Niebo",
+    "new": "Nów w znaku {sign}",
+    "newDesc": "Zacznij cicho: jedna nowa rzecz, noszona solo.",
+    "full": "Pełnia w znaku {sign}",
+    "fullDesc": "Włóż sukienkę, którą chowasz na wieczory.",
+    "venus": "Wenus wchodzi w znak {sign}",
+    "venusDesc": "Wenus zmienia znak: nowy gust na najbliższe tygodnie.",
+    "retro": "{body} w retrogradacji",
+    "retroDesc": "Czas, by wrócić, naprawić i odkryć na nowo to, co już masz."
+  },
+  "VenusVisit": {
+    "kicker": "Wenus na niebie",
+    "here": "Wenus jest teraz w znaku {sign}",
+    "until": "Zostaje do {date}.",
+    "next": "Wenus wraca do znaku {sign} {date}",
+    "inDays": "{n, plural, one {Jutro} few {Za # dni} many {Za # dni} other {Za # dni}}",
+    "stays": "do {date}",
+    "event": "Wenus wchodzi w znak {sign}",
+    "eventDesc": "Zaczyna się sezon gustu Twojego znaku."
+  },
+  "YourDay": {
+    "kicker": "Twój dzień",
+    "moonIn": "Księżyc w znaku {sign}",
+    "withVenus": "Z Twoją Wenus w znaku {sign}",
+    "personalDay": "Twój dzień osobisty",
+    "calendar": "Kalendarz Księżyca",
+    "numbers": "Numerologia",
+    "aspect": {
+      "same": {
+        "title": "Księżyc na Twojej Wenus",
+        "text": "Twój gust mówi dziś głośno: zaufaj pierwszej rzeczy, po którą sięgasz."
+      },
+      "sextile": {
+        "title": "Łatwa harmonia",
+        "text": "Drobne zmiany wychodzą bez wysiłku: nowa apaszka, inne kolczyki."
+      },
+      "square": {
+        "title": "Tarcie, to dobre",
+        "text": "Coś może nie pasować: zmień jeden detal, zamiast zaczynać od nowa."
+      },
+      "trine": {
+        "title": "Wszystko płynie",
+        "text": "Dziś wszystko do siebie pasuje: dobry dzień na odważniejsze zestawienie."
+      },
+      "opposition": {
+        "title": "Lustro",
+        "text": "Cudze opinie ważą dziś więcej: ubierz się najpierw dla siebie."
+      },
+      "quiet": {
+        "title": "Spokojne niebo",
+        "text": "Dziś bez silnych powiązań: trzymaj się ulubionych, sprawdzonych rzeczy."
+      }
+    },
+    "day": {
+      "1": "Nowy początek",
+      "2": "Współpraca",
+      "3": "Ekspresja",
+      "4": "Porządek",
+      "5": "Zmiana",
+      "6": "Piękno",
+      "7": "Refleksja",
+      "8": "Siła",
+      "9": "Domknięcie"
+    }
+  },
+  "GiftReading": {
+    "kicker": "Czytanie w prezencie",
+    "title": "Podaruj komuś jego gwiazdy",
+    "lead": "Czytanie Wenus napisane dla innej osoby: podajesz jej dane urodzenia, my piszemy je ręcznie, a potwierdzenie przychodzi do Ciebie.",
+    "steps": [
+      "Wybierz czytanie i wpisz datę, godzinę i miejsce urodzenia tej osoby.",
+      "Zapłać przelewem lub BLIK-iem: potwierdzenie i podsumowanie przyjdą na Twój e-mail.",
+      "Otrzymujesz gotowe czytanie, gotowe do podarowania."
+    ],
+    "cta": "Podaruj czytanie",
+    "all": "Wszystkie czytania"
+  },
+  "A11y": {
+    "prev": "Poprzednie",
+    "next": "Następne",
+    "chapters": "Rozdziały"
+  },
+  "ErrorPage": {
+    "kicker": "Małe zaćmienie",
+    "title": "Ta strona się nie otworzyła.",
+    "reloading": "Otwieramy stronę ponownie…",
+    "lead": "Coś przeszkodziło w ładowaniu. Spróbuj jeszcze raz: zwykle otwiera się od razu. Jeśli to się powtarza, napisz do nas.",
+    "retry": "Spróbuj ponownie",
+    "reload": "Odśwież stronę"
   }
 }

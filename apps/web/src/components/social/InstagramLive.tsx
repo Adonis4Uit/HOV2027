@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { SocialIcon } from "@/components/icons/SocialIcons";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 /**
  * The latest Instagram posts through Instagram's official post embed (instagram.com/p/<code>/embed):
@@ -10,6 +11,9 @@ import { SocialIcon } from "@/components/icons/SocialIcons";
  */
 export function InstagramLive({ handle, url, embeds, labels }: { handle: string; url: string; embeds: string[]; labels: { title: string; lead: string; load: string; note: string; open: string; empty: string } }) {
   const [on, setOn] = useState(false);
+  // The "add a link in Admin" note is for the team only.
+  const { profile } = useAuth();
+  const staff = !!profile && profile.role !== "customer";
   const [pct, setPct] = useState(0);
   const [ready, setReady] = useState(false);
   const loaded = useRef(0);
@@ -55,7 +59,7 @@ export function InstagramLive({ handle, url, embeds, labels }: { handle: string;
               <SocialIcon network="instagram" className="h-4 w-4" /> {labels.open}
             </a>
           )}
-          {!embeds.length && <p className="text-xs text-muted md:col-span-2">{labels.empty}</p>}
+          {!embeds.length && staff && <p className="text-xs text-muted md:col-span-2">{labels.empty}</p>}
         </div>
       ) : (
         <div className="relative grid min-h-[520px] gap-4 p-4 sm:grid-cols-2 lg:grid-cols-3">

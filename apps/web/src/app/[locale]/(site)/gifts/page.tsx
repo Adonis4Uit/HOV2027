@@ -8,6 +8,7 @@ import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers
 import { getSettings } from "@/lib/settings";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { getSiteImages } from "@/lib/site-media";
+import { GiftReading } from "@/components/gifts/GiftReading";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -40,6 +41,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <div className="pt-16">
         <GiftFinder data={data} names={signs} archetypes={archetypes} />
       </div>
+      {settings.sections.readings !== false && <GiftReading />}
     </>
   );
 }

@@ -7,11 +7,13 @@ import { Link } from "@/i18n/navigation";
 import type { Product } from "@/lib/catalog";
 
 import Image, { type StaticImageData } from "next/image";
+import { useTranslations } from "next-intl";
 
 type Extra = { href: string; title: string; text: string; icon: "shop" | "gift" | "scan"; image?: StaticImageData | string };
 
 /** Horizontal rail of pieces: drag with the mouse, swipe, or the arrows; a gold line shows the progress. */
 export function PiecesRail({ pieces, prices, was, signsIn, labels, extras, hint, forYou }: { pieces: Product[]; prices: Record<string, string>; was: Record<string, string>; signsIn: Record<string, string>; labels: ProductCardLabels; extras: Extra[]; hint: string; forYou: string }) {
+  const ta = useTranslations("A11y");
   const ref = useRef<HTMLDivElement>(null);
   const [p, setP] = useState(0);
   const { profile } = useAuth();
@@ -70,8 +72,8 @@ export function PiecesRail({ pieces, prices, was, signsIn, labels, extras, hint,
         </div>
         <span className="hidden text-[10px] tracking-[0.24em] text-muted uppercase sm:inline">{hint}</span>
         <div className="hidden gap-2 md:flex">
-          <button type="button" aria-label="previous" onClick={() => go(-1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-hairline transition hover:border-ink disabled:opacity-30" disabled={p <= 0.01}>←</button>
-          <button type="button" aria-label="next" onClick={() => go(1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-hairline transition hover:border-ink disabled:opacity-30" disabled={p >= 0.99}>→</button>
+          <button type="button" aria-label={ta("prev")} onClick={() => go(-1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-hairline transition hover:border-ink disabled:opacity-30" disabled={p <= 0.01}>←</button>
+          <button type="button" aria-label={ta("next")} onClick={() => go(1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-hairline transition hover:border-ink disabled:opacity-30" disabled={p >= 0.99}>→</button>
         </div>
       </div>
     </div>

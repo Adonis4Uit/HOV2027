@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
@@ -13,6 +13,7 @@ export function MoonCalendar({ months, image, signs }: { months: MoonMonth[]; im
   const t = useTranslations("MoonCal");
   const tp = useTranslations("Astrology");
   const fmt = useFormatter();
+  const locale = useLocale();
   const [m, setM] = useState(0);
   const [today, setToday] = useState("");
   const [sel, setSel] = useState<string | null>(null);
@@ -56,6 +57,10 @@ export function MoonCalendar({ months, image, signs }: { months: MoonMonth[]; im
             </button>
           ))}
         </div>
+        <a href={`/api/sky-ics?locale=${locale}`} download className="mt-5 inline-flex h-11 items-center gap-2 rounded-full border border-hairline px-5 text-[10px] tracking-[0.2em] uppercase transition-colors hover:border-gold hover:text-gold">
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5" /></svg>
+          {t("ics")}
+        </a>
         <p className="mt-4 flex flex-wrap gap-4 text-[11px] text-muted">
           <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full ring-1 ring-plum/50" /> {t("today")}</span>
           <span className="flex items-center gap-2"><MoonGlyph angle={180} className="h-4 w-4 drop-shadow-[0_0_6px_rgba(201,164,106,.8)]" /> {t("key")}</span>

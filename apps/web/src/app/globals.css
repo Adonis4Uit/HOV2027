@@ -279,3 +279,23 @@ html[data-bottombar] .hov-dock { bottom: calc(5rem + env(safe-area-inset-bottom)
 @media (prefers-reduced-motion: reduce) { .hov-veil, .hov-veil__orb { transition: none; } }
 /* The bottom bar is its own layer: it never moves or blinks while pages change under it. */
 .hov-bottombar { transform: translateZ(0); contain: layout paint; }
+
+/* Printing one part of a page (PrintButton): everything else is hidden, colours kept. */
+@media print {
+  html.hov-print body * { visibility: hidden !important; }
+  html.hov-print [data-print-area], html.hov-print [data-print-area] * { visibility: visible !important; }
+  html.hov-print [data-print-area] { position: absolute; inset: 0 0 auto 0; margin: 0 !important; padding: 12mm !important; }
+  html.hov-print [data-print-hide] { display: none !important; }
+  html.hov-print, html.hov-print body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html.hov-print .lg\:sticky { position: static !important; }
+}
+
+/* Salon pages of threads: the list slides in from the side you are going to. */
+@keyframes hov-pager-next { from { opacity: 0; transform: translateX(28px) scale(.985); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes hov-pager-prev { from { opacity: 0; transform: translateX(-28px) scale(.985); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* The Venus at the heart of the armillary sphere. */
+@keyframes hov-venus-halo { 0%, 100% { opacity: .75; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes hov-venus-ring { to { transform: rotate(360deg); } }
+@keyframes hov-venus-clouds { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
+@media (prefers-reduced-motion: reduce) { [class*="hov-venus-"] { animation: none !important; } }

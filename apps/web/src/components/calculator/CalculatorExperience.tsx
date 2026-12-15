@@ -16,6 +16,8 @@ import { ForWhomBar, useForWhom } from "@/components/auth/ForWhom";
 import { PassportCard } from "./PassportCard";
 import { CosmicBackdrop } from "@/components/ui/CosmicBackdrop";
 import { Orbits } from "@/components/ui/Orbits";
+import { PassportImage } from "./PassportImage";
+import { Link } from "@/i18n/navigation";
 
 export interface Initial {
   date: string;
@@ -96,7 +98,18 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
       setTimeUnknown(false);
     }
     if (birth.city) setCity(birth.city);
+    setMineReady(true);
   }, [birth.ready, birth.date, birth.time, birth.city]);
+  // Your own data is already known: the passport and the dossier are shown at once, kept up to date.
+  const [mineReady, setMineReady] = useState(false);
+  useEffect(() => {
+    if (!mineReady || autoRan.current) return;
+    autoRan.current = true;
+    void compute(false).then(() => {
+      if (location.hash === "#dossier") setTimeout(() => document.getElementById("dossier")?.scrollIntoView({ behavior: "smooth", block: "start" }), 450);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mineReady]);
 
   async function compute(scroll: boolean, auto = false) {
     setError(null);
@@ -305,6 +318,26 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
                   >
                     {copied ? t("result.copied") : t("result.share")}
                   </button>
+                  <PassportImage
+                    className="inline-flex h-12 items-center border border-[#EDE6DA]/40 px-6 text-[11px] tracking-[0.28em] uppercase transition-colors hover:border-[#C9A46A] hover:text-[#C9A46A] disabled:opacity-50"
+                    data={{
+                      kicker: "House of Venus",
+                      title: t("result.passportTitle"),
+                      venusTitle: t("result.venusIn", { sign: signsIn[venus] }),
+                      venusSign: venus,
+                      name: result.name || t("result.anonymous"),
+                      born: `${t("result.born")} · ${new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${result.date}T12:00:00Z`))}${result.city ? ` · ${result.city.name}` : ""}`,
+                      rows: [
+                        [t("result.sun"), signs[chart.sun.sign]!],
+                        [t("result.moon"), signs[chart.moon.sign]!],
+                        [t("result.ascendant"), chart.ascendant ? signs[chart.ascendant.sign]! : "—"],
+                      ],
+                      quote: tStyle(`${venus}.essence`),
+                      file: `venus-passport-${venus}`,
+                      label: t("result.png"),
+                      done: t("result.pngDone"),
+                    }}
+                  />
                   <button
                     type="button"
                     onClick={() => scrollTo({ top: 0, behavior: "smooth" })}
@@ -313,6 +346,10 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
                     {t("result.edit")}
                   </button>
                 </div>
+                <Link href="/venus#compat" className="group inline-flex items-center gap-3 text-[11px] tracking-[0.28em] text-[#C9A46A] uppercase">
+                  <span className="h-px w-8 bg-[#C9A46A] transition-all duration-500 group-hover:w-14" />
+                  {t("result.compat")}
+                </Link>
               </div>
 
               <dl className="col-span-12 mt-6 grid grid-cols-2 border-t border-[#EDE6DA]/15 md:grid-cols-4">
@@ -445,7 +482,9 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
                 </div>
               </div>
 
-              <StyleDossier chart={chart} names={signs} />
+              <div id="dossier" className="col-span-12 scroll-mt-[calc(var(--hov-header-h)+16px)]">
+                <StyleDossier chart={chart} names={signs} />
+              </div>
 
               <div className="col-span-12 flex flex-wrap items-center gap-8 border-t border-hairline pt-12">
                 <Button href={`/shop?venus=${venus}`}>{t("result.ctaShop", { sign: signsIn[venus] })}</Button>

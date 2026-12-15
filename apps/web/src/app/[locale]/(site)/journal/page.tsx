@@ -38,6 +38,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   if (!(await sectionOn("journal"))) notFound();
   const t = await getTranslations("Journal");
+  const ta = await getTranslations("ArticleTools");
   const tStyle = await getTranslations("Style");
   const ts = await getTranslations("Signs");
   const tn = await getTranslations("Nav");
@@ -102,7 +103,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
 
       {/* Every story */}
       <section className="mx-auto mt-24 max-w-[1440px] px-6">
-        <JournalBrowser items={items} labels={{ search: t("search"), all: t("all"), minutes: t("minutes", { n: "{n}" }), noResults: t("noResults") }} />
+        <JournalBrowser items={items} labels={{ search: t("search"), all: t("all"), minutes: t("minutes", { n: "{n}" }), noResults: t("noResults"), saved: ta("savedList") }} />
       </section>
 
       {/* The editorial calendar of Venus */}

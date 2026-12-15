@@ -172,3 +172,15 @@ export function SearchPalette() {
     document.body,
   );
 }
+
+/** A wide search field that opens the palette (404, empty results). */
+export function SearchField({ className, label }: { className?: string; label?: string }) {
+  const t = useTranslations("Search");
+  return (
+    <button type="button" onClick={openSearch} className={cn("group flex h-14 w-full items-center gap-3 rounded-full border px-5 text-left transition-colors", className)}>
+      <Icon name="search" className="h-5 w-5 shrink-0 opacity-70 transition-transform group-hover:scale-110" />
+      <span className="flex-1 truncate text-[15px] opacity-70">{label ?? t("ph")}</span>
+      <kbd className="hidden rounded border border-current px-1.5 font-mono text-[10px] opacity-50 md:inline">⌘K</kbd>
+    </button>
+  );
+}

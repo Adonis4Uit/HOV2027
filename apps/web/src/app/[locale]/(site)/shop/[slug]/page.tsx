@@ -16,7 +16,7 @@ import { forSign, listProducts, productBySlug } from "@/lib/catalog";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { getSiteImages, ph } from "@/lib/site-media";
 import { PRODUCT_CREDITS, productImage, unsplashHomeUrl, unsplashProfileUrl } from "@/lib/media";
-import { sectionOn } from "@/lib/settings";
+import { getSettings, sectionOn } from "@/lib/settings";
 import { ProductReviews } from "@/components/salon/ProductReviews";
 import { BackLink } from "@/components/ui/BackLink";
 import { RecentlyViewed, TrackView } from "@/components/shop/Recent";
@@ -49,6 +49,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const labels = await productCardLabels();
   const pln = priceFormatter(locale, "PLN");
   const eur = priceFormatter(locale, "EUR");
+  const houseMail = (await getSettings()).contact.email;
   const sign = p.venus[0]!;
   const image = productImage(p);
   const credit = typeof image === "string" ? undefined : PRODUCT_CREDITS[p.slug];
@@ -170,6 +171,15 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             <div className="mt-6 flex flex-wrap gap-3">
               <SizeGuide size={p.size} measurements={p.measurements} />
               <ShareButton title={p.title} />
+              {houseMail && (
+                <a
+                  href={`mailto:${houseMail}?subject=${encodeURIComponent(t("product.askSubject", { title: p.title }))}&body=${encodeURIComponent(t("product.askBody", { title: p.title, url: `https://houseofvenus.pl/${locale}/shop/${p.slug}` }))}`}
+                  className="inline-flex h-11 items-center gap-2 rounded-full border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-gold hover:text-gold"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+                  {t("product.ask")}
+                </a>
+              )}
             </div>
             <TrackView item={{ slug: p.slug, title: p.title, image: typeof image === "string" ? image : (image?.src ?? null), price: pln.format(p.price) }} />
 

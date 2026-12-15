@@ -1,6 +1,7 @@
 "use client";
 import type { Matrix, MatrixPointKey } from "@/lib/numerology";
 import { cn } from "@/lib/cn";
+import { useTranslations } from "next-intl";
 
 const C = 200;
 const R = 150;
@@ -21,10 +22,11 @@ export const POS: Partial<Record<MatrixPointKey, [number, number]>> = {
 };
 
 export function MatrixDiagram({ m, selected, onSelect, locked }: { m: Matrix; selected: MatrixPointKey; onSelect: (k: MatrixPointKey) => void; locked: Set<MatrixPointKey> }) {
+  const t = useTranslations("Matrix");
   const p = (k: MatrixPointKey) => POS[k]!;
   const line = (a: MatrixPointKey, b: MatrixPointKey, cls = "") => <line x1={p(a)[0]} y1={p(a)[1]} x2={p(b)[0]} y2={p(b)[1]} className={cls} />;
   return (
-    <svg viewBox="0 0 400 400" className="h-auto w-full max-w-[520px]" role="group" aria-label="Destiny Matrix">
+    <svg viewBox="0 0 400 400" className="h-auto w-full max-w-[520px]" role="group" aria-label={t("diagram")}>
       <g fill="none" stroke="currentColor" strokeWidth="0.8" className="text-gold/60">
         <circle cx={C} cy={C} r={R + 22} strokeDasharray="1 5" className="hov-orbit-slow" style={{ transformOrigin: "200px 200px" }} />
         {line("personality", "talent")}{line("talent", "material")}{line("material", "karmic")}{line("karmic", "personality")}
@@ -44,7 +46,7 @@ export function MatrixDiagram({ m, selected, onSelect, locked }: { m: Matrix; se
             role="button"
             tabIndex={0}
             aria-pressed={active}
-            aria-label={`${k}: ${m[k]}`}
+            aria-label={`${t(`points.${k}.title`)}: ${m[k]}`}
             onClick={() => onSelect(k)}
             onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onSelect(k)}
             className="cursor-pointer outline-none [&:focus-visible_circle]:stroke-ink"

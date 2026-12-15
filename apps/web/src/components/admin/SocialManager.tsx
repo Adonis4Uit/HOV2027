@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useLocale } from "next-intl";
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { NetworkMark, networkName, SocialIcon, SOCIAL_NAMES, type SocialNetwork } from "@/components/icons/SocialIcons";
 import { setMailSecret, setSetting } from "@/lib/actions/admin";
@@ -33,7 +33,7 @@ const T = {
   add: { pl: "Dodaj post z linku", en: "Add a post from its link", it: "Aggiungi un post dal link" },
   addHelp: { pl: "Wklej link do posta, rolki lub filmu z Instagrama albo TikToka. Podgląd i opis z TikToka pobierają się same; z Instagrama, gdy to możliwe — inaczej dodaj okładkę.", en: "Paste the link of an Instagram post, reel or a TikTok video. TikTok previews and captions are fetched automatically; Instagram when possible, otherwise upload a cover.", it: "Incolla il link di un post, reel di Instagram o video TikTok. Anteprima e testo di TikTok arrivano da soli; da Instagram quando possibile, altrimenti carica una copertina." },
   addBtn: { pl: "Dodaj", en: "Add", it: "Aggiungi" },
-  needImage: { pl: "Dodano. Instagram nie dał podglądu: wgraj okładkę przy poście poniżej.", en: "Added. Instagram gave no preview: upload a cover on the post below.", it: "Aggiunto. Instagram non ha dato l'anteprima: carica una copertina sul post qui sotto." },
+  needImage: { pl: "Dodano. Instagram pokaże go w swoim oficjalnym oknie na /social; okładka jest opcjonalna (dla siatki postów).", en: "Added. Instagram shows it in its official frame on /social; a cover is optional (for the posts grid).", it: "Aggiunto. Instagram lo mostra nel suo riquadro ufficiale su /social; la copertina è facoltativa (per la griglia dei post)." },
   posts: { pl: "Posty", en: "Posts", it: "Post" },
   orderHelp: { pl: "Przeciągnij, aby zmienić kolejność (lub użyj strzałek). Przypięte są zawsze pierwsze.", en: "Drag to reorder (or use the arrows). Pinned posts always come first.", it: "Trascina per cambiare l'ordine (o usa le frecce). Quelli in evidenza vengono sempre prima." },
   saveOrder: { pl: "Zapisz kolejność", en: "Save the order", it: "Salva l'ordine" },
@@ -120,6 +120,11 @@ export function SocialManager({ contact, posts, status, isAdmin, config }: { con
   const [cfg, setCfg] = useState<SocialSettings>(config);
   const [order, setOrder] = useState<SocialPost[]>(posts);
   const [orderDirty, setOrderDirty] = useState(false);
+  // New posts (added, synced, deleted) arrive with the refreshed page: show them at once.
+  useEffect(() => {
+    if (!orderDirty) setOrder(posts);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [posts]);
   const drag = useRef<number | null>(null);
 
   const call = async (body: Record<string, unknown>) => {
@@ -132,7 +137,7 @@ export function SocialManager({ contact, posts, status, isAdmin, config }: { con
     setAdding(true);
     try {
       const r = await call({ action: "add", url: url.trim() });
-      toast(r.needImage ? t("needImage") : t("saved"), r.needImage ? "error" : undefined);
+      toast(r.needImage ? t("needImage") : t("saved"));
       setUrl("");
       router.refresh();
     } catch (e) {

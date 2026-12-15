@@ -4,72 +4,260 @@ import { SIGNS } from "@hov/astro/zodiac";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
 
+type V3 = [number, number, number];
+const TILT = (23.44 * Math.PI) / 180;
+const DEG = Math.PI / 180;
+
+/** A great or small circle of the sphere, as points (unit radius). */
+function circle(kind: "meridian" | "parallel" | "ecliptic", a: number, n = 120): V3[] {
+  const out: V3[] = [];
+  for (let i = 0; i <= n; i++) {
+    const t = (i / n) * Math.PI * 2;
+    if (kind === "meridian") out.push([Math.cos(t) * Math.cos(a), Math.sin(t), Math.cos(t) * Math.sin(a)]);
+    else if (kind === "parallel") out.push([Math.cos(t) * Math.cos(a), Math.sin(a), Math.sin(t) * Math.cos(a)]);
+    else out.push(ecl(t));
+  }
+  return out;
+}
+/** A point of the ecliptic (longitude in radians), tilted from the equator. */
+function ecl(lon: number): V3 {
+  const x = Math.cos(lon), z = Math.sin(lon);
+  return [x, -z * Math.sin(TILT), z * Math.cos(TILT)];
+}
+
 /**
- * An armillary sphere in CSS 3D: meridian rings, the tilted ecliptic with the twelve signs and a gold
- * Venus riding it. It turns by itself; drag (or swipe) to spin it. Still for reduced motion.
+ * An armillary sphere drawn in real 3D (two canvases, so rings pass behind and in front of the
+ * centre): meridians, tropics, the tilted ecliptic with its twelve signs, and at the heart a glowing
+ * Venus in violet and bordeaux. The sign Venus walks in now is lit and joined to her by a ray.
+ * It turns by itself; drag or swipe to spin it. Still for reduced motion.
  */
 export function Armillary({ className, venusLon = 0 }: { className?: string; venusLon?: number }) {
-  const ball = useRef<HTMLDivElement>(null);
+  const host = useRef<HTMLDivElement>(null);
+  const back = useRef<HTMLCanvasElement>(null);
+  const front = useRef<HTMLCanvasElement>(null);
+  const tokens = useRef<(HTMLSpanElement | null)[]>([]);
+  const venusSign = Math.floor((((venusLon % 360) + 360) % 360) / 30);
+
   useEffect(() => {
-    const el = ball.current;
-    if (!el) return;
+    const el = host.current, cb = back.current, cf = front.current;
+    if (!el || !cb || !cf) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let ry = 20, rx = -18, v = 0.12, drag: { x: number; y: number; ry: number; rx: number } | null = null, raf = 0;
-    const draw = () => (el.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`);
-    const tick = () => {
+    const bx = cb.getContext("2d")!, fx = cf.getContext("2d")!;
+    let W = 0, dpr = 1;
+    const size = () => {
+      W = el.clientWidth;
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      for (const c of [cb, cf]) {
+        c.width = Math.round(W * dpr);
+        c.height = Math.round(W * dpr);
+      }
+    };
+    size();
+    const ro = new ResizeObserver(size);
+    ro.observe(el);
+
+    const rings: { pts: V3[]; w: number; a: number; gold?: boolean }[] = [
+      ...[0, 30, 60, 90, 120, 150].map((d) => ({ pts: circle("meridian", d * DEG), w: 1, a: 0.45 })),
+      { pts: circle("parallel", 0), w: 1.3, a: 0.6 },
+      { pts: circle("parallel", TILT), w: 0.8, a: 0.35 },
+      { pts: circle("parallel", -TILT), w: 0.8, a: 0.35 },
+      { pts: circle("parallel", 66.56 * DEG), w: 0.7, a: 0.25 },
+      { pts: circle("parallel", -66.56 * DEG), w: 0.7, a: 0.25 },
+      { pts: circle("ecliptic", 0, 180), w: 3.2, a: 1, gold: true },
+    ];
+    // Sign boundaries: short ticks across the ecliptic band.
+    const ticks: [V3, V3][] = Array.from({ length: 36 }, (_, i) => {
+      const p = ecl(i * 10 * DEG);
+      const k = i % 3 === 0 ? 0.07 : 0.035;
+      return [[p[0] * (1 - k), p[1] * (1 - k), p[2] * (1 - k)], [p[0] * (1 + k), p[1] * (1 + k), p[2] * (1 + k)]];
+    });
+    // A few far stars around the sphere.
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const stars = Array.from({ length: 70 }, () => {
+      const u = rnd() * 2 - 1, th = rnd() * Math.PI * 2, r = 1.25 + rnd() * 0.35;
+      const s = Math.sqrt(1 - u * u);
+      return { p: [s * Math.cos(th) * r, u * r, s * Math.sin(th) * r] as V3, tw: rnd() * 6, z: 0.4 + rnd() * 1.1 };
+    });
+
+    let ry = -35 * DEG, rx = 18 * DEG, v = 0.0022, raf = 0, visible = true, t0 = performance.now();
+    let drag: { x: number; y: number; ry: number; rx: number; t: number } | null = null;
+    const project = (p: V3): [number, number, number, number] => {
+      // rotate about Y, then about X
+      const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+      const x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy;
+      const y2 = p[1] * cx - z1 * sx, z2 = p[1] * sx + z1 * cx;
+      const R = W * 0.4, f = 3.2;
+      const k = f / (f - z2);
+      return [W / 2 + x1 * R * k, W / 2 - y2 * R * k, z2, k];
+    };
+
+    const draw = (now: number) => {
+      const t = (now - t0) / 1000;
+      for (const [c, x] of [[cb, bx], [cf, fx]] as const) {
+        x.setTransform(dpr, 0, 0, dpr, 0, 0);
+        x.clearRect(0, 0, c.width, c.height);
+        x.lineCap = "round";
+      }
+      // Stars (behind everything).
+      for (const s of stars) {
+        const [px, py, z] = project(s.p);
+        const a = (0.25 + 0.35 * Math.sin(t * 1.3 + s.tw) ** 2) * (z < 0 ? 0.6 : 1);
+        bx.fillStyle = `rgba(201,164,106,${a.toFixed(3)})`;
+        bx.beginPath();
+        bx.arc(px, py, s.z, 0, Math.PI * 2);
+        bx.fill();
+      }
+      // Rings: the half turned away goes on the back canvas (behind Venus), the rest in front.
+      for (const r of rings) {
+        let prev = project(r.pts[0]!);
+        for (let i = 1; i < r.pts.length; i++) {
+          const cur = project(r.pts[i]!);
+          const z = (prev[2] + cur[2]) / 2;
+          const x = z < 0 ? bx : fx;
+          const depth = (z + 1) / 2; // 0 back … 1 front
+          const alpha = r.a * (0.18 + 0.82 * depth);
+          x.strokeStyle = r.gold ? `rgba(${Math.round(176 + 40 * depth)},${Math.round(136 + 40 * depth)},${Math.round(78 + 40 * depth)},${alpha.toFixed(3)})` : `rgba(201,164,106,${alpha.toFixed(3)})`;
+          x.lineWidth = r.w * (0.55 + 0.6 * depth) * cur[3];
+          if (r.gold) {
+            x.shadowColor = `rgba(230,190,120,${(0.6 * depth).toFixed(2)})`;
+            x.shadowBlur = 10 * depth;
+          }
+          x.beginPath();
+          x.moveTo(prev[0], prev[1]);
+          x.lineTo(cur[0], cur[1]);
+          x.stroke();
+          x.shadowBlur = 0;
+          prev = cur;
+        }
+      }
+      for (const [a, b] of ticks) {
+        const pa = project(a), pb = project(b);
+        const z = (pa[2] + pb[2]) / 2;
+        const x = z < 0 ? bx : fx;
+        x.strokeStyle = `rgba(201,164,106,${(0.25 + 0.6 * ((z + 1) / 2)).toFixed(3)})`;
+        x.lineWidth = 1;
+        x.beginPath();
+        x.moveTo(pa[0], pa[1]);
+        x.lineTo(pb[0], pb[1]);
+        x.stroke();
+      }
+      // The ray from Venus to the sign she is in now.
+      const vp = project(ecl((venusLon * DEG)));
+      const vx = vp[2] < 0 ? bx : fx;
+      const g = vx.createLinearGradient(W / 2, W / 2, vp[0], vp[1]);
+      g.addColorStop(0, "rgba(214,120,190,0)");
+      g.addColorStop(0.35, "rgba(214,120,190,.55)");
+      g.addColorStop(1, "rgba(255,226,170,.95)");
+      vx.strokeStyle = g;
+      vx.lineWidth = 1.6;
+      vx.setLineDash([3, 5]);
+      vx.lineDashOffset = -t * 18;
+      vx.beginPath();
+      vx.moveTo(W / 2, W / 2);
+      vx.lineTo(vp[0], vp[1]);
+      vx.stroke();
+      vx.setLineDash([]);
+      vx.fillStyle = "#FFE6B0";
+      vx.shadowColor = "rgba(255,210,140,.95)";
+      vx.shadowBlur = 16;
+      vx.beginPath();
+      vx.arc(vp[0], vp[1], 3.4 * vp[3], 0, Math.PI * 2);
+      vx.fill();
+      vx.shadowBlur = 0;
+      // Sign tokens: always facing you, smaller and fainter when behind, under Venus when behind.
+      SIGNS.forEach((_, i) => {
+        const node = tokens.current[i];
+        if (!node) return;
+        const [px, py, z, k] = project(ecl((i * 30 + 15) * DEG));
+        const depth = (z + 1) / 2;
+        node.style.transform = `translate(${(px - 14).toFixed(1)}px,${(py - 14).toFixed(1)}px) scale(${(0.62 + 0.5 * depth * k).toFixed(3)})`;
+        node.style.opacity = (0.35 + 0.65 * depth).toFixed(2);
+        node.style.zIndex = z < 0 ? "1" : "4";
+      });
+    };
+    const tick = (now: number) => {
       if (!drag && !reduce) ry += v;
-      v += (0.12 - v) * 0.02;
-      draw();
-      raf = requestAnimationFrame(tick);
+      v += (0.0022 - v) * 0.02;
+      draw(now);
+      raf = visible ? requestAnimationFrame(tick) : 0;
     };
     raf = requestAnimationFrame(tick);
-    const host = el.parentElement!;
+    const io = new IntersectionObserver(([e]) => {
+      visible = !!e?.isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(tick);
+    });
+    io.observe(el);
+
     const down = (e: PointerEvent) => {
-      drag = { x: e.clientX, y: e.clientY, ry, rx };
-      host.setPointerCapture(e.pointerId);
+      drag = { x: e.clientX, y: e.clientY, ry, rx, t: performance.now() };
+      el.setPointerCapture(e.pointerId);
     };
     const move = (e: PointerEvent) => {
       if (!drag) return;
       const dx = e.clientX - drag.x;
-      v = dx * 0.02;
-      ry = drag.ry + dx * 0.4;
-      rx = Math.max(-60, Math.min(40, drag.rx - (e.clientY - drag.y) * 0.3));
+      const nry = drag.ry + dx * 0.008;
+      v = (nry - ry) * 0.6;
+      ry = nry;
+      rx = Math.max(-70 * DEG, Math.min(70 * DEG, drag.rx + (e.clientY - drag.y) * 0.006));
     };
     const up = () => (drag = null);
-    host.addEventListener("pointerdown", down);
-    host.addEventListener("pointermove", move);
-    host.addEventListener("pointerup", up);
-    host.addEventListener("pointercancel", up);
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
     return () => {
       cancelAnimationFrame(raf);
-      host.removeEventListener("pointerdown", down);
-      host.removeEventListener("pointermove", move);
-      host.removeEventListener("pointerup", up);
-      host.removeEventListener("pointercancel", up);
+      ro.disconnect();
+      io.disconnect();
+      el.removeEventListener("pointerdown", down);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
     };
-  }, []);
-  const ring = "absolute inset-0 rounded-full border";
+  }, [venusLon]);
+
   return (
-    <div className={cn("relative aspect-square cursor-grab touch-none select-none [perspective:1100px] active:cursor-grabbing", className)} aria-hidden>
-      <div ref={ball} className="absolute inset-[6%] [transform-style:preserve-3d]">
-        {[0, 30, 60, 90, 120, 150].map((a) => <span key={a} className={cn(ring, "border-gold/30")} style={{ transform: `rotateY(${a}deg)` }} />)}
-        <span className={cn(ring, "border-gold/40")} style={{ transform: "rotateX(90deg)" }} />
-        {/* The ecliptic, tilted 23.4°, with the signs and Venus. */}
-        <div className="absolute inset-0 [transform-style:preserve-3d]" style={{ transform: "rotateX(90deg) rotateY(23.4deg)" }}>
-          <span className={cn(ring, "border-2 border-gold shadow-[0_0_30px_rgba(201,164,106,.45)]")} />
-          {SIGNS.map((s, i) => {
-            const a = ((i * 30 + 15) * Math.PI) / 180;
-            return (
-              <span key={s} className="absolute flex h-6 w-6 items-center justify-center rounded-full bg-[#0C0B0D]/70 text-gold" style={{ left: `${(50 + 50 * Math.cos(a)).toFixed(3)}%`, top: `${(50 - 50 * Math.sin(a)).toFixed(3)}%`, transform: "translate(-50%,-50%) rotateX(-90deg)" }}>
-                <Icon name={ZODIAC_ICONS[s]} className="h-3.5 w-3.5" />
-              </span>
-            );
-          })}
-          <span className="absolute h-5 w-5 rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFF3D1,#C9A46A_55%,#6E2340)] shadow-[0_0_24px_rgba(255,220,150,.9)]" style={{ left: `${(50 + 50 * Math.cos((venusLon * Math.PI) / 180)).toFixed(3)}%`, top: `${(50 - 50 * Math.sin((venusLon * Math.PI) / 180)).toFixed(3)}%`, transform: "translate(-50%,-50%) rotateX(-90deg)" }} />
-        </div>
-        {/* Earth at the centre. */}
-        <span className="absolute top-1/2 left-1/2 -mt-[9%] -ml-[9%] h-[18%] w-[18%] rounded-full bg-[radial-gradient(circle_at_35%_30%,#9DC1D8,#2E4E6B_60%,#0C0B0D)] shadow-[0_0_40px_rgba(110,35,64,.5)]" />
-      </div>
+    <div ref={host} className={cn("relative aspect-square cursor-grab touch-none select-none active:cursor-grabbing", className)} aria-hidden>
+      {/* A soft violet glow behind the whole sphere. */}
+      <span className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgba(150,52,120,.22),rgba(110,31,75,.08)_45%,transparent_70%)] blur-2xl" />
+      <canvas ref={back} className="absolute inset-0 z-0 h-full w-full" />
+      {/* Venus at the heart: a lit sphere in violet and bordeaux, breathing light, with her sign. */}
+      <span className="absolute top-1/2 left-1/2 z-[2] h-[30%] w-[30%] -translate-x-1/2 -translate-y-1/2">
+        <span className="absolute -inset-[45%] animate-[hov-venus-halo_5s_ease-in-out_infinite] rounded-full bg-[radial-gradient(circle,rgba(214,110,180,.45),rgba(122,30,72,.22)_42%,transparent_68%)]" />
+        <span className="absolute -inset-[14%] animate-[hov-venus-ring_9s_linear_infinite] rounded-full border border-[#E7B6D9]/30 [border-top-color:rgba(255,226,170,.8)]" />
+        <span className="absolute inset-0 overflow-hidden rounded-full bg-[radial-gradient(circle_at_32%_28%,#FCE3F2_0%,#E39BCB_14%,#B04A8E_36%,#7A1E4E_62%,#3A0A22_84%,#1A0410_100%)] shadow-[inset_-14px_-18px_30px_rgba(20,2,12,.75),inset_6px_8px_18px_rgba(255,220,240,.35),0_0_40px_rgba(196,80,150,.65),0_0_90px_rgba(122,30,72,.55)]">
+          {/* Drifting cloud bands, as on the real planet. */}
+          <span className="absolute -inset-x-1/2 inset-y-0 animate-[hov-venus-clouds_14s_linear_infinite] bg-[repeating-linear-gradient(-14deg,transparent_0_9%,rgba(255,214,236,.16)_11%,transparent_15%,rgba(90,10,45,.22)_19%,transparent_24%)] mix-blend-soft-light" />
+          <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_70%_78%,rgba(255,170,120,.28),transparent_45%)]" />
+        </span>
+        <svg viewBox="0 0 40 40" className="absolute inset-[24%] h-[52%] w-[52%] drop-shadow-[0_0_6px_rgba(255,226,170,.9)]">
+          <defs>
+            <linearGradient id="hov-venus-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#FFF1CF" />
+              <stop offset=".55" stopColor="#E3C27E" />
+              <stop offset="1" stopColor="#B98A3E" />
+            </linearGradient>
+          </defs>
+          <circle cx="20" cy="14.5" r="8.5" fill="none" stroke="url(#hov-venus-gold)" strokeWidth="2.4" />
+          <path d="M20 23v13M14 30.5h12" fill="none" stroke="url(#hov-venus-gold)" strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
+      </span>
+      <canvas ref={front} className="pointer-events-none absolute inset-0 z-[3] h-full w-full" />
+      {SIGNS.map((s, i) => (
+        <span
+          key={s}
+          ref={(n) => {
+            tokens.current[i] = n;
+          }}
+          className={cn(
+            "pointer-events-none absolute top-0 left-0 flex h-7 w-7 items-center justify-center rounded-full border will-change-transform",
+            i === venusSign ? "border-[#FFE2A8] bg-[#2A0B1D] text-[#FFE2A8] shadow-[0_0_18px_rgba(255,210,140,.85)]" : "border-gold/40 bg-[#0C0B0D]/85 text-gold",
+          )}
+        >
+          <Icon name={ZODIAC_ICONS[s]} className="h-3.5 w-3.5" />
+        </span>
+      ))}
     </div>
   );
 }

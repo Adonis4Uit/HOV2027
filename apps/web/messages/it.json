@@ -92,7 +92,7 @@
       "cta": "Leggi la guida"
     },
     "passport": {
-      "kicker": "Astro-Style Passport",
+      "kicker": "Passaporto Astro-Stile",
       "title": "Il tuo tema, su misura.",
       "lead": "Data, ora e città di nascita. In pochi secondi calcoliamo Venere, Ascendente, Sole e Luna, e tutta la House si riorganizza intorno a te.",
       "cta": "Crea il passaporto",
@@ -107,7 +107,7 @@
       "ctaMine": "Apri il mio dossier di stile"
     },
     "journal": {
-      "kicker": "The Venusian Journal",
+      "kicker": "Il Diario di Venere",
       "title": "Leggi il cielo, poi il guardaroba",
       "cta": "Tutte le storie"
     },
@@ -260,7 +260,7 @@
   "Calculator": {
     "metaTitle": "Astro-Style Passport · Calcola la tua Venere",
     "metaDescription": "Calcola il segno della tua Venere, Ascendente, Sole e Luna e leggili come un guardaroba: archetipo, palette, tessuti e capo firma.",
-    "kicker": "Astro-Style Passport",
+    "kicker": "Passaporto Astro-Stile",
     "title1": "Il tuo tema,",
     "title2": "su misura.",
     "lead": "Data, ora e città di nascita. Collochiamo Venere, Ascendente, Sole e Luna, poi li leggiamo come un guardaroba.",
@@ -290,7 +290,7 @@
     "result": {
       "kicker": "Il tuo passaporto",
       "venusIn": "Venere in {sign}",
-      "passportTitle": "Astro-Style Passport",
+      "passportTitle": "Passaporto Astro-Stile",
       "holder": "Titolare",
       "anonymous": "Venusiana",
       "born": "Nascita",
@@ -321,7 +321,10 @@
       "share": "Copia il link del passaporto",
       "copied": "Link copiato",
       "edit": "Modifica i dati",
-      "again": "Calcola un altro tema"
+      "again": "Calcola un altro tema",
+      "png": "Salva come immagine",
+      "pngDone": "Salvata",
+      "compat": "Compatibilità di Venere con qualcuno"
     },
     "elements": {
       "fire": "Fuoco",
@@ -485,7 +488,10 @@
       "saleLabel": "Prezzo speciale",
       "saleEnds": "finisce tra",
       "saleFrom": "dal",
-      "photoOf": "di"
+      "photoOf": "di",
+      "ask": "Chiedi di questo capo",
+      "askSubject": "Domanda su: {title}",
+      "askBody": "Buongiorno House of Venus,\n\nho una domanda su «{title}» ({url}):\n\n"
     },
     "closed": {
       "kicker": "La boutique",
@@ -601,7 +607,7 @@
   },
   "Journal": {
     "metaTitle": "Il Venusian Journal",
-    "kicker": "The Venusian Journal",
+    "kicker": "Il Diario di Venere",
     "title1": "Leggi il cielo,",
     "title2": "poi il guardaroba.",
     "lead": "Transiti, archivi e le storie dietro ai capi. Nuove lettere a ogni ingresso di Venere.",
@@ -721,8 +727,8 @@
     ]
   },
   "Drops": {
-    "metaTitle": "Venus Transit Drops",
-    "kicker": "Venus Transit Drops",
+    "metaTitle": "Drop dei Transiti di Venere",
+    "kicker": "Drop dei Transiti di Venere",
     "title1": "Capsule tagliate",
     "title2": "per il nuovo cielo.",
     "lead": "Ogni volta che Venere cambia segno si apre una piccola capsule. L'accesso anticipato va prima a chi è nata con Venere in quel segno.",
@@ -1317,7 +1323,8 @@
       "palette": "Palette",
       "readMine": "Leggi la mia matrice",
       "tarot": "I Tarocchi di Venere"
-    }
+    },
+    "diagram": "Matrice del Destino"
   },
   "Tarot": {
     "metaTitle": "I Tarocchi di Venere",
@@ -2376,7 +2383,7 @@
     "replies": "risposte",
     "latest": "Ultime discussioni",
     "members": "Membri",
-    "newThread": "Nuova discussione",
+    "newThread": "Scrivi un nuovo post",
     "titlePh": "Titolo (o usiamo le tue prime parole)",
     "bodyPh": "Scrivi…",
     "publish": "Pubblica",
@@ -2446,7 +2453,15 @@
       "magic": "Cielo e magia",
       "hands": "Mani"
     },
-    "allMembers": "Tutti i membri"
+    "allMembers": "Tutti i membri",
+    "threadsKicker": "In questa stanza",
+    "threadsTitle": "{n, plural, =0 {Ancora nessun post} one {# post} other {# post}}",
+    "write": "Scrivi un post",
+    "pager": {
+      "prev": "Precedente",
+      "next": "Successiva",
+      "page": "Pagina {n} di {total}"
+    }
   },
   "Community": {
     "title": "La mia pagina nel Salotto",
@@ -2717,7 +2732,8 @@
       "earth": "Luna in un segno di terra: lana, pelle, cammello, cose che durano.",
       "air": "Luna in un segno d'aria: strati leggeri, stampe, una sciarpa che si muove.",
       "water": "Luna in un segno d'acqua: seta, velluto, blu profondi e prugna."
-    }
+    },
+    "ics": "Aggiungi le lune al calendario"
   },
   "Retro": {
     "kicker": "Retrogradi",
@@ -2956,7 +2972,9 @@
   },
   "Share": {
     "share": "Condividi",
-    "copied": "Link copiato"
+    "copied": "Link copiato",
+    "calendar": "Aggiungi al calendario",
+    "print": "Stampa o salva PDF"
   },
   "VenusCompat": {
     "kicker": "Venere con Venere",
@@ -3155,5 +3173,108 @@
         "a": "Certo: scrivici all'indirizzo qui sotto, oppure entra nel Salotto."
       }
     ]
+  },
+  "ArticleTools": {
+    "save": "Salva",
+    "saved": "Salvato",
+    "listen": "Ascolta",
+    "pause": "Pausa",
+    "resume": "Riprendi",
+    "stop": "Stop",
+    "size": "Dimensione testo",
+    "smaller": "Testo più piccolo",
+    "bigger": "Testo più grande",
+    "savedList": "Salvati"
+  },
+  "SkyIcs": {
+    "name": "House of Venus · Il cielo",
+    "new": "Luna nuova in {sign}",
+    "newDesc": "Inizia piano: un capo nuovo, indossato da solo.",
+    "full": "Luna piena in {sign}",
+    "fullDesc": "Indossa l'abito che tieni per le sere.",
+    "venus": "Venere entra in {sign}",
+    "venusDesc": "Venere cambia segno: un gusto nuovo per le prossime settimane.",
+    "retro": "{body} retrograda",
+    "retroDesc": "Un tempo per rivedere, riparare e riscoprire ciò che hai già."
+  },
+  "VenusVisit": {
+    "kicker": "Venere nel cielo",
+    "here": "Venere è in {sign} proprio ora",
+    "until": "Resta fino al {date}.",
+    "next": "Venere torna in {sign} il {date}",
+    "inDays": "{n, plural, one {Domani} other {Tra # giorni}}",
+    "stays": "fino al {date}",
+    "event": "Venere entra in {sign}",
+    "eventDesc": "Inizia la stagione del gusto del tuo segno."
+  },
+  "YourDay": {
+    "kicker": "La tua giornata",
+    "moonIn": "La Luna in {sign}",
+    "withVenus": "Con la tua Venere in {sign}",
+    "personalDay": "Il tuo giorno personale",
+    "calendar": "Calendario lunare",
+    "numbers": "Numerologia",
+    "aspect": {
+      "same": {
+        "title": "La Luna sulla tua Venere",
+        "text": "Oggi il tuo gusto parla forte: fidati del primo capo che scegli."
+      },
+      "sextile": {
+        "title": "Un'armonia facile",
+        "text": "I piccoli cambi riescono senza sforzo: un foulard nuovo, orecchini diversi."
+      },
+      "square": {
+        "title": "Attrito, quello utile",
+        "text": "Qualcosa può non tornare: cambia un dettaglio invece di ricominciare."
+      },
+      "trine": {
+        "title": "Tutto scorre",
+        "text": "Oggi tutto si abbina: una buona giornata per un accostamento più audace."
+      },
+      "opposition": {
+        "title": "Lo specchio",
+        "text": "Il parere degli altri pesa di più: vestiti prima per te."
+      },
+      "quiet": {
+        "title": "Un cielo tranquillo",
+        "text": "Oggi nessun legame forte: resta sui preferiti di cui ti fidi."
+      }
+    },
+    "day": {
+      "1": "Nuovo inizio",
+      "2": "Collaborazione",
+      "3": "Espressione",
+      "4": "Ordine",
+      "5": "Cambiamento",
+      "6": "Bellezza",
+      "7": "Riflessione",
+      "8": "Forza",
+      "9": "Compimento"
+    }
+  },
+  "GiftReading": {
+    "kicker": "Una lettura in regalo",
+    "title": "Regala a qualcuno le sue stelle",
+    "lead": "Una lettura di Venere scritta per un'altra persona: inserisci i suoi dati di nascita, noi la scriviamo a mano e la conferma arriva a te.",
+    "steps": [
+      "Scegli la lettura e inserisci data, ora e luogo di nascita della persona.",
+      "Paga con bonifico o BLIK: conferma e riepilogo arrivano alla tua e-mail.",
+      "Ricevi la lettura finita, pronta da regalare."
+    ],
+    "cta": "Regala una lettura",
+    "all": "Tutte le letture"
+  },
+  "A11y": {
+    "prev": "Precedente",
+    "next": "Successivo",
+    "chapters": "Capitoli"
+  },
+  "ErrorPage": {
+    "kicker": "Una piccola eclissi",
+    "title": "Questa pagina non si è aperta.",
+    "reloading": "Riapriamo la pagina…",
+    "lead": "Qualcosa si è messo di mezzo durante il caricamento. Riprova: di solito si apre subito. Se succede ancora, scrivici.",
+    "retry": "Riprova",
+    "reload": "Ricarica la pagina"
   }
 }

@@ -321,7 +321,10 @@
       "share": "Copy passport link",
       "copied": "Link copied",
       "edit": "Change details",
-      "again": "Calculate another chart"
+      "again": "Calculate another chart",
+      "png": "Save as image",
+      "pngDone": "Saved",
+      "compat": "Venus compatibility with someone"
     },
     "elements": {
       "fire": "Fire",
@@ -485,7 +488,10 @@
       "saleLabel": "Special price",
       "saleEnds": "ends in",
       "saleFrom": "from",
-      "photoOf": "of"
+      "photoOf": "of",
+      "ask": "Ask about this piece",
+      "askSubject": "Question about: {title}",
+      "askBody": "Hello House of Venus,\n\nI have a question about “{title}” ({url}):\n\n"
     },
     "closed": {
       "kicker": "The boutique",
@@ -1317,7 +1323,8 @@
       "palette": "Palette",
       "readMine": "Read my matrix",
       "tarot": "The Venus Tarot"
-    }
+    },
+    "diagram": "Destiny Matrix"
   },
   "Tarot": {
     "metaTitle": "The Venus Tarot",
@@ -2376,7 +2383,7 @@
     "replies": "replies",
     "latest": "Latest threads",
     "members": "Members",
-    "newThread": "New thread",
+    "newThread": "Write a new post",
     "titlePh": "Title (or we use your first words)",
     "bodyPh": "Write…",
     "publish": "Publish",
@@ -2446,7 +2453,15 @@
       "magic": "Sky & magic",
       "hands": "Hands"
     },
-    "allMembers": "All members"
+    "allMembers": "All members",
+    "threadsKicker": "In this room",
+    "threadsTitle": "{n, plural, =0 {No posts yet} one {# post} other {# posts}}",
+    "write": "Write a post",
+    "pager": {
+      "prev": "Previous",
+      "next": "Next",
+      "page": "Page {n} of {total}"
+    }
   },
   "Community": {
     "title": "My Salon page",
@@ -2717,7 +2732,8 @@
       "earth": "Moon in an earth sign: wool, leather, camel, things that last.",
       "air": "Moon in an air sign: light layers, prints, a scarf that moves.",
       "water": "Moon in a water sign: silk, velvet, deep blues and plums."
-    }
+    },
+    "ics": "Add moons to my calendar"
   },
   "Retro": {
     "kicker": "Retrogrades",
@@ -2956,7 +2972,9 @@
   },
   "Share": {
     "share": "Share",
-    "copied": "Link copied"
+    "copied": "Link copied",
+    "calendar": "Add to calendar",
+    "print": "Print or save PDF"
   },
   "VenusCompat": {
     "kicker": "Venus with Venus",
@@ -3155,5 +3173,108 @@
         "a": "Of course: write to us at the address below, or join the Salon."
       }
     ]
+  },
+  "ArticleTools": {
+    "save": "Save",
+    "saved": "Saved",
+    "listen": "Listen",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop",
+    "size": "Text size",
+    "smaller": "Smaller text",
+    "bigger": "Bigger text",
+    "savedList": "Saved"
+  },
+  "SkyIcs": {
+    "name": "House of Venus · The sky",
+    "new": "New Moon in {sign}",
+    "newDesc": "Begin quietly: one new piece, worn alone.",
+    "full": "Full Moon in {sign}",
+    "fullDesc": "Wear the dress you save for evenings.",
+    "venus": "Venus enters {sign}",
+    "venusDesc": "Venus changes sign: a new taste for the weeks ahead.",
+    "retro": "{body} retrograde",
+    "retroDesc": "A time to revisit, mend and rediscover what you already own."
+  },
+  "VenusVisit": {
+    "kicker": "Venus in the sky",
+    "here": "Venus is in {sign} right now",
+    "until": "She stays until {date}.",
+    "next": "Venus returns to {sign} on {date}",
+    "inDays": "{n, plural, one {Tomorrow} other {In # days}}",
+    "stays": "until {date}",
+    "event": "Venus enters {sign}",
+    "eventDesc": "Your sign's season of taste begins."
+  },
+  "YourDay": {
+    "kicker": "Your day",
+    "moonIn": "The Moon in {sign}",
+    "withVenus": "With your Venus in {sign}",
+    "personalDay": "Your personal day",
+    "calendar": "Moon calendar",
+    "numbers": "Numerology",
+    "aspect": {
+      "same": {
+        "title": "The Moon on your Venus",
+        "text": "Your taste speaks loudly today: trust the first piece you reach for."
+      },
+      "sextile": {
+        "title": "An easy harmony",
+        "text": "Small changes look effortless: a new scarf, a different earring."
+      },
+      "square": {
+        "title": "Friction, the useful kind",
+        "text": "Something may feel off: change one detail instead of starting over."
+      },
+      "trine": {
+        "title": "Everything flows",
+        "text": "Things go together today: a good day for a bolder combination."
+      },
+      "opposition": {
+        "title": "The mirror",
+        "text": "Other people's opinions weigh more: dress for yourself first."
+      },
+      "quiet": {
+        "title": "A quiet sky",
+        "text": "No strong link today: keep to the favourites you trust."
+      }
+    },
+    "day": {
+      "1": "New start",
+      "2": "Partnership",
+      "3": "Expression",
+      "4": "Order",
+      "5": "Change",
+      "6": "Beauty",
+      "7": "Reflection",
+      "8": "Power",
+      "9": "Completion"
+    }
+  },
+  "GiftReading": {
+    "kicker": "A reading as a gift",
+    "title": "Give someone their stars",
+    "lead": "A Venus reading written for another person: you enter their birth data, we write it by hand and send the confirmation to you.",
+    "steps": [
+      "Choose the reading and enter their birth date, time and place.",
+      "Pay by transfer or BLIK: the confirmation and summary come to your e-mail.",
+      "You receive the finished reading, ready to give."
+    ],
+    "cta": "Gift a reading",
+    "all": "All readings"
+  },
+  "A11y": {
+    "prev": "Previous",
+    "next": "Next",
+    "chapters": "Chapters"
+  },
+  "ErrorPage": {
+    "kicker": "A small eclipse",
+    "title": "This page did not open.",
+    "reloading": "Opening the page again…",
+    "lead": "Something got in the way while loading. Try again: it usually opens at once. If it keeps happening, write to us.",
+    "retry": "Try again",
+    "reload": "Reload the page"
   }
 }

@@ -18,7 +18,7 @@ const N = ARCANA.length;
  * it can be dragged or stepped with the arrows while stopped; a click (or a second tap) opens the card.
  * Still for reduced motion.
  */
-export function ArcanaRibbon({ locale, className, dark }: { locale: string; className?: string; dark?: boolean }) {
+export function ArcanaRibbon({ locale, className, dark, mobileArrows = false }: { locale: string; className?: string; dark?: boolean; mobileArrows?: boolean }) {
   const t = useTranslations("Matrix.ribbon");
   const lang = (["en", "pl", "it"].includes(locale) ? locale : "en") as Lang;
   const wrap = useRef<HTMLDivElement>(null);
@@ -27,6 +27,8 @@ export function ArcanaRibbon({ locale, className, dark }: { locale: string; clas
   const goal = useRef<number | null>(null);
   const hold = useRef(false); // pointer over the ribbon or a card chosen
   const drag = useRef<{ id: number; start: number; from: number; moved: boolean } | null>(null);
+  const dragged = useRef(0); // when the last drag ended: the click that follows it is not a tap
+  const ptype = useRef("mouse");
   const idle = useRef<number | undefined>(undefined);
   const [paused, setPaused] = useState(false);
   const [sel, setSel] = useState<number | null>(null);
@@ -117,7 +119,7 @@ export function ArcanaRibbon({ locale, className, dark }: { locale: string; clas
     <div className={cn("relative py-8", className)}>
       <div
         ref={wrap}
-        className="group/rib relative touch-pan-y overflow-hidden select-none"
+        className="group/rib relative touch-pan-y overflow-x-clip select-none"
         onPointerEnter={(e) => e.pointerType === "mouse" && pause(true)}
         onPointerLeave={(e) => {
           if (e.pointerType !== "mouse") return;
@@ -125,6 +127,7 @@ export function ArcanaRibbon({ locale, className, dark }: { locale: string; clas
           if (open === null) pause(false);
         }}
         onPointerDown={(e) => {
+          ptype.current = e.pointerType;
           drag.current = { id: e.pointerId, start: e.clientX, from: x.current, moved: false };
           goal.current = null;
           pause(true);
@@ -133,24 +136,30 @@ export function ArcanaRibbon({ locale, className, dark }: { locale: string; clas
           const d = drag.current;
           if (!d || d.id !== e.pointerId) return;
           const dx = e.clientX - d.start;
-          if (!d.moved && Math.abs(dx) > 6) {
+          if (!d.moved && Math.abs(dx) > 10) {
             d.moved = true;
             (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
           }
           if (d.moved) setX(d.from + dx);
         }}
-        onPointerUp={(e) => {
+        onPointerUp={() => {
           const d = drag.current;
           drag.current = null;
-          if (!d) return;
-          if (!d.moved) {
-            const fig = (e.target as Element).closest<HTMLElement>("[data-i]");
-            if (fig) choose(Number(fig.dataset.i), e.pointerType !== "mouse");
-            else if (e.pointerType !== "mouse") {
-              setSel(null);
-              pause(false);
-            }
-          } else rest();
+          if (d?.moved) {
+            dragged.current = Date.now();
+            rest();
+          }
+        }}
+        // Taps and clicks go through the browser's own click: it forgives a trembling finger.
+        onClick={(e) => {
+          if (Date.now() - dragged.current < 350) return;
+          const fig = (e.target as Element).closest<HTMLElement>("[data-i]");
+          const touch = ptype.current !== "mouse";
+          if (fig) choose(Number(fig.dataset.i), touch);
+          else if (touch) {
+            setSel(null);
+            pause(false);
+          }
         }}
         onPointerCancel={() => {
           drag.current = null;
@@ -159,7 +168,7 @@ export function ArcanaRibbon({ locale, className, dark }: { locale: string; clas
       >
         <div className={cn("pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r md:w-40", dark ? "from-[#0C0B0D]" : "from-bg")} />
         <div className={cn("pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l md:w-40", dark ? "from-[#0C0B0D]" : "from-bg")} />
-        <div ref={track} className="flex w-max items-center gap-5 px-2 py-6 will-change-transform">
+        <div ref={track} className="flex w-max items-center gap-5 px-2 pt-9 pb-7 will-change-transform">
           {cards.map((a, i) => {
             const on = sel === i;
             return (
@@ -179,16 +188,11 @@ export function ArcanaRibbon({ locale, className, dark }: { locale: string; clas
                   <Image src={a.image} alt={i < N ? `${a.numeral} · ${a.title[lang]}` : ""} fill sizes="140px" placeholder={placeholderFor(a.image)} draggable={false} className="pointer-events-none object-cover" />
                   <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent pt-5 pb-1 text-center font-mono text-[9px] text-white/85">{a.numeral}</span>
                 </span>
-                {on && (
-                  <span className="absolute -bottom-9 left-1/2 -translate-x-1/2 animate-[hov-pop_.4s_ease-out] rounded-full bg-ink px-3 py-1 text-[9px] tracking-[0.18em] whitespace-nowrap text-bg uppercase">
-                    {t("open")} ↗
-                  </span>
-                )}
               </figure>
             );
           })}
         </div>
-        {/* Arrows: always on phones, on hover with a mouse. */}
+        {/* Arrows: on hover with a mouse; on phones only if switched on in Admin › Sections. */}
         {(["prev", "next"] as const).map((k) => (
           <button
             key={k}
@@ -198,7 +202,8 @@ export function ArcanaRibbon({ locale, className, dark }: { locale: string; clas
             onPointerUp={(e) => e.stopPropagation()}
             onClick={() => nudge(k === "next" ? 1 : -1)}
             className={cn(
-              "absolute top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-hairline bg-bg/90 shadow-lg backdrop-blur transition-all duration-300 hover:border-gold md:opacity-0 md:group-hover/rib:opacity-100",
+              "absolute top-1/2 z-20 h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-hairline bg-bg/90 shadow-lg backdrop-blur transition-all duration-300 hover:border-gold md:flex md:opacity-0 md:group-hover/rib:opacity-100",
+              mobileArrows ? "flex" : "hidden",
               k === "prev" ? "left-3 md:left-8" : "right-3 md:right-8",
               paused && "md:opacity-100",
             )}
@@ -207,9 +212,17 @@ export function ArcanaRibbon({ locale, className, dark }: { locale: string; clas
           </button>
         ))}
       </div>
-      <p className={cn("mt-3 text-center text-[10px] tracking-[0.22em] uppercase transition-opacity", dark ? "text-[#EDE6DA]/50" : "text-muted")}>
-        <span className="md:hidden">{t("hintTouch")}</span>
-        <span className="hidden md:inline">{t("hint")}</span>
+      <p className={cn("mt-1 text-center text-[10px] tracking-[0.22em] uppercase transition-colors duration-300", sel !== null ? "text-gold" : dark ? "text-[#EDE6DA]/50" : "text-muted")} aria-live="polite">
+        {sel !== null ? (
+          <button type="button" onClick={() => setOpen(sel % N)} className="inline-flex animate-[hov-pop_.4s_ease-out] items-center gap-2 tracking-[0.22em] uppercase">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold" /> {t("open")} · {ARCANA[sel % N]!.numeral} ↗
+          </button>
+        ) : (
+          <>
+            <span className="md:hidden">{t("hintTouch")}</span>
+            <span className="hidden md:inline">{t("hint")}</span>
+          </>
+        )}
       </p>
       <div className={cn("relative mt-4 overflow-hidden", dark ? "text-[#EDE6DA]/70" : "text-muted")}>
         <div className={cn("hov-drift-rev flex w-max border-y py-3", dark ? "border-white/10" : "border-hairline", paused && "[animation-play-state:paused]")}>

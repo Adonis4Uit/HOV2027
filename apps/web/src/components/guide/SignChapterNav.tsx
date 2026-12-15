@@ -1,9 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
+import { useTranslations } from "next-intl";
 
 /** Sticky chapter index under the header: jumps to each part of the sign page and follows the scroll. */
 export function SignChapterNav({ items }: { items: { id: string; label: string }[] }) {
+  const ta = useTranslations("A11y");
   const [active, setActive] = useState(items[0]?.id ?? "");
   const list = useRef<HTMLOListElement>(null);
   const [edge, setEdge] = useState({ l: false, r: false, p: 0, w: 1 });
@@ -48,7 +50,7 @@ export function SignChapterNav({ items }: { items: { id: string; label: string }
     return () => io.disconnect();
   }, [items]);
   return (
-    <nav aria-label="chapters" data-no-hint className="sticky top-[var(--hov-header-h,64px)] z-30 border-b border-hairline bg-bg/95 backdrop-blur-xl">
+    <nav aria-label={ta("chapters")} data-no-hint className="sticky top-[var(--hov-header-h,64px)] z-30 border-b border-hairline bg-bg/95 backdrop-blur-xl">
       <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-bg via-bg/85 to-transparent transition-opacity", edge.l ? "opacity-100" : "opacity-0")} />
       <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-bg via-bg/90 to-transparent transition-opacity", edge.r ? "opacity-100" : "opacity-0")} />
       <button type="button" tabIndex={-1} aria-hidden onClick={() => nudge(-1)} className={cn("absolute top-1/2 left-2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-gold/50 bg-bg text-gold shadow-md transition-all duration-300", edge.l ? "scale-100 opacity-100" : "pointer-events-none scale-75 opacity-0")}>‹</button>

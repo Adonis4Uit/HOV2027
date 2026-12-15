@@ -1,4 +1,4 @@
-import { sectionOn } from "@/lib/settings";
+import { getSettings, sectionOn } from "@/lib/settings";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -34,7 +34,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
         <a href="#calc" className={heroBtn}>{t("calculate")}</a>
         <a href="#pair" className={heroBtnGhost}>{t("pairCta")}</a>
       </PageHero>
-      <ArcanaRibbon locale={locale} className="mt-10" />
+      <ArcanaRibbon locale={locale} className="mt-10" mobileArrows={(await getSettings()).floatDock.ribbonArrows} />
       <section id="calc" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-8">
         <Suspense>
           <MatrixExperience />

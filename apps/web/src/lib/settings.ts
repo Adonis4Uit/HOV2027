@@ -12,7 +12,7 @@ export type Contact = { email: string; phone: string; address: string; instagram
 export type Fx = { mode: "auto" | "manual"; eur_pln: number; source: string; updated_at: string | null };
 export type Maintenance = { enabled: boolean; pl?: string; en?: string; it?: string };
 export type DockItem = { href: string; icon: string; label: { pl: string; en: string; it: string } };
-export type FloatDock = { top: boolean; orbit: boolean; install: boolean; items: DockItem[] };
+export type FloatDock = { top: boolean; orbit: boolean; install: boolean; items: DockItem[]; /** Arrows on card ribbons on phones too (always on with a mouse). */ ribbonArrows?: boolean };
 export const DOCK_DEFAULT: FloatDock = {
   top: true,
   orbit: true,
@@ -117,7 +117,7 @@ export async function getSettings(): Promise<SiteSettings> {
 export function normalizeDock(v: unknown): FloatDock {
   const d = (v ?? {}) as Partial<FloatDock>;
   const items = Array.isArray(d.items) ? d.items.filter((x) => x && typeof x.href === "string" && x.href.startsWith("/")).slice(0, 8) : DOCK_DEFAULT.items;
-  return { top: d.top !== false, orbit: d.orbit !== false, install: d.install !== false, items: items.length ? items : DOCK_DEFAULT.items };
+  return { top: d.top !== false, orbit: d.orbit !== false, install: d.install !== false, ribbonArrows: d.ribbonArrows === true, items: items.length ? items : DOCK_DEFAULT.items };
 }
 
 /** Euro price from the PLN price at the official rate (rounded like the database does). */

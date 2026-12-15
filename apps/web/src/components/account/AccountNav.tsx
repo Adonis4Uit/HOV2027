@@ -27,16 +27,20 @@ export function AccountNav() {
   // The strip follows where you are: the open tab is brought into view (at once on arrival, gliding after).
   const nav = useRef<HTMLElement>(null);
   const moved = useRef(false);
+  // Only a tab that is hidden moves: it comes in at the strip's left padding (never cut at the edge).
   useEffect(() => {
     const el = nav.current;
     const a = el?.querySelector<HTMLElement>('[aria-current="page"]');
     if (!el || !a || el.scrollWidth <= el.clientWidth) return;
-    const left = a.offsetLeft - (el.clientWidth - a.offsetWidth) / 2;
-    el.scrollTo({ left: Math.max(0, left), behavior: moved.current ? "smooth" : "auto" });
+    const r = a.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    if (r.left >= box.left && r.right <= box.right - 8) return;
+    const pad = parseFloat(getComputedStyle(el).paddingLeft) || 24;
+    el.scrollTo({ left: Math.max(0, el.scrollLeft + r.left - box.left - pad), behavior: moved.current ? "smooth" : "auto" });
     moved.current = true;
-  }, [path]);
+  }, [path, staff]);
   return (
-    <nav ref={nav} data-no-hint className="-mx-6 overflow-x-auto scroll-smooth px-6 [scrollbar-width:none] lg:mx-0 lg:overflow-visible lg:px-0">
+    <nav ref={nav} className="-mx-6 overflow-x-auto scroll-smooth px-6 [scrollbar-width:none] lg:mx-0 lg:overflow-visible lg:px-0">
       <ul className="flex gap-2 lg:flex-col lg:gap-1">
         {staff && (
           <li className="lg:mb-4">

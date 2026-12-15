@@ -77,7 +77,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
       <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-20">
         <VenusNow v={vn} emblem={imgsV.emblems[vn.sign]} signs={signs} signsIn={signsIn} />
       </section>
-      <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-20">
+      <section id="compat" className="mx-auto max-w-[1440px] scroll-mt-[calc(var(--hov-header-h)+16px)] px-6 pt-16 md:pt-20">
         <VenusCompat signs={signs} cover={uiV["decor.coupes"]} />
       </section>
       <section className="mx-auto max-w-[1440px] px-6 pt-20">

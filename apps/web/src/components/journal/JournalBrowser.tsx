@@ -1,6 +1,7 @@
 "use client";
 import Image, { type StaticImageData } from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { readSaved } from "./ArticleTools";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -8,20 +9,28 @@ import { cn } from "@/lib/cn";
 export type JournalItem = { slug: string; title: string; excerpt: string; category: string; catLabel: string; cover: StaticImageData | string | null; minutes: number; date: string };
 
 /** All stories: live search, a chip per section, and a staggered grid that re-deals on every filter. */
-export function JournalBrowser({ items, labels }: { items: JournalItem[]; labels: { search: string; all: string; minutes: string; noResults: string } }) {
+export function JournalBrowser({ items, labels }: { items: JournalItem[]; labels: { search: string; all: string; minutes: string; noResults: string; saved?: string } }) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string | null>(null);
+  // Articles kept with "Save" (this browser): a chip of their own.
+  const [saved, setSaved] = useState<string[]>([]);
+  useEffect(() => setSaved(readSaved()), []);
   const cats = useMemo(() => {
     const m = new Map<string, { label: string; n: number }>();
     for (const i of items) m.set(i.category, { label: i.catLabel, n: (m.get(i.category)?.n ?? 0) + 1 });
     return [...m.entries()];
   }, [items]);
-  const list = items.filter((i) => (!cat || i.category === cat) && (!q || `${i.title} ${i.excerpt} ${i.catLabel}`.toLowerCase().includes(q.toLowerCase())));
+  const list = items.filter((i) => (!cat || (cat === "__saved" ? saved.includes(i.slug) : i.category === cat)) && (!q || `${i.title} ${i.excerpt} ${i.catLabel}`.toLowerCase().includes(q.toLowerCase())));
   return (
     <div>
       <div className="flex flex-col gap-4 border-y border-hairline py-4 md:flex-row md:items-center md:justify-between">
         <div className="hov-noscrollbar flex gap-2 overflow-x-auto">
           <button type="button" onClick={() => setCat(null)} className={cn("shrink-0 rounded-full border px-4 py-2 text-[10px] tracking-[0.2em] uppercase transition", !cat ? "border-ink bg-ink text-bg" : "border-hairline text-muted hover:text-ink")}>{labels.all} <span className="opacity-60">{items.length}</span></button>
+          {saved.length > 0 && labels.saved && (
+            <button type="button" onClick={() => setCat(cat === "__saved" ? null : "__saved")} className={cn("flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-[10px] tracking-[0.2em] uppercase transition", cat === "__saved" ? "border-gold bg-gold/20" : "border-gold/50 text-ink hover:border-gold")}>
+              <svg viewBox="0 0 24 24" className="h-3 w-3" fill="currentColor" aria-hidden><path d="M6 3h12v18l-6-4-6 4z" /></svg> {labels.saved} <span className="opacity-60">{saved.length}</span>
+            </button>
+          )}
           {cats.map(([c, v]) => (
             <button key={c} type="button" onClick={() => setCat(cat === c ? null : c)} className={cn("shrink-0 rounded-full border px-4 py-2 text-[10px] tracking-[0.2em] uppercase transition", cat === c ? "border-ink bg-ink text-bg" : "border-hairline text-muted hover:text-ink")}>
               {v.label} <span className="opacity-60">{v.n}</span>

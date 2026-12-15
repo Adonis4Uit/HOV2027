@@ -8,6 +8,7 @@ import { Icon } from "@/components/icons/Icon";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { formatMoney, useBag } from "./BagProvider";
+import { RecentMini } from "@/components/shop/Recent";
 
 /** Slide-in bag panel, portalled to <body> (the header's backdrop-filter would trap it). */
 export function BagDrawer() {
@@ -71,6 +72,7 @@ export function BagDrawer() {
             <Link href="/shop" className="border-b border-ink pb-1 text-[11px] tracking-[0.24em] uppercase">
               {t("browse")}
             </Link>
+            {open && <RecentMini className="mt-4 w-full text-left" />}
           </div>
         ) : (
           <>

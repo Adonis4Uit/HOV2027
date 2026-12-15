@@ -13,6 +13,7 @@ import { pickLang } from "@/lib/tarot";
 import { useOracle } from "./OracleProvider";
 import { ArcanumCard } from "./ArcanumCard";
 import { MatrixDiagram } from "./MatrixDiagram";
+import { PrintButton } from "@/components/ui/PrintButton";
 
 const FREE: MatrixPointKey[] = ["core", "personality", "talent"];
 const ALL: MatrixPointKey[] = ["core", "personality", "talent", "material", "karmic", "love", "money", "fatherAncestry", "motherAncestry", "fatherKarma", "motherKarma"];
@@ -85,7 +86,7 @@ export function MatrixExperience() {
       </form>
 
       {m && card && (
-        <div className="mt-16 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.1fr_1fr]" key={shown}>
+        <div data-print-area className="mt-16 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.1fr_1fr]" key={shown}>
           <div className="flex flex-col items-center">
             <MatrixDiagram m={m} selected={sel} onSelect={setSel} locked={locked} />
             <div className="mt-8 flex flex-wrap justify-center gap-2">
@@ -96,6 +97,7 @@ export function MatrixExperience() {
                 </button>
               ))}
             </div>
+            <PrintButton className="mt-6" />
           </div>
 
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-[200px_1fr] lg:sticky lg:top-[calc(var(--hov-header-h)+2rem)]" key={sel}>

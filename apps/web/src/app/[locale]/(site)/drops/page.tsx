@@ -12,6 +12,7 @@ import { signNames } from "@/lib/i18n-helpers";
 import { upcomingIngresses } from "@/lib/transit";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { getSiteImages } from "@/lib/site-media";
+import { AddToCalendar } from "@/components/ui/AddToCalendar";
 
 export const revalidate = 3600;
 
@@ -62,9 +63,12 @@ export default async function DropsPage({ params }: { params: Promise<{ locale: 
                   <p className="mt-3 text-3xl md:text-4xl">
                     <Countdown to={d.date} units={{ d: "d", h: "h", m: "m", s: "s" }} />
                   </p>
-                  <Button href={`/venus/${d.sign}`} variant="outline" className="mt-8">
-                    {signs[d.sign]} · {t("notify")}
-                  </Button>
+                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                    <Button href={`/venus/${d.sign}`} variant="outline">
+                      {signs[d.sign]} · {t("notify")}
+                    </Button>
+                    <AddToCalendar title={`House of Venus · ${td("title", { sign: signsIn[d.sign] })}`} start={d.date} description={td("lead", { sign: signsIn[d.sign] })} />
+                  </div>
                 </div>
               </div>
             </section>

@@ -58,7 +58,7 @@ export function MyAstroCard() {
       </div>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link href="/account/profile" className={`${btn} bg-ink text-bg hover:bg-plum`}>{t("meCta")}</Link>
-        <Link href="/calculator" className={`${btn} border border-ink hover:bg-ink hover:text-bg`}>{t("meDossier")}</Link>
+        <Link href="/calculator#dossier" className={`${btn} border border-ink hover:bg-ink hover:text-bg`}>{t("meDossier")}</Link>
       </div>
     </>
   );

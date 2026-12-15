@@ -92,8 +92,10 @@ export function ScrollHints() {
         if (cur && el.scrollLeft <= 4) {
           const r = cur.getBoundingClientRect();
           const box = el.getBoundingClientRect();
+          // Only when it is hidden: it then opens at the strip's own left padding, never cut at the edge.
           if (r.right > box.right - 8 || r.left < box.left) {
-            el.scrollLeft += r.left - box.left - (box.width - r.width) / 2;
+            const pad = parseFloat(getComputedStyle(el).paddingLeft) || 16;
+            el.scrollLeft += r.left - box.left - pad;
             seen.add(el);
           }
         }

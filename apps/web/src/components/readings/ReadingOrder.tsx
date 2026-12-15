@@ -64,12 +64,20 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
     setTime(p.time);
     setCity(p.city);
   });
-  // The page is cached: a link like /readings?kind=matrix#order picks its reading here.
+  // The page is cached: a link like /readings?kind=matrix#order picks its reading here;
+  // ?for=other opens it as a gift (someone else's data, the account's birth data left out).
+  const gift = useRef(false);
   useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    if (q.get("for") === "other") {
+      gift.current = true;
+      fw.setMode("other");
+    }
     if (single) return;
-    const k = new URLSearchParams(location.search).get("kind");
+    const k = q.get("kind");
     if (k && (READING_KINDS as string[]).includes(k)) setKind(k as ReadingKind);
     if (location.hash === "#order") setTimeout(() => toTop(panel.current), 350);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [single]);
   const needsPlace = kind === "astral" || kind === "complete";
   const price = (k: ReadingKind) => money[`${k}-${currency}`] ?? "";
@@ -79,15 +87,16 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
   useEffect(() => {
     if (filled.current || !profile) return;
     filled.current = true;
-    setName((n) => n || profile.full_name || "");
     setEmail((e) => e || profile.email || "");
+    if (gift.current) return;
+    setName((n) => n || profile.full_name || "");
     if (profile.birth_date) {
       setDate((d) => d || profile.birth_date!);
       setTime((x) => x || (profile.birth_time ?? "").slice(0, 5));
     }
   }, [profile]);
   useEffect(() => {
-    if (!profile?.birth_city_id || city) return;
+    if (gift.current || !profile?.birth_city_id || city) return;
     fetch(`/api/cities?id=${profile.birth_city_id}`).then((r) => r.json()).then((d) => setCity((c) => c ?? d.cities?.[0] ?? null)).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [profile?.birth_city_id]);
