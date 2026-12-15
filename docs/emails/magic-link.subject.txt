@@ -1,0 +1,1 @@
+{{ if eq .Data.locale "pl" }}Twój link logowania · House of Venus{{ else if eq .Data.locale "it" }}Il tuo link di accesso · House of Venus{{ else }}Your sign-in link · House of Venus{{ end }}
