@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ProductCard } from "@/components/ui/ProductCard";
-import { CATALOG } from "@/lib/catalog";
+import { soldProducts } from "@/lib/catalog";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
+
+export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -17,7 +19,7 @@ export default async function SoldPage({ params }: { params: Promise<{ locale: s
   const { signsIn } = await signNames();
   const labels = await productCardLabels();
   const fmt = priceFormatter(locale);
-  const sold = CATALOG.filter((p) => p.sold);
+  const sold = await soldProducts();
   return (
     <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-24">
       <p className="hov-rise text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>

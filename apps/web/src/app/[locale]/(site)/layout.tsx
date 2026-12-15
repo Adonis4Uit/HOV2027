@@ -1,0 +1,31 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { BagDrawer } from "@/components/bag/BagDrawer";
+import { BagProvider } from "@/components/bag/BagProvider";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { Intro } from "@/components/motion/Intro";
+import { MotionRoot } from "@/components/motion/MotionRoot";
+import { getSettings } from "@/lib/settings";
+
+/** The public site: header, footer, bag and motion. The admin has its own shell. */
+export default async function SiteLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const [t, settings] = await Promise.all([getTranslations("Nav"), getSettings()]);
+  const note = settings.announcement.enabled ? settings.announcement[locale as "en" | "pl" | "it"] : "";
+  return (
+    <BagProvider enabled={settings.shopEnabled}>
+      <SmoothScroll />
+      <Intro />
+      <MotionRoot viewLabel={t("view")} />
+      {note && (
+        <div className="bg-ink px-6 py-2.5 text-center text-[11px] tracking-[0.22em] text-bg uppercase">{note}</div>
+      )}
+      <SiteHeader shopEnabled={settings.shopEnabled} />
+      <main>{children}</main>
+      <SiteFooter shopEnabled={settings.shopEnabled} contact={settings.contact} paymentMethods={settings.paymentMethods} />
+      <BagDrawer />
+    </BagProvider>
+  );
+}

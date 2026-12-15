@@ -13,7 +13,14 @@
     "close": "Zamknij menu",
     "calculator": "Oblicz swoją Wenus",
     "menuNote": "Vintage 1 of 1 · czytane z Twojego nieba",
-    "view": "Zobacz"
+    "view": "Zobacz",
+    "matrix": "Matryca",
+    "numerology": "Numerologia",
+    "tarot": "Tarot Wenus",
+    "readings": "Pełne odczyty",
+    "login": "Zaloguj się",
+    "myAccount": "Moje konto",
+    "admin": "Admin"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -138,7 +145,23 @@
     "returns": "Zwroty",
     "privacy": "Prywatność (RODO)",
     "terms": "Regulamin",
-    "shipsTo": "Wysyłka do Polski i UE · PLN / EUR"
+    "shipsTo": "Wysyłka do Polski i UE · PLN / EUR",
+    "thanks": "Witamy w listach. Kolejny przyjdzie z następnym tranzytem.",
+    "retry": "Spróbuj ponownie",
+    "wishlist": "Ulubione",
+    "atelier": "Atelier",
+    "calculator": "Kalkulator Wenus",
+    "oracle": "Wyrocznia",
+    "matrix": "Matryca przeznaczenia",
+    "numerology": "Numerologia",
+    "tarot": "Tarot Wenus",
+    "readings": "Pełne odczyty",
+    "account": "Moje konto",
+    "motto": "Słońce to to, kim jesteś. Wenus to to, co kochasz nosić.",
+    "place": "Kraków · od 2026",
+    "signature": "Vintage 1 of 1 · czytane z twojego nieba",
+    "matrixCta": "Odczytaj swoją matrycę",
+    "payments": "Akceptowane metody płatności"
   },
   "Signs": {
     "aries": "Baran",
@@ -371,7 +394,7 @@
     "soldLead": "Rzeczy, które znalazły swoją Wenus.",
     "product": {
       "reserve": "Zarezerwuj",
-      "reserveNote": "Zakupy ruszą wraz z otwarciem butiku. Rezerwacja trzyma rzecz przez 48 godzin.",
+      "reserveNote": "Każda rzecz jest 1 of 1: po złożeniu zamówienia czeka na ciebie, aż dokończysz płatność.",
       "resonates": "Dlaczego rezonuje",
       "details": "Szczegóły",
       "fabric": "Tkanina",
@@ -526,5 +549,264 @@
         "text": "Odparowana, owinięta w bezkwasową bibułę i opatrzona kartą archiwalną, a potem dopasowana do Wenus, dla której powstała."
       }
     ]
+  },
+  "Bag": {
+    "title": "Twój koszyk",
+    "close": "Zamknij koszyk",
+    "empty": "Jeszcze nic tu nie ma. Każda rzecz jest jedyna.",
+    "browse": "Przeglądaj butik",
+    "remove": "Usuń",
+    "subtotal": "Suma",
+    "note": "Rzeczy 1 of 1 są zarezerwowane dla ciebie po złożeniu zamówienia. Wysyłkę liczymy przy kasie.",
+    "checkout": "Do kasy",
+    "add": "Dodaj do koszyka",
+    "inBag": "W koszyku · zobacz",
+    "reserved": "Zarezerwowane",
+    "sold": "Sprzedane",
+    "shopClosed": "Butik jest chwilowo zamknięty"
+  },
+  "Auth": {
+    "email": "E-mail",
+    "password": "Hasło",
+    "name": "Imię i nazwisko",
+    "newPassword": "Nowe hasło",
+    "forgot": {
+      "kicker": "Konto",
+      "title": "Zresetuj hasło",
+      "lead": "Podaj e-mail, a wyślemy ci link."
+    },
+    "wait": "Chwileczkę…",
+    "signIn": "Zaloguj się",
+    "createAccount": "Załóż konto",
+    "noAccount": "Nowa w domu?",
+    "haveAccount": "Masz już konto?",
+    "passwordHint": "Co najmniej 8 znaków.",
+    "newsletter": "Wysyłaj mi listy od Wenus: nowe rzeczy 1 of 1, dropy i prognozę mojej Wenus.",
+    "terms": "Akceptuję <terms>regulamin</terms> i <privacy>politykę prywatności</privacy>.",
+    "checkEmail": "Wysłałyśmy link potwierdzający na {email}. Otwórz go, aby aktywować konto.",
+    "resetSent": "Jeśli konto o tym adresie istnieje, link do ustawienia nowego hasła jest w drodze.",
+    "sendReset": "Wyślij link",
+    "backToLogin": "Wróć do logowania",
+    "savePassword": "Zapisz nowe hasło",
+    "errors": {
+      "credentials": "Nieprawidłowy e-mail lub hasło.",
+      "unconfirmed": "Najpierw potwierdź e-mail: sprawdź skrzynkę.",
+      "short": "Hasło musi mieć co najmniej 8 znaków.",
+      "exists": "Konto z tym e-mailem już istnieje. Zaloguj się.",
+      "resetExpired": "Link wygasł. Poproś o nowy."
+    },
+    "login": {
+      "kicker": "Twoje konto",
+      "title": "Witaj ponownie",
+      "lead": "Zamówienia, profil astralny, odczyty i zapisane rzeczy w jednym miejscu."
+    },
+    "register": {
+      "kicker": "Dołącz do domu",
+      "title": "Załóż konto",
+      "lead": "Zapisz swój horoskop, śledź zamówienia i odblokuj pełne odczyty Wenus, Matrycy i liczb."
+    },
+    "reset": {
+      "kicker": "Konto",
+      "title": "Wybierz nowe hasło",
+      "lead": ""
+    }
+  },
+  "Account": {
+    "kicker": "Twoje konto",
+    "hello": "Cześć, {name}",
+    "venusIn": "Wenus w znaku {sign}",
+    "edit": "Edytuj",
+    "seeAll": "Zobacz wszystko",
+    "openReading": "Otwórz odczyt",
+    "wishlistAdd": "Dodaj do ulubionych",
+    "wishlistRemove": "Usuń z ulubionych",
+    "wishlistEmpty": "Nie masz jeszcze zapisanych rzeczy. Kliknij serce przy rzeczy, aby ją tu zachować.",
+    "readingsEmpty": "Nie masz jeszcze żadnych odczytów.",
+    "readingsDiscover": "Poznaj pełne odczyty",
+    "nav": {
+      "overview": "Podsumowanie",
+      "orders": "Zamówienia",
+      "profile": "Profil astralny",
+      "readings": "Odczyty",
+      "wishlist": "Ulubione",
+      "settings": "Ustawienia",
+      "logout": "Wyloguj"
+    },
+    "planets": {
+      "sun": "Słońce",
+      "moon": "Księżyc",
+      "venus": "Wenus",
+      "ascendant": "Ascendent"
+    },
+    "status": {
+      "pending": "Czeka na płatność",
+      "paid": "Opłacone",
+      "shipped": "Wysłane",
+      "delivered": "Dostarczone",
+      "cancelled": "Anulowane",
+      "refunded": "Zwrócone"
+    },
+    "overview": {
+      "astro": "Twoje niebo",
+      "setUp": "Uzupełnij profil astralny",
+      "astroEmpty": "Podaj dane urodzenia raz: twoja Wenus, Matryca i liczby będą z tobą wszędzie.",
+      "needTime": "wymaga godziny urodzenia",
+      "lifePath": "Liczba drogi życia",
+      "personalYear": "Rok osobisty",
+      "core": "Centrum matrycy",
+      "lastOrders": "Ostatnie zamówienia",
+      "readings": "Odblokowane odczyty",
+      "wishlist": "Zapisane rzeczy",
+      "deepKicker": "Pełne odczyty",
+      "deepTitle": "Twoja Wenus, Matryca i liczby, odczytane w całości"
+    },
+    "orders": {
+      "empty": "Nie masz jeszcze zamówień.",
+      "browse": "Przeglądaj butik",
+      "subtotal": "Suma częściowa",
+      "shipping": "Dostawa",
+      "total": "Razem",
+      "tracking": "Numer przesyłki",
+      "pendingNote": "Twoje rzeczy czekają na ciebie. Zapłać według danych z potwierdzenia; wysyłamy zaraz po zaksięgowaniu.",
+      "cancel": "Anuluj zamówienie",
+      "cancelConfirm": "Anulować to zamówienie? Rzeczy wrócą do butiku."
+    },
+    "profile": {
+      "title": "Profil astralny",
+      "lead": "Twoje dane urodzenia zasilają paszport Wenus, Matrycę przeznaczenia i liczby. Zmieniaj je, kiedy chcesz: wszystko zostanie przeliczone.",
+      "date": "Data urodzenia",
+      "time": "Godzina urodzenia",
+      "optional": "opcjonalnie",
+      "city": "Miejsce urodzenia",
+      "needCity": "Dodaj miasto, aby użyć godziny.",
+      "save": "Zapisz i oblicz",
+      "recalculate": "Zapisz i przelicz",
+      "saving": "Liczę…",
+      "saved": "Zapisano. Horoskop został przeliczony.",
+      "updated": "Ostatnio liczone {date}",
+      "open": "Otwórz",
+      "errors": {
+        "auth": "Zaloguj się ponownie.",
+        "date": "Podaj prawidłową datę.",
+        "city": "Wybierz miasto z podpowiedzi.",
+        "save": "Nie udało się zapisać. Spróbuj ponownie."
+      },
+      "links": {
+        "passport": {
+          "kicker": "Wenus",
+          "title": "Twój Astro-Style Passport"
+        },
+        "matrix": {
+          "kicker": "22 arkana",
+          "title": "Twoja Matryca przeznaczenia"
+        },
+        "numerology": {
+          "kicker": "Liczby",
+          "title": "Twoja numerologia"
+        }
+      }
+    },
+    "settings": {
+      "title": "Dane osobowe",
+      "email": "E-mail",
+      "name": "Imię i nazwisko",
+      "phone": "Telefon",
+      "address": "Adres dostawy",
+      "line1": "Ulica i numer",
+      "line2": "Mieszkanie, piętro (opcjonalnie)",
+      "postcode": "Kod pocztowy",
+      "city": "Miasto",
+      "country": "Kraj",
+      "language": "Język e-maili",
+      "newsletter": "Listy od Wenus (newsletter)",
+      "save": "Zapisz",
+      "saving": "Zapisuję…",
+      "saved": "Zapisano.",
+      "error": "Coś poszło nie tak.",
+      "newPassword": "Nowe hasło",
+      "changePassword": "Zmień hasło",
+      "pwShort": "Co najmniej 8 znaków.",
+      "pwSaved": "Hasło zmienione."
+    }
+  },
+  "Checkout": {
+    "pay": {
+      "title": "Jak zapłacić",
+      "amount": "Kwota",
+      "reference": "Tytuł przelewu",
+      "transfer": "Przelew bankowy",
+      "blik": "BLIK na telefon",
+      "soon": "Dane do płatności wyślemy na twój e-mail w ciągu kilku godzin."
+    },
+    "kicker": "Butik",
+    "title": "Kasa",
+    "closed": "Butik jest chwilowo zamknięty. Twój koszyk poczeka na ponowne otwarcie.",
+    "signInFirst": "Zaloguj się lub załóż konto, aby złożyć zamówienie: twoje rzeczy i ich historia zostaną z tobą.",
+    "signIn": "Zaloguj się",
+    "register": "Załóż konto",
+    "empty": "Twój koszyk jest pusty.",
+    "browse": "Przeglądaj butik",
+    "delivery": "Dostawa",
+    "contact": "Kontakt",
+    "address": "Adres dostawy",
+    "free": "Gratis",
+    "summary": "Twoje zamówienie",
+    "remove": "Usuń",
+    "subtotal": "Suma częściowa",
+    "shipping": "Dostawa",
+    "total": "Razem",
+    "place": "Złóż zamówienie",
+    "placing": "Rezerwuję twoje rzeczy…",
+    "legal": "Składając zamówienie akceptujesz regulamin sprzedaży. Płacisz po zamówieniu przelewem lub BLIK-iem; płatności kartą online już wkrótce.",
+    "thanks": "Dziękujemy. Zamówienie nr {number} złożone.",
+    "thanksLead": "Twoje rzeczy są zarezerwowane. Wyślemy je zaraz po zaksięgowaniu płatności, a wszystko śledzisz na swoim koncie.",
+    "seeOrder": "Zobacz zamówienie",
+    "methods": {
+      "pl": {
+        "title": "Polska",
+        "note": "InPost lub kurier, 1–3 dni"
+      },
+      "eu": {
+        "title": "Unia Europejska",
+        "note": "Ubezpieczony kurier, 3–6 dni"
+      },
+      "pickup": {
+        "title": "Odbiór w atelier",
+        "note": "Kraków, po umówieniu"
+      }
+    },
+    "fields": {
+      "name": "Imię i nazwisko",
+      "phone": "Telefon",
+      "line1": "Ulica i numer",
+      "line2": "Mieszkanie, piętro (opcjonalnie)",
+      "postcode": "Kod pocztowy",
+      "city": "Miasto",
+      "country": "Kraj",
+      "notes": "Uwagi dla atelier (opcjonalnie)"
+    },
+    "errors": {
+      "auth": "Zaloguj się ponownie.",
+      "unavailable": "Jedna z rzeczy została właśnie zarezerwowana przez kogoś innego. Usuń ją i spróbuj ponownie.",
+      "closed": "Butik właśnie się zamknął. Spróbuj później.",
+      "empty": "Twój koszyk jest pusty.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    }
+  },
+  "Readings": {
+    "kinds": {
+      "matrix": {
+        "title": "Odczyt Matrycy przeznaczenia"
+      },
+      "astral": {
+        "title": "Astralny odczyt stylu"
+      },
+      "numerology": {
+        "title": "Odczyt numerologiczny"
+      },
+      "complete": {
+        "title": "Pełny odczyt Wenus"
+      }
+    }
   }
 }

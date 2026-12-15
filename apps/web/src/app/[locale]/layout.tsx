@@ -1,12 +1,8 @@
 import { Bodoni_Moda, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { Intro } from "@/components/motion/Intro";
-import { MotionRoot } from "@/components/motion/MotionRoot";
 import { Providers } from "./providers";
 import "../globals.css";
 
@@ -28,19 +24,12 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations("Nav");
 
   return (
     <html lang={locale} suppressHydrationWarning className={`${bodoni.variable} ${inter.variable} ${mono.variable}`}>
       <body>
         <NextIntlClientProvider>
-          <Providers>
-            <Intro />
-            <MotionRoot viewLabel={t("view")} />
-            <SiteHeader />
-            <main>{children}</main>
-            <SiteFooter />
-          </Providers>
+          <Providers>{children}</Providers>
         </NextIntlClientProvider>
       </body>
     </html>

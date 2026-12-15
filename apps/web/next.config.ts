@@ -14,6 +14,7 @@ const config: NextConfig = {
   experimental: { turbopackPluginRuntimeStrategy: "workerThreads" },
   images: {
     formats: ["image/avif", "image/webp"],
+    remotePatterns: [{ protocol: "https", hostname: "kwtphyuywrnlxulanqsd.supabase.co", pathname: "/storage/v1/object/public/**" }],
   },
 };
 

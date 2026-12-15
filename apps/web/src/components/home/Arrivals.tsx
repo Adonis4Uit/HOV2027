@@ -9,7 +9,7 @@ export async function Arrivals({ locale }: { locale: string }) {
   const fmt = priceFormatter(locale);
   const { signsIn } = await signNames();
   const labels = await productCardLabels();
-  const pieces = available().filter((p) => p.isNew).slice(0, 4);
+  const pieces = (await available()).filter((p) => p.isNew).slice(0, 4);
   return (
     <section className="mx-auto max-w-[1440px] px-6 pt-24">
       <SectionHead kicker={t("kicker")} title={t("title")} href="/shop" cta={t("cta")} />

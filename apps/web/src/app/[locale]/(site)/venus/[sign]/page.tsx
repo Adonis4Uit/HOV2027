@@ -47,7 +47,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
   const prev = SIGNS[(i + 11) % 12]!;
   const next = SIGNS[(i + 1) % 12]!;
   const element = ELEMENT_OF[sign];
-  const pieces = forSign(sign).slice(0, 4);
+  const pieces = (await forSign(sign)).slice(0, 4);
   const [title1, title2] = tp.raw("venusIn").split("{sign}") as [string, string];
 
   return (

@@ -1,0 +1,122 @@
+import Image from "next/image";
+import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
+import { Panel, StatusBadge } from "@/components/account/ui";
+import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
+import { Link } from "@/i18n/navigation";
+import { VENUS_PORTRAITS } from "@/lib/media";
+import { destinyMatrix, numerology } from "@/lib/numerology";
+import { getSession } from "@/lib/supabase/server";
+import { arcanum, pickLang } from "@/lib/tarot";
+import type { Sign } from "@hov/astro/zodiac";
+
+export default async function AccountOverview({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const { supabase, user, profile } = await getSession();
+  if (!user) return null;
+  const t = await getTranslations("Account");
+  const ts = await getTranslations("Signs");
+  const fmt = await getFormatter();
+  const lang = pickLang(locale);
+  const [{ data: orders }, { count: wish }, { data: readings }] = await Promise.all([
+    supabase.from("orders").select("id, number, status, total, currency, created_at").order("created_at", { ascending: false }).limit(3),
+    supabase.from("wishlist").select("product_id", { count: "exact", head: true }),
+    supabase.from("readings").select("id, kind, status").order("created_at", { ascending: false }).limit(5),
+  ]);
+  const birth = profile?.birth_date as string | null;
+  const venus = profile?.venus_sign as Sign | null;
+  const matrix = birth ? destinyMatrix(birth) : null;
+  const nums = birth ? numerology(birth, profile?.full_name) : null;
+  const core = matrix ? arcanum(matrix.core) : null;
+  const money = (n: number, c: string) => fmt.number(Number(n), { style: "currency", currency: c, maximumFractionDigits: 0 });
+
+  return (
+    <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+      <Panel title={t("overview.astro")} className="xl:col-span-2" action={<Link href="/account/profile" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{birth ? t("edit") : t("overview.setUp")}</Link>}>
+        {birth && venus ? (
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-[180px_1fr_160px] md:items-center">
+            <div className="relative aspect-[3/4] overflow-hidden bg-[#0C0B0D]">
+              <Image src={VENUS_PORTRAITS[venus]!} alt="" fill sizes="180px" className="object-cover" placeholder="blur" />
+            </div>
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-5">
+              {(["sun", "moon", "venus", "ascendant"] as const).map((k) => {
+                const s = profile?.[`${k}_sign`] as Sign | null;
+                return (
+                  <div key={k}>
+                    <dt className="text-[10px] tracking-[0.24em] text-muted uppercase">{t(`planets.${k}`)}</dt>
+                    <dd className="mt-1 flex items-center gap-2 font-display text-xl">
+                      {s ? <><Icon name={ZODIAC_ICONS[s]} className="h-4 w-4 text-gold" />{ts(s)}</> : <span className="text-sm text-muted">{t("overview.needTime")}</span>}
+                    </dd>
+                  </div>
+                );
+              })}
+              <div>
+                <dt className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("overview.lifePath")}</dt>
+                <dd className="mt-1 font-display text-3xl">{nums?.lifePath}</dd>
+              </div>
+              <div>
+                <dt className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("overview.personalYear")}</dt>
+                <dd className="mt-1 font-display text-3xl">{nums?.personalYear}</dd>
+              </div>
+            </dl>
+            {core && (
+              <Link href="/matrix" className="group block text-center">
+                <div className="relative mx-auto aspect-[2/3] w-full max-w-[160px] overflow-hidden rounded-[6px] shadow-xl transition-transform duration-700 group-hover:-translate-y-1">
+                  <Image src={core.image} alt={core.title[lang]} fill sizes="160px" className="object-cover" placeholder="blur" />
+                </div>
+                <p className="mt-3 text-[10px] tracking-[0.24em] text-muted uppercase">{t("overview.core")}</p>
+                <p className="font-display text-lg italic">{core.numeral} · {core.title[lang]}</p>
+              </Link>
+            )}
+          </div>
+        ) : (
+          <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
+            <p className="max-w-md font-display text-2xl leading-snug italic">{t("overview.astroEmpty")}</p>
+            <Link href="/account/profile" className="inline-flex h-12 items-center gap-3 bg-ink px-6 text-[11px] tracking-[0.24em] text-bg uppercase hover:bg-plum">
+              <Icon name="venus" className="h-4 w-4" /> {t("overview.setUp")}
+            </Link>
+          </div>
+        )}
+      </Panel>
+
+      <Panel title={t("overview.lastOrders")} action={<Link href="/account/orders" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{t("seeAll")}</Link>}>
+        {orders?.length ? (
+          <ul className="divide-y divide-hairline">
+            {orders.map((o) => (
+              <li key={o.id} className="flex items-center justify-between gap-4 py-3">
+                <div>
+                  <p className="font-mono text-sm">#{o.number}</p>
+                  <p className="text-xs text-muted">{fmt.dateTime(new Date(o.created_at), { dateStyle: "medium" })}</p>
+                </div>
+                <StatusBadge status={o.status} label={t(`status.${o.status}`)} />
+                <p className="font-mono text-sm">{money(o.total, o.currency)}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-muted">{t("orders.empty")}</p>
+        )}
+      </Panel>
+
+      <div className="grid grid-cols-2 gap-6">
+        <Link href="/account/readings" className="group border border-hairline p-6 transition-colors hover:border-gold md:p-8">
+          <Icon name="reading" className="h-6 w-6 text-gold" />
+          <p className="mt-6 font-display text-4xl">{readings?.filter((r) => r.status === "paid").length ?? 0}</p>
+          <p className="mt-1 text-[10px] tracking-[0.24em] text-muted uppercase">{t("overview.readings")}</p>
+        </Link>
+        <Link href="/account/wishlist" className="group border border-hairline p-6 transition-colors hover:border-gold md:p-8">
+          <Icon name="heart" className="h-6 w-6 text-gold" />
+          <p className="mt-6 font-display text-4xl">{wish ?? 0}</p>
+          <p className="mt-1 text-[10px] tracking-[0.24em] text-muted uppercase">{t("overview.wishlist")}</p>
+        </Link>
+        <Link href="/readings" className="col-span-2 flex items-center justify-between gap-4 bg-ink p-6 text-bg transition-colors hover:bg-plum md:p-8">
+          <span>
+            <span className="block text-[10px] tracking-[0.24em] text-bg/60 uppercase">{t("overview.deepKicker")}</span>
+            <span className="mt-2 block font-display text-2xl italic">{t("overview.deepTitle")}</span>
+          </span>
+          <Icon name="arrow" className="h-5 w-5" />
+        </Link>
+      </div>
+    </div>
+  );
+}

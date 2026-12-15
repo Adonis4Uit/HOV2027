@@ -1,0 +1,72 @@
+"use client";
+import type { User } from "@supabase/supabase-js";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { supabaseBrowser } from "@/lib/supabase/client";
+
+export type Profile = {
+  id: string;
+  email: string | null;
+  full_name: string | null;
+  role: "customer" | "editor" | "admin";
+  venus_sign: string | null;
+  sun_sign: string | null;
+};
+
+type AuthState = {
+  user: User | null;
+  profile: Profile | null;
+  loading: boolean;
+  refresh: () => Promise<void>;
+  signOut: () => Promise<void>;
+};
+
+const Ctx = createContext<AuthState>({ user: null, profile: null, loading: true, refresh: async () => {}, signOut: async () => {} });
+
+/** The signed-in visitor, read in the browser so public pages stay cacheable. */
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const load = useCallback(async (u: User | null) => {
+    setUser(u);
+    if (!u) {
+      setProfile(null);
+      setLoading(false);
+      return;
+    }
+    const { data } = await supabaseBrowser()
+      .from("profiles")
+      .select("id, email, full_name, role, venus_sign, sun_sign")
+      .eq("id", u.id)
+      .single();
+    setProfile((data as Profile) ?? null);
+    setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    const sb = supabaseBrowser();
+    sb.auth.getUser().then(({ data }) => load(data.user));
+    const { data: sub } = sb.auth.onAuthStateChange((_e, session) => {
+      void load(session?.user ?? null);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, [load]);
+
+  const value = useMemo<AuthState>(
+    () => ({
+      user,
+      profile,
+      loading,
+      refresh: async () => load((await supabaseBrowser().auth.getUser()).data.user),
+      signOut: async () => {
+        await supabaseBrowser().auth.signOut();
+        await load(null);
+      },
+    }),
+    [user, profile, loading, load],
+  );
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+export const useAuth = () => useContext(Ctx);

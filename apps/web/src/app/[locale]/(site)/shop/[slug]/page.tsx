@@ -3,29 +3,34 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Icon, ZODIAC_ICONS, type IconName } from "@/components/icons/Icon";
+import { AddToBag } from "@/components/bag/AddToBag";
+import { WishlistButton } from "@/components/bag/WishlistButton";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { CATALOG, forSign, productBySlug } from "@/lib/catalog";
+import { forSign, listProducts, productBySlug } from "@/lib/catalog";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { GUIDE_LOOKS } from "@/lib/imagery";
-import { PRODUCT_CREDITS, PRODUCT_IMAGES, unsplashHomeUrl, unsplashProfileUrl } from "@/lib/media";
+import { PRODUCT_CREDITS, productImage, unsplashHomeUrl, unsplashProfileUrl } from "@/lib/media";
 
-export function generateStaticParams() {
-  return routing.locales.flatMap((locale) => CATALOG.map((p) => ({ locale, slug: p.slug })));
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  const all = await listProducts();
+  return routing.locales.flatMap((locale) => all.map((p) => ({ locale, slug: p.slug })));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const p = productBySlug(slug);
+  const p = await productBySlug(slug);
   return p ? { title: `${p.title} · ${p.year} · House of Venus`, description: p.note } : {};
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const p = productBySlug(slug);
+  const p = await productBySlug(slug);
   if (!p) notFound();
   const t = await getTranslations("Shop");
   const tg = await getTranslations("Guide");
@@ -35,9 +40,9 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const pln = priceFormatter(locale, "PLN");
   const eur = priceFormatter(locale, "EUR");
   const sign = p.venus[0]!;
-  const image = PRODUCT_IMAGES[p.slug];
-  const credit = PRODUCT_CREDITS[p.slug];
-  const related = forSign(sign).filter((r) => r.slug !== p.slug).slice(0, 4);
+  const image = productImage(p);
+  const credit = typeof image === "string" ? undefined : PRODUCT_CREDITS[p.slug];
+  const related = (await forSign(sign)).filter((r) => r.slug !== p.slug).slice(0, 4);
 
   const details: [string, string][] = [
     [t("product.fabric"), p.fabric],
@@ -65,7 +70,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
           <div className="relative overflow-hidden" data-reveal="curtain">
             {image ? (
               <div className="relative aspect-[3/4] bg-[#0C0B0D]" data-cursor="view">
-                <Image src={image} alt={p.title} fill preload placeholder="blur" sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
+                <Image src={image} alt={p.title} fill preload placeholder={typeof image === "string" ? "empty" : "blur"} sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
               </div>
             ) : (
               <Placeholder tone={p.tone} className="aspect-[3/4]">
@@ -118,19 +123,24 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
               <p className="mt-3 font-display text-2xl leading-snug italic">{p.note}</p>
             </div>
 
-            {!p.sold && (
-              <div className="hov-rise mt-10 [animation-delay:400ms]">
-                <button
-                  type="button"
-                  data-magnetic
-                  className="inline-flex h-14 w-full items-center justify-center gap-3 bg-ink text-[11px] font-medium tracking-[0.28em] text-bg uppercase transition-colors duration-500 hover:bg-plum dark:hover:bg-gold"
-                >
-                  <Icon name="bag" className="h-4 w-4" />
-                  {t("product.reserve")}
-                </button>
-                <p className="mt-3 text-xs leading-relaxed text-muted">{t("product.reserveNote")}</p>
+            <div className="hov-rise mt-10 flex gap-3 [animation-delay:400ms]">
+              <div className="flex-1">
+                <AddToBag
+                  state={p.sold ? "sold" : p.reserved ? "reserved" : "available"}
+                  item={{
+                    id: p.id ?? p.slug,
+                    slug: p.slug,
+                    title: p.title,
+                    price: p.price,
+                    priceEur: p.priceEur,
+                    image: typeof image === "string" ? image : (image?.src ?? null),
+                    meta: `${p.era} · ${p.origin} · ${p.size}`,
+                  }}
+                />
               </div>
-            )}
+              {p.id && <WishlistButton productId={p.id} />}
+            </div>
+            {!p.sold && <p className="mt-3 text-xs leading-relaxed text-muted">{t("product.reserveNote")}</p>}
 
             <dl className="mt-10 border-t border-hairline">
               {details.map(([k, v]) => (

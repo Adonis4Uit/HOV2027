@@ -1,0 +1,60 @@
+"use client";
+import { useTranslations } from "next-intl";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { Icon, type IconName } from "@/components/icons/Icon";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
+
+const TABS: [string, string, IconName][] = [
+  ["/account", "overview", "dashboard"],
+  ["/account/orders", "orders", "orders"],
+  ["/account/profile", "profile", "venus"],
+  ["/account/readings", "readings", "reading"],
+  ["/account/wishlist", "wishlist", "heart"],
+  ["/account/settings", "settings", "settings"],
+];
+
+/** Account sections: a side rail on desktop, a scrolling strip on phones. */
+export function AccountNav() {
+  const t = useTranslations("Account.nav");
+  const path = usePathname();
+  const router = useRouter();
+  const { signOut } = useAuth();
+  return (
+    <nav className="-mx-6 overflow-x-auto px-6 lg:mx-0 lg:overflow-visible lg:px-0">
+      <ul className="flex gap-2 lg:flex-col lg:gap-1">
+        {TABS.map(([href, key, icon]) => {
+          const active = href === "/account" ? path === href : path.startsWith(href);
+          return (
+            <li key={href}>
+              <Link
+                href={href}
+                className={cn(
+                  "flex items-center gap-3 border px-4 py-3 text-[11px] tracking-[0.2em] whitespace-nowrap uppercase transition-colors lg:border-0 lg:border-l-2",
+                  active ? "border-gold bg-gold/10 text-ink" : "border-hairline text-muted hover:text-ink lg:border-transparent",
+                )}
+              >
+                <Icon name={icon} className={cn("h-4 w-4", active && "text-gold")} />
+                {t(key)}
+              </Link>
+            </li>
+          );
+        })}
+        <li className="lg:mt-6">
+          <button
+            type="button"
+            onClick={async () => {
+              await signOut();
+              router.replace("/");
+              router.refresh();
+            }}
+            className="flex items-center gap-3 border border-hairline px-4 py-3 text-[11px] tracking-[0.2em] whitespace-nowrap text-muted uppercase hover:text-ink lg:border-0 lg:border-l-2 lg:border-transparent"
+          >
+            <Icon name="logout" className="h-4 w-4" />
+            {t("logout")}
+          </button>
+        </li>
+      </ul>
+    </nav>
+  );
+}

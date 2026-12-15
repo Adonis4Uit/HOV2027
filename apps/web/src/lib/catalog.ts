@@ -1,14 +1,14 @@
 import type { Sign } from "@hov/astro/zodiac";
+import { createPublicClient } from "./supabase/public";
 
-/**
- * Sample catalogue until the database and admin are live. Every piece is a 1 of 1.
- * Photos: stock imagery (see PRODUCT_IMAGES); pieces without photos show a tonal placeholder.
- */
+/** Every piece is a 1 of 1. Pieces live in the database; the list below is the offline fallback. */
 export type Category = "dresses" | "coats" | "tailoring" | "tops" | "knitwear" | "accessories";
 export type Era = "50s" | "60s" | "70s" | "80s" | "90s" | "Y2K";
 export type Tone = "plum" | "ink" | "gold" | "celeste";
+export type ProductStatus = "draft" | "available" | "reserved" | "sold";
 
 export interface Product {
+  id?: string;
   slug: string;
   title: string;
   maker: string;
@@ -16,21 +16,57 @@ export interface Product {
   year: number;
   era: Era;
   category: Category;
-  size: "XS" | "S" | "M" | "L";
+  size: string;
   price: number; // PLN
   priceEur: number;
   fabric: string;
   color: string;
-  condition: "Excellent" | "Very good" | "Good";
+  condition: string;
   measurements: string;
   venus: Sign[]; // the Venus signs it resonates with, best first
   tone: Tone;
   note: string;
+  images?: string[];
+  status?: ProductStatus;
   sold?: boolean;
+  reserved?: boolean;
   isNew?: boolean;
 }
 
-export const CATALOG: Product[] = [
+type Row = {
+  id: string; slug: string; title: string; maker: string | null; origin: string | null; year: number | null;
+  era: string | null; category: string; size: string | null; price: number | string; price_eur: number | string | null;
+  fabric: string | null; color: string | null; condition: string | null; measurements: string | null; venus: string[];
+  tone: string; note: string | null; images: string[]; status: ProductStatus; is_new: boolean; sort: number;
+};
+
+export const fromRow = (r: Row): Product => ({
+  id: r.id,
+  slug: r.slug,
+  title: r.title,
+  maker: r.maker ?? "",
+  origin: r.origin ?? "",
+  year: r.year ?? 0,
+  era: (r.era ?? "90s") as Era,
+  category: r.category as Category,
+  size: r.size ?? "",
+  price: Number(r.price),
+  priceEur: Number(r.price_eur ?? 0),
+  fabric: r.fabric ?? "",
+  color: r.color ?? "",
+  condition: r.condition ?? "",
+  measurements: r.measurements ?? "",
+  venus: (r.venus?.length ? r.venus : ["libra"]) as Sign[],
+  tone: (r.tone ?? "plum") as Tone,
+  note: r.note ?? "",
+  images: r.images ?? [],
+  status: r.status,
+  sold: r.status === "sold",
+  reserved: r.status === "reserved",
+  isNew: r.is_new,
+});
+
+const FALLBACK: Product[] = [
   { slug: "1987-silk-corset-gown", title: "Silk Corset Gown", maker: "Atelier Paris", origin: "Paris", year: 1987, era: "80s", category: "dresses", size: "S", price: 4200, priceEur: 985, fabric: "Silk satin, internal boning", color: "Plum", condition: "Excellent", measurements: "Bust 84 · Waist 64 · Length 142 cm", venus: ["scorpio", "libra"], tone: "plum", note: "Boned silk for a Scorpio Venus: control on the outside, heat underneath.", isNew: true },
   { slug: "1996-leather-trench", title: "Lacquered Leather Trench", maker: "Milano", origin: "Milan", year: 1996, era: "90s", category: "coats", size: "M", price: 3100, priceEur: 725, fabric: "Lacquered lambskin, viscose lining", color: "Black", condition: "Very good", measurements: "Shoulders 42 · Length 118 cm", venus: ["capricorn", "scorpio"], tone: "ink", note: "Lacquered leather holds a line the way Capricorn Venus likes its boundaries.", isNew: true },
   { slug: "1974-faux-fur-coat", title: "Champagne Faux Fur", maker: "London", origin: "London", year: 1974, era: "70s", category: "coats", size: "M", price: 2650, priceEur: 620, fabric: "Modacrylic pile, satin lining", color: "Champagne", condition: "Very good", measurements: "Shoulders 41 · Length 96 cm", venus: ["leo", "taurus"], tone: "gold", note: "Champagne pile and a swing hem: pure Leo Venus theatre.", isNew: true },
@@ -50,8 +86,25 @@ export const CATALOG: Product[] = [
 
 export const CATEGORIES: Category[] = ["dresses", "coats", "tailoring", "tops", "knitwear", "accessories"];
 export const ERAS: Era[] = ["50s", "60s", "70s", "80s", "90s", "Y2K"];
-export const SIZES = ["XS", "S", "M", "L"] as const;
+export const SIZES = ["XS", "S", "M", "L", "XL"] as const;
 
-export const productBySlug = (slug: string) => CATALOG.find((p) => p.slug === slug) ?? null;
-export const available = () => CATALOG.filter((p) => !p.sold);
-export const forSign = (sign: Sign) => available().filter((p) => p.venus.includes(sign));
+/** Every published piece (not drafts), in shop order. Falls back to the built-in list offline. */
+export async function listProducts(): Promise<Product[]> {
+  try {
+    const { data, error } = await createPublicClient()
+      .from("products")
+      .select("*")
+      .neq("status", "draft")
+      .order("sort", { ascending: true })
+      .order("created_at", { ascending: false });
+    if (error || !data) throw error ?? new Error("no data");
+    return (data as Row[]).map(fromRow);
+  } catch {
+    return FALLBACK.map((p) => ({ ...p, images: [`/media/products/${p.slug}.jpg`], status: p.sold ? "sold" : "available" }));
+  }
+}
+
+export const available = async () => (await listProducts()).filter((p) => !p.sold);
+export const soldProducts = async () => (await listProducts()).filter((p) => p.sold);
+export const forSign = async (sign: Sign) => (await available()).filter((p) => p.venus.includes(sign));
+export const productBySlug = async (slug: string) => (await listProducts()).find((p) => p.slug === slug) ?? null;

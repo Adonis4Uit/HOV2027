@@ -13,7 +13,14 @@
     "close": "Close menu",
     "calculator": "Calculate your Venus",
     "menuNote": "Vintage 1 of 1 · read against your sky",
-    "view": "View"
+    "view": "View",
+    "matrix": "Matrix",
+    "numerology": "Numerology",
+    "tarot": "Venus Tarot",
+    "readings": "Deep readings",
+    "login": "Sign in",
+    "myAccount": "My account",
+    "admin": "Admin"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -138,7 +145,23 @@
     "returns": "Returns",
     "privacy": "Privacy (GDPR)",
     "terms": "Terms",
-    "shipsTo": "Ships to Poland & the EU · PLN / EUR"
+    "shipsTo": "Ships to Poland & the EU · PLN / EUR",
+    "thanks": "Welcome to the letters. The next one arrives with the next transit.",
+    "retry": "Try again",
+    "wishlist": "Wishlist",
+    "atelier": "Atelier",
+    "calculator": "Venus calculator",
+    "oracle": "The Oracle",
+    "matrix": "Destiny Matrix",
+    "numerology": "Numerology",
+    "tarot": "Venus Tarot",
+    "readings": "Deep readings",
+    "account": "My account",
+    "motto": "Your Sun is who you are. Your Venus is what you love to wear.",
+    "place": "Kraków · Since 2026",
+    "signature": "Vintage 1 of 1 · read against your sky",
+    "matrixCta": "Read your matrix",
+    "payments": "Accepted payment methods"
   },
   "Signs": {
     "aries": "Aries",
@@ -371,7 +394,7 @@
     "soldLead": "Pieces that found their Venus.",
     "product": {
       "reserve": "Reserve this piece",
-      "reserveNote": "Checkout opens with the boutique launch. Reserving holds the piece for 48 hours.",
+      "reserveNote": "Every piece is 1 of 1: once you order, it is held for you while you complete the payment.",
       "resonates": "Why it resonates",
       "details": "Details",
       "fabric": "Fabric",
@@ -526,5 +549,264 @@
         "text": "Steamed, wrapped in acid-free tissue and given its archive card, then matched to the Venus it was made for."
       }
     ]
+  },
+  "Bag": {
+    "title": "Your bag",
+    "close": "Close bag",
+    "empty": "Nothing here yet. Every piece is the only one.",
+    "browse": "Browse the boutique",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "note": "1 of 1 pieces are held for you once the order is placed. Shipping is calculated at checkout.",
+    "checkout": "Checkout",
+    "add": "Add to bag",
+    "inBag": "In your bag · view",
+    "reserved": "Reserved",
+    "sold": "Sold",
+    "shopClosed": "The boutique is closed for now"
+  },
+  "Auth": {
+    "email": "Email",
+    "password": "Password",
+    "name": "Full name",
+    "newPassword": "New password",
+    "forgot": {
+      "kicker": "Account",
+      "title": "Reset your password",
+      "lead": "Enter your email and we will send you a link."
+    },
+    "wait": "One moment…",
+    "signIn": "Sign in",
+    "createAccount": "Create account",
+    "noAccount": "New to the house?",
+    "haveAccount": "Already have an account?",
+    "passwordHint": "At least 8 characters.",
+    "newsletter": "Send me letters from Venus: new 1 of 1 arrivals, drops and my Venus forecast.",
+    "terms": "I accept the <terms>terms</terms> and the <privacy>privacy policy</privacy>.",
+    "checkEmail": "We sent a confirmation link to {email}. Open it to activate your account.",
+    "resetSent": "If an account exists for that address, a link to set a new password is on its way.",
+    "sendReset": "Send reset link",
+    "backToLogin": "Back to sign in",
+    "savePassword": "Save new password",
+    "errors": {
+      "credentials": "Email or password is not right.",
+      "unconfirmed": "Please confirm your email first: check your inbox.",
+      "short": "The password needs at least 8 characters.",
+      "exists": "An account with this email already exists. Sign in instead.",
+      "resetExpired": "This link has expired. Ask for a new one."
+    },
+    "login": {
+      "kicker": "Your account",
+      "title": "Welcome back",
+      "lead": "Orders, your astral profile, readings and saved pieces, all in one place."
+    },
+    "register": {
+      "kicker": "Join the house",
+      "title": "Create your account",
+      "lead": "Save your chart, follow your orders and unlock deep readings of your Venus, Matrix and numbers."
+    },
+    "reset": {
+      "kicker": "Account",
+      "title": "Choose a new password",
+      "lead": ""
+    }
+  },
+  "Account": {
+    "kicker": "Your account",
+    "hello": "Hello, {name}",
+    "venusIn": "Venus in {sign}",
+    "edit": "Edit",
+    "seeAll": "See all",
+    "openReading": "Open reading",
+    "wishlistAdd": "Save to wishlist",
+    "wishlistRemove": "Remove from wishlist",
+    "wishlistEmpty": "No saved pieces yet. Tap the heart on any piece to keep it here.",
+    "readingsEmpty": "You have no readings yet.",
+    "readingsDiscover": "Discover the deep readings",
+    "nav": {
+      "overview": "Overview",
+      "orders": "Orders",
+      "profile": "Astral profile",
+      "readings": "Readings",
+      "wishlist": "Wishlist",
+      "settings": "Settings",
+      "logout": "Sign out"
+    },
+    "planets": {
+      "sun": "Sun",
+      "moon": "Moon",
+      "venus": "Venus",
+      "ascendant": "Ascendant"
+    },
+    "status": {
+      "pending": "Awaiting payment",
+      "paid": "Paid",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled",
+      "refunded": "Refunded"
+    },
+    "overview": {
+      "astro": "Your sky",
+      "setUp": "Set up my astral profile",
+      "astroEmpty": "Add your birth data once: your Venus, Matrix and numbers will follow you everywhere.",
+      "needTime": "needs birth time",
+      "lifePath": "Life path",
+      "personalYear": "Personal year",
+      "core": "Matrix core",
+      "lastOrders": "Latest orders",
+      "readings": "Unlocked readings",
+      "wishlist": "Saved pieces",
+      "deepKicker": "Deep readings",
+      "deepTitle": "Your Venus, Matrix and numbers, read in full"
+    },
+    "orders": {
+      "empty": "No orders yet.",
+      "browse": "Browse the boutique",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "total": "Total",
+      "tracking": "Tracking",
+      "pendingNote": "Your pieces are held for you. Pay using the details in your confirmation; we ship as soon as payment arrives.",
+      "cancel": "Cancel order",
+      "cancelConfirm": "Cancel this order? The pieces will return to the boutique."
+    },
+    "profile": {
+      "title": "Astral profile",
+      "lead": "Your birth data powers your Venus passport, your Destiny Matrix and your numbers. Change it whenever you like: everything is recalculated.",
+      "date": "Date of birth",
+      "time": "Time of birth",
+      "optional": "optional",
+      "city": "City of birth",
+      "needCity": "Add your birth city to use the time.",
+      "save": "Save and calculate",
+      "recalculate": "Save and recalculate",
+      "saving": "Calculating…",
+      "saved": "Saved. Your chart has been recalculated.",
+      "updated": "Last calculated {date}",
+      "open": "Open",
+      "errors": {
+        "auth": "Please sign in again.",
+        "date": "Enter a valid date.",
+        "city": "Choose a city from the suggestions.",
+        "save": "Could not save. Try again."
+      },
+      "links": {
+        "passport": {
+          "kicker": "Venus",
+          "title": "Your Astro-Style Passport"
+        },
+        "matrix": {
+          "kicker": "22 arcana",
+          "title": "Your Destiny Matrix"
+        },
+        "numerology": {
+          "kicker": "Numbers",
+          "title": "Your numerology"
+        }
+      }
+    },
+    "settings": {
+      "title": "Personal details",
+      "email": "Email",
+      "name": "Full name",
+      "phone": "Phone",
+      "address": "Shipping address",
+      "line1": "Street and number",
+      "line2": "Apartment, floor (optional)",
+      "postcode": "Postcode",
+      "city": "City",
+      "country": "Country",
+      "language": "Language for emails",
+      "newsletter": "Letters from Venus (newsletter)",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved.",
+      "error": "Something went wrong.",
+      "newPassword": "New password",
+      "changePassword": "Change password",
+      "pwShort": "At least 8 characters.",
+      "pwSaved": "Password updated."
+    }
+  },
+  "Checkout": {
+    "pay": {
+      "title": "How to pay",
+      "amount": "Amount",
+      "reference": "Payment reference",
+      "transfer": "Bank transfer",
+      "blik": "BLIK to phone",
+      "soon": "Payment details will be sent to your email within a few hours."
+    },
+    "kicker": "Boutique",
+    "title": "Checkout",
+    "closed": "The boutique is closed for now. Your bag is kept for when it reopens.",
+    "signInFirst": "Sign in or create an account to place your order: your pieces and their story stay with you.",
+    "signIn": "Sign in",
+    "register": "Create account",
+    "empty": "Your bag is empty.",
+    "browse": "Browse the boutique",
+    "delivery": "Delivery",
+    "contact": "Contact",
+    "address": "Shipping address",
+    "free": "Free",
+    "summary": "Your order",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "total": "Total",
+    "place": "Place order",
+    "placing": "Reserving your pieces…",
+    "legal": "By placing the order you accept the terms of sale. You pay after ordering by bank transfer or BLIK; online card payments are coming soon.",
+    "thanks": "Thank you. Order #{number} is placed.",
+    "thanksLead": "Your pieces are reserved for you. We will ship them as soon as the payment arrives, and you can follow everything from your account.",
+    "seeOrder": "See my order",
+    "methods": {
+      "pl": {
+        "title": "Poland",
+        "note": "InPost or courier, 1–3 days"
+      },
+      "eu": {
+        "title": "European Union",
+        "note": "Insured courier, 3–6 days"
+      },
+      "pickup": {
+        "title": "Atelier pick-up",
+        "note": "Kraków, by appointment"
+      }
+    },
+    "fields": {
+      "name": "Full name",
+      "phone": "Phone",
+      "line1": "Street and number",
+      "line2": "Apartment, floor (optional)",
+      "postcode": "Postcode",
+      "city": "City",
+      "country": "Country",
+      "notes": "Notes for the atelier (optional)"
+    },
+    "errors": {
+      "auth": "Please sign in again.",
+      "unavailable": "One of the pieces has just been reserved by someone else. Remove it and try again.",
+      "closed": "The boutique has just closed. Try again later.",
+      "empty": "Your bag is empty.",
+      "generic": "Something went wrong. Try again."
+    }
+  },
+  "Readings": {
+    "kinds": {
+      "matrix": {
+        "title": "Destiny Matrix reading"
+      },
+      "astral": {
+        "title": "Astral style reading"
+      },
+      "numerology": {
+        "title": "Numerology reading"
+      },
+      "complete": {
+        "title": "The complete Venus reading"
+      }
+    }
   }
 }

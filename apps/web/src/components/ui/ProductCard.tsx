@@ -3,7 +3,7 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import type { Product } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
-import { PRODUCT_IMAGES } from "@/lib/media";
+import { productImage } from "@/lib/media";
 import { Placeholder } from "./Placeholder";
 
 export type ProductCardLabels = {
@@ -30,7 +30,7 @@ export function ProductCard({
   priority?: boolean;
   className?: string;
 }) {
-  const image = PRODUCT_IMAGES[p.slug];
+  const image = productImage(p);
   const sign = p.venus[0]!;
   return (
     <Link href={`/shop/${p.slug}`} className={cn("group block", className)} data-cursor="view">
@@ -41,7 +41,7 @@ export function ProductCard({
               src={image}
               alt={p.title}
               fill
-              placeholder="blur"
+              placeholder={typeof image === "string" ? "empty" : "blur"}
               preload={priority}
               sizes="(min-width: 1024px) 25vw, 50vw"
               className={cn(

@@ -96,6 +96,53 @@ const PATHS = {
   ),
   truck: <path d="M3 6h11v10H3ZM14 9h4l3 3v4h-7M7 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM17 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" />,
   shield: <path d="M12 3.5 19 6v5.5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z" />,
+  // Matrix: the destiny octagram (square + diamond)
+  matrix: (
+    <>
+      <path d="M5.5 5.5h13v13h-13Z" />
+      <path d="M12 2.8 21.2 12 12 21.2 2.8 12Z" />
+      <circle cx="12" cy="12" r="1.6" />
+    </>
+  ),
+  tarot: (
+    <>
+      <path d="M7 3.5h10v17H7Z" />
+      <path d="M12 8.5l1.2 2.3 2.3 1.2-2.3 1.2-1.2 2.3-1.2-2.3-2.3-1.2 2.3-1.2Z" />
+      <path d="M9 5.8h6M9 18.2h6" />
+    </>
+  ),
+  numerology: <path d="M8 4 6 20M15 4l-2 16M4.5 9h15M3.5 15h15" />,
+  reading: <path d="M6 3.5h9l3 3v14H6ZM15 3.5v3h3M9 11h6M9 14h6M9 17h4" />,
+  lock: <path d="M6.5 10.5h11v9.5h-11ZM8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14v2.5" />,
+  logout: <path d="M14 4.5H5.5v15H14M10 12h10M16.5 8.5 20 12l-3.5 3.5" />,
+  dashboard: <path d="M4 4h7v9H4ZM13 4h7v5h-7ZM13 11h7v9h-7ZM4 15h7v5H4Z" />,
+  settings: (
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" />
+    </>
+  ),
+  users: (
+    <>
+      <circle cx="9" cy="8.5" r="3.2" />
+      <path d="M3 19.5c.8-3.4 3.1-5 6-5s5.2 1.6 6 5M15.5 5.6a3 3 0 0 1 0 5.8M17.5 14.7c1.8.6 3 2.2 3.5 4.8" />
+    </>
+  ),
+  orders: <path d="M5 4h14v16H5ZM8.5 8.5h7M8.5 12h7M8.5 15.5h4" />,
+  edit: <path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5ZM14 7l3 3" />,
+  trash: <path d="M5 7h14M10 7V4.5h4V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" />,
+  upload: <path d="M12 16V4M7.5 8.5 12 4l4.5 4.5M4.5 15v5h15v-5" />,
+  check: <path d="M4.5 12.5 9.5 17.5 19.5 6.5" />,
+  eye: (
+    <>
+      <path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" />
+      <circle cx="12" cy="12" r="2.8" />
+    </>
+  ),
+  chart: <path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3M20 16V6" />,
+  mail: <path d="M3.5 6h17v12h-17ZM3.5 6l8.5 7 8.5-7" />,
+  external: <path d="M14 4.5h5.5V10M19.5 4.5 11 13M17 13.5v6H4.5V7h6" />,
+  menu: <path d="M4 7h16M4 12h16M4 17h10" />,
 } as const;
 
 export type IconName = keyof typeof PATHS;

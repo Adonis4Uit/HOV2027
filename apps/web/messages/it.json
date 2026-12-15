@@ -13,7 +13,14 @@
     "close": "Chiudi menu",
     "calculator": "Calcola la tua Venere",
     "menuNote": "Vintage 1 of 1 · letto nel tuo cielo",
-    "view": "Vedi"
+    "view": "Vedi",
+    "matrix": "Matrice",
+    "numerology": "Numerologia",
+    "tarot": "Tarocchi di Venere",
+    "readings": "Letture approfondite",
+    "login": "Accedi",
+    "myAccount": "Il mio account",
+    "admin": "Admin"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -138,7 +145,23 @@
     "returns": "Resi",
     "privacy": "Privacy (GDPR)",
     "terms": "Termini",
-    "shipsTo": "Spedizioni in Polonia e UE · PLN / EUR"
+    "shipsTo": "Spedizioni in Polonia e UE · PLN / EUR",
+    "thanks": "Benvenuta nelle lettere. La prossima arriva con il prossimo transito.",
+    "retry": "Riprova",
+    "wishlist": "Preferiti",
+    "atelier": "Atelier",
+    "calculator": "Calcolatore di Venere",
+    "oracle": "L'Oracolo",
+    "matrix": "Matrice del destino",
+    "numerology": "Numerologia",
+    "tarot": "Tarocchi di Venere",
+    "readings": "Letture approfondite",
+    "account": "Il mio account",
+    "motto": "Il tuo Sole è chi sei. La tua Venere è ciò che ami indossare.",
+    "place": "Cracovia · dal 2026",
+    "signature": "Vintage 1 of 1 · letto nel tuo cielo",
+    "matrixCta": "Leggi la tua matrice",
+    "payments": "Metodi di pagamento accettati"
   },
   "Signs": {
     "aries": "Ariete",
@@ -371,7 +394,7 @@
     "soldLead": "Capi che hanno trovato la loro Venere.",
     "product": {
       "reserve": "Riserva questo capo",
-      "reserveNote": "Il checkout apre con il lancio della boutique. La riserva tiene il capo per 48 ore.",
+      "reserveNote": "Ogni capo è 1 of 1: quando ordini, resta riservato per te mentre completi il pagamento.",
       "resonates": "Perché risuona",
       "details": "Dettagli",
       "fabric": "Tessuto",
@@ -526,5 +549,264 @@
         "text": "Vaporizzato, avvolto in carta velina acid-free con la sua scheda d'archivio, poi abbinato alla Venere per cui è nato."
       }
     ]
+  },
+  "Bag": {
+    "title": "La tua borsa",
+    "close": "Chiudi la borsa",
+    "empty": "Qui non c'è ancora nulla. Ogni capo è l'unico.",
+    "browse": "Sfoglia la boutique",
+    "remove": "Rimuovi",
+    "subtotal": "Subtotale",
+    "note": "I capi 1 of 1 vengono riservati per te quando effettui l'ordine. La spedizione si calcola al checkout.",
+    "checkout": "Checkout",
+    "add": "Aggiungi alla borsa",
+    "inBag": "Nella borsa · vedi",
+    "reserved": "Riservato",
+    "sold": "Venduto",
+    "shopClosed": "La boutique è chiusa per ora"
+  },
+  "Auth": {
+    "email": "Email",
+    "password": "Password",
+    "name": "Nome e cognome",
+    "newPassword": "Nuova password",
+    "forgot": {
+      "kicker": "Account",
+      "title": "Reimposta la password",
+      "lead": "Inserisci la tua email e ti mandiamo un link."
+    },
+    "wait": "Un momento…",
+    "signIn": "Accedi",
+    "createAccount": "Crea account",
+    "noAccount": "Nuova nella maison?",
+    "haveAccount": "Hai già un account?",
+    "passwordHint": "Almeno 8 caratteri.",
+    "newsletter": "Mandami le lettere di Venere: nuovi capi 1 of 1, drop e la previsione della mia Venere.",
+    "terms": "Accetto i <terms>termini</terms> e l'<privacy>informativa privacy</privacy>.",
+    "checkEmail": "Abbiamo inviato un link di conferma a {email}. Aprilo per attivare l'account.",
+    "resetSent": "Se esiste un account con questo indirizzo, è in arrivo un link per impostare una nuova password.",
+    "sendReset": "Invia il link",
+    "backToLogin": "Torna all'accesso",
+    "savePassword": "Salva la nuova password",
+    "errors": {
+      "credentials": "Email o password non corrette.",
+      "unconfirmed": "Conferma prima la tua email: controlla la casella.",
+      "short": "La password deve avere almeno 8 caratteri.",
+      "exists": "Esiste già un account con questa email. Accedi.",
+      "resetExpired": "Il link è scaduto. Richiedine uno nuovo."
+    },
+    "login": {
+      "kicker": "Il tuo account",
+      "title": "Bentornata",
+      "lead": "Ordini, profilo astrale, letture e capi salvati, tutto in un posto."
+    },
+    "register": {
+      "kicker": "Entra nella maison",
+      "title": "Crea il tuo account",
+      "lead": "Salva il tuo tema, segui gli ordini e sblocca le letture approfondite di Venere, Matrice e numeri."
+    },
+    "reset": {
+      "kicker": "Account",
+      "title": "Scegli una nuova password",
+      "lead": ""
+    }
+  },
+  "Account": {
+    "kicker": "Il tuo account",
+    "hello": "Ciao, {name}",
+    "venusIn": "Venere in {sign}",
+    "edit": "Modifica",
+    "seeAll": "Vedi tutto",
+    "openReading": "Apri la lettura",
+    "wishlistAdd": "Salva nei preferiti",
+    "wishlistRemove": "Togli dai preferiti",
+    "wishlistEmpty": "Nessun capo salvato. Tocca il cuore su un capo per tenerlo qui.",
+    "readingsEmpty": "Non hai ancora letture.",
+    "readingsDiscover": "Scopri le letture approfondite",
+    "nav": {
+      "overview": "Panoramica",
+      "orders": "Ordini",
+      "profile": "Profilo astrale",
+      "readings": "Letture",
+      "wishlist": "Preferiti",
+      "settings": "Impostazioni",
+      "logout": "Esci"
+    },
+    "planets": {
+      "sun": "Sole",
+      "moon": "Luna",
+      "venus": "Venere",
+      "ascendant": "Ascendente"
+    },
+    "status": {
+      "pending": "In attesa di pagamento",
+      "paid": "Pagato",
+      "shipped": "Spedito",
+      "delivered": "Consegnato",
+      "cancelled": "Annullato",
+      "refunded": "Rimborsato"
+    },
+    "overview": {
+      "astro": "Il tuo cielo",
+      "setUp": "Imposta il profilo astrale",
+      "astroEmpty": "Inserisci i dati di nascita una volta: Venere, Matrice e numeri ti seguiranno ovunque.",
+      "needTime": "serve l'ora di nascita",
+      "lifePath": "Numero del destino",
+      "personalYear": "Anno personale",
+      "core": "Centro della Matrice",
+      "lastOrders": "Ultimi ordini",
+      "readings": "Letture sbloccate",
+      "wishlist": "Capi salvati",
+      "deepKicker": "Letture approfondite",
+      "deepTitle": "La tua Venere, Matrice e numeri, letti per intero"
+    },
+    "orders": {
+      "empty": "Nessun ordine.",
+      "browse": "Sfoglia la boutique",
+      "subtotal": "Subtotale",
+      "shipping": "Spedizione",
+      "total": "Totale",
+      "tracking": "Tracking",
+      "pendingNote": "I tuoi capi sono riservati. Paga con i dati della conferma; spediamo appena arriva il pagamento.",
+      "cancel": "Annulla ordine",
+      "cancelConfirm": "Annullare questo ordine? I capi torneranno in boutique."
+    },
+    "profile": {
+      "title": "Profilo astrale",
+      "lead": "I tuoi dati di nascita alimentano il passaporto di Venere, la Matrice del destino e i numeri. Cambiali quando vuoi: tutto viene ricalcolato.",
+      "date": "Data di nascita",
+      "time": "Ora di nascita",
+      "optional": "facoltativa",
+      "city": "Città di nascita",
+      "needCity": "Aggiungi la città per usare l'ora.",
+      "save": "Salva e calcola",
+      "recalculate": "Salva e ricalcola",
+      "saving": "Calcolo…",
+      "saved": "Salvato. Il tema è stato ricalcolato.",
+      "updated": "Ultimo calcolo {date}",
+      "open": "Apri",
+      "errors": {
+        "auth": "Accedi di nuovo.",
+        "date": "Inserisci una data valida.",
+        "city": "Scegli una città dai suggerimenti.",
+        "save": "Impossibile salvare. Riprova."
+      },
+      "links": {
+        "passport": {
+          "kicker": "Venere",
+          "title": "Il tuo Astro-Style Passport"
+        },
+        "matrix": {
+          "kicker": "22 arcani",
+          "title": "La tua Matrice del destino"
+        },
+        "numerology": {
+          "kicker": "Numeri",
+          "title": "La tua numerologia"
+        }
+      }
+    },
+    "settings": {
+      "title": "Dati personali",
+      "email": "Email",
+      "name": "Nome e cognome",
+      "phone": "Telefono",
+      "address": "Indirizzo di spedizione",
+      "line1": "Via e numero",
+      "line2": "Interno, piano (facoltativo)",
+      "postcode": "CAP",
+      "city": "Città",
+      "country": "Paese",
+      "language": "Lingua delle email",
+      "newsletter": "Lettere di Venere (newsletter)",
+      "save": "Salva",
+      "saving": "Salvataggio…",
+      "saved": "Salvato.",
+      "error": "Qualcosa è andato storto.",
+      "newPassword": "Nuova password",
+      "changePassword": "Cambia password",
+      "pwShort": "Almeno 8 caratteri.",
+      "pwSaved": "Password aggiornata."
+    }
+  },
+  "Checkout": {
+    "pay": {
+      "title": "Come pagare",
+      "amount": "Importo",
+      "reference": "Causale",
+      "transfer": "Bonifico bancario",
+      "blik": "BLIK al telefono",
+      "soon": "Ti invieremo i dati di pagamento via email entro poche ore."
+    },
+    "kicker": "Boutique",
+    "title": "Checkout",
+    "closed": "La boutique è chiusa per ora. La tua borsa resta salvata per la riapertura.",
+    "signInFirst": "Accedi o crea un account per ordinare: i tuoi capi e la loro storia restano con te.",
+    "signIn": "Accedi",
+    "register": "Crea account",
+    "empty": "La tua borsa è vuota.",
+    "browse": "Sfoglia la boutique",
+    "delivery": "Consegna",
+    "contact": "Contatto",
+    "address": "Indirizzo di spedizione",
+    "free": "Gratis",
+    "summary": "Il tuo ordine",
+    "remove": "Rimuovi",
+    "subtotal": "Subtotale",
+    "shipping": "Spedizione",
+    "total": "Totale",
+    "place": "Conferma ordine",
+    "placing": "Riservo i tuoi capi…",
+    "legal": "Confermando accetti le condizioni di vendita. Paghi dopo l'ordine con bonifico o BLIK; i pagamenti con carta online arrivano presto.",
+    "thanks": "Grazie. L'ordine n. {number} è confermato.",
+    "thanksLead": "I tuoi capi sono riservati. Li spediamo appena arriva il pagamento, e puoi seguire tutto dal tuo account.",
+    "seeOrder": "Vedi il mio ordine",
+    "methods": {
+      "pl": {
+        "title": "Polonia",
+        "note": "InPost o corriere, 1–3 giorni"
+      },
+      "eu": {
+        "title": "Unione Europea",
+        "note": "Corriere assicurato, 3–6 giorni"
+      },
+      "pickup": {
+        "title": "Ritiro in atelier",
+        "note": "Cracovia, su appuntamento"
+      }
+    },
+    "fields": {
+      "name": "Nome e cognome",
+      "phone": "Telefono",
+      "line1": "Via e numero",
+      "line2": "Interno, piano (facoltativo)",
+      "postcode": "CAP",
+      "city": "Città",
+      "country": "Paese",
+      "notes": "Note per l'atelier (facoltative)"
+    },
+    "errors": {
+      "auth": "Accedi di nuovo.",
+      "unavailable": "Uno dei capi è appena stato riservato da qualcun altro. Rimuovilo e riprova.",
+      "closed": "La boutique ha appena chiuso. Riprova più tardi.",
+      "empty": "La tua borsa è vuota.",
+      "generic": "Qualcosa è andato storto. Riprova."
+    }
+  },
+  "Readings": {
+    "kinds": {
+      "matrix": {
+        "title": "Lettura della Matrice del destino"
+      },
+      "astral": {
+        "title": "Lettura astrale di stile"
+      },
+      "numerology": {
+        "title": "Lettura numerologica"
+      },
+      "complete": {
+        "title": "La lettura completa di Venere"
+      }
+    }
   }
 }

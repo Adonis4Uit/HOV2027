@@ -2,16 +2,18 @@ import { getTranslations } from "next-intl/server";
 import { Logo } from "@/components/brand/Logo";
 import { Link } from "@/i18n/navigation";
 import { CurrencySwitch } from "./CurrencySwitch";
+import { HeaderActions } from "./HeaderActions";
 import { LocaleSwitch } from "./LocaleSwitch";
 import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
 
-export async function SiteHeader() {
+export async function SiteHeader({ shopEnabled = true }: { shopEnabled?: boolean }) {
   const t = await getTranslations("Nav");
   const nav = [
-    { href: "/shop", label: t("shop"), icon: "shop" as const },
+    ...(shopEnabled ? [{ href: "/shop", label: t("shop"), icon: "shop" as const }] : []),
     { href: "/venus", label: t("venus"), icon: "venus" as const },
-    { href: "/drops", label: t("drops"), icon: "drops" as const },
+    { href: "/matrix", label: t("matrix"), icon: "matrix" as const },
+    ...(shopEnabled ? [{ href: "/drops", label: t("drops"), icon: "drops" as const }] : []),
     { href: "/atelier", label: t("atelier"), icon: "atelier" as const },
     { href: "/journal", label: t("journal"), icon: "journal" as const },
   ];
@@ -23,6 +25,9 @@ export async function SiteHeader() {
             items={nav}
             secondary={[
               { href: "/calculator", label: t("calculator"), icon: "calculator" },
+              { href: "/numerology", label: t("numerology"), icon: "numerology" },
+              { href: "/tarot", label: t("tarot"), icon: "tarot" },
+              { href: "/readings", label: t("readings"), icon: "reading" },
               { href: "/account", label: t("account"), icon: "account" },
             ]}
             label={t("menu")}
@@ -53,12 +58,7 @@ export async function SiteHeader() {
             <CurrencySwitch />
           </div>
           <ThemeToggle labels={{ light: t("themeLight"), dark: t("themeDark") }} />
-          <Link href="/account" className="hidden text-[11px] tracking-[0.24em] uppercase sm:block">
-            {t("account")}
-          </Link>
-          <button type="button" className="text-[11px] tracking-[0.24em] uppercase">
-            <span className="hidden sm:inline">{t("bag")} </span><span className="font-mono">(0)</span>
-          </button>
+<HeaderActions />
         </div>
       </div>
     </header>

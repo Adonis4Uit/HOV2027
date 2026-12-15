@@ -1,0 +1,54 @@
+"use client";
+import { useFormatter, useTranslations } from "next-intl";
+import { useState, useTransition } from "react";
+import { buttonClass, fieldClass, labelClass } from "@/components/auth/AuthShell";
+import { CityField, type CityOption } from "@/components/calculator/CityField";
+import { Icon } from "@/components/icons/Icon";
+import { useRouter } from "@/i18n/navigation";
+import { saveAstroProfile } from "@/lib/actions/account";
+
+/** Birth data; every save recalculates the chart. */
+export function AstroProfileForm({ initial, updatedAt }: { initial: { date: string; time: string; city: CityOption | null }; updatedAt: string | null }) {
+  const t = useTranslations("Account.profile");
+  const tc = useTranslations("Calculator.form");
+  const fmt = useFormatter();
+  const router = useRouter();
+  const [date, setDate] = useState(initial.date);
+  const [time, setTime] = useState(initial.time);
+  const [city, setCity] = useState<CityOption | null>(initial.city);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [pending, start] = useTransition();
+  return (
+    <form
+      className="grid grid-cols-1 gap-8 md:grid-cols-2"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (time && !city) return setMsg({ ok: false, text: t("needCity") });
+        start(async () => {
+          const r = await saveAstroProfile({ date, time: time || undefined, cityId: city?.id ?? null });
+          setMsg(r.ok ? { ok: true, text: t("saved") } : { ok: false, text: t(`errors.${r.error}`) });
+          if (r.ok) router.refresh();
+        });
+      }}
+    >
+      <label className="block">
+        <span className={labelClass}>{t("date")}</span>
+        <input type="date" required value={date} min="1900-01-01" max={new Date().toISOString().slice(0, 10)} onChange={(e) => setDate(e.target.value)} className={fieldClass} />
+      </label>
+      <label className="block">
+        <span className={labelClass}>{t("time")} · <span className="normal-case tracking-normal">{t("optional")}</span></span>
+        <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className={fieldClass} />
+      </label>
+      <div className="md:col-span-2">
+        <CityField label={t("city")} hint={tc("cityHint")} placeholder={tc("cityPlaceholder")} emptyText={tc("cityNone")} value={city} onChange={setCity} />
+      </div>
+      <div className="flex flex-col gap-4 md:col-span-2 md:flex-row md:items-center">
+        <button type="submit" disabled={pending} className={`${buttonClass} md:w-auto md:px-10`}>
+          <Icon name="star" className="h-4 w-4" /> {pending ? t("saving") : updatedAt ? t("recalculate") : t("save")}
+        </button>
+        {msg && <p role="status" className={msg.ok ? "text-sm text-gold" : "text-sm text-red-700"}>{msg.text}</p>}
+        {updatedAt && !msg && <p className="text-xs text-muted">{t("updated", { date: fmt.dateTime(new Date(updatedAt), { dateStyle: "medium", timeStyle: "short" }) })}</p>}
+      </div>
+    </form>
+  );
+}

@@ -1,0 +1,81 @@
+"use server";
+import { computeChart } from "@hov/astro";
+import { revalidatePath } from "next/cache";
+import { cityById } from "@/lib/cities";
+import { createClient } from "@/lib/supabase/server";
+
+type Result = { ok: true } | { ok: false; error: string };
+
+async function me() {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  return { supabase, user: data.user };
+}
+
+/** Saves the birth data and the chart computed from it (recalculated on every save). */
+export async function saveAstroProfile(input: { date: string; time?: string; cityId?: number | null }): Promise<Result> {
+  const { supabase, user } = await me();
+  if (!user) return { ok: false, error: "auth" };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date)) return { ok: false, error: "date" };
+  const time = input.time && /^([01]\d|2[0-3]):[0-5]\d$/.test(input.time) ? input.time : undefined;
+  const city = input.cityId ? cityById(input.cityId) : null;
+  if (time && !city) return { ok: false, error: "city" };
+  let chart;
+  try {
+    chart = computeChart({ date: input.date, time, timeZone: city?.timeZone ?? "UTC", latitude: city?.latitude ?? 0, longitude: city?.longitude ?? 0 });
+  } catch {
+    return { ok: false, error: "date" };
+  }
+  const { error } = await supabase
+    .from("profiles")
+    .update({
+      birth_date: input.date,
+      birth_time: time ?? null,
+      birth_city_id: city?.id ?? null,
+      birth_city_name: city ? `${city.name}, ${city.country}` : null,
+      birth_tz: city?.timeZone ?? null,
+      birth_lat: city?.latitude ?? null,
+      birth_lng: city?.longitude ?? null,
+      sun_sign: chart.sun.sign,
+      moon_sign: chart.moon.sign,
+      venus_sign: chart.venus.sign,
+      ascendant_sign: chart.ascendant?.sign ?? null,
+      element: chart.dominantElement,
+      chart,
+      chart_updated_at: new Date().toISOString(),
+    })
+    .eq("id", user.id);
+  if (error) return { ok: false, error: "save" };
+  revalidatePath("/[locale]/account", "layout");
+  return { ok: true };
+}
+
+export async function saveSettings(input: { full_name: string; phone: string; locale: string; newsletter: boolean; address: Record<string, string> }): Promise<Result> {
+  const { supabase, user } = await me();
+  if (!user) return { ok: false, error: "auth" };
+  const clean = (s: unknown, n = 200) => String(s ?? "").trim().slice(0, n);
+  const address = Object.fromEntries(["line1", "line2", "city", "postcode", "country"].map((k) => [k, clean(input.address?.[k], 160)]));
+  const { error } = await supabase
+    .from("profiles")
+    .update({
+      full_name: clean(input.full_name, 120) || null,
+      phone: clean(input.phone, 40) || null,
+      locale: ["en", "pl", "it"].includes(input.locale) ? input.locale : "en",
+      newsletter: !!input.newsletter,
+      address,
+    })
+    .eq("id", user.id);
+  if (error) return { ok: false, error: "save" };
+  revalidatePath("/[locale]/account", "layout");
+  return { ok: true };
+}
+
+export async function cancelMyOrder(orderId: string): Promise<Result> {
+  const { supabase, user } = await me();
+  if (!user) return { ok: false, error: "auth" };
+  const { error } = await supabase.rpc("cancel_my_order", { p_order: orderId });
+  if (error) return { ok: false, error: "cancel" };
+  revalidatePath("/[locale]/account", "layout");
+  revalidatePath("/[locale]/shop", "layout");
+  return { ok: true };
+}

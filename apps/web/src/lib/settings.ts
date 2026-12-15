@@ -1,0 +1,53 @@
+import { createPublicClient } from "./supabase/public";
+
+export type Announcement = { enabled: boolean; en?: string; pl?: string; it?: string };
+export type ReadingKind = "matrix" | "astral" | "numerology" | "complete";
+export type ReadingPrices = Record<ReadingKind, { PLN: number; EUR: number }>;
+export type Shipping = { pl: number; eu: number; free_over: number };
+export type Contact = { email: string; phone: string; address: string; instagram: string; pinterest: string; tiktok: string; facebook: string };
+export type Payment = { iban: string; holder: string; blik_phone: string; note: string };
+
+export type SiteSettings = {
+  shopEnabled: boolean;
+  announcement: Announcement;
+  readingPrices: ReadingPrices;
+  shipping: Shipping;
+  payment: Payment;
+  contact: Contact;
+  paymentMethods: string[];
+};
+
+export const DEFAULT_SETTINGS: SiteSettings = {
+  shopEnabled: true,
+  announcement: { enabled: false },
+  readingPrices: {
+    matrix: { PLN: 149, EUR: 35 },
+    astral: { PLN: 149, EUR: 35 },
+    numerology: { PLN: 99, EUR: 25 },
+    complete: { PLN: 299, EUR: 69 },
+  },
+  shipping: { pl: 25, eu: 60, free_over: 1500 },
+  payment: { iban: "", holder: "House of Venus", blik_phone: "", note: "" },
+  paymentMethods: ["Visa", "Mastercard", "BLIK", "Przelewy24", "PayPal", "Apple Pay", "Google Pay"],
+  contact: { email: "hello@houseofvenus.pl", phone: "", address: "Kraków, Polska", instagram: "", pinterest: "", tiktok: "", facebook: "" },
+};
+
+/** Site-wide switches, read on the server (cached, refreshed when the admin saves). */
+export async function getSettings(): Promise<SiteSettings> {
+  try {
+    const { data, error } = await createPublicClient().from("site_settings").select("key, value");
+    if (error || !data) throw error;
+    const m = Object.fromEntries(data.map((r: { key: string; value: unknown }) => [r.key, r.value]));
+    return {
+      shopEnabled: m.shop_enabled !== false,
+      announcement: (m.announcement as Announcement) ?? DEFAULT_SETTINGS.announcement,
+      readingPrices: { ...DEFAULT_SETTINGS.readingPrices, ...((m.reading_prices as ReadingPrices) ?? {}) },
+      shipping: { ...DEFAULT_SETTINGS.shipping, ...((m.shipping as Shipping) ?? {}) },
+      payment: { ...DEFAULT_SETTINGS.payment, ...((m.payment as Payment) ?? {}) },
+      paymentMethods: Array.isArray(m.payment_methods) ? (m.payment_methods as string[]) : DEFAULT_SETTINGS.paymentMethods,
+      contact: { ...DEFAULT_SETTINGS.contact, ...((m.contact as Contact) ?? {}) },
+    };
+  } catch {
+    return DEFAULT_SETTINGS;
+  }
+}

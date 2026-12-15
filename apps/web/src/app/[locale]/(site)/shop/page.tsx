@@ -7,6 +7,8 @@ import { CATEGORIES, ERAS, SIZES, available, type Category, type Era } from "@/l
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { ATELIER_IMAGES } from "@/lib/imagery";
 
+export const revalidate = 60;
+
 type Search = { cat?: string; era?: string; venus?: string; size?: string; sort?: string };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -24,7 +26,7 @@ export default async function ShopPage({ params, searchParams }: { params: Promi
   const { signs, signsIn } = await signNames();
   const labels = await productCardLabels();
   const fmt = priceFormatter(locale);
-  const products = available();
+  const products = await available();
   const prices = Object.fromEntries(products.map((p) => [p.slug, fmt.format(p.price)]));
   const initial: Filters = {
     cat: CATEGORIES.includes(q.cat as Category) ? (q.cat as Category) : null,

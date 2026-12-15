@@ -93,3 +93,13 @@ export const VENUS_PORTRAITS: Record<string, StaticImageData> = {
 /** Transit Drop capsule images by the sign Venus enters (Higgsfield 8229cb07, 3c544b9a, 53f8c68c). */
 export { DROP_CAPSULES as DROP_IMAGES, JOURNAL_COVERS as JOURNAL_IMAGES } from "./imagery";
 
+
+/**
+ * The image to show for a piece: the bundled photo (with blur placeholder) when the first image
+ * is one of ours, otherwise the uploaded URL from storage. Null means "photos coming soon".
+ */
+export function productImage(p: { slug: string; images?: string[] }, index = 0): StaticImageData | string | null {
+  const src = p.images?.[index];
+  if (index === 0 && (!src || src === `/media/products/${p.slug}.jpg`)) return PRODUCT_IMAGES[p.slug] ?? src ?? null;
+  return src ?? null;
+}

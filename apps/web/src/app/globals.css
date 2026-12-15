@@ -113,3 +113,28 @@ html.lenis, html.lenis body { height: auto; }
   .hov-page, .hov-intro, .hov-intro__mark { animation: none !important; }
   .hov-intro { display: none; }
 }
+
+/* Footer seal: twelve glyphs orbit the house mark; the outer ring draws itself on reveal. */
+.hov-orbit {
+  --seal-r: 4.1rem;
+  animation: hov-orbit 120s linear infinite;
+}
+@media (min-width: 768px) {
+  .hov-orbit { --seal-r: 5rem; }
+}
+.hov-orbit:hover,
+footer:hover .hov-orbit { animation-duration: 40s; }
+@keyframes hov-orbit {
+  to { transform: rotate(360deg); }
+}
+.hov-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.4s var(--hov-ease);
+}
+.is-in .hov-draw,
+html:not(.js) .hov-draw { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .hov-orbit { animation: none; }
+  .hov-draw { stroke-dashoffset: 0; transition: none; }
+}
