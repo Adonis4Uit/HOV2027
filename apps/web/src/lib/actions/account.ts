@@ -91,3 +91,12 @@ export async function setMyLocale(locale: string): Promise<Result> {
   (await cookies()).set("NEXT_LOCALE", locale, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
   return { ok: true };
 }
+
+/** Saves the light or dark theme in the profile, so it follows the visitor to other devices. */
+export async function setMyTheme(theme: string): Promise<Result> {
+  if (theme !== "light" && theme !== "dark") return { ok: false, error: "theme" };
+  const { supabase, user } = await me();
+  if (!user) return { ok: false, error: "auth" };
+  const { error } = await supabase.from("profiles").update({ theme }).eq("id", user.id);
+  return error ? { ok: false, error: "save" } : { ok: true };
+}

@@ -25,9 +25,9 @@ export default async function SiteLayout({ children, params }: { children: React
       {note && (
         <div className="bg-ink px-6 py-2.5 text-center text-[11px] tracking-[0.22em] text-bg uppercase">{note}</div>
       )}
-      <SiteHeader shopEnabled={settings.shopEnabled} />
+      <SiteHeader shopEnabled={settings.shopEnabled} items={settings.nav} extra={settings.navExtra} locale={locale} />
       <main>{children}</main>
-      <SiteFooter shopEnabled={settings.shopEnabled} contact={settings.contact} paymentMethods={settings.paymentMethods} />
+      <SiteFooter shopEnabled={settings.shopEnabled} contact={settings.contact} paymentMethods={settings.paymentMethods} columns={settings.footer} locale={locale} />
       <BagDrawer />
     </BagProvider>
     </OracleProvider>

@@ -17,7 +17,7 @@ export function MediaManager({ slots, overrides, signNames, d }: { slots: Slot[]
   const [g, setG] = useState(groups[0]!);
   return (
     <div className="space-y-4">
-      <div className="-mx-1 flex gap-1 overflow-x-auto px-1">
+      <div className="-mx-1 flex gap-1 overflow-x-auto hov-noscrollbar px-1">
         {groups.map((x) => {
           const n = slots.filter((s) => s.group === x && overrides[s.key]).length;
           return (

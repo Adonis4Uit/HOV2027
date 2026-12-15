@@ -45,7 +45,7 @@ export function UsersTable({ users, me, canEdit, d }: { users: U[]; me: string; 
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={d.search} className={`${inputClass} pl-9`} />
           </div>
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto hov-noscrollbar">
           <table className="w-full min-w-[720px] text-sm">
             <thead className="text-left text-[11px] tracking-[0.12em] text-black/45 uppercase dark:text-white/45">
               <tr><th className="px-4 py-3 font-medium">User</th><th className="py-3 font-medium">{d.venus}</th><th className="py-3 font-medium">{d.orders}</th><th className="py-3 font-medium">{d.joined}</th><th className="px-4 py-3 text-right font-medium">Role</th></tr>

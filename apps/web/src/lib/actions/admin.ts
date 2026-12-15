@@ -28,7 +28,7 @@ const slugify = (s: string) =>
 export async function setSetting(key: string, value: unknown): Promise<Result> {
   const g = await guard("settings");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx"];
+  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video"];
   if (!allowed.includes(key)) return { ok: false, error: "key" };
   const { error } = await g.supabase.from("site_settings").upsert({ key, value });
   if (error) return { ok: false, error: error.message };
@@ -261,6 +261,63 @@ export async function savePage(p: { slug: string; title: Record<string, string>;
   if (!slug) return { ok: false, error: "slug" };
   const pick = (o: Record<string, string>, n: number) => Object.fromEntries(["pl", "en", "it"].map((l) => [l, String(o?.[l] ?? "").slice(0, n)]));
   const { error } = await g.supabase.from("site_pages").upsert({ slug, title: pick(p.title, 160), body: pick(p.body, 60000), updated_at: new Date().toISOString() });
+  if (error) return { ok: false, error: error.message };
+  refresh();
+  return { ok: true };
+}
+
+// Tarot decks ------------------
+export type DeckInput = { slug: string; name: Record<string, string>; description: Record<string, string>; cover: string | null; back: string | null; cards: Record<string, string>; active: boolean; sort: number };
+const okUrl = (u: unknown) => typeof u === "string" && (u.startsWith("/media/") || /^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\//.test(u));
+
+export async function saveDeck(d: DeckInput): Promise<Result> {
+  const g = await guard("oracle");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const slug = slugify(d.slug).slice(0, 40);
+  if (slug.length < 2) return { ok: false, error: "slug" };
+  const pick = (o: Record<string, string>, n: number) => Object.fromEntries(["pl", "en", "it"].map((l) => [l, str(o?.[l], n)]));
+  const cards = Object.fromEntries(Object.entries(d.cards ?? {}).filter(([k, v]) => /^([1-9]|1\d|2[0-2])$/.test(k) && okUrl(v)));
+  if (d.active) {
+    const { data } = await g.supabase.from("tarot_decks").select("slug, active, is_default");
+    const others = (data ?? []).filter((x) => x.slug !== slug && (x.active || x.is_default)).length;
+    if (others >= 3) return { ok: false, error: "max_active" };
+  }
+  const { data: existing } = await g.supabase.from("tarot_decks").select("builtin").eq("slug", slug).maybeSingle();
+  const row = {
+    slug,
+    name: pick(d.name, 60),
+    description: pick(d.description, 400),
+    cover: okUrl(d.cover) ? d.cover : null,
+    back: okUrl(d.back) ? d.back : null,
+    // The built-in decks keep their own card files.
+    ...(existing?.builtin ? {} : { cards }),
+    active: !!d.active,
+    sort: Math.round(Number(d.sort) || 100),
+    updated_at: new Date().toISOString(),
+  };
+  const { error } = await g.supabase.from("tarot_decks").upsert(row);
+  if (error) return { ok: false, error: error.message };
+  refresh();
+  return { ok: true };
+}
+
+export async function setDefaultDeck(slug: string): Promise<Result> {
+  const g = await guard("oracle");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const { error: e1 } = await g.supabase.from("tarot_decks").update({ is_default: false }).eq("is_default", true);
+  if (e1) return { ok: false, error: e1.message };
+  const { error } = await g.supabase.from("tarot_decks").update({ is_default: true, active: true }).eq("slug", slug);
+  if (error) return { ok: false, error: error.message };
+  refresh();
+  return { ok: true };
+}
+
+export async function deleteDeck(slug: string): Promise<Result> {
+  const g = await guard("oracle");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const { data } = await g.supabase.from("tarot_decks").select("builtin, is_default").eq("slug", slug).maybeSingle();
+  if (data?.builtin || data?.is_default) return { ok: false, error: "protected" };
+  const { error } = await g.supabase.from("tarot_decks").delete().eq("slug", slug);
   if (error) return { ok: false, error: error.message };
   refresh();
   return { ok: true };

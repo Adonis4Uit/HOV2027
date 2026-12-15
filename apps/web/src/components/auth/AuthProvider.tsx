@@ -1,4 +1,5 @@
 "use client";
+import { useTheme } from "next-themes";
 import type { User } from "@supabase/supabase-js";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -27,6 +28,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
+  const { setTheme } = useTheme();
 
   const load = useCallback(async (u: User | null) => {
     setUser(u);
@@ -37,12 +39,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     const { data } = await supabaseBrowser()
       .from("profiles")
-      .select("id, email, full_name, role, venus_sign, sun_sign")
+      .select("id, email, full_name, role, venus_sign, sun_sign, theme")
       .eq("id", u.id)
       .single();
     setProfile((data as Profile) ?? null);
+    // The saved theme follows the account across devices.
+    const th = (data as { theme?: string } | null)?.theme;
+    if (th === "light" || th === "dark") setTheme(th);
     setLoading(false);
-  }, []);
+  }, [setTheme]);
 
   useEffect(() => {
     const sb = supabaseBrowser();

@@ -24,7 +24,8 @@
     "language": "Język",
     "currency": "Waluta",
     "light": "Jasny",
-    "dark": "Ciemny"
+    "dark": "Ciemny",
+    "theme": "Motyw"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -785,7 +786,10 @@
       "newPassword": "Nowe hasło",
       "changePassword": "Zmień hasło",
       "pwShort": "Co najmniej 8 znaków.",
-      "pwSaved": "Hasło zmienione."
+      "pwSaved": "Hasło zmienione.",
+      "theme": "Motyw",
+      "themeLight": "Jasny",
+      "themeDark": "Ciemny"
     }
   },
   "Checkout": {
@@ -1062,7 +1066,41 @@
     "deck": "22 karty",
     "shadow": "Cień",
     "palette": "Paleta",
-    "close": "Zamknij"
+    "close": "Zamknij",
+    "readingKicker": "Stół do wróżenia",
+    "readingTitle": "Zapytaj talię o to, co włożysz, i kim się stajesz",
+    "chooseDeck": "Talia",
+    "chooseSpread": "Rozkład",
+    "spreads": {
+      "one": "Jedna karta",
+      "three": "Trzy karty",
+      "five": "Krzyż Wenus"
+    },
+    "positions": {
+      "one": [
+        "Twoja karta"
+      ],
+      "three": [
+        "Korzeń",
+        "Look",
+        "Stawanie się"
+      ],
+      "five": [
+        "Ty teraz",
+        "Co cię trzyma",
+        "Twoja Wenus",
+        "Co puścić",
+        "Look na jutro"
+      ]
+    },
+    "shuffle": "Potasuj talię",
+    "shuffling": "Tasowanie…",
+    "intention": "Odetchnij, pomyśl o pytaniu lub okazji, potem tasuj.",
+    "pick": "Wybierz {n, plural, one {# kartę} few {# karty} other {# kart}}",
+    "pickCard": "Karta {n}",
+    "yourLook": "Twój odczyt jako look",
+    "shopSign": "Rzeczy dla {sign}",
+    "newReading": "Nowy odczyt"
   },
   "Numerology": {
     "metaTitle": "Numerologia Wenus",

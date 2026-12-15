@@ -77,7 +77,7 @@ export function MobileMenu({
               open ? "visible opacity-100" : "invisible opacity-0",
             )}
           >
-            <PrefsPanel className="border-b border-hairline px-6 pt-5 pb-5" />
+            <PrefsPanel className="border-b border-hairline px-6 pt-4 pb-4" />
             <nav className="flex flex-col px-6 pt-2">
               {items.map((it, i) => (
                 <Link

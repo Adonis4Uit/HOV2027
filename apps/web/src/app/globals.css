@@ -149,3 +149,13 @@ html:not(.js) .hov-draw { stroke-dashoffset: 0; }
   .hov-orbit-slow { animation: none; }
   [style*="hov-pop"] { animation: none !important; }
 }
+
+/* Tarot table: fade, the fan being dealt, the riffle while shuffling (use the separate translate
+   property so they compose with each card's own rotate transform). */
+@keyframes hov-fade { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes hov-deal { from { opacity: 0; translate: 0 120px; } to { opacity: 1; translate: 0 0; } }
+@keyframes hov-riffle { 0%, 100% { translate: 0 0; } 35% { translate: var(--dx, 60px) -10px; } 65% { translate: calc(var(--dx, 60px) * -0.3) 4px; } }
+
+/* Horizontal chip rows: scroll by swipe, no visible bar over the content. */
+.hov-noscrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.hov-noscrollbar::-webkit-scrollbar { display: none; }

@@ -1,3 +1,4 @@
+import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, normalizeMethods, PAYMENT_DEFAULT, type FooterCol, type NavItem, type PaymentMethod } from "./site-structure";
 import { createPublicClient } from "./supabase/public";
 
 export type Announcement = { enabled: boolean; en?: string; pl?: string; it?: string };
@@ -15,8 +16,12 @@ export type SiteSettings = {
   shipping: Shipping;
   payment: Payment;
   contact: Contact;
-  paymentMethods: string[];
+  paymentMethods: PaymentMethod[];
   fx: Fx;
+  nav: NavItem[];
+  navExtra: NavItem[];
+  footer: FooterCol[];
+  heroVideo: "still" | "halo" | "none";
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -31,7 +36,11 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   shipping: { pl: 25, eu: 60, free_over: 1500 },
   payment: { iban: "", holder: "House of Venus", blik_phone: "", note: "" },
   fx: { mode: "auto", eur_pln: 4.3, source: "default", updated_at: null },
-  paymentMethods: ["Visa", "Mastercard", "BLIK", "Przelewy24", "PayPal", "Apple Pay", "Google Pay"],
+  paymentMethods: PAYMENT_DEFAULT,
+  nav: NAV_DEFAULT,
+  navExtra: NAV_EXTRA_DEFAULT,
+  footer: FOOTER_DEFAULT,
+  heroVideo: "still",
   contact: { email: "hello@houseofvenus.pl", phone: "", address: "Kraków, Polska", instagram: "", pinterest: "", tiktok: "", facebook: "" },
 };
 
@@ -48,7 +57,11 @@ export async function getSettings(): Promise<SiteSettings> {
       shipping: { ...DEFAULT_SETTINGS.shipping, ...((m.shipping as Shipping) ?? {}) },
       payment: { ...DEFAULT_SETTINGS.payment, ...((m.payment as Payment) ?? {}) },
       fx: { ...DEFAULT_SETTINGS.fx, ...((m.fx as Fx) ?? {}), eur_pln: Number((m.fx as Fx)?.eur_pln) || DEFAULT_SETTINGS.fx.eur_pln },
-      paymentMethods: Array.isArray(m.payment_methods) ? (m.payment_methods as string[]) : DEFAULT_SETTINGS.paymentMethods,
+      paymentMethods: normalizeMethods(m.payment_methods),
+      nav: Array.isArray(m.nav) && m.nav.length ? (m.nav as NavItem[]) : NAV_DEFAULT,
+      navExtra: Array.isArray(m.nav_extra) && m.nav_extra.length ? (m.nav_extra as NavItem[]) : NAV_EXTRA_DEFAULT,
+      footer: Array.isArray(m.footer) && m.footer.length ? (m.footer as FooterCol[]) : FOOTER_DEFAULT,
+      heroVideo: (["still", "halo", "none"] as const).find((x) => x === m.hero_video) ?? "still",
       contact: { ...DEFAULT_SETTINGS.contact, ...((m.contact as Contact) ?? {}) },
     };
   } catch {

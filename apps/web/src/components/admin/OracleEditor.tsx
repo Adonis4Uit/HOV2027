@@ -8,6 +8,8 @@ import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
 import { NUMBERS } from "@/lib/numbers";
 import { ARCANA, placeholderFor, type Lang } from "@/lib/tarot";
+import type { Deck } from "@/lib/decks";
+import { DecksManager } from "./DecksManager";
 import { ImageUploader } from "./ImageUploader";
 import { btnGhost, btnPrimary, Card, Field, inputClass, textareaClass } from "./ui";
 
@@ -16,22 +18,24 @@ type T = Record<Lang, string>;
 type Patch = Record<string, unknown>;
 
 /** Venus Tarot and numbers: images, names and meanings in three languages, over the built-in texts. */
-export function OracleEditor({ patches, d }: { patches: Record<string, Patch>; d: AdminDict }) {
+export function OracleEditor({ patches, d, decks }: { patches: Record<string, Patch>; d: AdminDict; decks: Deck[] }) {
   const t = d.oracle;
-  const [tab, setTab] = useState<"tarot" | "numbers" | "matrix">("tarot");
+  const [tab, setTab] = useState<"decks" | "tarot" | "numbers" | "matrix">("decks");
   const [card, setCard] = useState(1);
   const [num, setNum] = useState(6);
   return (
     <div className="space-y-4">
       <div className="flex gap-1 rounded-full bg-black/5 p-1 text-sm sm:w-fit dark:bg-white/10">
-        {(["tarot", "numbers", "matrix"] as const).map((k) => (
-          <button key={k} type="button" onClick={() => setTab(k)} className={cn("flex-1 rounded-full px-4 py-1.5 transition sm:flex-none", tab === k ? "bg-white shadow-sm dark:bg-[#2A272E]" : "text-black/55 dark:text-white/55")}>{t[k]}</button>
+        {(["decks", "tarot", "numbers", "matrix"] as const).map((k) => (
+          <button key={k} type="button" onClick={() => setTab(k)} className={cn("flex-1 rounded-full px-3 py-1.5 transition sm:flex-none sm:px-4", tab === k ? "bg-white shadow-sm dark:bg-[#2A272E]" : "text-black/55 dark:text-white/55")}>{t[k]}</button>
         ))}
       </div>
 
+      {tab === "decks" && <DecksManager decks={decks} d={d} />}
+
       {tab === "tarot" && (
         <>
-          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2" data-lenis-prevent>
+          <div className="-mx-1 flex gap-2 overflow-x-auto hov-noscrollbar px-1 pb-2" data-lenis-prevent>
             {ARCANA.map((a) => {
               const p = patches[`tarot.${a.n}`];
               const img = (p?.image as string) || a.image;

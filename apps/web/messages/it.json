@@ -24,7 +24,8 @@
     "language": "Lingua",
     "currency": "Valuta",
     "light": "Chiaro",
-    "dark": "Scuro"
+    "dark": "Scuro",
+    "theme": "Tema"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -785,7 +786,10 @@
       "newPassword": "Nuova password",
       "changePassword": "Cambia password",
       "pwShort": "Almeno 8 caratteri.",
-      "pwSaved": "Password aggiornata."
+      "pwSaved": "Password aggiornata.",
+      "theme": "Tema",
+      "themeLight": "Chiaro",
+      "themeDark": "Scuro"
     }
   },
   "Checkout": {
@@ -1062,7 +1066,41 @@
     "deck": "Le 22 carte",
     "shadow": "Ombra",
     "palette": "Palette",
-    "close": "Chiudi"
+    "close": "Chiudi",
+    "readingKicker": "Il tavolo della lettura",
+    "readingTitle": "Chiedi al mazzo cosa indosserai, e chi stai diventando",
+    "chooseDeck": "Mazzo",
+    "chooseSpread": "Stesa",
+    "spreads": {
+      "one": "Una carta",
+      "three": "Tre carte",
+      "five": "Croce di Venere"
+    },
+    "positions": {
+      "one": [
+        "La tua carta"
+      ],
+      "three": [
+        "Radice",
+        "Il look",
+        "Divenire"
+      ],
+      "five": [
+        "Tu ora",
+        "Cosa ti trattiene",
+        "La tua Venere",
+        "Cosa lasciare",
+        "Il look che viene"
+      ]
+    },
+    "shuffle": "Mescola il mazzo",
+    "shuffling": "Sto mescolando…",
+    "intention": "Respira, pensa a una domanda o a un'occasione, poi mescola.",
+    "pick": "Scegli {n, plural, one {# carta} other {# carte}}",
+    "pickCard": "Carta {n}",
+    "yourLook": "La tua lettura come look",
+    "shopSign": "Capi per {sign}",
+    "newReading": "Nuova lettura"
   },
   "Numerology": {
     "metaTitle": "Numerologia di Venere",

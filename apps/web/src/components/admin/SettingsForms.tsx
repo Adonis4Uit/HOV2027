@@ -84,10 +84,6 @@ export function SettingsForms({ s, d }: { s: SiteSettings; d: AdminDict }) {
         <Field label={t.paymentNote}><textarea name="note" rows={2} defaultValue={s.payment.note} className={textareaClass} /></Field>
       </Section>
 
-      <Section title={t.methods} d={d} onSave={(f) => setSetting("payment_methods", txt(f, "methods").split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 16))}>
-        <Field label={t.methods} help={t.methodsHelp}><textarea name="methods" rows={6} defaultValue={s.paymentMethods.join("\n")} className={textareaClass} /></Field>
-      </Section>
-
       <Section
         title={t.contact}
         d={d}

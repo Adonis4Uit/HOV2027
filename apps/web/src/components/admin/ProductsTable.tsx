@@ -51,7 +51,7 @@ export function ProductsTable({ rows, d }: { rows: Row[]; d: { search: string; a
       {list.length === 0 ? (
         <p className="p-10 text-center text-sm text-black/45">{d.none}</p>
       ) : (
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto hov-noscrollbar">
           <table className="w-full min-w-[720px] text-sm">
             <tbody className="divide-y divide-black/5 dark:divide-white/10">
               {list.map((r) => (

@@ -4,7 +4,7 @@ import { AuthProvider } from "@/components/auth/AuthProvider";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeProvider attribute="data-theme" defaultTheme="system" enableSystem>
+    <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false}>
       <AuthProvider>{children}</AuthProvider>
     </ThemeProvider>
   );

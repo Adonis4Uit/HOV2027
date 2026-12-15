@@ -6,7 +6,7 @@ import { useBag } from "@/components/bag/BagProvider";
 import { Icon } from "@/components/icons/Icon";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { setMyLocale } from "@/lib/actions/account";
+import { setMyLocale, setMyTheme } from "@/lib/actions/account";
 import { cn } from "@/lib/cn";
 
 export const LANG_NAMES: Record<string, string> = { pl: "Polski", en: "English", it: "Italiano" };
@@ -36,7 +36,7 @@ function ThemeRow() {
   return (
     <div className="grid grid-cols-2 gap-1 px-1 pb-1">
       {[false, true].map((d) => (
-        <button key={String(d)} type="button" onClick={() => setTheme(d ? "dark" : "light")} aria-pressed={dark === d} className={cn("h-10 border text-[11px] tracking-[0.12em] uppercase transition-colors", dark === d ? "border-gold bg-gold/10 text-ink" : "border-hairline text-muted hover:border-ink")}>
+        <button key={String(d)} type="button" onClick={() => { const n = d ? "dark" : "light"; setTheme(n); void setMyTheme(n).catch(() => {}); }} aria-pressed={dark === d} className={cn("h-10 border text-[11px] tracking-[0.12em] uppercase transition-colors", dark === d ? "border-gold bg-gold/10 text-ink" : "border-hairline text-muted hover:border-ink")}>
           {d ? t("dark") : t("light")}
         </button>
       ))}
@@ -44,35 +44,46 @@ function ThemeRow() {
   );
 }
 
-/** Language and currency as two clear segmented rows: used at the top of the mobile menu. */
+/** Language, currency and theme in one compact, aligned row: used at the top of the mobile menu. */
 export function PrefsPanel({ className }: { className?: string }) {
   const t = useTranslations("Nav");
   const locale = useLocale();
   const switchTo = useSwitchLocale();
   const { currency, setCurrency } = useBag();
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const dark = mounted && resolvedTheme === "dark";
+  const seg = (on: boolean) => cn("flex h-9 items-center justify-center font-mono text-[11px] uppercase transition-colors", on ? "bg-ink text-bg" : "text-muted active:bg-ink/5");
+  const label = "mb-1.5 block h-3 text-[9px] leading-3 tracking-[0.22em] text-muted uppercase";
   return (
-    <div className={cn("grid grid-cols-[1fr_auto] gap-3", className)}>
+    <div className={cn("grid grid-cols-[3fr_2fr_2fr] items-end gap-2", className)}>
       <div>
-        <p className="mb-2 flex items-center gap-2 text-[10px] tracking-[0.24em] text-muted uppercase"><Icon name="globe" className="h-3.5 w-3.5 text-gold" /> {t("language")}</p>
-        <div className="grid grid-cols-3 border border-hairline">
+        <span className={label}>{t("language")}</span>
+        <div className="grid grid-cols-3 divide-x divide-hairline border border-hairline">
           {routing.locales.map((l) => (
-            <button key={l} type="button" onClick={() => switchTo(l)} aria-pressed={l === locale} className={cn("h-11 font-mono text-[12px] uppercase transition-colors", l === locale ? "bg-ink text-bg" : "text-muted active:bg-ink/5")}>
-              {l}
-            </button>
+            <button key={l} type="button" onClick={() => switchTo(l)} aria-pressed={l === locale} className={seg(l === locale)}>{l}</button>
           ))}
         </div>
       </div>
       <div>
-        <p className="mb-2 text-[10px] tracking-[0.24em] text-muted uppercase">{t("currency")}</p>
-        <div className="grid grid-cols-2 border border-hairline">
+        <span className={label}>{t("currency")}</span>
+        <div className="grid grid-cols-2 divide-x divide-hairline border border-hairline">
           {CUR.map(({ c, sym }) => (
-            <button key={c} type="button" onClick={() => setCurrency(c)} aria-pressed={currency === c} className={cn("h-11 min-w-14 px-3 font-mono text-[12px] transition-colors", currency === c ? "bg-gold text-[#111014]" : "text-muted active:bg-ink/5")}>
-              {sym}
+            <button key={c} type="button" onClick={() => setCurrency(c)} aria-pressed={currency === c} aria-label={c} className={cn(seg(currency === c), "normal-case")}>{sym}</button>
+          ))}
+        </div>
+      </div>
+      <div>
+        <span className={label}>{t("theme")}</span>
+        <div className="grid grid-cols-2 divide-x divide-hairline border border-hairline">
+          {[false, true].map((d) => (
+            <button key={String(d)} type="button" aria-pressed={dark === d} aria-label={d ? t("dark") : t("light")} onClick={() => { const n = d ? "dark" : "light"; setTheme(n); void setMyTheme(n).catch(() => {}); }} className={seg(dark === d)}>
+              <Icon name={d ? "moon" : "sun"} className="h-3.5 w-3.5" />
             </button>
           ))}
         </div>
       </div>
-      <div className="col-span-2 -mx-1"><ThemeRow /></div>
     </div>
   );
 }

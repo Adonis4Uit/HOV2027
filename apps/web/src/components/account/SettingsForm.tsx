@@ -3,7 +3,9 @@ import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { buttonClass, fieldClass, labelClass } from "@/components/auth/AuthShell";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { saveSettings } from "@/lib/actions/account";
+import { saveSettings, setMyTheme } from "@/lib/actions/account";
+import { useTheme } from "next-themes";
+import { useEffect } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
 type Initial = { full_name: string; phone: string; locale: string; newsletter: boolean; address: Record<string, string> };
@@ -59,6 +61,10 @@ export function SettingsForm({ email, initial }: { email: string; initial: Initi
             <option value="it">Italiano</option>
           </select>
         </label>
+        <div className="block">
+          <span className={labelClass}>{t("theme")}</span>
+          <ThemeChoice light={t("themeLight")} dark={t("themeDark")} />
+        </div>
         <label className="flex items-center gap-3 text-sm md:col-span-2">
           <input type="checkbox" name="newsletter" defaultChecked={initial.newsletter} /> {t("newsletter")}
         </label>
@@ -85,6 +91,23 @@ export function SettingsForm({ email, initial }: { email: string; initial: Initi
         <button type="submit" className="h-12 border border-ink px-8 text-[11px] tracking-[0.24em] uppercase hover:bg-ink hover:text-bg">{t("changePassword")}</button>
         {pwMsg && <p role="status" className="text-sm text-muted md:col-span-2">{pwMsg}</p>}
       </form>
+    </div>
+  );
+}
+
+/** Light or dark, applied at once and saved in the profile. */
+function ThemeChoice({ light, dark }: { light: string; dark: string }) {
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const current = mounted ? resolvedTheme : "light";
+  return (
+    <div className="mt-2 grid grid-cols-2 border border-hairline">
+      {(["light", "dark"] as const).map((x) => (
+        <button key={x} type="button" aria-pressed={current === x} onClick={() => { setTheme(x); void setMyTheme(x); }} className={`h-11 text-[11px] tracking-[0.2em] uppercase transition-colors ${current === x ? "bg-ink text-bg" : "text-muted hover:text-ink"}`}>
+          {x === "light" ? light : dark}
+        </button>
+      ))}
     </div>
   );
 }

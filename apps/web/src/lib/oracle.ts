@@ -1,8 +1,9 @@
+import { getDecks, pickable, type Deck } from "./decks";
 import { applyNumberPatches, type NumberMeaning, type NumberPatch } from "./numbers";
 import { createPublicClient } from "./supabase/public";
 import { applyArcanaPatches, type Arcanum, type ArcanumPatch } from "./tarot";
 
-export type OracleData = { arcana: Arcanum[]; numbers: Record<number, NumberMeaning> };
+export type OracleData = { arcana: Arcanum[]; numbers: Record<number, NumberMeaning>; decks: Deck[] };
 
 /** The tarot deck and number meanings with every edit made in the dashboard applied. */
 export async function getOracle(): Promise<OracleData> {
@@ -18,7 +19,7 @@ export async function getOracle(): Promise<OracleData> {
   } catch {
     /* built-in deck */
   }
-  return { arcana: applyArcanaPatches(tarot), numbers: applyNumberPatches(nums) };
+  return { arcana: applyArcanaPatches(tarot), numbers: applyNumberPatches(nums), decks: pickable(await getDecks()) };
 }
 
 /** Lookup helpers over the edited deck, for server pages. */

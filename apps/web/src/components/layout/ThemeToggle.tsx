@@ -1,5 +1,6 @@
 "use client";
 import { useTheme } from "next-themes";
+import { setMyTheme } from "@/lib/actions/account";
 import { useEffect, useState } from "react";
 
 export function ThemeToggle({ labels }: { labels: { light: string; dark: string } }) {
@@ -10,7 +11,7 @@ export function ThemeToggle({ labels }: { labels: { light: string; dark: string 
   return (
     <button
       type="button"
-      onClick={() => setTheme(dark ? "light" : "dark")}
+      onClick={() => { const n = dark ? "light" : "dark"; setTheme(n); void setMyTheme(n).catch(() => {}); }}
       aria-label={dark ? labels.light : labels.dark}
       className="flex h-8 w-8 items-center justify-center text-ink transition-opacity hover:opacity-60"
     >

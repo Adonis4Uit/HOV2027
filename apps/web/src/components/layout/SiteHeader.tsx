@@ -7,30 +7,21 @@ import { LocaleSwitch } from "./LocaleSwitch";
 import { PrefsMenu } from "./PrefsMenu";
 import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
+import { labelOf, type NavItem } from "@/lib/site-structure";
 
-export async function SiteHeader({ shopEnabled = true }: { shopEnabled?: boolean }) {
+export async function SiteHeader({ shopEnabled = true, items, extra, locale }: { shopEnabled?: boolean; items: NavItem[]; extra: NavItem[]; locale: string }) {
   const t = await getTranslations("Nav");
-  const nav = [
-    ...(shopEnabled ? [{ href: "/shop", label: t("shop"), icon: "shop" as const }] : []),
-    { href: "/venus", label: t("venus"), icon: "venus" as const },
-    { href: "/matrix", label: t("matrix"), icon: "matrix" as const },
-    ...(shopEnabled ? [{ href: "/drops", label: t("drops"), icon: "drops" as const }] : []),
-    { href: "/atelier", label: t("atelier"), icon: "atelier" as const },
-    { href: "/journal", label: t("journal"), icon: "journal" as const },
-  ];
+  const tr = (k: string) => t(k as Parameters<typeof t>[0]);
+  const keep = (x: NavItem) => x.visible !== false && (shopEnabled || !x.shopOnly);
+  const nav = items.filter(keep).map((x) => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon }));
+  const secondary = extra.filter(keep).map((x) => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon }));
   return (
     <header className="sticky top-0 z-50 border-b border-hairline bg-bg/85 backdrop-blur-md">
       <div className="mx-auto grid h-[var(--hov-header-h)] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6">
         <div className="flex items-center gap-1.5 sm:gap-6">
           <MobileMenu
             items={nav}
-            secondary={[
-              { href: "/calculator", label: t("calculator"), icon: "calculator" },
-              { href: "/numerology", label: t("numerology"), icon: "numerology" },
-              { href: "/tarot", label: t("tarot"), icon: "tarot" },
-              { href: "/readings", label: t("readings"), icon: "reading" },
-              { href: "/account", label: t("account"), icon: "account" },
-            ]}
+            secondary={secondary}
             label={t("menu")}
             closeLabel={t("close")}
             footnote={t("menuNote")}

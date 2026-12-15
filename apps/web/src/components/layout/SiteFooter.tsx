@@ -4,6 +4,7 @@ import { Logo, Mark } from "@/components/brand/Logo";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import type { Contact } from "@/lib/settings";
+import { labelOf, type FooterCol, type PaymentMethod } from "@/lib/site-structure";
 import { NewsletterForm } from "./NewsletterForm";
 import { PaymentMarks } from "./PaymentMarks";
 
@@ -33,7 +34,7 @@ function ZodiacSeal() {
   );
 }
 
-export async function SiteFooter({ shopEnabled = true, contact, paymentMethods = [] }: { shopEnabled?: boolean; contact: Contact; paymentMethods?: string[] }) {
+export async function SiteFooter({ shopEnabled = true, contact, paymentMethods = [], columns, locale }: { shopEnabled?: boolean; contact: Contact; paymentMethods?: PaymentMethod[]; columns: FooterCol[]; locale: string }) {
   const socials = [
     ["Instagram", contact.instagram],
     ["Pinterest", contact.pinterest],
@@ -41,14 +42,14 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
     ["Facebook", contact.facebook],
   ].filter(([, url]) => url);
   const t = await getTranslations("Footer");
-  const cols = [
-    ...(shopEnabled
-      ? [{ title: t("boutique"), links: [["/shop", t("shopAll")], ["/shop/sold", t("sold")], ["/drops", t("drops")], ["/account/wishlist", t("wishlist")]] }]
-      : []),
-    { title: t("house"), links: [["/venus", t("guide")], ["/journal", t("journal")], ["/atelier", t("atelier")], ["/calculator", t("calculator")]] },
-    { title: t("oracle"), links: [["/matrix", t("matrix")], ["/numerology", t("numerology")], ["/tarot", t("tarot")], ["/readings", t("readings")]] },
-    { title: t("care"), links: [["/account", t("account")], ["/shipping", t("shipping")], ["/privacy", t("privacy")], ["/terms", t("terms")]] },
-  ];
+  const tr = (k: string) => t(k as Parameters<typeof t>[0]);
+  const cols = columns
+    .filter((c) => c.visible !== false && (shopEnabled || !c.shopOnly))
+    .map((c) => ({
+      title: labelOf({ key: c.key, label: c.title }, locale, tr),
+      links: c.links.filter((x) => x.visible !== false && (shopEnabled || !x.shopOnly)).map((x) => [x.href, labelOf(x, locale, tr)] as const),
+    }))
+    .filter((c) => c.links.length);
   return (
     <footer className="mt-32 border-t border-hairline">
       <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-14 px-6 py-20">
@@ -63,8 +64,8 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
               <p className="mb-5 text-[11px] tracking-[0.28em] text-muted uppercase">{c.title}</p>
               <ul className="space-y-3 text-sm">
                 {c.links.map(([href, label]) => (
-                  <li key={href}>
-                    <Link href={href!} className="group inline-flex items-center gap-2 transition-colors hover:text-gold">
+                  <li key={href + label}>
+                    <Link href={href} {...(/^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group inline-flex items-center gap-2 transition-colors hover:text-gold">
                       <span className="h-px w-0 bg-gold transition-all duration-500 group-hover:w-3" />
                       {label}
                     </Link>
@@ -101,7 +102,7 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
       </div>
       <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 border-t border-hairline px-6 py-6 lg:flex-row">
         <span className="font-mono text-[10px] tracking-wider text-muted uppercase">© {new Date().getFullYear()} House of Venus · houseofvenus.pl</span>
-        {shopEnabled && paymentMethods.length > 0 && (
+        {shopEnabled && paymentMethods.some((m) => m.visible !== false) && (
           <PaymentMarks methods={paymentMethods} label={t("payments")} />
         )}
         <span className="font-mono text-[10px] tracking-wider text-muted uppercase">{t("shipsTo")}</span>

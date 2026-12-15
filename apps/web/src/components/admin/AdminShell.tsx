@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 
 const ICONS: Record<string, IconName> = {
   categories: "filter",
+  site: "globe",
   pages: "reading",
   content: "edit",
   oracle: "tarot",

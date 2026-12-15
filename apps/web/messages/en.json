@@ -24,7 +24,8 @@
     "language": "Language",
     "currency": "Currency",
     "light": "Light",
-    "dark": "Dark"
+    "dark": "Dark",
+    "theme": "Theme"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -785,7 +786,10 @@
       "newPassword": "New password",
       "changePassword": "Change password",
       "pwShort": "At least 8 characters.",
-      "pwSaved": "Password updated."
+      "pwSaved": "Password updated.",
+      "theme": "Theme",
+      "themeLight": "Light",
+      "themeDark": "Dark"
     }
   },
   "Checkout": {
@@ -1062,7 +1066,41 @@
     "deck": "The 22 cards",
     "shadow": "Shadow",
     "palette": "Palette",
-    "close": "Close"
+    "close": "Close",
+    "readingKicker": "The reading table",
+    "readingTitle": "Ask the deck about what you will wear, and who you are becoming",
+    "chooseDeck": "Deck",
+    "chooseSpread": "Spread",
+    "spreads": {
+      "one": "One card",
+      "three": "Three cards",
+      "five": "Venus cross"
+    },
+    "positions": {
+      "one": [
+        "Your card"
+      ],
+      "three": [
+        "Root",
+        "The look",
+        "Becoming"
+      ],
+      "five": [
+        "You now",
+        "What holds you",
+        "Your Venus",
+        "What to let go",
+        "The look ahead"
+      ]
+    },
+    "shuffle": "Shuffle the deck",
+    "shuffling": "Shuffling…",
+    "intention": "Breathe, think of a question or an occasion, then shuffle.",
+    "pick": "Choose {n, plural, one {# card} other {# cards}}",
+    "pickCard": "Card {n}",
+    "yourLook": "Your reading as a look",
+    "shopSign": "Pieces for {sign}",
+    "newReading": "New reading"
   },
   "Numerology": {
     "metaTitle": "Numerology of Venus",
