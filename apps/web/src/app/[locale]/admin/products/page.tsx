@@ -12,7 +12,7 @@ export default async function AdminProducts({ params }: { params: Promise<{ loca
   setRequestLocale(locale);
   const { supabase, d, allowed } = await getAdmin();
   if (!allowed("products")) return <NoAccess text={d.common.noAccess} />;
-  const { data } = await supabase.from("products").select("id, slug, title, era, category, size, price, status, venus, images, is_new").order("sort").order("created_at", { ascending: false });
+  const { data } = await supabase.from("products").select("id, slug, title, era, category, size, price, status, venus, images, is_new, sale_price, sale_ends_at, created_at").order("sort").order("created_at", { ascending: false });
   return (
     <>
       <PageHead

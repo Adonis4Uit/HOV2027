@@ -101,6 +101,49 @@ export async function saveProduct(p: ProductInput): Promise<Result> {
   return { ok: true, id: data.id };
 }
 
+/** One change for many pieces at once: status, "new" flag, a sale in percent, or the end of a sale. */
+export async function bulkProducts(
+  ids: string[],
+  patch: { status?: string; is_new?: boolean; sale_percent?: number; sale_ends_at?: string | null; sale_label?: string; clear_sale?: boolean },
+): Promise<Result & { done?: number }> {
+  const g = await guard("products");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const list = ids.filter((x) => /^[0-9a-f-]{36}$/.test(x)).slice(0, 300);
+  if (!list.length) return { ok: false, error: "empty" };
+  const simple: Record<string, unknown> = {};
+  if (patch.status && ["draft", "available", "reserved", "sold"].includes(patch.status)) simple.status = patch.status;
+  if (typeof patch.is_new === "boolean") simple.is_new = patch.is_new;
+  if (patch.clear_sale) Object.assign(simple, { sale_price: null, sale_price_eur: null, sale_starts_at: null, sale_ends_at: null, sale_label: null });
+  if (Object.keys(simple).length) {
+    const { error } = await g.supabase.from("products").update(simple).in("id", list);
+    if (error) return { ok: false, error: error.message };
+  }
+  const pct = Number(patch.sale_percent);
+  if (pct > 0 && pct < 95) {
+    const { data, error } = await g.supabase.from("products").select("id, price, price_eur").in("id", list);
+    if (error) return { ok: false, error: error.message };
+    const ends = patch.sale_ends_at && !Number.isNaN(Date.parse(patch.sale_ends_at)) ? new Date(patch.sale_ends_at).toISOString() : null;
+    const results = await Promise.all(
+      (data ?? []).map((r) =>
+        g.supabase
+          .from("products")
+          .update({
+            sale_price: Math.round(Number(r.price) * (1 - pct / 100)),
+            sale_price_eur: r.price_eur ? Math.round(Number(r.price_eur) * (1 - pct / 100)) : null,
+            sale_starts_at: null,
+            sale_ends_at: ends,
+            sale_label: str(patch.sale_label, 40) || null,
+          })
+          .eq("id", r.id),
+      ),
+    );
+    const bad = results.find((x) => x.error);
+    if (bad?.error) return { ok: false, error: bad.error.message };
+  }
+  refresh();
+  return { ok: true, done: list.length };
+}
+
 export async function deleteProduct(id: string): Promise<Result> {
   const g = await guard("products");
   if (!g.ok) return { ok: false, error: "forbidden" };
