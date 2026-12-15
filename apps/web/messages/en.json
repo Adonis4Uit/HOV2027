@@ -509,7 +509,14 @@
     "matchMain": "Chosen for your Venus in {sign}: it is its first sign.",
     "matchAlso": "It also resonates with your Venus in {sign}.",
     "matchElsewhere": "Your Venus in {sign}: see the pieces for you",
-    "browse": "See the pieces"
+    "browse": "See the pieces",
+    "elements": "Element",
+    "element": {
+      "fire": "Fire",
+      "earth": "Earth",
+      "air": "Air",
+      "water": "Water"
+    }
   },
   "Guide": {
     "metaTitle": "The Venus guide · Twelve Venuses, twelve wardrobes",
@@ -2438,7 +2445,8 @@
       "style": "Style",
       "magic": "Sky & magic",
       "hands": "Hands"
-    }
+    },
+    "allMembers": "All members"
   },
   "Community": {
     "title": "My Salon page",
@@ -2673,5 +2681,479 @@
         "forWho": "For those who like a clear structure and want to plan the years ahead."
       }
     }
+  },
+  "MoonCal": {
+    "kicker": "The Moon, month by month",
+    "title": "Dress by the Moon",
+    "prev": "Previous month",
+    "next": "Next month",
+    "today": "Today",
+    "key": "New and full moons glow",
+    "lit": "{n}% lit",
+    "moonIn": "The Moon walks in",
+    "wear": "What to wear",
+    "sphere": "Drag to turn the sky",
+    "weekdays": [
+      "Mo",
+      "Tu",
+      "We",
+      "Th",
+      "Fr",
+      "Sa",
+      "Su"
+    ],
+    "phaseTips": [
+      "Begin quietly: one new piece, worn alone.",
+      "Try the colour you were unsure of.",
+      "Decide: the sharp jacket, the clear line.",
+      "Polish the details: hem, button, a pressed collar.",
+      "Wear the dress you save for evenings.",
+      "Share: lend, swap, give a piece a new life.",
+      "Edit the wardrobe: keep what still feels like you.",
+      "Rest in soft knits and the pieces you trust."
+    ],
+    "element": {
+      "fire": "Moon in a fire sign: warm reds, gold, a bold shoulder.",
+      "earth": "Moon in an earth sign: wool, leather, camel, things that last.",
+      "air": "Moon in an air sign: light layers, prints, a scarf that moves.",
+      "water": "Moon in a water sign: silk, velvet, deep blues and plums."
+    }
+  },
+  "Retro": {
+    "kicker": "Retrogrades",
+    "title": "Forward or backward?",
+    "lead": "When a planet seems to walk back along the zodiac, its themes ask for review rather than new starts. Calculated for today.",
+    "retro": "Retrograde",
+    "direct": "Direct",
+    "next": "Next retrograde",
+    "advice": {
+      "Mercury": "Retrograde: repair, re-read, return to old favourites. Direct: buy, sign, send.",
+      "Venus": "Retrograde: rediscover the archive, avoid impulse buys. Direct: fall in love with new pieces.",
+      "Mars": "Retrograde: slow down, mend, finish. Direct: bold colours, decisive tailoring."
+    }
+  },
+  "Ingress": {
+    "kicker": "Coming up",
+    "title": "The planets change sign",
+    "enters": "{body} enters {sign}",
+    "today": "Today",
+    "inDays": "in {n} days"
+  },
+  "VenusNow": {
+    "kicker": "Venus now",
+    "title": "Venus {sign}",
+    "through": "{n}% through the sign",
+    "retro": "retrograde",
+    "next": "She enters {sign} on {date}, in {n} days.",
+    "open": "Her wardrobe",
+    "mood": {
+      "aries": "The mood of these weeks: bold red, sharp shoulders, the first one through the door.",
+      "taurus": "The mood of these weeks: slow luxury: cashmere, camel, gold that lasts.",
+      "gemini": "The mood of these weeks: playful prints, mixed eras, a witty accessory.",
+      "cancer": "The mood of these weeks: soft silhouettes, family heirlooms, pearl and cream.",
+      "leo": "The mood of these weeks: gold, drama, a dress that turns heads.",
+      "virgo": "The mood of these weeks: precise tailoring, clean linen, a perfect white shirt.",
+      "libra": "The mood of these weeks: harmony: pastel silk, balance, the elegant pair.",
+      "scorpio": "The mood of these weeks: dark velvet, leather, a secret in black.",
+      "sagittarius": "The mood of these weeks: travel pieces, bold patterns, a hat with a story.",
+      "capricorn": "The mood of these weeks: architecture: structured coats, timeless navy.",
+      "aquarius": "The mood of these weeks: the unexpected: futurism, vintage tech, electric blue.",
+      "pisces": "The mood of these weeks: dreamy chiffon, sea colours, a touch of mystery."
+    }
+  },
+  "WeekAhead": {
+    "kicker": "The next two weeks",
+    "title": "What the sky is preparing",
+    "new": "New Moon",
+    "full": "Full Moon",
+    "quarter1": "First quarter",
+    "quarter3": "Last quarter",
+    "ingress": "{body} enters {sign}",
+    "inSign": "in {sign}",
+    "more": "The Moon calendar",
+    "tip": {
+      "Sun": "A new season for the whole wardrobe",
+      "Mercury": "Lists, letters and second looks",
+      "Venus": "Taste turns: new favourites ahead",
+      "Mars": "Energy shifts: time to act on a look"
+    }
+  },
+  "Quiz": {
+    "kicker": "Element quiz",
+    "title": "Which element dresses you?",
+    "lead": "{n} quick questions about how you dress. Your answers add up to fire, earth, air or water, with the signs and pieces that go with it.",
+    "start": "Start",
+    "result": "Your element",
+    "shop": "Pieces for you",
+    "again": "Again",
+    "questions": [
+      {
+        "q": "Saturday night, what do you reach for?",
+        "a": [
+          "Something red that gets noticed",
+          "My best-cut coat over black",
+          "A print nobody else would wear",
+          "Silk that moves when I walk"
+        ]
+      },
+      {
+        "q": "Which fabric do you touch first?",
+        "a": [
+          "Leather",
+          "Wool and cashmere",
+          "Crisp cotton and linen",
+          "Velvet and satin"
+        ]
+      },
+      {
+        "q": "Your favourite piece is…",
+        "a": [
+          "Loud and proud",
+          "Built to last twenty years",
+          "The one with a story",
+          "The one that feels like a hug"
+        ]
+      },
+      {
+        "q": "In a vintage shop you go straight to…",
+        "a": [
+          "The sequins",
+          "The tailoring",
+          "The scarves and the oddities",
+          "The slips and the lace"
+        ]
+      },
+      {
+        "q": "Pick a palette",
+        "a": [
+          "Scarlet, gold, orange",
+          "Camel, olive, chocolate",
+          "Sky blue, white, lilac",
+          "Navy, plum, sea green"
+        ]
+      },
+      {
+        "q": "People say your style is…",
+        "a": [
+          "Fearless",
+          "Elegant",
+          "Surprising",
+          "Romantic"
+        ]
+      }
+    ],
+    "el": {
+      "fire": {
+        "name": "Fire",
+        "title": "Fire",
+        "text": "You dress to be seen and to move. Strong colour, a decisive shoulder, gold that catches the light: your wardrobe is a declaration."
+      },
+      "earth": {
+        "name": "Earth",
+        "title": "Earth",
+        "text": "You dress for the long run. Noble fabrics, perfect cuts and colours that age well: fewer pieces, all of them true."
+      },
+      "air": {
+        "name": "Air",
+        "title": "Air",
+        "text": "You dress like you think: light, quick, curious. Prints, mixed eras and the one accessory that starts a conversation."
+      },
+      "water": {
+        "name": "Water",
+        "title": "Water",
+        "text": "You dress by feeling. Fluid silk, velvet, deep colours and pieces with a memory: your style is an atmosphere."
+      }
+    }
+  },
+  "YearArcanum": {
+    "kicker": "Matrix forecast",
+    "title": "The card of your year",
+    "lead": "Day and month of birth plus the year: the arcanum that colours each year from birthday to birthday, and what it asks of your wardrobe.",
+    "date": "Date of birth",
+    "empty": "Enter a date of birth to see this year and the next."
+  },
+  "Cycles": {
+    "kicker": "Personal cycles",
+    "title": "Your year, month and day",
+    "lead": "Numerology counts personal cycles from your date of birth. Today's number, and this month's days that ring with you.",
+    "date": "Date of birth",
+    "year": "Year",
+    "month": "Month",
+    "day": {
+      "1": "A day to start: wear the new piece.",
+      "2": "A day for two: soft, matching, kind.",
+      "3": "A day to be seen: colour and a smile.",
+      "4": "A day to build: practical, tidy, sure.",
+      "5": "A day to move: comfortable and free.",
+      "6": "Venus's day: beauty, love, your favourite dress.",
+      "7": "A day inside: quiet colours, one meaningful piece.",
+      "8": "A day of power: your strongest silhouette.",
+      "9": "A day to let go: give away, finish, close."
+    },
+    "lucky": "Days of your life path ({n})",
+    "venus": "Days of Venus (6)",
+    "empty": "Enter a date of birth to see your days.",
+    "weekdays": [
+      "Mo",
+      "Tu",
+      "We",
+      "Th",
+      "Fr",
+      "Sa",
+      "Su"
+    ]
+  },
+  "NumberCompat": {
+    "kicker": "Numbers for two",
+    "title": "Two life paths",
+    "you": "You",
+    "them": "The other person",
+    "shared": "Your shared number: {n} · {title}.",
+    "bond": {
+      "same": {
+        "label": "Mirror numbers",
+        "text": "The same path: you understand each other at once, and share the same blind spots. Dress to contrast, not to copy."
+      },
+      "friends": {
+        "label": "Natural friends",
+        "text": "Numbers of the same family: rhythm and taste agree. Matching tones and a shared signature piece suit you."
+      },
+      "challenge": {
+        "label": "A useful friction",
+        "text": "Neighbouring or complementary numbers: you push each other forward. One bold, one calm: let the outfits talk."
+      },
+      "neutral": {
+        "label": "Two worlds",
+        "text": "Different rhythms that can complete each other with curiosity. Borrow a piece from each other's wardrobe."
+      }
+    }
+  },
+  "YesNo": {
+    "kicker": "Yes or no",
+    "title": "Ask the cards",
+    "lead": "Hold one question in mind, a simple one. Draw a card: the house reads it as yes, maybe or no, with a word for your wardrobe.",
+    "ph": "Your question (optional)",
+    "draw": "Draw a card",
+    "again": "Draw again",
+    "reversed": "reversed",
+    "history": "Your last draws (this browser)",
+    "a": {
+      "yes": "Yes.",
+      "maybe": "Maybe.",
+      "no": "Not now."
+    }
+  },
+  "ArcanaGrid": {
+    "kicker": "The 22 arcana",
+    "title": "Every card of the house",
+    "ph": "Search a card, a word…",
+    "none": "No card matches."
+  },
+  "CardOfWeek": {
+    "kicker": "Card of the week",
+    "title": "One card for your Venus",
+    "avoid": "To avoid"
+  },
+  "Share": {
+    "share": "Share",
+    "copied": "Link copied"
+  },
+  "VenusCompat": {
+    "kicker": "Venus with Venus",
+    "title": "Two tastes, one pair",
+    "you": "Your Venus",
+    "them": "Their Venus",
+    "dress": "Dressing {a} and {b} together:",
+    "shopFor": "Pieces for {sign}",
+    "kind": {
+      "twin": {
+        "label": "Twin Venus",
+        "text": "The same taste in two people: instant understanding. Add one contrasting piece each so you do not become a uniform."
+      },
+      "opposite": {
+        "label": "Opposite pull",
+        "text": "Across the wheel from each other: magnetic and instructive. Each shows the other what they never dared to wear."
+      },
+      "element": {
+        "label": "Same element",
+        "text": "Same element, different signs: you share a language of fabrics and colours, with personal accents."
+      },
+      "friends": {
+        "label": "Kindred elements",
+        "text": "Elements that feed each other: fire and air, earth and water. Easy to dress as a pair."
+      },
+      "tension": {
+        "label": "Creative tension",
+        "text": "A square on the wheel: friction that sparks ideas. Agree on one shared colour and let the rest argue."
+      },
+      "contrast": {
+        "label": "Gentle contrast",
+        "text": "Different tastes with room to meet. Swap a piece now and then: you will learn from each other."
+      }
+    },
+    "pair": {
+      "fire": {
+        "fire": "Two flames: gold and scarlet, one statement each.",
+        "earth": "Fire on earth: red on camel, leather with a bright scarf.",
+        "air": "Fire fed by air: colour and print, sparks and movement.",
+        "water": "Steam: burgundy and navy, velvet against silk."
+      },
+      "earth": {
+        "fire": "Fire on earth: red on camel, leather with a bright scarf.",
+        "earth": "Two foundations: wool, tweed, chocolate and olive.",
+        "air": "Grounded and light: a camel coat with a sky-blue shirt.",
+        "water": "Fertile ground: moss, plum and cream in soft layers."
+      },
+      "air": {
+        "fire": "Fire fed by air: colour and print, sparks and movement.",
+        "earth": "Grounded and light: a camel coat with a sky-blue shirt.",
+        "air": "Two breezes: prints, lilac, white and silver.",
+        "water": "Mist: pale blue, grey and chiffon that floats."
+      },
+      "water": {
+        "fire": "Steam: burgundy and navy, velvet against silk.",
+        "earth": "Fertile ground: moss, plum and cream in soft layers.",
+        "air": "Mist: pale blue, grey and chiffon that floats.",
+        "water": "Deep sea: velvet, silk and night blues."
+      }
+    }
+  },
+  "Decans": {
+    "kicker": "Three faces",
+    "title": "The decans of the sign",
+    "lead": "Each sign is split into three parts of ten degrees, each with its own ruling planet. Find the face your Venus falls in (the degree is on your passport).",
+    "face": "Face {n}",
+    "ruler": {
+      "Mars": "Mars sharpens it: decisive cuts, red accents, nothing timid.",
+      "Sun": "The Sun warms it: gold, generosity, being seen.",
+      "Venus": "Venus doubles it: beauty first, softness, the pleasure of fabric.",
+      "Mercury": "Mercury quickens it: wit, prints, clever details.",
+      "Moon": "The Moon softens it: memory, comfort, heirloom pieces.",
+      "Saturn": "Saturn structures it: tailoring, restraint, pieces for decades.",
+      "Jupiter": "Jupiter enlarges it: travel, generous volumes, a story in every piece."
+    }
+  },
+  "Search": {
+    "open": "Search",
+    "close": "Close",
+    "ph": "Search pieces, signs, articles…",
+    "recent": "Recent searches",
+    "none": "Nothing found",
+    "noneLead": "Try another word, a sign or a decade.",
+    "tip": "↑ ↓ to move · Enter to open · Esc to close · ⌘K or / to search from anywhere",
+    "venusIn": "Venus",
+    "passport": "Venus passport",
+    "numerology": "Numerology",
+    "tarot": "Tarot",
+    "readings": "Readings",
+    "gifts": "Gifts",
+    "about": "About the house",
+    "profile": "My astral profile",
+    "g": {
+      "piece": "Pieces",
+      "sign": "Venus signs",
+      "article": "Journal",
+      "page": "Pages and tools"
+    }
+  },
+  "Recent": {
+    "title": "Recently viewed",
+    "clear": "Clear"
+  },
+  "SizeGuide": {
+    "open": "Size guide",
+    "close": "Close",
+    "kicker": "Size guide",
+    "title": "Finding your size",
+    "this": "This piece, measured flat",
+    "cols": [
+      "Size",
+      "EU",
+      "IT",
+      "UK",
+      "US",
+      "Bust cm",
+      "Waist cm"
+    ],
+    "how": [
+      "Bust: around the fullest part, tape level.",
+      "Waist: at the narrowest point, without pulling.",
+      "Hips: around the fullest part, feet together.",
+      "Compare with a piece you love, measured flat and doubled."
+    ],
+    "vintage": "Vintage sizes run smaller than today's labels: trust the measurements of each piece more than the size on the tag. Unsure? Write to us before ordering."
+  },
+  "Members": {
+    "back": "The Salon",
+    "kicker": "The Salon",
+    "title": "The members",
+    "lead": "{n} members show their page. Find the ones who share your Venus.",
+    "all": "All",
+    "none": "No member with this Venus yet.",
+    "since": "Since {date}"
+  },
+  "Birthday": {
+    "kicker": "Your birthday",
+    "days": "days to your birthday · you turn {age}",
+    "today": "Happy birthday, from the whole house.",
+    "solar": "Solar return",
+    "solarLead": "The exact moment the Sun returns to its place at your birth: the start of your astrological year.",
+    "year": "The arcanum of {year}"
+  },
+  "AboutTimeline": {
+    "kicker": "The story so far",
+    "title": "How the house grew",
+    "steps": [
+      {
+        "y": "2026",
+        "t": "Warsaw",
+        "d": "House of Venus opens: vintage and contemporary pieces, chosen one by one."
+      },
+      {
+        "y": "The archive",
+        "t": "Pieces from across Europe",
+        "d": "Each piece is found, checked, measured and described before it reaches the shop."
+      },
+      {
+        "y": "The oracle",
+        "t": "Astrology meets the wardrobe",
+        "d": "The Venus passport, the Destiny Matrix, numerology and the Venus Tarot join the house."
+      },
+      {
+        "y": "The salon",
+        "t": "A community",
+        "d": "A place to talk style and stars, share looks and meet people with your Venus."
+      }
+    ]
+  },
+  "AboutFaq": {
+    "kicker": "Questions",
+    "title": "Good to know",
+    "items": [
+      {
+        "q": "Are the pieces one of a kind?",
+        "a": "Vintage pieces exist only once: when one is sold, it moves to the Sold Archive. Each listing shows its condition and measurements."
+      },
+      {
+        "q": "Where do you ship?",
+        "a": "To Poland and the European Union. Costs and times are on the shipping page and at checkout."
+      },
+      {
+        "q": "How do I find my size?",
+        "a": "Trust the measurements of each piece more than the label: vintage sizes run small. The size guide on every piece helps you compare."
+      },
+      {
+        "q": "How can I pay?",
+        "a": "The methods offered at checkout. For readings: bank transfer or BLIK, with the details on screen and by e-mail."
+      },
+      {
+        "q": "What is my Venus sign?",
+        "a": "The sign Venus was in when you were born. The free passport calculates it from your date, time and city of birth."
+      },
+      {
+        "q": "Can I talk to someone?",
+        "a": "Of course: write to us at the address below, or join the Salon."
+      }
+    ]
   }
 }

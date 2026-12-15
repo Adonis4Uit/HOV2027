@@ -1,5 +1,5 @@
 "use client";
-import { SIGNS, type Sign } from "@hov/astro/zodiac";
+import { ELEMENT_OF, SIGNS, type Element, type Sign } from "@hov/astro/zodiac";
 import Image, { type StaticImageData } from "next/image";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -10,7 +10,7 @@ import { Link } from "@/i18n/navigation";
 import { ERAS, SIZES, type Product } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 
-export type Filters = { cat: string | null; era: string | null; venus: Sign | null; size: string | null; sort: "new" | "asc" | "desc" | "old" | "young" | "mine"; q: string; min: number | null; max: number | null; isNew: boolean; sale?: boolean };
+export type Filters = { cat: string | null; era: string | null; venus: Sign | null; size: string | null; sort: "new" | "asc" | "desc" | "old" | "young" | "mine"; q: string; min: number | null; max: number | null; isNew: boolean; sale?: boolean; element?: Element | null };
 export const EMPTY_FILTERS: Filters = { cat: null, era: null, venus: null, size: null, sort: "new", q: "", min: null, max: null, isNew: false, sale: false };
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -76,6 +76,7 @@ export function ShopBrowser({
       max: num(q.get("max")) ?? cur.max,
       isNew: q.get("new") === "1" || cur.isNew,
       sale: q.get("sale") === "1" || cur.sale,
+      element: (["fire", "earth", "air", "water"] as const).find((e) => e === q.get("el")) ?? cur.element ?? null,
     }));
     setReady(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -94,6 +95,7 @@ export function ShopBrowser({
     if (f.max != null) q.set("max", String(f.max));
     if (f.isNew) q.set("new", "1");
     if (f.sale) q.set("sale", "1");
+    if (f.element) q.set("el", f.element);
     const qs = q.toString();
     history.replaceState(null, "", `${location.pathname}${qs ? `?${qs}` : ""}`);
   }, [f, ready]);
@@ -104,6 +106,7 @@ export function ShopBrowser({
         (!f.cat || p.category === f.cat) &&
         (!f.era || p.era === f.era) &&
         (!f.venus || p.venus.includes(f.venus)) &&
+        (!f.element || p.venus.some((s) => ELEMENT_OF[s] === f.element)) &&
         (!f.size || p.size === f.size) &&
         (!f.isNew || p.isNew) &&
         (!f.sale || p.onSale) &&
@@ -262,6 +265,14 @@ export function ShopBrowser({
       </div>
 
       <ZodiacStrip value={f.venus} onPick={(v) => setF((p) => ({ ...p, venus: v }))} names={signs} allLabel={t("all")} label={t("venus")} />
+      <div className="mx-auto mt-3 flex max-w-[1440px] flex-wrap items-center gap-2 px-6">
+        <span className="mr-1 text-[10px] tracking-[0.28em] text-muted uppercase">{t("elements")}</span>
+        {(["fire", "earth", "air", "water"] as const).map((e) => (
+          <button key={e} type="button" aria-pressed={f.element === e} onClick={() => setF((p) => ({ ...p, element: p.element === e ? null : e }))} className={cn("inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[10px] tracking-[0.16em] uppercase transition-all", f.element === e ? "border-gold bg-gold/15 text-ink" : "border-hairline text-muted hover:border-ink hover:text-ink")}>
+            <Icon name={e} className="h-3.5 w-3.5 text-gold" /> {t(`element.${e}` as "element.fire")}
+          </button>
+        ))}
+      </div>
       <div className="mx-auto max-w-[1440px] px-6 pt-10">
         <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase" aria-live="polite">
           {t("results", { n: list.length })}

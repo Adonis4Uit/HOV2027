@@ -18,6 +18,12 @@ import { HOME_BLOCK_NEEDS, type HomeBlockKey } from "@/lib/sections";
 import { SocialBand } from "@/components/social/SocialBand";
 import { SkyToday } from "@/components/home/SkyToday";
 import { ReviewsBand } from "@/components/home/ReviewsBand";
+import { WeekAhead } from "@/components/sky/WeekAhead";
+import { VenusNow } from "@/components/sky/VenusNow";
+import { ElementQuiz } from "@/components/quiz/ElementQuiz";
+import { venusNow, weekAhead } from "@/lib/sky";
+import { signNames } from "@/lib/i18n-helpers";
+import { getSiteImages, getUiMedia } from "@/lib/site-media";
 
 /** Venus moves ~1°/day: refresh the live sky hourly. */
 export const revalidate = 3600;
@@ -32,7 +38,20 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     const need = HOME_BLOCK_NEEDS[k];
     return !need || (need === "shop" ? shopEnabled : sections[need] && (k !== "drop" || shopEnabled));
   };
+  const [{ signs, signsIn }, ui, imgs] = await Promise.all([signNames(), getUiMedia(), getSiteImages()]);
+  const vn = venusNow();
   const blocks: Record<HomeBlockKey, React.ReactNode> = {
+    weekAhead: <WeekAhead events={weekAhead()} image={ui["decor.night-window"]} signs={signs} />,
+    venusNow: (
+      <section className="mx-auto max-w-[1440px] px-6 py-16 md:py-20">
+        <VenusNow v={vn} emblem={imgs.emblems[vn.sign]} signs={signs} signsIn={signsIn} />
+      </section>
+    ),
+    quiz: (
+      <section className="mx-auto max-w-[1440px] px-6 py-16 md:py-20">
+        <ElementQuiz cover={ui["decor.elements"]} />
+      </section>
+    ),
     transit: <TransitBar />,
     hero: <Hero />,
     skyToday: <SkyToday />,

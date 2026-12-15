@@ -8,6 +8,7 @@ import { SavedCharts, type SavedChart } from "@/components/account/SavedCharts";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { signNames } from "@/lib/i18n-helpers";
 import type { Sign } from "@hov/astro/zodiac";
+import { BirthdayCard } from "@/components/account/BirthdayCard";
 
 export default async function ProfilePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -66,6 +67,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
           </div>
         )}
       </Panel>
+      {profile?.birth_date && <BirthdayCard birthDate={profile.birth_date} sun={chart?.sun ?? null} locale={locale} />}
       <Panel title={ts("title")}>
         <p className="mb-6 max-w-xl text-[15px] leading-relaxed text-muted">{ts("lead")}</p>
         <SavedCharts charts={(charts ?? []) as SavedChart[]} signNames={signs} cityOf={cityOf} />

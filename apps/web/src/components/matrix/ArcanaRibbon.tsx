@@ -230,7 +230,7 @@ export function ArcanaRibbon({ locale, className, dark }: { locale: string; clas
   );
 }
 
-function CardSheet({ n, lang, onClose, onMove }: { n: number; lang: Lang; onClose: () => void; onMove: (d: 1 | -1) => void }) {
+export function CardSheet({ n, lang, onClose, onMove }: { n: number; lang: Lang; onClose: () => void; onMove: (d: 1 | -1) => void }) {
     const t = useTranslations("Matrix.ribbon");
     const { arcanum } = useOracle();
     const a = arcanum(ARCANA[n]!.n);

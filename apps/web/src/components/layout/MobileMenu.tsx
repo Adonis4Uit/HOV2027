@@ -6,6 +6,7 @@ import { Icon, type IconName } from "@/components/icons/Icon";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { cn } from "@/lib/cn";
 import { PrefsPanel } from "./PrefsMenu";
+import { openSearch } from "@/components/search/SearchPalette";
 import { useTranslations } from "next-intl";
 import { useSiteUi } from "@/components/ui/SiteUi";
 import { setMyMobileNav } from "@/lib/actions/account";
@@ -35,6 +36,7 @@ export function MobileMenu({
   footnote: string;
 }) {
   const [open, setOpen] = useState(false);
+  const searchLabel = useTranslations("Search")("ph");
   const { profile } = useAuth();
   const staff = !!profile && profile.role !== "customer";
   const [mounted, setMounted] = useState(false);
@@ -83,6 +85,16 @@ export function MobileMenu({
             )}
           >
             <PrefsPanel className="border-b border-hairline px-6 pt-4 pb-4" />
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                setTimeout(openSearch, 50);
+              }}
+              className="mx-6 mt-4 flex h-12 items-center gap-3 rounded-full border border-hairline px-5 text-left text-sm text-muted transition-colors hover:border-gold"
+            >
+              <Icon name="search" className="h-4 w-4 text-gold" /> {searchLabel}
+            </button>
             <nav className="flex flex-col px-6 pt-2">
               {items.map((it, i) => (
                 <Link

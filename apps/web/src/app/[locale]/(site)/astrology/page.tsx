@@ -14,7 +14,13 @@ import { signNames } from "@/lib/i18n-helpers";
 import type { SectionKey } from "@/lib/sections";
 import { getSettings } from "@/lib/settings";
 import { getSiteImages, getUiMedia, ph, type Img } from "@/lib/site-media";
-import { BODY_GLYPH, skyNow } from "@/lib/sky";
+import { BODY_GLYPH, ingresses, moonMonth, retrograde, skyNow } from "@/lib/sky";
+import { eclipticLongitude } from "@hov/astro";
+import { MoonCalendar } from "@/components/sky/MoonCalendar";
+import { RetroTracker } from "@/components/sky/RetroTracker";
+import { IngressTimeline } from "@/components/sky/IngressTimeline";
+import { Armillary } from "@/components/sky/Armillary";
+import { ElementQuiz } from "@/components/quiz/ElementQuiz";
 import { ARCANA } from "@/lib/tarot";
 
 /** The planets move: refresh the page every hour. */
@@ -42,10 +48,16 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
   if (!settings.sections.astrology) notFound();
   const t = await getTranslations("Astrology");
   const { signs } = await signNames();
+  const tm = await getTranslations("MoonCal");
   const tStyle = await getTranslations("Style");
   const archetypes = Object.fromEntries(SIGNS.map((s) => [s, tStyle(`${s}.archetype`)]));
   const [imgs, ui] = await Promise.all([getSiteImages(), getUiMedia()]);
   const sky = skyNow();
+  const now = new Date();
+  const months = [0, 1, 2].map((k) => moonMonth(now.getUTCFullYear() + Math.floor((now.getUTCMonth() + k) / 12), (now.getUTCMonth() + k) % 12));
+  const stations = (["Mercury", "Venus", "Mars"] as const).map((b) => retrograde(b, now));
+  const nextSigns = ingresses(now);
+  const venusLon = Math.round(eclipticLongitude("Venus", now));
   const phases = t.raw("phases") as string[];
   const bodyNames = Object.fromEntries(["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Earth"].map((b) => [b, b === "Earth" ? t("earth") : t(`bodies.${b}`)]));
   const tools = TOOLS.filter((x) => settings.sections[x.key]);
@@ -150,6 +162,32 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
             </li>
           </ol>
         </div>
+      </section>
+
+      {/* ——— Moon calendar ——— */}
+      <section id="moon" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+        <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{tm("kicker")}</p>
+        <h2 className="mt-4 mb-10 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{tm("title")}</h2>
+        <MoonCalendar months={months} image={ui["decor.moon-window"]} signs={signs} />
+      </section>
+
+      {/* ——— Retrogrades ——— */}
+      <section id="retro" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+        <RetroTracker stations={stations} image={ui["decor.orrery"]} signs={signs} />
+      </section>
+
+      {/* ——— Coming sign changes + 3D sphere ——— */}
+      <section className="mx-auto grid max-w-[1440px] items-center gap-12 px-6 pt-20 md:pt-28 lg:grid-cols-[1.4fr_1fr]">
+        <div className="min-w-0"><IngressTimeline list={nextSigns} signs={signs} /></div>
+        <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-[2rem] p-4">
+          <Armillary venusLon={venusLon} />
+          <p className="mt-2 text-center text-[10px] tracking-[0.24em] text-muted uppercase">{tm("sphere")}</p>
+        </div>
+      </section>
+
+      {/* ——— Element quiz ——— */}
+      <section id="quiz" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+        <ElementQuiz cover={ui["decor.elements"]} />
       </section>
 
       {/* ——— Tools ——— */}

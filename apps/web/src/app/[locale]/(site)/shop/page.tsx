@@ -9,6 +9,7 @@ import { categoryLabel, getCategories } from "@/lib/categories";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { getSiteImages } from "@/lib/site-media";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
+import { RecentlyViewed } from "@/components/shop/Recent";
 
 export const revalidate = 60;
 
@@ -58,6 +59,7 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
         categories={cats}
         editorial={{ image: (await getSiteImages()).atelier.fitting, quote: `${tm("line1")} ${tm("line2")} ${tm("line3")}`, caption: "House of Venus · Warszawa" }}
       />
+      <RecentlyViewed className="mx-auto max-w-[1440px] px-6 pt-20" />
     </>
   );
 }

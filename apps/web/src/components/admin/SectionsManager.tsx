@@ -49,6 +49,9 @@ const B: Record<HomeBlockKey, T3> = {
   calculator: { pl: "Pas kalkulatora", en: "Calculator band", it: "Fascia calcolatore" },
   journal: { pl: "Journal", en: "Journal", it: "Journal" },
   reviews: { pl: "Opinie (przewijane)", en: "Reviews (scrolling)", it: "Recensioni (a scorrimento)" },
+  weekAhead: { pl: "Najbliższe dwa tygodnie na niebie", en: "The next two weeks in the sky", it: "Le prossime due settimane in cielo" },
+  venusNow: { pl: "Wenus teraz (znak, postęp, następny znak)", en: "Venus now (sign, progress, next sign)", it: "Venere ora (segno, avanzamento, prossimo segno)" },
+  quiz: { pl: "Quiz żywiołów", en: "Element quiz", it: "Quiz degli elementi" },
   social: { pl: "Social: podgląd ostatnich postów", en: "Social: preview of the latest posts", it: "Social: anteprima degli ultimi post" },
 };
 

@@ -12,6 +12,7 @@ import { LetterGrid } from "@/components/numerology/LetterGrid";
 import { dayNumber, NUMBER_PLANET } from "@/lib/numerology";
 import { getOracleHelpers } from "@/lib/oracle";
 import { pickLang } from "@/lib/tarot";
+import { Cycles, NumberCompat } from "@/components/numerology/Cycles";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -58,6 +59,12 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
       </section>
 
       {/* The letters */}
+      <section className="mx-auto max-w-[1440px] px-6 pt-24 md:pt-32">
+        <Cycles />
+      </section>
+      <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-20">
+        <NumberCompat />
+      </section>
       <section className="mx-auto max-w-[1440px] px-6 pt-24 md:pt-32">
         <LetterGrid labels={{ kicker: tx("gridKicker"), title: tx("gridTitle"), lead: tx("gridLead"), ph: tx("gridPh"), total: tx("gridTotal"), vowels: tx("gridVowels"), consonants: tx("gridConsonants") }} />
       </section>

@@ -6,6 +6,7 @@ import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { AccountMenu } from "./AccountMenu";
 import { MessagesBell } from "@/components/salon/MessagesBell";
+import { SearchButton } from "@/components/search/SearchPalette";
 
 /** Account and bag, which depend on this browser's session and bag. */
 export function HeaderActions() {
@@ -14,6 +15,7 @@ export function HeaderActions() {
   const { items, setOpen, enabled } = useBag();
   return (
     <>
+      <SearchButton />
       <MessagesBell />
       {!loading && user ? (
         <AccountMenu />

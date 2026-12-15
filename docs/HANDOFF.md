@@ -275,3 +275,24 @@ At the end of every session update this file + push, and send the owner an Itali
   palette, prev/next); MatrixCompat sample cards no longer faded; shop Venus strip has arrows on desktop; every sideways
   strip can be dragged with the mouse (ScrollHints). Instagram: official profile embed block `liveIg`
   (`components/social/InstagramLive.tsx`, switch in Admin › Social) and per-post official embed for posts without cover.
+- Session 6 (15/12 night) — performance + big upgrade:
+  - Bottom bar bug (seen in the owner's video): pages slid in sideways, so Android Chrome briefly widened its viewport
+    and pushed the fixed bar off screen. Enter animation now uses scale/opacity only; `html, body { overflow-x: clip }`;
+    bar opaque; tab links fully prefetched; veil shorter.
+  - Speed: readings, shop, calculator no longer read searchParams on the server (cached pages, the browser reads the
+    address); `readings/[kind]` has generateStaticParams; images WebP only (AVIF encoding was slow), cached 31 days.
+  - Instagram: profile embed doesn't exist officially (it answered "link broken"); the `liveIg` block now shows the
+    official embed of the posts added by link (Admin › Social).
+  - New: site search (`components/search/SearchPalette.tsx`, `/api/search-index`, ⌘K or /, header magnifier, mobile
+    menu), scroll progress line, desktop arrows on every sideways strip (ScrollHints `StripArrows`, opt out
+    `data-no-arrows`), mouse drag on strips.
+  - Sky (`lib/sky.ts`): moon calendar (3 months, exact new/full days), retrograde tracker (Mercury/Venus/Mars),
+    sign-change timeline, CSS 3D armillary sphere, Venus now card, two-weeks-ahead home block, solar return.
+  - Astrology page: Moon calendar `#moon`, retrogrades `#retro`, sign changes + sphere, element quiz `#quiz`.
+  - Venus index: Venus now + Venus×Venus compatibility. Sign pages: decans + share.
+  - Tarot: Yes/No draw (history in this browser) + card of the week per Venus. Matrix: year arcanum (this + next year).
+    Numerology: personal year/month/day, lucky days calendar, life-path compatibility.
+  - Shop: element filter (`?el=`), recently viewed (shop + product), size guide modal, share. Salon: `/salon/members`.
+  - Account › My astral profile: birthday countdown, solar return, arcanum of the coming year. About: timeline + FAQ.
+    Footer: Moon phase + Venus sign chip. Home blocks `weekAhead`, `venusNow`, `quiz` (switch/order in Admin › Sections).
+  - All texts in messages (Admin › Texts); 12 new images in `decor.*` (Admin › Images), see docs/media/generated.md.

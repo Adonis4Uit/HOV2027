@@ -18,3 +18,8 @@ Edge Function `hov-import` (pg_net call with header `x-hov-key`). Every one is a
 | gifts | voucher | (spare) |
 
 Higgsfield credits: plan renewed 2026-12-15 (1000 credits). Owner asked: use cheap models and few credits from now on, propose before big batches.
+
+## 2026-12-15 (evening) — decor set, Nano Banana (1 credit each, 12 credits)
+`gen/decor/`: moon-window (Moon calendar), orrery (retrogrades), elements (element quiz), search (search empty state),
+sizes (size guide), salon-room (Salon members), year (Matrix year card), pendulum (Yes/No tarot), trunk (About timeline),
+night-window (home "two weeks"), coupes (Venus compatibility), letters (About FAQ). All are slots `decor.*` in Admin › Images.

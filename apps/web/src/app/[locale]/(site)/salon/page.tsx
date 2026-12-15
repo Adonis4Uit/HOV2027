@@ -146,6 +146,7 @@ export default async function Salon({ params, searchParams }: { params: Promise<
               </li>
             ))}
           </ul>
+          <Link href="/salon/members" className="mt-6 inline-flex items-center gap-2 border-b border-gold pb-1 text-[11px] tracking-[0.22em] uppercase">{t("allMembers")} →</Link>
         </aside>
       </section>
     </>

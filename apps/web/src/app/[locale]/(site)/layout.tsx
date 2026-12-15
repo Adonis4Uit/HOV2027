@@ -20,6 +20,8 @@ import { getEmblemOverrides, getSiteImages, getUiMedia } from "@/lib/site-media"
 import { getOracle } from "@/lib/oracle";
 import { OracleProvider } from "@/components/matrix/OracleProvider";
 import { SiteUiProvider } from "@/components/ui/SiteUi";
+import { SearchPalette } from "@/components/search/SearchPalette";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 
 /** The public site: header, footer, bag and motion. The admin has its own shell. */
 export default async function SiteLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
@@ -51,6 +53,8 @@ export default async function SiteLayout({ children, params }: { children: React
       <main>{children}</main>
       <SiteFooter shopEnabled={settings.shopEnabled} contact={settings.contact} paymentMethods={settings.paymentMethods} columns={settings.footer} locale={locale} sections={settings.sections} />
       <BagDrawer />
+      <SearchPalette />
+      <ScrollProgress />
       <BottomBar shopEnabled={settings.shopEnabled} />
       <ServiceWorker />
       <RefCapture />

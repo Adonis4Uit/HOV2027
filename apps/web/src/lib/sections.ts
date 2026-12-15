@@ -91,16 +91,19 @@ export const HOME_BLOCK_KEYS = [
   "transit",
   "hero",
   "skyToday",
+  "weekAhead",
   "marquee",
   "manifesto",
   "arrivals",
   "drop",
   "signs",
+  "venusNow",
   "oracleTrio",
   "dailyOracle",
   "readings",
   "atelier",
   "calculator",
+  "quiz",
   "journal",
   "social",
   "reviews",
@@ -113,6 +116,9 @@ export const HOME_BLOCK_NEEDS: Partial<Record<HomeBlockKey, SectionKey | "shop">
   arrivals: "shop",
   drop: "drops",
   signs: "venus",
+  venusNow: "venus",
+  weekAhead: "astrology",
+  quiz: "astrology",
   oracleTrio: "matrix",
   dailyOracle: "tarot",
   readings: "readings",
@@ -128,7 +134,16 @@ export const HOME_DEFAULT: HomeBlock[] = HOME_BLOCK_KEYS.map((key) => ({ key, vi
 export const normalizeHome = (v: unknown): HomeBlock[] => {
   const saved = Array.isArray(v) ? (v as HomeBlock[]).filter((b) => b && (HOME_BLOCK_KEYS as readonly string[]).includes(b.key)) : [];
   const seen = new Set(saved.map((b) => b.key));
-  return [...saved.map((b) => ({ key: b.key, visible: b.visible !== false })), ...HOME_DEFAULT.filter((b) => !seen.has(b.key))];
+  // A block added later lands right after its neighbour in the default order, not at the very end.
+  return HOME_DEFAULT.filter((b) => !seen.has(b.key)).reduce(
+    (list, b) => {
+      const i = HOME_BLOCK_KEYS.indexOf(b.key);
+      const prev = HOME_BLOCK_KEYS.slice(0, i).reverse().find((k) => list.some((x) => x.key === k));
+      const at = prev ? list.findIndex((x) => x.key === prev) + 1 : 0;
+      return [...list.slice(0, at), b, ...list.slice(at)];
+    },
+    saved.map((b) => ({ key: b.key, visible: b.visible !== false })),
+  );
 };
 
 export type ZodiacStyle = "line" | "emblem";

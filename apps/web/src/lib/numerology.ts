@@ -132,3 +132,28 @@ export function dayNumber(now = new Date()): number {
   const s = `${now.getFullYear()}${now.getMonth() + 1}${now.getDate()}`;
   return reduce([...s].reduce((a, d) => a + Number(d), 0));
 }
+
+/** Matrix forecast: the arcanum that colours a given year for a birth date (day + month + that year). */
+export function yearArcanum(date: string, year: number): number {
+  const [, m, d] = date.split("-").map(Number) as [number, number, number];
+  return arcana(arcana(d) + arcana(m) + arcana(digits(year)));
+}
+
+/** Personal year, month and day (single digits) for a birth date on a given day. */
+export function personalCycles(date: string, on = new Date()) {
+  const [, m, d] = date.split("-").map(Number) as [number, number, number];
+  const year = reduce(reduce(d) + reduce(m) + reduce(on.getFullYear()), false);
+  const month = reduce(year + on.getMonth() + 1, false);
+  const day = reduce(month + on.getDate(), false);
+  return { year, month, day };
+}
+
+/** How two single-digit numbers sit together: same, natural friends, a useful challenge, or neutral. */
+export function numberBond(a: number, b: number): "same" | "friends" | "challenge" | "neutral" {
+  const x = reduce(a, false), y = reduce(b, false);
+  if (x === y) return "same";
+  const groups = [[1, 5, 7], [2, 4, 8], [3, 6, 9]];
+  if (groups.some((g) => g.includes(x) && g.includes(y))) return "friends";
+  if (Math.abs(x - y) === 1 || x + y === 10) return "challenge";
+  return "neutral";
+}

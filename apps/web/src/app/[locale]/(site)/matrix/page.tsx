@@ -11,6 +11,8 @@ import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { getSiteImages, PURPOSE_KEYS } from "@/lib/site-media";
 import Image from "next/image";
 import { MatrixCompat } from "@/components/matrix/MatrixCompat";
+import { YearArcanum } from "@/components/matrix/YearArcanum";
+import { getUiMedia } from "@/lib/site-media";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -37,6 +39,9 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
         <Suspense>
           <MatrixExperience />
         </Suspense>
+      </section>
+      <section id="year" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+        <YearArcanum cover={(await getUiMedia())["decor.year"]} />
       </section>
       <section className="mx-auto mt-28 grid max-w-[1440px] grid-cols-1 gap-6 px-6 md:grid-cols-3">
         {(["how", "cards", "deep"] as const).map((k, i) => (

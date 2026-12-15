@@ -20,6 +20,8 @@ import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers
 import { getSiteImages, ph } from "@/lib/site-media";
 import { PALETTES } from "@/lib/style";
 import { BackLink } from "@/components/ui/BackLink";
+import { Decans } from "@/components/venus/Decans";
+import { ShareButton } from "@/components/ui/ShareButton";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 const isSign = (s: string): s is Sign => (SIGNS as readonly string[]).includes(s);
@@ -263,6 +265,12 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
       </section>
 
       <SignDeepDive sign={sign} locale={locale} />
+
+      {/* The three faces of the sign, and a way to send the chapter to someone. */}
+      <section className="mx-auto max-w-[1440px] px-6 pt-20 md:pt-28">
+        <Decans sign={sign} />
+        <div className="mt-10 flex justify-center"><ShareButton /></div>
+      </section>
 
       {/* Previous / next sign, with their emblems. */}
       <nav className="mx-auto mt-28 grid max-w-[1440px] grid-cols-2 border-y border-hairline">

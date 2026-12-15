@@ -19,6 +19,9 @@ import { PRODUCT_CREDITS, productImage, unsplashHomeUrl, unsplashProfileUrl } fr
 import { sectionOn } from "@/lib/settings";
 import { ProductReviews } from "@/components/salon/ProductReviews";
 import { BackLink } from "@/components/ui/BackLink";
+import { RecentlyViewed, TrackView } from "@/components/shop/Recent";
+import { SizeGuide } from "@/components/shop/SizeGuide";
+import { ShareButton } from "@/components/ui/ShareButton";
 
 export const revalidate = 60;
 
@@ -164,6 +167,11 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
               {p.id && <WishlistButton productId={p.id} />}
             </div>
             {!p.sold && <p className="mt-3 text-xs leading-relaxed text-muted">{t("product.reserveNote")}</p>}
+            <div className="mt-6 flex flex-wrap gap-3">
+              <SizeGuide size={p.size} measurements={p.measurements} />
+              <ShareButton title={p.title} />
+            </div>
+            <TrackView item={{ slug: p.slug, title: p.title, image: typeof image === "string" ? image : (image?.src ?? null), price: pln.format(p.price) }} />
 
             <dl className="mt-10 border-t border-hairline">
               {details.map(([k, v]) => (
@@ -211,6 +219,8 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
       </section>
 
       {(await sectionOn("community")) && p.id && <ProductReviews productId={p.id} />}
+
+      <RecentlyViewed exclude={p.slug} className="mx-auto max-w-[1440px] px-6 pt-24" />
 
       {related.length > 0 && (
         <section className="mx-auto max-w-[1440px] px-6 pt-24">

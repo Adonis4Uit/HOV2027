@@ -9,7 +9,10 @@ import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { signNames } from "@/lib/i18n-helpers";
-import { getSiteImages, ph } from "@/lib/site-media";
+import { getSiteImages, getUiMedia, ph } from "@/lib/site-media";
+import { VenusNow } from "@/components/sky/VenusNow";
+import { VenusCompat } from "@/components/venus/VenusCompat";
+import { venusNow } from "@/lib/sky";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 
@@ -19,6 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("metaTitle"), description: t("lead") };
 }
 
+export const revalidate = 3600;
+
 export default async function GuideIndex({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -27,7 +32,9 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
   const t = await getTranslations("Guide");
   const tStyle = await getTranslations("Style");
   const tc = await getTranslations("Calculator");
-  const { signs } = await signNames();
+  const { signs, signsIn } = await signNames();
+  const [imgsV, uiV] = await Promise.all([getSiteImages(), getUiMedia()]);
+  const vn = venusNow();
   return (
     <>
       <header className="relative isolate overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
@@ -67,6 +74,12 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
         </nav>
       </header>
 
+      <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-20">
+        <VenusNow v={vn} emblem={imgsV.emblems[vn.sign]} signs={signs} signsIn={signsIn} />
+      </section>
+      <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-20">
+        <VenusCompat signs={signs} cover={uiV["decor.coupes"]} />
+      </section>
       <section className="mx-auto max-w-[1440px] px-6 pt-20">
         <ol className="grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
           {SIGNS.map((s, i) => (

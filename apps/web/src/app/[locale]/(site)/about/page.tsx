@@ -8,7 +8,7 @@ import { CountUp } from "@/components/ui/CountUp";
 import { ParallaxStack } from "@/components/ui/ParallaxStack";
 import { Link } from "@/i18n/navigation";
 import { getSettings } from "@/lib/settings";
-import { getSiteImages, ph } from "@/lib/site-media";
+import { getSiteImages, getUiMedia, ph } from "@/lib/site-media";
 import { FlipValues } from "@/components/about/FlipValues";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -27,6 +27,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   if (!settings.sections.about) notFound();
   const t = await getTranslations("About");
   const img = await getSiteImages();
+  const [uiA, tl, tf] = await Promise.all([getUiMedia(), getTranslations("AboutTimeline"), getTranslations("AboutFaq")]);
   const chapters = t.raw("chapters") as { k: string; title: string; text: string }[];
   const values = t.raw("values") as { title: string; text: string }[];
   const numbers = t.raw("numbers") as { n: number; label: string }[];
@@ -116,6 +117,55 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* ——— Timeline of the house ——— */}
+      <section className="mx-auto max-w-[1440px] px-6 pt-24 md:pt-32">
+        <div className="grid items-end gap-10 lg:grid-cols-[1fr_1.2fr]">
+          <div>
+            <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{tl("kicker")}</p>
+            <h2 className="mt-4 font-display text-[clamp(2.4rem,5vw,4.4rem)] leading-[0.95]" data-reveal="mask">{tl("title")}</h2>
+          </div>
+          {uiA["decor.trunk"] && (
+            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl" data-reveal="curtain">
+              <Image src={uiA["decor.trunk"]} alt="" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+            </div>
+          )}
+        </div>
+        <ol className="relative mt-14 grid gap-8 border-l border-gold/40 pl-8 md:grid-cols-4 md:border-t md:border-l-0 md:pt-10 md:pl-0" data-stagger>
+          {(tl.raw("steps") as { y: string; t: string; d: string }[]).map((x, i) => (
+            <li key={x.y + x.t} className="relative" style={{ ["--i" as string]: i }}>
+              <span aria-hidden className="absolute top-1.5 -left-[37px] h-3 w-3 rounded-full bg-gold ring-4 ring-bg md:-top-[46px] md:left-0" />
+              <p className="font-mono text-[11px] tracking-[0.2em] text-gold">{x.y}</p>
+              <p className="mt-2 font-display text-2xl leading-tight">{x.t}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{x.d}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* ——— Questions ——— */}
+      <section className="mx-auto grid max-w-[1440px] gap-12 px-6 pt-24 md:pt-32 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{tf("kicker")}</p>
+          <h2 className="mt-4 font-display text-[clamp(2.4rem,5vw,4.4rem)] leading-[0.95]" data-reveal="mask">{tf("title")}</h2>
+          {uiA["decor.letters"] && (
+            <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden rounded-3xl lg:block" data-reveal="curtain">
+              <Image src={uiA["decor.letters"]} alt="" fill sizes="40vw" className="object-cover" />
+            </div>
+          )}
+        </div>
+        <div className="divide-y divide-hairline border-y border-hairline">
+          {(tf.raw("items") as { q: string; a: string }[]).map((f) => (
+            <details key={f.q} className="group py-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl">
+                {f.q}
+                <span className="text-gold transition-transform duration-500 group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">{f.a}</p>
+            </details>
+          ))}
         </div>
       </section>
 

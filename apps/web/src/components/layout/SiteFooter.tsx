@@ -11,6 +11,8 @@ import { PaymentMarks } from "./PaymentMarks";
 import { SocialIcon, SOCIAL_NAMES } from "@/components/icons/SocialIcons";
 import Image from "next/image";
 import { getSiteImages } from "@/lib/site-media";
+import { MoonGlyph } from "@/components/sky/MoonGlyph";
+import { skyNow } from "@/lib/sky";
 
 /** The twelve glyphs turning slowly around the house mark: the footer's signature. */
 function ZodiacSeal() {
@@ -41,6 +43,10 @@ function ZodiacSeal() {
 export async function SiteFooter({ shopEnabled = true, contact, paymentMethods = [], columns, locale, sections = SECTIONS_DEFAULT }: { shopEnabled?: boolean; contact: Contact; paymentMethods?: PaymentMethod[]; columns: FooterCol[]; locale: string; sections?: Sections }) {
   const socials = (["instagram", "tiktok", "facebook", "pinterest"] as const).map((n) => [n, contact[n]] as const).filter(([, url]) => url);
   const t = await getTranslations("Footer");
+  const [ta, tsg] = await Promise.all([getTranslations("Astrology"), getTranslations("Signs")]);
+  const sky = skyNow();
+  const tp = ta.raw("phases") as string[];
+  const venusSign = sky.planets.find((p) => p.body === "Venus")!.sign as Parameters<typeof tsg>[0];
   const newsletterImg = (await getSiteImages()).pages.newsletter;
   const tr = (k: string) => t(k as Parameters<typeof t>[0]);
   const cols = columns
@@ -110,6 +116,11 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
             {contact.email && <a href={`mailto:${contact.email}`} className="text-sm transition-colors hover:text-gold">{contact.email}</a>}
             {contact.phone && <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="font-mono text-xs text-muted hover:text-ink">{contact.phone}</a>}
             <p className="font-mono text-[10px] tracking-[0.24em] text-muted uppercase">{contact.address || t("signature")}</p>
+            {sections.astrology !== false && (
+              <Link href="/astrology#moon" className="mt-2 inline-flex items-center gap-2 rounded-full border border-hairline px-3 py-1.5 text-[10px] tracking-[0.16em] text-muted uppercase transition-colors hover:border-gold hover:text-ink">
+                <MoonGlyph angle={sky.moon.angle} className="h-4 w-4" /> {tp[sky.moon.step]} · ♀ {tsg(venusSign)}
+              </Link>
+            )}
           </div>
         </div>
       </div>

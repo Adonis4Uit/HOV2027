@@ -15,7 +15,8 @@ export const MOON_KEYS = ["0", "1", "2", "3", "4", "5", "6", "7"] as const;
 export const ELEMENT_KEYS = ["fire", "earth", "air", "water"] as const;
 export const KIND_KEYS = ["complete", "matrix", "astral", "numerology"] as const;
 export const EMPTY_KEYS = ["bag", "wishlist", "orders"] as const;
-export const DECOR_KEYS = ["venus-pendant", "voucher"] as const;
+export const DECOR_KEYS = ["venus-pendant", "voucher", "moon-window", "orrery", "elements", "search", "sizes", "salon-room", "year", "pendulum", "trunk", "night-window", "coupes", "letters"] as const;
+const decorSrc = (k: string) => (k === "voucher" ? gen("gifts", k) : k === "venus-pendant" ? gen("planets", k) : gen("decor", k));
 export const PURPOSE_KEYS = ["sky", "earth", "personal", "male", "female", "social", "spiritual"] as const;
 export const GUIDE_KEYS = ["glossary", "sizes", "care"] as const;
 export type PageHeroKey = (typeof PAGE_HERO_KEYS)[number];
@@ -44,7 +45,7 @@ export const MEDIA_SLOTS: { group: string; key: string; label: string; original:
   ...ELEMENT_KEYS.map((k) => ({ group: "elements", key: `element.${k}`, label: k, original: gen("elements", k) })),
   ...KIND_KEYS.map((k) => ({ group: "kinds", key: `kind.${k}`, label: k, original: gen("readings", `kind-${k}`) })),
   ...EMPTY_KEYS.map((k) => ({ group: "empty", key: `empty.${k}`, label: k, original: gen("empty", k) })),
-  ...DECOR_KEYS.map((k) => ({ group: "decor", key: `decor.${k}`, label: k, original: k === "voucher" ? gen("gifts", k) : gen("planets", k) })),
+  ...DECOR_KEYS.map((k) => ({ group: "decor", key: `decor.${k}`, label: k, original: decorSrc(k) })),
 ];
 
 /** Small decorative pictures (medallions, moon phases, empty states…) for client components, keyed like "number.7". */
@@ -58,8 +59,7 @@ export async function getUiMedia(): Promise<Record<string, string>> {
   put("element", ELEMENT_KEYS, "elements");
   put("kind", KIND_KEYS, "readings", (k) => `kind-${k}`);
   put("empty", EMPTY_KEYS, "empty");
-  out["decor.venus-pendant"] = o["decor.venus-pendant"] || gen("planets", "venus-pendant");
-  out["decor.voucher"] = o["decor.voucher"] || gen("gifts", "voucher");
+  DECOR_KEYS.forEach((k) => (out[`decor.${k}`] = o[`decor.${k}`] || decorSrc(k)));
   return out;
 }
 

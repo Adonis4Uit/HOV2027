@@ -509,7 +509,14 @@
     "matchMain": "Wybrane dla twojej Wenus w znaku {sign}: to jej pierwszy znak.",
     "matchAlso": "Rezonuje też z twoją Wenus w znaku {sign}.",
     "matchElsewhere": "Twoja Wenus w znaku {sign}: zobacz rzeczy dla ciebie",
-    "browse": "Zobacz rzeczy"
+    "browse": "Zobacz rzeczy",
+    "elements": "Żywioł",
+    "element": {
+      "fire": "Ogień",
+      "earth": "Ziemia",
+      "air": "Powietrze",
+      "water": "Woda"
+    }
   },
   "Guide": {
     "metaTitle": "Przewodnik Wenus · Dwanaście Wenus, dwanaście garderób",
@@ -2438,7 +2445,8 @@
       "style": "Styl",
       "magic": "Niebo i magia",
       "hands": "Dłonie"
-    }
+    },
+    "allMembers": "Wszyscy członkowie"
   },
   "Community": {
     "title": "Moja strona w Salonie",
@@ -2673,5 +2681,479 @@
         "forWho": "Dla tych, którzy lubią jasną strukturę i planują nadchodzące lata."
       }
     }
+  },
+  "MoonCal": {
+    "kicker": "Księżyc, miesiąc po miesiącu",
+    "title": "Ubieraj się z Księżycem",
+    "prev": "Poprzedni miesiąc",
+    "next": "Następny miesiąc",
+    "today": "Dziś",
+    "key": "Nów i pełnia świecą",
+    "lit": "Oświetlenie {n}%",
+    "moonIn": "Księżyc idzie przez",
+    "wear": "Co włożyć",
+    "sphere": "Przeciągnij, by obrócić niebo",
+    "weekdays": [
+      "Pn",
+      "Wt",
+      "Śr",
+      "Cz",
+      "Pt",
+      "So",
+      "Nd"
+    ],
+    "phaseTips": [
+      "Zacznij cicho: jedna nowa rzecz, noszona solo.",
+      "Spróbuj koloru, którego się bałaś.",
+      "Zdecyduj: ostry żakiet, czysta linia.",
+      "Dopracuj detale: rąbek, guzik, wyprasowany kołnierz.",
+      "Włóż suknię, którą chowasz na wieczory.",
+      "Dziel się: pożycz, wymień, daj rzeczy nowe życie.",
+      "Przejrzyj szafę: zostaw to, co wciąż jest Tobą.",
+      "Odpocznij w miękkich dzianinach i rzeczach, którym ufasz."
+    ],
+    "element": {
+      "fire": "Księżyc w znaku ognia: ciepłe czerwienie, złoto, mocne ramię.",
+      "earth": "Księżyc w znaku ziemi: wełna, skóra, wielbłądzi beż, rzeczy na lata.",
+      "air": "Księżyc w znaku powietrza: lekkie warstwy, printy, szal w ruchu.",
+      "water": "Księżyc w znaku wody: jedwab, aksamit, głębokie granaty i śliwki."
+    }
+  },
+  "Retro": {
+    "kicker": "Retrogradacje",
+    "title": "Naprzód czy wstecz?",
+    "lead": "Gdy planeta zdaje się cofać po zodiaku, jej tematy proszą o przegląd, a nie nowe początki. Obliczone na dziś.",
+    "retro": "Retrogradacja",
+    "direct": "Ruch prosty",
+    "next": "Następna retrogradacja",
+    "advice": {
+      "Mercury": "Retro: naprawiaj, czytaj ponownie, wracaj do ulubionych. Prosto: kupuj, podpisuj, wysyłaj.",
+      "Venus": "Retro: odkryj na nowo archiwum, unikaj zakupów pod impulsem. Prosto: zakochaj się w nowych rzeczach.",
+      "Mars": "Retro: zwolnij, ceruj, kończ. Prosto: mocne kolory, zdecydowane krawiectwo."
+    }
+  },
+  "Ingress": {
+    "kicker": "Wkrótce",
+    "title": "Planety zmieniają znak",
+    "enters": "{body} wchodzi w {sign}",
+    "today": "Dziś",
+    "inDays": "za {n} dni"
+  },
+  "VenusNow": {
+    "kicker": "Wenus teraz",
+    "title": "Wenus {sign}",
+    "through": "{n}% drogi przez znak",
+    "retro": "retrogradacja",
+    "next": "Wchodzi w {sign} {date}, za {n} dni.",
+    "open": "Jej garderoba",
+    "mood": {
+      "aries": "Nastrój tych tygodni: odważna czerwień, ostre ramiona, pierwsza w drzwiach.",
+      "taurus": "Nastrój tych tygodni: powolny luksus: kaszmir, wielbłądzi beż, złoto na lata.",
+      "gemini": "Nastrój tych tygodni: zabawne printy, mieszane epoki, dowcipny dodatek.",
+      "cancer": "Nastrój tych tygodni: miękkie sylwetki, rodzinne pamiątki, perła i krem.",
+      "leo": "Nastrój tych tygodni: złoto, dramat, suknia, za którą się oglądają.",
+      "virgo": "Nastrój tych tygodni: precyzyjne krawiectwo, czysty len, idealna biała koszula.",
+      "libra": "Nastrój tych tygodni: harmonia: pastelowy jedwab, równowaga, elegancka para.",
+      "scorpio": "Nastrój tych tygodni: ciemny aksamit, skóra, tajemnica w czerni.",
+      "sagittarius": "Nastrój tych tygodni: rzeczy z podróży, odważne wzory, kapelusz z historią.",
+      "capricorn": "Nastrój tych tygodni: architektura: strukturalne płaszcze, ponadczasowy granat.",
+      "aquarius": "Nastrój tych tygodni: nieoczekiwane: futuryzm, vintage tech, elektryczny błękit.",
+      "pisces": "Nastrój tych tygodni: zwiewny szyfon, kolory morza, odrobina tajemnicy."
+    }
+  },
+  "WeekAhead": {
+    "kicker": "Najbliższe dwa tygodnie",
+    "title": "Co szykuje niebo",
+    "new": "Nów",
+    "full": "Pełnia",
+    "quarter1": "Pierwsza kwadra",
+    "quarter3": "Ostatnia kwadra",
+    "ingress": "{body} wchodzi w {sign}",
+    "inSign": "w znaku {sign}",
+    "more": "Kalendarz Księżyca",
+    "tip": {
+      "Sun": "Nowy sezon dla całej garderoby",
+      "Mercury": "Listy, wiadomości i drugie spojrzenia",
+      "Venus": "Gust się zmienia: nowe ulubione przed Tobą",
+      "Mars": "Zmiana energii: czas działać w sprawie looku"
+    }
+  },
+  "Quiz": {
+    "kicker": "Quiz żywiołów",
+    "title": "Który żywioł Cię ubiera?",
+    "lead": "{n} szybkich pytań o to, jak się ubierasz. Odpowiedzi składają się na ogień, ziemię, powietrze lub wodę, ze znakami i rzeczami, które do nich pasują.",
+    "start": "Zaczynamy",
+    "result": "Twój żywioł",
+    "shop": "Rzeczy dla Ciebie",
+    "again": "Jeszcze raz",
+    "questions": [
+      {
+        "q": "Sobotni wieczór, po co sięgasz?",
+        "a": [
+          "Po coś czerwonego, co przyciąga wzrok",
+          "Po najlepiej skrojony płaszcz na czerni",
+          "Po print, którego nikt inny by nie włożył",
+          "Po jedwab, który faluje przy każdym kroku"
+        ]
+      },
+      {
+        "q": "Którą tkaninę dotykasz pierwszą?",
+        "a": [
+          "Skórę",
+          "Wełnę i kaszmir",
+          "Chrupką bawełnę i len",
+          "Aksamit i satynę"
+        ]
+      },
+      {
+        "q": "Twoja ulubiona rzecz jest…",
+        "a": [
+          "Głośna i dumna",
+          "Zrobiona na dwadzieścia lat",
+          "Ta z historią",
+          "Ta, która jest jak przytulenie"
+        ]
+      },
+      {
+        "q": "W sklepie vintage idziesz prosto do…",
+        "a": [
+          "Cekinów",
+          "Krawiectwa",
+          "Szali i dziwactw",
+          "Halek i koronek"
+        ]
+      },
+      {
+        "q": "Wybierz paletę",
+        "a": [
+          "Szkarłat, złoto, pomarańcz",
+          "Wielbłądzi, oliwka, czekolada",
+          "Błękit, biel, liliowy",
+          "Granat, śliwka, morska zieleń"
+        ]
+      },
+      {
+        "q": "Ludzie mówią, że Twój styl jest…",
+        "a": [
+          "Nieustraszony",
+          "Elegancki",
+          "Zaskakujący",
+          "Romantyczny"
+        ]
+      }
+    ],
+    "el": {
+      "fire": {
+        "name": "Ogień",
+        "title": "Ogień",
+        "text": "Ubierasz się, by Cię widziano i byś mogła działać. Mocny kolor, zdecydowane ramię, złoto łapiące światło: Twoja szafa to deklaracja."
+      },
+      "earth": {
+        "name": "Ziemia",
+        "title": "Ziemia",
+        "text": "Ubierasz się na długo. Szlachetne tkaniny, idealne kroje i kolory, które pięknie się starzeją: mniej rzeczy, wszystkie prawdziwe."
+      },
+      "air": {
+        "name": "Powietrze",
+        "title": "Powietrze",
+        "text": "Ubierasz się tak, jak myślisz: lekko, szybko, z ciekawością. Printy, mieszane epoki i ten jeden dodatek, który zaczyna rozmowę."
+      },
+      "water": {
+        "name": "Woda",
+        "title": "Woda",
+        "text": "Ubierasz się sercem. Płynny jedwab, aksamit, głębokie kolory i rzeczy z pamięcią: Twój styl to atmosfera."
+      }
+    }
+  },
+  "YearArcanum": {
+    "kicker": "Prognoza z matrycy",
+    "title": "Karta Twojego roku",
+    "lead": "Dzień i miesiąc urodzenia plus rok: arkan, który barwi każdy rok od urodzin do urodzin, i czego wymaga od garderoby.",
+    "date": "Data urodzenia",
+    "empty": "Wpisz datę urodzenia, by zobaczyć ten i przyszły rok."
+  },
+  "Cycles": {
+    "kicker": "Cykle osobiste",
+    "title": "Twój rok, miesiąc i dzień",
+    "lead": "Numerologia liczy cykle osobiste z daty urodzenia. Dzisiejsza liczba i dni tego miesiąca, które z Tobą współbrzmią.",
+    "date": "Data urodzenia",
+    "year": "Rok",
+    "month": "Miesiąc",
+    "day": {
+      "1": "Dzień na start: włóż nową rzecz.",
+      "2": "Dzień we dwoje: miękko, w duecie, czule.",
+      "3": "Dzień, by Cię widziano: kolor i uśmiech.",
+      "4": "Dzień budowania: praktycznie, porządnie, pewnie.",
+      "5": "Dzień w ruchu: wygodnie i swobodnie.",
+      "6": "Dzień Wenus: piękno, miłość, ulubiona suknia.",
+      "7": "Dzień do wewnątrz: ciche kolory, jedna ważna rzecz.",
+      "8": "Dzień mocy: Twoja najmocniejsza sylwetka.",
+      "9": "Dzień na odpuszczenie: oddaj, skończ, zamknij."
+    },
+    "lucky": "Dni Twojej drogi życia ({n})",
+    "venus": "Dni Wenus (6)",
+    "empty": "Wpisz datę urodzenia, by zobaczyć swoje dni.",
+    "weekdays": [
+      "Pn",
+      "Wt",
+      "Śr",
+      "Cz",
+      "Pt",
+      "So",
+      "Nd"
+    ]
+  },
+  "NumberCompat": {
+    "kicker": "Liczby we dwoje",
+    "title": "Dwie drogi życia",
+    "you": "Ty",
+    "them": "Druga osoba",
+    "shared": "Wasza wspólna liczba: {n} · {title}.",
+    "bond": {
+      "same": {
+        "label": "Lustrzane liczby",
+        "text": "Ta sama droga: rozumiecie się od razu i macie te same słabe punkty. Ubierajcie się w kontraście, nie w kopii."
+      },
+      "friends": {
+        "label": "Naturalni przyjaciele",
+        "text": "Liczby z jednej rodziny: rytm i gust się zgadzają. Pasują Wam zgrane tony i wspólna rzecz-podpis."
+      },
+      "challenge": {
+        "label": "Pożyteczne tarcie",
+        "text": "Liczby sąsiednie lub dopełniające: popychacie się nawzajem. Jedno odważne, drugie spokojne: niech stroje rozmawiają."
+      },
+      "neutral": {
+        "label": "Dwa światy",
+        "text": "Różne rytmy, które z ciekawością mogą się dopełnić. Pożyczajcie sobie rzeczy z szaf."
+      }
+    }
+  },
+  "YesNo": {
+    "kicker": "Tak czy nie",
+    "title": "Zapytaj karty",
+    "lead": "Pomyśl o jednym, prostym pytaniu. Wyciągnij kartę: Dom odczyta ją jako tak, może lub nie, z jednym słowem dla Twojej garderoby.",
+    "ph": "Twoje pytanie (opcjonalnie)",
+    "draw": "Wyciągnij kartę",
+    "again": "Jeszcze raz",
+    "reversed": "odwrócona",
+    "history": "Ostatnie losowania (ta przeglądarka)",
+    "a": {
+      "yes": "Tak.",
+      "maybe": "Może.",
+      "no": "Nie teraz."
+    }
+  },
+  "ArcanaGrid": {
+    "kicker": "22 arkany",
+    "title": "Każda karta Domu",
+    "ph": "Szukaj karty, słowa…",
+    "none": "Żadna karta nie pasuje."
+  },
+  "CardOfWeek": {
+    "kicker": "Karta tygodnia",
+    "title": "Jedna karta dla Twojej Wenus",
+    "avoid": "Unikaj"
+  },
+  "Share": {
+    "share": "Udostępnij",
+    "copied": "Link skopiowany"
+  },
+  "VenusCompat": {
+    "kicker": "Wenus z Wenus",
+    "title": "Dwa gusta, jedna para",
+    "you": "Twoja Wenus",
+    "them": "Jej/jego Wenus",
+    "dress": "{a} i {b} ubrani razem:",
+    "shopFor": "Rzeczy dla {sign}",
+    "kind": {
+      "twin": {
+        "label": "Bliźniacza Wenus",
+        "text": "Ten sam gust w dwóch osobach: natychmiastowe zrozumienie. Dodajcie po jednej rzeczy w kontraście, żeby nie powstał mundur."
+      },
+      "opposite": {
+        "label": "Przyciąganie przeciwieństw",
+        "text": "Naprzeciw siebie na kole: magnetycznie i pouczająco. Każde pokazuje drugiemu to, czego nie odważyło się włożyć."
+      },
+      "element": {
+        "label": "Ten sam żywioł",
+        "text": "Ten sam żywioł, różne znaki: wspólny język tkanin i kolorów, z osobistymi akcentami."
+      },
+      "friends": {
+        "label": "Pokrewne żywioły",
+        "text": "Żywioły, które się karmią: ogień i powietrze, ziemia i woda. Łatwo ubrać się w parze."
+      },
+      "tension": {
+        "label": "Twórcze napięcie",
+        "text": "Kwadrat na kole: tarcie, które rodzi pomysły. Ustalcie jeden wspólny kolor, a reszta niech się spiera."
+      },
+      "contrast": {
+        "label": "Łagodny kontrast",
+        "text": "Różne gusta z miejscem na spotkanie. Wymieniajcie się czasem rzeczą: nauczycie się od siebie."
+      }
+    },
+    "pair": {
+      "fire": {
+        "fire": "Dwa płomienie: złoto i szkarłat, po jednym mocnym akcencie.",
+        "earth": "Ogień na ziemi: czerwień na wielbłądzim beżu, skóra z jasnym szalem.",
+        "air": "Ogień karmiony powietrzem: kolor i print, iskry i ruch.",
+        "water": "Para: bordo i granat, aksamit przy jedwabiu."
+      },
+      "earth": {
+        "fire": "Ogień na ziemi: czerwień na wielbłądzim beżu, skóra z jasnym szalem.",
+        "earth": "Dwa fundamenty: wełna, tweed, czekolada i oliwka.",
+        "air": "Uziemione i lekkie: wielbłądzi płaszcz z błękitną koszulą.",
+        "water": "Żyzna ziemia: mech, śliwka i krem w miękkich warstwach."
+      },
+      "air": {
+        "fire": "Ogień karmiony powietrzem: kolor i print, iskry i ruch.",
+        "earth": "Uziemione i lekkie: wielbłądzi płaszcz z błękitną koszulą.",
+        "air": "Dwa podmuchy: printy, liliowy, biel i srebro.",
+        "water": "Mgła: blady błękit, szarość i unoszący się szyfon."
+      },
+      "water": {
+        "fire": "Para: bordo i granat, aksamit przy jedwabiu.",
+        "earth": "Żyzna ziemia: mech, śliwka i krem w miękkich warstwach.",
+        "air": "Mgła: blady błękit, szarość i unoszący się szyfon.",
+        "water": "Głębia morza: aksamit, jedwab i nocne błękity."
+      }
+    }
+  },
+  "Decans": {
+    "kicker": "Trzy oblicza",
+    "title": "Dekany znaku",
+    "lead": "Każdy znak dzieli się na trzy części po dziesięć stopni, każda z własną planetą. Znajdź oblicze swojej Wenus (stopień jest w Twoim paszporcie).",
+    "face": "Oblicze {n}",
+    "ruler": {
+      "Mars": "Mars go wyostrza: zdecydowane kroje, czerwone akcenty, nic nieśmiałego.",
+      "Sun": "Słońce go ogrzewa: złoto, hojność, bycie widzianą.",
+      "Venus": "Wenus go podwaja: najpierw piękno, miękkość, przyjemność tkaniny.",
+      "Mercury": "Merkury go ożywia: dowcip, printy, sprytne detale.",
+      "Moon": "Księżyc go łagodzi: pamięć, wygoda, rodzinne pamiątki.",
+      "Saturn": "Saturn go porządkuje: krawiectwo, umiar, rzeczy na dekady.",
+      "Jupiter": "Jowisz go poszerza: podróże, hojne objętości, historia w każdej rzeczy."
+    }
+  },
+  "Search": {
+    "open": "Szukaj",
+    "close": "Zamknij",
+    "ph": "Szukaj rzeczy, znaków, artykułów…",
+    "recent": "Ostatnie wyszukiwania",
+    "none": "Nic nie znaleziono",
+    "noneLead": "Spróbuj innego słowa, znaku lub dekady.",
+    "tip": "↑ ↓ wybór · Enter otwiera · Esc zamyka · ⌘K lub / szuka z każdego miejsca",
+    "venusIn": "Wenus",
+    "passport": "Paszport Wenus",
+    "numerology": "Numerologia",
+    "tarot": "Tarot",
+    "readings": "Czytania",
+    "gifts": "Prezenty",
+    "about": "O Domu",
+    "profile": "Mój profil astralny",
+    "g": {
+      "piece": "Rzeczy",
+      "sign": "Znaki Wenus",
+      "article": "Journal",
+      "page": "Strony i narzędzia"
+    }
+  },
+  "Recent": {
+    "title": "Ostatnio oglądane",
+    "clear": "Wyczyść"
+  },
+  "SizeGuide": {
+    "open": "Tabela rozmiarów",
+    "close": "Zamknij",
+    "kicker": "Tabela rozmiarów",
+    "title": "Jak znaleźć swój rozmiar",
+    "this": "Ta rzecz, mierzona na płasko",
+    "cols": [
+      "Rozmiar",
+      "EU",
+      "IT",
+      "UK",
+      "US",
+      "Biust cm",
+      "Talia cm"
+    ],
+    "how": [
+      "Biust: w najszerszym miejscu, taśma poziomo.",
+      "Talia: w najwęższym miejscu, bez ściągania.",
+      "Biodra: w najszerszym miejscu, stopy razem.",
+      "Porównaj z ulubioną rzeczą, mierzoną na płasko i pomnożoną przez dwa."
+    ],
+    "vintage": "Rozmiary vintage są mniejsze niż dzisiejsze metki: ufaj wymiarom każdej rzeczy bardziej niż rozmiarowi na metce. Masz wątpliwości? Napisz do nas przed zamówieniem."
+  },
+  "Members": {
+    "back": "Salon",
+    "kicker": "Salon",
+    "title": "Członkinie i członkowie",
+    "lead": "{n} osób pokazuje swoją stronę. Znajdź tych, którzy mają Twoją Wenus.",
+    "all": "Wszyscy",
+    "none": "Nikt jeszcze nie ma tej Wenus.",
+    "since": "Od {date}"
+  },
+  "Birthday": {
+    "kicker": "Twoje urodziny",
+    "days": "dni do urodzin · kończysz {age}",
+    "today": "Wszystkiego najlepszego od całego Domu.",
+    "solar": "Powrót Słońca",
+    "solarLead": "Dokładna chwila, gdy Słońce wraca na miejsce z dnia Twoich narodzin: początek Twojego roku astrologicznego.",
+    "year": "Arkan roku {year}"
+  },
+  "AboutTimeline": {
+    "kicker": "Dotychczasowa historia",
+    "title": "Jak rósł Dom",
+    "steps": [
+      {
+        "y": "2026",
+        "t": "Warszawa",
+        "d": "House of Venus się otwiera: rzeczy vintage i współczesne, wybierane jedna po drugiej."
+      },
+      {
+        "y": "Archiwum",
+        "t": "Rzeczy z całej Europy",
+        "d": "Każda rzecz jest odnaleziona, sprawdzona, zmierzona i opisana, zanim trafi do sklepu."
+      },
+      {
+        "y": "Wyrocznia",
+        "t": "Astrologia spotyka garderobę",
+        "d": "Do Domu dołączają paszport Wenus, Matryca Przeznaczenia, numerologia i Tarot Wenus."
+      },
+      {
+        "y": "Salon",
+        "t": "Społeczność",
+        "d": "Miejsce na rozmowy o stylu i gwiazdach, dzielenie się lookami i poznawanie osób z Twoją Wenus."
+      }
+    ]
+  },
+  "AboutFaq": {
+    "kicker": "Pytania",
+    "title": "Warto wiedzieć",
+    "items": [
+      {
+        "q": "Czy rzeczy są jedyne w swoim rodzaju?",
+        "a": "Rzeczy vintage istnieją tylko raz: po sprzedaży trafiają do Archiwum sprzedanych. Każdy opis podaje stan i wymiary."
+      },
+      {
+        "q": "Dokąd wysyłacie?",
+        "a": "Do Polski i Unii Europejskiej. Koszty i terminy są na stronie dostawy i w kasie."
+      },
+      {
+        "q": "Jak znaleźć mój rozmiar?",
+        "a": "Ufaj wymiarom każdej rzeczy bardziej niż metce: rozmiary vintage są mniejsze. Pomoże tabela rozmiarów przy każdej rzeczy."
+      },
+      {
+        "q": "Jak mogę zapłacić?",
+        "a": "Metodami dostępnymi w kasie. Za czytania: przelewem lub BLIK-iem, z danymi na ekranie i e-mailem."
+      },
+      {
+        "q": "Jaki jest mój znak Wenus?",
+        "a": "Znak, w którym była Wenus w chwili Twoich narodzin. Darmowy paszport oblicza go z daty, godziny i miasta urodzenia."
+      },
+      {
+        "q": "Czy mogę z kimś porozmawiać?",
+        "a": "Oczywiście: napisz na adres poniżej albo dołącz do Salonu."
+      }
+    ]
   }
 }

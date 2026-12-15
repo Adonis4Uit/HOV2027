@@ -509,7 +509,14 @@
     "matchMain": "Scelto per la tua Venere in {sign}: è il suo primo segno.",
     "matchAlso": "Risuona anche con la tua Venere in {sign}.",
     "matchElsewhere": "La tua Venere in {sign}: guarda i capi per te",
-    "browse": "Vedi i capi"
+    "browse": "Vedi i capi",
+    "elements": "Elemento",
+    "element": {
+      "fire": "Fuoco",
+      "earth": "Terra",
+      "air": "Aria",
+      "water": "Acqua"
+    }
   },
   "Guide": {
     "metaTitle": "La guida di Venere · Dodici Veneri, dodici guardaroba",
@@ -2438,7 +2445,8 @@
       "style": "Stile",
       "magic": "Cielo e magia",
       "hands": "Mani"
-    }
+    },
+    "allMembers": "Tutti i membri"
   },
   "Community": {
     "title": "La mia pagina nel Salotto",
@@ -2673,5 +2681,479 @@
         "forWho": "Per chi ama una struttura chiara e vuole pianificare gli anni a venire."
       }
     }
+  },
+  "MoonCal": {
+    "kicker": "La Luna, mese per mese",
+    "title": "Vestirsi con la Luna",
+    "prev": "Mese precedente",
+    "next": "Mese successivo",
+    "today": "Oggi",
+    "key": "Luna nuova e piena brillano",
+    "lit": "Illuminata al {n}%",
+    "moonIn": "La Luna attraversa",
+    "wear": "Cosa indossare",
+    "sphere": "Trascina per far girare il cielo",
+    "weekdays": [
+      "Lu",
+      "Ma",
+      "Me",
+      "Gi",
+      "Ve",
+      "Sa",
+      "Do"
+    ],
+    "phaseTips": [
+      "Comincia piano: un capo nuovo, indossato da solo.",
+      "Prova il colore di cui non eri sicura.",
+      "Decidi: la giacca netta, la linea pulita.",
+      "Cura i dettagli: orlo, bottone, colletto stirato.",
+      "Indossa l'abito che tieni per le sere.",
+      "Condividi: presta, scambia, dai nuova vita a un capo.",
+      "Riordina l'armadio: tieni ciò che ti somiglia ancora.",
+      "Riposa nella maglieria morbida e nei capi di cui ti fidi."
+    ],
+    "element": {
+      "fire": "Luna in un segno di fuoco: rossi caldi, oro, una spalla decisa.",
+      "earth": "Luna in un segno di terra: lana, pelle, cammello, cose che durano.",
+      "air": "Luna in un segno d'aria: strati leggeri, stampe, una sciarpa che si muove.",
+      "water": "Luna in un segno d'acqua: seta, velluto, blu profondi e prugna."
+    }
+  },
+  "Retro": {
+    "kicker": "Retrogradi",
+    "title": "Avanti o indietro?",
+    "lead": "Quando un pianeta sembra tornare indietro nello zodiaco, i suoi temi chiedono revisione più che nuovi inizi. Calcolato per oggi.",
+    "retro": "Retrogrado",
+    "direct": "Diretto",
+    "next": "Prossimo retrogrado",
+    "advice": {
+      "Mercury": "Retrogrado: ripara, rileggi, torna ai preferiti. Diretto: compra, firma, spedisci.",
+      "Venus": "Retrogrado: riscopri l'archivio, evita gli acquisti d'impulso. Diretto: innamorati di capi nuovi.",
+      "Mars": "Retrogrado: rallenta, rammenda, completa. Diretto: colori decisi, sartoria netta."
+    }
+  },
+  "Ingress": {
+    "kicker": "In arrivo",
+    "title": "I pianeti cambiano segno",
+    "enters": "{body} entra in {sign}",
+    "today": "Oggi",
+    "inDays": "tra {n} giorni"
+  },
+  "VenusNow": {
+    "kicker": "Venere ora",
+    "title": "Venere {sign}",
+    "through": "al {n}% del segno",
+    "retro": "retrograda",
+    "next": "Entra in {sign} il {date}, tra {n} giorni.",
+    "open": "Il suo guardaroba",
+    "mood": {
+      "aries": "Il tono di queste settimane: rosso deciso, spalle nette, la prima a varcare la porta.",
+      "taurus": "Il tono di queste settimane: lusso lento: cashmere, cammello, oro che dura.",
+      "gemini": "Il tono di queste settimane: stampe giocose, epoche miste, un accessorio spiritoso.",
+      "cancer": "Il tono di queste settimane: silhouette morbide, cimeli di famiglia, perla e crema.",
+      "leo": "Il tono di queste settimane: oro, teatro, un abito che fa voltare.",
+      "virgo": "Il tono di queste settimane: sartoria precisa, lino pulito, la camicia bianca perfetta.",
+      "libra": "Il tono di queste settimane: armonia: seta pastello, equilibrio, la coppia elegante.",
+      "scorpio": "Il tono di queste settimane: velluto scuro, pelle, un segreto in nero.",
+      "sagittarius": "Il tono di queste settimane: capi da viaggio, fantasie audaci, un cappello con una storia.",
+      "capricorn": "Il tono di queste settimane: architettura: cappotti strutturati, blu navy senza tempo.",
+      "aquarius": "Il tono di queste settimane: l'inatteso: futurismo, tecnologia vintage, blu elettrico.",
+      "pisces": "Il tono di queste settimane: chiffon sognante, colori del mare, un tocco di mistero."
+    }
+  },
+  "WeekAhead": {
+    "kicker": "Le prossime due settimane",
+    "title": "Cosa prepara il cielo",
+    "new": "Luna nuova",
+    "full": "Luna piena",
+    "quarter1": "Primo quarto",
+    "quarter3": "Ultimo quarto",
+    "ingress": "{body} entra in {sign}",
+    "inSign": "in {sign}",
+    "more": "Il calendario lunare",
+    "tip": {
+      "Sun": "Una nuova stagione per tutto il guardaroba",
+      "Mercury": "Liste, messaggi e secondi sguardi",
+      "Venus": "Il gusto cambia: nuovi preferiti in arrivo",
+      "Mars": "L'energia cambia: è il momento di osare un look"
+    }
+  },
+  "Quiz": {
+    "kicker": "Quiz degli elementi",
+    "title": "Quale elemento ti veste?",
+    "lead": "{n} domande veloci su come ti vesti. Le risposte compongono fuoco, terra, aria o acqua, con i segni e i capi che le accompagnano.",
+    "start": "Inizia",
+    "result": "Il tuo elemento",
+    "shop": "Capi per te",
+    "again": "Ancora",
+    "questions": [
+      {
+        "q": "Sabato sera, cosa prendi?",
+        "a": [
+          "Qualcosa di rosso che si fa notare",
+          "Il cappotto dal taglio migliore sul nero",
+          "Una stampa che nessun altro indosserebbe",
+          "Seta che si muove quando cammino"
+        ]
+      },
+      {
+        "q": "Quale tessuto tocchi per primo?",
+        "a": [
+          "Pelle",
+          "Lana e cashmere",
+          "Cotone e lino croccanti",
+          "Velluto e raso"
+        ]
+      },
+      {
+        "q": "Il tuo capo preferito è…",
+        "a": [
+          "Rumoroso e fiero",
+          "Fatto per durare vent'anni",
+          "Quello con una storia",
+          "Quello che sembra un abbraccio"
+        ]
+      },
+      {
+        "q": "In un negozio vintage vai dritta a…",
+        "a": [
+          "Le paillettes",
+          "La sartoria",
+          "Le sciarpe e le stranezze",
+          "Le sottovesti e il pizzo"
+        ]
+      },
+      {
+        "q": "Scegli una palette",
+        "a": [
+          "Scarlatto, oro, arancio",
+          "Cammello, oliva, cioccolato",
+          "Azzurro, bianco, lilla",
+          "Blu notte, prugna, verde mare"
+        ]
+      },
+      {
+        "q": "Dicono che il tuo stile è…",
+        "a": [
+          "Senza paura",
+          "Elegante",
+          "Sorprendente",
+          "Romantico"
+        ]
+      }
+    ],
+    "el": {
+      "fire": {
+        "name": "Fuoco",
+        "title": "Fuoco",
+        "text": "Ti vesti per essere vista e per muoverti. Colore deciso, una spalla netta, oro che prende la luce: il tuo armadio è una dichiarazione."
+      },
+      "earth": {
+        "name": "Terra",
+        "title": "Terra",
+        "text": "Ti vesti per durare. Tessuti nobili, tagli perfetti e colori che invecchiano bene: meno capi, tutti veri."
+      },
+      "air": {
+        "name": "Aria",
+        "title": "Aria",
+        "text": "Ti vesti come pensi: leggera, veloce, curiosa. Stampe, epoche mescolate e quell'accessorio che fa iniziare una conversazione."
+      },
+      "water": {
+        "name": "Acqua",
+        "title": "Acqua",
+        "text": "Ti vesti col sentimento. Seta fluida, velluto, colori profondi e capi con una memoria: il tuo stile è un'atmosfera."
+      }
+    }
+  },
+  "YearArcanum": {
+    "kicker": "Previsione della Matrice",
+    "title": "La carta del tuo anno",
+    "lead": "Giorno e mese di nascita più l'anno: l'arcano che colora ogni anno da compleanno a compleanno, e cosa chiede al guardaroba.",
+    "date": "Data di nascita",
+    "empty": "Inserisci una data di nascita per vedere quest'anno e il prossimo."
+  },
+  "Cycles": {
+    "kicker": "Cicli personali",
+    "title": "Il tuo anno, mese e giorno",
+    "lead": "La numerologia conta i cicli personali dalla data di nascita. Il numero di oggi, e i giorni di questo mese in sintonia con te.",
+    "date": "Data di nascita",
+    "year": "Anno",
+    "month": "Mese",
+    "day": {
+      "1": "Un giorno per iniziare: indossa il capo nuovo.",
+      "2": "Un giorno in due: morbido, abbinato, gentile.",
+      "3": "Un giorno per farsi vedere: colore e un sorriso.",
+      "4": "Un giorno per costruire: pratica, ordinata, sicura.",
+      "5": "Un giorno in movimento: comoda e libera.",
+      "6": "Il giorno di Venere: bellezza, amore, l'abito preferito.",
+      "7": "Un giorno interiore: colori quieti, un capo significativo.",
+      "8": "Un giorno di potere: la tua silhouette più forte.",
+      "9": "Un giorno per lasciar andare: regala, chiudi, completa."
+    },
+    "lucky": "Giorni del tuo sentiero ({n})",
+    "venus": "Giorni di Venere (6)",
+    "empty": "Inserisci una data di nascita per vedere i tuoi giorni.",
+    "weekdays": [
+      "Lu",
+      "Ma",
+      "Me",
+      "Gi",
+      "Ve",
+      "Sa",
+      "Do"
+    ]
+  },
+  "NumberCompat": {
+    "kicker": "Numeri per due",
+    "title": "Due sentieri di vita",
+    "you": "Tu",
+    "them": "L'altra persona",
+    "shared": "Il vostro numero comune: {n} · {title}.",
+    "bond": {
+      "same": {
+        "label": "Numeri specchio",
+        "text": "Lo stesso sentiero: vi capite subito e condividete gli stessi punti ciechi. Vestitevi in contrasto, non in copia."
+      },
+      "friends": {
+        "label": "Amici naturali",
+        "text": "Numeri della stessa famiglia: ritmo e gusto vanno d'accordo. Vi stanno bene toni abbinati e un capo firma in comune."
+      },
+      "challenge": {
+        "label": "Un attrito utile",
+        "text": "Numeri vicini o complementari: vi spingete avanti. Uno audace, uno calmo: lasciate parlare gli abiti."
+      },
+      "neutral": {
+        "label": "Due mondi",
+        "text": "Ritmi diversi che possono completarsi con curiosità. Prestatevi un capo a vicenda."
+      }
+    }
+  },
+  "YesNo": {
+    "kicker": "Sì o no",
+    "title": "Chiedi alle carte",
+    "lead": "Tieni a mente una domanda, semplice. Pesca una carta: la casa la legge come sì, forse o no, con una parola per il tuo guardaroba.",
+    "ph": "La tua domanda (facoltativa)",
+    "draw": "Pesca una carta",
+    "again": "Pesca ancora",
+    "reversed": "rovesciata",
+    "history": "Le ultime estrazioni (questo browser)",
+    "a": {
+      "yes": "Sì.",
+      "maybe": "Forse.",
+      "no": "Non ora."
+    }
+  },
+  "ArcanaGrid": {
+    "kicker": "I 22 arcani",
+    "title": "Ogni carta della casa",
+    "ph": "Cerca una carta, una parola…",
+    "none": "Nessuna carta corrisponde."
+  },
+  "CardOfWeek": {
+    "kicker": "Carta della settimana",
+    "title": "Una carta per la tua Venere",
+    "avoid": "Da evitare"
+  },
+  "Share": {
+    "share": "Condividi",
+    "copied": "Link copiato"
+  },
+  "VenusCompat": {
+    "kicker": "Venere con Venere",
+    "title": "Due gusti, una coppia",
+    "you": "La tua Venere",
+    "them": "La sua Venere",
+    "dress": "Vestire insieme {a} e {b}:",
+    "shopFor": "Capi per {sign}",
+    "kind": {
+      "twin": {
+        "label": "Venere gemella",
+        "text": "Lo stesso gusto in due persone: intesa immediata. Aggiungete un capo in contrasto ciascuno, per non diventare un'uniforme."
+      },
+      "opposite": {
+        "label": "Attrazione opposta",
+        "text": "Uno di fronte all'altra sulla ruota: magnetico e istruttivo. Ognuno mostra all'altro ciò che non ha mai osato indossare."
+      },
+      "element": {
+        "label": "Stesso elemento",
+        "text": "Stesso elemento, segni diversi: condividete una lingua di tessuti e colori, con accenti personali."
+      },
+      "friends": {
+        "label": "Elementi affini",
+        "text": "Elementi che si nutrono: fuoco e aria, terra e acqua. Facile vestirsi in coppia."
+      },
+      "tension": {
+        "label": "Tensione creativa",
+        "text": "Una quadratura sulla ruota: un attrito che accende idee. Scegliete un colore comune e lasciate discutere il resto."
+      },
+      "contrast": {
+        "label": "Contrasto gentile",
+        "text": "Gusti diversi con spazio per incontrarsi. Scambiatevi un capo ogni tanto: imparerete l'uno dall'altra."
+      }
+    },
+    "pair": {
+      "fire": {
+        "fire": "Due fiamme: oro e scarlatto, un capo forte ciascuno.",
+        "earth": "Fuoco sulla terra: rosso sul cammello, pelle con una sciarpa accesa.",
+        "air": "Fuoco nutrito dall'aria: colore e stampa, scintille e movimento.",
+        "water": "Vapore: bordeaux e blu notte, velluto contro seta."
+      },
+      "earth": {
+        "fire": "Fuoco sulla terra: rosso sul cammello, pelle con una sciarpa accesa.",
+        "earth": "Due fondamenta: lana, tweed, cioccolato e oliva.",
+        "air": "Radicati e leggeri: cappotto cammello con camicia azzurra.",
+        "water": "Terra fertile: muschio, prugna e crema a strati morbidi."
+      },
+      "air": {
+        "fire": "Fuoco nutrito dall'aria: colore e stampa, scintille e movimento.",
+        "earth": "Radicati e leggeri: cappotto cammello con camicia azzurra.",
+        "air": "Due brezze: stampe, lilla, bianco e argento.",
+        "water": "Nebbia: azzurro pallido, grigio e chiffon che fluttua."
+      },
+      "water": {
+        "fire": "Vapore: bordeaux e blu notte, velluto contro seta.",
+        "earth": "Terra fertile: muschio, prugna e crema a strati morbidi.",
+        "air": "Nebbia: azzurro pallido, grigio e chiffon che fluttua.",
+        "water": "Mare profondo: velluto, seta e blu notte."
+      }
+    }
+  },
+  "Decans": {
+    "kicker": "Tre volti",
+    "title": "I decani del segno",
+    "lead": "Ogni segno si divide in tre parti di dieci gradi, ognuna con il suo pianeta. Trova il volto in cui cade la tua Venere (il grado è nel tuo passaporto).",
+    "face": "Volto {n}",
+    "ruler": {
+      "Mars": "Marte lo affila: tagli decisi, accenti rossi, niente timidezza.",
+      "Sun": "Il Sole lo scalda: oro, generosità, farsi vedere.",
+      "Venus": "Venere lo raddoppia: prima la bellezza, morbidezza, il piacere del tessuto.",
+      "Mercury": "Mercurio lo accelera: spirito, stampe, dettagli intelligenti.",
+      "Moon": "La Luna lo addolcisce: memoria, comfort, capi di famiglia.",
+      "Saturn": "Saturno lo struttura: sartoria, misura, capi per decenni.",
+      "Jupiter": "Giove lo amplia: viaggi, volumi generosi, una storia in ogni capo."
+    }
+  },
+  "Search": {
+    "open": "Cerca",
+    "close": "Chiudi",
+    "ph": "Cerca capi, segni, articoli…",
+    "recent": "Ricerche recenti",
+    "none": "Nessun risultato",
+    "noneLead": "Prova un'altra parola, un segno o un decennio.",
+    "tip": "↑ ↓ per scegliere · Invio per aprire · Esc per chiudere · ⌘K o / per cercare ovunque",
+    "venusIn": "Venere",
+    "passport": "Passaporto di Venere",
+    "numerology": "Numerologia",
+    "tarot": "Tarocchi",
+    "readings": "Letture",
+    "gifts": "Regali",
+    "about": "La casa",
+    "profile": "Mio profilo astrale",
+    "g": {
+      "piece": "Capi",
+      "sign": "Segni di Venere",
+      "article": "Journal",
+      "page": "Pagine e strumenti"
+    }
+  },
+  "Recent": {
+    "title": "Visti di recente",
+    "clear": "Cancella"
+  },
+  "SizeGuide": {
+    "open": "Guida alle taglie",
+    "close": "Chiudi",
+    "kicker": "Guida alle taglie",
+    "title": "Trovare la tua taglia",
+    "this": "Questo capo, misurato in piano",
+    "cols": [
+      "Taglia",
+      "EU",
+      "IT",
+      "UK",
+      "US",
+      "Seno cm",
+      "Vita cm"
+    ],
+    "how": [
+      "Seno: nel punto più pieno, metro in piano.",
+      "Vita: nel punto più stretto, senza stringere.",
+      "Fianchi: nel punto più pieno, piedi uniti.",
+      "Confronta con un capo che ami, misurato in piano e raddoppiato."
+    ],
+    "vintage": "Le taglie vintage sono più piccole delle etichette di oggi: fidati delle misure di ogni capo più che della taglia indicata. Dubbi? Scrivici prima di ordinare."
+  },
+  "Members": {
+    "back": "Il Salotto",
+    "kicker": "Il Salotto",
+    "title": "I membri",
+    "lead": "{n} membri mostrano la loro pagina. Trova chi condivide la tua Venere.",
+    "all": "Tutti",
+    "none": "Ancora nessun membro con questa Venere.",
+    "since": "Dal {date}"
+  },
+  "Birthday": {
+    "kicker": "Il tuo compleanno",
+    "days": "giorni al compleanno · compi {age} anni",
+    "today": "Buon compleanno, da tutta la casa.",
+    "solar": "Rivoluzione solare",
+    "solarLead": "Il momento esatto in cui il Sole torna al punto della tua nascita: l'inizio del tuo anno astrologico.",
+    "year": "L'arcano del {year}"
+  },
+  "AboutTimeline": {
+    "kicker": "La storia finora",
+    "title": "Come è cresciuta la casa",
+    "steps": [
+      {
+        "y": "2026",
+        "t": "Varsavia",
+        "d": "Nasce House of Venus: capi vintage e contemporanei, scelti uno per uno."
+      },
+      {
+        "y": "L'archivio",
+        "t": "Capi da tutta Europa",
+        "d": "Ogni capo viene trovato, controllato, misurato e descritto prima di arrivare nello shop."
+      },
+      {
+        "y": "L'oracolo",
+        "t": "L'astrologia incontra il guardaroba",
+        "d": "Arrivano il passaporto di Venere, la Matrice del Destino, la numerologia e i Tarocchi di Venere."
+      },
+      {
+        "y": "Il salotto",
+        "t": "Una community",
+        "d": "Un luogo per parlare di stile e stelle, condividere look e incontrare chi ha la tua Venere."
+      }
+    ]
+  },
+  "AboutFaq": {
+    "kicker": "Domande",
+    "title": "Da sapere",
+    "items": [
+      {
+        "q": "I capi sono pezzi unici?",
+        "a": "I capi vintage esistono una sola volta: quando uno viene venduto passa all'Archivio dei venduti. Ogni scheda indica condizioni e misure."
+      },
+      {
+        "q": "Dove spedite?",
+        "a": "In Polonia e nell'Unione Europea. Costi e tempi sono nella pagina spedizioni e al checkout."
+      },
+      {
+        "q": "Come trovo la mia taglia?",
+        "a": "Fidati delle misure di ogni capo più dell'etichetta: le taglie vintage sono piccole. La guida alle taglie su ogni capo ti aiuta a confrontare."
+      },
+      {
+        "q": "Come posso pagare?",
+        "a": "Con i metodi proposti al checkout. Per le letture: bonifico o BLIK, con i dati a schermo e via e-mail."
+      },
+      {
+        "q": "Qual è il mio segno di Venere?",
+        "a": "Il segno in cui si trovava Venere quando sei nata. Il passaporto gratuito lo calcola da data, ora e città di nascita."
+      },
+      {
+        "q": "Posso parlare con qualcuno?",
+        "a": "Certo: scrivici all'indirizzo qui sotto, oppure entra nel Salotto."
+      }
+    ]
   }
 }

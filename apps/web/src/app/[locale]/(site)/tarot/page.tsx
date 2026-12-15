@@ -7,6 +7,8 @@ import { Link } from "@/i18n/navigation";
 import { signNames } from "@/lib/i18n-helpers";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { getSiteImages } from "@/lib/site-media";
+import { CardOfWeek, YesNo } from "@/components/tarot/TarotExtras";
+import { getUiMedia } from "@/lib/site-media";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -20,6 +22,7 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
   if (!(await sectionOn("tarot"))) notFound();
   const t = await getTranslations("Tarot");
   const { signs } = await signNames();
+  const uiT = await getUiMedia();
   const tg = await getTranslations("TarotGuide");
   const heroImg = (await getSiteImages()).pages;
   return (
@@ -28,6 +31,14 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
         <Link href="/matrix" className={heroBtnGhost}>{t("toMatrix")} →</Link>
       </PageHero>
       <TarotDeck signs={signs} />
+
+      <section className="mx-auto max-w-[1440px] px-6 pt-20 md:pt-28">
+        <YesNo cover={uiT["decor.pendulum"]} />
+      </section>
+      <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-20">
+        <CardOfWeek signs={signs} />
+      </section>
+
 
       {/* How the house reads: three spreads */}
       <section className="mx-auto max-w-[1440px] px-6 pt-28 md:pb-10">
