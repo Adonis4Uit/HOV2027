@@ -17,6 +17,7 @@ export type Profile = {
   birth_city_name?: string | null;
   birth_tz?: string | null;
   mobile_nav?: string | null;
+  blocked?: boolean | null;
 };
 
 type AuthState = {
@@ -48,7 +49,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .select("id, email, full_name, role, venus_sign, sun_sign, theme, birth_date, birth_time, birth_city_id, birth_city_name, birth_tz, mobile_nav")
       .eq("id", u.id)
       .single();
-    setProfile((data as Profile) ?? null);
+    // Paused accounts (column added by the user_flags migration; ignored if it is not there yet).
+    const { data: b } = await supabaseBrowser().from("profiles").select("blocked").eq("id", u.id).maybeSingle();
+    setProfile(data ? ({ ...(data as Profile), blocked: !!(b as { blocked?: boolean } | null)?.blocked }) : null);
     // The saved theme follows the account across devices.
     const th = (data as { theme?: string } | null)?.theme;
     if (th === "light" || th === "dark") setTheme(th);

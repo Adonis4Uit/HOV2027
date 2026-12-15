@@ -19,6 +19,10 @@ export interface AstroChart {
   sun: ZodiacPosition;
   moon: ZodiacPosition;
   venus: ZodiacPosition;
+  /** How you speak through clothes: details, prints, accessories. */
+  mercury?: ZodiacPosition;
+  /** How you move: cut, energy, attitude. */
+  mars?: ZodiacPosition;
   /** null when the birth time is unknown. */
   ascendant: ZodiacPosition | null;
   dominantElement: Element;
@@ -39,6 +43,8 @@ export function computeChart(input: BirthInput): AstroChart {
   const sun = toZodiac(eclipticLongitude("Sun", when));
   const moon = toZodiac(eclipticLongitude("Moon", when));
   const venus = toZodiac(eclipticLongitude("Venus", when));
+  const mercury = toZodiac(eclipticLongitude("Mercury", when));
+  const mars = toZodiac(eclipticLongitude("Mars", when));
   const asc = timeKnown ? toZodiac(ascendant(when, input.latitude, input.longitude)) : null;
 
   let moonUncertain = false;
@@ -61,7 +67,7 @@ export function computeChart(input: BirthInput): AstroChart {
   return {
     utc: when.toISOString(),
     timeKnown,
-    sun, moon, venus,
+    sun, moon, venus, mercury, mars,
     ascendant: asc,
     dominantElement,
     elementScores,

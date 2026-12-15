@@ -3,15 +3,16 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CustomerNotes } from "@/components/admin/CustomerNotes";
 import { NoAccess } from "@/components/admin/NoAccess";
+import { UserFlags } from "@/components/admin/UserFlags";
 import { Card, PageHead } from "@/components/admin/ui";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
 
 const L = {
-  pl: { back: "Użytkownicy", profile: "Profil", astro: "Profil astralny", orders: "Zamówienia", readings: "Odczyty", charts: "Zapisane daty", referral: "Polecenia", spent: "Wydane", avg: "Średnie zamówienie", joined: "Dołączyła", lang: "Język", phone: "Telefon", newsletter: "Newsletter", address: "Adres", none: "Brak", code: "Kod polecający", friends: "Polecone osoby", referredBy: "Polecona przez", notes: "Notatki zespołu", save: "Zapisz", placeholder: "Rozmiary, preferencje, rozmowy, przymiarki… (widoczne tylko dla zespołu)", tags: "Tagi", mail: "Napisz e-mail", wishlist: "Ulubione", discount: "rabat" },
-  en: { back: "Users", profile: "Profile", astro: "Astral profile", orders: "Orders", readings: "Readings", charts: "Saved dates", referral: "Referrals", spent: "Spent", avg: "Average order", joined: "Joined", lang: "Language", phone: "Phone", newsletter: "Newsletter", address: "Address", none: "None", code: "Referral code", friends: "People referred", referredBy: "Referred by", notes: "Team notes", save: "Save", placeholder: "Sizes, preferences, conversations, fittings… (team only)", tags: "Tags", mail: "Write an e-mail", wishlist: "Wishlist", discount: "discount" },
-  it: { back: "Utenti", profile: "Profilo", astro: "Profilo astrale", orders: "Ordini", readings: "Letture", charts: "Date salvate", referral: "Inviti", spent: "Speso", avg: "Ordine medio", joined: "Iscritta", lang: "Lingua", phone: "Telefono", newsletter: "Newsletter", address: "Indirizzo", none: "Nessuno", code: "Codice invito", friends: "Persone invitate", referredBy: "Invitata da", notes: "Note del team", save: "Salva", placeholder: "Taglie, preferenze, conversazioni, prove… (solo per il team)", tags: "Tag", mail: "Scrivi un'email", wishlist: "Preferiti", discount: "sconto" },
+  pl: { back: "Użytkownicy", profile: "Profil", astro: "Profil astralny", orders: "Zamówienia", readings: "Odczyty", charts: "Zapisane daty", referral: "Polecenia", spent: "Wydane", avg: "Średnie zamówienie", joined: "Dołączyła", lang: "Język", phone: "Telefon", newsletter: "Newsletter", address: "Adres", none: "Brak", code: "Kod polecający", friends: "Polecone osoby", referredBy: "Polecona przez", notes: "Notatki zespołu", save: "Zapisz", placeholder: "Rozmiary, preferencje, rozmowy, przymiarki… (widoczne tylko dla zespołu)", tags: "Tagi", mail: "Napisz e-mail", wishlist: "Ulubione", discount: "rabat", acc: "Konto", paused: "Wstrzymane", active: "Aktywne", pause: "Wstrzymaj", restore: "Przywróć", reason: "Powód (tylko dla zespołu)", nlSwitch: "Zapisana do newslettera", saved: "Zapisano", help: "Wstrzymane konto nie może zamawiać rzeczy ani czytań i widzi komunikat po zalogowaniu." },
+  en: { back: "Users", profile: "Profile", astro: "Astral profile", orders: "Orders", readings: "Readings", charts: "Saved dates", referral: "Referrals", spent: "Spent", avg: "Average order", joined: "Joined", lang: "Language", phone: "Phone", newsletter: "Newsletter", address: "Address", none: "None", code: "Referral code", friends: "People referred", referredBy: "Referred by", notes: "Team notes", save: "Save", placeholder: "Sizes, preferences, conversations, fittings… (team only)", tags: "Tags", mail: "Write an e-mail", wishlist: "Wishlist", discount: "discount", acc: "Account", paused: "Paused", active: "Active", pause: "Pause", restore: "Restore", reason: "Reason (team only)", nlSwitch: "Subscribed to the newsletter", saved: "Saved", help: "A paused account can't order pieces or readings and sees a notice when signed in." },
+  it: { back: "Utenti", profile: "Profilo", astro: "Profilo astrale", orders: "Ordini", readings: "Letture", charts: "Date salvate", referral: "Inviti", spent: "Speso", avg: "Ordine medio", joined: "Iscritta", lang: "Lingua", phone: "Telefono", newsletter: "Newsletter", address: "Indirizzo", none: "Nessuno", code: "Codice invito", friends: "Persone invitate", referredBy: "Invitata da", notes: "Note del team", save: "Salva", placeholder: "Taglie, preferenze, conversazioni, prove… (solo per il team)", tags: "Tag", mail: "Scrivi un'email", wishlist: "Preferiti", discount: "sconto", acc: "Account", paused: "Sospeso", active: "Attivo", pause: "Sospendi", restore: "Riattiva", reason: "Motivo (solo per il team)", nlSwitch: "Iscritta alla newsletter", saved: "Salvato", help: "Un account sospeso non può ordinare capi né letture e vede un avviso quando accede." },
 };
 
 export const dynamic = "force-dynamic";
@@ -20,7 +21,7 @@ export const dynamic = "force-dynamic";
 export default async function AdminUser({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
-  const { supabase, d, allowed } = await getAdmin();
+  const { supabase, d, allowed, user } = await getAdmin();
   if (!allowed("users")) return <NoAccess text={d.common.noAccess} />;
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const t = L[(locale in L ? locale : "en") as keyof typeof L];
@@ -116,6 +117,7 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
         </div>
 
         <div className="space-y-4">
+          <UserFlags id={id} disabled={id === user?.id} initial={{ blocked: !!p.blocked, reason: p.blocked_reason ?? "", newsletter: !!p.newsletter }} labels={{ title: t.acc, paused: t.paused, active: t.active, pause: t.pause, restore: t.restore, reason: t.reason, newsletter: t.nlSwitch, saved: t.saved, help: t.help }} />
           <CustomerNotes userId={id} initial={{ notes: note?.notes ?? "", tags: note?.tags ?? [] }} labels={{ title: t.notes, save: t.save, saved: d.common.saved, error: d.common.error, placeholder: t.placeholder, tags: t.tags }} />
           <Card title={t.astro}>
             <dl className="space-y-2 text-sm">

@@ -18,6 +18,12 @@ describe("computeChart", () => {
   it("places the Moon in Scorpio", () => {
     expect(c.moon.sign).toBe("scorpio");
   });
+  it("places Mercury in Capricorn and Mars in Aquarius", () => {
+    // J2000: Mercury ≈ 271.9°, Mars ≈ 328°.
+    expect(c.mercury?.sign).toBe("capricorn");
+    expect(c.mars?.sign).toBe("aquarius");
+    expect(c.mars!.longitude).toBeCloseTo(328, 0);
+  });
   it("computes an Ascendant when time is known", () => {
     expect(c.ascendant).not.toBeNull();
   });

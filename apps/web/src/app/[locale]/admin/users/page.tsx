@@ -9,10 +9,14 @@ export default async function AdminUsers({ params }: { params: Promise<{ locale:
   setRequestLocale(locale);
   const { supabase, user, d, allowed, role } = await getAdmin();
   if (!allowed("users")) return <NoAccess text={d.common.noAccess} />;
-  const [{ data }, { data: orders }] = await Promise.all([
-    supabase.from("profiles").select("id, email, full_name, role, venus_sign, created_at").order("created_at", { ascending: false }).limit(1000),
+  const [full, { data: orders }] = await Promise.all([
+    supabase.from("profiles").select("id, email, full_name, role, venus_sign, created_at, blocked, newsletter, locale").order("created_at", { ascending: false }).limit(1000),
     supabase.from("orders").select("user_id"),
   ]);
+  // Before the user_flags migration the `blocked` column does not exist: fall back to the old columns.
+  const data = full.error
+    ? (await supabase.from("profiles").select("id, email, full_name, role, venus_sign, created_at, newsletter, locale").order("created_at", { ascending: false }).limit(1000)).data
+    : full.data;
   const counts = (orders ?? []).reduce<Record<string, number>>((m, o) => (o.user_id ? ((m[o.user_id] = (m[o.user_id] ?? 0) + 1), m) : m), {});
   return (
     <>

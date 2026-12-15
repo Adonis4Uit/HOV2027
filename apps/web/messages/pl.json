@@ -491,7 +491,13 @@
     "searchPh": "Szukaj tkaniny, koloru, miasta…",
     "price": "Cena",
     "onlyNew": "Tylko nowości",
-    "sale": "Wyprzedaż"
+    "sale": "Wyprzedaż",
+    "forYou": "Dla twojej Wenus",
+    "sortMine": "Najpierw moja Wenus",
+    "mineBanner": "{n} rzeczy rezonuje z twoją Wenus w znaku {sign}.",
+    "mineShow": "Pokaż je najpierw",
+    "mineCta": "Poznaj swoją Wenus, a sklep pokaże twoje rzeczy na początku.",
+    "mineCtaBtn": "Oblicz moją Wenus"
   },
   "Guide": {
     "metaTitle": "Przewodnik Wenus · Dwanaście Wenus, dwanaście garderób",
@@ -1840,6 +1846,47 @@
           "k": "Składaj, nie wieszaj"
         }
       ]
+    },
+    "twoKicker": "Dwa kolejne głosy",
+    "twoTitle": "Jak się poruszasz, jak mówisz",
+    "twoLead": "Wenus mówi, co kochasz. Mars daje ubraniom energię, Merkury detale, które mówią za ciebie.",
+    "marsRole": "Mars · jak się poruszasz",
+    "mercuryRole": "Merkury · jak mówisz",
+    "marsIn": "Mars w znaku {sign}",
+    "mercuryIn": "Merkury w znaku {sign}",
+    "mars": {
+      "aries": "Szybkie, ostre linie: krótkie kurtki, buty do chodzenia, jedna czerwona rzecz.",
+      "taurus": "Powolna siła: ciężkie płaszcze, szerokie spodnie, tkanina, która trzyma wagę.",
+      "gemini": "Ruch w warstwach: rozpięte koszule na T-shirty, sneakersy do spódnicy, szybka zmiana.",
+      "cancer": "Kroje, które chronią: płaszcze kopertowe, wysokie kołnierze, miękkość na zewnątrz.",
+      "leo": "Linie na wejście: peleryna, tren, ramię, które zajmuje salę.",
+      "virgo": "Precyzja jako energia: idealne podłożenia, sztywne koszule, nic nie na miejscu.",
+      "libra": "Równowaga w ruchu: talia z paskiem, komplety, obcasy do tańca.",
+      "scorpio": "Kontrolowany żar: gorsety, skóra, zamek zapięty pod brodę.",
+      "sagittarius": "Na drogę: kieszenie utility, trencze, płaskie buty, które podróżują.",
+      "capricorn": "Zbroja, która pracuje: strukturalne marynarki, krojone płaszcze, jeden poważny zegarek.",
+      "aquarius": "Niespodziewane kroje: asymetria, techniczne tkaniny, sylwetka z przyszłości.",
+      "pisces": "Płynna siła: skos, długie spódnice w ruchu, miękkie kozaki."
+    },
+    "mercury": {
+      "aries": "Mówi jednym detalem: wyrazisty guzik, czerwone usta, krótkie ostre hasło.",
+      "taurus": "Mówi dotykiem: piękne zapięcie, ręczne szwy, prawdziwy róg.",
+      "gemini": "Mówi printami: paski z kwiatami, zabawna broszka, dwa różne kolczyki.",
+      "cancer": "Mówi pamiątkami: medalik, pierścionek mamy, chusteczka z inicjałami.",
+      "leo": "Mówi złotem: sygnet, monogram, okulary, które kończą zdanie.",
+      "virgo": "Mówi wykończeniem: lamówki, zakładki, chusteczka złożona idealnie.",
+      "libra": "Mówi harmonią: apaszka, która powtarza but, perły do jeansu.",
+      "scorpio": "Mówi sekretami: jedwabna podszewka, ukryta kieszeń, perfumy blisko skóry.",
+      "sagittarius": "Mówi pamiątkami z podróży: szal z wyprawy, etniczna biżuteria, książka w torbie.",
+      "capricorn": "Mówi znakami jakości: stara metka, skórzany pasek, który się starzeje, nic głośnego.",
+      "aquarius": "Mówi pomysłami: graficzny print, dziwny materiał, okulary jako manifest.",
+      "pisces": "Mówi blaskiem: przezroczyste warstwy, cekiny w dzień, pierścionek z kamieniem księżycowym."
     }
+  },
+  "Blocked": {
+    "title": "Konto wstrzymane",
+    "lead": "To konto zostało wstrzymane przez dom. Zamówienia i czytania są na razie niedostępne.",
+    "contact": "Myślisz, że to pomyłka? Napisz do nas:",
+    "signOut": "Wyloguj się"
   }
 }

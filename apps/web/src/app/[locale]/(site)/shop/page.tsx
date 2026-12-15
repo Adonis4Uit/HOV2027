@@ -44,7 +44,7 @@ export default async function ShopPage({ params, searchParams }: { params: Promi
     era: products.some((p) => p.era === q.era) ? q.era! : null,
     venus: SIGNS.includes(q.venus as Sign) ? (q.venus as Sign) : null,
     size: products.some((p) => p.size === q.size) ? q.size! : null,
-    sort: (["asc", "desc", "old", "young"] as const).find((x) => x === q.sort) ?? "new",
+    sort: (["asc", "desc", "old", "young", "mine"] as const).find((x) => x === q.sort) ?? "new",
     q: (q.q ?? "").slice(0, 60),
     min: num(q.min),
     max: num(q.max),

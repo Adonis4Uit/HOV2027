@@ -1,7 +1,8 @@
 "use client";
+import { useLocale } from "next-intl";
 import { useMemo, useState, useTransition } from "react";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
-import { setUserRole } from "@/lib/actions/admin";
+import { setUserFlags, setUserRole } from "@/lib/actions/admin";
 import { Link } from "@/i18n/navigation";
 import { CsvButton } from "./CsvButton";
 import { ALL_ROLES } from "@/lib/admin-i18n";
@@ -9,7 +10,13 @@ import { cn } from "@/lib/cn";
 import type { Sign } from "@hov/astro/zodiac";
 import { inputClass } from "./ui";
 
-type U = { id: string; email: string; full_name: string | null; role: string; venus_sign: string | null; created_at: string; orders: number };
+type U = { id: string; email: string; full_name: string | null; role: string; venus_sign: string | null; created_at: string; orders: number; blocked?: boolean | null; newsletter?: boolean | null; locale?: string | null };
+
+const X = {
+  pl: { blocked: "Wstrzymane", newsletter: "Newsletter", active: "Aktywne", selected: "zaznaczone", pause: "Wstrzymaj konto", restore: "Przywróć", nlOn: "Zapisz do newslettera", nlOff: "Wypisz z newslettera", clear: "Odznacz", done: "Zrobione", self: "Nie możesz wstrzymać siebie.", confirm: "Wstrzymać zaznaczone konta? Nie będą mogły zamawiać ani zamawiać czytań.", status: "Status", lang: "Język" },
+  en: { blocked: "Paused", newsletter: "Newsletter", active: "Active", selected: "selected", pause: "Pause account", restore: "Restore", nlOn: "Add to newsletter", nlOff: "Remove from newsletter", clear: "Clear", done: "Done", self: "You can't pause yourself.", confirm: "Pause the selected accounts? They won't be able to order pieces or readings.", status: "Status", lang: "Lang" },
+  it: { blocked: "Sospesi", newsletter: "Newsletter", active: "Attivi", selected: "selezionati", pause: "Sospendi account", restore: "Riattiva", nlOn: "Iscrivi alla newsletter", nlOff: "Togli dalla newsletter", clear: "Deseleziona", done: "Fatto", self: "Non puoi sospendere te stesso.", confirm: "Sospendere gli account selezionati? Non potranno ordinare capi né letture.", status: "Stato", lang: "Lingua" },
+};
 
 const ROLE_TONE: Record<string, string> = {
   admin: "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black",
@@ -21,12 +28,33 @@ const ROLE_TONE: Record<string, string> = {
 };
 
 export function UsersTable({ users, me, canEdit, d }: { users: U[]; me: string; canEdit: boolean; d: { search: string; all: string; roles: Record<string, string>; roleHelp: Record<string, string>; venus: string; joined: string; orders: string; you: string; saved: string; onlyAdmin: string; none: string } }) {
+  const loc = useLocale();
+  const x = X[(loc in X ? loc : "en") as keyof typeof X];
   const [q, setQ] = useState("");
   const [role, setRole] = useState("all");
+  const [flag, setFlag] = useState<"all" | "blocked" | "newsletter">("all");
+  const [sel, setSel] = useState<Set<string>>(new Set());
   const [rows, setRows] = useState(users);
   const [msg, setMsg] = useState("");
   const [pending, start] = useTransition();
-  const list = useMemo(() => rows.filter((u) => (role === "all" || u.role === role) && (!q || `${u.email} ${u.full_name ?? ""}`.toLowerCase().includes(q.toLowerCase()))), [rows, q, role]);
+  const list = useMemo(
+    () => rows.filter((u) => (role === "all" || u.role === role) && (flag === "all" || (flag === "blocked" ? u.blocked : u.newsletter)) && (!q || `${u.email} ${u.full_name ?? ""}`.toLowerCase().includes(q.toLowerCase()))),
+    [rows, q, role, flag],
+  );
+  const toggle = (id: string) => setSel((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const allOn = list.length > 0 && list.every((u) => sel.has(u.id));
+  const bulk = (flags: { blocked?: boolean; newsletter?: boolean }) => {
+    const ids = [...sel];
+    if (flags.blocked && !confirm(x.confirm)) return;
+    start(async () => {
+      const r = await setUserFlags(ids, flags);
+      if (r.ok) {
+        setRows((rs) => rs.map((u) => (sel.has(u.id) ? { ...u, ...flags } : u)));
+        setMsg(`${ids.length} · ${x.done}`);
+        setSel(new Set());
+      } else setMsg(r.error === "self" ? x.self : r.error);
+    });
+  };
   const count = (r: string) => rows.filter((u) => u.role === r).length;
   return (
     <div className="space-y-4">
@@ -39,23 +67,42 @@ export function UsersTable({ users, me, canEdit, d }: { users: U[]; me: string; 
           </button>
         ))}
       </div>
+      <div className="flex flex-wrap gap-2">
+        {(["all", "blocked", "newsletter"] as const).map((f) => (
+          <button key={f} type="button" onClick={() => setFlag(f)} className={cn("rounded-full border px-4 py-1.5 text-xs transition", flag === f ? "border-[#B08D57] bg-[#B08D57]/10 text-[#8A6A33]" : "border-black/10 hover:border-black/30 dark:border-white/15")}>
+            {f === "all" ? d.all : f === "blocked" ? x.blocked : x.newsletter} <span className="ml-1 font-mono opacity-60">{f === "all" ? rows.length : rows.filter((u) => (f === "blocked" ? u.blocked : u.newsletter)).length}</span>
+          </button>
+        ))}
+      </div>
+      {sel.size > 0 && (
+        <div className="sticky top-2 z-20 flex flex-wrap items-center gap-2 rounded-xl bg-[#17151A] p-3 text-sm text-white shadow-xl dark:bg-[#2A272E]">
+          <span className="px-2 font-medium">{sel.size} {x.selected}</span>
+          <button type="button" disabled={pending} onClick={() => bulk({ blocked: true })} className="rounded-md bg-red-500/20 px-3 py-1.5 text-red-100 hover:bg-red-500/30">{x.pause}</button>
+          <button type="button" disabled={pending} onClick={() => bulk({ blocked: false })} className="rounded-md bg-white/10 px-3 py-1.5 hover:bg-white/20">{x.restore}</button>
+          <button type="button" disabled={pending} onClick={() => bulk({ newsletter: true })} className="rounded-md bg-white/10 px-3 py-1.5 hover:bg-white/20">{x.nlOn}</button>
+          <button type="button" disabled={pending} onClick={() => bulk({ newsletter: false })} className="rounded-md bg-white/10 px-3 py-1.5 hover:bg-white/20">{x.nlOff}</button>
+          <CsvButton label="CSV" filename="users-selected.csv" rows={rows.filter((u) => sel.has(u.id)).map((u) => ({ name: u.full_name ?? "", email: u.email, role: u.role, locale: u.locale ?? "", newsletter: u.newsletter ? "yes" : "no", blocked: u.blocked ? "yes" : "no" }))} />
+          <button type="button" onClick={() => setSel(new Set())} className="ml-auto px-3 py-1.5 text-white/60 hover:text-white">{x.clear}</button>
+        </div>
+      )}
       <div className="rounded-xl border border-black/[0.06] bg-white dark:border-white/10 dark:bg-white/[0.03]">
-        <div className="flex items-center justify-between gap-4 border-b border-black/5 p-4 dark:border-white/10">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/5 p-4 dark:border-white/10">
           <p className="text-xs text-black/50 dark:text-white/50">{canEdit ? msg : d.onlyAdmin}</p>
           <CsvButton label="CSV" filename="users.csv" rows={list.map((u) => ({ name: u.full_name ?? "", email: u.email, role: u.role, venus: u.venus_sign ?? "", orders: String(u.orders), joined: u.created_at.slice(0, 10) }))} />
-          <div className="relative w-72">
+          <div className="relative w-full sm:w-72">
             <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-black/40" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={d.search} className={`${inputClass} pl-9`} />
           </div>
         </div>
         <div className="overflow-x-auto hov-noscrollbar">
-          <table className="w-full min-w-[720px] text-sm">
+          <table className="w-full min-w-[860px] text-sm">
             <thead className="text-left text-[11px] tracking-[0.12em] text-black/45 uppercase dark:text-white/45">
-              <tr><th className="px-4 py-3 font-medium">User</th><th className="py-3 font-medium">{d.venus}</th><th className="py-3 font-medium">{d.orders}</th><th className="py-3 font-medium">{d.joined}</th><th className="px-4 py-3 text-right font-medium">Role</th></tr>
+              <tr><th className="w-10 pl-4"><input type="checkbox" aria-label="all" checked={allOn} onChange={() => setSel(allOn ? new Set() : new Set(list.map((u) => u.id)))} className="h-4 w-4 accent-[#B08D57]" /></th><th className="px-4 py-3 font-medium">User</th><th className="py-3 font-medium">{d.venus}</th><th className="py-3 font-medium">{d.orders}</th><th className="py-3 font-medium">{x.status}</th><th className="py-3 font-medium">{d.joined}</th><th className="px-4 py-3 text-right font-medium">Role</th></tr>
             </thead>
             <tbody className="divide-y divide-black/5 dark:divide-white/10">
               {list.map((u) => (
-                <tr key={u.id}>
+                <tr key={u.id} className={cn(sel.has(u.id) && "bg-[#B08D57]/[0.06]", u.blocked && "opacity-70")}>
+                  <td className="pl-4"><input type="checkbox" aria-label={u.email} checked={sel.has(u.id)} onChange={() => toggle(u.id)} className="h-4 w-4 accent-[#B08D57]" /></td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#B08D57]/15 font-display text-[#8A6A33]">{(u.full_name || u.email).charAt(0).toUpperCase()}</span>
@@ -67,6 +114,13 @@ export function UsersTable({ users, me, canEdit, d }: { users: U[]; me: string; 
                   </td>
                   <td className="py-3">{u.venus_sign ? <Icon name={ZODIAC_ICONS[u.venus_sign as Sign]} className="h-4 w-4 text-[#B08D57]" /> : <span className="text-black/30">—</span>}</td>
                   <td className="py-3 font-mono">{u.orders}</td>
+                  <td className="py-3">
+                    <span className="flex flex-wrap gap-1">
+                      {u.blocked ? <span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] text-red-800 dark:bg-red-500/20 dark:text-red-200">{x.blocked}</span> : <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-200">{x.active}</span>}
+                      {u.newsletter && <span className="rounded-full bg-[#B08D57]/15 px-2 py-0.5 text-[11px] text-[#8A6A33]">✉</span>}
+                      {u.locale && <span className="rounded-full bg-black/5 px-2 py-0.5 text-[11px] uppercase dark:bg-white/10">{u.locale}</span>}
+                    </span>
+                  </td>
                   <td className="py-3 text-black/60 dark:text-white/60">{u.created_at.slice(0, 10)}</td>
                   <td className="px-4 py-3 text-right">
                     {canEdit && u.id !== me ? (

@@ -141,6 +141,24 @@ export async function updateReading(id: string, patch: { status?: string; astrol
 }
 
 // Users ------------------------------------------------------------------------------
+/** Pause/restore accounts and switch the newsletter, for one or many users at once. */
+export async function setUserFlags(ids: string[], flags: { blocked?: boolean; reason?: string; newsletter?: boolean }): Promise<Result> {
+  const g = await guard("users");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const list = ids.filter((x) => /^[0-9a-f-]{36}$/.test(x)).slice(0, 500);
+  if (!list.length) return { ok: false, error: "empty" };
+  if (flags.blocked && list.includes(g.user.id)) return { ok: false, error: "self" };
+  const { error } = await g.supabase.rpc("admin_set_user_flags", {
+    p_users: list,
+    p_blocked: flags.blocked ?? null,
+    p_reason: flags.reason === undefined ? null : str(flags.reason, 500),
+    p_newsletter: flags.newsletter ?? null,
+  });
+  if (error) return { ok: false, error: error.message };
+  revalidatePath("/[locale]/admin/users", "page");
+  return { ok: true };
+}
+
 export async function setUserRole(id: string, role: string): Promise<Result> {
   const g = await guard("settings"); // admins only
   if (!g.ok) return { ok: false, error: "forbidden" };

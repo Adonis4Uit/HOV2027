@@ -491,7 +491,13 @@
     "searchPh": "Search fabric, colour, city…",
     "price": "Price",
     "onlyNew": "New only",
-    "sale": "Sale"
+    "sale": "Sale",
+    "forYou": "For your Venus",
+    "sortMine": "My Venus first",
+    "mineBanner": "{n} pieces resonate with your Venus in {sign}.",
+    "mineShow": "Show them first",
+    "mineCta": "Find your Venus and the shop will put your pieces first.",
+    "mineCtaBtn": "Calculate my Venus"
   },
   "Guide": {
     "metaTitle": "The Venus guide · Twelve Venuses, twelve wardrobes",
@@ -1840,6 +1846,47 @@
           "k": "Fold, never hang"
         }
       ]
+    },
+    "twoKicker": "Two more voices",
+    "twoTitle": "How you move, how you speak",
+    "twoLead": "Venus says what you love. Mars gives your clothes their energy, Mercury the details that talk for you.",
+    "marsRole": "Mars · how you move",
+    "mercuryRole": "Mercury · how you speak",
+    "marsIn": "Mars in {sign}",
+    "mercuryIn": "Mercury in {sign}",
+    "mars": {
+      "aries": "Fast, sharp lines: cropped jackets, boots made to walk, one red thing.",
+      "taurus": "Slow power: heavy coats, wide trousers, cloth that holds its weight.",
+      "gemini": "Movement in layers: open shirts over tees, sneakers with a skirt, a quick change.",
+      "cancer": "Protective cuts: wrap coats, high collars, softness on the outside.",
+      "leo": "Entrance lines: a cape, a train, a shoulder that takes the room.",
+      "virgo": "Precision as energy: perfect hems, crisp shirting, nothing out of place.",
+      "libra": "Balance in motion: belted waists, matching sets, heels you can dance in.",
+      "scorpio": "Controlled heat: corsetry, leather, a zip that closes to the chin.",
+      "sagittarius": "Built for the road: utility pockets, trench coats, flat shoes that travel.",
+      "capricorn": "Armour that works: structured blazers, tailored coats, one serious watch.",
+      "aquarius": "Unexpected cuts: asymmetry, technical fabrics, a silhouette from the future.",
+      "pisces": "Fluid force: bias cuts, long skirts that move, soft boots."
+    },
+    "mercury": {
+      "aries": "Says it in one detail: a bold button, a red lip, a short sharp slogan.",
+      "taurus": "Speaks through touch: a beautiful clasp, hand-stitched seams, real horn.",
+      "gemini": "Talks in prints: stripes with florals, a funny brooch, two earrings that don't match.",
+      "cancer": "Speaks in keepsakes: a locket, mother's ring, a handkerchief with initials.",
+      "leo": "Speaks in gold: a signet, a monogram, sunglasses that finish the sentence.",
+      "virgo": "Speaks in finishes: piping, pin-tucks, a pocket square folded just so.",
+      "libra": "Speaks in harmony: a scarf that echoes the shoe, pearls with denim.",
+      "scorpio": "Speaks in secrets: a lining in silk, a hidden pocket, a perfume close to the skin.",
+      "sagittarius": "Speaks in souvenirs: a scarf from a journey, ethnic jewellery, a book in the bag.",
+      "capricorn": "Speaks in quality marks: an old label, a leather strap that ages, nothing loud.",
+      "aquarius": "Speaks in ideas: a graphic print, a strange material, glasses as a statement.",
+      "pisces": "Speaks in shimmer: sheer layers, sequins in daylight, a ring with a moonstone."
     }
+  },
+  "Blocked": {
+    "title": "Account paused",
+    "lead": "This account has been paused by the house. Orders and readings are not available for now.",
+    "contact": "Think it's a mistake? Write to us:",
+    "signOut": "Sign out"
   }
 }

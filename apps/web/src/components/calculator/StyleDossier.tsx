@@ -22,6 +22,7 @@ export function StyleDossier({ chart, names }: { chart: AstroChart; names: Recor
   const tStyle = useTranslations("Style");
   const tDeep = useTranslations("SignDeep");
   const tAstro = useTranslations("Astrology");
+  const tIn = useTranslations("SignsIn");
   const keys: Key[] = chart.ascendant ? ["venus", "sun", "moon", "ascendant"] : ["venus", "sun", "moon"];
   const [tab, setTab] = useState<Key>("venus");
   const [copied, setCopied] = useState("");
@@ -93,6 +94,32 @@ export function StyleDossier({ chart, names }: { chart: AstroChart; names: Recor
           </div>
         </div>
       </div>
+
+      {/* Mars and Mercury */}
+      {chart.mars && chart.mercury && (
+        <div className="mt-20">
+          <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("twoKicker")}</p>
+          <h3 className="mt-3 font-display text-[clamp(2rem,4vw,3.4rem)] leading-[0.95]">{t("twoTitle")}</h3>
+          <p className="mt-3 max-w-xl text-sm text-muted">{t("twoLead")}</p>
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2" data-stagger>
+            {(["mars", "mercury"] as const).map((k, i) => {
+              const sg = chart[k]!.sign as Sign;
+              return (
+                <div key={k} style={{ ["--i" as string]: i }} className={cn("group relative overflow-hidden p-7 md:p-9", k === "mars" ? "bg-[radial-gradient(ellipse_at_80%_0%,#5a1f2a,#0C0B0D_65%)] text-[#EDE6DA]" : "border border-hairline bg-surface")}>
+                  <SignGlyph sign={sg} className={cn("absolute -right-6 -bottom-6 h-44 w-44 opacity-10 transition-transform duration-[1.4s] ease-[var(--hov-ease)] group-hover:rotate-12 group-hover:scale-110", k === "mars" ? "text-[#C9A46A]" : "text-gold")} />
+                  <p className={cn("text-[10px] tracking-[0.28em] uppercase", k === "mars" ? "text-[#C9A46A]" : "text-muted")}>{t(k === "mars" ? "marsRole" : "mercuryRole")}</p>
+                  <p className="mt-4 flex items-center gap-3 font-display text-3xl leading-tight">
+                    <span className={cn("font-sans text-2xl", k === "mars" ? "text-[#C9A46A]" : "text-gold")}>{k === "mars" ? "♂" : "☿"}</span>
+                    {t(k === "mars" ? "marsIn" : "mercuryIn", { sign: tIn(sg) })}
+                    <span className="font-mono text-xs opacity-60">{Math.floor(chart[k]!.degree)}°</span>
+                  </p>
+                  <p className={cn("relative mt-5 max-w-md font-display text-xl leading-snug italic", k === "mars" ? "text-[#EDE6DA]/90" : "")}>“{t(`${k}.${sg}`)}”</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Palette mix */}
       <div className="mt-20">

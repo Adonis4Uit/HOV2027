@@ -23,6 +23,7 @@ export function ProductCard({
   labels,
   priority,
   className,
+  mine,
 }: {
   product: Product;
   price: string;
@@ -32,13 +33,20 @@ export function ProductCard({
   labels: ProductCardLabels;
   priority?: boolean;
   className?: string;
+  /** The piece is chosen for the visitor's own Venus: gold ring and a personal badge. */
+  mine?: { label: string; rank: 1 | 2 } | null;
 }) {
   const image = productImage(p);
   const sign = p.venus[0]!;
   const off = p.onSale && p.was ? Math.round((1 - p.price / p.was) * 100) : 0;
   return (
     <Link href={`/shop/${p.slug}`} className={cn("group block", className)} data-cursor="view">
-      <div className="relative overflow-hidden" data-reveal="curtain">
+      <div className={cn("relative overflow-hidden", mine && "ring-1 ring-gold/70 ring-offset-2 ring-offset-bg")} data-reveal="curtain">
+        {mine && (
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] flex items-center justify-center gap-1.5 bg-gradient-to-t from-black/70 to-transparent pt-8 pb-2.5 text-[9px] tracking-[0.24em] text-[#F3E3BC] uppercase transition-opacity duration-500 group-hover:opacity-0">
+            <span className="animate-[hov-twinkle_2.4s_ease-in-out_infinite] text-[#C9A46A]">✦</span> {mine.label}
+          </span>
+        )}
         {image ? (
           <div className="relative aspect-[3/4] bg-[#0C0B0D]">
             <Image

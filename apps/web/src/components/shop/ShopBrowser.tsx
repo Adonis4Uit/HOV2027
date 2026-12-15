@@ -4,11 +4,13 @@ import Image, { type StaticImageData } from "next/image";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { ProductCard, type ProductCardLabels } from "@/components/ui/ProductCard";
+import { Link } from "@/i18n/navigation";
 import { ERAS, SIZES, type Product } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 
-export type Filters = { cat: string | null; era: string | null; venus: Sign | null; size: string | null; sort: "new" | "asc" | "desc" | "old" | "young"; q: string; min: number | null; max: number | null; isNew: boolean; sale?: boolean };
+export type Filters = { cat: string | null; era: string | null; venus: Sign | null; size: string | null; sort: "new" | "asc" | "desc" | "old" | "young" | "mine"; q: string; min: number | null; max: number | null; isNew: boolean; sale?: boolean };
 export const EMPTY_FILTERS: Filters = { cat: null, era: null, venus: null, size: null, sort: "new", q: "", min: null, max: null, isNew: false, sale: false };
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -52,6 +54,8 @@ export function ShopBrowser({
   currency?: string;
 }) {
   const t = useTranslations("Shop");
+  const { profile } = useAuth();
+  const myVenus = (profile?.venus_sign ?? null) as Sign | null;
   const [f, setF] = useState<Filters>(initial);
   const [panel, setPanel] = useState(false);
 
@@ -88,9 +92,13 @@ export function ShopBrowser({
     else if (f.sort === "desc") r.sort((a, b) => b.price - a.price);
     else if (f.sort === "old") r.sort((a, b) => (a.year || 9999) - (b.year || 9999));
     else if (f.sort === "young") r.sort((a, b) => (b.year || 0) - (a.year || 0));
+    else if (f.sort === "mine" && myVenus) {
+      const rank = (p: Product) => (p.venus[0] === myVenus ? 0 : p.venus.includes(myVenus) ? 1 : 2);
+      r.sort((a, b) => rank(a) - rank(b) || Number(!!b.isNew) - Number(!!a.isNew));
+    }
     else r.sort((a, b) => Number(!!b.isNew) - Number(!!a.isNew));
     return r;
-  }, [products, f]);
+  }, [products, f, myVenus]);
 
   const set = <K extends keyof Filters>(k: K, v: Filters[K]) => setF((prev) => ({ ...prev, [k]: prev[k] === v ? (k === "sort" ? "new" : null) : v }));
   const active = [f.era, f.venus, f.size, f.q, f.isNew].filter(Boolean).length + (f.sort !== "new" ? 1 : 0) + (f.min != null || f.max != null ? 1 : 0);
@@ -208,6 +216,7 @@ export function ShopBrowser({
                     <Chip active={f.sort === "desc"} onClick={() => setF((p) => ({ ...p, sort: "desc" }))}>{t("sortDesc")}</Chip>
                     <Chip active={f.sort === "old"} onClick={() => setF((p) => ({ ...p, sort: "old" }))}>{t("sortOld")}</Chip>
                     <Chip active={f.sort === "young"} onClick={() => setF((p) => ({ ...p, sort: "young" }))}>{t("sortYoung")}</Chip>
+                    {myVenus && <Chip active={f.sort === "mine"} onClick={() => setF((p) => ({ ...p, sort: "mine" }))}>✦ {t("sortMine")}</Chip>}
                   </div>
                 </fieldset>
               </div>
@@ -230,6 +239,22 @@ export function ShopBrowser({
           {f.venus && <span className="text-gold"> · {labels.forVenus.replace("{sign}", signsIn[f.venus])}</span>}
         </p>
 
+        {myVenus && f.sort !== "mine" && !f.venus && (() => {
+          const n = products.filter((p) => p.venus.includes(myVenus) && !p.sold).length;
+          return n > 0 ? (
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border border-gold/40 bg-gold/[0.06] px-5 py-4">
+              <p className="flex items-center gap-3 text-sm"><span className="text-gold">✦</span>{t("mineBanner", { n, sign: signsIn[myVenus] })}</p>
+              <button type="button" onClick={() => setF((p) => ({ ...p, sort: "mine" }))} className="border-b border-gold pb-0.5 text-[11px] tracking-[0.24em] uppercase">{t("mineShow")}</button>
+            </div>
+          ) : null;
+        })()}
+        {!myVenus && (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border border-hairline px-5 py-4">
+            <p className="text-sm text-muted">{t("mineCta")}</p>
+            <Link href="/calculator" className="border-b border-ink pb-0.5 text-[11px] tracking-[0.24em] uppercase">{t("mineCtaBtn")} →</Link>
+          </div>
+        )}
+
         {list.length === 0 ? (
           <div className="flex flex-col items-start gap-6 py-24">
             <p className="max-w-md font-display text-3xl italic">{t("empty")}</p>
@@ -241,7 +266,7 @@ export function ShopBrowser({
           <div key={JSON.stringify(f)} className="mt-8 grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
             {list.map((p, i) => (
               <div key={p.slug} className={cn("contents")}>
-                <ProductCard product={p} price={prices[p.slug] ?? ""} was={was[p.slug]} signsIn={signsIn} labels={labels} priority={i < 4} className="hov-rise" />
+                <ProductCard product={p} price={prices[p.slug] ?? ""} was={was[p.slug]} signsIn={signsIn} labels={labels} priority={i < 4} className="hov-rise" mine={myVenus && p.venus.includes(myVenus) && !p.sold ? { label: t("forYou"), rank: p.venus[0] === myVenus ? 1 : 2 } : null} />
                 {/* An editorial pause after the first row, like a page turned in a magazine. */}
                 {i === 3 && list.length > 6 && (
                   <figure className="col-span-2 row-span-1 grid overflow-hidden bg-[#0C0B0D] text-[#EDE6DA] md:col-span-3 md:grid-cols-2 lg:col-span-4" data-reveal>

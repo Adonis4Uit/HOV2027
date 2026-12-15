@@ -491,7 +491,13 @@
     "searchPh": "Cerca tessuto, colore, città…",
     "price": "Prezzo",
     "onlyNew": "Solo novità",
-    "sale": "Saldi"
+    "sale": "Saldi",
+    "forYou": "Per la tua Venere",
+    "sortMine": "Prima la mia Venere",
+    "mineBanner": "{n} capi risuonano con la tua Venere in {sign}.",
+    "mineShow": "Mostrali per primi",
+    "mineCta": "Scopri la tua Venere e lo shop metterà i tuoi capi per primi.",
+    "mineCtaBtn": "Calcola la mia Venere"
   },
   "Guide": {
     "metaTitle": "La guida di Venere · Dodici Veneri, dodici guardaroba",
@@ -1840,6 +1846,47 @@
           "k": "Piegare, mai appendere"
         }
       ]
+    },
+    "twoKicker": "Altre due voci",
+    "twoTitle": "Come ti muovi, come parli",
+    "twoLead": "Venere dice cosa ami. Marte dà energia ai tuoi abiti, Mercurio i dettagli che parlano per te.",
+    "marsRole": "Marte · come ti muovi",
+    "mercuryRole": "Mercurio · come parli",
+    "marsIn": "Marte in {sign}",
+    "mercuryIn": "Mercurio in {sign}",
+    "mars": {
+      "aries": "Linee rapide e taglienti: giacche corte, stivali per camminare, una cosa rossa.",
+      "taurus": "Forza lenta: cappotti pesanti, pantaloni ampi, tessuti che reggono il peso.",
+      "gemini": "Movimento a strati: camicie aperte su t-shirt, sneakers con la gonna, cambi veloci.",
+      "cancer": "Tagli che proteggono: cappotti a vestaglia, colli alti, morbidezza fuori.",
+      "leo": "Linee da ingresso: una cappa, uno strascico, una spalla che prende la sala.",
+      "virgo": "La precisione come energia: orli perfetti, camicie croccanti, niente fuori posto.",
+      "libra": "Equilibrio in movimento: vita segnata, completi coordinati, tacchi da ballo.",
+      "scorpio": "Calore controllato: corsetteria, pelle, una zip chiusa fino al mento.",
+      "sagittarius": "Fatto per la strada: tasche utility, trench, scarpe basse che viaggiano.",
+      "capricorn": "Un'armatura che lavora: blazer strutturati, cappotti sartoriali, un orologio serio.",
+      "aquarius": "Tagli inattesi: asimmetrie, tessuti tecnici, una silhouette dal futuro.",
+      "pisces": "Forza fluida: tagli in sbieco, gonne lunghe che si muovono, stivali morbidi."
+    },
+    "mercury": {
+      "aries": "Parla con un dettaglio: un bottone deciso, un rossetto rosso, uno slogan breve.",
+      "taurus": "Parla col tatto: una bella chiusura, cuciture a mano, vero corno.",
+      "gemini": "Parla a stampe: righe con fiori, una spilla buffa, due orecchini diversi.",
+      "cancer": "Parla con i ricordi: un medaglione, l'anello della mamma, un fazzoletto con le iniziali.",
+      "leo": "Parla in oro: un chevalier, un monogramma, occhiali da sole che chiudono la frase.",
+      "virgo": "Parla con le finiture: profili, nervature, una pochette piegata alla perfezione.",
+      "libra": "Parla in armonia: un foulard che riprende la scarpa, perle col denim.",
+      "scorpio": "Parla con i segreti: una fodera di seta, una tasca nascosta, un profumo vicino alla pelle.",
+      "sagittarius": "Parla con i souvenir: una sciarpa da un viaggio, gioielli etnici, un libro in borsa.",
+      "capricorn": "Parla con i marchi di qualità: un'etichetta antica, un cinturino di pelle che invecchia, niente di urlato.",
+      "aquarius": "Parla con le idee: una stampa grafica, un materiale strano, occhiali come manifesto.",
+      "pisces": "Parla con la luce: veli trasparenti, paillettes di giorno, un anello con pietra di luna."
     }
+  },
+  "Blocked": {
+    "title": "Account sospeso",
+    "lead": "Questo account è stato sospeso dalla casa. Ordini e letture per ora non sono disponibili.",
+    "contact": "Pensi che sia un errore? Scrivici:",
+    "signOut": "Esci"
   }
 }
