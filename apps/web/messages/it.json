@@ -497,7 +497,10 @@
     "mineBanner": "{n} capi risuonano con la tua Venere in {sign}.",
     "mineShow": "Mostrali per primi",
     "mineCta": "Scopri la tua Venere e lo shop metterà i tuoi capi per primi.",
-    "mineCtaBtn": "Calcola la mia Venere"
+    "mineCtaBtn": "Calcola la mia Venere",
+    "matchMain": "Scelto per la tua Venere in {sign}: è il suo primo segno.",
+    "matchAlso": "Risuona anche con la tua Venere in {sign}.",
+    "matchElsewhere": "La tua Venere in {sign}: guarda i capi per te"
   },
   "Guide": {
     "metaTitle": "La guida di Venere · Dodici Veneri, dodici guardaroba",
@@ -811,7 +814,10 @@
       "clear": "Elimina i miei dati di nascita",
       "clearConfirm": "Eliminare dall'account i dati di nascita e il tema?",
       "cleared": "Dati di nascita eliminati.",
-      "cityTyped": "Non è nella lista? Lasciala scritta così: la carta userà mezzogiorno e niente Ascendente."
+      "cityTyped": "Non è nella lista? Lasciala scritta così: la carta userà mezzogiorno e niente Ascendente.",
+      "placements": "Le tue posizioni",
+      "asc": "Ascendente",
+      "recalcHint": "Salvato prima che aggiungessimo Marte e Mercurio: premi “Ricalcola” per vederli."
     },
     "settings": {
       "title": "Dati personali",

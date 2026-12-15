@@ -497,7 +497,10 @@
     "mineBanner": "{n} rzeczy rezonuje z twoją Wenus w znaku {sign}.",
     "mineShow": "Pokaż je najpierw",
     "mineCta": "Poznaj swoją Wenus, a sklep pokaże twoje rzeczy na początku.",
-    "mineCtaBtn": "Oblicz moją Wenus"
+    "mineCtaBtn": "Oblicz moją Wenus",
+    "matchMain": "Wybrane dla twojej Wenus w znaku {sign}: to jej pierwszy znak.",
+    "matchAlso": "Rezonuje też z twoją Wenus w znaku {sign}.",
+    "matchElsewhere": "Twoja Wenus w znaku {sign}: zobacz rzeczy dla ciebie"
   },
   "Guide": {
     "metaTitle": "Przewodnik Wenus · Dwanaście Wenus, dwanaście garderób",
@@ -811,7 +814,10 @@
       "clear": "Usuń moje dane urodzenia",
       "clearConfirm": "Usunąć dane urodzenia i horoskop z konta?",
       "cleared": "Dane urodzenia usunięte.",
-      "cityTyped": "Nie ma na liście? Zostaw wpisaną nazwę: horoskop użyje południa i pominie Ascendent."
+      "cityTyped": "Nie ma na liście? Zostaw wpisaną nazwę: horoskop użyje południa i pominie Ascendent.",
+      "placements": "Twoje położenia",
+      "asc": "Ascendent",
+      "recalcHint": "Zapisane, zanim dodaliśmy Marsa i Merkurego: kliknij „Przelicz”, aby je zobaczyć."
     },
     "settings": {
       "title": "Dane osobowe",

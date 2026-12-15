@@ -16,6 +16,13 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
   const t = await getTranslations("Account.profile");
   const ts = await getTranslations("Account.saved");
   const { signs } = await signNames();
+  const ta = await getTranslations("Astrology");
+  const chart = (profile?.chart ?? null) as Record<string, { sign: Sign; degree: number } | null> | null;
+  const placements = chart
+    ? ([["Sun", "sun"], ["Moon", "moon"], ["Venus", "venus"], ["asc", "ascendant"], ["Mercury", "mercury"], ["Mars", "mars"]] as const)
+        .map(([label, k]) => ({ k, label: label === "asc" ? t("asc") : ta(`bodies.${label}`), pos: chart[k] ?? null }))
+        .filter((x) => x.pos)
+    : [];
   const { data: charts } = user ? await supabase.from("saved_charts").select("id, label, relation, birth_date, birth_time, birth_city_id, birth_city_name, sun_sign, moon_sign, venus_sign, ascendant_sign").order("created_at", { ascending: false }) : { data: [] };
   const cityOf = Object.fromEntries(
     ((charts ?? []) as SavedChart[]).map((c) => {
@@ -40,6 +47,24 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
           }}
           updatedAt={profile?.chart_updated_at ?? null}
         />
+        {placements.length > 0 && (
+          <div className="mt-10 border-t border-hairline pt-8">
+            <p className="text-[11px] tracking-[0.28em] text-muted uppercase">{t("placements")}</p>
+            <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" data-stagger>
+              {placements.map((x, i) => (
+                <li key={x.k} style={{ ["--i" as string]: i }} className={x.k === "venus" ? "border border-gold/60 bg-gold/[0.06] p-4" : "border border-hairline p-4"}>
+                  <p className="text-[9px] tracking-[0.24em] text-muted uppercase">{x.label}</p>
+                  <p className="mt-2 flex items-center gap-2 font-display text-xl leading-tight">
+                    <SignGlyph sign={x.pos!.sign} className="h-5 w-5 text-gold" />
+                    {signs[x.pos!.sign]}
+                  </p>
+                  <p className="mt-1 font-mono text-[10px] text-muted">{Math.floor(x.pos!.degree)}°</p>
+                </li>
+              ))}
+            </ul>
+            {!chart?.mars && <p className="mt-4 text-xs text-muted">{t("recalcHint")}</p>}
+          </div>
+        )}
       </Panel>
       <Panel title={ts("title")}>
         <p className="mb-6 max-w-xl text-[15px] leading-relaxed text-muted">{ts("lead")}</p>

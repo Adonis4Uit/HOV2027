@@ -141,16 +141,32 @@ the Devil of decks 1–2, Wheel and Sun of deck 4, Sun of deck 5).
   blocked_reason, blocked_at; guard trigger; order/reading insert guard): the code tolerates its absence.
 - i18n check script idea: scan `t("…")` per namespace vs `messages/*.json` (all clean at end of session 3).
 
-## Owner steps still open
-1. Supabase › Authentication › Hooks › Send Email hook → HTTPS →
-   `https://kwtphyuywrnlxulanqsd.supabase.co/functions/v1/hov-mail` → Generate secret → paste it in Admin › E-mails › Connection
-   (it replaces the placeholder). Until then real resets/sign-ups still use Supabase SMTP + old templates.
-3. Confirm the pending migration `user_flags_block_newsletter` (or let Claude re-run it).
+## Done (session 3, second half)
+- **Mail live and verified**: owner pasted the Resend key and the real Supabase hook secret in Admin › E-mails;
+  Send Email hook enabled in Supabase. Real `/auth/v1/recover` → hook → Italian reset delivered. Deployed `hov-mail`
+  entry is now a 3-line file that imports `supabase/functions/hov-mail/index.ts` from a pinned GitHub commit:
+  **after changing the function or `house-emails.ts`: run `node apps/web/scripts/sync-mail-function.mjs`, push, redeploy
+  `hov-mail` (verify_jwt false) with the new commit SHA in the import URL.**
+- **Gender-neutral e-mails** by default (pl/it), gendered only when `profiles.gender` is `f`/`m` (`g()` helper in
+  house-emails.ts; dashboard preview toggle ⚥ ♀ ♂). Site copy neutralised where it addressed only women (pl/it).
+- **Gender + birth data at sign-up**: `profiles.gender` (f/m/x, migration `profiles_gender`, `handle_new_user` reads it);
+  register form: gender chips + collapsible "Your sky" (date, time, city or typed place) → user_metadata; AuthProvider
+  turns it into the chart at the first sign-in (`saveAstroProfile`). Settings form: gender select. Typed birthplaces
+  (not in the list) are kept by name, chart at noon without Ascendant (`cityName` in `saveAstroProfile`/`saveChart`).
+  `CityField` has `tone="light"` and `onText`.
+- **Users pause**: migration `user_flags_block_newsletter` applied (profiles.blocked/blocked_reason/blocked_at,
+  `admin_set_user_flags`, insert guards on orders/readings).
+- **Newsletter unsubscribe**: `newsletter.token`, RPC `newsletter_unsubscribe` (anon), page `/[locale]/unsubscribe?t=`,
+  `POST /api/unsubscribe?t=` (one-click), List-Unsubscribe headers on newsletter_welcome.
+- **Shop admin**: `ProductsTable` insight tiles (stock value, on sale, ≤1 photo, no Venus sign, drafts), quick filters,
+  multi-select bulk bar (status, new on/off, sale −10…50% with end date and label, end sale, CSV) → action `bulkProducts`.
+- **For your Venus** also on the product page (`components/shop/MyVenusMatch.tsx`) and the home arrivals
+  (`components/home/ArrivalsGrid.tsx`, own Venus first). Account profile shows all placements incl. Mars/Mercury.
+- Debug function `hov-echo` retired (returns 410): delete it from the Supabase dashboard when convenient.
 
 ## Next (owner's requests, in order)
-1. Owner: Send Email hook + keys (see "Owner steps still open"); real NIP/REGON in Settings. Wait for the owner's
-   original project brief (he will paste it) to compare against what exists.
-2. ~~Users block/newsletter~~ (done, migration pending). **Shop management** upgrade (bulk status/sale, stock views, low-photo warnings).
+1. Owner: real NIP/REGON in Settings. Wait for the owner's original project brief (he will paste it) to compare.
+2. ~~Users~~ and ~~shop bulk actions~~ done. Next in admin: order e-mail resend button, e-mail log filters.
 3. Optional: scanner v2 with an AI vision call (key in Hostinger env).
 4. ~~Mars/Mercury~~ (done). Saved-chart picker in Gift finder; Mars/Mercury on the account profile and passport.
 5. ~~"for you" in shop~~ (done); extend to home "Arrivals" band and product page.

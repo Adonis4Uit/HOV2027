@@ -9,6 +9,7 @@ import { ProductCard } from "@/components/ui/ProductCard";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { ProductGallery } from "@/components/shop/ProductGallery";
 import { Countdown } from "@/components/home/Countdown";
+import { MyVenusMatch } from "@/components/shop/MyVenusMatch";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { forSign, listProducts, productBySlug } from "@/lib/catalog";
@@ -136,6 +137,8 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
                 </Link>
               ))}
             </div>
+
+            <MyVenusMatch venus={p.venus} signsIn={signsIn} />
 
             <div className="hov-rise mt-10 border-l border-gold pl-6 [animation-delay:340ms]">
               <p className="text-[11px] tracking-[0.28em] text-muted uppercase">{t("product.resonates")}</p>
