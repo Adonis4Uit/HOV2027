@@ -184,3 +184,8 @@ html:not(.js) .hov-draw { stroke-dashoffset: 0; }
 }
 .hov-orbit-g { animation: hov-spin 30s linear infinite; transform-origin: 0 0; transform-box: view-box; }
 @media (prefers-reduced-motion: reduce) { .hov-orbit-g { animation: none !important; } }
+
+/* Room for the phone bottom bar (BottomBar sets data-bottombar on <html>). */
+@media (max-width: 767px) {
+  html[data-bottombar] body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+}

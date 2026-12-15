@@ -1,5 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BagDrawer } from "@/components/bag/BagDrawer";
+import { BottomBar } from "@/components/layout/BottomBar";
+import { ServiceWorker } from "@/components/layout/InstallApp";
 import { BagProvider } from "@/components/bag/BagProvider";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -31,6 +33,8 @@ export default async function SiteLayout({ children, params }: { children: React
       <main>{children}</main>
       <SiteFooter shopEnabled={settings.shopEnabled} contact={settings.contact} paymentMethods={settings.paymentMethods} columns={settings.footer} locale={locale} sections={settings.sections} />
       <BagDrawer />
+      <BottomBar shopEnabled={settings.shopEnabled} />
+      <ServiceWorker />
     </BagProvider>
     </OracleProvider>
     </SiteUiProvider>

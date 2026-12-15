@@ -26,7 +26,18 @@
     "light": "Light",
     "dark": "Dark",
     "theme": "Theme",
-    "astrology": "Astrology"
+    "astrology": "Astrology",
+    "tabs": {
+      "today": "Today",
+      "oracle": "Oracle",
+      "readings": "Readings",
+      "profile": "Profile"
+    },
+    "install": "Install the app",
+    "installIos": "On iPhone: tap Share, then “Add to Home Screen”.",
+    "navChoice": "Navigation on the phone",
+    "navBar": "Bottom bar",
+    "navMenu": "Menu only"
   },
   "Transit": {
     "now": "Venus in {sign}",

@@ -6,6 +6,11 @@ import { Icon, type IconName } from "@/components/icons/Icon";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { cn } from "@/lib/cn";
 import { PrefsPanel } from "./PrefsMenu";
+import { useTranslations } from "next-intl";
+import { useSiteUi } from "@/components/ui/SiteUi";
+import { setMyMobileNav } from "@/lib/actions/account";
+import { useMobileNav } from "./BottomBar";
+import { InstallApp } from "./InstallApp";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
@@ -118,6 +123,11 @@ export function MobileMenu({
               ))}
             </div>
 
+            <div className="space-y-4 px-6 pt-8 pb-6">
+              <NavChoice />
+              <InstallApp />
+            </div>
+
             <p className="mt-auto border-t border-hairline px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
               {footnote}
             </p>
@@ -125,5 +135,35 @@ export function MobileMenu({
           document.body,
         )}
     </>
+  );
+}
+
+/** Bottom bar or menu only: shown when the owner lets each visitor choose. */
+function NavChoice() {
+  const t = useTranslations("Nav");
+  const { mobileNav } = useSiteUi();
+  const { user } = useAuth();
+  const [mode, setMode] = useMobileNav();
+  if (mobileNav !== "choice") return null;
+  return (
+    <div>
+      <span className="mb-1.5 block text-[9px] tracking-[0.22em] text-muted uppercase">{t("navChoice")}</span>
+      <div className="grid grid-cols-2 divide-x divide-hairline border border-hairline">
+        {(["bar", "menu"] as const).map((m) => (
+          <button
+            key={m}
+            type="button"
+            aria-pressed={mode === m}
+            onClick={() => {
+              setMode(m);
+              if (user) void setMyMobileNav(m).catch(() => {});
+            }}
+            className={cn("flex h-10 items-center justify-center gap-2 text-[11px] tracking-[0.14em] uppercase transition-colors", mode === m ? "bg-ink text-bg" : "text-muted")}
+          >
+            <Icon name={m === "bar" ? "dashboard" : "menu"} className="h-4 w-4" /> {t(m === "bar" ? "navBar" : "navMenu")}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }

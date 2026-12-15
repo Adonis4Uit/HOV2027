@@ -26,7 +26,18 @@
     "light": "Chiaro",
     "dark": "Scuro",
     "theme": "Tema",
-    "astrology": "Astrologia"
+    "astrology": "Astrologia",
+    "tabs": {
+      "today": "Oggi",
+      "oracle": "Oracolo",
+      "readings": "Letture",
+      "profile": "Profilo"
+    },
+    "install": "Installa l'app",
+    "installIos": "Su iPhone: tocca Condividi, poi “Aggiungi alla schermata Home”.",
+    "navChoice": "Navigazione sul telefono",
+    "navBar": "Barra in basso",
+    "navMenu": "Solo menu"
   },
   "Transit": {
     "now": "Venere in {sign}",

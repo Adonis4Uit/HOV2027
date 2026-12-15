@@ -26,7 +26,18 @@
     "light": "Jasny",
     "dark": "Ciemny",
     "theme": "Motyw",
-    "astrology": "Astrologia"
+    "astrology": "Astrologia",
+    "tabs": {
+      "today": "Dziś",
+      "oracle": "Wyrocznia",
+      "readings": "Odczyty",
+      "profile": "Profil"
+    },
+    "install": "Zainstaluj aplikację",
+    "installIos": "Na iPhonie: stuknij Udostępnij, potem „Do ekranu początkowego”.",
+    "navChoice": "Nawigacja w telefonie",
+    "navBar": "Dolny pasek",
+    "navMenu": "Tylko menu"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
