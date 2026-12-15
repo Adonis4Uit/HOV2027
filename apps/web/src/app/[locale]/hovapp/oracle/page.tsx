@@ -33,7 +33,7 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
       </section>
       <section id="numbers" className="scroll-mt-32">
         <h2 className="mb-4 font-display text-3xl">{t("nav.numbers")}</h2>
-        <NumerologyExperience signNames={signs} />
+        <Suspense><NumerologyExperience signNames={signs} /></Suspense>
       </section>
     </div>
   );
