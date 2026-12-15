@@ -15,7 +15,7 @@ export async function Arrivals({ locale }: { locale: string }) {
       <SectionHead kicker={t("kicker")} title={t("title")} href="/shop" cta={t("cta")} />
       <div className="grid grid-cols-2 gap-x-6 gap-y-14 lg:grid-cols-4" data-stagger>
         {pieces.map((p) => (
-          <ProductCard key={p.slug} product={p} price={fmt.format(p.price)} signsIn={signsIn} labels={labels} />
+          <ProductCard key={p.slug} product={p} price={fmt.format(p.price)} was={p.onSale && p.was ? fmt.format(p.was) : undefined} signsIn={signsIn} labels={labels} />
         ))}
       </div>
     </section>

@@ -9,6 +9,7 @@ import { ERAS, SIZES } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 import { ImageUploader } from "./ImageUploader";
 import { useToast } from "./Toaster";
+import { useLocale } from "next-intl";
 import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass, textareaClass } from "./ui";
 
 const STATUSES = ["draft", "available", "reserved", "sold"] as const;
@@ -202,6 +203,8 @@ export function ProductEditor({
           </div>
         </Card>
 
+        <SaleCard p={p} set={set} />
+
         <Card title={t.sShop}>
           <div className="space-y-5">
             <label className="flex cursor-pointer items-center justify-between gap-3 text-sm">
@@ -246,5 +249,63 @@ export function ProductEditor({
         </div>
       </div>
     </form>
+  );
+}
+
+const SL = {
+  pl: { title: "Wyprzedaż", price: "Cena promocyjna PLN", eur: "Cena promocyjna EUR (opcjonalnie)", ends: "Koniec (opcjonalnie)", off: "rabatu", clear: "Usuń promocję", help: "Na stronie pojawi się plakietka z rabatem, przekreślona cena i odliczanie. Puste = bez promocji.", invalid: "Cena promocyjna musi być niższa niż cena." },
+  en: { title: "Sale", price: "Sale price PLN", eur: "Sale price EUR (optional)", ends: "Ends (optional)", off: "off", clear: "Remove sale", help: "The site shows a discount tag, the old price struck through and a countdown. Empty = no sale.", invalid: "The sale price must be lower than the price." },
+  it: { title: "Saldo", price: "Prezzo scontato PLN", eur: "Prezzo scontato EUR (facoltativo)", ends: "Fine (facoltativa)", off: "di sconto", clear: "Togli lo sconto", help: "Sul sito appaiono l'etichetta con lo sconto, il prezzo barrato e il conto alla rovescia. Vuoto = nessuno sconto.", invalid: "Il prezzo scontato deve essere più basso del prezzo." },
+};
+
+/** Sale price for one piece: quick percentages, optional end date, live preview of the discount. */
+function SaleCard({ p, set }: { p: ProductInput; set: <K extends keyof ProductInput>(k: K, v: ProductInput[K]) => void }) {
+  const loc = useLocale();
+  const L = SL[(loc in SL ? loc : "en") as keyof typeof SL];
+  const sale = p.sale_price ?? null;
+  const off = sale && p.price ? Math.round((1 - sale / p.price) * 100) : 0;
+  const toLocal = (iso: string | null | undefined) => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  };
+  return (
+    <Card title={L.title} className={cn(sale ? "border-[#6E2340]/40" : "")}>
+      <div className="space-y-4">
+        <div className="flex flex-wrap gap-1.5">
+          {[10, 20, 30, 40, 50].map((pct) => (
+            <button key={pct} type="button" disabled={!p.price} onClick={() => set("sale_price", Math.round(p.price * (1 - pct / 100)))} className={cn("h-8 rounded-full border px-3 font-mono text-xs transition", off === pct ? "border-[#6E2340] bg-[#6E2340] text-white" : "border-black/10 hover:border-black/30 dark:border-white/15")}>
+              −{pct}%
+            </button>
+          ))}
+        </div>
+        <Field label={L.price}>
+          <div className="relative">
+            <input type="number" inputMode="numeric" min={0} value={sale ?? ""} onChange={(e) => set("sale_price", e.target.value ? Number(e.target.value) : null)} className={cn(inputClass, "pr-12 font-mono text-lg", sale && sale >= p.price && "border-red-500")} />
+            <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-black/45 dark:text-white/45">zł</span>
+          </div>
+        </Field>
+        {sale != null && sale >= p.price && <p className="text-xs text-red-700">{L.invalid}</p>}
+        {off > 0 && (
+          <p className="flex items-center gap-2 text-sm">
+            <span className="rounded bg-[#6E2340] px-2 py-0.5 font-mono text-xs font-semibold text-white">−{off}%</span>
+            <span className="font-mono text-black/45 line-through dark:text-white/45">{p.price} zł</span>
+            <span className="font-mono font-semibold">{sale} zł</span>
+          </p>
+        )}
+        {sale != null && (
+          <>
+            <Field label={L.eur}>
+              <input type="number" inputMode="numeric" min={0} value={p.sale_price_eur ?? ""} onChange={(e) => set("sale_price_eur", e.target.value ? Number(e.target.value) : null)} className={cn(inputClass, "font-mono")} />
+            </Field>
+            <Field label={L.ends}>
+              <input type="datetime-local" value={toLocal(p.sale_ends_at)} onChange={(e) => set("sale_ends_at", e.target.value ? new Date(e.target.value).toISOString() : null)} className={inputClass} />
+            </Field>
+            <button type="button" onClick={() => { set("sale_price", null); set("sale_price_eur", null); set("sale_ends_at", null); }} className="text-xs text-red-700 hover:underline dark:text-red-300">{L.clear}</button>
+          </>
+        )}
+        <p className="text-[11px] leading-relaxed text-black/45 dark:text-white/45">{L.help}</p>
+      </div>
+    </Card>
   );
 }

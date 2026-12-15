@@ -12,7 +12,7 @@ import { getSiteImages } from "@/lib/site-media";
 
 export const revalidate = 60;
 
-type Search = { cat?: string; era?: string; venus?: string; size?: string; sort?: string; q?: string; min?: string; max?: string; new?: string };
+type Search = { cat?: string; era?: string; venus?: string; size?: string; sort?: string; q?: string; min?: string; max?: string; new?: string; sale?: string };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -32,6 +32,7 @@ export default async function ShopPage({ params, searchParams }: { params: Promi
   const fmt = priceFormatter(locale);
   const products = await available();
   const prices = Object.fromEntries(products.map((p) => [p.slug, fmt.format(p.price)]));
+  const was = Object.fromEntries(products.filter((p) => p.onSale && p.was).map((p) => [p.slug, fmt.format(p.was!)]));
   const cats = (await getCategories())
     .filter((c) => c.visible)
     .map((c) => ({ slug: c.slug, label: categoryLabel(c, c.slug, locale), count: products.filter((p) => p.category === c.slug).length }))
@@ -48,6 +49,7 @@ export default async function ShopPage({ params, searchParams }: { params: Promi
     min: num(q.min),
     max: num(q.max),
     isNew: q.new === "1",
+    sale: q.sale === "1",
   };
 
 
@@ -71,6 +73,7 @@ export default async function ShopPage({ params, searchParams }: { params: Promi
       <ShopBrowser
         products={products}
         prices={prices}
+        was={was}
         initial={initial}
         signs={signs}
         signsIn={signsIn}

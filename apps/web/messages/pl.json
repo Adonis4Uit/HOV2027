@@ -467,7 +467,9 @@
       "photosSoon": "Zdjęcia wkrótce",
       "venusIn": "Wenus w znaku {sign}",
       "photoCredit": "Zdjęcie: <who>{name}</who>, <site>Unsplash</site>",
-      "zoom": "Powiększ"
+      "zoom": "Powiększ",
+      "saleLabel": "Cena specjalna",
+      "saleEnds": "koniec za"
     },
     "closed": {
       "kicker": "Butik",
@@ -480,7 +482,8 @@
     "sortYoung": "Najnowsza epoka",
     "searchPh": "Szukaj tkaniny, koloru, miasta…",
     "price": "Cena",
-    "onlyNew": "Tylko nowości"
+    "onlyNew": "Tylko nowości",
+    "sale": "Wyprzedaż"
   },
   "Guide": {
     "metaTitle": "Przewodnik Wenus · Dwanaście Wenus, dwanaście garderób",
@@ -848,6 +851,16 @@
         "limit": "Możesz zapisać do 40 dat.",
         "save": "Nie udało się zapisać. Spróbuj ponownie."
       }
+    },
+    "referral": {
+      "kicker": "Poleć znajomym",
+      "title": "Daj {friend}%, otrzymaj {owner}%.",
+      "lead": "Udostępnij swój kod: znajomi dostają {friend}% rabatu na pierwszą rzecz, a ty kod −{owner}%, gdy ich zamówienie zostanie opłacone.",
+      "copy": "Kopiuj",
+      "copied": "Skopiowano",
+      "copyLink": "Kopiuj link",
+      "friends": "Osoby, które dołączyły z twoim kodem: {n}",
+      "rewards": "Twoje kody nagrody"
     }
   },
   "Checkout": {
@@ -912,6 +925,23 @@
       "closed": "Butik właśnie się zamknął. Spróbuj później.",
       "empty": "Twój koszyk jest pusty.",
       "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    },
+    "code": {
+      "label": "Kod rabatowy lub polecający",
+      "apply": "Użyj",
+      "applied": "Kod dodany.",
+      "discount": "Rabat",
+      "errors": {
+        "invalid": "Ten kod nie istnieje lub jest nieaktywny.",
+        "expired": "Ten kod wygasł.",
+        "not_started": "Ten kod nie jest jeszcze aktywny.",
+        "used_up": "Ten kod został już wykorzystany.",
+        "already_used": "Ten kod został już przez ciebie użyty.",
+        "first_order": "Ten kod działa tylko przy pierwszym zamówieniu.",
+        "min_subtotal": "Koszyk nie osiąga minimalnej kwoty dla tego kodu.",
+        "own_code": "Nie możesz użyć własnego kodu polecającego.",
+        "auth_required": "Zaloguj się, aby użyć kodu."
+      }
     }
   },
   "Readings": {
@@ -1324,5 +1354,12 @@
     "meText": "Zapisz dane urodzenia raz: paszport, Matryca i liczby wypełnią się same w każdym miejscu.",
     "meCta": "Otwórz mój profil",
     "guestCta": "Załóż konto"
+  },
+  "Maintenance": {
+    "title": "House of Venus · Wracamy wkrótce",
+    "lead": "Układamy garderobę na nowo. Dom otworzy się już niedługo.",
+    "strip": "Tryb konserwacji: odwiedzający widzą stronę zamkniętą",
+    "staff": "Logowanie zespołu",
+    "manage": "Wyłącz"
   }
 }

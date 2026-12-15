@@ -35,6 +35,14 @@ export interface Product {
   sold?: boolean;
   reserved?: boolean;
   isNew?: boolean;
+  /** On sale: `price`/`priceEur` hold the sale price, `was`/`wasEur` the original. */
+  onSale?: boolean;
+  was?: number;
+  wasEur?: number;
+  saleEndsAt?: string | null;
+  /** Saved values for the editor. */
+  salePrice?: number | null;
+  salePriceEur?: number | null;
 }
 
 type Row = {
@@ -42,6 +50,7 @@ type Row = {
   era: string | null; category: string; size: string | null; price: number | string; price_eur: number | string | null;
   fabric: string | null; color: string | null; condition: string | null; measurements: string | null; venus: string[];
   tone: string; note: string | null; images: string[]; status: ProductStatus; is_new: boolean; sort: number;
+  sale_price?: number | string | null; sale_price_eur?: number | string | null; sale_ends_at?: string | null;
 };
 
 export const fromRow = (r: Row): Product => ({
@@ -68,7 +77,18 @@ export const fromRow = (r: Row): Product => ({
   sold: r.status === "sold",
   reserved: r.status === "reserved",
   isNew: r.is_new,
+  salePrice: r.sale_price == null ? null : Number(r.sale_price),
+  salePriceEur: r.sale_price_eur == null ? null : Number(r.sale_price_eur),
+  saleEndsAt: r.sale_ends_at ?? null,
 });
+
+/** Applies a running sale: the shown price becomes the sale price, the original moves to `was`. */
+export function withSale(p: Product, rate: number, now = Date.now()): Product {
+  const running = p.salePrice != null && p.salePrice < p.price && (!p.saleEndsAt || new Date(p.saleEndsAt).getTime() > now);
+  if (!running) return p;
+  const sale = p.salePrice!;
+  return { ...p, onSale: true, was: p.price, wasEur: p.priceEur, price: sale, priceEur: p.salePriceEur ?? toEur(sale, rate), eurFixed: p.salePriceEur != null };
+}
 
 const FALLBACK: Product[] = [
   { slug: "1987-silk-corset-gown", title: "Silk Corset Gown", maker: "Atelier Paris", origin: "Paris", year: 1987, era: "80s", category: "dresses", size: "S", price: 4200, priceEur: 985, fabric: "Silk satin, internal boning", color: "Plum", condition: "Excellent", measurements: "Bust 84 · Waist 64 · Length 142 cm", venus: ["scorpio", "libra"], tone: "plum", note: "Boned silk for a Scorpio Venus: control on the outside, heat underneath.", isNew: true },
@@ -103,7 +123,10 @@ export async function listProducts(): Promise<Product[]> {
       .order("created_at", { ascending: false });
     if (error || !data) throw error ?? new Error("no data");
     const { fx } = await getSettings();
-    return (data as Row[]).map(fromRow).map((p) => (p.priceEur > 0 ? { ...p, eurFixed: true } : { ...p, priceEur: toEur(p.price, fx.eur_pln) }));
+    return (data as Row[])
+      .map(fromRow)
+      .map((p) => (p.priceEur > 0 ? { ...p, eurFixed: true } : { ...p, priceEur: toEur(p.price, fx.eur_pln) }))
+      .map((p) => withSale(p, fx.eur_pln));
   } catch {
     return FALLBACK.map((p) => ({ ...p, images: [`/media/products/${p.slug}.jpg`], status: p.sold ? "sold" : "available" }));
   }
@@ -112,4 +135,5 @@ export async function listProducts(): Promise<Product[]> {
 export const available = async () => (await listProducts()).filter((p) => !p.sold);
 export const soldProducts = async () => (await listProducts()).filter((p) => p.sold);
 export const forSign = async (sign: Sign) => (await available()).filter((p) => p.venus.includes(sign));
+export const onSaleProducts = async () => (await available()).filter((p) => p.onSale);
 export const productBySlug = async (slug: string) => (await listProducts()).find((p) => p.slug === slug) ?? null;

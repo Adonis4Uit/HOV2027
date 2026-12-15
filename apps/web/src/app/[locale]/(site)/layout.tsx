@@ -2,6 +2,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BagDrawer } from "@/components/bag/BagDrawer";
 import { BottomBar } from "@/components/layout/BottomBar";
 import { ServiceWorker } from "@/components/layout/InstallApp";
+import { MaintenanceGate } from "@/components/layout/MaintenanceGate";
+import { RefCapture } from "@/components/layout/RefCapture";
 import { BagProvider } from "@/components/bag/BagProvider";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -17,12 +19,18 @@ import { SiteUiProvider } from "@/components/ui/SiteUi";
 export default async function SiteLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, settings, oracle] = await Promise.all([getTranslations("Nav"), getSettings(), getOracle()]);
+  const [t, settings, oracle, tm] = await Promise.all([getTranslations("Nav"), getSettings(), getOracle(), getTranslations("Maintenance")]);
   const note = settings.announcement.enabled ? settings.announcement[locale as "en" | "pl" | "it"] : "";
   return (
     <SiteUiProvider value={{ zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav }}>
     <OracleProvider value={oracle}>
     <BagProvider enabled={settings.shopEnabled} eurRate={settings.fx.eur_pln}>
+      {settings.maintenance.enabled && (
+        <MaintenanceGate
+          message={settings.maintenance[locale as "pl" | "en" | "it"] ?? ""}
+          labels={{ title: tm("title"), lead: tm("lead"), strip: tm("strip"), staff: tm("staff"), manage: tm("manage") }}
+        />
+      )}
       <SmoothScroll />
       <Intro />
       <MotionRoot viewLabel={t("view")} />
@@ -35,6 +43,7 @@ export default async function SiteLayout({ children, params }: { children: React
       <BagDrawer />
       <BottomBar shopEnabled={settings.shopEnabled} />
       <ServiceWorker />
+      <RefCapture />
     </BagProvider>
     </OracleProvider>
     </SiteUiProvider>

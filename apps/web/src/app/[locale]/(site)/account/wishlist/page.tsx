@@ -29,7 +29,7 @@ export default async function WishlistPage({ params }: { params: Promise<{ local
   return (
     <div className="grid grid-cols-2 gap-x-6 gap-y-12 xl:grid-cols-3">
       {items.map((p) => (
-        <ProductCard key={p.slug} product={p} price={fmt.format(p.price)} signsIn={signsIn} labels={labels} />
+        <ProductCard key={p.slug} product={p} price={fmt.format(p.price)} was={p.onSale && p.was ? fmt.format(p.was) : undefined} signsIn={signsIn} labels={labels} />
       ))}
     </div>
   );

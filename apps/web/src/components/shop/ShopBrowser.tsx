@@ -8,8 +8,8 @@ import { ProductCard, type ProductCardLabels } from "@/components/ui/ProductCard
 import { ERAS, SIZES, type Product } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 
-export type Filters = { cat: string | null; era: string | null; venus: Sign | null; size: string | null; sort: "new" | "asc" | "desc" | "old" | "young"; q: string; min: number | null; max: number | null; isNew: boolean };
-export const EMPTY_FILTERS: Filters = { cat: null, era: null, venus: null, size: null, sort: "new", q: "", min: null, max: null, isNew: false };
+export type Filters = { cat: string | null; era: string | null; venus: Sign | null; size: string | null; sort: "new" | "asc" | "desc" | "old" | "young"; q: string; min: number | null; max: number | null; isNew: boolean; sale?: boolean };
+export const EMPTY_FILTERS: Filters = { cat: null, era: null, venus: null, size: null, sort: "new", q: "", min: null, max: null, isNew: false, sale: false };
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -31,6 +31,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 export function ShopBrowser({
   products,
   prices,
+  was = {},
   initial,
   signs,
   signsIn,
@@ -41,6 +42,7 @@ export function ShopBrowser({
 }: {
   products: Product[];
   prices: Record<string, string>;
+  was?: Record<string, string>;
   initial: Filters;
   signs: Record<Sign, string>;
   signsIn: Record<Sign, string>;
@@ -64,6 +66,7 @@ export function ShopBrowser({
     if (f.min != null) q.set("min", String(f.min));
     if (f.max != null) q.set("max", String(f.max));
     if (f.isNew) q.set("new", "1");
+    if (f.sale) q.set("sale", "1");
     const qs = q.toString();
     history.replaceState(null, "", `${location.pathname}${qs ? `?${qs}` : ""}`);
   }, [f]);
@@ -76,6 +79,7 @@ export function ShopBrowser({
         (!f.venus || p.venus.includes(f.venus)) &&
         (!f.size || p.size === f.size) &&
         (!f.isNew || p.isNew) &&
+        (!f.sale || p.onSale) &&
         (f.min == null || p.price >= f.min) &&
         (f.max == null || p.price <= f.max) &&
         (!f.q || `${p.title} ${p.maker} ${p.origin} ${p.fabric} ${p.color} ${p.year}`.toLowerCase().includes(f.q.toLowerCase())),
@@ -103,6 +107,11 @@ export function ShopBrowser({
         <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-6 py-3">
           <div className="-mx-1 flex flex-1 gap-2 overflow-x-auto px-1 [scrollbar-width:none]" data-lenis-prevent>
             <Chip active={!f.cat} onClick={() => setF((p) => ({ ...p, cat: null }))}>{t("all")}</Chip>
+            {products.some((p) => p.onSale) && (
+              <button type="button" onClick={() => setF((p) => ({ ...p, sale: !p.sale }))} aria-pressed={!!f.sale} className={cn("hov-sale-chip relative flex h-10 shrink-0 items-center gap-2 overflow-hidden px-4 text-[11px] font-semibold tracking-[0.2em] uppercase transition-colors", f.sale ? "bg-plum text-white" : "bg-plum/10 text-plum dark:bg-gold/15 dark:text-gold")}>
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-current" /> {t("sale")} <span className="font-mono text-[9px] opacity-60">{products.filter((p) => p.onSale).length}</span>
+              </button>
+            )}
             {categories.map((c) => (
               <Chip key={c.slug} active={f.cat === c.slug} onClick={() => set("cat", c.slug)}>
                 {c.label} <span className="font-mono text-[9px] opacity-50">{c.count}</span>
@@ -232,7 +241,7 @@ export function ShopBrowser({
           <div key={JSON.stringify(f)} className="mt-8 grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
             {list.map((p, i) => (
               <div key={p.slug} className={cn("contents")}>
-                <ProductCard product={p} price={prices[p.slug] ?? ""} signsIn={signsIn} labels={labels} priority={i < 4} className="hov-rise" />
+                <ProductCard product={p} price={prices[p.slug] ?? ""} was={was[p.slug]} signsIn={signsIn} labels={labels} priority={i < 4} className="hov-rise" />
                 {/* An editorial pause after the first row, like a page turned in a magazine. */}
                 {i === 3 && list.length > 6 && (
                   <figure className="col-span-2 row-span-1 grid overflow-hidden bg-[#0C0B0D] text-[#EDE6DA] md:col-span-3 md:grid-cols-2 lg:col-span-4" data-reveal>

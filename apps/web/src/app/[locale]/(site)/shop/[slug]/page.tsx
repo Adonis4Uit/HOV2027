@@ -8,6 +8,7 @@ import { WishlistButton } from "@/components/bag/WishlistButton";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { ProductGallery } from "@/components/shop/ProductGallery";
+import { Countdown } from "@/components/home/Countdown";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { forSign, listProducts, productBySlug } from "@/lib/catalog";
@@ -105,10 +106,22 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             <h1 className="mt-4 font-display text-[clamp(2.6rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.02em]">
               <span className="hov-mask"><span>{p.title}</span></span>
             </h1>
-            <p className="hov-rise mt-6 flex items-baseline gap-4 [animation-delay:200ms]">
-              <span className={p.sold ? "font-mono text-xl text-muted line-through" : "font-mono text-xl"}>{pln.format(p.price)}</span>
+            <p className="hov-rise mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-2 [animation-delay:200ms]">
+              <span className={p.sold ? "font-mono text-xl text-muted line-through" : p.onSale ? "font-mono text-2xl font-semibold text-plum dark:text-gold" : "font-mono text-xl"}>{pln.format(p.price)}</span>
+              {p.onSale && p.was && !p.sold && <span className="font-mono text-sm text-muted line-through">{pln.format(p.was)}</span>}
               <span className="font-mono text-xs text-muted">{p.eurFixed ? "" : "≈ "}{eur.format(p.priceEur)}</span>
             </p>
+            {p.onSale && p.was && !p.sold && (
+              <div className="hov-rise hov-sale-tag relative mt-4 flex w-fit items-center gap-3 overflow-hidden bg-plum px-4 py-2.5 text-[11px] tracking-[0.2em] text-white uppercase [animation-delay:240ms]">
+                <span className="font-mono text-sm font-semibold">−{Math.round((1 - p.price / p.was) * 100)}%</span>
+                <span>{t("product.saleLabel")}</span>
+                {p.saleEndsAt && (
+                  <span className="border-l border-white/30 pl-3 normal-case tracking-normal">
+                    {t("product.saleEnds")} <Countdown to={p.saleEndsAt} units={{ d: "d", h: "h", m: "m", s: "s" }} />
+                  </span>
+                )}
+              </div>
+            )}
 
             <div className="hov-rise mt-8 flex flex-wrap gap-2 [animation-delay:280ms]">
               {p.venus.map((s) => (
@@ -195,7 +208,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
           </h2>
           <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-14 lg:grid-cols-4">
             {related.map((r) => (
-              <ProductCard key={r.slug} product={r} price={pln.format(r.price)} signsIn={signsIn} labels={labels} />
+              <ProductCard key={r.slug} product={r} price={pln.format(r.price)} was={r.onSale && r.was ? pln.format(r.was) : undefined} signsIn={signsIn} labels={labels} />
             ))}
           </div>
         </section>

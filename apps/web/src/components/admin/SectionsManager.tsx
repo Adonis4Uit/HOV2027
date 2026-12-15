@@ -9,7 +9,8 @@ import { setSetting } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
 import { HOME_BLOCK_KEYS, HOME_BLOCK_NEEDS, SECTION_KEYS, SECTION_PATHS, type HomeBlock, type HomeBlockKey, type SectionKey, type Sections, type ZodiacStyle } from "@/lib/sections";
 import { useToast } from "./Toaster";
-import { btnPrimary, Card } from "./ui";
+import { btnPrimary, Card, inputClass } from "./ui";
+import type { Maintenance } from "@/lib/settings";
 
 type T3 = { pl: string; en: string; it: string };
 const S: Record<SectionKey, { icon: IconName; name: T3; help: T3; ns?: string; media?: boolean }> = {
@@ -46,9 +47,9 @@ const B: Record<HomeBlockKey, T3> = {
 };
 
 const L = {
-  pl: { lead: "Włączaj i wyłączaj części strony. Wyłączona sekcja znika z menu i stopki, a jej strony zwracają 404.", sections: "Sekcje strony", home: "Bloki strony głównej", homeLead: "Kolejność i widoczność. Blok zależny od wyłączonej sekcji jest ukryty automatycznie.", zodiac: "Znaki zodiaku", zodiacLead: "Jak rysować znaki w dużych miejscach (strona Wenus, profil, kalkulator). Małe ikonki zostają liniowe.", line: "Ikony liniowe (SVG)", emblem: "Złote emblematy", mobile: "Nawigacja na telefonie", mobileLead: "Dolny pasek z ikonami jak w aplikacji, menu hamburger albo wybór użytkownika w koncie.", bar: "Dolny pasek ikon", menu: "Tylko menu hamburger", choice: "Wybiera użytkownik (domyślnie pasek)", texts: "Teksty", images: "Obrazy", open: "Otwórz", needs: "wymaga", off: "wyłączona", save: "Zapisz kolejność", up: "W górę", down: "W dół", shop: "sklep" },
-  en: { lead: "Switch parts of the site on and off. A section that is off disappears from menus and footer and its pages answer 404.", sections: "Site sections", home: "Home page blocks", homeLead: "Order and visibility. A block that depends on a section that is off hides itself.", zodiac: "Zodiac signs", zodiacLead: "How signs are drawn in large places (Venus pages, profile, calculator). Small icons stay as lines.", line: "Line icons (SVG)", emblem: "Gilded emblems", mobile: "Mobile navigation", mobileLead: "App-like bottom icon bar, hamburger menu only, or each user chooses in their account.", bar: "Bottom icon bar", menu: "Hamburger menu only", choice: "User chooses (bar by default)", texts: "Texts", images: "Images", open: "Open", needs: "needs", off: "off", save: "Save order", up: "Up", down: "Down", shop: "shop" },
-  it: { lead: "Accendi e spegni le parti del sito. Una sezione spenta sparisce da menu e footer e le sue pagine rispondono 404.", sections: "Sezioni del sito", home: "Blocchi della home", homeLead: "Ordine e visibilità. Un blocco che dipende da una sezione spenta si nasconde da solo.", zodiac: "Segni zodiacali", zodiacLead: "Come disegnare i segni nei punti grandi (pagine Venere, profilo, calcolatore). Le icone piccole restano lineari.", line: "Icone lineari (SVG)", emblem: "Emblemi dorati", mobile: "Navigazione su mobile", mobileLead: "Barra di icone in basso come un'app, solo menu hamburger, o sceglie ogni utente nel suo account.", bar: "Barra di icone in basso", menu: "Solo menu hamburger", choice: "Sceglie l'utente (barra di default)", texts: "Testi", images: "Immagini", open: "Apri", needs: "richiede", off: "spenta", save: "Salva l'ordine", up: "Su", down: "Giù", shop: "shop" },
+  pl: { maint: "Tryb konserwacji", maintLead: "Odwiedzający widzą stronę „Wracamy wkrótce”; ty i zespół (zalogowani) widzicie stronę ze złotym paskiem i możecie pracować.", maintOn: "Strona w konserwacji", maintMsg: "Wiadomość (puste = domyślna)", maintSave: "Zapisz wiadomość", lead: "Włączaj i wyłączaj części strony. Wyłączona sekcja znika z menu i stopki, a jej strony zwracają 404.", sections: "Sekcje strony", home: "Bloki strony głównej", homeLead: "Kolejność i widoczność. Blok zależny od wyłączonej sekcji jest ukryty automatycznie.", zodiac: "Znaki zodiaku", zodiacLead: "Jak rysować znaki w dużych miejscach (strona Wenus, profil, kalkulator). Małe ikonki zostają liniowe.", line: "Ikony liniowe (SVG)", emblem: "Złote emblematy", mobile: "Nawigacja na telefonie", mobileLead: "Dolny pasek z ikonami jak w aplikacji, menu hamburger albo wybór użytkownika w koncie.", bar: "Dolny pasek ikon", menu: "Tylko menu hamburger", choice: "Wybiera użytkownik (domyślnie pasek)", texts: "Teksty", images: "Obrazy", open: "Otwórz", needs: "wymaga", off: "wyłączona", save: "Zapisz kolejność", up: "W górę", down: "W dół", shop: "sklep" },
+  en: { maint: "Maintenance mode", maintLead: "Visitors see a “Back soon” page; you and the team (signed in) see the site under a gold strip and keep working.", maintOn: "Site under maintenance", maintMsg: "Message (empty = default)", maintSave: "Save message", lead: "Switch parts of the site on and off. A section that is off disappears from menus and footer and its pages answer 404.", sections: "Site sections", home: "Home page blocks", homeLead: "Order and visibility. A block that depends on a section that is off hides itself.", zodiac: "Zodiac signs", zodiacLead: "How signs are drawn in large places (Venus pages, profile, calculator). Small icons stay as lines.", line: "Line icons (SVG)", emblem: "Gilded emblems", mobile: "Mobile navigation", mobileLead: "App-like bottom icon bar, hamburger menu only, or each user chooses in their account.", bar: "Bottom icon bar", menu: "Hamburger menu only", choice: "User chooses (bar by default)", texts: "Texts", images: "Images", open: "Open", needs: "needs", off: "off", save: "Save order", up: "Up", down: "Down", shop: "shop" },
+  it: { maint: "Modalità manutenzione", maintLead: "Chi visita vede la pagina “Torniamo presto”; tu e il team (con accesso) vedete il sito con una striscia dorata e lavorate normalmente.", maintOn: "Sito in manutenzione", maintMsg: "Messaggio (vuoto = predefinito)", maintSave: "Salva il messaggio", lead: "Accendi e spegni le parti del sito. Una sezione spenta sparisce da menu e footer e le sue pagine rispondono 404.", sections: "Sezioni del sito", home: "Blocchi della home", homeLead: "Ordine e visibilità. Un blocco che dipende da una sezione spenta si nasconde da solo.", zodiac: "Segni zodiacali", zodiacLead: "Come disegnare i segni nei punti grandi (pagine Venere, profilo, calcolatore). Le icone piccole restano lineari.", line: "Icone lineari (SVG)", emblem: "Emblemi dorati", mobile: "Navigazione su mobile", mobileLead: "Barra di icone in basso come un'app, solo menu hamburger, o sceglie ogni utente nel suo account.", bar: "Barra di icone in basso", menu: "Solo menu hamburger", choice: "Sceglie l'utente (barra di default)", texts: "Testi", images: "Immagini", open: "Apri", needs: "richiede", off: "spenta", save: "Salva l'ordine", up: "Su", down: "Giù", shop: "shop" },
 };
 export const sectionsLead = (locale: string) => L[(locale in L ? locale : "en") as keyof typeof L].lead;
 
@@ -60,7 +61,7 @@ function Switch({ on, onChange, disabled, label }: { on: boolean; onChange: (v: 
   );
 }
 
-export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }: { initial: { sections: Sections; home: HomeBlock[]; zodiacStyle: ZodiacStyle; mobileNav: "bar" | "menu" | "choice" }; shopEnabled: boolean; savedLabel: string; errorLabel: string }) {
+export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }: { initial: { sections: Sections; home: HomeBlock[]; zodiacStyle: ZodiacStyle; mobileNav: "bar" | "menu" | "choice"; maintenance: Maintenance }; shopEnabled: boolean; savedLabel: string; errorLabel: string }) {
   const locale = useLocale() as keyof typeof L;
   const t = L[locale] ?? L.en;
   const lang = (locale in L ? locale : "en") as "pl" | "en" | "it";
@@ -71,6 +72,7 @@ export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }
   const [home, setHome] = useState(initial.home);
   const [zodiac, setZodiac] = useState(initial.zodiacStyle);
   const [mobile, setMobile] = useState(initial.mobileNav);
+  const [maint, setMaint] = useState<Maintenance>(initial.maintenance);
   const homeDirty = JSON.stringify(home) !== JSON.stringify(initial.home);
 
   const save = (key: string, value: unknown, what: string) =>
@@ -94,6 +96,37 @@ export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }
 
   return (
     <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_420px]">
+      <Card title={t.maint} className={cn("xl:col-span-2", maint.enabled && "border-[#B08D57] bg-[#B08D57]/5")}>
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
+          <div className="flex items-start gap-4 lg:w-80">
+            <Switch
+              on={maint.enabled}
+              disabled={pending}
+              label={t.maintOn}
+              onChange={(v) => {
+                const next = { ...maint, enabled: v };
+                setMaint(next);
+                save("maintenance", next, t.maintOn);
+              }}
+            />
+            <div>
+              <p className="text-sm font-medium">{t.maintOn}</p>
+              <p className="mt-1 text-xs text-black/50 dark:text-white/50">{t.maintLead}</p>
+            </div>
+          </div>
+          <div className="grid flex-1 gap-3 sm:grid-cols-3">
+            {(["pl", "en", "it"] as const).map((l) => (
+              <label key={l} className="block">
+                <span className="mb-1 block text-[10px] font-medium tracking-[0.1em] text-black/50 uppercase dark:text-white/50">{t.maintMsg} · {l}</span>
+                <input value={maint[l] ?? ""} onChange={(e) => setMaint({ ...maint, [l]: e.target.value.slice(0, 200) })} className={inputClass} />
+              </label>
+            ))}
+            <button type="button" disabled={pending} onClick={() => save("maintenance", maint, t.maint)} className={cn(btnPrimary, "sm:col-span-3 sm:justify-self-start")}>
+              <Icon name="check" className="h-4 w-4" /> {t.maintSave}
+            </button>
+          </div>
+        </div>
+      </Card>
       <Card title={t.sections}>
         <ul className="-my-2 divide-y divide-black/5 dark:divide-white/10">
           {SECTION_KEYS.map((k) => {

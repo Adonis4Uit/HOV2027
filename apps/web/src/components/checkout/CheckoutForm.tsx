@@ -6,7 +6,8 @@ import { fieldClass, labelClass } from "@/components/auth/AuthShell";
 import { formatMoney, useBag } from "@/components/bag/BagProvider";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
-import { placeOrder } from "@/lib/actions/shop";
+import { checkDiscount, placeOrder } from "@/lib/actions/shop";
+import { useEffect } from "react";
 import { cn } from "@/lib/cn";
 import type { Payment, Shipping } from "@/lib/settings";
 
@@ -20,10 +21,39 @@ export function CheckoutForm({ shipping, payment, initial }: { shipping: Shippin
   const [pending, start] = useTransition();
   const [error, setError] = useState("");
   const [done, setDone] = useState<{ number: number; total: number } | null>(null);
+  const [code, setCode] = useState("");
+  const [applied, setApplied] = useState<{ code: string; kind: string; discount: number } | null>(null);
+  const [codeMsg, setCodeMsg] = useState("");
+  const [checking, startCheck] = useTransition();
+
+  // A code from a referral link (?ref=…) or ?code=… waits here, ready to apply.
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("hov.code");
+      if (saved) setCode(saved);
+    } catch {
+      /* storage blocked */
+    }
+  }, []);
 
   const subtotal = items.reduce((s, i) => s + itemPrice(i), 0);
   const rate = priceOf;
-  const ship = method === "pickup" || subtotal >= rate(shipping.free_over) ? 0 : rate(method === "eu" ? shipping.eu : shipping.pl);
+  const ship = applied?.kind === "shipping" || method === "pickup" || subtotal >= rate(shipping.free_over) ? 0 : rate(method === "eu" ? shipping.eu : shipping.pl);
+  const discount = applied && applied.kind !== "shipping" ? Math.min(applied.discount, subtotal) : 0;
+  const total = Math.max(subtotal - discount, 0) + ship;
+  const apply = () =>
+    startCheck(async () => {
+      setCodeMsg("");
+      if (!code.trim()) return;
+      const r = await checkDiscount(code, items.map((i) => i.id), currency);
+      if (r.ok) {
+        setApplied({ code: r.code, kind: r.kind, discount: r.discount });
+        setCodeMsg(t("code.applied"));
+      } else {
+        setApplied(null);
+        setCodeMsg(t(`code.errors.${["invalid", "expired", "not_started", "used_up", "already_used", "first_order", "min_subtotal", "own_code", "auth_required"].includes(r.error) ? r.error : "invalid"}`));
+      }
+    });
   const money = (n: number) => formatMoney(n, currency, locale);
 
   if (done)
@@ -69,11 +99,20 @@ export function CheckoutForm({ shipping, payment, initial }: { shipping: Shippin
             currency,
             notes: s("notes"),
             address: { name: s("name"), phone: s("phone"), line1: s("line1"), line2: s("line2"), city: s("city"), postcode: s("postcode"), country: s("country") },
+            code: applied?.code,
           });
           if (r.ok) {
-            setDone({ number: r.number, total: subtotal + ship });
+            setDone({ number: r.number, total });
             clear();
-          } else setError(t(`errors.${r.error}`));
+            try {
+              localStorage.removeItem("hov.code");
+            } catch {
+              /* storage blocked */
+            }
+          } else if (r.error.startsWith("code_")) {
+            setApplied(null);
+            setError(t(`code.errors.${r.error.slice(5)}`));
+          } else setError(t(`errors.${["auth", "unavailable", "closed", "empty"].includes(r.error) ? r.error : "generic"}`));
         });
       }}
     >
@@ -125,10 +164,19 @@ export function CheckoutForm({ shipping, payment, initial }: { shipping: Shippin
             </li>
           ))}
         </ul>
+        <div className="mt-4 border-t border-hairline pt-4">
+          <span className={labelClass}>{t("code.label")}</span>
+          <div className="mt-2 flex gap-2">
+            <input value={code} onChange={(e) => { setCode(e.target.value.toUpperCase()); setApplied(null); setCodeMsg(""); }} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); apply(); } }} placeholder="VENUS-10" className="h-11 min-w-0 flex-1 border border-hairline bg-transparent px-3 font-mono text-sm tracking-wider uppercase focus:border-gold focus:outline-none" />
+            <button type="button" onClick={apply} disabled={checking || !code.trim()} className="h-11 shrink-0 border border-ink px-4 text-[10px] tracking-[0.2em] uppercase transition-colors hover:bg-ink hover:text-bg disabled:opacity-40">{checking ? "…" : t("code.apply")}</button>
+          </div>
+          {codeMsg && <p className={cn("mt-2 text-xs", applied ? "text-gold" : "text-red-700 dark:text-red-300")}>{codeMsg}</p>}
+        </div>
         <dl className="mt-4 space-y-2 border-t border-hairline pt-4 text-sm">
           <div className="flex justify-between"><dt className="text-muted">{t("subtotal")}</dt><dd className="font-mono">{money(subtotal)}</dd></div>
+          {discount > 0 && <div className="flex justify-between text-plum dark:text-gold"><dt>{t("code.discount")} · <span className="font-mono">{applied?.code}</span></dt><dd className="font-mono">−{money(discount)}</dd></div>}
           <div className="flex justify-between"><dt className="text-muted">{t("shipping")}</dt><dd className="font-mono">{ship ? money(ship) : t("free")}</dd></div>
-          <div className="flex justify-between border-t border-hairline pt-3 text-base"><dt>{t("total")}</dt><dd className="font-mono">{money(subtotal + ship)}</dd></div>
+          <div className="flex justify-between border-t border-hairline pt-3 text-base"><dt>{t("total")}</dt><dd className="font-mono">{money(total)}</dd></div>
         </dl>
         {error && <p role="alert" className="mt-4 border-l-2 border-red-700 pl-3 text-sm text-red-800 dark:text-red-300">{error}</p>}
         <button type="submit" disabled={pending} className="mt-6 inline-flex h-14 w-full items-center justify-center gap-3 bg-ink text-[11px] tracking-[0.28em] text-bg uppercase transition-colors hover:bg-plum disabled:opacity-50">

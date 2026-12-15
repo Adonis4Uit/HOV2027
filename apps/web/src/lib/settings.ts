@@ -8,6 +8,7 @@ export type ReadingPrices = Record<ReadingKind, { PLN: number; EUR: number }>;
 export type Shipping = { pl: number; eu: number; free_over: number };
 export type Contact = { email: string; phone: string; address: string; instagram: string; pinterest: string; tiktok: string; facebook: string };
 export type Fx = { mode: "auto" | "manual"; eur_pln: number; source: string; updated_at: string | null };
+export type Maintenance = { enabled: boolean; pl?: string; en?: string; it?: string };
 export type Payment = { iban: string; holder: string; blik_phone: string; note: string };
 
 export type SiteSettings = {
@@ -27,6 +28,7 @@ export type SiteSettings = {
   home: HomeBlock[];
   zodiacStyle: ZodiacStyle;
   mobileNav: "bar" | "menu" | "choice";
+  maintenance: Maintenance;
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -50,6 +52,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   home: HOME_DEFAULT,
   zodiacStyle: "line",
   mobileNav: "choice",
+  maintenance: { enabled: false },
   contact: { email: "hello@houseofvenus.pl", phone: "", address: "Kraków, Polska", instagram: "", pinterest: "", tiktok: "", facebook: "" },
 };
 
@@ -76,6 +79,7 @@ export async function getSettings(): Promise<SiteSettings> {
       home: normalizeHome(m.home_blocks),
       zodiacStyle: m.zodiac_style === "emblem" ? "emblem" : "line",
       mobileNav: (["bar", "menu", "choice"] as const).find((x) => x === m.mobile_nav) ?? "choice",
+      maintenance: { ...((m.maintenance as Maintenance) ?? {}), enabled: (m.maintenance as Maintenance | undefined)?.enabled === true },
     };
   } catch {
     return DEFAULT_SETTINGS;

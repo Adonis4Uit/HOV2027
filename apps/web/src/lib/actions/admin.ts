@@ -28,7 +28,7 @@ const slugify = (s: string) =>
 export async function setSetting(key: string, value: unknown): Promise<Result> {
   const g = await guard("settings");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav"];
+  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral"];
   if (!allowed.includes(key)) return { ok: false, error: "key" };
   const { error } = await g.supabase.from("site_settings").upsert({ key, value });
   if (error) return { ok: false, error: error.message };
@@ -51,6 +51,7 @@ export type ProductInput = {
   id?: string; slug?: string; title: string; maker: string; origin: string; year: number | null; era: string; category: string; size: string;
   price: number; price_eur: number | null; fabric: string; color: string; condition: string; measurements: string; venus: string[];
   tone: string; note: string; images: string[]; status: string; is_new: boolean; sort: number;
+  sale_price?: number | null; sale_price_eur?: number | null; sale_ends_at?: string | null;
 };
 
 export async function saveProduct(p: ProductInput): Promise<Result> {
@@ -79,6 +80,9 @@ export async function saveProduct(p: ProductInput): Promise<Result> {
     status: ["draft", "available", "reserved", "sold"].includes(p.status) ? p.status : "draft",
     is_new: !!p.is_new,
     sort: Number.isFinite(p.sort) ? Math.round(p.sort) : 0,
+    sale_price: p.sale_price != null && Number(p.sale_price) > 0 && Number(p.sale_price) < Number(p.price) ? Math.round(Number(p.sale_price) * 100) / 100 : null,
+    sale_price_eur: p.sale_price != null && p.sale_price_eur != null && Number(p.sale_price_eur) > 0 ? Math.round(Number(p.sale_price_eur) * 100) / 100 : null,
+    sale_ends_at: p.sale_price != null && p.sale_ends_at && !Number.isNaN(Date.parse(p.sale_ends_at)) ? new Date(p.sale_ends_at).toISOString() : null,
   };
   const q = p.id ? g.supabase.from("products").update(row).eq("id", p.id).select("id").single() : g.supabase.from("products").insert(row).select("id").single();
   const { data, error } = await q;
@@ -332,4 +336,47 @@ export async function listMediaLibrary(): Promise<{ ok: true; items: { url: stri
   if (error) return { ok: false, error: error.message };
   const base = supabase.storage.from("media");
   return { ok: true, items: (data ?? []).map((r: { name: string; created_at: string }) => ({ name: r.name, created_at: r.created_at, url: base.getPublicUrl(r.name).data.publicUrl })) };
+}
+
+// Discount codes ------------------
+export type DiscountInput = {
+  id?: string; code: string; kind: "percent" | "fixed" | "shipping"; value: number; min_subtotal: number;
+  starts_at: string | null; ends_at: string | null; max_uses: number | null; per_user: number; first_order_only: boolean; active: boolean; note: string;
+};
+
+export async function saveDiscount(d: DiscountInput): Promise<Result> {
+  const g = await guard("discounts");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const code = String(d.code ?? "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 32);
+  if (code.length < 3) return { ok: false, error: "code" };
+  const kind = (["percent", "fixed", "shipping"] as const).includes(d.kind) ? d.kind : "percent";
+  const value = Math.max(0, Number(d.value) || 0);
+  if (kind === "percent" && (value <= 0 || value > 100)) return { ok: false, error: "value" };
+  if (kind === "fixed" && value <= 0) return { ok: false, error: "value" };
+  const date = (v: string | null) => (v && !Number.isNaN(Date.parse(v)) ? new Date(v).toISOString() : null);
+  const row = {
+    code,
+    kind,
+    value: kind === "shipping" ? 0 : value,
+    min_subtotal: Math.max(0, Number(d.min_subtotal) || 0),
+    starts_at: date(d.starts_at),
+    ends_at: date(d.ends_at),
+    max_uses: d.max_uses && d.max_uses > 0 ? Math.round(d.max_uses) : null,
+    per_user: Math.max(1, Math.round(Number(d.per_user) || 1)),
+    first_order_only: !!d.first_order_only,
+    active: !!d.active,
+    note: str(d.note, 300) || null,
+  };
+  const q = d.id ? g.supabase.from("discount_codes").update(row).eq("id", d.id) : g.supabase.from("discount_codes").insert(row);
+  const { error } = await q;
+  if (error) return { ok: false, error: error.code === "23505" ? "exists" : error.message };
+  return { ok: true };
+}
+
+export async function deleteDiscount(id: string): Promise<Result> {
+  const g = await guard("discounts");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const { error } = await g.supabase.from("discount_codes").delete().eq("id", id);
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
 }

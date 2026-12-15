@@ -189,3 +189,8 @@ html:not(.js) .hov-draw { stroke-dashoffset: 0; }
 @media (max-width: 767px) {
   html[data-bottombar] body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
 }
+
+/* Sale: a light sweep across the tag and the shop chip. */
+@keyframes hov-shine { 0% { transform: translateX(-120%) skewX(-20deg); } 60%, 100% { transform: translateX(220%) skewX(-20deg); } }
+.hov-sale-tag::after, .hov-sale-chip::after { content: ""; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation: hov-shine 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .hov-sale-tag::after, .hov-sale-chip::after { animation: none; display: none; } }

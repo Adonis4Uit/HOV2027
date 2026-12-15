@@ -2,6 +2,7 @@ import { getOracleHelpers } from "@/lib/oracle";
 import Image from "next/image";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Panel, StatusBadge } from "@/components/account/ui";
+import { ReferralCard } from "@/components/account/ReferralCard";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { getSiteImages, ph } from "@/lib/site-media";
@@ -48,6 +49,7 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
           <span className="flex items-center gap-3 text-[11px] tracking-[0.24em] uppercase">{t("overview.adminCta")} <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
         </Link>
       )}
+      <div className="xl:col-span-2"><ReferralCard /></div>
       <Panel title={t("overview.astro")} className="xl:col-span-2" action={<Link href="/account/profile" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{birth ? t("edit") : t("overview.setUp")}</Link>}>
         {birth && venus ? (
           <div className="grid grid-cols-1 gap-8 md:grid-cols-[180px_1fr_160px] md:items-center">

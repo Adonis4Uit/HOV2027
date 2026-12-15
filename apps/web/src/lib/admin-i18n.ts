@@ -2,7 +2,7 @@
 const it = {
   brand: "Studio",
   backToSite: "Torna al sito",
-  nav: { overview: "Panoramica", site: "Editor del sito", sections: "Sezioni e moduli", categories: "Categorie", content: "Testi", media: "Immagini", oracle: "Oracolo", pages: "Pagine", products: "Capi", orders: "Ordini", readings: "Letture", users: "Utenti", journal: "Journal", newsletter: "Newsletter", settings: "Impostazioni" },
+  nav: { overview: "Panoramica", site: "Editor del sito", sections: "Sezioni e moduli", discounts: "Sconti e referral", emails: "Email", guides: "Guide", categories: "Categorie", content: "Testi", media: "Immagini", oracle: "Oracolo", pages: "Pagine", products: "Capi", orders: "Ordini", readings: "Letture", users: "Utenti", journal: "Journal", newsletter: "Newsletter", settings: "Impostazioni" },
   roles: { customer: "Venus User", moderator: "Moderatore", editor: "Redattore", shop_manager: "Shop manager", astrologer: "Astrologa", admin: "Admin" },
   roleHelp: {
     customer: "Cliente del sito: ordini, profilo, letture.",
@@ -74,7 +74,7 @@ type Dict = typeof it;
 const en: Dict = {
   brand: "Studio",
   backToSite: "Back to site",
-  nav: { overview: "Overview", site: "Site editor", sections: "Sections & modules", categories: "Categories", content: "Texts", media: "Images", oracle: "Oracle", pages: "Pages", products: "Pieces", orders: "Orders", readings: "Readings", users: "Users", journal: "Journal", newsletter: "Newsletter", settings: "Settings" },
+  nav: { overview: "Overview", site: "Site editor", sections: "Sections & modules", discounts: "Discounts & referrals", emails: "E-mails", guides: "Guides", categories: "Categories", content: "Texts", media: "Images", oracle: "Oracle", pages: "Pages", products: "Pieces", orders: "Orders", readings: "Readings", users: "Users", journal: "Journal", newsletter: "Newsletter", settings: "Settings" },
   roles: { customer: "Venus User", moderator: "Moderator", editor: "Editor", shop_manager: "Shop manager", astrologer: "Astrologer", admin: "Admin" },
   roleHelp: {
     customer: "Site customer: orders, profile, readings.",
@@ -144,7 +144,7 @@ const en: Dict = {
 const pl: Dict = {
   brand: "Studio",
   backToSite: "Wróć do strony",
-  nav: { overview: "Podsumowanie", site: "Edytor strony", sections: "Sekcje i moduły", categories: "Kategorie", content: "Teksty", media: "Obrazy", oracle: "Wyrocznia", pages: "Strony", products: "Rzeczy", orders: "Zamówienia", readings: "Odczyty", users: "Użytkownicy", journal: "Journal", newsletter: "Newsletter", settings: "Ustawienia" },
+  nav: { overview: "Podsumowanie", site: "Edytor strony", sections: "Sekcje i moduły", discounts: "Rabaty i polecenia", emails: "E-maile", guides: "Poradniki", categories: "Kategorie", content: "Teksty", media: "Obrazy", oracle: "Wyrocznia", pages: "Strony", products: "Rzeczy", orders: "Zamówienia", readings: "Odczyty", users: "Użytkownicy", journal: "Journal", newsletter: "Newsletter", settings: "Ustawienia" },
   roles: { customer: "Venus User", moderator: "Moderator", editor: "Redaktorka", shop_manager: "Shop manager", astrologer: "Astrolożka", admin: "Admin" },
   roleHelp: {
     customer: "Klientka strony: zamówienia, profil, odczyty.",
@@ -222,6 +222,7 @@ export const ACCESS: Record<string, AppRole[]> = {
   overview: ["moderator", "editor", "shop_manager", "astrologer", "admin"],
   products: ["shop_manager", "admin"],
   categories: ["shop_manager", "admin"],
+  discounts: ["shop_manager", "admin"],
   orders: ["shop_manager", "moderator", "admin"],
   readings: ["astrologer", "moderator", "admin"],
   users: ["moderator", "admin"],
@@ -234,5 +235,7 @@ export const ACCESS: Record<string, AppRole[]> = {
   sections: ["admin"],
   newsletter: ["moderator", "admin"],
   settings: ["admin"],
+  emails: ["admin", "moderator", "shop_manager"],
+  guides: ["moderator", "editor", "shop_manager", "astrologer", "admin"],
 };
 export const can = (role: string | null | undefined, section: keyof typeof ACCESS) => !!role && (ACCESS[section] as string[]).includes(role);

@@ -151,7 +151,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
           </div>
           <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-14 lg:grid-cols-4">
             {pieces.map((p) => (
-              <ProductCard key={p.slug} product={p} price={fmt.format(p.price)} signsIn={signsIn} labels={labels} />
+              <ProductCard key={p.slug} product={p} price={fmt.format(p.price)} was={p.onSale && p.was ? fmt.format(p.was) : undefined} signsIn={signsIn} labels={labels} />
             ))}
           </div>
         </section>

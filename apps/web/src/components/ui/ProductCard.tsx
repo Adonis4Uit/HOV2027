@@ -18,6 +18,7 @@ export type ProductCardLabels = {
 export function ProductCard({
   product: p,
   price,
+  was,
   signsIn,
   labels,
   priority,
@@ -25,6 +26,8 @@ export function ProductCard({
 }: {
   product: Product;
   price: string;
+  /** Original price, formatted, when the piece is on sale. */
+  was?: string;
   signsIn: Record<string, string>;
   labels: ProductCardLabels;
   priority?: boolean;
@@ -32,6 +35,7 @@ export function ProductCard({
 }) {
   const image = productImage(p);
   const sign = p.venus[0]!;
+  const off = p.onSale && p.was ? Math.round((1 - p.price / p.was) * 100) : 0;
   return (
     <Link href={`/shop/${p.slug}`} className={cn("group block", className)} data-cursor="view">
       <div className="relative overflow-hidden" data-reveal="curtain">
@@ -64,9 +68,15 @@ export function ProductCard({
           {/* Narrow cards on phones keep only the glyph, so the badge never runs into the 1 of 1 label. */}
           <span className="sr-only sm:not-sr-only">{labels.forVenus.replace("{sign}", signsIn[sign] ?? sign)}</span>
         </span>
-        <span className="absolute top-3 right-3 font-mono text-[10px] tracking-widest text-white/85 uppercase mix-blend-difference">
-          {p.sold ? labels.sold : p.isNew ? labels.isNew : labels.oneOfOne}
-        </span>
+        {off > 0 && !p.sold ? (
+          <span className="hov-sale-tag absolute top-3 right-3 overflow-hidden bg-plum px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-white shadow-lg">
+            −{off}%
+          </span>
+        ) : (
+          <span className="absolute top-3 right-3 font-mono text-[10px] tracking-widest text-white/85 uppercase mix-blend-difference">
+            {p.sold ? labels.sold : p.isNew ? labels.isNew : labels.oneOfOne}
+          </span>
+        )}
         {/* Why it resonates: slides up on hover. */}
         <div className="absolute inset-x-0 bottom-0 translate-y-full bg-bg/92 p-4 backdrop-blur-sm transition-transform duration-700 ease-[var(--hov-ease)] group-hover:translate-y-0">
           <p className="font-display text-[15px] leading-snug text-ink italic">{p.note}</p>
@@ -79,7 +89,10 @@ export function ProductCard({
           </p>
           <h3 className="mt-1 font-display text-lg leading-snug">{p.title}</h3>
         </div>
-        <p className={cn("font-mono text-xs whitespace-nowrap", p.sold && "text-muted line-through")}>{price}</p>
+        <p className={cn("flex flex-col items-end font-mono text-xs whitespace-nowrap", p.sold && "text-muted line-through")}>
+          <span className={cn(off > 0 && !p.sold && "font-semibold text-plum dark:text-gold")}>{price}</span>
+          {off > 0 && !p.sold && was && <span className="text-[10px] text-muted line-through">{was}</span>}
+        </p>
       </div>
     </Link>
   );

@@ -467,7 +467,9 @@
       "photosSoon": "Foto in arrivo",
       "venusIn": "Venere in {sign}",
       "photoCredit": "Foto di <who>{name}</who> su <site>Unsplash</site>",
-      "zoom": "Ingrandisci"
+      "zoom": "Ingrandisci",
+      "saleLabel": "Prezzo speciale",
+      "saleEnds": "finisce tra"
     },
     "closed": {
       "kicker": "La boutique",
@@ -480,7 +482,8 @@
     "sortYoung": "Epoca più recente",
     "searchPh": "Cerca tessuto, colore, città…",
     "price": "Prezzo",
-    "onlyNew": "Solo novità"
+    "onlyNew": "Solo novità",
+    "sale": "Saldi"
   },
   "Guide": {
     "metaTitle": "La guida di Venere · Dodici Veneri, dodici guardaroba",
@@ -848,6 +851,16 @@
         "limit": "Puoi salvare fino a 40 date.",
         "save": "Impossibile salvare. Riprova."
       }
+    },
+    "referral": {
+      "kicker": "Invita le amiche",
+      "title": "Regala il {friend}%, ricevi il {owner}%.",
+      "lead": "Condividi il tuo codice: le tue amiche hanno il {friend}% sul primo capo, e tu ricevi un codice del {owner}% quando il loro ordine è pagato.",
+      "copy": "Copia",
+      "copied": "Copiato",
+      "copyLink": "Copia il link",
+      "friends": "Amiche arrivate con il tuo codice: {n}",
+      "rewards": "I tuoi codici premio"
     }
   },
   "Checkout": {
@@ -912,6 +925,23 @@
       "closed": "La boutique ha appena chiuso. Riprova più tardi.",
       "empty": "La tua borsa è vuota.",
       "generic": "Qualcosa è andato storto. Riprova."
+    },
+    "code": {
+      "label": "Codice sconto o invito",
+      "apply": "Applica",
+      "applied": "Codice applicato.",
+      "discount": "Sconto",
+      "errors": {
+        "invalid": "Questo codice non esiste o non è più attivo.",
+        "expired": "Questo codice è scaduto.",
+        "not_started": "Questo codice non è ancora attivo.",
+        "used_up": "Questo codice è esaurito.",
+        "already_used": "Hai già usato questo codice.",
+        "first_order": "Questo codice vale solo per il primo ordine.",
+        "min_subtotal": "Il carrello non raggiunge il minimo per questo codice.",
+        "own_code": "Non puoi usare il tuo codice invito.",
+        "auth_required": "Accedi per usare un codice."
+      }
     }
   },
   "Readings": {
@@ -1324,5 +1354,12 @@
     "meText": "Salva una volta i dati di nascita: passaporto, Matrice e numeri si compilano da soli ovunque.",
     "meCta": "Apri il mio profilo",
     "guestCta": "Crea un account"
+  },
+  "Maintenance": {
+    "title": "House of Venus · Torniamo presto",
+    "lead": "Stiamo riordinando il guardaroba. La casa riapre prestissimo.",
+    "strip": "Manutenzione attiva: chi visita vede la pagina di chiusura",
+    "staff": "Accesso team",
+    "manage": "Disattiva"
   }
 }

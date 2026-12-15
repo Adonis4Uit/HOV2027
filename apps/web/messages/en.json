@@ -467,7 +467,9 @@
       "photosSoon": "Photos coming soon",
       "venusIn": "Venus in {sign}",
       "photoCredit": "Photo by <who>{name}</who> on <site>Unsplash</site>",
-      "zoom": "Zoom"
+      "zoom": "Zoom",
+      "saleLabel": "Special price",
+      "saleEnds": "ends in"
     },
     "closed": {
       "kicker": "The boutique",
@@ -480,7 +482,8 @@
     "sortYoung": "Newest era",
     "searchPh": "Search fabric, colour, city…",
     "price": "Price",
-    "onlyNew": "New only"
+    "onlyNew": "New only",
+    "sale": "Sale"
   },
   "Guide": {
     "metaTitle": "The Venus guide · Twelve Venuses, twelve wardrobes",
@@ -848,6 +851,16 @@
         "limit": "You can keep up to 40 dates.",
         "save": "Could not save. Try again."
       }
+    },
+    "referral": {
+      "kicker": "Invite friends",
+      "title": "Give {friend}%, receive {owner}%.",
+      "lead": "Share your code: your friends get {friend}% off their first piece, and you receive a {owner}% code when their order is paid.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyLink": "Copy the link",
+      "friends": "Friends who joined with your code: {n}",
+      "rewards": "Your reward codes"
     }
   },
   "Checkout": {
@@ -912,6 +925,23 @@
       "closed": "The boutique has just closed. Try again later.",
       "empty": "Your bag is empty.",
       "generic": "Something went wrong. Try again."
+    },
+    "code": {
+      "label": "Discount or invite code",
+      "apply": "Apply",
+      "applied": "Code applied.",
+      "discount": "Discount",
+      "errors": {
+        "invalid": "This code doesn't exist or is no longer active.",
+        "expired": "This code has expired.",
+        "not_started": "This code isn't active yet.",
+        "used_up": "This code has been used up.",
+        "already_used": "You've already used this code.",
+        "first_order": "This code is for a first order only.",
+        "min_subtotal": "Your bag doesn't reach the minimum for this code.",
+        "own_code": "You can't use your own invite code.",
+        "auth_required": "Sign in to use a code."
+      }
     }
   },
   "Readings": {
@@ -1324,5 +1354,12 @@
     "meText": "Save your birth data once: the passport, the Matrix and the numbers fill themselves in everywhere.",
     "meCta": "Open my profile",
     "guestCta": "Create an account"
+  },
+  "Maintenance": {
+    "title": "House of Venus · Back soon",
+    "lead": "We are rearranging the wardrobe. The house reopens very soon.",
+    "strip": "Maintenance mode: visitors see the closed page",
+    "staff": "Team sign-in",
+    "manage": "Turn off"
   }
 }
