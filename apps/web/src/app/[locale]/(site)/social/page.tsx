@@ -7,7 +7,7 @@ import { SocialFeed } from "@/components/social/SocialFeed";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { getSettings, sectionOn } from "@/lib/settings";
 import { getSiteImages } from "@/lib/site-media";
-import { getFeed, getSocialSettings, socialProfiles, type SocialBlock } from "@/lib/social";
+import { getFeed, getSocialSettings, igEmbed, socialProfiles, type SocialBlock } from "@/lib/social";
 import { TikTokLive } from "@/components/social/TikTokLive";
 import { InstagramLive } from "@/components/social/InstagramLive";
 import { Fragment } from "react";
@@ -58,7 +58,7 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
     liveIg:
       cfg.instagramEmbed && cfg.sources.instagram && insta ? (
         <section className="mx-auto max-w-[1440px] px-6 pt-10 md:pt-14">
-          <InstagramLive handle={insta.handle} url={insta.url} labels={{ title: t("igTitle"), lead: t("igLead"), load: t("igLoad"), note: t("igNote"), open: t("igOpen") }} />
+          <InstagramLive handle={insta.handle} url={insta.url} embeds={posts.map((p) => igEmbed(p)).filter((x): x is string => !!x)} labels={{ title: t("igTitle"), lead: t("igLead"), load: t("igLoad"), note: t("igNote"), open: t("igOpen"), empty: t("igEmpty") }} />
         </section>
       ) : null,
     feed: (

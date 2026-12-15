@@ -90,7 +90,7 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
   const here = tabs.findIndex((x) => x.match(path));
   const activeIndex = pending ?? here;
   return (
-    <nav aria-label={t("menu")} className="hov-bottombar fixed inset-x-0 bottom-0 z-[45] border-t border-hairline bg-bg/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 md:hidden">
+    <nav aria-label={t("menu")} className="hov-bottombar fixed inset-x-0 bottom-0 z-[45] border-t border-hairline bg-bg pb-[env(safe-area-inset-bottom)] md:hidden">
       <ul className="relative mx-auto grid h-16 max-w-md grid-cols-5">
         {/* One indicator that glides from tab to tab. */}
         <li aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/5 transition-transform duration-500 ease-[cubic-bezier(.2,.9,.25,1.15)]" style={{ transform: `translateX(${Math.max(activeIndex, 0) * 100}%)`, opacity: activeIndex < 0 ? 0 : 1 }}>
@@ -103,6 +103,7 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
             <li key={x.href} className="relative">
               <Link
                 href={x.href === "#account" ? "/login" : x.href}
+                prefetch={x.href === "#account" ? false : true}
                 onClick={(e) => {
                   if (x.href === "#account") {
                     e.preventDefault();

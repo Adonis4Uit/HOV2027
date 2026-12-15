@@ -43,7 +43,7 @@ export function PiecesRail({ pieces, prices, was, signsIn, labels, extras, hint,
   const go = (d: number) => ref.current?.scrollBy({ left: d * ref.current.clientWidth * 0.8, behavior: "smooth" });
   return (
     <div>
-      <div ref={ref} className="hov-noscrollbar flex cursor-grab snap-x snap-mandatory gap-5 overflow-x-auto pb-6 active:cursor-grabbing" data-lenis-prevent-horizontal>
+      <div ref={ref} className="hov-noscrollbar flex cursor-grab snap-x snap-mandatory gap-5 overflow-x-auto pb-6 active:cursor-grabbing" data-lenis-prevent-horizontal data-no-arrows data-own-drag>
         {pieces.map((x) => (
           <div key={x.slug} className="w-[68vw] shrink-0 snap-start sm:w-[42vw] md:w-[30vw] lg:w-[23vw]">
             <ProductCard product={x} price={prices[x.slug] ?? ""} was={was[x.slug]} signsIn={signsIn} labels={labels} mine={mine && x.venus.includes(mine as never) && !x.sold ? { label: forYou, rank: x.venus[0] === mine ? 1 : 2 } : null} />

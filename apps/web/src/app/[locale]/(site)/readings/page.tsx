@@ -16,12 +16,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: `${t("metaTitle")} · House of Venus`, description: t("lead") };
 }
 
-export default async function ReadingsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ kind?: string }> }) {
+export const revalidate = 300;
+
+/** Static (cached) page: the chosen reading (?kind=) is read in the browser by ReadingOrder. */
+export default async function ReadingsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   if (!(await sectionOn("readings"))) notFound();
   const { arcanum } = await getOracleHelpers();
-  const { kind } = await searchParams;
   const t = await getTranslations("Readings");
   const fmt = await getFormatter();
   const s = await getSettings();
@@ -42,7 +44,7 @@ export default async function ReadingsPage({ params, searchParams }: { params: P
         </div>} />
       <section className="mx-auto max-w-[1440px] px-6">
         <Suspense>
-          <ReadingOrder prices={s.readingPrices} payment={s.payment} money={money} initialKind={(["matrix", "astral", "numerology", "complete"].includes(kind ?? "") ? kind : "complete") as ReadingKind} />
+          <ReadingOrder prices={s.readingPrices} payment={s.payment} money={money} initialKind="complete" />
         </Suspense>
       </section>
     </>

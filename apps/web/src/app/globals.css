@@ -19,7 +19,8 @@
 
 :root { --hov-header-h: 68px; }
 html { background: var(--hov-bg); color: var(--hov-ink); scroll-padding-top: var(--hov-header-h); }
-body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+html, body { overflow-x: clip; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--hov-gold); color: var(--hov-bg); }
 .font-display { font-optical-sizing: auto; }
 
@@ -94,8 +95,10 @@ html.lenis, html.lenis body { height: auto; }
 /* On the page's first child, so it plays when the real page replaces the loading shell, not on the shell. */
 .hov-page > * { animation: hov-page-in .7s var(--hov-ease) backwards; }
 /* Phones and tablets: pages slide in like an app, from the side the visitor came from (NavMotion). */
-@keyframes hov-page-fwd { from { opacity: 0; transform: translateX(44px); } }
-@keyframes hov-page-back { from { opacity: 0; transform: translateX(-44px); } }
+/* No sideways movement: content wider than the screen makes Android Chrome grow its viewport for a moment,
+   which pushes the fixed bottom bar off screen. Depth (scale) suggests the direction instead. */
+@keyframes hov-page-fwd { from { opacity: 0; transform: scale(.975); transform-origin: 100% 0; } }
+@keyframes hov-page-back { from { opacity: 0; transform: scale(.975); transform-origin: 0 0; } }
 @media (max-width: 1023px) {
   html[data-navdir="fwd"] .hov-page > * { animation: hov-page-fwd .5s cubic-bezier(.2, .8, .2, 1) backwards; }
   html[data-navdir="back"] .hov-page > * { animation: hov-page-back .5s cubic-bezier(.2, .8, .2, 1) backwards; }
@@ -269,8 +272,8 @@ html[data-bottombar] .hov-dock { bottom: calc(5rem + env(safe-area-inset-bottom)
 @keyframes hov-spark { from { opacity: 1; transform: rotate(var(--a)) translateX(0); } to { opacity: 0; transform: rotate(var(--a)) translateX(16px); } }
 .hov-shine::after { content: ""; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); animation: hov-shine 3.4s ease-in-out infinite; pointer-events: none; }
 /* Navigation veil: the Venus orb between header and bottom bar while the next page arrives (NavMotion). */
-.hov-veil { position: fixed; inset: 0; z-index: 44; display: flex; align-items: center; justify-content: center; background: var(--color-bg); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .32s var(--hov-ease), visibility 0s .32s; }
-.hov-veil[data-on] { opacity: 1; visibility: visible; transition: opacity .16s ease-out, visibility 0s; }
+.hov-veil { position: fixed; inset: 0; z-index: 44; display: flex; align-items: center; justify-content: center; background: var(--color-bg); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .22s ease-out, visibility 0s .22s; }
+.hov-veil[data-on] { opacity: 1; visibility: visible; transition: opacity .14s ease-out, visibility 0s; }
 .hov-veil__orb { position: relative; width: 6rem; height: 6rem; transform: scale(.86); opacity: 0; transition: transform .45s var(--hov-ease), opacity .3s; }
 .hov-veil[data-on] .hov-veil__orb { transform: scale(1); opacity: 1; transition-delay: .06s; }
 @media (prefers-reduced-motion: reduce) { .hov-veil, .hov-veil__orb { transition: none; } }

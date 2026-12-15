@@ -64,6 +64,13 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
     setTime(p.time);
     setCity(p.city);
   });
+  // The page is cached: a link like /readings?kind=matrix#order picks its reading here.
+  useEffect(() => {
+    if (single) return;
+    const k = new URLSearchParams(location.search).get("kind");
+    if (k && (READING_KINDS as string[]).includes(k)) setKind(k as ReadingKind);
+    if (location.hash === "#order") setTimeout(() => toTop(panel.current), 350);
+  }, [single]);
   const needsPlace = kind === "astral" || kind === "complete";
   const price = (k: ReadingKind) => money[`${k}-${currency}`] ?? "";
 

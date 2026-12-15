@@ -56,7 +56,7 @@ const T = {
   bProfiles: { pl: "Profile", en: "Profiles", it: "Profili" },
   bLive: { pl: "TikTok na żywo", en: "Live TikTok", it: "TikTok dal vivo" },
   bLiveIg: { pl: "Instagram na żywo", en: "Live Instagram", it: "Instagram dal vivo" },
-  liveIg: { pl: "Instagram na żywo na /social (oficjalne osadzenie profilu, bez konta Creator)", en: "Live Instagram on /social (official profile embed, no Creator account needed)", it: "Instagram dal vivo su /social (incorporamento ufficiale del profilo, senza account Creator)" },
+  liveIg: { pl: "Instagram na /social: posty dodane linkiem, pokazane oficjalnym oknem Instagrama (bez konta Creator)", en: "Instagram on /social: posts added by link, shown in Instagram's official frame (no Creator account needed)", it: "Instagram su /social: i post aggiunti con il link, mostrati nel riquadro ufficiale di Instagram (senza account Creator)" },
   bFeed: { pl: "Ostatnie posty", en: "Latest posts", it: "Ultimi post" },
   bTag: { pl: "Oznacz nas", en: "Tag us", it: "Taggaci" },
   sync: { pl: "Automatyczny Instagram", en: "Automatic Instagram", it: "Instagram automatico" },

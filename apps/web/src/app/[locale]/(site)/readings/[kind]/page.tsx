@@ -12,6 +12,11 @@ import { getSiteImages, getUiMedia } from "@/lib/site-media";
 
 const isKind = (k: string): k is ReadingKind => (READING_KINDS as string[]).includes(k);
 
+export const revalidate = 300;
+export function generateStaticParams() {
+  return READING_KINDS.map((kind) => ({ kind }));
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; kind: string }> }): Promise<Metadata> {
   const { locale, kind } = await params;
   if (!isKind(kind)) return {};

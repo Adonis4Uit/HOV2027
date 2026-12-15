@@ -1,6 +1,5 @@
 import { ShopClosed } from "@/components/shop/ShopClosed";
 import { getSettings } from "@/lib/settings";
-import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { EMPTY_FILTERS, ShopBrowser, type Filters } from "@/components/shop/ShopBrowser";
@@ -13,7 +12,6 @@ import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 
 export const revalidate = 60;
 
-type Search = { cat?: string; era?: string; venus?: string; size?: string; sort?: string; q?: string; min?: string; max?: string; new?: string; sale?: string };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -21,11 +19,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("metaTitle"), description: t("lead") };
 }
 
-export default async function ShopPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Search> }) {
+/** Cached page: filters in the address (?venus=leo&cat=coats…) are applied in the browser by ShopBrowser. */
+export default async function ShopPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   if (!(await getSettings()).shopEnabled) return <ShopClosed />;
-  const q = await searchParams;
   const t = await getTranslations("Shop");
   const tm = await getTranslations("Home.manifesto");
   const { signs, signsIn } = await signNames();
@@ -38,20 +36,7 @@ export default async function ShopPage({ params, searchParams }: { params: Promi
     .filter((c) => c.visible)
     .map((c) => ({ slug: c.slug, label: categoryLabel(c, c.slug, locale), count: products.filter((p) => p.category === c.slug).length }))
     .filter((c) => c.count > 0);
-  const num = (v?: string) => (v && /^\d+$/.test(v) ? Number(v) : null);
-  const initial: Filters = {
-    ...EMPTY_FILTERS,
-    cat: cats.some((c) => c.slug === q.cat) ? q.cat! : null,
-    era: products.some((p) => p.era === q.era) ? q.era! : null,
-    venus: SIGNS.includes(q.venus as Sign) ? (q.venus as Sign) : null,
-    size: products.some((p) => p.size === q.size) ? q.size! : null,
-    sort: (["asc", "desc", "old", "young", "mine"] as const).find((x) => x === q.sort) ?? "new",
-    q: (q.q ?? "").slice(0, 60),
-    min: num(q.min),
-    max: num(q.max),
-    isNew: q.new === "1",
-    sale: q.sale === "1",
-  };
+  const initial: Filters = EMPTY_FILTERS;
 
 
   const heroImg = (await getSiteImages()).pages;

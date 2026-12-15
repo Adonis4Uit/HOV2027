@@ -2260,10 +2260,11 @@
     "house": "House of Venus",
     "openLink": "Open the link",
     "igTitle": "Instagram, live",
-    "igLead": "The latest posts from our Instagram, shown by Instagram itself.",
+    "igLead": "Our latest Instagram posts, shown by Instagram itself.",
     "igLoad": "Show Instagram",
     "igNote": "Loaded from Instagram only when you press the button.",
-    "igOpen": "Open on Instagram"
+    "igOpen": "Open on Instagram",
+    "igEmpty": "Add the link of a post in Admin › Social and it appears here, drawn by Instagram."
   },
   "MatrixCompat": {
     "kicker": "Matrix for two",

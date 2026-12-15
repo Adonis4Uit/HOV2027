@@ -61,7 +61,31 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
     setResult(null);
     setError(null);
   });
+  // The page is cached: a shared link or the Home finder (?d=&t=&c=&n=) is read here.
+  const fromLink = useRef<{ auto: boolean } | null>(null);
+  const [linkReady, setLinkReady] = useState(false);
   const filled = useRef(!!initial.date);
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    const d = q.get("d") ?? "";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+    filled.current = true;
+    const t = /^\d{2}:\d{2}$/.test(q.get("t") ?? "") ? q.get("t")! : "";
+    const c = /^\d+$/.test(q.get("c") ?? "") ? Number(q.get("c")) : null;
+    setDate(d);
+    setName((q.get("n") ?? "").slice(0, 40));
+    fromLink.current = { auto: q.get("me") !== "1" };
+    const go = (city: CityOption | null) => {
+      setCity(city);
+      if (city && t) {
+        setTime(t);
+        setTimeUnknown(false);
+      }
+      setLinkReady(true);
+    };
+    if (!c) return go(null);
+    fetch(`/api/cities?id=${c}`).then((r) => r.json()).then((j) => go(j.cities?.[0] ?? null)).catch(() => go(null));
+  }, []);
   // No shared link: fill the form with the account's (or this browser's) birth data.
   useEffect(() => {
     if (filled.current || !birth.ready || !birth.date) return;
@@ -112,12 +136,12 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
 
   // Arriving from the Home finder or a shared link: read the sky straight away.
   useEffect(() => {
-    if (autoRan.current || !initial.date) return;
+    if (autoRan.current || !linkReady || !fromLink.current) return;
     autoRan.current = true;
     // From the Home finder (me=1) the data is the visitor's own; a shared link may be someone else's.
-    void compute(false, new URLSearchParams(location.search).get("me") !== "1");
+    void compute(false, fromLink.current.auto);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [linkReady]);
 
   async function share() {
     try {

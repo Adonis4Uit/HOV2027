@@ -1,17 +1,18 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SocialIcon } from "@/components/icons/SocialIcons";
 
 /**
- * Instagram's official profile embed (instagram.com/<user>/embed): the latest posts of the profile,
- * drawn by Instagram itself, no account type or token needed. Loaded only when asked, with the house
- * progress bar; "Open on Instagram" stays as a way out if the frame is blocked by the visitor's browser.
+ * The latest Instagram posts through Instagram's official post embed (instagram.com/p/<code>/embed):
+ * it works for any public post, with no Creator account or token. The posts are the ones added by link
+ * in Admin › Social (or synced). Loaded only when asked, with the house progress bar.
+ * (Instagram has no official embed for a whole profile: that address answers "link broken".)
  */
-export function InstagramLive({ handle, url, labels }: { handle: string; url: string; labels: { title: string; lead: string; load: string; note: string; open: string } }) {
+export function InstagramLive({ handle, url, embeds, labels }: { handle: string; url: string; embeds: string[]; labels: { title: string; lead: string; load: string; note: string; open: string; empty: string } }) {
   const [on, setOn] = useState(false);
   const [pct, setPct] = useState(0);
   const [ready, setReady] = useState(false);
-  const user = handle.replace(/^@/, "");
+  const loaded = useRef(0);
   useEffect(() => {
     if (!on) return;
     let target = 30;
@@ -23,16 +24,20 @@ export function InstagramLive({ handle, url, labels }: { handle: string; url: st
       setReady(true);
     }, 12000);
     (window as unknown as { __hovIg?: () => void }).__hovIg = () => {
-      target = 100;
-      setPct(100);
-      window.setTimeout(() => setReady(true), 400);
+      loaded.current += 1;
+      target = Math.max(target, Math.round((loaded.current / Math.max(1, embeds.length)) * 100));
+      if (loaded.current >= Math.min(embeds.length, 2)) {
+        target = 100;
+        setPct(100);
+        window.setTimeout(() => setReady(true), 400);
+      }
     };
     return () => {
       window.clearInterval(tick);
       window.clearInterval(glide);
       window.clearTimeout(safety);
     };
-  }, [on]);
+  }, [on, embeds.length]);
   return (
     <div className="relative overflow-hidden rounded-3xl border border-hairline bg-surface">
       {!on ? (
@@ -42,13 +47,18 @@ export function InstagramLive({ handle, url, labels }: { handle: string; url: st
             <p className="mt-3 font-display text-3xl md:text-4xl">{labels.title}</p>
             <p className="mt-3 max-w-lg text-muted">{labels.lead}</p>
           </div>
-          <button type="button" onClick={() => setOn(true)} className="inline-flex h-12 items-center gap-3 rounded-full bg-ink px-7 text-[11px] tracking-[0.22em] text-bg uppercase transition-transform hover:scale-[1.03] active:scale-95">
+          {embeds.length ? <button type="button" onClick={() => setOn(true)} className="inline-flex h-12 items-center gap-3 rounded-full bg-ink px-7 text-[11px] tracking-[0.22em] text-bg uppercase transition-transform hover:scale-[1.03] active:scale-95">
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E1306C] opacity-70" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#E1306C]" /></span>
             {labels.load}
-          </button>
+          </button> : (
+            <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-3 rounded-full bg-ink px-7 text-[11px] tracking-[0.22em] text-bg uppercase transition-transform hover:scale-[1.03]">
+              <SocialIcon network="instagram" className="h-4 w-4" /> {labels.open}
+            </a>
+          )}
+          {!embeds.length && <p className="text-xs text-muted md:col-span-2">{labels.empty}</p>}
         </div>
       ) : (
-        <div className="relative flex min-h-[520px] justify-center p-4">
+        <div className="relative grid min-h-[520px] gap-4 p-4 sm:grid-cols-2 lg:grid-cols-3">
           {!ready && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-5 bg-surface/95 backdrop-blur-sm" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
               <span className="relative flex h-20 w-20 items-center justify-center">
@@ -62,14 +72,16 @@ export function InstagramLive({ handle, url, labels }: { handle: string; url: st
               <span className="text-[10px] tracking-[0.3em] text-muted uppercase">{handle}</span>
             </div>
           )}
-          <iframe
-            title={`Instagram · ${handle}`}
-            src={`https://www.instagram.com/${encodeURIComponent(user)}/embed/`}
-            loading="lazy"
-            onLoad={() => (window as unknown as { __hovIg?: () => void }).__hovIg?.()}
-            className="h-[640px] w-full max-w-[560px] rounded-2xl border-0 bg-white"
-            allowTransparency
-          />
+          {embeds.slice(0, 6).map((src) => (
+            <iframe
+              key={src}
+              title={`Instagram · ${handle}`}
+              src={src}
+              loading="lazy"
+              onLoad={() => (window as unknown as { __hovIg?: () => void }).__hovIg?.()}
+              className="h-[560px] w-full rounded-2xl border-0 bg-white"
+            />
+          ))}
         </div>
       )}
       <p className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline px-8 py-3 text-[11px] text-muted md:px-12">

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "@/i18n/navigation";
 
 /**
@@ -40,7 +40,7 @@ export function ScrollHints() {
     );
     // With a mouse, a strip can be dragged sideways like on a phone (a drag never counts as a click).
     const grab = (el: HTMLElement) => {
-      if (GRABBED.has(el)) return;
+      if (GRABBED.has(el) || el.hasAttribute("data-own-drag")) return;
       GRABBED.add(el);
       let start = 0;
       let from = 0;
@@ -115,5 +115,64 @@ export function ScrollHints() {
       tracked.forEach((el) => el.removeAttribute("data-hscroll"));
     };
   }, [path]);
-  return null;
+  return <StripArrows path={path} />;
+}
+
+/**
+ * With a mouse, any sideways strip shows two round arrows at its edges while the pointer is over it
+ * (strips with their own arrows opt out with data-no-arrows). One overlay for the whole site.
+ */
+function StripArrows({ path }: { path: string }) {
+  const [box, setBox] = useState<{ el: HTMLElement; r: DOMRect; start: boolean; end: boolean } | null>(null);
+  const hide = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    if (!matchMedia("(pointer: fine)").matches) return;
+    const show = (el: HTMLElement) => {
+      window.clearTimeout(hide.current);
+      const r = el.getBoundingClientRect();
+      setBox({ el, r, start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+    };
+    const over = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const t = e.target as Element;
+      if (t.closest("[data-strip-arrow]")) return window.clearTimeout(hide.current);
+      const el = t.closest<HTMLElement>("[data-hscroll]");
+      if (el && !el.closest("[data-no-arrows]") && el.scrollWidth > el.clientWidth + 8 && el.clientHeight >= 32) show(el);
+      else {
+        window.clearTimeout(hide.current);
+        hide.current = window.setTimeout(() => setBox(null), 250);
+      }
+    };
+    const refresh = () => setBox((b) => (b && document.contains(b.el) ? { el: b.el, r: b.el.getBoundingClientRect(), start: b.el.scrollLeft <= 4, end: b.el.scrollLeft + b.el.clientWidth >= b.el.scrollWidth - 4 } : null));
+    document.addEventListener("pointerover", over);
+    window.addEventListener("scroll", refresh, { passive: true, capture: true });
+    window.addEventListener("resize", refresh);
+    return () => {
+      document.removeEventListener("pointerover", over);
+      window.removeEventListener("scroll", refresh, { capture: true });
+      window.removeEventListener("resize", refresh);
+    };
+  }, []);
+  useEffect(() => setBox(null), [path]);
+  if (!box) return null;
+  const top = box.r.top + box.r.height / 2 - 20;
+  const btn = (dir: 1 | -1) => (
+    <button
+      key={dir}
+      type="button"
+      data-strip-arrow
+      aria-label={dir > 0 ? "→" : "←"}
+      onClick={() => box.el.scrollBy({ left: dir * box.el.clientWidth * 0.7, behavior: "smooth" })}
+      className="fixed z-[46] flex h-10 w-10 animate-[hov-fade-in_.25s_both] items-center justify-center rounded-full border border-hairline bg-bg text-ink shadow-[0_8px_24px_-10px_rgba(0,0,0,.4)] transition-[transform,border-color,opacity] duration-300 hover:scale-110 hover:border-gold hover:text-gold"
+      style={{ top, left: dir > 0 ? Math.min(window.innerWidth - 52, box.r.right - 24) : Math.max(8, box.r.left - 16), opacity: (dir > 0 ? box.end : box.start) ? 0 : 1, pointerEvents: (dir > 0 ? box.end : box.start) ? "none" : "auto" }}
+    >
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{dir > 0 ? <path d="M5 12h14M13 6l6 6-6 6" /> : <path d="M19 12H5M11 6l-6 6 6 6" />}</svg>
+    </button>
+  );
+  return (
+    <>
+      {btn(-1)}
+      {btn(1)}
+    </>
+  );
 }

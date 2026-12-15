@@ -58,8 +58,31 @@ export function ShopBrowser({
   const myVenus = (profile?.venus_sign ?? null) as Sign | null;
   const [f, setF] = useState<Filters>(initial);
   const [panel, setPanel] = useState(false);
+  // The page is cached, so the filters in the address (?venus=leo&cat=coats…) are read here, once.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    const num = (v: string | null) => (v && /^\d+$/.test(v) ? Number(v) : null);
+    const get = (k: string) => q.get(k) ?? undefined;
+    setF((cur) => ({
+      ...cur,
+      cat: categories.some((c) => c.slug === get("cat")) ? get("cat")! : cur.cat,
+      era: products.some((p) => p.era === get("era")) ? get("era")! : cur.era,
+      venus: (SIGNS as readonly string[]).includes(get("venus") ?? "") ? (get("venus") as Sign) : cur.venus,
+      size: products.some((p) => p.size === get("size")) ? get("size")! : cur.size,
+      sort: (["asc", "desc", "old", "young", "mine"] as const).find((x) => x === get("sort")) ?? cur.sort,
+      q: (get("q") ?? cur.q).slice(0, 60),
+      min: num(q.get("min")) ?? cur.min,
+      max: num(q.get("max")) ?? cur.max,
+      isNew: q.get("new") === "1" || cur.isNew,
+      sale: q.get("sale") === "1" || cur.sale,
+    }));
+    setReady(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
+    if (!ready) return;
     const q = new URLSearchParams();
     if (f.cat) q.set("cat", f.cat);
     if (f.era) q.set("era", f.era);
@@ -73,7 +96,7 @@ export function ShopBrowser({
     if (f.sale) q.set("sale", "1");
     const qs = q.toString();
     history.replaceState(null, "", `${location.pathname}${qs ? `?${qs}` : ""}`);
-  }, [f]);
+  }, [f, ready]);
 
   const list = useMemo(() => {
     const r = products.filter(
@@ -331,7 +354,7 @@ function ZodiacStrip({ value, onPick, names, allLabel, label }: { value: Sign | 
           <Icon name="arrow" className={cn("h-4 w-4", k === "prev" && "rotate-180")} />
         </button>
       ))}
-      <div ref={row} onScroll={mark} className="hov-noscrollbar -mx-6 flex gap-2 overflow-x-auto scroll-smooth px-6 pb-2 md:mx-0 md:px-1" data-lenis-prevent>
+      <div ref={row} onScroll={mark} className="hov-noscrollbar -mx-6 flex gap-2 overflow-x-auto scroll-smooth px-6 pb-2 md:mx-0 md:px-1" data-lenis-prevent data-no-arrows>
         {([null, ...SIGNS] as (Sign | null)[]).map((s) => {
           const on = value === s;
           return (

@@ -13,7 +13,12 @@ const config: NextConfig = {
   // Shared hosts (Hostinger) block loopback TCP between Turbopack and its PostCSS workers.
   experimental: { turbopackPluginRuntimeStrategy: "workerThreads" },
   images: {
-    formats: ["image/avif", "image/webp"],
+    // WebP only: AVIF takes many times longer to encode on a shared server, so first views waited on it.
+    formats: ["image/webp"],
+    // Optimised images are kept for a month (the sources are content-addressed or rarely change).
+    minimumCacheTTL: 2678400,
+    deviceSizes: [390, 640, 828, 1080, 1440, 1920],
+    imageSizes: [64, 96, 128, 192, 256, 384],
     qualities: [75, 85, 90],
     remotePatterns: [
       { protocol: "https", hostname: "kwtphyuywrnlxulanqsd.supabase.co", pathname: "/storage/v1/object/public/**" },
