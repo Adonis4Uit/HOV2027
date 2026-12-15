@@ -189,3 +189,32 @@ At the end of every session update this file + push, and send the owner an Itali
 - InstallPrompt (toggle in Admin › Sections › float dock), app name "House of Venus" (manifest + metadata).
 - Next: mobile polish pass page by page; mega upgrade of remaining pages (shop, astrology, matrix, tarot, numerology,
   readings, about, account, drops); gift finder saved-chart picker.
+
+## Session 4 (2026-12-15 evening, commit 31d1a4a)
+- **Generated media** (Higgsfield → Storage `media/gen/…` via Edge Function `hov-import`): see `docs/media/generated.md`.
+  All are dashboard slots in Admin › Images (new groups: pages, planets, purposes, guides, drops, numbers, moon, elements,
+  kinds, empty, decor). Code: `lib/site-media.ts` (`MEDIA_SLOTS`, `getSiteImages()` → pages/planets/purposes/guides/drops,
+  `getUiMedia()` → small pictures keyed `number.7`, `moon.4`, `planet.jupiter`, `element.fire`, `kind.matrix`, `empty.bag`…,
+  passed to client components through `SiteUi.media` / `useUiMedia`). `getMediaOverrides` is wrapped in React `cache`.
+- **PageHero** (`components/ui/PageHero.tsx`): cinematic opening with drifting cover on matrix, numerology, tarot, readings,
+  gifts, scanner, drops, shop, journal, social; image layers on astrology, Venus guide, calculator.
+- **Social**: table `social_posts` (RLS: public reads visible, editor/shop_manager/admin write), Edge Function `hov-social`
+  (add by link: TikTok oEmbed + cover copied to Storage; Instagram og:image when readable, else manual cover; `sync` with a
+  long-lived Instagram token in Vault `instagram_token`, renewed automatically; cron `hov-social-sync` daily 05:17 UTC).
+  Admin › Social (`components/admin/SocialManager.tsx`), page `/social` (section switch `social`), home block `social`
+  (`components/social/SocialBand.tsx`, still previews only), footer social icons (`components/icons/SocialIcons.tsx`,
+  simple-icons CC0), e-mail footer icons `public/brand/social/*.png`. Contact links: Instagram/TikTok houseofvenus.pl,
+  Facebook → Instagram for now. E-mail address everywhere: **hov@houseofvenus.pl**.
+- **404** `(site)/not-found.tsx` + catch-all `(site)/[...rest]`. Matrix "seven lines of purpose". Reading view purpose pictures.
+- **About**: no tailoring/repairs mentioned (Atelier section stays off, kept for the future).
+- Mobile: shop zodiac strip synced with the Venus filter, gold frames on gallery thumbnails, chapter nav with arrows,
+  peek and progress line, wheels (astrology + affinity) = tap to preview, tap again (or "Open") to go, touch press feedback,
+  MotionRoot waits for hydration (no more hydration warnings).
+- **Hostinger CDN is on**: after a deploy, purge it (`hosting_cache_clear` domain houseofvenus.pl) or visitors may see old pages.
+- Edge functions are deployed as a one-line import of the repo file pinned to a commit SHA (hov-mail v4, hov-social v1 → 31d1a4a).
+
+### Next
+- Owner: create Instagram token (Meta for Developers, Instagram API with Instagram Login) and paste it in Admin › Social;
+  add TikTok videos by link. Revoke the full-access Resend key seen in chat.
+- Mega upgrade still open: account dashboard (use `pages.account`), checkout (`pages.checkout`), tarot/numerology content,
+  gift finder saved-chart picker, page-by-page desktop polish.
