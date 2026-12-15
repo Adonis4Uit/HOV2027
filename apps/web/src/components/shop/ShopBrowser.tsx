@@ -277,7 +277,7 @@ export function ShopBrowser({
                 {i === 3 && list.length > 6 && (
                   <figure className="col-span-2 row-span-1 grid overflow-hidden bg-[#0C0B0D] text-[#EDE6DA] md:col-span-3 md:grid-cols-2 lg:col-span-4" data-reveal>
                     <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[420px]">
-                      <Image src={editorial.image} alt="" fill placeholder={typeof editorial.image === "string" ? "empty" : "blur"} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" data-parallax="0.06" />
+                      <Image src={editorial.image} alt="" fill placeholder={typeof editorial.image === "string" ? "empty" : "blur"} sizes="(min-width: 768px) 50vw, 100vw" className="scale-[1.18] object-cover" data-parallax="0.06" />
                     </div>
                     <figcaption className="flex flex-col justify-center gap-6 p-8 md:p-14">
                       <Icon name="venus" className="h-8 w-8 text-[#C9A46A]" />

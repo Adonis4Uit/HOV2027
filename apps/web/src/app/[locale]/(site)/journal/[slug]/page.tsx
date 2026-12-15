@@ -68,8 +68,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
       </header>
       {cover && (
         <div className="mx-auto mt-14 max-w-[1200px] px-6">
-          <div className="relative aspect-[16/10] overflow-hidden bg-[#0C0B0D]" data-reveal="curtain">
-            <Image src={cover} alt="" fill preload placeholder={typeof cover === "string" ? "empty" : "blur"} sizes="(min-width: 1200px) 1200px, 100vw" className="object-cover" data-parallax="0.06" />
+          {/* The whole picture, never cropped: a soft blurred copy fills the frame around it on wide screens. */}
+          <div className="relative aspect-[4/5] animate-[hov-settle_1.1s_var(--hov-ease)_both] overflow-hidden bg-[#0C0B0D] sm:aspect-[16/10]">
+            <Image src={cover} alt="" fill aria-hidden sizes="400px" quality={40} className="scale-110 object-cover opacity-60 blur-2xl" />
+            <Image src={cover} alt="" fill preload placeholder={typeof cover === "string" ? "empty" : "blur"} sizes="(min-width: 1200px) 1200px, 100vw" className="object-cover sm:object-contain" />
           </div>
         </div>
       )}
