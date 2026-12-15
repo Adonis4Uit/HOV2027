@@ -36,8 +36,8 @@ export const SECTIONS_DEFAULT: Sections = {
   journal: true,
   wishlist: true,
   newsletter: true,
-  scanner: false,
-  gifts: false,
+  scanner: true,
+  gifts: true,
   about: true,
 };
 

@@ -38,7 +38,9 @@
     "navChoice": "Navigation on the phone",
     "navBar": "Bottom bar",
     "navMenu": "Menu only",
-    "about": "About"
+    "about": "About",
+    "gifts": "Gift finder",
+    "scanner": "Scanner"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -217,7 +219,9 @@
     "signature": "Vintage 1 of 1 · read against your sky",
     "matrixCta": "Read your matrix",
     "payments": "Accepted payment methods",
-    "astrology": "Astrology"
+    "astrology": "Astrology",
+    "gifts": "Gift finder",
+    "scanner": "Clothes scanner"
   },
   "Signs": {
     "aries": "Aries",
@@ -1590,5 +1594,122 @@
     "guestVenus": "Is this your Venus?",
     "guestVenusCta": "Find out in 10 seconds",
     "profile": "My astral profile"
+  },
+  "Gifts": {
+    "metaTitle": "Gift finder",
+    "heroKicker": "A gift written in the stars",
+    "heroTitle1": "Give their",
+    "heroTitle2": "Venus.",
+    "heroLead": "Tell us their birthday: we find the planet of their taste and the 1 of 1 pieces they will love.",
+    "who": "Who is it for",
+    "whoList": {
+      "partner": "Partner",
+      "friend": "Friend",
+      "mother": "Mother",
+      "sister": "Sister",
+      "me": "Myself"
+    },
+    "date": "Their birth date",
+    "budget": "Budget",
+    "any": "Any",
+    "find": "Find the gift",
+    "their": "Venus of your {who}",
+    "guide": "Read their wardrobe",
+    "none": "Nothing in this budget right now.",
+    "shop": "See the whole shop"
+  },
+  "Scanner": {
+    "metaTitle": "Clothes scanner",
+    "heroKicker": "Beta · in your browser",
+    "heroTitle1": "Scan a piece,",
+    "heroTitle2": "meet its Venus.",
+    "heroLead": "Photograph a garment you love: we read its colours and tell you which Venus it speaks to, with pieces from the house that match.",
+    "kicker": "Clothes scanner",
+    "title": "Which Venus is it?",
+    "lead": "Fill the frame with the fabric, in daylight. The photo stays on your device: nothing is uploaded.",
+    "drop": "Drop a photo or tap",
+    "privacy": "The photo never leaves your device",
+    "choose": "Take or choose a photo",
+    "another": "Scan another",
+    "scanning": "Reading the colours…",
+    "palette": "Its palette",
+    "speaks": "It speaks to",
+    "pieces": "Pieces from the house in the same key",
+    "light": "Light",
+    "dark": "Dark",
+    "mid": "Mid-tone",
+    "vivid": "vivid",
+    "soft": "soft",
+    "balanced": "balanced",
+    "el": {
+      "fire": "fire",
+      "earth": "earth",
+      "air": "air",
+      "water": "water"
+    }
+  },
+  "Dossier": {
+    "kicker": "Your style dossier",
+    "title": "Read as a wardrobe",
+    "lead": "Four placements, four layers of how you dress. Tap each one.",
+    "roles": {
+      "venus": "What you love to wear",
+      "sun": "Your silhouette",
+      "moon": "What comforts you",
+      "ascendant": "Your first impression"
+    },
+    "essence": "Essence",
+    "fabrics": "Fabrics",
+    "signature": "Signature piece",
+    "mix": "Your palette mix",
+    "mixLead": "Venus leads (60%), the Ascendant frames (30%), the Moon whispers (10%). Tap a colour to copy it.",
+    "copied": "Copied",
+    "capsule": "Capsule wardrobe",
+    "metals": "Metals and stones",
+    "doAvoid": "Wear · Leave",
+    "sky": "Your sky in 3D",
+    "skyLead": "The planets the day you were born turn around the Sun: open it full screen and explore.",
+    "card": "Your emblem",
+    "tilt": "Move the pointer over the card",
+    "capsules": {
+      "fire": [
+        "A red or gold statement coat",
+        "Sharp-shouldered blazer",
+        "Slip dress in lamé or satin",
+        "Leather trousers",
+        "Bold gold earrings",
+        "Ankle boots with heel"
+      ],
+      "earth": [
+        "Camel wool coat",
+        "Cashmere turtleneck",
+        "Tailored wide trousers",
+        "Leather tote that ages",
+        "Silk blouse in a neutral",
+        "Polished loafers"
+      ],
+      "air": [
+        "Printed silk shirt",
+        "Pleated midi skirt",
+        "Light trench",
+        "Graphic knit",
+        "Statement scarf",
+        "Sculptural sunglasses"
+      ],
+      "water": [
+        "Bias-cut satin slip",
+        "Velvet blazer in plum",
+        "Fluid wide trousers",
+        "Cashmere wrap",
+        "Vintage pearl drops",
+        "Soft leather boots"
+      ]
+    },
+    "metalsList": {
+      "fire": "Yellow gold · ruby · citrine",
+      "earth": "Bronze · emerald · tiger's eye",
+      "air": "Silver · aquamarine · clear quartz",
+      "water": "Pearl · rose gold · moonstone"
+    }
   }
 }

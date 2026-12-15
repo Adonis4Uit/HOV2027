@@ -38,7 +38,9 @@
     "navChoice": "Nawigacja w telefonie",
     "navBar": "Dolny pasek",
     "navMenu": "Tylko menu",
-    "about": "O nas"
+    "about": "O nas",
+    "gifts": "Pomysł na prezent",
+    "scanner": "Skaner"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -217,7 +219,9 @@
     "signature": "Vintage 1 of 1 · czytane z twojego nieba",
     "matrixCta": "Odczytaj swoją matrycę",
     "payments": "Akceptowane metody płatności",
-    "astrology": "Astrologia"
+    "astrology": "Astrologia",
+    "gifts": "Pomysł na prezent",
+    "scanner": "Skaner ubrań"
   },
   "Signs": {
     "aries": "Baran",
@@ -1590,5 +1594,122 @@
     "guestVenus": "Czy to twoja Wenus?",
     "guestVenusCta": "Sprawdź w 10 sekund",
     "profile": "Mój profil astralny"
+  },
+  "Gifts": {
+    "metaTitle": "Pomysł na prezent",
+    "heroKicker": "Prezent zapisany w gwiazdach",
+    "heroTitle1": "Podaruj im",
+    "heroTitle2": "Wenus.",
+    "heroLead": "Podaj datę urodzin: znajdziemy planetę ich gustu i unikaty, które pokochają.",
+    "who": "Dla kogo",
+    "whoList": {
+      "partner": "Partner",
+      "friend": "Przyjaciółka",
+      "mother": "Mama",
+      "sister": "Siostra",
+      "me": "Dla siebie"
+    },
+    "date": "Data urodzenia",
+    "budget": "Budżet",
+    "any": "Dowolny",
+    "find": "Znajdź prezent",
+    "their": "Wenus: {who}",
+    "guide": "Przeczytaj ich garderobę",
+    "none": "Teraz nic w tym budżecie.",
+    "shop": "Zobacz cały sklep"
+  },
+  "Scanner": {
+    "metaTitle": "Skaner ubrań",
+    "heroKicker": "Beta · w twojej przeglądarce",
+    "heroTitle1": "Zeskanuj rzecz,",
+    "heroTitle2": "poznaj jej Wenus.",
+    "heroLead": "Sfotografuj ubranie, które kochasz: odczytamy jego kolory i powiemy, do której Wenus mówi, z pasującymi rzeczami z domu.",
+    "kicker": "Skaner ubrań",
+    "title": "Która to Wenus?",
+    "lead": "Wypełnij kadr tkaniną, w świetle dziennym. Zdjęcie zostaje na twoim urządzeniu: nic nie jest wysyłane.",
+    "drop": "Upuść zdjęcie lub stuknij",
+    "privacy": "Zdjęcie nie opuszcza twojego urządzenia",
+    "choose": "Zrób lub wybierz zdjęcie",
+    "another": "Zeskanuj inne",
+    "scanning": "Czytam kolory…",
+    "palette": "Jego paleta",
+    "speaks": "Mówi do",
+    "pieces": "Rzeczy z domu w tym samym tonie",
+    "light": "Jasne",
+    "dark": "Ciemne",
+    "mid": "Średnie",
+    "vivid": "żywe",
+    "soft": "miękkie",
+    "balanced": "zrównoważone",
+    "el": {
+      "fire": "ogień",
+      "earth": "ziemia",
+      "air": "powietrze",
+      "water": "woda"
+    }
+  },
+  "Dossier": {
+    "kicker": "Twoje dossier stylu",
+    "title": "Czytane jak garderoba",
+    "lead": "Cztery pozycje, cztery warstwy tego, jak się ubierasz. Stuknij każdą.",
+    "roles": {
+      "venus": "Co kochasz nosić",
+      "sun": "Twoja sylwetka",
+      "moon": "Co daje ci wygodę",
+      "ascendant": "Pierwsze wrażenie"
+    },
+    "essence": "Esencja",
+    "fabrics": "Tkaniny",
+    "signature": "Rzecz-podpis",
+    "mix": "Twoja mieszanka kolorów",
+    "mixLead": "Wenus prowadzi (60%), Ascendent obramowuje (30%), Księżyc szepcze (10%). Stuknij kolor, aby go skopiować.",
+    "copied": "Skopiowano",
+    "capsule": "Garderoba kapsułowa",
+    "metals": "Metale i kamienie",
+    "doAvoid": "Noś · Odpuść",
+    "sky": "Twoje niebo w 3D",
+    "skyLead": "Planety z dnia twoich urodzin krążą wokół Słońca: otwórz na pełnym ekranie i odkrywaj.",
+    "card": "Twój emblemat",
+    "tilt": "Przesuń wskaźnik nad kartą",
+    "capsules": {
+      "fire": [
+        "Czerwony lub złoty płaszcz-gwiazda",
+        "Marynarka z ostrymi ramionami",
+        "Halka z lamé lub satyny",
+        "Skórzane spodnie",
+        "Odważne złote kolczyki",
+        "Botki na obcasie"
+      ],
+      "earth": [
+        "Wielbłądzi płaszcz z wełny",
+        "Golf z kaszmiru",
+        "Szerokie spodnie od garnituru",
+        "Skórzana torba, która się starzeje",
+        "Jedwabna bluzka w neutralnym kolorze",
+        "Lśniące mokasyny"
+      ],
+      "air": [
+        "Jedwabna koszula we wzory",
+        "Plisowana spódnica midi",
+        "Lekki trencz",
+        "Graficzny sweter",
+        "Wyrazisty szal",
+        "Rzeźbiarskie okulary"
+      ],
+      "water": [
+        "Satynowa halka cięta po skosie",
+        "Aksamitna marynarka w kolorze śliwki",
+        "Płynne szerokie spodnie",
+        "Kaszmirowy otulacz",
+        "Perłowe kolczyki vintage",
+        "Miękkie skórzane kozaki"
+      ]
+    },
+    "metalsList": {
+      "fire": "Żółte złoto · rubin · cytryn",
+      "earth": "Brąz · szmaragd · tygrysie oko",
+      "air": "Srebro · akwamaryn · kryształ górski",
+      "water": "Perła · różowe złoto · kamień księżycowy"
+    }
   }
 }

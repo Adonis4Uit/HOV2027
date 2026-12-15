@@ -38,7 +38,9 @@
     "navChoice": "Navigazione sul telefono",
     "navBar": "Barra in basso",
     "navMenu": "Solo menu",
-    "about": "Chi siamo"
+    "about": "Chi siamo",
+    "gifts": "Trova regalo",
+    "scanner": "Scanner"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -217,7 +219,9 @@
     "signature": "Vintage 1 of 1 · letto nel tuo cielo",
     "matrixCta": "Leggi la tua matrice",
     "payments": "Metodi di pagamento accettati",
-    "astrology": "Astrologia"
+    "astrology": "Astrologia",
+    "gifts": "Trova regalo",
+    "scanner": "Scanner dei vestiti"
   },
   "Signs": {
     "aries": "Ariete",
@@ -1590,5 +1594,122 @@
     "guestVenus": "È questa la tua Venere?",
     "guestVenusCta": "Scoprilo in 10 secondi",
     "profile": "Il mio profilo astrale"
+  },
+  "Gifts": {
+    "metaTitle": "Trova regalo",
+    "heroKicker": "Un regalo scritto nelle stelle",
+    "heroTitle1": "Regala la sua",
+    "heroTitle2": "Venere.",
+    "heroLead": "Dicci il suo compleanno: troviamo il pianeta del suo gusto e i pezzi unici che amerà.",
+    "who": "Per chi è",
+    "whoList": {
+      "partner": "Partner",
+      "friend": "Amica",
+      "mother": "Mamma",
+      "sister": "Sorella",
+      "me": "Per me"
+    },
+    "date": "Data di nascita",
+    "budget": "Budget",
+    "any": "Qualsiasi",
+    "find": "Trova il regalo",
+    "their": "Venere di: {who}",
+    "guide": "Leggi il suo guardaroba",
+    "none": "Niente in questo budget per ora.",
+    "shop": "Vedi tutto lo shop"
+  },
+  "Scanner": {
+    "metaTitle": "Scanner dei vestiti",
+    "heroKicker": "Beta · nel tuo browser",
+    "heroTitle1": "Scansiona un capo,",
+    "heroTitle2": "scopri la sua Venere.",
+    "heroLead": "Fotografa un capo che ami: leggiamo i suoi colori e ti diciamo a quale Venere parla, con i capi della casa in tono.",
+    "kicker": "Scanner dei vestiti",
+    "title": "Quale Venere è?",
+    "lead": "Riempi l'inquadratura con il tessuto, alla luce del giorno. La foto resta sul tuo dispositivo: non viene caricata.",
+    "drop": "Trascina una foto o tocca",
+    "privacy": "La foto non lascia il tuo dispositivo",
+    "choose": "Scatta o scegli una foto",
+    "another": "Scansiona un altro",
+    "scanning": "Leggo i colori…",
+    "palette": "La sua palette",
+    "speaks": "Parla a",
+    "pieces": "Capi della casa nello stesso tono",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "mid": "Mezzo tono",
+    "vivid": "vivace",
+    "soft": "tenue",
+    "balanced": "equilibrato",
+    "el": {
+      "fire": "fuoco",
+      "earth": "terra",
+      "air": "aria",
+      "water": "acqua"
+    }
+  },
+  "Dossier": {
+    "kicker": "Il tuo dossier di stile",
+    "title": "Letto come un guardaroba",
+    "lead": "Quattro posizioni, quattro strati del tuo modo di vestire. Tocca ciascuna.",
+    "roles": {
+      "venus": "Cosa ami indossare",
+      "sun": "La tua silhouette",
+      "moon": "Cosa ti dà conforto",
+      "ascendant": "La prima impressione"
+    },
+    "essence": "Essenza",
+    "fabrics": "Tessuti",
+    "signature": "Capo firma",
+    "mix": "Il tuo mix di colori",
+    "mixLead": "Venere guida (60%), l'Ascendente incornicia (30%), la Luna sussurra (10%). Tocca un colore per copiarlo.",
+    "copied": "Copiato",
+    "capsule": "Guardaroba capsula",
+    "metals": "Metalli e pietre",
+    "doAvoid": "Indossa · Lascia",
+    "sky": "Il tuo cielo in 3D",
+    "skyLead": "I pianeti del giorno in cui sei nata girano intorno al Sole: aprilo a tutto schermo ed esplora.",
+    "card": "Il tuo emblema",
+    "tilt": "Muovi il puntatore sulla carta",
+    "capsules": {
+      "fire": [
+        "Cappotto statement rosso o oro",
+        "Blazer dalle spalle decise",
+        "Sottoveste in lamé o raso",
+        "Pantaloni in pelle",
+        "Orecchini d'oro audaci",
+        "Stivaletti con tacco"
+      ],
+      "earth": [
+        "Cappotto in lana cammello",
+        "Dolcevita in cashmere",
+        "Pantaloni sartoriali ampi",
+        "Borsa in pelle che invecchia bene",
+        "Camicia di seta neutra",
+        "Mocassini lucidi"
+      ],
+      "air": [
+        "Camicia di seta stampata",
+        "Gonna midi plissé",
+        "Trench leggero",
+        "Maglia grafica",
+        "Foulard importante",
+        "Occhiali scultorei"
+      ],
+      "water": [
+        "Sottoveste in raso tagliata in sbieco",
+        "Blazer di velluto prugna",
+        "Pantaloni ampi e fluidi",
+        "Scialle di cashmere",
+        "Pendenti di perla vintage",
+        "Stivali in pelle morbida"
+      ]
+    },
+    "metalsList": {
+      "fire": "Oro giallo · rubino · citrino",
+      "earth": "Bronzo · smeraldo · occhio di tigre",
+      "air": "Argento · acquamarina · cristallo di rocca",
+      "water": "Perla · oro rosa · pietra di luna"
+    }
   }
 }

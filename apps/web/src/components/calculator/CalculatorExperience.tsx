@@ -1,4 +1,5 @@
 "use client";
+import { StyleDossier } from "@/components/calculator/StyleDossier";
 import type { AstroChart } from "@hov/astro";
 import { SIGNS, type Element, type Sign } from "@hov/astro/zodiac";
 import { useLocale, useTranslations } from "next-intl";
@@ -401,6 +402,8 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
                   <p className="mt-4 text-xs text-muted">{t("result.elementLead")}</p>
                 </div>
               </div>
+
+              <StyleDossier chart={chart} names={signs} />
 
               <div className="col-span-12 flex flex-wrap items-center gap-8 border-t border-hairline pt-12">
                 <Button href={`/shop?venus=${venus}`}>{t("result.ctaShop", { sign: signsIn[venus] })}</Button>
