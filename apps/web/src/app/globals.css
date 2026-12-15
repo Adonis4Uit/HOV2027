@@ -303,3 +303,9 @@ html[data-bottombar] .hov-dock { bottom: calc(5rem + env(safe-area-inset-bottom)
 /* The HOV app: screens rise softly when a tab changes. */
 @keyframes hov-app-in { from { opacity: 0; transform: translateY(14px) scale(.99); } to { opacity: 1; transform: none; } }
 @keyframes hov-flip-in { from { transform: rotateY(180deg); } to { transform: rotateY(0); } }
+
+/* A hint that shows itself, then steps aside (fitting room). */
+@keyframes hov-hint {
+  0%, 70% { opacity: 0.45; }
+  100% { opacity: 0; }
+}

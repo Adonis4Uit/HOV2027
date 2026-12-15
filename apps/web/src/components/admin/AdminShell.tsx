@@ -17,6 +17,7 @@ const ICONS: Record<string, IconName> = {
   social: "social",
   community: "users",
   guides: "journal",
+  hovapp: "venus",
   pages: "reading",
   content: "edit",
   oracle: "tarot",

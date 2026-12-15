@@ -21,6 +21,13 @@ export function normalizeAppPlans(v: unknown): AppPlans {
   const packs = Array.isArray(d.packs) ? d.packs.filter((p) => p && Number(p.credits) > 0 && Number(p.pln) > 0).slice(0, 6).map((p) => ({ credits: Math.round(Number(p.credits)), pln: n(p.pln, 1) })) : APP_PLANS_DEFAULT.packs;
   return { monthly: n(d.monthly, APP_PLANS_DEFAULT.monthly), yearly: n(d.yearly, APP_PLANS_DEFAULT.yearly), packs: packs.length ? packs : APP_PLANS_DEFAULT.packs, payments: d.payments === true };
 }
+/** The HOV APP on the site: where it is linked from, and how the fitting room opens (Admin › HOV APP). */
+export type HovAppSettings = { menu: boolean; banner: boolean; dock: boolean; account: boolean; bannerImage: string; mannequin: "couture" | "classic"; ownPieces: boolean; snapshots: boolean };
+export const HOV_APP_DEFAULT: HovAppSettings = { menu: true, banner: true, dock: true, account: true, bannerImage: "", mannequin: "couture", ownPieces: true, snapshots: true };
+export function normalizeHovApp(v: unknown): HovAppSettings {
+  const d = (v ?? {}) as Partial<HovAppSettings>;
+  return { menu: d.menu !== false, banner: d.banner !== false, dock: d.dock !== false, account: d.account !== false, bannerImage: typeof d.bannerImage === "string" ? d.bannerImage : "", mannequin: d.mannequin === "classic" ? "classic" : "couture", ownPieces: d.ownPieces !== false, snapshots: d.snapshots !== false };
+}
 export type FloatDock = { top: boolean; orbit: boolean; install: boolean; items: DockItem[]; /** Arrows on card ribbons on phones too (always on with a mouse). */ ribbonArrows?: boolean };
 export const DOCK_DEFAULT: FloatDock = {
   top: true,
@@ -63,6 +70,7 @@ export type SiteSettings = {
   /** Floating buttons: back to top and the orbit menu (Admin › Sections). */
   floatDock: FloatDock;
   appPlans: AppPlans;
+  hovApp: HovAppSettings;
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -90,6 +98,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   decksLimit: 3,
   floatDock: DOCK_DEFAULT,
   appPlans: APP_PLANS_DEFAULT,
+  hovApp: HOV_APP_DEFAULT,
   contact: { email: "hov@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "https://www.instagram.com/houseofvenus.pl", pinterest: "", tiktok: "https://www.tiktok.com/@houseofvenus.pl", facebook: "https://www.instagram.com/houseofvenus.pl", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
 };
 
@@ -120,6 +129,7 @@ export async function getSettings(): Promise<SiteSettings> {
       maintenance: { ...((m.maintenance as Maintenance) ?? {}), enabled: (m.maintenance as Maintenance | undefined)?.enabled === true },
       floatDock: normalizeDock(m.float_dock),
       appPlans: normalizeAppPlans(m.app_plans),
+      hovApp: normalizeHovApp(m.hov_app),
     };
   } catch {
     return DEFAULT_SETTINGS;

@@ -3,6 +3,7 @@ import { SIGNS } from "@hov/astro/zodiac";
 import { Scanner } from "@/components/tools/Scanner";
 import { available } from "@/lib/catalog";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
+import { Link } from "@/i18n/navigation";
 import { getSettings } from "@/lib/settings";
 
 /** HOV app › Scanner: the clothes scanner today; the self scanner and the 3D fitting room are coming. */
@@ -31,13 +32,17 @@ export default async function AppScanner({ params }: { params: Promise<{ locale:
         <Scanner data={data} names={signs} archetypes={archetypes} />
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        {(["self", "fitting"] as const).map((k) => (
-          <div key={k} className="relative overflow-hidden rounded-3xl border border-[#C9A46A]/30 bg-[linear-gradient(140deg,rgba(122,30,78,.4),rgba(20,10,26,.7))] p-6">
-            <span className="rounded-full border border-[#C9A46A]/50 px-2.5 py-1 text-[9px] tracking-[0.2em] text-[#FFE2A8] uppercase">✦ {t("soon")}</span>
-            <p className="mt-4 font-display text-2xl leading-tight">{t(`${k}.title`)}</p>
-            <p className="mt-2 text-sm leading-relaxed text-[#EDE6DA]/70">{t(`${k}.text`)}</p>
-          </div>
-        ))}
+        <Link href="/hovapp/fitting" className="relative block overflow-hidden rounded-3xl border border-[#C9A46A]/50 bg-[linear-gradient(140deg,rgba(122,30,78,.55),rgba(20,10,26,.7))] p-6 transition-transform hover:scale-[1.01]">
+          <span className="rounded-full border border-[#C9A46A]/50 px-2.5 py-1 text-[9px] tracking-[0.2em] text-[#FFE2A8] uppercase">✦ 3D</span>
+          <p className="mt-4 font-display text-2xl leading-tight">{t("fitting.title")}</p>
+          <p className="mt-2 text-sm leading-relaxed text-[#EDE6DA]/70">{t("fitting.text")}</p>
+          <p className="mt-4 text-[10px] tracking-[0.24em] text-[#C9A46A] uppercase">{t("fitting.open")} →</p>
+        </Link>
+        <div className="relative overflow-hidden rounded-3xl border border-[#C9A46A]/30 bg-[linear-gradient(140deg,rgba(122,30,78,.4),rgba(20,10,26,.7))] p-6">
+          <span className="rounded-full border border-[#C9A46A]/50 px-2.5 py-1 text-[9px] tracking-[0.2em] text-[#FFE2A8] uppercase">✦ {t("soon")}</span>
+          <p className="mt-4 font-display text-2xl leading-tight">{t("self.title")}</p>
+          <p className="mt-2 text-sm leading-relaxed text-[#EDE6DA]/70">{t("self.text")}</p>
+        </div>
       </div>
     </div>
   );

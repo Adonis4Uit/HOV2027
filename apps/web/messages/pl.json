@@ -42,7 +42,9 @@
     "gifts": "Pomysł na prezent",
     "scanner": "Skaner",
     "social": "Social",
-    "salon": "Salon"
+    "salon": "Salon",
+    "fitting": "Przymierzalnia 3D",
+    "hovapp": "Aplikacja Wenus"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -227,7 +229,9 @@
     "gifts": "Pomysł na prezent",
     "scanner": "Skaner ubrań",
     "social": "Social",
-    "salon": "Salon"
+    "salon": "Salon",
+    "fitting": "Przymierzalnia 3D",
+    "hovapp": "Aplikacja Wenus"
   },
   "Signs": {
     "aries": "Baran",
@@ -3399,7 +3403,8 @@
       },
       "fitting": {
         "title": "Przymierzalnia 3D",
-        "text": "Manekin 3D, kobiecy lub męski, który nosi rzeczy Domu: obracaj go, zmieniaj odcień skóry, zobacz, jak rzecz się układa."
+        "text": "Manekin 3D, kobiecy lub męski, który nosi rzeczy Domu: obracaj go, zmieniaj odcień skóry, zobacz, jak rzecz się układa.",
+        "open": "Otwórz przymierzalnię"
       }
     },
     "me": {
@@ -3436,6 +3441,134 @@
       "readingsKicker": "Czytania",
       "readingsTitle": "Pisane dla Ciebie, ręcznie",
       "boutique": "Butik"
+    },
+    "bannerEyebrow": "Aplikacja HOV",
+    "bannerTitle": "Twoja Wenus, twoje karty, twoja szafa. W jednym miejscu.",
+    "bannerText": "Karta dnia, znak Wenus, Matryca Przeznaczenia, numerologia, skaner szafy i manekin 3D, który przymierza rzeczy za ciebie.",
+    "bannerCta": "Otwórz aplikację HOV",
+    "bannerFitting": "Przymierzalnia 3D"
+  },
+  "Fitting": {
+    "metaTitle": "Przymierzalnia 3D",
+    "kicker": "Przymierzalnia",
+    "title1": "Zobacz, jak leży,",
+    "title2": "w 3D.",
+    "lead": "Nasz manekin nosi rzeczy za Ciebie: obracaj go, zmieniaj wykończenie i pozę, układaj look warstwami, a potem otwórz zdjęcie rzeczy na manekinie.",
+    "mannequin": "Manekin",
+    "gender": {
+      "female": "Kobieta",
+      "male": "Mężczyzna"
+    },
+    "finish": {
+      "ivory": "Kość słoniowa",
+      "porcelain": "Porcelana",
+      "sand": "Piasek",
+      "bronze": "Brąz",
+      "espresso": "Espresso",
+      "noir": "Noir",
+      "gold": "Złoto"
+    },
+    "pose": "Poza",
+    "poses": {
+      "neutral": "Stojąca",
+      "hip": "Ręka na biodrze",
+      "open": "Ręce otwarte",
+      "walk": "W ruchu"
+    },
+    "pieces": "Rzeczy do przymierzenia",
+    "undress": "Zdejmij wszystko",
+    "empty": "Dla tego manekina nie ma jeszcze rzeczy: są w drodze.",
+    "sample": "Przykład",
+    "photo": "Zdjęcie",
+    "seePhoto": "Zobacz zdjęcie na manekinie",
+    "back3d": "Wróć do 3D",
+    "toPiece": "Przejdź do rzeczy",
+    "remove": "Zdejmij",
+    "cat": {
+      "dress": "Sukienka",
+      "top": "Top",
+      "jacket": "Marynarka",
+      "coat": "Płaszcz",
+      "trousers": "Spodnie",
+      "skirt": "Spódnica",
+      "hat": "Kapelusz",
+      "shoes": "Buty",
+      "jewelry": "Biżuteria"
+    },
+    "views": {
+      "front": "Przód",
+      "side": "Bok",
+      "back": "Tył"
+    },
+    "prevView": "Poprzedni widok",
+    "nextView": "Następny widok",
+    "aiPhoto": "Na manekinie · render studyjny",
+    "noPhoto": "Ta rzecz nie ma jeszcze zdjęcia",
+    "zoomIn": "Przybliż",
+    "zoomOut": "Oddal",
+    "loading": "Ubieramy manekina…",
+    "hint3d": "Przeciągnij, by obrócić · kółko lub palce, by przybliżyć · dwuklik zeruje",
+    "about": "W 3D manekin nosi krój i prawdziwą tkaninę każdej rzeczy, odczytaną z jej packshotu. Zdjęcia oznaczone „render studyjny” pokazują rzecz na tym samym manekinie i powstają cyfrowo z packshotu: prawdziwa rzecz może różnić się drobnymi detalami.",
+    "reset": "Wyzeruj widok",
+    "auto": "Obracaj sam",
+    "hintFull": "Przeciągnij, by obrócić i pochylić · rozsuń palce, by przybliżyć · dwa palce, by przesunąć",
+    "full": "Pełny ekran",
+    "exitFull": "Zamknij pełny ekran",
+    "shoot": "Zapisz zdjęcie",
+    "shot": "Zdjęcie gotowe",
+    "save": "Zapisz look",
+    "saved": "Look zapisany",
+    "savedLooks": "Twoje zapisane looki",
+    "look": "Look",
+    "lookOf": "Look: {sign}",
+    "close": "Zamknij",
+    "delete": "Usuń",
+    "readKicker": "Co mówi ten look",
+    "speaks": "Ten look mówi do Wenus w znaku {sign}",
+    "yours": "To Twoja Wenus: Ty, z Wenus w znaku {sign}, nosisz to jak szyte na miarę.",
+    "notYours": "Twoja Wenus w znaku {sign} dodałaby:",
+    "shopSign": "Rzeczy dla znaku: {sign}",
+    "filter": {
+      "all": "Wszystko",
+      "clothes": "Ubrania",
+      "extras": "Kapelusze, buty, biżuteria",
+      "mine": "Moje"
+    },
+    "yoursTag": "Twoje",
+    "mineEmpty": "Nie masz jeszcze swojej rzeczy: sfotografuj ją.",
+    "mineAdd": "Przymierz swoją rzecz",
+    "mineHelp": "Sfotografuj ją: wytniemy ją, a manekin ją włoży.",
+    "mineKicker": "Twoja szafa",
+    "mineTitle": "Sfotografuj rzecz i zobacz ją na manekinie",
+    "mineTips": [
+      "Połóż rzecz płasko na gładkiej powierzchni (łóżko, podłoga, ściana za wieszakiem).",
+      "Światło dzienne, cała rzecz w kadrze, nic dookoła.",
+      "Wytniemy ją, odczytamy kolor i tkaninę i ubierzemy manekina."
+    ],
+    "mineCamera": "Zrób zdjęcie",
+    "mineLibrary": "Wybierz zdjęcie",
+    "minePrivacy": "Wszystko dzieje się na Twoim urządzeniu: zdjęcie nie jest wysyłane. Twoje rzeczy zostają w tej przeglądarce.",
+    "minePhoto": "Twoje zdjęcie",
+    "minePack": "Packshot",
+    "mineWorking": "Wycinamy…",
+    "mineFailed": "Nie znaleźliśmy rzeczy",
+    "mineFailedHelp": "Spróbuj jeszcze raz na gładszym tle, z lepszym światłem i całą rzeczą w kadrze.",
+    "mineWhat": "Co to jest?",
+    "mineFabric": "Tkanina",
+    "mineName": "Nazwa (opcjonalnie)",
+    "mineSpeaks": "Mówi do znaków:",
+    "mineAgain": "Inne zdjęcie",
+    "mineWear": "Przymierz",
+    "fabric": {
+      "matte": "Bawełna / mat",
+      "satin": "Jedwab / satyna",
+      "velvet": "Aksamit",
+      "wool": "Wełna",
+      "leather": "Skóra"
+    },
+    "sculpt": {
+      "couture": "Couture",
+      "classic": "Klasyczny"
     }
   }
 }

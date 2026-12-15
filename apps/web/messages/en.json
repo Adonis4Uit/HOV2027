@@ -42,7 +42,9 @@
     "gifts": "Gift finder",
     "scanner": "Scanner",
     "social": "Social",
-    "salon": "Salon"
+    "salon": "Salon",
+    "fitting": "3D fitting room",
+    "hovapp": "Venus app"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -227,7 +229,9 @@
     "gifts": "Gift finder",
     "scanner": "Clothes scanner",
     "social": "Social",
-    "salon": "Salon"
+    "salon": "Salon",
+    "fitting": "3D fitting room",
+    "hovapp": "Venus app"
   },
   "Signs": {
     "aries": "Aries",
@@ -3399,7 +3403,8 @@
       },
       "fitting": {
         "title": "The 3D fitting room",
-        "text": "A 3D mannequin, male or female, that wears the house pieces: turn it, change the skin tone, see how a piece falls."
+        "text": "A 3D mannequin, male or female, that wears the house pieces: turn it, change the skin tone, see how a piece falls.",
+        "open": "Open the fitting room"
       }
     },
     "me": {
@@ -3436,6 +3441,134 @@
       "readingsKicker": "Readings",
       "readingsTitle": "Written for you, by hand",
       "boutique": "The boutique"
+    },
+    "bannerEyebrow": "The HOV app",
+    "bannerTitle": "Your Venus, your cards, your wardrobe. In one place.",
+    "bannerText": "Daily card, Venus sign, Destiny Matrix, numerology, the wardrobe scanner and a 3D mannequin that tries pieces on for you.",
+    "bannerCta": "Open the HOV app",
+    "bannerFitting": "3D fitting room"
+  },
+  "Fitting": {
+    "metaTitle": "3D fitting room",
+    "kicker": "The fitting room",
+    "title1": "See it worn,",
+    "title2": "in 3D.",
+    "lead": "Our mannequin wears the pieces for you: turn it, change its finish and pose, layer a look, then open the photograph of the piece worn.",
+    "mannequin": "The mannequin",
+    "gender": {
+      "female": "Woman",
+      "male": "Man"
+    },
+    "finish": {
+      "ivory": "Ivory",
+      "porcelain": "Porcelain",
+      "sand": "Sand",
+      "bronze": "Bronze",
+      "espresso": "Espresso",
+      "noir": "Noir",
+      "gold": "Gold"
+    },
+    "pose": "Pose",
+    "poses": {
+      "neutral": "Standing",
+      "hip": "Hand on hip",
+      "open": "Arms open",
+      "walk": "Walking"
+    },
+    "pieces": "Pieces to try",
+    "undress": "Take all off",
+    "empty": "No pieces for this mannequin yet: they are on their way.",
+    "sample": "Sample",
+    "photo": "Photo",
+    "seePhoto": "See the photo worn",
+    "back3d": "Back to 3D",
+    "toPiece": "Go to the piece",
+    "remove": "Take off",
+    "cat": {
+      "dress": "Dress",
+      "top": "Top",
+      "jacket": "Jacket",
+      "coat": "Coat",
+      "trousers": "Trousers",
+      "skirt": "Skirt",
+      "hat": "Hat",
+      "shoes": "Shoes",
+      "jewelry": "Jewellery"
+    },
+    "views": {
+      "front": "Front",
+      "side": "Side",
+      "back": "Back"
+    },
+    "prevView": "Previous view",
+    "nextView": "Next view",
+    "aiPhoto": "Worn · studio render",
+    "noPhoto": "No photo of this piece yet",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "loading": "Dressing the mannequin…",
+    "hint3d": "Drag to turn · scroll or pinch to zoom · double-click to reset",
+    "about": "In 3D the mannequin wears the cut and the real fabric of each piece, read from its packshot. The photographs marked “studio render” show the piece on the same mannequin and are made digitally from the packshot: the real piece may differ in small details.",
+    "reset": "Reset the view",
+    "auto": "Turn by itself",
+    "hintFull": "Drag to turn and tilt · pinch to zoom · two fingers to move",
+    "full": "Full screen",
+    "exitFull": "Close full screen",
+    "shoot": "Save a picture",
+    "shot": "Picture ready",
+    "save": "Save the look",
+    "saved": "Look saved",
+    "savedLooks": "Your saved looks",
+    "look": "Look",
+    "lookOf": "{sign} look",
+    "close": "Close",
+    "delete": "Delete",
+    "readKicker": "What this look says",
+    "speaks": "This look speaks to Venus in {sign}",
+    "yours": "It is your Venus: you in {sign} wear this as if it were made for you.",
+    "notYours": "Your Venus in {sign} would add:",
+    "shopSign": "Pieces for {sign}",
+    "filter": {
+      "all": "All",
+      "clothes": "Clothes",
+      "extras": "Hats, shoes, jewellery",
+      "mine": "Mine"
+    },
+    "yoursTag": "Yours",
+    "mineEmpty": "You have not added a piece yet: photograph one.",
+    "mineAdd": "Try your own piece",
+    "mineHelp": "Photograph it: we cut it out and the mannequin wears it.",
+    "mineKicker": "Your wardrobe",
+    "mineTitle": "Photograph a piece, see it worn",
+    "mineTips": [
+      "Lay the piece flat on a plain surface (a bed, the floor, a wall behind a hanger).",
+      "Daylight, the whole piece in the picture, nothing else around it.",
+      "We cut it out, read its colour and fabric, and dress the mannequin."
+    ],
+    "mineCamera": "Take a photo",
+    "mineLibrary": "Choose a photo",
+    "minePrivacy": "Everything happens on your device: the photo is not uploaded. Your pieces stay in this browser.",
+    "minePhoto": "Your photo",
+    "minePack": "Packshot",
+    "mineWorking": "Cutting it out…",
+    "mineFailed": "We could not find the piece",
+    "mineFailedHelp": "Try again on a plainer background, with more light and the whole piece in the frame.",
+    "mineWhat": "What is it?",
+    "mineFabric": "Fabric",
+    "mineName": "Name (optional)",
+    "mineSpeaks": "It speaks to",
+    "mineAgain": "Another photo",
+    "mineWear": "Wear it",
+    "fabric": {
+      "matte": "Cotton / matte",
+      "satin": "Silk / satin",
+      "velvet": "Velvet",
+      "wool": "Wool",
+      "leather": "Leather"
+    },
+    "sculpt": {
+      "couture": "Couture",
+      "classic": "Classic"
     }
   }
 }

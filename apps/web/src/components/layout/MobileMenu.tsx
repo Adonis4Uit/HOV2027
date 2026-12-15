@@ -39,6 +39,7 @@ export function MobileMenu({
   const searchLabel = useTranslations("Search")("ph");
   const { profile } = useAuth();
   const staff = !!profile && profile.role !== "customer";
+  const { hovApp } = useSiteUi();
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
 
@@ -122,7 +123,13 @@ export function MobileMenu({
                   <Icon name="shield" className="h-4 w-4 text-[#C6A15B]" /> Admin · Studio
                 </Link>
               )}
-              {secondary.map((it) => (
+              {hovApp?.menu && (
+                <Link href="/hovapp" onClick={() => setOpen(false)} className="flex items-center justify-between gap-3 rounded-full border border-gold/50 bg-gold/10 px-4 py-3 text-[11px] tracking-[0.24em] uppercase">
+                  <span className="flex items-center gap-3"><Icon name="venus" className="h-4 w-4 text-gold" /> HOV APP</span>
+                  <Icon name="arrow" className="h-3.5 w-3.5 text-gold" />
+                </Link>
+              )}
+              {secondary.filter((it) => !(hovApp?.menu && it.href === "/hovapp")).map((it) => (
                 <Link
                   key={it.href}
                   href={it.href}

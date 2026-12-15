@@ -70,3 +70,10 @@ Storage: public bucket `media` (staff upload/update/delete).
 - Tools: `components/tools/*` (gift finder, scanner), calculator dossier `components/calculator/StyleDossier.tsx`,
   canvas 3D sky `components/ui/Orbits.tsx`. Discounts/referrals in DB RPCs (`place_order` applies the code).
   Settings keys added: `maintenance`, `referral`, `decks_limit`, `sections`, `home_blocks`, `zodiac_style`, `mobile_nav`.
+
+## Fitting room and HOV APP dashboard (session 8)
+- `/fitting` + `/hovapp/fitting`: `components/fitting/*` (three.js mannequin, look reading, own pieces, pictures).
+  Pieces: `site_settings.tryon_garments` (samples in `lib/tryon.ts` until saved). Options and HOV APP links:
+  `site_settings.hov_app`. Prices: `site_settings.app_plans`.
+- Admin › HOV APP: `/admin/hovapp` (`HovAppManager.tsx`), access key `hovapp`.
+- The app's own tables (`app_*`) are designed but not created yet: see HANDOFF, session 8, Next 1.

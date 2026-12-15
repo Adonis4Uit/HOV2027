@@ -5,6 +5,7 @@ import { HomeOracle } from "@/components/home/HomeOracle";
 import { CalculatorBand } from "@/components/home/CalculatorBand";
 import { DropFeature } from "@/components/home/DropFeature";
 import { Hero } from "@/components/home/Hero";
+import { HovAppBanner } from "@/components/home/HovAppBanner";
 import { Journal } from "@/components/home/Journal";
 import { Marquee } from "@/components/home/Marquee";
 import { OracleTrio } from "@/components/home/OracleTrio";
@@ -33,7 +34,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations("Home");
   const ribbon = t.raw("ribbon") as string[];
-  const { shopEnabled, sections, home } = await getSettings();
+  const { shopEnabled, sections, home, hovApp } = await getSettings();
   const on = (k: HomeBlockKey) => {
     const need = HOME_BLOCK_NEEDS[k];
     return !need || (need === "shop" ? shopEnabled : sections[need] && (k !== "drop" || shopEnabled));
@@ -74,6 +75,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {home.filter((b) => b.visible && on(b.key)).map((b) => (
         <Fragment key={b.key}>{blocks[b.key]}</Fragment>
       ))}
+      {hovApp.banner && <HovAppBanner image={hovApp.bannerImage || undefined} />}
     </>
   );
 }

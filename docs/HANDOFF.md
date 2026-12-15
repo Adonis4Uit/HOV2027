@@ -366,3 +366,54 @@ At the end of every session update this file + push, and send the owner an Itali
   calls `useSearchParams()` (MatrixExperience, NumerologyExperience, AuthForms) must sit inside `<Suspense>` on any
   static page, or the Hostinger build fails ("missing-suspense-with-csr-bailout"). Deployed: a50ecb7 (CDN purged).
   Keep-awake job verified (HTTP 200 every 4 minutes in `net._http_response`).
+
+- Session 8 (15/12 late night) — 3D fitting room, HOV APP dashboard, HOV APP links:
+  - **Fitting room** `/fitting` (site section `fitting`, Admin › Sections) and `/hovapp/fitting`.
+    `components/fitting/Mannequin3D.tsx` (three.js, dynamic import): two bodies, `couture` (lofted rings: torso with
+    bust/seat/collarbone bumps, abstract face, sculpted arms/hands/legs/feet; default) and `classic` (jointed lathe +
+    capsules). Clothes are shells over the body (dress, top, jacket, coat, trousers, skirt; fabric texture read from
+    the packshot by `lib/packshot.ts › fabricOf`), accessories are built in 3D (hat widebrim/fedora/beret, shoes
+    heels/oxford/boots, jewelry necklace/pearls/earrings/bracelet). Controls: drag = orbit, shift/right drag = pan,
+    wheel/pinch = zoom, double click = reset, arrows/+/−/0, Front/Side/Back, auto-rotate, full screen. API on the
+    host element for tests: `document.querySelector('[data-immersive]').__mq` (`view`, `zoom`, `setAuto`, `snapshot`).
+    `FittingRoom.tsx`: 3D/Photo modes, look picture (`snapshot.ts`, 1080×1440, share sheet on phones), saved looks
+    (localStorage `hov.fitting.looks`), "what this look says" (`lib/look.ts`: Venus sign, style names, palette, compared
+    with the visitor's Venus), "try your own piece" (`PieceSheet.tsx` + `lib/packshot.ts › makePackshot`: background
+    removed in the browser, nothing uploaded; pieces live in localStorage `hov.fitting.mine`).
+  - **Pieces** live in `site_settings.tryon_garments` (JSON array, `lib/tryon.ts › normalizeGarments`); until it is
+    saved once the 12 `SAMPLE_GARMENTS` show. Sample pictures are AI test samples, not shop products:
+    `media/gen/tryon/<slug>-pack.png` (12), `<slug>-front|side|back.png` (5 clothes), `mannequin-f|m.png`.
+  - **Admin › HOV APP** (`/admin/hovapp`, ACCESS `hovapp`: admin + shop_manager; `components/admin/HovAppManager.tsx`):
+    tabs Overview, Links, 3D fitting room (default mannequin, own pieces, look pictures), Fitting-room pieces (full
+    CRUD in 3 languages: name, note, style, category, 3D shape, gender, colours, finish, Venus signs, packshot, worn
+    photos, product code, visible, order), Prices & payments (`app_plans`, also still in Sections), Members & orders
+    (placeholder until the app tables exist). Settings keys: `hov_app` (`HovAppSettings` in `lib/settings.ts`),
+    `tryon_garments`, `app_plans`.
+  - **HOV APP links** (each switchable in Admin › HOV APP › Links): phone hamburger entry (`MobileMenu`, not in the
+    desktop main nav), banner at the bottom of the home page (`components/home/HovAppBanner.tsx`, texts
+    `HovApp.banner*`, optional picture), fan menu (`FloatDock`, item appended in `(site)/layout.tsx`), user dropdown
+    (`AccountMenu`). `SiteUi` context carries `hovApp.menu/account`.
+  - `/hovapp/scanner`: the fitting-room card now opens `/hovapp/fitting` (self scanner still "soon").
+  - Fixed: fitting room restored the saved look and then overwrote it with defaults in React strict mode (state flag
+    `restored` instead of a ref).
+
+### Next (session 8)
+1. **App database — NOT applied, waiting for the owner's OK.** `apply_migration hov_app_and_tryon` timed out on a
+   confirmation the owner could not see on the phone. Re-send it **additive only** (no `drop …`; use
+   `create or replace`): tables `app_profiles` (id → auth.users, display_name, locale, birth_*, venus_sign, sun_sign,
+   sync_site, origin web|apk|ios, credits, premium_until), `app_ledger`, `app_orders` (sequence from 5001; kind
+   premium_monthly|premium_yearly|credits; method transfer|blik|stripe|p24; status), `app_daily_cards`, `app_saves`
+   (kind scan|selfscan|tryon|tarot|compat|note, data ≤ 20000 bytes); functions `app_join`, `app_sync_from_site`
+   (trigger on `profiles` birth columns), `app_order` (prices from `site_settings.app_plans`), `app_order_confirm`
+   (staff), `app_order_cancel`, `app_spend`, `app_grant`; RLS own-row + staff. `tryon_garments` as a table is no
+   longer needed (it is a setting).
+2. Then: `useAppAccount` (app_join, credits, Premium), daily card saved, orders for Premium/credit packs (manual
+   transfer/BLIK first; Stripe/Przelewy24 when the owner has accounts, keys only as Hostinger env/Supabase secrets),
+   Admin › HOV APP › Members & orders (confirm → credits/Premium, grant), `FittingRoom` already tries `app_saves`.
+3. Self scanner v1 (selfie colours + chart advice, in the browser).
+4. Mannequin: the couture body is sculpted in code. A scanned-quality model would need an image-to-3D GLB
+   (Higgsfield `generate_3d`, cost not checked) loaded with GLTFLoader; clothes shells would then need refitting.
+   Automatic AI packshots/worn photos from the dashboard would need a Higgsfield API key on the server (today they
+   are generated through the connector; the in-browser cut-out is free).
+5. Not tested in a real browser session: Admin › HOV APP (needs a login; type-checked only), look picture and
+   photo mode with real images (the sandbox cannot load Supabase Storage).

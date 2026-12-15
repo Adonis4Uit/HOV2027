@@ -32,7 +32,7 @@ export default async function SiteLayout({ children, params }: { children: React
   const uiMedia = await getUiMedia();
   const note = settings.announcement.enabled ? settings.announcement[locale as "en" | "pl" | "it"] : "";
   return (
-    <SiteUiProvider value={{ zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets, media: uiMedia }}>
+    <SiteUiProvider value={{ zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets, media: uiMedia, hovApp: { menu: settings.hovApp.menu, account: settings.hovApp.account } }}>
     <OracleProvider value={oracle}>
     <BagProvider enabled={settings.shopEnabled} eurRate={settings.fx.eur_pln}>
       {settings.maintenance.enabled && (
@@ -60,7 +60,7 @@ export default async function SiteLayout({ children, params }: { children: React
       <RefCapture />
       <BlockedGate />
       {settings.floatDock.install && <InstallPrompt />}
-      <FloatDock dock={settings.floatDock} labels={{ top: td("top"), menu: td("menu"), close: td("close") }} />
+      <FloatDock dock={settings.hovApp.dock && !settings.floatDock.items.some((x) => x.href === "/hovapp") ? { ...settings.floatDock, items: [...settings.floatDock.items, { href: "/hovapp", icon: "venus", label: { pl: "HOV APP", en: "HOV APP", it: "HOV APP" } }] } : settings.floatDock} labels={{ top: td("top"), menu: td("menu"), close: td("close") }} />
     </BagProvider>
     </OracleProvider>
     </SiteUiProvider>

@@ -42,7 +42,9 @@
     "gifts": "Trova regalo",
     "scanner": "Scanner",
     "social": "Social",
-    "salon": "Salotto"
+    "salon": "Salotto",
+    "fitting": "Camerino 3D",
+    "hovapp": "App di Venere"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -227,7 +229,9 @@
     "gifts": "Trova regalo",
     "scanner": "Scanner dei vestiti",
     "social": "Social",
-    "salon": "Salotto"
+    "salon": "Salotto",
+    "fitting": "Camerino 3D",
+    "hovapp": "App di Venere"
   },
   "Signs": {
     "aries": "Ariete",
@@ -3399,7 +3403,8 @@
       },
       "fitting": {
         "title": "Il camerino 3D",
-        "text": "Un manichino 3D, donna o uomo, che indossa i capi della maison: giralo, cambia carnagione, guarda come cade un capo."
+        "text": "Un manichino 3D, donna o uomo, che indossa i capi della maison: giralo, cambia carnagione, guarda come cade un capo.",
+        "open": "Apri il camerino"
       }
     },
     "me": {
@@ -3436,6 +3441,134 @@
       "readingsKicker": "Letture",
       "readingsTitle": "Scritte per te, a mano",
       "boutique": "La boutique"
+    },
+    "bannerEyebrow": "L'app HOV",
+    "bannerTitle": "La tua Venere, le tue carte, il tuo guardaroba. In un posto solo.",
+    "bannerText": "Carta del giorno, segno di Venere, Matrice del Destino, numerologia, lo scanner del guardaroba e un manichino 3D che prova i capi per te.",
+    "bannerCta": "Apri l'app HOV",
+    "bannerFitting": "Camerino 3D"
+  },
+  "Fitting": {
+    "metaTitle": "Camerino 3D",
+    "kicker": "Il camerino",
+    "title1": "Guardalo indossato,",
+    "title2": "in 3D.",
+    "lead": "Il nostro manichino indossa i capi per te: giralo, cambia finitura e posa, componi un look a strati, poi apri la foto del capo indossato.",
+    "mannequin": "Il manichino",
+    "gender": {
+      "female": "Donna",
+      "male": "Uomo"
+    },
+    "finish": {
+      "ivory": "Avorio",
+      "porcelain": "Porcellana",
+      "sand": "Sabbia",
+      "bronze": "Bronzo",
+      "espresso": "Espresso",
+      "noir": "Noir",
+      "gold": "Oro"
+    },
+    "pose": "Posa",
+    "poses": {
+      "neutral": "In piedi",
+      "hip": "Mano sul fianco",
+      "open": "Braccia aperte",
+      "walk": "In cammino"
+    },
+    "pieces": "Capi da provare",
+    "undress": "Togli tutto",
+    "empty": "Per questo manichino non ci sono ancora capi: stanno arrivando.",
+    "sample": "Esempio",
+    "photo": "Foto",
+    "seePhoto": "Guarda la foto indossata",
+    "back3d": "Torna al 3D",
+    "toPiece": "Vai al capo",
+    "remove": "Togli",
+    "cat": {
+      "dress": "Abito",
+      "top": "Top",
+      "jacket": "Giacca",
+      "coat": "Cappotto",
+      "trousers": "Pantaloni",
+      "skirt": "Gonna",
+      "hat": "Cappello",
+      "shoes": "Scarpe",
+      "jewelry": "Gioielli"
+    },
+    "views": {
+      "front": "Davanti",
+      "side": "Lato",
+      "back": "Dietro"
+    },
+    "prevView": "Vista precedente",
+    "nextView": "Vista successiva",
+    "aiPhoto": "Indossato · render di studio",
+    "noPhoto": "Questo capo non ha ancora la foto",
+    "zoomIn": "Avvicina",
+    "zoomOut": "Allontana",
+    "loading": "Vestiamo il manichino…",
+    "hint3d": "Trascina per girare · rotella o pizzico per lo zoom · doppio clic per ripristinare",
+    "about": "In 3D il manichino indossa il taglio e il tessuto vero di ogni capo, letto dal suo packshot. Le foto segnate “render di studio” mostrano il capo sullo stesso manichino e sono create digitalmente dal packshot: il capo reale può differire in piccoli dettagli.",
+    "reset": "Ripristina la vista",
+    "auto": "Gira da solo",
+    "hintFull": "Trascina per girare e inclinare · pizzica per lo zoom · due dita per spostare",
+    "full": "Schermo intero",
+    "exitFull": "Chiudi schermo intero",
+    "shoot": "Salva un'immagine",
+    "shot": "Immagine pronta",
+    "save": "Salva il look",
+    "saved": "Look salvato",
+    "savedLooks": "I tuoi look salvati",
+    "look": "Look",
+    "lookOf": "Look {sign}",
+    "close": "Chiudi",
+    "delete": "Elimina",
+    "readKicker": "Cosa dice questo look",
+    "speaks": "Questo look parla a Venere in {sign}",
+    "yours": "È la tua Venere: tu, con Venere in {sign}, lo indossi come fatto su misura.",
+    "notYours": "La tua Venere in {sign} aggiungerebbe:",
+    "shopSign": "Capi per {sign}",
+    "filter": {
+      "all": "Tutto",
+      "clothes": "Abiti",
+      "extras": "Cappelli, scarpe, gioielli",
+      "mine": "Miei"
+    },
+    "yoursTag": "Tuo",
+    "mineEmpty": "Non hai ancora aggiunto un capo: fotografane uno.",
+    "mineAdd": "Prova un tuo capo",
+    "mineHelp": "Fotografalo: lo ritagliamo e il manichino lo indossa.",
+    "mineKicker": "Il tuo guardaroba",
+    "mineTitle": "Fotografa un capo, guardalo indossato",
+    "mineTips": [
+      "Stendi il capo su una superficie uniforme (letto, pavimento, parete dietro una gruccia).",
+      "Luce del giorno, tutto il capo nell'inquadratura, niente intorno.",
+      "Lo ritagliamo, leggiamo colore e tessuto e vestiamo il manichino."
+    ],
+    "mineCamera": "Scatta una foto",
+    "mineLibrary": "Scegli una foto",
+    "minePrivacy": "Tutto avviene sul tuo dispositivo: la foto non viene caricata. I tuoi capi restano in questo browser.",
+    "minePhoto": "La tua foto",
+    "minePack": "Packshot",
+    "mineWorking": "Lo ritagliamo…",
+    "mineFailed": "Non abbiamo trovato il capo",
+    "mineFailedHelp": "Riprova su uno sfondo più uniforme, con più luce e tutto il capo nell'inquadratura.",
+    "mineWhat": "Che cos'è?",
+    "mineFabric": "Tessuto",
+    "mineName": "Nome (facoltativo)",
+    "mineSpeaks": "Parla a",
+    "mineAgain": "Un'altra foto",
+    "mineWear": "Indossalo",
+    "fabric": {
+      "matte": "Cotone / opaco",
+      "satin": "Seta / raso",
+      "velvet": "Velluto",
+      "wool": "Lana",
+      "leather": "Pelle"
+    },
+    "sculpt": {
+      "couture": "Couture",
+      "classic": "Classico"
     }
   }
 }

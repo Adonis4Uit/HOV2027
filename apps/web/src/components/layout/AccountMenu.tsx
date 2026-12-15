@@ -6,11 +6,13 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon, type IconName, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { useSiteUi } from "@/components/ui/SiteUi";
 
 /** The avatar in the header opens a small menu of shortcuts; staff also see the Studio. */
 export function AccountMenu() {
   const t = useTranslations("AccountMenu");
   const tr = useTranslations("Roles");
+  const { hovApp } = useSiteUi();
   const { user, profile, signOut } = useAuth();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -94,6 +96,14 @@ export function AccountMenu() {
               </Link>
             </li>
           ))}
+          {hovApp?.account && (
+            <li>
+              <Link href="/hovapp" role="menuitem" className="group mx-3 mt-1.5 flex items-center gap-3 rounded-full border border-gold/45 bg-gold/10 px-3.5 py-2 text-[11px] tracking-[0.2em] uppercase transition-colors hover:bg-gold/20">
+                <Icon name="venus" className="h-4 w-4 text-gold" />
+                HOV APP
+              </Link>
+            </li>
+          )}
         </ul>
         <button
           type="button"

@@ -23,3 +23,9 @@ Higgsfield credits: plan renewed 2026-12-15 (1000 credits). Owner asked: use che
 `gen/decor/`: moon-window (Moon calendar), orrery (retrogrades), elements (element quiz), search (search empty state),
 sizes (size guide), salon-room (Salon members), year (Matrix year card), pendulum (Yes/No tarot), trunk (About timeline),
 night-window (home "two weeks"), coupes (Venus compatibility), letters (About FAQ). All are slots `decor.*` in Admin › Images.
+
+## 2026-12-15 (night) — fitting-room test samples (22 Nano Banana + 7 Z-Image, about 23 credits)
+`gen/tryon/`: `mannequin-f.png`, `mannequin-m.png`; packshots `<slug>-pack.png` for the 12 sample pieces
+(silk-slip-dress, ivory-blazer, emerald-trousers, herringbone-coat, plum-velvet-jacket, burgundy-wide-hat,
+charcoal-fedora, black-patent-pumps, cognac-oxfords, gold-medallion, pearl-strand, garnet-drops); worn photos
+`<slug>-front|side|back.png` for the 5 clothes. AI-made samples to test the fitting room, not shop products.
