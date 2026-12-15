@@ -92,9 +92,9 @@ export function MatrixCompat() {
             <Link href="/readings?kind=matrix" className="mt-8 inline-flex items-center gap-2 border-b border-gold pb-1 text-[11px] tracking-[0.24em] uppercase">{t("more")} →</Link>
           </div>
         ) : (
-          <div className="flex items-center justify-center gap-4 opacity-60">
+          <div className="flex items-center justify-center gap-4">
             {[6, 17, 21].map((n, i) => (
-              <div key={n} className="w-[30%] max-w-[160px]" style={{ transform: `rotate(${(i - 1) * 8}deg) translateY(${i === 1 ? -14 : 0}px)` }}>
+              <div key={n} className="w-[30%] max-w-[160px] drop-shadow-[0_24px_30px_rgba(0,0,0,.25)] hover:z-10" style={{ ["--r" as string]: `${(i - 1) * 8}deg`, marginTop: i === 1 ? -28 : 0, animation: `hov-float ${6 + i}s ease-in-out ${i * 0.4}s infinite` }}>
                 <ArcanumCard a={arcanum(n)} lang={lang} sizes="160px" />
               </div>
             ))}

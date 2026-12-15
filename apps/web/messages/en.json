@@ -1297,7 +1297,20 @@
     "linesLead": "The matrix reads your date of birth as seven lines: what you came to learn, to master, to give. Each one has its own style key.",
     "linesCta": "Order the full matrix reading",
     "linesNote": "Your personal arcana for every line, written by the house and delivered to your account.",
-    "pairCta": "Two dates, one wardrobe"
+    "pairCta": "Two dates, one wardrobe",
+    "ribbon": {
+      "open": "Open",
+      "prev": "Previous card",
+      "next": "Next card",
+      "hint": "Point to stop · drag or use the arrows · click a card to open it",
+      "hintTouch": "Tap a card to stop it · tap again to open",
+      "close": "Close",
+      "style": "In your wardrobe",
+      "shadow": "The shadow",
+      "palette": "Palette",
+      "readMine": "Read my matrix",
+      "tarot": "The Venus Tarot"
+    }
   },
   "Tarot": {
     "metaTitle": "The Venus Tarot",
@@ -2199,7 +2212,9 @@
     "later": "Not now",
     "ios1": "Tap Share in Safari's bar",
     "ios2": "Choose “Add to Home Screen”",
-    "ios3": "Open House of Venus from your home screen"
+    "ios3": "Open House of Venus from your home screen",
+    "close": "Close",
+    "never": "Don't show this again"
   },
   "NotFound": {
     "kicker": "Lost in the stars",
@@ -2243,7 +2258,12 @@
     "liveNote": "Loaded from TikTok only when you press the button.",
     "close": "Close",
     "house": "House of Venus",
-    "openLink": "Open the link"
+    "openLink": "Open the link",
+    "igTitle": "Instagram, live",
+    "igLead": "The latest posts from our Instagram, shown by Instagram itself.",
+    "igLoad": "Show Instagram",
+    "igNote": "Loaded from Instagram only when you press the button.",
+    "igOpen": "Open on Instagram"
   },
   "MatrixCompat": {
     "kicker": "Matrix for two",

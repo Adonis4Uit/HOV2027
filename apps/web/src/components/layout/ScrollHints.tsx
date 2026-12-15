@@ -8,6 +8,8 @@ import { usePathname } from "@/i18n/navigation";
  * first time it comes into view. Works on any element that overflows sideways; opt out with
  * data-no-hint.
  */
+const GRABBED = new WeakSet<HTMLElement>();
+
 export function ScrollHints() {
   const path = usePathname();
   useEffect(() => {
@@ -36,6 +38,48 @@ export function ScrollHints() {
       },
       { threshold: 0.6 },
     );
+    // With a mouse, a strip can be dragged sideways like on a phone (a drag never counts as a click).
+    const grab = (el: HTMLElement) => {
+      if (GRABBED.has(el)) return;
+      GRABBED.add(el);
+      let start = 0;
+      let from = 0;
+      let down = false;
+      let moved = false;
+      el.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        down = true;
+        moved = false;
+        start = e.clientX;
+        from = el.scrollLeft;
+      });
+      el.addEventListener("pointermove", (e) => {
+        if (!down) return;
+        const dx = e.clientX - start;
+        if (!moved && Math.abs(dx) > 6) {
+          moved = true;
+          el.style.scrollBehavior = "auto";
+          el.style.cursor = "grabbing";
+          el.setPointerCapture(e.pointerId);
+        }
+        if (moved) el.scrollLeft = from - dx;
+      });
+      const end = () => {
+        down = false;
+        el.style.scrollBehavior = "";
+        el.style.cursor = "";
+      };
+      el.addEventListener("pointerup", end);
+      el.addEventListener("pointercancel", end);
+      el.addEventListener("click", (e) => {
+        if (moved) {
+          e.preventDefault();
+          e.stopPropagation();
+          moved = false;
+        }
+      }, true);
+      el.addEventListener("dragstart", (e) => moved && e.preventDefault());
+    };
     const scan = () => {
       document.querySelectorAll<HTMLElement>("main *, nav *").forEach((el) => {
         if (tracked.has(el) || el.closest("[data-no-hint]")) return;
@@ -55,6 +99,7 @@ export function ScrollHints() {
         }
         mark(el);
         el.addEventListener("scroll", () => mark(el), { passive: true });
+        grab(el);
         io.observe(el);
       });
     };

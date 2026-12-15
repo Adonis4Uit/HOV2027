@@ -269,3 +269,9 @@ At the end of every session update this file + push, and send the owner an Itali
   - Hydration fixes: rounded trig coordinates (CosmicBackdrop, EclipticWheel, Manifesto).
   - Owner to do: bank details (IBAN/BLIK) are empty in Admin › Settings › Payment, so the reading/ order screens say
     "details will be sent by e-mail". Instagram still needs a Creator account + token.
+- Session 5d: header almost opaque (no coloured halos through the glass); install invitation: close button above the
+  header row (was covered), once per visit, close = 3 days, "Not now" = 10 days, "Don't show again"; Matrix ribbon
+  (`components/matrix/ArcanaRibbon.tsx`) is interactive (pause on hover/tap, drag, arrows, card sheet with style/shadow/
+  palette, prev/next); MatrixCompat sample cards no longer faded; shop Venus strip has arrows on desktop; every sideways
+  strip can be dragged with the mouse (ScrollHints). Instagram: official profile embed block `liveIg`
+  (`components/social/InstagramLive.tsx`, switch in Admin › Social) and per-post official embed for posts without cover.

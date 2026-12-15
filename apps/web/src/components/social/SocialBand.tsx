@@ -11,7 +11,7 @@ import { getFeed, getSocialSettings, postHref, shortCaption, socialProfiles, typ
  * slow ribbon that pauses on hover. Without posts it shows an editorial collage and the follow buttons.
  */
 export async function SocialBand() {
-  const [t, settings, posts, imgs] = await Promise.all([getTranslations("Social"), getSettings(), getFeed((await getSocialSettings()).homeCount), getSiteImages()]);
+  const [t, settings, posts, imgs] = await Promise.all([getTranslations("Social"), getSettings(), getFeed((await getSocialSettings()).homeCount).then((l) => l.filter((p) => p.image)), getSiteImages()]);
   const profiles = socialProfiles(settings.contact).filter((p) => p.network !== "facebook" || p.url !== settings.contact.instagram);
   const ig = profiles.find((p) => p.network === "instagram");
   return (

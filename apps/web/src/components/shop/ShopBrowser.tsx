@@ -298,14 +298,40 @@ export function ShopBrowser({
 /** Under the bar: every Venus sign in a scrolling row, in step with the sign chosen in the filters (or arriving from a sign page). */
 function ZodiacStrip({ value, onPick, names, allLabel, label }: { value: Sign | null; onPick: (v: Sign | null) => void; names: Record<Sign, string>; allLabel: string; label: string }) {
   const row = useRef<HTMLDivElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const mark = () => {
+    const el = row.current;
+    if (el) setEdge({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+  };
+  // The chosen sign slides to the middle of the strip (without moving the page).
   useEffect(() => {
-    const el = row.current?.querySelector<HTMLElement>(`[data-sign="${value ?? "all"}"]`);
-    el?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    const el = row.current;
+    const b = el?.querySelector<HTMLElement>(`[data-sign="${value ?? "all"}"]`);
+    if (el && b) el.scrollTo({ left: b.offsetLeft - (el.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
+    const id = setTimeout(mark, 400);
+    return () => clearTimeout(id);
   }, [value]);
+  const by = (dir: 1 | -1) => row.current?.scrollBy({ left: dir * row.current.clientWidth * 0.6, behavior: "smooth" });
   return (
     <div className="mx-auto mt-5 max-w-[1440px] px-6">
       <p className="mb-2 flex items-center gap-2 text-[10px] tracking-[0.28em] text-muted uppercase"><Icon name="venus" className="h-3.5 w-3.5 text-gold" /> {label}</p>
-      <div ref={row} className="hov-noscrollbar -mx-6 flex gap-2 overflow-x-auto px-6 pb-2" data-lenis-prevent>
+      <div className="relative">
+      {(["prev", "next"] as const).map((k) => (
+        <button
+          key={k}
+          type="button"
+          aria-label={k}
+          onClick={() => by(k === "next" ? 1 : -1)}
+          className={cn(
+            "absolute top-[calc(50%-4px)] z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-hairline bg-bg shadow-[0_8px_24px_-10px_rgba(0,0,0,.35)] transition-all duration-300 hover:border-gold hover:text-gold md:flex",
+            k === "prev" ? "-left-3" : "-right-3",
+            (k === "prev" ? edge.start : edge.end) && "pointer-events-none scale-75 opacity-0",
+          )}
+        >
+          <Icon name="arrow" className={cn("h-4 w-4", k === "prev" && "rotate-180")} />
+        </button>
+      ))}
+      <div ref={row} onScroll={mark} className="hov-noscrollbar -mx-6 flex gap-2 overflow-x-auto scroll-smooth px-6 pb-2 md:mx-0 md:px-1" data-lenis-prevent>
         {([null, ...SIGNS] as (Sign | null)[]).map((s) => {
           const on = value === s;
           return (
@@ -324,6 +350,7 @@ function ZodiacStrip({ value, onPick, names, allLabel, label }: { value: Sign | 
             </button>
           );
         })}
+      </div>
       </div>
     </div>
   );

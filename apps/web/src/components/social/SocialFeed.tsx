@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { NetworkMark, networkName } from "@/components/icons/SocialIcons";
 import { cn } from "@/lib/cn";
-import { postHref, shortCaption, type SocialMedia, type SocialPost } from "@/lib/social";
+import { igEmbed, postHref, shortCaption, type SocialMedia, type SocialPost } from "@/lib/social";
 
 export type FeedLabels = { all: string; open: string; pinned: string; video: string; reel: string; carousel: string; close: string; house: string; openLink: string };
 
@@ -37,6 +37,12 @@ export function SocialFeed({ posts, labels }: { posts: SocialPost[]; labels: Fee
           <li key={p.id} className="mb-3 break-inside-avoid sm:mb-4" style={{ animation: `hov-card .7s ${Math.min(i, 12) * 50}ms both` }}>
             <button type="button" onClick={() => setOpen(i)} className="group block w-full overflow-hidden rounded-2xl border border-hairline bg-surface text-left transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,.6)] active:scale-[.98]">
               <div className={cn("relative overflow-hidden bg-[#0C0B0D]", tall(p) ? "aspect-[9/14]" : "aspect-[4/5]")}>
+                {!p.image && igEmbed(p) && (
+                  <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_30%_110%,#FFD776,#F56040_30%,#C13584_60%,#5851DB)] text-white">
+                    <NetworkMark network="instagram" className="h-10 w-10" />
+                    <span className="rounded-full bg-black/30 px-4 py-1.5 text-[10px] tracking-[0.2em] uppercase backdrop-blur">{labels.openLink}</span>
+                  </span>
+                )}
                 {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" loading={i < 4 ? "eager" : "lazy"} unoptimized={p.image.endsWith(".gif")} className="object-cover transition-transform duration-[1400ms] ease-[var(--hov-ease)] group-hover:scale-105" />}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
                 <span className="absolute top-3 left-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur"><NetworkMark network={p.network} className="h-4 w-4" /></span>
@@ -88,6 +94,9 @@ export function Viewer({ posts, index, onIndex, labels }: { posts: SocialPost[];
     <div role="dialog" aria-modal="true" className="fixed inset-0 z-[120] flex animate-[hov-fade-in_.3s_both] flex-col bg-[#0C0B0D]/96 text-[#EDE6DA] backdrop-blur-md md:flex-row">
       <button type="button" onClick={() => onIndex(null)} aria-label={labels.close} className="absolute top-4 right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-xl hover:bg-white/20">×</button>
       <div className="relative flex min-h-0 flex-1 items-center justify-center p-4 pt-16 md:p-10">
+        {!cur && igEmbed(p) && (
+          <iframe key={p.id} title="Instagram" src={igEmbed(p)!} loading="lazy" className="h-full max-h-[86svh] w-full max-w-[540px] animate-[hov-swap-in_.4s_both] rounded-xl border-0 bg-white" />
+        )}
         {cur && (
           <div key={`${p.id}-${m}`} className="relative flex h-full w-full animate-[hov-swap-in_.4s_both] items-center justify-center">
             {cur.type === "video" ? (

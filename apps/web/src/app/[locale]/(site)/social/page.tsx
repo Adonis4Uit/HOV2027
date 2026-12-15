@@ -9,6 +9,7 @@ import { getSettings, sectionOn } from "@/lib/settings";
 import { getSiteImages } from "@/lib/site-media";
 import { getFeed, getSocialSettings, socialProfiles, type SocialBlock } from "@/lib/social";
 import { TikTokLive } from "@/components/social/TikTokLive";
+import { InstagramLive } from "@/components/social/InstagramLive";
 import { Fragment } from "react";
 
 export const revalidate = 300;
@@ -27,6 +28,7 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
   const profiles = socialProfiles(settings.contact).filter((p) => p.network !== "facebook" || p.url !== settings.contact.instagram);
   const [first, second] = profiles;
   const tiktok = profiles.find((p) => p.network === "tiktok");
+  const insta = profiles.find((p) => p.network === "instagram");
   const blocks: Record<SocialBlock, React.ReactNode> = {
     profiles: (
       <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-24">
@@ -51,6 +53,12 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
       cfg.tiktokEmbed && cfg.sources.tiktok && tiktok ? (
         <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-24">
           <TikTokLive handle={tiktok.handle} url={tiktok.url} labels={{ title: t("liveTitle"), lead: t("liveLead"), load: t("liveLoad"), note: t("liveNote") }} />
+        </section>
+      ) : null,
+    liveIg:
+      cfg.instagramEmbed && cfg.sources.instagram && insta ? (
+        <section className="mx-auto max-w-[1440px] px-6 pt-10 md:pt-14">
+          <InstagramLive handle={insta.handle} url={insta.url} labels={{ title: t("igTitle"), lead: t("igLead"), load: t("igLoad"), note: t("igNote"), open: t("igOpen") }} />
         </section>
       ) : null,
     feed: (

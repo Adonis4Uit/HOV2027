@@ -17,7 +17,7 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
   const nav = items.filter(keep).map((x) => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon }));
   const secondary = extra.filter(keep).map((x) => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon }));
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline bg-bg/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-hairline bg-bg/[0.97] backdrop-blur-sm">
       <div className="mx-auto grid h-[var(--hov-header-h)] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6">
         <div className="flex items-center gap-1.5 sm:gap-6">
           <MobileMenu

@@ -27,7 +27,8 @@ export async function getSocialPosts(limit = 24): Promise<SocialPost[]> {
       .from("social_posts")
       .select("id, network, url, kind, image, caption, posted_at, pinned, media, title, link")
       .eq("visible", true)
-      .not("image", "is", null)
+      // Instagram posts added by link may have no cover (Instagram hides it): they show through its official embed.
+      .or("image.not.is.null,network.eq.instagram")
       .order("pinned", { ascending: false })
       .order("sort", { ascending: true })
       .order("posted_at", { ascending: false })
@@ -67,15 +68,22 @@ export const shortCaption = (c: string | null, n = 120) => {
 };
 
 /** Where a post leads: its original on the network, or the link set on a house post. */
+/** Instagram's official embed for one post (works for any public post, no token). */
+export const igEmbed = (p: Pick<SocialPost, "network" | "url">) => {
+  const m = p.network === "instagram" && p.url ? p.url.match(/instagram\.com\/(p|reel|tv)\/([\w-]+)/) : null;
+  return m ? `https://www.instagram.com/${m[1]}/${m[2]}/embed/captioned/` : null;
+};
 export const postHref = (p: SocialPost) => p.link || p.url || null;
 
-export const SOCIAL_BLOCKS = ["profiles", "live", "feed", "tag"] as const;
+export const SOCIAL_BLOCKS = ["profiles", "live", "liveIg", "feed", "tag"] as const;
 export type SocialBlock = (typeof SOCIAL_BLOCKS)[number];
 export type SocialSettings = {
   /** Which posts appear: the house's own, Instagram, TikTok. */
   sources: { house: boolean; instagram: boolean; tiktok: boolean };
   /** TikTok's official profile widget on /social (shows the latest videos by itself). */
   tiktokEmbed: boolean;
+  /** Instagram's official profile embed on /social (the latest posts, no Creator account needed). */
+  instagramEmbed: boolean;
   /** Order and switches of the /social page sections. */
   blocks: { key: SocialBlock; visible: boolean }[];
   /** How many previews the home band shows. */
@@ -84,6 +92,7 @@ export type SocialSettings = {
 export const SOCIAL_DEFAULT: SocialSettings = {
   sources: { house: true, instagram: true, tiktok: true },
   tiktokEmbed: true,
+  instagramEmbed: true,
   blocks: SOCIAL_BLOCKS.map((key) => ({ key, visible: true })),
   homeCount: 12,
 };
@@ -94,7 +103,17 @@ export function normalizeSocial(v: unknown): SocialSettings {
   return {
     sources: { ...SOCIAL_DEFAULT.sources, ...(o.sources ?? {}) },
     tiktokEmbed: typeof o.tiktokEmbed === "boolean" ? o.tiktokEmbed : SOCIAL_DEFAULT.tiktokEmbed,
-    blocks: [...saved.map((b) => ({ key: b.key, visible: b.visible !== false })), ...SOCIAL_DEFAULT.blocks.filter((b) => !seen.has(b.key))],
+    instagramEmbed: typeof o.instagramEmbed === "boolean" ? o.instagramEmbed : SOCIAL_DEFAULT.instagramEmbed,
+    // A section added later lands right after its neighbour in the default order.
+    blocks: SOCIAL_DEFAULT.blocks.filter((b) => !seen.has(b.key)).reduce(
+      (list, b) => {
+        const i = SOCIAL_BLOCKS.indexOf(b.key);
+        const prev = SOCIAL_BLOCKS.slice(0, i).reverse().find((k) => list.some((x) => x.key === k));
+        const at = prev ? list.findIndex((x) => x.key === prev) + 1 : 0;
+        return [...list.slice(0, at), b, ...list.slice(at)];
+      },
+      saved.map((b) => ({ key: b.key, visible: b.visible !== false })),
+    ),
     homeCount: Math.min(24, Math.max(3, Number(o.homeCount) || SOCIAL_DEFAULT.homeCount)),
   };
 }

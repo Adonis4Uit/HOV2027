@@ -45,7 +45,7 @@ const T = {
   refresh: { pl: "Odśwież podgląd", en: "Refresh preview", it: "Aggiorna anteprima" },
   del: { pl: "Usuń", en: "Delete", it: "Elimina" },
   sure: { pl: "Usunąć ten post ze strony?", en: "Remove this post from the site?", it: "Togliere questo post dal sito?" },
-  noImage: { pl: "Bez okładki: niewidoczny na stronie", en: "No cover: hidden on the site", it: "Senza copertina: non appare sul sito" },
+  noImage: { pl: "Bez okładki: Instagram pokazuje go w swoim oknie, inne posty nie są widoczne", en: "No cover: Instagram shows it in its own frame, other posts stay hidden", it: "Senza copertina: Instagram lo mostra nel suo riquadro, gli altri post non appaiono" },
   display: { pl: "Co i jak pokazywać", en: "What to show, and how", it: "Cosa mostrare e come" },
   srcHouse: { pl: "Posty domu (wgrane tutaj)", en: "House posts (uploaded here)", it: "Post della maison (caricati qui)" },
   srcIg: { pl: "Posty z Instagrama", en: "Instagram posts", it: "Post di Instagram" },
@@ -55,6 +55,8 @@ const T = {
   blocks: { pl: "Kolejność sekcji strony /social", en: "Order of the /social sections", it: "Ordine delle sezioni di /social" },
   bProfiles: { pl: "Profile", en: "Profiles", it: "Profili" },
   bLive: { pl: "TikTok na żywo", en: "Live TikTok", it: "TikTok dal vivo" },
+  bLiveIg: { pl: "Instagram na żywo", en: "Live Instagram", it: "Instagram dal vivo" },
+  liveIg: { pl: "Instagram na żywo na /social (oficjalne osadzenie profilu, bez konta Creator)", en: "Live Instagram on /social (official profile embed, no Creator account needed)", it: "Instagram dal vivo su /social (incorporamento ufficiale del profilo, senza account Creator)" },
   bFeed: { pl: "Ostatnie posty", en: "Latest posts", it: "Ultimi post" },
   bTag: { pl: "Oznacz nas", en: "Tag us", it: "Taggaci" },
   sync: { pl: "Automatyczny Instagram", en: "Automatic Instagram", it: "Instagram automatico" },
@@ -172,7 +174,7 @@ export function SocialManager({ contact, posts, status, isAdmin, config }: { con
     router.refresh();
   };
   const shown = filter === "all" ? order : order.filter((p) => p.network === filter);
-  const blockName: Record<SocialBlock, K> = { profiles: "bProfiles", live: "bLive", feed: "bFeed", tag: "bTag" };
+  const blockName: Record<SocialBlock, K> = { profiles: "bProfiles", live: "bLive", liveIg: "bLiveIg", feed: "bFeed", tag: "bTag" };
 
   return (
     <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
@@ -234,6 +236,10 @@ export function SocialManager({ contact, posts, status, isAdmin, config }: { con
             <label className="flex items-start gap-3 pt-2">
               <input type="checkbox" className="mt-1" checked={cfg.tiktokEmbed} onChange={(e) => saveCfg({ ...cfg, tiktokEmbed: e.target.checked })} />
               <span>{t("live")}</span>
+            </label>
+            <label className="flex items-start gap-3">
+              <input type="checkbox" className="mt-1" checked={cfg.instagramEmbed} onChange={(e) => saveCfg({ ...cfg, instagramEmbed: e.target.checked })} />
+              <span>{t("liveIg")}</span>
             </label>
           </div>
           <label className="mt-5 block">

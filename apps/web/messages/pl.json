@@ -1297,7 +1297,20 @@
     "linesLead": "Matryca czyta datę urodzenia jako siedem linii: czego masz się nauczyć, co opanować, co dać innym. Każda ma swój klucz stylu.",
     "linesCta": "Zamów pełny odczyt matrycy",
     "linesNote": "Twoje osobiste arkana dla każdej linii, napisane przez dom i dostarczone na Twoje konto.",
-    "pairCta": "Dwie daty, jedna garderoba"
+    "pairCta": "Dwie daty, jedna garderoba",
+    "ribbon": {
+      "open": "Otwórz",
+      "prev": "Poprzednia karta",
+      "next": "Następna karta",
+      "hint": "Najedź, by zatrzymać · przeciągnij lub użyj strzałek · kliknij kartę, by ją otworzyć",
+      "hintTouch": "Dotknij karty, by ją zatrzymać · dotknij ponownie, by otworzyć",
+      "close": "Zamknij",
+      "style": "W Twojej garderobie",
+      "shadow": "Cień",
+      "palette": "Paleta",
+      "readMine": "Moja matryca",
+      "tarot": "Tarot Wenus"
+    }
   },
   "Tarot": {
     "metaTitle": "Tarot Wenus",
@@ -2199,7 +2212,9 @@
     "later": "Nie teraz",
     "ios1": "Dotknij „Udostępnij” na pasku Safari",
     "ios2": "Wybierz „Do ekranu początkowego”",
-    "ios3": "Otwórz House of Venus z ekranu głównego"
+    "ios3": "Otwórz House of Venus z ekranu głównego",
+    "close": "Zamknij",
+    "never": "Nie pokazuj więcej"
   },
   "NotFound": {
     "kicker": "Zagubiona wśród gwiazd",
@@ -2243,7 +2258,12 @@
     "liveNote": "Ładowane z TikToka dopiero po naciśnięciu przycisku.",
     "close": "Zamknij",
     "house": "House of Venus",
-    "openLink": "Otwórz link"
+    "openLink": "Otwórz link",
+    "igTitle": "Instagram na żywo",
+    "igLead": "Najnowsze posty z naszego Instagrama, pokazane przez sam Instagram.",
+    "igLoad": "Pokaż Instagram",
+    "igNote": "Ładowane z Instagrama dopiero po naciśnięciu przycisku.",
+    "igOpen": "Otwórz na Instagramie"
   },
   "MatrixCompat": {
     "kicker": "Matryca dla dwojga",

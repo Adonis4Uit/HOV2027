@@ -10,7 +10,7 @@ const KEY = "hov.install";
 
 /**
  * Invitation to install "House of Venus" as an app: after a few pages (or 40 seconds), never in the
- * installed app, at most once every 14 days after "Not now". Android/desktop use the native prompt,
+ * installed app, at most once per visit; closed it rests 3 days, "Not now" 10 days, "Don't show again" for good. Android/desktop use the native prompt,
  * iPhone gets the illustrated steps (Share › Add to Home Screen).
  */
 export function InstallPrompt() {
@@ -27,6 +27,7 @@ export function InstallPrompt() {
     try {
       const until = Number(localStorage.getItem(KEY) ?? 0);
       if (until > Date.now()) return;
+      if (sessionStorage.getItem(KEY)) return;
     } catch { /* storage blocked */ }
     setIos(/iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent));
     const on = (e: Event) => {
@@ -47,7 +48,14 @@ export function InstallPrompt() {
     if (views >= 4) setShow(true);
   }, [views]);
 
-  const dismiss = (days = 14) => {
+  // Once seen in a visit, it does not come back on the next page.
+  useEffect(() => {
+    if (!show) return;
+    try {
+      sessionStorage.setItem(KEY, "1");
+    } catch { /* storage blocked */ }
+  }, [show]);
+  const dismiss = (days = 10) => {
     setShow(false);
     try {
       localStorage.setItem(KEY, String(Date.now() + days * 86400000));
@@ -59,8 +67,8 @@ export function InstallPrompt() {
     <div className="fixed inset-x-0 bottom-0 z-[70] p-3 md:right-6 md:bottom-6 md:left-auto md:w-[400px] md:p-0" role="dialog" aria-labelledby="hov-install">
       <div className="relative animate-[hov-sheet-up_0.6s_cubic-bezier(.2,.9,.25,1)_both] overflow-hidden rounded-3xl bg-[#0C0B0D] p-6 text-[#EDE6DA] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)] ring-1 ring-[#C9A46A]/30 md:rounded-2xl">
         <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(201,164,106,0.35),transparent_65%)]" />
-        <button type="button" onClick={() => dismiss()} aria-label={t("later")} className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full text-[#EDE6DA]/60 hover:text-[#EDE6DA]"><Icon name="close" className="h-4 w-4" /></button>
-        <div className="relative flex items-center gap-4">
+        <button type="button" onClick={() => dismiss(3)} aria-label={t("close")} className="absolute top-3 right-3 z-20 flex h-11 w-11 items-center justify-center rounded-full text-[#EDE6DA]/60 transition-colors hover:bg-white/10 hover:text-[#EDE6DA]"><Icon name="close" className="h-4 w-4" /></button>
+        <div className="relative flex items-center gap-4 pr-10">
           <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[18px] shadow-lg ring-1 ring-white/10">
             <Image src="/brand/icon-192.png" alt="" fill sizes="64px" />
           </span>
@@ -88,7 +96,7 @@ export function InstallPrompt() {
             >
               {t("install")}
             </button>
-            <button type="button" onClick={() => dismiss()} className="h-12 px-4 text-[11px] tracking-[0.2em] text-[#EDE6DA]/60 uppercase">{t("later")}</button>
+            <button type="button" onClick={() => dismiss()} className="h-12 px-4 text-[11px] tracking-[0.2em] text-[#EDE6DA]/60 uppercase hover:text-[#EDE6DA]">{t("later")}</button>
           </div>
         ) : (
           <ol className="relative mt-6 space-y-3 border-t border-[#EDE6DA]/10 pt-5 text-sm">
@@ -109,6 +117,7 @@ export function InstallPrompt() {
             </li>
           </ol>
         )}
+        <button type="button" onClick={() => dismiss(3650)} className="relative mt-4 w-full text-center text-[10px] tracking-[0.2em] text-[#EDE6DA]/40 uppercase underline-offset-4 hover:text-[#EDE6DA]/80 hover:underline">{t("never")}</button>
       </div>
     </div>
   );

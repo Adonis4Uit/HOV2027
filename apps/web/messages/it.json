@@ -1297,7 +1297,20 @@
     "linesLead": "La matrice legge la data di nascita come sette linee: cosa sei qui per imparare, padroneggiare, donare. Ognuna ha la sua chiave di stile.",
     "linesCta": "Ordina la lettura completa della matrice",
     "linesNote": "I tuoi arcani personali per ogni linea, scritti dalla maison e consegnati nel tuo account.",
-    "pairCta": "Due date, un guardaroba"
+    "pairCta": "Due date, un guardaroba",
+    "ribbon": {
+      "open": "Apri",
+      "prev": "Carta precedente",
+      "next": "Carta successiva",
+      "hint": "Passa sopra per fermare · trascina o usa le frecce · clicca una carta per aprirla",
+      "hintTouch": "Tocca una carta per fermarla · tocca di nuovo per aprirla",
+      "close": "Chiudi",
+      "style": "Nel tuo guardaroba",
+      "shadow": "L'ombra",
+      "palette": "Palette",
+      "readMine": "Leggi la mia matrice",
+      "tarot": "I Tarocchi di Venere"
+    }
   },
   "Tarot": {
     "metaTitle": "I Tarocchi di Venere",
@@ -2199,7 +2212,9 @@
     "later": "Non ora",
     "ios1": "Tocca Condividi nella barra di Safari",
     "ios2": "Scegli “Aggiungi alla schermata Home”",
-    "ios3": "Apri House of Venus dalla schermata Home"
+    "ios3": "Apri House of Venus dalla schermata Home",
+    "close": "Chiudi",
+    "never": "Non mostrare più"
   },
   "NotFound": {
     "kicker": "Persa tra le stelle",
@@ -2243,7 +2258,12 @@
     "liveNote": "Caricato da TikTok solo quando premi il pulsante.",
     "close": "Chiudi",
     "house": "House of Venus",
-    "openLink": "Apri il link"
+    "openLink": "Apri il link",
+    "igTitle": "Instagram dal vivo",
+    "igLead": "Gli ultimi post del nostro Instagram, mostrati da Instagram stesso.",
+    "igLoad": "Mostra Instagram",
+    "igNote": "Caricato da Instagram solo quando premi il pulsante.",
+    "igOpen": "Apri su Instagram"
   },
   "MatrixCompat": {
     "kicker": "Matrice per due",
