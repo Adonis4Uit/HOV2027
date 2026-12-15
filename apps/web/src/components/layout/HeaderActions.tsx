@@ -5,6 +5,7 @@ import { useBag } from "@/components/bag/BagProvider";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { AccountMenu } from "./AccountMenu";
+import { MessagesBell } from "@/components/salon/MessagesBell";
 
 /** Account and bag, which depend on this browser's session and bag. */
 export function HeaderActions() {
@@ -13,6 +14,7 @@ export function HeaderActions() {
   const { items, setOpen, enabled } = useBag();
   return (
     <>
+      <MessagesBell />
       {!loading && user ? (
         <AccountMenu />
       ) : (

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Actions } from "@/components/salon/Actions";
+import { Like } from "@/components/salon/Like";
 import { Avatar } from "@/components/salon/Avatar";
 import { Composer } from "@/components/salon/Composer";
 import { SalonJoin } from "@/components/salon/SalonJoin";
@@ -40,6 +41,9 @@ export default async function ThreadPage({ params }: { params: Promise<{ locale:
     sb.from("forum_posts").select("*, author:community_profiles(handle, display_name, avatar_url, venus_sign)").eq("thread_id", id).order("created_at").limit(500),
   ]);
   const c = cat as Category | null;
+  const ids = [id, ...((ps ?? []) as { id: string }[]).map((p) => p.id)];
+  const { data: likes } = await sb.from("salon_likes").select("user_id, target_id").in("target_id", ids);
+  const likeOf = (tid: string) => ({ count: (likes ?? []).filter((l) => l.target_id === tid).length, liked: !!user && (likes ?? []).some((l) => l.target_id === tid && l.user_id === user.id) });
   const posts = (ps ?? []) as unknown as Post[];
   const oracleRoom = c?.slug === "oracle" || c?.slug === "venus-talk";
   return (
@@ -56,6 +60,7 @@ export default async function ThreadPage({ params }: { params: Promise<{ locale:
           <Byline a={th.author} date={th.created_at} fmt={fmt} />
           <div className="mt-5 text-[16px] leading-relaxed whitespace-pre-line">{th.body}</div>
           {th.edited_at && <p className="mt-2 text-[10px] text-muted italic">{t("edited")}</p>}
+          <div className="mt-4"><Like type="thread" id={th.id} {...likeOf(th.id)} userId={member ? user!.id : null} /></div>
           <Actions table="forum_threads" id={th.id} body={th.body} mine={!!user && user.id === th.author_id} mod={staff} state={{ hidden: th.hidden, pinned: th.pinned, locked: th.locked }} after={c ? `/salon/${c.slug}` : "/salon"} />
         </div>
         <ol className="mt-10 space-y-6">
@@ -64,6 +69,7 @@ export default async function ThreadPage({ params }: { params: Promise<{ locale:
               <Byline a={p.author} date={p.created_at} fmt={fmt} />
               <div className="mt-3 text-[15px] leading-relaxed whitespace-pre-line">{p.body}</div>
               {p.edited_at && <p className="mt-1 text-[10px] text-muted italic">{t("edited")}</p>}
+              <div className="mt-3"><Like type="post" id={p.id} {...likeOf(p.id)} userId={member ? user!.id : null} /></div>
               <Actions table="forum_posts" id={p.id} body={p.body} mine={!!user && user.id === p.author_id} mod={staff} state={{ hidden: p.hidden }} />
             </li>
           ))}

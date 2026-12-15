@@ -22,14 +22,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: `${t("metaTitle")} · House of Venus`, description: t("lead") };
 }
 
-export default async function Salon({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Salon({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ q?: string }> }) {
   const { locale } = await params;
+  const q = ((await searchParams).q ?? "").trim().slice(0, 80);
   setRequestLocale(locale);
   if (!(await sectionOn("community"))) notFound();
   const [t, fmt, imgs, { sb, user, member }] = await Promise.all([getTranslations("Salon"), getFormatter(), getSiteImages(), me()]);
   const [{ data: cats }, { data: latest }, { data: members }] = await Promise.all([
     sb.from("forum_categories").select("*").order("sort"),
-    sb.from("forum_threads").select("id, category_id, title, reply_count, last_post_at, pinned, locked, created_at, author:community_profiles(handle, display_name, avatar_url, venus_sign)").eq("hidden", false).order("last_post_at", { ascending: false }).limit(8),
+    (q ? sb.from("forum_threads").select("id, category_id, title, reply_count, last_post_at, pinned, locked, created_at, author:community_profiles(handle, display_name, avatar_url, venus_sign)").eq("hidden", false).or(`title.ilike.%${q.replace(/[%,()]/g, " ")}%,body.ilike.%${q.replace(/[%,()]/g, " ")}%`).order("last_post_at", { ascending: false }).limit(30) : sb.from("forum_threads").select("id, category_id, title, reply_count, last_post_at, pinned, locked, created_at, author:community_profiles(handle, display_name, avatar_url, venus_sign)").eq("hidden", false).order("last_post_at", { ascending: false }).limit(8)),
     sb.from("community_profiles").select("handle, display_name, avatar_url, venus_sign").eq("visible", true).eq("banned", false).order("created_at", { ascending: false }).limit(18),
   ]);
   const counts = new Map<string, number>();
@@ -107,7 +108,13 @@ export default async function Salon({ params }: { params: Promise<{ locale: stri
 
       <section className="mx-auto grid max-w-[1440px] gap-12 px-6 pt-20 pb-24 lg:grid-cols-[1fr_360px]">
         <div>
-          <h2 className="font-display text-3xl">{t("latest")}</h2>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-display text-3xl">{q ? `“${q}”` : t("latest")}</h2>
+            <form className="flex w-full max-w-xs items-center gap-2 border-b border-hairline focus-within:border-gold" action="">
+              <Icon name="search" className="h-4 w-4 text-muted" />
+              <input name="q" defaultValue={q} placeholder={t("search")} className="h-10 w-full bg-transparent text-sm focus:outline-none" />
+            </form>
+          </div>
           <ul className="mt-6 divide-y divide-hairline border-y border-hairline">
             {!threads.length && <li className="py-10 text-center text-muted">{t("empty")}</li>}
             {threads.map((th) => (

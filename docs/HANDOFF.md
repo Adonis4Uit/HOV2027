@@ -244,3 +244,7 @@ At the end of every session update this file + push, and send the owner an Itali
 - Notifications (new reply / wall note / message) by e-mail or a bell; likes on posts; search in the Salon.
 - Readings ordered from a member page ("ask for a reading"), reading gift to another member.
 - Owner: switch Instagram to Creator to enable auto-sync.
+- Session 5b: Salon "Say hello" room (`welcome`, sort 0), room/thread cards with fading pictures (`forum_categories.image`,
+  editable in Admin › Salon), member card in the Salon header (`SalonMe`: names with live availability, `SkyRow`),
+  `member_signs()` RPC + `community_profiles.show_signs`, likes (`salon_likes`, `components/salon/Like.tsx`), search
+  `/salon?q=`, unread messages envelope in the header (`MessagesBell`).
