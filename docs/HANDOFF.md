@@ -1,6 +1,6 @@
 # House of Venus — handoff
 
-Last update: 2026-12-15, end of session 2 (Claude, owner adonis.gagliardi@gmail.com).
+Last update: 2026-12-15, session 3 (Claude, owner adonis.gagliardi@gmail.com).
 Read `CLAUDE.md` (rules) and `docs/PROJECT.md` (architecture) first.
 
 ## State of the site
@@ -110,12 +110,48 @@ the Devil of decks 1–2, Wheel and Sun of deck 4, Sun of deck 5).
 - **Product gallery** (`components/shop/ProductGallery.tsx`): photo counter top right, thumbnails under the
   swipe on phones, zoom button, focus-pull transition (`.hov-photo-in`). "1 of 1" badge = unique piece (✦).
 
+## Done (session 3, 2026-12-15)
+- **Reset-password link bug**: `/api/auth/callback` redirected to `http://0.0.0.0:3000/...` (Hostinger's internal address
+  in `request.url`). Now `publicOrigin()` in `src/lib/site-url.ts` reads `x-forwarded-host`, falls back to
+  `NEXT_PUBLIC_SITE_URL` or https://houseofvenus.pl. New `/api/auth/confirm` (token_hash + verifyOtp, works on any device).
+  Login/forgot pages show `?error=link`. Label "Auth.forgot" fixed (`Auth.forgotLink`).
+- **E-mail system rebuilt** (see `docs/emails/README.md`): one module `src/lib/emails/house-emails.ts`
+  (20 messages × pl/en/it × designs `noir` / `atelier` / `celeste`), Edge Function **`hov-mail`** (deployed, verify_jwt off;
+  `house-emails.ts` in the deployed copy is a shim that imports the module from the pinned GitHub commit — redeploy
+  with a new SHA after editing). Auth e-mails via Supabase **Send Email hook**; house e-mails via triggers
+  `orders_mail`, `readings_mail`, `newsletter_mail`, `on_auth_user_confirmed` → `public.mail_event()` (pg_net).
+  Table `email_log`; settings `site_settings.emails`; Vault secrets `hov_mail_key` (set), `resend_api_key`,
+  `send_email_hook_secret`; RPCs `mail_secret` (service only), `admin_set_mail_secret`, `admin_mail_status`.
+  Admin › E-mails rewritten: live preview per language/design/device, subject per language, design per e-mail or all,
+  on/off per house e-mail, test send to me, Connection card (paste keys), send log. Old static templates removed.
+  Pipeline tested (welcome → function → log "no_resend_key").
+  Resend: restricted sending key "hov-mail (Supabase function, sending only)" id `56b1966a-…` created; **not yet
+  stored in Vault** (the Supabase tool waited for the owner's confirmation).
+- **Mobile**: `components/layout/NavMotion.tsx` (gold loading line; pages slide in from the side, tab order aware,
+  `html[data-navdir]` + `.hov-page` in globals.css); BottomBar with one gliding indicator, press feedback.
+- **Mars + Mercury**: `@hov/astro` `computeChart` returns `mercury`, `mars` (tests); dossier section "How you move, how you
+  speak" (`Dossier.mars.*`, `Dossier.mercury.*`).
+- **Shop "for your Venus"**: sort `mine` (`?sort=mine`), banner with count, gold ring + badge on matching cards
+  (`ProductCard` prop `mine`), calculator CTA when the visitor has no Venus.
+- **Users**: filters (paused / newsletter), multi-select bulk bar (pause, restore, newsletter on/off, CSV), status column;
+  user page card `UserFlags`. `BlockedGate` shows paused accounts a notice. Server action `setUserFlags` → RPC
+  `admin_set_user_flags`. **DB migration `user_flags_block_newsletter` NOT applied yet** (profiles.blocked,
+  blocked_reason, blocked_at; guard trigger; order/reading insert guard): the code tolerates its absence.
+- i18n check script idea: scan `t("…")` per namespace vs `messages/*.json` (all clean at end of session 3).
+
+## Owner steps still open
+1. Supabase › Authentication › Hooks › Send Email hook → HTTPS →
+   `https://kwtphyuywrnlxulanqsd.supabase.co/functions/v1/hov-mail` → Generate secret → paste it in Admin › E-mails › Connection.
+2. Resend key into Admin › E-mails › Connection (or confirm the Supabase tool prompt so Claude stores it).
+3. Confirm the pending migration `user_flags_block_newsletter` (or let Claude re-run it).
+
 ## Next (owner's requests, in order)
-1. Owner: paste the Supabase e-mail templates (Admin › E-mails) and set SMTP (Brevo); real NIP/REGON in Settings.
-2. **Users**: block / newsletter flag still to do. **Shop management** upgrade (bulk status/sale, stock views, low-photo warnings).
-3. Resend SMTP key into Supabase (owner). Optional: scanner v2 with an AI vision call (key in Hostinger env).
-4. Calculator: Mars/Mercury placements in `@hov/astro` chart to extend the dossier; saved-chart picker in Gift finder.
-5. **Venus personal across the site**: "for you" badges/sorting in shop from `profiles.venus_sign`.
+1. Owner: Send Email hook + keys (see "Owner steps still open"); real NIP/REGON in Settings. Wait for the owner's
+   original project brief (he will paste it) to compare against what exists.
+2. ~~Users block/newsletter~~ (done, migration pending). **Shop management** upgrade (bulk status/sale, stock views, low-photo warnings).
+3. Optional: scanner v2 with an AI vision call (key in Hostinger env).
+4. ~~Mars/Mercury~~ (done). Saved-chart picker in Gift finder; Mars/Mercury on the account profile and passport.
+5. ~~"for you" in shop~~ (done); extend to home "Arrivals" band and product page.
 6. More home interactions (e.g. DropFeature/Journal motion), mobile polish pass on every page, Atelier content
    when the owner wants it back on.
 7. Optional: zodiac icon set from Higgsfield (cheap model) if the owner wants a third style besides line/emblem.

@@ -26,7 +26,7 @@ nav_extra, footer, hero_video), `products` (price PLN, optional price_eur), `pro
 `wishlist`, `orders`, `order_items`, `readings`, `articles`, `newsletter`, `site_pages`,
 `site_media` (image overrides), `site_messages` (text overrides per locale),
 `site_content` (oracle patches `tarot.N`, `number.N`), `tarot_decks`, `saved_charts`, `discount_codes`,
-`discount_redemptions`. Settings keys also: sections, home_blocks, zodiac_style, mobile_nav, maintenance, referral.
+`discount_redemptions`, `email_log`. Edge Function `hov-mail` (all e-mails, see docs/emails/README.md). Settings keys also: sections, home_blocks, zodiac_style, mobile_nav, maintenance, referral.
 Functions: `is_admin`, `is_staff`, `has_role`, `place_order`, `set_order_status`,
 `cancel_my_order`, `order_reading`, `admin_stats`, `piece_price`, `discount_for`, `check_discount`,
 `my_referral_code` (place_order takes `p_code`), `refresh_fx`/`eur_rate`/`admin_refresh_fx`
@@ -55,7 +55,9 @@ Storage: public bucket `media` (staff upload/update/delete).
   journal, atelier, drops, astrology (hub), about, account, auth pages, `/shipping` `/privacy` `/terms` `/p/[slug]`.
   Site-wide client context `components/ui/SiteUi.tsx` (zodiac style, sections, mobile nav); maintenance gate,
   phone bottom bar, service worker and referral capture are mounted in `app/[locale]/(site)/layout.tsx`.
-- Build check: no npm in the Claude sandbox; push to `main` and read the Hostinger build log
+- Build check: `pnpm install` works in the sandbox, but Google Fonts and Supabase are blocked there: run `npx tsc --noEmit`
+  in apps/web and a compile-only build with the fonts swapped to a local file (restore the layout after). Final check:
+  push to `main` and read the Hostinger build log
   (`hosting_get-deployment`). Syntax-only local check: TypeScript `transpileModule` on changed files.
 - Assets: `public/media/{hero,products,venus,guide,oracle,tarot,decks,emblems,atelier,journal}`,
   `public/payments/*.svg` (MPL-2.0 `payment-icons`, CC0 `simple-icons`).
