@@ -36,6 +36,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
             date: profile?.birth_date ?? "",
             time: profile?.birth_time ? String(profile.birth_time).slice(0, 5) : "",
             city: city ? { id: city.id, name: city.name, country: city.country, region: city.region, timeZone: city.timeZone } : null,
+            cityName: profile?.birth_city_name ?? "",
           }}
           updatedAt={profile?.chart_updated_at ?? null}
         />

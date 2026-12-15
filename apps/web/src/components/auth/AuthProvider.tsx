@@ -2,6 +2,7 @@
 import { useTheme } from "next-themes";
 import type { User } from "@supabase/supabase-js";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { saveAstroProfile } from "@/lib/actions/account";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
 export type Profile = {
@@ -52,6 +53,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Paused accounts (column added by the user_flags migration; ignored if it is not there yet).
     const { data: b } = await supabaseBrowser().from("profiles").select("blocked").eq("id", u.id).maybeSingle();
     setProfile(data ? ({ ...(data as Profile), blocked: !!(b as { blocked?: boolean } | null)?.blocked }) : null);
+    // Birth data given at sign-up (user_metadata): turn it into the chart once, at the first sign-in.
+    const m = u.user_metadata as { birth_date?: string; birth_time?: string | null; birth_city_id?: number | null; birth_city_name?: string | null };
+    if (data && !(data as Profile).birth_date && m?.birth_date) {
+      const r = await saveAstroProfile({ date: m.birth_date, time: m.birth_time ?? undefined, cityId: m.birth_city_id ?? null, cityName: m.birth_city_name ?? undefined });
+      if (r.ok) {
+        const { data: fresh } = await supabaseBrowser().from("profiles").select("id, email, full_name, role, venus_sign, sun_sign, theme, birth_date, birth_time, birth_city_id, birth_city_name, birth_tz, mobile_nav").eq("id", u.id).single();
+        if (fresh) setProfile((p) => ({ ...(p ?? {}), ...(fresh as Profile) }));
+      }
+    }
     // The saved theme follows the account across devices.
     const th = (data as { theme?: string } | null)?.theme;
     if (th === "light" || th === "dark") setTheme(th);

@@ -81,12 +81,13 @@ export function EmailsManager({ initial, status, log }: { initial: Partial<MailS
   const [design, setDesign] = useState<Design>(designFor("recovery", cfg));
   const [tab, setTab] = useState<"preview" | "code">("preview");
   const [width, setWidth] = useState<"desktop" | "mobile">("desktop");
+  const [gender, setGender] = useState<"x" | "f" | "m">("x");
   const [busy, start] = useTransition();
   const [testing, setTesting] = useState(false);
   const [secrets, setSecrets] = useState({ resend_api_key: "", send_email_hook_secret: "" });
   const [st, setSt] = useState(status);
 
-  const r = useMemo(() => renderEmail(kind, lang, design, sampleVars(kind, lang, typeof window === "undefined" ? undefined : window.location.origin)), [kind, lang, design]);
+  const r = useMemo(() => renderEmail(kind, lang, design, sampleVars(kind, lang, typeof window === "undefined" ? undefined : window.location.origin, gender)), [kind, lang, design, gender]);
   const inUse = designFor(kind, cfg);
 
   const pick = (k: Kind) => {
@@ -110,7 +111,7 @@ export function EmailsManager({ initial, status, log }: { initial: Partial<MailS
   };
   const test = async () => {
     setTesting(true);
-    const { data, error } = await supabaseBrowser().functions.invoke("hov-mail", { body: { test: true, kind, locale: lang, design } });
+    const { data, error } = await supabaseBrowser().functions.invoke("hov-mail", { body: { test: true, kind, locale: lang, design, gender } });
     setTesting(false);
     if (error || !data?.ok) toast(`${t.testFail}: ${error?.message ?? JSON.stringify(data?.error ?? "")}`, "error");
     else toast(`${t.testSent} ${data.to}`);
@@ -151,6 +152,7 @@ export function EmailsManager({ initial, status, log }: { initial: Partial<MailS
           <div className="flex flex-wrap items-center gap-2">
             <Pills items={["preview", "code"] as const} value={tab} onChange={setTab} label={(x) => t[x]} />
             <Pills items={LOCALES} value={lang} onChange={setLang} label={(x) => x.toUpperCase()} />
+            <Pills items={["x", "f", "m"] as const} value={gender} onChange={setGender} label={(x) => ({ x: "⚥", f: "♀", m: "♂" })[x]} />
             {tab === "preview" && <Pills items={["desktop", "mobile"] as const} value={width} onChange={setWidth} label={(x) => t[x]} />}
             <div className="ml-auto flex flex-wrap gap-2">
               {kind !== "newsletter" && (

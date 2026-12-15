@@ -51,7 +51,7 @@
       "kicker": "Vintage 1 di 1 · Couture · Astrologia",
       "title1": "Vesti la tua",
       "title2": "Venere.",
-      "lead": "Vintage e couture unici, scelti per il pianeta che governa il tuo gusto. Dicci quando sei nata o nato: ti diremo cosa indossare.",
+      "lead": "Vintage e couture unici, scelti per il pianeta che governa il tuo gusto. Dicci la tua data di nascita: ti diremo cosa indossare.",
       "cta": "Calcola la tua Venere",
       "secondary": "Entra nella boutique",
       "finderLabel": "La tua data di nascita",
@@ -152,7 +152,7 @@
       "cta": "Letture approfondite",
       "matrix": {
         "title": "Matrice del destino",
-        "text": "La tua data di nascita come 22 arcani su un ottagramma: le carte che sei nata per indossare.",
+        "text": "La tua data di nascita come 22 arcani su un ottagramma: le carte scritte nel tuo giorno di nascita.",
         "cta": "Leggi la tua matrice",
         "tag": "22 arcani"
       },
@@ -267,7 +267,7 @@
       "city": "Città di nascita",
       "cityPlaceholder": "Inizia a scrivere, es. Varsavia",
       "cityNone": "Nessuna città trovata. Prova il nome inglese o una città più grande vicina.",
-      "cityHint": "Serve per l'Ascendente e per il fuso orario del giorno in cui sei nata.",
+      "cityHint": "Serve per l'Ascendente e per il fuso orario del tuo giorno di nascita.",
       "name": "Nome sul passaporto",
       "namePlaceholder": "Facoltativo",
       "submit": "Crea il mio passaporto",
@@ -357,7 +357,7 @@
     },
     "leo": {
       "archetype": "La Sovrana",
-      "essence": "Sei fatta per la luce: oro, volume e un'entrata che nessuno dimentica.",
+      "essence": "La luce è il tuo elemento: oro, volume e un'entrata che nessuno dimentica.",
       "fabrics": "Lamé · Velluto · Ecopelliccia",
       "signature": "Un abito in lamé oro anni '70"
     },
@@ -698,7 +698,17 @@
     },
     "language": "Lingua",
     "languageHint": "Per il sito e per ogni e-mail che ti inviamo. Puoi cambiarla in qualsiasi momento dal tuo account.",
-    "forgotLink": "Password dimenticata?"
+    "forgotLink": "Password dimenticata?",
+    "genderLabel": "Come preferisci che ti scriviamo?",
+    "genderHint": "Serve solo perché email e testi usino la forma giusta. Puoi cambiarlo nell'account.",
+    "gender": {
+      "f": "Al femminile",
+      "m": "Al maschile",
+      "x": "Neutro",
+      "none": "Preferisco non dirlo"
+    },
+    "skyTitle": "Il tuo cielo · facoltativo",
+    "skyLead": "Aggiungi la tua nascita adesso: Venere, carta e capi consigliati saranno pronti appena confermi."
   },
   "Account": {
     "kicker": "Il tuo account",
@@ -800,7 +810,8 @@
       },
       "clear": "Elimina i miei dati di nascita",
       "clearConfirm": "Eliminare dall'account i dati di nascita e il tema?",
-      "cleared": "Dati di nascita eliminati."
+      "cleared": "Dati di nascita eliminati.",
+      "cityTyped": "Non è nella lista? Lasciala scritta così: la carta userà mezzogiorno e niente Ascendente."
     },
     "settings": {
       "title": "Dati personali",
@@ -825,7 +836,14 @@
       "pwSaved": "Password aggiornata.",
       "theme": "Tema",
       "themeLight": "Chiaro",
-      "themeDark": "Scuro"
+      "themeDark": "Scuro",
+      "genderLabel": "Come preferisci che ti scriviamo?",
+      "gender": {
+        "f": "Al femminile",
+        "m": "Al maschile",
+        "x": "Neutro",
+        "none": "Preferisco non dirlo"
+      }
     },
     "saved": {
       "title": "Date di nascita salvate",
@@ -1048,7 +1066,7 @@
       },
       "personal": {
         "title": "Scopo personale (20–40)",
-        "text": "Trovare te stessa: lo stile davvero tuo."
+        "text": "Trovare il tuo stile, quello davvero tuo."
       },
       "male": {
         "title": "Linea maschile",
@@ -1676,7 +1694,7 @@
     "metals": "Metalli e pietre",
     "doAvoid": "Indossa · Lascia",
     "sky": "Il tuo cielo in 3D",
-    "skyLead": "I pianeti del giorno in cui sei nata girano intorno al Sole: aprilo a tutto schermo ed esplora.",
+    "skyLead": "I pianeti del tuo giorno di nascita girano intorno al Sole: aprilo a tutto schermo ed esplora.",
     "card": "Il tuo emblema",
     "tilt": "Muovi il puntatore sulla carta",
     "capsules": {

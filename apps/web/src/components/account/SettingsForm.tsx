@@ -8,7 +8,7 @@ import { useTheme } from "next-themes";
 import { useEffect } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
-type Initial = { full_name: string; phone: string; locale: string; newsletter: boolean; address: Record<string, string> };
+type Initial = { full_name: string; phone: string; locale: string; newsletter: boolean; address: Record<string, string>; gender?: string | null };
 
 export function SettingsForm({ email, initial }: { email: string; initial: Initial }) {
   const t = useTranslations("Account.settings");
@@ -33,6 +33,7 @@ export function SettingsForm({ email, initial }: { email: string; initial: Initi
               phone: s("phone"),
               locale: s("locale"),
               newsletter: f.get("newsletter") === "on",
+              gender: s("gender"),
               address: { line1: s("line1"), line2: s("line2"), city: s("city"), postcode: s("postcode"), country: s("country") },
             });
             setMsg(r.ok ? t("saved") : t("error"));
@@ -47,6 +48,15 @@ export function SettingsForm({ email, initial }: { email: string; initial: Initi
         </label>
         <label className="block"><span className={labelClass}>{t("name")}</span><input name="full_name" defaultValue={initial.full_name} maxLength={120} className={fieldClass} /></label>
         <label className="block"><span className={labelClass}>{t("phone")}</span><input name="phone" type="tel" defaultValue={initial.phone} maxLength={40} className={fieldClass} /></label>
+        <label className="block md:col-span-2">
+          <span className={labelClass}>{t("genderLabel")}</span>
+          <select name="gender" defaultValue={initial.gender ?? ""} className={fieldClass}>
+            <option value="">{t("gender.none")}</option>
+            <option value="f">{t("gender.f")}</option>
+            <option value="m">{t("gender.m")}</option>
+            <option value="x">{t("gender.x")}</option>
+          </select>
+        </label>
         <p className="mt-4 text-[11px] tracking-[0.28em] text-muted uppercase md:col-span-2">{t("address")}</p>
         <label className="block md:col-span-2"><span className={labelClass}>{t("line1")}</span><input name="line1" defaultValue={a.line1} autoComplete="address-line1" className={fieldClass} /></label>
         <label className="block md:col-span-2"><span className={labelClass}>{t("line2")}</span><input name="line2" defaultValue={a.line2} autoComplete="address-line2" className={fieldClass} /></label>

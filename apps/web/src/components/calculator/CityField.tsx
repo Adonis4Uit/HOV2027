@@ -20,6 +20,8 @@ export function CityField({
   value,
   onChange,
   invalid,
+  tone = "dark",
+  onText,
 }: {
   label: React.ReactNode;
   hint: string;
@@ -28,7 +30,12 @@ export function CityField({
   value: CityOption | null;
   onChange: (c: CityOption | null) => void;
   invalid?: boolean;
+  /** "light" for pale backgrounds (account, register); "dark" for the calculator. */
+  tone?: "dark" | "light";
+  /** The raw text typed, so a place that is not in the list can still be kept by name. */
+  onText?: (q: string) => void;
 }) {
+  const L = tone === "light";
   const locale = useLocale();
   const id = useId();
   const [query, setQuery] = useState(value ? value.name : "");
@@ -105,13 +112,13 @@ export function CityField({
 
   return (
     <div className="relative">
-      <label htmlFor={id} className="block text-[11px] tracking-[0.28em] text-[#EDE6DA]/60 uppercase">
+      <label htmlFor={id} className={cn("block text-[11px] tracking-[0.28em] uppercase", L ? "text-muted" : "text-[#EDE6DA]/60")}>
         {label}
       </label>
       <div
         className={cn(
           "mt-3 flex items-center border-b transition-colors focus-within:border-[#C9A46A]",
-          invalid ? "border-[#E08A7A]" : "border-[#EDE6DA]/40",
+          invalid ? "border-[#E08A7A]" : L ? "border-hairline" : "border-[#EDE6DA]/40",
         )}
       >
         <input
@@ -127,12 +134,13 @@ export function CityField({
           placeholder={placeholder}
           onChange={(e) => {
             setQuery(e.target.value);
+            onText?.(e.target.value);
             if (value) onChange(null);
           }}
           onFocus={() => options.length > 0 && setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 150)}
           onKeyDown={onKey}
-          className="h-12 w-full bg-transparent text-base text-[#EDE6DA] placeholder:text-[#EDE6DA]/30 focus:outline-none"
+          className={cn("h-12 w-full bg-transparent text-base focus:outline-none", L ? "text-ink placeholder:text-muted/60" : "text-[#EDE6DA] placeholder:text-[#EDE6DA]/30")}
         />
         {loading && <span className="h-3 w-3 animate-spin rounded-full border border-[#C9A46A] border-t-transparent" aria-hidden />}
         {value && !loading && (
@@ -141,7 +149,7 @@ export function CityField({
           </span>
         )}
       </div>
-      <p className="mt-2 text-xs text-[#EDE6DA]/45">{hint}</p>
+      <p className={cn("mt-2 text-xs", L ? "text-muted" : "text-[#EDE6DA]/45")}>{hint}</p>
 
       {open && options.length > 0 && (
         <ul
@@ -177,7 +185,7 @@ export function CityField({
           ))}
         </ul>
       )}
-      {showEmpty && <p className="mt-2 text-xs text-[#E08A7A]">{emptyText}</p>}
+      {showEmpty && <p className={cn("mt-2 text-xs", L ? "text-muted" : "text-[#E08A7A]")}>{emptyText}</p>}
     </div>
   );
 }

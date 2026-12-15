@@ -698,7 +698,17 @@
     },
     "language": "Language",
     "languageHint": "For the site and for every e-mail we send you. You can change it any time in your account.",
-    "forgotLink": "Forgot password?"
+    "forgotLink": "Forgot password?",
+    "genderLabel": "How should we write to you?",
+    "genderHint": "Only so e-mails and texts use the right form. You can change it in your account.",
+    "gender": {
+      "f": "Feminine",
+      "m": "Masculine",
+      "x": "Neutral",
+      "none": "Prefer not to say"
+    },
+    "skyTitle": "Your sky · optional",
+    "skyLead": "Add your birth now: your Venus, chart and shop picks will be ready as soon as you confirm."
   },
   "Account": {
     "kicker": "Your account",
@@ -800,7 +810,8 @@
       },
       "clear": "Delete my birth data",
       "clearConfirm": "Delete your birth data and chart from the account?",
-      "cleared": "Birth data deleted."
+      "cleared": "Birth data deleted.",
+      "cityTyped": "Not in the list? Keep it as written: the chart will use noon and no Ascendant."
     },
     "settings": {
       "title": "Personal details",
@@ -825,7 +836,14 @@
       "pwSaved": "Password updated.",
       "theme": "Theme",
       "themeLight": "Light",
-      "themeDark": "Dark"
+      "themeDark": "Dark",
+      "genderLabel": "How should we write to you?",
+      "gender": {
+        "f": "Feminine",
+        "m": "Masculine",
+        "x": "Neutral",
+        "none": "Prefer not to say"
+      }
     },
     "saved": {
       "title": "Saved birth dates",

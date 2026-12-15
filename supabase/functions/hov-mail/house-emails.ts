@@ -41,6 +41,8 @@ export type MailVars = {
   token?: string;
   email?: string;
   newEmail?: string;
+  /** How the person asked to be addressed: f / m / x (neutral). Unknown = neutral. */
+  gender?: "f" | "m" | "x" | null;
   /** Newsletter: personal unsubscribe page. */
   unsub?: string;
   order?: {
@@ -126,6 +128,8 @@ const hi = (v: MailVars, l: Locale) => {
   return { pl: `${esc(n)}, `, en: `${esc(n)}, `, it: `${esc(n)}, ` }[l];
 };
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** Gendered wording only when the person chose it; neutral otherwise. */
+const g = (v: MailVars, f: string, m: string, x: string) => (v.gender === "f" ? f : v.gender === "m" ? m : x);
 
 const READING_KINDS: Record<string, Record<Locale, string>> = {
   astral: { pl: "Czytanie astralne", en: "Astral reading", it: "Lettura astrale" },
@@ -137,24 +141,24 @@ export const readingLabel = (k: string, l: Locale) => READING_KINDS[k]?.[l] ?? k
 
 const C: Record<Kind, Record<Locale, CopyFn>> = {
   signup: {
-    pl: (v) => ({ subject: "Potwierdź swój e-mail · House of Venus", pre: "Jedno kliknięcie i twoja Wenus czeka.", kicker: "Witamy w domu", title: "Twoja Wenus", italic: "czeka.", text: `${cap(hi(v, "pl"))}dziękujemy, że dołączasz do House of Venus. Potwierdź e-mail, aby otworzyć konto: profil astralny, zapisane rzeczy, czytania i Matryca Przeznaczenia będą na ciebie czekać.`, button: "Potwierdzam e-mail", small: "To nie ty zakładasz konto? Zignoruj tę wiadomość." }),
+    pl: (v) => ({ subject: "Potwierdź swój e-mail · House of Venus", pre: "Jedno kliknięcie i twoja Wenus czeka.", kicker: "Witamy w domu", title: "Twoja Wenus", italic: "czeka.", text: `${cap(hi(v, "pl"))}dziękujemy, że dołączasz do House of Venus. Potwierdź e-mail, aby otworzyć konto: profil astralny, zapisane rzeczy, czytania i Matryca Przeznaczenia będą na ciebie czekać.`, button: "Potwierdzam e-mail", small: `${g(v, "Nie zakładałaś konta?", "Nie zakładałeś konta?", "To nie ty zakładasz konto?")} Zignoruj tę wiadomość.` }),
     en: (v) => ({ subject: "Confirm your e-mail · House of Venus", pre: "One click and your Venus is waiting.", kicker: "Welcome to the house", title: "Your Venus", italic: "is waiting.", text: `${cap(hi(v, "en"))}thank you for joining House of Venus. Confirm your e-mail to open your account: your astral profile, saved pieces, readings and the Destiny Matrix will be ready for you.`, button: "Confirm my e-mail", small: "Didn't create an account? You can ignore this e-mail." }),
-    it: (v) => ({ subject: "Conferma la tua email · House of Venus", pre: "Un clic e la tua Venere ti aspetta.", kicker: "Benvenuti in casa", title: "La tua Venere", italic: "ti aspetta.", text: `${cap(hi(v, "it"))}grazie di far parte di House of Venus. Conferma l'email per aprire il tuo account: profilo astrale, capi salvati, letture e Matrice del Destino saranno pronti per te.`, button: "Confermo l'email", small: "Non hai creato un account? Ignora questa email." }),
+    it: (v) => ({ subject: "Conferma la tua email · House of Venus", pre: "Un clic e la tua Venere ti aspetta.", kicker: g(v, "Benvenuta in casa", "Benvenuto in casa", "Benvenuti in casa"), title: "La tua Venere", italic: "ti aspetta.", text: `${cap(hi(v, "it"))}grazie di far parte di House of Venus. Conferma l'email per aprire il tuo account: profilo astrale, capi salvati, letture e Matrice del Destino saranno pronti per te.`, button: "Confermo l'email", small: "Non hai creato un account? Ignora questa email." }),
   },
   invite: {
-    pl: () => ({ subject: "Zaproszenie · House of Venus", pre: "Dom otwiera się dla ciebie.", kicker: "Zaproszenie", title: "Dom", italic: "otwiera się dla ciebie.", text: "Zaproszono cię do House of Venus. Przyjmij zaproszenie, ustaw hasło i wejdź.", button: "Przyjmuję zaproszenie", small: "To pomyłka? Zignoruj tę wiadomość." }),
+    pl: (v) => ({ subject: "Zaproszenie · House of Venus", pre: "Dom otwiera się dla ciebie.", kicker: "Zaproszenie", title: "Dom", italic: "otwiera się dla ciebie.", text: "Zaproszono cię do House of Venus. Przyjmij zaproszenie, ustaw hasło i wejdź.", button: "Przyjmuję zaproszenie", small: `${g(v, "Nie spodziewałaś się tego?", "Nie spodziewałeś się tego?", "To pomyłka?")} Zignoruj tę wiadomość.` }),
     en: () => ({ subject: "You're invited · House of Venus", pre: "The house opens for you.", kicker: "An invitation", title: "The house", italic: "opens for you.", text: "You have been invited to House of Venus. Accept, choose a password and come in.", button: "Accept the invitation", small: "Not expecting this? You can ignore this e-mail." }),
-    it: () => ({ subject: "Un invito per te · House of Venus", pre: "La casa si apre per te.", kicker: "Un invito", title: "La casa", italic: "si apre per te.", text: "Hai ricevuto un invito in House of Venus. Accetta, scegli una password ed entra.", button: "Accetto l'invito", small: "Non te lo aspettavi? Ignora questa email." }),
+    it: (v) => ({ subject: `${g(v, "Sei invitata", "Sei invitato", "Un invito per te")} · House of Venus`, pre: "La casa si apre per te.", kicker: "Un invito", title: "La casa", italic: "si apre per te.", text: `${g(v, "Sei stata invitata", "Sei stato invitato", "Hai ricevuto un invito")} in House of Venus. Accetta, scegli una password ed entra.`, button: "Accetto l'invito", small: "Non te lo aspettavi? Ignora questa email." }),
   },
   magiclink: {
-    pl: () => ({ subject: "Twój link logowania · House of Venus", pre: "Wejdź jednym kliknięciem.", kicker: "Logowanie", title: "Wejdź", italic: "do domu.", text: "Kliknij, aby zalogować się bez hasła. Link jest jednorazowy i działa przez godzinę.", button: "Zaloguj się", small: "To nie ty prosisz o link? Zignoruj tę wiadomość." }),
+    pl: (v) => ({ subject: "Twój link logowania · House of Venus", pre: "Wejdź jednym kliknięciem.", kicker: "Logowanie", title: "Wejdź", italic: "do domu.", text: "Kliknij, aby zalogować się bez hasła. Link jest jednorazowy i działa przez godzinę.", button: "Zaloguj się", small: `${g(v, "Nie prosiłaś o link?", "Nie prosiłeś o link?", "To nie ty prosisz o link?")} Zignoruj tę wiadomość.` }),
     en: () => ({ subject: "Your sign-in link · House of Venus", pre: "Step inside with one click.", kicker: "Sign in", title: "Step", italic: "inside.", text: "Click to sign in without a password. The link works once, for one hour.", button: "Sign in", small: "Didn't ask for it? Ignore this e-mail." }),
     it: () => ({ subject: "Il tuo link di accesso · House of Venus", pre: "Entra con un clic.", kicker: "Accesso", title: "Entra", italic: "in casa.", text: "Clicca per accedere senza password. Il link vale una sola volta, per un'ora.", button: "Accedi", small: "Non l'hai chiesto? Ignora questa email." }),
   },
   recovery: {
     pl: (v) => ({ subject: "Nowe hasło · House of Venus", pre: "Ustaw nowe hasło do konta.", kicker: "Twoje konto", title: "Nowe", italic: "hasło.", text: `${cap(hi(v, "pl"))}poproszono o zmianę hasła do twojego konta House of Venus. Kliknij poniżej, aby ustawić nowe. Link działa przez godzinę i tylko raz.`, button: "Ustaw nowe hasło", small: "Jeśli to nie ty, zignoruj tę wiadomość: hasło się nie zmieni." }),
     en: (v) => ({ subject: "Reset your password · House of Venus", pre: "Choose a new password.", kicker: "Your account", title: "A new", italic: "password.", text: `${cap(hi(v, "en"))}someone asked to reset the password of your House of Venus account. Click below to choose a new one. The link works once, for one hour.`, button: "Choose a new password", small: "If it wasn't you, ignore this e-mail: your password stays the same." }),
-    it: (v) => ({ subject: "Nuova password · House of Venus", pre: "Scegli una nuova password.", kicker: "Il tuo account", title: "Una nuova", italic: "password.", text: `${cap(hi(v, "it"))}è stato chiesto di reimpostare la password del tuo account House of Venus. Clicca qui sotto per sceglierne una nuova. Il link vale una sola volta, per un'ora.`, button: "Scegli una nuova password", small: "Se la richiesta non è tua, ignora questa email: la password resta la stessa." }),
+    it: (v) => ({ subject: "Nuova password · House of Venus", pre: "Scegli una nuova password.", kicker: "Il tuo account", title: "Una nuova", italic: "password.", text: `${cap(hi(v, "it"))}è stato chiesto di reimpostare la password del tuo account House of Venus. Clicca qui sotto per sceglierne una nuova. Il link vale una sola volta, per un'ora.`, button: "Scegli una nuova password", small: `${g(v, "Se non sei stata tu", "Se non sei stato tu", "Se la richiesta non è tua")}, ignora questa email: la password resta la stessa.` }),
   },
   email_change_new: {
     pl: (v) => ({ subject: "Potwierdź nowy e-mail · House of Venus", pre: "Jeszcze jedno kliknięcie.", kicker: "Twoje konto", title: "Nowy", italic: "adres.", text: `Potwierdź, że od teraz piszemy na ${esc(v.newEmail || v.email)}.`, button: "Potwierdzam nowy adres", small: "Jeśli to nie ty, napisz do nas: hello@houseofvenus.pl" }),
@@ -189,7 +193,7 @@ const C: Record<Kind, Record<Locale, CopyFn>> = {
   welcome: {
     pl: (v) => ({ subject: "Witaj w House of Venus", pre: "Twój profil astralny jest gotowy do odkrycia.", kicker: "Konto otwarte", title: "Witaj", italic: "w domu.", text: `${cap(hi(v, "pl"))}twoje konto jest aktywne. Zacznij od kalkulatora: data, godzina i miejsce urodzenia odsłonią twoją Wenus, a z nią kolory, tkaniny i rzeczy, które do ciebie mówią.`, button: "Odkryj swoją Wenus", small: "Wszystko o koncie, zamówieniach i czytaniach znajdziesz w zakładce Profil." }),
     en: (v) => ({ subject: "Welcome to House of Venus", pre: "Your astral profile is ready to be discovered.", kicker: "Account open", title: "Welcome", italic: "home.", text: `${cap(hi(v, "en"))}your account is active. Start with the calculator: your date, time and place of birth reveal your Venus, and with it the colours, fabrics and pieces that speak to you.`, button: "Discover your Venus", small: "Your account, orders and readings are always under Profile." }),
-    it: (v) => ({ subject: "Benvenuti in House of Venus", pre: "Il tuo profilo astrale è pronto da scoprire.", kicker: "Account aperto", title: "Ti diamo il benvenuto", italic: "a casa.", text: `${cap(hi(v, "it"))}il tuo account è attivo. Comincia dal calcolatore: data, ora e luogo di nascita rivelano la tua Venere e con lei i colori, i tessuti e i capi che ti parlano.`, button: "Scopri la tua Venere", small: "Account, ordini e letture sono sempre in Profilo." }),
+    it: (v) => ({ subject: `${g(v, "Benvenuta", "Benvenuto", "Benvenuti")} in House of Venus`, pre: "Il tuo profilo astrale è pronto da scoprire.", kicker: "Account aperto", title: g(v, "Benvenuta", "Benvenuto", "Ti diamo il benvenuto"), italic: "a casa.", text: `${cap(hi(v, "it"))}il tuo account è attivo. Comincia dal calcolatore: data, ora e luogo di nascita rivelano la tua Venere e con lei i colori, i tessuti e i capi che ti parlano.`, button: "Scopri la tua Venere", small: "Account, ordini e letture sono sempre in Profilo." }),
   },
   newsletter_welcome: {
     pl: (v) => ({ subject: "Listy od Wenus: jesteś na liście", pre: "Nowe rzeczy 1 of 1, dropy i prognoza twojej Wenus.", kicker: "Listy od Wenus", title: "Jesteś", italic: "na liście.", text: "Dziękujemy. Będziemy pisać rzadko i tylko z powodem: nowe rzeczy 1 of 1, dropy na wejście Wenus w nowy znak i krótka prognoza dla twojej Wenus.", button: "Zobacz, co nowego", small: `Wypisać się możesz w każdej chwili: <a href="${esc(v.unsub || `${SITE}/pl/account/settings`)}">wypisz mnie</a>.` }),
@@ -443,8 +447,8 @@ export function renderEmail(kind: Kind, locale: Locale, design: Design, vars: Ma
 }
 
 /** Sample data for previews and test sends. */
-export function sampleVars(kind: Kind, l: Locale, site = SITE): MailVars {
-  const base: MailVars = { site, name: { pl: "Anna Nowak", en: "Anna Nowak", it: "Anna Rossi" }[l], email: "anna@example.com", newEmail: "anna.nowak@example.com", token: "482913" };
+export function sampleVars(kind: Kind, l: Locale, site = SITE, gender: MailVars["gender"] = null): MailVars {
+  const base: MailVars = { site, name: { pl: "Anna Nowak", en: "Anna Nowak", it: "Anna Rossi" }[l], email: "anna@example.com", newEmail: "anna.nowak@example.com", token: "482913", gender };
   if (["signup", "invite", "magiclink", "recovery", "email_change_new", "email_change_current"].includes(kind)) base.url = `${site}/api/auth/confirm?token_hash=sample&type=recovery&next=/${l}/account`;
   if (kind.startsWith("order_"))
     base.order = {

@@ -9,7 +9,7 @@ import { clearAstroProfile, saveAstroProfile } from "@/lib/actions/account";
 import { forgetBirth } from "@/components/auth/useBirth";
 
 /** Birth data; every save recalculates the chart. */
-export function AstroProfileForm({ initial, updatedAt }: { initial: { date: string; time: string; city: CityOption | null }; updatedAt: string | null }) {
+export function AstroProfileForm({ initial, updatedAt }: { initial: { date: string; time: string; city: CityOption | null; cityName?: string }; updatedAt: string | null }) {
   const t = useTranslations("Account.profile");
   const tc = useTranslations("Calculator.form");
   const fmt = useFormatter();
@@ -17,6 +17,7 @@ export function AstroProfileForm({ initial, updatedAt }: { initial: { date: stri
   const [date, setDate] = useState(initial.date);
   const [time, setTime] = useState(initial.time);
   const [city, setCity] = useState<CityOption | null>(initial.city);
+  const [typed, setTyped] = useState(initial.city ? "" : initial.cityName ?? "");
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, start] = useTransition();
   return (
@@ -24,9 +25,9 @@ export function AstroProfileForm({ initial, updatedAt }: { initial: { date: stri
       className="grid grid-cols-1 gap-8 md:grid-cols-2"
       onSubmit={(e) => {
         e.preventDefault();
-        if (time && !city) return setMsg({ ok: false, text: t("needCity") });
+        if (time && !city && !typed.trim()) return setMsg({ ok: false, text: t("needCity") });
         start(async () => {
-          const r = await saveAstroProfile({ date, time: time || undefined, cityId: city?.id ?? null });
+          const r = await saveAstroProfile({ date, time: time || undefined, cityId: city?.id ?? null, cityName: city ? undefined : typed });
           setMsg(r.ok ? { ok: true, text: t("saved") } : { ok: false, text: t(`errors.${r.error}`) });
           if (r.ok) router.refresh();
         });
@@ -41,7 +42,7 @@ export function AstroProfileForm({ initial, updatedAt }: { initial: { date: stri
         <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className={fieldClass} />
       </label>
       <div className="md:col-span-2">
-        <CityField label={t("city")} hint={tc("cityHint")} placeholder={tc("cityPlaceholder")} emptyText={tc("cityNone")} value={city} onChange={setCity} />
+        <CityField tone="light" label={t("city")} hint={tc("cityHint")} placeholder={typed || tc("cityPlaceholder")} emptyText={t("cityTyped")} value={city} onChange={setCity} onText={setTyped} />
       </div>
       <div className="flex flex-col gap-4 md:col-span-2 md:flex-row md:items-center">
         <button type="submit" disabled={pending} className={`${buttonClass} md:w-auto md:px-10`}>
@@ -61,6 +62,7 @@ export function AstroProfileForm({ initial, updatedAt }: { initial: { date: stri
                   setDate("");
                   setTime("");
                   setCity(null);
+                  setTyped("");
                   setMsg({ ok: true, text: t("cleared") });
                   router.refresh();
                 } else setMsg({ ok: false, text: t("errors.save") });

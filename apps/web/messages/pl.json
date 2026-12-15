@@ -51,7 +51,7 @@
       "kicker": "Vintage 1 z 1 · Couture · Astrologia",
       "title1": "Ubierz swoją",
       "title2": "Wenus.",
-      "lead": "Unikatowe vintage i couture, wybrane dla planety, która rządzi Twoim gustem. Powiedz nam, kiedy się urodziłaś lub urodziłeś, a my powiemy, co nosić.",
+      "lead": "Unikatowe vintage i couture, wybrane dla planety, która rządzi Twoim gustem. Podaj datę urodzenia, a powiemy ci, co nosić.",
       "cta": "Oblicz swoją Wenus",
       "secondary": "Wejdź do butiku",
       "finderLabel": "Twoja data urodzenia",
@@ -152,7 +152,7 @@
       "cta": "Pełne odczyty",
       "matrix": {
         "title": "Matryca przeznaczenia",
-        "text": "Twoja data urodzenia jako 22 arkana na ośmiokącie: karty, które urodziłaś się nosić.",
+        "text": "Twoja data urodzenia jako 22 arkana na ośmiokącie: karty zapisane w dniu twoich narodzin.",
         "cta": "Odczytaj matrycę",
         "tag": "22 arkana"
       },
@@ -357,7 +357,7 @@
     },
     "leo": {
       "archetype": "Władczyni",
-      "essence": "Zostałaś stworzona do światła: złoto, objętość i wejście, którego nikt nie zapomni.",
+      "essence": "Światło to twój żywioł: złoto, objętość i wejście, którego nikt nie zapomni.",
       "fabrics": "Lamé · Aksamit · Sztuczne futro",
       "signature": "Złota suknia z lamé z lat 70."
     },
@@ -698,7 +698,17 @@
     },
     "language": "Język",
     "languageHint": "Dla strony i wszystkich e-maili, które wysyłamy. Możesz go zmienić w każdej chwili na swoim koncie.",
-    "forgotLink": "Nie pamiętasz hasła?"
+    "forgotLink": "Nie pamiętasz hasła?",
+    "genderLabel": "Jak mamy się do ciebie zwracać?",
+    "genderHint": "Tylko po to, by e-maile i teksty miały właściwą formę. Zmienisz to w koncie.",
+    "gender": {
+      "f": "Forma żeńska",
+      "m": "Forma męska",
+      "x": "Neutralnie",
+      "none": "Wolę nie mówić"
+    },
+    "skyTitle": "Twoje niebo · opcjonalnie",
+    "skyLead": "Dodaj dane urodzenia już teraz: Wenus, horoskop i propozycje ze sklepu będą gotowe zaraz po potwierdzeniu."
   },
   "Account": {
     "kicker": "Twoje konto",
@@ -800,7 +810,8 @@
       },
       "clear": "Usuń moje dane urodzenia",
       "clearConfirm": "Usunąć dane urodzenia i horoskop z konta?",
-      "cleared": "Dane urodzenia usunięte."
+      "cleared": "Dane urodzenia usunięte.",
+      "cityTyped": "Nie ma na liście? Zostaw wpisaną nazwę: horoskop użyje południa i pominie Ascendent."
     },
     "settings": {
       "title": "Dane osobowe",
@@ -825,7 +836,14 @@
       "pwSaved": "Hasło zmienione.",
       "theme": "Motyw",
       "themeLight": "Jasny",
-      "themeDark": "Ciemny"
+      "themeDark": "Ciemny",
+      "genderLabel": "Jak mamy się do ciebie zwracać?",
+      "gender": {
+        "f": "Forma żeńska",
+        "m": "Forma męska",
+        "x": "Neutralnie",
+        "none": "Wolę nie mówić"
+      }
     },
     "saved": {
       "title": "Zapisane daty urodzenia",
@@ -1040,7 +1058,7 @@
     "purposes": {
       "sky": {
         "title": "Linia nieba",
-        "text": "Duchowe cechy, które przyszłaś rozwinąć."
+        "text": "Duchowe cechy, które masz tu rozwinąć."
       },
       "earth": {
         "title": "Linia ziemi",

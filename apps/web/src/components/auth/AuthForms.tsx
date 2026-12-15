@@ -5,7 +5,9 @@ import { useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { Link, useRouter } from "@/i18n/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { CityField, type CityOption } from "@/components/calculator/CityField";
 import { buttonClass, fieldClass, labelClass } from "./AuthShell";
+import { rememberBirth } from "./useBirth";
 
 /** Only same-site paths, so a crafted link cannot send people elsewhere after sign-in. */
 function safeNext(raw: string | null, fallback = "/account") {
@@ -85,6 +87,13 @@ export function RegisterForm() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [sent, setSent] = useState("");
+  const tp = useTranslations("Account.profile");
+  const tc = useTranslations("Calculator.form");
+  const [sky, setSky] = useState(false);
+  const [bDate, setBDate] = useState("");
+  const [bTime, setBTime] = useState("");
+  const [city, setCity] = useState<CityOption | null>(null);
+  const [typed, setTyped] = useState("");
   if (sent) return <Message kind="ok"><Icon name="mail" className="mt-0.5 h-4 w-4 text-gold" /> {t("checkEmail", { email: sent })}</Message>;
   return (
     <form
@@ -102,11 +111,18 @@ export function RegisterForm() {
           password,
           options: {
             emailRedirectTo: callbackUrl(locale, next),
-            data: { full_name: String(f.get("name")).trim(), locale: String(f.get("locale") || locale), newsletter: f.get("newsletter") === "on" },
+            data: {
+              full_name: String(f.get("name")).trim(),
+              locale: String(f.get("locale") || locale),
+              newsletter: f.get("newsletter") === "on",
+              gender: ["f", "m", "x"].includes(String(f.get("gender"))) ? String(f.get("gender")) : null,
+              ...(bDate ? { birth_date: bDate, birth_time: bTime || null, birth_city_id: city?.id ?? null, birth_city_name: city ? null : typed.trim() || null } : {}),
+            },
           },
         });
         setBusy(false);
         if (error) return setError(error.message.toLowerCase().includes("registered") ? t("errors.exists") : error.message);
+        if (bDate) rememberBirth({ date: bDate, time: bTime, city });
         if (data.session) {
           router.replace(next, { locale: String(f.get("locale") || locale) });
           router.refresh();
@@ -126,6 +142,36 @@ export function RegisterForm() {
         <input name="password" type="password" autoComplete="new-password" required minLength={8} className={fieldClass} />
         <span className="mt-2 block text-xs text-muted">{t("passwordHint")}</span>
       </label>
+      <fieldset>
+        <legend className={labelClass}>{t("genderLabel")}</legend>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {(["f", "m", "x", "none"] as const).map((g) => (
+            <label key={g} className="cursor-pointer">
+              <input type="radio" name="gender" value={g} defaultChecked={g === "none"} className="peer sr-only" />
+              <span className="inline-flex h-10 items-center border border-hairline px-4 text-[11px] tracking-[0.16em] text-muted uppercase transition peer-checked:border-gold peer-checked:bg-gold/10 peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-gold">{t(`gender.${g}`)}</span>
+            </label>
+          ))}
+        </div>
+        <span className="mt-2 block text-xs text-muted">{t("genderHint")}</span>
+      </fieldset>
+      <div className="border border-hairline">
+        <button type="button" onClick={() => setSky((v) => !v)} aria-expanded={sky} className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left">
+          <span className="flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase"><Icon name="star" className="h-4 w-4 text-gold" /> {t("skyTitle")}</span>
+          <span className={`text-gold transition-transform duration-300 ${sky ? "rotate-45" : ""}`}>+</span>
+        </button>
+        <div className={`grid transition-[grid-template-rows] duration-500 ease-[var(--hov-ease)] ${sky ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+          <div className="overflow-hidden">
+            <div className="space-y-6 px-4 pt-1 pb-5">
+              <p className="text-xs text-muted">{t("skyLead")}</p>
+              <div className="grid grid-cols-2 gap-4">
+                <label className="block"><span className={labelClass}>{tp("date")}</span><input type="date" value={bDate} min="1900-01-01" max={new Date().toISOString().slice(0, 10)} onChange={(e) => setBDate(e.target.value)} className={fieldClass} /></label>
+                <label className="block"><span className={labelClass}>{tp("time")}</span><input type="time" value={bTime} onChange={(e) => setBTime(e.target.value)} className={fieldClass} /></label>
+              </div>
+              <CityField tone="light" label={tp("city")} hint={tc("cityHint")} placeholder={tc("cityPlaceholder")} emptyText={tp("cityTyped")} value={city} onChange={setCity} onText={setTyped} />
+            </div>
+          </div>
+        </div>
+      </div>
       <label className="block">
         <span className={labelClass}>{t("language")}</span>
         <select name="locale" defaultValue={locale} className={fieldClass}>

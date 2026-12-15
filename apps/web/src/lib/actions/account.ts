@@ -14,16 +14,18 @@ async function me() {
 }
 
 /** Saves the birth data and the chart computed from it (recalculated on every save). */
-export async function saveAstroProfile(input: { date: string; time?: string; cityId?: number | null }): Promise<Result> {
+export async function saveAstroProfile(input: { date: string; time?: string; cityId?: number | null; cityName?: string }): Promise<Result> {
   const { supabase, user } = await me();
   if (!user) return { ok: false, error: "auth" };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date)) return { ok: false, error: "date" };
   const time = input.time && /^([01]\d|2[0-3]):[0-5]\d$/.test(input.time) ? input.time : undefined;
   const city = input.cityId ? cityById(input.cityId) : null;
-  if (time && !city) return { ok: false, error: "city" };
+  // A place typed by hand (not in the list) is kept by name; without coordinates the chart uses noon and no Ascendant.
+  const typed = !city ? String(input.cityName ?? "").trim().slice(0, 120) : "";
+  if (time && !city && !typed) return { ok: false, error: "city" };
   let chart;
   try {
-    chart = computeChart({ date: input.date, time, timeZone: city?.timeZone ?? "UTC", latitude: city?.latitude ?? 0, longitude: city?.longitude ?? 0 });
+    chart = computeChart({ date: input.date, time: city ? time : undefined, timeZone: city?.timeZone ?? "UTC", latitude: city?.latitude ?? 0, longitude: city?.longitude ?? 0 });
   } catch {
     return { ok: false, error: "date" };
   }
@@ -33,7 +35,7 @@ export async function saveAstroProfile(input: { date: string; time?: string; cit
       birth_date: input.date,
       birth_time: time ?? null,
       birth_city_id: city?.id ?? null,
-      birth_city_name: city ? `${city.name}, ${city.country}` : null,
+      birth_city_name: city ? `${city.name}, ${city.country}` : typed || null,
       birth_tz: city?.timeZone ?? null,
       birth_lat: city?.latitude ?? null,
       birth_lng: city?.longitude ?? null,
@@ -51,7 +53,7 @@ export async function saveAstroProfile(input: { date: string; time?: string; cit
   return { ok: true };
 }
 
-export async function saveSettings(input: { full_name: string; phone: string; locale: string; newsletter: boolean; address: Record<string, string> }): Promise<Result> {
+export async function saveSettings(input: { full_name: string; phone: string; locale: string; newsletter: boolean; address: Record<string, string>; gender?: string }): Promise<Result> {
   const { supabase, user } = await me();
   if (!user) return { ok: false, error: "auth" };
   const clean = (s: unknown, n = 200) => String(s ?? "").trim().slice(0, n);
@@ -64,6 +66,7 @@ export async function saveSettings(input: { full_name: string; phone: string; lo
       locale: ["en", "pl", "it"].includes(input.locale) ? input.locale : "en",
       newsletter: !!input.newsletter,
       address,
+      gender: ["f", "m", "x"].includes(input.gender ?? "") ? input.gender : null,
     })
     .eq("id", user.id);
   if (error) return { ok: false, error: "save" };
@@ -115,7 +118,7 @@ export async function clearAstroProfile(): Promise<Result> {
 }
 
 const RELATIONS = ["me", "partner", "friend", "family", "client", "other"] as const;
-export type SavedChartInput = { id?: string; label: string; relation: string; date: string; time?: string; cityId?: number | null };
+export type SavedChartInput = { id?: string; label: string; relation: string; date: string; time?: string; cityId?: number | null; cityName?: string };
 
 /** Another person's birth data kept in the account (partner, friends, clients): computed on save. */
 export async function saveChart(input: SavedChartInput): Promise<Result & { id?: string }> {
@@ -126,10 +129,12 @@ export async function saveChart(input: SavedChartInput): Promise<Result & { id?:
   if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date)) return { ok: false, error: "date" };
   const time = input.time && /^([01]\d|2[0-3]):[0-5]\d$/.test(input.time) ? input.time : undefined;
   const city = input.cityId ? cityById(input.cityId) : null;
-  if (time && !city) return { ok: false, error: "city" };
+  // A place typed by hand (not in the list) is kept by name; without coordinates the chart uses noon and no Ascendant.
+  const typed = !city ? String(input.cityName ?? "").trim().slice(0, 120) : "";
+  if (time && !city && !typed) return { ok: false, error: "city" };
   let chart;
   try {
-    chart = computeChart({ date: input.date, time, timeZone: city?.timeZone ?? "UTC", latitude: city?.latitude ?? 0, longitude: city?.longitude ?? 0 });
+    chart = computeChart({ date: input.date, time: city ? time : undefined, timeZone: city?.timeZone ?? "UTC", latitude: city?.latitude ?? 0, longitude: city?.longitude ?? 0 });
   } catch {
     return { ok: false, error: "date" };
   }
@@ -144,7 +149,7 @@ export async function saveChart(input: SavedChartInput): Promise<Result & { id?:
     birth_date: input.date,
     birth_time: time ?? null,
     birth_city_id: city?.id ?? null,
-    birth_city_name: city ? `${city.name}, ${city.country}` : null,
+    birth_city_name: city ? `${city.name}, ${city.country}` : typed || null,
     sun_sign: chart.sun.sign,
     moon_sign: chart.moon.sign,
     venus_sign: chart.venus.sign,

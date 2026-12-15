@@ -107,7 +107,7 @@ type HookUser = { id: string; email: string; new_email?: string; user_metadata?:
 type HookData = { token: string; token_hash: string; redirect_to: string; email_action_type: string; site_url: string; token_new: string; token_hash_new: string; old_email?: string };
 
 async function onHook(user: HookUser, d: HookData) {
-  const { data: profile } = await db.from("profiles").select("locale, full_name").eq("id", user.id).maybeSingle();
+  const { data: profile } = await db.from("profiles").select("locale, full_name, gender").eq("id", user.id).maybeSingle();
   const meta = user.user_metadata ?? {};
   const w = where(d.redirect_to);
   const type = d.email_action_type;
@@ -118,7 +118,8 @@ async function onHook(user: HookUser, d: HookData) {
   const name = (profile?.full_name as string) || (meta.full_name as string) || null;
   const link = (hash: string, verifyType: string, next: string) =>
     `${w.origin}/api/auth/confirm?token_hash=${encodeURIComponent(hash)}&type=${verifyType}&next=${encodeURIComponent(next)}`;
-  const base: MailVars = { site: SITE, name, email: user.email, newEmail: user.new_email };
+  const gender = (profile?.gender ?? meta.gender ?? null) as MailVars["gender"];
+  const base: MailVars = { site: SITE, name, email: user.email, newEmail: user.new_email, gender };
 
   switch (type) {
     case "signup":
@@ -161,12 +162,13 @@ async function onEvent(event: string, ref: string) {
   if (kind.startsWith("order_")) {
     const { data: o } = await db.from("orders").select("*, order_items(title, price, image)").eq("id", ref).maybeSingle();
     if (!o) throw new Error("order_not_found");
-    const { data: p } = o.user_id ? await db.from("profiles").select("locale, full_name").eq("id", o.user_id).maybeSingle() : { data: null };
+    const { data: p } = o.user_id ? await db.from("profiles").select("locale, full_name, gender").eq("id", o.user_id).maybeSingle() : { data: null };
     const { data: pay } = await db.from("site_settings").select("value").eq("key", "payment").maybeSingle();
     const b = (pay?.value ?? {}) as { iban?: string; holder?: string; blik_phone?: string; note?: string };
     const locale = pickLocale(p?.locale, (o.shipping_address as { locale?: string } | null)?.locale);
     const vars: MailVars = {
       name: p?.full_name || (o.shipping_address as { name?: string } | null)?.name || null,
+      gender: (p?.gender ?? null) as MailVars["gender"],
       order: {
         number: o.number, currency: o.currency, subtotal: Number(o.subtotal), shipping: Number(o.shipping), discount: Number(o.discount ?? 0), total: Number(o.total),
         method: o.shipping_method, tracking: o.tracking,
@@ -180,11 +182,11 @@ async function onEvent(event: string, ref: string) {
   if (kind.startsWith("reading_")) {
     const { data: r } = await db.from("readings").select("id, number, kind, price, currency, user_id").eq("id", ref).maybeSingle();
     if (!r) throw new Error("reading_not_found");
-    const { data: p } = await db.from("profiles").select("email, locale, full_name").eq("id", r.user_id).maybeSingle();
+    const { data: p } = await db.from("profiles").select("email, locale, full_name, gender").eq("id", r.user_id).maybeSingle();
     if (!p?.email) throw new Error("no_email");
     const locale = pickLocale(p.locale);
     const url = kind === "reading_ready" ? `${SITE}/${locale}/readings/view/${r.id}` : `${SITE}/${locale}/account/readings`;
-    return send({ kind, to: p.email, locale, vars: { name: p.full_name, url, reading: { number: r.number, kind: r.kind, price: Number(r.price), currency: r.currency } }, ref });
+    return send({ kind, to: p.email, locale, vars: { name: p.full_name, gender: p.gender, url, reading: { number: r.number, kind: r.kind, price: Number(r.price), currency: r.currency } }, ref });
   }
 
   if (kind === "newsletter_welcome") {
@@ -198,16 +200,16 @@ async function onEvent(event: string, ref: string) {
   }
 
   if (kind === "welcome") {
-    const { data: p } = await db.from("profiles").select("email, locale, full_name").eq("id", ref).maybeSingle();
+    const { data: p } = await db.from("profiles").select("email, locale, full_name, gender").eq("id", ref).maybeSingle();
     if (!p?.email) throw new Error("no_profile");
-    return send({ kind, to: p.email, locale: pickLocale(p.locale), vars: { name: p.full_name }, ref });
+    return send({ kind, to: p.email, locale: pickLocale(p.locale), vars: { name: p.full_name, gender: p.gender }, ref });
   }
   throw new Error("unsupported_event");
 }
 
 // ———————————————————————————————————————————————— 3. Dashboard test
 
-async function onTest(jwt: string, body: { kind?: string; locale?: string; design?: string; to?: string }) {
+async function onTest(jwt: string, body: { kind?: string; locale?: string; design?: string; to?: string; gender?: string }) {
   const { data: u } = await db.auth.getUser(jwt);
   if (!u.user) return json({ error: "auth" }, 401);
   const { data: p } = await db.from("profiles").select("role, email").eq("id", u.user.id).maybeSingle();
@@ -216,7 +218,7 @@ async function onTest(jwt: string, body: { kind?: string; locale?: string; desig
   const locale = (LOCALES as readonly string[]).includes(body.locale ?? "") ? (body.locale as Locale) : "pl";
   const design = (DESIGNS as readonly string[]).includes(body.design ?? "") ? (body.design as Design) : undefined;
   const to = p.email || u.user.email!;
-  const out = await send({ kind, to, locale, design, vars: sampleVars(kind, locale, SITE), subjectPrefix: "[TEST] ", force: true, ref: "test" });
+  const out = await send({ kind, to, locale, design, vars: sampleVars(kind, locale, SITE, (["f", "m", "x"].includes(body.gender ?? "") ? body.gender : null) as MailVars["gender"]), subjectPrefix: "[TEST] ", force: true, ref: "test" });
   return json({ ok: true, to, out });
 }
 
