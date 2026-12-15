@@ -28,12 +28,13 @@ const S: Record<SectionKey, { icon: IconName; name: T3; help: T3; ns?: string; m
   newsletter: { icon: "mail", name: { pl: "Newsletter", en: "Newsletter", it: "Newsletter" }, help: { pl: "Formularz zapisu w stopce.", en: "The sign-up form in the footer.", it: "Il modulo d'iscrizione nel footer." }, ns: "Footer" },
   scanner: { icon: "search", name: { pl: "Skaner ubrań (beta)", en: "Clothes scanner (beta)", it: "Scanner dei vestiti (beta)" }, help: { pl: "Zdjęcie ubrania → znak Wenus, tkaniny, kolory.", en: "Photo of a garment → Venus sign, fabrics, colours.", it: "Foto di un capo → segno di Venere, tessuti, colori." } },
   about: { icon: "heart", name: { pl: "O nas", en: "About", it: "Chi siamo" }, help: { pl: "Historia domu, zasady, liczby i dane firmy.", en: "The house story, rules, numbers and company details.", it: "Storia della casa, regole, numeri e dati aziendali." }, ns: "About" },
-  social: { icon: "heart", name: { pl: "Social (Instagram, TikTok)", en: "Social (Instagram, TikTok)", it: "Social (Instagram, TikTok)" }, help: { pl: "Strona /social i ostatnie posty; zarządzanie w „Social”.", en: "The /social page and the latest posts; managed in “Social”.", it: "La pagina /social e gli ultimi post; si gestisce in “Social”." }, ns: "Social" },
+  social: { icon: "social", name: { pl: "Social (Instagram, TikTok)", en: "Social (Instagram, TikTok)", it: "Social (Instagram, TikTok)" }, help: { pl: "Strona /social i ostatnie posty; zarządzanie w „Social”.", en: "The /social page and the latest posts; managed in “Social”.", it: "La pagina /social e gli ultimi post; si gestisce in “Social”." }, ns: "Social" },
   gifts: { icon: "gift", name: { pl: "Pomysły na prezent (beta)", en: "Gift finder (beta)", it: "Trova regalo (beta)" }, help: { pl: "Prezent według znaku Wenus osoby obdarowanej.", en: "A gift by the recipient's Venus sign.", it: "Un regalo in base alla Venere di chi lo riceve." } },
 };
 
 const B: Record<HomeBlockKey, T3> = {
   transit: { pl: "Pasek tranzytu Wenus", en: "Venus transit bar", it: "Barra del transito di Venere" },
+  skyToday: { pl: "Niebo dziś (Księżyc, liczba dnia, Wenus)", en: "Today’s sky (Moon, number of the day, Venus)", it: "Il cielo di oggi (Luna, numero del giorno, Venere)" },
   hero: { pl: "Hero (wideo i data urodzenia)", en: "Hero (video and birth date)", it: "Hero (video e data di nascita)" },
   marquee: { pl: "Przewijany pasek słów", en: "Scrolling word ribbon", it: "Nastro di parole che scorre" },
   manifesto: { pl: "Manifest", en: "Manifesto", it: "Manifesto" },

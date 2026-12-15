@@ -20,3 +20,16 @@ export function SocialIcon({ network, className }: { network: SocialNetwork; cla
     </svg>
   );
 }
+
+/** Badge of a post's source: the network's mark, or the Venus sign for the house's own posts. */
+export function NetworkMark({ network, className }: { network: SocialNetwork | "house"; className?: string }) {
+  if (network === "house")
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+        <circle cx="12" cy="9" r="5" />
+        <path d="M12 14v7M9 18h6" />
+      </svg>
+    );
+  return <SocialIcon network={network} className={className} />;
+}
+export const networkName = (n: SocialNetwork | "house") => (n === "house" ? "House of Venus" : SOCIAL_NAMES[n]);

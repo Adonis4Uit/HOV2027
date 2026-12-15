@@ -87,6 +87,7 @@ export const linkAllowed = (href: string, sections: Sections) => {
 export const HOME_BLOCK_KEYS = [
   "transit",
   "hero",
+  "skyToday",
   "marquee",
   "manifesto",
   "arrivals",

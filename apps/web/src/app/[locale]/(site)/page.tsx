@@ -16,6 +16,7 @@ import { Fragment } from "react";
 import { getSettings } from "@/lib/settings";
 import { HOME_BLOCK_NEEDS, type HomeBlockKey } from "@/lib/sections";
 import { SocialBand } from "@/components/social/SocialBand";
+import { SkyToday } from "@/components/home/SkyToday";
 
 /** Venus moves ~1°/day: refresh the live sky hourly. */
 export const revalidate = 3600;
@@ -33,6 +34,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const blocks: Record<HomeBlockKey, React.ReactNode> = {
     transit: <TransitBar />,
     hero: <Hero />,
+    skyToday: <SkyToday />,
     marquee: <Marquee words={ribbon} />,
     manifesto: <Manifesto />,
     arrivals: <Arrivals locale={locale} />,

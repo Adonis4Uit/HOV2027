@@ -4,7 +4,7 @@ import { SocialManager } from "@/components/admin/SocialManager";
 import { PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
 import { getSettings } from "@/lib/settings";
-import type { SocialPost } from "@/lib/social";
+import { getSocialSettings, type SocialPost } from "@/lib/social";
 
 const LEAD: Record<string, string> = {
   pl: "Instagram i TikTok domu: linki do profili, posty pokazywane na stronie /social i w pasie na stronie głównej, synchronizacja z Instagramem.",
@@ -17,15 +17,16 @@ export default async function AdminSocial({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   const { d, allowed, supabase, role } = await getAdmin();
   if (!allowed("social")) return <NoAccess text={d.common.noAccess} />;
-  const [settings, posts, status] = await Promise.all([
+  const [settings, posts, status, config] = await Promise.all([
     getSettings(),
-    supabase.from("social_posts").select("id, network, url, kind, image, caption, posted_at, pinned, visible, sort, source").order("pinned", { ascending: false }).order("posted_at", { ascending: false }).limit(200),
+    supabase.from("social_posts").select("id, network, url, kind, image, caption, posted_at, pinned, visible, sort, source, media, title, link").order("pinned", { ascending: false }).order("sort", { ascending: true }).order("posted_at", { ascending: false }).limit(200),
     supabase.rpc("admin_social_status"),
+    getSocialSettings(),
   ]);
   return (
     <>
       <PageHead title={d.nav.social ?? "Social"} lead={LEAD[locale] ?? LEAD.en} />
-      <SocialManager contact={settings.contact} posts={(posts.data as SocialPost[]) ?? []} status={(status.data as never) ?? null} isAdmin={role === "admin"} />
+      <SocialManager contact={settings.contact} posts={(posts.data as SocialPost[]) ?? []} status={(status.data as never) ?? null} isAdmin={role === "admin"} config={config} />
     </>
   );
 }

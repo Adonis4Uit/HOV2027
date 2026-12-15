@@ -74,13 +74,13 @@ export function destinyMatrix(date: string): Matrix {
   };
 }
 
-const LETTER: Record<string, number> = Object.fromEntries(
+export const LETTER: Record<string, number> = Object.fromEntries(
   "abcdefghijklmnopqrstuvwxyz".split("").map((c, i) => [c, (i % 9) + 1]),
 );
-const VOWELS = new Set(["a", "e", "i", "o", "u", "y"]);
+export const VOWELS = new Set(["a", "e", "i", "o", "u", "y"]);
 
 /** Letters only, accents folded (ą→a, ł→l, è→e). */
-function letters(name: string) {
+export function letters(name: string) {
   return name
     .toLowerCase()
     .replace(/ł/g, "l")
@@ -126,3 +126,9 @@ export const SIGN_NUMBER: Record<string, number> = {
   aries: 9, taurus: 6, gemini: 5, cancer: 2, leo: 1, virgo: 5,
   libra: 6, scorpio: 9, sagittarius: 3, capricorn: 8, aquarius: 4, pisces: 7,
 };
+
+/** The universal day number: every digit of today's date, reduced (masters kept). */
+export function dayNumber(now = new Date()): number {
+  const s = `${now.getFullYear()}${now.getMonth() + 1}${now.getDate()}`;
+  return reduce([...s].reduce((a, d) => a + Number(d), 0));
+}

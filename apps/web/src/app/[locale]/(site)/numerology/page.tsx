@@ -2,11 +2,16 @@ import { sectionOn } from "@/lib/settings";
 import { notFound } from "next/navigation";
 import { SIGNS } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { NumerologyExperience } from "@/components/matrix/NumerologyExperience";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
-import { getSiteImages } from "@/lib/site-media";
+import { getSiteImages, getUiMedia } from "@/lib/site-media";
+import Image from "next/image";
+import { LetterGrid } from "@/components/numerology/LetterGrid";
+import { dayNumber, NUMBER_PLANET } from "@/lib/numerology";
+import { getOracleHelpers } from "@/lib/oracle";
+import { pickLang } from "@/lib/tarot";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -21,6 +26,13 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
   const t = await getTranslations("Numerology");
   const ts = await getTranslations("Signs");
   const heroImg = (await getSiteImages()).pages;
+  const ui = await getUiMedia();
+  const tx = await getTranslations("NumerologyMore");
+  const fmt = await getFormatter();
+  const lang = pickLang(locale);
+  const { meaning } = await getOracleHelpers();
+  const today = dayNumber();
+  const todayMeaning = meaning(today);
   return (
     <>
       <PageHero image={heroImg.numerology} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-14" />
@@ -28,6 +40,47 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
         <Suspense>
           <NumerologyExperience signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))} />
         </Suspense>
+      </section>
+
+      {/* Number of the day */}
+      <section className="mt-28 bg-[#0C0B0D] text-[#EDE6DA]">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 py-20 md:grid-cols-[auto_1fr] md:py-24">
+          <span className="relative mx-auto block h-44 w-44 animate-[hov-float_7s_ease-in-out_infinite] drop-shadow-[0_14px_40px_rgba(201,164,106,.35)] md:h-56 md:w-56">
+            {ui[`number.${today}`] && <Image src={ui[`number.${today}`]!} alt={String(today)} fill sizes="224px" className="object-contain" />}
+          </span>
+          <div>
+            <p className="text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{tx("dayKicker")} · {fmt.dateTime(new Date(), { day: "numeric", month: "long" })}</p>
+            <h2 className="mt-4 font-display text-[clamp(2.2rem,5vw,4.2rem)] leading-[0.95]">{tx("dayTitle", { n: today })} · <em className="text-[#C9A46A]">{todayMeaning.title[lang]}</em></h2>
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#EDE6DA]/70">{todayMeaning.essence[lang]}</p>
+            <p className="mt-3 max-w-xl font-display text-xl italic">{todayMeaning.style[lang]}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* The letters */}
+      <section className="mx-auto max-w-[1440px] px-6 pt-24 md:pt-32">
+        <LetterGrid labels={{ kicker: tx("gridKicker"), title: tx("gridTitle"), lead: tx("gridLead"), ph: tx("gridPh"), total: tx("gridTotal"), vowels: tx("gridVowels"), consonants: tx("gridConsonants") }} />
+      </section>
+
+      {/* Master numbers and the nine */}
+      <section className="mx-auto max-w-[1440px] px-6 pt-24 pb-10 md:pt-32">
+        <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{tx("allKicker")}</p>
+        <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{tx("allTitle")}</h2>
+        <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden border border-hairline bg-hairline sm:grid-cols-3 lg:grid-cols-4" data-stagger>
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33].map((n, i) => {
+            const m = meaning(n);
+            return (
+              <div key={n} className={`group relative bg-bg p-6 transition-colors hover:bg-surface ${n > 9 ? "bg-gradient-to-br from-gold/[0.08] to-transparent" : ""}`} style={{ ["--i" as string]: i }}>
+                <span className="relative block h-20 w-20 transition-transform duration-700 group-hover:rotate-[10deg] group-hover:scale-110">
+                  {ui[`number.${n}`] && <Image src={ui[`number.${n}`]!} alt={String(n)} fill sizes="80px" className="object-contain" />}
+                </span>
+                <p className="mt-4 text-[10px] tracking-[0.24em] text-gold uppercase">{n > 9 ? tx("master") : tx("digit")} · {tx(`planet.${NUMBER_PLANET[n] ?? "venus"}` as "planet.venus")}</p>
+                <p className="mt-1 font-display text-2xl">{m.title[lang]}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{m.essence[lang]}</p>
+              </div>
+            );
+          })}
+        </div>
       </section>
     </>
   );

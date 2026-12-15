@@ -7,7 +7,9 @@ import { SocialFeed } from "@/components/social/SocialFeed";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { getSettings, sectionOn } from "@/lib/settings";
 import { getSiteImages } from "@/lib/site-media";
-import { getSocialPosts, socialProfiles } from "@/lib/social";
+import { getFeed, getSocialSettings, socialProfiles, type SocialBlock } from "@/lib/social";
+import { TikTokLive } from "@/components/social/TikTokLive";
+import { Fragment } from "react";
 
 export const revalidate = 300;
 
@@ -21,16 +23,12 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
   const { locale } = await params;
   setRequestLocale(locale);
   if (!(await sectionOn("social"))) notFound();
-  const [t, settings, posts, imgs] = await Promise.all([getTranslations("Social"), getSettings(), getSocialPosts(60), getSiteImages()]);
+  const [t, settings, posts, imgs, cfg] = await Promise.all([getTranslations("Social"), getSettings(), getFeed(60), getSiteImages(), getSocialSettings()]);
   const profiles = socialProfiles(settings.contact).filter((p) => p.network !== "facebook" || p.url !== settings.contact.instagram);
   const [first, second] = profiles;
-  return (
-    <>
-      <PageHero image={imgs.pages.social} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
-        {first && <a href={first.url} target="_blank" rel="noopener noreferrer" className={heroBtn}><SocialIcon network={first.network} className="h-4 w-4" /> {t("followOn", { network: SOCIAL_NAMES[first.network] })}</a>}
-        {second && <a href={second.url} target="_blank" rel="noopener noreferrer" className={heroBtnGhost}><SocialIcon network={second.network} className="h-4 w-4" /> {SOCIAL_NAMES[second.network]}</a>}
-      </PageHero>
-
+  const tiktok = profiles.find((p) => p.network === "tiktok");
+  const blocks: Record<SocialBlock, React.ReactNode> = {
+    profiles: (
       <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-24">
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("profiles")}</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
@@ -48,12 +46,19 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
           ))}
         </div>
       </section>
-
+    ),
+    live:
+      cfg.tiktokEmbed && cfg.sources.tiktok && tiktok ? (
+        <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-24">
+          <TikTokLive handle={tiktok.handle} url={tiktok.url} labels={{ title: t("liveTitle"), lead: t("liveLead"), load: t("liveLoad"), note: t("liveNote") }} />
+        </section>
+      ) : null,
+    feed: (
       <section className="mx-auto max-w-[1440px] px-6 pt-20 pb-8 md:pt-28">
         <h2 className="font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{t("latest")}</h2>
         {posts.length ? (
           <div className="mt-10">
-            <SocialFeed posts={posts} labels={{ all: t("all"), open: t.raw("open") as string, pinned: t("pinned"), video: t("video"), reel: t("reel"), carousel: t("carousel") }} />
+            <SocialFeed posts={posts} labels={{ all: t("all"), open: t.raw("open") as string, pinned: t("pinned"), video: t("video"), reel: t("reel"), carousel: t("carousel"), close: t("close"), house: t("house"), openLink: t("openLink") }} />
           </div>
         ) : (
           <div className="mt-10 grid items-center gap-8 border border-hairline p-8 md:grid-cols-[280px_1fr] md:p-12">
@@ -67,7 +72,8 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
           </div>
         )}
       </section>
-
+    ),
+    tag: (
       <section className="mx-auto max-w-[1440px] px-6 pt-12 pb-24">
         <div className="relative overflow-hidden bg-[#0C0B0D] p-8 text-[#EDE6DA] md:p-14">
           <div aria-hidden className="absolute -right-20 -bottom-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(201,164,106,.3),transparent_65%)]" />
@@ -75,6 +81,15 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
           <p className="relative mt-4 max-w-xl text-[#EDE6DA]/70">{t("tagLead")}</p>
         </div>
       </section>
+    ),
+  };
+  return (
+    <>
+      <PageHero image={imgs.pages.social} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
+        {first && <a href={first.url} target="_blank" rel="noopener noreferrer" className={heroBtn}><SocialIcon network={first.network} className="h-4 w-4" /> {t("followOn", { network: SOCIAL_NAMES[first.network] })}</a>}
+        {second && <a href={second.url} target="_blank" rel="noopener noreferrer" className={heroBtnGhost}><SocialIcon network={second.network} className="h-4 w-4" /> {SOCIAL_NAMES[second.network]}</a>}
+      </PageHero>
+      {cfg.blocks.filter((b) => b.visible).map((b) => <Fragment key={b.key}>{blocks[b.key]}</Fragment>)}
     </>
   );
 }

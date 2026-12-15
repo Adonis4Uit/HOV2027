@@ -10,6 +10,7 @@ import { ArcanaRibbon } from "@/components/matrix/ArcanaRibbon";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { getSiteImages, PURPOSE_KEYS } from "@/lib/site-media";
 import Image from "next/image";
+import { MatrixCompat } from "@/components/matrix/MatrixCompat";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -29,7 +30,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
     <>
       <PageHero image={heroImg.matrix} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
         <a href="#calc" className={heroBtn}>{t("calculate")}</a>
-        <a href="#lines" className={heroBtnGhost}>{t("linesKicker")}</a>
+        <a href="#pair" className={heroBtnGhost}>{t("pairCta")}</a>
       </PageHero>
       <ArcanaRibbon locale={locale} className="mt-10" />
       <section id="calc" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-8">
@@ -46,6 +47,11 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
           </div>
         ))}
       </section>
+      {/* Two dates, one wardrobe */}
+      <section id="pair" className="mx-auto mt-28 max-w-[1440px] scroll-mt-24 px-6">
+        <MatrixCompat />
+      </section>
+
       {/* The seven lines of purpose, each with its picture (Admin › Images › Destiny lines). */}
       <section id="lines" className="mt-28 scroll-mt-24 bg-[#0C0B0D] py-20 text-[#EDE6DA] md:py-28">
         <div className="mx-auto max-w-[1440px] px-6">

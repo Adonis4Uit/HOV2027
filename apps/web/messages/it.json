@@ -224,7 +224,8 @@
     "payments": "Metodi di pagamento accettati",
     "astrology": "Astrologia",
     "gifts": "Trova regalo",
-    "scanner": "Scanner dei vestiti"
+    "scanner": "Scanner dei vestiti",
+    "social": "Social"
   },
   "Signs": {
     "aries": "Ariete",
@@ -1290,7 +1291,8 @@
     "linesTitle": "Sette linee del destino, un solo guardaroba",
     "linesLead": "La matrice legge la data di nascita come sette linee: cosa sei qui per imparare, padroneggiare, donare. Ognuna ha la sua chiave di stile.",
     "linesCta": "Ordina la lettura completa della matrice",
-    "linesNote": "I tuoi arcani personali per ogni linea, scritti dalla maison e consegnati nel tuo account."
+    "linesNote": "I tuoi arcani personali per ogni linea, scritti dalla maison e consegnati nel tuo account.",
+    "pairCta": "Due date, un guardaroba"
   },
   "Tarot": {
     "metaTitle": "I Tarocchi di Venere",
@@ -1624,7 +1626,8 @@
     "contactLead": "Prove su appuntamento. Scrivici per un capo, una lettura o semplicemente per salutarci.",
     "shop": "Entra in boutique",
     "calc": "Trova la tua Venere",
-    "company": "Società"
+    "company": "Società",
+    "flipHint": "Gira"
   },
   "SignDeep": {
     "glanceKicker": "Il segno in breve",
@@ -2228,6 +2231,102 @@
     "bandLead": "Le anteprime dei nostri ultimi post. Tocca per aprirli sul social.",
     "tagTitle": "Indossi un capo della maison?",
     "tagLead": "Tagga @houseofvenus.pl su Instagram o TikTok: condividiamo volentieri i tuoi look.",
-    "profiles": "I nostri profili"
+    "profiles": "I nostri profili",
+    "liveTitle": "Il feed TikTok dal vivo",
+    "liveLead": "I nostri ultimi video TikTok, direttamente dal profilo, sempre aggiornati.",
+    "liveLoad": "Mostra il feed dal vivo",
+    "liveNote": "Caricato da TikTok solo quando premi il pulsante.",
+    "close": "Chiudi",
+    "house": "House of Venus",
+    "openLink": "Apri il link"
+  },
+  "MatrixCompat": {
+    "kicker": "Matrice per due",
+    "title": "Due date, un solo guardaroba",
+    "lead": "Inserisci due date di nascita: l'arcano centrale di ciascuna persona e quello che condividete. La carta della coppia dice cosa costruite insieme, in amore, nel denaro, nello stile.",
+    "you": "Tu",
+    "them": "L'altra persona",
+    "pair": "Insieme",
+    "cta": "Leggi la coppia",
+    "pairLine": "La coppia",
+    "loveLine": "Amore",
+    "moneyLine": "Denaro",
+    "more": "La lettura completa per due"
+  },
+  "NumerologyMore": {
+    "dayKicker": "Numero del giorno",
+    "dayTitle": "Oggi è un {n}",
+    "gridKicker": "La tabella pitagorica",
+    "gridTitle": "Ogni lettera è un numero",
+    "gridLead": "Scrivi un nome: ogni lettera accende il suo numero. Le vocali parlano del cuore, le consonanti di come ti mostri.",
+    "gridPh": "Il tuo nome completo",
+    "gridTotal": "Espressione",
+    "gridVowels": "Cuore",
+    "gridConsonants": "Immagine",
+    "allKicker": "Dodici numeri",
+    "allTitle": "Le nove cifre e i tre numeri maestri",
+    "master": "Numero maestro",
+    "digit": "Cifra",
+    "planet": {
+      "sun": "Sole",
+      "moon": "Luna",
+      "jupiter": "Giove",
+      "uranus": "Urano",
+      "mercury": "Mercurio",
+      "venus": "Venere",
+      "neptune": "Nettuno",
+      "saturn": "Saturno",
+      "mars": "Marte"
+    }
+  },
+  "TarotGuide": {
+    "kicker": "Come legge la maison",
+    "title": "Tre stese, da un minuto a una serata",
+    "lead": "I nostri mazzi contengono i 22 Arcani Maggiori. Fai una domanda chiara, mescola pensandoci e disponi le carte coperte prima di girarle.",
+    "spreads": [
+      {
+        "name": "La carta del giorno",
+        "cards": [
+          "Oggi"
+        ],
+        "text": "Una carta al mattino: l'energia da indossare, il colore da scegliere, il capo che aiuta."
+      },
+      {
+        "name": "Passato · Presente · Dopo",
+        "cards": [
+          "Prima",
+          "Ora",
+          "Dopo"
+        ],
+        "text": "Tre carte per una scelta in corso: da dove viene, dove si trova, dove porta."
+      },
+      {
+        "name": "Il guardaroba di Venere",
+        "cards": [
+          "Tu",
+          "Desiderio",
+          "Blocco",
+          "Chiave",
+          "Capo"
+        ],
+        "text": "Cinque carte sul tuo stile: chi sei, cosa vuoi sentire, cosa ti frena, la chiave, il capo che la apre."
+      }
+    ],
+    "tips": [
+      "Chiedi di te, non degli altri: le carte rispondono a chi chiede.",
+      "Un significato rovesciato è un'ombra, non una condanna: leggilo come un consiglio.",
+      "Annota data e carte: tra un mese la lettura dirà di più."
+    ]
+  },
+  "SkyToday": {
+    "kicker": "Il cielo di oggi",
+    "title": "La giornata in tre segni",
+    "moon": "La Luna",
+    "moonText": "Illuminata al {n}%. Vestiti con lei: morbido con la luna nuova, audace con la piena.",
+    "number": "Numero del giorno",
+    "venus": "Venere oggi",
+    "venusIn": "Venere in {sign}",
+    "venusText": "Il segno che in questi giorni colora il gusto di tutti: scopri il suo guardaroba.",
+    "more": "Tutto il cielo"
   }
 }

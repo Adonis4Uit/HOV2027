@@ -224,7 +224,8 @@
     "payments": "Accepted payment methods",
     "astrology": "Astrology",
     "gifts": "Gift finder",
-    "scanner": "Clothes scanner"
+    "scanner": "Clothes scanner",
+    "social": "Social"
   },
   "Signs": {
     "aries": "Aries",
@@ -1290,7 +1291,8 @@
     "linesTitle": "Seven lines of purpose, one wardrobe",
     "linesLead": "The matrix reads your date of birth as seven lines: what you came to learn, to master, to give. Each one has its own style key.",
     "linesCta": "Order the full matrix reading",
-    "linesNote": "Your personal arcana for every line, written by the house and delivered to your account."
+    "linesNote": "Your personal arcana for every line, written by the house and delivered to your account.",
+    "pairCta": "Two dates, one wardrobe"
   },
   "Tarot": {
     "metaTitle": "The Venus Tarot",
@@ -1624,7 +1626,8 @@
     "contactLead": "Fittings by appointment. Write to us for a piece, a reading or simply to say hello.",
     "shop": "Enter the boutique",
     "calc": "Find your Venus",
-    "company": "Company"
+    "company": "Company",
+    "flipHint": "Turn"
   },
   "SignDeep": {
     "glanceKicker": "The sign at a glance",
@@ -2228,6 +2231,102 @@
     "bandLead": "Previews of our latest posts. Tap one to open it on its network.",
     "tagTitle": "Wearing a piece from the house?",
     "tagLead": "Tag @houseofvenus.pl on Instagram or TikTok: we love to share your looks.",
-    "profiles": "Our profiles"
+    "profiles": "Our profiles",
+    "liveTitle": "The live TikTok feed",
+    "liveLead": "Our latest TikTok videos, straight from the profile, always up to date.",
+    "liveLoad": "Show the live feed",
+    "liveNote": "Loaded from TikTok only when you press the button.",
+    "close": "Close",
+    "house": "House of Venus",
+    "openLink": "Open the link"
+  },
+  "MatrixCompat": {
+    "kicker": "Matrix for two",
+    "title": "Two dates, one wardrobe",
+    "lead": "Enter two birth dates: each core arcanum, and the one you share. The pair's card tells what you build together, in love, in money, in style.",
+    "you": "You",
+    "them": "The other person",
+    "pair": "Together",
+    "cta": "Read the pair",
+    "pairLine": "The pair",
+    "loveLine": "Love",
+    "moneyLine": "Money",
+    "more": "The full reading for two"
+  },
+  "NumerologyMore": {
+    "dayKicker": "Number of the day",
+    "dayTitle": "Today is a {n}",
+    "gridKicker": "The Pythagorean table",
+    "gridTitle": "Every letter is a number",
+    "gridLead": "Type a name: each letter lights up its number. Vowels speak of the heart, consonants of the way you show yourself.",
+    "gridPh": "Your full name",
+    "gridTotal": "Expression",
+    "gridVowels": "Heart",
+    "gridConsonants": "Persona",
+    "allKicker": "Twelve numbers",
+    "allTitle": "The nine digits and the three masters",
+    "master": "Master number",
+    "digit": "Digit",
+    "planet": {
+      "sun": "Sun",
+      "moon": "Moon",
+      "jupiter": "Jupiter",
+      "uranus": "Uranus",
+      "mercury": "Mercury",
+      "venus": "Venus",
+      "neptune": "Neptune",
+      "saturn": "Saturn",
+      "mars": "Mars"
+    }
+  },
+  "TarotGuide": {
+    "kicker": "How the house reads",
+    "title": "Three spreads, from a minute to an evening",
+    "lead": "Our decks hold the 22 Major Arcana. Ask a clear question, shuffle while you think of it, and lay the cards face down before turning them.",
+    "spreads": [
+      {
+        "name": "The card of the day",
+        "cards": [
+          "Today"
+        ],
+        "text": "One card in the morning: the energy to wear, the colour to reach for, the piece that helps."
+      },
+      {
+        "name": "Past · Present · Next",
+        "cards": [
+          "Past",
+          "Now",
+          "Next"
+        ],
+        "text": "Three cards for a choice in progress: where it comes from, where it stands, where it leads."
+      },
+      {
+        "name": "The Venus wardrobe",
+        "cards": [
+          "You",
+          "Desire",
+          "Block",
+          "Key",
+          "Piece"
+        ],
+        "text": "Five cards for your style: who you are, what you want to feel, what holds you back, the key, the piece that unlocks it."
+      }
+    ],
+    "tips": [
+      "Ask about yourself, not about others: the cards answer the one who asks.",
+      "A reversed meaning is a shadow, not a curse: read it as advice.",
+      "Write the date and the cards down: in a month the reading means more."
+    ]
+  },
+  "SkyToday": {
+    "kicker": "Today's sky",
+    "title": "The day in three signs",
+    "moon": "The Moon",
+    "moonText": "{n}% lit. Dress with it: soft when it is new, bold when it is full.",
+    "number": "Number of the day",
+    "venus": "Venus today",
+    "venusIn": "Venus in {sign}",
+    "venusText": "The sign that colours everyone's taste these days: see its wardrobe.",
+    "more": "The whole sky"
   }
 }

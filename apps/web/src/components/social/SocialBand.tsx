@@ -1,17 +1,17 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { SocialIcon, SOCIAL_NAMES } from "@/components/icons/SocialIcons";
+import { NetworkMark, networkName, SocialIcon, SOCIAL_NAMES } from "@/components/icons/SocialIcons";
 import { getSettings } from "@/lib/settings";
 import { getSiteImages } from "@/lib/site-media";
-import { getSocialPosts, shortCaption, socialProfiles, type SocialPost } from "@/lib/social";
+import { getFeed, getSocialSettings, postHref, shortCaption, socialProfiles, type SocialPost } from "@/lib/social";
 
 /**
  * Home: the social band. Only still previews (no embeds, no video), lazy-loaded and small, drifting in a
  * slow ribbon that pauses on hover. Without posts it shows an editorial collage and the follow buttons.
  */
 export async function SocialBand() {
-  const [t, settings, posts, imgs] = await Promise.all([getTranslations("Social"), getSettings(), getSocialPosts(12), getSiteImages()]);
+  const [t, settings, posts, imgs] = await Promise.all([getTranslations("Social"), getSettings(), getFeed((await getSocialSettings()).homeCount), getSiteImages()]);
   const profiles = socialProfiles(settings.contact).filter((p) => p.network !== "facebook" || p.url !== settings.contact.instagram);
   const ig = profiles.find((p) => p.network === "instagram");
   return (
@@ -59,15 +59,15 @@ function Ribbon({ posts, openLabel }: { posts: SocialPost[]; openLabel: (n: stri
       <ul className="flex w-max animate-[hov-marquee_70s_linear_infinite] gap-4 group-hover/rb:[animation-play-state:paused] motion-reduce:animate-none md:gap-5" style={{ animationDuration: `${Math.max(40, posts.length * 7)}s` }}>
         {loop.map((p, i) => (
           <li key={`${p.id}-${i}`} aria-hidden={i >= posts.length} className={i % 2 ? "pt-8" : ""}>
-            <a href={p.url} target="_blank" rel="noopener noreferrer" tabIndex={i >= posts.length ? -1 : 0} aria-label={openLabel(SOCIAL_NAMES[p.network])} className="group relative block w-[180px] overflow-hidden rounded-2xl bg-[#1a1619] shadow-[0_24px_50px_-24px_rgba(0,0,0,.9)] ring-1 ring-white/10 transition-transform duration-500 hover:-translate-y-2 md:w-[220px]">
+            <Link href={postHref(p) && p.network !== "house" ? postHref(p)! : "/social"} target={p.network !== "house" ? "_blank" : undefined} tabIndex={i >= posts.length ? -1 : 0} aria-label={openLabel(networkName(p.network))} className="group relative block w-[180px] overflow-hidden rounded-2xl bg-[#1a1619] shadow-[0_24px_50px_-24px_rgba(0,0,0,.9)] ring-1 ring-white/10 transition-transform duration-500 hover:-translate-y-2 md:w-[220px]">
               <div className={`relative ${p.network === "tiktok" || p.kind === "reel" ? "aspect-[9/14]" : "aspect-[4/5]"}`}>
-                <Image src={p.image!} alt="" fill sizes="220px" loading="lazy" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+                <Image src={p.image!} alt="" fill sizes="220px" loading="lazy" unoptimized={p.image!.endsWith(".gif")} className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
-                <span className="absolute top-3 left-3 flex h-7 w-7 items-center justify-center rounded-full bg-black/45 backdrop-blur"><SocialIcon network={p.network} className="h-3.5 w-3.5 text-white" /></span>
-                {(p.kind === "reel" || p.kind === "video") && <span className="absolute top-3 right-3 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[10px] text-black">▶</span>}
+                <span className="absolute top-3 left-3 flex h-7 w-7 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur"><NetworkMark network={p.network} className="h-3.5 w-3.5" /></span>
+                {(p.kind === "reel" || p.kind === "video" || p.kind === "gif") && <span className="absolute top-3 right-3 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[10px] text-black">▶</span>}
                 {p.caption && <p className="absolute inset-x-0 bottom-0 line-clamp-3 p-3 text-[12px] leading-snug text-white/90 opacity-0 transition-opacity duration-500 group-hover:opacity-100">{shortCaption(p.caption, 110)}</p>}
               </div>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

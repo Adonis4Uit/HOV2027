@@ -82,6 +82,7 @@ const PATHS = {
   sold: <path d="M4 7h16v13H4ZM4 7l2-3h12l2 3M9.5 11.5h5" />,
   gift: <path d="M4 10h16v10H4ZM3 7h18v3H3ZM12 7v13M12 7c-1-3-5-4-5-1.5S10 7 12 7c2 0 5 1 5-1.5S13 4 12 7" />,
   search: <path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM15.5 15.5 20 20" />,
+  social: <><rect x="4" y="4" width="16" height="16" rx="5" /><circle cx="12" cy="12" r="3.6" /><circle cx="16.8" cy="7.2" r=".6" fill="currentColor" /></>,
   heart: <path d="M12 20s-7.5-4.3-7.5-10A4.3 4.3 0 0 1 12 7.5 4.3 4.3 0 0 1 19.5 10c0 5.7-7.5 10-7.5 10Z" />,
   filter: <path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4" />,
   arrow: <path d="M4 12h16M14 6l6 6-6 6" />,

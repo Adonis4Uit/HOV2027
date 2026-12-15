@@ -20,6 +20,7 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
   if (!(await sectionOn("tarot"))) notFound();
   const t = await getTranslations("Tarot");
   const { signs } = await signNames();
+  const tg = await getTranslations("TarotGuide");
   const heroImg = (await getSiteImages()).pages;
   return (
     <>
@@ -27,6 +28,35 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
         <Link href="/matrix" className={heroBtnGhost}>{t("toMatrix")} →</Link>
       </PageHero>
       <TarotDeck signs={signs} />
+
+      {/* How the house reads: three spreads */}
+      <section className="mx-auto max-w-[1440px] px-6 pt-28 pb-10">
+        <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{tg("kicker")}</p>
+        <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{tg("title")}</h2>
+        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">{tg("lead")}</p>
+        <div className="mt-12 grid gap-5 md:grid-cols-3" data-stagger>
+          {(tg.raw("spreads") as { name: string; cards: string[]; text: string }[]).map((sp, i) => (
+            <div key={sp.name} className="group relative overflow-hidden border border-hairline p-7 transition-colors hover:border-gold" style={{ ["--i" as string]: i }}>
+              <div className="flex h-28 items-end justify-center gap-2">
+                {sp.cards.map((c, k) => (
+                  <span key={k} className="relative flex h-24 w-16 items-end justify-center rounded-md border border-gold/40 bg-gradient-to-b from-[#3B2A3F] to-[#0C0B0D] pb-2 text-[8px] tracking-[0.12em] text-[#EDE6DA]/80 uppercase shadow-lg transition-transform duration-500 group-hover:-translate-y-2" style={{ transform: `rotate(${(k - (sp.cards.length - 1) / 2) * 6}deg)`, transitionDelay: `${k * 60}ms` }}>
+                    <span className="absolute top-2 font-display text-lg text-[#C9A46A]">✦</span>
+                    {c}
+                  </span>
+                ))}
+              </div>
+              <p className="mt-6 font-mono text-[10px] tracking-[0.3em] text-gold">0{i + 1}</p>
+              <h3 className="mt-2 font-display text-2xl">{sp.name}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{sp.text}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-14 grid gap-6 border-t border-hairline pt-10 md:grid-cols-3">
+          {(tg.raw("tips") as string[]).map((x, i) => (
+            <p key={i} className="flex gap-3 text-[15px] leading-relaxed"><span className="font-mono text-[11px] text-gold">0{i + 1}</span>{x}</p>
+          ))}
+        </div>
+      </section>
     </>
   );
 }

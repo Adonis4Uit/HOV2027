@@ -9,6 +9,7 @@ import { ParallaxStack } from "@/components/ui/ParallaxStack";
 import { Link } from "@/i18n/navigation";
 import { getSettings } from "@/lib/settings";
 import { getSiteImages, ph } from "@/lib/site-media";
+import { FlipValues } from "@/components/about/FlipValues";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -90,28 +91,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
       </section>
 
-      {/* ——— Values: cards that turn on hover ——— */}
+      {/* ——— Values: cards that turn (tap or hover) ——— */}
       <section className="mx-auto max-w-[1440px] px-6 py-24 md:py-32">
         <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{t("valuesKicker")}</p>
         <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.95]" data-reveal="mask">{t("valuesTitle")}</h2>
-        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
-          {values.map((v, i) => (
-            <div key={v.title} className="group h-72 [perspective:1200px]" style={{ ["--i" as string]: i }}>
-              <div className="relative h-full w-full transition-transform duration-700 ease-[var(--hov-ease)] [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-focus-within:[transform:rotateY(180deg)]" tabIndex={0}>
-                <div className="absolute inset-0 flex flex-col justify-between border border-hairline bg-bg p-7 [backface-visibility:hidden]">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 text-gold"><Icon name={VALUE_ICONS[i % 4]!} className="h-5 w-5" /></span>
-                  <div>
-                    <p className="font-mono text-[10px] tracking-[0.24em] text-muted">0{i + 1}</p>
-                    <h3 className="mt-2 font-display text-3xl leading-tight">{v.title}</h3>
-                  </div>
-                </div>
-                <div className="absolute inset-0 flex items-center bg-[#0C0B0D] p-7 text-[#EDE6DA] [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                  <p className="font-display text-2xl leading-snug italic">{v.text}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <FlipValues values={values} icons={VALUE_ICONS as IconName[]} images={[img.stills.taurus!, img.stills.libra!, img.stills.pisces!, img.atelier.packaging]} hint={t("flipHint")} />
       </section>
 
       {/* ——— Process: a gold line drawn through four steps ——— */}

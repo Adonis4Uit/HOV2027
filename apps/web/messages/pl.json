@@ -224,7 +224,8 @@
     "payments": "Akceptowane metody płatności",
     "astrology": "Astrologia",
     "gifts": "Pomysł na prezent",
-    "scanner": "Skaner ubrań"
+    "scanner": "Skaner ubrań",
+    "social": "Social"
   },
   "Signs": {
     "aries": "Baran",
@@ -1290,7 +1291,8 @@
     "linesTitle": "Siedem linii przeznaczenia, jedna garderoba",
     "linesLead": "Matryca czyta datę urodzenia jako siedem linii: czego masz się nauczyć, co opanować, co dać innym. Każda ma swój klucz stylu.",
     "linesCta": "Zamów pełny odczyt matrycy",
-    "linesNote": "Twoje osobiste arkana dla każdej linii, napisane przez dom i dostarczone na Twoje konto."
+    "linesNote": "Twoje osobiste arkana dla każdej linii, napisane przez dom i dostarczone na Twoje konto.",
+    "pairCta": "Dwie daty, jedna garderoba"
   },
   "Tarot": {
     "metaTitle": "Tarot Wenus",
@@ -1624,7 +1626,8 @@
     "contactLead": "Przymiarki po umówieniu. Napisz do nas w sprawie rzeczy, odczytu albo po prostu, żeby się przywitać.",
     "shop": "Wejdź do butiku",
     "calc": "Znajdź swoją Wenus",
-    "company": "Firma"
+    "company": "Firma",
+    "flipHint": "Odwróć"
   },
   "SignDeep": {
     "glanceKicker": "Znak w skrócie",
@@ -2228,6 +2231,102 @@
     "bandLead": "Podgląd najnowszych postów. Dotknij, aby otworzyć w aplikacji.",
     "tagTitle": "Nosisz rzecz od nas?",
     "tagLead": "Oznacz @houseofvenus.pl na Instagramie lub TikToku: chętnie pokażemy Twoje stylizacje.",
-    "profiles": "Nasze profile"
+    "profiles": "Nasze profile",
+    "liveTitle": "TikTok na żywo",
+    "liveLead": "Nasze najnowsze filmy z TikToka, prosto z profilu, zawsze aktualne.",
+    "liveLoad": "Pokaż na żywo",
+    "liveNote": "Ładowane z TikToka dopiero po naciśnięciu przycisku.",
+    "close": "Zamknij",
+    "house": "House of Venus",
+    "openLink": "Otwórz link"
+  },
+  "MatrixCompat": {
+    "kicker": "Matryca dla dwojga",
+    "title": "Dwie daty, jedna garderoba",
+    "lead": "Wpisz dwie daty urodzenia: arkan centralny każdej osoby i ten wspólny. Karta pary mówi, co budujecie razem — w miłości, w pieniądzach, w stylu.",
+    "you": "Ty",
+    "them": "Druga osoba",
+    "pair": "Razem",
+    "cta": "Odczytaj parę",
+    "pairLine": "Para",
+    "loveLine": "Miłość",
+    "moneyLine": "Pieniądze",
+    "more": "Pełny odczyt dla dwojga"
+  },
+  "NumerologyMore": {
+    "dayKicker": "Liczba dnia",
+    "dayTitle": "Dziś jest {n}",
+    "gridKicker": "Tablica Pitagorasa",
+    "gridTitle": "Każda litera to liczba",
+    "gridLead": "Wpisz imię: każda litera zapala swoją liczbę. Samogłoski mówią o sercu, spółgłoski o tym, jak się pokazujesz.",
+    "gridPh": "Twoje pełne imię i nazwisko",
+    "gridTotal": "Ekspresja",
+    "gridVowels": "Serce",
+    "gridConsonants": "Wizerunek",
+    "allKicker": "Dwanaście liczb",
+    "allTitle": "Dziewięć cyfr i trzy liczby mistrzowskie",
+    "master": "Liczba mistrzowska",
+    "digit": "Cyfra",
+    "planet": {
+      "sun": "Słońce",
+      "moon": "Księżyc",
+      "jupiter": "Jowisz",
+      "uranus": "Uran",
+      "mercury": "Merkury",
+      "venus": "Wenus",
+      "neptune": "Neptun",
+      "saturn": "Saturn",
+      "mars": "Mars"
+    }
+  },
+  "TarotGuide": {
+    "kicker": "Jak czyta dom",
+    "title": "Trzy rozkłady, od minuty po cały wieczór",
+    "lead": "Nasze talie to 22 Wielkie Arkana. Zadaj jasne pytanie, tasuj, myśląc o nim, i połóż karty koszulką do góry, zanim je odwrócisz.",
+    "spreads": [
+      {
+        "name": "Karta dnia",
+        "cards": [
+          "Dziś"
+        ],
+        "text": "Jedna karta rano: energia do noszenia, kolor, po który sięgnąć, rzecz, która pomoże."
+      },
+      {
+        "name": "Przeszłość · Teraz · Dalej",
+        "cards": [
+          "Było",
+          "Jest",
+          "Dalej"
+        ],
+        "text": "Trzy karty na wybór w toku: skąd przychodzi, gdzie stoi, dokąd prowadzi."
+      },
+      {
+        "name": "Garderoba Wenus",
+        "cards": [
+          "Ty",
+          "Pragnienie",
+          "Blokada",
+          "Klucz",
+          "Rzecz"
+        ],
+        "text": "Pięć kart o Twoim stylu: kim jesteś, co chcesz czuć, co Cię hamuje, klucz i rzecz, która to otwiera."
+      }
+    ],
+    "tips": [
+      "Pytaj o siebie, nie o innych: karty odpowiadają osobie, która pyta.",
+      "Odwrócone znaczenie to cień, nie klątwa: czytaj je jak radę.",
+      "Zapisz datę i karty: za miesiąc odczyt znaczy więcej."
+    ]
+  },
+  "SkyToday": {
+    "kicker": "Niebo dziś",
+    "title": "Dzień w trzech znakach",
+    "moon": "Księżyc",
+    "moonText": "Oświetlony w {n}%. Ubierz się z nim: miękko przy nowiu, odważnie przy pełni.",
+    "number": "Liczba dnia",
+    "venus": "Wenus dziś",
+    "venusIn": "Wenus w znaku {sign}",
+    "venusText": "Znak, który w tych dniach barwi gust wszystkich: zobacz jego garderobę.",
+    "more": "Całe niebo"
   }
 }
