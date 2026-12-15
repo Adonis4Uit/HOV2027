@@ -26,9 +26,9 @@ const slugify = (s: string) =>
 
 // Settings ------------------------------------------------------------------------
 export async function setSetting(key: string, value: unknown): Promise<Result> {
-  const g = await guard("settings");
+  const g = await guard(key === "decks_limit" ? "oracle" : "settings");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral"];
+  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit"];
   if (!allowed.includes(key)) return { ok: false, error: "key" };
   const { error } = await g.supabase.from("site_settings").upsert({ key, value });
   if (error) return { ok: false, error: error.message };
@@ -286,7 +286,9 @@ export async function saveDeck(d: DeckInput): Promise<Result> {
   if (d.active) {
     const { data } = await g.supabase.from("tarot_decks").select("slug, active, is_default");
     const others = (data ?? []).filter((x) => x.slug !== slug && (x.active || x.is_default)).length;
-    if (others >= 3) return { ok: false, error: "max_active" };
+    const { data: lim } = await g.supabase.from("site_settings").select("value").eq("key", "decks_limit").maybeSingle();
+    const limit = lim?.value == null ? 3 : Math.max(0, Number(lim.value) || 0);
+    if (limit > 0 && others >= limit) return { ok: false, error: "max_active" };
   }
   const { data: existing } = await g.supabase.from("tarot_decks").select("builtin").eq("slug", slug).maybeSingle();
   const row = {

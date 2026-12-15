@@ -1,3 +1,4 @@
+import { getSettings } from "./settings";
 import { getDecks, pickable, type Deck } from "./decks";
 import { applyNumberPatches, type NumberMeaning, type NumberPatch } from "./numbers";
 import { createPublicClient } from "./supabase/public";
@@ -19,7 +20,7 @@ export async function getOracle(): Promise<OracleData> {
   } catch {
     /* built-in deck */
   }
-  return { arcana: applyArcanaPatches(tarot), numbers: applyNumberPatches(nums), decks: pickable(await getDecks()) };
+  return { arcana: applyArcanaPatches(tarot), numbers: applyNumberPatches(nums), decks: pickable(await getDecks(), (await getSettings()).decksLimit) };
 }
 
 /** Lookup helpers over the edited deck, for server pages. */

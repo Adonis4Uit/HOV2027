@@ -19,7 +19,7 @@ type T = Record<Lang, string>;
 type Patch = Record<string, unknown>;
 
 /** Venus Tarot and numbers: images, names and meanings in three languages, over the built-in texts. */
-export function OracleEditor({ patches, d, decks }: { patches: Record<string, Patch>; d: AdminDict; decks: Deck[] }) {
+export function OracleEditor({ patches, d, decks, decksLimit = 3 }: { patches: Record<string, Patch>; d: AdminDict; decks: Deck[]; decksLimit?: number }) {
   const t = d.oracle;
   const [tab, setTab] = useState<"decks" | "tarot" | "numbers" | "matrix">("decks");
   const [card, setCard] = useState(1);
@@ -32,7 +32,7 @@ export function OracleEditor({ patches, d, decks }: { patches: Record<string, Pa
         ))}
       </div>
 
-      {tab === "decks" && <DecksManager decks={decks} d={d} />}
+      {tab === "decks" && <DecksManager decks={decks} d={d} limit={decksLimit} />}
 
       {tab === "tarot" && (
         <>

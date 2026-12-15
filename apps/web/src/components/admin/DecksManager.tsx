@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { useRouter } from "@/i18n/navigation";
-import { deleteDeck, saveDeck, setDefaultDeck, type DeckInput } from "@/lib/actions/admin";
+import { deleteDeck, saveDeck, setDefaultDeck, setSetting, type DeckInput } from "@/lib/actions/admin";
 import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
 import type { Deck } from "@/lib/decks";
@@ -18,7 +18,7 @@ const LANGS = ["pl", "en", "it"] as const;
 const blank: Deck = { slug: "", name: { pl: "", en: "", it: "" }, description: { pl: "", en: "", it: "" }, cover: null, back: null, cards: {}, builtin: false, active: false, is_default: false, sort: 100 };
 
 /** Tarot decks: default, up to three active, covers, backs and the 22 cards of each. */
-export function DecksManager({ decks, d }: { decks: Deck[]; d: AdminDict }) {
+export function DecksManager({ decks, d, limit = 3 }: { decks: Deck[]; d: AdminDict; limit?: number }) {
   const t = d.oracle;
   const [sel, setSel] = useState<string>(decks[0]?.slug ?? "__new");
   const current = sel === "__new" ? { ...blank, sort: (decks.at(-1)?.sort ?? 10) + 10 } : decks.find((x) => x.slug === sel);
@@ -26,7 +26,10 @@ export function DecksManager({ decks, d }: { decks: Deck[]; d: AdminDict }) {
   const lang = useLocale() as "pl" | "en" | "it";
   return (
     <div className="space-y-4">
-      <p className="text-sm text-black/60 dark:text-white/60">{t.decksLead} <span className="font-mono">({activeCount}/3)</span></p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-black/60 dark:text-white/60">{t.decksLead} <span className="font-mono">({activeCount}/{limit > 0 ? limit : "∞"})</span></p>
+        <LimitPicker limit={limit} savedLabel={d.common.saved} />
+      </div>
       <div className="-mx-2 flex gap-3 overflow-x-auto hov-noscrollbar px-2 pt-2 pb-3">
         {decks.map((x) => (
           <button key={x.slug} type="button" onClick={() => setSel(x.slug)} className={cn("w-28 shrink-0 text-left", sel === x.slug ? "" : "opacity-70 hover:opacity-100")}>
@@ -141,5 +144,30 @@ function DeckForm({ deck, d, onCreated }: { deck: Deck; d: AdminDict; onCreated:
         </Card>
       </div>
     </div>
+  );
+}
+
+const LL = { pl: "Aktywne talie na stronie", en: "Active decks on the site", it: "Mazzi attivi sul sito" } as const;
+const ALL = { pl: "wszystkie", en: "all", it: "tutti" } as const;
+
+/** How many decks visitors can choose from: 3 by default, more, or all. */
+function LimitPicker({ limit, savedLabel }: { limit: number; savedLabel: string }) {
+  const loc = useLocale() as keyof typeof LL;
+  const router = useRouter();
+  const toast = useToast();
+  const [pending, start] = useTransition();
+  return (
+    <label className="flex items-center gap-2 text-xs text-black/60 dark:text-white/60">
+      {LL[loc] ?? LL.en}
+      <select
+        disabled={pending}
+        value={String(limit)}
+        onChange={(e) => start(async () => { const r = await setSetting("decks_limit", Number(e.target.value)); toast(r.ok ? savedLabel : r.error, r.ok ? "ok" : "error"); if (r.ok) router.refresh(); })}
+        className="h-9 rounded-md border border-black/10 bg-white px-2 text-sm dark:border-white/15 dark:bg-white/5"
+      >
+        {[3, 4, 5, 6, 7, 8, 10].map((n) => <option key={n} value={n}>{n}{n === 3 ? " ★" : ""}</option>)}
+        <option value="0">{ALL[loc] ?? ALL.en}</option>
+      </select>
+    </label>
   );
 }

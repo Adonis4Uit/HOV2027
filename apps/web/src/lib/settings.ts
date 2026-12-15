@@ -29,6 +29,8 @@ export type SiteSettings = {
   zodiacStyle: ZodiacStyle;
   mobileNav: "bar" | "menu" | "choice";
   maintenance: Maintenance;
+  /** Active tarot decks visitors can choose from (0 = no limit). */
+  decksLimit: number;
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -53,6 +55,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   zodiacStyle: "line",
   mobileNav: "choice",
   maintenance: { enabled: false },
+  decksLimit: 3,
   contact: { email: "hello@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "", pinterest: "", tiktok: "", facebook: "", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
 };
 
@@ -79,6 +82,7 @@ export async function getSettings(): Promise<SiteSettings> {
       home: normalizeHome(m.home_blocks),
       zodiacStyle: m.zodiac_style === "emblem" ? "emblem" : "line",
       mobileNav: (["bar", "menu", "choice"] as const).find((x) => x === m.mobile_nav) ?? "choice",
+      decksLimit: Number.isFinite(Number(m.decks_limit)) && m.decks_limit !== undefined ? Math.max(0, Math.min(50, Math.round(Number(m.decks_limit)))) : 3,
       maintenance: { ...((m.maintenance as Maintenance) ?? {}), enabled: (m.maintenance as Maintenance | undefined)?.enabled === true },
     };
   } catch {

@@ -1,3 +1,4 @@
+import { getSettings } from "@/lib/settings";
 import { setRequestLocale } from "next-intl/server";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { OracleEditor } from "@/components/admin/OracleEditor";
@@ -20,7 +21,7 @@ export default async function AdminOracle({ params }: { params: Promise<{ locale
   return (
     <>
       <PageHead title={d.oracle.title} lead={d.oracle.lead} />
-      <OracleEditor patches={patches} d={d} decks={(decks ?? []) as Deck[]} />
+      <OracleEditor patches={patches} d={d} decks={(decks ?? []) as Deck[]} decksLimit={(await getSettings()).decksLimit} />
     </>
   );
 }

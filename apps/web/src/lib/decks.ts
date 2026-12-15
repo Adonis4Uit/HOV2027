@@ -32,9 +32,10 @@ export async function getDecks(): Promise<Deck[]> {
 }
 
 /** The decks visitors can choose from: the default first, then the other active ones, three at most. */
-export function pickable(decks: Deck[]) {
+export function pickable(decks: Deck[], limit = MAX_ACTIVE_DECKS) {
   const def = decks.find((d) => d.is_default) ?? decks[0]!;
-  return [def, ...decks.filter((d) => d.active && d.slug !== def.slug)].slice(0, MAX_ACTIVE_DECKS);
+  const all = [def, ...decks.filter((d) => d.active && d.slug !== def.slug)];
+  return limit > 0 ? all.slice(0, limit) : all;
 }
 
 /** The deck's images laid over the arcana (cards it lacks keep the house image). */
