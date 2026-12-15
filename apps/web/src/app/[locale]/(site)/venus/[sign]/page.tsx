@@ -43,6 +43,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
   if (!(await sectionOn("venus"))) notFound();
   const { looks: GUIDE_LOOKS, stills: GUIDE_STILLS, oracle: ORACLE_CARDS, portraits: VENUS_PORTRAITS, emblems: EMBLEMS } = await getSiteImages();
   const tsp = await getTranslations("SignPage");
+  const tShop = await getTranslations("Shop");
   const tr = await getTranslations("SignRitual");
   const tdz = await getTranslations("Dossier");
   const tsd = await getTranslations("SignDeep");
@@ -226,7 +227,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
             signsIn={signsIn}
             labels={labels}
             hint={tsp("drag")}
-            forYou={tp.has("forYou") ? tp("forYou") : "✦"}
+            forYou={tShop("forYou")}
             extras={[
               { href: `/shop?venus=${sign}`, title: tsp("moreCta"), text: tsp("morePieces"), icon: "shop" },
               { href: "/gifts", title: tsp("gifts"), text: tStyle(`${sign}.signature`), icon: "gift" },

@@ -91,8 +91,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       loading,
       refresh: async () => load((await supabaseBrowser().auth.getUser()).data.user),
       signOut: async () => {
-        await supabaseBrowser().auth.signOut();
+        // Browser session, server cookies, then a clean reload: nothing can bring the old session back.
+        await supabaseBrowser().auth.signOut({ scope: "global" }).catch(() => undefined);
+        await fetch("/api/auth/signout", { method: "POST", credentials: "same-origin" }).catch(() => undefined);
+        for (const c of document.cookie.split(";")) {
+          const name = c.split("=")[0]!.trim();
+          if (name.startsWith("sb-")) document.cookie = `${name}=; Max-Age=0; path=/`;
+        }
         await load(null);
+        const locale = location.pathname.split("/")[1];
+        window.location.replace(["pl", "en", "it"].includes(locale ?? "") ? `/${locale}` : "/");
       },
     }),
     [user, profile, loading, load],
