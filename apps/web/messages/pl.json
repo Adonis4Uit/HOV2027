@@ -25,7 +25,8 @@
     "currency": "Waluta",
     "light": "Jasny",
     "dark": "Ciemny",
-    "theme": "Motyw"
+    "theme": "Motyw",
+    "astrology": "Astrologia"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -201,7 +202,8 @@
     "place": "Kraków · od 2026",
     "signature": "Vintage 1 of 1 · czytane z twojego nieba",
     "matrixCta": "Odczytaj swoją matrycę",
-    "payments": "Akceptowane metody płatności"
+    "payments": "Akceptowane metody płatności",
+    "astrology": "Astrologia"
   },
   "Signs": {
     "aries": "Baran",
@@ -1232,5 +1234,84 @@
     "shop_manager": "Shop manager",
     "astrologer": "Astrolożka",
     "admin": "Administrator"
+  },
+  "Astrology": {
+    "metaTitle": "Astrologia · House of Venus",
+    "kicker": "Astrologia domu",
+    "title1": "Niebo",
+    "title2": "szyte na miarę.",
+    "lead": "Twoja Wenus, horoskop, Matryca przeznaczenia, karty i liczby: wszystkie narzędzia domu w jednym miejscu, czytane jak garderoba.",
+    "ctaPassport": "Utwórz mój paszport",
+    "ctaSky": "Dzisiejsze niebo",
+    "skyKicker": "Na żywo · co godzinę",
+    "skyTitle": "Niebo dziś",
+    "skyLead": "Gdzie są teraz planety i czego każda chce od twojej garderoby.",
+    "retro": "retrogradacja",
+    "moonTitle": "Księżyc",
+    "moonLit": "oświetlony w {n}%",
+    "phases": [
+      "Nów",
+      "Przybywający sierp",
+      "Pierwsza kwadra",
+      "Przybywający garb",
+      "Pełnia",
+      "Ubywający garb",
+      "Ostatnia kwadra",
+      "Ubywający sierp"
+    ],
+    "bodies": {
+      "Sun": "Słońce",
+      "Moon": "Księżyc",
+      "Mercury": "Merkury",
+      "Venus": "Wenus",
+      "Mars": "Mars",
+      "Jupiter": "Jowisz",
+      "Saturn": "Saturn"
+    },
+    "rules": {
+      "Sun": "Twoja sylwetka i obraz, który pokazujesz",
+      "Moon": "Wygoda, miękkość, to, co nosisz w domu",
+      "Mercury": "Detale, dodatki, sprytny akcent",
+      "Venus": "Gust, piękno i to, w czym się zakochujesz",
+      "Mars": "Odwaga, kolor, rzecz, która ryzykuje",
+      "Jupiter": "Obfitość, objętość, hojne kroje",
+      "Saturn": "Struktura, krawiectwo, rzeczy na lata"
+    },
+    "toolsKicker": "Narzędzia",
+    "toolsTitle": "Sześć sposobów, by się odczytać",
+    "open": "Otwórz",
+    "tools": {
+      "venus": {
+        "title": "Przewodnik Wenus",
+        "text": "Dwanaście Wenus i ich garderoby: tkaniny, sylwetki, epoki."
+      },
+      "calculator": {
+        "title": "Paszport astro-style",
+        "text": "Wenus, Ascendent, Słońce i Księżyc z daty, godziny i miasta."
+      },
+      "matrix": {
+        "title": "Matryca przeznaczenia",
+        "text": "Data urodzenia jako 22 arkana na oktagramie."
+      },
+      "tarot": {
+        "title": "Stół tarota",
+        "text": "Losuj karty z talii domu i czytaj je przez styl."
+      },
+      "numerology": {
+        "title": "Numerologia",
+        "text": "Droga życia, ekspresja i liczba twojego roku."
+      },
+      "readings": {
+        "title": "Pełne odczyty",
+        "text": "Astrolożka czyta wszystko dla ciebie, z osobistą notą."
+      }
+    },
+    "wheelKicker": "Dwanaście znaków",
+    "wheelTitle": "Wybierz Wenus",
+    "wheelLead": "Każdy emblemat otwiera garderobę swojego znaku.",
+    "meTitle": "Twój profil astralny",
+    "meText": "Zapisz dane urodzenia raz: paszport, Matryca i liczby wypełnią się same w każdym miejscu.",
+    "meCta": "Otwórz mój profil",
+    "guestCta": "Załóż konto"
   }
 }

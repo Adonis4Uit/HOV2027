@@ -25,7 +25,8 @@
     "currency": "Currency",
     "light": "Light",
     "dark": "Dark",
-    "theme": "Theme"
+    "theme": "Theme",
+    "astrology": "Astrology"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -201,7 +202,8 @@
     "place": "Kraków · Since 2026",
     "signature": "Vintage 1 of 1 · read against your sky",
     "matrixCta": "Read your matrix",
-    "payments": "Accepted payment methods"
+    "payments": "Accepted payment methods",
+    "astrology": "Astrology"
   },
   "Signs": {
     "aries": "Aries",
@@ -1232,5 +1234,84 @@
     "shop_manager": "Shop manager",
     "astrologer": "Astrologer",
     "admin": "Administrator"
+  },
+  "Astrology": {
+    "metaTitle": "Astrology · House of Venus",
+    "kicker": "The house astrology",
+    "title1": "The sky,",
+    "title2": "made to measure.",
+    "lead": "Your Venus, your chart, the Destiny Matrix, the cards and the numbers: every tool of the house in one place, read as a wardrobe.",
+    "ctaPassport": "Create my passport",
+    "ctaSky": "Tonight's sky",
+    "skyKicker": "Live · updated every hour",
+    "skyTitle": "The sky today",
+    "skyLead": "Where the planets stand now, and what each one asks of your wardrobe.",
+    "retro": "retrograde",
+    "moonTitle": "The Moon",
+    "moonLit": "{n}% lit",
+    "phases": [
+      "New Moon",
+      "Waxing crescent",
+      "First quarter",
+      "Waxing gibbous",
+      "Full Moon",
+      "Waning gibbous",
+      "Last quarter",
+      "Waning crescent"
+    ],
+    "bodies": {
+      "Sun": "Sun",
+      "Moon": "Moon",
+      "Mercury": "Mercury",
+      "Venus": "Venus",
+      "Mars": "Mars",
+      "Jupiter": "Jupiter",
+      "Saturn": "Saturn"
+    },
+    "rules": {
+      "Sun": "Your silhouette and the image you show",
+      "Moon": "Comfort, softness, what you wear at home",
+      "Mercury": "Details, accessories, the clever touch",
+      "Venus": "Taste, beauty and what you fall for",
+      "Mars": "Boldness, colour, the piece that dares",
+      "Jupiter": "Abundance, volume, generous cuts",
+      "Saturn": "Structure, tailoring, pieces that last"
+    },
+    "toolsKicker": "The tools",
+    "toolsTitle": "Six ways to read yourself",
+    "open": "Open",
+    "tools": {
+      "venus": {
+        "title": "The Venus guide",
+        "text": "Twelve Venuses and their wardrobes: fabrics, silhouettes, eras."
+      },
+      "calculator": {
+        "title": "Astro-style passport",
+        "text": "Venus, Ascendant, Sun and Moon from date, time and city."
+      },
+      "matrix": {
+        "title": "Destiny Matrix",
+        "text": "Your birth date as 22 arcana on an octagram."
+      },
+      "tarot": {
+        "title": "The tarot table",
+        "text": "Draw the cards of the house decks and read them for style."
+      },
+      "numerology": {
+        "title": "Numerology",
+        "text": "Life path, expression and the number of your year."
+      },
+      "readings": {
+        "title": "Readings in full",
+        "text": "An astrologer reads everything for you, with a personal note."
+      }
+    },
+    "wheelKicker": "Twelve signs",
+    "wheelTitle": "Choose a Venus",
+    "wheelLead": "Each emblem opens the wardrobe of its sign.",
+    "meTitle": "Your astral profile",
+    "meText": "Save your birth data once: the passport, the Matrix and the numbers fill themselves in everywhere.",
+    "meCta": "Open my profile",
+    "guestCta": "Create an account"
   }
 }

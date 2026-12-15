@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { MatrixExperience } from "@/components/matrix/MatrixExperience";
 import { Link } from "@/i18n/navigation";
+import { ArcanaRibbon } from "@/components/matrix/ArcanaRibbon";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -28,7 +29,8 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
         </h1>
         <p className="hov-rise mx-auto mt-8 max-w-2xl text-[16px] leading-relaxed text-muted [animation-delay:300ms]">{t("lead")}</p>
       </header>
-      <section className="mx-auto max-w-[1440px] px-6 pt-14">
+      <ArcanaRibbon locale={locale} className="mt-10" />
+      <section className="mx-auto max-w-[1440px] px-6 pt-8">
         <Suspense>
           <MatrixExperience />
         </Suspense>

@@ -182,3 +182,5 @@ html:not(.js) .hov-draw { stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) {
   .hov-twinkle, .hov-spin-slow, .hov-spin-rev, .hov-drift, .hov-drift-rev, .hov-float { animation: none !important; }
 }
+.hov-orbit-g { animation: hov-spin 30s linear infinite; transform-origin: 0 0; transform-box: view-box; }
+@media (prefers-reduced-motion: reduce) { .hov-orbit-g { animation: none !important; } }

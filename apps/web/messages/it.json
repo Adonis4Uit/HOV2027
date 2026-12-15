@@ -25,7 +25,8 @@
     "currency": "Valuta",
     "light": "Chiaro",
     "dark": "Scuro",
-    "theme": "Tema"
+    "theme": "Tema",
+    "astrology": "Astrologia"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -201,7 +202,8 @@
     "place": "Cracovia · dal 2026",
     "signature": "Vintage 1 of 1 · letto nel tuo cielo",
     "matrixCta": "Leggi la tua matrice",
-    "payments": "Metodi di pagamento accettati"
+    "payments": "Metodi di pagamento accettati",
+    "astrology": "Astrologia"
   },
   "Signs": {
     "aries": "Ariete",
@@ -1232,5 +1234,84 @@
     "shop_manager": "Shop manager",
     "astrologer": "Astrologa",
     "admin": "Amministratore"
+  },
+  "Astrology": {
+    "metaTitle": "Astrologia · House of Venus",
+    "kicker": "L'astrologia della casa",
+    "title1": "Il cielo,",
+    "title2": "cucito su misura.",
+    "lead": "La tua Venere, il tema natale, la Matrice del destino, le carte e i numeri: tutti gli strumenti della casa in un solo posto, letti come un guardaroba.",
+    "ctaPassport": "Crea il mio passaporto",
+    "ctaSky": "Il cielo di stasera",
+    "skyKicker": "Dal vivo · aggiornato ogni ora",
+    "skyTitle": "Il cielo di oggi",
+    "skyLead": "Dove sono adesso i pianeti, e cosa chiede ciascuno al tuo guardaroba.",
+    "retro": "retrogrado",
+    "moonTitle": "La Luna",
+    "moonLit": "illuminata al {n}%",
+    "phases": [
+      "Luna nuova",
+      "Falce crescente",
+      "Primo quarto",
+      "Gibbosa crescente",
+      "Luna piena",
+      "Gibbosa calante",
+      "Ultimo quarto",
+      "Falce calante"
+    ],
+    "bodies": {
+      "Sun": "Sole",
+      "Moon": "Luna",
+      "Mercury": "Mercurio",
+      "Venus": "Venere",
+      "Mars": "Marte",
+      "Jupiter": "Giove",
+      "Saturn": "Saturno"
+    },
+    "rules": {
+      "Sun": "La tua silhouette e l'immagine che mostri",
+      "Moon": "Comodità, morbidezza, ciò che indossi in casa",
+      "Mercury": "Dettagli, accessori, il tocco furbo",
+      "Venus": "Gusto, bellezza e ciò di cui ti innamori",
+      "Mars": "Audacia, colore, il capo che osa",
+      "Jupiter": "Abbondanza, volumi, tagli generosi",
+      "Saturn": "Struttura, sartoria, capi che durano"
+    },
+    "toolsKicker": "Gli strumenti",
+    "toolsTitle": "Sei modi per leggerti",
+    "open": "Apri",
+    "tools": {
+      "venus": {
+        "title": "La guida di Venere",
+        "text": "Dodici Veneri e i loro guardaroba: tessuti, silhouette, epoche."
+      },
+      "calculator": {
+        "title": "Passaporto astro-style",
+        "text": "Venere, Ascendente, Sole e Luna da data, ora e città."
+      },
+      "matrix": {
+        "title": "Matrice del destino",
+        "text": "La data di nascita come 22 arcani su un ottagramma."
+      },
+      "tarot": {
+        "title": "Il tavolo dei tarocchi",
+        "text": "Estrai le carte dei mazzi della casa e leggile per lo stile."
+      },
+      "numerology": {
+        "title": "Numerologia",
+        "text": "Sentiero di vita, espressione e il numero del tuo anno."
+      },
+      "readings": {
+        "title": "Letture complete",
+        "text": "Un'astrologa legge tutto per te, con una nota personale."
+      }
+    },
+    "wheelKicker": "Dodici segni",
+    "wheelTitle": "Scegli una Venere",
+    "wheelLead": "Ogni emblema apre il guardaroba del suo segno.",
+    "meTitle": "Il tuo profilo astrale",
+    "meText": "Salva una volta i dati di nascita: passaporto, Matrice e numeri si compilano da soli ovunque.",
+    "meCta": "Apri il mio profilo",
+    "guestCta": "Crea un account"
   }
 }

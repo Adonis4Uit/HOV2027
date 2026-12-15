@@ -12,6 +12,8 @@ import { PALETTES, formatDegree } from "@/lib/style";
 import { CityField, type CityOption } from "./CityField";
 import { rememberBirth, useBirth } from "@/components/auth/useBirth";
 import { PassportCard } from "./PassportCard";
+import { CosmicBackdrop } from "@/components/ui/CosmicBackdrop";
+import { Orbits } from "@/components/ui/Orbits";
 
 export interface Initial {
   date: string;
@@ -132,6 +134,10 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
     <>
       {/* ——— Intro and form ——— */}
       <section className="relative overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
+        <CosmicBackdrop wheel="none" tone="plum" />
+        <div className="pointer-events-none absolute bottom-6 left-[-6%] hidden w-[46%] text-[#EDE6DA] opacity-70 lg:block" aria-hidden>
+          <Orbits className="w-full" label />
+        </div>
         <div className="pointer-events-none absolute top-1/2 right-[-30%] w-[110%] -translate-y-1/2 text-[#EDE6DA]/10 md:right-[-12%] md:w-[62%]" aria-hidden>
           <EclipticWheel venusLongitude={wheelLon} activeSign={venus ?? null} labels={signs} className="w-full" />
         </div>

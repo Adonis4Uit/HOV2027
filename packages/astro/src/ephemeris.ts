@@ -1,7 +1,7 @@
 import * as A from "astronomy-engine";
 import { norm360 } from "./zodiac.js";
 
-export type Body = "Sun" | "Moon" | "Mercury" | "Venus" | "Mars";
+export type Body = "Sun" | "Moon" | "Mercury" | "Venus" | "Mars" | "Jupiter" | "Saturn";
 
 /**
  * Apparent geocentric tropical longitude (true ecliptic and equinox of date),
@@ -54,4 +54,19 @@ export function nextIngress(body: Body, from: Date, maxDays = 400): { date: Date
     lo = hi;
   }
   return null;
+}
+
+/** Moon phase angle (0 = new, 90 = first quarter, 180 = full, 270 = last quarter) and lit fraction. */
+export function moonPhase(date: Date): { angle: number; illumination: number } {
+  const angle = A.MoonPhase(A.MakeTime(date));
+  return { angle, illumination: (1 - Math.cos((angle * Math.PI) / 180)) / 2 };
+}
+
+/** True when the body moves backwards along the zodiac around this date (apparent retrograde). */
+export function isRetrograde(body: Body, date: Date): boolean {
+  if (body === "Sun" || body === "Moon") return false;
+  const a = eclipticLongitude(body, new Date(date.getTime() - 12 * 3_600_000));
+  const b = eclipticLongitude(body, new Date(date.getTime() + 12 * 3_600_000));
+  const d = ((b - a + 540) % 360) - 180;
+  return d < 0;
 }
