@@ -218,3 +218,29 @@ At the end of every session update this file + push, and send the owner an Itali
   add TikTok videos by link. Revoke the full-access Resend key seen in chat.
 - Mega upgrade still open: account dashboard (use `pages.account`), checkout (`pages.checkout`), tarot/numerology content,
   gift finder saved-chart picker, page-by-page desktop polish.
+
+## Session 5 (2026-12-15 late, commits 5cdca33 → c5dc4b6)
+- **Social v2**: own posts (`network='house'`) with pictures/videos/GIFs uploaded to bucket `social` (50 MB, video poster
+  captured in the browser), `media` jsonb, `title`, `link`; drag/arrow reorder (`sort`); viewer lightbox on /social;
+  settings key `social` (`lib/social.ts` `normalizeSocial`: sources house/instagram/tiktok, `tiktokEmbed`, page blocks
+  order, `homeCount`). TikTok live feed = official creator embed (`components/social/TikTokLive.tsx`, loaded on click).
+  Instagram auto-import only through the official API (needs Creator/Business account + token) — scraping refused.
+  Social link added to nav extras, footer, dock (icon `social`).
+- **About**: flip cards `components/about/FlipValues.tsx` (tap/hover, idle sway, "Turn" badge, pale picture).
+- **Matrix for two** `components/matrix/MatrixCompat.tsx`; **numerology**: number of the day (`dayNumber`), live
+  Pythagorean `LetterGrid`, twelve numbers with medallions; **tarot**: spreads guide (messages `TarotGuide`);
+  **home**: blocks `skyToday` (`components/home/SkyToday.tsx`) and `reviews` (`components/home/ReviewsBand.tsx`).
+- **The Salon** (section `community`, route `/salon`): tables `community_profiles`, `forum_categories`, `forum_threads`,
+  `forum_posts`, `wall_posts`, `direct_messages`, `reviews` (+ `is_sample`, `featured`, `verified` set by trigger),
+  `reports`; buckets `avatars` (own folder only); RLS + guard triggers (authors edit text only, moderators
+  hide/pin/lock, members cannot lift their ban, DMs immutable). Pages: `/salon`, `/salon/[slug]`, `/salon/t/[id]`,
+  `/u/[handle]`, `/account/community`, `/account/messages`; product reviews `components/salon/ProductReviews.tsx`.
+  Admin › Salon (`components/admin/CommunityManager.tsx`): reports, reviews (approve/reject/reply/feature, delete samples),
+  rooms (3 languages, order, lock), members (ban), threads. Sample reviews (5) are visible to the team only.
+- **Transitions**: enter animation now on `.hov-page > *` (plays when the real page replaces the loading shell),
+  loader orb appears only after 350 ms, back navigation restores scroll once the page is tall enough.
+
+### Next
+- Notifications (new reply / wall note / message) by e-mail or a bell; likes on posts; search in the Salon.
+- Readings ordered from a member page ("ask for a reading"), reading gift to another member.
+- Owner: switch Instagram to Creator to enable auto-sync.
