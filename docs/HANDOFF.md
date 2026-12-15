@@ -317,6 +317,9 @@ At the end of every session update this file + push, and send the owner an Itali
     made from the first words.
   - Armillary rewritten (`components/sky/Armillary.tsx`): two canvases with real perspective (rings pass behind/in front),
     sign tokens facing the viewer, glowing violet/bordeaux Venus with gold ♀ at the centre, dashed ray to Venus's sign.
+    Tap a sign (commit 1e737a1): the sphere turns it to the front and a sheet opens (Venus in the sign, archetype,
+    essence, palette, chapter / pieces links, previous/next). The sheet opens on the click after the tap (opening on
+    pointerup let that click hit the new backdrop and close it on phones). Messages `Armillary`.
   - Matrix ribbon: taps use the browser click (tolerant), the zoomed card is no longer clipped, the black "Open" pill is
     replaced by a gold "Open · IV ↗" line; phone arrows off by default, switch "ribbonArrows" in Admin › Sections ›
     Floating buttons (`settings.float_dock.ribbonArrows`).
