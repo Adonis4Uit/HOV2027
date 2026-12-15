@@ -194,3 +194,12 @@ html:not(.js) .hov-draw { stroke-dashoffset: 0; }
 @keyframes hov-shine { 0% { transform: translateX(-120%) skewX(-20deg); } 60%, 100% { transform: translateX(220%) skewX(-20deg); } }
 .hov-sale-tag::after, .hov-sale-chip::after { content: ""; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation: hov-shine 3.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .hov-sale-tag::after, .hov-sale-chip::after { animation: none; display: none; } }
+
+/* Home manifesto: drifting aurora, words that swap, a card that steps forward. */
+@keyframes hov-aurora { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(6%, 4%) scale(1.08); } 66% { transform: translate(-5%, 6%) scale(.95); } }
+.hov-aurora { animation: hov-aurora 26s ease-in-out infinite; will-change: transform; }
+@keyframes hov-swap-in { from { opacity: 0; transform: translateY(.45em); filter: blur(6px); } }
+.hov-swap { animation: hov-swap-in .8s var(--hov-ease) both; }
+@keyframes hov-card { from { opacity: 0; transform: translateY(18px) scale(.94) rotate(2deg); } }
+.hov-card-in { animation: hov-card 1s var(--hov-ease) both; }
+@media (prefers-reduced-motion: reduce) { .hov-aurora, .hov-swap, .hov-card-in { animation: none !important; } }

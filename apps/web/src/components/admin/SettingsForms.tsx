@@ -5,6 +5,7 @@ import { refreshFx, setSetting } from "@/lib/actions/admin";
 import type { AdminDict } from "@/lib/admin-i18n";
 import type { SiteSettings } from "@/lib/settings";
 import { ShopSwitch } from "./ShopSwitch";
+import { useLocale } from "next-intl";
 import { btnPrimary, Card, Field, inputClass, textareaClass, Toggle } from "./ui";
 
 function Section({ title, d, onSave, children }: { title: string; d: AdminDict; onSave: (f: FormData) => Promise<{ ok: boolean }>; children: React.ReactNode }) {
@@ -39,6 +40,8 @@ export function SettingsForms({ s, d }: { s: SiteSettings; d: AdminDict }) {
   const t = d.settings;
   const num = (f: FormData, k: string) => Number(f.get(k) ?? 0) || 0;
   const txt = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
+  const loc = useLocale();
+  const lang = (loc in LEGAL ? loc : "en") as keyof typeof LEGAL;
   return (
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
       <Card title={t.shop}>
@@ -87,7 +90,7 @@ export function SettingsForms({ s, d }: { s: SiteSettings; d: AdminDict }) {
       <Section
         title={t.contact}
         d={d}
-        onSave={(f) => setSetting("contact", Object.fromEntries(["email", "phone", "address", "instagram", "pinterest", "tiktok", "facebook"].map((k) => [k, txt(f, k)])))}
+        onSave={(f) => setSetting("contact", { ...Object.fromEntries(["email", "phone", "address", "instagram", "pinterest", "tiktok", "facebook", "company", "nip", "regon"].map((k) => [k, txt(f, k)])), legal_visible: f.get("legal_visible") === "on" })}
       >
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Field label={d.common.email}><input name="email" type="email" defaultValue={s.contact.email} className={inputClass} /></Field>
@@ -96,6 +99,12 @@ export function SettingsForms({ s, d }: { s: SiteSettings; d: AdminDict }) {
           {(["instagram", "pinterest", "tiktok", "facebook"] as const).map((k) => (
             <Field key={k} label={k}><input name={k} type="url" placeholder="https://" defaultValue={s.contact[k]} className={inputClass} /></Field>
           ))}
+          <Field label={LEGAL[lang].company}><input name="company" defaultValue={s.contact.company ?? "House of Venus"} className={inputClass} /></Field>
+          <Field label={LEGAL[lang].nip}><input name="nip" defaultValue={s.contact.nip ?? ""} placeholder="PL0000000000" className={inputClass} /></Field>
+          <Field label="REGON"><input name="regon" defaultValue={s.contact.regon ?? ""} className={inputClass} /></Field>
+          <label className="flex items-center gap-3 self-end pb-2 text-sm">
+            <input type="checkbox" name="legal_visible" defaultChecked={s.contact.legal_visible !== false} className="h-5 w-5 accent-[#B08D57]" /> {LEGAL[lang].show}
+          </label>
         </div>
       </Section>
     </div>
@@ -160,3 +169,9 @@ function FxSection({ s, d }: { s: SiteSettings; d: AdminDict }) {
     </Card>
   );
 }
+
+const LEGAL = {
+  pl: { company: "Nazwa firmy", nip: "NIP", show: "Pokaż dane firmy w stopce" },
+  en: { company: "Company name", nip: "VAT number (NIP)", show: "Show company details in the footer" },
+  it: { company: "Ragione sociale", nip: "Partita IVA (NIP)", show: "Mostra i dati aziendali nel footer" },
+} as const;

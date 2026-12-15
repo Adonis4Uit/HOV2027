@@ -27,6 +27,7 @@ const S: Record<SectionKey, { icon: IconName; name: T3; help: T3; ns?: string; m
   wishlist: { icon: "heart", name: { pl: "Ulubione", en: "Wishlist", it: "Preferiti" }, help: { pl: "Serduszka na rzeczach i lista w koncie.", en: "Hearts on pieces and the list in the account.", it: "Cuori sui capi e lista nell'account." } },
   newsletter: { icon: "mail", name: { pl: "Newsletter", en: "Newsletter", it: "Newsletter" }, help: { pl: "Formularz zapisu w stopce.", en: "The sign-up form in the footer.", it: "Il modulo d'iscrizione nel footer." }, ns: "Footer" },
   scanner: { icon: "search", name: { pl: "Skaner ubrań (beta)", en: "Clothes scanner (beta)", it: "Scanner dei vestiti (beta)" }, help: { pl: "Zdjęcie ubrania → znak Wenus, tkaniny, kolory.", en: "Photo of a garment → Venus sign, fabrics, colours.", it: "Foto di un capo → segno di Venere, tessuti, colori." } },
+  about: { icon: "heart", name: { pl: "O nas", en: "About", it: "Chi siamo" }, help: { pl: "Historia domu, zasady, liczby i dane firmy.", en: "The house story, rules, numbers and company details.", it: "Storia della casa, regole, numeri e dati aziendali." }, ns: "About" },
   gifts: { icon: "gift", name: { pl: "Pomysły na prezent (beta)", en: "Gift finder (beta)", it: "Trova regalo (beta)" }, help: { pl: "Prezent według znaku Wenus osoby obdarowanej.", en: "A gift by the recipient's Venus sign.", it: "Un regalo in base alla Venere di chi lo riceve." } },
 };
 

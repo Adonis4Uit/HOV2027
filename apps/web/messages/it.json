@@ -37,7 +37,8 @@
     "installIos": "Su iPhone: tocca Condividi, poi “Aggiungi alla schermata Home”.",
     "navChoice": "Navigazione sul telefono",
     "navBar": "Barra in basso",
-    "navMenu": "Solo menu"
+    "navMenu": "Solo menu",
+    "about": "Chi siamo"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -64,7 +65,9 @@
       "line1": "Il Sole è chi sei.",
       "line2": "La tua Venere",
       "line3": "è ciò che ami indossare.",
-      "lead": "Ogni pezzo della House è unico, scelto a mano dagli archivi di tutta Europa e letto secondo il cielo della tua nascita."
+      "lead": "Ogni pezzo della House è unico, scelto a mano dagli archivi di tutta Europa e letto secondo il cielo della tua nascita.",
+      "cyclerPrefix": "La tua Venere in",
+      "cyclerCta": "Apri il guardaroba"
     },
     "arrivals": {
       "kicker": "Nuovi in boutique",
@@ -1361,5 +1364,100 @@
     "strip": "Manutenzione attiva: chi visita vede la pagina di chiusura",
     "staff": "Accesso team",
     "manage": "Disattiva"
+  },
+  "About": {
+    "metaTitle": "Chi siamo · House of Venus",
+    "kicker": "La casa",
+    "title1": "Una casa",
+    "title2": "per ogni Venere.",
+    "lead": "House of Venus è una boutique di vintage e couture in pezzi unici a Varsavia, dove ogni capo è scelto secondo il pianeta che governa il tuo gusto.",
+    "storyKicker": "La nostra storia",
+    "storyTitle": "Quattro capitoli, un solo cielo",
+    "chapters": [
+      {
+        "k": "I",
+        "title": "L'idea",
+        "text": "Tutto è iniziato da una domanda: perché certi capi li sentiamo nostri al primo tocco? La risposta non era la moda, era Venere, il pianeta di ciò che amiamo."
+      },
+      {
+        "k": "II",
+        "title": "Gli archivi",
+        "text": "Giriamo archivi, mercatini e atelier d'Europa, da Parigi a Milano, cercando capi con un passato e un futuro."
+      },
+      {
+        "k": "III",
+        "title": "Il cielo",
+        "text": "Ogni capo è letto attraverso lo zodiaco: tessuto, taglio, epoca e colore sono abbinati alla Venere a cui parlano."
+      },
+      {
+        "k": "IV",
+        "title": "La casa",
+        "text": "A Varsavia ogni capo è controllato, datato, riparato a mano e archiviato in carta velina prima di arrivare a te."
+      }
+    ],
+    "valuesKicker": "In cosa crediamo",
+    "valuesTitle": "Le regole della casa",
+    "values": [
+      {
+        "title": "Pezzo unico",
+        "text": "Ogni capo esiste una volta sola. Quando se ne va, non torna."
+      },
+      {
+        "title": "Venere prima della moda",
+        "text": "Scegliamo per il tuo gusto, non per la stagione."
+      },
+      {
+        "title": "Circolare per natura",
+        "text": "Il vintage è il modo più bello di comprare meno nuovo."
+      },
+      {
+        "title": "Fatto a mano",
+        "text": "Riparazioni, cura e confezione sono fatte a mano a Varsavia."
+      }
+    ],
+    "numbers": [
+      {
+        "n": 12,
+        "label": "Veneri, dodici guardaroba"
+      },
+      {
+        "n": 22,
+        "label": "Arcani nei nostri tarocchi"
+      },
+      {
+        "n": 3,
+        "label": "Lingue della casa"
+      },
+      {
+        "n": 1,
+        "label": "Copia di ogni capo"
+      }
+    ],
+    "processKicker": "Come arriva un capo",
+    "processTitle": "Dall'archivio alla tua porta",
+    "process": [
+      {
+        "title": "Trovato",
+        "text": "Scelto negli archivi e negli atelier di tutta Europa."
+      },
+      {
+        "title": "Letto",
+        "text": "Datato, misurato e abbinato ai suoi segni di Venere."
+      },
+      {
+        "title": "Restaurato",
+        "text": "Pulito e riparato a mano, senza cambiarne lo spirito."
+      },
+      {
+        "title": "Spedito",
+        "text": "Archiviato in carta velina e spedito con la sua storia."
+      }
+    ],
+    "contactKicker": "Vieni a trovarci, scrivici",
+    "contactTitle": "La casa a Varsavia",
+    "contactLead": "Prove su appuntamento. Scrivici per un capo, una lettura o semplicemente per salutarci.",
+    "shop": "Entra in boutique",
+    "calc": "Trova la tua Venere",
+    "company": "Società"
   }
 }

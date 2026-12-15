@@ -37,7 +37,8 @@
     "installIos": "Na iPhonie: stuknij Udostępnij, potem „Do ekranu początkowego”.",
     "navChoice": "Nawigacja w telefonie",
     "navBar": "Dolny pasek",
-    "navMenu": "Tylko menu"
+    "navMenu": "Tylko menu",
+    "about": "O nas"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -64,7 +65,9 @@
       "line1": "Słońce to to, kim jesteś.",
       "line2": "Wenus",
       "line3": "to to, co kochasz nosić.",
-      "lead": "Każdy element w Domu jest unikatowy, wybrany ręcznie z archiwów w całej Europie i odczytany według nieba Twoich narodzin."
+      "lead": "Każdy element w Domu jest unikatowy, wybrany ręcznie z archiwów w całej Europie i odczytany według nieba Twoich narodzin.",
+      "cyclerPrefix": "Twoja Wenus w znaku",
+      "cyclerCta": "Otwórz garderobę"
     },
     "arrivals": {
       "kicker": "Nowości w butiku",
@@ -1361,5 +1364,100 @@
     "strip": "Tryb konserwacji: odwiedzający widzą stronę zamkniętą",
     "staff": "Logowanie zespołu",
     "manage": "Wyłącz"
+  },
+  "About": {
+    "metaTitle": "O nas · House of Venus",
+    "kicker": "Dom",
+    "title1": "Dom",
+    "title2": "dla każdej Wenus.",
+    "lead": "House of Venus to warszawski butik unikatowego vintage i couture, w którym każdą rzecz wybieramy według planety rządzącej twoim gustem.",
+    "storyKicker": "Nasza historia",
+    "storyTitle": "Cztery rozdziały, jedno niebo",
+    "chapters": [
+      {
+        "k": "I",
+        "title": "Pomysł",
+        "text": "Zaczęło się od pytania: dlaczego niektóre rzeczy czujemy jako swoje od pierwszego dotyku? Odpowiedzią nie był trend, lecz Wenus, planeta tego, co kochamy."
+      },
+      {
+        "k": "II",
+        "title": "Archiwa",
+        "text": "Jeździmy po archiwach, pchlich targach i pracowniach Europy, od Paryża po Mediolan, szukając rzeczy z przeszłością i przyszłością."
+      },
+      {
+        "k": "III",
+        "title": "Niebo",
+        "text": "Każdą rzecz czytamy przez zodiak: tkaninę, krój, epokę i kolor dopasowujemy do Wenus, do której mówi."
+      },
+      {
+        "k": "IV",
+        "title": "Dom",
+        "text": "W Warszawie każda rzecz jest sprawdzona, datowana, ręcznie naprawiona i zarchiwizowana w bibule, zanim do ciebie trafi."
+      }
+    ],
+    "valuesKicker": "W co wierzymy",
+    "valuesTitle": "Zasady domu",
+    "values": [
+      {
+        "title": "Jeden egzemplarz",
+        "text": "Każda rzecz istnieje raz. Gdy zniknie, już jej nie ma."
+      },
+      {
+        "title": "Wenus przed trendem",
+        "text": "Wybieramy dla twojego gustu, nie dla sezonu."
+      },
+      {
+        "title": "Z natury cyrkularnie",
+        "text": "Vintage to najpiękniejszy sposób, by kupować mniej nowego."
+      },
+      {
+        "title": "Ręczna robota",
+        "text": "Naprawy, pielęgnację i pakowanie robimy ręcznie w Warszawie."
+      }
+    ],
+    "numbers": [
+      {
+        "n": 12,
+        "label": "Wenus, dwanaście garderób"
+      },
+      {
+        "n": 22,
+        "label": "Arkana w naszym tarocie"
+      },
+      {
+        "n": 3,
+        "label": "Języki domu"
+      },
+      {
+        "n": 1,
+        "label": "Egzemplarz każdej rzeczy"
+      }
+    ],
+    "processKicker": "Jak trafia do nas rzecz",
+    "processTitle": "Z archiwum pod twoje drzwi",
+    "process": [
+      {
+        "title": "Znaleziona",
+        "text": "Wybrana w archiwach i pracowniach w całej Europie."
+      },
+      {
+        "title": "Odczytana",
+        "text": "Datowana, zmierzona i dopasowana do znaków Wenus."
+      },
+      {
+        "title": "Odnowiona",
+        "text": "Czyszczona i naprawiana ręcznie, bez zmiany ducha."
+      },
+      {
+        "title": "Wysłana",
+        "text": "Zarchiwizowana w bibule i wysłana ze swoją historią."
+      }
+    ],
+    "contactKicker": "Odwiedź i napisz",
+    "contactTitle": "Dom w Warszawie",
+    "contactLead": "Przymiarki po umówieniu. Napisz do nas w sprawie rzeczy, odczytu albo po prostu, żeby się przywitać.",
+    "shop": "Wejdź do butiku",
+    "calc": "Znajdź swoją Wenus",
+    "company": "Firma"
   }
 }

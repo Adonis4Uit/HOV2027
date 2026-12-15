@@ -106,7 +106,17 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
         </div>
       </div>
       <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 border-t border-hairline px-6 py-6 lg:flex-row">
-        <span className="font-mono text-[10px] tracking-wider text-muted uppercase">© {new Date().getFullYear()} House of Venus · houseofvenus.pl</span>
+        <span className="text-center font-mono text-[10px] tracking-wider text-muted uppercase lg:text-left">
+          © {new Date().getFullYear()} {contact.company || "House of Venus"} · houseofvenus.pl
+          {contact.legal_visible !== false && (contact.nip || contact.regon) && (
+            <span className="mt-1 block normal-case tracking-normal">
+              {contact.nip && <>NIP {contact.nip}</>}
+              {contact.nip && contact.regon && " · "}
+              {contact.regon && <>REGON {contact.regon}</>}
+              {contact.address && <> · {contact.address}</>}
+            </span>
+          )}
+        </span>
         {shopEnabled && paymentMethods.some((m) => m.visible !== false) && (
           <PaymentMarks methods={paymentMethods} label={t("payments")} />
         )}

@@ -37,7 +37,8 @@
     "installIos": "On iPhone: tap Share, then “Add to Home Screen”.",
     "navChoice": "Navigation on the phone",
     "navBar": "Bottom bar",
-    "navMenu": "Menu only"
+    "navMenu": "Menu only",
+    "about": "About"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -64,7 +65,9 @@
       "line1": "Your Sun is who you are.",
       "line2": "Your Venus",
       "line3": "is what you love to wear.",
-      "lead": "Every piece in the House is unique, hand-selected from archives across Europe, and read against the sky you were born under."
+      "lead": "Every piece in the House is unique, hand-selected from archives across Europe, and read against the sky you were born under.",
+      "cyclerPrefix": "Your Venus in",
+      "cyclerCta": "Open the wardrobe"
     },
     "arrivals": {
       "kicker": "New in the boutique",
@@ -191,7 +194,7 @@
     "guide": "Venus guide",
     "journal": "Journal",
     "sourcing": "Astro-Sourcing",
-    "about": "About",
+    "about": "About us",
     "care": "Client care",
     "shipping": "Shipping",
     "returns": "Returns",
@@ -1361,5 +1364,100 @@
     "strip": "Maintenance mode: visitors see the closed page",
     "staff": "Team sign-in",
     "manage": "Turn off"
+  },
+  "About": {
+    "metaTitle": "About · House of Venus",
+    "kicker": "The house",
+    "title1": "A house",
+    "title2": "for every Venus.",
+    "lead": "House of Venus is a boutique of one-of-a-kind vintage and couture in Warsaw, where every piece is chosen for the planet that rules your taste.",
+    "storyKicker": "Our story",
+    "storyTitle": "Four chapters, one sky",
+    "chapters": [
+      {
+        "k": "I",
+        "title": "The idea",
+        "text": "It started with a question: why do some pieces feel like ours at first touch? The answer was not the trend, it was Venus, the planet of what we love."
+      },
+      {
+        "k": "II",
+        "title": "The archives",
+        "text": "We travel to the archives, flea markets and ateliers of Europe, from Paris to Milan, looking for pieces with a past and a future."
+      },
+      {
+        "k": "III",
+        "title": "The sky",
+        "text": "Each piece is read against the zodiac: fabric, cut, era and colour are matched to the Venus they speak to."
+      },
+      {
+        "k": "IV",
+        "title": "The house",
+        "text": "In Warsaw every piece is inspected, dated, repaired by hand and archived in tissue before it reaches you."
+      }
+    ],
+    "valuesKicker": "What we believe",
+    "valuesTitle": "The house rules",
+    "values": [
+      {
+        "title": "One of one",
+        "text": "Every piece exists once. When it is gone, it is gone."
+      },
+      {
+        "title": "Venus before trends",
+        "text": "We choose for your taste, not for the season."
+      },
+      {
+        "title": "Circular by nature",
+        "text": "Vintage is the most beautiful way to wear less new."
+      },
+      {
+        "title": "Made by hand",
+        "text": "Repairs, care and packing are done by hand in Warsaw."
+      }
+    ],
+    "numbers": [
+      {
+        "n": 12,
+        "label": "Venuses, twelve wardrobes"
+      },
+      {
+        "n": 22,
+        "label": "Arcana in our tarot"
+      },
+      {
+        "n": 3,
+        "label": "Languages of the house"
+      },
+      {
+        "n": 1,
+        "label": "Copy of every piece"
+      }
+    ],
+    "processKicker": "How a piece arrives",
+    "processTitle": "From the archive to your door",
+    "process": [
+      {
+        "title": "Found",
+        "text": "Chosen in archives and ateliers across Europe."
+      },
+      {
+        "title": "Read",
+        "text": "Dated, measured and matched to its Venus signs."
+      },
+      {
+        "title": "Restored",
+        "text": "Cleaned and repaired by hand, never altered in spirit."
+      },
+      {
+        "title": "Sent",
+        "text": "Archived in tissue and shipped with its story."
+      }
+    ],
+    "contactKicker": "Visit and write",
+    "contactTitle": "The house in Warsaw",
+    "contactLead": "Fittings by appointment. Write to us for a piece, a reading or simply to say hello.",
+    "shop": "Enter the boutique",
+    "calc": "Find your Venus",
+    "company": "Company"
   }
 }

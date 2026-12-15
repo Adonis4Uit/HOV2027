@@ -6,7 +6,7 @@ export type Announcement = { enabled: boolean; en?: string; pl?: string; it?: st
 export type ReadingKind = "matrix" | "astral" | "numerology" | "complete";
 export type ReadingPrices = Record<ReadingKind, { PLN: number; EUR: number }>;
 export type Shipping = { pl: number; eu: number; free_over: number };
-export type Contact = { email: string; phone: string; address: string; instagram: string; pinterest: string; tiktok: string; facebook: string };
+export type Contact = { email: string; phone: string; address: string; instagram: string; pinterest: string; tiktok: string; facebook: string; company?: string; nip?: string; regon?: string; legal_visible?: boolean };
 export type Fx = { mode: "auto" | "manual"; eur_pln: number; source: string; updated_at: string | null };
 export type Maintenance = { enabled: boolean; pl?: string; en?: string; it?: string };
 export type Payment = { iban: string; holder: string; blik_phone: string; note: string };
@@ -53,7 +53,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   zodiacStyle: "line",
   mobileNav: "choice",
   maintenance: { enabled: false },
-  contact: { email: "hello@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "", pinterest: "", tiktok: "", facebook: "" },
+  contact: { email: "hello@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "", pinterest: "", tiktok: "", facebook: "", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
 };
 
 /** Site-wide switches, read on the server (cached, refreshed when the admin saves). */
