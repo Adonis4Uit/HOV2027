@@ -1,8 +1,12 @@
 "use client";
-import { useEffect, useRef } from "react";
-import { SIGNS } from "@hov/astro/zodiac";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { useTranslations } from "next-intl";
+import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { PALETTES } from "@/lib/style";
 
 type V3 = [number, number, number];
 const TILT = (23.44 * Math.PI) / 180;
@@ -29,7 +33,8 @@ function ecl(lon: number): V3 {
  * An armillary sphere drawn in real 3D (two canvases, so rings pass behind and in front of the
  * centre): meridians, tropics, the tilted ecliptic with its twelve signs, and at the heart a glowing
  * Venus in violet and bordeaux. The sign Venus walks in now is lit and joined to her by a ray.
- * It turns by itself; drag or swipe to spin it. Still for reduced motion.
+ * It turns by itself; drag or swipe to spin it. A tap on a sign turns it to the front and opens its
+ * card (Venus in that sign, its taste and colours, links to its chapter and its pieces). Still for reduced motion.
  */
 export function Armillary({ className, venusLon = 0 }: { className?: string; venusLon?: number }) {
   const host = useRef<HTMLDivElement>(null);
@@ -37,6 +42,10 @@ export function Armillary({ className, venusLon = 0 }: { className?: string; ven
   const front = useRef<HTMLCanvasElement>(null);
   const tokens = useRef<(HTMLSpanElement | null)[]>([]);
   const venusSign = Math.floor((((venusLon % 360) + 360) % 360) / 30);
+  const [open, setOpen] = useState<number | null>(null);
+  const openRef = useRef<number | null>(null);
+  openRef.current = open;
+  const focus = useRef<(i: number) => void>(() => {});
 
   useEffect(() => {
     const el = host.current, cb = back.current, cf = front.current;
@@ -81,6 +90,7 @@ export function Armillary({ className, venusLon = 0 }: { className?: string; ven
     });
 
     let ry = -35 * DEG, rx = 18 * DEG, v = 0.0022, raf = 0, visible = true, t0 = performance.now();
+    let goal: number | null = null;
     let drag: { x: number; y: number; ry: number; rx: number; t: number } | null = null;
     const project = (p: V3): [number, number, number, number] => {
       // rotate about Y, then about X
@@ -174,10 +184,27 @@ export function Armillary({ className, venusLon = 0 }: { className?: string; ven
         node.style.transform = `translate(${(px - 14).toFixed(1)}px,${(py - 14).toFixed(1)}px) scale(${(0.62 + 0.5 * depth * k).toFixed(3)})`;
         node.style.opacity = (0.35 + 0.65 * depth).toFixed(2);
         node.style.zIndex = z < 0 ? "1" : "4";
+        node.toggleAttribute("data-on", openRef.current === i);
       });
     };
+    // Turn the sphere so a sign comes to the front (the shortest way round).
+    focus.current = (i: number) => {
+      const lon = (i * 30 + 15) * DEG;
+      const p = ecl(lon);
+      // rotation about Y that brings (x, z) to face +z
+      let target = Math.atan2(-p[0], p[2]);
+      while (target - ry > Math.PI) target -= 2 * Math.PI;
+      while (target - ry < -Math.PI) target += 2 * Math.PI;
+      goal = target;
+      rx += (12 * DEG - rx) * 0.6;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
     const tick = (now: number) => {
-      if (!drag && !reduce) ry += v;
+      if (goal !== null && !drag) {
+        const d = goal - ry;
+        ry += d * 0.09;
+        if (Math.abs(d) < 0.002) goal = null;
+      } else if (!drag && !reduce && openRef.current === null) ry += v;
       v += (0.0022 - v) * 0.02;
       draw(now);
       raf = visible ? requestAnimationFrame(tick) : 0;
@@ -189,23 +216,55 @@ export function Armillary({ className, venusLon = 0 }: { className?: string; ven
     });
     io.observe(el);
 
+    let moved = false;
     const down = (e: PointerEvent) => {
       drag = { x: e.clientX, y: e.clientY, ry, rx, t: performance.now() };
+      moved = false;
+      goal = null;
       el.setPointerCapture(e.pointerId);
     };
     const move = (e: PointerEvent) => {
       if (!drag) return;
       const dx = e.clientX - drag.x;
+      if (!moved && Math.hypot(dx, e.clientY - drag.y) < 8) return;
+      moved = true;
       const nry = drag.ry + dx * 0.008;
       v = (nry - ry) * 0.6;
       ry = nry;
       rx = Math.max(-70 * DEG, Math.min(70 * DEG, drag.rx + (e.clientY - drag.y) * 0.006));
     };
-    const up = () => (drag = null);
+    // A tap (no drag) on a sign: the nearest token under the finger, the front ones first.
+    const up = (e: PointerEvent) => {
+      const wasTap = !!drag && !moved;
+      drag = null;
+      if (!wasTap) return;
+      const box = el.getBoundingClientRect();
+      const x = e.clientX - box.left, y = e.clientY - box.top;
+      let best = -1, bestD = Infinity;
+      SIGNS.forEach((_, i) => {
+        const [px, py, z, k] = project(ecl((i * 30 + 15) * DEG));
+        const d = Math.hypot(px - x, py - y) - (z > 0 ? 6 : 0);
+        if (d < 26 * k && d < bestD) {
+          best = i;
+          bestD = d;
+        }
+      });
+      tapped = best;
+    };
+    // The card opens on the click that follows the tap (opening it on pointerup would let that click
+    // land on the new backdrop and close it again on phones).
+    let tapped = -1;
+    const click = () => {
+      if (tapped < 0) return;
+      focus.current(tapped);
+      setOpen(tapped);
+      tapped = -1;
+    };
+    el.addEventListener("click", click);
     el.addEventListener("pointerdown", down);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerup", up);
-    el.addEventListener("pointercancel", up);
+    el.addEventListener("pointercancel", () => (drag = null));
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
@@ -213,7 +272,7 @@ export function Armillary({ className, venusLon = 0 }: { className?: string; ven
       el.removeEventListener("pointerdown", down);
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerup", up);
-      el.removeEventListener("pointercancel", up);
+      el.removeEventListener("click", click);
     };
   }, [venusLon]);
 
@@ -251,13 +310,80 @@ export function Armillary({ className, venusLon = 0 }: { className?: string; ven
             tokens.current[i] = n;
           }}
           className={cn(
-            "pointer-events-none absolute top-0 left-0 flex h-7 w-7 items-center justify-center rounded-full border will-change-transform",
+            "pointer-events-none absolute top-0 left-0 flex h-7 w-7 items-center justify-center rounded-full border transition-[box-shadow,background-color] duration-500 will-change-transform data-[on]:border-[#FFE2A8] data-[on]:bg-[#7A1E4E] data-[on]:text-[#FFE2A8] data-[on]:shadow-[0_0_0_4px_rgba(255,226,170,.25),0_0_24px_rgba(214,110,180,.9)]",
             i === venusSign ? "border-[#FFE2A8] bg-[#2A0B1D] text-[#FFE2A8] shadow-[0_0_18px_rgba(255,210,140,.85)]" : "border-gold/40 bg-[#0C0B0D]/85 text-gold",
           )}
         >
           <Icon name={ZODIAC_ICONS[s]} className="h-3.5 w-3.5" />
         </span>
       ))}
+      {open !== null && typeof document !== "undefined" &&
+        createPortal(
+          <SignSheet
+            i={open}
+            venusHere={open === venusSign}
+            onClose={() => setOpen(null)}
+            onMove={(d) => {
+              const n = (open + d + 12) % 12;
+              focus.current(n);
+              setOpen(n);
+            }}
+          />,
+          document.body,
+        )}
+    </div>
+  );
+}
+
+/** The card of a sign opened from the sphere. */
+function SignSheet({ i, venusHere, onClose, onMove }: { i: number; venusHere: boolean; onClose: () => void; onMove: (d: 1 | -1) => void }) {
+  const t = useTranslations("Armillary");
+  const ts = useTranslations("Signs");
+  const tin = useTranslations("SignsIn");
+  const tst = useTranslations("Style");
+  const te = useTranslations("Shop.element");
+  const sign = SIGNS[i] as Sign;
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") onMove(1);
+      if (e.key === "ArrowLeft") onMove(-1);
+    };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [onClose, onMove]);
+  return (
+    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/45 backdrop-blur-[3px] md:items-center" onClick={onClose} role="dialog" aria-modal aria-label={ts(sign)}>
+      <div
+        key={sign}
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-md animate-[hov-sheet-up_.55s_cubic-bezier(.2,.9,.25,1)_both] overflow-hidden rounded-t-[2rem] bg-[#0C0B0D] px-6 pt-7 pb-[calc(1.75rem+env(safe-area-inset-bottom))] text-[#EDE6DA] shadow-[0_-30px_80px_-20px_rgba(0,0,0,.6)] ring-1 ring-[#C9A46A]/25 md:rounded-[2rem]"
+      >
+        <span aria-hidden className="pointer-events-none absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(176,74,142,.55),rgba(122,30,78,.2)_45%,transparent_70%)]" />
+        <button type="button" onClick={onClose} aria-label={t("close")} className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 hover:border-[#C9A46A]">
+          <Icon name="close" className="h-4 w-4" />
+        </button>
+        <div className="relative flex flex-col items-center text-center">
+          <span className="flex h-20 w-20 animate-[hov-pop_.6s_ease-out] items-center justify-center rounded-full border border-[#FFE2A8]/70 bg-[radial-gradient(circle_at_35%_30%,#B04A8E,#3A0A22)] text-[#FFE2A8] shadow-[0_0_40px_rgba(214,110,180,.6)]">
+            <Icon name={ZODIAC_ICONS[sign]} className="h-9 w-9" />
+          </span>
+          <p className="mt-4 text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{ts(sign)} · {te(ELEMENT_OF[sign])}{venusHere ? ` · ${t("here")}` : ""}</p>
+          <h3 className="mt-2 font-display text-4xl leading-none">{t("venusIn", { sign: tin(sign) })}</h3>
+          <p className="mt-2 font-display text-lg text-[#EDE6DA]/70 italic">{tst(`${sign}.archetype`)}</p>
+          <p className="mt-4 text-[15px] leading-relaxed text-[#EDE6DA]/80">“{tst(`${sign}.essence`)}”</p>
+          <p className="mt-5 flex gap-2">
+            {PALETTES[sign].map((c) => <span key={c} className="h-8 w-8 rounded-full ring-1 ring-white/20" style={{ background: c }} />)}
+          </p>
+          <div className="mt-7 grid w-full grid-cols-2 gap-2">
+            <Link href={`/venus/${sign}`} className="inline-flex h-12 items-center justify-center bg-[#EDE6DA] px-4 text-[10px] tracking-[0.22em] text-[#0C0B0D] uppercase hover:bg-[#C9A46A]">{t("chapter")}</Link>
+            <Link href={`/shop?venus=${sign}`} className="inline-flex h-12 items-center justify-center border border-white/25 px-4 text-[10px] tracking-[0.22em] uppercase hover:border-[#C9A46A] hover:text-[#C9A46A]">{t("pieces")}</Link>
+          </div>
+          <div className="mt-5 flex w-full items-center justify-between text-[10px] tracking-[0.22em] text-[#EDE6DA]/60 uppercase">
+            <button type="button" onClick={() => onMove(-1)} className="flex h-10 items-center gap-2 hover:text-[#C9A46A]">← {ts(SIGNS[(i + 11) % 12] as Sign)}</button>
+            <button type="button" onClick={() => onMove(1)} className="flex h-10 items-center gap-2 hover:text-[#C9A46A]">{ts(SIGNS[(i + 1) % 12] as Sign)} →</button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

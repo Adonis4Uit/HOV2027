@@ -2707,7 +2707,7 @@
     "lit": "Illuminata al {n}%",
     "moonIn": "La Luna attraversa",
     "wear": "Cosa indossare",
-    "sphere": "Trascina per far girare il cielo",
+    "sphere": "Trascina per girare il cielo · tocca un segno",
     "weekdays": [
       "Lu",
       "Ma",
@@ -3276,5 +3276,12 @@
     "lead": "Qualcosa si è messo di mezzo durante il caricamento. Riprova: di solito si apre subito. Se succede ancora, scrivici.",
     "retry": "Riprova",
     "reload": "Ricarica la pagina"
+  },
+  "Armillary": {
+    "close": "Chiudi",
+    "here": "Venere è qui ora",
+    "venusIn": "Venere in {sign}",
+    "chapter": "Apri il capitolo",
+    "pieces": "Capi per questa Venere"
   }
 }

@@ -2707,7 +2707,7 @@
     "lit": "{n}% lit",
     "moonIn": "The Moon walks in",
     "wear": "What to wear",
-    "sphere": "Drag to turn the sky",
+    "sphere": "Drag to turn the sky · tap a sign",
     "weekdays": [
       "Mo",
       "Tu",
@@ -3276,5 +3276,12 @@
     "lead": "Something got in the way while loading. Try again: it usually opens at once. If it keeps happening, write to us.",
     "retry": "Try again",
     "reload": "Reload the page"
+  },
+  "Armillary": {
+    "close": "Close",
+    "here": "Venus is here now",
+    "venusIn": "Venus in {sign}",
+    "chapter": "Open the chapter",
+    "pieces": "Pieces for this Venus"
   }
 }

@@ -2707,7 +2707,7 @@
     "lit": "Oświetlenie {n}%",
     "moonIn": "Księżyc idzie przez",
     "wear": "Co włożyć",
-    "sphere": "Przeciągnij, by obrócić niebo",
+    "sphere": "Przeciągnij, by obrócić niebo · dotknij znaku",
     "weekdays": [
       "Pn",
       "Wt",
@@ -3276,5 +3276,12 @@
     "lead": "Coś przeszkodziło w ładowaniu. Spróbuj jeszcze raz: zwykle otwiera się od razu. Jeśli to się powtarza, napisz do nas.",
     "retry": "Spróbuj ponownie",
     "reload": "Odśwież stronę"
+  },
+  "Armillary": {
+    "close": "Zamknij",
+    "here": "Wenus jest tu teraz",
+    "venusIn": "Wenus w znaku {sign}",
+    "chapter": "Otwórz rozdział",
+    "pieces": "Rzeczy dla tej Wenus"
   }
 }
