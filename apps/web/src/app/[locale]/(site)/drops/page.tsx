@@ -1,3 +1,5 @@
+import { ShopClosed } from "@/components/shop/ShopClosed";
+import { getSettings } from "@/lib/settings";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
@@ -20,6 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function DropsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (!(await getSettings()).shopEnabled) return <ShopClosed />;
   const t = await getTranslations("Drops");
   const td = await getTranslations("Home.drop");
   const lang = await getLocale();

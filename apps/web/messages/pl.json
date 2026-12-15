@@ -414,6 +414,13 @@
       "photosSoon": "Zdjęcia wkrótce",
       "venusIn": "Wenus w znaku {sign}",
       "photoCredit": "Zdjęcie: <who>{name}</who>, <site>Unsplash</site>"
+    },
+    "closed": {
+      "kicker": "Butik",
+      "title": "Odpoczywa między tranzytami",
+      "lead": "Butik jest na chwilę zamknięty, przygotowujemy kolejne rzeczy. Niebo jest jednak otwarte: odczytaj swoją Matrycę, liczby i Journal.",
+      "matrix": "Odczytaj Matrycę",
+      "journal": "Journal"
     }
   },
   "Guide": {
@@ -511,7 +518,9 @@
       "Style": "Styl",
       "Care": "Pielęgnacja",
       "Sourcing": "Poszukiwania"
-    }
+    },
+    "read": "Czytaj",
+    "more": "Więcej z Journala"
   },
   "Drops": {
     "metaTitle": "Venus Transit Drops",

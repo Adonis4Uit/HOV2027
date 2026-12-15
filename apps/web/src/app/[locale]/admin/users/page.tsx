@@ -1,0 +1,28 @@
+import { setRequestLocale } from "next-intl/server";
+import { NoAccess } from "@/components/admin/NoAccess";
+import { PageHead } from "@/components/admin/ui";
+import { UsersTable } from "@/components/admin/UsersTable";
+import { getAdmin } from "@/lib/admin";
+
+export default async function AdminUsers({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const { supabase, user, d, allowed, role } = await getAdmin();
+  if (!allowed("users")) return <NoAccess text={d.common.noAccess} />;
+  const [{ data }, { data: orders }] = await Promise.all([
+    supabase.from("profiles").select("id, email, full_name, role, venus_sign, created_at").order("created_at", { ascending: false }).limit(1000),
+    supabase.from("orders").select("user_id"),
+  ]);
+  const counts = (orders ?? []).reduce<Record<string, number>>((m, o) => (o.user_id ? ((m[o.user_id] = (m[o.user_id] ?? 0) + 1), m) : m), {});
+  return (
+    <>
+      <PageHead title={d.users.title} lead={d.users.lead} />
+      <UsersTable
+        users={(data ?? []).map((u) => ({ ...u, email: u.email ?? "", orders: counts[u.id] ?? 0 }))}
+        me={user!.id}
+        canEdit={role === "admin"}
+        d={{ search: d.common.search, all: d.common.all, roles: d.roles, roleHelp: d.roleHelp, venus: d.users.venus, joined: d.users.joined, orders: d.users.orders, you: d.users.you, saved: d.users.roleSaved, onlyAdmin: d.users.onlyAdmin, none: d.common.none }}
+      />
+    </>
+  );
+}

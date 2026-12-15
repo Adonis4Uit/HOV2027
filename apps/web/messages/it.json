@@ -414,6 +414,13 @@
       "photosSoon": "Foto in arrivo",
       "venusIn": "Venere in {sign}",
       "photoCredit": "Foto di <who>{name}</who> su <site>Unsplash</site>"
+    },
+    "closed": {
+      "kicker": "La boutique",
+      "title": "In pausa tra un transito e l'altro",
+      "lead": "La boutique è chiusa per un momento mentre prepariamo i prossimi capi. Intanto il cielo è aperto: leggi la tua Matrice, i tuoi numeri e il Journal.",
+      "matrix": "Leggi la tua Matrice",
+      "journal": "Il Journal"
     }
   },
   "Guide": {
@@ -511,7 +518,9 @@
       "Style": "Stile",
       "Care": "Cura",
       "Sourcing": "Ricerca"
-    }
+    },
+    "read": "Leggi la storia",
+    "more": "Altro dal Journal"
   },
   "Drops": {
     "metaTitle": "Venus Transit Drops",

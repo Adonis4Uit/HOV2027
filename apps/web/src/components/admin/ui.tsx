@@ -1,0 +1,68 @@
+import { cn } from "@/lib/cn";
+
+export function PageHead({ title, lead, action }: { title: string; lead?: string; action?: React.ReactNode }) {
+  return (
+    <header className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h1 className="font-display text-4xl leading-none tracking-[-0.01em] md:text-5xl">{title}</h1>
+        {lead && <p className="mt-3 text-sm text-black/50 dark:text-white/50">{lead}</p>}
+      </div>
+      {action}
+    </header>
+  );
+}
+
+export function Card({ children, className, title, action }: { children: React.ReactNode; className?: string; title?: string; action?: React.ReactNode }) {
+  return (
+    <section className={cn("rounded-xl border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] md:p-6 dark:border-white/10 dark:bg-white/[0.03]", className)}>
+      {(title || action) && (
+        <header className="mb-5 flex items-center justify-between gap-4">
+          {title && <h2 className="text-[11px] font-medium tracking-[0.2em] text-black/45 uppercase dark:text-white/45">{title}</h2>}
+          {action}
+        </header>
+      )}
+      {children}
+    </section>
+  );
+}
+
+export const inputClass =
+  "h-10 w-full rounded-md border border-black/10 bg-white px-3 text-sm outline-none transition focus:border-[#B08D57] focus:ring-2 focus:ring-[#B08D57]/20 dark:border-white/15 dark:bg-white/5";
+export const textareaClass =
+  "w-full rounded-md border border-black/10 bg-white px-3 py-2 text-sm leading-relaxed outline-none transition focus:border-[#B08D57] focus:ring-2 focus:ring-[#B08D57]/20 dark:border-white/15 dark:bg-white/5";
+export const labelClass = "mb-1.5 block text-[11px] font-medium tracking-[0.08em] text-black/55 uppercase dark:text-white/55";
+export const btnPrimary =
+  "inline-flex h-10 items-center justify-center gap-2 rounded-md bg-[#17151A] px-4 text-sm font-medium text-white transition hover:bg-[#3B2A3F] disabled:opacity-50 dark:bg-[#C6A15B] dark:text-[#111014]";
+export const btnGhost =
+  "inline-flex h-10 items-center justify-center gap-2 rounded-md border border-black/10 px-4 text-sm transition hover:bg-black/[0.04] disabled:opacity-50 dark:border-white/15 dark:hover:bg-white/5";
+export const btnDanger = "inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 text-sm text-red-700 transition hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-500/10";
+
+export function Field({ label, help, children, className }: { label: string; help?: string; children: React.ReactNode; className?: string }) {
+  return (
+    <label className={cn("block", className)}>
+      <span className={labelClass}>{label}</span>
+      {children}
+      {help && <span className="mt-1 block text-xs text-black/45 dark:text-white/45">{help}</span>}
+    </label>
+  );
+}
+
+export function Toggle({ name, defaultChecked, label, help }: { name: string; defaultChecked?: boolean; label: string; help?: string }) {
+  return (
+    <label className="flex cursor-pointer items-start gap-4">
+      <span className="relative mt-0.5 inline-flex shrink-0">
+        <input type="checkbox" name={name} defaultChecked={defaultChecked} className="peer sr-only" />
+        <span className="h-6 w-11 rounded-full bg-black/15 transition peer-checked:bg-[#B08D57] peer-focus-visible:ring-2 peer-focus-visible:ring-[#B08D57]/40 dark:bg-white/20" />
+        <span className="absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition peer-checked:translate-x-5" />
+      </span>
+      <span>
+        <span className="block text-sm font-medium">{label}</span>
+        {help && <span className="mt-1 block text-xs text-black/50 dark:text-white/50">{help}</span>}
+      </span>
+    </label>
+  );
+}
+
+export function Empty({ children }: { children: React.ReactNode }) {
+  return <p className="rounded-lg border border-dashed border-black/10 p-10 text-center text-sm text-black/45 dark:border-white/15 dark:text-white/45">{children}</p>;
+}

@@ -1,0 +1,170 @@
+"use server";
+import { revalidatePath } from "next/cache";
+import { ALL_ROLES, can, type ACCESS } from "@/lib/admin-i18n";
+import { getSession } from "@/lib/supabase/server";
+
+type Result = { ok: true; id?: string } | { ok: false; error: string };
+
+async function guard(section: keyof typeof ACCESS) {
+  const { supabase, user, profile } = await getSession();
+  if (!user || !can(profile?.role, section)) return { ok: false as const, supabase };
+  return { ok: true as const, supabase, user, role: profile!.role as string };
+}
+
+/** Public pages are cached; refresh them all after a change. */
+const refresh = () => revalidatePath("/", "layout");
+const str = (v: unknown, n = 300) => String(v ?? "").trim().slice(0, n);
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/ł/g, "l")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+
+// Settings ------------------------------------------------------------------------
+export async function setSetting(key: string, value: unknown): Promise<Result> {
+  const g = await guard("settings");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods"];
+  if (!allowed.includes(key)) return { ok: false, error: "key" };
+  const { error } = await g.supabase.from("site_settings").upsert({ key, value });
+  if (error) return { ok: false, error: error.message };
+  refresh();
+  return { ok: true };
+}
+
+// Products ------------------------------------------------------------------------
+export type ProductInput = {
+  id?: string; slug?: string; title: string; maker: string; origin: string; year: number | null; era: string; category: string; size: string;
+  price: number; price_eur: number | null; fabric: string; color: string; condition: string; measurements: string; venus: string[];
+  tone: string; note: string; images: string[]; status: string; is_new: boolean; sort: number;
+};
+
+export async function saveProduct(p: ProductInput): Promise<Result> {
+  const g = await guard("products");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  if (!str(p.title)) return { ok: false, error: "title" };
+  const row = {
+    slug: slugify(p.slug || `${p.year ?? ""}-${p.title}`) || crypto.randomUUID().slice(0, 8),
+    title: str(p.title, 160),
+    maker: str(p.maker, 120) || null,
+    origin: str(p.origin, 120) || null,
+    year: p.year && p.year > 1800 && p.year < 2100 ? Math.round(p.year) : null,
+    era: str(p.era, 10) || null,
+    category: str(p.category, 30) || "dresses",
+    size: str(p.size, 10) || null,
+    price: Math.max(0, Number(p.price) || 0),
+    price_eur: p.price_eur ? Math.max(0, Number(p.price_eur)) : null,
+    fabric: str(p.fabric, 200) || null,
+    color: str(p.color, 120) || null,
+    condition: str(p.condition, 60) || null,
+    measurements: str(p.measurements, 200) || null,
+    venus: (p.venus ?? []).filter((s) => /^[a-z]+$/.test(s)).slice(0, 12),
+    tone: ["plum", "ink", "gold", "celeste"].includes(p.tone) ? p.tone : "plum",
+    note: str(p.note, 600) || null,
+    images: (p.images ?? []).filter((u) => typeof u === "string" && (u.startsWith("/media/") || u.startsWith("https://"))).slice(0, 12),
+    status: ["draft", "available", "reserved", "sold"].includes(p.status) ? p.status : "draft",
+    is_new: !!p.is_new,
+    sort: Number.isFinite(p.sort) ? Math.round(p.sort) : 0,
+  };
+  const q = p.id ? g.supabase.from("products").update(row).eq("id", p.id).select("id").single() : g.supabase.from("products").insert(row).select("id").single();
+  const { data, error } = await q;
+  if (error) return { ok: false, error: error.code === "23505" ? "slug" : error.message };
+  refresh();
+  return { ok: true, id: data.id };
+}
+
+export async function deleteProduct(id: string): Promise<Result> {
+  const g = await guard("products");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const { error } = await g.supabase.from("products").delete().eq("id", id);
+  if (error) return { ok: false, error: error.message };
+  refresh();
+  return { ok: true };
+}
+
+// Orders ---------------------------------------------------------------------------
+export async function setOrderStatus(id: string, status: string, tracking?: string): Promise<Result> {
+  const g = await guard("orders");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const { error } = await g.supabase.rpc("set_order_status", { p_order: id, p_status: status, p_tracking: tracking ? str(tracking, 80) : null });
+  if (error) return { ok: false, error: error.message };
+  refresh();
+  return { ok: true };
+}
+
+export async function saveOrderNotes(id: string, notes: string): Promise<Result> {
+  const g = await guard("orders");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const { error } = await g.supabase.from("orders").update({ admin_notes: str(notes, 4000) }).eq("id", id);
+  return error ? { ok: false, error: error.message } : { ok: true };
+}
+
+// Readings ---------------------------------------------------------------------------
+export async function updateReading(id: string, patch: { status?: string; astrologer_note?: string }): Promise<Result> {
+  const g = await guard("readings");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const row: Record<string, string> = {};
+  if (patch.status && ["pending", "paid", "cancelled", "refunded"].includes(patch.status)) row.status = patch.status;
+  if (patch.astrologer_note !== undefined) row.astrologer_note = str(patch.astrologer_note, 8000);
+  const { error } = await g.supabase.from("readings").update(row).eq("id", id);
+  if (error) return { ok: false, error: error.message };
+  revalidatePath("/[locale]/admin/readings", "page");
+  return { ok: true };
+}
+
+// Users ------------------------------------------------------------------------------
+export async function setUserRole(id: string, role: string): Promise<Result> {
+  const g = await guard("settings"); // admins only
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  if (!(ALL_ROLES as readonly string[]).includes(role)) return { ok: false, error: "role" };
+  if (id === g.user.id && role !== "admin") return { ok: false, error: "self" };
+  const { error } = await g.supabase.from("profiles").update({ role }).eq("id", id);
+  if (error) return { ok: false, error: error.message };
+  revalidatePath("/[locale]/admin/users", "page");
+  return { ok: true };
+}
+
+// Journal ----------------------------------------------------------------------------
+export type ArticleInput = {
+  id?: string; slug?: string; category: string; cover: string; author: string;
+  title: Record<string, string>; excerpt: Record<string, string>; body: Record<string, string>;
+  status: string; published_at: string | null;
+};
+
+export async function saveArticle(a: ArticleInput): Promise<Result> {
+  const g = await guard("journal");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const langs = ["en", "pl", "it"];
+  const pick = (o: Record<string, string>, n: number) => Object.fromEntries(langs.map((l) => [l, str(o?.[l], n)]).filter(([, v]) => v));
+  const title = pick(a.title, 200);
+  if (!Object.keys(title).length) return { ok: false, error: "title" };
+  const row = {
+    slug: slugify(a.slug || title.en || title.pl || title.it || "") || crypto.randomUUID().slice(0, 8),
+    category: str(a.category, 40) || "Style",
+    cover: str(a.cover, 600) || null,
+    author: str(a.author, 120) || "House of Venus",
+    title,
+    excerpt: pick(a.excerpt, 600),
+    body: pick(a.body, 60000),
+    status: a.status === "published" ? "published" : "draft",
+    published_at: a.status === "published" ? (a.published_at ? new Date(a.published_at).toISOString() : new Date().toISOString()) : a.published_at ? new Date(a.published_at).toISOString() : null,
+  };
+  const q = a.id ? g.supabase.from("articles").update(row).eq("id", a.id).select("id").single() : g.supabase.from("articles").insert(row).select("id").single();
+  const { data, error } = await q;
+  if (error) return { ok: false, error: error.code === "23505" ? "slug" : error.message };
+  refresh();
+  return { ok: true, id: data.id };
+}
+
+export async function deleteArticle(id: string): Promise<Result> {
+  const g = await guard("journal");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const { error } = await g.supabase.from("articles").delete().eq("id", id);
+  if (error) return { ok: false, error: error.message };
+  refresh();
+  return { ok: true };
+}

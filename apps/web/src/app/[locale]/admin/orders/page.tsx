@@ -1,0 +1,65 @@
+import { getFormatter, setRequestLocale } from "next-intl/server";
+import { StatusBadge } from "@/components/account/ui";
+import { NoAccess } from "@/components/admin/NoAccess";
+import { Empty, PageHead } from "@/components/admin/ui";
+import { Link } from "@/i18n/navigation";
+import { getAdmin } from "@/lib/admin";
+import { cn } from "@/lib/cn";
+
+const STATUSES = ["all", "pending", "paid", "shipped", "delivered", "cancelled", "refunded"];
+
+export default async function AdminOrders({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ status?: string; q?: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const { status = "all", q = "" } = await searchParams;
+  const { supabase, d, allowed } = await getAdmin();
+  if (!allowed("orders")) return <NoAccess text={d.common.noAccess} />;
+  const fmt = await getFormatter();
+  let query = supabase.from("orders").select("id, number, email, status, total, currency, created_at, shipping_method, order_items(title)").order("created_at", { ascending: false }).limit(200);
+  if (status !== "all") query = query.eq("status", status);
+  if (q) query = /^\d+$/.test(q) ? query.eq("number", Number(q)) : query.ilike("email", `%${q.replace(/[%_]/g, "")}%`);
+  const { data } = await query;
+  return (
+    <>
+      <PageHead title={d.orders.title} lead={d.orders.lead} />
+      <div className="rounded-xl border border-black/[0.06] bg-white dark:border-white/10 dark:bg-white/[0.03]">
+        <div className="flex flex-col gap-3 border-b border-black/5 p-4 md:flex-row md:items-center md:justify-between dark:border-white/10">
+          <div className="flex flex-wrap gap-1">
+            {STATUSES.map((s) => (
+              <Link key={s} href={`/admin/orders${s === "all" ? "" : `?status=${s}`}`} className={cn("rounded-full px-3 py-1.5 text-xs transition", status === s ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 hover:bg-black/5 dark:text-white/60")}>
+                {s === "all" ? d.common.all : d.status[s as keyof typeof d.status]}
+              </Link>
+            ))}
+          </div>
+          <form className="md:w-72">
+            {status !== "all" && <input type="hidden" name="status" value={status} />}
+            <input name="q" defaultValue={q} placeholder={`${d.common.search} (#, email)`} className="h-10 w-full rounded-md border border-black/10 bg-white px-3 text-sm dark:border-white/15 dark:bg-white/5" />
+          </form>
+        </div>
+        {!data?.length ? (
+          <div className="p-6"><Empty>{d.common.none}</Empty></div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[760px] text-sm">
+              <thead className="text-left text-[11px] tracking-[0.12em] text-black/45 uppercase dark:text-white/45">
+                <tr><th className="px-4 py-3 font-medium">{d.orders.number}</th><th className="py-3 font-medium">{d.orders.customer}</th><th className="py-3 font-medium">{d.orders.items}</th><th className="py-3 font-medium">{d.common.status}</th><th className="py-3 font-medium">{d.common.date}</th><th className="px-4 py-3 text-right font-medium">{d.common.total}</th></tr>
+              </thead>
+              <tbody className="divide-y divide-black/5 dark:divide-white/10">
+                {data.map((o) => (
+                  <tr key={o.id} className="transition hover:bg-black/[0.02] dark:hover:bg-white/[0.03]">
+                    <td className="px-4 py-3 font-mono"><Link href={`/admin/orders/${o.id}`} className="hover:text-[#B08D57]">#{o.number}</Link></td>
+                    <td className="max-w-[220px] truncate py-3">{o.email}</td>
+                    <td className="max-w-[260px] truncate py-3 text-black/60 dark:text-white/60">{(o.order_items as { title: string }[]).map((i) => i.title).join(", ")}</td>
+                    <td className="py-3"><StatusBadge status={o.status} label={d.status[o.status as keyof typeof d.status]} /></td>
+                    <td className="py-3 text-black/60 dark:text-white/60">{fmt.dateTime(new Date(o.created_at), { dateStyle: "medium" })}</td>
+                    <td className="px-4 py-3 text-right font-mono">{fmt.number(Number(o.total), { style: "currency", currency: o.currency, maximumFractionDigits: 0 })}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}

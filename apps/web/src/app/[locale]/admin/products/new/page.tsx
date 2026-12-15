@@ -1,0 +1,24 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NoAccess } from "@/components/admin/NoAccess";
+import { ProductEditor } from "@/components/admin/ProductEditor";
+import { PageHead } from "@/components/admin/ui";
+import { getAdmin } from "@/lib/admin";
+import { SIGNS } from "@hov/astro/zodiac";
+
+export default async function NewProduct({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const { d, allowed } = await getAdmin();
+  if (!allowed("products")) return <NoAccess text={d.common.noAccess} />;
+  const ts = await getTranslations("Signs");
+  return (
+    <>
+      <PageHead title={d.products.newTitle} />
+      <ProductEditor
+        d={d}
+        signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))}
+        initial={{ title: "", maker: "", origin: "", year: null, era: "90s", category: "dresses", size: "M", price: 0, price_eur: null, fabric: "", color: "", condition: "Very good", measurements: "", venus: [], tone: "plum", note: "", images: [], status: "draft", is_new: true, sort: 0 }}
+      />
+    </>
+  );
+}

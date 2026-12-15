@@ -1,0 +1,33 @@
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NoAccess } from "@/components/admin/NoAccess";
+import { ProductEditor } from "@/components/admin/ProductEditor";
+import { PageHead } from "@/components/admin/ui";
+import { Link } from "@/i18n/navigation";
+import { getAdmin } from "@/lib/admin";
+import type { ProductInput } from "@/lib/actions/admin";
+import { SIGNS } from "@hov/astro/zodiac";
+
+export default async function EditProduct({ params }: { params: Promise<{ locale: string; id: string }> }) {
+  const { locale, id } = await params;
+  setRequestLocale(locale);
+  const { supabase, d, allowed } = await getAdmin();
+  if (!allowed("products")) return <NoAccess text={d.common.noAccess} />;
+  const { data } = await supabase.from("products").select("*").eq("id", id).maybeSingle();
+  if (!data) notFound();
+  const ts = await getTranslations("Signs");
+  const n = (v: unknown) => (v == null ? "" : String(v));
+  const initial: ProductInput = {
+    id: data.id, slug: data.slug, title: data.title, maker: n(data.maker), origin: n(data.origin), year: data.year, era: n(data.era) || "90s",
+    category: data.category, size: n(data.size) || "M", price: Number(data.price), price_eur: data.price_eur ? Number(data.price_eur) : null,
+    fabric: n(data.fabric), color: n(data.color), condition: n(data.condition), measurements: n(data.measurements), venus: data.venus ?? [],
+    tone: data.tone, note: n(data.note), images: data.images ?? [], status: data.status, is_new: data.is_new, sort: data.sort,
+  };
+  return (
+    <>
+      <Link href="/admin/products" className="mb-4 inline-block text-xs text-black/50 hover:text-black dark:text-white/50">← {d.products.title}</Link>
+      <PageHead title={data.title} lead={d.products.editTitle} />
+      <ProductEditor d={d} initial={initial} signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))} />
+    </>
+  );
+}

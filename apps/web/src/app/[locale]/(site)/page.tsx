@@ -10,6 +10,7 @@ import { Marquee } from "@/components/home/Marquee";
 import { Manifesto } from "@/components/home/Manifesto";
 import { TransitBar } from "@/components/home/TransitBar";
 import { VenusSigns } from "@/components/home/VenusSigns";
+import { getSettings } from "@/lib/settings";
 
 /** Venus moves ~1°/day: refresh the live sky hourly. */
 export const revalidate = 3600;
@@ -19,19 +20,20 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations("Home");
   const ribbon = t.raw("ribbon") as string[];
+  const { shopEnabled } = await getSettings();
   return (
     <>
       <TransitBar />
       <Hero />
       <Marquee words={ribbon} />
       <Manifesto />
-      <Arrivals locale={locale} />
-      <DropFeature />
+      {shopEnabled && <Arrivals locale={locale} />}
+      {shopEnabled && <DropFeature />}
       <VenusSigns />
       <HomeOracle />
       <AtelierBand />
       <CalculatorBand />
-      <Journal />
+      <Journal locale={locale} />
     </>
   );
 }

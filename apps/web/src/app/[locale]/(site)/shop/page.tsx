@@ -1,3 +1,5 @@
+import { ShopClosed } from "@/components/shop/ShopClosed";
+import { getSettings } from "@/lib/settings";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -20,6 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ShopPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Search> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (!(await getSettings()).shopEnabled) return <ShopClosed />;
   const q = await searchParams;
   const t = await getTranslations("Shop");
   const tm = await getTranslations("Home.manifesto");

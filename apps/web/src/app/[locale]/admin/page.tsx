@@ -1,0 +1,126 @@
+import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
+import { MiniChart } from "@/components/admin/MiniChart";
+import { ShopSwitch } from "@/components/admin/ShopSwitch";
+import { Card, PageHead } from "@/components/admin/ui";
+import { StatusBadge } from "@/components/account/ui";
+import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
+import { Link } from "@/i18n/navigation";
+import { getAdmin } from "@/lib/admin";
+import { getSettings } from "@/lib/settings";
+import { SIGNS, type Sign } from "@hov/astro/zodiac";
+
+type Stats = {
+  revenue_30: number; revenue_all: number; readings_revenue: number; orders_pending: number; orders_30: number; readings_pending: number;
+  users: number; users_30: number; newsletter: number; products_available: number; products_reserved: number; products_sold: number;
+  articles_published: number; venus: Record<string, number>; daily: { day: string; orders: number; users: number }[];
+};
+
+export default async function AdminOverview({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const { supabase, profile, d, allowed } = await getAdmin();
+  const ts = await getTranslations("Signs");
+  const fmt = await getFormatter();
+  const [{ data: s }, { data: recent }, settings] = await Promise.all([
+    supabase.rpc("admin_stats"),
+    supabase.from("orders").select("id, number, email, status, total, currency, created_at").order("created_at", { ascending: false }).limit(6),
+    getSettings(),
+  ]);
+  const st = (s ?? {}) as Stats;
+  const pln = (n: number) => fmt.number(Number(n ?? 0), { style: "currency", currency: "PLN", maximumFractionDigits: 0 });
+  const o = d.overview;
+  const venusMax = Math.max(1, ...Object.values(st.venus ?? {}));
+  const kpis: { label: string; value: string; sub?: string; href?: string; icon: Parameters<typeof Icon>[0]["name"]; alert?: boolean }[] = [
+    { label: o.revenue30, value: pln(st.revenue_30), sub: `${o.revenueAll}: ${pln(st.revenue_all)}`, icon: "chart" },
+    { label: o.ordersPending, value: String(st.orders_pending ?? 0), href: "/admin/orders?status=pending", icon: "orders", alert: (st.orders_pending ?? 0) > 0 },
+    { label: o.readingsPending, value: String(st.readings_pending ?? 0), sub: `${o.readingsRevenue}: ${pln(st.readings_revenue)}`, href: "/admin/readings", icon: "reading", alert: (st.readings_pending ?? 0) > 0 },
+    { label: o.users, value: String(st.users ?? 0), sub: `+${st.users_30 ?? 0} ${o.users30}`, href: "/admin/users", icon: "users" },
+    { label: o.products, value: String(st.products_available ?? 0), sub: `${o.available} · ${st.products_reserved ?? 0} ${o.reserved} · ${st.products_sold ?? 0} ${o.sold}`, href: "/admin/products", icon: "shop" },
+    { label: o.newsletter, value: String(st.newsletter ?? 0), sub: `${o.articles}: ${st.articles_published ?? 0}`, href: "/admin/newsletter", icon: "mail" },
+  ];
+  return (
+    <>
+      <PageHead title={`${o.title}, ${(profile?.full_name ?? "").split(" ")[0] || ""}`.replace(/, $/, "")} lead={o.lead} />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {kpis.map((k) => {
+          const inner = (
+            <>
+              <div className="flex items-center justify-between">
+                <p className="text-[11px] font-medium tracking-[0.14em] text-black/45 uppercase dark:text-white/45">{k.label}</p>
+                <span className={`flex h-8 w-8 items-center justify-center rounded-full ${k.alert ? "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300" : "bg-black/[0.04] text-black/50 dark:bg-white/10 dark:text-white/60"}`}>
+                  <Icon name={k.icon} className="h-4 w-4" />
+                </span>
+              </div>
+              <p className="mt-4 font-display text-4xl">{k.value}</p>
+              {k.sub && <p className="mt-1 text-xs text-black/45 dark:text-white/45">{k.sub}</p>}
+            </>
+          );
+          return k.href ? (
+            <Link key={k.label} href={k.href} className="rounded-xl border border-black/[0.06] bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-md dark:border-white/10 dark:bg-white/[0.03]">{inner}</Link>
+          ) : (
+            <div key={k.label} className="rounded-xl border border-black/[0.06] bg-white p-5 dark:border-white/10 dark:bg-white/[0.03]">{inner}</div>
+          );
+        })}
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <Card title={o.chart} className="xl:col-span-2">
+          <MiniChart data={st.daily ?? []} labels={{ orders: o.chartOrders, users: o.chartUsers }} />
+        </Card>
+        <Card title={o.quick}>
+          <div className="space-y-3">
+            {allowed("settings") && <ShopSwitch initial={settings.shopEnabled} labels={{ on: o.shopOn, off: o.shopOff, action: o.qShop }} />}
+            {allowed("products") && (
+              <Link href="/admin/products/new" className="flex items-center justify-between rounded-lg border border-black/[0.06] p-4 text-sm font-medium transition hover:border-[#B08D57] dark:border-white/10">
+                {o.qProduct} <Icon name="plus" className="h-4 w-4" />
+              </Link>
+            )}
+            {allowed("journal") && (
+              <Link href="/admin/journal/new" className="flex items-center justify-between rounded-lg border border-black/[0.06] p-4 text-sm font-medium transition hover:border-[#B08D57] dark:border-white/10">
+                {o.qArticle} <Icon name="edit" className="h-4 w-4" />
+              </Link>
+            )}
+          </div>
+        </Card>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <Card title={o.recent} className="xl:col-span-2" action={allowed("orders") ? <Link href="/admin/orders" className="text-xs text-black/50 hover:text-black dark:text-white/50">{d.common.view} →</Link> : undefined}>
+          {recent?.length ? (
+            <table className="w-full text-sm">
+              <tbody className="divide-y divide-black/5 dark:divide-white/10">
+                {recent.map((r) => (
+                  <tr key={r.id}>
+                    <td className="py-2.5 font-mono">{allowed("orders") ? <Link href={`/admin/orders/${r.id}`} className="hover:text-[#B08D57]">#{r.number}</Link> : `#${r.number}`}</td>
+                    <td className="hidden truncate py-2.5 text-black/60 md:table-cell dark:text-white/60">{r.email}</td>
+                    <td className="py-2.5"><StatusBadge status={r.status} label={d.status[r.status as keyof typeof d.status] ?? r.status} /></td>
+                    <td className="py-2.5 text-right font-mono">{fmt.number(Number(r.total), { style: "currency", currency: r.currency, maximumFractionDigits: 0 })}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <p className="text-sm text-black/45 dark:text-white/45">{d.common.none}</p>
+          )}
+        </Card>
+        <Card title={o.venus}>
+          <ul className="space-y-2">
+            {SIGNS.map((sg: Sign) => {
+              const n = st.venus?.[sg] ?? 0;
+              return (
+                <li key={sg} className="flex items-center gap-3 text-xs">
+                  <Icon name={ZODIAC_ICONS[sg]} className="h-4 w-4 text-[#B08D57]" />
+                  <span className="w-20 truncate">{ts(sg)}</span>
+                  <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-black/5 dark:bg-white/10">
+                    <span className="block h-full rounded-full bg-[#B08D57]" style={{ width: `${(n / venusMax) * 100}%` }} />
+                  </span>
+                  <span className="w-6 text-right font-mono">{n}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </Card>
+      </div>
+    </>
+  );
+}
