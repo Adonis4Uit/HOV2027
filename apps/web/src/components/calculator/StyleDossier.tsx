@@ -148,7 +148,7 @@ export function StyleDossier({ chart, names }: { chart: AstroChart; names: Recor
         <p className="mt-3 max-w-xl text-sm text-muted">{t("fabricsLead")}</p>
         <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
           {(t.raw(`fab.${el}`) as { n: string; t: string; f: string; s: string; k: string }[]).map((f, i) => (
-            <Swatch key={f.n} f={f} color={PALETTES[venus][i % 3]} labels={{ feel: t("feel"), season: t("season"), keep: t("keep") }} />
+            <Swatch key={f.n} f={f} color={PALETTES[venus][i % 3] ?? PALETTES[venus][0]} labels={{ feel: t("feel"), season: t("season"), keep: t("keep") }} />
           ))}
         </div>
       </div>
