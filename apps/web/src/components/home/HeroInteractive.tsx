@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { MEDIA } from "@/lib/media";
+import { CityField, type CityOption } from "@/components/calculator/CityField";
+import { cn } from "@/lib/cn";
 import { EclipticWheel } from "./EclipticWheel";
 
 type T = {
@@ -25,12 +27,15 @@ type T = {
 
 export function HeroInteractive({
   t,
+  more,
   labels,
   inLabels,
   dna,
   now,
 }: {
   t: T;
+  /** Optional time and place panel that opens under the date once Venus is revealed. */
+  more: { title: string; lead: string; time: string; city: string; open: string; later: string; placeholder: string; none: string; hint: string };
   labels: Record<Sign, string>;
   /** Sign names as they read inside a sentence (Polish genitive). */
   inLabels: Record<Sign, string>;
@@ -41,6 +46,9 @@ export function HeroInteractive({
   const [result, setResult] = useState<{ sign: Sign; degree: number } | null>(null);
   const [date, setDate] = useState("");
   const [busy, setBusy] = useState(false);
+  const [time, setTime] = useState("");
+  const [city, setCity] = useState<CityOption | null>(null);
+  const [later, setLater] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
 
   // Quiet parallax: the wheel leans toward the pointer.
@@ -73,8 +81,19 @@ export function HeroInteractive({
   function resetSky() {
     setResult(null);
     setDate("");
+    setTime("");
+    setCity(null);
+    setLater(false);
     setLon((prev) => prev + ((now.longitude - (prev % 360) + 360) % 360));
   }
+
+  const passportHref = (() => {
+    const q = new URLSearchParams({ d: date });
+    if (city) q.set("c", String(city.id));
+    if (city && time) q.set("t", time);
+    return `/calculator?${q}`;
+  })();
+  const panelOpen = !!result && !later;
 
   const fill = (s: string, sign: Sign) => s.replace("{sign}", inLabels[sign]);
 
@@ -167,9 +186,54 @@ export function HeroInteractive({
             ) : (
               <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#EDE6DA]/70">{t.lead}</p>
             )}
+
+            {/* Opens under the date once Venus is revealed: time and city are optional, now or later. */}
+            <div
+              className={cn(
+                "grid transition-[grid-template-rows,opacity] duration-700 ease-[var(--hov-ease)]",
+                panelOpen ? "mt-8 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+              )}
+              aria-hidden={!panelOpen}
+            >
+              <div className="overflow-hidden">
+                <div className="max-w-md border border-[#EDE6DA]/15 bg-[#0C0B0D]/70 p-5 backdrop-blur-sm">
+                  <p className="font-display text-2xl italic">{more.title}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-[#EDE6DA]/60">{more.lead}</p>
+                  <div className="mt-5 grid gap-6 sm:grid-cols-[8rem_1fr]">
+                    <div>
+                      <label htmlFor="hero-time" className="block text-[11px] tracking-[0.28em] text-[#EDE6DA]/60 uppercase">{more.time}</label>
+                      <input
+                        id="hero-time"
+                        type="time"
+                        tabIndex={panelOpen ? 0 : -1}
+                        value={time}
+                        onChange={(e) => setTime(e.target.value)}
+                        className="mt-3 h-12 w-full border-b border-[#EDE6DA]/40 bg-transparent font-mono text-base text-[#EDE6DA] [color-scheme:dark] focus:border-[#C9A46A] focus:outline-none"
+                      />
+                    </div>
+                    <CityField
+                      label={more.city}
+                      hint={more.hint}
+                      placeholder={more.placeholder}
+                      emptyText={more.none}
+                      value={city}
+                      onChange={setCity}
+                    />
+                  </div>
+                  <div className="mt-6 flex flex-wrap items-center gap-6">
+                    <Button href={passportHref} variant="pearl" className="h-11">
+                      {more.open}
+                    </Button>
+                    <button type="button" onClick={() => setLater(true)} className="text-[11px] tracking-[0.28em] text-[#EDE6DA]/60 uppercase hover:text-[#EDE6DA]">
+                      {more.later}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </form>
           <div className="flex flex-wrap items-center gap-8 md:col-span-6 md:justify-end">
-            <Button href={result ? `/calculator?d=${date}` : "/calculator"} variant="pearl">
+            <Button href={result ? passportHref : "/calculator"} variant="pearl">
               {result ? t.resultPassport : t.cta}
             </Button>
             <Button href={result ? `/shop?venus=${result.sign}` : "/shop"} variant="link" className="border-[#C9A46A] text-[#EDE6DA]">

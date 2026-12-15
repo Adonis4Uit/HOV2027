@@ -5,6 +5,7 @@ import { HeroInteractive } from "./HeroInteractive";
 
 export async function Hero() {
   const t = await getTranslations("Home.hero");
+  const tHome = await getTranslations("Home");
   const s = await getTranslations("Signs");
   const sIn = await getTranslations("SignsIn");
   const d = await getTranslations("SignDNA");
@@ -18,8 +19,10 @@ export async function Hero() {
   ] as const;
   // Raw strings with {sign} placeholders are filled on the client.
   const strings = Object.fromEntries(keys.map((k) => [k, t.raw(k) as string])) as Record<(typeof keys)[number], string>;
+  const more = tHome.raw("heroMore") as React.ComponentProps<typeof HeroInteractive>["more"];
   return (
     <HeroInteractive
+      more={more}
       t={strings}
       labels={labels}
       inLabels={inLabels}

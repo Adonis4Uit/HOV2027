@@ -1,5 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Arrivals } from "@/components/home/Arrivals";
+import { AtelierBand } from "@/components/home/AtelierBand";
+import { HomeOracle } from "@/components/home/HomeOracle";
 import { CalculatorBand } from "@/components/home/CalculatorBand";
 import { DropFeature } from "@/components/home/DropFeature";
 import { Hero } from "@/components/home/Hero";
@@ -26,6 +28,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Arrivals locale={locale} />
       <DropFeature />
       <VenusSigns />
+      <HomeOracle />
+      <AtelierBand />
       <CalculatorBand />
       <Journal />
     </>

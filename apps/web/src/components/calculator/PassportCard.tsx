@@ -1,6 +1,7 @@
 "use client";
 import type { AstroChart } from "@hov/astro";
 import Image from "next/image";
+import { Logo, Mark } from "@/components/brand/Logo";
 import { ELEMENT_ART, formatDegree } from "@/lib/style";
 import type { CityOption } from "./CityField";
 
@@ -82,13 +83,10 @@ export function PassportCard({
       <div className="flex flex-col gap-8 p-7 md:p-10">
         <header className="flex items-start justify-between gap-6">
           <div>
-            <p className="font-display text-xl tracking-[0.18em] uppercase">House of Venus</p>
-            <p className="mt-1 font-mono text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t.passportTitle}</p>
+            <Logo className="h-9 w-auto md:h-11" />
+            <p className="mt-3 font-mono text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t.passportTitle}</p>
           </div>
-          <svg viewBox="0 0 40 40" className="h-10 w-10 shrink-0 text-[#C9A46A]" aria-hidden>
-            <circle cx="20" cy="15" r="9" fill="none" stroke="currentColor" />
-            <path d="M20 24v12M14 30h12" stroke="currentColor" />
-          </svg>
+          <Mark className="h-12 w-12 shrink-0 text-[#C9A46A]" />
         </header>
 
         <div>

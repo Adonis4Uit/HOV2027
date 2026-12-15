@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { Logo } from "@/components/brand/Logo";
 import { Link } from "@/i18n/navigation";
 
 export async function SiteFooter() {
@@ -40,6 +41,10 @@ export async function SiteFooter() {
             </ul>
           </div>
         ))}
+      </div>
+      {/* The full logo set across the page width: the house signs off every page. */}
+      <div className="mx-auto max-w-[1440px] px-6 pb-10">
+        <Logo className="hov-reveal-up h-auto w-full text-ink" />
       </div>
       <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-2 border-t border-hairline px-6 py-6 font-mono text-[10px] tracking-wider text-muted uppercase sm:flex-row">
         <span>© {new Date().getFullYear()} House of Venus · houseofvenus.pl</span>

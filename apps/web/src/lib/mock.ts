@@ -10,4 +10,10 @@ export const journal = [
   { slug: "venus-in-scorpio-wardrobe", tag: "Transit", title: "Venus in Scorpio: dressing for the undertow" },
   { slug: "corsetry-archive", tag: "Archive", title: "A short history of the corset, from 1987 to now" },
   { slug: "earth-venus-wool", tag: "Elements", title: "Why Earth Venuses never tire of boiled wool" },
+  { slug: "leo-gold-daylight", tag: "Style", title: "Leo Venus: how to wear gold in daylight" },
+  { slug: "venus-retrograde-rewear", tag: "Transit", title: "Venus retrograde and the art of the re-wear" },
+  { slug: "milanese-leather-archive", tag: "Archive", title: "Inside the archive: Milanese leather of the 1990s" },
+  { slug: "silk-care-ritual", tag: "Care", title: "Silk care, a ritual for pieces that outlive us" },
+  { slug: "air-signs-sixties", tag: "Elements", title: "Air signs and the return of the 1960s silhouette" },
+  { slug: "paris-flea-market", tag: "Sourcing", title: "Sourcing in Paris: a morning at the flea market" },
 ] as const;

@@ -2,13 +2,14 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, usePathname } from "@/i18n/navigation";
+import { Icon, type IconName } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
 import { CurrencySwitch } from "./CurrencySwitch";
 import { LocaleSwitch } from "./LocaleSwitch";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
-type Item = { href: string; label: string };
+type Item = { href: string; label: string; icon?: IconName };
 
 /**
  * Full-screen menu for small screens. It is portalled to <body>: the header has a
@@ -86,8 +87,11 @@ export function MobileMenu({
                     open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
                   )}
                 >
-                  <span className="w-8 font-mono text-[10px] tracking-[0.2em] text-muted">{NUMERALS[i]}</span>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center self-center rounded-full border border-hairline text-gold transition-colors group-active:border-gold">
+                    {it.icon && <Icon name={it.icon} className="h-[22px] w-[22px]" />}
+                  </span>
                   <span className="font-display text-[34px] leading-none group-active:italic">{it.label}</span>
+                  <span className="ml-auto self-center font-mono text-[10px] tracking-[0.2em] text-muted">{NUMERALS[i]}</span>
                 </Link>
               ))}
             </nav>
@@ -98,8 +102,9 @@ export function MobileMenu({
                   key={it.href}
                   href={it.href}
                   onClick={() => setOpen(false)}
-                  className="text-[11px] tracking-[0.24em] text-muted uppercase"
+                  className="flex items-center gap-3 text-[11px] tracking-[0.24em] text-muted uppercase"
                 >
+                  {it.icon && <Icon name={it.icon} className="h-4 w-4 text-gold" />}
                   {it.label}
                 </Link>
               ))}

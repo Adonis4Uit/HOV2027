@@ -12,7 +12,8 @@
     "bag": "Borsa",
     "close": "Chiudi menu",
     "calculator": "Calcola la tua Venere",
-    "menuNote": "Vintage 1 of 1 · letto nel tuo cielo"
+    "menuNote": "Vintage 1 of 1 · letto nel tuo cielo",
+    "view": "Vedi"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -86,7 +87,36 @@
       "Raso Y2K",
       "Ecopelliccia",
       "Leggi il cielo"
-    ]
+    ],
+    "heroMore": {
+      "title": "Aggiungi ora e luogo",
+      "lead": "Facoltativo: scopri con precisione Ascendente e Luna. Puoi farlo anche dopo.",
+      "time": "Ora di nascita",
+      "city": "Città di nascita",
+      "open": "Apri il mio passaporto completo",
+      "later": "Più tardi",
+      "placeholder": "Inizia a scrivere, es. Cracovia",
+      "none": "Nessuna città trovata. Prova il nome inglese.",
+      "hint": "Per l'Ascendente e il fuso orario del giorno di nascita."
+    },
+    "oracle": {
+      "kicker": "La carta del giorno",
+      "title": "Pesca prima di vestirti",
+      "lead": "Una carta al giorno, una Venere da prendere in prestito. Girala e lascia che scelga un capo per te.",
+      "draw": "Gira la carta",
+      "again": "Pescane un'altra",
+      "shop": "Shop per Venere in {sign}"
+    },
+    "looks": {
+      "kicker": "I dodici look",
+      "drag": "Trascina"
+    },
+    "atelier": {
+      "kicker": "L'Atelier",
+      "title": "Ogni capo passa dalle nostre mani",
+      "lead": "Ispezionato, datato, riparato a mano e archiviato in carta velina a Cracovia prima di arrivare a te.",
+      "cta": "Dentro l'Atelier"
+    }
   },
   "Footer": {
     "newsletterTitle": "Lettere da Venere, a ogni transito.",
@@ -304,5 +334,196 @@
     "capricorn": "Capricorno",
     "aquarius": "Acquario",
     "pisces": "Pesci"
+  },
+  "Shop": {
+    "metaTitle": "La boutique · Vintage 1 of 1",
+    "kicker": "La boutique",
+    "title1": "Ogni capo,",
+    "title2": "una volta sola.",
+    "lead": "Vintage e couture scelti negli archivi di tutta Europa, ognuno letto nel cielo. Quando trova la sua Venere, entra nel Sold Archive.",
+    "filters": "Filtri",
+    "all": "Tutti",
+    "category": "Categoria",
+    "era": "Epoca",
+    "venus": "Venere",
+    "size": "Taglia",
+    "sort": "Ordina",
+    "sortNew": "Novità",
+    "sortAsc": "Prezzo crescente",
+    "sortDesc": "Prezzo decrescente",
+    "results": "{n, plural, one {# capo} other {# capi}}",
+    "clear": "Azzera",
+    "empty": "Ancora nulla corrisponde. Nuovi capi arrivano a ogni transito.",
+    "close": "Mostra i capi",
+    "categories": {
+      "dresses": "Abiti",
+      "coats": "Cappotti",
+      "tailoring": "Sartoria",
+      "tops": "Top",
+      "knitwear": "Maglieria",
+      "accessories": "Accessori"
+    },
+    "oneOfOne": "1 of 1",
+    "forVenus": "Per Venere in {sign}",
+    "new": "Novità",
+    "sold": "Venduto",
+    "soldArchive": "Il Sold Archive",
+    "soldLead": "Capi che hanno trovato la loro Venere.",
+    "product": {
+      "reserve": "Riserva questo capo",
+      "reserveNote": "Il checkout apre con il lancio della boutique. La riserva tiene il capo per 48 ore.",
+      "resonates": "Perché risuona",
+      "details": "Dettagli",
+      "fabric": "Tessuto",
+      "color": "Colore",
+      "condition": "Condizioni",
+      "measurements": "Misure",
+      "era": "Epoca",
+      "origin": "Provenienza",
+      "care": "Cura",
+      "careText": "Solo lavaggio a secco professionale. Conservato in carta velina acid-free nel nostro atelier di Cracovia.",
+      "shipping": "Spedizioni e resi",
+      "shippingText": "Consegna assicurata in Polonia e UE in 2–5 giorni, in confezione regalo. Resi entro 14 giorni.",
+      "authenticity": "Autenticità",
+      "authenticityText": "Ispezionato e datato dal nostro atelier. Ogni capo arriva con la sua scheda d'archivio.",
+      "related": "Anche per Venere in {sign}",
+      "back": "Torna alla boutique",
+      "photosSoon": "Foto in arrivo",
+      "venusIn": "Venere in {sign}"
+    }
+  },
+  "Guide": {
+    "metaTitle": "La guida di Venere · Dodici Veneri, dodici guardaroba",
+    "kicker": "La guida di Venere",
+    "title1": "Dodici Veneri,",
+    "title2": "dodici guardaroba.",
+    "lead": "Il Sole è chi sei. Venere è ciò che ami indossare. Trova la tua, poi leggi il suo guardaroba: tessuti, silhouette, epoche e i capi a cui non sa resistere.",
+    "calc": "Trova la tua Venere",
+    "chapter": "Capitolo {n} di XII",
+    "wardrobe": "Il guardaroba",
+    "silhouettes": "Silhouette",
+    "eras": "Epoche da cercare",
+    "oracle": "La carta oracolare",
+    "oracleLead": "Pescala quando ti vesti per qualcosa che conta.",
+    "shopSign": "Capi per Venere in {sign}",
+    "next": "Avanti",
+    "prev": "Indietro",
+    "element": "Elemento",
+    "allSigns": "Tutte le dodici Veneri"
+  },
+  "GuideSigns": {
+    "aries": {
+      "intro": "Venere in Ariete vuole arrivare per prima. L'abito è una dichiarazione, mai una scusa: linee pulite, spalle decise, un rosso che dice sul serio.",
+      "silhouettes": "Spalle decise · Pantaloni dritti · Giacche corte",
+      "eras": "Sartoria parigina anni '80 · Mod anni '60"
+    },
+    "taurus": {
+      "intro": "Venere in Toro sceglie con le mani. Peso, calore e oro che saranno ancora amati tra vent'anni.",
+      "silhouettes": "Cappotti lunghi · Volumi morbidi · Maglie avvolgenti",
+      "eras": "Maglieria italiana anni '70 · Minimalismo anni '90"
+    },
+    "gemini": {
+      "intro": "Venere in Gemelli si veste per conversare. Stampe, foulard e due umori nello stesso look non sono indecisione: sono spirito.",
+      "silhouettes": "Chemisier · Giacche corte · Foulard a strati",
+      "eras": "Stampe grafiche anni '60 · Y2K"
+    },
+    "cancer": {
+      "intro": "Venere in Cancro indossa la memoria. La morbidezza è un'armatura: seta chiara, perle e capi che hanno già una storia.",
+      "silhouettes": "Bluse a portafoglio · Slip dress · Cardigan morbidi",
+      "eras": "Sbieco anni '30 · Slip anni '90"
+    },
+    "leo": {
+      "intro": "Venere in Leone è fatta per la luce. Oro, volume e uno strascico: la sala deve accorgersene prima che tu parli.",
+      "silhouettes": "Abiti con strascico · Mantelle · Colli importanti",
+      "eras": "Disco anni '70 · Couture anni '80"
+    },
+    "virgo": {
+      "intro": "Venere in Vergine trova piacere nella precisione. Cuciture perfette, lino onesto, il bottone giusto al posto giusto.",
+      "silhouettes": "Chemisier · Completi dritti · Gonne plissé",
+      "eras": "Anversa anni '90 · Abiti da giorno anni '50"
+    },
+    "libra": {
+      "intro": "Venere in Bilancia si veste in equilibrio. Proporzioni couture, colori morbidi e un dettaglio perfetto che lega tutto.",
+      "silhouettes": "Corpetti aderenti · Gonne ampie · Guanti lunghi",
+      "eras": "Couture anni '50 · Cocktail anni '80"
+    },
+    "scorpio": {
+      "intro": "Venere in Scorpione si rivela piano. Pelle, pizzo nero e struttura: controllo fuori, calore sotto.",
+      "silhouettes": "Corsetti · Lunghi cappotti in pelle · Colli alti",
+      "eras": "Milano anni '90 · Corsetteria anni '80"
+    },
+    "sagittarius": {
+      "intro": "Venere in Sagittario si veste per un altrove. Suede, foulard di seta e tasche abbastanza profonde per un passaporto.",
+      "silhouettes": "Sahariane · Pantaloni ampi · Stivali da equitazione",
+      "eras": "Viaggi anni '70 · Riviera anni '60"
+    },
+    "capricorn": {
+      "intro": "Venere in Capricorno investe nella struttura. Lana d'archivio, colli alti e un'autorità silenziosa che sopravvive alle stagioni.",
+      "silhouettes": "Cappotti strutturati · Gonne a tubino · Guanti",
+      "eras": "Sartoria anni '40 · Minimalismo anni '90"
+    },
+    "aquarius": {
+      "intro": "Venere in Acquario indossa l'idea di domani di ieri. Metallici, geometrie e una distanza fredda che nessuno può copiare.",
+      "silhouettes": "Abiti a trapezio · Cappotti geometrici · Stivali bianchi",
+      "eras": "Space age anni '60 · Y2K"
+    },
+    "pisces": {
+      "intro": "Venere in Pesci si veste come l'acqua. Strati trasparenti, colori nebbiosi e tessuti che continuano a muoversi quando ti fermi.",
+      "silhouettes": "Abiti a strati · Slip in sbieco · Maniche fluttuanti",
+      "eras": "Chiffon anni '30 · Romanticismo anni '70"
+    }
+  },
+  "Journal": {
+    "metaTitle": "Il Venusian Journal",
+    "kicker": "The Venusian Journal",
+    "title1": "Leggi il cielo,",
+    "title2": "poi il guardaroba.",
+    "lead": "Transiti, archivi e le storie dietro ai capi. Nuove lettere a ogni ingresso di Venere.",
+    "soon": "Articolo completo in arrivo",
+    "tags": {
+      "Transit": "Transito",
+      "Archive": "Archivio",
+      "Elements": "Elementi",
+      "Style": "Stile",
+      "Care": "Cura",
+      "Sourcing": "Ricerca"
+    }
+  },
+  "Drops": {
+    "metaTitle": "Venus Transit Drops",
+    "kicker": "Venus Transit Drops",
+    "title1": "Capsule tagliate",
+    "title2": "per il nuovo cielo.",
+    "lead": "Ogni volta che Venere cambia segno si apre una piccola capsule. L'accesso anticipato va prima a chi è nata con Venere in quel segno.",
+    "opens": "Apertura",
+    "next": "Prossimo drop",
+    "then": "Poi",
+    "notify": "Unisciti alla lista",
+    "countdown": "Apre tra"
+  },
+  "Atelier": {
+    "metaTitle": "L'Atelier",
+    "kicker": "L'Atelier",
+    "title1": "Dove ogni capo",
+    "title2": "si legge due volte.",
+    "lead": "Una volta per la sua storia, una per il cielo a cui appartiene. Il nostro atelier di Cracovia ispeziona, data, ripara e archivia ogni 1 of 1 prima di proporlo.",
+    "steps": [
+      {
+        "title": "Ricerca",
+        "text": "Archivi, collezioni e mercanti tra Parigi, Milano, Londra e Anversa. Compriamo solo ciò che terremmo."
+      },
+      {
+        "title": "Ispezione",
+        "text": "Tessuto, cuciture, etichette e fodera vengono controllati e datati. Ogni difetto è dichiarato nella scheda."
+      },
+      {
+        "title": "Riparazione",
+        "text": "Riparazioni a mano con fili e bottoni d'epoca. Non si cambia nulla oltre ciò che serve al capo."
+      },
+      {
+        "title": "Archivio",
+        "text": "Vaporizzato, avvolto in carta velina acid-free con la sua scheda d'archivio, poi abbinato alla Venere per cui è nato."
+      }
+    ]
   }
 }

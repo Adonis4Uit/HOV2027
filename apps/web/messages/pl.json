@@ -12,7 +12,8 @@
     "bag": "Koszyk",
     "close": "Zamknij menu",
     "calculator": "Oblicz swoją Wenus",
-    "menuNote": "Vintage 1 of 1 · czytane z Twojego nieba"
+    "menuNote": "Vintage 1 of 1 · czytane z Twojego nieba",
+    "view": "Zobacz"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -86,7 +87,36 @@
       "Satyna Y2K",
       "Sztuczne futro",
       "Czytaj niebo"
-    ]
+    ],
+    "heroMore": {
+      "title": "Dodaj godzinę i miejsce",
+      "lead": "Opcjonalnie: poznaj dokładnie swój Ascendent i Księżyc. Możesz też zrobić to później.",
+      "time": "Godzina urodzenia",
+      "city": "Miejsce urodzenia",
+      "open": "Otwórz mój pełny paszport",
+      "later": "Później",
+      "placeholder": "Zacznij pisać, np. Kraków",
+      "none": "Nie znaleziono miasta. Spróbuj nazwy angielskiej.",
+      "hint": "Do Ascendentu i strefy czasowej dnia urodzin."
+    },
+    "oracle": {
+      "kicker": "Karta dnia",
+      "title": "Wyciągnij, zanim się ubierzesz",
+      "lead": "Jedna karta dziennie, jedna Wenus do pożyczenia. Odwróć ją i pozwól jej wybrać dla Ciebie rzecz.",
+      "draw": "Odwróć kartę",
+      "again": "Wyciągnij inną",
+      "shop": "Kupuj dla Wenus w znaku {sign}"
+    },
+    "looks": {
+      "kicker": "Dwanaście stylizacji",
+      "drag": "Przeciągnij"
+    },
+    "atelier": {
+      "kicker": "Atelier",
+      "title": "Każda rzecz przechodzi przez nasze ręce",
+      "lead": "Sprawdzona, datowana, ręcznie naprawiona i zarchiwizowana w bibule w Krakowie, zanim do Ciebie trafi.",
+      "cta": "Zajrzyj do Atelier"
+    }
   },
   "Footer": {
     "newsletterTitle": "Listy od Wenus, przy każdym tranzycie.",
@@ -304,5 +334,196 @@
     "capricorn": "Koziorożca",
     "aquarius": "Wodnika",
     "pisces": "Ryb"
+  },
+  "Shop": {
+    "metaTitle": "Butik · Vintage 1 of 1",
+    "kicker": "Butik",
+    "title1": "Każda rzecz,",
+    "title2": "tylko raz.",
+    "lead": "Vintage i couture wybrane w archiwach całej Europy, każde czytane z nieba. Gdy znajdzie właścicielkę, trafia do Archiwum sprzedanych.",
+    "filters": "Filtry",
+    "all": "Wszystkie",
+    "category": "Kategoria",
+    "era": "Epoka",
+    "venus": "Wenus",
+    "size": "Rozmiar",
+    "sort": "Sortuj",
+    "sortNew": "Nowości",
+    "sortAsc": "Cena rosnąco",
+    "sortDesc": "Cena malejąco",
+    "results": "{n, plural, one {# rzecz} few {# rzeczy} many {# rzeczy} other {# rzeczy}}",
+    "clear": "Wyczyść",
+    "empty": "Na razie nic nie pasuje. Nowe rzeczy przychodzą z każdym tranzytem.",
+    "close": "Pokaż rzeczy",
+    "categories": {
+      "dresses": "Sukienki",
+      "coats": "Płaszcze",
+      "tailoring": "Krawiectwo",
+      "tops": "Topy",
+      "knitwear": "Dzianina",
+      "accessories": "Dodatki"
+    },
+    "oneOfOne": "1 of 1",
+    "forVenus": "Dla Wenus w znaku {sign}",
+    "new": "Nowość",
+    "sold": "Sprzedane",
+    "soldArchive": "Archiwum sprzedanych",
+    "soldLead": "Rzeczy, które znalazły swoją Wenus.",
+    "product": {
+      "reserve": "Zarezerwuj",
+      "reserveNote": "Zakupy ruszą wraz z otwarciem butiku. Rezerwacja trzyma rzecz przez 48 godzin.",
+      "resonates": "Dlaczego rezonuje",
+      "details": "Szczegóły",
+      "fabric": "Tkanina",
+      "color": "Kolor",
+      "condition": "Stan",
+      "measurements": "Wymiary",
+      "era": "Epoka",
+      "origin": "Pochodzenie",
+      "care": "Pielęgnacja",
+      "careText": "Tylko profesjonalne czyszczenie chemiczne. Przechowywane w bezkwasowej bibule w naszym atelier w Krakowie.",
+      "shipping": "Dostawa i zwroty",
+      "shippingText": "Ubezpieczona dostawa w Polsce i UE w 2–5 dni, w ozdobnym opakowaniu. Zwroty do 14 dni.",
+      "authenticity": "Autentyczność",
+      "authenticityText": "Sprawdzone i datowane przez nasze atelier. Każda rzecz ma swoją kartę archiwalną.",
+      "related": "Również dla Wenus w znaku {sign}",
+      "back": "Wróć do butiku",
+      "photosSoon": "Zdjęcia wkrótce",
+      "venusIn": "Wenus w znaku {sign}"
+    }
+  },
+  "Guide": {
+    "metaTitle": "Przewodnik Wenus · Dwanaście Wenus, dwanaście garderób",
+    "kicker": "Przewodnik Wenus",
+    "title1": "Dwanaście Wenus,",
+    "title2": "dwanaście garderób.",
+    "lead": "Słońce to to, kim jesteś. Wenus to to, co kochasz nosić. Znajdź swoją, a potem przeczytaj jej garderobę: tkaniny, sylwetki, epoki i rzeczy, którym nie umie się oprzeć.",
+    "calc": "Znajdź swoją Wenus",
+    "chapter": "Rozdział {n} z XII",
+    "wardrobe": "Garderoba",
+    "silhouettes": "Sylwetki",
+    "eras": "Epoki do upolowania",
+    "oracle": "Karta wyroczni",
+    "oracleLead": "Wyciągnij ją, gdy ubierasz się na coś ważnego.",
+    "shopSign": "Rzeczy dla Wenus w znaku {sign}",
+    "next": "Dalej",
+    "prev": "Wstecz",
+    "element": "Żywioł",
+    "allSigns": "Wszystkie dwanaście Wenus"
+  },
+  "GuideSigns": {
+    "aries": {
+      "intro": "Wenus w Baranie chce przybyć pierwsza. Ubranie to deklaracja, nigdy przeprosiny: czyste linie, mocne ramiona, czerwień, która coś znaczy.",
+      "silhouettes": "Mocne ramiona · Proste spodnie · Krótkie marynarki",
+      "eras": "Paryskie krawiectwo lat 80. · Mod lat 60."
+    },
+    "taurus": {
+      "intro": "Wenus w Byku wybiera dłońmi. Ciężar, ciepło i złoto, które za dwadzieścia lat wciąż będzie kochane.",
+      "silhouettes": "Długie płaszcze · Miękka objętość · Kopertowe dzianiny",
+      "eras": "Włoska dzianina lat 70. · Minimalizm lat 90."
+    },
+    "gemini": {
+      "intro": "Wenus w Bliźniętach ubiera się do rozmowy. Wzory, apaszki i dwa nastroje w jednym stroju to nie niezdecydowanie, to dowcip.",
+      "silhouettes": "Sukienki koszulowe · Krótkie żakiety · Warstwy apaszek",
+      "eras": "Graficzne wzory lat 60. · Y2K"
+    },
+    "cancer": {
+      "intro": "Wenus w Raku nosi pamięć. Miękkość jest zbroją: jasny jedwab, perły i rzeczy, które mają już swoją historię.",
+      "silhouettes": "Bluzki kopertowe · Sukienki halkowe · Miękkie kardigany",
+      "eras": "Skos lat 30. · Halki lat 90."
+    },
+    "leo": {
+      "intro": "Wenus w Lwie stworzono do światła. Złoto, objętość i długi tren: sala ma zauważyć, zanim się odezwiesz.",
+      "silhouettes": "Suknie z trenem · Peleryny · Wyraziste kołnierze",
+      "eras": "Disco lat 70. · Couture lat 80."
+    },
+    "virgo": {
+      "intro": "Wenus w Pannie znajduje przyjemność w precyzji. Idealne szwy, uczciwy len, właściwy guzik we właściwym miejscu.",
+      "silhouettes": "Sukienki koszulowe · Proste garnitury · Plisowane spódnice",
+      "eras": "Antwerpia lat 90. · Sukienki dzienne lat 50."
+    },
+    "libra": {
+      "intro": "Wenus w Wadze ubiera się w równowadze. Proporcje couture, miękki kolor i jeden idealny detal, który wszystko spina.",
+      "silhouettes": "Dopasowane gorsety · Rozkloszowane spódnice · Długie rękawiczki",
+      "eras": "Couture lat 50. · Koktajl lat 80."
+    },
+    "scorpio": {
+      "intro": "Wenus w Skorpionie odsłania się powoli. Skóra, czarna koronka i struktura: kontrola na zewnątrz, żar pod spodem.",
+      "silhouettes": "Gorsety · Długie skórzane płaszcze · Wysokie kołnierze",
+      "eras": "Mediolan lat 90. · Gorseciarstwo lat 80."
+    },
+    "sagittarius": {
+      "intro": "Wenus w Strzelcu ubiera się na gdzie indziej. Zamsz, jedwabne apaszki i kieszenie dość głębokie na paszport.",
+      "silhouettes": "Kurtki safari · Szerokie spodnie · Oficerki",
+      "eras": "Podróże lat 70. · Riwiera lat 60."
+    },
+    "capricorn": {
+      "intro": "Wenus w Koziorożcu inwestuje w strukturę. Archiwalna wełna, wysokie kołnierze i cichy autorytet, który przetrwa każdy sezon.",
+      "silhouettes": "Strukturalne płaszcze · Ołówkowe spódnice · Rękawiczki",
+      "eras": "Krawiectwo lat 40. · Minimalizm lat 90."
+    },
+    "aquarius": {
+      "intro": "Wenus w Wodniku nosi wczorajszą wizję jutra. Metaliczne tkaniny, geometria i chłodny dystans, którego nikt nie skopiuje.",
+      "silhouettes": "Sukienki trapezowe · Geometryczne płaszcze · Białe kozaki",
+      "eras": "Space age lat 60. · Y2K"
+    },
+    "pisces": {
+      "intro": "Wenus w Rybach ubiera się jak woda. Przejrzyste warstwy, mglisty kolor i tkanina, która płynie dalej, gdy się zatrzymasz.",
+      "silhouettes": "Warstwowe suknie · Halki ze skosu · Zwiewne rękawy",
+      "eras": "Szyfon lat 30. · Romantyzm lat 70."
+    }
+  },
+  "Journal": {
+    "metaTitle": "Journal Wenus",
+    "kicker": "The Venusian Journal",
+    "title1": "Czytaj niebo,",
+    "title2": "potem garderobę.",
+    "lead": "Tranzyty, archiwa i historie stojące za rzeczami. Nowe listy przy każdym wejściu Wenus w znak.",
+    "soon": "Pełny tekst wkrótce",
+    "tags": {
+      "Transit": "Tranzyt",
+      "Archive": "Archiwum",
+      "Elements": "Żywioły",
+      "Style": "Styl",
+      "Care": "Pielęgnacja",
+      "Sourcing": "Poszukiwania"
+    }
+  },
+  "Drops": {
+    "metaTitle": "Venus Transit Drops",
+    "kicker": "Venus Transit Drops",
+    "title1": "Kapsuły skrojone",
+    "title2": "na nowe niebo.",
+    "lead": "Za każdym razem, gdy Wenus zmienia znak, otwiera się mała kapsuła. Wcześniejszy dostęp najpierw dla osób z Wenus w tym znaku.",
+    "opens": "Otwarcie",
+    "next": "Najbliższy drop",
+    "then": "Potem",
+    "notify": "Dołącz do listy",
+    "countdown": "Otwarcie za"
+  },
+  "Atelier": {
+    "metaTitle": "Atelier",
+    "kicker": "Atelier",
+    "title1": "Gdzie każdą rzecz",
+    "title2": "czytamy dwa razy.",
+    "lead": "Raz dla jej historii, raz dla nieba, do którego należy. Nasze krakowskie atelier sprawdza, datuje, naprawia i archiwizuje każde 1 of 1, zanim trafi do sprzedaży.",
+    "steps": [
+      {
+        "title": "Poszukiwania",
+        "text": "Archiwa, kolekcje i antykwariusze w Paryżu, Mediolanie, Londynie i Antwerpii. Kupujemy tylko to, co sami byśmy zatrzymały."
+      },
+      {
+        "title": "Inspekcja",
+        "text": "Sprawdzamy i datujemy tkaninę, szwy, metki i podszewkę. Każda wada jest opisana w ofercie."
+      },
+      {
+        "title": "Naprawa",
+        "text": "Ręczne naprawy nićmi i guzikami z epoki. Nie zmieniamy niczego ponad to, czego rzecz potrzebuje."
+      },
+      {
+        "title": "Archiwum",
+        "text": "Odparowana, owinięta w bezkwasową bibułę i opatrzona kartą archiwalną, a potem dopasowana do Wenus, dla której powstała."
+      }
+    ]
   }
 }

@@ -12,10 +12,12 @@ export function Placeholder({
   tone = "ink",
   className,
   label,
+  children,
 }: {
   tone?: keyof typeof tones;
   className?: string;
   label?: string;
+  children?: React.ReactNode;
 }) {
   return (
     <div className={cn("relative overflow-hidden bg-gradient-to-b", tones[tone], className)}>
@@ -25,6 +27,7 @@ export function Placeholder({
           {label}
         </span>
       )}
+      {children}
     </div>
   );
 }

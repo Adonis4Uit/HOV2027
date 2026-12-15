@@ -12,7 +12,8 @@
     "bag": "Bag",
     "close": "Close menu",
     "calculator": "Calculate your Venus",
-    "menuNote": "Vintage 1 of 1 · read against your sky"
+    "menuNote": "Vintage 1 of 1 · read against your sky",
+    "view": "View"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -86,7 +87,36 @@
       "Y2K satin",
       "Faux fur",
       "Read the sky"
-    ]
+    ],
+    "heroMore": {
+      "title": "Add time and place",
+      "lead": "Optional: reveal your Ascendant and Moon with precision. You can also do it later.",
+      "time": "Time of birth",
+      "city": "City of birth",
+      "open": "Open my full passport",
+      "later": "Later",
+      "placeholder": "Start typing, e.g. Kraków",
+      "none": "No city found. Try the English name.",
+      "hint": "For the Ascendant and the time zone of your birth day."
+    },
+    "oracle": {
+      "kicker": "Card of the day",
+      "title": "Draw before you dress",
+      "lead": "One card a day, one Venus to borrow. Turn it, then let it choose a piece for you.",
+      "draw": "Turn the card",
+      "again": "Draw another",
+      "shop": "Shop for Venus in {sign}"
+    },
+    "looks": {
+      "kicker": "The twelve looks",
+      "drag": "Drag"
+    },
+    "atelier": {
+      "kicker": "The Atelier",
+      "title": "Every piece passes through our hands",
+      "lead": "Inspected, dated, repaired by hand and archived in tissue in Kraków before it reaches you.",
+      "cta": "Inside the Atelier"
+    }
   },
   "Footer": {
     "newsletterTitle": "Letters from Venus, at every transit.",
@@ -304,5 +334,196 @@
     "capricorn": "Capricorn",
     "aquarius": "Aquarius",
     "pisces": "Pisces"
+  },
+  "Shop": {
+    "metaTitle": "The boutique · Vintage 1 of 1",
+    "kicker": "The boutique",
+    "title1": "Every piece,",
+    "title2": "only once.",
+    "lead": "Vintage and couture chosen in archives across Europe, each one read against the sky. When it is gone, it goes to the Sold Archive.",
+    "filters": "Filters",
+    "all": "All",
+    "category": "Category",
+    "era": "Era",
+    "venus": "Venus",
+    "size": "Size",
+    "sort": "Sort",
+    "sortNew": "New in",
+    "sortAsc": "Price, low to high",
+    "sortDesc": "Price, high to low",
+    "results": "{n, plural, one {# piece} few {# pieces} many {# pieces} other {# pieces}}",
+    "clear": "Clear all",
+    "empty": "Nothing matches yet. New pieces arrive at every transit.",
+    "close": "Show pieces",
+    "categories": {
+      "dresses": "Dresses",
+      "coats": "Coats",
+      "tailoring": "Tailoring",
+      "tops": "Tops",
+      "knitwear": "Knitwear",
+      "accessories": "Accessories"
+    },
+    "oneOfOne": "1 of 1",
+    "forVenus": "For Venus in {sign}",
+    "new": "New",
+    "sold": "Sold",
+    "soldArchive": "The Sold Archive",
+    "soldLead": "Pieces that found their Venus.",
+    "product": {
+      "reserve": "Reserve this piece",
+      "reserveNote": "Checkout opens with the boutique launch. Reserving holds the piece for 48 hours.",
+      "resonates": "Why it resonates",
+      "details": "Details",
+      "fabric": "Fabric",
+      "color": "Colour",
+      "condition": "Condition",
+      "measurements": "Measurements",
+      "era": "Era",
+      "origin": "Origin",
+      "care": "Care",
+      "careText": "Professional dry clean only. Stored in acid-free tissue in our Kraków atelier.",
+      "shipping": "Shipping & returns",
+      "shippingText": "Insured delivery across Poland and the EU in 2 to 5 days, gift-wrapped. Returns within 14 days.",
+      "authenticity": "Authenticity",
+      "authenticityText": "Inspected and dated by our atelier. Every piece ships with its archive card.",
+      "related": "Also for Venus in {sign}",
+      "back": "Back to the boutique",
+      "photosSoon": "Photos coming soon",
+      "venusIn": "Venus in {sign}"
+    }
+  },
+  "Guide": {
+    "metaTitle": "The Venus guide · Twelve Venuses, twelve wardrobes",
+    "kicker": "The Venus guide",
+    "title1": "Twelve Venuses,",
+    "title2": "twelve wardrobes.",
+    "lead": "Your Sun is who you are. Your Venus is what you love to wear. Find yours, then read its wardrobe: fabrics, silhouettes, eras and the pieces it cannot resist.",
+    "calc": "Find your Venus",
+    "chapter": "Chapter {n} of XII",
+    "wardrobe": "The wardrobe",
+    "silhouettes": "Silhouettes",
+    "eras": "Eras to hunt",
+    "oracle": "The oracle card",
+    "oracleLead": "Draw it when you dress for something that matters.",
+    "shopSign": "Pieces for Venus in {sign}",
+    "next": "Next",
+    "prev": "Previous",
+    "element": "Element",
+    "allSigns": "All twelve Venuses"
+  },
+  "GuideSigns": {
+    "aries": {
+      "intro": "Venus in Aries wants to arrive first. Clothes are a declaration, never an apology: clean lines, strong shoulders, a red that means it.",
+      "silhouettes": "Sharp shoulders · Straight trousers · Short jackets",
+      "eras": "1980s Paris tailoring · 1960s mod"
+    },
+    "taurus": {
+      "intro": "Venus in Taurus chooses with the hands. Weight, warmth and gold that will still be loved in twenty years.",
+      "silhouettes": "Long coats · Soft volume · Wrapped knits",
+      "eras": "1970s Italian knitwear · 1990s minimalism"
+    },
+    "gemini": {
+      "intro": "Venus in Gemini dresses for conversation. Prints, scarves and two moods in one outfit are not indecision: they are wit.",
+      "silhouettes": "Shirt dresses · Cropped jackets · Layered scarves",
+      "eras": "1960s graphic prints · Y2K"
+    },
+    "cancer": {
+      "intro": "Venus in Cancer wears memory. Softness is armour: pale silk, pearls and pieces that already have a story.",
+      "silhouettes": "Wrap tops · Slip dresses · Soft cardigans",
+      "eras": "1930s bias cut · 1990s slip dresses"
+    },
+    "leo": {
+      "intro": "Venus in Leo was made to be lit. Gold, volume and a long train: the room should notice before you speak.",
+      "silhouettes": "Gowns with trains · Capes · Statement collars",
+      "eras": "1970s disco · 1980s couture"
+    },
+    "virgo": {
+      "intro": "Venus in Virgo finds pleasure in precision. Perfect seams, honest linen, the right button in the right place.",
+      "silhouettes": "Shirt dresses · Straight suits · Pleated skirts",
+      "eras": "1990s Antwerp · 1950s day dresses"
+    },
+    "libra": {
+      "intro": "Venus in Libra dresses in balance. Couture proportions, soft colour and one perfect detail that ties it together.",
+      "silhouettes": "Fitted bodices · Full skirts · Opera gloves",
+      "eras": "1950s couture · 1980s cocktail"
+    },
+    "scorpio": {
+      "intro": "Venus in Scorpio reveals slowly. Leather, black lace and structure: control on the outside, heat underneath.",
+      "silhouettes": "Corsets · Long leather coats · High necks",
+      "eras": "1990s Milan · 1980s corsetry"
+    },
+    "sagittarius": {
+      "intro": "Venus in Sagittarius dresses for somewhere else. Suede, silk scarves and pockets deep enough for a passport.",
+      "silhouettes": "Safari jackets · Wide trousers · Riding boots",
+      "eras": "1970s travel · 1960s riviera"
+    },
+    "capricorn": {
+      "intro": "Venus in Capricorn invests in structure. Archive wool, high collars and quiet authority that outlives every season.",
+      "silhouettes": "Structured coats · Pencil skirts · Gloves",
+      "eras": "1940s tailoring · 1990s minimalism"
+    },
+    "aquarius": {
+      "intro": "Venus in Aquarius wears yesterday's idea of tomorrow. Metallics, geometry and a cool distance nobody can copy.",
+      "silhouettes": "Shift dresses · Geometric coats · White boots",
+      "eras": "1960s space age · Y2K"
+    },
+    "pisces": {
+      "intro": "Venus in Pisces dresses like water. Sheer layers, misty colour and fabric that keeps moving after you stop.",
+      "silhouettes": "Layered gowns · Bias-cut slips · Floating sleeves",
+      "eras": "1930s chiffon · 1970s romanticism"
+    }
+  },
+  "Journal": {
+    "metaTitle": "The Venusian Journal",
+    "kicker": "The Venusian Journal",
+    "title1": "Read the sky,",
+    "title2": "then the wardrobe.",
+    "lead": "Transits, archives and the stories behind the pieces. New letters at every Venus ingress.",
+    "soon": "Full story coming soon",
+    "tags": {
+      "Transit": "Transit",
+      "Archive": "Archive",
+      "Elements": "Elements",
+      "Style": "Style",
+      "Care": "Care",
+      "Sourcing": "Sourcing"
+    }
+  },
+  "Drops": {
+    "metaTitle": "Venus Transit Drops",
+    "kicker": "Venus Transit Drops",
+    "title1": "Capsules cut",
+    "title2": "for the new sky.",
+    "lead": "Every time Venus changes sign, a small capsule opens. Early access goes first to those born with Venus in that sign.",
+    "opens": "Opens",
+    "next": "Next drop",
+    "then": "Then",
+    "notify": "Join the list",
+    "countdown": "Opens in"
+  },
+  "Atelier": {
+    "metaTitle": "The Atelier",
+    "kicker": "The Atelier",
+    "title1": "Where every piece",
+    "title2": "is read twice.",
+    "lead": "Once for its history, once for the sky it belongs to. Our atelier in Kraków inspects, dates, repairs and archives every 1 of 1 before it is offered.",
+    "steps": [
+      {
+        "title": "Sourcing",
+        "text": "Archives, estates and dealers across Paris, Milan, London and Antwerp. We buy only what we would keep."
+      },
+      {
+        "title": "Inspection",
+        "text": "Fabric, seams, labels and lining are checked and dated. Every flaw is named in the listing."
+      },
+      {
+        "title": "Repair",
+        "text": "Hand repairs with period-correct thread and buttons. Nothing is altered beyond what the piece needs."
+      },
+      {
+        "title": "Archive",
+        "text": "Steamed, wrapped in acid-free tissue and given its archive card, then matched to the Venus it was made for."
+      }
+    ]
   }
 }

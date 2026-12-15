@@ -1,0 +1,184 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Icon, ZODIAC_ICONS, type IconName } from "@/components/icons/Icon";
+import { ProductCard } from "@/components/ui/ProductCard";
+import { Placeholder } from "@/components/ui/Placeholder";
+import { Link } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
+import { CATALOG, forSign, productBySlug } from "@/lib/catalog";
+import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
+import { GUIDE_LOOKS } from "@/lib/imagery";
+import { PRODUCT_IMAGES } from "@/lib/media";
+
+export function generateStaticParams() {
+  return routing.locales.flatMap((locale) => CATALOG.map((p) => ({ locale, slug: p.slug })));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const p = productBySlug(slug);
+  return p ? { title: `${p.title} · ${p.year} · House of Venus`, description: p.note } : {};
+}
+
+export default async function ProductPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+  const p = productBySlug(slug);
+  if (!p) notFound();
+  const t = await getTranslations("Shop");
+  const tg = await getTranslations("Guide");
+  const tStyle = await getTranslations("Style");
+  const { signs, signsIn } = await signNames();
+  const labels = await productCardLabels();
+  const pln = priceFormatter(locale, "PLN");
+  const eur = priceFormatter(locale, "EUR");
+  const sign = p.venus[0]!;
+  const image = PRODUCT_IMAGES[p.slug];
+  const related = forSign(sign).filter((r) => r.slug !== p.slug).slice(0, 4);
+
+  const details: [string, string][] = [
+    [t("product.fabric"), p.fabric],
+    [t("product.color"), p.color],
+    [t("product.condition"), p.condition],
+    [t("product.measurements"), p.measurements],
+    [t("product.era"), `${p.year} · ${p.era}`],
+    [t("product.origin"), `${p.maker}, ${p.origin}`],
+  ];
+  const promises: [IconName, string, string][] = [
+    ["shield", t("product.authenticity"), t("product.authenticityText")],
+    ["truck", t("product.shipping"), t("product.shippingText")],
+    ["star", t("product.care"), t("product.careText")],
+  ];
+
+  return (
+    <>
+      <nav className="mx-auto max-w-[1440px] px-6 pt-8">
+        <Link href="/shop" className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase hover:text-ink">
+          ← {t("product.back")}
+        </Link>
+      </nav>
+      <article className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-12 px-6 pt-8">
+        <div className="col-span-12 lg:col-span-7">
+          <div className="relative overflow-hidden" data-reveal="curtain">
+            {image ? (
+              <div className="relative aspect-[3/4] bg-[#0C0B0D]" data-cursor="view">
+                <Image src={image} alt={p.title} fill preload placeholder="blur" sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
+              </div>
+            ) : (
+              <Placeholder tone={p.tone} className="aspect-[3/4]">
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 text-white/85">
+                  <Icon name={ZODIAC_ICONS[sign]} className="h-16 w-16 opacity-70" />
+                  <p className="font-display text-4xl italic">{p.title}</p>
+                  <p className="font-mono text-[10px] tracking-[0.3em] uppercase opacity-60">{t("product.photosSoon")}</p>
+                </div>
+              </Placeholder>
+            )}
+            <span className="absolute top-4 left-4 bg-bg/90 px-3 py-1.5 font-mono text-[10px] tracking-[0.24em] text-ink uppercase">
+              {p.sold ? t("sold") : t("oneOfOne")}
+            </span>
+          </div>
+        </div>
+
+        <div className="col-span-12 lg:col-span-5">
+          <div className="lg:sticky lg:top-[calc(var(--hov-header-h)+2rem)]">
+            <p className="hov-rise text-[11px] tracking-[0.28em] text-muted uppercase">
+              {p.era} · {p.maker} · {p.size}
+            </p>
+            <h1 className="mt-4 font-display text-[clamp(2.6rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.02em]">
+              <span className="hov-mask"><span>{p.title}</span></span>
+            </h1>
+            <p className="hov-rise mt-6 flex items-baseline gap-4 [animation-delay:200ms]">
+              <span className={p.sold ? "font-mono text-xl text-muted line-through" : "font-mono text-xl"}>{pln.format(p.price)}</span>
+              <span className="font-mono text-xs text-muted">≈ {eur.format(p.priceEur)}</span>
+            </p>
+
+            <div className="hov-rise mt-8 flex flex-wrap gap-2 [animation-delay:280ms]">
+              {p.venus.map((s) => (
+                <Link key={s} href={`/venus/${s}`} className="flex items-center gap-2 border border-hairline px-3 py-2 text-[11px] tracking-[0.18em] uppercase transition-colors hover:border-gold">
+                  <Icon name={ZODIAC_ICONS[s]} className="h-4 w-4 text-gold" />
+                  {t("product.venusIn", { sign: signsIn[s] })}
+                </Link>
+              ))}
+            </div>
+
+            <div className="hov-rise mt-10 border-l border-gold pl-6 [animation-delay:340ms]">
+              <p className="text-[11px] tracking-[0.28em] text-muted uppercase">{t("product.resonates")}</p>
+              <p className="mt-3 font-display text-2xl leading-snug italic">{p.note}</p>
+            </div>
+
+            {!p.sold && (
+              <div className="hov-rise mt-10 [animation-delay:400ms]">
+                <button
+                  type="button"
+                  data-magnetic
+                  className="inline-flex h-14 w-full items-center justify-center gap-3 bg-ink text-[11px] font-medium tracking-[0.28em] text-bg uppercase transition-colors duration-500 hover:bg-plum dark:hover:bg-gold"
+                >
+                  <Icon name="bag" className="h-4 w-4" />
+                  {t("product.reserve")}
+                </button>
+                <p className="mt-3 text-xs leading-relaxed text-muted">{t("product.reserveNote")}</p>
+              </div>
+            )}
+
+            <dl className="mt-10 border-t border-hairline">
+              {details.map(([k, v]) => (
+                <div key={k} className="grid grid-cols-[8rem_1fr] gap-4 border-b border-hairline py-3 text-sm">
+                  <dt className="text-[11px] tracking-[0.2em] text-muted uppercase">{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-8 grid gap-3">
+              {promises.map(([icon, title, text]) => (
+                <details key={title} className="group border border-hairline px-4 py-3">
+                  <summary className="flex cursor-pointer list-none items-center gap-3 text-[11px] tracking-[0.24em] uppercase">
+                    <Icon name={icon} className="h-4 w-4 text-gold" />
+                    {title}
+                    <Icon name="plus" className="ml-auto h-4 w-4 transition-transform group-open:rotate-45" />
+                  </summary>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{text}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </article>
+
+      {/* The sign behind the piece. */}
+      <section className="mt-28 bg-[#0C0B0D] text-[#EDE6DA]">
+        <Link href={`/venus/${sign}`} className="group mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-6 px-6 py-16 md:py-24" data-cursor="view">
+          <div className="relative col-span-12 aspect-[4/5] overflow-hidden md:col-span-4" data-reveal="curtain">
+            <Image src={GUIDE_LOOKS[sign]!} alt="" fill placeholder="blur" sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-[1600ms] ease-[var(--hov-ease)] group-hover:scale-105" />
+          </div>
+          <div className="col-span-12 md:col-span-7 md:col-start-6">
+            <Icon name={ZODIAC_ICONS[sign]} className="h-10 w-10 text-[#C9A46A]" />
+            <p className="mt-6 text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{tg("kicker")}</p>
+            <h2 className="mt-4 font-display text-[clamp(2.6rem,6vw,5.5rem)] leading-[0.92]" data-reveal="mask">
+              {tStyle(`${sign}.archetype`)}
+            </h2>
+            <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-[#EDE6DA]/70">{tStyle(`${sign}.essence`)}</p>
+            <p className="mt-8 inline-flex items-center gap-3 border-b border-[#C9A46A] pb-1 text-[11px] tracking-[0.28em] uppercase transition-[gap] group-hover:gap-5">
+              {signs[sign]} <Icon name="arrow" className="h-4 w-4" />
+            </p>
+          </div>
+        </Link>
+      </section>
+
+      {related.length > 0 && (
+        <section className="mx-auto max-w-[1440px] px-6 pt-24">
+          <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-none" data-reveal="mask">
+            {t("product.related", { sign: signsIn[sign] })}
+          </h2>
+          <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-14 lg:grid-cols-4">
+            {related.map((r) => (
+              <ProductCard key={r.slug} product={r} price={pln.format(r.price)} signsIn={signsIn} labels={labels} />
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  );
+}

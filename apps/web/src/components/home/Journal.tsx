@@ -14,7 +14,7 @@ export async function Journal() {
     <section className="mx-auto max-w-[1440px] px-6 pt-32">
       <SectionHead kicker={t("kicker")} title={t("title")} href="/journal" cta={t("cta")} />
       <div className="grid gap-x-6 gap-y-14 md:grid-cols-3">
-        {journal.map((a, i) => (
+        {journal.slice(0, 3).map((a, i) => (
           <Link key={a.slug} href={`/journal/${a.slug}`} className="group">
             {JOURNAL_IMAGES[a.slug] ? (
               <div className="relative aspect-[4/5] overflow-hidden bg-[#0C0B0D]">

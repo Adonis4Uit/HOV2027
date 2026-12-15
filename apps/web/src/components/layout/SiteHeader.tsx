@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { Logo } from "@/components/brand/Logo";
 import { Link } from "@/i18n/navigation";
 import { CurrencySwitch } from "./CurrencySwitch";
 import { LocaleSwitch } from "./LocaleSwitch";
@@ -8,11 +9,11 @@ import { ThemeToggle } from "./ThemeToggle";
 export async function SiteHeader() {
   const t = await getTranslations("Nav");
   const nav = [
-    { href: "/shop", label: t("shop") },
-    { href: "/venus", label: t("venus") },
-    { href: "/drops", label: t("drops") },
-    { href: "/atelier", label: t("atelier") },
-    { href: "/journal", label: t("journal") },
+    { href: "/shop", label: t("shop"), icon: "shop" as const },
+    { href: "/venus", label: t("venus"), icon: "venus" as const },
+    { href: "/drops", label: t("drops"), icon: "drops" as const },
+    { href: "/atelier", label: t("atelier"), icon: "atelier" as const },
+    { href: "/journal", label: t("journal"), icon: "journal" as const },
   ];
   return (
     <header className="sticky top-0 z-50 border-b border-hairline bg-bg/85 backdrop-blur-md">
@@ -21,8 +22,8 @@ export async function SiteHeader() {
           <MobileMenu
             items={nav}
             secondary={[
-              { href: "/calculator", label: t("calculator") },
-              { href: "/account", label: t("account") },
+              { href: "/calculator", label: t("calculator"), icon: "calculator" },
+              { href: "/account", label: t("account"), icon: "account" },
             ]}
             label={t("menu")}
             closeLabel={t("close")}
@@ -41,8 +42,8 @@ export async function SiteHeader() {
           </nav>
         </div>
 
-        <Link href="/" className="text-center font-display text-[17px] leading-none tracking-[0.14em] whitespace-nowrap uppercase sm:text-[22px] sm:tracking-[0.18em] md:text-[26px]">
-          House of Venus
+        <Link href="/" aria-label="House of Venus" className="group block transition-opacity hover:opacity-80">
+          <Logo className="h-[34px] w-auto sm:h-[40px]" />
         </Link>
 
         <div className="flex items-center justify-end gap-3 sm:gap-5">

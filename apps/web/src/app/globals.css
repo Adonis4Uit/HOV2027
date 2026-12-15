@@ -69,3 +69,47 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .hov-mask > *, .hov-marquee, .hov-fade { animation: none !important; }
 }
+
+/* ——— Motion system (MotionRoot adds .js and toggles .is-in) ——— */
+.js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 1.1s var(--hov-ease), transform 1.2s var(--hov-ease), clip-path 1.4s var(--hov-ease); transition-delay: var(--rd, 0ms); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+/* Images open like a curtain and settle from a slight zoom. */
+.js [data-reveal="curtain"] { opacity: 1; transform: none; clip-path: inset(100% 0 0 0); }
+.js [data-reveal="curtain"] img { transform: scale(1.18); transition: transform 1.8s var(--hov-ease); transition-delay: var(--rd, 0ms); }
+.js [data-reveal="curtain"].is-in { clip-path: inset(0 0 0 0); }
+.js [data-reveal="curtain"].is-in img { transform: scale(1); }
+/* Large type rises out of its own baseline. */
+.js [data-reveal="mask"] { opacity: 1; transform: none; clip-path: inset(0 0 100% 0); translate: 0 0.35em; transition: clip-path 1.3s var(--hov-ease), translate 1.3s var(--hov-ease); transition-delay: var(--rd, 0ms); }
+.js [data-reveal="mask"].is-in { clip-path: inset(0 0 -0.2em 0); translate: 0 0; }
+/* Children enter one after another. */
+.js [data-stagger] > * { opacity: 0; transform: translateY(22px); transition: opacity 1s var(--hov-ease), transform 1.1s var(--hov-ease); transition-delay: calc(var(--i, 0) * 70ms); }
+.js [data-stagger].is-in > * { opacity: 1; transform: none; }
+.hov-reveal-up { }
+
+/* Page enter, on every navigation (template.tsx remounts). */
+@keyframes hov-page-in { from { opacity: 0; transform: translateY(14px); } }
+.hov-page { animation: hov-page-in .9s var(--hov-ease) both; }
+
+/* Custom cursor (fine pointers only). */
+.hov-cursor-on, .hov-cursor-on a, .hov-cursor-on button { cursor: none; }
+.hov-cursor-on input, .hov-cursor-on textarea, .hov-cursor-on select { cursor: auto; }
+.hov-cursor { position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none; mix-blend-mode: difference; color: #EDE6DA; }
+.hov-cursor__dot { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: currentColor; }
+.hov-cursor__ring { position: absolute; width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1px solid currentColor; border-radius: 50%; transition: width .45s var(--hov-ease), height .45s var(--hov-ease), margin .45s var(--hov-ease), background-color .45s, opacity .3s; display: grid; place-items: center; }
+.hov-cursor[data-state="link"] .hov-cursor__ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+.hov-cursor[data-state="view"] .hov-cursor__ring { width: 96px; height: 96px; margin: -48px 0 0 -48px; background: currentColor; }
+.hov-cursor[data-state="view"] .hov-cursor__dot { opacity: 0; }
+.hov-cursor__label { font: 500 10px/1 var(--font-sans); letter-spacing: .28em; text-transform: uppercase; color: #0C0B0D; opacity: 0; transition: opacity .3s; }
+.hov-cursor[data-state="view"] .hov-cursor__label { opacity: 1; }
+
+/* First-visit intro: the mini logo rises, then the curtain lifts. */
+@keyframes hov-intro-mark { 0% { clip-path: inset(100% 0 0 0); transform: translateY(12px); } 55%, 100% { clip-path: inset(0); transform: none; } }
+@keyframes hov-intro-lift { to { transform: translateY(-100%); } }
+.hov-intro { position: fixed; inset: 0; z-index: 90; background: #0C0B0D; display: grid; place-items: center; animation: hov-intro-lift 1s var(--hov-ease) 1.25s both; }
+.hov-intro__mark { animation: hov-intro-mark 1.2s var(--hov-ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal], .js [data-reveal] img, .js [data-stagger] > * { opacity: 1 !important; transform: none !important; clip-path: none !important; translate: none !important; transition: none !important; }
+  .hov-page, .hov-intro, .hov-intro__mark { animation: none !important; }
+  .hov-intro { display: none; }
+}
