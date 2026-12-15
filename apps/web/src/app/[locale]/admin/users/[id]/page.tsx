@@ -1,0 +1,152 @@
+import type { Sign } from "@hov/astro/zodiac";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { CustomerNotes } from "@/components/admin/CustomerNotes";
+import { NoAccess } from "@/components/admin/NoAccess";
+import { Card, PageHead } from "@/components/admin/ui";
+import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
+import { Link } from "@/i18n/navigation";
+import { getAdmin } from "@/lib/admin";
+
+const L = {
+  pl: { back: "Użytkownicy", profile: "Profil", astro: "Profil astralny", orders: "Zamówienia", readings: "Odczyty", charts: "Zapisane daty", referral: "Polecenia", spent: "Wydane", avg: "Średnie zamówienie", joined: "Dołączyła", lang: "Język", phone: "Telefon", newsletter: "Newsletter", address: "Adres", none: "Brak", code: "Kod polecający", friends: "Polecone osoby", referredBy: "Polecona przez", notes: "Notatki zespołu", save: "Zapisz", placeholder: "Rozmiary, preferencje, rozmowy, przymiarki… (widoczne tylko dla zespołu)", tags: "Tagi", mail: "Napisz e-mail", wishlist: "Ulubione", discount: "rabat" },
+  en: { back: "Users", profile: "Profile", astro: "Astral profile", orders: "Orders", readings: "Readings", charts: "Saved dates", referral: "Referrals", spent: "Spent", avg: "Average order", joined: "Joined", lang: "Language", phone: "Phone", newsletter: "Newsletter", address: "Address", none: "None", code: "Referral code", friends: "People referred", referredBy: "Referred by", notes: "Team notes", save: "Save", placeholder: "Sizes, preferences, conversations, fittings… (team only)", tags: "Tags", mail: "Write an e-mail", wishlist: "Wishlist", discount: "discount" },
+  it: { back: "Utenti", profile: "Profilo", astro: "Profilo astrale", orders: "Ordini", readings: "Letture", charts: "Date salvate", referral: "Inviti", spent: "Speso", avg: "Ordine medio", joined: "Iscritta", lang: "Lingua", phone: "Telefono", newsletter: "Newsletter", address: "Indirizzo", none: "Nessuno", code: "Codice invito", friends: "Persone invitate", referredBy: "Invitata da", notes: "Note del team", save: "Salva", placeholder: "Taglie, preferenze, conversazioni, prove… (solo per il team)", tags: "Tag", mail: "Scrivi un'email", wishlist: "Preferiti", discount: "sconto" },
+};
+
+export const dynamic = "force-dynamic";
+
+/** One customer: profile, sky, orders, readings, saved dates, referrals and private team notes. */
+export default async function AdminUser({ params }: { params: Promise<{ locale: string; id: string }> }) {
+  const { locale, id } = await params;
+  setRequestLocale(locale);
+  const { supabase, d, allowed } = await getAdmin();
+  if (!allowed("users")) return <NoAccess text={d.common.noAccess} />;
+  if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
+  const t = L[(locale in L ? locale : "en") as keyof typeof L];
+  const ts = await getTranslations("Signs");
+  const [{ data: p }, { data: orders }, { data: readings }, { data: charts }, { data: note }, { data: codes }, { data: friends }, { count: wish }] = await Promise.all([
+    supabase.from("profiles").select("*").eq("id", id).maybeSingle(),
+    supabase.from("orders").select("id, number, status, total, currency, discount, discount_code, created_at").eq("user_id", id).order("created_at", { ascending: false }),
+    supabase.from("readings").select("id, number, kind, status, price, currency, created_at").eq("user_id", id).order("created_at", { ascending: false }),
+    supabase.from("saved_charts").select("id, label, relation, birth_date, venus_sign, sun_sign").eq("user_id", id).order("created_at", { ascending: false }),
+    supabase.from("customer_notes").select("notes, tags").eq("user_id", id).maybeSingle(),
+    supabase.from("discount_codes").select("code, uses, source, value").or(`owner_id.eq.${id},only_user.eq.${id}`),
+    supabase.from("profiles").select("id, full_name, email").eq("referred_by", id),
+    supabase.from("wishlist").select("product_id", { count: "exact", head: true }).eq("user_id", id),
+  ]);
+  if (!p) notFound();
+  const { data: referrer } = p.referred_by ? await supabase.from("profiles").select("id, full_name, email").eq("id", p.referred_by).maybeSingle() : { data: null };
+  const paid = (orders ?? []).filter((o) => !["cancelled", "refunded", "pending"].includes(o.status));
+  const spent = paid.reduce((s, o) => s + Number(o.total) * (o.currency === "EUR" ? 4.3 : 1), 0);
+  const pln = new Intl.NumberFormat(locale, { style: "currency", currency: "PLN", maximumFractionDigits: 0 });
+  const date = (s: string) => new Date(s).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
+  const sign = (s: string | null) => (s ? <span className="inline-flex items-center gap-1.5"><Icon name={ZODIAC_ICONS[s as Sign]} className="h-4 w-4 text-[#B08D57]" />{ts(s as Sign)}</span> : <span className="text-black/40">—</span>);
+  const addr = (p.address ?? {}) as Record<string, string>;
+
+  return (
+    <>
+      <Link href="/admin/users" className="mb-4 inline-block text-xs text-black/50 hover:text-black dark:text-white/50">← {t.back}</Link>
+      <PageHead
+        title={p.full_name || p.email || "—"}
+        lead={`${p.email ?? ""} · ${d.roles[p.role as keyof typeof d.roles] ?? p.role}`}
+        action={p.email ? <a href={`mailto:${p.email}`} className="inline-flex h-10 items-center gap-2 rounded-md border border-black/10 px-4 text-sm hover:bg-black/[0.04] dark:border-white/15"><Icon name="mail" className="h-4 w-4" /> {t.mail}</a> : undefined}
+      />
+
+      <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-5">
+        {[
+          [t.orders, String(orders?.length ?? 0)],
+          [t.spent, pln.format(spent)],
+          [t.avg, paid.length ? pln.format(spent / paid.length) : "—"],
+          [t.readings, String(readings?.length ?? 0)],
+          [t.wishlist, String(wish ?? 0)],
+        ].map(([k, v]) => (
+          <div key={k} className="rounded-xl border border-black/[0.06] bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]">
+            <p className="text-[10px] tracking-[0.14em] text-black/45 uppercase dark:text-white/45">{k}</p>
+            <p className="mt-2 font-display text-3xl leading-none">{v}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="min-w-0 space-y-4">
+          <Card title={t.orders}>
+            {orders?.length ? (
+              <ul className="divide-y divide-black/5 dark:divide-white/10">
+                {orders.map((o) => (
+                  <li key={o.id}>
+                    <Link href={`/admin/orders/${o.id}`} className="flex items-center justify-between gap-3 py-2.5 text-sm hover:text-[#8A6A33]">
+                      <span className="font-mono">HOV-{o.number}</span>
+                      <span className="text-xs text-black/50 dark:text-white/50">{date(o.created_at)}</span>
+                      <span className="rounded-full bg-black/5 px-2 py-0.5 text-[11px] dark:bg-white/10">{d.status[o.status as keyof typeof d.status] ?? o.status}</span>
+                      {o.discount_code && <span className="font-mono text-[11px] text-[#6E2340]">{o.discount_code}</span>}
+                      <span className="ml-auto font-mono">{Number(o.total)} {o.currency}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="text-sm text-black/45">{t.none}</p>}
+          </Card>
+          <Card title={t.readings}>
+            {readings?.length ? (
+              <ul className="divide-y divide-black/5 text-sm dark:divide-white/10">
+                {readings.map((r) => (
+                  <li key={r.id} className="flex items-center justify-between gap-3 py-2.5">
+                    <span className="font-mono">R{r.number}</span><span>{r.kind}</span>
+                    <span className="text-xs text-black/50">{date(r.created_at)}</span>
+                    <span className="rounded-full bg-black/5 px-2 py-0.5 text-[11px] dark:bg-white/10">{r.status}</span>
+                    <span className="ml-auto font-mono">{Number(r.price)} {r.currency}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="text-sm text-black/45">{t.none}</p>}
+          </Card>
+          <Card title={t.charts}>
+            {charts?.length ? (
+              <ul className="grid gap-2 sm:grid-cols-2">
+                {charts.map((c) => (
+                  <li key={c.id} className="rounded-lg border border-black/[0.06] p-3 text-sm dark:border-white/10">
+                    <p className="font-medium">{c.label} <span className="text-xs text-black/45">· {c.relation}</span></p>
+                    <p className="mt-1 flex flex-wrap gap-3 text-xs"><span className="font-mono">{c.birth_date}</span> {sign(c.venus_sign)} {sign(c.sun_sign)}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="text-sm text-black/45">{t.none}</p>}
+          </Card>
+        </div>
+
+        <div className="space-y-4">
+          <CustomerNotes userId={id} initial={{ notes: note?.notes ?? "", tags: note?.tags ?? [] }} labels={{ title: t.notes, save: t.save, saved: d.common.saved, error: d.common.error, placeholder: t.placeholder, tags: t.tags }} />
+          <Card title={t.astro}>
+            <dl className="space-y-2 text-sm">
+              <div className="flex justify-between gap-3"><dt className="text-black/50">Venus</dt><dd>{sign(p.venus_sign)}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-black/50">Sun</dt><dd>{sign(p.sun_sign)}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-black/50">Moon</dt><dd>{sign(p.moon_sign)}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-black/50">Asc.</dt><dd>{sign(p.ascendant_sign)}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-black/50">✦</dt><dd className="font-mono text-xs">{p.birth_date ?? "—"} {p.birth_time ? String(p.birth_time).slice(0, 5) : ""} {p.birth_city_name ?? ""}</dd></div>
+            </dl>
+          </Card>
+          <Card title={t.profile}>
+            <dl className="space-y-2 text-sm">
+              <div className="flex justify-between gap-3"><dt className="text-black/50">{t.joined}</dt><dd>{date(p.created_at)}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-black/50">{t.lang}</dt><dd className="uppercase">{p.locale ?? "—"}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-black/50">{t.phone}</dt><dd>{p.phone || "—"}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-black/50">{t.newsletter}</dt><dd>{p.newsletter ? "✓" : "—"}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-black/50">{t.address}</dt><dd className="text-right text-xs">{[addr.line1, addr.postcode, addr.city, addr.country].filter(Boolean).join(", ") || "—"}</dd></div>
+            </dl>
+          </Card>
+          <Card title={t.referral}>
+            <dl className="space-y-2 text-sm">
+              {(codes ?? []).map((c) => (
+                <div key={c.code} className="flex justify-between gap-3"><dt className="text-black/50">{c.source === "referral" ? t.code : c.source}</dt><dd className="font-mono">{c.code} · {c.uses}×</dd></div>
+              ))}
+              <div className="flex justify-between gap-3"><dt className="text-black/50">{t.friends}</dt><dd>{friends?.length ?? 0}</dd></div>
+              {(friends ?? []).map((f) => <p key={f.id} className="pl-3 text-xs"><Link href={`/admin/users/${f.id}`} className="hover:underline">{f.full_name || f.email}</Link></p>)}
+              {referrer && <div className="flex justify-between gap-3"><dt className="text-black/50">{t.referredBy}</dt><dd><Link href={`/admin/users/${referrer.id}`} className="hover:underline">{referrer.full_name || referrer.email}</Link></dd></div>}
+            </dl>
+          </Card>
+        </div>
+      </div>
+    </>
+  );
+}

@@ -382,3 +382,14 @@ export async function deleteDiscount(id: string): Promise<Result> {
   if (error) return { ok: false, error: error.message };
   return { ok: true };
 }
+
+// Customer notes ------------------
+export async function saveCustomerNote(userId: string, notes: string, tags: string[]): Promise<Result> {
+  const g = await guard("users");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  if (!/^[0-9a-f-]{36}$/.test(userId)) return { ok: false, error: "id" };
+  const clean = [...new Set((tags ?? []).map((x) => str(x, 24).toLowerCase()).filter(Boolean))].slice(0, 12);
+  const { error } = await g.supabase.from("customer_notes").upsert({ user_id: userId, notes: str(notes, 5000), tags: clean, updated_at: new Date().toISOString(), updated_by: g.user.id });
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}

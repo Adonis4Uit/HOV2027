@@ -2,6 +2,8 @@
 import { useMemo, useState, useTransition } from "react";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { setUserRole } from "@/lib/actions/admin";
+import { Link } from "@/i18n/navigation";
+import { CsvButton } from "./CsvButton";
 import { ALL_ROLES } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
 import type { Sign } from "@hov/astro/zodiac";
@@ -40,6 +42,7 @@ export function UsersTable({ users, me, canEdit, d }: { users: U[]; me: string; 
       <div className="rounded-xl border border-black/[0.06] bg-white dark:border-white/10 dark:bg-white/[0.03]">
         <div className="flex items-center justify-between gap-4 border-b border-black/5 p-4 dark:border-white/10">
           <p className="text-xs text-black/50 dark:text-white/50">{canEdit ? msg : d.onlyAdmin}</p>
+          <CsvButton label="CSV" filename="users.csv" rows={list.map((u) => ({ name: u.full_name ?? "", email: u.email, role: u.role, venus: u.venus_sign ?? "", orders: String(u.orders), joined: u.created_at.slice(0, 10) }))} />
           <div className="relative w-72">
             <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-black/40" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={d.search} className={`${inputClass} pl-9`} />
@@ -57,7 +60,7 @@ export function UsersTable({ users, me, canEdit, d }: { users: U[]; me: string; 
                     <div className="flex items-center gap-3">
                       <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#B08D57]/15 font-display text-[#8A6A33]">{(u.full_name || u.email).charAt(0).toUpperCase()}</span>
                       <div className="min-w-0">
-                        <p className="truncate font-medium">{u.full_name || "—"} {u.id === me && <span className="text-xs text-black/40">({d.you})</span>}</p>
+                        <p className="truncate font-medium"><Link href={`/admin/users/${u.id}`} className="hover:text-[#8A6A33] hover:underline">{u.full_name || "—"}</Link> {u.id === me && <span className="text-xs text-black/40">({d.you})</span>}</p>
                         <p className="truncate text-xs text-black/50 dark:text-white/50">{u.email}</p>
                       </div>
                     </div>
