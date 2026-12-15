@@ -12,6 +12,8 @@ const ANGLE = { new: 0, quarter1: 90, full: 180, quarter3: 270 } as const;
 export async function WeekAhead({ events, image, signs }: { events: SkyEvent[]; image?: string; signs: Record<string, string> }) {
   const t = await getTranslations("WeekAhead");
   const tb = await getTranslations("Astrology.bodies");
+  // Polish needs the declined form in "enters / in the sign of": SignsIn has it (same as the name in en/it).
+  const tin = await getTranslations("SignsIn");
   const fmt = await getFormatter();
   return (
     <section className="relative overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
@@ -30,10 +32,10 @@ export async function WeekAhead({ events, image, signs }: { events: SkyEvent[]; 
               )}
               <span className="min-w-0">
                 <span className="block font-mono text-[10px] tracking-[0.18em] text-[#EDE6DA]/50 uppercase">{fmt.dateTime(new Date(e.date), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
-                <span className="mt-1 block font-display text-xl leading-tight">{e.kind === "ingress" ? t("ingress", { body: tb(e.body!), sign: signs[e.sign!] ?? "" }) : t(e.kind)}</span>
+                <span className="mt-1 block font-display text-xl leading-tight">{e.kind === "ingress" ? t("ingress", { body: tb(e.body!), sign: e.sign ? tin(e.sign) : "" }) : t(e.kind)}</span>
                 {e.sign && (
                   <span className="mt-1 flex items-center gap-1.5 text-xs text-[#EDE6DA]/60">
-                    <Icon name={ZODIAC_ICONS[e.sign as Sign]} className="h-3.5 w-3.5 text-[#C9A46A]" /> {e.kind === "ingress" ? t(`tip.${e.body}` as "tip.Venus") : t("inSign", { sign: signs[e.sign] ?? "" })}
+                    <Icon name={ZODIAC_ICONS[e.sign as Sign]} className="h-3.5 w-3.5 text-[#C9A46A]" /> {e.kind === "ingress" ? t(`tip.${e.body}` as "tip.Venus") : t("inSign", { sign: tin(e.sign) })}
                   </span>
                 )}
               </span>

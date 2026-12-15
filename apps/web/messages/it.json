@@ -2278,7 +2278,10 @@
     "igLoad": "Mostra Instagram",
     "igNote": "Caricato da Instagram solo quando premi il pulsante.",
     "igOpen": "Apri su Instagram",
-    "igEmpty": "Aggiungi il link di un post in Admin › Social e comparirà qui, mostrato da Instagram."
+    "igEmpty": "Aggiungi il link di un post in Admin › Social e comparirà qui, mostrato da Instagram.",
+    "igHouseTitle": "Instagram, dalla maison",
+    "igHouseLead": "I nostri ultimi post Instagram, scelti da noi. Scorri e tocca per aprirli su Instagram.",
+    "igView": "Apri"
   },
   "MatrixCompat": {
     "kicker": "Matrice per due",
@@ -3283,5 +3286,153 @@
     "venusIn": "Venere in {sign}",
     "chapter": "Apri il capitolo",
     "pieces": "Capi per questa Venere"
+  },
+  "HovApp": {
+    "metaTitle": "HOV · L'app di Venere",
+    "metaLead": "La tua Venere, il tuo cielo, tarocchi, Matrice del Destino e numerologia, ogni giorno: l'app astrologica di House of Venus.",
+    "name": "App di Venere",
+    "premium": "Premium",
+    "tabs": {
+      "today": "Oggi",
+      "venus": "Venere",
+      "oracle": "Oracolo",
+      "scanner": "Scanner",
+      "me": "Io"
+    },
+    "setup": {
+      "kicker": "Primo passo",
+      "title": "Quando sei nata?",
+      "lead": "Basta la data di nascita per trovare la tua Venere e i tuoi numeri. Ora e città le aggiungi dopo nel profilo, per Luna e ascendente.",
+      "cta": "Leggi il mio cielo",
+      "savedProfile": "Salvato nel tuo profilo astrale.",
+      "savedBrowser": "Solo in questo browser. Accedi per averlo ovunque."
+    },
+    "daily": {
+      "kicker": "La carta del giorno",
+      "turn": "Gira la carta",
+      "title": "Una carta per tutto il giorno",
+      "lead": "Girala quando sei pronta: resta la stessa fino a mezzanotte."
+    },
+    "today": {
+      "greet": {
+        "night": "Buonanotte",
+        "morning": "Buongiorno",
+        "afternoon": "Buon pomeriggio",
+        "evening": "Buonasera"
+      },
+      "venusNow": "Venere nel cielo ora",
+      "retro": "Venere è retrograda: rivedi, ripara, riscopri",
+      "nextSign": "{n, plural, one {Domani} other {Tra # giorni}} entra in {sign}",
+      "openVenus": "Il mondo di Venere",
+      "yourSky": "Il tuo cielo oggi",
+      "pos": {
+        "venus": "Venere",
+        "sun": "Sole",
+        "moon": "Luna"
+      },
+      "wear": "Cosa indossare oggi",
+      "wearLead": "La Luna cammina in {sign}, un segno di {element}.",
+      "yourColours": "I colori della tua Venere ({sign})",
+      "next": "Presto nel cielo",
+      "tools": {
+        "tarot": {
+          "title": "Tarocchi",
+          "text": "Una stesa per il tuo look"
+        },
+        "matrix": {
+          "title": "Matrice del Destino",
+          "text": "22 arcani della tua data"
+        },
+        "numbers": {
+          "title": "Numerologia",
+          "text": "I tuoi numeri e cicli"
+        },
+        "compat": {
+          "title": "Venere × Venere",
+          "text": "Il tuo gusto con qualcuno"
+        },
+        "scanner": {
+          "title": "Scanner",
+          "text": "Quale Venere c'è in questo capo?"
+        },
+        "readings": {
+          "title": "Letture",
+          "text": "Scritte per te, a mano"
+        }
+      }
+    },
+    "venus": {
+      "kicker": "Il mondo di Venere",
+      "title": "Dodici modi di amare la bellezza",
+      "sphereHint": "Trascina il cielo · tocca un segno",
+      "yours": "La tua Venere",
+      "venusIn": "Venere in {sign}",
+      "open": "Apri",
+      "twelve": "I dodici segni di Venere",
+      "back": "Venere",
+      "fabrics": "Tessuti",
+      "signature": "Il capo firma",
+      "chapter": "Il capitolo completo",
+      "pieces": "Capi per questa Venere"
+    },
+    "oracle": {
+      "kicker": "L'oracolo",
+      "title": "Chiedi alle carte e ai numeri",
+      "nav": {
+        "tarot": "Tarocchi",
+        "yesno": "Sì o no",
+        "matrix": "Matrice del Destino",
+        "numbers": "Numerologia"
+      }
+    },
+    "scanner": {
+      "kicker": "Scanner",
+      "title": "Leggi ciò che indossi",
+      "lead": "Fotografa un capo: i suoi colori ti dicono a quale Venere parla. Nulla lascia il tuo telefono.",
+      "soon": "In arrivo",
+      "self": {
+        "title": "Scansiona te stessa",
+        "text": "Una tua foto più il tuo tema: i colori che illuminano il viso, le linee per la tua figura, il modo di Venere di indossarle."
+      },
+      "fitting": {
+        "title": "Il camerino 3D",
+        "text": "Un manichino 3D, donna o uomo, che indossa i capi della maison: giralo, cambia carnagione, guarda come cade un capo."
+      }
+    },
+    "me": {
+      "guest": "Ospite",
+      "guestLead": "I tuoi dati restano in questo browser finché non accedi.",
+      "pos": {
+        "venus": "Venere",
+        "sun": "Sole",
+        "moon": "Luna"
+      },
+      "editProfile": "Modifica profilo astrale",
+      "signOut": "Esci",
+      "join": "Crea un account",
+      "signIn": "Accedi",
+      "premiumKicker": "HOV Premium",
+      "premiumTitle": "Tutto il tuo cielo, sbloccato",
+      "premiumPerks": [
+        "La Matrice del Destino completa, tutti gli undici punti",
+        "Previsioni personali per ogni transito di Venere",
+        "Lo scanner di te stessa e il camerino 3D",
+        "Crediti mensili per letture e render AI"
+      ],
+      "best": "Più conveniente",
+      "plan": {
+        "monthly": "Mensile",
+        "yearly": "Annuale"
+      },
+      "choose": "Scegli",
+      "paymentsSoon": "I pagamenti online aprono a brevissimo (carta, BLIK, Przelewy24). Le letture si possono già ordinare.",
+      "creditsKicker": "Crediti",
+      "creditsTitle": "Pacchetti di crediti",
+      "creditsLead": "I crediti pagano scansioni AI, render sul manichino e letture veloci, senza abbonamento.",
+      "credits": "crediti",
+      "readingsKicker": "Letture",
+      "readingsTitle": "Scritte per te, a mano",
+      "boutique": "La boutique"
+    }
   }
 }

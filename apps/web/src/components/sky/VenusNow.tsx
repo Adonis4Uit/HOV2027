@@ -24,7 +24,7 @@ export async function VenusNow({ v, emblem, signs, signsIn }: { v: V; emblem?: s
         <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("kicker")}</p>
         <p className="mt-2 font-display text-[clamp(2rem,4vw,3.2rem)] leading-[0.95]">{t("title", { sign: signsIn[v.sign] ?? signs[v.sign] ?? v.sign })}</p>
         <p className="mt-3 font-mono text-sm text-muted">{v.degree}° · {t("through", { n: Math.round(v.progress * 100) })}{v.retro ? ` · ${t("retro")}` : ""}</p>
-        {v.next && <p className="mt-3 text-[15px]">{t("next", { sign: signs[v.next.sign] ?? v.next.sign, date: fmt.dateTime(new Date(v.next.date), { day: "numeric", month: "long" }), n: days ?? 0 })}</p>}
+        {v.next && <p className="mt-3 text-[15px]">{t("next", { sign: signsIn[v.next.sign] ?? signs[v.next.sign] ?? v.next.sign, date: fmt.dateTime(new Date(v.next.date), { day: "numeric", month: "long" }), n: days ?? 0 })}</p>}
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{t(`mood.${v.sign}` as "mood.aries")}</p>
       </div>
       <Link href={`/venus/${v.sign}`} className="relative inline-flex h-12 items-center justify-center gap-2 bg-ink px-6 text-[11px] tracking-[0.22em] text-bg uppercase hover:bg-plum">{t("open")} →</Link>

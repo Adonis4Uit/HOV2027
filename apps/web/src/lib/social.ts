@@ -82,8 +82,13 @@ export type SocialSettings = {
   sources: { house: boolean; instagram: boolean; tiktok: boolean };
   /** TikTok's official profile widget on /social (shows the latest videos by itself). */
   tiktokEmbed: boolean;
-  /** Instagram's official profile embed on /social (the latest posts, no Creator account needed). */
+  /** Instagram's official profile embed on /social (kept for older saved settings). */
   instagramEmbed: boolean;
+  /**
+   * The Instagram block on /social: "house" = the posts added by link (cover + caption) as a sideways strip;
+   * "live" = Instagram's official frames, automatic (beta); "off" = hidden. Only one at a time.
+   */
+  instagramMode: "off" | "house" | "live";
   /** Order and switches of the /social page sections. */
   blocks: { key: SocialBlock; visible: boolean }[];
   /** How many previews the home band shows. */
@@ -93,6 +98,7 @@ export const SOCIAL_DEFAULT: SocialSettings = {
   sources: { house: true, instagram: true, tiktok: true },
   tiktokEmbed: true,
   instagramEmbed: true,
+  instagramMode: "house",
   blocks: SOCIAL_BLOCKS.map((key) => ({ key, visible: true })),
   homeCount: 12,
 };
@@ -104,6 +110,7 @@ export function normalizeSocial(v: unknown): SocialSettings {
     sources: { ...SOCIAL_DEFAULT.sources, ...(o.sources ?? {}) },
     tiktokEmbed: typeof o.tiktokEmbed === "boolean" ? o.tiktokEmbed : SOCIAL_DEFAULT.tiktokEmbed,
     instagramEmbed: typeof o.instagramEmbed === "boolean" ? o.instagramEmbed : SOCIAL_DEFAULT.instagramEmbed,
+    instagramMode: o.instagramMode === "off" || o.instagramMode === "live" || o.instagramMode === "house" ? o.instagramMode : SOCIAL_DEFAULT.instagramMode,
     // A section added later lands right after its neighbour in the default order.
     blocks: SOCIAL_DEFAULT.blocks.filter((b) => !seen.has(b.key)).reduce(
       (list, b) => {

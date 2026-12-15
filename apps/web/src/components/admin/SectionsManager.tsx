@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 import { HOME_BLOCK_KEYS, HOME_BLOCK_NEEDS, SECTION_KEYS, SECTION_PATHS, type HomeBlock, type HomeBlockKey, type SectionKey, type Sections, type ZodiacStyle } from "@/lib/sections";
 import { useToast } from "./Toaster";
 import { btnPrimary, Card, inputClass } from "./ui";
-import type { DockItem, FloatDock, Maintenance } from "@/lib/settings";
+import type { AppPlans, DockItem, FloatDock, Maintenance } from "@/lib/settings";
 
 type T3 = { pl: string; en: string; it: string };
 const S: Record<SectionKey, { icon: IconName; name: T3; help: T3; ns?: string; media?: boolean }> = {
@@ -70,9 +70,16 @@ function Switch({ on, onChange, disabled, label }: { on: boolean; onChange: (v: 
   );
 }
 
-export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }: { initial: { sections: Sections; home: HomeBlock[]; zodiacStyle: ZodiacStyle; mobileNav: "bar" | "menu" | "choice"; maintenance: Maintenance; floatDock: FloatDock }; shopEnabled: boolean; savedLabel: string; errorLabel: string }) {
+const APP_L = {
+  pl: { title: "Aplikacja HOV (/hovapp)", lead: "Ceny Premium i pakietów kredytów w PLN (EUR z kursu). Teksty planów: Admin › Teksty › HovApp.", monthly: "Premium miesięcznie (PLN)", yearly: "Premium rocznie (PLN)", packs: "Pakiety kredytów", credits: "kredytów", addPack: "Dodaj pakiet", payments: "Płatności online włączone (dopiero po podłączeniu Stripe / Przelewy24)", save: "Zapisz ceny aplikacji" },
+  en: { title: "HOV app (/hovapp)", lead: "Premium and credit pack prices in PLN (EUR from the rate). Plan texts: Admin › Texts › HovApp.", monthly: "Premium monthly (PLN)", yearly: "Premium yearly (PLN)", packs: "Credit packs", credits: "credits", addPack: "Add pack", payments: "Online payments on (only once Stripe / Przelewy24 are connected)", save: "Save app prices" },
+  it: { title: "App HOV (/hovapp)", lead: "Prezzi di Premium e pacchetti di crediti in PLN (EUR dal cambio). Testi dei piani: Admin › Testi › HovApp.", monthly: "Premium mensile (PLN)", yearly: "Premium annuale (PLN)", packs: "Pacchetti di crediti", credits: "crediti", addPack: "Aggiungi pacchetto", payments: "Pagamenti online attivi (solo dopo aver collegato Stripe / Przelewy24)", save: "Salva i prezzi dell'app" },
+};
+
+export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }: { initial: { sections: Sections; home: HomeBlock[]; zodiacStyle: ZodiacStyle; mobileNav: "bar" | "menu" | "choice"; maintenance: Maintenance; floatDock: FloatDock; appPlans: AppPlans }; shopEnabled: boolean; savedLabel: string; errorLabel: string }) {
   const locale = useLocale() as keyof typeof L;
   const t = L[locale] ?? L.en;
+  const A = APP_L[locale as keyof typeof APP_L] ?? APP_L.en;
   const lang = (locale in L ? locale : "en") as "pl" | "en" | "it";
   const toast = useToast();
   const router = useRouter();
@@ -83,6 +90,7 @@ export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }
   const [mobile, setMobile] = useState(initial.mobileNav);
   const [maint, setMaint] = useState<Maintenance>(initial.maintenance);
   const [dock, setDock] = useState<FloatDock>(initial.floatDock);
+  const [plans, setPlans] = useState<AppPlans>(initial.appPlans);
   const setItem = (i: number, patch: Partial<DockItem>) => setDock((d) => ({ ...d, items: d.items.map((x, j) => (j === i ? { ...x, ...patch } : x)) }));
   const moveItem = (i: number, j: number) =>
     setDock((d) => {
@@ -261,6 +269,31 @@ export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }
           </div>
         </Card>
 
+        <Card title={A.title}>
+          <p className="mb-4 text-xs text-black/50 dark:text-white/50">{A.lead}</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="text-sm">{A.monthly}<input type="number" min={1} step="0.01" value={plans.monthly} onChange={(e) => setPlans({ ...plans, monthly: Number(e.target.value) })} className={inputClass} /></label>
+            <label className="text-sm">{A.yearly}<input type="number" min={1} step="0.01" value={plans.yearly} onChange={(e) => setPlans({ ...plans, yearly: Number(e.target.value) })} className={inputClass} /></label>
+          </div>
+          <p className="mt-4 text-sm font-medium">{A.packs}</p>
+          <ul className="mt-2 space-y-2">
+            {plans.packs.map((p, i) => (
+              <li key={i} className="flex items-center gap-2 text-sm">
+                <input type="number" min={1} value={p.credits} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, credits: Number(e.target.value) } : x)) })} className={cn(inputClass, "w-24")} aria-label={A.credits} />
+                <span>{A.credits} =</span>
+                <input type="number" min={1} step="0.01" value={p.pln} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, pln: Number(e.target.value) } : x)) })} className={cn(inputClass, "w-24")} aria-label="PLN" />
+                <span>PLN</span>
+                <button type="button" onClick={() => setPlans({ ...plans, packs: plans.packs.filter((_, j) => j !== i) })} className="ml-auto text-red-700 hover:underline dark:text-red-300">{t.remove}</button>
+              </li>
+            ))}
+          </ul>
+          {plans.packs.length < 6 && <button type="button" onClick={() => setPlans({ ...plans, packs: [...plans.packs, { credits: 100, pln: 39 }] })} className="mt-2 rounded-md border border-black/10 px-3 py-2 text-sm dark:border-white/15">+ {A.addPack}</button>}
+          <div className="mt-4 flex items-center justify-between gap-3 text-sm">
+            <span>{A.payments}</span>
+            <Switch on={plans.payments} label="payments" onChange={(v) => setPlans({ ...plans, payments: v })} />
+          </div>
+          <button type="button" disabled={pending} onClick={() => save("app_plans", plans, A.title)} className={cn(btnPrimary, "mt-4")}>{A.save}</button>
+        </Card>
         <Card title={t.dock}>
           <p className="mb-4 text-xs text-black/50 dark:text-white/50">{t.dockLead}</p>
           <div className="space-y-3">

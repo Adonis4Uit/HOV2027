@@ -11,6 +11,7 @@ import { getFeed, getSocialSettings, igEmbed, socialProfiles, type SocialBlock }
 import { TikTokLive } from "@/components/social/TikTokLive";
 import { InstagramLive } from "@/components/social/InstagramLive";
 import { Fragment } from "react";
+import { InstagramCarousel } from "@/components/social/InstagramCarousel";
 
 export const revalidate = 300;
 
@@ -56,7 +57,11 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
         </section>
       ) : null,
     liveIg:
-      cfg.instagramEmbed && cfg.sources.instagram && insta ? (
+      cfg.instagramMode === "house" && insta && posts.some((p) => p.network === "instagram" && p.image) ? (
+        <section className="mx-auto max-w-[1440px] px-6 pt-10 md:pt-14">
+          <InstagramCarousel posts={posts.filter((p) => p.network === "instagram" && p.image)} handle={insta.handle} url={insta.url} labels={{ title: t("igHouseTitle"), lead: t("igHouseLead"), open: t("igOpen"), view: t("igView") }} />
+        </section>
+      ) : cfg.instagramMode === "live" && cfg.sources.instagram && insta ? (
         <section className="mx-auto max-w-[1440px] px-6 pt-10 md:pt-14">
           <InstagramLive handle={insta.handle} url={insta.url} embeds={posts.map((p) => igEmbed(p)).filter((x): x is string => !!x)} labels={{ title: t("igTitle"), lead: t("igLead"), load: t("igLoad"), note: t("igNote"), open: t("igOpen"), empty: t("igEmpty") }} />
         </section>

@@ -7,6 +7,8 @@ import type { Sign } from "@hov/astro/zodiac";
 export async function IngressTimeline({ list, signs }: { list: Ingress[]; signs: Record<string, string> }) {
   const t = await getTranslations("Ingress");
   const tb = await getTranslations("Astrology.bodies");
+  // Polish needs the declined form in "enters / in the sign of": SignsIn has it (same as the name in en/it).
+  const tin = await getTranslations("SignsIn");
   const fmt = await getFormatter();
   const now = Date.now();
   return (
@@ -21,7 +23,7 @@ export async function IngressTimeline({ list, signs }: { list: Ingress[]; signs:
             <li key={`${i.body}${i.date}`} className="relative w-56 shrink-0 snap-start" style={{ ["--i" as string]: k }}>
               <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-gold bg-bg font-display text-2xl text-gold shadow-[0_10px_30px_-12px_rgba(201,164,106,.8)]">{BODY_GLYPH[i.body]}</span>
               <p className="mt-4 font-mono text-[11px] tracking-[0.14em] text-muted uppercase">{fmt.dateTime(new Date(i.date), { day: "numeric", month: "short", year: "numeric" })}</p>
-              <p className="mt-1 font-display text-xl leading-tight">{t("enters", { body: tb(i.body), sign: signs[i.sign] ?? i.sign })}</p>
+              <p className="mt-1 font-display text-xl leading-tight">{t("enters", { body: tb(i.body), sign: tin(i.sign) })}</p>
               <p className="mt-2 flex items-center gap-2 text-sm text-muted"><Icon name={ZODIAC_ICONS[i.sign as Sign]} className="h-4 w-4 text-gold" /> {days === 0 ? t("today") : t("inDays", { n: days })}</p>
             </li>
           );

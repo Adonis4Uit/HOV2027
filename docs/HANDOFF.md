@@ -340,3 +340,22 @@ At the end of every session update this file + push, and send the owner an Itali
     - 3D mannequin try-on page (name to choose; also inside /hovapp): HYBRID — interactive 3D mannequin (male/female,
       skin/colour variants, rotate, poses) + photorealistic AI renders of each piece worn, generated in admin from the
       packshots when a piece is uploaded (Higgsfield, cheap models first; visitors don't spend credits).
+- Session 7b (15/12 21:00) — /hovapp v1 + Instagram block modes:
+  - `/[locale]/hovapp` (outside the (site) group: own dark shell `components/hovapp/AppShell.tsx`, starfield canvas,
+    5 tabs Today / Venus / Oracle / Scanner / Me). Screens: `hovapp/page.tsx` (TodayView: Venus orb + Venus now, your sky
+    from `/api/chart` via `useMyChart`, birth setup, card of the day with flip, what to wear, next in the sky, tools),
+    `hovapp/venus` (Armillary with `signBase="/hovapp/venus"`, MyVenus, 12 emblem cards, VenusCompat),
+    `hovapp/venus/[sign]`, `hovapp/oracle` (tarot spread + CardSheet, Yes/No, Matrix, Numerology),
+    `hovapp/scanner` (colour scanner + "coming": self scanner, 3D fitting room), `hovapp/me` (profile, Premium plans,
+    credit packs, readings, language, boutique). Texts: namespace `HovApp` (pl/en/it).
+  - Prices: settings `app_plans` (`AppPlans`, Admin › Sections › "HOV app"): monthly, yearly, credit packs, switch
+    "payments" (keep off until Stripe/Przelewy24 are connected; buttons are disabled meanwhile).
+  - Owner (21:08): the app must be EN + PL (IT optional) and its own world: on the web it may use the HOV account, but
+    as an APK its users/saves must live in their own tables in the same Supabase (e.g. `app_*` tables or an `app`
+    schema), synced with the site. Not built yet — next step for the app's data layer.
+  - Social: Instagram block mode (`social.instagramMode`: house | live | off, radio in Admin › Social). "house" =
+    `components/social/InstagramCarousel.tsx` (posts added by link with cover + caption, sideways strip). Admin post
+    cards are draggable only with a mouse (long-press paste works on phones).
+  - Owner (21:06) wants next: admin posts list with view modes (large / thumbnails / details) and touch drag to reorder;
+    TikTok "house" strip like Instagram (posts added by link, video preview) and a full-screen viewer that plays the
+    TikTok/Instagram embed for both strips.

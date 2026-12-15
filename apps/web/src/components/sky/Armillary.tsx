@@ -36,7 +36,7 @@ function ecl(lon: number): V3 {
  * It turns by itself; drag or swipe to spin it. A tap on a sign turns it to the front and opens its
  * card (Venus in that sign, its taste and colours, links to its chapter and its pieces). Still for reduced motion.
  */
-export function Armillary({ className, venusLon = 0 }: { className?: string; venusLon?: number }) {
+export function Armillary({ className, venusLon = 0, signBase = "/venus" }: { className?: string; venusLon?: number; signBase?: string }) {
   const host = useRef<HTMLDivElement>(null);
   const back = useRef<HTMLCanvasElement>(null);
   const front = useRef<HTMLCanvasElement>(null);
@@ -321,6 +321,7 @@ export function Armillary({ className, venusLon = 0 }: { className?: string; ven
         createPortal(
           <SignSheet
             i={open}
+            base={signBase}
             venusHere={open === venusSign}
             onClose={() => setOpen(null)}
             onMove={(d) => {
@@ -336,7 +337,7 @@ export function Armillary({ className, venusLon = 0 }: { className?: string; ven
 }
 
 /** The card of a sign opened from the sphere. */
-function SignSheet({ i, venusHere, onClose, onMove }: { i: number; venusHere: boolean; onClose: () => void; onMove: (d: 1 | -1) => void }) {
+function SignSheet({ i, base, venusHere, onClose, onMove }: { i: number; base: string; venusHere: boolean; onClose: () => void; onMove: (d: 1 | -1) => void }) {
   const t = useTranslations("Armillary");
   const ts = useTranslations("Signs");
   const tin = useTranslations("SignsIn");
@@ -375,7 +376,7 @@ function SignSheet({ i, venusHere, onClose, onMove }: { i: number; venusHere: bo
             {PALETTES[sign].map((c) => <span key={c} className="h-8 w-8 rounded-full ring-1 ring-white/20" style={{ background: c }} />)}
           </p>
           <div className="mt-7 grid w-full grid-cols-2 gap-2">
-            <Link href={`/venus/${sign}`} className="inline-flex h-12 items-center justify-center bg-[#EDE6DA] px-4 text-[10px] tracking-[0.22em] text-[#0C0B0D] uppercase hover:bg-[#C9A46A]">{t("chapter")}</Link>
+            <Link href={`${base}/${sign}`} className="inline-flex h-12 items-center justify-center bg-[#EDE6DA] px-4 text-[10px] tracking-[0.22em] text-[#0C0B0D] uppercase hover:bg-[#C9A46A]">{t("chapter")}</Link>
             <Link href={`/shop?venus=${sign}`} className="inline-flex h-12 items-center justify-center border border-white/25 px-4 text-[10px] tracking-[0.22em] uppercase hover:border-[#C9A46A] hover:text-[#C9A46A]">{t("pieces")}</Link>
           </div>
           <div className="mt-5 flex w-full items-center justify-between text-[10px] tracking-[0.22em] text-[#EDE6DA]/60 uppercase">

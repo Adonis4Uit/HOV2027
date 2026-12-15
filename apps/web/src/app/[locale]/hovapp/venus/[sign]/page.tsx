@@ -1,0 +1,63 @@
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
+import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
+import { Decans } from "@/components/venus/Decans";
+import { VenusVisit } from "@/components/venus/VenusVisit";
+import { Link } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
+import { signNames } from "@/lib/i18n-helpers";
+import { getSiteImages } from "@/lib/site-media";
+import { PALETTES } from "@/lib/style";
+
+export const revalidate = 3600;
+export function generateStaticParams() {
+  return routing.locales.flatMap((locale) => SIGNS.map((sign) => ({ locale, sign })));
+}
+
+/** HOV app › Venus in a sign: the emblem, the taste, colours, fabrics, signature, her next visit and the decans. */
+export default async function AppSign({ params }: { params: Promise<{ locale: string; sign: string }> }) {
+  const { locale, sign } = await params;
+  setRequestLocale(locale);
+  if (!(SIGNS as readonly string[]).includes(sign)) notFound();
+  const s = sign as Sign;
+  const [t, tst, te, imgs, { signs, signsIn }] = await Promise.all([getTranslations("HovApp.venus"), getTranslations("Style"), getTranslations("Shop.element"), getSiteImages(), signNames()]);
+  const i = SIGNS.indexOf(s);
+  const prev = SIGNS[(i + 11) % 12]!, next = SIGNS[(i + 1) % 12]!;
+  return (
+    <div className="space-y-8">
+      <Link href="/hovapp/venus" className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 px-4 text-[10px] tracking-[0.2em] uppercase">← {t("back")}</Link>
+      <header className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,rgba(122,30,78,.45),rgba(20,10,26,.75))] p-6 text-center">
+        <span className="relative mx-auto block h-40 w-40 overflow-hidden rounded-full shadow-[0_0_60px_rgba(196,80,150,.45)] ring-1 ring-[#C9A46A]/60">
+          <Image src={imgs.emblems[s]!} alt="" fill preload sizes="160px" className="object-cover" />
+        </span>
+        <p className="mt-6 flex items-center justify-center gap-2 text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase"><Icon name={ZODIAC_ICONS[s]} className="h-4 w-4" /> {signs[s]} · {te(ELEMENT_OF[s])}</p>
+        <h1 className="mt-2 font-display text-[clamp(2.4rem,9vw,3.8rem)] leading-[0.95]">{t("venusIn", { sign: signsIn[s] ?? s })}</h1>
+        <p className="mt-2 font-display text-xl text-[#EDE6DA]/75 italic">{tst(`${s}.archetype`)}</p>
+        <p className="mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-[#EDE6DA]/80">“{tst(`${s}.essence`)}”</p>
+        <p className="mt-6 flex justify-center gap-3">{PALETTES[s].map((c) => <span key={c} className="h-11 w-11 rounded-full ring-1 ring-white/20 shadow-[0_8px_24px_-8px_rgba(0,0,0,.8)]" style={{ background: c }} />)}</p>
+      </header>
+      <section className="grid gap-3 sm:grid-cols-2">
+        <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+          <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("fabrics")}</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-[#EDE6DA]/85">{tst(`${s}.fabrics`)}</p>
+        </div>
+        <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+          <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("signature")}</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-[#EDE6DA]/85">{tst(`${s}.signature`)}</p>
+        </div>
+      </section>
+      <VenusVisit sign={s} signIn={signsIn[s] ?? s} />
+      <Decans sign={s} />
+      <div className="grid grid-cols-2 gap-3">
+        <Link href={`/venus/${s}`} className="flex h-12 items-center justify-center rounded-2xl bg-[#EDE6DA] text-[10px] tracking-[0.22em] text-[#0C0B0D] uppercase">{t("chapter")}</Link>
+        <Link href={`/shop?venus=${s}`} className="flex h-12 items-center justify-center rounded-2xl border border-white/20 text-[10px] tracking-[0.22em] uppercase">{t("pieces")}</Link>
+      </div>
+      <nav className="flex items-center justify-between text-[10px] tracking-[0.22em] uppercase">
+        <Link href={`/hovapp/venus/${prev}`} className="flex h-11 items-center gap-2 rounded-full border border-white/15 px-4">← {signs[prev]}</Link>
+        <Link href={`/hovapp/venus/${next}`} className="flex h-11 items-center gap-2 rounded-full border border-white/15 px-4">{signs[next]} →</Link>
+      </nav>
+    </div>
+  );
+}

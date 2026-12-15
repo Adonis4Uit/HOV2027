@@ -12,6 +12,15 @@ export type Contact = { email: string; phone: string; address: string; instagram
 export type Fx = { mode: "auto" | "manual"; eur_pln: number; source: string; updated_at: string | null };
 export type Maintenance = { enabled: boolean; pl?: string; en?: string; it?: string };
 export type DockItem = { href: string; icon: string; label: { pl: string; en: string; it: string } };
+/** Prices of the HOV app (/hovapp): Premium subscription and credit packs, in PLN (EUR from the rate). */
+export type AppPlans = { monthly: number; yearly: number; packs: { credits: number; pln: number }[]; payments: boolean };
+export const APP_PLANS_DEFAULT: AppPlans = { monthly: 29, yearly: 249, packs: [{ credits: 50, pln: 19 }, { credits: 150, pln: 49 }, { credits: 400, pln: 119 }], payments: false };
+export function normalizeAppPlans(v: unknown): AppPlans {
+  const d = (v ?? {}) as Partial<AppPlans>;
+  const n = (x: unknown, f: number) => (Number.isFinite(Number(x)) && Number(x) > 0 ? Math.round(Number(x) * 100) / 100 : f);
+  const packs = Array.isArray(d.packs) ? d.packs.filter((p) => p && Number(p.credits) > 0 && Number(p.pln) > 0).slice(0, 6).map((p) => ({ credits: Math.round(Number(p.credits)), pln: n(p.pln, 1) })) : APP_PLANS_DEFAULT.packs;
+  return { monthly: n(d.monthly, APP_PLANS_DEFAULT.monthly), yearly: n(d.yearly, APP_PLANS_DEFAULT.yearly), packs: packs.length ? packs : APP_PLANS_DEFAULT.packs, payments: d.payments === true };
+}
 export type FloatDock = { top: boolean; orbit: boolean; install: boolean; items: DockItem[]; /** Arrows on card ribbons on phones too (always on with a mouse). */ ribbonArrows?: boolean };
 export const DOCK_DEFAULT: FloatDock = {
   top: true,
@@ -53,6 +62,7 @@ export type SiteSettings = {
   decksLimit: number;
   /** Floating buttons: back to top and the orbit menu (Admin › Sections). */
   floatDock: FloatDock;
+  appPlans: AppPlans;
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -79,6 +89,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   maintenance: { enabled: false },
   decksLimit: 3,
   floatDock: DOCK_DEFAULT,
+  appPlans: APP_PLANS_DEFAULT,
   contact: { email: "hov@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "https://www.instagram.com/houseofvenus.pl", pinterest: "", tiktok: "https://www.tiktok.com/@houseofvenus.pl", facebook: "https://www.instagram.com/houseofvenus.pl", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
 };
 
@@ -108,6 +119,7 @@ export async function getSettings(): Promise<SiteSettings> {
       decksLimit: Number.isFinite(Number(m.decks_limit)) && m.decks_limit !== undefined ? Math.max(0, Math.min(50, Math.round(Number(m.decks_limit)))) : 3,
       maintenance: { ...((m.maintenance as Maintenance) ?? {}), enabled: (m.maintenance as Maintenance | undefined)?.enabled === true },
       floatDock: normalizeDock(m.float_dock),
+      appPlans: normalizeAppPlans(m.app_plans),
     };
   } catch {
     return DEFAULT_SETTINGS;

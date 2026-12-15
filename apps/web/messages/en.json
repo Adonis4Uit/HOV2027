@@ -2278,7 +2278,10 @@
     "igLoad": "Show Instagram",
     "igNote": "Loaded from Instagram only when you press the button.",
     "igOpen": "Open on Instagram",
-    "igEmpty": "Add the link of a post in Admin › Social and it appears here, drawn by Instagram."
+    "igEmpty": "Add the link of a post in Admin › Social and it appears here, drawn by Instagram.",
+    "igHouseTitle": "Instagram, from the house",
+    "igHouseLead": "Our latest Instagram posts, chosen by us. Slide and tap one to open it on Instagram.",
+    "igView": "Open"
   },
   "MatrixCompat": {
     "kicker": "Matrix for two",
@@ -3283,5 +3286,153 @@
     "venusIn": "Venus in {sign}",
     "chapter": "Open the chapter",
     "pieces": "Pieces for this Venus"
+  },
+  "HovApp": {
+    "metaTitle": "HOV · The Venus app",
+    "metaLead": "Your Venus, your sky, tarot, Destiny Matrix and numerology, every day: the astrology app of House of Venus.",
+    "name": "Venus app",
+    "premium": "Premium",
+    "tabs": {
+      "today": "Today",
+      "venus": "Venus",
+      "oracle": "Oracle",
+      "scanner": "Scanner",
+      "me": "Me"
+    },
+    "setup": {
+      "kicker": "First step",
+      "title": "When were you born?",
+      "lead": "Your date of birth is enough to find your Venus and your numbers. Add the time and city later in your profile for the Moon and the ascendant.",
+      "cta": "Read my sky",
+      "savedProfile": "Saved in your astral profile.",
+      "savedBrowser": "Kept in this browser only. Sign in to keep it everywhere."
+    },
+    "daily": {
+      "kicker": "Card of the day",
+      "turn": "Turn the card",
+      "title": "One card, all day",
+      "lead": "Turn it when you are ready: it stays the same until midnight."
+    },
+    "today": {
+      "greet": {
+        "night": "Good night",
+        "morning": "Good morning",
+        "afternoon": "Good afternoon",
+        "evening": "Good evening"
+      },
+      "venusNow": "Venus in the sky now",
+      "retro": "Venus is retrograde: revisit, mend, rediscover",
+      "nextSign": "{n, plural, one {Tomorrow} other {In # days}} she enters {sign}",
+      "openVenus": "The world of Venus",
+      "yourSky": "Your sky today",
+      "pos": {
+        "venus": "Venus",
+        "sun": "Sun",
+        "moon": "Moon"
+      },
+      "wear": "What to wear today",
+      "wearLead": "The Moon walks in {sign}, a sign of {element}.",
+      "yourColours": "Your Venus colours ({sign})",
+      "next": "Next in the sky",
+      "tools": {
+        "tarot": {
+          "title": "Tarot",
+          "text": "A spread for your look"
+        },
+        "matrix": {
+          "title": "Destiny Matrix",
+          "text": "22 arcana of your date"
+        },
+        "numbers": {
+          "title": "Numerology",
+          "text": "Your numbers and cycles"
+        },
+        "compat": {
+          "title": "Venus × Venus",
+          "text": "Your taste with someone"
+        },
+        "scanner": {
+          "title": "Scanner",
+          "text": "Which Venus is this piece?"
+        },
+        "readings": {
+          "title": "Readings",
+          "text": "Written for you, by hand"
+        }
+      }
+    },
+    "venus": {
+      "kicker": "The world of Venus",
+      "title": "Twelve ways to love beauty",
+      "sphereHint": "Drag the sky · tap a sign",
+      "yours": "Your Venus",
+      "venusIn": "Venus in {sign}",
+      "open": "Open",
+      "twelve": "The twelve Venus signs",
+      "back": "Venus",
+      "fabrics": "Fabrics",
+      "signature": "Signature piece",
+      "chapter": "The full chapter",
+      "pieces": "Pieces for this Venus"
+    },
+    "oracle": {
+      "kicker": "The oracle",
+      "title": "Ask the cards and the numbers",
+      "nav": {
+        "tarot": "Tarot",
+        "yesno": "Yes or no",
+        "matrix": "Destiny Matrix",
+        "numbers": "Numerology"
+      }
+    },
+    "scanner": {
+      "kicker": "Scanners",
+      "title": "Read what you wear",
+      "lead": "Photograph a piece: its colours tell you which Venus it speaks to. Nothing leaves your phone.",
+      "soon": "Coming soon",
+      "self": {
+        "title": "Scan yourself",
+        "text": "A photo of you plus your chart: colours that light your face, lines that suit your figure, the Venus way to dress them."
+      },
+      "fitting": {
+        "title": "The 3D fitting room",
+        "text": "A 3D mannequin, male or female, that wears the house pieces: turn it, change the skin tone, see how a piece falls."
+      }
+    },
+    "me": {
+      "guest": "Guest",
+      "guestLead": "Your data stays in this browser until you sign in.",
+      "pos": {
+        "venus": "Venus",
+        "sun": "Sun",
+        "moon": "Moon"
+      },
+      "editProfile": "Edit astral profile",
+      "signOut": "Sign out",
+      "join": "Create an account",
+      "signIn": "Sign in",
+      "premiumKicker": "HOV Premium",
+      "premiumTitle": "All of your sky, unlocked",
+      "premiumPerks": [
+        "The whole Destiny Matrix, all eleven points",
+        "Personal forecasts for every transit of Venus",
+        "The self scanner and the 3D fitting room",
+        "Monthly credits for readings and AI renders"
+      ],
+      "best": "Best value",
+      "plan": {
+        "monthly": "Monthly",
+        "yearly": "Yearly"
+      },
+      "choose": "Choose",
+      "paymentsSoon": "Online payments open very soon (card, BLIK, Przelewy24). Readings can already be ordered.",
+      "creditsKicker": "Credits",
+      "creditsTitle": "Credit packs",
+      "creditsLead": "Credits pay for AI scans, renders on the mannequin and quick readings, without a subscription.",
+      "credits": "credits",
+      "readingsKicker": "Readings",
+      "readingsTitle": "Written for you, by hand",
+      "boutique": "The boutique"
+    }
   }
 }

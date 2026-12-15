@@ -55,7 +55,11 @@ const T = {
   blocks: { pl: "Kolejność sekcji strony /social", en: "Order of the /social sections", it: "Ordine delle sezioni di /social" },
   bProfiles: { pl: "Profile", en: "Profiles", it: "Profili" },
   bLive: { pl: "TikTok na żywo", en: "Live TikTok", it: "TikTok dal vivo" },
-  bLiveIg: { pl: "Instagram na żywo", en: "Live Instagram", it: "Instagram dal vivo" },
+  bLiveIg: { pl: "Instagram", en: "Instagram", it: "Instagram" },
+  igMode: { pl: "Blok Instagram na /social (tylko jeden naraz)", en: "Instagram block on /social (one at a time)", it: "Blocco Instagram su /social (uno alla volta)" },
+  igModeHouse: { pl: "Posty dodane tutaj linkiem (okładka + opis), jako przesuwany pasek", en: "Posts added here by link (cover + caption), as a sliding strip", it: "Post aggiunti qui con il link (copertina + descrizione), come striscia scorrevole" },
+  igModeLive: { pl: "Instagram na żywo, automatyczny (beta: oficjalne okna Instagrama)", en: "Live Instagram, automatic (beta: Instagram's official frames)", it: "Instagram live automatico (beta: riquadri ufficiali di Instagram)" },
+  igModeOff: { pl: "Ukryty", en: "Hidden", it: "Nascosto" },
   liveIg: { pl: "Instagram na /social: posty dodane linkiem, pokazane oficjalnym oknem Instagrama (bez konta Creator)", en: "Instagram on /social: posts added by link, shown in Instagram's official frame (no Creator account needed)", it: "Instagram su /social: i post aggiunti con il link, mostrati nel riquadro ufficiale di Instagram (senza account Creator)" },
   bFeed: { pl: "Ostatnie posty", en: "Latest posts", it: "Ultimi post" },
   bTag: { pl: "Oznacz nas", en: "Tag us", it: "Taggaci" },
@@ -126,6 +130,9 @@ export function SocialManager({ contact, posts, status, isAdmin, config }: { con
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [posts]);
   const drag = useRef<number | null>(null);
+  // Cards are dragged with a mouse only: on phones a long press must stay free for "Paste" in the captions.
+  const [fine, setFine] = useState(false);
+  useEffect(() => setFine(matchMedia("(pointer: fine)").matches), []);
 
   const call = async (body: Record<string, unknown>) => {
     const { data, error } = await supabaseBrowser().functions.invoke("hov-social", { body });
@@ -214,7 +221,7 @@ export function SocialManager({ contact, posts, status, isAdmin, config }: { con
                 return (
                   <li
                     key={p.id}
-                    draggable={filter === "all"}
+                    draggable={filter === "all" && fine}
                     onDragStart={() => (drag.current = idx)}
                     onDragOver={(e) => e.preventDefault()}
                     onDrop={() => drag.current != null && move(drag.current, idx)}
@@ -242,10 +249,15 @@ export function SocialManager({ contact, posts, status, isAdmin, config }: { con
               <input type="checkbox" className="mt-1" checked={cfg.tiktokEmbed} onChange={(e) => saveCfg({ ...cfg, tiktokEmbed: e.target.checked })} />
               <span>{t("live")}</span>
             </label>
-            <label className="flex items-start gap-3">
-              <input type="checkbox" className="mt-1" checked={cfg.instagramEmbed} onChange={(e) => saveCfg({ ...cfg, instagramEmbed: e.target.checked })} />
-              <span>{t("liveIg")}</span>
-            </label>
+            <fieldset className="mt-2 rounded-lg border border-black/10 p-3 dark:border-white/15">
+              <legend className="px-1 text-xs text-black/55 dark:text-white/55">{t("igMode")}</legend>
+              {(["house", "live", "off"] as const).map((m) => (
+                <label key={m} className="flex items-start gap-3 py-1">
+                  <input type="radio" name="igmode" className="mt-1" checked={cfg.instagramMode === m} onChange={() => saveCfg({ ...cfg, instagramMode: m })} />
+                  <span>{t(m === "house" ? "igModeHouse" : m === "live" ? "igModeLive" : "igModeOff")}</span>
+                </label>
+              ))}
+            </fieldset>
           </div>
           <label className="mt-5 block">
             <span className={labelClass}>{t("homeCount")}: {cfg.homeCount}</span>

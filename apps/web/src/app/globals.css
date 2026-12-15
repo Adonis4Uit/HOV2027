@@ -299,3 +299,7 @@ html[data-bottombar] .hov-dock { bottom: calc(5rem + env(safe-area-inset-bottom)
 @keyframes hov-venus-ring { to { transform: rotate(360deg); } }
 @keyframes hov-venus-clouds { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
 @media (prefers-reduced-motion: reduce) { [class*="hov-venus-"] { animation: none !important; } }
+
+/* The HOV app: screens rise softly when a tab changes. */
+@keyframes hov-app-in { from { opacity: 0; transform: translateY(14px) scale(.99); } to { opacity: 1; transform: none; } }
+@keyframes hov-flip-in { from { transform: rotateY(180deg); } to { transform: rotateY(0); } }

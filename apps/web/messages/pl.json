@@ -2278,7 +2278,10 @@
     "igLoad": "Pokaż Instagram",
     "igNote": "Ładowane z Instagrama dopiero po naciśnięciu przycisku.",
     "igOpen": "Otwórz na Instagramie",
-    "igEmpty": "Dodaj link do posta w Admin › Social, a pojawi się tutaj, pokazany przez Instagram."
+    "igEmpty": "Dodaj link do posta w Admin › Social, a pojawi się tutaj, pokazany przez Instagram.",
+    "igHouseTitle": "Instagram, z Domu",
+    "igHouseLead": "Nasze najnowsze posty z Instagrama, wybrane przez nas. Przesuń i dotknij, by otworzyć na Instagramie.",
+    "igView": "Otwórz"
   },
   "MatrixCompat": {
     "kicker": "Matryca dla dwojga",
@@ -3283,5 +3286,153 @@
     "venusIn": "Wenus w znaku {sign}",
     "chapter": "Otwórz rozdział",
     "pieces": "Rzeczy dla tej Wenus"
+  },
+  "HovApp": {
+    "metaTitle": "HOV · Aplikacja Wenus",
+    "metaLead": "Twoja Wenus, Twoje niebo, tarot, Matryca Przeznaczenia i numerologia, każdego dnia: astrologiczna aplikacja House of Venus.",
+    "name": "Aplikacja Wenus",
+    "premium": "Premium",
+    "tabs": {
+      "today": "Dziś",
+      "venus": "Wenus",
+      "oracle": "Wyrocznia",
+      "scanner": "Skaner",
+      "me": "Ja"
+    },
+    "setup": {
+      "kicker": "Pierwszy krok",
+      "title": "Kiedy się urodziłaś?",
+      "lead": "Data urodzenia wystarczy, by znaleźć Twoją Wenus i Twoje liczby. Godzinę i miasto dodasz później w profilu, dla Księżyca i ascendentu.",
+      "cta": "Odczytaj moje niebo",
+      "savedProfile": "Zapisane w Twoim profilu astralnym.",
+      "savedBrowser": "Tylko w tej przeglądarce. Zaloguj się, by mieć to wszędzie."
+    },
+    "daily": {
+      "kicker": "Karta dnia",
+      "turn": "Odwróć kartę",
+      "title": "Jedna karta na cały dzień",
+      "lead": "Odwróć ją, kiedy będziesz gotowa: zostaje ta sama do północy."
+    },
+    "today": {
+      "greet": {
+        "night": "Dobrej nocy",
+        "morning": "Dzień dobry",
+        "afternoon": "Dzień dobry",
+        "evening": "Dobry wieczór"
+      },
+      "venusNow": "Wenus teraz na niebie",
+      "retro": "Wenus w retrogradacji: wracaj, naprawiaj, odkrywaj na nowo",
+      "nextSign": "{n, plural, one {Jutro} few {Za # dni} many {Za # dni} other {Za # dni}} wejdzie w znak {sign}",
+      "openVenus": "Świat Wenus",
+      "yourSky": "Twoje niebo dziś",
+      "pos": {
+        "venus": "Wenus",
+        "sun": "Słońce",
+        "moon": "Księżyc"
+      },
+      "wear": "Co dziś włożyć",
+      "wearLead": "Księżyc idzie w znaku {sign}, znaku żywiołu: {element}.",
+      "yourColours": "Kolory Twojej Wenus (w znaku {sign})",
+      "next": "Wkrótce na niebie",
+      "tools": {
+        "tarot": {
+          "title": "Tarot",
+          "text": "Rozkład dla Twojego looku"
+        },
+        "matrix": {
+          "title": "Matryca Przeznaczenia",
+          "text": "22 arkana Twojej daty"
+        },
+        "numbers": {
+          "title": "Numerologia",
+          "text": "Twoje liczby i cykle"
+        },
+        "compat": {
+          "title": "Wenus × Wenus",
+          "text": "Twój gust z kimś"
+        },
+        "scanner": {
+          "title": "Skaner",
+          "text": "Jaka Wenus jest w tej rzeczy?"
+        },
+        "readings": {
+          "title": "Czytania",
+          "text": "Pisane dla Ciebie, ręcznie"
+        }
+      }
+    },
+    "venus": {
+      "kicker": "Świat Wenus",
+      "title": "Dwanaście sposobów kochania piękna",
+      "sphereHint": "Przeciągnij niebo · dotknij znaku",
+      "yours": "Twoja Wenus",
+      "venusIn": "Wenus w znaku {sign}",
+      "open": "Otwórz",
+      "twelve": "Dwanaście znaków Wenus",
+      "back": "Wenus",
+      "fabrics": "Tkaniny",
+      "signature": "Rzecz-podpis",
+      "chapter": "Cały rozdział",
+      "pieces": "Rzeczy dla tej Wenus"
+    },
+    "oracle": {
+      "kicker": "Wyrocznia",
+      "title": "Zapytaj karty i liczby",
+      "nav": {
+        "tarot": "Tarot",
+        "yesno": "Tak czy nie",
+        "matrix": "Matryca Przeznaczenia",
+        "numbers": "Numerologia"
+      }
+    },
+    "scanner": {
+      "kicker": "Skanery",
+      "title": "Odczytaj to, co nosisz",
+      "lead": "Sfotografuj rzecz: jej kolory powiedzą, do której Wenus mówi. Nic nie opuszcza Twojego telefonu.",
+      "soon": "Wkrótce",
+      "self": {
+        "title": "Zeskanuj siebie",
+        "text": "Twoje zdjęcie i Twój horoskop: kolory, które rozświetlają twarz, linie dla Twojej sylwetki i sposób Wenus, by je nosić."
+      },
+      "fitting": {
+        "title": "Przymierzalnia 3D",
+        "text": "Manekin 3D, kobiecy lub męski, który nosi rzeczy Domu: obracaj go, zmieniaj odcień skóry, zobacz, jak rzecz się układa."
+      }
+    },
+    "me": {
+      "guest": "Gość",
+      "guestLead": "Twoje dane zostają w tej przeglądarce, dopóki się nie zalogujesz.",
+      "pos": {
+        "venus": "Wenus",
+        "sun": "Słońce",
+        "moon": "Księżyc"
+      },
+      "editProfile": "Edytuj profil astralny",
+      "signOut": "Wyloguj",
+      "join": "Załóż konto",
+      "signIn": "Zaloguj się",
+      "premiumKicker": "HOV Premium",
+      "premiumTitle": "Całe Twoje niebo, odblokowane",
+      "premiumPerks": [
+        "Cała Matryca Przeznaczenia, wszystkie jedenaście punktów",
+        "Osobiste prognozy na każdy tranzyt Wenus",
+        "Skaner siebie i przymierzalnia 3D",
+        "Miesięczne kredyty na czytania i wizualizacje AI"
+      ],
+      "best": "Najlepsza cena",
+      "plan": {
+        "monthly": "Miesięcznie",
+        "yearly": "Rocznie"
+      },
+      "choose": "Wybierz",
+      "paymentsSoon": "Płatności online już wkrótce (karta, BLIK, Przelewy24). Czytania można już zamawiać.",
+      "creditsKicker": "Kredyty",
+      "creditsTitle": "Pakiety kredytów",
+      "creditsLead": "Kredyty płacą za skany AI, wizualizacje na manekinie i szybkie czytania, bez abonamentu.",
+      "credits": "kredytów",
+      "readingsKicker": "Czytania",
+      "readingsTitle": "Pisane dla Ciebie, ręcznie",
+      "boutique": "Butik"
+    }
   }
 }
