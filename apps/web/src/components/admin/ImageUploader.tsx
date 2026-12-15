@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { useLocale } from "next-intl";
+import { libraryLabels, MediaLibrary } from "./MediaLibrary";
 
 type Labels = { upload: string; uploading: string; help: string; setCover?: string; dropHere?: string };
 
@@ -18,6 +20,8 @@ export function ImageUploader({ value, onChange, folder, labels, max = 12 }: { v
   const [error, setError] = useState("");
   const [dragFrom, setDragFrom] = useState<number | null>(null);
   const [over, setOver] = useState(false);
+  const [lib, setLib] = useState(false);
+  const libText = libraryLabels(useLocale()).open;
 
   const move = (i: number, j: number) => {
     if (j < 0 || j >= value.length || i === j) return;
@@ -117,7 +121,18 @@ export function ImageUploader({ value, onChange, folder, labels, max = 12 }: { v
             {busy === 0 && labels.dropHere && <span className="hidden text-[10px] leading-snug opacity-70 md:block">{labels.dropHere}</span>}
           </button>
         )}
+        {value.length < max && (
+          <button
+            type="button"
+            onClick={() => setLib(true)}
+            className="flex aspect-[3/4] flex-col items-center justify-center gap-2 rounded-md border border-black/10 bg-black/[0.02] p-3 text-center text-xs text-black/55 transition hover:border-[#B08D57] hover:text-[#8A6A33] dark:border-white/15 dark:text-white/55"
+          >
+            <Icon name="dashboard" className="h-5 w-5" />
+            <span className="font-medium">{libText}</span>
+          </button>
+        )}
       </div>
+      <MediaLibrary open={lib} onClose={() => setLib(false)} multiple={max > 1} onPick={(urls) => onChange([...value, ...urls.filter((u) => !value.includes(u))].slice(0, max))} />
       <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden onChange={(e) => { const fs = Array.from(e.target.files ?? []); e.target.value = ""; void upload(fs); }} />
       {labels.help && <p className="mt-3 text-xs leading-relaxed text-black/50 dark:text-white/50">{labels.help}</p>}
       {error && <p className="mt-2 text-xs text-red-700 dark:text-red-300">{error}</p>}

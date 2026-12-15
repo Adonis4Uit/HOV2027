@@ -1,0 +1,59 @@
+# House of Venus — project reference
+
+Fashion magazine + boutique of 1-of-1 vintage and couture pieces, driven by the natal **Venus**.
+Domain **houseofvenus.pl** (set on the Node site in hPanel on 2026-12-15, DNS propagating);
+test URL https://august-olivedrab-shark-11.hostingersite.com.
+
+## Stack
+- Monorepo pnpm + Turborepo, Node 22. `apps/web`: Next.js 16 (Turbopack, `src/proxy.ts` instead of
+  middleware), React 19, Tailwind 4, next-intl 4 (`pl` default, `en`, `it`, prefix always),
+  next-themes (light default), Lenis. `packages/astro` (`@hov/astro`): `computeChart`, `SIGNS`.
+- Build: `cd apps/web && pnpm build` (runs `scripts/media-manifest.mjs`, `next build`,
+  `scripts/standalone-assets.mjs`). Local run:
+  `PORT=3100 HOSTNAME=127.0.0.1 node .next/standalone/apps/web/server.js` (kill old `next-server`
+  first, a stale server serves an old public folder).
+- Hosting: Hostinger Cloud, auto-deploy from GitHub `Adonis4Uit/hov2027` (now `HOV2027`) branch
+  `main`. Standalone output, `node-linker=hoisted`.
+
+## Supabase (project `kwtphyuywrnlxulanqsd`, eu-west-1)
+URL `https://kwtphyuywrnlxulanqsd.supabase.co`, publishable key in `src/lib/supabase/config.ts`.
+Auth URL config: Site URL `https://houseofvenus.pl`; redirect allow-list must contain
+`https://houseofvenus.pl/**` (and the test domain while DNS propagates).
+
+Tables (all RLS): `profiles` (role, locale, theme, venus…), `site_settings` (key/value JSON:
+shop_enabled, announcement, shipping, reading_prices, payment, contact, payment_methods, fx, nav,
+nav_extra, footer, hero_video), `products` (price PLN, optional price_eur), `product_categories`,
+`wishlist`, `orders`, `order_items`, `readings`, `articles`, `newsletter`, `site_pages`,
+`site_media` (image overrides), `site_messages` (text overrides per locale),
+`site_content` (oracle patches `tarot.N`, `number.N`), `tarot_decks`.
+Functions: `is_admin`, `is_staff`, `has_role`, `place_order`, `set_order_status`,
+`cancel_my_order`, `order_reading`, `admin_stats`, `refresh_fx`/`eur_rate`/`admin_refresh_fx`
+(NBP rate, cron `hov-refresh-fx` every 6 h), `admin_media_list`.
+Roles: customer (Venus User), moderator, editor, shop_manager, astrologer, admin.
+adonis.gagliardi@gmail.com is admin automatically (trigger `handle_new_user`).
+Storage: public bucket `media` (staff upload/update/delete).
+
+## Where things live (apps/web/src)
+- `lib/settings.ts` site settings · `lib/site-structure.ts` nav/footer/payment defaults ·
+  `lib/catalog.ts` products · `lib/categories.ts` · `lib/oracle.ts` (+ `components/matrix/OracleProvider.tsx`)
+  tarot/number overrides and decks · `lib/decks.ts` · `lib/tarot.ts` 22 arcana (n 1–21, 22 = Fool) ·
+  `lib/numbers.ts` · `lib/site-media.ts` editable images · `lib/pages.ts` · `i18n/request.ts`
+  (overlays `site_messages` on `messages/*.json`) · `lib/actions/admin.ts` all dashboard actions ·
+  `lib/admin-i18n.ts` dashboard dictionary (it/en/pl) and `ACCESS` per role.
+- Dashboard `app/[locale]/admin/*`: overview, products (+ editor), categories, orders, readings,
+  users, journal (rich editor), pages, content (texts), oracle (decks, tarot, numbers), media
+  (images), site (site editor: nav, footer, payments, hero video, live preview), newsletter,
+  settings (shop switch, shipping, reading prices, FX, contacts, bank transfer).
+- Image library: `components/admin/MediaLibrary.tsx` (uploads via `admin_media_list` + bundled
+  `lib/bundled-media.json`), used by every `ImageUploader` and by Images.
+- Public: home (hero with video loop `public/media/hero/hero-loop*.mp4`), shop (filters),
+  product, venus guide, calculator, matrix, tarot (reading table), numerology, readings (paid),
+  journal, atelier, drops, account, auth pages, `/shipping` `/privacy` `/terms` `/p/[slug]`.
+- Assets: `public/media/{hero,products,venus,guide,oracle,tarot,decks,emblems,atelier,journal}`,
+  `public/payments/*.svg` (MPL-2.0 `payment-icons`, CC0 `simple-icons`).
+
+## Scripts and helpers (outside the repo, recreate if needed)
+- `docs/decks/fetch_jobs.py` + `docs/decks/higgsfield-jobs.txt`: download Higgsfield results by
+  job id (index: deck×100 + card n; 99 = card back; decks 1 Noir Déco, 2 Atelier Sketch,
+  3 Celeste, 4 Rose Baroque, 5 Angels).
+- Text strings: merge `{"en":{},"pl":{},"it":{}}` into `messages/*.json` (keep the 3 in parity).

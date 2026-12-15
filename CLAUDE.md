@@ -1,0 +1,23 @@
+# House of Venus — rules for every Claude session
+
+Read this file, then `docs/PROJECT.md` (what exists, how it works) and `docs/HANDOFF.md` (what is
+done and what comes next) before touching anything.
+
+## Fundamental rules
+1. **Documentation at the end of every session (mandatory).** Before the session ends, update
+   `docs/HANDOFF.md` (done / in progress / next, with exact file paths, DB tables, job ids) and, if
+   the architecture changed, `docs/PROJECT.md`. Commit and push them. Then write the user a final
+   summary message in Italian that another Claude account could continue from.
+2. Reply to the owner in **Italian**. Every user-facing text on the site and in the dashboard
+   exists in **three languages: Polish (default), English, Italian** — always all three.
+3. **Never commit secrets** (`.env`, tokens, service keys). Only the Supabase *publishable* key is in
+   code (protected by RLS). Server secrets go in Hostinger environment variables.
+4. Use connectors (GitHub, Supabase, Hostinger, Higgsfield, Unsplash), never tokens pasted in chat.
+5. Do not insert users directly into `auth.users` via SQL (blocked as a security bypass).
+6. Product photos for samples: stock (Unsplash), not AI. Editorial / tarot / emblems: Higgsfield.
+7. Don't redraw brand logos by hand; use official files from packages.
+8. Prices: base in PLN; EUR from the NBP rate unless a piece has a manual EUR price.
+9. Everything on the site must be editable from the dashboard (texts, images, menus, footer,
+   pages, oracle, decks, categories, payment marks).
+10. Before pushing: `pnpm build` in `apps/web` must pass (typecheck included). Pushing to `main`
+    deploys automatically to Hostinger in ~1.5 min.

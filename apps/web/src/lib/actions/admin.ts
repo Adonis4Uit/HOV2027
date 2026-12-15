@@ -244,7 +244,7 @@ export async function saveMedia(key: string, url: string | null): Promise<Result
   const g = await guard("media");
   if (!g.ok) return { ok: false, error: "forbidden" };
   if (!/^[a-z0-9_.-]{1,60}$/.test(key)) return { ok: false, error: "key" };
-  if (url && !/^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\//.test(url)) return { ok: false, error: "url" };
+  if (url && !/^(\/media\/|https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/)/.test(url)) return { ok: false, error: "url" };
   const { error } = url
     ? await g.supabase.from("site_media").upsert({ key, url, updated_at: new Date().toISOString() })
     : await g.supabase.from("site_media").delete().eq("key", key);
@@ -321,4 +321,15 @@ export async function deleteDeck(slug: string): Promise<Result> {
   if (error) return { ok: false, error: error.message };
   refresh();
   return { ok: true };
+}
+
+// Media library ------------------
+/** Every image uploaded to the site's storage, newest first (staff only). */
+export async function listMediaLibrary(): Promise<{ ok: true; items: { url: string; name: string; created_at: string }[] } | { ok: false; error: string }> {
+  const { supabase, user, profile } = await getSession();
+  if (!user || !profile || profile.role === "customer") return { ok: false, error: "forbidden" };
+  const { data, error } = await supabase.rpc("admin_media_list", { p_limit: 800 });
+  if (error) return { ok: false, error: error.message };
+  const base = supabase.storage.from("media");
+  return { ok: true, items: (data ?? []).map((r: { name: string; created_at: string }) => ({ name: r.name, created_at: r.created_at, url: base.getPublicUrl(r.name).data.publicUrl })) };
 }

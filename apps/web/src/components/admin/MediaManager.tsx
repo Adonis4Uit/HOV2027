@@ -7,6 +7,8 @@ import { saveMedia } from "@/lib/actions/admin";
 import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { useLocale } from "next-intl";
+import { libraryLabels, MediaLibrary } from "./MediaLibrary";
 
 type Slot = { group: string; key: string; label: string; original: StaticImageData };
 
@@ -42,6 +44,8 @@ function Tile({ slot, url, label, d }: { slot: Slot; url?: string; label: string
   const file = useRef<HTMLInputElement>(null);
   const [pending, start] = useTransition();
   const [err, setErr] = useState("");
+  const [lib, setLib] = useState(false);
+  const libText = libraryLabels(useLocale()).open;
   const src = url || slot.original;
   const upload = (f?: File) => {
     if (!f) return;
@@ -70,6 +74,9 @@ function Tile({ slot, url, label, d }: { slot: Slot; url?: string; label: string
           <button type="button" disabled={pending} onClick={() => file.current?.click()} className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md bg-[#17151A] text-xs text-white disabled:opacity-50 dark:bg-[#C6A15B] dark:text-black">
             <Icon name="upload" className="h-3.5 w-3.5" /> {t.replace}
           </button>
+          <button type="button" disabled={pending} onClick={() => setLib(true)} title={libText} aria-label={libText} className="flex h-8 w-9 items-center justify-center rounded-md border border-black/10 dark:border-white/15">
+            <Icon name="dashboard" className="h-3.5 w-3.5" />
+          </button>
           {url && (
             <button type="button" disabled={pending} onClick={() => start(async () => { await saveMedia(slot.key, null); router.refresh(); })} className="h-8 rounded-md border border-black/10 px-2 text-xs dark:border-white/15">
               {t.reset}
@@ -78,6 +85,7 @@ function Tile({ slot, url, label, d }: { slot: Slot; url?: string; label: string
         </div>
         {err && <p className="text-[11px] text-red-700">{err}</p>}
       </figcaption>
+      <MediaLibrary open={lib} onClose={() => setLib(false)} onPick={(u) => u[0] && start(async () => { const r = await saveMedia(slot.key, u[0]!); if (!r.ok) setErr(r.error); router.refresh(); })} />
       <input ref={file} type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden onChange={(e) => { upload(e.target.files?.[0]); e.target.value = ""; }} />
     </figure>
   );
