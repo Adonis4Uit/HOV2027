@@ -30,8 +30,21 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
   const core = matrix ? arcanum(matrix.core) : null;
   const money = (n: number, c: string) => fmt.number(Number(n), { style: "currency", currency: c, maximumFractionDigits: 0 });
 
+  const staff = profile?.role && profile.role !== "customer";
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+      {staff && (
+        <Link href="/admin" className="group flex flex-col gap-4 bg-ink p-6 text-bg transition-colors hover:bg-plum md:flex-row md:items-center md:justify-between md:p-8 xl:col-span-2">
+          <span className="flex items-center gap-4">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#C6A15B] text-[#C6A15B]"><Icon name="shield" className="h-5 w-5" /></span>
+            <span>
+              <span className="block font-display text-2xl">{t("overview.adminTitle")}</span>
+              <span className="mt-1 block text-sm text-bg/65">{t("overview.adminText")}</span>
+            </span>
+          </span>
+          <span className="flex items-center gap-3 text-[11px] tracking-[0.24em] uppercase">{t("overview.adminCta")} <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+        </Link>
+      )}
       <Panel title={t("overview.astro")} className="xl:col-span-2" action={<Link href="/account/profile" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{birth ? t("edit") : t("overview.setUp")}</Link>}>
         {birth && venus ? (
           <div className="grid grid-cols-1 gap-8 md:grid-cols-[180px_1fr_160px] md:items-center">

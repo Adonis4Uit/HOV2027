@@ -674,7 +674,8 @@
       "readings": "Letture",
       "wishlist": "Preferiti",
       "settings": "Impostazioni",
-      "logout": "Esci"
+      "logout": "Esci",
+      "admin": "Dashboard admin"
     },
     "planets": {
       "sun": "Sole",
@@ -702,7 +703,10 @@
       "readings": "Letture sbloccate",
       "wishlist": "Capi salvati",
       "deepKicker": "Letture approfondite",
-      "deepTitle": "La tua Venere, Matrice e numeri, letti per intero"
+      "deepTitle": "La tua Venere, Matrice e numeri, letti per intero",
+      "adminTitle": "Fai parte del team",
+      "adminText": "Apri lo Studio per gestire capi, ordini, letture, utenti e Journal.",
+      "adminCta": "Apri la dashboard"
     },
     "orders": {
       "empty": "Nessun ordine.",
@@ -1114,5 +1118,25 @@
       "mars": "Marte"
     },
     "reduceNote": "I numeri si riducono sommando le cifre (1990 → {example}), mantenendo i numeri maestri 11, 22 e 33."
+  },
+  "AccountMenu": {
+    "open": "Menu account",
+    "admin": "Dashboard admin",
+    "overview": "Il mio account",
+    "orders": "Ordini",
+    "profile": "Profilo astrale",
+    "readings": "Le mie letture",
+    "wishlist": "Preferiti",
+    "matrix": "La mia Matrice",
+    "settings": "Impostazioni",
+    "logout": "Esci"
+  },
+  "Roles": {
+    "customer": "Venus User",
+    "moderator": "Moderatore",
+    "editor": "Redattore",
+    "shop_manager": "Shop manager",
+    "astrologer": "Astrologa",
+    "admin": "Amministratore"
   }
 }

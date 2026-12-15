@@ -19,10 +19,19 @@ export function AccountNav() {
   const t = useTranslations("Account.nav");
   const path = usePathname();
   const router = useRouter();
-  const { signOut } = useAuth();
+  const { signOut, profile } = useAuth();
+  const staff = !!profile && profile.role !== "customer";
   return (
     <nav className="-mx-6 overflow-x-auto px-6 lg:mx-0 lg:overflow-visible lg:px-0">
       <ul className="flex gap-2 lg:flex-col lg:gap-1">
+        {staff && (
+          <li className="lg:mb-4">
+            <Link href="/admin" className="flex items-center gap-3 bg-ink px-4 py-3 text-[11px] tracking-[0.2em] whitespace-nowrap text-bg uppercase transition-colors hover:bg-plum">
+              <Icon name="shield" className="h-4 w-4 text-[#C6A15B]" />
+              {t("admin")}
+            </Link>
+          </li>
+        )}
         {TABS.map(([href, key, icon]) => {
           const active = href === "/account" ? path === href : path.startsWith(href);
           return (

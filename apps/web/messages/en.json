@@ -674,7 +674,8 @@
       "readings": "Readings",
       "wishlist": "Wishlist",
       "settings": "Settings",
-      "logout": "Sign out"
+      "logout": "Sign out",
+      "admin": "Admin dashboard"
     },
     "planets": {
       "sun": "Sun",
@@ -702,7 +703,10 @@
       "readings": "Unlocked readings",
       "wishlist": "Saved pieces",
       "deepKicker": "Deep readings",
-      "deepTitle": "Your Venus, Matrix and numbers, read in full"
+      "deepTitle": "Your Venus, Matrix and numbers, read in full",
+      "adminTitle": "You are part of the team",
+      "adminText": "Open the Studio to manage pieces, orders, readings, users and the Journal.",
+      "adminCta": "Open the dashboard"
     },
     "orders": {
       "empty": "No orders yet.",
@@ -1114,5 +1118,25 @@
       "mars": "Mars"
     },
     "reduceNote": "Numbers are reduced by adding their digits (1990 → {example}), keeping the master numbers 11, 22 and 33."
+  },
+  "AccountMenu": {
+    "open": "Account menu",
+    "admin": "Admin dashboard",
+    "overview": "My account",
+    "orders": "Orders",
+    "profile": "Astral profile",
+    "readings": "My readings",
+    "wishlist": "Wishlist",
+    "matrix": "My Destiny Matrix",
+    "settings": "Settings",
+    "logout": "Sign out"
+  },
+  "Roles": {
+    "customer": "Venus User",
+    "moderator": "Moderator",
+    "editor": "Editor",
+    "shop_manager": "Shop manager",
+    "astrologer": "Astrologer",
+    "admin": "Administrator"
   }
 }

@@ -674,7 +674,8 @@
       "readings": "Odczyty",
       "wishlist": "Ulubione",
       "settings": "Ustawienia",
-      "logout": "Wyloguj"
+      "logout": "Wyloguj",
+      "admin": "Panel admina"
     },
     "planets": {
       "sun": "Słońce",
@@ -702,7 +703,10 @@
       "readings": "Odblokowane odczyty",
       "wishlist": "Zapisane rzeczy",
       "deepKicker": "Pełne odczyty",
-      "deepTitle": "Twoja Wenus, Matryca i liczby, odczytane w całości"
+      "deepTitle": "Twoja Wenus, Matryca i liczby, odczytane w całości",
+      "adminTitle": "Należysz do zespołu",
+      "adminText": "Otwórz Studio, aby zarządzać rzeczami, zamówieniami, odczytami, użytkownikami i Journalem.",
+      "adminCta": "Otwórz panel"
     },
     "orders": {
       "empty": "Nie masz jeszcze zamówień.",
@@ -1114,5 +1118,25 @@
       "mars": "Mars"
     },
     "reduceNote": "Liczby redukujemy, sumując cyfry (1990 → {example}), zachowując liczby mistrzowskie 11, 22 i 33."
+  },
+  "AccountMenu": {
+    "open": "Menu konta",
+    "admin": "Panel admina",
+    "overview": "Moje konto",
+    "orders": "Zamówienia",
+    "profile": "Profil astralny",
+    "readings": "Moje odczyty",
+    "wishlist": "Ulubione",
+    "matrix": "Moja Matryca",
+    "settings": "Ustawienia",
+    "logout": "Wyloguj"
+  },
+  "Roles": {
+    "customer": "Venus User",
+    "moderator": "Moderator",
+    "editor": "Redaktorka",
+    "shop_manager": "Shop manager",
+    "astrologer": "Astrolożka",
+    "admin": "Administrator"
   }
 }

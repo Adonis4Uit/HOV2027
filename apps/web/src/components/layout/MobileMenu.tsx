@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Icon, type IconName } from "@/components/icons/Icon";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { cn } from "@/lib/cn";
 import { CurrencySwitch } from "./CurrencySwitch";
 import { LocaleSwitch } from "./LocaleSwitch";
@@ -30,6 +31,8 @@ export function MobileMenu({
   footnote: string;
 }) {
   const [open, setOpen] = useState(false);
+  const { profile } = useAuth();
+  const staff = !!profile && profile.role !== "customer";
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
 
@@ -97,6 +100,11 @@ export function MobileMenu({
             </nav>
 
             <div className="flex flex-col gap-3 px-6 pt-8">
+              {staff && (
+                <Link href="/admin" onClick={() => setOpen(false)} className="mb-2 flex items-center gap-3 bg-ink px-4 py-3 text-[11px] tracking-[0.24em] text-bg uppercase">
+                  <Icon name="shield" className="h-4 w-4 text-[#C6A15B]" /> Admin · Studio
+                </Link>
+              )}
               {secondary.map((it) => (
                 <Link
                   key={it.href}
