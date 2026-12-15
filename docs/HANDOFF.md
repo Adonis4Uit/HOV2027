@@ -455,3 +455,35 @@ At the end of every session update this file + push, and send the owner an Itali
 6. Owner's big request (22:32): another site-wide round, desktop + mobile: about twenty new things per section
    (shop, Venus, astrology, Matrix, tarot, readings, journal, Salon/threads, account, dashboard), new graphics and
    transitions, everything editable. Not started in this session.
+
+- Session 10 (15/12, 23:10–24:00) — test mode, scanned mannequin, Instagram strip:
+  - **Migration `hov_test_mode` APPLIED** (additive): table `testers (user_id, site, app)` (RLS: own row + staff read,
+    written only by `set_tester(p_email, p_site, p_app)`, admins only); `is_tester(user, scope)` / `am_tester(scope)`
+    (true only while `site_settings.test_mode.<scope>` is on); `list_testers()`; columns `is_test` on `orders`,
+    `readings`, `app_orders`; triggers `orders_test_autopay` / `readings_test_autopay` (a tester's new order or
+    reading becomes `paid` at once, same e-mails as a real payment; **a test shop order really reserves the piece**:
+    cancel it to release it); `app_settle_order` (shared by `app_order_confirm` and the test path), `app_order`
+    (testers: no payment switch needed, settled at once, `is_test`), `app_unlock` (testers: free, nothing recorded).
+    Tested in a rolled-back transaction. UI: `components/admin/TestMode.tsx` in Admin › Settings (site) and Admin ›
+    HOV APP › Members & orders (app); wallet shows a "Test mode" badge (`useAppAccount().tester`).
+  - **Scanned mannequin**: two GLBs from Higgsfield Hyper3D Rodin Gen-2.5 image-to-3D (12.5 credits each, geometry
+    only, T/A pose, 50K triangles) from `mannequin-f.png` / `mannequin-m.png`, stored at
+    `media/gen/tryon/mannequin-f.glb|-m.glb` (bucket `media` now also allows `model/gltf-binary`). Third mannequin
+    style `scan` ("Realistic") in `Mannequin3D.tsx`: GLTFLoader, the GLB replaces the sculpted body (scaled to its
+    height, same skin material so finishes work), no poses, no sleeves, clothes shells still come from the couture
+    measures. Switch + URLs in Admin › HOV APP › 3D fitting room (`hov_app.scan`, set to true in the DB).
+    **Not seen rendered** (the sandbox cannot load Supabase Storage): check orientation, scale and how clothes sit;
+    if it cannot be read the couture body stays.
+  - `/social` Instagram/TikTok strip: caption = two lines with ellipsis on a veil at the foot of the card (the bug was
+    `line-clamp-*` together with `block`); the Instagram viewer shows the saved cover and the full text instead of
+    Instagram's embed (which showed "link broken"); TikTok keeps its player.
+  - Sign-in providers cost (checked on supabase.com/pricing): social OAuth is included in the Free plan, 50,000 MAU.
+
+### Next (session 10) — still NOT done
+1. E-mail to the member when an app order is confirmed: needs a new event in the `hov-mail` edge function
+   (`mail_event('app_order_paid', id)`) and its template in Admin › E-mails.
+2. Screens that use `costs.compat` and `costs.tarot` (compatibility, tarot spread) in the app.
+3. Show `is_test` in Admin › Orders / Readings lists.
+4. The site-wide round (about twenty new things per section, Higgsfield icons/backgrounds/animations): Salon/threads
+   and shop first, then home, Matrix, numerology, tarot, the rest. Not started.
+5. Automatic Instagram feed (live mode) is still off.

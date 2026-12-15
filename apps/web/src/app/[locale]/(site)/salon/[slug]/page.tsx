@@ -90,7 +90,7 @@ export default async function Room({ params }: { params: Promise<{ locale: strin
               {th.hidden && <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[9px] tracking-[0.14em] text-red-600 uppercase">{t("hidden")}</span>}
             </span>
             <span className="mt-1 block font-display text-2xl leading-tight group-hover:text-gold">{th.title}</span>
-            {excerpt(th) && <span className="mt-1 line-clamp-2 block text-sm text-muted"><RichText text={excerpt(th)} /></span>}
+            {excerpt(th) && <span className="mt-1 line-clamp-2 text-sm text-muted"><RichText text={excerpt(th)} /></span>}
             <span className="mt-3 block text-[11px] text-muted">{th.author?.display_name} · {fmt.relativeTime(new Date(th.last_post_at))}</span>
           </span>
           <span className="relative flex shrink-0 flex-col items-center justify-center rounded-xl border border-hairline bg-bg/80 px-3 backdrop-blur">

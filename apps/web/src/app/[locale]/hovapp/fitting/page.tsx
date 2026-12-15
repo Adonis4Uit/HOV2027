@@ -18,7 +18,7 @@ export default async function AppFitting({ params }: { params: Promise<{ locale:
         <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("kicker")}</p>
         <h1 className="mt-2 font-display text-[clamp(2.4rem,8vw,3.6rem)] leading-[0.95]">{t("title1")} {t("title2")}</h1>
       </header>
-      <FittingRoom garments={garments} config={{ mannequin: hovApp.mannequin, ownPieces: hovApp.ownPieces, snapshots: hovApp.snapshots }} />
+      <FittingRoom garments={garments} config={{ mannequin: hovApp.mannequin, ownPieces: hovApp.ownPieces, snapshots: hovApp.snapshots, scans: hovApp.scan ? { female: hovApp.scanFemale, male: hovApp.scanMale } : undefined }} />
     </div>
   );
 }

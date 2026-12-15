@@ -3497,7 +3497,10 @@
       "after": "Zostaw tytuł przelewu dokładnie taki, abyśmy mogli dopasować wpłatę.",
       "cancel": "Anuluj zamówienie",
       "close": "Zamknij",
-      "copied": "Skopiowano ✓"
+      "copied": "Skopiowano ✓",
+      "testBadge": "Tryb testowy",
+      "testText": "To konto jest w trybie testowym: wszystko otwiera się bezpłatnie, a zakupy są od razu oznaczane jako opłacone, bez prawdziwej płatności.",
+      "howTest": "Tryb testowy: zamówienie jest od razu opłacone, a kredyty lub Premium pojawiają się natychmiast. Żadna płatność nie jest pobierana."
     },
     "self": {
       "kicker": "Self scanner",
@@ -3697,7 +3700,8 @@
     },
     "sculpt": {
       "couture": "Couture",
-      "classic": "Klasyczny"
+      "classic": "Klasyczny",
+      "scan": "Realistyczny"
     }
   }
 }

@@ -3497,7 +3497,10 @@
       "after": "Lascia la causale esattamente così, per abbinare il tuo pagamento.",
       "cancel": "Annulla l'ordine",
       "close": "Chiudi",
-      "copied": "Copiato ✓"
+      "copied": "Copiato ✓",
+      "testBadge": "Modalità test",
+      "testText": "Questo account è in modalità test: tutto si apre gratis e gli acquisti risultano pagati subito, senza un pagamento reale.",
+      "howTest": "Modalità test: l'ordine risulta pagato subito e crediti o Premium arrivano all'istante. Non viene preso alcun pagamento."
     },
     "self": {
       "kicker": "Self scanner",
@@ -3697,7 +3700,8 @@
     },
     "sculpt": {
       "couture": "Couture",
-      "classic": "Classico"
+      "classic": "Classico",
+      "scan": "Realistico"
     }
   }
 }

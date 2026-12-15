@@ -39,7 +39,7 @@ const write = (k: string, v: unknown) => {
  * open full screen; it wears the house pieces and your own (photographed and cut out in the browser). Every
  * combination is read: the Venus sign and the style it speaks to. Looks can be saved and kept as pictures.
  */
-export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { garments: Garment[]; photos?: { female: string; male: string }; /** Admin › HOV APP › Fitting room. */ config?: { mannequin: MannequinStyle; ownPieces: boolean; snapshots: boolean } }) {
+export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { garments: Garment[]; photos?: { female: string; male: string }; /** Admin › HOV APP › Fitting room. */ config?: { mannequin: MannequinStyle; ownPieces: boolean; snapshots: boolean; scans?: { female?: string; male?: string } } }) {
   const cfg = config ?? { mannequin: "couture" as MannequinStyle, ownPieces: true, snapshots: true };
   const t = useTranslations("Fitting");
   const ts = useTranslations("Signs");
@@ -77,7 +77,7 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
       if (s.gender === "male" || s.gender === "female") setGender(s.gender);
       if (s.finish && s.finish in FINISHES) setFinish(s.finish);
       if (s.pose && (POSES as readonly string[]).includes(s.pose)) setPose(s.pose);
-      if (s.sculpt === "classic" || s.sculpt === "couture") setSculpt(s.sculpt);
+      if (s.sculpt === "classic" || s.sculpt === "couture" || (s.sculpt === "scan" && cfg.scans)) setSculpt(s.sculpt);
       if (Array.isArray(s.worn)) setWorn(s.worn.filter(known));
     } else {
       const first = garments.find((g) => g.gender !== "male" && g.category === "dress") ?? garments.find((g) => g.gender !== "male");
@@ -213,6 +213,7 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
             pose={pose}
             wear={wear}
             sculpt={sculpt}
+            scans={cfg.scans}
             immersive={full}
             onApi={(a) => (mq.current = a)}
             className={cn("absolute inset-0 transition-opacity duration-500", full && "bottom-24", mode === "photo" && "pointer-events-none opacity-0")}
@@ -346,7 +347,7 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
             ))}
           </div>
           <div className="mt-3 ml-0 inline-flex rounded-full border border-hairline p-1 sm:ml-3">
-            {MANNEQUIN_STYLES.map((m) => (
+            {MANNEQUIN_STYLES.filter((m) => m !== "scan" || cfg.scans).map((m) => (
               <button key={m} type="button" onClick={() => { setSculpt(m); setMode("3d"); }} aria-pressed={sculpt === m} className={cn("rounded-full px-5 py-2.5 text-[10px] tracking-[0.2em] uppercase transition-colors", sculpt === m ? "bg-ink text-bg" : "text-muted hover:text-ink")}>{t(`sculpt.${m}`)}</button>
             ))}
           </div>

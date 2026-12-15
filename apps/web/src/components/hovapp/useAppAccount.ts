@@ -9,8 +9,8 @@ export type AppAccount = { id: string; display_name: string | null; locale: stri
 export type AppOrder = { id: number; kind: "premium_monthly" | "premium_yearly" | "credits"; credits: number; amount_pln: number; method: string; status: "pending" | "paid" | "cancelled"; created_at: string };
 export type AppEntry = { id: number; delta: number; balance: number; reason: string; ref: string | null; created_at: string };
 
-type Store = { uid: string | null; account: AppAccount | null; loading: boolean };
-let store: Store = { uid: null, account: null, loading: false };
+type Store = { uid: string | null; account: AppAccount | null; loading: boolean; tester: boolean };
+let store: Store = { uid: null, account: null, loading: false, tester: false };
 const subs = new Set<() => void>();
 const set = (s: Partial<Store>) => {
   store = { ...store, ...s };
@@ -20,16 +20,19 @@ const subscribe = (f: () => void) => {
   subs.add(f);
   return () => subs.delete(f);
 };
-const SERVER: Store = { uid: null, account: null, loading: false };
+const SERVER: Store = { uid: null, account: null, loading: false, tester: false };
 
 async function join(uid: string, locale: string) {
   if (store.uid === uid && (store.account || store.loading)) return;
-  set({ uid, loading: true, account: null });
+  set({ uid, loading: true, account: null, tester: false });
   // Inside the installed app the origin is the app itself; in a browser it is the web.
   const standalone = typeof window !== "undefined" && window.matchMedia?.("(display-mode: standalone)").matches;
   const { data, error } = await supabaseBrowser().rpc("app_join", { p_locale: locale, p_origin: standalone ? "apk" : "web" });
   if (store.uid !== uid) return;
   set({ loading: false, account: error ? null : (data as AppAccount) });
+  // Test accounts (chosen in the dashboard) pay nothing while test mode is on.
+  const t = await supabaseBrowser().rpc("am_tester", { p_scope: "app" });
+  if (store.uid === uid) set({ tester: t.data === true });
 }
 
 export function useAppAccount() {
@@ -38,7 +41,7 @@ export function useAppAccount() {
   const s = useSyncExternalStore(subscribe, () => store, () => SERVER);
   useEffect(() => {
     if (user) void join(user.id, locale);
-    else if (store.uid) set({ uid: null, account: null, loading: false });
+    else if (store.uid) set({ uid: null, account: null, loading: false, tester: false });
   }, [user, locale]);
   const refresh = useCallback(async () => {
     if (!store.uid) return;
@@ -62,5 +65,5 @@ export function useAppAccount() {
   }, []);
   const account = user ? s.account : null;
   const premium = !!account?.premium_until && new Date(account.premium_until).getTime() > Date.now();
-  return { account, premium, loading: !!user && s.loading, refresh, unlock, unlocked };
+  return { account, premium, tester: !!user && s.tester, loading: !!user && s.loading, refresh, unlock, unlocked };
 }

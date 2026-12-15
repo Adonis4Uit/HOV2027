@@ -3497,7 +3497,10 @@
       "after": "Keep the transfer title exactly as shown, so we can match your payment.",
       "cancel": "Cancel the order",
       "close": "Close",
-      "copied": "Copied ✓"
+      "copied": "Copied ✓",
+      "testBadge": "Test mode",
+      "testText": "This account is in test mode: everything opens for free and purchases are marked paid at once, with no real payment.",
+      "howTest": "Test mode: the order is marked paid at once and credits or Premium arrive immediately. No payment is taken."
     },
     "self": {
       "kicker": "Self scanner",
@@ -3697,7 +3700,8 @@
     },
     "sculpt": {
       "couture": "Couture",
-      "classic": "Classic"
+      "classic": "Classic",
+      "scan": "Realistic"
     }
   }
 }

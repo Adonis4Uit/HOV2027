@@ -28,7 +28,7 @@ const slugify = (s: string) =>
 export async function setSetting(key: string, value: unknown): Promise<Result> {
   const g = await guard(key === "decks_limit" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" ? "sections" : key === "app_plans" ? "hovapp" : key === "social" ? "social" : key === "hov_app" || key === "tryon_garments" ? "hovapp" : key === "auth_providers" ? "settings" : "settings");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers"];
+  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "test_mode"];
   if (!allowed.includes(key)) return { ok: false, error: "key" };
   const { error } = await g.supabase.from("site_settings").upsert({ key, value });
   if (error) return { ok: false, error: error.message };

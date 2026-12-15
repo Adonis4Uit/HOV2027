@@ -29,3 +29,6 @@ night-window (home "two weeks"), coupes (Venus compatibility), letters (About FA
 (silk-slip-dress, ivory-blazer, emerald-trousers, herringbone-coat, plum-velvet-jacket, burgundy-wide-hat,
 charcoal-fedora, black-patent-pumps, cognac-oxfords, gold-medallion, pearl-strand, garnet-drops); worn photos
 `<slug>-front|side|back.png` for the 5 clothes. AI-made samples to test the fitting room, not shop products.
+
+## 2026-12-15 (late) — scanned mannequins (Hyper3D Rodin Gen-2.5 image-to-3D, 2 × 12.5 = 25 credits)
+`gen/tryon/mannequin-f.glb`, `gen/tryon/mannequin-m.glb`: geometry only, made from `mannequin-f.png` / `mannequin-m.png`.

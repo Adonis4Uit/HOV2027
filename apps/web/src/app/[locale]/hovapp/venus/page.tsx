@@ -39,7 +39,7 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
                 </span>
                 <span className="mt-2 block font-display text-base leading-tight">{signs[s]}</span>
                 <span className="block text-[9px] tracking-[0.16em] text-[#EDE6DA]/50 uppercase">{te(ELEMENT_OF[s])}</span>
-                <span className="mt-1 line-clamp-1 block text-[10px] text-[#EDE6DA]/60 italic">{tst(`${s}.archetype`)}</span>
+                <span className="mt-1 line-clamp-1 text-[10px] text-[#EDE6DA]/60 italic">{tst(`${s}.archetype`)}</span>
               </Link>
             </li>
           ))}

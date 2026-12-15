@@ -6,7 +6,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card, Empty, inputClass, labelClass } from "./ui";
 
-export type AdminAppOrder = { id: number; user_id: string; email: string | null; kind: string; credits: number; amount_pln: number; method: string; status: string; created_at: string; paid_at: string | null };
+export type AdminAppOrder = { id: number; user_id: string; email: string | null; kind: string; credits: number; amount_pln: number; method: string; status: string; created_at: string; paid_at: string | null; is_test?: boolean };
 export type AdminAppMember = { id: string; email: string | null; display_name: string | null; locale: string; origin: string; credits: number; premium_until: string | null; sync_site: boolean; venus_sign: string | null; created_at: string };
 
 const L = {
@@ -43,7 +43,7 @@ export function HovAppData({ orders, members, locale, savedLabel, errorLabel }: 
     [t.stats.members, members.length],
     [t.stats.premium, members.filter(isPremium).length],
     [t.stats.pending, orders.filter((o) => o.status === "pending").length],
-    [t.stats.revenue, orders.filter((o) => o.status === "paid").reduce((a, o) => a + Number(o.amount_pln), 0).toFixed(0)],
+    [t.stats.revenue, orders.filter((o) => o.status === "paid" && !o.is_test).reduce((a, o) => a + Number(o.amount_pln), 0).toFixed(0)],
   ] as const;
   return (
     <div className="space-y-6">
@@ -63,7 +63,7 @@ export function HovAppData({ orders, members, locale, savedLabel, errorLabel }: 
             {shownOrders.map((o) => (
               <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium">#{o.id} · {o.kind === "credits" ? `${o.credits} ${t.credits}` : o.kind === "premium_yearly" ? "Premium · 12" : "Premium · 1"} · {Number(o.amount_pln).toFixed(2)} PLN</p>
+                  <p className="truncate text-sm font-medium">#{o.id} · {o.kind === "credits" ? `${o.credits} ${t.credits}` : o.kind === "premium_yearly" ? "Premium · 12" : "Premium · 1"} · {Number(o.amount_pln).toFixed(2)} PLN{o.is_test ? " · TEST" : ""}</p>
                   <p className="truncate text-xs text-black/50 dark:text-white/50">{o.email ?? o.user_id.slice(0, 8)} · {o.method} · {date(o.created_at)}</p>
                 </div>
                 <div className="flex items-center gap-2">

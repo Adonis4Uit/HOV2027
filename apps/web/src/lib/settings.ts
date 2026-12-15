@@ -29,11 +29,12 @@ export function normalizeAppPlans(v: unknown): AppPlans {
   return { monthly: n(d.monthly, APP_PLANS_DEFAULT.monthly), yearly: n(d.yearly, APP_PLANS_DEFAULT.yearly), packs: packs.length ? packs : APP_PLANS_DEFAULT.packs, payments: d.payments === true, welcome: i(d.welcome, APP_PLANS_DEFAULT.welcome, 500), premiumCredits: i(d.premiumCredits, APP_PLANS_DEFAULT.premiumCredits, 1000), costs: Object.fromEntries(APP_COST_KEYS.map((k) => [k, i(d.costs?.[k], APP_PLANS_DEFAULT.costs[k], 1000)])) as Record<AppCostKey, number> };
 }
 /** The HOV APP on the site: where it is linked from, and how the fitting room opens (Admin › HOV APP). */
-export type HovAppSettings = { menu: boolean; banner: boolean; dock: boolean; account: boolean; bannerImage: string; mannequin: "couture" | "classic"; ownPieces: boolean; snapshots: boolean };
-export const HOV_APP_DEFAULT: HovAppSettings = { menu: true, banner: true, dock: true, account: true, bannerImage: "", mannequin: "couture", ownPieces: true, snapshots: true };
+export type HovAppSettings = { menu: boolean; banner: boolean; dock: boolean; account: boolean; bannerImage: string; mannequin: "couture" | "classic" | "scan"; ownPieces: boolean; snapshots: boolean; /** The body modelled from a photograph (GLB), offered as a third mannequin. */ scan: boolean; scanFemale: string; scanMale: string };
+const SCAN_URL = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/tryon/";
+export const HOV_APP_DEFAULT: HovAppSettings = { menu: true, banner: true, dock: true, account: true, bannerImage: "", mannequin: "couture", ownPieces: true, snapshots: true, scan: false, scanFemale: SCAN_URL + "mannequin-f.glb", scanMale: SCAN_URL + "mannequin-m.glb" };
 export function normalizeHovApp(v: unknown): HovAppSettings {
   const d = (v ?? {}) as Partial<HovAppSettings>;
-  return { menu: d.menu !== false, banner: d.banner !== false, dock: d.dock !== false, account: d.account !== false, bannerImage: typeof d.bannerImage === "string" ? d.bannerImage : "", mannequin: d.mannequin === "classic" ? "classic" : "couture", ownPieces: d.ownPieces !== false, snapshots: d.snapshots !== false };
+  return { menu: d.menu !== false, banner: d.banner !== false, dock: d.dock !== false, account: d.account !== false, bannerImage: typeof d.bannerImage === "string" ? d.bannerImage : "", mannequin: d.mannequin === "classic" ? "classic" : d.mannequin === "scan" && d.scan === true ? "scan" : "couture", ownPieces: d.ownPieces !== false, snapshots: d.snapshots !== false, scan: d.scan === true, scanFemale: typeof d.scanFemale === "string" && d.scanFemale ? d.scanFemale : HOV_APP_DEFAULT.scanFemale, scanMale: typeof d.scanMale === "string" && d.scanMale ? d.scanMale : HOV_APP_DEFAULT.scanMale };
 }
 export type FloatDock = { top: boolean; orbit: boolean; install: boolean; items: DockItem[]; /** Arrows on card ribbons on phones too (always on with a mouse). */ ribbonArrows?: boolean };
 export const DOCK_DEFAULT: FloatDock = {
@@ -79,6 +80,8 @@ export type SiteSettings = {
   appPlans: AppPlans;
   hovApp: HovAppSettings;
   authProviders: AuthProviders;
+  /** Simulated payments for the chosen test accounts (Admin › Settings and Admin › HOV APP). */
+  testMode: { site: boolean; app: boolean };
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -108,6 +111,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   appPlans: APP_PLANS_DEFAULT,
   hovApp: HOV_APP_DEFAULT,
   authProviders: { google: false, facebook: false, apple: false },
+  testMode: { site: false, app: false },
   contact: { email: "hov@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "https://www.instagram.com/houseofvenus.pl", pinterest: "", tiktok: "https://www.tiktok.com/@houseofvenus.pl", facebook: "https://www.instagram.com/houseofvenus.pl", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
 };
 
@@ -140,6 +144,7 @@ export async function getSettings(): Promise<SiteSettings> {
       appPlans: normalizeAppPlans(m.app_plans),
       hovApp: normalizeHovApp(m.hov_app),
       authProviders: normalizeProviders(m.auth_providers),
+      testMode: { site: (m.test_mode as { site?: boolean } | undefined)?.site === true, app: (m.test_mode as { app?: boolean } | undefined)?.app === true },
     };
   } catch {
     return DEFAULT_SETTINGS;

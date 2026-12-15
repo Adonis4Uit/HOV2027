@@ -17,7 +17,8 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
   const w = useTranslations("HovApp.wallet");
   const locale = useLocale();
   const { user } = useAuth();
-  const { account, premium, loading, refresh } = useAppAccount();
+  const { account, premium, tester, loading, refresh } = useAppAccount();
+  const canBuy = plans.payments || tester;
   const [orders, setOrders] = useState<AppOrder[]>([]);
   const [ledger, setLedger] = useState<AppEntry[]>([]);
   const [pick, setPick] = useState<Pick | null>(null);
@@ -52,6 +53,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
     setPick(null);
     setShow(data as AppOrder);
     void load();
+    void refresh();
   };
   const cancel = async (id: number) => {
     await supabaseBrowser().rpc("app_order_cancel", { p_id: id });
@@ -70,7 +72,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
     });
   };
   const choose = (p: Pick) => {
-    if (!plans.payments) return;
+    if (!canBuy) return;
     setErr("");
     setPick(p);
   };
@@ -89,7 +91,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
     <>
       {/* The balance */}
       <section className="rounded-[2rem] border border-[#C9A46A]/35 bg-[linear-gradient(150deg,rgba(201,164,106,.16),rgba(20,10,26,.6))] p-6">
-        <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{w("kicker")}</p>
+        <p className="flex flex-wrap items-center gap-2 text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{w("kicker")}{tester && <span className="rounded-full bg-emerald-400/20 px-2.5 py-1 tracking-[0.16em] text-emerald-200">{w("testBadge")}</span>}</p>
         {user ? (
           <>
             <div className="mt-3 grid grid-cols-2 gap-3">
@@ -102,6 +104,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
                 <p className="mt-1 text-[9px] tracking-[0.2em] text-[#EDE6DA]/55 uppercase">{premium && account?.premium_until ? w("until", { date: date(account.premium_until) }) : w("plan")}</p>
               </div>
             </div>
+            {tester && <p className="mt-4 rounded-2xl bg-emerald-400/10 px-4 py-3 text-xs leading-relaxed text-emerald-100">{w("testText")}</p>}
             <p className="mt-4 text-xs leading-relaxed text-[#EDE6DA]/60">{w("costs", { selfscan: plans.costs.selfscan ?? 0, matrix: plans.costs.matrix ?? 0, compat: plans.costs.compat ?? 0, tarot: plans.costs.tarot ?? 0 })}</p>
             {account && (
               <label className="mt-4 flex cursor-pointer items-center justify-between gap-4 border-t border-white/10 pt-4">
@@ -137,11 +140,11 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
               {i === 1 && <span className="absolute -top-2.5 right-4 rounded-full bg-[#C9A46A] px-2.5 py-0.5 text-[9px] tracking-[0.16em] text-[#1A0410] uppercase">{t("best")}</span>}
               <p className="text-[10px] tracking-[0.2em] text-[#EDE6DA]/60 uppercase">{t(`plan.${k}`)}</p>
               <p className="mt-2 font-display text-3xl">{price}</p>
-              <button type="button" disabled={!plans.payments} onClick={() => choose({ kind, label: `Premium · ${t(`plan.${k}`)}`, price })} className="mt-4 h-11 w-full rounded-xl bg-[linear-gradient(135deg,#E3C27E,#B98A3E)] text-[10px] font-medium tracking-[0.2em] text-[#1A0410] uppercase disabled:opacity-40">{t("choose")}</button>
+              <button type="button" disabled={!canBuy} onClick={() => choose({ kind, label: `Premium · ${t(`plan.${k}`)}`, price })} className="mt-4 h-11 w-full rounded-xl bg-[linear-gradient(135deg,#E3C27E,#B98A3E)] text-[10px] font-medium tracking-[0.2em] text-[#1A0410] uppercase disabled:opacity-40">{t("choose")}</button>
             </div>
           ))}
         </div>
-        {!plans.payments && <p className="mt-3 text-xs text-[#EDE6DA]/50">{t("paymentsSoon")}</p>}
+        {!canBuy && <p className="mt-3 text-xs text-[#EDE6DA]/50">{t("paymentsSoon")}</p>}
       </section>
 
       {/* Credits */}
@@ -151,7 +154,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
         <p className="mt-2 text-sm text-[#EDE6DA]/65">{t("creditsLead")}</p>
         <div className="mt-4 grid grid-cols-3 gap-2">
           {plans.packs.map((p) => (
-            <button key={p.credits} type="button" disabled={!plans.payments} onClick={() => choose({ kind: "credits", pack: p.credits, label: `${p.credits} ${t("credits")}`, price: p.price })} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center transition-colors enabled:hover:border-[#C9A46A]/70 disabled:cursor-default">
+            <button key={p.credits} type="button" disabled={!canBuy} onClick={() => choose({ kind: "credits", pack: p.credits, label: `${p.credits} ${t("credits")}`, price: p.price })} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center transition-colors enabled:hover:border-[#C9A46A]/70 disabled:cursor-default">
               <p className="font-display text-3xl text-[#FFE2A8]">{p.credits}</p>
               <p className="text-[9px] tracking-[0.2em] text-[#EDE6DA]/50 uppercase">{t("credits")}</p>
               <p className="mt-2 text-sm">{p.price}</p>
@@ -211,7 +214,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
                     <button key={m} type="button" onClick={() => setMethod(m)} aria-pressed={method === m} className={cn("h-12 rounded-xl border text-[10px] tracking-[0.2em] uppercase", method === m ? "border-[#C9A46A] bg-[#C9A46A]/15 text-[#FFE2A8]" : "border-white/15")}>{w(`method.${m}`)}</button>
                   ))}
                 </div>
-                <p className="mt-4 text-xs leading-relaxed text-[#EDE6DA]/60">{w("how")}</p>
+                <p className="mt-4 text-xs leading-relaxed text-[#EDE6DA]/60">{w(tester ? "howTest" : "how")}</p>
                 {err && <p className="mt-3 text-sm text-red-300">{err}</p>}
                 <button type="button" disabled={busy} onClick={() => void order()} className="mt-5 h-12 w-full rounded-xl bg-[linear-gradient(135deg,#E3C27E,#B98A3E)] text-[10px] font-medium tracking-[0.22em] text-[#1A0410] uppercase disabled:opacity-50">{busy ? "…" : w("confirm")}</button>
               </>

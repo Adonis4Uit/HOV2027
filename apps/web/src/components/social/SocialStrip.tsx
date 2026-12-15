@@ -7,8 +7,9 @@ import { Viewer, type FeedLabels } from "./SocialFeed";
 
 /**
  * Instagram or TikTok on /social, from the house: the posts added by link in Admin › Social (cover, caption),
- * as a sideways strip of small cards with the caption over the picture. A tap opens the full-screen viewer,
- * which plays the post itself (Instagram's or TikTok's official player).
+ * as a sideways strip of small cards with two lines of caption at the foot. A tap opens the full-screen viewer:
+ * Instagram shows the picture saved in the dashboard with the whole text (the official embed breaks on many posts),
+ * TikTok plays in its official player.
  */
 export function SocialStrip({ network, posts, handle, url, labels, feed }: { network: "instagram" | "tiktok"; posts: SocialPost[]; handle: string; url: string; labels: { title: string; lead: string; open: string }; feed: FeedLabels }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -37,16 +38,16 @@ export function SocialStrip({ network, posts, handle, url, labels, feed }: { net
                 </span>
               )}
               {(p.title || p.caption) && (
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3 pt-10 pb-3 text-white">
-                  {p.title && <span className="block font-display text-base leading-tight">{p.title}</span>}
-                  {p.caption && <span className="mt-1 line-clamp-3 block text-[11px] leading-snug text-white/80">{p.caption}</span>}
+                // Two lines at most, on a veil at the foot of the picture: the whole text is in the viewer.
+                <span className="absolute inset-x-0 bottom-0 bg-black/45 px-3 py-2.5 text-white backdrop-blur-[6px]">
+                  <span className="line-clamp-2 text-[11px] leading-snug text-white/90">{p.title || p.caption}</span>
                 </span>
               )}
             </button>
           </li>
         ))}
       </ul>
-      {open !== null && posts[open] && <Viewer posts={posts} index={open} onIndex={setOpen} labels={feed} play />}
+      {open !== null && posts[open] && <Viewer posts={posts} index={open} onIndex={setOpen} labels={feed} play={network === "tiktok"} />}
     </div>
   );
 }

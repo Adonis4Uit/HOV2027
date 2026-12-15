@@ -7,6 +7,7 @@ import { setSetting } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
 import { APP_COST_KEYS, type AppPlans, type AuthProviders, type HovAppSettings } from "@/lib/settings";
 import { HovAppData, type AdminAppMember, type AdminAppOrder } from "./HovAppData";
+import { TestMode } from "./TestMode";
 import { CLOTHES, GARMENT_CATEGORIES, GARMENT_FINISHES, GARMENT_SHAPES, SAMPLE_GARMENTS, type Garment, type GarmentCategory, type Views } from "@/lib/tryon";
 import { ImageUploader } from "./ImageUploader";
 import { useToast } from "./Toaster";
@@ -24,7 +25,7 @@ const L = {
     account: "Menu a tendina utente", accountHelp: "Nel menu che si apre dall'icona del profilo.",
     bannerImage: "Immagine del banner (facoltativa)", imgHelp: "JPG, PNG o WebP. Senza immagine resta lo sfondo viola.",
     fittingLead: "Come si apre il camerino per chi visita.",
-    mannequin: "Manichino predefinito", couture: "Couture (scolpito)", classic: "Classico (snodato)",
+    mannequin: "Manichino predefinito", couture: "Couture (scolpito)", classic: "Classico (snodato)", scan: "Realistico (da foto)", scanOn: "Manichino realistico da foto (beta)", scanHelp: "Terza scelta nel camerino: il corpo ricostruito in 3D dalle foto del manichino. Sta fermo (niente pose) e le maniche non vengono disegnate; i capi sono adattati dal modello Couture.",
     own: "«Prova un tuo capo»", ownHelp: "Chi visita fotografa un capo: il sito lo scontorna e lo fa indossare al manichino (resta solo nel suo telefono).",
     snaps: "Foto del look", snapsHelp: "Pulsante per salvare o condividere l'immagine del look.",
     section: "La pagina /fitting si accende e si spegne in Sezioni e moduli.",
@@ -51,7 +52,7 @@ const L = {
     account: "User dropdown", accountHelp: "In the menu that opens from the profile icon.",
     bannerImage: "Banner picture (optional)", imgHelp: "JPG, PNG or WebP. Without a picture the violet background stays.",
     fittingLead: "How the fitting room opens for visitors.",
-    mannequin: "Default mannequin", couture: "Couture (sculpted)", classic: "Classic (jointed)",
+    mannequin: "Default mannequin", couture: "Couture (sculpted)", classic: "Classic (jointed)", scan: "Realistic (from a photo)", scanOn: "Realistic mannequin from a photo (beta)", scanHelp: "A third choice in the fitting room: the body rebuilt in 3D from the mannequin photos. It stands still (no poses) and sleeves are not drawn; pieces are fitted from the Couture model.",
     own: "“Try your own piece”", ownHelp: "Visitors photograph a piece: the site cuts it out and the mannequin wears it (it stays on their phone only).",
     snaps: "Look pictures", snapsHelp: "The button that saves or shares a picture of the look.",
     section: "The /fitting page is switched on and off in Sections & modules.",
@@ -78,7 +79,7 @@ const L = {
     account: "Menu użytkownika", accountHelp: "W menu otwieranym z ikony profilu.",
     bannerImage: "Obraz baneru (opcjonalny)", imgHelp: "JPG, PNG lub WebP. Bez obrazu zostaje fioletowe tło.",
     fittingLead: "Jak przymierzalnia otwiera się dla odwiedzających.",
-    mannequin: "Domyślny manekin", couture: "Couture (rzeźbiony)", classic: "Klasyczny (przegubowy)",
+    mannequin: "Domyślny manekin", couture: "Couture (rzeźbiony)", classic: "Klasyczny (przegubowy)", scan: "Realistyczny (ze zdjęcia)", scanOn: "Realistyczny manekin ze zdjęcia (beta)", scanHelp: "Trzeci wybór w przymierzalni: sylwetka odtworzona w 3D ze zdjęć manekina. Stoi nieruchomo (bez póz), a rękawy nie są rysowane; rzeczy są dopasowane z modelu Couture.",
     own: "„Przymierz własną rzecz”", ownHelp: "Odwiedzający fotografuje rzecz: strona ją wycina i manekin ją zakłada (zostaje tylko w jego telefonie).",
     snaps: "Zdjęcia stylizacji", snapsHelp: "Przycisk zapisujący lub udostępniający zdjęcie stylizacji.",
     section: "Stronę /fitting włącza się i wyłącza w Sekcjach i modułach.",
@@ -117,7 +118,7 @@ function Switch({ on, set, label, help }: { on: boolean; set: (v: boolean) => vo
   );
 }
 
-export function HovAppManager({ initial, savedLabel, errorLabel }: { initial: { app: HovAppSettings; plans: AppPlans; garments: Garment[]; saved: boolean; providers: AuthProviders; orders: AdminAppOrder[]; members: AdminAppMember[] }; savedLabel: string; errorLabel: string }) {
+export function HovAppManager({ initial, savedLabel, errorLabel }: { initial: { app: HovAppSettings; plans: AppPlans; garments: Garment[]; saved: boolean; providers: AuthProviders; orders: AdminAppOrder[]; members: AdminAppMember[]; testMode: { site: boolean; app: boolean }; myEmail: string; admin: boolean }; savedLabel: string; errorLabel: string }) {
   const locale = useLocale();
   const t = L[locale as Lang] ?? L.en;
   const toast = useToast();
@@ -217,12 +218,19 @@ export function HovAppManager({ initial, savedLabel, errorLabel }: { initial: { 
           <p className="mb-4 text-sm text-black/55 dark:text-white/55">{t.fittingLead} {t.section}</p>
           <Field label={t.mannequin}>
             <div className="flex flex-wrap gap-2">
-              {(["couture", "classic"] as const).map((m) => (
+              {(["couture", "classic", ...(app.scan ? (["scan"] as const) : [])] as const).map((m) => (
                 <button key={m} type="button" onClick={() => setApp({ ...app, mannequin: m })} className={cn(btnGhost, app.mannequin === m && "border-[#B08D57] bg-[#B08D57]/10")}>{t[m]}</button>
               ))}
             </div>
           </Field>
           <div className="mt-3">
+            <Switch on={app.scan} set={(v) => setApp({ ...app, scan: v, mannequin: !v && app.mannequin === "scan" ? "couture" : app.mannequin })} label={t.scanOn} help={t.scanHelp} />
+            {app.scan && (
+              <div className="grid gap-3 py-3 sm:grid-cols-2">
+                <Field label={`GLB · ${t.female}`}><input className={inputClass} value={app.scanFemale} onChange={(e) => setApp({ ...app, scanFemale: e.target.value.trim() })} /></Field>
+                <Field label={`GLB · ${t.male}`}><input className={inputClass} value={app.scanMale} onChange={(e) => setApp({ ...app, scanMale: e.target.value.trim() })} /></Field>
+              </div>
+            )}
             <Switch on={app.ownPieces} set={(v) => setApp({ ...app, ownPieces: v })} label={t.own} help={t.ownHelp} />
             <Switch on={app.snapshots} set={(v) => setApp({ ...app, snapshots: v })} label={t.snaps} help={t.snapsHelp} />
           </div>
@@ -369,7 +377,12 @@ export function HovAppManager({ initial, savedLabel, errorLabel }: { initial: { 
         </Card>
       )}
 
-      {tab === "data" && <HovAppData orders={initial.orders} members={initial.members} locale={locale} savedLabel={savedLabel} errorLabel={errorLabel} />}
+      {tab === "data" && (
+        <>
+          <HovAppData orders={initial.orders} members={initial.members} locale={locale} savedLabel={savedLabel} errorLabel={errorLabel} />
+          <TestMode scope="app" initial={initial.testMode} locale={locale} myEmail={initial.myEmail} admin={initial.admin} savedLabel={savedLabel} errorLabel={errorLabel} />
+        </>
+      )}
 
       {tab === "signin" && (
         <Card title={t.tabs.signin}>

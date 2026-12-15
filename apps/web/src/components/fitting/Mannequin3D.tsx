@@ -17,7 +17,8 @@ export const FINISHES = {
 export type MannequinFinish = keyof typeof FINISHES;
 export const POSES = ["neutral", "hip", "open", "walk"] as const;
 /** Two bodies: the sculpted couture mannequin (smooth, anatomical) and the classic jointed one. */
-export const MANNEQUIN_STYLES = ["couture", "classic"] as const;
+/** "scan" is a body modelled from a photograph (a GLB file); it stands still, so poses and sleeves are left out. */
+export const MANNEQUIN_STYLES = ["couture", "classic", "scan"] as const;
 export type MannequinStyle = (typeof MANNEQUIN_STYLES)[number];
 export type MannequinPose = (typeof POSES)[number];
 export type Gender = "female" | "male";
@@ -53,6 +54,8 @@ const CLOTH: Record<GarmentFinish, { rough: number; sheen: number; clear: number
 
 export type MannequinApi = {
   setPose: (p: MannequinPose) => void;
+  /** Fetch the photographed body for a gender (once); false when it cannot be read. */
+  loadScan: (g: Gender, url: string) => Promise<boolean>;
   setFinish: (f: MannequinFinish) => void;
   build: (g: Gender, wear: Garment[], sculpt: MannequinStyle) => void;
   zoom: (d: number) => void;
@@ -69,7 +72,7 @@ type Api = MannequinApi;
  * in seven finishes and four poses, that wears the chosen pieces as tailored shells in the fabric
  * sampled from each packshot. Drag sideways to turn it, pinch / wheel / buttons to zoom.
  */
-export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", className, labels, immersive, onApi }: { gender: Gender; finish: MannequinFinish; pose: MannequinPose; wear: Garment[]; sculpt?: MannequinStyle; className?: string; immersive?: boolean; onApi?: (api: MannequinApi) => void; labels: { zoomIn: string; zoomOut: string; loading: string; hint: string; reset: string; auto: string; front: string; side: string; back: string } }) {
+export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", scans, className, labels, immersive, onApi }: { gender: Gender; finish: MannequinFinish; pose: MannequinPose; wear: Garment[]; sculpt?: MannequinStyle; /** GLB bodies for the "scan" style. */ scans?: { female?: string; male?: string }; className?: string; immersive?: boolean; onApi?: (api: MannequinApi) => void; labels: { zoomIn: string; zoomOut: string; loading: string; hint: string; reset: string; auto: string; front: string; side: string; back: string } }) {
   const host = useRef<HTMLDivElement>(null);
   const onReady = useRef(onApi);
   onReady.current = onApi;
@@ -146,6 +149,8 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", cl
       let joints: { sR: T.Group; sL: T.Group; eR: T.Group; eL: T.Group; lR: T.Group; lL: T.Group } | null = null;
       let target = POSE.neutral;
       let bodyH = 1.75;
+      const scans: Partial<Record<Gender, T.Object3D>> = {};
+      let rigid = false;
       const textures: T.Texture[] = [];
 
       const lathe = (pts: [number, number][], seg = 48) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(Math.max(0.0005, r), y)), seg);
@@ -288,6 +293,8 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", cl
         figure.position.y = 0;
         textures.splice(0).forEach((t) => t.dispose());
         const couture = sculpt !== "classic";
+        const scan = sculpt === "scan" ? scans[gender] : undefined;
+        rigid = !!scan;
         const b = BODY[gender];
         const C = SCULPT[gender];
         skin.clearcoat = couture ? 0.45 : 0.12;
@@ -511,6 +518,28 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", cl
           legShell = (off: number, wide: number) => lathe(legProfile(b, off, wide), 32);
         }
         joints = { sR, sL, eR, eL, lR, lL };
+        if (scan) {
+          // The sculpted body gives the measures; the photographed one takes its place on the stand.
+          figure.traverse((o) => {
+            const me = o as T.Mesh;
+            if (me.isMesh && me.material === skin) me.visible = false;
+          });
+          const body = scan.clone(true);
+          const box = new THREE.Box3().setFromObject(body);
+          const size = box.getSize(new THREE.Vector3());
+          const k = bodyH / Math.max(0.01, size.y);
+          body.scale.setScalar(k);
+          body.position.set(-(box.min.x + size.x / 2) * k, -box.min.y * k, -(box.min.z + size.z / 2) * k);
+          body.traverse((o) => {
+            const me = o as T.Mesh;
+            if (me.isMesh) {
+              me.material = skin;
+              me.castShadow = true;
+              me.receiveShadow = true;
+            }
+          });
+          figure.add(body);
+        }
 
         // —— what it wears ——
         const second = (g: Garment, fallback: string) => new THREE.MeshPhysicalMaterial({ color: g.color2 || fallback, roughness: 0.5, metalness: 0 });
@@ -669,7 +698,7 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", cl
             // The sculpted body is closed up to the base of the neck; the classic one stops at the shoulder line.
             add(shellGeo(hem, couture ? neckY - 0.003 : top - 0.006, o, isCoat ? 0.03 : 0.006, isCoat ? 0.012 : g.category === "jacket" ? 0.006 : 0));
             outer = Math.max(outer, o + (isCoat ? 0.012 : g.category === "jacket" ? 0.006 : 0));
-            sleeves(m, o * 0.8, g.category !== "top");
+            if (!scan) sleeves(m, o * 0.8, g.category !== "top");
             if (g.category !== "top") {
               // A soft collar, so the neckline reads as a jacket.
               const collar = mesh(new THREE.TorusGeometry(0.078, 0.016, 12, 40), m);
@@ -837,8 +866,12 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", cl
       });
       io.observe(el);
 
+      let wanted = POSE.neutral;
       api.current = {
-        build,
+        build: (g, wear, sculpt) => {
+          build(g, wear, sculpt);
+          target = rigid ? POSE.neutral : wanted;
+        },
         zoom,
         reset,
         view: (v) => {
@@ -854,7 +887,20 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", cl
           return renderer.domElement.toDataURL("image/png");
         },
         setPose: (p) => {
-          target = POSE[p] ?? POSE.neutral;
+          wanted = POSE[p] ?? POSE.neutral;
+          target = rigid ? POSE.neutral : wanted;
+        },
+        loadScan: async (g, url) => {
+          if (scans[g]) return true;
+          try {
+            const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
+            const gltf = await new GLTFLoader().loadAsync(url);
+            if (dead) return false;
+            scans[g] = gltf.scene;
+            return true;
+          } catch {
+            return false;
+          }
         },
         setFinish: (f) => {
           const x = FINISHES[f] ?? FINISHES.ivory;
@@ -905,10 +951,15 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", cl
   }, []);
 
   const wearKey = wear.map((g) => `${g.slug}:${g.color}:${g.color2 ?? ""}:${g.finish}:${g.category}:${g.shape ?? ""}:${g.packshot ?? ""}`).join("|");
+  const scanUrl = sculpt === "scan" ? scans?.[gender] : undefined;
   useEffect(() => {
-    api.current?.build(gender, latest.current.wear, sculpt);
+    const a = api.current;
+    if (!a) return;
+    a.build(gender, latest.current.wear, sculpt);
+    // The photographed body arrives a moment later; until then (or if it cannot be read) the sculpted one stands in.
+    if (scanUrl) void a.loadScan(gender, scanUrl).then((ok) => ok && api.current === a && latest.current.sculpt === "scan" && latest.current.gender === gender && a.build(gender, latest.current.wear, "scan"));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gender, wearKey, sculpt, ready]);
+  }, [gender, wearKey, sculpt, scanUrl, ready]);
   useEffect(() => {
     api.current?.setFinish(finish);
   }, [finish, ready]);
