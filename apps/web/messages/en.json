@@ -2281,7 +2281,10 @@
     "igEmpty": "Add the link of a post in Admin › Social and it appears here, drawn by Instagram.",
     "igHouseTitle": "Instagram, from the house",
     "igHouseLead": "Our latest Instagram posts, chosen by us. Slide and tap one to open it on Instagram.",
-    "igView": "Open"
+    "igView": "Open",
+    "ttHouseTitle": "TikTok, from the house",
+    "ttHouseLead": "Our videos, chosen by us. Tap one: it plays full screen.",
+    "ttOpen": "Open TikTok"
   },
   "MatrixCompat": {
     "kicker": "Matrix for two",

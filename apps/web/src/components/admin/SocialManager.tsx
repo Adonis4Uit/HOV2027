@@ -35,7 +35,14 @@ const T = {
   addBtn: { pl: "Dodaj", en: "Add", it: "Aggiungi" },
   needImage: { pl: "Dodano. Instagram pokaże go w swoim oficjalnym oknie na /social; okładka jest opcjonalna (dla siatki postów).", en: "Added. Instagram shows it in its official frame on /social; a cover is optional (for the posts grid).", it: "Aggiunto. Instagram lo mostra nel suo riquadro ufficiale su /social; la copertina è facoltativa (per la griglia dei post)." },
   posts: { pl: "Posty", en: "Posts", it: "Post" },
-  orderHelp: { pl: "Przeciągnij, aby zmienić kolejność (lub użyj strzałek). Przypięte są zawsze pierwsze.", en: "Drag to reorder (or use the arrows). Pinned posts always come first.", it: "Trascina per cambiare l'ordine (o usa le frecce). Quelli in evidenza vengono sempre prima." },
+  orderHelp: { pl: "Przytrzymaj uchwyt ⠿ i przesuń (palcem lub myszą), żeby zmienić kolejność; potem „Zapisz kolejność”. Przypięte są zawsze pierwsze.", en: "Hold the ⠿ handle and move it (finger or mouse) to reorder, then “Save order”. Pinned posts always come first.", it: "Tieni premuta la maniglia ⠿ e spostala (dito o mouse) per cambiare l'ordine, poi “Salva l'ordine”. Quelli in evidenza vengono sempre prima." },
+  viewGrid: { pl: "Duże", en: "Large", it: "Grandi" },
+  viewList: { pl: "Lista", en: "List", it: "Lista" },
+  viewDetails: { pl: "Szczegóły", en: "Details", it: "Dettagli" },
+  edit: { pl: "Edytuj", en: "Edit", it: "Modifica" },
+  hiddenTag: { pl: "ukryty", en: "hidden", it: "nascosto" },
+  pinnedTag: { pl: "przypięty", en: "pinned", it: "in evidenza" },
+  orderAll: { pl: "Kolejność zmienisz w widoku „Wszystkie”.", en: "Switch to “All” to change the order.", it: "Per cambiare l'ordine passa a “Tutti”." },
   saveOrder: { pl: "Zapisz kolejność", en: "Save the order", it: "Salva l'ordine" },
   none: { pl: "Brak postów.", en: "No posts yet.", it: "Ancora nessun post." },
   date: { pl: "Data", en: "Date", it: "Data" },
@@ -59,6 +66,8 @@ const T = {
   igMode: { pl: "Blok Instagram na /social (tylko jeden naraz)", en: "Instagram block on /social (one at a time)", it: "Blocco Instagram su /social (uno alla volta)" },
   igModeHouse: { pl: "Posty dodane tutaj linkiem (okładka + opis), jako przesuwany pasek", en: "Posts added here by link (cover + caption), as a sliding strip", it: "Post aggiunti qui con il link (copertina + descrizione), come striscia scorrevole" },
   igModeLive: { pl: "Instagram na żywo, automatyczny (beta: oficjalne okna Instagrama)", en: "Live Instagram, automatic (beta: Instagram's official frames)", it: "Instagram live automatico (beta: riquadri ufficiali di Instagram)" },
+  ttMode: { pl: "Blok TikTok na /social (tylko jeden naraz)", en: "TikTok block on /social (one at a time)", it: "Blocco TikTok su /social (uno alla volta)" },
+  ttModeHouse: { pl: "Filmy dodane tutaj linkiem (okładka + opis), jako przesuwany pasek; odtwarzane na pełnym ekranie", en: "Videos added here by link (cover + caption), as a sliding strip; they play full screen", it: "Video aggiunti qui con il link (copertina + descrizione), come striscia scorrevole; si riproducono a schermo intero" },
   igModeOff: { pl: "Ukryty", en: "Hidden", it: "Nascosto" },
   liveIg: { pl: "Instagram na /social: posty dodane linkiem, pokazane oficjalnym oknem Instagrama (bez konta Creator)", en: "Instagram on /social: posts added by link, shown in Instagram's official frame (no Creator account needed)", it: "Instagram su /social: i post aggiunti con il link, mostrati nel riquadro ufficiale di Instagram (senza account Creator)" },
   bFeed: { pl: "Ostatnie posty", en: "Latest posts", it: "Ultimi post" },
@@ -130,9 +139,48 @@ export function SocialManager({ contact, posts, status, isAdmin, config }: { con
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [posts]);
   const drag = useRef<number | null>(null);
-  // Cards are dragged with a mouse only: on phones a long press must stay free for "Paste" in the captions.
-  const [fine, setFine] = useState(false);
-  useEffect(() => setFine(matchMedia("(pointer: fine)").matches), []);
+  // Three ways to see the posts (remembered in this browser) and reordering by a handle, with finger or mouse.
+  const [view, setView] = useState<"grid" | "list" | "details">("grid");
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const [dragging, setDragging] = useState<string | null>(null);
+  useEffect(() => {
+    const v = localStorage.getItem("hov.admin.socialView");
+    if (v === "list" || v === "details" || v === "grid") setView(v);
+  }, []);
+  const pickView = (v: "grid" | "list" | "details") => {
+    setView(v);
+    try {
+      localStorage.setItem("hov.admin.socialView", v);
+    } catch { /* storage blocked */ }
+  };
+  const handle = (idx: number, id: string) => ({
+    onPointerDown: (e: React.PointerEvent) => {
+      if (filter !== "all") return;
+      e.preventDefault();
+      drag.current = idx;
+      setDragging(id);
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    },
+    onPointerMove: (e: React.PointerEvent) => {
+      if (drag.current === null) return;
+      if (e.clientY < 90) window.scrollBy(0, -14);
+      else if (e.clientY > window.innerHeight - 90) window.scrollBy(0, 14);
+      const el = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>("[data-post-idx]");
+      const to = el ? Number(el.dataset.postIdx) : NaN;
+      if (Number.isFinite(to) && to !== drag.current) {
+        move(drag.current, to);
+        drag.current = to;
+      }
+    },
+    onPointerUp: () => {
+      drag.current = null;
+      setDragging(null);
+    },
+    onPointerCancel: () => {
+      drag.current = null;
+      setDragging(null);
+    },
+  });
 
   const call = async (body: Record<string, unknown>) => {
     const { data, error } = await supabaseBrowser().functions.invoke("hov-social", { body });
@@ -209,25 +257,55 @@ export function SocialManager({ contact, posts, status, isAdmin, config }: { con
           </div>
         }>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs text-black/50 dark:text-white/50">{t("orderHelp")}</p>
+            <div className="inline-flex rounded-full border border-black/10 p-0.5 dark:border-white/15" role="group">
+              {(["grid", "list", "details"] as const).map((v) => (
+                <button key={v} type="button" onClick={() => pickView(v)} aria-pressed={view === v} className={cn("rounded-full px-3 py-1.5 text-xs", view === v ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 dark:text-white/60")}>
+                  {t(v === "grid" ? "viewGrid" : v === "list" ? "viewList" : "viewDetails")}
+                </button>
+              ))}
+            </div>
             {orderDirty && <button type="button" onClick={saveOrder} className={cn(btnPrimary, "h-9")}>{t("saveOrder")}</button>}
           </div>
+          <p className="mb-4 text-xs text-black/50 dark:text-white/50">{filter === "all" ? t("orderHelp") : t("orderAll")}</p>
           {shown.length === 0 ? (
             <p className="py-10 text-center text-sm text-black/45 dark:text-white/45">{t("none")}</p>
           ) : (
-            <ul className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
+            <ul className={cn(view === "grid" ? "grid gap-4 sm:grid-cols-2 2xl:grid-cols-3" : "space-y-2")}>
               {shown.map((p) => {
                 const idx = order.findIndex((o) => o.id === p.id);
+                const grip = filter === "all" && (
+                  <span {...handle(idx, p.id)} title="⠿" className="flex h-10 w-8 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-lg text-black/40 select-none active:cursor-grabbing dark:text-white/40">⠿</span>
+                );
+                const thumb = (size: string) => (
+                  <span className={cn("relative shrink-0 overflow-hidden rounded-lg bg-black/5 dark:bg-white/5", size)}>
+                    {p.image && <Image src={p.image} alt="" fill sizes="96px" className="object-cover" />}
+                    <span className="absolute bottom-1 left-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/55 text-white"><NetworkMark network={p.network as SocialNetwork | "house"} className="h-3 w-3" /></span>
+                  </span>
+                );
                 return (
-                  <li
-                    key={p.id}
-                    draggable={filter === "all" && fine}
-                    onDragStart={() => (drag.current = idx)}
-                    onDragOver={(e) => e.preventDefault()}
-                    onDrop={() => drag.current != null && move(drag.current, idx)}
-                    className="cursor-grab active:cursor-grabbing"
-                  >
-                    <PostCard p={p} t={t} call={call} onUp={() => move(idx, idx - 1)} onDown={() => move(idx, idx + 1)} />
+                  <li key={p.id} data-post-idx={idx} className={cn("transition-[transform,opacity,box-shadow] duration-200", dragging === p.id && "relative z-10 scale-[1.02] opacity-90 shadow-xl")}>
+                    {view === "grid" || expanded === p.id ? (
+                      <div className="relative">
+                        {grip && <div className="absolute top-2 left-1/2 z-10 -translate-x-1/2 rounded-full bg-white/90 shadow dark:bg-black/70">{grip}</div>}
+                        <PostCard p={p} t={t} call={call} onUp={() => move(idx, idx - 1)} onDown={() => move(idx, idx + 1)} />
+                        {expanded === p.id && <button type="button" onClick={() => setExpanded(null)} className="mt-2 w-full rounded-md border border-black/10 py-2 text-xs dark:border-white/15">↑</button>}
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-3 rounded-xl border border-black/10 bg-white p-2 dark:border-white/10 dark:bg-white/[0.03]">
+                        {grip}
+                        {thumb(view === "list" ? "h-14 w-14" : "h-20 w-20")}
+                        <div className="min-w-0 flex-1">
+                          <p className={cn("text-sm", view === "list" ? "truncate" : "line-clamp-2")}>{p.title || p.caption || p.url || "—"}</p>
+                          <p className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-black/50 dark:text-white/50">
+                            <span>{p.posted_at.slice(0, 10)}</span>
+                            {view === "details" && <span className="uppercase">{p.kind}</span>}
+                            {p.pinned && <span className="rounded-full bg-[#C6A15B]/20 px-2 text-[#8a6a2e] dark:text-[#E3C27E]">{t("pinnedTag")}</span>}
+                            {p.visible === false && <span className="rounded-full bg-red-500/10 px-2 text-red-700 dark:text-red-300">{t("hiddenTag")}</span>}
+                          </p>
+                        </div>
+                        <button type="button" onClick={() => setExpanded(p.id)} className="h-9 shrink-0 rounded-md border border-black/10 px-3 text-xs dark:border-white/15">{t("edit")}</button>
+                      </div>
+                    )}
                   </li>
                 );
               })}
@@ -245,10 +323,15 @@ export function SocialManager({ contact, posts, status, isAdmin, config }: { con
                 <NetworkMark network={k} className="h-4 w-4" /> {t(k === "house" ? "srcHouse" : k === "instagram" ? "srcIg" : "srcTt")}
               </label>
             ))}
-            <label className="flex items-start gap-3 pt-2">
-              <input type="checkbox" className="mt-1" checked={cfg.tiktokEmbed} onChange={(e) => saveCfg({ ...cfg, tiktokEmbed: e.target.checked })} />
-              <span>{t("live")}</span>
-            </label>
+            <fieldset className="mt-2 rounded-lg border border-black/10 p-3 dark:border-white/15">
+              <legend className="px-1 text-xs text-black/55 dark:text-white/55">{t("ttMode")}</legend>
+              {(["live", "house", "off"] as const).map((m) => (
+                <label key={m} className="flex items-start gap-3 py-1">
+                  <input type="radio" name="ttmode" className="mt-1" checked={cfg.tiktokMode === m} onChange={() => saveCfg({ ...cfg, tiktokMode: m })} />
+                  <span>{t(m === "house" ? "ttModeHouse" : m === "live" ? "live" : "igModeOff")}</span>
+                </label>
+              ))}
+            </fieldset>
             <fieldset className="mt-2 rounded-lg border border-black/10 p-3 dark:border-white/15">
               <legend className="px-1 text-xs text-black/55 dark:text-white/55">{t("igMode")}</legend>
               {(["house", "live", "off"] as const).map((m) => (

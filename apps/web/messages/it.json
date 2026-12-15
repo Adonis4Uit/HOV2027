@@ -2281,7 +2281,10 @@
     "igEmpty": "Aggiungi il link di un post in Admin › Social e comparirà qui, mostrato da Instagram.",
     "igHouseTitle": "Instagram, dalla maison",
     "igHouseLead": "I nostri ultimi post Instagram, scelti da noi. Scorri e tocca per aprirli su Instagram.",
-    "igView": "Apri"
+    "igView": "Apri",
+    "ttHouseTitle": "TikTok, dalla maison",
+    "ttHouseLead": "I nostri video, scelti da noi. Tocca: parte a schermo intero.",
+    "ttOpen": "Apri TikTok"
   },
   "MatrixCompat": {
     "kicker": "Matrice per due",

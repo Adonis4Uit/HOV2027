@@ -11,7 +11,7 @@ import { getFeed, getSocialSettings, igEmbed, socialProfiles, type SocialBlock }
 import { TikTokLive } from "@/components/social/TikTokLive";
 import { InstagramLive } from "@/components/social/InstagramLive";
 import { Fragment } from "react";
-import { InstagramCarousel } from "@/components/social/InstagramCarousel";
+import { SocialStrip } from "@/components/social/SocialStrip";
 
 export const revalidate = 300;
 
@@ -26,6 +26,7 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
   setRequestLocale(locale);
   if (!(await sectionOn("social"))) notFound();
   const [t, settings, posts, imgs, cfg] = await Promise.all([getTranslations("Social"), getSettings(), getFeed(60), getSiteImages(), getSocialSettings()]);
+  const feedLabels = { all: t("all"), open: t.raw("open") as string, pinned: t("pinned"), video: t("video"), reel: t("reel"), carousel: t("carousel"), close: t("close"), house: t("house"), openLink: t("openLink") };
   const profiles = socialProfiles(settings.contact).filter((p) => p.network !== "facebook" || p.url !== settings.contact.instagram);
   const [first, second] = profiles;
   const tiktok = profiles.find((p) => p.network === "tiktok");
@@ -51,7 +52,11 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
       </section>
     ),
     live:
-      cfg.tiktokEmbed && cfg.sources.tiktok && tiktok ? (
+      cfg.tiktokMode === "house" && tiktok && posts.some((p) => p.network === "tiktok" && p.image) ? (
+        <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-24">
+          <SocialStrip network="tiktok" posts={posts.filter((p) => p.network === "tiktok" && p.image)} handle={tiktok.handle} url={tiktok.url} labels={{ title: t("ttHouseTitle"), lead: t("ttHouseLead"), open: t("ttOpen") }} feed={feedLabels} />
+        </section>
+      ) : cfg.tiktokMode === "live" && cfg.sources.tiktok && tiktok ? (
         <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-24">
           <TikTokLive handle={tiktok.handle} url={tiktok.url} labels={{ title: t("liveTitle"), lead: t("liveLead"), load: t("liveLoad"), note: t("liveNote") }} />
         </section>
@@ -59,7 +64,7 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
     liveIg:
       cfg.instagramMode === "house" && insta && posts.some((p) => p.network === "instagram" && p.image) ? (
         <section className="mx-auto max-w-[1440px] px-6 pt-10 md:pt-14">
-          <InstagramCarousel posts={posts.filter((p) => p.network === "instagram" && p.image)} handle={insta.handle} url={insta.url} labels={{ title: t("igHouseTitle"), lead: t("igHouseLead"), open: t("igOpen"), view: t("igView") }} />
+          <SocialStrip network="instagram" posts={posts.filter((p) => p.network === "instagram" && p.image)} handle={insta.handle} url={insta.url} labels={{ title: t("igHouseTitle"), lead: t("igHouseLead"), open: t("igOpen") }} feed={feedLabels} />
         </section>
       ) : cfg.instagramMode === "live" && cfg.sources.instagram && insta ? (
         <section className="mx-auto max-w-[1440px] px-6 pt-10 md:pt-14">
@@ -71,7 +76,7 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
         <h2 className="font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{t("latest")}</h2>
         {posts.length ? (
           <div className="mt-10">
-            <SocialFeed posts={posts} labels={{ all: t("all"), open: t.raw("open") as string, pinned: t("pinned"), video: t("video"), reel: t("reel"), carousel: t("carousel"), close: t("close"), house: t("house"), openLink: t("openLink") }} />
+            <SocialFeed posts={posts} labels={feedLabels} />
           </div>
         ) : (
           <div className="mt-10 grid items-center gap-8 border border-hairline p-8 md:grid-cols-[280px_1fr] md:p-12">

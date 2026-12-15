@@ -356,6 +356,9 @@ At the end of every session update this file + push, and send the owner an Itali
   - Social: Instagram block mode (`social.instagramMode`: house | live | off, radio in Admin › Social). "house" =
     `components/social/InstagramCarousel.tsx` (posts added by link with cover + caption, sideways strip). Admin post
     cards are draggable only with a mouse (long-press paste works on phones).
-  - Owner (21:06) wants next: admin posts list with view modes (large / thumbnails / details) and touch drag to reorder;
-    TikTok "house" strip like Instagram (posts added by link, video preview) and a full-screen viewer that plays the
-    TikTok/Instagram embed for both strips.
+  - Done (commit after fa935ae): `components/social/SocialStrip.tsx` (Instagram or TikTok strip of posts added by link,
+    tap → full-screen `Viewer` that plays the official embed: TikTok `player/v1` via `ttEmbed()`, Instagram embed);
+    `social.tiktokMode` (live | house | off) next to `instagramMode`, radios in Admin › Social. TikTok posts in "Latest
+    posts" also play in the viewer. Admin › Social posts: views Large / List / Details (remembered in the browser),
+    reorder by the ⠿ handle with finger or mouse (pointer events, auto-scroll), then "Save order"; "Edit" opens the
+    full card in list views.

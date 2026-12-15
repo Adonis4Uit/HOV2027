@@ -73,6 +73,11 @@ export const igEmbed = (p: Pick<SocialPost, "network" | "url">) => {
   const m = p.network === "instagram" && p.url ? p.url.match(/instagram\.com\/(p|reel|tv)\/([\w-]+)/) : null;
   return m ? `https://www.instagram.com/${m[1]}/${m[2]}/embed/captioned/` : null;
 };
+/** TikTok's official embed player for a video added by link (plays inside the page). */
+export const ttEmbed = (p: Pick<SocialPost, "network" | "url">) => {
+  const m = p.network === "tiktok" && p.url ? p.url.match(/\/video\/(\d{8,})/) : null;
+  return m ? `https://www.tiktok.com/player/v1/${m[1]}?autoplay=1&loop=1&description=1&music_info=1&rel=0` : null;
+};
 export const postHref = (p: SocialPost) => p.link || p.url || null;
 
 export const SOCIAL_BLOCKS = ["profiles", "live", "liveIg", "feed", "tag"] as const;
@@ -89,6 +94,8 @@ export type SocialSettings = {
    * "live" = Instagram's official frames, automatic (beta); "off" = hidden. Only one at a time.
    */
   instagramMode: "off" | "house" | "live";
+  /** The TikTok block: "live" = TikTok's profile widget; "house" = the videos added by link, as a strip; "off". */
+  tiktokMode: "off" | "house" | "live";
   /** Order and switches of the /social page sections. */
   blocks: { key: SocialBlock; visible: boolean }[];
   /** How many previews the home band shows. */
@@ -99,6 +106,7 @@ export const SOCIAL_DEFAULT: SocialSettings = {
   tiktokEmbed: true,
   instagramEmbed: true,
   instagramMode: "house",
+  tiktokMode: "live",
   blocks: SOCIAL_BLOCKS.map((key) => ({ key, visible: true })),
   homeCount: 12,
 };
@@ -110,6 +118,7 @@ export function normalizeSocial(v: unknown): SocialSettings {
     sources: { ...SOCIAL_DEFAULT.sources, ...(o.sources ?? {}) },
     tiktokEmbed: typeof o.tiktokEmbed === "boolean" ? o.tiktokEmbed : SOCIAL_DEFAULT.tiktokEmbed,
     instagramEmbed: typeof o.instagramEmbed === "boolean" ? o.instagramEmbed : SOCIAL_DEFAULT.instagramEmbed,
+    tiktokMode: o.tiktokMode === "off" || o.tiktokMode === "live" || o.tiktokMode === "house" ? o.tiktokMode : o.tiktokEmbed === false ? "off" : "live",
     instagramMode: o.instagramMode === "off" || o.instagramMode === "live" || o.instagramMode === "house" ? o.instagramMode : SOCIAL_DEFAULT.instagramMode,
     // A section added later lands right after its neighbour in the default order.
     blocks: SOCIAL_DEFAULT.blocks.filter((b) => !seen.has(b.key)).reduce(

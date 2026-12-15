@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { NetworkMark, networkName } from "@/components/icons/SocialIcons";
 import { cn } from "@/lib/cn";
-import { igEmbed, postHref, shortCaption, type SocialMedia, type SocialPost } from "@/lib/social";
+import { igEmbed, postHref, shortCaption, ttEmbed, type SocialMedia, type SocialPost } from "@/lib/social";
 
 export type FeedLabels = { all: string; open: string; pinned: string; video: string; reel: string; carousel: string; close: string; house: string; openLink: string };
 
@@ -69,9 +69,11 @@ export function SocialFeed({ posts, labels }: { posts: SocialPost[]; labels: Fee
 }
 
 /** Full-screen viewer: swipe or arrows between posts, every picture / video / GIF of the post, link to the original. */
-export function Viewer({ posts, index, onIndex, labels }: { posts: SocialPost[]; index: number; onIndex: (i: number | null) => void; labels: FeedLabels }) {
+export function Viewer({ posts, index, onIndex, labels, play }: { posts: SocialPost[]; index: number; onIndex: (i: number | null) => void; labels: FeedLabels; play?: boolean }) {
   const p = posts[index]!;
-  const media: SocialMedia[] = p.media?.length ? p.media : p.image ? [{ url: p.image, type: "image" }] : [];
+  // Instagram and TikTok posts play in their official player (TikTok always, Instagram when asked or without a cover).
+  const embed = ttEmbed(p) ?? (play ? igEmbed(p) : null);
+  const media: SocialMedia[] = embed ? [] : p.media?.length ? p.media : p.image ? [{ url: p.image, type: "image" }] : [];
   const [m, setM] = useState(0);
   const href = postHref(p);
   const fmt = useFormatter();
@@ -94,8 +96,16 @@ export function Viewer({ posts, index, onIndex, labels }: { posts: SocialPost[];
     <div role="dialog" aria-modal="true" className="fixed inset-0 z-[120] flex animate-[hov-fade-in_.3s_both] flex-col bg-[#0C0B0D]/96 text-[#EDE6DA] backdrop-blur-md md:flex-row">
       <button type="button" onClick={() => onIndex(null)} aria-label={labels.close} className="absolute top-4 right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-xl hover:bg-white/20">×</button>
       <div className="relative flex min-h-0 flex-1 items-center justify-center p-4 pt-16 md:p-10">
-        {!cur && igEmbed(p) && (
-          <iframe key={p.id} title="Instagram" src={igEmbed(p)!} loading="lazy" className="h-full max-h-[86svh] w-full max-w-[540px] animate-[hov-swap-in_.4s_both] rounded-xl border-0 bg-white" />
+        {!cur && (embed ?? igEmbed(p)) && (
+          <iframe
+            key={p.id}
+            title={p.network === "tiktok" ? "TikTok" : "Instagram"}
+            src={(embed ?? igEmbed(p))!}
+            loading="lazy"
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            allowFullScreen
+            className={cn("h-full max-h-[86svh] w-full animate-[hov-swap-in_.4s_both] rounded-xl border-0", p.network === "tiktok" ? "aspect-[9/16] max-w-[min(420px,calc(86svh*9/16))] bg-black" : "max-w-[540px] bg-white")}
+          />
         )}
         {cur && (
           <div key={`${p.id}-${m}`} className="relative flex h-full w-full animate-[hov-swap-in_.4s_both] items-center justify-center">
