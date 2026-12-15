@@ -111,10 +111,15 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
               {p.onSale && p.was && !p.sold && <span className="font-mono text-sm text-muted line-through">{pln.format(p.was)}</span>}
               <span className="font-mono text-xs text-muted">{p.eurFixed ? "" : "≈ "}{eur.format(p.priceEur)}</span>
             </p>
+            {!p.onSale && p.upcomingOff && p.saleStartsAt && !p.sold && (
+              <p className="hov-rise mt-4 inline-flex items-center gap-3 border border-plum/40 px-4 py-2 text-[11px] tracking-[0.18em] text-plum uppercase dark:border-gold/40 dark:text-gold">
+                <span className="font-mono font-semibold">−{p.upcomingOff}%</span> {p.saleLabel || t("product.saleLabel")} · {t("product.saleFrom")} {new Date(p.saleStartsAt).toLocaleDateString(locale, { day: "numeric", month: "long" })}
+              </p>
+            )}
             {p.onSale && p.was && !p.sold && (
               <div className="hov-rise hov-sale-tag relative mt-4 flex w-fit items-center gap-3 overflow-hidden bg-plum px-4 py-2.5 text-[11px] tracking-[0.2em] text-white uppercase [animation-delay:240ms]">
                 <span className="font-mono text-sm font-semibold">−{Math.round((1 - p.price / p.was) * 100)}%</span>
-                <span>{t("product.saleLabel")}</span>
+                <span>{p.saleLabel || t("product.saleLabel")}</span>
                 {p.saleEndsAt && (
                   <span className="border-l border-white/30 pl-3 normal-case tracking-normal">
                     {t("product.saleEnds")} <Countdown to={p.saleEndsAt} units={{ d: "d", h: "h", m: "m", s: "s" }} />

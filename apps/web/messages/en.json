@@ -472,7 +472,8 @@
       "photoCredit": "Photo by <who>{name}</who> on <site>Unsplash</site>",
       "zoom": "Zoom",
       "saleLabel": "Special price",
-      "saleEnds": "ends in"
+      "saleEnds": "ends in",
+      "saleFrom": "from"
     },
     "closed": {
       "kicker": "The boutique",
@@ -1467,5 +1468,127 @@
     "shop": "Enter the boutique",
     "calc": "Find your Venus",
     "company": "Company"
+  },
+  "SignDeep": {
+    "glanceKicker": "The sign at a glance",
+    "element": "Element",
+    "modality": "Mode",
+    "ruler": "Ruler",
+    "opposite": "Opposite",
+    "dignity": "Venus here",
+    "palette": "Palette",
+    "dignities": {
+      "domicile": "At home: Venus rules this sign",
+      "exaltation": "Exalted: Venus at her finest",
+      "detriment": "In detriment: love asks for effort",
+      "fall": "In fall: beauty through precision",
+      "peregrine": "A guest: Venus takes the sign's colours"
+    },
+    "modalities": {
+      "cardinal": {
+        "title": "Cardinal",
+        "text": "You start trends rather than follow them: first to wear it, first to drop it."
+      },
+      "fixed": {
+        "title": "Fixed",
+        "text": "Loyal to a silhouette for years: invest, repair, keep."
+      },
+      "mutable": {
+        "title": "Mutable",
+        "text": "A wardrobe that changes shape with you: layers, pieces that do two jobs."
+      }
+    },
+    "planets": {
+      "mars": "Mars",
+      "venus": "Venus",
+      "mercury": "Mercury",
+      "moon": "Moon",
+      "sun": "Sun",
+      "pluto": "Pluto",
+      "jupiter": "Jupiter",
+      "saturn": "Saturn",
+      "uranus": "Uranus",
+      "neptune": "Neptune"
+    },
+    "elements": {
+      "fire": {
+        "do": [
+          "Gold, red and anything that catches light",
+          "One statement piece per look",
+          "Sharp shoulders and confident lines"
+        ],
+        "avoid": [
+          "Beige on beige",
+          "Fabrics that hide your movement",
+          "Playing small"
+        ],
+        "care": "Lamé and velvet: steam, never iron directly."
+      },
+      "earth": {
+        "do": [
+          "Wool, cashmere, leather that ages well",
+          "Tailoring that fits to the millimetre",
+          "Neutrals with one rich accent"
+        ],
+        "avoid": [
+          "Synthetic shine",
+          "Trends with a short life",
+          "Anything scratchy"
+        ],
+        "care": "Wool rests a day between wears; brush, don't wash."
+      },
+      "air": {
+        "do": [
+          "Prints, pleats and clever details",
+          "Light layers you can rearrange",
+          "A bold accessory as conversation"
+        ],
+        "avoid": [
+          "Heavy, airless fabrics",
+          "Total looks from one brand",
+          "Anything that feels like a uniform"
+        ],
+        "care": "Silks and chiffons: cold hand wash, dry flat."
+      },
+      "water": {
+        "do": [
+          "Silk, satin and fluid drape",
+          "Deep colours: ink, plum, sea",
+          "Pieces with a story or a past"
+        ],
+        "avoid": [
+          "Stiff, armour-like cuts",
+          "Cold, sterile whites",
+          "Overexposure"
+        ],
+        "care": "Satin and slips: cool iron inside out, store hanging."
+      }
+    },
+    "wearKicker": "How to dress this Venus",
+    "do": "Wear",
+    "avoid": "Leave",
+    "care": "Care",
+    "compatKicker": "Venus with Venus",
+    "compatTitle": "Who shares your taste",
+    "harmony": "Same element: you swap wardrobes",
+    "complement": "Complementary: you complete each other",
+    "magnetic": "Opposite: magnetic, never boring",
+    "tarotKicker": "The card of the sign",
+    "tarotOpen": "Read the card",
+    "transitKicker": "Venus in the sky",
+    "transitNow": "Venus is in {sign} now: the season of this wardrobe.",
+    "transitNext": "Venus returns to {sign} on {date}.",
+    "transitIn": "in",
+    "journalKicker": "From the Journal",
+    "readingsTitle": "A reading for this Venus",
+    "readingsText": "The astrologer reads your Venus, Matrix and numbers together, with a personal note.",
+    "readingsCta": "Order a reading",
+    "yourVenus": "This is your Venus.",
+    "yourVenusText": "Everything on this page was written for you.",
+    "otherVenus": "Your Venus is in {sign}.",
+    "otherVenusCta": "Go to your sign",
+    "guestVenus": "Is this your Venus?",
+    "guestVenusCta": "Find out in 10 seconds",
+    "profile": "My astral profile"
   }
 }

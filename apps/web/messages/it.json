@@ -472,7 +472,8 @@
       "photoCredit": "Foto di <who>{name}</who> su <site>Unsplash</site>",
       "zoom": "Ingrandisci",
       "saleLabel": "Prezzo speciale",
-      "saleEnds": "finisce tra"
+      "saleEnds": "finisce tra",
+      "saleFrom": "dal"
     },
     "closed": {
       "kicker": "La boutique",
@@ -1467,5 +1468,127 @@
     "shop": "Entra in boutique",
     "calc": "Trova la tua Venere",
     "company": "Società"
+  },
+  "SignDeep": {
+    "glanceKicker": "Il segno in breve",
+    "element": "Elemento",
+    "modality": "Qualità",
+    "ruler": "Pianeta guida",
+    "opposite": "Segno opposto",
+    "dignity": "Venere qui",
+    "palette": "Palette",
+    "dignities": {
+      "domicile": "Nel suo domicilio: Venere governa questo segno",
+      "exaltation": "In esaltazione: Venere al suo meglio",
+      "detriment": "In esilio: l'amore chiede impegno",
+      "fall": "In caduta: bellezza attraverso la precisione",
+      "peregrine": "Ospite: Venere prende i colori del segno"
+    },
+    "modalities": {
+      "cardinal": {
+        "title": "Cardinale",
+        "text": "Le tendenze le inizi, non le segui: la prima a indossarle, la prima a lasciarle."
+      },
+      "fixed": {
+        "title": "Fisso",
+        "text": "Fedele a una silhouette per anni: investi, ripari, conservi."
+      },
+      "mutable": {
+        "title": "Mobile",
+        "text": "Un guardaroba che cambia forma con te: strati e capi che fanno due lavori."
+      }
+    },
+    "planets": {
+      "mars": "Marte",
+      "venus": "Venere",
+      "mercury": "Mercurio",
+      "moon": "Luna",
+      "sun": "Sole",
+      "pluto": "Plutone",
+      "jupiter": "Giove",
+      "saturn": "Saturno",
+      "uranus": "Urano",
+      "neptune": "Nettuno"
+    },
+    "elements": {
+      "fire": {
+        "do": [
+          "Oro, rosso e tutto ciò che prende la luce",
+          "Un capo protagonista per ogni look",
+          "Spalle decise e linee sicure"
+        ],
+        "avoid": [
+          "Beige su beige",
+          "Tessuti che nascondono il movimento",
+          "Farsi piccola"
+        ],
+        "care": "Lamé e velluto: vapore, mai ferro diretto."
+      },
+      "earth": {
+        "do": [
+          "Lana, cashmere, pelle che invecchia bene",
+          "Sartoria al millimetro",
+          "Neutri con un solo accento ricco"
+        ],
+        "avoid": [
+          "Lucido sintetico",
+          "Mode di una stagione",
+          "Tutto ciò che punge"
+        ],
+        "care": "La lana riposa un giorno tra un uso e l'altro; spazzola, non lavare."
+      },
+      "air": {
+        "do": [
+          "Stampe, plissé e dettagli intelligenti",
+          "Strati leggeri da ricombinare",
+          "Un accessorio audace che fa conversazione"
+        ],
+        "avoid": [
+          "Tessuti pesanti e senz'aria",
+          "Total look di un solo marchio",
+          "Tutto ciò che sembra una divisa"
+        ],
+        "care": "Sete e chiffon: lavaggio a mano a freddo, asciugare in piano."
+      },
+      "water": {
+        "do": [
+          "Seta, raso e drappeggi fluidi",
+          "Colori profondi: inchiostro, prugna, mare",
+          "Capi con una storia"
+        ],
+        "avoid": [
+          "Tagli rigidi come armature",
+          "Bianchi freddi e sterili",
+          "Mostrare troppo"
+        ],
+        "care": "Raso e sottovesti: ferro tiepido al rovescio, conservare appesi."
+      }
+    },
+    "wearKicker": "Come vestire questa Venere",
+    "do": "Indossa",
+    "avoid": "Lascia",
+    "care": "Cura",
+    "compatKicker": "Venere con Venere",
+    "compatTitle": "Chi condivide il tuo gusto",
+    "harmony": "Stesso elemento: vi scambiate il guardaroba",
+    "complement": "Complementari: vi completate",
+    "magnetic": "Opposto: magnetico, mai noioso",
+    "tarotKicker": "La carta del segno",
+    "tarotOpen": "Leggi la carta",
+    "transitKicker": "Venere nel cielo",
+    "transitNow": "Venere è in {sign} adesso: è la stagione di questo guardaroba.",
+    "transitNext": "Venere torna in {sign} il {date}.",
+    "transitIn": "tra",
+    "journalKicker": "Dal Journal",
+    "readingsTitle": "Una lettura per questa Venere",
+    "readingsText": "L'astrologa legge insieme la tua Venere, la Matrice e i numeri, con una nota personale.",
+    "readingsCta": "Ordina una lettura",
+    "yourVenus": "Questa è la tua Venere.",
+    "yourVenusText": "Tutto in questa pagina è scritto per te.",
+    "otherVenus": "La tua Venere è in {sign}.",
+    "otherVenusCta": "Vai al tuo segno",
+    "guestVenus": "È questa la tua Venere?",
+    "guestVenusCta": "Scoprilo in 10 secondi",
+    "profile": "Il mio profilo astrale"
   }
 }

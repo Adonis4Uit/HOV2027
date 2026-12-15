@@ -51,7 +51,7 @@ export type ProductInput = {
   id?: string; slug?: string; title: string; maker: string; origin: string; year: number | null; era: string; category: string; size: string;
   price: number; price_eur: number | null; fabric: string; color: string; condition: string; measurements: string; venus: string[];
   tone: string; note: string; images: string[]; status: string; is_new: boolean; sort: number;
-  sale_price?: number | null; sale_price_eur?: number | null; sale_ends_at?: string | null;
+  sale_price?: number | null; sale_price_eur?: number | null; sale_ends_at?: string | null; sale_starts_at?: string | null; sale_label?: string | null;
 };
 
 export async function saveProduct(p: ProductInput): Promise<Result> {
@@ -83,6 +83,8 @@ export async function saveProduct(p: ProductInput): Promise<Result> {
     sale_price: p.sale_price != null && Number(p.sale_price) > 0 && Number(p.sale_price) < Number(p.price) ? Math.round(Number(p.sale_price) * 100) / 100 : null,
     sale_price_eur: p.sale_price != null && p.sale_price_eur != null && Number(p.sale_price_eur) > 0 ? Math.round(Number(p.sale_price_eur) * 100) / 100 : null,
     sale_ends_at: p.sale_price != null && p.sale_ends_at && !Number.isNaN(Date.parse(p.sale_ends_at)) ? new Date(p.sale_ends_at).toISOString() : null,
+    sale_starts_at: p.sale_price != null && p.sale_starts_at && !Number.isNaN(Date.parse(p.sale_starts_at)) ? new Date(p.sale_starts_at).toISOString() : null,
+    sale_label: p.sale_price != null ? str(p.sale_label, 40) || null : null,
   };
   const q = p.id ? g.supabase.from("products").update(row).eq("id", p.id).select("id").single() : g.supabase.from("products").insert(row).select("id").single();
   const { data, error } = await q;

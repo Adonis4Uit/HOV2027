@@ -40,6 +40,10 @@ export interface Product {
   was?: number;
   wasEur?: number;
   saleEndsAt?: string | null;
+  saleStartsAt?: string | null;
+  saleLabel?: string | null;
+  /** A sale is scheduled but not started yet: its percentage, for the "from <date>" teaser. */
+  upcomingOff?: number;
   /** Saved values for the editor. */
   salePrice?: number | null;
   salePriceEur?: number | null;
@@ -51,6 +55,7 @@ type Row = {
   fabric: string | null; color: string | null; condition: string | null; measurements: string | null; venus: string[];
   tone: string; note: string | null; images: string[]; status: ProductStatus; is_new: boolean; sort: number;
   sale_price?: number | string | null; sale_price_eur?: number | string | null; sale_ends_at?: string | null;
+  sale_starts_at?: string | null; sale_label?: string | null;
 };
 
 export const fromRow = (r: Row): Product => ({
@@ -80,11 +85,16 @@ export const fromRow = (r: Row): Product => ({
   salePrice: r.sale_price == null ? null : Number(r.sale_price),
   salePriceEur: r.sale_price_eur == null ? null : Number(r.sale_price_eur),
   saleEndsAt: r.sale_ends_at ?? null,
+  saleStartsAt: r.sale_starts_at ?? null,
+  saleLabel: r.sale_label ?? null,
 });
 
 /** Applies a running sale: the shown price becomes the sale price, the original moves to `was`. */
 export function withSale(p: Product, rate: number, now = Date.now()): Product {
-  const running = p.salePrice != null && p.salePrice < p.price && (!p.saleEndsAt || new Date(p.saleEndsAt).getTime() > now);
+  const valid = p.salePrice != null && p.salePrice < p.price && (!p.saleEndsAt || new Date(p.saleEndsAt).getTime() > now);
+  const started = !p.saleStartsAt || new Date(p.saleStartsAt).getTime() <= now;
+  if (valid && !started) return { ...p, upcomingOff: Math.round((1 - p.salePrice! / p.price) * 100) };
+  const running = valid && started;
   if (!running) return p;
   const sale = p.salePrice!;
   return { ...p, onSale: true, was: p.price, wasEur: p.priceEur, price: sale, priceEur: p.salePriceEur ?? toEur(sale, rate), eurFixed: p.salePriceEur != null };

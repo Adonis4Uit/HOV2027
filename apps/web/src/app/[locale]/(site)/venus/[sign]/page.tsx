@@ -3,6 +3,7 @@ import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { SignDeepDive } from "@/components/guide/SignDeepDive";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { OracleCard } from "@/components/guide/OracleCard";
 import { ELEMENT_ICONS, Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
@@ -156,6 +157,8 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
       )}
+
+      <SignDeepDive sign={sign} locale={locale} />
 
       {/* Previous / next sign. */}
       <nav className="mx-auto mt-28 grid max-w-[1440px] grid-cols-2 border-y border-hairline">

@@ -69,8 +69,13 @@ export function ProductCard({
           <span className="sr-only sm:not-sr-only">{labels.forVenus.replace("{sign}", signsIn[sign] ?? sign)}</span>
         </span>
         {off > 0 && !p.sold ? (
-          <span className="hov-sale-tag absolute top-3 right-3 overflow-hidden bg-plum px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-white shadow-lg">
-            −{off}%
+          <span className="hov-sale-tag absolute top-3 right-3 flex flex-col items-end overflow-hidden bg-plum px-2.5 py-1 text-white shadow-lg">
+            <span className="font-mono text-[11px] font-semibold tracking-wider">−{off}%</span>
+            {p.saleLabel && <span className="max-w-[9rem] truncate text-[8px] tracking-[0.18em] uppercase opacity-85">{p.saleLabel}</span>}
+          </span>
+        ) : p.upcomingOff && !p.sold && p.saleStartsAt ? (
+          <span className="absolute top-3 right-3 border border-white/40 bg-black/45 px-2.5 py-1 font-mono text-[10px] tracking-wider text-white backdrop-blur">
+            −{p.upcomingOff}% · {new Date(p.saleStartsAt).toLocaleDateString(undefined, { day: "numeric", month: "short" })}
           </span>
         ) : (
           <span className="absolute top-3 right-3 font-mono text-[10px] tracking-widest text-white/85 uppercase mix-blend-difference">

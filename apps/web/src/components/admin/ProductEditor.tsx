@@ -253,9 +253,9 @@ export function ProductEditor({
 }
 
 const SL = {
-  pl: { title: "Wyprzedaż", price: "Cena promocyjna PLN", eur: "Cena promocyjna EUR (opcjonalnie)", ends: "Koniec (opcjonalnie)", off: "rabatu", clear: "Usuń promocję", help: "Na stronie pojawi się plakietka z rabatem, przekreślona cena i odliczanie. Puste = bez promocji.", invalid: "Cena promocyjna musi być niższa niż cena." },
-  en: { title: "Sale", price: "Sale price PLN", eur: "Sale price EUR (optional)", ends: "Ends (optional)", off: "off", clear: "Remove sale", help: "The site shows a discount tag, the old price struck through and a countdown. Empty = no sale.", invalid: "The sale price must be lower than the price." },
-  it: { title: "Saldo", price: "Prezzo scontato PLN", eur: "Prezzo scontato EUR (facoltativo)", ends: "Fine (facoltativa)", off: "di sconto", clear: "Togli lo sconto", help: "Sul sito appaiono l'etichetta con lo sconto, il prezzo barrato e il conto alla rovescia. Vuoto = nessuno sconto.", invalid: "Il prezzo scontato deve essere più basso del prezzo." },
+  pl: { starts: "Początek (opcjonalnie)", label: "Nazwa promocji (opcjonalnie)", labelPh: "np. Black Friday", scheduled: "Zaplanowana: zacznie się", running: "Trwa", title: "Wyprzedaż", price: "Cena promocyjna PLN", eur: "Cena promocyjna EUR (opcjonalnie)", ends: "Koniec (opcjonalnie)", off: "rabatu", clear: "Usuń promocję", help: "Na stronie pojawi się plakietka z rabatem, przekreślona cena i odliczanie. Puste = bez promocji.", invalid: "Cena promocyjna musi być niższa niż cena." },
+  en: { starts: "Starts (optional)", label: "Sale name (optional)", labelPh: "e.g. Black Friday", scheduled: "Scheduled: starts", running: "Running", title: "Sale", price: "Sale price PLN", eur: "Sale price EUR (optional)", ends: "Ends (optional)", off: "off", clear: "Remove sale", help: "The site shows a discount tag, the old price struck through and a countdown. Empty = no sale.", invalid: "The sale price must be lower than the price." },
+  it: { starts: "Inizio (facoltativo)", label: "Nome dello sconto (facoltativo)", labelPh: "es. Black Friday", scheduled: "Programmato: inizia", running: "In corso", title: "Saldo", price: "Prezzo scontato PLN", eur: "Prezzo scontato EUR (facoltativo)", ends: "Fine (facoltativa)", off: "di sconto", clear: "Togli lo sconto", help: "Sul sito appaiono l'etichetta con lo sconto, il prezzo barrato e il conto alla rovescia. Vuoto = nessuno sconto.", invalid: "Il prezzo scontato deve essere più basso del prezzo." },
 };
 
 /** Sale price for one piece: quick percentages, optional end date, live preview of the discount. */
@@ -298,10 +298,21 @@ function SaleCard({ p, set }: { p: ProductInput; set: <K extends keyof ProductIn
             <Field label={L.eur}>
               <input type="number" inputMode="numeric" min={0} value={p.sale_price_eur ?? ""} onChange={(e) => set("sale_price_eur", e.target.value ? Number(e.target.value) : null)} className={cn(inputClass, "font-mono")} />
             </Field>
+            <Field label={L.label}>
+              <input value={p.sale_label ?? ""} maxLength={40} placeholder={L.labelPh} onChange={(e) => set("sale_label", e.target.value || null)} className={inputClass} />
+            </Field>
+            <Field label={L.starts}>
+              <input type="datetime-local" value={toLocal(p.sale_starts_at)} onChange={(e) => set("sale_starts_at", e.target.value ? new Date(e.target.value).toISOString() : null)} className={inputClass} />
+            </Field>
             <Field label={L.ends}>
               <input type="datetime-local" value={toLocal(p.sale_ends_at)} onChange={(e) => set("sale_ends_at", e.target.value ? new Date(e.target.value).toISOString() : null)} className={inputClass} />
             </Field>
-            <button type="button" onClick={() => { set("sale_price", null); set("sale_price_eur", null); set("sale_ends_at", null); }} className="text-xs text-red-700 hover:underline dark:text-red-300">{L.clear}</button>
+            {p.sale_starts_at && Date.parse(p.sale_starts_at) > Date.now() ? (
+              <p className="rounded-md bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-300">{L.scheduled} {new Date(p.sale_starts_at).toLocaleString()}</p>
+            ) : (
+              off > 0 && <p className="rounded-md bg-emerald-500/10 px-3 py-2 text-xs text-emerald-800 dark:text-emerald-300">● {L.running}</p>
+            )}
+            <button type="button" onClick={() => { set("sale_price", null); set("sale_price_eur", null); set("sale_ends_at", null); set("sale_starts_at", null); set("sale_label", null); }} className="text-xs text-red-700 hover:underline dark:text-red-300">{L.clear}</button>
           </>
         )}
         <p className="text-[11px] leading-relaxed text-black/45 dark:text-white/45">{L.help}</p>

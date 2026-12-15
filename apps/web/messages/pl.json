@@ -472,7 +472,8 @@
       "photoCredit": "Zdjęcie: <who>{name}</who>, <site>Unsplash</site>",
       "zoom": "Powiększ",
       "saleLabel": "Cena specjalna",
-      "saleEnds": "koniec za"
+      "saleEnds": "koniec za",
+      "saleFrom": "od"
     },
     "closed": {
       "kicker": "Butik",
@@ -1467,5 +1468,127 @@
     "shop": "Wejdź do butiku",
     "calc": "Znajdź swoją Wenus",
     "company": "Firma"
+  },
+  "SignDeep": {
+    "glanceKicker": "Znak w skrócie",
+    "element": "Żywioł",
+    "modality": "Jakość",
+    "ruler": "Władca",
+    "opposite": "Znak przeciwny",
+    "dignity": "Wenus tutaj",
+    "palette": "Paleta",
+    "dignities": {
+      "domicile": "W domu: Wenus rządzi tym znakiem",
+      "exaltation": "W wywyższeniu: Wenus w najlepszej formie",
+      "detriment": "Na wygnaniu: miłość wymaga wysiłku",
+      "fall": "W upadku: piękno przez precyzję",
+      "peregrine": "Gość: Wenus przyjmuje kolory znaku"
+    },
+    "modalities": {
+      "cardinal": {
+        "title": "Kardynalna",
+        "text": "Zaczynasz trendy, zamiast je śledzić: pierwsza zakładasz, pierwsza porzucasz."
+      },
+      "fixed": {
+        "title": "Stała",
+        "text": "Latami wierna jednej sylwetce: inwestujesz, naprawiasz, zatrzymujesz."
+      },
+      "mutable": {
+        "title": "Zmienna",
+        "text": "Garderoba, która zmienia się razem z tobą: warstwy i rzeczy do dwóch zadań."
+      }
+    },
+    "planets": {
+      "mars": "Mars",
+      "venus": "Wenus",
+      "mercury": "Merkury",
+      "moon": "Księżyc",
+      "sun": "Słońce",
+      "pluto": "Pluton",
+      "jupiter": "Jowisz",
+      "saturn": "Saturn",
+      "uranus": "Uran",
+      "neptune": "Neptun"
+    },
+    "elements": {
+      "fire": {
+        "do": [
+          "Złoto, czerwień i wszystko, co łapie światło",
+          "Jedna mocna rzecz w każdym looku",
+          "Ostre ramiona i pewne linie"
+        ],
+        "avoid": [
+          "Beż na beżu",
+          "Tkaniny, które ukrywają ruch",
+          "Udawanie skromności"
+        ],
+        "care": "Lamé i aksamit: paruj, nigdy nie prasuj bezpośrednio."
+      },
+      "earth": {
+        "do": [
+          "Wełna, kaszmir, skóra, która pięknie się starzeje",
+          "Krawiectwo dopasowane co do milimetra",
+          "Neutralne kolory z jednym bogatym akcentem"
+        ],
+        "avoid": [
+          "Syntetyczny połysk",
+          "Trendy na jeden sezon",
+          "Wszystko, co drapie"
+        ],
+        "care": "Wełna odpoczywa dzień między noszeniami; szczotkuj, nie pierz."
+      },
+      "air": {
+        "do": [
+          "Wzory, plisy i sprytne detale",
+          "Lekkie warstwy do przestawiania",
+          "Odważny dodatek jako temat rozmowy"
+        ],
+        "avoid": [
+          "Ciężkie, nieprzewiewne tkaniny",
+          "Looki z jednej marki od stóp do głów",
+          "Wszystko, co przypomina mundur"
+        ],
+        "care": "Jedwab i szyfon: ręczne pranie w zimnej wodzie, suszenie na płasko."
+      },
+      "water": {
+        "do": [
+          "Jedwab, satyna i płynny drapowanie",
+          "Głębokie kolory: atrament, śliwka, morze",
+          "Rzeczy z historią"
+        ],
+        "avoid": [
+          "Sztywne kroje jak zbroja",
+          "Zimna, sterylna biel",
+          "Nadmierne odsłanianie"
+        ],
+        "care": "Satyna i halki: chłodne żelazko na lewej stronie, przechowywać na wieszaku."
+      }
+    },
+    "wearKicker": "Jak ubrać tę Wenus",
+    "do": "Noś",
+    "avoid": "Odpuść",
+    "care": "Pielęgnacja",
+    "compatKicker": "Wenus z Wenus",
+    "compatTitle": "Kto dzieli twój gust",
+    "harmony": "Ten sam żywioł: wymieniacie się garderobą",
+    "complement": "Uzupełniające: dopełniacie się",
+    "magnetic": "Przeciwny: magnetycznie, nigdy nudno",
+    "tarotKicker": "Karta znaku",
+    "tarotOpen": "Przeczytaj kartę",
+    "transitKicker": "Wenus na niebie",
+    "transitNow": "Wenus jest teraz w znaku {sign}: to sezon tej garderoby.",
+    "transitNext": "Wenus wróci do znaku {sign} {date}.",
+    "transitIn": "za",
+    "journalKicker": "Z Journalu",
+    "readingsTitle": "Odczyt dla tej Wenus",
+    "readingsText": "Astrolożka czyta razem twoją Wenus, Matrycę i liczby, z osobistą notą.",
+    "readingsCta": "Zamów odczyt",
+    "yourVenus": "To twoja Wenus.",
+    "yourVenusText": "Wszystko na tej stronie zostało napisane dla ciebie.",
+    "otherVenus": "Twoja Wenus jest w znaku {sign}.",
+    "otherVenusCta": "Przejdź do swojego znaku",
+    "guestVenus": "Czy to twoja Wenus?",
+    "guestVenusCta": "Sprawdź w 10 sekund",
+    "profile": "Mój profil astralny"
   }
 }
