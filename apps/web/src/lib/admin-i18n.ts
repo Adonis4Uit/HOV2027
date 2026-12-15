@@ -2,7 +2,7 @@
 const it = {
   brand: "Studio",
   backToSite: "Torna al sito",
-  nav: { overview: "Panoramica", site: "Editor del sito", categories: "Categorie", content: "Testi", media: "Immagini", oracle: "Oracolo", pages: "Pagine", products: "Capi", orders: "Ordini", readings: "Letture", users: "Utenti", journal: "Journal", newsletter: "Newsletter", settings: "Impostazioni" },
+  nav: { overview: "Panoramica", site: "Editor del sito", sections: "Sezioni e moduli", categories: "Categorie", content: "Testi", media: "Immagini", oracle: "Oracolo", pages: "Pagine", products: "Capi", orders: "Ordini", readings: "Letture", users: "Utenti", journal: "Journal", newsletter: "Newsletter", settings: "Impostazioni" },
   roles: { customer: "Venus User", moderator: "Moderatore", editor: "Redattore", shop_manager: "Shop manager", astrologer: "Astrologa", admin: "Admin" },
   roleHelp: {
     customer: "Cliente del sito: ordini, profilo, letture.",
@@ -74,7 +74,7 @@ type Dict = typeof it;
 const en: Dict = {
   brand: "Studio",
   backToSite: "Back to site",
-  nav: { overview: "Overview", site: "Site editor", categories: "Categories", content: "Texts", media: "Images", oracle: "Oracle", pages: "Pages", products: "Pieces", orders: "Orders", readings: "Readings", users: "Users", journal: "Journal", newsletter: "Newsletter", settings: "Settings" },
+  nav: { overview: "Overview", site: "Site editor", sections: "Sections & modules", categories: "Categories", content: "Texts", media: "Images", oracle: "Oracle", pages: "Pages", products: "Pieces", orders: "Orders", readings: "Readings", users: "Users", journal: "Journal", newsletter: "Newsletter", settings: "Settings" },
   roles: { customer: "Venus User", moderator: "Moderator", editor: "Editor", shop_manager: "Shop manager", astrologer: "Astrologer", admin: "Admin" },
   roleHelp: {
     customer: "Site customer: orders, profile, readings.",
@@ -144,7 +144,7 @@ const en: Dict = {
 const pl: Dict = {
   brand: "Studio",
   backToSite: "Wróć do strony",
-  nav: { overview: "Podsumowanie", site: "Edytor strony", categories: "Kategorie", content: "Teksty", media: "Obrazy", oracle: "Wyrocznia", pages: "Strony", products: "Rzeczy", orders: "Zamówienia", readings: "Odczyty", users: "Użytkownicy", journal: "Journal", newsletter: "Newsletter", settings: "Ustawienia" },
+  nav: { overview: "Podsumowanie", site: "Edytor strony", sections: "Sekcje i moduły", categories: "Kategorie", content: "Teksty", media: "Obrazy", oracle: "Wyrocznia", pages: "Strony", products: "Rzeczy", orders: "Zamówienia", readings: "Odczyty", users: "Użytkownicy", journal: "Journal", newsletter: "Newsletter", settings: "Ustawienia" },
   roles: { customer: "Venus User", moderator: "Moderator", editor: "Redaktorka", shop_manager: "Shop manager", astrologer: "Astrolożka", admin: "Admin" },
   roleHelp: {
     customer: "Klientka strony: zamówienia, profil, odczyty.",
@@ -231,6 +231,7 @@ export const ACCESS: Record<string, AppRole[]> = {
   oracle: ["astrologer", "editor", "admin"],
   media: ["editor", "shop_manager", "admin"],
   site: ["admin"],
+  sections: ["admin"],
   newsletter: ["moderator", "admin"],
   settings: ["admin"],
 };

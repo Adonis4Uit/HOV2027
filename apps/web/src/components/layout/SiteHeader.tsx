@@ -8,11 +8,12 @@ import { PrefsMenu } from "./PrefsMenu";
 import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
 import { labelOf, type NavItem } from "@/lib/site-structure";
+import { linkAllowed, SECTIONS_DEFAULT, type Sections } from "@/lib/sections";
 
-export async function SiteHeader({ shopEnabled = true, items, extra, locale }: { shopEnabled?: boolean; items: NavItem[]; extra: NavItem[]; locale: string }) {
+export async function SiteHeader({ shopEnabled = true, items, extra, locale, sections = SECTIONS_DEFAULT }: { shopEnabled?: boolean; items: NavItem[]; extra: NavItem[]; locale: string; sections?: Sections }) {
   const t = await getTranslations("Nav");
   const tr = (k: string) => t(k as Parameters<typeof t>[0]);
-  const keep = (x: NavItem) => x.visible !== false && (shopEnabled || !x.shopOnly);
+  const keep = (x: NavItem) => x.visible !== false && (shopEnabled || !x.shopOnly) && linkAllowed(x.href, sections);
   const nav = items.filter(keep).map((x) => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon }));
   const secondary = extra.filter(keep).map((x) => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon }));
   return (

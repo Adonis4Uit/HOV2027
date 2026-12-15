@@ -453,7 +453,8 @@
       "back": "Wróć do butiku",
       "photosSoon": "Zdjęcia wkrótce",
       "venusIn": "Wenus w znaku {sign}",
-      "photoCredit": "Zdjęcie: <who>{name}</who>, <site>Unsplash</site>"
+      "photoCredit": "Zdjęcie: <who>{name}</who>, <site>Unsplash</site>",
+      "zoom": "Powiększ"
     },
     "closed": {
       "kicker": "Butik",
@@ -764,7 +765,10 @@
           "kicker": "Liczby",
           "title": "Twoja numerologia"
         }
-      }
+      },
+      "clear": "Usuń moje dane urodzenia",
+      "clearConfirm": "Usunąć dane urodzenia i horoskop z konta?",
+      "cleared": "Dane urodzenia usunięte."
     },
     "settings": {
       "title": "Dane osobowe",
@@ -790,6 +794,47 @@
       "theme": "Motyw",
       "themeLight": "Jasny",
       "themeDark": "Ciemny"
+    },
+    "saved": {
+      "title": "Zapisane daty urodzenia",
+      "lead": "Zachowaj horoskopy osób, które ubierasz lub kochasz: partner, przyjaciele, rodzina, klientki. Otwórz każdy w paszporcie, Matrycy lub numerologii.",
+      "empty": "Nie masz jeszcze zapisanych dat.",
+      "add": "Dodaj osobę",
+      "label": "Imię",
+      "labelPh": "np. Marta",
+      "relation": "Kto to",
+      "save": "Zapisz i oblicz",
+      "recalc": "Zapisz i przelicz",
+      "saving": "Liczę…",
+      "cancel": "Anuluj",
+      "edit": "Edytuj",
+      "delete": "Usuń",
+      "deleteConfirm": "Usunąć tę datę na zawsze?",
+      "passport": "Paszport",
+      "matrix": "Matryca",
+      "numerology": "Liczby",
+      "relations": {
+        "me": "Ja",
+        "partner": "Partner",
+        "friend": "Przyjaciółka",
+        "family": "Rodzina",
+        "client": "Klientka",
+        "other": "Inna osoba"
+      },
+      "points": {
+        "sun_sign": "Słońce",
+        "venus_sign": "Wenus",
+        "moon_sign": "Księżyc",
+        "ascendant_sign": "Asc."
+      },
+      "errors": {
+        "auth": "Zaloguj się ponownie.",
+        "label": "Dodaj imię.",
+        "date": "Wpisz poprawną datę.",
+        "city": "Wybierz miasto, aby użyć godziny.",
+        "limit": "Możesz zapisać do 40 dat.",
+        "save": "Nie udało się zapisać. Spróbuj ponownie."
+      }
     }
   },
   "Checkout": {

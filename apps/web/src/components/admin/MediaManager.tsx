@@ -8,7 +8,9 @@ import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useLocale } from "next-intl";
+import { ZoomButton } from "./Lightbox";
 import { libraryLabels, MediaLibrary } from "./MediaLibrary";
+import { useToast } from "./Toaster";
 
 type Slot = { group: string; key: string; label: string; original: StaticImageData };
 
@@ -47,6 +49,15 @@ function Tile({ slot, url, label, d }: { slot: Slot; url?: string; label: string
   const [lib, setLib] = useState(false);
   const libText = libraryLabels(useLocale()).open;
   const src = url || slot.original;
+  const toast = useToast();
+  const done = (r: { ok: boolean; error?: string }) => {
+    if (r.ok) toast(`${label} · ${d.common.saved}`);
+    else {
+      setErr(r.error ?? "");
+      toast(`${label}: ${d.common.error} (${r.error})`, "error");
+    }
+    router.refresh();
+  };
   const upload = (f?: File) => {
     if (!f) return;
     start(async () => {
@@ -55,16 +66,20 @@ function Tile({ slot, url, label, d }: { slot: Slot; url?: string; label: string
       const ext = (f.name.split(".").pop() ?? "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
       const path = `site/${slot.key.replace(/\./g, "-")}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
       const { error } = await sb.storage.from("media").upload(path, f, { contentType: f.type, cacheControl: "31536000" });
-      if (error) return setErr(error.message);
-      const r = await saveMedia(slot.key, sb.storage.from("media").getPublicUrl(path).data.publicUrl);
-      if (!r.ok) setErr(r.error);
-      router.refresh();
+      if (error) {
+        setErr(error.message);
+        toast(error.message, "error");
+        return;
+      }
+      done(await saveMedia(slot.key, sb.storage.from("media").getPublicUrl(path).data.publicUrl));
     });
   };
   return (
     <figure className="overflow-hidden rounded-xl border border-black/[0.06] bg-white dark:border-white/10 dark:bg-white/[0.03]">
       <div className={cn("relative aspect-[3/4] bg-[#0C0B0D]", slot.key === "hero" && "aspect-[4/3]")}>
-        <Image src={src} alt="" fill sizes="240px" className={cn("object-cover transition", pending && "opacity-40")} placeholder={typeof src === "string" ? "empty" : "blur"} />
+        <Image src={src} alt="" fill sizes="240px" aria-hidden className="scale-110 object-cover opacity-40 blur-xl" />
+        <Image src={src} alt="" fill sizes="240px" className={cn("object-contain transition", pending && "opacity-40")} placeholder={typeof src === "string" ? "empty" : "blur"} />
+        <ZoomButton images={[typeof src === "string" ? src : src.src]} className="absolute top-2 right-2" />
         {url && <span className="absolute top-2 left-2 rounded bg-[#B08D57] px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-black uppercase">{t.custom}</span>}
         {pending && <span className="absolute inset-0 m-auto h-6 w-6 animate-spin rounded-full border-2 border-white border-t-transparent" />}
       </div>
@@ -78,14 +93,14 @@ function Tile({ slot, url, label, d }: { slot: Slot; url?: string; label: string
             <Icon name="dashboard" className="h-3.5 w-3.5" />
           </button>
           {url && (
-            <button type="button" disabled={pending} onClick={() => start(async () => { await saveMedia(slot.key, null); router.refresh(); })} className="h-8 rounded-md border border-black/10 px-2 text-xs dark:border-white/15">
+            <button type="button" disabled={pending} onClick={() => start(async () => done(await saveMedia(slot.key, null)))} className="h-8 rounded-md border border-black/10 px-2 text-xs dark:border-white/15">
               {t.reset}
             </button>
           )}
         </div>
         {err && <p className="text-[11px] text-red-700">{err}</p>}
       </figcaption>
-      <MediaLibrary open={lib} onClose={() => setLib(false)} onPick={(u) => u[0] && start(async () => { const r = await saveMedia(slot.key, u[0]!); if (!r.ok) setErr(r.error); router.refresh(); })} />
+      <MediaLibrary open={lib} onClose={() => setLib(false)} onPick={(u) => u[0] && start(async () => done(await saveMedia(slot.key, u[0]!)))} />
       <input ref={file} type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden onChange={(e) => { upload(e.target.files?.[0]); e.target.value = ""; }} />
     </figure>
   );

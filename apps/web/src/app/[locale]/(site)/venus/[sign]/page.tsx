@@ -1,3 +1,4 @@
+import { sectionOn } from "@/lib/settings";
 import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -34,6 +35,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
   const { locale, sign } = await params;
   if (!isSign(sign)) notFound();
   setRequestLocale(locale);
+  if (!(await sectionOn("venus"))) notFound();
   const { looks: GUIDE_LOOKS, stills: GUIDE_STILLS, oracle: ORACLE_CARDS, portraits: VENUS_PORTRAITS } = await getSiteImages();
   const t = await getTranslations("Guide");
   const tp = await getTranslations("Shop.product");

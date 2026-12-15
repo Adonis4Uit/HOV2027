@@ -11,6 +11,12 @@ export type Profile = {
   role: "customer" | "editor" | "admin";
   venus_sign: string | null;
   sun_sign: string | null;
+  birth_date?: string | null;
+  birth_time?: string | null;
+  birth_city_id?: number | null;
+  birth_city_name?: string | null;
+  birth_tz?: string | null;
+  mobile_nav?: string | null;
 };
 
 type AuthState = {
@@ -39,7 +45,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     const { data } = await supabaseBrowser()
       .from("profiles")
-      .select("id, email, full_name, role, venus_sign, sun_sign, theme")
+      .select("id, email, full_name, role, venus_sign, sun_sign, theme, birth_date, birth_time, birth_city_id, birth_city_name, birth_tz, mobile_nav")
       .eq("id", u.id)
       .single();
     setProfile((data as Profile) ?? null);

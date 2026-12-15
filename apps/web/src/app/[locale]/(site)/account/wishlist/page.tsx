@@ -1,3 +1,5 @@
+import { sectionOn } from "@/lib/settings";
+import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { Link } from "@/i18n/navigation";
@@ -8,6 +10,7 @@ import { getSession } from "@/lib/supabase/server";
 export default async function WishlistPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (!(await sectionOn("wishlist"))) notFound();
   const { supabase } = await getSession();
   const t = await getTranslations("Account");
   const { signsIn } = await signNames();

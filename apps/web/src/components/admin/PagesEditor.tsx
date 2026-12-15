@@ -5,6 +5,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { savePage } from "@/lib/actions/admin";
 import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
+import { useLocale } from "next-intl";
 import { RichEditor } from "./RichEditor";
 import { btnGhost, btnPrimary, Card, Field, inputClass } from "./ui";
 
@@ -16,12 +17,13 @@ export function PagesEditor({ pages, d }: { pages: Page[]; d: AdminDict }) {
   const [sel, setSel] = useState(pages[0]?.slug ?? "");
   const [creating, setCreating] = useState(!pages.length);
   const current = pages.find((p) => p.slug === sel);
+  const lang = useLocale();
   return (
     <div className="grid gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
       <aside className="space-y-1 lg:sticky lg:top-6 lg:self-start">
         {pages.map((p) => (
           <button key={p.slug} type="button" onClick={() => { setSel(p.slug); setCreating(false); }} className={cn("block w-full truncate rounded-md px-3 py-2 text-left text-sm", sel === p.slug && !creating ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "hover:bg-black/5 dark:hover:bg-white/10")}>
-            {p.title.pl || p.title.en || p.slug} <span className="block font-mono text-[10px] opacity-60">/{p.slug}</span>
+            {p.title[lang] || p.title.en || p.title.pl || p.slug} <span className="block font-mono text-[10px] opacity-60">/{p.slug}</span>
           </button>
         ))}
         <button type="button" onClick={() => setCreating(true)} className={cn(btnGhost, "mt-2 w-full")}><Icon name="plus" className="h-4 w-4" /> {d.pagesA.add}</button>

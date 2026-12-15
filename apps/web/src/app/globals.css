@@ -48,7 +48,9 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 }
 
 /* Line-mask headline reveal: each .hov-mask clips a child that rises into place. */
-.hov-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.hov-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.04em 0.12em 0.26em; margin: -0.04em -0.12em -0.26em; }
+/* Italic display letters (f, j, g) overhang their box: keep room so the mask never cuts them. */
+.hov-mask > em, .hov-mask > * > em { padding-right: 0.06em; }
 .hov-mask > * { display: inline-block; animation: hov-mask-up 1.3s var(--hov-ease) both; animation-delay: var(--d, 0ms); }
 @keyframes hov-mask-up { from { transform: translateY(110%); } to { transform: none; } }
 
@@ -80,7 +82,7 @@ html.lenis, html.lenis body { height: auto; }
 .js [data-reveal="curtain"].is-in img { transform: scale(1); }
 /* Large type rises out of its own baseline. */
 .js [data-reveal="mask"] { opacity: 1; transform: none; clip-path: inset(0 0 100% 0); translate: 0 0.35em; transition: clip-path 1.3s var(--hov-ease), translate 1.3s var(--hov-ease); transition-delay: var(--rd, 0ms); }
-.js [data-reveal="mask"].is-in { clip-path: inset(0 0 -0.2em 0); translate: 0 0; }
+.js [data-reveal="mask"].is-in { clip-path: inset(-0.3em -0.2em -0.35em -0.2em); translate: 0 0; }
 /* Children enter one after another. */
 .js [data-stagger] > * { opacity: 0; transform: translateY(22px); transition: opacity 1s var(--hov-ease), transform 1.1s var(--hov-ease); transition-delay: calc(var(--i, 0) * 70ms); }
 .js [data-stagger].is-in > * { opacity: 1; transform: none; }
@@ -159,3 +161,24 @@ html:not(.js) .hov-draw { stroke-dashoffset: 0; }
 /* Horizontal chip rows: scroll by swipe, no visible bar over the content. */
 .hov-noscrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .hov-noscrollbar::-webkit-scrollbar { display: none; }
+
+/* Dashboard toast */
+@keyframes hov-toast-in { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.hov-toast { animation: hov-toast-in .45s var(--hov-ease) both; }
+
+/* Night sky: twinkling stars and the slow zodiac wheel (CosmicBackdrop). */
+@keyframes hov-twinkle { 0%, 100% { opacity: var(--o, .5); transform: scale(1); } 50% { opacity: .08; transform: scale(.6); } }
+.hov-twinkle { animation: hov-twinkle 5.5s ease-in-out infinite; }
+@keyframes hov-spin { to { transform: rotate(360deg); } }
+.hov-spin-slow { animation: hov-spin 240s linear infinite; transform-origin: 50% 50%; }
+.hov-spin-rev { animation: hov-spin 180s linear infinite reverse; transform-origin: 50% 50%; }
+/* Strips that drift sideways (Matrix arcana ribbon, astrology hub). */
+@keyframes hov-drift { to { transform: translateX(-50%); } }
+.hov-drift { animation: hov-drift 70s linear infinite; }
+.hov-drift-rev { animation: hov-drift 80s linear infinite reverse; }
+@keyframes hov-float { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-10px) rotate(var(--r, 0deg)); } }
+.hov-float { animation: hov-float 7s ease-in-out infinite; }
+@keyframes hov-orbit-dot { to { transform: rotate(360deg) translateX(var(--orbit)) rotate(-360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .hov-twinkle, .hov-spin-slow, .hov-spin-rev, .hov-drift, .hov-drift-rev, .hov-float { animation: none !important; }
+}

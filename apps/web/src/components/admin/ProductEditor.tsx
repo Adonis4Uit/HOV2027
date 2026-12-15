@@ -8,6 +8,7 @@ import type { AdminDict } from "@/lib/admin-i18n";
 import { ERAS, SIZES } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 import { ImageUploader } from "./ImageUploader";
+import { useToast } from "./Toaster";
 import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass, textareaClass } from "./ui";
 
 const STATUSES = ["draft", "available", "reserved", "sold"] as const;
@@ -32,6 +33,7 @@ export function ProductEditor({
   const [msg, setMsg] = useState("");
   const [pending, start] = useTransition();
   const router = useRouter();
+  const toast = useToast();
   const f = d.products.fields;
   const t = d.products;
   const dirty = useMemo(() => JSON.stringify(p) !== JSON.stringify(initial), [p, initial]);
@@ -57,9 +59,13 @@ export function ProductEditor({
       const r = await saveProduct({ ...p, price_eur: eurManual ? p.price_eur ?? autoEur : null });
       if (r.ok) {
         setMsg(d.common.saved);
+        toast(`${p.title || "—"} · ${d.common.saved}${p.images.length ? ` · ${p.images.length} foto` : ""}`);
         if (!p.id && r.id) router.replace(`/admin/products/${r.id}`);
         else router.refresh();
-      } else setMsg(`${d.common.error} (${r.error})`);
+      } else {
+        setMsg(`${d.common.error} (${r.error})`);
+        toast(`${d.common.error} (${r.error})`, "error");
+      }
     });
 
   const actions = (

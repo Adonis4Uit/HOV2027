@@ -1,3 +1,5 @@
+import { sectionOn } from "@/lib/settings";
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -15,6 +17,7 @@ const STEP_ICONS: IconName[] = ["globe", "search", "atelier", "star"];
 export default async function AtelierPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (!(await sectionOn("atelier"))) notFound();
   const t = await getTranslations("Atelier");
   const steps = t.raw("steps") as { title: string; text: string }[];
   const { atelier: ATELIER_IMAGES } = await getSiteImages();

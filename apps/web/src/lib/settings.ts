@@ -1,4 +1,5 @@
 import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, normalizeMethods, PAYMENT_DEFAULT, type FooterCol, type NavItem, type PaymentMethod } from "./site-structure";
+import { normalizeHome, normalizeSections, SECTIONS_DEFAULT, HOME_DEFAULT, type HomeBlock, type Sections, type ZodiacStyle } from "./sections";
 import { createPublicClient } from "./supabase/public";
 
 export type Announcement = { enabled: boolean; en?: string; pl?: string; it?: string };
@@ -22,6 +23,10 @@ export type SiteSettings = {
   navExtra: NavItem[];
   footer: FooterCol[];
   heroVideo: "still" | "halo" | "none";
+  sections: Sections;
+  home: HomeBlock[];
+  zodiacStyle: ZodiacStyle;
+  mobileNav: "bar" | "menu" | "choice";
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -41,6 +46,10 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   navExtra: NAV_EXTRA_DEFAULT,
   footer: FOOTER_DEFAULT,
   heroVideo: "still",
+  sections: SECTIONS_DEFAULT,
+  home: HOME_DEFAULT,
+  zodiacStyle: "line",
+  mobileNav: "choice",
   contact: { email: "hello@houseofvenus.pl", phone: "", address: "Kraków, Polska", instagram: "", pinterest: "", tiktok: "", facebook: "" },
 };
 
@@ -63,6 +72,10 @@ export async function getSettings(): Promise<SiteSettings> {
       footer: Array.isArray(m.footer) && m.footer.length ? (m.footer as FooterCol[]) : FOOTER_DEFAULT,
       heroVideo: (["still", "halo", "none"] as const).find((x) => x === m.hero_video) ?? "still",
       contact: { ...DEFAULT_SETTINGS.contact, ...((m.contact as Contact) ?? {}) },
+      sections: normalizeSections(m.sections),
+      home: normalizeHome(m.home_blocks),
+      zodiacStyle: m.zodiac_style === "emblem" ? "emblem" : "line",
+      mobileNav: (["bar", "menu", "choice"] as const).find((x) => x === m.mobile_nav) ?? "choice",
     };
   } catch {
     return DEFAULT_SETTINGS;
@@ -71,3 +84,8 @@ export async function getSettings(): Promise<SiteSettings> {
 
 /** Euro price from the PLN price at the official rate (rounded like the database does). */
 export const toEur = (pln: number, rate: number) => Math.round(pln / rate);
+
+/** For a section page: is it switched on? (Off pages answer 404.) */
+export async function sectionOn(key: keyof Sections): Promise<boolean> {
+  return (await getSettings()).sections[key];
+}

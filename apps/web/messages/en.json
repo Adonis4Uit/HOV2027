@@ -453,7 +453,8 @@
       "back": "Back to the boutique",
       "photosSoon": "Photos coming soon",
       "venusIn": "Venus in {sign}",
-      "photoCredit": "Photo by <who>{name}</who> on <site>Unsplash</site>"
+      "photoCredit": "Photo by <who>{name}</who> on <site>Unsplash</site>",
+      "zoom": "Zoom"
     },
     "closed": {
       "kicker": "The boutique",
@@ -764,7 +765,10 @@
           "kicker": "Numbers",
           "title": "Your numerology"
         }
-      }
+      },
+      "clear": "Delete my birth data",
+      "clearConfirm": "Delete your birth data and chart from the account?",
+      "cleared": "Birth data deleted."
     },
     "settings": {
       "title": "Personal details",
@@ -790,6 +794,47 @@
       "theme": "Theme",
       "themeLight": "Light",
       "themeDark": "Dark"
+    },
+    "saved": {
+      "title": "Saved birth dates",
+      "lead": "Keep the charts of the people you dress or love: partner, friends, family, clients. Open each in the passport, the Matrix or numerology.",
+      "empty": "No dates saved yet.",
+      "add": "Add a person",
+      "label": "Name",
+      "labelPh": "e.g. Marta",
+      "relation": "Who is it",
+      "save": "Save and calculate",
+      "recalc": "Save and recalculate",
+      "saving": "Calculating…",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this date for good?",
+      "passport": "Passport",
+      "matrix": "Matrix",
+      "numerology": "Numbers",
+      "relations": {
+        "me": "Me",
+        "partner": "Partner",
+        "friend": "Friend",
+        "family": "Family",
+        "client": "Client",
+        "other": "Other"
+      },
+      "points": {
+        "sun_sign": "Sun",
+        "venus_sign": "Venus",
+        "moon_sign": "Moon",
+        "ascendant_sign": "Asc."
+      },
+      "errors": {
+        "auth": "Sign in again.",
+        "label": "Add a name.",
+        "date": "Enter a valid date.",
+        "city": "Choose a city to use the time.",
+        "limit": "You can keep up to 40 dates.",
+        "save": "Could not save. Try again."
+      }
     }
   },
   "Checkout": {

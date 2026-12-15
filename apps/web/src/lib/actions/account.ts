@@ -100,3 +100,79 @@ export async function setMyTheme(theme: string): Promise<Result> {
   const { error } = await supabase.from("profiles").update({ theme }).eq("id", user.id);
   return error ? { ok: false, error: "save" } : { ok: true };
 }
+
+/** Removes the birth data and the chart from the profile. */
+export async function clearAstroProfile(): Promise<Result> {
+  const { supabase, user } = await me();
+  if (!user) return { ok: false, error: "auth" };
+  const { error } = await supabase
+    .from("profiles")
+    .update({ birth_date: null, birth_time: null, birth_city_id: null, birth_city_name: null, birth_tz: null, birth_lat: null, birth_lng: null, sun_sign: null, moon_sign: null, venus_sign: null, ascendant_sign: null, element: null, chart: null, chart_updated_at: null })
+    .eq("id", user.id);
+  if (error) return { ok: false, error: "save" };
+  revalidatePath("/[locale]/account", "layout");
+  return { ok: true };
+}
+
+const RELATIONS = ["me", "partner", "friend", "family", "client", "other"] as const;
+export type SavedChartInput = { id?: string; label: string; relation: string; date: string; time?: string; cityId?: number | null };
+
+/** Another person's birth data kept in the account (partner, friends, clients): computed on save. */
+export async function saveChart(input: SavedChartInput): Promise<Result & { id?: string }> {
+  const { supabase, user } = await me();
+  if (!user) return { ok: false, error: "auth" };
+  const label = String(input.label ?? "").trim().slice(0, 60);
+  if (!label) return { ok: false, error: "label" };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date)) return { ok: false, error: "date" };
+  const time = input.time && /^([01]\d|2[0-3]):[0-5]\d$/.test(input.time) ? input.time : undefined;
+  const city = input.cityId ? cityById(input.cityId) : null;
+  if (time && !city) return { ok: false, error: "city" };
+  let chart;
+  try {
+    chart = computeChart({ date: input.date, time, timeZone: city?.timeZone ?? "UTC", latitude: city?.latitude ?? 0, longitude: city?.longitude ?? 0 });
+  } catch {
+    return { ok: false, error: "date" };
+  }
+  if (!input.id) {
+    const { count } = await supabase.from("saved_charts").select("id", { count: "exact", head: true }).eq("user_id", user.id);
+    if ((count ?? 0) >= 40) return { ok: false, error: "limit" };
+  }
+  const row = {
+    user_id: user.id,
+    label,
+    relation: (RELATIONS as readonly string[]).includes(input.relation) ? input.relation : "other",
+    birth_date: input.date,
+    birth_time: time ?? null,
+    birth_city_id: city?.id ?? null,
+    birth_city_name: city ? `${city.name}, ${city.country}` : null,
+    sun_sign: chart.sun.sign,
+    moon_sign: chart.moon.sign,
+    venus_sign: chart.venus.sign,
+    ascendant_sign: chart.ascendant?.sign ?? null,
+    chart,
+    updated_at: new Date().toISOString(),
+  };
+  const q = input.id ? supabase.from("saved_charts").update(row).eq("id", input.id).eq("user_id", user.id).select("id").single() : supabase.from("saved_charts").insert(row).select("id").single();
+  const { data, error } = await q;
+  if (error) return { ok: false, error: "save" };
+  revalidatePath("/[locale]/account", "layout");
+  return { ok: true, id: (data as { id: string }).id };
+}
+
+export async function deleteChart(id: string): Promise<Result> {
+  const { supabase, user } = await me();
+  if (!user) return { ok: false, error: "auth" };
+  const { error } = await supabase.from("saved_charts").delete().eq("id", id).eq("user_id", user.id);
+  if (error) return { ok: false, error: "save" };
+  revalidatePath("/[locale]/account", "layout");
+  return { ok: true };
+}
+
+/** Mobile navigation chosen by the visitor (bottom bar or menu). */
+export async function setMyMobileNav(v: "bar" | "menu"): Promise<Result> {
+  const { supabase, user } = await me();
+  if (!user) return { ok: false, error: "auth" };
+  const { error } = await supabase.from("profiles").update({ mobile_nav: v === "menu" ? "menu" : "bar" }).eq("id", user.id);
+  if (error) return { ok: false, error: "save" };
+  return { ok: true };
+}

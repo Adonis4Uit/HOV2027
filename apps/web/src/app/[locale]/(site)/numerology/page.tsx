@@ -1,3 +1,5 @@
+import { sectionOn } from "@/lib/settings";
+import { notFound } from "next/navigation";
 import { SIGNS } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -13,6 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function NumerologyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (!(await sectionOn("numerology"))) notFound();
   const t = await getTranslations("Numerology");
   const ts = await getTranslations("Signs");
   return (

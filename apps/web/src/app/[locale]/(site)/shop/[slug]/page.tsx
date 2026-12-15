@@ -7,6 +7,7 @@ import { AddToBag } from "@/components/bag/AddToBag";
 import { WishlistButton } from "@/components/bag/WishlistButton";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { Placeholder } from "@/components/ui/Placeholder";
+import { ProductGallery } from "@/components/shop/ProductGallery";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { forSign, listProducts, productBySlug } from "@/lib/catalog";
@@ -43,6 +44,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const sign = p.venus[0]!;
   const image = productImage(p);
   const credit = typeof image === "string" ? undefined : PRODUCT_CREDITS[p.slug];
+  const gallery = [image, ...(p.images ?? []).slice(1)].filter((x): x is NonNullable<typeof image> => !!x);
   const related = (await forSign(sign)).filter((r) => r.slug !== p.slug).slice(0, 4);
 
   const details: [string, string][] = [
@@ -68,12 +70,10 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
       </nav>
       <article className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-12 px-6 pt-8">
         <div className="col-span-12 lg:col-span-7">
-          <div className="relative overflow-hidden" data-reveal="curtain">
-            {image ? (
-              <div className="relative aspect-[3/4] bg-[#0C0B0D]" data-cursor="view">
-                <Image src={image} alt={p.title} fill preload placeholder={typeof image === "string" ? "empty" : "blur"} sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
-              </div>
-            ) : (
+          {gallery.length ? (
+            <ProductGallery images={gallery} alt={p.title} badge={p.sold ? t("sold") : t("oneOfOne")} zoomLabel={t("product.zoom")} />
+          ) : (
+            <div className="relative overflow-hidden" data-reveal="curtain">
               <Placeholder tone={p.tone} className="aspect-[3/4]">
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 text-white/85">
                   <Icon name={ZODIAC_ICONS[sign]} className="h-16 w-16 opacity-70" />
@@ -81,11 +81,11 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
                   <p className="font-mono text-[10px] tracking-[0.3em] uppercase opacity-60">{t("product.photosSoon")}</p>
                 </div>
               </Placeholder>
-            )}
-            <span className="absolute top-4 left-4 bg-bg/90 px-3 py-1.5 font-mono text-[10px] tracking-[0.24em] text-ink uppercase">
-              {p.sold ? t("sold") : t("oneOfOne")}
-            </span>
-          </div>
+              <span className="absolute top-4 left-4 bg-bg/90 px-3 py-1.5 font-mono text-[10px] tracking-[0.24em] text-ink uppercase">
+                {p.sold ? t("sold") : t("oneOfOne")}
+              </span>
+            </div>
+          )}
           {image && credit && (
             <p className="mt-3 font-mono text-[10px] tracking-[0.16em] text-muted uppercase">
               {t.rich("product.photoCredit", {

@@ -1,8 +1,11 @@
+import { sectionOn } from "@/lib/settings";
+import { notFound } from "next/navigation";
 import { ELEMENT_OF, SIGNS } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
+import { CosmicBackdrop } from "@/components/ui/CosmicBackdrop";
+import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { signNames } from "@/lib/i18n-helpers";
@@ -19,6 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function GuideIndex({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (!(await sectionOn("venus"))) notFound();
   const { looks: GUIDE_LOOKS } = await getSiteImages();
   const t = await getTranslations("Guide");
   const tStyle = await getTranslations("Style");
@@ -26,8 +30,9 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
   const { signs } = await signNames();
   return (
     <>
-      <header className="bg-[#0C0B0D] text-[#EDE6DA]">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-6 px-6 pt-16 pb-20 md:pt-24 md:pb-28">
+      <header className="relative overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
+        <CosmicBackdrop wheel="right" />
+        <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 gap-6 px-6 pt-16 pb-14 md:pt-24 md:pb-20">
           <div className="col-span-12 md:col-span-8">
             <p className="hov-rise text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{t("kicker")}</p>
             <h1 className="mt-6 font-display text-[clamp(3.2rem,8.5vw,8.5rem)] leading-[0.86] tracking-[-0.035em]">
@@ -42,6 +47,19 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
             </Button>
           </div>
         </div>
+        {/* Twelve signs as a quick rail, drifting slowly; each opens its chapter. */}
+        <nav className="relative border-t border-white/10" aria-label={t("kicker")}>
+          <div className="hov-noscrollbar mx-auto flex max-w-[1440px] gap-2 overflow-x-auto px-6 py-5 md:justify-between" data-lenis-prevent>
+            {SIGNS.map((s, i) => (
+              <Link key={s} href={`/venus/${s}`} className="group flex shrink-0 flex-col items-center gap-2 px-2 text-[#EDE6DA]/70 transition hover:text-[#C9A46A]" style={{ ["--r" as string]: "0deg", animationDelay: `${i * 0.4}s` }}>
+                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 transition duration-500 group-hover:scale-110 group-hover:border-[#C9A46A]/60 group-hover:bg-[#C9A46A]/10">
+                  <SignGlyph sign={s} large className="h-7 w-7 text-[#C9A46A]" />
+                </span>
+                <span className="font-mono text-[9px] tracking-[0.2em] uppercase">{signs[s]}</span>
+              </Link>
+            ))}
+          </div>
+        </nav>
       </header>
 
       <section className="mx-auto max-w-[1440px] px-6 pt-20">
@@ -53,7 +71,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
                   <Image src={GUIDE_LOOKS[s]!} alt="" fill placeholder={ph(GUIDE_LOOKS[s]!)} sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-[1600ms] ease-[var(--hov-ease)] group-hover:scale-[1.06]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <span className="absolute top-3 left-3 font-mono text-[10px] tracking-[0.2em] text-white/70">{NUMERALS[i]}</span>
-                  <Icon name={ZODIAC_ICONS[s]} className="absolute top-3 right-3 h-6 w-6 text-[#C9A46A]" />
+                  <SignGlyph sign={s} large className="absolute top-3 right-3 h-9 w-9 text-[#C9A46A]" />
                   <div className="absolute inset-x-4 bottom-4 text-white">
                     <p className="font-display text-[clamp(1.6rem,3vw,2.4rem)] leading-none transition-[font-style] group-hover:italic">{signs[s]}</p>
                     <p className="mt-2 text-[10px] tracking-[0.24em] text-white/70 uppercase">

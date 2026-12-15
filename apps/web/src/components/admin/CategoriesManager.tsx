@@ -5,6 +5,8 @@ import { useRouter } from "@/i18n/navigation";
 import { deleteCategory, saveCategory, type CategoryInput } from "@/lib/actions/admin";
 import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
+import { useLocale } from "next-intl";
+import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card, Field, inputClass } from "./ui";
 
 const LANGS = ["pl", "en", "it"] as const;
@@ -16,12 +18,15 @@ export function CategoriesManager({ rows, counts, d }: { rows: CategoryInput[]; 
   const [pending, start] = useTransition();
   const [msg, setMsg] = useState("");
   const [open, setOpen] = useState<string | null>(null);
+  const toast = useToast();
   const [draft, setDraft] = useState<CategoryInput>({ slug: "", name: { pl: "", en: "", it: "" }, sort: (rows.at(-1)?.sort ?? 100) + 10, visible: true });
 
   const run = (fn: () => Promise<{ ok: boolean; error?: string }>) =>
     start(async () => {
       const r = await fn();
-      setMsg(r.ok ? d.common.saved : r.error === "in_use" ? t.inUse : `${d.common.error} (${r.error})`);
+      const text = r.ok ? d.common.saved : r.error === "in_use" ? t.inUse : `${d.common.error} (${r.error})`;
+      setMsg(text);
+      toast(text, r.ok ? "ok" : "error");
       if (r.ok) router.refresh();
     });
 
@@ -87,6 +92,8 @@ function Row({ c, count, d, open, onToggle, first, last, pending, onUp, onDown, 
 }) {
   const t = d.cats;
   const [v, setV] = useState(c);
+  const lang = useLocale() as (typeof LANGS)[number];
+  const others = LANGS.filter((l) => l !== lang);
   return (
     <li>
       <div className="flex items-center gap-2 px-3 py-2.5 sm:px-4">
@@ -95,8 +102,8 @@ function Row({ c, count, d, open, onToggle, first, last, pending, onUp, onDown, 
           <button type="button" disabled={last || pending} onClick={onDown} aria-label={t.down} className="rounded p-0.5 text-black/40 hover:text-black disabled:opacity-20 dark:text-white/40"><Icon name="arrow" className="h-3.5 w-3.5 rotate-90" /></button>
         </div>
         <button type="button" onClick={onToggle} className="min-w-0 flex-1 text-left">
-          <p className={cn("truncate font-medium", !c.visible && "text-black/40 line-through dark:text-white/40")}>{c.name.pl || c.name.en || c.slug}</p>
-          <p className="truncate text-xs text-black/45 dark:text-white/45"><span className="font-mono">{c.slug}</span> · {c.name.en} · {c.name.it}</p>
+          <p className={cn("truncate font-medium", !c.visible && "text-black/40 line-through dark:text-white/40")}>{c.name[lang] || c.name.en || c.name.pl || c.slug}</p>
+          <p className="truncate text-xs text-black/45 dark:text-white/45"><span className="font-mono">{c.slug}</span>{others.map((l) => <span key={l}> · <span className="uppercase opacity-60">{l}</span> {c.name[l] || "—"}</span>)}</p>
         </button>
         <span className="hidden rounded-full bg-black/5 px-2 py-0.5 font-mono text-[11px] sm:inline dark:bg-white/10">{count} {t.pieces}</span>
         <button
@@ -114,7 +121,7 @@ function Row({ c, count, d, open, onToggle, first, last, pending, onUp, onDown, 
       </div>
       {open && (
         <div className="grid gap-4 border-t border-black/5 bg-black/[0.015] p-4 sm:grid-cols-3 dark:border-white/10 dark:bg-white/[0.02]">
-          {LANGS.map((l) => (
+          {[lang, ...others].map((l) => (
             <Field key={l} label={l.toUpperCase()}>
               <input value={v.name[l] ?? ""} onChange={(e) => setV({ ...v, name: { ...v.name, [l]: e.target.value } })} className={inputClass} />
             </Field>

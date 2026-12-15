@@ -28,7 +28,7 @@ const slugify = (s: string) =>
 export async function setSetting(key: string, value: unknown): Promise<Result> {
   const g = await guard("settings");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video"];
+  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav"];
   if (!allowed.includes(key)) return { ok: false, error: "key" };
   const { error } = await g.supabase.from("site_settings").upsert({ key, value });
   if (error) return { ok: false, error: error.message };

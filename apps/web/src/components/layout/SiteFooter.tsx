@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import type { Contact } from "@/lib/settings";
 import { labelOf, type FooterCol, type PaymentMethod } from "@/lib/site-structure";
 import { NewsletterForm } from "./NewsletterForm";
+import { linkAllowed, SECTIONS_DEFAULT, type Sections } from "@/lib/sections";
 import { PaymentMarks } from "./PaymentMarks";
 
 /** The twelve glyphs turning slowly around the house mark: the footer's signature. */
@@ -34,7 +35,7 @@ function ZodiacSeal() {
   );
 }
 
-export async function SiteFooter({ shopEnabled = true, contact, paymentMethods = [], columns, locale }: { shopEnabled?: boolean; contact: Contact; paymentMethods?: PaymentMethod[]; columns: FooterCol[]; locale: string }) {
+export async function SiteFooter({ shopEnabled = true, contact, paymentMethods = [], columns, locale, sections = SECTIONS_DEFAULT }: { shopEnabled?: boolean; contact: Contact; paymentMethods?: PaymentMethod[]; columns: FooterCol[]; locale: string; sections?: Sections }) {
   const socials = [
     ["Instagram", contact.instagram],
     ["Pinterest", contact.pinterest],
@@ -47,16 +48,20 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
     .filter((c) => c.visible !== false && (shopEnabled || !c.shopOnly))
     .map((c) => ({
       title: labelOf({ key: c.key, label: c.title }, locale, tr),
-      links: c.links.filter((x) => x.visible !== false && (shopEnabled || !x.shopOnly)).map((x) => [x.href, labelOf(x, locale, tr)] as const),
+      links: c.links.filter((x) => x.visible !== false && (shopEnabled || !x.shopOnly) && linkAllowed(x.href, sections)).map((x) => [x.href, labelOf(x, locale, tr)] as const),
     }))
     .filter((c) => c.links.length);
   return (
     <footer className="mt-32 border-t border-hairline">
       <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-14 px-6 py-20">
         <div className="col-span-12 lg:col-span-4">
-          <p className="font-display text-3xl leading-tight md:text-4xl">{t("newsletterTitle")}</p>
-          <NewsletterForm />
-          <p className="mt-4 max-w-md text-xs text-muted">{t("newsletterNote")}</p>
+          {sections.newsletter && (
+            <>
+              <p className="font-display text-3xl leading-tight md:text-4xl">{t("newsletterTitle")}</p>
+              <NewsletterForm />
+              <p className="mt-4 max-w-md text-xs text-muted">{t("newsletterNote")}</p>
+            </>
+          )}
         </div>
         <div className="col-span-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:col-span-7 lg:col-start-6" data-stagger>
           {cols.map((c) => (

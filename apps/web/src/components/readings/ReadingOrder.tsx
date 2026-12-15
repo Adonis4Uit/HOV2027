@@ -1,7 +1,8 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { useBirth } from "@/components/auth/useBirth";
 import { fieldClass, labelClass } from "@/components/auth/AuthShell";
 import { useBag } from "@/components/bag/BagProvider";
 import { CityField, type CityOption } from "@/components/calculator/CityField";
@@ -24,6 +25,10 @@ export function ReadingOrder({ prices, payment, initialKind, money }: { prices: 
   const [done, setDone] = useState<{ number: number } | null>(null);
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
+  const birth = useBirth();
+  useEffect(() => {
+    if (birth.ready && birth.city) setCity((c) => c ?? birth.city);
+  }, [birth.ready, birth.city]);
   const price = (k: ReadingKind) => money[`${k}-${currency}`] ?? "";
 
   if (done)
@@ -96,11 +101,11 @@ export function ReadingOrder({ prices, payment, initialKind, money }: { prices: 
               });
             }}
           >
-            <label className="block"><span className={labelClass}>{t("name")}</span><input name="name" required defaultValue={profile?.full_name ?? ""} className={fieldClass} /></label>
-            <label className="block"><span className={labelClass}>{tc("date")}</span><input name="date" type="date" required min="1900-01-01" className={fieldClass} /></label>
+            <label className="block"><span className={labelClass}>{t("name")}</span><input key={profile?.full_name ?? "-"} name="name" required defaultValue={profile?.full_name ?? ""} className={fieldClass} /></label>
+            <label className="block"><span className={labelClass}>{tc("date")}</span><input key={birth.date || "-"} name="date" type="date" required min="1900-01-01" defaultValue={birth.date} className={fieldClass} /></label>
             {(kind === "astral" || kind === "complete") && (
               <>
-                <label className="block"><span className={labelClass}>{tc("time")} · {tc("optional")}</span><input name="time" type="time" className={fieldClass} /></label>
+                <label className="block"><span className={labelClass}>{tc("time")} · {tc("optional")}</span><input key={birth.time || "-"} name="time" type="time" defaultValue={birth.time} className={fieldClass} /></label>
                 <CityField label={tc("city")} hint={tc("cityHint")} placeholder={tc("cityPlaceholder")} emptyText={tc("cityNone")} value={city} onChange={setCity} />
               </>
             )}

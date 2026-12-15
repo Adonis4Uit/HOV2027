@@ -1,3 +1,5 @@
+import { sectionOn } from "@/lib/settings";
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -17,6 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function JournalPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (!(await sectionOn("journal"))) notFound();
   const t = await getTranslations("Journal");
   const all = await listArticles();
   const [lead, ...rest] = all;

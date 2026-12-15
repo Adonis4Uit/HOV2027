@@ -1,3 +1,5 @@
+import { sectionOn } from "@/lib/settings";
+import { notFound } from "next/navigation";
 import { getSiteImages } from "@/lib/site-media";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -21,6 +23,7 @@ export default async function CalculatorPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (!(await sectionOn("calculator"))) notFound();
   const q = await searchParams;
   const date = /^\d{4}-\d{2}-\d{2}$/.test(q.d ?? "") ? q.d! : "";
   const time = /^\d{2}:\d{2}$/.test(q.t ?? "") ? q.t! : "";

@@ -5,7 +5,8 @@ import { buttonClass, fieldClass, labelClass } from "@/components/auth/AuthShell
 import { CityField, type CityOption } from "@/components/calculator/CityField";
 import { Icon } from "@/components/icons/Icon";
 import { useRouter } from "@/i18n/navigation";
-import { saveAstroProfile } from "@/lib/actions/account";
+import { clearAstroProfile, saveAstroProfile } from "@/lib/actions/account";
+import { forgetBirth } from "@/components/auth/useBirth";
 
 /** Birth data; every save recalculates the chart. */
 export function AstroProfileForm({ initial, updatedAt }: { initial: { date: string; time: string; city: CityOption | null }; updatedAt: string | null }) {
@@ -47,6 +48,29 @@ export function AstroProfileForm({ initial, updatedAt }: { initial: { date: stri
           <Icon name="star" className="h-4 w-4" /> {pending ? t("saving") : updatedAt ? t("recalculate") : t("save")}
         </button>
         {msg && <p role="status" className={msg.ok ? "text-sm text-gold" : "text-sm text-red-700"}>{msg.text}</p>}
+        {updatedAt && (
+          <button
+            type="button"
+            disabled={pending}
+            onClick={() => {
+              if (!confirm(t("clearConfirm"))) return;
+              start(async () => {
+                const r = await clearAstroProfile();
+                if (r.ok) {
+                  forgetBirth();
+                  setDate("");
+                  setTime("");
+                  setCity(null);
+                  setMsg({ ok: true, text: t("cleared") });
+                  router.refresh();
+                } else setMsg({ ok: false, text: t("errors.save") });
+              });
+            }}
+            className="inline-flex items-center gap-2 text-[11px] tracking-[0.2em] text-muted uppercase hover:text-red-700 md:order-last md:ml-auto"
+          >
+            <Icon name="trash" className="h-3.5 w-3.5" /> {t("clear")}
+          </button>
+        )}
         {updatedAt && !msg && <p className="text-xs text-muted">{t("updated", { date: fmt.dateTime(new Date(updatedAt), { dateStyle: "medium", timeStyle: "short" }) })}</p>}
       </div>
     </form>

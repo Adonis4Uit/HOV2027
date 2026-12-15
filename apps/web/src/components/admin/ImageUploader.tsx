@@ -5,7 +5,9 @@ import { Icon } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useLocale } from "next-intl";
+import { ZoomButton } from "./Lightbox";
 import { libraryLabels, MediaLibrary } from "./MediaLibrary";
+import { useToast } from "./Toaster";
 
 type Labels = { upload: string; uploading: string; help: string; setCover?: string; dropHere?: string };
 
@@ -22,6 +24,7 @@ export function ImageUploader({ value, onChange, folder, labels, max = 12 }: { v
   const [over, setOver] = useState(false);
   const [lib, setLib] = useState(false);
   const libText = libraryLabels(useLocale()).open;
+  const toast = useToast();
 
   const move = (i: number, j: number) => {
     if (j < 0 || j >= value.length || i === j) return;
@@ -47,7 +50,10 @@ export function ImageUploader({ value, onChange, folder, labels, max = 12 }: { v
       const ext = (f.name.split(".").pop() ?? "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
       const path = `${folder}/${crypto.randomUUID()}.${ext}`;
       const { error } = await sb.storage.from("media").upload(path, f, { contentType: f.type, cacheControl: "31536000" });
-      if (error) setError(error.message);
+      if (error) {
+        setError(error.message);
+        toast(`${f.name}: ${error.message}`, "error");
+      }
       else urls.push(sb.storage.from("media").getPublicUrl(path).data.publicUrl);
       setBusy((n) => n - 1);
     }
@@ -101,7 +107,8 @@ export function ImageUploader({ value, onChange, folder, labels, max = 12 }: { v
                 {labels.setCover ?? "cover"}
               </button>
             )}
-            <span className="absolute top-2 right-2 rounded bg-black/60 px-1.5 font-mono text-[10px] text-white">{i + 1}</span>
+            <span className="absolute top-2 right-11 rounded bg-black/60 px-1.5 font-mono text-[10px] leading-5 text-white">{i + 1}</span>
+            <ZoomButton images={value} index={i} className="absolute top-1.5 right-1.5" />
             <div className="absolute inset-x-0 bottom-0 flex justify-between bg-gradient-to-t from-black/75 to-transparent p-1.5 pt-6 opacity-100 transition md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100">
               <button type="button" disabled={i === 0} onClick={() => move(i, i - 1)} className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-white/30 disabled:opacity-30" aria-label="←"><Icon name="arrow" className="h-3.5 w-3.5 rotate-180" /></button>
               <button type="button" onClick={() => onChange(value.filter((_, k) => k !== i))} className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-red-500/80" aria-label="remove"><Icon name="trash" className="h-3.5 w-3.5" /></button>

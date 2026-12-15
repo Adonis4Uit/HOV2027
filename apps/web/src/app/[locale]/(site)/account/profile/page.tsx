@@ -4,16 +4,32 @@ import { Panel } from "@/components/account/ui";
 import { Link } from "@/i18n/navigation";
 import { cityById } from "@/lib/cities";
 import { getSession } from "@/lib/supabase/server";
+import { SavedCharts, type SavedChart } from "@/components/account/SavedCharts";
+import { SignGlyph } from "@/components/ui/SignGlyph";
+import { signNames } from "@/lib/i18n-helpers";
+import type { Sign } from "@hov/astro/zodiac";
 
 export default async function ProfilePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { profile } = await getSession();
+  const { profile, supabase, user } = await getSession();
   const t = await getTranslations("Account.profile");
+  const ts = await getTranslations("Account.saved");
+  const { signs } = await signNames();
+  const { data: charts } = user ? await supabase.from("saved_charts").select("id, label, relation, birth_date, birth_time, birth_city_id, birth_city_name, sun_sign, moon_sign, venus_sign, ascendant_sign").order("created_at", { ascending: false }) : { data: [] };
+  const cityOf = Object.fromEntries(
+    ((charts ?? []) as SavedChart[]).map((c) => {
+      const x = c.birth_city_id ? cityById(c.birth_city_id) : null;
+      return [c.id, x ? { id: x.id, name: x.name, country: x.country, region: x.region, timeZone: x.timeZone } : null];
+    }),
+  );
   const city = profile?.birth_city_id ? cityById(profile.birth_city_id) : null;
   return (
     <div className="space-y-6">
-      <Panel title={t("title")}>
+      <Panel title={t("title")} className="relative overflow-hidden">
+        {profile?.venus_sign && (
+          <SignGlyph sign={profile.venus_sign as Sign} variant="emblem" className="hov-float pointer-events-none absolute top-6 right-6 hidden h-40 w-40 opacity-80 md:block" />
+        )}
         <p className="mb-8 max-w-xl text-[15px] leading-relaxed text-muted">{t("lead")}</p>
         <AstroProfileForm
           initial={{
@@ -23,6 +39,10 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
           }}
           updatedAt={profile?.chart_updated_at ?? null}
         />
+      </Panel>
+      <Panel title={ts("title")}>
+        <p className="mb-6 max-w-xl text-[15px] leading-relaxed text-muted">{ts("lead")}</p>
+        <SavedCharts charts={(charts ?? []) as SavedChart[]} signNames={signs} cityOf={cityOf} />
       </Panel>
       {profile?.birth_date && (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">

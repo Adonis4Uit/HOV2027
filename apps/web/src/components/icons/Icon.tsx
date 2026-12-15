@@ -170,3 +170,6 @@ export function Icon({ name, className, title }: { name: IconName; className?: s
     </svg>
   );
 }
+
+/** The raw strokes of an icon, to place inside another SVG (24-unit grid). */
+export const iconPaths = (name: IconName) => PATHS[name];

@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { rememberBirth, useBirth } from "@/components/auth/useBirth";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { destinyMatrix, type MatrixPointKey } from "@/lib/numerology";
@@ -22,6 +23,11 @@ export function MatrixExperience() {
   const params = useSearchParams();
   const { user } = useAuth();
   const [date, setDate] = useState(params.get("d") ?? "");
+  const birth = useBirth();
+  // Guests: the last date typed on the site is ready in the field (signed-in users get their profile below).
+  useEffect(() => {
+    if (birth.ready && birth.date && !birth.fromProfile) setDate((d) => d || birth.date);
+  }, [birth.ready, birth.date, birth.fromProfile]);
   const [shown, setShown] = useState(/^\d{4}-\d{2}-\d{2}$/.test(params.get("d") ?? "") ? params.get("d")! : "");
   const [sel, setSel] = useState<MatrixPointKey>("core");
 
@@ -54,6 +60,7 @@ export function MatrixExperience() {
           e.preventDefault();
           if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
             setShown(date);
+            rememberBirth({ date });
             setSel("core");
             const u = new URL(window.location.href);
             u.searchParams.set("d", date);

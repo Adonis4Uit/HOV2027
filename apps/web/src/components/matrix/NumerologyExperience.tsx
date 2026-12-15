@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { rememberBirth, useBirth } from "@/components/auth/useBirth";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -19,6 +20,11 @@ export function NumerologyExperience({ signNames }: { signNames: Record<string, 
   const params = useSearchParams();
   const { user, profile } = useAuth();
   const [date, setDate] = useState(params.get("d") ?? "");
+  const birth = useBirth();
+  // Guests: the last date typed on the site is ready in the field (signed-in users get their profile below).
+  useEffect(() => {
+    if (birth.ready && birth.date && !birth.fromProfile) setDate((d) => d || birth.date);
+  }, [birth.ready, birth.date, birth.fromProfile]);
   const [name, setName] = useState("");
   const [shown, setShown] = useState<{ date: string; name: string } | null>(/^\d{4}-\d{2}-\d{2}$/.test(params.get("d") ?? "") ? { date: params.get("d")!, name: "" } : null);
 
@@ -63,7 +69,10 @@ export function NumerologyExperience({ signNames }: { signNames: Record<string, 
         className="mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
         onSubmit={(e) => {
           e.preventDefault();
-          if (/^\d{4}-\d{2}-\d{2}$/.test(date)) setShown({ date, name });
+          if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+            setShown({ date, name });
+            rememberBirth({ date });
+          }
         }}
       >
         <label className="block">

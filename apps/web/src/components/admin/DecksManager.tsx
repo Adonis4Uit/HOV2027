@@ -9,6 +9,9 @@ import { cn } from "@/lib/cn";
 import type { Deck } from "@/lib/decks";
 import { ARCANA, placeholderFor } from "@/lib/tarot";
 import { ImageUploader } from "./ImageUploader";
+import { useLightbox } from "./Lightbox";
+import { useToast } from "./Toaster";
+import { useLocale } from "next-intl";
 import { btnGhost, btnPrimary, Card, Field, inputClass, textareaClass } from "./ui";
 
 const LANGS = ["pl", "en", "it"] as const;
@@ -20,10 +23,11 @@ export function DecksManager({ decks, d }: { decks: Deck[]; d: AdminDict }) {
   const [sel, setSel] = useState<string>(decks[0]?.slug ?? "__new");
   const current = sel === "__new" ? { ...blank, sort: (decks.at(-1)?.sort ?? 10) + 10 } : decks.find((x) => x.slug === sel);
   const activeCount = decks.filter((x) => x.active || x.is_default).length;
+  const lang = useLocale() as "pl" | "en" | "it";
   return (
     <div className="space-y-4">
       <p className="text-sm text-black/60 dark:text-white/60">{t.decksLead} <span className="font-mono">({activeCount}/3)</span></p>
-      <div className="-mx-1 flex gap-3 overflow-x-auto hov-noscrollbar px-1 pb-2">
+      <div className="-mx-2 flex gap-3 overflow-x-auto hov-noscrollbar px-2 pt-2 pb-3">
         {decks.map((x) => (
           <button key={x.slug} type="button" onClick={() => setSel(x.slug)} className={cn("w-28 shrink-0 text-left", sel === x.slug ? "" : "opacity-70 hover:opacity-100")}>
             <span className={cn("relative block aspect-[2/3] overflow-hidden rounded-lg bg-[#1A1320] ring-2", sel === x.slug ? "ring-[#B08D57]" : "ring-transparent")}>
@@ -31,7 +35,7 @@ export function DecksManager({ decks, d }: { decks: Deck[]; d: AdminDict }) {
               {x.is_default && <span className="absolute top-1.5 left-1.5 rounded bg-[#B08D57] px-1.5 py-0.5 text-[9px] font-semibold text-black uppercase">{t.isDefault}</span>}
               {!x.is_default && x.active && <span className="absolute top-1.5 left-1.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />}
             </span>
-            <span className="mt-1.5 block truncate text-xs font-medium">{x.name.pl || x.name.en || x.slug}</span>
+            <span className="mt-1.5 block truncate text-xs font-medium">{x.name[lang] || x.name.en || x.name.pl || x.slug}</span>
             <span className="block text-[10px] text-black/45 dark:text-white/45">{x.builtin ? "22" : Object.keys(x.cards ?? {}).length}/22 {t.cardsCount}</span>
           </button>
         ))}
@@ -51,10 +55,14 @@ function DeckForm({ deck, d, onCreated }: { deck: Deck; d: AdminDict; onCreated:
   const [v, setV] = useState<DeckInput>({ slug: deck.slug, name: { ...deck.name }, description: { ...deck.description }, cover: deck.cover, back: deck.back, cards: { ...deck.cards }, active: deck.active || deck.is_default, sort: deck.sort });
   const [msg, setMsg] = useState("");
   const [pending, start] = useTransition();
+  const toast = useToast();
+  const lightbox = useLightbox();
   const run = (fn: () => Promise<{ ok: boolean; error?: string }>, after?: () => void) =>
     start(async () => {
       const r = await fn();
-      setMsg(r.ok ? d.common.saved : r.error === "max_active" ? t.maxActive : `${d.common.error} (${r.error})`);
+      const text = r.ok ? d.common.saved : r.error === "max_active" ? t.maxActive : `${d.common.error} (${r.error})`;
+      setMsg(text);
+      toast(text, r.ok ? "ok" : "error");
       if (r.ok) {
         after?.();
         router.refresh();
@@ -98,10 +106,16 @@ function DeckForm({ deck, d, onCreated }: { deck: Deck; d: AdminDict; onCreated:
             </div>
           )}
           {deck.builtin && (
-            <div className="grid grid-cols-6 gap-2 sm:grid-cols-11">
-              {ARCANA.map((a) => {
+            <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8 2xl:grid-cols-11">
+              {ARCANA.map((a, k) => {
+                const all = ARCANA.map((b) => deck.cards[String(b.n)] || (typeof b.image === "string" ? b.image : b.image.src));
                 const src = deck.cards[String(a.n)] || a.image;
-                return <span key={a.n} className="relative aspect-[2/3] overflow-hidden rounded"><Image src={src} alt="" fill sizes="60px" placeholder={placeholderFor(src)} className="object-cover" /></span>;
+                return (
+                  <button key={a.n} type="button" onClick={() => lightbox(all, k)} title={`${a.numeral} · ${a.name.en}`} className="group relative aspect-[2/3] cursor-zoom-in overflow-hidden rounded bg-[#1A1320]">
+                    <Image src={src} alt="" fill sizes="(min-width: 1536px) 90px, 120px" placeholder={placeholderFor(src)} className="object-cover transition duration-500 group-hover:scale-105" />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-1 pt-3 pb-0.5 text-center font-mono text-[9px] text-white/80 opacity-0 transition group-hover:opacity-100">{a.numeral}</span>
+                  </button>
+                );
               })}
             </div>
           )}

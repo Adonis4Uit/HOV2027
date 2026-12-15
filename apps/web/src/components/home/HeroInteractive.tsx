@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import type { StaticImageData } from "next/image";
 import { CityField, type CityOption } from "@/components/calculator/CityField";
+import { rememberBirth, useBirth } from "@/components/auth/useBirth";
 import { cn } from "@/lib/cn";
 import { EclipticWheel } from "./EclipticWheel";
 
@@ -51,6 +52,16 @@ export function HeroInteractive({
   const [time, setTime] = useState("");
   const [city, setCity] = useState<CityOption | null>(null);
   const [later, setLater] = useState(false);
+  const birth = useBirth();
+  const filled = useRef(false);
+  // Known birth data (account or this browser) fills the finder once; nothing is revealed until asked.
+  useEffect(() => {
+    if (filled.current || !birth.ready || !birth.date) return;
+    filled.current = true;
+    setDate((d) => d || birth.date);
+    if (birth.time) setTime((x) => x || birth.time);
+    if (birth.city) setCity((c) => c ?? birth.city);
+  }, [birth.ready, birth.date, birth.time, birth.city]);
   const stage = useRef<HTMLDivElement>(null);
 
   // Quiet parallax: the wheel leans toward the pointer.
@@ -77,6 +88,7 @@ export function HeroInteractive({
     // Spin forward at least one full turn for drama, landing on the birth Venus.
     setLon((prev) => prev + 360 + ((l - (prev % 360) + 360) % 360));
     setResult({ sign: z.sign, degree: Math.floor(z.degree) });
+    rememberBirth({ date, time: time || undefined, city: city ?? undefined });
     setBusy(false);
   }
 

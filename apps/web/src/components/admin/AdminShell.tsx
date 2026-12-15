@@ -5,10 +5,13 @@ import { Icon, type IconName } from "@/components/icons/Icon";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { setMyLocale } from "@/lib/actions/account";
 import { cn } from "@/lib/cn";
+import { LightboxProvider } from "./Lightbox";
+import { ToastProvider } from "./Toaster";
 
 const ICONS: Record<string, IconName> = {
   categories: "filter",
   site: "globe",
+  sections: "eye",
   pages: "reading",
   content: "edit",
   oracle: "tarot",
@@ -79,6 +82,8 @@ export function AdminShell({ sections, d, lang, user, children }: { sections: st
     </div>
   );
   return (
+    <ToastProvider>
+    <LightboxProvider>
     <div className="min-h-svh bg-[#F6F3EE] text-[#17151A] dark:bg-[#0E0D10] dark:text-[#EDE8E0]">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 lg:block">{rail}</aside>
       <div className={cn("fixed inset-0 z-50 lg:hidden", open ? "" : "pointer-events-none")}>
@@ -95,5 +100,7 @@ export function AdminShell({ sections, d, lang, user, children }: { sections: st
         <main className="mx-auto max-w-[1400px] px-4 py-8 md:px-10 md:py-10">{children}</main>
       </div>
     </div>
+    </LightboxProvider>
+    </ToastProvider>
   );
 }

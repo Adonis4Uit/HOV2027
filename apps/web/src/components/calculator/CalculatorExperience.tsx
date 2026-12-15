@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import type { StaticImageData } from "next/image";
 import { PALETTES, formatDegree } from "@/lib/style";
 import { CityField, type CityOption } from "./CityField";
+import { rememberBirth, useBirth } from "@/components/auth/useBirth";
 import { PassportCard } from "./PassportCard";
 
 export interface Initial {
@@ -46,6 +47,19 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
   const [copied, setCopied] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
   const autoRan = useRef(false);
+  const birth = useBirth();
+  const filled = useRef(!!initial.date);
+  // No shared link: fill the form with the account's (or this browser's) birth data.
+  useEffect(() => {
+    if (filled.current || !birth.ready || !birth.date) return;
+    filled.current = true;
+    setDate(birth.date);
+    if (birth.time && birth.city) {
+      setTime(birth.time);
+      setTimeUnknown(false);
+    }
+    if (birth.city) setCity(birth.city);
+  }, [birth.ready, birth.date, birth.time, birth.city]);
 
   async function compute(scroll: boolean) {
     setError(null);
@@ -67,6 +81,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
       }
       const r: Result = { chart: data.chart, city: data.city, date, time: useTime ? time : "", name: name.trim() };
       setResult(r);
+      rememberBirth({ date, time: r.time || undefined, city: city ?? undefined });
       // Sweep Venus round the wheel at least once before it settles on the birth position.
       setWheelLon((prev) => prev + 360 + ((r.chart.venus.longitude - (prev % 360) + 360) % 360));
       const q = new URLSearchParams({ d: date });

@@ -453,7 +453,8 @@
       "back": "Torna alla boutique",
       "photosSoon": "Foto in arrivo",
       "venusIn": "Venere in {sign}",
-      "photoCredit": "Foto di <who>{name}</who> su <site>Unsplash</site>"
+      "photoCredit": "Foto di <who>{name}</who> su <site>Unsplash</site>",
+      "zoom": "Ingrandisci"
     },
     "closed": {
       "kicker": "La boutique",
@@ -764,7 +765,10 @@
           "kicker": "Numeri",
           "title": "La tua numerologia"
         }
-      }
+      },
+      "clear": "Elimina i miei dati di nascita",
+      "clearConfirm": "Eliminare dall'account i dati di nascita e il tema?",
+      "cleared": "Dati di nascita eliminati."
     },
     "settings": {
       "title": "Dati personali",
@@ -790,6 +794,47 @@
       "theme": "Tema",
       "themeLight": "Chiaro",
       "themeDark": "Scuro"
+    },
+    "saved": {
+      "title": "Date di nascita salvate",
+      "lead": "Tieni i temi delle persone che vesti o ami: partner, amiche, famiglia, clienti. Aprili nel passaporto, nella Matrice o nella numerologia.",
+      "empty": "Nessuna data salvata.",
+      "add": "Aggiungi una persona",
+      "label": "Nome",
+      "labelPh": "es. Marta",
+      "relation": "Chi è",
+      "save": "Salva e calcola",
+      "recalc": "Salva e ricalcola",
+      "saving": "Calcolo…",
+      "cancel": "Annulla",
+      "edit": "Modifica",
+      "delete": "Elimina",
+      "deleteConfirm": "Eliminare questa data per sempre?",
+      "passport": "Passaporto",
+      "matrix": "Matrice",
+      "numerology": "Numeri",
+      "relations": {
+        "me": "Io",
+        "partner": "Partner",
+        "friend": "Amica",
+        "family": "Famiglia",
+        "client": "Cliente",
+        "other": "Altro"
+      },
+      "points": {
+        "sun_sign": "Sole",
+        "venus_sign": "Venere",
+        "moon_sign": "Luna",
+        "ascendant_sign": "Asc."
+      },
+      "errors": {
+        "auth": "Accedi di nuovo.",
+        "label": "Aggiungi un nome.",
+        "date": "Inserisci una data valida.",
+        "city": "Scegli una città per usare l'ora.",
+        "limit": "Puoi salvare fino a 40 date.",
+        "save": "Impossibile salvare. Riprova."
+      }
     }
   },
   "Checkout": {

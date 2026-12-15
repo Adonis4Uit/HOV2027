@@ -11,6 +11,7 @@ import { ARCANA, placeholderFor, type Lang } from "@/lib/tarot";
 import type { Deck } from "@/lib/decks";
 import { DecksManager } from "./DecksManager";
 import { ImageUploader } from "./ImageUploader";
+import { ZoomButton } from "./Lightbox";
 import { btnGhost, btnPrimary, Card, Field, inputClass, textareaClass } from "./ui";
 
 const LANGS: Lang[] = ["pl", "en", "it"];
@@ -35,7 +36,7 @@ export function OracleEditor({ patches, d, decks }: { patches: Record<string, Pa
 
       {tab === "tarot" && (
         <>
-          <div className="-mx-1 flex gap-2 overflow-x-auto hov-noscrollbar px-1 pb-2" data-lenis-prevent>
+          <div className="-mx-2 flex gap-2 overflow-x-auto hov-noscrollbar px-2 pt-2 pb-3" data-lenis-prevent>
             {ARCANA.map((a) => {
               const p = patches[`tarot.${a.n}`];
               const img = (p?.image as string) || a.image;
@@ -138,6 +139,7 @@ function TarotForm({ n, patch, d }: { n: number; patch: Patch; d: AdminDict }) {
       <Card title={`${a.numeral} · ${t.image}`}>
         <div className="relative mx-auto mb-4 aspect-[2/3] w-40 overflow-hidden rounded-lg">
           <Image src={image[0] || a.image} alt="" fill sizes="160px" placeholder={placeholderFor(image[0] || a.image)} className="object-cover" />
+          <ZoomButton images={[image[0] || a.image]} className="absolute top-2 right-2" />
         </div>
         <ImageUploader value={image} onChange={setImage} folder="tarot" max={1} labels={{ upload: d.common.upload, uploading: d.common.uploading, help: "2:3" }} />
       </Card>

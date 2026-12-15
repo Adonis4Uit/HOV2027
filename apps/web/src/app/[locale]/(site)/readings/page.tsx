@@ -1,10 +1,11 @@
+import { notFound } from "next/navigation";
 import { getOracleHelpers } from "@/lib/oracle";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ReadingOrder } from "@/components/readings/ReadingOrder";
 import { ArcanumCard } from "@/components/matrix/ArcanumCard";
-import { getSettings, toEur, type ReadingKind } from "@/lib/settings";
+import { getSettings, toEur, type ReadingKind, sectionOn } from "@/lib/settings";
 import { pickLang } from "@/lib/tarot";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -16,6 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ReadingsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ kind?: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (!(await sectionOn("readings"))) notFound();
   const { arcanum } = await getOracleHelpers();
   const { kind } = await searchParams;
   const t = await getTranslations("Readings");

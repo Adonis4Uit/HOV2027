@@ -12,7 +12,9 @@ import { ReadingsBand } from "@/components/home/ReadingsBand";
 import { Manifesto } from "@/components/home/Manifesto";
 import { TransitBar } from "@/components/home/TransitBar";
 import { VenusSigns } from "@/components/home/VenusSigns";
+import { Fragment } from "react";
 import { getSettings } from "@/lib/settings";
+import { HOME_BLOCK_NEEDS, type HomeBlockKey } from "@/lib/sections";
 
 /** Venus moves ~1°/day: refresh the live sky hourly. */
 export const revalidate = 3600;
@@ -22,22 +24,31 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations("Home");
   const ribbon = t.raw("ribbon") as string[];
-  const { shopEnabled } = await getSettings();
+  const { shopEnabled, sections, home } = await getSettings();
+  const on = (k: HomeBlockKey) => {
+    const need = HOME_BLOCK_NEEDS[k];
+    return !need || (need === "shop" ? shopEnabled : sections[need] && (k !== "drop" || shopEnabled));
+  };
+  const blocks: Record<HomeBlockKey, React.ReactNode> = {
+    transit: <TransitBar />,
+    hero: <Hero />,
+    marquee: <Marquee words={ribbon} />,
+    manifesto: <Manifesto />,
+    arrivals: <Arrivals locale={locale} />,
+    drop: <DropFeature />,
+    signs: <VenusSigns />,
+    oracleTrio: <OracleTrio />,
+    dailyOracle: <HomeOracle />,
+    readings: <ReadingsBand />,
+    atelier: <AtelierBand />,
+    calculator: <CalculatorBand />,
+    journal: <Journal locale={locale} />,
+  };
   return (
     <>
-      <TransitBar />
-      <Hero />
-      <Marquee words={ribbon} />
-      <Manifesto />
-      {shopEnabled && <Arrivals locale={locale} />}
-      {shopEnabled && <DropFeature />}
-      <VenusSigns />
-      <OracleTrio />
-      <HomeOracle />
-      <ReadingsBand />
-      <AtelierBand />
-      <CalculatorBand />
-      <Journal locale={locale} />
+      {home.filter((b) => b.visible && on(b.key)).map((b) => (
+        <Fragment key={b.key}>{blocks[b.key]}</Fragment>
+      ))}
     </>
   );
 }
