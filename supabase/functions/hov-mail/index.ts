@@ -47,7 +47,7 @@ async function log(row: { kind: string; to_email: string; locale?: string; desig
   await db.from("email_log").insert(row).then(() => undefined, () => undefined);
 }
 
-async function send(opts: { kind: Kind; to: string; locale: Locale; vars: MailVars; ref?: string; subjectPrefix?: string; design?: Design; force?: boolean }) {
+async function send(opts: { kind: Kind; to: string; locale: Locale; vars: MailVars; ref?: string; subjectPrefix?: string; design?: Design; force?: boolean; headers?: Record<string, string> }) {
   const s = await settings();
   const design = opts.design ?? designFor(opts.kind, s);
   if (!opts.force && s.off?.includes(opts.kind)) {
@@ -71,6 +71,7 @@ async function send(opts: { kind: Kind; to: string; locale: Locale; vars: MailVa
       html: r.html,
       text: r.text,
       tags: [{ name: "kind", value: opts.kind }, { name: "locale", value: opts.locale }],
+      ...(opts.headers ? { headers: opts.headers } : {}),
     }),
   });
   const out = await res.json().catch(() => ({}));
@@ -187,9 +188,13 @@ async function onEvent(event: string, ref: string) {
   }
 
   if (kind === "newsletter_welcome") {
-    const { data: n } = await db.from("newsletter").select("email, locale").eq("email", ref).maybeSingle();
+    const { data: n } = await db.from("newsletter").select("email, locale, token").eq("email", ref).maybeSingle();
     if (!n) throw new Error("subscriber_not_found");
-    return send({ kind, to: n.email, locale: pickLocale(n.locale), vars: {}, ref });
+    const locale = pickLocale(n.locale);
+    const unsub = `${SITE}/${locale}/unsubscribe?t=${n.token}`;
+    // One-click unsubscribe (RFC 8058): Gmail and Apple Mail show their own "Unsubscribe" button.
+    const headers = { "List-Unsubscribe": `<${SITE}/api/unsubscribe?t=${n.token}>, <mailto:hello@houseofvenus.pl?subject=unsubscribe>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" };
+    return send({ kind, to: n.email, locale, vars: { unsub }, ref, headers });
   }
 
   if (kind === "welcome") {

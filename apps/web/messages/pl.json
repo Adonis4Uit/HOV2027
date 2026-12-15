@@ -1888,5 +1888,14 @@
     "lead": "To konto zostało wstrzymane przez dom. Zamówienia i czytania są na razie niedostępne.",
     "contact": "Myślisz, że to pomyłka? Napisz do nas:",
     "signOut": "Wyloguj się"
+  },
+  "Unsubscribe": {
+    "kicker": "Listy od Wenus",
+    "title": "Wypisz się z listy",
+    "lead": "Jedno kliknięcie i przestajemy pisać. Konto, zamówienia i czytania zostają bez zmian.",
+    "button": "Wypisz mnie",
+    "done": "Gotowe: listy nie będą już przychodzić. W każdej chwili możesz zapisać się ponownie.",
+    "invalid": "Ten link jest nieważny albo już się wypisano.",
+    "wait": "Chwila…"
   }
 }

@@ -1888,5 +1888,14 @@
     "lead": "This account has been paused by the house. Orders and readings are not available for now.",
     "contact": "Think it's a mistake? Write to us:",
     "signOut": "Sign out"
+  },
+  "Unsubscribe": {
+    "kicker": "Letters from Venus",
+    "title": "Leave the list",
+    "lead": "One click and we stop writing. Your account, orders and readings stay as they are.",
+    "button": "Unsubscribe me",
+    "done": "Done: you won't receive the letters any more. You can sign up again any time.",
+    "invalid": "This link is not valid or you are already unsubscribed.",
+    "wait": "One moment…"
   }
 }

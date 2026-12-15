@@ -7,7 +7,7 @@ import { CosmicBackdrop } from "@/components/ui/CosmicBackdrop";
 import { Orbits } from "@/components/ui/Orbits";
 import { Link, usePathname } from "@/i18n/navigation";
 
-const OPEN = ["/login", "/register", "/forgot-password", "/reset-password"];
+const OPEN = ["/login", "/register", "/forgot-password", "/reset-password", "/unsubscribe"];
 
 /**
  * Maintenance mode (Admin › Sections). Visitors get a closed page that covers the site from the

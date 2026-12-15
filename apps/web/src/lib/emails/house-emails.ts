@@ -41,6 +41,8 @@ export type MailVars = {
   token?: string;
   email?: string;
   newEmail?: string;
+  /** Newsletter: personal unsubscribe page. */
+  unsub?: string;
   order?: {
     number: number | string;
     items: OrderLine[];
@@ -190,9 +192,9 @@ const C: Record<Kind, Record<Locale, CopyFn>> = {
     it: (v) => ({ subject: "Benvenuti in House of Venus", pre: "Il tuo profilo astrale è pronto da scoprire.", kicker: "Account aperto", title: "Ti diamo il benvenuto", italic: "a casa.", text: `${cap(hi(v, "it"))}il tuo account è attivo. Comincia dal calcolatore: data, ora e luogo di nascita rivelano la tua Venere e con lei i colori, i tessuti e i capi che ti parlano.`, button: "Scopri la tua Venere", small: "Account, ordini e letture sono sempre in Profilo." }),
   },
   newsletter_welcome: {
-    pl: () => ({ subject: "Listy od Wenus: jesteś na liście", pre: "Nowe rzeczy 1 of 1, dropy i prognoza twojej Wenus.", kicker: "Listy od Wenus", title: "Jesteś", italic: "na liście.", text: "Dziękujemy. Będziemy pisać rzadko i tylko z powodem: nowe rzeczy 1 of 1, dropy na wejście Wenus w nowy znak i krótka prognoza dla twojej Wenus.", button: "Zobacz, co nowego", small: "Wypisać się możesz w każdej chwili: odpowiedz na tę wiadomość słowem „wypisz” lub zmień zgodę w profilu." }),
-    en: () => ({ subject: "Letters from Venus: you're on the list", pre: "New 1 of 1 arrivals, drops and your Venus forecast.", kicker: "Letters from Venus", title: "You're", italic: "on the list.", text: "Thank you. We write rarely and only with a reason: new 1 of 1 arrivals, drops timed to Venus entering a new sign and a short forecast for your Venus.", button: "See what's new", small: "You can leave any time: reply with “unsubscribe” or switch it off in your profile." }),
-    it: () => ({ subject: "Lettere da Venere: sei nella lista", pre: "Nuovi pezzi 1 of 1, drop e la previsione della tua Venere.", kicker: "Lettere da Venere", title: "Sei", italic: "nella lista.", text: "Grazie. Scriviamo di rado e solo con un motivo: nuovi pezzi 1 of 1, drop all'ingresso di Venere in un nuovo segno e una breve previsione per la tua Venere.", button: "Guarda le novità", small: "Puoi uscire quando vuoi: rispondi “cancella” o disattivala nel profilo." }),
+    pl: (v) => ({ subject: "Listy od Wenus: jesteś na liście", pre: "Nowe rzeczy 1 of 1, dropy i prognoza twojej Wenus.", kicker: "Listy od Wenus", title: "Jesteś", italic: "na liście.", text: "Dziękujemy. Będziemy pisać rzadko i tylko z powodem: nowe rzeczy 1 of 1, dropy na wejście Wenus w nowy znak i krótka prognoza dla twojej Wenus.", button: "Zobacz, co nowego", small: `Wypisać się możesz w każdej chwili: <a href="${esc(v.unsub || `${SITE}/pl/account/settings`)}">wypisz mnie</a>.` }),
+    en: (v) => ({ subject: "Letters from Venus: you're on the list", pre: "New 1 of 1 arrivals, drops and your Venus forecast.", kicker: "Letters from Venus", title: "You're", italic: "on the list.", text: "Thank you. We write rarely and only with a reason: new 1 of 1 arrivals, drops timed to Venus entering a new sign and a short forecast for your Venus.", button: "See what's new", small: `You can leave any time: <a href="${esc(v.unsub || `${SITE}/en/account/settings`)}">unsubscribe</a>.` }),
+    it: (v) => ({ subject: "Lettere da Venere: sei nella lista", pre: "Nuovi pezzi 1 of 1, drop e la previsione della tua Venere.", kicker: "Lettere da Venere", title: "Sei", italic: "nella lista.", text: "Grazie. Scriviamo di rado e solo con un motivo: nuovi pezzi 1 of 1, drop all'ingresso di Venere in un nuovo segno e una breve previsione per la tua Venere.", button: "Guarda le novità", small: `Puoi uscire quando vuoi: <a href="${esc(v.unsub || `${SITE}/it/account/settings`)}">disiscriviti</a>.` }),
   },
   order_reserved: {
     pl: (v) => ({ subject: `Zamówienie HOV-${v.order?.number} zarezerwowane`, pre: "Trzymamy twoją rzecz przez 48 godzin.", kicker: `Zamówienie HOV-${v.order?.number}`, title: "Zarezerwowane", italic: "dla ciebie.", text: `${cap(hi(v, "pl"))}dziękujemy. Twoja rzecz czeka na ciebie przez 48 godzin, aż dotrze płatność. Dane do przelewu są poniżej.`, button: "Moje zamówienie", small: "Każda rzecz jest jedyna: po 48 godzinach bez płatności wraca do sprzedaży." }),

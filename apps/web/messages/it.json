@@ -1888,5 +1888,14 @@
     "lead": "Questo account è stato sospeso dalla casa. Ordini e letture per ora non sono disponibili.",
     "contact": "Pensi che sia un errore? Scrivici:",
     "signOut": "Esci"
+  },
+  "Unsubscribe": {
+    "kicker": "Lettere da Venere",
+    "title": "Esci dalla lista",
+    "lead": "Un clic e smettiamo di scriverti. Account, ordini e letture restano come sono.",
+    "button": "Disiscrivimi",
+    "done": "Fatto: non riceverai più le lettere. Puoi iscriverti di nuovo quando vuoi.",
+    "invalid": "Questo link non è valido oppure l'iscrizione è già stata annullata.",
+    "wait": "Un momento…"
   }
 }
