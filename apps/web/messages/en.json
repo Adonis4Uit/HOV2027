@@ -1710,6 +1710,134 @@
       "earth": "Bronze · emerald · tiger's eye",
       "air": "Silver · aquamarine · clear quartz",
       "water": "Pearl · rose gold · moonstone"
+    },
+    "fabricsKicker": "Fabric atelier",
+    "fabricsTitle": "What your hands should look for",
+    "fabricsLead": "Tap a swatch to turn it: how it feels, when to wear it, how to keep it.",
+    "feel": "Feel",
+    "season": "Season",
+    "keep": "Keep",
+    "fab": {
+      "fire": [
+        {
+          "n": "Silk satin",
+          "t": "satin",
+          "f": "Cool, liquid, catches every light",
+          "s": "Evenings, all year",
+          "k": "Cold hand wash, steam on low"
+        },
+        {
+          "n": "Lamé",
+          "t": "lame",
+          "f": "Metallic and crisp",
+          "s": "Nights out, winter",
+          "k": "Dry clean, store flat"
+        },
+        {
+          "n": "Nappa leather",
+          "t": "leather",
+          "f": "Supple, warms on the body",
+          "s": "Autumn, spring",
+          "k": "Condition twice a year"
+        },
+        {
+          "n": "Wool crepe",
+          "t": "crepe",
+          "f": "Dry, grainy, holds a sharp line",
+          "s": "All seasons",
+          "k": "Air between wears, brush"
+        }
+      ],
+      "earth": [
+        {
+          "n": "Cashmere",
+          "t": "knit",
+          "f": "Dense, soft, quietly warm",
+          "s": "Autumn, winter",
+          "k": "Hand wash, dry flat, cedar"
+        },
+        {
+          "n": "Camel hair",
+          "t": "twill",
+          "f": "Light for its warmth, gently napped",
+          "s": "Winter",
+          "k": "Brush with the nap"
+        },
+        {
+          "n": "Tweed",
+          "t": "tweed",
+          "f": "Textured, honest, made to last",
+          "s": "Autumn",
+          "k": "Air and brush, rarely clean"
+        },
+        {
+          "n": "Washed silk",
+          "t": "satin",
+          "f": "Matte, sand-soft",
+          "s": "Spring, summer",
+          "k": "Cold hand wash"
+        }
+      ],
+      "air": [
+        {
+          "n": "Silk twill",
+          "t": "twill",
+          "f": "Light, cool, prints read sharply",
+          "s": "All year",
+          "k": "Hand wash, press on reverse"
+        },
+        {
+          "n": "Organza",
+          "t": "organza",
+          "f": "Crisp, airy, sheer",
+          "s": "Summer evenings",
+          "k": "Steam only"
+        },
+        {
+          "n": "Poplin",
+          "t": "poplin",
+          "f": "Clean, cool, crisp",
+          "s": "Spring, summer",
+          "k": "Machine at 30°, press damp"
+        },
+        {
+          "n": "Fine jersey",
+          "t": "knit",
+          "f": "Easy, moves with you",
+          "s": "All year",
+          "k": "Gentle wash, dry flat"
+        }
+      ],
+      "water": [
+        {
+          "n": "Velvet",
+          "t": "velvet",
+          "f": "Deep pile, plays with shadow",
+          "s": "Autumn, winter",
+          "k": "Steam, never press flat"
+        },
+        {
+          "n": "Bias satin",
+          "t": "satin",
+          "f": "Fluid, follows the body",
+          "s": "Evenings",
+          "k": "Hang, steam on low"
+        },
+        {
+          "n": "Chiffon",
+          "t": "organza",
+          "f": "Soft, weightless, veiled",
+          "s": "Spring, summer",
+          "k": "Cold hand wash"
+        },
+        {
+          "n": "Mohair",
+          "t": "knit",
+          "f": "Haloed, cloud-light",
+          "s": "Winter",
+          "k": "Fold, never hang"
+        }
+      ]
     }
   }
 }

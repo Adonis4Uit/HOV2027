@@ -1710,6 +1710,134 @@
       "earth": "Bronzo · smeraldo · occhio di tigre",
       "air": "Argento · acquamarina · cristallo di rocca",
       "water": "Perla · oro rosa · pietra di luna"
+    },
+    "fabricsKicker": "Atelier dei tessuti",
+    "fabricsTitle": "Cosa devono cercare le tue mani",
+    "fabricsLead": "Tocca un campione per girarlo: com'è al tatto, quando indossarlo, come conservarlo.",
+    "feel": "Tatto",
+    "season": "Stagione",
+    "keep": "Cura",
+    "fab": {
+      "fire": [
+        {
+          "n": "Raso di seta",
+          "t": "satin",
+          "f": "Fresco, liquido, cattura ogni luce",
+          "s": "Sere, tutto l'anno",
+          "k": "A mano in acqua fredda, vapore basso"
+        },
+        {
+          "n": "Lamé",
+          "t": "lame",
+          "f": "Metallico e croccante",
+          "s": "Serate, inverno",
+          "k": "Lavaggio a secco, riporre piatto"
+        },
+        {
+          "n": "Pelle nappa",
+          "t": "leather",
+          "f": "Morbida, si scalda sul corpo",
+          "s": "Autunno, primavera",
+          "k": "Nutrire due volte l'anno"
+        },
+        {
+          "n": "Crêpe di lana",
+          "t": "crepe",
+          "f": "Asciutta, granulosa, tiene una linea netta",
+          "s": "Tutte le stagioni",
+          "k": "Arieggiare, spazzolare"
+        }
+      ],
+      "earth": [
+        {
+          "n": "Cashmere",
+          "t": "knit",
+          "f": "Denso, morbido, caldo in silenzio",
+          "s": "Autunno, inverno",
+          "k": "A mano, asciugare piatto, cedro"
+        },
+        {
+          "n": "Pelo di cammello",
+          "t": "twill",
+          "f": "Leggero per quanto scalda, appena garzato",
+          "s": "Inverno",
+          "k": "Spazzolare nel verso del pelo"
+        },
+        {
+          "n": "Tweed",
+          "t": "tweed",
+          "f": "Materico, onesto, fatto per durare",
+          "s": "Autunno",
+          "k": "Arieggiare e spazzolare, lavare di rado"
+        },
+        {
+          "n": "Seta lavata",
+          "t": "satin",
+          "f": "Opaca, morbida come sabbia",
+          "s": "Primavera, estate",
+          "k": "A mano in acqua fredda"
+        }
+      ],
+      "air": [
+        {
+          "n": "Twill di seta",
+          "t": "twill",
+          "f": "Leggero, fresco, le stampe risaltano",
+          "s": "Tutto l'anno",
+          "k": "A mano, stirare al rovescio"
+        },
+        {
+          "n": "Organza",
+          "t": "organza",
+          "f": "Croccante, ariosa, trasparente",
+          "s": "Sere d'estate",
+          "k": "Solo vapore"
+        },
+        {
+          "n": "Popeline",
+          "t": "poplin",
+          "f": "Pulito, fresco, croccante",
+          "s": "Primavera, estate",
+          "k": "Lavatrice a 30°, stirare umido"
+        },
+        {
+          "n": "Jersey fine",
+          "t": "knit",
+          "f": "Facile, si muove con te",
+          "s": "Tutto l'anno",
+          "k": "Lavaggio delicato, asciugare piatto"
+        }
+      ],
+      "water": [
+        {
+          "n": "Velluto",
+          "t": "velvet",
+          "f": "Pelo profondo, gioca con l'ombra",
+          "s": "Autunno, inverno",
+          "k": "Vapore, mai stirare piatto"
+        },
+        {
+          "n": "Raso in sbieco",
+          "t": "satin",
+          "f": "Fluido, segue il corpo",
+          "s": "Sere",
+          "k": "Appendere, vapore basso"
+        },
+        {
+          "n": "Chiffon",
+          "t": "organza",
+          "f": "Morbido, senza peso, velato",
+          "s": "Primavera, estate",
+          "k": "A mano in acqua fredda"
+        },
+        {
+          "n": "Mohair",
+          "t": "knit",
+          "f": "Con l'alone, leggero come una nuvola",
+          "s": "Inverno",
+          "k": "Piegare, mai appendere"
+        }
+      ]
     }
   }
 }

@@ -1710,6 +1710,134 @@
       "earth": "Brąz · szmaragd · tygrysie oko",
       "air": "Srebro · akwamaryn · kryształ górski",
       "water": "Perła · różowe złoto · kamień księżycowy"
+    },
+    "fabricsKicker": "Atelier tkanin",
+    "fabricsTitle": "Czego mają szukać twoje dłonie",
+    "fabricsLead": "Stuknij próbkę, aby ją odwrócić: jak się czuje, kiedy ją nosić, jak o nią dbać.",
+    "feel": "Dotyk",
+    "season": "Sezon",
+    "keep": "Pielęgnacja",
+    "fab": {
+      "fire": [
+        {
+          "n": "Satyna jedwabna",
+          "t": "satin",
+          "f": "Chłodna, płynna, łapie każde światło",
+          "s": "Wieczory, cały rok",
+          "k": "Ręcznie w zimnej wodzie, para na niskim"
+        },
+        {
+          "n": "Lamé",
+          "t": "lame",
+          "f": "Metaliczne i sztywne",
+          "s": "Wyjścia, zima",
+          "k": "Pralnia, przechowywać na płasko"
+        },
+        {
+          "n": "Skóra nappa",
+          "t": "leather",
+          "f": "Miękka, ogrzewa się na ciele",
+          "s": "Jesień, wiosna",
+          "k": "Impregnuj dwa razy w roku"
+        },
+        {
+          "n": "Krepa wełniana",
+          "t": "crepe",
+          "f": "Sucha, ziarnista, trzyma ostrą linię",
+          "s": "Każdy sezon",
+          "k": "Wietrz między noszeniami, szczotkuj"
+        }
+      ],
+      "earth": [
+        {
+          "n": "Kaszmir",
+          "t": "knit",
+          "f": "Gęsty, miękki, cicho ciepły",
+          "s": "Jesień, zima",
+          "k": "Ręcznie, suszyć na płasko, cedr"
+        },
+        {
+          "n": "Wielbłądzia wełna",
+          "t": "twill",
+          "f": "Lekka jak na swoje ciepło, delikatnie drapana",
+          "s": "Zima",
+          "k": "Szczotkuj z włosem"
+        },
+        {
+          "n": "Tweed",
+          "t": "tweed",
+          "f": "Fakturowy, szczery, na lata",
+          "s": "Jesień",
+          "k": "Wietrz i szczotkuj, rzadko czyść"
+        },
+        {
+          "n": "Jedwab sprany",
+          "t": "satin",
+          "f": "Matowy, miękki jak piasek",
+          "s": "Wiosna, lato",
+          "k": "Ręcznie w zimnej wodzie"
+        }
+      ],
+      "air": [
+        {
+          "n": "Twill jedwabny",
+          "t": "twill",
+          "f": "Lekki, chłodny, wzory wyraźne",
+          "s": "Cały rok",
+          "k": "Ręcznie, prasuj na lewej stronie"
+        },
+        {
+          "n": "Organza",
+          "t": "organza",
+          "f": "Sztywna, przewiewna, prześwitująca",
+          "s": "Letnie wieczory",
+          "k": "Tylko para"
+        },
+        {
+          "n": "Popelina",
+          "t": "poplin",
+          "f": "Czysta, chłodna, sztywna",
+          "s": "Wiosna, lato",
+          "k": "Pralka 30°, prasuj wilgotną"
+        },
+        {
+          "n": "Cienki dżersej",
+          "t": "knit",
+          "f": "Swobodny, rusza się z tobą",
+          "s": "Cały rok",
+          "k": "Delikatne pranie, na płasko"
+        }
+      ],
+      "water": [
+        {
+          "n": "Aksamit",
+          "t": "velvet",
+          "f": "Głęboki włos, gra z cieniem",
+          "s": "Jesień, zima",
+          "k": "Para, nigdy nie prasuj na płasko"
+        },
+        {
+          "n": "Satyna po skosie",
+          "t": "satin",
+          "f": "Płynna, idzie za ciałem",
+          "s": "Wieczory",
+          "k": "Wieszaj, para na niskim"
+        },
+        {
+          "n": "Szyfon",
+          "t": "organza",
+          "f": "Miękki, nieważki, jak welon",
+          "s": "Wiosna, lato",
+          "k": "Ręcznie w zimnej wodzie"
+        },
+        {
+          "n": "Moher",
+          "t": "knit",
+          "f": "Z aureolą, lekki jak chmura",
+          "s": "Zima",
+          "k": "Składaj, nie wieszaj"
+        }
+      ]
     }
   }
 }

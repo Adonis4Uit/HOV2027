@@ -207,3 +207,18 @@ html:not(.js) .hov-draw { stroke-dashoffset: 0; }
 /* Scanner: a gold line sweeping the photo. */
 @keyframes hov-scan { 0% { top: -6rem; } 100% { top: 100%; } }
 .hov-scanline { animation: hov-scan 1.1s ease-in-out infinite alternate; }
+
+/* Fabric swatches: textures drawn with gradients, tinted by the palette colour (--c). */
+.hov-fab { background-color: var(--c); }
+.hov-fab-satin { background-image: linear-gradient(115deg, transparent 20%, rgba(255,255,255,.35) 38%, transparent 52%, rgba(255,255,255,.18) 70%, transparent 85%); background-size: 220% 100%; animation: hov-sheen 6s ease-in-out infinite alternate; }
+.hov-fab-lame { background-image: repeating-linear-gradient(90deg, rgba(255,230,160,.35) 0 1px, transparent 1px 3px), linear-gradient(115deg, transparent 25%, rgba(255,240,200,.5) 45%, transparent 60%); background-size: auto, 220% 100%; animation: hov-sheen 4s ease-in-out infinite alternate; }
+.hov-fab-leather { background-image: radial-gradient(circle at 30% 30%, rgba(255,255,255,.18), transparent 55%), repeating-radial-gradient(circle at 40% 60%, rgba(0,0,0,.12) 0 1px, transparent 1px 4px); }
+.hov-fab-crepe { background-image: repeating-linear-gradient(45deg, rgba(0,0,0,.12) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgba(255,255,255,.08) 0 1px, transparent 1px 3px); }
+.hov-fab-knit { background-image: repeating-linear-gradient(60deg, rgba(0,0,0,.14) 0 2px, transparent 2px 6px), repeating-linear-gradient(-60deg, rgba(0,0,0,.14) 0 2px, transparent 2px 6px); }
+.hov-fab-twill { background-image: repeating-linear-gradient(135deg, rgba(0,0,0,.18) 0 2px, transparent 2px 5px); }
+.hov-fab-tweed { background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.12) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(0,0,0,.2) 0 1px, transparent 1px 4px), radial-gradient(rgba(255,255,255,.2) 1px, transparent 1px); background-size: auto, auto, 7px 7px; }
+.hov-fab-organza { background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 1px, transparent 1px 2px), repeating-linear-gradient(0deg, rgba(255,255,255,.18) 0 1px, transparent 1px 2px); opacity: .85; }
+.hov-fab-poplin { background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.08) 0 1px, transparent 1px 2px); }
+.hov-fab-velvet { background-image: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.28), transparent 50%), radial-gradient(ellipse at 70% 90%, rgba(0,0,0,.45), transparent 60%); }
+@keyframes hov-sheen { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .hov-fab-satin, .hov-fab-lame { animation: none; } }
