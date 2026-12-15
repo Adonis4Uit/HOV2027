@@ -5,13 +5,13 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import type { Sign } from "@hov/astro/zodiac";
+import { AppWallet, type PayInfo, type WalletPlans } from "./AppWallet";
 import { useMyChart } from "./useMyChart";
 
-type Plans = { monthly: string; yearly: string; packs: { credits: number; price: string }[]; payments: boolean };
 type Reading = { kind: string; price: string };
 
 /** HOV app › Me: your profile and sky, Premium, credit packs, the paid readings, language and the boutique. */
-export function MeView({ plans, readings }: { plans: Plans; readings: Reading[] }) {
+export function MeView({ plans, readings, pay }: { plans: WalletPlans; readings: Reading[]; pay: PayInfo }) {
   const t = useTranslations("HovApp.me");
   const tr = useTranslations("Readings");
   const ts = useTranslations("Signs");
@@ -55,41 +55,7 @@ export function MeView({ plans, readings }: { plans: Plans; readings: Reading[] 
         </div>
       </section>
 
-      {/* Premium */}
-      <section id="premium" className="scroll-mt-24">
-        <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("premiumKicker")}</p>
-        <h2 className="mt-2 font-display text-3xl">{t("premiumTitle")}</h2>
-        <ul className="mt-4 space-y-2 text-sm text-[#EDE6DA]/80">
-          {(t.raw("premiumPerks") as string[]).map((p) => <li key={p} className="flex gap-3"><span className="text-[#FFE2A8]">✦</span>{p}</li>)}
-        </ul>
-        <div className="mt-5 grid grid-cols-2 gap-3">
-          {([["monthly", plans.monthly], ["yearly", plans.yearly]] as const).map(([k, price], i) => (
-            <div key={k} className={cn("relative rounded-3xl border p-5", i ? "border-[#C9A46A] bg-[#C9A46A]/10" : "border-white/15 bg-white/[0.03]")}>
-              {i === 1 && <span className="absolute -top-2.5 right-4 rounded-full bg-[#C9A46A] px-2.5 py-0.5 text-[9px] tracking-[0.16em] text-[#1A0410] uppercase">{t("best")}</span>}
-              <p className="text-[10px] tracking-[0.2em] text-[#EDE6DA]/60 uppercase">{t(`plan.${k}`)}</p>
-              <p className="mt-2 font-display text-3xl">{price}</p>
-              <button type="button" disabled={!plans.payments} className="mt-4 h-11 w-full rounded-xl bg-[linear-gradient(135deg,#E3C27E,#B98A3E)] text-[10px] font-medium tracking-[0.2em] text-[#1A0410] uppercase disabled:opacity-40">{t("choose")}</button>
-            </div>
-          ))}
-        </div>
-        {!plans.payments && <p className="mt-3 text-xs text-[#EDE6DA]/50">{t("paymentsSoon")}</p>}
-      </section>
-
-      {/* Credits */}
-      <section>
-        <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("creditsKicker")}</p>
-        <h2 className="mt-2 font-display text-3xl">{t("creditsTitle")}</h2>
-        <p className="mt-2 text-sm text-[#EDE6DA]/65">{t("creditsLead")}</p>
-        <div className="mt-4 grid grid-cols-3 gap-2">
-          {plans.packs.map((p) => (
-            <div key={p.credits} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center">
-              <p className="font-display text-3xl text-[#FFE2A8]">{p.credits}</p>
-              <p className="text-[9px] tracking-[0.2em] text-[#EDE6DA]/50 uppercase">{t("credits")}</p>
-              <p className="mt-2 text-sm">{p.price}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <AppWallet plans={plans} pay={pay} />
 
       {/* Readings */}
       <section id="readings" className="scroll-mt-24">

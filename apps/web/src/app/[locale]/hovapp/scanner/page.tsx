@@ -38,11 +38,12 @@ export default async function AppScanner({ params }: { params: Promise<{ locale:
           <p className="mt-2 text-sm leading-relaxed text-[#EDE6DA]/70">{t("fitting.text")}</p>
           <p className="mt-4 text-[10px] tracking-[0.24em] text-[#C9A46A] uppercase">{t("fitting.open")} →</p>
         </Link>
-        <div className="relative overflow-hidden rounded-3xl border border-[#C9A46A]/30 bg-[linear-gradient(140deg,rgba(122,30,78,.4),rgba(20,10,26,.7))] p-6">
-          <span className="rounded-full border border-[#C9A46A]/50 px-2.5 py-1 text-[9px] tracking-[0.2em] text-[#FFE2A8] uppercase">✦ {t("soon")}</span>
+        <Link href="/hovapp/self" className="relative block overflow-hidden rounded-3xl border border-[#C9A46A]/50 bg-[linear-gradient(140deg,rgba(122,30,78,.55),rgba(20,10,26,.7))] p-6 transition-transform hover:scale-[1.01]">
+          <span className="rounded-full border border-[#C9A46A]/50 px-2.5 py-1 text-[9px] tracking-[0.2em] text-[#FFE2A8] uppercase">✦ Selfie</span>
           <p className="mt-4 font-display text-2xl leading-tight">{t("self.title")}</p>
           <p className="mt-2 text-sm leading-relaxed text-[#EDE6DA]/70">{t("self.text")}</p>
-        </div>
+          <p className="mt-4 text-[10px] tracking-[0.24em] text-[#C9A46A] uppercase">{t("self.open")} →</p>
+        </Link>
       </div>
     </div>
   );

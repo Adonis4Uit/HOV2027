@@ -13,13 +13,20 @@ export type Fx = { mode: "auto" | "manual"; eur_pln: number; source: string; upd
 export type Maintenance = { enabled: boolean; pl?: string; en?: string; it?: string };
 export type DockItem = { href: string; icon: string; label: { pl: string; en: string; it: string } };
 /** Prices of the HOV app (/hovapp): Premium subscription and credit packs, in PLN (EUR from the rate). */
-export type AppPlans = { monthly: number; yearly: number; packs: { credits: number; pln: number }[]; payments: boolean };
-export const APP_PLANS_DEFAULT: AppPlans = { monthly: 29, yearly: 249, packs: [{ credits: 50, pln: 19 }, { credits: 150, pln: 49 }, { credits: 400, pln: 119 }], payments: false };
+/** What a credit unlocks in the app, and what each thing costs (Premium opens them all). */
+export const APP_COST_KEYS = ["selfscan", "matrix", "compat", "tarot"] as const;
+export type AppCostKey = (typeof APP_COST_KEYS)[number];
+export type AppPlans = { monthly: number; yearly: number; packs: { credits: number; pln: number }[]; payments: boolean; /** Credits given on the first visit. */ welcome: number; /** Credits added with each Premium purchase. */ premiumCredits: number; costs: Record<AppCostKey, number> };
+/** Sign-in with other accounts (site and app). Each provider must also be switched on in Supabase › Authentication. */
+export type AuthProviders = { google: boolean; facebook: boolean; apple: boolean };
+export const normalizeProviders = (v: unknown): AuthProviders => { const d = (v ?? {}) as Partial<AuthProviders>; return { google: d.google === true, facebook: d.facebook === true, apple: d.apple === true }; };
+export const APP_PLANS_DEFAULT: AppPlans = { monthly: 29, yearly: 249, packs: [{ credits: 50, pln: 19 }, { credits: 150, pln: 49 }, { credits: 400, pln: 119 }], payments: false, welcome: 10, premiumCredits: 50, costs: { selfscan: 10, matrix: 20, compat: 10, tarot: 5 } };
 export function normalizeAppPlans(v: unknown): AppPlans {
   const d = (v ?? {}) as Partial<AppPlans>;
   const n = (x: unknown, f: number) => (Number.isFinite(Number(x)) && Number(x) > 0 ? Math.round(Number(x) * 100) / 100 : f);
+  const i = (x: unknown, f: number, max: number) => (Number.isFinite(Number(x)) && Number(x) >= 0 && x !== null && x !== undefined && x !== "" ? Math.min(max, Math.round(Number(x))) : f);
   const packs = Array.isArray(d.packs) ? d.packs.filter((p) => p && Number(p.credits) > 0 && Number(p.pln) > 0).slice(0, 6).map((p) => ({ credits: Math.round(Number(p.credits)), pln: n(p.pln, 1) })) : APP_PLANS_DEFAULT.packs;
-  return { monthly: n(d.monthly, APP_PLANS_DEFAULT.monthly), yearly: n(d.yearly, APP_PLANS_DEFAULT.yearly), packs: packs.length ? packs : APP_PLANS_DEFAULT.packs, payments: d.payments === true };
+  return { monthly: n(d.monthly, APP_PLANS_DEFAULT.monthly), yearly: n(d.yearly, APP_PLANS_DEFAULT.yearly), packs: packs.length ? packs : APP_PLANS_DEFAULT.packs, payments: d.payments === true, welcome: i(d.welcome, APP_PLANS_DEFAULT.welcome, 500), premiumCredits: i(d.premiumCredits, APP_PLANS_DEFAULT.premiumCredits, 1000), costs: Object.fromEntries(APP_COST_KEYS.map((k) => [k, i(d.costs?.[k], APP_PLANS_DEFAULT.costs[k], 1000)])) as Record<AppCostKey, number> };
 }
 /** The HOV APP on the site: where it is linked from, and how the fitting room opens (Admin › HOV APP). */
 export type HovAppSettings = { menu: boolean; banner: boolean; dock: boolean; account: boolean; bannerImage: string; mannequin: "couture" | "classic"; ownPieces: boolean; snapshots: boolean };
@@ -71,6 +78,7 @@ export type SiteSettings = {
   floatDock: FloatDock;
   appPlans: AppPlans;
   hovApp: HovAppSettings;
+  authProviders: AuthProviders;
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -99,6 +107,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   floatDock: DOCK_DEFAULT,
   appPlans: APP_PLANS_DEFAULT,
   hovApp: HOV_APP_DEFAULT,
+  authProviders: { google: false, facebook: false, apple: false },
   contact: { email: "hov@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "https://www.instagram.com/houseofvenus.pl", pinterest: "", tiktok: "https://www.tiktok.com/@houseofvenus.pl", facebook: "https://www.instagram.com/houseofvenus.pl", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
 };
 
@@ -130,6 +139,7 @@ export async function getSettings(): Promise<SiteSettings> {
       floatDock: normalizeDock(m.float_dock),
       appPlans: normalizeAppPlans(m.app_plans),
       hovApp: normalizeHovApp(m.hov_app),
+      authProviders: normalizeProviders(m.auth_providers),
     };
   } catch {
     return DEFAULT_SETTINGS;

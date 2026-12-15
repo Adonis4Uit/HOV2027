@@ -840,7 +840,11 @@
       "none": "Prefer not to say"
     },
     "skyTitle": "Your sky · optional",
-    "skyLead": "Add your birth now: your Venus, chart and shop picks will be ready as soon as you confirm."
+    "skyLead": "Add your birth now: your Venus, chart and shop picks will be ready as soon as you confirm.",
+    "or": "or",
+    "continueWith": "Continue with {provider}",
+    "oauthError": "This sign-in is not available right now. Use your e-mail instead.",
+    "oauthNote": "Your name and e-mail come from the account you choose. Nothing is posted on your behalf."
   },
   "Account": {
     "kicker": "Your account",
@@ -3399,7 +3403,8 @@
       "soon": "Coming soon",
       "self": {
         "title": "Scan yourself",
-        "text": "A photo of you plus your chart: colours that light your face, lines that suit your figure, the Venus way to dress them."
+        "text": "A photo of you plus your chart: colours that light your face, lines that suit your figure, the Venus way to dress them.",
+        "open": "Open the self scanner"
       },
       "fitting": {
         "title": "The 3D fitting room",
@@ -3446,7 +3451,131 @@
     "bannerTitle": "Your Venus, your cards, your wardrobe. In one place.",
     "bannerText": "Daily card, Venus sign, Destiny Matrix, numerology, the wardrobe scanner and a 3D mannequin that tries pieces on for you.",
     "bannerCta": "Open the HOV app",
-    "bannerFitting": "3D fitting room"
+    "bannerFitting": "3D fitting room",
+    "wallet": {
+      "kicker": "Your wallet",
+      "free": "Free",
+      "plan": "Your plan",
+      "until": "until {date}",
+      "costs": "A credit opens: full self scanner {selfscan} · full Matrix {matrix} · compatibility {compat} · tarot spread {tarot}. With Premium everything is open.",
+      "sync": "Linked to my House of Venus profile",
+      "syncHelp": "Birth data and Venus sign stay the same on the site and in the app.",
+      "guest": "Create your account: {n} welcome credits are waiting, and what you save follows you on every device.",
+      "bonus": "{n} credits as a gift with every Premium",
+      "orders": "Your orders",
+      "history": "Credit history",
+      "status": {
+        "pending": "waiting",
+        "paid": "paid",
+        "cancelled": "cancelled"
+      },
+      "reason": {
+        "welcome": "Welcome gift",
+        "order": "Credit pack",
+        "premium": "Premium gift",
+        "unlock": "Opened in the app",
+        "grant": "From the House",
+        "other": "Movement"
+      },
+      "buy": "You are buying",
+      "method": {
+        "transfer": "Bank transfer",
+        "blik": "BLIK to phone"
+      },
+      "how": "You get the payment details now. As soon as the House sees the payment, credits or Premium appear here (usually within a day).",
+      "confirm": "Place the order",
+      "needAccount": "Sign in to buy: credits and Premium belong to your account.",
+      "tooMany": "You already have three orders waiting. Pay or cancel one first.",
+      "error": "Something went wrong. Try again in a moment.",
+      "order": "Order",
+      "payTransfer": "Send a bank transfer with these details. Tap a line to copy it.",
+      "payBlik": "Send a BLIK transfer to this phone number. Tap a line to copy it.",
+      "amount": "Amount",
+      "holder": "Recipient",
+      "title": "Transfer title",
+      "detailsSoon": "Payment details are being set up. Write to us and we will send them.",
+      "after": "Keep the transfer title exactly as shown, so we can match your payment.",
+      "cancel": "Cancel the order",
+      "close": "Close",
+      "copied": "Copied ✓"
+    },
+    "self": {
+      "kicker": "Self scanner",
+      "title": "Your colours, read from you",
+      "lead": "A selfie in daylight, three taps, and the app reads your colour season and matches it with your Venus.",
+      "how": "Take a selfie near a window, without filters. Then tap your cheek, your hair and the colour of your eyes.",
+      "selfie": "Take a selfie",
+      "gallery": "Choose a photo",
+      "another": "Another selfie",
+      "again": "Tap again",
+      "private": "The photo stays on your phone: only three colours are read from it.",
+      "tap": {
+        "skin": "Tap your cheek",
+        "hair": "Tap your hair",
+        "eyes": "Tap the colour of your eyes"
+      },
+      "resultKicker": "Your colour season",
+      "season": {
+        "spring": {
+          "name": "Spring",
+          "text": "Warm, light and clear. Colours with sunshine in them wake up your face: peach, coral, warm green, light turquoise."
+        },
+        "summer": {
+          "name": "Summer",
+          "text": "Cool, soft and quiet. Powdery, slightly greyed colours flatter you: dusty rose, lavender, sage, slate blue."
+        },
+        "autumn": {
+          "name": "Autumn",
+          "text": "Warm, deep and earthy. You glow in rust, mustard, olive, chocolate and deep burgundy."
+        },
+        "winter": {
+          "name": "Winter",
+          "text": "Cool, deep and sharp. Pure, strong colours and clear contrast suit you: black, white, ruby, cobalt, emerald."
+        }
+      },
+      "undertone": {
+        "warm": "Warm undertone",
+        "cool": "Cool undertone",
+        "neutral": "Neutral undertone"
+      },
+      "contrast": {
+        "low": "Soft contrast",
+        "medium": "Medium contrast",
+        "high": "High contrast"
+      },
+      "best": "Your best colours",
+      "metal": "Your metal",
+      "metals": {
+        "gold": "Yellow gold",
+        "silver": "Silver and white gold",
+        "rose": "Rose gold"
+      },
+      "avoid": "Colours that tire you",
+      "venusKicker": "With your Venus in {sign}",
+      "venusText": "These shades of your season are also the colours of Venus in {sign}: start a look from here.",
+      "venusNone": "Venus in {sign} asks for its own mood: keep the shape it loves and choose it in the colours of your season.",
+      "toFitting": "Try it in 3D",
+      "toShop": "Pieces for my Venus",
+      "save": "Save to my account",
+      "savedOk": "Saved ✓",
+      "lockedTitle": "The whole palette is waiting",
+      "lockedText": "Twelve colours, your metal, the shades to avoid and the match with your Venus sign.",
+      "unlock": "Open for {cost} credits",
+      "join": "Create an account to open it",
+      "notEnough": "It costs {cost} credits and you have {have}.",
+      "getCredits": "Get credits",
+      "balance": "You have {n} credits",
+      "error": "Could not open it. Try again.",
+      "disclaimer": "A reading made from a photo: light and screens change colours. Take it as a guide, not a verdict."
+    },
+    "matrixOpen": {
+      "title": "Open every point of your Matrix",
+      "text": "Money, love, talents, karma, purpose: all the points open, once and for good, on every device.",
+      "open": "Open for {cost} credits",
+      "join": "Create an account to open it",
+      "notEnough": "It costs {cost} credits and you have {have}.",
+      "error": "Could not open it. Try again."
+    }
   },
   "Fitting": {
     "metaTitle": "3D fitting room",

@@ -1,4 +1,5 @@
 "use client";
+import { useSiteUi } from "@/components/ui/SiteUi";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -24,6 +25,38 @@ function Message({ kind, children }: { kind: "error" | "ok"; children: React.Rea
     <p role={kind === "error" ? "alert" : "status"} className={`flex items-start gap-3 border-l-2 py-2 pl-4 text-sm ${kind === "error" ? "border-red-700 text-red-800 dark:text-red-300" : "border-gold"}`}>
       {children}
     </p>
+  );
+}
+
+/** "Continue with …": only the providers switched on in the dashboard (and enabled in Supabase) are shown. */
+function OAuthButtons({ next }: { next: string }) {
+  const t = useTranslations("Auth");
+  const locale = useLocale();
+  const { oauth } = useSiteUi();
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const on = (["google", "facebook", "apple"] as const).filter((k) => oauth?.[k]);
+  if (!on.length) return null;
+  const go = async (provider: (typeof on)[number]) => {
+    setBusy(provider);
+    setError("");
+    const { error } = await supabaseBrowser().auth.signInWithOAuth({ provider, options: { redirectTo: callbackUrl(locale, next) } });
+    if (error) {
+      setBusy("");
+      setError(t("oauthError"));
+    }
+  };
+  return (
+    <div className="space-y-3">
+      <p className="flex items-center gap-4 text-[10px] tracking-[0.24em] text-muted uppercase before:h-px before:flex-1 before:bg-hairline after:h-px after:flex-1 after:bg-hairline">{t("or")}</p>
+      {on.map((k) => (
+        <button key={k} type="button" disabled={!!busy} onClick={() => void go(k)} className="flex h-12 w-full items-center justify-center gap-3 border border-hairline text-[11px] tracking-[0.22em] uppercase transition-colors hover:border-ink disabled:opacity-50">
+          {busy === k ? t("wait") : t("continueWith", { provider: k[0]!.toUpperCase() + k.slice(1) })}
+        </button>
+      ))}
+      {error && <Message kind="error">{error}</Message>}
+      <p className="text-center text-xs leading-relaxed text-muted">{t("oauthNote")}</p>
+    </div>
   );
 }
 
@@ -71,6 +104,7 @@ export function LoginForm() {
       <button type="submit" disabled={busy} className={buttonClass}>
         {busy ? t("wait") : t("signIn")} <Icon name="arrow" className="h-4 w-4" />
       </button>
+      <OAuthButtons next={next} />
       <p className="text-center text-sm text-muted">
         {t("noAccount")}{" "}
         <Link href={`/register${next !== "/account" ? `?next=${encodeURIComponent(next)}` : ""}`} className="border-b border-ink pb-0.5 text-ink">{t("createAccount")}</Link>
@@ -198,6 +232,7 @@ export function RegisterForm() {
       <button type="submit" disabled={busy} className={buttonClass}>
         {busy ? t("wait") : t("createAccount")} <Icon name="arrow" className="h-4 w-4" />
       </button>
+      <OAuthButtons next={next} />
       <p className="text-center text-sm text-muted">
         {t("haveAccount")} <Link href="/login" className="border-b border-ink pb-0.5 text-ink">{t("signIn")}</Link>
       </p>

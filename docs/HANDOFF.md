@@ -417,3 +417,41 @@ At the end of every session update this file + push, and send the owner an Itali
    are generated through the connector; the in-browser cut-out is free).
 5. Not tested in a real browser session: Admin › HOV APP (needs a login; type-checked only), look picture and
    photo mode with real images (the sandbox cannot load Supabase Storage).
+
+- Session 9 (15/12, 22:30–23:30) — app database, wallet, self scanner, social sign-in:
+  - **Migration `hov_app_data_layer` APPLIED** (additive): tables `app_profiles`, `app_ledger`, `app_orders`
+    (numbers from 5001), `app_daily_cards`, `app_saves`; RLS = own rows + staff read. All money/credit changes go
+    through security-definer functions: `app_join(p_locale,p_origin)` (first call copies the site profile and gives
+    `app_plans.welcome` credits), `app_update_profile(...)` (never credits/Premium; `p_sync` re-links to the site),
+    trigger `app_sync_from_site` on `profiles` (site → app while `sync_site`), `app_order(kind,pack,method)` (price
+    read from `site_settings.app_plans`, needs `payments: true`, max 3 pending), `app_order_cancel`,
+    `app_order_confirm` (staff; credits or Premium time + `premiumCredits`), `app_unlock(kind,key)` (free with
+    Premium, else `app_plans.costs[kind]`, paid once: ledger ref `unlock:<kind>:<key>`), `app_grant` (staff).
+    Tested in a rolled-back transaction (join → unlock → grant → Premium unlock → sync off). `site_settings.app_plans`
+    seeded with defaults (payments off). The app writes birth data through the site profile, so the two stay equal.
+  - `components/hovapp/useAppAccount.ts` (shared store: account, premium, unlock, unlocked), `AppWallet.tsx` in
+    `/hovapp/me` (credits, Premium, buying by transfer/BLIK with the details from Admin › Settings › payment, orders,
+    ledger, link/unlink the site profile), `DailyCard` saves to `app_daily_cards`, `AppMatrix.tsx` (Premium or
+    credits open all Matrix points; `MatrixExperience` got `unlockAll`), `/hovapp/self` + `SelfScanner.tsx` +
+    `lib/season.ts` (three taps on a selfie → colour season, in the browser; full palette = `app_unlock('selfscan')`,
+    saved to `app_saves`).
+  - Admin › HOV APP: new tabs **Members & orders** (`HovAppData.tsx`: stats, confirm/cancel orders, gift credits or
+    Premium days) and **Google / Facebook sign-in** (`site_settings.auth_providers`, default all off); Prices tab also
+    edits welcome credits, Premium gift credits and the cost of each unlock.
+  - `AuthForms.tsx › OAuthButtons`: "Continue with Google/Facebook/Apple" (text only, no hand-drawn logos), shown
+    only for providers switched on in the dashboard; uses `signInWithOAuth` → `/api/auth/callback`. `handle_new_user`
+    already fills `full_name` from the provider. **The owner must enable each provider in Supabase › Authentication ›
+    Sign In / Providers (client ID + secret from Google Cloud / Meta) before switching the button on.**
+  - Image-to-3D prices checked (preflight, nothing generated): Tripo H3.1 image-to-3D 9 credits, Hyper3D Rodin
+    Gen-2.5 image-to-3D 12.5 credits (HighPack about ×3); Meshy `image_to_3d` needs a source image to quote.
+
+### Next (session 9)
+1. Owner: turn on payments in Admin › HOV APP › Prices when IBAN/BLIK are filled in Admin › Settings; enable Google
+   (and Facebook) in Supabase, then switch the buttons on.
+2. Not tested with a real login: wallet purchase flow in the browser, Admin › HOV APP tabs, OAuth round trip.
+3. Compatibility and tarot-spread unlocks (`costs.compat`, `costs.tarot`) have prices but no screen using them yet.
+4. Stripe / Przelewy24 for the app; e-mail to the member when an app order is confirmed.
+5. Realistic mannequin from image-to-3D (owner to decide), then refit the clothes shells.
+6. Owner's big request (22:32): another site-wide round, desktop + mobile: about twenty new things per section
+   (shop, Venus, astrology, Matrix, tarot, readings, journal, Salon/threads, account, dashboard), new graphics and
+   transitions, everything editable. Not started in this session.

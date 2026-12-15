@@ -5,7 +5,8 @@ import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { setSetting } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
-import type { AppPlans, HovAppSettings } from "@/lib/settings";
+import { APP_COST_KEYS, type AppPlans, type AuthProviders, type HovAppSettings } from "@/lib/settings";
+import { HovAppData, type AdminAppMember, type AdminAppOrder } from "./HovAppData";
 import { CLOTHES, GARMENT_CATEGORIES, GARMENT_FINISHES, GARMENT_SHAPES, SAMPLE_GARMENTS, type Garment, type GarmentCategory, type Views } from "@/lib/tryon";
 import { ImageUploader } from "./ImageUploader";
 import { useToast } from "./Toaster";
@@ -14,7 +15,7 @@ import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass, labelClass, t
 const L = {
   it: {
     lead: "La seconda dashboard: tutto ciò che riguarda la HOV APP (/hovapp) e il camerino 3D. Ogni cosa qui si accende, si spegne e si modifica senza toccare il codice.",
-    tabs: { overview: "Panoramica", links: "Collegamenti", fitting: "Camerino 3D", pieces: "Capi del camerino", prices: "Prezzi e pagamenti", data: "Utenti e ordini" },
+    tabs: { overview: "Panoramica", links: "Collegamenti", fitting: "Camerino 3D", pieces: "Capi del camerino", prices: "Prezzi e pagamenti", data: "Utenti e ordini", signin: "Accesso Google / Facebook" },
     save: "Salva", upload: "Carica immagine", uploading: "Caricamento…", add: "Aggiungi capo", remove: "Elimina", up: "Su", down: "Giù", close: "Chiudi", edit: "Modifica", hidden: "nascosto", sample: "esempio",
     linksLead: "Dove compare il collegamento alla HOV APP sul sito.",
     menu: "Menu hamburger (solo telefono)", menuHelp: "Voce in evidenza nel menu a tendina su telefono. Non compare nel menu principale del desktop.",
@@ -33,6 +34,7 @@ const L = {
     slug: "Codice (lettere minuscole, numeri, trattini)", name: "Nome", note: "Descrizione breve", style: "Stile che riflette", category: "Categoria", shape: "Forma 3D", gender: "Per", female: "Donna", male: "Uomo", unisex: "Entrambi",
     color: "Colore", color2: "Secondo colore", finish: "Tessuto / finitura", venus: "Segni di Venere (il primo è il principale)", packshot: "Packshot", rendersF: "Foto indossato · donna (fronte, lato, retro)", rendersM: "Foto indossato · uomo (fronte, lato, retro)",
     product: "Codice del capo in negozio (facoltativo)", visible: "Visibile", isSample: "Segna come esempio",
+    welcome: "Crediti di benvenuto", premiumCredits: "Crediti in regalo con Premium", costsTitle: "Quanto costa aprire (in crediti; con Premium è gratis)", costs: { selfscan: "Self scanner completo", matrix: "Matrice completa", compat: "Compatibilità", tarot: "Stesa dei tarocchi" }, continueWith: "Mostra «Continua con»", signinLead: "Pulsanti di accesso con altri account, sul sito e nella HOV APP. Nome ed email arrivano dall'account scelto e il profilo si crea da solo. Accendi un pulsante solo dopo aver attivato lo stesso provider in Supabase, altrimenti il pulsante dà errore.", signinSteps: ["Google: console.cloud.google.com › API e servizi › Credenziali › crea «ID client OAuth» (applicazione web).", "Come URI di reindirizzamento autorizzato incolla quello che Supabase mostra in Authentication › Sign In / Providers › Google (finisce con /auth/v1/callback).", "In Supabase incolla ID client e segreto, salva, poi accendi qui il pulsante.", "Facebook: developers.facebook.com › crea un'app › Facebook Login; stesso URI di reindirizzamento; ID app e segreto in Supabase › Providers › Facebook.", "Le chiavi vanno solo in Supabase: non incollarle mai in chat."],
     pricesLead: "Prezzi in PLN (EUR dal cambio). Testi dei piani: Admin › Testi › HovApp.", monthly: "Premium mensile (PLN)", yearly: "Premium annuale (PLN)", packs: "Pacchetti di crediti", credits: "crediti", addPack: "Aggiungi pacchetto", payments: "Pagamenti attivi nell'app", paymentsHelp: "Spento: l'app mostra i piani come «in arrivo».",
     dataLead: "Utenti dell'app, crediti, Premium e ordini compariranno qui quando il database dell'app sarà attivato (in attesa della tua conferma).",
     stats: { pieces: "Capi nel camerino", visible: "Visibili", own: "Con foto indossato", links: "Collegamenti attivi" },
@@ -40,7 +42,7 @@ const L = {
   },
   en: {
     lead: "The second dashboard: everything about the HOV APP (/hovapp) and the 3D fitting room. Each thing here can be switched on, off and edited without touching code.",
-    tabs: { overview: "Overview", links: "Links", fitting: "3D fitting room", pieces: "Fitting-room pieces", prices: "Prices & payments", data: "Members & orders" },
+    tabs: { overview: "Overview", links: "Links", fitting: "3D fitting room", pieces: "Fitting-room pieces", prices: "Prices & payments", data: "Members & orders", signin: "Google / Facebook sign-in" },
     save: "Save", upload: "Upload a picture", uploading: "Uploading…", add: "Add a piece", remove: "Delete", up: "Up", down: "Down", close: "Close", edit: "Edit", hidden: "hidden", sample: "sample",
     linksLead: "Where the link to the HOV APP appears on the site.",
     menu: "Hamburger menu (phones only)", menuHelp: "A highlighted entry in the phone menu. It does not appear in the desktop main menu.",
@@ -59,6 +61,7 @@ const L = {
     slug: "Code (lowercase letters, numbers, dashes)", name: "Name", note: "Short description", style: "Style it stands for", category: "Category", shape: "3D shape", gender: "For", female: "Woman", male: "Man", unisex: "Both",
     color: "Colour", color2: "Second colour", finish: "Fabric / finish", venus: "Venus signs (the first is the main one)", packshot: "Packshot", rendersF: "Worn photos · woman (front, side, back)", rendersM: "Worn photos · man (front, side, back)",
     product: "Shop piece code (optional)", visible: "Visible", isSample: "Mark as a sample",
+    welcome: "Welcome credits", premiumCredits: "Credits given with Premium", costsTitle: "What opening costs (credits; free with Premium)", costs: { selfscan: "Full self scanner", matrix: "Full Matrix", compat: "Compatibility", tarot: "Tarot spread" }, continueWith: "Show “Continue with”", signinLead: "Sign-in buttons for other accounts, on the site and in the HOV APP. Name and e-mail come from the chosen account and the profile is created by itself. Switch a button on only after the same provider is enabled in Supabase, otherwise the button gives an error.", signinSteps: ["Google: console.cloud.google.com › APIs & Services › Credentials › create an “OAuth client ID” (web application).", "As authorised redirect URI paste the one Supabase shows in Authentication › Sign In / Providers › Google (it ends with /auth/v1/callback).", "In Supabase paste the client ID and secret, save, then switch the button on here.", "Facebook: developers.facebook.com › create an app › Facebook Login; the same redirect URI; app ID and secret in Supabase › Providers › Facebook.", "Keys go only into Supabase: never paste them in a chat."],
     pricesLead: "Prices in PLN (EUR from the rate). Plan texts: Admin › Texts › HovApp.", monthly: "Premium monthly (PLN)", yearly: "Premium yearly (PLN)", packs: "Credit packs", credits: "credits", addPack: "Add a pack", payments: "Payments on in the app", paymentsHelp: "Off: the app shows the plans as “coming soon”.",
     dataLead: "App members, credits, Premium and orders will appear here once the app database is switched on (waiting for your confirmation).",
     stats: { pieces: "Pieces in the fitting room", visible: "Visible", own: "With worn photos", links: "Links on" },
@@ -66,7 +69,7 @@ const L = {
   },
   pl: {
     lead: "Drugi panel: wszystko, co dotyczy HOV APP (/hovapp) i przymierzalni 3D. Każdą rzecz można tu włączyć, wyłączyć i edytować bez dotykania kodu.",
-    tabs: { overview: "Podsumowanie", links: "Odnośniki", fitting: "Przymierzalnia 3D", pieces: "Rzeczy w przymierzalni", prices: "Ceny i płatności", data: "Użytkownicy i zamówienia" },
+    tabs: { overview: "Podsumowanie", links: "Odnośniki", fitting: "Przymierzalnia 3D", pieces: "Rzeczy w przymierzalni", prices: "Ceny i płatności", data: "Użytkownicy i zamówienia", signin: "Logowanie Google / Facebook" },
     save: "Zapisz", upload: "Dodaj obraz", uploading: "Wysyłanie…", add: "Dodaj rzecz", remove: "Usuń", up: "W górę", down: "W dół", close: "Zamknij", edit: "Edytuj", hidden: "ukryte", sample: "przykład",
     linksLead: "Gdzie na stronie pojawia się odnośnik do HOV APP.",
     menu: "Menu hamburger (tylko telefon)", menuHelp: "Wyróżniona pozycja w menu na telefonie. Nie pojawia się w głównym menu na komputerze.",
@@ -85,6 +88,7 @@ const L = {
     slug: "Kod (małe litery, cyfry, myślniki)", name: "Nazwa", note: "Krótki opis", style: "Styl, który wyraża", category: "Kategoria", shape: "Kształt 3D", gender: "Dla", female: "Kobieta", male: "Mężczyzna", unisex: "Oboje",
     color: "Kolor", color2: "Drugi kolor", finish: "Tkanina / wykończenie", venus: "Znaki Wenus (pierwszy jest główny)", packshot: "Packshot", rendersF: "Zdjęcia na sylwetce · kobieta (przód, bok, tył)", rendersM: "Zdjęcia na sylwetce · mężczyzna (przód, bok, tył)",
     product: "Kod rzeczy w sklepie (opcjonalnie)", visible: "Widoczne", isSample: "Oznacz jako przykład",
+    welcome: "Kredyty powitalne", premiumCredits: "Kredyty w prezencie z Premium", costsTitle: "Ile kosztuje otwarcie (kredyty; z Premium bezpłatnie)", costs: { selfscan: "Pełny self scanner", matrix: "Pełna Matryca", compat: "Zgodność", tarot: "Rozkład tarota" }, continueWith: "Pokaż „Kontynuuj z”", signinLead: "Przyciski logowania innymi kontami, na stronie i w HOV APP. Imię i e-mail pochodzą z wybranego konta, a profil tworzy się sam. Włącz przycisk dopiero po włączeniu tego samego dostawcy w Supabase, inaczej przycisk zwróci błąd.", signinSteps: ["Google: console.cloud.google.com › Interfejsy API i usługi › Dane logowania › utwórz „Identyfikator klienta OAuth” (aplikacja internetowa).", "Jako autoryzowany URI przekierowania wklej ten, który Supabase pokazuje w Authentication › Sign In / Providers › Google (kończy się na /auth/v1/callback).", "W Supabase wklej identyfikator klienta i sekret, zapisz, potem włącz przycisk tutaj.", "Facebook: developers.facebook.com › utwórz aplikację › Facebook Login; ten sam URI przekierowania; identyfikator aplikacji i sekret w Supabase › Providers › Facebook.", "Klucze trafiają tylko do Supabase: nigdy nie wklejaj ich na czacie."],
     pricesLead: "Ceny w PLN (EUR z kursu). Teksty planów: Admin › Teksty › HovApp.", monthly: "Premium miesięcznie (PLN)", yearly: "Premium rocznie (PLN)", packs: "Pakiety kredytów", credits: "kredytów", addPack: "Dodaj pakiet", payments: "Płatności włączone w aplikacji", paymentsHelp: "Wyłączone: aplikacja pokazuje plany jako „wkrótce”.",
     dataLead: "Użytkownicy aplikacji, kredyty, Premium i zamówienia pojawią się tutaj po włączeniu bazy danych aplikacji (czeka na twoje potwierdzenie).",
     stats: { pieces: "Rzeczy w przymierzalni", visible: "Widoczne", own: "Ze zdjęciami na sylwetce", links: "Aktywne odnośniki" },
@@ -95,7 +99,7 @@ type Lang = keyof typeof L;
 export const hovAppLead = (locale: string) => (L[locale as Lang] ?? L.en).lead;
 
 const LANGS = ["pl", "en", "it"] as const;
-const TABS = ["overview", "links", "fitting", "pieces", "prices", "data"] as const;
+const TABS = ["overview", "data", "links", "fitting", "pieces", "prices", "signin"] as const;
 const viewsToList = (v?: Views) => [v?.front, v?.side, v?.back].filter((x): x is string => !!x);
 const listToViews = (l: string[]): Views | undefined => (l.length ? { front: l[0], side: l[1], back: l[2] } : undefined);
 
@@ -113,7 +117,7 @@ function Switch({ on, set, label, help }: { on: boolean; set: (v: boolean) => vo
   );
 }
 
-export function HovAppManager({ initial, savedLabel, errorLabel }: { initial: { app: HovAppSettings; plans: AppPlans; garments: Garment[]; saved: boolean }; savedLabel: string; errorLabel: string }) {
+export function HovAppManager({ initial, savedLabel, errorLabel }: { initial: { app: HovAppSettings; plans: AppPlans; garments: Garment[]; saved: boolean; providers: AuthProviders; orders: AdminAppOrder[]; members: AdminAppMember[] }; savedLabel: string; errorLabel: string }) {
   const locale = useLocale();
   const t = L[locale as Lang] ?? L.en;
   const toast = useToast();
@@ -123,11 +127,12 @@ export function HovAppManager({ initial, savedLabel, errorLabel }: { initial: { 
   const [tab, setTab] = useState<(typeof TABS)[number]>("overview");
   const [app, setApp] = useState(initial.app);
   const [plans, setPlans] = useState(initial.plans);
+  const [prov, setProv] = useState(initial.providers);
   const [list, setList] = useState<Garment[]>(() => [...initial.garments].sort((a, b) => a.sort - b.sort));
   const [saved, setSaved] = useState(initial.saved);
   const [open, setOpen] = useState<string | null>(null);
 
-  const save = (key: "hov_app" | "app_plans" | "tryon_garments", value: unknown, after?: () => void) =>
+  const save = (key: "hov_app" | "app_plans" | "tryon_garments" | "auth_providers", value: unknown, after?: () => void) =>
     start(async () => {
       const r = await setSetting(key, value);
       toast(r.ok ? savedLabel : `${errorLabel} (${r.ok ? "" : r.error})`, r.ok ? "ok" : "error");
@@ -347,6 +352,16 @@ export function HovAppManager({ initial, savedLabel, errorLabel }: { initial: { 
             ))}
             <button type="button" className={btnGhost} onClick={() => setPlans({ ...plans, packs: [...plans.packs, { credits: 100, pln: 39 }] })}>+ {t.addPack}</button>
           </div>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <Field label={t.welcome}><input type="number" min={0} className={inputClass} value={plans.welcome} onChange={(e) => setPlans({ ...plans, welcome: Number(e.target.value) })} /></Field>
+            <Field label={t.premiumCredits}><input type="number" min={0} className={inputClass} value={plans.premiumCredits} onChange={(e) => setPlans({ ...plans, premiumCredits: Number(e.target.value) })} /></Field>
+          </div>
+          <p className={cn(labelClass, "mt-5")}>{t.costsTitle}</p>
+          <div className="grid gap-3 sm:grid-cols-4">
+            {APP_COST_KEYS.map((k) => (
+              <Field key={k} label={t.costs[k]}><input type="number" min={0} className={inputClass} value={plans.costs[k]} onChange={(e) => setPlans({ ...plans, costs: { ...plans.costs, [k]: Number(e.target.value) } })} /></Field>
+            ))}
+          </div>
           <div className="mt-4">
             <Switch on={plans.payments} set={(v) => setPlans({ ...plans, payments: v })} label={t.payments} help={t.paymentsHelp} />
           </div>
@@ -354,9 +369,18 @@ export function HovAppManager({ initial, savedLabel, errorLabel }: { initial: { 
         </Card>
       )}
 
-      {tab === "data" && (
-        <Card title={t.tabs.data}>
-          <p className="text-sm leading-relaxed text-black/60 dark:text-white/60">{t.dataLead}</p>
+      {tab === "data" && <HovAppData orders={initial.orders} members={initial.members} locale={locale} savedLabel={savedLabel} errorLabel={errorLabel} />}
+
+      {tab === "signin" && (
+        <Card title={t.tabs.signin}>
+          <p className="mb-2 text-sm leading-relaxed text-black/55 dark:text-white/55">{t.signinLead}</p>
+          {(["google", "facebook", "apple"] as const).map((k) => (
+            <Switch key={k} on={prov[k]} set={(v) => setProv({ ...prov, [k]: v })} label={`${t.continueWith} ${k[0]!.toUpperCase()}${k.slice(1)}`} />
+          ))}
+          <ol className="mt-4 list-decimal space-y-1.5 pl-5 text-xs leading-relaxed text-black/55 dark:text-white/55">
+            {t.signinSteps.map((x) => <li key={x}>{x}</li>)}
+          </ol>
+          {saveBar(() => save("auth_providers", prov))}
         </Card>
       )}
     </div>

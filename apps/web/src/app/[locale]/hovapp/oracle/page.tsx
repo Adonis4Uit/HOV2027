@@ -1,17 +1,18 @@
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { OracleTarot } from "@/components/hovapp/OracleTarot";
-import { MatrixExperience } from "@/components/matrix/MatrixExperience";
+import { AppMatrix } from "@/components/hovapp/AppMatrix";
 import { NumerologyExperience } from "@/components/matrix/NumerologyExperience";
 import { YesNo } from "@/components/tarot/TarotExtras";
 import { signNames } from "@/lib/i18n-helpers";
+import { getSettings } from "@/lib/settings";
 import { getUiMedia } from "@/lib/site-media";
 
 /** HOV app › Oracle: tarot, yes/no, Destiny Matrix and numerology, one under the other with quick jumps. */
 export default async function AppOracle({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, ui, { signs }] = await Promise.all([getTranslations("HovApp.oracle"), getUiMedia(), signNames()]);
+  const [t, ui, { signs }, settings] = await Promise.all([getTranslations("HovApp.oracle"), getUiMedia(), signNames(), getSettings()]);
   const parts = ["tarot", "yesno", "matrix", "numbers"] as const;
   return (
     <div className="space-y-10">
@@ -29,7 +30,7 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
       <section id="yesno" className="scroll-mt-32"><YesNo cover={ui["decor.pendulum"]} /></section>
       <section id="matrix" className="scroll-mt-32">
         <h2 className="mb-4 font-display text-3xl">{t("nav.matrix")}</h2>
-        <Suspense><MatrixExperience /></Suspense>
+        <Suspense><AppMatrix cost={settings.appPlans.costs.matrix} /></Suspense>
       </section>
       <section id="numbers" className="scroll-mt-32">
         <h2 className="mb-4 font-display text-3xl">{t("nav.numbers")}</h2>

@@ -32,7 +32,7 @@ export default async function SiteLayout({ children, params }: { children: React
   const uiMedia = await getUiMedia();
   const note = settings.announcement.enabled ? settings.announcement[locale as "en" | "pl" | "it"] : "";
   return (
-    <SiteUiProvider value={{ zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets, media: uiMedia, hovApp: { menu: settings.hovApp.menu, account: settings.hovApp.account } }}>
+    <SiteUiProvider value={{ zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets, media: uiMedia, hovApp: { menu: settings.hovApp.menu, account: settings.hovApp.account }, oauth: settings.authProviders }}>
     <OracleProvider value={oracle}>
     <BagProvider enabled={settings.shopEnabled} eurRate={settings.fx.eur_pln}>
       {settings.maintenance.enabled && (

@@ -840,7 +840,11 @@
       "none": "Preferisco non dirlo"
     },
     "skyTitle": "Il tuo cielo · facoltativo",
-    "skyLead": "Aggiungi la tua nascita adesso: Venere, carta e capi consigliati saranno pronti appena confermi."
+    "skyLead": "Aggiungi la tua nascita adesso: Venere, carta e capi consigliati saranno pronti appena confermi.",
+    "or": "oppure",
+    "continueWith": "Continua con {provider}",
+    "oauthError": "Questo accesso non è disponibile in questo momento. Usa la tua email.",
+    "oauthNote": "Nome ed email arrivano dall'account che scegli. Non pubblichiamo nulla a tuo nome."
   },
   "Account": {
     "kicker": "Il tuo account",
@@ -3399,7 +3403,8 @@
       "soon": "In arrivo",
       "self": {
         "title": "Scansiona te stessa",
-        "text": "Una tua foto più il tuo tema: i colori che illuminano il viso, le linee per la tua figura, il modo di Venere di indossarle."
+        "text": "Una tua foto più il tuo tema: i colori che illuminano il viso, le linee per la tua figura, il modo di Venere di indossarle.",
+        "open": "Apri il self scanner"
       },
       "fitting": {
         "title": "Il camerino 3D",
@@ -3446,7 +3451,131 @@
     "bannerTitle": "La tua Venere, le tue carte, il tuo guardaroba. In un posto solo.",
     "bannerText": "Carta del giorno, segno di Venere, Matrice del Destino, numerologia, lo scanner del guardaroba e un manichino 3D che prova i capi per te.",
     "bannerCta": "Apri l'app HOV",
-    "bannerFitting": "Camerino 3D"
+    "bannerFitting": "Camerino 3D",
+    "wallet": {
+      "kicker": "Il tuo portafoglio",
+      "free": "Gratuito",
+      "plan": "Il tuo piano",
+      "until": "fino al {date}",
+      "costs": "I crediti aprono: self scanner completo {selfscan} · Matrice completa {matrix} · compatibilità {compat} · stesa dei tarocchi {tarot}. Con Premium è tutto aperto.",
+      "sync": "Collegato al mio profilo House of Venus",
+      "syncHelp": "Dati di nascita e segno di Venere restano uguali sul sito e nell'app.",
+      "guest": "Crea il tuo account: ti aspettano {n} crediti di benvenuto, e quello che salvi ti segue su ogni dispositivo.",
+      "bonus": "{n} crediti in regalo con ogni Premium",
+      "orders": "I tuoi ordini",
+      "history": "Storico dei crediti",
+      "status": {
+        "pending": "in attesa",
+        "paid": "pagato",
+        "cancelled": "annullato"
+      },
+      "reason": {
+        "welcome": "Regalo di benvenuto",
+        "order": "Pacchetto di crediti",
+        "premium": "Regalo Premium",
+        "unlock": "Aperto nell'app",
+        "grant": "Da House of Venus",
+        "other": "Movimento"
+      },
+      "buy": "Stai acquistando",
+      "method": {
+        "transfer": "Bonifico bancario",
+        "blik": "BLIK al telefono"
+      },
+      "how": "Ricevi subito i dati per il pagamento. Appena vediamo il pagamento, crediti o Premium compaiono qui (di solito entro un giorno).",
+      "confirm": "Conferma l'ordine",
+      "needAccount": "Accedi per acquistare: crediti e Premium appartengono al tuo account.",
+      "tooMany": "Hai già tre ordini in attesa. Pagane o annullane uno prima.",
+      "error": "Qualcosa è andato storto. Riprova tra un momento.",
+      "order": "Ordine",
+      "payTransfer": "Fai un bonifico con questi dati. Tocca una riga per copiarla.",
+      "payBlik": "Invia un BLIK a questo numero di telefono. Tocca una riga per copiarla.",
+      "amount": "Importo",
+      "holder": "Beneficiario",
+      "title": "Causale",
+      "detailsSoon": "I dati di pagamento sono in preparazione. Scrivici e te li mandiamo.",
+      "after": "Lascia la causale esattamente così, per abbinare il tuo pagamento.",
+      "cancel": "Annulla l'ordine",
+      "close": "Chiudi",
+      "copied": "Copiato ✓"
+    },
+    "self": {
+      "kicker": "Self scanner",
+      "title": "I tuoi colori, letti da te",
+      "lead": "Un selfie alla luce del giorno, tre tocchi, e l'app legge la tua stagione cromatica e la abbina alla tua Venere.",
+      "how": "Fai un selfie vicino a una finestra, senza filtri. Poi tocca la guancia, i capelli e il colore degli occhi.",
+      "selfie": "Fai un selfie",
+      "gallery": "Scegli una foto",
+      "another": "Un altro selfie",
+      "again": "Tocca di nuovo",
+      "private": "La foto resta nel tuo telefono: ne leggiamo solo tre colori.",
+      "tap": {
+        "skin": "Tocca la guancia",
+        "hair": "Tocca i capelli",
+        "eyes": "Tocca il colore degli occhi"
+      },
+      "resultKicker": "La tua stagione cromatica",
+      "season": {
+        "spring": {
+          "name": "Primavera",
+          "text": "Calda, chiara e limpida. I colori con il sole dentro accendono il viso: pesca, corallo, verde caldo, turchese chiaro."
+        },
+        "summer": {
+          "name": "Estate",
+          "text": "Fredda, morbida e quieta. Ti donano i colori polverosi, appena ingrigiti: rosa antico, lavanda, salvia, blu ardesia."
+        },
+        "autumn": {
+          "name": "Autunno",
+          "text": "Caldo, profondo e terroso. Risplendi in ruggine, senape, oliva, cioccolato e bordeaux profondo."
+        },
+        "winter": {
+          "name": "Inverno",
+          "text": "Freddo, profondo e netto. Ti stanno bene i colori puri e decisi e il contrasto chiaro: nero, bianco, rubino, cobalto, smeraldo."
+        }
+      },
+      "undertone": {
+        "warm": "Sottotono caldo",
+        "cool": "Sottotono freddo",
+        "neutral": "Sottotono neutro"
+      },
+      "contrast": {
+        "low": "Contrasto morbido",
+        "medium": "Contrasto medio",
+        "high": "Contrasto alto"
+      },
+      "best": "I tuoi colori migliori",
+      "metal": "Il tuo metallo",
+      "metals": {
+        "gold": "Oro giallo",
+        "silver": "Argento e oro bianco",
+        "rose": "Oro rosa"
+      },
+      "avoid": "Colori che ti spengono",
+      "venusKicker": "Con la tua Venere in {sign}",
+      "venusText": "Queste tonalità della tua stagione sono anche i colori di Venere in {sign}: parti da qui per un look.",
+      "venusNone": "Venere in {sign} ha un suo carattere: tieni la forma che ama e sceglila nei colori della tua stagione.",
+      "toFitting": "Provalo in 3D",
+      "toShop": "Capi per la mia Venere",
+      "save": "Salva nel mio account",
+      "savedOk": "Salvato ✓",
+      "lockedTitle": "La palette completa ti aspetta",
+      "lockedText": "Dodici colori, il tuo metallo, le tonalità da evitare e l'abbinamento con il tuo segno di Venere.",
+      "unlock": "Apri con {cost} crediti",
+      "join": "Crea un account per aprirla",
+      "notEnough": "Costa {cost} crediti e ne hai {have}.",
+      "getCredits": "Prendi crediti",
+      "balance": "Hai {n} crediti",
+      "error": "Non è stato possibile aprirla. Riprova.",
+      "disclaimer": "Una lettura fatta da una foto: luce e schermi cambiano i colori. Prendila come una guida, non come un verdetto."
+    },
+    "matrixOpen": {
+      "title": "Apri tutti i punti della tua Matrice",
+      "text": "Denaro, amore, talenti, karma, scopo: tutti i punti aperti, una volta per sempre, su ogni dispositivo.",
+      "open": "Apri con {cost} crediti",
+      "join": "Crea un account per aprirla",
+      "notEnough": "Costa {cost} crediti e ne hai {have}.",
+      "error": "Non è stato possibile aprirla. Riprova."
+    }
   },
   "Fitting": {
     "metaTitle": "Camerino 3D",

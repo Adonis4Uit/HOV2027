@@ -840,7 +840,11 @@
       "none": "Wolę nie mówić"
     },
     "skyTitle": "Twoje niebo · opcjonalnie",
-    "skyLead": "Dodaj dane urodzenia już teraz: Wenus, horoskop i propozycje ze sklepu będą gotowe zaraz po potwierdzeniu."
+    "skyLead": "Dodaj dane urodzenia już teraz: Wenus, horoskop i propozycje ze sklepu będą gotowe zaraz po potwierdzeniu.",
+    "or": "lub",
+    "continueWith": "Kontynuuj z {provider}",
+    "oauthError": "To logowanie jest teraz niedostępne. Użyj adresu e-mail.",
+    "oauthNote": "Imię i e-mail pochodzą z wybranego konta. Nic nie publikujemy w twoim imieniu."
   },
   "Account": {
     "kicker": "Twoje konto",
@@ -3399,7 +3403,8 @@
       "soon": "Wkrótce",
       "self": {
         "title": "Zeskanuj siebie",
-        "text": "Twoje zdjęcie i Twój horoskop: kolory, które rozświetlają twarz, linie dla Twojej sylwetki i sposób Wenus, by je nosić."
+        "text": "Twoje zdjęcie i Twój horoskop: kolory, które rozświetlają twarz, linie dla Twojej sylwetki i sposób Wenus, by je nosić.",
+        "open": "Otwórz self scanner"
       },
       "fitting": {
         "title": "Przymierzalnia 3D",
@@ -3446,7 +3451,131 @@
     "bannerTitle": "Twoja Wenus, twoje karty, twoja szafa. W jednym miejscu.",
     "bannerText": "Karta dnia, znak Wenus, Matryca Przeznaczenia, numerologia, skaner szafy i manekin 3D, który przymierza rzeczy za ciebie.",
     "bannerCta": "Otwórz aplikację HOV",
-    "bannerFitting": "Przymierzalnia 3D"
+    "bannerFitting": "Przymierzalnia 3D",
+    "wallet": {
+      "kicker": "Twój portfel",
+      "free": "Bezpłatny",
+      "plan": "Twój plan",
+      "until": "do {date}",
+      "costs": "Kredyty otwierają: pełny self scanner {selfscan} · pełna Matryca {matrix} · zgodność {compat} · rozkład tarota {tarot}. Z Premium wszystko jest otwarte.",
+      "sync": "Połączone z moim profilem House of Venus",
+      "syncHelp": "Dane urodzenia i znak Wenus są takie same na stronie i w aplikacji.",
+      "guest": "Załóż konto: czeka {n} kredytów powitalnych, a to, co zapiszesz, masz na każdym urządzeniu.",
+      "bonus": "{n} kredytów w prezencie z każdym Premium",
+      "orders": "Twoje zamówienia",
+      "history": "Historia kredytów",
+      "status": {
+        "pending": "oczekuje",
+        "paid": "opłacone",
+        "cancelled": "anulowane"
+      },
+      "reason": {
+        "welcome": "Prezent powitalny",
+        "order": "Pakiet kredytów",
+        "premium": "Prezent Premium",
+        "unlock": "Otwarte w aplikacji",
+        "grant": "Od House of Venus",
+        "other": "Operacja"
+      },
+      "buy": "Kupujesz",
+      "method": {
+        "transfer": "Przelew bankowy",
+        "blik": "BLIK na telefon"
+      },
+      "how": "Dane do płatności dostajesz od razu. Gdy tylko zobaczymy wpłatę, kredyty lub Premium pojawią się tutaj (zwykle w ciągu dnia).",
+      "confirm": "Złóż zamówienie",
+      "needAccount": "Zaloguj się, aby kupić: kredyty i Premium należą do twojego konta.",
+      "tooMany": "Masz już trzy oczekujące zamówienia. Najpierw opłać lub anuluj jedno.",
+      "error": "Coś poszło nie tak. Spróbuj za chwilę.",
+      "order": "Zamówienie",
+      "payTransfer": "Wyślij przelew z tymi danymi. Dotknij wiersza, aby go skopiować.",
+      "payBlik": "Wyślij przelew BLIK na ten numer telefonu. Dotknij wiersza, aby go skopiować.",
+      "amount": "Kwota",
+      "holder": "Odbiorca",
+      "title": "Tytuł przelewu",
+      "detailsSoon": "Dane do płatności są w przygotowaniu. Napisz do nas, a je wyślemy.",
+      "after": "Zostaw tytuł przelewu dokładnie taki, abyśmy mogli dopasować wpłatę.",
+      "cancel": "Anuluj zamówienie",
+      "close": "Zamknij",
+      "copied": "Skopiowano ✓"
+    },
+    "self": {
+      "kicker": "Self scanner",
+      "title": "Twoje kolory, odczytane z ciebie",
+      "lead": "Selfie w dziennym świetle, trzy dotknięcia, a aplikacja odczyta twój typ kolorystyczny i połączy go z twoją Wenus.",
+      "how": "Zrób selfie przy oknie, bez filtrów. Potem dotknij policzka, włosów i koloru oczu.",
+      "selfie": "Zrób selfie",
+      "gallery": "Wybierz zdjęcie",
+      "another": "Inne selfie",
+      "again": "Dotknij ponownie",
+      "private": "Zdjęcie zostaje w twoim telefonie: odczytujemy z niego tylko trzy kolory.",
+      "tap": {
+        "skin": "Dotknij policzka",
+        "hair": "Dotknij włosów",
+        "eyes": "Dotknij koloru oczu"
+      },
+      "resultKicker": "Twój typ kolorystyczny",
+      "season": {
+        "spring": {
+          "name": "Wiosna",
+          "text": "Ciepła, jasna i czysta. Kolory ze słońcem w środku budzą twoją twarz: brzoskwinia, koral, ciepła zieleń, jasny turkus."
+        },
+        "summer": {
+          "name": "Lato",
+          "text": "Chłodne, miękkie i spokojne. Służą ci pudrowe, lekko przygaszone kolory: brudny róż, lawenda, szałwia, stalowy błękit."
+        },
+        "autumn": {
+          "name": "Jesień",
+          "text": "Ciepła, głęboka i ziemista. Promieniejesz w rdzy, musztardzie, oliwce, czekoladzie i głębokim burgundzie."
+        },
+        "winter": {
+          "name": "Zima",
+          "text": "Chłodna, głęboka i wyrazista. Pasują ci czyste, mocne kolory i wyraźny kontrast: czerń, biel, rubin, kobalt, szmaragd."
+        }
+      },
+      "undertone": {
+        "warm": "Ciepły podton",
+        "cool": "Chłodny podton",
+        "neutral": "Neutralny podton"
+      },
+      "contrast": {
+        "low": "Łagodny kontrast",
+        "medium": "Średni kontrast",
+        "high": "Wysoki kontrast"
+      },
+      "best": "Twoje najlepsze kolory",
+      "metal": "Twój metal",
+      "metals": {
+        "gold": "Żółte złoto",
+        "silver": "Srebro i białe złoto",
+        "rose": "Różowe złoto"
+      },
+      "avoid": "Kolory, które cię męczą",
+      "venusKicker": "Z twoją Wenus w znaku {sign}",
+      "venusText": "Te odcienie twojego typu są też kolorami Wenus w znaku {sign}: zacznij stylizację od nich.",
+      "venusNone": "Wenus w znaku {sign} ma swój nastrój: zachowaj formę, którą lubi, i wybierz ją w kolorach swojego typu.",
+      "toFitting": "Przymierz w 3D",
+      "toShop": "Rzeczy dla mojej Wenus",
+      "save": "Zapisz na moim koncie",
+      "savedOk": "Zapisano ✓",
+      "lockedTitle": "Cała paleta czeka",
+      "lockedText": "Dwanaście kolorów, twój metal, odcienie do unikania i dopasowanie do twojego znaku Wenus.",
+      "unlock": "Otwórz za {cost} kredytów",
+      "join": "Załóż konto, aby otworzyć",
+      "notEnough": "To kosztuje {cost} kredytów, a masz {have}.",
+      "getCredits": "Zdobądź kredyty",
+      "balance": "Masz {n} kredytów",
+      "error": "Nie udało się otworzyć. Spróbuj ponownie.",
+      "disclaimer": "Odczyt ze zdjęcia: światło i ekrany zmieniają kolory. Traktuj go jako wskazówkę, nie wyrok."
+    },
+    "matrixOpen": {
+      "title": "Otwórz wszystkie punkty swojej Matrycy",
+      "text": "Pieniądze, miłość, talenty, karma, cel: wszystkie punkty otwarte, raz na zawsze, na każdym urządzeniu.",
+      "open": "Otwórz za {cost} kredytów",
+      "join": "Załóż konto, aby otworzyć",
+      "notEnough": "To kosztuje {cost} kredytów, a masz {have}.",
+      "error": "Nie udało się otworzyć. Spróbuj ponownie."
+    }
   },
   "Fitting": {
     "metaTitle": "Przymierzalnia 3D",

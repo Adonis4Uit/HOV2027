@@ -18,7 +18,7 @@ import { PrintButton } from "@/components/ui/PrintButton";
 const FREE: MatrixPointKey[] = ["core", "personality", "talent"];
 const ALL: MatrixPointKey[] = ["core", "personality", "talent", "material", "karmic", "love", "money", "fatherAncestry", "motherAncestry", "fatherKarma", "motherKarma"];
 
-export function MatrixExperience() {
+export function MatrixExperience({ unlockAll = false }: { /** HOV app: Premium or credits open every point. */ unlockAll?: boolean } = {}) {
   const t = useTranslations("Matrix");
   const { arcanum } = useOracle();
   const lang = pickLang(useLocale());
@@ -55,7 +55,7 @@ export function MatrixExperience() {
   }, [user, shown]);
 
   const m = useMemo(() => (shown ? destinyMatrix(shown) : null), [shown]);
-  const locked = useMemo(() => new Set(ALL.filter((k) => !FREE.includes(k))), []);
+  const locked = useMemo(() => new Set(unlockAll ? [] : ALL.filter((k) => !FREE.includes(k))), [unlockAll]);
   const card = m ? arcanum(m[sel]) : null;
   const isLocked = locked.has(sel);
 

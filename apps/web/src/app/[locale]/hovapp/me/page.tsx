@@ -15,7 +15,10 @@ export default async function AppMe({ params }: { params: Promise<{ locale: stri
     yearly: fmt.format(s.appPlans.yearly),
     packs: s.appPlans.packs.map((p) => ({ credits: p.credits, price: fmt.format(p.pln) })),
     payments: s.appPlans.payments,
+    welcome: s.appPlans.welcome,
+    premiumCredits: s.appPlans.premiumCredits,
+    costs: s.appPlans.costs,
   };
   const readings = READING_KINDS.map((k) => ({ kind: k, price: fmt.format(s.readingPrices[k].PLN) }));
-  return <MeView plans={plans} readings={readings} />;
+  return <MeView plans={plans} readings={readings} pay={{ iban: s.payment.iban, holder: s.payment.holder, blik: s.payment.blik_phone, note: s.payment.note }} />;
 }
