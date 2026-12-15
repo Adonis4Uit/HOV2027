@@ -601,7 +601,110 @@
       "Sourcing": "Poszukiwania"
     },
     "read": "Czytaj",
-    "more": "Więcej z Journala"
+    "more": "Więcej z Journala",
+    "search": "Szukaj w Journalu",
+    "all": "Wszystkie",
+    "minutes": "{n} min czytania",
+    "latest": "Najnowsze",
+    "calendarKicker": "Kalendarz redakcyjny",
+    "calendarTitle": "Najbliższe wejścia Wenus",
+    "calendarLead": "Za każdym razem, gdy Wenus zmienia znak, garderoba zmienia nastrój. Oto co nadchodzi i co wtedy nosić.",
+    "wear": "Noś",
+    "guidesKicker": "Poradniki domu",
+    "guidesTitle": "Wszystko, co warto wiedzieć",
+    "glossaryTitle": "Słowniczek A–Z",
+    "glossaryLead": "Słowa couture i nieba, prostym językiem.",
+    "sizeTitle": "Rozmiary vintage",
+    "sizeLead": "Rozmiary vintage są mniejsze: zawsze sprawdzaj wymiary rzeczy. Tak porównują się metki.",
+    "sizeNote": "Wymiary w cm. Vintage sprzed 1980 roku często jest o rozmiar mniejsze niż dziś.",
+    "careTitle": "Jak dbać o vintage",
+    "care": [
+      "Wietrz rzeczy po noszeniu, nie pierz po jednym wieczorze.",
+      "Jedwab i wełna: ręcznie w zimnej wodzie albo w specjalistycznej pralni.",
+      "Wieszaki z obiciem; dzianiny składaj, nigdy nie wieszaj.",
+      "Cedr na mole, bibuła na zagniecenia.",
+      "Skóra: balsam dwa razy w roku, z dala od kaloryferów."
+    ],
+    "guideLinks": "Czytaj więcej",
+    "toc": "W tym artykule",
+    "share": "Udostępnij",
+    "copyLink": "Kopiuj link",
+    "copied": "Link skopiowany",
+    "prev": "Poprzedni artykuł",
+    "next": "Następny artykuł",
+    "nlTitle": "Listy od Wenus",
+    "nlLead": "Krótki list przy każdym wejściu Wenus: nowe rzeczy 1 of 1 i nastrój do noszenia.",
+    "related": "Rzeczy w nastroju tego artykułu",
+    "noResults": "Nic nie znaleziono. Spróbuj innego słowa.",
+    "bust": "Biust",
+    "waist": "Talia",
+    "hips": "Biodra",
+    "glossary": [
+      [
+        "Atelier",
+        "Pracownia, w której rzeczy couture kroi się i szyje ręcznie."
+      ],
+      [
+        "Ascendent",
+        "Znak wschodzący w chwili narodzin: pierwsze wrażenie, jakie robisz."
+      ],
+      [
+        "Krój ze skosu",
+        "Tkanina krojona pod kątem 45°: płynie i układa się jak woda."
+      ],
+      [
+        "Couture",
+        "Szyte na miarę, ręcznie, w pracowni domu mody."
+      ],
+      [
+        "Deadstock",
+        "Stare tkaniny lub rzeczy nigdy nie sprzedane ani noszone."
+      ],
+      [
+        "Godność",
+        "Jak dobrze planeta czuje się w znaku: domicyl, egzaltacja, wygnanie, upadek."
+      ],
+      [
+        "Żywioł",
+        "Ogień, ziemia, powietrze lub woda: temperament znaku."
+      ],
+      [
+        "Wejście",
+        "Moment, w którym planeta wchodzi do nowego znaku."
+      ],
+      [
+        "Lamé",
+        "Tkanina tkana metalicznymi nićmi."
+      ],
+      [
+        "Modalność",
+        "Kardynalny, stały lub zmienny: jak porusza się znak."
+      ],
+      [
+        "1 of 1",
+        "Jedna jedyna rzecz: gdy zniknie, nie wróci."
+      ],
+      [
+        "Prêt-à-porter",
+        "Gotowe do noszenia, w standardowych rozmiarach."
+      ],
+      [
+        "Retrogradacja",
+        "Gdy planeta zdaje się cofać na niebie."
+      ],
+      [
+        "Krajka",
+        "Wykończony brzeg tkaniny, często z nazwą tkalni."
+      ],
+      [
+        "Tranzyt",
+        "Gdzie jest teraz planeta w porównaniu z twoim horoskopem."
+      ],
+      [
+        "Wenus",
+        "Planeta gustu, miłości i tego, co chcesz nosić."
+      ]
+    ]
   },
   "Drops": {
     "metaTitle": "Venus Transit Drops",
@@ -2059,5 +2162,10 @@
     "wheelHint": "Najedź na znak, aby zobaczyć, jak spotyka tę Wenus",
     "gifts": "Znajdź prezent dla tej Wenus",
     "scanner": "Zeskanuj swoją szafę"
+  },
+  "Dock": {
+    "top": "Wróć na górę",
+    "menu": "Otwórz menu Wenus",
+    "close": "Zamknij menu"
   }
 }

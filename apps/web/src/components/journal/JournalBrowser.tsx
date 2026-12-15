@@ -1,0 +1,55 @@
+"use client";
+import Image, { type StaticImageData } from "next/image";
+import { useMemo, useState } from "react";
+import { Icon } from "@/components/icons/Icon";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
+
+export type JournalItem = { slug: string; title: string; excerpt: string; category: string; catLabel: string; cover: StaticImageData | string | null; minutes: number; date: string };
+
+/** All stories: live search, a chip per section, and a staggered grid that re-deals on every filter. */
+export function JournalBrowser({ items, labels }: { items: JournalItem[]; labels: { search: string; all: string; minutes: string; noResults: string } }) {
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState<string | null>(null);
+  const cats = useMemo(() => {
+    const m = new Map<string, { label: string; n: number }>();
+    for (const i of items) m.set(i.category, { label: i.catLabel, n: (m.get(i.category)?.n ?? 0) + 1 });
+    return [...m.entries()];
+  }, [items]);
+  const list = items.filter((i) => (!cat || i.category === cat) && (!q || `${i.title} ${i.excerpt} ${i.catLabel}`.toLowerCase().includes(q.toLowerCase())));
+  return (
+    <div>
+      <div className="flex flex-col gap-4 border-y border-hairline py-4 md:flex-row md:items-center md:justify-between">
+        <div className="hov-noscrollbar flex gap-2 overflow-x-auto">
+          <button type="button" onClick={() => setCat(null)} className={cn("shrink-0 rounded-full border px-4 py-2 text-[10px] tracking-[0.2em] uppercase transition", !cat ? "border-ink bg-ink text-bg" : "border-hairline text-muted hover:text-ink")}>{labels.all} <span className="opacity-60">{items.length}</span></button>
+          {cats.map(([c, v]) => (
+            <button key={c} type="button" onClick={() => setCat(cat === c ? null : c)} className={cn("shrink-0 rounded-full border px-4 py-2 text-[10px] tracking-[0.2em] uppercase transition", cat === c ? "border-ink bg-ink text-bg" : "border-hairline text-muted hover:text-ink")}>
+              {v.label} <span className="opacity-60">{v.n}</span>
+            </button>
+          ))}
+        </div>
+        <label className="relative w-full md:w-72">
+          <Icon name="search" className="pointer-events-none absolute top-1/2 left-0 h-4 w-4 -translate-y-1/2 text-muted" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={labels.search} className="h-10 w-full border-b border-hairline bg-transparent pl-7 text-sm outline-none focus:border-ink" />
+        </label>
+      </div>
+      {list.length === 0 ? (
+        <p className="py-24 text-center font-display text-2xl italic text-muted">{labels.noResults}</p>
+      ) : (
+        <div key={`${cat}-${q}`} className="mt-14 grid grid-cols-1 gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+          {list.map((a, i) => (
+            <Link href={`/journal/${a.slug}`} key={a.slug} className={cn("group block animate-[hov-card_0.8s_both]", i % 3 === 1 && "lg:translate-y-16")} style={{ animationDelay: `${Math.min(i, 8) * 70}ms` }}>
+              <div className="relative aspect-[4/5] overflow-hidden bg-[#0C0B0D]">
+                {a.cover && <Image src={a.cover} alt="" fill placeholder={typeof a.cover === "string" ? "empty" : "blur"} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-[1400ms] ease-[var(--hov-ease)] group-hover:scale-[1.05]" />}
+                <span className="absolute top-3 left-3 bg-bg/90 px-2.5 py-1 font-mono text-[9px] tracking-[0.2em] uppercase">{labels.minutes.replace("{n}", String(a.minutes))}</span>
+                <span className="absolute inset-x-0 bottom-0 translate-y-full bg-bg/92 p-4 text-sm leading-snug text-muted backdrop-blur-sm transition-transform duration-700 ease-[var(--hov-ease)] group-hover:translate-y-0">{a.excerpt}</span>
+              </div>
+              <p className="mt-5 flex items-center justify-between text-[11px] tracking-[0.28em] text-muted uppercase"><span>{a.catLabel}</span><span className="font-mono text-[10px] tracking-normal normal-case">{a.date}</span></p>
+              <h3 className="mt-2 font-display text-2xl leading-snug decoration-1 underline-offset-4 group-hover:underline">{a.title}</h3>
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

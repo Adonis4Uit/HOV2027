@@ -601,7 +601,110 @@
       "Sourcing": "Ricerca"
     },
     "read": "Leggi la storia",
-    "more": "Altro dal Journal"
+    "more": "Altro dal Journal",
+    "search": "Cerca nel Journal",
+    "all": "Tutti",
+    "minutes": "{n} min di lettura",
+    "latest": "Ultimi",
+    "calendarKicker": "Calendario editoriale",
+    "calendarTitle": "I prossimi ingressi di Venere",
+    "calendarLead": "Ogni volta che Venere cambia segno il guardaroba cambia umore. Ecco cosa arriva e cosa indossare.",
+    "wear": "Indossa",
+    "guidesKicker": "Guide della casa",
+    "guidesTitle": "Tutto quello che serve sapere",
+    "glossaryTitle": "Glossario A–Z",
+    "glossaryLead": "Le parole della couture e del cielo, in parole semplici.",
+    "sizeTitle": "Guida alle taglie vintage",
+    "sizeLead": "Le taglie vintage vestono piccole: controlla sempre le misure del capo. Ecco come si confrontano le etichette.",
+    "sizeNote": "Misure in cm. Il vintage prima del 1980 spesso veste una taglia in meno di oggi.",
+    "careTitle": "Prendersi cura del vintage",
+    "care": [
+      "Arieggia i capi dopo averli indossati, non lavarli dopo una sera.",
+      "Seta e lana: a mano in acqua fredda o in una tintoria specializzata.",
+      "Grucce imbottite; la maglieria si piega, mai appesa.",
+      "Cedro contro le tarme, carta velina contro le pieghe.",
+      "Pelle: un balsamo due volte l'anno, lontano dai termosifoni."
+    ],
+    "guideLinks": "Leggi di più",
+    "toc": "In questo articolo",
+    "share": "Condividi",
+    "copyLink": "Copia link",
+    "copied": "Link copiato",
+    "prev": "Articolo precedente",
+    "next": "Articolo successivo",
+    "nlTitle": "Lettere da Venere",
+    "nlLead": "Una breve lettera a ogni ingresso di Venere: nuovi pezzi 1 of 1 e l'umore da indossare.",
+    "related": "Capi nell'umore di questo articolo",
+    "noResults": "Nessun risultato. Prova un'altra parola.",
+    "bust": "Seno",
+    "waist": "Vita",
+    "hips": "Fianchi",
+    "glossary": [
+      [
+        "Atelier",
+        "Il laboratorio dove i capi couture si tagliano e cuciono a mano."
+      ],
+      [
+        "Ascendente",
+        "Il segno che sorge all'orizzonte alla tua nascita: la prima impressione che dai."
+      ],
+      [
+        "Taglio in sbieco",
+        "Tessuto tagliato a 45°: scorre e aderisce come l'acqua."
+      ],
+      [
+        "Couture",
+        "Su misura, a mano, nel laboratorio di una maison."
+      ],
+      [
+        "Deadstock",
+        "Tessuti o capi d'epoca mai venduti né indossati."
+      ],
+      [
+        "Dignità",
+        "Quanto un pianeta sta bene in un segno: domicilio, esaltazione, esilio, caduta."
+      ],
+      [
+        "Elemento",
+        "Fuoco, terra, aria o acqua: il temperamento di un segno."
+      ],
+      [
+        "Ingresso",
+        "Il momento in cui un pianeta entra in un nuovo segno."
+      ],
+      [
+        "Lamé",
+        "Tessuto intrecciato con fili metallici."
+      ],
+      [
+        "Modalità",
+        "Cardinale, fisso o mobile: come si muove un segno."
+      ],
+      [
+        "1 of 1",
+        "Un pezzo unico: quando se ne va, non torna."
+      ],
+      [
+        "Prêt-à-porter",
+        "Pronto da indossare, in taglie standard."
+      ],
+      [
+        "Retrogrado",
+        "Quando un pianeta sembra muoversi all'indietro nel cielo."
+      ],
+      [
+        "Cimosa",
+        "Il bordo finito del tessuto, spesso con il nome del lanificio."
+      ],
+      [
+        "Transito",
+        "Dove si trova ora un pianeta rispetto alla tua carta."
+      ],
+      [
+        "Venere",
+        "Il pianeta del gusto, dell'amore e di ciò che vuoi indossare."
+      ]
+    ]
   },
   "Drops": {
     "metaTitle": "Venus Transit Drops",
@@ -2059,5 +2162,10 @@
     "wheelHint": "Passa su un segno per vedere come incontra questa Venere",
     "gifts": "Trova un regalo per questa Venere",
     "scanner": "Scansiona il tuo guardaroba"
+  },
+  "Dock": {
+    "top": "Torna su",
+    "menu": "Apri il menu di Venere",
+    "close": "Chiudi il menu"
   }
 }

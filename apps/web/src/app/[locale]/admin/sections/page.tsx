@@ -17,7 +17,7 @@ export default async function AdminSections({ params }: { params: Promise<{ loca
     <>
       <PageHead title={d.nav.sections} lead={sectionsLead(locale)} />
       <SectionsManager
-        initial={{ sections: s.sections, home: s.home, zodiacStyle: s.zodiacStyle, mobileNav: s.mobileNav, maintenance: s.maintenance }}
+        initial={{ sections: s.sections, home: s.home, zodiacStyle: s.zodiacStyle, mobileNav: s.mobileNav, maintenance: s.maintenance, floatDock: s.floatDock }}
         shopEnabled={s.shopEnabled}
         savedLabel={d.common.saved}
         errorLabel={d.common.error}

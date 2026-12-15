@@ -9,6 +9,20 @@ export type Shipping = { pl: number; eu: number; free_over: number };
 export type Contact = { email: string; phone: string; address: string; instagram: string; pinterest: string; tiktok: string; facebook: string; company?: string; nip?: string; regon?: string; legal_visible?: boolean };
 export type Fx = { mode: "auto" | "manual"; eur_pln: number; source: string; updated_at: string | null };
 export type Maintenance = { enabled: boolean; pl?: string; en?: string; it?: string };
+export type DockItem = { href: string; icon: string; label: { pl: string; en: string; it: string } };
+export type FloatDock = { top: boolean; orbit: boolean; items: DockItem[] };
+export const DOCK_DEFAULT: FloatDock = {
+  top: true,
+  orbit: true,
+  items: [
+    { href: "/shop", icon: "shop", label: { pl: "Sklep", en: "Shop", it: "Shop" } },
+    { href: "/venus", icon: "venus", label: { pl: "Wenus", en: "Venus", it: "Venere" } },
+    { href: "/astrology", icon: "star", label: { pl: "Astrologia", en: "Astrology", it: "Astrologia" } },
+    { href: "/matrix", icon: "matrix", label: { pl: "Matryca", en: "Matrix", it: "Matrice" } },
+    { href: "/journal", icon: "journal", label: { pl: "Journal", en: "Journal", it: "Journal" } },
+    { href: "/account", icon: "account", label: { pl: "Konto", en: "Account", it: "Account" } },
+  ],
+};
 export type Payment = { iban: string; holder: string; blik_phone: string; note: string };
 
 export type SiteSettings = {
@@ -31,6 +45,8 @@ export type SiteSettings = {
   maintenance: Maintenance;
   /** Active tarot decks visitors can choose from (0 = no limit). */
   decksLimit: number;
+  /** Floating buttons: back to top and the orbit menu (Admin › Sections). */
+  floatDock: FloatDock;
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -56,6 +72,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   mobileNav: "choice",
   maintenance: { enabled: false },
   decksLimit: 3,
+  floatDock: DOCK_DEFAULT,
   contact: { email: "hello@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "", pinterest: "", tiktok: "", facebook: "", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
 };
 
@@ -84,10 +101,17 @@ export async function getSettings(): Promise<SiteSettings> {
       mobileNav: (["bar", "menu", "choice"] as const).find((x) => x === m.mobile_nav) ?? "choice",
       decksLimit: Number.isFinite(Number(m.decks_limit)) && m.decks_limit !== undefined ? Math.max(0, Math.min(50, Math.round(Number(m.decks_limit)))) : 3,
       maintenance: { ...((m.maintenance as Maintenance) ?? {}), enabled: (m.maintenance as Maintenance | undefined)?.enabled === true },
+      floatDock: normalizeDock(m.float_dock),
     };
   } catch {
     return DEFAULT_SETTINGS;
   }
+}
+
+export function normalizeDock(v: unknown): FloatDock {
+  const d = (v ?? {}) as Partial<FloatDock>;
+  const items = Array.isArray(d.items) ? d.items.filter((x) => x && typeof x.href === "string" && x.href.startsWith("/")).slice(0, 8) : DOCK_DEFAULT.items;
+  return { top: d.top !== false, orbit: d.orbit !== false, items: items.length ? items : DOCK_DEFAULT.items };
 }
 
 /** Euro price from the PLN price at the official rate (rounded like the database does). */

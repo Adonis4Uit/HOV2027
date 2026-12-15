@@ -1,6 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useBag } from "@/components/bag/BagProvider";
 import { Icon, type IconName } from "@/components/icons/Icon";
@@ -53,6 +54,8 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
   const { items } = useBag();
   const { sections } = useSiteUi();
   const [mode] = useMobileNav();
+  const [sheet, setSheet] = useState(false);
+  useEffect(() => setSheet(false), [path]);
   const on = mode === "bar" && !path.startsWith("/admin") && !path.startsWith("/checkout");
 
   useEffect(() => {
@@ -77,7 +80,7 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
     s?.readings === false
       ? { href: "/journal", label: t("journal"), icon: "journal", match: (p) => p.startsWith("/journal") }
       : { href: "/readings", label: t("tabs.readings"), icon: "reading", match: (p) => p.startsWith("/readings") },
-    { href: user ? "/account" : "/login", label: t("tabs.profile"), icon: "account", match: (p) => p.startsWith("/account") || p.startsWith("/login") },
+    { href: user ? "/account" : "#account", label: t("tabs.profile"), icon: "account", match: (p) => p.startsWith("/account") || p.startsWith("/login") || p.startsWith("/register") },
   ];
   const activeIndex = tabs.findIndex((x) => x.match(path));
   return (
@@ -92,7 +95,15 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
           const active = i === activeIndex;
           return (
             <li key={x.href} className="relative">
-              <Link href={x.href} data-tab-index={i} aria-current={active ? "page" : undefined} className={cn("relative flex h-full flex-col items-center justify-center gap-1 text-[9px] tracking-[0.16em] uppercase transition-[color,transform] duration-200 active:scale-90", active ? "text-ink" : "text-muted")}>
+              <Link
+                href={x.href === "#account" ? "/login" : x.href}
+                onClick={(e) => {
+                  if (x.href === "#account") {
+                    e.preventDefault();
+                    setSheet((v) => !v);
+                  }
+                }}
+                data-tab-index={i} aria-current={active ? "page" : undefined} className={cn("relative flex h-full flex-col items-center justify-center gap-1 text-[9px] tracking-[0.16em] uppercase transition-[color,transform] duration-200 active:scale-90", active ? "text-ink" : "text-muted")}>
                 <span className="relative">
                   <Icon name={x.icon} className={cn("h-[22px] w-[22px] transition-transform duration-500 ease-[cubic-bezier(.2,.9,.25,1.4)]", active && "-translate-y-0.5 scale-110 text-gold")} />
                   {!!x.badge && <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 animate-[hov-pop_.5s_ease-out] items-center justify-center rounded-full bg-plum px-1 font-mono text-[9px] text-white">{x.badge}</span>}
@@ -103,6 +114,28 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
           );
         })}
       </ul>
+      {sheet && typeof document !== "undefined" && createPortal(<GuestSheet onClose={() => setSheet(false)} />, document.body)}
     </nav>
+  );
+}
+
+/** For guests, the Profile tab opens this sheet instead of jumping to another page. */
+function GuestSheet({ onClose }: { onClose: () => void }) {
+  const t = useTranslations("Nav");
+  const ta = useTranslations("Auth");
+  return (
+    <div className="fixed inset-0 z-[60] md:hidden" role="dialog" aria-modal="true">
+      <button type="button" aria-label={t("close")} onClick={onClose} className="absolute inset-0 animate-[hov-fade-in_0.3s_both] bg-black/40 backdrop-blur-[2px]" />
+      <div className="absolute inset-x-0 bottom-0 animate-[hov-sheet-up_0.45s_cubic-bezier(.2,.9,.25,1)_both] rounded-t-3xl bg-bg px-6 pt-3 pb-[calc(5.5rem+env(safe-area-inset-bottom))] shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)]">
+        <span className="mx-auto block h-1 w-10 rounded-full bg-hairline" />
+        <p className="mt-6 text-center font-display text-4xl text-gold">♀</p>
+        <p className="mt-3 text-center font-display text-3xl">{ta("login.title")}</p>
+        <p className="mx-auto mt-2 max-w-xs text-center text-sm text-muted">{ta("login.lead")}</p>
+        <div className="mt-7 grid gap-3">
+          <Link href="/login" className="flex h-12 items-center justify-center bg-ink text-[11px] tracking-[0.25em] text-bg uppercase">{ta("signIn")}</Link>
+          <Link href="/register" className="flex h-12 items-center justify-center border border-ink text-[11px] tracking-[0.25em] uppercase">{ta("createAccount")}</Link>
+        </div>
+      </div>
+    </div>
   );
 }

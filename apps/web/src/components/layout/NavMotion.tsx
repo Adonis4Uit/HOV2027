@@ -30,8 +30,12 @@ export function NavMotion() {
       let dir = "fwd";
       if (i !== null && tab.current !== null) dir = i < tab.current ? "back" : "fwd";
       if (i !== null) tab.current = i;
-      el.dataset.navdir = dir;
-      setState("on");
+      // Decide after React's own handlers ran: a link that opens a sheet calls preventDefault.
+      setTimeout(() => {
+        if (e.defaultPrevented) return;
+        el.dataset.navdir = dir;
+        setState("on");
+      }, 0);
     };
     const onPop = () => {
       el.dataset.navdir = "back";

@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 import { HOME_BLOCK_KEYS, HOME_BLOCK_NEEDS, SECTION_KEYS, SECTION_PATHS, type HomeBlock, type HomeBlockKey, type SectionKey, type Sections, type ZodiacStyle } from "@/lib/sections";
 import { useToast } from "./Toaster";
 import { btnPrimary, Card, inputClass } from "./ui";
-import type { Maintenance } from "@/lib/settings";
+import type { DockItem, FloatDock, Maintenance } from "@/lib/settings";
 
 type T3 = { pl: string; en: string; it: string };
 const S: Record<SectionKey, { icon: IconName; name: T3; help: T3; ns?: string; media?: boolean }> = {
@@ -48,9 +48,9 @@ const B: Record<HomeBlockKey, T3> = {
 };
 
 const L = {
-  pl: { maint: "Tryb konserwacji", maintLead: "Odwiedzający widzą stronę „Wracamy wkrótce”; ty i zespół (zalogowani) widzicie stronę ze złotym paskiem i możecie pracować.", maintOn: "Strona w konserwacji", maintMsg: "Wiadomość (puste = domyślna)", maintSave: "Zapisz wiadomość", lead: "Włączaj i wyłączaj części strony. Wyłączona sekcja znika z menu i stopki, a jej strony zwracają 404.", sections: "Sekcje strony", home: "Bloki strony głównej", homeLead: "Kolejność i widoczność. Blok zależny od wyłączonej sekcji jest ukryty automatycznie.", zodiac: "Znaki zodiaku", zodiacLead: "Jak rysować znaki w dużych miejscach (strona Wenus, profil, kalkulator). Małe ikonki zostają liniowe.", line: "Ikony liniowe (SVG)", emblem: "Złote emblematy", mobile: "Nawigacja na telefonie", mobileLead: "Dolny pasek z ikonami jak w aplikacji, menu hamburger albo wybór użytkownika w koncie.", bar: "Dolny pasek ikon", menu: "Tylko menu hamburger", choice: "Wybiera użytkownik (domyślnie pasek)", texts: "Teksty", images: "Obrazy", open: "Otwórz", needs: "wymaga", off: "wyłączona", save: "Zapisz kolejność", up: "W górę", down: "W dół", shop: "sklep" },
-  en: { maint: "Maintenance mode", maintLead: "Visitors see a “Back soon” page; you and the team (signed in) see the site under a gold strip and keep working.", maintOn: "Site under maintenance", maintMsg: "Message (empty = default)", maintSave: "Save message", lead: "Switch parts of the site on and off. A section that is off disappears from menus and footer and its pages answer 404.", sections: "Site sections", home: "Home page blocks", homeLead: "Order and visibility. A block that depends on a section that is off hides itself.", zodiac: "Zodiac signs", zodiacLead: "How signs are drawn in large places (Venus pages, profile, calculator). Small icons stay as lines.", line: "Line icons (SVG)", emblem: "Gilded emblems", mobile: "Mobile navigation", mobileLead: "App-like bottom icon bar, hamburger menu only, or each user chooses in their account.", bar: "Bottom icon bar", menu: "Hamburger menu only", choice: "User chooses (bar by default)", texts: "Texts", images: "Images", open: "Open", needs: "needs", off: "off", save: "Save order", up: "Up", down: "Down", shop: "shop" },
-  it: { maint: "Modalità manutenzione", maintLead: "Chi visita vede la pagina “Torniamo presto”; tu e il team (con accesso) vedete il sito con una striscia dorata e lavorate normalmente.", maintOn: "Sito in manutenzione", maintMsg: "Messaggio (vuoto = predefinito)", maintSave: "Salva il messaggio", lead: "Accendi e spegni le parti del sito. Una sezione spenta sparisce da menu e footer e le sue pagine rispondono 404.", sections: "Sezioni del sito", home: "Blocchi della home", homeLead: "Ordine e visibilità. Un blocco che dipende da una sezione spenta si nasconde da solo.", zodiac: "Segni zodiacali", zodiacLead: "Come disegnare i segni nei punti grandi (pagine Venere, profilo, calcolatore). Le icone piccole restano lineari.", line: "Icone lineari (SVG)", emblem: "Emblemi dorati", mobile: "Navigazione su mobile", mobileLead: "Barra di icone in basso come un'app, solo menu hamburger, o sceglie ogni utente nel suo account.", bar: "Barra di icone in basso", menu: "Solo menu hamburger", choice: "Sceglie l'utente (barra di default)", texts: "Testi", images: "Immagini", open: "Apri", needs: "richiede", off: "spenta", save: "Salva l'ordine", up: "Su", down: "Giù", shop: "shop" },
+  pl: { dock: "Przyciski pływające", dockLead: "Po prawej na każdym urządzeniu: „do góry” z pierścieniem postępu i kula Wenus, która otwiera menu z kul. Do 8 pozycji.", dockTop: "Przycisk „do góry”", dockOrbit: "Menu z kul (Wenus ♀)", dockAdd: "Dodaj pozycję", dockSave: "Zapisz przyciski", dockLink: "Link (np. /shop)", dockIcon: "Ikona", remove: "Usuń", maint: "Tryb konserwacji", maintLead: "Odwiedzający widzą stronę „Wracamy wkrótce”; ty i zespół (zalogowani) widzicie stronę ze złotym paskiem i możecie pracować.", maintOn: "Strona w konserwacji", maintMsg: "Wiadomość (puste = domyślna)", maintSave: "Zapisz wiadomość", lead: "Włączaj i wyłączaj części strony. Wyłączona sekcja znika z menu i stopki, a jej strony zwracają 404.", sections: "Sekcje strony", home: "Bloki strony głównej", homeLead: "Kolejność i widoczność. Blok zależny od wyłączonej sekcji jest ukryty automatycznie.", zodiac: "Znaki zodiaku", zodiacLead: "Jak rysować znaki w dużych miejscach (strona Wenus, profil, kalkulator). Małe ikonki zostają liniowe.", line: "Ikony liniowe (SVG)", emblem: "Złote emblematy", mobile: "Nawigacja na telefonie", mobileLead: "Dolny pasek z ikonami jak w aplikacji, menu hamburger albo wybór użytkownika w koncie.", bar: "Dolny pasek ikon", menu: "Tylko menu hamburger", choice: "Wybiera użytkownik (domyślnie pasek)", texts: "Teksty", images: "Obrazy", open: "Otwórz", needs: "wymaga", off: "wyłączona", save: "Zapisz kolejność", up: "W górę", down: "W dół", shop: "sklep" },
+  en: { dock: "Floating buttons", dockLead: "On the right on every device: back to top with a progress ring, and the Venus orb that opens a menu of spheres. Up to 8 items.", dockTop: "Back-to-top button", dockOrbit: "Sphere menu (Venus ♀)", dockAdd: "Add item", dockSave: "Save buttons", dockLink: "Link (e.g. /shop)", dockIcon: "Icon", remove: "Remove", maint: "Maintenance mode", maintLead: "Visitors see a “Back soon” page; you and the team (signed in) see the site under a gold strip and keep working.", maintOn: "Site under maintenance", maintMsg: "Message (empty = default)", maintSave: "Save message", lead: "Switch parts of the site on and off. A section that is off disappears from menus and footer and its pages answer 404.", sections: "Site sections", home: "Home page blocks", homeLead: "Order and visibility. A block that depends on a section that is off hides itself.", zodiac: "Zodiac signs", zodiacLead: "How signs are drawn in large places (Venus pages, profile, calculator). Small icons stay as lines.", line: "Line icons (SVG)", emblem: "Gilded emblems", mobile: "Mobile navigation", mobileLead: "App-like bottom icon bar, hamburger menu only, or each user chooses in their account.", bar: "Bottom icon bar", menu: "Hamburger menu only", choice: "User chooses (bar by default)", texts: "Texts", images: "Images", open: "Open", needs: "needs", off: "off", save: "Save order", up: "Up", down: "Down", shop: "shop" },
+  it: { dock: "Pulsanti flottanti", dockLead: "A destra su ogni dispositivo: torna su con l'anello di avanzamento e l'orbe di Venere che apre un menu a sfere. Fino a 8 voci.", dockTop: "Pulsante torna su", dockOrbit: "Menu a sfere (Venere ♀)", dockAdd: "Aggiungi voce", dockSave: "Salva i pulsanti", dockLink: "Link (es. /shop)", dockIcon: "Icona", remove: "Rimuovi", maint: "Modalità manutenzione", maintLead: "Chi visita vede la pagina “Torniamo presto”; tu e il team (con accesso) vedete il sito con una striscia dorata e lavorate normalmente.", maintOn: "Sito in manutenzione", maintMsg: "Messaggio (vuoto = predefinito)", maintSave: "Salva il messaggio", lead: "Accendi e spegni le parti del sito. Una sezione spenta sparisce da menu e footer e le sue pagine rispondono 404.", sections: "Sezioni del sito", home: "Blocchi della home", homeLead: "Ordine e visibilità. Un blocco che dipende da una sezione spenta si nasconde da solo.", zodiac: "Segni zodiacali", zodiacLead: "Come disegnare i segni nei punti grandi (pagine Venere, profilo, calcolatore). Le icone piccole restano lineari.", line: "Icone lineari (SVG)", emblem: "Emblemi dorati", mobile: "Navigazione su mobile", mobileLead: "Barra di icone in basso come un'app, solo menu hamburger, o sceglie ogni utente nel suo account.", bar: "Barra di icone in basso", menu: "Solo menu hamburger", choice: "Sceglie l'utente (barra di default)", texts: "Testi", images: "Immagini", open: "Apri", needs: "richiede", off: "spenta", save: "Salva l'ordine", up: "Su", down: "Giù", shop: "shop" },
 };
 export const sectionsLead = (locale: string) => L[(locale in L ? locale : "en") as keyof typeof L].lead;
 
@@ -62,7 +62,7 @@ function Switch({ on, onChange, disabled, label }: { on: boolean; onChange: (v: 
   );
 }
 
-export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }: { initial: { sections: Sections; home: HomeBlock[]; zodiacStyle: ZodiacStyle; mobileNav: "bar" | "menu" | "choice"; maintenance: Maintenance }; shopEnabled: boolean; savedLabel: string; errorLabel: string }) {
+export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }: { initial: { sections: Sections; home: HomeBlock[]; zodiacStyle: ZodiacStyle; mobileNav: "bar" | "menu" | "choice"; maintenance: Maintenance; floatDock: FloatDock }; shopEnabled: boolean; savedLabel: string; errorLabel: string }) {
   const locale = useLocale() as keyof typeof L;
   const t = L[locale] ?? L.en;
   const lang = (locale in L ? locale : "en") as "pl" | "en" | "it";
@@ -74,6 +74,16 @@ export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }
   const [zodiac, setZodiac] = useState(initial.zodiacStyle);
   const [mobile, setMobile] = useState(initial.mobileNav);
   const [maint, setMaint] = useState<Maintenance>(initial.maintenance);
+  const [dock, setDock] = useState<FloatDock>(initial.floatDock);
+  const setItem = (i: number, patch: Partial<DockItem>) => setDock((d) => ({ ...d, items: d.items.map((x, j) => (j === i ? { ...x, ...patch } : x)) }));
+  const moveItem = (i: number, j: number) =>
+    setDock((d) => {
+      if (j < 0 || j >= d.items.length) return d;
+      const items = [...d.items];
+      const [x] = items.splice(i, 1);
+      items.splice(j, 0, x!);
+      return { ...d, items };
+    });
   const homeDirty = JSON.stringify(home) !== JSON.stringify(initial.home);
 
   const save = (key: string, value: unknown, what: string) =>
@@ -240,6 +250,47 @@ export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }
                 {t[m]}
               </label>
             ))}
+          </div>
+        </Card>
+
+        <Card title={t.dock}>
+          <p className="mb-4 text-xs text-black/50 dark:text-white/50">{t.dockLead}</p>
+          <div className="space-y-3">
+            {(["top", "orbit"] as const).map((k) => (
+              <div key={k} className="flex items-center justify-between gap-3 text-sm">
+                <span>{k === "top" ? t.dockTop : t.dockOrbit}</span>
+                <Switch on={dock[k]} label={k} onChange={(v) => setDock((d) => ({ ...d, [k]: v }))} />
+              </div>
+            ))}
+          </div>
+          <ol className="mt-5 space-y-3">
+            {dock.items.map((it, i) => (
+              <li key={i} className="rounded-lg border border-black/10 p-3 dark:border-white/15">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_32%_28%,#F3E3BC,#C9A46A_38%,#6E2340_100%)]"><Icon name={(it.icon as IconName) || "star"} className="h-4 w-4 text-black" /></span>
+                  <input value={it.href} onChange={(e) => setItem(i, { href: e.target.value })} placeholder={t.dockLink} className={inputClass} />
+                  <select value={it.icon} onChange={(e) => setItem(i, { icon: e.target.value })} aria-label={t.dockIcon} className={cn(inputClass, "w-32")}>
+                    {["shop", "venus", "star", "matrix", "tarot", "numerology", "journal", "account", "calculator", "reading", "gift", "search", "heart", "drops", "atelier", "bag", "mail"].map((x) => <option key={x} value={x}>{x}</option>)}
+                  </select>
+                </div>
+                <div className="mt-2 grid grid-cols-3 gap-2">
+                  {(["pl", "en", "it"] as const).map((l) => (
+                    <input key={l} value={it.label[l]} onChange={(e) => setItem(i, { label: { ...it.label, [l]: e.target.value } })} placeholder={l.toUpperCase()} className={inputClass} />
+                  ))}
+                </div>
+                <div className="mt-2 flex gap-3 text-xs">
+                  <button type="button" onClick={() => moveItem(i, i - 1)} className="hover:underline">↑ {t.up}</button>
+                  <button type="button" onClick={() => moveItem(i, i + 1)} className="hover:underline">↓ {t.down}</button>
+                  <button type="button" onClick={() => setDock((d) => ({ ...d, items: d.items.filter((_, j) => j !== i) }))} className="ml-auto text-red-700 hover:underline dark:text-red-300">{t.remove}</button>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {dock.items.length < 8 && (
+              <button type="button" onClick={() => setDock((d) => ({ ...d, items: [...d.items, { href: "/", icon: "star", label: { pl: "", en: "", it: "" } }] }))} className="rounded-md border border-black/10 px-3 py-2 text-sm dark:border-white/15">+ {t.dockAdd}</button>
+            )}
+            <button type="button" disabled={pending} onClick={() => save("float_dock", { ...dock, items: dock.items.filter((x) => x.href.startsWith("/")) }, t.dock)} className={btnPrimary}>{t.dockSave}</button>
           </div>
         </Card>
       </div>

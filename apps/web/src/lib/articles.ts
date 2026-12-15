@@ -24,6 +24,12 @@ export function coverOf(a: Pick<Article, "slug" | "cover">): StaticImageData | s
   return a.cover;
 }
 
+/** Reading time in minutes (about 220 words a minute). */
+export function minutesOf(a: Pick<Article, "body" | "excerpt">, locale: string) {
+  const words = tr(a.body, locale).split(/\s+/).filter(Boolean).length + tr(a.excerpt, locale).split(/\s+/).length;
+  return Math.max(2, Math.round(words / 220));
+}
+
 export async function listArticles(limit = 60): Promise<Article[]> {
   try {
     const { data, error } = await createPublicClient()

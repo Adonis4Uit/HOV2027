@@ -197,6 +197,11 @@ html:not(.js) .hov-draw { stroke-dashoffset: 0; }
 .hov-orbit-g { animation: hov-spin 30s linear infinite; transform-origin: 0 0; transform-box: view-box; }
 @media (prefers-reduced-motion: reduce) { .hov-orbit-g { animation: none !important; } }
 
+@keyframes hov-sheet-up { from { transform: translateY(100%); } }
+/* Floating dock: above the phone bottom bar when there is one. */
+.hov-dock { bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
+html[data-bottombar] .hov-dock { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+@media (min-width: 768px) { html[data-bottombar] .hov-dock { bottom: 1.5rem; } .hov-dock { bottom: 1.5rem; } }
 /* Room for the phone bottom bar (BottomBar sets data-bottombar on <html>). */
 @media (max-width: 767px) {
   html[data-bottombar] body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }

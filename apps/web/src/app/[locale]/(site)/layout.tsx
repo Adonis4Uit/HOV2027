@@ -5,6 +5,7 @@ import { BottomBar } from "@/components/layout/BottomBar";
 import { ServiceWorker } from "@/components/layout/InstallApp";
 import { MaintenanceGate } from "@/components/layout/MaintenanceGate";
 import { NavMotion } from "@/components/layout/NavMotion";
+import { FloatDock } from "@/components/layout/FloatDock";
 import { RefCapture } from "@/components/layout/RefCapture";
 import { BagProvider } from "@/components/bag/BagProvider";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -22,7 +23,7 @@ import { SiteUiProvider } from "@/components/ui/SiteUi";
 export default async function SiteLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, settings, oracle, tm, emblems] = await Promise.all([getTranslations("Nav"), getSettings(), getOracle(), getTranslations("Maintenance"), getEmblemOverrides()]);
+  const [t, settings, oracle, tm, emblems, td] = await Promise.all([getTranslations("Nav"), getSettings(), getOracle(), getTranslations("Maintenance"), getEmblemOverrides(), getTranslations("Dock")]);
   const note = settings.announcement.enabled ? settings.announcement[locale as "en" | "pl" | "it"] : "";
   return (
     <SiteUiProvider value={{ zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems }}>
@@ -49,6 +50,7 @@ export default async function SiteLayout({ children, params }: { children: React
       <ServiceWorker />
       <RefCapture />
       <BlockedGate />
+      <FloatDock dock={settings.floatDock} labels={{ top: td("top"), menu: td("menu"), close: td("close") }} />
     </BagProvider>
     </OracleProvider>
     </SiteUiProvider>

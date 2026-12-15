@@ -74,7 +74,7 @@ export function Markdown({ source, className }: { source: string; className?: st
         }
         if (b.startsWith("^ ")) return <p key={k} className="mt-6 font-display text-[1.45em] leading-snug">{inline(b.slice(2), k)}</p>;
         if (b.startsWith("### ")) return <h3 key={k} className="mt-10 font-display text-2xl leading-snug">{inline(b.slice(4), k)}</h3>;
-        if (b.startsWith("## ")) return <h2 key={k} className="mt-14 font-display text-3xl leading-tight md:text-4xl">{inline(b.slice(3), k)}</h2>;
+        if (b.startsWith("## ")) return <h2 key={k} id={headingId(b.slice(3))} className="mt-14 scroll-mt-28 font-display text-3xl leading-tight md:text-4xl">{inline(b.slice(3), k)}</h2>;
         if (b.startsWith("> ")) return <blockquote key={k} className="my-10 border-l-2 border-gold pl-6 font-display text-2xl leading-snug italic">{inline(b.replace(/^> ?/gm, ""), k)}</blockquote>;
         if (lines.every((l) => /^[-*] /.test(l)))
           return (
@@ -102,4 +102,20 @@ export function Markdown({ source, className }: { source: string; className?: st
 export function readingStats(source: string) {
   const words = source.replace(/!\[[^\]]*\]\([^)]*\)/g, "").split(/\s+/).filter((w) => /\w/.test(w)).length;
   return { words, minutes: Math.max(1, Math.round(words / 220)) };
+}
+
+/** Anchor id of a "## heading", shared with the article's table of contents. */
+export function headingId(text: string) {
+  return (
+    "h-" +
+    text
+      .toLowerCase()
+      .replace(/[*_`[\]()]/g, "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/ł/g, "l")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 60)
+  );
 }

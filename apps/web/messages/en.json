@@ -601,7 +601,110 @@
       "Sourcing": "Sourcing"
     },
     "read": "Read the story",
-    "more": "More from the Journal"
+    "more": "More from the Journal",
+    "search": "Search the Journal",
+    "all": "All",
+    "minutes": "{n} min read",
+    "latest": "Latest",
+    "calendarKicker": "Editorial calendar",
+    "calendarTitle": "The next Venus ingresses",
+    "calendarLead": "Every time Venus changes sign the wardrobe changes mood. Here is what is coming, and what to wear for it.",
+    "wear": "Wear",
+    "guidesKicker": "House guides",
+    "guidesTitle": "Everything you need to know",
+    "glossaryTitle": "Glossary A–Z",
+    "glossaryLead": "The words of couture and of the sky, in plain language.",
+    "sizeTitle": "Vintage size guide",
+    "sizeLead": "Vintage sizes run small: always check the measurements on the piece. Here is how labels compare.",
+    "sizeNote": "Measurements in cm. Vintage before 1980 often runs one size smaller than today.",
+    "careTitle": "Caring for vintage",
+    "care": [
+      "Air pieces after wearing, never wash after one evening.",
+      "Silk and wool: cold hand wash or a specialist cleaner.",
+      "Store on padded hangers; fold knits, never hang them.",
+      "Cedar against moths, tissue against creases.",
+      "Leather: a balm twice a year, away from radiators."
+    ],
+    "guideLinks": "Read more",
+    "toc": "In this story",
+    "share": "Share",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "prev": "Previous story",
+    "next": "Next story",
+    "nlTitle": "Letters from Venus",
+    "nlLead": "A short letter at every Venus ingress: new 1 of 1 pieces and the mood to wear.",
+    "related": "Pieces in the mood of this story",
+    "noResults": "Nothing found. Try another word.",
+    "bust": "Bust",
+    "waist": "Waist",
+    "hips": "Hips",
+    "glossary": [
+      [
+        "Atelier",
+        "The workshop where couture pieces are cut and sewn by hand."
+      ],
+      [
+        "Ascendant",
+        "The sign rising on the horizon at your birth: the first impression you give."
+      ],
+      [
+        "Bias cut",
+        "Fabric cut at 45°: it flows and clings like water."
+      ],
+      [
+        "Couture",
+        "Made to measure, by hand, in a house's own workshop."
+      ],
+      [
+        "Deadstock",
+        "Old fabric or pieces never sold or worn."
+      ],
+      [
+        "Dignity",
+        "How comfortable a planet is in a sign: domicile, exaltation, detriment, fall."
+      ],
+      [
+        "Element",
+        "Fire, earth, air or water: the temperament of a sign."
+      ],
+      [
+        "Ingress",
+        "The moment a planet enters a new sign."
+      ],
+      [
+        "Lamé",
+        "Fabric woven with metallic threads."
+      ],
+      [
+        "Modality",
+        "Cardinal, fixed or mutable: how a sign moves."
+      ],
+      [
+        "1 of 1",
+        "A single piece: when it is gone, it does not return."
+      ],
+      [
+        "Pret-à-porter",
+        "Ready to wear, made in standard sizes."
+      ],
+      [
+        "Retrograde",
+        "When a planet seems to move backwards in the sky."
+      ],
+      [
+        "Selvedge",
+        "The finished edge of a fabric, often with the mill's name."
+      ],
+      [
+        "Transit",
+        "Where a planet is now, compared with your chart."
+      ],
+      [
+        "Venus",
+        "The planet of taste, love and what you want to wear."
+      ]
+    ]
   },
   "Drops": {
     "metaTitle": "Venus Transit Drops",
@@ -2059,5 +2162,10 @@
     "wheelHint": "Hover a sign to see how it meets this Venus",
     "gifts": "Find a gift for this Venus",
     "scanner": "Scan your wardrobe"
+  },
+  "Dock": {
+    "top": "Back to the top",
+    "menu": "Open the Venus menu",
+    "close": "Close the menu"
   }
 }
