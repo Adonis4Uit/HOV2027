@@ -101,13 +101,19 @@ the Devil of decks 1–2, Wheel and Sun of deck 4, Sun of deck 5).
   capsule wardrobe, metals/stones, wear/avoid/care, fabric atelier (flipping swatches with CSS textures
   `.hov-fab-*` in globals.css), 3D sky. Messages namespace `Dossier`.
 - **Transit bar** (`components/home/TransitBar.tsx`): one compact line on phones (sign, next glyph, short timer).
-- **Resend**: `create-domain` failed ("houseofvenus.pl registered to another team"). Waiting for the owner's
-  OK for a domain claim (TXT record in Hostinger DNS), then DKIM/SPF + API key for Supabase SMTP.
+- **Resend**: domain houseofvenus.pl claimed into the owner's Resend account (domain id
+  `08ad1ea2-4858-44c8-b678-d2f9459fe784`, region eu-west-1). Hostinger DNS: TXT `resend-domain-verification` at @,
+  new DKIM at `resend._domainkey` (old one replaced), CNAME `rsend` → `send.forge.rmta.net`; `send` MX/SPF were
+  already there. Verification started; check with Resend `get-domain`. Next: the owner creates an API key in
+  Resend and pastes it into Supabase › Auth › SMTP (host smtp.resend.com, port 465, user `resend`,
+  sender `hello@houseofvenus.pl`).
+- **Product gallery** (`components/shop/ProductGallery.tsx`): photo counter top right, thumbnails under the
+  swipe on phones, zoom button, focus-pull transition (`.hov-photo-in`). "1 of 1" badge = unique piece (✦).
 
 ## Next (owner's requests, in order)
 1. Owner: paste the Supabase e-mail templates (Admin › E-mails) and set SMTP (Brevo); real NIP/REGON in Settings.
 2. **Users**: block / newsletter flag still to do. **Shop management** upgrade (bulk status/sale, stock views, low-photo warnings).
-3. Resend domain claim + SMTP (see above). Optional: scanner v2 with an AI vision call (key in Hostinger env).
+3. Resend SMTP key into Supabase (owner). Optional: scanner v2 with an AI vision call (key in Hostinger env).
 4. Calculator: Mars/Mercury placements in `@hov/astro` chart to extend the dossier; saved-chart picker in Gift finder.
 5. **Venus personal across the site**: "for you" badges/sorting in shop from `profiles.venus_sign`.
 6. More home interactions (e.g. DropFeature/Journal motion), mobile polish pass on every page, Atelier content
