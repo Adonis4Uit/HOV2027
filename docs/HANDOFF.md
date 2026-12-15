@@ -125,8 +125,10 @@ the Devil of decks 1–2, Wheel and Sun of deck 4, Sun of deck 5).
   Admin › E-mails rewritten: live preview per language/design/device, subject per language, design per e-mail or all,
   on/off per house e-mail, test send to me, Connection card (paste keys), send log. Old static templates removed.
   Pipeline tested (welcome → function → log "no_resend_key").
-  Resend: restricted sending key "hov-mail (Supabase function, sending only)" id `56b1966a-…` created; **not yet
-  stored in Vault** (the Supabase tool waited for the owner's confirmation).
+  Resend: restricted sending key "hov-mail (Supabase function, sending only)" id `56b1966a-…`, stored in Vault
+  `resend_api_key`. Tested live: welcome (DB trigger path) and recovery/invite/signup (hook path, signed like Supabase
+  with a placeholder `send_email_hook_secret` in Vault) all delivered, right languages; `/api/auth/callback` and
+  `/api/auth/confirm` redirect on houseofvenus.pl (0.0.0.0 bug gone). Debug function `hov-echo` retired (410).
 - **Mobile**: `components/layout/NavMotion.tsx` (gold loading line; pages slide in from the side, tab order aware,
   `html[data-navdir]` + `.hov-page` in globals.css); BottomBar with one gliding indicator, press feedback.
 - **Mars + Mercury**: `@hov/astro` `computeChart` returns `mercury`, `mars` (tests); dossier section "How you move, how you
@@ -141,8 +143,8 @@ the Devil of decks 1–2, Wheel and Sun of deck 4, Sun of deck 5).
 
 ## Owner steps still open
 1. Supabase › Authentication › Hooks › Send Email hook → HTTPS →
-   `https://kwtphyuywrnlxulanqsd.supabase.co/functions/v1/hov-mail` → Generate secret → paste it in Admin › E-mails › Connection.
-2. Resend key into Admin › E-mails › Connection (or confirm the Supabase tool prompt so Claude stores it).
+   `https://kwtphyuywrnlxulanqsd.supabase.co/functions/v1/hov-mail` → Generate secret → paste it in Admin › E-mails › Connection
+   (it replaces the placeholder). Until then real resets/sign-ups still use Supabase SMTP + old templates.
 3. Confirm the pending migration `user_flags_block_newsletter` (or let Claude re-run it).
 
 ## Next (owner's requests, in order)
