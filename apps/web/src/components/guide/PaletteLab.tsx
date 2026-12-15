@@ -23,13 +23,13 @@ export function PaletteLab({ colors, roles, items, labels }: { colors: string[];
   };
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
-      <div className="flex h-[340px] gap-2 md:h-[420px]">
+      <div className="flex h-[460px] flex-col gap-2 sm:h-[340px] sm:flex-row md:h-[420px]">
         {colors.map((c, i) => (
           <button
             key={c}
             type="button"
             onClick={() => copy(c)}
-            className="group relative flex-1 overflow-hidden transition-[flex-grow] duration-700 ease-[var(--hov-ease)] hover:grow-[2.2]"
+            className="group relative min-h-[92px] flex-1 overflow-hidden transition-[flex-grow] duration-700 ease-[var(--hov-ease)] hover:grow-[2.2] sm:min-h-0 sm:min-w-[96px]"
             style={{ background: c, color: ink(c), flexGrow: [6, 3, 1.6][i] }}
           >
             <span className="absolute inset-0 bg-[linear-gradient(120deg,transparent_30%,rgba(255,255,255,0.18)_50%,transparent_70%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />

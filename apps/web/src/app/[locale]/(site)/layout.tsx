@@ -5,7 +5,9 @@ import { BottomBar } from "@/components/layout/BottomBar";
 import { ServiceWorker } from "@/components/layout/InstallApp";
 import { MaintenanceGate } from "@/components/layout/MaintenanceGate";
 import { NavMotion } from "@/components/layout/NavMotion";
+import { ScrollHints } from "@/components/layout/ScrollHints";
 import { FloatDock } from "@/components/layout/FloatDock";
+import { InstallPrompt } from "@/components/layout/InstallPrompt";
 import { RefCapture } from "@/components/layout/RefCapture";
 import { BagProvider } from "@/components/bag/BagProvider";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -37,6 +39,7 @@ export default async function SiteLayout({ children, params }: { children: React
       )}
       <SmoothScroll />
       <NavMotion />
+      <ScrollHints />
       <Intro />
       <MotionRoot viewLabel={t("view")} />
       {note && (
@@ -50,6 +53,7 @@ export default async function SiteLayout({ children, params }: { children: React
       <ServiceWorker />
       <RefCapture />
       <BlockedGate />
+      {settings.floatDock.install && <InstallPrompt />}
       <FloatDock dock={settings.floatDock} labels={{ top: td("top"), menu: td("menu"), close: td("close") }} />
     </BagProvider>
     </OracleProvider>

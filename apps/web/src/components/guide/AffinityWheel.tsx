@@ -22,6 +22,7 @@ export function AffinityWheel({ sign, harmony, complement, opposite, names, labe
   const color: Record<Rel, string> = { self: "#C9A46A", harmony: "#C9A46A", complement: "#9AA5B8", magnetic: "#9B3A5E", other: "transparent" };
   const h = hover ? rel(hover) : null;
   return (
+    <>
     <div className="relative mx-auto w-full max-w-[520px]">
       <svg viewBox="0 0 500 500" className="w-full overflow-visible">
         <circle cx={C} cy={C} r={R} fill="none" stroke="currentColor" strokeOpacity={0.12} />
@@ -37,7 +38,7 @@ export function AffinityWheel({ sign, harmony, complement, opposite, names, labe
         })}
         <text x={C} y={C - 8} textAnchor="middle" className="fill-current font-display" style={{ fontSize: 28 }}>{names[hover ?? sign]}</text>
         <text x={C} y={C + 22} textAnchor="middle" className="fill-current" style={{ fontSize: 10, letterSpacing: 3, opacity: 0.6, textTransform: "uppercase" }}>
-          {h === "harmony" ? labels.harmony : h === "complement" ? labels.complement : h === "magnetic" ? labels.magnetic : hover && hover !== sign ? "·" : labels.hint}
+          {h === "harmony" ? labels.harmony.split(":")[0] : h === "complement" ? labels.complement.split(":")[0] : h === "magnetic" ? labels.magnetic.split(":")[0] : ""}
         </text>
       </svg>
       {SIGNS.map((s) => {
@@ -49,10 +50,14 @@ export function AffinityWheel({ sign, harmony, complement, opposite, names, labe
             key={s}
             type="button"
             onMouseEnter={() => setHover(s)}
-            onMouseLeave={() => setHover(null)}
+            onMouseLeave={() => window.matchMedia("(hover: hover)").matches && setHover(null)}
             onFocus={() => setHover(s)}
             onBlur={() => setHover(null)}
-            onClick={() => s !== sign && router.push(`/venus/${s}`)}
+            onClick={() => {
+              // Touch screens have no hover: the first tap shows the bond, the second opens the sign.
+              if (hover !== s && window.matchMedia("(hover: none)").matches) return setHover(s);
+              if (s !== sign) router.push(`/venus/${s}`);
+            }}
             aria-label={names[s]}
             className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-500 hover:scale-125"
             style={{ left: `${(p.x / 500) * 100}%`, top: `${(p.y / 500) * 100}%`, width: big ? "17%" : "11%", opacity: r === "other" ? 0.35 : 1, filter: big ? "drop-shadow(0 0 18px rgba(201,164,106,.6))" : undefined }}
@@ -63,5 +68,7 @@ export function AffinityWheel({ sign, harmony, complement, opposite, names, labe
         );
       })}
     </div>
+    <p className="mt-4 text-center text-[10px] tracking-[0.24em] text-muted uppercase">{labels.hint}</p>
+    </>
   );
 }

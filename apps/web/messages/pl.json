@@ -479,7 +479,8 @@
       "zoom": "Powiększ",
       "saleLabel": "Cena specjalna",
       "saleEnds": "koniec za",
-      "saleFrom": "od"
+      "saleFrom": "od",
+      "photoOf": "z"
     },
     "closed": {
       "kicker": "Butik",
@@ -2167,5 +2168,18 @@
     "top": "Wróć na górę",
     "menu": "Otwórz menu Wenus",
     "close": "Zamknij menu"
+  },
+  "Install": {
+    "lead": "Zainstaluj aplikację: jedno dotknięcie z ekranu głównego.",
+    "benefits": [
+      "Otwiera się na pełnym ekranie, jak prawdziwa aplikacja",
+      "Dropy i tranzyty Wenus w zasięgu ręki",
+      "Paszport i czytania zawsze przy tobie"
+    ],
+    "install": "Zainstaluj House of Venus",
+    "later": "Nie teraz",
+    "ios1": "Dotknij „Udostępnij” na pasku Safari",
+    "ios2": "Wybierz „Do ekranu początkowego”",
+    "ios3": "Otwórz House of Venus z ekranu głównego"
   }
 }

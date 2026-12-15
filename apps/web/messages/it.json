@@ -479,7 +479,8 @@
       "zoom": "Ingrandisci",
       "saleLabel": "Prezzo speciale",
       "saleEnds": "finisce tra",
-      "saleFrom": "dal"
+      "saleFrom": "dal",
+      "photoOf": "di"
     },
     "closed": {
       "kicker": "La boutique",
@@ -2167,5 +2168,18 @@
     "top": "Torna su",
     "menu": "Apri il menu di Venere",
     "close": "Chiudi il menu"
+  },
+  "Install": {
+    "lead": "Installa l'app: a un tocco dalla schermata Home.",
+    "benefits": [
+      "Si apre a tutto schermo, come un'app vera",
+      "Drop e transiti di Venere a colpo d'occhio",
+      "Passaporto e letture sempre con te"
+    ],
+    "install": "Installa House of Venus",
+    "later": "Non ora",
+    "ios1": "Tocca Condividi nella barra di Safari",
+    "ios2": "Scegli “Aggiungi alla schermata Home”",
+    "ios3": "Apri House of Venus dalla schermata Home"
   }
 }

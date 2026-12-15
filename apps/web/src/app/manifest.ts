@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
     name: "House of Venus",
-    short_name: "Venus",
+    short_name: "House of Venus",
     description: "Vintage & couture chosen by your Venus. Astrology, tarot, Destiny Matrix.",
     start_url: "/?source=app",
     scope: "/",
@@ -23,6 +23,8 @@ export default function manifest(): MetadataRoute.Manifest {
       { name: "Shop", url: "/shop?source=app", icons: [{ src: "/brand/icon-192.png", sizes: "192x192" }] },
       { name: "Astrology", url: "/astrology?source=app", icons: [{ src: "/brand/icon-192.png", sizes: "192x192" }] },
       { name: "Venus calculator", url: "/calculator?source=app", icons: [{ src: "/brand/icon-192.png", sizes: "192x192" }] },
+      { name: "Journal", url: "/journal?source=app", icons: [{ src: "/brand/icon-192.png", sizes: "192x192" }] },
+      { name: "My account", url: "/account?source=app", icons: [{ src: "/brand/icon-192.png", sizes: "192x192" }] },
     ],
   };
 }

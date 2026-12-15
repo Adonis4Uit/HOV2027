@@ -1,10 +1,22 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
 /** Sticky chapter index under the header: jumps to each part of the sign page and follows the scroll. */
 export function SignChapterNav({ items }: { items: { id: string; label: string }[] }) {
   const [active, setActive] = useState(items[0]?.id ?? "");
+  const list = useRef<HTMLOListElement>(null);
+  const [edge, setEdge] = useState({ l: false, r: true });
+  const onScroll = () => {
+    const el = list.current;
+    if (el) setEdge({ l: el.scrollLeft > 8, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 8 });
+  };
+  // Keep the active chapter in view on phones.
+  useEffect(() => {
+    const el = list.current?.querySelector<HTMLElement>(`[data-id="${active}"]`);
+    el?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }, [active]);
+  useEffect(onScroll, []);
   useEffect(() => {
     const els = items.map((i) => document.getElementById(i.id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
@@ -18,10 +30,14 @@ export function SignChapterNav({ items }: { items: { id: string; label: string }
     return () => io.disconnect();
   }, [items]);
   return (
-    <nav aria-label="chapters" className="sticky top-[var(--hov-header-h,64px)] z-30 border-b border-hairline bg-bg/85 backdrop-blur-xl">
-      <ol className="hov-noscrollbar mx-auto flex max-w-[1440px] gap-1 overflow-x-auto px-4 py-2 md:justify-center">
+    <nav aria-label="chapters" data-no-hint className="sticky top-[var(--hov-header-h,64px)] z-30 border-b border-hairline bg-bg/95 backdrop-blur-xl">
+      <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-bg to-transparent transition-opacity md:hidden", edge.l ? "opacity-100" : "opacity-0")} />
+      <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 right-0 z-10 flex w-14 items-center justify-end bg-gradient-to-l from-bg via-bg/80 to-transparent pr-2 text-gold transition-opacity md:hidden", edge.r ? "opacity-100" : "opacity-0")}>
+        <span className="animate-[hov-nudge_1.6s_ease-in-out_infinite]">›</span>
+      </span>
+      <ol ref={list} onScroll={onScroll} className="hov-noscrollbar mx-auto flex max-w-[1440px] gap-1 overflow-x-auto px-4 py-2 md:justify-center" data-lenis-prevent>
         {items.map((it, i) => (
-          <li key={it.id} className="shrink-0">
+          <li key={it.id} data-id={it.id} className="shrink-0">
             <a
               href={`#${it.id}`}
               onClick={(e) => {

@@ -12,7 +12,7 @@ const url = (s: Src) => (typeof s === "string" ? s : s.src);
  * Product photos: on desktop a large frame that zooms where the pointer is, with thumbnails beside it;
  * on phones a swipe strip with dots. Any photo opens full screen (pinch, double tap, arrows).
  */
-export function ProductGallery(props: { images: Src[]; alt: string; badge: string; zoomLabel: string }) {
+export function ProductGallery(props: { images: Src[]; alt: string; badge: string; zoomLabel: string; of?: string; sold?: boolean }) {
   return (
     <LightboxProvider>
       <Gallery {...props} />
@@ -20,13 +20,21 @@ export function ProductGallery(props: { images: Src[]; alt: string; badge: strin
   );
 }
 
-function Gallery({ images, alt, badge, zoomLabel }: { images: Src[]; alt: string; badge: string; zoomLabel: string }) {
+/** A small photo that falls back to the original file if the optimizer cannot serve it. */
+function Thumb({ src, sizes, className }: { src: Src; sizes: string; className?: string }) {
+  const [raw, setRaw] = useState(false);
+  return <Image src={src} alt="" fill sizes={sizes} unoptimized={raw} onError={() => setRaw(true)} placeholder={typeof src === "string" ? "empty" : "blur"} className={className} />;
+}
+
+function Gallery({ images, alt, badge, zoomLabel, of = "of", sold }: { images: Src[]; alt: string; badge: string; zoomLabel: string; of?: string; sold?: boolean }) {
   const open = useLightbox();
   const [i, setI] = useState(0);
   const [lens, setLens] = useState<{ x: number; y: number } | null>(null);
   const strip = useRef<HTMLDivElement>(null);
   const all = images.map(url);
   const cur = images[i] ?? images[0]!;
+  // One label, top left: the photo counter (1 of 3 → 2 of 3 while swiping), or "Sold".
+  const counter = sold ? badge : `${i + 1} ${of} ${images.length}`;
 
   const onScroll = () => {
     const el = strip.current;
@@ -55,14 +63,9 @@ function Gallery({ images, alt, badge, zoomLabel }: { images: Src[]; alt: string
               </button>
             ))}
           </div>
-          <span className="pointer-events-none absolute top-4 left-4 flex items-center gap-1.5 bg-bg/90 px-3 py-1.5 font-mono text-[10px] tracking-[0.24em] text-ink uppercase">
-            <span aria-hidden className="text-gold">✦</span>{badge}
+          <span key={counter} className="pointer-events-none absolute top-4 left-4 flex animate-[hov-swap-in_0.4s_both] items-center gap-1.5 bg-bg/90 px-3 py-1.5 font-mono text-[10px] tracking-[0.24em] text-ink tabular-nums uppercase">
+            <span aria-hidden className="text-gold">✦</span>{counter}
           </span>
-          {images.length > 1 && (
-            <span className="pointer-events-none absolute top-4 right-4 rounded-full bg-black/45 px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-white tabular-nums backdrop-blur">
-              {i + 1} / {images.length}
-            </span>
-          )}
           {images.length > 1 && (
             <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center gap-1.5">
               {images.map((_, k) => (
@@ -84,7 +87,7 @@ function Gallery({ images, alt, badge, zoomLabel }: { images: Src[]; alt: string
                 aria-label={`${k + 1} / ${images.length}`}
                 className={cn("relative aspect-[3/4] w-16 shrink-0 overflow-hidden bg-[#0C0B0D] transition-all duration-500", k === i ? "opacity-100 ring-1 ring-gold ring-offset-2 ring-offset-bg" : "opacity-50")}
               >
-                <Image src={src} alt="" fill sizes="64px" placeholder={typeof src === "string" ? "empty" : "blur"} className={cn("object-cover transition-transform duration-700", k === i && "scale-110")} />
+                <Thumb src={src} sizes="128px" className={cn("object-cover transition-transform duration-700", k === i && "scale-110")} />
               </button>
             ))}
           </div>
@@ -105,7 +108,7 @@ function Gallery({ images, alt, badge, zoomLabel }: { images: Src[]; alt: string
                 className={cn("relative aspect-[3/4] w-full shrink-0 overflow-hidden bg-[#0C0B0D] transition", k === i ? "opacity-100 outline outline-1 outline-offset-2 outline-gold" : "opacity-55 hover:opacity-100")}
                 aria-label={`${k + 1}`}
               >
-                <Image src={src} alt="" fill sizes="80px" placeholder={typeof src === "string" ? "empty" : "blur"} className="object-cover" />
+                <Thumb src={src} sizes="160px" className="object-cover" />
               </button>
             ))}
           </div>
@@ -131,15 +134,10 @@ function Gallery({ images, alt, badge, zoomLabel }: { images: Src[]; alt: string
             style={lens ? { transformOrigin: `${lens.x}% ${lens.y}%` } : undefined}
             className={cn("hov-photo-in object-cover transition-transform duration-500 ease-out", lens ? "scale-[2.1]" : "scale-100")}
           />
-          <span className="absolute top-4 left-4 flex items-center gap-1.5 bg-bg/90 px-3 py-1.5 font-mono text-[10px] tracking-[0.24em] text-ink uppercase"><span aria-hidden className="text-gold">✦</span>{badge}</span>
+          <span key={counter} className="absolute top-4 left-4 flex animate-[hov-swap-in_0.4s_both] items-center gap-1.5 bg-bg/90 px-3 py-1.5 font-mono text-[10px] tracking-[0.24em] text-ink tabular-nums uppercase"><span aria-hidden className="text-gold">✦</span>{counter}</span>
           <span className="absolute right-4 bottom-4 flex items-center gap-2 bg-black/45 px-3 py-2 font-mono text-[10px] tracking-[0.2em] text-white uppercase opacity-0 backdrop-blur transition group-hover:opacity-100">
             <Icon name="search" className="h-3.5 w-3.5" /> {zoomLabel}
           </span>
-          {images.length > 1 && (
-            <span className="absolute top-4 right-4 rounded-full bg-black/45 px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-white backdrop-blur">
-              {String(i + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
-            </span>
-          )}
         </div>
       </div>
     </div>

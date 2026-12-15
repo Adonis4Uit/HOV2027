@@ -73,7 +73,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
       <article className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-12 px-6 pt-8">
         <div className="col-span-12 lg:col-span-7">
           {gallery.length ? (
-            <ProductGallery images={gallery} alt={p.title} badge={p.sold ? t("sold") : t("oneOfOne")} zoomLabel={t("product.zoom")} />
+            <ProductGallery images={gallery} alt={p.title} badge={p.sold ? t("sold") : t("oneOfOne")} sold={p.sold} of={t("product.photoOf")} zoomLabel={t("product.zoom")} />
           ) : (
             <div className="relative overflow-hidden" data-reveal="curtain">
               <Placeholder tone={p.tone} className="aspect-[3/4]">

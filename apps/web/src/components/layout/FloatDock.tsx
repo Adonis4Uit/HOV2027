@@ -41,7 +41,6 @@ export function FloatDock({ dock, labels }: { dock: Dock; labels: { top: string;
   if (!dock.top && !dock.orbit) return null;
   const showTop = dock.top && p > 0.06;
   const n = dock.items.length;
-  const R = Math.max(118, n * 27);
   const C = 2 * Math.PI * 19;
 
   return (
@@ -66,22 +65,26 @@ export function FloatDock({ dock, labels }: { dock: Dock; labels: { top: string;
           <div className="pointer-events-auto relative h-14 w-14">
             {/* The spheres, on a quarter circle from the left to straight up. */}
             {dock.items.map((it, i) => {
-              const a = Math.PI + (n === 1 ? Math.PI / 4 : (i / (n - 1)) * (Math.PI / 2));
-              const x = Math.cos(a) * R;
-              const y = Math.sin(a) * R;
+              // A chain of planets rising above the orb on a gentle curve; labels always on the left.
+              const step = 54;
+              const y = -(i + 1) * step - 6;
+              const x = -Math.sin(((i + 1) / (n + 1)) * Math.PI) * 34;
               return (
                 <Link
                   key={`${it.href}-${i}`}
                   href={it.href}
                   tabIndex={open ? 0 : -1}
                   aria-hidden={!open}
-                  className={cn("group absolute top-1/2 left-1/2 -mt-6 -ml-6 flex h-12 w-12 items-center justify-center rounded-full transition-all ease-[cubic-bezier(.2,.9,.25,1.25)]", open ? "opacity-100" : "pointer-events-none opacity-0")}
-                  style={{ transform: open ? `translate(${x}px, ${y}px) scale(1)` : "translate(0,0) scale(0.3)", transitionDuration: "650ms", transitionDelay: open ? `${i * 55}ms` : `${(n - i) * 30}ms` }}
+                  className={cn("group absolute top-1/2 left-1/2 -mt-[22px] -ml-[22px] flex h-11 w-11 items-center justify-center rounded-full transition-all ease-[cubic-bezier(.2,.9,.25,1.25)]", open ? "opacity-100" : "pointer-events-none opacity-0")}
+                  style={{ transform: open ? `translate(${x}px, ${y}px) scale(1)` : "translate(0,0) scale(0.3)", transitionDuration: "600ms", transitionDelay: open ? `${i * 50}ms` : `${(n - i) * 25}ms` }}
                 >
-                  <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_32%_28%,#F3E3BC,#C9A46A_38%,#6E2340_100%)] shadow-[0_12px_30px_-8px_rgba(110,35,64,0.7),inset_0_-6px_12px_rgba(0,0,0,0.25)] transition-transform duration-500 group-hover:scale-110" />
+                  <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_32%_28%,#F3E3BC,#C9A46A_40%,#6E2340_100%)] shadow-[0_10px_24px_-8px_rgba(110,35,64,0.7),inset_0_-5px_10px_rgba(0,0,0,0.25)] transition-transform duration-500 group-hover:scale-110" />
                   <span className="absolute inset-[3px] rounded-full border border-white/25" />
-                  <Icon name={(it.icon as IconName) || "star"} className="relative h-5 w-5 text-[#0C0B0D]" />
-                  <span className="pointer-events-none absolute top-1/2 right-[calc(100%+10px)] -translate-y-1/2 rounded-full bg-[#0C0B0D]/90 px-3 py-1.5 text-[10px] tracking-[0.2em] whitespace-nowrap text-[#EDE6DA] uppercase opacity-100 backdrop-blur md:opacity-0 md:transition-opacity md:group-hover:opacity-100">
+                  <Icon name={(it.icon as IconName) || "star"} className="relative h-[18px] w-[18px] text-[#0C0B0D]" />
+                  <span
+                    className={cn("pointer-events-none absolute top-1/2 right-[calc(100%+8px)] -translate-y-1/2 rounded-full bg-[#0C0B0D]/90 px-2.5 py-1 text-[9px] tracking-[0.18em] whitespace-nowrap text-[#EDE6DA] uppercase shadow-lg backdrop-blur transition-all duration-500", open ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0")}
+                    style={{ transitionDelay: open ? `${180 + i * 50}ms` : "0ms" }}
+                  >
                     {it.label[locale] || it.label.en}
                   </span>
                 </Link>

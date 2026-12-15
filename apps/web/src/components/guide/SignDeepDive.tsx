@@ -11,6 +11,7 @@ import { getSettings } from "@/lib/settings";
 import { PALETTES } from "@/lib/style";
 import { ARCANA, pickLang } from "@/lib/tarot";
 import { upcomingIngresses, venusNow } from "@/lib/transit";
+import { AffinityWheel } from "./AffinityWheel";
 import { YourVenusBanner } from "./YourVenusBanner";
 
 const MODALITY: Record<Sign, "cardinal" | "fixed" | "mutable"> = {
@@ -34,6 +35,7 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
   const ts = await getTranslations("Signs");
   const tStyle = await getTranslations("Style");
   const tc = await getTranslations("Calculator");
+  const tPage = await getTranslations("SignPage");
   const fmt = await getFormatter();
   const { sections } = await getSettings();
   const lang = pickLang(locale);
@@ -61,7 +63,7 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
         <YourVenusBanner
           sign={sign}
           names={names}
-          labels={{ yours: t("yourVenus"), yoursText: t("yourVenusText"), other: t("otherVenus"), otherCta: t("otherVenusCta"), guest: t("guestVenus"), guestCta: t("guestVenusCta"), profile: t("profile") }}
+          labels={{ yours: t("yourVenus"), yoursText: t("yourVenusText"), other: t.raw("otherVenus") as string, otherCta: t("otherVenusCta"), guest: t("guestVenus"), guestCta: t("guestVenusCta"), profile: t("profile") }}
         />
       </div>
 
@@ -116,9 +118,12 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
       </section>
 
       {/* Compatibility */}
-      <section className="mx-auto mt-24 max-w-[1440px] px-6">
+      <section id="affinity" className="mx-auto mt-24 max-w-[1440px] scroll-mt-32 px-6">
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("compatKicker")}</p>
         <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.4rem)] leading-none" data-reveal="mask">{t("compatTitle")}</h2>
+        <div className="mt-10">
+          <AffinityWheel sign={sign} harmony={harmony} complement={complement} opposite={opposite} names={names} labels={{ harmony: t("harmony"), complement: t("complement"), magnetic: t("magnetic"), hint: tPage("wheelHint") }} />
+        </div>
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
           {[
             [t("harmony"), harmony],

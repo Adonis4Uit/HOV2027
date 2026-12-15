@@ -10,6 +10,13 @@ const bodoni = Bodoni_Moda({ subsets: ["latin", "latin-ext"], style: ["normal", 
 const inter = Inter_Tight({ subsets: ["latin", "latin-ext"], variable: "--font-inter-tight", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--font-jetbrains", display: "swap" });
 
+/** The installed app is called "House of Venus" everywhere (home screen, iOS, Android, desktop). */
+export const metadata = {
+  applicationName: "House of Venus",
+  appleWebApp: { capable: true, title: "House of Venus", statusBarStyle: "black-translucent" as const },
+  formatDetection: { telephone: false },
+};
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }

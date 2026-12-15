@@ -479,7 +479,8 @@
       "zoom": "Zoom",
       "saleLabel": "Special price",
       "saleEnds": "ends in",
-      "saleFrom": "from"
+      "saleFrom": "from",
+      "photoOf": "of"
     },
     "closed": {
       "kicker": "The boutique",
@@ -2167,5 +2168,18 @@
     "top": "Back to the top",
     "menu": "Open the Venus menu",
     "close": "Close the menu"
+  },
+  "Install": {
+    "lead": "Install the app: one tap from your home screen.",
+    "benefits": [
+      "Opens full screen, like a native app",
+      "Drops and Venus transits at a glance",
+      "Your passport and readings always with you"
+    ],
+    "install": "Install House of Venus",
+    "later": "Not now",
+    "ios1": "Tap Share in Safari's bar",
+    "ios2": "Choose “Add to Home Screen”",
+    "ios3": "Open House of Venus from your home screen"
   }
 }

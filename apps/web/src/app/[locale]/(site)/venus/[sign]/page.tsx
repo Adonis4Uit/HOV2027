@@ -126,7 +126,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
             </div>
             <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0D] via-transparent to-transparent md:via-[#0C0B0D]/10" />
             {/* The sign's gilded emblem, floating over the seam between text and photo. */}
-            <div aria-hidden className="absolute bottom-[8%] left-0 z-[2] w-[34%] max-w-[230px] -translate-x-1/3 md:bottom-[10%]">
+            <div aria-hidden className="absolute right-5 bottom-5 z-[2] w-[30%] max-w-[230px] md:right-auto md:bottom-[10%] md:left-0 md:w-[34%] md:-translate-x-1/3">
               <div className="absolute inset-[-30%] animate-[hov-spin_60s_linear_infinite] rounded-full border border-dashed border-[#C9A46A]/30" />
               <div className="absolute inset-[-12%] rounded-full bg-[radial-gradient(circle,rgba(201,164,106,0.35),transparent_65%)] blur-xl" />
               <div className="hov-float relative aspect-square">
@@ -229,9 +229,9 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
             hint={tsp("drag")}
             forYou={tShop("forYou")}
             extras={[
-              { href: `/shop?venus=${sign}`, title: tsp("moreCta"), text: tsp("morePieces"), icon: "shop" },
-              { href: "/gifts", title: tsp("gifts"), text: tStyle(`${sign}.signature`), icon: "gift" },
-              { href: "/scanner", title: tsp("scanner"), text: tStyle(`${sign}.fabrics`), icon: "scan" },
+              { href: `/shop?venus=${sign}`, title: tsp("moreCta"), text: tsp("morePieces"), icon: "shop", image: GUIDE_LOOKS[sign] },
+              { href: "/gifts", title: tsp("gifts"), text: tStyle(`${sign}.signature`), icon: "gift", image: GUIDE_STILLS[sign] },
+              { href: "/scanner", title: tsp("scanner"), text: tStyle(`${sign}.fabrics`), icon: "scan", image: VENUS_PORTRAITS[sign] },
             ]}
           />
         </div>
