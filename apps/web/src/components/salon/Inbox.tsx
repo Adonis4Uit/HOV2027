@@ -1,4 +1,5 @@
 "use client";
+import { RichText } from "./RichText";
 import { useFormatter, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
@@ -62,7 +63,7 @@ export function Inbox({ me, initialTo }: { me: string; initialTo: AuthorCard | n
                 <Avatar src={p?.avatar_url} name={p?.display_name ?? "?"} size={40} />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-2 text-sm">{p?.display_name ?? "…"}{unread && <span className="h-2 w-2 rounded-full bg-gold" />}</span>
-                  <span className="block truncate text-xs text-muted">{last.body}</span>
+                  <span className="block truncate text-xs text-muted"><RichText text={last.body} /></span>
                 </span>
               </button>
             </li>
@@ -80,7 +81,7 @@ export function Inbox({ me, initialTo }: { me: string; initialTo: AuthorCard | n
               {chat.map((m) => (
                 <div key={m.id} className={cn("flex", m.sender_id === me ? "justify-end" : "justify-start")}>
                   <p className={cn("max-w-[80%] animate-[hov-fade_.3s_both] rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-line", m.sender_id === me ? "rounded-br-sm bg-ink text-bg" : "rounded-bl-sm bg-surface")}>
-                    {m.body}
+                    <RichText text={m.body} />
                     <span className="mt-1 block text-right font-mono text-[9px] opacity-60">{fmt.dateTime(new Date(m.created_at), { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" })}{m.sender_id === me && m.read_at ? " ✓✓" : ""}</span>
                   </p>
                 </div>

@@ -839,7 +839,7 @@
     "nav": {
       "overview": "Podsumowanie",
       "orders": "Zamówienia",
-      "profile": "Profil astralny",
+      "profile": "Mój profil astralny",
       "readings": "Odczyty",
       "wishlist": "Ulubione",
       "settings": "Ustawienia",
@@ -1420,7 +1420,7 @@
     "admin": "Panel admina",
     "overview": "Moje konto",
     "orders": "Zamówienia",
-    "profile": "Profil astralny",
+    "profile": "Mój profil astralny",
     "readings": "Moje odczyty",
     "wishlist": "Ulubione",
     "matrix": "Moja Matryca",
@@ -2348,7 +2348,7 @@
     "latest": "Najnowsze wątki",
     "members": "Członkowie",
     "newThread": "Nowy wątek",
-    "titlePh": "Jasny tytuł",
+    "titlePh": "Tytuł (albo użyjemy pierwszych słów)",
     "bodyPh": "Napisz…",
     "publish": "Opublikuj",
     "reply": "Odpowiedz",
@@ -2402,7 +2402,21 @@
     "editNames": "Edytuj nazwy",
     "open": "Wejdź",
     "lastIn": "Ostatnio",
-    "search": "Szukaj w Salonie…"
+    "search": "Szukaj w Salonie…",
+    "emoji": "Emoji",
+    "emojiTip": "Wpisz :) :D <3 ;) — zamienią się w emoji. Znaki Domu: :venus: :moon: :leo: :tarot:…",
+    "preview": "Podgląd",
+    "needBody": "Najpierw napisz kilka słów.",
+    "needTitle": "Dodaj tytuł.",
+    "sendError": "Nie udało się wysłać. Sprawdź połączenie i spróbuj ponownie.",
+    "emojiTab": {
+      "house": "House of Venus",
+      "faces": "Twarze",
+      "love": "Miłość",
+      "style": "Styl",
+      "magic": "Niebo i magia",
+      "hands": "Dłonie"
+    }
   },
   "Community": {
     "title": "Moja strona w Salonie",

@@ -839,7 +839,7 @@
     "nav": {
       "overview": "Panoramica",
       "orders": "Ordini",
-      "profile": "Profilo astrale",
+      "profile": "Mio profilo astrale",
       "readings": "Letture",
       "wishlist": "Preferiti",
       "settings": "Impostazioni",
@@ -1420,7 +1420,7 @@
     "admin": "Dashboard admin",
     "overview": "Il mio account",
     "orders": "Ordini",
-    "profile": "Profilo astrale",
+    "profile": "Mio profilo astrale",
     "readings": "Le mie letture",
     "wishlist": "Preferiti",
     "matrix": "La mia Matrice",
@@ -2348,7 +2348,7 @@
     "latest": "Ultime discussioni",
     "members": "Membri",
     "newThread": "Nuova discussione",
-    "titlePh": "Un titolo chiaro",
+    "titlePh": "Titolo (o usiamo le tue prime parole)",
     "bodyPh": "Scrivi…",
     "publish": "Pubblica",
     "reply": "Rispondi",
@@ -2402,7 +2402,21 @@
     "editNames": "Modifica nomi",
     "open": "Entra",
     "lastIn": "Ultima",
-    "search": "Cerca nel Salotto…"
+    "search": "Cerca nel Salotto…",
+    "emoji": "Emoji",
+    "emojiTip": "Scrivi :) :D <3 ;) e diventano emoji. Glifi della Casa: :venere: :luna: :leone: :tarocchi:…",
+    "preview": "Anteprima",
+    "needBody": "Scrivi prima qualche parola.",
+    "needTitle": "Aggiungi un titolo.",
+    "sendError": "Non è partito. Controlla la connessione e riprova.",
+    "emojiTab": {
+      "house": "House of Venus",
+      "faces": "Facce",
+      "love": "Amore",
+      "style": "Stile",
+      "magic": "Cielo e magia",
+      "hands": "Mani"
+    }
   },
   "Community": {
     "title": "La mia pagina nel Salotto",

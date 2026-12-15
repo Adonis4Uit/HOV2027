@@ -51,8 +51,8 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
     }))
     .filter((c) => c.links.length);
   return (
-    <footer className="mt-32 border-t border-hairline">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-14 px-6 py-20">
+    <footer className="mt-12 border-t border-hairline md:mt-12 lg:mt-16">
+      <div className={`mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-12 px-6 ${sections.newsletter ? "pt-0" : "pt-10"} pb-14 sm:pt-10 md:pt-10 md:pb-16 lg:pt-12 lg:pb-20`}>
         <div className="col-span-12 lg:col-span-4">
           {sections.newsletter && (
             <div className="relative isolate -mx-6 overflow-hidden px-6 py-8 sm:mx-0 sm:p-8">

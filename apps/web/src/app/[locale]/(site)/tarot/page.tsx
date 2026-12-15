@@ -30,7 +30,7 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
       <TarotDeck signs={signs} />
 
       {/* How the house reads: three spreads */}
-      <section className="mx-auto max-w-[1440px] px-6 pt-28 pb-10">
+      <section className="mx-auto max-w-[1440px] px-6 pt-28 md:pb-10">
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{tg("kicker")}</p>
         <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{tg("title")}</h2>
         <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">{tg("lead")}</p>

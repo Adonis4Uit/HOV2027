@@ -9,6 +9,7 @@ import { Link } from "@/i18n/navigation";
 import { me, tx, type Category, type Thread } from "@/lib/community";
 import { sectionOn } from "@/lib/settings";
 import { getSiteImages } from "@/lib/site-media";
+import { RichText } from "@/components/salon/RichText";
 
 export const dynamic = "force-dynamic";
 
@@ -76,7 +77,7 @@ export default async function Room({ params }: { params: Promise<{ locale: strin
                   {th.hidden && <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[9px] tracking-[0.14em] text-red-600 uppercase">{t("hidden")}</span>}
                 </span>
                 <span className="mt-1 block font-display text-2xl leading-tight group-hover:text-gold">{th.title}</span>
-                <span className="mt-1 line-clamp-2 block text-sm text-muted">{th.body}</span>
+                <span className="mt-1 line-clamp-2 block text-sm text-muted"><RichText text={th.body} /></span>
                 <span className="mt-3 block text-[11px] text-muted">{th.author?.display_name} · {fmt.relativeTime(new Date(th.last_post_at))}</span>
               </span>
               <span className="relative flex shrink-0 flex-col items-center justify-center rounded-xl border border-hairline bg-bg/80 px-3 backdrop-blur">

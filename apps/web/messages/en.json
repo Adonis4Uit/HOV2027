@@ -190,7 +190,7 @@
     "newsletterTitle": "Letters from Venus, at every transit.",
     "email": "Email address",
     "subscribe": "Subscribe",
-    "newsletterNote": "Drops, new 1 of 1 arrivals and your Venus forecast. No noise.",
+    "newsletterNote": "Drops, new one-of-a-kind pieces and your Venus forecast. No noise.",
     "boutique": "Boutique",
     "shopAll": "All pieces",
     "sold": "The Sold Archive",
@@ -839,7 +839,7 @@
     "nav": {
       "overview": "Overview",
       "orders": "Orders",
-      "profile": "Astral profile",
+      "profile": "My astral profile",
       "readings": "Readings",
       "wishlist": "Wishlist",
       "settings": "Settings",
@@ -1420,7 +1420,7 @@
     "admin": "Admin dashboard",
     "overview": "My account",
     "orders": "Orders",
-    "profile": "Astral profile",
+    "profile": "My astral profile",
     "readings": "My readings",
     "wishlist": "Wishlist",
     "matrix": "My Destiny Matrix",
@@ -2348,7 +2348,7 @@
     "latest": "Latest threads",
     "members": "Members",
     "newThread": "New thread",
-    "titlePh": "A clear title",
+    "titlePh": "Title (or we use your first words)",
     "bodyPh": "Write…",
     "publish": "Publish",
     "reply": "Reply",
@@ -2402,7 +2402,21 @@
     "editNames": "Edit names",
     "open": "Enter",
     "lastIn": "Latest",
-    "search": "Search the Salon…"
+    "search": "Search the Salon…",
+    "emoji": "Emoji",
+    "emojiTip": "Type :) :D <3 ;) and they turn into emoji. House glyphs: :venus: :moon: :leo: :tarot:…",
+    "preview": "Preview",
+    "needBody": "Write a few words first.",
+    "needTitle": "Add a title.",
+    "sendError": "It didn't go through. Check your connection and try again.",
+    "emojiTab": {
+      "house": "House of Venus",
+      "faces": "Faces",
+      "love": "Love",
+      "style": "Style",
+      "magic": "Sky & magic",
+      "hands": "Hands"
+    }
   },
   "Community": {
     "title": "My Salon page",

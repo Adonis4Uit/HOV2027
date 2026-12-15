@@ -63,7 +63,7 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
       </section>
 
       {/* Master numbers and the nine */}
-      <section className="mx-auto max-w-[1440px] px-6 pt-24 pb-10 md:pt-32">
+      <section className="mx-auto max-w-[1440px] px-6 pt-24 md:pt-32 md:pb-10">
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{tx("allKicker")}</p>
         <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{tx("allTitle")}</h2>
         <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden border border-hairline bg-hairline sm:grid-cols-3 lg:grid-cols-4" data-stagger>

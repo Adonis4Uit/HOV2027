@@ -9,6 +9,7 @@ import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
 import { me, type Member, type Signs } from "@/lib/community";
 import { SkyRow } from "@/components/salon/SkyRow";
+import { RichText } from "@/components/salon/RichText";
 import { sectionOn } from "@/lib/settings";
 import { getSiteImages } from "@/lib/site-media";
 import type { Sign } from "@hov/astro/zodiac";
@@ -94,7 +95,7 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
                 {w.author ? <Link href={`/u/${w.author.handle}`}><Avatar src={w.author.avatar_url} name={w.author.display_name} size={40} /></Link> : <Avatar name="?" size={40} />}
                 <div className="min-w-0 flex-1">
                   <p className="text-sm"><Link href={`/u/${w.author?.handle ?? ""}`} className="hover:text-gold">{w.author?.display_name}</Link> <span className="font-mono text-[10px] text-muted">· {fmt.relativeTime(new Date(w.created_at))}</span></p>
-                  <p className="mt-1 text-[15px] leading-relaxed whitespace-pre-line">{w.body}</p>
+                  <p className="mt-1 text-[15px] leading-relaxed whitespace-pre-line"><RichText text={w.body} /></p>
                   <Actions table="wall_posts" id={w.id} mine={user?.id === w.author_id || isMe} mod={staff} state={{ hidden: w.hidden }} />
                 </div>
               </li>

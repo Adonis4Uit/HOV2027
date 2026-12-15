@@ -29,7 +29,7 @@ export async function ReviewsBand() {
   };
   const rows = list.length < 6 ? [fill(list)] : [fill(list.filter((_, i) => i % 2 === 0)), fill(list.filter((_, i) => i % 2 === 1))];
   return (
-    <section className="relative overflow-hidden py-20 md:py-28">
+    <section className="relative overflow-hidden pt-20 pb-6 md:py-28">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-end justify-between gap-6 px-6">
         <div>
           <p className="text-[11px] tracking-[0.32em] text-muted uppercase" data-reveal="rise">{t("bandKicker")}</p>

@@ -23,6 +23,7 @@ export const DOCK_DEFAULT: FloatDock = {
     { href: "/journal", icon: "journal", label: { pl: "Journal", en: "Journal", it: "Journal" } },
     { href: "/social", icon: "social", label: { pl: "Social", en: "Social", it: "Social" } },
     { href: "/salon", icon: "users", label: { pl: "Salon", en: "Salon", it: "Salotto" } },
+    { href: "/account/profile", icon: "moon", label: { pl: "Mój profil astralny", en: "My astral profile", it: "Mio profilo astrale" } },
     { href: "/account", icon: "account", label: { pl: "Konto", en: "Account", it: "Account" } },
   ],
 };

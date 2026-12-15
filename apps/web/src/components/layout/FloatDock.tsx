@@ -66,23 +66,23 @@ export function FloatDock({ dock, labels }: { dock: Dock; labels: { top: string;
             {/* The spheres, on a quarter circle from the left to straight up. */}
             {dock.items.map((it, i) => {
               // A chain of planets rising above the orb on a gentle curve; labels always on the left.
-              const step = 54;
-              const y = -(i + 1) * step - 6;
-              const x = -Math.sin(((i + 1) / (n + 1)) * Math.PI) * 34;
+              const step = n > 8 ? 44 : 48;
+              const y = -(i + 1) * step - 4;
+              const x = -Math.sin(((i + 1) / (n + 1)) * Math.PI) * 30;
               return (
                 <Link
                   key={`${it.href}-${i}`}
                   href={it.href}
                   tabIndex={open ? 0 : -1}
                   aria-hidden={!open}
-                  className={cn("group absolute top-1/2 left-1/2 -mt-[22px] -ml-[22px] flex h-11 w-11 items-center justify-center rounded-full transition-all ease-[cubic-bezier(.2,.9,.25,1.25)]", open ? "opacity-100" : "pointer-events-none opacity-0")}
+                  className={cn("group absolute top-1/2 left-1/2 -mt-[19px] -ml-[19px] flex h-[38px] w-[38px] items-center justify-center rounded-full transition-all ease-[cubic-bezier(.2,.9,.25,1.25)]", open ? "opacity-100" : "pointer-events-none opacity-0")}
                   style={{ transform: open ? `translate(${x}px, ${y}px) scale(1)` : "translate(0,0) scale(0.3)", transitionDuration: "600ms", transitionDelay: open ? `${i * 50}ms` : `${(n - i) * 25}ms` }}
                 >
                   <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_32%_28%,#F3E3BC,#C9A46A_40%,#6E2340_100%)] shadow-[0_10px_24px_-8px_rgba(110,35,64,0.7),inset_0_-5px_10px_rgba(0,0,0,0.25)] transition-transform duration-500 group-hover:scale-110" />
                   <span className="absolute inset-[3px] rounded-full border border-white/25" />
-                  <Icon name={(it.icon as IconName) || "star"} className="relative h-[18px] w-[18px] text-[#0C0B0D]" />
+                  <Icon name={(it.icon as IconName) || "star"} className="relative h-4 w-4 text-[#0C0B0D]" />
                   <span
-                    className={cn("pointer-events-none absolute top-1/2 right-[calc(100%+8px)] -translate-y-1/2 rounded-full bg-[#0C0B0D]/90 px-2.5 py-1 text-[9px] tracking-[0.18em] whitespace-nowrap text-[#EDE6DA] uppercase shadow-lg backdrop-blur transition-all duration-500", open ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0")}
+                    className={cn("pointer-events-none absolute top-1/2 right-[calc(100%+8px)] -translate-y-1/2 rounded-full bg-[#0C0B0D]/90 px-2.5 py-[3px] text-[8.5px] tracking-[0.16em] whitespace-nowrap text-[#EDE6DA] uppercase shadow-lg backdrop-blur transition-all duration-500", open ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0")}
                     style={{ transitionDelay: open ? `${180 + i * 50}ms` : "0ms" }}
                   >
                     {it.label[locale] || it.label.en}

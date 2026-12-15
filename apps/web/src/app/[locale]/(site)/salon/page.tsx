@@ -106,7 +106,7 @@ export default async function Salon({ params, searchParams }: { params: Promise<
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1440px] gap-12 px-6 pt-20 pb-24 lg:grid-cols-[1fr_360px]">
+      <section className="mx-auto grid max-w-[1440px] gap-12 px-6 pt-20 pb-4 md:pb-16 lg:grid-cols-[1fr_360px]">
         <div>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="font-display text-3xl">{q ? `“${q}”` : t("latest")}</h2>

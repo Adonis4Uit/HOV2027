@@ -74,7 +74,7 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
       </section>
     ),
     tag: (
-      <section className="mx-auto max-w-[1440px] px-6 pt-12 pb-24">
+      <section className="mx-auto max-w-[1440px] px-6 pt-12 pb-4 md:pb-16">
         <div className="relative overflow-hidden bg-[#0C0B0D] p-8 text-[#EDE6DA] md:p-14">
           <div aria-hidden className="absolute -right-20 -bottom-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(201,164,106,.3),transparent_65%)]" />
           <p className="relative font-display text-3xl md:text-5xl">{t("tagTitle")}</p>
