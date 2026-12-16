@@ -5589,5 +5589,93 @@
       "unsupported": "Questo browser non registra video: fai uno screenshot.",
       "share": "Invia o salva il video"
     }
+  },
+  "VenusQuiz": {
+    "kicker": "Quiz di Venere",
+    "title": "Che Venere sei?",
+    "lead": "{n} domande su come ami e come ti vesti. Alla fine il segno di Venere che ti somiglia, da condividere.",
+    "start": "Iniziamo",
+    "step": "Domanda {n} di {total}",
+    "result": "La tua Venere del quiz",
+    "you": "Venere in {sign}",
+    "note": "È un gioco: la tua vera Venere dipende dalla data di nascita.",
+    "share": "Condividi il risultato",
+    "copied": "Copiato!",
+    "real": "Scopri la tua vera Venere",
+    "open": "Guarda questo segno",
+    "again": "Ancora",
+    "shareText": "Al quiz di House of Venus mi è uscita Venere in {sign}. E a te?",
+    "element": [
+      {
+        "q": "Primo appuntamento: dove?",
+        "a": [
+          "Un concerto dove si balla",
+          "Cena in un buon ristorante",
+          "Una mostra e una lunga chiacchierata",
+          "Una passeggiata sull'acqua al tramonto"
+        ]
+      },
+      {
+        "q": "Cosa ti seduce di più?",
+        "a": [
+          "Il coraggio",
+          "Classe e calma",
+          "L'intelligenza",
+          "La tenerezza"
+        ]
+      },
+      {
+        "q": "Il tuo tessuto preferito?",
+        "a": [
+          "Pelle",
+          "Cashmere",
+          "Cotone a righe",
+          "Seta"
+        ]
+      },
+      {
+        "q": "Un regalo che ti conquista?",
+        "a": [
+          "Un biglietto verso l'ignoto",
+          "Qualcosa di bello per anni",
+          "Un libro con dedica",
+          "Una lettera scritta a mano"
+        ]
+      }
+    ],
+    "modality": [
+      {
+        "q": "Quando qualcuno ti piace…",
+        "a": [
+          "Faccio io il primo passo",
+          "Aspetto di essere conquistata",
+          "Osservo e flirto"
+        ]
+      },
+      {
+        "q": "Il tuo armadio è…",
+        "a": [
+          "Pieno di novità, inizio sempre qualcosa",
+          "Lo stesso da anni, e va bene così",
+          "Sempre diverso"
+        ]
+      },
+      {
+        "q": "In amore apprezzi…",
+        "a": [
+          "L'iniziativa",
+          "La fedeltà",
+          "La curiosità"
+        ]
+      },
+      {
+        "q": "Quando i piani cambiano…",
+        "a": [
+          "Prendo in mano la situazione",
+          "Preferisco restare sul piano",
+          "Bene, un'avventura!"
+        ]
+      }
+    ]
   }
 }

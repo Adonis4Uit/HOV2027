@@ -4,8 +4,9 @@ import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { setSetting } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
-import { CURSOR_FX, FX_DEFAULT, NAV_FX, SKINS, THEME_TOKENS, themePalettes, type Palette, type SiteFx, type SiteTheme, type ThemeToken } from "@/lib/site-themes";
+import { CURSOR_FX, FX_DEFAULT, NAV_FX, POINTER_FX, SKY_FX, SKINS, THEME_TOKENS, themePalettes, type Palette, type SiteFx, type SiteTheme, type ThemeToken } from "@/lib/site-themes";
 import { useToast } from "./Toaster";
+import { ImageUploader } from "./ImageUploader";
 import { btnGhost, btnPrimary, Card } from "./ui";
 
 const L = {
@@ -20,12 +21,21 @@ const L = {
 const FX = {
   it: { title: "Effetti", lead: "Come cambiano le pagine e cosa succede passando il mouse sulle schede. Il predefinito è l'aspetto di partenza.", nav: "Passaggio tra le pagine", cursor: "Scintille sulle schede (solo mouse)", save: "Salva gli effetti", reset: "Torna all'originale", def: "predefinito",
     navs: { orb: ["Sfera di Venere", "Il velo con la sfera dorata (com'era)"], curtain: ["Sipario di velluto", "Due tende bordeaux si chiudono e si riaprono"], stars: ["Pioggia di stelle", "Stelle che si aprono dal simbolo di Venere"], none: ["Nessuno", "Solo la linea dorata in alto"] },
+    pointer: "Puntatore del mouse (solo computer)", sky: "Sfondo animato del cielo", curtainTitle: "Sipario: colore, simbolo e logo", curtainColor: "Colore del velluto", curtainMark: "Simbolo al centro", curtainLogo: "Logo al posto del simbolo (facoltativo)", upload: "Carica il logo", uploading: "Carico…",
+    pointers: { default: ["Normale", "La freccia del sistema (com'era)"], planet: ["Pianeta", "Un pianeta con l'anello"], star: ["Stella", "Una stella dorata"], venus: ["Venere", "Il simbolo ♀"], moon: ["Luna", "Una falce di luna"] },
+    skies: { off: ["Spento", "Nessuno sfondo (com'era)"], stars: ["Stelle", "Stelle che brillano piano dietro le pagine"], today: ["Il cielo di oggi", "Stelle e i pianeti dove sono davvero oggi"] },
     cursors: { off: ["Spente", "Nessuna scintilla (com'era)"], stars: ["Stelle", "Piccole stelle dorate"], hearts: ["Cuori", "Cuori e stelle"] } },
   en: { title: "Effects", lead: "How pages change and what happens when the mouse moves over cards. The default is the original look.", nav: "Page change", cursor: "Sparkles on cards (mouse only)", save: "Save the effects", reset: "Back to the original", def: "default",
     navs: { orb: ["Venus orb", "The veil with the golden orb (as before)"], curtain: ["Velvet curtain", "Two bordeaux curtains close and open again"], stars: ["Star shower", "Stars bursting from the Venus sign"], none: ["None", "Only the golden line at the top"] },
+    pointer: "Mouse pointer (computers only)", sky: "Animated sky background", curtainTitle: "Curtain: colour, symbol and logo", curtainColor: "Velvet colour", curtainMark: "Symbol in the middle", curtainLogo: "Logo instead of the symbol (optional)", upload: "Upload the logo", uploading: "Uploading…",
+    pointers: { default: ["Normal", "The system arrow (as before)"], planet: ["Planet", "A ringed planet"], star: ["Star", "A golden star"], venus: ["Venus", "The ♀ sign"], moon: ["Moon", "A crescent moon"] },
+    skies: { off: ["Off", "No background (as before)"], stars: ["Stars", "Stars twinkling softly behind the pages"], today: ["Today's sky", "Stars and the planets where they really are today"] },
     cursors: { off: ["Off", "No sparkles (as before)"], stars: ["Stars", "Small golden stars"], hearts: ["Hearts", "Hearts and stars"] } },
   pl: { title: "Efekty", lead: "Jak zmieniają się strony i co dzieje się, gdy mysz przesuwa się nad kartami. Domyślny jest wygląd początkowy.", nav: "Zmiana strony", cursor: "Iskry na kartach (tylko mysz)", save: "Zapisz efekty", reset: "Przywróć oryginał", def: "domyślne",
     navs: { orb: ["Kula Wenus", "Zasłona ze złotą kulą (jak dotąd)"], curtain: ["Aksamitna kurtyna", "Dwie bordowe kotary zasuwają się i rozsuwają"], stars: ["Deszcz gwiazd", "Gwiazdy wychodzące ze znaku Wenus"], none: ["Brak", "Tylko złota linia u góry"] },
+    pointer: "Wskaźnik myszy (tylko komputer)", sky: "Animowane tło nieba", curtainTitle: "Kurtyna: kolor, symbol i logo", curtainColor: "Kolor aksamitu", curtainMark: "Symbol na środku", curtainLogo: "Logo zamiast symbolu (opcjonalnie)", upload: "Wgraj logo", uploading: "Wgrywam…",
+    pointers: { default: ["Zwykły", "Strzałka systemu (jak dotąd)"], planet: ["Planeta", "Planeta z pierścieniem"], star: ["Gwiazda", "Złota gwiazda"], venus: ["Wenus", "Znak ♀"], moon: ["Księżyc", "Sierp Księżyca"] },
+    skies: { off: ["Wyłączone", "Bez tła (jak dotąd)"], stars: ["Gwiazdy", "Gwiazdy mrugające za stronami"], today: ["Niebo dziś", "Gwiazdy i planety tam, gdzie są dziś"] },
     cursors: { off: ["Wyłączone", "Bez iskier (jak dotąd)"], stars: ["Gwiazdy", "Małe złote gwiazdki"], hearts: ["Serca", "Serca i gwiazdy"] } },
 };
 
@@ -127,6 +137,43 @@ export function ThemeManager({ initial }: { initial: SiteTheme }) {
             <button key={k} type="button" onClick={() => setFx({ cursor: k })} className={cn("min-w-0 rounded-xl border p-3 text-left transition", fx.cursor === k ? "border-[#C6A15B] bg-[#C6A15B]/10 ring-1 ring-[#C6A15B]" : "border-black/10 hover:border-black/30 dark:border-white/10")}>
               <span className="block text-sm font-medium">{f.cursors[k][0]}{k === FX_DEFAULT.cursor && <span className="ml-1.5 text-[10px] tracking-wide text-black/45 uppercase dark:text-white/45">· {f.def}</span>}</span>
               <span className="mt-1 block text-xs leading-snug text-black/55 dark:text-white/55">{f.cursors[k][1]}</span>
+            </button>
+          ))}
+        </div>
+        {fx.nav === "curtain" && (
+          <div className="mt-6 rounded-xl border border-black/10 p-4 dark:border-white/10">
+            <p className="mb-3 text-sm font-medium">{f.curtainTitle}</p>
+            <div className="grid gap-4 sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1.4fr)]">
+              <label className="block text-xs text-black/60 dark:text-white/60">{f.curtainColor}
+                <span className="mt-1.5 flex items-center gap-2">
+                  <input type="color" value={fx.curtainColor} onChange={(e) => setFx({ curtainColor: e.target.value })} className="h-10 w-14 cursor-pointer rounded border border-black/10 bg-transparent dark:border-white/15" />
+                  <span className="h-10 w-16 rounded" style={{ background: `linear-gradient(180deg, ${fx.curtainColor}, #000)` }} />
+                </span>
+              </label>
+              <label className="block min-w-0 text-xs text-black/60 dark:text-white/60">{f.curtainMark}
+                <input value={fx.curtainMark} maxLength={4} onChange={(e) => setFx({ curtainMark: e.target.value })} className="mt-1.5 h-10 w-full rounded-lg border border-black/10 bg-transparent px-3 text-lg dark:border-white/15" />
+              </label>
+              <div className="min-w-0 text-xs text-black/60 dark:text-white/60">{f.curtainLogo}
+                <div className="mt-1.5"><ImageUploader value={fx.curtainLogo ? [fx.curtainLogo] : []} onChange={(v) => setFx({ curtainLogo: v[v.length - 1] ?? "" })} folder="theme" max={1} labels={{ upload: f.upload, uploading: f.uploading, help: "" }} /></div>
+              </div>
+            </div>
+          </div>
+        )}
+        <p className="mt-6 mb-2 text-sm font-medium">{f.pointer}</p>
+        <div className="grid gap-2 sm:grid-cols-3 xl:grid-cols-5">
+          {POINTER_FX.map((k) => (
+            <button key={k} type="button" onClick={() => setFx({ pointer: k })} className={cn("min-w-0 rounded-xl border p-3 text-left transition", fx.pointer === k ? "border-[#C6A15B] bg-[#C6A15B]/10 ring-1 ring-[#C6A15B]" : "border-black/10 hover:border-black/30 dark:border-white/10")}>
+              <span className="block text-sm font-medium">{f.pointers[k][0]}{k === FX_DEFAULT.pointer && <span className="ml-1.5 text-[10px] tracking-wide text-black/45 uppercase dark:text-white/45">· {f.def}</span>}</span>
+              <span className="mt-1 block text-xs leading-snug text-black/55 dark:text-white/55">{f.pointers[k][1]}</span>
+            </button>
+          ))}
+        </div>
+        <p className="mt-6 mb-2 text-sm font-medium">{f.sky}</p>
+        <div className="grid gap-2 sm:grid-cols-3">
+          {SKY_FX.map((k) => (
+            <button key={k} type="button" onClick={() => setFx({ sky: k })} className={cn("min-w-0 rounded-xl border p-3 text-left transition", fx.sky === k ? "border-[#C6A15B] bg-[#C6A15B]/10 ring-1 ring-[#C6A15B]" : "border-black/10 hover:border-black/30 dark:border-white/10")}>
+              <span className="block text-sm font-medium">{f.skies[k][0]}{k === FX_DEFAULT.sky && <span className="ml-1.5 text-[10px] tracking-wide text-black/45 uppercase dark:text-white/45">· {f.def}</span>}</span>
+              <span className="mt-1 block text-xs leading-snug text-black/55 dark:text-white/55">{f.skies[k][1]}</span>
             </button>
           ))}
         </div>

@@ -5589,5 +5589,93 @@
       "unsupported": "This browser can't record video: take a screenshot instead.",
       "share": "Send or save the video"
     }
+  },
+  "VenusQuiz": {
+    "kicker": "Venus quiz",
+    "title": "Which Venus are you?",
+    "lead": "{n} questions on how you love and how you dress. At the end, the Venus sign that fits you, ready to share.",
+    "start": "Let's start",
+    "step": "Question {n} of {total}",
+    "result": "Your quiz Venus",
+    "you": "Venus in {sign}",
+    "note": "Just for fun: your real Venus depends on your birth date.",
+    "share": "Share the result",
+    "copied": "Copied!",
+    "real": "Meet your real Venus",
+    "open": "See this sign",
+    "again": "Again",
+    "shareText": "The House of Venus quiz gave me Venus in {sign}. What about you?",
+    "element": [
+      {
+        "q": "First date: where?",
+        "a": [
+          "A concert where we dance",
+          "Dinner at a good restaurant",
+          "An exhibition and a long talk",
+          "A walk by the water at sunset"
+        ]
+      },
+      {
+        "q": "What seduces you most?",
+        "a": [
+          "Courage",
+          "Class and calm",
+          "Intelligence",
+          "Tenderness"
+        ]
+      },
+      {
+        "q": "Your favourite fabric?",
+        "a": [
+          "Leather",
+          "Cashmere",
+          "Striped cotton",
+          "Silk"
+        ]
+      },
+      {
+        "q": "A gift that wins you over?",
+        "a": [
+          "A ticket to somewhere unknown",
+          "Something beautiful for years",
+          "A book with a dedication",
+          "A handwritten letter"
+        ]
+      }
+    ],
+    "modality": [
+      {
+        "q": "When you like someone…",
+        "a": [
+          "I make the first move",
+          "I wait to be won over",
+          "I watch and flirt"
+        ]
+      },
+      {
+        "q": "Your wardrobe is…",
+        "a": [
+          "Full of new things, always starting something",
+          "The same for years, and that's fine",
+          "Always changing"
+        ]
+      },
+      {
+        "q": "In love you value…",
+        "a": [
+          "Initiative",
+          "Loyalty",
+          "Curiosity"
+        ]
+      },
+      {
+        "q": "When plans change…",
+        "a": [
+          "I take charge",
+          "I'd rather stick to the plan",
+          "Great, an adventure!"
+        ]
+      }
+    ]
   }
 }

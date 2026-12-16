@@ -6,6 +6,9 @@ import { BottomBar } from "@/components/layout/BottomBar";
 import { ServiceWorker } from "@/components/layout/InstallApp";
 import { MaintenanceGate } from "@/components/layout/MaintenanceGate";
 import { NavMotion } from "@/components/layout/NavMotion";
+import { skyNow } from "@/lib/sky";
+import { SIGNS } from "@hov/astro/zodiac";
+import { NightMode, SitePointer, SkyBackdrop } from "@/components/layout/SiteFxExtra";
 import { CardCursor } from "@/components/layout/CardCursor";
 import { ScrollHints } from "@/components/layout/ScrollHints";
 import { FloatDock } from "@/components/layout/FloatDock";
@@ -82,7 +85,10 @@ export default async function SiteLayout({ children, params }: { children: React
       )}
       <Tracker locale={locale} />
       <SmoothScroll />
-      <NavMotion fx={settings.siteTheme.fx.nav} />
+      <NavMotion fx={settings.siteTheme.fx.nav} curtain={{ color: settings.siteTheme.fx.curtainColor, mark: settings.siteTheme.fx.curtainMark, logo: settings.siteTheme.fx.curtainLogo }} />
+      <SitePointer kind={settings.siteTheme.fx.pointer} />
+      <SkyBackdrop kind={settings.siteTheme.fx.sky} planets={settings.siteTheme.fx.sky === "today" ? skyNow().planets.map((p) => ({ body: p.body, lon: SIGNS.indexOf(p.sign) * 30 + p.degree })) : undefined} />
+      {settings.features.nightMode && <NightMode />}
       <CardCursor kind={settings.siteTheme.fx.cursor} />
       <ScrollHints />
       <Intro />

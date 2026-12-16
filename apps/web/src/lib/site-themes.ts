@@ -68,8 +68,21 @@ export const SKINS: Skin[] = [
 /** Site effects (Admin › Theme Site › Effects). Default = the look the site had from the start. */
 export const NAV_FX = ["orb", "curtain", "stars", "none"] as const;
 export const CURSOR_FX = ["off", "stars", "hearts"] as const;
-export type SiteFx = { nav: (typeof NAV_FX)[number]; cursor: (typeof CURSOR_FX)[number] };
-export const FX_DEFAULT: SiteFx = { nav: "orb", cursor: "off" };
+/** The mouse pointer itself (desktop only). */
+export const POINTER_FX = ["default", "planet", "star", "venus", "moon"] as const;
+/** An animated background on the site (default off). */
+export const SKY_FX = ["off", "stars", "today"] as const;
+export type SiteFx = {
+  nav: (typeof NAV_FX)[number];
+  cursor: (typeof CURSOR_FX)[number];
+  pointer: (typeof POINTER_FX)[number];
+  sky: (typeof SKY_FX)[number];
+  /** Curtain: velvet colour, the mark in the middle (text) and an optional logo image instead of it. */
+  curtainColor: string;
+  curtainMark: string;
+  curtainLogo: string;
+};
+export const FX_DEFAULT: SiteFx = { nav: "orb", cursor: "off", pointer: "default", sky: "off", curtainColor: "#5a0f22", curtainMark: "♀", curtainLogo: "" };
 
 export type SiteTheme = { skin: string; light: Partial<Palette>; dark: Partial<Palette>; mode: "light" | "dark"; fx: SiteFx };
 export const THEME_DEFAULT: SiteTheme = { skin: "venus", light: {}, dark: {}, mode: "light", fx: FX_DEFAULT };
@@ -81,7 +94,15 @@ const clean = (o: unknown): Partial<Palette> =>
 export function normalizeTheme(v: unknown): SiteTheme {
   const o = (v ?? {}) as Record<string, unknown>;
   const f = (o.fx ?? {}) as Record<string, unknown>;
-  const fx: SiteFx = { nav: NAV_FX.find((x) => x === f.nav) ?? FX_DEFAULT.nav, cursor: CURSOR_FX.find((x) => x === f.cursor) ?? FX_DEFAULT.cursor };
+  const fx: SiteFx = {
+    nav: NAV_FX.find((x) => x === f.nav) ?? FX_DEFAULT.nav,
+    cursor: CURSOR_FX.find((x) => x === f.cursor) ?? FX_DEFAULT.cursor,
+    pointer: POINTER_FX.find((x) => x === f.pointer) ?? FX_DEFAULT.pointer,
+    sky: SKY_FX.find((x) => x === f.sky) ?? FX_DEFAULT.sky,
+    curtainColor: typeof f.curtainColor === "string" && /^#[0-9a-f]{6}$/i.test(f.curtainColor) ? f.curtainColor : FX_DEFAULT.curtainColor,
+    curtainMark: typeof f.curtainMark === "string" ? f.curtainMark.slice(0, 4) : FX_DEFAULT.curtainMark,
+    curtainLogo: typeof f.curtainLogo === "string" && /^(https?:\/\/|\/)/.test(f.curtainLogo) ? f.curtainLogo : "",
+  };
   return { skin: SKINS.some((s) => s.id === o.skin) ? (o.skin as string) : "venus", light: clean(o.light), dark: clean(o.dark), mode: o.mode === "dark" ? "dark" : "light", fx };
 }
 

@@ -1,4 +1,5 @@
 import { LabStrip } from "@/components/lab/LabStrip";
+import { VenusQuizTeaser } from "@/components/quiz/VenusQuizTeaser";
 import { sectionOn } from "@/lib/settings";
 import { notFound } from "next/navigation";
 import { ELEMENT_OF, SIGNS } from "@hov/astro/zodiac";
@@ -93,6 +94,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
       </section>
       <section id="compat" className="mx-auto max-w-[1440px] scroll-mt-[calc(var(--hov-header-h)+16px)] px-6 pt-16 md:pt-20">
         <VenusCompat signs={signs} cover={uiV["decor.coupes"]} />
+        <VenusQuizTeaser className="mt-10" />
       </section>
       <section className="mx-auto max-w-[1440px] px-6 pt-20">
         <ol className="grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">

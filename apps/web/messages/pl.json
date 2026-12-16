@@ -5589,5 +5589,93 @@
       "unsupported": "Ta przeglądarka nie nagrywa wideo: zapisz zrzut ekranu.",
       "share": "Wyślij albo zapisz wideo"
     }
+  },
+  "VenusQuiz": {
+    "kicker": "Quiz Wenus",
+    "title": "Którą Wenus jesteś?",
+    "lead": "{n} pytań o to, jak kochasz i jak się ubierasz. Na końcu znak Wenus, który do Ciebie pasuje, do udostępnienia.",
+    "start": "Zaczynamy",
+    "step": "Pytanie {n} z {total}",
+    "result": "Twoja Wenus z quizu",
+    "you": "Wenus w znaku {sign}",
+    "note": "To zabawa: Twoja prawdziwa Wenus zależy od daty urodzenia.",
+    "share": "Udostępnij wynik",
+    "copied": "Skopiowano!",
+    "real": "Poznaj prawdziwą Wenus",
+    "open": "Zobacz ten znak",
+    "again": "Jeszcze raz",
+    "shareText": "W quizie House of Venus wyszła mi Wenus w znaku {sign}. A Tobie?",
+    "element": [
+      {
+        "q": "Pierwsza randka: gdzie?",
+        "a": [
+          "Koncert, na którym tańczymy",
+          "Kolacja w dobrej restauracji",
+          "Wystawa i długa rozmowa",
+          "Spacer nad wodą o zachodzie"
+        ]
+      },
+      {
+        "q": "Co Cię najbardziej uwodzi?",
+        "a": [
+          "Odwaga",
+          "Klasa i spokój",
+          "Inteligencja",
+          "Czułość"
+        ]
+      },
+      {
+        "q": "Twój ulubiony materiał?",
+        "a": [
+          "Skóra",
+          "Kaszmir",
+          "Bawełna w paski",
+          "Jedwab"
+        ]
+      },
+      {
+        "q": "Prezent, który Cię zachwyca?",
+        "a": [
+          "Bilet w nieznane",
+          "Coś pięknego na lata",
+          "Książka z dedykacją",
+          "List pisany ręcznie"
+        ]
+      }
+    ],
+    "modality": [
+      {
+        "q": "Kiedy ktoś Ci się podoba…",
+        "a": [
+          "Robię pierwszy krok",
+          "Czekam, aż mnie zdobędzie",
+          "Obserwuję i flirtuję"
+        ]
+      },
+      {
+        "q": "Twoja szafa jest…",
+        "a": [
+          "Pełna nowości, zawsze coś zaczynam",
+          "Ta sama od lat, i dobrze",
+          "Ciągle się zmienia"
+        ]
+      },
+      {
+        "q": "W miłości cenisz…",
+        "a": [
+          "Inicjatywę",
+          "Wierność",
+          "Ciekawość"
+        ]
+      },
+      {
+        "q": "Gdy plan się zmienia…",
+        "a": [
+          "Biorę sprawy w swoje ręce",
+          "Wolę trzymać się planu",
+          "Świetnie, przygoda!"
+        ]
+      }
+    ]
   }
 }

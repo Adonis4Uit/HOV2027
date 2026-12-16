@@ -20,7 +20,7 @@ const strip = (p: string) => {
  *    browser back comes from the left). Direction goes on <html data-navdir>, read by `.hov-page`.
  * Quick repeated taps only move the target: the veil lifts once, on the last page asked for.
  */
-export function NavMotion({ fx = "orb" }: { fx?: SiteFx["nav"] }) {
+export function NavMotion({ fx = "orb", curtain }: { fx?: SiteFx["nav"]; curtain?: { color: string; mark: string; logo: string } }) {
   const path = usePathname();
   const [state, setState] = useState<"idle" | "on" | "done">("idle");
   const [veil, setVeil] = useState(false);
@@ -108,11 +108,16 @@ export function NavMotion({ fx = "orb" }: { fx?: SiteFx["nav"] }) {
       <div aria-hidden className="hov-navline" data-state={state} />
       {fx === "curtain" ? (
         /* Velvet curtains close over the old page and open on the new one (Admin › Theme Site › Effects). */
-        <div aria-hidden className="hov-curtain" data-on={veil ? "1" : undefined}>
+        <div aria-hidden className="hov-curtain" data-on={veil ? "1" : undefined} style={curtain?.color ? ({ ["--hov-curtain" as string]: curtain.color } as React.CSSProperties) : undefined}>
           <span className="hov-curtain__side hov-curtain__side--l" />
           <span className="hov-curtain__side hov-curtain__side--r" />
           <span className="hov-curtain__valance" />
-          <span className="hov-curtain__mark">♀</span>
+          <span className="hov-curtain__mark">
+            {curtain?.logo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={curtain.logo} alt="" className="h-20 w-auto max-w-[40vw] object-contain" />
+            ) : (curtain?.mark ?? "♀")}
+          </span>
         </div>
       ) : fx === "stars" ? (
         <div aria-hidden className="hov-veil hov-veil--stars" data-on={veil ? "1" : undefined}>
