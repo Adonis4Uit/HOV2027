@@ -1,3 +1,4 @@
+import { TabIconSetPicker } from "@/components/admin/TabIconSetPicker";
 import { setRequestLocale } from "next-intl/server";
 import { BottomNavEditor } from "@/components/admin/BottomNavEditor";
 import { NoAccess } from "@/components/admin/NoAccess";
@@ -33,6 +34,7 @@ export default async function AdminSections({ params }: { params: Promise<{ loca
       />
       <div className="mt-6">
         <BottomNavEditor initial={s.bottomNav} locale={locale} savedLabel={d.common.saved} errorLabel={d.common.error} />
+        <TabIconSetPicker initial={s.bottomIconSet} locale={locale} savedLabel={d.common.saved} />
       </div>
     </>
   );

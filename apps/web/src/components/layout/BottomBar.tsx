@@ -7,6 +7,7 @@ import { useBag } from "@/components/bag/BagProvider";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { NavIcon } from "@/components/icons/NavIcon";
 import { useSiteUi } from "@/components/ui/SiteUi";
+import { TabIcon, type TabSet } from "@/components/icons/TabIcons";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
@@ -53,7 +54,7 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
   const path = usePathname();
   const { user } = useAuth();
   const { items } = useBag();
-  const { sections, bottomNav, bottomIcons } = useSiteUi();
+  const { sections, bottomNav, bottomIcons, bottomSet } = useSiteUi();
   const [mode] = useMobileNav();
   const [sheet, setSheet] = useState(false);
   // The tapped tab lights up at once; the page follows.
@@ -89,7 +90,7 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
     profile: { href: user ? "/account" : "#account", label: t("tabs.profile"), icon: "account", match: (p) => p.startsWith("/account") || p.startsWith("/login") || p.startsWith("/register") },
   };
   // The owner's order (Admin › Sections); a tab whose section is off simply is not there.
-  const tabs = (bottomNav ?? ["today", "venus", "oracle", "extra", "readings", "shop", "profile"]).flatMap((k) => (all[k] ? [{ ...all[k]!, own: bottomIcons?.[k] }] : []));
+  const tabs = (bottomNav ?? ["today", "venus", "oracle", "extra", "readings", "shop", "profile"]).flatMap((k) => (all[k] ? [{ ...all[k]!, key: k, own: bottomIcons?.[k] }] : []));
   const N = Math.max(1, tabs.length), small = N > 5;
   const here = tabs.findIndex((x) => x.match(path));
   const activeIndex = pending ?? here;
@@ -123,7 +124,11 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
                 }}
                 data-tab-index={i} aria-current={active ? "page" : undefined} className={cn("relative flex h-full flex-col items-center justify-center gap-1 uppercase transition-[color,transform] duration-200 active:scale-90", small ? "text-[7.5px] tracking-[0.08em]" : "text-[9px] tracking-[0.16em]", active ? "text-ink" : "text-muted")}>
                 <span className="relative">
-                  <NavIcon name={x.own?.icon || x.icon} url={x.own?.iconUrl} className={cn(small ? "h-5 w-5" : "h-[22px] w-[22px]", "transition-transform duration-500 ease-[cubic-bezier(.2,.9,.25,1.4)]", active && "-translate-y-0.5 scale-110 text-gold")} />
+                  {x.own?.icon || x.own?.iconUrl || ((bottomSet ?? "classic") === "classic" && x.key !== "extra") ? (
+                    <NavIcon name={x.own?.icon || x.icon} url={x.own?.iconUrl} className={cn(small ? "h-5 w-5" : "h-[22px] w-[22px]", "transition-transform duration-500 ease-[cubic-bezier(.2,.9,.25,1.4)]", active && "-translate-y-0.5 scale-110 text-gold")} />
+                  ) : (
+                    <TabIcon set={(bottomSet ?? "classic") as TabSet} name={x.key} className={cn(small ? "h-5 w-5" : "h-[22px] w-[22px]", "transition-transform duration-500 ease-[cubic-bezier(.2,.9,.25,1.4)]", active && "-translate-y-0.5 scale-110 text-gold")} />
+                  )}
                   {!!x.badge && <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 animate-[hov-pop_.5s_ease-out] items-center justify-center rounded-full bg-plum px-1 font-mono text-[9px] text-white">{x.badge}</span>}
                 </span>
                 <span className="max-w-full truncate px-1">{x.label}</span>
