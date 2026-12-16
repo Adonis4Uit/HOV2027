@@ -17,6 +17,7 @@ const ICONS: Record<string, IconName> = {
   theme: "eye",
   notices: "star",
   zine: "journal",
+  sitemap: "globe",
   sections: "eye",
   discounts: "gift",
   emails: "mail",

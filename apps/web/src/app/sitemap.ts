@@ -1,0 +1,44 @@
+import type { MetadataRoute } from "next";
+import { SIGNS } from "@hov/astro/zodiac";
+import { listArticles } from "@/lib/articles";
+import { listProducts } from "@/lib/catalog";
+import { READING_KINDS } from "@/lib/reading-kinds";
+import { SECTION_PATHS, type SectionKey } from "@/lib/sections";
+import { getSettings } from "@/lib/settings";
+import { SITE_URL } from "@/lib/site-url";
+import { publishedIssues } from "@/lib/zine";
+import { getZine } from "@/lib/zine-server";
+
+export const revalidate = 3600;
+const LOCALES = ["pl", "en", "it"] as const;
+
+/** sitemap.xml: every public page in the three languages, with the other languages as alternates. */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [settings, products, articles, zine] = await Promise.all([getSettings(), listProducts().catch(() => []), listArticles(500).catch(() => []), getZine()]);
+  const on = (k: SectionKey) => settings.sections[k];
+  const paths: { p: string; prio: number; freq: MetadataRoute.Sitemap[number]["changeFrequency"]; mod?: string }[] = [
+    { p: "", prio: 1, freq: "daily" },
+    { p: "/extra", prio: 0.6, freq: "weekly" },
+    { p: "/today", prio: 0.6, freq: "daily" },
+    { p: "/privacy", prio: 0.2, freq: "yearly" }, { p: "/terms", prio: 0.2, freq: "yearly" }, { p: "/shipping", prio: 0.2, freq: "yearly" },
+  ];
+  for (const [k, p] of Object.entries(SECTION_PATHS) as [SectionKey, string][]) if (on(k) && p) paths.push({ p, prio: 0.8, freq: "weekly" });
+  if (on("venus")) for (const s of SIGNS) paths.push({ p: `/venus/${s}`, prio: 0.7, freq: "monthly" });
+  if (on("readings")) for (const k of READING_KINDS) paths.push({ p: `/readings/${k}`, prio: 0.6, freq: "monthly" });
+  if (settings.shopEnabled) {
+    paths.push({ p: "/shop", prio: 0.9, freq: "daily" });
+    for (const pr of products) paths.push({ p: `/shop/${pr.slug}`, prio: 0.7, freq: "weekly" });
+  }
+  if (on("journal")) for (const a of articles) paths.push({ p: `/journal/${a.slug}`, prio: 0.6, freq: "monthly", mod: a.published_at ?? undefined });
+  if (on("zine") && zine.enabled) for (const i of publishedIssues(zine)) paths.push({ p: `/zine/${i.slug}`, prio: 0.6, freq: "monthly", mod: i.date });
+  const seen = new Set<string>();
+  return paths.filter((x) => (seen.has(x.p) ? false : (seen.add(x.p), true))).flatMap((x) =>
+    LOCALES.map((l) => ({
+      url: `${SITE_URL}/${l}${x.p}`,
+      lastModified: x.mod ? new Date(x.mod) : undefined,
+      changeFrequency: x.freq,
+      priority: x.prio,
+      alternates: { languages: Object.fromEntries(LOCALES.map((o) => [o, `${SITE_URL}/${o}${x.p}`])) },
+    })),
+  );
+}
