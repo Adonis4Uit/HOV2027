@@ -55,5 +55,5 @@ export function Starfield({ density = 1 }: { density?: number }) {
       window.removeEventListener("resize", size);
     };
   }, [density]);
-  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 -z-10 h-full w-full" />;
+  return <canvas ref={ref} aria-hidden className="hov-app-stars pointer-events-none fixed inset-0 -z-10 h-full w-full" />;
 }

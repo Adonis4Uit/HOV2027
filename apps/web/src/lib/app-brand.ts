@@ -6,18 +6,18 @@
  * Client-safe: no server imports.
  */
 import { TAB_SETS, type TabSet } from "@/components/icons/TabIcons";
-import { isSkin, type AppSkin } from "./app-skins";
+import { APP_MATS, isSkin, type AppMat, type AppSkin } from "./app-skins";
 
 export type L3 = { pl: string; en: string; it: string };
 const L = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 const EMPTY: L3 = { pl: "", en: "", it: "" };
 
-export const APP_DESIGNS = ["maison", "atelier", "neon", "celeste", "boudoir", "minimal"] as const;
+export const APP_DESIGNS = ["maison", "atelier", "neon", "celeste", "boudoir", "minimal", "studio", "executive", "gallery", "frost", "quartz", "smoke"] as const;
 export type AppDesign = (typeof APP_DESIGNS)[number];
 export const APP_FONTS_DISPLAY = ["bodoni", "cormorant", "playfair", "cinzel", "italiana", "unbounded", "inter"] as const;
 export const APP_FONTS_BODY = ["inter", "jost", "manrope", "cormorant"] as const;
 export const APP_DOCKS = ["pill", "bar", "float", "orbit", "glass"] as const;
-export const APP_BGS = ["stars", "aurora", "grain", "velvet", "none"] as const;
+export const APP_BGS = ["stars", "aurora", "grain", "velvet", "plain", "mesh", "none"] as const;
 export const APP_HEADERS = ["glass", "solid", "center"] as const;
 export const APP_ICON_SETS = ["house", ...TAB_SETS] as const;
 export type FontDisplay = (typeof APP_FONTS_DISPLAY)[number];
@@ -51,14 +51,20 @@ export function fontVars(display: FontDisplay, body: FontBody): Record<string, s
   return v;
 }
 
-export type DesignPreset = { name: L3; desc: L3; display: FontDisplay; body: FontBody; dock: AppDock; bg: AppBg; header: AppHeader; icons: AppIconSet; radius: number; labels: boolean; skin: AppSkin };
+export type DesignPreset = { name: L3; desc: L3; display: FontDisplay; body: FontBody; dock: AppDock; bg: AppBg; header: AppHeader; icons: AppIconSet; radius: number; labels: boolean; skin: AppSkin; mat: AppMat };
 export const DESIGNS: Record<AppDesign, DesignPreset> = {
-  maison: { name: L("Maison (oryginał)", "Maison (original)", "Maison (originale)"), desc: L("Bodoni, gwiazdy, kapsuła na dole: wygląd od początku.", "Bodoni, stars, the capsule at the bottom: the look from the start.", "Bodoni, stelle, capsula in basso: l'aspetto di partenza."), display: "bodoni", body: "inter", dock: "pill", bg: "stars", header: "glass", icons: "house", radius: 1, labels: true, skin: "cobalt" },
-  atelier: { name: L("Atelier", "Atelier", "Atelier"), desc: L("Redakcyjny: Cormorant, płaski pasek, ostre rogi, ziarno papieru.", "Editorial: Cormorant, flat bar, sharp corners, paper grain.", "Editoriale: Cormorant, barra piatta, angoli netti, grana della carta."), display: "cormorant", body: "jost", dock: "bar", bg: "grain", header: "center", icons: "deco", radius: 0.35, labels: true, skin: "obsidian" },
-  neon: { name: L("Neon noir", "Neon noir", "Neon noir"), desc: L("Nocny klub: Unbounded, pływające menu z samymi ikonami, zorza.", "Night club: Unbounded, floating icon-only menu, aurora.", "Night club: Unbounded, menu fluttuante con sole icone, aurora."), display: "unbounded", body: "manrope", dock: "float", bg: "aurora", header: "glass", icons: "solid", radius: 1.4, labels: false, skin: "aurora" },
-  celeste: { name: L("Niebiańska", "Celestial", "Celeste"), desc: L("Klasyczny Cinzel, orbita w menu, ikony w kręgach, gwiazdy.", "Classic Cinzel, orbit menu, icons in rings, stars.", "Cinzel classico, menu a orbita, icone negli anelli, stelle."), display: "cinzel", body: "manrope", dock: "orbit", bg: "stars", header: "center", icons: "orbit", radius: 1.6, labels: true, skin: "midnight" },
-  boudoir: { name: L("Buduar", "Boudoir", "Boudoir"), desc: L("Aksamit: Playfair, złota kapsuła, aksamitne tło.", "Velvet: Playfair, golden capsule, velvet backdrop.", "Velluto: Playfair, capsula dorata, sfondo di velluto."), display: "playfair", body: "jost", dock: "glass", bg: "velvet", header: "glass", icons: "duo", radius: 1.1, labels: true, skin: "garnet" },
-  minimal: { name: L("Minimal", "Minimal", "Minimal"), desc: L("Czysty: jeden krój, pełny pasek, bez tła, bez ozdób.", "Clean: one typeface, solid bar, no backdrop, no ornaments.", "Pulito: un solo carattere, barra piena, nessuno sfondo, niente ornamenti."), display: "inter", body: "inter", dock: "bar", bg: "none", header: "solid", icons: "classic", radius: 0.7, labels: true, skin: "pearl" },
+  maison: { name: L("Maison (oryginał)", "Maison (original)", "Maison (originale)"), desc: L("Bodoni, gwiazdy, kapsuła na dole: wygląd od początku.", "Bodoni, stars, the capsule at the bottom: the look from the start.", "Bodoni, stelle, capsula in basso: l'aspetto di partenza."), display: "bodoni", body: "inter", dock: "pill", bg: "stars", header: "glass", icons: "house", radius: 1, labels: true, skin: "cobalt", mat: "std" },
+  atelier: { name: L("Atelier", "Atelier", "Atelier"), desc: L("Redakcyjny: Cormorant, płaski pasek, ostre rogi, ziarno papieru.", "Editorial: Cormorant, flat bar, sharp corners, paper grain.", "Editoriale: Cormorant, barra piatta, angoli netti, grana della carta."), display: "cormorant", body: "jost", dock: "bar", bg: "grain", header: "center", icons: "deco", radius: 0.35, labels: true, skin: "obsidian", mat: "std" },
+  neon: { name: L("Neon noir", "Neon noir", "Neon noir"), desc: L("Nocny klub: Unbounded, pływające menu z samymi ikonami, zorza.", "Night club: Unbounded, floating icon-only menu, aurora.", "Night club: Unbounded, menu fluttuante con sole icone, aurora."), display: "unbounded", body: "manrope", dock: "float", bg: "aurora", header: "glass", icons: "solid", radius: 1.4, labels: false, skin: "aurora", mat: "std" },
+  celeste: { name: L("Niebiańska", "Celestial", "Celeste"), desc: L("Klasyczny Cinzel, orbita w menu, ikony w kręgach, gwiazdy.", "Classic Cinzel, orbit menu, icons in rings, stars.", "Cinzel classico, menu a orbita, icone negli anelli, stelle."), display: "cinzel", body: "manrope", dock: "orbit", bg: "stars", header: "center", icons: "orbit", radius: 1.6, labels: true, skin: "midnight", mat: "std" },
+  boudoir: { name: L("Buduar", "Boudoir", "Boudoir"), desc: L("Aksamit: Playfair, złota kapsuła, aksamitne tło.", "Velvet: Playfair, golden capsule, velvet backdrop.", "Velluto: Playfair, capsula dorata, sfondo di velluto."), display: "playfair", body: "jost", dock: "glass", bg: "velvet", header: "glass", icons: "duo", radius: 1.1, labels: true, skin: "garnet", mat: "std" },
+  minimal: { name: L("Minimal", "Minimal", "Minimal"), desc: L("Czysty: jeden krój, pełny pasek, bez tła, bez ozdób.", "Clean: one typeface, solid bar, no backdrop, no ornaments.", "Pulito: un solo carattere, barra piena, nessuno sfondo, niente ornamenti."), display: "inter", body: "inter", dock: "bar", bg: "none", header: "solid", icons: "classic", radius: 0.7, labels: true, skin: "pearl", mat: "std" },
+  studio: { name: L("Studio", "Studio", "Studio"), desc: L("Profesjonalna: Inter, pełny pasek, płaskie karty, bez blasku.", "Professional: Inter, solid bar, flat cards, no glow.", "Professionale: Inter, barra piena, schede piatte, senza bagliori."), display: "inter", body: "inter", dock: "bar", bg: "plain", header: "solid", icons: "classic", radius: 0.75, labels: true, skin: "graphite", mat: "pro" },
+  executive: { name: L("Biznes", "Business", "Business"), desc: L("Granat i stal: tytuły Playfair, tekst Manrope, spokojne tło.", "Navy and steel: Playfair titles, Manrope text, a calm backdrop.", "Blu e acciaio: titoli Playfair, testi Manrope, sfondo calmo."), display: "playfair", body: "manrope", dock: "pill", bg: "plain", header: "glass", icons: "classic", radius: 0.9, labels: true, skin: "navy", mat: "pro" },
+  gallery: { name: L("Galeria", "Gallery", "Galleria"), desc: L("Ciepła szarość i szampan: Bodoni, nagłówek na środku, czyste karty.", "Warm grey and champagne: Bodoni, centred header, clean cards.", "Grigio caldo e champagne: Bodoni, testata centrata, schede pulite."), display: "bodoni", body: "jost", dock: "bar", bg: "plain", header: "center", icons: "deco", radius: 0.55, labels: true, skin: "stone", mat: "pro" },
+  frost: { name: L("Szkło arktyczne", "Arctic glass", "Vetro artico"), desc: L("Matowe szkło na chłodnym gradiencie: lekkie, przejrzyste karty.", "Frosted glass on a cool gradient: light, see-through cards.", "Vetro satinato su una sfumatura fredda: schede leggere e trasparenti."), display: "inter", body: "manrope", dock: "glass", bg: "mesh", header: "glass", icons: "solid", radius: 1.5, labels: true, skin: "glassice", mat: "glass" },
+  quartz: { name: L("Różowy kwarc", "Rose quartz", "Quarzo rosa"), desc: L("Szkło na różu i brzoskwini: miękkie i eleganckie, Playfair i Jost.", "Glass on rose and peach: soft and elegant, Playfair and Jost.", "Vetro su rosa e pesca: morbido ed elegante, Playfair e Jost."), display: "playfair", body: "jost", dock: "glass", bg: "mesh", header: "glass", icons: "duo", radius: 1.3, labels: true, skin: "glassrose", mat: "glass" },
+  smoke: { name: L("Przydymione szkło", "Smoked glass", "Vetro fumé"), desc: L("Szkło w odcieniach grafitu: nowoczesne, spokojne, menu pływające.", "Glass in shades of graphite: modern and calm, floating menu.", "Vetro nei toni della grafite: moderno e calmo, menu fluttuante."), display: "unbounded", body: "manrope", dock: "float", bg: "mesh", header: "glass", icons: "orbit", radius: 1.2, labels: false, skin: "glasssmoke", mat: "glass" },
 };
 
 export const APP_TAB_KEYS = ["today", "venus", "oracle", "fitting", "scanner", "me"] as const;
@@ -94,6 +100,8 @@ export type AppBrand = {
   radius: number | null;
   /** null = the design's choice. */
   labels: boolean | null;
+  /** Cards: "" = the palette's or the design's; "std" glowing, "pro" flat and calm, "glass" frosted. */
+  mat: AppMat | "";
   /** Shown in the logo, the browser tab and the installed app (empty = the default words). */
   name: L3; sub: L3; title: L3;
   /** Home-screen icon of the installed app (square PNG/WebP; empty = the house icon). */
@@ -109,7 +117,7 @@ export type AppBrand = {
 export const APP_TABS_DEFAULT: AppTab[] = APP_TAB_KEYS.map((key) => ({ key, on: true, label: { ...EMPTY }, icon: "", img: "" }));
 export const APP_HOME_DEFAULT: AppHomeBlock[] = APP_HOME_KEYS.map((key) => ({ key, on: true }));
 export const APP_BRAND_DEFAULT: AppBrand = {
-  design: "maison", display: "", body: "", dock: "", bg: "", header: "", icons: "", radius: null, labels: null,
+  design: "maison", display: "", body: "", dock: "", bg: "", header: "", icons: "", radius: null, labels: null, mat: "",
   name: { ...EMPTY }, sub: { ...EMPTY }, title: { ...EMPTY }, icon: "",
   colors: { accent: "", glow: "", ink: "", bg: "", panel: "" },
   tabs: APP_TABS_DEFAULT, home: APP_HOME_DEFAULT, premium: true, stars: 1,
@@ -151,6 +159,7 @@ export function normalizeAppBrand(v: unknown): AppBrand {
     display: pick(APP_FONTS_DISPLAY, o.display), body: pick(APP_FONTS_BODY, o.body), dock: pick(APP_DOCKS, o.dock), bg: pick(APP_BGS, o.bg), header: pick(APP_HEADERS, o.header), icons: pick(APP_ICON_SETS, o.icons),
     radius: o.radius === null || o.radius === undefined || o.radius === "" || !Number.isFinite(r) ? null : Math.max(0.2, Math.min(2, r)),
     labels: typeof o.labels === "boolean" ? o.labels : null,
+    mat: pick(APP_MATS, o.mat),
     name: l3(o.name), sub: l3(o.sub), title: l3(o.title), icon: url(o.icon),
     colors: { accent: col("accent"), glow: col("glow"), ink: col("ink"), bg: col("bg"), panel: col("panel") },
     tabs, home, premium: o.premium !== false, stars: Number.isFinite(stars) ? Math.max(0, Math.min(2, stars)) : 1,
@@ -158,12 +167,12 @@ export function normalizeAppBrand(v: unknown): AppBrand {
 }
 
 /** The values the app actually uses: the design's, with the admin's overrides on top. */
-export type AppLook = { design: AppDesign; display: FontDisplay; body: FontBody; dock: AppDock; bg: AppBg; header: AppHeader; icons: AppIconSet; radius: number; labels: boolean; skin: AppSkin };
+export type AppLook = { design: AppDesign; display: FontDisplay; body: FontBody; dock: AppDock; bg: AppBg; header: AppHeader; icons: AppIconSet; radius: number; labels: boolean; skin: AppSkin; mat: AppMat };
 export function resolveLook(b: AppBrand): AppLook {
   const d = DESIGNS[b.design] ?? DESIGNS.maison;
   return {
     design: b.design, display: b.display || d.display, body: b.body || d.body, dock: b.dock || d.dock, bg: b.bg || d.bg, header: b.header || d.header, icons: b.icons || d.icons,
-    radius: b.radius ?? d.radius, labels: b.labels ?? d.labels, skin: isSkin(d.skin) ? d.skin : "cobalt",
+    radius: b.radius ?? d.radius, labels: b.labels ?? d.labels, skin: isSkin(d.skin) ? d.skin : "cobalt", mat: b.mat || d.mat || "std",
   };
 }
 

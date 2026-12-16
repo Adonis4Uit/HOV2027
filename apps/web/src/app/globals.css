@@ -571,3 +571,43 @@ html[data-spacing] p, html[data-spacing] li { line-height: 1.85 !important; lett
 [data-a11y-contrast="1"] { --app-muted: #ffffff; filter: contrast(1.18); }
 [data-a11y-contrast="1"] :where(.text-white\/40, .text-white\/50, .text-white\/55, .text-white\/60, .opacity-60, .opacity-70) { color: #fff !important; opacity: 1 !important; }
 [data-a11y-motion="0"] *, [data-a11y-motion="0"] *::before, [data-a11y-motion="0"] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+
+/* ——— Session 19: sober "pro" palettes and glass palettes of the HOV APP ——— */
+[data-app-skin="graphite"] { --app-bg: #0B0C0E; --app-panel: #15171B; --app-ink: #ECEDEF; --app-gold: #C8CCD4; --app-glow: #F4F5F7; --app-rose: #B9BEC8; --app-tint: 40 42 48; --app-tint2: 30 32 38; --app-tint3: 46 46 52; --app-deep: 12 13 15; --app-halo: 150 155 165; --app-orb1: #F2F3F5; --app-orb2: #5A5F69; --app-orb3: #1A1C20; --app-btn1: #E9EBEF; --app-btn2: #AEB3BC; --hov-bg: #0C0D0F; --hov-surface: #17191D; --hov-ink: #ECEDEF; --hov-muted: #8E939C; --hov-hairline: #26292F; --hov-gold: #C8CCD4; --hov-plum: #5A5F69; }
+[data-app-skin="navy"] { --app-bg: #0A1220; --app-panel: #111B2D; --app-ink: #E8EDF5; --app-gold: #9DB4D6; --app-glow: #DCE7F7; --app-rose: #B9C7DD; --app-tint: 22 38 68; --app-tint2: 16 28 52; --app-tint3: 28 44 70; --app-deep: 10 16 28; --app-halo: 90 120 170; --app-orb1: #E1EAF7; --app-orb2: #2F4A75; --app-orb3: #0B1426; --app-btn1: #C9D8EE; --app-btn2: #7E9AC4; --hov-bg: #0B1321; --hov-surface: #142036; --hov-ink: #E8EDF5; --hov-muted: #8D9AB0; --hov-hairline: #22314A; --hov-gold: #9DB4D6; --hov-plum: #2F4A75; }
+[data-app-skin="stone"] { --app-bg: #121110; --app-panel: #1B1A18; --app-ink: #EFEBE4; --app-gold: #CDB892; --app-glow: #F4E9D2; --app-rose: #D8CBB6; --app-tint: 48 44 38; --app-tint2: 36 33 30; --app-tint3: 52 46 36; --app-deep: 18 17 15; --app-halo: 190 170 130; --app-orb1: #F5EBD8; --app-orb2: #6B5D45; --app-orb3: #221E18; --app-btn1: #E5D4B0; --app-btn2: #B39D72; --hov-bg: #131211; --hov-surface: #1E1C1A; --hov-ink: #EFEBE4; --hov-muted: #9C968C; --hov-hairline: #2E2B27; --hov-gold: #CDB892; --hov-plum: #6B5D45; }
+[data-app-skin="glassice"] { --app-bg: #0B1020; --app-panel: #141B33; --app-ink: #EEF3FF; --app-gold: #9FD4FF; --app-glow: #E6F5FF; --app-rose: #C9B8FF; --app-tint: 60 110 220; --app-tint2: 120 80 220; --app-tint3: 40 160 200; --app-deep: 12 16 34; --app-halo: 120 180 255; --app-orb1: #E3F4FF; --app-orb2: #3C6FD8; --app-orb3: #141C44; --app-btn1: #CFEBFF; --app-btn2: #79A8F2; --app-mesh1: 70 120 255; --app-mesh2: 150 95 255; --app-mesh3: 40 190 220; --hov-bg: #0C1122; --hov-surface: #151D36; --hov-ink: #EEF3FF; --hov-muted: #97A3C2; --hov-hairline: #26304F; --hov-gold: #9FD4FF; --hov-plum: #5A4FE0; }
+[data-app-skin="glassrose"] { --app-bg: #1A0F18; --app-panel: #26172A; --app-ink: #FBEFF3; --app-gold: #F7C3D2; --app-glow: #FFE6EE; --app-rose: #FFD1C2; --app-tint: 200 90 140; --app-tint2: 140 80 200; --app-tint3: 240 150 120; --app-deep: 26 14 24; --app-halo: 255 160 190; --app-orb1: #FFE3EC; --app-orb2: #C2508A; --app-orb3: #2E1228; --app-btn1: #FFD6E1; --app-btn2: #E893AE; --app-mesh1: 235 105 160; --app-mesh2: 150 95 225; --app-mesh3: 255 165 125; --hov-bg: #1B1019; --hov-surface: #28182C; --hov-ink: #FBEFF3; --hov-muted: #B79AAA; --hov-hairline: #3E2638; --hov-gold: #F7C3D2; --hov-plum: #C2508A; }
+[data-app-skin="glasssmoke"] { --app-bg: #0D0E11; --app-panel: #17181D; --app-ink: #F1F2F4; --app-gold: #E6E8EE; --app-glow: #FFFFFF; --app-rose: #C9CCD6; --app-tint: 70 74 86; --app-tint2: 50 54 66; --app-tint3: 90 90 100; --app-deep: 14 15 18; --app-halo: 200 205 220; --app-orb1: #FFFFFF; --app-orb2: #5B6070; --app-orb3: #1A1B21; --app-btn1: #F4F5F8; --app-btn2: #B2B6C2; --app-mesh1: 110 122 160; --app-mesh2: 85 85 110; --app-mesh3: 150 158 180; --hov-bg: #0E0F12; --hov-surface: #191A20; --hov-ink: #F1F2F4; --hov-muted: #9A9DA8; --hov-hairline: #2A2C33; --hov-gold: #E6E8EE; --hov-plum: #5B6070; }
+
+/* Backdrops: "plain" = one quiet light from the top; "mesh" = a soft coloured gradient for the glass cards. */
+.hov-app-plain { position: fixed; inset: 0; z-index: -20; pointer-events: none; background: radial-gradient(110% 55% at 50% -12%, rgb(var(--app-tint) / .42), transparent 62%), linear-gradient(180deg, transparent 55%, rgb(0 0 0 / .22)); }
+.hov-app-mesh { position: fixed; inset: 0; z-index: -20; pointer-events: none; overflow: hidden; background: radial-gradient(120% 80% at 50% 120%, rgb(0 0 0 / .35), transparent 60%); }
+.hov-app-mesh i { position: absolute; width: 85vmax; height: 85vmax; border-radius: 50%; opacity: .62; }
+.hov-app-mesh i:nth-child(1) { left: -35vmax; top: -38vmax; background: radial-gradient(closest-side, rgb(var(--app-mesh1, var(--app-tint)) / .9), transparent); }
+.hov-app-mesh i:nth-child(2) { right: -40vmax; top: -10vmax; background: radial-gradient(closest-side, rgb(var(--app-mesh2, var(--app-tint2)) / .75), transparent); }
+.hov-app-mesh i:nth-child(3) { left: -15vmax; bottom: -55vmax; background: radial-gradient(closest-side, rgb(var(--app-mesh3, var(--app-tint3)) / .7), transparent); }
+
+/* Cards in "pro": flat panels, hairline borders, no glow. */
+[data-app-mat="pro"] :is(main, nav, header) :is(.bg-white\/\[0\.02\], .bg-white\/\[0\.03\], .bg-white\/\[0\.04\], .bg-white\/\[0\.05\]) { background-color: var(--app-panel); box-shadow: inset 0 1px 0 rgb(255 255 255 / .035), 0 1px 2px rgb(0 0 0 / .35); }
+[data-app-mat="pro"] main :is(.border-white\/10, .border-white\/15) { border-color: rgb(255 255 255 / .08); }
+[data-app-mat="pro"] main [class*="shadow-[0_0"] { box-shadow: none !important; }
+[data-app-mat="pro"] main [aria-hidden][class*="blur-2xl"], [data-app-mat="pro"] main [aria-hidden][class*="blur-3xl"] { opacity: .22; }
+[data-app-mat="pro"] .hov-app-aurora { display: none; }
+[data-app-mat="pro"] .hov-app-stars { opacity: .3; }
+
+/* Cards in "glass": frosted panels with a light edge, light enough to read and to scroll smoothly. */
+[data-app-mat="glass"] :is(main, nav) :is(.bg-white\/\[0\.02\], .bg-white\/\[0\.03\], .bg-white\/\[0\.04\], .bg-white\/\[0\.05\], .bg-white\/\[0\.06\], .bg-white\/5) {
+  background-color: rgb(255 255 255 / .035);
+  background-image: linear-gradient(150deg, rgb(255 255 255 / .14), rgb(255 255 255 / .05) 48%, rgb(255 255 255 / .025));
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -1px 0 rgb(255 255 255 / .04), 0 18px 40px -26px rgb(0 0 0 / .7);
+}
+[data-app-mat="glass"] main :is(.border-white\/10, .border-white\/15) { border-color: rgb(255 255 255 / .17); }
+/* Nothing moves behind the frosted cards, so the phone does not redraw the blur at every frame. */
+[data-app-mat="glass"] :is(.hov-app-stars, .hov-app-aurora) { display: none; }
+[data-app-mat="glass"] > header { background-color: rgb(255 255 255 / .04); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-app-mat="glass"] :is(main, nav) :is(.bg-white\/\[0\.03\], .bg-white\/\[0\.04\]) { background-color: rgb(var(--app-deep) / .82); }
+}

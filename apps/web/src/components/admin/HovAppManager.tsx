@@ -27,7 +27,7 @@ const L = {
     tabs: { overview: "Panoramica", design: "Skin e design dell'app", features: "Funzioni extra", links: "Collegamenti", look: "Aspetto e logo", fitting: "Camerino 3D", pieces: "Capi del camerino", prices: "Prezzi e pagamenti", access: "Accesso: gratis o a pagamento", tests: "Prove e profili di prova", data: "Utenti e ordini", signin: "Accesso Google / Facebook" },
     lookLead: "L'aspetto dell'app: le skin tra cui scegliere, il logo, la tenda del camerino e la fascia in home.",
     skinsTitle: "Skin attive", skinsHelp: "Accendi le skin che chi usa l'app può scegliere (in Io › Aspetto). Quella predefinita resta sempre disponibile.", skinDefault: "predefinita", makeDefault: "Rendi predefinita", scannerTitle: "Self scanner", scannerV2: "Nuovo: automatico, con riconoscimento del viso", scannerClassic: "Classico: punti scelti a mano", scannerHelp: "Puoi tornare al primo scanner in qualsiasi momento: resta disponibile.", skinPicker: "Lascia scegliere la skin a chi usa l'app", skinPickerHelp: "Spento: tutti vedono solo la skin predefinita.",
-    skinNames: { venus: "Venere (viola e oro)", midnight: "Mezzanotte (zaffiro)", emerald: "Smeraldo", rosegold: "Oro rosa", obsidian: "Ossidiana (nero e oro)", aurora: "Aurora (menta e viola)", cobalt: "Nero cobalto (predefinita)", garnet: "Granato (vino e oro)", pearl: "Perla nera (argento)" },
+    skinNames: { venus: "Venere (viola e oro)", midnight: "Mezzanotte (zaffiro)", emerald: "Smeraldo", rosegold: "Oro rosa", obsidian: "Ossidiana (nero e oro)", aurora: "Aurora (menta e viola)", cobalt: "Nero cobalto (predefinita)", garnet: "Granato (vino e oro)", pearl: "Perla nera (argento)", graphite: "Grafite (pro, sobria)", navy: "Blu navy (pro, sobria)", stone: "Pietra (pro, sobria)", glassice: "Vetro ghiaccio", glassrose: "Vetro rosa", glasssmoke: "Vetro fumé" },
     curtain: "Tenda del camerino", curtainHelp: "All'apertura del camerino (sito e app) due tende si aprono come in un camerino vero.", curtainTone: "Colore della tenda", tones: { plum: "Prugna", noir: "Nero", ivory: "Avorio", emerald: "Smeraldo" }, curtainEvery: "Ogni volta", curtainEveryHelp: "Spento: una volta per visita.",
     logo: "Icona dell'app (facoltativa)", logoHelp: "Sostituisce il marchio S con la croce di Venere nel logo «HOV · APP». Quadrata, almeno 256 px. Le scritte si cambiano in Admin › Testi › HovApp (logoTop, logoSub).",
     homeBanner: "Fascia «Scanner e camerino» in home dell'app", homeBannerHelp: "Due riquadri con immagine sotto il cielo di oggi. Immagini: Admin › Immagini › HOV APP.",
@@ -60,7 +60,7 @@ const L = {
     tabs: { overview: "Overview", design: "App skins & design", features: "Extra features", links: "Links", look: "Look & logo", fitting: "3D fitting room", pieces: "Fitting-room pieces", prices: "Prices & payments", access: "Access: free or paid", tests: "Tests & test profiles", data: "Members & orders", signin: "Google / Facebook sign-in" },
     lookLead: "How the app looks: the skins to choose from, the logo, the fitting-room curtain and the band on the home screen.",
     skinsTitle: "Skins switched on", skinsHelp: "Switch on the skins members may choose (in Me › Look). The default one is always available.", skinDefault: "default", makeDefault: "Make default", scannerTitle: "Self scanner", scannerV2: "New: automatic, with face detection", scannerClassic: "Classic: points set by hand", scannerHelp: "You can go back to the first scanner at any time: it stays available.", skinPicker: "Let members choose their skin", skinPickerHelp: "Off: everyone sees the default skin only.",
-    skinNames: { venus: "Venus (plum and gold)", midnight: "Midnight (sapphire)", emerald: "Emerald", rosegold: "Rose gold", obsidian: "Obsidian (black and gold)", aurora: "Aurora (mint and violet)", cobalt: "Cobalt black (default)", garnet: "Garnet (wine and gold)", pearl: "Black pearl (silver)" },
+    skinNames: { venus: "Venus (plum and gold)", midnight: "Midnight (sapphire)", emerald: "Emerald", rosegold: "Rose gold", obsidian: "Obsidian (black and gold)", aurora: "Aurora (mint and violet)", cobalt: "Cobalt black (default)", garnet: "Garnet (wine and gold)", pearl: "Black pearl (silver)", graphite: "Graphite (pro, sober)", navy: "Navy (pro, sober)", stone: "Stone (pro, sober)", glassice: "Ice glass", glassrose: "Rose glass", glasssmoke: "Smoked glass" },
     curtain: "Fitting-room curtain", curtainHelp: "When the fitting room opens (site and app) two curtains part like in a real one.", curtainTone: "Curtain colour", tones: { plum: "Plum", noir: "Black", ivory: "Ivory", emerald: "Emerald" }, curtainEvery: "Every time", curtainEveryHelp: "Off: once per visit.",
     logo: "App icon (optional)", logoHelp: "Replaces the S with the Venus cross in the “HOV · APP” logo. Square, at least 256 px. The words are edited in Admin › Texts › HovApp (logoTop, logoSub).",
     homeBanner: "“Scanner and fitting room” band on the app home", homeBannerHelp: "Two picture tiles under today's sky. Pictures: Admin › Images › HOV APP.",
@@ -93,7 +93,7 @@ const L = {
     tabs: { overview: "Podsumowanie", design: "Skórki i projekt aplikacji", features: "Funkcje dodatkowe", links: "Odnośniki", look: "Wygląd i logo", fitting: "Przymierzalnia 3D", pieces: "Rzeczy w przymierzalni", prices: "Ceny i płatności", access: "Dostęp: darmowe czy płatne", tests: "Testy i profile testowe", data: "Użytkownicy i zamówienia", signin: "Logowanie Google / Facebook" },
     lookLead: "Wygląd aplikacji: skórki do wyboru, logo, kotara przymierzalni i pas na ekranie głównym.",
     skinsTitle: "Włączone skórki", skinsHelp: "Włącz skórki, które użytkownicy mogą wybrać (w Ja › Wygląd). Domyślna jest zawsze dostępna.", skinDefault: "domyślna", makeDefault: "Ustaw jako domyślną", scannerTitle: "Self scanner", scannerV2: "Nowy: automatyczny, z rozpoznawaniem twarzy", scannerClassic: "Klasyczny: punkty wybierane ręcznie", scannerHelp: "Do pierwszego skanera można wrócić w każdej chwili: zostaje dostępny.", skinPicker: "Pozwól użytkownikom wybierać skórkę", skinPickerHelp: "Wyłączone: wszyscy widzą tylko domyślną skórkę.",
-    skinNames: { venus: "Wenus (śliwka i złoto)", midnight: "Północ (szafir)", emerald: "Szmaragd", rosegold: "Różowe złoto", obsidian: "Obsydian (czerń i złoto)", aurora: "Zorza (mięta i fiolet)", cobalt: "Czerń kobaltowa (domyślna)", garnet: "Granat (wino i złoto)", pearl: "Czarna perła (srebro)" },
+    skinNames: { venus: "Wenus (śliwka i złoto)", midnight: "Północ (szafir)", emerald: "Szmaragd", rosegold: "Różowe złoto", obsidian: "Obsydian (czerń i złoto)", aurora: "Zorza (mięta i fiolet)", cobalt: "Czerń kobaltowa (domyślna)", garnet: "Granat (wino i złoto)", pearl: "Czarna perła (srebro)", graphite: "Grafit (pro, stonowana)", navy: "Navy (pro, stonowana)", stone: "Kamień (pro, stonowana)", glassice: "Szkło lodowe", glassrose: "Szkło różane", glasssmoke: "Szkło dymione" },
     curtain: "Kotara przymierzalni", curtainHelp: "Przy otwarciu przymierzalni (strona i aplikacja) dwie kotary rozsuwają się jak w prawdziwej.", curtainTone: "Kolor kotary", tones: { plum: "Śliwka", noir: "Czerń", ivory: "Kość słoniowa", emerald: "Szmaragd" }, curtainEvery: "Za każdym razem", curtainEveryHelp: "Wyłączone: raz na wizytę.",
     logo: "Ikona aplikacji (opcjonalna)", logoHelp: "Zastępuje S z krzyżem Wenus w logo „HOV · APP”. Kwadrat, co najmniej 256 px. Napisy zmienisz w Admin › Teksty › HovApp (logoTop, logoSub).",
     homeBanner: "Pas „Skaner i przymierzalnia” na ekranie głównym aplikacji", homeBannerHelp: "Dwa kafle ze zdjęciem pod dzisiejszym niebem. Obrazy: Admin › Obrazy › HOV APP.",
@@ -248,7 +248,7 @@ export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inAp
           <Field label={t.bannerImage} className="mt-5">
             <ImageUploader value={app.bannerImage ? [app.bannerImage] : []} onChange={(v) => setApp({ ...app, bannerImage: v[v.length - 1] ?? "" })} folder="hovapp" max={1} labels={{ ...up, help: t.imgHelp }} />
           </Field>
-          {saveBar(() => save("hov_app", { ...app, skinsV: 2 }))}
+          {saveBar(() => save("hov_app", { ...app, skinsV: 3 }))}
         </Card>
       )}
 
@@ -305,7 +305,7 @@ export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inAp
           <Field label={t.logo} className="mt-5">
             <ImageUploader value={app.logo ? [app.logo] : []} onChange={(v) => setApp({ ...app, logo: v[v.length - 1] ?? "" })} folder="hovapp" max={1} labels={{ ...up, help: t.logoHelp }} />
           </Field>
-          {saveBar(() => save("hov_app", { ...app, skinsV: 2 }))}
+          {saveBar(() => save("hov_app", { ...app, skinsV: 3 }))}
         </Card>
       )}
 
@@ -362,7 +362,7 @@ export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inAp
               </div>
             </div>
           )}
-          {saveBar(() => save("hov_app", { ...app, skinsV: 2 }))}
+          {saveBar(() => save("hov_app", { ...app, skinsV: 3 }))}
         </Card>
       )}
 

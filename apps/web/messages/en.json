@@ -3551,7 +3551,13 @@
         "aurora": "Aurora",
         "cobalt": "Cobalt black",
         "garnet": "Garnet",
-        "pearl": "Black pearl"
+        "pearl": "Black pearl",
+        "graphite": "Graphite",
+        "navy": "Navy",
+        "stone": "Stone",
+        "glassice": "Ice glass",
+        "glassrose": "Rose glass",
+        "glasssmoke": "Smoked glass"
       },
       "adminTitle": "HOV APP admin panel",
       "adminText": "Look, skins, scanner and every text of the app, in sync with the website."

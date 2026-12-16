@@ -10,7 +10,7 @@ import {
   APP_BGS, APP_BRAND_DEFAULT, APP_DESIGNS, APP_DOCKS, APP_FONTS_BODY, APP_FONTS_DISPLAY, APP_HEADERS, APP_HOME_DEFAULT, APP_HOME_LABEL, APP_ICON_SETS, APP_TAB_ICON, APP_TAB_SETKEY, APP_TABS_DEFAULT,
   DESIGNS, FONT_CSS, FONT_LABEL, resolveLook, type AppBrand, type AppDesign, type AppTab, type L3,
 } from "@/lib/app-brand";
-import { SKIN_SWATCH } from "@/lib/app-skins";
+import { APP_MATS, SKIN_SWATCH } from "@/lib/app-skins";
 import { cn } from "@/lib/cn";
 import { DevicePreview } from "./DevicePreview";
 import { ImageUploader } from "./ImageUploader";
@@ -26,7 +26,8 @@ const T = {
     asSkin: "Come la skin", display: "Carattere dei titoli", body: "Carattere dei testi", dock: "Menu in basso", header: "Testata", bg: "Sfondo", icons: "Icone del menu", radius: "Angoli", labels: "Nomi sotto le icone", stars: "Quantità di stelle", premium: "Pulsante Premium in alto",
     docks: { pill: "Capsula", bar: "Barra piena", float: "Pillola fluttuante", orbit: "Orbita (cerchio sull'attivo)", glass: "Vetro dorato" },
     headers: { glass: "Vetro (logo a sinistra)", solid: "Piena (logo a sinistra)", center: "Logo al centro" },
-    bgs: { stars: "Stelle", aurora: "Aurora", grain: "Grana della carta", velvet: "Velluto", none: "Nessuno" },
+    bgs: { stars: "Stelle", aurora: "Aurora", grain: "Grana della carta", velvet: "Velluto", plain: "Sobrio (una luce dall'alto)", mesh: "Sfumatura morbida (per il vetro)", none: "Nessuno" },
+    mat: "Schede", mats: { std: "Luminose (classiche)", pro: "Pro: piatte e sobrie", glass: "Vetro satinato" },
     setNames: { house: "Della casa", classic: "Linea", celeste: "Celeste", deco: "Déco", solid: "Piene", orbit: "Orbite", duo: "Due toni", gold: "Gioielli d'oro", enamel: "Smalto celeste" },
     on: "Sì", off: "No", brand: "Nome, titolo e icona dell'app", name: "Nome dell'app (logo)", sub: "Sottotitolo del logo", title: "Titolo nella scheda del browser", icon: "Icona dell'app installata (quadrata, 512 px)", iconHelp: "Vale per «Aggiungi a schermata Home». Vuoto: l'icona della casa.", empty: "Vuoto = testo predefinito",
     colors: "Colori sopra la tavolozza", colorsLead: "Questi colori si posano sopra qualsiasi colorazione scelta dagli utenti. Vuoto = quelli della colorazione.",
@@ -41,7 +42,8 @@ const T = {
     asSkin: "As the skin", display: "Heading font", body: "Text font", dock: "Bottom menu", header: "Header", bg: "Backdrop", icons: "Menu icons", radius: "Corners", labels: "Names under the icons", stars: "Number of stars", premium: "Premium button at the top",
     docks: { pill: "Capsule", bar: "Solid bar", float: "Floating pill", orbit: "Orbit (circle on the active one)", glass: "Golden glass" },
     headers: { glass: "Glass (logo left)", solid: "Solid (logo left)", center: "Logo in the centre" },
-    bgs: { stars: "Stars", aurora: "Aurora", grain: "Paper grain", velvet: "Velvet", none: "None" },
+    bgs: { stars: "Stars", aurora: "Aurora", grain: "Paper grain", velvet: "Velvet", plain: "Sober (one light from the top)", mesh: "Soft gradient (for glass)", none: "None" },
+    mat: "Cards", mats: { std: "Glowing (classic)", pro: "Pro: flat and sober", glass: "Frosted glass" },
     setNames: { house: "The house's", classic: "Line", celeste: "Celestial", deco: "Deco", solid: "Solid", orbit: "Orbits", duo: "Two-tone", gold: "Gold charms", enamel: "Celestial enamel" },
     on: "Yes", off: "No", brand: "App name, title and icon", name: "App name (logo)", sub: "Logo subtitle", title: "Browser tab title", icon: "Icon of the installed app (square, 512 px)", iconHelp: "Used for “Add to Home screen”. Empty: the house icon.", empty: "Empty = default text",
     colors: "Colours over the palette", colorsLead: "These colours sit on top of whatever palette members choose. Empty = the palette's own.",
@@ -56,7 +58,8 @@ const T = {
     asSkin: "Jak skórka", display: "Krój tytułów", body: "Krój tekstu", dock: "Menu na dole", header: "Nagłówek", bg: "Tło", icons: "Ikony menu", radius: "Narożniki", labels: "Nazwy pod ikonami", stars: "Liczba gwiazd", premium: "Przycisk Premium u góry",
     docks: { pill: "Kapsuła", bar: "Pełny pasek", float: "Pływająca pigułka", orbit: "Orbita (koło na aktywnej)", glass: "Złote szkło" },
     headers: { glass: "Szkło (logo z lewej)", solid: "Pełny (logo z lewej)", center: "Logo pośrodku" },
-    bgs: { stars: "Gwiazdy", aurora: "Zorza", grain: "Ziarno papieru", velvet: "Aksamit", none: "Brak" },
+    bgs: { stars: "Gwiazdy", aurora: "Zorza", grain: "Ziarno papieru", velvet: "Aksamit", plain: "Stonowane (jedno światło z góry)", mesh: "Miękki gradient (do szkła)", none: "Brak" },
+    mat: "Karty", mats: { std: "Świetliste (klasyczne)", pro: "Pro: płaskie i stonowane", glass: "Matowe szkło" },
     setNames: { house: "Domu", classic: "Linia", celeste: "Niebiańskie", deco: "Deco", solid: "Pełne", orbit: "Orbity", duo: "Dwa tony", gold: "Złote zawieszki", enamel: "Niebiańska emalia" },
     on: "Tak", off: "Nie", brand: "Nazwa, tytuł i ikona aplikacji", name: "Nazwa aplikacji (logo)", sub: "Podtytuł logo", title: "Tytuł karty przeglądarki", icon: "Ikona zainstalowanej aplikacji (kwadrat, 512 px)", iconHelp: "Dla „Dodaj do ekranu głównego”. Puste: ikona domu.", empty: "Puste = tekst domyślny",
     colors: "Kolory nad paletą", colorsLead: "Te kolory kładą się na każdej palecie wybranej przez użytkowników. Puste = kolory palety.",
@@ -144,6 +147,7 @@ export function AppDesignEditor({ initial, defaultSkin, inApp = false, fontClass
             {sel(t.dock, b.dock, APP_DOCKS.map((k) => [k, t.docks[k]]), (v) => set({ dock: v as AppBrand["dock"] }))}
             {sel(t.header, b.header, APP_HEADERS.map((k) => [k, t.headers[k]]), (v) => set({ header: v as AppBrand["header"] }))}
             {sel(t.bg, b.bg, APP_BGS.map((k) => [k, t.bgs[k]]), (v) => set({ bg: v as AppBrand["bg"] }))}
+            {sel(t.mat, b.mat, APP_MATS.map((k) => [k, t.mats[k]]), (v) => set({ mat: v as AppBrand["mat"] }))}
             {sel(t.icons, b.icons, APP_ICON_SETS.map((k) => [k, t.setNames[k as keyof typeof t.setNames] ?? k]), (v) => set({ icons: v as AppBrand["icons"] }))}
             <label className="block">
               <span className={labelClass}>{t.labels}</span>
@@ -303,20 +307,20 @@ function DesignCard({ k, on, onPick, locale, skin }: { k: AppDesign; on: boolean
         {d.bg === "stars" && <span aria-hidden className="absolute inset-0 opacity-70" style={{ backgroundImage: "radial-gradient(1px 1px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 20%, #fff, transparent), radial-gradient(1px 1px at 40% 70%, #fff, transparent), radial-gradient(1px 1px at 85% 60%, #fff, transparent), radial-gradient(1px 1px at 55% 45%, #fff, transparent)" }} />}
         {d.bg === "aurora" && <span aria-hidden className="absolute -inset-4 opacity-70 blur-xl" style={{ background: `radial-gradient(40% 30% at 25% 35%, ${w.accent}, transparent 70%), radial-gradient(40% 30% at 75% 25%, ${w.halo}, transparent 70%)` }} />}
         {d.bg === "velvet" && <span aria-hidden className="absolute inset-0" style={{ background: "repeating-linear-gradient(90deg, rgba(0,0,0,.3) 0 6%, rgba(255,255,255,.05) 9%, rgba(0,0,0,.25) 14%)" }} />}
+        {d.bg === "mesh" && <span aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(60% 40% at 10% 10%, ${w.halo}, transparent 70%), radial-gradient(55% 40% at 95% 30%, ${w.accent}55, transparent 70%), radial-gradient(70% 45% at 40% 100%, ${w.halo}aa, transparent 70%)` }} />}
         {d.bg === "grain" && <span aria-hidden className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,.4) 1px, transparent 1px)", backgroundSize: "3px 3px" }} />}
         <span className={cn("absolute inset-x-0 top-0 flex h-8 items-center gap-1.5 px-2.5", d.header === "solid" && "bg-black/40", d.header === "center" && "justify-center")}>
           <span className="h-4 w-4 rounded-[5px]" style={{ background: `radial-gradient(circle at 30% 25%, #fff, ${w.accent} 55%, ${w.halo})` }} />
           <span className="text-[9px] tracking-[0.08em]" style={{ fontFamily: disp }}>HOV · APP</span>
         </span>
-        <span className="absolute inset-x-2.5 top-11 block border border-white/15 bg-white/[0.06] p-2" style={{ borderRadius: `${0.9 * r}rem` }}>
+        <span className={cn("absolute inset-x-2.5 top-11 block border p-2", d.mat === "glass" ? "border-white/30 bg-white/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,.35)] backdrop-blur-md" : d.mat === "pro" ? "border-white/[0.08] bg-black/35" : "border-white/15 bg-white/[0.06]")} style={{ borderRadius: `${0.9 * r}rem` }}>
           <span className="block text-[7px] tracking-[0.2em] uppercase" style={{ color: w.accent, fontFamily: body }}>Venus</span>
           <span className="mt-0.5 block text-[15px] leading-[1.05]" style={{ fontFamily: disp }}>Venus in Libra</span>
           <span className="mt-1 block h-1 w-3/4 rounded bg-white/20" />
           <span className="mt-1 block h-1 w-1/2 rounded bg-white/15" />
         </span>
         <span className="absolute inset-x-2.5 top-[6.6rem] grid grid-cols-2 gap-1.5">
-          <span className="h-9 border border-white/10 bg-white/[0.05]" style={{ borderRadius: `${0.6 * r}rem` }} />
-          <span className="h-9 border border-white/10 bg-white/[0.05]" style={{ borderRadius: `${0.6 * r}rem` }} />
+          {[0, 1].map((i) => <span key={i} className={cn("h-9 border", d.mat === "glass" ? "border-white/25 bg-white/[0.12] backdrop-blur-md" : d.mat === "pro" ? "border-white/[0.08] bg-black/35" : "border-white/10 bg-white/[0.05]")} style={{ borderRadius: `${0.6 * r}rem` }} />)}
         </span>
         <Dock kind={d.dock} accent={w.accent} r={r} />
       </span>

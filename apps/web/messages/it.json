@@ -3551,7 +3551,13 @@
         "aurora": "Aurora",
         "cobalt": "Nero cobalto",
         "garnet": "Granato",
-        "pearl": "Perla nera"
+        "pearl": "Perla nera",
+        "graphite": "Grafite",
+        "navy": "Blu navy",
+        "stone": "Pietra",
+        "glassice": "Vetro ghiaccio",
+        "glassrose": "Vetro rosa",
+        "glasssmoke": "Vetro fumé"
       },
       "adminTitle": "Pannello admin HOV APP",
       "adminText": "Aspetto, skin, scanner e tutti i testi dell'app, sincronizzati con il sito."

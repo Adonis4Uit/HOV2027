@@ -33,15 +33,20 @@ function TileCard({ x }: { x: Tile }) {
   const studioAlt = useFeature("wallpaper");
   if (!READY.has(x.key) || (!on && !(x.key === "studio" && studioAlt))) return null;
   return (
-    <Link href={x.href} className="group flex min-h-[7.5rem] flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-[color:var(--app-gold)]/60">
-      <span className="flex items-center justify-between">
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[color:var(--app-gold)]/15 text-[color:var(--app-glow)]"><Icon name={x.icon} className="h-5 w-5" /></span>
-        {x.site && <Icon name="external" className="h-3.5 w-3.5 opacity-50" />}
+    <Link
+      href={x.href}
+      className="app-tile group relative flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 transition-[border-color,transform] duration-300 hover:border-[color:var(--app-gold)]/55 active:scale-[0.985] sm:p-4"
+    >
+      <span className="flex items-start justify-between gap-2">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[color:var(--app-gold)]/12 text-[color:var(--app-glow)] ring-1 ring-[color:var(--app-gold)]/25 ring-inset">
+          <Icon name={x.icon} className="h-[18px] w-[18px]" />
+        </span>
+        <span aria-hidden className="mt-1 flex h-6 w-6 items-center justify-center rounded-full text-[color:var(--app-ink)]/40 transition-colors group-hover:text-[color:var(--app-glow)]">
+          <Icon name={x.site ? "external" : "arrow"} className="h-3.5 w-3.5" />
+        </span>
       </span>
-      <span>
-        <span className="block font-display text-xl leading-tight">{t(`${x.key}.t`)}</span>
-        <span className="mt-1 block text-xs leading-snug text-[color:var(--app-ink)]/60">{t(`${x.key}.s`)}</span>
-      </span>
+      <span className="mt-3 line-clamp-2 min-h-[2.3em] font-display text-[clamp(0.9rem,3.7vw,1.08rem)] leading-[1.15] break-words text-balance">{t(`${x.key}.t`)}</span>
+      <span className="mt-1.5 line-clamp-2 min-h-[2.7em] text-[11.5px] leading-[1.35] text-[color:var(--app-ink)]/58 sm:text-xs">{t(`${x.key}.s`)}</span>
     </Link>
   );
 }
@@ -56,7 +61,7 @@ export function MoreHub() {
         <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("moreKicker")}</p>
         <h1 className="mt-2 font-display text-[clamp(2.4rem,8vw,3.4rem)] leading-[0.95]">{t("moreTitle")}</h1>
       </header>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{TILES.map((x) => <TileCard key={x.key} x={x} />)}</div>
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">{TILES.map((x) => <TileCard key={x.key} x={x} />)}</div>
       <AppReadingOptions />
     </div>
   );

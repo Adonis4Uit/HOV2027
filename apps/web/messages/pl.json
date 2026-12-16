@@ -3551,7 +3551,13 @@
         "aurora": "Zorza",
         "cobalt": "Czerń kobaltowa",
         "garnet": "Granat",
-        "pearl": "Czarna perła"
+        "pearl": "Czarna perła",
+        "graphite": "Grafit",
+        "navy": "Navy",
+        "stone": "Kamień",
+        "glassice": "Szkło lodowe",
+        "glassrose": "Szkło różane",
+        "glasssmoke": "Szkło dymione"
       },
       "adminTitle": "Panel administratora HOV APP",
       "adminText": "Wygląd, skórki, skaner i wszystkie teksty aplikacji, zsynchronizowane ze stroną."

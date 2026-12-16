@@ -12,6 +12,7 @@ import { AppConfigProvider, useAppConfig, type AppConfigValue } from "./AppConfi
 import { SimBanner } from "./SimBanner";
 import { AppLogo } from "./AppLogo";
 import { Starfield } from "./Starfield";
+import { SKIN_MAT } from "@/lib/app-skins";
 import { AppSystem } from "./extras/AppSystem";
 import { ImpersonateBar } from "@/components/admin/ImpersonateBar";
 
@@ -75,11 +76,15 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
       data-theme="dark"
       data-app-skin={current}
       data-app-look={look.design}
+      data-app-mat={brand.mat || SKIN_MAT[current] || look.mat}
+      data-app-bg={look.bg}
       data-app-rs={look.radius !== 1 ? "" : undefined}
       style={{ ...style, fontFamily: "var(--font-inter-tight), system-ui, sans-serif" }}
       className={cn("relative isolate min-h-[100svh] bg-[color:var(--app-bg)] text-[color:var(--app-ink)]", fontClass)}
     >
-      {look.bg !== "none" && <div aria-hidden className="pointer-events-none fixed inset-0 -z-20 bg-[radial-gradient(120%_70%_at_50%_-10%,rgb(var(--app-tint)/.55),transparent_60%),radial-gradient(90%_60%_at_100%_100%,rgb(var(--app-tint2)/.45),transparent_60%),radial-gradient(70%_50%_at_0%_80%,rgb(var(--app-tint3)/.35),transparent_60%)]" />}
+      {look.bg === "plain" && <div aria-hidden className="hov-app-plain" />}
+      {look.bg === "mesh" && <div aria-hidden className="hov-app-mesh"><i /><i /><i /></div>}
+      {look.bg !== "none" && look.bg !== "plain" && look.bg !== "mesh" && <div aria-hidden className="pointer-events-none fixed inset-0 -z-20 bg-[radial-gradient(120%_70%_at_50%_-10%,rgb(var(--app-tint)/.55),transparent_60%),radial-gradient(90%_60%_at_100%_100%,rgb(var(--app-tint2)/.45),transparent_60%),radial-gradient(70%_50%_at_0%_80%,rgb(var(--app-tint3)/.35),transparent_60%)]" />}
       {look.bg === "aurora" && <div aria-hidden className="hov-app-aurora" />}
       {look.bg === "grain" && <div aria-hidden className="hov-app-grain" />}
       {look.bg === "velvet" && <div aria-hidden className="hov-app-velvet" />}
