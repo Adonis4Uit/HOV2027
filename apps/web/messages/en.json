@@ -45,7 +45,8 @@
     "salon": "Salon",
     "fitting": "3D fitting room",
     "hovapp": "Venus app",
-    "extra": "Extra"
+    "extra": "Extra",
+    "zine": "Zine"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -232,7 +233,8 @@
     "social": "Social",
     "salon": "Salon",
     "fitting": "3D fitting room",
-    "hovapp": "Venus app"
+    "hovapp": "Venus app",
+    "zine": "Zine"
   },
   "Signs": {
     "aries": "Aries",
@@ -4082,6 +4084,11 @@
       "kicker": "Community",
       "title": "The Salon",
       "text": "Rooms, threads and members of the house."
+    },
+    "zine": {
+      "kicker": "Magazine",
+      "title": "The house zine",
+      "text": "An issue a season, page by page: pieces with a past, the sky and style."
     }
   },
   "DateNight": {
@@ -4739,6 +4746,37 @@
       "reply": "Salon",
       "venus": "Venus match",
       "house": "From the house"
+    }
+  },
+  "Zine": {
+    "metaTitle": "Zine",
+    "kicker": "The house magazine",
+    "title1": "The",
+    "title2": "Zine",
+    "lead": "An issue for every season: pieces with a past, the sky, and how to dress for it. Read it page by page, on a phone or in spreads.",
+    "empty": "The first issue is on its way.",
+    "latest": "Latest issue",
+    "read": "Read the issue",
+    "pages": "{n} pages",
+    "archive": "Past issues",
+    "archiveLink": "All issues",
+    "band": "A new issue of the zine",
+    "bandCta": "Read it",
+    "reader": {
+      "prev": "Previous page",
+      "next": "Next page",
+      "page": "Page",
+      "of": "of",
+      "pages": "Pages of the issue",
+      "print": "Print / PDF",
+      "share": "Share",
+      "copied": "Link copied",
+      "full": "Full screen",
+      "exit": "Exit full screen",
+      "spread": "Spreads",
+      "single": "One page",
+      "hint": "Swipe to turn the page",
+      "issue": "Issue"
     }
   }
 }

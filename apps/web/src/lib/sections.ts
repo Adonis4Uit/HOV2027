@@ -21,6 +21,7 @@ export const SECTION_KEYS = [
   "social",
   "community",
   "fitting",
+  "zine",
 ] as const;
 export type SectionKey = (typeof SECTION_KEYS)[number];
 export type Sections = Record<SectionKey, boolean>;
@@ -45,6 +46,7 @@ export const SECTIONS_DEFAULT: Sections = {
   social: true,
   community: true,
   fitting: true,
+  zine: true,
 };
 
 /** Address prefix of each section (newsletter has no page of its own). */
@@ -58,6 +60,7 @@ export const SECTION_PATHS: Partial<Record<SectionKey, string>> = {
   readings: "/readings",
   drops: "/drops",
   atelier: "/atelier",
+  zine: "/zine",
   journal: "/journal",
   wishlist: "/account/wishlist",
   scanner: "/scanner",
@@ -108,6 +111,7 @@ export const HOME_BLOCK_KEYS = [
   "calculator",
   "quiz",
   "journal",
+  "zine",
   "social",
   "reviews",
 ] as const;
@@ -128,6 +132,7 @@ export const HOME_BLOCK_NEEDS: Partial<Record<HomeBlockKey, SectionKey | "shop">
   atelier: "atelier",
   calculator: "calculator",
   journal: "journal",
+  zine: "zine",
   social: "social",
 };
 

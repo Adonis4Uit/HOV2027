@@ -45,7 +45,8 @@
     "salon": "Salon",
     "fitting": "Przymierzalnia 3D",
     "hovapp": "Aplikacja Wenus",
-    "extra": "Extra"
+    "extra": "Extra",
+    "zine": "Zin"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -232,7 +233,8 @@
     "social": "Social",
     "salon": "Salon",
     "fitting": "Przymierzalnia 3D",
-    "hovapp": "Aplikacja Wenus"
+    "hovapp": "Aplikacja Wenus",
+    "zine": "Zin"
   },
   "Signs": {
     "aries": "Baran",
@@ -4082,6 +4084,11 @@
       "kicker": "Społeczność",
       "title": "Salon",
       "text": "Pokoje, wątki i członkowie domu."
+    },
+    "zine": {
+      "kicker": "Magazyn",
+      "title": "Zin domu",
+      "text": "Numer na sezon, strona po stronie: rzeczy z historią, niebo i styl."
     }
   },
   "DateNight": {
@@ -4739,6 +4746,37 @@
       "reply": "Salon",
       "venus": "Venus match",
       "house": "Od domu"
+    }
+  },
+  "Zine": {
+    "metaTitle": "Zin",
+    "kicker": "Magazyn domu",
+    "title1": "Zin",
+    "title2": "House of Venus",
+    "lead": "Numer na każdy sezon: rzeczy z historią, niebo i to, jak się ubierać. Czytaj strona po stronie, na telefonie albo w rozkładówkach.",
+    "empty": "Pierwszy numer jest w drodze.",
+    "latest": "Najnowszy numer",
+    "read": "Czytaj numer",
+    "pages": "{n} stron",
+    "archive": "Poprzednie numery",
+    "archiveLink": "Wszystkie numery",
+    "band": "Nowy numer zinu",
+    "bandCta": "Przeczytaj",
+    "reader": {
+      "prev": "Poprzednia strona",
+      "next": "Następna strona",
+      "page": "Strona",
+      "of": "z",
+      "pages": "Strony numeru",
+      "print": "Drukuj / PDF",
+      "share": "Udostępnij",
+      "copied": "Link skopiowany",
+      "full": "Pełny ekran",
+      "exit": "Zamknij pełny ekran",
+      "spread": "Rozkładówki",
+      "single": "Jedna strona",
+      "hint": "Przesuń palcem, aby przewrócić stronę",
+      "issue": "Numer"
     }
   }
 }

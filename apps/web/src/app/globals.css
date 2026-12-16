@@ -482,3 +482,9 @@ main .lg\:mb-40{margin-bottom:7rem}
 @keyframes hov-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 @keyframes hov-glow { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255,220,150,0)); } 50% { filter: drop-shadow(0 0 14px rgba(255,220,150,.75)); } }
 @media (prefers-reduced-motion: reduce) { [class*="hov-breathe"], [class*="hov-glow"] { animation: none !important; } }
+
+/* Zine: a page that turns in (direction in --d). */
+@keyframes hov-zine-turn { from { transform: rotateY(calc(var(--d, 1) * -62deg)); opacity: 0.15; } to { transform: none; opacity: 1; } }
+.hov-zine-turn { animation: hov-zine-turn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; backface-visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .hov-zine-turn { animation: none; } }
+@media print { header, footer, nav, [data-float-dock] { display: none !important; } }

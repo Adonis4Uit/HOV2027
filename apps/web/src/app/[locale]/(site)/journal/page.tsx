@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
+import { ZineBand } from "@/components/zine/ZineBand";
 import { Glossary } from "@/components/journal/Glossary";
 import { JournalBrowser, type JournalItem } from "@/components/journal/JournalBrowser";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
@@ -57,6 +58,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
   return (
     <>
       <PageHero image={heroImg.journal} kicker={<>{t("kicker")} · N° {String(all.length).padStart(2, "0")}</>} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-16" />
+      <ZineBand className="-mt-10 mb-6 md:-mt-12" />
 
       {/* Cover story and the latest */}
       {lead && (

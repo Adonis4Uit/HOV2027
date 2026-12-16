@@ -30,6 +30,7 @@ export default async function ExtraPage({ params }: { params: Promise<{ locale: 
     { key: "numerology", href: "/numerology", icon: "numerology", show: on("numerology") },
     { key: "tarot", href: "/tarot", icon: "tarot", show: on("tarot") },
     { key: "salon", href: "/salon", icon: "users", show: on("community") },
+    { key: "zine", href: "/zine", icon: "journal", show: on("zine") },
   ];
   const cards = list.filter((c) => c.show);
   return (

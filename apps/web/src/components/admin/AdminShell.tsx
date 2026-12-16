@@ -16,6 +16,7 @@ const ICONS: Record<string, IconName> = {
   menus: "menu",
   theme: "eye",
   notices: "star",
+  zine: "journal",
   sections: "eye",
   discounts: "gift",
   emails: "mail",

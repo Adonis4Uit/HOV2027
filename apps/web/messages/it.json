@@ -45,7 +45,8 @@
     "salon": "Salotto",
     "fitting": "Camerino 3D",
     "hovapp": "App di Venere",
-    "extra": "Extra"
+    "extra": "Extra",
+    "zine": "Zine"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -232,7 +233,8 @@
     "social": "Social",
     "salon": "Salotto",
     "fitting": "Camerino 3D",
-    "hovapp": "App di Venere"
+    "hovapp": "App di Venere",
+    "zine": "Zine"
   },
   "Signs": {
     "aries": "Ariete",
@@ -4082,6 +4084,11 @@
       "kicker": "Community",
       "title": "Il Salon",
       "text": "Stanze, discussioni e membri della maison."
+    },
+    "zine": {
+      "kicker": "Rivista",
+      "title": "La zine della maison",
+      "text": "Un numero a stagione, pagina per pagina: capi con un passato, il cielo e lo stile."
     }
   },
   "DateNight": {
@@ -4739,6 +4746,37 @@
       "reply": "Salon",
       "venus": "Venus match",
       "house": "Dalla casa"
+    }
+  },
+  "Zine": {
+    "metaTitle": "Zine",
+    "kicker": "La rivista della maison",
+    "title1": "La",
+    "title2": "Zine",
+    "lead": "Un numero per ogni stagione: capi con un passato, il cielo e come vestirsi. Sfogliala pagina per pagina, sul telefono o a doppia pagina.",
+    "empty": "Il primo numero è in arrivo.",
+    "latest": "Ultimo numero",
+    "read": "Leggi il numero",
+    "pages": "{n} pagine",
+    "archive": "Numeri precedenti",
+    "archiveLink": "Tutti i numeri",
+    "band": "Un nuovo numero della zine",
+    "bandCta": "Leggila",
+    "reader": {
+      "prev": "Pagina precedente",
+      "next": "Pagina successiva",
+      "page": "Pagina",
+      "of": "di",
+      "pages": "Pagine del numero",
+      "print": "Stampa / PDF",
+      "share": "Condividi",
+      "copied": "Link copiato",
+      "full": "Schermo intero",
+      "exit": "Esci dallo schermo intero",
+      "spread": "Doppia pagina",
+      "single": "Una pagina",
+      "hint": "Scorri col dito per girare pagina",
+      "issue": "Numero"
     }
   }
 }

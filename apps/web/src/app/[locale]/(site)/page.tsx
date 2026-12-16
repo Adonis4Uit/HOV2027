@@ -17,6 +17,7 @@ import { Fragment } from "react";
 import { getSettings } from "@/lib/settings";
 import { HOME_BLOCK_NEEDS, type HomeBlockKey } from "@/lib/sections";
 import { SocialBand } from "@/components/social/SocialBand";
+import { ZineBand } from "@/components/zine/ZineBand";
 import { SkyToday } from "@/components/home/SkyToday";
 import { ReviewsBand } from "@/components/home/ReviewsBand";
 import { WeekAhead } from "@/components/sky/WeekAhead";
@@ -67,6 +68,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     atelier: <AtelierBand />,
     calculator: <CalculatorBand />,
     journal: <Journal locale={locale} />,
+    zine: <ZineBand />,
     social: <SocialBand />,
     reviews: <ReviewsBand />,
   };
