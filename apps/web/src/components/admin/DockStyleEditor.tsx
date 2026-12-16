@@ -31,7 +31,7 @@ export function DockStyleEditor({ dock, setDock, locale }: { dock: FloatDock; se
           {SPHERE_SETS.map((s) => (
             <button key={s.id} type="button" onClick={() => setDock((d) => ({ ...d, sphereSet: s.id }))} className={cn(chip((dock.sphereSet ?? "gold") === s.id), "flex flex-col items-center gap-2 py-3")}>
               <span className="flex gap-1">{(["venus", "star", "shop"] as IconName[]).map((n) => (
-                <span key={n} className={cn("flex h-7 w-7 items-center justify-center", s.shape === "circle" && "rounded-full", s.shape === "square" && "rounded-[30%]")} style={{ background: s.bg, clipPath: s.shape === "diamond" ? SHAPE_CLIP.diamond : undefined, color: s.icon }}><Icon name={n} className="h-3.5 w-3.5" /></span>
+                <span key={n} className={cn("relative flex h-7 w-7 items-center justify-center", s.shape === "circle" && "rounded-full", s.shape === "square" && "rounded-[30%]")} style={{ background: s.img ? `url(/_next/image?url=${encodeURIComponent(s.img)}&w=64&q=75) center / 125% no-repeat` : s.bg, clipPath: s.shape === "diamond" ? SHAPE_CLIP.diamond : undefined, color: s.icon }}><Icon name={n} className="relative h-3.5 w-3.5" /></span>
               ))}</span>
               {s.name}
             </button>
@@ -43,7 +43,7 @@ export function DockStyleEditor({ dock, setDock, locale }: { dock: FloatDock; se
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
           {TRIGGERS.map((p) => (
             <button key={p.id} type="button" onClick={() => setDock((d) => ({ ...d, trigger: { preset: p.id } }))} className={cn(chip((tr.preset ?? "venus") === p.id), "flex flex-col items-center gap-2 py-3")}>
-              <span className={cn("flex h-10 w-10 items-center justify-center", p.shape === "circle" && "rounded-full")} style={{ background: p.bg, color: p.fg, clipPath: SHAPE_CLIP[p.shape] }}>{centre(p.icon, "h-5 w-5")}</span>
+              <span className={cn("flex h-10 w-10 items-center justify-center", p.shape === "circle" && "rounded-full")} style={{ background: p.img ? `url(/_next/image?url=${encodeURIComponent(p.img)}&w=96&q=75) center / 125% no-repeat` : p.bg, color: p.fg, clipPath: p.img ? undefined : SHAPE_CLIP[p.shape] }}>{centre(p.icon, "h-5 w-5")}</span>
               {p.name}
             </button>
           ))}

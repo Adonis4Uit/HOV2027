@@ -723,8 +723,18 @@ other account.
 - **Readings admin** (`ReadingRow.tsx`): buttons with words ("Send the … e-mail again", "Note for the client") and a
   large green "E-mail sent to … at hh:mm" badge; order resend shows a big confirmation too.
 
+- **Fan menu looks** (`lib/dock-styles.ts`, `components/admin/DockStyleEditor.tsx`, `IconPicker.tsx`): 10 drawn sphere
+  sets + 10 Higgsfield charm sets (`charm-*`, pictures in `media/gen/charms/`), 10 drawn trigger models + 10 charm
+  triggers; per trigger: shape (circle/square/diamond/hex), centre icon (all house icons, glyphs or upload), idle
+  animation (pulse, spin, breathe, orbit, glow, still), speed; opening animation (spring, fade, zoom, cascade); per item
+  an on/off switch and the full icon picker (`ICON_NAMES` exported from `Icon.tsx`). Stored in `float_dock`
+  (`sphereSet`, `trigger{preset,shape,icon,anim,speed}`, `openAnim`).
+- **hov-mail v7 deployed** (entry imports commit 239510e) and `venus_mail_ready = true`: Venus match e-mails are live
+  (boot test answered `product_unavailable` for a fake id, as expected).
+- **Bare page guard**: `app/[locale]/layout.tsx` reloads once if the stylesheet did not load (happens during a publish).
+
 ### Open
-- Deploy `hov-mail` (verify_jwt false) with the two files from `supabase/functions/hov-mail/` so `venus_match` works,
+- (done) Deploy `hov-mail` (verify_jwt false) with the two files from `supabase/functions/hov-mail/` so `venus_match` works,
   then `insert into site_settings (key, value) values ('venus_mail_ready', 'true') on conflict (key) do update set value = 'true';`
   Until then `notify_venus_matches` refuses with `mail_not_ready` (so nobody is marked as told without an e-mail).
 - Build of 49484ca (all of session 13) completed and published; not yet clicked through on the live site.

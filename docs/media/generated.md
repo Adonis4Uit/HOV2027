@@ -38,3 +38,7 @@ charcoal-fedora, black-patent-pumps, cognac-oxfords, gold-medallion, pearl-stran
 `gen/lab/`: wardrobe, tension, scent, datenight, today, certificate, club, hunt, tradein = slots `lab.*`.
 All replaceable in Admin › Images. No video and no 3D model was generated in this session (3D is on pause).
 
+
+## 2026-12-16 — charm set for the fan menu (GPT Image 2.6 low, transparent, 10 × 0.75 = 7.5 credits)
+`gen/charms/`: medallion, seal, emerald, pearl, cameo, velvet, moon, star, onyx, crystal. Used as sphere styles and
+trigger models `charm-<name>` in `lib/dock-styles.ts` (Admin › Menus › Fan menu). Imported with `hov-import`.

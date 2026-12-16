@@ -1,5 +1,5 @@
 /** Looks of the fan menu (Admin › Menus › Fan menu): ten sphere sets and ten trigger buttons, all overridable. */
-export type SphereSet = { id: string; name: string; bg: string; ring: string; icon: string; shadow: string; shape: "circle" | "square" | "diamond" };
+export type SphereSet = { id: string; name: string; bg: string; ring: string; icon: string; shadow: string; shape: "circle" | "square" | "diamond"; /** A picture (Higgsfield charm) instead of a drawn body. */ img?: string };
 export const SPHERE_SETS: SphereSet[] = [
   { id: "gold", name: "Gold orb", bg: "radial-gradient(circle at 32% 28%,#F3E3BC,#C9A46A 40%,#6E2340 100%)", ring: "rgba(255,255,255,.25)", icon: "#0C0B0D", shadow: "0 10px 24px -8px rgba(110,35,64,.7)", shape: "circle" },
   { id: "noir", name: "Noir", bg: "radial-gradient(circle at 30% 25%,#3A3540,#0C0B0D 70%)", ring: "rgba(201,164,106,.5)", icon: "#C9A46A", shadow: "0 10px 24px -8px rgba(0,0,0,.8)", shape: "circle" },
@@ -14,7 +14,7 @@ export const SPHERE_SETS: SphereSet[] = [
 ];
 
 export type TriggerAnim = "pulse" | "spin" | "breathe" | "orbit" | "glow" | "none";
-export type Trigger = { id: string; name: string; bg: string; fg: string; ring: string; shape: "circle" | "square" | "diamond" | "hex"; anim: TriggerAnim; icon: string };
+export type Trigger = { id: string; name: string; bg: string; fg: string; ring: string; shape: "circle" | "square" | "diamond" | "hex"; anim: TriggerAnim; icon: string; img?: string };
 export const TRIGGERS: Trigger[] = [
   { id: "venus", name: "Venus noir", bg: "#0C0B0D", fg: "#C9A46A", ring: "rgba(201,164,106,.4)", shape: "circle", anim: "pulse", icon: "♀" },
   { id: "sun", name: "Gold sun", bg: "radial-gradient(circle at 32% 28%,#FFF1C9,#C9A46A 55%,#8A6A33)", fg: "#1E140A", ring: "rgba(255,241,201,.6)", shape: "circle", anim: "glow", icon: "star" },
@@ -35,3 +35,22 @@ export const SHAPE_CLIP: Record<string, string | undefined> = {
   hex: "polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)",
 };
 export const SPEED: Record<string, number> = { slow: 1.8, normal: 1, fast: 0.55 };
+
+/** The charm set made with Higgsfield (Storage media/gen/charms/): pictures, not only spheres. */
+const CH = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/charms/";
+export const CHARMS: { id: string; name: string; icon: string }[] = [
+  { id: "medallion", name: "Deco medallion", icon: "#1E140A" },
+  { id: "seal", name: "Wax seal", icon: "#F3E3BC" },
+  { id: "emerald", name: "Emerald", icon: "#F7F1E0" },
+  { id: "pearl", name: "Pearl", icon: "#5E3F52" },
+  { id: "cameo", name: "Cameo", icon: "#5E3F52" },
+  { id: "velvet", name: "Velvet button", icon: "#F3E3BC" },
+  { id: "moon", name: "Gold moon", icon: "#1E140A" },
+  { id: "star", name: "Gold star", icon: "#1E140A" },
+  { id: "onyx", name: "Onyx tile", icon: "#E3C98F" },
+  { id: "crystal", name: "Crystal", icon: "#5E3F52" },
+];
+for (const c of CHARMS) {
+  SPHERE_SETS.push({ id: `charm-${c.id}`, name: `✦ ${c.name}`, bg: "transparent", ring: "transparent", icon: c.icon, shadow: "none", shape: "circle", img: `${CH}${c.id}.png` });
+  TRIGGERS.push({ id: `charm-${c.id}`, name: `✦ ${c.name}`, bg: "transparent", fg: c.icon, ring: "rgba(201,164,106,.4)", shape: "circle", anim: "breathe", icon: "♀", img: `${CH}${c.id}.png` });
+}
