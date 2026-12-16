@@ -101,7 +101,10 @@ export function useForWhom(fill: (p: Person) => void) {
     const r = await saveChart({ label: label.trim(), relation: "other", date: last.date, time: last.time || undefined, cityId: last.city?.id ?? null });
     setStatus(r.ok ? "kept" : "error");
   };
-  return { signedIn: !!user, hasProfile: !!profile?.birth_date, mode, setMode, reset, pick, people, after, keep, status, last };
+  /** The person opened is already among the saved ones (a link from Venus Passports). */
+  const known = () => setStatus("kept");
+  const quietOther = () => setModeState("other");
+  return { signedIn: !!user, hasProfile: !!profile?.birth_date, mode, setMode, reset, pick, people, after, keep, known, quietOther, status, last };
 }
 
 /** The bar above a form: for me / for someone else, saved people, reset, and what happened after. */
@@ -183,5 +186,36 @@ export function ForWhomBar({ fw, tone = "light", className }: { fw: ReturnType<t
         </p>
       )}
     </div>
+  );
+}
+
+/** Under a result calculated for someone else: keep their Venus Passport in one tap. */
+export function KeepPassport({ fw, className }: { fw: ReturnType<typeof useForWhom>; className?: string }) {
+  const t = useTranslations("ForWhom");
+  const [label, setLabel] = useState("");
+  if (!fw.signedIn || fw.mode !== "other" || !fw.last) return null;
+  if (fw.status === "kept")
+    return (
+      <p role="status" className={cn("flex animate-[hov-pop_.45s_ease-out] flex-wrap items-center gap-2 text-[13px] text-[#C9A46A]", className)}>
+        <Icon name="check" className="h-4 w-4" /> {t("kept")}
+        <Link href="/account/passports" className="underline underline-offset-4">{t("allPassports")} →</Link>
+      </p>
+    );
+  return (
+    <form
+      className={cn("flex animate-[hov-pop_.45s_ease-out] flex-wrap items-end gap-3 rounded-2xl border border-[#C9A46A]/40 bg-[#C9A46A]/[0.07] p-4", className)}
+      onSubmit={(e) => {
+        e.preventDefault();
+        void fw.keep(label || fw.last?.name || "");
+      }}
+    >
+      <label className="min-w-[160px] flex-1">
+        <span className="block text-[10px] tracking-[0.2em] text-[#C9A46A] uppercase">{t("keepPassport")}</span>
+        <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder={fw.last.name || t("keepPh")} maxLength={60} className="h-10 w-full border-b border-[#EDE6DA]/30 bg-transparent text-sm text-[#EDE6DA] focus:border-[#C9A46A] focus:outline-none" />
+      </label>
+      <button type="submit" disabled={fw.status === "saving"} className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-[#C9A46A] px-5 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase disabled:opacity-60">
+        <Icon name="plus" className="h-3.5 w-3.5" /> {fw.status === "saving" ? "…" : t("keep")}
+      </button>
+    </form>
   );
 }

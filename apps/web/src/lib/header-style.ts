@@ -75,6 +75,8 @@ export type HeaderStyle = {
   actionsGapMobile: number;
   iconMobile: number;
   logoClearMobile: number;
+  avatarMobile: number;
+  spreadMobile: boolean;
   showLocale: boolean;
   showCurrency: boolean;
   showTheme: boolean;
@@ -119,7 +121,9 @@ export const HEADER_DEFAULT: HeaderStyle = {
   actionsGap: 16,
   actionsGapMobile: 0,
   iconMobile: 26,
-  logoClearMobile: 10,
+  logoClearMobile: 22,
+  avatarMobile: 34,
+  spreadMobile: true,
   showLocale: true,
   showCurrency: true,
   showTheme: true,
@@ -218,7 +222,9 @@ export function normalizeHeader(v: unknown): HeaderStyle {
     actionsGap: num(d.actionsGap, D.actionsGap, 0, 48),
     actionsGapMobile: num(d.actionsGapMobile, D.actionsGapMobile, 0, 24),
     iconMobile: num(d.iconMobile, D.iconMobile, 22, 40),
-    logoClearMobile: num(d.logoClearMobile, D.logoClearMobile, 0, 40),
+    logoClearMobile: num(d.logoClearMobile, D.logoClearMobile, 0, 60),
+    avatarMobile: num(d.avatarMobile, D.avatarMobile, 24, 44),
+    spreadMobile: bool(d.spreadMobile, D.spreadMobile),
     showLocale: bool(d.showLocale, D.showLocale),
     showCurrency: bool(d.showCurrency, D.showCurrency),
     showTheme: bool(d.showTheme, D.showTheme),
@@ -255,7 +261,7 @@ export function headerCss(s: HeaderStyle): string {
   if (s.shadowOnScroll) css.push(`.hov-hd[data-scrolled]{box-shadow:0 10px 30px -18px rgba(0,0,0,.45)}`);
   if (s.height) css.push(`:root{--hov-header-h:${s.height}px}`);
   css.push(`.hov-hd-in{max-width:${s.maxWidth ? `${s.maxWidth}px` : "none"};padding-left:${s.padX}px;padding-right:${s.padX}px}`);
-  css.push(`${SM}{.hov-hd-in{padding-left:${s.padXMobile}px;padding-right:${s.padXMobile}px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.hov-hd-act{gap:${s.actionsGapMobile}px !important;padding-left:${s.logoClearMobile}px;min-width:0}.hov-hd-act>*{flex-shrink:0}.hov-hd-act>button,.hov-hd-act>a,.hov-hd-act>div>button{width:${s.iconMobile}px !important;min-width:${s.iconMobile}px !important;margin-left:0 !important}.hov-hd-act>div>button[aria-haspopup]{height:${s.iconMobile + 2}px;width:${s.iconMobile + 2}px !important}.hov-hd-left{gap:4px}}`);
+  css.push(`${SM}{.hov-hd-in{padding-left:${s.padXMobile}px;padding-right:${s.padXMobile}px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.hov-hd-act{gap:${s.actionsGapMobile}px !important;padding-left:${s.logoClearMobile}px;min-width:0${s.spreadMobile ? ";justify-content:space-between !important" : ""}}.hov-hd-act>*{flex-shrink:0}.hov-hd-act>button,.hov-hd-act>a,.hov-hd-act>div>button{width:${s.iconMobile}px !important;min-width:${s.iconMobile}px !important;margin-left:0 !important}.hov-hd-act>div>button[aria-haspopup]{height:${s.avatarMobile}px;width:${s.avatarMobile}px !important;min-width:${s.avatarMobile}px !important}.hov-hd-left{gap:4px}}`);
   // Menu entries.
   css.push(`.hov-hd-nav{gap:${s.gap}px !important}`);
   css.push(`.hov-hd-link{position:relative;font-family:${f};font-size:${s.size}px;font-weight:${s.weight};letter-spacing:${s.tracking}em;text-transform:${s.upper ? "uppercase" : "none"};font-style:${s.italic ? "italic" : "normal"};${s.color ? `color:${s.color};` : ""}transition:color .3s,opacity .3s,transform .3s}`);

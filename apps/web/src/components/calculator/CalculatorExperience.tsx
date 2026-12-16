@@ -12,7 +12,7 @@ import type { StaticImageData } from "next/image";
 import { PALETTES, formatDegree } from "@/lib/style";
 import { CityField, type CityOption } from "./CityField";
 import { useBirth } from "@/components/auth/useBirth";
-import { ForWhomBar, useForWhom } from "@/components/auth/ForWhom";
+import { ForWhomBar, KeepPassport, useForWhom } from "@/components/auth/ForWhom";
 import { PassportCard } from "./PassportCard";
 import { CosmicBackdrop } from "@/components/ui/CosmicBackdrop";
 import { Orbits } from "@/components/ui/Orbits";
@@ -70,10 +70,19 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
   const formRef = useRef<HTMLFormElement>(null);
   const submitRef = useRef<HTMLButtonElement>(null);
   const filled = useRef(!!initial.date);
+  const savedLink = useRef(false);
   useEffect(() => {
     const q = new URLSearchParams(location.search);
+    // ?for=other (from Venus Passports): start on "someone else" with an empty form.
+    if (q.get("for") === "other" && !q.get("d")) {
+      filled.current = true;
+      fw.setMode("other");
+      return;
+    }
     const d = q.get("d") ?? "";
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+    savedLink.current = q.get("s") === "1";
+    if (savedLink.current) fw.quietOther();
     filled.current = true;
     const t = /^\d{2}:\d{2}$/.test(q.get("t") ?? "") ? q.get("t")! : "";
     const c = /^\d+$/.test(q.get("c") ?? "") ? Number(q.get("c")) : null;
@@ -144,7 +153,9 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
       }
       const r: Result = { chart: data.chart, city: data.city, date, time: useTime ? time : "", name: name.trim() };
       setResult(r);
-      void fw.after({ date, time: r.time, city: city ?? null, name: r.name }, { auto });
+      void fw.after({ date, time: r.time, city: city ?? null, name: r.name }, { auto }).then(() => {
+        if (savedLink.current) fw.known();
+      });
       // Sweep Venus round the wheel at least once before it settles on the birth position.
       setWheelLon((prev) => prev + 360 + ((r.chart.venus.longitude - (prev % 360) + 360) % 360));
       const q = new URLSearchParams({ d: date });
@@ -329,6 +340,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
               </div>
               <div className="col-span-12 flex flex-col justify-between gap-10 lg:col-span-4 lg:col-start-9">
                 <p className="font-display text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.1] italic">“{tStyle(`${venus}.essence`)}”</p>
+                <KeepPassport fw={fw} />
                 <div className="flex flex-wrap gap-4">
                   <button
                     type="button"

@@ -891,7 +891,8 @@
       "community": "Salon page",
       "messages": "Messages",
       "certificates": "Certificates",
-      "club": "Element club"
+      "club": "Element club",
+      "passports": "Venus Passports"
     },
     "planets": {
       "sun": "Sun",
@@ -1511,7 +1512,8 @@
     "matrix": "My Destiny Matrix",
     "settings": "Settings",
     "logout": "Sign out",
-    "salon": "Salon · community"
+    "salon": "Salon · community",
+    "passports": "Venus Passports"
   },
   "Roles": {
     "customer": "Venus User",
@@ -2588,7 +2590,9 @@
     "keepLabel": "Keep this person",
     "keepPh": "Name",
     "keep": "Save",
-    "kept": "Saved among your people."
+    "kept": "Saved in your Venus Passports.",
+    "keepPassport": "Save this Venus Passport as",
+    "allPassports": "All passports"
   },
   "ReadingOrder": {
     "discover": "Discover more",
@@ -4884,5 +4888,24 @@
     "reset": "Back to default",
     "close": "Close",
     "note": "Calm motion reloads the page to switch every effect off."
+  },
+  "Passports": {
+    "kicker": "Your passports",
+    "title": "Venus Passports",
+    "lead": "Yours and those of the people you love: partner, friends, family, clients. Open, compare and add new ones whenever you like.",
+    "new": "New Venus Passport",
+    "you": "You",
+    "venusIn": "Venus in {sign}",
+    "sun": "Sun",
+    "moon": "Moon",
+    "asc": "Ascendant",
+    "open": "Open passport",
+    "wardrobe": "Wardrobe",
+    "manage": "Edit or add a person",
+    "manageLead": "Change the data, recalculate or delete. Every change updates the passport.",
+    "emptyTitle": "No passport yet",
+    "emptyLead": "Start with yours, then add the people you dress or love.",
+    "mine": "Create my Venus Passport",
+    "metaTitle": "Venus Passports"
   }
 }

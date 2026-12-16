@@ -891,7 +891,8 @@
       "community": "Pagina Salotto",
       "messages": "Messaggi",
       "certificates": "Certificati",
-      "club": "Club degli elementi"
+      "club": "Club degli elementi",
+      "passports": "Passaporti di Venere"
     },
     "planets": {
       "sun": "Sole",
@@ -1511,7 +1512,8 @@
     "matrix": "La mia Matrice",
     "settings": "Impostazioni",
     "logout": "Esci",
-    "salon": "Salon · community"
+    "salon": "Salon · community",
+    "passports": "Passaporti di Venere"
   },
   "Roles": {
     "customer": "Venus User",
@@ -2588,7 +2590,9 @@
     "keepLabel": "Tieni questa persona",
     "keepPh": "Nome",
     "keep": "Salva",
-    "kept": "Salvata tra le tue persone."
+    "kept": "Salvato nei tuoi Passaporti di Venere.",
+    "keepPassport": "Salva questo Passaporto di Venere come",
+    "allPassports": "Tutti i passaporti"
   },
   "ReadingOrder": {
     "discover": "Scopri di più",
@@ -4884,5 +4888,24 @@
     "reset": "Torna ai valori predefiniti",
     "close": "Chiudi",
     "note": "Il movimento calmo ricarica la pagina per spegnere ogni effetto."
+  },
+  "Passports": {
+    "kicker": "I tuoi passaporti",
+    "title": "Passaporti di Venere",
+    "lead": "Il tuo e quelli delle persone che ami: partner, amiche, famiglia, clienti. Aprili, confrontali e aggiungine di nuovi quando vuoi.",
+    "new": "Nuovo Passaporto di Venere",
+    "you": "Tu",
+    "venusIn": "Venere in {sign}",
+    "sun": "Sole",
+    "moon": "Luna",
+    "asc": "Ascendente",
+    "open": "Apri il passaporto",
+    "wardrobe": "Guardaroba",
+    "manage": "Modifica o aggiungi una persona",
+    "manageLead": "Cambia i dati, ricalcola o elimina. Ogni modifica aggiorna il passaporto.",
+    "emptyTitle": "Ancora nessun passaporto",
+    "emptyLead": "Inizia dal tuo, poi aggiungi le persone che vesti o ami.",
+    "mine": "Crea il mio Passaporto di Venere",
+    "metaTitle": "Passaporti di Venere"
   }
 }

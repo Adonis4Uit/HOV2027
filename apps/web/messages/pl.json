@@ -891,7 +891,8 @@
       "community": "Strona w Salonie",
       "messages": "Wiadomości",
       "certificates": "Certyfikaty",
-      "club": "Klub żywiołów"
+      "club": "Klub żywiołów",
+      "passports": "Paszporty Wenus"
     },
     "planets": {
       "sun": "Słońce",
@@ -1511,7 +1512,8 @@
     "matrix": "Moja Matryca",
     "settings": "Ustawienia",
     "logout": "Wyloguj",
-    "salon": "Salon · społeczność"
+    "salon": "Salon · społeczność",
+    "passports": "Paszporty Wenus"
   },
   "Roles": {
     "customer": "Venus User",
@@ -2588,7 +2590,9 @@
     "keepLabel": "Zachowaj tę osobę",
     "keepPh": "Imię",
     "keep": "Zapisz",
-    "kept": "Zapisano wśród Twoich osób."
+    "kept": "Zapisano w Twoich Paszportach Wenus.",
+    "keepPassport": "Zapisz ten Paszport Wenus jako",
+    "allPassports": "Wszystkie paszporty"
   },
   "ReadingOrder": {
     "discover": "Dowiedz się więcej",
@@ -4884,5 +4888,24 @@
     "reset": "Przywróć domyślne",
     "close": "Zamknij",
     "note": "Spokojny ruch przeładowuje stronę, żeby wyłączyć wszystkie efekty."
+  },
+  "Passports": {
+    "kicker": "Twoje paszporty",
+    "title": "Paszporty Wenus",
+    "lead": "Twój paszport i paszporty bliskich: partnera, przyjaciół, rodziny, klientek. Otwórz, porównaj i dodaj nowe w każdej chwili.",
+    "new": "Nowy Paszport Wenus",
+    "you": "Ty",
+    "venusIn": "Wenus w znaku {sign}",
+    "sun": "Słońce",
+    "moon": "Księżyc",
+    "asc": "Ascendent",
+    "open": "Otwórz paszport",
+    "wardrobe": "Garderoba",
+    "manage": "Edytuj lub dodaj osobę",
+    "manageLead": "Zmień dane, przelicz albo usuń. Każda zmiana aktualizuje paszport.",
+    "emptyTitle": "Jeszcze żadnego paszportu",
+    "emptyLead": "Zacznij od swojego, a potem dodaj osoby, które ubierasz lub kochasz.",
+    "mine": "Utwórz mój Paszport Wenus",
+    "metaTitle": "Paszporty Wenus"
   }
 }
