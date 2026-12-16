@@ -15,6 +15,12 @@ Newest first. Each entry is one work session; details (files, tables, commits) a
   card with their Venus (emblem, degree, element, Sun and Moon) and "Your wardrobe" / "Recalculate";
   without data a mini finder (date, time, place) whose **Reveal** opens the calculator already filled in,
   to be confirmed there.
+- **Venus Passports** (Account › Venus Passports, also in the member menu): your passport and those of the
+  people you keep, as cards (emblem, Venus, Sun, Moon, Ascendant) with Open passport, Matrix, Numbers,
+  Wardrobe; "New Venus Passport" opens the calculator on "someone else"; under a result calculated for
+  someone else a "Save this Venus Passport" bar.
+- Buttons grow with their text (wrap, balanced, smaller letter spacing on phones): no text cut or squashed.
+- Phone header: icons spread from beside the logo to the edge, larger profile circle (34 px); both editable.
 - **Venus Passport** is now the name everywhere (Paszport Wenus, Passaporto di Venere); on Astrology the
   button reads "Create my Venus Passport" with "Calculate my Venus" underneath.
 

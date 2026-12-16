@@ -835,6 +835,14 @@ Done:
   with the note `Calculator.form.prefill`. Texts `Guide.self*` (editable in Admin › Texts).
 - "Venus Passport" naming in all three languages (`Home.passport.*`, `Calculator.*`, `Astrology.ctaPassport(+Sub)`,
   `Search.passport`, `Install.benefits.2`, …; Sagittarius travel passport untouched).
+- `/account/passports` (`app/[locale]/(site)/account/passports/page.tsx`): own passport (profile) + `saved_charts`
+  as cards, management with `SavedCharts` underneath. Nav: `AccountNav` tab `passports`, user menu built-in item
+  `passports` (re-added by `normalizeUserMenu`). Links to the calculator carry `&s=1` (already saved → no save
+  prompt, mode "someone else"). `?for=other` starts the calculator on "someone else". `KeepPassport` (ForWhom.tsx)
+  under the result. `useForWhom` gained `known()` and `quietOther()`.
+- `ui/Button.tsx`: min-height, wrapping, `text-balance`, tracking 0.2em on phones (rule: every changed text must
+  fit its button, never cut or squashed).
+- Header phone: `avatarMobile` (34), `spreadMobile` (true = justify-content space-between), `logoClearMobile` 22.
 Next (from the owner's 15:01 request, still open): new site theme skins, alternative icon sets (Higgsfield), more effects,
 admin and HOV APP features, page-by-page additions, the idea list for the owner; check the phone header and the
 previews on real devices.
