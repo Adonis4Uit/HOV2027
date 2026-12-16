@@ -1,3 +1,4 @@
+import { normalizeTheme, THEME_DEFAULT, type SiteTheme } from "@/lib/site-themes";
 import { TAB_SETS, type TabSet } from "@/components/icons/TabIcons";
 import { LAB_DEFAULT, normalizeLab, type LabSettings } from "./lab";
 import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, normalizeMethods, PAYMENT_DEFAULT, type FooterCol, type NavItem, type PaymentMethod } from "./site-structure";
@@ -100,6 +101,8 @@ export type SiteSettings = {
   bottomNav: BottomNav;
   /** Icon style of the phone tab bar, the same for everyone (Admin › Sections). */
   bottomIconSet: TabSet;
+  /** Site skin and colour overrides (Admin › Theme Site). */
+  siteTheme: SiteTheme;
   /** Simulated payments for the chosen test accounts (Admin › Settings and Admin › HOV APP). */
   testMode: { site: boolean; app: boolean };
 };
@@ -135,6 +138,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   authProviders: { google: false, facebook: false, apple: false },
   bottomNav: normalizeBottomNav(null),
   bottomIconSet: "classic",
+  siteTheme: THEME_DEFAULT,
   testMode: { site: false, app: false },
   contact: { email: "hov@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "https://www.instagram.com/houseofvenus.pl", pinterest: "", tiktok: "https://www.tiktok.com/@houseofvenus.pl", facebook: "https://www.instagram.com/houseofvenus.pl", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
 };
@@ -171,6 +175,7 @@ export async function getSettings(): Promise<SiteSettings> {
       hold: normalizeHold(m.hold),
       authProviders: normalizeProviders(m.auth_providers),
       bottomNav: normalizeBottomNav(m.bottom_nav),
+      siteTheme: normalizeTheme(m.site_theme),
       bottomIconSet: (TAB_SETS as readonly string[]).includes(String(m.bottom_icon_set)) ? (m.bottom_icon_set as TabSet) : "classic",
       testMode: { site: (m.test_mode as { site?: boolean } | undefined)?.site === true, app: (m.test_mode as { app?: boolean } | undefined)?.app === true },
     };

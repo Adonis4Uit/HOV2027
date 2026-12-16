@@ -31,7 +31,7 @@ export function BottomNavEditor({ initial, locale, savedLabel, errorLabel, mode:
       <p className="text-sm leading-relaxed text-black/60 dark:text-white/60">{t.lead}</p>
       <div className="mt-4 grid gap-2 sm:grid-cols-3">
         {(["bar", "menu", "choice"] as const).map((m) => (
-          <button key={m} type="button" disabled={pending} onClick={() => { setMode(m); start(async () => { const r = await setSetting("mobile_nav", m); toast(r.ok ? savedLabel : errorLabel, r.ok ? "ok" : "error"); if (r.ok) router.refresh(); }); }} className={cn("rounded-lg border px-3 py-2.5 text-left text-sm transition", mode === m ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>{MODES[m]}</button>
+          <button key={m} type="button" disabled={pending} onClick={() => { setMode(m); start(async () => { try { const r = await setSetting("mobile_nav", m); toast(r.ok ? savedLabel : errorLabel, r.ok ? "ok" : "error"); if (r.ok) router.refresh(); } catch { toast(errorLabel, "error"); } }); }} className={cn("rounded-lg border px-3 py-2.5 text-left text-sm transition", mode === m ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>{MODES[m]}</button>
         ))}
       </div>
       <ul className="mt-4 divide-y divide-black/5 dark:divide-white/10">

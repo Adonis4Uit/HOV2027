@@ -1,3 +1,5 @@
+import { getSettings } from "@/lib/settings";
+import { themeCss } from "@/lib/site-themes";
 import { Bodoni_Moda, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -31,12 +33,15 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const { siteTheme } = await getSettings();
+  const skinCss = themeCss(siteTheme);
 
   return (
     <html lang={locale} suppressHydrationWarning className={`${bodoni.variable} ${inter.variable} ${mono.variable}`}>
+      <head>{skinCss && <style id="hov-skin" dangerouslySetInnerHTML={{ __html: skinCss }} />}</head>
       <body>
         <NextIntlClientProvider>
-          <Providers>{children}</Providers>
+          <Providers defaultTheme={siteTheme.mode}>{children}</Providers>
         </NextIntlClientProvider>
       </body>
     </html>

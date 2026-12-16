@@ -13,6 +13,7 @@ const ICONS: Record<string, IconName> = {
   categories: "filter",
   site: "globe",
   menus: "menu",
+  theme: "eye",
   sections: "eye",
   discounts: "gift",
   emails: "mail",

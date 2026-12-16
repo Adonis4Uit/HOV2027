@@ -32,7 +32,7 @@ export function TabIconSetPicker({ initial, locale, savedLabel }: { initial: Tab
           </button>
         ))}
       </div>
-      <button type="button" disabled={pending || set === initial} className={cn(btnPrimary, "mt-5")} onClick={() => start(async () => { const r = await setSetting("bottom_icon_set", set); if (r.ok) { toast(savedLabel); router.refresh(); } else toast(r.error, "error"); })}>{t.save}</button>
+      <button type="button" disabled={pending || set === initial} className={cn(btnPrimary, "mt-5")} onClick={() => start(async () => { try { const r = await setSetting("bottom_icon_set", set); if (r.ok) { toast(savedLabel); router.refresh(); } else toast(r.error, "error"); } catch { toast("Retry in a moment (the site was updating).", "error"); } })}>{t.save}</button>
     </Card>
   );
 }
