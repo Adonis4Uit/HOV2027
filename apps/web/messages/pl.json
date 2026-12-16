@@ -869,7 +869,9 @@
       "logout": "Wyloguj",
       "admin": "Panel admina",
       "community": "Strona w Salonie",
-      "messages": "Wiadomości"
+      "messages": "Wiadomości",
+      "certificates": "Certyfikaty",
+      "club": "Klub żywiołów"
     },
     "planets": {
       "sun": "Słońce",
@@ -1333,7 +1335,16 @@
       "readMine": "Moja matryca",
       "tarot": "Tarot Wenus"
     },
-    "diagram": "Matryca Przeznaczenia"
+    "diagram": "Matryca Przeznaczenia",
+    "chapters": {
+      "kicker": "Czytaj jak książkę",
+      "title": "Twoja Matryca w ośmiu rozdziałach",
+      "lead": "Diagram to mapa; to są strony. Kim jesteś, Twoje talenty i Twój rok są otwarte dla wszystkich. Miłość, pieniądze, ogon karmiczny, linie rodu i siedem przeznaczeń należą do pisemnego odczytu.",
+      "lockedTitle": "Ten rozdział jest częścią pisemnego odczytu",
+      "lockedText": "Dom czyta zamknięte rozdziały dla Ciebie: każdy punkt z arkanem, jego cieniem i tym, co każe Ci nosić. Możesz je też otworzyć w HOV APP za kredyty lub w Premium.",
+      "reading": "Zamów odczyt",
+      "app": "Otwórz w HOV APP"
+    }
   },
   "Tarot": {
     "metaTitle": "Tarot Wenus",
@@ -3372,6 +3383,18 @@
           "title": "Czytania",
           "text": "Pisane dla Ciebie, ręcznie"
         }
+      },
+      "banner": {
+        "scan": {
+          "badge": "Skaner",
+          "title": "Zeskanuj siebie lub rzecz",
+          "text": "Twoje kolory, sylwetka, szafa."
+        },
+        "fit": {
+          "badge": "3D",
+          "title": "Przymierzalnia",
+          "text": "Przymierz stylizację na manekinie."
+        }
       }
     },
     "venus": {
@@ -3405,13 +3428,22 @@
       "soon": "Wkrótce",
       "self": {
         "title": "Zeskanuj siebie",
-        "text": "Twoje zdjęcie i Twój horoskop: kolory, które rozświetlają twarz, linie dla Twojej sylwetki i sposób Wenus, by je nosić.",
-        "open": "Otwórz self scanner"
+        "text": "Przednia kamera lub zdjęcie: aplikacja odczytuje twarz i sylwetkę, a potem łączy je z twoją Wenus.",
+        "open": "Zacznij skan"
       },
       "fitting": {
         "title": "Przymierzalnia 3D",
-        "text": "Manekin 3D, kobiecy lub męski, który nosi rzeczy Domu: obracaj go, zmieniaj odcień skóry, zobacz, jak rzecz się układa.",
-        "open": "Otwórz przymierzalnię"
+        "text": "Kotara odsłania manekina, który zakłada rzeczy domu i twoje. Obracaj, zmieniaj stylizację, zrób zdjęcie.",
+        "open": "Wejdź"
+      },
+      "chooseTitle": "Co skanujemy?",
+      "chooseLead": "Siebie, by znaleźć kolory i linie, które są twoje. Albo rzecz z szafy, by usłyszeć, do której Wenus mówi.",
+      "privacy": "Każdy skan jest odczytywany w telefonie. Żadne zdjęcie nie jest wysyłane ani zapisywane.",
+      "wardrobe": {
+        "kicker": "Skaner garderoby",
+        "title": "Zeskanuj swoją szafę",
+        "text": "Sfotografuj rzecz, którą masz: jej kolory powiedzą, do której Wenus należy i z czym ją nosić.",
+        "open": "Zeskanuj rzecz"
       }
     },
     "me": {
@@ -3447,7 +3479,17 @@
       "credits": "kredytów",
       "readingsKicker": "Czytania",
       "readingsTitle": "Pisane dla Ciebie, ręcznie",
-      "boutique": "Butik"
+      "boutique": "Butik",
+      "lookKicker": "Wygląd",
+      "lookTitle": "Ubierz aplikację",
+      "skins": {
+        "venus": "Wenus",
+        "midnight": "Północ",
+        "emerald": "Szmaragd",
+        "rosegold": "Różowe złoto",
+        "obsidian": "Obsydian",
+        "aurora": "Zorza"
+      }
     },
     "bannerEyebrow": "Aplikacja HOV",
     "bannerTitle": "Twoja Wenus, twoje karty, twoja szafa. W jednym miejscu.",
@@ -3507,10 +3549,10 @@
     "self": {
       "kicker": "Self scanner",
       "title": "Twoje kolory, odczytane z ciebie",
-      "lead": "Selfie w dziennym świetle, trzy dotknięcia, a aplikacja odczyta twój typ kolorystyczny i połączy go z twoją Wenus.",
-      "how": "Zrób selfie przy oknie, bez filtrów. Potem dotknij policzka, włosów i koloru oczu.",
+      "lead": "Przednia kamera, kilka sekund skanu, a aplikacja odczyta twoją porę kolorystyczną i połączy ją z twoją Wenus.",
+      "how": "Stań przy oknie, bez filtrów. Otwórz kamerę i trzymaj twarz w owalu: skan sam odczyta policzek, włosy i oczy.",
       "selfie": "Zrób selfie",
-      "gallery": "Wybierz zdjęcie",
+      "gallery": "Wgraj zdjęcie",
       "another": "Inne selfie",
       "again": "Dotknij ponownie",
       "private": "Zdjęcie zostaje w twoim telefonie: odczytujemy z niego tylko trzy kolory.",
@@ -3571,7 +3613,19 @@
       "getCredits": "Zdobądź kredyty",
       "balance": "Masz {n} kredytów",
       "error": "Nie udało się otworzyć. Spróbuj ponownie.",
-      "disclaimer": "Odczyt ze zdjęcia: światło i ekrany zmieniają kolory. Traktuj go jako wskazówkę, nie wyrok."
+      "disclaimer": "Odczyt ze zdjęcia: światło i ekrany zmieniają kolory. Traktuj go jako wskazówkę, nie wyrok.",
+      "camOpen": "Otwórz kamerę",
+      "camAgain": "Skanuj ponownie",
+      "camGuide": "Twarz w owalu, w świetle dziennym",
+      "camClose": "Zamknij",
+      "camShoot": "Skanuj teraz",
+      "camDenied": "Kamera się nie otworzyła (brak zgody lub kamery). Zrób selfie albo wybierz zdjęcie.",
+      "adjust": "Ustaw punkty ręcznie",
+      "reading": {
+        "skin": "Skóra",
+        "hair": "Włosy",
+        "eyes": "Oczy"
+      }
     },
     "matrixOpen": {
       "title": "Otwórz wszystkie punkty swojej Matrycy",
@@ -3580,6 +3634,147 @@
       "join": "Załóż konto, aby otworzyć",
       "notEnough": "To kosztuje {cost} kredytów, a masz {have}.",
       "error": "Nie udało się otworzyć. Spróbuj ponownie."
+    },
+    "logoTop": "HOV · APP",
+    "logoSub": "House of Venus",
+    "figure": {
+      "kicker": "Skan sylwetki",
+      "title": "Twoja sylwetka w liniach",
+      "lead": "Wpisz wymiary w centymetrach: aplikacja narysuje twój zarys, nazwie sylwetkę i podpowie, które linie ją kochają. Posłużą też do porównania z centymetrami rzeczy z butiku.",
+      "m": {
+        "height": "Wzrost",
+        "shoulders": "Ramiona (szerokość)",
+        "bust": "Biust / klatka",
+        "waist": "Talia",
+        "hips": "Biodra",
+        "inseam": "Wewnętrzna długość nogi",
+        "foot": "Długość stopy"
+      },
+      "read": "Odczytaj sylwetkę",
+      "reading": "Skanuję…",
+      "saved": "Zapisano w tym telefonie ✓",
+      "private": "Wymiary zostają w twoim telefonie.",
+      "resultKicker": "Twoja sylwetka",
+      "wear": "Linie, które cię kochają",
+      "avoid": "Ostrożnie z",
+      "size": "Około EU {n}",
+      "toFitting": "Przymierz w 3D",
+      "toWardrobe": "Zeskanuj rzecz",
+      "type": {
+        "hourglass": {
+          "name": "Klepsydra",
+          "text": "Ramiona i biodra w równowadze, talia, która rysuje się sama. Twoja sylwetka prosi o ubrania, które za nią idą, zamiast ją ukrywać.",
+          "wear": [
+            "Sukienki kopertowe i płaszcze z paskiem",
+            "Spodnie z wysokim stanem i ołówkowe spódnice",
+            "Dopasowane marynarki zapinane w talii"
+          ],
+          "avoid": "Pudełkowe kroje i bezkształtne warstwy: zacierają talię, która jest twoim podpisem."
+        },
+        "pear": {
+          "name": "Gruszka",
+          "text": "Biodra szersze od ramion, wąska góra. Przenieś światło w górę i pozwól dołowi opadać czysto.",
+          "wear": [
+            "Zaznaczone ramiona, dekolt w łódkę, mocne kołnierze",
+            "Spódnice w literę A, proste lub szerokie spodnie",
+            "Marynarki kończące się nad lub pod biodrem, nigdy na nim"
+          ],
+          "avoid": "Jasne, ciasne lub bogato zdobione rzeczy na biodrach."
+        },
+        "inverted": {
+          "name": "Odwrócony trójkąt",
+          "text": "Ramiona prowadzą, biodra są wąskie. Zmiękcz górę, a dołowi daj objętość i ruch.",
+          "wear": [
+            "Dekolty w serek i miękkie ramiona",
+            "Pełne spódnice, szerokie nogawki, plisy",
+            "Kolor i wzór na dolnej połowie"
+          ],
+          "avoid": "Poduszki na ramionach, szerokie klapy i dekolt w łódkę."
+        },
+        "rectangle": {
+          "name": "Prostokąt",
+          "text": "Ramiona, talia i biodra w jednej linii: sylwetka, którą moda zawsze kochała. Możesz stworzyć talię albo zignorować ją ze stylem.",
+          "wear": [
+            "Paski, baskinki i kroje kopertowe, by narysować talię",
+            "Sukienki kolumnowe i długie proste płaszcze",
+            "Warstwy i faktury, które dodają głębi"
+          ],
+          "avoid": "Sztywne formy bez żadnego ruchu."
+        },
+        "apple": {
+          "name": "Jabłko",
+          "text": "Pełniejszy środek, smukłe nogi i ramiona. Wydłuż linię i pokaż krawędzie.",
+          "wear": [
+            "Odcięcie pod biustem i miękka draperia",
+            "Długie rozpięte marynarki i luźno noszone płaszcze",
+            "Proste spodnie i spódnice odsłaniające nogi"
+          ],
+          "avoid": "Paski w naturalnej talii i przylegające dzianiny."
+        }
+      }
+    },
+    "matrix": {
+      "mapKicker": "Twoja matryca",
+      "mapHint": "Dotknij punktu: otworzy się jego rozdział.",
+      "openCount": "Otwarte rozdziały: {n} z {total}",
+      "chapter": "Rozdział {n}",
+      "free": "bezpłatny",
+      "lockedTitle": "Ten rozdział na ciebie czeka",
+      "lockedText": "Otwórz całą Matrycę raz: miłość, pieniądze, ogon karmiczny, linie rodu i siedem przeznaczeń zostają twoje na zawsze.",
+      "openAll": "Otwórz wszystko · {cost} kredytów",
+      "join": "Załóż konto, aby otworzyć",
+      "notEnough": "Kosztuje {cost} kredytów, a masz {have}.",
+      "error": "Nie udało się otworzyć. Spróbuj ponownie.",
+      "balance": "Masz {n} kredytów",
+      "toCompat": "Wenus z Wenus",
+      "toReading": "Pisemny odczyt od domu",
+      "ch": {
+        "self": {
+          "title": "Kim jesteś",
+          "lead": "Osobowość i rdzeń: portret i środek."
+        },
+        "talents": {
+          "title": "Twoje talenty",
+          "lead": "Dar, z którym przychodzisz na świat."
+        },
+        "year": {
+          "title": "Twój rok",
+          "lead": "Arkan tego roku i następnego."
+        },
+        "love": {
+          "title": "Miłość",
+          "lead": "Jak przyciągasz i jak kochasz."
+        },
+        "money": {
+          "title": "Pieniądze i praca",
+          "lead": "Gdzie płynie twoja obfitość."
+        },
+        "karma": {
+          "title": "Ogon karmiczny",
+          "lead": "Lekcja, którą niesiesz z przeszłości."
+        },
+        "family": {
+          "title": "Linie rodu",
+          "lead": "Dary i długi ojca i matki."
+        },
+        "purpose": {
+          "title": "Siedem przeznaczeń",
+          "lead": "Niebo, ziemia, osobiste, społeczne, duchowe."
+        }
+      }
+    },
+    "unlock": {
+      "open": "Otwórz · {cost} kredytów",
+      "join": "Załóż konto, aby otworzyć",
+      "cancel": "Nie teraz",
+      "getCredits": "Zdobądź kredyty",
+      "balance": "Masz {n} kredytów",
+      "notEnough": "Kosztuje {cost} kredytów, a masz {have}.",
+      "error": "Nie udało się otworzyć. Spróbuj ponownie.",
+      "tarotTitle": "Rozkład pięciu kart",
+      "tarotText": "Głęboki odczyt: przeszłość, teraźniejszość, ukryte, rada, wynik. Jedna i trzy karty są bezpłatne; ten kosztuje kredyty za każdym razem, a z Premium nic.",
+      "compatTitle": "{a} i {b}: stylizacja pary",
+      "compatText": "Dwie wieczorowe stylizacje, które sobie odpowiadają, kolor, który was łączy, dokąd pójść i co zostawić w domu. Otwarte raz, zostaje twoje."
     }
   },
   "Fitting": {
@@ -3770,6 +3965,608 @@
       "kicker": "Społeczność",
       "title": "Salon",
       "text": "Pokoje, wątki i członkowie domu."
+    }
+  },
+  "DateNight": {
+    "metaTitle": "Randka: dwa znaki Wenus, dwie stylizacje",
+    "kicker": "Synastria stylu",
+    "pageTitle1": "Randka",
+    "pageTitle2": "ubrana przez dwie Wenus",
+    "lead": "Wybierz swoją Wenus i Wenus tej drugiej osoby: dom skomponuje dwie wieczorowe stylizacje, które sobie odpowiadają, kolor, który was łączy, i plan na wieczór.",
+    "title": "{a} i {b}, dziś wieczorem",
+    "one": "Twoja stylizacja",
+    "two": "Stylizacja drugiej osoby",
+    "fabrics": "Tkaniny",
+    "colours": "Kolory",
+    "bridge": "Kolor między wami",
+    "bridgeText": "Każde z was nosi jeden detal w tym odcieniu: podszewkę, krawat, usta, but.",
+    "pieces": "Rzeczy dla {sign}",
+    "place": "Dokąd pójść",
+    "rule": "Zasada wieczoru",
+    "avoid": "Zostaw w domu",
+    "noBirth": "Nie znasz jej lub jego Wenus? Wystarczy data urodzenia.",
+    "toCalc": "Oblicz Wenus",
+    "evening": {
+      "fire": "Dziś ogień chce być widziany pierwszy: jeden gorący kolor, metal łapiący światło, odkryte ramię albo plecy.",
+      "earth": "Ziemia ubiera wieczór w dotyk: ciężki jedwab, kaszmir, prawdziwa skóra, klejnot z wagą.",
+      "air": "Powietrze utrzymuje wieczór lekkim i błyskotliwym: czysta linia, nieoczekiwany detal, coś, co porusza się w kroku.",
+      "water": "Woda pogłębia wieczór: ciemne, płynne tkaniny, aksamit, koronka, zapach, który zostaje w pokoju."
+    },
+    "plan": {
+      "twin": {
+        "place": "Miejsce, które oboje już kochacie: ten sam gust nie potrzebuje sprawdzianu.",
+        "rule": "Ta sama rodzina koloru, inna tkanina. Jedno błyszczy, drugie jest matowe.",
+        "avoid": "Identyczne stroje. Bliźniaki są urocze, mundury nie."
+      },
+      "opposite": {
+        "place": "Tam, dokąd żadne z was nie poszłoby samo: przeciwny znak zawsze zna drzwi, których nie otworzyliście.",
+        "rule": "Wymieńcie jeden element języka: ono bierze twój kolor, ty jego krój.",
+        "avoid": "Nawracanie siebie nawzajem. Dziś kontrast jest stylizacją."
+      },
+      "element": {
+        "place": "Pokój waszego żywiołu: świece dla ognia, ogród dla ziemi, dach dla powietrza, brzeg wody dla wody.",
+        "rule": "Dzielcie tkaninę, rozdzielcie kolory.",
+        "avoid": "Za dużo tego samego: jedno z was gra ciszej."
+      },
+      "friends": {
+        "place": "Miejsce z muzyką: wasze żywioły się karmią i chcą ruchu.",
+        "rule": "Jedno wnosi kolor, drugie linię.",
+        "avoid": "Zbyt długie namysły. Ta para ubiera się dobrze instynktownie."
+      },
+      "tension": {
+        "place": "Stolik dla dwojga, mały i głośny: napięcie lubi bliskość.",
+        "rule": "Uzgodnijcie wspólny kolor i nic więcej.",
+        "avoid": "Poprawianie sobie stroju w drzwiach."
+      },
+      "contrast": {
+        "place": "Długi spacer i późna kolacja: różne gusta potrzebują czasu, by się spotkać.",
+        "rule": "Każde nosi jedną rzecz pożyczoną z palety drugiego.",
+        "avoid": "Ubieranie się tak, by zniknąć obok drugiej osoby."
+      }
+    }
+  },
+  "Lab": {
+    "metaTitle": "Venus Lab — astralna garderoba",
+    "heroKicker": "Venus Lab",
+    "heroTitle1": "Astralna",
+    "heroTitle2": "garderoba",
+    "heroLead": "Cztery punkty Twojego horoskopu ubierają cztery części Ciebie. Obróć koło, odczytaj napięcie, poczuj zapach tkaniny, posłuchaj swojego żywiołu.",
+    "index": {
+      "wheel": "Koło",
+      "tension": "Napięcie",
+      "decans": "Dekany",
+      "scent": "Zapach",
+      "palette": "Paleta",
+      "sound": "Dźwięk",
+      "light": "Światło",
+      "story": "Story",
+      "birthday": "Powrót Słońca"
+    },
+    "points": {
+      "venus": {
+        "name": "Wenus",
+        "dresses": "gust i kolor",
+        "title": "Wenus ubiera Twój gust",
+        "text": "Kolory, do których wracasz, i faktury, po które sięgasz bez zastanowienia. Wenus nadaje nastrój całej stylizacji.",
+        "you": "Twoja Wenus: {sign}"
+      },
+      "ascendant": {
+        "name": "Ascendent",
+        "dresses": "okrycia i sylwetka",
+        "title": "Ascendent ubiera Twoje wejście",
+        "text": "Pierwsza sekunda, którą widzą inni: płaszcz, marynarka, linia ramion. To kontur, nie treść.",
+        "you": "Twój Ascendent: {sign}"
+      },
+      "moon": {
+        "name": "Księżyc",
+        "dresses": "jedwabie i tkaniny przy skórze",
+        "title": "Księżyc ubiera Twoją skórę",
+        "text": "To, co czujesz tylko Ty: halka, podszewka, koszula nocna. Księżyc wybiera to, co dotyka ciała.",
+        "you": "Twój Księżyc: {sign}"
+      },
+      "mars": {
+        "name": "Mars",
+        "dresses": "skóra, gorsety, odważne rzeczy",
+        "title": "Mars ubiera Twoją odwagę",
+        "text": "Rzecz, która wymaga śmiałości: skóra, gorset, mocny but. Mars to sposób, w jaki zajmujesz przestrzeń.",
+        "you": "Twój Mars: {sign}"
+      }
+    },
+    "wheel": {
+      "title": "Koło Twojej astralnej garderoby",
+      "noChart": "Oblicz horoskop, aby wypełnić koło swoimi czterema znakami — albo dotknij punktu i wybierz znak ręcznie.",
+      "toCalc": "Do kalkulatora",
+      "palette": "Paleta"
+    },
+    "line": {
+      "fire": "Ostre ramiona, zaznaczona talia, doły, które poruszają się w marszu.",
+      "earth": "Czyste, architektoniczne linie; ciężar tkaniny, nic, co powiewa.",
+      "air": "Długie, lekkie linie; warstwy do zdjęcia, ruch w rękawie.",
+      "water": "Miękkie, opadające linie; drapowanie przy szyi i biodrze, nic sztywnego."
+    },
+    "tension": {
+      "kicker": "Napięcie stylu",
+      "title": "Wenus: {a} × Ascendent: {b}",
+      "noAsc": "Dodaj godzinę urodzenia w kalkulatorze, aby odczytać napięcie między tym, co kochasz (Wenus), a tym, jak wchodzisz (Ascendent). Na razie możesz wybrać oba znaki ręcznie.",
+      "fabric": "Wenus wybiera tkaninę",
+      "line": "Ascendent rysuje linię",
+      "bridge": "Most",
+      "kind": {
+        "same": {
+          "label": "Jeden głos",
+          "text": "Gust i wejście mówią to samo. To, co kochasz, jest dokładnie tym, co widać najpierw — jedyne ryzyko to mundurek.",
+          "bridge": "Przełam to raz: jedna rzecz z przeciwnego żywiołu, noszona w małej dawce — rękawiczka, but."
+        },
+        "ally": {
+          "label": "Sojusznicy",
+          "text": "Dwa sąsiednie temperamenty, które się karmią. Łatwo ubrać: jeden prowadzi, drugi kończy.",
+          "bridge": "Niech Wenus wybierze kolor, a Ascendent krój — nigdy oba głośno naraz."
+        },
+        "trine": {
+          "label": "Ten sam żywioł",
+          "text": "Różne znaki, jeden żywioł. Harmonia przychodzi sama; stylizacja może stać się zbyt gładka.",
+          "bridge": "Dodaj jedną twardą krawędź: usztywnione ramię albo metalowy detal."
+        },
+        "square": {
+          "label": "Tarcie",
+          "text": "To, co kochasz, i to, jak wchodzisz, ciągną w różne strony. Tu rodzi się styl osobisty.",
+          "bridge": "Strój hybrydowy: tkanina Wenus w sylwetce Ascendentu — jedwab pod surową marynarką, koronka pod skórą."
+        },
+        "opposite": {
+          "label": "Lustro",
+          "text": "Dwa przeciwległe znaki patrzą na siebie. Każdy ma to, czego brakuje drugiemu.",
+          "bridge": "Podziel sylwetkę: góra dla jednego znaku, dół dla drugiego, jeden kolor spina oba."
+        },
+        "odd": {
+          "label": "Dwa języki",
+          "text": "Te znaki nie dzielą ani żywiołu, ani rytmu. Nic nie pasuje samo — więc wszystko jest wyborem.",
+          "bridge": "Wybierz jeden wspólny detal (metal, kolor) i powtórz go w stroju trzy razy."
+        }
+      }
+    },
+    "decans": {
+      "kicker": "Mikrostylizacja",
+      "title": "Trzy odcienie jednej Wenus: {sign}",
+      "noDegree": "Dekan wynika z dokładnego stopnia Twojej Wenus. Oblicz horoskop, aby zobaczyć, który z trzech jest Twój.",
+      "yours": "Twoja Wenus stoi na {deg}° — dekan {n}.",
+      "n": "Dekan {n}",
+      "you": "Twój",
+      "pure": "{sign} · w czystej postaci",
+      "tone": "Odcień: {sign}",
+      "d0": "Pierwsze dziesięć stopni to znak w czystej formie: jego kolory, jego tkaniny, bez obcego akcentu.",
+      "d1": "Środkowe dziesięć pożycza odcień od kolejnego znaku tego samego żywiołu — stylizacja ociepla się lub chłodnieje o ton.",
+      "d2": "Ostatnie dziesięć bierze odcień trzeciego znaku żywiołu: wersja najbardziej mieszana i najbardziej osobista."
+    },
+    "scent": {
+      "kicker": "Astrologia zapachu",
+      "title": "Zapach Twojej Wenus: {sign}",
+      "lead": "Każda tkanina ma perfumy, które jej odpowiadają. Trzy nuty dla Twojej Wenus — noszone tak, jak nosi się tkaninę: blisko, bliżej, najbliżej.",
+      "top": "Nuta głowy",
+      "heart": "Nuta serca",
+      "base": "Nuta bazy",
+      "fabricKicker": "Tkanina i zapach",
+      "fabricLead": "To, jak tkanina leży na skórze, podpowiada, jak powinna pachnieć.",
+      "onPiece": "Zapach do tej tkaniny: {note}"
+    },
+    "notes": {
+      "saffron": "Szafran",
+      "pepper": "Różowy pieprz",
+      "leather": "Skóra",
+      "rose": "Róża",
+      "iris": "Irys",
+      "sandalwood": "Drzewo sandałowe",
+      "bergamot": "Bergamotka",
+      "neroli": "Neroli",
+      "tea": "Czarna herbata",
+      "milk": "Mleko",
+      "jasmine": "Jaśmin",
+      "musk": "Białe piżmo",
+      "amber": "Ambra",
+      "orange": "Kwiat pomarańczy",
+      "honey": "Miód",
+      "fig": "Figa",
+      "vetiver": "Wetiwer",
+      "lavender": "Lawenda",
+      "violet": "Fiołek",
+      "peony": "Piwonia",
+      "cashmere": "Drzewo kaszmirowe",
+      "oud": "Oud",
+      "incense": "Kadzidło",
+      "patchouli": "Paczula",
+      "tobacco": "Tytoń",
+      "cedar": "Cedr",
+      "vanilla": "Wanilia",
+      "moss": "Mech dębowy",
+      "aldehydes": "Aldehydy",
+      "ozone": "Ozon",
+      "sea": "Sól morska",
+      "lotus": "Lotos",
+      "tuberose": "Tuberoza",
+      "birch": "Dziegieć brzozowy"
+    },
+    "fabrics": {
+      "silk": "Jedwab",
+      "velvet": "Aksamit",
+      "lace": "Koronka",
+      "leather": "Skóra",
+      "wool": "Wełna",
+      "cashmere": "Kaszmir",
+      "linen": "Len",
+      "lame": "Lama"
+    },
+    "palette": {
+      "kicker": "Astro-analiza kolorystyczna",
+      "title": "Typ: {season} × Wenus: {sign}",
+      "scan": "Zeskanuj twarz w aplikacji",
+      "scanned": "Typ odczytany z Twojego skanu",
+      "both": "Tu Twoja skóra i Twoja Wenus się zgadzają",
+      "face": "Reszta Twojego typu",
+      "venus": "Kolory Twojej Wenus",
+      "clash": "Przygaszone kłócą się z tonem skóry: noś je daleko od twarzy — spódnica, but, torebka.",
+      "agree": "Kolory Twojej Wenus dobrze leżą na Twoim typie: noś je blisko twarzy.",
+      "shop": "Kupuj ten żywioł",
+      "season": {
+        "spring": "Wiosna",
+        "summer": "Lato",
+        "autumn": "Jesień",
+        "winter": "Zima"
+      },
+      "metal": {
+        "gold": "Metal: żółte złoto, mosiądz, ciepłe perły.",
+        "silver": "Metal: srebro, białe złoto, stal.",
+        "rose": "Metal: różowe złoto, miedź, różowe perły."
+      }
+    },
+    "sound": {
+      "kicker": "Ścieżka dźwiękowa żywiołu",
+      "play": "Odtwórz",
+      "stop": "Zatrzymaj",
+      "volume": "Głośność",
+      "yours": "Twoja Wenus ({sign}) gra: {el}",
+      "el": {
+        "fire": {
+          "name": "Ogień",
+          "title": "Blacha i puls",
+          "text": "Niski bęben i jasna kwinta: sala dla cekinów, czerwieni i chodu, który widać."
+        },
+        "earth": {
+          "name": "Ziemia",
+          "title": "Niskie smyczki",
+          "text": "Powolny, osadzony burdon: sala dla wełny, skóry i długiego spojrzenia w lustro."
+        },
+        "air": {
+          "name": "Powietrze",
+          "title": "Szkło i oddech",
+          "text": "Wysokie, lekkie tony, które nie osiadają: sala dla szyfonu, warstw i szybkich zmian."
+        },
+        "water": {
+          "name": "Woda",
+          "title": "Przypływ",
+          "text": "Fala, która wznosi się i opada: sala dla jedwabiu, aksamitu i ostatniej godziny wieczoru."
+        }
+      }
+    },
+    "light": {
+      "kicker": "Symulator światła",
+      "title": "Dzień, zmierzch, wieczór",
+      "day": "Dzień",
+      "dusk": "Zmierzch",
+      "evening": "Wieczór",
+      "open": "Zobacz rzecz",
+      "fabric": {
+        "silk": "Jedwab odpowiada światłu jak woda: w dzień lśni, przy świecy staje się płynny.",
+        "velvet": "Aksamit pije światło: głęboki w dzień, prawie czarny nocą, z jedną jasną krawędzią.",
+        "lace": "Koronkę rysuje światło zza niej: wieczór tworzy wzór.",
+        "leather": "Skóra trzyma jeden twardy refleks, który porusza się razem z Tobą.",
+        "lame": "Lama budzi się po zmroku: każda lampa staje się iskrą.",
+        "other": "Matowe tkaniny są uczciwe w każdym świetle; kolor pogłębia się ku wieczorowi."
+      }
+    },
+    "story": {
+      "kicker": "My Venus DNA",
+      "title": "Twoja karta do stories",
+      "lead": "Karta 9:16 z Twoim znakiem Wenus, paletą, tkaninami i zapachem — gotowa na Instagram lub TikTok.",
+      "name": "Twoje imię (opcjonalnie)",
+      "save": "Zapisz kartę",
+      "redo": "Narysuj ponownie",
+      "fabrics": "Tkaniny",
+      "signature": "Rzecz-podpis",
+      "scent": "Zapach"
+    },
+    "today": {
+      "metaTitle": "Co dziś założyć",
+      "title1": "Co dziś",
+      "title2": "założyć",
+      "lead": "Prawdziwy Księżyc dnia, odczytany jako tkaniny i kolory — oraz karta couture dnia z trzema rzeczami, które jej odpowiadają.",
+      "moonIn": "Księżyc w znaku",
+      "phase": {
+        "0": "Nów",
+        "1": "Przybywający sierp",
+        "2": "Pierwsza kwadra",
+        "3": "Przybywający garb",
+        "4": "Pełnia",
+        "5": "Ubywający garb",
+        "6": "Ostatnia kwadra",
+        "7": "Ubywający sierp"
+      },
+      "moon": {
+        "fire": "Dzień, który chce być widziany: jeden mocny kolor, jedna rzecz, która prowadzi.",
+        "earth": "Dzień dotyku i ciężaru: dobra tkanina, cichy kolor, nic, co trzeba poprawiać.",
+        "air": "Dzień, który zmienia zdanie: warstwy, lekkie rzeczy, coś, co można zdjąć.",
+        "water": "Dzień miękkich krawędzi: drapowanie, połysk, kolory, które wyglądają jak mokre."
+      },
+      "fabrics": "Tkaniny dnia",
+      "colours": "Kolory dnia",
+      "piece": "Rzecz dnia",
+      "phaseText": {
+        "waxing": "Księżyc rośnie: dodaj — warstwę, biżuterię, kolor.",
+        "full": "Pełnia: wszystko widać. Załóż rzecz, którą trzymałaś na okazję.",
+        "waning": "Księżyc ubywa: zdejmij jedną rzecz przed wyjściem."
+      },
+      "cardKicker": "Karta couture dnia",
+      "cardPieces": "Trzy rzeczy do tej karty",
+      "railKicker": "W butiku",
+      "railTitle": "Rzeczy na dzisiejszy Księżyc: {sign}",
+      "railHint": "Przesuń",
+      "forYou": "Dla Ciebie",
+      "noChart": "Oblicz horoskop, aby zobaczyć, jak dzisiejszy Księżyc spotyka Twoją Wenus.",
+      "toCalc": "Do kalkulatora",
+      "mineKicker": "Dla Twojej Wenus: {sign}",
+      "mineWear": "Twoja rzecz: {a}. Tkanina dnia: {b}.",
+      "mine": {
+        "same": {
+          "title": "Księżyc jest w Twoim znaku",
+          "text": "Dziś niebo mówi Twoim językiem ({venus}). Ubierz się jak Ty, o jeden ton głośniej."
+        },
+        "ally": {
+          "title": "Łatwy dzień",
+          "text": "Księżyc ({moon}) wspiera Twoją Wenus ({venus}). Twój zwykły gust działa — dodaj jedno małe ryzyko."
+        },
+        "trine": {
+          "title": "Ten sam żywioł",
+          "text": "Księżyc ({moon}) i Twoja Wenus ({venus}) dzielą żywioł. To, co kochasz, wygląda dziś bez wysiłku."
+        },
+        "square": {
+          "title": "Dzień tarcia",
+          "text": "Księżyc ({moon}) ciągnie przeciw Twojej Wenus ({venus}). Zostaw swoją rzecz-podpis i pożycz tylko tkaninę dnia."
+        },
+        "opposite": {
+          "title": "Dzień lustra",
+          "text": "Księżyc ({moon}) stoi naprzeciw Twojej Wenus ({venus}). Spróbuj tego, czego nigdy nie nosisz — na połowie sylwetki."
+        },
+        "odd": {
+          "title": "Obcy akcent",
+          "text": "Księżyc ({moon}) i Twoja Wenus ({venus}) mają niewiele wspólnego. Wystarczy jeden pożyczony detal."
+        }
+      }
+    },
+    "hunt": {
+      "metaTitle": "Poszukiwanie skarbów",
+      "kicker": "Odwrócone poszukiwanie",
+      "title1": "Poszukiwanie",
+      "title2": "skarbów",
+      "lead": "Powiedz nam, jakiej rzeczy szukasz. Gdy dom ją znajdzie, jest najpierw Twoja — przez 24 godziny, zanim zobaczy ją ktokolwiek inny.",
+      "step1": {
+        "title": "Opisz ją",
+        "text": "Marka, epoka, rozmiar, budżet — tyle, ile wiesz."
+      },
+      "step2": {
+        "title": "Szukamy",
+        "text": "Archiwa, prywatne garderoby i własne źródła domu."
+      },
+      "step3": {
+        "title": "24 godziny pierwszeństwa",
+        "text": "Prywatną ofertę dostajesz jako pierwsza. Bez obowiązku zakupu."
+      },
+      "formTitle": "Twoje życzenie",
+      "formLead": "Jedna prośba na jedną rzecz. Możesz mieć do dwunastu otwartych.",
+      "what": "Czego szukasz?",
+      "whatHint": "np. czarna aksamitna marynarka, lata 80., mocne ramiona",
+      "send": "Wyślij życzenie",
+      "priority": "Znalezione rzeczy czekają na Ciebie 24 godziny."
+    },
+    "tradein": {
+      "metaTitle": "Wymiana",
+      "kicker": "Archiwum w obiegu",
+      "title1": "Wymiana",
+      "title2": "trade-in",
+      "lead": "Oddaj rzecz do archiwum i odbierz kredyt butikowy. Oglądamy rzeczy vintage i projektanckie w dobrym stanie.",
+      "step1": {
+        "title": "Opisz rzecz",
+        "text": "Marka, epoka, rozmiar, stan i link do zdjęć."
+      },
+      "step2": {
+        "title": "Składamy ofertę",
+        "text": "Propozycję w kredycie butikowym dostajesz tutaj, na tej stronie."
+      },
+      "step3": {
+        "title": "Wyślij do nas",
+        "text": "Po akceptacji organizujemy wysyłkę; kredyt przychodzi jako osobisty kod."
+      },
+      "formTitle": "Twoja rzecz",
+      "formLead": "Jedna prośba na jedną rzecz. Odpowiadamy na każdą.",
+      "what": "Co chcesz oddać?",
+      "whatHint": "np. jedwabna sukienka-halka, lata 90., rozmiar S",
+      "send": "Wyślij prośbę",
+      "priority": "Przyjęta wymiana zamienia się w osobisty kod butikowy."
+    },
+    "requests": {
+      "mine": "Twoje prośby",
+      "none": "Nic jeszcze nie wysłano.",
+      "signIn": "Zaloguj się, aby wysłać prośbę i śledzić jej status.",
+      "join": "Zaloguj się",
+      "sent": "Wysłano. Dom odpowie tutaj.",
+      "error": "Nie udało się wysłać. Spróbuj ponownie.",
+      "tooMany": "Masz już dwanaście otwartych próśb. Najpierw zamknij jedną.",
+      "withdraw": "Wycofaj",
+      "field": {
+        "maker": "Marka / projektant",
+        "era": "Epoka",
+        "size": "Rozmiar",
+        "budget": "Budżet (PLN)",
+        "condition": "Stan",
+        "link": "Link do zdjęć",
+        "note": "Uwagi"
+      },
+      "status": {
+        "open": "Otwarta",
+        "found": "Znaleziono — Twoja przez 24 h",
+        "offered": "Oferta wysłana",
+        "accepted": "Przyjęta",
+        "declined": "Odrzucona",
+        "closed": "Zamknięta"
+      }
+    },
+    "certificate": {
+      "kicker": "Cyfrowy certyfikat",
+      "qr": "Zeskanuj, aby sprawdzić",
+      "maker": "Marka",
+      "origin": "Pochodzenie",
+      "era": "Epoka",
+      "fabric": "Tkanina",
+      "colour": "Kolor",
+      "condition": "Stan",
+      "size": "Rozmiar",
+      "care": "Pielęgnacja",
+      "signature": "Astralny podpis",
+      "venusIn": "Wenus: {sign}",
+      "noSign": "—",
+      "careText": {
+        "silk": "Pralnia chemiczna lub pranie ręczne w zimnej wodzie; suszyć na płasko z dala od słońca; prasować po lewej stronie.",
+        "velvet": "Nigdy nie prasować: parować od środka. Przechowywać na wieszaku, nie składać.",
+        "lace": "Prać ręcznie w woreczku; suszyć na płasko; trzymać z dala od haczyków i biżuterii.",
+        "leather": "Przecierać wilgotną szmatką; dwa razy w roku balsam do skóry; nigdy na kaloryferze.",
+        "wool": "Wietrzyć po noszeniu; pranie ręczne w zimnej wodzie lub pralnia; przechowywać z cedrem.",
+        "other": "Kieruj się metką; w razie wątpliwości zimna woda i suszenie na płasko."
+      },
+      "about": "Ten certyfikat należy do jednej rzeczy sprzedanej przez House of Venus. Pokazuje historię rzeczy — nigdy kupującą ani cenę.",
+      "all": "Wszystkie moje certyfikaty",
+      "mine": "Moje certyfikaty",
+      "mineLead": "Każda kupiona rzecz ma własną kartę: historia, epoka, pielęgnacja tkaniny i astralny podpis. Każdą otwiera kod QR.",
+      "empty": "Certyfikaty pojawią się tutaj po pierwszym opłaconym zamówieniu.",
+      "open": "Otwórz certyfikat"
+    },
+    "measures": {
+      "kicker": "Krawiecki bliźniak",
+      "piece": "Rzecz",
+      "you": "Ty",
+      "save": "Zapisz moje wymiary",
+      "edit": "Zmień moje wymiary",
+      "privacy": "Twoje wymiary zostają w profilu i nigdy nie są pokazywane innym.",
+      "line": {
+        "bust": "Biust",
+        "waist": "Talia",
+        "hips": "Biodra",
+        "shoulders": "Ramiona"
+      },
+      "fit": {
+        "tight": "za ciasne",
+        "close": "blisko ciała",
+        "easy": "swobodnie",
+        "loose": "luźno"
+      },
+      "verdict": {
+        "twin": "Pasuje na Ciebie",
+        "tailor": "Pasuje po poprawce",
+        "no": "Za małe"
+      }
+    },
+    "birthday": {
+      "kicker": "Kapsuła powrotu Słońca",
+      "guestTitle": "Prywatny kod w miesiącu urodzin",
+      "guestText": "Zaloguj się i dodaj datę urodzenia: gdy Słońce wraca na Twój stopień, dom otwiera prywatną selekcję i osobisty kod.",
+      "join": "Zaloguj się",
+      "title": "Szczęśliwego powrotu Słońca",
+      "text": "Twój osobisty kod: −{percent}% na jedno zamówienie, ważny do {date}.",
+      "copy": "Skopiuj kod",
+      "copied": "Skopiowano",
+      "forSun": "Dla Twojego Słońca: {sign}",
+      "forVenus": "Dla Twojej Wenus: {sign}",
+      "waitTitle": "Twój powrót Słońca otwiera się za {n, plural, =0 {mniej niż miesiąc} one {# miesiąc} few {# miesiące} many {# miesięcy} other {# miesiąca}}",
+      "waitText": "W miesiącu urodzin czeka tu na Ciebie prywatna selekcja i osobisty kod.",
+      "noDateTitle": "Dodaj datę urodzenia",
+      "noDateText": "Potrzebujemy daty urodzenia, aby otworzyć kapsułę we właściwym miesiącu.",
+      "addDate": "Do mojego profilu astralnego"
+    },
+    "club": {
+      "kicker": "Klub 4 Żywiołów",
+      "title": "Twój klub żywiołów",
+      "lead": "Każda kupiona rzecz należy do żywiołu. Zbieraj je i wspinaj się po stopniach domu.",
+      "signIn": "Zaloguj się, aby zobaczyć swój stopień w klubie.",
+      "login": "Zaloguj się",
+      "pieces": "{n, plural, one {# rzecz} few {# rzeczy} many {# rzeczy} other {# rzeczy}}",
+      "touched": "{n} z 4 żywiołów",
+      "next": "{n, plural, one {# rzecz} few {# rzeczy} many {# rzeczy} other {# rzeczy}} do następnego stopnia",
+      "balanced": "Wszystkie cztery żywioły — Twoja garderoba jest w równowadze.",
+      "feed": "Nakarm brakujący żywioł",
+      "from": "od {n, plural, one {# rzeczy} few {# rzeczy} many {# rzeczy} other {# rzeczy}}",
+      "tier": {
+        "0": {
+          "name": "Gość",
+          "perk": "Pierwsza rzecz otwiera klub."
+        },
+        "1": {
+          "name": "Wtajemniczona",
+          "perk": "Twój żywioł pojawia się na mapie i zaczynają się Twoje certyfikaty."
+        },
+        "2": {
+          "name": "Kolekcjonerka",
+          "perk": "Życzenia kolekcjonerek w poszukiwaniu skarbów czytamy jako pierwsze."
+        },
+        "3": {
+          "name": "Muza",
+          "perk": "Osobista selekcja od domu, na życzenie."
+        },
+        "4": {
+          "name": "Krąg Wenus",
+          "perk": "Pierwsze spojrzenie na rzeczy jedyne w swoim rodzaju, zanim trafią do wszystkich."
+        }
+      },
+      "el": {
+        "fire": "Ogień",
+        "earth": "Ziemia",
+        "air": "Powietrze",
+        "water": "Woda"
+      },
+      "elText": {
+        "fire": "Czerwienie, metale, mocne akcenty.",
+        "earth": "Skóra, wełna, krawiectwo.",
+        "air": "Szyfon, nadruki, lekkie warstwy.",
+        "water": "Jedwab, aksamit, koronka."
+      }
+    },
+    "cards": {
+      "kicker": "Venus Lab",
+      "title": "Eksperymenty domu",
+      "wardrobe": {
+        "title": "Astralna garderoba",
+        "text": "Wenus, Ascendent, Księżyc i Mars — każde ubiera inną część Ciebie."
+      },
+      "today": {
+        "title": "Co dziś założyć",
+        "text": "Prawdziwy Księżyc dnia, odczytany jako tkaniny i kolory."
+      },
+      "datenight": {
+        "title": "Randka",
+        "text": "Dwa znaki Wenus, dwie wieczorowe stylizacje, które sobie odpowiadają."
+      },
+      "hunt": {
+        "title": "Poszukiwanie skarbów",
+        "text": "Poproś o rzecz. Znaleziona — jest najpierw Twoja przez 24 godziny."
+      },
+      "tradein": {
+        "title": "Wymiana",
+        "text": "Oddaj rzecz do archiwum za kredyt butikowy."
+      },
+      "club": {
+        "title": "Klub 4 Żywiołów",
+        "text": "Zbieraj żywioły, wspinaj się po stopniach domu."
+      },
+      "certificate": {
+        "title": "Certyfikaty",
+        "text": "Cyfrowa karta każdej Twojej rzeczy, z kodem QR."
+      },
+      "open": "Otwórz"
     }
   }
 }

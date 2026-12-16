@@ -1,6 +1,6 @@
 "use client";
 import { useLocale } from "next-intl";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { Stars } from "@/components/salon/Avatar";
 import { cn } from "@/lib/cn";
@@ -41,6 +41,37 @@ const T = {
   page: { pl: "Strona", en: "Page", it: "Pagina" },
   sure: { pl: "Na pewno?", en: "Are you sure?", it: "Sicuro?" },
   saved: { pl: "Zapisano", en: "Saved", it: "Salvato" },
+  overview: { pl: "Przegląd", en: "Overview", it: "Panoramica" },
+  sMembers: { pl: "Członkowie", en: "Members", it: "Membri" },
+  sNew7: { pl: "Nowi (7 dni)", en: "New (7 days)", it: "Nuovi (7 giorni)" },
+  sThreads: { pl: "Wątki", en: "Threads", it: "Discussioni" },
+  sActive: { pl: "Aktywne (7 dni)", en: "Active (7 days)", it: "Attive (7 giorni)" },
+  sReplies: { pl: "Odpowiedzi", en: "Replies", it: "Risposte" },
+  sBanned: { pl: "Zablokowani", en: "Banned", it: "Bloccati" },
+  sHidden: { pl: "Ukryte wątki", en: "Hidden threads", it: "Discussioni nascoste" },
+  sReports: { pl: "Otwarte zgłoszenia", en: "Open reports", it: "Segnalazioni aperte" },
+  find: { pl: "Szukaj…", en: "Search…", it: "Cerca…" },
+  fAll: { pl: "Wszyscy", en: "Everyone", it: "Tutti" },
+  fBanned: { pl: "Zablokowani", en: "Banned", it: "Bloccati" },
+  fPrivate: { pl: "Profil ukryty", en: "Hidden profile", it: "Profilo nascosto" },
+  fNoSign: { pl: "Bez znaku Wenus", en: "No Venus sign", it: "Senza segno di Venere" },
+  hideProfile: { pl: "Ukryj profil", en: "Hide the profile", it: "Nascondi il profilo" },
+  showProfile: { pl: "Pokaż profil", en: "Show the profile", it: "Mostra il profilo" },
+  joined: { pl: "od", en: "since", it: "dal" },
+  allRooms: { pl: "Wszystkie pokoje", en: "All rooms", it: "Tutte le stanze" },
+  fAny: { pl: "Wszystkie", en: "All", it: "Tutte" },
+  fPinned: { pl: "Przypięte", en: "Pinned", it: "In evidenza" },
+  fLocked: { pl: "Zamknięte", en: "Closed", it: "Chiuse" },
+  fHiddenT: { pl: "Ukryte", en: "Hidden", it: "Nascoste" },
+  fQuiet: { pl: "Bez odpowiedzi", en: "No replies", it: "Senza risposte" },
+  move: { pl: "Przenieś do pokoju", en: "Move to a room", it: "Sposta in una stanza" },
+  pin: { pl: "Przypnij", en: "Pin", it: "In evidenza" },
+  lock: { pl: "Zamknij", en: "Close", it: "Chiudi" },
+  hide: { pl: "Ukryj", en: "Hide", it: "Nascondi" },
+  unhide: { pl: "Pokaż", en: "Show", it: "Mostra" },
+  shown: { pl: "Widoczne", en: "Shown", it: "Visibili" },
+  topRooms: { pl: "Najżywsze pokoje", en: "Busiest rooms", it: "Stanze più vive" },
+  topAuthors: { pl: "Najaktywniejsi autorzy", en: "Most active authors", it: "Autori più attivi" },
 } satisfies Record<string, L3>;
 type K = keyof typeof T;
 const TABLE: Record<string, string> = { thread: "forum_threads", post: "forum_posts", wall: "wall_posts", review: "reviews", profile: "community_profiles" };
@@ -48,7 +79,12 @@ const TABLE: Record<string, string> = { thread: "forum_threads", post: "forum_po
 export function CommunityManager({ reports, reviews, rooms, members, threads }: { reports: Report[]; reviews: Review[]; rooms: Category[]; members: Member[]; threads: Thread[] }) {
   const lang = (useLocale() as keyof L3) ?? "en";
   const t = (k: K) => T[k][lang] ?? T[k].en;
-  const [tab, setTab] = useState<"reports" | "reviews" | "rooms" | "members" | "content">(reports.some((r) => r.status === "open") ? "reports" : "reviews");
+  const [tab, setTab] = useState<"overview" | "reports" | "reviews" | "rooms" | "members" | "content">(reports.some((r) => r.status === "open") ? "reports" : "overview");
+  const [mq, setMq] = useState("");
+  const [mf, setMf] = useState<"all" | "banned" | "private" | "nosign">("all");
+  const [tq, setTq] = useState("");
+  const [tRoom, setTRoom] = useState("all");
+  const [tf, setTf] = useState<"any" | "pinned" | "locked" | "hidden" | "quiet">("any");
   const [rf, setRf] = useState<"pending" | "approved" | "rejected">("pending");
   const sb = supabaseBrowser();
   const router = useRouter();
@@ -58,7 +94,34 @@ export function CommunityManager({ reports, reviews, rooms, members, threads }: 
     toast(error ? error.message : t("saved"), error ? "error" : undefined);
     router.refresh();
   };
+  const [week] = useState(() => Date.now() - 7 * 864e5);
+  const roomName = (id: string) => { const r = rooms.find((x) => x.id === id); return r ? (r.name[lang] ?? r.name.en ?? r.slug) : "—"; };
+  const memberName = (id: string) => members.find((m) => m.id === id)?.display_name ?? "—";
+  const shownMembers = useMemo(() => {
+    const q = mq.trim().toLowerCase();
+    return members.filter((m) => (mf === "all" || (mf === "banned" ? m.banned : mf === "private" ? !m.visible : !m.venus_sign)) && (!q || m.display_name.toLowerCase().includes(q) || m.handle.toLowerCase().includes(q)));
+  }, [members, mq, mf]);
+  const shownThreads = useMemo(() => {
+    const q = tq.trim().toLowerCase();
+    return threads.filter((th) => (tRoom === "all" || th.category_id === tRoom) && (tf === "any" || (tf === "pinned" ? th.pinned : tf === "locked" ? th.locked : tf === "hidden" ? th.hidden : th.reply_count === 0)) && (!q || th.title.toLowerCase().includes(q) || th.body.toLowerCase().includes(q)));
+  }, [threads, tq, tRoom, tf]);
+  const stats: [K, number][] = [
+    ["sMembers", members.length],
+    ["sNew7", members.filter((m) => new Date(m.created_at).getTime() > week).length],
+    ["sThreads", threads.length],
+    ["sActive", threads.filter((th) => new Date(th.last_post_at).getTime() > week).length],
+    ["sReplies", threads.reduce((n, th) => n + th.reply_count, 0)],
+    ["sReports", reports.filter((r) => r.status === "open").length],
+    ["sBanned", members.filter((m) => m.banned).length],
+    ["sHidden", threads.filter((th) => th.hidden).length],
+  ];
+  const top = <T,>(items: T[], key: (x: T) => string, weight: (x: T) => number) => {
+    const m = new Map<string, number>();
+    for (const x of items) m.set(key(x), (m.get(key(x)) ?? 0) + weight(x));
+    return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+  };
   const tabs: [typeof tab, string, number][] = [
+    ["overview", t("overview"), 0],
     ["reports", t("reports"), reports.filter((r) => r.status === "open").length],
     ["reviews", t("reviews"), reviews.filter((r) => r.status === "pending").length],
     ["rooms", t("rooms"), rooms.length],
@@ -110,13 +173,53 @@ export function CommunityManager({ reports, reviews, rooms, members, threads }: 
 
       {tab === "rooms" && <Rooms rooms={rooms} t={t} run={run} />}
 
+      {tab === "overview" && (
+        <div className="space-y-4">
+          <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            {stats.map(([k, n]) => (
+              <li key={k} className="rounded-xl border border-black/[0.06] bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]">
+                <p className="font-display text-4xl leading-none">{n}</p>
+                <p className="mt-2 text-[10px] tracking-[0.14em] text-black/50 uppercase dark:text-white/50">{t(k)}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="grid gap-4 md:grid-cols-2">
+            {([["topRooms", top(threads, (th) => th.category_id, (th) => 1 + th.reply_count).map(([id, n]) => [roomName(id), n] as const)], ["topAuthors", top(threads, (th) => th.author_id, () => 1).map(([id, n]) => [memberName(id), n] as const)]] as const).map(([k, rows]) => (
+              <Card key={k} title={t(k)}>
+                {rows.length === 0 ? <p className="text-sm opacity-60">{t("none")}</p> : (
+                  <ul className="space-y-2.5">
+                    {rows.map(([name, n]) => (
+                      <li key={name} className="text-sm">
+                        <span className="flex justify-between gap-3"><span className="truncate">{name}</span><span className="font-mono text-xs opacity-60">{n}</span></span>
+                        <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-black/5 dark:bg-white/10"><span className="block h-full rounded-full bg-[#B08D57]" style={{ width: `${Math.round((n / (rows[0]?.[1] || 1)) * 100)}%` }} /></span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Card>
+            ))}
+          </div>
+        </div>
+      )}
+
       {tab === "members" && (
         <Card>
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <input value={mq} onChange={(e) => setMq(e.target.value)} placeholder={t("find")} className={cn(inputClass, "min-w-[10rem] flex-1")} />
+            <select value={mf} onChange={(e) => setMf(e.target.value as typeof mf)} className={cn(inputClass, "w-auto")}>
+              <option value="all">{t("fAll")}</option><option value="banned">{t("fBanned")}</option><option value="private">{t("fPrivate")}</option><option value="nosign">{t("fNoSign")}</option>
+            </select>
+            <span className="text-xs opacity-60">{t("shown")}: {shownMembers.length}</span>
+          </div>
           <ul className="divide-y divide-black/5 dark:divide-white/10">
-            {members.map((m) => (
+            {shownMembers.map((m) => (
               <li key={m.id} className={cn("flex flex-wrap items-center gap-3 py-3 text-sm", m.banned && "opacity-60")}>
-                <span className="flex-1"><b>{m.display_name}</b> <span className="font-mono text-xs opacity-60">@{m.handle}</span>{!m.visible && " · 🔒"}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate"><b>{m.display_name}</b> <span className="font-mono text-xs opacity-60">@{m.handle}</span>{!m.visible && " · 🔒"}</span>
+                  <span className="block text-[11px] opacity-55">{m.venus_sign ? `♀ ${m.venus_sign} · ` : ""}{t("joined")} {new Date(m.created_at).toLocaleDateString(lang)} · {threads.filter((th) => th.author_id === m.id).length} {t("sThreads").toLowerCase()}</span>
+                </span>
                 <a href={`/u/${m.handle}`} target="_blank" className={cn(btnGhost, "h-8 text-xs")}>{t("page")} ↗</a>
+                <button type="button" className={cn(btnGhost, "h-8 text-xs")} onClick={() => run(sb.from("community_profiles").update({ visible: !m.visible }).eq("id", m.id))}>{m.visible ? t("hideProfile") : t("showProfile")}</button>
                 <button type="button" className={cn(m.banned ? btnGhost : btnDanger, "h-8 text-xs")} onClick={() => run(sb.from("community_profiles").update({ banned: !m.banned }).eq("id", m.id))}>{m.banned ? t("unban") : t("ban")}</button>
               </li>
             ))}
@@ -126,15 +229,36 @@ export function CommunityManager({ reports, reviews, rooms, members, threads }: 
 
       {tab === "content" && (
         <Card>
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <input value={tq} onChange={(e) => setTq(e.target.value)} placeholder={t("find")} className={cn(inputClass, "min-w-[10rem] flex-1")} />
+            <select value={tRoom} onChange={(e) => setTRoom(e.target.value)} className={cn(inputClass, "w-auto")}>
+              <option value="all">{t("allRooms")}</option>
+              {rooms.map((r) => <option key={r.id} value={r.id}>{r.name[lang] ?? r.name.en ?? r.slug}</option>)}
+            </select>
+            <select value={tf} onChange={(e) => setTf(e.target.value as typeof tf)} className={cn(inputClass, "w-auto")}>
+              <option value="any">{t("fAny")}</option><option value="pinned">{t("fPinned")}</option><option value="locked">{t("fLocked")}</option><option value="hidden">{t("fHiddenT")}</option><option value="quiet">{t("fQuiet")}</option>
+            </select>
+            <span className="text-xs opacity-60">{t("shown")}: {shownThreads.length}</span>
+          </div>
           <ul className="divide-y divide-black/5 dark:divide-white/10">
-            {threads.map((th) => (
-              <li key={th.id} className={cn("flex flex-wrap items-center gap-2 py-3 text-sm", th.hidden && "opacity-50")}>
-                <span className="min-w-0 flex-1 truncate">{th.pinned && "📌 "}{th.locked && "🔒 "}{th.title} <span className="font-mono text-[10px] opacity-50">· {th.reply_count}</span></span>
-                <a href={`/salon/t/${th.id}`} target="_blank" className={cn(btnGhost, "h-8 text-xs")}>{t("open")} ↗</a>
-                <button type="button" className={cn(btnGhost, "h-8 text-xs")} onClick={() => run(sb.from("forum_threads").update({ pinned: !th.pinned }).eq("id", th.id))}>📌</button>
-                <button type="button" className={cn(btnGhost, "h-8 text-xs")} onClick={() => run(sb.from("forum_threads").update({ locked: !th.locked }).eq("id", th.id))}>🔒</button>
-                <button type="button" className={cn(btnGhost, "h-8 text-xs")} onClick={() => run(sb.from("forum_threads").update({ hidden: !th.hidden }).eq("id", th.id))}>{th.hidden ? "👁" : "⦸"}</button>
-                <button type="button" className={cn(btnDanger, "h-8 text-xs")} onClick={() => confirm(t("sure")) && run(sb.from("forum_threads").delete().eq("id", th.id))}>{t("del")}</button>
+            {shownThreads.map((th) => (
+              <li key={th.id} className={cn("py-3 text-sm", th.hidden && "opacity-50")}>
+                <div className="flex flex-wrap items-start gap-2">
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-medium">{th.pinned && "📌 "}{th.locked && "🔒 "}{th.title}</span>
+                    <span className="block truncate text-[11px] opacity-55">{roomName(th.category_id)} · {memberName(th.author_id)} · {th.reply_count} · {new Date(th.last_post_at).toLocaleDateString(lang)}</span>
+                  </span>
+                  <a href={`/salon/t/${th.id}`} target="_blank" className={cn(btnGhost, "h-8 text-xs")}>{t("open")} ↗</a>
+                </div>
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <button type="button" aria-pressed={th.pinned} className={cn(btnGhost, "h-8 text-xs", th.pinned && "border-[#B08D57] bg-[#B08D57]/15")} onClick={() => run(sb.from("forum_threads").update({ pinned: !th.pinned }).eq("id", th.id))}>📌 {t("pin")}</button>
+                  <button type="button" aria-pressed={th.locked} className={cn(btnGhost, "h-8 text-xs", th.locked && "border-[#B08D57] bg-[#B08D57]/15")} onClick={() => run(sb.from("forum_threads").update({ locked: !th.locked }).eq("id", th.id))}>🔒 {t("lock")}</button>
+                  <button type="button" className={cn(btnGhost, "h-8 text-xs")} onClick={() => run(sb.from("forum_threads").update({ hidden: !th.hidden }).eq("id", th.id))}>{th.hidden ? t("unhide") : t("hide")}</button>
+                  <select aria-label={t("move")} value={th.category_id} onChange={(e) => run(sb.from("forum_threads").update({ category_id: e.target.value }).eq("id", th.id))} className={cn(inputClass, "h-8 w-auto py-0 text-xs")}>
+                    {rooms.map((r) => <option key={r.id} value={r.id}>→ {r.name[lang] ?? r.name.en ?? r.slug}</option>)}
+                  </select>
+                  <button type="button" className={cn(btnDanger, "ml-auto h-8 text-xs")} onClick={() => confirm(t("sure")) && run(sb.from("forum_threads").delete().eq("id", th.id))}>{t("del")}</button>
+                </div>
               </li>
             ))}
           </ul>

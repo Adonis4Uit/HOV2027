@@ -10,7 +10,7 @@ import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
 
 const FRIENDS: Record<string, string> = { fire: "air", air: "fire", earth: "water", water: "earth" };
 /** Harmony of two Venus signs from their elements and their distance on the wheel (a style reading, not a verdict). */
-function harmony(a: Sign, b: Sign) {
+export function harmony(a: Sign, b: Sign) {
   const d = Math.min((SIGNS.indexOf(a) - SIGNS.indexOf(b) + 12) % 12, (SIGNS.indexOf(b) - SIGNS.indexOf(a) + 12) % 12);
   const ea = ELEMENT_OF[a], eb = ELEMENT_OF[b];
   const kind = a === b ? "twin" : d === 6 ? "opposite" : ea === eb ? "element" : FRIENDS[ea] === eb ? "friends" : d === 3 ? "tension" : "contrast";
@@ -19,7 +19,7 @@ function harmony(a: Sign, b: Sign) {
 }
 
 /** Two Venus signs side by side: how their tastes meet, and how to dress the pair. */
-export function VenusCompat({ signs, cover }: { signs: Record<string, string>; cover?: string }) {
+export function VenusCompat({ signs, cover, extra }: { signs: Record<string, string>; cover?: string; /** Something more under the result for the chosen pair (the couple styling). */ extra?: (a: Sign, b: Sign) => React.ReactNode }) {
   const t = useTranslations("VenusCompat");
   const { profile } = useAuth();
   const [a, setA] = useState<Sign>("libra");
@@ -74,6 +74,7 @@ export function VenusCompat({ signs, cover }: { signs: Record<string, string>; c
           </div>
         </div>
       </div>
+      {extra && <div className="relative border-t border-hairline p-7 md:p-12">{extra(a, b)}</div>}
     </div>
   );
 }

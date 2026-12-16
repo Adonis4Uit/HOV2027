@@ -193,6 +193,25 @@ async function onEvent(event: string, ref: string) {
     return send({ kind, to, locale, vars: { name: p?.full_name, gender: p?.gender, url, reading: { number: r.number, kind: r.kind, price: Number(r.price), currency: r.currency, forName: (r.subject as { name?: string } | null)?.name ?? null, bank: { iban: b.iban, holder: b.holder, blik: b.blik_phone, note: b.note } } }, ref });
   }
 
+  if (kind === "app_order_paid") {
+    const { data: o } = await db.from("app_orders").select("id, user_id, email, kind, credits, amount_pln, status, is_test").eq("id", Number(ref)).maybeSingle();
+    if (!o) throw new Error("app_order_not_found");
+    const [{ data: a }, { data: p }] = await Promise.all([
+      db.from("app_profiles").select("email, display_name, locale, credits, premium_until").eq("id", o.user_id).maybeSingle(),
+      db.from("profiles").select("email, locale, full_name, gender").eq("id", o.user_id).maybeSingle(),
+    ]);
+    const to = (o.email as string | null) || a?.email || p?.email;
+    if (!to) throw new Error("no_email");
+    const locale = pickLocale(a?.locale, p?.locale);
+    return send({
+      kind, to, locale, ref,
+      vars: {
+        name: p?.full_name || a?.display_name || null, gender: (p?.gender ?? null) as MailVars["gender"], url: `${SITE}/${locale}/hovapp/me`,
+        app: { number: o.id, kind: o.kind, credits: Number(o.credits ?? 0), months: o.kind === "premium_yearly" ? 12 : 1, amount: Number(o.amount_pln ?? 0), balance: typeof a?.credits === "number" ? a.credits : null, until: o.kind === "credits" ? null : (a?.premium_until ?? null) },
+      },
+    });
+  }
+
   if (kind === "newsletter_welcome") {
     const { data: n } = await db.from("newsletter").select("email, locale, token").eq("email", ref).maybeSingle();
     if (!n) throw new Error("subscriber_not_found");

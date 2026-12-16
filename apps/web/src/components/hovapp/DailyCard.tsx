@@ -33,7 +33,7 @@ export function DailyCard({ seed }: { seed: string }) {
   };
   return (
     <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur">
-      <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("kicker")}</p>
+      <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
       <div className="mt-4 grid grid-cols-[130px_1fr] items-center gap-5 sm:grid-cols-[160px_1fr]">
         <div className="[perspective:900px]">
           {open ? (
@@ -41,25 +41,25 @@ export function DailyCard({ seed }: { seed: string }) {
               <ArcanumCard a={a} lang={lang} sizes="160px" />
             </div>
           ) : (
-            <button type="button" onClick={turn} aria-label={t("turn")} className="group relative block aspect-[2/3] w-full overflow-hidden rounded-[10px] border border-[#C9A46A]/50 bg-[radial-gradient(circle_at_50%_40%,#7A1E4E,#2A0B1D_70%)] shadow-[0_20px_50px_-20px_rgba(0,0,0,.9)] transition-transform duration-500 hover:-translate-y-1 hover:rotate-[-1.5deg]">
-              <span className="absolute inset-2 rounded-[6px] border border-[#C9A46A]/40" />
-              <span className="absolute inset-0 flex items-center justify-center font-display text-5xl text-[#FFE2A8] drop-shadow-[0_0_12px_rgba(255,226,170,.7)]">♀</span>
-              <span className="absolute inset-x-0 bottom-3 text-center text-[9px] tracking-[0.3em] text-[#FFE2A8]/80 uppercase animate-pulse">{t("turn")}</span>
+            <button type="button" onClick={turn} aria-label={t("turn")} className="group relative block aspect-[2/3] w-full overflow-hidden rounded-[10px] border border-[color:var(--app-gold)]/50 bg-[radial-gradient(circle_at_50%_40%,#7A1E4E,#2A0B1D_70%)] shadow-[0_20px_50px_-20px_rgba(0,0,0,.9)] transition-transform duration-500 hover:-translate-y-1 hover:rotate-[-1.5deg]">
+              <span className="absolute inset-2 rounded-[6px] border border-[color:var(--app-gold)]/40" />
+              <span className="absolute inset-0 flex items-center justify-center font-display text-5xl text-[color:var(--app-glow)] drop-shadow-[0_0_12px_rgba(255,226,170,.7)]">♀</span>
+              <span className="absolute inset-x-0 bottom-3 text-center text-[9px] tracking-[0.3em] text-[color:var(--app-glow)]/80 uppercase animate-pulse">{t("turn")}</span>
             </button>
           )}
         </div>
         <div className="min-w-0">
           {open ? (
             <div className="animate-[hov-app-in_.7s_.25s_both]">
-              <p className="font-mono text-[11px] text-[#C9A46A]">{a.numeral}</p>
+              <p className="font-mono text-[11px] text-[color:var(--app-gold)]">{a.numeral}</p>
               <p className="mt-1 font-display text-2xl leading-tight">{a.title[lang]}</p>
-              <p className="mt-3 text-sm leading-relaxed text-[#EDE6DA]/75">{a.style[lang]}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[color:var(--app-ink)]/75">{a.style[lang]}</p>
               <p className="mt-3 flex flex-wrap gap-1.5">{a.keywords[lang].slice(0, 3).map((k) => <span key={k} className="rounded-full border border-white/15 px-2.5 py-1 text-[9px] tracking-[0.16em] uppercase">{k}</span>)}</p>
             </div>
           ) : (
             <>
               <p className="font-display text-2xl leading-tight">{t("title")}</p>
-              <p className="mt-2 text-sm text-[#EDE6DA]/65">{t("lead")}</p>
+              <p className="mt-2 text-sm text-[color:var(--app-ink)]/65">{t("lead")}</p>
             </>
           )}
         </div>

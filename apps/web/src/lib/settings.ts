@@ -1,6 +1,8 @@
+import { LAB_DEFAULT, normalizeLab, type LabSettings } from "./lab";
 import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, normalizeMethods, PAYMENT_DEFAULT, type FooterCol, type NavItem, type PaymentMethod } from "./site-structure";
 import { normalizeHome, normalizeSections, SECTIONS_DEFAULT, HOME_DEFAULT, type HomeBlock, type Sections, type ZodiacStyle } from "./sections";
 import { createPublicClient } from "./supabase/public";
+import { APP_SKINS, isSkin, type AppSkin } from "./app-skins";
 
 export type Announcement = { enabled: boolean; en?: string; pl?: string; it?: string };
 export type { ReadingKind } from "./reading-kinds";
@@ -19,11 +21,11 @@ export type AppCostKey = (typeof APP_COST_KEYS)[number];
 export type AppPlans = { monthly: number; yearly: number; packs: { credits: number; pln: number }[]; payments: boolean; /** Credits given on the first visit. */ welcome: number; /** Credits added with each Premium purchase. */ premiumCredits: number; costs: Record<AppCostKey, number> };
 export const BOTTOM_TABS = ["today", "venus", "oracle", "extra", "readings", "shop", "profile"] as const;
 export type BottomTab = (typeof BOTTOM_TABS)[number];
-export type BottomNav = { key: BottomTab; on: boolean }[];
+export type BottomNav = { key: BottomTab; on: boolean; /** Another of the house's icons for this tab. */ icon?: string; /** The owner's own icon (a picture in Storage). */ iconUrl?: string }[];
 /** Saved order first, then any tab added since (so a new default tab appears by itself). */
 export function normalizeBottomNav(v: unknown): BottomNav {
   const out: BottomNav = [];
-  if (Array.isArray(v)) for (const x of v as { key?: string; on?: boolean }[]) if (x && (BOTTOM_TABS as readonly string[]).includes(x.key ?? "") && !out.some((o) => o.key === x.key)) out.push({ key: x.key as BottomTab, on: x.on !== false });
+  if (Array.isArray(v)) for (const x of v as { key?: string; on?: boolean; icon?: string; iconUrl?: string }[]) if (x && (BOTTOM_TABS as readonly string[]).includes(x.key ?? "") && !out.some((o) => o.key === x.key)) out.push({ key: x.key as BottomTab, on: x.on !== false, ...(typeof x.icon === "string" && x.icon ? { icon: x.icon } : {}), ...(typeof x.iconUrl === "string" && /^https?:\/\//.test(x.iconUrl) ? { iconUrl: x.iconUrl } : {}) });
   for (const k of BOTTOM_TABS) if (!out.some((o) => o.key === k)) out.push({ key: k, on: true });
   return out;
 }
@@ -39,12 +41,12 @@ export function normalizeAppPlans(v: unknown): AppPlans {
   return { monthly: n(d.monthly, APP_PLANS_DEFAULT.monthly), yearly: n(d.yearly, APP_PLANS_DEFAULT.yearly), packs: packs.length ? packs : APP_PLANS_DEFAULT.packs, payments: d.payments === true, welcome: i(d.welcome, APP_PLANS_DEFAULT.welcome, 500), premiumCredits: i(d.premiumCredits, APP_PLANS_DEFAULT.premiumCredits, 1000), costs: Object.fromEntries(APP_COST_KEYS.map((k) => [k, i(d.costs?.[k], APP_PLANS_DEFAULT.costs[k], 1000)])) as Record<AppCostKey, number> };
 }
 /** The HOV APP on the site: where it is linked from, and how the fitting room opens (Admin › HOV APP). */
-export type HovAppSettings = { menu: boolean; banner: boolean; dock: boolean; account: boolean; bannerImage: string; mannequin: "couture" | "classic" | "scan"; ownPieces: boolean; snapshots: boolean; /** The body modelled from a photograph (GLB), offered as a third mannequin. */ scan: boolean; scanFemale: string; scanMale: string };
+export type HovAppSettings = { menu: boolean; banner: boolean; dock: boolean; account: boolean; bannerImage: string; mannequin: "couture" | "classic" | "scan"; ownPieces: boolean; snapshots: boolean; /** The body modelled from a photograph (GLB), offered as a third mannequin. */ scan: boolean; scanFemale: string; scanMale: string; /** Looks of the app members may choose from, and the one it opens with. */ skins: AppSkin[]; skin: AppSkin; skinPicker: boolean; /** The fitting room opens like a real one: two curtains part. */ curtain: boolean; curtainTone: "plum" | "noir" | "ivory" | "emerald"; curtainEvery: boolean; /** A picture instead of the house mark in the app logo. */ logo: string; /** The band on the app home that leads to the scanners and the fitting room. */ homeBanner: boolean };
 const SCAN_URL = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/tryon/";
-export const HOV_APP_DEFAULT: HovAppSettings = { menu: true, banner: true, dock: true, account: true, bannerImage: "", mannequin: "scan", ownPieces: true, snapshots: true, scan: true, scanFemale: SCAN_URL + "mannequin-f.glb", scanMale: SCAN_URL + "mannequin-m.glb" };
+export const HOV_APP_DEFAULT: HovAppSettings = { menu: true, banner: true, dock: true, account: true, bannerImage: "", mannequin: "scan", ownPieces: true, snapshots: true, scan: true, scanFemale: SCAN_URL + "mannequin-f.glb", scanMale: SCAN_URL + "mannequin-m.glb", skins: [...APP_SKINS], skin: "venus", skinPicker: true, curtain: true, curtainTone: "plum", curtainEvery: false, logo: "", homeBanner: true };
 export function normalizeHovApp(v: unknown): HovAppSettings {
   const d = (v ?? {}) as Partial<HovAppSettings>;
-  return { menu: d.menu !== false, banner: d.banner !== false, dock: d.dock !== false, account: d.account !== false, bannerImage: typeof d.bannerImage === "string" ? d.bannerImage : "", mannequin: d.mannequin === "classic" ? "classic" : d.mannequin === "couture" || d.scan === false ? "couture" : "scan", ownPieces: d.ownPieces !== false, snapshots: d.snapshots !== false, scan: d.scan !== false, scanFemale: typeof d.scanFemale === "string" && d.scanFemale ? d.scanFemale : HOV_APP_DEFAULT.scanFemale, scanMale: typeof d.scanMale === "string" && d.scanMale ? d.scanMale : HOV_APP_DEFAULT.scanMale };
+  return { menu: d.menu !== false, banner: d.banner !== false, dock: d.dock !== false, account: d.account !== false, bannerImage: typeof d.bannerImage === "string" ? d.bannerImage : "", mannequin: d.mannequin === "classic" ? "classic" : d.mannequin === "couture" || d.scan === false ? "couture" : "scan", ownPieces: d.ownPieces !== false, snapshots: d.snapshots !== false, scan: d.scan !== false, scanFemale: typeof d.scanFemale === "string" && d.scanFemale ? d.scanFemale : HOV_APP_DEFAULT.scanFemale, scanMale: typeof d.scanMale === "string" && d.scanMale ? d.scanMale : HOV_APP_DEFAULT.scanMale, skins: Array.isArray(d.skins) ? (d.skins as unknown[]).filter(isSkin) : [...APP_SKINS], skin: isSkin(d.skin) ? d.skin : "venus", skinPicker: d.skinPicker !== false, curtain: d.curtain !== false, curtainTone: (["plum", "noir", "ivory", "emerald"] as const).find((x) => x === d.curtainTone) ?? "plum", curtainEvery: d.curtainEvery === true, logo: typeof d.logo === "string" ? d.logo : "", homeBanner: d.homeBanner !== false };
 }
 export type FloatDock = { top: boolean; orbit: boolean; install: boolean; items: DockItem[]; /** Arrows on card ribbons on phones too (always on with a mouse). */ ribbonArrows?: boolean };
 export const DOCK_DEFAULT: FloatDock = {
@@ -89,6 +91,7 @@ export type SiteSettings = {
   floatDock: FloatDock;
   appPlans: AppPlans;
   hovApp: HovAppSettings;
+  lab: LabSettings;
   authProviders: AuthProviders;
   /** The tab bar at the foot of the phone: which tabs, in which order (Admin › Sections). */
   bottomNav: BottomNav;
@@ -122,6 +125,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   floatDock: DOCK_DEFAULT,
   appPlans: APP_PLANS_DEFAULT,
   hovApp: HOV_APP_DEFAULT,
+  lab: LAB_DEFAULT,
   authProviders: { google: false, facebook: false, apple: false },
   bottomNav: normalizeBottomNav(null),
   testMode: { site: false, app: false },
@@ -156,6 +160,7 @@ export async function getSettings(): Promise<SiteSettings> {
       floatDock: normalizeDock(m.float_dock),
       appPlans: normalizeAppPlans(m.app_plans),
       hovApp: normalizeHovApp(m.hov_app),
+      lab: normalizeLab(m.lab),
       authProviders: normalizeProviders(m.auth_providers),
       bottomNav: normalizeBottomNav(m.bottom_nav),
       testMode: { site: (m.test_mode as { site?: boolean } | undefined)?.site === true, app: (m.test_mode as { app?: boolean } | undefined)?.app === true },

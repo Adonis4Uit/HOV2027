@@ -869,7 +869,9 @@
       "logout": "Sign out",
       "admin": "Admin dashboard",
       "community": "Salon page",
-      "messages": "Messages"
+      "messages": "Messages",
+      "certificates": "Certificates",
+      "club": "Element club"
     },
     "planets": {
       "sun": "Sun",
@@ -1333,7 +1335,16 @@
       "readMine": "Read my matrix",
       "tarot": "The Venus Tarot"
     },
-    "diagram": "Destiny Matrix"
+    "diagram": "Destiny Matrix",
+    "chapters": {
+      "kicker": "Read it like a book",
+      "title": "Your Matrix in eight chapters",
+      "lead": "The diagram is the map; these are the pages. Who you are, your talents and your year are open to everyone. Love, money, the karmic tail, the family lines and the seven purposes belong to the written reading.",
+      "lockedTitle": "This chapter is part of the written reading",
+      "lockedText": "The house reads the closed chapters for you: every point with its arcanum, its shadow and what it asks you to wear. You can also open them in the HOV APP with credits or Premium.",
+      "reading": "Order the reading",
+      "app": "Open in the HOV APP"
+    }
   },
   "Tarot": {
     "metaTitle": "The Venus Tarot",
@@ -3372,6 +3383,18 @@
           "title": "Readings",
           "text": "Written for you, by hand"
         }
+      },
+      "banner": {
+        "scan": {
+          "badge": "Scanner",
+          "title": "Scan yourself or a piece",
+          "text": "Your colours, your figure, your wardrobe."
+        },
+        "fit": {
+          "badge": "3D",
+          "title": "The fitting room",
+          "text": "Try a look on the mannequin."
+        }
       }
     },
     "venus": {
@@ -3405,13 +3428,22 @@
       "soon": "Coming soon",
       "self": {
         "title": "Scan yourself",
-        "text": "A photo of you plus your chart: colours that light your face, lines that suit your figure, the Venus way to dress them.",
-        "open": "Open the self scanner"
+        "text": "Front camera or a photo: the app reads your face and your figure, then matches them with your Venus.",
+        "open": "Start my scan"
       },
       "fitting": {
         "title": "The 3D fitting room",
-        "text": "A 3D mannequin, male or female, that wears the house pieces: turn it, change the skin tone, see how a piece falls.",
-        "open": "Open the fitting room"
+        "text": "The curtain opens on a mannequin that wears the house pieces, and yours. Turn it, change the look, take the picture.",
+        "open": "Step inside"
+      },
+      "chooseTitle": "What shall we scan?",
+      "chooseLead": "Yourself, to find the colours and lines that are yours. Or a piece from your wardrobe, to hear which Venus it speaks to.",
+      "privacy": "Every scan is read on your phone. No picture is sent or stored.",
+      "wardrobe": {
+        "kicker": "Wardrobe scanner",
+        "title": "Scan your wardrobe",
+        "text": "Photograph a piece you own: its colours tell you which Venus it belongs to and what to wear it with.",
+        "open": "Scan a piece"
       }
     },
     "me": {
@@ -3447,7 +3479,17 @@
       "credits": "credits",
       "readingsKicker": "Readings",
       "readingsTitle": "Written for you, by hand",
-      "boutique": "The boutique"
+      "boutique": "The boutique",
+      "lookKicker": "Look",
+      "lookTitle": "Dress the app",
+      "skins": {
+        "venus": "Venus",
+        "midnight": "Midnight",
+        "emerald": "Emerald",
+        "rosegold": "Rose gold",
+        "obsidian": "Obsidian",
+        "aurora": "Aurora"
+      }
     },
     "bannerEyebrow": "The HOV app",
     "bannerTitle": "Your Venus, your cards, your wardrobe. In one place.",
@@ -3507,10 +3549,10 @@
     "self": {
       "kicker": "Self scanner",
       "title": "Your colours, read from you",
-      "lead": "A selfie in daylight, three taps, and the app reads your colour season and matches it with your Venus.",
-      "how": "Take a selfie near a window, without filters. Then tap your cheek, your hair and the colour of your eyes.",
+      "lead": "The front camera, a scan of a few seconds, and the app reads your colour season and matches it with your Venus.",
+      "how": "Stand near a window, without filters. Open the camera and keep your face inside the oval: the scan reads your cheek, your hair and your eyes by itself.",
       "selfie": "Take a selfie",
-      "gallery": "Choose a photo",
+      "gallery": "Upload a photo",
       "another": "Another selfie",
       "again": "Tap again",
       "private": "The photo stays on your phone: only three colours are read from it.",
@@ -3571,7 +3613,19 @@
       "getCredits": "Get credits",
       "balance": "You have {n} credits",
       "error": "Could not open it. Try again.",
-      "disclaimer": "A reading made from a photo: light and screens change colours. Take it as a guide, not a verdict."
+      "disclaimer": "A reading made from a photo: light and screens change colours. Take it as a guide, not a verdict.",
+      "camOpen": "Open the camera",
+      "camAgain": "Scan again",
+      "camGuide": "Face inside the oval, daylight on it",
+      "camClose": "Close",
+      "camShoot": "Scan now",
+      "camDenied": "The camera did not open (permission refused or no camera). Take a selfie or choose a photo instead.",
+      "adjust": "Set the points by hand",
+      "reading": {
+        "skin": "Skin",
+        "hair": "Hair",
+        "eyes": "Eyes"
+      }
     },
     "matrixOpen": {
       "title": "Open every point of your Matrix",
@@ -3580,6 +3634,147 @@
       "join": "Create an account to open it",
       "notEnough": "It costs {cost} credits and you have {have}.",
       "error": "Could not open it. Try again."
+    },
+    "logoTop": "HOV · APP",
+    "logoSub": "House of Venus",
+    "figure": {
+      "kicker": "Figure scan",
+      "title": "Your figure, read in lines",
+      "lead": "Type your measures in centimetres: the app draws your outline, names your figure and tells you which lines love it. They are also used to compare you with the centimetres of a boutique piece.",
+      "m": {
+        "height": "Height",
+        "shoulders": "Shoulders (across)",
+        "bust": "Bust / chest",
+        "waist": "Waist",
+        "hips": "Hips",
+        "inseam": "Inside leg",
+        "foot": "Foot length"
+      },
+      "read": "Read my figure",
+      "reading": "Scanning…",
+      "saved": "Saved on this phone ✓",
+      "private": "The measures stay on your phone.",
+      "resultKicker": "Your figure",
+      "wear": "Lines that love you",
+      "avoid": "Handle with care",
+      "size": "About EU {n}",
+      "toFitting": "Try it in 3D",
+      "toWardrobe": "Scan a piece",
+      "type": {
+        "hourglass": {
+          "name": "Hourglass",
+          "text": "Shoulders and hips in balance, a waist that draws itself. Your figure asks for clothes that follow it instead of hiding it.",
+          "wear": [
+            "Wrap dresses and belted coats",
+            "High-waisted trousers and pencil skirts",
+            "Fitted jackets that close at the waist"
+          ],
+          "avoid": "Boxy cuts and shapeless layers: they erase the waist that is your signature."
+        },
+        "pear": {
+          "name": "Pear",
+          "text": "Hips wider than shoulders, a narrow upper body. Bring the light upward and let the lower half fall clean.",
+          "wear": [
+            "Structured shoulders, boat necks, statement collars",
+            "A-line skirts and straight or wide trousers",
+            "Jackets that end above or below the hip, never on it"
+          ],
+          "avoid": "Pale, tight or heavily detailed pieces on the hips."
+        },
+        "inverted": {
+          "name": "Inverted triangle",
+          "text": "Shoulders that lead, narrow hips. Soften the top and give volume and movement below.",
+          "wear": [
+            "V necks and soft, unstructured shoulders",
+            "Full skirts, wide-leg trousers, pleats",
+            "Colour and pattern on the lower half"
+          ],
+          "avoid": "Shoulder pads, wide lapels and boat necks."
+        },
+        "rectangle": {
+          "name": "Rectangle",
+          "text": "Shoulders, waist and hips on one line: a figure fashion has always loved. You can create a waist, or ignore it with style.",
+          "wear": [
+            "Belts, peplums and wrap cuts to draw a waist",
+            "Column dresses and long straight coats",
+            "Layers and textures that add depth"
+          ],
+          "avoid": "Stiff shapes with no movement at all."
+        },
+        "apple": {
+          "name": "Apple",
+          "text": "Fullness in the middle, slender legs and arms. Lengthen the line and show the edges.",
+          "wear": [
+            "Empire lines and soft drape from the bust",
+            "Open long jackets and coats worn loose",
+            "Straight trousers and skirts that show the legs"
+          ],
+          "avoid": "Belts at the natural waist and clingy knits."
+        }
+      }
+    },
+    "matrix": {
+      "mapKicker": "Your matrix",
+      "mapHint": "Tap a point: its chapter opens.",
+      "openCount": "{n} of {total} chapters open",
+      "chapter": "Chapter {n}",
+      "free": "free",
+      "lockedTitle": "This chapter is waiting for you",
+      "lockedText": "Open the whole Matrix once: love, money, the karmic tail, the family lines and the seven purposes stay yours for good.",
+      "openAll": "Open everything · {cost} credits",
+      "join": "Create an account to open it",
+      "notEnough": "It costs {cost} credits and you have {have}.",
+      "error": "Could not open it. Try again.",
+      "balance": "You have {n} credits",
+      "toCompat": "Venus with Venus",
+      "toReading": "The written reading by the house",
+      "ch": {
+        "self": {
+          "title": "Who you are",
+          "lead": "Personality and core: the portrait and the centre."
+        },
+        "talents": {
+          "title": "Your talents",
+          "lead": "The gift you were born with."
+        },
+        "year": {
+          "title": "Your year",
+          "lead": "The arcanum of this year and the next."
+        },
+        "love": {
+          "title": "Love",
+          "lead": "How you attract and how you love."
+        },
+        "money": {
+          "title": "Money and work",
+          "lead": "Where abundance flows for you."
+        },
+        "karma": {
+          "title": "The karmic tail",
+          "lead": "The lesson you carry from before."
+        },
+        "family": {
+          "title": "The family lines",
+          "lead": "Father's and mother's gifts and debts."
+        },
+        "purpose": {
+          "title": "The seven purposes",
+          "lead": "Sky, earth, personal, social, spiritual."
+        }
+      }
+    },
+    "unlock": {
+      "open": "Open · {cost} credits",
+      "join": "Create an account to open it",
+      "cancel": "Not now",
+      "getCredits": "Get credits",
+      "balance": "You have {n} credits",
+      "notEnough": "It costs {cost} credits and you have {have}.",
+      "error": "Could not open it. Try again.",
+      "tarotTitle": "The five-card spread",
+      "tarotText": "The deep reading: past, present, hidden, advice, outcome. One and three cards stay free; this one costs credits each time, or nothing with Premium.",
+      "compatTitle": "{a} and {b}: the couple styling",
+      "compatText": "Two evening looks that answer each other, the colour that ties you, where to go and what to leave at home. Opened once, it stays yours."
     }
   },
   "Fitting": {
@@ -3770,6 +3965,608 @@
       "kicker": "Community",
       "title": "The Salon",
       "text": "Rooms, threads and members of the house."
+    }
+  },
+  "DateNight": {
+    "metaTitle": "Date night: two Venus signs, two looks",
+    "kicker": "Synastry of style",
+    "pageTitle1": "Date night,",
+    "pageTitle2": "dressed by two Venuses",
+    "lead": "Choose your Venus and theirs: the house composes two evening looks that answer each other, the colour that ties you and the plan for the night.",
+    "title": "{a} and {b}, tonight",
+    "one": "Your look",
+    "two": "Their look",
+    "fabrics": "Fabrics",
+    "colours": "Colours",
+    "bridge": "The colour between you",
+    "bridgeText": "Each of you wears one detail in this shade: a lining, a tie, a lip, a shoe.",
+    "pieces": "Pieces for {sign}",
+    "place": "Where to go",
+    "rule": "The rule of the night",
+    "avoid": "Leave at home",
+    "noBirth": "Don't know their Venus? It takes the birth date.",
+    "toCalc": "Calculate a Venus",
+    "evening": {
+      "fire": "Tonight fire wants to be seen first: one hot colour, metal that catches the light, a shoulder or a back left bare.",
+      "earth": "Earth dresses the evening in touch: heavy silk, cashmere, real leather, a jewel with weight.",
+      "air": "Air keeps the evening light and clever: a clean line, an unexpected detail, something that moves when you walk.",
+      "water": "Water makes the evening deep: dark liquid fabrics, velvet, lace, a scent that stays in the room."
+    },
+    "plan": {
+      "twin": {
+        "place": "A place you both already love: the same taste needs no test.",
+        "rule": "Same family of colour, different fabric. One shines, the other is matte.",
+        "avoid": "Matching outfits. Twins are charming, uniforms are not."
+      },
+      "opposite": {
+        "place": "Somewhere neither of you would choose alone: the opposite sign always knows a door you never opened.",
+        "rule": "Trade one piece of language: they take your colour, you take their cut.",
+        "avoid": "Trying to convert each other. Tonight the contrast is the look."
+      },
+      "element": {
+        "place": "Your element's own room: candlelight for fire, a garden for earth, a rooftop for air, the water's edge for water.",
+        "rule": "Share the fabric, split the colours.",
+        "avoid": "Too much of the same: one of you goes quieter."
+      },
+      "friends": {
+        "place": "A place with music: your elements feed each other and want movement.",
+        "rule": "One brings the colour, the other brings the line.",
+        "avoid": "Overthinking it. This pairing dresses well by instinct."
+      },
+      "tension": {
+        "place": "A table for two, small and loud: tension likes to be close.",
+        "rule": "Agree on the shared colour and nothing else.",
+        "avoid": "Correcting each other's outfit at the door."
+      },
+      "contrast": {
+        "place": "A long walk and a late dinner: different tastes need time to meet.",
+        "rule": "Each wears one thing borrowed from the other's palette.",
+        "avoid": "Dressing to disappear next to the other."
+      }
+    }
+  },
+  "Lab": {
+    "metaTitle": "Venus Lab — the astral wardrobe",
+    "heroKicker": "Venus Lab",
+    "heroTitle1": "The astral",
+    "heroTitle2": "wardrobe",
+    "heroLead": "Four points of your chart dress four parts of you. Turn the wheel, read the tension, smell the fabric, hear your element.",
+    "index": {
+      "wheel": "Wheel",
+      "tension": "Tension",
+      "decans": "Decans",
+      "scent": "Scent",
+      "palette": "Palette",
+      "sound": "Sound",
+      "light": "Light",
+      "story": "Story",
+      "birthday": "Solar return"
+    },
+    "points": {
+      "venus": {
+        "name": "Venus",
+        "dresses": "taste and colour",
+        "title": "Venus dresses your taste",
+        "text": "The colours you return to and the textures you reach for without thinking. Venus sets the mood of the whole look.",
+        "you": "Your Venus: {sign}"
+      },
+      "ascendant": {
+        "name": "Ascendant",
+        "dresses": "outerwear and silhouette",
+        "title": "The Ascendant dresses your entrance",
+        "text": "The first second people see: the coat, the jacket, the line of the shoulders. It is the outline, not the content.",
+        "you": "Your Ascendant: {sign}"
+      },
+      "moon": {
+        "name": "Moon",
+        "dresses": "silks and intimate fabrics",
+        "title": "The Moon dresses your skin",
+        "text": "What only you feel: the slip, the lining, the nightgown. The Moon chooses what touches the body.",
+        "you": "Your Moon: {sign}"
+      },
+      "mars": {
+        "name": "Mars",
+        "dresses": "leather, corsets, bold pieces",
+        "title": "Mars dresses your nerve",
+        "text": "The piece that takes courage: leather, a corset, a hard shoe. Mars is how you take up space.",
+        "you": "Your Mars: {sign}"
+      }
+    },
+    "wheel": {
+      "title": "The wheel of your astral wardrobe",
+      "noChart": "Calculate your chart to fill the wheel with your own four signs — or tap a point and choose a sign by hand.",
+      "toCalc": "To the calculator",
+      "palette": "Palette"
+    },
+    "line": {
+      "fire": "Sharp shoulders, a marked waist, hems that move when you walk.",
+      "earth": "Clean, architectural lines; weight in the fabric, nothing that flutters.",
+      "air": "Long, light lines; layers you can take off, movement at the sleeve.",
+      "water": "Soft, falling lines; drape at the neck and hip, nothing stiff."
+    },
+    "tension": {
+      "kicker": "Stylistic tension",
+      "title": "Venus: {a} × Ascendant: {b}",
+      "noAsc": "Add your birth time in the calculator to read the tension between what you love (Venus) and how you arrive (Ascendant). Meanwhile you can pick the two signs by hand.",
+      "fabric": "Venus chooses the fabric",
+      "line": "The Ascendant draws the line",
+      "bridge": "The bridge",
+      "kind": {
+        "same": {
+          "label": "One voice",
+          "text": "Taste and entrance say the same thing. What you love is exactly what people see first — the only risk is a uniform.",
+          "bridge": "Break it once: one piece from the opposite element, worn small — a glove, a shoe."
+        },
+        "ally": {
+          "label": "Allies",
+          "text": "Two neighbouring tempers that feed each other. Easy to dress: one leads, the other finishes.",
+          "bridge": "Let Venus choose the colour and the Ascendant the cut — never both loud at once."
+        },
+        "trine": {
+          "label": "Same element",
+          "text": "Different signs, one element. Harmony comes by itself; the look can become too smooth.",
+          "bridge": "Add one hard edge: a structured shoulder or a metal detail."
+        },
+        "square": {
+          "label": "Friction",
+          "text": "What you love and how you arrive pull in different directions. This is where personal style is born.",
+          "bridge": "A hybrid outfit: Venus’s fabric inside the Ascendant’s silhouette — silk under a severe jacket, lace under leather."
+        },
+        "opposite": {
+          "label": "Mirror",
+          "text": "Two opposite signs looking at each other. Each has what the other lacks.",
+          "bridge": "Split the body: the top for one sign, the bottom for the other, one colour holding both."
+        },
+        "odd": {
+          "label": "Two languages",
+          "text": "The two signs share neither element nor rhythm. Nothing matches by itself — so everything is a choice.",
+          "bridge": "Choose one shared detail (a metal, a colour) and repeat it three times in the outfit."
+        }
+      }
+    },
+    "decans": {
+      "kicker": "Micro-styling",
+      "title": "Three shades of one Venus: {sign}",
+      "noDegree": "The decan comes from the exact degree of your Venus. Calculate your chart to see which of the three is yours.",
+      "yours": "Your Venus stands at {deg}° — decan {n}.",
+      "n": "Decan {n}",
+      "you": "yours",
+      "pure": "Pure {sign}",
+      "tone": "Shade: {sign}",
+      "d0": "The first ten degrees are the sign in its plain form: its colours, its fabrics, no accent from elsewhere.",
+      "d1": "The middle ten borrow a shade from the next sign of the same element — the look warms or cools by one tone.",
+      "d2": "The last ten take the shade of the third sign of the element: the most mixed, the most personal version."
+    },
+    "scent": {
+      "kicker": "Olfactory astrology",
+      "title": "The scent of your Venus: {sign}",
+      "lead": "Every fabric has a perfume that answers it. Three notes for your Venus — worn the way you wear a fabric: close, closer, closest.",
+      "top": "Top note",
+      "heart": "Heart note",
+      "base": "Base note",
+      "fabricKicker": "Fabric and scent",
+      "fabricLead": "The way a fabric feels suggests the way it should smell.",
+      "onPiece": "A scent for this fabric: {note}"
+    },
+    "notes": {
+      "saffron": "Saffron",
+      "pepper": "Pink pepper",
+      "leather": "Leather",
+      "rose": "Rose",
+      "iris": "Iris",
+      "sandalwood": "Sandalwood",
+      "bergamot": "Bergamot",
+      "neroli": "Neroli",
+      "tea": "Black tea",
+      "milk": "Milk",
+      "jasmine": "Jasmine",
+      "musk": "White musk",
+      "amber": "Amber",
+      "orange": "Orange blossom",
+      "honey": "Honey",
+      "fig": "Fig",
+      "vetiver": "Vetiver",
+      "lavender": "Lavender",
+      "violet": "Violet",
+      "peony": "Peony",
+      "cashmere": "Cashmere wood",
+      "oud": "Oud",
+      "incense": "Incense",
+      "patchouli": "Patchouli",
+      "tobacco": "Tobacco",
+      "cedar": "Cedar",
+      "vanilla": "Vanilla",
+      "moss": "Oakmoss",
+      "aldehydes": "Aldehydes",
+      "ozone": "Ozone",
+      "sea": "Sea salt",
+      "lotus": "Lotus",
+      "tuberose": "Tuberose",
+      "birch": "Birch tar"
+    },
+    "fabrics": {
+      "silk": "Silk",
+      "velvet": "Velvet",
+      "lace": "Lace",
+      "leather": "Leather",
+      "wool": "Wool",
+      "cashmere": "Cashmere",
+      "linen": "Linen",
+      "lame": "Lamé"
+    },
+    "palette": {
+      "kicker": "Astro colour analysis",
+      "title": "{season} face × Venus: {sign}",
+      "scan": "Scan your face in the app",
+      "scanned": "Season read from your scan",
+      "both": "Where your skin and your Venus agree",
+      "face": "The rest of your season",
+      "venus": "Your Venus colours",
+      "clash": "The faded ones fight your skin tone: wear them far from the face — skirt, shoe, bag.",
+      "agree": "Your Venus colours sit well on your season: wear them close to the face.",
+      "shop": "Shop this element",
+      "season": {
+        "spring": "Spring",
+        "summer": "Summer",
+        "autumn": "Autumn",
+        "winter": "Winter"
+      },
+      "metal": {
+        "gold": "Metal: yellow gold, brass, warm pearls.",
+        "silver": "Metal: silver, white gold, steel.",
+        "rose": "Metal: rose gold, copper, pink pearls."
+      }
+    },
+    "sound": {
+      "kicker": "Soundtrack of the element",
+      "play": "Play",
+      "stop": "Stop",
+      "volume": "Volume",
+      "yours": "Your Venus ({sign}) plays: {el}",
+      "el": {
+        "fire": {
+          "name": "Fire",
+          "title": "Brass and pulse",
+          "text": "A low drum and a bright fifth: the room for sequins, red, and a walk that is seen."
+        },
+        "earth": {
+          "name": "Earth",
+          "title": "Low strings",
+          "text": "A slow, grounded drone: the room for wool, leather, and a long look in the mirror."
+        },
+        "air": {
+          "name": "Air",
+          "title": "Glass and breath",
+          "text": "High, light tones that never settle: the room for chiffon, layers, and quick changes."
+        },
+        "water": {
+          "name": "Water",
+          "title": "Tide",
+          "text": "A wave that rises and falls: the room for silk, velvet, and the last hour of the evening."
+        }
+      }
+    },
+    "light": {
+      "kicker": "Light simulator",
+      "title": "Day, dusk, evening",
+      "day": "Day",
+      "dusk": "Dusk",
+      "evening": "Evening",
+      "open": "See the piece",
+      "fabric": {
+        "silk": "Silk answers light like water: by day it glows, by candle it turns liquid.",
+        "velvet": "Velvet drinks the light: deep by day, almost black at night, with one bright edge.",
+        "lace": "Lace is drawn by the light behind it: evening makes the pattern.",
+        "leather": "Leather keeps one hard highlight that moves with you.",
+        "lame": "Lamé wakes after dark: every lamp becomes a spark.",
+        "other": "Matte fabrics stay honest in any light; the colour deepens toward evening."
+      }
+    },
+    "story": {
+      "kicker": "My Venus DNA",
+      "title": "Your card for stories",
+      "lead": "A 9:16 card with your Venus sign, palette, fabrics and scent — ready for Instagram or TikTok.",
+      "name": "Your name (optional)",
+      "save": "Save the card",
+      "redo": "Draw again",
+      "fabrics": "Fabrics",
+      "signature": "Signature piece",
+      "scent": "Scent"
+    },
+    "today": {
+      "metaTitle": "What to wear today",
+      "title1": "What to wear",
+      "title2": "today",
+      "lead": "The real Moon of the day, read as fabrics and colours — and the couture card of the day with three pieces that answer it.",
+      "moonIn": "The Moon is in",
+      "phase": {
+        "0": "New Moon",
+        "1": "Waxing crescent",
+        "2": "First quarter",
+        "3": "Waxing gibbous",
+        "4": "Full Moon",
+        "5": "Waning gibbous",
+        "6": "Last quarter",
+        "7": "Waning crescent"
+      },
+      "moon": {
+        "fire": "A day that asks to be seen: one strong colour, one piece that leads.",
+        "earth": "A day for touch and weight: good fabric, quiet colour, nothing that needs fixing.",
+        "air": "A day that changes its mind: layers, light things, something you can take off.",
+        "water": "A day of soft edges: drape, sheen, colours that look wet."
+      },
+      "fabrics": "Fabrics of the day",
+      "colours": "Colours of the day",
+      "piece": "The piece of the day",
+      "phaseText": {
+        "waxing": "The Moon is growing: add — a layer, a jewel, a colour.",
+        "full": "Full Moon: everything shows. Wear the piece you have been saving.",
+        "waning": "The Moon is waning: take one thing off before you leave."
+      },
+      "cardKicker": "Couture card of the day",
+      "cardPieces": "Three pieces for this card",
+      "railKicker": "In the boutique",
+      "railTitle": "Pieces for today’s Moon: {sign}",
+      "railHint": "Swipe",
+      "forYou": "For you",
+      "noChart": "Calculate your chart to see how today’s Moon meets your own Venus.",
+      "toCalc": "To the calculator",
+      "mineKicker": "For your Venus: {sign}",
+      "mineWear": "Your piece: {a}. Today’s fabric: {b}.",
+      "mine": {
+        "same": {
+          "title": "The Moon is in your sign",
+          "text": "Today the sky speaks your language ({venus}). Dress as yourself, one notch louder."
+        },
+        "ally": {
+          "title": "An easy day",
+          "text": "The Moon ({moon}) supports your Venus ({venus}). Your usual taste works — add one small risk."
+        },
+        "trine": {
+          "title": "Same element",
+          "text": "The Moon ({moon}) and your Venus ({venus}) share an element. What you love looks effortless today."
+        },
+        "square": {
+          "title": "A day of friction",
+          "text": "The Moon ({moon}) pulls against your Venus ({venus}). Keep your signature piece and borrow only the fabric of the day."
+        },
+        "opposite": {
+          "title": "Mirror day",
+          "text": "The Moon ({moon}) stands opposite your Venus ({venus}). Try the thing you never wear — on one half of the body."
+        },
+        "odd": {
+          "title": "A foreign accent",
+          "text": "The Moon ({moon}) and your Venus ({venus}) have little in common. One borrowed detail is enough."
+        }
+      }
+    },
+    "hunt": {
+      "metaTitle": "Treasure hunt",
+      "kicker": "Reverse sourcing",
+      "title1": "Treasure",
+      "title2": "hunt",
+      "lead": "Tell us the piece you are looking for. When the house finds it, it is yours first — for 24 hours, before anyone else sees it.",
+      "step1": {
+        "title": "Describe it",
+        "text": "Maker, era, size, budget — as much as you know."
+      },
+      "step2": {
+        "title": "We search",
+        "text": "Archives, private wardrobes and the house’s own sources."
+      },
+      "step3": {
+        "title": "24 hours of priority",
+        "text": "You receive a private offer first. No obligation to buy."
+      },
+      "formTitle": "Your wish",
+      "formLead": "One request per piece. You can keep up to twelve open.",
+      "what": "What are you looking for?",
+      "whatHint": "e.g. black velvet blazer, 80s, strong shoulders",
+      "send": "Send the wish",
+      "priority": "Found pieces are held for you for 24 hours."
+    },
+    "tradein": {
+      "metaTitle": "Trade-in",
+      "kicker": "Circular archive",
+      "title1": "Trade",
+      "title2": "in",
+      "lead": "Give a piece back to the archive and receive boutique credit. We look at vintage and designer pieces in good condition.",
+      "step1": {
+        "title": "Describe the piece",
+        "text": "Maker, era, size, condition and a link to photos."
+      },
+      "step2": {
+        "title": "We make an offer",
+        "text": "You receive a proposal in boutique credit, here on this page."
+      },
+      "step3": {
+        "title": "Send it in",
+        "text": "After you accept, we arrange the shipping; the credit arrives as a personal code."
+      },
+      "formTitle": "Your piece",
+      "formLead": "One request per piece. Every request gets an answer.",
+      "what": "What would you like to trade in?",
+      "whatHint": "e.g. silk slip dress, 90s, size S",
+      "send": "Send the request",
+      "priority": "An accepted trade-in becomes a personal boutique code."
+    },
+    "requests": {
+      "mine": "Your requests",
+      "none": "Nothing sent yet.",
+      "signIn": "Sign in to send a request and follow its status.",
+      "join": "Sign in",
+      "sent": "Sent. The house will answer here.",
+      "error": "Could not send. Please try again.",
+      "tooMany": "You already have twelve open requests. Close one first.",
+      "withdraw": "Withdraw",
+      "field": {
+        "maker": "Maker / brand",
+        "era": "Era",
+        "size": "Size",
+        "budget": "Budget (PLN)",
+        "condition": "Condition",
+        "link": "Link to photos",
+        "note": "Notes"
+      },
+      "status": {
+        "open": "Open",
+        "found": "Found — yours for 24 h",
+        "offered": "Offer sent",
+        "accepted": "Accepted",
+        "declined": "Declined",
+        "closed": "Closed"
+      }
+    },
+    "certificate": {
+      "kicker": "Digital certificate",
+      "qr": "Scan to verify",
+      "maker": "Maker",
+      "origin": "Origin",
+      "era": "Era",
+      "fabric": "Fabric",
+      "colour": "Colour",
+      "condition": "Condition",
+      "size": "Size",
+      "care": "Care",
+      "signature": "Astral signature",
+      "venusIn": "Venus: {sign}",
+      "noSign": "—",
+      "careText": {
+        "silk": "Dry clean or cold hand wash; dry flat away from the sun; iron on the reverse.",
+        "velvet": "Never iron: steam from the inside. Store hanging, not folded.",
+        "lace": "Hand wash in a net bag; dry flat; keep away from hooks and jewellery.",
+        "leather": "Wipe with a damp cloth; feed with leather balm twice a year; never on a radiator.",
+        "wool": "Air after wearing; cold hand wash or dry clean; store with cedar.",
+        "other": "Follow the label; when in doubt, cold water and a flat dry."
+      },
+      "about": "This certificate belongs to one piece sold by House of Venus. It shows the history of the piece — never the buyer or the price.",
+      "all": "All my certificates",
+      "mine": "My certificates",
+      "mineLead": "Every piece you bought has its own card: history, era, fabric care and astral signature. Each one opens by QR.",
+      "empty": "Your certificates appear here after your first paid order.",
+      "open": "Open the certificate"
+    },
+    "measures": {
+      "kicker": "Tailoring twin",
+      "piece": "Piece",
+      "you": "You",
+      "save": "Save my measures",
+      "edit": "Edit my measures",
+      "privacy": "Your measures stay in your profile and are never shown to others.",
+      "line": {
+        "bust": "Bust",
+        "waist": "Waist",
+        "hips": "Hips",
+        "shoulders": "Shoulders"
+      },
+      "fit": {
+        "tight": "too tight",
+        "close": "close fit",
+        "easy": "easy fit",
+        "loose": "loose"
+      },
+      "verdict": {
+        "twin": "Fits you",
+        "tailor": "Fits with a tailor",
+        "no": "Too small"
+      }
+    },
+    "birthday": {
+      "kicker": "Solar return capsule",
+      "guestTitle": "A private code in your birthday month",
+      "guestText": "Sign in and add your birth date: when the Sun returns to your degree, the house opens a private selection and a personal code.",
+      "join": "Sign in",
+      "title": "Happy solar return",
+      "text": "Your personal code: −{percent}% on one order, valid until {date}.",
+      "copy": "Copy the code",
+      "copied": "Copied",
+      "forSun": "For your Sun: {sign}",
+      "forVenus": "For your Venus: {sign}",
+      "waitTitle": "Your solar return opens in {n, plural, =0 {less than a month} one {# month} other {# months}}",
+      "waitText": "In your birthday month a private selection and a personal code wait for you here.",
+      "noDateTitle": "Add your birth date",
+      "noDateText": "We need your date of birth to open the capsule in the right month.",
+      "addDate": "To my astral profile"
+    },
+    "club": {
+      "kicker": "The 4 Elements club",
+      "title": "Your element club",
+      "lead": "Every piece you buy belongs to an element. Collect them and climb the tiers of the house.",
+      "signIn": "Sign in to see your club tier.",
+      "login": "Sign in",
+      "pieces": "{n, plural, one {# piece} other {# pieces}}",
+      "touched": "{n} of 4 elements",
+      "next": "{n, plural, one {# piece} other {# pieces}} to the next tier",
+      "balanced": "All four elements — your wardrobe is balanced.",
+      "feed": "Feed the missing element",
+      "from": "from {n, plural, one {# piece} other {# pieces}}",
+      "tier": {
+        "0": {
+          "name": "Guest",
+          "perk": "Your first piece opens the club."
+        },
+        "1": {
+          "name": "Initiate",
+          "perk": "Your element appears on the map and your certificates begin."
+        },
+        "2": {
+          "name": "Collector",
+          "perk": "Treasure-hunt wishes from collectors are answered first."
+        },
+        "3": {
+          "name": "Muse",
+          "perk": "A personal selection from the house, on request."
+        },
+        "4": {
+          "name": "Venus Circle",
+          "perk": "A first look at one-of-one pieces before they go public."
+        }
+      },
+      "el": {
+        "fire": "Fire",
+        "earth": "Earth",
+        "air": "Air",
+        "water": "Water"
+      },
+      "elText": {
+        "fire": "Reds, metals, statement pieces.",
+        "earth": "Leather, wool, tailoring.",
+        "air": "Chiffon, prints, light layers.",
+        "water": "Silk, velvet, lace."
+      }
+    },
+    "cards": {
+      "kicker": "Venus Lab",
+      "title": "Experiments of the house",
+      "wardrobe": {
+        "title": "Astral wardrobe",
+        "text": "Venus, Ascendant, Moon and Mars — each dresses a different part of you."
+      },
+      "today": {
+        "title": "What to wear today",
+        "text": "The real Moon of the day, read as fabrics and colours."
+      },
+      "datenight": {
+        "title": "Date night",
+        "text": "Two Venus signs, two evening looks that answer each other."
+      },
+      "hunt": {
+        "title": "Treasure hunt",
+        "text": "Ask for a piece. Found, it is yours first for 24 hours."
+      },
+      "tradein": {
+        "title": "Trade-in",
+        "text": "Give a piece back to the archive for boutique credit."
+      },
+      "club": {
+        "title": "The 4 Elements club",
+        "text": "Collect the elements, climb the tiers of the house."
+      },
+      "certificate": {
+        "title": "Certificates",
+        "text": "The digital card of every piece you own, with QR."
+      },
+      "open": "Open"
     }
   }
 }

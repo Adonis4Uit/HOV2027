@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Curtain } from "@/components/fitting/Curtain";
 import { FittingRoom } from "@/components/fitting/FittingRoom";
 import { getSettings, sectionOn } from "@/lib/settings";
 import { getGarments } from "@/lib/tryon";
@@ -21,6 +22,7 @@ export default async function FittingPage({ params }: { params: Promise<{ locale
   const [t, garments, { hovApp }] = await Promise.all([getTranslations("Fitting"), getGarments(), getSettings()]);
   return (
     <div className="mx-auto max-w-[1440px] px-6 pt-12 pb-24 md:pt-20">
+      {hovApp.curtain && <Curtain tone={hovApp.curtainTone} every={hovApp.curtainEvery} title={`${t("title1")} ${t("title2")}`} kicker="House of Venus" />}
       <header className="max-w-3xl">
         <p className="hov-rise text-[11px] tracking-[0.32em] text-gold uppercase">{t("kicker")}</p>
         <h1 className="mt-5 font-display text-[clamp(2.8rem,7vw,6rem)] leading-[0.92] tracking-[-0.02em]">

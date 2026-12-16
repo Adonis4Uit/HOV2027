@@ -5,6 +5,8 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import type { Sign } from "@hov/astro/zodiac";
+import { SKIN_SWATCH } from "@/lib/app-skins";
+import { useAppConfig } from "./AppConfig";
 import { AppWallet, type PayInfo, type WalletPlans } from "./AppWallet";
 import { useMyChart } from "./useMyChart";
 
@@ -20,22 +22,23 @@ export function MeView({ plans, readings, pay }: { plans: WalletPlans; readings:
   const path = usePathname();
   const { user, profile, signOut } = useAuth();
   const { chart } = useMyChart();
+  const { skins, skinPicker, current, setSkin } = useAppConfig();
   const name = profile?.full_name || t("guest");
   return (
     <div className="space-y-8">
-      <section className="rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,rgba(122,30,78,.4),rgba(20,10,26,.7))] p-6">
+      <section className="rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,rgb(var(--app-tint)/.4),rgb(var(--app-deep)/.7))] p-6">
         <div className="flex items-center gap-4">
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#E39BCB,#7A1E4E_60%,#2A0B1D)] font-display text-2xl text-[#FFE2A8] shadow-[0_0_30px_rgba(196,80,150,.5)]">{name[0]}</span>
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--app-orb1),var(--app-orb2)_60%,var(--app-orb3))] font-display text-2xl text-[color:var(--app-glow)] shadow-[0_0_30px_rgb(var(--app-halo)/.5)]">{name[0]}</span>
           <div className="min-w-0">
             <p className="font-display text-2xl leading-tight">{name}</p>
-            <p className="text-xs text-[#EDE6DA]/60">{user ? profile?.email : t("guestLead")}</p>
+            <p className="text-xs text-[color:var(--app-ink)]/60">{user ? profile?.email : t("guestLead")}</p>
           </div>
         </div>
         {chart && (
           <div className="mt-5 flex flex-wrap gap-2">
             {(["venus", "sun", "moon"] as const).map((k) => (
               <span key={k} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-[10px] tracking-[0.16em] uppercase">
-                <Icon name={ZODIAC_ICONS[chart[k].sign as Sign]} className="h-3.5 w-3.5 text-[#FFE2A8]" /> {t(`pos.${k}`)} · {ts(chart[k].sign)}
+                <Icon name={ZODIAC_ICONS[chart[k].sign as Sign]} className="h-3.5 w-3.5 text-[color:var(--app-glow)]" /> {t(`pos.${k}`)} · {ts(chart[k].sign)}
               </span>
             ))}
           </div>
@@ -44,11 +47,11 @@ export function MeView({ plans, readings, pay }: { plans: WalletPlans; readings:
           {user ? (
             <>
               <Link href="/account/profile" className="inline-flex h-10 items-center rounded-full border border-white/20 px-4 text-[10px] tracking-[0.2em] uppercase">{t("editProfile")}</Link>
-              <button type="button" onClick={() => void signOut()} className="inline-flex h-10 items-center rounded-full border border-white/10 px-4 text-[10px] tracking-[0.2em] text-[#EDE6DA]/60 uppercase">{t("signOut")}</button>
+              <button type="button" onClick={() => void signOut()} className="inline-flex h-10 items-center rounded-full border border-white/10 px-4 text-[10px] tracking-[0.2em] text-[color:var(--app-ink)]/60 uppercase">{t("signOut")}</button>
             </>
           ) : (
             <>
-              <Link href={`/register?next=${encodeURIComponent("/hovapp/me")}`} className="inline-flex h-10 items-center rounded-full bg-[#EDE6DA] px-5 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("join")}</Link>
+              <Link href={`/register?next=${encodeURIComponent("/hovapp/me")}`} className="inline-flex h-10 items-center rounded-full bg-[color:var(--app-ink)] px-5 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("join")}</Link>
               <Link href={`/login?next=${encodeURIComponent("/hovapp/me")}`} className="inline-flex h-10 items-center rounded-full border border-white/20 px-5 text-[10px] tracking-[0.2em] uppercase">{t("signIn")}</Link>
             </>
           )}
@@ -59,25 +62,47 @@ export function MeView({ plans, readings, pay }: { plans: WalletPlans; readings:
 
       {/* Readings */}
       <section id="readings" className="scroll-mt-24">
-        <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("readingsKicker")}</p>
+        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("readingsKicker")}</p>
         <h2 className="mt-2 font-display text-3xl">{t("readingsTitle")}</h2>
         <ul className="mt-4 space-y-2">
           {readings.map((r) => (
             <li key={r.kind}>
-              <Link href={`/readings/${r.kind}`} className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-[#C9A46A]/60">
-                <span className="flex items-center gap-3"><Icon name="reading" className="h-5 w-5 text-[#FFE2A8]" /> <span className="font-display text-lg">{tr(`kinds.${r.kind}.title`)}</span></span>
-                <span className="font-mono text-sm text-[#EDE6DA]/70">{r.price} →</span>
+              <Link href={`/readings/${r.kind}`} className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-[color:var(--app-gold)]/60">
+                <span className="flex items-center gap-3"><Icon name="reading" className="h-5 w-5 text-[color:var(--app-glow)]" /> <span className="font-display text-lg">{tr(`kinds.${r.kind}.title`)}</span></span>
+                <span className="font-mono text-sm text-[color:var(--app-ink)]/70">{r.price} →</span>
               </Link>
             </li>
           ))}
         </ul>
       </section>
 
+      {/* The look of the app */}
+      {skinPicker && skins.length > 1 && (
+        <section id="look" className="scroll-mt-24">
+          <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("lookKicker")}</p>
+          <h2 className="mt-2 font-display text-3xl">{t("lookTitle")}</h2>
+          <div className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+            {skins.map((k) => {
+              const w = SKIN_SWATCH[k];
+              return (
+                <button key={k} type="button" aria-pressed={current === k} onClick={() => setSkin(k)} className={cn("group rounded-2xl border p-2 text-center transition-all duration-300", current === k ? "border-[color:var(--app-gold)] bg-white/[0.06]" : "border-white/10 hover:border-white/30")}>
+                  <span className="relative block aspect-[4/5] overflow-hidden rounded-xl" style={{ background: `radial-gradient(120% 80% at 50% 0%, ${w.halo}, ${w.bg} 70%)` }}>
+                    <span className="absolute top-1/2 left-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_0_14px_currentColor]" style={{ background: w.accent, color: w.accent }} />
+                    {current === k && <span className="absolute right-1.5 bottom-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-white text-[9px] text-black">✓</span>}
+                  </span>
+                  <span className="mt-1.5 block text-[9px] tracking-[0.14em] uppercase">{t(`skins.${k}`)}</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {/* Language and the boutique */}
       <section className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6">
         <div className="flex gap-2">
           {(["pl", "en", "it"] as const).map((l) => (
-            <button key={l} type="button" onClick={() => router.replace(path, { locale: l })} className={cn("h-10 w-12 rounded-full border text-[11px] uppercase", l === locale ? "border-[#C9A46A] text-[#FFE2A8]" : "border-white/15 text-[#EDE6DA]/60")}>{l}</button>
+            <button key={l} type="button" onClick={() => router.replace(path, { locale: l })} className={cn("h-10 w-12 rounded-full border text-[11px] uppercase", l === locale ? "border-[color:var(--app-gold)] text-[color:var(--app-glow)]" : "border-white/15 text-[color:var(--app-ink)]/60")}>{l}</button>
           ))}
         </div>
         <Link href="/" className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 px-4 text-[10px] tracking-[0.2em] uppercase">{t("boutique")} ↗</Link>

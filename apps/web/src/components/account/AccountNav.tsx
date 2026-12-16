@@ -12,13 +12,15 @@ const TABS: [string, string, IconName][] = [
   ["/account/profile", "profile", "venus"],
   ["/account/readings", "readings", "reading"],
   ["/account/wishlist", "wishlist", "heart"],
+  ["/account/certificates", "certificates", "shield"],
+  ["/account/club", "club", "star"],
   ["/account/community", "community", "users"],
   ["/account/messages", "messages", "mail"],
   ["/account/settings", "settings", "settings"],
 ];
 
 /** Account sections: a side rail on desktop, a scrolling strip on phones. */
-export function AccountNav() {
+export function AccountNav({ hide = [] }: { hide?: string[] }) {
   const t = useTranslations("Account.nav");
   const path = usePathname();
   const router = useRouter();
@@ -50,7 +52,7 @@ export function AccountNav() {
             </Link>
           </li>
         )}
-        {TABS.map(([href, key, icon]) => {
+        {TABS.filter(([, key]) => !hide.includes(key)).map(([href, key, icon]) => {
           const active = href === "/account" ? path === href : path.startsWith(href);
           return (
             <li key={href}>

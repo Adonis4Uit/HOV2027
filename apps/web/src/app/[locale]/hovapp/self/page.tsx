@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { FigureScan } from "@/components/hovapp/FigureScan";
 import { SelfScanner } from "@/components/hovapp/SelfScanner";
 import { Link } from "@/i18n/navigation";
 import { getSettings } from "@/lib/settings";
@@ -14,11 +15,12 @@ export default async function AppSelf({ params }: { params: Promise<{ locale: st
     <div className="space-y-8">
       <Link href="/hovapp/scanner" className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 px-4 text-[10px] tracking-[0.2em] uppercase">← {ta("kicker")}</Link>
       <header className="text-center">
-        <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("kicker")}</p>
+        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
         <h1 className="mt-2 font-display text-[clamp(2.4rem,8vw,3.6rem)] leading-[0.95]">{t("title")}</h1>
-        <p className="mx-auto mt-3 max-w-md text-sm text-[#EDE6DA]/65">{t("lead")}</p>
+        <p className="mx-auto mt-3 max-w-md text-sm text-[color:var(--app-ink)]/65">{t("lead")}</p>
       </header>
       <SelfScanner cost={s.appPlans.costs.selfscan} />
+      <FigureScan />
     </div>
   );
 }

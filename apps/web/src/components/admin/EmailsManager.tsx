@@ -20,6 +20,7 @@ const ACCOUNT_KINDS = new Set(GROUPS[0]!.kinds);
 
 const L = {
   pl: {
+    keySaved: "Klucz jest zapisany i działa. Nie musisz wklejać go ponownie.", keyNew: "Wklej nowy klucz", cancel: "Anuluj", fAll: "Wszystkie", fSent: "Wysłane", fErr: "Błędy", fFind: "Szukaj adresu lub rodzaju…", shown: "Widoczne",
     groups: { account: "Konto (Supabase Auth)", house: "Życie domu (automatyczne)", campaign: "Kampanie" },
     preview: "Podgląd", code: "Kod HTML", copy: "Kopiuj HTML", copied: "Skopiowano", download: "Pobierz .html", desktop: "Komputer", mobile: "Telefon", subject: "Temat", preheader: "Zajawka w skrzynce",
     design: "Wygląd", useHere: "Ustaw dla tego e-maila", useAll: "Ustaw dla wszystkich", current: "W użyciu", on: "Wysyłany", off: "Wyłączony", saved: "Zapisano",
@@ -32,6 +33,7 @@ const L = {
     log: "Ostatnie wysyłki", empty: "Jeszcze nic nie wysłano.", newsletterNote: "Układ do kampanii: skopiuj HTML do Resend › Broadcasts albo Brevo i zastąp pola [[…]].",
   },
   en: {
+    keySaved: "The key is saved and working. You do not need to paste it again.", keyNew: "Paste a new key", cancel: "Cancel", fAll: "All", fSent: "Sent", fErr: "Errors", fFind: "Search an address or a kind…", shown: "Shown",
     groups: { account: "Account (Supabase Auth)", house: "House life (automatic)", campaign: "Campaigns" },
     preview: "Preview", code: "HTML code", copy: "Copy HTML", copied: "Copied", download: "Download .html", desktop: "Desktop", mobile: "Phone", subject: "Subject", preheader: "Inbox preview text",
     design: "Design", useHere: "Use for this e-mail", useAll: "Use for all", current: "In use", on: "Sent", off: "Switched off", saved: "Saved",
@@ -44,6 +46,7 @@ const L = {
     log: "Latest sends", empty: "Nothing sent yet.", newsletterNote: "Campaign layout: copy the HTML into Resend › Broadcasts or Brevo and replace the [[…]] fields.",
   },
   it: {
+    keySaved: "La chiave è salvata e funziona. Non serve incollarla di nuovo.", keyNew: "Incolla una chiave nuova", cancel: "Annulla", fAll: "Tutte", fSent: "Inviate", fErr: "Errori", fFind: "Cerca un indirizzo o un tipo…", shown: "Visibili",
     groups: { account: "Account (Supabase Auth)", house: "Vita della casa (automatiche)", campaign: "Campagne" },
     preview: "Anteprima", code: "Codice HTML", copy: "Copia HTML", copied: "Copiato", download: "Scarica .html", desktop: "Desktop", mobile: "Telefono", subject: "Oggetto", preheader: "Anteprima in casella",
     design: "Stile", useHere: "Usa per questa email", useAll: "Usa per tutte", current: "In uso", on: "Inviata", off: "Disattivata", saved: "Salvato",
@@ -86,6 +89,9 @@ export function EmailsManager({ initial, status, log }: { initial: Partial<MailS
   const [testing, setTesting] = useState(false);
   const [secrets, setSecrets] = useState({ resend_api_key: "", send_email_hook_secret: "" });
   const [st, setSt] = useState(status);
+  const [editKey, setEditKey] = useState<Record<string, boolean>>({});
+  const [logFilter, setLogFilter] = useState<"all" | "sent" | "error">("all");
+  const [logFind, setLogFind] = useState("");
 
   const r = useMemo(() => renderEmail(kind, lang, design, sampleVars(kind, lang, typeof window === "undefined" ? undefined : window.location.origin, gender)), [kind, lang, design, gender]);
   const inUse = designFor(kind, cfg);
@@ -121,6 +127,7 @@ export function EmailsManager({ initial, status, log }: { initial: Partial<MailS
       const res = await setMailSecret(name, secrets[name]);
       if (res.ok) {
         setSecrets((s) => ({ ...s, [name]: "" }));
+        setEditKey((e) => ({ ...e, [name]: false }));
         setSt((s) => (s ? { ...s, [name === "resend_api_key" ? "resend" : "hook"]: true } : s));
       }
       toast(res.ok ? t.saved : res.error, res.ok ? "ok" : "error");
@@ -128,9 +135,11 @@ export function EmailsManager({ initial, status, log }: { initial: Partial<MailS
 
   const isOff = cfg.off?.includes(kind);
   const fmt = new Intl.DateTimeFormat(loc, { dateStyle: "short", timeStyle: "short" });
+  const q = logFind.trim().toLowerCase();
+  const shownLog = log.filter((x) => (logFilter === "all" || (logFilter === "sent" ? x.status === "sent" : x.status !== "sent" && x.status !== "skipped")) && (!q || x.to_email.toLowerCase().includes(q) || x.kind.includes(q) || (KIND_NAMES[x.kind as Kind]?.[ui] ?? "").toLowerCase().includes(q)));
 
   return (
-    <div className="grid gap-4 xl:grid-cols-[270px_minmax(0,1fr)]">
+    <div className="grid min-w-0 gap-4 xl:grid-cols-[270px_minmax(0,1fr)] [&>*]:min-w-0">
       <aside className="space-y-4 xl:sticky xl:top-6 xl:self-start">
         {GROUPS.map((g) => (
           <div key={g.id}>
@@ -171,7 +180,7 @@ export function EmailsManager({ initial, status, log }: { initial: Partial<MailS
           <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
             <div>
               <dt className="text-[10px] tracking-[0.12em] text-black/45 uppercase dark:text-white/45">{t.subject} · {lang.toUpperCase()}</dt>
-              <dd className="mt-0.5 font-medium">{r.subject}</dd>
+              <dd className="mt-0.5 font-medium break-words">{r.subject}</dd>
             </div>
             <div>
               <dt className="text-[10px] tracking-[0.12em] text-black/45 uppercase dark:text-white/45">{t.preheader}</dt>
@@ -209,15 +218,15 @@ export function EmailsManager({ initial, status, log }: { initial: Partial<MailS
         </Card>
 
         {tab === "preview" ? (
-          <div className="flex justify-center rounded-xl bg-[#E9E4DC] p-3 sm:p-4 dark:bg-black/40">
-            <iframe key={`${kind}-${lang}-${design}`} title={kind} srcDoc={r.html} className={cn("h-[780px] rounded-lg bg-white shadow-xl transition-all duration-500", width === "mobile" ? "w-[375px]" : "w-full max-w-[720px]")} />
+          <div className="flex justify-center overflow-x-auto rounded-xl bg-[#E9E4DC] p-3 sm:p-4 dark:bg-black/40">
+            <iframe key={`${kind}-${lang}-${design}`} title={kind} srcDoc={r.html} className={cn("h-[780px] rounded-lg bg-white shadow-xl transition-all duration-500", width === "mobile" ? "w-[375px] max-w-full" : "w-full max-w-[720px]")} />
           </div>
         ) : (
           <pre className="max-h-[780px] overflow-auto rounded-xl bg-[#111014] p-5 font-mono text-[11px] leading-relaxed text-[#EDE8E0]" data-lenis-prevent>{r.html}</pre>
         )}
 
-        <div className="grid gap-4 lg:grid-cols-2">
-          <Card title={t.conn}>
+        <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
+          <Card title={t.conn} className="overflow-hidden">
             <p className="text-sm leading-relaxed text-black/65 dark:text-white/65">{t.connLead}</p>
             {st && (
               <div className="mt-3 flex flex-wrap gap-2 text-xs">
@@ -233,16 +242,28 @@ export function EmailsManager({ initial, status, log }: { initial: Partial<MailS
                     {name === "resend_api_key" ? t.resend : t.hook}
                     <span className={cn("rounded-full px-2 py-0.5 text-[10px] tracking-[0.08em] uppercase", ok ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200" : "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200")}>{ok ? t.set : t.missing}</span>
                   </p>
-                  <div className="mt-1.5 flex gap-2">
-                    <input type="password" autoComplete="off" value={secrets[name]} onChange={(e) => setSecrets((s) => ({ ...s, [name]: e.target.value }))} placeholder={name === "resend_api_key" ? "re_…" : "v1,whsec_…"} className={inputClass} />
-                    <button type="button" disabled={busy || secrets[name].length < 10} onClick={() => saveSecret(name)} className={btnPrimary}>{ok ? t.replace : t.save}</button>
-                  </div>
+                  {ok && !editKey[name] ? (
+                    <div className="mt-1.5 flex flex-wrap items-center gap-3 rounded-lg border border-emerald-500/30 bg-emerald-50 px-3 py-2.5 dark:bg-emerald-500/10">
+                      <Icon name="check" className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
+                      <span className="min-w-0 flex-1 text-sm">
+                        <span className="block font-mono tracking-[0.2em] text-emerald-900 dark:text-emerald-100">{name === "resend_api_key" ? "re_" : "v1,whsec_"}••••••••••••</span>
+                        <span className="block text-xs text-emerald-900/70 dark:text-emerald-100/70">{t.keySaved}</span>
+                      </span>
+                      <button type="button" onClick={() => setEditKey((e) => ({ ...e, [name]: true }))} className={btnGhost}>{t.replace}</button>
+                    </div>
+                  ) : (
+                    <div className="mt-1.5 flex flex-wrap gap-2">
+                      <input type="password" autoComplete="off" aria-label={t.keyNew} value={secrets[name]} onChange={(e) => setSecrets((s) => ({ ...s, [name]: e.target.value }))} placeholder={name === "resend_api_key" ? "re_…" : "v1,whsec_…"} className={cn(inputClass, "min-w-0 flex-1")} />
+                      <button type="button" disabled={busy || secrets[name].length < 10} onClick={() => saveSecret(name)} className={btnPrimary}>{t.save}</button>
+                      {ok && <button type="button" onClick={() => setEditKey((e) => ({ ...e, [name]: false }))} className={btnGhost}>{t.cancel}</button>}
+                    </div>
+                  )}
                 </div>
               );
             })}
             <ol className="mt-5 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed">
               {t.hookSteps.map((s, i) => (
-                <li key={s}>
+                <li key={s} className="break-words [overflow-wrap:anywhere]">
                   {s}
                   {i === 1 && (
                     <button type="button" onClick={() => copy(FN_URL)} className="mt-1 block w-full truncate rounded bg-black/5 px-2 py-1 text-left font-mono text-[11px] dark:bg-white/10">{FN_URL}</button>
@@ -252,12 +273,19 @@ export function EmailsManager({ initial, status, log }: { initial: Partial<MailS
             </ol>
           </Card>
 
-          <Card title={t.log}>
+          <Card title={t.log} className="overflow-hidden">
+            {log.length > 0 && (
+              <div className="mb-3 flex flex-wrap items-center gap-2">
+                <Pills items={["all", "sent", "error"] as const} value={logFilter} onChange={setLogFilter} label={(x) => ({ all: t.fAll, sent: t.fSent, error: t.fErr })[x]} />
+                <input value={logFind} onChange={(e) => setLogFind(e.target.value)} placeholder={t.fFind} className={cn(inputClass, "h-9 min-w-0 flex-1")} />
+                <span className="text-xs text-black/45 dark:text-white/45">{t.shown}: {shownLog.length}</span>
+              </div>
+            )}
             {log.length === 0 ? (
               <p className="text-sm text-black/55 dark:text-white/55">{t.empty}</p>
             ) : (
               <ul className="max-h-[420px] divide-y divide-black/5 overflow-auto text-sm dark:divide-white/10" data-lenis-prevent>
-                {log.map((x) => (
+                {shownLog.map((x) => (
                   <li key={x.id} className="flex items-start gap-3 py-2">
                     <span className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", x.status === "sent" ? "bg-emerald-500" : x.status === "skipped" ? "bg-black/25" : "bg-red-500")} title={x.status} />
                     <span className="min-w-0 flex-1">

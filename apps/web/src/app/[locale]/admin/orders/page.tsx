@@ -15,7 +15,7 @@ export default async function AdminOrders({ params, searchParams }: { params: Pr
   const { supabase, d, allowed } = await getAdmin();
   if (!allowed("orders")) return <NoAccess text={d.common.noAccess} />;
   const fmt = await getFormatter();
-  let query = supabase.from("orders").select("id, number, email, status, total, currency, created_at, shipping_method, order_items(title)").order("created_at", { ascending: false }).limit(200);
+  let query = supabase.from("orders").select("id, number, email, status, total, currency, created_at, shipping_method, is_test, order_items(title)").order("created_at", { ascending: false }).limit(200);
   if (status !== "all") query = query.eq("status", status);
   if (q) query = /^\d+$/.test(q) ? query.eq("number", Number(q)) : query.ilike("email", `%${q.replace(/[%_]/g, "")}%`);
   const { data } = await query;
@@ -47,7 +47,7 @@ export default async function AdminOrders({ params, searchParams }: { params: Pr
               <tbody className="divide-y divide-black/5 dark:divide-white/10">
                 {data.map((o) => (
                   <tr key={o.id} className="transition hover:bg-black/[0.02] dark:hover:bg-white/[0.03]">
-                    <td className="px-4 py-3 font-mono"><Link href={`/admin/orders/${o.id}`} className="hover:text-[#B08D57]">#{o.number}</Link></td>
+                    <td className="px-4 py-3 font-mono"><Link href={`/admin/orders/${o.id}`} className="hover:text-[#B08D57]">#{o.number}</Link>{o.is_test && <span className="ml-2 rounded bg-amber-400/25 px-1.5 py-0.5 font-sans text-[9px] font-semibold tracking-[0.12em] text-amber-700 uppercase dark:text-amber-300">Test</span>}</td>
                     <td className="max-w-[220px] truncate py-3">{o.email}</td>
                     <td className="max-w-[260px] truncate py-3 text-black/60 dark:text-white/60">{(o.order_items as { title: string }[]).map((i) => i.title).join(", ")}</td>
                     <td className="py-3"><StatusBadge status={o.status} label={d.status[o.status as keyof typeof d.status]} /></td>

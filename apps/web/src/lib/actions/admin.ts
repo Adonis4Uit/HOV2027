@@ -26,9 +26,9 @@ const slugify = (s: string) =>
 
 // Settings ------------------------------------------------------------------------
 export async function setSetting(key: string, value: unknown): Promise<Result> {
-  const g = await guard(key === "decks_limit" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" ? "sections" : key === "app_plans" ? "hovapp" : key === "social" ? "social" : key === "hov_app" || key === "tryon_garments" ? "hovapp" : key === "auth_providers" ? "settings" : "settings");
+  const g = await guard(key === "decks_limit" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" ? "sections" : key === "app_plans" ? "hovapp" : key === "lab" ? "lab" : key === "social" ? "social" : key === "hov_app" || key === "tryon_garments" ? "hovapp" : key === "auth_providers" ? "settings" : "settings");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "test_mode", "bottom_nav"];
+  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "test_mode", "bottom_nav", "lab"];
   if (!allowed.includes(key)) return { ok: false, error: "key" };
   const { error } = await g.supabase.from("site_settings").upsert({ key, value });
   if (error) return { ok: false, error: error.message };
@@ -161,6 +161,16 @@ export async function setOrderStatus(id: string, status: string, tracking?: stri
   if (error) return { ok: false, error: error.message };
   refresh();
   return { ok: true };
+}
+
+/** Send one of the house e-mails again (order, reading or app order): the database checks the caller is staff. */
+export async function resendMail(event: string, ref: string): Promise<Result> {
+  const g = await guard(event.startsWith("reading_") ? "readings" : event === "app_order_paid" ? "hovapp" : "orders");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const { data, error } = await g.supabase.rpc("resend_mail" as never, { p_event: event, p_ref: ref } as never);
+  if (error) return { ok: false, error: error.message };
+  const r = data as { ok?: boolean; error?: string } | null;
+  return r?.ok ? { ok: true } : { ok: false, error: r?.error ?? "error" };
 }
 
 export async function saveOrderNotes(id: string, notes: string): Promise<Result> {

@@ -22,6 +22,8 @@ export const KINDS = [
   "welcome", "newsletter_welcome",
   "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled",
   "reading_received", "reading_ready",
+  // HOV APP (credits and Premium confirmed)
+  "app_order_paid",
   // Campaign layout (sent from Resend Broadcasts or Brevo)
   "newsletter",
 ] as const;
@@ -29,7 +31,7 @@ export type Kind = (typeof KINDS)[number];
 
 export const GROUPS: { id: "account" | "house" | "campaign"; kinds: Kind[] }[] = [
   { id: "account", kinds: ["signup", "recovery", "magiclink", "email_change_new", "email_change_current", "reauthentication", "invite", "password_changed", "email_changed", "security_notice"] },
-  { id: "house", kinds: ["welcome", "newsletter_welcome", "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled", "reading_received", "reading_ready"] },
+  { id: "house", kinds: ["welcome", "newsletter_welcome", "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled", "reading_received", "reading_ready", "app_order_paid"] },
   { id: "campaign", kinds: ["newsletter"] },
 ];
 
@@ -58,6 +60,8 @@ export type MailVars = {
     bank?: { iban?: string; holder?: string; blik?: string; note?: string } | null;
   };
   reading?: { number: number | string; kind: string; price: number; currency: string; forName?: string | null; bank?: { iban?: string; holder?: string; blik?: string; note?: string } | null };
+  /** HOV APP order: credits bought, or Premium for some months. */
+  app?: { number: number | string; kind: string; credits?: number; months?: number; amount: number; balance?: number | null; until?: string | null };
   newsletter?: { kicker: string; title: string; italic: string; text: string; button: string; href: string; pieces?: { title: string; meta: string; image: string; href: string }[] };
 };
 
@@ -130,6 +134,29 @@ const hi = (v: MailVars, l: Locale) => {
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** Gendered wording only when the person chose it; neutral otherwise. */
 const g = (v: MailVars, f: string, m: string, x: string) => (v.gender === "f" ? f : v.gender === "m" ? m : x);
+
+/** What an app order bought, in words: "60 credits" or "Premium for 12 months". */
+const appWhat = (v: MailVars, l: Locale) => {
+  const a = v.app;
+  if (!a) return "";
+  if (a.kind === "credits") return { pl: `${a.credits ?? 0} kredytów`, en: `${a.credits ?? 0} credits`, it: `${a.credits ?? 0} crediti` }[l];
+  const m = a.months ?? (a.kind === "premium_yearly" ? 12 : 1);
+  return { pl: `Premium na ${m} ${m === 1 ? "miesiąc" : "miesięcy"}`, en: `Premium for ${m} ${m === 1 ? "month" : "months"}`, it: `Premium per ${m} ${m === 1 ? "mese" : "mesi"}` }[l];
+};
+const appExtra = (v: MailVars, l: Locale) => {
+  const a = v.app;
+  if (!a) return "";
+  const out: string[] = [];
+  if (typeof a.balance === "number") out.push({ pl: ` Twoje saldo: <b>${a.balance} kredytów</b>.`, en: ` Your balance: <b>${a.balance} credits</b>.`, it: ` Il tuo saldo: <b>${a.balance} crediti</b>.` }[l]);
+  if (a.until) {
+    const d = new Date(a.until);
+    if (!Number.isNaN(d.getTime())) {
+      const when = new Intl.DateTimeFormat(l === "pl" ? "pl-PL" : l === "it" ? "it-IT" : "en-GB", { dateStyle: "long" }).format(d);
+      out.push({ pl: ` Premium jest aktywne do <b>${when}</b>.`, en: ` Premium is active until <b>${when}</b>.`, it: ` Premium è attivo fino al <b>${when}</b>.` }[l]);
+    }
+  }
+  return out.join("");
+};
 
 const READING_KINDS: Record<string, Record<Locale, string>> = {
   astral: { pl: "Czytanie astralne", en: "Astral reading", it: "Lettura astrale" },
@@ -230,6 +257,11 @@ const C: Record<Kind, Record<Locale, CopyFn>> = {
     en: (v) => ({ subject: `${readingLabel(v.reading?.kind ?? "", "en")} · order R-${v.reading?.number}`, pre: "We begin reading your sky.", kicker: `Reading R-${v.reading?.number}`, title: "Your sky", italic: "is in our hands.", text: `${cap(hi(v, "en"))}thank you for ordering: ${readingLabel(v.reading?.kind ?? "", "en")}. Once the payment is in, the reading opens in your profile and we will write to you.`, button: "My readings" }),
     it: (v) => ({ subject: `${readingLabel(v.reading?.kind ?? "", "it")} · ordine R-${v.reading?.number}`, pre: "Cominciamo a leggere il tuo cielo.", kicker: `Lettura R-${v.reading?.number}`, title: "Il tuo cielo", italic: "è nelle nostre mani.", text: `${cap(hi(v, "it"))}grazie per l'ordine: ${readingLabel(v.reading?.kind ?? "", "it")}. Appena arriva il pagamento, la lettura si apre nel tuo profilo e ti scriviamo.`, button: "Le mie letture" }),
   },
+  app_order_paid: {
+    pl: (v) => ({ subject: `HOV APP · ${appWhat(v, "pl")} aktywne`, pre: "Płatność dotarła: wszystko jest już na twoim koncie.", kicker: `HOV APP · zamówienie A-${v.app?.number}`, title: "Aktywne", italic: "na twoim koncie.", text: `${cap(hi(v, "pl"))}płatność dotarła. <b>${appWhat(v, "pl")}</b> ${v.app?.kind === "credits" ? "czekają" : "czeka"} na twoim koncie.${appExtra(v, "pl")}`, button: "Otwórz HOV APP", small: `Kwota: ${money(v.app?.amount ?? 0, "PLN", "pl")}. Kredyty otwierają Matrycę, duże rozkłady i stylizację pary; z Premium wszystko jest otwarte.` }),
+    en: (v) => ({ subject: `HOV APP · ${appWhat(v, "en")} active`, pre: "Your payment arrived: everything is on your account.", kicker: `HOV APP · order A-${v.app?.number}`, title: "Active", italic: "on your account.", text: `${cap(hi(v, "en"))}your payment has arrived. <b>${appWhat(v, "en")}</b> ${v.app?.kind === "credits" ? "are" : "is"} on your account now.${appExtra(v, "en")}`, button: "Open the HOV APP", small: `Amount: ${money(v.app?.amount ?? 0, "PLN", "en")}. Credits open the Matrix, the large spreads and the couple styling; with Premium everything is open.` }),
+    it: (v) => ({ subject: `HOV APP · ${appWhat(v, "it")} ${v.app?.kind === "credits" ? "attivi" : "attivo"}`, pre: "Il pagamento è arrivato: è tutto sul tuo account.", kicker: `HOV APP · ordine A-${v.app?.number}`, title: v.app?.kind === "credits" ? "Attivi" : "Attivo", italic: "sul tuo account.", text: `${cap(hi(v, "it"))}il pagamento è arrivato. <b>${appWhat(v, "it")}</b> ${v.app?.kind === "credits" ? "sono" : "è"} sul tuo account.${appExtra(v, "it")}`, button: "Apri la HOV APP", small: `Importo: ${money(v.app?.amount ?? 0, "PLN", "it")}. I crediti aprono la Matrice, le stese grandi e lo styling di coppia; con Premium è tutto aperto.` }),
+  },
   reading_ready: {
     pl: (v) => ({ subject: "Twoje czytanie jest gotowe · House of Venus", pre: "Otwórz je w profilu.", kicker: `Czytanie R-${v.reading?.number}`, title: "Gotowe", italic: "do czytania.", text: `${cap(hi(v, "pl"))}${readingLabel(v.reading?.kind ?? "", "pl")} czeka w twoim profilu. Czytaj powoli, wracaj do niego przy każdym nowym księżycu.`, button: "Otwórz czytanie" }),
     en: (v) => ({ subject: "Your reading is ready · House of Venus", pre: "Open it in your profile.", kicker: `Reading R-${v.reading?.number}`, title: "Ready", italic: "to be read.", text: `${cap(hi(v, "en"))}your ${readingLabel(v.reading?.kind ?? "", "en").toLowerCase()} is waiting in your profile. Read it slowly, come back to it at every new moon.`, button: "Open my reading" }),
@@ -260,7 +292,7 @@ function defaultHref(kind: Kind, l: Locale, site: string): string {
   const m: Partial<Record<Kind, string>> = {
     welcome: "/calculator", newsletter_welcome: "/shop", order_delivered: "/shop", order_cancelled: "/shop",
     order_reserved: "/account/orders", order_paid: "/account/orders", order_shipped: "/account/orders",
-    reading_received: "/account/readings", reading_ready: "/account/readings", password_changed: "/account", security_notice: "/account",
+    reading_received: "/account/readings", reading_ready: "/account/readings", app_order_paid: "/hovapp/me", password_changed: "/account", security_notice: "/account",
   };
   return `${site}/${l}${m[kind] ?? "/account"}`;
 }
@@ -471,6 +503,7 @@ export function sampleVars(kind: Kind, l: Locale, site = SITE, gender: MailVars[
       bank: { holder: "House of Venus", iban: "PL00 0000 0000 0000 0000 0000 0000", note: "" },
     };
   if (kind.startsWith("reading_")) base.reading = { number: 207, kind: "complete", price: 299, currency: "PLN" };
+  if (kind === "app_order_paid") base.app = { number: 58, kind: "credits", credits: 60, amount: 49, balance: 72 };
   return base;
 }
 
@@ -495,6 +528,7 @@ export const KIND_NAMES: Record<Kind, Record<Locale, string>> = {
   order_cancelled: { pl: "Anulowane", en: "Cancelled", it: "Annullato" },
   reading_received: { pl: "Czytanie zamówione", en: "Reading ordered", it: "Lettura ordinata" },
   reading_ready: { pl: "Czytanie gotowe", en: "Reading ready", it: "Lettura pronta" },
+  app_order_paid: { pl: "HOV APP: kredyty lub Premium aktywne", en: "HOV APP: credits or Premium active", it: "HOV APP: crediti o Premium attivi" },
   newsletter: { pl: "Newsletter (układ kampanii)", en: "Newsletter (campaign layout)", it: "Newsletter (layout campagna)" },
 };
 

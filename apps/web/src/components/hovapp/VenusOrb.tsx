@@ -4,9 +4,9 @@ import { cn } from "@/lib/cn";
 export function VenusOrb({ className, glyph = true }: { className?: string; glyph?: boolean }) {
   return (
     <span className={cn("relative block aspect-square", className)} aria-hidden>
-      <span className="absolute -inset-[45%] animate-[hov-venus-halo_5s_ease-in-out_infinite] rounded-full bg-[radial-gradient(circle,rgba(214,110,180,.45),rgba(122,30,72,.22)_42%,transparent_68%)]" />
-      <span className="absolute -inset-[14%] animate-[hov-venus-ring_9s_linear_infinite] rounded-full border border-[#E7B6D9]/30 [border-top-color:rgba(255,226,170,.8)]" />
-      <span className="absolute inset-0 overflow-hidden rounded-full bg-[radial-gradient(circle_at_32%_28%,#FCE3F2_0%,#E39BCB_14%,#B04A8E_36%,#7A1E4E_62%,#3A0A22_84%,#1A0410_100%)] shadow-[inset_-14px_-18px_30px_rgba(20,2,12,.75),inset_6px_8px_18px_rgba(255,220,240,.35),0_0_40px_rgba(196,80,150,.65),0_0_90px_rgba(122,30,72,.55)]">
+      <span className="absolute -inset-[45%] animate-[hov-venus-halo_5s_ease-in-out_infinite] rounded-full bg-[radial-gradient(circle,rgb(var(--app-halo)/.45),rgb(var(--app-tint)/.22)_42%,transparent_68%)]" />
+      <span className="absolute -inset-[14%] animate-[hov-venus-ring_9s_linear_infinite] rounded-full border border-[color:var(--app-rose)]/30 [border-top-color:rgba(255,226,170,.8)]" />
+      <span className="absolute inset-0 overflow-hidden rounded-full bg-[radial-gradient(circle_at_32%_28%,#FCE3F2_0%,#E39BCB_14%,#B04A8E_36%,#7A1E4E_62%,#3A0A22_84%,#1A0410_100%)] shadow-[inset_-14px_-18px_30px_rgba(20,2,12,.75),inset_6px_8px_18px_rgba(255,220,240,.35),0_0_40px_rgb(var(--app-halo)/.65),0_0_90px_rgb(var(--app-tint)/.55)]">
         <span className="absolute -inset-x-1/2 inset-y-0 animate-[hov-venus-clouds_14s_linear_infinite] bg-[repeating-linear-gradient(-14deg,transparent_0_9%,rgba(255,214,236,.16)_11%,transparent_15%,rgba(90,10,45,.22)_19%,transparent_24%)] mix-blend-soft-light" />
         <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_70%_78%,rgba(255,170,120,.28),transparent_45%)]" />
       </span>

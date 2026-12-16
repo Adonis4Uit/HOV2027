@@ -80,39 +80,39 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
   const line = (k: string, v: string) =>
     v ? (
       <button type="button" onClick={() => copy(v)} className="flex w-full items-center justify-between gap-4 border-b border-white/10 py-3 text-left last:border-0">
-        <span className="text-[10px] tracking-[0.2em] text-[#EDE6DA]/55 uppercase">{k}</span>
+        <span className="text-[10px] tracking-[0.2em] text-[color:var(--app-ink)]/55 uppercase">{k}</span>
         <span className="min-w-0 truncate font-mono text-sm">{copied === v ? w("copied") : v}</span>
       </button>
     ) : null;
   const sheet = "fixed inset-0 z-[80] flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center";
-  const panel = "w-full max-w-md animate-[hov-rise_.35s_ease_both] rounded-[1.75rem] border border-[#C9A46A]/40 bg-[#160a17] p-6 text-[#EDE6DA]";
+  const panel = "w-full max-w-md animate-[hov-rise_.35s_ease_both] rounded-[1.75rem] border border-[color:var(--app-gold)]/40 bg-[#160a17] p-6 text-[color:var(--app-ink)]";
 
   return (
     <>
       {/* The balance */}
-      <section className="rounded-[2rem] border border-[#C9A46A]/35 bg-[linear-gradient(150deg,rgba(201,164,106,.16),rgba(20,10,26,.6))] p-6">
-        <p className="flex flex-wrap items-center gap-2 text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{w("kicker")}{tester && <span className="rounded-full bg-emerald-400/20 px-2.5 py-1 tracking-[0.16em] text-emerald-200">{w("testBadge")}</span>}</p>
+      <section className="rounded-[2rem] border border-[color:var(--app-gold)]/35 bg-[linear-gradient(150deg,rgba(201,164,106,.16),rgb(var(--app-deep)/.6))] p-6">
+        <p className="flex flex-wrap items-center gap-2 text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{w("kicker")}{tester && <span className="rounded-full bg-emerald-400/20 px-2.5 py-1 tracking-[0.16em] text-emerald-200">{w("testBadge")}</span>}</p>
         {user ? (
           <>
             <div className="mt-3 grid grid-cols-2 gap-3">
               <div className="rounded-2xl bg-black/25 p-4">
-                <p className="font-display text-4xl text-[#FFE2A8] tabular-nums">{loading || !account ? "·" : account.credits}</p>
-                <p className="mt-1 text-[9px] tracking-[0.2em] text-[#EDE6DA]/55 uppercase">{t("credits")}</p>
+                <p className="font-display text-4xl text-[color:var(--app-glow)] tabular-nums">{loading || !account ? "·" : account.credits}</p>
+                <p className="mt-1 text-[9px] tracking-[0.2em] text-[color:var(--app-ink)]/55 uppercase">{t("credits")}</p>
               </div>
               <div className="rounded-2xl bg-black/25 p-4">
                 <p className="font-display text-2xl leading-[2.5rem]">{premium ? "Premium ✦" : w("free")}</p>
-                <p className="mt-1 text-[9px] tracking-[0.2em] text-[#EDE6DA]/55 uppercase">{premium && account?.premium_until ? w("until", { date: date(account.premium_until) }) : w("plan")}</p>
+                <p className="mt-1 text-[9px] tracking-[0.2em] text-[color:var(--app-ink)]/55 uppercase">{premium && account?.premium_until ? w("until", { date: date(account.premium_until) }) : w("plan")}</p>
               </div>
             </div>
             {tester && <p className="mt-4 rounded-2xl bg-emerald-400/10 px-4 py-3 text-xs leading-relaxed text-emerald-100">{w("testText")}</p>}
-            <p className="mt-4 text-xs leading-relaxed text-[#EDE6DA]/60">{w("costs", { selfscan: plans.costs.selfscan ?? 0, matrix: plans.costs.matrix ?? 0, compat: plans.costs.compat ?? 0, tarot: plans.costs.tarot ?? 0 })}</p>
+            <p className="mt-4 text-xs leading-relaxed text-[color:var(--app-ink)]/60">{w("costs", { selfscan: plans.costs.selfscan ?? 0, matrix: plans.costs.matrix ?? 0, compat: plans.costs.compat ?? 0, tarot: plans.costs.tarot ?? 0 })}</p>
             {account && (
               <label className="mt-4 flex cursor-pointer items-center justify-between gap-4 border-t border-white/10 pt-4">
                 <span>
                   <span className="block text-sm">{w("sync")}</span>
-                  <span className="block text-xs text-[#EDE6DA]/55">{w("syncHelp")}</span>
+                  <span className="block text-xs text-[color:var(--app-ink)]/55">{w("syncHelp")}</span>
                 </span>
-                <button type="button" role="switch" aria-checked={account.sync_site} onClick={() => void toggleSync()} className={cn("relative h-6 w-11 shrink-0 rounded-full transition-colors", account.sync_site ? "bg-[#C9A46A]" : "bg-white/20")}>
+                <button type="button" role="switch" aria-checked={account.sync_site} onClick={() => void toggleSync()} className={cn("relative h-6 w-11 shrink-0 rounded-full transition-colors", account.sync_site ? "bg-[color:var(--app-gold)]" : "bg-white/20")}>
                   <span className={cn("absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all", account.sync_site ? "left-[22px]" : "left-0.5")} />
                 </button>
               </label>
@@ -120,43 +120,43 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
           </>
         ) : (
           <>
-            <p className="mt-3 text-sm leading-relaxed text-[#EDE6DA]/75">{w("guest", { n: plans.welcome })}</p>
-            <Link href={`/register?next=${encodeURIComponent("/hovapp/me")}`} className="mt-4 inline-flex h-11 items-center rounded-full bg-[#EDE6DA] px-6 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("join")}</Link>
+            <p className="mt-3 text-sm leading-relaxed text-[color:var(--app-ink)]/75">{w("guest", { n: plans.welcome })}</p>
+            <Link href={`/register?next=${encodeURIComponent("/hovapp/me")}`} className="mt-4 inline-flex h-11 items-center rounded-full bg-[color:var(--app-ink)] px-6 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("join")}</Link>
           </>
         )}
       </section>
 
       {/* Premium */}
       <section id="premium" className="scroll-mt-24">
-        <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("premiumKicker")}</p>
+        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("premiumKicker")}</p>
         <h2 className="mt-2 font-display text-3xl">{t("premiumTitle")}</h2>
-        <ul className="mt-4 space-y-2 text-sm text-[#EDE6DA]/80">
-          {(t.raw("premiumPerks") as string[]).map((p) => <li key={p} className="flex gap-3"><span className="text-[#FFE2A8]">✦</span>{p}</li>)}
-          {plans.premiumCredits > 0 && <li className="flex gap-3"><span className="text-[#FFE2A8]">✦</span>{w("bonus", { n: plans.premiumCredits })}</li>}
+        <ul className="mt-4 space-y-2 text-sm text-[color:var(--app-ink)]/80">
+          {(t.raw("premiumPerks") as string[]).map((p) => <li key={p} className="flex gap-3"><span className="text-[color:var(--app-glow)]">✦</span>{p}</li>)}
+          {plans.premiumCredits > 0 && <li className="flex gap-3"><span className="text-[color:var(--app-glow)]">✦</span>{w("bonus", { n: plans.premiumCredits })}</li>}
         </ul>
         <div className="mt-5 grid grid-cols-2 gap-3">
           {([["monthly", plans.monthly, "premium_monthly"], ["yearly", plans.yearly, "premium_yearly"]] as const).map(([k, price, kind], i) => (
-            <div key={k} className={cn("relative rounded-3xl border p-5", i ? "border-[#C9A46A] bg-[#C9A46A]/10" : "border-white/15 bg-white/[0.03]")}>
-              {i === 1 && <span className="absolute -top-2.5 right-4 rounded-full bg-[#C9A46A] px-2.5 py-0.5 text-[9px] tracking-[0.16em] text-[#1A0410] uppercase">{t("best")}</span>}
-              <p className="text-[10px] tracking-[0.2em] text-[#EDE6DA]/60 uppercase">{t(`plan.${k}`)}</p>
+            <div key={k} className={cn("relative rounded-3xl border p-5", i ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)]/10" : "border-white/15 bg-white/[0.03]")}>
+              {i === 1 && <span className="absolute -top-2.5 right-4 rounded-full bg-[color:var(--app-gold)] px-2.5 py-0.5 text-[9px] tracking-[0.16em] text-[#1A0410] uppercase">{t("best")}</span>}
+              <p className="text-[10px] tracking-[0.2em] text-[color:var(--app-ink)]/60 uppercase">{t(`plan.${k}`)}</p>
               <p className="mt-2 font-display text-3xl">{price}</p>
-              <button type="button" disabled={!canBuy} onClick={() => choose({ kind, label: `Premium · ${t(`plan.${k}`)}`, price })} className="mt-4 h-11 w-full rounded-xl bg-[linear-gradient(135deg,#E3C27E,#B98A3E)] text-[10px] font-medium tracking-[0.2em] text-[#1A0410] uppercase disabled:opacity-40">{t("choose")}</button>
+              <button type="button" disabled={!canBuy} onClick={() => choose({ kind, label: `Premium · ${t(`plan.${k}`)}`, price })} className="mt-4 h-11 w-full rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] text-[10px] font-medium tracking-[0.2em] text-[#1A0410] uppercase disabled:opacity-40">{t("choose")}</button>
             </div>
           ))}
         </div>
-        {!canBuy && <p className="mt-3 text-xs text-[#EDE6DA]/50">{t("paymentsSoon")}</p>}
+        {!canBuy && <p className="mt-3 text-xs text-[color:var(--app-ink)]/50">{t("paymentsSoon")}</p>}
       </section>
 
       {/* Credits */}
       <section>
-        <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("creditsKicker")}</p>
+        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("creditsKicker")}</p>
         <h2 className="mt-2 font-display text-3xl">{t("creditsTitle")}</h2>
-        <p className="mt-2 text-sm text-[#EDE6DA]/65">{t("creditsLead")}</p>
+        <p className="mt-2 text-sm text-[color:var(--app-ink)]/65">{t("creditsLead")}</p>
         <div className="mt-4 grid grid-cols-3 gap-2">
           {plans.packs.map((p) => (
-            <button key={p.credits} type="button" disabled={!canBuy} onClick={() => choose({ kind: "credits", pack: p.credits, label: `${p.credits} ${t("credits")}`, price: p.price })} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center transition-colors enabled:hover:border-[#C9A46A]/70 disabled:cursor-default">
-              <p className="font-display text-3xl text-[#FFE2A8]">{p.credits}</p>
-              <p className="text-[9px] tracking-[0.2em] text-[#EDE6DA]/50 uppercase">{t("credits")}</p>
+            <button key={p.credits} type="button" disabled={!canBuy} onClick={() => choose({ kind: "credits", pack: p.credits, label: `${p.credits} ${t("credits")}`, price: p.price })} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center transition-colors enabled:hover:border-[color:var(--app-gold)]/70 disabled:cursor-default">
+              <p className="font-display text-3xl text-[color:var(--app-glow)]">{p.credits}</p>
+              <p className="text-[9px] tracking-[0.2em] text-[color:var(--app-ink)]/50 uppercase">{t("credits")}</p>
               <p className="mt-2 text-sm">{p.price}</p>
             </button>
           ))}
@@ -168,16 +168,16 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
         <section className="grid gap-6 sm:grid-cols-2">
           {orders.length > 0 && (
             <div>
-              <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{w("orders")}</p>
+              <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{w("orders")}</p>
               <ul className="mt-3 space-y-2">
                 {orders.map((o) => (
                   <li key={o.id}>
                     <button type="button" onClick={() => setShow(o)} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left">
                       <span className="min-w-0">
                         <span className="block truncate text-sm">#{o.id} · {kindLabel(o)}</span>
-                        <span className="block text-[11px] text-[#EDE6DA]/50">{date(o.created_at)}</span>
+                        <span className="block text-[11px] text-[color:var(--app-ink)]/50">{date(o.created_at)}</span>
                       </span>
-                      <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-[9px] tracking-[0.16em] uppercase", o.status === "paid" ? "bg-emerald-400/15 text-emerald-200" : o.status === "pending" ? "bg-[#C9A46A]/20 text-[#FFE2A8]" : "bg-white/10 text-[#EDE6DA]/50")}>{w(`status.${o.status}`)}</span>
+                      <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-[9px] tracking-[0.16em] uppercase", o.status === "paid" ? "bg-emerald-400/15 text-emerald-200" : o.status === "pending" ? "bg-[color:var(--app-gold)]/20 text-[color:var(--app-glow)]" : "bg-white/10 text-[color:var(--app-ink)]/50")}>{w(`status.${o.status}`)}</span>
                     </button>
                   </li>
                 ))}
@@ -186,12 +186,12 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
           )}
           {ledger.length > 0 && (
             <div>
-              <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{w("history")}</p>
+              <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{w("history")}</p>
               <ul className="mt-3 divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03] px-4">
                 {ledger.map((e) => (
                   <li key={e.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
-                    <span className="min-w-0 truncate">{w(`reason.${["welcome", "order", "premium", "unlock", "grant"].includes(e.reason) ? e.reason : "other"}`)}<span className="ml-2 text-[11px] text-[#EDE6DA]/45">{date(e.created_at)}</span></span>
-                    <span className={cn("shrink-0 font-mono tabular-nums", e.delta < 0 ? "text-[#EDE6DA]/70" : "text-[#FFE2A8]")}>{e.delta > 0 ? "+" : ""}{e.delta}</span>
+                    <span className="min-w-0 truncate">{w(`reason.${["welcome", "order", "premium", "unlock", "grant"].includes(e.reason) ? e.reason : "other"}`)}<span className="ml-2 text-[11px] text-[color:var(--app-ink)]/45">{date(e.created_at)}</span></span>
+                    <span className={cn("shrink-0 font-mono tabular-nums", e.delta < 0 ? "text-[color:var(--app-ink)]/70" : "text-[color:var(--app-glow)]")}>{e.delta > 0 ? "+" : ""}{e.delta}</span>
                   </li>
                 ))}
               </ul>
@@ -204,24 +204,24 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
       {pick && (
         <div className={sheet} onClick={() => setPick(null)}>
           <div className={panel} onClick={(e) => e.stopPropagation()}>
-            <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{w("buy")}</p>
+            <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{w("buy")}</p>
             <p className="mt-2 font-display text-3xl">{pick.label}</p>
-            <p className="mt-1 font-mono text-lg text-[#FFE2A8]">{pick.price}</p>
+            <p className="mt-1 font-mono text-lg text-[color:var(--app-glow)]">{pick.price}</p>
             {user ? (
               <>
                 <div className="mt-5 grid grid-cols-2 gap-2">
                   {(["transfer", "blik"] as const).map((m) => (
-                    <button key={m} type="button" onClick={() => setMethod(m)} aria-pressed={method === m} className={cn("h-12 rounded-xl border text-[10px] tracking-[0.2em] uppercase", method === m ? "border-[#C9A46A] bg-[#C9A46A]/15 text-[#FFE2A8]" : "border-white/15")}>{w(`method.${m}`)}</button>
+                    <button key={m} type="button" onClick={() => setMethod(m)} aria-pressed={method === m} className={cn("h-12 rounded-xl border text-[10px] tracking-[0.2em] uppercase", method === m ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)]/15 text-[color:var(--app-glow)]" : "border-white/15")}>{w(`method.${m}`)}</button>
                   ))}
                 </div>
-                <p className="mt-4 text-xs leading-relaxed text-[#EDE6DA]/60">{w(tester ? "howTest" : "how")}</p>
+                <p className="mt-4 text-xs leading-relaxed text-[color:var(--app-ink)]/60">{w(tester ? "howTest" : "how")}</p>
                 {err && <p className="mt-3 text-sm text-red-300">{err}</p>}
-                <button type="button" disabled={busy} onClick={() => void order()} className="mt-5 h-12 w-full rounded-xl bg-[linear-gradient(135deg,#E3C27E,#B98A3E)] text-[10px] font-medium tracking-[0.22em] text-[#1A0410] uppercase disabled:opacity-50">{busy ? "…" : w("confirm")}</button>
+                <button type="button" disabled={busy} onClick={() => void order()} className="mt-5 h-12 w-full rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] text-[10px] font-medium tracking-[0.22em] text-[#1A0410] uppercase disabled:opacity-50">{busy ? "…" : w("confirm")}</button>
               </>
             ) : (
               <>
-                <p className="mt-4 text-sm text-[#EDE6DA]/70">{w("needAccount")}</p>
-                <Link href={`/login?next=${encodeURIComponent("/hovapp/me")}`} className="mt-5 flex h-12 items-center justify-center rounded-xl bg-[#EDE6DA] text-[10px] tracking-[0.22em] text-[#0C0B0D] uppercase">{t("signIn")}</Link>
+                <p className="mt-4 text-sm text-[color:var(--app-ink)]/70">{w("needAccount")}</p>
+                <Link href={`/login?next=${encodeURIComponent("/hovapp/me")}`} className="mt-5 flex h-12 items-center justify-center rounded-xl bg-[color:var(--app-ink)] text-[10px] tracking-[0.22em] text-[#0C0B0D] uppercase">{t("signIn")}</Link>
               </>
             )}
           </div>
@@ -232,26 +232,26 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
       {show && (
         <div className={sheet} onClick={() => setShow(null)}>
           <div className={panel} onClick={(e) => e.stopPropagation()}>
-            <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{w("order")} #{show.id} · {w(`status.${show.status}`)}</p>
+            <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{w("order")} #{show.id} · {w(`status.${show.status}`)}</p>
             <p className="mt-2 font-display text-3xl">{kindLabel(show)}</p>
             {show.status === "pending" ? (
               <>
-                <p className="mt-3 text-sm leading-relaxed text-[#EDE6DA]/70">{w(show.method === "blik" ? "payBlik" : "payTransfer")}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[color:var(--app-ink)]/70">{w(show.method === "blik" ? "payBlik" : "payTransfer")}</p>
                 <div className="mt-4 rounded-2xl border border-white/10 bg-black/25 px-4">
                   {line(w("amount"), `${Number(show.amount_pln).toFixed(2)} PLN`)}
                   {show.method === "blik" ? line("BLIK", pay.blik) : <>{line(w("holder"), pay.holder)}{line("IBAN", pay.iban)}</>}
                   {line(w("title"), `HOV APP ${show.id}`)}
                 </div>
-                {!(show.method === "blik" ? pay.blik : pay.iban) && <p className="mt-3 text-xs text-[#FFE2A8]/80">{w("detailsSoon")}</p>}
-                {pay.note && <p className="mt-3 text-xs text-[#EDE6DA]/55">{pay.note}</p>}
-                <p className="mt-3 text-xs text-[#EDE6DA]/55">{w("after")}</p>
+                {!(show.method === "blik" ? pay.blik : pay.iban) && <p className="mt-3 text-xs text-[color:var(--app-glow)]/80">{w("detailsSoon")}</p>}
+                {pay.note && <p className="mt-3 text-xs text-[color:var(--app-ink)]/55">{pay.note}</p>}
+                <p className="mt-3 text-xs text-[color:var(--app-ink)]/55">{w("after")}</p>
                 <div className="mt-5 grid grid-cols-2 gap-2">
-                  <button type="button" onClick={() => void cancel(show.id)} className="h-11 rounded-xl border border-white/15 text-[10px] tracking-[0.2em] text-[#EDE6DA]/70 uppercase">{w("cancel")}</button>
-                  <button type="button" onClick={() => setShow(null)} className="h-11 rounded-xl bg-[#EDE6DA] text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{w("close")}</button>
+                  <button type="button" onClick={() => void cancel(show.id)} className="h-11 rounded-xl border border-white/15 text-[10px] tracking-[0.2em] text-[color:var(--app-ink)]/70 uppercase">{w("cancel")}</button>
+                  <button type="button" onClick={() => setShow(null)} className="h-11 rounded-xl bg-[color:var(--app-ink)] text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{w("close")}</button>
                 </div>
               </>
             ) : (
-              <button type="button" onClick={() => setShow(null)} className="mt-6 h-11 w-full rounded-xl bg-[#EDE6DA] text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{w("close")}</button>
+              <button type="button" onClick={() => setShow(null)} className="mt-6 h-11 w-full rounded-xl bg-[color:var(--app-ink)] text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{w("close")}</button>
             )}
           </div>
         </div>

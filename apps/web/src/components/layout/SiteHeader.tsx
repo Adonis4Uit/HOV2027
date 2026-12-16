@@ -2,6 +2,7 @@ import { cn } from "@/lib/cn";
 import { getTranslations } from "next-intl/server";
 import { Logo } from "@/components/brand/Logo";
 import { Icon } from "@/components/icons/Icon";
+import { NavIcon } from "@/components/icons/NavIcon";
 import { Link } from "@/i18n/navigation";
 import { CurrencySwitch } from "./CurrencySwitch";
 import { HeaderActions } from "./HeaderActions";
@@ -16,8 +17,8 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
   const t = await getTranslations("Nav");
   const tr = (k: string) => t(k as Parameters<typeof t>[0]);
   const keep = (x: NavItem) => x.visible !== false && (shopEnabled || !x.shopOnly) && linkAllowed(x.href, sections);
-  const nav = items.filter(keep).map((x) => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon, children: (x.children ?? []).filter(keep).map((c) => ({ href: c.href, label: labelOf(c, locale, tr), icon: c.icon })) }));
-  const secondary = extra.filter(keep).map((x) => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon }));
+  const nav = items.filter(keep).map((x) => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon, iconUrl: x.iconUrl, children: (x.children ?? []).filter(keep).map((c) => ({ href: c.href, label: labelOf(c, locale, tr), icon: c.icon, iconUrl: c.iconUrl })) }));
+  const secondary = extra.filter(keep).map((x) => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon, iconUrl: x.iconUrl }));
   const roomy = nav.length <= 7;
   return (
     <header className="sticky top-0 z-50 border-b border-hairline bg-bg/[0.97] backdrop-blur-sm">
@@ -27,7 +28,7 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
       <div className={cn("mx-auto grid h-[var(--hov-header-h)] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6", roomy ? "md:max-2xl:grid-cols-[auto_auto_1fr] md:max-2xl:gap-x-5" : "md:grid-cols-[auto_auto_1fr] md:gap-x-5")}>
         <div className="flex items-center gap-1.5 sm:gap-6">
           <MobileMenu
-            items={nav.flatMap((x) => [{ href: x.href, label: x.label, icon: x.icon }, ...x.children])}
+            items={nav.flatMap((x) => [{ href: x.href, label: x.label, icon: x.icon, iconUrl: x.iconUrl }, ...x.children])}
             secondary={secondary}
             label={t("menu")}
             closeLabel={t("close")}
@@ -47,7 +48,7 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
                     {it.children.map((c) => (
                       <li key={c.href} role="none">
                         <Link href={c.href} role="menuitem" className="group/it flex items-center gap-3 px-4 py-3 text-[11px] tracking-[0.22em] text-muted uppercase transition-colors hover:bg-surface hover:text-ink">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-hairline text-gold transition-colors group-hover/it:border-gold">{c.icon && <Icon name={c.icon} className="h-4 w-4" />}</span>
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-hairline text-gold transition-colors group-hover/it:border-gold"><NavIcon name={c.icon} url={c.iconUrl} className="h-4 w-4" /></span>
                           {c.label}
                           <Icon name="arrow" className="ml-auto h-3.5 w-3.5 opacity-0 transition-[opacity,transform] duration-300 group-hover/it:translate-x-1 group-hover/it:opacity-100" />
                         </Link>

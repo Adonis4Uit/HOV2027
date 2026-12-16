@@ -4,7 +4,8 @@ import { SIGNS, ELEMENT_OF } from "@hov/astro/zodiac";
 import { eclipticLongitude } from "@hov/astro";
 import { MyVenus } from "@/components/hovapp/MyVenus";
 import { Armillary } from "@/components/sky/Armillary";
-import { VenusCompat } from "@/components/venus/VenusCompat";
+import { AppCompat } from "@/components/hovapp/AppUnlocks";
+import { getSettings } from "@/lib/settings";
 import { Link } from "@/i18n/navigation";
 import { signNames } from "@/lib/i18n-helpers";
 import { getSiteImages, getUiMedia } from "@/lib/site-media";
@@ -15,38 +16,38 @@ export const revalidate = 3600;
 export default async function AppVenus({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, tst, te, imgs, ui, { signs }] = await Promise.all([getTranslations("HovApp.venus"), getTranslations("Style"), getTranslations("Shop.element"), getSiteImages(), getUiMedia(), signNames()]);
+  const [t, tst, te, imgs, ui, { signs }, settings] = await Promise.all([getTranslations("HovApp.venus"), getTranslations("Style"), getTranslations("Shop.element"), getSiteImages(), getUiMedia(), signNames(), getSettings()]);
   const venusLon = eclipticLongitude("Venus", new Date());
   return (
     <div className="space-y-8">
       <header className="text-center">
-        <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("kicker")}</p>
+        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
         <h1 className="mt-2 font-display text-[clamp(2.4rem,8vw,3.6rem)] leading-[0.95]">{t("title")}</h1>
       </header>
       <div className="mx-auto max-w-[420px]">
         <Armillary venusLon={venusLon} signBase="/hovapp/venus" />
-        <p className="mt-1 text-center text-[10px] tracking-[0.24em] text-[#EDE6DA]/50 uppercase">{t("sphereHint")}</p>
+        <p className="mt-1 text-center text-[10px] tracking-[0.24em] text-[color:var(--app-ink)]/50 uppercase">{t("sphereHint")}</p>
       </div>
       <MyVenus emblems={imgs.emblems} />
       <section>
-        <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("twelve")}</p>
+        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("twelve")}</p>
         <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
           {SIGNS.map((s, i) => (
             <li key={s} style={{ animation: `hov-app-in .6s ${i * 40}ms both` }}>
-              <Link href={`/hovapp/venus/${s}`} className="group block rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-center transition-all duration-500 hover:-translate-y-1 hover:border-[#C9A46A]/60">
+              <Link href={`/hovapp/venus/${s}`} className="group block rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-center transition-all duration-500 hover:-translate-y-1 hover:border-[color:var(--app-gold)]/60">
                 <span className="relative mx-auto block aspect-square w-full overflow-hidden rounded-full ring-1 ring-white/10">
                   <Image src={imgs.emblems[s]!} alt="" fill sizes="120px" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                 </span>
                 <span className="mt-2 block font-display text-base leading-tight">{signs[s]}</span>
-                <span className="block text-[9px] tracking-[0.16em] text-[#EDE6DA]/50 uppercase">{te(ELEMENT_OF[s])}</span>
-                <span className="mt-1 line-clamp-1 text-[10px] text-[#EDE6DA]/60 italic">{tst(`${s}.archetype`)}</span>
+                <span className="block text-[9px] tracking-[0.16em] text-[color:var(--app-ink)]/50 uppercase">{te(ELEMENT_OF[s])}</span>
+                <span className="mt-1 line-clamp-1 text-[10px] text-[color:var(--app-ink)]/60 italic">{tst(`${s}.archetype`)}</span>
               </Link>
             </li>
           ))}
         </ul>
       </section>
       <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-2">
-        <VenusCompat signs={signs} cover={ui["decor.coupes"]} />
+        <AppCompat signs={signs} cover={ui["decor.coupes"]} cost={settings.appPlans.costs.compat} />
       </section>
     </div>
   );

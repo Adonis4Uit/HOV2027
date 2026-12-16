@@ -869,7 +869,9 @@
       "logout": "Esci",
       "admin": "Dashboard admin",
       "community": "Pagina Salotto",
-      "messages": "Messaggi"
+      "messages": "Messaggi",
+      "certificates": "Certificati",
+      "club": "Club degli elementi"
     },
     "planets": {
       "sun": "Sole",
@@ -1333,7 +1335,16 @@
       "readMine": "Leggi la mia matrice",
       "tarot": "I Tarocchi di Venere"
     },
-    "diagram": "Matrice del Destino"
+    "diagram": "Matrice del Destino",
+    "chapters": {
+      "kicker": "Leggila come un libro",
+      "title": "La tua Matrice in otto capitoli",
+      "lead": "Il diagramma è la mappa; queste sono le pagine. Chi sei, i tuoi talenti e il tuo anno sono aperti a tutti. Amore, denaro, la coda karmica, le linee di famiglia e i sette scopi appartengono alla lettura scritta.",
+      "lockedTitle": "Questo capitolo fa parte della lettura scritta",
+      "lockedText": "La maison legge per te i capitoli chiusi: ogni punto con il suo arcano, la sua ombra e ciò che ti chiede di indossare. Puoi aprirli anche nella HOV APP con i crediti o con Premium.",
+      "reading": "Ordina la lettura",
+      "app": "Apri nella HOV APP"
+    }
   },
   "Tarot": {
     "metaTitle": "I Tarocchi di Venere",
@@ -3372,6 +3383,18 @@
           "title": "Letture",
           "text": "Scritte per te, a mano"
         }
+      },
+      "banner": {
+        "scan": {
+          "badge": "Scanner",
+          "title": "Scansiona te o un capo",
+          "text": "I tuoi colori, la tua figura, il tuo guardaroba."
+        },
+        "fit": {
+          "badge": "3D",
+          "title": "Il camerino",
+          "text": "Prova un look sul manichino."
+        }
       }
     },
     "venus": {
@@ -3404,14 +3427,23 @@
       "lead": "Fotografa un capo: i suoi colori ti dicono a quale Venere parla. Nulla lascia il tuo telefono.",
       "soon": "In arrivo",
       "self": {
-        "title": "Scansiona te stessa",
-        "text": "Una tua foto più il tuo tema: i colori che illuminano il viso, le linee per la tua figura, il modo di Venere di indossarle.",
-        "open": "Apri il self scanner"
+        "title": "Scansiona te",
+        "text": "Fotocamera frontale o una foto: l'app legge il viso e la figura, poi li abbina alla tua Venere.",
+        "open": "Inizia la scansione"
       },
       "fitting": {
         "title": "Il camerino 3D",
-        "text": "Un manichino 3D, donna o uomo, che indossa i capi della maison: giralo, cambia carnagione, guarda come cade un capo.",
-        "open": "Apri il camerino"
+        "text": "La tenda si apre su un manichino che indossa i capi della casa, e i tuoi. Giralo, cambia look, scatta la foto.",
+        "open": "Entra"
+      },
+      "chooseTitle": "Cosa scansioniamo?",
+      "chooseLead": "Te, per trovare i colori e le linee che sono tuoi. Oppure un capo del tuo guardaroba, per sentire a quale Venere parla.",
+      "privacy": "Ogni scansione è letta sul tuo telefono. Nessuna foto viene inviata o salvata.",
+      "wardrobe": {
+        "kicker": "Scanner del guardaroba",
+        "title": "Scansiona il guardaroba",
+        "text": "Fotografa un capo che hai: i suoi colori ti dicono a quale Venere appartiene e con cosa indossarlo.",
+        "open": "Scansiona un capo"
       }
     },
     "me": {
@@ -3447,7 +3479,17 @@
       "credits": "crediti",
       "readingsKicker": "Letture",
       "readingsTitle": "Scritte per te, a mano",
-      "boutique": "La boutique"
+      "boutique": "La boutique",
+      "lookKicker": "Aspetto",
+      "lookTitle": "Vesti l'app",
+      "skins": {
+        "venus": "Venere",
+        "midnight": "Mezzanotte",
+        "emerald": "Smeraldo",
+        "rosegold": "Oro rosa",
+        "obsidian": "Ossidiana",
+        "aurora": "Aurora"
+      }
     },
     "bannerEyebrow": "L'app HOV",
     "bannerTitle": "La tua Venere, le tue carte, il tuo guardaroba. In un posto solo.",
@@ -3507,10 +3549,10 @@
     "self": {
       "kicker": "Self scanner",
       "title": "I tuoi colori, letti da te",
-      "lead": "Un selfie alla luce del giorno, tre tocchi, e l'app legge la tua stagione cromatica e la abbina alla tua Venere.",
-      "how": "Fai un selfie vicino a una finestra, senza filtri. Poi tocca la guancia, i capelli e il colore degli occhi.",
-      "selfie": "Fai un selfie",
-      "gallery": "Scegli una foto",
+      "lead": "La fotocamera frontale, una scansione di pochi secondi, e l'app legge la tua stagione cromatica e la abbina alla tua Venere.",
+      "how": "Mettiti vicino a una finestra, senza filtri. Apri la fotocamera e tieni il viso dentro l'ovale: la scansione legge da sola guancia, capelli e occhi.",
+      "selfie": "Scatta un selfie",
+      "gallery": "Carica una foto",
       "another": "Un altro selfie",
       "again": "Tocca di nuovo",
       "private": "La foto resta nel tuo telefono: ne leggiamo solo tre colori.",
@@ -3571,7 +3613,19 @@
       "getCredits": "Prendi crediti",
       "balance": "Hai {n} crediti",
       "error": "Non è stato possibile aprirla. Riprova.",
-      "disclaimer": "Una lettura fatta da una foto: luce e schermi cambiano i colori. Prendila come una guida, non come un verdetto."
+      "disclaimer": "Una lettura fatta da una foto: luce e schermi cambiano i colori. Prendila come una guida, non come un verdetto.",
+      "camOpen": "Apri la fotocamera",
+      "camAgain": "Scansiona di nuovo",
+      "camGuide": "Viso dentro l'ovale, in luce naturale",
+      "camClose": "Chiudi",
+      "camShoot": "Scansiona ora",
+      "camDenied": "La fotocamera non si è aperta (permesso negato o assente). Scatta un selfie o scegli una foto.",
+      "adjust": "Metti i punti a mano",
+      "reading": {
+        "skin": "Pelle",
+        "hair": "Capelli",
+        "eyes": "Occhi"
+      }
     },
     "matrixOpen": {
       "title": "Apri tutti i punti della tua Matrice",
@@ -3580,6 +3634,147 @@
       "join": "Crea un account per aprirla",
       "notEnough": "Costa {cost} crediti e ne hai {have}.",
       "error": "Non è stato possibile aprirla. Riprova."
+    },
+    "logoTop": "HOV · APP",
+    "logoSub": "House of Venus",
+    "figure": {
+      "kicker": "Scansione della figura",
+      "title": "La tua figura, letta in linee",
+      "lead": "Scrivi le tue misure in centimetri: l'app disegna la tua sagoma, dà un nome alla figura e ti dice quali linee la amano. Servono anche a confrontarti con i centimetri di un capo della boutique.",
+      "m": {
+        "height": "Altezza",
+        "shoulders": "Spalle (larghezza)",
+        "bust": "Seno / torace",
+        "waist": "Vita",
+        "hips": "Fianchi",
+        "inseam": "Interno gamba",
+        "foot": "Lunghezza del piede"
+      },
+      "read": "Leggi la mia figura",
+      "reading": "Scansione…",
+      "saved": "Salvato su questo telefono ✓",
+      "private": "Le misure restano sul tuo telefono.",
+      "resultKicker": "La tua figura",
+      "wear": "Linee che ti amano",
+      "avoid": "Con cautela",
+      "size": "Circa EU {n}",
+      "toFitting": "Provalo in 3D",
+      "toWardrobe": "Scansiona un capo",
+      "type": {
+        "hourglass": {
+          "name": "Clessidra",
+          "text": "Spalle e fianchi in equilibrio, una vita che si disegna da sola. La tua figura chiede capi che la seguono invece di nasconderla.",
+          "wear": [
+            "Abiti a portafoglio e cappotti con cintura",
+            "Pantaloni a vita alta e gonne a matita",
+            "Giacche sciancrate che chiudono in vita"
+          ],
+          "avoid": "Tagli squadrati e strati senza forma: cancellano la vita che è la tua firma."
+        },
+        "pear": {
+          "name": "Pera",
+          "text": "Fianchi più larghi delle spalle, busto sottile. Porta la luce in alto e lascia cadere pulita la parte bassa.",
+          "wear": [
+            "Spalle strutturate, scolli a barca, colletti importanti",
+            "Gonne a trapezio e pantaloni dritti o ampi",
+            "Giacche che finiscono sopra o sotto il fianco, mai sul fianco"
+          ],
+          "avoid": "Capi chiari, stretti o molto decorati sui fianchi."
+        },
+        "inverted": {
+          "name": "Triangolo rovesciato",
+          "text": "Spalle che guidano, fianchi stretti. Ammorbidisci il busto e dai volume e movimento sotto.",
+          "wear": [
+            "Scolli a V e spalle morbide, non strutturate",
+            "Gonne ampie, pantaloni larghi, pieghe",
+            "Colore e fantasia sulla parte bassa"
+          ],
+          "avoid": "Spalline, revers larghi e scolli a barca."
+        },
+        "rectangle": {
+          "name": "Rettangolo",
+          "text": "Spalle, vita e fianchi su una linea: una figura che la moda ha sempre amato. Puoi creare una vita, o ignorarla con stile.",
+          "wear": [
+            "Cinture, baschine e tagli a portafoglio per disegnare la vita",
+            "Abiti a colonna e cappotti lunghi e dritti",
+            "Strati e texture che aggiungono profondità"
+          ],
+          "avoid": "Forme rigide senza alcun movimento."
+        },
+        "apple": {
+          "name": "Mela",
+          "text": "Pienezza al centro, gambe e braccia sottili. Allunga la linea e mostra le estremità.",
+          "wear": [
+            "Tagli impero e drappeggi morbidi dal seno",
+            "Giacche lunghe aperte e cappotti portati sciolti",
+            "Pantaloni dritti e gonne che mostrano le gambe"
+          ],
+          "avoid": "Cinture in vita e maglie aderenti."
+        }
+      }
+    },
+    "matrix": {
+      "mapKicker": "La tua matrice",
+      "mapHint": "Tocca un punto: si apre il suo capitolo.",
+      "openCount": "{n} capitoli aperti su {total}",
+      "chapter": "Capitolo {n}",
+      "free": "gratis",
+      "lockedTitle": "Questo capitolo ti aspetta",
+      "lockedText": "Apri tutta la Matrice una volta: amore, denaro, coda karmica, linee di famiglia e i sette scopi restano tuoi per sempre.",
+      "openAll": "Apri tutto · {cost} crediti",
+      "join": "Crea un account per aprirlo",
+      "notEnough": "Costa {cost} crediti e ne hai {have}.",
+      "error": "Non si è aperto. Riprova.",
+      "balance": "Hai {n} crediti",
+      "toCompat": "Venere con Venere",
+      "toReading": "La lettura scritta della casa",
+      "ch": {
+        "self": {
+          "title": "Chi sei",
+          "lead": "Personalità e nucleo: il ritratto e il centro."
+        },
+        "talents": {
+          "title": "I tuoi talenti",
+          "lead": "Il dono con cui sei nata, o nato."
+        },
+        "year": {
+          "title": "Il tuo anno",
+          "lead": "L'arcano di quest'anno e del prossimo."
+        },
+        "love": {
+          "title": "Amore",
+          "lead": "Come attrai e come ami."
+        },
+        "money": {
+          "title": "Denaro e lavoro",
+          "lead": "Dove scorre la tua abbondanza."
+        },
+        "karma": {
+          "title": "La coda karmica",
+          "lead": "La lezione che porti da prima."
+        },
+        "family": {
+          "title": "Le linee di famiglia",
+          "lead": "Doni e debiti di padre e madre."
+        },
+        "purpose": {
+          "title": "I sette scopi",
+          "lead": "Cielo, terra, personale, sociale, spirituale."
+        }
+      }
+    },
+    "unlock": {
+      "open": "Apri · {cost} crediti",
+      "join": "Crea un account per aprirlo",
+      "cancel": "Non ora",
+      "getCredits": "Prendi crediti",
+      "balance": "Hai {n} crediti",
+      "notEnough": "Costa {cost} crediti e ne hai {have}.",
+      "error": "Non si è aperto. Riprova.",
+      "tarotTitle": "La stesa a cinque carte",
+      "tarotText": "La lettura profonda: passato, presente, nascosto, consiglio, esito. Una e tre carte restano gratis; questa costa crediti ogni volta, oppure niente con Premium.",
+      "compatTitle": "{a} e {b}: lo styling di coppia",
+      "compatText": "Due look da sera che si rispondono, il colore che vi lega, dove andare e cosa lasciare a casa. Aperto una volta, resta tuo."
     }
   },
   "Fitting": {
@@ -3770,6 +3965,608 @@
       "kicker": "Community",
       "title": "Il Salon",
       "text": "Stanze, discussioni e membri della maison."
+    }
+  },
+  "DateNight": {
+    "metaTitle": "Date night: due Veneri, due look",
+    "kicker": "Sinastria di stile",
+    "pageTitle1": "Date night,",
+    "pageTitle2": "vestita da due Veneri",
+    "lead": "Scegli la tua Venere e la sua: la casa compone due look da sera che si rispondono, il colore che vi lega e il piano della serata.",
+    "title": "{a} e {b}, stasera",
+    "one": "Il tuo look",
+    "two": "Il suo look",
+    "fabrics": "Tessuti",
+    "colours": "Colori",
+    "bridge": "Il colore tra voi",
+    "bridgeText": "Ognuno porta un dettaglio in questa tinta: una fodera, una cravatta, le labbra, una scarpa.",
+    "pieces": "Capi per {sign}",
+    "place": "Dove andare",
+    "rule": "La regola della serata",
+    "avoid": "Lascia a casa",
+    "noBirth": "Non conosci la sua Venere? Basta la data di nascita.",
+    "toCalc": "Calcola una Venere",
+    "evening": {
+      "fire": "Stasera il fuoco vuole essere visto per primo: un colore caldo, metallo che prende la luce, una spalla o una schiena scoperta.",
+      "earth": "La terra veste la sera di tatto: seta pesante, cashmere, pelle vera, un gioiello che ha peso.",
+      "air": "L'aria tiene la sera leggera e brillante: una linea pulita, un dettaglio inatteso, qualcosa che si muove quando cammini.",
+      "water": "L'acqua rende la sera profonda: tessuti scuri e liquidi, velluto, pizzo, un profumo che resta nella stanza."
+    },
+    "plan": {
+      "twin": {
+        "place": "Un posto che amate già tutti e due: lo stesso gusto non ha bisogno di prove.",
+        "rule": "Stessa famiglia di colore, tessuto diverso. Uno brilla, l'altro è opaco.",
+        "avoid": "Completi identici. I gemelli sono affascinanti, le divise no."
+      },
+      "opposite": {
+        "place": "Dove nessuno dei due andrebbe da solo: il segno opposto conosce sempre una porta che non hai mai aperto.",
+        "rule": "Scambiatevi un pezzo di linguaggio: l'altro prende il tuo colore, tu il suo taglio.",
+        "avoid": "Cercare di convertirvi. Stasera il contrasto è il look."
+      },
+      "element": {
+        "place": "La stanza del vostro elemento: candele per il fuoco, un giardino per la terra, una terrazza per l'aria, la riva per l'acqua.",
+        "rule": "Condividete il tessuto, dividete i colori.",
+        "avoid": "Troppo dello stesso: uno dei due abbassa il volume."
+      },
+      "friends": {
+        "place": "Un posto con la musica: i vostri elementi si nutrono e vogliono movimento.",
+        "rule": "Uno porta il colore, l'altro porta la linea.",
+        "avoid": "Pensarci troppo. Questa coppia si veste bene d'istinto."
+      },
+      "tension": {
+        "place": "Un tavolo per due, piccolo e rumoroso: la tensione ama stare vicina.",
+        "rule": "Mettetevi d'accordo sul colore comune e su nient'altro.",
+        "avoid": "Correggervi l'outfit sulla porta."
+      },
+      "contrast": {
+        "place": "Una lunga passeggiata e una cena tardi: gusti diversi hanno bisogno di tempo per incontrarsi.",
+        "rule": "Ognuno porta una cosa presa dalla palette dell'altro.",
+        "avoid": "Vestirsi per sparire accanto all'altro."
+      }
+    }
+  },
+  "Lab": {
+    "metaTitle": "Venus Lab — il guardaroba astrale",
+    "heroKicker": "Venus Lab",
+    "heroTitle1": "Il guardaroba",
+    "heroTitle2": "astrale",
+    "heroLead": "Quattro punti del tuo tema natale vestono quattro parti di te. Gira la ruota, leggi la tensione, annusa il tessuto, ascolta il tuo elemento.",
+    "index": {
+      "wheel": "Ruota",
+      "tension": "Tensione",
+      "decans": "Decani",
+      "scent": "Profumo",
+      "palette": "Palette",
+      "sound": "Suono",
+      "light": "Luce",
+      "story": "Story",
+      "birthday": "Ritorno solare"
+    },
+    "points": {
+      "venus": {
+        "name": "Venere",
+        "dresses": "gusto e colore",
+        "title": "Venere veste il tuo gusto",
+        "text": "I colori a cui torni e le texture che scegli senza pensarci. Venere dà il tono a tutto il look.",
+        "you": "La tua Venere: {sign}"
+      },
+      "ascendant": {
+        "name": "Ascendente",
+        "dresses": "capispalla e silhouette",
+        "title": "L’Ascendente veste il tuo ingresso",
+        "text": "Il primo secondo che gli altri vedono: il cappotto, la giacca, la linea delle spalle. È il contorno, non il contenuto.",
+        "you": "Il tuo Ascendente: {sign}"
+      },
+      "moon": {
+        "name": "Luna",
+        "dresses": "sete e tessuti intimi",
+        "title": "La Luna veste la tua pelle",
+        "text": "Quello che senti solo tu: la sottoveste, la fodera, la camicia da notte. La Luna sceglie ciò che tocca il corpo.",
+        "you": "La tua Luna: {sign}"
+      },
+      "mars": {
+        "name": "Marte",
+        "dresses": "pelle, corsetti, pezzi audaci",
+        "title": "Marte veste il tuo coraggio",
+        "text": "Il pezzo che richiede audacia: la pelle, un corsetto, una scarpa decisa. Marte è il modo in cui occupi lo spazio.",
+        "you": "Il tuo Marte: {sign}"
+      }
+    },
+    "wheel": {
+      "title": "La ruota del tuo guardaroba astrale",
+      "noChart": "Calcola il tuo tema per riempire la ruota con i tuoi quattro segni — oppure tocca un punto e scegli un segno a mano.",
+      "toCalc": "Al calcolatore",
+      "palette": "Palette"
+    },
+    "line": {
+      "fire": "Spalle nette, vita segnata, orli che si muovono quando cammini.",
+      "earth": "Linee pulite e architettoniche; tessuto con peso, niente che svolazza.",
+      "air": "Linee lunghe e leggere; strati che si possono togliere, movimento nella manica.",
+      "water": "Linee morbide che cadono; drappeggio su collo e fianco, niente di rigido."
+    },
+    "tension": {
+      "kicker": "Tensione stilistica",
+      "title": "Venere: {a} × Ascendente: {b}",
+      "noAsc": "Aggiungi l’ora di nascita nel calcolatore per leggere la tensione tra ciò che ami (Venere) e come ti presenti (Ascendente). Intanto puoi scegliere i due segni a mano.",
+      "fabric": "Venere sceglie il tessuto",
+      "line": "L’Ascendente disegna la linea",
+      "bridge": "Il ponte",
+      "kind": {
+        "same": {
+          "label": "Una voce sola",
+          "text": "Gusto e ingresso dicono la stessa cosa. Ciò che ami è proprio ciò che si vede per primo — l’unico rischio è la divisa.",
+          "bridge": "Rompila una volta: un pezzo dell’elemento opposto, portato in piccolo — un guanto, una scarpa."
+        },
+        "ally": {
+          "label": "Alleati",
+          "text": "Due temperamenti vicini che si alimentano. Facile da vestire: uno guida, l’altro rifinisce.",
+          "bridge": "Lascia a Venere il colore e all’Ascendente il taglio — mai tutti e due forti insieme."
+        },
+        "trine": {
+          "label": "Stesso elemento",
+          "text": "Segni diversi, un solo elemento. L’armonia arriva da sola; il look può diventare troppo liscio.",
+          "bridge": "Aggiungi un bordo duro: una spalla strutturata o un dettaglio in metallo."
+        },
+        "square": {
+          "label": "Attrito",
+          "text": "Ciò che ami e come ti presenti tirano in direzioni diverse. È qui che nasce lo stile personale.",
+          "bridge": "Un outfit ibrido: il tessuto di Venere dentro la silhouette dell’Ascendente — seta sotto una giacca severa, pizzo sotto la pelle."
+        },
+        "opposite": {
+          "label": "Specchio",
+          "text": "Due segni opposti che si guardano. Ognuno ha ciò che manca all’altro.",
+          "bridge": "Dividi il corpo: sopra un segno, sotto l’altro, un solo colore a tenerli insieme."
+        },
+        "odd": {
+          "label": "Due lingue",
+          "text": "I due segni non condividono né elemento né ritmo. Niente si abbina da solo — quindi tutto è una scelta.",
+          "bridge": "Scegli un dettaglio in comune (un metallo, un colore) e ripetilo tre volte nell’outfit."
+        }
+      }
+    },
+    "decans": {
+      "kicker": "Micro-styling",
+      "title": "Tre sfumature di una sola Venere: {sign}",
+      "noDegree": "Il decano dipende dal grado esatto della tua Venere. Calcola il tuo tema per vedere quale dei tre è il tuo.",
+      "yours": "La tua Venere è a {deg}° — decano {n}.",
+      "n": "Decano {n}",
+      "you": "il tuo",
+      "pure": "{sign} · in purezza",
+      "tone": "Sfumatura: {sign}",
+      "d0": "I primi dieci gradi sono il segno nella sua forma pura: i suoi colori, i suoi tessuti, nessun accento esterno.",
+      "d1": "I dieci centrali prendono una sfumatura dal segno successivo dello stesso elemento — il look si scalda o si raffredda di un tono.",
+      "d2": "Gli ultimi dieci prendono la sfumatura del terzo segno dell’elemento: la versione più mescolata e più personale."
+    },
+    "scent": {
+      "kicker": "Astrologia olfattiva",
+      "title": "Il profumo della tua Venere: {sign}",
+      "lead": "Ogni tessuto ha un profumo che gli risponde. Tre note per la tua Venere — portate come si porta un tessuto: vicino, più vicino, sulla pelle.",
+      "top": "Nota di testa",
+      "heart": "Nota di cuore",
+      "base": "Nota di fondo",
+      "fabricKicker": "Tessuto e profumo",
+      "fabricLead": "Come un tessuto si sente sulla pelle suggerisce come dovrebbe profumare.",
+      "onPiece": "Un profumo per questo tessuto: {note}"
+    },
+    "notes": {
+      "saffron": "Zafferano",
+      "pepper": "Pepe rosa",
+      "leather": "Cuoio",
+      "rose": "Rosa",
+      "iris": "Iris",
+      "sandalwood": "Sandalo",
+      "bergamot": "Bergamotto",
+      "neroli": "Neroli",
+      "tea": "Tè nero",
+      "milk": "Latte",
+      "jasmine": "Gelsomino",
+      "musk": "Muschio bianco",
+      "amber": "Ambra",
+      "orange": "Fiori d’arancio",
+      "honey": "Miele",
+      "fig": "Fico",
+      "vetiver": "Vetiver",
+      "lavender": "Lavanda",
+      "violet": "Violetta",
+      "peony": "Peonia",
+      "cashmere": "Legno di cashmere",
+      "oud": "Oud",
+      "incense": "Incenso",
+      "patchouli": "Patchouli",
+      "tobacco": "Tabacco",
+      "cedar": "Cedro",
+      "vanilla": "Vaniglia",
+      "moss": "Muschio di quercia",
+      "aldehydes": "Aldeidi",
+      "ozone": "Ozono",
+      "sea": "Sale marino",
+      "lotus": "Loto",
+      "tuberose": "Tuberosa",
+      "birch": "Catrame di betulla"
+    },
+    "fabrics": {
+      "silk": "Seta",
+      "velvet": "Velluto",
+      "lace": "Pizzo",
+      "leather": "Pelle",
+      "wool": "Lana",
+      "cashmere": "Cashmere",
+      "linen": "Lino",
+      "lame": "Lamé"
+    },
+    "palette": {
+      "kicker": "Astro-armocromia",
+      "title": "Stagione: {season} × Venere: {sign}",
+      "scan": "Scansiona il viso nell’app",
+      "scanned": "Stagione letta dalla tua scansione",
+      "both": "Dove la tua pelle e la tua Venere sono d’accordo",
+      "face": "Il resto della tua stagione",
+      "venus": "I colori della tua Venere",
+      "clash": "Quelli sbiaditi contrastano con il tuo incarnato: portali lontano dal viso — gonna, scarpa, borsa.",
+      "agree": "I colori della tua Venere stanno bene sulla tua stagione: portali vicino al viso.",
+      "shop": "Compra questo elemento",
+      "season": {
+        "spring": "Primavera",
+        "summer": "Estate",
+        "autumn": "Autunno",
+        "winter": "Inverno"
+      },
+      "metal": {
+        "gold": "Metallo: oro giallo, ottone, perle calde.",
+        "silver": "Metallo: argento, oro bianco, acciaio.",
+        "rose": "Metallo: oro rosa, rame, perle rosa."
+      }
+    },
+    "sound": {
+      "kicker": "Colonna sonora dell’elemento",
+      "play": "Ascolta",
+      "stop": "Ferma",
+      "volume": "Volume",
+      "yours": "La tua Venere ({sign}) suona: {el}",
+      "el": {
+        "fire": {
+          "name": "Fuoco",
+          "title": "Ottoni e battito",
+          "text": "Un tamburo basso e una quinta luminosa: la stanza per paillettes, rosso e una camminata che si nota."
+        },
+        "earth": {
+          "name": "Terra",
+          "title": "Archi bassi",
+          "text": "Un bordone lento e radicato: la stanza per lana, pelle e un lungo sguardo allo specchio."
+        },
+        "air": {
+          "name": "Aria",
+          "title": "Vetro e respiro",
+          "text": "Toni alti e leggeri che non si posano mai: la stanza per chiffon, strati e cambi veloci."
+        },
+        "water": {
+          "name": "Acqua",
+          "title": "Marea",
+          "text": "Un’onda che sale e scende: la stanza per seta, velluto e l’ultima ora della sera."
+        }
+      }
+    },
+    "light": {
+      "kicker": "Simulatore di luce",
+      "title": "Giorno, tramonto, sera",
+      "day": "Giorno",
+      "dusk": "Tramonto",
+      "evening": "Sera",
+      "open": "Vedi il capo",
+      "fabric": {
+        "silk": "La seta risponde alla luce come l’acqua: di giorno brilla, a lume di candela diventa liquida.",
+        "velvet": "Il velluto beve la luce: profondo di giorno, quasi nero la sera, con un solo bordo chiaro.",
+        "lace": "Il pizzo è disegnato dalla luce che ha dietro: è la sera a fare il motivo.",
+        "leather": "La pelle tiene un solo riflesso duro che si muove con te.",
+        "lame": "Il lamé si sveglia col buio: ogni lampada diventa una scintilla.",
+        "other": "I tessuti opachi restano sinceri con qualsiasi luce; il colore si fa più profondo verso sera."
+      }
+    },
+    "story": {
+      "kicker": "My Venus DNA",
+      "title": "La tua card per le stories",
+      "lead": "Una card 9:16 con il tuo segno di Venere, la palette, i tessuti e il profumo — pronta per Instagram o TikTok.",
+      "name": "Il tuo nome (facoltativo)",
+      "save": "Salva la card",
+      "redo": "Ridisegna",
+      "fabrics": "Tessuti",
+      "signature": "Capo firma",
+      "scent": "Profumo"
+    },
+    "today": {
+      "metaTitle": "Cosa indossare oggi",
+      "title1": "Cosa indossare",
+      "title2": "oggi",
+      "lead": "La Luna vera di oggi, letta come tessuti e colori — e la carta couture del giorno con tre capi che le rispondono.",
+      "moonIn": "La Luna è in",
+      "phase": {
+        "0": "Luna nuova",
+        "1": "Falce crescente",
+        "2": "Primo quarto",
+        "3": "Gibbosa crescente",
+        "4": "Luna piena",
+        "5": "Gibbosa calante",
+        "6": "Ultimo quarto",
+        "7": "Falce calante"
+      },
+      "moon": {
+        "fire": "Un giorno che vuole farsi vedere: un colore forte, un capo che guida.",
+        "earth": "Un giorno di tatto e di peso: un buon tessuto, un colore quieto, niente da sistemare.",
+        "air": "Un giorno che cambia idea: strati, cose leggere, qualcosa che si può togliere.",
+        "water": "Un giorno dai bordi morbidi: drappeggio, lucentezza, colori che sembrano bagnati."
+      },
+      "fabrics": "Tessuti del giorno",
+      "colours": "Colori del giorno",
+      "piece": "Il capo del giorno",
+      "phaseText": {
+        "waxing": "La Luna cresce: aggiungi — uno strato, un gioiello, un colore.",
+        "full": "Luna piena: si vede tutto. Indossa il capo che tenevi da parte.",
+        "waning": "La Luna cala: togli una cosa prima di uscire."
+      },
+      "cardKicker": "Carta couture del giorno",
+      "cardPieces": "Tre capi per questa carta",
+      "railKicker": "In boutique",
+      "railTitle": "Capi per la Luna di oggi: {sign}",
+      "railHint": "Scorri",
+      "forYou": "Per te",
+      "noChart": "Calcola il tuo tema per vedere come la Luna di oggi incontra la tua Venere.",
+      "toCalc": "Al calcolatore",
+      "mineKicker": "Per la tua Venere: {sign}",
+      "mineWear": "Il tuo capo: {a}. Il tessuto di oggi: {b}.",
+      "mine": {
+        "same": {
+          "title": "La Luna è nel tuo segno",
+          "text": "Oggi il cielo parla la tua lingua ({venus}). Vestiti da te stessa, un tono più forte."
+        },
+        "ally": {
+          "title": "Un giorno facile",
+          "text": "La Luna ({moon}) sostiene la tua Venere ({venus}). Il tuo gusto di sempre funziona — aggiungi un piccolo rischio."
+        },
+        "trine": {
+          "title": "Stesso elemento",
+          "text": "La Luna ({moon}) e la tua Venere ({venus}) condividono l’elemento. Oggi ciò che ami sembra venire da sé."
+        },
+        "square": {
+          "title": "Un giorno di attrito",
+          "text": "La Luna ({moon}) tira contro la tua Venere ({venus}). Tieni il tuo capo firma e prendi in prestito solo il tessuto del giorno."
+        },
+        "opposite": {
+          "title": "Giorno specchio",
+          "text": "La Luna ({moon}) è opposta alla tua Venere ({venus}). Prova quello che non porti mai — su metà del corpo."
+        },
+        "odd": {
+          "title": "Un accento straniero",
+          "text": "La Luna ({moon}) e la tua Venere ({venus}) hanno poco in comune. Basta un dettaglio preso in prestito."
+        }
+      }
+    },
+    "hunt": {
+      "metaTitle": "Caccia al tesoro",
+      "kicker": "Ricerca su richiesta",
+      "title1": "Caccia",
+      "title2": "al tesoro",
+      "lead": "Dicci il capo che stai cercando. Quando la maison lo trova, è prima tuo — per 24 ore, prima che lo veda chiunque altro.",
+      "step1": {
+        "title": "Descrivilo",
+        "text": "Marca, epoca, taglia, budget — tutto quello che sai."
+      },
+      "step2": {
+        "title": "Cerchiamo",
+        "text": "Archivi, guardaroba privati e le fonti della maison."
+      },
+      "step3": {
+        "title": "24 ore di prelazione",
+        "text": "Ricevi tu per prima un’offerta privata. Nessun obbligo di acquisto."
+      },
+      "formTitle": "Il tuo desiderio",
+      "formLead": "Una richiesta per capo. Puoi tenerne aperte fino a dodici.",
+      "what": "Che cosa cerchi?",
+      "whatHint": "es. blazer di velluto nero, anni ’80, spalle importanti",
+      "send": "Invia il desiderio",
+      "priority": "I capi trovati restano riservati a te per 24 ore."
+    },
+    "tradein": {
+      "metaTitle": "Permuta",
+      "kicker": "Archivio circolare",
+      "title1": "Permuta",
+      "title2": "trade-in",
+      "lead": "Restituisci un capo all’archivio e ricevi credito boutique. Valutiamo capi vintage e firmati in buone condizioni.",
+      "step1": {
+        "title": "Descrivi il capo",
+        "text": "Marca, epoca, taglia, condizioni e un link alle foto."
+      },
+      "step2": {
+        "title": "Ti facciamo un’offerta",
+        "text": "Ricevi una proposta in credito boutique, qui in questa pagina."
+      },
+      "step3": {
+        "title": "Spediscilo",
+        "text": "Dopo la tua conferma organizziamo la spedizione; il credito arriva come codice personale."
+      },
+      "formTitle": "Il tuo capo",
+      "formLead": "Una richiesta per capo. Rispondiamo a tutte.",
+      "what": "Che cosa vuoi dare in permuta?",
+      "whatHint": "es. abito sottoveste di seta, anni ’90, taglia S",
+      "send": "Invia la richiesta",
+      "priority": "Una permuta accettata diventa un codice boutique personale."
+    },
+    "requests": {
+      "mine": "Le tue richieste",
+      "none": "Ancora niente di inviato.",
+      "signIn": "Accedi per inviare una richiesta e seguirne lo stato.",
+      "join": "Accedi",
+      "sent": "Inviata. La maison ti risponderà qui.",
+      "error": "Invio non riuscito. Riprova.",
+      "tooMany": "Hai già dodici richieste aperte. Prima chiudine una.",
+      "withdraw": "Ritira",
+      "field": {
+        "maker": "Marca / stilista",
+        "era": "Epoca",
+        "size": "Taglia",
+        "budget": "Budget (PLN)",
+        "condition": "Condizioni",
+        "link": "Link alle foto",
+        "note": "Note"
+      },
+      "status": {
+        "open": "Aperta",
+        "found": "Trovato — tuo per 24 h",
+        "offered": "Offerta inviata",
+        "accepted": "Accettata",
+        "declined": "Rifiutata",
+        "closed": "Chiusa"
+      }
+    },
+    "certificate": {
+      "kicker": "Certificato digitale",
+      "qr": "Scansiona per verificare",
+      "maker": "Marca",
+      "origin": "Provenienza",
+      "era": "Epoca",
+      "fabric": "Tessuto",
+      "colour": "Colore",
+      "condition": "Condizioni",
+      "size": "Taglia",
+      "care": "Cura",
+      "signature": "Firma astrale",
+      "venusIn": "Venere: {sign}",
+      "noSign": "—",
+      "careText": {
+        "silk": "Lavaggio a secco o a mano in acqua fredda; asciugare in piano lontano dal sole; stirare al rovescio.",
+        "velvet": "Mai stirare: vapore dall’interno. Conservare appeso, non piegato.",
+        "lace": "Lavare a mano in un sacchetto a rete; asciugare in piano; tenere lontano da ganci e gioielli.",
+        "leather": "Pulire con un panno umido; nutrire con balsamo per pelle due volte l’anno; mai sul termosifone.",
+        "wool": "Arieggiare dopo l’uso; lavaggio a mano in acqua fredda o a secco; conservare con il cedro.",
+        "other": "Segui l’etichetta; nel dubbio, acqua fredda e asciugatura in piano."
+      },
+      "about": "Questo certificato appartiene a un solo capo venduto da House of Venus. Mostra la storia del capo — mai chi l’ha comprato né il prezzo.",
+      "all": "Tutti i miei certificati",
+      "mine": "I miei certificati",
+      "mineLead": "Ogni capo che hai comprato ha la sua scheda: storia, epoca, cura del tessuto e firma astrale. Ognuna si apre con il QR.",
+      "empty": "I certificati compaiono qui dopo il tuo primo ordine pagato.",
+      "open": "Apri il certificato"
+    },
+    "measures": {
+      "kicker": "Gemello sartoriale",
+      "piece": "Capo",
+      "you": "Tu",
+      "save": "Salva le mie misure",
+      "edit": "Modifica le mie misure",
+      "privacy": "Le tue misure restano nel tuo profilo e non vengono mai mostrate ad altri.",
+      "line": {
+        "bust": "Seno",
+        "waist": "Vita",
+        "hips": "Fianchi",
+        "shoulders": "Spalle"
+      },
+      "fit": {
+        "tight": "troppo stretto",
+        "close": "aderente",
+        "easy": "comodo",
+        "loose": "largo"
+      },
+      "verdict": {
+        "twin": "Ti sta",
+        "tailor": "Ti sta con un ritocco",
+        "no": "Troppo piccolo"
+      }
+    },
+    "birthday": {
+      "kicker": "Capsula ritorno solare",
+      "guestTitle": "Un codice privato nel mese del tuo compleanno",
+      "guestText": "Accedi e aggiungi la data di nascita: quando il Sole torna sul tuo grado, la maison apre una selezione privata e un codice personale.",
+      "join": "Accedi",
+      "title": "Buon ritorno solare",
+      "text": "Il tuo codice personale: −{percent}% su un ordine, valido fino al {date}.",
+      "copy": "Copia il codice",
+      "copied": "Copiato",
+      "forSun": "Per il tuo Sole: {sign}",
+      "forVenus": "Per la tua Venere: {sign}",
+      "waitTitle": "Il tuo ritorno solare si apre tra {n, plural, =0 {meno di un mese} one {# mese} other {# mesi}}",
+      "waitText": "Nel mese del tuo compleanno qui ti aspettano una selezione privata e un codice personale.",
+      "noDateTitle": "Aggiungi la data di nascita",
+      "noDateText": "Ci serve la tua data di nascita per aprire la capsula nel mese giusto.",
+      "addDate": "Al mio profilo astrale"
+    },
+    "club": {
+      "kicker": "Club «I 4 Elementi»",
+      "title": "Il tuo club degli elementi",
+      "lead": "Ogni capo che compri appartiene a un elemento. Collezionali e sali i livelli della maison.",
+      "signIn": "Accedi per vedere il tuo livello nel club.",
+      "login": "Accedi",
+      "pieces": "{n, plural, one {# capo} other {# capi}}",
+      "touched": "{n} elementi su 4",
+      "next": "{n, plural, one {# capo} other {# capi}} al prossimo livello",
+      "balanced": "Tutti e quattro gli elementi — il tuo guardaroba è in equilibrio.",
+      "feed": "Nutri l’elemento che manca",
+      "from": "da {n, plural, one {# capo} other {# capi}}",
+      "tier": {
+        "0": {
+          "name": "Ospite",
+          "perk": "Il primo capo apre il club."
+        },
+        "1": {
+          "name": "Iniziata",
+          "perk": "Il tuo elemento compare sulla mappa e iniziano i tuoi certificati."
+        },
+        "2": {
+          "name": "Collezionista",
+          "perk": "I desideri delle collezioniste nella caccia al tesoro vengono letti per primi."
+        },
+        "3": {
+          "name": "Musa",
+          "perk": "Una selezione personale della maison, su richiesta."
+        },
+        "4": {
+          "name": "Cerchio di Venere",
+          "perk": "Uno sguardo in anteprima sui pezzi unici, prima che siano pubblici."
+        }
+      },
+      "el": {
+        "fire": "Fuoco",
+        "earth": "Terra",
+        "air": "Aria",
+        "water": "Acqua"
+      },
+      "elText": {
+        "fire": "Rossi, metalli, pezzi d’effetto.",
+        "earth": "Pelle, lana, sartoria.",
+        "air": "Chiffon, stampe, strati leggeri.",
+        "water": "Seta, velluto, pizzo."
+      }
+    },
+    "cards": {
+      "kicker": "Venus Lab",
+      "title": "Gli esperimenti della maison",
+      "wardrobe": {
+        "title": "Guardaroba astrale",
+        "text": "Venere, Ascendente, Luna e Marte — ognuno veste una parte diversa di te."
+      },
+      "today": {
+        "title": "Cosa indossare oggi",
+        "text": "La Luna vera di oggi, letta come tessuti e colori."
+      },
+      "datenight": {
+        "title": "Date night",
+        "text": "Due segni di Venere, due look da sera che si rispondono."
+      },
+      "hunt": {
+        "title": "Caccia al tesoro",
+        "text": "Chiedi un capo. Trovato, è prima tuo per 24 ore."
+      },
+      "tradein": {
+        "title": "Permuta",
+        "text": "Restituisci un capo all’archivio in cambio di credito boutique."
+      },
+      "club": {
+        "title": "Club «I 4 Elementi»",
+        "text": "Colleziona gli elementi, sali i livelli della maison."
+      },
+      "certificate": {
+        "title": "Certificati",
+        "text": "La scheda digitale di ogni tuo capo, con QR."
+      },
+      "open": "Apri"
     }
   }
 }

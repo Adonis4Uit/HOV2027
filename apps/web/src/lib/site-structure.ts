@@ -4,7 +4,7 @@ import type { IconName } from "@/components/icons/Icon";
 export type L = "pl" | "en" | "it";
 export type Label = Partial<Record<L, string>>;
 /** `children`: a sub-menu that opens under the entry on hover (computer); the phone menu lists them as ordinary entries after it. */
-export type NavItem = { href: string; key?: string; label?: Label; icon?: IconName; visible: boolean; shopOnly?: boolean; children?: NavItem[] };
+export type NavItem = { href: string; key?: string; label?: Label; icon?: IconName; /** The owner's own icon (a picture in Storage); it wins over `icon`. */ iconUrl?: string; visible: boolean; shopOnly?: boolean; children?: NavItem[] };
 export type FooterCol = { key?: string; title?: Label; links: NavItem[]; visible: boolean; shopOnly?: boolean };
 export type PaymentMethod = { name: string; image?: string; visible: boolean };
 

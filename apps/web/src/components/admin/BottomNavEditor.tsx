@@ -4,8 +4,11 @@ import { useRouter } from "@/i18n/navigation";
 import { setSetting } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
 import type { BottomNav } from "@/lib/settings";
+import { IconUpload } from "./IconUpload";
 import { useToast } from "./Toaster";
 import { btnPrimary, Card } from "./ui";
+
+const ICONS = ["star", "venus", "tarot", "matrix", "plus", "reading", "shop", "bag", "account", "heart", "moon", "sun", "gift", "calculator", "numerology", "atelier", "journal", "users", "search", "eye"];
 
 const L = {
   it: { title: "Menu in basso (telefono)", lead: "Le schede della barra in fondo allo schermo: ordine e quali mostrare. Una scheda sparisce da sola se la sua sezione è spenta (lo shop, per esempio).", save: "Salva il menu", up: "Su", down: "Giù", tabs: { today: "Oggi (home)", venus: "Venere", oracle: "Oracolo", extra: "Extra (camerino 3D, scanner, app)", readings: "Letture", shop: "Negozio", profile: "Profilo" } },
@@ -26,9 +29,14 @@ export function BottomNavEditor({ initial, locale, savedLabel, errorLabel }: { i
       <p className="text-sm leading-relaxed text-black/60 dark:text-white/60">{t.lead}</p>
       <ul className="mt-4 divide-y divide-black/5 dark:divide-white/10">
         {list.map((x, i) => (
-          <li key={x.key} className="flex items-center gap-3 py-2.5">
+          <li key={x.key} className="flex flex-wrap items-center gap-2 py-2.5 sm:gap-3">
             <span className="w-6 text-center font-mono text-xs text-black/40 dark:text-white/40">{i + 1}</span>
             <span className={cn("min-w-0 flex-1 truncate text-sm font-medium", !x.on && "opacity-40")}>{t.tabs[x.key]}</span>
+            <select aria-label="icon" value={x.icon ?? ""} onChange={(e) => setList((l) => l.map((y) => (y.key === x.key ? { ...y, icon: e.target.value || undefined } : y)))} className="h-10 w-28 rounded-md border border-black/10 bg-transparent px-2 text-xs dark:border-white/15">
+              <option value="">—</option>
+              {ICONS.map((i) => <option key={i} value={i}>{i}</option>)}
+            </select>
+            <IconUpload value={x.iconUrl} onChange={(iconUrl) => setList((l) => l.map((y) => (y.key === x.key ? { ...y, iconUrl } : y)))} locale={locale} />
             <button type="button" aria-label={t.up} disabled={i === 0} onClick={() => move(i, i - 1)} className="h-10 w-10 rounded-md border border-black/10 disabled:opacity-30 dark:border-white/15">↑</button>
             <button type="button" aria-label={t.down} disabled={i === list.length - 1} onClick={() => move(i, i + 1)} className="h-10 w-10 rounded-md border border-black/10 disabled:opacity-30 dark:border-white/15">↓</button>
             <button type="button" role="switch" aria-checked={x.on} onClick={() => setList((l) => l.map((y) => (y.key === x.key ? { ...y, on: !y.on } : y)))} className={cn("relative h-6 w-11 shrink-0 rounded-full transition-colors", x.on ? "bg-[#B08D57]" : "bg-black/15 dark:bg-white/20")}>

@@ -22,15 +22,15 @@ export function BirthSetup() {
     });
   };
   return (
-    <div className="rounded-3xl border border-[#C9A46A]/30 bg-white/[0.04] p-6 backdrop-blur">
-      <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("kicker")}</p>
+    <div className="rounded-3xl border border-[color:var(--app-gold)]/30 bg-white/[0.04] p-6 backdrop-blur">
+      <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
       <p className="mt-2 font-display text-2xl leading-snug">{t("title")}</p>
-      <p className="mt-2 text-sm text-[#EDE6DA]/65">{t("lead")}</p>
+      <p className="mt-2 text-sm text-[color:var(--app-ink)]/65">{t("lead")}</p>
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-        <input type="date" min="1900-01-01" max={new Date().toISOString().slice(0, 10)} value={date} onChange={(e) => setDate(e.target.value)} className="h-12 flex-1 rounded-xl border border-white/15 bg-black/30 px-4 text-lg [color-scheme:dark] focus:border-[#C9A46A] focus:outline-none" />
-        <button type="button" onClick={save} disabled={pending || !date} className="h-12 rounded-xl bg-[linear-gradient(135deg,#E3C27E,#B98A3E)] px-6 text-[11px] font-medium tracking-[0.24em] text-[#1A0410] uppercase disabled:opacity-40">{pending ? "…" : t("cta")}</button>
+        <input type="date" min="1900-01-01" max={new Date().toISOString().slice(0, 10)} value={date} onChange={(e) => setDate(e.target.value)} className="h-12 flex-1 rounded-xl border border-white/15 bg-black/30 px-4 text-lg [color-scheme:dark] focus:border-[color:var(--app-gold)] focus:outline-none" />
+        <button type="button" onClick={save} disabled={pending || !date} className="h-12 rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-6 text-[11px] font-medium tracking-[0.24em] text-[#1A0410] uppercase disabled:opacity-40">{pending ? "…" : t("cta")}</button>
       </div>
-      <p className="mt-3 text-xs text-[#EDE6DA]/45">{user ? t("savedProfile") : t("savedBrowser")}</p>
+      <p className="mt-3 text-xs text-[color:var(--app-ink)]/45">{user ? t("savedProfile") : t("savedBrowser")}</p>
     </div>
   );
 }

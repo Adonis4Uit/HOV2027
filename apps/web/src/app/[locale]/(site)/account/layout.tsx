@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AccountNav } from "@/components/account/AccountNav";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { redirect } from "@/i18n/navigation";
+import { getSettings } from "@/lib/settings";
 import { getSession } from "@/lib/supabase/server";
 import type { Sign } from "@hov/astro/zodiac";
 
@@ -14,6 +15,8 @@ export default async function AccountLayout({ children, params }: { children: Re
   const { user, profile } = await getSession();
   if (!user) return redirect({ href: "/login?next=/account", locale });
   const t = await getTranslations("Account");
+  const lab = (await getSettings()).lab;
+  const hide = [!lab.certificate && "certificates", !lab.club && "club"].filter(Boolean) as string[];
   const ts = await getTranslations("SignsIn");
   const first = (profile?.full_name ?? user.email ?? "").split(" ")[0];
   const venus = profile?.venus_sign as Sign | null;
@@ -37,7 +40,7 @@ export default async function AccountLayout({ children, params }: { children: Re
       </header>
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[240px_1fr] lg:gap-16">
         <aside className="lg:sticky lg:top-[calc(var(--hov-header-h)+2rem)] lg:self-start">
-          <AccountNav />
+          <AccountNav hide={hide} />
         </aside>
         <div className="min-w-0 pb-10">{children}</div>
       </div>

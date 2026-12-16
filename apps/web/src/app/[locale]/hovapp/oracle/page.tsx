@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { OracleTarot } from "@/components/hovapp/OracleTarot";
-import { AppMatrix } from "@/components/hovapp/AppMatrix";
+import { AppTarot } from "@/components/hovapp/AppUnlocks";
+import { AppMatrixChapters } from "@/components/hovapp/AppMatrixChapters";
 import { NumerologyExperience } from "@/components/matrix/NumerologyExperience";
 import { YesNo } from "@/components/tarot/TarotExtras";
 import { signNames } from "@/lib/i18n-helpers";
@@ -17,20 +17,20 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
   return (
     <div className="space-y-10">
       <header className="text-center">
-        <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("kicker")}</p>
+        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
         <h1 className="mt-2 font-display text-[clamp(2.4rem,8vw,3.6rem)] leading-[0.95]">{t("title")}</h1>
       </header>
-      <nav className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-30 -mx-5 flex gap-2 overflow-x-auto bg-[#0A0710]/80 px-5 py-3 backdrop-blur [scrollbar-width:none]">
-        {parts.map((k) => <a key={k} href={`#${k}`} className="shrink-0 rounded-full border border-white/15 px-4 py-2 text-[10px] tracking-[0.2em] uppercase hover:border-[#C9A46A]">{t(`nav.${k}`)}</a>)}
+      <nav className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-30 -mx-5 flex gap-2 overflow-x-auto bg-[color:var(--app-bg)]/80 px-5 py-3 backdrop-blur [scrollbar-width:none]">
+        {parts.map((k) => <a key={k} href={`#${k}`} className="shrink-0 rounded-full border border-white/15 px-4 py-2 text-[10px] tracking-[0.2em] uppercase hover:border-[color:var(--app-gold)]">{t(`nav.${k}`)}</a>)}
       </nav>
       <section id="tarot" className="scroll-mt-32">
         <h2 className="mb-4 font-display text-3xl">{t("nav.tarot")}</h2>
-        <OracleTarot signs={signs} />
+        <AppTarot signs={signs} cost={settings.appPlans.costs.tarot} />
       </section>
       <section id="yesno" className="scroll-mt-32"><YesNo cover={ui["decor.pendulum"]} /></section>
       <section id="matrix" className="scroll-mt-32">
         <h2 className="mb-4 font-display text-3xl">{t("nav.matrix")}</h2>
-        <Suspense><AppMatrix cost={settings.appPlans.costs.matrix} /></Suspense>
+        <AppMatrixChapters cost={settings.appPlans.costs.matrix} />
       </section>
       <section id="numbers" className="scroll-mt-32">
         <h2 className="mb-4 font-display text-3xl">{t("nav.numbers")}</h2>

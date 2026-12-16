@@ -64,7 +64,7 @@ function Flip({ a, back, flipped, lang, onOpen, delay = 0, ratio = 2 / 3, classi
  * A full reading: choose the deck and the spread, shuffle, pick face-down cards from a fan,
  * reveal them one by one, then read the cards together as a look, with a way into the shop.
  */
-export function TarotReading({ onOpen, signs }: { onOpen: (a: Arcanum) => void; signs: Record<string, string> }) {
+export function TarotReading({ onOpen, signs, gate }: { onOpen: (a: Arcanum) => void; signs: Record<string, string>; /** Asked before a spread is dealt (the app charges credits for the large one). */ gate?: (spread: "one" | "three" | "five") => Promise<boolean> }) {
   const t = useTranslations("Tarot");
   const lang = pickLang(useLocale());
   const { arcana, decks, deck, setDeck } = useOracle();
@@ -78,7 +78,8 @@ export function TarotReading({ onOpen, signs }: { onOpen: (a: Arcanum) => void; 
   const positions = t.raw(`positions.${spread}`) as string[];
   const cards = picked.map((i) => arcana[i]!);
 
-  const start = () => {
+  const start = async () => {
+    if (gate && !(await gate(spread))) return;
     setPicked([]);
     setRevealed(0);
     setPhase("shuffling");

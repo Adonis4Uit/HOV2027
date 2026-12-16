@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useRef, useState, useTransition } from "react";
 import { Icon, type IconName } from "@/components/icons/Icon";
+import { IconUpload } from "./IconUpload";
 import { Link } from "@/i18n/navigation";
 import { setSetting } from "@/lib/actions/admin";
 import type { AdminDict } from "@/lib/admin-i18n";
@@ -13,7 +14,7 @@ import { btnGhost, btnPrimary, Card, inputClass } from "./ui";
 const LANGS: L[] = ["pl", "en", "it"];
 type Defaults = { nav: Record<string, Record<L, string>>; footer: Record<string, Record<L, string>> };
 type Tab = "nav" | "footer" | "pay" | "hero" | "more";
-const ICONS: IconName[] = ["shop", "venus", "matrix", "drops", "atelier", "journal", "calculator", "numerology", "tarot", "reading", "account", "star", "heart", "gift", "globe", "moon", "sun"];
+const ICONS: IconName[] = ["shop", "venus", "matrix", "drops", "atelier", "journal", "calculator", "numerology", "tarot", "reading", "account", "star", "heart", "gift", "globe", "moon", "sun", "plus", "social", "users", "search", "eye", "bag", "mail", "lock", "shield"];
 
 const move = <T,>(arr: T[], i: number, j: number) => {
   if (j < 0 || j >= arr.length) return arr;
@@ -140,7 +141,7 @@ function LabelInputs({ value, placeholder, onChange }: { value?: Partial<Record<
   );
 }
 
-function ItemFields({ item, set, defaults, d, withIcon }: { item: NavItem; set: (v: NavItem) => void; defaults: Record<string, Record<L, string>>; d: AdminDict; withIcon?: boolean }) {
+function ItemFields({ item, set, defaults, d, withIcon, locale }: { item: NavItem; set: (v: NavItem) => void; defaults: Record<string, Record<L, string>>; d: AdminDict; withIcon?: boolean; locale?: string }) {
   const t = d.siteEd;
   return (
     <div className="space-y-2">
@@ -153,6 +154,7 @@ function ItemFields({ item, set, defaults, d, withIcon }: { item: NavItem; set: 
             {ICONS.map((i) => <option key={i} value={i}>{i}</option>)}
           </select>
         )}
+        {withIcon && <IconUpload value={item.iconUrl} onChange={(iconUrl) => set({ ...item, iconUrl })} locale={locale} />}
         <label className="flex items-center gap-1.5 text-xs"><input type="checkbox" checked={item.visible !== false} onChange={(e) => set({ ...item, visible: e.target.checked })} className="accent-[#B08D57]" /> {t.visible}</label>
         <label className="flex items-center gap-1.5 text-xs"><input type="checkbox" checked={!!item.shopOnly} onChange={(e) => set({ ...item, shopOnly: e.target.checked })} className="accent-[#B08D57]" /> {t.shopOnly}</label>
       </div>
@@ -175,13 +177,13 @@ function ItemsEditor({ title, items: init, fallback, defaults, d, pending, onSav
       <div className="space-y-2">
         {items.map((it, i) => (
           <Row key={i} first={i === 0} last={i === items.length - 1} onUp={() => setItems(move(items, i, i - 1))} onDown={() => setItems(move(items, i, i + 1))} onRemove={() => setItems(items.filter((_, k) => k !== i))}>
-            <ItemFields item={it} set={(v) => setItems(items.map((x, k) => (k === i ? v : x)))} defaults={defaults} d={d} withIcon={withIcon} />
+            <ItemFields item={it} set={(v) => setItems(items.map((x, k) => (k === i ? v : x)))} defaults={defaults} d={d} withIcon={withIcon} locale={locale} />
             {nested && (
               <div className="mt-3 space-y-2 border-l-2 border-[#B08D57]/40 pl-3">
                 {(it.children ?? []).length > 0 && <p className="text-[10px] font-semibold tracking-[0.16em] text-black/45 uppercase dark:text-white/45">{ts.title}</p>}
                 {(it.children ?? []).map((c, j, all) => (
                   <Row key={j} first={j === 0} last={j === all.length - 1} onUp={() => setKids(i, move(all, j, j - 1))} onDown={() => setKids(i, move(all, j, j + 1))} onRemove={() => setKids(i, all.filter((_, k) => k !== j))}>
-                    <ItemFields item={c} set={(v) => setKids(i, all.map((x, k) => (k === j ? v : x)))} defaults={defaults} d={d} withIcon={withIcon} />
+                    <ItemFields item={c} set={(v) => setKids(i, all.map((x, k) => (k === j ? v : x)))} defaults={defaults} d={d} withIcon={withIcon} locale={locale} />
                   </Row>
                 ))}
                 <button type="button" onClick={() => setKids(i, [...(it.children ?? []), { href: "/", label: {}, visible: true }])} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-dashed border-black/20 px-3 text-xs text-black/60 hover:border-black/40 hover:text-black dark:border-white/20 dark:text-white/60"><Icon name="plus" className="h-3.5 w-3.5" /> {ts.add}</button>

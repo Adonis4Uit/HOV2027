@@ -3,7 +3,7 @@ import { createContext, useContext } from "react";
 import type { Sections, ZodiacStyle } from "@/lib/sections";
 
 /** Display switches from the dashboard that client components need (sign style, sections, mobile nav). */
-export type SiteUi = { zodiacStyle: ZodiacStyle; sections: Sections | null; mobileNav: "bar" | "menu" | "choice"; emblems?: Record<string, string>; planets?: Record<string, string>; media?: Record<string, string>; /** Where the HOV APP is linked from (Admin › HOV APP). */ hovApp?: { menu: boolean; account: boolean }; /** Sign-in providers switched on in the dashboard. */ oauth?: { google: boolean; facebook: boolean; apple: boolean }; /** Tabs of the phone bar, in order (only those switched on). */ bottomNav?: string[] };
+export type SiteUi = { zodiacStyle: ZodiacStyle; sections: Sections | null; mobileNav: "bar" | "menu" | "choice"; emblems?: Record<string, string>; planets?: Record<string, string>; media?: Record<string, string>; /** Where the HOV APP is linked from (Admin › HOV APP). */ hovApp?: { menu: boolean; account: boolean }; /** Sign-in providers switched on in the dashboard. */ oauth?: { google: boolean; facebook: boolean; apple: boolean }; /** Tabs of the phone bar, in order (only those switched on). */ bottomNav?: string[]; /** Icons the owner chose for the tabs of the phone bar. */ bottomIcons?: Record<string, { icon?: string; iconUrl?: string }> };
 const Ctx = createContext<SiteUi>({ zodiacStyle: "line", sections: null, mobileNav: "choice" });
 export const useSiteUi = () => useContext(Ctx);
 

@@ -2,6 +2,7 @@
 import { useLocale } from "next-intl";
 import { useEffect, useState } from "react";
 import { Icon, type IconName } from "@/components/icons/Icon";
+import { NavIcon } from "@/components/icons/NavIcon";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import type { FloatDock as Dock } from "@/lib/settings";
@@ -80,7 +81,7 @@ export function FloatDock({ dock, labels }: { dock: Dock; labels: { top: string;
                 >
                   <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_32%_28%,#F3E3BC,#C9A46A_40%,#6E2340_100%)] shadow-[0_10px_24px_-8px_rgba(110,35,64,0.7),inset_0_-5px_10px_rgba(0,0,0,0.25)] transition-transform duration-500 group-hover:scale-110" />
                   <span className="absolute inset-[3px] rounded-full border border-white/25" />
-                  <Icon name={(it.icon as IconName) || "star"} className="relative h-4 w-4 text-[#0C0B0D]" />
+                  <NavIcon name={/^https?:/.test(it.icon) ? undefined : it.icon || "star"} url={/^https?:/.test(it.icon) ? it.icon : undefined} className="relative h-4 w-4 text-[#0C0B0D]" />
                   <span
                     className={cn("pointer-events-none absolute top-1/2 right-[calc(100%+8px)] -translate-y-1/2 rounded-full bg-[#0C0B0D]/90 px-2.5 py-[3px] text-[8.5px] tracking-[0.16em] whitespace-nowrap text-[#EDE6DA] uppercase shadow-lg backdrop-blur transition-all duration-500", open ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0")}
                     style={{ transitionDelay: open ? `${180 + i * 50}ms` : "0ms" }}

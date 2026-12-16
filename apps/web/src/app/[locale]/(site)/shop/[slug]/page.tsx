@@ -21,6 +21,8 @@ import { ProductReviews } from "@/components/salon/ProductReviews";
 import { BackLink } from "@/components/ui/BackLink";
 import { RecentlyViewed, TrackView } from "@/components/shop/Recent";
 import { SizeGuide } from "@/components/shop/SizeGuide";
+import { MeasureMatch } from "@/components/lab/LabAccount";
+import { FabricScent } from "@/components/lab/LabSenses";
 import { ShareButton } from "@/components/ui/ShareButton";
 
 export const revalidate = 60;
@@ -49,7 +51,9 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const labels = await productCardLabels();
   const pln = priceFormatter(locale, "PLN");
   const eur = priceFormatter(locale, "EUR");
-  const houseMail = (await getSettings()).contact.email;
+  const siteSettings = await getSettings();
+  const houseMail = siteSettings.contact.email;
+  const lab = siteSettings.lab;
   const sign = p.venus[0]!;
   const image = productImage(p);
   const credit = typeof image === "string" ? undefined : PRODUCT_CREDITS[p.slug];
@@ -181,6 +185,12 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
                 </a>
               )}
             </div>
+            {(lab.measures || lab.scent) && (
+              <div className="mt-6 space-y-3">
+                {lab.measures && <MeasureMatch measurements={p.measurements} />}
+                {lab.scent && <FabricScent fabric={p.fabric} />}
+              </div>
+            )}
             <TrackView item={{ slug: p.slug, title: p.title, image: typeof image === "string" ? image : (image?.src ?? null), price: pln.format(p.price) }} />
 
             <dl className="mt-10 border-t border-hairline">

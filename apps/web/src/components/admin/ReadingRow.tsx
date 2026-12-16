@@ -2,10 +2,10 @@
 import { useState, useTransition } from "react";
 import { StatusBadge } from "@/components/account/ui";
 import { useRouter } from "@/i18n/navigation";
-import { updateReading } from "@/lib/actions/admin";
+import { resendMail, updateReading } from "@/lib/actions/admin";
 import { btnGhost, btnPrimary, textareaClass } from "./ui";
 
-export function ReadingRow({ r, d }: { r: { id: string; number: number; kind: string; status: string; price: string; email: string; name: string; subject: string; date: string; note: string }; d: { kinds: Record<string, string>; status: Record<string, string>; markPaid: string; markCancelled: string; note: string; save: string; saved: string } }) {
+export function ReadingRow({ r, d }: { r: { test?: boolean; id: string; number: number; kind: string; status: string; price: string; email: string; name: string; subject: string; date: string; note: string }; d: { kinds: Record<string, string>; status: Record<string, string>; markPaid: string; markCancelled: string; note: string; save: string; saved: string } }) {
   const [note, setNote] = useState(r.note);
   const [open, setOpen] = useState(false);
   const [msg, setMsg] = useState("");
@@ -20,7 +20,7 @@ export function ReadingRow({ r, d }: { r: { id: string; number: number; kind: st
   return (
     <li className="p-4">
       <div className="flex flex-wrap items-center gap-4">
-        <p className="w-16 font-mono text-sm">#{r.number}</p>
+        <p className="w-16 font-mono text-sm">#{r.number}{r.test && <span className="mt-0.5 block w-fit rounded bg-amber-400/25 px-1.5 py-0.5 font-sans text-[9px] font-semibold tracking-[0.12em] text-amber-700 uppercase dark:text-amber-300">Test</span>}</p>
         <div className="min-w-[200px] flex-1">
           <p className="font-medium">{d.kinds[r.kind]}</p>
           <p className="text-xs text-black/50 dark:text-white/50">{r.name || r.email} · {r.subject} · {r.date}</p>
@@ -30,6 +30,7 @@ export function ReadingRow({ r, d }: { r: { id: string; number: number; kind: st
         <div className="flex gap-2">
           {r.status === "pending" && <button type="button" disabled={pending} onClick={() => act({ status: "paid" })} className={btnPrimary}>{d.markPaid}</button>}
           {r.status === "pending" && <button type="button" disabled={pending} onClick={() => act({ status: "cancelled" })} className={btnGhost}>{d.markCancelled}</button>}
+          <button type="button" disabled={pending} title="e-mail" aria-label="e-mail" onClick={() => start(async () => { const res = await resendMail(r.status === "paid" ? "reading_ready" : "reading_received", r.id); setMsg(res.ok ? "✉ ✓" : res.error); })} className={btnGhost}>✉</button>
           <button type="button" onClick={() => setOpen(!open)} className={btnGhost}>✎</button>
         </div>
       </div>

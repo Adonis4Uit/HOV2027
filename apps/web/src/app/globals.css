@@ -309,3 +309,24 @@ html[data-bottombar] .hov-dock { bottom: calc(5rem + env(safe-area-inset-bottom)
   0%, 70% { opacity: 0.45; }
   100% { opacity: 0; }
 }
+
+/* ——— HOV app skins (Admin › HOV APP › Look). Colours are space-separated where an opacity is added in the class. ——— */
+[data-app-skin] { --app-bg: #0A0710; --app-panel: #140D1A; --app-ink: #EDE6DA; --app-gold: #C9A46A; --app-glow: #FFE2A8; --app-rose: #E7B6D9; --app-tint: 122 30 78; --app-tint2: 70 20 90; --app-tint3: 110 35 64; --app-deep: 20 10 26; --app-halo: 196 80 150; --app-orb1: #E39BCB; --app-orb2: #7A1E4E; --app-orb3: #2A0B1D; --app-btn1: #E3C27E; --app-btn2: #B98A3E; transition: background-color .6s ease, color .6s ease; }
+[data-app-skin="midnight"] { --app-bg: #060A14; --app-panel: #0D1422; --app-ink: #E6ECF5; --app-gold: #A9C1E8; --app-glow: #DCEBFF; --app-rose: #B6C8E7; --app-tint: 28 52 110; --app-tint2: 20 30 90; --app-tint3: 35 64 110; --app-deep: 8 12 26; --app-halo: 90 140 220; --app-orb1: #CFE0FF; --app-orb2: #27468F; --app-orb3: #0A1330; --app-btn1: #DCE8FB; --app-btn2: #8FA9D6; --hov-bg: #070B14; --hov-surface: #111A2B; --hov-ink: #E6ECF5; --hov-muted: #8E9BB3; --hov-hairline: #22304A; --hov-gold: #A9C1E8; --hov-plum: #3B4F86; }
+[data-app-skin="emerald"] { --app-bg: #06100B; --app-panel: #0D1A13; --app-ink: #EAE6D6; --app-gold: #D4B26A; --app-glow: #FFE9B0; --app-rose: #BFE3CB; --app-tint: 20 96 63; --app-tint2: 12 60 70; --app-tint3: 60 90 40; --app-deep: 8 20 14; --app-halo: 60 170 110; --app-orb1: #C9F2D6; --app-orb2: #14603F; --app-orb3: #062014; --app-btn1: #EBCB84; --app-btn2: #B88F42; --hov-bg: #07110C; --hov-surface: #10201A; --hov-ink: #EAE6D6; --hov-muted: #93A398; --hov-hairline: #20342A; --hov-gold: #D4B26A; --hov-plum: #1F6B4A; }
+[data-app-skin="rosegold"] { --app-bg: #140A0D; --app-panel: #1E1014; --app-ink: #F3E6E1; --app-gold: #E3A999; --app-glow: #FFDCD0; --app-rose: #F0BFC4; --app-tint: 140 63 78; --app-tint2: 110 50 90; --app-tint3: 150 80 70; --app-deep: 28 12 16; --app-halo: 230 130 140; --app-orb1: #FFD9D2; --app-orb2: #A4505F; --app-orb3: #3A141C; --app-btn1: #F6C9BC; --app-btn2: #CC8475; --hov-bg: #150B0E; --hov-surface: #22141A; --hov-ink: #F3E6E1; --hov-muted: #A8939A; --hov-hairline: #3A252C; --hov-gold: #E3A999; --hov-plum: #8C3F4E; }
+[data-app-skin="obsidian"] { --app-bg: #070707; --app-panel: #121110; --app-ink: #EFEAE0; --app-gold: #D6B46E; --app-glow: #FFE6AE; --app-rose: #D9CDB8; --app-tint: 58 50 38; --app-tint2: 40 38 34; --app-tint3: 70 56 30; --app-deep: 12 12 11; --app-halo: 214 180 110; --app-orb1: #FFF0C9; --app-orb2: #8C6E32; --app-orb3: #1C160A; --app-btn1: #EDCF8C; --app-btn2: #B48A3C; --hov-bg: #080808; --hov-surface: #151413; --hov-ink: #EFEAE0; --hov-muted: #9A948A; --hov-hairline: #2A2825; --hov-gold: #D6B46E; --hov-plum: #5A4A2C; }
+[data-app-skin="aurora"] { --app-bg: #050F10; --app-panel: #0B1A1C; --app-ink: #E3F1EE; --app-gold: #8FE3CF; --app-glow: #D5FFF4; --app-rose: #C7B6F2; --app-tint: 20 96 100; --app-tint2: 91 63 166; --app-tint3: 30 110 80; --app-deep: 6 18 22; --app-halo: 120 220 200; --app-orb1: #D8FFF6; --app-orb2: #2C8C86; --app-orb3: #1A1240; --app-btn1: #B9F3E4; --app-btn2: #5FC2AC; --hov-bg: #061011; --hov-surface: #0F2022; --hov-ink: #E3F1EE; --hov-muted: #8BA6A3; --hov-hairline: #1D3437; --hov-gold: #8FE3CF; --hov-plum: #5B3FA6; }
+
+/* Scanners: a band of light that sweeps the picture; the fitting-room curtains. */
+@keyframes hov-scanline { 0% { top: -18%; opacity: 0; } 12%, 88% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes hov-curtain-l { 0%, 28% { transform: translateX(0) skewX(0); } 100% { transform: translateX(-104%) skewX(4deg); } }
+@keyframes hov-curtain-r { 0%, 28% { transform: translateX(0) skewX(0); } 100% { transform: translateX(104%) skewX(-4deg); } }
+@keyframes hov-curtain-sway { 0%, 100% { background-position: 0 0, 0 0; } 50% { background-position: 6px 0, 0 0; } }
+@keyframes hov-curtain-sign { 0% { opacity: 0; transform: translateY(8px) scale(.96); } 18%, 55% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(1.06); } }
+.hov-curtain-l { animation: hov-curtain-l 2.3s cubic-bezier(.7,0,.2,1) both; }
+.hov-curtain-r { animation: hov-curtain-r 2.3s cubic-bezier(.7,0,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .hov-curtain-l, .hov-curtain-r { animation-duration: .01s; } }
+
+/* Venus Lab: the bars of the element sound */
+@keyframes hov-eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }

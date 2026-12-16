@@ -1,0 +1,144 @@
+"use client";
+import { useLocale } from "next-intl";
+import { useState, useTransition } from "react";
+import { useRouter } from "@/i18n/navigation";
+import { setSetting } from "@/lib/actions/admin";
+import { cn } from "@/lib/cn";
+import { LAB_KEYS, type LabKey, type LabSettings } from "@/lib/lab";
+import { supabaseBrowser } from "@/lib/supabase/client";
+import { useToast } from "./Toaster";
+import { btnDanger, btnGhost, btnPrimary, Card, inputClass, textareaClass } from "./ui";
+
+export type LabRequest = { id: string; user_id: string; kind: "hunt" | "tradein"; title: string; details: Record<string, string>; status: string; reply: string | null; admin_note: string | null; created_at: string; email?: string | null; name?: string | null };
+type L3 = Record<"pl" | "en" | "it", string>;
+const STATUSES = ["open", "found", "offered", "accepted", "declined", "closed"] as const;
+const WHERE: Record<LabKey, string> = { wheel: "/wardrobe#wheel", tension: "/wardrobe#tension", decans: "/wardrobe#decans", scent: "/wardrobe#scent", palette: "/wardrobe#palette", sound: "/wardrobe#sound", light: "/wardrobe#light", story: "/wardrobe#story", today: "/today", datenight: "/date-night", certificate: "/account/certificates", measures: "/shop/…", hunt: "/hunt", tradein: "/trade-in", club: "/account/club", birthday: "/wardrobe#birthday" };
+const NAMES: Record<LabKey, L3> = {
+  wheel: { pl: "Koło astralnej garderoby", en: "Astral wardrobe wheel", it: "Ruota del guardaroba astrale" },
+  tension: { pl: "Napięcie Wenus / Ascendent", en: "Venus / Ascendant tension", it: "Tensione Venere / Ascendente" },
+  decans: { pl: "Trzy dekany Wenus", en: "The three decans of Venus", it: "I tre decani di Venere" },
+  scent: { pl: "Astrologia zapachu", en: "Olfactory astrology", it: "Astrologia olfattiva" },
+  palette: { pl: "Astro-analiza kolorystyczna", en: "Astro colour analysis", it: "Astro-armocromia" },
+  sound: { pl: "Dźwięk żywiołu", en: "Element soundtrack", it: "Colonna sonora dell'elemento" },
+  light: { pl: "Światło dnia i wieczoru", en: "Day and evening light", it: "Luce giorno e sera" },
+  story: { pl: "Story „My Venus DNA” 9:16", en: "“My Venus DNA” 9:16 story", it: "Story «My Venus DNA» 9:16" },
+  today: { pl: "Co dziś założyć", en: "What to wear today", it: "Cosa indossare oggi" },
+  datenight: { pl: "Synastria stylu (randka)", en: "Synastry of style (date night)", it: "Sinastria di stile (date night)" },
+  certificate: { pl: "Cyfrowy certyfikat rzeczy", en: "Digital certificate of a piece", it: "Certificato digitale del capo" },
+  measures: { pl: "Porównanie wymiarów", en: "Measures comparator", it: "Comparatore misure" },
+  hunt: { pl: "Poszukiwanie skarbów", en: "Treasure hunt", it: "Caccia al tesoro" },
+  tradein: { pl: "Wymiana (trade-in)", en: "Trade-in", it: "Permuta (trade-in)" },
+  club: { pl: "Klub „4 Żywioły”", en: "The “4 Elements” club", it: "Club «I 4 Elementi»" },
+  birthday: { pl: "Kapsuła powrotu Słońca", en: "Solar return capsule", it: "Capsula ritorno solare" },
+};
+const T = {
+  switches: { pl: "Funkcje Venus Lab", en: "Venus Lab features", it: "Funzioni del Venus Lab" },
+  switchesLead: { pl: "Każdą funkcję można włączyć lub wyłączyć. Teksty: Admin › Teksty › Lab. Obrazy: Admin › Obrazy › Lab.", en: "Each feature can be switched on or off. Texts: Admin › Texts › Lab. Pictures: Admin › Images › Lab.", it: "Ogni funzione si accende o si spegne. Testi: Admin › Testi › Lab. Immagini: Admin › Immagini › Lab." },
+  percent: { pl: "Rabat urodzinowy (%)", en: "Birthday discount (%)", it: "Sconto di compleanno (%)" },
+  percentHelp: { pl: "Osobisty kod SOL-… tworzy się sam w miesiącu urodzin, jest jednorazowy i wygasa z końcem miesiąca.", en: "The personal SOL-… code is created by itself in the birthday month, works once and ends with the month.", it: "Il codice personale SOL-… si crea da solo nel mese del compleanno, vale una volta e scade a fine mese." },
+  save: { pl: "Zapisz", en: "Save", it: "Salva" },
+  saved: { pl: "Zapisano", en: "Saved", it: "Salvato" },
+  requests: { pl: "Prośby do domu", en: "Requests to the house", it: "Richieste alla maison" },
+  all: { pl: "Wszystkie", en: "All", it: "Tutte" },
+  hunt: { pl: "Poszukiwania", en: "Treasure hunt", it: "Caccia al tesoro" },
+  tradein: { pl: "Wymiany", en: "Trade-in", it: "Permute" },
+  none: { pl: "Brak próśb.", en: "No requests.", it: "Nessuna richiesta." },
+  reply: { pl: "Odpowiedź dla klientki (widzi ją w profilu)", en: "Reply to the member (shown on their page)", it: "Risposta al cliente (la vede nella sua pagina)" },
+  note: { pl: "Notatka wewnętrzna", en: "Internal note", it: "Nota interna" },
+  del: { pl: "Usuń", en: "Delete", it: "Elimina" },
+  sure: { pl: "Na pewno?", en: "Are you sure?", it: "Sicuro?" },
+  on: { pl: "włączone", en: "on", it: "accese" },
+} satisfies Record<string, L3>;
+const ST: Record<(typeof STATUSES)[number], L3> = {
+  open: { pl: "Otwarta", en: "Open", it: "Aperta" }, found: { pl: "Znaleziono (24 h pierwszeństwa)", en: "Found (24 h priority)", it: "Trovato (24 h di prelazione)" }, offered: { pl: "Oferta wysłana", en: "Offer sent", it: "Offerta inviata" },
+  accepted: { pl: "Przyjęta", en: "Accepted", it: "Accettata" }, declined: { pl: "Odrzucona", en: "Declined", it: "Rifiutata" }, closed: { pl: "Zamknięta", en: "Closed", it: "Chiusa" },
+};
+
+/** Admin › Venus Lab: the switch of every experiment, the birthday discount, and the members' requests (treasure hunt, trade-in). */
+export function LabManager({ initial, requests }: { initial: LabSettings; requests: LabRequest[] }) {
+  const loc = useLocale();
+  const lang = (loc in T.save ? loc : "en") as keyof L3;
+  const t = (k: keyof typeof T) => T[k][lang];
+  const toast = useToast();
+  const router = useRouter();
+  const [lab, setLab] = useState(initial);
+  const [busy, start] = useTransition();
+  const [kind, setKind] = useState<"all" | "hunt" | "tradein">("all");
+  const save = (next: LabSettings) => {
+    setLab(next);
+    start(async () => {
+      const r = await setSetting("lab", next);
+      toast(r.ok ? t("saved") : r.error, r.ok ? "ok" : "error");
+    });
+  };
+  const patch = async (id: string, v: Partial<LabRequest>) => {
+    const { error } = await supabaseBrowser().from("house_requests" as never).update({ ...v, updated_at: new Date().toISOString() } as never).eq("id", id);
+    toast(error ? error.message : t("saved"), error ? "error" : "ok");
+    router.refresh();
+  };
+  const list = requests.filter((r) => kind === "all" || r.kind === kind);
+  const fmt = new Intl.DateTimeFormat(loc, { dateStyle: "medium" });
+  return (
+    <div className="space-y-6">
+      <Card title={`${t("switches")} · ${LAB_KEYS.filter((k) => lab[k]).length}/${LAB_KEYS.length} ${t("on")}`}>
+        <p className="mb-5 text-sm leading-relaxed text-black/60 dark:text-white/60">{t("switchesLead")}</p>
+        <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+          {LAB_KEYS.map((k) => (
+            <li key={k}>
+              <label className={cn("flex cursor-pointer items-center gap-3 rounded-xl border p-3 transition", lab[k] ? "border-[#B08D57]/60 bg-[#B08D57]/5" : "border-black/10 opacity-70 dark:border-white/15")}>
+                <span className="relative inline-flex shrink-0">
+                  <input type="checkbox" checked={lab[k]} disabled={busy} onChange={(e) => save({ ...lab, [k]: e.target.checked })} className="peer sr-only" />
+                  <span className="h-6 w-11 rounded-full bg-black/15 transition peer-checked:bg-[#B08D57] dark:bg-white/20" />
+                  <span className="absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition peer-checked:translate-x-5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-medium">{NAMES[k][lang]}</span>
+                  <span className="block truncate font-mono text-[11px] text-black/45 dark:text-white/45">{WHERE[k]}</span>
+                </span>
+              </label>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6 flex flex-wrap items-end gap-3 border-t border-black/10 pt-5 dark:border-white/10">
+          <label className="block">
+            <span className="mb-1.5 block text-[11px] font-medium tracking-[0.08em] text-black/55 uppercase dark:text-white/55">{t("percent")}</span>
+            <input type="number" min={1} max={50} value={lab.birthdayPercent} onChange={(e) => setLab({ ...lab, birthdayPercent: Number(e.target.value) })} className={cn(inputClass, "w-28")} />
+          </label>
+          <button type="button" disabled={busy} onClick={() => save({ ...lab, birthdayPercent: Math.min(50, Math.max(1, Math.round(lab.birthdayPercent || 10))) })} className={btnPrimary}>{t("save")}</button>
+          <p className="min-w-0 flex-1 text-xs leading-relaxed text-black/50 dark:text-white/50">{t("percentHelp")}</p>
+        </div>
+      </Card>
+
+      <Card title={`${t("requests")} · ${requests.filter((r) => r.status === "open").length}`} action={
+        <div className="flex gap-1 rounded-full bg-black/5 p-0.5 text-xs dark:bg-white/10">
+          {(["all", "hunt", "tradein"] as const).map((k) => <button key={k} type="button" onClick={() => setKind(k)} className={cn("rounded-full px-3 py-1.5", kind === k && "bg-white shadow-sm dark:bg-[#2A272E]")}>{t(k)}</button>)}
+        </div>
+      }>
+        {!list.length ? <p className="text-sm text-black/55 dark:text-white/55">{t("none")}</p> : (
+          <ul className="divide-y divide-black/5 dark:divide-white/10">
+            {list.map((r) => (
+              <li key={r.id} className="py-4">
+                <div className="flex flex-wrap items-start gap-3">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-medium"><span className="mr-2 rounded-full bg-black/5 px-2 py-0.5 text-[10px] tracking-[0.08em] uppercase dark:bg-white/10">{t(r.kind)}</span>{r.title}</p>
+                    <p className="mt-1 text-xs text-black/55 dark:text-white/55">{r.name || "—"} · {r.email || r.user_id.slice(0, 8)} · {fmt.format(new Date(r.created_at))}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-black/65 dark:text-white/65">{Object.entries(r.details).map(([k, v]) => `${k}: ${v}`).join(" · ")}</p>
+                  </div>
+                  <select defaultValue={r.status} onChange={(e) => void patch(r.id, { status: e.target.value })} className={cn(inputClass, "w-auto")}>
+                    {STATUSES.map((s) => <option key={s} value={s}>{ST[s][lang]}</option>)}
+                  </select>
+                  <button type="button" className={btnDanger} onClick={async () => { if (!confirm(t("sure"))) return; await supabaseBrowser().from("house_requests" as never).delete().eq("id", r.id); router.refresh(); }}>{t("del")}</button>
+                </div>
+                <form className="mt-3 grid gap-2 md:grid-cols-[1fr_1fr_auto]" onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); void patch(r.id, { reply: String(f.get("reply") ?? "").trim() || null, admin_note: String(f.get("note") ?? "").trim() || null }); }}>
+                  <textarea name="reply" rows={2} defaultValue={r.reply ?? ""} placeholder={t("reply")} className={textareaClass} />
+                  <textarea name="note" rows={2} defaultValue={r.admin_note ?? ""} placeholder={t("note")} className={textareaClass} />
+                  <button type="submit" className={cn(btnGhost, "self-start")}>{t("save")}</button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+    </div>
+  );
+}

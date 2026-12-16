@@ -12,6 +12,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { pickLang } from "@/lib/tarot";
 import { useOracle } from "./OracleProvider";
 import { ArcanumCard } from "./ArcanumCard";
+import { MatrixChapters } from "./MatrixChapters";
 import { MatrixDiagram } from "./MatrixDiagram";
 import { PrintButton } from "@/components/ui/PrintButton";
 
@@ -129,6 +130,7 @@ export function MatrixExperience({ unlockAll = false }: { /** HOV app: Premium o
           </div>
         </div>
       )}
+      {m && <MatrixChapters key={`ch-${shown}`} date={shown} m={m} unlockAll={unlockAll} onSelect={(k) => { setSel(k); document.querySelector("[data-print-area]")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} />}
     </div>
   );
 }

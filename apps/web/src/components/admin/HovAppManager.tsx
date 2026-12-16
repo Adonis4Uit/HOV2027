@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { setSetting } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
+import { APP_SKINS, SKIN_SWATCH } from "@/lib/app-skins";
 import { APP_COST_KEYS, type AppPlans, type AuthProviders, type HovAppSettings } from "@/lib/settings";
 import { HovAppData, type AdminAppMember, type AdminAppOrder } from "./HovAppData";
 import { TestMode } from "./TestMode";
@@ -16,7 +17,13 @@ import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass, labelClass, t
 const L = {
   it: {
     lead: "La seconda dashboard: tutto ciò che riguarda la HOV APP (/hovapp) e il camerino 3D. Ogni cosa qui si accende, si spegne e si modifica senza toccare il codice.",
-    tabs: { overview: "Panoramica", links: "Collegamenti", fitting: "Camerino 3D", pieces: "Capi del camerino", prices: "Prezzi e pagamenti", data: "Utenti e ordini", signin: "Accesso Google / Facebook" },
+    tabs: { overview: "Panoramica", links: "Collegamenti", look: "Aspetto e logo", fitting: "Camerino 3D", pieces: "Capi del camerino", prices: "Prezzi e pagamenti", data: "Utenti e ordini", signin: "Accesso Google / Facebook" },
+    lookLead: "L'aspetto dell'app: le skin tra cui scegliere, il logo, la tenda del camerino e la fascia in home.",
+    skinsTitle: "Skin attive", skinsHelp: "Accendi le skin che chi usa l'app può scegliere (in Io › Aspetto). Quella predefinita resta sempre disponibile.", skinDefault: "predefinita", makeDefault: "Rendi predefinita", skinPicker: "Lascia scegliere la skin a chi usa l'app", skinPickerHelp: "Spento: tutti vedono solo la skin predefinita.",
+    skinNames: { venus: "Venere (viola e oro)", midnight: "Mezzanotte (zaffiro)", emerald: "Smeraldo", rosegold: "Oro rosa", obsidian: "Ossidiana (nero e oro)", aurora: "Aurora (menta e viola)" },
+    curtain: "Tenda del camerino", curtainHelp: "All'apertura del camerino (sito e app) due tende si aprono come in un camerino vero.", curtainTone: "Colore della tenda", tones: { plum: "Prugna", noir: "Nero", ivory: "Avorio", emerald: "Smeraldo" }, curtainEvery: "Ogni volta", curtainEveryHelp: "Spento: una volta per visita.",
+    logo: "Icona dell'app (facoltativa)", logoHelp: "Sostituisce il marchio S con la croce di Venere nel logo «HOV · APP». Quadrata, almeno 256 px. Le scritte si cambiano in Admin › Testi › HovApp (logoTop, logoSub).",
+    homeBanner: "Fascia «Scanner e camerino» in home dell'app", homeBannerHelp: "Due riquadri con immagine sotto il cielo di oggi. Immagini: Admin › Immagini › HOV APP.",
     save: "Salva", upload: "Carica immagine", uploading: "Caricamento…", add: "Aggiungi capo", remove: "Elimina", up: "Su", down: "Giù", close: "Chiudi", edit: "Modifica", hidden: "nascosto", sample: "esempio",
     linksLead: "Dove compare il collegamento alla HOV APP sul sito.",
     menu: "Menu hamburger (solo telefono)", menuHelp: "Voce in evidenza nel menu a tendina su telefono. Non compare nel menu principale del desktop.",
@@ -43,7 +50,13 @@ const L = {
   },
   en: {
     lead: "The second dashboard: everything about the HOV APP (/hovapp) and the 3D fitting room. Each thing here can be switched on, off and edited without touching code.",
-    tabs: { overview: "Overview", links: "Links", fitting: "3D fitting room", pieces: "Fitting-room pieces", prices: "Prices & payments", data: "Members & orders", signin: "Google / Facebook sign-in" },
+    tabs: { overview: "Overview", links: "Links", look: "Look & logo", fitting: "3D fitting room", pieces: "Fitting-room pieces", prices: "Prices & payments", data: "Members & orders", signin: "Google / Facebook sign-in" },
+    lookLead: "How the app looks: the skins to choose from, the logo, the fitting-room curtain and the band on the home screen.",
+    skinsTitle: "Skins switched on", skinsHelp: "Switch on the skins members may choose (in Me › Look). The default one is always available.", skinDefault: "default", makeDefault: "Make default", skinPicker: "Let members choose their skin", skinPickerHelp: "Off: everyone sees the default skin only.",
+    skinNames: { venus: "Venus (plum and gold)", midnight: "Midnight (sapphire)", emerald: "Emerald", rosegold: "Rose gold", obsidian: "Obsidian (black and gold)", aurora: "Aurora (mint and violet)" },
+    curtain: "Fitting-room curtain", curtainHelp: "When the fitting room opens (site and app) two curtains part like in a real one.", curtainTone: "Curtain colour", tones: { plum: "Plum", noir: "Black", ivory: "Ivory", emerald: "Emerald" }, curtainEvery: "Every time", curtainEveryHelp: "Off: once per visit.",
+    logo: "App icon (optional)", logoHelp: "Replaces the S with the Venus cross in the “HOV · APP” logo. Square, at least 256 px. The words are edited in Admin › Texts › HovApp (logoTop, logoSub).",
+    homeBanner: "“Scanner and fitting room” band on the app home", homeBannerHelp: "Two picture tiles under today's sky. Pictures: Admin › Images › HOV APP.",
     save: "Save", upload: "Upload a picture", uploading: "Uploading…", add: "Add a piece", remove: "Delete", up: "Up", down: "Down", close: "Close", edit: "Edit", hidden: "hidden", sample: "sample",
     linksLead: "Where the link to the HOV APP appears on the site.",
     menu: "Hamburger menu (phones only)", menuHelp: "A highlighted entry in the phone menu. It does not appear in the desktop main menu.",
@@ -70,7 +83,13 @@ const L = {
   },
   pl: {
     lead: "Drugi panel: wszystko, co dotyczy HOV APP (/hovapp) i przymierzalni 3D. Każdą rzecz można tu włączyć, wyłączyć i edytować bez dotykania kodu.",
-    tabs: { overview: "Podsumowanie", links: "Odnośniki", fitting: "Przymierzalnia 3D", pieces: "Rzeczy w przymierzalni", prices: "Ceny i płatności", data: "Użytkownicy i zamówienia", signin: "Logowanie Google / Facebook" },
+    tabs: { overview: "Podsumowanie", links: "Odnośniki", look: "Wygląd i logo", fitting: "Przymierzalnia 3D", pieces: "Rzeczy w przymierzalni", prices: "Ceny i płatności", data: "Użytkownicy i zamówienia", signin: "Logowanie Google / Facebook" },
+    lookLead: "Wygląd aplikacji: skórki do wyboru, logo, kotara przymierzalni i pas na ekranie głównym.",
+    skinsTitle: "Włączone skórki", skinsHelp: "Włącz skórki, które użytkownicy mogą wybrać (w Ja › Wygląd). Domyślna jest zawsze dostępna.", skinDefault: "domyślna", makeDefault: "Ustaw jako domyślną", skinPicker: "Pozwól użytkownikom wybierać skórkę", skinPickerHelp: "Wyłączone: wszyscy widzą tylko domyślną skórkę.",
+    skinNames: { venus: "Wenus (śliwka i złoto)", midnight: "Północ (szafir)", emerald: "Szmaragd", rosegold: "Różowe złoto", obsidian: "Obsydian (czerń i złoto)", aurora: "Zorza (mięta i fiolet)" },
+    curtain: "Kotara przymierzalni", curtainHelp: "Przy otwarciu przymierzalni (strona i aplikacja) dwie kotary rozsuwają się jak w prawdziwej.", curtainTone: "Kolor kotary", tones: { plum: "Śliwka", noir: "Czerń", ivory: "Kość słoniowa", emerald: "Szmaragd" }, curtainEvery: "Za każdym razem", curtainEveryHelp: "Wyłączone: raz na wizytę.",
+    logo: "Ikona aplikacji (opcjonalna)", logoHelp: "Zastępuje S z krzyżem Wenus w logo „HOV · APP”. Kwadrat, co najmniej 256 px. Napisy zmienisz w Admin › Teksty › HovApp (logoTop, logoSub).",
+    homeBanner: "Pas „Skaner i przymierzalnia” na ekranie głównym aplikacji", homeBannerHelp: "Dwa kafle ze zdjęciem pod dzisiejszym niebem. Obrazy: Admin › Obrazy › HOV APP.",
     save: "Zapisz", upload: "Dodaj obraz", uploading: "Wysyłanie…", add: "Dodaj rzecz", remove: "Usuń", up: "W górę", down: "W dół", close: "Zamknij", edit: "Edytuj", hidden: "ukryte", sample: "przykład",
     linksLead: "Gdzie na stronie pojawia się odnośnik do HOV APP.",
     menu: "Menu hamburger (tylko telefon)", menuHelp: "Wyróżniona pozycja w menu na telefonie. Nie pojawia się w głównym menu na komputerze.",
@@ -100,7 +119,7 @@ type Lang = keyof typeof L;
 export const hovAppLead = (locale: string) => (L[locale as Lang] ?? L.en).lead;
 
 const LANGS = ["pl", "en", "it"] as const;
-const TABS = ["overview", "data", "links", "fitting", "pieces", "prices", "signin"] as const;
+const TABS = ["overview", "data", "links", "look", "fitting", "pieces", "prices", "signin"] as const;
 const viewsToList = (v?: Views) => [v?.front, v?.side, v?.back].filter((x): x is string => !!x);
 const listToViews = (l: string[]): Views | undefined => (l.length ? { front: l[0], side: l[1], back: l[2] } : undefined);
 
@@ -208,6 +227,54 @@ export function HovAppManager({ initial, savedLabel, errorLabel }: { initial: { 
           <Switch on={app.account} set={(v) => setApp({ ...app, account: v })} label={t.account} help={t.accountHelp} />
           <Field label={t.bannerImage} className="mt-5">
             <ImageUploader value={app.bannerImage ? [app.bannerImage] : []} onChange={(v) => setApp({ ...app, bannerImage: v[v.length - 1] ?? "" })} folder="hovapp" max={1} labels={{ ...up, help: t.imgHelp }} />
+          </Field>
+          {saveBar(() => save("hov_app", app))}
+        </Card>
+      )}
+
+      {tab === "look" && (
+        <Card title={t.tabs.look}>
+          <p className="mb-4 text-sm text-black/55 dark:text-white/55">{t.lookLead}</p>
+          <p className={labelClass}>{t.skinsTitle}</p>
+          <p className="mt-1 text-xs text-black/50 dark:text-white/50">{t.skinsHelp}</p>
+          <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {APP_SKINS.map((k) => {
+              const w = SKIN_SWATCH[k], on = app.skins.includes(k) || app.skin === k, def = app.skin === k;
+              return (
+                <li key={k} className={cn("flex items-center gap-3 rounded-lg border p-2.5", def ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>
+                  <span className="relative h-14 w-11 shrink-0 overflow-hidden rounded-md" style={{ background: `radial-gradient(120% 80% at 50% 0%, ${w.halo}, ${w.bg} 70%)` }}>
+                    <span className="absolute top-1/2 left-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: w.accent }} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-medium">{t.skinNames[k]}</span>
+                    {def ? <span className="text-xs text-[#8a6a35] dark:text-[#C6A15B]">{t.skinDefault}</span> : <button type="button" onClick={() => setApp({ ...app, skin: k, skins: app.skins.includes(k) ? app.skins : [...app.skins, k] })} className="text-xs underline underline-offset-2 opacity-70 hover:opacity-100">{t.makeDefault}</button>}
+                  </span>
+                  <button type="button" role="switch" aria-checked={on} aria-label={t.skinNames[k]} disabled={def} onClick={() => setApp({ ...app, skins: on ? app.skins.filter((x) => x !== k) : [...app.skins, k] })} className={cn("relative h-6 w-11 shrink-0 rounded-full transition-colors disabled:opacity-60", on ? "bg-[#B08D57]" : "bg-black/15 dark:bg-white/20")}>
+                    <span className={cn("absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all", on ? "left-[22px]" : "left-0.5")} />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-4">
+            <Switch on={app.skinPicker} set={(v) => setApp({ ...app, skinPicker: v })} label={t.skinPicker} help={t.skinPickerHelp} />
+            <Switch on={app.homeBanner} set={(v) => setApp({ ...app, homeBanner: v })} label={t.homeBanner} help={t.homeBannerHelp} />
+            <Switch on={app.curtain} set={(v) => setApp({ ...app, curtain: v })} label={t.curtain} help={t.curtainHelp} />
+            {app.curtain && (
+              <div className="grid gap-4 py-3 sm:grid-cols-2">
+                <Field label={t.curtainTone}>
+                  <div className="flex flex-wrap gap-2">
+                    {(["plum", "noir", "ivory", "emerald"] as const).map((k) => (
+                      <button key={k} type="button" onClick={() => setApp({ ...app, curtainTone: k })} className={cn(btnGhost, app.curtainTone === k && "border-[#B08D57] bg-[#B08D57]/10")}>{t.tones[k]}</button>
+                    ))}
+                  </div>
+                </Field>
+                <Switch on={app.curtainEvery} set={(v) => setApp({ ...app, curtainEvery: v })} label={t.curtainEvery} help={t.curtainEveryHelp} />
+              </div>
+            )}
+          </div>
+          <Field label={t.logo} className="mt-5">
+            <ImageUploader value={app.logo ? [app.logo] : []} onChange={(v) => setApp({ ...app, logo: v[v.length - 1] ?? "" })} folder="hovapp" max={1} labels={{ ...up, help: t.logoHelp }} />
           </Field>
           {saveBar(() => save("hov_app", app))}
         </Card>
