@@ -1827,7 +1827,8 @@
     "their": "Wenus: {who}",
     "guide": "Przeczytaj ich garderobę",
     "none": "Teraz nic w tym budżecie.",
-    "shop": "Zobacz cały sklep"
+    "shop": "Zobacz cały sklep",
+    "saved": "Z twoich zapisanych kart"
   },
   "Scanner": {
     "metaTitle": "Skaner ubrań",
@@ -4713,5 +4714,12 @@
     "teaserTitle": "Ta rzecz jest za sznurem.",
     "teaserLead": "Nie ma jej na wystawie: otwiera ją kod albo sama się otwiera dla Wenus, dla której ją wybrano.",
     "enter": "Przejdź za Velvet Rope"
+  },
+  "SalonBell": {
+    "title": "Powiadomienia",
+    "empty": "Na razie nic nowego.",
+    "someone": "Członek salonu",
+    "reply": "odpowiedział(a) w rozmowie, którą śledzisz",
+    "message": "wysłał(a) ci prywatną wiadomość"
   }
 }

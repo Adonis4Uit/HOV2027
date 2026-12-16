@@ -1827,7 +1827,8 @@
     "their": "Venus of your {who}",
     "guide": "Read their wardrobe",
     "none": "Nothing in this budget right now.",
-    "shop": "See the whole shop"
+    "shop": "See the whole shop",
+    "saved": "From your saved charts"
   },
   "Scanner": {
     "metaTitle": "Clothes scanner",
@@ -4713,5 +4714,12 @@
     "teaserTitle": "This piece is behind the rope.",
     "teaserLead": "It is not in the shop window: it opens with a code, or by itself to the Venus it was chosen for.",
     "enter": "Go to the Velvet Rope"
+  },
+  "SalonBell": {
+    "title": "Notifications",
+    "empty": "Nothing new for now.",
+    "someone": "A member",
+    "reply": "replied in a conversation you follow",
+    "message": "sent you a private message"
   }
 }

@@ -1827,7 +1827,8 @@
     "their": "Venere di: {who}",
     "guide": "Leggi il suo guardaroba",
     "none": "Niente in questo budget per ora.",
-    "shop": "Vedi tutto lo shop"
+    "shop": "Vedi tutto lo shop",
+    "saved": "Dai tuoi temi salvati"
   },
   "Scanner": {
     "metaTitle": "Scanner dei vestiti",
@@ -4713,5 +4714,12 @@
     "teaserTitle": "Questo capo è dietro il cordone.",
     "teaserLead": "Non è in vetrina: si apre con un codice, o da solo per la Venere per cui è stato scelto.",
     "enter": "Vai alla Velvet Rope"
+  },
+  "SalonBell": {
+    "title": "Notifiche",
+    "empty": "Per ora niente di nuovo.",
+    "someone": "Un membro",
+    "reply": "ha risposto in una conversazione che segui",
+    "message": "ti ha scritto un messaggio privato"
   }
 }

@@ -5,6 +5,7 @@ import { Icon, type IconName } from "@/components/icons/Icon";
 import { Avatar } from "@/components/salon/Avatar";
 import { SalonJoin } from "@/components/salon/SalonJoin";
 import { PageHero } from "@/components/ui/PageHero";
+import { SalonBell } from "@/components/salon/SalonBell";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
 import { me, tx, type Category, type Member, type Signs, type Thread } from "@/lib/community";
@@ -58,6 +59,7 @@ export default async function Salon({ params, searchParams }: { params: Promise<
       <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-24">
         <div className="flex items-end justify-between gap-4">
           <h2 className="font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]">{t("rooms")}</h2>
+          {member && <SalonBell />}
           {user && member && <span className="hidden text-[11px] text-muted md:block">{t("rules")}</span>}
         </div>
         {welcome && (

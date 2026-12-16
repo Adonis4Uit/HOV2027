@@ -1,7 +1,8 @@
 "use client";
 import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabaseBrowser } from "@/lib/supabase/client";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -18,6 +19,15 @@ export function GiftFinder({ data, archetypes, names }: { data: ToolProducts; ar
   const [budget, setBudget] = useState<number | null>(2000);
   const [sign, setSign] = useState<Sign | null>(null);
   const [busy, setBusy] = useState(false);
+  // Charts the member saved for other people (Profile › Saved charts): one tap fills the date and the Venus.
+  const [saved, setSaved] = useState<{ id: string; label: string; birth_date: string; venus_sign: string | null }[]>([]);
+  useEffect(() => {
+    const sb = supabaseBrowser();
+    void sb.auth.getUser().then(({ data }) => {
+      if (!data.user) return;
+      void sb.from("saved_charts").select("id, label, birth_date, venus_sign").order("created_at", { ascending: false }).limit(20).then(({ data: rows }) => setSaved((rows ?? []) as typeof saved));
+    });
+  }, []);
 
   const find = async () => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
@@ -39,6 +49,16 @@ export function GiftFinder({ data, archetypes, names }: { data: ToolProducts; ar
             ))}
           </div>
         </div>
+        {saved.length > 0 && (
+          <div>
+            <p className="text-[11px] tracking-[0.28em] text-muted uppercase">{t("saved")}</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {saved.map((c) => (
+                <button key={c.id} type="button" onClick={() => { setDate(c.birth_date); if (c.venus_sign) setSign(c.venus_sign as Sign); }} className={cn("h-10 border px-4 text-sm transition-colors", date === c.birth_date ? "border-gold bg-gold/10" : "border-hairline hover:border-ink")}>{c.label}</button>
+              ))}
+            </div>
+          </div>
+        )}
         <div className="grid gap-8 md:grid-cols-2">
           <label className="block">
             <span className="text-[11px] tracking-[0.28em] text-muted uppercase">{t("date")}</span>
