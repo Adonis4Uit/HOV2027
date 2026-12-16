@@ -30,7 +30,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
   const tr = await getTranslations("Readings");
   return (
     <>
-      <PageHero image={heroImg.matrix} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
+      <PageHero page="matrix" image={heroImg.matrix} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
         <a href="#calc" className={heroBtn}>{t("calculate")}</a>
         <a href="#pair" className={heroBtnGhost}>{t("pairCta")}</a>
       </PageHero>

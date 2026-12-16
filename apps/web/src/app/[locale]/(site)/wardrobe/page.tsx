@@ -35,7 +35,7 @@ export default async function WardrobePage({ params }: { params: Promise<{ local
   const wheelOn = lab.wheel || lab.tension || lab.decans;
   return (
     <>
-      <PageHero image={ui["lab.wardrobe"]!} kicker={t("heroKicker")} title1={t("heroTitle1")} title2={t("heroTitle2")} lead={t("heroLead")} />
+      <PageHero page="wardrobe" image={ui["lab.wardrobe"]!} kicker={t("heroKicker")} title1={t("heroTitle1")} title2={t("heroTitle2")} lead={t("heroLead")} />
       <nav aria-label={t("heroKicker")} className="sticky top-[var(--hov-header-h)] z-20 border-b border-hairline bg-bg/85 backdrop-blur">
         <ul className="mx-auto flex max-w-[1440px] gap-1 overflow-x-auto px-4 py-2 sm:px-6" data-lenis-prevent>
           {keys.map((k) => (

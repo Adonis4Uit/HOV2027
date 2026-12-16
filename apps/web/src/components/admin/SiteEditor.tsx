@@ -3,6 +3,8 @@
 import { useRef, useState, useTransition } from "react";
 import { HERO_VIDEOS } from "@/lib/hero-videos";
 import { DevicePreview } from "./DevicePreview";
+import { PageVideosEditor } from "./PageVideosEditor";
+import type { PageVideos } from "@/lib/page-videos";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { IconUpload } from "./IconUpload";
 import { Link } from "@/i18n/navigation";
@@ -36,7 +38,7 @@ export function SiteEditor({
 }: {
   d: AdminDict;
   locale: string;
-  initial: { nav: NavItem[]; navExtra: NavItem[]; footer: FooterCol[]; payments: PaymentMethod[]; heroVideo: string };
+  initial: { nav: NavItem[]; navExtra: NavItem[]; footer: FooterCol[]; payments: PaymentMethod[]; heroVideo: string; pageVideos?: PageVideos };
   defaults: Defaults;
   /** Show a single tab without the tab bar (Admin › Menus). */
   only?: Tab;
@@ -94,6 +96,7 @@ export function SiteEditor({
             </div>
           </Card>
         )}
+        {tab === "hero" && <PageVideosEditor locale={locale} initial={initial.pageVideos ?? {}} />}
         {tab === "more" && (
           <Card>
             <div className="grid gap-2 sm:grid-cols-2">

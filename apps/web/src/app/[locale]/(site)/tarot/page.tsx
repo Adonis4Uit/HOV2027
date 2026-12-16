@@ -27,7 +27,7 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
   const heroImg = (await getSiteImages()).pages;
   return (
     <>
-      <PageHero image={heroImg.tarot} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-16">
+      <PageHero page="tarot" image={heroImg.tarot} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-16">
         <Link href="/matrix" className={heroBtnGhost}>{t("toMatrix")} →</Link>
       </PageHero>
       <TarotDeck signs={signs} />

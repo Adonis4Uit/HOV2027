@@ -43,7 +43,7 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
   const heroImg = (await getSiteImages()).pages;
   return (
     <>
-      <PageHero image={heroImg.shop} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-12">
+      <PageHero page="shop" image={heroImg.shop} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-12">
         <a href="#pieces" className={heroBtn}>{t("browse")}</a>
         <Link href="/shop/sold" className={heroBtnGhost}>{t("soldArchive")} →</Link>
       </PageHero>

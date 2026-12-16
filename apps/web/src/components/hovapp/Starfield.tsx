@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 
 /** The app's night sky: slow stars that twinkle and drift, with the occasional shooting star. */
-export function Starfield() {
+export function Starfield({ density = 1 }: { density?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current;
@@ -11,7 +11,7 @@ export function Starfield() {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let W = 0, H = 0, raf = 0, shoot: { x: number; y: number; t: number } | null = null;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const stars = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.3 + 0.2, p: Math.random() * 6, s: Math.random() * 0.6 + 0.2 }));
+    const stars = Array.from({ length: Math.round(140 * density) }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.3 + 0.2, p: Math.random() * 6, s: Math.random() * 0.6 + 0.2 }));
     const size = () => {
       W = window.innerWidth;
       H = window.innerHeight;
@@ -54,6 +54,6 @@ export function Starfield() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", size);
     };
-  }, []);
+  }, [density]);
   return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 -z-10 h-full w-full" />;
 }

@@ -38,7 +38,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const heroImg = (await getSiteImages()).pages;
   return (
     <>
-      <PageHero image={heroImg.gifts} align="center" kicker={t("heroKicker")} title1={t("heroTitle1")} title2={t("heroTitle2")} lead={t("heroLead")} />
+      <PageHero page="gifts" image={heroImg.gifts} align="center" kicker={t("heroKicker")} title1={t("heroTitle1")} title2={t("heroTitle2")} lead={t("heroLead")} />
       {settings.shopEnabled && (
         <div className="pt-16">
           <GiftFinder data={data} names={signs} archetypes={archetypes} />

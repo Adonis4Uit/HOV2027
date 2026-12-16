@@ -36,7 +36,7 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
   const todayMeaning = meaning(today);
   return (
     <>
-      <PageHero image={heroImg.numerology} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-14" />
+      <PageHero page="numerology" image={heroImg.numerology} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-14" />
       <section className="mx-auto max-w-[1440px] px-6">
         <Suspense>
           <NumerologyExperience signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))} />

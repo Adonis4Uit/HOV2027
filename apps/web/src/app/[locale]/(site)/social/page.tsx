@@ -103,7 +103,7 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
   };
   return (
     <>
-      <PageHero image={imgs.pages.social} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
+      <PageHero page="social" image={imgs.pages.social} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
         {first && <a href={first.url} target="_blank" rel="noopener noreferrer" className={heroBtn}><SocialIcon network={first.network} className="h-4 w-4" /> {t("followOn", { network: SOCIAL_NAMES[first.network] })}</a>}
         {second && <a href={second.url} target="_blank" rel="noopener noreferrer" className={heroBtnGhost}><SocialIcon network={second.network} className="h-4 w-4" /> {SOCIAL_NAMES[second.network]}</a>}
       </PageHero>

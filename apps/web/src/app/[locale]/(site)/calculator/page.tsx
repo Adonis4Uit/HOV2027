@@ -1,4 +1,5 @@
-import { sectionOn } from "@/lib/settings";
+import { getSettings, sectionOn } from "@/lib/settings";
+import { pageVideoOf } from "@/lib/page-videos";
 import { notFound } from "next/navigation";
 import { getSiteImages } from "@/lib/site-media";
 import type { Metadata } from "next";
@@ -22,6 +23,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ loc
     <CalculatorExperience
       portraits={(await getSiteImages()).portraits}
       cover={(await getSiteImages()).pages.calculator}
+      video={pageVideoOf((await getSettings()).pageVideos, "calculator")}
       initial={{ date: "", time: "", cityId: null, name: "" }}
       initialCity={null}
     />

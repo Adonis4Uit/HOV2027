@@ -1,6 +1,6 @@
 "use client";
 import { useFormatter, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon, ZODIAC_ICONS, type IconName } from "@/components/icons/Icon";
@@ -14,6 +14,9 @@ import { BirthSetup } from "./BirthSetup";
 import { DailyCard } from "./DailyCard";
 import { useMyChart } from "./useMyChart";
 import { VenusOrb } from "./VenusOrb";
+import { VenusTodayWidget } from "./VenusTodayWidget";
+import { PassportsBlock } from "./PassportsBlock";
+import type { AppHomeKey } from "@/lib/app-brand";
 
 export type TodaySky = {
   moon: { sign: Sign; angle: number; illumination: number; step: number };
@@ -37,7 +40,7 @@ export function TodayView({ sky }: { sky: TodaySky }) {
   const fmt = useFormatter();
   const { profile } = useAuth();
   const { chart, birth } = useMyChart();
-  const { homeBanner } = useAppConfig();
+  const { homeBanner, brand } = useAppConfig();
   const imgScan = useUiMedia("app.self"), imgFit = useUiMedia("app.fitting");
   const [hour, setHour] = useState(12);
   useEffect(() => setHour(new Date().getHours()), []);
@@ -50,9 +53,10 @@ export function TodayView({ sky }: { sky: TodaySky }) {
   const phases = ta.raw("phases") as string[];
   const tips = tm.raw("phaseTips") as string[];
   const days = sky.venus.next ? Math.max(1, Math.round((Date.parse(sky.venus.next.date) - Date.now()) / 86_400_000)) : null;
-  return (
-    <div className="space-y-6">
-      {/* Venus in the sky now */}
+  const blocks: Record<AppHomeKey, React.ReactNode> = {
+    venusNow: (
+      <>
+{/* Venus in the sky now */}
       <section className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,rgb(var(--app-tint)/.35),rgb(var(--app-deep)/.6))] p-6 pt-8 text-center">
         <p className="text-[11px] tracking-[0.3em] text-[color:var(--app-ink)]/60 uppercase">{t(`greet.${greet}`)}{name ? `, ${name}` : ""}</p>
         <p className="mt-1 font-display text-3xl">{fmt.dateTime(new Date(), { weekday: "long", day: "numeric", month: "long" })}</p>
@@ -65,8 +69,12 @@ export function TodayView({ sky }: { sky: TodaySky }) {
         )}
         <Link href="/hovapp/venus" className="mt-6 inline-flex h-11 items-center gap-2 rounded-full border border-white/20 px-5 text-[10px] tracking-[0.22em] uppercase hover:border-[color:var(--app-gold)]">{t("openVenus")} →</Link>
       </section>
-
-      {/* The scanners and the fitting room, one tap from the first screen */}
+</>
+    ),
+    myVenus: <VenusTodayWidget venusSign={sky.venus.sign} moonSign={sky.moon.sign} />,
+    banner: (
+      <>
+{/* The scanners and the fitting room, one tap from the first screen */}
       {homeBanner && (
         <section className="grid grid-cols-2 gap-3">
           {([["/hovapp/scanner", "scan", imgScan, true], ["/hovapp/fitting", "fit", imgFit, false]] as const).map(([href, k, img, scan], i) => (
@@ -84,8 +92,11 @@ export function TodayView({ sky }: { sky: TodaySky }) {
           ))}
         </section>
       )}
-
-      {/* Your sky today */}
+</>
+    ),
+    yourSky: (
+      <>
+{/* Your sky today */}
       {!birth.date ? (
         <BirthSetup />
       ) : (
@@ -125,10 +136,12 @@ export function TodayView({ sky }: { sky: TodaySky }) {
           )}
         </section>
       )}
-
-      <DailyCard seed={birth.date || "guest"} />
-
-      {/* What to wear */}
+</>
+    ),
+    card: <DailyCard seed={birth.date || "guest"} />,
+    wear: (
+      <>
+{/* What to wear */}
       <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur">
         <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("wear")}</p>
         <p className="mt-2 font-display text-2xl leading-snug">{tips[sky.moon.step]}</p>
@@ -140,8 +153,12 @@ export function TodayView({ sky }: { sky: TodaySky }) {
           </div>
         )}
       </section>
-
-      {/* Next in the sky */}
+</>
+    ),
+    passports: <PassportsBlock moonSign={sky.moon.sign} compact />,
+    next: (
+      <>
+{/* Next in the sky */}
       {sky.events.length > 0 && (
         <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur">
           <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("next")}</p>
@@ -160,8 +177,11 @@ export function TodayView({ sky }: { sky: TodaySky }) {
           </ul>
         </section>
       )}
-
-      {/* Tools */}
+</>
+    ),
+    tools: (
+      <>
+{/* Tools */}
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {([["/hovapp/oracle#tarot", "tarot", "tarot"], ["/hovapp/oracle#matrix", "matrix", "matrix"], ["/hovapp/oracle#numbers", "numbers", "numerology"], ["/hovapp/venus", "compat", "heart"], ["/hovapp/scanner", "scanner", "eye"], ["/hovapp/me#readings", "readings", "reading"]] as [string, string, IconName][]).map(([href, k, icon], i) => (
           <Link key={k} href={href} className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-all duration-500 hover:-translate-y-0.5 hover:border-[color:var(--app-gold)]/60" style={{ animation: `hov-app-in .6s ${i * 60}ms both` }}>
@@ -172,6 +192,12 @@ export function TodayView({ sky }: { sky: TodaySky }) {
           </Link>
         ))}
       </section>
+</>
+    ),
+  };
+  return (
+    <div className="space-y-6">
+      {brand.home.filter((b) => b.on).map((b) => <Fragment key={b.key}>{blocks[b.key]}</Fragment>)}
     </div>
   );
 }

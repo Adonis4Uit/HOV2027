@@ -6,11 +6,22 @@ import { SiteUiProvider } from "@/components/ui/SiteUi";
 import { getOracle } from "@/lib/oracle";
 import { getSettings } from "@/lib/settings";
 import { getEmblemOverrides, getSiteImages, getUiMedia } from "@/lib/site-media";
+import { say3 } from "@/lib/app-brand";
+import { appFontClass } from "@/lib/app-fonts";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "HovApp" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("metaLead") };
+  const { appBrand } = await getSettings();
+  const title = say3(appBrand.title, locale) || `${t("metaTitle")} · House of Venus`;
+  const appName = say3(appBrand.name, locale) || "HOV APP";
+  return {
+    title,
+    description: t("metaLead"),
+    manifest: `/api/hovapp/manifest?l=${locale}`,
+    appleWebApp: { capable: true, title: appName, statusBarStyle: "black-translucent" },
+    icons: appBrand.icon ? { apple: appBrand.icon, icon: appBrand.icon } : undefined,
+  };
 }
 export const viewport: Viewport = { themeColor: "#0A0710" };
 
@@ -22,7 +33,7 @@ export default async function HovAppLayout({ children, params }: { children: Rea
   return (
     <SiteUiProvider value={{ zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets: imgs.planets, media: uiMedia }}>
       <OracleProvider value={oracle}>
-        <AppShell config={{ skins: settings.hovApp.skins, skin: settings.hovApp.skin, skinPicker: settings.hovApp.skinPicker, curtain: settings.hovApp.curtain, curtainTone: settings.hovApp.curtainTone, curtainEvery: settings.hovApp.curtainEvery, logo: settings.hovApp.logo, homeBanner: settings.hovApp.homeBanner }}><div data-shop={settings.shopEnabled ? "on" : "off"} className="contents">{children}</div></AppShell>
+        <AppShell config={{ skins: settings.hovApp.skins, skin: settings.hovApp.skin, skinPicker: settings.hovApp.skinPicker, curtain: settings.hovApp.curtain, curtainTone: settings.hovApp.curtainTone, curtainEvery: settings.hovApp.curtainEvery, logo: settings.hovApp.logo, homeBanner: settings.hovApp.homeBanner, brand: settings.appBrand, scanner: settings.hovApp.scanner }} fontClass={appFontClass}><div data-shop={settings.shopEnabled ? "on" : "off"} className="contents">{children}</div></AppShell>
       </OracleProvider>
     </SiteUiProvider>
   );

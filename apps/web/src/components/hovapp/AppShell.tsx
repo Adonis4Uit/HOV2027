@@ -1,77 +1,188 @@
 "use client";
-import { useTranslations } from "next-intl";
+/* eslint-disable @next/next/no-img-element */
+import { useLocale, useTranslations } from "next-intl";
+import type { CSSProperties } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon, type IconName } from "@/components/icons/Icon";
+import { TabIcon, type TabSet } from "@/components/icons/TabIcons";
 import { Link, usePathname } from "@/i18n/navigation";
+import { APP_TAB_HREF, APP_TAB_ICON, APP_TAB_SETKEY, colorVars, fontVars, resolveLook, say3, type AppTab } from "@/lib/app-brand";
 import { cn } from "@/lib/cn";
 import { AppConfigProvider, useAppConfig, type AppConfigValue } from "./AppConfig";
 import { AppLogo } from "./AppLogo";
 import { Starfield } from "./Starfield";
 
-const TABS: [string, string, IconName][] = [
-  ["/hovapp", "today", "sun"],
-  ["/hovapp/venus", "venus", "venus"],
-  ["/hovapp/oracle", "oracle", "tarot"],
-  ["/hovapp/fitting", "fitting", "atelier"],
-  ["/hovapp/scanner", "scanner", "eye"],
-  ["/hovapp/me", "me", "account"],
-];
-
 /**
- * The HOV app: its own night-sky shell (dark theme, top bar, six tabs at the bottom like a phone app),
- * separate from the boutique. It is the base of the future Android/iOS app.
+ * The HOV app: its own night-sky shell (dark theme, top bar, tabs at the bottom like a phone app), separate from
+ * the boutique. Its design (fonts, menu, icons, header, backdrop, shapes) comes from Admin › HOV APP › Design;
+ * members only pick the colours. It is the base of the future Android/iOS app.
  */
-export function AppShell({ children, config }: { children: React.ReactNode; config: AppConfigValue }) {
+export function AppShell({ children, config, fontClass }: { children: React.ReactNode; config: AppConfigValue; fontClass?: string }) {
   return (
     <AppConfigProvider value={config}>
-      <Shell>{children}</Shell>
+      <Shell fontClass={fontClass}>{children}</Shell>
     </AppConfigProvider>
   );
 }
 
-function Shell({ children }: { children: React.ReactNode }) {
+function TabGlyph({ tab, set, className }: { tab: AppTab; set: string; className?: string }) {
+  if (tab.img) return <img src={tab.img} alt="" className={cn("object-contain", className)} />;
+  if (tab.icon) return <Icon name={tab.icon as IconName} className={className} />;
+  if (set === "house") return <Icon name={APP_TAB_ICON[tab.key] as IconName} className={className} />;
+  return <TabIcon set={set as TabSet} name={APP_TAB_SETKEY[tab.key]} className={className} />;
+}
+
+function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?: string }) {
   const t = useTranslations("HovApp");
+  const locale = useLocale();
   const path = usePathname();
   const { profile } = useAuth();
-  const { current } = useAppConfig();
+  const { current, brand } = useAppConfig();
+  const look = resolveLook(brand);
   const first = (profile?.full_name ?? "").split(" ")[0];
   const active = (href: string) => (href === "/hovapp" ? path === href : path.startsWith(href));
+  const tabs = brand.tabs.filter((x) => x.on);
+  const label = (x: AppTab) => say3(x.label, locale) || t(`tabs.${x.key}`);
+  const style = { "--app-r": String(look.radius), ...fontVars(look.display, look.body), ...colorVars(brand.colors) } as CSSProperties;
+  const isAdmin = profile?.role === "admin";
+  const center = look.header === "center";
+  const premium = brand.premium && (
+    <Link href="/hovapp/me#premium" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[color:var(--app-gold)]/50 bg-[color:var(--app-gold)]/10 px-3.5 text-[10px] tracking-[0.18em] whitespace-nowrap text-[color:var(--app-glow)] uppercase">
+      ✦ {t("premium")}
+    </Link>
+  );
+  const me = (
+    <Link href="/hovapp/me" aria-label={t("tabs.me")} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 font-display text-sm">
+      {first ? first[0] : <Icon name="account" className="h-4 w-4" />}
+    </Link>
+  );
+  const adminLink = isAdmin && (
+    <Link href="/hovapp/admin" aria-label="Admin" className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[color:var(--app-gold)]/40 text-[color:var(--app-glow)]", path.startsWith("/hovapp/admin") && "bg-[color:var(--app-gold)]/20")}>
+      <Icon name="settings" className="h-4 w-4" />
+    </Link>
+  );
+
   return (
-    <div data-theme="dark" data-app-skin={current} className="relative isolate min-h-[100svh] bg-[color:var(--app-bg)] text-[color:var(--app-ink)]">
-      <div aria-hidden className="pointer-events-none fixed inset-0 -z-20 bg-[radial-gradient(120%_70%_at_50%_-10%,rgb(var(--app-tint)/.55),transparent_60%),radial-gradient(90%_60%_at_100%_100%,rgb(var(--app-tint2)/.45),transparent_60%),radial-gradient(70%_50%_at_0%_80%,rgb(var(--app-tint3)/.35),transparent_60%)]" />
-      <Starfield />
-      <header className="sticky top-0 z-40 border-b border-white/5 bg-[color:var(--app-bg)]/70 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5">
-          <Link href="/hovapp" aria-label={t("name")}><AppLogo /></Link>
-          <div className="flex items-center gap-2">
-            <Link href="/hovapp/me#premium" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[color:var(--app-gold)]/50 bg-[color:var(--app-gold)]/10 px-3.5 text-[10px] tracking-[0.18em] text-[color:var(--app-glow)] uppercase">
-              ✦ {t("premium")}
-            </Link>
-            <Link href="/hovapp/me" aria-label={t("tabs.me")} className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 font-display text-sm">
-              {first ? first[0] : <Icon name="account" className="h-4 w-4" />}
-            </Link>
+    <div
+      data-theme="dark"
+      data-app-skin={current}
+      data-app-look={look.design}
+      data-app-rs={look.radius !== 1 ? "" : undefined}
+      style={{ ...style, fontFamily: "var(--font-inter-tight), system-ui, sans-serif" }}
+      className={cn("relative isolate min-h-[100svh] bg-[color:var(--app-bg)] text-[color:var(--app-ink)]", fontClass)}
+    >
+      {look.bg !== "none" && <div aria-hidden className="pointer-events-none fixed inset-0 -z-20 bg-[radial-gradient(120%_70%_at_50%_-10%,rgb(var(--app-tint)/.55),transparent_60%),radial-gradient(90%_60%_at_100%_100%,rgb(var(--app-tint2)/.45),transparent_60%),radial-gradient(70%_50%_at_0%_80%,rgb(var(--app-tint3)/.35),transparent_60%)]" />}
+      {look.bg === "aurora" && <div aria-hidden className="hov-app-aurora" />}
+      {look.bg === "grain" && <div aria-hidden className="hov-app-grain" />}
+      {look.bg === "velvet" && <div aria-hidden className="hov-app-velvet" />}
+      {(look.bg === "stars" || look.bg === "aurora") && brand.stars > 0 && <Starfield density={brand.stars} />}
+
+      <header className={cn("sticky top-0 z-40 pt-[env(safe-area-inset-top)]", look.header === "solid" ? "border-b border-white/10 bg-[color:var(--app-panel)]" : "border-b border-white/5 bg-[color:var(--app-bg)]/70 backdrop-blur-xl")}>
+        {center ? (
+          <div className="mx-auto grid h-16 max-w-3xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4">
+            <span className="flex min-w-0 items-center gap-2">{premium}</span>
+            <Link href="/hovapp" aria-label={t("name")} className="min-w-0"><AppLogo compact /></Link>
+            <span className="flex items-center justify-end gap-2">{adminLink}{me}</span>
           </div>
-        </div>
+        ) : (
+          <div className="mx-auto flex h-16 max-w-3xl items-center justify-between gap-2 px-5">
+            <Link href="/hovapp" aria-label={t("name")} className="min-w-0"><AppLogo /></Link>
+            <div className="flex shrink-0 items-center gap-2">
+              {premium}
+              {adminLink}
+              {me}
+            </div>
+          </div>
+        )}
       </header>
-      <main key={path} className="mx-auto max-w-3xl animate-[hov-app-in_.6s_cubic-bezier(.2,.8,.2,1)_both] px-5 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))]">
+
+      <main key={path} className={cn("mx-auto animate-[hov-app-in_.6s_cubic-bezier(.2,.8,.2,1)_both] px-5 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))]", path.startsWith("/hovapp/admin") ? "max-w-6xl" : "max-w-3xl")}>
         {children}
       </main>
-      <nav aria-label={t("name")} className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(.6rem+env(safe-area-inset-bottom))]">
-        <ul className="mx-auto flex max-w-md items-stretch justify-between rounded-[1.6rem] border border-white/10 bg-[color:var(--app-panel)]/85 p-1.5 shadow-[0_20px_60px_-20px_rgba(0,0,0,.9)] backdrop-blur-xl">
-          {TABS.map(([href, key, icon]) => {
-            const on = active(href);
+
+      <Dock tabs={tabs} dock={look.dock} labels={look.labels} iconSet={look.icons} active={active} label={label} name={t("name")} />
+    </div>
+  );
+}
+
+function Dock({ tabs, dock, labels, iconSet, active, label, name }: { tabs: AppTab[]; dock: string; labels: boolean; iconSet: string; active: (h: string) => boolean; label: (x: AppTab) => string; name: string }) {
+  if (dock === "bar") {
+    return (
+      <nav aria-label={name} className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[color:var(--app-panel)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl">
+        <ul className="mx-auto flex max-w-3xl items-stretch justify-between px-2">
+          {tabs.map((x) => {
+            const on = active(APP_TAB_HREF[x.key]);
             return (
-              <li key={key} className="flex-1">
-                <Link href={href} aria-current={on ? "page" : undefined} className={cn("relative flex h-14 flex-col items-center justify-center gap-1 rounded-[1.2rem] text-[8px] tracking-[0.1em] uppercase transition-colors duration-300", on ? "text-[color:var(--app-glow)]" : "text-[color:var(--app-ink)]/55 hover:text-[color:var(--app-ink)]")}>
-                  {on && <span aria-hidden className="absolute inset-0 -z-10 animate-[hov-fade-in_.35s_both] rounded-[1.2rem] bg-[radial-gradient(circle_at_50%_0%,rgb(var(--app-halo)/.45),rgb(var(--app-tint)/.25)_60%,transparent)] ring-1 ring-[color:var(--app-rose)]/20" />}
-                  <Icon name={icon} className={cn("h-5 w-5 transition-transform duration-300", on && "-translate-y-0.5 scale-110")} />
-                  {t(`tabs.${key}`)}
+              <li key={x.key} className="min-w-0 flex-1">
+                <Link href={APP_TAB_HREF[x.key]} aria-current={on ? "page" : undefined} className={cn("relative flex h-16 flex-col items-center justify-center gap-1 text-center text-[8.5px] leading-tight tracking-[0.08em] uppercase transition-colors", on ? "text-[color:var(--app-glow)]" : "text-[color:var(--app-ink)]/55")}>
+                  {on && <span aria-hidden className="absolute inset-x-3 top-0 h-0.5 rounded-full bg-[color:var(--app-gold)]" />}
+                  <TabGlyph tab={x} set={iconSet} className="h-5 w-5" />
+                  {labels && <span className="block max-w-full truncate px-0.5">{label(x)}</span>}
                 </Link>
               </li>
             );
           })}
         </ul>
       </nav>
-    </div>
+    );
+  }
+  if (dock === "float") {
+    return (
+      <nav aria-label={name} className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[calc(.9rem+env(safe-area-inset-bottom))]">
+        <ul className="flex items-center gap-1 rounded-full border border-white/12 bg-[color:var(--app-panel)]/80 p-1.5 shadow-[0_20px_60px_-18px_rgba(0,0,0,.95),0_0_40px_-12px_rgb(var(--app-halo)/.6)] backdrop-blur-2xl">
+          {tabs.map((x) => {
+            const on = active(APP_TAB_HREF[x.key]);
+            return (
+              <li key={x.key}>
+                <Link href={APP_TAB_HREF[x.key]} aria-current={on ? "page" : undefined} aria-label={label(x)} className={cn("flex h-12 items-center justify-center gap-2 rounded-full transition-all duration-300", on ? "bg-[color:var(--app-gold)] px-4 text-[color:var(--app-bg)]" : "w-12 text-[color:var(--app-ink)]/65 hover:text-[color:var(--app-ink)]")}>
+                  <TabGlyph tab={x} set={iconSet} className="h-5 w-5 shrink-0" />
+                  {on && <span className="max-w-[7rem] truncate text-[10px] font-medium tracking-[0.12em] uppercase">{label(x)}</span>}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    );
+  }
+  if (dock === "orbit") {
+    return (
+      <nav aria-label={name} className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(.6rem+env(safe-area-inset-bottom))]">
+        <ul className="mx-auto flex max-w-md items-end justify-between rounded-[1.6rem] border border-white/10 bg-[color:var(--app-panel)]/85 px-2 pt-1 pb-1.5 shadow-[0_20px_60px_-20px_rgba(0,0,0,.9)] backdrop-blur-xl">
+          {tabs.map((x) => {
+            const on = active(APP_TAB_HREF[x.key]);
+            return (
+              <li key={x.key} className="min-w-0 flex-1">
+                <Link href={APP_TAB_HREF[x.key]} aria-current={on ? "page" : undefined} className={cn("flex flex-col items-center gap-1 text-center text-[8px] tracking-[0.1em] uppercase transition-all duration-300", on ? "text-[color:var(--app-glow)]" : "text-[color:var(--app-ink)]/55")}>
+                  <span className={cn("flex items-center justify-center rounded-full transition-all duration-500", on ? "-mt-6 h-14 w-14 bg-[radial-gradient(circle_at_30%_25%,var(--app-orb1),var(--app-orb2)_60%,var(--app-orb3))] text-[color:var(--app-bg)] shadow-[0_0_28px_rgb(var(--app-halo)/.7)] ring-4 ring-[color:var(--app-bg)]" : "h-10 w-10")}>
+                    <TabGlyph tab={x} set={iconSet} className={on ? "h-6 w-6" : "h-5 w-5"} />
+                  </span>
+                  {labels && <span className="block max-w-full truncate pb-0.5">{label(x)}</span>}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    );
+  }
+  const glass = dock === "glass";
+  return (
+    <nav aria-label={name} className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(.6rem+env(safe-area-inset-bottom))]">
+      <ul className={cn("mx-auto flex max-w-md items-stretch justify-between rounded-[1.6rem] border p-1.5 shadow-[0_20px_60px_-20px_rgba(0,0,0,.9)] backdrop-blur-xl", glass ? "border-[color:var(--app-gold)]/45 bg-[linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02))]" : "border-white/10 bg-[color:var(--app-panel)]/85")}>
+        {tabs.map((x) => {
+          const on = active(APP_TAB_HREF[x.key]);
+          return (
+            <li key={x.key} className="min-w-0 flex-1">
+              <Link href={APP_TAB_HREF[x.key]} aria-current={on ? "page" : undefined} className={cn("relative flex h-14 flex-col items-center justify-center gap-1 rounded-[1.2rem] text-center text-[8px] tracking-[0.1em] uppercase transition-colors duration-300", on ? "text-[color:var(--app-glow)]" : "text-[color:var(--app-ink)]/55 hover:text-[color:var(--app-ink)]")}>
+                {on && <span aria-hidden className={cn("absolute inset-0 -z-10 animate-[hov-fade-in_.35s_both] rounded-[1.2rem]", glass ? "bg-[color:var(--app-gold)]/15 ring-1 ring-[color:var(--app-gold)]/50" : "bg-[radial-gradient(circle_at_50%_0%,rgb(var(--app-halo)/.45),rgb(var(--app-tint)/.25)_60%,transparent)] ring-1 ring-[color:var(--app-rose)]/20")} />}
+                <TabGlyph tab={x} set={iconSet} className={cn("h-5 w-5 transition-transform duration-300", on && "-translate-y-0.5 scale-110")} />
+                {labels && <span className="block max-w-full truncate px-0.5">{label(x)}</span>}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }

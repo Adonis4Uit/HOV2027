@@ -3532,7 +3532,10 @@
         "emerald": "Emerald",
         "rosegold": "Rose gold",
         "obsidian": "Obsidian",
-        "aurora": "Aurora"
+        "aurora": "Aurora",
+        "cobalt": "Cobalt black",
+        "garnet": "Garnet",
+        "pearl": "Black pearl"
       }
     },
     "bannerEyebrow": "The HOV app",
@@ -3819,6 +3822,341 @@
       "tarotText": "The deep reading: past, present, hidden, advice, outcome. One and three cards stay free; this one costs credits each time, or nothing with Premium.",
       "compatTitle": "{a} and {b}: the couple styling",
       "compatText": "Two evening looks that answer each other, the colour that ties you, where to go and what to leave at home. Opened once, it stays yours."
+    },
+    "widget": {
+      "title": "Your Venus today",
+      "lead": "Your Venus in {mine} · Venus in the sky in {now}",
+      "mood": "Mood",
+      "colour": "Colour of the day",
+      "moon": "Moon",
+      "share": "Share",
+      "shared": "Done",
+      "open": "My Venus",
+      "venus": {
+        "same": {
+          "title": "Venus returns to your sign",
+          "text": "Your charm is at its peak: the day for the piece you love most."
+        },
+        "sextile": {
+          "title": "A friendly Venus",
+          "text": "Compliments come easily: say yes to an invitation."
+        },
+        "square": {
+          "title": "Venus tests your taste",
+          "text": "Don't buy on impulse today: try it on twice."
+        },
+        "trine": {
+          "title": "Venus is on your side",
+          "text": "Love and style flow: wear colour and be seen."
+        },
+        "opposition": {
+          "title": "Venus across the room",
+          "text": "You attract by contrast: dare the opposite of your usual."
+        },
+        "quiet": {
+          "title": "Venus elsewhere",
+          "text": "A calm day for the heart: care for what you already own."
+        }
+      }
+    },
+    "passports": {
+      "kicker": "Venus Passports",
+      "title": "Your passports ({n})",
+      "all": "All",
+      "you": "You",
+      "new": "New passport",
+      "empty": "No saved passports yet.",
+      "today": "turns {n} today",
+      "inDays": "turns {n} in {d} days",
+      "gift": "Send a passport as a gift",
+      "guestTitle": "Passports of the people you love",
+      "guestText": "Sign in to keep their passports and remember their birthdays.",
+      "signIn": "Sign in"
+    },
+    "scan2": {
+      "intro": {
+        "kicker": "New scan · automatic",
+        "title": "Look at the camera, we do the rest",
+        "text": "The scanner finds your face by itself, maps 478 points, balances the light and reads skin, iris, brows, hair and lips. No points to tap.",
+        "tip": {
+          "a": "Daylight from a window, no filters",
+          "b": "Hair off the forehead, no glasses",
+          "c": "Keep still for three seconds: it shoots by itself"
+        },
+        "start": "Start the scan",
+        "private": "Everything is read on your phone: the photo is never sent."
+      },
+      "live": {
+        "loading": "Preparing the scanner…",
+        "find": "Looking for your face…",
+        "closer": "Come a little closer",
+        "back": "Move back a little",
+        "center": "Face in the middle of the oval",
+        "light": "More light, please",
+        "hold": "Perfect · hold still",
+        "manual": "Face in the oval, then tap",
+        "auto": "When your face is still in the oval, the photo is taken by itself.",
+        "modelOff": "The precise scanner did not load: tap the button and we read with the quick method."
+      },
+      "phase": {
+        "detect": "Finding the face",
+        "mesh": "Face map",
+        "meshN": "{n} points",
+        "quick": "quick method",
+        "light": "Balancing the light",
+        "skin": "Reading the skin",
+        "eyes": "Reading the iris",
+        "hair": "Reading brows and hair",
+        "lips": "Reading the lips",
+        "shape": "Measuring the face",
+        "season": "Finding your season"
+      },
+      "light": {
+        "corrected": "Light balanced with the whites of your eyes.",
+        "balanced": "The light was already balanced.",
+        "none": "Light read from the whole picture."
+      },
+      "cast": {
+        "warm": "The picture has warm light: by a window the reading gets sharper.",
+        "cool": "The picture has cool light: by a window the reading gets sharper."
+      },
+      "noface": {
+        "title": "We can't see a face",
+        "text": "Face the camera with light on you, with no hands or hair over the face.",
+        "retry": "Try again",
+        "other": "Another photo",
+        "anyway": "Read it anyway"
+      },
+      "screen": {
+        "season": "Your season",
+        "gauges": "Your contrasts",
+        "palette": "Your palette",
+        "shape": "Your face",
+        "venus": "With your Venus",
+        "card": "Your card"
+      },
+      "stepOf": "{n} of {total}",
+      "next": "Next",
+      "back": "Back",
+      "points": "{n} points read",
+      "quick": "Quick reading",
+      "label": {
+        "skin": "Skin",
+        "hair": "Hair",
+        "eyes": "Eyes",
+        "lips": "Lips",
+        "brows": "Brows"
+      },
+      "names": {
+        "skin": {
+          "porcelain": "Porcelain",
+          "ivory": "Ivory",
+          "beige": "Beige",
+          "honey": "Honey",
+          "golden": "Golden",
+          "olive": "Olive",
+          "amber": "Amber",
+          "cocoa": "Cocoa",
+          "ebony": "Ebony"
+        },
+        "hair": {
+          "black": "Black",
+          "darkBrown": "Dark brown",
+          "brown": "Brown",
+          "lightBrown": "Light brown",
+          "darkBlonde": "Dark blonde",
+          "blonde": "Blonde",
+          "red": "Red",
+          "grey": "Silver"
+        },
+        "eyes": {
+          "black": "Black",
+          "brown": "Brown",
+          "hazel": "Hazel",
+          "amber": "Amber",
+          "green": "Green",
+          "grey": "Grey",
+          "blue": "Blue",
+          "lightBlue": "Light blue"
+        }
+      },
+      "nuance": {
+        "spring": {
+          "light": {
+            "name": "Light Spring",
+            "text": "The softest spring: warm but delicate. Peach, buttercream, light aqua and pale gold light you up."
+          },
+          "true": {
+            "name": "Warm Spring",
+            "text": "Sun-warmed and fresh. Coral, golden yellow, apple green and turquoise are your everyday."
+          },
+          "bright": {
+            "name": "Bright Spring",
+            "text": "Clear and lively, with real contrast. Poppy red, hot coral, emerald and bright turquoise."
+          }
+        },
+        "summer": {
+          "light": {
+            "name": "Light Summer",
+            "text": "Airy and cool. Powder blue, lavender, rose and soft silver keep your light."
+          },
+          "true": {
+            "name": "Cool Summer",
+            "text": "Calm and cool. Raspberry, slate blue, sea green and plum feel like you."
+          },
+          "soft": {
+            "name": "Soft Summer",
+            "text": "Muted and elegant. Dusty rose, sage, grey-blue and mauve, never shouting."
+          }
+        },
+        "autumn": {
+          "soft": {
+            "name": "Soft Autumn",
+            "text": "Warm and hazy. Camel, olive, terracotta and moss, with a velvet finish."
+          },
+          "true": {
+            "name": "Warm Autumn",
+            "text": "Golden and earthy. Rust, mustard, pumpkin and bronze are your signature."
+          },
+          "deep": {
+            "name": "Deep Autumn",
+            "text": "Rich and dark. Chocolate, burgundy, forest green and brass."
+          }
+        },
+        "winter": {
+          "deep": {
+            "name": "Deep Winter",
+            "text": "Dark and cool, with drama. Black, ruby, pine green and ink blue."
+          },
+          "true": {
+            "name": "Cool Winter",
+            "text": "Icy and clear. Pure white, cobalt, fuchsia and silver grey."
+          },
+          "bright": {
+            "name": "Bright Winter",
+            "text": "Sharp contrast and pure colour. Black and white, emerald, magenta, electric blue."
+          }
+        }
+      },
+      "gauge": {
+        "warmth": {
+          "title": "Undertone",
+          "lo": "Cool",
+          "hi": "Warm",
+          "t": {
+            "lo": "Pink and blue under the skin: silver, icy pastels and jewel tones flatter you.",
+            "mid": "Neutral: you can borrow from both sides, choose by mood.",
+            "hi": "Golden under the skin: cream instead of white, gold, warm earths and corals."
+          }
+        },
+        "value": {
+          "title": "Depth",
+          "lo": "Deep",
+          "hi": "Light",
+          "t": {
+            "lo": "Deep colouring: dark, rich colours hold your face without hiding it.",
+            "mid": "Medium colouring: you carry both light and dark, keep the middle tones near the face.",
+            "hi": "Light colouring: light and medium colours; very dark ones are best kept away from the face."
+          }
+        },
+        "chroma": {
+          "title": "Clarity",
+          "lo": "Soft",
+          "hi": "Bright",
+          "t": {
+            "lo": "Soft colouring: muted, powdery shades; neon and pure white take over.",
+            "mid": "Balanced clarity: clear colours with a touch of grey are your safe ground.",
+            "hi": "Bright colouring: pure, saturated colours make your eyes shine."
+          }
+        },
+        "contrast": {
+          "title": "Contrast",
+          "lo": "Low",
+          "hi": "High",
+          "t": {
+            "lo": "Low contrast between skin and hair: tone-on-tone looks are the most elegant on you.",
+            "mid": "Medium contrast: pair a light and a medium colour, not black and white.",
+            "hi": "High contrast: you can wear black and white, strong prints and sharp pairings."
+          }
+        }
+      },
+      "shape": {
+        "oval": {
+          "name": "Oval",
+          "text": "Balanced proportions, slightly longer than wide, with a soft jaw.",
+          "neck": "Almost all: V, boat, square and turtlenecks.",
+          "ear": "Any shape; drops and hoops look especially good.",
+          "glass": "Most frames; go for one as wide as your face.",
+          "hair": "Free choice: try a fringe or a side part to play."
+        },
+        "round": {
+          "name": "Round",
+          "text": "Width and length are close, with full cheeks and a soft jaw.",
+          "neck": "Deep V and long collars stretch the face.",
+          "ear": "Long drops and geometric shapes, not big round hoops.",
+          "glass": "Angular and rectangular frames.",
+          "hair": "Volume on top, long layers, a side part."
+        },
+        "square": {
+          "name": "Square",
+          "text": "Strong, wide jaw and a straight forehead, about the same width.",
+          "neck": "Round and scoop necklines, soft draping.",
+          "ear": "Round, curved and hoop earrings soften the lines.",
+          "glass": "Round and oval frames.",
+          "hair": "Soft waves and layers around the jaw."
+        },
+        "oblong": {
+          "name": "Long",
+          "text": "Clearly longer than wide, with forehead, cheeks and jaw in line.",
+          "neck": "Boat neck, crew neck and turtlenecks shorten the face.",
+          "ear": "Studs, short hoops and wide shapes.",
+          "glass": "Deep, oversized frames with a strong brow line.",
+          "hair": "A fringe and volume at the sides."
+        },
+        "heart": {
+          "name": "Heart",
+          "text": "Wide forehead and cheekbones, narrowing to a delicate chin.",
+          "neck": "Sweetheart, scoop and V necklines.",
+          "ear": "Teardrops and chandeliers wider at the bottom.",
+          "glass": "Frames lighter on top, cat-eye or rounded.",
+          "hair": "Volume at chin level, a side fringe."
+        },
+        "diamond": {
+          "name": "Diamond",
+          "text": "High, wide cheekbones with a narrower forehead and chin.",
+          "neck": "Boat neck, square and off-the-shoulder.",
+          "ear": "Studs and drops that are wider at the bottom.",
+          "glass": "Oval and cat-eye frames with detail on top.",
+          "hair": "Fullness at the forehead and chin, a fringe."
+        }
+      },
+      "ratio": {
+        "length": "Length / width",
+        "jaw": "Jaw / cheeks",
+        "forehead": "Forehead / cheeks",
+        "symmetry": "Balance"
+      },
+      "advice": {
+        "neck": "Necklines",
+        "ear": "Earrings",
+        "glass": "Glasses",
+        "hair": "Hair"
+      },
+      "shapeQuick": "Shape estimated from the outline (quick reading): with the face map it gets more precise.",
+      "venus": {
+        "noneTitle": "Your Venus is missing",
+        "noneText": "Calculate your Venus and the palette will tell you which colours are also the colours of your sign.",
+        "calc": "Calculate my Venus"
+      },
+      "card": {
+        "kicker": "My colours",
+        "shape": "Face",
+        "metal": "Metal",
+        "share": "Share",
+        "shared": "Shared ✓",
+        "download": "Download",
+        "shareText": "My colours by House of Venus"
+      }
     }
   },
   "Fitting": {
@@ -4907,5 +5245,36 @@
     "emptyLead": "Start with yours, then add the people you dress or love.",
     "mine": "Create my Venus Passport",
     "metaTitle": "Venus Passports"
+  },
+  "PassportTools": {
+    "compareKicker": "Passport with passport",
+    "compareTitle": "Compare two Venus Passports",
+    "first": "First passport",
+    "second": "Second passport",
+    "harmony": "harmony",
+    "sharedColours": "Colours that join you",
+    "forBoth": "Pieces that suit you both",
+    "both": "For both",
+    "noPieces": "No pieces for this pair in the shop right now: come back soon.",
+    "bdayKicker": "Birthdays",
+    "bdayTitle": "Birthdays coming up",
+    "bdayLead": "With their sky for today: the Moon in {sign} on their Venus.",
+    "today": "Turns {n} today!",
+    "tomorrow": "Turns {n} tomorrow",
+    "inDays": "In {d} days · turns {n}",
+    "sendGift": "Send the passport",
+    "giftIdeas": "Gift ideas",
+    "giftKicker": "A passport as a gift",
+    "giftTitle": "Give someone their Venus Passport",
+    "giftLead": "A digital postcard with their Venus, your message and a link that opens the whole passport.",
+    "giftFor": "Postcard for {name}",
+    "giftDefault": "For {name}: here is your Venus. Wear it proudly.",
+    "message": "Your message",
+    "tone": "Postcard colour",
+    "shareGift": "Send or save the postcard",
+    "copyLink": "Copy the passport link",
+    "giftNote": "The postcard is made in your browser. The link opens the passport in the calculator, no account needed.",
+    "cardKicker": "Venus Passport",
+    "cardVenus": "Venus in {sign}"
   }
 }

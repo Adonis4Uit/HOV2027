@@ -34,7 +34,7 @@ export default async function ReadingsPage({ params }: { params: Promise<{ local
   const heroImg = (await getSiteImages()).pages;
   return (
     <>
-      <PageHero image={heroImg.readings} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-20"
+      <PageHero page="readings" image={heroImg.readings} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-20"
         aside={<div className="flex gap-4">
           {[2, 3, 17].map((n, i) => (
             <div key={n} className="w-[150px]" style={{ transform: `rotate(${(i - 1) * 6}deg) translateY(${i === 1 ? -16 : 0}px)` }}>

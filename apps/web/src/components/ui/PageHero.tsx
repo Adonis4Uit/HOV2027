@@ -1,13 +1,16 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { pageVideoOf, type PageVideoPage } from "@/lib/page-videos";
+import { getSettings } from "@/lib/settings";
+import { PageVideo } from "./PageVideo";
 
 /**
  * The cinematic page opening shared by the inner pages: a full-bleed editorial picture (replaceable in
  * Admin › Images › Page covers) that slowly drifts, a dark veil so the title always reads, the title with
  * its mask reveal, a lead, optional actions and an optional aside (cards, stats…).
  */
-export function PageHero({
+export async function PageHero({
   image,
   kicker,
   title1,
@@ -18,6 +21,7 @@ export function PageHero({
   align = "left",
   focus = "center",
   className,
+  page,
 }: {
   image: string;
   kicker: ReactNode;
@@ -29,12 +33,16 @@ export function PageHero({
   align?: "left" | "center";
   focus?: string;
   className?: string;
+  /** Lets Admin lay a video loop over the photo of this page (default: photo only). */
+  page?: PageVideoPage;
 }) {
   const center = align === "center";
+  const video = page ? pageVideoOf((await getSettings()).pageVideos, page) : null;
   return (
     <header className={cn("relative isolate overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]", className)}>
       <div aria-hidden className="absolute inset-0 -z-10">
         <Image src={image} alt="" fill preload sizes="100vw" quality={75} className="hov-kenburns object-cover opacity-75" style={{ objectPosition: focus }} />
+        {video && <PageVideo src={video.src} focus={video.focus} opacity={video.opacity} />}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-[#0C0B0D]/55 to-[#0C0B0D]/25" />
         <div className={cn("absolute inset-0", center ? "bg-[radial-gradient(ellipse_at_center,rgba(12,11,13,.55),transparent_70%)]" : "bg-gradient-to-r from-[#0C0B0D]/85 via-[#0C0B0D]/35 to-transparent")} />
       </div>
@@ -63,3 +71,9 @@ export function PageHero({
 /** Buttons used inside PageHero. */
 export const heroBtn = "inline-flex h-12 items-center gap-3 bg-[#EDE6DA] px-7 text-[11px] tracking-[0.24em] text-[#0C0B0D] uppercase transition-colors hover:bg-[#C9A46A]";
 export const heroBtnGhost = "inline-flex h-12 items-center gap-3 border border-[#EDE6DA]/35 px-7 text-[11px] tracking-[0.24em] text-[#EDE6DA] uppercase backdrop-blur-sm transition-colors hover:border-[#C9A46A] hover:text-[#C9A46A]";
+
+/** The video layer alone, for pages that draw their own header (Venus, Astrology…). Renders nothing by default. */
+export async function PageVideoLayer({ page }: { page: PageVideoPage }) {
+  const video = pageVideoOf((await getSettings()).pageVideos, page);
+  return video ? <PageVideo src={video.src} focus={video.focus} opacity={video.opacity} /> : null;
+}

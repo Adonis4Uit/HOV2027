@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { CosmicBackdrop } from "@/components/ui/CosmicBackdrop";
+import { PageVideoLayer } from "@/components/ui/PageHero";
 import { Orbits } from "@/components/ui/Orbits";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { EmblemWheel } from "@/components/ui/EmblemWheel";
@@ -77,6 +78,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       <header className="relative isolate overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
         <div aria-hidden className="absolute inset-0 -z-10">
           <Image src={imgs.pages.astrology} alt="" fill preload sizes="100vw" className="hov-kenburns object-cover opacity-45" />
+          <PageVideoLayer page="astrology" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0D] via-[#0C0B0D]/70 to-[#0C0B0D]/30" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-transparent to-transparent" />
         </div>

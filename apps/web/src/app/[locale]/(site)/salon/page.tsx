@@ -44,7 +44,7 @@ export default async function Salon({ params, searchParams }: { params: Promise<
   const threads = (latest ?? []) as unknown as Thread[];
   return (
     <>
-      <PageHero image={imgs.pages.warsaw} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
+      <PageHero page="salon" image={imgs.pages.warsaw} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
         {member ? (
           <SalonMe m={member} signs={mySigns} />
         ) : (

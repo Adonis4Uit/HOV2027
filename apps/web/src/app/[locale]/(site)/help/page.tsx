@@ -33,7 +33,7 @@ export default async function HelpPage({ params }: { params: Promise<{ locale: s
       {seo.structured && (
         <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: cats.flatMap((c) => c.items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } }))) }} />
       )}
-      <PageHero image="/media/hero/hero-trench-eclipse.jpg" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={say(help.intro, locale) || t("lead")} />
+      <PageHero page="help" image="/media/hero/hero-trench-eclipse.jpg" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={say(help.intro, locale) || t("lead")} />
       <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 md:py-20">
         <HelpCentre
           cats={cats}

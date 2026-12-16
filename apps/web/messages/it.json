@@ -3532,7 +3532,10 @@
         "emerald": "Smeraldo",
         "rosegold": "Oro rosa",
         "obsidian": "Ossidiana",
-        "aurora": "Aurora"
+        "aurora": "Aurora",
+        "cobalt": "Nero cobalto",
+        "garnet": "Granato",
+        "pearl": "Perla nera"
       }
     },
     "bannerEyebrow": "L'app HOV",
@@ -3819,6 +3822,341 @@
       "tarotText": "La lettura profonda: passato, presente, nascosto, consiglio, esito. Una e tre carte restano gratis; questa costa crediti ogni volta, oppure niente con Premium.",
       "compatTitle": "{a} e {b}: lo styling di coppia",
       "compatText": "Due look da sera che si rispondono, il colore che vi lega, dove andare e cosa lasciare a casa. Aperto una volta, resta tuo."
+    },
+    "widget": {
+      "title": "La tua Venere oggi",
+      "lead": "La tua Venere in {mine} · Venere in cielo in {now}",
+      "mood": "Umore",
+      "colour": "Colore del giorno",
+      "moon": "Luna",
+      "share": "Condividi",
+      "shared": "Fatto",
+      "open": "La mia Venere",
+      "venus": {
+        "same": {
+          "title": "Venere torna nel tuo segno",
+          "text": "Il tuo fascino è al massimo: il giorno per il capo che ami di più."
+        },
+        "sextile": {
+          "title": "Una Venere amica",
+          "text": "I complimenti arrivano facili: di' di sì a un invito."
+        },
+        "square": {
+          "title": "Venere mette alla prova il tuo gusto",
+          "text": "Niente acquisti d'impulso oggi: provalo due volte."
+        },
+        "trine": {
+          "title": "Venere è dalla tua parte",
+          "text": "Amore e stile scorrono: indossa colore e fatti vedere."
+        },
+        "opposition": {
+          "title": "Venere dall'altra parte della sala",
+          "text": "Attrai per contrasto: osa l'opposto del solito."
+        },
+        "quiet": {
+          "title": "Venere altrove",
+          "text": "Una giornata calma per il cuore: cura ciò che hai già."
+        }
+      }
+    },
+    "passports": {
+      "kicker": "Passaporti di Venere",
+      "title": "I tuoi passaporti ({n})",
+      "all": "Tutti",
+      "you": "Tu",
+      "new": "Nuovo passaporto",
+      "empty": "Ancora nessun passaporto salvato.",
+      "today": "compie {n} anni oggi",
+      "inDays": "compie {n} anni tra {d} giorni",
+      "gift": "Invia un passaporto in regalo",
+      "guestTitle": "I passaporti delle persone che ami",
+      "guestText": "Accedi per salvare i loro passaporti e ricordare i compleanni.",
+      "signIn": "Accedi"
+    },
+    "scan2": {
+      "intro": {
+        "kicker": "Nuovo scan · automatico",
+        "title": "Guarda la fotocamera, al resto pensiamo noi",
+        "text": "Lo scanner trova il viso da solo, mappa 478 punti, bilancia la luce e legge pelle, iride, sopracciglia, capelli e labbra. Nessun punto da toccare.",
+        "tip": {
+          "a": "Luce di una finestra, senza filtri",
+          "b": "Capelli fuori dalla fronte, senza occhiali",
+          "c": "Resta ferma tre secondi: scatta da sola"
+        },
+        "start": "Inizia lo scan",
+        "private": "Tutto viene letto sul telefono: la foto non viene mai inviata."
+      },
+      "live": {
+        "loading": "Preparo lo scanner…",
+        "find": "Cerco il tuo viso…",
+        "closer": "Avvicinati un po'",
+        "back": "Allontanati un po'",
+        "center": "Viso al centro dell'ovale",
+        "light": "Più luce, per favore",
+        "hold": "Perfetto · resta ferma",
+        "manual": "Viso nell'ovale, poi tocca",
+        "auto": "Quando il viso è fermo nell'ovale, la foto si scatta da sola.",
+        "modelOff": "Lo scanner preciso non si è caricato: tocca il pulsante e leggiamo con il metodo rapido."
+      },
+      "phase": {
+        "detect": "Cerco il viso",
+        "mesh": "Mappa del viso",
+        "meshN": "{n} punti",
+        "quick": "metodo rapido",
+        "light": "Bilancio la luce",
+        "skin": "Leggo la pelle",
+        "eyes": "Leggo l'iride",
+        "hair": "Leggo sopracciglia e capelli",
+        "lips": "Leggo le labbra",
+        "shape": "Misuro il viso",
+        "season": "Trovo la tua stagione"
+      },
+      "light": {
+        "corrected": "Luce bilanciata con il bianco degli occhi.",
+        "balanced": "La luce era già bilanciata.",
+        "none": "Luce letta da tutta la foto."
+      },
+      "cast": {
+        "warm": "La foto ha una luce calda: vicino a una finestra la lettura è più precisa.",
+        "cool": "La foto ha una luce fredda: vicino a una finestra la lettura è più precisa."
+      },
+      "noface": {
+        "title": "Non vediamo un viso",
+        "text": "Guarda la fotocamera con la luce sul viso, senza mani o capelli davanti.",
+        "retry": "Riprova",
+        "other": "Un'altra foto",
+        "anyway": "Leggi lo stesso"
+      },
+      "screen": {
+        "season": "La tua stagione",
+        "gauges": "I tuoi contrasti",
+        "palette": "La tua palette",
+        "shape": "Il tuo viso",
+        "venus": "Con la tua Venere",
+        "card": "La tua card"
+      },
+      "stepOf": "{n} di {total}",
+      "next": "Avanti",
+      "back": "Indietro",
+      "points": "{n} punti letti",
+      "quick": "Lettura rapida",
+      "label": {
+        "skin": "Pelle",
+        "hair": "Capelli",
+        "eyes": "Occhi",
+        "lips": "Labbra",
+        "brows": "Sopracciglia"
+      },
+      "names": {
+        "skin": {
+          "porcelain": "Porcellana",
+          "ivory": "Avorio",
+          "beige": "Beige",
+          "honey": "Miele",
+          "golden": "Dorata",
+          "olive": "Olivastra",
+          "amber": "Ambra",
+          "cocoa": "Cacao",
+          "ebony": "Ebano"
+        },
+        "hair": {
+          "black": "Neri",
+          "darkBrown": "Castano scuro",
+          "brown": "Castani",
+          "lightBrown": "Castano chiaro",
+          "darkBlonde": "Biondo scuro",
+          "blonde": "Biondi",
+          "red": "Rossi",
+          "grey": "Argento"
+        },
+        "eyes": {
+          "black": "Neri",
+          "brown": "Marroni",
+          "hazel": "Nocciola",
+          "amber": "Ambra",
+          "green": "Verdi",
+          "grey": "Grigi",
+          "blue": "Blu",
+          "lightBlue": "Azzurri"
+        }
+      },
+      "nuance": {
+        "spring": {
+          "light": {
+            "name": "Primavera Chiara",
+            "text": "La primavera più delicata: calda ma leggera. Pesca, crema, acquamarina chiaro e oro pallido ti illuminano."
+          },
+          "true": {
+            "name": "Primavera Calda",
+            "text": "Fresca e baciata dal sole. Corallo, giallo oro, verde mela e turchese sono il tuo quotidiano."
+          },
+          "bright": {
+            "name": "Primavera Brillante",
+            "text": "Limpida e vivace, con un vero contrasto. Rosso papavero, corallo acceso, smeraldo e turchese brillante."
+          }
+        },
+        "summer": {
+          "light": {
+            "name": "Estate Chiara",
+            "text": "Ariosa e fresca. Azzurro polvere, lavanda, rosa e argento morbido tengono la tua luce."
+          },
+          "true": {
+            "name": "Estate Fredda",
+            "text": "Calma e fresca. Lampone, blu ardesia, verde mare e prugna ti somigliano."
+          },
+          "soft": {
+            "name": "Estate Tenue",
+            "text": "Smorzata ed elegante. Rosa antico, salvia, grigio-azzurro e malva, mai urlati."
+          }
+        },
+        "autumn": {
+          "soft": {
+            "name": "Autunno Tenue",
+            "text": "Calda e velata. Cammello, oliva, terracotta e muschio, con un effetto vellutato."
+          },
+          "true": {
+            "name": "Autunno Caldo",
+            "text": "Dorata e terrosa. Ruggine, senape, zucca e bronzo sono la tua firma."
+          },
+          "deep": {
+            "name": "Autunno Profondo",
+            "text": "Ricca e scura. Cioccolato, bordeaux, verde bosco e ottone."
+          }
+        },
+        "winter": {
+          "deep": {
+            "name": "Inverno Profondo",
+            "text": "Scura e fredda, con dramma. Nero, rubino, verde pino e blu inchiostro."
+          },
+          "true": {
+            "name": "Inverno Freddo",
+            "text": "Ghiacciata e limpida. Bianco puro, cobalto, fucsia e grigio argento."
+          },
+          "bright": {
+            "name": "Inverno Brillante",
+            "text": "Contrasto netto e colore puro. Bianco e nero, smeraldo, magenta, blu elettrico."
+          }
+        }
+      },
+      "gauge": {
+        "warmth": {
+          "title": "Sottotono",
+          "lo": "Freddo",
+          "hi": "Caldo",
+          "t": {
+            "lo": "Rosa e blu sotto la pelle: argento, pastelli ghiacciati e toni gioiello ti valorizzano.",
+            "mid": "Neutro: puoi prendere da entrambi i lati, scegli secondo l'umore.",
+            "hi": "Dorato sotto la pelle: panna al posto del bianco, oro, terre calde e coralli."
+          }
+        },
+        "value": {
+          "title": "Profondità",
+          "lo": "Scura",
+          "hi": "Chiara",
+          "t": {
+            "lo": "Colorazione profonda: colori scuri e ricchi reggono il viso senza nasconderlo.",
+            "mid": "Colorazione media: porti sia chiaro sia scuro, tieni i toni medi vicino al viso.",
+            "hi": "Colorazione chiara: colori chiari e medi; i molto scuri meglio lontano dal viso."
+          }
+        },
+        "chroma": {
+          "title": "Luminosità",
+          "lo": "Tenue",
+          "hi": "Brillante",
+          "t": {
+            "lo": "Colorazione tenue: sfumature smorzate e cipriate; neon e bianco puro prendono il sopravvento.",
+            "mid": "Luminosità equilibrata: colori limpidi con un tocco di grigio sono il tuo terreno sicuro.",
+            "hi": "Colorazione brillante: colori puri e saturi fanno brillare gli occhi."
+          }
+        },
+        "contrast": {
+          "title": "Contrasto",
+          "lo": "Basso",
+          "hi": "Alto",
+          "t": {
+            "lo": "Poco contrasto tra pelle e capelli: i look tono su tono sono i più eleganti su di te.",
+            "mid": "Contrasto medio: abbina un colore chiaro e uno medio, non bianco e nero.",
+            "hi": "Contrasto alto: puoi portare bianco e nero, stampe forti e accostamenti netti."
+          }
+        }
+      },
+      "shape": {
+        "oval": {
+          "name": "Ovale",
+          "text": "Proporzioni equilibrate, un po' più lungo che largo, con la mascella morbida.",
+          "neck": "Quasi tutte: a V, a barca, quadrate e dolcevita.",
+          "ear": "Qualsiasi forma; pendenti e cerchi stanno benissimo.",
+          "glass": "La maggior parte delle montature; scegline una larga quanto il viso.",
+          "hair": "Scelta libera: prova una frangia o la riga di lato."
+        },
+        "round": {
+          "name": "Rotondo",
+          "text": "Larghezza e lunghezza simili, guance piene e mascella morbida.",
+          "neck": "Scolli a V profondi e colli lunghi allungano il viso.",
+          "ear": "Pendenti lunghi e forme geometriche, non cerchi grandi.",
+          "glass": "Montature squadrate e rettangolari.",
+          "hair": "Volume in alto, scalature lunghe, riga di lato."
+        },
+        "square": {
+          "name": "Squadrato",
+          "text": "Mascella forte e larga e fronte dritta, quasi della stessa larghezza.",
+          "neck": "Scolli tondi e ampi, drappeggi morbidi.",
+          "ear": "Orecchini tondi, curvi e a cerchio ammorbidiscono le linee.",
+          "glass": "Montature tonde e ovali.",
+          "hair": "Onde morbide e scalature intorno alla mascella."
+        },
+        "oblong": {
+          "name": "Allungato",
+          "text": "Chiaramente più lungo che largo, con fronte, zigomi e mascella in linea.",
+          "neck": "Scollo a barca, girocollo e dolcevita accorciano il viso.",
+          "ear": "Punti luce, cerchi piccoli e forme larghe.",
+          "glass": "Montature alte e grandi, con la linea delle sopracciglia marcata.",
+          "hair": "Una frangia e volume ai lati."
+        },
+        "heart": {
+          "name": "A cuore",
+          "text": "Fronte e zigomi larghi che si stringono verso un mento delicato.",
+          "neck": "Scolli a cuore, tondi e a V.",
+          "ear": "Gocce e chandelier più larghi in basso.",
+          "glass": "Montature leggere in alto, cat-eye o tonde.",
+          "hair": "Volume all'altezza del mento, frangia laterale."
+        },
+        "diamond": {
+          "name": "A diamante",
+          "text": "Zigomi alti e larghi, con fronte e mento più stretti.",
+          "neck": "Scollo a barca, quadrato e spalle scoperte.",
+          "ear": "Punti luce e pendenti più larghi in basso.",
+          "glass": "Montature ovali e cat-eye con dettagli in alto.",
+          "hair": "Volume alla fronte e al mento, una frangia."
+        }
+      },
+      "ratio": {
+        "length": "Lunghezza / larghezza",
+        "jaw": "Mascella / zigomi",
+        "forehead": "Fronte / zigomi",
+        "symmetry": "Equilibrio"
+      },
+      "advice": {
+        "neck": "Scolli",
+        "ear": "Orecchini",
+        "glass": "Occhiali",
+        "hair": "Capelli"
+      },
+      "shapeQuick": "Forma stimata dal contorno (lettura rapida): con la mappa del viso è più precisa.",
+      "venus": {
+        "noneTitle": "Manca la tua Venere",
+        "noneText": "Calcola la tua Venere e la palette ti dirà quali colori sono anche i colori del tuo segno.",
+        "calc": "Calcola la mia Venere"
+      },
+      "card": {
+        "kicker": "I miei colori",
+        "shape": "Viso",
+        "metal": "Metallo",
+        "share": "Condividi",
+        "shared": "Condivisa ✓",
+        "download": "Scarica",
+        "shareText": "I miei colori by House of Venus"
+      }
     }
   },
   "Fitting": {
@@ -4907,5 +5245,36 @@
     "emptyLead": "Inizia dal tuo, poi aggiungi le persone che vesti o ami.",
     "mine": "Crea il mio Passaporto di Venere",
     "metaTitle": "Passaporti di Venere"
+  },
+  "PassportTools": {
+    "compareKicker": "Passaporto con passaporto",
+    "compareTitle": "Confronta due Passaporti di Venere",
+    "first": "Primo passaporto",
+    "second": "Secondo passaporto",
+    "harmony": "armonia",
+    "sharedColours": "I colori che vi uniscono",
+    "forBoth": "Capi che stanno bene a entrambi",
+    "both": "Per entrambi",
+    "noPieces": "Nessun capo per questa coppia in negozio ora: torna presto.",
+    "bdayKicker": "Compleanni",
+    "bdayTitle": "I prossimi compleanni",
+    "bdayLead": "Con il loro cielo di oggi: la Luna in {sign} sulla loro Venere.",
+    "today": "Oggi compie {n} anni!",
+    "tomorrow": "Domani compie {n} anni",
+    "inDays": "Tra {d} giorni · compie {n} anni",
+    "sendGift": "Invia il passaporto",
+    "giftIdeas": "Idee regalo",
+    "giftKicker": "Un passaporto in regalo",
+    "giftTitle": "Regala a qualcuno il suo Passaporto di Venere",
+    "giftLead": "Una cartolina digitale con la sua Venere, il tuo messaggio e un link che apre tutto il passaporto.",
+    "giftFor": "Cartolina per {name}",
+    "giftDefault": "Per {name}: ecco la tua Venere. Indossala con orgoglio.",
+    "message": "Il tuo messaggio",
+    "tone": "Colore della cartolina",
+    "shareGift": "Invia o salva la cartolina",
+    "copyLink": "Copia il link del passaporto",
+    "giftNote": "La cartolina nasce nel tuo browser. Il link apre il passaporto nel calcolatore, senza account.",
+    "cardKicker": "Passaporto di Venere",
+    "cardVenus": "Venere in {sign}"
   }
 }

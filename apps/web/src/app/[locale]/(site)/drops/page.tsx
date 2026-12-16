@@ -36,7 +36,7 @@ export default async function DropsPage({ params }: { params: Promise<{ locale: 
   const { pages: heroImg, drops: dropImgs } = await getSiteImages();
   return (
     <>
-      <PageHero image={heroImg.drops} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} />
+      <PageHero page="drops" image={heroImg.drops} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} />
 
       <div className="mx-auto max-w-[1440px] px-6">
         {drops.map((d, i) => {

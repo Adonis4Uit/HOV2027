@@ -9,6 +9,8 @@ import { cityById } from "@/lib/cities";
 import { signNames } from "@/lib/i18n-helpers";
 import { getSiteImages } from "@/lib/site-media";
 import { getSession } from "@/lib/supabase/server";
+import { PassportTools } from "@/components/account/PassportTools";
+import { skyNow } from "@/lib/sky";
 
 export const dynamic = "force-dynamic";
 
@@ -105,6 +107,15 @@ export default async function PassportsPage({ params }: { params: Promise<{ loca
           })}
         </ul>
       )}
+
+      <PassportTools
+        cards={cards}
+        signs={signs}
+        signsIn={signsIn}
+        locale={locale}
+        moonSign={(skyNow().planets.find((p) => p.body === "Moon")?.sign ?? "aries") as Sign}
+        emblems={Object.fromEntries(Object.entries(emblems).map(([k, v]) => [k, typeof v === "string" ? v : v.src]))}
+      />
 
       <section className="border-t border-hairline pt-10">
         <h3 className="font-display text-2xl">{t("manage")}</h3>

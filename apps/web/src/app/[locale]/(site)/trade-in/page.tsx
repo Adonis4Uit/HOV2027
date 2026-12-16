@@ -22,7 +22,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const [t, ui] = await Promise.all([getTranslations("Lab.tradein"), getUiMedia()]);
   return (
     <>
-      <PageHero image={ui["lab.tradein"]!} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} />
+      <PageHero page="trade-in" image={ui["lab.tradein"]!} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} />
       <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:py-24">
         <ol className="mb-14 grid gap-4 md:grid-cols-3">
           {[1, 2, 3].map((n) => (

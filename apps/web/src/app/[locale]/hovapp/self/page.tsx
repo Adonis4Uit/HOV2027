@@ -1,12 +1,13 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FigureScan } from "@/components/hovapp/FigureScan";
 import { SelfScanner } from "@/components/hovapp/SelfScanner";
+import { SelfScannerV2 } from "@/components/hovapp/SelfScannerV2";
 import { Link } from "@/i18n/navigation";
 import { getSettings } from "@/lib/settings";
 
 export const revalidate = 300;
 
-/** HOV app › the self scanner: your colour season from a selfie, read on the phone. */
+/** HOV app › the self scanner: your colour season from a selfie, read on the phone (v2 automatic by default; the admin can switch back to the classic one). */
 export default async function AppSelf({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -19,7 +20,7 @@ export default async function AppSelf({ params }: { params: Promise<{ locale: st
         <h1 className="mt-2 font-display text-[clamp(2.4rem,8vw,3.6rem)] leading-[0.95]">{t("title")}</h1>
         <p className="mx-auto mt-3 max-w-md text-sm text-[color:var(--app-ink)]/65">{t("lead")}</p>
       </header>
-      <SelfScanner cost={s.appPlans.costs.selfscan} />
+      {s.hovApp.scanner === "classic" ? <SelfScanner cost={s.appPlans.costs.selfscan} /> : <SelfScannerV2 cost={s.appPlans.costs.selfscan} />}
       <FigureScan />
     </div>
   );

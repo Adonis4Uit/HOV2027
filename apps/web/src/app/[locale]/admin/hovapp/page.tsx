@@ -6,6 +6,7 @@ import { PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
 import { getSettings } from "@/lib/settings";
 import { getAllGarments } from "@/lib/tryon";
+import { appFontClass } from "@/lib/app-fonts";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +33,7 @@ export default async function AdminHovApp({ params }: { params: Promise<{ locale
   return (
     <>
       <PageHead title={d.nav.hovapp ?? "HOV APP"} lead={LEAD[locale] ?? LEAD.en} />
-      <HovAppManager initial={{ app: s.hovApp, plans: s.appPlans, garments: g.list, saved: g.saved, providers: s.authProviders, testMode: s.testMode, myEmail: profile?.email ?? user?.email ?? "", admin: role === "admin", orders: (o.data ?? []) as AdminAppOrder[], members: (m.data ?? []) as AdminAppMember[] }} savedLabel={d.common.saved} errorLabel={d.common.error} />
+      <HovAppManager fontClass={appFontClass} initial={{ brand: s.appBrand, app: s.hovApp, plans: s.appPlans, garments: g.list, saved: g.saved, providers: s.authProviders, testMode: s.testMode, myEmail: profile?.email ?? user?.email ?? "", admin: role === "admin", orders: (o.data ?? []) as AdminAppOrder[], members: (m.data ?? []) as AdminAppMember[] }} savedLabel={d.common.saved} errorLabel={d.common.error} />
     </>
   );
 }

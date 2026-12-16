@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CosmicBackdrop } from "@/components/ui/CosmicBackdrop";
+import { PageVideoLayer } from "@/components/ui/PageHero";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
 import { signNames } from "@/lib/i18n-helpers";
@@ -41,6 +42,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
       <header className="relative isolate overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
         <div aria-hidden className="absolute inset-0 -z-10">
           <Image src={venusCover} alt="" fill preload sizes="100vw" className="hov-kenburns object-cover opacity-40" />
+          <PageVideoLayer page="venus" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0D] via-[#0C0B0D]/70 to-[#0C0B0D]/30" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-transparent to-transparent" />
         </div>

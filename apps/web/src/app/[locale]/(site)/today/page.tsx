@@ -54,7 +54,7 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
   const was = Object.fromEntries(products.filter((p) => p.onSale && p.was).map((p) => [p.slug, price.format(p.was!)]));
   return (
     <>
-      <PageHero image={ui["lab.today"]!} kicker={fmt.dateTime(now, { weekday: "long", day: "numeric", month: "long" })} title1={t("title1")} title2={t("title2")} lead={t("lead")} />
+      <PageHero page="today" image={ui["lab.today"]!} kicker={fmt.dateTime(now, { weekday: "long", day: "numeric", month: "long" })} title1={t("title1")} title2={t("title2")} lead={t("lead")} />
       <div className="mx-auto max-w-[1440px] space-y-20 px-4 py-16 sm:px-6 md:py-24">
         <section className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
           <div className="relative overflow-hidden rounded-[28px] bg-[#0F0C16] p-7 text-[#F3ECE0] md:p-12">

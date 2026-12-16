@@ -1,3 +1,4 @@
+import { normalizePageVideos, type PageVideos } from "./page-videos";
 import { HEADER_DEFAULT, normalizeHeader, type HeaderStyle } from "./header-style";
 import { HERO_KEYS, type HeroVideoKey } from "./hero-videos";
 import { normalizeUserMenu, USER_MENU_DEFAULT, type UserMenu } from "./user-menu";
@@ -8,7 +9,8 @@ import { LAB_DEFAULT, normalizeLab, type LabSettings } from "./lab";
 import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, normalizeMethods, PAYMENT_DEFAULT, type FooterCol, type NavItem, type PaymentMethod } from "./site-structure";
 import { normalizeHome, normalizeSections, SECTIONS_DEFAULT, HOME_DEFAULT, type HomeBlock, type Sections, type ZodiacStyle } from "./sections";
 import { createPublicClient } from "./supabase/public";
-import { APP_SKINS, isSkin, type AppSkin } from "./app-skins";
+import { APP_SKINS, DEFAULT_SKIN, isSkin, NEW_SKINS, type AppSkin } from "./app-skins";
+import { APP_BRAND_DEFAULT, normalizeAppBrand, type AppBrand } from "./app-brand";
 
 export type Announcement = { enabled: boolean; en?: string; pl?: string; it?: string };
 export type { ReadingKind } from "./reading-kinds";
@@ -47,12 +49,12 @@ export function normalizeAppPlans(v: unknown): AppPlans {
   return { monthly: n(d.monthly, APP_PLANS_DEFAULT.monthly), yearly: n(d.yearly, APP_PLANS_DEFAULT.yearly), packs: packs.length ? packs : APP_PLANS_DEFAULT.packs, payments: d.payments === true, welcome: i(d.welcome, APP_PLANS_DEFAULT.welcome, 500), premiumCredits: i(d.premiumCredits, APP_PLANS_DEFAULT.premiumCredits, 1000), costs: Object.fromEntries(APP_COST_KEYS.map((k) => [k, i(d.costs?.[k], APP_PLANS_DEFAULT.costs[k], 1000)])) as Record<AppCostKey, number> };
 }
 /** The HOV APP on the site: where it is linked from, and how the fitting room opens (Admin › HOV APP). */
-export type HovAppSettings = { menu: boolean; banner: boolean; dock: boolean; account: boolean; bannerImage: string; mannequin: "couture" | "classic" | "scan"; ownPieces: boolean; snapshots: boolean; /** The body modelled from a photograph (GLB), offered as a third mannequin. */ scan: boolean; scanFemale: string; scanMale: string; /** Looks of the app members may choose from, and the one it opens with. */ skins: AppSkin[]; skin: AppSkin; skinPicker: boolean; /** The fitting room opens like a real one: two curtains part. */ curtain: boolean; curtainTone: "plum" | "noir" | "ivory" | "emerald"; curtainEvery: boolean; /** A picture instead of the house mark in the app logo. */ logo: string; /** The band on the app home that leads to the scanners and the fitting room. */ homeBanner: boolean; /** The realistic mannequin wears the cloth of the packshot itself (weave and print read from the photo). */ photoCloth: boolean; /** The counsel of Venus in the fitting room, and a look composed for each sign (slugs of pieces; empty = the house picks). */ advice: boolean; signLooks: Record<string, string[]> };
+export type HovAppSettings = { menu: boolean; banner: boolean; dock: boolean; account: boolean; bannerImage: string; mannequin: "couture" | "classic" | "scan"; ownPieces: boolean; snapshots: boolean; /** The body modelled from a photograph (GLB), offered as a third mannequin. */ scan: boolean; scanFemale: string; scanMale: string; /** Looks of the app members may choose from, and the one it opens with. */ skins: AppSkin[]; skin: AppSkin; skinPicker: boolean; /** The fitting room opens like a real one: two curtains part. */ curtain: boolean; curtainTone: "plum" | "noir" | "ivory" | "emerald"; curtainEvery: boolean; /** A picture instead of the house mark in the app logo. */ logo: string; /** The band on the app home that leads to the scanners and the fitting room. */ homeBanner: boolean; /** The realistic mannequin wears the cloth of the packshot itself (weave and print read from the photo). */ photoCloth: boolean; /** The counsel of Venus in the fitting room, and a look composed for each sign (slugs of pieces; empty = the house picks). */ advice: boolean; signLooks: Record<string, string[]>; /** 2 = the list of skins was saved after cobalt, garnet and pearl existed. */ skinsV?: number; /** Self scanner: the new automatic one (v2) or the first one with points set by hand (classic). */ scanner: "v2" | "classic" };
 const SCAN_URL = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/tryon/";
-export const HOV_APP_DEFAULT: HovAppSettings = { menu: true, banner: true, dock: true, account: true, bannerImage: "", mannequin: "scan", ownPieces: true, snapshots: true, scan: true, scanFemale: SCAN_URL + "mannequin-f.glb", scanMale: SCAN_URL + "mannequin-m.glb", skins: [...APP_SKINS], skin: "venus", skinPicker: true, curtain: true, curtainTone: "plum", curtainEvery: false, logo: "", homeBanner: true, photoCloth: true, advice: true, signLooks: {} };
+export const HOV_APP_DEFAULT: HovAppSettings = { menu: true, banner: true, dock: true, account: true, bannerImage: "", mannequin: "scan", ownPieces: true, snapshots: true, scan: true, scanFemale: SCAN_URL + "mannequin-f.glb", scanMale: SCAN_URL + "mannequin-m.glb", skins: [...APP_SKINS], skin: DEFAULT_SKIN, skinPicker: true, curtain: true, curtainTone: "plum", curtainEvery: false, logo: "", homeBanner: true, photoCloth: true, advice: true, signLooks: {}, scanner: "v2" };
 export function normalizeHovApp(v: unknown): HovAppSettings {
   const d = (v ?? {}) as Partial<HovAppSettings>;
-  return { menu: d.menu !== false, banner: d.banner !== false, dock: d.dock !== false, account: d.account !== false, bannerImage: typeof d.bannerImage === "string" ? d.bannerImage : "", mannequin: d.mannequin === "classic" ? "classic" : d.mannequin === "couture" || d.scan === false ? "couture" : "scan", ownPieces: d.ownPieces !== false, snapshots: d.snapshots !== false, scan: d.scan !== false, scanFemale: typeof d.scanFemale === "string" && d.scanFemale ? d.scanFemale : HOV_APP_DEFAULT.scanFemale, scanMale: typeof d.scanMale === "string" && d.scanMale ? d.scanMale : HOV_APP_DEFAULT.scanMale, skins: Array.isArray(d.skins) ? (d.skins as unknown[]).filter(isSkin) : [...APP_SKINS], skin: isSkin(d.skin) ? d.skin : "venus", skinPicker: d.skinPicker !== false, curtain: d.curtain !== false, curtainTone: (["plum", "noir", "ivory", "emerald"] as const).find((x) => x === d.curtainTone) ?? "plum", curtainEvery: d.curtainEvery === true, logo: typeof d.logo === "string" ? d.logo : "", homeBanner: d.homeBanner !== false, photoCloth: d.photoCloth !== false, advice: d.advice !== false, signLooks: d.signLooks && typeof d.signLooks === "object" ? Object.fromEntries(Object.entries(d.signLooks as Record<string, unknown>).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, (v as unknown[]).filter((x): x is string => typeof x === "string").slice(0, 8)])) : {} };
+  return { menu: d.menu !== false, banner: d.banner !== false, dock: d.dock !== false, account: d.account !== false, bannerImage: typeof d.bannerImage === "string" ? d.bannerImage : "", mannequin: d.mannequin === "classic" ? "classic" : d.mannequin === "couture" || d.scan === false ? "couture" : "scan", ownPieces: d.ownPieces !== false, snapshots: d.snapshots !== false, scan: d.scan !== false, scanFemale: typeof d.scanFemale === "string" && d.scanFemale ? d.scanFemale : HOV_APP_DEFAULT.scanFemale, scanMale: typeof d.scanMale === "string" && d.scanMale ? d.scanMale : HOV_APP_DEFAULT.scanMale, skins: Array.isArray(d.skins) ? [...(d.skins as unknown[]).filter(isSkin), ...(d.skinsV === 2 ? [] : NEW_SKINS.filter((k) => !(d.skins as unknown[]).includes(k)))] : [...APP_SKINS], skin: isSkin(d.skin) && d.skinsV === 2 ? d.skin : isSkin(d.skin) && d.skin !== "venus" ? d.skin : DEFAULT_SKIN, skinPicker: d.skinPicker !== false, curtain: d.curtain !== false, curtainTone: (["plum", "noir", "ivory", "emerald"] as const).find((x) => x === d.curtainTone) ?? "plum", curtainEvery: d.curtainEvery === true, logo: typeof d.logo === "string" ? d.logo : "", homeBanner: d.homeBanner !== false, photoCloth: d.photoCloth !== false, advice: d.advice !== false, signLooks: d.signLooks && typeof d.signLooks === "object" ? Object.fromEntries(Object.entries(d.signLooks as Record<string, unknown>).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, (v as unknown[]).filter((x): x is string => typeof x === "string").slice(0, 8)])) : {}, scanner: d.scanner === "classic" ? "classic" : "v2" };
 }
 export type FloatDock = { top: boolean; orbit: boolean; install: boolean; items: DockItem[]; /** How the spheres open: a rising curve, a straight column, or a quarter circle. */ layout?: "rise" | "column" | "arc"; /** Names beside the spheres. */ labels?: boolean;
   /** Look of the spheres (lib/dock-styles SPHERE_SETS). */ sphereSet?: string;
@@ -93,6 +95,9 @@ export type SiteSettings = {
   navExtra: NavItem[];
   footer: FooterCol[];
   heroVideo: HeroVideoKey;
+  pageVideos: PageVideos;
+  /** HOV APP design and brand (admin only). */
+  appBrand: AppBrand;
   sections: Sections;
   home: HomeBlock[];
   zodiacStyle: ZodiacStyle;
@@ -140,6 +145,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   navExtra: NAV_EXTRA_DEFAULT,
   footer: FOOTER_DEFAULT,
   heroVideo: "still",
+  pageVideos: {},
+  appBrand: APP_BRAND_DEFAULT,
   sections: SECTIONS_DEFAULT,
   home: HOME_DEFAULT,
   zodiacStyle: "line",
@@ -180,6 +187,8 @@ export async function getSettings(): Promise<SiteSettings> {
       navExtra: Array.isArray(m.nav_extra) && m.nav_extra.length ? (m.nav_extra as NavItem[]) : NAV_EXTRA_DEFAULT,
       footer: Array.isArray(m.footer) && m.footer.length ? (m.footer as FooterCol[]) : FOOTER_DEFAULT,
       heroVideo: HERO_KEYS.find((x) => x === m.hero_video) ?? "still",
+      pageVideos: normalizePageVideos(m.page_videos),
+      appBrand: normalizeAppBrand(m.app_brand),
       contact: { ...DEFAULT_SETTINGS.contact, ...((m.contact as Contact) ?? {}) },
       sections: normalizeSections(m.sections),
       home: normalizeHome(m.home_blocks),

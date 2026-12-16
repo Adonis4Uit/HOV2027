@@ -36,7 +36,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const heroImg = (await getSiteImages()).pages;
   return (
     <>
-      <PageHero image={heroImg.scanner} align="center" kicker={t("heroKicker")} title1={t("heroTitle1")} title2={t("heroTitle2")} lead={t("heroLead")} />
+      <PageHero page="scanner" image={heroImg.scanner} align="center" kicker={t("heroKicker")} title1={t("heroTitle1")} title2={t("heroTitle2")} lead={t("heroLead")} />
       <div className="pt-16">
         <Scanner data={data} names={signs} archetypes={archetypes} />
       </div>

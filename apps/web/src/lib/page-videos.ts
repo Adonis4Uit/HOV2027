@@ -1,0 +1,67 @@
+/**
+ * Video loops behind the headers of the inner pages (Admin › Site editor › Hero video › Page headers).
+ * Every page starts as it is today ("default": photo only); a video can be chosen per page and reset
+ * with one tap. Client-safe: no server imports.
+ */
+import { HERO_VIDEOS, pickHeroVideo, type HeroVideoKey } from "./hero-videos";
+
+export type PageVideoPage =
+  | "venus" | "astrology" | "calculator" | "shop" | "matrix" | "numerology" | "tarot" | "readings" | "journal" | "drops"
+  | "social" | "salon" | "today" | "gifts" | "zine" | "wardrobe" | "scanner" | "hunt" | "date-night" | "trade-in" | "help" | "extra";
+
+type L3 = { pl: string; en: string; it: string };
+export const PAGE_VIDEO_PAGES: { key: PageVideoPage; path: string; label: L3 }[] = [
+  { key: "venus", path: "/venus", label: { pl: "Przewodnik Wenus", en: "Venus guide", it: "Guida di Venere" } },
+  { key: "astrology", path: "/astrology", label: { pl: "Astrologia", en: "Astrology", it: "Astrologia" } },
+  { key: "calculator", path: "/calculator", label: { pl: "Paszport Wenus (kalkulator)", en: "Venus Passport (calculator)", it: "Passaporto di Venere (calcolatore)" } },
+  { key: "shop", path: "/shop", label: { pl: "Sklep", en: "Shop", it: "Negozio" } },
+  { key: "matrix", path: "/matrix", label: { pl: "Matryca Przeznaczenia", en: "Destiny Matrix", it: "Matrice del Destino" } },
+  { key: "numerology", path: "/numerology", label: { pl: "Numerologia", en: "Numerology", it: "Numerologia" } },
+  { key: "tarot", path: "/tarot", label: { pl: "Tarot Wenus", en: "Venus Tarot", it: "Tarocchi di Venere" } },
+  { key: "readings", path: "/readings", label: { pl: "Czytania", en: "Readings", it: "Letture" } },
+  { key: "journal", path: "/journal", label: { pl: "Dziennik", en: "Journal", it: "Journal" } },
+  { key: "drops", path: "/drops", label: { pl: "Dropy", en: "Drops", it: "Drop" } },
+  { key: "social", path: "/social", label: { pl: "Social", en: "Social", it: "Social" } },
+  { key: "salon", path: "/salon", label: { pl: "Salon", en: "Salon", it: "Salon" } },
+  { key: "today", path: "/today", label: { pl: "Dziś na niebie", en: "Today's sky", it: "Il cielo di oggi" } },
+  { key: "gifts", path: "/gifts", label: { pl: "Prezenty", en: "Gifts", it: "Regali" } },
+  { key: "zine", path: "/zine", label: { pl: "Zin", en: "Zine", it: "Zine" } },
+  { key: "wardrobe", path: "/wardrobe", label: { pl: "Garderoba", en: "Wardrobe", it: "Guardaroba" } },
+  { key: "scanner", path: "/scanner", label: { pl: "Skaner", en: "Scanner", it: "Scanner" } },
+  { key: "hunt", path: "/hunt", label: { pl: "Polowanie", en: "The hunt", it: "La caccia" } },
+  { key: "date-night", path: "/date-night", label: { pl: "Wieczór we dwoje", en: "Date night", it: "Serata a due" } },
+  { key: "trade-in", path: "/trade-in", label: { pl: "Wymiana", en: "Trade-in", it: "Permuta" } },
+  { key: "help", path: "/help", label: { pl: "Pomoc", en: "Help", it: "Aiuto" } },
+  { key: "extra", path: "/extra", label: { pl: "Extra", en: "Extra", it: "Extra" } },
+];
+
+export type PageVideoChoice = HeroVideoKey | "default";
+export type PageVideoSetting = { v: PageVideoChoice; o: number };
+export type PageVideos = Partial<Record<PageVideoPage, PageVideoSetting>>;
+
+/** Choices offered for a page: "as today" first, then every loop (the photo-only choice is "as today"). */
+export const PAGE_VIDEO_CHOICES: PageVideoChoice[] = ["default", ...HERO_VIDEOS.filter((v) => v.key !== "none").map((v) => v.key)];
+export const PAGE_VIDEO_OPACITY = 60;
+
+export function normalizePageVideos(v: unknown): PageVideos {
+  const out: PageVideos = {};
+  if (!v || typeof v !== "object") return out;
+  for (const p of PAGE_VIDEO_PAGES) {
+    const x = (v as Record<string, unknown>)[p.key] as Record<string, unknown> | undefined;
+    if (!x || typeof x !== "object") continue;
+    const choice = PAGE_VIDEO_CHOICES.find((c) => c === x.v) ?? "default";
+    if (choice === "default") continue;
+    const o = Number(x.o);
+    out[p.key] = { v: choice, o: Number.isFinite(o) ? Math.max(15, Math.min(100, Math.round(o))) : PAGE_VIDEO_OPACITY };
+  }
+  return out;
+}
+
+/** The loop to play behind a page header, or null when the page keeps its photo (the default). */
+export function pageVideoOf(all: PageVideos | undefined, page: PageVideoPage): { src: string; poster: string | null; focus: string; opacity: number } | null {
+  const s = all?.[page];
+  if (!s || s.v === "default") return null;
+  const hv = pickHeroVideo(s.v);
+  if (!hv.src) return null;
+  return { src: hv.src, poster: hv.poster, focus: hv.focus, opacity: s.o / 100 };
+}

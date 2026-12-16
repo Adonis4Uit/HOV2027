@@ -57,7 +57,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
   const { pages: heroImg, guides: guideImgs } = await getSiteImages();
   return (
     <>
-      <PageHero image={heroImg.journal} kicker={<>{t("kicker")} · N° {String(all.length).padStart(2, "0")}</>} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-16" />
+      <PageHero page="journal" image={heroImg.journal} kicker={<>{t("kicker")} · N° {String(all.length).padStart(2, "0")}</>} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-16" />
       <ZineBand className="-mt-10 mb-6 md:-mt-12" />
 
       {/* Cover story and the latest */}

@@ -3532,7 +3532,10 @@
         "emerald": "Szmaragd",
         "rosegold": "Różowe złoto",
         "obsidian": "Obsydian",
-        "aurora": "Zorza"
+        "aurora": "Zorza",
+        "cobalt": "Czerń kobaltowa",
+        "garnet": "Granat",
+        "pearl": "Czarna perła"
       }
     },
     "bannerEyebrow": "Aplikacja HOV",
@@ -3819,6 +3822,341 @@
       "tarotText": "Głęboki odczyt: przeszłość, teraźniejszość, ukryte, rada, wynik. Jedna i trzy karty są bezpłatne; ten kosztuje kredyty za każdym razem, a z Premium nic.",
       "compatTitle": "{a} i {b}: stylizacja pary",
       "compatText": "Dwie wieczorowe stylizacje, które sobie odpowiadają, kolor, który was łączy, dokąd pójść i co zostawić w domu. Otwarte raz, zostaje twoje."
+    },
+    "widget": {
+      "title": "Twoja Wenus dziś",
+      "lead": "Twoja Wenus w {mine} · Wenus na niebie w {now}",
+      "mood": "Nastrój",
+      "colour": "Kolor dnia",
+      "moon": "Księżyc",
+      "share": "Udostępnij",
+      "shared": "Gotowe",
+      "open": "Moja Wenus",
+      "venus": {
+        "same": {
+          "title": "Wenus wraca do twojego znaku",
+          "text": "Twój urok jest u szczytu: to dzień na rzecz, którą kochasz najbardziej."
+        },
+        "sextile": {
+          "title": "Przyjazna Wenus",
+          "text": "Komplementy przychodzą łatwo: powiedz tak zaproszeniu."
+        },
+        "square": {
+          "title": "Wenus sprawdza twój gust",
+          "text": "Nie kupuj pod wpływem chwili: przymierz dwa razy."
+        },
+        "trine": {
+          "title": "Wenus jest po twojej stronie",
+          "text": "Miłość i styl płyną: włóż kolor i daj się zobaczyć."
+        },
+        "opposition": {
+          "title": "Wenus po drugiej stronie sali",
+          "text": "Przyciągasz kontrastem: odważ się na coś odwrotnego niż zwykle."
+        },
+        "quiet": {
+          "title": "Wenus gdzie indziej",
+          "text": "Spokojny dzień dla serca: zadbaj o to, co już masz."
+        }
+      }
+    },
+    "passports": {
+      "kicker": "Paszporty Wenus",
+      "title": "Twoje paszporty ({n})",
+      "all": "Wszystkie",
+      "you": "Ty",
+      "new": "Nowy paszport",
+      "empty": "Jeszcze nie ma zapisanych paszportów.",
+      "today": "dziś kończy {n}",
+      "inDays": "za {d} dni kończy {n}",
+      "gift": "Wyślij paszport w prezencie",
+      "guestTitle": "Paszporty bliskich osób",
+      "guestText": "Zaloguj się, aby zapisywać paszporty i pamiętać o urodzinach.",
+      "signIn": "Zaloguj się"
+    },
+    "scan2": {
+      "intro": {
+        "kicker": "Nowy skan · automatyczny",
+        "title": "Spójrz w kamerę, resztą zajmiemy się my",
+        "text": "Skaner sam znajduje twarz, mapuje 478 punktów, wyrównuje światło i odczytuje skórę, tęczówkę, brwi, włosy i usta. Bez stukania w punkty.",
+        "tip": {
+          "a": "Światło z okna, bez filtrów",
+          "b": "Włosy z czoła, bez okularów",
+          "c": "Nie ruszaj się trzy sekundy: zdjęcie zrobi się samo"
+        },
+        "start": "Zacznij skan",
+        "private": "Wszystko odczytuje telefon: zdjęcie nigdy nie jest wysyłane."
+      },
+      "live": {
+        "loading": "Przygotowuję skaner…",
+        "find": "Szukam twojej twarzy…",
+        "closer": "Podejdź trochę bliżej",
+        "back": "Odsuń się trochę",
+        "center": "Twarz na środku owalu",
+        "light": "Więcej światła, proszę",
+        "hold": "Idealnie · nie ruszaj się",
+        "manual": "Twarz w owalu, potem dotknij",
+        "auto": "Gdy twarz nieruchomo stoi w owalu, zdjęcie robi się samo.",
+        "modelOff": "Dokładny skaner się nie załadował: dotknij przycisku, odczytamy szybką metodą."
+      },
+      "phase": {
+        "detect": "Szukam twarzy",
+        "mesh": "Mapa twarzy",
+        "meshN": "{n} punktów",
+        "quick": "szybka metoda",
+        "light": "Wyrównuję światło",
+        "skin": "Czytam skórę",
+        "eyes": "Czytam tęczówkę",
+        "hair": "Czytam brwi i włosy",
+        "lips": "Czytam usta",
+        "shape": "Mierzę twarz",
+        "season": "Szukam twojej pory roku"
+      },
+      "light": {
+        "corrected": "Światło wyrównane bielą oczu.",
+        "balanced": "Światło było już wyrównane.",
+        "none": "Światło odczytane z całego zdjęcia."
+      },
+      "cast": {
+        "warm": "Zdjęcie ma ciepłe światło: przy oknie odczyt będzie dokładniejszy.",
+        "cool": "Zdjęcie ma zimne światło: przy oknie odczyt będzie dokładniejszy."
+      },
+      "noface": {
+        "title": "Nie widzimy twarzy",
+        "text": "Patrz w kamerę ze światłem na twarzy, bez dłoni i włosów przed nią.",
+        "retry": "Spróbuj ponownie",
+        "other": "Inne zdjęcie",
+        "anyway": "Odczytaj mimo to"
+      },
+      "screen": {
+        "season": "Twoja pora roku",
+        "gauges": "Twoje kontrasty",
+        "palette": "Twoja paleta",
+        "shape": "Twoja twarz",
+        "venus": "Z twoją Wenus",
+        "card": "Twoja karta"
+      },
+      "stepOf": "{n} z {total}",
+      "next": "Dalej",
+      "back": "Wstecz",
+      "points": "Odczytano {n} punktów",
+      "quick": "Szybki odczyt",
+      "label": {
+        "skin": "Skóra",
+        "hair": "Włosy",
+        "eyes": "Oczy",
+        "lips": "Usta",
+        "brows": "Brwi"
+      },
+      "names": {
+        "skin": {
+          "porcelain": "Porcelanowa",
+          "ivory": "Kość słoniowa",
+          "beige": "Beżowa",
+          "honey": "Miodowa",
+          "golden": "Złocista",
+          "olive": "Oliwkowa",
+          "amber": "Bursztynowa",
+          "cocoa": "Kakaowa",
+          "ebony": "Hebanowa"
+        },
+        "hair": {
+          "black": "Czarne",
+          "darkBrown": "Ciemny brąz",
+          "brown": "Brązowe",
+          "lightBrown": "Jasny brąz",
+          "darkBlonde": "Ciemny blond",
+          "blonde": "Blond",
+          "red": "Rude",
+          "grey": "Srebrne"
+        },
+        "eyes": {
+          "black": "Czarne",
+          "brown": "Brązowe",
+          "hazel": "Piwne",
+          "amber": "Bursztynowe",
+          "green": "Zielone",
+          "grey": "Szare",
+          "blue": "Niebieskie",
+          "lightBlue": "Jasnoniebieskie"
+        }
+      },
+      "nuance": {
+        "spring": {
+          "light": {
+            "name": "Jasna Wiosna",
+            "text": "Najdelikatniejsza wiosna: ciepła, ale lekka. Brzoskwinia, krem, jasna akwamaryna i blade złoto rozświetlają twarz."
+          },
+          "true": {
+            "name": "Ciepła Wiosna",
+            "text": "Świeża i ogrzana słońcem. Koral, złoty żółty, zieleń jabłka i turkus to twoja codzienność."
+          },
+          "bright": {
+            "name": "Czysta Wiosna",
+            "text": "Jasna i żywa, z prawdziwym kontrastem. Makowa czerwień, mocny koral, szmaragd i jasny turkus."
+          }
+        },
+        "summer": {
+          "light": {
+            "name": "Jasne Lato",
+            "text": "Zwiewne i chłodne. Pudrowy błękit, lawenda, róż i miękkie srebro podtrzymują twoje światło."
+          },
+          "true": {
+            "name": "Chłodne Lato",
+            "text": "Spokojne i chłodne. Malina, łupkowy błękit, morska zieleń i śliwka są w twoim stylu."
+          },
+          "soft": {
+            "name": "Miękkie Lato",
+            "text": "Przygaszone i eleganckie. Pudrowy róż, szałwia, szaroniebieski i lila, nigdy krzykliwe."
+          }
+        },
+        "autumn": {
+          "soft": {
+            "name": "Miękka Jesień",
+            "text": "Ciepła i przymglona. Wielbłądzi, oliwka, terakota i mech, z aksamitnym wykończeniem."
+          },
+          "true": {
+            "name": "Ciepła Jesień",
+            "text": "Złocista i ziemista. Rdza, musztarda, dynia i brąz to twój podpis."
+          },
+          "deep": {
+            "name": "Głęboka Jesień",
+            "text": "Bogata i ciemna. Czekolada, burgund, butelkowa zieleń i mosiądz."
+          }
+        },
+        "winter": {
+          "deep": {
+            "name": "Głęboka Zima",
+            "text": "Ciemna i chłodna, z dramatem. Czerń, rubin, zieleń sosny i atramentowy granat."
+          },
+          "true": {
+            "name": "Chłodna Zima",
+            "text": "Lodowata i czysta. Czysta biel, kobalt, fuksja i srebrna szarość."
+          },
+          "bright": {
+            "name": "Czysta Zima",
+            "text": "Ostry kontrast i czysty kolor. Czerń i biel, szmaragd, magenta, elektryczny błękit."
+          }
+        }
+      },
+      "gauge": {
+        "warmth": {
+          "title": "Podton",
+          "lo": "Chłodny",
+          "hi": "Ciepły",
+          "t": {
+            "lo": "Róż i błękit pod skórą: srebro, lodowe pastele i kolory klejnotów dodają ci blasku.",
+            "mid": "Neutralny: możesz sięgać po obie strony, wybieraj według nastroju.",
+            "hi": "Złoto pod skórą: kremowa biel zamiast śnieżnej, złoto, ciepłe ziemie i korale."
+          }
+        },
+        "value": {
+          "title": "Głębia",
+          "lo": "Ciemna",
+          "hi": "Jasna",
+          "t": {
+            "lo": "Głęboka uroda: ciemne, bogate kolory trzymają twarz, nie przytłaczając jej.",
+            "mid": "Średnia uroda: nosisz jasne i ciemne, przy twarzy trzymaj tony średnie.",
+            "hi": "Jasna uroda: kolory jasne i średnie; bardzo ciemne z dala od twarzy."
+          }
+        },
+        "chroma": {
+          "title": "Czystość",
+          "lo": "Miękka",
+          "hi": "Czysta",
+          "t": {
+            "lo": "Miękka uroda: przygaszone, pudrowe odcienie; neon i czysta biel dominują.",
+            "mid": "Wyważona czystość: czyste kolory z odrobiną szarości to pewny wybór.",
+            "hi": "Czysta uroda: czyste, nasycone kolory rozświetlają oczy."
+          }
+        },
+        "contrast": {
+          "title": "Kontrast",
+          "lo": "Niski",
+          "hi": "Wysoki",
+          "t": {
+            "lo": "Mały kontrast skóry i włosów: stylizacje ton w ton są na tobie najbardziej eleganckie.",
+            "mid": "Średni kontrast: łącz kolor jasny ze średnim, nie czerń z bielą.",
+            "hi": "Wysoki kontrast: możesz nosić czerń z bielą, mocne wzory i ostre zestawienia."
+          }
+        }
+      },
+      "shape": {
+        "oval": {
+          "name": "Owalna",
+          "text": "Wyważone proporcje, nieco dłuższa niż szersza, z miękką linią żuchwy.",
+          "neck": "Prawie wszystkie: V, łódka, karo i golfy.",
+          "ear": "Każdy kształt; wiszące i koła wyglądają szczególnie dobrze.",
+          "glass": "Większość oprawek; wybierz szeroką jak twarz.",
+          "hair": "Pełna swoboda: spróbuj grzywki lub przedziałka z boku."
+        },
+        "round": {
+          "name": "Okrągła",
+          "text": "Szerokość i długość podobne, pełne policzki i miękka żuchwa.",
+          "neck": "Głębokie V i długie kołnierze wydłużają twarz.",
+          "ear": "Długie wiszące i formy geometryczne, nie duże koła.",
+          "glass": "Kanciaste i prostokątne oprawki.",
+          "hair": "Objętość na górze, długie cieniowanie, przedziałek z boku."
+        },
+        "square": {
+          "name": "Kwadratowa",
+          "text": "Mocna, szeroka żuchwa i proste czoło, prawie tej samej szerokości.",
+          "neck": "Okrągłe i głębokie dekolty, miękkie drapowania.",
+          "ear": "Okrągłe, łukowate i koła łagodzą linie.",
+          "glass": "Okrągłe i owalne oprawki.",
+          "hair": "Miękkie fale i cieniowanie wokół żuchwy."
+        },
+        "oblong": {
+          "name": "Pociągła",
+          "text": "Wyraźnie dłuższa niż szersza, czoło, kości policzkowe i żuchwa w jednej linii.",
+          "neck": "Łódka, okrągły dekolt i golf skracają twarz.",
+          "ear": "Wkrętki, małe koła i szerokie formy.",
+          "glass": "Wysokie, duże oprawki z wyraźną linią brwi.",
+          "hair": "Grzywka i objętość po bokach."
+        },
+        "heart": {
+          "name": "Serce",
+          "text": "Szerokie czoło i kości policzkowe, zwężające się ku delikatnej brodzie.",
+          "neck": "Dekolt w serce, okrągły i w V.",
+          "ear": "Łezki i żyrandole szersze u dołu.",
+          "glass": "Oprawki lżejsze u góry, kocie oko lub okrągłe.",
+          "hair": "Objętość na wysokości brody, grzywka na bok."
+        },
+        "diamond": {
+          "name": "Diament",
+          "text": "Wysokie, szerokie kości policzkowe, węższe czoło i broda.",
+          "neck": "Łódka, karo i odkryte ramiona.",
+          "ear": "Wkrętki i wiszące szersze u dołu.",
+          "glass": "Owalne i kocie oko z detalem u góry.",
+          "hair": "Objętość przy czole i brodzie, grzywka."
+        }
+      },
+      "ratio": {
+        "length": "Długość / szerokość",
+        "jaw": "Żuchwa / policzki",
+        "forehead": "Czoło / policzki",
+        "symmetry": "Równowaga"
+      },
+      "advice": {
+        "neck": "Dekolty",
+        "ear": "Kolczyki",
+        "glass": "Okulary",
+        "hair": "Włosy"
+      },
+      "shapeQuick": "Kształt oszacowany z konturu (szybki odczyt): z mapą twarzy jest dokładniejszy.",
+      "venus": {
+        "noneTitle": "Brakuje twojej Wenus",
+        "noneText": "Oblicz swoją Wenus, a paleta pokaże, które kolory są też kolorami twojego znaku.",
+        "calc": "Oblicz moją Wenus"
+      },
+      "card": {
+        "kicker": "Moje kolory",
+        "shape": "Twarz",
+        "metal": "Metal",
+        "share": "Udostępnij",
+        "shared": "Udostępniono ✓",
+        "download": "Pobierz",
+        "shareText": "Moje kolory by House of Venus"
+      }
     }
   },
   "Fitting": {
@@ -4907,5 +5245,36 @@
     "emptyLead": "Zacznij od swojego, a potem dodaj osoby, które ubierasz lub kochasz.",
     "mine": "Utwórz mój Paszport Wenus",
     "metaTitle": "Paszporty Wenus"
+  },
+  "PassportTools": {
+    "compareKicker": "Paszport z paszportem",
+    "compareTitle": "Porównaj dwa Paszporty Wenus",
+    "first": "Pierwszy paszport",
+    "second": "Drugi paszport",
+    "harmony": "harmonii",
+    "sharedColours": "Kolory, które was łączą",
+    "forBoth": "Rzeczy, które pasują wam obojgu",
+    "both": "Dla obojga",
+    "noPieces": "W sklepie nie ma teraz rzeczy dla tej pary: zajrzyj wkrótce.",
+    "bdayKicker": "Urodziny",
+    "bdayTitle": "Najbliższe urodziny",
+    "bdayLead": "Z niebem dla nich na dziś: Księżyc w {sign} na ich Wenus.",
+    "today": "Dziś kończy {n}!",
+    "tomorrow": "Jutro kończy {n}",
+    "inDays": "Za {d} dni · kończy {n}",
+    "sendGift": "Wyślij paszport",
+    "giftIdeas": "Pomysły na prezent",
+    "giftKicker": "Paszport w prezencie",
+    "giftTitle": "Podaruj komuś jego Paszport Wenus",
+    "giftLead": "Cyfrowa pocztówka z jego Wenus, twoją wiadomością i linkiem, który otwiera cały paszport.",
+    "giftFor": "Pocztówka dla: {name}",
+    "giftDefault": "Dla {name}: oto twoja Wenus. Noś ją z dumą.",
+    "message": "Twoja wiadomość",
+    "tone": "Kolor pocztówki",
+    "shareGift": "Wyślij lub zapisz pocztówkę",
+    "copyLink": "Skopiuj link do paszportu",
+    "giftNote": "Pocztówka powstaje w twojej przeglądarce. Link otwiera paszport w kalkulatorze, bez zakładania konta.",
+    "cardKicker": "Paszport Wenus",
+    "cardVenus": "Wenus w {sign}"
   }
 }

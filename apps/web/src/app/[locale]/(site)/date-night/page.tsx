@@ -24,7 +24,7 @@ export default async function DateNightPage({ params }: { params: Promise<{ loca
   const [t, { signs }, ui] = await Promise.all([getTranslations("DateNight"), signNames(), getUiMedia()]);
   return (
     <>
-      <PageHero image={ui["lab.datenight"]!} kicker={t("kicker")} title1={t("pageTitle1")} title2={t("pageTitle2")} lead={t("lead")} />
+      <PageHero page="date-night" image={ui["lab.datenight"]!} kicker={t("kicker")} title1={t("pageTitle1")} title2={t("pageTitle2")} lead={t("lead")} />
       <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:py-24">
         <DateNightStudio signs={signs} cover={ui["decor.coupes"]} shop={settings.shopEnabled} />
       </div>

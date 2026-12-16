@@ -1,0 +1,182 @@
+/**
+ * The HOV APP design and brand (settings key "app_brand"), changed only by admins in Admin › HOV APP › Design
+ * (on the site) or in the app (/hovapp/admin). A "design" is a full skin of the app: fonts, menu, icons, header,
+ * background and shapes. Members only choose the colours ("Dress the app", app-skins.ts) on top of it.
+ * Every field can go back to the design's own value ("" or null) and the whole thing back to the default.
+ * Client-safe: no server imports.
+ */
+import { TAB_SETS, type TabSet } from "@/components/icons/TabIcons";
+import { isSkin, type AppSkin } from "./app-skins";
+
+export type L3 = { pl: string; en: string; it: string };
+const L = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
+const EMPTY: L3 = { pl: "", en: "", it: "" };
+
+export const APP_DESIGNS = ["maison", "atelier", "neon", "celeste", "boudoir", "minimal"] as const;
+export type AppDesign = (typeof APP_DESIGNS)[number];
+export const APP_FONTS_DISPLAY = ["bodoni", "cormorant", "playfair", "cinzel", "italiana", "unbounded", "inter"] as const;
+export const APP_FONTS_BODY = ["inter", "jost", "manrope", "cormorant"] as const;
+export const APP_DOCKS = ["pill", "bar", "float", "orbit", "glass"] as const;
+export const APP_BGS = ["stars", "aurora", "grain", "velvet", "none"] as const;
+export const APP_HEADERS = ["glass", "solid", "center"] as const;
+export const APP_ICON_SETS = ["house", ...TAB_SETS] as const;
+export type FontDisplay = (typeof APP_FONTS_DISPLAY)[number];
+export type FontBody = (typeof APP_FONTS_BODY)[number];
+export type AppDock = (typeof APP_DOCKS)[number];
+export type AppBg = (typeof APP_BGS)[number];
+export type AppHeader = (typeof APP_HEADERS)[number];
+export type AppIconSet = (typeof APP_ICON_SETS)[number];
+
+export const FONT_LABEL: Record<FontDisplay | FontBody, string> = { bodoni: "Bodoni Moda", cormorant: "Cormorant Garamond", playfair: "Playfair Display", cinzel: "Cinzel", italiana: "Italiana", unbounded: "Unbounded", inter: "Inter Tight", jost: "Jost", manrope: "Manrope" };
+/** Families of the fonts the app layout loads (next/font). Bodoni and Inter Tight are the site's own. */
+export const FONT_CSS: Record<FontDisplay | FontBody, string> = {
+  bodoni: "var(--font-bodoni)",
+  cormorant: "var(--font-app-cormorant)",
+  playfair: "var(--font-app-playfair)",
+  cinzel: "var(--font-app-cinzel)",
+  italiana: "var(--font-app-italiana)",
+  unbounded: "var(--font-app-unbounded)",
+  inter: "var(--font-inter-tight)",
+  jost: "var(--font-app-jost)",
+  manrope: "var(--font-app-manrope)",
+};
+/**
+ * Inline style that swaps the fonts inside the app: the display utility reads --font-bodoni and the body
+ * --font-inter-tight, so the shell points those at the chosen families.
+ */
+export function fontVars(display: FontDisplay, body: FontBody): Record<string, string> {
+  const v: Record<string, string> = {};
+  if (display !== "bodoni") v["--font-bodoni"] = display === "inter" ? "var(--font-app-inter)" : FONT_CSS[display];
+  if (body !== "inter") v["--font-inter-tight"] = body === "cormorant" ? "var(--font-app-cormorant)" : FONT_CSS[body];
+  return v;
+}
+
+export type DesignPreset = { name: L3; desc: L3; display: FontDisplay; body: FontBody; dock: AppDock; bg: AppBg; header: AppHeader; icons: AppIconSet; radius: number; labels: boolean; skin: AppSkin };
+export const DESIGNS: Record<AppDesign, DesignPreset> = {
+  maison: { name: L("Maison (oryginał)", "Maison (original)", "Maison (originale)"), desc: L("Bodoni, gwiazdy, kapsuła na dole: wygląd od początku.", "Bodoni, stars, the capsule at the bottom: the look from the start.", "Bodoni, stelle, capsula in basso: l'aspetto di partenza."), display: "bodoni", body: "inter", dock: "pill", bg: "stars", header: "glass", icons: "house", radius: 1, labels: true, skin: "cobalt" },
+  atelier: { name: L("Atelier", "Atelier", "Atelier"), desc: L("Redakcyjny: Cormorant, płaski pasek, ostre rogi, ziarno papieru.", "Editorial: Cormorant, flat bar, sharp corners, paper grain.", "Editoriale: Cormorant, barra piatta, angoli netti, grana della carta."), display: "cormorant", body: "jost", dock: "bar", bg: "grain", header: "center", icons: "deco", radius: 0.35, labels: true, skin: "obsidian" },
+  neon: { name: L("Neon noir", "Neon noir", "Neon noir"), desc: L("Nocny klub: Unbounded, pływające menu z samymi ikonami, zorza.", "Night club: Unbounded, floating icon-only menu, aurora.", "Night club: Unbounded, menu fluttuante con sole icone, aurora."), display: "unbounded", body: "manrope", dock: "float", bg: "aurora", header: "glass", icons: "solid", radius: 1.4, labels: false, skin: "aurora" },
+  celeste: { name: L("Niebiańska", "Celestial", "Celeste"), desc: L("Klasyczny Cinzel, orbita w menu, ikony w kręgach, gwiazdy.", "Classic Cinzel, orbit menu, icons in rings, stars.", "Cinzel classico, menu a orbita, icone negli anelli, stelle."), display: "cinzel", body: "manrope", dock: "orbit", bg: "stars", header: "center", icons: "orbit", radius: 1.6, labels: true, skin: "midnight" },
+  boudoir: { name: L("Buduar", "Boudoir", "Boudoir"), desc: L("Aksamit: Playfair, złota kapsuła, aksamitne tło.", "Velvet: Playfair, golden capsule, velvet backdrop.", "Velluto: Playfair, capsula dorata, sfondo di velluto."), display: "playfair", body: "jost", dock: "glass", bg: "velvet", header: "glass", icons: "duo", radius: 1.1, labels: true, skin: "garnet" },
+  minimal: { name: L("Minimal", "Minimal", "Minimal"), desc: L("Czysty: jeden krój, pełny pasek, bez tła, bez ozdób.", "Clean: one typeface, solid bar, no backdrop, no ornaments.", "Pulito: un solo carattere, barra piena, nessuno sfondo, niente ornamenti."), display: "inter", body: "inter", dock: "bar", bg: "none", header: "solid", icons: "classic", radius: 0.7, labels: true, skin: "pearl" },
+};
+
+export const APP_TAB_KEYS = ["today", "venus", "oracle", "fitting", "scanner", "me"] as const;
+export type AppTabKey = (typeof APP_TAB_KEYS)[number];
+export const APP_TAB_HREF: Record<AppTabKey, string> = { today: "/hovapp", venus: "/hovapp/venus", oracle: "/hovapp/oracle", fitting: "/hovapp/fitting", scanner: "/hovapp/scanner", me: "/hovapp/me" };
+/** House icon of each tab (Icon.tsx) and its name in the tab-bar sets (TabIcons.tsx). */
+export const APP_TAB_ICON: Record<AppTabKey, string> = { today: "sun", venus: "venus", oracle: "tarot", fitting: "atelier", scanner: "eye", me: "account" };
+export const APP_TAB_SETKEY: Record<AppTabKey, string> = { today: "today", venus: "venus", oracle: "oracle", fitting: "shop", scanner: "extra", me: "profile" };
+export type AppTab = { key: AppTabKey; on: boolean; label: L3; icon: string; img: string };
+
+/** Blocks of the app's first screen (Today), in order. */
+export const APP_HOME_KEYS = ["venusNow", "myVenus", "banner", "yourSky", "card", "wear", "passports", "next", "tools"] as const;
+export type AppHomeKey = (typeof APP_HOME_KEYS)[number];
+export type AppHomeBlock = { key: AppHomeKey; on: boolean };
+export const APP_HOME_LABEL: Record<AppHomeKey, L3> = {
+  venusNow: L("Wenus na niebie teraz", "Venus in the sky now", "Venere nel cielo ora"),
+  myVenus: L("Widżet „Twoja Wenus dziś”", "Widget “Your Venus today”", "Widget «La tua Venere oggi»"),
+  banner: L("Baner skanerów i przymierzalni", "Scanners and fitting room band", "Banda scanner e camerino"),
+  yourSky: L("Twoje niebo dziś", "Your sky today", "Il tuo cielo oggi"),
+  card: L("Karta dnia", "Card of the day", "Carta del giorno"),
+  wear: L("Co założyć", "What to wear", "Cosa indossare"),
+  passports: L("Zapisane paszporty i urodziny", "Saved passports and birthdays", "Passaporti salvati e compleanni"),
+  next: L("Następne na niebie", "Next in the sky", "Prossimo nel cielo"),
+  tools: L("Narzędzia", "Tools", "Strumenti"),
+};
+
+export type AppColors = { accent: string; glow: string; ink: string; bg: string; panel: string };
+export type AppBrand = {
+  design: AppDesign;
+  /** "" = take the design's value. */
+  display: FontDisplay | ""; body: FontBody | ""; dock: AppDock | ""; bg: AppBg | ""; header: AppHeader | ""; icons: AppIconSet | "";
+  /** Corner scale (0.2–2); null = the design's. */
+  radius: number | null;
+  /** null = the design's choice. */
+  labels: boolean | null;
+  /** Shown in the logo, the browser tab and the installed app (empty = the default words). */
+  name: L3; sub: L3; title: L3;
+  /** Home-screen icon of the installed app (square PNG/WebP; empty = the house icon). */
+  icon: string;
+  /** Colours laid over whatever palette the member picked (empty = the palette's own). */
+  colors: AppColors;
+  tabs: AppTab[];
+  home: AppHomeBlock[];
+  premium: boolean;
+  stars: number;
+};
+
+export const APP_TABS_DEFAULT: AppTab[] = APP_TAB_KEYS.map((key) => ({ key, on: true, label: { ...EMPTY }, icon: "", img: "" }));
+export const APP_HOME_DEFAULT: AppHomeBlock[] = APP_HOME_KEYS.map((key) => ({ key, on: true }));
+export const APP_BRAND_DEFAULT: AppBrand = {
+  design: "maison", display: "", body: "", dock: "", bg: "", header: "", icons: "", radius: null, labels: null,
+  name: { ...EMPTY }, sub: { ...EMPTY }, title: { ...EMPTY }, icon: "",
+  colors: { accent: "", glow: "", ink: "", bg: "", panel: "" },
+  tabs: APP_TABS_DEFAULT, home: APP_HOME_DEFAULT, premium: true, stars: 1,
+};
+
+const HEX = /^#[0-9a-fA-F]{6}$/;
+const pick = <T extends string>(list: readonly T[], v: unknown): T | "" => ((list as readonly string[]).includes(String(v)) ? (v as T) : "");
+const l3 = (v: unknown): L3 => {
+  const o = (v ?? {}) as Record<string, unknown>;
+  const s = (x: unknown) => (typeof x === "string" ? x.slice(0, 80) : "");
+  return { pl: s(o.pl), en: s(o.en), it: s(o.it) };
+};
+const url = (v: unknown) => (typeof v === "string" && /^(https:\/\/|\/)[^\s"'<>]+$/.test(v) ? v.slice(0, 600) : "");
+
+export function normalizeAppBrand(v: unknown): AppBrand {
+  const o = (v ?? {}) as Record<string, unknown>;
+  const c = (o.colors ?? {}) as Record<string, unknown>;
+  const col = (k: string) => (typeof c[k] === "string" && HEX.test(c[k] as string) ? (c[k] as string) : "");
+  const tabsIn = Array.isArray(o.tabs) ? (o.tabs as Record<string, unknown>[]) : [];
+  const tabs: AppTab[] = [];
+  for (const t of tabsIn) {
+    const key = pick(APP_TAB_KEYS, t?.key);
+    if (!key || tabs.some((x) => x.key === key)) continue;
+    tabs.push({ key, on: t.on !== false, label: l3(t.label), icon: typeof t.icon === "string" ? t.icon.slice(0, 40) : "", img: url(t.img) });
+  }
+  for (const d of APP_TABS_DEFAULT) if (!tabs.some((x) => x.key === d.key)) tabs.push({ ...d });
+  if (!tabs.some((x) => x.on && x.key === "me")) tabs.find((x) => x.key === "me")!.on = true;
+  const homeIn = Array.isArray(o.home) ? (o.home as Record<string, unknown>[]) : [];
+  const home: AppHomeBlock[] = [];
+  for (const h of homeIn) {
+    const key = pick(APP_HOME_KEYS, h?.key);
+    if (key && !home.some((x) => x.key === key)) home.push({ key, on: h.on !== false });
+  }
+  for (const d of APP_HOME_DEFAULT) if (!home.some((x) => x.key === d.key)) home.push({ ...d });
+  const r = Number(o.radius);
+  const stars = Number(o.stars);
+  return {
+    design: pick(APP_DESIGNS, o.design) || "maison",
+    display: pick(APP_FONTS_DISPLAY, o.display), body: pick(APP_FONTS_BODY, o.body), dock: pick(APP_DOCKS, o.dock), bg: pick(APP_BGS, o.bg), header: pick(APP_HEADERS, o.header), icons: pick(APP_ICON_SETS, o.icons),
+    radius: o.radius === null || o.radius === undefined || o.radius === "" || !Number.isFinite(r) ? null : Math.max(0.2, Math.min(2, r)),
+    labels: typeof o.labels === "boolean" ? o.labels : null,
+    name: l3(o.name), sub: l3(o.sub), title: l3(o.title), icon: url(o.icon),
+    colors: { accent: col("accent"), glow: col("glow"), ink: col("ink"), bg: col("bg"), panel: col("panel") },
+    tabs, home, premium: o.premium !== false, stars: Number.isFinite(stars) ? Math.max(0, Math.min(2, stars)) : 1,
+  };
+}
+
+/** The values the app actually uses: the design's, with the admin's overrides on top. */
+export type AppLook = { design: AppDesign; display: FontDisplay; body: FontBody; dock: AppDock; bg: AppBg; header: AppHeader; icons: AppIconSet; radius: number; labels: boolean; skin: AppSkin };
+export function resolveLook(b: AppBrand): AppLook {
+  const d = DESIGNS[b.design] ?? DESIGNS.maison;
+  return {
+    design: b.design, display: b.display || d.display, body: b.body || d.body, dock: b.dock || d.dock, bg: b.bg || d.bg, header: b.header || d.header, icons: b.icons || d.icons,
+    radius: b.radius ?? d.radius, labels: b.labels ?? d.labels, skin: isSkin(d.skin) ? d.skin : "cobalt",
+  };
+}
+
+/** CSS variables for the colour overrides (laid on the shell after the member's palette). */
+export function colorVars(c: AppColors): Record<string, string> {
+  const v: Record<string, string> = {};
+  if (c.accent) { v["--app-gold"] = c.accent; v["--hov-gold"] = c.accent; v["--app-btn1"] = c.accent; }
+  if (c.glow) v["--app-glow"] = c.glow;
+  if (c.ink) { v["--app-ink"] = c.ink; v["--hov-ink"] = c.ink; }
+  if (c.bg) { v["--app-bg"] = c.bg; v["--hov-bg"] = c.bg; }
+  if (c.panel) { v["--app-panel"] = c.panel; v["--hov-surface"] = c.panel; }
+  return v;
+}
+
+export const say3 = (x: L3, locale: string) => (x[locale as keyof L3] || "").trim();
+export type { TabSet };

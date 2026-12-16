@@ -1,0 +1,375 @@
+/**
+ * The self scanner v2 (HOV APP): reads a face by itself from a selfie or the front camera, in the browser.
+ * MediaPipe Face Landmarker (478 points, iris included) finds the face; when it cannot load, a skin-tone map
+ * finds the face box instead. From the points it reads skin, eyes, brows, hair and lips, balances the white from
+ * the whites of the eyes, measures the face and gives the colour season (12 nuances) and the face shape.
+ * Nothing leaves the phone.
+ */
+import { hex, lab, type Season, type SelfReading } from "./season";
+
+export type RGB = [number, number, number];
+export type Pt = { x: number; y: number };
+export const MP_VERSION = "1.4.0";
+const MP_BASE = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VERSION}`;
+const MP_MODEL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type Vision = any;
+type Landmarker = any;
+let visionP: Promise<Vision> | null = null;
+/** The MediaPipe vision bundle, loaded once from the CDN as an ES module. */
+function loadVision(): Promise<Vision> {
+  const w = window as any;
+  if (w.__hovVision) return Promise.resolve(w.__hovVision);
+  visionP ??= new Promise((res, rej) => {
+    const to = window.setTimeout(() => { visionP = null; rej(new Error("vision-timeout")); }, 25_000);
+    window.addEventListener("hov-vision", () => { window.clearTimeout(to); res(w.__hovVision); }, { once: true });
+    const s = document.createElement("script");
+    s.type = "module";
+    s.textContent = `import * as v from "${MP_BASE}/vision_bundle.mjs"; window.__hovVision = v; window.dispatchEvent(new Event("hov-vision"));`;
+    document.head.appendChild(s);
+  });
+  return visionP;
+}
+let lmP: Promise<Landmarker> | null = null;
+/** One Face Landmarker for the page (GPU first, CPU if the phone refuses). */
+export function getLandmarker(): Promise<Landmarker> {
+  lmP ??= (async () => {
+    const v = await loadVision();
+    const files = await v.FilesetResolver.forVisionTasks(`${MP_BASE}/wasm`);
+    const opts = (delegate: "GPU" | "CPU") => ({ baseOptions: { modelAssetPath: MP_MODEL, delegate }, runningMode: "IMAGE", numFaces: 1, outputFaceBlendshapes: false, outputFacialTransformationMatrixes: false });
+    try {
+      return await v.FaceLandmarker.createFromOptions(files, opts("GPU"));
+    } catch {
+      return await v.FaceLandmarker.createFromOptions(files, opts("CPU"));
+    }
+  })().catch((e) => { lmP = null; throw e; });
+  return lmP;
+}
+/** Mesh edges (pairs of landmark indices) for the scan animation. */
+export function meshEdges(): [number, number][] {
+  const v = (window as any).__hovVision;
+  const list = v?.FaceLandmarker?.FACE_LANDMARKS_TESSELATION as { start: number; end: number }[] | undefined;
+  return list ? list.map((e) => [e.start, e.end]) : [];
+}
+/* eslint-enable @typescript-eslint/no-explicit-any */
+
+/** Face contour (indices in order around the face). */
+export const FACE_OVAL = [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379, 378, 400, 377, 152, 148, 176, 149, 150, 136, 172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109];
+const CHEEKS = [50, 280, 101, 330, 123, 352, 117, 346];
+const FOREHEAD = [151, 9, 108, 337];
+const BROW_MID: [number, number][] = [[63, 53], [105, 52], [66, 65], [107, 55], [293, 283], [334, 282], [296, 295], [336, 285]];
+const LIP_BODY: [number, number][] = [[0, 13], [37, 82], [267, 312], [17, 14], [84, 87], [314, 317]];
+
+// ——— pixels ———
+function patch(g: CanvasRenderingContext2D, W: number, H: number, p: Pt, r: number): RGB[] {
+  const x = Math.round(p.x * W), y = Math.round(p.y * H);
+  const x0 = Math.max(0, x - r), y0 = Math.max(0, y - r), w = Math.min(W - x0, r * 2 + 1), h = Math.min(H - y0, r * 2 + 1);
+  if (w <= 0 || h <= 0) return [];
+  const d = g.getImageData(x0, y0, w, h).data;
+  const out: RGB[] = [];
+  for (let i = 0; i < d.length; i += 4) out.push([d[i]!, d[i + 1]!, d[i + 2]!]);
+  return out;
+}
+const lum = (c: RGB) => 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];
+/** Median colour of the pixels between two quantiles of brightness (drops shadows and shine). */
+function robust(px: RGB[], lo = 0.2, hi = 0.8): RGB | null {
+  if (px.length < 3) return null;
+  const s = [...px].sort((a, b) => lum(a) - lum(b)).slice(Math.floor(px.length * lo), Math.max(Math.floor(px.length * lo) + 1, Math.floor(px.length * hi)));
+  return [0, 1, 2].map((k) => { const v = s.map((p) => p[k]!).sort((m, n) => m - n); return v[v.length >> 1]!; }) as RGB;
+}
+const mix = (cs: (RGB | null)[]): RGB | null => {
+  const ok = cs.filter((c): c is RGB => !!c);
+  if (!ok.length) return null;
+  return [0, 1, 2].map((k) => { const v = ok.map((c) => c[k]!).sort((m, n) => m - n); return v[v.length >> 1]!; }) as RGB;
+};
+const lerp = (a: Pt, b: Pt, t: number): Pt => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+
+export type ScanSample = { key: "skin" | "eyes" | "brows" | "hair" | "lips" | "white"; p: Pt; rgb: RGB };
+export type FaceShape = "oval" | "round" | "square" | "oblong" | "heart" | "diamond";
+export type Nuance = "light" | "true" | "bright" | "soft" | "deep";
+export type FaceScan = {
+  v: 2;
+  mode: "mesh" | "box";
+  points: number;
+  reading: SelfReading;
+  nuance: Nuance;
+  lips: string;
+  brows: string;
+  /** 0–100 for the gauges: warmth (cool→warm), value (deep→light), chroma (soft→bright), contrast. */
+  gauges: { warmth: number; value: number; chroma: number; contrast: number };
+  white: "balanced" | "corrected" | "none";
+  cast: "warm" | "cool" | "neutral";
+  shape: FaceShape;
+  ratios: { length: number; jaw: number; forehead: number };
+  symmetry: number;
+  names: { skin: string; hair: string; eyes: string };
+  oval: Pt[];
+  at: string;
+};
+
+const hueOf = (c: RGB) => { const [, a, b] = lab(c); return (Math.atan2(b, a) * 180) / Math.PI; };
+const chromaOf = (c: RGB) => { const [, a, b] = lab(c); return Math.hypot(a, b); };
+const dE = (c: RGB, d: RGB) => { const x = lab(c), y = lab(d); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
+const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+
+/** Names of colours (keys translated in HovApp.scan2.names). */
+function skinName(c: RGB): string {
+  const [L] = lab(c);
+  const h = hueOf(c);
+  if (L > 72) return h > 58 ? "ivory" : "porcelain";
+  if (L > 63) return h > 60 ? "honey" : "beige";
+  if (L > 53) return h > 66 ? "olive" : "golden";
+  if (L > 42) return "amber";
+  return L > 30 ? "cocoa" : "ebony";
+}
+function hairName(c: RGB): string {
+  const [L, a, b] = lab(c);
+  const ch = Math.hypot(a, b);
+  if (L < 20) return "black";
+  if (ch < 9 && L > 52) return "grey";
+  if (a > 13 && ch > 30 && a > b * 0.35) return "red";
+  if (L < 30) return "darkBrown";
+  if (L < 40) return "brown";
+  if (L < 52) return "lightBrown";
+  return L < 62 ? "darkBlonde" : "blonde";
+}
+function eyeName(c: RGB): string {
+  const [L, a, b] = lab(c);
+  const ch = Math.hypot(a, b);
+  const h = (Math.atan2(b, a) * 180) / Math.PI;
+  if (L < 24 && ch < 12) return "black";
+  if (b < -3 || (h < -70 && h > -160 && ch > 4)) return L > 48 ? "lightBlue" : "blue";
+  if (ch < 8) return L < 38 ? "brown" : "grey";
+  if (a < 1 && b > 3) return "green";
+  if (b > 18 && L > 40) return "amber";
+  if (L > 36 && b > 8) return "hazel";
+  return "brown";
+}
+
+/** Fine nuance of the season (12-season system), from the strongest trait. */
+function nuanceOf(season: Season, value: number, chroma: number, contrast: number): Nuance {
+  if (season === "spring") return value > 64 ? "light" : chroma > 60 || contrast > 62 ? "bright" : "true";
+  if (season === "summer") return value > 64 ? "light" : chroma < 40 ? "soft" : "true";
+  if (season === "autumn") return value < 38 ? "deep" : chroma < 40 ? "soft" : "true";
+  return value < 36 ? "deep" : chroma > 58 && contrast > 58 ? "bright" : "true";
+}
+
+/** Face shape from MediaPipe proportions (calibrated on the face map, not on a ruler). */
+function shapeOf(lr: number, jr: number, fr: number): FaceShape {
+  if (lr > 1.4) return "oblong";
+  if (fr - jr > 0.17 && jr < 0.76) return "heart";
+  if (fr < 0.84 && jr < 0.79) return "diamond";
+  if (lr < 1.3 && jr >= 0.85) return "square";
+  if (lr < 1.23) return "round";
+  return "oval";
+}
+
+export type Box = { x: number; y: number; w: number; h: number };
+/** Without the model: the patch of skin tones (YCbCr) in the middle is taken as the face; null when unsure. */
+export function skinBox(c: HTMLCanvasElement): Box | null {
+  const sw = 96, sh = Math.round((c.height / c.width) * 96);
+  const t = document.createElement("canvas");
+  t.width = sw;
+  t.height = sh;
+  const g = t.getContext("2d", { willReadFrequently: true })!;
+  g.drawImage(c, 0, 0, sw, sh);
+  const d = g.getImageData(0, 0, sw, sh).data;
+  const cols = new Array(sw).fill(0), rows = new Array(sh).fill(0);
+  for (let y = 0; y < sh; y++) for (let x = Math.floor(sw * 0.12); x < sw * 0.88; x++) {
+    const i = (y * sw + x) * 4, r = d[i]!, gg = d[i + 1]!, b = d[i + 2]!;
+    const Y = 0.299 * r + 0.587 * gg + 0.114 * b, cb = 128 - 0.168736 * r - 0.331264 * gg + 0.5 * b, cr = 128 + 0.5 * r - 0.418688 * gg - 0.081312 * b;
+    if (Y > 45 && cr > 138 && cr < 175 && cb > 82 && cb < 125 && r > gg && r > b) { cols[x]++; rows[y]++; }
+  }
+  const span = (h: number[], min: number) => {
+    let a = -1, b = -1;
+    h.forEach((v, i) => { if (v >= min) { if (a < 0) a = i; b = i; } });
+    return a < 0 ? null : [a, b] as const;
+  };
+  const cx = span(cols, sh * 0.18), cy = span(rows, sw * 0.14);
+  if (!cx || !cy) return null;
+  const w = (cx[1] - cx[0]) / sw, h = Math.min((cy[1] - cy[0]) / sh, w * 1.5);
+  // A wall or a sofa in skin tones would cover the picture: then the oval guide is safer.
+  if (w < 0.2 || h < 0.2 || w > 0.7 || h > 0.85) return null;
+  return { x: cx[0] / sw, y: cy[0] / sh, w, h };
+}
+
+/** Pixels of a ring (the iris without pupil and lid shadow), lower part weighted. */
+function ring(g: CanvasRenderingContext2D, W: number, H: number, c: Pt, rad: number): RGB[] {
+  const cx = c.x * W, cy = c.y * H, r = Math.max(2, rad);
+  const x0 = Math.max(0, Math.floor(cx - r)), y0 = Math.max(0, Math.floor(cy - r)), w = Math.min(W - x0, Math.ceil(r * 2) + 1), h = Math.min(H - y0, Math.ceil(r * 2) + 1);
+  if (w <= 0 || h <= 0) return [];
+  const d = g.getImageData(x0, y0, w, h).data;
+  const out: RGB[] = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const dx = x0 + x - cx, dy = y0 + y - cy, q = Math.hypot(dx, dy) / r;
+    if (q < 0.38 || q > 0.88 || dy < -0.35 * r) continue;
+    const i = (y * w + x) * 4;
+    out.push([d[i]!, d[i + 1]!, d[i + 2]!]);
+  }
+  return out;
+}
+
+type Traits = { warmth: number; value: number; chroma: number; contrast: number; W: number };
+/** The season from skin, hair and eyes: undertone from the skin hue (with hair and eyes helping), depth, clarity, contrast. */
+export function classify(skin: RGB, hair: RGB, eyes: RGB): { reading: SelfReading; traits: Traits } {
+  const [Ls] = lab(skin), [Lh] = lab(hair), [Le] = lab(eyes);
+  const hs = hueOf(skin), Cs = chromaOf(skin), Ch = chromaOf(hair), Ce = chromaOf(eyes), hh = hueOf(hair);
+  const wSkin = clamp((hs - 52) / 8, -2.2, 2.2) * clamp((Cs - 4) / 8, 0.25, 1);
+  const wHair = Ch > 16 ? clamp((hh - 48) / 22, -1, 1) * clamp((Ch - 12) / 18, 0, 1) + (hairName(hair) === "red" ? 0.8 : 0) : Lh > 50 ? -0.5 : Lh < 22 ? -0.4 : -0.15;
+  const en = eyeName(eyes);
+  const wEye = en === "green" || en === "hazel" || en === "amber" ? 0.45 : en === "blue" || en === "lightBlue" || en === "grey" ? -0.45 : 0;
+  const W = wSkin + wHair * 0.8 + wEye * 0.6;
+  const value = Math.round(clamp(((Ls * 0.5 + Lh * 0.3 + Le * 0.2) - 30) / 40 * 100, 0, 100));
+  const gap = Math.max(Math.abs(Ls - Lh), Math.abs(Ls - Le) * 0.85);
+  const contrast = Math.round(clamp(((gap - 6) / 48) * 100, 0, 100));
+  const chroma = Math.round(clamp(((Ce * 0.4 + gap * 0.8 + Ch * 0.25) - 12) / 45 * 100, 0, 100));
+  const warmth = Math.round(clamp(50 + W * 16, 0, 100));
+  const undertone = W > 0.6 ? "warm" : W < -0.6 ? "cool" : "neutral";
+  const deep = value < 40, light = value > 62, bright = chroma > 58, soft = chroma < 38;
+  let season: Season;
+  if (undertone === "warm") season = deep || (soft && !light) ? "autumn" : light || bright ? "spring" : chroma >= 48 ? "spring" : "autumn";
+  else if (undertone === "cool") season = deep || (bright && contrast > 55) ? "winter" : "summer";
+  else season = deep ? (W > 0 ? "autumn" : "winter") : bright && contrast > 70 ? "winter" : light ? (W > 0 ? "spring" : "summer") : bright ? (W > 0 ? "spring" : "winter") : soft ? (W > 0 ? "autumn" : "summer") : W >= 0 ? "autumn" : "summer";
+  const contrastWord = contrast > 62 ? "high" : contrast > 32 ? "medium" : "low";
+  return { reading: { season, undertone, contrast: contrastWord, skin: hex(skin), hair: hex(hair), eyes: hex(eyes) }, traits: { warmth, value, chroma, contrast, W } };
+}
+
+/** Read the face. `lm` = normalised landmarks (MediaPipe) or null; `box` used when there are none. */
+export function analyse(c: HTMLCanvasElement, lm: Pt[] | null, box: Box | null): FaceScan | null {
+  const g = c.getContext("2d", { willReadFrequently: true });
+  if (!g) return null;
+  const W = c.width, H = c.height;
+  const take = (p: Pt, r: number, lo = 0.2, hi = 0.8) => robust(patch(g, W, H, p, r), lo, hi);
+  const R = Math.max(3, Math.round(W / 90));
+  let skin: RGB | null, eyes: RGB | null, brows: RGB | null, hair: RGB | null, lips: RGB | null, white: RGB | null = null;
+  let oval: Pt[] = [];
+  let ratios = { length: 1.3, jaw: 0.8, forehead: 0.9 };
+  let shape: FaceShape = "oval";
+  let symmetry = 0;
+  if (lm && lm.length >= 468) {
+    const P = (i: number) => lm[i]!;
+    skin = mix([...CHEEKS, ...FOREHEAD].map((i) => take(P(i), R, 0.3, 0.8)));
+    // Iris: a ring between pupil and edge, lower part (no lid shadow), without the shine.
+    const iris = (ctr: number, edge: number) => {
+      const c0 = P(ctr), e = P(edge);
+      const rad = Math.hypot((e.x - c0.x) * W, (e.y - c0.y) * H);
+      return robust(ring(g, W, H, c0, rad), 0.3, 0.88);
+    };
+    eyes = lm.length > 476 ? mix([iris(468, 469), iris(473, 474), iris(468, 471), iris(473, 476)]) : mix([take(P(159), R, 0.1, 0.4), take(P(386), R, 0.1, 0.4)]);
+    // Whites of the eyes: between the iris and the corners; the brightest pixels.
+    if (lm.length > 476) white = mix([take(lerp(P(468), P(33), 0.6), Math.max(2, R - 1), 0.6, 0.97), take(lerp(P(473), P(263), 0.6), Math.max(2, R - 1), 0.6, 0.97), take(lerp(P(468), P(133), 0.62), Math.max(2, R - 1), 0.6, 0.97), take(lerp(P(473), P(362), 0.62), Math.max(2, R - 1), 0.6, 0.97)]);
+    // Brows: the middle of each brow (between its upper and lower line), darkest hairs only.
+    brows = mix(BROW_MID.map(([u, l]) => take(lerp(P(u), P(l), 0.5), Math.max(2, R - 2), 0.03, 0.3)));
+    // Lips: the body of the lips, not the line between them (teeth when smiling).
+    lips = mix(LIP_BODY.map(([a, b]) => take(lerp(P(a), P(b), 0.5), Math.max(2, R - 3), 0.2, 0.7)));
+    // Hair: walk away from the face in small steps (up from the forehead, out from the temples and the cheeks):
+    // skin, a blurry edge, then the hair. The hair is the first run of at least two similar patches that are not skin.
+    const top = P(10), chin = P(152), fh = chin.y - top.y, fw = Math.abs(P(454).x - P(234).x);
+    const walk = (from: Pt, dx: number, dy: number, steps: number): RGB | null => {
+      let seg: RGB[] = [];
+      for (let i = 1; i <= steps; i++) {
+        const p = { x: from.x + dx * i, y: from.y + dy * i };
+        if (p.y < 0.01 || p.y > 0.99 || p.x < 0.01 || p.x > 0.99) break;
+        const col = take(p, Math.max(2, R - 1), 0.25, 0.85);
+        if (!col || !skin) continue;
+        if (!seg.length) { if (dE(col, skin) > 12) seg.push(col); continue; }
+        if (dE(col, mix(seg)!) > 18) { if (seg.length >= 2) break; seg = dE(col, skin) > 12 ? [col] : []; continue; }
+        seg.push(col);
+      }
+      return seg.length >= 2 ? mix(seg) : null;
+    };
+    const up = -fh * 0.025, out = fw * 0.035;
+    const runs = [
+      walk(top, 0, up, 18), walk(P(109), 0, up, 18), walk(P(338), 0, up, 18),
+      walk(P(127), -out, 0, 8), walk(P(356), out, 0, 8), walk(P(234), -out, 0, 7), walk(P(454), out, 0, 7),
+    ].filter((c): c is RGB => !!c);
+    // Drop what looks like a wall (very light and grey) or, with coloured brows, grey patches; then keep the lit part
+    // of the hair (the brighter 60%), which is the colour people see.
+    const bc = brows ? chromaOf(brows) : 0;
+    // (and, with dark brows, anything lighter than the skin: hair lighter than the face is rare, a wall is not).
+    const sl = skin ? lab(skin)[0] : 100, bl = brows ? lab(brows)[0] : 100;
+    const ok = runs.filter((r) => !(lab(r)[0] > 78 && chromaOf(r) < 12) && !(bc > 10 && chromaOf(r) < 6) && !(bl < 38 && lab(r)[0] > Math.max(bl + 25, sl - 8)));
+    const pool = ok.length ? ok : bl < 38 ? [] : runs;
+    const hp = pool.length >= 2 ? robust(pool, 0.4, 1) : pool[0] ?? null;
+    hair = hp ?? brows;
+    oval = FACE_OVAL.map((i) => P(i));
+    const d = (a: number, b: number) => Math.hypot((P(a).x - P(b).x) * W, (P(a).y - P(b).y) * H);
+    const len = d(10, 152), cheek = d(234, 454), jaw = d(172, 397), forehead = d(54, 284);
+    ratios = { length: len / cheek, jaw: jaw / cheek, forehead: forehead / cheek };
+    shape = shapeOf(ratios.length, ratios.jaw, ratios.forehead);
+    // Symmetry: mirrored pairs at the same distance from the middle line (nose bridge 168 – chin 152).
+    const a = P(168), b = P(152);
+    const side = (p: Pt) => Math.abs(((b.x - a.x) * (a.y - p.y) - (a.x - p.x) * (b.y - a.y)) / Math.hypot(b.x - a.x, b.y - a.y));
+    const pairs: [number, number][] = [[33, 263], [61, 291], [234, 454], [172, 397], [105, 334], [50, 280], [58, 288]];
+    const err = pairs.map(([l, r]) => { const x = side(P(l)), y = side(P(r)); return Math.abs(x - y) / Math.max(x, y, 1e-6); });
+    symmetry = Math.round(Math.max(70, 100 - (err.reduce((s, v) => s + v, 0) / err.length) * 160));
+  } else {
+    // Quick method: the face inside the oval guide (or the skin patch), points like the classic scanner.
+    const bx = box ?? { x: 0.21, y: 0.09, w: 0.58, h: 0.68 };
+    const at = (fx: number, fy: number): Pt => ({ x: bx.x + bx.w * fx, y: bx.y + bx.h * fy });
+    skin = mix([take(at(0.28, 0.62), R, 0.3, 0.8), take(at(0.72, 0.62), R, 0.3, 0.8), take(at(0.5, 0.22), R, 0.3, 0.8)]);
+    eyes = mix([take(at(0.33, 0.46), R, 0.05, 0.35), take(at(0.67, 0.46), R, 0.05, 0.35)]);
+    brows = mix([take(at(0.33, 0.37), R, 0.05, 0.4), take(at(0.67, 0.37), R, 0.05, 0.4)]);
+    lips = take(at(0.5, 0.8), R);
+    const hp = take({ x: bx.x + bx.w * 0.5, y: Math.max(0.02, bx.y + bx.h * 0.01) }, R, 0.15, 0.7);
+    hair = hp && brows ? (Math.abs(lab(hp)[0] - lab(brows)[0]) > 30 ? brows : mix([hp, brows])) : hp ?? brows;
+    oval = Array.from({ length: 36 }, (_, i) => { const t = (i / 36) * Math.PI * 2 - Math.PI / 2; return { x: bx.x + bx.w / 2 + (Math.cos(t) * bx.w) / 2, y: bx.y + bx.h / 2 + (Math.sin(t) * bx.h) / 2 }; });
+    const lr = (bx.h * H) / (bx.w * W);
+    ratios = { length: lr, jaw: 0.8, forehead: 0.9 };
+    shape = lr > 1.5 ? "oblong" : lr < 1.18 ? "round" : "oval";
+  }
+  if (!skin || !eyes || !hair) return null;
+  // White balance and exposure from the whites of the eyes (they should be neutral and bright), gently.
+  let wb = "none" as FaceScan["white"];
+  if (white && lum(white) > 95) {
+    const m = (white[0] + white[1] + white[2]) / 3;
+    const k = white.map((v) => clamp(m / Math.max(1, v), 0.85, 1.18)) as [number, number, number];
+    const gain = clamp(185 / Math.max(1, lum(white)), 0.92, 1.15);
+    const off = Math.max(...k) - Math.min(...k);
+    wb = off > 0.035 || Math.abs(gain - 1) > 0.06 ? "corrected" : "balanced";
+    const fix = (c: RGB | null): RGB | null => (c ? (c.map((v, i) => clamp(v * k[i]! * gain, 0, 255)) as RGB) : null);
+    skin = fix(skin)!; eyes = fix(eyes)!; hair = fix(hair)!; brows = fix(brows); lips = fix(lips);
+  }
+  const { reading, traits } = classify(skin, hair, eyes);
+  // Light cast of the whole picture (a warm bulb makes everyone look "autumn").
+  const all = robust(patch(g, W, H, { x: 0.5, y: 0.5 }, Math.round(Math.min(W, H) / 2) - 1), 0.1, 0.9);
+  const castB = all ? lab(all)[2] : 0;
+  const cast = castB > 18 ? "warm" : castB < -6 ? "cool" : "neutral";
+  return {
+    v: 2,
+    mode: lm ? "mesh" : "box",
+    points: lm ? lm.length : 0,
+    reading,
+    nuance: nuanceOf(reading.season, traits.value, traits.chroma, traits.contrast),
+    lips: lips ? hex(lips) : reading.skin,
+    brows: brows ? hex(brows) : reading.hair,
+    gauges: { warmth: traits.warmth, value: traits.value, chroma: traits.chroma, contrast: traits.contrast },
+    white: wb,
+    cast,
+    shape,
+    ratios: { length: Math.round(ratios.length * 100) / 100, jaw: Math.round(ratios.jaw * 100) / 100, forehead: Math.round(ratios.forehead * 100) / 100 },
+    symmetry,
+    names: { skin: skinName(skin), hair: hairName(hair), eyes: eyeName(eyes) },
+    oval,
+    at: new Date().toISOString(),
+  };
+}
+
+/** Points to show during the scan animation (sampled again, cheap, for positions only). */
+export function samplePoints(lm: Pt[] | null, box: Box | null): { key: ScanSample["key"]; p: Pt }[] {
+  if (lm && lm.length >= 468) {
+    const P = (i: number) => lm[i]!;
+    const top = P(10), chin = P(152), up = (chin.y - top.y) * 0.18;
+    return [
+      { key: "skin", p: P(50) }, { key: "skin", p: P(280) }, { key: "skin", p: P(151) },
+      ...(lm.length > 476 ? [{ key: "white" as const, p: lerp(P(468), P(33), 0.62) }, { key: "eyes" as const, p: P(468) }, { key: "eyes" as const, p: P(473) }] : []),
+      { key: "brows", p: P(105) }, { key: "brows", p: P(334) },
+      { key: "hair", p: { x: top.x, y: Math.max(0.02, top.y - up) } },
+      { key: "lips", p: P(14) },
+    ];
+  }
+  const bx = box ?? { x: 0.21, y: 0.09, w: 0.58, h: 0.68 };
+  const at = (fx: number, fy: number): Pt => ({ x: bx.x + bx.w * fx, y: bx.y + bx.h * fy });
+  return [{ key: "skin", p: at(0.28, 0.62) }, { key: "skin", p: at(0.72, 0.62) }, { key: "eyes", p: at(0.33, 0.46) }, { key: "eyes", p: at(0.67, 0.46) }, { key: "brows", p: at(0.33, 0.37) }, { key: "hair", p: { x: bx.x + bx.w / 2, y: Math.max(0.02, bx.y + bx.h * 0.01) } }, { key: "lips", p: at(0.5, 0.8) }];
+}
