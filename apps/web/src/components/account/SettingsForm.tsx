@@ -36,7 +36,7 @@ export function SettingsForm({ email, initial }: { email: string; initial: Initi
               locale: s("locale"),
               newsletter: f.get("newsletter") === "on",
               venus_alerts: f.get("venus_alerts") === "on",
-              notify_off: ["order", "reading", "reply", "venus"].filter((k) => f.get(`notify_${k}`) !== "on"),
+              notify_off: ["order", "reading", "reply", "message", "wall", "like", "venus"].filter((k) => f.get(`notify_${k}`) !== "on"),
               gender: s("gender"),
               address: { line1: s("line1"), line2: s("line2"), city: s("city"), postcode: s("postcode"), country: s("country") },
             });
@@ -90,7 +90,7 @@ export function SettingsForm({ email, initial }: { email: string; initial: Initi
         <fieldset className="md:col-span-2">
           <legend className={labelClass}>{t("notify")}</legend>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
-            {(["order", "reading", "reply", "venus"] as const).map((k) => (
+            {(["order", "reading", "reply", "message", "wall", "like", "venus"] as const).map((k) => (
               <label key={k} className="flex items-center gap-3 text-sm">
                 <input type="checkbox" name={`notify_${k}`} defaultChecked={!(initial.notify_off ?? []).includes(k)} /> {t(`notifyKinds.${k}`)}
               </label>

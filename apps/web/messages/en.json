@@ -917,7 +917,11 @@
       "tracking": "Tracking",
       "pendingNote": "Your pieces are held for you. Pay using the details in your confirmation; we ship as soon as payment arrives.",
       "cancel": "Cancel order",
-      "cancelConfirm": "Cancel this order? The pieces will return to the boutique."
+      "cancelConfirm": "Cancel this order? The pieces will return to the boutique.",
+      "progress": "Order progress",
+      "track": "Track the parcel",
+      "help": "Help",
+      "write": "Write about this order"
     },
     "profile": {
       "title": "Astral profile",
@@ -999,7 +1003,10 @@
         "order": "My orders",
         "reading": "My readings",
         "reply": "Replies in the Salon",
-        "venus": "New pieces for my Venus"
+        "venus": "New pieces for my Venus",
+        "message": "Private messages in the Salon",
+        "wall": "Posts on my wall",
+        "like": "Likes on my posts"
       }
     },
     "saved": {
@@ -4752,7 +4759,10 @@
       "reading": "Reading",
       "reply": "Salon",
       "venus": "Venus match",
-      "house": "From the house"
+      "house": "From the house",
+      "message": "Message",
+      "wall": "Wall",
+      "like": "Like"
     }
   },
   "Zine": {

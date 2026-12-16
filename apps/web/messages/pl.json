@@ -917,7 +917,11 @@
       "tracking": "Numer przesyłki",
       "pendingNote": "Twoje rzeczy czekają na ciebie. Zapłać według danych z potwierdzenia; wysyłamy zaraz po zaksięgowaniu.",
       "cancel": "Anuluj zamówienie",
-      "cancelConfirm": "Anulować to zamówienie? Rzeczy wrócą do butiku."
+      "cancelConfirm": "Anulować to zamówienie? Rzeczy wrócą do butiku.",
+      "progress": "Postęp zamówienia",
+      "track": "Śledź paczkę",
+      "help": "Pomoc",
+      "write": "Napisz w sprawie tego zamówienia"
     },
     "profile": {
       "title": "Profil astralny",
@@ -999,7 +1003,10 @@
         "order": "Moje zamówienia",
         "reading": "Moje odczyty",
         "reply": "Odpowiedzi w Salonie",
-        "venus": "Nowe rzeczy dla mojej Wenus"
+        "venus": "Nowe rzeczy dla mojej Wenus",
+        "message": "Prywatne wiadomości w Salonie",
+        "wall": "Wpisy na mojej tablicy",
+        "like": "Polubienia moich wpisów"
       }
     },
     "saved": {
@@ -4752,7 +4759,10 @@
       "reading": "Odczyt",
       "reply": "Salon",
       "venus": "Venus match",
-      "house": "Od domu"
+      "house": "Od domu",
+      "message": "Wiadomość",
+      "wall": "Tablica",
+      "like": "Polubienie"
     }
   },
   "Zine": {

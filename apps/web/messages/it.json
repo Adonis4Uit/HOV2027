@@ -917,7 +917,11 @@
       "tracking": "Tracking",
       "pendingNote": "I tuoi capi sono riservati. Paga con i dati della conferma; spediamo appena arriva il pagamento.",
       "cancel": "Annulla ordine",
-      "cancelConfirm": "Annullare questo ordine? I capi torneranno in boutique."
+      "cancelConfirm": "Annullare questo ordine? I capi torneranno in boutique.",
+      "progress": "Avanzamento dell'ordine",
+      "track": "Segui il pacco",
+      "help": "Aiuto",
+      "write": "Scrivi per questo ordine"
     },
     "profile": {
       "title": "Profilo astrale",
@@ -999,7 +1003,10 @@
         "order": "I miei ordini",
         "reading": "Le mie letture",
         "reply": "Risposte nel Salon",
-        "venus": "Nuovi capi per la mia Venere"
+        "venus": "Nuovi capi per la mia Venere",
+        "message": "Messaggi privati nel Salon",
+        "wall": "Messaggi sulla mia bacheca",
+        "like": "Mi piace ai miei post"
       }
     },
     "saved": {
@@ -4752,7 +4759,10 @@
       "reading": "Lettura",
       "reply": "Salon",
       "venus": "Venus match",
-      "house": "Dalla casa"
+      "house": "Dalla casa",
+      "message": "Messaggio",
+      "wall": "Bacheca",
+      "like": "Mi piace"
     }
   },
   "Zine": {

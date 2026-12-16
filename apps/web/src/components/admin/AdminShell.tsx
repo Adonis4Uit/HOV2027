@@ -1,5 +1,6 @@
 "use client";
 import { AdminBell } from "./AdminBell";
+import { AdminCommand } from "./AdminCommand";
 import { useEffect, useState } from "react";
 import { Mark } from "@/components/brand/Logo";
 import { Icon, type IconName } from "@/components/icons/Icon";
@@ -123,7 +124,10 @@ export function AdminShell({ sections, d, lang, user, children, notices }: { sec
           <p className="font-display text-lg">House of Venus · {d.brand}</p>
           <div className="ml-auto"><AdminBell lang={lang} /></div>
         </header>
-        <main className="mx-auto max-w-[1400px] px-4 py-8 md:px-10 md:py-10">{children}</main>
+        <main className="mx-auto max-w-[1400px] px-4 py-8 md:px-10 md:py-10">
+          <div className="mb-6 flex justify-end"><AdminCommand sections={sections} nav={d.nav} icons={ICONS} lang={lang} /></div>
+          {children}
+        </main>
       </div>
     </div>
     </LightboxProvider>

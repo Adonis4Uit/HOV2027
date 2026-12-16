@@ -68,7 +68,7 @@ export function NotificationsBell() {
                   <span className="flex items-start gap-3">
                     <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${n.read_at ? "bg-hairline" : "bg-gold"}`} />
                     <span className="min-w-0">
-                      <span className="block text-[9px] tracking-[0.22em] text-muted uppercase">{t(`kinds.${["order", "reading", "reply", "venus", "house"].includes(n.kind) ? n.kind : "house"}`)}</span>
+                      <span className="block text-[9px] tracking-[0.22em] text-muted uppercase">{t(`kinds.${["order", "reading", "reply", "message", "wall", "like", "venus", "house"].includes(n.kind) ? n.kind : "house"}`)}</span>
                       <span className="block font-medium">{tx(n.title, locale)}</span>
                       {tx(n.body, locale) && <span className="mt-0.5 block text-[13px] text-muted">{tx(n.body, locale)}</span>}
                       <span className="mt-1 block text-[11px] text-muted">{new Date(n.created_at).toLocaleString(locale)}</span>

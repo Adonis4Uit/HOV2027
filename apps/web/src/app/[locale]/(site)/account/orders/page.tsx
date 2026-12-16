@@ -5,6 +5,10 @@ import { StatusBadge } from "@/components/account/ui";
 import { Link } from "@/i18n/navigation";
 import { getSession } from "@/lib/supabase/server";
 import { getUiMedia } from "@/lib/site-media";
+import { getSettings } from "@/lib/settings";
+import { cn } from "@/lib/cn";
+
+const STEPS = ["pending", "paid", "shipped", "delivered"] as const;
 
 type Order = {
   id: string; number: number; status: string; total: number; subtotal: number; shipping: number; currency: string; created_at: string;
@@ -23,6 +27,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
     .select("id, number, status, total, subtotal, shipping, currency, created_at, tracking, shipping_method, order_items(id, slug, title, price, image)")
     .order("created_at", { ascending: false });
   const orders = (data ?? []) as Order[];
+  const mail = (await getSettings()).contact.email;
   const money = (n: number, c: string) => fmt.number(Number(n), { style: "currency", currency: c, maximumFractionDigits: 0 });
   if (!orders.length)
     return (
@@ -43,6 +48,19 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
             </div>
             <p className="text-xs text-muted">{fmt.dateTime(new Date(o.created_at), { dateStyle: "long" })}</p>
           </header>
+          {!["cancelled", "refunded"].includes(o.status) && (
+            <ol className="grid grid-cols-4 gap-1 px-6 pt-5" aria-label={t("orders.progress")}>
+              {STEPS.map((st, i) => {
+                const reached = STEPS.indexOf(o.status as (typeof STEPS)[number]) >= i;
+                return (
+                  <li key={st} className="min-w-0">
+                    <span className={cn("block h-1 rounded-full", reached ? "bg-gold" : "bg-ink/10")} />
+                    <span className={cn("mt-2 block truncate text-[10px] tracking-[0.14em] uppercase", reached ? "text-ink" : "text-muted")}>{t(`status.${st}`)}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
           <div className="grid grid-cols-1 gap-6 p-6 md:grid-cols-[1fr_240px]">
             <ul className="space-y-4">
               {o.order_items.map((i) => (
@@ -61,7 +79,18 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
               <div className="flex justify-between"><dt className="text-muted">{t("orders.subtotal")}</dt><dd className="font-mono">{money(o.subtotal, o.currency)}</dd></div>
               <div className="flex justify-between"><dt className="text-muted">{t("orders.shipping")}</dt><dd className="font-mono">{money(o.shipping, o.currency)}</dd></div>
               <div className="flex justify-between border-t border-hairline pt-2 font-medium"><dt>{t("orders.total")}</dt><dd className="font-mono">{money(o.total, o.currency)}</dd></div>
-              {o.tracking && <p className="pt-2 text-xs text-muted">{t("orders.tracking")}: <span className="font-mono text-ink">{o.tracking}</span></p>}
+              {o.tracking && (
+                <p className="pt-2 text-xs text-muted">
+                  {t("orders.tracking")}: <span className="font-mono text-ink">{o.tracking}</span>
+                  {!/^https?:/.test(o.tracking) && (
+                    <a href={`https://parcelsapp.com/${locale === "pl" ? "pl" : locale === "it" ? "it" : "en"}/tracking/${encodeURIComponent(o.tracking)}`} target="_blank" rel="noopener noreferrer" className="mt-1 block text-gold underline-offset-4 hover:underline">{t("orders.track")} ↗</a>
+                  )}
+                </p>
+              )}
+              <div className="flex flex-wrap gap-x-4 gap-y-1 pt-3 text-xs">
+                <Link href="/help" className="text-muted underline-offset-4 hover:text-ink hover:underline">{t("orders.help")}</Link>
+                {mail && <a href={`mailto:${mail}?subject=${encodeURIComponent(`House of Venus #${o.number}`)}`} className="text-muted underline-offset-4 hover:text-ink hover:underline">{t("orders.write")}</a>}
+              </div>
               {o.status === "pending" && (
                 <div className="space-y-3 pt-4">
                   <p className="text-xs leading-relaxed text-muted">{t("orders.pendingNote")}</p>
