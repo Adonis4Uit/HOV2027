@@ -36,7 +36,7 @@ palette (sections, pieces, people, orders, articles, pages). Every customisable 
 | Oracle | tarot decks, card texts, numbers |
 | Images | replace every editorial image; **Image speed**: make heavy pictures lighter in one click |
 | Site editor | menus, footer, payment marks, hero video, live preview |
-| Menus | **Top menu** (entries, sub-menus, icons), **Header look** (ready-made skins, layout per device, fonts, sizes, spacing, colours, hover and opening effects, drop-down, logos light/dark, per-entry style, live preview, back to original), **Footer**, **Bottom bar (phone)** (tabs, icons, back to original), **Fan menu** (items, look, opening, distances, live preview, back to original) |
+| Menus | **Top menu** (entries, sub-menus, icons), **Header look** (ready-made skins, layout per device, fonts, sizes, spacing, colours, hover and opening effects, drop-down, logos light/dark, per-entry style, live preview, back to original), **Member menu** (avatar drop-down: entries in order, on/off, text pl/en/it, icon or own picture, style plain/dark/soft/pill, staff only, also in the phone menu, custom entries, Admin bar, header and sign-out, width/text size, live preview staff/member, back to original), **Footer**, **Bottom bar (phone)** (tabs, icons, back to original), **Fan menu** (items, look, opening, distances, live preview, back to original) |
 | Theme Site | colour themes and skins of the whole site |
 | Pop-up notices | announcements and pop-ups |
 | Site map & SEO | map of every page, titles, descriptions, sharing image, structured data |

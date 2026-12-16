@@ -21,7 +21,7 @@ Postgres with Row Level Security on every table. Changes only through additive m
 `mobile_nav`, `maintenance`, `referral`, `decks_limit`, `emails`, `float_dock` (fan menu),
 `social`, `app_plans`, `hov_app`, `tryon_garments`, `auth_providers`, `test_mode`, `bottom_nav`,
 `bottom_icon_set`, `lab`, `hold`, `notifications`, `admin_events`, `site_theme`, `notices`, `zine`,
-`seo`, `help`, `analytics`, `header_style` (header look). A key that is missing means "default".
+`seo`, `help`, `analytics`, `header_style` (header look), `user_menu` (member drop-down). A key that is missing means "default".
 
 ## Main functions (RPC)
 `is_admin`, `is_staff`, `has_role`, `place_order`, `set_order_status`, `cancel_my_order`,

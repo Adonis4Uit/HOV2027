@@ -798,3 +798,25 @@ The owner put the **3D mannequin on pause** ("mettiamo in pausa manichino 3D"): 
 - Live check that `site_stats` fills (the anon rpc was granted; first rows appear after a real visit).
 - Still possible: the round of new things per section (the site is already very full: check gaps page by page),
   ideas 15 (runway archive, licensed pictures) and 17 (video lookbook, credits: propose first).
+
+## Session 15 (2026-12-16 afternoon, commits 2223961 → 58c4bcc, all pushed)
+- **Header look editor** (`lib/header-style.ts`, `components/admin/HeaderLookEditor.tsx`, key `header_style`, Admin ›
+  Menus › Header look): skins, layout per device, 14 fonts, sizes, colours, effects, logos light/dark, per-entry style,
+  live preview, "back to the original". `SiteHeader` prints `<style id="hov-hd-css">` from `headerCss(look)`.
+- Astrology drop-down opens with Astrology, then Matrix, Numerology; **Social drop-down** = Social, then Salon
+  (`NAV_DEFAULT` in `lib/site-structure.ts`; no `nav` saved in the DB, defaults are used).
+- **Member menu** (`lib/user-menu.ts`, key `user_menu`, `components/layout/UserMenuPanel.tsx` shared by `AccountMenu`,
+  `MobileMenu` and the preview in `components/admin/UserMenuEditor.tsx`, tab `?m=user` in Admin › Menus). Styles
+  `list | dark | soft | pill`; `.hov-um-soft` in globals.css = pale plum/gold bar used for **My account**; items with
+  `mobile:true` and the Admin bar also show in the phone menu. Built-in items missing from a saved list are put back.
+- Fan menu distances (`lib/dock-spacing.ts`, `components/admin/DockPreview.tsx`), bottom bar reset, shop category arrows
+  (`components/ui/ArrowStrip.tsx`), Explore 3D tile on tablets, sign page Journal/reading row, endless social ribbon
+  (`RibbonFx.tsx`), cursor above pop-ups.
+- **Image speed**: `lib/shrink-image.ts` (before upload), `lib/actions/media-optimize.ts` + rpc `admin_heavy_media` +
+  `components/admin/MediaOptimizer.tsx` (Admin › Images), `src/instrumentation.ts` warms the page covers after start.
+  **The owner still has to press "Image speed" once** (96 of 146 Storage pictures are over 1.5 MB).
+- **Docs**: README, AGENTS.md, CHANGELOG.md, docs/DEPLOY.md, FEATURES.md, ADMIN.md, DATABASE.md, ARCHITECTURE.md.
+- Business mail `hov@houseofvenus.pl` (Hostinger), copy to the owner's Gmail for now (see docs/DEPLOY.md §6).
+### Next
+- Check live: Menus › Member menu (save, preview, reset), Header look, Fan preview; run Admin › Images › Image speed.
+- Mannequin 3D still paused. Continue the page-by-page upgrade (every new thing editable, with a reset button).

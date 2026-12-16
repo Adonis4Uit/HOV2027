@@ -12,6 +12,9 @@ Newest first. Each entry is one work session; details (files, tables, commits) a
   Default header: narrower side margins, Tenor Sans 10 px, line under the entry on hover.
 - Header: the Astrology entry is aligned with the others; its drop-down opens with **Astrology**, then
   Matrix, then Numerology.
+- **Social drop-down**: Social then **Salon** (in the phone menu Salon comes right after Social).
+- **Member menu** (avatar) fully editable in Admin › Menus › Member menu; Salon added after My Destiny Matrix;
+  **My account** is now a pale highlighted bar (plum/gold, see-through) under the dark Admin bar, also in the phone menu.
 - **Fan menu**: more space above the opening button; distances (button → first sphere, between spheres,
   curve) editable per opening type; live preview; "whole fan menu as at the start".
 - Phone bottom bar: "Back to the original".
