@@ -641,3 +641,39 @@ members) · 10 Velvet Rope (early access for the club) · 14 Cosmic Hold (24 h r
 (`hov.fitting.look`, `hov.fitting.mine`). Only one heavy process at a time (the dev server is killed when memory runs out).
 `npx tsx` on a small script that calls `fitAudit` gives the poke / crease numbers. Restore the layout before building.
 
+
+## Session 13 (2026-12-16 late morning, second account; commit 0a86db2 and after)
+The owner works with two Claude accounts. **The 3D mannequin / fitting room belongs to the other account: do not
+touch `lib/fit/*`, `components/fitting/*`, `lib/tryon*.ts`, `lib/packshot.ts`, `lib/venus-wear.ts`.**
+At the end of every session: update this file, push, and give the owner an Italian summary he can paste into the
+other account.
+
+### Done (code pushed; see "Verified" below)
+- **14 · Cosmic Hold**: tables `piece_holds` (one active hold per piece) and `piece_hold_log`; rpcs `hold_piece`,
+  `release_hold`, `hold_status`, `hold_settings`; `place_order` now refuses a piece held by someone else
+  (`held` error, message `Checkout.errors.held`) and clears the buyer's holds. UI `components/shop/HoldButton.tsx`
+  under "Add to bag" on the product page and on /velvet (live countdown, release). Rules: settings key `hold`
+  `{enabled, hours 1–72, max 1–5}` in **Admin › Venus Lab** (`components/admin/HoldSettings.tsx`). Same person, same
+  piece: once every 7 days. Server actions `holdPiece`, `releaseHold` in `lib/actions/shop.ts`.
+- **10 · The Velvet Rope**: products columns `velvet`, `velvet_code`, `velvet_signs`, `velvet_until`. Roped pieces are
+  left out of `listProducts()` (so out of the shop, home, search, suggestions); `listAllProducts()` includes them.
+  `/velvet` (dynamic): code form (cookie `hov_velvet`, action `enterVelvetCode`) + pieces opened by the member's
+  Venus sign; `/shop/[slug]` of a roped piece shows `components/velvet/VelvetTeaser.tsx`. Editor card "Velvet Rope
+  and Venus match" in the product editor (`VelvetCard` in `ProductEditor.tsx`). Texts: namespace `Velvet`.
+- **8 · Venus match alerts**: `profiles.venus_alerts` (opt-in checkbox in Account › Settings), table
+  `venus_alerts_sent`, rpcs `venus_match_count`, `notify_venus_matches` (staff; one e-mail per piece per member,
+  max 500 per press). E-mail kind `venus_match` added to `lib/emails/house-emails.ts` = `supabase/functions/hov-mail/
+  house-emails.ts` and handled in `supabase/functions/hov-mail/index.ts` (ref `productId:userId`).
+  **The edge function must be deployed (v7) for the e-mail to go out** — see "Open".
+- **Shop off = nothing from the shop anywhere** (owner's request): `listAllProducts()` returns [] when
+  `shop_enabled` is false (every grid, rail, suggestion, search entry, related piece disappears); `<main
+  data-shop="off">` (site and HOV APP layouts) + CSS in `globals.css` hide every link to /shop, /drops, /checkout,
+  /velvet, /account/wishlist and anything marked `data-shop-only`; /shop/sold and /velvet show ShopClosed,
+  wishlist 404; Venus sign pages drop the "pieces" chapter; home Arrivals hides itself when empty; Gift finder hidden
+  (the page keeps only the gift of a reading); the transit bar countdown links to the next Venus sign instead of drops.
+  The fitting room was NOT touched (other account): check there that shop garments respect the switch.
+
+### Open
+- Deploy `hov-mail` (verify_jwt false) with the two files from `supabase/functions/hov-mail/` so `venus_match` works.
+- Ideas still not built: 15 runway archive (licensed pictures), 17 video lookbook (credits: propose first), 20 the Zine.
+- Salon notifications; saved-chart picker in the gift finder; the "round of ~20 new things per section".
