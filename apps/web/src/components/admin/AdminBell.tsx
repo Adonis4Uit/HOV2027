@@ -4,21 +4,21 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { cn } from "@/lib/cn";
 
-type Todo = Partial<Record<"orders" | "readings" | "app_orders" | "requests" | "reviews" | "reports" | "holds" | "unseen", number>>;
+type Todo = Partial<Record<"orders" | "readings" | "app_orders" | "requests" | "reviews" | "reports" | "holds" | "privacy" | "unseen", number>>;
 type Ev = { id: number; kind: string; label: string; href: string | null; created_at: string };
 
 const L = {
   it: { title: "Notifiche", todo: "Da fare", feed: "Attività", none: "Tutto in ordine.", noFeed: "Nessuna attività recente.", seen: "Segna come viste", all: "Gestisci notifiche",
-    todoL: { orders: "ordini da confermare", readings: "letture da confermare", app_orders: "ordini HOV APP in attesa", requests: "richieste (caccia / permuta) aperte", reviews: "recensioni da approvare", reports: "segnalazioni aperte", holds: "capi tenuti da parte ora" },
+    todoL: { orders: "ordini da confermare", readings: "letture da confermare", app_orders: "ordini HOV APP in attesa", requests: "richieste (caccia / permuta) aperte", privacy: "richieste sui dati (GDPR)", reviews: "recensioni da approvare", reports: "segnalazioni aperte", holds: "capi tenuti da parte ora" },
     kinds: { order: "Ordine", reading: "Lettura", app_order: "HOV APP", request: "Richiesta", review: "Recensione", report: "Segnalazione", member: "Nuovo membro", subscriber: "Newsletter" } },
   en: { title: "Notifications", todo: "To do", feed: "Activity", none: "All in order.", noFeed: "No recent activity.", seen: "Mark as seen", all: "Manage notifications",
-    todoL: { orders: "orders to confirm", readings: "readings to confirm", app_orders: "HOV APP orders waiting", requests: "open requests (hunt / trade-in)", reviews: "reviews to approve", reports: "open reports", holds: "pieces held right now" },
+    todoL: { orders: "orders to confirm", readings: "readings to confirm", app_orders: "HOV APP orders waiting", requests: "open requests (hunt / trade-in)", privacy: "data requests (GDPR)", reviews: "reviews to approve", reports: "open reports", holds: "pieces held right now" },
     kinds: { order: "Order", reading: "Reading", app_order: "HOV APP", request: "Request", review: "Review", report: "Report", member: "New member", subscriber: "Newsletter" } },
   pl: { title: "Powiadomienia", todo: "Do zrobienia", feed: "Aktywność", none: "Wszystko w porządku.", noFeed: "Brak ostatniej aktywności.", seen: "Oznacz jako widziane", all: "Zarządzaj powiadomieniami",
-    todoL: { orders: "zamówienia do potwierdzenia", readings: "odczyty do potwierdzenia", app_orders: "zamówienia HOV APP czekają", requests: "otwarte prośby (poszukiwania / wymiana)", reviews: "opinie do zatwierdzenia", reports: "otwarte zgłoszenia", holds: "rzeczy teraz zatrzymane" },
+    todoL: { orders: "zamówienia do potwierdzenia", readings: "odczyty do potwierdzenia", app_orders: "zamówienia HOV APP czekają", requests: "otwarte prośby (poszukiwania / wymiana)", privacy: "prośby o dane (RODO)", reviews: "opinie do zatwierdzenia", reports: "otwarte zgłoszenia", holds: "rzeczy teraz zatrzymane" },
     kinds: { order: "Zamówienie", reading: "Odczyt", app_order: "HOV APP", request: "Prośba", review: "Opinia", report: "Zgłoszenie", member: "Nowy członek", subscriber: "Newsletter" } },
 };
-const TODO_HREF: Record<string, string> = { orders: "/admin/orders", readings: "/admin/readings", app_orders: "/admin/hovapp", requests: "/admin/lab", reviews: "/admin/community", reports: "/admin/community", holds: "/admin/products" };
+const TODO_HREF: Record<string, string> = { orders: "/admin/orders", readings: "/admin/readings", app_orders: "/admin/hovapp", requests: "/admin/lab", privacy: "/admin/users", reviews: "/admin/community", reports: "/admin/community", holds: "/admin/products" };
 
 /** The team's bell: live to-do counts and the feed of what happened on the site (Admin › Notifications sets which). */
 export function AdminBell({ lang, dark = false }: { lang: string; dark?: boolean }) {

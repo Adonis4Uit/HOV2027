@@ -4776,7 +4776,37 @@
       "spread": "Rozkładówki",
       "single": "Jedna strona",
       "hint": "Przesuń palcem, aby przewrócić stronę",
-      "issue": "Numer"
+      "issue": "Numer",
+      "listen": "Słuchaj",
+      "stop": "Zatrzymaj"
+    }
+  },
+  "MyData": {
+    "title": "Twoje dane",
+    "lead": "Pobierz wszystko, co dom przechowuje o tobie (profil, zamówienia, odczyty, zapisane mapy, wpisy w Salonie, powiadomienia i dane z tego urządzenia) w jednym pliku JSON.",
+    "download": "Pobierz moje dane",
+    "downloaded": "Plik gotowy: {n} grup danych.",
+    "askTitle": "Prośba dotycząca danych",
+    "kind": {
+      "question": "Pytanie",
+      "correct": "Poprawienie danych",
+      "delete": "Usunięcie konta"
+    },
+    "help": {
+      "question": "Zapytaj, jak i dlaczego przetwarzamy twoje dane.",
+      "correct": "Napisz, co jest błędne i jak ma brzmieć.",
+      "delete": "Usuniemy konto i dane osobowe w ciągu 30 dni. Zamówienia przechowujemy tylko tyle, ile wymaga prawo (dokumenty księgowe)."
+    },
+    "notePh": "Twoja wiadomość (opcjonalnie)",
+    "send": "Wyślij prośbę",
+    "confirmDelete": "Na pewno? Kliknij, aby potwierdzić usunięcie",
+    "sent": "Prośba wysłana. Odpowiedź zobaczysz tutaj.",
+    "tooMany": "Masz już otwarte prośby: poczekaj na odpowiedź.",
+    "error": "Nie udało się wysłać. Spróbuj ponownie.",
+    "status": {
+      "open": "Otwarta",
+      "done": "Załatwiona",
+      "declined": "Odrzucona"
     }
   }
 }

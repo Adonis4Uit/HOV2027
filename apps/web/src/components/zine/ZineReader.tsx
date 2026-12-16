@@ -2,11 +2,12 @@
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
+import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { say, type ZineIssue, type ZinePage } from "@/lib/zine";
 
-type Labels = { prev: string; next: string; page: string; of: string; pages: string; print: string; share: string; copied: string; full: string; exit: string; spread: string; single: string; hint: string; issue: string };
+type Labels = { listen: string; stop: string; prev: string; next: string; page: string; of: string; pages: string; print: string; share: string; copied: string; full: string; exit: string; spread: string; single: string; hint: string; issue: string };
 
 const TONE: Record<ZinePage["tone"], string> = {
   ivory: "bg-[#F4EEE3] text-[#1A1410]",
@@ -20,7 +21,7 @@ const split = (line: string) => {
   const m = line.split(/\s+[—–-]\s+/);
   return m.length > 1 ? [m[0]!, m.slice(1).join(" — ")] : [line, ""];
 };
-const SIGNS = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];
+const SIGNS = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"] as const;
 
 /** One page of the zine, drawn on its own paper (also used by the dashboard preview). */
 export function ZinePageView({ page, issue, locale, index, total }: { page: ZinePage; issue: ZineIssue; locale: string; index: number; total: number }) {
@@ -137,7 +138,7 @@ export function ZinePageView({ page, issue, locale, index, total }: { page: Zine
               const [a, b] = split(x);
               return (
                 <li key={i} className="flex gap-2.5 border-b border-current/10 pb-1.5 text-[12.5px] leading-snug">
-                  <span className="text-lg leading-none" style={{ color: issue.accent }}>{SIGNS[i]}</span>
+                  <span className="mt-0.5 shrink-0" style={{ color: page.tone === "ivory" || page.tone === "gold" ? issue.accent : undefined }}><SignGlyph sign={SIGNS[i]!} className="h-4 w-4" /></span>
                   <span><b className="font-medium">{a}</b>{b && <span className="block opacity-75">{b}</span>}</span>
                 </li>
               );
@@ -189,6 +190,7 @@ export function ZineReader({ issue, locale, labels }: { issue: ZineIssue; locale
   const [dir, setDir] = useState<1 | -1>(1);
   const [full, setFull] = useState(false);
   const [flash, setFlash] = useState("");
+  const [talk, setTalk] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const touch = useRef<number | null>(null);
   const spread = wide && spreadOn;
@@ -236,6 +238,22 @@ export function ZineReader({ issue, locale, labels }: { issue: ZineIssue; locale
     return () => { document.documentElement.style.overflow = ""; };
   }, [full]);
 
+  const speak = () => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const syn = window.speechSynthesis;
+    if (talk) { syn.cancel(); setTalk(false); return; }
+    const txt = view.map((i) => { const pg = pages[i]!; return [say(pg.note, locale), say(pg.title, locale), say(pg.text, locale), say(pg.items, locale).replace(/\s+[—–-]\s+/g, ", ")].filter(Boolean).join(". "); }).join(". ");
+    if (!txt.trim()) return;
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = locale === "pl" ? "pl-PL" : locale === "it" ? "it-IT" : "en-GB";
+    u.rate = 0.96;
+    u.onend = () => setTalk(false);
+    syn.cancel();
+    syn.speak(u);
+    setTalk(true);
+  };
+  useEffect(() => () => { if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel(); }, []);
+  useEffect(() => { if (talk && typeof window !== "undefined") { window.speechSynthesis.cancel(); setTalk(false); } }, [at]); // eslint-disable-line react-hooks/exhaustive-deps
   const share = async () => {
     const url = `${window.location.origin}${window.location.pathname}#p=${at + 1}`;
     try {
@@ -254,6 +272,7 @@ export function ZineReader({ issue, locale, labels }: { issue: ZineIssue; locale
         </p>
         <div className="flex flex-wrap gap-2">
           {wide && <button type="button" onClick={() => setSpreadOn((s) => !s)} className={btn}>{spreadOn ? labels.single : labels.spread}</button>}
+          <button type="button" onClick={speak} className={btn} aria-pressed={talk}>{talk ? "■ " + labels.stop : "♪ " + labels.listen}</button>
           <button type="button" onClick={share} className={btn}><Icon name="social" className="h-4 w-4" />{flash || labels.share}</button>
           <button type="button" onClick={() => window.print()} className={btn}><Icon name="journal" className="h-4 w-4" />{labels.print}</button>
           <button type="button" onClick={() => setFull((f) => !f)} className={btn}><Icon name="eye" className="h-4 w-4" />{full ? labels.exit : labels.full}</button>
@@ -275,7 +294,7 @@ export function ZineReader({ issue, locale, labels }: { issue: ZineIssue; locale
         <button type="button" aria-label={labels.prev} onClick={() => go(-1)} disabled={at === 0} className="absolute left-0 z-10 hidden h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full border border-hairline bg-ivory/90 text-ink shadow disabled:opacity-30 md:flex">‹</button>
         <div
           className={cn("grid gap-0 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.55)]", view.length === 2 ? "grid-cols-2" : "grid-cols-1")}
-          style={{ width: view.length === 2 ? "min(100%, calc((100svh - 210px) * 1.5))" : spread ? "min(50%, calc((100svh - 210px) * 0.75))" : "min(100%, calc((100svh - 190px) * 0.75))", perspective: 1800 }}
+          style={{ width: view.length === 2 ? "min(100%, calc((100svh - 320px) * 1.5))" : spread ? "min(50%, calc((100svh - 320px) * 0.75))" : (full ? "min(100%, calc((100svh - 170px) * 0.75))" : "min(100%, calc((100svh - 240px) * 0.75))"), perspective: 1800 }}
         >
           {view.map((i, k) => (
             <div

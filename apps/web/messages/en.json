@@ -4776,7 +4776,37 @@
       "spread": "Spreads",
       "single": "One page",
       "hint": "Swipe to turn the page",
-      "issue": "Issue"
+      "issue": "Issue",
+      "listen": "Listen",
+      "stop": "Stop"
+    }
+  },
+  "MyData": {
+    "title": "Your data",
+    "lead": "Download everything the house keeps about you (profile, orders, readings, saved charts, Salon posts, notifications and what this device stores) in one JSON file.",
+    "download": "Download my data",
+    "downloaded": "File ready: {n} groups of data.",
+    "askTitle": "A request about your data",
+    "kind": {
+      "question": "Question",
+      "correct": "Correct my data",
+      "delete": "Delete my account"
+    },
+    "help": {
+      "question": "Ask how and why we process your data.",
+      "correct": "Write what is wrong and how it should read.",
+      "delete": "We delete the account and personal data within 30 days. Orders are kept only as long as the law requires (accounting records)."
+    },
+    "notePh": "Your message (optional)",
+    "send": "Send the request",
+    "confirmDelete": "Are you sure? Click again to confirm the deletion",
+    "sent": "Request sent. You will see the answer here.",
+    "tooMany": "You already have open requests: wait for the answer.",
+    "error": "It could not be sent. Try again.",
+    "status": {
+      "open": "Open",
+      "done": "Done",
+      "declined": "Declined"
     }
   }
 }

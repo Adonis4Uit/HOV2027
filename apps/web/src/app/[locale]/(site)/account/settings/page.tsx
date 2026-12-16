@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SettingsForm } from "@/components/account/SettingsForm";
+import { MyData } from "@/components/account/MyData";
 import { Panel } from "@/components/account/ui";
 import { getSession } from "@/lib/supabase/server";
 
@@ -7,8 +8,9 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
   const { locale } = await params;
   setRequestLocale(locale);
   const { user, profile } = await getSession();
-  const t = await getTranslations("Account.settings");
+  const [t, tm] = await Promise.all([getTranslations("Account.settings"), getTranslations("MyData")]);
   return (
+    <>
     <Panel title={t("title")}>
       <SettingsForm
         email={user?.email ?? ""}
@@ -24,5 +26,9 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
         }}
       />
     </Panel>
+    <Panel title={tm("title")} className="mt-6">
+      <MyData />
+    </Panel>
+    </>
   );
 }

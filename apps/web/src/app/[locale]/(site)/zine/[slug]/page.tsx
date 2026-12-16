@@ -27,7 +27,7 @@ export default async function ZineIssuePage({ params }: { params: Promise<{ loca
   if (!(await sectionOn("zine"))) notFound();
   const [issue, t] = await Promise.all([find(slug), getTranslations("Zine")]);
   if (!issue) notFound();
-  const labels = Object.fromEntries((["prev", "next", "page", "of", "pages", "print", "share", "copied", "full", "exit", "spread", "single", "hint", "issue"] as const).map((k) => [k, t(`reader.${k}`)])) as Parameters<typeof ZineReader>[0]["labels"];
+  const labels = Object.fromEntries((["listen", "stop", "prev", "next", "page", "of", "pages", "print", "share", "copied", "full", "exit", "spread", "single", "hint", "issue"] as const).map((k) => [k, t(`reader.${k}`)])) as Parameters<typeof ZineReader>[0]["labels"];
   return (
     <div className="mx-auto max-w-[1440px] px-4 pt-10 pb-16 sm:px-6 md:pt-16">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3 print:hidden">

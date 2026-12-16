@@ -4776,7 +4776,37 @@
       "spread": "Doppia pagina",
       "single": "Una pagina",
       "hint": "Scorri col dito per girare pagina",
-      "issue": "Numero"
+      "issue": "Numero",
+      "listen": "Ascolta",
+      "stop": "Ferma"
+    }
+  },
+  "MyData": {
+    "title": "I tuoi dati",
+    "lead": "Scarica tutto ciò che la maison conserva su di te (profilo, ordini, letture, carte salvate, post nel Salotto, notifiche e i dati di questo dispositivo) in un unico file JSON.",
+    "download": "Scarica i miei dati",
+    "downloaded": "File pronto: {n} gruppi di dati.",
+    "askTitle": "Una richiesta sui tuoi dati",
+    "kind": {
+      "question": "Domanda",
+      "correct": "Correggi i miei dati",
+      "delete": "Elimina il mio account"
+    },
+    "help": {
+      "question": "Chiedi come e perché trattiamo i tuoi dati.",
+      "correct": "Scrivi cosa è sbagliato e come deve essere.",
+      "delete": "Eliminiamo l'account e i dati personali entro 30 giorni. Gli ordini restano solo quanto richiesto dalla legge (documenti contabili)."
+    },
+    "notePh": "Il tuo messaggio (facoltativo)",
+    "send": "Invia la richiesta",
+    "confirmDelete": "Sicuro? Clicca di nuovo per confermare l'eliminazione",
+    "sent": "Richiesta inviata. La risposta la vedrai qui.",
+    "tooMany": "Hai già richieste aperte: attendi la risposta.",
+    "error": "Invio non riuscito. Riprova.",
+    "status": {
+      "open": "Aperta",
+      "done": "Fatta",
+      "declined": "Rifiutata"
     }
   }
 }
