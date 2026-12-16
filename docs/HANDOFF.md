@@ -956,7 +956,7 @@ Owner's list of 21 ideas (all except #7), each with its own switch and default i
 - Verify on a phone: live drape, couple scanner, notifications, birthday video (Safari records mp4).
 - The owner will receive 30 new ideas in the final message of session 18.
 
-## Session 19 (2026-12-16 evening–night, commits cd559d8 → 7d48083, all pushed)
+## Session 19 (2026-12-16 evening–night, commits cd559d8 → 09b943e, all pushed)
 The 30 ideas of session 18 (each with a switch in Admin › HOV APP › Extra features and defaults), one account for
 site and app, test users, skins, prices in PLN/EUR. Supabase migrations of this session are all additive.
 
@@ -964,12 +964,24 @@ site and app, test users, skins, prices in PLN/EUR. Supabase migrations of this 
 - **Simulated profiles** (`app_personas`, admin only): credits, Premium days, wallet `pln`/`eur` (default 1000 each,
   `app_persona_wallet(p_persona, p_pln, p_eur, p_add)`), ledger `app_persona_ledger` (now with `currency`, `amount`).
   Chosen with «Use», kept in localStorage `hov.app.persona`; `app_persona_pay(..., p_currency)` charges PLN or EUR.
-- **Real test accounts** (edge function `hov-admin`, pinned to commit b0a95fa; tables `testers`, `test_wallets`):
+- **Real test accounts** (edge function `hov-admin`, entry stub pinned to commit 09b943e; tables `testers`, `test_wallets`):
   real sign-in, play-money payments (`test_pay_app`, `test_pay_*`), e-mail modes mine / fake (`@test.houseofvenus.pl`,
   never mailed) / custom. «Enter as» (`lib/impersonate.ts`) + gold bar with «Back to administrator» (can be hidden).
 - «What it has» chips (`Combo` in TestLab) combine Money + Premium + Credits, ✦ Everything, Nothing; empty amount = 1000.
 - «Your inbox»: the base address is shown and can be changed; saved in `admin_prefs.test_inbox` (RLS: only that admin).
   TestLab builds `local+hovtest-<name><n>@domain` itself and sends it as a custom address (edge function unchanged).
+- **Editing** (✎ Edit on each card, form `edForm` in TestLab): real accounts → `hov-admin` action `update` (name,
+  label, e-mail, new password, username («-» removes), credits, Premium days (0 = none), PLN/EUR, site/app/step-by-step,
+  community; empty field = unchanged); simulated profiles → RPC `app_persona_edit(p_persona, p_name, p_note,
+  p_credits, p_days, p_pln, p_eur)` (null = unchanged, p_days 0 removes Premium).
+- Creation errors are shown in red under «Create» (`createErr`): e-mail already used (often the admin's own address),
+  bad address, not allowed, session expired. Before, the app had no `NoticeProvider`, so `useToast` did nothing in
+  /hovapp: `app/[locale]/hovapp/layout.tsx` now wraps the app in it.
+- Account made for Adonis on request: «AdoReal1» (adonis.gagliardi+hovtest-adoreal1@gmail.com, username adoreal1, label
+  adoreal1, site + app + step-by-step, 100 credits, wallet 1000 zł / 1000 €, born 1997-03-06 15:15 Pescara, not in the
+  community). Made through a one-time edge function `hov-once` using the Auth Admin API (now a stub answering 410).
+- To redeploy `hov-admin`: deploy an entry file that only imports
+  `https://raw.githubusercontent.com/Adonis4Uit/HOV2027/<commit>/supabase/functions/hov-admin/index.ts`, verify_jwt on.
 
 ### Skins of the app
 - Designs (`lib/app-brand.ts`, admin only) + palettes (`lib/app-skins.ts`). New: pro designs Studio / Executive /
