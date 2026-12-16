@@ -787,6 +787,12 @@ The owner put the **3D mannequin on pause** ("mettiamo in pausa manichino 3D"): 
   from `SearchPalette`. **Admin › Statistics** (`/admin/stats`, roles editor/shop_manager/admin) + a visitors tile in
   the overview.
 
+- **Bug found and fixed (b7d8b49)**: Supabase queries are lazy (sent only when awaited or `.then`-ed). `void
+  sb.rpc(...)` / `void sb.from(...).update(...)` never ran: visit counting, search terms, the Venus Lab measures saved to
+  the profile (`LabAccount.tsx`) and the HOV APP daily card (`DailyCard.tsx`). Always end fire-and-forget queries with
+  `.then(() => {}, () => {})`.
+- Salon alert triggers are wrapped in `exception when others then return new` (an alert never blocks a message).
+
 ### Open
 - Check on the live site with an admin login: /admin/sitemap, /admin/help, /admin/stats, Ctrl K, Zine editor.
 - Live check that `site_stats` fills (the anon rpc was granted; first rows appear after a real visit).
