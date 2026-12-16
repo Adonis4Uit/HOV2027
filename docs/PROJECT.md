@@ -77,3 +77,14 @@ Storage: public bucket `media` (staff upload/update/delete).
   `site_settings.hov_app`. Prices: `site_settings.app_plans`.
 - Admin › HOV APP: `/admin/hovapp` (`HovAppManager.tsx`), access key `hovapp`.
 - The app's own tables (`app_*`) are designed but not created yet: see HANDOFF, session 8, Next 1.
+
+## Fit engine (session 11): the Realistic mannequin
+- Body: a scanned GLB per gender (`site_settings.hov_app.scanFemale/scanMale`, files in `media/gen/tryon/`), read
+  once in the browser by `lib/fit/body.ts` into a `BodyMap`; if it cannot be read, `lib/fit/standin.ts`.
+- Clothes are not models: they are cut in code on the BodyMap (`lib/fit/garments.ts`) from a piece's category,
+  shape, colour, fabric (`finish`), and optional `cut` / `pattern`. Shoes are the foot's own surface lifted off it.
+- Drawing: `components/fitting/engine.ts` (skeleton, skinning, poses, motions) + `fabrics.ts`; `Mannequin3D.tsx`
+  hosts it for the `scan` style (Couture / Classic are the older sculpted figures, untouched).
+- Checking: `lib/fit/audit.ts` + `GET /api/fit-probe` (see HANDOFF, session 11).
+- Menus: `NavItem.children` (sub-menus), `site_settings.bottom_nav` (phone bar), page `/extra`.
+

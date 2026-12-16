@@ -487,3 +487,62 @@ At the end of every session update this file + push, and send the owner an Itali
 4. The site-wide round (about twenty new things per section, Higgsfield icons/backgrounds/animations): Salon/threads
    and shop first, then home, Matrix, numerology, tarot, the rest. Not started.
 5. Automatic Instagram feed (live mode) is still off.
+
+## Session 11 (2026-12-16 night, commits 94a9eb7 → 8450b14, all deployed)
+The owner's focus: the **Realistic mannequin** ("deve calzare perfetto, senza artefatti"). He is not satisfied yet:
+read "What the owner still finds bad" before touching it.
+
+### Done and live
+- **Fit engine v2** (the Realistic mannequin, now the default: `HovAppSettings.mannequin = "scan"`).
+  Pure code in `apps/web/src/lib/fit/`:
+  - `body.ts` `readBody()` reads any humanoid mesh into a `BodyMap` (landmarks, radial "rings" for trunk, legs hull,
+    legs, arms, feet). Rings are an outer envelope, smoothed; centre lines heavily smoothed. The ankle is placed by
+    proportion (3.9% of the height). `plausible()` rejects a bad reading (the engine then uses `standin.ts`).
+  - `garments.ts` `cutGarment()` / `dress()`: parametric pieces cut on the BodyMap. `trunk()` options: `drape`,
+    `hangFrom` (the piece keeps its own plumb axis below it), `structure`, `cinch` (waistband), `tuck`, `cups`
+    (bare necklines rise over the bust), `open` (lapels). Sleeves are clean tubes; trouser legs hang on a straight
+    axis unless skinny. **Shoes** = `secondSkin()`: the foot's own surface lifted 4 mm and cut along the shoe line
+    (`Piece.cut`, drawn with a discard in `engine.ts`), plus sole / stiletto. Necklaces rest on the nape and fall.
+  - `skin.ts` 16 bones + position-based weights; `audit.ts` `fitAudit()` = software render that measures poke-through,
+    stand-off per band, bust cover, nearest distance, creases.
+  - `components/fitting/engine.ts` (three.js figure), `fabrics.ts` (16 procedural fabrics, 6 patterns).
+- **Probe**: `GET /api/fit-probe?g=f|m` (how the scan was read) and `&wear=slug,slug[&pic=front|side]` (audit of a
+  look on the real scan). Read it with WebFetch after a deploy. The sandbox cannot load the GLB: local screenshots
+  show the stand-in body, the real scan can only be seen on the live site (the owner's Chrome extension, or his
+  screenshots).
+- Fitting room: close-ups (`MannequinApi.focus`), movement chips, **Photo = studio stills of the whole look**
+  (`MannequinApi.studio()`, accessories included, zoom / pan / double tap) with the old AI pictures as "Editorial".
+- Header: mark at the left between `md` and `2xl` (it overlapped the languages on tablets), inline menu from `xl`;
+  `NavItem.children` = sub-menu on hover (default: Astrology › Numerology, Matrix), editable in Admin › Site; the
+  phone menu stays a flat list. Bottom bar: Today, Venus, Oracle, Extra, Readings, Shop (only when the shop is on),
+  Profile; order and on/off in Admin › Sections (`site_settings.bottom_nav`). New page `/extra`.
+  Fan menu hides shop links when the shop is off. App: "Fitting" tab before Scanner.
+- Admin: `/admin/hovapp` and `/admin/sections` crashed because a server page called a function exported from a
+  `"use client"` file (fixed with local `LEAD` records). Bigger back buttons.
+
+### What the owner still finds bad (his words, 02:21–02:23) — NOT solved
+- Garments still look stiff / detached in places (jacket hem step at the front overlap, collar, sleeves), "transparencies"
+  (open cuffs show the inside), fabrics do not look like the photographs, overall finish. He wants a "mega super upgrade".
+- The shoes he judged were the old ring-built ones; the second-skin shoes went live in 8450b14 and have NOT been seen
+  by him or checked on the real scan yet.
+- Not verified on the real scan after 8450b14: shoes, necklace path, trouser waistband, studio photo.
+
+### Next
+1. Check 8450b14 on the live site (shoes close-up from every side, necklace, jacket hem) and fix what is seen.
+2. Fabrics from pictures: the owner's other app NOVAdonis (`Adonis4Uit/NOVAdonis_NEWS`, `src/plus290.js`, `plus306.js`)
+   already has tintable fabric pictures (`www/img/fab289-*.webp`: denim, linen, knit, leather, silk, velvet,
+   houndstooth, tartan, floral), a rigged GLB (`www/models/manichino305.glb`) and a "second skin + region shader"
+   approach for fitted clothes. Reuse: the fabric pictures as tinted maps; second skin for fitted tops / skinny
+   trousers / gloves (as done here for shoes).
+3. Real 3D models of accessories from their packshots (Higgsfield image-to-3D, about 9–12.5 credits each): PROPOSE
+   to the owner first (credits rule), not started.
+4. `Garment.cut` / `Garment.pattern` and the new fabric list are read by the engine but are not yet in the `Garment`
+   type, `normalizeGarments`, or the admin piece editor; no per-piece tailoring UI for visitors.
+5. Venus verdict in the fitting room (score for the member's Venus sign, advice, what to swap, "dress her for
+   Venus in X"): designed, not built. Venus-sign preset looks: not built.
+6. Still open from the owner's messages of this night: app scanner choice page (self scan / wardrobe), app home banner
+   (scanner + fitting room), fitting-room curtain opening, app logo "HOV - APP / House of Venus" with a custom icon,
+   five extra app skins with admin switches, Matrix structure inspired by his reference app, Salon admin tools,
+   E-mails page (keys "already set", overflow), language chooser for editing texts, Journal list views, menu editor
+   with custom icons, top-menu editor for sub-menus is done but icons are from the fixed list.
+7. Everything listed under "Next (session 10)" above is still open.
