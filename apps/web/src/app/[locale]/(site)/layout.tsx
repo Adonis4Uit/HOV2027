@@ -25,6 +25,7 @@ import { SearchPalette } from "@/components/search/SearchPalette";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Tracker } from "@/components/layout/Tracker";
 import { abs, pick } from "@/lib/seo";
 import { getSeo } from "@/lib/seo-server";
 import { SITE_URL } from "@/lib/site-url";
@@ -78,6 +79,7 @@ export default async function SiteLayout({ children, params }: { children: React
           ]}
         />
       )}
+      <Tracker locale={locale} />
       <SmoothScroll />
       <NavMotion />
       <ScrollHints />

@@ -20,6 +20,7 @@ const ICONS: Record<string, IconName> = {
   zine: "journal",
   sitemap: "globe",
   help: "reading",
+  stats: "chart",
   sections: "eye",
   discounts: "gift",
   emails: "mail",

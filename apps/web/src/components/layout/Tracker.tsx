@@ -1,0 +1,39 @@
+"use client";
+import { useEffect, useRef } from "react";
+import { usePathname } from "@/i18n/navigation";
+import { supabaseBrowser } from "@/lib/supabase/client";
+
+/**
+ * Counts page views for the house's own statistics: no cookie, no identifier, nothing about the person.
+ * The server keeps only daily totals per page, source, device and language (see track_hit).
+ */
+export function Tracker({ locale }: { locale: string }) {
+  const path = usePathname();
+  const last = useRef("");
+  useEffect(() => {
+    if (navigator.webdriver || /bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent)) return;
+    if (navigator.doNotTrack === "1") return;
+    const full = `/${locale}${path === "/" ? "" : path}`;
+    if (last.current === full) return;
+    const first = !last.current;
+    last.current = full;
+    let isNew = false;
+    try {
+      const day = new Date().toISOString().slice(0, 10);
+      if (sessionStorage.getItem("hov.seen") !== day && localStorage.getItem("hov.seen") !== day) {
+        isNew = true;
+        localStorage.setItem("hov.seen", day);
+      }
+      sessionStorage.setItem("hov.seen", day);
+    } catch {}
+    const standalone = matchMedia("(display-mode: standalone)").matches;
+    const w = Math.min(screen.width, screen.height);
+    const dev = standalone ? "app" : w < 600 ? "phone" : w < 1024 && navigator.maxTouchPoints > 0 ? "tablet" : "desktop";
+    const ref = first ? document.referrer : "";
+    const t = setTimeout(() => {
+      void supabaseBrowser().rpc("track_hit", { p_path: full, p_ref: ref, p_dev: dev, p_lang: locale, p_new: isNew });
+    }, 1200);
+    return () => clearTimeout(t);
+  }, [path, locale]);
+  return null;
+}

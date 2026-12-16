@@ -7,6 +7,7 @@ import { Icon, type IconName } from "@/components/icons/Icon";
 import { useSiteUi } from "@/components/ui/SiteUi";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { supabaseBrowser } from "@/lib/supabase/client";
 
 type Item = { type: "piece" | "sign" | "article" | "page"; title: string; sub: string; href: string; image?: string; keys: string };
 const RECENT = "hov.search.recent";
@@ -98,6 +99,7 @@ export function SearchPalette() {
       try {
         localStorage.setItem(RECENT, JSON.stringify(next));
       } catch { /* storage blocked */ }
+      void supabaseBrowser().rpc("track_search", { p_q: q.trim() });
     }
     setOpen(false);
     setQ("");
