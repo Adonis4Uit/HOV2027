@@ -133,3 +133,8 @@ Storage: public bucket `media` (staff upload/update/delete).
   `components/layout/SiteFxExtra.tsx` (SitePointer, SkyBackdrop, NightMode, `sunTimes`), `SiteFx` gained pointer, sky,
   curtainColor, curtainMark, curtainLogo.
 - Raster menu icon sets in `public/media/tabs/<set>/` (`RASTER_SETS` in `components/icons/TabIcons.tsx`).
+
+## Currency (from session 19)
+Prices are set in PLN; every price may have its own euro price (empty = PLN at the day's NBP rate, `fx.eur_pln`).
+The same rule lives in the database (`piece_price`, `app_price`, `order_reading_v2`). Helpers in `lib/money.ts`;
+visitors outside Poland see euro first (`geoCurrency`). Number inputs use `components/ui/NumInput.tsx`.

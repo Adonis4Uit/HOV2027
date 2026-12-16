@@ -955,3 +955,55 @@ Owner's list of 21 ideas (all except #7), each with its own switch and default i
 ### Next
 - Verify on a phone: live drape, couple scanner, notifications, birthday video (Safari records mp4).
 - The owner will receive 30 new ideas in the final message of session 18.
+
+## Session 19 (2026-12-16 evening–night, commits cd559d8 → 7d48083, all pushed)
+The 30 ideas of session 18 (each with a switch in Admin › HOV APP › Extra features and defaults), one account for
+site and app, test users, skins, prices in PLN/EUR. Supabase migrations of this session are all additive.
+
+### Test users (Admin › HOV APP › Test, also Admin › Test for the site part: `components/admin/TestLab.tsx`)
+- **Simulated profiles** (`app_personas`, admin only): credits, Premium days, wallet `pln`/`eur` (default 1000 each,
+  `app_persona_wallet(p_persona, p_pln, p_eur, p_add)`), ledger `app_persona_ledger` (now with `currency`, `amount`).
+  Chosen with «Use», kept in localStorage `hov.app.persona`; `app_persona_pay(..., p_currency)` charges PLN or EUR.
+- **Real test accounts** (edge function `hov-admin`, pinned to commit b0a95fa; tables `testers`, `test_wallets`):
+  real sign-in, play-money payments (`test_pay_app`, `test_pay_*`), e-mail modes mine / fake (`@test.houseofvenus.pl`,
+  never mailed) / custom. «Enter as» (`lib/impersonate.ts`) + gold bar with «Back to administrator» (can be hidden).
+- «What it has» chips (`Combo` in TestLab) combine Money + Premium + Credits, ✦ Everything, Nothing; empty amount = 1000.
+- «Your inbox»: the base address is shown and can be changed; saved in `admin_prefs.test_inbox` (RLS: only that admin).
+  TestLab builds `local+hovtest-<name><n>@domain` itself and sends it as a custom address (edge function unchanged).
+
+### Skins of the app
+- Designs (`lib/app-brand.ts`, admin only) + palettes (`lib/app-skins.ts`). New: pro designs Studio / Executive /
+  Gallery (palettes graphite, navy, stone) and glass Frost / Quartz / Smoke (glassice, glassrose, glasssmoke);
+  `data-app-mat` std | pro | glass (CSS at the end of `app/globals.css`), backdrops `plain` and `mesh`.
+- Default for everyone: `hov_app.skin`; `hov_app.skinRev` changes whenever the admin changes the default palette, and
+  a member's pick (cookie `hov_skin` = `palette.rev`, read in `app/[locale]/hovapp/layout.tsx`) only counts if its rev
+  matches → no flash, the admin's choice wins. Members: «Back to the house skin» in Me (`resetSkin`).
+- «Mix the skins» card in the design editor (`AppDesignEditor`): colours, menu, header, backdrop, fonts, icons, corners,
+  cards each «as» another design; «Everything as the chosen skin» resets.
+- **Rule learned**: never `animation-fill-mode: both` with a keyframe ending in `transform` on a wrapper — it leaves
+  `matrix(1,0,0,1,0,0)`, which traps `position:fixed` children (the payment sheet was off-screen). Use `backwards`.
+  `SimCheckout` is now portaled to `document.body`. Glass cards use `:not(:has(.fixed))` for the same reason.
+
+### Prices in PLN and EUR (lib/money.ts)
+- Prices are set in PLN. Optional own euro price: app plans `monthlyEur`, `yearlyEur`, packs `eur` (Admin › HOV APP ›
+  Prices and Admin › Sections), readings `reading_prices.<kind>.EURfix` (Admin › Settings). Empty = PLN at the day's
+  NBP rate (`fx.eur_pln`, `eurOf()`), the same rule in the database: `app_price(kind, pack, currency)`,
+  `app_order(..., p_currency)` (stores `currency`, `amount`, `fx_rate`; `amount_pln` stays the PLN price),
+  `test_pay_app` charges the test wallet in that currency, `order_reading_v2` uses `EURfix`. Products already had
+  `price_eur` (`piece_price`).
+- Visitors outside Poland start in euro (switch `geoCurrency`, Extra features › Shop): `guessCurrency()` = cookie
+  `hov_cc` (set by `proxy.ts` from a geo header if the host sends one; `/api/geo` shows which headers arrive) → time
+  zone Europe/Warsaw → language. The own choice is kept in localStorage `hov-currency` (site switch and app wallet
+  switch share it; `useCurrency` in the app, event `hov-currency`). BLIK only in złoty.
+
+### Other
+- Number fields: `components/ui/NumInput.tsx` replaces every controlled number input (70, site/app/admin): the field
+  can be emptied while typing, the value goes back to the page on blur. Use it for any new number field.
+- Admin › Extras (`components/admin/ExtrasAdmin.tsx`): usage, A/B home test results (cookie `hov_ab`), auctions,
+  look of the week moderation, editorial calendar, settings with defaults.
+- App More/Today tiles: `components/hovapp/AppTile.tsx` (one grid for all tiles).
+
+### Next
+- Check on the phone: payment sheet in the app (simulated and real test users, PLN and EUR), skins with no flash,
+  `/api/geo` on houseofvenus.pl (does Hostinger send a country header?), test inbox.
+- Pending: hov-mail kinds auction_won, similar_arrived, venus_change, birthday, owner_digest (need triggers/cron).
