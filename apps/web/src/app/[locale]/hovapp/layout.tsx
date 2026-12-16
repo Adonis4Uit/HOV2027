@@ -1,3 +1,4 @@
+import { NoticeProvider } from "@/components/ui/Notices";
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -44,7 +45,9 @@ export default async function HovAppLayout({ children, params }: { children: Rea
   return (
     <SiteUiProvider value={{ oauth: settings.authProviders, zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets: imgs.planets, media: uiMedia, features: settings.features }}>
       <OracleProvider value={oracle}>
+        <NoticeProvider config={settings.notices}>
         <AppShell config={{ skins: settings.hovApp.skins, skin: settings.hovApp.skin, skinPicker: settings.hovApp.skinPicker, curtain: settings.hovApp.curtain, curtainTone: settings.hovApp.curtainTone, curtainEvery: settings.hovApp.curtainEvery, logo: settings.hovApp.logo, homeBanner: settings.hovApp.homeBanner, brand: settings.appBrand, scanner: settings.hovApp.scanner, pick, skinRev: settings.hovApp.skinRev, access: { gates: settings.appPlans.gates, scanFree: settings.appPlans.scanFree } }} fontClass={appFontClass}><div data-shop={settings.shopEnabled ? "on" : "off"} className="contents">{children}</div></AppShell>
+        </NoticeProvider>
       </OracleProvider>
     </SiteUiProvider>
   );

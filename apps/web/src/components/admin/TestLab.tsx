@@ -1,7 +1,7 @@
 "use client";
 import { NumInput } from "@/components/ui/NumInput";
 import { useLocale } from "next-intl";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { setSimulation } from "@/components/hovapp/useAppAccount";
 import { CityField, type CityOption } from "@/components/calculator/CityField";
 import { SimCheckout, type SimMethod, type SimOutcome, type SimResult } from "@/components/sim/SimCheckout";
@@ -118,6 +118,12 @@ const T = {
   cityHint: { pl: "Potrzebne tylko z godziną", en: "Needed only with a time", it: "Serve solo con l'ora" },
   random: { pl: "Losowa data", en: "Random date", it: "Data a caso" },
   community: { pl: "Widoczny w społeczności", en: "Visible in the community", it: "Visibile nella community" },
+  eExists: { pl: "Ten e-mail ma już konto. Wybierz «Twoja skrzynka (+hovtest)» (powstanie np. imie+hovtest-…@gmail.com) albo inny e-mail.", en: "This e-mail already has an account. Choose «Your inbox (+hovtest)» (it makes e.g. name+hovtest-…@gmail.com) or another e-mail.", it: "Questa email ha già un account. Scegli «La tua casella (+hovtest)» (diventa per es. nome+hovtest-…@gmail.com) oppure un'altra email." },
+  eMine: { pl: "To Twój e-mail administratora: konto testowe musi mieć inny adres. Wybierz «Twoja skrzynka (+hovtest)» — e-maile i tak przyjdą do Ciebie.", en: "That is your administrator e-mail: a test account needs another address. Choose «Your inbox (+hovtest)» — the e-mails still reach you.", it: "È la tua email di amministratore: l'account di prova deve avere un altro indirizzo. Scegli «La tua casella (+hovtest)»: le email arrivano comunque a te." },
+  eEmail: { pl: "Adres e-mail jest niepoprawny.", en: "The e-mail address is not valid.", it: "L'indirizzo email non è valido." },
+  eForbidden: { pl: "Tylko administrator może tworzyć konta testowe.", en: "Only an administrator can create test accounts.", it: "Solo un amministratore può creare account di prova." },
+  eAuth: { pl: "Sesja wygasła: zaloguj się ponownie.", en: "The session has expired: sign in again.", it: "La sessione è scaduta: accedi di nuovo." },
+  eOther: { pl: "Nie udało się utworzyć konta", en: "The account could not be created", it: "Non sono riuscito a creare l'account" },
   realPresets: { pl: "Gotowe profile", en: "Ready profiles", it: "Profili pronti" },
   has: { pl: "Co ma", en: "What it has", it: "Cosa ha" },
   hMoney: { pl: "Pieniądze", en: "Money", it: "Soldi" },
@@ -257,6 +263,9 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
   const [busy, setBusy] = useState("");
   const [wallet, setWallet] = useState<Record<string, { pln: number; eur: number }>>({});
   const [link, setLink] = useState<{ id: string; url: string } | null>(null);
+  const lastErrRef = useRef("");
+  const [createErr, setCreateErr] = useState("");
+  const errText = (m: string) => (m === "exists" ? T.eExists[L] : m === "email" ? T.eEmail[L] : m === "forbidden" ? T.eForbidden[L] : m === "auth" ? T.eAuth[L] : `${T.eOther[L]}: ${m}`);
   // The inbox that receives the e-mails of test accounts made with "Your inbox": set here, seen only by this admin.
   const { user } = useAuth();
   const [inbox, setInbox] = useState("");
@@ -292,6 +301,7 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
       let msg = error.message;
       try { const j = await (error as { context?: Response }).context?.json(); if (j?.error) msg = j.error; } catch { /* plain */ }
       toast(msg, "error");
+      lastErrRef.current = msg;
       return null;
     }
     return data as Record<string, string>;
@@ -301,11 +311,20 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
     setAcc((a) => ({ ...a, bDate: d.toISOString().slice(0, 10) }));
   };
   const createAcc = async () => {
+    setCreateErr("");
+    setMade(null);
+    const typed = acc.email.trim().toLowerCase();
+    if (acc.emailMode === "custom") {
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(typed)) return setCreateErr(T.eEmail[L]);
+      if (user?.email && typed === user.email.toLowerCase()) return setCreateErr(T.eMine[L]);
+      if (testers.some((x) => x.email.toLowerCase() === typed)) return setCreateErr(T.eExists[L]);
+    }
+    lastErrRef.current = "";
     setBusy("create");
     let birth: Record<string, unknown> | undefined;
     if (acc.bDate) {
       const res = await fetch("/api/chart", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: acc.bDate, time: acc.bTime && city ? acc.bTime : undefined, cityId: city?.id }) }).then((x) => x.json()).catch(() => null);
-      if (!res?.chart) { setBusy(""); return toast(T.chartErr[L], "error"); }
+      if (!res?.chart) { setBusy(""); setCreateErr(T.chartErr[L]); return toast(T.chartErr[L], "error"); }
       const c = res.city as (CityOption & { latitude?: number; longitude?: number }) | null;
       birth = { date: acc.bDate, time: acc.bTime && c ? acc.bTime : null, cityId: c?.id ?? null, cityName: c ? `${c.name}, ${c.country}` : null, tz: c?.timeZone ?? null, lat: c?.latitude ?? null, lng: c?.longitude ?? null, chart: res.chart };
     }
@@ -317,6 +336,7 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
     });
     setBusy("");
     if (r?.ok) { setMade({ email: r.email!, password: r.password!, handle: r.handle || undefined, fake: !!(r as unknown as { fake?: boolean }).fake }); setAcc({ ...ACC0, emailMode: acc.emailMode }); setCity(null); setPreset(""); void loadTesters(); }
+    else setCreateErr(errText(lastErrRef.current || "create"));
   };
   const grant = async (t: Tester, credits: number, days: number) => {
     const { error } = await sb.rpc("app_grant", { p_user: t.id, p_credits: credits, p_days: days, p_note: "test" });
@@ -500,6 +520,7 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
           {acc.handle && <label className="flex items-center gap-2"><input type="checkbox" checked={acc.community} onChange={(e) => setAcc({ ...acc, community: e.target.checked })} className="h-4 w-4 accent-[#B08D57]" />{T.community[L]}</label>}
         </div>
         <div className="mt-4"><button type="button" className={btnPrimary} disabled={busy === "create"} onClick={() => void createAcc()}>{busy === "create" ? "…" : T.createAcc[L]}</button></div>
+        {createErr && <p role="alert" className="mt-3 rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm leading-relaxed text-red-800 dark:text-red-200">{createErr}</p>}
         {made && (
           <div className="mt-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm">
             <p className="font-medium">{T.made[L]}</p>
@@ -540,12 +561,16 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
                     </div>
                   )}
                 </div>
-                <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-                  <span className="text-black/55 dark:text-white/55">{T.wallet[L]}:</span>
-                  <NumInput type="number" min={0} aria-label="PLN" className={cn(inputClass, "h-9 w-28")} value={w.pln} onChange={(e) => setWallet({ ...wallet, [t.id]: { ...w, pln: Number(e.target.value) } })} /><span>zł</span>
-                  <NumInput type="number" min={0} aria-label="EUR" className={cn(inputClass, "h-9 w-28")} value={w.eur} onChange={(e) => setWallet({ ...wallet, [t.id]: { ...w, eur: Number(e.target.value) } })} /><span>€</span>
-                  <button type="button" className={small} onClick={() => void saveWallet(t, false)}>{T.setTo[L]}</button>
-                  <button type="button" className={small} onClick={() => void saveWallet(t, true)}>{T.add[L]}</button>
+                <div className="mt-3 text-xs">
+                  <p className="mb-1.5 text-black/55 dark:text-white/55">{T.wallet[L]}</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <label className="relative block min-w-0"><NumInput type="number" min={0} aria-label="PLN" className={cn(inputClass, "h-10 w-full pr-10")} value={w.pln} onChange={(e) => setWallet({ ...wallet, [t.id]: { ...w, pln: Number(e.target.value) } })} /><span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-black/50 dark:text-white/50">zł</span></label>
+                    <label className="relative block min-w-0"><NumInput type="number" min={0} aria-label="EUR" className={cn(inputClass, "h-10 w-full pr-10")} value={w.eur} onChange={(e) => setWallet({ ...wallet, [t.id]: { ...w, eur: Number(e.target.value) } })} /><span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-black/50 dark:text-white/50">€</span></label>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <button type="button" className={small} onClick={() => void saveWallet(t, false)}>{T.setTo[L]}</button>
+                    <button type="button" className={small} onClick={() => void saveWallet(t, true)}>{T.add[L]}</button>
+                  </div>
                 </div>
                 {t.app && (
                   <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
