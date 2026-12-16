@@ -6574,6 +6574,24 @@
           "a": "1"
         }
       }
+    },
+    "twin": {
+      "kicker": "Gemelle di Venere",
+      "title": "La tua Venere, la loro Venere",
+      "lead": "Persone con la tua stessa Venere che hanno scelto di essere visibili. Si vedono solo il nome e i segni.",
+      "off": "Questa funzione ora è spenta.",
+      "signIn": "Crea un account o accedi per vedere le persone con la tua Venere.",
+      "signInBtn": "Accedi",
+      "noVenus": "Non conosciamo ancora la tua Venere.",
+      "addBirth": "Aggiungi la data di nascita",
+      "yourVenus": "La tua Venere",
+      "count": "{n, plural, =0 {Nessuno mostra ancora questa Venere} one {# persona mostra questa Venere} other {# persone mostrano questa Venere}}",
+      "show": "Mostrami agli altri",
+      "hide": "Nascondimi",
+      "privacy": "Gli altri vedono solo il tuo nome, Sole e Luna. Puoi nasconderti quando vuoi.",
+      "needShow": "Per vedere gli altri, mostrati prima tu.",
+      "empty": "Per ora nessun altro. Ripassa tra qualche giorno.",
+      "someone": "Qualcuno"
     }
   }
 }

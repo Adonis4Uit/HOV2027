@@ -6574,6 +6574,24 @@
           "a": "1"
         }
       }
+    },
+    "twin": {
+      "kicker": "Bliźniaczki Wenus",
+      "title": "Twoja Wenus, ich Wenus",
+      "lead": "Osoby z tą samą Wenus co Ty, które zgodziły się być widoczne. Widać tylko imię i znaki.",
+      "off": "Ta funkcja jest teraz wyłączona.",
+      "signIn": "Załóż konto lub zaloguj się, aby zobaczyć osoby z Twoją Wenus.",
+      "signInBtn": "Zaloguj się",
+      "noVenus": "Nie znamy jeszcze Twojej Wenus.",
+      "addBirth": "Dodaj datę urodzenia",
+      "yourVenus": "Twoja Wenus",
+      "count": "{n, plural, =0 {Nikt jeszcze nie pokazuje tej Wenus} one {# osoba pokazuje tę Wenus} few {# osoby pokazują tę Wenus} other {# osób pokazuje tę Wenus}}",
+      "show": "Pokaż mnie innym",
+      "hide": "Ukryj mnie",
+      "privacy": "Inni widzą tylko Twoje imię, Słońce i Księżyc. Możesz się ukryć w każdej chwili.",
+      "needShow": "Aby zobaczyć innych, pokaż się najpierw sama/sam.",
+      "empty": "Na razie nikt inny. Zajrzyj tu za kilka dni.",
+      "someone": "Ktoś"
     }
   }
 }

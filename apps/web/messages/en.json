@@ -6574,6 +6574,24 @@
           "a": "1"
         }
       }
+    },
+    "twin": {
+      "kicker": "Venus twins",
+      "title": "Your Venus, their Venus",
+      "lead": "People with the same Venus as you who chose to be visible. Only a first name and signs are shown.",
+      "off": "This feature is switched off right now.",
+      "signIn": "Create an account or sign in to see people with your Venus.",
+      "signInBtn": "Sign in",
+      "noVenus": "We don't know your Venus yet.",
+      "addBirth": "Add your birth date",
+      "yourVenus": "Your Venus",
+      "count": "{n, plural, =0 {Nobody shows this Venus yet} one {# person shows this Venus} other {# people show this Venus}}",
+      "show": "Show me to others",
+      "hide": "Hide me",
+      "privacy": "Others see only your first name, Sun and Moon. You can hide at any time.",
+      "needShow": "To see others, show yourself first.",
+      "empty": "Nobody else yet. Look again in a few days.",
+      "someone": "Someone"
     }
   }
 }
