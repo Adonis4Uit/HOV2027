@@ -2,11 +2,14 @@
 import type { UserMenu } from "@/lib/user-menu";
 import { createContext, useContext } from "react";
 import type { Sections, ZodiacStyle } from "@/lib/sections";
+import { FEATURES_DEFAULT, type FeatureKey, type Features } from "@/lib/features";
 
 /** Display switches from the dashboard that client components need (sign style, sections, mobile nav). */
-export type SiteUi = { zodiacStyle: ZodiacStyle; sections: Sections | null; mobileNav: "bar" | "menu" | "choice"; emblems?: Record<string, string>; planets?: Record<string, string>; media?: Record<string, string>; /** Where the HOV APP is linked from (Admin › HOV APP). */ hovApp?: { menu: boolean; account: boolean }; /** Sign-in providers switched on in the dashboard. */ oauth?: { google: boolean; facebook: boolean; apple: boolean }; /** Tabs of the phone bar, in order (only those switched on). */ bottomNav?: string[]; /** Icons the owner chose for the tabs of the phone bar. */ bottomIcons?: Record<string, { icon?: string; iconUrl?: string }>; /** Icon set of the phone bar (Admin › Sections). */ bottomSet?: string; /** Member menu (Admin › Menus › Member menu). */ userMenu?: UserMenu };
+export type SiteUi = { zodiacStyle: ZodiacStyle; sections: Sections | null; mobileNav: "bar" | "menu" | "choice"; emblems?: Record<string, string>; planets?: Record<string, string>; media?: Record<string, string>; /** Where the HOV APP is linked from (Admin › HOV APP). */ hovApp?: { menu: boolean; account: boolean }; /** Sign-in providers switched on in the dashboard. */ oauth?: { google: boolean; facebook: boolean; apple: boolean }; /** Tabs of the phone bar, in order (only those switched on). */ bottomNav?: string[]; /** Icons the owner chose for the tabs of the phone bar. */ bottomIcons?: Record<string, { icon?: string; iconUrl?: string }>; /** Icon set of the phone bar (Admin › Sections). */ bottomSet?: string; /** Member menu (Admin › Menus › Member menu). */ userMenu?: UserMenu; /** Extra features switched on (Admin › HOV APP › Features). */ features?: Features };
 const Ctx = createContext<SiteUi>({ zodiacStyle: "line", sections: null, mobileNav: "choice" });
 export const useSiteUi = () => useContext(Ctx);
+/** Is an extra feature switched on? (defaults when the context has none). */
+export const useFeature = (k: FeatureKey) => (useContext(Ctx).features ?? FEATURES_DEFAULT)[k];
 
 export function SiteUiProvider({ value, children }: { value: SiteUi; children: React.ReactNode }) {
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

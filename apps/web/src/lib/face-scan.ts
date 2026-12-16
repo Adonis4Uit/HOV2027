@@ -373,3 +373,98 @@ export function samplePoints(lm: Pt[] | null, box: Box | null): { key: ScanSampl
   const at = (fx: number, fy: number): Pt => ({ x: bx.x + bx.w * fx, y: bx.y + bx.h * fy });
   return [{ key: "skin", p: at(0.28, 0.62) }, { key: "skin", p: at(0.72, 0.62) }, { key: "eyes", p: at(0.33, 0.46) }, { key: "eyes", p: at(0.67, 0.46) }, { key: "brows", p: at(0.33, 0.37) }, { key: "hair", p: { x: bx.x + bx.w / 2, y: Math.max(0.02, bx.y + bx.h * 0.01) } }, { key: "lips", p: at(0.5, 0.8) }];
 }
+
+/** Read a face from any image (a file, a video frame): 720 × 960 cover crop, face map, colours. Null if no face. */
+export async function scanImage(src: CanvasImageSource & { width?: number; height?: number; videoWidth?: number; videoHeight?: number }, mirror = false): Promise<FaceScan | null> {
+  const c = document.createElement("canvas");
+  c.width = 720;
+  c.height = 960;
+  const g = c.getContext("2d", { willReadFrequently: true });
+  if (!g) return null;
+  const sw = src.videoWidth || (src.width as number), sh = src.videoHeight || (src.height as number);
+  const k = Math.max(720 / sw, 960 / sh);
+  const cw = 720 / k, ch = 960 / k;
+  if (mirror) { g.translate(720, 0); g.scale(-1, 1); }
+  g.drawImage(src, (sw - cw) / 2, (sh - ch) / 2, cw, ch, 0, 0, 720, 960);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  let lm: Pt[] | null = null;
+  try {
+    const l = await getLandmarker();
+    lm = (l.detect(c)?.faceLandmarks?.[0] as Pt[] | undefined) ?? null;
+  } catch { /* model unavailable: quick reading */ }
+  return analyse(c, lm, lm ? null : skinBox(c));
+}
+
+/** A picture from a file input, decoded. */
+export function loadImage(file: File): Promise<HTMLImageElement> {
+  return new Promise((ok, ko) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => ok(img);
+    img.onerror = () => ko(new Error("image"));
+    img.src = url;
+  });
+}
+
+/** Scan history kept on the phone (newest first, at most 40). */
+export type ScanEntry = { at: string; season: Season; nuance: Nuance; gauges: FaceScan["gauges"]; skin: string; hair: string; eyes: string; lips: string; shape: FaceShape };
+const HKEY = "hov.app.scans";
+export function scanHistory(): ScanEntry[] {
+  try { return (JSON.parse(localStorage.getItem(HKEY) ?? "[]") as ScanEntry[]).filter((x) => x && x.at); } catch { return []; }
+}
+export function pushScan(s: FaceScan) {
+  try {
+    const e: ScanEntry = { at: s.at, season: s.reading.season, nuance: s.nuance, gauges: s.gauges, skin: s.reading.skin, hair: s.reading.hair, eyes: s.reading.eyes, lips: s.lips, shape: s.shape };
+    localStorage.setItem(HKEY, JSON.stringify([e, ...scanHistory()].slice(0, 40)));
+    window.dispatchEvent(new Event("hov-scan"));
+  } catch { /* storage blocked */ }
+}
+export function dropScan(at: string) {
+  try {
+    localStorage.setItem(HKEY, JSON.stringify(scanHistory().filter((x) => x.at !== at)));
+    window.dispatchEvent(new Event("hov-scan"));
+  } catch { /* storage blocked */ }
+}
+
+/** Main colour of a garment photo: the centre of the picture, background and shadows left out. */
+export function garmentColour(img: HTMLImageElement): RGB | null {
+  const c = document.createElement("canvas");
+  const n = 96;
+  c.width = n;
+  c.height = Math.round((img.height / img.width) * n) || n;
+  const g = c.getContext("2d", { willReadFrequently: true });
+  if (!g) return null;
+  g.drawImage(img, 0, 0, c.width, c.height);
+  const d = g.getImageData(0, 0, c.width, c.height).data;
+  // Background = the colour of the border; keep central pixels far from it.
+  const edge: RGB[] = [];
+  for (let x = 0; x < c.width; x++) { for (const y of [0, c.height - 1]) { const i = (y * c.width + x) * 4; edge.push([d[i]!, d[i + 1]!, d[i + 2]!]); } }
+  const bg = edge.reduce((a, p) => [a[0] + p[0] / edge.length, a[1] + p[1] / edge.length, a[2] + p[2] / edge.length] as RGB, [0, 0, 0] as RGB);
+  const bins = new Map<string, { n: number; s: [number, number, number] }>();
+  for (let y = Math.floor(c.height * 0.15); y < c.height * 0.85; y++) {
+    for (let x = Math.floor(c.width * 0.15); x < c.width * 0.85; x++) {
+      const i = (y * c.width + x) * 4;
+      const p: RGB = [d[i]!, d[i + 1]!, d[i + 2]!];
+      if (dE(p, bg) < 14) continue;
+      const k = p.map((v) => v >> 5).join(",");
+      const b = bins.get(k) ?? { n: 0, s: [0, 0, 0] };
+      b.n++;
+      b.s[0] += p[0]; b.s[1] += p[1]; b.s[2] += p[2];
+      bins.set(k, b);
+    }
+  }
+  const top = [...bins.values()].sort((a, b) => b.n - a.n)[0];
+  return top ? [top.s[0] / top.n, top.s[1] / top.n, top.s[2] / top.n] : null;
+}
+
+/** How well a colour suits a season (0–100): close to the palette, far from the colours to avoid. */
+export function colourFit(c: RGB, palette: string[], avoid: string[]): { score: number; best: string } {
+  const rgb = (h: string): RGB => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  let best = palette[0]!, bd = 1e9;
+  for (const h of palette) { const v = dE(c, rgb(h)); if (v < bd) { bd = v; best = h; } }
+  const ad = Math.min(...avoid.map((h) => dE(c, rgb(h))));
+  const score = Math.round(clamp(100 - bd * 2.1 + (ad < 14 ? -25 : 0), 0, 100));
+  return { score, best };
+}
+export { hexRgb };
+function hexRgb(h: string): RGB { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }

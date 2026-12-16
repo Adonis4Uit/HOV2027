@@ -4161,6 +4161,72 @@
         "download": "Download",
         "shareText": "My colours by House of Venus"
       }
+    },
+    "extras": {
+      "kicker": "More from the scanner",
+      "title": "Your colours, further",
+      "close": "Close",
+      "season": {
+        "spring": "Spring",
+        "summer": "Summer",
+        "autumn": "Autumn",
+        "winter": "Winter"
+      },
+      "history": {
+        "title": "Scan history",
+        "empty": "Your scans will show up here. Take the first one and watch how your colours change through the year.",
+        "warmth": "Warmth",
+        "light": "Lightness",
+        "seasons": "In summer your skin warmth is {summer}/100, in winter {winter}/100.",
+        "seasonsHint": "Scan yourself in summer and in winter: the difference between seasons will show here.",
+        "remove": "Delete scan"
+      },
+      "compare": {
+        "title": "Before and after",
+        "lead": "Compare two scans: new light, new hair colour, different make-up.",
+        "before": "Before",
+        "after": "After",
+        "same": "Same season: only the shades changed.",
+        "changed": "The season changed: look at your new palette."
+      },
+      "live": {
+        "title": "Live colour drape",
+        "lead": "The colours of your palette under your chin, live on camera. Swipe until you find the one that lights up your face.",
+        "noScan": "Scan first and we will show your palette. You can also pick a season below.",
+        "open": "Turn on the camera",
+        "noCamera": "No camera access. Allow it in your browser settings."
+      },
+      "couple": {
+        "title": "Couple scanner",
+        "lead": "Two photos, two palettes and the colours that look good on both of you.",
+        "you": "Your photo",
+        "them": "Their photo",
+        "noFace": "I can't see a face in this photo. Try another one in good light.",
+        "shared": "Your shared colours",
+        "same": "Same season: you can share the whole palette.",
+        "mix": "Different seasons: these shades suit you both."
+      },
+      "garment": {
+        "title": "Does this colour suit you?",
+        "lead": "Take a photo of a garment: we compare its colour with your palette ({season}).",
+        "noScan": "Scan your face first so the result is yours. For now we compare with the autumn palette.",
+        "pick": "Photo of the garment",
+        "fail": "Couldn't read the colour. Photograph the garment on a plain background.",
+        "yes": "It suits you",
+        "maybe": "It can work",
+        "no": "Better not",
+        "its": "garment colour",
+        "closest": "closest in your palette",
+        "yesTip": "This shade is in your palette: wear it near your face.",
+        "maybeTip": "Keep it away from your face, or add a scarf in a palette colour.",
+        "noTip": "This colour dulls your skin: choose it for trousers or shoes."
+      },
+      "shop": {
+        "title": "Your palette in the shop",
+        "lead": "Pieces from the boutique in the colours of your season: {season}.",
+        "noScan": "Scan yourself and we'll match pieces to your palette. For now: autumn.",
+        "none": "Right now there are no pieces in your colours in the shop."
+      }
     }
   },
   "Fitting": {

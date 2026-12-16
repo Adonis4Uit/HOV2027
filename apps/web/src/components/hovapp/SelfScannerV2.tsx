@@ -5,7 +5,7 @@ import type { Sign } from "@hov/astro/zodiac";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { analyse, getLandmarker, meshEdges, samplePoints, skinBox, type Box, type FaceScan, type Pt } from "@/lib/face-scan";
+import { analyse, getLandmarker, meshEdges, pushScan, samplePoints, skinBox, type Box, type FaceScan, type Pt } from "@/lib/face-scan";
 import { signsForColor } from "@/lib/look";
 import { SEASON_PALETTE } from "@/lib/season";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -393,6 +393,7 @@ export function SelfScannerV2({ cost }: { cost: number }) {
       localStorage.setItem("hov.app.self2", JSON.stringify(out));
       localStorage.setItem("hov.app.self", JSON.stringify(out.reading));
     } catch { /* storage blocked */ }
+    pushScan(out);
   };
 
   // ——— results ———

@@ -4,6 +4,7 @@ import { HERO_KEYS, type HeroVideoKey } from "./hero-videos";
 import { normalizeUserMenu, USER_MENU_DEFAULT, type UserMenu } from "./user-menu";
 import { NOTICE_DEFAULT, normalizeNotices, type NoticeConfig } from "@/lib/notices";
 import { normalizeTheme, THEME_DEFAULT, type SiteTheme } from "@/lib/site-themes";
+import { FEATURES_DEFAULT, normalizeFeatures, type Features } from "@/lib/features";
 import { TAB_SETS, type TabSet } from "@/components/icons/TabIcons";
 import { LAB_DEFAULT, normalizeLab, type LabSettings } from "./lab";
 import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, normalizeMethods, PAYMENT_DEFAULT, type FooterCol, type NavItem, type PaymentMethod } from "./site-structure";
@@ -126,6 +127,8 @@ export type SiteSettings = {
   notices: NoticeConfig;
   /** Simulated payments for the chosen test accounts (Admin › Settings and Admin › HOV APP). */
   testMode: { site: boolean; app: boolean };
+  /** Extra features, each with a switch (Admin › HOV APP › Features). */
+  features: Features;
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -166,6 +169,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   siteTheme: THEME_DEFAULT,
   notices: NOTICE_DEFAULT,
   testMode: { site: false, app: false },
+  features: FEATURES_DEFAULT,
   contact: { email: "hov@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "https://www.instagram.com/houseofvenus.pl", pinterest: "", tiktok: "https://www.tiktok.com/@houseofvenus.pl", facebook: "https://www.instagram.com/houseofvenus.pl", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
 };
 
@@ -188,6 +192,7 @@ export async function getSettings(): Promise<SiteSettings> {
       footer: Array.isArray(m.footer) && m.footer.length ? (m.footer as FooterCol[]) : FOOTER_DEFAULT,
       heroVideo: HERO_KEYS.find((x) => x === m.hero_video) ?? "still",
       pageVideos: normalizePageVideos(m.page_videos),
+      features: normalizeFeatures(m.features),
       appBrand: normalizeAppBrand(m.app_brand),
       contact: { ...DEFAULT_SETTINGS.contact, ...((m.contact as Contact) ?? {}) },
       sections: normalizeSections(m.sections),

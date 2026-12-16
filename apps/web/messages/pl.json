@@ -4161,6 +4161,72 @@
         "download": "Pobierz",
         "shareText": "Moje kolory by House of Venus"
       }
+    },
+    "extras": {
+      "kicker": "Więcej ze skanera",
+      "title": "Twoje kolory, dalej",
+      "close": "Zamknij",
+      "season": {
+        "spring": "Wiosna",
+        "summer": "Lato",
+        "autumn": "Jesień",
+        "winter": "Zima"
+      },
+      "history": {
+        "title": "Historia skanów",
+        "empty": "Twoje skany pojawią się tutaj. Zrób pierwszy, a zobaczysz, jak zmieniają się Twoje kolory w ciągu roku.",
+        "warmth": "Ciepło",
+        "light": "Jasność",
+        "seasons": "Latem ciepło skóry {summer}/100, zimą {winter}/100.",
+        "seasonsHint": "Skanuj się latem i zimą: tu zobaczysz różnicę między porami roku.",
+        "remove": "Usuń skan"
+      },
+      "compare": {
+        "title": "Przed i po",
+        "lead": "Porównaj dwa skany: nowe światło, nowy kolor włosów, inny makijaż.",
+        "before": "Przed",
+        "after": "Po",
+        "same": "Ta sama pora roku: zmieniły się tylko odcienie.",
+        "changed": "Pora roku się zmieniła: spójrz na nową paletę."
+      },
+      "live": {
+        "title": "Draperia na żywo",
+        "lead": "Kolory Twojej palety pod brodą, na żywo przed kamerą. Przesuwaj, aż znajdziesz ten, który rozświetla twarz.",
+        "noScan": "Zrób najpierw skan, a pokażemy Twoją paletę. Możesz też wybrać porę roku poniżej.",
+        "open": "Włącz kamerę",
+        "noCamera": "Brak dostępu do kamery. Zezwól na nią w ustawieniach przeglądarki."
+      },
+      "couple": {
+        "title": "Skaner dla dwojga",
+        "lead": "Dwa zdjęcia, dwie palety i kolory, w których dobrze wyglądacie razem.",
+        "you": "Twoje zdjęcie",
+        "them": "Zdjęcie drugiej osoby",
+        "noFace": "Nie widzę twarzy na tym zdjęciu. Spróbuj z innym, w dobrym świetle.",
+        "shared": "Wasze wspólne kolory",
+        "same": "Ta sama pora roku: możecie dzielić całą paletę.",
+        "mix": "Różne pory roku: te odcienie pasują obojgu."
+      },
+      "garment": {
+        "title": "Czy ten kolor Ci pasuje?",
+        "lead": "Zrób zdjęcie ubrania: porównamy jego kolor z Twoją paletą ({season}).",
+        "noScan": "Zrób najpierw skan twarzy, żeby wynik był Twój. Na razie porównujemy z paletą jesieni.",
+        "pick": "Zdjęcie ubrania",
+        "fail": "Nie udało się odczytać koloru. Sfotografuj ubranie na gładkim tle.",
+        "yes": "Pasuje Ci",
+        "maybe": "Może być",
+        "no": "Raczej nie",
+        "its": "kolor ubrania",
+        "closest": "najbliższy z palety",
+        "yesTip": "Ten odcień jest w Twojej palecie: noś go przy twarzy.",
+        "maybeTip": "Lepiej daleko od twarzy, albo z szalem w kolorze z palety.",
+        "noTip": "Ten kolor gasi cerę: wybierz go do spodni lub butów."
+      },
+      "shop": {
+        "title": "Twoja paleta w sklepie",
+        "lead": "Rzeczy z butiku w kolorach Twojej pory roku: {season}.",
+        "noScan": "Zrób skan, a dobierzemy rzeczy do Twojej palety. Na razie: jesień.",
+        "none": "W tej chwili w sklepie nie ma rzeczy w Twoich kolorach."
+      }
     }
   },
   "Fitting": {
