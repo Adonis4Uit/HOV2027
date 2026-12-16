@@ -1,0 +1,37 @@
+import { setRequestLocale } from "next-intl/server";
+import { NoAccess } from "@/components/admin/NoAccess";
+import { NotificationsManager, type Batch } from "@/components/admin/NotificationsManager";
+import { PageHead } from "@/components/admin/ui";
+import { getAdmin } from "@/lib/admin";
+
+export const dynamic = "force-dynamic";
+
+const LEAD: Record<string, string> = {
+  it: "Messaggi della casa ai membri (campanella del sito), notifiche automatiche ai membri e avvisi per il team nel pannello.",
+  en: "Messages from the house to members (the site's bell), automatic member notifications and alerts for the team in the dashboard.",
+  pl: "Wiadomości domu do członków (dzwonek na stronie), automatyczne powiadomienia członków i alerty dla zespołu w panelu.",
+};
+
+export default async function AdminNotifications({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const { supabase, d, allowed } = await getAdmin();
+  if (!allowed("notifications")) return <NoAccess text={d.common.noAccess} />;
+  const [{ data: batches }, { data: stats }, { data: s1 }, { data: s2 }] = await Promise.all([
+    supabase.from("notification_batches").select("*").order("created_at", { ascending: false }).limit(100),
+    supabase.rpc("notification_stats"),
+    supabase.from("site_settings").select("value").eq("key", "notifications").maybeSingle(),
+    supabase.from("site_settings").select("value").eq("key", "admin_events").maybeSingle(),
+  ]);
+  const read = new Map(((stats ?? []) as { batch_id: number; read: number }[]).map((x) => [x.batch_id, x.read]));
+  return (
+    <>
+      <PageHead title={d.nav.notifications ?? "Notifications"} lead={LEAD[locale] ?? LEAD.en} />
+      <NotificationsManager
+        batches={((batches ?? []) as Batch[]).map((b) => ({ ...b, read: read.get(b.id) ?? 0 }))}
+        member={(s1?.value ?? {}) as Record<string, boolean>}
+        team={(s2?.value ?? {}) as Record<string, boolean>}
+      />
+    </>
+  );
+}

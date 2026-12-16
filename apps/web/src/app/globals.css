@@ -340,3 +340,5 @@ html[data-bottombar] .hov-dock { bottom: calc(5rem + env(safe-area-inset-bottom)
    disappears from the pages (product lists are already empty on the server), and so does anything marked shop-only. */
 [data-shop="off"] a[href*="/shop"], [data-shop="off"] a[href*="/drops"], [data-shop="off"] a[href*="/checkout"],
 [data-shop="off"] a[href*="/velvet"], [data-shop="off"] a[href*="/account/wishlist"], [data-shop="off"] [data-shop-only] { display: none !important; }
+
+@keyframes hov-bell { 0%, 70%, 100% { transform: rotate(0); } 74% { transform: rotate(14deg); } 80% { transform: rotate(-12deg); } 86% { transform: rotate(8deg); } 92% { transform: rotate(-4deg); } }

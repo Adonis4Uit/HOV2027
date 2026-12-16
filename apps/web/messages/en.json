@@ -989,7 +989,14 @@
         "none": "Prefer not to say"
       },
       "venusAlerts": "Venus match alerts",
-      "venusAlertsHint": "An e-mail when a 1 of 1 piece for your Venus comes into the house. Rare, one per piece."
+      "venusAlertsHint": "An e-mail when a 1 of 1 piece for your Venus comes into the house. Rare, one per piece.",
+      "notify": "Notifications on the site",
+      "notifyKinds": {
+        "order": "My orders",
+        "reading": "My readings",
+        "reply": "Replies in the Salon",
+        "venus": "New pieces for my Venus"
+      }
     },
     "saved": {
       "title": "Saved birth dates",
@@ -4721,5 +4728,17 @@
     "someone": "A member",
     "reply": "replied in a conversation you follow",
     "message": "sent you a private message"
+  },
+  "Notifications": {
+    "title": "Notifications",
+    "empty": "Nothing new for now.",
+    "clear": "Clear",
+    "kinds": {
+      "order": "Order",
+      "reading": "Reading",
+      "reply": "Salon",
+      "venus": "Venus match",
+      "house": "From the house"
+    }
   }
 }

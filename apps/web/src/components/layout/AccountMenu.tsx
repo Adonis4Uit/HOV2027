@@ -54,7 +54,7 @@ export function AccountMenu() {
         aria-expanded={open}
         aria-label={t("open")}
         onClick={() => setOpen((v) => !v)}
-        className="group relative flex h-9 w-9 items-center justify-center rounded-full border border-gold font-display text-[15px] text-gold transition-colors hover:bg-gold hover:text-bg"
+        className="group relative ml-1 flex h-8 w-8 items-center justify-center rounded-full border border-gold sm:ml-0 sm:h-9 sm:w-9 font-display text-[15px] text-gold transition-colors hover:bg-gold hover:text-bg"
       >
         {initial}
         {venus && (

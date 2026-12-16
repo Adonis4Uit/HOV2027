@@ -25,7 +25,7 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
       {/* Phones and very wide screens: the mark in the middle. Between them (tablets, laptops) there is no room for a
           centred mark beside the languages or the full menu, so it sits at the left: after the menu button on tablets,
           before the menu on laptops. A long menu (more than seven entries) keeps the mark at the left on wide screens too. */}
-      <div className={cn("mx-auto grid h-[var(--hov-header-h)] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6", roomy ? "md:max-2xl:grid-cols-[auto_auto_1fr] md:max-2xl:gap-x-5" : "md:grid-cols-[auto_auto_1fr] md:gap-x-5")}>
+      <div className={cn("mx-auto grid h-[var(--hov-header-h)] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-6", roomy ? "md:max-2xl:grid-cols-[auto_auto_1fr] md:max-2xl:gap-x-5" : "md:grid-cols-[auto_auto_1fr] md:gap-x-5")}>
         <div className="flex items-center gap-1.5 sm:gap-6">
           <MobileMenu
             items={nav.flatMap((x) => [{ href: x.href, label: x.label, icon: x.icon, iconUrl: x.iconUrl }, ...x.children])}
@@ -70,10 +70,10 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
         </div>
 
         <Link href="/" aria-label="House of Venus" className={cn("group block transition-opacity hover:opacity-80", roomy ? "xl:max-2xl:order-first" : "xl:order-first")}>
-          <Logo className="h-[30px] w-auto sm:h-[40px]" />
+          <Logo className="h-[28px] w-auto sm:h-[36px] lg:h-[40px]" />
         </Link>
 
-        <div className="flex items-center justify-end gap-2 whitespace-nowrap sm:gap-5">
+        <div className="flex items-center justify-end gap-0 whitespace-nowrap sm:gap-2 lg:gap-4">
           <div className="hidden items-center gap-5 md:flex">
             <LocaleSwitch />
             <span className="h-3 w-px bg-hairline" />

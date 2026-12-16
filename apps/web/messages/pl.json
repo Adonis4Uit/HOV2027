@@ -989,7 +989,14 @@
         "none": "Wolę nie mówić"
       },
       "venusAlerts": "Alerty Venus match",
-      "venusAlertsHint": "E-mail, gdy do domu trafi rzecz 1 of 1 dla twojej Wenus. Rzadko, jeden na rzecz."
+      "venusAlertsHint": "E-mail, gdy do domu trafi rzecz 1 of 1 dla twojej Wenus. Rzadko, jeden na rzecz.",
+      "notify": "Powiadomienia na stronie",
+      "notifyKinds": {
+        "order": "Moje zamówienia",
+        "reading": "Moje odczyty",
+        "reply": "Odpowiedzi w Salonie",
+        "venus": "Nowe rzeczy dla mojej Wenus"
+      }
     },
     "saved": {
       "title": "Zapisane daty urodzenia",
@@ -4721,5 +4728,17 @@
     "someone": "Członek salonu",
     "reply": "odpowiedział(a) w rozmowie, którą śledzisz",
     "message": "wysłał(a) ci prywatną wiadomość"
+  },
+  "Notifications": {
+    "title": "Powiadomienia",
+    "empty": "Na razie nic nowego.",
+    "clear": "Wyczyść",
+    "kinds": {
+      "order": "Zamówienie",
+      "reading": "Odczyt",
+      "reply": "Salon",
+      "venus": "Venus match",
+      "house": "Od domu"
+    }
   }
 }

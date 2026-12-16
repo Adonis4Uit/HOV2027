@@ -26,9 +26,9 @@ const slugify = (s: string) =>
 
 // Settings ------------------------------------------------------------------------
 export async function setSetting(key: string, value: unknown): Promise<Result> {
-  const g = await guard(key === "decks_limit" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" ? "sections" : key === "app_plans" ? "hovapp" : key === "lab" || key === "hold" ? "lab" : key === "social" ? "social" : key === "hov_app" || key === "tryon_garments" ? "hovapp" : key === "auth_providers" ? "settings" : "settings");
+  const g = await guard(key === "decks_limit" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" ? "sections" : key === "app_plans" ? "hovapp" : key === "lab" || key === "hold" ? "lab" : key === "notifications" || key === "admin_events" ? "notifications" : key === "social" ? "social" : key === "hov_app" || key === "tryon_garments" ? "hovapp" : key === "auth_providers" ? "settings" : "settings");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "test_mode", "bottom_nav", "lab", "hold"];
+  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "test_mode", "bottom_nav", "lab", "hold", "notifications", "admin_events"];
   if (!allowed.includes(key)) return { ok: false, error: "key" };
   const { error } = await g.supabase.from("site_settings").upsert({ key, value });
   if (error) return { ok: false, error: error.message };
@@ -496,4 +496,28 @@ export async function notifyVenusMatches(productId: string): Promise<{ ok: true;
   const { data, error } = await g.supabase.rpc("notify_venus_matches", { p_product: productId });
   if (error) return { ok: false, error: error.message };
   return { ok: true, sent: Number(data ?? 0) };
+}
+
+/** A message from the house to a chosen audience (the bell on the site). */
+export async function broadcastNotification(input: { audience: Record<string, unknown>; title: Record<string, string>; body: Record<string, string>; href: string }): Promise<{ ok: true; sent: number } | { ok: false; error: string }> {
+  const g = await guard("notifications");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const clip = (o: Record<string, string>, n: number) => Object.fromEntries(["pl", "en", "it"].map((l) => [l, String(o?.[l] ?? "").trim().slice(0, n)]));
+  const href = String(input.href ?? "").trim();
+  const { data, error } = await g.supabase.rpc("admin_broadcast", {
+    p_audience: input.audience,
+    p_title: clip(input.title, 120),
+    p_body: clip(input.body, 400),
+    p_href: href.startsWith("/") || href.startsWith("https://") ? href.slice(0, 300) : "",
+    p_icon: "",
+  });
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, sent: Number(data ?? 0) };
+}
+
+export async function unsendNotification(batch: number): Promise<{ ok: boolean }> {
+  const g = await guard("notifications");
+  if (!g.ok) return { ok: false };
+  const { error } = await g.supabase.rpc("admin_unsend", { p_batch: batch });
+  return { ok: !error };
 }

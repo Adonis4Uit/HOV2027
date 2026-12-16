@@ -19,7 +19,7 @@ export const openSearch = () => window.dispatchEvent(new Event("hov:search"));
 export function SearchButton({ className }: { className?: string }) {
   const t = useTranslations("Search");
   return (
-    <button type="button" onClick={openSearch} aria-label={t("open")} className={cn("flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:text-gold", className)}>
+    <button type="button" onClick={openSearch} aria-label={t("open")} className={cn("flex h-9 w-8 items-center justify-center rounded-full transition-colors hover:text-gold sm:w-9", className)}>
       <Icon name="search" className="h-[18px] w-[18px]" />
     </button>
   );

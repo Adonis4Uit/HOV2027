@@ -53,7 +53,7 @@ export async function saveAstroProfile(input: { date: string; time?: string; cit
   return { ok: true };
 }
 
-export async function saveSettings(input: { full_name: string; phone: string; locale: string; newsletter: boolean; venus_alerts?: boolean; address: Record<string, string>; gender?: string }): Promise<Result> {
+export async function saveSettings(input: { full_name: string; phone: string; locale: string; newsletter: boolean; venus_alerts?: boolean; notify_off?: string[]; address: Record<string, string>; gender?: string }): Promise<Result> {
   const { supabase, user } = await me();
   if (!user) return { ok: false, error: "auth" };
   const clean = (s: unknown, n = 200) => String(s ?? "").trim().slice(0, n);
@@ -66,6 +66,7 @@ export async function saveSettings(input: { full_name: string; phone: string; lo
       locale: ["en", "pl", "it"].includes(input.locale) ? input.locale : "en",
       newsletter: !!input.newsletter,
       venus_alerts: !!input.venus_alerts,
+      notify_off: (input.notify_off ?? []).filter((k) => ["order", "reading", "reply", "venus"].includes(k)),
       address,
       gender: ["f", "m", "x"].includes(input.gender ?? "") ? input.gender : null,
     })

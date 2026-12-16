@@ -989,7 +989,14 @@
         "none": "Preferisco non dirlo"
       },
       "venusAlerts": "Avvisi Venus match",
-      "venusAlertsHint": "Un'email quando entra in casa un capo 1 of 1 per la tua Venere. Di rado, una per capo."
+      "venusAlertsHint": "Un'email quando entra in casa un capo 1 of 1 per la tua Venere. Di rado, una per capo.",
+      "notify": "Notifiche sul sito",
+      "notifyKinds": {
+        "order": "I miei ordini",
+        "reading": "Le mie letture",
+        "reply": "Risposte nel Salon",
+        "venus": "Nuovi capi per la mia Venere"
+      }
     },
     "saved": {
       "title": "Date di nascita salvate",
@@ -4721,5 +4728,17 @@
     "someone": "Un membro",
     "reply": "ha risposto in una conversazione che segui",
     "message": "ti ha scritto un messaggio privato"
+  },
+  "Notifications": {
+    "title": "Notifiche",
+    "empty": "Per ora niente di nuovo.",
+    "clear": "Svuota",
+    "kinds": {
+      "order": "Ordine",
+      "reading": "Lettura",
+      "reply": "Salon",
+      "venus": "Venus match",
+      "house": "Dalla casa"
+    }
   }
 }

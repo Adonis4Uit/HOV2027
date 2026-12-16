@@ -1,4 +1,5 @@
 "use client";
+import { AdminBell } from "./AdminBell";
 import { useEffect, useState } from "react";
 import { Mark } from "@/components/brand/Logo";
 import { Icon, type IconName } from "@/components/icons/Icon";
@@ -23,6 +24,7 @@ const ICONS: Record<string, IconName> = {
   content: "edit",
   oracle: "tarot",
   media: "upload",
+  notifications: "mail",
   overview: "dashboard", products: "shop", orders: "orders", readings: "reading", users: "users", journal: "journal", newsletter: "mail", settings: "settings",
 };
 
@@ -47,6 +49,7 @@ export function AdminShell({ sections, d, lang, user, children }: { sections: st
           <p className="font-display text-lg leading-none">House of Venus</p>
           <p className="mt-1 text-[10px] tracking-[0.3em] text-white/40 uppercase">{d.brand}</p>
         </div>
+        <div className="ml-auto"><AdminBell lang={lang} dark /></div>
       </div>
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-6">
         {sections.map((s) => {
@@ -103,6 +106,7 @@ export function AdminShell({ sections, d, lang, user, children }: { sections: st
             <Icon name="menu" className="h-6 w-6" />
           </button>
           <p className="font-display text-lg">House of Venus · {d.brand}</p>
+          <div className="ml-auto"><AdminBell lang={lang} /></div>
         </header>
         <main className="mx-auto max-w-[1400px] px-4 py-8 md:px-10 md:py-10">{children}</main>
       </div>

@@ -18,6 +18,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
           locale: profile?.locale ?? locale,
           newsletter: !!profile?.newsletter,
           venus_alerts: !!(profile as { venus_alerts?: boolean } | null)?.venus_alerts,
+          notify_off: ((profile as { notify_off?: string[] } | null)?.notify_off ?? []) as string[],
           gender: (profile?.gender as string | null) ?? null,
           address: (profile?.address as Record<string, string>) ?? {},
         }}
