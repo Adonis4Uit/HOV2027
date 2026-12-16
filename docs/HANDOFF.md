@@ -956,7 +956,7 @@ Owner's list of 21 ideas (all except #7), each with its own switch and default i
 - Verify on a phone: live drape, couple scanner, notifications, birthday video (Safari records mp4).
 - The owner will receive 30 new ideas in the final message of session 18.
 
-## Session 19 (2026-12-16 evening–night, commits cd559d8 → 55272e8, all pushed)
+## Session 19 (2026-12-16 evening–night, commits cd559d8 → b0fffed, all pushed)
 The 30 ideas of session 18 (each with a switch in Admin › HOV APP › Extra features and defaults), one account for
 site and app, test users, skins, prices in PLN/EUR. Supabase migrations of this session are all additive.
 
@@ -1037,6 +1037,12 @@ site and app, test users, skins, prices in PLN/EUR. Supabase migrations of this 
 - Editable: Admin › Theme › «Site opening and installed web app» (`siteTheme.opening`) and Admin › HOV APP › Design ›
   «Opening» (`appBrand.opening`), shared editor `components/admin/OpeningEditor.tsx` (style in the browser / installed,
   seconds, colours, title, tagline, logo, app name, install offer on/off, preview, ↺ default).
+- **Installed web app timing** (b0fffed): Android shows its own splash (manifest `background_color` + icon) until the
+  page has loaded, so an animation timed from the start was over before it was seen. Now, when installed, the scenes
+  stay on their first frame (`#hov-open[data-s="app"]:not(.is-run)` pauses them) and play only after `load` + two
+  frames (`.is-run`, fallback 4.5 s), for `secondsApp` (default site 3.4 s, app 3.2 s; slider «Installed app: length
+  of the animation» in the opening editor). Both manifests use the opening's background as `background_color`, so the
+  phone's splash flows into the animation.
 - HOV APP installable as **«HOV Venus App»**: manifest `/api/hovapp/manifest` (name from `appBrand.opening.appName`),
   own icons `public/brand/hovapp-{192,512,maskable-512,apple-180}.png` (cobalt, drawn from the official mark), install
   card in Me and a gentle sheet (`components/hovapp/AppInstall.tsx`, rest 3/10/60 days, flag `hov.app.installed`).
