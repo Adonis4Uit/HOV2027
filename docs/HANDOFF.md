@@ -713,6 +713,16 @@ other account.
 - **Checked in the database** (transaction rolled back): `admin_todo`, `admin_broadcast`, `hold_piece` work as an
   admin; all tables, functions and triggers of this session exist.
 
+- **Pop-up notices** (toasts) for site and dashboard: `lib/notices.ts` (catalogue `NOTICES` with scope admin/site,
+  essential flag, kind and texts pl/en/it; `noticeText`), `components/ui/Notices.tsx` (`NoticeProvider`, `useNotice(key,
+  vars)`, `useToast(text, kind)`; `components/admin/Toaster.tsx` now re-exports them). Settings key `notices`
+  {enabled (master for non-essential), position, style noir|ivory|gold|glass, duration, icons, items{key:{on,text}}}.
+  **Admin › Pop-up notices** (`/admin/notices`, `NoticesManager.tsx`): every notice with on/off, own text per
+  language, "Try". Wired: bag, wishlist, Cosmic Hold, account settings, colour copy (dossier), Velvet Rope, readings
+  (paid / cancelled / note / e-mail sent), order e-mail resend. Add a notice: new key in `NOTICES` + `useNotice()`.
+- **Readings admin** (`ReadingRow.tsx`): buttons with words ("Send the … e-mail again", "Note for the client") and a
+  large green "E-mail sent to … at hh:mm" badge; order resend shows a big confirmation too.
+
 ### Open
 - Deploy `hov-mail` (verify_jwt false) with the two files from `supabase/functions/hov-mail/` so `venus_match` works,
   then `insert into site_settings (key, value) values ('venus_mail_ready', 'true') on conflict (key) do update set value = 'true';`
