@@ -51,7 +51,10 @@ export function normalizeHovApp(v: unknown): HovAppSettings {
   const d = (v ?? {}) as Partial<HovAppSettings>;
   return { menu: d.menu !== false, banner: d.banner !== false, dock: d.dock !== false, account: d.account !== false, bannerImage: typeof d.bannerImage === "string" ? d.bannerImage : "", mannequin: d.mannequin === "classic" ? "classic" : d.mannequin === "couture" || d.scan === false ? "couture" : "scan", ownPieces: d.ownPieces !== false, snapshots: d.snapshots !== false, scan: d.scan !== false, scanFemale: typeof d.scanFemale === "string" && d.scanFemale ? d.scanFemale : HOV_APP_DEFAULT.scanFemale, scanMale: typeof d.scanMale === "string" && d.scanMale ? d.scanMale : HOV_APP_DEFAULT.scanMale, skins: Array.isArray(d.skins) ? (d.skins as unknown[]).filter(isSkin) : [...APP_SKINS], skin: isSkin(d.skin) ? d.skin : "venus", skinPicker: d.skinPicker !== false, curtain: d.curtain !== false, curtainTone: (["plum", "noir", "ivory", "emerald"] as const).find((x) => x === d.curtainTone) ?? "plum", curtainEvery: d.curtainEvery === true, logo: typeof d.logo === "string" ? d.logo : "", homeBanner: d.homeBanner !== false, photoCloth: d.photoCloth !== false, advice: d.advice !== false, signLooks: d.signLooks && typeof d.signLooks === "object" ? Object.fromEntries(Object.entries(d.signLooks as Record<string, unknown>).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, (v as unknown[]).filter((x): x is string => typeof x === "string").slice(0, 8)])) : {} };
 }
-export type FloatDock = { top: boolean; orbit: boolean; install: boolean; items: DockItem[]; /** How the spheres open: a rising curve, a straight column, or a quarter circle. */ layout?: "rise" | "column" | "arc"; /** Names beside the spheres. */ labels?: boolean; /** Arrows on card ribbons on phones too (always on with a mouse). */ ribbonArrows?: boolean };
+export type FloatDock = { top: boolean; orbit: boolean; install: boolean; items: DockItem[]; /** How the spheres open: a rising curve, a straight column, or a quarter circle. */ layout?: "rise" | "column" | "arc"; /** Names beside the spheres. */ labels?: boolean;
+  /** Look of the spheres (lib/dock-styles SPHERE_SETS). */ sphereSet?: string;
+  /** The button that opens the menu: a preset (TRIGGERS) and what the owner changed. */ trigger?: { preset?: string; shape?: string; icon?: string; anim?: string; speed?: string };
+  /** How the spheres come out. */ openAnim?: "spring" | "fade" | "zoom" | "cascade"; /** Arrows on card ribbons on phones too (always on with a mouse). */ ribbonArrows?: boolean };
 export const DOCK_DEFAULT: FloatDock = {
   top: true,
   orbit: true,
@@ -192,7 +195,7 @@ export async function getSettings(): Promise<SiteSettings> {
 export function normalizeDock(v: unknown): FloatDock {
   const d = (v ?? {}) as Partial<FloatDock>;
   const items = Array.isArray(d.items) ? d.items.filter((x) => x && typeof x.href === "string" && x.href.startsWith("/")).slice(0, 12) : DOCK_DEFAULT.items;
-  return { top: d.top !== false, orbit: d.orbit !== false, install: d.install !== false, ribbonArrows: d.ribbonArrows === true, layout: d.layout === "column" || d.layout === "arc" ? d.layout : "rise", labels: d.labels !== false, items: items.length ? items : DOCK_DEFAULT.items };
+  return { top: d.top !== false, orbit: d.orbit !== false, install: d.install !== false, ribbonArrows: d.ribbonArrows === true, layout: d.layout === "column" || d.layout === "arc" ? d.layout : "rise", labels: d.labels !== false, sphereSet: typeof d.sphereSet === "string" ? d.sphereSet : "gold", trigger: d.trigger && typeof d.trigger === "object" ? d.trigger : { preset: "venus" }, openAnim: (["spring", "fade", "zoom", "cascade"] as const).find((x) => x === d.openAnim) ?? "spring", items: items.length ? items : DOCK_DEFAULT.items };
 }
 
 /** Euro price from the PLN price at the official rate (rounded like the database does). */

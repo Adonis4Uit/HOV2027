@@ -147,6 +147,8 @@ const PATHS = {
 } as const;
 
 export type IconName = keyof typeof PATHS;
+/** Every icon of the house, for pickers in the dashboard. */
+export const ICON_NAMES = Object.keys(PATHS) as IconName[];
 export const ZODIAC_ICONS: Record<Sign, IconName> = {
   aries: "aries", taurus: "taurus", gemini: "gemini", cancer: "cancer", leo: "leo", virgo: "virgo",
   libra: "libra", scorpio: "scorpio", sagittarius: "sagittarius", capricorn: "capricorn", aquarius: "aquarius", pisces: "pisces",

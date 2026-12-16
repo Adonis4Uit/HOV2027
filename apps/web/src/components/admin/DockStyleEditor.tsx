@@ -1,0 +1,84 @@
+"use client";
+import { Icon, ICON_NAMES, type IconName } from "@/components/icons/Icon";
+import { NavIcon } from "@/components/icons/NavIcon";
+import { cn } from "@/lib/cn";
+import { SHAPE_CLIP, SPHERE_SETS, TRIGGERS } from "@/lib/dock-styles";
+import type { FloatDock } from "@/lib/settings";
+import { IconPicker } from "./IconPicker";
+import { IconUpload } from "./IconUpload";
+
+const L = {
+  it: { spheres: "Stile delle sfere", trigger: "Pulsante che apre il menu", shape: "Forma", icon: "Icona al centro", anim: "Animazione", speed: "Velocità", open: "Come escono le sfere", preset: "Modello", auto: "come il modello",
+    shapes: { circle: "Cerchio", square: "Quadrato morbido", diamond: "Rombo", hex: "Esagono" }, anims: { pulse: "Pulsazione", spin: "Anello che gira", breathe: "Respiro", orbit: "Pianeta in orbita", glow: "Bagliore", none: "Ferma" }, speeds: { slow: "Lenta", normal: "Normale", fast: "Veloce" }, opens: { spring: "Molla", fade: "Dissolvenza", zoom: "Zoom", cascade: "Cascata" } },
+  en: { spheres: "Sphere style", trigger: "Button that opens the menu", shape: "Shape", icon: "Centre icon", anim: "Animation", speed: "Speed", open: "How the spheres come out", preset: "Model", auto: "as the model",
+    shapes: { circle: "Circle", square: "Soft square", diamond: "Diamond", hex: "Hexagon" }, anims: { pulse: "Pulse", spin: "Turning ring", breathe: "Breathing", orbit: "Planet in orbit", glow: "Glow", none: "Still" }, speeds: { slow: "Slow", normal: "Normal", fast: "Fast" }, opens: { spring: "Spring", fade: "Fade", zoom: "Zoom", cascade: "Cascade" } },
+  pl: { spheres: "Styl kul", trigger: "Przycisk otwierający menu", shape: "Kształt", icon: "Ikona w środku", anim: "Animacja", speed: "Szybkość", open: "Jak wychodzą kule", preset: "Model", auto: "jak model",
+    shapes: { circle: "Koło", square: "Miękki kwadrat", diamond: "Romb", hex: "Sześciokąt" }, anims: { pulse: "Puls", spin: "Obracający się pierścień", breathe: "Oddech", orbit: "Planeta na orbicie", glow: "Blask", none: "Bez ruchu" }, speeds: { slow: "Wolno", normal: "Normalnie", fast: "Szybko" }, opens: { spring: "Sprężyna", fade: "Przenikanie", zoom: "Zoom", cascade: "Kaskada" } },
+};
+
+const chip = (on: boolean) => cn("rounded-lg border px-3 py-2 text-xs transition", on ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15");
+const centre = (icon: string, cls: string) => /^https?:/.test(icon) ? <NavIcon url={icon} className={cls} /> : (ICON_NAMES as string[]).includes(icon) ? <Icon name={icon as IconName} className={cls} /> : <span className="font-display text-lg leading-none">{icon}</span>;
+
+export function DockStyleEditor({ dock, setDock, locale }: { dock: FloatDock; setDock: (f: (d: FloatDock) => FloatDock) => void; locale: string }) {
+  const t = L[(locale in L ? locale : "en") as keyof typeof L];
+  const tr = dock.trigger ?? {};
+  const setTr = (p: Record<string, string | undefined>) => setDock((d) => ({ ...d, trigger: { ...d.trigger, ...p } }));
+  return (
+    <div className="mt-6 space-y-6 border-t border-black/10 pt-6 dark:border-white/10">
+      <div>
+        <p className="mb-2 text-xs text-black/55 dark:text-white/55">{t.spheres}</p>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+          {SPHERE_SETS.map((s) => (
+            <button key={s.id} type="button" onClick={() => setDock((d) => ({ ...d, sphereSet: s.id }))} className={cn(chip((dock.sphereSet ?? "gold") === s.id), "flex flex-col items-center gap-2 py-3")}>
+              <span className="flex gap-1">{(["venus", "star", "shop"] as IconName[]).map((n) => (
+                <span key={n} className={cn("flex h-7 w-7 items-center justify-center", s.shape === "circle" && "rounded-full", s.shape === "square" && "rounded-[30%]")} style={{ background: s.bg, clipPath: s.shape === "diamond" ? SHAPE_CLIP.diamond : undefined, color: s.icon }}><Icon name={n} className="h-3.5 w-3.5" /></span>
+              ))}</span>
+              {s.name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div>
+        <p className="mb-2 text-xs text-black/55 dark:text-white/55">{t.trigger} · {t.preset}</p>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+          {TRIGGERS.map((p) => (
+            <button key={p.id} type="button" onClick={() => setDock((d) => ({ ...d, trigger: { preset: p.id } }))} className={cn(chip((tr.preset ?? "venus") === p.id), "flex flex-col items-center gap-2 py-3")}>
+              <span className={cn("flex h-10 w-10 items-center justify-center", p.shape === "circle" && "rounded-full")} style={{ background: p.bg, color: p.fg, clipPath: SHAPE_CLIP[p.shape] }}>{centre(p.icon, "h-5 w-5")}</span>
+              {p.name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="grid gap-5 md:grid-cols-2">
+        <div>
+          <p className="mb-2 text-xs text-black/55 dark:text-white/55">{t.shape}</p>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={() => setTr({ shape: undefined })} className={chip(!tr.shape)}>{t.auto}</button>
+            {(Object.keys(t.shapes) as (keyof typeof t.shapes)[]).map((k) => <button key={k} type="button" onClick={() => setTr({ shape: k })} className={chip(tr.shape === k)}>{t.shapes[k]}</button>)}
+          </div>
+        </div>
+        <div>
+          <p className="mb-2 text-xs text-black/55 dark:text-white/55">{t.icon}</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" onClick={() => setTr({ icon: undefined })} className={chip(!tr.icon)}>{t.auto}</button>
+            <IconPicker value={tr.icon} onChange={(v) => setTr({ icon: v })} glyphs label={t.icon} />
+            <IconUpload value={/^https?:/.test(tr.icon ?? "") ? tr.icon : undefined} onChange={(u) => setTr({ icon: u })} locale={locale} />
+          </div>
+        </div>
+        <div>
+          <p className="mb-2 text-xs text-black/55 dark:text-white/55">{t.anim}</p>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={() => setTr({ anim: undefined })} className={chip(!tr.anim)}>{t.auto}</button>
+            {(Object.keys(t.anims) as (keyof typeof t.anims)[]).map((k) => <button key={k} type="button" onClick={() => setTr({ anim: k })} className={chip(tr.anim === k)}>{t.anims[k]}</button>)}
+          </div>
+        </div>
+        <div>
+          <p className="mb-2 text-xs text-black/55 dark:text-white/55">{t.speed}</p>
+          <div className="flex flex-wrap gap-2">{(Object.keys(t.speeds) as (keyof typeof t.speeds)[]).map((k) => <button key={k} type="button" onClick={() => setTr({ speed: k })} className={chip((tr.speed ?? "normal") === k)}>{t.speeds[k]}</button>)}</div>
+          <p className="mt-4 mb-2 text-xs text-black/55 dark:text-white/55">{t.open}</p>
+          <div className="flex flex-wrap gap-2">{(Object.keys(t.opens) as (keyof typeof t.opens)[]).map((k) => <button key={k} type="button" onClick={() => setDock((d) => ({ ...d, openAnim: k }))} className={chip((dock.openAnim ?? "spring") === k)}>{t.opens[k]}</button>)}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
