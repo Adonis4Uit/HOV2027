@@ -3,6 +3,21 @@
 Newest first. Each entry is one work session; details (files, tables, commits) are in
 `docs/HANDOFF.md`. Dates are 2026.
 
+## 16 December — session 16 (previews, hero videos, Venus page)
+- **Admin previews** (Header look, Site editor, Fan menu): one shared device preview with 12 real screen
+  sizes (iPhone SE → Full HD), wider default phone (412 px) and tablet (834 px), rotate, frame on/off,
+  reload and open; the last choice is remembered.
+- **Phone header tighter**: new sliders for icon gap, icon size and space from the logo on phones
+  (defaults 0 / 26 px / 10 px); the search icon no longer touches the centred logo.
+- **5 new hero videos** (Moon, Atelier, Garnet, Salon, Garden) besides Still and Halo, plus "Random":
+  Admin › Site › Hero.
+- **Venus guide page**: instead of "Find your Venus", the visitor who already has birth data sees a compact
+  card with their Venus (emblem, degree, element, Sun and Moon) and "Your wardrobe" / "Recalculate";
+  without data a mini finder (date, time, place) whose **Reveal** opens the calculator already filled in,
+  to be confirmed there.
+- **Venus Passport** is now the name everywhere (Paszport Wenus, Passaporto di Venere); on Astrology the
+  button reads "Create my Venus Passport" with "Calculate my Venus" underneath.
+
 ## 16 December — session 15 (header, menus, speed, docs)
 - **Header look editor** (Admin › Menus › Header look): 9 ready-made skins (Classic, Original, Atelier,
   Editorial, Minimal, Noir, Glass, Couture, Plum), layout per device (logo left / centred / right,

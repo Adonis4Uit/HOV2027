@@ -820,3 +820,21 @@ The owner put the **3D mannequin on pause** ("mettiamo in pausa manichino 3D"): 
 ### Next
 - Check live: Menus › Member menu (save, preview, reset), Header look, Fan preview; run Admin › Images › Image speed.
 - Mannequin 3D still paused. Continue the page-by-page upgrade (every new thing editable, with a reset button).
+
+## Session 16 (2026-12-16 afternoon, commit d98b26c and after)
+Done:
+- `components/admin/DevicePreview.tsx`: shared live preview (DEVICES list, kind chips, custom size, rotate, frame,
+  ResizeObserver scaling, `crop`, localStorage `hov-admin-preview`). Used by `DockPreview`, `HeaderLookEditor`, `SiteEditor`.
+- `lib/header-style.ts`: `actionsGapMobile` (0), `iconMobile` (26), `logoClearMobile` (10); `logoHMobile` 26. Sliders in HeaderLookEditor.
+- `lib/hero-videos.ts`: keys still, halo, moon, atelier, garnet, salon, garden, random, none; files in Storage
+  `media/gen/hero-video/<key>.mp4|.webp`. `settings.heroVideo` (key `hero_video`), `Hero.tsx` uses `pickHeroVideo`.
+  Storage bucket `media` now accepts video/mp4 + video/webm. Edge Function `hov-import` v2 allows `d2ol7oe51mr4n9.cloudfront.net`
+  (Higgsfield upload CDN) and sets the content type from the extension (source in `supabase/functions/hov-import`).
+- `/venus` hero: `components/venus/VenusSelf.tsx` (useMyChart → own Venus card, or mini finder → `/calculator?d=&t=&c=&p=1`).
+  `CalculatorExperience` reads `p=1`: fills the form, does NOT compute, highlights the form and the submit button
+  with the note `Calculator.form.prefill`. Texts `Guide.self*` (editable in Admin › Texts).
+- "Venus Passport" naming in all three languages (`Home.passport.*`, `Calculator.*`, `Astrology.ctaPassport(+Sub)`,
+  `Search.passport`, `Install.benefits.2`, …; Sagittarius travel passport untouched).
+Next (from the owner's 15:01 request, still open): new site theme skins, alternative icon sets (Higgsfield), more effects,
+admin and HOV APP features, page-by-page additions, the idea list for the owner; check the phone header and the
+previews on real devices.
