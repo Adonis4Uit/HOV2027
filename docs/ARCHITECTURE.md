@@ -1,28 +1,37 @@
-# House of Venus — Architecture (proposal v0.1)
+# Architecture (as built, December 2026)
 
-Monorepo (pnpm workspaces + Turborepo), TypeScript end to end.
+```
+ Browser (pl / en / it)
+   │  HTML + RSC + JS (Next.js 16, React 19)
+   ▼
+ Hostinger Cloud — Node 22, standalone Next server (apps/web)
+   │  • src/proxy.ts: locale routing (next-intl), maintenance gate
+   │  • server components read Supabase with the publishable key (RLS)
+   │  • server actions (src/lib/actions/*) write with the signed-in user's session
+   │  • /_next/image resizes pictures (sharp), cache warmed at start (src/instrumentation.ts)
+   │  • Hostinger CDN in front (purge after each deploy)
+   ▼
+ Supabase (eu-west-1)
+   • Postgres + RLS (docs/DATABASE.md) · Auth · Storage (media, social, avatars)
+   • Edge Functions: hov-mail (Resend), hov-social, hov-import · Vault for secrets · pg_cron
+   ▼
+ Resend (transactional e-mail) · NBP (EUR rate) · Instagram/TikTok (previews)
+```
 
-| Layer | Choice | Why |
-|---|---|---|
-| Web | Next.js 16 (App Router, RSC), React 19 | SEO for the magazine, fast shop pages, PWA |
-| Styling | Tailwind CSS 4 + `@hov/ui` tokens | one token source for web and mobile |
-| i18n | next-intl 4 — `en`, `pl` live, `it` ready | locale-prefixed URLs |
-| Theme | next-themes (`data-theme` light/dark/system) | |
-| API | Hono + `@hono/zod-openapi` (`apps/api`, `/v1/...`) | API-first, OpenAPI 3.1 contract for the APK |
-| API client | `@hov/api-client` (openapi-fetch, generated types) | same client in web and Expo |
-| Auth | Better Auth (sessions + bearer tokens for mobile) | self-hosted, shared accounts |
-| DB | PostgreSQL + Drizzle ORM (`@hov/db`) | typed schema, migrations |
-| Astro | `@hov/astro` on astronomy-engine (MIT, offline, ~1′ accuracy) + luxon | no external astro API |
-| Payments | Stripe (cards, BLIK, Przelewy24, PLN/EUR) | Poland + EU |
-| Editorial CMS | Payload CMS 3 (Postgres, inside Next) — to confirm | Journal, Venus guides, drops |
-| Media | Higgsfield MCP → object storage/CDN | |
-| Mobile (later) | Expo (React Native) in `apps/mobile` | reuses astro, client, tokens |
-| Hosting | Web: Vercel or Node host; API + DB: managed Postgres | to decide |
+## Web app layers (`apps/web/src`)
+- `app/[locale]/(site)` public pages; `app/[locale]/admin` dashboard; `app/[locale]/hovapp` the app;
+  `app/api/*` small endpoints (auth callbacks, chart, cities, ping, search index, sky ICS, sitemap).
+- `components/<area>` UI; `components/admin` dashboard UI.
+- `lib/settings.ts` + `site_settings`: every switch and look, normalised with defaults.
+- `lib/actions/*`: server actions (guarded by role, see `ACCESS` in `lib/admin-i18n.ts`).
+- `i18n/request.ts`: messages from `messages/*.json` overlaid by `site_messages` (Admin › Texts).
+- `packages/astro`: positions of the planets computed offline (astronomy-engine), no external API.
 
-## @hov/astro
-- Sun, Moon, Venus: apparent geocentric tropical longitude (true ecliptic of date).
-- Ascendant from apparent sidereal time, true obliquity and birth latitude.
-- Unknown birth time: noon, Ascendant omitted, `moonUncertain` flag if the Moon changes sign that day.
-- Dominant element weighted Venus 3 · Sun 2 · Ascendant 2 · Moon 1.
-- `nextIngress()` finds the next Venus sign change (Venus Transit Drops).
-- Birthplace → lat/lon + IANA zone via offline GeoNames + geo-tz (historical DST via luxon).
+## Design choices
+- Everything editable from the dashboard → settings rows with defaults in code, so the site works
+  even if a row is missing.
+- No server secrets in the app: the web app only needs the public key; privileged work runs in
+  Supabase functions with secrets in Vault.
+- Light pages: images through `next/image` (WebP), uploads shrunk in the browser, page covers
+  pre-resized at start, CDN.
+- Additive database changes only, so any older code version still runs against the current schema.

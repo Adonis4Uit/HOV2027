@@ -112,7 +112,7 @@ html.lenis, html.lenis body { height: auto; }
 /* Custom cursor (fine pointers only). */
 .hov-cursor-on, .hov-cursor-on a, .hov-cursor-on button { cursor: none; }
 .hov-cursor-on input, .hov-cursor-on textarea, .hov-cursor-on select { cursor: auto; }
-.hov-cursor { position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none; mix-blend-mode: difference; color: #EDE6DA; }
+.hov-cursor { position: fixed; top: 0; left: 0; z-index: 2147483647; pointer-events: none; mix-blend-mode: difference; color: #EDE6DA; }
 .hov-cursor__dot { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: currentColor; }
 .hov-cursor__ring { position: absolute; width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1px solid currentColor; border-radius: 50%; transition: width .45s var(--hov-ease), height .45s var(--hov-ease), margin .45s var(--hov-ease), background-color .45s, opacity .3s; display: grid; place-items: center; }
 .hov-cursor[data-state="link"] .hov-cursor__ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
