@@ -10,7 +10,7 @@ import {
   APP_BGS, APP_BRAND_DEFAULT, APP_DESIGNS, APP_DOCKS, APP_FONTS_BODY, APP_FONTS_DISPLAY, APP_HEADERS, APP_HOME_DEFAULT, APP_HOME_LABEL, APP_ICON_SETS, APP_TAB_ICON, APP_TAB_SETKEY, APP_TABS_DEFAULT,
   DESIGNS, FONT_CSS, FONT_LABEL, resolveLook, type AppBrand, type AppDesign, type AppTab, type L3,
 } from "@/lib/app-brand";
-import { APP_MATS, SKIN_SWATCH } from "@/lib/app-skins";
+import { APP_MATS, APP_SKINS, SKIN_SWATCH, type AppSkin } from "@/lib/app-skins";
 import { cn } from "@/lib/cn";
 import { DevicePreview } from "./DevicePreview";
 import { ImageUploader } from "./ImageUploader";
@@ -27,6 +27,7 @@ const T = {
     docks: { pill: "Capsula", bar: "Barra piena", float: "Pillola fluttuante", orbit: "Orbita (cerchio sull'attivo)", glass: "Vetro dorato" },
     headers: { glass: "Vetro (logo a sinistra)", solid: "Piena (logo a sinistra)", center: "Logo al centro" },
     bgs: { stars: "Stelle", aurora: "Aurora", grain: "Grana della carta", velvet: "Velluto", plain: "Sobrio (una luce dall'alto)", mesh: "Sfumatura morbida (per il vetro)", none: "Nessuno" },
+    mix: "Mescola le skin", mixLead: "Prendi ogni parte da una skin diversa: per esempio i colori di Vetro artico e il menu di Studio. Vale per tutti quelli che usano l'app; «Come la skin» rimette la parte della skin scelta sopra.", mixColors: "Colori (per tutti, finché non li cambi)", mixMenu: "Menu come", mixHeader: "Testata come", mixBg: "Sfondo come", mixFonts: "Caratteri come", mixIcons: "Icone come", mixShape: "Angoli e nomi come", mixCards: "Schede come", mixMixed: "— misto —", mixAll: "Tutto come la skin scelta",
     mat: "Schede", mats: { std: "Luminose (classiche)", pro: "Pro: piatte e sobrie", glass: "Vetro satinato" },
     setNames: { house: "Della casa", classic: "Linea", celeste: "Celeste", deco: "Déco", solid: "Piene", orbit: "Orbite", duo: "Due toni", gold: "Gioielli d'oro", enamel: "Smalto celeste" },
     on: "Sì", off: "No", brand: "Nome, titolo e icona dell'app", name: "Nome dell'app (logo)", sub: "Sottotitolo del logo", title: "Titolo nella scheda del browser", icon: "Icona dell'app installata (quadrata, 512 px)", iconHelp: "Vale per «Aggiungi a schermata Home». Vuoto: l'icona della casa.", empty: "Vuoto = testo predefinito",
@@ -43,6 +44,7 @@ const T = {
     docks: { pill: "Capsule", bar: "Solid bar", float: "Floating pill", orbit: "Orbit (circle on the active one)", glass: "Golden glass" },
     headers: { glass: "Glass (logo left)", solid: "Solid (logo left)", center: "Logo in the centre" },
     bgs: { stars: "Stars", aurora: "Aurora", grain: "Paper grain", velvet: "Velvet", plain: "Sober (one light from the top)", mesh: "Soft gradient (for glass)", none: "None" },
+    mix: "Mix the skins", mixLead: "Take each part from a different skin: for example the colours of Arctic glass and the menu of Studio. It applies to everyone who uses the app; “As the skin” puts back the part of the skin chosen above.", mixColors: "Colours (for everyone, until you change them)", mixMenu: "Menu like", mixHeader: "Header like", mixBg: "Backdrop like", mixFonts: "Fonts like", mixIcons: "Icons like", mixShape: "Corners and names like", mixCards: "Cards like", mixMixed: "— mixed —", mixAll: "Everything as the chosen skin",
     mat: "Cards", mats: { std: "Glowing (classic)", pro: "Pro: flat and sober", glass: "Frosted glass" },
     setNames: { house: "The house's", classic: "Line", celeste: "Celestial", deco: "Deco", solid: "Solid", orbit: "Orbits", duo: "Two-tone", gold: "Gold charms", enamel: "Celestial enamel" },
     on: "Yes", off: "No", brand: "App name, title and icon", name: "App name (logo)", sub: "Logo subtitle", title: "Browser tab title", icon: "Icon of the installed app (square, 512 px)", iconHelp: "Used for “Add to Home screen”. Empty: the house icon.", empty: "Empty = default text",
@@ -59,6 +61,7 @@ const T = {
     docks: { pill: "Kapsuła", bar: "Pełny pasek", float: "Pływająca pigułka", orbit: "Orbita (koło na aktywnej)", glass: "Złote szkło" },
     headers: { glass: "Szkło (logo z lewej)", solid: "Pełny (logo z lewej)", center: "Logo pośrodku" },
     bgs: { stars: "Gwiazdy", aurora: "Zorza", grain: "Ziarno papieru", velvet: "Aksamit", plain: "Stonowane (jedno światło z góry)", mesh: "Miękki gradient (do szkła)", none: "Brak" },
+    mix: "Mieszaj skórki", mixLead: "Weź każdą część z innej skórki: np. kolory Szkła arktycznego i menu Studia. Dotyczy wszystkich korzystających z aplikacji; „Jak skórka” przywraca część skórki wybranej wyżej.", mixColors: "Kolory (dla wszystkich, dopóki ich nie zmienisz)", mixMenu: "Menu jak", mixHeader: "Nagłówek jak", mixBg: "Tło jak", mixFonts: "Kroje jak", mixIcons: "Ikony jak", mixShape: "Narożniki i nazwy jak", mixCards: "Karty jak", mixMixed: "— mieszane —", mixAll: "Wszystko jak wybrana skórka",
     mat: "Karty", mats: { std: "Świetliste (klasyczne)", pro: "Pro: płaskie i stonowane", glass: "Matowe szkło" },
     setNames: { house: "Domu", classic: "Linia", celeste: "Niebiańskie", deco: "Deco", solid: "Pełne", orbit: "Orbity", duo: "Dwa tony", gold: "Złote zawieszki", enamel: "Niebiańska emalia" },
     on: "Tak", off: "Nie", brand: "Nazwa, tytuł i ikona aplikacji", name: "Nazwa aplikacji (logo)", sub: "Podtytuł logo", title: "Tytuł karty przeglądarki", icon: "Ikona zainstalowanej aplikacji (kwadrat, 512 px)", iconHelp: "Dla „Dodaj do ekranu głównego”. Puste: ikona domu.", empty: "Puste = tekst domyślny",
@@ -83,7 +86,7 @@ const move = <X,>(a: X[], i: number, j: number) => {
 };
 
 /** Admin › HOV APP › Design (also inside the app at /hovapp/admin): skins of the app, brand, colours, menu, Today. */
-export function AppDesignEditor({ initial, defaultSkin, inApp = false, fontClass }: { initial: AppBrand; defaultSkin: string; inApp?: boolean; fontClass?: string }) {
+export function AppDesignEditor({ initial, defaultSkin, inApp = false, fontClass, skinNames, onPalette }: { initial: AppBrand; defaultSkin: string; inApp?: boolean; fontClass?: string; skinNames?: Record<string, string>; onPalette?: (k: AppSkin) => void }) {
   const locale = useLocale();
   const L = (LANGS.includes(locale as Loc) ? locale : "en") as Loc;
   const t = T[L];
@@ -136,6 +139,49 @@ export function AppDesignEditor({ initial, defaultSkin, inApp = false, fontClass
             ))}
           </div>
           <p className="mt-3 text-xs text-black/50 dark:text-white/50">{t.suggested}: {DESIGNS[b.design].skin}</p>
+        </Card>
+
+        {/* Mix the skins */}
+        <Card title={t.mix}>
+          <p className="mb-4 max-w-3xl text-sm text-black/55 dark:text-white/55">{t.mixLead}</p>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {onPalette && (
+              <label className="block min-w-0">
+                <span className={labelClass}>{t.mixColors}</span>
+                <span className="flex items-center gap-2">
+                  <span aria-hidden className="h-9 w-9 shrink-0 rounded-md border border-black/10 dark:border-white/15" style={{ background: `radial-gradient(120% 80% at 50% 0%, ${SKIN_SWATCH[defaultSkin as AppSkin]?.halo ?? "#333"}, ${SKIN_SWATCH[defaultSkin as AppSkin]?.bg ?? "#000"} 70%)` }} />
+                  <select value={defaultSkin} onChange={(e) => onPalette(e.target.value as AppSkin)} className={inputClass}>
+                    {APP_SKINS.map((k) => <option key={k} value={k}>{skinNames?.[k] ?? k}</option>)}
+                  </select>
+                </span>
+              </label>
+            )}
+            {([
+              [t.mixMenu, (d: (typeof DESIGNS)[AppDesign]) => ({ dock: d.dock }), (x: AppBrand) => x.dock ? { dock: x.dock } : null],
+              [t.mixHeader, (d: (typeof DESIGNS)[AppDesign]) => ({ header: d.header }), (x: AppBrand) => x.header ? { header: x.header } : null],
+              [t.mixBg, (d: (typeof DESIGNS)[AppDesign]) => ({ bg: d.bg }), (x: AppBrand) => x.bg ? { bg: x.bg } : null],
+              [t.mixFonts, (d: (typeof DESIGNS)[AppDesign]) => ({ display: d.display, body: d.body }), (x: AppBrand) => x.display || x.body ? { display: x.display, body: x.body } : null],
+              [t.mixIcons, (d: (typeof DESIGNS)[AppDesign]) => ({ icons: d.icons }), (x: AppBrand) => x.icons ? { icons: x.icons } : null],
+              [t.mixShape, (d: (typeof DESIGNS)[AppDesign]) => ({ radius: d.radius, labels: d.labels }), (x: AppBrand) => x.radius !== null || x.labels !== null ? { radius: x.radius, labels: x.labels } : null],
+              [t.mixCards, (d: (typeof DESIGNS)[AppDesign]) => ({ mat: d.mat }), (x: AppBrand) => x.mat ? { mat: x.mat } : null],
+            ] as [string, (d: (typeof DESIGNS)[AppDesign]) => Partial<AppBrand>, (x: AppBrand) => Partial<AppBrand> | null][]).map(([label, part, mine]) => {
+              const cur = mine(b);
+              const same = (k: AppDesign) => JSON.stringify(part(DESIGNS[k])) === JSON.stringify(cur);
+              const from = !cur || same(b.design) ? "" : APP_DESIGNS.filter((k) => k !== b.design).find(same) ?? "__mixed";
+              const clear = Object.fromEntries(Object.keys(part(DESIGNS.maison)).map((k) => [k, k === "radius" || k === "labels" ? null : ""])) as Partial<AppBrand>;
+              return (
+                <label key={label} className="block min-w-0">
+                  <span className={labelClass}>{label}</span>
+                  <select value={from} onChange={(e) => set(e.target.value === "" ? clear : part(DESIGNS[e.target.value as AppDesign]))} className={inputClass}>
+                    <option value="">{t.asSkin} · {DESIGNS[b.design].name[L]}</option>
+                    {from === "__mixed" && <option value="__mixed" disabled>{t.mixMixed}</option>}
+                    {APP_DESIGNS.filter((k) => k !== b.design).map((k) => <option key={k} value={k}>{DESIGNS[k].name[L]}</option>)}
+                  </select>
+                </label>
+              );
+            })}
+          </div>
+          <button type="button" onClick={() => set({ display: "", body: "", dock: "", bg: "", header: "", icons: "", radius: null, labels: null, mat: "" })} className="mt-4 text-xs underline underline-offset-2 opacity-70 hover:opacity-100">{t.mixAll}</button>
         </Card>
 
         {/* Fine-tune */}

@@ -9,7 +9,7 @@ export type AppAccount = { id: string; display_name: string | null; locale: stri
 export type AppOrder = { id: number; kind: "premium_monthly" | "premium_yearly" | "credits"; credits: number; amount_pln: number; method: string; status: "pending" | "paid" | "cancelled"; created_at: string; is_test?: boolean };
 export type AppEntry = { id: number; delta: number; balance: number; reason: string; ref: string | null; created_at: string };
 /** A test profile made by an administrator: the app behaves as if it were this member (credits, Premium), nothing is real. */
-export type Persona = { id: string; name: string; credits: number; premium_until: string | null; note: string | null };
+export type Persona = { id: string; name: string; credits: number; premium_until: string | null; note: string | null; pln?: number; eur?: number };
 export type UnlockResult = { ok: boolean; cost?: number; credits?: number; need?: "premium"; admin?: boolean };
 
 const SIM_KEY = "hov.app.persona";
@@ -41,7 +41,7 @@ async function join(uid: string, locale: string) {
 
 async function loadSim(id: string | null) {
   if (!id) return set({ sim: null, simTried: true });
-  const { data } = await supabaseBrowser().from("app_personas").select("id, name, credits, premium_until, note").eq("id", id).maybeSingle();
+  const { data } = await supabaseBrowser().from("app_personas").select("id, name, credits, premium_until, note, pln, eur").eq("id", id).maybeSingle();
   set({ sim: (data as Persona | null) ?? null, simTried: true });
   if (!data) try { localStorage.removeItem(SIM_KEY); } catch { /* storage blocked */ }
 }

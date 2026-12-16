@@ -19,7 +19,7 @@ function PayBar({ title, text, cost, next, onPay, onCancel }: { title: string; t
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   return (
-    <div className="animate-[hov-rise_.4s_ease_both] rounded-3xl border border-[color:var(--app-gold)]/50 bg-[linear-gradient(140deg,rgb(var(--app-tint)/.45),rgb(var(--app-deep)/.75))] p-6 text-[color:var(--app-ink)]">
+    <div className="animate-[hov-rise_.4s_ease_backwards] rounded-3xl border border-[color:var(--app-gold)]/50 bg-[linear-gradient(140deg,rgb(var(--app-tint)/.45),rgb(var(--app-deep)/.75))] p-6 text-[color:var(--app-ink)]">
       <p className="font-display text-2xl leading-tight">{title}</p>
       <p className="mt-2 text-sm leading-relaxed text-[color:var(--app-ink)]/70">{text}</p>
       <div className="mt-4 flex flex-wrap gap-2">

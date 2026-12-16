@@ -37,11 +37,14 @@ export default async function HovAppLayout({ children, params }: { children: Rea
   const { locale } = await params;
   setRequestLocale(locale);
   const [settings, oracle, emblems, uiMedia, imgs, jar] = await Promise.all([getSettings(), getOracle(), getEmblemOverrides(), getUiMedia(), getSiteImages(), cookies()]);
-  const pick = jar.get("hov_skin")?.value ?? null;
+  // The visitor's own palette ("skin.rev"): valid only if made after the admin's last default, else the house default.
+  const raw = jar.get("hov_skin")?.value ?? "";
+  const [pickSkin, pickRev] = raw.split(".");
+  const pick = pickSkin && Number(pickRev || 0) === settings.hovApp.skinRev ? pickSkin : null;
   return (
     <SiteUiProvider value={{ oauth: settings.authProviders, zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets: imgs.planets, media: uiMedia, features: settings.features }}>
       <OracleProvider value={oracle}>
-        <AppShell config={{ skins: settings.hovApp.skins, skin: settings.hovApp.skin, skinPicker: settings.hovApp.skinPicker, curtain: settings.hovApp.curtain, curtainTone: settings.hovApp.curtainTone, curtainEvery: settings.hovApp.curtainEvery, logo: settings.hovApp.logo, homeBanner: settings.hovApp.homeBanner, brand: settings.appBrand, scanner: settings.hovApp.scanner, pick, access: { gates: settings.appPlans.gates, scanFree: settings.appPlans.scanFree } }} fontClass={appFontClass}><div data-shop={settings.shopEnabled ? "on" : "off"} className="contents">{children}</div></AppShell>
+        <AppShell config={{ skins: settings.hovApp.skins, skin: settings.hovApp.skin, skinPicker: settings.hovApp.skinPicker, curtain: settings.hovApp.curtain, curtainTone: settings.hovApp.curtainTone, curtainEvery: settings.hovApp.curtainEvery, logo: settings.hovApp.logo, homeBanner: settings.hovApp.homeBanner, brand: settings.appBrand, scanner: settings.hovApp.scanner, pick, skinRev: settings.hovApp.skinRev, access: { gates: settings.appPlans.gates, scanFree: settings.appPlans.scanFree } }} fontClass={appFontClass}><div data-shop={settings.shopEnabled ? "on" : "off"} className="contents">{children}</div></AppShell>
       </OracleProvider>
     </SiteUiProvider>
   );

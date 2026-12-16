@@ -84,7 +84,7 @@ const T = {
   },
   namePh: { pl: "np. Anna Testowa (puste = wymyślę imię)", en: "e.g. Anna Test (empty = I'll pick a name)", it: "es. Anna Prova (vuoto = scelgo io un nome)" },
   emailPh: { pl: "puste = Twój e-mail z dopiskiem +hovtest", en: "empty = your e-mail with a +hovtest tag", it: "vuoto = la tua email con +hovtest" },
-  quickNote: { pl: "Szybkie przyciski używają nazwy wpisanej wyżej (jeśli jest).", en: "The quick buttons use the name typed above (if any).", it: "I pulsanti rapidi usano il nome scritto sopra (se c'è)." },
+  quickNote: { pl: "Szybkie przyciski używają nazwy wpisanej wyżej (jeśli jest) i dają 1000 zł oraz 1000 € na płatności testowe. Puste pole kwoty = 1000.", en: "The quick buttons use the name typed above (if any) and give 1000 zł and 1000 € for test payments. An empty amount = 1000.", it: "I pulsanti rapidi usano il nome scritto sopra (se c'è) e danno 1000 zł e 1000 € per i pagamenti di prova. Importo vuoto = 1000." },
   testModeOff: { pl: "Tryb testowy jest wyłączony: włącz go niżej (Strona / Aplikacja), aby konta testowe płaciły na niby.", en: "Test mode is off: switch it on below (Site / App) so test accounts pay with play money.", it: "La modalità di prova è spenta: accendila qui sotto (Sito / App) perché gli account di prova paghino con soldi finti." },
   tabSim: { pl: "Symulacja (bez logowania)", en: "Simulation (no sign-in)", it: "Simulazione (senza accesso)" },
   tabReal: { pl: "Prawdziwi użytkownicy testowi", en: "Real test users", it: "Utenti di prova reali" },
@@ -128,7 +128,9 @@ const T = {
   chartErr: { pl: "Nie udało się policzyć horoskopu: sprawdź datę, godzinę i miasto.", en: "The chart could not be computed: check date, time and city.", it: "Non riesco a calcolare il tema: controlla data, ora e città." },
 } satisfies Record<string, P3>;
 
-type Persona = { id: string; name: string; credits: number; premium_until: string | null; note: string | null; created_at: string };
+type Persona = { id: string; name: string; credits: number; premium_until: string | null; note: string | null; created_at: string; pln: number; eur: number };
+/** Empty money field = 1000 (zł or €), the play money every test user starts with. */
+const money0 = (v: string | number) => (String(v).trim() === "" || !Number.isFinite(Number(v)) ? 1000 : Math.max(0, Math.min(10_000_000, Number(v))));
 type PEntry = { id: number; delta: number; balance: number; reason: string; ref: string | null; amount_pln: number | null; method: string | null; outcome: string | null; refunded: boolean; created_at: string };
 type Tester = { id: string; email: string; name: string | null; site: boolean; app: boolean; simulate: boolean; puppet: boolean; label: string | null; pln: number; eur: number; credits: number; premium_until: string | null };
 type Plans = { monthly: number; yearly: number; packs: { credits: number; pln: number }[] };
@@ -144,7 +146,8 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
   // ——— App personas ———
   const [people, setPeople] = useState<Persona[]>([]);
   const [simId, setSimId] = useState<string | null>(null);
-  const [form, setForm] = useState({ name: "", credits: 0, days: 0, note: "" });
+  const [form, setForm] = useState({ name: "", credits: 0, days: 0, note: "", pln: "", eur: "" });
+  const [pw, setPw] = useState<Record<string, { pln: number; eur: number }>>({});
   const [open, setOpen] = useState<string | null>(null);
   const [ledger, setLedger] = useState<PEntry[]>([]);
   const [confirm, setConfirm] = useState("");
@@ -152,7 +155,7 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
   const [setVal, setSetVal] = useState<Record<string, number>>({});
 
   const loadPeople = useCallback(async () => {
-    const { data } = await sb.from("app_personas").select("id, name, credits, premium_until, note, created_at").order("created_at", { ascending: false });
+    const { data } = await sb.from("app_personas").select("id, name, credits, premium_until, note, created_at, pln, eur").order("created_at", { ascending: false });
     setPeople((data ?? []) as Persona[]);
     try { setSimId(localStorage.getItem("hov.app.persona")); } catch { /* storage blocked */ }
   }, [sb]);
@@ -167,9 +170,16 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
     const base = form.name.trim() || autoName();
     const f = preset ? { ...preset, name: `${base} · ${preset.name}` } : { ...form, name: base };
     if (!f.name.trim()) return;
-    const { error } = await sb.from("app_personas").insert({ name: f.name.trim().slice(0, 60), credits: Math.max(0, f.credits | 0), premium_until: f.days > 0 ? new Date(Date.now() + f.days * 864e5).toISOString() : null, note: ("note" in f ? (f as typeof form).note : "") || null });
+    // Quick profiles get 1000 zł and 1000 €; the form uses what is typed (empty = 1000).
+    const { error } = await sb.from("app_personas").insert({ name: f.name.trim().slice(0, 60), credits: Math.max(0, f.credits | 0), premium_until: f.days > 0 ? new Date(Date.now() + f.days * 864e5).toISOString() : null, note: ("note" in f ? (f as typeof form).note : "") || null, pln: preset ? 1000 : money0(form.pln), eur: preset ? 1000 : money0(form.eur) });
     toast(error ? error.message : "✓", error ? "error" : "ok");
-    if (!error) { setForm({ name: "", credits: 0, days: 0, note: "" }); void loadPeople(); }
+    if (!error) { setForm({ name: "", credits: 0, days: 0, note: "", pln: "", eur: "" }); void loadPeople(); }
+  };
+  const setPersonaWallet = async (p: Persona, add: boolean) => {
+    const w = pw[p.id] ?? { pln: Number(p.pln), eur: Number(p.eur) };
+    const { error } = await sb.rpc("app_persona_wallet", { p_persona: p.id, p_pln: w.pln, p_eur: w.eur, p_add: add });
+    toast(error ? error.message : "✓", error ? "error" : "ok");
+    if (!error) { setPw((x) => { const n = { ...x }; delete n[p.id]; return n; }); void loadPeople(); }
   };
   const adjust = async (p: Persona, a: { credits?: number; days?: number; set?: number; clear?: boolean }) => {
     const { error } = await sb.rpc("app_persona_adjust", { p_persona: p.id, p_credits: a.credits ?? 0, p_days: a.days ?? 0, p_set_credits: a.set ?? null, p_clear_premium: a.clear ?? false, p_note: null });
@@ -198,7 +208,7 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
 
   // ——— Site test accounts ———
   const [testers, setTesters] = useState<Tester[]>([]);
-  const ACC0 = { name: "", handle: "", label: "", emailMode: "mine" as "mine" | "fake" | "custom", email: "", password: "", pln: 1000, eur: 250, credits: 100, days: 0, site: true, app: true, simulate: true, community: false, bDate: "", bTime: "" };
+  const ACC0 = { name: "", handle: "", label: "", emailMode: "mine" as "mine" | "fake" | "custom", email: "", password: "", pln: "", eur: "", credits: 100, days: 0, site: true, app: true, simulate: true, community: false, bDate: "", bTime: "" };
   const [acc, setAcc] = useState(ACC0);
   const [city, setCity] = useState<CityOption | null>(null);
   const [preset, setPreset] = useState("");
@@ -224,11 +234,11 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
     return data as Record<string, string>;
   };
   const REAL = [
-    { k: "new", label: T.rNew[L], v: { pln: 0, eur: 0, credits: 0, days: 0 } },
-    { k: "shop", label: T.rShop[L], v: { pln: 2000, eur: 500, credits: 0, days: 0 } },
-    { k: "prem", label: T.rPrem[L], v: { pln: 500, eur: 100, credits: 0, days: 30 } },
-    { k: "cred", label: T.rCred[L], v: { pln: 500, eur: 100, credits: 200, days: 0 } },
-    { k: "all", label: T.rAll[L], v: { pln: 5000, eur: 1000, credits: 500, days: 365 } },
+    { k: "new", label: T.rNew[L], v: { pln: "1000", eur: "1000", credits: 0, days: 0 } },
+    { k: "shop", label: T.rShop[L], v: { pln: "1000", eur: "1000", credits: 0, days: 0 } },
+    { k: "prem", label: T.rPrem[L], v: { pln: "1000", eur: "1000", credits: 0, days: 30 } },
+    { k: "cred", label: T.rCred[L], v: { pln: "1000", eur: "1000", credits: 200, days: 0 } },
+    { k: "all", label: T.rAll[L], v: { pln: "1000", eur: "1000", credits: 500, days: 365 } },
   ];
   const randomBirth = () => {
     const d = new Date(Date.UTC(1965 + Math.floor(Math.random() * 40), Math.floor(Math.random() * 12), 1 + Math.floor(Math.random() * 28)));
@@ -247,7 +257,7 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
     const r = await call({
       action: "create", name, handle: acc.handle.trim() || undefined, community: acc.community, label: acc.label,
       emailMode: acc.emailMode, email: acc.emailMode === "custom" ? acc.email : undefined, password: acc.password || undefined,
-      pln: acc.pln, eur: acc.eur, credits: acc.credits, premiumDays: acc.days, site: acc.site, app: acc.app, simulate: acc.simulate, locale: loc, birth,
+      pln: money0(acc.pln), eur: money0(acc.eur), credits: acc.credits, premiumDays: acc.days, site: acc.site, app: acc.app, simulate: acc.simulate, locale: loc, birth,
     });
     setBusy("");
     if (r?.ok) { setMade({ email: r.email!, password: r.password!, handle: r.handle || undefined, fake: !!(r as unknown as { fake?: boolean }).fake }); setAcc({ ...ACC0, emailMode: acc.emailMode }); setCity(null); setPreset(""); void loadTesters(); }
@@ -298,8 +308,10 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
 
       {only !== "site" && tab === "sim" && <Card title={T.appTitle[L]} action={<button type="button" className={btnGhost} onClick={() => void loadPeople()}>{T.reload[L]}</button>}>
         <p className="mb-5 text-sm leading-relaxed text-black/55 dark:text-white/55">{T.appLead[L]}</p>
-        <div className="grid gap-3 sm:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-3">
           <Field label={T.name[L]}><input className={inputClass} value={form.name} maxLength={60} placeholder={T.namePh[L]} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
+          <Field label={T.pln[L]}><input type="number" min={0} inputMode="decimal" className={inputClass} value={form.pln} placeholder="1000" onChange={(e) => setForm({ ...form, pln: e.target.value })} /></Field>
+          <Field label={T.eur[L]}><input type="number" min={0} inputMode="decimal" className={inputClass} value={form.eur} placeholder="1000" onChange={(e) => setForm({ ...form, eur: e.target.value })} /></Field>
           <Field label={T.credits[L]}><input type="number" min={0} className={inputClass} value={form.credits} onChange={(e) => setForm({ ...form, credits: Number(e.target.value) })} /></Field>
           <Field label={T.premiumDays[L]}><input type="number" min={0} className={inputClass} value={form.days} onChange={(e) => setForm({ ...form, days: Number(e.target.value) })} /></Field>
           <Field label={T.note[L]}><input className={inputClass} value={form.note} maxLength={120} onChange={(e) => setForm({ ...form, note: e.target.value })} /></Field>
@@ -325,6 +337,7 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
                   <p className="font-medium">{p.name}</p>
                   <p className="mt-1 flex flex-wrap gap-2 text-xs text-black/55 dark:text-white/55">
                     <span className="font-mono">{p.credits} {T.credits[L].toLowerCase()}</span>
+                    <span className="font-mono">· {Number(p.pln ?? 0).toLocaleString(loc)} zł · {Number(p.eur ?? 0).toLocaleString(loc)} €</span>
                     <span className={chip(isPrem(p.premium_until))}>{isPrem(p.premium_until) ? `${T.premium[L]} ${date(p.premium_until)}` : T.noPremium[L]}</span>
                     {p.note && <span>· {p.note}</span>}
                   </p>
@@ -333,6 +346,12 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
                   <button type="button" className={cn(btnPrimary, "h-9 text-xs")} onClick={() => pickSim(simId === p.id ? null : p.id)}>{simId === p.id ? T.stop[L] : T.use[L]}</button>
                   <a href={`/${loc}/hovapp`} target="_blank" rel="noopener" onClick={() => pickSim(p.id)} className={small + " inline-flex items-center"}>↗ HOV APP</a>
                 </div>
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                <input type="number" min={0} aria-label="PLN" className={cn(inputClass, "h-9 w-28")} value={(pw[p.id] ?? { pln: Number(p.pln), eur: Number(p.eur) }).pln} onChange={(e) => setPw({ ...pw, [p.id]: { ...(pw[p.id] ?? { pln: Number(p.pln), eur: Number(p.eur) }), pln: Number(e.target.value) } })} /><span>zł</span>
+                <input type="number" min={0} aria-label="EUR" className={cn(inputClass, "h-9 w-28")} value={(pw[p.id] ?? { pln: Number(p.pln), eur: Number(p.eur) }).eur} onChange={(e) => setPw({ ...pw, [p.id]: { ...(pw[p.id] ?? { pln: Number(p.pln), eur: Number(p.eur) }), eur: Number(e.target.value) } })} /><span>€</span>
+                <button type="button" className={small} onClick={() => void setPersonaWallet(p, false)}>{T.setTo[L]}</button>
+                <button type="button" className={small} onClick={() => { setPw({ ...pw, [p.id]: { pln: 1000, eur: 1000 } }); void sb.rpc("app_persona_wallet", { p_persona: p.id, p_pln: 1000, p_eur: 1000, p_add: true }).then(() => loadPeople()); }}>+1000 zł / +1000 €</button>
               </div>
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 {[10, 50, 100].map((n) => <button key={n} type="button" className={small} onClick={() => void adjust(p, { credits: n })}>+{n}</button>)}
@@ -395,8 +414,8 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
         </fieldset>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           <Field label={T.passwordOpt[L]}><input className={inputClass} value={acc.password} placeholder={T.passwordPh[L]} autoComplete="new-password" onChange={(e) => setAcc({ ...acc, password: e.target.value })} /></Field>
-          <Field label={T.pln[L]}><input type="number" min={0} className={inputClass} value={acc.pln} onChange={(e) => setAcc({ ...acc, pln: Number(e.target.value) })} /></Field>
-          <Field label={T.eur[L]}><input type="number" min={0} className={inputClass} value={acc.eur} onChange={(e) => setAcc({ ...acc, eur: Number(e.target.value) })} /></Field>
+          <Field label={T.pln[L]}><input type="number" min={0} inputMode="decimal" className={inputClass} value={acc.pln} placeholder="1000" onChange={(e) => setAcc({ ...acc, pln: e.target.value })} /></Field>
+          <Field label={T.eur[L]}><input type="number" min={0} inputMode="decimal" className={inputClass} value={acc.eur} placeholder="1000" onChange={(e) => setAcc({ ...acc, eur: e.target.value })} /></Field>
           <Field label={T.credits[L]}><input type="number" min={0} className={inputClass} value={acc.credits} onChange={(e) => setAcc({ ...acc, credits: Number(e.target.value) })} /></Field>
           <Field label={T.premiumDays[L]}><input type="number" min={0} className={inputClass} value={acc.days} onChange={(e) => setAcc({ ...acc, days: Number(e.target.value) })} /></Field>
         </div>

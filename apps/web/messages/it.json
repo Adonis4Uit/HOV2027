@@ -3560,7 +3560,8 @@
         "glasssmoke": "Vetro fumé"
       },
       "adminTitle": "Pannello admin HOV APP",
-      "adminText": "Aspetto, skin, scanner e tutti i testi dell'app, sincronizzati con il sito."
+      "adminText": "Aspetto, skin, scanner e tutti i testi dell'app, sincronizzati con il sito.",
+      "lookReset": "Torna alla skin della casa"
     },
     "bannerEyebrow": "L'app HOV",
     "bannerTitle": "La tua Venere, le tue carte, il tuo guardaroba. In un posto solo.",

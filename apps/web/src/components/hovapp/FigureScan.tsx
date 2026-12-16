@@ -77,7 +77,7 @@ export function FigureScan() {
         <FigureOutline m={m} scanning={busy} className="mx-auto h-64 w-auto sm:h-80" />
       </div>
       {fig && (
-        <div className="animate-[hov-rise_.5s_ease_both] border-t border-white/10 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.4),rgb(var(--app-deep)/.7))] p-6">
+        <div className="animate-[hov-rise_.5s_ease_backwards] border-t border-white/10 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.4),rgb(var(--app-deep)/.7))] p-6">
           <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("resultKicker")}</p>
           <h3 className="mt-2 font-display text-4xl leading-none">{t(`type.${fig}.name`)}</h3>
           <p className="mt-3 text-sm leading-relaxed text-[color:var(--app-ink)]/80">{t(`type.${fig}.text`)}</p>

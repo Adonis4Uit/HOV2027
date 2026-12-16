@@ -3560,7 +3560,8 @@
         "glasssmoke": "Smoked glass"
       },
       "adminTitle": "HOV APP admin panel",
-      "adminText": "Look, skins, scanner and every text of the app, in sync with the website."
+      "adminText": "Look, skins, scanner and every text of the app, in sync with the website.",
+      "lookReset": "Back to the house skin"
     },
     "bannerEyebrow": "The HOV app",
     "bannerTitle": "Your Venus, your cards, your wardrobe. In one place.",

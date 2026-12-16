@@ -47,8 +47,8 @@ export function SimCheckout({
   };
 
   const shell = app
-    ? "w-full max-w-md animate-[hov-rise_.35s_ease_both] rounded-[1.75rem] border border-[color:var(--app-gold)]/40 bg-[#120b16] p-6 text-[color:var(--app-ink)]"
-    : "w-full max-w-md animate-[hov-rise_.35s_ease_both] border border-hairline bg-bg p-6 text-ink shadow-2xl";
+    ? "w-full max-w-md animate-[hov-rise_.35s_ease_backwards] rounded-[1.75rem] border border-[color:var(--app-gold)]/40 bg-[#120b16] p-6 text-[color:var(--app-ink)]"
+    : "w-full max-w-md animate-[hov-rise_.35s_ease_backwards] border border-hairline bg-bg p-6 text-ink shadow-2xl";
   const muted = app ? "text-[color:var(--app-ink)]/60" : "text-muted";
   const choice = (on: boolean) => cn("flex min-h-12 items-center justify-center rounded-xl border px-3 text-center text-[11px] leading-tight tracking-[0.12em] uppercase transition", on ? (app ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)]/15 text-[color:var(--app-glow)]" : "border-gold bg-gold/10") : app ? "border-white/15" : "border-hairline");
   const main = app

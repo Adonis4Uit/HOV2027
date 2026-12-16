@@ -3560,7 +3560,8 @@
         "glasssmoke": "Szkło dymione"
       },
       "adminTitle": "Panel administratora HOV APP",
-      "adminText": "Wygląd, skórki, skaner i wszystkie teksty aplikacji, zsynchronizowane ze stroną."
+      "adminText": "Wygląd, skórki, skaner i wszystkie teksty aplikacji, zsynchronizowane ze stroną.",
+      "lookReset": "Wróć do skórki domu"
     },
     "bannerEyebrow": "Aplikacja HOV",
     "bannerTitle": "Twoja Wenus, twoje karty, twoja szafa. W jednym miejscu.",

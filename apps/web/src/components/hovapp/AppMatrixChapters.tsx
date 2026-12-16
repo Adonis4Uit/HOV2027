@@ -108,7 +108,7 @@ export function AppMatrixChapters({ cost }: { cost: number }) {
 
       {m && (
         <>
-          <div key={shown} className="animate-[hov-app-in_.6s_both] rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,rgb(var(--app-tint)/.35),rgb(var(--app-deep)/.65))] p-5">
+          <div key={shown} className="animate-[hov-app-in_.6s_backwards] rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,rgb(var(--app-tint)/.35),rgb(var(--app-deep)/.65))] p-5">
             <div className="flex items-center justify-between">
               <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("mapKicker")}</p>
               <p className="text-[10px] tracking-[0.16em] text-[color:var(--app-ink)]/55 uppercase">{t("openCount", { n: all ? CHAPTERS.length : CHAPTERS.filter((c) => c.free).length, total: CHAPTERS.length })}</p>
@@ -122,7 +122,7 @@ export function AppMatrixChapters({ cost }: { cost: number }) {
               const isOpen = open === c.key, isLocked = !c.free && !all;
               const nums = c.year ? [yearArcanum(shown, year), yearArcanum(shown, year + 1)] : c.points.map((k) => m[k]);
               return (
-                <li key={c.key} id={`mx-${c.key}`} className={cn("scroll-mt-36 overflow-hidden rounded-3xl border transition-colors duration-300", isOpen ? "border-[color:var(--app-gold)]/50 bg-white/[0.05]" : "border-white/10 bg-white/[0.03]")} style={{ animation: `hov-app-in .6s ${i * 50}ms both` }}>
+                <li key={c.key} id={`mx-${c.key}`} className={cn("scroll-mt-36 overflow-hidden rounded-3xl border transition-colors duration-300", isOpen ? "border-[color:var(--app-gold)]/50 bg-white/[0.05]" : "border-white/10 bg-white/[0.03]")} style={{ animation: `hov-app-in .6s ${i * 50}ms backwards` }}>
                   <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : c.key)} className="flex w-full items-center gap-4 p-4 text-left">
                     <span className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border", isLocked ? "border-white/15 text-[color:var(--app-ink)]/50" : "border-[color:var(--app-gold)]/60 bg-[color:var(--app-gold)]/10 text-[color:var(--app-glow)]")}>
                       <Icon name={isLocked ? "lock" : c.icon} className="h-5 w-5" />

@@ -80,7 +80,7 @@ export function TodayView({ sky }: { sky: TodaySky }) {
       {homeBanner && (
         <section className="grid grid-cols-2 gap-3">
           {([["/hovapp/scanner", "scan", imgScan, true], ["/hovapp/fitting", "fit", imgFit, false]] as const).map(([href, k, img, scan], i) => (
-            <Link key={k} href={href} className="group relative block min-h-[11.5rem] overflow-hidden rounded-[1.6rem] border border-white/10 bg-[color:var(--app-panel)] transition-transform duration-500 hover:-translate-y-0.5 hover:border-[color:var(--app-gold)]/60" style={{ animation: `hov-app-in .7s ${120 + i * 90}ms both` }}>
+            <Link key={k} href={href} className="group relative block min-h-[11.5rem] overflow-hidden rounded-[1.6rem] border border-white/10 bg-[color:var(--app-panel)] transition-transform duration-500 hover:-translate-y-0.5 hover:border-[color:var(--app-gold)]/60" style={{ animation: `hov-app-in .7s ${120 + i * 90}ms backwards` }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {img && <img src={img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-85 transition-transform duration-[1400ms] ease-out group-hover:scale-[1.07]" />}
               <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(var(--app-deep)/.15)_0%,rgb(var(--app-deep)/.55)_45%,rgb(var(--app-deep)/.96)_100%)]" />
@@ -186,7 +186,7 @@ export function TodayView({ sky }: { sky: TodaySky }) {
 {/* Tools */}
       <section className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
         {([["/hovapp/oracle#tarot", "tarot", "tarot"], ["/hovapp/oracle#matrix", "matrix", "matrix"], ["/hovapp/oracle#numbers", "numbers", "numerology"], ["/hovapp/venus", "compat", "heart"], ["/hovapp/scanner", "scanner", "eye"], ["/hovapp/me#readings", "readings", "reading"]] as [string, string, IconName][]).map(([href, k, icon], i) => (
-          <AppTile key={k} href={href} icon={icon} title={t(`tools.${k}.title`)} text={t(`tools.${k}.text`)} style={{ animation: `hov-app-in .6s ${i * 60}ms both` }} />
+          <AppTile key={k} href={href} icon={icon} title={t(`tools.${k}.title`)} text={t(`tools.${k}.text`)} style={{ animation: `hov-app-in .6s ${i * 60}ms backwards` }} />
         ))}
       </section>
 </>

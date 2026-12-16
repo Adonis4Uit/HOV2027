@@ -55,7 +55,7 @@ export function DailyCard({ seed }: { seed: string }) {
         </div>
         <div className="min-w-0">
           {open ? (
-            <div className="animate-[hov-app-in_.7s_.25s_both]">
+            <div className="animate-[hov-app-in_.7s_.25s_backwards]">
               <p className="font-mono text-[11px] text-[color:var(--app-gold)]">{a.numeral}</p>
               <p className="mt-1 font-display text-2xl leading-tight">{a.title[lang]}</p>
               <p className="mt-3 text-sm leading-relaxed text-[color:var(--app-ink)]/75">{a.style[lang]}</p>

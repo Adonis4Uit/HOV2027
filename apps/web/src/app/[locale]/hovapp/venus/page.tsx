@@ -33,7 +33,7 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
         <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("twelve")}</p>
         <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
           {SIGNS.map((s, i) => (
-            <li key={s} style={{ animation: `hov-app-in .6s ${i * 40}ms both` }}>
+            <li key={s} style={{ animation: `hov-app-in .6s ${i * 40}ms backwards` }}>
               <Link href={`/hovapp/venus/${s}`} className="group block rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-center transition-all duration-500 hover:-translate-y-1 hover:border-[color:var(--app-gold)]/60">
                 <span className="relative mx-auto block aspect-square w-full overflow-hidden rounded-full ring-1 ring-white/10">
                   <Image src={imgs.emblems[s]!} alt="" fill sizes="120px" className="object-cover transition-transform duration-700 group-hover:scale-110" />

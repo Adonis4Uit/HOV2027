@@ -229,7 +229,7 @@ export function SelfScanner({ cost }: { cost: number }) {
       </section>
 
       {res && pal && (
-        <section className="animate-[hov-rise_.5s_ease_both] rounded-[2rem] border border-[color:var(--app-gold)]/40 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.45),rgb(var(--app-deep)/.75))] p-6">
+        <section className="animate-[hov-rise_.5s_ease_backwards] rounded-[2rem] border border-[color:var(--app-gold)]/40 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.45),rgb(var(--app-deep)/.75))] p-6">
           <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("resultKicker")}</p>
           <h2 className="mt-2 font-display text-4xl leading-none">{t(`season.${res.season}.name`)}</h2>
           <p className="mt-3 text-sm leading-relaxed text-[color:var(--app-ink)]/80">{t(`season.${res.season}.text`)}</p>

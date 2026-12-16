@@ -154,6 +154,9 @@ export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inAp
   const [pending, start] = useTransition();
   const [tab, setTab] = useState<(typeof TABS)[number]>(((TABS as readonly string[]).includes(startTab ?? "") ? startTab : "overview") as (typeof TABS)[number]);
   const [app, setApp] = useState(initial.app);
+  const [savedSkin, setSavedSkin] = useState(initial.app.skin);
+  /** A new default palette reaches everyone: picks made before it are ignored (skinRev). */
+  const appValue = () => ({ ...app, skinsV: 3, skinRev: app.skin !== savedSkin ? Date.now() : app.skinRev });
   const [plans, setPlans] = useState(initial.plans);
   // Access rules are saved from their own tab: keep them current here, so saving prices never brings old ones back.
   useEffect(() => setPlans((p) => ({ ...p, gates: initial.plans.gates, scanFree: initial.plans.scanFree, costs: initial.plans.costs })), [initial.plans]);
@@ -236,7 +239,7 @@ export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inAp
           <TestMode scope="app" initial={initial.testMode} locale={locale} myEmail={initial.myEmail} admin={initial.admin} savedLabel={savedLabel} errorLabel={errorLabel} />
         </>
       )}
-      {tab === "design" && <AppDesignEditor initial={initial.brand ?? APP_BRAND_DEFAULT} defaultSkin={app.skin} fontClass={fontClass} inApp={inApp} />}
+      {tab === "design" && <AppDesignEditor initial={initial.brand ?? APP_BRAND_DEFAULT} defaultSkin={app.skin} fontClass={fontClass} inApp={inApp} skinNames={t.skinNames} onPalette={(k) => { const next = { ...app, skin: k, skins: app.skins.includes(k) ? app.skins : [...app.skins, k], skinsV: 3, skinRev: Date.now() }; setApp(next); save("hov_app", next, () => setSavedSkin(k)); }} />}
 
       {tab === "links" && (
         <Card title={t.tabs.links}>
@@ -248,7 +251,7 @@ export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inAp
           <Field label={t.bannerImage} className="mt-5">
             <ImageUploader value={app.bannerImage ? [app.bannerImage] : []} onChange={(v) => setApp({ ...app, bannerImage: v[v.length - 1] ?? "" })} folder="hovapp" max={1} labels={{ ...up, help: t.imgHelp }} />
           </Field>
-          {saveBar(() => save("hov_app", { ...app, skinsV: 3 }))}
+          {saveBar(() => save("hov_app", appValue(), () => setSavedSkin(app.skin)))}
         </Card>
       )}
 
@@ -305,7 +308,7 @@ export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inAp
           <Field label={t.logo} className="mt-5">
             <ImageUploader value={app.logo ? [app.logo] : []} onChange={(v) => setApp({ ...app, logo: v[v.length - 1] ?? "" })} folder="hovapp" max={1} labels={{ ...up, help: t.logoHelp }} />
           </Field>
-          {saveBar(() => save("hov_app", { ...app, skinsV: 3 }))}
+          {saveBar(() => save("hov_app", appValue(), () => setSavedSkin(app.skin)))}
         </Card>
       )}
 
@@ -362,7 +365,7 @@ export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inAp
               </div>
             </div>
           )}
-          {saveBar(() => save("hov_app", { ...app, skinsV: 3 }))}
+          {saveBar(() => save("hov_app", appValue(), () => setSavedSkin(app.skin)))}
         </Card>
       )}
 

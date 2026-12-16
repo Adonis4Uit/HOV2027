@@ -600,7 +600,7 @@ export function SelfScannerV2(_props: { cost?: number }) {
             ))}
           </div>
 
-          <div key={step} className="relative animate-[hov-rise_.45s_ease_both] p-5 sm:p-6">
+          <div key={step} className="relative animate-[hov-rise_.45s_ease_backwards] p-5 sm:p-6">
             <div className={cn(lockedNow && "pointer-events-none max-h-64 overflow-hidden opacity-50 blur-[7px] select-none [mask-image:linear-gradient(#000,transparent)]")} aria-hidden={lockedNow || undefined} inert={lockedNow}>
             {SCREENS[step] === "season" && (
               <div>

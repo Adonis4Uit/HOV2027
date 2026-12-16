@@ -128,7 +128,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
       </button>
     ) : null;
   const sheet = "fixed inset-0 z-[80] flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center";
-  const panel = "w-full max-w-md animate-[hov-rise_.35s_ease_both] rounded-[1.75rem] border border-[color:var(--app-gold)]/40 bg-[#160a17] p-6 text-[color:var(--app-ink)]";
+  const panel = "w-full max-w-md animate-[hov-rise_.35s_ease_backwards] rounded-[1.75rem] border border-[color:var(--app-gold)]/40 bg-[#160a17] p-6 text-[color:var(--app-ink)]";
 
   return (
     <>
@@ -302,7 +302,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
           </div>
         </div>
       )}
-      {simPay && <SimCheckout title={simPay.title} amount={simPay.amount} currency="PLN" balance={sim ? null : playPln} onPay={simPay.run} onClose={() => setSimPay(null)} />}
+      {simPay && <SimCheckout title={simPay.title} amount={simPay.amount} currency="PLN" balance={sim ? { pln: Number(sim.pln ?? 0), eur: Number(sim.eur ?? 0) } : playPln} onPay={simPay.run} onClose={() => setSimPay(null)} />}
     </>
   );
 }

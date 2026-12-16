@@ -25,7 +25,7 @@ export function MeView({ plans, readings, pay, moonSign }: { plans: WalletPlans;
   const path = usePathname();
   const { user, profile, signOut } = useAuth();
   const { chart } = useMyChart();
-  const { skins, skinPicker, current, setSkin } = useAppConfig();
+  const { skins, skinPicker, current, setSkin, resetSkin, skin: houseSkin } = useAppConfig();
   const name = profile?.full_name || t("guest");
   return (
     <div className="space-y-8">
@@ -116,6 +116,7 @@ export function MeView({ plans, readings, pay, moonSign }: { plans: WalletPlans;
               );
             })}
           </div>
+          {current !== houseSkin && <button type="button" onClick={resetSkin} className="mt-3 min-h-10 rounded-full border border-white/15 px-4 text-center text-[10px] leading-snug tracking-[0.16em] uppercase hover:border-[color:var(--app-gold)]">{t("lookReset")}</button>}
         </section>
       )}
 
