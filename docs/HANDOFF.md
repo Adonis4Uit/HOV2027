@@ -956,7 +956,7 @@ Owner's list of 21 ideas (all except #7), each with its own switch and default i
 - Verify on a phone: live drape, couple scanner, notifications, birthday video (Safari records mp4).
 - The owner will receive 30 new ideas in the final message of session 18.
 
-## Session 19 (2026-12-16 evening–night, commits cd559d8 → 09b943e, all pushed)
+## Session 19 (2026-12-16 evening–night, commits cd559d8 → 55272e8, all pushed)
 The 30 ideas of session 18 (each with a switch in Admin › HOV APP › Extra features and defaults), one account for
 site and app, test users, skins, prices in PLN/EUR. Supabase migrations of this session are all additive.
 
@@ -1015,7 +1015,48 @@ site and app, test users, skins, prices in PLN/EUR. Supabase migrations of this 
   look of the week moderation, editorial calendar, settings with defaults.
 - App More/Today tiles: `components/hovapp/AppTile.tsx` (one grid for all tiles).
 
+### Test purchases that did nothing (fixed in the database, no deploy needed)
+- `is_tester(p_user, p_scope)` was true only when `site_settings.test_mode.<scope>` was on; with `test_mode.app = false`
+  the app treated the test accounts as real customers with payments closed (grey «Choose», «Online payments open very
+  soon»). Migration `is_tester_puppets_always`: test accounts made from the admin (`testers.puppet`) are testers always;
+  the others (real people marked as testers) only with the switch on. Checked with a rolled-back dry run (credits 50 →
+  19 PLN, Premium monthly in EUR → 6 €).
+
+### Scanner per account (cdfd0ad)
+- `lib/scan-store.ts`: `scanOwner(uid, persona)` = `p:<persona>` | user id | `guest`; keys `hov.app.self:<owner>` and
+  `hov.app.self2:<owner>` (old unkeyed keys are dropped). The new scanner (`SelfScannerV2`) always opens on its first
+  screen; the last scan shows as a card «Continue / See it again / Delete» (stores the step where you left). The
+  classic scanner and `LabSenses` (palette from the scan) read the keyed store.
+
+### Opening screens (e942af2)
+- `lib/opening.ts` (`Opening`, `OPEN_STYLES` classic | orbit | aurora | zodiac | none, defaults for site and app,
+  `normalizeOpening`) and `components/brand/Opening.tsx`: drawn on the server, with an inline script that knows if the
+  page runs installed (display-mode standalone/fullscreen/minimal-ui or `navigator.standalone`) and picks the style for
+  the browser or for the installed web app; it stays until `load` and a minimum time, then leaves (no more home →
+  black curtain → home). The old client `Intro` is no longer used. CSS «Opening screen» at the end of `globals.css`.
+- Editable: Admin › Theme › «Site opening and installed web app» (`siteTheme.opening`) and Admin › HOV APP › Design ›
+  «Opening» (`appBrand.opening`), shared editor `components/admin/OpeningEditor.tsx` (style in the browser / installed,
+  seconds, colours, title, tagline, logo, app name, install offer on/off, preview, ↺ default).
+- HOV APP installable as **«HOV Venus App»**: manifest `/api/hovapp/manifest` (name from `appBrand.opening.appName`),
+  own icons `public/brand/hovapp-{192,512,maskable-512,apple-180}.png` (cobalt, drawn from the official mark), install
+  card in Me and a gentle sheet (`components/hovapp/AppInstall.tsx`, rest 3/10/60 days, flag `hov.app.installed`).
+
+### Install House of Venus (55272e8)
+- One store for the browser's install offer: `components/layout/installStore.ts` (`useInstall()` → `offer`, `can`,
+  `installed`, `ios`, `run`); the site layout catches `beforeinstallprompt` early into `window.__hovBip`.
+- **Never shown once installed** (phone, tablet, computer): display-mode standalone/fullscreen, flag `hov.installed` in
+  localStorage (set on `appinstalled`, on accept, on any installed launch; cleared when the browser offers the install
+  again = uninstalled), Chrome's `getInstalledRelatedApps` (manifest `related_applications` webapp). Browsers without an
+  install offer (Firefox, Samsung without it) show nothing; iPhone Safari shows the «Share › Add to Home Screen» steps
+  because Safari cannot tell if the site is on the home screen.
+- Places: hamburger menu — card «Install House of Venus» at the top, before the search (`InstallApp variant="top"`), and
+  the button at the bottom (`Nav.install` renamed in pl/en/it); home block **install** (`components/home/InstallStrip.tsx`,
+  on/off and position in Admin › Sections › Home, ✕ hides it 30 days); the invitation `InstallPrompt` (switch
+  `floatDock.install`) now after 3 pages or 25 s, «Not now» 7 days.
+- Android shows «Version 1» for every installed web app: normal, the content always comes from the site.
+
 ### Next
 - Check on the phone: payment sheet in the app (simulated and real test users, PLN and EUR), skins with no flash,
-  `/api/geo` on houseofvenus.pl (does Hostinger send a country header?), test inbox.
+  `/api/geo` on houseofvenus.pl (does Hostinger send a country header?), test inbox, opening screens (browser and
+  installed, site and HOV APP), install offers hidden after installing.
 - Pending: hov-mail kinds auction_won, similar_arrived, venus_change, birthday, owner_digest (need triggers/cron).
