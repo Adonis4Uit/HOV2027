@@ -1,3 +1,4 @@
+import { HEADER_DEFAULT, normalizeHeader, type HeaderStyle } from "./header-style";
 import { NOTICE_DEFAULT, normalizeNotices, type NoticeConfig } from "@/lib/notices";
 import { normalizeTheme, THEME_DEFAULT, type SiteTheme } from "@/lib/site-themes";
 import { TAB_SETS, type TabSet } from "@/components/icons/TabIcons";
@@ -54,7 +55,11 @@ export function normalizeHovApp(v: unknown): HovAppSettings {
 export type FloatDock = { top: boolean; orbit: boolean; install: boolean; items: DockItem[]; /** How the spheres open: a rising curve, a straight column, or a quarter circle. */ layout?: "rise" | "column" | "arc"; /** Names beside the spheres. */ labels?: boolean;
   /** Look of the spheres (lib/dock-styles SPHERE_SETS). */ sphereSet?: string;
   /** The button that opens the menu: a preset (TRIGGERS) and what the owner changed. */ trigger?: { preset?: string; shape?: string; icon?: string; anim?: string; speed?: string };
-  /** How the spheres come out. */ openAnim?: "spring" | "fade" | "zoom" | "cascade"; /** Arrows on card ribbons on phones too (always on with a mouse). */ ribbonArrows?: boolean };
+  /** How the spheres come out. */ openAnim?: "spring" | "fade" | "zoom" | "cascade"; /** Arrows on card ribbons on phones too (always on with a mouse). */ ribbonArrows?: boolean;
+  /** Space in px between the opening button and the first sphere (0 = automatic for the layout). */ gap?: number;
+  /** Space in px between one sphere and the next (0 = automatic). */ spacing?: number;
+  /** How far the spheres bend to the left in "rise", or the radius added to "arc" (px, 0 = automatic). */ curve?: number };
+export { DOCK_SPACING } from "./dock-spacing";
 export const DOCK_DEFAULT: FloatDock = {
   top: true,
   orbit: true,
@@ -95,6 +100,8 @@ export type SiteSettings = {
   decksLimit: number;
   /** Floating buttons: back to top and the orbit menu (Admin › Sections). */
   floatDock: FloatDock;
+  /** Look of the site header (Admin › Menus › Header look). */
+  headerStyle: HeaderStyle;
   appPlans: AppPlans;
   hovApp: HovAppSettings;
   lab: LabSettings;
@@ -137,6 +144,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   maintenance: { enabled: false },
   decksLimit: 3,
   floatDock: DOCK_DEFAULT,
+  headerStyle: HEADER_DEFAULT,
   appPlans: APP_PLANS_DEFAULT,
   hovApp: HOV_APP_DEFAULT,
   lab: LAB_DEFAULT,
@@ -176,6 +184,7 @@ export async function getSettings(): Promise<SiteSettings> {
       decksLimit: Number.isFinite(Number(m.decks_limit)) && m.decks_limit !== undefined ? Math.max(0, Math.min(50, Math.round(Number(m.decks_limit)))) : 3,
       maintenance: { ...((m.maintenance as Maintenance) ?? {}), enabled: (m.maintenance as Maintenance | undefined)?.enabled === true },
       floatDock: normalizeDock(m.float_dock),
+      headerStyle: normalizeHeader(m.header_style),
       appPlans: normalizeAppPlans(m.app_plans),
       hovApp: normalizeHovApp(m.hov_app),
       lab: normalizeLab(m.lab),
@@ -192,10 +201,11 @@ export async function getSettings(): Promise<SiteSettings> {
   }
 }
 
+const px = (v: unknown, lo: number, hi: number) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Math.round(Number(v)))) : 0);
 export function normalizeDock(v: unknown): FloatDock {
   const d = (v ?? {}) as Partial<FloatDock>;
   const items = Array.isArray(d.items) ? d.items.filter((x) => x && typeof x.href === "string" && x.href.startsWith("/")).slice(0, 12) : DOCK_DEFAULT.items;
-  return { top: d.top !== false, orbit: d.orbit !== false, install: d.install !== false, ribbonArrows: d.ribbonArrows === true, layout: d.layout === "column" || d.layout === "arc" ? d.layout : "rise", labels: d.labels !== false, sphereSet: typeof d.sphereSet === "string" ? d.sphereSet : "gold", trigger: d.trigger && typeof d.trigger === "object" ? d.trigger : { preset: "venus" }, openAnim: (["spring", "fade", "zoom", "cascade"] as const).find((x) => x === d.openAnim) ?? "spring", items: items.length ? items : DOCK_DEFAULT.items };
+  return { top: d.top !== false, orbit: d.orbit !== false, install: d.install !== false, ribbonArrows: d.ribbonArrows === true, layout: d.layout === "column" || d.layout === "arc" ? d.layout : "rise", labels: d.labels !== false, sphereSet: typeof d.sphereSet === "string" ? d.sphereSet : "gold", trigger: d.trigger && typeof d.trigger === "object" ? d.trigger : { preset: "venus" }, openAnim: (["spring", "fade", "zoom", "cascade"] as const).find((x) => x === d.openAnim) ?? "spring", gap: px(d.gap, 0, 80), spacing: px(d.spacing, 0, 90), curve: px(d.curve, 0, 160), items: items.length ? items : DOCK_DEFAULT.items };
 }
 
 /** Euro price from the PLN price at the official rate (rounded like the database does). */

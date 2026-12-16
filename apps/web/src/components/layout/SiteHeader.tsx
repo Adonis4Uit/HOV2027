@@ -11,39 +11,50 @@ import { PrefsMenu } from "./PrefsMenu";
 import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
 import { labelOf, type NavItem } from "@/lib/site-structure";
+import { HeaderScroll } from "./HeaderScroll";
+import { HEADER_DEFAULT, headerCss, headerFontsHref, type HeaderStyle } from "@/lib/header-style";
 import { linkAllowed, SECTIONS_DEFAULT, type Sections } from "@/lib/sections";
 
-export async function SiteHeader({ shopEnabled = true, items, extra, locale, sections = SECTIONS_DEFAULT }: { shopEnabled?: boolean; items: NavItem[]; extra: NavItem[]; locale: string; sections?: Sections }) {
+export async function SiteHeader({ shopEnabled = true, items, extra, locale, sections = SECTIONS_DEFAULT, look = HEADER_DEFAULT }: { shopEnabled?: boolean; items: NavItem[]; extra: NavItem[]; locale: string; sections?: Sections; look?: HeaderStyle }) {
   const t = await getTranslations("Nav");
   const tr = (k: string) => t(k as Parameters<typeof t>[0]);
   const keep = (x: NavItem) => x.visible !== false && (shopEnabled || !x.shopOnly) && linkAllowed(x.href, sections);
-  const nav = items.filter(keep).map((x) => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon, iconUrl: x.iconUrl, children: (x.children ?? []).filter(keep).map((c) => ({ href: c.href, label: labelOf(c, locale, tr), icon: c.icon, iconUrl: c.iconUrl })) }));
+  const nav = items.filter(keep).map((x) => {
+    const own = { href: x.href, label: labelOf(x, locale, tr), icon: x.icon, iconUrl: x.iconUrl };
+    const kids = (x.children ?? []).filter(keep).map((c) => ({ href: c.href, label: labelOf(c, locale, tr), icon: c.icon, iconUrl: c.iconUrl }));
+    // A sub-menu always opens with the entry itself, so its own page stays one click away.
+    return { ...own, children: kids.length && !kids.some((c) => c.href === x.href) ? [own, ...kids] : kids };
+  });
   const secondary = extra.filter(keep).map((x) => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon, iconUrl: x.iconUrl }));
   const roomy = nav.length <= 7;
+  const fonts = headerFontsHref(look);
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline bg-bg/[0.97] backdrop-blur-sm">
+    <header id="hov-header" className="hov-hd sticky top-0 z-50 border-b border-hairline bg-bg/[0.97] backdrop-blur-sm">
+      {fonts && <link rel="stylesheet" href={fonts} precedence="default" />}
+      <style id="hov-hd-css" dangerouslySetInnerHTML={{ __html: headerCss(look) }} />
+      <HeaderScroll />
       {/* Phones and very wide screens: the mark in the middle. Between them (tablets, laptops) there is no room for a
           centred mark beside the languages or the full menu, so it sits at the left: after the menu button on tablets,
           before the menu on laptops. A long menu (more than seven entries) keeps the mark at the left on wide screens too. */}
-      <div className={cn("mx-auto grid h-[var(--hov-header-h)] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-6", roomy ? "md:max-2xl:grid-cols-[auto_auto_1fr] md:max-2xl:gap-x-5" : "md:grid-cols-[auto_auto_1fr] md:gap-x-5")}>
-        <div className="flex items-center gap-1.5 sm:gap-6">
+      <div className={cn("hov-hd-in mx-auto grid h-[var(--hov-header-h)] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-6", roomy ? "md:max-2xl:grid-cols-[auto_auto_1fr] md:max-2xl:gap-x-5" : "md:grid-cols-[auto_auto_1fr] md:gap-x-5")}>
+        <div className="hov-hd-left flex items-center gap-1.5 sm:gap-6">
           <MobileMenu
-            items={nav.flatMap((x) => [{ href: x.href, label: x.label, icon: x.icon, iconUrl: x.iconUrl }, ...x.children])}
+            items={nav.flatMap((x) => [{ href: x.href, label: x.label, icon: x.icon, iconUrl: x.iconUrl }, ...x.children.filter((c) => c.href !== x.href)])}
             secondary={secondary}
             label={t("menu")}
             closeLabel={t("close")}
             footnote={t("menuNote")}
           />
           <PrefsMenu className="md:hidden" />
-          <nav className="hidden gap-5 xl:flex 2xl:gap-7">
-            {nav.map((it) => it.children.length ? (
+          <nav className="hov-hd-nav hidden items-center gap-5 xl:flex 2xl:gap-7">
+            {nav.map((it, i) => it.children.length ? (
               // An entry with a sub-menu: the panel opens under it on hover, and with the keyboard.
-              <div key={it.href} className="group/sub relative">
-                <Link href={it.href} aria-haspopup="menu" className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.2em] whitespace-nowrap uppercase transition-colors hover:text-muted 2xl:tracking-[0.24em]">
+              <div key={it.href} data-href={it.href} className="hov-hd-sub group/sub relative flex items-center">
+                <Link href={it.href} data-href={it.href} style={{ ["--i" as string]: i }} aria-haspopup="menu" className="hov-hd-link flex items-center gap-1.5 leading-none text-[11px] tracking-[0.2em] whitespace-nowrap uppercase transition-colors hover:text-muted 2xl:tracking-[0.24em]">
                   {it.label}
                   <svg aria-hidden viewBox="0 0 10 6" className="h-1.5 w-2.5 transition-transform duration-300 group-hover/sub:rotate-180 group-focus-within/sub:rotate-180"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
                 </Link>
-                <div className="invisible absolute top-full left-1/2 z-[80] w-64 -translate-x-1/2 translate-y-1 pt-7 opacity-0 transition-[opacity,transform,visibility] duration-300 ease-[var(--hov-ease)] group-hover/sub:visible group-hover/sub:translate-y-0 group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:translate-y-0 group-focus-within/sub:opacity-100">
+                <div className="hov-hd-drop invisible absolute top-full left-1/2 z-[80] w-64 -translate-x-1/2 translate-y-1 pt-7 opacity-0 transition-[opacity,transform,visibility] duration-300 ease-[var(--hov-ease)] group-hover/sub:visible group-hover/sub:translate-y-0 group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:translate-y-0 group-focus-within/sub:opacity-100">
                   <ul role="menu" className="border border-hairline bg-bg py-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)]">
                     {it.children.map((c) => (
                       <li key={c.href} role="none">
@@ -61,7 +72,9 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
               <Link
                 key={it.href}
                 href={it.href}
-                className="text-[11px] tracking-[0.2em] whitespace-nowrap uppercase transition-colors hover:text-muted 2xl:tracking-[0.24em]"
+                data-href={it.href}
+                style={{ ["--i" as string]: i }}
+                className="hov-hd-link leading-none text-[11px] tracking-[0.2em] whitespace-nowrap uppercase transition-colors hover:text-muted 2xl:tracking-[0.24em]"
               >
                 {it.label}
               </Link>
@@ -69,17 +82,26 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
           </nav>
         </div>
 
-        <Link href="/" aria-label="House of Venus" className={cn("group block transition-opacity hover:opacity-80", roomy ? "xl:max-2xl:order-first" : "xl:order-first")}>
-          <Logo className="h-[28px] w-auto sm:h-[36px] lg:h-[40px]" />
+        <Link href="/" aria-label="House of Venus" className={cn("hov-hd-logo group block transition-opacity hover:opacity-80", roomy ? "xl:max-2xl:order-first" : "xl:order-first")}>
+          {look.logoLight || look.logoDark ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {look.logoLight ? <img src={look.logoLight} alt="House of Venus" className="hov-logo-l block h-[28px] w-auto sm:h-[36px] lg:h-[40px]" /> : <span className="hov-logo-l"><Logo className="h-[28px] w-auto sm:h-[36px] lg:h-[40px]" /></span>}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {look.logoDark ? <img src={look.logoDark} alt="House of Venus" className="hov-logo-d h-[28px] w-auto sm:h-[36px] lg:h-[40px]" /> : <span className="hov-logo-d"><Logo className="h-[28px] w-auto sm:h-[36px] lg:h-[40px]" /></span>}
+            </>
+          ) : (
+            <Logo className="h-[28px] w-auto sm:h-[36px] lg:h-[40px]" />
+          )}
         </Link>
 
-        <div className="flex items-center justify-end gap-0 whitespace-nowrap sm:gap-2 lg:gap-4">
+        <div className="hov-hd-act flex items-center justify-end gap-0 whitespace-nowrap sm:gap-2 lg:gap-4">
           <div className="hidden items-center gap-5 md:flex">
-            <LocaleSwitch />
-            <span className="h-3 w-px bg-hairline" />
-            <CurrencySwitch />
+            <span className="hov-hd-locale contents"><LocaleSwitch /></span>
+            <span className="hov-hd-sep h-3 w-px bg-hairline" />
+            <span className="hov-hd-cur contents"><CurrencySwitch /></span>
           </div>
-          <span className="hidden md:contents"><ThemeToggle labels={{ light: t("themeLight"), dark: t("themeDark") }} /></span>
+          <span className="hov-hd-theme hidden md:contents"><ThemeToggle labels={{ light: t("themeLight"), dark: t("themeDark") }} /></span>
 <HeaderActions />
         </div>
       </div>

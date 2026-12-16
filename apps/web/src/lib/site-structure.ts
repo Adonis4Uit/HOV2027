@@ -12,8 +12,8 @@ export const NAV_DEFAULT: NavItem[] = [
   { href: "/shop", key: "shop", icon: "shop", visible: true, shopOnly: true },
   { href: "/venus", key: "venus", icon: "venus", visible: true },
   { href: "/astrology", key: "astrology", icon: "star", visible: true, children: [
-    { href: "/numerology", key: "numerology", icon: "numerology", visible: true },
     { href: "/matrix", key: "matrix", icon: "matrix", visible: true },
+    { href: "/numerology", key: "numerology", icon: "numerology", visible: true },
   ] },
   { href: "/extra", key: "extra", icon: "plus", visible: true },
   { href: "/drops", key: "drops", icon: "drops", visible: true, shopOnly: true },

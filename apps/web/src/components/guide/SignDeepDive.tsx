@@ -177,8 +177,9 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
       {/* Journal and readings */}
       {(stories.length > 0 || sections.readings) && (
         <section className="mx-auto mt-24 max-w-[1440px] px-6">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-4">
-            {stories.map((a) => {
+          {/* Stories on the left, the reading as a wide card that fills the rest of the row (never a half-empty row). */}
+          <div className={`grid grid-cols-1 gap-6 ${!sections.readings ? ["", "md:grid-cols-2", "md:grid-cols-2", "md:grid-cols-3"][Math.min(stories.length, 3)] : ["", "md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]", "md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)]", "md:grid-cols-4"][Math.min(stories.length, 3)]}`}>
+            {stories.slice(0, 3).map((a) => {
               const cover = coverOf(a);
               return (
                 <Link key={a.slug} href={`/journal/${a.slug}`} className="group block">
@@ -191,9 +192,11 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
               );
             })}
             {sections.readings && (
-              <Link href="/readings" className={`group flex flex-col justify-between bg-plum p-8 text-white transition-colors hover:bg-[#5a1c34] ${stories.length ? "" : "md:col-span-2"}`}>
+              <Link href="/readings" className="group relative isolate flex min-h-[260px] flex-col justify-between overflow-hidden bg-plum p-8 text-white transition-colors hover:bg-[#5a1c34] md:p-10">
+                <span aria-hidden className="absolute -right-10 -bottom-12 -z-10 text-[#E3C98F]/15 transition-transform duration-[1400ms] group-hover:scale-110 group-hover:rotate-6"><SignGlyph sign={sign} className="h-72 w-72" /></span>
+                <span aria-hidden className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_85%_20%,rgba(227,201,143,.22),transparent_55%)]" />
                 <Icon name="reading" className="h-8 w-8 text-[#E3C98F]" />
-                <div>
+                <div className="max-w-md">
                   <p className="font-display text-3xl leading-tight">{t("readingsTitle")}</p>
                   <p className="mt-3 text-sm text-white/75">{t("readingsText")}</p>
                   <p className="mt-6 text-[10px] tracking-[0.28em] uppercase">{t("readingsCta")} →</p>

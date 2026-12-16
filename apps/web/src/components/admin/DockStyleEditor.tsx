@@ -3,7 +3,7 @@ import { Icon, ICON_NAMES, type IconName } from "@/components/icons/Icon";
 import { NavIcon } from "@/components/icons/NavIcon";
 import { cn } from "@/lib/cn";
 import { SHAPE_CLIP, SPHERE_SETS, TRIGGERS } from "@/lib/dock-styles";
-import type { FloatDock } from "@/lib/settings";
+import { DOCK_DEFAULT, DOCK_SPACING, type FloatDock } from "@/lib/settings";
 import { IconPicker } from "./IconPicker";
 import { IconUpload } from "./IconUpload";
 
@@ -78,6 +78,36 @@ export function DockStyleEditor({ dock, setDock, locale }: { dock: FloatDock; se
           <p className="mt-4 mb-2 text-xs text-black/55 dark:text-white/55">{t.open}</p>
           <div className="flex flex-wrap gap-2">{(Object.keys(t.opens) as (keyof typeof t.opens)[]).map((k) => <button key={k} type="button" onClick={() => setDock((d) => ({ ...d, openAnim: k }))} className={chip((dock.openAnim ?? "spring") === k)}>{t.opens[k]}</button>)}</div>
         </div>
+      </div>
+      <DockSpacing dock={dock} setDock={setDock} locale={locale} />
+    </div>
+  );
+}
+
+const SP = {
+  it: { title: "Distanze", lead: "Lascia 0 per la distanza automatica del tipo di apertura scelto.", gap: "Dal pulsante alla prima icona", spacing: "Tra un'icona e l'altra", curve: "Curva / raggio in più", reset: "Distanze predefinite", all: "Tutto il menu a ventaglio come all'origine", auto: "auto" },
+  en: { title: "Distances", lead: "Leave 0 for the automatic distance of the chosen opening.", gap: "From the button to the first icon", spacing: "Between one icon and the next", curve: "Curve / extra radius", reset: "Default distances", all: "The whole fan menu as at the start", auto: "auto" },
+  pl: { title: "Odstępy", lead: "Zostaw 0, aby użyć odstępu automatycznego dla wybranego otwarcia.", gap: "Od przycisku do pierwszej ikony", spacing: "Między ikonami", curve: "Łuk / dodatkowy promień", reset: "Domyślne odstępy", all: "Całe menu wachlarz jak na początku", auto: "auto" },
+};
+function DockSpacing({ dock, setDock, locale }: { dock: FloatDock; setDock: (f: (d: FloatDock) => FloatDock) => void; locale: string }) {
+  const t = SP[locale as keyof typeof SP] ?? SP.en;
+  const auto = DOCK_SPACING[dock.layout ?? "rise"];
+  const rows: [keyof Pick<FloatDock, "gap" | "spacing" | "curve">, string, number, number][] = [["gap", t.gap, 80, auto.gap], ["spacing", t.spacing, 90, auto.spacing], ["curve", t.curve, 160, auto.curve]];
+  return (
+    <div className="mt-6 border-t border-black/10 pt-5 dark:border-white/10">
+      <div className="mb-3 flex flex-wrap items-center gap-3">
+        <p className="text-xs font-medium tracking-[0.12em] text-black/55 uppercase dark:text-white/55">{t.title}</p>
+        <button type="button" onClick={() => setDock((d) => ({ ...d, gap: 0, spacing: 0, curve: 0 }))} className="ml-auto rounded-full border border-black/15 px-3 py-1 text-xs dark:border-white/20">↺ {t.reset}</button>
+        <button type="button" onClick={() => setDock(() => ({ ...DOCK_DEFAULT, layout: "rise", labels: true, sphereSet: "gold", trigger: { preset: "venus" }, openAnim: "spring", gap: 0, spacing: 0, curve: 0 }))} className="rounded-full border border-black/15 px-3 py-1 text-xs dark:border-white/20">↺ {t.all}</button>
+      </div>
+      <p className="mb-3 text-xs text-black/50 dark:text-white/50">{t.lead}</p>
+      <div className="grid gap-4 sm:grid-cols-3">
+        {rows.map(([k, label, max, a]) => (
+          <label key={k} className="block text-xs">
+            <span className="mb-1 block text-black/60 dark:text-white/60">{label}: <b>{dock[k] || `${t.auto} ${a}`}</b> px</span>
+            <input type="range" min={0} max={max} value={dock[k] ?? 0} onChange={(e) => { const v = Number(e.target.value); setDock((d) => ({ ...d, [k]: v })); }} className="w-full accent-[#7A1E4E]" />
+          </label>
+        ))}
       </div>
     </div>
   );

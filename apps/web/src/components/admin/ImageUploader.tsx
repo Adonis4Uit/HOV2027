@@ -1,4 +1,5 @@
 "use client";
+import { shrinkImage } from "@/lib/shrink-image";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -41,7 +42,7 @@ export function ImageUploader({ value, onChange, folder, labels, max = 12 }: { v
     setError("");
     const sb = supabaseBrowser();
     const urls: string[] = [];
-    for (const f of files) {
+    for (const f of await Promise.all(files.map((x) => shrinkImage(x)))) {
       if (f.size > 10 * 1024 * 1024) {
         setError(`${f.name}: > 10 MB`);
         setBusy((n) => n - 1);

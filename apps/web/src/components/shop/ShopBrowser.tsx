@@ -1,4 +1,5 @@
 "use client";
+import { ArrowStrip } from "@/components/ui/ArrowStrip";
 import { ELEMENT_OF, SIGNS, type Element, type Sign } from "@hov/astro/zodiac";
 import Image, { type StaticImageData } from "next/image";
 import { useTranslations } from "next-intl";
@@ -139,7 +140,7 @@ export function ShopBrowser({
       {/* Sticky bar: categories always at hand, the rest in a panel. */}
       <div className="sticky top-[var(--hov-header-h)] z-30 border-y border-hairline bg-bg/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-6 py-3">
-          <div className="-mx-1 flex flex-1 gap-2 overflow-x-auto px-1 [scrollbar-width:none]" data-lenis-prevent>
+          <ArrowStrip wrap="flex-1" className="-mx-1 flex gap-2 overflow-x-auto scroll-smooth px-1 [scrollbar-width:none]">
             <Chip active={!f.cat} onClick={() => setF((p) => ({ ...p, cat: null }))}>{t("all")}</Chip>
             {products.some((p) => p.onSale) && (
               <button type="button" onClick={() => setF((p) => ({ ...p, sale: !p.sale }))} aria-pressed={!!f.sale} className={cn("hov-sale-chip relative flex h-10 shrink-0 items-center gap-2 overflow-hidden px-4 text-[11px] font-semibold tracking-[0.2em] uppercase transition-colors", f.sale ? "bg-plum text-white" : "bg-plum/10 text-plum dark:bg-gold/15 dark:text-gold")}>
@@ -151,7 +152,7 @@ export function ShopBrowser({
                 {c.label} <span className="font-mono text-[9px] opacity-50">{c.count}</span>
               </Chip>
             ))}
-          </div>
+          </ArrowStrip>
           {f.venus && (
             <button type="button" onClick={() => setF((p) => ({ ...p, venus: null }))} className="hidden h-10 shrink-0 items-center gap-2 border border-gold bg-gold/10 px-3 text-[11px] tracking-[0.16em] uppercase sm:flex" aria-label={t("all")}>
               <Icon name={ZODIAC_ICONS[f.venus]} className="h-4 w-4 text-gold" /> {signs[f.venus]} <span aria-hidden className="text-muted">×</span>

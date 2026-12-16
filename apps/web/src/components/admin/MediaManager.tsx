@@ -1,4 +1,5 @@
 "use client";
+import { shrinkImage } from "@/lib/shrink-image";
 import Image, { type StaticImageData } from "next/image";
 import { useRef, useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -58,10 +59,11 @@ function Tile({ slot, url, label, d }: { slot: Slot; url?: string; label: string
     }
     router.refresh();
   };
-  const upload = (f?: File) => {
-    if (!f) return;
+  const upload = (f0?: File) => {
+    if (!f0) return;
     start(async () => {
       setErr("");
+      const f = await shrinkImage(f0);
       const sb = supabaseBrowser();
       const ext = (f.name.split(".").pop() ?? "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
       const path = `site/${slot.key.replace(/\./g, "-")}-${crypto.randomUUID().slice(0, 8)}.${ext}`;

@@ -120,7 +120,7 @@ export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel, 
     start(async () => {
       const r = await setSetting(key, value);
       toast(r.ok ? `${what} · ${savedLabel}` : `${errorLabel} (${r.ok ? "" : r.error})`, r.ok ? "ok" : "error");
-      if (r.ok) router.refresh();
+      if (r.ok) { router.refresh(); window.dispatchEvent(new CustomEvent("hov-saved", { detail: key })); }
     });
 
   const move = (i: number, j: number) => {

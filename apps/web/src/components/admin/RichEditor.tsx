@@ -1,4 +1,5 @@
 "use client";
+import { shrinkImage } from "@/lib/shrink-image";
 import { useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
@@ -55,7 +56,7 @@ export function RichEditor({ value, onChange, labels, folder = "journal", rows =
     setBusy(true);
     const sb = supabaseBrowser();
     const urls: string[] = [];
-    for (const f of files.slice(0, pending.current === "gallery" ? 6 : 1)) {
+    for (const f of await Promise.all(files.slice(0, pending.current === "gallery" ? 6 : 1).map((x) => shrinkImage(x)))) {
       const ext = (f.name.split(".").pop() ?? "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
       const path = `${folder}/${crypto.randomUUID()}.${ext}`;
       const { error } = await sb.storage.from("media").upload(path, f, { contentType: f.type, cacheControl: "31536000" });

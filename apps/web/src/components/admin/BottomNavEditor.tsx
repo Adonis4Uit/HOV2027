@@ -3,7 +3,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { setSetting } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
-import type { BottomNav } from "@/lib/settings";
+import { normalizeBottomNav, type BottomNav } from "@/lib/settings";
 import { IconUpload } from "./IconUpload";
 import { useToast } from "./Toaster";
 import { btnPrimary, Card } from "./ui";
@@ -11,9 +11,9 @@ import { btnPrimary, Card } from "./ui";
 const ICONS = ["star", "venus", "tarot", "matrix", "plus", "reading", "shop", "bag", "account", "heart", "moon", "sun", "gift", "calculator", "numerology", "atelier", "journal", "users", "search", "eye"];
 
 const L = {
-  it: { title: "Menu in basso (telefono)", lead: "Le schede della barra in fondo allo schermo: ordine e quali mostrare. Una scheda sparisce da sola se la sua sezione è spenta (lo shop, per esempio).", save: "Salva il menu", up: "Su", down: "Giù", tabs: { today: "Oggi (home)", venus: "Venere", oracle: "Oracolo", extra: "Extra (camerino 3D, scanner, app)", readings: "Letture", shop: "Negozio", profile: "Profilo" } },
-  en: { title: "Bottom menu (phone)", lead: "The tabs of the bar at the foot of the screen: their order and which ones show. A tab disappears by itself when its section is off (the shop, for instance).", save: "Save the menu", up: "Up", down: "Down", tabs: { today: "Today (home)", venus: "Venus", oracle: "Oracle", extra: "Extra (3D fitting room, scanners, app)", readings: "Readings", shop: "Shop", profile: "Profile" } },
-  pl: { title: "Dolne menu (telefon)", lead: "Zakładki paska na dole ekranu: kolejność i które są widoczne. Zakładka znika sama, gdy jej sekcja jest wyłączona (na przykład sklep).", save: "Zapisz menu", up: "W górę", down: "W dół", tabs: { today: "Dziś (strona główna)", venus: "Wenus", oracle: "Wyrocznia", extra: "Extra (przymierzalnia 3D, skanery, aplikacja)", readings: "Odczyty", shop: "Sklep", profile: "Profil" } },
+  it: { title: "Menu in basso (telefono)", lead: "Le schede della barra in fondo allo schermo: ordine e quali mostrare. Una scheda sparisce da sola se la sua sezione è spenta (lo shop, per esempio).", save: "Salva il menu", reset: "Torna all'origine", up: "Su", down: "Giù", tabs: { today: "Oggi (home)", venus: "Venere", oracle: "Oracolo", extra: "Extra (camerino 3D, scanner, app)", readings: "Letture", shop: "Negozio", profile: "Profilo" } },
+  en: { title: "Bottom menu (phone)", lead: "The tabs of the bar at the foot of the screen: their order and which ones show. A tab disappears by itself when its section is off (the shop, for instance).", save: "Save the menu", reset: "Back to the original", up: "Up", down: "Down", tabs: { today: "Today (home)", venus: "Venus", oracle: "Oracle", extra: "Extra (3D fitting room, scanners, app)", readings: "Readings", shop: "Shop", profile: "Profile" } },
+  pl: { title: "Dolne menu (telefon)", lead: "Zakładki paska na dole ekranu: kolejność i które są widoczne. Zakładka znika sama, gdy jej sekcja jest wyłączona (na przykład sklep).", save: "Zapisz menu", reset: "Wróć do oryginału", up: "W górę", down: "W dół", tabs: { today: "Dziś (strona główna)", venus: "Wenus", oracle: "Wyrocznia", extra: "Extra (przymierzalnia 3D, skanery, aplikacja)", readings: "Odczyty", shop: "Sklep", profile: "Profil" } },
 } as const;
 
 /** Admin › Sections: the phone's bottom bar, tab by tab. */
@@ -55,6 +55,7 @@ export function BottomNavEditor({ initial, locale, savedLabel, errorLabel, mode:
       </ul>
       <div className="mt-4 flex justify-end">
         <button type="button" disabled={pending} className={btnPrimary} onClick={() => start(async () => { const r = await setSetting("bottom_nav", list); toast(r.ok ? savedLabel : `${errorLabel} (${r.ok ? "" : r.error})`, r.ok ? "ok" : "error"); if (r.ok) router.refresh(); })}>{t.save}</button>
+        <button type="button" onClick={() => setList(normalizeBottomNav(null))} className="ml-3 rounded-full border border-black/15 px-3 py-1.5 text-xs dark:border-white/20">↺ {t.reset}</button>
       </div>
     </Card>
   );

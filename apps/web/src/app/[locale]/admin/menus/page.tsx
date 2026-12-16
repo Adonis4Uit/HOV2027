@@ -1,4 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { DockPreview } from "@/components/admin/DockPreview";
+import { HeaderLookEditor } from "@/components/admin/HeaderLookEditor";
 import { BottomNavEditor } from "@/components/admin/BottomNavEditor";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { SectionsManager } from "@/components/admin/SectionsManager";
@@ -13,12 +15,12 @@ import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, type L } from "@/lib/si
 
 export const dynamic = "force-dynamic";
 
-const MENUS = ["top", "footer", "bottom", "fan"] as const;
+const MENUS = ["top", "header", "footer", "bottom", "fan"] as const;
 type M = (typeof MENUS)[number];
 const T: Record<string, { title: string; lead: string; tabs: Record<M, string> }> = {
-  it: { title: "Menu", lead: "Tutti i menu del sito in un posto: scegli in alto quale stai modificando. Le stesse impostazioni restano anche in Editor del sito e Sezioni.", tabs: { top: "Menu in alto", footer: "Footer", bottom: "Barra in basso (telefono)", fan: "Menu a ventaglio" } },
-  en: { title: "Menus", lead: "Every menu of the site in one place: pick above which one you are editing. The same settings also stay in Site editor and Sections.", tabs: { top: "Top menu", footer: "Footer", bottom: "Bottom bar (phone)", fan: "Fan menu" } },
-  pl: { title: "Menu", lead: "Wszystkie menu strony w jednym miejscu: wybierz u góry, które edytujesz. Te same ustawienia zostają też w Edytorze strony i Sekcjach.", tabs: { top: "Górne menu", footer: "Stopka", bottom: "Dolny pasek (telefon)", fan: "Menu wachlarz" } },
+  it: { title: "Menu", lead: "Tutti i menu del sito in un posto: scegli in alto quale stai modificando. Le stesse impostazioni restano anche in Editor del sito e Sezioni.", tabs: { top: "Menu in alto", header: "Aspetto dell'header", footer: "Footer", bottom: "Barra in basso (telefono)", fan: "Menu a ventaglio" } },
+  en: { title: "Menus", lead: "Every menu of the site in one place: pick above which one you are editing. The same settings also stay in Site editor and Sections.", tabs: { top: "Top menu", header: "Header look", footer: "Footer", bottom: "Bottom bar (phone)", fan: "Fan menu" } },
+  pl: { title: "Menu", lead: "Wszystkie menu strony w jednym miejscu: wybierz u góry, które edytujesz. Te same ustawienia zostają też w Edytorze strony i Sekcjach.", tabs: { top: "Górne menu", header: "Wygląd nagłówka", footer: "Stopka", bottom: "Dolny pasek (telefon)", fan: "Menu wachlarz" } },
 };
 
 export default async function AdminMenus({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ m?: string }> }) {
@@ -31,7 +33,7 @@ export default async function AdminMenus({ params, searchParams }: { params: Pro
   const s = await getSettings();
   const nav: Record<string, Record<L, string>> = {};
   const footer: Record<string, Record<L, string>> = {};
-  if (m === "top" || m === "footer") {
+  if (m === "top" || m === "footer" || m === "header") {
     for (const l of ["pl", "en", "it"] as L[]) {
       const tn = await getTranslations({ locale: l, namespace: "Nav" });
       const tf = await getTranslations({ locale: l, namespace: "Footer" });
@@ -53,6 +55,13 @@ export default async function AdminMenus({ params, searchParams }: { params: Pro
       {(m === "top" || m === "footer") && (
         <SiteEditor key={m} only={m === "top" ? "nav" : "footer"} d={d} locale={locale} defaults={{ nav, footer }} initial={{ nav: s.nav, navExtra: s.navExtra, footer: s.footer, payments: s.paymentMethods, heroVideo: s.heroVideo }} />
       )}
+      {m === "header" && (
+        <HeaderLookEditor
+          initial={s.headerStyle}
+          locale={locale}
+          items={s.nav.flatMap((x) => [x, ...(x.children ?? [])]).filter((x, i, a) => a.findIndex((y) => y.href === x.href) === i).map((x) => ({ href: x.href, label: (x.label as Record<string, string> | undefined)?.[locale] || (x.key ? nav[x.key]?.[locale as L] : "") || x.href }))}
+        />
+      )}
       {m === "bottom" && (
         <div className="space-y-6">
           <BottomNavEditor initial={s.bottomNav} mode={s.mobileNav} locale={locale} savedLabel={d.common.saved} errorLabel={d.common.error} />
@@ -60,8 +69,11 @@ export default async function AdminMenus({ params, searchParams }: { params: Pro
         </div>
       )}
       {m === "fan" && (
-        <div className="max-w-3xl">
+        <div className="grid gap-8 xl:grid-cols-[minmax(0,48rem)_1fr]">
+          <div>
           <SectionsManager only="dock" initial={{ sections: s.sections, home: s.home, zodiacStyle: s.zodiacStyle, mobileNav: s.mobileNav, maintenance: s.maintenance, floatDock: s.floatDock, appPlans: s.appPlans }} shopEnabled={s.shopEnabled} savedLabel={d.common.saved} errorLabel={d.common.error} />
+          </div>
+          <DockPreview locale={locale} />
         </div>
       )}
     </>

@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { MediaOptimizer } from "@/components/admin/MediaOptimizer";
 import { MediaManager } from "@/components/admin/MediaManager";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { PageHead } from "@/components/admin/ui";
@@ -18,6 +19,7 @@ export default async function AdminMedia({ params }: { params: Promise<{ locale:
   return (
     <>
       <PageHead title={d.media.title} lead={d.media.lead} />
+      <MediaOptimizer locale={locale} />
       <MediaManager slots={MEDIA_SLOTS} overrides={overrides} signNames={Object.fromEntries(SIGN_KEYS.map((s) => [s, ts(s)]))} d={d} />
     </>
   );

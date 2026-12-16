@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { NetworkMark, networkName, SocialIcon, SOCIAL_NAMES } from "@/components/icons/SocialIcons";
+import { RibbonFx } from "./RibbonFx";
 import { getSettings } from "@/lib/settings";
 import { getSiteImages } from "@/lib/site-media";
 import { getFeed, getSocialSettings, postHref, shortCaption, socialProfiles, type SocialPost } from "@/lib/social";
@@ -53,25 +54,38 @@ export async function SocialBand() {
 }
 
 function Ribbon({ posts, openLabel }: { posts: SocialPost[]; openLabel: (n: string) => string }) {
-  const loop = [...posts, ...posts];
+  // One "half" is always long enough to fill the widest screen (at least 14 cards), so the loop never shows a gap.
+  const half = Array.from({ length: Math.max(1, Math.ceil(14 / posts.length)) }, () => posts).flat();
+  const rows = posts.length >= 6 ? [half, [...half.slice(Math.ceil(half.length / 2)), ...half.slice(0, Math.ceil(half.length / 2))]] : [half];
   return (
-    <div className="group/rb relative mt-14 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]" data-no-hint>
-      <ul className="flex w-max animate-[hov-marquee_70s_linear_infinite] gap-4 group-hover/rb:[animation-play-state:paused] motion-reduce:animate-none md:gap-5" style={{ animationDuration: `${Math.max(40, posts.length * 7)}s` }}>
-        {loop.map((p, i) => (
-          <li key={`${p.id}-${i}`} aria-hidden={i >= posts.length} className={i % 2 ? "pt-8" : ""}>
-            <Link href={postHref(p) && p.network !== "house" ? postHref(p)! : "/social"} target={p.network !== "house" ? "_blank" : undefined} tabIndex={i >= posts.length ? -1 : 0} aria-label={openLabel(networkName(p.network))} className="group relative block w-[180px] overflow-hidden rounded-2xl bg-[#1a1619] shadow-[0_24px_50px_-24px_rgba(0,0,0,.9)] ring-1 ring-white/10 transition-transform duration-500 hover:-translate-y-2 md:w-[220px]">
-              <div className={`relative ${p.network === "tiktok" || p.kind === "reel" ? "aspect-[9/14]" : "aspect-[4/5]"}`}>
-                <Image src={p.image!} alt="" fill sizes="220px" loading="lazy" unoptimized={p.image!.endsWith(".gif")} className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
-                <span className="absolute top-3 left-3 flex h-7 w-7 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur"><NetworkMark network={p.network} className="h-3.5 w-3.5" /></span>
-                {(p.kind === "reel" || p.kind === "video" || p.kind === "gif") && <span className="absolute top-3 right-3 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[10px] text-black">▶</span>}
-                {p.caption && <p className="absolute inset-x-0 bottom-0 line-clamp-3 p-3 text-[12px] leading-snug text-white/90 opacity-0 transition-opacity duration-500 group-hover:opacity-100">{shortCaption(p.caption, 110)}</p>}
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <RibbonFx>
+      {rows.map((row, r) => (
+        <div key={r} className={`group/rb relative [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] ${r ? "mt-5 hidden md:block" : "mt-14"}`} data-no-hint>
+          <ul
+            className="flex w-max animate-[hov-marquee_70s_linear_infinite] group-hover/rb:[animation-play-state:paused] motion-reduce:animate-none"
+            style={{ animationDuration: `${Math.max(45, row.length * 6)}s`, animationDirection: r ? "reverse" : undefined }}
+          >
+            {[...row, ...row].map((p, i) => {
+              const ghost = i >= posts.length || r > 0;
+              return (
+                <li key={`${p.id}-${i}`} aria-hidden={ghost} className={`pr-4 md:pr-5 ${(i % row.length) % 2 ? "pt-8" : ""}`}>
+                  <Link href={postHref(p) && p.network !== "house" ? postHref(p)! : "/social"} target={p.network !== "house" ? "_blank" : undefined} tabIndex={ghost ? -1 : 0} aria-label={openLabel(networkName(p.network))} className="hov-sb-card group relative block w-[180px] overflow-hidden rounded-2xl bg-[#1a1619] shadow-[0_24px_50px_-24px_rgba(0,0,0,.9)] ring-1 ring-white/10 transition-[transform,box-shadow] duration-500 hover:-translate-y-2 hover:shadow-[0_30px_60px_-20px_rgba(201,164,106,.45)] hover:ring-[#C9A46A]/60 md:w-[220px]">
+                    <div className={`relative ${p.network === "tiktok" || p.kind === "reel" ? "aspect-[9/14]" : "aspect-[4/5]"}`}>
+                      <Image src={p.image!} alt="" fill sizes="220px" loading="lazy" unoptimized={p.image!.endsWith(".gif")} className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
+                      <span className="absolute top-3 left-3 flex h-7 w-7 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur"><NetworkMark network={p.network} className="h-3.5 w-3.5" /></span>
+                      {(p.kind === "reel" || p.kind === "video" || p.kind === "gif") && <span className="absolute top-3 right-3 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[10px] text-black">▶</span>}
+                      {p.caption && <p className="absolute inset-x-0 bottom-0 line-clamp-3 translate-y-2 p-3 text-[12px] leading-snug text-white/90 opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-y-0 group-hover:opacity-100">{shortCaption(p.caption, 110)}</p>}
+                      <span aria-hidden className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-[1100ms] group-hover:translate-x-full" />
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </RibbonFx>
   );
 }
 

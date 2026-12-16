@@ -158,7 +158,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
                 <p className="mt-4 text-sm leading-relaxed text-muted">{t(`rules.${p.body}`)}</p>
               </li>
             ))}
-            <li className="hidden bg-[#0C0B0D] p-6 text-[#EDE6DA] lg:block">
+            <li className="bg-[#0C0B0D] p-6 text-[#EDE6DA]">
               <Orbits className="opacity-90" aspect="aspect-square" interactive names={bodyNames} labels={{ open: t("sky3d.open"), close: t("sky3d.close"), hint: t("sky3d.hint"), speed: t("sky3d.speed") }} />
             </li>
           </ol>

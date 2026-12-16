@@ -7,6 +7,7 @@ import { Icon, ICON_NAMES, type IconName } from "@/components/icons/Icon";
 import { SHAPE_CLIP, SPEED, SPHERE_SETS, TRIGGERS, type Trigger, type TriggerAnim } from "@/lib/dock-styles";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { DOCK_SPACING } from "@/lib/dock-spacing";
 import type { FloatDock as Dock } from "@/lib/settings";
 
 /**
@@ -34,6 +35,10 @@ export function FloatDock({ dock, labels }: { dock: Dock; labels: { top: string;
     };
   }, []);
   useEffect(() => setOpen(false), [path]);
+  // Admin preview: ?dock=open opens the fan right away.
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("dock") === "open") setTimeout(() => setOpen(true), 600);
+  }, []);
   useEffect(() => {
     if (!open) return;
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -78,11 +83,14 @@ export function FloatDock({ dock, labels }: { dock: Dock; labels: { top: string;
             {/* The spheres, on a quarter circle from the left to straight up. */}
             {items.map((it, i) => {
               // rise: a chain of planets on a gentle curve; column: straight up; arc: a quarter circle to the left.
-              const step = n > 8 ? 44 : 48;
-              let y = -(i + 1) * step - 4;
-              let x = layout === "column" ? 0 : -Math.sin(((i + 1) / (n + 1)) * Math.PI) * 30;
+              const auto = DOCK_SPACING[layout];
+              const gap = dock.gap || auto.gap;
+              const step = dock.spacing || (n > 10 ? auto.spacing - 4 : auto.spacing);
+              // Centre of the button (28) + gap + half a sphere (19), then one step per sphere.
+              let y = -(28 + gap + 19) - i * step;
+              let x = layout === "column" ? 0 : -Math.sin(((i + 1) / (n + 1)) * Math.PI) * (dock.curve || auto.curve);
               if (layout === "arc") {
-                const r = Math.max(110, n * 22);
+                const r = Math.max(110 + gap, n * (step * 0.46)) + (dock.curve || 0);
                 const a = (Math.PI / 2) * (n === 1 ? 0.5 : i / (n - 1));
                 x = -Math.sin(a) * r;
                 y = -Math.cos(a) * r;
