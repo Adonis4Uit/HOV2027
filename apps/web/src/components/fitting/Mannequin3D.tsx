@@ -132,7 +132,9 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", sc
       key.shadow.camera.top = 2.4;
       key.shadow.camera.bottom = -0.4;
       key.shadow.radius = 6;
-      key.shadow.bias = -0.0005;
+      key.shadow.bias = -0.0012;
+      // Cloth is a thin shell close over the skin: without this the shell shades itself in stripes.
+      key.shadow.normalBias = 0.035;
       const rim = new THREE.DirectionalLight(0xd9a0c8, 1.1);
       rim.position.set(2.6, 2.4, -3);
       scene.add(key, rim, new THREE.HemisphereLight(0xffffff, 0x3a2a30, 0.45));

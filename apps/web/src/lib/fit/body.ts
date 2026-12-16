@@ -62,7 +62,7 @@ export function armT(A: Arm, x: number, y: number, z: number): number {
 }
 
 /** Fill the directions nothing was measured in, then soften: rows × cols of distances. */
-function finish(r: Float32Array, rows: number, cols: number, passes = 1) {
+function finish(r: Float32Array, rows: number, cols: number, passes = 2) {
   let last = -1;
   for (let i = 0; i < rows; i++) {
     const o = i * cols;
@@ -92,6 +92,14 @@ function finish(r: Float32Array, rows: number, cols: number, passes = 1) {
     for (let j = 0; j < cols; j++) r[i * cols + j] = r[src * cols + j]!;
   }
   const t = new Float32Array(r.length);
+  // The measure is grainy (few samples per direction, a rough scanned skin): take the outer envelope, then smooth it.
+  // What is cut on these rings must lie outside the skin, and cloth is smoother than what it covers.
+  for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+    let v = 0;
+    for (let a = -1; a <= 1; a++) { const ii = Math.min(rows - 1, Math.max(0, i + a)) * cols; v = Math.max(v, r[ii + ((j + cols - 1) % cols)]!, r[ii + j]!, r[ii + ((j + 1) % cols)]!); }
+    t[i * cols + j] = v;
+  }
+  r.set(t);
   for (let p = 0; p < passes; p++) {
     for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) t[i * cols + j] = (r[i * cols + ((j + cols - 1) % cols)]! + 2 * r[i * cols + j]! + r[i * cols + ((j + 1) % cols)]!) / 4;
     for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) r[i * cols + j] = (t[Math.max(0, i - 1) * cols + j]! + 2 * t[i * cols + j]! + t[Math.min(rows - 1, i + 1) * cols + j]!) / 4;
@@ -240,7 +248,7 @@ export function readBody(src: ArrayLike<number>, idx: ArrayLike<number> | null, 
     let lastX = 0, lastZ = 0;
     for (let i = 0; i < rows; i++) { if (cnt[i]! > 0) { lastX = R.cx[i]! / cnt[i]!; lastZ = R.cz[i]! / cnt[i]!; } R.cx[i] = centreX ? 0 : lastX; R.cz[i] = lastZ; }
     for (let i = rows - 2; i >= 0; i--) if (!(cnt[i]! > 0)) { R.cx[i] = R.cx[i + 1]!; R.cz[i] = R.cz[i + 1]!; }
-    soften(R.cx, 3); soften(R.cz, 3);
+    soften(R.cx, 14); soften(R.cz, 14);
     for (let s = 0; s < S; s++) {
       if (!use(s)) continue;
       const i = rowOf(sy[s]!);
@@ -256,6 +264,7 @@ export function readBody(src: ArrayLike<number>, idx: ArrayLike<number> | null, 
   const col = rings(crotch - 0.03, H, 72, (s) => sp[s] === 0, false);
   const hull = rings(0, crotch + 0.03, 72, (s) => sp[s]! >= 4 || (sp[s] === 0 && sy[s]! < crotch + 0.04), true);
   for (let i = 0; i < hull.rows; i++) hull.r.set(convexRing(hull.r.subarray(i * hull.cols, (i + 1) * hull.cols), hull.cols), i * hull.cols);
+  { const t = new Float32Array(hull.r.length); for (let p = 0; p < 2; p++) { for (let i = 0; i < hull.rows; i++) for (let j = 0; j < hull.cols; j++) t[i * hull.cols + j] = (hull.r[Math.max(0, i - 1) * hull.cols + j]! + 2 * hull.r[i * hull.cols + j]! + hull.r[Math.min(hull.rows - 1, i + 1) * hull.cols + j]!) / 4; hull.r.set(t); } }
   const legs: [Rings, Rings] = [rings(0, crotch + 0.02, 40, (s) => sp[s] === 4 || (sp[s] === 0 && sx[s]! > 0.012 * H && sy[s]! < crotch + 0.03), false), rings(0, crotch + 0.02, 40, (s) => sp[s] === 5 || (sp[s] === 0 && sx[s]! < -0.012 * H && sy[s]! < crotch + 0.03), false)];
   // The ankle: where the leg is thinnest above the foot.
   const meanR = (R: Rings, i: number) => { let a = 0; for (let j = 0; j < R.cols; j++) a += R.r[i * R.cols + j]!; return a / R.cols; };
@@ -310,7 +319,7 @@ export function readBody(src: ArrayLike<number>, idx: ArrayLike<number> | null, 
   // The feet: rings from heel to toe (for shoes).
   const foot = (side: number): Foot => {
     let z0 = Infinity, z1 = -Infinity;
-    const top = ankle + 0.03;
+    const top = Math.min(ankle, 0.05 * H);
     for (let s = 0; s < S; s++) if (sp[s] === 4 + side && sy[s]! < top) { if (sz[s]! < z0) z0 = sz[s]!; if (sz[s]! > z1) z1 = sz[s]!; }
     const rows = 30, cols = 28;
     if (!(z1 > z0)) { z0 = -0.06; z1 = 0.16; }
@@ -320,7 +329,7 @@ export function readBody(src: ArrayLike<number>, idx: ArrayLike<number> | null, 
     for (let s = 0; s < S; s++) if (sp[s] === 4 + side && sy[s]! < top) { const i = Math.round((sz[s]! - z0) / dz); F.cx[i] = F.cx[i]! + sx[s]!; F.cy[i] = F.cy[i]! + sy[s]!; cnt[i] = cnt[i]! + 1; }
     let lx = (side ? -1 : 1) * 0.05 * H, ly = 0.02 * H;
     for (let i = 0; i < rows; i++) { if (cnt[i]! > 0) { lx = F.cx[i]! / cnt[i]!; ly = F.cy[i]! / cnt[i]!; } F.cx[i] = lx; F.cy[i] = ly; }
-    soften(F.cx, 2); soften(F.cy, 2);
+    soften(F.cx, 5); soften(F.cy, 5);
     for (let s = 0; s < S; s++) if (sp[s] === 4 + side && sy[s]! < top) {
       const i = Math.round((sz[s]! - z0) / dz), dx = sx[s]! - F.cx[i]!, dy = sy[s]! - F.cy[i]!;
       let j = Math.round((Math.atan2(dx, -dy) / TAU) * cols) % cols;
@@ -329,6 +338,9 @@ export function readBody(src: ArrayLike<number>, idx: ArrayLike<number> | null, 
       if (rr > F.r[i * cols + j]!) F.r[i * cols + j] = rr;
     }
     finish(F.r, rows, cols);
+    // A shoe is cut on this: every section convex, and smooth from heel to toe.
+    for (let i = 0; i < rows; i++) F.r.set(convexRing(F.r.subarray(i * cols, (i + 1) * cols), cols), i * cols);
+    { const t = new Float32Array(F.r.length); for (let p = 0; p < 2; p++) { for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) t[i * cols + j] = (F.r[Math.max(0, i - 1) * cols + j]! + 2 * F.r[i * cols + j]! + F.r[Math.min(rows - 1, i + 1) * cols + j]!) / 4; F.r.set(t); } }
     return F;
   };
   const feet: [Foot, Foot] = [foot(0), foot(1)];
