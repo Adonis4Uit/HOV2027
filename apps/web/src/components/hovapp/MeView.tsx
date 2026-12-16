@@ -9,11 +9,12 @@ import { SKIN_SWATCH } from "@/lib/app-skins";
 import { useAppConfig } from "./AppConfig";
 import { AppWallet, type PayInfo, type WalletPlans } from "./AppWallet";
 import { useMyChart } from "./useMyChart";
+import { PassportsBlock } from "./PassportsBlock";
 
 type Reading = { kind: string; price: string };
 
 /** HOV app › Me: your profile and sky, Premium, credit packs, the paid readings, language and the boutique. */
-export function MeView({ plans, readings, pay }: { plans: WalletPlans; readings: Reading[]; pay: PayInfo }) {
+export function MeView({ plans, readings, pay, moonSign }: { plans: WalletPlans; readings: Reading[]; pay: PayInfo; moonSign: Sign }) {
   const t = useTranslations("HovApp.me");
   const tr = useTranslations("Readings");
   const ts = useTranslations("Signs");
@@ -57,6 +58,21 @@ export function MeView({ plans, readings, pay }: { plans: WalletPlans; readings:
           )}
         </div>
       </section>
+
+      <PassportsBlock moonSign={moonSign} />
+
+      {profile?.role === "admin" && (
+        <Link href="/hovapp/admin" className="flex items-center justify-between gap-4 rounded-3xl border border-[color:var(--app-gold)]/40 bg-[color:var(--app-gold)]/10 p-5 transition-colors hover:border-[color:var(--app-gold)]">
+          <span className="flex min-w-0 items-center gap-3">
+            <Icon name="shield" className="h-5 w-5 shrink-0 text-[color:var(--app-glow)]" />
+            <span className="min-w-0">
+              <span className="block font-display text-xl leading-tight">{t("adminTitle")}</span>
+              <span className="block text-xs text-[color:var(--app-ink)]/65">{t("adminText")}</span>
+            </span>
+          </span>
+          <span aria-hidden>→</span>
+        </Link>
+      )}
 
       <AppWallet plans={plans} pay={pay} />
 

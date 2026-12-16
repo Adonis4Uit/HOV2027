@@ -3536,7 +3536,9 @@
         "cobalt": "Czerń kobaltowa",
         "garnet": "Granat",
         "pearl": "Czarna perła"
-      }
+      },
+      "adminTitle": "Panel administratora HOV APP",
+      "adminText": "Wygląd, skórki, skaner i wszystkie teksty aplikacji, zsynchronizowane ze stroną."
     },
     "bannerEyebrow": "Aplikacja HOV",
     "bannerTitle": "Twoja Wenus, twoje karty, twoja szafa. W jednym miejscu.",

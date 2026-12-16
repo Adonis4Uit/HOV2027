@@ -45,10 +45,34 @@ export const SKINS: Skin[] = [
     light: { bg: "#F5EFE4", surface: "#EADFCF", ink: "#1E0E12", muted: "#6E5A55", hairline: "#DCCBB6", gold: "#9A2F45", plum: "#6E2340", celeste: "#A7A1B8", rose: "#C98C8C" },
     dark: { bg: "#12070A", surface: "#1F0F14", ink: "#F2E4D8", muted: "#A48E8A", hairline: "#3A1F27", gold: "#D9A066", plum: "#7A2442", celeste: "#A7A1B8", rose: "#C98C8C" },
   },
+  {
+    id: "cobalt",
+    name: { pl: "Kobaltowa czerń", en: "Cobalt black", it: "Nero cobalto" },
+    light: { bg: "#F2F3F7", surface: "#E3E6EE", ink: "#0B1020", muted: "#596079", hairline: "#CDD2DF", gold: "#2C4BB8", plum: "#1B2A66", celeste: "#7C9BE8", rose: "#C9A3B5" },
+    dark: { bg: "#05070D", surface: "#0E1322", ink: "#E8ECF6", muted: "#8C94AE", hairline: "#1E2740", gold: "#6E8FFF", plum: "#22337A", celeste: "#7C9BE8", rose: "#C9A3B5" },
+  },
+  {
+    id: "nocturne",
+    name: { pl: "Nokturn Wenus", en: "Venus nocturne", it: "Notturno di Venere" },
+    light: { bg: "#F3F0F7", surface: "#E6E0EE", ink: "#17122A", muted: "#675F7A", hairline: "#D5CDE2", gold: "#9A7BC8", plum: "#4A3470", celeste: "#9FB3E0", rose: "#D7A7C0" },
+    dark: { bg: "#0A0814", surface: "#151125", ink: "#EEE8F6", muted: "#9C93B0", hairline: "#2A2342", gold: "#C9B2F2", plum: "#4A3470", celeste: "#9FB3E0", rose: "#D7A7C0" },
+  },
+  {
+    id: "terracotta",
+    name: { pl: "Piasek i terakota", en: "Sand & terracotta", it: "Sabbia e terracotta" },
+    light: { bg: "#F6EFE6", surface: "#EDDFCF", ink: "#24160E", muted: "#7A6656", hairline: "#E0CDB8", gold: "#B4582E", plum: "#6B3A26", celeste: "#9DB2B0", rose: "#D9A38A" },
+    dark: { bg: "#120B07", surface: "#21150E", ink: "#F3E7DA", muted: "#AA968A", hairline: "#3B2A1F", gold: "#E28A5C", plum: "#7A3E28", celeste: "#9DB2B0", rose: "#D9A38A" },
+  },
 ];
 
-export type SiteTheme = { skin: string; light: Partial<Palette>; dark: Partial<Palette>; mode: "light" | "dark" };
-export const THEME_DEFAULT: SiteTheme = { skin: "venus", light: {}, dark: {}, mode: "light" };
+/** Site effects (Admin › Theme Site › Effects). Default = the look the site had from the start. */
+export const NAV_FX = ["orb", "curtain", "stars", "none"] as const;
+export const CURSOR_FX = ["off", "stars", "hearts"] as const;
+export type SiteFx = { nav: (typeof NAV_FX)[number]; cursor: (typeof CURSOR_FX)[number] };
+export const FX_DEFAULT: SiteFx = { nav: "orb", cursor: "off" };
+
+export type SiteTheme = { skin: string; light: Partial<Palette>; dark: Partial<Palette>; mode: "light" | "dark"; fx: SiteFx };
+export const THEME_DEFAULT: SiteTheme = { skin: "venus", light: {}, dark: {}, mode: "light", fx: FX_DEFAULT };
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const clean = (o: unknown): Partial<Palette> =>
@@ -56,7 +80,9 @@ const clean = (o: unknown): Partial<Palette> =>
 
 export function normalizeTheme(v: unknown): SiteTheme {
   const o = (v ?? {}) as Record<string, unknown>;
-  return { skin: SKINS.some((s) => s.id === o.skin) ? (o.skin as string) : "venus", light: clean(o.light), dark: clean(o.dark), mode: o.mode === "dark" ? "dark" : "light" };
+  const f = (o.fx ?? {}) as Record<string, unknown>;
+  const fx: SiteFx = { nav: NAV_FX.find((x) => x === f.nav) ?? FX_DEFAULT.nav, cursor: CURSOR_FX.find((x) => x === f.cursor) ?? FX_DEFAULT.cursor };
+  return { skin: SKINS.some((s) => s.id === o.skin) ? (o.skin as string) : "venus", light: clean(o.light), dark: clean(o.dark), mode: o.mode === "dark" ? "dark" : "light", fx };
 }
 
 /** The palettes actually worn: the skin, then the owner's overrides. */

@@ -3536,7 +3536,9 @@
         "cobalt": "Nero cobalto",
         "garnet": "Granato",
         "pearl": "Perla nera"
-      }
+      },
+      "adminTitle": "Pannello admin HOV APP",
+      "adminText": "Aspetto, skin, scanner e tutti i testi dell'app, sincronizzati con il sito."
     },
     "bannerEyebrow": "L'app HOV",
     "bannerTitle": "La tua Venere, le tue carte, il tuo guardaroba. In un posto solo.",

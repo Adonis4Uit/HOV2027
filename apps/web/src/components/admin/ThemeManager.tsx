@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { setSetting } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
-import { SKINS, THEME_TOKENS, themePalettes, type Palette, type SiteTheme, type ThemeToken } from "@/lib/site-themes";
+import { CURSOR_FX, FX_DEFAULT, NAV_FX, SKINS, THEME_TOKENS, themePalettes, type Palette, type SiteFx, type SiteTheme, type ThemeToken } from "@/lib/site-themes";
 import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card } from "./ui";
 
@@ -15,6 +15,18 @@ const L = {
     tokens: { bg: "Background", surface: "Surface", ink: "Text", muted: "Secondary text", hairline: "Lines", gold: "Accent (gold)", plum: "Second accent", celeste: "Celeste", rose: "Rose" } },
   pl: { skins: "Skórki", custom: "Własne kolory", light: "Tryb jasny", dark: "Tryb ciemny", mode: "Domyślny tryb dla nowych odwiedzających", save: "Zapisz motyw", reset: "Usuń zmiany", saved: "Motyw zapisany", note: "Własne kolory wygrywają ze skórką. Części o stałych kolorach (zdjęcia, ciemne nagłówki) zostają bez zmian.",
     tokens: { bg: "Tło", surface: "Powierzchnia", ink: "Tekst", muted: "Tekst drugorzędny", hairline: "Linie", gold: "Akcent (złoto)", plum: "Drugi akcent", celeste: "Błękit", rose: "Róż" } },
+};
+
+const FX = {
+  it: { title: "Effetti", lead: "Come cambiano le pagine e cosa succede passando il mouse sulle schede. Il predefinito è l'aspetto di partenza.", nav: "Passaggio tra le pagine", cursor: "Scintille sulle schede (solo mouse)", save: "Salva gli effetti", reset: "Torna all'originale", def: "predefinito",
+    navs: { orb: ["Sfera di Venere", "Il velo con la sfera dorata (com'era)"], curtain: ["Sipario di velluto", "Due tende bordeaux si chiudono e si riaprono"], stars: ["Pioggia di stelle", "Stelle che si aprono dal simbolo di Venere"], none: ["Nessuno", "Solo la linea dorata in alto"] },
+    cursors: { off: ["Spente", "Nessuna scintilla (com'era)"], stars: ["Stelle", "Piccole stelle dorate"], hearts: ["Cuori", "Cuori e stelle"] } },
+  en: { title: "Effects", lead: "How pages change and what happens when the mouse moves over cards. The default is the original look.", nav: "Page change", cursor: "Sparkles on cards (mouse only)", save: "Save the effects", reset: "Back to the original", def: "default",
+    navs: { orb: ["Venus orb", "The veil with the golden orb (as before)"], curtain: ["Velvet curtain", "Two bordeaux curtains close and open again"], stars: ["Star shower", "Stars bursting from the Venus sign"], none: ["None", "Only the golden line at the top"] },
+    cursors: { off: ["Off", "No sparkles (as before)"], stars: ["Stars", "Small golden stars"], hearts: ["Hearts", "Hearts and stars"] } },
+  pl: { title: "Efekty", lead: "Jak zmieniają się strony i co dzieje się, gdy mysz przesuwa się nad kartami. Domyślny jest wygląd początkowy.", nav: "Zmiana strony", cursor: "Iskry na kartach (tylko mysz)", save: "Zapisz efekty", reset: "Przywróć oryginał", def: "domyślne",
+    navs: { orb: ["Kula Wenus", "Zasłona ze złotą kulą (jak dotąd)"], curtain: ["Aksamitna kurtyna", "Dwie bordowe kotary zasuwają się i rozsuwają"], stars: ["Deszcz gwiazd", "Gwiazdy wychodzące ze znaku Wenus"], none: ["Brak", "Tylko złota linia u góry"] },
+    cursors: { off: ["Wyłączone", "Bez iskier (jak dotąd)"], stars: ["Gwiazdy", "Małe złote gwiazdki"], hearts: ["Serca", "Serca i gwiazdy"] } },
 };
 
 function Preview({ p }: { p: Palette }) {
@@ -37,11 +49,14 @@ function Preview({ p }: { p: Palette }) {
 export function ThemeManager({ initial }: { initial: SiteTheme }) {
   const loc = useLocale();
   const t = L[(loc in L ? loc : "en") as keyof typeof L];
+  const f = FX[(loc in FX ? loc : "en") as keyof typeof FX];
   const [theme, setTheme] = useState<SiteTheme>(initial);
   const [pending, start] = useTransition();
   const toast = useToast();
   const router = useRouter();
   const p = themePalettes(theme);
+  const fx = theme.fx ?? FX_DEFAULT;
+  const setFx = (v: Partial<SiteFx>) => setTheme((x) => ({ ...x, fx: { ...(x.fx ?? FX_DEFAULT), ...v } }));
   const setColour = (mode: "light" | "dark", k: ThemeToken, v: string) => setTheme((x) => ({ ...x, [mode]: { ...x[mode], [k]: v } }));
   const save = (v: SiteTheme) => start(async () => {
     try {
@@ -92,6 +107,32 @@ export function ThemeManager({ initial }: { initial: SiteTheme }) {
         <div className="mt-6 flex flex-wrap gap-3">
           <button type="button" disabled={pending} className={btnPrimary} onClick={() => save(theme)}>{t.save}</button>
           <button type="button" disabled={pending} className={btnGhost} onClick={() => { const v = { ...theme, light: {}, dark: {} }; setTheme(v); save(v); }}>{t.reset}</button>
+        </div>
+      </Card>
+
+      <Card title={f.title}>
+        <p className="mb-5 max-w-3xl text-xs text-black/55 dark:text-white/55">{f.lead}</p>
+        <p className="mb-2 text-sm font-medium">{f.nav}</p>
+        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+          {NAV_FX.map((k) => (
+            <button key={k} type="button" onClick={() => setFx({ nav: k })} className={cn("min-w-0 rounded-xl border p-3 text-left transition", fx.nav === k ? "border-[#C6A15B] bg-[#C6A15B]/10 ring-1 ring-[#C6A15B]" : "border-black/10 hover:border-black/30 dark:border-white/10")}>
+              <span className="block text-sm font-medium">{f.navs[k][0]}{k === FX_DEFAULT.nav && <span className="ml-1.5 text-[10px] tracking-wide text-black/45 uppercase dark:text-white/45">· {f.def}</span>}</span>
+              <span className="mt-1 block text-xs leading-snug text-black/55 dark:text-white/55">{f.navs[k][1]}</span>
+            </button>
+          ))}
+        </div>
+        <p className="mt-6 mb-2 text-sm font-medium">{f.cursor}</p>
+        <div className="grid gap-2 sm:grid-cols-3">
+          {CURSOR_FX.map((k) => (
+            <button key={k} type="button" onClick={() => setFx({ cursor: k })} className={cn("min-w-0 rounded-xl border p-3 text-left transition", fx.cursor === k ? "border-[#C6A15B] bg-[#C6A15B]/10 ring-1 ring-[#C6A15B]" : "border-black/10 hover:border-black/30 dark:border-white/10")}>
+              <span className="block text-sm font-medium">{f.cursors[k][0]}{k === FX_DEFAULT.cursor && <span className="ml-1.5 text-[10px] tracking-wide text-black/45 uppercase dark:text-white/45">· {f.def}</span>}</span>
+              <span className="mt-1 block text-xs leading-snug text-black/55 dark:text-white/55">{f.cursors[k][1]}</span>
+            </button>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <button type="button" disabled={pending} className={btnPrimary} onClick={() => save(theme)}>{f.save}</button>
+          <button type="button" disabled={pending} className={btnGhost} onClick={() => { const v = { ...theme, fx: FX_DEFAULT }; setTheme(v); save(v); }}>{f.reset}</button>
         </div>
       </Card>
     </div>

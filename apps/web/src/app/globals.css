@@ -277,6 +277,27 @@ html[data-bottombar] .hov-dock { bottom: calc(5rem + env(safe-area-inset-bottom)
 .hov-veil__orb { position: relative; width: 6rem; height: 6rem; transform: scale(.86); opacity: 0; transition: transform .45s var(--hov-ease), opacity .3s; }
 .hov-veil[data-on] .hov-veil__orb { transform: scale(1); opacity: 1; transition-delay: .06s; }
 @media (prefers-reduced-motion: reduce) { .hov-veil, .hov-veil__orb { transition: none; } }
+/* ——— Site effects (Admin › Theme Site › Effects). Default stays the orb veil. ——— */
+.hov-curtain { position: fixed; inset: 0; z-index: 44; pointer-events: none; overflow: hidden; visibility: hidden; transition: visibility 0s .62s; }
+.hov-curtain[data-on] { visibility: visible; transition: visibility 0s; }
+.hov-curtain__side { position: absolute; top: 0; bottom: 0; width: 51%; background:
+  repeating-linear-gradient(90deg, rgba(0,0,0,.34) 0 3%, rgba(255,255,255,.06) 4.5%, rgba(0,0,0,.28) 7%, rgba(0,0,0,.08) 9%),
+  linear-gradient(180deg, #5a0f22, #3b0716 55%, #24040d); box-shadow: inset 0 -40px 60px rgba(0,0,0,.45); transition: transform .58s cubic-bezier(.7,0,.25,1); }
+.hov-curtain__side--l { left: 0; transform: translateX(-102%); border-right: 2px solid rgba(201,164,106,.55); }
+.hov-curtain__side--r { right: 0; transform: translateX(102%); border-left: 2px solid rgba(201,164,106,.55); }
+.hov-curtain[data-on] .hov-curtain__side { transform: none; transition-duration: .42s; }
+.hov-curtain__valance { position: absolute; inset: 0 0 auto; height: 3.25rem; transform: translateY(-110%); background: radial-gradient(circle at 50% 0, transparent 62%, rgba(0,0,0,.25) 64%) 0 100% / 3rem 1.4rem repeat-x, linear-gradient(180deg, #6b1429, #420a1a); border-bottom: 2px solid #c9a46a; transition: transform .5s ease .05s; }
+.hov-curtain[data-on] .hov-curtain__valance { transform: none; transition-delay: 0s; }
+.hov-curtain__mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-family: var(--font-display, serif); font-size: 2.6rem; color: #e3c98f; opacity: 0; transition: opacity .2s; text-shadow: 0 0 18px rgba(227,201,143,.6); }
+.hov-curtain[data-on] .hov-curtain__mark { opacity: 1; transition-delay: .3s; }
+.hov-veil--stars { flex-direction: column; }
+@keyframes hov-veil-star { 0% { opacity: 0; transform: rotate(var(--a)) translateY(0) scale(.4); } 40% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-4.5rem) scale(1); } }
+.hov-veil__star { position: absolute; left: 50%; top: 50%; margin: -.6rem 0 0 -.4rem; color: var(--color-gold); font-size: .9rem; opacity: 0; }
+.hov-veil--stars[data-on] .hov-veil__star { animation: hov-veil-star 1s ease-out var(--d) infinite; }
+.hov-sparkles { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
+@keyframes hov-sparkle { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--s)) rotate(40deg); } }
+.hov-sparkles > span { position: absolute; color: var(--color-gold); font-size: 13px; text-shadow: 0 0 8px rgba(201,164,106,.7); animation: hov-sparkle .85s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { .hov-curtain__side, .hov-curtain__valance { transition: none; } .hov-veil__star { animation: none !important; } }
 /* The bottom bar is its own layer: it never moves or blinks while pages change under it. */
 .hov-bottombar { transform: translateZ(0); contain: layout paint; }
 

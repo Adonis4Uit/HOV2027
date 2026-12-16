@@ -6,6 +6,7 @@ import { BottomBar } from "@/components/layout/BottomBar";
 import { ServiceWorker } from "@/components/layout/InstallApp";
 import { MaintenanceGate } from "@/components/layout/MaintenanceGate";
 import { NavMotion } from "@/components/layout/NavMotion";
+import { CardCursor } from "@/components/layout/CardCursor";
 import { ScrollHints } from "@/components/layout/ScrollHints";
 import { FloatDock } from "@/components/layout/FloatDock";
 import { InstallPrompt } from "@/components/layout/InstallPrompt";
@@ -81,7 +82,8 @@ export default async function SiteLayout({ children, params }: { children: React
       )}
       <Tracker locale={locale} />
       <SmoothScroll />
-      <NavMotion />
+      <NavMotion fx={settings.siteTheme.fx.nav} />
+      <CardCursor kind={settings.siteTheme.fx.cursor} />
       <ScrollHints />
       <Intro />
       <MotionRoot viewLabel={t("view")} />

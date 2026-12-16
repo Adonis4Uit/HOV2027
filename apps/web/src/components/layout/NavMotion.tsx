@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import type { SiteFx } from "@/lib/site-themes";
 
 const MIN_VEIL = 480;
 const strip = (p: string) => {
@@ -19,7 +20,7 @@ const strip = (p: string) => {
  *    browser back comes from the left). Direction goes on <html data-navdir>, read by `.hov-page`.
  * Quick repeated taps only move the target: the veil lifts once, on the last page asked for.
  */
-export function NavMotion() {
+export function NavMotion({ fx = "orb" }: { fx?: SiteFx["nav"] }) {
   const path = usePathname();
   const [state, setState] = useState<"idle" | "on" | "done">("idle");
   const [veil, setVeil] = useState(false);
@@ -105,14 +106,31 @@ export function NavMotion() {
   return (
     <>
       <div aria-hidden className="hov-navline" data-state={state} />
-      <div aria-hidden className="hov-veil" data-on={veil ? "1" : undefined}>
-        <div className="hov-veil__orb">
-          <span className="absolute inset-0 animate-[hov-spin_2.4s_linear_infinite] rounded-full border border-dashed border-gold/50" />
-          <span className="absolute inset-3 animate-[hov-spin_5s_linear_infinite_reverse] rounded-full border border-hairline" />
-          <span className="absolute top-0 left-1/2 -mt-1 -ml-1 h-2 w-2 animate-[hov-spin_2.4s_linear_infinite] rounded-full bg-gold [transform-origin:4px_52px]" />
-          <span className="absolute inset-0 flex items-center justify-center font-display text-3xl text-gold">♀</span>
+      {fx === "curtain" ? (
+        /* Velvet curtains close over the old page and open on the new one (Admin › Theme Site › Effects). */
+        <div aria-hidden className="hov-curtain" data-on={veil ? "1" : undefined}>
+          <span className="hov-curtain__side hov-curtain__side--l" />
+          <span className="hov-curtain__side hov-curtain__side--r" />
+          <span className="hov-curtain__valance" />
+          <span className="hov-curtain__mark">♀</span>
         </div>
-      </div>
+      ) : fx === "stars" ? (
+        <div aria-hidden className="hov-veil hov-veil--stars" data-on={veil ? "1" : undefined}>
+          {Array.from({ length: 14 }, (_, i) => (
+            <span key={i} className="hov-veil__star" style={{ ["--a" as string]: `${(i * 360) / 14}deg`, ["--d" as string]: `${(i % 4) * 0.08}s` }}>✦</span>
+          ))}
+          <span className="font-display text-4xl text-gold">♀</span>
+        </div>
+      ) : fx === "orb" ? (
+        <div aria-hidden className="hov-veil" data-on={veil ? "1" : undefined}>
+          <div className="hov-veil__orb">
+            <span className="absolute inset-0 animate-[hov-spin_2.4s_linear_infinite] rounded-full border border-dashed border-gold/50" />
+            <span className="absolute inset-3 animate-[hov-spin_5s_linear_infinite_reverse] rounded-full border border-hairline" />
+            <span className="absolute top-0 left-1/2 -mt-1 -ml-1 h-2 w-2 animate-[hov-spin_2.4s_linear_infinite] rounded-full bg-gold [transform-origin:4px_52px]" />
+            <span className="absolute inset-0 flex items-center justify-center font-display text-3xl text-gold">♀</span>
+          </div>
+        </div>
+      ) : null}
     </>
   );
 }
