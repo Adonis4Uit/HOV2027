@@ -21,12 +21,18 @@ export default async function AdminOverview({ params }: { params: Promise<{ loca
   const { supabase, profile, d, allowed } = await getAdmin();
   const ts = await getTranslations("Signs");
   const fmt = await getFormatter();
-  const [{ data: s }, { data: recent }, settings] = await Promise.all([
+  const since7 = new Date(Date.now() - 6 * 864e5).toISOString().slice(0, 10);
+  const [{ data: s }, { data: recent }, settings, { data: hits }] = await Promise.all([
     supabase.rpc("admin_stats"),
     supabase.from("orders").select("id, number, email, status, total, currency, created_at").order("created_at", { ascending: false }).limit(6),
     getSettings(),
+    allowed("stats") ? supabase.from("site_stats").select("day, kind, n").in("kind", ["view", "visit"]).gte("day", since7) : Promise.resolve({ data: [] as { day: string; kind: string; n: number }[] }),
   ]);
   const st = (s ?? {}) as Stats;
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const hv = (hits ?? []) as { day: string; kind: string; n: number }[];
+  const cnt = (kind: string, today?: boolean) => hv.filter((h) => h.kind === kind && (!today || h.day === todayKey)).reduce((a, h) => a + h.n, 0);
+  const VIS = { pl: ["Odwiedziny dziś", "wyświetleń", "w 7 dni"], en: ["Visitors today", "page views", "in 7 days"], it: ["Visitatori oggi", "visualizzazioni", "in 7 giorni"] }[locale as "pl"] ?? ["Visitors today", "page views", "in 7 days"];
   const pln = (n: number) => fmt.number(Number(n ?? 0), { style: "currency", currency: "PLN", maximumFractionDigits: 0 });
   const o = d.overview;
   const venusMax = Math.max(1, ...Object.values(st.venus ?? {}));
@@ -37,6 +43,7 @@ export default async function AdminOverview({ params }: { params: Promise<{ loca
     { label: o.users, value: String(st.users ?? 0), sub: `+${st.users_30 ?? 0} ${o.users30}`, href: "/admin/users", icon: "users" },
     { label: o.products, value: String(st.products_available ?? 0), sub: `${o.available} · ${st.products_reserved ?? 0} ${o.reserved} · ${st.products_sold ?? 0} ${o.sold}`, href: "/admin/products", icon: "shop" },
     { label: o.newsletter, value: String(st.newsletter ?? 0), sub: `${o.articles}: ${st.articles_published ?? 0}`, href: "/admin/newsletter", icon: "mail" },
+    ...(allowed("stats") ? [{ label: VIS[0]!, value: String(cnt("visit", true)), sub: `${cnt("view", true)} ${VIS[1]} · ${cnt("visit")} / ${cnt("view")} ${VIS[2]}`, href: "/admin/stats", icon: "eye" as const }] : []),
   ];
   return (
     <>

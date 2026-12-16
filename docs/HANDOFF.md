@@ -740,3 +740,55 @@ other account.
 - Build of 49484ca (all of session 13) completed and published; not yet clicked through on the live site.
 - Ideas still not built: 15 runway archive (licensed pictures), 17 video lookbook (credits: propose first), 20 the Zine.
 - The "round of ~20 new things per section". Not seen on the live site yet: bells, admin notifications page, icon sets.
+
+
+## Session 14 (2026-12-16 afternoon, first account; commits fec3f4c → e4ed438 and after, all pushed)
+The owner put the **3D mannequin on pause** ("mettiamo in pausa manichino 3D"): do not work on `lib/fit/*`,
+`components/fitting/*`, `lib/tryon*.ts`, `lib/packshot.ts` until he asks again. 3D models from packshots: also paused.
+
+### Done
+- **Packshot cloth** (fec3f4c, last mannequin change): `fabricOf` in `lib/packshot.ts` picks the cloth square on clean
+  cloth (uneven studio paper as a slope from 4 corners, shadows and seams left out).
+- **Zine (idea 20)**: `lib/zine.ts` (types, 9 page kinds, `ZINE_DEFAULT` = Issue No. 1 in pl/en/it), `lib/zine-server.ts`
+  (`getZine`, settings key `zine`), `components/zine/ZineReader.tsx` (spreads ≥1024 px, swipe, keys, page strip, print,
+  share, full screen, listen with speechSynthesis, zodiac glyphs), `ZineBand.tsx`; pages `/zine`, `/zine/[slug]`;
+  section `zine` + home block `zine`; Journal band, Extra card, footer link. **Admin › Zine** (`ZineManager.tsx`, editors
+  may save: policy "settings: editor writes zine").
+- **Your data** (account › Settings): `components/account/MyData.tsx` (download all own data as JSON, requests to correct
+  or delete). Table `privacy_requests` (RLS, max 3 open, admin event), admin card `PrivacyRequests.tsx` in /admin/users,
+  `admin_todo` counts them.
+- **SEO**: `app/sitemap.ts` (every public page × pl/en/it with alternates; sections switched off, /account and shop
+  pages when the shop is off are left out; signs, readings, pieces, articles, zine issues) and `app/robots.ts`.
+  `lib/seo.ts` + `lib/seo-server.ts` (settings key `seo`: title, description, keywords per language, preview picture,
+  X account, profiles `sameAs`, structured data on/off, noindex). `(site)/layout.tsx` `generateMetadata` (metadataBase,
+  Open Graph, X card) + JSON-LD Organization/WebSite (search action); Product JSON-LD + preview picture on
+  `/shop/[slug]`; Article JSON-LD on `/journal/[slug]`; FAQPage on `/help`. Component `components/seo/JsonLd.tsx`.
+  next-intl already sends hreflang `Link` headers.
+- **Admin › Site map & SEO** (`/admin/sitemap`, admin only): `SeoEditor.tsx` (with a Google preview) + `SiteMap.tsx`
+  (every public page: switch, open in pl/en/it, links to its Texts namespace, Pictures and its admin pages). When a page
+  is added, add a row to `PAGES` in `SiteMap.tsx`.
+- **Help centre** `/help`: `lib/help.ts` (`HELP_DEFAULT`: 6 groups, 17 questions in 3 languages), `lib/help-server.ts`
+  (settings key `help`), `components/help/HelpCentre.tsx` (search with highlights, group chips, answers that open,
+  "#id" links, "did this help" kept in the browser, contact box). Section `help`. **Admin › Help centre**
+  (`HelpManager.tsx`; editors and moderators may save: policy "settings: staff writes help").
+- **Reading comfort**: footer button (section `comfort`) → `components/layout/Comfort.tsx` (text size 4 steps, contrast,
+  calm motion, plainer font, underlined links, line spacing; localStorage `hov.comfort`). Applied before paint by a script
+  in `app/[locale]/layout.tsx`; calm motion also answers `prefers-reduced-motion` to every script. CSS at the end of
+  `globals.css` (`html[data-text|data-contrast|data-calm|data-readable|data-links|data-spacing]`).
+- **Salon alerts**: triggers `notify_salon_dm` (kind `message`, href `/account/messages?to=<handle>`),
+  `notify_salon_wall` (kind `wall`), `notify_salon_like` (kind `like`); one unread alert per page. Kinds added to
+  Admin › Notifications, account settings and the bell.
+- **Admin quick search** `AdminCommand.tsx`: Ctrl/⌘ K or the bar above every admin page (sections, pieces, people,
+  orders by number or e-mail, articles, public pages).
+- **Orders in the account**: progress steps, tracking link (parcelsapp), help and an e-mail about the order.
+- **Statistics without cookies**: table `site_stats(day, kind view|visit|path|ref|dev|lang|search, key, n)` (staff
+  read only), rpc `track_hit` / `track_search` (no IP, no id, daily totals only; off with settings key `analytics`
+  `{enabled:false}`). `components/layout/Tracker.tsx` in the site layout (skips bots and Do Not Track), search terms
+  from `SearchPalette`. **Admin › Statistics** (`/admin/stats`, roles editor/shop_manager/admin) + a visitors tile in
+  the overview.
+
+### Open
+- Check on the live site with an admin login: /admin/sitemap, /admin/help, /admin/stats, Ctrl K, Zine editor.
+- Live check that `site_stats` fills (the anon rpc was granted; first rows appear after a real visit).
+- Still possible: the round of new things per section (the site is already very full: check gaps page by page),
+  ideas 15 (runway archive, licensed pictures) and 17 (video lookbook, credits: propose first).

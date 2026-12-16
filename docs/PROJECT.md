@@ -104,3 +104,10 @@ Storage: public bucket `media` (staff upload/update/delete).
 - `lib/tryon.ts`: `GARMENT_FINISHES`, `GARMENT_PATTERNS`, `Garment.cut`, `Garment.pattern`; labels in `lib/tryon-labels.ts`.
 - `lib/venus-wear.ts` (verdict, score, look per sign) + `components/fitting/VenusAdvice.tsx`.
 
+
+## Session 14 additions
+- Settings keys: `zine`, `seo`, `help`, `analytics` (`{enabled}`); sections `zine`, `help`, `comfort`.
+- Tables: `privacy_requests`, `site_stats` (cookieless daily counters, rpc `track_hit`, `track_search`).
+- Public routes: `/zine`, `/zine/[slug]`, `/help`, `/sitemap.xml`, `/robots.txt`.
+- Admin routes: `/admin/zine`, `/admin/sitemap` (map + SEO), `/admin/help`, `/admin/stats`; quick search Ctrl/⌘ K.
+- Salon alert triggers: `notify_salon_dm`, `notify_salon_wall`, `notify_salon_like` (kinds message, wall, like).
