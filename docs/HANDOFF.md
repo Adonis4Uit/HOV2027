@@ -1105,3 +1105,31 @@ site and app, test users, skins, prices in PLN/EUR. Supabase migrations of this 
   `/api/geo` on houseofvenus.pl (does Hostinger send a country header?), test inbox, opening screens (browser and
   installed, site and HOV APP), install offers hidden after installing.
 - Pending: hov-mail kinds auction_won, similar_arrived, venus_change, birthday, owner_digest (need triggers/cron).
+
+## Session 19 (2026-12-17 night, commits 36cf061 → e8c1943 → 58be6ce, all deployed, CDN cleared)
+
+Guide: [AI.md](AI.md) / [it/IA.md](it/IA.md). Technical summary in PROJECT.md › "AI (session 19)".
+
+Done:
+* **AI vision for the scans** (Edge Function `hov-vision`, v5): face scan (`SelfScannerV2` → `withAi` in `face-scan.ts`),
+  garment check (`ScanExtras` › Garment), wardrobe scanner (`tools/Scanner.tsx`). NanoGPT models first, then
+  `arliai:Qwen3.8-27B`. Daily limits per guest/user, USD budget, minimum confidence; staff without limits.
+  Settings `site_settings.vision`. Log table `vision_calls` (SQL in `supabase/sql/`).
+* **Admin › AI** (`/admin/ai`, also `/admin/hovapp?tab=ai`, `components/admin/AiManager.tsx`): overview, Venus Assistant,
+  text studio, text models, providers & keys, photo models, tools, limits & costs, AI brief, test lab, log (CSV), guide.
+  Every settings group has "Default settings".
+* **Text AI** (Edge Function `hov-ai`, v1, staff only): agentic chat with read-only tools on orders, products, members,
+  readings, HOV APP, AI costs; tasks write/translate/summary. Free providers without key: OVHcloud, Kilo. Ready for
+  Groq, Gemini, OpenRouter, Mistral once their secrets exist. Settings `site_settings.ai` (`lib/ai-settings.ts`),
+  client `lib/ai-client.ts`, UI `components/admin/AiAssistant.tsx`.
+
+Checked: hov-vision with real photos (garment, face, wardrobe). hov-ai answers `forbidden` without a staff session
+(right); the chat with a staff session was NOT tried by Claude (no password typed) → the owner tries it first.
+
+Next (owner's requests 17/12):
+1. Owner tries Admin › AI › Venus Assistant; fix whatever the first answers show.
+2. AI inside the editors: "Write with AI" for product descriptions, "Translate pl/en/it" buttons, summaries
+   (call `askAi` from `lib/ai-client.ts`).
+3. Image creation (secret `ARLIAI_API_KEY_IMAGE`, free options), a member-facing chat (switchable), local/free AI in the
+   browser and the future APK (ideas from NOVAdonis: WebLLM/wllama, plus199/plus404).
+4. Rotate the NanoGPT key (it was pasted in chat once) and update the secret `NANOGPT_API_KEY`.
