@@ -17,7 +17,9 @@ const L = {
 } as const;
 
 /** Admin › Sections: the phone's bottom bar, tab by tab. */
-export function BottomNavEditor({ initial, locale, savedLabel, errorLabel }: { initial: BottomNav; locale: string; savedLabel: string; errorLabel: string }) {
+export function BottomNavEditor({ initial, locale, savedLabel, errorLabel, mode: initialMode = "choice" }: { initial: BottomNav; locale: string; savedLabel: string; errorLabel: string; mode?: "bar" | "menu" | "choice" }) {
+  const [mode, setMode] = useState(initialMode);
+  const MODES = { it: { bar: "Barra per tutti", menu: "Spenta: solo menu hamburger (nessuna scelta per gli utenti)", choice: "Sceglie l'utente" }, en: { bar: "Bar for everyone", menu: "Off: hamburger menu only (users cannot choose)", choice: "Each user chooses" }, pl: { bar: "Pasek dla wszystkich", menu: "Wyłączony: tylko menu hamburger (bez wyboru dla użytkowników)", choice: "Wybiera użytkownik" } }[locale as "it"] ?? { bar: "Bar for everyone", menu: "Off: hamburger menu only (users cannot choose)", choice: "Each user chooses" };
   const t = L[locale as keyof typeof L] ?? L.en;
   const [list, setList] = useState(initial);
   const [pending, start] = useTransition();
@@ -27,6 +29,11 @@ export function BottomNavEditor({ initial, locale, savedLabel, errorLabel }: { i
   return (
     <Card title={t.title}>
       <p className="text-sm leading-relaxed text-black/60 dark:text-white/60">{t.lead}</p>
+      <div className="mt-4 grid gap-2 sm:grid-cols-3">
+        {(["bar", "menu", "choice"] as const).map((m) => (
+          <button key={m} type="button" disabled={pending} onClick={() => { setMode(m); start(async () => { const r = await setSetting("mobile_nav", m); toast(r.ok ? savedLabel : errorLabel, r.ok ? "ok" : "error"); if (r.ok) router.refresh(); }); }} className={cn("rounded-lg border px-3 py-2.5 text-left text-sm transition", mode === m ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>{MODES[m]}</button>
+        ))}
+      </div>
       <ul className="mt-4 divide-y divide-black/5 dark:divide-white/10">
         {list.map((x, i) => (
           <li key={x.key} className="flex flex-wrap items-center gap-2 py-2.5 sm:gap-3">

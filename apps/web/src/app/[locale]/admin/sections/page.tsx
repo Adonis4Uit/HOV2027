@@ -33,7 +33,7 @@ export default async function AdminSections({ params }: { params: Promise<{ loca
         errorLabel={d.common.error}
       />
       <div className="mt-6">
-        <BottomNavEditor initial={s.bottomNav} locale={locale} savedLabel={d.common.saved} errorLabel={d.common.error} />
+        <BottomNavEditor initial={s.bottomNav} mode={s.mobileNav} locale={locale} savedLabel={d.common.saved} errorLabel={d.common.error} />
         <TabIconSetPicker initial={s.bottomIconSet} locale={locale} savedLabel={d.common.saved} />
       </div>
     </>
