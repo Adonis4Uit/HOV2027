@@ -471,3 +471,9 @@ main .lg\:mb-28{margin-bottom:5rem}
 main .lg\:mb-32{margin-bottom:6rem}
 main .lg\:mb-40{margin-bottom:7rem}
 }
+
+/* Dashboard rail: a gold scrollbar that is always visible, so it is clear the list goes on. */
+.hov-admin-nav { scrollbar-width: thin; scrollbar-color: #C6A15B rgba(255,255,255,.06); }
+.hov-admin-nav::-webkit-scrollbar { width: 6px; }
+.hov-admin-nav::-webkit-scrollbar-track { background: rgba(255,255,255,.06); border-radius: 6px; }
+.hov-admin-nav::-webkit-scrollbar-thumb { background: linear-gradient(#E3C98F, #A8834F); border-radius: 6px; }

@@ -37,6 +37,7 @@ export function AdminShell({ sections, d, lang, user, children }: { sections: st
   const path = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [more, setMore] = useState<boolean | null>(null);
   useEffect(() => setOpen(false), [path]);
   const href = (s: string) => (s === "overview" ? "/admin" : `/admin/${s}`);
   const setLang = async (l: string) => {
@@ -53,7 +54,8 @@ export function AdminShell({ sections, d, lang, user, children }: { sections: st
         </div>
         <div className="ml-auto"><AdminBell lang={lang} dark /></div>
       </div>
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-6">
+      <div className="relative min-h-0 flex-1">
+      <nav onScroll={(e) => { const el = e.currentTarget; setMore(el.scrollTop + el.clientHeight < el.scrollHeight - 8); }} ref={(el) => { if (el && more === null) setMore(el.scrollHeight > el.clientHeight + 8); }} className="hov-admin-nav h-full space-y-1 overflow-y-auto px-3 py-6">
         {sections.map((s) => {
           const active = s === "overview" ? path === "/admin" : path.startsWith(href(s));
           return (
@@ -71,7 +73,13 @@ export function AdminShell({ sections, d, lang, user, children }: { sections: st
             </Link>
           );
         })}
+        <div className="h-10" aria-hidden />
       </nav>
+      {/* More entries below: a gold fade and a hint that moves, until the end of the list is reached. */}
+      <div aria-hidden className={cn("pointer-events-none absolute inset-x-0 bottom-0 flex h-20 items-end justify-center bg-gradient-to-t from-[#111014] via-[#111014]/85 to-transparent pb-2 transition-opacity duration-500", more ? "opacity-100" : "opacity-0")}>
+        <span className="flex animate-bounce items-center gap-1.5 rounded-full border border-[#C6A15B]/50 bg-[#111014] px-3 py-1 text-[10px] tracking-[0.2em] text-[#C6A15B] uppercase">{d.nav.more ?? "More"} ↓</span>
+      </div>
+      </div>
       <div className="space-y-4 border-t border-white/10 px-6 py-5">
         <div className="flex gap-1 text-[10px] tracking-[0.2em] uppercase">
           {["pl", "en", "it"].map((l) => (
