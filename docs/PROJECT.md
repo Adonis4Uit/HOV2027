@@ -138,3 +138,19 @@ Storage: public bucket `media` (staff upload/update/delete).
 Prices are set in PLN; every price may have its own euro price (empty = PLN at the day's NBP rate, `fx.eur_pln`).
 The same rule lives in the database (`piece_price`, `app_price`, `order_reading_v2`). Helpers in `lib/money.ts`;
 visitors outside Poland see euro first (`geoCurrency`). Number inputs use `components/ui/NumInput.tsx`.
+
+## AI (session 19, 2026-12-17)
+
+Guide: [AI.md](AI.md). Two Supabase Edge Functions (verify_jwt off, they check the caller themselves):
+
+* `supabase/functions/hov-vision`: photos (face, garment, wardrobe). Settings `site_settings.vision`
+  (`src/lib/vision-settings.ts`), client `src/lib/vision.ts` (`askVision`, `visionOp`, `toDataUrl`).
+  Used by `SelfScannerV2` (applies `withAi` from `face-scan.ts`), `ScanExtras` › Garment, `tools/Scanner.tsx`.
+* `supabase/functions/hov-ai`: text, staff only. Tasks agent/write/translate/summary, providers ovh, kilo (no key),
+  nano, arliai, groq, gemini, openrouter, mistral. The agent has read-only tools (stats, orders, products, members,
+  readings, app, ai) used through a ```tool JSON block, max 6 rounds. Settings `site_settings.ai`
+  (`src/lib/ai-settings.ts`), client `src/lib/ai-client.ts` (`askAi`, `aiProviders`, `aiModels`).
+* Table `vision_calls` (SQL in `supabase/sql/2026-12-17_vision_calls.sql`), read by `src/lib/ai-admin.ts`.
+* Admin: `/admin/ai` and `/admin/hovapp?tab=ai` → `components/admin/AiManager.tsx` (photo side) with the text tabs from
+  `components/admin/AiAssistant.tsx` (`AiChat`, `AiStudio`, `AiTextSettings`, `AiProvidersList`). Section `ai` in
+  `ACCESS` (shop_manager, admin).
