@@ -1,6 +1,6 @@
 import type * as T from "three";
 import { armR, PART, readBody, ringC, ringR, trunkR, type BodyMap, plausible } from "@/lib/fit/body";
-import { cutGarment, type Category, type Cut, type Outer, type Piece } from "@/lib/fit/garments";
+import { dress, type Cut, type Piece } from "@/lib/fit/garments";
 import { BONES, joints, PARENT, weightsAt } from "@/lib/fit/skin";
 import { standinBody } from "@/lib/fit/standin";
 import type { Garment } from "@/lib/tryon";
@@ -67,7 +67,6 @@ export function bodyMap(gender: "female" | "male", src: Source | null): { map: B
 
 const bodyGeo = new WeakMap<BodyMap, T.BufferGeometry>();
 const SECOND: Partial<Record<string, { fabric: Fabric; color: string }>> = { hat: { fabric: "satin", color: "#141113" }, shoes: { fabric: "leather", color: "#1c1410" }, jewelry: { fabric: "patent", color: "#6E1F2B" }, jacket: { fabric: "metal", color: "#b79452" }, coat: { fabric: "leather", color: "#2a2220" } };
-const ORDER: Record<string, number> = { trousers: 0, skirt: 1, dress: 2, top: 3, jacket: 4, coat: 5, shoes: 6, jewelry: 7, hat: 8 };
 
 export function makeFigure(THREE: typeof T, map: BodyMap, normals: Float32Array | null, skin: T.Material, wear: Garment[], textures: T.Texture[]): Figure {
   const group = new THREE.Group(), own: { geometry: T.BufferGeometry; material: T.Material }[] = [];
@@ -100,10 +99,8 @@ export function makeFigure(THREE: typeof T, map: BodyMap, normals: Float32Array 
   add(body, skin);
 
   // Clothes, innermost first; each lies over the ones before it.
-  const outers: { top: number; hem: number; f: Outer }[] = [];
-  const surface: Outer = (y, th) => { let r = trunkR(map, y, th); for (const o of outers) if (y <= o.top + 0.01 && y >= o.hem - 0.01) r = Math.max(r, o.f(y, th)); return r; };
   const clear = new Float32Array(Math.ceil(map.H / 0.02) + 2);
-  let lift = 0, pitch = 0, sleeved = false, layer = 0, hat = 0;
+  let lift = 0, pitch = 0, sleeved = false, hat = 0;
   const meshOf = (p: Piece, m: T.Material) => {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(p.pos, 3));
@@ -114,12 +111,8 @@ export function makeFigure(THREE: typeof T, map: BodyMap, normals: Float32Array 
     own.push({ geometry: g, material: m });
     add(g, m);
   };
-  for (const g of [...wear].sort((a, b) => (ORDER[a.category] ?? 9) - (ORDER[b.category] ?? 9))) {
-    const cut = (g as Garment & { cut?: Cut | null }).cut ?? null, pattern = (g as Garment & { pattern?: Pattern | null }).pattern ?? null;
-    const clothes = (ORDER[g.category] ?? 9) < 6;
-    let built;
-    try { built = cutGarment(map, g.category as Category, g.shape, cut, clothes ? layer : 0, surface); } catch { continue; }
-    if (clothes) layer++;
+  for (const { g, built, clothes } of dress(map, wear as (Garment & { cut?: Cut | null })[])) {
+    const pattern = (g as Garment & { pattern?: Pattern | null }).pattern ?? null;
     const main = clothMaterial(THREE, { color: g.color, color2: g.color2, fabric: fabricOfFinish(g.finish), pattern }, textures);
     const sec = SECOND[g.category], second = built.pieces.some((p) => p.mat === 1) ? clothMaterial(THREE, { color: g.color2 && /^#[0-9a-f]{6}$/i.test(g.color2) ? g.color2 : (sec?.color ?? "#222222"), fabric: sec?.fabric ?? "metal" }, textures) : null;
     for (const p of built.pieces) {
@@ -132,7 +125,6 @@ export function makeFigure(THREE: typeof T, map: BodyMap, normals: Float32Array 
         if (s >= 0 && s < clear.length) clear[s] = Math.max(clear[s]!, Math.abs(p.pos[i * 3]!));
       }
     }
-    if (built.outer && built.pieces[0]) { let top = -Infinity, hem = Infinity; const q = built.pieces[0].pos; for (let i = 1; i < q.length; i += 3) { if (q[i]! > top) top = q[i]!; if (q[i]! < hem) hem = q[i]!; } outers.push({ top, hem, f: built.outer }); }
     lift = Math.max(lift, built.lift ?? 0);
     pitch = Math.max(pitch, built.pitch ?? 0);
     if (g.category === "hat") hat = 0.07;

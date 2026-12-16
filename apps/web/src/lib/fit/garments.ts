@@ -351,3 +351,25 @@ export function cutGarment(m: BodyMap, category: Category, shape: string | null 
   }
   return { pieces: [P] };
 }
+
+/** Wearing order, innermost first. */
+export const ORDER: Record<string, number> = { trousers: 0, skirt: 1, dress: 2, top: 3, jacket: 4, coat: 5, shoes: 6, jewelry: 7, hat: 8 };
+export type Worn<G> = { g: G; built: Built; clothes: boolean };
+/**
+ * Dress a body: every piece is cut in wearing order, and each one lies over those already on (a jacket is cut on the
+ * surface of the top under it, a necklace on the outermost cloth). The engine draws this; the audit measures it.
+ */
+export function dress<G extends { category: string; shape?: string | null; cut?: Cut | null }>(m: BodyMap, wear: G[]): Worn<G>[] {
+  const outers: { top: number; hem: number; f: Outer }[] = [], out: Worn<G>[] = [];
+  const surface: Outer = (y, th) => { let r = trunkR(m, y, th); for (const o of outers) if (y <= o.top + 0.01 && y >= o.hem - 0.01) r = Math.max(r, o.f(y, th)); return r; };
+  let layer = 0;
+  for (const g of [...wear].sort((a, b) => (ORDER[a.category] ?? 9) - (ORDER[b.category] ?? 9))) {
+    const clothes = (ORDER[g.category] ?? 9) < 6;
+    let built: Built;
+    try { built = cutGarment(m, g.category as Category, g.shape, g.cut ?? null, clothes ? layer : 0, surface); } catch { continue; }
+    if (clothes) layer++;
+    if (built.outer && built.pieces[0]) { let top = -Infinity, hem = Infinity; const q = built.pieces[0].pos; for (let i = 1; i < q.length; i += 3) { if (q[i]! > top) top = q[i]!; if (q[i]! < hem) hem = q[i]!; } outers.push({ top, hem, f: built.outer }); }
+    out.push({ g, built, clothes });
+  }
+  return out;
+}
