@@ -29,6 +29,7 @@ export default async function AdminSections({ params }: { params: Promise<{ loca
       <SectionsManager
         initial={{ sections: s.sections, home: s.home, zodiacStyle: s.zodiacStyle, mobileNav: s.mobileNav, maintenance: s.maintenance, floatDock: s.floatDock, appPlans: s.appPlans }}
         shopEnabled={s.shopEnabled}
+        eurRate={s.fx.eur_pln}
         savedLabel={d.common.saved}
         errorLabel={d.common.error}
       />

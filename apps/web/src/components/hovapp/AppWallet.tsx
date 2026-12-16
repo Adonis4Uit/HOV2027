@@ -6,11 +6,14 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { SimCheckout, type SimMethod, type SimOutcome, type SimResult } from "@/components/sim/SimCheckout";
+import { type Currency } from "@/lib/money";
+import { useCurrency } from "./useCurrency";
 import { reloadSimulation, useAppAccount, type AppEntry, type AppOrder } from "./useAppAccount";
 
-export type WalletPlans = { monthly: string; yearly: string; num?: { monthly: number; yearly: number }; packs: { credits: number; price: string; pln?: number }[]; payments: boolean; welcome: number; premiumCredits: number; costs: Record<string, number> };
+type PriceSet = { monthly: string; yearly: string; num: { monthly: number; yearly: number }; packs: { credits: number; price: string; amount: number }[] };
+export type WalletPlans = { monthly: string; yearly: string; num?: { monthly: number; yearly: number }; packs: { credits: number; price: string; pln?: number }[]; /** The same prices in euro (set by hand or from the rate). */ eur?: PriceSet; /** Outside Poland the app starts in euro. */ geo?: boolean; payments: boolean; welcome: number; premiumCredits: number; costs: Record<string, number> };
 export type PayInfo = { iban: string; holder: string; blik: string; note: string };
-type Pick = { kind: AppOrder["kind"]; pack?: number; label: string; price: string; amount?: number };
+type Pick = { kind: AppOrder["kind"]; pack?: number; label: string; price: string; amount?: number; currency: Currency };
 
 /** HOV app › Me: credits, Premium, buying them (transfer or BLIK, confirmed by the House) and the history. */
 export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) {
@@ -21,7 +24,10 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
   const { account, realPremium: premium, vip, sim, tester, loading, refresh } = useAppAccount();
   const canBuy = plans.payments || tester || !!sim;
   // Simulated checkout: a test profile (admin) or a test account pays with play money, step by step.
-  const [simPay, setSimPay] = useState<{ title: string; amount: number; run: (m: SimMethod, o: SimOutcome) => Promise<SimResult> } | null>(null);
+  const [simPay, setSimPay] = useState<{ title: string; amount: number; currency: Currency; run: (m: SimMethod, o: SimOutcome) => Promise<SimResult> } | null>(null);
+  // Prices are set in PLN; outside Poland the app shows euro until the member chooses (same choice as on the site).
+  const [cur, pickCur] = useCurrency(plans.geo !== false, !!plans.eur);
+  const P: PriceSet = cur === "EUR" && plans.eur ? plans.eur : { monthly: plans.monthly, yearly: plans.yearly, num: plans.num ?? { monthly: 0, yearly: 0 }, packs: plans.packs.map((p) => ({ credits: p.credits, price: p.price, amount: p.pln ?? 0 })) };
   const [playPln, setPlayPln] = useState<number | null>(null);
   const [orders, setOrders] = useState<AppOrder[]>([]);
   const [ledger, setLedger] = useState<AppEntry[]>([]);
@@ -47,7 +53,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
       setPlayPln(w ? Number(w.pln) : 0);
     }
     const [o, l] = await Promise.all([
-      sb.from("app_orders").select("id, kind, credits, amount_pln, method, status, created_at, is_test").eq("user_id", user.id).order("created_at", { ascending: false }).limit(8),
+      sb.from("app_orders").select("id, kind, credits, amount_pln, amount, currency, method, status, created_at, is_test").eq("user_id", user.id).order("created_at", { ascending: false }).limit(8),
       sb.from("app_ledger").select("id, delta, balance, reason, ref, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(8),
     ]);
     setOrders((o.data ?? []) as AppOrder[]);
@@ -64,9 +70,9 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
       const p = pick;
       setPick(null);
       setSimPay({
-        title: p.label, amount: priceOf(p),
+        title: p.label, amount: priceOf(p), currency: p.currency,
         run: async (m, o) => {
-          const { data, error } = await supabaseBrowser().rpc("app_persona_pay", { p_persona: sim.id, p_kind: p.kind, p_credits: p.pack ?? 0, p_method: m, p_outcome: o });
+          const { data, error } = await supabaseBrowser().rpc("app_persona_pay", { p_persona: sim.id, p_kind: p.kind, p_credits: p.pack ?? 0, p_method: m, p_outcome: o, p_currency: p.currency });
           reloadSimulation();
           void load();
           return error || !data ? { ok: false, outcome: "error" } : (data as SimResult);
@@ -76,7 +82,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
     }
     setBusy(true);
     setErr("");
-    const { data, error } = await supabaseBrowser().rpc("app_order", { p_kind: pick.kind, p_pack: pick.pack ?? null, p_method: method });
+    const { data, error } = await supabaseBrowser().rpc("app_order", { p_kind: pick.kind, p_pack: pick.pack ?? null, p_method: method, p_currency: pick.currency });
     setBusy(false);
     if (error || !data) return setErr(error?.message.includes("too_many") ? w("tooMany") : w("error"));
     setPick(null);
@@ -89,7 +95,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
   const payTest = (o: AppOrder) => {
     setShow(null);
     setSimPay({
-      title: kindLabel(o), amount: Number(o.amount_pln),
+      title: kindLabel(o), amount: Number(o.amount ?? o.amount_pln), currency: o.currency === "EUR" ? "EUR" : "PLN",
       run: async (m, out) => {
         const { data, error } = await supabaseBrowser().rpc("test_pay_app", { p_order: o.id, p_method: m, p_outcome: out });
         void load();
@@ -117,6 +123,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
   const choose = (p: Pick) => {
     if (!canBuy) return;
     setErr("");
+    if (p.currency === "EUR") setMethod("transfer"); // BLIK works in złoty only
     setPick(p);
   };
   const kindLabel = (o: AppOrder) => (o.kind === "credits" ? `${o.credits} ${t("credits")}` : `Premium · ${t(`plan.${o.kind === "premium_yearly" ? "yearly" : "monthly"}`)}`);
@@ -173,19 +180,28 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
 
       {/* Premium */}
       <section id="premium" className="scroll-mt-24">
-        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("premiumKicker")}</p>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("premiumKicker")}</p>
+          {plans.eur && (
+            <div role="group" aria-label={w("currency")} className="flex shrink-0 rounded-full border border-white/15 p-0.5 font-mono text-[10px]">
+              {(["PLN", "EUR"] as const).map((c) => (
+                <button key={c} type="button" aria-pressed={cur === c} onClick={() => pickCur(c)} className={cn("h-7 min-w-11 rounded-full px-2.5 transition-colors", cur === c ? "bg-[color:var(--app-ink)] text-[#0C0B0D]" : "text-[color:var(--app-ink)]/60 hover:text-[color:var(--app-ink)]")}>{c === "EUR" ? "€ EUR" : "zł PLN"}</button>
+              ))}
+            </div>
+          )}
+        </div>
         <h2 className="mt-2 font-display text-3xl">{t("premiumTitle")}</h2>
         <ul className="mt-4 space-y-2 text-sm text-[color:var(--app-ink)]/80">
           {(t.raw("premiumPerks") as string[]).map((p) => <li key={p} className="flex gap-3"><span className="text-[color:var(--app-glow)]">✦</span>{p}</li>)}
           {plans.premiumCredits > 0 && <li className="flex gap-3"><span className="text-[color:var(--app-glow)]">✦</span>{w("bonus", { n: plans.premiumCredits })}</li>}
         </ul>
         <div className="mt-5 grid grid-cols-2 gap-3">
-          {([["monthly", plans.monthly, "premium_monthly"], ["yearly", plans.yearly, "premium_yearly"]] as const).map(([k, price, kind], i) => (
+          {([["monthly", P.monthly, "premium_monthly"], ["yearly", P.yearly, "premium_yearly"]] as const).map(([k, price, kind], i) => (
             <div key={k} className={cn("relative rounded-3xl border p-5", i ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)]/10" : "border-white/15 bg-white/[0.03]")}>
               {i === 1 && <span className="absolute -top-2.5 right-4 rounded-full bg-[color:var(--app-gold)] px-2.5 py-0.5 text-[9px] tracking-[0.16em] text-[#1A0410] uppercase">{t("best")}</span>}
               <p className="text-[10px] tracking-[0.2em] text-[color:var(--app-ink)]/60 uppercase">{t(`plan.${k}`)}</p>
               <p className="mt-2 font-display text-3xl">{price}</p>
-              <button type="button" disabled={!canBuy} onClick={() => choose({ kind, label: `Premium · ${t(`plan.${k}`)}`, price, amount: plans.num?.[k] })} className="mt-4 h-11 w-full rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] text-[10px] font-medium tracking-[0.2em] text-[#1A0410] uppercase disabled:opacity-40">{t("choose")}</button>
+              <button type="button" disabled={!canBuy} onClick={() => choose({ kind, label: `Premium · ${t(`plan.${k}`)}`, price, amount: P.num[k], currency: cur })} className="mt-4 h-11 w-full rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] text-[10px] font-medium tracking-[0.2em] text-[#1A0410] uppercase disabled:opacity-40">{t("choose")}</button>
             </div>
           ))}
         </div>
@@ -198,8 +214,8 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
         <h2 className="mt-2 font-display text-3xl">{t("creditsTitle")}</h2>
         <p className="mt-2 text-sm text-[color:var(--app-ink)]/65">{t("creditsLead")}</p>
         <div className="mt-4 grid grid-cols-3 gap-2">
-          {plans.packs.map((p) => (
-            <button key={p.credits} type="button" disabled={!canBuy} onClick={() => choose({ kind: "credits", pack: p.credits, label: `${p.credits} ${t("credits")}`, price: p.price, amount: p.pln })} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center transition-colors enabled:hover:border-[color:var(--app-gold)]/70 disabled:cursor-default">
+          {P.packs.map((p) => (
+            <button key={p.credits} type="button" disabled={!canBuy} onClick={() => choose({ kind: "credits", pack: p.credits, label: `${p.credits} ${t("credits")}`, price: p.price, amount: p.amount, currency: cur })} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center transition-colors enabled:hover:border-[color:var(--app-gold)]/70 disabled:cursor-default">
               <p className="font-display text-3xl text-[color:var(--app-glow)]">{p.credits}</p>
               <p className="text-[9px] tracking-[0.2em] text-[color:var(--app-ink)]/50 uppercase">{t("credits")}</p>
               <p className="mt-2 text-sm">{p.price}</p>
@@ -255,7 +271,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
             {user ? (
               <>
                 <div className="mt-5 grid grid-cols-2 gap-2">
-                  {(["transfer", "blik"] as const).map((m) => (
+                  {(pick.currency === "EUR" ? (["transfer"] as const) : (["transfer", "blik"] as const)).map((m) => (
                     <button key={m} type="button" onClick={() => setMethod(m)} aria-pressed={method === m} className={cn("h-12 rounded-xl border text-[10px] tracking-[0.2em] uppercase", method === m ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)]/15 text-[color:var(--app-glow)]" : "border-white/15")}>{w(`method.${m}`)}</button>
                   ))}
                 </div>
@@ -283,7 +299,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
               <>
                 <p className="mt-3 text-sm leading-relaxed text-[color:var(--app-ink)]/70">{w(show.method === "blik" ? "payBlik" : "payTransfer")}</p>
                 <div className="mt-4 rounded-2xl border border-white/10 bg-black/25 px-4">
-                  {line(w("amount"), `${Number(show.amount_pln).toFixed(2)} PLN`)}
+                  {line(w("amount"), `${Number(show.amount ?? show.amount_pln).toFixed(2)} ${show.currency === "EUR" ? "EUR" : "PLN"}`)}
                   {show.method === "blik" ? line("BLIK", pay.blik) : <>{line(w("holder"), pay.holder)}{line("IBAN", pay.iban)}</>}
                   {line(w("title"), `HOV APP ${show.id}`)}
                 </div>
@@ -302,7 +318,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
           </div>
         </div>
       )}
-      {simPay && <SimCheckout title={simPay.title} amount={simPay.amount} currency="PLN" balance={sim ? { pln: Number(sim.pln ?? 0), eur: Number(sim.eur ?? 0) } : playPln} onPay={simPay.run} onClose={() => setSimPay(null)} />}
+      {simPay && <SimCheckout title={simPay.title} amount={simPay.amount} currency={simPay.currency} balance={sim ? { pln: Number(sim.pln ?? 0), eur: Number(sim.eur ?? 0) } : playPln} onPay={simPay.run} onClose={() => setSimPay(null)} />}
     </>
   );
 }

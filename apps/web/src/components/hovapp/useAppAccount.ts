@@ -6,7 +6,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 
 /** The member's place in the HOV APP: its own profile, credits and Premium, kept in step with the House of Venus account. */
 export type AppAccount = { id: string; display_name: string | null; locale: string; sync_site: boolean; credits: number; premium_until: string | null; venus_sign: string | null; origin: string };
-export type AppOrder = { id: number; kind: "premium_monthly" | "premium_yearly" | "credits"; credits: number; amount_pln: number; method: string; status: "pending" | "paid" | "cancelled"; created_at: string; is_test?: boolean };
+export type AppOrder = { id: number; kind: "premium_monthly" | "premium_yearly" | "credits"; credits: number; amount_pln: number; /** What the buyer pays, in currency (PLN or EUR). */ amount?: number | null; currency?: "PLN" | "EUR"; method: string; status: "pending" | "paid" | "cancelled"; created_at: string; is_test?: boolean };
 export type AppEntry = { id: number; delta: number; balance: number; reason: string; ref: string | null; created_at: string };
 /** A test profile made by an administrator: the app behaves as if it were this member (credits, Premium), nothing is real. */
 export type Persona = { id: string; name: string; credits: number; premium_until: string | null; note: string | null; pln?: number; eur?: number };

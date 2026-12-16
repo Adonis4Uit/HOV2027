@@ -70,7 +70,7 @@ export default async function SiteLayout({ children, params }: { children: React
     <SiteUiProvider value={{ zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets, media: uiMedia, hovApp: { menu: settings.hovApp.menu, account: settings.hovApp.account }, oauth: settings.authProviders, bottomNav: settings.bottomNav.filter((x) => x.on).map((x) => x.key), bottomIcons: Object.fromEntries(settings.bottomNav.filter((x) => x.icon || x.iconUrl).map((x) => [x.key, { icon: x.icon, iconUrl: x.iconUrl }])), bottomSet: settings.bottomIconSet, userMenu: settings.userMenu, features: settings.features }}>
     <OracleProvider value={oracle}>
     <NoticeProvider config={settings.notices}>
-    <BagProvider enabled={settings.shopEnabled} eurRate={settings.fx.eur_pln}>
+    <BagProvider enabled={settings.shopEnabled} eurRate={settings.fx.eur_pln} geo={settings.features.geoCurrency !== false}>
       {settings.maintenance.enabled && (
         <MaintenanceGate
           message={settings.maintenance[locale as "pl" | "en" | "it"] ?? ""}

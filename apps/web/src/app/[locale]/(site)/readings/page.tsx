@@ -1,3 +1,4 @@
+import { eurOf } from "@/lib/money";
 import { notFound } from "next/navigation";
 import { getOracleHelpers } from "@/lib/oracle";
 import type { Metadata } from "next";
@@ -5,7 +6,7 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { Suspense } from "react";
 import { ReadingOrder } from "@/components/readings/ReadingOrder";
 import { ArcanumCard } from "@/components/matrix/ArcanumCard";
-import { getSettings, toEur, type ReadingKind, sectionOn } from "@/lib/settings";
+import { getSettings, type ReadingKind, sectionOn } from "@/lib/settings";
 import { pickLang } from "@/lib/tarot";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { getSiteImages } from "@/lib/site-media";
@@ -29,7 +30,7 @@ export default async function ReadingsPage({ params }: { params: Promise<{ local
   const s = await getSettings();
   const lang = pickLang(locale);
   const money = Object.fromEntries(
-    (Object.keys(s.readingPrices) as ReadingKind[]).flatMap((k) => (["PLN", "EUR"] as const).map((c) => [`${k}-${c}`, fmt.number(c === "EUR" ? toEur(s.readingPrices[k].PLN, s.fx.eur_pln) : s.readingPrices[k].PLN, { style: "currency", currency: c, maximumFractionDigits: 0 })])),
+    (Object.keys(s.readingPrices) as ReadingKind[]).flatMap((k) => (["PLN", "EUR"] as const).map((c) => [`${k}-${c}`, fmt.number(c === "EUR" ? eurOf(s.readingPrices[k].PLN, s.readingPrices[k].EURfix, s.fx.eur_pln) : s.readingPrices[k].PLN, { style: "currency", currency: c, minimumFractionDigits: 0, maximumFractionDigits: 2 })])),
   );
   const heroImg = (await getSiteImages()).pages;
   return (

@@ -1,3 +1,4 @@
+import { eurOf } from "@/lib/money";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -7,7 +8,7 @@ import { Icon } from "@/components/icons/Icon";
 import { ReadingOrder, Timeline } from "@/components/readings/ReadingOrder";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { Link } from "@/i18n/navigation";
-import { READING_KINDS, getSettings, sectionOn, toEur, type ReadingKind } from "@/lib/settings";
+import { READING_KINDS, getSettings, sectionOn, type ReadingKind } from "@/lib/settings";
 import { getSiteImages, getUiMedia } from "@/lib/site-media";
 
 const isKind = (k: string): k is ReadingKind => (READING_KINDS as string[]).includes(k);
@@ -32,7 +33,7 @@ export default async function ReadingDetail({ params }: { params: Promise<{ loca
   if (!isKind(kind) || !(await sectionOn("readings"))) notFound();
   const [t, d, fmt, s, ui, imgs] = await Promise.all([getTranslations("Readings"), getTranslations("ReadingDetail"), getFormatter(), getSettings(), getUiMedia(), getSiteImages()]);
   const money = Object.fromEntries(
-    READING_KINDS.flatMap((k) => (["PLN", "EUR"] as const).map((c) => [`${k}-${c}`, fmt.number(c === "EUR" ? toEur(s.readingPrices[k].PLN, s.fx.eur_pln) : s.readingPrices[k].PLN, { style: "currency", currency: c, maximumFractionDigits: 0 })])),
+    READING_KINDS.flatMap((k) => (["PLN", "EUR"] as const).map((c) => [`${k}-${c}`, fmt.number(c === "EUR" ? eurOf(s.readingPrices[k].PLN, s.readingPrices[k].EURfix, s.fx.eur_pln) : s.readingPrices[k].PLN, { style: "currency", currency: c, minimumFractionDigits: 0, maximumFractionDigits: 2 })])),
   );
   const chapters = d.raw(`k.${kind}.chapters`) as { t: string; d: string }[];
   const faq = d.raw("faq") as { q: string; a: string }[];

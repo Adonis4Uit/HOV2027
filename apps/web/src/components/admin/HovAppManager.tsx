@@ -5,6 +5,7 @@ import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { setSetting } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
+import { eurOf } from "@/lib/money";
 import { APP_SKINS, SKIN_SWATCH } from "@/lib/app-skins";
 import { APP_COST_KEYS, type AppPlans, type AuthProviders, type HovAppSettings } from "@/lib/settings";
 import { HovAppData, type AdminAppMember, type AdminAppOrder } from "./HovAppData";
@@ -50,7 +51,7 @@ const L = {
     color: "Colore", color2: "Secondo colore", finish: "Tessuto / finitura", venus: "Segni di Venere (il primo è il principale)", packshot: "Packshot", rendersF: "Foto indossato · donna (fronte, lato, retro)", rendersM: "Foto indossato · uomo (fronte, lato, retro)",
     product: "Codice del capo in negozio (facoltativo)", visible: "Visibile", isSample: "Segna come esempio",
     welcome: "Crediti di benvenuto", premiumCredits: "Crediti in regalo con Premium", costsTitle: "Quanto costa aprire (in crediti; con Premium è gratis)", costsMoved: "Cosa costa e cosa è gratis, per ogni funzione, ora si imposta qui:", costs: { selfscan: "Self scanner completo", matrix: "Matrice completa", compat: "Compatibilità", tarot: "Stesa dei tarocchi" }, continueWith: "Mostra «Continua con»", signinLead: "Pulsanti di accesso con altri account, sul sito e nella HOV APP. Nome ed email arrivano dall'account scelto e il profilo si crea da solo. Accendi un pulsante solo dopo aver attivato lo stesso provider in Supabase, altrimenti il pulsante dà errore.", signinSteps: ["Google: console.cloud.google.com › API e servizi › Credenziali › crea «ID client OAuth» (applicazione web).", "Come URI di reindirizzamento autorizzato incolla quello che Supabase mostra in Authentication › Sign In / Providers › Google (finisce con /auth/v1/callback).", "In Supabase incolla ID client e segreto, salva, poi accendi qui il pulsante.", "Facebook: developers.facebook.com › crea un'app › Facebook Login; stesso URI di reindirizzamento; ID app e segreto in Supabase › Providers › Facebook.", "Le chiavi vanno solo in Supabase: non incollarle mai in chat."],
-    pricesLead: "Prezzi in PLN (EUR dal cambio). Testi dei piani: Admin › Testi › HovApp.", monthly: "Premium mensile (PLN)", yearly: "Premium annuale (PLN)", packs: "Pacchetti di crediti", credits: "crediti", addPack: "Aggiungi pacchetto", payments: "Pagamenti attivi nell'app", paymentsHelp: "Spento: l'app mostra i piani come «in arrivo».",
+    pricesLead: "I prezzi si impostano in PLN. Per ognuno puoi mettere anche il prezzo in euro: se lo lasci vuoto si calcola dal cambio NBP del giorno, anche al pagamento. Chi usa l'app da fuori Polonia vede subito gli euro. Testi dei piani: Admin › Testi › HovApp.", monthly: "Premium mensile (PLN)", yearly: "Premium annuale (PLN)", monthlyEur: "Premium mensile (EUR)", yearlyEur: "Premium annuale (EUR)", eurEmpty: "vuoto = dal cambio", eurAll: "Tutti gli euro dal cambio", rateNow: "Cambio di oggi: 1 € = {r} zł", packs: "Pacchetti di crediti", credits: "crediti", addPack: "Aggiungi pacchetto", payments: "Pagamenti attivi nell'app", paymentsHelp: "Spento: l'app mostra i piani come «in arrivo».",
     dataLead: "Utenti dell'app, crediti, Premium e ordini compariranno qui quando il database dell'app sarà attivato (in attesa della tua conferma).",
     stats: { pieces: "Capi nel camerino", visible: "Visibili", own: "Con foto indossato", links: "Collegamenti attivi" },
     cats: { dress: "Abito", top: "Top", jacket: "Giacca", coat: "Cappotto", trousers: "Pantaloni", skirt: "Gonna", hat: "Cappello", shoes: "Scarpe", jewelry: "Gioiello" },
@@ -83,7 +84,7 @@ const L = {
     color: "Colour", color2: "Second colour", finish: "Fabric / finish", venus: "Venus signs (the first is the main one)", packshot: "Packshot", rendersF: "Worn photos · woman (front, side, back)", rendersM: "Worn photos · man (front, side, back)",
     product: "Shop piece code (optional)", visible: "Visible", isSample: "Mark as a sample",
     welcome: "Welcome credits", premiumCredits: "Credits given with Premium", costsTitle: "What opening costs (credits; free with Premium)", costsMoved: "What costs what and what is free, for each feature, is now set here:", costs: { selfscan: "Full self scanner", matrix: "Full Matrix", compat: "Compatibility", tarot: "Tarot spread" }, continueWith: "Show “Continue with”", signinLead: "Sign-in buttons for other accounts, on the site and in the HOV APP. Name and e-mail come from the chosen account and the profile is created by itself. Switch a button on only after the same provider is enabled in Supabase, otherwise the button gives an error.", signinSteps: ["Google: console.cloud.google.com › APIs & Services › Credentials › create an “OAuth client ID” (web application).", "As authorised redirect URI paste the one Supabase shows in Authentication › Sign In / Providers › Google (it ends with /auth/v1/callback).", "In Supabase paste the client ID and secret, save, then switch the button on here.", "Facebook: developers.facebook.com › create an app › Facebook Login; the same redirect URI; app ID and secret in Supabase › Providers › Facebook.", "Keys go only into Supabase: never paste them in a chat."],
-    pricesLead: "Prices in PLN (EUR from the rate). Plan texts: Admin › Texts › HovApp.", monthly: "Premium monthly (PLN)", yearly: "Premium yearly (PLN)", packs: "Credit packs", credits: "credits", addPack: "Add a pack", payments: "Payments on in the app", paymentsHelp: "Off: the app shows the plans as “coming soon”.",
+    pricesLead: "Prices are set in PLN. For each one you can also set the euro price: leave it empty and it is worked out from the day's NBP rate, at payment too. People using the app outside Poland see euro straight away. Plan texts: Admin › Texts › HovApp.", monthly: "Premium monthly (PLN)", yearly: "Premium yearly (PLN)", monthlyEur: "Premium monthly (EUR)", yearlyEur: "Premium yearly (EUR)", eurEmpty: "empty = from the rate", eurAll: "All euro prices from the rate", rateNow: "Today's rate: €1 = {r} zł", packs: "Credit packs", credits: "credits", addPack: "Add a pack", payments: "Payments on in the app", paymentsHelp: "Off: the app shows the plans as “coming soon”.",
     dataLead: "App members, credits, Premium and orders will appear here once the app database is switched on (waiting for your confirmation).",
     stats: { pieces: "Pieces in the fitting room", visible: "Visible", own: "With worn photos", links: "Links on" },
     cats: { dress: "Dress", top: "Top", jacket: "Jacket", coat: "Coat", trousers: "Trousers", skirt: "Skirt", hat: "Hat", shoes: "Shoes", jewelry: "Jewellery" },
@@ -116,7 +117,7 @@ const L = {
     color: "Kolor", color2: "Drugi kolor", finish: "Tkanina / wykończenie", venus: "Znaki Wenus (pierwszy jest główny)", packshot: "Packshot", rendersF: "Zdjęcia na sylwetce · kobieta (przód, bok, tył)", rendersM: "Zdjęcia na sylwetce · mężczyzna (przód, bok, tył)",
     product: "Kod rzeczy w sklepie (opcjonalnie)", visible: "Widoczne", isSample: "Oznacz jako przykład",
     welcome: "Kredyty powitalne", premiumCredits: "Kredyty w prezencie z Premium", costsTitle: "Ile kosztuje otwarcie (kredyty; z Premium bezpłatnie)", costsMoved: "Co kosztuje, a co jest darmowe, dla każdej funkcji, ustawiasz teraz tutaj:", costs: { selfscan: "Pełny self scanner", matrix: "Pełna Matryca", compat: "Zgodność", tarot: "Rozkład tarota" }, continueWith: "Pokaż „Kontynuuj z”", signinLead: "Przyciski logowania innymi kontami, na stronie i w HOV APP. Imię i e-mail pochodzą z wybranego konta, a profil tworzy się sam. Włącz przycisk dopiero po włączeniu tego samego dostawcy w Supabase, inaczej przycisk zwróci błąd.", signinSteps: ["Google: console.cloud.google.com › Interfejsy API i usługi › Dane logowania › utwórz „Identyfikator klienta OAuth” (aplikacja internetowa).", "Jako autoryzowany URI przekierowania wklej ten, który Supabase pokazuje w Authentication › Sign In / Providers › Google (kończy się na /auth/v1/callback).", "W Supabase wklej identyfikator klienta i sekret, zapisz, potem włącz przycisk tutaj.", "Facebook: developers.facebook.com › utwórz aplikację › Facebook Login; ten sam URI przekierowania; identyfikator aplikacji i sekret w Supabase › Providers › Facebook.", "Klucze trafiają tylko do Supabase: nigdy nie wklejaj ich na czacie."],
-    pricesLead: "Ceny w PLN (EUR z kursu). Teksty planów: Admin › Teksty › HovApp.", monthly: "Premium miesięcznie (PLN)", yearly: "Premium rocznie (PLN)", packs: "Pakiety kredytów", credits: "kredytów", addPack: "Dodaj pakiet", payments: "Płatności włączone w aplikacji", paymentsHelp: "Wyłączone: aplikacja pokazuje plany jako „wkrótce”.",
+    pricesLead: "Ceny ustawiasz w PLN. Do każdej możesz dodać cenę w euro: jeśli zostawisz pustą, liczy się ją po kursie NBP z dnia, także przy płatności. Kto korzysta z aplikacji spoza Polski, widzi od razu euro. Teksty planów: Admin › Teksty › HovApp.", monthly: "Premium miesięcznie (PLN)", yearly: "Premium rocznie (PLN)", monthlyEur: "Premium miesięcznie (EUR)", yearlyEur: "Premium rocznie (EUR)", eurEmpty: "puste = z kursu", eurAll: "Wszystkie euro z kursu", rateNow: "Kurs dziś: 1 € = {r} zł", packs: "Pakiety kredytów", credits: "kredytów", addPack: "Dodaj pakiet", payments: "Płatności włączone w aplikacji", paymentsHelp: "Wyłączone: aplikacja pokazuje plany jako „wkrótce”.",
     dataLead: "Użytkownicy aplikacji, kredyty, Premium i zamówienia pojawią się tutaj po włączeniu bazy danych aplikacji (czeka na twoje potwierdzenie).",
     stats: { pieces: "Rzeczy w przymierzalni", visible: "Widoczne", own: "Ze zdjęciami na sylwetce", links: "Aktywne odnośniki" },
     cats: { dress: "Sukienka", top: "Top", jacket: "Marynarka", coat: "Płaszcz", trousers: "Spodnie", skirt: "Spódnica", hat: "Kapelusz", shoes: "Buty", jewelry: "Biżuteria" },
@@ -144,7 +145,7 @@ function Switch({ on, set, label, help }: { on: boolean; set: (v: boolean) => vo
   );
 }
 
-export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inApp = false, startTab }: { fontClass?: string; inApp?: boolean; startTab?: string; initial: { brand?: AppBrand; features?: Features; app: HovAppSettings; plans: AppPlans; garments: Garment[]; saved: boolean; providers: AuthProviders; orders: AdminAppOrder[]; members: AdminAppMember[]; testMode: { site: boolean; app: boolean }; myEmail: string; admin: boolean }; savedLabel: string; errorLabel: string }) {
+export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inApp = false, startTab, eurRate = 4.3 }: { fontClass?: string; inApp?: boolean; startTab?: string; eurRate?: number; initial: { brand?: AppBrand; features?: Features; app: HovAppSettings; plans: AppPlans; garments: Garment[]; saved: boolean; providers: AuthProviders; orders: AdminAppOrder[]; members: AdminAppMember[]; testMode: { site: boolean; app: boolean }; myEmail: string; admin: boolean }; savedLabel: string; errorLabel: string }) {
   const locale = useLocale();
   const t = L[locale as Lang] ?? L.en;
   const cl = (locale === "it" || locale === "pl" ? locale : "en") as "it" | "en" | "pl";
@@ -505,22 +506,30 @@ export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inAp
       {tab === "prices" && (
         <Card title={t.tabs.prices}>
           <p className="mb-4 text-sm text-black/55 dark:text-white/55">{t.pricesLead}</p>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <p className="mb-4 font-mono text-[11px] text-black/50 dark:text-white/50">{t.rateNow.replace("{r}", eurRate.toFixed(4))}</p>
+          <div className="grid grid-cols-2 items-end gap-3">
             <Field label={t.monthly}><input type="number" min={0} className={inputClass} value={plans.monthly} onChange={(e) => setPlans({ ...plans, monthly: Number(e.target.value) })} /></Field>
+            <Field label={t.monthlyEur}><input type="number" min={0} step="0.01" className={inputClass} value={plans.monthlyEur ?? ""} placeholder={`≈ ${eurOf(plans.monthly, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, monthlyEur: Number(e.target.value) > 0 ? Number(e.target.value) : null })} /></Field>
             <Field label={t.yearly}><input type="number" min={0} className={inputClass} value={plans.yearly} onChange={(e) => setPlans({ ...plans, yearly: Number(e.target.value) })} /></Field>
+            <Field label={t.yearlyEur}><input type="number" min={0} step="0.01" className={inputClass} value={plans.yearlyEur ?? ""} placeholder={`≈ ${eurOf(plans.yearly, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, yearlyEur: Number(e.target.value) > 0 ? Number(e.target.value) : null })} /></Field>
           </div>
           <p className={cn(labelClass, "mt-5")}>{t.packs}</p>
           <div className="space-y-2">
+            <div className="grid grid-cols-[1fr_1fr_1fr_2.25rem] gap-2 px-0.5 text-[10px] tracking-[0.12em] text-black/45 uppercase dark:text-white/45">
+              <span className="truncate">{t.credits}</span><span>PLN</span><span className="truncate">EUR · {t.eurEmpty}</span><span />
+            </div>
             {plans.packs.map((p, i) => (
-              <div key={i} className="flex items-center gap-2">
-                <input type="number" min={1} className={cn(inputClass, "w-28")} value={p.credits} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, credits: Number(e.target.value) } : x)) })} />
-                <span className="text-xs text-black/50 dark:text-white/50">{t.credits}</span>
-                <input type="number" min={0} className={cn(inputClass, "w-28")} value={p.pln} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, pln: Number(e.target.value) } : x)) })} />
-                <span className="text-xs text-black/50 dark:text-white/50">PLN</span>
-                <button type="button" aria-label={t.remove} onClick={() => setPlans({ ...plans, packs: plans.packs.filter((_, j) => j !== i) })} className="h-9 w-9 rounded-md border border-black/10 dark:border-white/15">×</button>
+              <div key={i} className="grid grid-cols-[1fr_1fr_1fr_2.25rem] items-center gap-2">
+                <input type="number" min={1} aria-label={t.credits} className={cn(inputClass, "min-w-0")} value={p.credits} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, credits: Number(e.target.value) } : x)) })} />
+                <input type="number" min={0} aria-label="PLN" className={cn(inputClass, "min-w-0")} value={p.pln} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, pln: Number(e.target.value) } : x)) })} />
+                <input type="number" min={0} step="0.01" aria-label="EUR" className={cn(inputClass, "min-w-0")} value={p.eur ?? ""} placeholder={`≈ ${eurOf(p.pln, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, eur: Number(e.target.value) > 0 ? Number(e.target.value) : null } : x)) })} />
+                <button type="button" aria-label={t.remove} onClick={() => setPlans({ ...plans, packs: plans.packs.filter((_, j) => j !== i) })} className="grid h-9 w-9 place-items-center rounded-md border border-black/10 dark:border-white/15">×</button>
               </div>
             ))}
-            <button type="button" className={btnGhost} onClick={() => setPlans({ ...plans, packs: [...plans.packs, { credits: 100, pln: 39 }] })}>+ {t.addPack}</button>
+            <div className="flex flex-wrap gap-2 pt-1">
+              <button type="button" className={btnGhost} onClick={() => setPlans({ ...plans, packs: [...plans.packs, { credits: 100, pln: 39, eur: null }] })}>+ {t.addPack}</button>
+              <button type="button" className={btnGhost} onClick={() => setPlans({ ...plans, monthlyEur: null, yearlyEur: null, packs: plans.packs.map((x) => ({ ...x, eur: null })) })}>↺ {t.eurAll}</button>
+            </div>
           </div>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <Field label={t.welcome}><input type="number" min={0} className={inputClass} value={plans.welcome} onChange={(e) => setPlans({ ...plans, welcome: Number(e.target.value) })} /></Field>

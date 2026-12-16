@@ -18,6 +18,11 @@ export default async function proxy(request: NextRequest) {
   const response = intl(req);
   // Home A/B test: a lasting random bucket 0-99 for this browser (the share of version B is set in Admin › Extras).
   if (!request.cookies.has("hov_ab")) response.cookies.set("hov_ab", String(Math.floor(Math.random() * 100)), { path: "/", maxAge: 31_536_000, sameSite: "lax" });
+  // Country from the host's geo header, when there is one: visitors outside Poland see euro prices first.
+  if (!request.cookies.has("hov_cc")) {
+    const cc = ["cf-ipcountry", "x-vercel-ip-country", "cloudfront-viewer-country", "x-country-code", "x-geo-country", "x-hcdn-country", "x-client-country"].map((h) => request.headers.get(h)).find((v) => v && /^[A-Za-z]{2}$/.test(v));
+    if (cc) response.cookies.set("hov_cc", cc.toUpperCase(), { path: "/", maxAge: 2_592_000, sameSite: "lax" });
+  }
   if (!request.cookies.getAll().some((c) => c.name.startsWith("sb-"))) return response;
   const supabase = createServerClient(SUPABASE_URL, SUPABASE_KEY, {
     cookies: {

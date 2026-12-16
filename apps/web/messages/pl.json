@@ -3622,7 +3622,8 @@
       "vipText": "Jesteś administratorem: w aplikacji wszystko jest otwarte za darmo. Aby zobaczyć ją oczami klienta, włącz profil testowy w Panelu › Testy.",
       "simText": "Używasz profilu testowego „{name}”: Premium i kredyty są jego, płatności są symulowane.",
       "playMoney": "Saldo testowe: {n} zł.",
-      "payTest": "Zapłać pieniędzmi testowymi"
+      "payTest": "Zapłać pieniędzmi testowymi",
+      "currency": "Waluta"
     },
     "self": {
       "kicker": "Self scanner",

@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import { MeView } from "@/components/hovapp/MeView";
 import { priceFormatter } from "@/lib/i18n-helpers";
+import { eurOf } from "@/lib/money";
 import { READING_KINDS } from "@/lib/reading-kinds";
 import { getSettings } from "@/lib/settings";
 import { skyNow } from "@/lib/sky";
@@ -11,6 +12,11 @@ export default async function AppMe({ params }: { params: Promise<{ locale: stri
   setRequestLocale(locale);
   const s = await getSettings();
   const fmt = priceFormatter(locale, "PLN");
+  const fe = priceFormatter(locale, "EUR");
+  const rate = s.fx.eur_pln;
+  const ap = s.appPlans;
+  const eurM = eurOf(ap.monthly, ap.monthlyEur, rate);
+  const eurY = eurOf(ap.yearly, ap.yearlyEur, rate);
   const plans = {
     monthly: fmt.format(s.appPlans.monthly),
     yearly: fmt.format(s.appPlans.yearly),
@@ -20,8 +26,10 @@ export default async function AppMe({ params }: { params: Promise<{ locale: stri
     welcome: s.appPlans.welcome,
     premiumCredits: s.appPlans.premiumCredits,
     costs: s.appPlans.costs,
+    geo: s.features.geoCurrency !== false,
+    eur: { monthly: fe.format(eurM), yearly: fe.format(eurY), num: { monthly: eurM, yearly: eurY }, packs: ap.packs.map((p) => { const e = eurOf(p.pln, p.eur, rate); return { credits: p.credits, price: fe.format(e), amount: e }; }) },
   };
   const moonSign = skyNow(new Date()).planets.find((p) => p.body === "Moon")!.sign;
-  const readings = READING_KINDS.map((k) => ({ kind: k, price: fmt.format(s.readingPrices[k].PLN) }));
+  const readings = READING_KINDS.map((k) => ({ kind: k, price: fmt.format(s.readingPrices[k].PLN), priceEur: fe.format(eurOf(s.readingPrices[k].PLN, s.readingPrices[k].EURfix, rate)) }));
   return <MeView moonSign={moonSign} plans={plans} readings={readings} pay={{ iban: s.payment.iban, holder: s.payment.holder, blik: s.payment.blik_phone, note: s.payment.note }} />;
 }

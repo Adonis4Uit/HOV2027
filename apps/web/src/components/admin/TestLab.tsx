@@ -7,6 +7,7 @@ import { SimCheckout, type SimMethod, type SimOutcome, type SimResult } from "@/
 import { cn } from "@/lib/cn";
 import { enterAs } from "@/lib/impersonate";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { useToast } from "./Toaster";
 import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass } from "./ui";
 
@@ -84,7 +85,7 @@ const T = {
   },
   namePh: { pl: "np. Anna Testowa (puste = wymyślę imię)", en: "e.g. Anna Test (empty = I'll pick a name)", it: "es. Anna Prova (vuoto = scelgo io un nome)" },
   emailPh: { pl: "puste = Twój e-mail z dopiskiem +hovtest", en: "empty = your e-mail with a +hovtest tag", it: "vuoto = la tua email con +hovtest" },
-  quickNote: { pl: "Szybkie przyciski używają nazwy wpisanej wyżej (jeśli jest) i dają 1000 zł oraz 1000 € na płatności testowe. Puste pole kwoty = 1000.", en: "The quick buttons use the name typed above (if any) and give 1000 zł and 1000 € for test payments. An empty amount = 1000.", it: "I pulsanti rapidi usano il nome scritto sopra (se c'è) e danno 1000 zł e 1000 € per i pagamenti di prova. Importo vuoto = 1000." },
+  quickNote: { pl: "Puste pole kwoty = 1000 zł i 1000 € na płatności testowe.", en: "An empty amount = 1000 zł and 1000 € for test payments.", it: "Importo vuoto = 1000 zł e 1000 € per i pagamenti di prova." },
   testModeOff: { pl: "Tryb testowy jest wyłączony: włącz go niżej (Strona / Aplikacja), aby konta testowe płaciły na niby.", en: "Test mode is off: switch it on below (Site / App) so test accounts pay with play money.", it: "La modalità di prova è spenta: accendila qui sotto (Sito / App) perché gli account di prova paghino con soldi finti." },
   tabSim: { pl: "Symulacja (bez logowania)", en: "Simulation (no sign-in)", it: "Simulazione (senza accesso)" },
   tabReal: { pl: "Prawdziwi użytkownicy testowi", en: "Real test users", it: "Utenti di prova reali" },
@@ -97,6 +98,7 @@ const T = {
   handlePh: { pl: "np. anna.testowa (puste = bez profilu w społeczności)", en: "e.g. anna.test (empty = no community profile)", it: "es. anna.prova (vuoto = senza profilo community)" },
   emailMode: { pl: "Adres e-mail", en: "E-mail address", it: "Indirizzo email" },
   mMine: { pl: "Twoja skrzynka (+hovtest)", en: "Your inbox (+hovtest)", it: "La tua casella (+hovtest)" },
+  hNone: { pl: "Nic", en: "Nothing", it: "Niente" },
   mFake: { pl: "Wymyślony (bez e-maili)", en: "Invented (no e-mails)", it: "Inventato (nessuna email)" },
   mCustom: { pl: "Wpiszę sama/sam", en: "I'll type it", it: "Lo scrivo io" },
   modeNote: {
@@ -116,6 +118,16 @@ const T = {
   random: { pl: "Losowa data", en: "Random date", it: "Data a caso" },
   community: { pl: "Widoczny w społeczności", en: "Visible in the community", it: "Visibile nella community" },
   realPresets: { pl: "Gotowe profile", en: "Ready profiles", it: "Profili pronti" },
+  has: { pl: "Co ma", en: "What it has", it: "Cosa ha" },
+  hMoney: { pl: "Pieniądze", en: "Money", it: "Soldi" },
+  comboNote: { pl: "Możesz wybrać kilka naraz (np. Pieniądze + Kredyty albo Pieniądze + Premium). Dotknij ponownie, aby odznaczyć; pola poniżej możesz jeszcze zmienić.", en: "You can pick several at once (e.g. Money + Credits or Money + Premium). Tap again to remove one; you can still change the fields below.", it: "Puoi sceglierne più di uno insieme (es. Soldi + Crediti o Soldi + Premium). Tocca di nuovo per togliere; i campi sotto li puoi ancora cambiare." },
+  inbox: { pl: "Skrzynka na e-maile testowe", en: "Inbox for test e-mails", it: "Casella per le email di prova" },
+  inboxNow: { pl: "E-maile przyjdą na", en: "E-mails will reach", it: "Le email arriveranno a" },
+  inboxEx: { pl: "przykładowy adres konta", en: "example account address", it: "indirizzo d'esempio dell'account" },
+  inboxEdit: { pl: "Zmień", en: "Change", it: "Cambia" },
+  inboxSave: { pl: "Zapisz", en: "Save", it: "Salva" },
+  inboxReset: { pl: "Mój e-mail konta", en: "My account e-mail", it: "La mia email dell'account" },
+  inboxHelp: { pl: "Każde konto testowe dostaje adres z dopiskiem +hovtest-… do tej skrzynki: Gmail, Outlook i większość poczty dostarcza je do Ciebie. Ustawienie widzisz tylko Ty.", en: "Each test account gets an address with a +hovtest-… tag on this inbox: Gmail, Outlook and most providers deliver them to you. Only you see this setting.", it: "Ogni account di prova riceve un indirizzo con l'aggiunta +hovtest-… su questa casella: Gmail, Outlook e quasi tutte le caselle te le consegnano. Questa impostazione la vedi solo tu." },
   rNew: { pl: "Nowa klientka (nic)", en: "New customer (nothing)", it: "Cliente nuova (niente)" },
   rShop: { pl: "Z pieniędzmi", en: "With money", it: "Con soldi" },
   rPrem: { pl: "Premium", en: "Premium", it: "Premium" },
@@ -131,6 +143,33 @@ const T = {
 type Persona = { id: string; name: string; credits: number; premium_until: string | null; note: string | null; created_at: string; pln: number; eur: number };
 /** Empty money field = 1000 (zł or €), the play money every test user starts with. */
 const money0 = (v: string | number) => (String(v).trim() === "" || !Number.isFinite(Number(v)) ? 1000 : Math.max(0, Math.min(10_000_000, Number(v))));
+type Has = { pln: string; eur: string; credits: number; days: number };
+/** Ready profiles that add up: Money, Premium and Credits can be combined; Everything and Nothing set them all. */
+function Combo({ v, set, L }: { v: Has; set: (p: Partial<Has>) => void; L: "pl" | "en" | "it" }) {
+  const money = money0(v.pln) > 0 || money0(v.eur) > 0;
+  const on = { money, prem: v.days > 0, cred: v.credits > 0 };
+  const chip = "inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-xs leading-tight transition-colors";
+  const btn = (k: keyof typeof on, label: string, add: Partial<Has>, off: Partial<Has>) => (
+    <button type="button" aria-pressed={on[k]} onClick={() => set(on[k] ? off : add)} className={cn(chip, on[k] ? "border-[#B08D57] bg-[#B08D57]/15" : "border-black/10 dark:border-white/15")}>
+      <span aria-hidden className={cn("grid h-4 w-4 shrink-0 place-items-center rounded-[5px] border text-[10px] leading-none", on[k] ? "border-[#B08D57] bg-[#B08D57] text-white" : "border-black/25 dark:border-white/30")}>{on[k] ? "✓" : ""}</span>
+      {label}
+    </button>
+  );
+  return (
+    <div className="mb-4">
+      <p className="mb-2 text-xs font-medium">{T.has[L]}</p>
+      <div className="flex flex-wrap items-center gap-2">
+        {btn("money", T.hMoney[L], { pln: "1000", eur: "1000" }, { pln: "0", eur: "0" })}
+        {btn("prem", T.rPrem[L], { days: 30 }, { days: 0 })}
+        {btn("cred", T.rCred[L], { credits: 200 }, { credits: 0 })}
+        <span aria-hidden className="mx-1 h-5 w-px bg-black/10 dark:bg-white/15" />
+        <button type="button" onClick={() => set({ pln: "1000", eur: "1000", credits: 500, days: 365 })} className={cn(chip, "border-black/10 dark:border-white/15")}>✦ {T.rAll[L]}</button>
+        <button type="button" onClick={() => set({ pln: "0", eur: "0", credits: 0, days: 0 })} className={cn(chip, "border-black/10 dark:border-white/15")}>{T.hNone[L]}</button>
+      </div>
+      <p className="mt-2 text-xs leading-relaxed text-black/45 dark:text-white/45">{T.comboNote[L]}</p>
+    </div>
+  );
+}
 type PEntry = { id: number; delta: number; balance: number; reason: string; ref: string | null; amount_pln: number | null; method: string | null; outcome: string | null; refunded: boolean; created_at: string };
 type Tester = { id: string; email: string; name: string | null; site: boolean; app: boolean; simulate: boolean; puppet: boolean; label: string | null; pln: number; eur: number; credits: number; premium_until: string | null };
 type Plans = { monthly: number; yearly: number; packs: { credits: number; pln: number }[] };
@@ -217,6 +256,29 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
   const [busy, setBusy] = useState("");
   const [wallet, setWallet] = useState<Record<string, { pln: number; eur: number }>>({});
   const [link, setLink] = useState<{ id: string; url: string } | null>(null);
+  // The inbox that receives the e-mails of test accounts made with "Your inbox": set here, seen only by this admin.
+  const { user } = useAuth();
+  const [inbox, setInbox] = useState("");
+  const [inboxDraft, setInboxDraft] = useState<string | null>(null);
+  useEffect(() => {
+    void sb.from("admin_prefs").select("test_inbox").maybeSingle().then(({ data }) => setInbox((data as { test_inbox?: string | null } | null)?.test_inbox ?? ""));
+  }, [sb]);
+  const baseInbox = inbox || user?.email || "";
+  const inboxFor = (name: string) => {
+    const [local, domain] = baseInbox.split("@");
+    if (!local || !domain) return "";
+    const tag = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "").slice(0, 12) || "test";
+    return `${local.split("+")[0]}+hovtest-${tag}${Math.floor(Math.random() * 900 + 100)}@${domain}`;
+  };
+  const saveInbox = async (v: string | null) => {
+    const val = v?.trim().toLowerCase() || null;
+    if (val && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val)) return toast("✗ e-mail", "error");
+    const { error } = await sb.from("admin_prefs").upsert({ user_id: user?.id, test_inbox: val, updated_at: new Date().toISOString() });
+    if (error) return toast(error.message, "error");
+    setInbox(val ?? "");
+    setInboxDraft(null);
+    toast("✓", "ok");
+  };
 
   const loadTesters = useCallback(async () => {
     const { data } = await sb.rpc("list_testers");
@@ -233,13 +295,6 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
     }
     return data as Record<string, string>;
   };
-  const REAL = [
-    { k: "new", label: T.rNew[L], v: { pln: "1000", eur: "1000", credits: 0, days: 0 } },
-    { k: "shop", label: T.rShop[L], v: { pln: "1000", eur: "1000", credits: 0, days: 0 } },
-    { k: "prem", label: T.rPrem[L], v: { pln: "1000", eur: "1000", credits: 0, days: 30 } },
-    { k: "cred", label: T.rCred[L], v: { pln: "1000", eur: "1000", credits: 200, days: 0 } },
-    { k: "all", label: T.rAll[L], v: { pln: "1000", eur: "1000", credits: 500, days: 365 } },
-  ];
   const randomBirth = () => {
     const d = new Date(Date.UTC(1965 + Math.floor(Math.random() * 40), Math.floor(Math.random() * 12), 1 + Math.floor(Math.random() * 28)));
     setAcc((a) => ({ ...a, bDate: d.toISOString().slice(0, 10) }));
@@ -256,7 +311,7 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
     const name = acc.name.trim() || autoName();
     const r = await call({
       action: "create", name, handle: acc.handle.trim() || undefined, community: acc.community, label: acc.label,
-      emailMode: acc.emailMode, email: acc.emailMode === "custom" ? acc.email : undefined, password: acc.password || undefined,
+      emailMode: acc.emailMode === "mine" && inboxFor(name) ? "custom" : acc.emailMode, email: acc.emailMode === "custom" ? acc.email : acc.emailMode === "mine" ? inboxFor(name) || undefined : undefined, password: acc.password || undefined,
       pln: money0(acc.pln), eur: money0(acc.eur), credits: acc.credits, premiumDays: acc.days, site: acc.site, app: acc.app, simulate: acc.simulate, locale: loc, birth,
     });
     setBusy("");
@@ -308,6 +363,7 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
 
       {only !== "site" && tab === "sim" && <Card title={T.appTitle[L]} action={<button type="button" className={btnGhost} onClick={() => void loadPeople()}>{T.reload[L]}</button>}>
         <p className="mb-5 text-sm leading-relaxed text-black/55 dark:text-white/55">{T.appLead[L]}</p>
+        <Combo L={L} v={form} set={(p) => setForm((f) => ({ ...f, ...p }))} />
         <div className="grid gap-3 sm:grid-cols-3">
           <Field label={T.name[L]}><input className={inputClass} value={form.name} maxLength={60} placeholder={T.namePh[L]} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
           <Field label={T.pln[L]}><input type="number" min={0} inputMode="decimal" className={inputClass} value={form.pln} placeholder="1000" onChange={(e) => setForm({ ...form, pln: e.target.value })} /></Field>
@@ -318,11 +374,6 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <button type="button" className={btnPrimary} onClick={() => void create()}>{T.create[L]}</button>
-          <span className="ml-2 text-xs text-black/45 dark:text-white/45">{T.presets[L]}:</span>
-          <button type="button" className={small} onClick={() => void create({ name: T.pOnly[L], credits: 0, days: 30 })}>{T.pOnly[L]}</button>
-          <button type="button" className={small} onClick={() => void create({ name: T.cOnly[L], credits: 100, days: 0 })}>{T.cOnly[L]}</button>
-          <button type="button" className={small} onClick={() => void create({ name: T.both[L], credits: 100, days: 30 })}>{T.both[L]}</button>
-          <button type="button" className={small} onClick={() => void create({ name: T.none[L], credits: 0, days: 0 })}>{T.none[L]}</button>
         </div>
         <p className="mt-2 text-xs text-black/45 dark:text-white/45">{T.quickNote[L]}</p>
 
@@ -387,13 +438,7 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
       {(only === "site" || tab === "real") && <Card title={T.siteTitle[L]} action={<button type="button" className={btnGhost} onClick={() => void loadTesters()}>{T.reload[L]}</button>}>
         <p className="mb-3 text-sm leading-relaxed text-black/55 dark:text-white/55">{T.siteLead[L]}</p>
         <p className="mb-5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm leading-relaxed">{T.enterNote[L]}</p>
-        <div className="mb-4 flex flex-wrap items-center gap-2">
-          <span className="text-xs text-black/45 dark:text-white/45">{T.realPresets[L]}:</span>
-          {REAL.map((r) => (
-            <button key={r.k} type="button" className={cn(small, preset === r.k && "border-[#B08D57] bg-[#B08D57]/15")} onClick={() => { setPreset(r.k); setAcc((a) => ({ ...a, ...r.v })); }}>{r.label}</button>
-          ))}
-        </div>
-        <p className="-mt-2 mb-4 text-xs text-black/45 dark:text-white/45">{T.presetNote[L]}</p>
+        <Combo L={L} v={acc} set={(p) => { setPreset(""); setAcc((a) => ({ ...a, ...p })); }} />
         <div className="grid gap-3 sm:grid-cols-3">
           <Field label={T.name[L]}><input className={inputClass} value={acc.name} maxLength={60} placeholder={T.namePh[L]} onChange={(e) => setAcc({ ...acc, name: e.target.value })} /></Field>
           <Field label={T.handle[L]}><input className={inputClass} value={acc.handle} maxLength={24} placeholder={T.handlePh[L]} autoCapitalize="none" onChange={(e) => setAcc({ ...acc, handle: e.target.value.toLowerCase().replace(/[^a-z0-9._]/g, "") })} /></Field>
@@ -410,6 +455,26 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
             ))}
           </div>
           {acc.emailMode === "custom" && <input type="email" className={cn(inputClass, "mt-2")} value={acc.email} placeholder="nome@esempio.it" onChange={(e) => setAcc({ ...acc, email: e.target.value })} />}
+          {acc.emailMode === "mine" && (
+            <div className="mt-2 rounded-lg border border-[#B08D57]/40 bg-[#B08D57]/[0.06] px-3 py-3 text-xs leading-relaxed">
+              <p className="font-medium">{T.inbox[L]}</p>
+              {inboxDraft === null ? (
+                <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                  <span className="min-w-0 break-all font-mono text-[13px]">{baseInbox || "—"}</span>
+                  <button type="button" className={small} onClick={() => setInboxDraft(baseInbox)}>{T.inboxEdit[L]}</button>
+                  {inbox && <button type="button" className={small} onClick={() => void saveInbox(null)}>↺ {T.inboxReset[L]}</button>}
+                </div>
+              ) : (
+                <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                  <input type="email" className={cn(inputClass, "min-w-0 flex-1 basis-56")} value={inboxDraft} placeholder="nome@gmail.com" autoComplete="email" onChange={(e) => setInboxDraft(e.target.value)} />
+                  <button type="button" className={small} onClick={() => void saveInbox(inboxDraft)}>{T.inboxSave[L]}</button>
+                  <button type="button" className={small} onClick={() => setInboxDraft(null)}>✕</button>
+                </div>
+              )}
+              {baseInbox && <p className="mt-2 text-black/55 dark:text-white/55">{T.inboxEx[L]}: <span className="break-all font-mono">{(baseInbox.split("@")[0] ?? "").split("+")[0]}+hovtest-anna123@{baseInbox.split("@")[1]}</span></p>}
+              <p className="mt-1 text-black/50 dark:text-white/50">{T.inboxHelp[L]}</p>
+            </div>
+          )}
           <p className="mt-2 text-xs leading-relaxed text-black/50 dark:text-white/50">{T.modeNote[L]}</p>
         </fieldset>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">

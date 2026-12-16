@@ -47,7 +47,7 @@ export default async function HovAppAdmin({ params, searchParams }: { params: Pr
         <Link href="/admin/hovapp" className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 px-4 text-[10px] tracking-[0.18em] uppercase">{t.full} ↗</Link>
       </header>
       <div className="hov-app-admin">
-        <HovAppManager inApp startTab={tab ?? "design"} fontClass={appFontClass} initial={{ brand: s.appBrand, features: s.features, app: s.hovApp, plans: s.appPlans, garments: g.list, saved: g.saved, providers: s.authProviders, testMode: s.testMode, myEmail: profile?.email ?? user?.email ?? "", admin: role === "admin", orders: (o.data ?? []) as AdminAppOrder[], members: (m.data ?? []) as AdminAppMember[] }} savedLabel={d.common.saved} errorLabel={d.common.error} />
+        <HovAppManager inApp startTab={tab ?? "design"} fontClass={appFontClass} initial={{ brand: s.appBrand, features: s.features, app: s.hovApp, plans: s.appPlans, garments: g.list, saved: g.saved, providers: s.authProviders, testMode: s.testMode, myEmail: profile?.email ?? user?.email ?? "", admin: role === "admin", orders: (o.data ?? []) as AdminAppOrder[], members: (m.data ?? []) as AdminAppMember[] }} savedLabel={d.common.saved} errorLabel={d.common.error} eurRate={s.fx.eur_pln} />
       </div>
     </div>
   );

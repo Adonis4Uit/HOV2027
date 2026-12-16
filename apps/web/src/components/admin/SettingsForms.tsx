@@ -67,15 +67,16 @@ export function SettingsForms({ s, d }: { s: SiteSettings; d: AdminDict }) {
       <Section
         title={t.prices}
         d={d}
-        onSave={(f) => setSetting("reading_prices", Object.fromEntries((["matrix", "astral", "numerology", "complete"] as const).map((k) => [k, { PLN: num(f, `${k}-PLN`), EUR: Math.round(num(f, `${k}-PLN`) / s.fx.eur_pln) }])))}
+        onSave={(f) => setSetting("reading_prices", Object.fromEntries((["matrix", "astral", "numerology", "complete"] as const).map((k) => { const fix = num(f, `${k}-EURfix`); return [k, { PLN: num(f, `${k}-PLN`), EUR: fix > 0 ? fix : Math.round(num(f, `${k}-PLN`) / s.fx.eur_pln), EURfix: fix > 0 ? fix : null }]; })))}
       >
         {(["matrix", "astral", "numerology", "complete"] as const).map((k) => (
-          <div key={k} className="grid grid-cols-[1fr_130px_90px] items-end gap-3">
-            <p className="pb-2.5 text-sm">{d.readings.kinds[k]}</p>
+          <div key={k} className="grid grid-cols-2 items-end gap-3 sm:grid-cols-[1fr_130px_150px]">
+            <p className="col-span-2 pb-0 text-sm sm:col-span-1 sm:pb-2.5">{d.readings.kinds[k]}</p>
             <Field label="PLN"><input name={`${k}-PLN`} type="number" min={0} defaultValue={s.readingPrices[k].PLN} className={inputClass} /></Field>
-            <p className="pb-2.5 text-right font-mono text-xs text-black/50 dark:text-white/50">≈ €{Math.round(s.readingPrices[k].PLN / s.fx.eur_pln)}</p>
+            <Field label={t.eurOpt}><input name={`${k}-EURfix`} type="number" min={0} step="0.01" defaultValue={s.readingPrices[k].EURfix ?? ""} placeholder={`≈ ${Math.round(s.readingPrices[k].PLN / s.fx.eur_pln)}`} className={inputClass} /></Field>
           </div>
         ))}
+        <p className="text-xs text-black/55 dark:text-white/55">{t.eurOptNote}</p>
       </Section>
 
       <FxSection s={s} d={d} />

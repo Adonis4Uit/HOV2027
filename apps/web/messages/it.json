@@ -3622,7 +3622,8 @@
       "vipText": "Sei l'amministratore: nell'app è tutto aperto e gratis. Per vederla come una cliente, accendi un profilo di prova in Admin › Prove.",
       "simText": "Stai usando il profilo di prova «{name}»: Premium e crediti sono suoi, i pagamenti sono simulati.",
       "playMoney": "Saldo di prova: {n} zł.",
-      "payTest": "Paga con i soldi di prova"
+      "payTest": "Paga con i soldi di prova",
+      "currency": "Valuta"
     },
     "self": {
       "kicker": "Self scanner",

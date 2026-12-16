@@ -1,4 +1,5 @@
 "use client";
+import { saveCurrency, startCurrency } from "@/lib/money";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 export type Currency = "PLN" | "EUR";
@@ -24,10 +25,9 @@ type BagState = {
 
 const Ctx = createContext<BagState | null>(null);
 const BAG_KEY = "hov-bag-v2"; // v2: euro prices follow the NBP rate or the piece's own euro price
-const CUR_KEY = "hov-currency";
 
 /** The bag (1-of-1 pieces, so no quantities) and the chosen currency, kept in this browser. */
-export function BagProvider({ children, enabled, eurRate = 4.3 }: { children: React.ReactNode; enabled: boolean; eurRate?: number }) {
+export function BagProvider({ children, enabled, eurRate = 4.3, geo = true }: { children: React.ReactNode; enabled: boolean; eurRate?: number; /** Visitors outside Poland see euro until they choose. */ geo?: boolean }) {
   const [items, setItems] = useState<BagItem[]>([]);
   const [open, setOpen] = useState(false);
   const [currency, setCur] = useState<Currency>("PLN");
@@ -36,9 +36,9 @@ export function BagProvider({ children, enabled, eurRate = 4.3 }: { children: Re
     try {
       const saved = JSON.parse(localStorage.getItem(BAG_KEY) ?? "[]");
       if (Array.isArray(saved)) setItems(saved.filter((i) => i && typeof i.id === "string"));
-      const c = localStorage.getItem(CUR_KEY);
-      if (c === "EUR" || c === "PLN") setCur(c);
+      setCur(startCurrency(geo));
     } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const persist = (next: BagItem[]) => {
@@ -71,9 +71,7 @@ export function BagProvider({ children, enabled, eurRate = 4.3 }: { children: Re
       currency,
       setCurrency: (c) => {
         setCur(c);
-        try {
-          localStorage.setItem(CUR_KEY, c);
-        } catch {}
+        saveCurrency(c);
       },
       enabled,
       eurRate,
@@ -96,6 +94,7 @@ export function formatMoney(amount: number, currency: Currency, locale: string) 
   return new Intl.NumberFormat(locale === "pl" ? "pl-PL" : locale === "it" ? "it-IT" : "en-GB", {
     style: "currency",
     currency,
-    maximumFractionDigits: 0,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
   }).format(amount);
 }

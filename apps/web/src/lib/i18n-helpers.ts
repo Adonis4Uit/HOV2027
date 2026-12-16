@@ -26,6 +26,7 @@ export function priceFormatter(locale: string, currency: "PLN" | "EUR" = "PLN") 
   return new Intl.NumberFormat(locale === "pl" ? "pl-PL" : locale === "it" ? "it-IT" : "en-GB", {
     style: "currency",
     currency,
-    maximumFractionDigits: 0,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
   });
 }

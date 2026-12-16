@@ -7,6 +7,7 @@ import { Icon, ZODIAC_ICONS, type IconName } from "@/components/icons/Icon";
 import { Link, useRouter } from "@/i18n/navigation";
 import { setSetting } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
+import { eurOf } from "@/lib/money";
 import { HOME_BLOCK_KEYS, HOME_BLOCK_NEEDS, SECTION_KEYS, SECTION_PATHS, type HomeBlock, type HomeBlockKey, type SectionKey, type Sections, type ZodiacStyle } from "@/lib/sections";
 import { NavIcon } from "@/components/icons/NavIcon";
 import { IconUpload } from "./IconUpload";
@@ -80,12 +81,12 @@ function Switch({ on, onChange, disabled, label }: { on: boolean; onChange: (v: 
 }
 
 const APP_L = {
-  pl: { title: "Aplikacja HOV (/hovapp)", lead: "Ceny Premium i pakietów kredytów w PLN (EUR z kursu). Teksty planów: Admin › Teksty › HovApp.", monthly: "Premium miesięcznie (PLN)", yearly: "Premium rocznie (PLN)", packs: "Pakiety kredytów", credits: "kredytów", addPack: "Dodaj pakiet", payments: "Płatności online włączone (dopiero po podłączeniu Stripe / Przelewy24)", save: "Zapisz ceny aplikacji" },
-  en: { title: "HOV app (/hovapp)", lead: "Premium and credit pack prices in PLN (EUR from the rate). Plan texts: Admin › Texts › HovApp.", monthly: "Premium monthly (PLN)", yearly: "Premium yearly (PLN)", packs: "Credit packs", credits: "credits", addPack: "Add pack", payments: "Online payments on (only once Stripe / Przelewy24 are connected)", save: "Save app prices" },
-  it: { title: "App HOV (/hovapp)", lead: "Prezzi di Premium e pacchetti di crediti in PLN (EUR dal cambio). Testi dei piani: Admin › Testi › HovApp.", monthly: "Premium mensile (PLN)", yearly: "Premium annuale (PLN)", packs: "Pacchetti di crediti", credits: "crediti", addPack: "Aggiungi pacchetto", payments: "Pagamenti online attivi (solo dopo aver collegato Stripe / Przelewy24)", save: "Salva i prezzi dell'app" },
+  pl: { title: "Aplikacja HOV (/hovapp)", lead: "Ceny Premium i pakietów kredytów w PLN. Cena w euro jest opcjonalna: pusta = kurs NBP z dnia, także przy płatności. Teksty planów: Admin › Teksty › HovApp.", eur: "EUR (opcjonalnie)", monthly: "Premium miesięcznie (PLN)", yearly: "Premium rocznie (PLN)", packs: "Pakiety kredytów", credits: "kredytów", addPack: "Dodaj pakiet", payments: "Płatności online włączone (dopiero po podłączeniu Stripe / Przelewy24)", save: "Zapisz ceny aplikacji" },
+  en: { title: "HOV app (/hovapp)", lead: "Premium and credit pack prices in PLN. The euro price is optional: empty = the day's NBP rate, at payment too. Plan texts: Admin › Texts › HovApp.", eur: "EUR (optional)", monthly: "Premium monthly (PLN)", yearly: "Premium yearly (PLN)", packs: "Credit packs", credits: "credits", addPack: "Add pack", payments: "Online payments on (only once Stripe / Przelewy24 are connected)", save: "Save app prices" },
+  it: { title: "App HOV (/hovapp)", lead: "Prezzi di Premium e pacchetti di crediti in PLN. Il prezzo in euro è facoltativo: vuoto = cambio NBP del giorno, anche al pagamento. Testi dei piani: Admin › Testi › HovApp.", eur: "EUR (facoltativo)", monthly: "Premium mensile (PLN)", yearly: "Premium annuale (PLN)", packs: "Pacchetti di crediti", credits: "crediti", addPack: "Aggiungi pacchetto", payments: "Pagamenti online attivi (solo dopo aver collegato Stripe / Przelewy24)", save: "Salva i prezzi dell'app" },
 };
 
-export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel, only }: { only?: "dock"; initial: { sections: Sections; home: HomeBlock[]; zodiacStyle: ZodiacStyle; mobileNav: "bar" | "menu" | "choice"; maintenance: Maintenance; floatDock: FloatDock; appPlans: AppPlans }; shopEnabled: boolean; savedLabel: string; errorLabel: string }) {
+export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel, only, eurRate = 4.3 }: { only?: "dock"; eurRate?: number; initial: { sections: Sections; home: HomeBlock[]; zodiacStyle: ZodiacStyle; mobileNav: "bar" | "menu" | "choice"; maintenance: Maintenance; floatDock: FloatDock; appPlans: AppPlans }; shopEnabled: boolean; savedLabel: string; errorLabel: string }) {
   const locale = useLocale() as keyof typeof L;
   const t = L[locale] ?? L.en;
   const DX = ({
@@ -356,15 +357,19 @@ export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel, 
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="text-sm">{A.monthly}<input type="number" min={1} step="0.01" value={plans.monthly} onChange={(e) => setPlans({ ...plans, monthly: Number(e.target.value) })} className={inputClass} /></label>
             <label className="text-sm">{A.yearly}<input type="number" min={1} step="0.01" value={plans.yearly} onChange={(e) => setPlans({ ...plans, yearly: Number(e.target.value) })} className={inputClass} /></label>
+            <label className="text-sm">{A.monthly.replace("PLN", "EUR")}<input type="number" min={0} step="0.01" value={plans.monthlyEur ?? ""} placeholder={`≈ ${eurOf(plans.monthly, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, monthlyEur: Number(e.target.value) > 0 ? Number(e.target.value) : null })} className={inputClass} /></label>
+            <label className="text-sm">{A.yearly.replace("PLN", "EUR")}<input type="number" min={0} step="0.01" value={plans.yearlyEur ?? ""} placeholder={`≈ ${eurOf(plans.yearly, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, yearlyEur: Number(e.target.value) > 0 ? Number(e.target.value) : null })} className={inputClass} /></label>
           </div>
           <p className="mt-4 text-sm font-medium">{A.packs}</p>
           <ul className="mt-2 space-y-2">
             {plans.packs.map((p, i) => (
-              <li key={i} className="flex items-center gap-2 text-sm">
+              <li key={i} className="flex flex-wrap items-center gap-2 text-sm">
                 <input type="number" min={1} value={p.credits} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, credits: Number(e.target.value) } : x)) })} className={cn(inputClass, "w-24")} aria-label={A.credits} />
                 <span>{A.credits} =</span>
                 <input type="number" min={1} step="0.01" value={p.pln} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, pln: Number(e.target.value) } : x)) })} className={cn(inputClass, "w-24")} aria-label="PLN" />
                 <span>PLN</span>
+                <input type="number" min={0} step="0.01" value={p.eur ?? ""} placeholder={`≈ ${eurOf(p.pln, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, eur: Number(e.target.value) > 0 ? Number(e.target.value) : null } : x)) })} className={cn(inputClass, "w-24")} aria-label={A.eur} />
+                <span>EUR</span>
                 <button type="button" onClick={() => setPlans({ ...plans, packs: plans.packs.filter((_, j) => j !== i) })} className="ml-auto text-red-700 hover:underline dark:text-red-300">{t.remove}</button>
               </li>
             ))}

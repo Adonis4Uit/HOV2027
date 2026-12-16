@@ -1,5 +1,7 @@
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { Icon } from "@/components/icons/Icon";
+import { Price } from "@/components/shop/Price";
+import { eurOf } from "@/lib/money";
 import { Link } from "@/i18n/navigation";
 import { getSettings } from "@/lib/settings";
 import { pickLang } from "@/lib/tarot";
@@ -11,8 +13,10 @@ export async function ReadingsBand() {
   const t = await getTranslations("Home.readings");
   const fmt = await getFormatter();
   const lang = pickLang(await getLocale());
-  const { readingPrices } = await getSettings();
-  const from = fmt.number(Math.min(...Object.values(readingPrices).map((p) => p.PLN)), { style: "currency", currency: "PLN", maximumFractionDigits: 0 });
+  const { readingPrices, fx } = await getSettings();
+  const cheapest = Object.values(readingPrices).reduce((a, b) => (b.PLN < a.PLN ? b : a));
+  const from = <Price pln={cheapest.PLN} eur={eurOf(cheapest.PLN, cheapest.EURfix, fx.eur_pln)} />;
+  void fmt;
   const { arcanum } = await getOracleHelpers();
   const cards = [21, 3, 17, 9, 1].map(arcanum);
   return (
@@ -31,7 +35,7 @@ export async function ReadingsBand() {
             <Link href="/readings" data-magnetic className="inline-flex h-14 items-center gap-3 bg-[#C6A15B] px-8 text-[11px] font-medium tracking-[0.28em] text-[#141117] uppercase transition-colors hover:bg-[#E3C98F]">
               {t("cta")} <Icon name="arrow" className="h-4 w-4" />
             </Link>
-            <span className="font-mono text-xs text-white/50">{t("from", { price: from })}</span>
+            <span className="font-mono text-xs text-white/50">{t("from", { price: "\u0001" }).split("\u0001").flatMap((x, i) => (i ? [<span key={i}>{from}</span>, x] : [x]))}</span>
           </div>
         </div>
         <CardFan cards={cards.map((a) => ({ src: a.image, alt: a.title[lang] }))} />

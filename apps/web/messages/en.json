@@ -3622,7 +3622,8 @@
       "vipText": "You are the administrator: everything in the app is open for free. To see it as a customer, switch on a test profile in Admin › Tests.",
       "simText": "You are using the test profile “{name}”: Premium and credits are its own, payments are simulated.",
       "playMoney": "Test balance: {n} zł.",
-      "payTest": "Pay with test money"
+      "payTest": "Pay with test money",
+      "currency": "Currency"
     },
     "self": {
       "kicker": "Self scanner",

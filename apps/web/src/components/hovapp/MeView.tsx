@@ -7,13 +7,14 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import type { Sign } from "@hov/astro/zodiac";
 import { SKIN_SWATCH } from "@/lib/app-skins";
+import { useCurrency } from "./useCurrency";
 import { useAppConfig } from "./AppConfig";
 import { AppWallet, type PayInfo, type WalletPlans } from "./AppWallet";
 import { useMyChart } from "./useMyChart";
 import { PassportsBlock } from "./PassportsBlock";
 import { Badges, WidgetLink } from "./Badges";
 
-type Reading = { kind: string; price: string };
+type Reading = { kind: string; price: string; priceEur?: string };
 
 /** HOV app › Me: your profile and sky, Premium, credit packs, the paid readings, language and the boutique. */
 export function MeView({ plans, readings, pay, moonSign }: { plans: WalletPlans; readings: Reading[]; pay: PayInfo; moonSign: Sign }) {
@@ -26,6 +27,7 @@ export function MeView({ plans, readings, pay, moonSign }: { plans: WalletPlans;
   const { user, profile, signOut } = useAuth();
   const { chart } = useMyChart();
   const { skins, skinPicker, current, setSkin, resetSkin, skin: houseSkin } = useAppConfig();
+  const [cur] = useCurrency(plans.geo !== false, !!plans.eur);
   const name = profile?.full_name || t("guest");
   return (
     <div className="space-y-8">
@@ -90,7 +92,7 @@ export function MeView({ plans, readings, pay, moonSign }: { plans: WalletPlans;
             <li key={r.kind}>
               <Link href={`/readings/${r.kind}`} className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-[color:var(--app-gold)]/60">
                 <span className="flex items-center gap-3"><Icon name="reading" className="h-5 w-5 text-[color:var(--app-glow)]" /> <span className="font-display text-lg">{tr(`kinds.${r.kind}.title`)}</span></span>
-                <span className="font-mono text-sm text-[color:var(--app-ink)]/70">{r.price} →</span>
+                <span className="font-mono text-sm text-[color:var(--app-ink)]/70">{cur === "EUR" && r.priceEur ? r.priceEur : r.price} →</span>
               </Link>
             </li>
           ))}
