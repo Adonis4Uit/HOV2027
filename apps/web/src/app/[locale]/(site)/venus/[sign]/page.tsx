@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { SignDeepDive } from "@/components/guide/SignDeepDive";
+import { VenusPerfume } from "@/components/astrology/VenusPerfume";
 import { PaletteLab } from "@/components/guide/PaletteLab";
 import { PiecesRail } from "@/components/guide/PiecesRail";
 import { SignChapterNav } from "@/components/guide/SignChapterNav";
@@ -274,6 +275,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
       {/* The three faces of the sign, and a way to send the chapter to someone. */}
       <section className="mx-auto max-w-[1440px] px-6 pt-20 md:pt-28">
         <VenusVisit sign={sign} signIn={signsIn[sign]} />
+        <VenusPerfume sign={sign as Sign} className="mx-auto mt-16 max-w-xl" />
         <div className="mt-16"><Decans sign={sign} /></div>
         <div className="mt-10 flex justify-center"><ShareButton /></div>
       </section>

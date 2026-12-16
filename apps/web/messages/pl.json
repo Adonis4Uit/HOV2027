@@ -4227,6 +4227,33 @@
         "noScan": "Zrób skan, a dobierzemy rzeczy do Twojej palety. Na razie: jesień.",
         "none": "W tej chwili w sklepie nie ma rzeczy w Twoich kolorach."
       }
+    },
+    "todayX": {
+      "alert": {
+        "kicker": "Wenus zmienia znak",
+        "title": "Za {n, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} Wenus wchodzi w znak {sign}",
+        "text": "Przygotuj się: tak ubrać się na jej przyjście."
+      },
+      "outfit": {
+        "kicker": "Strój dnia",
+        "title": "Wenus w znaku {sign}",
+        "piece": "Rzecz dnia",
+        "shop": "Rzeczy na dziś"
+      },
+      "notify": "Daj mi znać",
+      "notifyOn": "Powiadomimy Cię, kiedy otworzysz aplikację tego dnia.",
+      "notifyNoPerm": "Bez zgody na powiadomienia pokażemy wiadomość tutaj, w aplikacji.",
+      "arrived": {
+        "title": "Wenus jest już w znaku {sign}",
+        "text": "Otwórz HOV APP i zobacz strój dnia."
+      },
+      "voice": {
+        "title": "Posłuchaj czytania na dziś",
+        "text": "Wenus, Księżyc i strój dnia, czytane na głos.",
+        "stop": "Zatrzymaj",
+        "intro": "Dzień dobry. Dziś jest {date}.",
+        "venus": "Wenus jest w znaku {sign}."
+      }
     }
   },
   "Fitting": {
@@ -5346,5 +5373,151 @@
     "giftNote": "Pocztówka powstaje w twojej przeglądarce. Link otwiera paszport w kalkulatorze, bez zakładania konta.",
     "cardKicker": "Paszport Wenus",
     "cardVenus": "Wenus w {sign}"
+  },
+  "LunarShop": {
+    "kicker": "Zakupy z Księżycem",
+    "title": "Dzień na zakupy",
+    "score": "Ocena dnia",
+    "best": "Dobry dzień na zakupy",
+    "kind": {
+      "plan": {
+        "title": "Zaplanuj",
+        "text": "Nów: spisz listę życzeń, jeszcze nic nie kupuj."
+      },
+      "try": {
+        "title": "Przymierz",
+        "text": "Księżyc rośnie: przymierz kolor, którego nie byłaś pewna."
+      },
+      "buy": {
+        "title": "Kupuj z głową",
+        "text": "Pierwsza kwadra: decyzje. Dobry dzień na rzecz, na którą czekasz."
+      },
+      "refine": {
+        "title": "Dopracuj",
+        "text": "Księżyc prawie pełny: dodatki, krawiec, guziki."
+      },
+      "treat": {
+        "title": "Rzecz wyjątkowa",
+        "text": "Pełnia: dzień na sukienkę na wieczór albo coś mocnego."
+      },
+      "swap": {
+        "title": "Wymieniaj",
+        "text": "Księżyc maleje: wymiana, oddawanie, nowe życie dla starych rzeczy."
+      },
+      "clear": {
+        "title": "Porządki",
+        "text": "Ostatnia kwadra: przejrzyj szafę zamiast kupować."
+      },
+      "rest": {
+        "title": "Odpocznij",
+        "text": "Stary Księżyc: odłóż portfel, noś to, co już kochasz."
+      }
+    },
+    "element": {
+      "fire": "Księżyc w ogniu: czerwienie, złoto, mocne ramiona.",
+      "earth": "Księżyc w ziemi: inwestycje, wełna, skóra, rzeczy na lata.",
+      "air": "Księżyc w powietrzu: dodatki, wzory, lekkość.",
+      "water": "Księżyc w wodzie: miękkie tkaniny, jedwab, bielizna, wygoda."
+    }
+  },
+  "Perfume": {
+    "kicker": "Perfumy Twojej Wenus",
+    "title": "Zapach Wenus w znaku {sign}",
+    "notes": "Nuty",
+    "how": "Jak nosić",
+    "tip": "To kierunek zapachowy, nie konkretna marka: szukaj go w perfumerii.",
+    "signs": {
+      "aries": {
+        "family": "Przyprawowy i skórzany",
+        "notes": "Różowy pieprz · skóra · imbir",
+        "how": "Na pierwsze wejście: dwa psiknięcia na szyję, nic więcej."
+      },
+      "taurus": {
+        "family": "Kwiatowy i kremowy",
+        "notes": "Róża · irys · drzewo sandałowe",
+        "how": "Na nadgarstki i na szal z kaszmiru: trzyma się cały dzień."
+      },
+      "gemini": {
+        "family": "Cytrusowy i zielony",
+        "notes": "Bergamotka · mięta · neroli",
+        "how": "Lekki, do odświeżenia w ciągu dnia: zawsze w torebce."
+      },
+      "cancer": {
+        "family": "Pudrowy i mleczny",
+        "notes": "Fiołek · piżmo · mleko figowe",
+        "how": "Jak skóra po kąpieli: blisko ciała, dla tych, którzy są blisko."
+      },
+      "leo": {
+        "family": "Złoty i ambrowy",
+        "notes": "Ambra · szafran · tuberoza",
+        "how": "Na wieczór, na dekolt: zostaje w pokoju, kiedy wychodzisz."
+      },
+      "virgo": {
+        "family": "Czysty i ziołowy",
+        "notes": "Lawenda · biała herbata · cedr",
+        "how": "Jedno psiknięcie na czystą koszulę: porządek, który pachnie."
+      },
+      "libra": {
+        "family": "Kwiatowy i jedwabisty",
+        "notes": "Peonia · jaśmin · białe piżmo",
+        "how": "Rozpyl w powietrzu i przejdź przez chmurkę: harmonia bez przesady."
+      },
+      "scorpio": {
+        "family": "Ciemny i dymny",
+        "notes": "Oud · paczula · czarna róża",
+        "how": "Mało, za uchem: tajemnica, którą trzeba poczuć z bliska."
+      },
+      "sagittarius": {
+        "family": "Drzewny i podróżny",
+        "notes": "Kardamon · wetyweria · kadzidło",
+        "how": "Na kurtkę przed wyjazdem: zapach, który pamięta drogę."
+      },
+      "capricorn": {
+        "family": "Skórzany i szlachetny",
+        "notes": "Irys · skóra zamszowa · mech dębowy",
+        "how": "Na płaszcz i do biura: autorytet, który nie krzyczy."
+      },
+      "aquarius": {
+        "family": "Ozonowy i metaliczny",
+        "notes": "Aldehydy · lilia · nuty mineralne",
+        "how": "Nietypowy wybór na co dzień: pachniesz jak nikt inny."
+      },
+      "pisces": {
+        "family": "Wodny i marzycielski",
+        "notes": "Lotos · fiołek wodny · ambreta",
+        "how": "Na włosy i na jedwab: delikatny ślad, który płynie za Tobą."
+      }
+    }
+  },
+  "PassportX": {
+    "rank": {
+      "kicker": "Ranking zgodności",
+      "title": "Kto z kim najlepiej?",
+      "lead": "Wszystkie pary wśród zapisanych paszportów ({n}), od najbardziej harmonijnej Wenus.",
+      "all": "Pokaż wszystkie",
+      "less": "Pokaż mniej"
+    },
+    "print": {
+      "button": "Drukuj / PDF",
+      "title": "Paszport Wenus: {name}",
+      "kicker": "Paszport Wenus",
+      "venus": "Wenus w znaku {sign}",
+      "born": "Data urodzenia",
+      "venusRow": "Wenus",
+      "sun": "Słońce",
+      "moon": "Księżyc",
+      "asc": "Ascendent",
+      "palette": "Kolory Wenus"
+    },
+    "video": {
+      "button": "Wideo z życzeniami",
+      "kicker": "Wszystkiego najlepszego",
+      "happy": "{n, plural, one {# rok} few {# lata} many {# lat} other {# roku}} pod gwiazdami!",
+      "venus": "Wenus w znaku {sign}",
+      "recording": "Nagrywam wideo… (7 sekund)",
+      "ready": "Gotowe! Wyślij je albo zapisz.",
+      "unsupported": "Ta przeglądarka nie nagrywa wideo: zapisz zrzut ekranu.",
+      "share": "Wyślij albo zapisz wideo"
+    }
   }
 }

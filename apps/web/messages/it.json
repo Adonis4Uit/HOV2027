@@ -4227,6 +4227,33 @@
         "noScan": "Fai la scansione e abbiniamo i pezzi alla tua palette. Per ora: autunno.",
         "none": "In questo momento nel negozio non ci sono pezzi nei tuoi colori."
       }
+    },
+    "todayX": {
+      "alert": {
+        "kicker": "Venere cambia segno",
+        "title": "Tra {n, plural, one {# giorno} other {# giorni}} Venere entra in {sign}",
+        "text": "Preparati: ecco come vestirti per accoglierla."
+      },
+      "outfit": {
+        "kicker": "L'outfit del giorno",
+        "title": "Venere in {sign}",
+        "piece": "Il capo del giorno",
+        "shop": "Pezzi per oggi"
+      },
+      "notify": "Avvisami",
+      "notifyOn": "Ti avvisiamo quando apri l'app quel giorno.",
+      "notifyNoPerm": "Senza il permesso per le notifiche ti mostriamo il messaggio qui, nell'app.",
+      "arrived": {
+        "title": "Venere è entrata in {sign}",
+        "text": "Apri HOV APP e guarda l'outfit del giorno."
+      },
+      "voice": {
+        "title": "Ascolta la lettura di oggi",
+        "text": "Venere, la Luna e l'outfit del giorno, letti ad alta voce.",
+        "stop": "Ferma",
+        "intro": "Buongiorno. Oggi è {date}.",
+        "venus": "Venere è in {sign}."
+      }
     }
   },
   "Fitting": {
@@ -5346,5 +5373,151 @@
     "giftNote": "La cartolina nasce nel tuo browser. Il link apre il passaporto nel calcolatore, senza account.",
     "cardKicker": "Passaporto di Venere",
     "cardVenus": "Venere in {sign}"
+  },
+  "LunarShop": {
+    "kicker": "Shopping con la Luna",
+    "title": "Un giorno per lo shopping",
+    "score": "Voto del giorno",
+    "best": "Buon giorno per comprare",
+    "kind": {
+      "plan": {
+        "title": "Pianifica",
+        "text": "Luna nuova: scrivi la lista dei desideri, non comprare ancora."
+      },
+      "try": {
+        "title": "Prova",
+        "text": "Luna crescente: prova il colore di cui non eri sicura."
+      },
+      "buy": {
+        "title": "Compra con giudizio",
+        "text": "Primo quarto: decisioni. Buon giorno per il capo che aspetti."
+      },
+      "refine": {
+        "title": "Rifinisci",
+        "text": "Quasi piena: accessori, sarta, bottoni."
+      },
+      "treat": {
+        "title": "Qualcosa di speciale",
+        "text": "Luna piena: il giorno dell'abito da sera o del pezzo forte."
+      },
+      "swap": {
+        "title": "Scambia",
+        "text": "Luna calante: scambi, regali, nuova vita ai capi vecchi."
+      },
+      "clear": {
+        "title": "Fai ordine",
+        "text": "Ultimo quarto: riordina l'armadio invece di comprare."
+      },
+      "rest": {
+        "title": "Riposa",
+        "text": "Luna vecchia: metti via il portafoglio, indossa ciò che già ami."
+      }
+    },
+    "element": {
+      "fire": "Luna in fuoco: rossi, oro, una spalla decisa.",
+      "earth": "Luna in terra: investimenti, lana, pelle, capi per anni.",
+      "air": "Luna in aria: accessori, stampe, leggerezza.",
+      "water": "Luna in acqua: tessuti morbidi, seta, lingerie, comodità."
+    }
+  },
+  "Perfume": {
+    "kicker": "Il profumo della tua Venere",
+    "title": "Il profumo di Venere in {sign}",
+    "notes": "Note",
+    "how": "Come portarlo",
+    "tip": "È una famiglia olfattiva, non una marca: cercala in profumeria.",
+    "signs": {
+      "aries": {
+        "family": "Speziato e cuoio",
+        "notes": "Pepe rosa · cuoio · zenzero",
+        "how": "Per entrare per prima: due spruzzi sul collo, niente di più."
+      },
+      "taurus": {
+        "family": "Floreale cremoso",
+        "notes": "Rosa · iris · sandalo",
+        "how": "Sui polsi e su una sciarpa di cashmere: dura tutto il giorno."
+      },
+      "gemini": {
+        "family": "Agrumato e verde",
+        "notes": "Bergamotto · menta · neroli",
+        "how": "Leggero, da rinfrescare in giornata: sempre in borsa."
+      },
+      "cancer": {
+        "family": "Cipriato e lattiginoso",
+        "notes": "Violetta · muschio · latte di fico",
+        "how": "Come la pelle dopo il bagno: vicino al corpo, per chi ti sta vicino."
+      },
+      "leo": {
+        "family": "Ambrato e dorato",
+        "notes": "Ambra · zafferano · tuberosa",
+        "how": "Per la sera, sulla scollatura: resta nella stanza quando esci."
+      },
+      "virgo": {
+        "family": "Pulito ed erbaceo",
+        "notes": "Lavanda · tè bianco · cedro",
+        "how": "Uno spruzzo su una camicia pulita: ordine che profuma."
+      },
+      "libra": {
+        "family": "Floreale setoso",
+        "notes": "Peonia · gelsomino · muschio bianco",
+        "how": "Spruzza nell'aria e attraversa la nuvola: armonia senza eccessi."
+      },
+      "scorpio": {
+        "family": "Scuro e fumoso",
+        "notes": "Oud · patchouli · rosa nera",
+        "how": "Poco, dietro l'orecchio: un segreto da sentire da vicino."
+      },
+      "sagittarius": {
+        "family": "Legnoso e viaggiatore",
+        "notes": "Cardamomo · vetiver · incenso",
+        "how": "Sulla giacca prima di partire: un profumo che ricorda la strada."
+      },
+      "capricorn": {
+        "family": "Cuoio nobile",
+        "notes": "Iris · scamosciato · muschio di quercia",
+        "how": "Sul cappotto e in ufficio: autorevolezza che non alza la voce."
+      },
+      "aquarius": {
+        "family": "Ozonico e metallico",
+        "notes": "Aldeidi · giglio · note minerali",
+        "how": "Una scelta insolita per ogni giorno: profumi come nessun altro."
+      },
+      "pisces": {
+        "family": "Acquatico e sognante",
+        "notes": "Loto · violetta d'acqua · ambretta",
+        "how": "Sui capelli e sulla seta: una scia leggera che ti segue."
+      }
+    }
+  },
+  "PassportX": {
+    "rank": {
+      "kicker": "Classifica delle affinità",
+      "title": "Chi va d'accordo con chi?",
+      "lead": "Tutte le coppie tra i passaporti salvati ({n}), dalla Venere più armoniosa in giù.",
+      "all": "Mostra tutte",
+      "less": "Mostra meno"
+    },
+    "print": {
+      "button": "Stampa / PDF",
+      "title": "Passaporto di Venere: {name}",
+      "kicker": "Passaporto di Venere",
+      "venus": "Venere in {sign}",
+      "born": "Nascita",
+      "venusRow": "Venere",
+      "sun": "Sole",
+      "moon": "Luna",
+      "asc": "Ascendente",
+      "palette": "I colori di Venere"
+    },
+    "video": {
+      "button": "Video di auguri",
+      "kicker": "Buon compleanno",
+      "happy": "{n} anni sotto le stelle!",
+      "venus": "Venere in {sign}",
+      "recording": "Registro il video… (7 secondi)",
+      "ready": "Fatto! Invialo o salvalo.",
+      "unsupported": "Questo browser non registra video: fai uno screenshot.",
+      "share": "Invia o salva il video"
+    }
   }
 }

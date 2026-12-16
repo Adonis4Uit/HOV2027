@@ -4227,6 +4227,33 @@
         "noScan": "Scan yourself and we'll match pieces to your palette. For now: autumn.",
         "none": "Right now there are no pieces in your colours in the shop."
       }
+    },
+    "todayX": {
+      "alert": {
+        "kicker": "Venus changes sign",
+        "title": "In {n, plural, one {# day} other {# days}} Venus enters {sign}",
+        "text": "Get ready: here is how to dress for her arrival."
+      },
+      "outfit": {
+        "kicker": "Outfit of the day",
+        "title": "Venus in {sign}",
+        "piece": "Piece of the day",
+        "shop": "Pieces for today"
+      },
+      "notify": "Let me know",
+      "notifyOn": "We'll tell you when you open the app on that day.",
+      "notifyNoPerm": "Without notification permission we'll show the message here, in the app.",
+      "arrived": {
+        "title": "Venus is now in {sign}",
+        "text": "Open HOV APP and see the outfit of the day."
+      },
+      "voice": {
+        "title": "Listen to today's reading",
+        "text": "Venus, the Moon and the outfit of the day, read aloud.",
+        "stop": "Stop",
+        "intro": "Good day. Today is {date}.",
+        "venus": "Venus is in {sign}."
+      }
     }
   },
   "Fitting": {
@@ -5346,5 +5373,151 @@
     "giftNote": "The postcard is made in your browser. The link opens the passport in the calculator, no account needed.",
     "cardKicker": "Venus Passport",
     "cardVenus": "Venus in {sign}"
+  },
+  "LunarShop": {
+    "kicker": "Shopping with the Moon",
+    "title": "A day for shopping",
+    "score": "Day score",
+    "best": "Good day to shop",
+    "kind": {
+      "plan": {
+        "title": "Plan",
+        "text": "New Moon: write the wish list, don't buy yet."
+      },
+      "try": {
+        "title": "Try on",
+        "text": "Waxing Moon: try the colour you weren't sure about."
+      },
+      "buy": {
+        "title": "Buy wisely",
+        "text": "First quarter: decisions. A good day for the piece you've been waiting for."
+      },
+      "refine": {
+        "title": "Refine",
+        "text": "Almost full: accessories, the tailor, buttons."
+      },
+      "treat": {
+        "title": "Something special",
+        "text": "Full Moon: a day for the evening dress or a statement piece."
+      },
+      "swap": {
+        "title": "Swap",
+        "text": "Waning Moon: swap, give away, a new life for old pieces."
+      },
+      "clear": {
+        "title": "Clear out",
+        "text": "Last quarter: go through the wardrobe instead of buying."
+      },
+      "rest": {
+        "title": "Rest",
+        "text": "Old Moon: put the wallet away, wear what you already love."
+      }
+    },
+    "element": {
+      "fire": "Moon in fire: reds, gold, a strong shoulder.",
+      "earth": "Moon in earth: investments, wool, leather, pieces for years.",
+      "air": "Moon in air: accessories, prints, lightness.",
+      "water": "Moon in water: soft fabrics, silk, lingerie, comfort."
+    }
+  },
+  "Perfume": {
+    "kicker": "Your Venus perfume",
+    "title": "The scent of Venus in {sign}",
+    "notes": "Notes",
+    "how": "How to wear it",
+    "tip": "A scent family, not a brand: look for it at the perfumery.",
+    "signs": {
+      "aries": {
+        "family": "Spicy leather",
+        "notes": "Pink pepper · leather · ginger",
+        "how": "For making an entrance: two sprays on the neck, nothing more."
+      },
+      "taurus": {
+        "family": "Creamy floral",
+        "notes": "Rose · iris · sandalwood",
+        "how": "On the wrists and on a cashmere scarf: it lasts all day."
+      },
+      "gemini": {
+        "family": "Citrus and green",
+        "notes": "Bergamot · mint · neroli",
+        "how": "Light, to refresh during the day: always in the bag."
+      },
+      "cancer": {
+        "family": "Powdery and milky",
+        "notes": "Violet · musk · fig milk",
+        "how": "Like skin after a bath: close to the body, for those who come close."
+      },
+      "leo": {
+        "family": "Golden amber",
+        "notes": "Amber · saffron · tuberose",
+        "how": "For the evening, on the neckline: it stays in the room after you leave."
+      },
+      "virgo": {
+        "family": "Clean and herbal",
+        "notes": "Lavender · white tea · cedar",
+        "how": "One spray on a clean shirt: order you can smell."
+      },
+      "libra": {
+        "family": "Silky floral",
+        "notes": "Peony · jasmine · white musk",
+        "how": "Spray in the air and walk through the cloud: harmony, never too much."
+      },
+      "scorpio": {
+        "family": "Dark and smoky",
+        "notes": "Oud · patchouli · black rose",
+        "how": "A little, behind the ear: a secret you have to come close to notice."
+      },
+      "sagittarius": {
+        "family": "Woody and wandering",
+        "notes": "Cardamom · vetiver · incense",
+        "how": "On your jacket before you leave: a scent that remembers the road."
+      },
+      "capricorn": {
+        "family": "Noble leather",
+        "notes": "Iris · suede · oakmoss",
+        "how": "On the coat and at the office: authority that never shouts."
+      },
+      "aquarius": {
+        "family": "Ozonic and metallic",
+        "notes": "Aldehydes · lily · mineral notes",
+        "how": "An unusual everyday choice: you smell like nobody else."
+      },
+      "pisces": {
+        "family": "Aquatic and dreamy",
+        "notes": "Lotus · water violet · ambrette",
+        "how": "On the hair and on silk: a soft trail that follows you."
+      }
+    }
+  },
+  "PassportX": {
+    "rank": {
+      "kicker": "Affinity ranking",
+      "title": "Who goes best with whom?",
+      "lead": "Every pair among your saved passports ({n}), from the most harmonious Venus down.",
+      "all": "Show all",
+      "less": "Show fewer"
+    },
+    "print": {
+      "button": "Print / PDF",
+      "title": "Venus Passport: {name}",
+      "kicker": "Venus Passport",
+      "venus": "Venus in {sign}",
+      "born": "Born",
+      "venusRow": "Venus",
+      "sun": "Sun",
+      "moon": "Moon",
+      "asc": "Rising",
+      "palette": "Venus colours"
+    },
+    "video": {
+      "button": "Birthday video",
+      "kicker": "Happy birthday",
+      "happy": "{n} years under the stars!",
+      "venus": "Venus in {sign}",
+      "recording": "Recording the video… (7 seconds)",
+      "ready": "Done! Send it or save it.",
+      "unsupported": "This browser can't record video: take a screenshot instead.",
+      "share": "Send or save the video"
+    }
   }
 }

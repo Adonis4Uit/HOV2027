@@ -10,6 +10,7 @@ import { signNames } from "@/lib/i18n-helpers";
 import { getSiteImages } from "@/lib/site-media";
 import { getSession } from "@/lib/supabase/server";
 import { PassportTools } from "@/components/account/PassportTools";
+import { PrintPassport } from "@/components/account/PassportExtras";
 import { skyNow } from "@/lib/sky";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +27,7 @@ export default async function PassportsPage({ params }: { params: Promise<{ loca
   const { supabase, user, profile } = await getSession();
   const t = await getTranslations("Passports");
   const ts = await getTranslations("Account.saved");
+  const tst = await getTranslations("Style");
   const { signs, signsIn } = await signNames();
   const { emblems } = await getSiteImages();
   const { data } = user
@@ -97,6 +99,7 @@ export default async function PassportsPage({ params }: { params: Promise<{ loca
                     <Link href={`/calculator?${qs(c)}`} className="inline-flex h-9 items-center gap-2 rounded-full bg-[#EDE6DA] px-4 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase transition-colors hover:bg-[#C9A46A]">
                       {t("open")} <span aria-hidden>→</span>
                     </Link>
+                    <PrintPassport card={c} signsIn={signsIn} emblem={em ? (typeof em === "string" ? em : em.src) : undefined} archetype={v ? tst(`${v}.archetype` as "aries.archetype") : undefined} essence={v ? tst(`${v}.essence` as "aries.essence") : undefined} className="border-[#EDE6DA]/20 hover:border-[#C9A46A] hover:text-[#C9A46A]" />
                     <Link href={`/matrix?d=${c.date}`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[10px] tracking-[0.2em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{ts("matrix")}</Link>
                     <Link href={`/numerology?d=${c.date}`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[10px] tracking-[0.2em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{ts("numerology")}</Link>
                     {v && <Link href={`/venus/${v}`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[10px] tracking-[0.2em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{t("wardrobe")}</Link>}

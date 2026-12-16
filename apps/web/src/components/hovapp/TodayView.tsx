@@ -16,6 +16,7 @@ import { useMyChart } from "./useMyChart";
 import { VenusOrb } from "./VenusOrb";
 import { VenusTodayWidget } from "./VenusTodayWidget";
 import { PassportsBlock } from "./PassportsBlock";
+import { TodayExtras } from "./TodayExtras";
 import type { AppHomeKey } from "@/lib/app-brand";
 
 export type TodaySky = {
@@ -198,6 +199,7 @@ export function TodayView({ sky }: { sky: TodaySky }) {
   return (
     <div className="space-y-6">
       {brand.home.filter((b) => b.on).map((b) => <Fragment key={b.key}>{blocks[b.key]}</Fragment>)}
+      <TodayExtras sky={sky} />
     </div>
   );
 }

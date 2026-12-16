@@ -7,10 +7,14 @@ import { cn } from "@/lib/cn";
 import type { MoonMonth } from "@/lib/sky";
 import { ELEMENT_OF, type Sign } from "@hov/astro/zodiac";
 import { MoonGlyph } from "./MoonGlyph";
+import { useFeature } from "@/components/ui/SiteUi";
+import { shopDay } from "@/lib/lunar-shop";
 
 /** Three months of moons: tap a day for its phase, the Moon's sign and what to wear with it. */
 export function MoonCalendar({ months, image, signs }: { months: MoonMonth[]; image?: string; signs: Record<string, string> }) {
   const t = useTranslations("MoonCal");
+  const tl = useTranslations("LunarShop");
+  const shop = useFeature("lunarShop");
   const tp = useTranslations("Astrology");
   const fmt = useFormatter();
   const locale = useLocale();
@@ -53,6 +57,7 @@ export function MoonCalendar({ months, image, signs }: { months: MoonMonth[]; im
             >
               <span className={cn("font-mono", d.iso === today && "font-semibold text-plum dark:text-gold")}>{d.day}</span>
               {d.peak && <span className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-gold" />}
+              {shop && shopDay(d.phase, d.sign as Sign).score >= 5 && <span aria-label={tl("best")} className="absolute bottom-1 left-1 h-1.5 w-1.5 rounded-sm bg-plum dark:bg-[#E8B7C8]" />}
               <MoonGlyph angle={d.angle} className={cn("h-5 w-5 text-ink transition-transform duration-500 group-hover:scale-125 sm:h-6 sm:w-6", d.peak && "scale-125 drop-shadow-[0_0_8px_rgba(201,164,106,.9)]")} />
             </button>
           ))}
@@ -64,6 +69,7 @@ export function MoonCalendar({ months, image, signs }: { months: MoonMonth[]; im
         <p className="mt-4 flex flex-wrap gap-4 text-[11px] text-muted">
           <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full ring-1 ring-plum/50" /> {t("today")}</span>
           <span className="flex items-center gap-2"><MoonGlyph angle={180} className="h-4 w-4 drop-shadow-[0_0_6px_rgba(201,164,106,.8)]" /> {t("key")}</span>
+          {shop && <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-sm bg-plum dark:bg-[#E8B7C8]" /> {tl("best")}</span>}
         </p>
       </div>
       {day && (
@@ -85,6 +91,21 @@ export function MoonCalendar({ months, image, signs }: { months: MoonMonth[]; im
             <p className="mt-5 text-[10px] tracking-[0.24em] text-[#EDE6DA]/50 uppercase">{t("wear")}</p>
             <p className="mt-2 font-display text-xl leading-snug italic">{(t.raw("phaseTips") as string[])[day.phase]}</p>
             <p className="mt-3 text-sm leading-relaxed text-[#EDE6DA]/75">{t(`element.${ELEMENT_OF[day.sign as Sign]}` as "element.fire")}</p>
+            {shop && (() => {
+              const sd = shopDay(day.phase, day.sign as Sign);
+              const title = tl(`kind.${sd.kind}.title`), text = tl(`kind.${sd.kind}.text`);
+              return (
+                <div className="mt-6 rounded-2xl border border-white/15 bg-white/[0.04] p-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="min-w-0 text-[10px] tracking-[0.24em] text-[#C9A46A] uppercase">{tl("kicker")}</p>
+                    <p className="shrink-0 text-[#C9A46A]" aria-label={`${tl("score")}: ${sd.score}/5`}>{"★".repeat(sd.score)}<span className="text-white/25">{"★".repeat(5 - sd.score)}</span></p>
+                  </div>
+                  <p className="mt-2 font-display text-xl leading-tight">{title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-[#EDE6DA]/75">{text}</p>
+                  <p className="mt-2 text-xs text-[#EDE6DA]/60">{tl(`element.${sd.element}`)}</p>
+                </div>
+              );
+            })()}
           </div>
         </div>
       )}

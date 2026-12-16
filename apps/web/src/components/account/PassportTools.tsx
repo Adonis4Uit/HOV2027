@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { isSign, nextBirthday, passportQs, signAspect, type PassportCard } from "@/lib/passports";
 import { PALETTES } from "@/lib/style";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { AffinityRank, BirthdayVideoButton } from "./PassportExtras";
 
 type Piece = { slug: string; title: string; images: string[] | null; price: number; venus: string[] | null };
 const GLYPH: Record<string, string> = { aries: "♈", taurus: "♉", gemini: "♊", cancer: "♋", leo: "♌", virgo: "♍", libra: "♎", scorpio: "♏", sagittarius: "♐", capricorn: "♑", aquarius: "♒", pisces: "♓" };
@@ -131,6 +132,8 @@ export function PassportTools({ cards, signs, signsIn, emblems, moonSign, locale
         </section>
       )}
 
+      <AffinityRank cards={cards} signsIn={signsIn} />
+
       {/* Birthdays and the sky for them today */}
       {birthdays.length > 0 && (
         <section>
@@ -157,6 +160,7 @@ export function PassportTools({ cards, signs, signsIn, emblems, moonSign, locale
                       <Icon name="gift" className="h-3.5 w-3.5" /> {t("sendGift")}
                     </button>
                     <Link href="/gifts" className="inline-flex min-h-9 items-center rounded-full border border-hairline px-3.5 text-[10px] tracking-[0.18em] uppercase transition hover:border-gold hover:text-gold">{t("giftIdeas")}</Link>
+                    <BirthdayVideoButton card={c} signsIn={signsIn} archetype={v && isSign(v) ? ts(`${v}.archetype` as "aries.archetype") : ""} />
                   </div>
                 </li>
               );
