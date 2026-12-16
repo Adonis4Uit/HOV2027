@@ -102,6 +102,7 @@ export const HOME_BLOCK_KEYS = [
   "transit",
   "hero",
   "skyToday",
+  "install",
   "weekAhead",
   "marquee",
   "manifesto",

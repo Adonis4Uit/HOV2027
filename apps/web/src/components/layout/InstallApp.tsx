@@ -3,8 +3,8 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
+import { useInstall } from "./installStore";
 
-type PromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
 /** Registers the service worker once (production only). */
 export function ServiceWorker() {
@@ -18,45 +18,41 @@ export function ServiceWorker() {
 }
 
 /**
- * "Install the app": Android/desktop Chrome get the native prompt; iPhone gets the two-step hint
- * (Share › Add to Home Screen). Hidden once the site runs installed.
+ * «Install House of Venus»: Android/desktop Chrome get the browser's own window; iPhone gets the two-step hint
+ * (Share › Add to Home Screen). Hidden once the site runs installed. `top` = the card at the top of the menu.
  */
-export function InstallApp({ className }: { className?: string }) {
+export function InstallApp({ className, variant = "button" }: { className?: string; variant?: "button" | "top" }) {
   const t = useTranslations("Nav");
-  const [evt, setEvt] = useState<PromptEvent | null>(null);
-  const [ios, setIos] = useState(false);
-  const [installed, setInstalled] = useState(false);
+  const { offer, can, run } = useInstall();
   const [hint, setHint] = useState(false);
-  useEffect(() => {
-    setInstalled(window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true);
-    setIos(/iphone|ipad|ipod/i.test(navigator.userAgent));
-    const on = (e: Event) => {
-      e.preventDefault();
-      setEvt(e as PromptEvent);
-    };
-    window.addEventListener("beforeinstallprompt", on);
-    const done = () => setInstalled(true);
-    window.addEventListener("appinstalled", done);
-    return () => {
-      window.removeEventListener("beforeinstallprompt", on);
-      window.removeEventListener("appinstalled", done);
-    };
-  }, []);
-  if (installed || (!evt && !ios)) return null;
+  if (!offer) return null;
+  const press = async () => {
+    if (can) await run();
+    else setHint((h) => !h);
+  };
+  if (variant === "top")
+    return (
+      <div className={className}>
+        <button type="button" onClick={() => void press()} className="flex w-full items-center gap-3 rounded-2xl border border-gold/50 bg-gold/10 p-3 pr-4 text-left transition-colors hover:bg-gold/20">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/icon-192.png" alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-xl shadow-sm" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-[11px] leading-snug tracking-[0.2em] uppercase">{t("install")}</span>
+            <span className="mt-0.5 block text-xs leading-snug text-muted">{t("installLead")}</span>
+          </span>
+          <Icon name="arrow" className="h-4 w-4 shrink-0 text-gold" />
+        </button>
+        {hint && <p className="mt-2 px-1 text-xs leading-relaxed text-muted">{t("installIos")}</p>}
+      </div>
+    );
   return (
     <div className={className}>
       <button
         type="button"
-        onClick={async () => {
-          if (evt) {
-            await evt.prompt();
-            await evt.userChoice.catch(() => null);
-            setEvt(null);
-          } else setHint((h) => !h);
-        }}
-        className={cn("flex h-11 w-full items-center justify-center gap-3 border border-gold/60 bg-gold/10 text-[11px] tracking-[0.22em] uppercase transition-colors hover:bg-gold/20")}
+        onClick={() => void press()}
+        className={cn("flex min-h-11 w-full items-center justify-center gap-3 border border-gold/60 bg-gold/10 px-4 py-2 text-center text-[11px] leading-snug tracking-[0.22em] uppercase transition-colors hover:bg-gold/20")}
       >
-        <Icon name="star" className="h-4 w-4 text-gold" /> {t("install")}
+        <Icon name="star" className="h-4 w-4 shrink-0 text-gold" /> {t("install")}
       </button>
       {hint && <p className="mt-2 text-xs leading-relaxed text-muted">{t("installIos")}</p>}
     </div>

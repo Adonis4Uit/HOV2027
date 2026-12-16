@@ -93,6 +93,8 @@ export function MobileMenu({
             )}
           >
             <PrefsPanel className="border-b border-hairline px-6 pt-4 pb-4" />
+            {/* Not installed yet: «Install House of Venus» comes first, above the search. */}
+            <InstallApp variant="top" className="mx-6 mt-4" />
             <button
               type="button"
               onClick={() => {

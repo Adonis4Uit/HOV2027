@@ -33,7 +33,7 @@
       "readings": "Odczyty",
       "profile": "Profil"
     },
-    "install": "Zainstaluj aplikację",
+    "install": "Zainstaluj House of Venus",
     "installIos": "Na iPhonie: stuknij Udostępnij, potem „Do ekranu początkowego”.",
     "navChoice": "Nawigacja w telefonie",
     "navBar": "Dolny pasek",
@@ -47,7 +47,8 @@
     "hovapp": "Aplikacja Wenus",
     "extra": "Extra",
     "zine": "Zin",
-    "help": "Pomoc"
+    "help": "Pomoc",
+    "installLead": "Web app: otwiera się jednym dotknięciem, na pełnym ekranie."
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -2292,7 +2293,10 @@
     "ios2": "Wybierz „Do ekranu początkowego”",
     "ios3": "Otwórz House of Venus z ekranu głównego",
     "close": "Zamknij",
-    "never": "Nie pokazuj więcej"
+    "never": "Nie pokazuj więcej",
+    "stripTitle": "Zainstaluj web app House of Venus",
+    "stripText": "Na telefonie, tablecie lub komputerze: otwiera się jednym dotknięciem, bez przeglądarki, z dropami i tranzytami Wenus pod ręką.",
+    "stripCta": "Zainstaluj"
   },
   "NotFound": {
     "kicker": "Zagubiona wśród gwiazd",

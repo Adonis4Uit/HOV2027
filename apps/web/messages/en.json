@@ -33,7 +33,7 @@
       "readings": "Readings",
       "profile": "Profile"
     },
-    "install": "Install the app",
+    "install": "Install House of Venus",
     "installIos": "On iPhone: tap Share, then “Add to Home Screen”.",
     "navChoice": "Navigation on the phone",
     "navBar": "Bottom bar",
@@ -47,7 +47,8 @@
     "hovapp": "Venus app",
     "extra": "Extra",
     "zine": "Zine",
-    "help": "Help"
+    "help": "Help",
+    "installLead": "Web app: opens with one tap, full screen."
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -2292,7 +2293,10 @@
     "ios2": "Choose “Add to Home Screen”",
     "ios3": "Open House of Venus from your home screen",
     "close": "Close",
-    "never": "Don't show this again"
+    "never": "Don't show this again",
+    "stripTitle": "Install the House of Venus web app",
+    "stripText": "On your phone, tablet or computer: it opens with one tap, without the browser, with drops and Venus transits at hand.",
+    "stripCta": "Install"
   },
   "NotFound": {
     "kicker": "Lost in the stars",

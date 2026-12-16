@@ -20,6 +20,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     background_color: "#0C0B0D",
     theme_color: "#0C0B0D",
     categories: ["shopping", "lifestyle", "fashion"],
+    // Lets the site know (getInstalledRelatedApps) that it is already installed, so it stops offering it.
+    related_applications: [{ platform: "webapp", url: "https://houseofvenus.pl/manifest.webmanifest" }],
     icons: [
       { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },

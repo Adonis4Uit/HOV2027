@@ -11,16 +11,25 @@ const KEY = "hov.app.install";
 /** The browser's install offer for the HOV APP manifest (its own name and icon, not the boutique's). */
 let saved: PromptEvent | null = null;
 const subs = new Set<() => void>();
+const FLAG = "hov.app.installed";
+const flag = (on: boolean) => {
+  try {
+    if (on) localStorage.setItem(FLAG, "1");
+    else localStorage.removeItem(FLAG);
+  } catch { /* storage blocked */ }
+};
 if (typeof window !== "undefined") {
   // Caught by the small script in the app layout if it came before this code was loaded.
   saved = ((window as Window & { __hovBip?: PromptEvent }).__hovBip as PromptEvent | undefined) ?? null;
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     saved = e as PromptEvent;
+    flag(false);
     subs.forEach((f) => f());
   });
   window.addEventListener("appinstalled", () => {
     saved = null;
+    flag(true);
     subs.forEach((f) => f());
   });
 }
@@ -31,18 +40,19 @@ function useInstall() {
   useEffect(() => {
     const f = () => bump((n) => n + 1);
     subs.add(f);
-    setEnv({
-      installed: window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true,
-      ios: /iphone|ipad|ipod/i.test(navigator.userAgent),
-      ready: true,
-    });
+    const standalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    if (standalone) flag(true);
+    let known = false;
+    try { known = localStorage.getItem(FLAG) === "1"; } catch { /* storage blocked */ }
+    setEnv({ installed: standalone || (known && !saved), ios: /iphone|ipad|ipod/i.test(navigator.userAgent), ready: true });
     return () => void subs.delete(f);
   }, []);
   const run = async () => {
     if (!saved) return false;
     await saved.prompt();
-    await saved.userChoice.catch(() => null);
+    const r = await saved.userChoice.catch(() => null);
     saved = null;
+    if (r?.outcome === "accepted") flag(true);
     subs.forEach((f) => f());
     return true;
   };

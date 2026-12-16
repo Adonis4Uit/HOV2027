@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { InstallStrip } from "@/components/home/InstallStrip";
 import { Arrivals } from "@/components/home/Arrivals";
 import { AtelierBand } from "@/components/home/AtelierBand";
 import { HomeOracle } from "@/components/home/HomeOracle";
@@ -68,6 +69,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     transit: <TransitBar />,
     hero: <Hero />,
     skyToday: <SkyToday />,
+    install: <InstallStrip />,
     marquee: <Marquee words={ribbon} />,
     manifesto: <Manifesto />,
     arrivals: <Arrivals locale={locale} />,

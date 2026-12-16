@@ -46,6 +46,7 @@ const S: Record<SectionKey, { icon: IconName; name: T3; help: T3; ns?: string; m
 const B: Record<HomeBlockKey, T3> = {
   transit: { pl: "Pasek tranzytu Wenus", en: "Venus transit bar", it: "Barra del transito di Venere" },
   skyToday: { pl: "Niebo dziś (Księżyc, liczba dnia, Wenus)", en: "Today’s sky (Moon, number of the day, Venus)", it: "Il cielo di oggi (Luna, numero del giorno, Venere)" },
+  install: { pl: "Pasek „Zainstaluj web app House of Venus” (tylko gdy nie jest zainstalowana)", en: "«Install the House of Venus web app» strip (only when not installed)", it: "Striscia «Installa la web app di House of Venus» (solo se non è installata)" },
   hero: { pl: "Hero (wideo i data urodzenia)", en: "Hero (video and birth date)", it: "Hero (video e data di nascita)" },
   marquee: { pl: "Przewijany pasek słów", en: "Scrolling word ribbon", it: "Nastro di parole che scorre" },
   manifesto: { pl: "Manifest", en: "Manifesto", it: "Manifesto" },

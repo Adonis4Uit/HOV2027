@@ -33,7 +33,7 @@
       "readings": "Letture",
       "profile": "Profilo"
     },
-    "install": "Installa l'app",
+    "install": "Installa House of Venus",
     "installIos": "Su iPhone: tocca Condividi, poi “Aggiungi alla schermata Home”.",
     "navChoice": "Navigazione sul telefono",
     "navBar": "Barra in basso",
@@ -47,7 +47,8 @@
     "hovapp": "App di Venere",
     "extra": "Extra",
     "zine": "Zine",
-    "help": "Aiuto"
+    "help": "Aiuto",
+    "installLead": "Web app: si apre con un tocco, a tutto schermo."
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -2292,7 +2293,10 @@
     "ios2": "Scegli “Aggiungi alla schermata Home”",
     "ios3": "Apri House of Venus dalla schermata Home",
     "close": "Chiudi",
-    "never": "Non mostrare più"
+    "never": "Non mostrare più",
+    "stripTitle": "Installa la web app di House of Venus",
+    "stripText": "Su telefono, tablet o computer: si apre con un tocco, senza browser, con i drop e i transiti di Venere a portata di mano.",
+    "stripCta": "Installa"
   },
   "NotFound": {
     "kicker": "Persa tra le stelle",
