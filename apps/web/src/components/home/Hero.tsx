@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { venusNow } from "@/lib/transit";
 import { getSettings } from "@/lib/settings";
 import { getSiteImages } from "@/lib/site-media";
+import { pickHeroVideo } from "@/lib/hero-videos";
 import { HeroInteractive } from "./HeroInteractive";
 
 export async function Hero() {
@@ -13,7 +14,11 @@ export async function Hero() {
   const d = await getTranslations("SignDNA");
   const v = venusNow();
   const [img, { heroVideo }] = await Promise.all([getSiteImages(), getSettings()]);
-  const video = typeof img.hero === "string" || heroVideo === "none" ? undefined : heroVideo === "halo" ? "/media/hero/hero-loop-halo.mp4" : "/media/hero/hero-loop.mp4";
+  const hv = pickHeroVideo(heroVideo);
+  // A photo the owner uploaded always wins; the new loops bring their own first frame.
+  const own = typeof img.hero === "string";
+  const video = own || !hv.src ? undefined : hv.src;
+  const src = !own && hv.poster ? hv.poster : img.hero;
   const labels = Object.fromEntries(SIGNS.map((k) => [k, s(k)])) as Record<Sign, string>;
   const inLabels = Object.fromEntries(SIGNS.map((k) => [k, sIn(k)])) as Record<Sign, string>;
   const dna = Object.fromEntries(SIGNS.map((k) => [k, d(k)])) as Record<Sign, string>;
@@ -26,7 +31,7 @@ export async function Hero() {
   const more = tHome.raw("heroMore") as React.ComponentProps<typeof HeroInteractive>["more"];
   return (
     <HeroInteractive
-      image={{ src: img.hero, alt: img.heroAlt, video }}
+      image={{ src, alt: img.heroAlt, video, focus: hv.poster && !own ? hv.focus : undefined }}
       more={more}
       t={strings}
       labels={labels}

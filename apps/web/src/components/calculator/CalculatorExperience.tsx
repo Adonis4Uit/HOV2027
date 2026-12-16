@@ -66,6 +66,9 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
   // The page is cached: a shared link or the Home finder (?d=&t=&c=&n=) is read here.
   const fromLink = useRef<{ auto: boolean } | null>(null);
   const [linkReady, setLinkReady] = useState(false);
+  const [prefill, setPrefill] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const submitRef = useRef<HTMLButtonElement>(null);
   const filled = useRef(!!initial.date);
   useEffect(() => {
     const q = new URLSearchParams(location.search);
@@ -76,10 +79,20 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
     const c = /^\d+$/.test(q.get("c") ?? "") ? Number(q.get("c")) : null;
     setDate(d);
     setName((q.get("n") ?? "").slice(0, 40));
-    fromLink.current = { auto: q.get("me") !== "1" };
+    // ?p=1 (the mini finder on the Venus page): fill the form only, the visitor confirms it here.
+    const isP = q.get("p") === "1";
+    if (isP) {
+      setPrefill(true);
+      q.delete("p");
+      history.replaceState(null, "", `${location.pathname}?${q}`);
+      setTimeout(() => {
+        formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+        submitRef.current?.focus({ preventScroll: true });
+      }, 500);
+    } else fromLink.current = { auto: q.get("me") !== "1" };
     const go = (city: CityOption | null) => {
       setCity(city);
-      if (city && t) {
+      if (t && (city || isP)) {
         setTime(t);
         setTimeUnknown(false);
       }
@@ -207,12 +220,15 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
           </div>
 
           <form
+            ref={formRef}
             onSubmit={(e) => {
               e.preventDefault();
+              setPrefill(false);
               void compute(true);
             }}
             noValidate
-            className="hov-rise col-span-12 border border-[#EDE6DA]/12 bg-[#0C0B0D]/70 p-6 backdrop-blur-sm [animation-delay:200ms] md:p-10 lg:col-span-6 lg:col-start-7"
+            data-pf={prefill ? 1 : undefined}
+            className="hov-rise col-span-12 border border-[#EDE6DA]/12 transition-shadow duration-700 data-[pf=1]:shadow-[0_0_0_1px_#C9A46A,0_0_60px_-12px_#C9A46A] bg-[#0C0B0D]/70 p-6 backdrop-blur-sm [animation-delay:200ms] md:p-10 lg:col-span-6 lg:col-start-7"
           >
             <ForWhomBar fw={fw} tone="dark" className="mb-8 border-b border-[#EDE6DA]/12 pb-6" />
             <div className="grid gap-8 sm:grid-cols-2">
@@ -265,13 +281,16 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
               </div>
             </div>
 
+            {prefill && !error && <p role="status" className="mt-6 border-l-2 border-[#C9A46A] pl-3 text-sm text-[#EDE6DA]/80">{t("form.prefill")}</p>}
             {error && <p role="alert" className="mt-6 text-sm text-[#E08A7A]">{error}</p>}
 
             <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
               <button
+                ref={submitRef}
+                data-pf={prefill ? 1 : undefined}
                 type="submit"
                 disabled={busy}
-                className="inline-flex h-12 items-center justify-center bg-[#EDE6DA] px-8 text-[11px] font-medium tracking-[0.28em] text-[#0C0B0D] uppercase transition-colors duration-500 hover:bg-[#C9A46A] disabled:opacity-60"
+                className="inline-flex h-12 data-[pf=1]:animate-pulse items-center justify-center bg-[#EDE6DA] px-8 text-[11px] font-medium tracking-[0.28em] text-[#0C0B0D] uppercase transition-colors duration-500 hover:bg-[#C9A46A] disabled:opacity-60"
               >
                 {busy ? t("form.computing") : t("form.submit")}
               </button>

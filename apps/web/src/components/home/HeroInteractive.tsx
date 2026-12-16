@@ -37,7 +37,7 @@ export function HeroInteractive({
 }: {
   t: T;
   /** Optional time and place panel that opens under the date once Venus is revealed. */
-  image: { src: StaticImageData | string; alt: string; video?: string };
+  image: { src: StaticImageData | string; alt: string; video?: string; focus?: string };
   more: { title: string; lead: string; time: string; city: string; open: string; later: string; placeholder: string; none: string; hint: string };
   labels: Record<Sign, string>;
   /** Sign names as they read inside a sentence (Polish genitive). */
@@ -125,8 +125,9 @@ export function HeroInteractive({
           quality={85}
           placeholder={typeof image.src === "string" ? "empty" : "blur"}
           className="hov-hero-photo object-cover object-[62%_18%]"
+          style={image.focus ? { objectPosition: image.focus } : undefined}
         />
-        {image.video && <HeroVideo src={image.video} />}
+        {image.video && <HeroVideo src={image.video} focus={image.focus} />}
         <div className="hov-grain absolute inset-0 opacity-[0.07]" />
         {/* Left fade blends the photo into the type column; bottom fade keeps the form legible on mobile. */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0D] via-[#0C0B0D]/40 to-transparent md:via-transparent" />
@@ -266,7 +267,7 @@ export function HeroInteractive({
  * The photo comes alive: a short ping-pong loop of the same shot fades in over it once it can play.
  * Skipped when the visitor prefers reduced motion or saves data.
  */
-function HeroVideo({ src }: { src: string }) {
+function HeroVideo({ src, focus }: { src: string; focus?: string }) {
   const [ready, setReady] = useState(false);
   const [allowed, setAllowed] = useState(false);
   useEffect(() => {
@@ -285,6 +286,7 @@ function HeroVideo({ src }: { src: string }) {
       preload="auto"
       aria-hidden
       onCanPlay={() => setTimeout(() => setReady(true), 1400)}
+      style={focus ? { objectPosition: focus } : undefined}
       className={`absolute inset-0 h-full w-full object-cover object-[62%_18%] transition-opacity duration-[1600ms] ${ready ? "opacity-100" : "opacity-0"}`}
     />
   );

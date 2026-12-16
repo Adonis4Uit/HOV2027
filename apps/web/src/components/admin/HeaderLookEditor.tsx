@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { DevicePreview } from "./DevicePreview";
 import { setSetting } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
 import { HEADER_DEFAULT, HEADER_FONTS, HEADER_ORIGINAL, HEADER_SKINS, headerCss, headerFontsHref, normalizeHeader, type HeaderStyle, type ItemStyle } from "@/lib/header-style";
@@ -19,7 +20,7 @@ const T = {
     enter: "Animazione all'apertura", enters: { none: "Nessuna", fade: "Dissolvenza", drop: "Cade dall'alto", stagger: "Una dopo l'altra" },
     drop: "Menu a tendina", dropW: "Larghezza", dropS: "Grandezza testo", dropI: "Icone nelle voci",
     logo: "Logo", logoH: "Altezza", logoLight: "Logo per tema chiaro", logoDark: "Logo per tema scuro e sfondi scuri", upload: "Carica", remove: "Togli (torna al logo originale)", logoHover: "Effetto sul logo", logoHovers: { fade: "Sfuma", glow: "Bagliore oro", tilt: "Si inclina", none: "Nessuno" },
-    right: "Parte destra", aSize: "Grandezza testi", aGap: "Distanza tra gli elementi", sLoc: "Lingue", sCur: "Valute", sTheme: "Pulsante tema",
+    right: "Parte destra", aSize: "Grandezza testi", aGap: "Distanza tra gli elementi (computer)", aGapM: "Spazio tra le icone (telefono)", iconM: "Grandezza icone (telefono)", clearM: "Spazio libero accanto al logo (telefono)", sLoc: "Lingue", sCur: "Valute", sTheme: "Pulsante tema",
     items: "Ogni singola voce", itemsLead: "Cambia solo la voce scelta; vuoto = come le altre.", hide: "Nascondi", same: "come le altre",
     preview: "Anteprima dal vivo", save: "Salva", saved: "Salvato", reset: "Torna all'originale", resetAsk: "Tocca ancora per confermare", def: "Stile predefinito", unsaved: "Modifiche non salvate",
   },
@@ -33,7 +34,7 @@ const T = {
     enter: "Opening animation", enters: { none: "None", fade: "Fade in", drop: "Drop from above", stagger: "One after another" },
     drop: "Drop-down menu", dropW: "Width", dropS: "Text size", dropI: "Icons in entries",
     logo: "Logo", logoH: "Height", logoLight: "Logo for the light theme", logoDark: "Logo for the dark theme and dark backgrounds", upload: "Upload", remove: "Remove (back to the original logo)", logoHover: "Logo effect", logoHovers: { fade: "Fade", glow: "Gold glow", tilt: "Tilt", none: "None" },
-    right: "Right side", aSize: "Text size", aGap: "Space between items", sLoc: "Languages", sCur: "Currencies", sTheme: "Theme button",
+    right: "Right side", aSize: "Text size", aGap: "Space between items (desktop)", aGapM: "Space between icons (phone)", iconM: "Icon size (phone)", clearM: "Free space beside the logo (phone)", sLoc: "Languages", sCur: "Currencies", sTheme: "Theme button",
     items: "Each single entry", itemsLead: "Changes only that entry; empty = like the others.", hide: "Hide", same: "like the others",
     preview: "Live preview", save: "Save", saved: "Saved", reset: "Back to the original", resetAsk: "Tap again to confirm", def: "Default look", unsaved: "Unsaved changes",
   },
@@ -47,21 +48,19 @@ const T = {
     enter: "Animacja przy otwarciu", enters: { none: "Brak", fade: "Pojawienie", drop: "Spada z góry", stagger: "Jedna po drugiej" },
     drop: "Menu rozwijane", dropW: "Szerokość", dropS: "Rozmiar tekstu", dropI: "Ikony w pozycjach",
     logo: "Logo", logoH: "Wysokość", logoLight: "Logo dla jasnego motywu", logoDark: "Logo dla ciemnego motywu i ciemnego tła", upload: "Wgraj", remove: "Usuń (wraca oryginalne logo)", logoHover: "Efekt logo", logoHovers: { fade: "Przygaszenie", glow: "Złoty blask", tilt: "Przechylenie", none: "Brak" },
-    right: "Prawa strona", aSize: "Rozmiar tekstów", aGap: "Odstęp między elementami", sLoc: "Języki", sCur: "Waluty", sTheme: "Przycisk motywu",
+    right: "Prawa strona", aSize: "Rozmiar tekstów", aGap: "Odstęp między elementami (komputer)", aGapM: "Odstęp między ikonami (telefon)", iconM: "Rozmiar ikon (telefon)", clearM: "Wolne miejsce obok logo (telefon)", sLoc: "Języki", sCur: "Waluty", sTheme: "Przycisk motywu",
     items: "Każda pozycja osobno", itemsLead: "Zmienia tylko tę pozycję; puste = jak pozostałe.", hide: "Ukryj", same: "jak pozostałe",
     preview: "Podgląd na żywo", save: "Zapisz", saved: "Zapisano", reset: "Wróć do oryginału", resetAsk: "Dotknij ponownie, aby potwierdzić", def: "Styl domyślny", unsaved: "Niezapisane zmiany",
   },
 } as const;
 
 const chip = (on: boolean) => cn("rounded-full border px-3 py-1.5 text-xs transition", on ? "border-[#7A1E4E] bg-[#7A1E4E] text-white" : "border-black/15 hover:border-black/40 dark:border-white/20");
-const DEVICES = { desktop: [1440, 0.41], tablet: [820, 0.62], phone: [390, 1] } as const;
 
 export function HeaderLookEditor({ initial, items, locale }: { initial: HeaderStyle; items: { href: string; label: string }[]; locale: string }) {
   const t = T[(locale as Lg) in T ? (locale as Lg) : "en"];
   const lg = ((locale as Lg) in T ? locale : "en") as Lg;
   const [s, setS] = useState<HeaderStyle>(initial);
   const [saved, setSaved] = useState(JSON.stringify(initial));
-  const [dev, setDev] = useState<keyof typeof DEVICES>("desktop");
   const [ask, setAsk] = useState(false);
   const [busy, setBusy] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -216,7 +215,7 @@ export function HeaderLookEditor({ initial, items, locale }: { initial: HeaderSt
         </Card>
 
         <Card title={t.right}>
-          <div className="grid gap-5 sm:grid-cols-2">{N({ k: "actionsSize", label: t.aSize, min: 8, max: 16, step: 0.5 })}{N({ k: "actionsGap", label: t.aGap, min: 0, max: 48 })}</div>
+          <div className="grid gap-5 sm:grid-cols-2">{N({ k: "actionsSize", label: t.aSize, min: 8, max: 16, step: 0.5 })}{N({ k: "actionsGap", label: t.aGap, min: 0, max: 48 })}{N({ k: "actionsGapMobile", label: t.aGapM, min: 0, max: 24 })}{N({ k: "iconMobile", label: t.iconM, min: 22, max: 40 })}{N({ k: "logoClearMobile", label: t.clearM, min: 0, max: 40 })}</div>
           <div className="mt-4 flex flex-wrap gap-5">{B({ k: "showLocale", label: t.sLoc })}{B({ k: "showCurrency", label: t.sCur })}{B({ k: "showTheme", label: t.sTheme })}</div>
         </Card>
 
@@ -251,17 +250,7 @@ export function HeaderLookEditor({ initial, items, locale }: { initial: HeaderSt
       </div>
 
       <aside className="2xl:sticky 2xl:top-6 2xl:self-start">
-        <div className="mb-3 flex items-center gap-2">
-          <p className="mr-auto text-[11px] font-medium tracking-[0.12em] text-black/50 uppercase dark:text-white/50">{t.preview}</p>
-          {(Object.keys(DEVICES) as (keyof typeof DEVICES)[]).map((d) => (
-            <button key={d} type="button" onClick={() => setDev(d)} className={cn("rounded-full px-3 py-1 text-xs", dev === d ? "bg-black/10 dark:bg-white/15" : "text-black/50")}>{d === "desktop" ? t.desk : d === "tablet" ? t.tablet : t.phone}</button>
-          ))}
-        </div>
-        <div className="overflow-hidden rounded-[18px] border-[6px] border-[#17151A] bg-white shadow-xl" style={{ height: 300 }}>
-          <div className="origin-top-left" style={{ width: DEVICES[dev][0], height: 300 / DEVICES[dev][1], transform: `scale(${DEVICES[dev][1]})` }}>
-            <iframe ref={frame} src={`/${locale}`} onLoad={inject} title={t.preview} className="h-full w-full border-0" />
-          </div>
-        </div>
+        <DevicePreview src={`/${locale}`} title={t.preview} locale={locale} initial="desktop" frameRef={frame} onLoad={inject} crop={520} maxHeight={560} />
       </aside>
     </div>
   );

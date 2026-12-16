@@ -68,7 +68,7 @@
       "resultCta": "Kupuj dla Wenus w znaku {sign}",
       "reset": "Wróć do dzisiejszego nieba",
       "skyNow": "Dziś · Wenus w znaku {sign}",
-      "resultPassport": "Otwórz pełny paszport"
+      "resultPassport": "Otwórz pełny Paszport Wenus"
     },
     "manifesto": {
       "line1": "Słońce to to, kim jesteś.",
@@ -97,10 +97,10 @@
       "cta": "Czytaj przewodnik"
     },
     "passport": {
-      "kicker": "Paszport Astro-Stylu",
+      "kicker": "Paszport Wenus",
       "title": "Twój horoskop, szyty na miarę.",
       "lead": "Data, godzina i miasto urodzenia. W kilka sekund wyznaczamy Twoją Wenus, Ascendent, Słońce i Księżyc, a cały Dom układa się wokół Ciebie.",
-      "cta": "Utwórz paszport",
+      "cta": "Utwórz mój Paszport Wenus",
       "rows": {
         "venus": "Wenus",
         "ascendant": "Ascendent",
@@ -109,7 +109,8 @@
         "element": "Żywioł"
       },
       "preview": "Podgląd na żywo · niebo wciąż się obraca",
-      "ctaMine": "Otwórz moje dossier stylu"
+      "ctaMine": "Otwórz moje dossier stylu",
+      "ctaSub": "Oblicz moją Wenus"
     },
     "journal": {
       "kicker": "Dziennik Wenus",
@@ -131,7 +132,7 @@
       "lead": "Opcjonalnie: poznaj dokładnie swój Ascendent i Księżyc. Możesz też zrobić to później.",
       "time": "Godzina urodzenia",
       "city": "Miejsce urodzenia",
-      "open": "Otwórz mój pełny paszport",
+      "open": "Otwórz mój pełny Paszport Wenus",
       "later": "Później",
       "placeholder": "Zacznij pisać, np. Warszawa",
       "none": "Nie znaleziono miasta. Spróbuj nazwy angielskiej.",
@@ -269,7 +270,7 @@
   "Calculator": {
     "metaTitle": "Astro-Style Passport · Oblicz swoją Wenus",
     "metaDescription": "Oblicz znak swojej Wenus, Ascendent, Słońce i Księżyc i odczytaj je jak garderobę: archetyp, paleta, tkaniny i ikoniczny element.",
-    "kicker": "Paszport Astro-Stylu",
+    "kicker": "Paszport Wenus",
     "title1": "Twój horoskop,",
     "title2": "szyty na miarę.",
     "lead": "Data, godzina i miejsce urodzenia. Ustalamy Twoją Wenus, Ascendent, Słońce i Księżyc, a potem czytamy je jak garderobę.",
@@ -285,10 +286,11 @@
       "cityHint": "Potrzebne do Ascendentu i strefy czasowej dnia Twoich urodzin.",
       "name": "Imię w paszporcie",
       "namePlaceholder": "Opcjonalnie",
-      "submit": "Utwórz mój paszport",
+      "submit": "Utwórz mój Paszport Wenus",
       "computing": "Czytamy niebo…",
       "privacy": "Liczone na naszym serwerze, nigdy nie zapisywane.",
-      "privacyIn": "Obliczane na naszym serwerze. Zapisywane tylko na Twoim koncie."
+      "privacyIn": "Obliczane na naszym serwerze. Zapisywane tylko na Twoim koncie.",
+      "prefill": "Twoje dane są już wpisane. Sprawdź je i potwierdź poniżej."
     },
     "errors": {
       "generic": "Coś poszło nie tak. Sprawdź dane i spróbuj ponownie.",
@@ -297,9 +299,9 @@
       "time": "Podaj godzinę w formacie GG:MM."
     },
     "result": {
-      "kicker": "Twój paszport",
+      "kicker": "Twój Paszport Wenus",
       "venusIn": "Wenus w znaku {sign}",
-      "passportTitle": "Paszport Astro-Stylu",
+      "passportTitle": "Paszport Wenus",
       "holder": "Posiadacz",
       "anonymous": "Wenusjanka",
       "born": "Urodzenie",
@@ -327,7 +329,7 @@
       "elementLead": "Wenus liczy się trzy razy, Słońce i Ascendent dwa, Księżyc raz.",
       "ctaShop": "Kupuj dla Wenus w znaku {sign}",
       "ctaGuide": "Przewodnik: Wenus w znaku {sign}",
-      "share": "Kopiuj link do paszportu",
+      "share": "Kopiuj link do Paszportu Wenus",
       "copied": "Link skopiowany",
       "edit": "Zmień dane",
       "again": "Oblicz inny horoskop",
@@ -550,7 +552,21 @@
     "next": "Dalej",
     "prev": "Wstecz",
     "element": "Żywioł",
-    "allSigns": "Wszystkie dwanaście Wenus"
+    "allSigns": "Wszystkie dwanaście Wenus",
+    "selfKicker": "Twoja Wenus",
+    "selfTitle": "Wenus w znaku {sign}",
+    "selfMeta": "{deg}° · {element}",
+    "selfSunMoon": "Słońce {sun} · Księżyc {moon}",
+    "selfWardrobe": "Twoja garderoba",
+    "selfRecalc": "Przelicz",
+    "selfFormKicker": "Odkryj swoją Wenus",
+    "selfFormLead": "Wpisz datę urodzenia. Godzina i miejsce są opcjonalne, ale czynią wynik dokładnym.",
+    "selfDate": "Data urodzenia",
+    "selfTime": "Godzina",
+    "selfOptional": "opcjonalnie",
+    "selfCity": "Miejsce urodzenia",
+    "selfReveal": "Odkryj",
+    "selfNeedDate": "Wpisz poprawną datę urodzenia."
   },
   "GuideSigns": {
     "aries": {
@@ -925,7 +941,7 @@
     },
     "profile": {
       "title": "Profil astralny",
-      "lead": "Twoje dane urodzenia zasilają paszport Wenus, Matrycę przeznaczenia i liczby. Zmieniaj je, kiedy chcesz: wszystko zostanie przeliczone.",
+      "lead": "Twoje dane urodzenia zasilają Paszport Wenus, Matrycę przeznaczenia i liczby. Zmieniaj je, kiedy chcesz: wszystko zostanie przeliczone.",
       "date": "Data urodzenia",
       "time": "Godzina urodzenia",
       "optional": "opcjonalnie",
@@ -1024,7 +1040,7 @@
       "edit": "Edytuj",
       "delete": "Usuń",
       "deleteConfirm": "Usunąć tę datę na zawsze?",
-      "passport": "Paszport",
+      "passport": "Paszport Wenus",
       "matrix": "Matryca",
       "numerology": "Liczby",
       "relations": {
@@ -1511,7 +1527,7 @@
     "title1": "Niebo",
     "title2": "szyte na miarę.",
     "lead": "Twoja Wenus, horoskop, Matryca przeznaczenia, karty i liczby: wszystkie narzędzia domu w jednym miejscu, czytane jak garderoba.",
-    "ctaPassport": "Utwórz mój paszport",
+    "ctaPassport": "Utwórz mój Paszport Wenus",
     "ctaSky": "Dzisiejsze niebo",
     "skyKicker": "Na żywo · co godzinę",
     "skyTitle": "Niebo dziś",
@@ -1556,7 +1572,7 @@
         "text": "Dwanaście Wenus i ich garderoby: tkaniny, sylwetki, epoki."
       },
       "calculator": {
-        "title": "Paszport astro-style",
+        "title": "Paszport Wenus",
         "text": "Wenus, Ascendent, Słońce i Księżyc z daty, godziny i miasta."
       },
       "matrix": {
@@ -1580,7 +1596,7 @@
     "wheelTitle": "Wybierz Wenus",
     "wheelLead": "Każdy emblemat otwiera garderobę swojego znaku.",
     "meTitle": "Twój profil astralny",
-    "meText": "Zapisz dane urodzenia raz: paszport, Matryca i liczby wypełnią się same w każdym miejscu.",
+    "meText": "Zapisz dane urodzenia raz: Paszport Wenus, Matryca i liczby wypełnią się same w każdym miejscu.",
     "meCta": "Otwórz mój profil",
     "guestCta": "Załóż konto",
     "earth": "Ziemia",
@@ -1593,12 +1609,13 @@
     "wheelHint": "Najedź na znak",
     "meLogin": "Zaloguj się",
     "meHello": "Twoje niebo, {name}",
-    "meNoChart": "Brakuje jeszcze danych urodzenia: dodaj je raz, a paszport, Matryca i liczby wypełnią się wszędzie.",
+    "meNoChart": "Brakuje jeszcze danych urodzenia: dodaj je raz, a Paszport Wenus, Matryca i liczby wypełnią się wszędzie.",
     "meAdd": "Dodaj dane urodzenia",
     "meCalc": "Wypróbuj kalkulator",
     "meDossier": "Moje dossier stylu",
     "wheelHintTouch": "Dotknij znaku · dotknij ponownie, aby otworzyć",
-    "wheelOpen": "Otwórz"
+    "wheelOpen": "Otwórz",
+    "ctaPassportSub": "Oblicz moją Wenus"
   },
   "Maintenance": {
     "title": "House of Venus · Wracamy wkrótce",
@@ -2263,7 +2280,7 @@
     "benefits": [
       "Otwiera się na pełnym ekranie, jak prawdziwa aplikacja",
       "Dropy i tranzyty Wenus w zasięgu ręki",
-      "Paszport i czytania zawsze przy tobie"
+      "Paszport Wenus i czytania zawsze przy tobie"
     ],
     "install": "Zainstaluj House of Venus",
     "later": "Nie teraz",
@@ -3088,7 +3105,7 @@
   "Decans": {
     "kicker": "Trzy oblicza",
     "title": "Dekany znaku",
-    "lead": "Każdy znak dzieli się na trzy części po dziesięć stopni, każda z własną planetą. Znajdź oblicze swojej Wenus (stopień jest w Twoim paszporcie).",
+    "lead": "Każdy znak dzieli się na trzy części po dziesięć stopni, każda z własną planetą. Znajdź oblicze swojej Wenus (stopień jest w Twoim Paszporcie Wenus).",
     "face": "Oblicze {n}",
     "ruler": {
       "Mars": "Mars go wyostrza: zdecydowane kroje, czerwone akcenty, nic nieśmiałego.",
@@ -3184,7 +3201,7 @@
       {
         "y": "Wyrocznia",
         "t": "Astrologia spotyka garderobę",
-        "d": "Do Domu dołączają paszport Wenus, Matryca Przeznaczenia, numerologia i Tarot Wenus."
+        "d": "Do Domu dołączają Paszport Wenus, Matryca Przeznaczenia, numerologia i Tarot Wenus."
       },
       {
         "y": "Salon",
@@ -3215,7 +3232,7 @@
       },
       {
         "q": "Jaki jest mój znak Wenus?",
-        "a": "Znak, w którym była Wenus w chwili Twoich narodzin. Darmowy paszport oblicza go z daty, godziny i miasta urodzenia."
+        "a": "Znak, w którym była Wenus w chwili Twoich narodzin. Darmowy Paszport Wenus oblicza go z daty, godziny i miasta urodzenia."
       },
       {
         "q": "Czy mogę z kimś porozmawiać?",
@@ -4078,7 +4095,7 @@
     "calculator": {
       "kicker": "Kosmogram",
       "title": "Oblicz swoją Wenus",
-      "text": "Data, godzina i miejsce: twój znak Wenus i paszport stylu."
+      "text": "Data, godzina i miejsce: twój znak Wenus i Paszport Wenus."
     },
     "numerology": {
       "kicker": "Liczby",

@@ -1,6 +1,8 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { useRef, useState, useTransition } from "react";
+import { HERO_VIDEOS } from "@/lib/hero-videos";
+import { DevicePreview } from "./DevicePreview";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { IconUpload } from "./IconUpload";
 import { Link } from "@/i18n/navigation";
@@ -41,7 +43,6 @@ export function SiteEditor({
 }) {
   const t = d.siteEd;
   const [tab, setTab] = useState<Tab>(only ?? "nav");
-  const [device, setDevice] = useState<"mobile" | "desktop">("mobile");
   const frame = useRef<HTMLIFrameElement>(null);
   const [msg, setMsg] = useState("");
   const [pending, start] = useTransition();
@@ -74,13 +75,20 @@ export function SiteEditor({
         {tab === "pay" && <PaymentsEditor methods={initial.payments} d={d} pending={pending} onSave={(v) => save("payment_methods", v)} />}
         {tab === "hero" && (
           <Card title={t.tabHero}>
-            <div className="grid gap-4 sm:grid-cols-3">
-              {([["still", "/media/hero/hero-loop.mp4", t.heroStill], ["halo", "/media/hero/hero-loop-halo.mp4", t.heroHalo], ["none", "", t.heroNone]] as const).map(([k, src, label]) => (
-                <button key={k} type="button" disabled={pending} onClick={() => save("hero_video", k)} className={cn("overflow-hidden rounded-xl border-2 text-left transition", initial.heroVideo === k ? "border-[#B08D57]" : "border-transparent hover:border-black/20")}>
+            <div className="grid gap-4 sm:grid-cols-3 xl:grid-cols-4">
+              {HERO_VIDEOS.map((v) => (
+                <button key={v.key} type="button" disabled={pending} onClick={() => save("hero_video", v.key)} className={cn("group overflow-hidden rounded-xl border-2 text-left transition", initial.heroVideo === v.key ? "border-[#B08D57] shadow-[0_10px_30px_-12px_rgba(176,141,87,.7)]" : "border-transparent hover:border-black/20")}>
                   <span className="relative block aspect-[4/5] bg-[#0C0B0D]">
-                    {src ? <video src={src} autoPlay muted loop playsInline className="h-full w-full object-cover" /> : <img src="/media/hero/hero-trench-eclipse.jpg" alt="" className="h-full w-full object-cover" />}
+                    {v.src ? (
+                      <video src={v.src} poster={v.poster ?? undefined} autoPlay muted loop playsInline preload="metadata" className="h-full w-full object-cover" style={{ objectPosition: v.focus }} />
+                    ) : v.key === "random" ? (
+                      <span className="grid h-full grid-cols-2 gap-0.5">{HERO_VIDEOS.filter((x) => x.poster).slice(0, 4).map((x) => <img key={x.key} src={x.poster!} alt="" className="h-full w-full object-cover" />)}</span>
+                    ) : (
+                      <img src="/media/hero/hero-trench-eclipse.jpg" alt="" className="h-full w-full object-cover" />
+                    )}
+                    {initial.heroVideo === v.key && <span className="absolute top-2 right-2 rounded-full bg-[#B08D57] px-2 py-0.5 text-[10px] tracking-[0.15em] text-black uppercase">✓</span>}
                   </span>
-                  <span className="block p-3 text-sm">{label}</span>
+                  <span className="block p-3 text-sm">{v.label[(locale as "pl" | "en" | "it")] ?? v.label.en}</span>
                 </button>
               ))}
             </div>
@@ -101,18 +109,7 @@ export function SiteEditor({
 
       {/* Live preview */}
       <aside className="hidden 2xl:sticky 2xl:top-6 2xl:block 2xl:self-start">
-        <div className="mb-3 flex items-center gap-2">
-          <p className="mr-auto text-[11px] font-medium tracking-[0.12em] text-black/50 uppercase dark:text-white/50">{t.preview}</p>
-          {(["mobile", "desktop"] as const).map((x) => (
-            <button key={x} type="button" onClick={() => setDevice(x)} className={cn("rounded-full px-3 py-1 text-xs", device === x ? "bg-black/10 dark:bg-white/15" : "text-black/50")}>{t[x]}</button>
-          ))}
-          <button type="button" onClick={() => frame.current?.contentWindow?.location.reload()} className="rounded-full px-3 py-1 text-xs text-black/50 hover:bg-black/5">{t.reload}</button>
-        </div>
-        <div className="overflow-hidden rounded-[22px] border-[6px] border-[#17151A] bg-white shadow-xl">
-          <div className={cn("relative origin-top-left", device === "mobile" ? "h-[760px] w-full" : "h-[760px] w-[1280px] scale-[0.334]")} style={device === "desktop" ? { height: 2276 } : undefined}>
-            <iframe ref={frame} src={`/${locale}`} title={t.preview} className="h-full w-full border-0" />
-          </div>
-        </div>
+        <DevicePreview src={`/${locale}`} title={t.preview} locale={locale} initial="phone" frameRef={frame} />
       </aside>
     </div>
   );

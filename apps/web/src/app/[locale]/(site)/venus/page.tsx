@@ -7,12 +7,12 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CosmicBackdrop } from "@/components/ui/CosmicBackdrop";
 import { SignGlyph } from "@/components/ui/SignGlyph";
-import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { signNames } from "@/lib/i18n-helpers";
 import { getSiteImages, getUiMedia, ph } from "@/lib/site-media";
 import { VenusNow } from "@/components/sky/VenusNow";
 import { VenusCompat } from "@/components/venus/VenusCompat";
+import { VenusSelf } from "@/components/venus/VenusSelf";
 import { venusNow } from "@/lib/sky";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
@@ -55,9 +55,20 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
           </div>
           <div className="col-span-12 flex flex-col justify-end gap-8 md:col-span-4">
             <p className="hov-rise text-[15px] leading-relaxed text-[#EDE6DA]/70 [animation-delay:300ms]">{t("lead")}</p>
-            <Button href="/calculator" variant="pearl" className="hov-rise w-fit [animation-delay:400ms]">
-              {t("calc")}
-            </Button>
+            <VenusSelf
+              t={{
+                kicker: t("selfKicker"), title: t.raw("selfTitle") as string, meta: t.raw("selfMeta") as string, sunMoon: t.raw("selfSunMoon") as string,
+                wardrobe: t("selfWardrobe"), recalc: t("selfRecalc"), formKicker: t("selfFormKicker"), formLead: t("selfFormLead"),
+                date: t("selfDate"), time: t("selfTime"), optional: t("selfOptional"), city: t("selfCity"),
+                cityPlaceholder: tc("form.cityPlaceholder"), cityNone: tc("form.cityNone"), cityHint: tc("form.cityHint"),
+                reveal: t("selfReveal"), needDate: t("selfNeedDate"),
+              }}
+              signs={signs}
+              signsIn={signsIn}
+              elements={{ fire: tc("elements.fire"), earth: tc("elements.earth"), air: tc("elements.air"), water: tc("elements.water") }}
+              elementOf={ELEMENT_OF as Record<string, string>}
+              emblems={imgsV.emblems as Record<string, string | import("next/image").StaticImageData | undefined>}
+            />
           </div>
         </div>
         {/* Twelve signs as a quick rail, drifting slowly; each opens its chapter. */}

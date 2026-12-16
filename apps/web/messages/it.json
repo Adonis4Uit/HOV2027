@@ -68,7 +68,7 @@
       "resultCta": "Shop per Venere in {sign}",
       "reset": "Torna al cielo di stasera",
       "skyNow": "Stasera · Venere in {sign}",
-      "resultPassport": "Apri il passaporto completo"
+      "resultPassport": "Apri il Passaporto di Venere completo"
     },
     "manifesto": {
       "line1": "Il Sole è chi sei.",
@@ -97,10 +97,10 @@
       "cta": "Leggi la guida"
     },
     "passport": {
-      "kicker": "Passaporto Astro-Stile",
+      "kicker": "Passaporto di Venere",
       "title": "Il tuo tema, su misura.",
       "lead": "Data, ora e città di nascita. In pochi secondi calcoliamo Venere, Ascendente, Sole e Luna, e tutta la House si riorganizza intorno a te.",
-      "cta": "Crea il passaporto",
+      "cta": "Crea il mio Passaporto di Venere",
       "rows": {
         "venus": "Venere",
         "ascendant": "Ascendente",
@@ -109,7 +109,8 @@
         "element": "Elemento"
       },
       "preview": "Anteprima dal vivo · il cielo continua a girare",
-      "ctaMine": "Apri il mio dossier di stile"
+      "ctaMine": "Apri il mio dossier di stile",
+      "ctaSub": "Calcola la mia Venere"
     },
     "journal": {
       "kicker": "Il Diario di Venere",
@@ -131,7 +132,7 @@
       "lead": "Facoltativo: scopri con precisione Ascendente e Luna. Puoi farlo anche dopo.",
       "time": "Ora di nascita",
       "city": "Città di nascita",
-      "open": "Apri il mio passaporto completo",
+      "open": "Apri il mio Passaporto di Venere completo",
       "later": "Più tardi",
       "placeholder": "Inizia a scrivere, es. Varsavia",
       "none": "Nessuna città trovata. Prova il nome inglese.",
@@ -269,7 +270,7 @@
   "Calculator": {
     "metaTitle": "Astro-Style Passport · Calcola la tua Venere",
     "metaDescription": "Calcola il segno della tua Venere, Ascendente, Sole e Luna e leggili come un guardaroba: archetipo, palette, tessuti e capo firma.",
-    "kicker": "Passaporto Astro-Stile",
+    "kicker": "Passaporto di Venere",
     "title1": "Il tuo tema,",
     "title2": "su misura.",
     "lead": "Data, ora e città di nascita. Collochiamo Venere, Ascendente, Sole e Luna, poi li leggiamo come un guardaroba.",
@@ -283,12 +284,13 @@
       "cityPlaceholder": "Inizia a scrivere, es. Varsavia",
       "cityNone": "Nessuna città trovata. Prova il nome inglese o una città più grande vicina.",
       "cityHint": "Serve per l'Ascendente e per il fuso orario del tuo giorno di nascita.",
-      "name": "Nome sul passaporto",
+      "name": "Nome sul Passaporto di Venere",
       "namePlaceholder": "Facoltativo",
-      "submit": "Crea il mio passaporto",
+      "submit": "Crea il mio Passaporto di Venere",
       "computing": "Leggiamo il cielo…",
       "privacy": "Calcolato sul nostro server, mai salvato.",
-      "privacyIn": "Calcolato sul nostro server. Conservato solo nel tuo account."
+      "privacyIn": "Calcolato sul nostro server. Conservato solo nel tuo account.",
+      "prefill": "I tuoi dati sono già inseriti. Controllali e conferma qui sotto."
     },
     "errors": {
       "generic": "Qualcosa è andato storto. Controlla i dati e riprova.",
@@ -297,9 +299,9 @@
       "time": "Inserisci l'ora come HH:MM."
     },
     "result": {
-      "kicker": "Il tuo passaporto",
+      "kicker": "Il tuo Passaporto di Venere",
       "venusIn": "Venere in {sign}",
-      "passportTitle": "Passaporto Astro-Stile",
+      "passportTitle": "Passaporto di Venere",
       "holder": "Titolare",
       "anonymous": "Venusiana",
       "born": "Nascita",
@@ -327,7 +329,7 @@
       "elementLead": "Venere conta tre volte, Sole e Ascendente due, la Luna una.",
       "ctaShop": "Shop per Venere in {sign}",
       "ctaGuide": "Leggi la guida a Venere in {sign}",
-      "share": "Copia il link del passaporto",
+      "share": "Copia il link del Passaporto di Venere",
       "copied": "Link copiato",
       "edit": "Modifica i dati",
       "again": "Calcola un altro tema",
@@ -550,7 +552,21 @@
     "next": "Avanti",
     "prev": "Indietro",
     "element": "Elemento",
-    "allSigns": "Tutte le dodici Veneri"
+    "allSigns": "Tutte le dodici Veneri",
+    "selfKicker": "La tua Venere",
+    "selfTitle": "Venere in {sign}",
+    "selfMeta": "{deg}° · {element}",
+    "selfSunMoon": "Sole {sun} · Luna {moon}",
+    "selfWardrobe": "Il tuo guardaroba",
+    "selfRecalc": "Ricalcola",
+    "selfFormKicker": "Scopri la tua Venere",
+    "selfFormLead": "Inserisci la data di nascita. Ora e luogo sono facoltativi, ma rendono il risultato preciso.",
+    "selfDate": "Data di nascita",
+    "selfTime": "Ora",
+    "selfOptional": "facoltativo",
+    "selfCity": "Luogo di nascita",
+    "selfReveal": "Rivela",
+    "selfNeedDate": "Inserisci una data di nascita valida."
   },
   "GuideSigns": {
     "aries": {
@@ -925,7 +941,7 @@
     },
     "profile": {
       "title": "Profilo astrale",
-      "lead": "I tuoi dati di nascita alimentano il passaporto di Venere, la Matrice del destino e i numeri. Cambiali quando vuoi: tutto viene ricalcolato.",
+      "lead": "I tuoi dati di nascita alimentano il Passaporto di Venere, la Matrice del destino e i numeri. Cambiali quando vuoi: tutto viene ricalcolato.",
       "date": "Data di nascita",
       "time": "Ora di nascita",
       "optional": "facoltativa",
@@ -1011,7 +1027,7 @@
     },
     "saved": {
       "title": "Date di nascita salvate",
-      "lead": "Tieni i temi delle persone che vesti o ami: partner, amiche, famiglia, clienti. Aprili nel passaporto, nella Matrice o nella numerologia.",
+      "lead": "Tieni i temi delle persone che vesti o ami: partner, amiche, famiglia, clienti. Aprili nel Passaporto di Venere, nella Matrice o nella numerologia.",
       "empty": "Nessuna data salvata.",
       "add": "Aggiungi una persona",
       "label": "Nome",
@@ -1024,7 +1040,7 @@
       "edit": "Modifica",
       "delete": "Elimina",
       "deleteConfirm": "Eliminare questa data per sempre?",
-      "passport": "Passaporto",
+      "passport": "Passaporto di Venere",
       "matrix": "Matrice",
       "numerology": "Numeri",
       "relations": {
@@ -1511,7 +1527,7 @@
     "title1": "Il cielo,",
     "title2": "cucito su misura.",
     "lead": "La tua Venere, il tema natale, la Matrice del destino, le carte e i numeri: tutti gli strumenti della casa in un solo posto, letti come un guardaroba.",
-    "ctaPassport": "Crea il mio passaporto",
+    "ctaPassport": "Crea il mio Passaporto di Venere",
     "ctaSky": "Il cielo di stasera",
     "skyKicker": "Dal vivo · aggiornato ogni ora",
     "skyTitle": "Il cielo di oggi",
@@ -1556,7 +1572,7 @@
         "text": "Dodici Veneri e i loro guardaroba: tessuti, silhouette, epoche."
       },
       "calculator": {
-        "title": "Passaporto astro-style",
+        "title": "Passaporto di Venere",
         "text": "Venere, Ascendente, Sole e Luna da data, ora e città."
       },
       "matrix": {
@@ -1580,7 +1596,7 @@
     "wheelTitle": "Scegli una Venere",
     "wheelLead": "Ogni emblema apre il guardaroba del suo segno.",
     "meTitle": "Il tuo profilo astrale",
-    "meText": "Salva una volta i dati di nascita: passaporto, Matrice e numeri si compilano da soli ovunque.",
+    "meText": "Salva una volta i dati di nascita: Passaporto di Venere, Matrice e numeri si compilano da soli ovunque.",
     "meCta": "Apri il mio profilo",
     "guestCta": "Crea un account",
     "earth": "Terra",
@@ -1593,12 +1609,13 @@
     "wheelHint": "Passa su un segno",
     "meLogin": "Accedi",
     "meHello": "Il tuo cielo, {name}",
-    "meNoChart": "Mancano ancora i dati di nascita: inseriscili una volta e passaporto, Matrice e numeri si compilano ovunque.",
+    "meNoChart": "Mancano ancora i dati di nascita: inseriscili una volta e Passaporto di Venere, Matrice e numeri si compilano ovunque.",
     "meAdd": "Aggiungi i miei dati di nascita",
     "meCalc": "Prova il calcolatore",
     "meDossier": "Il mio dossier di stile",
     "wheelHintTouch": "Tocca un segno · tocca di nuovo per aprirlo",
-    "wheelOpen": "Apri"
+    "wheelOpen": "Apri",
+    "ctaPassportSub": "Calcola la mia Venere"
   },
   "Maintenance": {
     "title": "House of Venus · Torniamo presto",
@@ -2263,7 +2280,7 @@
     "benefits": [
       "Si apre a tutto schermo, come un'app vera",
       "Drop e transiti di Venere a colpo d'occhio",
-      "Passaporto e letture sempre con te"
+      "Passaporto di Venere e letture sempre con te"
     ],
     "install": "Installa House of Venus",
     "later": "Non ora",
@@ -3088,7 +3105,7 @@
   "Decans": {
     "kicker": "Tre volti",
     "title": "I decani del segno",
-    "lead": "Ogni segno si divide in tre parti di dieci gradi, ognuna con il suo pianeta. Trova il volto in cui cade la tua Venere (il grado è nel tuo passaporto).",
+    "lead": "Ogni segno si divide in tre parti di dieci gradi, ognuna con il suo pianeta. Trova il volto in cui cade la tua Venere (il grado è nel tuo Passaporto di Venere).",
     "face": "Volto {n}",
     "ruler": {
       "Mars": "Marte lo affila: tagli decisi, accenti rossi, niente timidezza.",
@@ -3184,7 +3201,7 @@
       {
         "y": "L'oracolo",
         "t": "L'astrologia incontra il guardaroba",
-        "d": "Arrivano il passaporto di Venere, la Matrice del Destino, la numerologia e i Tarocchi di Venere."
+        "d": "Arrivano il Passaporto di Venere, la Matrice del Destino, la numerologia e i Tarocchi di Venere."
       },
       {
         "y": "Il salotto",
@@ -3215,7 +3232,7 @@
       },
       {
         "q": "Qual è il mio segno di Venere?",
-        "a": "Il segno in cui si trovava Venere quando sei nata. Il passaporto gratuito lo calcola da data, ora e città di nascita."
+        "a": "Il segno in cui si trovava Venere quando sei nata. Il Passaporto di Venere gratuito lo calcola da data, ora e città di nascita."
       },
       {
         "q": "Posso parlare con qualcuno?",
@@ -4078,7 +4095,7 @@
     "calculator": {
       "kicker": "Carta",
       "title": "Calcola la tua Venere",
-      "text": "Data, ora e luogo: il tuo segno di Venere e il passaporto di stile."
+      "text": "Data, ora e luogo: il tuo segno di Venere e il Passaporto di Venere."
     },
     "numerology": {
       "kicker": "Numeri",

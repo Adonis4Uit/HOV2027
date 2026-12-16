@@ -68,7 +68,7 @@
       "resultCta": "Shop for Venus in {sign}",
       "reset": "Back to tonight's sky",
       "skyNow": "Tonight · Venus in {sign}",
-      "resultPassport": "Open your full passport"
+      "resultPassport": "Open your full Venus Passport"
     },
     "manifesto": {
       "line1": "Your Sun is who you are.",
@@ -97,10 +97,10 @@
       "cta": "Read the guide"
     },
     "passport": {
-      "kicker": "Astro-Style Passport",
+      "kicker": "Venus Passport",
       "title": "Your chart, tailored.",
       "lead": "Date, time and city of birth. In seconds we place your Venus, Ascendant, Sun and Moon, and the whole House rearranges itself around you.",
-      "cta": "Create your passport",
+      "cta": "Create my Venus Passport",
       "rows": {
         "venus": "Venus",
         "ascendant": "Ascendant",
@@ -109,7 +109,8 @@
         "element": "Element"
       },
       "preview": "Live preview · the sky keeps turning",
-      "ctaMine": "Open my style dossier"
+      "ctaMine": "Open my style dossier",
+      "ctaSub": "Calculate my Venus"
     },
     "journal": {
       "kicker": "The Venusian Journal",
@@ -131,7 +132,7 @@
       "lead": "Optional: reveal your Ascendant and Moon with precision. You can also do it later.",
       "time": "Time of birth",
       "city": "City of birth",
-      "open": "Open my full passport",
+      "open": "Open my full Venus Passport",
       "later": "Later",
       "placeholder": "Start typing, e.g. Warsaw",
       "none": "No city found. Try the English name.",
@@ -267,9 +268,9 @@
     "pisces": "Sheer & fluid"
   },
   "Calculator": {
-    "metaTitle": "Astro-Style Passport · Calculate your Venus",
+    "metaTitle": "Venus Passport · Calculate your Venus",
     "metaDescription": "Calculate your Venus sign, Ascendant, Sun and Moon, and read them as a wardrobe: archetype, palette, fabrics and signature piece.",
-    "kicker": "Astro-Style Passport",
+    "kicker": "Venus Passport",
     "title1": "Your chart,",
     "title2": "tailored.",
     "lead": "Date, time and city of birth. We place your Venus, Ascendant, Sun and Moon, then read them as a wardrobe.",
@@ -283,12 +284,13 @@
       "cityPlaceholder": "Start typing, e.g. Warsaw",
       "cityNone": "No city found. Try the English name or a larger city nearby.",
       "cityHint": "Needed for the Ascendant and for the time zone of the day you were born.",
-      "name": "Name on the passport",
+      "name": "Name on the Venus Passport",
       "namePlaceholder": "Optional",
-      "submit": "Create my passport",
+      "submit": "Create my Venus Passport",
       "computing": "Reading the sky…",
       "privacy": "Calculated on our server, never stored.",
-      "privacyIn": "Calculated on our server. Kept only in your account."
+      "privacyIn": "Calculated on our server. Kept only in your account.",
+      "prefill": "Your details are filled in. Check them and confirm below."
     },
     "errors": {
       "generic": "Something went wrong. Check the details and try again.",
@@ -297,9 +299,9 @@
       "time": "Enter a time as HH:MM."
     },
     "result": {
-      "kicker": "Your passport",
+      "kicker": "Your Venus Passport",
       "venusIn": "Venus in {sign}",
-      "passportTitle": "Astro-Style Passport",
+      "passportTitle": "Venus Passport",
       "holder": "Holder",
       "anonymous": "Venusian",
       "born": "Born",
@@ -327,7 +329,7 @@
       "elementLead": "Venus counts three times, Sun and Ascendant twice, the Moon once.",
       "ctaShop": "Shop for Venus in {sign}",
       "ctaGuide": "Read the Venus in {sign} guide",
-      "share": "Copy passport link",
+      "share": "Copy Venus Passport link",
       "copied": "Link copied",
       "edit": "Change details",
       "again": "Calculate another chart",
@@ -550,7 +552,21 @@
     "next": "Next",
     "prev": "Previous",
     "element": "Element",
-    "allSigns": "All twelve Venuses"
+    "allSigns": "All twelve Venuses",
+    "selfKicker": "Your Venus",
+    "selfTitle": "Venus in {sign}",
+    "selfMeta": "{deg}° · {element}",
+    "selfSunMoon": "Sun {sun} · Moon {moon}",
+    "selfWardrobe": "Your wardrobe",
+    "selfRecalc": "Recalculate",
+    "selfFormKicker": "Find your Venus",
+    "selfFormLead": "Enter your birth date. Time and place are optional, but they make the reading exact.",
+    "selfDate": "Birth date",
+    "selfTime": "Time",
+    "selfOptional": "optional",
+    "selfCity": "Birthplace",
+    "selfReveal": "Reveal",
+    "selfNeedDate": "Enter a valid birth date."
   },
   "GuideSigns": {
     "aries": {
@@ -925,7 +941,7 @@
     },
     "profile": {
       "title": "Astral profile",
-      "lead": "Your birth data powers your Venus passport, your Destiny Matrix and your numbers. Change it whenever you like: everything is recalculated.",
+      "lead": "Your birth data powers your Venus Passport, your Destiny Matrix and your numbers. Change it whenever you like: everything is recalculated.",
       "date": "Date of birth",
       "time": "Time of birth",
       "optional": "optional",
@@ -946,7 +962,7 @@
       "links": {
         "passport": {
           "kicker": "Venus",
-          "title": "Your Astro-Style Passport"
+          "title": "Your Venus Passport"
         },
         "matrix": {
           "kicker": "22 arcana",
@@ -1011,7 +1027,7 @@
     },
     "saved": {
       "title": "Saved birth dates",
-      "lead": "Keep the charts of the people you dress or love: partner, friends, family, clients. Open each in the passport, the Matrix or numerology.",
+      "lead": "Keep the charts of the people you dress or love: partner, friends, family, clients. Open each in the Venus Passport, the Matrix or numerology.",
       "empty": "No dates saved yet.",
       "add": "Add a person",
       "label": "Name",
@@ -1024,7 +1040,7 @@
       "edit": "Edit",
       "delete": "Delete",
       "deleteConfirm": "Delete this date for good?",
-      "passport": "Passport",
+      "passport": "Venus Passport",
       "matrix": "Matrix",
       "numerology": "Numbers",
       "relations": {
@@ -1511,7 +1527,7 @@
     "title1": "The sky,",
     "title2": "made to measure.",
     "lead": "Your Venus, your chart, the Destiny Matrix, the cards and the numbers: every tool of the house in one place, read as a wardrobe.",
-    "ctaPassport": "Create my passport",
+    "ctaPassport": "Create my Venus Passport",
     "ctaSky": "Tonight's sky",
     "skyKicker": "Live · updated every hour",
     "skyTitle": "The sky today",
@@ -1556,7 +1572,7 @@
         "text": "Twelve Venuses and their wardrobes: fabrics, silhouettes, eras."
       },
       "calculator": {
-        "title": "Astro-style passport",
+        "title": "Venus Passport",
         "text": "Venus, Ascendant, Sun and Moon from date, time and city."
       },
       "matrix": {
@@ -1580,7 +1596,7 @@
     "wheelTitle": "Choose a Venus",
     "wheelLead": "Each emblem opens the wardrobe of its sign.",
     "meTitle": "Your astral profile",
-    "meText": "Save your birth data once: the passport, the Matrix and the numbers fill themselves in everywhere.",
+    "meText": "Save your birth data once: the Venus Passport, the Matrix and the numbers fill themselves in everywhere.",
     "meCta": "Open my profile",
     "guestCta": "Create an account",
     "earth": "Earth",
@@ -1593,12 +1609,13 @@
     "wheelHint": "Hover a sign",
     "meLogin": "Sign in",
     "meHello": "Your sky, {name}",
-    "meNoChart": "Your birth data is still missing: add it once and the passport, Matrix and numbers fill in everywhere.",
+    "meNoChart": "Your birth data is still missing: add it once and the Venus Passport, Matrix and numbers fill in everywhere.",
     "meAdd": "Add my birth data",
     "meCalc": "Try the calculator",
     "meDossier": "My style dossier",
     "wheelHintTouch": "Tap a sign · tap again to open it",
-    "wheelOpen": "Open"
+    "wheelOpen": "Open",
+    "ctaPassportSub": "Calculate my Venus"
   },
   "Maintenance": {
     "title": "House of Venus · Back soon",
@@ -2263,7 +2280,7 @@
     "benefits": [
       "Opens full screen, like a native app",
       "Drops and Venus transits at a glance",
-      "Your passport and readings always with you"
+      "Your Venus Passport and readings always with you"
     ],
     "install": "Install House of Venus",
     "later": "Not now",
@@ -3088,7 +3105,7 @@
   "Decans": {
     "kicker": "Three faces",
     "title": "The decans of the sign",
-    "lead": "Each sign is split into three parts of ten degrees, each with its own ruling planet. Find the face your Venus falls in (the degree is on your passport).",
+    "lead": "Each sign is split into three parts of ten degrees, each with its own ruling planet. Find the face your Venus falls in (the degree is on your Venus Passport).",
     "face": "Face {n}",
     "ruler": {
       "Mars": "Mars sharpens it: decisive cuts, red accents, nothing timid.",
@@ -3109,7 +3126,7 @@
     "noneLead": "Try another word, a sign or a decade.",
     "tip": "↑ ↓ to move · Enter to open · Esc to close · ⌘K or / to search from anywhere",
     "venusIn": "Venus",
-    "passport": "Venus passport",
+    "passport": "Venus Passport",
     "numerology": "Numerology",
     "tarot": "Tarot",
     "readings": "Readings",
@@ -3184,7 +3201,7 @@
       {
         "y": "The oracle",
         "t": "Astrology meets the wardrobe",
-        "d": "The Venus passport, the Destiny Matrix, numerology and the Venus Tarot join the house."
+        "d": "The Venus Passport, the Destiny Matrix, numerology and the Venus Tarot join the house."
       },
       {
         "y": "The salon",
@@ -3215,7 +3232,7 @@
       },
       {
         "q": "What is my Venus sign?",
-        "a": "The sign Venus was in when you were born. The free passport calculates it from your date, time and city of birth."
+        "a": "The sign Venus was in when you were born. The free Venus Passport calculates it from your date, time and city of birth."
       },
       {
         "q": "Can I talk to someone?",
@@ -4078,7 +4095,7 @@
     "calculator": {
       "kicker": "Chart",
       "title": "Calculate your Venus",
-      "text": "Date, time and place: your Venus sign and your style passport."
+      "text": "Date, time and place: your Venus sign and your Venus Passport."
     },
     "numerology": {
       "kicker": "Numbers",

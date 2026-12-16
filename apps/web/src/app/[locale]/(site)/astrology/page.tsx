@@ -91,8 +91,12 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
             <p className="hov-rise mt-8 max-w-xl text-[16px] leading-relaxed text-[#EDE6DA]/70 [animation-delay:300ms]">{t("lead")}</p>
             <div className="hov-rise mt-10 flex flex-wrap gap-3 [animation-delay:400ms]">
               {settings.sections.calculator && (
-                <Link href="/calculator" className="inline-flex h-12 items-center gap-3 bg-[#EDE6DA] px-8 text-[11px] tracking-[0.24em] text-[#0C0B0D] uppercase transition-colors hover:bg-[#C9A46A]">
-                  <Icon name="calculator" className="h-4 w-4" /> {t("ctaPassport")}
+                <Link href="/calculator" className="inline-flex min-h-12 items-center gap-3 bg-[#EDE6DA] px-6 py-2.5 text-[#0C0B0D] transition-colors hover:bg-[#C9A46A] sm:px-8">
+                  <Icon name="calculator" className="h-4 w-4 shrink-0" />
+                  <span className="flex flex-col items-start leading-tight">
+                    <span className="text-[11px] tracking-[0.24em] uppercase">{t("ctaPassport")}</span>
+                    <span className="mt-1 font-display text-[13px] normal-case italic tracking-normal opacity-65">{t("ctaPassportSub")}</span>
+                  </span>
                 </Link>
               )}
               <a href="#sky" className="inline-flex h-12 items-center gap-3 border border-[#EDE6DA]/30 px-8 text-[11px] tracking-[0.24em] uppercase transition-colors hover:border-[#C9A46A] hover:text-[#C9A46A]">

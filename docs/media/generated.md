@@ -42,3 +42,10 @@ All replaceable in Admin › Images. No video and no 3D model was generated in t
 ## 2026-12-16 — charm set for the fan menu (GPT Image 2.6 low, transparent, 10 × 0.75 = 7.5 credits)
 `gen/charms/`: medallion, seal, emerald, pearl, cameo, velvet, moon, star, onyx, crystal. Used as sphere styles and
 trigger models `charm-<name>` in `lib/dock-styles.ts` (Admin › Menus › Fan menu). Imported with `hov-import`.
+
+## 2026-12-16 — five new hero video loops (GPT Image 2.6 start frame + Grok Video 1.5 lite 6 s 720p, 6 credits each)
+`gen/hero-video/{moon,atelier,garnet,salon,garden}.mp4` (seamless 5 s loops, no audio, 832×1104) + posters `.webp`.
+Start frames: moon d8edeac9…, atelier 6111ebf1…, garnet bb772929…, salon 60e08dd9…, garden ccffdf46…; videos 62474cec…,
+046128f3…, aa511ec4…, 4625b4da…, 22625ef7…. Loops made with ffmpeg xfade in the Higgsfield sandbox, uploaded as media
+and copied with `hov-import` (now also allows the `d2ol7oe51mr4n9.cloudfront.net` upload CDN). The `media` bucket now
+accepts `video/mp4` and `video/webm`. Chosen in Admin › Site › Hero (`lib/hero-videos.ts`, key `hero_video`).

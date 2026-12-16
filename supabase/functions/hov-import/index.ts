@@ -4,7 +4,9 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-const ALLOWED = ["d8j0ntlcm91z4.cloudfront.net", "cdn.higgsfield.ai", "higgsfield.ai"];
+const ALLOWED = ["d8j0ntlcm91z4.cloudfront.net", "d2ol7oe51mr4n9.cloudfront.net", "cdn.higgsfield.ai", "higgsfield.ai"];
+
+const TYPES: Record<string, string> = { mp4: "video/mp4", webm: "video/webm", webp: "image/webp", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", svg: "image/svg+xml", glb: "model/gltf-binary" };
 
 Deno.serve(async (req) => {
   const { data: key } = await db.rpc("mail_secret", { p_name: "hov_mail_key" });
@@ -20,7 +22,8 @@ Deno.serve(async (req) => {
       const r = await fetch(u);
       if (!r.ok) throw new Error("fetch " + r.status);
       const buf = new Uint8Array(await r.arrayBuffer());
-      const type = r.headers.get("content-type") ?? "image/png";
+      const ext = it.path.split(".").pop() ?? "";
+      const type = TYPES[ext] ?? r.headers.get("content-type") ?? "image/png";
       const { error } = await db.storage.from("media").upload(it.path, buf, { contentType: type, upsert: true, cacheControl: "31536000" });
       if (error) throw error;
       done.push({ path: it.path, bytes: buf.length, url: db.storage.from("media").getPublicUrl(it.path).data.publicUrl });

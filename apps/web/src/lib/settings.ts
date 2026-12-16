@@ -1,4 +1,5 @@
 import { HEADER_DEFAULT, normalizeHeader, type HeaderStyle } from "./header-style";
+import { HERO_KEYS, type HeroVideoKey } from "./hero-videos";
 import { normalizeUserMenu, USER_MENU_DEFAULT, type UserMenu } from "./user-menu";
 import { NOTICE_DEFAULT, normalizeNotices, type NoticeConfig } from "@/lib/notices";
 import { normalizeTheme, THEME_DEFAULT, type SiteTheme } from "@/lib/site-themes";
@@ -91,7 +92,7 @@ export type SiteSettings = {
   nav: NavItem[];
   navExtra: NavItem[];
   footer: FooterCol[];
-  heroVideo: "still" | "halo" | "none";
+  heroVideo: HeroVideoKey;
   sections: Sections;
   home: HomeBlock[];
   zodiacStyle: ZodiacStyle;
@@ -178,7 +179,7 @@ export async function getSettings(): Promise<SiteSettings> {
       nav: Array.isArray(m.nav) && m.nav.length ? (m.nav as NavItem[]) : NAV_DEFAULT,
       navExtra: Array.isArray(m.nav_extra) && m.nav_extra.length ? (m.nav_extra as NavItem[]) : NAV_EXTRA_DEFAULT,
       footer: Array.isArray(m.footer) && m.footer.length ? (m.footer as FooterCol[]) : FOOTER_DEFAULT,
-      heroVideo: (["still", "halo", "none"] as const).find((x) => x === m.hero_video) ?? "still",
+      heroVideo: HERO_KEYS.find((x) => x === m.hero_video) ?? "still",
       contact: { ...DEFAULT_SETTINGS.contact, ...((m.contact as Contact) ?? {}) },
       sections: normalizeSections(m.sections),
       home: normalizeHome(m.home_blocks),
