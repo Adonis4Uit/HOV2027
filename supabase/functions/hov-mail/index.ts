@@ -54,6 +54,11 @@ async function send(opts: { kind: Kind; to: string; locale: Locale; vars: MailVa
     await log({ kind: opts.kind, to_email: opts.to, locale: opts.locale, design, status: "skipped", ref: opts.ref });
     return { skipped: true };
   }
+  // Test accounts with an invented address (@test.houseofvenus.pl, .test, .invalid): never sent, only logged.
+  if (/@test\.houseofvenus\.pl$|\.(test|invalid|example)$/i.test(opts.to)) {
+    await log({ kind: opts.kind, to_email: opts.to, locale: opts.locale, design, status: "skipped", error: "test_address", ref: opts.ref });
+    return { skipped: true };
+  }
   const key = await secret("resend_api_key");
   if (!key) {
     await log({ kind: opts.kind, to_email: opts.to, locale: opts.locale, design, status: "error", error: "no_resend_key", ref: opts.ref });

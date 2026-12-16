@@ -3,6 +3,10 @@
 // Auth Admin API: they are real accounts (visible like everybody else) flagged in `testers` (puppet = true),
 // with play money in `test_wallets` and, if wanted, app credits / Premium.
 // Actions: create | link (sign-in link for a puppet) | password | delete (puppets only).
+// create accepts: name, handle (community username), community (visible in the community), emailMode
+// (mine = the admin's own inbox with a +tag | fake = invented address @test.houseofvenus.pl, no e-mails are sent |
+// custom = the typed address), password (empty = generated), locale, pln, eur, credits, premiumDays, site, app,
+// simulate, label, birth (date, time, city and the chart already computed by the site's /api/chart).
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -22,6 +26,10 @@ function password() {
   return Array.from(b, (x) => a[x % a.length]).join("") + "!7";
 }
 const num = (v: unknown, max: number) => Math.max(0, Math.min(max, Number(v) || 0));
+const FAKE_DOMAIN = "test.houseofvenus.pl";
+const SIGNS = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"];
+const sign = (v: unknown) => (typeof v === "string" && SIGNS.includes(v) ? v : null);
+const handleOf = (v: unknown) => String(v ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9._]+/g, "").replace(/^[._]+|[._]+$/g, "").slice(0, 24);
 const safeNext = (n: unknown) => (typeof n === "string" && /^\/(pl|en|it)(\/[A-Za-z0-9\-_/]*)?$/.test(n) ? n : "/pl/account");
 
 async function puppet(id: string) {
@@ -46,8 +54,11 @@ Deno.serve(async (req) => {
       // Default address: the admin's own mailbox with a +tag, so every test e-mail arrives to the admin.
       const own = String(prof.email ?? me.user.email ?? "");
       const [local, domain] = own.split("@");
-      let email = String(body.email ?? "").trim().toLowerCase();
-      if (!email) email = local && domain ? `${local}+hovtest-${slug(name)}${Math.floor(Math.random() * 900 + 100)}@${domain}` : "";
+      const tag = `${slug(name)}${Math.floor(Math.random() * 900 + 100)}`;
+      const mode = ["mine", "fake", "custom"].includes(String(body.emailMode)) ? String(body.emailMode) : body.email ? "custom" : "mine";
+      let email = mode === "custom" ? String(body.email ?? "").trim().toLowerCase() : "";
+      if (mode === "fake") email = `${handleOf(body.handle) || tag}.${Math.floor(Math.random() * 9000 + 1000)}@${FAKE_DOMAIN}`;
+      if (!email) email = local && domain ? `${local}+hovtest-${tag}@${domain}` : "";
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "email" }, 400);
       const pass = String(body.password ?? "").length >= 8 ? String(body.password) : password();
       const { data: cu, error } = await db.auth.admin.createUser({ email, password: pass, email_confirm: true, user_metadata: { full_name: name, locale } });
@@ -56,10 +67,42 @@ Deno.serve(async (req) => {
       await db.from("testers").upsert({ user_id: id, site: body.site !== false, app: body.app !== false, puppet: true, simulate: body.simulate !== false, label: String(body.label ?? "").slice(0, 60) || null, added_by: me.user.id });
       await db.from("test_wallets").upsert({ user_id: id, pln: num(body.pln, 10_000_000), eur: num(body.eur, 10_000_000) });
       const credits = num(body.credits, 1_000_000), days = num(body.premiumDays, 3660);
+      // Birth data (optional): the chart was computed by the site (same code as a real member's profile).
+      const b = (body.birth ?? null) as Record<string, unknown> | null;
+      const bd = b && typeof b.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.date) ? b.date : null;
+      const bt = b && typeof b.time === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(b.time) ? b.time : null;
+      const chart = bd && b?.chart && typeof b.chart === "object" ? (b.chart as Record<string, { sign?: string } | string | null>) : null;
+      const ch = (k: string) => sign((chart?.[k] as { sign?: string } | null)?.sign);
+      const birth = bd
+        ? {
+            birth_date: bd, birth_time: bt, birth_city_id: Number.isInteger(b!.cityId) ? b!.cityId : null,
+            birth_city_name: typeof b!.cityName === "string" ? b!.cityName.slice(0, 120) : null,
+            birth_tz: typeof b!.tz === "string" ? b!.tz.slice(0, 60) : null,
+            birth_lat: Number.isFinite(b!.lat) ? b!.lat : null, birth_lng: Number.isFinite(b!.lng) ? b!.lng : null,
+          }
+        : null;
+      const signs = chart ? { sun_sign: ch("sun"), moon_sign: ch("moon"), venus_sign: ch("venus") } : {};
+      await db.from("profiles").update({
+        full_name: name, locale,
+        ...(birth ? { ...birth, ...signs, ascendant_sign: ch("ascendant"), element: typeof chart?.dominantElement === "string" ? chart.dominantElement : null, chart, chart_updated_at: new Date().toISOString() } : {}),
+      }).eq("id", id);
       if (body.app !== false) {
-        await db.from("app_profiles").upsert({ id, email, display_name: name, locale, credits, premium_until: days ? new Date(Date.now() + days * 86400000).toISOString() : null, origin: "web" });
+        await db.from("app_profiles").upsert({
+          id, email, display_name: name, locale, credits, premium_until: days ? new Date(Date.now() + days * 86400000).toISOString() : null, origin: "web",
+          ...(birth ? { birth_date: birth.birth_date, birth_time: birth.birth_time, birth_city_name: birth.birth_city_name, birth_tz: birth.birth_tz, birth_lat: birth.birth_lat, birth_lng: birth.birth_lng, ...signs } : {}),
+        });
       }
-      return json({ ok: true, id, email, password: pass });
+      // Community username (optional): hidden from other members unless asked.
+      let handle = handleOf(body.handle);
+      if (handle) {
+        for (let i = 0; i < 5; i++) {
+          const { error: he } = await db.from("community_profiles").insert({ id, handle, display_name: name, visible: body.community === true, venus_sign: (signs as { venus_sign?: string | null }).venus_sign ?? null });
+          if (!he) break;
+          if (!String(he.message).includes("duplicate") || String(he.message).includes("pkey")) { handle = ""; break; }
+          handle = `${handleOf(body.handle).slice(0, 20)}${Math.floor(Math.random() * 900 + 100)}`;
+        }
+      }
+      return json({ ok: true, id, email, password: pass, handle, fake: mode === "fake" });
     }
 
     const id = String(body.user ?? "");

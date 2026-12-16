@@ -1,4 +1,5 @@
 "use client";
+import { TestReturn } from "@/components/admin/TestReturn";
 import type { Sign } from "@hov/astro/zodiac";
 import { Icon, type IconName, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
@@ -65,6 +66,7 @@ export function UserMenuPanel({
           </div>
         </div>
       )}
+      {!preview && <TestReturn variant="menu" onDone={onNavigate} />}
       {staff && menu.admin.visible && (
         <UMLink it={{ icon: "shield" }} style={menu.admin.style} label={umLabel({ key: "admin", label: menu.admin.label }, locale, t)} href="/admin" onClick={onNavigate} preview={preview} />
       )}

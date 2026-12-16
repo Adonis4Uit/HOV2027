@@ -2,6 +2,7 @@
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { setSimulation } from "@/components/hovapp/useAppAccount";
+import { CityField, type CityOption } from "@/components/calculator/CityField";
 import { SimCheckout, type SimMethod, type SimOutcome, type SimResult } from "@/components/sim/SimCheckout";
 import { cn } from "@/lib/cn";
 import { enterAs } from "@/lib/impersonate";
@@ -12,13 +13,13 @@ import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass } from "./ui";
 type Loc = "pl" | "en" | "it";
 type P3 = { pl: string; en: string; it: string };
 const T = {
-  appTitle: { pl: "Profile testowe aplikacji", en: "App test profiles", it: "Profili di prova dell'app" },
+  appTitle: { pl: "Symulacja w aplikacji (bez logowania)", en: "Simulation in the app (no sign-in)", it: "Simulazione nell'app (senza accesso)" },
   appLead: {
     pl: "Profile „na niby” tylko do testów, zapisane w bazie (Supabase). Ustawiasz im kredyty i Premium, a potem „Użyj w aplikacji”: na tym telefonie aplikacja zachowuje się jak dla tej osoby (blokady, portfel, płatności symulowane). Twoje konto administratora i tak widzi wszystko otwarte, dopóki nie wybierzesz profilu.",
     en: "Pretend profiles for testing only, stored in the database (Supabase). Set their credits and Premium, then “Use in the app”: on this phone the app behaves as for that person (locks, wallet, simulated payments). Your administrator account sees everything open until you pick a profile.",
     it: "Profili «finti» solo per le prove, salvati nel database (Supabase). Imposti crediti e Premium, poi «Usa nell'app»: su questo telefono l'app si comporta come per quella persona (blocchi, portafoglio, pagamenti simulati). Il tuo account amministratore vede tutto aperto finché non scegli un profilo.",
   },
-  siteTitle: { pl: "Konta testowe na stronie", en: "Test accounts on the site", it: "Account di prova sul sito" },
+  siteTitle: { pl: "Prawdziwi użytkownicy testowi (strona i aplikacja)", en: "Real test users (site and app)", it: "Utenti di prova reali (sito e app)" },
   siteLead: {
     pl: "Prawdziwe konta House of Venus (logowanie, koszyk, zamówienia, odczyty, e-maile), ale „pacynki” do testów: płacą pieniędzmi na niby, krok po kroku jak naprawdę (karta, BLIK, Przelewy24, wynik do wyboru). Ustawiasz ile mają w PLN i EUR. Działają, gdy tryb testowy strony jest włączony. E-maile trafiają na Twoją skrzynkę (adres z dopiskiem +hovtest).",
     en: "Real House of Venus accounts (sign-in, cart, orders, readings, e-mails), but puppets for testing: they pay with play money, step by step as for real (card, BLIK, Przelewy24, outcome to choose). You set how much they have in PLN and EUR. They work while the site's test mode is on. E-mails reach your own inbox (address with a +hovtest tag).",
@@ -85,6 +86,46 @@ const T = {
   emailPh: { pl: "puste = Twój e-mail z dopiskiem +hovtest", en: "empty = your e-mail with a +hovtest tag", it: "vuoto = la tua email con +hovtest" },
   quickNote: { pl: "Szybkie przyciski używają nazwy wpisanej wyżej (jeśli jest).", en: "The quick buttons use the name typed above (if any).", it: "I pulsanti rapidi usano il nome scritto sopra (se c'è)." },
   testModeOff: { pl: "Tryb testowy jest wyłączony: włącz go niżej (Strona / Aplikacja), aby konta testowe płaciły na niby.", en: "Test mode is off: switch it on below (Site / App) so test accounts pay with play money.", it: "La modalità di prova è spenta: accendila qui sotto (Sito / App) perché gli account di prova paghino con soldi finti." },
+  tabSim: { pl: "Symulacja (bez logowania)", en: "Simulation (no sign-in)", it: "Simulazione (senza accesso)" },
+  tabReal: { pl: "Prawdziwi użytkownicy testowi", en: "Real test users", it: "Utenti di prova reali" },
+  kinds: {
+    pl: "Symulacja: pozostajesz administratorem, aplikacja tylko udaje inną osobę. Prawdziwi użytkownicy testowi: prawdziwe konta z e-mailem i hasłem, działają na stronie i w aplikacji, możesz do nich wejść jednym kliknięciem.",
+    en: "Simulation: you stay the administrator, the app only pretends to be someone else. Real test users: real accounts with e-mail and password, working on the site and in the app, and you can enter them with one click.",
+    it: "Simulazione: resti amministratore, l'app finge soltanto di essere un'altra persona. Utenti di prova reali: account veri con email e password, funzionano sul sito e nell'app, e ci entri con un clic.",
+  },
+  handle: { pl: "Nazwa użytkownika", en: "Username", it: "Nome utente" },
+  handlePh: { pl: "np. anna.testowa (puste = bez profilu w społeczności)", en: "e.g. anna.test (empty = no community profile)", it: "es. anna.prova (vuoto = senza profilo community)" },
+  emailMode: { pl: "Adres e-mail", en: "E-mail address", it: "Indirizzo email" },
+  mMine: { pl: "Twoja skrzynka (+hovtest)", en: "Your inbox (+hovtest)", it: "La tua casella (+hovtest)" },
+  mFake: { pl: "Wymyślony (bez e-maili)", en: "Invented (no e-mails)", it: "Inventato (nessuna email)" },
+  mCustom: { pl: "Wpiszę sama/sam", en: "I'll type it", it: "Lo scrivo io" },
+  modeNote: {
+    pl: "Twoja skrzynka: wszystkie e-maile testowe (zamówienia, reset hasła) przychodzą do Ciebie. Wymyślony: adres @test.houseofvenus.pl, żaden e-mail nie zostanie wysłany (logowanie e-mailem i hasłem działa).",
+    en: "Your inbox: every test e-mail (orders, password reset) reaches you. Invented: an @test.houseofvenus.pl address, no e-mail is ever sent (signing in with e-mail and password works).",
+    it: "La tua casella: tutte le email di prova (ordini, reset password) arrivano a te. Inventato: indirizzo @test.houseofvenus.pl, nessuna email viene mai inviata (l'accesso con email e password funziona).",
+  },
+  passwordOpt: { pl: "Hasło (opcjonalnie)", en: "Password (optional)", it: "Password (facoltativa)" },
+  passwordPh: { pl: "puste = wygeneruję, min. 8 znaków", en: "empty = generated, at least 8 characters", it: "vuota = la genero io, almeno 8 caratteri" },
+  birth: { pl: "Dane urodzenia (opcjonalnie, do horoskopu)", en: "Birth data (optional, for the chart)", it: "Dati di nascita (facoltativi, per il tema)" },
+  birthDate: { pl: "Data", en: "Date", it: "Data" },
+  birthTime: { pl: "Godzina", en: "Time", it: "Ora" },
+  birthCity: { pl: "Miasto", en: "City", it: "Città" },
+  cityPh: { pl: "Zacznij pisać…", en: "Start typing…", it: "Inizia a scrivere…" },
+  cityEmpty: { pl: "Brak wyników", en: "No results", it: "Nessun risultato" },
+  cityHint: { pl: "Potrzebne tylko z godziną", en: "Needed only with a time", it: "Serve solo con l'ora" },
+  random: { pl: "Losowa data", en: "Random date", it: "Data a caso" },
+  community: { pl: "Widoczny w społeczności", en: "Visible in the community", it: "Visibile nella community" },
+  realPresets: { pl: "Gotowe profile", en: "Ready profiles", it: "Profili pronti" },
+  rNew: { pl: "Nowa klientka (nic)", en: "New customer (nothing)", it: "Cliente nuova (niente)" },
+  rShop: { pl: "Z pieniędzmi", en: "With money", it: "Con soldi" },
+  rPrem: { pl: "Premium", en: "Premium", it: "Premium" },
+  rCred: { pl: "Kredyty", en: "Credits", it: "Crediti" },
+  rAll: { pl: "Wszystko (VIP)", en: "Everything (VIP)", it: "Tutto (VIP)" },
+  presetNote: { pl: "Profil gotowy wypełnia pola: możesz je jeszcze zmienić przed utworzeniem.", en: "A ready profile fills the fields: you can still change them before creating.", it: "Un profilo pronto riempie i campi: puoi ancora cambiarli prima di creare." },
+  madeFake: { pl: "Adres wymyślony: ta osoba nie dostanie e-maili. Loguje się e-mailem i hasłem albo przez „Wejdź jako”.", en: "Invented address: this person gets no e-mails. Sign in with e-mail and password or with “Enter as”.", it: "Indirizzo inventato: questa persona non riceve email. Si entra con email e password o con «Entra come»." },
+  fakeChip: { pl: "e-mail wymyślony", en: "invented e-mail", it: "email inventata" },
+  grant: { pl: "Kredyty i Premium", en: "Credits and Premium", it: "Crediti e Premium" },
+  chartErr: { pl: "Nie udało się policzyć horoskopu: sprawdź datę, godzinę i miasto.", en: "The chart could not be computed: check date, time and city.", it: "Non riesco a calcolare il tema: controlla data, ora e città." },
 } satisfies Record<string, P3>;
 
 type Persona = { id: string; name: string; credits: number; premium_until: string | null; note: string | null; created_at: string };
@@ -157,8 +198,12 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
 
   // ——— Site test accounts ———
   const [testers, setTesters] = useState<Tester[]>([]);
-  const [acc, setAcc] = useState({ name: "", label: "", email: "", pln: 1000, eur: 250, credits: 100, days: 0, site: true, app: true, simulate: true });
-  const [made, setMade] = useState<{ email: string; password: string } | null>(null);
+  const ACC0 = { name: "", handle: "", label: "", emailMode: "mine" as "mine" | "fake" | "custom", email: "", password: "", pln: 1000, eur: 250, credits: 100, days: 0, site: true, app: true, simulate: true, community: false, bDate: "", bTime: "" };
+  const [acc, setAcc] = useState(ACC0);
+  const [city, setCity] = useState<CityOption | null>(null);
+  const [preset, setPreset] = useState("");
+  const [made, setMade] = useState<{ email: string; password: string; handle?: string; fake?: boolean } | null>(null);
+  const [tab, setTab] = useState<"sim" | "real">(only === "site" ? "real" : "sim");
   const [busy, setBusy] = useState("");
   const [wallet, setWallet] = useState<Record<string, { pln: number; eur: number }>>({});
   const [link, setLink] = useState<{ id: string; url: string } | null>(null);
@@ -178,11 +223,39 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
     }
     return data as Record<string, string>;
   };
+  const REAL = [
+    { k: "new", label: T.rNew[L], v: { pln: 0, eur: 0, credits: 0, days: 0 } },
+    { k: "shop", label: T.rShop[L], v: { pln: 2000, eur: 500, credits: 0, days: 0 } },
+    { k: "prem", label: T.rPrem[L], v: { pln: 500, eur: 100, credits: 0, days: 30 } },
+    { k: "cred", label: T.rCred[L], v: { pln: 500, eur: 100, credits: 200, days: 0 } },
+    { k: "all", label: T.rAll[L], v: { pln: 5000, eur: 1000, credits: 500, days: 365 } },
+  ];
+  const randomBirth = () => {
+    const d = new Date(Date.UTC(1965 + Math.floor(Math.random() * 40), Math.floor(Math.random() * 12), 1 + Math.floor(Math.random() * 28)));
+    setAcc((a) => ({ ...a, bDate: d.toISOString().slice(0, 10) }));
+  };
   const createAcc = async () => {
     setBusy("create");
-    const r = await call({ action: "create", name: acc.name.trim() || autoName(), label: acc.label, email: acc.email || undefined, pln: acc.pln, eur: acc.eur, credits: acc.credits, premiumDays: acc.days, site: acc.site, app: acc.app, simulate: acc.simulate, locale: loc });
+    let birth: Record<string, unknown> | undefined;
+    if (acc.bDate) {
+      const res = await fetch("/api/chart", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: acc.bDate, time: acc.bTime && city ? acc.bTime : undefined, cityId: city?.id }) }).then((x) => x.json()).catch(() => null);
+      if (!res?.chart) { setBusy(""); return toast(T.chartErr[L], "error"); }
+      const c = res.city as (CityOption & { latitude?: number; longitude?: number }) | null;
+      birth = { date: acc.bDate, time: acc.bTime && c ? acc.bTime : null, cityId: c?.id ?? null, cityName: c ? `${c.name}, ${c.country}` : null, tz: c?.timeZone ?? null, lat: c?.latitude ?? null, lng: c?.longitude ?? null, chart: res.chart };
+    }
+    const name = acc.name.trim() || autoName();
+    const r = await call({
+      action: "create", name, handle: acc.handle.trim() || undefined, community: acc.community, label: acc.label,
+      emailMode: acc.emailMode, email: acc.emailMode === "custom" ? acc.email : undefined, password: acc.password || undefined,
+      pln: acc.pln, eur: acc.eur, credits: acc.credits, premiumDays: acc.days, site: acc.site, app: acc.app, simulate: acc.simulate, locale: loc, birth,
+    });
     setBusy("");
-    if (r?.ok) { setMade({ email: r.email!, password: r.password! }); void loadTesters(); }
+    if (r?.ok) { setMade({ email: r.email!, password: r.password!, handle: r.handle || undefined, fake: !!(r as unknown as { fake?: boolean }).fake }); setAcc({ ...ACC0, emailMode: acc.emailMode }); setCity(null); setPreset(""); void loadTesters(); }
+  };
+  const grant = async (t: Tester, credits: number, days: number) => {
+    const { error } = await sb.rpc("app_grant", { p_user: t.id, p_credits: credits, p_days: days, p_note: "test" });
+    toast(error ? error.message : "✓", error ? "error" : "ok");
+    void loadTesters();
   };
   const saveWallet = async (t: Tester, add: boolean) => {
     const w = wallet[t.id] ?? { pln: t.pln, eur: t.eur };
@@ -210,7 +283,20 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
     <div className="space-y-6">
       {(only === "site" ? !testMode.site : !testMode.app || !testMode.site) && <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm">{T.testModeOff[L]}</p>}
 
-      {only !== "site" && <Card title={T.appTitle[L]} action={<button type="button" className={btnGhost} onClick={() => void loadPeople()}>{T.reload[L]}</button>}>
+      {only !== "site" && (
+        <div className="space-y-3">
+          <div role="tablist" className="grid grid-cols-2 gap-2">
+            {(["sim", "real"] as const).map((k) => (
+              <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("min-h-11 rounded-lg border px-3 py-2 text-center text-xs leading-snug font-medium", tab === k ? "border-[#B08D57] bg-[#B08D57]/15" : "border-black/10 dark:border-white/15")}>
+                {k === "sim" ? T.tabSim[L] : T.tabReal[L]}
+              </button>
+            ))}
+          </div>
+          <p className="text-xs leading-relaxed text-black/55 dark:text-white/55">{T.kinds[L]}</p>
+        </div>
+      )}
+
+      {only !== "site" && tab === "sim" && <Card title={T.appTitle[L]} action={<button type="button" className={btnGhost} onClick={() => void loadPeople()}>{T.reload[L]}</button>}>
         <p className="mb-5 text-sm leading-relaxed text-black/55 dark:text-white/55">{T.appLead[L]}</p>
         <div className="grid gap-3 sm:grid-cols-4">
           <Field label={T.name[L]}><input className={inputClass} value={form.name} maxLength={60} placeholder={T.namePh[L]} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
@@ -279,23 +365,54 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
         </ul>
       </Card>}
 
-      <Card title={T.siteTitle[L]} action={<button type="button" className={btnGhost} onClick={() => void loadTesters()}>{T.reload[L]}</button>}>
+      {(only === "site" || tab === "real") && <Card title={T.siteTitle[L]} action={<button type="button" className={btnGhost} onClick={() => void loadTesters()}>{T.reload[L]}</button>}>
         <p className="mb-3 text-sm leading-relaxed text-black/55 dark:text-white/55">{T.siteLead[L]}</p>
         <p className="mb-5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm leading-relaxed">{T.enterNote[L]}</p>
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          <span className="text-xs text-black/45 dark:text-white/45">{T.realPresets[L]}:</span>
+          {REAL.map((r) => (
+            <button key={r.k} type="button" className={cn(small, preset === r.k && "border-[#B08D57] bg-[#B08D57]/15")} onClick={() => { setPreset(r.k); setAcc((a) => ({ ...a, ...r.v })); }}>{r.label}</button>
+          ))}
+        </div>
+        <p className="-mt-2 mb-4 text-xs text-black/45 dark:text-white/45">{T.presetNote[L]}</p>
         <div className="grid gap-3 sm:grid-cols-3">
           <Field label={T.name[L]}><input className={inputClass} value={acc.name} maxLength={60} placeholder={T.namePh[L]} onChange={(e) => setAcc({ ...acc, name: e.target.value })} /></Field>
+          <Field label={T.handle[L]}><input className={inputClass} value={acc.handle} maxLength={24} placeholder={T.handlePh[L]} autoCapitalize="none" onChange={(e) => setAcc({ ...acc, handle: e.target.value.toLowerCase().replace(/[^a-z0-9._]/g, "") })} /></Field>
           <Field label={T.label[L]}><input className={inputClass} value={acc.label} maxLength={60} onChange={(e) => setAcc({ ...acc, label: e.target.value })} /></Field>
-          <Field label={T.email[L]}><input type="email" className={inputClass} value={acc.email} placeholder={T.emailPh[L]} onChange={(e) => setAcc({ ...acc, email: e.target.value })} /></Field>
+        </div>
+        <fieldset className="mt-4">
+          <legend className="mb-2 text-xs font-medium">{T.emailMode[L]}</legend>
+          <div className="grid gap-2 sm:grid-cols-3">
+            {(["mine", "fake", "custom"] as const).map((m) => (
+              <label key={m} className={cn("flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-xs leading-snug", acc.emailMode === m ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>
+                <input type="radio" name="emailMode" checked={acc.emailMode === m} onChange={() => setAcc({ ...acc, emailMode: m })} className="h-4 w-4 shrink-0 accent-[#B08D57]" />
+                {m === "mine" ? T.mMine[L] : m === "fake" ? T.mFake[L] : T.mCustom[L]}
+              </label>
+            ))}
+          </div>
+          {acc.emailMode === "custom" && <input type="email" className={cn(inputClass, "mt-2")} value={acc.email} placeholder="nome@esempio.it" onChange={(e) => setAcc({ ...acc, email: e.target.value })} />}
+          <p className="mt-2 text-xs leading-relaxed text-black/50 dark:text-white/50">{T.modeNote[L]}</p>
+        </fieldset>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <Field label={T.passwordOpt[L]}><input className={inputClass} value={acc.password} placeholder={T.passwordPh[L]} autoComplete="new-password" onChange={(e) => setAcc({ ...acc, password: e.target.value })} /></Field>
           <Field label={T.pln[L]}><input type="number" min={0} className={inputClass} value={acc.pln} onChange={(e) => setAcc({ ...acc, pln: Number(e.target.value) })} /></Field>
           <Field label={T.eur[L]}><input type="number" min={0} className={inputClass} value={acc.eur} onChange={(e) => setAcc({ ...acc, eur: Number(e.target.value) })} /></Field>
-          <Field label={`${T.credits[L]} · ${T.premiumDays[L]}`}>
-            <span className="flex gap-2"><input type="number" min={0} className={inputClass} value={acc.credits} onChange={(e) => setAcc({ ...acc, credits: Number(e.target.value) })} /><input type="number" min={0} className={inputClass} value={acc.days} onChange={(e) => setAcc({ ...acc, days: Number(e.target.value) })} /></span>
-          </Field>
+          <Field label={T.credits[L]}><input type="number" min={0} className={inputClass} value={acc.credits} onChange={(e) => setAcc({ ...acc, credits: Number(e.target.value) })} /></Field>
+          <Field label={T.premiumDays[L]}><input type="number" min={0} className={inputClass} value={acc.days} onChange={(e) => setAcc({ ...acc, days: Number(e.target.value) })} /></Field>
         </div>
+        <fieldset className="mt-4 rounded-lg border border-black/10 p-3 dark:border-white/15">
+          <legend className="px-1 text-xs font-medium">{T.birth[L]}</legend>
+          <div className="grid gap-3 sm:grid-cols-[1fr_8rem_2fr]">
+            <Field label={T.birthDate[L]}><span className="flex gap-2"><input type="date" className={inputClass} value={acc.bDate} max={new Date().toISOString().slice(0, 10)} onChange={(e) => setAcc({ ...acc, bDate: e.target.value })} /><button type="button" className={cn(small, "shrink-0")} onClick={randomBirth}>{T.random[L]}</button></span></Field>
+            <Field label={T.birthTime[L]}><input type="time" className={inputClass} value={acc.bTime} onChange={(e) => setAcc({ ...acc, bTime: e.target.value })} /></Field>
+            <CityField label={T.birthCity[L]} hint={T.cityHint[L]} placeholder={T.cityPh[L]} emptyText={T.cityEmpty[L]} value={city} onChange={setCity} tone={only === "site" ? "light" : "dark"} />
+          </div>
+        </fieldset>
         <div className="mt-3 flex flex-wrap gap-4 text-sm">
           <label className="flex items-center gap-2"><input type="checkbox" checked={acc.site} onChange={(e) => setAcc({ ...acc, site: e.target.checked })} className="h-4 w-4 accent-[#B08D57]" />{T.site[L]}</label>
           <label className="flex items-center gap-2"><input type="checkbox" checked={acc.app} onChange={(e) => setAcc({ ...acc, app: e.target.checked })} className="h-4 w-4 accent-[#B08D57]" />{T.app[L]}</label>
           <label className="flex items-center gap-2"><input type="checkbox" checked={acc.simulate} onChange={(e) => setAcc({ ...acc, simulate: e.target.checked })} className="h-4 w-4 accent-[#B08D57]" />{T.simulate[L]}</label>
+          {acc.handle && <label className="flex items-center gap-2"><input type="checkbox" checked={acc.community} onChange={(e) => setAcc({ ...acc, community: e.target.checked })} className="h-4 w-4 accent-[#B08D57]" />{T.community[L]}</label>}
         </div>
         <div className="mt-4"><button type="button" className={btnPrimary} disabled={busy === "create"} onClick={() => void createAcc()}>{busy === "create" ? "…" : T.createAcc[L]}</button></div>
         {made && (
@@ -303,6 +420,8 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
             <p className="font-medium">{T.made[L]}</p>
             <p className="mt-2 flex flex-wrap items-center gap-2 font-mono text-xs">{made.email} <button type="button" className={small} onClick={() => copy(made.email)}>{T.copy[L]}</button></p>
             <p className="mt-1 flex flex-wrap items-center gap-2 font-mono text-xs">{T.password[L]}: {made.password} <button type="button" className={small} onClick={() => copy(made.password)}>{T.copy[L]}</button></p>
+            {made.handle && <p className="mt-1 font-mono text-xs">@{made.handle}</p>}
+            {made.fake && <p className="mt-2 text-xs leading-relaxed">{T.madeFake[L]}</p>}
           </div>
         )}
 
@@ -320,6 +439,7 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
                       <span className={chip(t.puppet)}>{t.puppet ? T.puppet[L] : T.tester[L]}</span>
                       <span className={chip(t.site)}>{T.site[L]}</span>
                       <span className={chip(t.app)}>{T.app[L]}</span>
+                      {/@test\.houseofvenus\.pl$/.test(t.email) && <span className={chip(false)}>{T.fakeChip[L]}</span>}
                       <button type="button" onClick={() => void flags(t, !t.simulate)} className={chip(t.simulate)}>{t.simulate ? T.simOn[L] : T.simOff[L]}</button>
                       <span className={chip(isPrem(t.premium_until))}>{isPrem(t.premium_until) ? `Premium ${date(t.premium_until)}` : T.noPremium[L]}</span>
                       <span className="text-xs text-black/50 dark:text-white/50">{t.credits} {T.credits[L].toLowerCase()}</span>
@@ -342,6 +462,15 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
                   <button type="button" className={small} onClick={() => void saveWallet(t, false)}>{T.setTo[L]}</button>
                   <button type="button" className={small} onClick={() => void saveWallet(t, true)}>{T.add[L]}</button>
                 </div>
+                {t.app && (
+                  <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                    <span className="text-black/55 dark:text-white/55">{T.grant[L]}:</span>
+                    {[10, 100].map((n) => <button key={n} type="button" className={small} onClick={() => void grant(t, n, 0)}>+{n}</button>)}
+                    <button type="button" className={small} onClick={() => void grant(t, -10, 0)}>−10</button>
+                    <button type="button" className={small} onClick={() => void grant(t, 0, 30)}>{T.plus30[L]}</button>
+                    {isPrem(t.premium_until) && <button type="button" className={small} onClick={() => void grant(t, 0, -3660)}>{T.endPremium[L]}</button>}
+                  </div>
+                )}
                 {link?.id === t.id && (
                   <div className="mt-3 rounded-md bg-black/[0.03] p-3 text-xs dark:bg-white/[0.04]">
                     <p className="text-black/60 dark:text-white/60">{T.linkNote[L]}</p>
@@ -352,7 +481,7 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
             );
           })}
         </ul>
-      </Card>
+      </Card>}
 
       {buy && (
         <SimCheckout

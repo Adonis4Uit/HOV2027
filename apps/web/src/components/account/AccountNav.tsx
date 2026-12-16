@@ -1,4 +1,5 @@
 "use client";
+import { TestReturn } from "@/components/admin/TestReturn";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -43,6 +44,8 @@ export function AccountNav({ hide = [] }: { hide?: string[] }) {
     moved.current = true;
   }, [path, staff]);
   return (
+    <>
+    <TestReturn variant="nav" />
     <nav ref={nav} className="-mx-6 overflow-x-auto scroll-smooth px-6 [scrollbar-width:none] lg:mx-0 lg:overflow-visible lg:px-0">
       <ul className="flex gap-2 lg:flex-col lg:gap-1">
         {staff && (
@@ -87,5 +90,6 @@ export function AccountNav({ hide = [] }: { hide?: string[] }) {
         </li>
       </ul>
     </nav>
+    </>
   );
 }

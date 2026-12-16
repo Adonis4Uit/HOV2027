@@ -49,7 +49,7 @@ export async function backToAdmin(go = "/admin/settings#tests"): Promise<boolean
   const sb = supabaseBrowser();
   if (!b) return false;
   const r = await sb.auth.setSession({ access_token: b.access_token, refresh_token: b.refresh_token });
-  try { localStorage.removeItem(KEY); } catch { /* storage blocked */ }
+  try { localStorage.removeItem(KEY); localStorage.removeItem("hov.admin.back.hidden"); } catch { /* storage blocked */ }
   if (r.error) {
     await sb.auth.signOut({ scope: "local" });
     location.href = `/${location.pathname.split("/")[1] || "pl"}/login?next=/admin`;
@@ -58,3 +58,19 @@ export async function backToAdmin(go = "/admin/settings#tests"): Promise<boolean
   location.href = `/${location.pathname.split("/")[1] || "pl"}${go}`;
   return true;
 }
+
+/* ——— Hiding the test bar (to simulate a real session) ——— */
+const HIDE = "hov.admin.back.hidden";
+const EV = "hov:impersonate";
+export function barHidden(): boolean {
+  try { return localStorage.getItem(HIDE) === "1"; } catch { return false; }
+}
+export function setBarHidden(v: boolean) {
+  try { if (v) localStorage.setItem(HIDE, "1"); else localStorage.removeItem(HIDE); } catch { /* storage blocked */ }
+  window.dispatchEvent(new Event(EV));
+}
+/** Clears the hide flag when we go back to the administrator, so the next test session starts with the bar. */
+export function clearTestUi() {
+  try { localStorage.removeItem(HIDE); } catch { /* storage blocked */ }
+}
+export const TEST_EVENT = EV;

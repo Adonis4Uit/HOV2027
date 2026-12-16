@@ -1,4 +1,5 @@
 "use client";
+import { TestReturn } from "@/components/admin/TestReturn";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -126,6 +127,7 @@ export function MobileMenu({
             <div className="flex flex-col gap-3 px-6 pt-8">
               {user && (
                 <div className="hov-um-m flex flex-col gap-2">
+                  <TestReturn variant="menu" onDone={() => setOpen(false)} />
                   {staff && um.admin.visible && um.admin.mobile && (
                     <UMLink it={{ icon: "shield" }} style={um.admin.style} label={umLabel({ key: "admin", label: um.admin.label }, locale, (k) => tm(k as Parameters<typeof tm>[0]))} href="/admin" onClick={() => setOpen(false)} />
                   )}

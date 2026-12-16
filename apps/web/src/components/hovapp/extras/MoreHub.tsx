@@ -1,4 +1,5 @@
 "use client";
+import { TestReturn } from "@/components/admin/TestReturn";
 import { useTranslations } from "next-intl";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { useFeature } from "@/components/ui/SiteUi";
@@ -50,6 +51,7 @@ export function MoreHub() {
   const t = useTranslations("Extras.app");
   return (
     <div className="space-y-8">
+      <TestReturn variant="card" app />
       <header className="text-center">
         <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("moreKicker")}</p>
         <h1 className="mt-2 font-display text-[clamp(2.4rem,8vw,3.4rem)] leading-[0.95]">{t("moreTitle")}</h1>
