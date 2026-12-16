@@ -702,6 +702,17 @@ other account.
   `floatDock.layout` (rise | column | arc), names on/off (`floatDock.labels`); the "Sphere menu" switch turns it off
   for everyone.
 
+- **Admin › Menus** (`/admin/menus?m=top|footer|bottom|fan`): one page with tabs that reuses `SiteEditor only=…`,
+  `BottomNavEditor`, `TabIconSetPicker` and `SectionsManager only="dock"` (the same settings as Site editor / Sections).
+- **Admin › Theme Site** (`/admin/theme`, `components/admin/ThemeManager.tsx`, `lib/site-themes.ts`, settings key
+  `site_theme` {skin, light, dark, mode}): six skins (venus, noir, porcelain, emerald, rose, bordeaux) with light and
+  dark palettes of the `--hov-*` tokens, every token overridable, default mode for new visitors. Injected as a
+  `<style id="hov-skin">` on `html` in `app/[locale]/layout.tsx` (the HOV APP skins on inner elements still win).
+  Hard-coded colours (dark heroes, photos) do not follow the skin.
+- **Dashboard rail**: gold scrollbar, fade + "more below" hint (`AdminShell.tsx`, `.hov-admin-nav`).
+- **Checked in the database** (transaction rolled back): `admin_todo`, `admin_broadcast`, `hold_piece` work as an
+  admin; all tables, functions and triggers of this session exist.
+
 ### Open
 - Deploy `hov-mail` (verify_jwt false) with the two files from `supabase/functions/hov-mail/` so `venus_match` works,
   then `insert into site_settings (key, value) values ('venus_mail_ready', 'true') on conflict (key) do update set value = 'true';`
