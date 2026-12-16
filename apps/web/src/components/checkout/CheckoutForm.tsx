@@ -7,6 +7,7 @@ import { formatMoney, useBag } from "@/components/bag/BagProvider";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { checkDiscount, placeOrder } from "@/lib/actions/shop";
+import { TestPay } from "@/components/sim/TestPay";
 import { useEffect } from "react";
 import { cn } from "@/lib/cn";
 import type { Payment, Shipping } from "@/lib/settings";
@@ -20,7 +21,7 @@ export function CheckoutForm({ shipping, payment, initial }: { shipping: Shippin
   const [method, setMethod] = useState<Method>(initial.country && !/pol|pl/i.test(initial.country) ? "eu" : "pl");
   const [pending, start] = useTransition();
   const [error, setError] = useState("");
-  const [done, setDone] = useState<{ number: number; total: number } | null>(null);
+  const [done, setDone] = useState<{ id: string; number: number; total: number } | null>(null);
   const [code, setCode] = useState("");
   const [applied, setApplied] = useState<{ code: string; kind: string; discount: number } | null>(null);
   const [codeMsg, setCodeMsg] = useState("");
@@ -72,6 +73,7 @@ export function CheckoutForm({ shipping, payment, initial }: { shipping: Shippin
           {payment.iban ? <p>{t("pay.transfer")}: <span className="font-mono">{payment.iban}</span> · {payment.holder}</p> : <p className="text-muted">{t("pay.soon")}</p>}
           {payment.blik_phone && <p>{t("pay.blik")}: <span className="font-mono">{payment.blik_phone}</span></p>}
           {payment.note && <p className="text-muted">{payment.note}</p>}
+          <TestPay kind="order" id={done.id} title={`HOV-${done.number}`} className="pt-3" />
         </div>
       </div>
     );
@@ -102,7 +104,7 @@ export function CheckoutForm({ shipping, payment, initial }: { shipping: Shippin
             code: applied?.code,
           });
           if (r.ok) {
-            setDone({ number: r.number, total });
+            setDone({ id: r.id, number: r.number, total });
             clear();
             try {
               localStorage.removeItem("hov.code");

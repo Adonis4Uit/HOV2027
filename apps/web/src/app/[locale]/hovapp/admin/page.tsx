@@ -17,8 +17,9 @@ const T: Record<string, { kicker: string; title: string; lead: string; full: str
 };
 
 /** /hovapp/admin: the HOV APP dashboard inside the app (phone, tablet, desktop), for admins only. */
-export default async function HovAppAdmin({ params }: { params: Promise<{ locale: string }> }) {
+export default async function HovAppAdmin({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ tab?: string }> }) {
   const { locale } = await params;
+  const tab = (await searchParams).tab;
   setRequestLocale(locale);
   const t = T[locale] ?? T.en!;
   const { d, allowed, supabase, role, profile, user } = await getAdmin();
@@ -46,7 +47,7 @@ export default async function HovAppAdmin({ params }: { params: Promise<{ locale
         <Link href="/admin/hovapp" className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 px-4 text-[10px] tracking-[0.18em] uppercase">{t.full} ↗</Link>
       </header>
       <div className="hov-app-admin">
-        <HovAppManager inApp startTab="design" fontClass={appFontClass} initial={{ brand: s.appBrand, features: s.features, app: s.hovApp, plans: s.appPlans, garments: g.list, saved: g.saved, providers: s.authProviders, testMode: s.testMode, myEmail: profile?.email ?? user?.email ?? "", admin: role === "admin", orders: (o.data ?? []) as AdminAppOrder[], members: (m.data ?? []) as AdminAppMember[] }} savedLabel={d.common.saved} errorLabel={d.common.error} />
+        <HovAppManager inApp startTab={tab ?? "design"} fontClass={appFontClass} initial={{ brand: s.appBrand, features: s.features, app: s.hovApp, plans: s.appPlans, garments: g.list, saved: g.saved, providers: s.authProviders, testMode: s.testMode, myEmail: profile?.email ?? user?.email ?? "", admin: role === "admin", orders: (o.data ?? []) as AdminAppOrder[], members: (m.data ?? []) as AdminAppMember[] }} savedLabel={d.common.saved} errorLabel={d.common.error} />
       </div>
     </div>
   );

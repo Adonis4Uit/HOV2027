@@ -146,7 +146,7 @@ export function AppMatrixChapters({ cost }: { cost: number }) {
                             {user ? (
                               <button type="button" disabled={busy} onClick={() => void pay()} className="h-11 rounded-full bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-6 text-[10px] font-medium tracking-[0.2em] text-[#1A0410] uppercase disabled:opacity-50">{busy ? "…" : t("openAll", { cost })}</button>
                             ) : (
-                              <Link href={`/register?next=${encodeURIComponent("/hovapp/oracle")}`} className="inline-flex h-11 items-center rounded-full bg-[color:var(--app-ink)] px-6 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("join")}</Link>
+                              <Link href={`/hovapp/login?mode=register&next=${encodeURIComponent("/hovapp/oracle")}`} className="inline-flex h-11 items-center rounded-full bg-[color:var(--app-ink)] px-6 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("join")}</Link>
                             )}
                             <Link href="/hovapp/me#premium" className="inline-flex h-11 items-center rounded-full border border-white/20 px-6 text-[10px] tracking-[0.2em] uppercase">Premium ✦</Link>
                           </div>

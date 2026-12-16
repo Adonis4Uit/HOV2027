@@ -17,7 +17,12 @@ const T = {
   off: { pl: "wył.", en: "off", it: "spento" },
   saved: { pl: "Zapisano", en: "Saved", it: "Salvato" },
   groups: {
+    account: { pl: "Konto w aplikacji", en: "Account in the app", it: "Account nell'app" },
     scanner: { pl: "Skaner kolorów", en: "Colour scanner", it: "Scanner dei colori" },
+    astro: { pl: "Astrologia", en: "Astrology", it: "Astrologia" },
+    shop: { pl: "Sklep", en: "Shop", it: "Negozio" },
+    community: { pl: "Społeczność", en: "Community", it: "Community" },
+    admin: { pl: "Dla Ciebie (panel)", en: "For you (dashboard)", it: "Per te (pannello)" },
     app: { pl: "Aplikacja HOV", en: "HOV APP", it: "HOV APP" },
     passports: { pl: "Paszporty Wenus", en: "Venus Passports", it: "Passaporti di Venere" },
     site: { pl: "Strona", en: "Website", it: "Sito" },
@@ -39,7 +44,7 @@ export function FeaturesEditor({ initial }: { initial: Features }) {
       else toast((r as { error?: string }).error ?? "Error", "error");
     });
   };
-  const groups: FeatureGroup[] = ["scanner", "app", "passports", "site"];
+  const groups: FeatureGroup[] = ["account", "scanner", "app", "astro", "passports", "shop", "community", "site", "admin"];
   return (
     <Card title={T.title[L]}>
       <p className="mb-5 max-w-3xl text-sm text-black/55 dark:text-white/55">{T.lead[L]}</p>

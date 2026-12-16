@@ -5,11 +5,12 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
-import { useAppAccount, type AppEntry, type AppOrder } from "./useAppAccount";
+import { SimCheckout, type SimMethod, type SimOutcome, type SimResult } from "@/components/sim/SimCheckout";
+import { reloadSimulation, useAppAccount, type AppEntry, type AppOrder } from "./useAppAccount";
 
-export type WalletPlans = { monthly: string; yearly: string; packs: { credits: number; price: string }[]; payments: boolean; welcome: number; premiumCredits: number; costs: Record<string, number> };
+export type WalletPlans = { monthly: string; yearly: string; num?: { monthly: number; yearly: number }; packs: { credits: number; price: string; pln?: number }[]; payments: boolean; welcome: number; premiumCredits: number; costs: Record<string, number> };
 export type PayInfo = { iban: string; holder: string; blik: string; note: string };
-type Pick = { kind: AppOrder["kind"]; pack?: number; label: string; price: string };
+type Pick = { kind: AppOrder["kind"]; pack?: number; label: string; price: string; amount?: number };
 
 /** HOV app › Me: credits, Premium, buying them (transfer or BLIK, confirmed by the House) and the history. */
 export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) {
@@ -17,8 +18,11 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
   const w = useTranslations("HovApp.wallet");
   const locale = useLocale();
   const { user } = useAuth();
-  const { account, premium, tester, loading, refresh } = useAppAccount();
-  const canBuy = plans.payments || tester;
+  const { account, realPremium: premium, vip, sim, tester, loading, refresh } = useAppAccount();
+  const canBuy = plans.payments || tester || !!sim;
+  // Simulated checkout: a test profile (admin) or a test account pays with play money, step by step.
+  const [simPay, setSimPay] = useState<{ title: string; amount: number; run: (m: SimMethod, o: SimOutcome) => Promise<SimResult> } | null>(null);
+  const [playPln, setPlayPln] = useState<number | null>(null);
   const [orders, setOrders] = useState<AppOrder[]>([]);
   const [ledger, setLedger] = useState<AppEntry[]>([]);
   const [pick, setPick] = useState<Pick | null>(null);
@@ -32,28 +36,67 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
   const load = useCallback(async () => {
     if (!user) return;
     const sb = supabaseBrowser();
+    if (sim) {
+      const { data } = await sb.from("app_persona_ledger").select("id, delta, balance, reason, ref, created_at, amount_pln, method, outcome").eq("persona_id", sim.id).order("created_at", { ascending: false }).limit(12);
+      setOrders([]);
+      setLedger(((data ?? []) as (AppEntry & { outcome: string | null })[]).map((e) => ({ ...e, reason: e.reason === "pay" ? (String(e.ref).startsWith("credits") ? "order" : "premium") : e.reason === "adjust" || e.reason === "reset" ? "grant" : e.reason === "unlock" ? "unlock" : "other" })));
+      return;
+    }
+    if (tester) {
+      const { data: w } = await sb.from("test_wallets").select("pln").maybeSingle();
+      setPlayPln(w ? Number(w.pln) : 0);
+    }
     const [o, l] = await Promise.all([
-      sb.from("app_orders").select("id, kind, credits, amount_pln, method, status, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(8),
+      sb.from("app_orders").select("id, kind, credits, amount_pln, method, status, created_at, is_test").eq("user_id", user.id).order("created_at", { ascending: false }).limit(8),
       sb.from("app_ledger").select("id, delta, balance, reason, ref, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(8),
     ]);
     setOrders((o.data ?? []) as AppOrder[]);
     setLedger((l.data ?? []) as AppEntry[]);
-  }, [user]);
+  }, [user, sim, tester]);
   useEffect(() => {
     if (account) void load();
   }, [account, load]);
 
+  const priceOf = (p: Pick) => p.amount ?? 0;
   const order = async () => {
     if (!pick) return;
+    if (sim) {
+      const p = pick;
+      setPick(null);
+      setSimPay({
+        title: p.label, amount: priceOf(p),
+        run: async (m, o) => {
+          const { data, error } = await supabaseBrowser().rpc("app_persona_pay", { p_persona: sim.id, p_kind: p.kind, p_credits: p.pack ?? 0, p_method: m, p_outcome: o });
+          reloadSimulation();
+          void load();
+          return error || !data ? { ok: false, outcome: "error" } : (data as SimResult);
+        },
+      });
+      return;
+    }
     setBusy(true);
     setErr("");
     const { data, error } = await supabaseBrowser().rpc("app_order", { p_kind: pick.kind, p_pack: pick.pack ?? null, p_method: method });
     setBusy(false);
     if (error || !data) return setErr(error?.message.includes("too_many") ? w("tooMany") : w("error"));
     setPick(null);
-    setShow(data as AppOrder);
+    const made = data as AppOrder & { is_test?: boolean };
+    if (made.is_test && made.status === "pending") payTest(made);
+    else setShow(made);
     void load();
     void refresh();
+  };
+  const payTest = (o: AppOrder) => {
+    setShow(null);
+    setSimPay({
+      title: kindLabel(o), amount: Number(o.amount_pln),
+      run: async (m, out) => {
+        const { data, error } = await supabaseBrowser().rpc("test_pay_app", { p_order: o.id, p_method: m, p_outcome: out });
+        void load();
+        void refresh();
+        return error || !data ? { ok: false, outcome: "error" } : (data as SimResult);
+      },
+    });
   };
   const cancel = async (id: number) => {
     await supabaseBrowser().rpc("app_order_cancel", { p_id: id });
@@ -91,7 +134,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
     <>
       {/* The balance */}
       <section className="rounded-[2rem] border border-[color:var(--app-gold)]/35 bg-[linear-gradient(150deg,rgba(201,164,106,.16),rgb(var(--app-deep)/.6))] p-6">
-        <p className="flex flex-wrap items-center gap-2 text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{w("kicker")}{tester && <span className="rounded-full bg-emerald-400/20 px-2.5 py-1 tracking-[0.16em] text-emerald-200">{w("testBadge")}</span>}</p>
+        <p className="flex flex-wrap items-center gap-2 text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{w("kicker")}{tester && <span className="rounded-full bg-emerald-400/20 px-2.5 py-1 tracking-[0.16em] text-emerald-200">{w("testBadge")}</span>}{vip && <span className="rounded-full bg-[color:var(--app-gold)]/25 px-2.5 py-1 tracking-[0.16em] text-[color:var(--app-glow)]">{w("vipBadge")}</span>}{sim && <span className="rounded-full bg-sky-400/20 px-2.5 py-1 tracking-[0.16em] text-sky-100">{w("simBadge")}</span>}</p>
         {user ? (
           <>
             <div className="mt-3 grid grid-cols-2 gap-3">
@@ -104,7 +147,9 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
                 <p className="mt-1 text-[9px] tracking-[0.2em] text-[color:var(--app-ink)]/55 uppercase">{premium && account?.premium_until ? w("until", { date: date(account.premium_until) }) : w("plan")}</p>
               </div>
             </div>
-            {tester && <p className="mt-4 rounded-2xl bg-emerald-400/10 px-4 py-3 text-xs leading-relaxed text-emerald-100">{w("testText")}</p>}
+            {tester && <p className="mt-4 rounded-2xl bg-emerald-400/10 px-4 py-3 text-xs leading-relaxed text-emerald-100">{w("testText")}{playPln !== null ? ` ${w("playMoney", { n: playPln.toFixed(2) })}` : ""}</p>}
+            {vip && <p className="mt-4 rounded-2xl bg-[color:var(--app-gold)]/10 px-4 py-3 text-xs leading-relaxed text-[color:var(--app-glow)]">{w("vipText")}</p>}
+            {sim && <p className="mt-4 rounded-2xl bg-sky-400/10 px-4 py-3 text-xs leading-relaxed text-sky-100">{w("simText", { name: sim.name })}</p>}
             <p className="mt-4 text-xs leading-relaxed text-[color:var(--app-ink)]/60">{w("costs", { selfscan: plans.costs.selfscan ?? 0, matrix: plans.costs.matrix ?? 0, compat: plans.costs.compat ?? 0, tarot: plans.costs.tarot ?? 0 })}</p>
             {account && (
               <label className="mt-4 flex cursor-pointer items-center justify-between gap-4 border-t border-white/10 pt-4">
@@ -121,7 +166,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
         ) : (
           <>
             <p className="mt-3 text-sm leading-relaxed text-[color:var(--app-ink)]/75">{w("guest", { n: plans.welcome })}</p>
-            <Link href={`/register?next=${encodeURIComponent("/hovapp/me")}`} className="mt-4 inline-flex h-11 items-center rounded-full bg-[color:var(--app-ink)] px-6 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("join")}</Link>
+            <Link href={`/hovapp/login?mode=register&next=${encodeURIComponent("/hovapp/me")}`} className="mt-4 inline-flex h-11 items-center rounded-full bg-[color:var(--app-ink)] px-6 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("join")}</Link>
           </>
         )}
       </section>
@@ -140,7 +185,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
               {i === 1 && <span className="absolute -top-2.5 right-4 rounded-full bg-[color:var(--app-gold)] px-2.5 py-0.5 text-[9px] tracking-[0.16em] text-[#1A0410] uppercase">{t("best")}</span>}
               <p className="text-[10px] tracking-[0.2em] text-[color:var(--app-ink)]/60 uppercase">{t(`plan.${k}`)}</p>
               <p className="mt-2 font-display text-3xl">{price}</p>
-              <button type="button" disabled={!canBuy} onClick={() => choose({ kind, label: `Premium · ${t(`plan.${k}`)}`, price })} className="mt-4 h-11 w-full rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] text-[10px] font-medium tracking-[0.2em] text-[#1A0410] uppercase disabled:opacity-40">{t("choose")}</button>
+              <button type="button" disabled={!canBuy} onClick={() => choose({ kind, label: `Premium · ${t(`plan.${k}`)}`, price, amount: plans.num?.[k] })} className="mt-4 h-11 w-full rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] text-[10px] font-medium tracking-[0.2em] text-[#1A0410] uppercase disabled:opacity-40">{t("choose")}</button>
             </div>
           ))}
         </div>
@@ -154,7 +199,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
         <p className="mt-2 text-sm text-[color:var(--app-ink)]/65">{t("creditsLead")}</p>
         <div className="mt-4 grid grid-cols-3 gap-2">
           {plans.packs.map((p) => (
-            <button key={p.credits} type="button" disabled={!canBuy} onClick={() => choose({ kind: "credits", pack: p.credits, label: `${p.credits} ${t("credits")}`, price: p.price })} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center transition-colors enabled:hover:border-[color:var(--app-gold)]/70 disabled:cursor-default">
+            <button key={p.credits} type="button" disabled={!canBuy} onClick={() => choose({ kind: "credits", pack: p.credits, label: `${p.credits} ${t("credits")}`, price: p.price, amount: p.pln })} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center transition-colors enabled:hover:border-[color:var(--app-gold)]/70 disabled:cursor-default">
               <p className="font-display text-3xl text-[color:var(--app-glow)]">{p.credits}</p>
               <p className="text-[9px] tracking-[0.2em] text-[color:var(--app-ink)]/50 uppercase">{t("credits")}</p>
               <p className="mt-2 text-sm">{p.price}</p>
@@ -221,7 +266,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
             ) : (
               <>
                 <p className="mt-4 text-sm text-[color:var(--app-ink)]/70">{w("needAccount")}</p>
-                <Link href={`/login?next=${encodeURIComponent("/hovapp/me")}`} className="mt-5 flex h-12 items-center justify-center rounded-xl bg-[color:var(--app-ink)] text-[10px] tracking-[0.22em] text-[#0C0B0D] uppercase">{t("signIn")}</Link>
+                <Link href={`/hovapp/login?mode=login&next=${encodeURIComponent("/hovapp/me")}`} className="mt-5 flex h-12 items-center justify-center rounded-xl bg-[color:var(--app-ink)] text-[10px] tracking-[0.22em] text-[#0C0B0D] uppercase">{t("signIn")}</Link>
               </>
             )}
           </div>
@@ -245,6 +290,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
                 {!(show.method === "blik" ? pay.blik : pay.iban) && <p className="mt-3 text-xs text-[color:var(--app-glow)]/80">{w("detailsSoon")}</p>}
                 {pay.note && <p className="mt-3 text-xs text-[color:var(--app-ink)]/55">{pay.note}</p>}
                 <p className="mt-3 text-xs text-[color:var(--app-ink)]/55">{w("after")}</p>
+                {show.is_test && <button type="button" onClick={() => payTest(show)} className="mt-4 h-12 w-full rounded-xl bg-emerald-400/20 text-[10px] tracking-[0.2em] text-emerald-100 uppercase">{w("payTest")}</button>}
                 <div className="mt-5 grid grid-cols-2 gap-2">
                   <button type="button" onClick={() => void cancel(show.id)} className="h-11 rounded-xl border border-white/15 text-[10px] tracking-[0.2em] text-[color:var(--app-ink)]/70 uppercase">{w("cancel")}</button>
                   <button type="button" onClick={() => setShow(null)} className="h-11 rounded-xl bg-[color:var(--app-ink)] text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{w("close")}</button>
@@ -256,6 +302,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
           </div>
         </div>
       )}
+      {simPay && <SimCheckout title={simPay.title} amount={simPay.amount} currency="PLN" balance={sim ? null : playPln} onPay={simPay.run} onClose={() => setSimPay(null)} />}
     </>
   );
 }

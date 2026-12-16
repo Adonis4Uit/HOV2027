@@ -14,7 +14,8 @@ export default async function AppMe({ params }: { params: Promise<{ locale: stri
   const plans = {
     monthly: fmt.format(s.appPlans.monthly),
     yearly: fmt.format(s.appPlans.yearly),
-    packs: s.appPlans.packs.map((p) => ({ credits: p.credits, price: fmt.format(p.pln) })),
+    num: { monthly: s.appPlans.monthly, yearly: s.appPlans.yearly },
+    packs: s.appPlans.packs.map((p) => ({ credits: p.credits, price: fmt.format(p.pln), pln: p.pln })),
     payments: s.appPlans.payments,
     welcome: s.appPlans.welcome,
     premiumCredits: s.appPlans.premiumCredits,

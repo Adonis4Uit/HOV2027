@@ -10,6 +10,7 @@ import { LAB_DEFAULT, normalizeLab, type LabSettings } from "./lab";
 import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, normalizeMethods, PAYMENT_DEFAULT, type FooterCol, type NavItem, type PaymentMethod } from "./site-structure";
 import { normalizeHome, normalizeSections, SECTIONS_DEFAULT, HOME_DEFAULT, type HomeBlock, type Sections, type ZodiacStyle } from "./sections";
 import { createPublicClient } from "./supabase/public";
+import { ACCESS_DEFAULT, normalizeGates, normalizeScanFree, SCAN_FREE_DEFAULT, type Gate, type ScanScreen } from "./app-access";
 import { APP_SKINS, DEFAULT_SKIN, isSkin, NEW_SKINS, type AppSkin } from "./app-skins";
 import { APP_BRAND_DEFAULT, normalizeAppBrand, type AppBrand } from "./app-brand";
 
@@ -27,7 +28,7 @@ export type DockItem = { href: string; icon: string; label: { pl: string; en: st
 /** What a credit unlocks in the app, and what each thing costs (Premium opens them all). */
 export const APP_COST_KEYS = ["selfscan", "matrix", "compat", "tarot"] as const;
 export type AppCostKey = (typeof APP_COST_KEYS)[number];
-export type AppPlans = { monthly: number; yearly: number; packs: { credits: number; pln: number }[]; payments: boolean; /** Credits given on the first visit. */ welcome: number; /** Credits added with each Premium purchase. */ premiumCredits: number; costs: Record<AppCostKey, number> };
+export type AppPlans = { monthly: number; yearly: number; packs: { credits: number; pln: number }[]; payments: boolean; /** Credits given on the first visit. */ welcome: number; /** Credits added with each Premium purchase. */ premiumCredits: number; costs: Record<AppCostKey, number>; /** Rule of each feature (free / Premium / credits), see lib/app-access.ts. */ gates: Record<string, Gate>; /** Scan screens shown without paying. */ scanFree: ScanScreen[] };
 export const BOTTOM_TABS = ["today", "venus", "oracle", "extra", "readings", "shop", "profile"] as const;
 export type BottomTab = (typeof BOTTOM_TABS)[number];
 export type BottomNav = { key: BottomTab; on: boolean; /** Another of the house's icons for this tab. */ icon?: string; /** The owner's own icon (a picture in Storage). */ iconUrl?: string }[];
@@ -41,13 +42,13 @@ export function normalizeBottomNav(v: unknown): BottomNav {
 /** Sign-in with other accounts (site and app). Each provider must also be switched on in Supabase › Authentication. */
 export type AuthProviders = { google: boolean; facebook: boolean; apple: boolean };
 export const normalizeProviders = (v: unknown): AuthProviders => { const d = (v ?? {}) as Partial<AuthProviders>; return { google: d.google === true, facebook: d.facebook === true, apple: d.apple === true }; };
-export const APP_PLANS_DEFAULT: AppPlans = { monthly: 29, yearly: 249, packs: [{ credits: 50, pln: 19 }, { credits: 150, pln: 49 }, { credits: 400, pln: 119 }], payments: false, welcome: 10, premiumCredits: 50, costs: { selfscan: 10, matrix: 20, compat: 10, tarot: 5 } };
+export const APP_PLANS_DEFAULT: AppPlans = { monthly: 29, yearly: 249, packs: [{ credits: 50, pln: 19 }, { credits: 150, pln: 49 }, { credits: 400, pln: 119 }], payments: false, welcome: 10, premiumCredits: 50, costs: { selfscan: 10, matrix: 20, compat: 10, tarot: 5 }, gates: { ...ACCESS_DEFAULT }, scanFree: [...SCAN_FREE_DEFAULT] };
 export function normalizeAppPlans(v: unknown): AppPlans {
   const d = (v ?? {}) as Partial<AppPlans>;
   const n = (x: unknown, f: number) => (Number.isFinite(Number(x)) && Number(x) > 0 ? Math.round(Number(x) * 100) / 100 : f);
   const i = (x: unknown, f: number, max: number) => (Number.isFinite(Number(x)) && Number(x) >= 0 && x !== null && x !== undefined && x !== "" ? Math.min(max, Math.round(Number(x))) : f);
   const packs = Array.isArray(d.packs) ? d.packs.filter((p) => p && Number(p.credits) > 0 && Number(p.pln) > 0).slice(0, 6).map((p) => ({ credits: Math.round(Number(p.credits)), pln: n(p.pln, 1) })) : APP_PLANS_DEFAULT.packs;
-  return { monthly: n(d.monthly, APP_PLANS_DEFAULT.monthly), yearly: n(d.yearly, APP_PLANS_DEFAULT.yearly), packs: packs.length ? packs : APP_PLANS_DEFAULT.packs, payments: d.payments === true, welcome: i(d.welcome, APP_PLANS_DEFAULT.welcome, 500), premiumCredits: i(d.premiumCredits, APP_PLANS_DEFAULT.premiumCredits, 1000), costs: Object.fromEntries(APP_COST_KEYS.map((k) => [k, i(d.costs?.[k], APP_PLANS_DEFAULT.costs[k], 1000)])) as Record<AppCostKey, number> };
+  return { monthly: n(d.monthly, APP_PLANS_DEFAULT.monthly), yearly: n(d.yearly, APP_PLANS_DEFAULT.yearly), packs: packs.length ? packs : APP_PLANS_DEFAULT.packs, payments: d.payments === true, welcome: i(d.welcome, APP_PLANS_DEFAULT.welcome, 500), premiumCredits: i(d.premiumCredits, APP_PLANS_DEFAULT.premiumCredits, 1000), costs: Object.fromEntries(APP_COST_KEYS.map((k) => [k, i(d.costs?.[k], APP_PLANS_DEFAULT.costs[k], 1000)])) as Record<AppCostKey, number>, gates: normalizeGates(d.gates, d.costs as Record<string, number> | undefined), scanFree: normalizeScanFree(d.scanFree) };
 }
 /** The HOV APP on the site: where it is linked from, and how the fitting room opens (Admin › HOV APP). */
 export type HovAppSettings = { menu: boolean; banner: boolean; dock: boolean; account: boolean; bannerImage: string; mannequin: "couture" | "classic" | "scan"; ownPieces: boolean; snapshots: boolean; /** The body modelled from a photograph (GLB), offered as a third mannequin. */ scan: boolean; scanFemale: string; scanMale: string; /** Looks of the app members may choose from, and the one it opens with. */ skins: AppSkin[]; skin: AppSkin; skinPicker: boolean; /** The fitting room opens like a real one: two curtains part. */ curtain: boolean; curtainTone: "plum" | "noir" | "ivory" | "emerald"; curtainEvery: boolean; /** A picture instead of the house mark in the app logo. */ logo: string; /** The band on the app home that leads to the scanners and the fitting room. */ homeBanner: boolean; /** The realistic mannequin wears the cloth of the packshot itself (weave and print read from the photo). */ photoCloth: boolean; /** The counsel of Venus in the fitting room, and a look composed for each sign (slugs of pieces; empty = the house picks). */ advice: boolean; signLooks: Record<string, string[]>; /** 2 = the list of skins was saved after cobalt, garnet and pearl existed. */ skinsV?: number; /** Self scanner: the new automatic one (v2) or the first one with points set by hand (classic). */ scanner: "v2" | "classic" };

@@ -9,6 +9,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { APP_TAB_HREF, APP_TAB_ICON, APP_TAB_SETKEY, colorVars, fontVars, resolveLook, say3, type AppTab } from "@/lib/app-brand";
 import { cn } from "@/lib/cn";
 import { AppConfigProvider, useAppConfig, type AppConfigValue } from "./AppConfig";
+import { SimBanner } from "./SimBanner";
 import { AppLogo } from "./AppLogo";
 import { Starfield } from "./Starfield";
 
@@ -94,6 +95,7 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
             </div>
           </div>
         )}
+        <SimBanner />
       </header>
 
       <main key={path} className={cn("mx-auto animate-[hov-app-in_.6s_cubic-bezier(.2,.8,.2,1)_both] px-5 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))]", path.startsWith("/hovapp/admin") ? "max-w-6xl" : "max-w-3xl")}>

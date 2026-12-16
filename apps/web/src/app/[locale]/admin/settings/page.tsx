@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { SettingsForms } from "@/components/admin/SettingsForms";
+import { TestLab } from "@/components/admin/TestLab";
 import { TestMode } from "@/components/admin/TestMode";
 import { PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
@@ -19,6 +20,11 @@ export default async function AdminSettings({ params }: { params: Promise<{ loca
       <div className="mt-6">
         <TestMode scope="site" initial={s.testMode} locale={locale} myEmail={profile?.email ?? user?.email ?? ""} admin={role === "admin"} savedLabel={d.common.saved} errorLabel={d.common.error} />
       </div>
+      {role === "admin" && (
+        <div className="mt-6">
+          <TestLab only="site" plans={{ monthly: s.appPlans.monthly, yearly: s.appPlans.yearly, packs: s.appPlans.packs }} testMode={s.testMode} />
+        </div>
+      )}
     </>
   );
 }

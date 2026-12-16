@@ -3595,7 +3595,13 @@
       "copied": "Skopiowano ✓",
       "testBadge": "Tryb testowy",
       "testText": "To konto jest w trybie testowym: wszystko otwiera się bezpłatnie, a zakupy są od razu oznaczane jako opłacone, bez prawdziwej płatności.",
-      "howTest": "Tryb testowy: zamówienie jest od razu opłacone, a kredyty lub Premium pojawiają się natychmiast. Żadna płatność nie jest pobierana."
+      "howTest": "Tryb testowy: zamówienie jest od razu opłacone, a kredyty lub Premium pojawiają się natychmiast. Żadna płatność nie jest pobierana.",
+      "vipBadge": "Admin · wszystko otwarte",
+      "simBadge": "Profil testowy",
+      "vipText": "Jesteś administratorem: w aplikacji wszystko jest otwarte za darmo. Aby zobaczyć ją oczami klienta, włącz profil testowy w Panelu › Testy.",
+      "simText": "Używasz profilu testowego „{name}”: Premium i kredyty są jego, płatności są symulowane.",
+      "playMoney": "Saldo testowe: {n} zł.",
+      "payTest": "Zapłać pieniędzmi testowymi"
     },
     "self": {
       "kicker": "Self scanner",
@@ -4324,6 +4330,62 @@
         "ios": "iPhone: otwórz tę stronę w Safari, stuknij Udostępnij › Do ekranu początkowego.",
         "note": "To skrót, który otwiera tę kartę: prawdziwe widżety systemowe wymagają aplikacji ze sklepu."
       }
+    },
+    "gate": {
+      "title": "Pełna wersja",
+      "join": "Załóż konto",
+      "signin": "Mam już konto",
+      "premium": "Zobacz Premium",
+      "getCredits": "Doładuj kredyty",
+      "openFor": "Otwórz za {cost} kr.",
+      "useFor": "Użyj za {cost} kr.",
+      "balance": "Twoje kredyty: {n}",
+      "mode": {
+        "premium": "Tylko Premium",
+        "credits": "Za kredyty",
+        "either": "Premium lub kredyty"
+      },
+      "text": {
+        "signin": "Załóż darmowe konto House of Venus (to samo na stronie i w aplikacji), aby to otworzyć.",
+        "premium": "Ta część należy do Premium.",
+        "credits": "Otwórz ją za {cost} kredytów.",
+        "either": "Otwarte z Premium albo za {cost} kredytów."
+      },
+      "err": {
+        "credits": "Potrzeba {cost} kredytów, masz {n}.",
+        "premium": "To jest tylko dla Premium.",
+        "error": "Nie udało się. Spróbuj ponownie."
+      }
+    },
+    "auth": {
+      "title": {
+        "login": "Witaj z powrotem",
+        "register": "Dołącz do House of Venus",
+        "forgot": "Nowe hasło"
+      },
+      "tab": {
+        "login": "Logowanie",
+        "register": "Nowe konto",
+        "forgot": "Hasło"
+      },
+      "go": {
+        "login": "Zaloguj się",
+        "register": "Załóż konto",
+        "forgot": "Wyślij link"
+      },
+      "one": "Jedno konto dla sklepu, strony i aplikacji.",
+      "sync": "Konto założone tutaj działa też na houseofvenus.pl, a konto ze strony działa tutaj. Wszystko jest zsynchronizowane.",
+      "resetSent": "Jeśli to konto istnieje, wysłałyśmy link do ustawienia nowego hasła.",
+      "show": "Pokaż",
+      "hide": "Ukryj"
+    },
+    "sim": {
+      "title": "Profil testowy",
+      "premium": "Premium",
+      "noPremium": "bez Premium",
+      "credits": "{n} kr.",
+      "manage": "Zarządzaj",
+      "exit": "Wyjdź"
     }
   },
   "Fitting": {
@@ -5677,5 +5739,62 @@
         ]
       }
     ]
+  },
+  "SimPay": {
+    "title": "Płatność testowa",
+    "kicker": "Płatność",
+    "badge": "Symulacja",
+    "balance": "Saldo testowe",
+    "how": "Jak płacisz",
+    "next": "Dalej",
+    "back": "Wróć",
+    "pay": "Zapłać",
+    "close": "Zamknij",
+    "m": {
+      "card": "Karta",
+      "blik": "BLIK",
+      "p24": "Przelewy24",
+      "gpay": "Google Pay",
+      "apple": "Apple Pay",
+      "transfer": "Przelew"
+    },
+    "gate": {
+      "card": "Dane karty (testowe)",
+      "blik": "Kod BLIK z aplikacji banku",
+      "p24": "Wybierz bank",
+      "gpay": "Google Pay",
+      "apple": "Apple Pay",
+      "transfer": "Przelew natychmiastowy"
+    },
+    "cardNumber": "Numer karty",
+    "expiry": "Ważna do",
+    "blikCode": "Kod BLIK (6 cyfr)",
+    "transferText": "Bank przyjmie przelew od razu, jak przy szybkim przelewie.",
+    "noReal": "To symulacja: żadne prawdziwe pieniądze nie są pobierane. Wszystko po płatności (e-maile, statusy, ekrany) działa jak naprawdę.",
+    "secure": "3-D Secure: potwierdzenie banku",
+    "bankApp": "Potwierdź w aplikacji banku",
+    "bankPage": "Strona banku {bank}",
+    "bankTransfer": "Twój bank",
+    "wallet": "Portfel w telefonie",
+    "choose": "Wybierz, co ma zrobić bank, aby sprawdzić każdy przypadek.",
+    "approve": "Zatwierdź płatność",
+    "decline": "Odrzuć (np. brak środków)",
+    "leavePending": "Zostaw w oczekiwaniu",
+    "work": {
+      "0": "Łączę z bankiem",
+      "1": "Autoryzacja",
+      "2": "Zaksięgowanie",
+      "3": "Potwierdzenie zamówienia"
+    },
+    "result": {
+      "success": "Płatność przyjęta",
+      "declined": "Płatność odrzucona",
+      "pending": "Płatność w oczekiwaniu",
+      "insufficient": "Brak środków na saldzie testowym",
+      "state": "To zamówienie jest już opłacone lub zamknięte",
+      "error": "Coś poszło nie tak"
+    },
+    "payTest": "Zapłać (test)",
+    "testNote": "Konto testowe: płacisz pieniędzmi na niby, krok po kroku jak naprawdę."
   }
 }

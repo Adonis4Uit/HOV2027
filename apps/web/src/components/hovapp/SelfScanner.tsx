@@ -273,7 +273,7 @@ export function SelfScanner({ cost }: { cost: number }) {
               {user ? (
                 <button type="button" disabled={busy} onClick={() => void open()} className="mt-4 h-12 w-full rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] text-[10px] font-medium tracking-[0.2em] text-[#1A0410] uppercase disabled:opacity-50">{busy ? "…" : t("unlock", { cost })}</button>
               ) : (
-                <Link href={`/register?next=${encodeURIComponent("/hovapp/self")}`} className="mt-4 flex h-12 items-center justify-center rounded-xl bg-[color:var(--app-ink)] text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("join")}</Link>
+                <Link href={`/hovapp/login?mode=register&next=${encodeURIComponent("/hovapp/self")}`} className="mt-4 flex h-12 items-center justify-center rounded-xl bg-[color:var(--app-ink)] text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("join")}</Link>
               )}
               {msg && <p className="mt-3 text-sm text-[color:var(--app-glow)]">{msg} <Link href="/hovapp/me#premium" className="underline">{t("getCredits")}</Link></p>}
               {account && <p className="mt-3 text-center text-[11px] text-[color:var(--app-ink)]/50">{t("balance", { n: account.credits })}</p>}

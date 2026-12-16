@@ -53,8 +53,8 @@ export function MeView({ plans, readings, pay, moonSign }: { plans: WalletPlans;
             </>
           ) : (
             <>
-              <Link href={`/register?next=${encodeURIComponent("/hovapp/me")}`} className="inline-flex h-10 items-center rounded-full bg-[color:var(--app-ink)] px-5 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("join")}</Link>
-              <Link href={`/login?next=${encodeURIComponent("/hovapp/me")}`} className="inline-flex h-10 items-center rounded-full border border-white/20 px-5 text-[10px] tracking-[0.2em] uppercase">{t("signIn")}</Link>
+              <Link href={`/hovapp/login?mode=register&next=${encodeURIComponent("/hovapp/me")}`} className="inline-flex h-10 items-center rounded-full bg-[color:var(--app-ink)] px-5 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("join")}</Link>
+              <Link href={`/hovapp/login?mode=login&next=${encodeURIComponent("/hovapp/me")}`} className="inline-flex h-10 items-center rounded-full border border-white/20 px-5 text-[10px] tracking-[0.2em] uppercase">{t("signIn")}</Link>
             </>
           )}
         </div>

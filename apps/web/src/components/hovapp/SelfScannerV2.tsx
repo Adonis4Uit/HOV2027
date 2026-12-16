@@ -10,6 +10,8 @@ import { signsForColor } from "@/lib/look";
 import { SEASON_PALETTE } from "@/lib/season";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useAppAccount } from "./useAppAccount";
+import { useAppConfig } from "./AppConfig";
+import { LockCard, useGate } from "./Gate";
 import { useMyChart } from "./useMyChart";
 
 type Stage = "intro" | "camera" | "scan" | "noface" | "result";
@@ -28,12 +30,16 @@ const KEY_COLOR: Record<string, string> = { skin: "#F4C9A8", eyes: "#9FD8FF", ha
  * (12 nuances), the contrasts, the palette, the face shape, the match with Venus and a card to share.
  * The classic scanner (SelfScanner) stays in the app and the admin can switch back to it.
  */
-export function SelfScannerV2({ cost }: { cost: number }) {
+export function SelfScannerV2(_props: { cost?: number }) {
   const t = useTranslations("HovApp.scan2");
   const tl = useTranslations("HovApp.self");
   const ts = useTranslations("Signs");
   const { user } = useAuth();
-  const { account, premium, unlock, unlocked } = useAppAccount();
+  const { account } = useAppAccount();
+  const { access } = useAppConfig();
+  // Admin › HOV APP › Access: the rule for the full reading and which screens everyone sees for free.
+  const gate = useGate("selfscan", "palette");
+  const freeScreens: readonly string[] = access.scanFree;
   const { chart } = useMyChart();
   const venus = chart?.venus.sign as Sign | undefined;
 
@@ -55,8 +61,6 @@ export function SelfScannerV2({ cost }: { cost: number }) {
   const [res, setRes] = useState<FaceScan | null>(null);
   const [step, setStep] = useState(0);
   const [full, setFull] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState("");
   const [saved, setSaved] = useState(false);
   const [denied, setDenied] = useState(false);
   const [card, setCard] = useState("");
@@ -71,9 +75,8 @@ export function SelfScannerV2({ cost }: { cost: number }) {
     } catch { /* storage blocked */ }
   }, []);
   useEffect(() => {
-    if (premium) return setFull(true);
-    if (account) void unlocked("selfscan").then((l) => l.length > 0 && setFull(true));
-  }, [account, premium, unlocked]);
+    if (gate.open) setFull(true);
+  }, [gate.open]);
 
   const warm = useCallback(() => {
     if (model === "ready" || model === "loading") return;
@@ -397,14 +400,9 @@ export function SelfScannerV2({ cost }: { cost: number }) {
   };
 
   // ——— results ———
-  const open = async () => {
-    setBusy(true);
-    setMsg("");
-    const r = await unlock("selfscan", "palette");
-    setBusy(false);
-    if (r.ok) setFull(true);
-    else setMsg(typeof r.cost === "number" ? tl("notEnough", { cost: r.cost, have: r.credits ?? 0 }) : tl("error"));
-  };
+  /** A screen that is part of the full reading, shown with a lock until it is opened. */
+  const locked = (s: string) => !full && !freeScreens.includes(s);
+  const lockedNow = stage === "result" && SCREENS[step] !== "palette" && locked(SCREENS[step] ?? "season");
   const save = async () => {
     if (!user || !res) return;
     const { error } = await supabaseBrowser().from("app_saves").insert({ user_id: user.id, kind: "selfscan", title: t(`nuance.${res.reading.season}.${res.nuance}.name`), data: { ...res.reading, scan2: { nuance: res.nuance, shape: res.shape, gauges: res.gauges, lips: res.lips, brows: res.brows, names: res.names } } });
@@ -602,7 +600,8 @@ export function SelfScannerV2({ cost }: { cost: number }) {
             ))}
           </div>
 
-          <div key={step} className="animate-[hov-rise_.45s_ease_both] p-5 sm:p-6">
+          <div key={step} className="relative animate-[hov-rise_.45s_ease_both] p-5 sm:p-6">
+            <div className={cn(lockedNow && "pointer-events-none max-h-64 overflow-hidden opacity-50 blur-[7px] select-none [mask-image:linear-gradient(#000,transparent)]")} aria-hidden={lockedNow || undefined} inert={lockedNow}>
             {SCREENS[step] === "season" && (
               <div>
                 <h2 className="font-display text-[clamp(2.2rem,9vw,3.2rem)] leading-[0.95]">{nName}</h2>
@@ -659,8 +658,8 @@ export function SelfScannerV2({ cost }: { cost: number }) {
             {SCREENS[step] === "palette" && (
               <div>
                 <p className="text-[10px] tracking-[0.24em] text-[color:var(--app-ink)]/55 uppercase">{tl("best")}</p>
-                <div className="mt-3 flex flex-wrap gap-2.5">{pal.colors.slice(0, full ? 12 : 4).map((c) => swatch(c, true))}</div>
-                {full ? (
+                <div className="mt-3 flex flex-wrap gap-2.5">{pal.colors.slice(0, full || freeScreens.includes("palette") ? 12 : 4).map((c) => swatch(c, true))}</div>
+                {full || freeScreens.includes("palette") ? (
                   <div className="mt-6 grid gap-5 sm:grid-cols-2">
                     <div>
                       <p className="text-[10px] tracking-[0.24em] text-[color:var(--app-ink)]/55 uppercase">{tl("metal")}</p>
@@ -671,18 +670,8 @@ export function SelfScannerV2({ cost }: { cost: number }) {
                       <div className="mt-2 flex gap-2">{pal.avoid.map((c) => swatch(c))}</div>
                     </div>
                   </div>
-                ) : (
-                  <div className="mt-6 rounded-2xl border border-[color:var(--app-gold)]/40 bg-black/30 p-5">
-                    <p className="font-display text-2xl leading-tight">{tl("lockedTitle")}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-[color:var(--app-ink)]/70">{tl("lockedText")}</p>
-                    {user ? (
-                      <button type="button" disabled={busy} onClick={() => void open()} className={cn(btn, gold, "mt-4 h-12 w-full rounded-xl disabled:opacity-50")}>{busy ? "…" : tl("unlock", { cost })}</button>
-                    ) : (
-                      <Link href={`/register?next=${encodeURIComponent("/hovapp/self")}`} className={cn(btn, "mt-4 flex h-12 w-full rounded-xl bg-[color:var(--app-ink)] text-[#0C0B0D]")}>{tl("join")}</Link>
-                    )}
-                    {msg && <p className="mt-3 text-sm text-[color:var(--app-glow)]">{msg} <Link href="/hovapp/me#premium" className="underline">{tl("getCredits")}</Link></p>}
-                    {account && <p className="mt-3 text-center text-[11px] text-[color:var(--app-ink)]/50">{tl("balance", { n: account.credits })}</p>}
-                  </div>
+                ) : freeScreens.includes("palette") ? null : (
+                  <LockCard kind="selfscan" gate={gate} title={tl("lockedTitle")} text={tl("lockedText")} className="mt-6" />
                 )}
               </div>
             )}
@@ -760,6 +749,8 @@ export function SelfScannerV2({ cost }: { cost: number }) {
                 </div>
               </div>
             )}
+            </div>
+            {lockedNow && <LockCard kind="selfscan" gate={gate} title={tl("lockedTitle")} text={tl("lockedText")} className="relative -mt-28" />}
           </div>
 
           <div className="flex items-center justify-between gap-3 border-t border-white/10 px-5 py-4">

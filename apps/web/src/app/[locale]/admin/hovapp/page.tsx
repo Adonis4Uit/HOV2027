@@ -19,8 +19,9 @@ const LEAD: Record<string, string> = {
 };
 
 /** The second dashboard: everything that belongs to the HOV APP and its fitting room. */
-export default async function AdminHovApp({ params }: { params: Promise<{ locale: string }> }) {
+export default async function AdminHovApp({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ tab?: string }> }) {
   const { locale } = await params;
+  const tab = (await searchParams).tab;
   setRequestLocale(locale);
   const { d, allowed, supabase, role, profile, user } = await getAdmin();
   if (!allowed("hovapp")) return <NoAccess text={d.common.noAccess} />;
@@ -33,7 +34,7 @@ export default async function AdminHovApp({ params }: { params: Promise<{ locale
   return (
     <>
       <PageHead title={d.nav.hovapp ?? "HOV APP"} lead={LEAD[locale] ?? LEAD.en} />
-      <HovAppManager fontClass={appFontClass} initial={{ brand: s.appBrand, features: s.features, app: s.hovApp, plans: s.appPlans, garments: g.list, saved: g.saved, providers: s.authProviders, testMode: s.testMode, myEmail: profile?.email ?? user?.email ?? "", admin: role === "admin", orders: (o.data ?? []) as AdminAppOrder[], members: (m.data ?? []) as AdminAppMember[] }} savedLabel={d.common.saved} errorLabel={d.common.error} />
+      <HovAppManager startTab={tab} fontClass={appFontClass} initial={{ brand: s.appBrand, features: s.features, app: s.hovApp, plans: s.appPlans, garments: g.list, saved: g.saved, providers: s.authProviders, testMode: s.testMode, myEmail: profile?.email ?? user?.email ?? "", admin: role === "admin", orders: (o.data ?? []) as AdminAppOrder[], members: (m.data ?? []) as AdminAppMember[] }} savedLabel={d.common.saved} errorLabel={d.common.error} />
     </>
   );
 }

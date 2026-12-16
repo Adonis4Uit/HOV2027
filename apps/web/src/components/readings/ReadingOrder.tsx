@@ -11,6 +11,7 @@ import { Icon } from "@/components/icons/Icon";
 import { useSiteUi } from "@/components/ui/SiteUi";
 import { Link } from "@/i18n/navigation";
 import { orderReading } from "@/lib/actions/shop";
+import { TestPay } from "@/components/sim/TestPay";
 import { cn } from "@/lib/cn";
 import { READING_KINDS, type ReadingKind } from "@/lib/reading-kinds";
 import type { Payment, ReadingPrices } from "@/lib/settings";
@@ -53,7 +54,7 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
   const [lang, setLang] = useState(locale);
   const [email, setEmail] = useState("");
   const [note, setNote] = useState("");
-  const [done, setDone] = useState<{ number: number } | null>(null);
+  const [done, setDone] = useState<{ id: string; number: number } | null>(null);
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
   const panel = useRef<HTMLDivElement>(null);
@@ -127,7 +128,7 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
         subject: { name: name.trim(), date, time: needsPlace ? time : "", cityId: needsPlace && city ? String(city.id) : "", city: needsPlace && city ? `${city.name}, ${city.country}` : "", lang, locale, for: fw.mode },
       });
       if (r.ok) {
-        setDone({ number: r.number });
+        setDone({ id: r.id, number: r.number });
         requestAnimationFrame(() => toTop(top.current));
       } else setError(r.error === "email" ? to("errEmail") : t("error"));
     });
@@ -161,6 +162,7 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
             {payment.iban ? <p className="mt-1">{tp("transfer")}: <span className="font-mono break-all">{payment.iban}</span> · {payment.holder}</p> : <p className="mt-2 text-muted">{tp("soon")}</p>}
             {payment.blik_phone && <p className="mt-1">{tp("blik")}: <span className="font-mono">{payment.blik_phone}</span></p>}
             {payment.note && <p className="mt-2 text-xs text-muted">{payment.note}</p>}
+            <TestPay kind="reading" id={done.id} title={`HOV-R${done.number}`} className="pt-4" />
           </div>
         </div>
         <Timeline active={1} />

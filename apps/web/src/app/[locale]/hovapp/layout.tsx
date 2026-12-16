@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppShell } from "@/components/hovapp/AppShell";
 import { OracleProvider } from "@/components/matrix/OracleProvider";
@@ -24,16 +25,23 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 export const viewport: Viewport = { themeColor: "#0A0710" };
+/**
+ * Always rendered for the request: a cached copy (CDN or ISR) could carry an old skin chosen in the dashboard,
+ * which showed for a moment on the first visit. Now the first frame already has the dashboard's skin
+ * (or the one this visitor picked, read from the cookie).
+ */
+export const dynamic = "force-dynamic";
 
 /** /hovapp: the astrology app (its own shell, no boutique header or footer). */
 export default async function HovAppLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [settings, oracle, emblems, uiMedia, imgs] = await Promise.all([getSettings(), getOracle(), getEmblemOverrides(), getUiMedia(), getSiteImages()]);
+  const [settings, oracle, emblems, uiMedia, imgs, jar] = await Promise.all([getSettings(), getOracle(), getEmblemOverrides(), getUiMedia(), getSiteImages(), cookies()]);
+  const pick = jar.get("hov_skin")?.value ?? null;
   return (
-    <SiteUiProvider value={{ zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets: imgs.planets, media: uiMedia, features: settings.features }}>
+    <SiteUiProvider value={{ oauth: settings.authProviders, zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets: imgs.planets, media: uiMedia, features: settings.features }}>
       <OracleProvider value={oracle}>
-        <AppShell config={{ skins: settings.hovApp.skins, skin: settings.hovApp.skin, skinPicker: settings.hovApp.skinPicker, curtain: settings.hovApp.curtain, curtainTone: settings.hovApp.curtainTone, curtainEvery: settings.hovApp.curtainEvery, logo: settings.hovApp.logo, homeBanner: settings.hovApp.homeBanner, brand: settings.appBrand, scanner: settings.hovApp.scanner }} fontClass={appFontClass}><div data-shop={settings.shopEnabled ? "on" : "off"} className="contents">{children}</div></AppShell>
+        <AppShell config={{ skins: settings.hovApp.skins, skin: settings.hovApp.skin, skinPicker: settings.hovApp.skinPicker, curtain: settings.hovApp.curtain, curtainTone: settings.hovApp.curtainTone, curtainEvery: settings.hovApp.curtainEvery, logo: settings.hovApp.logo, homeBanner: settings.hovApp.homeBanner, brand: settings.appBrand, scanner: settings.hovApp.scanner, pick, access: { gates: settings.appPlans.gates, scanFree: settings.appPlans.scanFree } }} fontClass={appFontClass}><div data-shop={settings.shopEnabled ? "on" : "off"} className="contents">{children}</div></AppShell>
       </OracleProvider>
     </SiteUiProvider>
   );

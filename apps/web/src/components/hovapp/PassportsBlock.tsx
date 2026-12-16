@@ -27,7 +27,7 @@ export function PassportsBlock({ moonSign, compact = false }: { moonSign: Sign; 
         <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
         <p className="mt-2 font-display text-2xl leading-tight">{t("guestTitle")}</p>
         <p className="mt-1 text-sm text-[color:var(--app-ink)]/65">{t("guestText")}</p>
-        <Link href="/login?next=/hovapp" className="mt-4 inline-flex min-h-10 items-center rounded-full border border-white/20 px-4 text-[10px] tracking-[0.18em] uppercase">{t("signIn")} →</Link>
+        <Link href="/hovapp/login?mode=login&next=%2Fhovapp" className="mt-4 inline-flex min-h-10 items-center rounded-full border border-white/20 px-4 text-[10px] tracking-[0.18em] uppercase">{t("signIn")} →</Link>
       </section>
     );
   }

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { CancelOrderButton } from "@/components/account/CancelOrderButton";
 import { StatusBadge } from "@/components/account/ui";
+import { TestPay } from "@/components/sim/TestPay";
 import { Link } from "@/i18n/navigation";
 import { getSession } from "@/lib/supabase/server";
 import { getUiMedia } from "@/lib/site-media";
@@ -95,6 +96,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
                 <div className="space-y-3 pt-4">
                   <p className="text-xs leading-relaxed text-muted">{t("orders.pendingNote")}</p>
                   <CancelOrderButton id={o.id} />
+                  <TestPay kind="order" id={o.id} title={`HOV-${o.number}`} />
                 </div>
               )}
             </dl>

@@ -3595,7 +3595,13 @@
       "copied": "Copiato ✓",
       "testBadge": "Modalità test",
       "testText": "Questo account è in modalità test: tutto si apre gratis e gli acquisti risultano pagati subito, senza un pagamento reale.",
-      "howTest": "Modalità test: l'ordine risulta pagato subito e crediti o Premium arrivano all'istante. Non viene preso alcun pagamento."
+      "howTest": "Modalità test: l'ordine risulta pagato subito e crediti o Premium arrivano all'istante. Non viene preso alcun pagamento.",
+      "vipBadge": "Admin · tutto aperto",
+      "simBadge": "Profilo di prova",
+      "vipText": "Sei l'amministratore: nell'app è tutto aperto e gratis. Per vederla come una cliente, accendi un profilo di prova in Admin › Prove.",
+      "simText": "Stai usando il profilo di prova «{name}»: Premium e crediti sono suoi, i pagamenti sono simulati.",
+      "playMoney": "Saldo di prova: {n} zł.",
+      "payTest": "Paga con i soldi di prova"
     },
     "self": {
       "kicker": "Self scanner",
@@ -4324,6 +4330,62 @@
         "ios": "iPhone: apri questa pagina in Safari, tocca Condividi › Aggiungi alla schermata Home.",
         "note": "È una scorciatoia che apre questa scheda: i veri widget di sistema richiedono un'app dello store."
       }
+    },
+    "gate": {
+      "title": "Versione completa",
+      "join": "Crea un account",
+      "signin": "Ho già un account",
+      "premium": "Scopri Premium",
+      "getCredits": "Ricarica i crediti",
+      "openFor": "Apri per {cost} cr.",
+      "useFor": "Usa per {cost} cr.",
+      "balance": "I tuoi crediti: {n}",
+      "mode": {
+        "premium": "Solo Premium",
+        "credits": "Con i crediti",
+        "either": "Premium o crediti"
+      },
+      "text": {
+        "signin": "Crea un account House of Venus gratuito (lo stesso sul sito e nell'app) per aprirlo.",
+        "premium": "Questa parte fa parte di Premium.",
+        "credits": "Aprila con {cost} crediti.",
+        "either": "Aperta con Premium, oppure con {cost} crediti."
+      },
+      "err": {
+        "credits": "Servono {cost} crediti, ne hai {n}.",
+        "premium": "È solo per Premium.",
+        "error": "Non ha funzionato. Riprova."
+      }
+    },
+    "auth": {
+      "title": {
+        "login": "Bentornata",
+        "register": "Entra in House of Venus",
+        "forgot": "Una nuova password"
+      },
+      "tab": {
+        "login": "Accedi",
+        "register": "Nuovo account",
+        "forgot": "Password"
+      },
+      "go": {
+        "login": "Accedi",
+        "register": "Crea l'account",
+        "forgot": "Invia il link"
+      },
+      "one": "Un solo account per il negozio, il sito e l'app.",
+      "sync": "L'account creato qui funziona anche su houseofvenus.pl, e quello del sito funziona qui. Tutto resta sincronizzato.",
+      "resetSent": "Se questo account esiste, abbiamo inviato un link per impostare una nuova password.",
+      "show": "Mostra",
+      "hide": "Nascondi"
+    },
+    "sim": {
+      "title": "Profilo di prova",
+      "premium": "Premium",
+      "noPremium": "senza Premium",
+      "credits": "{n} cr.",
+      "manage": "Gestisci",
+      "exit": "Esci"
     }
   },
   "Fitting": {
@@ -5677,5 +5739,62 @@
         ]
       }
     ]
+  },
+  "SimPay": {
+    "title": "Pagamento di prova",
+    "kicker": "Pagamento",
+    "badge": "Simulazione",
+    "balance": "Saldo di prova",
+    "how": "Come paghi",
+    "next": "Avanti",
+    "back": "Indietro",
+    "pay": "Paga",
+    "close": "Chiudi",
+    "m": {
+      "card": "Carta",
+      "blik": "BLIK",
+      "p24": "Przelewy24",
+      "gpay": "Google Pay",
+      "apple": "Apple Pay",
+      "transfer": "Bonifico"
+    },
+    "gate": {
+      "card": "Dati della carta (di prova)",
+      "blik": "Codice BLIK dall'app della banca",
+      "p24": "Scegli la banca",
+      "gpay": "Google Pay",
+      "apple": "Apple Pay",
+      "transfer": "Bonifico istantaneo"
+    },
+    "cardNumber": "Numero della carta",
+    "expiry": "Scadenza",
+    "blikCode": "Codice BLIK (6 cifre)",
+    "transferText": "La banca accetta il bonifico subito, come un bonifico istantaneo.",
+    "noReal": "È una simulazione: non viene preso nessun soldo vero. Tutto quello che succede dopo il pagamento (email, stati, schermate) funziona davvero.",
+    "secure": "3-D Secure: conferma della banca",
+    "bankApp": "Conferma nell'app della banca",
+    "bankPage": "Pagina della banca {bank}",
+    "bankTransfer": "La tua banca",
+    "wallet": "Portafoglio del telefono",
+    "choose": "Scegli cosa fa la banca, per provare ogni caso.",
+    "approve": "Approva il pagamento",
+    "decline": "Rifiuta (es. fondi insufficienti)",
+    "leavePending": "Lascia in attesa",
+    "work": {
+      "0": "Collegamento alla banca",
+      "1": "Autorizzazione",
+      "2": "Registrazione del pagamento",
+      "3": "Conferma dell'ordine"
+    },
+    "result": {
+      "success": "Pagamento ricevuto",
+      "declined": "Pagamento rifiutato",
+      "pending": "Pagamento in attesa",
+      "insufficient": "Saldo di prova insufficiente",
+      "state": "Questo ordine è già pagato o chiuso",
+      "error": "Qualcosa è andato storto"
+    },
+    "payTest": "Paga (prova)",
+    "testNote": "Account di prova: paghi con soldi finti, passo per passo come per davvero."
   }
 }
