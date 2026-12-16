@@ -1,3 +1,4 @@
+import { LabStrip } from "@/components/lab/LabStrip";
 import { sectionOn } from "@/lib/settings";
 import { notFound } from "next/navigation";
 import { ELEMENT_OF, SIGNS } from "@hov/astro/zodiac";
@@ -102,6 +103,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
           ))}
         </ol>
       </section>
+      <LabStrip className="py-16 md:py-24" />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { LabStrip } from "@/components/lab/LabStrip";
 import { SIGNS } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -240,6 +241,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
         <Icon name="venus" className="mx-auto h-10 w-10 text-gold" />
         <MyAstroCard />
       </section>
+      <LabStrip className="py-16 md:py-24" />
     </>
   );
 }
