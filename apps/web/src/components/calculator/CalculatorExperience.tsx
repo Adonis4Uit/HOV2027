@@ -290,7 +290,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
                 data-pf={prefill ? 1 : undefined}
                 type="submit"
                 disabled={busy}
-                className="inline-flex h-12 data-[pf=1]:animate-pulse items-center justify-center bg-[#EDE6DA] px-8 text-[11px] font-medium tracking-[0.28em] text-[#0C0B0D] uppercase transition-colors duration-500 hover:bg-[#C9A46A] disabled:opacity-60"
+                className="inline-flex min-h-12 max-w-full data-[pf=1]:animate-pulse items-center justify-center bg-[#EDE6DA] px-6 py-3 text-center text-[11px] leading-snug font-medium tracking-[0.2em] text-balance sm:px-8 sm:tracking-[0.28em] text-[#0C0B0D] uppercase transition-colors duration-500 hover:bg-[#C9A46A] disabled:opacity-60"
               >
                 {busy ? t("form.computing") : t("form.submit")}
               </button>
@@ -333,12 +333,12 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
                   <button
                     type="button"
                     onClick={share}
-                    className="inline-flex h-12 items-center border border-[#EDE6DA]/40 px-6 text-[11px] tracking-[0.28em] uppercase transition-colors hover:border-[#C9A46A] hover:text-[#C9A46A]"
+                    className="inline-flex min-h-12 max-w-full items-center justify-center border border-[#EDE6DA]/40 px-5 py-3 text-center text-[11px] leading-snug tracking-[0.2em] text-balance uppercase sm:tracking-[0.28em] transition-colors hover:border-[#C9A46A] hover:text-[#C9A46A]"
                   >
                     {copied ? t("result.copied") : t("result.share")}
                   </button>
                   <PassportImage
-                    className="inline-flex h-12 items-center border border-[#EDE6DA]/40 px-6 text-[11px] tracking-[0.28em] uppercase transition-colors hover:border-[#C9A46A] hover:text-[#C9A46A] disabled:opacity-50"
+                    className="inline-flex min-h-12 max-w-full items-center justify-center border border-[#EDE6DA]/40 px-5 py-3 text-center text-[11px] leading-snug tracking-[0.2em] text-balance uppercase sm:tracking-[0.28em] transition-colors hover:border-[#C9A46A] hover:text-[#C9A46A] disabled:opacity-50"
                     data={{
                       kicker: "House of Venus",
                       title: t("result.passportTitle"),

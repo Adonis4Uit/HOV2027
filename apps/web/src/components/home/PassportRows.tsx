@@ -58,7 +58,7 @@ export function PassportRows({ labels, cta, ctaMine, preview }: { labels: Record
           );
         })}
       </dl>
-      <Link href="/calculator" className="mt-6 inline-flex h-11 items-center gap-3 border border-bg/40 px-6 text-[11px] tracking-[0.24em] uppercase transition-colors hover:bg-bg hover:text-ink">
+      <Link href="/calculator" className="mt-6 inline-flex min-h-11 max-w-full items-center gap-3 border border-bg/40 px-5 py-2.5 text-center text-[11px] leading-snug tracking-[0.2em] text-balance uppercase sm:tracking-[0.24em] transition-colors hover:bg-bg hover:text-ink">
         {chart ? ctaMine : cta} →
       </Link>
     </div>

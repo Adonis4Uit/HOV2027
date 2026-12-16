@@ -238,7 +238,7 @@ export function HeroInteractive({
                     />
                   </div>
                   <div className="mt-6 flex flex-wrap items-center gap-6">
-                    <Button href={passportHref} variant="pearl" className="h-11">
+                    <Button href={passportHref} variant="pearl" className="min-h-11">
                       {more.open}
                     </Button>
                     <button type="button" onClick={() => setLater(true)} className="text-[11px] tracking-[0.28em] text-[#EDE6DA]/60 uppercase hover:text-[#EDE6DA]">
