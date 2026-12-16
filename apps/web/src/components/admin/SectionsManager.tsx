@@ -8,6 +8,8 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { setSetting } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
 import { HOME_BLOCK_KEYS, HOME_BLOCK_NEEDS, SECTION_KEYS, SECTION_PATHS, type HomeBlock, type HomeBlockKey, type SectionKey, type Sections, type ZodiacStyle } from "@/lib/sections";
+import { NavIcon } from "@/components/icons/NavIcon";
+import { IconUpload } from "./IconUpload";
 import { useToast } from "./Toaster";
 import { btnPrimary, Card, inputClass } from "./ui";
 import type { AppPlans, DockItem, FloatDock, Maintenance } from "@/lib/settings";
@@ -80,6 +82,11 @@ const APP_L = {
 export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }: { initial: { sections: Sections; home: HomeBlock[]; zodiacStyle: ZodiacStyle; mobileNav: "bar" | "menu" | "choice"; maintenance: Maintenance; floatDock: FloatDock; appPlans: AppPlans }; shopEnabled: boolean; savedLabel: string; errorLabel: string }) {
   const locale = useLocale() as keyof typeof L;
   const t = L[locale] ?? L.en;
+  const DX = ({
+    it: { layout: "Disposizione delle sfere", rise: "Curva che sale", column: "Colonna dritta", arc: "Quarto di cerchio", labels: "Nomi accanto alle sfere", hide: "Nascondi", show: "Mostra", custom: "Icona caricata", quick: "Aggiungi una pagina del sito" },
+    en: { layout: "How the spheres open", rise: "Rising curve", column: "Straight column", arc: "Quarter circle", labels: "Names beside the spheres", hide: "Hide", show: "Show", custom: "Uploaded icon", quick: "Add a page of the site" },
+    pl: { layout: "Układ kul", rise: "Wznosząca krzywa", column: "Prosta kolumna", arc: "Ćwierć okręgu", labels: "Nazwy obok kul", hide: "Ukryj", show: "Pokaż", custom: "Wgrana ikona", quick: "Dodaj stronę serwisu" },
+  } as const)[(locale as "it") in { it: 1, en: 1, pl: 1 } ? (locale as "it") : "en"];
   const A = APP_L[locale as keyof typeof APP_L] ?? APP_L.en;
   const lang = (locale in L ? locale : "en") as "pl" | "en" | "it";
   const toast = useToast();
@@ -305,14 +312,27 @@ export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }
               </div>
             ))}
           </div>
+          <div className="mt-5">
+            <p className="mb-2 text-xs text-black/55 dark:text-white/55">{DX.layout}</p>
+            <div className="grid grid-cols-3 gap-2">
+              {(["rise", "column", "arc"] as const).map((l) => (
+                <button key={l} type="button" onClick={() => setDock((d) => ({ ...d, layout: l }))} className={cn("rounded-lg border px-3 py-2 text-sm", (dock.layout ?? "rise") === l ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>{DX[l]}</button>
+              ))}
+            </div>
+            <div className="mt-3 flex items-center justify-between gap-3 text-sm">
+              <span>{DX.labels}</span>
+              <Switch on={dock.labels !== false} label="labels" onChange={(v) => setDock((d) => ({ ...d, labels: v }))} />
+            </div>
+          </div>
           <ol className="mt-5 space-y-3">
             {dock.items.map((it, i) => (
-              <li key={i} className="rounded-lg border border-black/10 p-3 dark:border-white/15">
+              <li key={i} className={cn("rounded-lg border border-black/10 p-3 dark:border-white/15", it.hidden && "opacity-55")}>
                 <div className="flex items-center gap-2">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_32%_28%,#F3E3BC,#C9A46A_38%,#6E2340_100%)]"><Icon name={(it.icon as IconName) || "star"} className="h-4 w-4 text-black" /></span>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_32%_28%,#F3E3BC,#C9A46A_38%,#6E2340_100%)]"><NavIcon name={/^https?:/.test(it.icon) ? undefined : (it.icon as IconName) || "star"} url={/^https?:/.test(it.icon) ? it.icon : undefined} className="h-4 w-4 text-black" /></span>
                   <input value={it.href} onChange={(e) => setItem(i, { href: e.target.value })} placeholder={t.dockLink} className={inputClass} />
-                  <select value={it.icon} onChange={(e) => setItem(i, { icon: e.target.value })} aria-label={t.dockIcon} className={cn(inputClass, "w-32")}>
-                    {["shop", "venus", "star", "matrix", "tarot", "numerology", "journal", "account", "calculator", "reading", "gift", "search", "heart", "drops", "atelier", "bag", "mail"].map((x) => <option key={x} value={x}>{x}</option>)}
+                  <select value={/^https?:/.test(it.icon) ? "" : it.icon} onChange={(e) => setItem(i, { icon: e.target.value })} aria-label={t.dockIcon} className={cn(inputClass, "w-32")}>
+                    {/^https?:/.test(it.icon) && <option value="">{DX.custom}</option>}
+                    {["users", "moon", "sun", "eye", "social", "plus", "shop", "venus", "star", "matrix", "tarot", "numerology", "journal", "account", "calculator", "reading", "gift", "search", "heart", "drops", "atelier", "bag", "mail"].map((x) => <option key={x} value={x}>{x}</option>)}
                   </select>
                 </div>
                 <div className="mt-2 grid grid-cols-3 gap-2">
@@ -320,7 +340,9 @@ export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }
                     <input key={l} value={it.label[l]} onChange={(e) => setItem(i, { label: { ...it.label, [l]: e.target.value } })} placeholder={l.toUpperCase()} className={inputClass} />
                   ))}
                 </div>
+                <div className="mt-2 flex items-center gap-3"><IconUpload value={/^https?:/.test(it.icon) ? it.icon : undefined} onChange={(u) => setItem(i, { icon: u ?? "star" })} /></div>
                 <div className="mt-2 flex gap-3 text-xs">
+                  <button type="button" onClick={() => setItem(i, { hidden: !it.hidden })} className="hover:underline">{it.hidden ? DX.show : DX.hide}</button>
                   <button type="button" onClick={() => moveItem(i, i - 1)} className="hover:underline">↑ {t.up}</button>
                   <button type="button" onClick={() => moveItem(i, i + 1)} className="hover:underline">↓ {t.down}</button>
                   <button type="button" onClick={() => setDock((d) => ({ ...d, items: d.items.filter((_, j) => j !== i) }))} className="ml-auto text-red-700 hover:underline dark:text-red-300">{t.remove}</button>
@@ -329,8 +351,14 @@ export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }
             ))}
           </ol>
           <div className="mt-4 flex flex-wrap gap-2">
-            {dock.items.length < 8 && (
+            {dock.items.length < 12 && (
               <button type="button" onClick={() => setDock((d) => ({ ...d, items: [...d.items, { href: "/", icon: "star", label: { pl: "", en: "", it: "" } }] }))} className="rounded-md border border-black/10 px-3 py-2 text-sm dark:border-white/15">+ {t.dockAdd}</button>
+            )}
+            {dock.items.length < 12 && (
+              <select value="" onChange={(e) => { const p = DOCK_PRESETS.find((x) => x.href === e.target.value); if (p) setDock((d) => ({ ...d, items: [...d.items, { ...p, label: { ...p.label } }] })); }} className={cn(inputClass, "w-auto")} aria-label={DX.quick}>
+                <option value="">+ {DX.quick}</option>
+                {DOCK_PRESETS.filter((p) => !dock.items.some((x) => x.href === p.href)).map((p) => <option key={p.href} value={p.href}>{p.label.en} · {p.href}</option>)}
+              </select>
             )}
             <button type="button" disabled={pending} onClick={() => save("float_dock", { ...dock, items: dock.items.filter((x) => x.href.startsWith("/")) }, t.dock)} className={btnPrimary}>{t.dockSave}</button>
           </div>
@@ -339,3 +367,27 @@ export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }
     </div>
   );
 }
+
+const DOCK_PRESETS: { href: string; icon: string; label: { pl: string; en: string; it: string } }[] = [
+  { href: "/shop", icon: "shop", label: { pl: "Sklep", en: "Shop", it: "Shop" } },
+  { href: "/venus", icon: "venus", label: { pl: "Wenus", en: "Venus", it: "Venere" } },
+  { href: "/astrology", icon: "star", label: { pl: "Astrologia", en: "Astrology", it: "Astrologia" } },
+  { href: "/matrix", icon: "matrix", label: { pl: "Matryca", en: "Matrix", it: "Matrice" } },
+  { href: "/tarot", icon: "tarot", label: { pl: "Tarot", en: "Tarot", it: "Tarocchi" } },
+  { href: "/numerology", icon: "numerology", label: { pl: "Numerologia", en: "Numerology", it: "Numerologia" } },
+  { href: "/calculator", icon: "calculator", label: { pl: "Kalkulator", en: "Calculator", it: "Calcolatore" } },
+  { href: "/readings", icon: "reading", label: { pl: "Odczyty", en: "Readings", it: "Letture" } },
+  { href: "/journal", icon: "journal", label: { pl: "Journal", en: "Journal", it: "Journal" } },
+  { href: "/salon", icon: "users", label: { pl: "Salon", en: "Salon", it: "Salon" } },
+  { href: "/social", icon: "social", label: { pl: "Social", en: "Social", it: "Social" } },
+  { href: "/extra", icon: "plus", label: { pl: "Extra", en: "Extra", it: "Extra" } },
+  { href: "/today", icon: "moon", label: { pl: "Dziś", en: "Today", it: "Oggi" } },
+  { href: "/wardrobe", icon: "atelier", label: { pl: "Garderoba", en: "Wardrobe", it: "Guardaroba" } },
+  { href: "/fitting", icon: "eye", label: { pl: "Przymierzalnia", en: "Fitting room", it: "Camerino" } },
+  { href: "/velvet", icon: "heart", label: { pl: "Velvet Rope", en: "Velvet Rope", it: "Velvet Rope" } },
+  { href: "/gifts", icon: "gift", label: { pl: "Prezenty", en: "Gifts", it: "Regali" } },
+  { href: "/drops", icon: "drops", label: { pl: "Dropy", en: "Drops", it: "Drop" } },
+  { href: "/account", icon: "account", label: { pl: "Konto", en: "Account", it: "Account" } },
+  { href: "/account/profile", icon: "moon", label: { pl: "Mój profil astralny", en: "My astral profile", it: "Il mio profilo astrale" } },
+  { href: "/hovapp", icon: "venus", label: { pl: "HOV APP", en: "HOV APP", it: "HOV APP" } },
+];

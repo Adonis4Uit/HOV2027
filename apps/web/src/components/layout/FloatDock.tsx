@@ -41,7 +41,9 @@ export function FloatDock({ dock, labels }: { dock: Dock; labels: { top: string;
 
   if (!dock.top && !dock.orbit) return null;
   const showTop = dock.top && p > 0.06;
-  const n = dock.items.length;
+  const items = dock.items.filter((x) => !x.hidden);
+  const n = items.length;
+  const layout = dock.layout ?? "rise";
   const C = 2 * Math.PI * 19;
 
   return (
@@ -65,11 +67,17 @@ export function FloatDock({ dock, labels }: { dock: Dock; labels: { top: string;
         {dock.orbit && (
           <div className="pointer-events-auto relative h-14 w-14">
             {/* The spheres, on a quarter circle from the left to straight up. */}
-            {dock.items.map((it, i) => {
-              // A chain of planets rising above the orb on a gentle curve; labels always on the left.
+            {items.map((it, i) => {
+              // rise: a chain of planets on a gentle curve; column: straight up; arc: a quarter circle to the left.
               const step = n > 8 ? 44 : 48;
-              const y = -(i + 1) * step - 4;
-              const x = -Math.sin(((i + 1) / (n + 1)) * Math.PI) * 30;
+              let y = -(i + 1) * step - 4;
+              let x = layout === "column" ? 0 : -Math.sin(((i + 1) / (n + 1)) * Math.PI) * 30;
+              if (layout === "arc") {
+                const r = Math.max(110, n * 22);
+                const a = (Math.PI / 2) * (n === 1 ? 0.5 : i / (n - 1));
+                x = -Math.sin(a) * r;
+                y = -Math.cos(a) * r;
+              }
               return (
                 <Link
                   key={`${it.href}-${i}`}
@@ -83,7 +91,7 @@ export function FloatDock({ dock, labels }: { dock: Dock; labels: { top: string;
                   <span className="absolute inset-[3px] rounded-full border border-white/25" />
                   <NavIcon name={/^https?:/.test(it.icon) ? undefined : it.icon || "star"} url={/^https?:/.test(it.icon) ? it.icon : undefined} className="relative h-4 w-4 text-[#0C0B0D]" />
                   <span
-                    className={cn("pointer-events-none absolute top-1/2 right-[calc(100%+8px)] -translate-y-1/2 rounded-full bg-[#0C0B0D]/90 px-2.5 py-[3px] text-[8.5px] tracking-[0.16em] whitespace-nowrap text-[#EDE6DA] uppercase shadow-lg backdrop-blur transition-all duration-500", open ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0")}
+                    className={cn(dock.labels === false && "hidden", "pointer-events-none absolute top-1/2 right-[calc(100%+8px)] -translate-y-1/2 rounded-full bg-[#0C0B0D]/90 px-2.5 py-[3px] text-[8.5px] tracking-[0.16em] whitespace-nowrap text-[#EDE6DA] uppercase shadow-lg backdrop-blur transition-all duration-500", open ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0")}
                     style={{ transitionDelay: open ? `${180 + i * 50}ms` : "0ms" }}
                   >
                     {it.label[locale] || it.label.en}
