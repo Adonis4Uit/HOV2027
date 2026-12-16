@@ -7,6 +7,8 @@ import { cn } from "@/lib/cn";
 import { CURSOR_FX, FX_DEFAULT, NAV_FX, POINTER_FX, SKY_FX, SKINS, THEME_TOKENS, themePalettes, type Palette, type SiteFx, type SiteTheme, type ThemeToken } from "@/lib/site-themes";
 import { useToast } from "./Toaster";
 import { ImageUploader } from "./ImageUploader";
+import { OpeningEditor } from "./OpeningEditor";
+import { SITE_OPENING_DEFAULT } from "@/lib/opening";
 import { btnGhost, btnPrimary, Card } from "./ui";
 
 const L = {
@@ -21,19 +23,19 @@ const L = {
 const FX = {
   it: { title: "Effetti", lead: "Come cambiano le pagine e cosa succede passando il mouse sulle schede. Il predefinito è l'aspetto di partenza.", nav: "Passaggio tra le pagine", cursor: "Scintille sulle schede (solo mouse)", save: "Salva gli effetti", reset: "Torna all'originale", def: "predefinito",
     navs: { orb: ["Sfera di Venere", "Il velo con la sfera dorata (com'era)"], curtain: ["Sipario di velluto", "Due tende bordeaux si chiudono e si riaprono"], stars: ["Pioggia di stelle", "Stelle che si aprono dal simbolo di Venere"], none: ["Nessuno", "Solo la linea dorata in alto"] },
-    pointer: "Puntatore del mouse (solo computer)", sky: "Sfondo animato del cielo", curtainTitle: "Sipario: colore, simbolo e logo", curtainColor: "Colore del velluto", curtainMark: "Simbolo al centro", curtainLogo: "Logo al posto del simbolo (facoltativo)", upload: "Carica il logo", uploading: "Carico…",
+    pointer: "Puntatore del mouse (solo computer)", sky: "Sfondo animato del cielo", opening: "Apertura del sito e web app installata", curtainTitle: "Sipario: colore, simbolo e logo", curtainColor: "Colore del velluto", curtainMark: "Simbolo al centro", curtainLogo: "Logo al posto del simbolo (facoltativo)", upload: "Carica il logo", uploading: "Carico…",
     pointers: { default: ["Normale", "La freccia del sistema (com'era)"], planet: ["Pianeta", "Un pianeta con l'anello"], star: ["Stella", "Una stella dorata"], venus: ["Venere", "Il simbolo ♀"], moon: ["Luna", "Una falce di luna"] },
     skies: { off: ["Spento", "Nessuno sfondo (com'era)"], stars: ["Stelle", "Stelle che brillano piano dietro le pagine"], today: ["Il cielo di oggi", "Stelle e i pianeti dove sono davvero oggi"] },
     cursors: { off: ["Spente", "Nessuna scintilla (com'era)"], stars: ["Stelle", "Piccole stelle dorate"], hearts: ["Cuori", "Cuori e stelle"] } },
   en: { title: "Effects", lead: "How pages change and what happens when the mouse moves over cards. The default is the original look.", nav: "Page change", cursor: "Sparkles on cards (mouse only)", save: "Save the effects", reset: "Back to the original", def: "default",
     navs: { orb: ["Venus orb", "The veil with the golden orb (as before)"], curtain: ["Velvet curtain", "Two bordeaux curtains close and open again"], stars: ["Star shower", "Stars bursting from the Venus sign"], none: ["None", "Only the golden line at the top"] },
-    pointer: "Mouse pointer (computers only)", sky: "Animated sky background", curtainTitle: "Curtain: colour, symbol and logo", curtainColor: "Velvet colour", curtainMark: "Symbol in the middle", curtainLogo: "Logo instead of the symbol (optional)", upload: "Upload the logo", uploading: "Uploading…",
+    pointer: "Mouse pointer (computers only)", sky: "Animated sky background", opening: "Site opening and installed web app", curtainTitle: "Curtain: colour, symbol and logo", curtainColor: "Velvet colour", curtainMark: "Symbol in the middle", curtainLogo: "Logo instead of the symbol (optional)", upload: "Upload the logo", uploading: "Uploading…",
     pointers: { default: ["Normal", "The system arrow (as before)"], planet: ["Planet", "A ringed planet"], star: ["Star", "A golden star"], venus: ["Venus", "The ♀ sign"], moon: ["Moon", "A crescent moon"] },
     skies: { off: ["Off", "No background (as before)"], stars: ["Stars", "Stars twinkling softly behind the pages"], today: ["Today's sky", "Stars and the planets where they really are today"] },
     cursors: { off: ["Off", "No sparkles (as before)"], stars: ["Stars", "Small golden stars"], hearts: ["Hearts", "Hearts and stars"] } },
   pl: { title: "Efekty", lead: "Jak zmieniają się strony i co dzieje się, gdy mysz przesuwa się nad kartami. Domyślny jest wygląd początkowy.", nav: "Zmiana strony", cursor: "Iskry na kartach (tylko mysz)", save: "Zapisz efekty", reset: "Przywróć oryginał", def: "domyślne",
     navs: { orb: ["Kula Wenus", "Zasłona ze złotą kulą (jak dotąd)"], curtain: ["Aksamitna kurtyna", "Dwie bordowe kotary zasuwają się i rozsuwają"], stars: ["Deszcz gwiazd", "Gwiazdy wychodzące ze znaku Wenus"], none: ["Brak", "Tylko złota linia u góry"] },
-    pointer: "Wskaźnik myszy (tylko komputer)", sky: "Animowane tło nieba", curtainTitle: "Kurtyna: kolor, symbol i logo", curtainColor: "Kolor aksamitu", curtainMark: "Symbol na środku", curtainLogo: "Logo zamiast symbolu (opcjonalnie)", upload: "Wgraj logo", uploading: "Wgrywam…",
+    pointer: "Wskaźnik myszy (tylko komputer)", sky: "Animowane tło nieba", opening: "Otwarcie strony i zainstalowana aplikacja", curtainTitle: "Kurtyna: kolor, symbol i logo", curtainColor: "Kolor aksamitu", curtainMark: "Symbol na środku", curtainLogo: "Logo zamiast symbolu (opcjonalnie)", upload: "Wgraj logo", uploading: "Wgrywam…",
     pointers: { default: ["Zwykły", "Strzałka systemu (jak dotąd)"], planet: ["Planeta", "Planeta z pierścieniem"], star: ["Gwiazda", "Złota gwiazda"], venus: ["Wenus", "Znak ♀"], moon: ["Księżyc", "Sierp Księżyca"] },
     skies: { off: ["Wyłączone", "Bez tła (jak dotąd)"], stars: ["Gwiazdy", "Gwiazdy mrugające za stronami"], today: ["Niebo dziś", "Gwiazdy i planety tam, gdzie są dziś"] },
     cursors: { off: ["Wyłączone", "Bez iskier (jak dotąd)"], stars: ["Gwiazdy", "Małe złote gwiazdki"], hearts: ["Serca", "Serca i gwiazdy"] } },
@@ -180,6 +182,13 @@ export function ThemeManager({ initial }: { initial: SiteTheme }) {
         <div className="mt-6 flex flex-wrap gap-3">
           <button type="button" disabled={pending} className={btnPrimary} onClick={() => save(theme)}>{f.save}</button>
           <button type="button" disabled={pending} className={btnGhost} onClick={() => { const v = { ...theme, fx: FX_DEFAULT }; setTheme(v); save(v); }}>{f.reset}</button>
+        </div>
+      </Card>
+
+      <Card title={f.opening}>
+        <OpeningEditor kind="site" value={theme.opening ?? SITE_OPENING_DEFAULT} onChange={(v) => setTheme((x) => ({ ...x, opening: v }))} />
+        <div className="mt-6 flex flex-wrap gap-3">
+          <button type="button" disabled={pending} className={btnPrimary} onClick={() => save(theme)}>{f.save}</button>
         </div>
       </Card>
     </div>

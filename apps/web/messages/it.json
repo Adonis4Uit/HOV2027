@@ -4417,7 +4417,15 @@
       "manage": "Gestisci",
       "exit": "Esci"
     },
-    "moreLabel": "Altro"
+    "moreLabel": "Altro",
+    "install": {
+      "kicker": "Installa l'app",
+      "lead": "Sulla schermata Home, con la sua icona: si apre a tutto schermo, come una vera app.",
+      "cta": "Installa",
+      "ios": "Su iPhone: tocca Condividi (il quadrato con la freccia), poi «Aggiungi a schermata Home».",
+      "close": "Chiudi",
+      "later": "Non ora"
+    }
   },
   "Fitting": {
     "metaTitle": "Camerino 3D",

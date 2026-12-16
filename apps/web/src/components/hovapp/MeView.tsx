@@ -1,5 +1,6 @@
 "use client";
 import { TestReturn } from "@/components/admin/TestReturn";
+import { AppInstall } from "./AppInstall";
 import { useLocale, useTranslations } from "next-intl";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
@@ -32,6 +33,7 @@ export function MeView({ plans, readings, pay, moonSign }: { plans: WalletPlans;
   return (
     <div className="space-y-8">
       <TestReturn variant="card" app />
+      <AppInstall />
       <section className="rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,rgb(var(--app-tint)/.4),rgb(var(--app-deep)/.7))] p-6">
         <div className="flex items-center gap-4">
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--app-orb1),var(--app-orb2)_60%,var(--app-orb3))] font-display text-2xl text-[color:var(--app-glow)] shadow-[0_0_30px_rgb(var(--app-halo)/.5)]">{name[0]}</span>

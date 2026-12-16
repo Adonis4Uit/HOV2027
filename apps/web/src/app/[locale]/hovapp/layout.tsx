@@ -3,6 +3,8 @@ import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppShell } from "@/components/hovapp/AppShell";
+import { Opening } from "@/components/brand/Opening";
+import { ServiceWorker } from "@/components/layout/InstallApp";
 import { OracleProvider } from "@/components/matrix/OracleProvider";
 import { SiteUiProvider } from "@/components/ui/SiteUi";
 import { getOracle } from "@/lib/oracle";
@@ -16,13 +18,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "HovApp" });
   const { appBrand } = await getSettings();
   const title = say3(appBrand.title, locale) || `${t("metaTitle")} · House of Venus`;
-  const appName = say3(appBrand.name, locale) || "HOV APP";
+  const appName = say3(appBrand.opening.appName, locale) || "HOV Venus App";
   return {
     title,
     description: t("metaLead"),
     manifest: `/api/hovapp/manifest?l=${locale}`,
     appleWebApp: { capable: true, title: appName, statusBarStyle: "black-translucent" },
-    icons: appBrand.icon ? { apple: appBrand.icon, icon: appBrand.icon } : undefined,
+    // Its own icon (not the boutique's): the installed app is «HOV Venus App».
+    icons: appBrand.icon ? { apple: appBrand.icon, icon: appBrand.icon } : { apple: "/brand/hovapp-apple-180.png", icon: [{ url: "/brand/hovapp-192.png", sizes: "192x192", type: "image/png" }] },
   };
 }
 export const viewport: Viewport = { themeColor: "#0A0710" };
@@ -43,6 +46,10 @@ export default async function HovAppLayout({ children, params }: { children: Rea
   const [pickSkin, pickRev] = raw.split(".");
   const pick = pickSkin && Number(pickRev || 0) === settings.hovApp.skinRev ? pickSkin : null;
   return (
+    <>
+    <Opening cfg={settings.appBrand.opening} kind="app" locale={locale} />
+    <ServiceWorker />
+    <script dangerouslySetInnerHTML={{ __html: `addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__hovBip=e})` }} />
     <SiteUiProvider value={{ oauth: settings.authProviders, zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets: imgs.planets, media: uiMedia, features: settings.features }}>
       <OracleProvider value={oracle}>
         <NoticeProvider config={settings.notices}>
@@ -50,5 +57,6 @@ export default async function HovAppLayout({ children, params }: { children: Rea
         </NoticeProvider>
       </OracleProvider>
     </SiteUiProvider>
+    </>
   );
 }

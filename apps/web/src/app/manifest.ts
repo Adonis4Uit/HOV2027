@@ -1,11 +1,17 @@
 import type { MetadataRoute } from "next";
+import { getSettings } from "@/lib/settings";
+
+/** The name can change from Admin › Theme › Opening and installed app: refreshed every few minutes. */
+export const revalidate = 300;
 
 /** Installable web app: opens full screen like a native app, with shortcuts on a long press. */
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const n = (await getSettings()).siteTheme.opening.appName;
+  const name = n.en || n.pl || n.it || "House of Venus";
   return {
     id: "/",
-    name: "House of Venus",
-    short_name: "House of Venus",
+    name,
+    short_name: name,
     description: "Vintage & couture chosen by your Venus. Astrology, tarot, Destiny Matrix.",
     start_url: "/?source=app",
     scope: "/",

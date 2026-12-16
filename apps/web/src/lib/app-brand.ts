@@ -5,6 +5,7 @@
  * Every field can go back to the design's own value ("" or null) and the whole thing back to the default.
  * Client-safe: no server imports.
  */
+import { APP_OPENING_DEFAULT, normalizeOpening, type Opening } from "./opening";
 import { TAB_SETS, type TabSet } from "@/components/icons/TabIcons";
 import { APP_MATS, isSkin, type AppMat, type AppSkin } from "./app-skins";
 
@@ -112,6 +113,8 @@ export type AppBrand = {
   home: AppHomeBlock[];
   premium: boolean;
   stars: number;
+  /** Opening screen of the app and name/icon of the installed web app (lib/opening.ts). */
+  opening: Opening;
 };
 
 export const APP_TABS_DEFAULT: AppTab[] = APP_TAB_KEYS.map((key) => ({ key, on: true, label: { ...EMPTY }, icon: "", img: "" }));
@@ -120,7 +123,7 @@ export const APP_BRAND_DEFAULT: AppBrand = {
   design: "maison", display: "", body: "", dock: "", bg: "", header: "", icons: "", radius: null, labels: null, mat: "",
   name: { ...EMPTY }, sub: { ...EMPTY }, title: { ...EMPTY }, icon: "",
   colors: { accent: "", glow: "", ink: "", bg: "", panel: "" },
-  tabs: APP_TABS_DEFAULT, home: APP_HOME_DEFAULT, premium: true, stars: 1,
+  tabs: APP_TABS_DEFAULT, home: APP_HOME_DEFAULT, premium: true, stars: 1, opening: APP_OPENING_DEFAULT,
 };
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
@@ -163,6 +166,7 @@ export function normalizeAppBrand(v: unknown): AppBrand {
     name: l3(o.name), sub: l3(o.sub), title: l3(o.title), icon: url(o.icon),
     colors: { accent: col("accent"), glow: col("glow"), ink: col("ink"), bg: col("bg"), panel: col("panel") },
     tabs, home, premium: o.premium !== false, stars: Number.isFinite(stars) ? Math.max(0, Math.min(2, stars)) : 1,
+    opening: normalizeOpening(o.opening, APP_OPENING_DEFAULT),
   };
 }
 

@@ -4417,7 +4417,15 @@
       "manage": "Manage",
       "exit": "Exit"
     },
-    "moreLabel": "More"
+    "moreLabel": "More",
+    "install": {
+      "kicker": "Install the app",
+      "lead": "On your home screen, with its own icon: it opens full screen, like a real app.",
+      "cta": "Install",
+      "ios": "On iPhone: tap Share (the square with the arrow), then “Add to Home Screen”.",
+      "close": "Close",
+      "later": "Not now"
+    }
   },
   "Fitting": {
     "metaTitle": "3D fitting room",

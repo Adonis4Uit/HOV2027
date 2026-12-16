@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { useLocale, useTranslations } from "next-intl";
+import { AppInstall } from "./AppInstall";
 import type { CSSProperties } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon, type IconName } from "@/components/icons/Icon";
@@ -118,6 +119,7 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
       </main>
 
       <Dock tabs={tabs} dock={look.dock} labels={look.labels} iconSet={look.icons} active={active} label={label} name={t("name")} />
+      <AppInstall variant="sheet" />
     </div>
   );
 }

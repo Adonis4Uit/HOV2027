@@ -4417,7 +4417,15 @@
       "manage": "Zarządzaj",
       "exit": "Wyjdź"
     },
-    "moreLabel": "Więcej"
+    "moreLabel": "Więcej",
+    "install": {
+      "kicker": "Zainstaluj aplikację",
+      "lead": "Na ekranie głównym, z własną ikoną: otwiera się na pełnym ekranie, jak prawdziwa aplikacja.",
+      "cta": "Zainstaluj",
+      "ios": "Na iPhonie: dotknij Udostępnij (kwadrat ze strzałką), potem „Do ekranu początkowego”.",
+      "close": "Zamknij",
+      "later": "Nie teraz"
+    }
   },
   "Fitting": {
     "metaTitle": "Przymierzalnia 3D",

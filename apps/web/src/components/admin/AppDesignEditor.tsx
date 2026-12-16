@@ -15,6 +15,8 @@ import { APP_MATS, APP_SKINS, SKIN_SWATCH, type AppSkin } from "@/lib/app-skins"
 import { cn } from "@/lib/cn";
 import { DevicePreview } from "./DevicePreview";
 import { ImageUploader } from "./ImageUploader";
+import { OpeningEditor } from "./OpeningEditor";
+import { APP_OPENING_DEFAULT } from "@/lib/opening";
 import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card, inputClass, labelClass } from "./ui";
 
@@ -31,7 +33,7 @@ const T = {
     mix: "Mescola le skin", mixLead: "Prendi ogni parte da una skin diversa: per esempio i colori di Vetro artico e il menu di Studio. Vale per tutti quelli che usano l'app; «Come la skin» rimette la parte della skin scelta sopra.", mixColors: "Colori (per tutti, finché non li cambi)", mixMenu: "Menu come", mixHeader: "Testata come", mixBg: "Sfondo come", mixFonts: "Caratteri come", mixIcons: "Icone come", mixShape: "Angoli e nomi come", mixCards: "Schede come", mixMixed: "— misto —", mixAll: "Tutto come la skin scelta",
     mat: "Schede", mats: { std: "Luminose (classiche)", pro: "Pro: piatte e sobrie", glass: "Vetro satinato" },
     setNames: { house: "Della casa", classic: "Linea", celeste: "Celeste", deco: "Déco", solid: "Piene", orbit: "Orbite", duo: "Due toni", gold: "Gioielli d'oro", enamel: "Smalto celeste" },
-    on: "Sì", off: "No", brand: "Nome, titolo e icona dell'app", name: "Nome dell'app (logo)", sub: "Sottotitolo del logo", title: "Titolo nella scheda del browser", icon: "Icona dell'app installata (quadrata, 512 px)", iconHelp: "Vale per «Aggiungi a schermata Home». Vuoto: l'icona della casa.", empty: "Vuoto = testo predefinito",
+    on: "Sì", off: "No", brand: "Nome, titolo e icona dell'app", name: "Nome dell'app (logo)", sub: "Sottotitolo del logo", title: "Titolo nella scheda del browser", icon: "Icona dell'app installata (quadrata, 512 px)", iconHelp: "Vale per «Aggiungi a schermata Home». Vuoto: l'icona blu della HOV Venus App.", iconNow: "Icona in uso: quella della HOV Venus App (diversa da quella di House of Venus).", opening: "Apertura dell'app e app installata (HOV Venus App)", empty: "Vuoto = testo predefinito",
     colors: "Colori sopra la tavolozza", colorsLead: "Questi colori si posano sopra qualsiasi colorazione scelta dagli utenti. Vuoto = quelli della colorazione.",
     col: { accent: "Accento (oro)", glow: "Luce", ink: "Testo", bg: "Fondo", panel: "Pannelli" }, clear: "Togli",
     menu: "Menu in basso", menuLead: "Ordine, nomi, icone e visibilità delle voci. «Io» resta sempre visibile.", label: "Nome", iconPick: "Icona", iconDefault: "Quella della skin", upload: "Carica icona", uploading: "Carico…", visible: "Visibile",
@@ -48,7 +50,7 @@ const T = {
     mix: "Mix the skins", mixLead: "Take each part from a different skin: for example the colours of Arctic glass and the menu of Studio. It applies to everyone who uses the app; “As the skin” puts back the part of the skin chosen above.", mixColors: "Colours (for everyone, until you change them)", mixMenu: "Menu like", mixHeader: "Header like", mixBg: "Backdrop like", mixFonts: "Fonts like", mixIcons: "Icons like", mixShape: "Corners and names like", mixCards: "Cards like", mixMixed: "— mixed —", mixAll: "Everything as the chosen skin",
     mat: "Cards", mats: { std: "Glowing (classic)", pro: "Pro: flat and sober", glass: "Frosted glass" },
     setNames: { house: "The house's", classic: "Line", celeste: "Celestial", deco: "Deco", solid: "Solid", orbit: "Orbits", duo: "Two-tone", gold: "Gold charms", enamel: "Celestial enamel" },
-    on: "Yes", off: "No", brand: "App name, title and icon", name: "App name (logo)", sub: "Logo subtitle", title: "Browser tab title", icon: "Icon of the installed app (square, 512 px)", iconHelp: "Used for “Add to Home screen”. Empty: the house icon.", empty: "Empty = default text",
+    on: "Yes", off: "No", brand: "App name, title and icon", name: "App name (logo)", sub: "Logo subtitle", title: "Browser tab title", icon: "Icon of the installed app (square, 512 px)", iconHelp: "Used for “Add to Home screen”. Empty: the blue HOV Venus App icon.", iconNow: "Icon in use: the HOV Venus App one (different from House of Venus).", opening: "App opening and installed app (HOV Venus App)", empty: "Empty = default text",
     colors: "Colours over the palette", colorsLead: "These colours sit on top of whatever palette members choose. Empty = the palette's own.",
     col: { accent: "Accent (gold)", glow: "Light", ink: "Text", bg: "Background", panel: "Panels" }, clear: "Clear",
     menu: "Bottom menu", menuLead: "Order, names, icons and visibility of the items. “Me” always stays visible.", label: "Name", iconPick: "Icon", iconDefault: "The skin's", upload: "Upload icon", uploading: "Uploading…", visible: "Visible",
@@ -65,7 +67,7 @@ const T = {
     mix: "Mieszaj skórki", mixLead: "Weź każdą część z innej skórki: np. kolory Szkła arktycznego i menu Studia. Dotyczy wszystkich korzystających z aplikacji; „Jak skórka” przywraca część skórki wybranej wyżej.", mixColors: "Kolory (dla wszystkich, dopóki ich nie zmienisz)", mixMenu: "Menu jak", mixHeader: "Nagłówek jak", mixBg: "Tło jak", mixFonts: "Kroje jak", mixIcons: "Ikony jak", mixShape: "Narożniki i nazwy jak", mixCards: "Karty jak", mixMixed: "— mieszane —", mixAll: "Wszystko jak wybrana skórka",
     mat: "Karty", mats: { std: "Świetliste (klasyczne)", pro: "Pro: płaskie i stonowane", glass: "Matowe szkło" },
     setNames: { house: "Domu", classic: "Linia", celeste: "Niebiańskie", deco: "Deco", solid: "Pełne", orbit: "Orbity", duo: "Dwa tony", gold: "Złote zawieszki", enamel: "Niebiańska emalia" },
-    on: "Tak", off: "Nie", brand: "Nazwa, tytuł i ikona aplikacji", name: "Nazwa aplikacji (logo)", sub: "Podtytuł logo", title: "Tytuł karty przeglądarki", icon: "Ikona zainstalowanej aplikacji (kwadrat, 512 px)", iconHelp: "Dla „Dodaj do ekranu głównego”. Puste: ikona domu.", empty: "Puste = tekst domyślny",
+    on: "Tak", off: "Nie", brand: "Nazwa, tytuł i ikona aplikacji", name: "Nazwa aplikacji (logo)", sub: "Podtytuł logo", title: "Tytuł karty przeglądarki", icon: "Ikona zainstalowanej aplikacji (kwadrat, 512 px)", iconHelp: "Dla „Dodaj do ekranu głównego”. Puste: niebieska ikona HOV Venus App.", iconNow: "Używana ikona: HOV Venus App (inna niż House of Venus).", opening: "Otwarcie aplikacji i zainstalowana aplikacja (HOV Venus App)", empty: "Puste = tekst domyślny",
     colors: "Kolory nad paletą", colorsLead: "Te kolory kładą się na każdej palecie wybranej przez użytkowników. Puste = kolory palety.",
     col: { accent: "Akcent (złoto)", glow: "Światło", ink: "Tekst", bg: "Tło", panel: "Panele" }, clear: "Usuń",
     menu: "Menu na dole", menuLead: "Kolejność, nazwy, ikony i widoczność pozycji. „Ja” jest zawsze widoczne.", label: "Nazwa", iconPick: "Ikona", iconDefault: "Ze skórki", upload: "Wgraj ikonę", uploading: "Wgrywam…", visible: "Widoczne",
@@ -238,8 +240,19 @@ export function AppDesignEditor({ initial, defaultSkin, inApp = false, fontClass
             <div>
               <span className={labelClass}>{t.icon}</span>
               <ImageUploader value={b.icon ? [b.icon] : []} onChange={(v) => set({ icon: v[v.length - 1] ?? "" })} folder="hovapp" max={1} labels={{ ...up, help: t.iconHelp }} />
+              {!b.icon && (
+                <span className="mt-2 flex items-center gap-3 text-xs text-black/55 dark:text-white/55">
+                  <img src="/brand/hovapp-192.png" alt="" className="h-12 w-12 rounded-[0.9rem]" />
+                  {t.iconNow}
+                </span>
+              )}
             </div>
           </div>
+        </Card>
+
+        {/* Opening screen and the installed web app */}
+        <Card title={t.opening}>
+          <OpeningEditor kind="app" value={b.opening ?? APP_OPENING_DEFAULT} onChange={(v) => set({ opening: v })} />
         </Card>
 
         {/* Colours */}

@@ -1,3 +1,4 @@
+import { normalizeOpening, SITE_OPENING_DEFAULT, type Opening } from "./opening";
 /**
  * Site skins (Admin › Theme Site, settings key "site_theme"). A skin is a full set of colour tokens for the light and
  * the dark mode; the owner can then override any token. The tokens feed every themed surface of the site
@@ -84,8 +85,8 @@ export type SiteFx = {
 };
 export const FX_DEFAULT: SiteFx = { nav: "orb", cursor: "off", pointer: "default", sky: "off", curtainColor: "#5a0f22", curtainMark: "♀", curtainLogo: "" };
 
-export type SiteTheme = { skin: string; light: Partial<Palette>; dark: Partial<Palette>; mode: "light" | "dark"; fx: SiteFx };
-export const THEME_DEFAULT: SiteTheme = { skin: "venus", light: {}, dark: {}, mode: "light", fx: FX_DEFAULT };
+export type SiteTheme = { skin: string; light: Partial<Palette>; dark: Partial<Palette>; mode: "light" | "dark"; fx: SiteFx; /** Opening screen and installed web app (lib/opening.ts). */ opening: Opening };
+export const THEME_DEFAULT: SiteTheme = { skin: "venus", light: {}, dark: {}, mode: "light", fx: FX_DEFAULT, opening: SITE_OPENING_DEFAULT };
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const clean = (o: unknown): Partial<Palette> =>
@@ -103,7 +104,7 @@ export function normalizeTheme(v: unknown): SiteTheme {
     curtainMark: typeof f.curtainMark === "string" ? f.curtainMark.slice(0, 4) : FX_DEFAULT.curtainMark,
     curtainLogo: typeof f.curtainLogo === "string" && /^(https?:\/\/|\/)/.test(f.curtainLogo) ? f.curtainLogo : "",
   };
-  return { skin: SKINS.some((s) => s.id === o.skin) ? (o.skin as string) : "venus", light: clean(o.light), dark: clean(o.dark), mode: o.mode === "dark" ? "dark" : "light", fx };
+  return { skin: SKINS.some((s) => s.id === o.skin) ? (o.skin as string) : "venus", light: clean(o.light), dark: clean(o.dark), mode: o.mode === "dark" ? "dark" : "light", fx, opening: normalizeOpening(o.opening, SITE_OPENING_DEFAULT) };
 }
 
 /** The palettes actually worn: the skin, then the owner's overrides. */
