@@ -1,5 +1,8 @@
 # Deploy and hosting — House of Venus
 
+Italian version: [it/DEPLOY.md](it/DEPLOY.md). Step-by-step guide for working on the code yourself:
+[REPOSITORY-GUIDE.md](REPOSITORY-GUIDE.md).
+
 Everything needed to put the site online: on Hostinger (as today), by hand on Hostinger, or on any
 other server. Nothing secret is written here: secrets live only in Supabase and in the host's
 environment variables.
@@ -116,7 +119,8 @@ Important on a new host:
 - **Supabase Auth URLs**: Supabase › Authentication › URL Configuration: *Site URL* = the new domain,
   and add `https://<new-domain>/**` to the redirect allow-list (otherwise sign-in links and
   password reset fail).
-- `SITE_URL` is `https://houseofvenus.pl` in `src/lib/seo.ts`/sitemap: change it if the domain changes.
+- `SITE_URL` comes from `NEXT_PUBLIC_SITE_URL` (default `https://houseofvenus.pl`, `src/lib/site-url.ts`): set the
+  variable on the new host if the domain changes (it is read at build time, so rebuild after setting it).
 - The image optimizer (`/_next/image`) needs `sharp` (installed with Next). Keep `.next/cache`
   between restarts if you can: resized images are stored there.
 - Put a CDN in front if possible and purge it after each deploy.
@@ -131,6 +135,7 @@ overrides:
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | another Supabase project (build-time) |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | its publishable key (build-time) |
+| `NEXT_PUBLIC_SITE_URL` | the public address if it is not houseofvenus.pl (build-time) |
 | `PORT`, `HOSTNAME` | where `server.js` listens |
 
 Secrets are **never** in the repository or in the chat:
@@ -144,7 +149,8 @@ Secrets are **never** in the repository or in the chat:
 - Project `kwtphyuywrnlxulanqsd`, region eu-west-1, URL `https://kwtphyuywrnlxulanqsd.supabase.co`.
 - Migrations are applied with the Supabase connector (`apply_migration`), always **additive**.
 - Storage: public bucket `media` (staff upload), `social`, `avatars`.
-- Edge Functions: `hov-mail` (all e-mails via Resend), `hov-social` (social feed sync), `hov-import`.
+- Edge Functions: `hov-mail` (all e-mails via Resend), `hov-social` (social feed sync), `hov-import`, `hov-admin`
+  (test accounts). Deploy one with `supabase functions deploy <name>` (see REPOSITORY-GUIDE.md §5).
 - Cron (pg_cron): `hov-refresh-fx` (EUR rate from NBP, every 6 h), `hov-social-sync` (daily 05:17),
   `hov-keep-awake` (pings `/api/ping` every 4 min so the Node app never sleeps).
 - Auth providers: e-mail + password; Google / Facebook keys only inside Supabase.

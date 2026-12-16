@@ -1090,6 +1090,14 @@ site and app, test users, skins, prices in PLN/EUR. Supabase migrations of this 
   `hov-pay` to build), P24/PayU/Tpay, Furgonetka (recommended), InPost ShipX + Geowidget, Apaczka, Bliskapaczka,
   Sendcloud, Packeta, order life cycle and go-live checklist.
 
+### Guides in English and Italian (owner's request, 22:40)
+- `docs/README.md` index. `docs/REPOSITORY-GUIDE.md` (new): repo map, small edits on GitHub, local setup (Git, Node 22,
+  pnpm 10), run, check (tsc + `pnpm build:web`), publish, purge the CDN, revert, database and Edge Functions by hand
+  (Supabase CLI), new Hostinger site from GitHub with the exact build settings, archive upload, VPS/Docker/Vercel.
+- Italian: `docs/it/GUIDA-REPOSITORY.md`, `docs/it/DEPLOY.md`, `docs/it/PAGAMENTI-E-SPEDIZIONI.md`. Rule added to
+  CLAUDE.md: owner guides in both languages, update both.
+- DEPLOY.md: `NEXT_PUBLIC_SITE_URL` (from `src/lib/site-url.ts`), `hov-admin` listed.
+
 ### Next
 - Build when the owner has the accounts: `hov-pay` (Stripe Checkout + webhook), «Create label» with Furgonetka,
   InPost Geowidget at checkout, additive columns `payment_ref`, `label_url`, `carrier`, `shipment_id`.

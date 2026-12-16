@@ -1,0 +1,14 @@
+# Documentation / Documentazione
+
+| Guide | English | Italiano |
+| --- | --- | --- |
+| Working with the repository (change, check, publish, undo, move) — *Lavorare con la repository* | [REPOSITORY-GUIDE.md](REPOSITORY-GUIDE.md) | [it/GUIDA-REPOSITORY.md](it/GUIDA-REPOSITORY.md) |
+| Deploy and hosting (Hostinger, by hand, any server, Docker) — *Deploy e hosting* | [DEPLOY.md](DEPLOY.md) | [it/DEPLOY.md](it/DEPLOY.md) |
+| Payments and shipping (Stripe, P24, Furgonetka, InPost…) — *Pagamenti e spedizioni* | [PAYMENTS-AND-SHIPPING.md](PAYMENTS-AND-SHIPPING.md) | [it/PAGAMENTI-E-SPEDIZIONI.md](it/PAGAMENTI-E-SPEDIZIONI.md) |
+
+Technical references (English, for developers and Claude):
+
+* [PROJECT.md](PROJECT.md) — what exists and how it works.
+* [HANDOFF.md](HANDOFF.md) — what was done in every session and what comes next (newest at the bottom).
+* [ARCHITECTURE.md](ARCHITECTURE.md), [DATABASE.md](DATABASE.md), [ADMIN.md](ADMIN.md), [FEATURES.md](FEATURES.md),
+  [BRAND.md](BRAND.md), [emails/README.md](emails/README.md), [media/generated.md](media/generated.md).

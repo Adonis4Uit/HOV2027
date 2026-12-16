@@ -7,7 +7,9 @@ done and what comes next) before touching anything.
 1. **Documentation at the end of every session (mandatory).** Before the session ends, update
    `docs/HANDOFF.md` (done / in progress / next, with exact file paths, DB tables, job ids) and, if
    the architecture changed, `docs/PROJECT.md`. Commit and push them. Then write the user a final
-   summary message in Italian that another Claude account could continue from.
+   summary message in Italian that another Claude account could continue from. Guides written for the owner
+   (how-to, deploy, setup) exist in **English and Italian** (`docs/` and `docs/it/`, index `docs/README.md`):
+   keep both up to date.
 2. Reply to the owner in **Italian**. Every user-facing text on the site and in the dashboard
    exists in **three languages: Polish (default), English, Italian** — always all three.
 3. **Never commit secrets** (`.env`, tokens, service keys). Only the Supabase *publishable* key is in

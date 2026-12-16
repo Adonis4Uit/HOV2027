@@ -1,5 +1,7 @@
 # Payments and shipping — how to switch them on
 
+Italian version: [it/PAGAMENTI-E-SPEDIZIONI.md](it/PAGAMENTI-E-SPEDIZIONI.md).
+
 Written 16 Dec 2026. This guide explains how money and parcels move once the shop goes live. It covers what works
 today, which providers to connect, where every key goes, and how a paid or shipped order reaches the database, the
 customer's e-mails, the account page, the HOV APP and the admin panel.
