@@ -3,16 +3,18 @@ import type { IconName } from "@/components/icons/Icon";
 /** Navigation and footer, editable in the dashboard (Site editor). Labels fall back to the site texts. */
 export type L = "pl" | "en" | "it";
 export type Label = Partial<Record<L, string>>;
-export type NavItem = { href: string; key?: string; label?: Label; icon?: IconName; visible: boolean; shopOnly?: boolean };
+/** `children`: a sub-menu that opens under the entry (on hover on a computer, listed beneath it on a phone). */
+export type NavItem = { href: string; key?: string; label?: Label; icon?: IconName; visible: boolean; shopOnly?: boolean; children?: NavItem[] };
 export type FooterCol = { key?: string; title?: Label; links: NavItem[]; visible: boolean; shopOnly?: boolean };
 export type PaymentMethod = { name: string; image?: string; visible: boolean };
 
 export const NAV_DEFAULT: NavItem[] = [
   { href: "/shop", key: "shop", icon: "shop", visible: true, shopOnly: true },
   { href: "/venus", key: "venus", icon: "venus", visible: true },
-  { href: "/astrology", key: "astrology", icon: "star", visible: true },
-  { href: "/numerology", key: "numerology", icon: "numerology", visible: true },
-  { href: "/matrix", key: "matrix", icon: "matrix", visible: true },
+  { href: "/astrology", key: "astrology", icon: "star", visible: true, children: [
+    { href: "/numerology", key: "numerology", icon: "numerology", visible: true },
+    { href: "/matrix", key: "matrix", icon: "matrix", visible: true },
+  ] },
   { href: "/extra", key: "extra", icon: "plus", visible: true },
   { href: "/drops", key: "drops", icon: "drops", visible: true, shopOnly: true },
   { href: "/atelier", key: "atelier", icon: "atelier", visible: true },

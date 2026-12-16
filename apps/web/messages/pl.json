@@ -3710,6 +3710,14 @@
       "still": "Bez ruchu",
       "idle": "Oddech",
       "catwalk": "Wybieg"
+    },
+    "focus": "Zbliżenie",
+    "focuses": {
+      "full": "Cała sylwetka",
+      "head": "Twarz i kapelusz",
+      "top": "Biust",
+      "waist": "Talia",
+      "shoes": "Buty"
     }
   },
   "Extra": {

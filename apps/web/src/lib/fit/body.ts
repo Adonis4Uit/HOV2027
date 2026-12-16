@@ -266,10 +266,9 @@ export function readBody(src: ArrayLike<number>, idx: ArrayLike<number> | null, 
   for (let i = 0; i < hull.rows; i++) hull.r.set(convexRing(hull.r.subarray(i * hull.cols, (i + 1) * hull.cols), hull.cols), i * hull.cols);
   { const t = new Float32Array(hull.r.length); for (let p = 0; p < 2; p++) { for (let i = 0; i < hull.rows; i++) for (let j = 0; j < hull.cols; j++) t[i * hull.cols + j] = (hull.r[Math.max(0, i - 1) * hull.cols + j]! + 2 * hull.r[i * hull.cols + j]! + hull.r[Math.min(hull.rows - 1, i + 1) * hull.cols + j]!) / 4; hull.r.set(t); } }
   const legs: [Rings, Rings] = [rings(0, crotch + 0.02, 40, (s) => sp[s] === 4 || (sp[s] === 0 && sx[s]! > 0.012 * H && sy[s]! < crotch + 0.03), false), rings(0, crotch + 0.02, 40, (s) => sp[s] === 5 || (sp[s] === 0 && sx[s]! < -0.012 * H && sy[s]! < crotch + 0.03), false)];
-  // The ankle: where the leg is thinnest above the foot.
-  const meanR = (R: Rings, i: number) => { let a = 0; for (let j = 0; j < R.cols; j++) a += R.r[i * R.cols + j]!; return a / R.cols; };
-  let ankle = 0.045 * H;
-  { let bv = Infinity; for (let i = Math.round((0.035 * H) / DY); i <= Math.round((0.075 * H) / DY); i++) { const v = Math.min(meanR(legs[0], i), meanR(legs[1], i)); if (v < bv) { bv = v; ankle = i * DY; } } }
+  // The ankle joint. The leg is thinnest a hand above it, which is no use as a landmark (hems would sit at mid-shin and
+  // the foot would hinge there), so the joint is placed by proportion: 3.9% of the height, where the ankle bones are.
+  const ankle = 0.039 * H;
   const knee = crotch * 0.6;
 
   // The arms: an axis through each, then rings along it.

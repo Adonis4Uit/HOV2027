@@ -18,7 +18,7 @@ const SPEC: Record<Fabric, Spec> = {
   herringbone: { rough: 0.97, sheen: 0.45, weave: "herring", tile: 0.06, bump: 0.95, fleck: 0.1 },
   denim: { rough: 0.82, sheen: 0.2, weave: "twill", tile: 0.045, bump: 0.8, fleck: 0.16 },
   knit: { rough: 0.95, sheen: 0.5, sheenRough: 0.7, weave: "knit", tile: 0.06, bump: 1.1 },
-  leather: { rough: 0.46, coat: 0.35, coatRough: 0.4, weave: "grain", tile: 0.09, bump: 0.55 },
+  leather: { rough: 0.42, coat: 0.4, coatRough: 0.35, weave: "grain", tile: 0.035, bump: 0.12 },
   patent: { rough: 0.12, coat: 1, coatRough: 0.04, weave: "none", tile: 0.1, bump: 0 },
   chiffon: { rough: 0.6, sheen: 0.5, weave: "plain", tile: 0.025, bump: 0.3, opacity: 0.58 },
   sequin: { rough: 0.22, metal: 0.85, weave: "sequin", tile: 0.045, bump: 1.4 },

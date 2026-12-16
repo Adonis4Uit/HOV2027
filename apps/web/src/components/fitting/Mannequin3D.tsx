@@ -53,6 +53,8 @@ const CLOTH: Record<GarmentFinish, { rough: number; sheen: number; clear: number
   leather: { rough: 0.42, sheen: 0, clear: 0.45 },
 };
 
+export const FOCUSES = ["full", "head", "top", "waist", "shoes"] as const;
+export type MannequinFocus = (typeof FOCUSES)[number];
 export type MannequinApi = {
   setPose: (p: MannequinPose) => void;
   /** Fetch the photographed body for a gender (once); false when it cannot be read. */
@@ -65,6 +67,8 @@ export type MannequinApi = {
   reset: () => void;
   view: (v: "front" | "side" | "back") => void;
   setAuto: (v: boolean) => void;
+  /** A close-up: the whole figure, or the camera brought to the face, the bust, the waist or the shoes. */
+  focus: (where: MannequinFocus) => void;
   /** The figure as it is now, as a PNG data URL with a transparent background. */
   snapshot: () => string;
 };
@@ -914,6 +918,15 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", sc
         },
         setAuto: (v) => {
           auto = v;
+        },
+        focus: (where) => {
+          const f = ({ full: [1, 0], head: [0.3, 0.4], top: [0.42, 0.2], waist: [0.42, -0.02], shoes: [0.26, -0.47] } as const)[where] ?? [1, 0];
+          zoomK = f[0];
+          panX = 0;
+          panY = bodyH * f[1];
+          clampPan();
+          frame();
+          lastTouch = performance.now();
         },
         snapshot: () => {
           renderer.render(scene, camera);

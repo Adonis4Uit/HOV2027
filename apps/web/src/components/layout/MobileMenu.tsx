@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Icon, type IconName } from "@/components/icons/Icon";
@@ -15,7 +15,7 @@ import { InstallApp } from "./InstallApp";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
-type Item = { href: string; label: string; icon?: IconName };
+type Item = { href: string; label: string; icon?: IconName; children?: Item[] };
 
 /**
  * Full-screen menu for small screens. It is portalled to <body>: the header has a
@@ -66,7 +66,7 @@ export function MobileMenu({
         aria-expanded={open}
         aria-controls="hov-mobile-menu"
         aria-label={open ? closeLabel : label}
-        className="-ml-2 flex h-11 w-11 flex-col items-center justify-center gap-[5px] lg:hidden"
+        className="-ml-2 flex h-11 w-11 flex-col items-center justify-center gap-[5px] xl:hidden"
       >
         <span className={cn("h-px w-5 bg-ink transition-transform duration-500", open && "translate-y-[3px] rotate-45")} />
         <span className={cn("h-px w-5 bg-ink transition-transform duration-500", open && "-translate-y-[3px] -rotate-45")} />
@@ -81,7 +81,7 @@ export function MobileMenu({
             aria-label={label}
             data-lenis-prevent
             className={cn(
-              "fixed inset-x-0 top-[var(--hov-header-h)] bottom-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-bg text-ink transition-[opacity,visibility] duration-500 lg:hidden",
+              "fixed inset-x-0 top-[var(--hov-header-h)] bottom-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-bg text-ink transition-[opacity,visibility] duration-500 xl:hidden",
               open ? "visible opacity-100" : "invisible opacity-0",
             )}
           >
@@ -98,8 +98,8 @@ export function MobileMenu({
             </button>
             <nav className="flex flex-col px-6 pt-2">
               {items.map((it, i) => (
+                <Fragment key={it.href}>
                 <Link
-                  key={it.href}
                   href={it.href}
                   onClick={() => setOpen(false)}
                   style={{ transitionDelay: open ? `${80 + i * 55}ms` : "0ms" }}
@@ -114,6 +114,21 @@ export function MobileMenu({
                   <span className="font-display text-[34px] leading-none group-active:italic">{it.label}</span>
                   <span className="ml-auto self-center font-mono text-[10px] tracking-[0.2em] text-muted">{NUMERALS[i]}</span>
                 </Link>
+                {/* Its sub-menu, listed under it. */}
+                {it.children?.map((c) => (
+                  <Link
+                    key={c.href}
+                    href={c.href}
+                    onClick={() => setOpen(false)}
+                    style={{ transitionDelay: open ? `${110 + i * 55}ms` : "0ms" }}
+                    className={cn("group flex items-center gap-4 border-b border-hairline py-3 pl-[3.9rem] transition-[opacity,transform] duration-700 ease-[var(--hov-ease)]", open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0")}
+                  >
+                    <span className="text-gold">{c.icon ? <Icon name={c.icon} className="h-[18px] w-[18px]" /> : "·"}</span>
+                    <span className="font-display text-[23px] leading-none text-ink/85 group-active:italic">{c.label}</span>
+                    <Icon name="arrow" className="ml-auto h-3.5 w-3.5 text-muted" />
+                  </Link>
+                ))}
+                </Fragment>
               ))}
             </nav>
 

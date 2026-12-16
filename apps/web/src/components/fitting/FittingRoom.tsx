@@ -12,7 +12,7 @@ import { readLook } from "@/lib/look";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { PALETTES } from "@/lib/style";
 import { gname, MANNEQUIN_PHOTO, type Garment, type Views } from "@/lib/tryon";
-import { FINISHES, Mannequin3D, MANNEQUIN_STYLES, POSES, type Gender, type MannequinApi, type MannequinFinish, type MannequinPose, type MannequinStyle } from "./Mannequin3D";
+import { FINISHES, FOCUSES, Mannequin3D, MANNEQUIN_STYLES, POSES, type Gender, type MannequinApi, type MannequinFinish, type MannequinPose, type MannequinStyle } from "./Mannequin3D";
 import { FIT_MOTIONS, type FitMotion } from "./engine";
 import { PieceSheet } from "./PieceSheet";
 import { composeLook, deliver } from "./snapshot";
@@ -368,6 +368,12 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
           <div className="mt-3 flex flex-wrap gap-2">
             {POSES.map((p) => (
               <button key={p} type="button" onClick={() => { setPose(p); setMode("3d"); }} aria-pressed={pose === p} className={cn(chip, pose === p ? "border-ink bg-ink text-bg" : "border-hairline text-muted hover:text-ink")}>{t(`poses.${p}`)}</button>
+            ))}
+          </div>
+          <p className="mt-5 text-[10px] tracking-[0.28em] text-muted uppercase">{t("focus")}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {FOCUSES.map((f) => (
+              <button key={f} type="button" onClick={() => { setMode("3d"); mq.current?.focus(f); }} className={cn(chip, "border-hairline text-muted hover:text-ink")}>{t(`focuses.${f}`)}</button>
             ))}
           </div>
           {sculpt === "scan" && (

@@ -62,7 +62,7 @@ export function SiteEditor({
 
         {tab === "nav" && (
           <>
-            <ItemsEditor title={t.main} items={initial.nav} fallback={NAV_DEFAULT} defaults={defaults.nav} d={d} pending={pending} onSave={(v) => save("nav", v)} withIcon />
+            <ItemsEditor title={t.main} items={initial.nav} fallback={NAV_DEFAULT} defaults={defaults.nav} d={d} pending={pending} onSave={(v) => save("nav", v)} withIcon nested locale={locale} />
             <ItemsEditor title={t.extra} items={initial.navExtra} fallback={NAV_EXTRA_DEFAULT} defaults={defaults.nav} d={d} pending={pending} onSave={(v) => save("nav_extra", v)} withIcon />
           </>
         )}
@@ -160,18 +160,36 @@ function ItemFields({ item, set, defaults, d, withIcon }: { item: NavItem; set: 
   );
 }
 
-function ItemsEditor({ title, items: init, fallback, defaults, d, pending, onSave, withIcon }: { title: string; items: NavItem[]; fallback: NavItem[]; defaults: Record<string, Record<L, string>>; d: AdminDict; pending: boolean; onSave: (v: NavItem[]) => void; withIcon?: boolean }) {
-  const t = d.siteEd;
+const SUB = {
+  it: { add: "Aggiungi una sottovoce", title: "Sottomenu", hint: "Le sottovoci si aprono sotto la voce quando ci passi sopra col mouse (computer) e compaiono elencate sotto di essa (telefono)." },
+  en: { add: "Add a sub-entry", title: "Sub-menu", hint: "Sub-entries open under the entry on hover (computer) and are listed beneath it (phone)." },
+  pl: { add: "Dodaj podpozycję", title: "Podmenu", hint: "Podpozycje otwierają się pod pozycją po najechaniu myszą (komputer) i są wymienione pod nią (telefon)." },
+} as const;
+
+function ItemsEditor({ title, items: init, fallback, defaults, d, pending, onSave, withIcon, nested, locale }: { title: string; items: NavItem[]; fallback: NavItem[]; defaults: Record<string, Record<L, string>>; d: AdminDict; pending: boolean; onSave: (v: NavItem[]) => void; withIcon?: boolean; /** Entries may hold a sub-menu. */ nested?: boolean; locale?: string }) {
+  const t = d.siteEd, ts = SUB[(locale ?? "en") as keyof typeof SUB] ?? SUB.en;
   const [items, setItems] = useState(init);
+  const setKids = (i: number, kids: NavItem[]) => setItems(items.map((x, k) => (k === i ? { ...x, children: kids.length ? kids : undefined } : x)));
   return (
     <Card title={title}>
       <div className="space-y-2">
         {items.map((it, i) => (
           <Row key={i} first={i === 0} last={i === items.length - 1} onUp={() => setItems(move(items, i, i - 1))} onDown={() => setItems(move(items, i, i + 1))} onRemove={() => setItems(items.filter((_, k) => k !== i))}>
             <ItemFields item={it} set={(v) => setItems(items.map((x, k) => (k === i ? v : x)))} defaults={defaults} d={d} withIcon={withIcon} />
+            {nested && (
+              <div className="mt-3 space-y-2 border-l-2 border-[#B08D57]/40 pl-3">
+                {(it.children ?? []).length > 0 && <p className="text-[10px] font-semibold tracking-[0.16em] text-black/45 uppercase dark:text-white/45">{ts.title}</p>}
+                {(it.children ?? []).map((c, j, all) => (
+                  <Row key={j} first={j === 0} last={j === all.length - 1} onUp={() => setKids(i, move(all, j, j - 1))} onDown={() => setKids(i, move(all, j, j + 1))} onRemove={() => setKids(i, all.filter((_, k) => k !== j))}>
+                    <ItemFields item={c} set={(v) => setKids(i, all.map((x, k) => (k === j ? v : x)))} defaults={defaults} d={d} withIcon={withIcon} />
+                  </Row>
+                ))}
+                <button type="button" onClick={() => setKids(i, [...(it.children ?? []), { href: "/", label: {}, visible: true }])} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-dashed border-black/20 px-3 text-xs text-black/60 hover:border-black/40 hover:text-black dark:border-white/20 dark:text-white/60"><Icon name="plus" className="h-3.5 w-3.5" /> {ts.add}</button>
+              </div>
+            )}
           </Row>
         ))}
-        <p className="text-[11px] text-black/45 dark:text-white/45">{t.defaultHint} · {t.hrefHelp}</p>
+        <p className="text-[11px] text-black/45 dark:text-white/45">{t.defaultHint} · {t.hrefHelp}{nested ? ` · ${ts.hint}` : ""}</p>
         <div className="flex flex-wrap gap-2 pt-2">
           <button type="button" onClick={() => setItems([...items, { href: "/", label: {}, visible: true }])} className={btnGhost}><Icon name="plus" className="h-4 w-4" /> {t.addItem}</button>
           <button type="button" disabled={pending} onClick={() => onSave(items)} className={btnPrimary}><Icon name="check" className="h-4 w-4" /> {d.common.save}</button>

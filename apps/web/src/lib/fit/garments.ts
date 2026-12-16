@@ -70,6 +70,7 @@ function disc(P: Piece, c: Vec3, n: Vec3, r: number, part: number, thick = 0.003
 }
 
 type TrunkOpts = { top: number; hem: number; ease: number; drape?: number; hangFrom?: number; flare?: number; flareFrom?: number; structure?: number; /** A front opening: a V from `bottom` up to the top, `half` metres wide at the neck, lapped below. */ open?: { bottom: number; half: number; overlap: number } | null; dipFront?: number; dipBack?: number; armhole?: boolean; taper?: number;
+  /** Over this many metres above the hem the shell draws in under what is worn over its edge (trouser legs over the seat). */ tuck?: number;
   /** A bare neckline: the cloth rises over the bust to `peak` where a strap would hold it (at `x` from the centre), sits at `centre` between, and runs under the arms at `side`. `top` must be the highest of them. */
   cups?: { peak: number; centre: number; side: number; x: number } | null };
 export type Outer = (y: number, th: number) => number;
@@ -141,6 +142,7 @@ function trunk(m: BodyMap, o: TrunkOpts): { piece: Piece; outer: Outer } {
       y = topY + (o.hem - topY) * s;
     }
     let r = own(y, th) - (turn ? 0.004 : 0);
+    if (o.tuck) r = Math.max(reach(y, th) + 0.001, r - 0.012 * S(o.hem + o.tuck, o.hem, y));
     if (op && th > TAU) r += 0.005; // the front that laps over the other
     const [cx, cz] = axis(y);
     let x = cx + r * Math.sin(th);
@@ -165,7 +167,8 @@ function sleeve(m: BodyMap, s: 0 | 1, o: { t1: number; ease: number; loose?: num
   const at = (f: Float32Array, t: number) => { const x = Math.min(K - 1, Math.max(0, (t / Math.max(1e-6, o.t1)) * (K - 1))), i0 = Math.floor(x), i1 = Math.min(K - 1, i0 + 1); return f[i0]! * (1 - (x - i0)) + f[i1]! * (x - i0); };
   grid(P, nR + 1, N + 1, (i, j) => {
     const turn = i === nR, t = (o.t1 * Math.min(i, nR - 1)) / (nR - 1), th = (j / N) * TAU;
-    const follow = armR(A, Math.max(0.1, t), th) + o.ease, tube = at(wide, t) + o.ease * 0.6 + loose * 0.012, round = 0.55 + 0.45 * loose;
+    // At the head of the sleeve the cloth follows the shoulder (no step where it meets the body of the garment).
+    const follow = armR(A, Math.max(0.1, t), th) + o.ease, tube = at(wide, t) + o.ease * 0.6 + loose * 0.012, round = (0.55 + 0.45 * loose) * (0.25 + 0.75 * S(0.03, 0.2, t));
     let r = Math.max(armR(A, Math.max(0.06, t), th) + 0.003, follow + (Math.max(tube, at(mean, t) + o.ease) - follow) * round);
     r += (o.bell ?? 0) * S(0.4, 1, t / o.t1);
     const p = armPoint(A, t - (turn ? 0.004 / A.len : 0), th, r - (turn ? 0.004 : 0));
@@ -248,7 +251,7 @@ export function cutGarment(m: BodyMap, category: Category, shape: string | null 
 
   if (category === "trousers") {
     const hem = c.leg === "shorts" ? m.crotch - 0.11 * H : c.length === "knee" ? m.knee - 0.01 * H : c.length === "midi" || c.length === "crop" ? m.ankle + 0.1 * H : m.ankle + 0.012 * H;
-    const hips = trunk(m, { top: m.waist + 0.03 * H, hem: m.crotch - 0.012 * H, ease, structure: 0.5 });
+    const hips = trunk(m, { top: m.waist + 0.03 * H, hem: m.crotch - 0.012 * H, ease, structure: 0.5, tuck: 0.05 * H });
     const pieces = [hips.piece];
     for (const s of [0, 1] as const) pieces.push(legTube(m, s, { top: m.crotch + 0.03 * H, hem, ease: ease + 0.002, cut: c.leg }));
     return { pieces, outer: hips.outer };
@@ -335,9 +338,9 @@ export function cutGarment(m: BodyMap, category: Category, shape: string | null 
     const heels = shape === "heels", boots = shape === "boots", pitch = heels ? 0.4 : 0, sole = heels ? 0 : 0.014, k = H / 1.76, pieces: Piece[] = [];
     let lift = sole;
     for (const s of [0, 1] as const) {
-      const F = m.feet[s], bone = RIGID + (s ? 15 : 12), upper = piece(), M = 22, ex = heels ? 3 : 2, e = 0.0035;
+      const F = m.feet[s], bone = RIGID + (s ? 15 : 12), upper = piece(), M = 22, ex = heels ? 4 : 3, e = 0.0035;
       const at = (i: number, th: number, add: number): [number, number, number] => {
-        const ii = Math.min(F.rows - 1, i), over = Math.max(0, i - (F.rows - 1)), sc = over ? [0.72, 0.42, 0.12][over - 1]! : 1;
+        const ii = Math.min(F.rows - 1, i), over = Math.max(0, i - (F.rows - 1)), sc = over ? (heels ? [0.72, 0.42, 0.14, 0] : [0.8, 0.5, 0])[over - 1]! : 1; // the toe closes to a point
         let fc = ((th / TAU) % 1) * F.cols; if (fc < 0) fc += F.cols;
         const j0 = Math.floor(fc) % F.cols, j1 = (j0 + 1) % F.cols, b = fc - Math.floor(fc);
         const r = (F.r[ii * F.cols + j0]! * (1 - b) + F.r[ii * F.cols + j1]! * b) * sc + add;
@@ -346,7 +349,7 @@ export function cutGarment(m: BodyMap, category: Category, shape: string | null 
       };
       // How high the shoe comes at each point of its length: low over the instep of a pump, closed on a lace-up.
       const bone0 = Math.min(m.ankle, 0.042 * H);
-      const topline = (u: number) => (heels ? (u < 0.22 ? 0.058 : u < 0.6 ? 0.03 + 0.02 * S(0.6, 0.3, u) : 0.2) * k : bone0 - 0.004);
+      const topline = (u: number) => (heels ? (u < 0.22 ? 0.05 : u < 0.6 ? 0.026 + 0.018 * S(0.6, 0.3, u) : 0.2) * k : bone0 - 0.004);
       // How far round each section the upper goes, heel to toe, evened out so the edge is one clean line.
       const reach = new Float32Array(F.rows + ex);
       for (let i = 0; i < reach.length; i++) {
@@ -363,7 +366,7 @@ export function cutGarment(m: BodyMap, category: Category, shape: string | null 
       pieces.push(upper);
       const J: Vec3 = [ringC(m.legs[s], m.ankle)[0], m.ankle + 0.012 * H, ringC(m.legs[s], m.ankle)[1]];
       if (heels) {
-        const zt = F.z0 + (F.rows - 1 + 2.4) * F.dz;
+        const zt = F.z0 + (F.rows - 1 + 4.4) * F.dz;
         lift = Math.max(lift, (zt - J[2]) * Math.sin(pitch) - J[1] * (1 - Math.cos(pitch)));
         const hb: Vec3 = [F.cx[2]!, 0.004, F.z0 + 0.02 * k];
         const hy = J[1] + (hb[1] - J[1]) * Math.cos(pitch) - (hb[2] - J[2]) * Math.sin(pitch) + lift;

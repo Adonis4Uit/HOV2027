@@ -3710,6 +3710,14 @@
       "still": "Fermo",
       "idle": "Respiro",
       "catwalk": "Passerella"
+    },
+    "focus": "Primo piano",
+    "focuses": {
+      "full": "Figura intera",
+      "head": "Viso e cappello",
+      "top": "Busto",
+      "waist": "Vita",
+      "shoes": "Scarpe"
     }
   },
   "Extra": {

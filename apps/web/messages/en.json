@@ -3710,6 +3710,14 @@
       "still": "Still",
       "idle": "Breathing",
       "catwalk": "Catwalk"
+    },
+    "focus": "Close-up",
+    "focuses": {
+      "full": "Whole figure",
+      "head": "Face and hat",
+      "top": "Bust",
+      "waist": "Waist",
+      "shoes": "Shoes"
     }
   },
   "Extra": {

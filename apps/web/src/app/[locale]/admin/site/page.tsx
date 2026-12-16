@@ -21,7 +21,7 @@ export default async function AdminSite({ params }: { params: Promise<{ locale: 
   for (const l of langs) {
     const tn = await getTranslations({ locale: l, namespace: "Nav" });
     const tf = await getTranslations({ locale: l, namespace: "Footer" });
-    for (const it of [...NAV_DEFAULT, ...NAV_EXTRA_DEFAULT]) if (it.key) (nav[it.key] ??= {} as Record<L, string>)[l] = tn(it.key as Parameters<typeof tn>[0]);
+    for (const it of [...NAV_DEFAULT, ...NAV_DEFAULT.flatMap((x) => x.children ?? []), ...NAV_EXTRA_DEFAULT]) if (it.key) (nav[it.key] ??= {} as Record<L, string>)[l] = tn(it.key as Parameters<typeof tn>[0]);
     for (const c of FOOTER_DEFAULT) {
       if (c.key) (footer[c.key] ??= {} as Record<L, string>)[l] = tf(c.key as Parameters<typeof tf>[0]);
       for (const x of c.links) if (x.key) (footer[x.key] ??= {} as Record<L, string>)[l] = tf(x.key as Parameters<typeof tf>[0]);
