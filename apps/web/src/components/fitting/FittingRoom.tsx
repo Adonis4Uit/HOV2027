@@ -124,11 +124,29 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
   const focused = wear.find((g) => g.slug === focus) ?? [...wear].reverse().find((g) => g.renders?.[gender]?.front) ?? wear[wear.length - 1] ?? null;
   const shots: Views | undefined = focused?.renders?.[gender];
   const frames = VIEWS.map((k) => [k, shots?.[k]] as const).filter((x): x is readonly ["front" | "side" | "back", string] => !!x[1]);
-  const canPhoto = frames.length > 0;
+  // Photo: a studio still of the whole look (every piece, accessories too), taken from the same figure, so it is
+  // always there. Where a piece has its own editorial pictures, those can be seen as well.
+  const hasEditorial = frames.length > 0;
+  const [photoKind, setPhotoKind] = useState<"studio" | "editorial">("studio");
+  const [stills, setStills] = useState<Record<"front" | "side" | "back", string> | null>(null);
+  const editorial = photoKind === "editorial" && hasEditorial;
   useEffect(() => {
-    if (mode === "photo" && !canPhoto) setMode("3d");
+    if (photoKind === "editorial" && !hasEditorial) setPhotoKind("studio");
     setView(0);
-  }, [canPhoto, focused?.slug, mode]);
+  }, [hasEditorial, photoKind, focused?.slug, mode]);
+  useEffect(() => {
+    if (mode !== "photo" || editorial) return;
+    setStills(null);
+    const id = window.setTimeout(() => { try { setStills(mq.current?.studio() ?? null); } catch { setStills(null); } }, 650);
+    return () => window.clearTimeout(id);
+  }, [mode, editorial, wear, gender, finish, pose, sculpt]);
+  // Looking closely at a photo: zoom with two fingers, the wheel, a double tap or the buttons; drag to move when zoomed.
+  const [pz, setPz] = useState({ z: 1, x: 0, y: 0 });
+  const touch = useRef<{ pts: Map<number, [number, number]>; d0: number; z0: number }>({ pts: new Map(), d0: 0, z0: 1 });
+  const zoomTo = (z: number) => setPz((p) => { const n = Math.min(5, Math.max(1, z)); return n === 1 ? { z: 1, x: 0, y: 0 } : { z: n, x: p.x * (n / p.z), y: p.y * (n / p.z) }; });
+  useEffect(() => setPz({ z: 1, x: 0, y: 0 }), [mode, view, photoKind]);
+  const pics: (readonly ["front" | "side" | "back", string])[] = editorial ? frames : stills ? VIEWS.map((k) => [k, stills[k]] as const).filter((x) => !!x[1]) : [];
+  const canPhoto = true;
   const look = useMemo(() => readLook(wear), [wear]);
   const top = look.signs[0] as Sign | undefined;
   const myVenus = (chart?.venus.sign ?? null) as Sign | null;
@@ -200,7 +218,7 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
   };
 
   const drag = useRef<number | null>(null);
-  const turn = (d: number) => setView((x) => (x + d + frames.length) % frames.length);
+  const turn = (d: number) => setView((x) => (x + d + Math.max(1, pics.length)) % Math.max(1, pics.length));
   const chip = "rounded-full border px-4 py-2 text-[10px] tracking-[0.2em] uppercase transition-colors";
   const round = "flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/45 backdrop-blur transition-colors hover:border-[#C9A46A]";
   return (
@@ -224,30 +242,68 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
           />
           {mode === "photo" && canPhoto && (
             <div
-              className="absolute inset-0 animate-[hov-fade-in_.5s_both] cursor-ew-resize touch-pan-y bg-[#EFE9DF]"
-              onPointerDown={(e) => (drag.current = e.clientX)}
+              className={cn("absolute inset-0 animate-[hov-fade-in_.5s_both] cursor-ew-resize touch-pan-y", editorial ? "bg-[#EFE9DF]" : "bg-[radial-gradient(120%_85%_at_50%_28%,#F7F2E9_0%,#EAE2D3_55%,#D9CFBD_100%)]")}
+              style={{ touchAction: pz.z > 1 ? "none" : "pan-y" }}
+              onWheel={(e) => zoomTo(pz.z * (e.deltaY < 0 ? 1.18 : 0.85))}
+              onDoubleClick={() => zoomTo(pz.z > 1 ? 1 : 2.6)}
+              onPointerDown={(e) => {
+                const t = touch.current;
+                t.pts.set(e.pointerId, [e.clientX, e.clientY]);
+                if (t.pts.size === 2) { const [a, b] = [...t.pts.values()]; t.d0 = Math.hypot(a![0] - b![0], a![1] - b![1]) || 1; t.z0 = pz.z; drag.current = null; }
+                else drag.current = e.clientX;
+              }}
+              onPointerMove={(e) => {
+                const t = touch.current, prev = t.pts.get(e.pointerId);
+                if (!prev) return;
+                t.pts.set(e.pointerId, [e.clientX, e.clientY]);
+                if (t.pts.size === 2) { const [a, b] = [...t.pts.values()]; zoomTo(t.z0 * (Math.hypot(a![0] - b![0], a![1] - b![1]) / t.d0)); }
+                else if (pz.z > 1) setPz((p) => ({ ...p, x: p.x + e.clientX - prev[0], y: p.y + e.clientY - prev[1] }));
+              }}
+              onPointerCancel={(e) => { touch.current.pts.delete(e.pointerId); drag.current = null; }}
               onPointerUp={(e) => {
-                if (drag.current === null) return;
+                touch.current.pts.delete(e.pointerId);
+                if (drag.current === null || pz.z > 1) { drag.current = null; return; }
                 const dx = e.clientX - drag.current;
                 drag.current = null;
                 if (Math.abs(dx) > 30) turn(dx < 0 ? 1 : -1);
               }}
             >
-              {frames.map(([k, src], i) => (
-                <Image key={k} src={src} alt={focused ? gname(focused, locale) : ""} fill sizes="(min-width: 1024px) 50vw, 100vw" priority={i === 0} className={cn("object-contain transition-opacity duration-500", i === view ? "opacity-100" : "opacity-0")} draggable={false} />
-              ))}
-              {frames.length > 1 && (
+              <div className="absolute inset-0 will-change-transform" style={{ transform: `translate(${pz.x}px, ${pz.y}px) scale(${pz.z})`, transition: touch.current.pts.size ? "none" : "transform .25s ease" }}>
+              {editorial
+                ? frames.map(([k, src], i) => (
+                  <Image key={k} src={src} alt={focused ? gname(focused, locale) : ""} fill sizes="(min-width: 1024px) 50vw, 100vw" priority={i === 0} className={cn("object-contain transition-opacity duration-500", i === view ? "opacity-100" : "opacity-0")} draggable={false} />
+                ))
+                : pics.map(([k, src], i) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={k} src={src} alt={t("studioPhoto")} className={cn("absolute inset-0 h-full w-full object-contain drop-shadow-[0_30px_30px_rgba(60,40,30,.22)] transition-opacity duration-500", i === view ? "opacity-100" : "opacity-0")} draggable={false} />
+                ))}
+              </div>
+              <div className="absolute right-3 bottom-16 flex flex-col gap-2">
+                {([["+", t("zoomIn"), () => zoomTo(pz.z * 1.4)], ["−", t("zoomOut"), () => zoomTo(pz.z / 1.4)], ["⟲", t("reset"), () => zoomTo(1)]] as const).map(([g, l, fn]) => (
+                  <button key={g} type="button" aria-label={l} title={l} onPointerDown={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()} onClick={fn} className="flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-lg text-white backdrop-blur disabled:opacity-40" disabled={g !== "+" && pz.z === 1}>{g}</button>
+                ))}
+              </div>
+              {pz.z > 1 && <span className="absolute top-16 right-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur">{Math.round(pz.z * 100)}%</span>}
+              {!editorial && !stills && <span className="absolute inset-0 flex items-center justify-center text-[10px] tracking-[0.24em] text-[#141113]/60 uppercase">{t("studioWait")}</span>}
+              {hasEditorial && (
+                <div className="absolute top-16 left-3 inline-flex rounded-full bg-black/45 p-1 text-[9px] tracking-[0.16em] uppercase backdrop-blur" role="group">
+                  {(["studio", "editorial"] as const).map((k) => (
+                    <button key={k} type="button" onPointerDown={(e) => e.stopPropagation()} onClick={() => { setPhotoKind(k); setView(0); }} aria-pressed={photoKind === k} className={cn("rounded-full px-3 py-1.5 transition-colors", photoKind === k ? "bg-[#EDE6DA] text-[#141113]" : "text-white/85")}>{t(`photoKinds.${k}`)}</button>
+                  ))}
+                </div>
+              )}
+              {pics.length > 1 && (
                 <>
                   <button type="button" onClick={() => turn(-1)} aria-label={t("prevView")} className="absolute top-1/2 left-3 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur">←</button>
                   <button type="button" onClick={() => turn(1)} aria-label={t("nextView")} className="absolute top-1/2 right-3 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur">→</button>
                   <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2">
-                    {frames.map(([k], i) => (
+                    {pics.map(([k], i) => (
                       <button key={k} type="button" onClick={() => setView(i)} className={cn("rounded-full px-3 py-1.5 text-[9px] tracking-[0.18em] uppercase backdrop-blur transition-colors", i === view ? "bg-[#141113] text-[#EDE6DA]" : "bg-black/15 text-[#141113]")}>{t(`views.${k}`)}</button>
                     ))}
                   </div>
                 </>
               )}
-              <span className="absolute bottom-14 left-1/2 -translate-x-1/2 rounded-full bg-black/55 px-3 py-1 text-[9px] tracking-[0.18em] whitespace-nowrap text-white uppercase backdrop-blur">{t("aiPhoto")}</span>
+              <span className="absolute bottom-14 left-1/2 -translate-x-1/2 rounded-full bg-black/55 px-3 py-1 text-[9px] tracking-[0.18em] whitespace-nowrap text-white uppercase backdrop-blur">{t(editorial ? "aiPhoto" : "studioPhoto")}</span>
             </div>
           )}
           {/* top bar: 3D / photo, picture, save, full screen */}

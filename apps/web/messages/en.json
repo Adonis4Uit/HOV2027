@@ -3718,6 +3718,12 @@
       "top": "Bust",
       "waist": "Waist",
       "shoes": "Shoes"
+    },
+    "studioPhoto": "Studio shot · the whole look",
+    "studioWait": "Taking the picture…",
+    "photoKinds": {
+      "studio": "Whole look",
+      "editorial": "Editorial"
     }
   },
   "Extra": {

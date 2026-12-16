@@ -7,7 +7,8 @@ import { armPoint, armR, convexRing, PART, ringC, ringR, smooth01 as S, trunkC, 
 import { RIGID } from "./skin";
 
 const TAU = Math.PI * 2;
-export type Piece = { pos: number[]; uv: number[]; idx: number[]; part: number[]; mat: 0 | 1 };
+/** `cut`: per point, how far inside the edge of the piece it lies (metres); what is below zero is not drawn, so the edge is a clean line whatever the mesh under it. */
+export type Piece = { pos: number[]; uv: number[]; idx: number[]; part: number[]; mat: 0 | 1; cut?: number[] };
 const piece = (mat: 0 | 1 = 0): Piece => ({ pos: [], uv: [], idx: [], part: [], mat });
 
 export const CUT_OPTIONS = {
@@ -70,6 +71,7 @@ function disc(P: Piece, c: Vec3, n: Vec3, r: number, part: number, thick = 0.003
 }
 
 type TrunkOpts = { top: number; hem: number; ease: number; drape?: number; hangFrom?: number; flare?: number; flareFrom?: number; structure?: number; /** A front opening: a V from `bottom` up to the top, `half` metres wide at the neck, lapped below. */ open?: { bottom: number; half: number; overlap: number } | null; dipFront?: number; dipBack?: number; armhole?: boolean; taper?: number;
+  /** A waistband: over this many metres below the top the piece follows the body closely (no bridging of the small of the back), then takes its structure. */ cinch?: number;
   /** Over this many metres above the hem the shell draws in under what is worn over its edge (trouser legs over the seat). */ tuck?: number;
   /** A bare neckline: the cloth rises over the bust to `peak` where a strap would hold it (at `x` from the centre), sits at `centre` between, and runs under the arms at `side`. `top` must be the highest of them. */
   cups?: { peak: number; centre: number; side: number; x: number } | null };
@@ -89,7 +91,7 @@ function trunk(m: BodyMap, o: TrunkOpts): { piece: Piece; outer: Outer } {
     const y = yOf(i);
     let base: Float32Array = new Float32Array(N);
     for (let k = 0; k < N; k++) base[k] = reach(y, (k / N) * TAU);
-    if (o.structure) base = convexRing(base, N, o.structure);
+    if (o.structure) base = convexRing(base, N, o.structure * (o.cinch ? S(0, o.cinch, o.top - y) : 1));
     const r = new Float32Array(N);
     for (let k = 0; k < N; k++) {
       let v = base[k]! + o.ease;
@@ -230,6 +232,63 @@ function overShoulder(m: BodyMap, x: number, yFront: number, yBack: number, lift
   return out;
 }
 
+/**
+ * A piece cut from the body's own surface and lifted off it: a shoe on a foot, a glove on a hand. It fits because it IS
+ * the shape under it, evened out a little (leather does not show every toe) and never closer to the skin than `off`.
+ */
+function secondSkin(m: BodyMap, o: { use: (v: number) => boolean; cut: (x: number, y: number, z: number) => number; off: number; part: number; out: (x: number, y: number, z: number) => Vec3; smooth?: number; shape?: (p: Vec3, rest: Vec3) => void; mat?: 0 | 1 }): Piece {
+  const P = piece(o.mat ?? 0), pos = m.pos, ix = m.index, local = new Map<number, number>(), key = new Map<string, number>();
+  const rest: number[] = [], nrm: number[] = [], nb: Set<number>[] = [], tri: number[] = [];
+  const idOf = (v: number) => {
+    let l = local.get(v);
+    if (l !== undefined) return l;
+    // Scans repeat a point where their picture is seamed: points at the same place are one point here (no cracks).
+    const k = `${Math.round(pos[v * 3]! * 2e4)},${Math.round(pos[v * 3 + 1]! * 2e4)},${Math.round(pos[v * 3 + 2]! * 2e4)}`;
+    l = key.get(k);
+    if (l === undefined) { l = rest.length / 3; key.set(k, l); rest.push(pos[v * 3]!, pos[v * 3 + 1]!, pos[v * 3 + 2]!); nrm.push(0, 0, 0); nb.push(new Set()); }
+    local.set(v, l);
+    return l;
+  };
+  for (let t = 0; t < ix.length; t += 3) {
+    const a = ix[t]!, b = ix[t + 1]!, c = ix[t + 2]!;
+    if (!o.use(a) || !o.use(b) || !o.use(c)) continue;
+    if (Math.max(o.cut(pos[a * 3]!, pos[a * 3 + 1]!, pos[a * 3 + 2]!), o.cut(pos[b * 3]!, pos[b * 3 + 1]!, pos[b * 3 + 2]!), o.cut(pos[c * 3]!, pos[c * 3 + 1]!, pos[c * 3 + 2]!)) < -0.004) continue;
+    const A = idOf(a), B = idOf(b), C = idOf(c);
+    if (A === B || B === C || A === C) continue;
+    const ux = rest[B * 3]! - rest[A * 3]!, uy = rest[B * 3 + 1]! - rest[A * 3 + 1]!, uz = rest[B * 3 + 2]! - rest[A * 3 + 2]!, vx = rest[C * 3]! - rest[A * 3]!, vy = rest[C * 3 + 1]! - rest[A * 3 + 1]!, vz = rest[C * 3 + 2]! - rest[A * 3 + 2]!;
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    for (const q of [A, B, C]) { nrm[q * 3] = nrm[q * 3]! + nx; nrm[q * 3 + 1] = nrm[q * 3 + 1]! + ny; nrm[q * 3 + 2] = nrm[q * 3 + 2]! + nz; }
+    nb[A]!.add(B).add(C); nb[B]!.add(A).add(C); nb[C]!.add(A).add(B);
+    tri.push(A, B, C);
+  }
+  const n = rest.length / 3;
+  // Which way is out? The mesh may be wound either way: take the side that faces away from the limb's own axis.
+  let agree = 0;
+  for (let i = 0; i < n; i++) { const l = Math.hypot(nrm[i * 3]!, nrm[i * 3 + 1]!, nrm[i * 3 + 2]!) || 1; nrm[i * 3] = nrm[i * 3]! / l; nrm[i * 3 + 1] = nrm[i * 3 + 1]! / l; nrm[i * 3 + 2] = nrm[i * 3 + 2]! / l; const w = o.out(rest[i * 3]!, rest[i * 3 + 1]!, rest[i * 3 + 2]!); agree += Math.sign(nrm[i * 3]! * w[0] + nrm[i * 3 + 1]! * w[1] + nrm[i * 3 + 2]! * w[2]); }
+  const sg = agree < 0 ? -1 : 1;
+  let sm = rest.slice();
+  for (let p = 0; p < (o.smooth ?? 3); p++) {
+    const t = sm.slice();
+    for (let i = 0; i < n; i++) { const k = nb[i]!.size; if (!k) continue; let x = 0, y = 0, z = 0; for (const j of nb[i]!) { x += sm[j * 3]!; y += sm[j * 3 + 1]!; z += sm[j * 3 + 2]!; } t[i * 3] = (sm[i * 3]! + x / k) / 2; t[i * 3 + 1] = (sm[i * 3 + 1]! + y / k) / 2; t[i * 3 + 2] = (sm[i * 3 + 2]! + z / k) / 2; }
+    sm = t;
+  }
+  P.cut = [];
+  for (let i = 0; i < n; i++) {
+    const nx = nrm[i * 3]! * sg, ny = nrm[i * 3 + 1]! * sg, nz = nrm[i * 3 + 2]! * sg, r: Vec3 = [rest[i * 3]!, rest[i * 3 + 1]!, rest[i * 3 + 2]!];
+    // Evened out, then lifted: at least `off` clear of the skin it started from.
+    const d = (sm[i * 3]! - r[0]) * nx + (sm[i * 3 + 1]! - r[1]) * ny + (sm[i * 3 + 2]! - r[2]) * nz, add = Math.max(o.off, o.off * 0.85 - d + o.off * 0.15);
+    const q: Vec3 = [sm[i * 3]! + nx * add, sm[i * 3 + 1]! + ny * add, sm[i * 3 + 2]! + nz * add];
+    o.shape?.(q, r);
+    P.pos.push(q[0], q[1], q[2]);
+    P.uv.push(r[0] + r[1] * 0.4, r[2]);
+    P.part.push(o.part);
+    P.cut.push(o.cut(r[0], r[1], r[2]));
+  }
+  // Wound so that the outside faces out.
+  for (let t = 0; t < tri.length; t += 3) if (sg > 0) P.idx.push(tri[t]!, tri[t + 1]!, tri[t + 2]!); else P.idx.push(tri[t]!, tri[t + 2]!, tri[t + 1]!);
+  return P;
+}
+
 export type Built = { pieces: Piece[]; outer?: Outer; lift?: number; pitch?: number };
 /** Cut one piece of clothing for a body. `layer` pushes it out over what is already worn; `skinOuter` is the surface it lies on. */
 export function cutGarment(m: BodyMap, category: Category, shape: string | null | undefined, cutIn: Cut | null | undefined, layer: number, surface: Outer): Built {
@@ -251,13 +310,13 @@ export function cutGarment(m: BodyMap, category: Category, shape: string | null 
 
   if (category === "trousers") {
     const hem = c.leg === "shorts" ? m.crotch - 0.11 * H : c.length === "knee" ? m.knee - 0.01 * H : c.length === "midi" || c.length === "crop" ? m.ankle + 0.1 * H : m.ankle + 0.012 * H;
-    const hips = trunk(m, { top: m.waist + 0.03 * H, hem: m.crotch - 0.012 * H, ease, structure: 0.5, tuck: 0.05 * H });
+    const hips = trunk(m, { top: m.waist + 0.014 * H, hem: m.crotch - 0.012 * H, ease, structure: 0.5, tuck: 0.05 * H, cinch: 0.07 * H });
     const pieces = [hips.piece];
     for (const s of [0, 1] as const) pieces.push(legTube(m, s, { top: m.crotch + 0.03 * H, hem, ease: ease + 0.002, cut: c.leg }));
     return { pieces, outer: hips.outer };
   }
   if (category === "skirt") {
-    const t = trunk(m, { top: m.waist + 0.025 * H, hem: hemAt(c.length === "hip" || c.length === "waist" || c.length === "crop" ? "knee" : c.length), ease, drape: 1, hangFrom: m.hipY, flare: c.flare * 0.45, structure: 0.6, taper: c.fit === "slim" && c.flare < 0.1 ? 0.25 : 0 });
+    const t = trunk(m, { top: m.waist + 0.014 * H, hem: hemAt(c.length === "hip" || c.length === "waist" || c.length === "crop" ? "knee" : c.length), ease, drape: 1, hangFrom: m.hipY, flare: c.flare * 0.45, structure: 0.6, cinch: 0.06 * H, taper: c.fit === "slim" && c.flare < 0.1 ? 0.25 : 0 });
     return { pieces: [t.piece], outer: t.outer };
   }
   if (category === "dress") {
@@ -335,10 +394,10 @@ export function cutGarment(m: BodyMap, category: Category, shape: string | null 
   }
 
   if (category === "shoes") {
-    const heels = shape === "heels", boots = shape === "boots", pitch = heels ? 0.4 : 0, sole = heels ? 0 : 0.014, k = H / 1.76, pieces: Piece[] = [];
+    const heels = shape === "heels", boots = shape === "boots", pitch = heels ? 0.4 : 0, sole = heels ? 0 : 0.009, k = H / 1.76, pieces: Piece[] = [];
     let lift = sole;
     for (const s of [0, 1] as const) {
-      const F = m.feet[s], bone = RIGID + (s ? 15 : 12), upper = piece(), M = 22, ex = heels ? 4 : 3, e = 0.0035;
+      const F = m.feet[s], bone = RIGID + (s ? 15 : 12), ex = heels ? 4 : 3, e = 0.0035;
       const at = (i: number, th: number, add: number): [number, number, number] => {
         const ii = Math.min(F.rows - 1, i), over = Math.max(0, i - (F.rows - 1)), sc = over ? (heels ? [0.72, 0.42, 0.14, 0] : [0.8, 0.5, 0])[over - 1]! : 1; // the toe closes to a point
         let fc = ((th / TAU) % 1) * F.cols; if (fc < 0) fc += F.cols;
@@ -348,22 +407,19 @@ export function cutGarment(m: BodyMap, category: Category, shape: string | null 
         return [F.cx[ii]! + r * Math.sin(th), Math.max(-sole, cy - r * Math.cos(th)), F.z0 + (ii + over * (heels ? 1.1 : 0.7)) * F.dz];
       };
       // How high the shoe comes at each point of its length: low over the instep of a pump, closed on a lace-up.
-      const bone0 = Math.min(m.ankle, 0.042 * H);
-      const topline = (u: number) => (heels ? (u < 0.22 ? 0.05 : u < 0.6 ? 0.026 + 0.018 * S(0.6, 0.3, u) : 0.2) * k : bone0 - 0.004);
-      // How far round each section the upper goes, heel to toe, evened out so the edge is one clean line.
-      const reach = new Float32Array(F.rows + ex);
-      for (let i = 0; i < reach.length; i++) {
-        const lim = topline(Math.min(1, i / (F.rows - 1)));
-        let T = Math.PI;
-        for (let q = 0; q <= 56; q++) { const th = (q / 56) * Math.PI; if (at(i, th, e)[1] > lim) { T = Math.max(0.5, ((q - 1) / 56) * Math.PI); break; } }
-        reach[i] = T;
-      }
-      for (let p = 0; p < 3; p++) { const t = reach.slice(); for (let i = 0; i < reach.length; i++) reach[i] = (t[Math.max(0, i - 1)]! + 2 * t[i]! + t[Math.min(reach.length - 1, i + 1)]!) / 4; }
-      grid(upper, F.rows + ex, M + 1, (i, j) => {
-        const T = reach[i]!, th = -T + (2 * T * j) / M, p = at(i, th, e);
-        return [p[0], p[1], p[2], th * 0.04, p[2]];
-      }, bone);
-      pieces.push(upper);
+      // The upper: the foot's own surface, lifted a few millimetres and cut along the line of the shoe.
+      const bone0 = Math.min(m.ankle, 0.042 * H), L = F.dz * (F.rows - 1), uOf = (z: number) => (z - F.z0) / Math.max(1e-6, L);
+      const line = (u: number) => (heels ? (0.05 - 0.023 * S(0.14, 0.3, u) + 0.2 * S(0.58, 0.68, u)) * k : boots ? bone0 + 0.17 * H : bone0 - 0.004);
+      const top = boots ? bone0 + 0.17 * H : heels ? 0.26 * k : bone0, side = s ? PART.legN : PART.legP;
+      const skin = secondSkin(m, {
+        use: (v) => m.part[v] === side && m.pos[v * 3 + 1]! < top + 0.012,
+        cut: (_x, y, z) => line(uOf(z)) - y,
+        off: heels ? 0.0035 : 0.0042, part: side, smooth: 3,
+        out: (x, y, z) => { const i = Math.max(0, Math.min(F.rows - 1, Math.round((z - F.z0) / F.dz))); return [x - F.cx[i]!, y - F.cy[i]!, (uOf(z) - 0.5) * 0.05]; },
+        // Room for the toes: an almond point on a pump, a rounder one on a flat shoe.
+        shape: (p, r) => { const t = S(heels ? 0.78 : 0.86, 1, uOf(r[2])); p[2] += t * t * (heels ? 0.02 : 0.008) * k; },
+      });
+      if (skin.idx.length) pieces.push(skin);
       const J: Vec3 = [ringC(m.legs[s], m.ankle)[0], m.ankle + 0.012 * H, ringC(m.legs[s], m.ankle)[1]];
       if (heels) {
         const zt = F.z0 + (F.rows - 1 + 4.4) * F.dz;
@@ -381,7 +437,7 @@ export function cutGarment(m: BodyMap, category: Category, shape: string | null 
           return [j === 0 || j === 1 || j === 4 ? l[0] : r[0], j === 1 || j === 2 ? -sole : 0.006, l[2], j * 0.02, l[2]];
         }, bone);
         pieces.push(so);
-        if (boots) { const sh = legTube(m, s, { top: m.ankle + 0.17 * H, hem: m.ankle - 0.004, ease: 0.007, cut: "skinny" }); pieces.push(sh); }
+
       }
     }
     return { pieces, lift, pitch };
@@ -401,15 +457,30 @@ export function cutGarment(m: BodyMap, category: Category, shape: string | null 
     return { pieces: [P] };
   }
   const pearls = shape === "pearls", yN = m.neckBase + 0.012 * H, drop = (pearls ? 0.05 : 0.105) * H, n = pearls ? 46 : 72, pts: Vec3[] = [];
-  // Seen from the front it is a U: as wide as the base of the neck, closing on the chest.
-  const half = ringR(m.col, m.neckBase + 0.005 * H, Math.PI / 2) + 0.012;
+  // A chain round a neck: it lies on the nape, comes forward over the muscle beside the neck, and falls to the chest.
+  // Seen from above it is a narrow loop, only a little wider than the neck itself (not out along the shoulders).
+  const [nx, nz] = ringC(m.col, m.neckMin), half = ringR(m.col, m.neckMin, Math.PI / 2) + 0.014, back = ringR(m.col, yN, Math.PI) + 0.002, off = pearls ? 0.006 : 0.003;
+  const inside = (x: number, y: number, z: number) => { const [cx, cz] = trunkC(m, y), dx = x - cx, dz = z - cz; return Math.hypot(dx, dz) <= surface(y, Math.atan2(dx, dz)); };
+  /** Where something laid down from above comes to rest at this spot. */
+  const rest = (x: number, z: number) => { for (let y = m.neckMin + 0.03 * H; y > m.bust; y -= 0.002) if (inside(x, y, z)) return y; return m.bust; };
+  const ySide = rest(nx + half, nz), yPend = Math.min(ySide - 0.02 * H, yN - drop);
   for (let i = 0; i < n; i++) {
-    const a = (i / n) * TAU, front = Math.cos(a) >= 0, x = half * Math.sin(a), y = yN - drop * Math.pow((1 + Math.cos(a)) / 2, 1.5), [cx, cz] = trunkC(m, y);
-    let th = front ? 0 : Math.PI, r = surface(y, th);
-    for (let q = 0; q < 4; q++) { const sn = Math.asin(Math.max(-0.98, Math.min(0.98, (x - cx) / r))); th = front ? sn : Math.PI - sn; r = surface(y, th); }
-    r += pearls ? 0.006 : 0.003;
-    pts.push([cx + r * Math.sin(th), y, cz + r * Math.cos(th)]);
+    const a = (i / n) * TAU, cs = Math.cos(a), x = nx + half * Math.sin(a);
+    if (cs >= 0) {
+      // The front: down the chest to the lowest point.
+      const y = yPend + (ySide - yPend) * (1 - Math.pow(cs, 1.5)), [cx, cz] = trunkC(m, y);
+      let th = 0, r = surface(y, th);
+      for (let q = 0; q < 4; q++) { th = Math.asin(Math.max(-0.98, Math.min(0.98, (x - cx) / r))); r = surface(y, th); }
+      // Near the neck the chain is no longer on the chest but on top of the shoulder muscle: never in front of where it rests.
+      const z = cz + (r + off) * Math.cos(th), zTop = nz + (z - nz) * Math.min(1, cs * 3);
+      pts.push([x, y + off * (1 - cs), cs < 0.34 ? zTop : z]);
+    } else {
+      const z = nz + back * cs;
+      pts.push([x, rest(x, z) + off, z]);
+    }
   }
+  // One clean line: no kink where the chest part meets the part round the neck.
+  for (let p = 0; p < 2; p++) { const t = pts.map((q) => q.slice() as Vec3); for (let i = 0; i < n; i++) { const a = t[(i + n - 1) % n]!, b = t[i]!, c = t[(i + 1) % n]!; if (i !== 0) pts[i] = [b[0], (a[1] + 2 * b[1] + c[1]) / 4, (a[2] + 2 * b[2] + c[2]) / 4]; } }
   if (pearls) for (const p of pts) ball(P, p, 0.0058, 0.0058, 0.0058, PART.torso, 6);
   else {
     tube(P, pts, 0.0017, 6, true, PART.torso);

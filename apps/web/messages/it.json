@@ -3718,6 +3718,12 @@
       "top": "Busto",
       "waist": "Vita",
       "shoes": "Scarpe"
+    },
+    "studioPhoto": "Foto in studio · il look completo",
+    "studioWait": "Scatto la foto…",
+    "photoKinds": {
+      "studio": "Look completo",
+      "editorial": "Editoriale"
     }
   },
   "Extra": {

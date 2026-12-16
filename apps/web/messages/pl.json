@@ -3718,6 +3718,12 @@
       "top": "Biust",
       "waist": "Talia",
       "shoes": "Buty"
+    },
+    "studioPhoto": "Zdjęcie studyjne · cała stylizacja",
+    "studioWait": "Robię zdjęcie…",
+    "photoKinds": {
+      "studio": "Cała stylizacja",
+      "editorial": "Editorial"
     }
   },
   "Extra": {

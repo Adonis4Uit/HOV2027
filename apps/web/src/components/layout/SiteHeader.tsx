@@ -27,7 +27,7 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
       <div className={cn("mx-auto grid h-[var(--hov-header-h)] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6", roomy ? "md:max-2xl:grid-cols-[auto_auto_1fr] md:max-2xl:gap-x-5" : "md:grid-cols-[auto_auto_1fr] md:gap-x-5")}>
         <div className="flex items-center gap-1.5 sm:gap-6">
           <MobileMenu
-            items={nav}
+            items={nav.flatMap((x) => [{ href: x.href, label: x.label, icon: x.icon }, ...x.children])}
             secondary={secondary}
             label={t("menu")}
             closeLabel={t("close")}

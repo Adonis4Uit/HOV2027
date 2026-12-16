@@ -161,9 +161,9 @@ function ItemFields({ item, set, defaults, d, withIcon }: { item: NavItem; set: 
 }
 
 const SUB = {
-  it: { add: "Aggiungi una sottovoce", title: "Sottomenu", hint: "Le sottovoci si aprono sotto la voce quando ci passi sopra col mouse (computer) e compaiono elencate sotto di essa (telefono)." },
-  en: { add: "Add a sub-entry", title: "Sub-menu", hint: "Sub-entries open under the entry on hover (computer) and are listed beneath it (phone)." },
-  pl: { add: "Dodaj podpozycję", title: "Podmenu", hint: "Podpozycje otwierają się pod pozycją po najechaniu myszą (komputer) i są wymienione pod nią (telefon)." },
+  it: { add: "Aggiungi una sottovoce", title: "Sottomenu", hint: "Le sottovoci si aprono sotto la voce quando ci passi sopra col mouse (computer); nel menu del telefono restano voci normali, subito dopo la voce madre." },
+  en: { add: "Add a sub-entry", title: "Sub-menu", hint: "Sub-entries open under the entry on hover (computer); in the phone menu they stay ordinary entries, right after their parent." },
+  pl: { add: "Dodaj podpozycję", title: "Podmenu", hint: "Podpozycje otwierają się pod pozycją po najechaniu myszą (komputer); w menu telefonu pozostają zwykłymi pozycjami, zaraz po pozycji nadrzędnej." },
 } as const;
 
 function ItemsEditor({ title, items: init, fallback, defaults, d, pending, onSave, withIcon, nested, locale }: { title: string; items: NavItem[]; fallback: NavItem[]; defaults: Record<string, Record<L, string>>; d: AdminDict; pending: boolean; onSave: (v: NavItem[]) => void; withIcon?: boolean; /** Entries may hold a sub-menu. */ nested?: boolean; locale?: string }) {

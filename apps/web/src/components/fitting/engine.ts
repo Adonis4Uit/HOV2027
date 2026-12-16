@@ -108,6 +108,16 @@ export function makeFigure(THREE: typeof T, map: BodyMap, normals: Float32Array 
     g.setIndex(p.idx);
     g.computeVertexNormals();
     skinTo(g, p.part);
+    if (p.cut) {
+      // A piece with an edge of its own (the line of a shoe): what lies past the edge is not drawn.
+      g.setAttribute("cutv", new THREE.Float32BufferAttribute(p.cut, 1));
+      m = m.clone();
+      m.onBeforeCompile = (sh) => {
+        sh.vertexShader = "attribute float cutv;\nvarying float vCut;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n\tvCut = cutv;");
+        sh.fragmentShader = "varying float vCut;\n" + sh.fragmentShader.replace("#include <clipping_planes_fragment>", "if (vCut < 0.0) discard;\n\t#include <clipping_planes_fragment>");
+      };
+      m.customProgramCacheKey = () => "hov-cut";
+    }
     own.push({ geometry: g, material: m });
     add(g, m);
   };

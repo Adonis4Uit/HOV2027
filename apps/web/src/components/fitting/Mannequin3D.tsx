@@ -69,6 +69,8 @@ export type MannequinApi = {
   setAuto: (v: boolean) => void;
   /** A close-up: the whole figure, or the camera brought to the face, the bust, the waist or the shoes. */
   focus: (where: MannequinFocus) => void;
+  /** Studio stills of the whole look: the figure from the front, the side and the back, each a PNG with a transparent background. */
+  studio: () => Record<"front" | "side" | "back", string>;
   /** The figure as it is now, as a PNG data URL with a transparent background. */
   snapshot: () => string;
 };
@@ -927,6 +929,30 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", sc
           clampPan();
           frame();
           lastTouch = performance.now();
+        },
+        studio: () => {
+          // The whole figure, square on, from three sides; then the stage goes back to where the visitor left it.
+          const keep = { zoomK, panX, panY, yaw: figure.rotation.y, pr: renderer.getPixelRatio() };
+          zoomK = 1; panX = 0; panY = 0;
+          // Sharper than the screen, so the photo can be looked at closely.
+          renderer.setPixelRatio(Math.min(3, Math.max(2, keep.pr * 1.5)));
+          frame();
+          const look = bodyH * 0.52, p = 0.04;
+          camera.position.set(0, look + Math.sin(p) * dist, Math.cos(p) * dist);
+          camera.lookAt(0, look, 0);
+          const out = { front: "", side: "", back: "" };
+          for (const [k, a] of [["front", 0], ["side", -Math.PI / 2], ["back", Math.PI]] as const) {
+            figure.rotation.y = a;
+            base.rotation.y = a;
+            renderer.render(scene, camera);
+            out[k] = renderer.domElement.toDataURL("image/png");
+          }
+          zoomK = keep.zoomK; panX = keep.panX; panY = keep.panY;
+          renderer.setPixelRatio(keep.pr);
+          figure.rotation.y = keep.yaw;
+          base.rotation.y = keep.yaw;
+          frame();
+          return out;
         },
         snapshot: () => {
           renderer.render(scene, camera);
