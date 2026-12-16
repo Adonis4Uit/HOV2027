@@ -21,56 +21,89 @@ export function fabricOf(url: string, category: string): Promise<Fabric | null> 
         const S = 256;
         const c = document.createElement("canvas");
         const k = S / Math.max(img.naturalWidth, img.naturalHeight);
-        c.width = Math.round(img.naturalWidth * k);
-        c.height = Math.round(img.naturalHeight * k);
+        const W = (c.width = Math.max(8, Math.round(img.naturalWidth * k))), Hh = (c.height = Math.max(8, Math.round(img.naturalHeight * k)));
         const x = c.getContext("2d", { willReadFrequently: true })!;
-        x.drawImage(img, 0, 0, c.width, c.height);
-        const d = x.getImageData(0, 0, c.width, c.height).data;
-        const at = (px: number, py: number) => {
-          const i = (py * c.width + px) * 4;
-          return [d[i]!, d[i + 1]!, d[i + 2]!] as const;
+        x.drawImage(img, 0, 0, W, Hh);
+        const d = x.getImageData(0, 0, W, Hh).data;
+        // The paper: read at the four corners. A studio sheet is rarely even (lighter on one side), so it is taken as a
+        // slope between the corners, not one colour; a cut-out has clear corners and its own alpha tells the piece.
+        const patch = (cx: number, cy: number) => {
+          const o = [0, 0, 0, 0];
+          for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const i = ((cy + dy) * W + cx + dx) * 4; for (let q = 0; q < 4; q++) o[q]! += d[i + q]! / 25; }
+          return o;
         };
-        // Background = the four corners.
-        const corners = [at(2, 2), at(c.width - 3, 2), at(2, c.height - 3), at(c.width - 3, c.height - 3)];
-        const bg = [0, 1, 2].map((i) => corners.reduce((s, q) => s + q[i]!, 0) / 4);
-        const far = (q: readonly [number, number, number]) => Math.abs(q[0] - bg[0]!) + Math.abs(q[1] - bg[1]!) + Math.abs(q[2] - bg[2]!) > 46;
-        let x0 = c.width, x1 = 0, y0 = c.height, y1 = 0, n = 0, R = 0, G = 0, B = 0;
-        for (let py = 0; py < c.height; py += 2)
-          for (let px = 0; px < c.width; px += 2) {
-            const q = at(px, py);
-            if (!far(q)) continue;
-            n++;
-            R += q[0]; G += q[1]; B += q[2];
-            if (px < x0) x0 = px;
-            if (px > x1) x1 = px;
-            if (py < y0) y0 = py;
-            if (py > y1) y1 = py;
+        const c00 = patch(3, 3), c10 = patch(W - 4, 3), c01 = patch(3, Hh - 4), c11 = patch(W - 4, Hh - 4);
+        const clear = (c00[3]! + c10[3]! + c01[3]! + c11[3]!) / 4 < 40;
+        const paper = (px: number, py: number, q: number) => { const u = px / (W - 1), v = py / (Hh - 1); return (c00[q]! * (1 - u) + c10[q]! * u) * (1 - v) + (c01[q]! * (1 - u) + c11[q]! * u) * v; };
+        // 0 paper · 1 the piece (unlike the paper) · 2 cloth for sure (not the piece's shadow on the paper either).
+        const kind = new Uint8Array(W * Hh), lum = new Float32Array(W * Hh), cols = new Uint16Array(W), rows = new Uint16Array(Hh);
+        let n = 0, R = 0, G = 0, B = 0;
+        for (let py = 0; py < Hh; py++)
+          for (let px = 0; px < W; px++) {
+            const i = (py * W + px) * 4, r = d[i]!, g = d[i + 1]!, b = d[i + 2]!;
+            lum[py * W + px] = (r * 3 + g * 6 + b) / 10;
+            let t = 0;
+            if (clear) t = d[i + 3]! > 128 ? 2 : 0;
+            else {
+              const pr = paper(px, py, 0), pg = paper(px, py, 1), pb = paper(px, py, 2);
+              if (Math.abs(r - pr) + Math.abs(g - pg) + Math.abs(b - pb) > 46) {
+                const l = r + g + b + 1, lp = pr + pg + pb + 1, ratio = l / lp;
+                const tint = Math.abs(r / l - pr / lp) + Math.abs(g / l - pg / lp) + Math.abs(b / l - pb / lp);
+                t = ratio > 0.5 && ratio < 1.02 && tint < 0.02 ? 1 : 2;
+              }
+            }
+            if (!t) continue;
+            kind[py * W + px] = t;
+            n++; R += r; G += g; B += b; cols[px]!++; rows[py]!++;
           }
-        if (n < 60) return resolve(null);
+        if (n < 240) return resolve(null);
         const color = hex(R / n, G / n, B / n);
-        // The fabric square, taken from the full-size picture: as large as stays on the cloth (a print needs room to show
-        // its motif), smaller when the piece is narrow there. A square that fell on the background is not cloth; a cloth
-        // with some of the background's colour in it (a white stripe on white paper) still is.
+        // The piece's box: columns and rows that really carry it (a stray speck does not stretch it).
+        const need = (len: number) => Math.max(2, Math.round(len * 0.012));
+        let x0 = 0, x1 = W - 1, y0 = 0, y1 = Hh - 1;
+        while (x0 < x1 && cols[x0]! < need(Hh)) x0++;
+        while (x1 > x0 && cols[x1]! < need(Hh)) x1--;
+        while (y0 < y1 && rows[y0]! < need(W)) y0++;
+        while (y1 > y0 && rows[y1]! < need(W)) y1--;
+        const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+        // Summed tables: how much of a square is cloth, and how much of it is edges (a seam, a lapel, a pocket, a button).
+        const W1 = W + 1, sumC = new Float64Array(W1 * (Hh + 1)), sumE = new Float64Array(W1 * (Hh + 1)), sumG = new Float64Array(W1 * (Hh + 1));
+        for (let py = 0; py < Hh; py++)
+          for (let px = 0; px < W; px++) {
+            const o = py * W + px, gr = Math.abs(lum[py * W + Math.min(W - 1, px + 1)]! - lum[py * W + Math.max(0, px - 1)]!) + Math.abs(lum[Math.min(Hh - 1, py + 1) * W + px]! - lum[Math.max(0, py - 1) * W + px]!);
+            const a = (py + 1) * W1 + px + 1, up = py * W1 + px + 1, lf = (py + 1) * W1 + px, ul = py * W1 + px;
+            sumC[a] = (kind[o] === 2 ? 1 : 0) + sumC[up]! + sumC[lf]! - sumC[ul]!;
+            sumE[a] = (gr > 14 + 0.18 * lum[o]! ? 1 : 0) + sumE[up]! + sumE[lf]! - sumE[ul]!;
+            sumG[a] = gr + sumG[up]! + sumG[lf]! - sumG[ul]!;
+          }
+        const box = (t: Float64Array, bx: number, by: number, sz: number) => t[(by + sz) * W1 + bx + sz]! - t[by * W1 + bx + sz]! - t[(by + sz) * W1 + bx]! + t[by * W1 + bx]!;
+        // The fabric square: wholly on the cloth, where the cloth is cleanest, near the place a piece of this kind shows it
+        // best; as large as stays that clean (a print needs room to show its motif, a plain cloth must miss the seams).
         const [fx, fy] = SPOT[category] ?? [0.5, 0.5];
-        const bw = (x1 - x0) / k, bh = (y1 - y0) / k;
-        let best: { sw: HTMLCanvasElement; on: number; size: number } | null = null;
-        for (const frac of [0.34, 0.24, 0.16]) {
-          const size = Math.max(24, Math.round(Math.min(bw, bh) * frac));
-          const sx = Math.round(x0 / k + bw * fx - size / 2), sy = Math.round(y0 / k + bh * fy - size / 2);
-          const sw = document.createElement("canvas");
-          sw.width = sw.height = 128;
-          const sx2 = sw.getContext("2d", { willReadFrequently: true })!;
-          sx2.drawImage(img, sx, sy, size, size, 0, 0, 128, 128);
-          const sd = sx2.getImageData(0, 0, 128, 128).data;
-          let m = 0, cnt = 0, edge = 0, ec = 0;
-          for (let i = 0; i < sd.length; i += 64) { m += far([sd[i]!, sd[i + 1]!, sd[i + 2]!]) ? 1 : 0; cnt++; }
-          // The rim of the square: if it is mostly background the square overhangs the piece.
-          for (let q = 0; q < 128; q += 4) for (const o of [q * 4, (127 * 128 + q) * 4, q * 128 * 4, (q * 128 + 127) * 4]) { edge += far([sd[o]!, sd[o + 1]!, sd[o + 2]!]) ? 1 : 0; ec++; }
-          const on = m / cnt;
-          if (on > 0.5 && edge / ec > 0.45) { best = { sw, on, size }; break; }
-          if (!best && frac === 0.16 && on > 0.4) best = { sw, on, size };
+        const found: { bx: number; by: number; sz: number; edges: number }[] = [];
+        for (const frac of [0.34, 0.24, 0.16, 0.1]) {
+          const sz = Math.max(6, Math.round(Math.min(bw, bh) * frac));
+          if (sz > bw || sz > bh) continue;
+          const step = Math.max(1, Math.round(sz / 6));
+          let best: { bx: number; by: number; score: number; edges: number } | null = null;
+          for (let by = y0; by + sz <= y1 + 1; by += step)
+            for (let bx = x0; bx + sz <= x1 + 1; bx += step) {
+              if (box(sumC, bx, by, sz) / (sz * sz) < 0.985) continue;
+              const edges = box(sumE, bx, by, sz) / (sz * sz);
+              const score = edges + 0.004 * (box(sumG, bx, by, sz) / (sz * sz)) + 0.03 * Math.hypot((bx + sz / 2 - x0) / bw - fx, (by + sz / 2 - y0) / bh - fy);
+              if (!best || score < best.score) best = { bx, by, score, edges };
+            }
+          if (best) found.push({ bx: best.bx, by: best.by, sz, edges: best.edges });
         }
-        resolve({ color, swatch: best ? best.sw : null, part: best ? best.size / Math.max(1, bw) : 0 });
+        const least = Math.min(...found.map((f) => f.edges));
+        const pick = found.find((f) => f.edges <= least + 0.012) ?? null;
+        let swatch: HTMLCanvasElement | null = null;
+        if (pick) {
+          swatch = document.createElement("canvas");
+          swatch.width = swatch.height = 128;
+          swatch.getContext("2d", { willReadFrequently: true })!.drawImage(img, pick.bx / k, pick.by / k, pick.sz / k, pick.sz / k, 0, 0, 128, 128);
+        }
+        resolve({ color, swatch, part: pick ? pick.sz / Math.max(1, bw) : 0 });
       } catch {
         resolve(null);
       }
@@ -116,7 +149,8 @@ export async function clothOf(url: string, category: string): Promise<{ canvas: 
       img.data[o + 3] = 255;
     }
     ctx.putImageData(img, 0, 0);
-    return { canvas: out, color: f.color, busy: dev / (S * S * 3) > 9, tile: Math.min(0.3, Math.max(0.04, f.part * (WIDTH[category] ?? 0.5))) };
+    // The colour is the square's own (the piece's mean also counts its lining, buttons and shadows).
+    return { canvas: out, color: hex(mean[0]!, mean[1]!, mean[2]!), busy: dev / (S * S * 3) > 9, tile: Math.min(0.3, Math.max(0.04, f.part * (WIDTH[category] ?? 0.5))) };
   } catch {
     return null; // a picture from another origin without CORS: keep the drawn cloth
   }
