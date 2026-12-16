@@ -673,10 +673,32 @@ other account.
   (the page keeps only the gift of a reading); the transit bar countdown links to the next Venus sign instead of drops.
   The fitting room was NOT touched (other account): check there that shop garments respect the switch.
 
+- **Notifications (site)**: table `notifications` (own rows via RLS), `notification_batches`, `profiles.notify_off`;
+  `notify()` helper (respects settings key `notifications` {order, reading, reply, venus} and the member's switches);
+  triggers: new order + every status change (`notify_order_new`, `notify_order`), reading paid (`notify_reading`),
+  Salon reply to author and repliers (`notify_salon_reply`); `notify_venus_matches` now always writes a site
+  notification (the e-mail only once `venus_mail_ready`). Bell `components/notifications/NotificationsBell.tsx` in
+  the header (`HeaderActions`), switches in Account › Settings. Texts: namespace `Notifications`.
+- **Admin › Notifications** (`/admin/notifications`, admin only): send a message to members by audience (all,
+  newsletter, roles, Venus signs, elements, exact e-mails; rpc `admin_broadcast`), history with read counts
+  (`notification_stats`), withdraw (`admin_unsend`), automatic member kinds and team alerts on/off.
+- **Team bell** `components/admin/AdminBell.tsx` in the dashboard rail and phone header: live to-do (`admin_todo`:
+  pending orders, readings, HOV APP orders, open hunt/trade-in requests, reviews to approve, open reports, holds) and
+  the activity feed `admin_events` (triggers on orders, readings, app_orders, house_requests, reviews, reports,
+  profiles, newsletter; settings key `admin_events`; "seen" per staff member in `admin_event_reads`).
+- **Header**: icon buttons the same size on phones (h-9 w-8, account h-8), logo 28/36/40 px, bag as an icon with a
+  badge on phones. **Spacing**: `globals.css` shortens big spacing steps (16–40) inside `<main>` on every page.
+- **Phone tab bar**: new Extra mark; six icon sets in `components/icons/TabIcons.tsx` (classic, celeste, deco, solid,
+  orbit, duo), chosen by the owner in Admin › Sections (`TabIconSetPicker`, setting `bottom_icon_set`); a per-tab
+  uploaded icon still wins. The bottom-menu card also switches the bar off for everyone (setting `mobile_nav`).
+  The owner asked for icon sets "made with Higgsfield": the sets were drawn as SVG (crisp at 20 px, follow the
+  theme colour); if he still wants Higgsfield pictures, generate them cheaply and upload per tab.
+- Gift finder: picks a saved chart (`saved_charts`).
+
 ### Open
 - Deploy `hov-mail` (verify_jwt false) with the two files from `supabase/functions/hov-mail/` so `venus_match` works,
   then `insert into site_settings (key, value) values ('venus_mail_ready', 'true') on conflict (key) do update set value = 'true';`
   Until then `notify_venus_matches` refuses with `mail_not_ready` (so nobody is marked as told without an e-mail).
 - Build of 49484ca (all of session 13) completed and published; not yet clicked through on the live site.
 - Ideas still not built: 15 runway archive (licensed pictures), 17 video lookbook (credits: propose first), 20 the Zine.
-- Salon notifications; saved-chart picker in the gift finder; the "round of ~20 new things per section".
+- The "round of ~20 new things per section". Not seen on the live site yet: bells, admin notifications page, icon sets.
