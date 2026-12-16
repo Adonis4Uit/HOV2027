@@ -121,3 +121,15 @@ Storage: public bucket `media` (staff upload/update/delete).
 - Passports: `lib/passports.ts`, `components/account/PassportTools.tsx`, `components/hovapp/{PassportsBlock,VenusTodayWidget}.tsx`.
 - Site effects: `siteTheme.fx` in `lib/site-themes.ts`, `NavMotion fx`, `components/layout/CardCursor.tsx`.
 
+
+## Session 18 additions
+- Feature switches: `lib/features.ts` (setting `features`) + `useFeature()` in `components/ui/SiteUi.tsx`; admin
+  `components/admin/FeaturesEditor.tsx` (tab in Admin › HOV APP).
+- Scanner extras `components/hovapp/ScanExtras.tsx` (helpers `scanImage`, `scanHistory/pushScan`, `garmentColour`,
+  `colourFit` in `lib/face-scan.ts`; `lib/colour-names.ts`).
+- App: `TodayExtras.tsx`, `Badges.tsx` (`lib/app-badges.ts`), `/hovapp/widget` (`WidgetView.tsx`), manifest shortcuts.
+- Passports: `components/account/PassportExtras.tsx` (AffinityRank, PrintPassport, BirthdayVideoButton).
+- Site: `lib/lunar-shop.ts`, `components/astrology/VenusPerfume.tsx`, `/venus-quiz` (`components/quiz/VenusQuiz.tsx`),
+  `components/layout/SiteFxExtra.tsx` (SitePointer, SkyBackdrop, NightMode, `sunTimes`), `SiteFx` gained pointer, sky,
+  curtainColor, curtainMark, curtainLogo.
+- Raster menu icon sets in `public/media/tabs/<set>/` (`RASTER_SETS` in `components/icons/TabIcons.tsx`).

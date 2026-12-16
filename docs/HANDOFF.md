@@ -1,6 +1,6 @@
 # House of Venus — handoff
 
-Last update: 2026-12-16, session 17 (Claude, owner adonis.gagliardi@gmail.com). The newest section is at the bottom.
+Last update: 2026-12-16, session 18 (Claude, owner adonis.gagliardi@gmail.com). The newest section is at the bottom.
 Read `CLAUDE.md` (rules) and `docs/PROJECT.md` (architecture) first.
 
 ## State of the site
@@ -888,3 +888,70 @@ Next:
 - Alternative icon sets with Higgsfield (still open from 15:01), more app skins, header/theme previews on real devices.
 - Mannequin 3D still paused (owner's request).
 
+
+## Session 18 (2026-12-16 evening, commits 86d427f → 256c1e7, all pushed)
+Owner's list of 21 ideas (all except #7), each with its own switch and default in the dashboard, plus 4 bugs.
+
+### Bugs fixed (86d427f)
+- App admin shield looked like a sun: `AppShell` uses the `shield` icon.
+- Signed-out mobile header: gap between search/profile/bag set by `headerStyle.guestGapMobile` (default 18 px,
+  slider in Admin › Header), `HeaderActions` renders `<span data-hd-guest hidden>` when signed out.
+- Login from another browser stuck on «Welcome back», then blank Profile: `AuthForms.goSignedIn()` does a full page
+  load after login/signup/reset; `getSession()` in `lib/supabase/server.ts` is `cache()`d and raced with 6 s (falls back
+  to the cookie session); `proxy.ts` getUser raced with 4 s.
+- Gifts page showed pieces with another sign's badge: `ProductCard` prop `sign`, `ToolsShared.Matches` `groups`
+  (exact sign / same element), `GiftFinder` passes them.
+
+### Feature switches (new)
+- `lib/features.ts`: `FEATURE_DEFS` (key, group, default, labels pl/en/it) → setting `features`
+  (`site_settings`, guard `hovapp`). Keys: scanHistory, scanCompare, scanLive, scanCouple, paletteShop, wardrobeScan,
+  venusAlerts, voiceReading, homeWidget, badges, perfume, affinityRank, passportPdf, birthdayVideo, lunarShop, quiz
+  (all on) and nightMode (off). Read with `useFeature(key)` (`components/ui/SiteUi.tsx`; provided in both the site
+  and the app layout). Admin: tab «Extra features» in Admin › HOV APP (`components/admin/FeaturesEditor.tsx`, also in
+  /hovapp/admin), with «Back to defaults». All new texts are in messages → editable in Admin › Content.
+
+### Scanner extras (/hovapp/self, `components/hovapp/ScanExtras.tsx`, texts `HovApp.extras`)
+- History (#4): every v2 scan is saved on the phone (`pushScan` in `lib/face-scan.ts`, localStorage `hov.app.scans`,
+  max 40), chart of warmth/lightness, summer vs winter average, delete.
+- Before/after (#1): compare two scans (gauges and deltas).
+- Live drape (#2): camera + face map (landmark 152 = chin, 234/454 = face width), palette colour drawn under the chin.
+- Couple scanner (#3): two photos → `scanImage()` → two seasons and the shared colours (`colourFit`).
+- Garment check (#6): photo → `garmentColour()` (centre, background removed) → score vs your season palette.
+- Palette pieces (#5): `lib/colour-names.ts` maps the product colour name (pl/en/it) to hex; pieces scored with
+  `colourFit` against `SEASON_PALETTE` (page passes available pieces).
+
+### App
+- `components/hovapp/TodayExtras.tsx` (texts `HovApp.todayX`): outfit of the day from the Venus sign (Style texts +
+  `PALETTES`) and the alert when Venus changes sign within 3 days with «Let me know» (#9: Notification permission;
+  `hov.app.venusWatch`; the notification shows the first time the app opens after the ingress — web apps cannot push
+  without a push server); voice reading (#19, `speechSynthesis`, pl-PL/en-GB/it-IT); lunar shopping of the day
+  (#13); perfume (#21).
+- Badges (#22): `lib/app-badges.ts` (`markBadge`, `trackVisit` streak in `hov.app.days`), `components/hovapp/Badges.tsx`
+  in Me (texts `HovApp.badges`).
+- Home widget (#20): page `/hovapp/widget` (`WidgetView`, texts `HovApp.homeWidget`) + manifest `shortcuts`
+  (`/api/hovapp/manifest`: «My Venus today», Oracle, Scanner) + `WidgetLink` in Me. A real OS widget needs a native app.
+
+### Passports (/account/passports, `components/account/PassportExtras.tsx`, texts `PassportX`)
+- Affinity ranking (#12) of every pair (`harmony()` from VenusCompat), birthday video (#10: canvas + MediaRecorder,
+  7 s, mp4 when supported else webm, share/download), printable A4 passport (#11: new window, print / save as PDF).
+
+### Site
+- Lunar shopping calendar (#13): `lib/lunar-shop.ts` (`shopDay(phase, sign)`), shown in `sky/MoonCalendar.tsx`
+  (Astrology page) with stars and best-day marks; texts `LunarShop`.
+- Perfume by Venus sign (#21): `components/astrology/VenusPerfume.tsx` on /venus/[sign] and in the app; texts `Perfume`.
+- Quiz «Which Venus are you?» (#18): `/venus-quiz` (`components/quiz/VenusQuiz.tsx`, 4 element + 4 modality
+  questions → sign, share), teaser on /venus; texts `VenusQuiz`; 404 when the switch is off.
+- Theme › Effects (`lib/site-themes.ts` `SiteFx`): curtain colour, mark and logo (#14, CSS var `--hov-curtain`),
+  mouse pointer planet/star/venus/moon (#15, `SitePointer`), animated sky background stars / today's planets (#16,
+  `SkyBackdrop`); all default off/original, reset button. File `components/layout/SiteFxExtra.tsx`.
+- Night mode (#17, default OFF): `NightMode` sets `data-theme=dark` after local sunset (sunrise equation, city from
+  the time zone) only if the visitor never chose a theme (`localStorage.theme`).
+
+### Menu icons (#8)
+- Two picture sets made with Higgsfield (jobs f1308d8c… gold charms, 0e217c1f… celestial enamel), cut in the
+  Higgsfield sandbox into `public/media/tabs/{gold,enamel}/<tab>.webp` (160 px, transparent). `TabIcons.tsx`
+  `TAB_SETS` + `RASTER_SETS`; selectable in Admin › Sections (bottom bar) and Admin › HOV APP › Design (menu icons).
+
+### Next
+- Verify on a phone: live drape, couple scanner, notifications, birthday video (Safari records mp4).
+- The owner will receive 30 new ideas in the final message of session 18.

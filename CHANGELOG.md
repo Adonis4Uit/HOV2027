@@ -3,6 +3,18 @@
 Newest first. Each entry is one work session; details (files, tables, commits) are in
 `docs/HANDOFF.md`. Dates are 2026.
 
+## 16 December — session 18 (21 ideas, each with its switch)
+- **Fixes**: admin shield icon in the app, tighter header icons on phones when signed out, login from another browser
+  no longer stuck, gifts now show pieces of the right Venus sign.
+- **Extra features with on/off switches** in Admin › HOV APP › Extra features (night mode off by default).
+- **Scanner**: scan history with summer/winter trend, before/after, live colour drape, couple scanner, «does this
+  garment suit me?», pieces of your palette from the shop.
+- **App**: outfit of the day and alert when Venus changes sign, voice reading, lunar shopping, Venus perfume, badges,
+  «My Venus today» page with home-screen shortcuts.
+- **Passports**: affinity ranking, printable A4 passport, birthday video.
+- **Site**: lunar shopping calendar, «Which Venus are you?» quiz, curtain colour and logo, custom mouse pointer,
+  animated sky background, night mode after sunset, two new menu icon sets made with Higgsfield.
+
 ## 16 December — session 17 (scanner v2, app design, effects)
 - **New colour scanner in the HOV APP**: it finds the face by itself (478 points, eyes and iris included), with a
   live camera guide that shoots on its own when the face is steady, or a photo. A realistic scan animation (mesh,
