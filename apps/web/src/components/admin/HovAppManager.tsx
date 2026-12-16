@@ -9,7 +9,8 @@ import { APP_SKINS, SKIN_SWATCH } from "@/lib/app-skins";
 import { APP_COST_KEYS, type AppPlans, type AuthProviders, type HovAppSettings } from "@/lib/settings";
 import { HovAppData, type AdminAppMember, type AdminAppOrder } from "./HovAppData";
 import { TestMode } from "./TestMode";
-import { CLOTHES, GARMENT_CATEGORIES, GARMENT_FINISHES, GARMENT_SHAPES, SAMPLE_GARMENTS, type Garment, type GarmentCategory, type Views } from "@/lib/tryon";
+import { CLOTHES, CUT_OPTIONS, GARMENT_CATEGORIES, GARMENT_FINISHES, GARMENT_PATTERNS, GARMENT_SHAPES, SAMPLE_GARMENTS, type Garment, type GarmentCategory, type Views } from "@/lib/tryon";
+import { ADVICE_UI, CLOTH_UI, CUT_FIELDS, CUT_LABELS, CUT_UI, FABRIC_LABELS, FLARE_ON, PATTERN_LABELS } from "@/lib/tryon-labels";
 import { ImageUploader } from "./ImageUploader";
 import { useToast } from "./Toaster";
 import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass, labelClass, textareaClass } from "./ui";
@@ -140,6 +141,7 @@ function Switch({ on, set, label, help }: { on: boolean; set: (v: boolean) => vo
 export function HovAppManager({ initial, savedLabel, errorLabel }: { initial: { app: HovAppSettings; plans: AppPlans; garments: Garment[]; saved: boolean; providers: AuthProviders; orders: AdminAppOrder[]; members: AdminAppMember[]; testMode: { site: boolean; app: boolean }; myEmail: string; admin: boolean }; savedLabel: string; errorLabel: string }) {
   const locale = useLocale();
   const t = L[locale as Lang] ?? L.en;
+  const cl = (locale === "it" || locale === "pl" ? locale : "en") as "it" | "en" | "pl";
   const toast = useToast();
   const router = useRouter();
   const up = { upload: t.upload, uploading: t.uploading, help: "" };
@@ -300,7 +302,39 @@ export function HovAppManager({ initial, savedLabel, errorLabel }: { initial: { 
             )}
             <Switch on={app.ownPieces} set={(v) => setApp({ ...app, ownPieces: v })} label={t.own} help={t.ownHelp} />
             <Switch on={app.snapshots} set={(v) => setApp({ ...app, snapshots: v })} label={t.snaps} help={t.snapsHelp} />
+            <Switch on={app.photoCloth} set={(v) => setApp({ ...app, photoCloth: v })} label={CLOTH_UI[cl].label} help={CLOTH_UI[cl].help} />
+            <Switch on={app.advice} set={(v) => setApp({ ...app, advice: v })} label={ADVICE_UI[cl].label} help={ADVICE_UI[cl].help} />
           </div>
+          {app.advice && (
+            <div className="mt-5 rounded-lg border border-black/10 p-4 dark:border-white/15">
+              <p className="text-[11px] font-medium tracking-[0.08em] text-black/55 uppercase dark:text-white/55">{ADVICE_UI[cl].looks}</p>
+              <p className="mt-1 text-xs leading-relaxed text-black/50 dark:text-white/50">{ADVICE_UI[cl].looksHelp}</p>
+              <div className="mt-3 space-y-2">
+                {SIGNS.map((sg) => {
+                  const cur = app.signLooks[sg] ?? [];
+                  return (
+                    <details key={sg} className="rounded-lg border border-black/10 px-3 py-2 dark:border-white/15">
+                      <summary className="flex cursor-pointer items-center justify-between gap-3 text-sm">
+                        <span className="capitalize">{sg}</span>
+                        <span className="text-xs text-black/50 dark:text-white/50">{cur.length ? `${cur.length} · ${cur.map((x) => list.find((g) => g.slug === x)?.name[locale] || x).join(", ")}` : ADVICE_UI[cl].auto}</span>
+                      </summary>
+                      <div className="mt-3 flex flex-wrap gap-1.5 pb-1">
+                        {list.map((g) => {
+                          const on = cur.includes(g.slug);
+                          return (
+                            <button key={g.id} type="button" aria-pressed={on} onClick={() => setApp({ ...app, signLooks: { ...app.signLooks, [sg]: on ? cur.filter((x) => x !== g.slug) : [...cur, g.slug].slice(0, 8) } })}
+                              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs ${on ? "border-[#B08D57] bg-[#B08D57]/15" : "border-black/15 dark:border-white/20"}`}>
+                              <span className="h-3.5 w-3.5 rounded-full ring-1 ring-black/10" style={{ background: g.color }} /> {g.name[locale] || g.name.en || g.slug}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </details>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           {saveBar(() => save("hov_app", app))}
         </Card>
       )}
@@ -359,13 +393,44 @@ export function HovAppManager({ initial, savedLabel, errorLabel }: { initial: { 
                         </Field>
                         <Field label={t.finish}>
                           <select className={inputClass} value={g.finish} onChange={(e) => patch(g.id, { finish: e.target.value as Garment["finish"] })}>
-                            {GARMENT_FINISHES.map((x) => <option key={x} value={x}>{x}</option>)}
+                            {GARMENT_FINISHES.map((x) => <option key={x} value={x}>{FABRIC_LABELS[x]?.[cl] ?? x}</option>)}
                           </select>
                         </Field>
+                        {(CLOTHES as readonly string[]).includes(g.category) && (
+                          <Field label={CUT_UI[cl].pattern}>
+                            <select className={inputClass} value={g.pattern ?? "none"} onChange={(e) => patch(g.id, { pattern: e.target.value === "none" ? null : (e.target.value as Garment["pattern"]) })}>
+                              {GARMENT_PATTERNS.map((x) => <option key={x} value={x}>{PATTERN_LABELS[x]?.[cl] ?? x}</option>)}
+                            </select>
+                          </Field>
+                        )}
                         <Field label={t.color}><input type="color" className="h-10 w-full cursor-pointer rounded-md border border-black/10 dark:border-white/15" value={g.color} onChange={(e) => patch(g.id, { color: e.target.value })} /></Field>
                         <Field label={t.color2}><input type="color" className="h-10 w-full cursor-pointer rounded-md border border-black/10 dark:border-white/15" value={g.color2 ?? g.color} onChange={(e) => patch(g.id, { color2: e.target.value })} /></Field>
                         <Field label={t.product}><input className={inputClass} value={g.product_slug ?? ""} onChange={(e) => patch(g.id, { product_slug: e.target.value.trim() || null })} /></Field>
                       </div>
+                      {CUT_FIELDS[g.category] && (
+                        <div className="rounded-lg border border-black/10 p-4 dark:border-white/15">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <p className="text-[11px] font-medium tracking-[0.08em] text-black/55 uppercase dark:text-white/55">{CUT_UI[cl].title}</p>
+                            {g.cut && <button type="button" className="text-xs underline decoration-dotted" onClick={() => patch(g.id, { cut: null })}>{CUT_UI[cl].reset}</button>}
+                          </div>
+                          <p className="mt-1 text-xs leading-relaxed text-black/50 dark:text-white/50">{CUT_UI[cl].help}</p>
+                          <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                            {CUT_FIELDS[g.category]!.map((k) => (
+                              <Field key={k} label={CUT_LABELS[k]!.label[cl]}>
+                                <select className={inputClass} value={(g.cut as Record<string, string> | null | undefined)?.[k] ?? ""} onChange={(e) => { const next = { ...(g.cut ?? {}) } as Record<string, unknown>; if (e.target.value) next[k] = e.target.value; else delete next[k]; patch(g.id, { cut: Object.keys(next).length ? (next as Garment["cut"]) : null }); }}>
+                                  <option value="">{CUT_UI[cl].auto}</option>
+                                  {(CUT_OPTIONS as Record<string, readonly string[]>)[k]!.map((x) => <option key={x} value={x}>{CUT_LABELS[k]!.options[x]?.[cl] ?? x}</option>)}
+                                </select>
+                              </Field>
+                            ))}
+                            {FLARE_ON.includes(g.category) && (
+                              <Field label={`${CUT_UI[cl].flare} · ${g.cut?.flare === undefined ? CUT_UI[cl].auto : Math.round((g.cut.flare ?? 0) * 100) + "%"}`}>
+                                <input type="range" min={0} max={1} step={0.05} value={g.cut?.flare ?? 0.25} onChange={(e) => patch(g.id, { cut: { ...(g.cut ?? {}), flare: Number(e.target.value) } })} className="h-10 w-full accent-[#B08D57]" />
+                              </Field>
+                            )}
+                          </div>
+                        </div>
+                      )}
                       <Field label={t.venus}>
                         <div className="flex flex-wrap gap-1.5">
                           {SIGNS.map((s) => {

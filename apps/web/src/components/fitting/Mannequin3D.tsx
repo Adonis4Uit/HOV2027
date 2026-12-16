@@ -43,7 +43,7 @@ const POSE: Record<MannequinPose, { aR: [number, number, number, number]; aL: [n
   open: { aR: [0.55, 0, -0.22, 0], aL: [0.55, 0, -0.22, 0], lR: 0, lL: 0, tilt: 0 },
   walk: { aR: [0.14, 0.34, -0.35, 0], aL: [0.14, -0.38, -0.45, 0], lR: -0.3, lL: 0.24, tilt: 0 },
 };
-const CLOTH: Record<GarmentFinish, { rough: number; sheen: number; clear: number; metal?: number }> = {
+const CLOTH: Partial<Record<GarmentFinish, { rough: number; sheen: number; clear: number; metal?: number }>> & { matte: { rough: number; sheen: number; clear: number; metal?: number } } = {
   metal: { rough: 0.22, sheen: 0, clear: 0, metal: 1 },
   pearl: { rough: 0.18, sheen: 0.8, clear: 1 },
   matte: { rough: 0.85, sheen: 0.2, clear: 0 },
@@ -81,7 +81,7 @@ type Api = MannequinApi;
  * in seven finishes and four poses, that wears the chosen pieces as tailored shells in the fabric
  * sampled from each packshot. Drag sideways to turn it, pinch / wheel / buttons to zoom.
  */
-export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", scans, motion = "idle", className, labels, immersive, onApi }: { gender: Gender; finish: MannequinFinish; pose: MannequinPose; wear: Garment[]; sculpt?: MannequinStyle; motion?: FitMotion; /** GLB bodies for the "scan" style. */ scans?: { female?: string; male?: string }; className?: string; immersive?: boolean; onApi?: (api: MannequinApi) => void; labels: { zoomIn: string; zoomOut: string; loading: string; hint: string; reset: string; auto: string; front: string; side: string; back: string } }) {
+export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", scans, photoCloth = true, motion = "idle", className, labels, immersive, onApi }: { photoCloth?: boolean; gender: Gender; finish: MannequinFinish; pose: MannequinPose; wear: Garment[]; sculpt?: MannequinStyle; motion?: FitMotion; /** GLB bodies for the "scan" style. */ scans?: { female?: string; male?: string }; className?: string; immersive?: boolean; onApi?: (api: MannequinApi) => void; labels: { zoomIn: string; zoomOut: string; loading: string; hint: string; reset: string; auto: string; front: string; side: string; back: string } }) {
   const host = useRef<HTMLDivElement>(null);
   const onReady = useRef(onApi);
   onReady.current = onApi;
@@ -322,7 +322,7 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", sc
           joints = null;
           rigid = false;
           figure.rotation.z = 0;
-          fig = makeFigure(THREE, bm.map, bm.normals, skin, wear, textures);
+          fig = makeFigure(THREE, bm.map, bm.normals, skin, wear, textures, { photoCloth });
           fig.setPose(fitPose);
           fig.setMotion(fitMotion);
           figure.add(fig.group);
@@ -1029,7 +1029,7 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", sc
     };
   }, []);
 
-  const wearKey = wear.map((g) => `${g.slug}:${g.color}:${g.color2 ?? ""}:${g.finish}:${g.category}:${g.shape ?? ""}:${g.packshot ?? ""}`).join("|");
+  const wearKey = wear.map((g) => `${g.slug}:${g.color}:${g.color2 ?? ""}:${g.finish}:${g.category}:${g.shape ?? ""}:${g.packshot ?? ""}:${g.pattern ?? ""}:${g.cut ? JSON.stringify(g.cut) : ""}`).join("|");
   const scanUrl = sculpt === "scan" ? scans?.[gender] : undefined;
   useEffect(() => {
     const a = api.current;

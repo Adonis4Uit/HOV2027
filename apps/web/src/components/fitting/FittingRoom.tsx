@@ -15,6 +15,7 @@ import { gname, MANNEQUIN_PHOTO, type Garment, type Views } from "@/lib/tryon";
 import { FINISHES, FOCUSES, Mannequin3D, MANNEQUIN_STYLES, POSES, type Gender, type MannequinApi, type MannequinFinish, type MannequinPose, type MannequinStyle } from "./Mannequin3D";
 import { FIT_MOTIONS, type FitMotion } from "./engine";
 import { PieceSheet } from "./PieceSheet";
+import { VenusAdvice } from "./VenusAdvice";
 import { composeLook, deliver } from "./snapshot";
 
 const VIEWS = ["front", "side", "back"] as const;
@@ -40,7 +41,7 @@ const write = (k: string, v: unknown) => {
  * open full screen; it wears the house pieces and your own (photographed and cut out in the browser). Every
  * combination is read: the Venus sign and the style it speaks to. Looks can be saved and kept as pictures.
  */
-export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { garments: Garment[]; photos?: { female: string; male: string }; /** Admin › HOV APP › Fitting room. */ config?: { mannequin: MannequinStyle; ownPieces: boolean; snapshots: boolean; scans?: { female?: string; male?: string } } }) {
+export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { garments: Garment[]; photos?: { female: string; male: string }; /** Admin › HOV APP › Fitting room. */ config?: { mannequin: MannequinStyle; ownPieces: boolean; snapshots: boolean; scans?: { female?: string; male?: string }; photoCloth?: boolean; /** The counsel of Venus, and looks composed for each sign. */ advice?: boolean; signLooks?: Partial<Record<string, string[]>> } }) {
   const cfg = config ?? { mannequin: "couture" as MannequinStyle, ownPieces: true, snapshots: true };
   const t = useTranslations("Fitting");
   const ts = useTranslations("Signs");
@@ -235,6 +236,7 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
             sculpt={sculpt}
             motion={motion}
             scans={cfg.scans}
+            photoCloth={cfg.photoCloth !== false}
             immersive={full}
             onApi={(a) => (mq.current = a)}
             className={cn("absolute inset-0 transition-opacity duration-500", full && "bottom-24", mode === "photo" && "pointer-events-none opacity-0")}
@@ -384,6 +386,11 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
               <Link href={`/shop?venus=${top}`} className={cn(chip, "border-hairline hover:border-gold")}>{t("shopSign", { sign: ts(top) })} →</Link>
             </div>
           </section>
+        )}
+        {cfg.advice !== false && (
+          <VenusAdvice wear={wear} all={all} gender={gender} mine={myVenus} lead={top} presets={cfg.signLooks}
+            onWear={(slugs) => { setWorn(slugs); setFocus(slugs[0] ?? null); setMode("3d"); }}
+            onSwap={(out, into) => { setWorn((w) => w.map((x) => (x === out.slug ? into.slug : x))); setFocus(into.slug); }} />
         )}
         {looks.length > 0 && (
           <section>

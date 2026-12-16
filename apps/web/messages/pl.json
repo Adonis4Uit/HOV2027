@@ -3890,10 +3890,22 @@
     "mineWear": "Przymierz",
     "fabric": {
       "matte": "Bawełna / mat",
-      "satin": "Jedwab / satyna",
+      "satin": "Satyna",
       "velvet": "Aksamit",
       "wool": "Wełna",
-      "leather": "Skóra"
+      "leather": "Skóra",
+      "cotton": "Bawełna",
+      "linen": "Len",
+      "silk": "Jedwab",
+      "tweed": "Tweed",
+      "herringbone": "Jodełka",
+      "denim": "Dżins",
+      "knit": "Dzianina",
+      "patent": "Lakier",
+      "chiffon": "Szyfon",
+      "sequin": "Cekiny",
+      "metal": "Metal",
+      "pearl": "Perła"
     },
     "sculpt": {
       "couture": "Couture",
@@ -3919,6 +3931,100 @@
     "photoKinds": {
       "studio": "Cała stylizacja",
       "editorial": "Editorial"
+    },
+    "pattern": {
+      "none": "Gładka",
+      "pinstripe": "Prążek",
+      "stripe": "Paski",
+      "check": "Krata",
+      "houndstooth": "Pepitka",
+      "polka": "Grochy"
+    },
+    "minePattern": "Wzór",
+    "mineCut": "Krój",
+    "mineCutAuto": "Automatycznie",
+    "cut": {
+      "fit": "Dopasowanie",
+      "length": "Długość",
+      "sleeve": "Rękaw",
+      "neck": "Dekolt",
+      "leg": "Nogawka",
+      "buttons": "Guziki"
+    },
+    "advice": {
+      "kicker": "Rada Wenus",
+      "title": "Wenus w znaku {sign}",
+      "mine": "Twoja",
+      "score": "zgodność stylizacji",
+      "pick": "Wybierz znak",
+      "loves": "Kocha",
+      "avoids": "Unika",
+      "verdict": {
+        "tune": "W harmonii",
+        "ok": "Pasuje",
+        "off": "Daleko"
+      },
+      "why": {
+        "named": "wybrane przez dom dla tego znaku",
+        "colour": "kolor z jego palety",
+        "fabric": "tkanina, którą kocha",
+        "neutral": "neutralny kolor dla każdego",
+        "none": "ani kolor, ani tkanina nie mówią do tego znaku"
+      },
+      "swap": "Spróbuj „{into}” zamiast „{out}”: mówi do tego znaku więcej.",
+      "wear": "Załóż stylizację Wenus w znaku {sign}",
+      "wearHint": "{n, plural, one {# wybrana rzecz} few {# wybrane rzeczy} many {# wybranych rzeczy} other {# wybranej rzeczy}} dla tego znaku: zastępuje to, co manekin ma teraz na sobie.",
+      "wearEmpty": "Nie ma jeszcze rzeczy dla tego manekina.",
+      "sign": {
+        "aries": {
+          "loves": "Czyste cięcia, mocne ramiona, czerwień i czerń, skóra i dżins: rzeczy, które zakłada się jednym ruchem.",
+          "avoids": "Falbany, warstwa na warstwie, przykurzone tony gaszące energię."
+        },
+        "taurus": {
+          "loves": "Ciężkie, miękkie w dotyku tkaniny: kaszmir, aksamit, gruby jedwab; wygodne linie, tony ziemi i złoto.",
+          "avoids": "Błyszczące syntetyki, sztywne lub drapiące rzeczy, skąpe kroje."
+        },
+        "gemini": {
+          "loves": "Dwie rzeczy w rozmowie: wzory, paski, lekkie marynarki, jasne kolory; dodatki, które zmieniają stylizację.",
+          "avoids": "Jednolity total look i ciężkie tkaniny, które spowalniają ruch."
+        },
+        "cancer": {
+          "loves": "Prany jedwab, miękka dzianina, perły, mleczna biel i srebro; linie, które otulają.",
+          "avoids": "Twarde cięcia, sztywna skóra, krzykliwe kolory."
+        },
+        "leo": {
+          "loves": "Złoto, aksamit, satyna łapiąca światło; mocne ramiona, rzecz, która wchodzi do pokoju pierwsza.",
+          "avoids": "Bezimienny beż, rzeczy, które chowają, matowe tkaniny."
+        },
+        "virgo": {
+          "loves": "Len, chrupka bawełna, cienka wełna; czyste kroje, dokładne detale, naturalne tony.",
+          "avoids": "Cekiny za dnia, niedbałe podwinięcia, nadmiar ozdób."
+        },
+        "libra": {
+          "loves": "Proporcje w równowadze: jedwab, szyfon, pudrowy róż, przydymiony błękit; sukienka, która dobrze się układa.",
+          "avoids": "Niezgrabne objętości, zgrzytające zestawienia, szorstkie tkaniny."
+        },
+        "scorpio": {
+          "loves": "Głęboka czerń, burgund, skóra, aksamit, satyna: linie blisko ciała i detal odkrywany później.",
+          "avoids": "Cukierkowe pastele, wesołe nadruki, przezroczystość bez tajemnicy."
+        },
+        "sagittarius": {
+          "loves": "Rzeczy do ruchu: dżins, dzianina, skóra, fiolet i camel; coś znalezionego w podróży.",
+          "avoids": "Wszystko, co uciska, obcasy, które spowalniają, sztywna elegancja."
+        },
+        "capricorn": {
+          "loves": "Krawiectwo: wełna, tweed, jodełka, grafit i czerń; płaszcz na dwadzieścia lat.",
+          "avoids": "Trend sezonu, logo na widoku, tkaniny, które się poddają."
+        },
+        "aquarius": {
+          "loves": "Jeden nieoczekiwany element: metal, lakier, elektryczny błękit, asymetria, vintage obok przyszłości.",
+          "avoids": "Mundurek, idealne dopasowanie, „zawsze tak się robiło”."
+        },
+        "pisces": {
+          "loves": "Szyfon, jedwab, perła: lekkie warstwy, morska zieleń, lila, płynne linie poruszające się z Tobą.",
+          "avoids": "Sztywne konstrukcje, twarde kolory, rzeczy, które hałasują."
+        }
+      }
     }
   },
   "Extra": {

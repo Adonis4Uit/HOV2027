@@ -20,7 +20,7 @@ const decorSrc = (k: string) => (k === "voucher" ? gen("gifts", k) : k === "venu
 /** Pictures of the HOV app (scanner choice, fitting room). */
 export const APP_KEYS = ["self", "wardrobe", "fitting"] as const;
 /** Pictures of the Venus Lab pages (astral wardrobe, scent, date night, certificate, club…). */
-export const LAB_KEYS = ["wardrobe", "tension", "scent", "datenight", "today", "certificate", "club", "hunt", "tradein", "capsule"] as const;
+export const LAB_KEYS = ["wardrobe", "tension", "scent", "datenight", "today", "certificate", "club", "hunt", "tradein"] as const;
 export const PURPOSE_KEYS = ["sky", "earth", "personal", "male", "female", "social", "spiritual"] as const;
 export const GUIDE_KEYS = ["glossary", "sizes", "care"] as const;
 export type PageHeroKey = (typeof PAGE_HERO_KEYS)[number];

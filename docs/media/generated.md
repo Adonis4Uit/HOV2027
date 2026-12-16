@@ -32,3 +32,9 @@ charcoal-fedora, black-patent-pumps, cognac-oxfords, gold-medallion, pearl-stran
 
 ## 2026-12-15 (late) — scanned mannequins (Hyper3D Rodin Gen-2.5 image-to-3D, 2 × 12.5 = 25 credits)
 `gen/tryon/mannequin-f.glb`, `gen/tryon/mannequin-m.glb`: geometry only, made from `mannequin-f.png` / `mannequin-m.png`.
+
+## 2026-12-16 (morning) — HOV APP and Venus Lab pictures (12 pictures, 12 credits; balance 940.38 → 928.38)
+`gen/app/`: self (self scan), wardrobe (wardrobe scan), fitting (fitting room) = slots `app.*`.
+`gen/lab/`: wardrobe, tension, scent, datenight, today, certificate, club, hunt, tradein = slots `lab.*`.
+All replaceable in Admin › Images. No video and no 3D model was generated in this session (3D is on pause).
+

@@ -2,7 +2,7 @@
  * Reads a packshot in the browser: finds the garment against its plain background, its main colour and a
  * small square of its fabric (used as the cloth of the 3D mannequin). Nothing is uploaded.
  */
-export type Fabric = { color: string; swatch: HTMLCanvasElement | null };
+export type Fabric = { color: string; swatch: HTMLCanvasElement | null; /** How wide the square is, as a part of the garment's width in the picture. */ part: number };
 const cache = new Map<string, Promise<Fabric | null>>();
 // Where on the garment the fabric is cleanest (fractions of its bounding box).
 const SPOT: Record<string, [number, number]> = { dress: [0.5, 0.62], top: [0.5, 0.55], jacket: [0.3, 0.55], coat: [0.3, 0.5], trousers: [0.3, 0.32], skirt: [0.5, 0.55] };
@@ -48,23 +48,29 @@ export function fabricOf(url: string, category: string): Promise<Fabric | null> 
           }
         if (n < 60) return resolve(null);
         const color = hex(R / n, G / n, B / n);
-        // The fabric square, taken from the full-size picture.
+        // The fabric square, taken from the full-size picture: as large as stays on the cloth (a print needs room to show
+        // its motif), smaller when the piece is narrow there. A square that fell on the background is not cloth; a cloth
+        // with some of the background's colour in it (a white stripe on white paper) still is.
         const [fx, fy] = SPOT[category] ?? [0.5, 0.5];
         const bw = (x1 - x0) / k, bh = (y1 - y0) / k;
-        const size = Math.max(24, Math.round(Math.min(bw, bh) * 0.16));
-        const sx = Math.round(x0 / k + bw * fx - size / 2), sy = Math.round(y0 / k + bh * fy - size / 2);
-        const sw = document.createElement("canvas");
-        sw.width = sw.height = 128;
-        const sx2 = sw.getContext("2d", { willReadFrequently: true })!;
-        sx2.drawImage(img, sx, sy, size, size, 0, 0, 128, 128);
-        const sd = sx2.getImageData(0, 0, 128, 128).data;
-        let m = 0, cnt = 0;
-        for (let i = 0; i < sd.length; i += 64) {
-          m += far([sd[i]!, sd[i + 1]!, sd[i + 2]!]) ? 1 : 0;
-          cnt++;
+        let best: { sw: HTMLCanvasElement; on: number; size: number } | null = null;
+        for (const frac of [0.34, 0.24, 0.16]) {
+          const size = Math.max(24, Math.round(Math.min(bw, bh) * frac));
+          const sx = Math.round(x0 / k + bw * fx - size / 2), sy = Math.round(y0 / k + bh * fy - size / 2);
+          const sw = document.createElement("canvas");
+          sw.width = sw.height = 128;
+          const sx2 = sw.getContext("2d", { willReadFrequently: true })!;
+          sx2.drawImage(img, sx, sy, size, size, 0, 0, 128, 128);
+          const sd = sx2.getImageData(0, 0, 128, 128).data;
+          let m = 0, cnt = 0, edge = 0, ec = 0;
+          for (let i = 0; i < sd.length; i += 64) { m += far([sd[i]!, sd[i + 1]!, sd[i + 2]!]) ? 1 : 0; cnt++; }
+          // The rim of the square: if it is mostly background the square overhangs the piece.
+          for (let q = 0; q < 128; q += 4) for (const o of [q * 4, (127 * 128 + q) * 4, q * 128 * 4, (q * 128 + 127) * 4]) { edge += far([sd[o]!, sd[o + 1]!, sd[o + 2]!]) ? 1 : 0; ec++; }
+          const on = m / cnt;
+          if (on > 0.5 && edge / ec > 0.45) { best = { sw, on, size }; break; }
+          if (!best && frac === 0.16 && on > 0.4) best = { sw, on, size };
         }
-        // If the square fell on the background (odd cut, open garment) keep the flat colour only.
-        resolve({ color, swatch: m / cnt > 0.8 ? sw : null });
+        resolve({ color, swatch: best ? best.sw : null, part: best ? best.size / Math.max(1, bw) : 0 });
       } catch {
         resolve(null);
       }
@@ -73,6 +79,47 @@ export function fabricOf(url: string, category: string): Promise<Fabric | null> 
   });
   cache.set(key, p);
   return p;
+}
+
+/**
+ * The cloth of a packshot, ready to be laid on a 3D piece: the fabric square with the photo's lighting taken out
+ * (soft folds and shadows would repeat as stains), so only the weave and the print remain around the true colour.
+ * `busy` tells a printed or patterned cloth (stripes, flowers, checks) from a plain one.
+ */
+// How wide a piece of each kind lies in its packshot (metres): what turns a part of the picture into a size of cloth.
+const WIDTH: Record<string, number> = { dress: 0.5, top: 0.62, jacket: 0.68, coat: 0.7, trousers: 0.46, skirt: 0.5 };
+export async function clothOf(url: string, category: string): Promise<{ canvas: HTMLCanvasElement; color: string; busy: boolean; /** The side of the square on the real piece, in metres. */ tile: number } | null> {
+  const f = await fabricOf(url, category);
+  if (!f?.swatch) return null;
+  try {
+    const S = 128, src = f.swatch.getContext("2d", { willReadFrequently: true })!.getImageData(0, 0, S, S), d = src.data;
+    // Mean colour and a wide blur (box, by summed-area table) of each channel.
+    const R = 20, W = S + 1, sat = [0, 1, 2].map(() => new Float64Array(W * W)), mean = [0, 0, 0];
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) for (let c = 0; c < 3; c++) {
+      const v = d[(y * S + x) * 4 + c]!;
+      mean[c]! += v;
+      sat[c]![(y + 1) * W + x + 1] = v + sat[c]![y * W + x + 1]! + sat[c]![(y + 1) * W + x]! - sat[c]![y * W + x]!;
+    }
+    for (let c = 0; c < 3; c++) mean[c]! /= S * S;
+    const out = document.createElement("canvas");
+    out.width = out.height = S;
+    const ctx = out.getContext("2d")!, img = ctx.createImageData(S, S);
+    let dev = 0;
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const x0 = Math.max(0, x - R), x1 = Math.min(S, x + R + 1), y0 = Math.max(0, y - R), y1 = Math.min(S, y + R + 1), n = (x1 - x0) * (y1 - y0), o = (y * S + x) * 4;
+      for (let c = 0; c < 3; c++) {
+        const blur = (sat[c]![y1 * W + x1]! - sat[c]![y0 * W + x1]! - sat[c]![y1 * W + x0]! + sat[c]![y0 * W + x0]!) / n;
+        const hi = d[o + c]! - blur;
+        dev += Math.abs(hi);
+        img.data[o + c] = Math.max(0, Math.min(255, mean[c]! + hi));
+      }
+      img.data[o + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    return { canvas: out, color: f.color, busy: dev / (S * S * 3) > 9, tile: Math.min(0.3, Math.max(0.04, f.part * (WIDTH[category] ?? 0.5))) };
+  } catch {
+    return null; // a picture from another origin without CORS: keep the drawn cloth
+  }
 }
 
 export type Cutout = { dataUrl: string; color: string; ratio: number };

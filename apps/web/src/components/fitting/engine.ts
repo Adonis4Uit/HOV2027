@@ -3,7 +3,8 @@ import { armR, PART, readBody, ringC, ringR, trunkR, type BodyMap, plausible } f
 import { dress, type Cut, type Piece } from "@/lib/fit/garments";
 import { BONES, joints, PARENT, weightsAt } from "@/lib/fit/skin";
 import { standinBody } from "@/lib/fit/standin";
-import type { Garment } from "@/lib/tryon";
+import { clothOf } from "@/lib/packshot";
+import { CLOTHES, type Garment } from "@/lib/tryon";
 import { clothMaterial, fabricOfFinish, type Fabric, type Pattern } from "./fabrics";
 
 /**
@@ -68,7 +69,7 @@ export function bodyMap(gender: "female" | "male", src: Source | null): { map: B
 const bodyGeo = new WeakMap<BodyMap, T.BufferGeometry>();
 const SECOND: Partial<Record<string, { fabric: Fabric; color: string }>> = { hat: { fabric: "satin", color: "#141113" }, shoes: { fabric: "leather", color: "#1c1410" }, jewelry: { fabric: "patent", color: "#6E1F2B" }, jacket: { fabric: "metal", color: "#b79452" }, coat: { fabric: "leather", color: "#2a2220" } };
 
-export function makeFigure(THREE: typeof T, map: BodyMap, normals: Float32Array | null, skin: T.Material, wear: Garment[], textures: T.Texture[]): Figure {
+export function makeFigure(THREE: typeof T, map: BodyMap, normals: Float32Array | null, skin: T.Material, wear: Garment[], textures: T.Texture[], opts: { photoCloth?: boolean } = {}): Figure {
   const group = new THREE.Group(), own: { geometry: T.BufferGeometry; material: T.Material }[] = [];
   // The skeleton, standing as the body was read.
   const J = joints(map);
@@ -120,20 +121,48 @@ export function makeFigure(THREE: typeof T, map: BodyMap, normals: Float32Array 
     }
     own.push({ geometry: g, material: m });
     add(g, m);
+    return m;
   };
+  let gone = false;
   for (const { g, built, clothes } of dress(map, wear as (Garment & { cut?: Cut | null })[])) {
     const pattern = (g as Garment & { pattern?: Pattern | null }).pattern ?? null;
     const main = clothMaterial(THREE, { color: g.color, color2: g.color2, fabric: fabricOfFinish(g.finish), pattern }, textures);
     const sec = SECOND[g.category], second = built.pieces.some((p) => p.mat === 1) ? clothMaterial(THREE, { color: g.color2 && /^#[0-9a-f]{6}$/i.test(g.color2) ? g.color2 : (sec?.color ?? "#222222"), fabric: sec?.fabric ?? "metal" }, textures) : null;
+    const mains = new Set<T.Material>([main]);
     for (const p of built.pieces) {
       if (!p.idx.length) continue;
-      meshOf(p, p.mat === 1 && second ? second : main);
+      const used = meshOf(p, p.mat === 1 && second ? second : main);
+      if (!(p.mat === 1 && second)) mains.add(used);
       if (clothes) for (let i = 0; i < p.part.length; i++) {
         const part = p.part[i]!;
         if (part === PART.armP || part === PART.armN) { sleeved = true; continue; }
         const s = Math.floor(p.pos[i * 3 + 1]! / 0.02);
         if (s >= 0 && s < clear.length) clear[s] = Math.max(clear[s]!, Math.abs(p.pos[i * 3]!));
       }
+    }
+    // The cloth of the photo itself: the packshot's own weave and print, laid over the drawn fabric (which keeps
+    // giving the relief and the sheen). A pattern chosen by hand in the dashboard wins over the photo.
+    if (opts.photoCloth !== false && clothes && g.packshot && !pattern && (CLOTHES as readonly string[]).includes(g.category)) {
+      void clothOf(g.packshot, g.category).then((c) => {
+        if (!c || gone) return;
+        // A colour changed by hand (far from the photo's own) means the photo no longer describes the piece.
+        const want = new THREE.Color(g.color), has = new THREE.Color(c.color);
+        if (Math.abs(want.r - has.r) + Math.abs(want.g - has.g) + Math.abs(want.b - has.b) > 0.42) return;
+        const tex = new THREE.CanvasTexture(c.canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.wrapS = tex.wrapT = THREE.MirroredRepeatWrapping;
+        // Texture coordinates are in metres: the square is laid at the size it has on the real piece.
+        tex.repeat.set(1 / c.tile, 1 / c.tile);
+        tex.anisotropy = 4;
+        textures.push(tex);
+        for (const m of mains) {
+          const pm = m as T.MeshPhysicalMaterial;
+          pm.map = tex;
+          pm.color.set(0xffffff);
+          pm.sheenColor?.set(c.color).lerp(new THREE.Color(0xffffff), 0.35);
+          pm.needsUpdate = true;
+        }
+      });
     }
     lift = Math.max(lift, built.lift ?? 0);
     pitch = Math.max(pitch, built.pitch ?? 0);
@@ -206,6 +235,6 @@ export function makeFigure(THREE: typeof T, map: BodyMap, normals: Float32Array 
     setPose: (p) => { pose = POSE[p] ? p : "relaxed"; },
     setMotion: (m) => { motion = m; },
     update,
-    dispose: () => { for (const o of own) { o.geometry.dispose(); o.material.dispose(); } skeleton.dispose(); },
+    dispose: () => { gone = true; for (const o of own) { o.geometry.dispose(); o.material.dispose(); } skeleton.dispose(); },
   };
 }

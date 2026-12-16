@@ -88,3 +88,19 @@ Storage: public bucket `media` (staff upload/update/delete).
 - Checking: `lib/fit/audit.ts` + `GET /api/fit-probe` (see HANDOFF, session 11).
 - Menus: `NavItem.children` (sub-menus), `site_settings.bottom_nav` (phone bar), page `/extra`.
 
+## Venus Lab (session 12)
+- `lib/lab.ts` (pure rules: wheel, tension, decans, scent, palette, sound, club tiers, measures), `components/lab/*`,
+  pages `/wardrobe`, `/today`, `/date-night`, `/hunt`, `/trade-in`, `/certificate/[id]`, `/account/certificates`,
+  `/account/club`. Switches: `site_settings.lab` (Admin › Venus Lab). Requests: table `house_requests`. RPCs
+  `garment_certificate`, `birthday_code`, `resend_mail`. Texts: namespace `Lab`. Pictures: slots `lab.*`, `app.*`.
+- App looks: `lib/app-skins.ts`; all app options live in `site_settings.hov_app` (`HovAppSettings` in `lib/settings.ts`).
+
+## Fit engine, session 12 additions
+- `trunk()` options added: `under` (the surface of what is already worn: the piece clears it), `folds`, `cap` (gusset),
+  `open.blend / cut / cutFrom` (slanted lap, cutaway). `trunk()` returns `{piece, outer, u}` so legs can be laid on the
+  seat (`legTube(..., shell)`).
+- `skin.ts`: hanging cloth below the crotch is weighted by its distance from the leg.
+- `lib/packshot.ts` `fabricOf` / `clothOf`: colour, swatch and a real-size, light-free tile of the cloth from a packshot.
+- `lib/tryon.ts`: `GARMENT_FINISHES`, `GARMENT_PATTERNS`, `Garment.cut`, `Garment.pattern`; labels in `lib/tryon-labels.ts`.
+- `lib/venus-wear.ts` (verdict, score, look per sign) + `components/fitting/VenusAdvice.tsx`.
+

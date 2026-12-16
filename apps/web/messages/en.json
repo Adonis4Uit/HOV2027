@@ -3890,10 +3890,22 @@
     "mineWear": "Wear it",
     "fabric": {
       "matte": "Cotton / matte",
-      "satin": "Silk / satin",
+      "satin": "Satin",
       "velvet": "Velvet",
       "wool": "Wool",
-      "leather": "Leather"
+      "leather": "Leather",
+      "cotton": "Cotton",
+      "linen": "Linen",
+      "silk": "Silk",
+      "tweed": "Tweed",
+      "herringbone": "Herringbone",
+      "denim": "Denim",
+      "knit": "Knit",
+      "patent": "Patent",
+      "chiffon": "Chiffon",
+      "sequin": "Sequins",
+      "metal": "Metal",
+      "pearl": "Pearl"
     },
     "sculpt": {
       "couture": "Couture",
@@ -3919,6 +3931,100 @@
     "photoKinds": {
       "studio": "Whole look",
       "editorial": "Editorial"
+    },
+    "pattern": {
+      "none": "Plain",
+      "pinstripe": "Pinstripe",
+      "stripe": "Stripes",
+      "check": "Check",
+      "houndstooth": "Houndstooth",
+      "polka": "Polka dots"
+    },
+    "minePattern": "Pattern",
+    "mineCut": "Cut",
+    "mineCutAuto": "Automatic",
+    "cut": {
+      "fit": "Fit",
+      "length": "Length",
+      "sleeve": "Sleeve",
+      "neck": "Neckline",
+      "leg": "Leg",
+      "buttons": "Buttons"
+    },
+    "advice": {
+      "kicker": "The counsel of Venus",
+      "title": "Venus in {sign}",
+      "mine": "yours",
+      "score": "look in tune",
+      "pick": "Choose a sign",
+      "loves": "Loves",
+      "avoids": "Avoids",
+      "verdict": {
+        "tune": "In tune",
+        "ok": "Works",
+        "off": "Far"
+      },
+      "why": {
+        "named": "chosen by the house for this sign",
+        "colour": "a colour of its palette",
+        "fabric": "a cloth it loves",
+        "neutral": "a neutral anyone can wear",
+        "none": "neither the colour nor the cloth speaks to this sign"
+      },
+      "swap": "Try “{into}” in place of “{out}”: it speaks more to this sign.",
+      "wear": "Wear the look for Venus in {sign}",
+      "wearHint": "{n, plural, one {# piece chosen} other {# pieces chosen}} for this sign: it replaces what the mannequin wears now.",
+      "wearEmpty": "There are no pieces for this mannequin yet.",
+      "sign": {
+        "aries": {
+          "loves": "Clean cuts, strong shoulders, red and black, leather and denim: pieces you put on in one move.",
+          "avoids": "Frills, layer upon layer, dusty tones that dim the energy."
+        },
+        "taurus": {
+          "loves": "Heavy cloth that is soft to the hand: cashmere, velvet, thick silk; easy lines, earth tones and gold.",
+          "avoids": "Shiny synthetics, stiff or scratchy pieces, skimpy cuts."
+        },
+        "gemini": {
+          "loves": "Two pieces in conversation: prints, stripes, light jackets, clear colours; accessories that change the look.",
+          "avoids": "The uniform head-to-toe look and heavy cloth that slows you down."
+        },
+        "cancer": {
+          "loves": "Washed silk, soft knit, pearls, milk white and silver; lines that wrap around you.",
+          "avoids": "Hard cuts, stiff leather, shouting colours."
+        },
+        "leo": {
+          "loves": "Gold, velvet, satin that takes the light; strong shoulders, a piece that enters the room first.",
+          "avoids": "Anonymous beige, pieces that hide you, dull cloth."
+        },
+        "virgo": {
+          "loves": "Linen, crisp cotton, fine wool; clean cuts, exact details, natural tones.",
+          "avoids": "Sequins by day, careless hems, too much decoration."
+        },
+        "libra": {
+          "loves": "Proportions in balance: silk, chiffon, powder pink, dusty blue; a dress that falls well.",
+          "avoids": "Clumsy volumes, clashing pairings, rough cloth."
+        },
+        "scorpio": {
+          "loves": "Deep black, burgundy, leather, velvet, satin: close lines and a detail found only later.",
+          "avoids": "Sugary pastels, cheerful prints, sheerness without mystery."
+        },
+        "sagittarius": {
+          "loves": "Pieces made to move: denim, knit, leather, purple and camel; something found on a journey.",
+          "avoids": "Anything that grips, heels that slow you, stiff formality."
+        },
+        "capricorn": {
+          "loves": "Tailoring: wool, tweed, herringbone, charcoal and black; a coat that lasts twenty years.",
+          "avoids": "The trend of the season, the logo on show, cloth that gives way."
+        },
+        "aquarius": {
+          "loves": "One unexpected element: metal, patent, electric blue, asymmetric cuts, vintage beside the future.",
+          "avoids": "The uniform, the perfect match, “it has always been done this way”."
+        },
+        "pisces": {
+          "loves": "Chiffon, silk, pearl: light layers, sea green, lilac, fluid lines that move with you.",
+          "avoids": "Rigid structure, hard colours, pieces that make noise."
+        }
+      }
     }
   },
   "Extra": {

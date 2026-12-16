@@ -1,6 +1,6 @@
 # House of Venus — handoff
 
-Last update: 2026-12-15, session 3 (Claude, owner adonis.gagliardi@gmail.com).
+Last update: 2026-12-16, session 12 (Claude, owner adonis.gagliardi@gmail.com). The newest section is at the bottom.
 Read `CLAUDE.md` (rules) and `docs/PROJECT.md` (architecture) first.
 
 ## State of the site
@@ -555,3 +555,89 @@ read "What the owner still finds bad" before touching it.
    E-mails page (keys "already set", overflow), language chooser for editing texts, Journal list views, menu editor
    with custom icons, top-menu editor for sub-menus is done but icons are from the fixed list.
 7. Everything listed under "Next (session 10)" above is still open.
+
+## Session 12 (2026-12-16 morning, commits bfd6831 → the one after it)
+The owner's order: everything that was left first, the mannequin last; then look back for anything forgotten, and keep
+in mind the 24 ideas of the original brief (status table below).
+
+### Done and live (bfd6831, seen on the live site: `/en/wardrobe` answers)
+- **Venus Lab** (`lib/lab.ts`, `components/lab/*`, switches in **Admin › Venus Lab** `/admin/lab`, settings key `lab`,
+  texts in the `Lab` namespace = Admin › Texts, pictures `lab.*` in Admin › Images):
+  `/wardrobe` (wardrobe wheel: Venus / Ascendant / Moon / Mars dress four parts of the wardrobe; style tension between
+  two chart points; the three decans of Venus; scent by element; palette by season of colour; sound by element;
+  day / evening light on a palette; "My Venus DNA" story card as a picture to share; solar-return capsule with a
+  birthday code, rpc `birthday_code`), `/today` (what to wear today from the Moon and the day's sky), `/date-night`
+  (style synastry of two Venus signs), `/hunt` and `/trade-in` (forms that write `house_requests`, kinds `hunt` /
+  `tradein`, read in Admin › Venus Lab), `/certificate/[id]` + `/account/certificates` (digital certificate of a bought
+  piece, rpc `garment_certificate`), `/account/club` (the four-element club: tiers from paid orders),
+  product page: measures compared with the member's own (`lib/figure.ts`) and the scent of the piece's sign.
+- **Matrix by chapters** on the site (`components/matrix/MatrixChapters.tsx`) and in the app
+  (`components/hovapp/AppMatrixChapters.tsx`): character, talents, money, love, karma, purpose, year — the structure of
+  the owner's reference app, with our own texts.
+- **HOV APP**: scanner choice page with pictures (`/hovapp/scanner` → self scan with the front camera or an upload,
+  `/hovapp/scanner/wardrobe`), home band to scanners and fitting room (`hov_app.homeBanner`), fitting-room curtain
+  (`components/fitting/Curtain.tsx`, `hov_app.curtain`, `curtainTone`, `curtainEvery`), logo "HOV · APP / House of Venus"
+  (`components/hovapp/AppLogo.tsx`, a picture can replace the mark: `hov_app.logo`), six skins (`lib/app-skins.ts`:
+  venus + midnight, emerald, rosegold, obsidian, aurora; which ones members may pick and the default: Admin › HOV APP),
+  unlock panel for staff-granted credits / Premium (`AppUnlocks.tsx`).
+- **Admin**: Salon tools (pin, close, hide, move, delete, member notes: `CommunityManager.tsx`), E-mails page (which keys
+  are already set, no overflow), language chooser while editing texts (`TextsEditor.tsx`), Journal list views
+  (`JournalList.tsx`), menu editors with custom icon upload (`IconUpload.tsx`, `NavIcon`), test badges on test orders,
+  **"send the e-mail again"** on orders and readings (action `resendMail` → rpc `resend_mail`).
+- **E-mail**: `app_order_paid` (confirmation of an app order) in `lib/emails/house-emails.ts` and in the edge function
+  `hov-mail` (v6, `verify_jwt` false; keep `supabase/functions/hov-mail/house-emails.ts` equal to the lib file).
+- DB migrations (additive): `venus_lab_and_app_order_mail`, `resend_mail_for_staff`, `resend_mail_kinds`.
+
+### Done in the second commit of the session (the mannequin block)
+Checked only on the stand-in body in a local browser (the sandbox cannot load the scans): look at the live `/fitting`.
+- **Jacket and coat** (`lib/fit/garments.ts`): open fronts are denser at the front (96 columns), the lap grows on a slant
+  instead of jumping (no crease at the bottom of the V, no 5 mm step at the hem), the edge of the upper front is a real
+  turned edge, single-breasted jackets have a cutaway, coats get soft folds below the hip (`TrunkOpts.folds`), jackets
+  shape at the waist, flap pockets and a chest welt. Samples now carry a cut (`SAMPLE_MAKE` in `lib/tryon.ts`).
+- **Trousers are one piece**: the seat ends just under the crotch with a gusset (`cap`), each leg is laid on the seat in
+  the overlap band and seamed at the inner thigh, patterns continue from seat to leg.
+- **Layers**: every trunk piece is cut over what is already worn (`TrunkOpts.under`): it keeps its own shape and only
+  clears the layer below (a coat over a full dress is not twice as full). `lib/fit/skin.ts`: cloth hanging round the legs
+  follows the hips more the further it stands from the leg (a wide hem no longer flies off in the walk pose).
+- **Cloth from the photograph** (`lib/packshot.ts` `clothOf`, `engine.ts`, switch `hov_app.photoCloth`): the weave / print
+  is read from the packshot (lighting removed, real-size tile) and worn as the piece's texture, unless a pattern was set
+  by hand or the piece's colour is far from the photo's.
+- **Fabrics and patterns**: 17 fabrics (`GARMENT_FINISHES`), 6 patterns, `Garment.cut` (fit, length, sleeve, neck, leg,
+  buttons, flare) in the type, in `normalizeGarments`, in **Admin › HOV APP › pieces** (selects + flare slider) and in the
+  visitor's own-piece sheet (`PieceSheet.tsx`). Labels in three languages: `lib/tryon-labels.ts`, `Fitting.fabric|pattern|cut`.
+- **Venus in the fitting room** (`lib/venus-wear.ts`, `components/fitting/VenusAdvice.tsx`, switch `hov_app.advice`):
+  pick a sign (the member's own Venus is marked), what it loves / avoids, fabrics and palette, a verdict per worn piece
+  (in tune / fine / off) with the reason, what to swap, a score for the look, and "Wear the look for Venus in X".
+  The look per sign is composed by the house (`lookFor`) or by the owner: **Admin › HOV APP › Looks by sign**
+  (`hov_app.signLooks`, up to 8 pieces per sign).
+- `fitAudit` on the four sample looks: poke-through 0 on every garment (pumps 0.1–0.6, as before).
+- `lab.capsule` removed from the image slots (no picture was made for it).
+
+### The 24 ideas of the brief
+Built: 1 wardrobe wheel · 2 tension matrix · 3 what to wear today · 4 decans of Venus · 5 solar-return capsule ·
+6 date night · 7 scent · 9 certificate · 11 measures comparison (tailoring twin = same measures hint) · 12 treasure hunt ·
+13 trade-in · 16 couture oracle deck (the house deck `venus` + six more) · 18 sound by element · 19 day / evening light ·
+21 astro-armocromia (palette lab) · 22 "My Venus DNA" story · 24 four-element club.
+Partly: 23 mixed digital wardrobe (own pieces in the fitting room, saved in the browser only, not in the account).
+Not built, to decide with the owner: 8 "90%+ Venus match" alerts on one-of-one pieces (needs an opt-in and e-mails to
+members) · 10 Velvet Rope (early access for the club) · 14 Cosmic Hold (24 h reservation: stock logic + a table) ·
+15 runway-archive comparison (needs licensed pictures) · 17 video lookbook / cinemagraphs (video credits: propose first) ·
+20 the zine.
+
+### Not verified / open
+- Not seen with an admin login: `/admin/lab`, the new piece-editor fields, "Looks by sign", the Salon tools (the owner's
+  browser is not signed in as admin, and passwords are never typed for him).
+- The mannequin changes of this session on the REAL scans, the photo cloth on real Supabase packshots, the male figure.
+- Shoes: the top line is still a little jagged at the back, the heel is a block (no stiletto shape).
+- Club perks (`Lab.club.*` texts) are promises to customers: the owner must confirm or edit them (Admin › Texts › Lab).
+- 3D models of accessories from packshots (Higgsfield image-to-3D): **on pause** by the owner's word; ask him again later.
+- Still open from before: saved-chart picker in the gift finder, Salon notifications, Stripe / Przelewy24 (owner's
+  accounts), automatic Instagram feed (owner's token), NIP / REGON / IBAN / BLIK, Google provider keys in Supabase.
+- Higgsfield: 928.38 credits (12 spent in this session on 12 pictures, see `docs/media/generated.md`).
+
+### How the mannequin was checked locally (recreate if needed)
+`next dev -p 3200` with the Google font import swapped for a local font, headless Chrome + swiftshader, the page's
+`__mq` API on `[data-immersive]` (`setAuto`, `view`, `zoom`, `focus`), looks injected through `localStorage`
+(`hov.fitting.look`, `hov.fitting.mine`). Only one heavy process at a time (the dev server is killed when memory runs out).
+`npx tsx` on a small script that calls `fitAudit` gives the poke / crease numbers. Restore the layout before building.
+

@@ -3890,10 +3890,22 @@
     "mineWear": "Indossalo",
     "fabric": {
       "matte": "Cotone / opaco",
-      "satin": "Seta / raso",
+      "satin": "Raso",
       "velvet": "Velluto",
       "wool": "Lana",
-      "leather": "Pelle"
+      "leather": "Pelle",
+      "cotton": "Cotone",
+      "linen": "Lino",
+      "silk": "Seta",
+      "tweed": "Tweed",
+      "herringbone": "Spigato",
+      "denim": "Denim",
+      "knit": "Maglia",
+      "patent": "Vernice",
+      "chiffon": "Chiffon",
+      "sequin": "Paillettes",
+      "metal": "Metallo",
+      "pearl": "Perla"
     },
     "sculpt": {
       "couture": "Couture",
@@ -3919,6 +3931,100 @@
     "photoKinds": {
       "studio": "Look completo",
       "editorial": "Editoriale"
+    },
+    "pattern": {
+      "none": "Tinta unita",
+      "pinstripe": "Gessato",
+      "stripe": "Righe",
+      "check": "Quadri",
+      "houndstooth": "Pied-de-poule",
+      "polka": "Pois"
+    },
+    "minePattern": "Fantasia",
+    "mineCut": "Taglio",
+    "mineCutAuto": "Automatico",
+    "cut": {
+      "fit": "Vestibilità",
+      "length": "Lunghezza",
+      "sleeve": "Manica",
+      "neck": "Scollo",
+      "leg": "Gamba",
+      "buttons": "Bottoni"
+    },
+    "advice": {
+      "kicker": "Il consiglio di Venere",
+      "title": "Venere in {sign}",
+      "mine": "la tua",
+      "score": "sintonia del look",
+      "pick": "Scegli un segno",
+      "loves": "Ama",
+      "avoids": "Evita",
+      "verdict": {
+        "tune": "In sintonia",
+        "ok": "Va bene",
+        "off": "Lontano"
+      },
+      "why": {
+        "named": "scelto dalla casa per questo segno",
+        "colour": "colore della sua palette",
+        "fabric": "tessuto che ama",
+        "neutral": "un neutro che sta a tutti",
+        "none": "né il colore né il tessuto parlano a questo segno"
+      },
+      "swap": "Prova «{into}» al posto di «{out}»: parla di più a questo segno.",
+      "wear": "Vesti il look per Venere in {sign}",
+      "wearHint": "{n, plural, one {# capo scelto} other {# capi scelti}} per questo segno: sostituisce quello che il manichino indossa ora.",
+      "wearEmpty": "Non ci sono ancora capi adatti a questo manichino.",
+      "sign": {
+        "aries": {
+          "loves": "Tagli netti, spalle decise, rosso e nero, pelle e denim: capi che si indossano in un gesto.",
+          "avoids": "Volant, strati su strati, toni polverosi che spengono l'energia."
+        },
+        "taurus": {
+          "loves": "Tessuti pesanti e morbidi al tatto: cashmere, velluto, seta spessa; linee comode, toni terra e oro.",
+          "avoids": "Sintetico lucido, capi rigidi o che pungono, tagli striminziti."
+        },
+        "gemini": {
+          "loves": "Due pezzi che dialogano: fantasie, righe, giacche leggere, colori chiari; accessori che cambiano il look.",
+          "avoids": "Il total look uniforme e i tessuti pesanti che frenano il movimento."
+        },
+        "cancer": {
+          "loves": "Seta lavata, maglia morbida, perle, bianco latte e argento; linee che avvolgono.",
+          "avoids": "Tagli duri, pelle rigida, colori gridati."
+        },
+        "leo": {
+          "loves": "Oro, velluto, raso che prende la luce; spalle importanti, un pezzo che entra per primo nella stanza.",
+          "avoids": "Il beige anonimo, i capi che nascondono, i tessuti spenti."
+        },
+        "virgo": {
+          "loves": "Lino, cotone croccante, lana fine; tagli puliti, dettagli precisi, toni naturali.",
+          "avoids": "Paillettes di giorno, orli trascurati, decorazione in eccesso."
+        },
+        "libra": {
+          "loves": "Proporzioni in equilibrio: seta, chiffon, rosa cipria, azzurro polvere; un abito che cade bene.",
+          "avoids": "Volumi sgraziati, accostamenti stridenti, tessuti ruvidi."
+        },
+        "scorpio": {
+          "loves": "Nero profondo, bordeaux, pelle, velluto, raso: linee aderenti e un dettaglio che si scopre dopo.",
+          "avoids": "Pastelli zuccherosi, stampe allegre, trasparenze senza mistero."
+        },
+        "sagittarius": {
+          "loves": "Capi per muoversi: denim, maglia, pelle, viola e cammello; qualcosa trovato in viaggio.",
+          "avoids": "Tutto ciò che stringe, i tacchi che frenano, il formale rigido."
+        },
+        "capricorn": {
+          "loves": "Sartoria: lana, tweed, spigato, antracite e nero; un cappotto che dura vent'anni.",
+          "avoids": "Il trend di stagione, il logo in vista, i tessuti che cedono."
+        },
+        "aquarius": {
+          "loves": "Un elemento inatteso: metallo, vernice, blu elettrico, tagli asimmetrici, il vintage accanto al futuro.",
+          "avoids": "La divisa, l'abbinato perfetto, il «si è sempre fatto così»."
+        },
+        "pisces": {
+          "loves": "Chiffon, seta, perla: strati leggeri, verde acqua, lilla, linee fluide che si muovono con te.",
+          "avoids": "Strutture rigide, colori duri, capi che fanno rumore."
+        }
+      }
     }
   },
   "Extra": {

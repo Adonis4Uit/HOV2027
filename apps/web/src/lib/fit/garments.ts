@@ -70,14 +70,18 @@ function disc(P: Piece, c: Vec3, n: Vec3, r: number, part: number, thick = 0.003
   }, part);
 }
 
-type TrunkOpts = { top: number; hem: number; ease: number; drape?: number; hangFrom?: number; flare?: number; flareFrom?: number; structure?: number; /** A front opening: a V from `bottom` up to the top, `half` metres wide at the neck, lapped below. */ open?: { bottom: number; half: number; overlap: number } | null; dipFront?: number; dipBack?: number; armhole?: boolean; taper?: number;
+type TrunkOpts = { top: number; hem: number; ease: number; drape?: number; hangFrom?: number; flare?: number; flareFrom?: number; structure?: number; /** A front opening: a V from `bottom` up to the top, `half` metres wide at the neck, lapped below. */ open?: { bottom: number; half: number; overlap: number; /** Metres below `bottom` over which the fronts come to lap (the edge runs on a slant, not a step). */ blend?: number; /** A cutaway: the fronts part again at the hem, to this half angle, from `cutFrom` metres above it. */ cut?: number; cutFrom?: number } | null; dipFront?: number; dipBack?: number; armhole?: boolean; taper?: number;
   /** A waistband: over this many metres below the top the piece follows the body closely (no bridging of the small of the back), then takes its structure. */ cinch?: number;
   /** Over this many metres above the hem the shell draws in under what is worn over its edge (trouser legs over the seat). */ tuck?: number;
   /** A bare neckline: the cloth rises over the bust to `peak` where a strap would hold it (at `x` from the centre), sits at `centre` between, and runs under the arms at `side`. `top` must be the highest of them. */
-  cups?: { peak: number; centre: number; side: number; x: number } | null };
+  cups?: { peak: number; centre: number; side: number; x: number } | null;
+  /** What is already worn underneath (its surface from the body's axis): the piece is cut over it, never through it. */ under?: Outer;
+  /** Closed underneath (the seat of trousers): no turned hem, a gusset across the bottom instead. */ cap?: boolean;
+  /** Soft folds where the cloth hangs free: `n` round the body, `amp` metres deep at the hem, growing from `from` down. */
+  folds?: { n: number; amp: number; from: number } | null };
 export type Outer = (y: number, th: number) => number;
 /** A shell round the trunk between two heights. Returns the piece and how far its surface lies from the axis. */
-function trunk(m: BodyMap, o: TrunkOpts): { piece: Piece; outer: Outer } {
+function trunk(m: BodyMap, o: TrunkOpts): { piece: Piece; outer: Outer; /** The cloth's own coordinate round the piece (metres) for a direction from the body's axis. */ u: (y: number, th: number) => number } {
   const N = 72, nR = Math.max(3, Math.ceil((o.top - o.hem) / 0.0125) + 1), H = m.H;
   const hangFrom = o.hangFrom ?? -1, drape = o.drape ?? 0, flareFrom = o.flareFrom ?? hangFrom, flare = o.flare ?? 0;
   const rows: Float32Array[] = [], hang = new Float32Array(N), yOf = (i: number) => o.top - ((o.top - o.hem) * i) / (nR - 1);
@@ -87,6 +91,9 @@ function trunk(m: BodyMap, o: TrunkOpts): { piece: Piece; outer: Outer } {
   const axis = (y: number): [number, number] => { const c = trunkC(m, y); if (!(drape > 0) || y >= hangFrom) return c; const k = Math.min(1, drape) * S(0, 0.08, hangFrom - y); return [c[0] + (cHang[0] - c[0]) * k, c[1] + (cHang[1] - c[1]) * k]; };
   /** The body's reach from the piece's axis (to first order: the two axes are millimetres to centimetres apart). */
   const reach = (y: number, th: number) => { const c = trunkC(m, y), a = axis(y); return trunkR(m, y, th) + (c[0] - a[0]) * Math.sin(th) + (c[1] - a[1]) * Math.cos(th); };
+  // What is worn underneath: the piece takes its own shape from the body and then clears the layer below by a margin
+  // (it is not the layer below made bigger: a coat over a full skirt is not twice as full).
+  const below = (y: number, th: number) => { if (!o.under) return 0; const c = trunkC(m, y), a = axis(y); return o.under(y, th) + (c[0] - a[0]) * Math.sin(th) + (c[1] - a[1]) * Math.cos(th) + 0.004 + Math.min(0.006, o.ease * 0.5); };
   for (let i = 0; i < nR; i++) {
     const y = yOf(i);
     let base: Float32Array = new Float32Array(N);
@@ -97,13 +104,13 @@ function trunk(m: BodyMap, o: TrunkOpts): { piece: Piece; outer: Outer } {
       let v = base[k]! + o.ease;
       if (y <= hangFrom) { hang[k] = Math.max(hang[k]! * (1 - (o.taper ?? 0) * 0.0125), v); v += (Math.max(v, hang[k]!) - v) * drape; }
       if (y < flareFrom) v += flare * (flareFrom - y);
-      r[k] = v;
+      r[k] = Math.max(v, below(y, (k / N) * TAU));
     }
     rows.push(r);
   }
   // Iron the cloth: it does not follow every hollow or grain of the body under it, and where it hangs free it is
   // smoother still. It never goes under the skin (the floor).
-  const floor = rows.map((_, i) => { const f = new Float32Array(N); for (let k = 0; k < N; k++) f[k] = reach(yOf(i), (k / N) * TAU) + o.ease * 0.6; return f; });
+  const floor = rows.map((_, i) => { const f = new Float32Array(N); for (let k = 0; k < N; k++) f[k] = Math.max(reach(yOf(i), (k / N) * TAU) + o.ease * 0.6, below(yOf(i), (k / N) * TAU) - 0.002); return f; });
   const iron = (from: number, passes: number) => {
     for (let p = 0; p < passes; p++) {
       const prev = rows.map((r) => r.slice());
@@ -115,6 +122,19 @@ function trunk(m: BodyMap, o: TrunkOpts): { piece: Piece; outer: Outer } {
   };
   iron(0, 3);
   if (drape > 0 && hangFrom > o.hem) iron(Math.ceil(((o.top - hangFrom) / (o.top - o.hem)) * (nR - 1)), Math.round(10 * drape));
+  // Folds: hanging cloth gathers into soft flutes, deeper towards the hem (they only ever add, so nothing goes under the skin).
+  if (o.folds && o.folds.amp > 0) {
+    const fo = o.folds;
+    for (let i = 0; i < nR; i++) {
+      const y = yOf(i);
+      if (y >= fo.from) continue;
+      const a = fo.amp * S(fo.from, o.hem, y);
+      for (let k = 0; k < N; k++) {
+        const th = (k / N) * TAU, front = Math.min(th, TAU - th), keep = o.open ? S(0.5, 0.95, front) : 1; // lapped fronts stay flat
+        rows[i]![k] = rows[i]![k]! + a * keep * (0.5 + 0.5 * Math.sin(fo.n * th + 0.9 * Math.sin(2 * th + 1.3)));
+      }
+    }
+  }
   // `own`: the piece's surface from its own axis. `outer`: the same from the body's axis, for what is worn over it.
   const own: Outer = (y, th) => {
     const fr = Math.min(nR - 1, Math.max(0, ((o.top - y) / (o.top - o.hem)) * (nR - 1))), i0 = Math.floor(fr), i1 = Math.min(nR - 1, i0 + 1), a = fr - i0;
@@ -126,13 +146,26 @@ function trunk(m: BodyMap, o: TrunkOpts): { piece: Piece; outer: Outer } {
   let mean = 0;
   for (const r of rows) for (let k = 0; k < N; k++) mean += r[k]! / (N * nR);
   const P = piece(), dipF = o.dipFront ?? 0, dipB = o.dipBack ?? 0, op = o.open;
-  grid(P, nR + 1, N + 1, (i, j) => {
+  // An open front: a V above `bottom`; below it the fronts come to lap on a slant (never a step, which would crease the
+  // whole piece), and a cutaway parts them again towards the hem. More columns, closer together in front, keep the edge crisp.
+  const M = op ? 96 : N;
+  const phiOf = (y: number) => {
+    if (!op) return 0;
+    if (y > op.bottom) return Math.asin(Math.min(0.92, (op.half * Math.pow((y - op.bottom) / Math.max(1e-6, o.top - op.bottom), 0.85)) / own(y, 0)));
+    let ph = -op.overlap * S(op.bottom, op.bottom - (op.blend ?? 0.03 * H), y);
+    if (op.cut && op.cutFrom) { const k = S(o.hem + op.cutFrom, o.hem, y); ph += (op.overlap + op.cut) * k * k; }
+    return ph;
+  };
+  grid(P, nR + 1, M + 1, (i, j) => {
     const turn = i === nR, ii = Math.min(i, nR - 1), s = ii / (nR - 1);
-    let th: number, y: number;
+    let th: number, y: number, lap = 0;
     if (op) {
       y = yOf(ii);
-      const phi = y > op.bottom ? Math.asin(Math.min(0.92, (op.half * Math.pow((y - op.bottom) / Math.max(1e-6, o.top - op.bottom), 0.85)) / own(y, 0))) : -op.overlap;
-      th = phi + ((TAU - 2 * phi) * j) / N;
+      const phi = phiOf(y), u = Math.min(j, M - 1) / (M - 1);
+      th = phi + (TAU - 2 * phi) * (u - (0.55 * Math.sin(TAU * u)) / TAU);
+      // The front that laps over the other rises onto it and ends in an edge with a thickness (the last column turns down).
+      const ov = -phi;
+      if (ov > 0.004 && th > TAU - ov) lap = j === M ? 0.0008 : 0.006 * S(TAU - ov, TAU - ov * 0.3, th) * S(0.004, 0.04, ov);
     } else {
       th = Math.PI + (j / N) * TAU;
       const c = Math.cos(th);
@@ -143,9 +176,10 @@ function trunk(m: BodyMap, o: TrunkOpts): { piece: Piece; outer: Outer } {
       }
       y = topY + (o.hem - topY) * s;
     }
-    let r = own(y, th) - (turn ? 0.004 : 0);
+    const tin = turn && !o.cap ? 0.004 : 0;
+    let r = own(y, th) - tin;
     if (o.tuck) r = Math.max(reach(y, th) + 0.001, r - 0.012 * S(o.hem + o.tuck, o.hem, y));
-    if (op && th > TAU) r += 0.005; // the front that laps over the other
+    r += lap;
     const [cx, cz] = axis(y);
     let x = cx + r * Math.sin(th);
     const z = cz + r * Math.cos(th);
@@ -153,9 +187,16 @@ function trunk(m: BodyMap, o: TrunkOpts): { piece: Piece; outer: Outer } {
       const sd = x >= 0 ? 0 : 1, ap = m.armpit[sd];
       if (y > ap - 0.015 * H) { const lim = m.cutX[sd] + 0.35 * (y - ap) - 0.008 * H - 0.035 * H * S(ap, ap + 0.06 * H, y); if (Math.abs(x) > lim) x = Math.sign(x) * lim; }
     }
-    return [x, y + (turn ? 0.004 : 0), z, th * mean, y];
+    return [x, y + tin, z, th * mean, y];
   }, PART.torso);
-  return { piece: P, outer };
+  if (o.cap) {
+    // The gusset: the piece is closed across its lower edge (what shows of it is the crotch, between the legs).
+    const base = P.pos.length / 3, [cx, cz] = axis(o.hem), K = 48;
+    P.pos.push(cx, o.hem + 0.002, cz); P.uv.push(0, 0); P.part.push(PART.torso);
+    for (let k = 0; k <= K; k++) { const th = (k / K) * TAU, r = own(o.hem, th) - 0.001; P.pos.push(cx + r * Math.sin(th), o.hem, cz + r * Math.cos(th)); P.uv.push(r * Math.sin(th), r * Math.cos(th)); P.part.push(PART.torso); }
+    for (let k = 0; k < K; k++) P.idx.push(base, base + 1 + k, base + 2 + k);
+  }
+  return { piece: P, outer, u: (_y, th) => (th < Math.PI ? th + TAU : th) * mean };
 }
 
 function sleeve(m: BodyMap, s: 0 | 1, o: { t1: number; ease: number; loose?: number; bell?: number }): Piece {
@@ -179,7 +220,7 @@ function sleeve(m: BodyMap, s: 0 | 1, o: { t1: number; ease: number; loose?: num
   return P;
 }
 
-function legTube(m: BodyMap, s: 0 | 1, o: { top: number; hem: number; ease: number; cut: string }): Piece {
+function legTube(m: BodyMap, s: 0 | 1, o: { top: number; hem: number; ease: number; cut: string; /** The seat of the trousers: where the two overlap the leg lies just under it, so the trousers read as one piece (no step, no "briefs"). */ shell?: { outer: Outer; hem: number; /** Where along the seat's cloth a direction falls (metres round it). */ u?: (y: number, th: number) => number } }): Piece {
   const L = m.legs[s], N = 40, nR = Math.max(3, Math.ceil((o.top - o.hem) / 0.0125) + 1), P = piece(), sgn = s ? -1 : 1;
   const mean = (y: number) => { let a = 0; for (let k = 0; k < 20; k++) a += ringR(L, y, (k / 20) * TAU); return a / 20; };
   const rTop = mean(Math.min(o.top, m.crotch - 0.02 * m.H)) + o.ease, rKnee = mean(m.knee) + o.ease, span = Math.max(1e-6, o.top - o.hem), skin = o.cut === "skinny";
@@ -195,10 +236,12 @@ function legTube(m: BodyMap, s: 0 | 1, o: { top: number; hem: number; ease: numb
   // tube is wide enough round that line to clear the leg wherever the leg leaves it. Skin-tight follows the leg.
   const cTop = ringC(L, o.top), cHem = ringC(L, o.hem);
   const axis = (y: number): [number, number] => { if (skin) return ringC(L, y); const q = (o.top - y) / span; return [cTop[0] + (cHem[0] - cTop[0]) * q, cTop[1] + (cHem[1] - cTop[1]) * q]; };
+  // The tube is sewn up the inside of the leg (its seam, and the seam of any pattern, lies where the legs face each other).
+  const th0 = -sgn * (Math.PI / 2), thOf = (j: number) => th0 + (j / N) * TAU;
   const rows: Float32Array[] = [], yOf = (i: number) => o.top - (span * i) / (nR - 1);
   for (let i = 0; i < nR; i++) {
     const y = yOf(i), [ax, az] = axis(y), [lx, lz] = ringC(L, y), r = new Float32Array(N), w = want(y);
-    for (let j = 0; j < N; j++) { const th = Math.PI + (j / N) * TAU, sn = Math.sin(th), cs = Math.cos(th); r[j] = Math.max(ringR(L, y, th) + (lx - ax) * sn + (lz - az) * cs + o.ease, w); }
+    for (let j = 0; j < N; j++) { const th = thOf(j), sn = Math.sin(th), cs = Math.cos(th); r[j] = Math.max(ringR(L, y, th) + (lx - ax) * sn + (lz - az) * cs + o.ease, w); }
     rows.push(r);
   }
   const floor = rows.map((r) => r.map((v) => v - o.ease * 0.4));
@@ -206,13 +249,33 @@ function legTube(m: BodyMap, s: 0 | 1, o: { top: number; hem: number; ease: numb
     const prev = rows.map((r) => r.slice());
     for (let i = 1; i < nR - 1; i++) for (let j = 0; j < N; j++) rows[i]![j] = Math.max(floor[i]![j]!, (prev[i - 1]![j]! + prev[i + 1]![j]! + prev[i]![(j + N - 1) % N]! + prev[i]![(j + 1) % N]! + 4 * prev[i]![j]!) / 8);
   }
+  // A stripe or a check runs on from the seat down the leg: the leg's cloth is laid so that it meets the seat's at the
+  // front and at the back of the thigh.
+  let uOf = (th: number) => th * rTop;
+  if (o.shell?.u) {
+    const yc = Math.min(o.top, o.shell.hem + (o.top - o.shell.hem) * 0.5), ic = Math.min(nR - 1, Math.max(0, Math.round(((o.top - yc) / span) * (nR - 1)))), [ax, az] = axis(yc), [tx, tz] = trunkC(m, yc);
+    const at = (th: number) => { let f = ((th - th0) / TAU) * N; f = ((f % N) + N) % N; const r = rows[ic]![Math.round(f) % N]!; return o.shell!.u!(yc, Math.atan2(ax + r * Math.sin(th) - tx, az + r * Math.cos(th) - tz)); };
+    const thA = sgn > 0 ? 0 : Math.PI, thB = thA + Math.PI, uA = at(thA), uB = at(thB);
+    if (uB > uA) uOf = (th) => uA + ((th - thA) * (uB - uA)) / Math.PI;
+  }
   grid(P, nR + 1, N + 1, (i, j) => {
-    const turn = i === nR, ii = Math.min(i, nR - 1), y = yOf(ii), th = Math.PI + (j / N) * TAU;
+    const turn = i === nR, ii = Math.min(i, nR - 1), y = yOf(ii), th = thOf(j);
     const r = rows[ii]![j % N]! - (turn ? 0.004 : 0);
     const [cx, cz] = axis(y);
-    let x = cx + r * Math.sin(th);
-    if (x * sgn < 0.003) x = sgn * 0.003; // the two legs never cross the middle
-    return [x, y + (turn ? 0.004 : 0), cz + r * Math.cos(th), th * rTop, y];
+    let x = cx + r * Math.sin(th), z = cz + r * Math.cos(th);
+    if (o.shell) {
+      // Round the seat's own axis: inside the band the leg keeps a hair under the seat (pushed out to it where it faces
+      // out, held in where it would stand proud); below the seat's hem it takes its own line again over a hand's width.
+      const yS = Math.max(y, o.shell.hem), [tx, tz] = trunkC(m, yS), dx = x - tx, dz = z - tz, d = Math.hypot(dx, dz), k = S(o.shell.hem - 0.07 * m.H, o.shell.hem, y);
+      if (k > 0 && d > 1e-4) {
+        // Under the seat at the top of the leg, over it by the seat's hem: neither edge shows, the two read as one cloth.
+        const R = o.shell.outer(yS, Math.atan2(dx, dz)) - 0.0015 + 0.003 * S(o.top, o.shell.hem + (o.top - o.shell.hem) * 0.25, y), face = S(0.25, 0.6, d / Math.max(1e-4, R)); // what lies deep between the legs stays there; the rest is laid on the seat
+        const nd = d + ((d > R ? R : d + (R - d) * face) - d) * k;
+        x = tx + (dx * nd) / d; z = tz + (dz * nd) / d;
+      }
+    }
+    if (x * sgn < -0.0015) x = -sgn * 0.0015; // where the thighs touch the two legs meet a hair past the middle: no slit of skin between them
+    return [x, y + (turn ? 0.004 : 0), z, uOf(th), y];
   }, s ? PART.legN : PART.legP);
   return P;
 }
@@ -310,18 +373,19 @@ export function cutGarment(m: BodyMap, category: Category, shape: string | null 
 
   if (category === "trousers") {
     const hem = c.leg === "shorts" ? m.crotch - 0.11 * H : c.length === "knee" ? m.knee - 0.01 * H : c.length === "midi" || c.length === "crop" ? m.ankle + 0.1 * H : m.ankle + 0.012 * H;
-    const hips = trunk(m, { top: m.waist + 0.014 * H, hem: m.crotch - 0.012 * H, ease, structure: 0.5, tuck: 0.05 * H, cinch: 0.07 * H });
+    const seatHem = m.crotch + 0.004 * H, hips = trunk(m, { under: surface, top: m.waist + 0.014 * H, hem: seatHem, ease, structure: 0.5, cinch: 0.07 * H, cap: true });
     const pieces = [hips.piece];
-    for (const s of [0, 1] as const) pieces.push(legTube(m, s, { top: m.crotch + 0.03 * H, hem, ease: ease + 0.002, cut: c.leg }));
+    for (const s of [0, 1] as const) pieces.push(legTube(m, s, { top: m.crotch + 0.03 * H, hem, ease: ease + 0.002, cut: c.leg, shell: { outer: hips.outer, hem: seatHem, u: hips.u } }));
     return { pieces, outer: hips.outer };
   }
   if (category === "skirt") {
-    const t = trunk(m, { top: m.waist + 0.014 * H, hem: hemAt(c.length === "hip" || c.length === "waist" || c.length === "crop" ? "knee" : c.length), ease, drape: 1, hangFrom: m.hipY, flare: c.flare * 0.45, structure: 0.6, cinch: 0.06 * H, taper: c.fit === "slim" && c.flare < 0.1 ? 0.25 : 0 });
+    const t = trunk(m, { under: surface, top: m.waist + 0.014 * H, hem: hemAt(c.length === "hip" || c.length === "waist" || c.length === "crop" ? "knee" : c.length), ease, drape: 1, hangFrom: m.hipY, flare: c.flare * 0.45, structure: 0.6, cinch: 0.06 * H, taper: c.fit === "slim" && c.flare < 0.1 ? 0.25 : 0,
+      folds: c.flare > 0.15 ? { n: 7 + Math.round(c.flare * 5), amp: 0.006 + 0.02 * c.flare, from: m.hipY - 0.02 * H } : null });
     return { pieces: [t.piece], outer: t.outer };
   }
   if (category === "dress") {
     const bare = c.neck === "strapless" || c.neck === "straps", cups = bare ? cupsFor(c.neck) : null, top = cups ? cups.peak : c.neck === "turtle" ? m.neckMin - 0.01 * H : m.neckBase + 0.006 * H;
-    const t = trunk(m, { top, hem: hemAt(c.length === "hip" || c.length === "waist" || c.length === "crop" ? "mini" : c.length), ease, drape: 1, hangFrom: looseness > 0.6 ? m.bust : m.hipY, flare: c.flare * 0.45, structure: 0.35 + looseness * 0.3,
+    const t = trunk(m, { under: surface, top, hem: hemAt(c.length === "hip" || c.length === "waist" || c.length === "crop" ? "mini" : c.length), ease, drape: 1, hangFrom: looseness > 0.6 ? m.bust : m.hipY, flare: c.flare * 0.45, structure: 0.35 + looseness * 0.3, folds: c.flare > 0.15 ? { n: 7 + Math.round(c.flare * 5), amp: 0.006 + 0.02 * c.flare, from: m.hipY - 0.02 * H } : null,
       dipFront: bare ? 0 : c.neck === "v" ? 0.11 * H : c.neck === "scoop" ? 0.06 * H : 0, dipBack: bare ? 0.05 * H : c.neck === "scoop" ? 0.02 * H : 0, armhole: !bare && c.sleeve === "none", cups });
     const pieces = [t.piece];
     if (cups && c.neck === "straps") strapsOf(pieces, cups, t, 0.05 * H, ease + 0.002);
@@ -334,8 +398,12 @@ export function cutGarment(m: BodyMap, category: Category, shape: string | null 
     const top = cups ? cups.peak : c.neck === "turtle" ? m.neckMin - 0.008 * H : m.neckBase + 0.006 * H;
     const hem = hemAt(category === "coat" && (c.length === "hip" || c.length === "waist" || c.length === "crop") ? "knee" : c.length, outerwear ? 0.02 * H : 0);
     const vBottom = m.bust - 0.085 * H;
-    const t = trunk(m, { top, hem, ease, drape: category === "coat" ? 0.5 + looseness * 0.5 : outerwear ? 0.3 + looseness * 0.6 : looseness, hangFrom: outerwear ? apLow : m.bust, flare: category === "coat" ? 0.04 + c.flare * 0.2 : 0, structure: outerwear ? 0.75 : 0.25 + looseness * 0.3,
-      open: lapel ? { bottom: vBottom, half: 0.05 * (H / 1.76), overlap: c.buttons === "double" ? 0.34 : 0.12 } : null,
+    // Tailoring: a jacket is shaped at the waist (it does not hang like a box from the chest), a coat hangs and gathers
+    // into a few soft folds below the hip. Single-breasted jackets are cut away at the hem; double-breasted lap deep.
+    const single = c.buttons !== "double", cutFrom = category === "jacket" && single ? Math.min(0.085 * H, Math.max(0, (vBottom - hem) * 0.4)) : 0;
+    const t = trunk(m, { under: surface, top, hem, ease, drape: category === "coat" ? 0.45 + looseness * 0.5 : outerwear ? 0.12 + looseness * 0.55 : looseness, hangFrom: outerwear ? apLow : m.bust, flare: category === "coat" ? 0.04 + c.flare * 0.2 : 0, structure: category === "coat" ? 0.65 : outerwear ? 0.55 : 0.25 + looseness * 0.3,
+      folds: category === "coat" && hem < m.hipY - 0.06 * H ? { n: 6, amp: 0.004 + 0.004 * looseness + 0.02 * c.flare, from: m.hipY } : null,
+      open: lapel ? { bottom: vBottom, half: 0.05 * (H / 1.76), overlap: single ? 0.2 : 0.34, blend: (single ? 0.035 : 0.06) * H, cut: cutFrom > 0.02 ? 0.11 : 0, cutFrom } : null,
       dipFront: lapel ? 0 : c.neck === "v" ? 0.1 * H : c.neck === "scoop" ? 0.055 * H : 0, dipBack: bare ? 0.04 * H : 0, armhole: !bare && c.sleeve === "none", cups });
     const pieces = [t.piece];
     if (!bare) sleeves(pieces, ease + (outerwear ? 0.004 : 0), outerwear ? Math.max(0.5, looseness) : looseness);
@@ -357,10 +425,10 @@ export function cutGarment(m: BodyMap, category: Category, shape: string | null 
       }, PART.torso);
       pieces.push(lp, cl);
       if (c.buttons !== "none") {
-        const bt = piece(1), cols = c.buttons === "double" ? [-0.16, 0.16] : [0.02], n = category === "coat" ? 3 : 2;
+        const bt = piece(1), cols = c.buttons === "double" ? [-0.16, 0.16] : [0], n = category === "coat" ? 3 : 2;
         for (const a of cols) for (let k = 0; k < n; k++) {
           const y = vBottom - 0.025 * H - k * 0.062 * H;
-          if (y < hem + 0.03) continue;
+          if (y < hem + Math.max(0.03, cutFrom * 0.8)) continue;
           const [cx, cz] = trunkC(m, y), r = t.outer(y, a) + 0.011;
           disc(bt, [cx + r * Math.sin(a), y, cz + r * Math.cos(a)], [Math.sin(a), 0, Math.cos(a)], 0.011 * (H / 1.76), PART.torso);
         }
@@ -371,6 +439,21 @@ export function cutGarment(m: BodyMap, category: Category, shape: string | null 
       const nb = piece(), nC = 48;
       grid(nb, nC + 1, 3, (i, j) => { const th = Math.PI + (i / nC) * TAU, y = top + [-0.004, 0.006, 0.012][j]!, r = t.outer(top, th) + [0.003, 0.004, 0][j]!; const [cx, cz] = trunkC(m, top); return [cx + r * Math.sin(th), y, cz + r * Math.cos(th), th * 0.08, j * 0.01]; }, PART.torso);
       pieces.push(nb);
+    }
+    if (outerwear && hem < m.waist - 0.09 * H) {
+      // Flap pockets on the fronts, and a welt at the chest of a jacket: what tells a tailored piece from a plain shell.
+      const pk = piece(), k = H / 1.76, yTop = category === "coat" ? m.hipY + 0.012 * H : hem + 0.4 * (m.waist - hem);
+      for (const sg of [1, -1]) grid(pk, 3, 9, (i, j) => {
+        const a = sg * (0.52 + 0.6 * (j / 8)), y = yTop - [0, 0.022, 0.044][i]! * k - 0.004 * (j / 8), r = t.outer(y, a) + [0.003, 0.0055, 0.0065][i]!;
+        const [cx, cz] = trunkC(m, y);
+        return [cx + r * Math.sin(a), y, cz + r * Math.cos(a), a * 0.15, y];
+      }, PART.torso);
+      if (category === "jacket" && lapel) grid(pk, 2, 6, (i, j) => {
+        const a = -(0.5 + 0.4 * (j / 5)), y = m.bust + 0.012 * H - i * 0.013 * k + 0.004 * (j / 5), r = t.outer(y, a) + 0.003 + i * 0.0015;
+        const [cx, cz] = trunkC(m, y);
+        return [cx + r * Math.sin(a), y, cz + r * Math.cos(a), a * 0.15, y];
+      }, PART.torso);
+      pieces.push(pk);
     }
     return { pieces, outer: t.outer };
   }

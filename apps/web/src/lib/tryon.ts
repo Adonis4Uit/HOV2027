@@ -1,3 +1,4 @@
+import { CUT_OPTIONS, type Cut } from "./fit/garments";
 import { createPublicClient } from "./supabase/public";
 
 export const GARMENT_CATEGORIES = ["dress", "top", "jacket", "coat", "trousers", "skirt", "hat", "shoes", "jewelry"] as const;
@@ -5,7 +6,12 @@ export const GARMENT_CATEGORIES = ["dress", "top", "jacket", "coat", "trousers",
 export const GARMENT_SHAPES = { hat: ["widebrim", "fedora", "beret"], shoes: ["heels", "oxford", "boots"], jewelry: ["necklace", "pearls", "earrings", "bracelet"] } as const;
 export const CLOTHES = ["dress", "top", "jacket", "coat", "trousers", "skirt"] as const;
 export type GarmentCategory = (typeof GARMENT_CATEGORIES)[number];
-export const GARMENT_FINISHES = ["matte", "satin", "velvet", "wool", "leather", "metal", "pearl"] as const;
+/** Fabrics the 3D room knows (each has its own weave, sheen and gloss). "matte" is the old word for cotton. */
+export const GARMENT_FINISHES = ["matte", "cotton", "linen", "silk", "satin", "velvet", "wool", "tweed", "herringbone", "denim", "knit", "leather", "patent", "chiffon", "sequin", "metal", "pearl"] as const;
+/** A printed or woven pattern laid over the fabric, in the second colour. */
+export const GARMENT_PATTERNS = ["none", "pinstripe", "stripe", "check", "houndstooth", "polka"] as const;
+export type GarmentPattern = (typeof GARMENT_PATTERNS)[number];
+export { CUT_OPTIONS, type Cut };
 export type GarmentFinish = (typeof GARMENT_FINISHES)[number];
 export type Views = { front?: string; side?: string; back?: string };
 /** A piece the mannequin can wear: its packshot, cloth, and the photorealistic pictures of it worn. */
@@ -21,6 +27,10 @@ export type Garment = {
   color: string;
   color2?: string | null;
   finish: GarmentFinish;
+  /** A pattern in the second colour (clothes only). */
+  pattern?: GarmentPattern | null;
+  /** How the piece is cut on the body (fit, length, sleeve, neck, leg, buttons, flare); empty = the usual cut of its category. */
+  cut?: Cut | null;
   renders: { female?: Views; male?: Views };
   /** Venus signs the piece speaks to (the first is the main one) and the style it stands for. */
   venus?: string[] | null;
@@ -39,7 +49,7 @@ const sample = (i: number, slug: string, category: GarmentCategory, gender: "fem
   name: { pl: name[0], en: name[1], it: name[2] }, note: { pl: note[0], en: note[1], it: note[2] },
 });
 /** The first sample pieces (pictures made for testing the fitting room; not pieces of the shop). */
-export const SAMPLE_GARMENTS: Garment[] = [
+const SAMPLES: Garment[] = [
   sample(1, "silk-slip-dress", "dress", "female", "#6E1F2B", "satin", ["Jedwabna sukienka na ramiączkach", "Silk slip dress", "Abito sottoveste in seta"], ["Lata 90., cięta ze skosu, głębokie bordo.", "1990s, cut on the bias, deep burgundy.", "Anni '90, taglio in sbieco, bordeaux profondo."], null, null, ["scorpio", "libra", "pisces"], ["Płynna zmysłowość", "Liquid sensuality", "Sensualità liquida"]),
   sample(2, "ivory-blazer", "jacket", "female", "#E9E1D0", "wool", ["Dwurzędowa marynarka w kolorze kości słoniowej", "Ivory double-breasted blazer", "Blazer doppiopetto avorio"], ["Lata 80., mocne ramiona, złote guziki.", "1980s, strong shoulders, gold buttons.", "Anni '80, spalle forti, bottoni dorati."], null, null, ["leo", "capricorn", "libra"], ["Cicha władza", "Quiet power", "Potere silenzioso"]),
   sample(3, "emerald-trousers", "trousers", "female", "#1F6B4F", "wool", ["Szmaragdowe spodnie z szerokimi nogawkami", "Emerald wide-leg trousers", "Pantaloni palazzo smeraldo"], ["Wysoki stan, kant, wełna.", "High waist, pressed crease, wool.", "Vita alta, piega stirata, lana."], null, null, ["taurus", "sagittarius", "virgo"], ["Kolor z charakterem", "Colour with character", "Colore di carattere"]),
@@ -53,6 +63,15 @@ export const SAMPLE_GARMENTS: Garment[] = [
   sample(12, "garnet-drops", "jewelry", "female", "#D4AF5F", "metal", ["Kolczyki z granatami", "Garnet drop earrings", "Orecchini pendenti con granati"], ["Złoto, bordowe kamienie.", "Gold, burgundy stones.", "Oro, pietre bordeaux."], "earrings", "#6E1F2B", ["scorpio", "aries"], ["Iskra", "A spark", "Una scintilla"]),
   sample(5, "plum-velvet-jacket", "jacket", "male", "#4B1F3A", "velvet", ["Aksamitna marynarka śliwkowa", "Plum velvet dinner jacket", "Giacca da sera in velluto prugna"], ["Lata 70., satynowe klapy.", "1970s, satin peak lapels.", "Anni '70, revers a lancia in raso."], null, null, ["scorpio", "leo", "pisces"], ["Wieczorny dandys", "Evening dandy", "Dandy da sera"]),
 ];
+/** How the samples are cut and woven (what their names promise): set here so the mannequin shows it without a visit to the dashboard. */
+const SAMPLE_MAKE: Record<string, Pick<Garment, "cut" | "finish" | "pattern">> = {
+  "ivory-blazer": { cut: { buttons: "double" }, finish: "wool" },
+  "emerald-trousers": { cut: { leg: "wide" }, finish: "wool" },
+  "herringbone-coat": { cut: { buttons: "single", length: "knee" }, finish: "herringbone" },
+  "plum-velvet-jacket": { cut: { buttons: "single", fit: "slim" }, finish: "velvet" },
+  "silk-slip-dress": { cut: { neck: "straps", length: "midi", fit: "slim", flare: 0.2 }, finish: "silk" },
+};
+export const SAMPLE_GARMENTS: Garment[] = SAMPLES.map((g) => ({ ...g, ...(SAMPLE_MAKE[g.slug] ?? {}) }));
 export const MANNEQUIN_PHOTO = { female: `${TRYON_MEDIA}/mannequin-f.png`, male: `${TRYON_MEDIA}/mannequin-m.png` };
 
 /** Garments of the fitting room: the table when it has rows, the samples otherwise. */
@@ -76,6 +95,8 @@ export function normalizeGarments(v: unknown): Garment[] {
       color: /^#[0-9a-f]{6}$/i.test(str(g.color)) ? str(g.color) : "#8a6f5c",
       color2: /^#[0-9a-f]{6}$/i.test(str(g.color2)) ? str(g.color2) : null,
       finish: (GARMENT_FINISHES as readonly string[]).includes(str(g.finish)) ? (g.finish as GarmentFinish) : "matte",
+      pattern: (GARMENT_PATTERNS as readonly string[]).includes(str(g.pattern)) && g.pattern !== "none" ? (g.pattern as GarmentPattern) : null,
+      cut: cleanCut(g.cut),
       renders: { female: g.renders?.female ? views(g.renders.female) : undefined, male: g.renders?.male ? views(g.renders.male) : undefined },
       venus: Array.isArray(g.venus) ? g.venus.filter((x) => typeof x === "string").slice(0, 4) : null,
       style: g.style ? rec(g.style) : null,
@@ -84,6 +105,15 @@ export function normalizeGarments(v: unknown): Garment[] {
       visible: g.visible !== false,
       sort: Number.isFinite(Number(g.sort)) ? Number(g.sort) : i * 10,
     }));
+}
+/** Keeps only the cut options the engine knows. */
+export function cleanCut(v: unknown): Cut | null {
+  if (!v || typeof v !== "object") return null;
+  const src = v as Record<string, unknown>, out: Record<string, unknown> = {};
+  for (const k of ["fit", "length", "sleeve", "neck", "leg", "buttons"] as const) if ((CUT_OPTIONS[k] as readonly string[]).includes(String(src[k] ?? ""))) out[k] = src[k];
+  const f = Number(src.flare);
+  if (src.flare !== undefined && src.flare !== null && src.flare !== "" && Number.isFinite(f)) out.flare = Math.min(1, Math.max(0, f));
+  return Object.keys(out).length ? (out as Cut) : null;
 }
 /** Every piece, hidden ones too (the dashboard). */
 export async function getAllGarments(): Promise<{ list: Garment[]; saved: boolean }> {

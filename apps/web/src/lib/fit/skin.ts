@@ -1,5 +1,5 @@
 /** The fit engine, part 2: a simple skeleton for a read body, and how much each point follows each bone. */
-import { armT, PART, ringC, smooth01 as S, type BodyMap, type Vec3 } from "./body";
+import { armT, PART, ringC, ringR, smooth01 as S, type BodyMap, type Vec3 } from "./body";
 
 export const BONES = ["hips", "spine", "chest", "head", "armP", "foreP", "handP", "armN", "foreN", "handN", "thighP", "shinP", "footP", "thighN", "shinN", "footN"] as const;
 export type BoneName = (typeof BONES)[number];
@@ -39,10 +39,20 @@ export function weightsAt(m: BodyMap, x: number, y: number, z: number, part: num
     const q = Math.min(1, Math.max(0, (m.crotch + 0.09 * H - y) / (0.14 * H))), legs = q * q * (3 - 2 * q);
     const wide = part === PART.torso && y < m.crotch ? 0.06 : 0.025;
     const g = part === PART.legP ? Math.max(0.5, S(-wide * H, wide * H, x)) : part === PART.legN ? Math.min(0.5, S(-wide * H, wide * H, x)) : S(-wide * H, wide * H, x);
-    const foot = 1 - S(m.ankle - 0.012 * H, m.ankle + 0.02 * H, y), shin = (1 - S(m.knee - 0.035 * H, m.knee + 0.035 * H, y)) * (1 - foot), thigh = 1 - shin - foot;
-    acc[10] = legs * g * thigh; acc[11] = legs * g * shin; acc[12] = legs * g * foot;
-    acc[13] = legs * (1 - g) * thigh; acc[14] = legs * (1 - g) * shin; acc[15] = legs * (1 - g) * foot;
-    const up = 1 - legs;
+    let foot = 1 - S(m.ankle - 0.012 * H, m.ankle + 0.02 * H, y), shin = (1 - S(m.knee - 0.035 * H, m.knee + 0.035 * H, y)) * (1 - foot), thigh = 1 - shin - foot, hold = legs;
+    if (part === PART.torso && y < m.crotch) {
+      // Cloth that hangs round the legs (a skirt, a coat) is not a trouser leg: the further it stands from the leg, the
+      // less it follows it (it stays with the hips), and below the knee it swings with the thigh, not the shin. Without
+      // this a wide hem flies off with every step.
+      const sd = x >= 0 ? 0 : 1, L = m.legs[sd], yy = Math.max(m.ankle, y), [lx, lz] = ringC(L, yy), dx = x - lx, dz = z - lz;
+      const off = Math.max(0, Math.hypot(dx, dz) - ringR(L, yy, Math.atan2(dx, dz))), free = S(0.012, 0.11, off);
+      hold = legs * (1 - 0.72 * free);
+      const move = (shin + foot) * (0.45 + 0.5 * free);
+      thigh += move; shin *= 1 - (0.45 + 0.5 * free); foot *= 1 - (0.45 + 0.5 * free);
+    }
+    acc[10] = hold * g * thigh; acc[11] = hold * g * shin; acc[12] = hold * g * foot;
+    acc[13] = hold * (1 - g) * thigh; acc[14] = hold * (1 - g) * shin; acc[15] = hold * (1 - g) * foot;
+    const up = 1 - hold;
     if (up > 0) {
       const hips = 1 - S(m.hipJ, m.waist, y), chest = S(m.waist, m.bust, y), spine = 1 - hips - chest;
       const head = S(m.neckBase - 0.01 * H, m.neckMin, y);
