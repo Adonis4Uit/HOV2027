@@ -520,12 +520,21 @@ read "What the owner still finds bad" before touching it.
 - Admin: `/admin/hovapp` and `/admin/sections` crashed because a server page called a function exported from a
   `"use client"` file (fixed with local `LEAD` records). Bigger back buttons.
 
+### Found after 8450b14 (commit baa3c90, deployed and seen on the live site)
+- **The scans stand on a plate** (female: a disc 31 cm wide fused to the soles, 1.6 cm thick). It was read as feet,
+  so every shoe was as big as the plate: that was the "huge, badly made shoes". `dropBase()` in `lib/fit/body.ts`
+  now removes loose floor pieces and cuts a fused plate (`BodyMap.note`, shown as `base` by the probe). Seen on the
+  live site through the owner's Chrome extension: pumps now fit the foot, trousers reach the ankle, necklace hangs
+  round the neck. The male scan was NOT looked at after this fix.
+- After a push, purge the CDN only when the new build is really up (ask `/api/fit-probe?g=f` for the `base` field):
+  a purge made too early lets the CDN cache the OLD page again (it happened: the browser kept the old engine chunk).
+
 ### What the owner still finds bad (his words, 02:21–02:23) — NOT solved
 - Garments still look stiff / detached in places (jacket hem step at the front overlap, collar, sleeves), "transparencies"
   (open cuffs show the inside), fabrics do not look like the photographs, overall finish. He wants a "mega super upgrade".
-- The shoes he judged were the old ring-built ones; the second-skin shoes went live in 8450b14 and have NOT been seen
-  by him or checked on the real scan yet.
-- Not verified on the real scan after 8450b14: shoes, necklace path, trouser waistband, studio photo.
+- The shoes he judged were the plate-sized ones; the fitted ones (baa3c90) he has not seen yet. Their top edge is a
+  little jagged at the back and the heel is a short block, not a stiletto.
+- Not verified on the real scan: the studio photo mode and its zoom, the male figure, the oxfords.
 
 ### Next
 1. Check 8450b14 on the live site (shoes close-up from every side, necklace, jacket hem) and fix what is seen.
