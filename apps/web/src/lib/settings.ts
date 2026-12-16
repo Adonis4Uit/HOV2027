@@ -9,6 +9,7 @@ import { EXTRAS_DEFAULT, normalizeExtras, type ExtrasSettings } from "@/lib/extr
 import { TAB_SETS, type TabSet } from "@/components/icons/TabIcons";
 import { LAB_DEFAULT, normalizeLab, type LabSettings } from "./lab";
 import { normalizeVision, VISION_DEFAULT, type VisionSettings } from "./vision-settings";
+import { AI_DEFAULT, normalizeAi, type AiSettings } from "./ai-settings";
 import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, normalizeMethods, PAYMENT_DEFAULT, type FooterCol, type NavItem, type PaymentMethod } from "./site-structure";
 import { normalizeHome, normalizeSections, SECTIONS_DEFAULT, HOME_DEFAULT, type HomeBlock, type Sections, type ZodiacStyle } from "./sections";
 import { createPublicClient } from "./supabase/public";
@@ -120,6 +121,8 @@ export type SiteSettings = {
   hovApp: HovAppSettings;
   /** AI vision for the scans (Admin › AI). */
   vision: VisionSettings;
+  /** Text AI of the dashboard (Admin › AI › Assistant). */
+  ai: AiSettings;
   lab: LabSettings;
   /** Cosmic Hold (Admin › Venus Lab): members keep a piece aside for some hours. */
   hold: { enabled: boolean; hours: number; max: number };
@@ -171,6 +174,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   appPlans: APP_PLANS_DEFAULT,
   hovApp: HOV_APP_DEFAULT,
   vision: VISION_DEFAULT,
+  ai: AI_DEFAULT,
   lab: LAB_DEFAULT,
   hold: { enabled: true, hours: 24, max: 1 },
   authProviders: { google: false, facebook: false, apple: false },
@@ -219,6 +223,7 @@ export async function getSettings(): Promise<SiteSettings> {
       appPlans: normalizeAppPlans(m.app_plans),
       hovApp: normalizeHovApp(m.hov_app),
       vision: normalizeVision(m.vision),
+      ai: normalizeAi(m.ai),
       lab: normalizeLab(m.lab),
       hold: normalizeHold(m.hold),
       authProviders: normalizeProviders(m.auth_providers),

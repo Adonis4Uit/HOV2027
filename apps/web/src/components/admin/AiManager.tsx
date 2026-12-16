@@ -15,6 +15,8 @@ import type { AiCall } from "@/lib/ai-admin";
 import { cn } from "@/lib/cn";
 import { askVision, toDataUrl, visionOp } from "@/lib/vision";
 import { VISION_DEFAULT, VISION_PRESETS, VISION_PRICES, type VisionSettings } from "@/lib/vision-settings";
+import type { AiSettings } from "@/lib/ai-settings";
+import { AiChat, AiProvidersList, AiStudio, AiTextSettings } from "./AiAssistant";
 import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card, inputClass, labelClass, textareaClass } from "./ui";
 
@@ -22,7 +24,7 @@ const SUPA = "https://supabase.com/dashboard/project/kwtphyuywrnlxulanqsd";
 
 const TXT = {
   en: {
-    tabs: { overview: "Overview", providers: "Providers & keys", models: "Models", tools: "Tools", limits: "Limits & costs", brief: "AI brief", lab: "Test lab", log: "Log", guide: "Guide" },
+    tabs: { overview: "Overview", assistant: "Venus Assistant", studio: "Text studio", text: "Text models", providers: "Providers & keys", models: "Photo models", tools: "Tools", limits: "Limits & costs", brief: "AI brief", lab: "Test lab", log: "Log", guide: "Guide" },
     lead: "Everything the site and the HOV APP ask an AI to do, in one place: which AI, for which tools, how much it may spend, what it answered. The scans always keep working without AI: when it is off, slow or over its limits, the reading made on the phone is used.",
     on: "AI vision switched on", off: "AI vision switched off", master: "Master switch", masterHelp: "Off: no photo is sent to any AI; every scan uses only the reading made on the phone.",
     today: "Today", d7: "7 days", d30: "30 days", calls: "photos read", success: "answered", avgTime: "average time", cost: "cost", users: "people", spent24: "Spent in the last 24 h", budgetLeft: "left of the daily cap", noCap: "no daily cap",
@@ -52,7 +54,7 @@ const TXT = {
     save: "Save", saved: "Saved", reset: "Default settings", resetAsk: "Put back the default AI settings?", unsaved: "Changes not saved yet", usd: "USD",
   },
   it: {
-    tabs: { overview: "Panoramica", providers: "Fornitori e chiavi", models: "Modelli", tools: "Strumenti", limits: "Limiti e costi", brief: "Istruzioni all'IA", lab: "Laboratorio di prova", log: "Registro", guide: "Guida" },
+    tabs: { overview: "Panoramica", assistant: "Venus Assistant", studio: "Studio testi", text: "Modelli testo", providers: "Fornitori e chiavi", models: "Modelli foto", tools: "Strumenti", limits: "Limiti e costi", brief: "Istruzioni all'IA", lab: "Laboratorio di prova", log: "Registro", guide: "Guida" },
     lead: "Tutto ciò che il sito e la HOV APP chiedono a un'intelligenza artificiale, in un unico posto: quale IA, per quali strumenti, quanto può spendere, cosa ha risposto. Le scansioni funzionano sempre anche senza IA: se è spenta, lenta o oltre i limiti, si usa la lettura fatta sul telefono.",
     on: "Visione IA accesa", off: "Visione IA spenta", master: "Interruttore generale", masterHelp: "Spento: nessuna foto va a un'IA; ogni scansione usa solo la lettura fatta sul telefono.",
     today: "Oggi", d7: "7 giorni", d30: "30 giorni", calls: "foto lette", success: "con risposta", avgTime: "tempo medio", cost: "costo", users: "persone", spent24: "Speso nelle ultime 24 ore", budgetLeft: "rimasti del tetto giornaliero", noCap: "nessun tetto giornaliero",
@@ -82,7 +84,7 @@ const TXT = {
     save: "Salva", saved: "Salvato", reset: "Impostazioni predefinite", resetAsk: "Rimettere le impostazioni IA predefinite?", unsaved: "Modifiche non ancora salvate", usd: "USD",
   },
   pl: {
-    tabs: { overview: "Podsumowanie", providers: "Dostawcy i klucze", models: "Modele", tools: "Narzędzia", limits: "Limity i koszty", brief: "Instrukcje dla AI", lab: "Laboratorium testów", log: "Dziennik", guide: "Poradnik" },
+    tabs: { overview: "Podsumowanie", assistant: "Venus Assistant", studio: "Studio tekstów", text: "Modele tekstu", providers: "Dostawcy i klucze", models: "Modele zdjęć", tools: "Narzędzia", limits: "Limity i koszty", brief: "Instrukcje dla AI", lab: "Laboratorium testów", log: "Dziennik", guide: "Poradnik" },
     lead: "Wszystko, o co strona i HOV APP proszą sztuczną inteligencję, w jednym miejscu: które AI, do jakich narzędzi, ile może wydać, co odpowiedziało. Skany zawsze działają także bez AI: gdy jest wyłączone, wolne lub ponad limitem, używany jest odczyt z telefonu.",
     on: "Wizja AI włączona", off: "Wizja AI wyłączona", master: "Główny przełącznik", masterHelp: "Wyłączone: żadne zdjęcie nie trafia do AI; każdy skan używa tylko odczytu z telefonu.",
     today: "Dziś", d7: "7 dni", d30: "30 dni", calls: "odczytanych zdjęć", success: "z odpowiedzią", avgTime: "średni czas", cost: "koszt", users: "osoby", spent24: "Wydano w ostatnich 24 h", budgetLeft: "pozostało z dziennego limitu", noCap: "bez dziennego limitu",
@@ -113,7 +115,7 @@ const TXT = {
   },
 };
 
-const TABS = ["overview", "providers", "models", "tools", "limits", "brief", "lab", "log", "guide"] as const;
+const TABS = ["overview", "assistant", "studio", "text", "providers", "models", "tools", "limits", "brief", "lab", "log", "guide"] as const;
 type Tab = (typeof TABS)[number];
 const TOOLS = ["face", "garment", "wardrobe"] as const;
 const TOOL_HREF: Record<(typeof TOOLS)[number], string> = { face: "/hovapp/scanner", garment: "/hovapp/extras", wardrobe: "/scanner" };
@@ -152,7 +154,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
 type Status = { ok: boolean; keys?: { nanogpt: boolean; arliaiText: boolean; arliaiImage: boolean }; spent24h?: number; calls24h?: number };
 type Catalogue = { nano: { ok: boolean; error: string; models: string[] }; arliai: { ok: boolean; error: string; models: string[] } };
 
-export function AiManager({ initial, calls, startTab }: { initial: VisionSettings; calls: AiCall[]; startTab?: string }) {
+export function AiManager({ initial, aiInitial, calls, startTab }: { initial: VisionSettings; aiInitial: AiSettings; calls: AiCall[]; startTab?: string }) {
   const locale = useLocale();
   const t = TXT[(locale as keyof typeof TXT)] ?? TXT.en;
   const toast = useToast();
@@ -289,6 +291,10 @@ export function AiManager({ initial, calls, startTab }: { initial: VisionSetting
         ))}
       </div>
 
+      {tab === "assistant" && <AiChat settings={aiInitial} />}
+      {tab === "studio" && <AiStudio />}
+      {tab === "text" && <><AiTextSettings initial={aiInitial} /><AiProvidersList /></>}
+
       {tab === "overview" && (
         <>
           <Card>
@@ -358,6 +364,7 @@ export function AiManager({ initial, calls, startTab }: { initial: VisionSetting
 
       {tab === "providers" && (
         <>
+          <AiProvidersList />
           <Card title={t.keys} action={<button type="button" onClick={loadStatus} className={btnGhost}>{t.recheck}</button>}>
             <ul className="space-y-2">
               {keyRow("NANOGPT_API_KEY", status ? status.keys?.nanogpt ?? false : undefined)}
