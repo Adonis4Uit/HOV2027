@@ -23,12 +23,35 @@ import { OracleProvider } from "@/components/matrix/OracleProvider";
 import { SiteUiProvider } from "@/components/ui/SiteUi";
 import { SearchPalette } from "@/components/search/SearchPalette";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { abs, pick } from "@/lib/seo";
+import { getSeo } from "@/lib/seo-server";
+import { SITE_URL } from "@/lib/site-url";
+
+/** Search and sharing for every public page; each page may set its own title and description on top. */
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const seo = await getSeo();
+  const title = pick(seo.title, locale);
+  const description = pick(seo.description, locale);
+  const image = abs(seo.image);
+  return {
+    metadataBase: new URL(SITE_URL),
+    title,
+    description,
+    keywords: pick(seo.keywords, locale).split(",").map((x) => x.trim()).filter(Boolean),
+    robots: seo.noindex ? { index: false, follow: false } : undefined,
+    openGraph: { siteName: "House of Venus", type: "website", locale: { pl: "pl_PL", en: "en_GB", it: "it_IT" }[locale] ?? "pl_PL", title, description, images: image ? [{ url: image, width: 1200, height: 630 }] : undefined },
+    twitter: { card: "summary_large_image", site: seo.twitter ? `@${seo.twitter}` : undefined, title, description, images: image ? [image] : undefined },
+  };
+}
 
 /** The public site: header, footer, bag and motion. The admin has its own shell. */
 export default async function SiteLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, settings, oracle, tm, emblems, td] = await Promise.all([getTranslations("Nav"), getSettings(), getOracle(), getTranslations("Maintenance"), getEmblemOverrides(), getTranslations("Dock")]);
+  const [t, settings, oracle, tm, emblems, td, seo] = await Promise.all([getTranslations("Nav"), getSettings(), getOracle(), getTranslations("Maintenance"), getEmblemOverrides(), getTranslations("Dock"), getSeo()]);
   const planets = (await getSiteImages()).planets;
   const uiMedia = await getUiMedia();
   const note = settings.announcement.enabled ? settings.announcement[locale as "en" | "pl" | "it"] : "";
@@ -45,6 +68,14 @@ export default async function SiteLayout({ children, params }: { children: React
         <MaintenanceGate
           message={settings.maintenance[locale as "pl" | "en" | "it"] ?? ""}
           labels={{ title: tm("title"), lead: tm("lead"), strip: tm("strip"), staff: tm("staff"), manage: tm("manage") }}
+        />
+      )}
+      {seo.structured && (
+        <JsonLd
+          data={[
+            { "@context": "https://schema.org", "@type": "Organization", name: "House of Venus", url: SITE_URL, logo: `${SITE_URL}/brand/icon-512.png`, email: settings.contact.email || undefined, sameAs: seo.sameAs.length ? seo.sameAs : undefined },
+            { "@context": "https://schema.org", "@type": "WebSite", name: "House of Venus", url: `${SITE_URL}/${locale}`, inLanguage: locale, potentialAction: settings.shopEnabled ? { "@type": "SearchAction", target: `${SITE_URL}/${locale}/shop?q={search_term_string}`, "query-input": "required name=search_term_string" } : undefined },
+          ]}
         />
       )}
       <SmoothScroll />

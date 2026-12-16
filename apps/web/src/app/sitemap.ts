@@ -22,7 +22,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { p: "/today", prio: 0.6, freq: "daily" },
     { p: "/privacy", prio: 0.2, freq: "yearly" }, { p: "/terms", prio: 0.2, freq: "yearly" }, { p: "/shipping", prio: 0.2, freq: "yearly" },
   ];
-  for (const [k, p] of Object.entries(SECTION_PATHS) as [SectionKey, string][]) if (on(k) && p) paths.push({ p, prio: 0.8, freq: "weekly" });
+  const shopOnly = ["/shop", "/drops", "/checkout", "/velvet"];
+  for (const [k, p] of Object.entries(SECTION_PATHS) as [SectionKey, string][]) {
+    if (!on(k) || !p || p.startsWith("/account")) continue;
+    if (!settings.shopEnabled && shopOnly.some((x) => p === x || p.startsWith(x + "/"))) continue;
+    paths.push({ p, prio: 0.8, freq: "weekly" });
+  }
+  paths.push({ p: "/wardrobe", prio: 0.5, freq: "monthly" }, { p: "/date-night", prio: 0.5, freq: "monthly" }, { p: "/hovapp", prio: 0.5, freq: "monthly" });
   if (on("venus")) for (const s of SIGNS) paths.push({ p: `/venus/${s}`, prio: 0.7, freq: "monthly" });
   if (on("readings")) for (const k of READING_KINDS) paths.push({ p: `/readings/${k}`, prio: 0.6, freq: "monthly" });
   if (settings.shopEnabled) {

@@ -26,6 +26,10 @@ import { SizeGuide } from "@/components/shop/SizeGuide";
 import { MeasureMatch } from "@/components/lab/LabAccount";
 import { FabricScent } from "@/components/lab/LabSenses";
 import { ShareButton } from "@/components/ui/ShareButton";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { abs } from "@/lib/seo";
+import { getSeo } from "@/lib/seo-server";
+import { SITE_URL } from "@/lib/site-url";
 
 export const revalidate = 60;
 
@@ -37,7 +41,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = await productBySlug(slug);
-  return p ? { title: `${p.title} · ${p.year} · House of Venus`, description: p.note } : {};
+  if (!p) return {};
+  const img = abs(productImage(p));
+  return { title: `${p.title} · ${p.year} · House of Venus`, description: p.note, openGraph: { type: "website", title: `${p.title} · ${p.year}`, description: p.note, images: img ? [img] : undefined }, twitter: { card: "summary_large_image", images: img ? [img] : undefined } };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
@@ -77,8 +83,29 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
     ["star", t("product.care"), t("product.careText")],
   ];
 
+  const seo = await getSeo();
+  const pics = (p.images?.length ? p.images.map((_, i) => abs(productImage(p, i))) : [abs(image)]).filter(Boolean);
   return (
     <>
+      {seo.structured && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: p.title,
+            description: p.note || undefined,
+            image: pics.length ? pics : undefined,
+            sku: p.slug,
+            brand: p.maker ? { "@type": "Brand", name: p.maker } : undefined,
+            color: p.color || undefined,
+            material: p.fabric || undefined,
+            itemCondition: "https://schema.org/UsedCondition",
+            offers: siteSettings.shopEnabled
+              ? { "@type": "Offer", url: `${SITE_URL}/${locale}/shop/${p.slug}`, priceCurrency: "PLN", price: p.price, itemCondition: "https://schema.org/UsedCondition", availability: p.sold || p.status === "sold" ? "https://schema.org/SoldOut" : p.status === "reserved" ? "https://schema.org/LimitedAvailability" : "https://schema.org/InStock" }
+              : undefined,
+          }}
+        />
+      )}
       <nav className="mx-auto max-w-[1440px] px-6 pt-8">
         <BackLink href="/shop">{t("product.back")}</BackLink>
       </nav>

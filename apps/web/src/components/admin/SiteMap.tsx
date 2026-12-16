@@ -22,6 +22,7 @@ const PAGES: Row[] = [
   { path: "/social", name: W("Social", "Social", "Social"), group: "house", icon: "social", section: "social", texts: "Social", admin: [["/admin/social", W("Posty i opcje", "Posts and options", "Post e opzioni")]] },
   { path: "/salon", name: W("Salon", "Salon", "Salotto"), group: "house", icon: "users", section: "community", texts: "Salon", admin: [["/admin/community", W("Moderacja", "Moderation", "Moderazione")]] },
   { path: "/atelier", name: W("Atelier", "Atelier", "Atelier"), group: "house", icon: "atelier", section: "atelier", texts: "Atelier" },
+  { path: "/help", name: W("Centrum pomocy", "Help centre", "Centro assistenza"), group: "house", icon: "reading", section: "help", texts: "Help", admin: [["/admin/help", W("Pytania i odpowiedzi", "Questions and answers", "Domande e risposte")]] },
   { path: "/extra", name: W("Extra", "Extra", "Extra"), group: "house", icon: "star", texts: "Extra" },
   { path: "/venus", name: W("Przewodnik Wenus", "Venus guide", "Guida di Venere"), group: "sky", icon: "venus", section: "venus", texts: "Guide" },
   { path: "/astrology", name: W("Astrologia", "Astrology", "Astrologia"), group: "sky", icon: "star", section: "astrology", texts: "Astrology" },

@@ -43,6 +43,8 @@ export default async function LocaleLayout({
         {/* If the page arrives without its stylesheet (it can happen for a few seconds while a new version is being
             published), reload once so the visitor never sees a bare page. */}
         <script dangerouslySetInnerHTML={{ __html: `addEventListener("load",function(){try{if(getComputedStyle(document.documentElement).getPropertyValue("--hov-bg").trim())return;var k="hov-css-retry",t=+sessionStorage.getItem(k)||0;if(Date.now()-t<20000)return;sessionStorage.setItem(k,Date.now());setTimeout(function(){location.reload()},400)}catch(e){}})` }} />
+        {/* Reading comfort chosen by the visitor (text size, contrast, calm motion…), applied before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var c=JSON.parse(localStorage.getItem("hov.comfort")||"{}"),h=document.documentElement;if(c.size)h.setAttribute("data-text",c.size);if(c.contrast)h.setAttribute("data-contrast","1");if(c.readable)h.setAttribute("data-readable","1");if(c.links)h.setAttribute("data-links","1");if(c.spacing)h.setAttribute("data-spacing","1");if(c.motion){h.setAttribute("data-calm","1");var m=window.matchMedia;window.matchMedia=function(q){if(/prefers-reduced-motion:\\s*reduce/.test(q))return{matches:true,media:q,onchange:null,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){},dispatchEvent:function(){return false}};return m.call(window,q)}}}catch(e){}` }} />
       </head>
       <body>
         <NextIntlClientProvider>

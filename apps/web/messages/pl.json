@@ -46,7 +46,8 @@
     "fitting": "Przymierzalnia 3D",
     "hovapp": "Aplikacja Wenus",
     "extra": "Extra",
-    "zine": "Zin"
+    "zine": "Zin",
+    "help": "Pomoc"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -234,7 +235,8 @@
     "salon": "Salon",
     "fitting": "Przymierzalnia 3D",
     "hovapp": "Aplikacja Wenus",
-    "zine": "Zin"
+    "zine": "Zin",
+    "help": "Pomoc"
   },
   "Signs": {
     "aries": "Baran",
@@ -4089,6 +4091,11 @@
       "kicker": "Magazyn",
       "title": "Zin domu",
       "text": "Numer na sezon, strona po stronie: rzeczy z historią, niebo i styl."
+    },
+    "help": {
+      "kicker": "Pomoc",
+      "title": "Centrum pomocy",
+      "text": "Odpowiedzi na najczęstsze pytania, z wyszukiwarką."
     }
   },
   "DateNight": {
@@ -4808,5 +4815,46 @@
       "done": "Załatwiona",
       "declined": "Odrzucona"
     }
+  },
+  "Help": {
+    "metaTitle": "Pomoc",
+    "kicker": "Centrum pomocy",
+    "title1": "Jak możemy",
+    "title2": "pomóc?",
+    "lead": "Zakupy, wysyłka, rozmiary, astrologia i konto.",
+    "search": "Szukaj pytania…",
+    "all": "Wszystko",
+    "empty": "Nic nie znaleziono. Spróbuj innych słów albo napisz do nas.",
+    "helpful": "Czy to pomogło?",
+    "yes": "Tak",
+    "no": "Nie",
+    "thanks": "Dziękujemy za odpowiedź.",
+    "copy": "Kopiuj link",
+    "copied": "Skopiowano",
+    "results": "Znalezione odpowiedzi: {n}",
+    "contactKicker": "Kontakt",
+    "contactTitle": "Nadal masz pytanie?",
+    "contactLead": "Napisz do nas: odpowiadamy osobiście, zwykle w ciągu jednego dnia roboczego.",
+    "shipping": "Wysyłka i zwroty"
+  },
+  "Comfort": {
+    "open": "Komfort czytania",
+    "title": "Komfort czytania",
+    "lead": "Dopasuj stronę do siebie. Ustawienia zostają w tej przeglądarce.",
+    "size": "Rozmiar tekstu",
+    "sizes": [
+      "A",
+      "A+",
+      "A++",
+      "A+++"
+    ],
+    "contrast": "Wyższy kontrast",
+    "motion": "Spokojny ruch (bez animacji)",
+    "readable": "Prostsza czcionka",
+    "links": "Podkreślone linki",
+    "spacing": "Więcej odstępu między wierszami",
+    "reset": "Przywróć domyślne",
+    "close": "Zamknij",
+    "note": "Spokojny ruch przeładowuje stronę, żeby wyłączyć wszystkie efekty."
   }
 }

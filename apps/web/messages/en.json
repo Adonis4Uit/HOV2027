@@ -46,7 +46,8 @@
     "fitting": "3D fitting room",
     "hovapp": "Venus app",
     "extra": "Extra",
-    "zine": "Zine"
+    "zine": "Zine",
+    "help": "Help"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -234,7 +235,8 @@
     "salon": "Salon",
     "fitting": "3D fitting room",
     "hovapp": "Venus app",
-    "zine": "Zine"
+    "zine": "Zine",
+    "help": "Help"
   },
   "Signs": {
     "aries": "Aries",
@@ -4089,6 +4091,11 @@
       "kicker": "Magazine",
       "title": "The house zine",
       "text": "An issue a season, page by page: pieces with a past, the sky and style."
+    },
+    "help": {
+      "kicker": "Help",
+      "title": "Help centre",
+      "text": "Answers to the questions you ask most, with search."
     }
   },
   "DateNight": {
@@ -4808,5 +4815,46 @@
       "done": "Done",
       "declined": "Declined"
     }
+  },
+  "Help": {
+    "metaTitle": "Help",
+    "kicker": "Help centre",
+    "title1": "How can we",
+    "title2": "help?",
+    "lead": "Buying, shipping, sizes, astrology and your account.",
+    "search": "Search a question…",
+    "all": "All",
+    "empty": "Nothing found. Try other words or write to us.",
+    "helpful": "Did this help?",
+    "yes": "Yes",
+    "no": "No",
+    "thanks": "Thank you for telling us.",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "results": "Answers found: {n}",
+    "contactKicker": "Contact",
+    "contactTitle": "Still have a question?",
+    "contactLead": "Write to us: a person answers, usually within one working day.",
+    "shipping": "Shipping and returns"
+  },
+  "Comfort": {
+    "open": "Reading comfort",
+    "title": "Reading comfort",
+    "lead": "Make the site fit you. Your choices stay in this browser.",
+    "size": "Text size",
+    "sizes": [
+      "A",
+      "A+",
+      "A++",
+      "A+++"
+    ],
+    "contrast": "Higher contrast",
+    "motion": "Calm motion (no animations)",
+    "readable": "Plainer font",
+    "links": "Underlined links",
+    "spacing": "More space between lines",
+    "reset": "Back to default",
+    "close": "Close",
+    "note": "Calm motion reloads the page to switch every effect off."
   }
 }

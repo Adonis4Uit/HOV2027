@@ -22,6 +22,8 @@ export const SECTION_KEYS = [
   "community",
   "fitting",
   "zine",
+  "help",
+  "comfort",
 ] as const;
 export type SectionKey = (typeof SECTION_KEYS)[number];
 export type Sections = Record<SectionKey, boolean>;
@@ -47,6 +49,8 @@ export const SECTIONS_DEFAULT: Sections = {
   community: true,
   fitting: true,
   zine: true,
+  help: true,
+  comfort: true,
 };
 
 /** Address prefix of each section (newsletter has no page of its own). */
@@ -61,6 +65,7 @@ export const SECTION_PATHS: Partial<Record<SectionKey, string>> = {
   drops: "/drops",
   atelier: "/atelier",
   zine: "/zine",
+  help: "/help",
   journal: "/journal",
   wishlist: "/account/wishlist",
   scanner: "/scanner",

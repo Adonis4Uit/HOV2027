@@ -46,7 +46,8 @@
     "fitting": "Camerino 3D",
     "hovapp": "App di Venere",
     "extra": "Extra",
-    "zine": "Zine"
+    "zine": "Zine",
+    "help": "Aiuto"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -234,7 +235,8 @@
     "salon": "Salotto",
     "fitting": "Camerino 3D",
     "hovapp": "App di Venere",
-    "zine": "Zine"
+    "zine": "Zine",
+    "help": "Aiuto"
   },
   "Signs": {
     "aries": "Ariete",
@@ -4089,6 +4091,11 @@
       "kicker": "Rivista",
       "title": "La zine della maison",
       "text": "Un numero a stagione, pagina per pagina: capi con un passato, il cielo e lo stile."
+    },
+    "help": {
+      "kicker": "Aiuto",
+      "title": "Centro assistenza",
+      "text": "Le risposte alle domande più frequenti, con la ricerca."
     }
   },
   "DateNight": {
@@ -4808,5 +4815,46 @@
       "done": "Fatta",
       "declined": "Rifiutata"
     }
+  },
+  "Help": {
+    "metaTitle": "Aiuto",
+    "kicker": "Centro assistenza",
+    "title1": "Come possiamo",
+    "title2": "aiutarti?",
+    "lead": "Acquisti, spedizioni, taglie, astrologia e account.",
+    "search": "Cerca una domanda…",
+    "all": "Tutto",
+    "empty": "Nessun risultato. Prova altre parole o scrivici.",
+    "helpful": "Ti è stato utile?",
+    "yes": "Sì",
+    "no": "No",
+    "thanks": "Grazie per la risposta.",
+    "copy": "Copia link",
+    "copied": "Copiato",
+    "results": "Risposte trovate: {n}",
+    "contactKicker": "Contatti",
+    "contactTitle": "Hai ancora una domanda?",
+    "contactLead": "Scrivici: risponde una persona, di solito entro un giorno lavorativo.",
+    "shipping": "Spedizioni e resi"
+  },
+  "Comfort": {
+    "open": "Comfort di lettura",
+    "title": "Comfort di lettura",
+    "lead": "Adatta il sito a te. Le scelte restano in questo browser.",
+    "size": "Dimensione del testo",
+    "sizes": [
+      "A",
+      "A+",
+      "A++",
+      "A+++"
+    ],
+    "contrast": "Contrasto più alto",
+    "motion": "Movimento calmo (senza animazioni)",
+    "readable": "Carattere più semplice",
+    "links": "Link sottolineati",
+    "spacing": "Più spazio tra le righe",
+    "reset": "Torna ai valori predefiniti",
+    "close": "Chiudi",
+    "note": "Il movimento calmo ricarica la pagina per spegnere ogni effetto."
   }
 }

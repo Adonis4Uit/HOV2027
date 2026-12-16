@@ -15,6 +15,10 @@ import { available } from "@/lib/catalog";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { BackLink } from "@/components/ui/BackLink";
 import { ArticleTools } from "@/components/journal/ArticleTools";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { abs } from "@/lib/seo";
+import { getSeo } from "@/lib/seo-server";
+import { SITE_URL } from "@/lib/site-url";
 
 export const revalidate = 60;
 
@@ -26,7 +30,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { locale, slug } = await params;
   const a = await articleBySlug(slug);
-  return a ? { title: `${tr(a.title, locale)} · House of Venus`, description: tr(a.excerpt, locale) } : {};
+  if (!a) return {};
+  const img = abs(coverOf(a));
+  return { title: `${tr(a.title, locale)} · House of Venus`, description: tr(a.excerpt, locale), openGraph: { type: "article", title: tr(a.title, locale), description: tr(a.excerpt, locale), publishedTime: a.published_at ?? undefined, authors: a.author ? [a.author] : undefined, images: img ? [img] : undefined }, twitter: { card: "summary_large_image", images: img ? [img] : undefined } };
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
@@ -54,8 +60,25 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
   const { signsIn } = await signNames();
   const cardLabels = await productCardLabels();
   const tag = (c: string) => (t.has(`tags.${c}`) ? t(`tags.${c}`) : c);
+  const seo = await getSeo();
   return (
     <article>
+      {seo.structured && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: tr(a.title, locale),
+            description: tr(a.excerpt, locale) || undefined,
+            image: abs(cover) ? [abs(cover)] : undefined,
+            datePublished: a.published_at ?? undefined,
+            author: { "@type": "Person", name: a.author || "House of Venus" },
+            publisher: { "@type": "Organization", name: "House of Venus", logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/icon-512.png` } },
+            inLanguage: locale,
+            mainEntityOfPage: `${SITE_URL}/${locale}/journal/${a.slug}`,
+          }}
+        />
+      )}
       <ReadingProgress />
       <header className="mx-auto max-w-[900px] px-6 pt-16 text-center md:pt-24">
         <BackLink href="/journal">{t("kicker")}</BackLink>

@@ -488,3 +488,16 @@ main .lg\:mb-40{margin-bottom:7rem}
 .hov-zine-turn { animation: hov-zine-turn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; backface-visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .hov-zine-turn { animation: none; } }
 @media print { header, footer, nav, [data-float-dock] { display: none !important; } }
+
+/* Reading comfort (the visitor's own choice, see components/layout/Comfort.tsx). */
+html[data-text="1"] { font-size: 112.5%; }
+html[data-text="2"] { font-size: 125%; }
+html[data-text="3"] { font-size: 140%; }
+html[data-contrast] { --hov-muted: var(--hov-ink); --hov-hairline: color-mix(in srgb, var(--hov-ink) 45%, transparent); }
+html[data-contrast] .text-muted, html[data-contrast] [class*="text-black/"], html[data-contrast] [class*="text-white/"] { opacity: 1; }
+html[data-contrast] img { filter: contrast(1.05); }
+html[data-calm] *, html[data-calm] *::before, html[data-calm] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+html[data-readable] body, html[data-readable] input, html[data-readable] textarea, html[data-readable] button { font-family: Verdana, "Atkinson Hyperlegible", Tahoma, var(--font-sans), sans-serif; }
+html[data-readable] .font-display { font-family: Georgia, "Times New Roman", serif; font-style: normal; }
+html[data-links] main a:not([class*="rounded"]):not(:has(img)) { text-decoration: underline; text-underline-offset: 3px; }
+html[data-spacing] p, html[data-spacing] li { line-height: 1.85 !important; letter-spacing: 0.02em; word-spacing: 0.08em; }
