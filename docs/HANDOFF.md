@@ -1,6 +1,6 @@
 # House of Venus — handoff
 
-Last update: 2026-12-16, session 18 (Claude, owner adonis.gagliardi@gmail.com). The newest section is at the bottom.
+Last update: 2026-12-16, session 19 (Claude, owner adonis.gagliardi@gmail.com). The newest section is at the bottom.
 Read `CLAUDE.md` (rules) and `docs/PROJECT.md` (architecture) first.
 
 ## State of the site
@@ -956,7 +956,7 @@ Owner's list of 21 ideas (all except #7), each with its own switch and default i
 - Verify on a phone: live drape, couple scanner, notifications, birthday video (Safari records mp4).
 - The owner will receive 30 new ideas in the final message of session 18.
 
-## Session 19 (2026-12-16 evening–night, commits cd559d8 → b0fffed, all pushed)
+## Session 19 (2026-12-16 evening–night, commits cd559d8 → 06d8d39, all pushed)
 The 30 ideas of session 18 (each with a switch in Admin › HOV APP › Extra features and defaults), one account for
 site and app, test users, skins, prices in PLN/EUR. Supabase migrations of this session are all additive.
 
@@ -1061,7 +1061,38 @@ site and app, test users, skins, prices in PLN/EUR. Supabase migrations of this 
   `floatDock.install`) now after 3 pages or 25 s, «Not now» 7 days.
 - Android shows «Version 1» for every installed web app: normal, the content always comes from the site.
 
+### Test purchases in the app and readings (a4f897b)
+- The simulated payment sheet (`components/sim/SimCheckout.tsx`) is portaled to `<body>` and lost the app's colours
+  (`--app-*` live on `[data-app-skin]`): `appVars()` copies them onto the sheet. Intro line `SimPay.intro`.
+- App wallet (`components/hovapp/AppWallet.tsx`): test accounts (real testers and personas) go straight to the
+  simulated payment; errors in a toast; closing the sheet without paying cancels the test order
+  (`app_order_cancel`); the play-money balance shows PLN and EUR. AdoReal1's 4 stuck orders (5006–5009) cancelled.
+- Readings: `ReadingOrder` calls the RPC `order_reading_v2` from the browser (server action only as fallback) and
+  scrolls the confirmation into view with a `useEffect`. The error page reloads by itself once (30 s) when the error
+  is `UnrecognizedActionError` / `Server Action … was not found` (a page open across a deploy).
+
+### Calculators, own passport, profile, orders legend (06d8d39)
+- **Back to the result**: `lib/useScrollToResult.ts` (`[ref, go]`): waits for the result to be drawn, blurs the field
+  (phone keyboard), scrolls under the header, scrolls again if the keyboard resized the page, and after a reload within
+  9 s (sessionStorage `hov.toResult`) shows the result again. Used by the Venus Passport calculator, the Destiny
+  Matrix and Numerology.
+- **Own passport saved**: on «For me», «Create my Venus Passport» now saves the astral profile at once
+  (`fw.after(..., { direct: true })`) and shows under the result «Saved as your Venus Passport» with **Undo** (puts back
+  the previous profile and offers to keep the result as someone else's). The question (`askText`) stays for Matrix and
+  Numerology (date only) and is also shown under the result. Hint `ForWhom.meHintCalc` in the calculator.
+- The profile is saved through the route **`/api/me/astro`** (calls `saveAstroProfile`), not a server action: a page
+  opened before a deploy no longer fails and reloads.
+- Account › Orders: «What the statuses mean» (`Account.orders.legend.*`, pl/en/it) above the list.
+- Account › Profile: the Venus sign emblem sits between the title and the text (it was over the text). `SignGlyph`
+  emblem no longer adds `relative`/`inline-block` when the caller asks for `absolute`/`hidden` (`cn` does not merge
+  Tailwind classes: both classes were applied and `relative` won).
+- **Guide `docs/PAYMENTS-AND-SHIPPING.md`**: what works today, Stripe (cards, BLIK, P24, wallets; edge function
+  `hov-pay` to build), P24/PayU/Tpay, Furgonetka (recommended), InPost ShipX + Geowidget, Apaczka, Bliskapaczka,
+  Sendcloud, Packeta, order life cycle and go-live checklist.
+
 ### Next
+- Build when the owner has the accounts: `hov-pay` (Stripe Checkout + webhook), «Create label» with Furgonetka,
+  InPost Geowidget at checkout, additive columns `payment_ref`, `label_url`, `carrier`, `shipment_id`.
 - Check on the phone: payment sheet in the app (simulated and real test users, PLN and EUR), skins with no flash,
   `/api/geo` on houseofvenus.pl (does Hostinger send a country header?), test inbox, opening screens (browser and
   installed, site and HOV APP), install offers hidden after installing.

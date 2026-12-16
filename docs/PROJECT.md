@@ -26,7 +26,7 @@ nav_extra, footer, hero_video), `products` (price PLN, optional price_eur), `pro
 `wishlist`, `orders`, `order_items`, `readings`, `articles`, `newsletter`, `site_pages`,
 `site_media` (image overrides), `site_messages` (text overrides per locale),
 `site_content` (oracle patches `tarot.N`, `number.N`), `tarot_decks`, `saved_charts`, `discount_codes`,
-`discount_redemptions`, `email_log`. Edge Function `hov-mail` (all e-mails, see docs/emails/README.md). Settings keys also: sections, home_blocks, zodiac_style, mobile_nav, maintenance, referral.
+`discount_redemptions`, `email_log`. Edge Function `hov-mail` (all e-mails, see docs/emails/README.md). Payments and shipping providers (to connect when the shop goes live): docs/PAYMENTS-AND-SHIPPING.md. Route `/api/me/astro` saves the astral profile. Settings keys also: sections, home_blocks, zodiac_style, mobile_nav, maintenance, referral.
 Functions: `is_admin`, `is_staff`, `has_role`, `place_order`, `set_order_status`,
 `cancel_my_order`, `order_reading`, `admin_stats`, `piece_price`, `discount_for`, `check_discount`,
 `my_referral_code` (place_order takes `p_code`), `refresh_fx`/`eur_rate`/`admin_refresh_fx`
