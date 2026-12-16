@@ -44,7 +44,8 @@
     "social": "Social",
     "salon": "Salon",
     "fitting": "Przymierzalnia 3D",
-    "hovapp": "Aplikacja Wenus"
+    "hovapp": "Aplikacja Wenus",
+    "extra": "Extra"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -3308,7 +3309,8 @@
       "venus": "Wenus",
       "oracle": "Wyrocznia",
       "scanner": "Skaner",
-      "me": "Ja"
+      "me": "Ja",
+      "fitting": "Przymierz"
     },
     "setup": {
       "kicker": "Pierwszy krok",
@@ -3702,6 +3704,58 @@
       "couture": "Couture",
       "classic": "Klasyczny",
       "scan": "Realistyczny"
+    },
+    "motion": "Ruch",
+    "motions": {
+      "still": "Bez ruchu",
+      "idle": "Oddech",
+      "catwalk": "Wybieg"
+    }
+  },
+  "Extra": {
+    "kicker": "Extra",
+    "title": "Dom, poza garderobą.",
+    "lead": "Narzędzia, których nie znajdziesz nigdzie indziej: manekin 3D, który przymierza rzeczy, skanery czytające ubranie lub twoje kolory, i HOV APP.",
+    "open": "Otwórz",
+    "fitting": {
+      "kicker": "3D",
+      "title": "Przymierzalnia",
+      "text": "Realistyczny manekin, kobieta lub mężczyzna, który zakłada rzeczy: obracaj, ustaw pozę, puść na wybieg, zapisz stylizację."
+    },
+    "wardrobe": {
+      "kicker": "Skaner",
+      "title": "Skaner szafy",
+      "text": "Sfotografuj ubranie: do której Wenus należy?"
+    },
+    "self": {
+      "kicker": "Skaner",
+      "title": "Zeskanuj siebie",
+      "text": "Selfie, trzy dotknięcia: twój typ kolorystyczny, połączony z twoją Wenus."
+    },
+    "app": {
+      "kicker": "HOV APP",
+      "title": "Twoje niebo w kieszeni",
+      "text": "Karta dnia, Wenus, wyrocznia, skanery i przymierzalnia w jednej aplikacji."
+    },
+    "calculator": {
+      "kicker": "Kosmogram",
+      "title": "Oblicz swoją Wenus",
+      "text": "Data, godzina i miejsce: twój znak Wenus i paszport stylu."
+    },
+    "numerology": {
+      "kicker": "Liczby",
+      "title": "Numerologia",
+      "text": "Droga życia, ekspresja, rok osobisty."
+    },
+    "tarot": {
+      "kicker": "Wyrocznia",
+      "title": "Tarot",
+      "text": "Jedna karta, trzy karty, tak lub nie."
+    },
+    "salon": {
+      "kicker": "Społeczność",
+      "title": "Salon",
+      "text": "Pokoje, wątki i członkowie domu."
     }
   }
 }

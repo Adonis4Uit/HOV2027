@@ -44,7 +44,8 @@
     "social": "Social",
     "salon": "Salotto",
     "fitting": "Camerino 3D",
-    "hovapp": "App di Venere"
+    "hovapp": "App di Venere",
+    "extra": "Extra"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -3308,7 +3309,8 @@
       "venus": "Venere",
       "oracle": "Oracolo",
       "scanner": "Scanner",
-      "me": "Io"
+      "me": "Io",
+      "fitting": "Camerino"
     },
     "setup": {
       "kicker": "Primo passo",
@@ -3702,6 +3704,58 @@
       "couture": "Couture",
       "classic": "Classico",
       "scan": "Realistico"
+    },
+    "motion": "Movimento",
+    "motions": {
+      "still": "Fermo",
+      "idle": "Respiro",
+      "catwalk": "Passerella"
+    }
+  },
+  "Extra": {
+    "kicker": "Extra",
+    "title": "La maison, oltre il guardaroba.",
+    "lead": "Gli strumenti che non trovi altrove: un manichino 3D che prova i capi, scanner che leggono un capo o i tuoi colori, e la HOV APP.",
+    "open": "Apri",
+    "fitting": {
+      "kicker": "3D",
+      "title": "Il camerino",
+      "text": "Un manichino realistico, donna o uomo, che indossa i capi: giralo, mettilo in posa, fallo sfilare, salva il look."
+    },
+    "wardrobe": {
+      "kicker": "Scanner",
+      "title": "Scanner del guardaroba",
+      "text": "Fotografa un capo: a quale Venere appartiene?"
+    },
+    "self": {
+      "kicker": "Scanner",
+      "title": "Scansiona te",
+      "text": "Un selfie, tre tocchi: la tua stagione cromatica, abbinata alla tua Venere."
+    },
+    "app": {
+      "kicker": "HOV APP",
+      "title": "Il tuo cielo in tasca",
+      "text": "Carta del giorno, Venere, oracolo, scanner e camerino, in un'app sola."
+    },
+    "calculator": {
+      "kicker": "Carta",
+      "title": "Calcola la tua Venere",
+      "text": "Data, ora e luogo: il tuo segno di Venere e il passaporto di stile."
+    },
+    "numerology": {
+      "kicker": "Numeri",
+      "title": "Numerologia",
+      "text": "Cammino di vita, espressione, anno personale."
+    },
+    "tarot": {
+      "kicker": "Oracolo",
+      "title": "Tarocchi",
+      "text": "Una carta, tre carte, sì o no."
+    },
+    "salon": {
+      "kicker": "Community",
+      "title": "Il Salon",
+      "text": "Stanze, discussioni e membri della maison."
     }
   }
 }

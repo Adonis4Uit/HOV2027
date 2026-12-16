@@ -44,7 +44,8 @@
     "social": "Social",
     "salon": "Salon",
     "fitting": "3D fitting room",
-    "hovapp": "Venus app"
+    "hovapp": "Venus app",
+    "extra": "Extra"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -3308,7 +3309,8 @@
       "venus": "Venus",
       "oracle": "Oracle",
       "scanner": "Scanner",
-      "me": "Me"
+      "me": "Me",
+      "fitting": "Fitting"
     },
     "setup": {
       "kicker": "First step",
@@ -3702,6 +3704,58 @@
       "couture": "Couture",
       "classic": "Classic",
       "scan": "Realistic"
+    },
+    "motion": "Movement",
+    "motions": {
+      "still": "Still",
+      "idle": "Breathing",
+      "catwalk": "Catwalk"
+    }
+  },
+  "Extra": {
+    "kicker": "Extra",
+    "title": "The house, beyond the wardrobe.",
+    "lead": "The tools you will not find anywhere else: a 3D mannequin that tries pieces on, scanners that read a garment or your own colours, and the HOV APP.",
+    "open": "Open",
+    "fitting": {
+      "kicker": "3D",
+      "title": "The fitting room",
+      "text": "A realistic mannequin, woman or man, that wears the pieces: turn it, pose it, let it walk, save the look."
+    },
+    "wardrobe": {
+      "kicker": "Scanner",
+      "title": "Wardrobe scanner",
+      "text": "Photograph a garment: which Venus does it belong to?"
+    },
+    "self": {
+      "kicker": "Scanner",
+      "title": "Scan yourself",
+      "text": "A selfie, three taps: your colour season, matched with your Venus."
+    },
+    "app": {
+      "kicker": "HOV APP",
+      "title": "Your sky in your pocket",
+      "text": "Daily card, Venus, oracle, scanners and the fitting room, in one app."
+    },
+    "calculator": {
+      "kicker": "Chart",
+      "title": "Calculate your Venus",
+      "text": "Date, time and place: your Venus sign and your style passport."
+    },
+    "numerology": {
+      "kicker": "Numbers",
+      "title": "Numerology",
+      "text": "Life path, expression, personal year."
+    },
+    "tarot": {
+      "kicker": "Oracle",
+      "title": "Tarot",
+      "text": "One card, three cards, yes or no."
+    },
+    "salon": {
+      "kicker": "Community",
+      "title": "The Salon",
+      "text": "Rooms, threads and members of the house."
     }
   }
 }

@@ -16,7 +16,7 @@ export default async function EditArticle({ params }: { params: Promise<{ locale
   if (!a) notFound();
   return (
     <>
-      <Link href="/admin/journal" className="mb-4 inline-block text-xs text-black/50 hover:text-black dark:text-white/50">← {d.journal.title}</Link>
+      <Link href="/admin/journal" className="mb-5 inline-flex h-11 items-center gap-2 rounded-full border border-black/10 px-4 text-sm text-black/70 hover:bg-black/[0.04] hover:text-black dark:border-white/15 dark:text-white/70 dark:hover:bg-white/5"><span aria-hidden className="text-base">←</span> {d.journal.title}</Link>
       <PageHead title={tr(a.title, lang) || d.journal.editTitle} lead={d.journal.editTitle} />
       <ArticleEditor d={d} initial={{ id: a.id, slug: a.slug, category: a.category, cover: a.cover ?? "", author: a.author ?? "House of Venus", title: a.title ?? {}, excerpt: a.excerpt ?? {}, body: a.body ?? {}, status: a.status, published_at: a.published_at ?? null }} />
     </>

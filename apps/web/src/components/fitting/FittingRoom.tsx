@@ -13,13 +13,14 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { PALETTES } from "@/lib/style";
 import { gname, MANNEQUIN_PHOTO, type Garment, type Views } from "@/lib/tryon";
 import { FINISHES, Mannequin3D, MANNEQUIN_STYLES, POSES, type Gender, type MannequinApi, type MannequinFinish, type MannequinPose, type MannequinStyle } from "./Mannequin3D";
+import { FIT_MOTIONS, type FitMotion } from "./engine";
 import { PieceSheet } from "./PieceSheet";
 import { composeLook, deliver } from "./snapshot";
 
 const VIEWS = ["front", "side", "back"] as const;
 const OUTER = new Set(["jacket", "coat"]);
 const NECK = new Set(["necklace", "pearls"]);
-const KEY = "hov.fitting", MINE = "hov.fitting.mine", LOOKS = "hov.fitting.looks";
+const KEY = "hov.fitting.v2", MINE = "hov.fitting.mine", LOOKS = "hov.fitting.looks";
 type SavedLook = { id: string; name: string; gender: Gender; finish: MannequinFinish; pose: MannequinPose; worn: string[]; sculpt?: MannequinStyle };
 const read = <T,>(k: string, d: T): T => {
   try {
@@ -52,6 +53,7 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
   const [finish, setFinish] = useState<MannequinFinish>("ivory");
   const [pose, setPose] = useState<MannequinPose>("neutral");
   const [sculpt, setSculpt] = useState<MannequinStyle>(cfg.mannequin);
+  const [motion, setMotion] = useState<FitMotion>("idle");
   const [worn, setWorn] = useState<string[]>([]);
   const [focus, setFocus] = useState<string | null>(null);
   const [mode, setMode] = useState<"3d" | "photo">("3d");
@@ -213,6 +215,7 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
             pose={pose}
             wear={wear}
             sculpt={sculpt}
+            motion={motion}
             scans={cfg.scans}
             immersive={full}
             onApi={(a) => (mq.current = a)}
@@ -367,6 +370,16 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
               <button key={p} type="button" onClick={() => { setPose(p); setMode("3d"); }} aria-pressed={pose === p} className={cn(chip, pose === p ? "border-ink bg-ink text-bg" : "border-hairline text-muted hover:text-ink")}>{t(`poses.${p}`)}</button>
             ))}
           </div>
+          {sculpt === "scan" && (
+            <>
+              <p className="mt-5 text-[10px] tracking-[0.28em] text-muted uppercase">{t("motion")}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {FIT_MOTIONS.map((m) => (
+                  <button key={m} type="button" onClick={() => { setMotion(m); setMode("3d"); }} aria-pressed={motion === m} className={cn(chip, motion === m ? "border-ink bg-ink text-bg" : "border-hairline text-muted hover:text-ink")}>{t(`motions.${m}`)}</button>
+                ))}
+              </div>
+            </>
+          )}
         </section>
         <section>
           <div className="flex flex-wrap items-end justify-between gap-3">

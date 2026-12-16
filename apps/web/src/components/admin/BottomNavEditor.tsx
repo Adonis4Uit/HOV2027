@@ -1,0 +1,45 @@
+"use client";
+import { useState, useTransition } from "react";
+import { useRouter } from "@/i18n/navigation";
+import { setSetting } from "@/lib/actions/admin";
+import { cn } from "@/lib/cn";
+import type { BottomNav } from "@/lib/settings";
+import { useToast } from "./Toaster";
+import { btnPrimary, Card } from "./ui";
+
+const L = {
+  it: { title: "Menu in basso (telefono)", lead: "Le schede della barra in fondo allo schermo: ordine e quali mostrare. Una scheda sparisce da sola se la sua sezione è spenta (lo shop, per esempio).", save: "Salva il menu", up: "Su", down: "Giù", tabs: { today: "Oggi (home)", venus: "Venere", oracle: "Oracolo", extra: "Extra (camerino 3D, scanner, app)", readings: "Letture", shop: "Negozio", profile: "Profilo" } },
+  en: { title: "Bottom menu (phone)", lead: "The tabs of the bar at the foot of the screen: their order and which ones show. A tab disappears by itself when its section is off (the shop, for instance).", save: "Save the menu", up: "Up", down: "Down", tabs: { today: "Today (home)", venus: "Venus", oracle: "Oracle", extra: "Extra (3D fitting room, scanners, app)", readings: "Readings", shop: "Shop", profile: "Profile" } },
+  pl: { title: "Dolne menu (telefon)", lead: "Zakładki paska na dole ekranu: kolejność i które są widoczne. Zakładka znika sama, gdy jej sekcja jest wyłączona (na przykład sklep).", save: "Zapisz menu", up: "W górę", down: "W dół", tabs: { today: "Dziś (strona główna)", venus: "Wenus", oracle: "Wyrocznia", extra: "Extra (przymierzalnia 3D, skanery, aplikacja)", readings: "Odczyty", shop: "Sklep", profile: "Profil" } },
+} as const;
+
+/** Admin › Sections: the phone's bottom bar, tab by tab. */
+export function BottomNavEditor({ initial, locale, savedLabel, errorLabel }: { initial: BottomNav; locale: string; savedLabel: string; errorLabel: string }) {
+  const t = L[locale as keyof typeof L] ?? L.en;
+  const [list, setList] = useState(initial);
+  const [pending, start] = useTransition();
+  const toast = useToast();
+  const router = useRouter();
+  const move = (i: number, j: number) => setList((l) => { if (j < 0 || j >= l.length) return l; const n = [...l]; [n[i], n[j]] = [n[j]!, n[i]!]; return n; });
+  return (
+    <Card title={t.title}>
+      <p className="text-sm leading-relaxed text-black/60 dark:text-white/60">{t.lead}</p>
+      <ul className="mt-4 divide-y divide-black/5 dark:divide-white/10">
+        {list.map((x, i) => (
+          <li key={x.key} className="flex items-center gap-3 py-2.5">
+            <span className="w-6 text-center font-mono text-xs text-black/40 dark:text-white/40">{i + 1}</span>
+            <span className={cn("min-w-0 flex-1 truncate text-sm font-medium", !x.on && "opacity-40")}>{t.tabs[x.key]}</span>
+            <button type="button" aria-label={t.up} disabled={i === 0} onClick={() => move(i, i - 1)} className="h-10 w-10 rounded-md border border-black/10 disabled:opacity-30 dark:border-white/15">↑</button>
+            <button type="button" aria-label={t.down} disabled={i === list.length - 1} onClick={() => move(i, i + 1)} className="h-10 w-10 rounded-md border border-black/10 disabled:opacity-30 dark:border-white/15">↓</button>
+            <button type="button" role="switch" aria-checked={x.on} onClick={() => setList((l) => l.map((y) => (y.key === x.key ? { ...y, on: !y.on } : y)))} className={cn("relative h-6 w-11 shrink-0 rounded-full transition-colors", x.on ? "bg-[#B08D57]" : "bg-black/15 dark:bg-white/20")}>
+              <span className={cn("absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all", x.on ? "left-[22px]" : "left-0.5")} />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 flex justify-end">
+        <button type="button" disabled={pending} className={btnPrimary} onClick={() => start(async () => { const r = await setSetting("bottom_nav", list); toast(r.ok ? savedLabel : `${errorLabel} (${r.ok ? "" : r.error})`, r.ok ? "ok" : "error"); if (r.ok) router.refresh(); })}>{t.save}</button>
+      </div>
+    </Card>
+  );
+}

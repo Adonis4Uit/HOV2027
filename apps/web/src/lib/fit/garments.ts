@@ -1,0 +1,353 @@
+/**
+ * The fit engine, part 3: clothes cut on the body that was read. Every piece is built from the body's own
+ * measures plus an ease, so it sits on any figure without poking through; loose cuts hang from the widest
+ * point above, the way cloth does. Pure geometry: lists of points, texture coordinates in metres, triangles.
+ */
+import { armPoint, armR, convexRing, PART, ringC, ringR, smooth01 as S, trunkC, trunkR, type BodyMap, type Vec3 } from "./body";
+import { RIGID } from "./skin";
+
+const TAU = Math.PI * 2;
+export type Piece = { pos: number[]; uv: number[]; idx: number[]; part: number[]; mat: 0 | 1 };
+const piece = (mat: 0 | 1 = 0): Piece => ({ pos: [], uv: [], idx: [], part: [], mat });
+
+export const CUT_OPTIONS = {
+  fit: ["slim", "regular", "loose", "oversized"],
+  length: ["crop", "waist", "hip", "mini", "knee", "midi", "maxi"],
+  sleeve: ["none", "short", "elbow", "long"],
+  neck: ["crew", "scoop", "v", "turtle", "strapless", "straps", "lapel"],
+  leg: ["skinny", "straight", "wide", "flare", "shorts"],
+  buttons: ["none", "single", "double"],
+} as const;
+export type Cut = { fit?: (typeof CUT_OPTIONS.fit)[number]; length?: (typeof CUT_OPTIONS.length)[number]; sleeve?: (typeof CUT_OPTIONS.sleeve)[number]; neck?: (typeof CUT_OPTIONS.neck)[number]; leg?: (typeof CUT_OPTIONS.leg)[number]; buttons?: (typeof CUT_OPTIONS.buttons)[number]; /** How much a skirt opens toward the hem, 0..1. */ flare?: number };
+export type Category = "dress" | "top" | "jacket" | "coat" | "trousers" | "skirt" | "hat" | "shoes" | "jewelry";
+const DEFAULT: Record<string, Required<Cut>> = {
+  dress: { fit: "slim", length: "midi", sleeve: "none", neck: "straps", leg: "straight", buttons: "none", flare: 0.35 },
+  top: { fit: "regular", length: "hip", sleeve: "short", neck: "crew", leg: "straight", buttons: "none", flare: 0 },
+  jacket: { fit: "regular", length: "hip", sleeve: "long", neck: "lapel", leg: "straight", buttons: "single", flare: 0 },
+  coat: { fit: "loose", length: "knee", sleeve: "long", neck: "lapel", leg: "straight", buttons: "double", flare: 0.1 },
+  trousers: { fit: "regular", length: "maxi", sleeve: "none", neck: "crew", leg: "straight", buttons: "none", flare: 0 },
+  skirt: { fit: "slim", length: "knee", sleeve: "none", neck: "crew", leg: "straight", buttons: "none", flare: 0.25 },
+};
+export const cutFor = (category: string, cut?: Cut | null): Required<Cut> => ({ ...(DEFAULT[category] ?? DEFAULT.top!), ...Object.fromEntries(Object.entries(cut ?? {}).filter(([, v]) => v !== undefined && v !== null && (v as unknown) !== "")) }) as Required<Cut>;
+const EASE = { slim: 0.006, regular: 0.014, loose: 0.028, oversized: 0.046 } as const;
+
+/** A sheet of rows × cols points; f gives each point and its texture coordinate (metres). */
+function grid(P: Piece, rows: number, cols: number, f: (i: number, j: number) => [number, number, number, number, number], part: number) {
+  const base = P.pos.length / 3;
+  for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) { const [x, y, z, u, v] = f(i, j); P.pos.push(x, y, z); P.uv.push(u, v); P.part.push(part); }
+  for (let i = 0; i < rows - 1; i++) for (let j = 0; j < cols - 1; j++) { const a = base + i * cols + j, b = a + 1, c = a + cols, d = c + 1; P.idx.push(a, c, b, b, c, d); }
+}
+function tube(P: Piece, pts: Vec3[], radius: number, sides: number, closed: boolean, part: number) {
+  const n = pts.length;
+  grid(P, closed ? n + 1 : n, sides + 1, (i, j) => {
+    const p = pts[i % n]!, a = pts[(i - 1 + n) % n]!, b = pts[(i + 1) % n]!;
+    const q0 = closed || i > 0 ? a : p, q1 = closed || i < n - 1 ? b : p;
+    let tx = q1[0] - q0[0], ty = q1[1] - q0[1], tz = q1[2] - q0[2];
+    const tl = Math.hypot(tx, ty, tz) || 1; tx /= tl; ty /= tl; tz /= tl;
+    // Any vector not along the path, made square to it.
+    let ux = 0, uy = 1, uz = 0;
+    if (Math.abs(ty) > 0.9) { ux = 1; uy = 0; }
+    const d = ux * tx + uy * ty + uz * tz; ux -= tx * d; uy -= ty * d; uz -= tz * d;
+    const ul = Math.hypot(ux, uy, uz) || 1; ux /= ul; uy /= ul; uz /= ul;
+    const vx = ty * uz - tz * uy, vy = tz * ux - tx * uz, vz = tx * uy - ty * ux;
+    const th = (j / sides) * TAU, c = Math.cos(th) * radius, s = Math.sin(th) * radius;
+    return [p[0] + ux * c + vx * s, p[1] + uy * c + vy * s, p[2] + uz * c + vz * s, j / sides * 0.01, i * 0.004];
+  }, part);
+}
+function ball(P: Piece, c: Vec3, rx: number, ry: number, rz: number, part: number, seg = 8) {
+  grid(P, seg + 1, seg * 2 + 1, (i, j) => { const a = (i / seg) * Math.PI, b = (j / (seg * 2)) * TAU; return [c[0] + Math.sin(a) * Math.cos(b) * rx, c[1] + Math.cos(a) * ry, c[2] + Math.sin(a) * Math.sin(b) * rz, j * 0.002, i * 0.002]; }, part);
+}
+/** A small disc lying on a surface: centre, outward normal, radius. */
+function disc(P: Piece, c: Vec3, n: Vec3, r: number, part: number, thick = 0.003) {
+  const nl = Math.hypot(n[0], n[1], n[2]) || 1, nx = n[0] / nl, ny = n[1] / nl, nz = n[2] / nl;
+  let ux = -nz, uy = 0, uz = nx;
+  const ul = Math.hypot(ux, uy, uz) || 1; ux /= ul; uz /= ul;
+  const vx = ny * uz - nz * uy, vy = nz * ux - nx * uz, vz = nx * uy - ny * ux;
+  grid(P, 4, 17, (i, j) => {
+    const th = (j / 16) * TAU, rr = i === 0 ? r : i === 1 ? r : i === 2 ? r * 0.6 : 0, h = i === 0 ? 0 : thick;
+    return [c[0] + (ux * Math.cos(th) + vx * Math.sin(th)) * rr + nx * h, c[1] + (uy * Math.cos(th) + vy * Math.sin(th)) * rr + ny * h, c[2] + (uz * Math.cos(th) + vz * Math.sin(th)) * rr + nz * h, j * 0.002, i * 0.002];
+  }, part);
+}
+
+type TrunkOpts = { top: number; hem: number; ease: number; drape?: number; hangFrom?: number; flare?: number; flareFrom?: number; structure?: number; /** A front opening: a V from `bottom` up to the top, `half` metres wide at the neck, lapped below. */ open?: { bottom: number; half: number; overlap: number } | null; dipFront?: number; dipBack?: number; armhole?: boolean; taper?: number };
+export type Outer = (y: number, th: number) => number;
+/** A shell round the trunk between two heights. Returns the piece and how far its surface lies from the axis. */
+function trunk(m: BodyMap, o: TrunkOpts): { piece: Piece; outer: Outer } {
+  const N = 72, nR = Math.max(3, Math.ceil((o.top - o.hem) / 0.0125) + 1), H = m.H;
+  const hangFrom = o.hangFrom ?? -1, drape = o.drape ?? 0, flareFrom = o.flareFrom ?? hangFrom, flare = o.flare ?? 0;
+  const rows: Float32Array[] = [], hang = new Float32Array(N), yOf = (i: number) => o.top - ((o.top - o.hem) * i) / (nR - 1);
+  for (let i = 0; i < nR; i++) {
+    const y = yOf(i);
+    let base: Float32Array = new Float32Array(N);
+    for (let k = 0; k < N; k++) base[k] = trunkR(m, y, (k / N) * TAU);
+    if (o.structure) base = convexRing(base, N, o.structure);
+    const r = new Float32Array(N);
+    for (let k = 0; k < N; k++) {
+      let v = base[k]! + o.ease;
+      if (y <= hangFrom) { hang[k] = Math.max(hang[k]! * (1 - (o.taper ?? 0) * 0.0125), v); v += (Math.max(v, hang[k]!) - v) * drape; }
+      if (y < flareFrom) v += flare * (flareFrom - y);
+      r[k] = v;
+    }
+    rows.push(r);
+  }
+  // Iron out ridges between rows and round the ring a little (cloth does not follow every hollow).
+  for (let p = 0; p < 2; p++) for (let i = 1; i < nR - 1; i++) for (let k = 0; k < N; k++) rows[i]![k] = Math.max(trunkR(m, yOf(i), (k / N) * TAU) + o.ease * 0.6, (rows[i - 1]![k]! + 2 * rows[i]![k]! + rows[i + 1]![k]!) / 4);
+  const outer: Outer = (y, th) => {
+    const fr = Math.min(nR - 1, Math.max(0, ((o.top - y) / (o.top - o.hem)) * (nR - 1))), i0 = Math.floor(fr), i1 = Math.min(nR - 1, i0 + 1), a = fr - i0;
+    let fc = ((th / TAU) % 1) * N; if (fc < 0) fc += N;
+    const j0 = Math.floor(fc) % N, j1 = (j0 + 1) % N, b = fc - Math.floor(fc);
+    return (rows[i0]![j0]! * (1 - b) + rows[i0]![j1]! * b) * (1 - a) + (rows[i1]![j0]! * (1 - b) + rows[i1]![j1]! * b) * a;
+  };
+  let mean = 0;
+  for (const r of rows) for (let k = 0; k < N; k++) mean += r[k]! / (N * nR);
+  const P = piece(), dipF = o.dipFront ?? 0, dipB = o.dipBack ?? 0, op = o.open;
+  grid(P, nR + 1, N + 1, (i, j) => {
+    const turn = i === nR, ii = Math.min(i, nR - 1), s = ii / (nR - 1);
+    let th: number, y: number;
+    if (op) {
+      y = yOf(ii);
+      const phi = y > op.bottom ? Math.asin(Math.min(0.92, (op.half * Math.pow((y - op.bottom) / Math.max(1e-6, o.top - op.bottom), 0.85)) / outer(y, 0))) : -op.overlap;
+      th = phi + ((TAU - 2 * phi) * j) / N;
+    } else {
+      th = Math.PI + (j / N) * TAU;
+      const c = Math.cos(th), topY = o.top - dipF * Math.pow(Math.max(0, c), 1.4) - dipB * Math.pow(Math.max(0, -c), 1.4);
+      y = topY + (o.hem - topY) * s;
+    }
+    let r = outer(y, th) - (turn ? 0.004 : 0);
+    if (op && th > TAU) r += 0.005; // the front that laps over the other
+    const [cx, cz] = trunkC(m, y);
+    let x = cx + r * Math.sin(th);
+    const z = cz + r * Math.cos(th);
+    if (o.armhole) {
+      const sd = x >= 0 ? 0 : 1, ap = m.armpit[sd];
+      if (y > ap - 0.015 * H) { const lim = m.cutX[sd] + 0.35 * (y - ap) - 0.008 * H - 0.035 * H * S(ap, ap + 0.06 * H, y); if (Math.abs(x) > lim) x = Math.sign(x) * lim; }
+    }
+    return [x, y + (turn ? 0.004 : 0), z, th * mean, y];
+  }, PART.torso);
+  return { piece: P, outer };
+}
+
+function sleeve(m: BodyMap, s: 0 | 1, o: { t1: number; ease: number; loose?: number; bell?: number }): Piece {
+  const A = m.arms[s], N = 28, nR = Math.max(3, Math.ceil((o.t1 * A.len) / 0.0125) + 1), P = piece(), loose = o.loose ?? 0;
+  const mr = (t: number) => { let a = 0; for (let k = 0; k < 16; k++) a += armR(A, t, (k / 16) * TAU); return a / 16; };
+  grid(P, nR + 1, N + 1, (i, j) => {
+    const turn = i === nR, t = (o.t1 * Math.min(i, nR - 1)) / (nR - 1), th = (j / N) * TAU;
+    let r = armR(A, t, th) + o.ease;
+    if (loose) r += (mr(t) + o.ease + loose * 0.018 - r) * Math.min(1, loose) * S(0.02, 0.2, t);
+    r += (o.bell ?? 0) * S(0.4, 1, t / o.t1);
+    const p = armPoint(A, t - (turn ? 0.004 / A.len : 0), th, r - (turn ? 0.004 : 0));
+    return [p[0], p[1], p[2], th * 0.05, t * A.len];
+  }, s ? PART.armN : PART.armP);
+  return P;
+}
+
+function legTube(m: BodyMap, s: 0 | 1, o: { top: number; hem: number; ease: number; cut: string }): Piece {
+  const L = m.legs[s], N = 40, nR = Math.max(3, Math.ceil((o.top - o.hem) / 0.0125) + 1), P = piece(), sgn = s ? -1 : 1;
+  const mean = (y: number) => { let a = 0; for (let k = 0; k < 20; k++) a += ringR(L, y, (k / 20) * TAU); return a / 20; };
+  const rTop = mean(o.top) + o.ease, rKnee = mean(m.knee) + o.ease, span = Math.max(1e-6, o.top - o.hem);
+  const want = (y: number) => {
+    const q = (o.top - y) / span, d = (o.top - y);
+    if (o.cut === "straight") return Math.max(rKnee * 1.12, rTop * (1 - 0.42 * S(0, 0.5, d)));
+    if (o.cut === "wide") return rTop * (1 + 0.1 * q);
+    if (o.cut === "flare") return y < m.knee ? rKnee * (1 + 0.9 * Math.pow((m.knee - y) / Math.max(1e-6, m.knee - o.hem), 1.4)) : 0;
+    if (o.cut === "shorts") return rTop * 1.04;
+    return 0;
+  };
+  grid(P, nR + 1, N + 1, (i, j) => {
+    const turn = i === nR, y = o.top - (span * Math.min(i, nR - 1)) / (nR - 1), th = Math.PI + (j / N) * TAU;
+    const r = Math.max(ringR(L, y, th) + o.ease, want(y)) - (turn ? 0.004 : 0);
+    const [cx, cz] = ringC(L, y);
+    let x = cx + r * Math.sin(th);
+    if (x * sgn < 0.003) x = sgn * 0.003; // the two legs never cross the middle
+    return [x, y + (turn ? 0.004 : 0), cz + r * Math.cos(th), th * rTop, y];
+  }, s ? PART.legN : PART.legP);
+  return P;
+}
+
+/** The line a strap follows over a shoulder, at a given distance from the middle: from the front edge to the back edge. */
+function overShoulder(m: BodyMap, x: number, yFront: number, yBack: number, lift: number): Vec3[] {
+  const s = x >= 0 ? 0 : 1, cy = m.armpit[s], inside = (y: number, z: number) => { if (y > m.neckMin) return false; const [cx, cz] = ringC(m.col, y); return Math.hypot(x - cx, z - cz) <= ringR(m.col, y, Math.atan2(x - cx, z - cz)); };
+  const [, cz0] = ringC(m.col, cy), out: Vec3[] = [];
+  for (let k = 0; k <= 48; k++) {
+    const a = -0.5 + (k / 48) * (Math.PI + 1), dz = Math.cos(a), dy = Math.sin(a);
+    let rho = 0.34;
+    while (rho > 0 && !inside(cy + dy * rho, cz0 + dz * rho)) rho -= 0.003;
+    const p: Vec3 = [x, cy + dy * (rho + lift), cz0 + dz * (rho + lift)];
+    if ((dz > 0 && p[1] < yFront) || (dz <= 0 && p[1] < yBack)) continue;
+    out.push(p);
+  }
+  return out;
+}
+
+export type Built = { pieces: Piece[]; outer?: Outer; lift?: number; pitch?: number };
+/** Cut one piece of clothing for a body. `layer` pushes it out over what is already worn; `skinOuter` is the surface it lies on. */
+export function cutGarment(m: BodyMap, category: Category, shape: string | null | undefined, cutIn: Cut | null | undefined, layer: number, surface: Outer): Built {
+  const H = m.H, c = cutFor(category, cutIn), ease = EASE[c.fit] + layer * 0.006, apLow = Math.min(m.armpit[0], m.armpit[1]);
+  const hemAt = (l: string, over = 0) => (l === "crop" ? m.waist + 0.035 * H : l === "waist" ? m.waist - 0.012 * H : l === "hip" ? m.crotch + 0.03 * H - over : l === "mini" ? m.crotch - 0.09 * H : l === "knee" ? m.knee + 0.015 * H : l === "midi" ? (m.knee + m.ankle) / 2 + 0.02 * H : m.ankle + 0.02 * H);
+  const tSleeve = (s: 0 | 1) => (c.sleeve === "short" ? 0.3 : c.sleeve === "elbow" ? m.arms[s].tElbow + 0.03 : m.arms[s].tWrist - 0.01);
+  const sleeves = (pieces: Piece[], e: number, loose: number) => { if (c.sleeve !== "none") for (const s of [0, 1] as const) pieces.push(sleeve(m, s, { t1: tSleeve(s), ease: e, loose })); };
+  const looseness = c.fit === "slim" ? 0 : c.fit === "regular" ? 0.45 : c.fit === "loose" ? 0.85 : 1;
+
+  if (category === "trousers") {
+    const hem = c.leg === "shorts" ? m.crotch - 0.11 * H : c.length === "knee" ? m.knee - 0.01 * H : c.length === "midi" || c.length === "crop" ? m.ankle + 0.1 * H : m.ankle + 0.012 * H;
+    const hips = trunk(m, { top: m.waist + 0.03 * H, hem: m.crotch - 0.012 * H, ease, structure: 0.5 });
+    const pieces = [hips.piece];
+    for (const s of [0, 1] as const) pieces.push(legTube(m, s, { top: m.crotch + 0.03 * H, hem, ease: ease + 0.002, cut: c.leg }));
+    return { pieces, outer: hips.outer };
+  }
+  if (category === "skirt") {
+    const t = trunk(m, { top: m.waist + 0.025 * H, hem: hemAt(c.length === "hip" || c.length === "waist" || c.length === "crop" ? "knee" : c.length), ease, drape: 1, hangFrom: m.hipY, flare: c.flare * 0.45, structure: 0.6, taper: c.fit === "slim" && c.flare < 0.1 ? 0.25 : 0 });
+    return { pieces: [t.piece], outer: t.outer };
+  }
+  if (category === "dress") {
+    const bare = c.neck === "strapless" || c.neck === "straps", top = bare ? apLow - 0.012 * H : c.neck === "turtle" ? m.neckMin - 0.01 * H : m.neckBase + 0.006 * H;
+    const t = trunk(m, { top, hem: hemAt(c.length === "hip" || c.length === "waist" || c.length === "crop" ? "mini" : c.length), ease, drape: 1, hangFrom: looseness > 0.6 ? m.bust : m.hipY, flare: c.flare * 0.45, structure: 0.35 + looseness * 0.3,
+      dipFront: bare ? 0.012 * H : c.neck === "v" ? 0.11 * H : c.neck === "scoop" ? 0.06 * H : 0, dipBack: bare ? 0.05 * H : c.neck === "scoop" ? 0.02 * H : 0, armhole: !bare && c.sleeve === "none" });
+    const pieces = [t.piece];
+    if (c.neck === "straps") for (const sg of [1, -1]) { const x = sg * 0.05 * H, pts = overShoulder(m, x, top - 0.016 * H, top - 0.052 * H, ease + 0.002); if (pts.length > 3) { const st = piece(); tube(st, pts, 0.0035, 6, false, PART.torso); pieces.push(st); } }
+    if (!bare) sleeves(pieces, ease, looseness);
+    return { pieces, outer: t.outer };
+  }
+  if (category === "top" || category === "jacket" || category === "coat") {
+    const outerwear = category !== "top", lapel = c.neck === "lapel" || (outerwear && c.neck !== "crew" && c.neck !== "turtle");
+    const top = c.neck === "strapless" || c.neck === "straps" ? apLow - 0.012 * H : c.neck === "turtle" ? m.neckMin - 0.008 * H : m.neckBase + 0.006 * H;
+    const hem = hemAt(category === "coat" && (c.length === "hip" || c.length === "waist" || c.length === "crop") ? "knee" : c.length, outerwear ? 0.02 * H : 0);
+    const vBottom = m.bust - 0.085 * H, bare = top < apLow;
+    const t = trunk(m, { top, hem, ease, drape: outerwear ? 0.55 + looseness * 0.45 : looseness, hangFrom: outerwear ? apLow : m.bust, flare: category === "coat" ? 0.04 + c.flare * 0.2 : 0, structure: outerwear ? 0.75 : 0.25 + looseness * 0.3,
+      open: lapel ? { bottom: vBottom, half: 0.05 * (H / 1.76), overlap: c.buttons === "double" ? 0.34 : 0.12 } : null,
+      dipFront: lapel ? 0 : c.neck === "v" ? 0.1 * H : c.neck === "scoop" ? 0.055 * H : bare ? 0.01 * H : 0, dipBack: bare ? 0.04 * H : 0, armhole: !bare && c.sleeve === "none" });
+    const pieces = [t.piece];
+    if (!bare) sleeves(pieces, ease + (outerwear ? 0.004 : 0), outerwear ? Math.max(0.5, looseness) : looseness);
+    if (c.neck === "straps") for (const sg of [1, -1]) { const pts = overShoulder(m, sg * 0.05 * H, top - 0.016 * H, top - 0.05 * H, ease + 0.002); if (pts.length > 3) { const st = piece(); tube(st, pts, 0.0035, 6, false, PART.torso); pieces.push(st); } }
+    if (lapel) {
+      // Lapels: the fronts folded back along the opening, and a collar standing round the neck.
+      const lp = piece(), nL = 22, vHalf = 0.05 * (H / 1.76), phiAt = (y: number) => Math.asin(Math.min(0.92, (vHalf * Math.pow((y - vBottom) / Math.max(1e-6, top - vBottom), 0.85)) / t.outer(y, 0)));
+      for (const sg of [1, -1]) grid(lp, nL, 3, (i, j) => {
+        const q = i / (nL - 1), y = vBottom + (top - vBottom) * q, r0 = t.outer(y, 0), w = 0.085 * Math.pow(q, 0.75) * (1 - 0.3 * S(0.82, 1, q));
+        const th = sg * (phiAt(y) + (j === 0 ? 0.004 : j === 1 ? w * 0.5 : w) / r0), r = t.outer(y, th) + (j === 1 ? 0.011 : 0.006) + (sg < 0 ? 0 : 0.005);
+        const [cx, cz] = trunkC(m, y);
+        return [cx + r * Math.sin(th), y, cz + r * Math.cos(th), (j * w) / 2, y];
+      }, PART.torso);
+      const cl = piece(), a0 = phiAt(top) + 0.04, nC = 40;
+      grid(cl, nC + 1, 4, (i, j) => {
+        const th = a0 + ((TAU - 2 * a0) * i) / nC, y = top + [-0.012, 0.004, 0.03, 0.012][j]! * (H / 1.76), r = (j < 2 ? t.outer(top, th) : trunkR(m, top + 0.03, th) + ease) + [0.006, 0.007, 0.01, 0.022][j]!;
+        const [cx, cz] = trunkC(m, top);
+        return [cx + r * Math.sin(th), y, cz + r * Math.cos(th), th * 0.1, j * 0.02];
+      }, PART.torso);
+      pieces.push(lp, cl);
+      if (c.buttons !== "none") {
+        const bt = piece(1), cols = c.buttons === "double" ? [-0.16, 0.16] : [0.02], n = category === "coat" ? 3 : 2;
+        for (const a of cols) for (let k = 0; k < n; k++) {
+          const y = vBottom - 0.025 * H - k * 0.062 * H;
+          if (y < hem + 0.03) continue;
+          const [cx, cz] = trunkC(m, y), r = t.outer(y, a) + 0.011;
+          disc(bt, [cx + r * Math.sin(a), y, cz + r * Math.cos(a)], [Math.sin(a), 0, Math.cos(a)], 0.011 * (H / 1.76), PART.torso);
+        }
+        pieces.push(bt);
+      }
+    } else if (!bare && c.neck !== "v" && c.neck !== "scoop") {
+      // A soft band at a round neck.
+      const nb = piece(), nC = 48;
+      grid(nb, nC + 1, 3, (i, j) => { const th = Math.PI + (i / nC) * TAU, y = top + [-0.004, 0.006, 0.012][j]!, r = t.outer(top, th) + [0.003, 0.004, 0][j]!; const [cx, cz] = trunkC(m, top); return [cx + r * Math.sin(th), y, cz + r * Math.cos(th), th * 0.08, j * 0.01]; }, PART.torso);
+      pieces.push(nb);
+    }
+    return { pieces, outer: t.outer };
+  }
+
+  if (category === "hat") {
+    const yb = H - 0.072 * H, [cx, cz] = ringC(m.col, yb), k = H / 1.76, N = 56, ch = (H - yb + 0.014) / k;
+    const Rh = (th: number) => ringR(m.col, yb, th) + 0.005;
+    const prof: [number, number, number][] = shape === "beret" ? [[1, 0, -0.004], [1, 0.03, 0.006], [1, 0.052, ch * 0.4], [1, 0.04, ch * 0.75], [0.5, 0.01, ch * 0.96], [0, 0, ch]]
+      : shape === "fedora" ? [[1, 0.058, -0.002], [1, 0.062, 0.002], [1, 0.012, 0.008], [1, 0.004, 0.016], [0.99, 0, ch * 0.84], [0.86, 0, ch], [0.55, 0, ch * 0.92], [0, 0, ch * 0.88]]
+      : [[1, 0.125, -0.004], [1, 0.13, 0.001], [1, 0.014, 0.008], [1, 0.005, 0.016], [0.99, 0, ch * 0.84], [0.84, 0, ch * 0.97], [0, 0, ch]];
+    const tilt = shape === "beret" ? [-0.1, -0.3] : shape === "fedora" ? [-0.07, 0.04] : [-0.1, 0.07];
+    const place = (x: number, y: number, z: number): [number, number, number] => {
+      const y1 = y * Math.cos(tilt[0]!) - z * Math.sin(tilt[0]!), z1 = y * Math.sin(tilt[0]!) + z * Math.cos(tilt[0]!);
+      const x2 = x * Math.cos(tilt[1]!) - y1 * Math.sin(tilt[1]!), y2 = x * Math.sin(tilt[1]!) + y1 * Math.cos(tilt[1]!);
+      return [cx + x2, yb + y2 + (shape === "beret" ? 0.035 * k : 0.004), cz + z1];
+    };
+    const body = piece(), band = piece(1);
+    grid(body, prof.length, N + 1, (i, j) => { const th = (j / N) * TAU, [sc, add, dy] = prof[i]!, r = Rh(th) * sc + add * k; const p = place(r * Math.sin(th), dy * k, r * Math.cos(th)); return [p[0], p[1], p[2], th * 0.09, dy * k + r * 0.5]; }, RIGID + 3);
+    if (shape !== "beret") grid(band, 2, N + 1, (i, j) => { const th = (j / N) * TAU, r = Rh(th) + 0.0075 * k, p = place(r * Math.sin(th), (0.018 + i * 0.026) * k, r * Math.cos(th)); return [p[0], p[1], p[2], th * 0.09, i * 0.02]; }, RIGID + 3);
+    return { pieces: shape === "beret" ? [body] : [body, band] };
+  }
+
+  if (category === "shoes") {
+    const heels = shape === "heels", boots = shape === "boots", pitch = heels ? 0.4 : 0, sole = heels ? 0 : 0.014, k = H / 1.76, pieces: Piece[] = [];
+    let lift = sole;
+    for (const s of [0, 1] as const) {
+      const F = m.feet[s], bone = RIGID + (s ? 15 : 12), upper = piece(), M = 22, ex = heels ? 3 : 2, e = 0.0035;
+      const at = (i: number, th: number, add: number): [number, number, number] => {
+        const ii = Math.min(F.rows - 1, i), over = Math.max(0, i - (F.rows - 1)), sc = over ? [0.72, 0.42, 0.12][over - 1]! : 1;
+        let fc = ((th / TAU) % 1) * F.cols; if (fc < 0) fc += F.cols;
+        const j0 = Math.floor(fc) % F.cols, j1 = (j0 + 1) % F.cols, b = fc - Math.floor(fc);
+        const r = (F.r[ii * F.cols + j0]! * (1 - b) + F.r[ii * F.cols + j1]! * b) * sc + add;
+        const cy = over ? F.cy[ii]! * (1 - 0.3 * over) : F.cy[ii]!;
+        return [F.cx[ii]! + r * Math.sin(th), Math.max(-sole, cy - r * Math.cos(th)), F.z0 + (ii + over * (heels ? 1.1 : 0.7)) * F.dz];
+      };
+      // How high the shoe comes at each point of its length: low over the instep of a pump, closed on a lace-up.
+      const topline = (u: number) => (heels ? (u < 0.22 ? 0.058 : u < 0.6 ? 0.03 + 0.02 * S(0.6, 0.3, u) : 0.2) * k : m.ankle + 0.008);
+      grid(upper, F.rows + ex, M + 1, (i, j) => {
+        const u = Math.min(1, i / (F.rows - 1));
+        let T = Math.PI;
+        const lim = topline(u);
+        for (let q = 0; q <= 28; q++) { const th = (q / 28) * Math.PI; if (at(i, th, e)[1] > lim) { T = Math.max(0.5, ((q - 1) / 28) * Math.PI); break; } }
+        const th = -T + (2 * T * j) / M, p = at(i, th, e);
+        return [p[0], p[1], p[2], th * 0.04, p[2]];
+      }, bone);
+      pieces.push(upper);
+      const J: Vec3 = [ringC(m.legs[s], m.ankle)[0], m.ankle + 0.012 * H, ringC(m.legs[s], m.ankle)[1]];
+      if (heels) {
+        const zt = F.z0 + (F.rows - 1 + 2.4) * F.dz;
+        lift = Math.max(lift, (zt - J[2]) * Math.sin(pitch) - J[1] * (1 - Math.cos(pitch)));
+        const hb: Vec3 = [F.cx[2]!, 0.004, F.z0 + 0.02 * k];
+        const hy = J[1] + (hb[1] - J[1]) * Math.cos(pitch) - (hb[2] - J[2]) * Math.sin(pitch) + lift;
+        const st = piece(), d: Vec3 = [0, -Math.cos(pitch), Math.sin(pitch)];
+        grid(st, 5, 11, (i, j) => { const q = i / 4, th = (j / 10) * TAU, r = (0.016 - 0.011 * Math.pow(q, 0.6)) * k; return [hb[0] + r * Math.cos(th) + d[0] * hy * q, hb[1] + d[1] * hy * q + r * Math.sin(th) * Math.sin(pitch), hb[2] + d[2] * hy * q + r * Math.sin(th) * Math.cos(pitch), j * 0.003, q * 0.05]; }, bone);
+        pieces.push(st);
+      } else {
+        const so = piece(1);
+        // A slab under the foot: left edge, down, across, up the right edge, and closed over the top.
+        grid(so, F.rows + ex, 5, (i, j) => {
+          const l = at(i, -Math.PI / 2, e + 0.004), r = at(i, Math.PI / 2, e + 0.004);
+          return [j === 0 || j === 1 || j === 4 ? l[0] : r[0], j === 1 || j === 2 ? -sole : 0.006, l[2], j * 0.02, l[2]];
+        }, bone);
+        pieces.push(so);
+        if (boots) { const sh = legTube(m, s, { top: m.ankle + 0.17 * H, hem: m.ankle - 0.004, ease: 0.007, cut: "skinny" }); pieces.push(sh); }
+      }
+    }
+    return { pieces, lift, pitch };
+  }
+
+  // Jewellery lies on whatever is outermost: the skin or the cloth over it.
+  const P = piece(), second = piece(1);
+  if (shape === "earrings") {
+    const y = H - 0.086 * H, [cx, cz] = ringC(m.col, y);
+    for (const sg of [1, -1]) { const x = cx + sg * (ringR(m.col, y, (sg * Math.PI) / 2) + 0.002); ball(P, [x, y, cz - 0.004], 0.0045, 0.0045, 0.0045, RIGID + 3, 6); ball(second, [x, y - 0.02, cz - 0.004], 0.0075, 0.012, 0.0075, RIGID + 3, 8); tube(P, [[x, y, cz - 0.004], [x, y - 0.012, cz - 0.004]], 0.0012, 5, false, RIGID + 3); }
+    return { pieces: [P, second] };
+  }
+  if (shape === "bracelet") {
+    const A = m.arms[0], t = A.tWrist - 0.04, pts: Vec3[] = [];
+    for (let i = 0; i < 28; i++) pts.push(armPoint(A, t, (i / 28) * TAU, armR(A, t, (i / 28) * TAU) + 0.0035));
+    tube(P, pts, 0.004, 8, true, RIGID + 5);
+    return { pieces: [P] };
+  }
+  const pearls = shape === "pearls", yN = m.neckBase + 0.012 * H, drop = (pearls ? 0.05 : 0.105) * H, n = pearls ? 46 : 72, pts: Vec3[] = [];
+  // Seen from the front it is a U: as wide as the base of the neck, closing on the chest.
+  const half = ringR(m.col, m.neckBase + 0.005 * H, Math.PI / 2) + 0.012;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * TAU, front = Math.cos(a) >= 0, x = half * Math.sin(a), y = yN - drop * Math.pow((1 + Math.cos(a)) / 2, 1.5), [cx, cz] = trunkC(m, y);
+    let th = front ? 0 : Math.PI, r = surface(y, th);
+    for (let q = 0; q < 4; q++) { const sn = Math.asin(Math.max(-0.98, Math.min(0.98, (x - cx) / r))); th = front ? sn : Math.PI - sn; r = surface(y, th); }
+    r += pearls ? 0.006 : 0.003;
+    pts.push([cx + r * Math.sin(th), y, cz + r * Math.cos(th)]);
+  }
+  if (pearls) for (const p of pts) ball(P, p, 0.0058, 0.0058, 0.0058, PART.torso, 6);
+  else {
+    tube(P, pts, 0.0017, 6, true, PART.torso);
+    const p = pts[0]!, [, cz] = trunkC(m, p[1]);
+    disc(P, [p[0], p[1] - 0.021, p[2] + 0.002], [0, 0.15, p[2] > cz ? 1 : -1], 0.017, PART.torso, 0.0025);
+    tube(P, [[p[0], p[1], p[2] + 0.001], [p[0], p[1] - 0.006, p[2] + 0.003]], 0.0018, 5, false, PART.torso);
+  }
+  return { pieces: [P] };
+}

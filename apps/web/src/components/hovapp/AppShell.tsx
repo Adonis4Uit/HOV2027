@@ -10,12 +10,13 @@ const TABS: [string, string, IconName][] = [
   ["/hovapp", "today", "sun"],
   ["/hovapp/venus", "venus", "venus"],
   ["/hovapp/oracle", "oracle", "tarot"],
+  ["/hovapp/fitting", "fitting", "atelier"],
   ["/hovapp/scanner", "scanner", "eye"],
   ["/hovapp/me", "me", "account"],
 ];
 
 /**
- * The HOV app: its own night-sky shell (dark theme, top bar, five tabs at the bottom like a phone app),
+ * The HOV app: its own night-sky shell (dark theme, top bar, six tabs at the bottom like a phone app),
  * separate from the boutique. It is the base of the future Android/iOS app.
  */
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -56,7 +57,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             const on = active(href);
             return (
               <li key={key} className="flex-1">
-                <Link href={href} aria-current={on ? "page" : undefined} className={cn("relative flex h-14 flex-col items-center justify-center gap-1 rounded-[1.2rem] text-[9px] tracking-[0.14em] uppercase transition-colors duration-300", on ? "text-[#FFE2A8]" : "text-[#EDE6DA]/55 hover:text-[#EDE6DA]")}>
+                <Link href={href} aria-current={on ? "page" : undefined} className={cn("relative flex h-14 flex-col items-center justify-center gap-1 rounded-[1.2rem] text-[8px] tracking-[0.1em] uppercase transition-colors duration-300", on ? "text-[#FFE2A8]" : "text-[#EDE6DA]/55 hover:text-[#EDE6DA]")}>
                   {on && <span aria-hidden className="absolute inset-0 -z-10 animate-[hov-fade-in_.35s_both] rounded-[1.2rem] bg-[radial-gradient(circle_at_50%_0%,rgba(214,110,180,.45),rgba(122,30,78,.25)_60%,transparent)] ring-1 ring-[#E7B6D9]/20" />}
                   <Icon name={icon} className={cn("h-5 w-5 transition-transform duration-300", on && "-translate-y-0.5 scale-110")} />
                   {t(`tabs.${key}`)}

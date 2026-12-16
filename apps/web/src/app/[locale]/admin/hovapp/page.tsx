@@ -1,6 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import type { AdminAppMember, AdminAppOrder } from "@/components/admin/HovAppData";
-import { HovAppManager, hovAppLead } from "@/components/admin/HovAppManager";
+import { HovAppManager } from "@/components/admin/HovAppManager";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
@@ -8,6 +8,14 @@ import { getSettings } from "@/lib/settings";
 import { getAllGarments } from "@/lib/tryon";
 
 export const dynamic = "force-dynamic";
+
+// Kept here, not in the client component: a server page cannot call a function that lives in a "use client" file
+// (that was the "This page couldn't load" on /admin/hovapp).
+const LEAD: Record<string, string> = {
+  it: "La seconda dashboard: tutto ciò che riguarda la HOV APP (/hovapp) e il camerino 3D. Ogni cosa qui si accende, si spegne e si modifica senza toccare il codice.",
+  en: "The second dashboard: everything about the HOV APP (/hovapp) and the 3D fitting room. Each thing here can be switched on, off and edited without touching code.",
+  pl: "Drugi panel: wszystko, co dotyczy HOV APP (/hovapp) i przymierzalni 3D. Każdą rzecz można tu włączyć, wyłączyć i edytować bez dotykania kodu.",
+};
 
 /** The second dashboard: everything that belongs to the HOV APP and its fitting room. */
 export default async function AdminHovApp({ params }: { params: Promise<{ locale: string }> }) {
@@ -23,7 +31,7 @@ export default async function AdminHovApp({ params }: { params: Promise<{ locale
   ]);
   return (
     <>
-      <PageHead title={d.nav.hovapp ?? "HOV APP"} lead={hovAppLead(locale)} />
+      <PageHead title={d.nav.hovapp ?? "HOV APP"} lead={LEAD[locale] ?? LEAD.en} />
       <HovAppManager initial={{ app: s.hovApp, plans: s.appPlans, garments: g.list, saved: g.saved, providers: s.authProviders, testMode: s.testMode, myEmail: profile?.email ?? user?.email ?? "", admin: role === "admin", orders: (o.data ?? []) as AdminAppOrder[], members: (m.data ?? []) as AdminAppMember[] }} savedLabel={d.common.saved} errorLabel={d.common.error} />
     </>
   );

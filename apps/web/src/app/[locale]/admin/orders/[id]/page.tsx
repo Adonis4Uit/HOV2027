@@ -20,7 +20,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
   const a = (o.shipping_address ?? {}) as Record<string, string>;
   return (
     <>
-      <Link href="/admin/orders" className="mb-4 inline-block text-xs text-black/50 hover:text-black dark:text-white/50">← {d.orders.title}</Link>
+      <Link href="/admin/orders" className="mb-5 inline-flex h-11 items-center gap-2 rounded-full border border-black/10 px-4 text-sm text-black/70 hover:bg-black/[0.04] hover:text-black dark:border-white/15 dark:text-white/70 dark:hover:bg-white/5"><span aria-hidden className="text-base">←</span> {d.orders.title}</Link>
       <PageHead title={`${d.orders.number} #${o.number}`} lead={fmt.dateTime(new Date(o.created_at), { dateStyle: "full", timeStyle: "short" })} action={<StatusBadge status={o.status} label={d.status[o.status as keyof typeof d.status]} />} />
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_360px]">
         <div className="space-y-4">

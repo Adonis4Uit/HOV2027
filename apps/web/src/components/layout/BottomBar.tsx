@@ -44,7 +44,7 @@ export function useMobileNav(): ["bar" | "menu", (v: "bar" | "menu") => void] {
 }
 
 /**
- * Bottom tab bar on phones (Today, Shop or Venus, Oracle, Readings, Profile), like an installed app.
+ * Bottom tab bar on phones (Today, Venus, Oracle, Extra, Readings, Shop, Profile by default), like an installed app.
  * Hidden on tablets and desktop, inside the dashboard, and when the owner or the visitor chose the menu.
  */
 export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
@@ -52,7 +52,7 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
   const path = usePathname();
   const { user } = useAuth();
   const { items } = useBag();
-  const { sections } = useSiteUi();
+  const { sections, bottomNav } = useSiteUi();
   const [mode] = useMobileNav();
   const [sheet, setSheet] = useState(false);
   // The tapped tab lights up at once; the page follows.
@@ -74,28 +74,31 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
 
   if (!on) return null;
   const s = sections;
-  const tabs: { href: string; label: string; icon: IconName; badge?: number; match: (p: string) => boolean }[] = [
-    { href: "/", label: t("tabs.today"), icon: "star", match: (p) => p === "/" },
-    shopEnabled
-      ? { href: "/shop", label: t("shop"), icon: "shop", badge: items.length, match: (p) => p.startsWith("/shop") || p.startsWith("/drops") }
-      : { href: "/venus", label: t("venus"), icon: "venus", match: (p) => p.startsWith("/venus") },
-    s?.astrology === false
-      ? { href: "/matrix", label: t("matrix"), icon: "matrix", match: (p) => p.startsWith("/matrix") }
+  type Tab = { href: string; label: string; icon: IconName; badge?: number; match: (p: string) => boolean };
+  const EXTRA = ["/extra", "/fitting", "/scanner"];
+  const all: Record<string, Tab | null> = {
+    today: { href: "/", label: t("tabs.today"), icon: "star", match: (p) => p === "/" },
+    venus: s?.venus === false ? null : { href: "/venus", label: t("venus"), icon: "venus", match: (p) => p.startsWith("/venus") },
+    oracle: s?.astrology === false
+      ? (s?.matrix === false ? null : { href: "/matrix", label: t("matrix"), icon: "matrix", match: (p) => p.startsWith("/matrix") })
       : { href: "/astrology", label: t("tabs.oracle"), icon: "tarot", match: (p) => ["/astrology", "/matrix", "/tarot", "/numerology", "/calculator"].some((x) => p.startsWith(x)) },
-    s?.readings === false
-      ? { href: "/journal", label: t("journal"), icon: "journal", match: (p) => p.startsWith("/journal") }
-      : { href: "/readings", label: t("tabs.readings"), icon: "reading", match: (p) => p.startsWith("/readings") },
-    { href: user ? "/account" : "#account", label: t("tabs.profile"), icon: "account", match: (p) => p.startsWith("/account") || p.startsWith("/login") || p.startsWith("/register") },
-  ];
+    extra: { href: "/extra", label: t("extra"), icon: "plus", match: (p) => EXTRA.some((x) => p.startsWith(x)) },
+    readings: s?.readings === false ? null : { href: "/readings", label: t("tabs.readings"), icon: "reading", match: (p) => p.startsWith("/readings") },
+    shop: shopEnabled ? { href: "/shop", label: t("shop"), icon: "shop", badge: items.length, match: (p) => p.startsWith("/shop") || p.startsWith("/drops") } : null,
+    profile: { href: user ? "/account" : "#account", label: t("tabs.profile"), icon: "account", match: (p) => p.startsWith("/account") || p.startsWith("/login") || p.startsWith("/register") },
+  };
+  // The owner's order (Admin › Sections); a tab whose section is off simply is not there.
+  const tabs = (bottomNav ?? ["today", "venus", "oracle", "extra", "readings", "shop", "profile"]).map((k) => all[k]).filter((x): x is Tab => !!x);
+  const N = Math.max(1, tabs.length), small = N > 5;
   const here = tabs.findIndex((x) => x.match(path));
   const activeIndex = pending ?? here;
   return (
     <nav aria-label={t("menu")} className="hov-bottombar fixed inset-x-0 bottom-0 z-[45] border-t border-hairline bg-bg pb-[env(safe-area-inset-bottom)] md:hidden">
-      <ul className="relative mx-auto grid h-16 max-w-md grid-cols-5">
+      <ul className="relative mx-auto grid h-16 max-w-md" style={{ gridTemplateColumns: `repeat(${N}, minmax(0, 1fr))` }}>
         {/* One indicator that glides from tab to tab. */}
-        <li aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/5 transition-transform duration-500 ease-[cubic-bezier(.2,.9,.25,1.15)]" style={{ transform: `translateX(${Math.max(activeIndex, 0) * 100}%)`, opacity: activeIndex < 0 ? 0 : 1 }}>
+        <li aria-hidden className="pointer-events-none absolute inset-y-0 left-0 transition-transform duration-500 ease-[cubic-bezier(.2,.9,.25,1.15)]" style={{ width: `${100 / N}%`, transform: `translateX(${Math.max(activeIndex, 0) * 100}%)`, opacity: activeIndex < 0 ? 0 : 1 }}>
           <span className="absolute top-0 left-1/2 h-[2px] w-8 -translate-x-1/2 rounded-full bg-gold shadow-[0_0_12px_var(--color-gold)]" />
-          <span className="absolute top-2 left-1/2 h-9 w-12 -translate-x-1/2 rounded-2xl bg-gold/10" />
+          <span className={cn("absolute top-2 left-1/2 h-9 -translate-x-1/2 rounded-2xl bg-gold/10", small ? "w-10" : "w-12")} />
         </li>
         {tabs.map((x, i) => {
           const active = i === activeIndex;
@@ -117,9 +120,9 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }
                 }}
-                data-tab-index={i} aria-current={active ? "page" : undefined} className={cn("relative flex h-full flex-col items-center justify-center gap-1 text-[9px] tracking-[0.16em] uppercase transition-[color,transform] duration-200 active:scale-90", active ? "text-ink" : "text-muted")}>
+                data-tab-index={i} aria-current={active ? "page" : undefined} className={cn("relative flex h-full flex-col items-center justify-center gap-1 uppercase transition-[color,transform] duration-200 active:scale-90", small ? "text-[7.5px] tracking-[0.08em]" : "text-[9px] tracking-[0.16em]", active ? "text-ink" : "text-muted")}>
                 <span className="relative">
-                  <Icon name={x.icon} className={cn("h-[22px] w-[22px] transition-transform duration-500 ease-[cubic-bezier(.2,.9,.25,1.4)]", active && "-translate-y-0.5 scale-110 text-gold")} />
+                  <Icon name={x.icon} className={cn(small ? "h-5 w-5" : "h-[22px] w-[22px]", "transition-transform duration-500 ease-[cubic-bezier(.2,.9,.25,1.4)]", active && "-translate-y-0.5 scale-110 text-gold")} />
                   {!!x.badge && <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 animate-[hov-pop_.5s_ease-out] items-center justify-center rounded-full bg-plum px-1 font-mono text-[9px] text-white">{x.badge}</span>}
                 </span>
                 <span className="max-w-full truncate px-1">{x.label}</span>

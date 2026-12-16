@@ -28,7 +28,7 @@ export default async function EditProduct({ params }: { params: Promise<{ locale
   };
   return (
     <>
-      <Link href="/admin/products" className="mb-4 inline-block text-xs text-black/50 hover:text-black dark:text-white/50">← {d.products.title}</Link>
+      <Link href="/admin/products" className="mb-5 inline-flex h-11 items-center gap-2 rounded-full border border-black/10 px-4 text-sm text-black/70 hover:bg-black/[0.04] hover:text-black dark:border-white/15 dark:text-white/70 dark:hover:bg-white/5"><span aria-hidden className="text-base">←</span> {d.products.title}</Link>
       <PageHead title={data.title} lead={d.products.editTitle} />
       <ProductEditor eurRate={(await getSettings()).fx.eur_pln} categories={(await getCategories()).map((c) => ({ slug: c.slug, label: categoryLabel(c, c.slug, locale) + (c.visible ? "" : " · —") }))} d={d} initial={initial} signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))} />
     </>

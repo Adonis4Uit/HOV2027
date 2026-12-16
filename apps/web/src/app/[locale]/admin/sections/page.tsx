@@ -1,11 +1,20 @@
 import { setRequestLocale } from "next-intl/server";
+import { BottomNavEditor } from "@/components/admin/BottomNavEditor";
 import { NoAccess } from "@/components/admin/NoAccess";
-import { SectionsManager, sectionsLead } from "@/components/admin/SectionsManager";
+import { SectionsManager } from "@/components/admin/SectionsManager";
 import { PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
 import { getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
+
+// The words stay in this server file: a server page cannot call a function exported by a "use client" component
+// (doing so was the "This page couldn't load" on this page).
+const LEAD: Record<string, string> = {
+  pl: "Włączaj i wyłączaj części strony. Wyłączona sekcja znika z menu i stopki, a jej strony zwracają 404.",
+  en: "Switch parts of the site on and off. A section that is off disappears from menus and footer and its pages answer 404.",
+  it: "Accendi e spegni le parti del sito. Una sezione spenta sparisce da menu e footer e le sue pagine rispondono 404.",
+};
 
 export default async function AdminSections({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -15,13 +24,16 @@ export default async function AdminSections({ params }: { params: Promise<{ loca
   const s = await getSettings();
   return (
     <>
-      <PageHead title={d.nav.sections} lead={sectionsLead(locale)} />
+      <PageHead title={d.nav.sections} lead={LEAD[locale] ?? LEAD.en} />
       <SectionsManager
         initial={{ sections: s.sections, home: s.home, zodiacStyle: s.zodiacStyle, mobileNav: s.mobileNav, maintenance: s.maintenance, floatDock: s.floatDock, appPlans: s.appPlans }}
         shopEnabled={s.shopEnabled}
         savedLabel={d.common.saved}
         errorLabel={d.common.error}
       />
+      <div className="mt-6">
+        <BottomNavEditor initial={s.bottomNav} locale={locale} savedLabel={d.common.saved} errorLabel={d.common.error} />
+      </div>
     </>
   );
 }

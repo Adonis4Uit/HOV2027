@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type * as T from "three";
 import { cn } from "@/lib/cn";
 import { fabricOf } from "@/lib/packshot";
+import { bodyMap, makeFigure, sourceOf, type Figure, type FitMotion, type FitPose, type Source } from "./engine";
 import { CLOTHES, type Garment, type GarmentFinish } from "@/lib/tryon";
 
 export const FINISHES = {
@@ -56,6 +57,8 @@ export type MannequinApi = {
   setPose: (p: MannequinPose) => void;
   /** Fetch the photographed body for a gender (once); false when it cannot be read. */
   loadScan: (g: Gender, url: string) => Promise<boolean>;
+  /** How the realistic figure moves: still, breathing, or walking on the spot. */
+  setMotion: (m: FitMotion) => void;
   setFinish: (f: MannequinFinish) => void;
   build: (g: Gender, wear: Garment[], sculpt: MannequinStyle) => void;
   zoom: (d: number) => void;
@@ -72,7 +75,7 @@ type Api = MannequinApi;
  * in seven finishes and four poses, that wears the chosen pieces as tailored shells in the fabric
  * sampled from each packshot. Drag sideways to turn it, pinch / wheel / buttons to zoom.
  */
-export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", scans, className, labels, immersive, onApi }: { gender: Gender; finish: MannequinFinish; pose: MannequinPose; wear: Garment[]; sculpt?: MannequinStyle; /** GLB bodies for the "scan" style. */ scans?: { female?: string; male?: string }; className?: string; immersive?: boolean; onApi?: (api: MannequinApi) => void; labels: { zoomIn: string; zoomOut: string; loading: string; hint: string; reset: string; auto: string; front: string; side: string; back: string } }) {
+export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", scans, motion = "idle", className, labels, immersive, onApi }: { gender: Gender; finish: MannequinFinish; pose: MannequinPose; wear: Garment[]; sculpt?: MannequinStyle; motion?: FitMotion; /** GLB bodies for the "scan" style. */ scans?: { female?: string; male?: string }; className?: string; immersive?: boolean; onApi?: (api: MannequinApi) => void; labels: { zoomIn: string; zoomOut: string; loading: string; hint: string; reset: string; auto: string; front: string; side: string; back: string } }) {
   const host = useRef<HTMLDivElement>(null);
   const onReady = useRef(onApi);
   onReady.current = onApi;
@@ -82,6 +85,7 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", sc
   latest.current = { gender, finish, pose, wear, sculpt };
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     const el = host.current;
@@ -149,7 +153,11 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", sc
       let joints: { sR: T.Group; sL: T.Group; eR: T.Group; eL: T.Group; lR: T.Group; lL: T.Group } | null = null;
       let target = POSE.neutral;
       let bodyH = 1.75;
-      const scans: Partial<Record<Gender, T.Object3D>> = {};
+      const scans: Partial<Record<Gender, Source | null>> = {};
+      const maps: Record<string, ReturnType<typeof bodyMap>> = {};
+      let fig: Figure | null = null;
+      let fitPose: FitPose = "relaxed";
+      let fitMotion: FitMotion = "idle";
       let rigid = false;
       const textures: T.Texture[] = [];
 
@@ -282,6 +290,11 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", sc
 
       const build = (gender: Gender, wear: Garment[], sculpt: MannequinStyle) => {
         // Throw the old figure away.
+        if (fig) {
+          figure.remove(fig.group);
+          fig.dispose();
+          fig = null;
+        }
         figure.traverse((o) => {
           const me = o as T.Mesh;
           if (me.isMesh) {
@@ -292,9 +305,26 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", sc
         figure.clear();
         figure.position.y = 0;
         textures.splice(0).forEach((t) => t.dispose());
+        if (sculpt === "scan") {
+          // The realistic mannequin: the body is read once, then clothes are cut on its own measures.
+          const src = scans[gender] ?? null, key = gender + (src ? ":scan" : ":sculpted");
+          const bm = (maps[key] ??= bodyMap(gender, src));
+          skin.clearcoat = 0.4;
+          skin.clearcoatRoughness = 0.38;
+          joints = null;
+          rigid = false;
+          figure.rotation.z = 0;
+          fig = makeFigure(THREE, bm.map, bm.normals, skin, wear, textures);
+          fig.setPose(fitPose);
+          fig.setMotion(fitMotion);
+          figure.add(fig.group);
+          bodyH = fig.height;
+          frame();
+          return;
+        }
         const couture = sculpt !== "classic";
-        const scan = sculpt === "scan" ? scans[gender] : undefined;
-        rigid = !!scan;
+        const scan = undefined as T.Object3D | undefined;
+        rigid = false;
         const b = BODY[gender];
         const C = SCULPT[gender];
         skin.clearcoat = couture ? 0.45 : 0.12;
@@ -851,6 +881,7 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", sc
           j.lL.rotation.x = lerp(j.lL.rotation.x, p.lL, k);
           figure.rotation.z = lerp(figure.rotation.z, p.tilt, k);
         }
+        fig?.update(dt, now);
         const look = bodyH * 0.52 + panY;
         camera.position.set(panX, look + Math.sin(pitch) * dist, Math.cos(pitch) * dist);
         camera.lookAt(panX, look, 0);
@@ -889,16 +920,23 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", sc
         setPose: (p) => {
           wanted = POSE[p] ?? POSE.neutral;
           target = rigid ? POSE.neutral : wanted;
+          fitPose = p === "hip" ? "contra" : p === "open" ? "open" : p === "walk" ? "walk" : "relaxed";
+          fig?.setPose(fitPose);
+        },
+        setMotion: (m) => {
+          fitMotion = m;
+          fig?.setMotion(m);
         },
         loadScan: async (g, url) => {
-          if (scans[g]) return true;
+          if (scans[g] !== undefined) return !!scans[g];
           try {
             const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
             const gltf = await new GLTFLoader().loadAsync(url);
             if (dead) return false;
-            scans[g] = gltf.scene;
+            scans[g] = sourceOf(THREE, gltf.scene);
             return true;
           } catch {
+            scans[g] = null; // the sculpted stand-in takes its place
             return false;
           }
         },
@@ -955,9 +993,25 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", sc
   useEffect(() => {
     const a = api.current;
     if (!a) return;
-    a.build(gender, latest.current.wear, sculpt);
-    // The photographed body arrives a moment later; until then (or if it cannot be read) the sculpted one stands in.
-    if (scanUrl) void a.loadScan(gender, scanUrl).then((ok) => ok && api.current === a && latest.current.sculpt === "scan" && latest.current.gender === gender && a.build(gender, latest.current.wear, "scan"));
+    if (!scanUrl) {
+      a.build(gender, latest.current.wear, sculpt);
+      return;
+    }
+    // The photographed body is fetched once; if it cannot be read, the sculpted stand-in is dressed instead.
+    let live = true;
+    setBusy(true);
+    void a.loadScan(gender, scanUrl).then(() => {
+      if (!live || api.current !== a) return;
+      // Reading the body takes a moment on a phone: let the "loading" line paint first.
+      setTimeout(() => {
+        if (!live || api.current !== a) return;
+        try { a.build(gender, latest.current.wear, "scan"); } catch { a.build(gender, latest.current.wear, "couture"); }
+        setBusy(false);
+      }, 30);
+    });
+    return () => {
+      live = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gender, wearKey, sculpt, scanUrl, ready]);
   useEffect(() => {
@@ -966,11 +1020,14 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", sc
   useEffect(() => {
     api.current?.setPose(pose);
   }, [pose, ready]);
+  useEffect(() => {
+    api.current?.setMotion(motion);
+  }, [motion, ready]);
 
   return (
     <div className={cn("select-none", className)}>
       <div ref={host} tabIndex={0} data-immersive={immersive ? "1" : "0"} aria-label="3D" className={cn("absolute inset-0 cursor-grab outline-none active:cursor-grabbing", immersive ? "touch-none" : "touch-pan-y")} />
-      {!ready && !failed && <p className="absolute inset-0 flex items-center justify-center text-[11px] tracking-[0.24em] uppercase opacity-60">{labels.loading}</p>}
+      {(!ready || busy) && !failed && <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-[11px] tracking-[0.24em] uppercase opacity-60">{labels.loading}</p>}
       {failed && <p className="absolute inset-0 flex items-center justify-center p-8 text-center text-sm opacity-70">3D · WebGL</p>}
       {ready && (
         <>

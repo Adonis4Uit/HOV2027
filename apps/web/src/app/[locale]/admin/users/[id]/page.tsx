@@ -47,7 +47,7 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
 
   return (
     <>
-      <Link href="/admin/users" className="mb-4 inline-block text-xs text-black/50 hover:text-black dark:text-white/50">← {t.back}</Link>
+      <Link href="/admin/users" className="mb-5 inline-flex h-11 items-center gap-2 rounded-full border border-black/10 px-4 text-sm text-black/70 hover:bg-black/[0.04] hover:text-black dark:border-white/15 dark:text-white/70 dark:hover:bg-white/5"><span aria-hidden className="text-base">←</span> {t.back}</Link>
       <PageHead
         title={p.full_name || p.email || "—"}
         lead={`${p.email ?? ""} · ${d.roles[p.role as keyof typeof d.roles] ?? p.role}`}
