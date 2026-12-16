@@ -13,7 +13,7 @@ const TX = {
     web: "Nel browser (prima pagina della visita)", installed: "App installata (a ogni apertura)",
     webApp: "Nel browser (app non installata)",
     styles: { classic: ["Sipario classico", "Il simbolo sale e il velo si alza (com'era)"], orbit: ["Orbita", "Anelli e pianeti girano attorno al simbolo, il nome lettera per lettera, la barra di caricamento"], aurora: ["Aurora", "Luci morbide che si muovono e il simbolo che si accende"], zodiac: ["Zodiaco", "La ruota dei 12 segni gira tra le stelle"], none: ["Nessuna", "Si apre subito"] },
-    def: "predefinito", seconds: "Durata minima (secondi)", secondsHelp: "Aspetta anche che la pagina sia pronta, al massimo 2,6 s in più.",
+    def: "predefinito", seconds: "Nel browser: durata minima (secondi)", secondsHelp: "Aspetta anche che la pagina sia pronta, al massimo 2,6 s in più.", secondsApp: "App installata: durata dell'animazione (secondi)", secondsAppHelp: "Parte quando sparisce la schermata del telefono (sfondo con l'icona), così si vede tutta.",
     bg: "Colore di sfondo", accent: "Colore dei dettagli", byDefault: "Predefinito",
     title: "Nome sotto il simbolo", tagline: "Riga piccola", appName: "Nome dell'app installata (sotto l'icona)", empty: "vuoto = predefinito",
     logo: "Immagine al posto del simbolo (facoltativa)", upload: "Carica immagine", uploading: "Carico…",
@@ -26,7 +26,7 @@ const TX = {
     web: "In the browser (first page of a visit)", installed: "Installed app (each time it opens)",
     webApp: "In the browser (app not installed)",
     styles: { classic: ["Classic curtain", "The mark rises and the veil lifts (as before)"], orbit: ["Orbit", "Rings and planets circle the mark, the name letter by letter, a loading bar"], aurora: ["Aurora", "Soft moving lights and the mark lighting up"], zodiac: ["Zodiac", "The wheel of the 12 signs turning among the stars"], none: ["None", "Opens straight away"] },
-    def: "default", seconds: "Minimum length (seconds)", secondsHelp: "It also waits for the page to be ready, at most 2.6 s more.",
+    def: "default", seconds: "In the browser: minimum length (seconds)", secondsHelp: "It also waits for the page to be ready, at most 2.6 s more.", secondsApp: "Installed app: length of the animation (seconds)", secondsAppHelp: "It starts when the phone's own screen (background with the icon) has gone, so it is seen in full.",
     bg: "Background colour", accent: "Detail colour", byDefault: "Default",
     title: "Name under the mark", tagline: "Small line", appName: "Name of the installed app (under the icon)", empty: "empty = default",
     logo: "Picture instead of the mark (optional)", upload: "Upload picture", uploading: "Uploading…",
@@ -39,7 +39,7 @@ const TX = {
     web: "W przeglądarce (pierwsza strona wizyty)", installed: "Zainstalowana aplikacja (przy każdym otwarciu)",
     webApp: "W przeglądarce (aplikacja niezainstalowana)",
     styles: { classic: ["Klasyczna kurtyna", "Znak się wyłania, a zasłona unosi (jak dotąd)"], orbit: ["Orbita", "Pierścienie i planety krążą wokół znaku, nazwa litera po literze, pasek ładowania"], aurora: ["Zorza", "Miękkie, płynące światła i rozświetlający się znak"], zodiac: ["Zodiak", "Koło 12 znaków obraca się wśród gwiazd"], none: ["Brak", "Otwiera się od razu"] },
-    def: "domyślnie", seconds: "Minimalny czas (sekundy)", secondsHelp: "Czeka też, aż strona będzie gotowa, najwyżej 2,6 s dłużej.",
+    def: "domyślnie", seconds: "W przeglądarce: minimalny czas (sekundy)", secondsHelp: "Czeka też, aż strona będzie gotowa, najwyżej 2,6 s dłużej.", secondsApp: "Zainstalowana aplikacja: czas animacji (sekundy)", secondsAppHelp: "Startuje, gdy zniknie ekran telefonu (tło z ikoną), więc widać ją w całości.",
     bg: "Kolor tła", accent: "Kolor detali", byDefault: "Domyślny",
     title: "Nazwa pod znakiem", tagline: "Mała linijka", appName: "Nazwa zainstalowanej aplikacji (pod ikoną)", empty: "puste = domyślne",
     logo: "Obraz zamiast znaku (opcjonalnie)", upload: "Wgraj obraz", uploading: "Wgrywam…",
@@ -61,11 +61,11 @@ export function OpeningEditor({ value, onChange, kind }: { value: OpeningCfg; on
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!pv) return;
-    const ms = value.seconds * 1000;
+    const ms = (pv === "app" ? value.secondsApp : value.seconds) * 1000;
     const a = window.setTimeout(() => box.current?.querySelector(".hov-open")?.classList.add("is-out"), ms + 300);
     const b = window.setTimeout(() => setPv(null), ms + 1400);
     return () => { window.clearTimeout(a); window.clearTimeout(b); };
-  }, [pv, value.seconds]);
+  }, [pv, value.seconds, value.secondsApp]);
 
   const picker = (label: string, k: "web" | "installed") => (
     <div>
@@ -105,10 +105,14 @@ export function OpeningEditor({ value, onChange, kind }: { value: OpeningCfg; on
       <p className="max-w-3xl text-xs leading-relaxed text-black/55 dark:text-white/55">{t.note}</p>
       {picker(kind === "app" ? t.webApp : t.web, "web")}
       {picker(t.installed, "installed")}
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         <label className="block min-w-0 text-xs text-black/60 dark:text-white/60">{t.seconds}: <b className="text-black dark:text-white">{value.seconds.toFixed(1)}</b>
           <input type="range" min={1} max={6} step={0.1} value={value.seconds} onChange={(e) => set({ seconds: Number(e.target.value) })} className="mt-3 block w-full accent-[#C6A15B]" />
           <span className="mt-1 block text-[11px] leading-snug">{t.secondsHelp}</span>
+        </label>
+        <label className="block min-w-0 text-xs text-black/60 dark:text-white/60">{t.secondsApp}: <b className="text-black dark:text-white">{value.secondsApp.toFixed(1)}</b>
+          <input type="range" min={1.5} max={8} step={0.1} value={value.secondsApp} onChange={(e) => set({ secondsApp: Number(e.target.value) })} className="mt-3 block w-full accent-[#C6A15B]" />
+          <span className="mt-1 block text-[11px] leading-snug">{t.secondsAppHelp}</span>
         </label>
         {colour(t.bg, "bg", W.bg)}
         {colour(t.accent, "accent", W.accent)}
@@ -127,7 +131,7 @@ export function OpeningEditor({ value, onChange, kind }: { value: OpeningCfg; on
       </div>
       {pv && (
         <div ref={box} onClick={() => setPv(null)} className="cursor-pointer" title={t.tap}>
-          <Opening key={pv + value.seconds} cfg={value} kind={kind} locale={loc} preview={pv} />
+          <Opening key={pv + value.seconds + "-" + value.secondsApp} cfg={pv === "app" ? { ...value, seconds: value.secondsApp } : value} kind={kind} locale={loc} preview={pv} />
         </div>
       )}
     </div>

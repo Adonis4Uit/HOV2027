@@ -3,6 +3,7 @@ import { getSettings } from "@/lib/settings";
 import { say3 } from "@/lib/app-brand";
 import { SKIN_SWATCH } from "@/lib/app-skins";
 import { getTranslations } from "next-intl/server";
+import { OPEN_WORDS } from "@/lib/opening";
 
 /** The installed HOV APP: name and icon set in Admin › HOV APP › Design (defaults: "HOV APP" and the house icon). */
 export async function GET(req: Request) {
@@ -22,6 +23,8 @@ export async function GET(req: Request) {
   // The installed app is «HOV Venus App» with its own blue icon (Admin › HOV APP › Design › Opening and installed app).
   const name = say3(appBrand.opening.appName, locale) || "HOV Venus App";
   const bg = appBrand.colors.bg || SKIN_SWATCH[hovApp.skin]?.bg || "#04060C";
+  // The phone's own splash uses background_color: the opening's colour, so it flows into the animation.
+  const splash = appBrand.opening.installed === "none" ? bg : appBrand.opening.bg || OPEN_WORDS.app.bg;
   const icons = appBrand.icon
     ? [{ src: appBrand.icon, sizes: "any", type: appBrand.icon.endsWith(".png") ? "image/png" : "image/webp", purpose: "any" }]
     : [
@@ -30,7 +33,7 @@ export async function GET(req: Request) {
         { src: "/brand/hovapp-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
       ];
   return NextResponse.json(
-    { id: "/hovapp", name, short_name: name, description: "HOV Venus App · House of Venus", start_url: `/${locale}/hovapp?source=app`, scope: `/${locale}/hovapp`, display: "standalone", orientation: "portrait", background_color: bg, theme_color: bg, icons, shortcuts },
+    { id: "/hovapp", name, short_name: name, description: "HOV Venus App · House of Venus", start_url: `/${locale}/hovapp?source=app`, scope: `/${locale}/hovapp`, display: "standalone", orientation: "portrait", background_color: splash, theme_color: bg, icons, shortcuts },
     { headers: { "Content-Type": "application/manifest+json", "Cache-Control": "public, max-age=300" } },
   );
 }

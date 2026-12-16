@@ -16,7 +16,7 @@ const STARS = Array.from({ length: 26 }, (_, i) => {
   return { x: Math.round(r(1) * 100), y: Math.round(r(2) * 100), s: 1 + Math.round(r(3) * 2), d: Math.round(r(4) * 2600) };
 });
 
-const SCRIPT = `(function(){var e=document.getElementById("hov-open");if(!e)return;function off(){e.setAttribute("data-s","off")}try{var mm=window.matchMedia,ins=mm("(display-mode: standalone)").matches||mm("(display-mode: fullscreen)").matches||mm("(display-mode: minimal-ui)").matches||navigator.standalone===true,st=e.getAttribute(ins?"data-app":"data-web"),rm=mm("(prefers-reduced-motion: reduce)").matches,kd=e.getAttribute("data-k"),k=kd==="site"&&!ins?"hov-intro":"hov-open-"+kd+(ins?"-i":"");if(!st||(rm&&!ins)||sessionStorage.getItem(k)){off();return}sessionStorage.setItem(k,"1");e.setAttribute("data-s",ins?"app":"web");e.setAttribute("data-st",st);var ms=+e.getAttribute("data-ms")||2400,t0=Date.now(),done=0;function out(){if(done)return;done=1;if(rm){off();return}e.classList.add("is-out");setTimeout(off,st==="classic"?1050:720)}function go(){setTimeout(out,Math.max(0,ms-(Date.now()-t0)))}if(document.readyState==="complete")go();else addEventListener("load",go,{once:true});setTimeout(out,ms+2600)}catch(x){off()}})();`;
+const SCRIPT = `(function(){var e=document.getElementById("hov-open");if(!e)return;function off(){e.setAttribute("data-s","off")}try{var mm=window.matchMedia,ins=mm("(display-mode: standalone)").matches||mm("(display-mode: fullscreen)").matches||mm("(display-mode: minimal-ui)").matches||navigator.standalone===true,st=e.getAttribute(ins?"data-app":"data-web"),rm=mm("(prefers-reduced-motion: reduce)").matches,kd=e.getAttribute("data-k"),k=kd==="site"&&!ins?"hov-intro":"hov-open-"+kd+(ins?"-i":"");if(!st||(rm&&!ins)||sessionStorage.getItem(k)){off();return}sessionStorage.setItem(k,"1");e.setAttribute("data-s",ins?"app":"web");e.setAttribute("data-st",st);var ms=+e.getAttribute(ins?"data-msi":"data-ms")||2400,t0=Date.now(),done=0,run=0;if(ins)e.style.setProperty("--o-ms",ms+"ms");function out(){if(done)return;done=1;if(rm){off();return}e.classList.add("is-out");setTimeout(off,st==="classic"?1050:720)}function play(){if(run||done)return;run=1;e.classList.add("is-run");setTimeout(out,ms);setTimeout(out,ms+2600)}function go(){if(!ins){setTimeout(out,Math.max(0,ms-(Date.now()-t0)));return}requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(play,160)})})}if(document.readyState==="complete")go();else addEventListener("load",go,{once:true});if(ins){setTimeout(play,4500);setTimeout(out,ms+14000)}else setTimeout(out,ms+2600)}catch(x){off()}})();`;
 
 function Emblem({ kind, logo }: { kind: "site" | "app"; logo: string }) {
   const mark = logo ? (
@@ -103,6 +103,7 @@ export function Opening({ cfg, kind, locale, preview }: { cfg: OpeningCfg; kind:
   if (web !== "none") looks.set(web, ["web"]);
   if (inst !== "none") looks.set(inst, [...(looks.get(inst) ?? []), "app"]);
   const ms = Math.round(cfg.seconds * 1000);
+  const msi = Math.round(cfg.secondsApp * 1000);
   const style = { "--o-bg": cfg.bg || W.bg, "--o-cbg": cfg.bg || (kind === "app" ? W.bg : "#0C0B0D"), "--o-acc": cfg.accent || W.accent, "--o-ms": `${ms}ms` } as CSSProperties;
   return (
     <>
@@ -115,6 +116,7 @@ export function Opening({ cfg, kind, locale, preview }: { cfg: OpeningCfg; kind:
         data-web={web === "none" ? "" : web}
         data-app={inst === "none" ? "" : inst}
         data-ms={ms}
+        data-msi={msi}
         style={style}
         aria-hidden
         suppressHydrationWarning

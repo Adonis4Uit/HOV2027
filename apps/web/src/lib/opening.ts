@@ -11,8 +11,10 @@ export type Opening = {
   web: OpenStyle;
   /** The installed web app: each time it is opened. */
   installed: OpenStyle;
-  /** At least this long (seconds); it also waits for the page to be ready. */
+  /** In the browser: at least this long (seconds); it also waits for the page to be ready. */
   seconds: number;
+  /** Installed web app: how long the animation plays once the phone's own splash has gone. */
+  secondsApp: number;
   /** "" = the default of the site or of the app. */
   bg: string;
   accent: string;
@@ -27,8 +29,8 @@ export type Opening = {
 };
 
 const E: L3 = { pl: "", en: "", it: "" };
-export const SITE_OPENING_DEFAULT: Opening = { web: "classic", installed: "orbit", seconds: 2.4, bg: "", accent: "", title: { ...E }, tagline: { ...E }, logo: "", appName: { ...E }, install: true };
-export const APP_OPENING_DEFAULT: Opening = { web: "none", installed: "orbit", seconds: 2.2, bg: "", accent: "", title: { ...E }, tagline: { ...E }, logo: "", appName: { ...E }, install: true };
+export const SITE_OPENING_DEFAULT: Opening = { web: "classic", installed: "orbit", seconds: 2.4, secondsApp: 3.4, bg: "", accent: "", title: { ...E }, tagline: { ...E }, logo: "", appName: { ...E }, install: true };
+export const APP_OPENING_DEFAULT: Opening = { web: "none", installed: "orbit", seconds: 2.2, secondsApp: 3.2, bg: "", accent: "", title: { ...E }, tagline: { ...E }, logo: "", appName: { ...E }, install: true };
 
 /** Words and colours used when the dashboard leaves a field empty. */
 export const OPEN_WORDS = {
@@ -57,10 +59,12 @@ const style = (v: unknown, d: OpenStyle): OpenStyle => OPEN_STYLES.find((x) => x
 export function normalizeOpening(v: unknown, def: Opening): Opening {
   const o = (v ?? {}) as Record<string, unknown>;
   const sec = Number(o.seconds);
+  const secA = Number(o.secondsApp);
   return {
     web: style(o.web, def.web),
     installed: style(o.installed, def.installed),
     seconds: Number.isFinite(sec) && sec > 0 ? Math.max(1, Math.min(6, Math.round(sec * 10) / 10)) : def.seconds,
+    secondsApp: Number.isFinite(secA) && secA > 0 ? Math.max(1.5, Math.min(8, Math.round(secA * 10) / 10)) : def.secondsApp,
     bg: typeof o.bg === "string" && HEX.test(o.bg) ? o.bg : "",
     accent: typeof o.accent === "string" && HEX.test(o.accent) ? o.accent : "",
     title: l3(o.title, 40),

@@ -635,6 +635,9 @@ html[data-spacing] p, html[data-spacing] li { line-height: 1.85 !important; lett
 .op-classic { background: var(--o-cbg, #0C0B0D); }
 .op-scene { position: absolute; inset: 0; display: none; place-items: center; }
 .hov-open[data-s="web"] .op-scene[data-for~="web"], .hov-open[data-s="app"] .op-scene[data-for~="app"] { display: grid; }
+/* Installed web app: the phone shows its own splash while the page loads; the animation waits (first frame) and
+   starts when the page is really on screen (script adds .is-run after load). */
+#hov-open[data-s="app"]:not(.is-run) .op-scene, #hov-open[data-s="app"]:not(.is-run) .op-scene * { animation-play-state: paused; }
 .op-scene:not(.op-classic) { background: radial-gradient(120% 80% at 50% 38%, color-mix(in srgb, var(--o-acc) 22%, var(--o-bg)) 0%, var(--o-bg) 62%); }
 /* classic: the mark rises, then the veil lifts */
 .op-classic__mark { display: block; width: 7rem; animation: op-mark-rise 1.2s var(--hov-ease) both; }
