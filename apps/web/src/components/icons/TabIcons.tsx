@@ -4,7 +4,9 @@
  */
 import type { ReactNode } from "react";
 
-export const TAB_SETS = ["classic", "celeste", "deco", "solid", "orbit", "duo"] as const;
+export const TAB_SETS = ["classic", "celeste", "deco", "solid", "orbit", "duo", "gold", "enamel"] as const;
+/** Picture sets (made with Higgsfield): full-colour icons in /public/media/tabs/<set>/<tab>.webp. */
+export const RASTER_SETS: readonly string[] = ["gold", "enamel"];
 export type TabSet = (typeof TAB_SETS)[number];
 export const TAB_KEYS = ["today", "venus", "oracle", "extra", "readings", "shop", "profile"] as const;
 
@@ -43,7 +45,7 @@ const line: Draw = (k) => ({
   profile: <><path d={P.head} /><path d={P.shoulders} /></>,
 })[k];
 
-const SETS: Record<TabSet, { draw: Draw; stroke?: number; fill?: boolean; duo?: boolean; ring?: boolean }> = {
+const SETS: Record<Exclude<TabSet, "gold" | "enamel">, { draw: Draw; stroke?: number; fill?: boolean; duo?: boolean; ring?: boolean }> = {
   classic: { draw: line },
   celeste: {
     stroke: 1,
@@ -76,8 +78,12 @@ const SETS: Record<TabSet, { draw: Draw; stroke?: number; fill?: boolean; duo?: 
 };
 
 export function TabIcon({ set, name, className }: { set: TabSet; name: string; className?: string }) {
-  const s = SETS[set] ?? SETS.classic;
   const k = (TAB_KEYS as readonly string[]).includes(name) ? (name as (typeof TAB_KEYS)[number]) : "extra";
+  if (RASTER_SETS.includes(set)) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={`/media/tabs/${set}/${k}.webp`} alt="" aria-hidden draggable={false} className={`${className ?? ""} object-contain`} />;
+  }
+  const s = SETS[set as keyof typeof SETS] ?? SETS.classic;
   return (
     <svg viewBox="0 0 24 24" aria-hidden className={className} fill="none" stroke="currentColor" strokeWidth={s.stroke ?? 1.3} strokeLinecap="round" strokeLinejoin="round">
       {s.ring && <><circle cx="12" cy="12" r="10.2" strokeWidth="0.8" opacity="0.55" /><circle cx="20.6" cy="7.5" r="1.1" fill="currentColor" stroke="none" /></>}

@@ -8,9 +8,9 @@ import { useToast } from "./Toaster";
 import { btnPrimary, Card } from "./ui";
 
 const L = {
-  it: { title: "Set di icone del menu in basso", lead: "Scegli lo stile delle icone che vedono tutti. Un'icona caricata o scelta per una singola scheda (qui sopra) ha la precedenza sul set.", save: "Usa questo set", names: { classic: "Classico", celeste: "Celeste", deco: "Déco", solid: "Pieno", orbit: "Orbita", duo: "Duotono oro" } },
-  en: { title: "Bottom menu icon set", lead: "Choose the icon style everyone sees. An icon uploaded or chosen for a single tab (above) wins over the set.", save: "Use this set", names: { classic: "Classic", celeste: "Celeste", deco: "Deco", solid: "Solid", orbit: "Orbit", duo: "Gold duotone" } },
-  pl: { title: "Zestaw ikon dolnego menu", lead: "Wybierz styl ikon, który widzą wszyscy. Ikona wgrana lub wybrana dla pojedynczej zakładki (wyżej) ma pierwszeństwo przed zestawem.", save: "Użyj tego zestawu", names: { classic: "Klasyczny", celeste: "Celeste", deco: "Deco", solid: "Pełny", orbit: "Orbita", duo: "Złoty duoton" } },
+  it: { title: "Set di icone del menu in basso", lead: "Scegli lo stile delle icone che vedono tutti. Un'icona caricata o scelta per una singola scheda (qui sopra) ha la precedenza sul set.", save: "Usa questo set", names: { classic: "Classico", celeste: "Celeste", deco: "Déco", solid: "Pieno", orbit: "Orbita", duo: "Duotono oro", gold: "Gioielli d'oro", enamel: "Smalto celeste" } },
+  en: { title: "Bottom menu icon set", lead: "Choose the icon style everyone sees. An icon uploaded or chosen for a single tab (above) wins over the set.", save: "Use this set", names: { classic: "Classic", celeste: "Celeste", deco: "Deco", solid: "Solid", orbit: "Orbit", duo: "Gold duotone", gold: "Gold charms", enamel: "Celestial enamel" } },
+  pl: { title: "Zestaw ikon dolnego menu", lead: "Wybierz styl ikon, który widzą wszyscy. Ikona wgrana lub wybrana dla pojedynczej zakładki (wyżej) ma pierwszeństwo przed zestawem.", save: "Użyj tego zestawu", names: { classic: "Klasyczny", celeste: "Celeste", deco: "Deco", solid: "Pełny", orbit: "Orbita", duo: "Złoty duoton", gold: "Złote zawieszki", enamel: "Niebiańska emalia" } },
 } as const;
 
 export function TabIconSetPicker({ initial, locale, savedLabel }: { initial: TabSet; locale: string; savedLabel: string }) {
