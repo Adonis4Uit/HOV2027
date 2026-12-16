@@ -30,14 +30,17 @@ export function SiteEditor({
   locale,
   initial,
   defaults,
+  only,
 }: {
   d: AdminDict;
   locale: string;
   initial: { nav: NavItem[]; navExtra: NavItem[]; footer: FooterCol[]; payments: PaymentMethod[]; heroVideo: string };
   defaults: Defaults;
+  /** Show a single tab without the tab bar (Admin › Menus). */
+  only?: Tab;
 }) {
   const t = d.siteEd;
-  const [tab, setTab] = useState<Tab>("nav");
+  const [tab, setTab] = useState<Tab>(only ?? "nav");
   const [device, setDevice] = useState<"mobile" | "desktop">("mobile");
   const frame = useRef<HTMLIFrameElement>(null);
   const [msg, setMsg] = useState("");
@@ -52,7 +55,7 @@ export function SiteEditor({
   return (
     <div className="grid gap-6 2xl:grid-cols-[minmax(0,1fr)_440px]">
       <div className="min-w-0 space-y-4">
-        <div className="hov-noscrollbar -mx-1 flex gap-1 overflow-x-auto hov-noscrollbar px-1 pb-1">
+        <div className={cn("hov-noscrollbar -mx-1 flex gap-1 overflow-x-auto px-1 pb-1", only && "hidden")}>
           {(["nav", "footer", "pay", "hero", "more"] as Tab[]).map((k) => (
             <button key={k} type="button" onClick={() => setTab(k)} className={cn("shrink-0 rounded-full px-4 py-1.5 text-sm transition", tab === k ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 hover:bg-black/5 dark:text-white/60")}>
               {t[`tab${k === "nav" ? "Nav" : k === "footer" ? "Footer" : k === "pay" ? "Pay" : k === "hero" ? "Hero" : "More"}` as "tabNav"]}

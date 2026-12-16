@@ -79,7 +79,7 @@ const APP_L = {
   it: { title: "App HOV (/hovapp)", lead: "Prezzi di Premium e pacchetti di crediti in PLN (EUR dal cambio). Testi dei piani: Admin › Testi › HovApp.", monthly: "Premium mensile (PLN)", yearly: "Premium annuale (PLN)", packs: "Pacchetti di crediti", credits: "crediti", addPack: "Aggiungi pacchetto", payments: "Pagamenti online attivi (solo dopo aver collegato Stripe / Przelewy24)", save: "Salva i prezzi dell'app" },
 };
 
-export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }: { initial: { sections: Sections; home: HomeBlock[]; zodiacStyle: ZodiacStyle; mobileNav: "bar" | "menu" | "choice"; maintenance: Maintenance; floatDock: FloatDock; appPlans: AppPlans }; shopEnabled: boolean; savedLabel: string; errorLabel: string }) {
+export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel, only }: { only?: "dock"; initial: { sections: Sections; home: HomeBlock[]; zodiacStyle: ZodiacStyle; mobileNav: "bar" | "menu" | "choice"; maintenance: Maintenance; floatDock: FloatDock; appPlans: AppPlans }; shopEnabled: boolean; savedLabel: string; errorLabel: string }) {
   const locale = useLocale() as keyof typeof L;
   const t = L[locale] ?? L.en;
   const DX = ({
@@ -129,6 +129,70 @@ export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }
     return !need || (need === "shop" ? shopEnabled : sections[need]);
   };
 
+  const dockCard = (
+        <Card title={t.dock}>
+          <p className="mb-4 text-xs text-black/50 dark:text-white/50">{t.dockLead}</p>
+          <div className="space-y-3">
+            {(["top", "orbit", "install", "ribbonArrows"] as const).map((k) => (
+              <div key={k} className="flex items-center justify-between gap-3 text-sm">
+                <span>{k === "top" ? t.dockTop : k === "orbit" ? t.dockOrbit : k === "install" ? t.dockInstall : t.dockRibbon}</span>
+                <Switch on={!!dock[k]} label={k} onChange={(v) => setDock((d) => ({ ...d, [k]: v }))} />
+              </div>
+            ))}
+          </div>
+          <div className="mt-5">
+            <p className="mb-2 text-xs text-black/55 dark:text-white/55">{DX.layout}</p>
+            <div className="grid grid-cols-3 gap-2">
+              {(["rise", "column", "arc"] as const).map((l) => (
+                <button key={l} type="button" onClick={() => setDock((d) => ({ ...d, layout: l }))} className={cn("rounded-lg border px-3 py-2 text-sm", (dock.layout ?? "rise") === l ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>{DX[l]}</button>
+              ))}
+            </div>
+            <div className="mt-3 flex items-center justify-between gap-3 text-sm">
+              <span>{DX.labels}</span>
+              <Switch on={dock.labels !== false} label="labels" onChange={(v) => setDock((d) => ({ ...d, labels: v }))} />
+            </div>
+          </div>
+          <ol className="mt-5 space-y-3">
+            {dock.items.map((it, i) => (
+              <li key={i} className={cn("rounded-lg border border-black/10 p-3 dark:border-white/15", it.hidden && "opacity-55")}>
+                <div className="flex items-center gap-2">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_32%_28%,#F3E3BC,#C9A46A_38%,#6E2340_100%)]"><NavIcon name={/^https?:/.test(it.icon) ? undefined : (it.icon as IconName) || "star"} url={/^https?:/.test(it.icon) ? it.icon : undefined} className="h-4 w-4 text-black" /></span>
+                  <input value={it.href} onChange={(e) => setItem(i, { href: e.target.value })} placeholder={t.dockLink} className={inputClass} />
+                  <select value={/^https?:/.test(it.icon) ? "" : it.icon} onChange={(e) => setItem(i, { icon: e.target.value })} aria-label={t.dockIcon} className={cn(inputClass, "w-32")}>
+                    {/^https?:/.test(it.icon) && <option value="">{DX.custom}</option>}
+                    {["users", "moon", "sun", "eye", "social", "plus", "shop", "venus", "star", "matrix", "tarot", "numerology", "journal", "account", "calculator", "reading", "gift", "search", "heart", "drops", "atelier", "bag", "mail"].map((x) => <option key={x} value={x}>{x}</option>)}
+                  </select>
+                </div>
+                <div className="mt-2 grid grid-cols-3 gap-2">
+                  {(["pl", "en", "it"] as const).map((l) => (
+                    <input key={l} value={it.label[l]} onChange={(e) => setItem(i, { label: { ...it.label, [l]: e.target.value } })} placeholder={l.toUpperCase()} className={inputClass} />
+                  ))}
+                </div>
+                <div className="mt-2 flex items-center gap-3"><IconUpload value={/^https?:/.test(it.icon) ? it.icon : undefined} onChange={(u) => setItem(i, { icon: u ?? "star" })} /></div>
+                <div className="mt-2 flex gap-3 text-xs">
+                  <button type="button" onClick={() => setItem(i, { hidden: !it.hidden })} className="hover:underline">{it.hidden ? DX.show : DX.hide}</button>
+                  <button type="button" onClick={() => moveItem(i, i - 1)} className="hover:underline">↑ {t.up}</button>
+                  <button type="button" onClick={() => moveItem(i, i + 1)} className="hover:underline">↓ {t.down}</button>
+                  <button type="button" onClick={() => setDock((d) => ({ ...d, items: d.items.filter((_, j) => j !== i) }))} className="ml-auto text-red-700 hover:underline dark:text-red-300">{t.remove}</button>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {dock.items.length < 12 && (
+              <button type="button" onClick={() => setDock((d) => ({ ...d, items: [...d.items, { href: "/", icon: "star", label: { pl: "", en: "", it: "" } }] }))} className="rounded-md border border-black/10 px-3 py-2 text-sm dark:border-white/15">+ {t.dockAdd}</button>
+            )}
+            {dock.items.length < 12 && (
+              <select value="" onChange={(e) => { const p = DOCK_PRESETS.find((x) => x.href === e.target.value); if (p) setDock((d) => ({ ...d, items: [...d.items, { ...p, label: { ...p.label } }] })); }} className={cn(inputClass, "w-auto")} aria-label={DX.quick}>
+                <option value="">+ {DX.quick}</option>
+                {DOCK_PRESETS.filter((p) => !dock.items.some((x) => x.href === p.href)).map((p) => <option key={p.href} value={p.href}>{p.label.en} · {p.href}</option>)}
+              </select>
+            )}
+            <button type="button" disabled={pending} onClick={() => save("float_dock", { ...dock, items: dock.items.filter((x) => x.href.startsWith("/")) }, t.dock)} className={btnPrimary}>{t.dockSave}</button>
+          </div>
+        </Card>
+  );
+  if (only === "dock") return dockCard;
   return (
     <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_420px]">
       <Card title={t.maint} className={cn("xl:col-span-2", maint.enabled && "border-[#B08D57] bg-[#B08D57]/5")}>
@@ -302,67 +366,7 @@ export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel }
           </div>
           <button type="button" disabled={pending} onClick={() => save("app_plans", plans, A.title)} className={cn(btnPrimary, "mt-4")}>{A.save}</button>
         </Card>
-        <Card title={t.dock}>
-          <p className="mb-4 text-xs text-black/50 dark:text-white/50">{t.dockLead}</p>
-          <div className="space-y-3">
-            {(["top", "orbit", "install", "ribbonArrows"] as const).map((k) => (
-              <div key={k} className="flex items-center justify-between gap-3 text-sm">
-                <span>{k === "top" ? t.dockTop : k === "orbit" ? t.dockOrbit : k === "install" ? t.dockInstall : t.dockRibbon}</span>
-                <Switch on={!!dock[k]} label={k} onChange={(v) => setDock((d) => ({ ...d, [k]: v }))} />
-              </div>
-            ))}
-          </div>
-          <div className="mt-5">
-            <p className="mb-2 text-xs text-black/55 dark:text-white/55">{DX.layout}</p>
-            <div className="grid grid-cols-3 gap-2">
-              {(["rise", "column", "arc"] as const).map((l) => (
-                <button key={l} type="button" onClick={() => setDock((d) => ({ ...d, layout: l }))} className={cn("rounded-lg border px-3 py-2 text-sm", (dock.layout ?? "rise") === l ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>{DX[l]}</button>
-              ))}
-            </div>
-            <div className="mt-3 flex items-center justify-between gap-3 text-sm">
-              <span>{DX.labels}</span>
-              <Switch on={dock.labels !== false} label="labels" onChange={(v) => setDock((d) => ({ ...d, labels: v }))} />
-            </div>
-          </div>
-          <ol className="mt-5 space-y-3">
-            {dock.items.map((it, i) => (
-              <li key={i} className={cn("rounded-lg border border-black/10 p-3 dark:border-white/15", it.hidden && "opacity-55")}>
-                <div className="flex items-center gap-2">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_32%_28%,#F3E3BC,#C9A46A_38%,#6E2340_100%)]"><NavIcon name={/^https?:/.test(it.icon) ? undefined : (it.icon as IconName) || "star"} url={/^https?:/.test(it.icon) ? it.icon : undefined} className="h-4 w-4 text-black" /></span>
-                  <input value={it.href} onChange={(e) => setItem(i, { href: e.target.value })} placeholder={t.dockLink} className={inputClass} />
-                  <select value={/^https?:/.test(it.icon) ? "" : it.icon} onChange={(e) => setItem(i, { icon: e.target.value })} aria-label={t.dockIcon} className={cn(inputClass, "w-32")}>
-                    {/^https?:/.test(it.icon) && <option value="">{DX.custom}</option>}
-                    {["users", "moon", "sun", "eye", "social", "plus", "shop", "venus", "star", "matrix", "tarot", "numerology", "journal", "account", "calculator", "reading", "gift", "search", "heart", "drops", "atelier", "bag", "mail"].map((x) => <option key={x} value={x}>{x}</option>)}
-                  </select>
-                </div>
-                <div className="mt-2 grid grid-cols-3 gap-2">
-                  {(["pl", "en", "it"] as const).map((l) => (
-                    <input key={l} value={it.label[l]} onChange={(e) => setItem(i, { label: { ...it.label, [l]: e.target.value } })} placeholder={l.toUpperCase()} className={inputClass} />
-                  ))}
-                </div>
-                <div className="mt-2 flex items-center gap-3"><IconUpload value={/^https?:/.test(it.icon) ? it.icon : undefined} onChange={(u) => setItem(i, { icon: u ?? "star" })} /></div>
-                <div className="mt-2 flex gap-3 text-xs">
-                  <button type="button" onClick={() => setItem(i, { hidden: !it.hidden })} className="hover:underline">{it.hidden ? DX.show : DX.hide}</button>
-                  <button type="button" onClick={() => moveItem(i, i - 1)} className="hover:underline">↑ {t.up}</button>
-                  <button type="button" onClick={() => moveItem(i, i + 1)} className="hover:underline">↓ {t.down}</button>
-                  <button type="button" onClick={() => setDock((d) => ({ ...d, items: d.items.filter((_, j) => j !== i) }))} className="ml-auto text-red-700 hover:underline dark:text-red-300">{t.remove}</button>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {dock.items.length < 12 && (
-              <button type="button" onClick={() => setDock((d) => ({ ...d, items: [...d.items, { href: "/", icon: "star", label: { pl: "", en: "", it: "" } }] }))} className="rounded-md border border-black/10 px-3 py-2 text-sm dark:border-white/15">+ {t.dockAdd}</button>
-            )}
-            {dock.items.length < 12 && (
-              <select value="" onChange={(e) => { const p = DOCK_PRESETS.find((x) => x.href === e.target.value); if (p) setDock((d) => ({ ...d, items: [...d.items, { ...p, label: { ...p.label } }] })); }} className={cn(inputClass, "w-auto")} aria-label={DX.quick}>
-                <option value="">+ {DX.quick}</option>
-                {DOCK_PRESETS.filter((p) => !dock.items.some((x) => x.href === p.href)).map((p) => <option key={p.href} value={p.href}>{p.label.en} · {p.href}</option>)}
-              </select>
-            )}
-            <button type="button" disabled={pending} onClick={() => save("float_dock", { ...dock, items: dock.items.filter((x) => x.href.startsWith("/")) }, t.dock)} className={btnPrimary}>{t.dockSave}</button>
-          </div>
-        </Card>
+        {dockCard}
       </div>
     </div>
   );

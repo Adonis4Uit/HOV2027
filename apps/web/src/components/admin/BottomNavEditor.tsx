@@ -38,7 +38,8 @@ export function BottomNavEditor({ initial, locale, savedLabel, errorLabel, mode:
         {list.map((x, i) => (
           <li key={x.key} className="flex flex-wrap items-center gap-2 py-2.5 sm:gap-3">
             <span className="w-6 text-center font-mono text-xs text-black/40 dark:text-white/40">{i + 1}</span>
-            <span className={cn("min-w-0 flex-1 truncate text-sm font-medium", !x.on && "opacity-40")}>{t.tabs[x.key]}</span>
+            <span className={cn("min-w-0 basis-[calc(100%-2.5rem)] text-sm font-medium sm:basis-0 sm:flex-1 sm:truncate", !x.on && "opacity-40")}>{t.tabs[x.key]}</span>
+            <span className="w-6 sm:hidden" aria-hidden />
             <select aria-label="icon" value={x.icon ?? ""} onChange={(e) => setList((l) => l.map((y) => (y.key === x.key ? { ...y, icon: e.target.value || undefined } : y)))} className="h-10 w-28 rounded-md border border-black/10 bg-transparent px-2 text-xs dark:border-white/15">
               <option value="">—</option>
               {ICONS.map((i) => <option key={i} value={i}>{i}</option>)}

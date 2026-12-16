@@ -12,6 +12,7 @@ import { ToastProvider } from "./Toaster";
 const ICONS: Record<string, IconName> = {
   categories: "filter",
   site: "globe",
+  menus: "menu",
   sections: "eye",
   discounts: "gift",
   emails: "mail",
