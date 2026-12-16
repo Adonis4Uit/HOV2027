@@ -1,4 +1,5 @@
 "use client";
+import { useNotice } from "@/components/ui/Notices";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -22,6 +23,7 @@ export function WishlistButton({ productId }: { productId: string }) {
       .maybeSingle()
       .then(({ data }) => setOn(!!data));
   }, [user, productId]);
+  const notice = useNotice();
   return (
     <button
       type="button"
@@ -32,8 +34,8 @@ export function WishlistButton({ productId }: { productId: string }) {
         if (!user) return router.push(`/login?next=${encodeURIComponent(window.location.pathname)}`);
         const sb = supabaseBrowser();
         setOn(!on);
-        if (on) await sb.from("wishlist").delete().eq("product_id", productId).eq("user_id", user.id);
-        else await sb.from("wishlist").insert({ product_id: productId, user_id: user.id });
+        if (on) { await sb.from("wishlist").delete().eq("product_id", productId).eq("user_id", user.id); notice("wishlist_removed"); }
+        else { await sb.from("wishlist").insert({ product_id: productId, user_id: user.id }); notice("wishlist_added"); }
       }}
       className={cn("flex h-14 w-14 shrink-0 items-center justify-center border transition-colors", on ? "border-gold bg-gold/10 text-gold" : "border-hairline hover:border-ink")}
     >

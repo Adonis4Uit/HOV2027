@@ -8,12 +8,14 @@ import { setMyLocale } from "@/lib/actions/account";
 import { cn } from "@/lib/cn";
 import { LightboxProvider } from "./Lightbox";
 import { ToastProvider } from "./Toaster";
+import type { NoticeConfig } from "@/lib/notices";
 
 const ICONS: Record<string, IconName> = {
   categories: "filter",
   site: "globe",
   menus: "menu",
   theme: "eye",
+  notices: "star",
   sections: "eye",
   discounts: "gift",
   emails: "mail",
@@ -33,7 +35,7 @@ const ICONS: Record<string, IconName> = {
 type ShellDict = { nav: Record<string, string>; roles: Record<string, string>; brand: string; backToSite: string };
 
 /** The Studio: dark rail, quiet canvas. Collapses to a drawer on phones. */
-export function AdminShell({ sections, d, lang, user, children }: { sections: string[]; d: ShellDict; lang: string; user: { name: string; role: string }; children: React.ReactNode }) {
+export function AdminShell({ sections, d, lang, user, children, notices }: { sections: string[]; d: ShellDict; lang: string; user: { name: string; role: string }; children: React.ReactNode; notices?: NoticeConfig }) {
   const path = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -102,7 +104,7 @@ export function AdminShell({ sections, d, lang, user, children }: { sections: st
     </div>
   );
   return (
-    <ToastProvider>
+    <ToastProvider config={notices}>
     <LightboxProvider>
     <div className="min-h-svh bg-[#F6F3EE] text-[#17151A] dark:bg-[#0E0D10] dark:text-[#EDE8E0]">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 lg:block">{rail}</aside>

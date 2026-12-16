@@ -1,4 +1,5 @@
 "use client";
+import { useNotice } from "@/components/ui/Notices";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -15,6 +16,7 @@ export function HoldButton({ productId, hours }: { productId: string; hours: num
   const [err, setErr] = useState("");
   const [pending, start] = useTransition();
   const [now, setNow] = useState(Date.now());
+  const notice = useNotice();
 
   const load = async () => {
     const sb = supabaseBrowser();
@@ -40,7 +42,7 @@ export function HoldButton({ productId, hours }: { productId: string; hours: num
     return (
       <div className={`${box} hov-rise justify-between border-gold bg-gold/10`}>
         <span className="flex items-center gap-3"><span className="relative flex h-2.5 w-2.5"><span className="absolute inset-0 animate-ping rounded-full bg-gold/60" /><span className="relative h-2.5 w-2.5 rounded-full bg-gold" /></span>{t("heldMine", { h: hh, m: mm })}</span>
-        <button type="button" disabled={pending} onClick={() => start(async () => { await releaseHold(productId); await load(); })} className="text-muted underline-offset-4 hover:underline">{t("release")}</button>
+        <button type="button" disabled={pending} onClick={() => start(async () => { await releaseHold(productId); notice("hold_released"); await load(); })} className="text-muted underline-offset-4 hover:underline">{t("release")}</button>
       </div>
     );
   if (!s.signedIn)
@@ -53,6 +55,7 @@ export function HoldButton({ productId, hours }: { productId: string; hours: num
         onClick={() => start(async () => {
           setErr("");
           const r = await holdPiece(productId);
+          if (r.ok) notice("hold_on", { h: hours });
           if (!r.ok) setErr(t(`errors.${["held", "hold_limit", "hold_again_later", "hold_off", "unavailable", "already_held"].includes(r.error) ? r.error : "generic"}`));
           await load();
         })}

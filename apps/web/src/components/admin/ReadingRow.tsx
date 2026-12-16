@@ -1,5 +1,8 @@
 "use client";
+import { useLocale } from "next-intl";
 import { useState, useTransition } from "react";
+import { Icon } from "@/components/icons/Icon";
+import { useNotice, useToast } from "./Toaster";
 import { StatusBadge } from "@/components/account/ui";
 import { useRouter } from "@/i18n/navigation";
 import { resendMail, updateReading } from "@/lib/actions/admin";
@@ -9,12 +12,25 @@ export function ReadingRow({ r, d }: { r: { test?: boolean; id: string; number: 
   const [note, setNote] = useState(r.note);
   const [open, setOpen] = useState(false);
   const [msg, setMsg] = useState("");
+  const [mailed, setMailed] = useState<string | null>(null);
+  const notice = useNotice();
+  const toast = useToast();
+  const loc = useLocale();
+  const L = ({
+    it: { mail: r.status === "paid" ? "Rimanda l'email “lettura pronta”" : "Rimanda l'email di conferma ordine", mailHint: "Invia di nuovo al cliente l'email di questa lettura", note: "Nota per il cliente", sent: "Email inviata a", at: "alle" },
+    en: { mail: r.status === "paid" ? "Send the “reading ready” e-mail again" : "Send the order e-mail again", mailHint: "Send the client this reading's e-mail again", note: "Note for the client", sent: "E-mail sent to", at: "at" },
+    pl: { mail: r.status === "paid" ? "Wyślij ponownie e-mail „odczyt gotowy”" : "Wyślij ponownie e-mail zamówienia", mailHint: "Wyślij klientowi ponownie e-mail tego odczytu", note: "Notatka dla klienta", sent: "E-mail wysłany do", at: "o" },
+  } as const)[(["it", "en", "pl"].includes(loc) ? loc : "en") as "it"];
   const [pending, start] = useTransition();
   const router = useRouter();
   const act = (patch: { status?: string; astrologer_note?: string }) =>
     start(async () => {
       const res = await updateReading(r.id, patch);
-      setMsg(res.ok ? d.saved : res.error);
+      setMsg(res.ok ? "" : res.error);
+      if (!res.ok) toast(res.error, "error");
+      else if (patch.status === "paid") notice("reading_paid", { n: `#${r.number}` });
+      else if (patch.status === "cancelled") notice("reading_cancelled", { n: `#${r.number}` });
+      else notice("note_saved");
       router.refresh();
     });
   return (
@@ -27,11 +43,11 @@ export function ReadingRow({ r, d }: { r: { test?: boolean; id: string; number: 
         </div>
         <StatusBadge status={r.status} label={d.status[r.status] ?? r.status} />
         <p className="w-24 text-right font-mono text-sm">{r.price}</p>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {r.status === "pending" && <button type="button" disabled={pending} onClick={() => act({ status: "paid" })} className={btnPrimary}>{d.markPaid}</button>}
           {r.status === "pending" && <button type="button" disabled={pending} onClick={() => act({ status: "cancelled" })} className={btnGhost}>{d.markCancelled}</button>}
-          <button type="button" disabled={pending} title="e-mail" aria-label="e-mail" onClick={() => start(async () => { const res = await resendMail(r.status === "paid" ? "reading_ready" : "reading_received", r.id); setMsg(res.ok ? "✉ ✓" : res.error); })} className={btnGhost}>✉</button>
-          <button type="button" onClick={() => setOpen(!open)} className={btnGhost}>✎</button>
+          <button type="button" disabled={pending} title={L.mailHint} onClick={() => start(async () => { const res = await resendMail(r.status === "paid" ? "reading_ready" : "reading_received", r.id); if (res.ok) { setMailed(new Date().toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" })); notice("email_sent", { to: r.email }); } else { setMsg(res.error); toast(res.error, "error"); } })} className={`${btnGhost} inline-flex items-center gap-2`}><Icon name="mail" className="h-4 w-4" />{L.mail}</button>
+          <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className={`${btnGhost} inline-flex items-center gap-2`}><Icon name="edit" className="h-4 w-4" />{L.note}</button>
         </div>
       </div>
       {open && (
@@ -41,7 +57,13 @@ export function ReadingRow({ r, d }: { r: { test?: boolean; id: string; number: 
           <button type="button" disabled={pending} onClick={() => act({ astrologer_note: note })} className={btnPrimary}>{d.save}</button>
         </div>
       )}
-      {msg && <p className="mt-2 text-xs text-[#8A6A33] md:pl-20">{msg}</p>}
+      {mailed && (
+        <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-emerald-600/30 bg-emerald-600/10 px-4 py-2 text-sm font-medium text-emerald-800 md:ml-20 dark:text-emerald-300">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-white"><Icon name="check" className="h-3.5 w-3.5" /></span>
+          <Icon name="mail" className="h-4 w-4" /> {L.sent} {r.email} · {L.at} {mailed}
+        </p>
+      )}
+      {msg && <p className="mt-2 text-sm text-red-700 md:pl-20 dark:text-red-300">{msg}</p>}
     </li>
   );
 }

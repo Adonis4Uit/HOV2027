@@ -1,4 +1,5 @@
 "use client";
+import { useNotice } from "@/components/ui/Notices";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -9,6 +10,7 @@ export function VelvetCode() {
   const router = useRouter();
   const [msg, setMsg] = useState("");
   const [pending, start] = useTransition();
+  const notice = useNotice();
   return (
     <form
       className="mx-auto mt-10 flex max-w-md items-end gap-3 border-b border-[#C9A46A]/50 pb-2"
@@ -18,7 +20,7 @@ export function VelvetCode() {
         start(async () => {
           const r = await enterVelvetCode(code);
           setMsg(r.ok ? t("opened") : t("wrong"));
-          if (r.ok) router.refresh();
+          if (r.ok) { notice("velvet_opened"); router.refresh(); }
         });
       }}
     >

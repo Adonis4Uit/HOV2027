@@ -2,6 +2,7 @@
 import { useLocale } from "next-intl";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
+import { useToast } from "./Toaster";
 import { resendMail, saveOrderNotes, setOrderStatus } from "@/lib/actions/admin";
 import { btnGhost, btnPrimary, Field, inputClass, textareaClass } from "./ui";
 
@@ -19,6 +20,7 @@ export function OrderControls({ id, status, tracking, notes, d }: { id: string; 
   const [n, setN] = useState(notes);
   const [msg, setMsg] = useState("");
   const [pending, start] = useTransition();
+  const toast = useToast();
   const router = useRouter();
   const loc = useLocale();
   const lang = (loc in RESEND ? loc : "en") as keyof typeof RESEND;
@@ -46,11 +48,11 @@ export function OrderControls({ id, status, tracking, notes, d }: { id: string; 
       <button type="button" disabled={pending} className={btnGhost} onClick={() => start(async () => setMsg((await saveOrderNotes(id, n)).ok ? d.saved : "error"))}>{d.save}</button>
       {MAIL[status] && (
         <div className="border-t border-black/10 pt-4 dark:border-white/10">
-          <button type="button" disabled={pending} className={btnGhost} onClick={() => start(async () => { const r = await resendMail(MAIL[status]!, id); setMsg(r.ok ? RESEND[lang].done : r.error); })}>✉ {RESEND[lang].again}</button>
+          <button type="button" disabled={pending} className={btnGhost} onClick={() => start(async () => { const r = await resendMail(MAIL[status]!, id); setMsg(r.ok ? RESEND[lang].done : r.error); toast(r.ok ? RESEND[lang].done : r.error, r.ok ? "ok" : "error"); })}>✉ {RESEND[lang].again}</button>
           <p className="mt-1.5 text-xs text-black/50 dark:text-white/50">{RESEND[lang].help}</p>
         </div>
       )}
-      {msg && <p role="status" className="text-sm text-[#8A6A33] dark:text-[#C6A15B]">{msg}</p>}
+      {msg && <p role="status" className="inline-flex items-center gap-2 rounded-full border border-[#C6A15B]/40 bg-[#C6A15B]/10 px-4 py-2 text-sm font-medium text-[#6E5420] dark:text-[#E3C98F]">✓ {msg}</p>}
     </div>
   );
 }

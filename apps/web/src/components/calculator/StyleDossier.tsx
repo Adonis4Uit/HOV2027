@@ -1,4 +1,5 @@
 "use client";
+import { useNotice } from "@/components/ui/Notices";
 import Image from "next/image";
 import { useSiteUi } from "@/components/ui/SiteUi";
 import type { AstroChart } from "@hov/astro";
@@ -29,6 +30,7 @@ export function StyleDossier({ chart, names }: { chart: AstroChart; names: Recor
   const keys: Key[] = chart.ascendant ? ["venus", "sun", "moon", "ascendant"] : ["venus", "sun", "moon"];
   const [tab, setTab] = useState<Key>("venus");
   const [copied, setCopied] = useState("");
+  const notice = useNotice();
   const signOf = (k: Key) => (k === "ascendant" ? chart.ascendant!.sign : chart[k].sign) as Sign;
   const s = signOf(tab);
   const venus = chart.venus.sign as Sign;
@@ -42,6 +44,7 @@ export function StyleDossier({ chart, names }: { chart: AstroChart; names: Recor
     try {
       await navigator.clipboard.writeText(c);
       setCopied(c);
+      notice("copied", { value: c });
       setTimeout(() => setCopied(""), 1500);
     } catch {
       /* clipboard refused */

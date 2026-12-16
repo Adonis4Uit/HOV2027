@@ -4,6 +4,7 @@ import { AdminShell } from "@/components/admin/AdminShell";
 import { redirect } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
 import { ACCESS } from "@/lib/admin-i18n";
+import { getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Studio · House of Venus", robots: { index: false, follow: false } };
@@ -19,7 +20,7 @@ export default async function AdminLayout({ children, params }: { children: Reac
   if (preferred !== locale) return redirect({ href: "/admin", locale: preferred });
   const sections = (Object.keys(ACCESS) as (keyof typeof ACCESS)[]).filter((s) => role === "admin" || (ACCESS[s] as string[]).includes(role));
   return (
-    <AdminShell sections={sections} d={{ nav: d.nav, roles: d.roles, brand: d.brand, backToSite: d.backToSite }} lang={lang} user={{ name: profile?.full_name ?? user.email ?? "", role }}>
+    <AdminShell notices={(await getSettings()).notices} sections={sections} d={{ nav: d.nav, roles: d.roles, brand: d.brand, backToSite: d.backToSite }} lang={lang} user={{ name: profile?.full_name ?? user.email ?? "", role }}>
       {children}
     </AdminShell>
   );

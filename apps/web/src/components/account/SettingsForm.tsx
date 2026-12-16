@@ -1,4 +1,5 @@
 "use client";
+import { useNotice } from "@/components/ui/Notices";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { buttonClass, fieldClass, labelClass } from "@/components/auth/AuthShell";
@@ -12,6 +13,7 @@ type Initial = { full_name: string; phone: string; locale: string; newsletter: b
 
 export function SettingsForm({ email, initial }: { email: string; initial: Initial }) {
   const t = useTranslations("Account.settings");
+  const notice = useNotice();
   const router = useRouter();
   const path = usePathname();
   const [pending, start] = useTransition();
@@ -39,6 +41,7 @@ export function SettingsForm({ email, initial }: { email: string; initial: Initi
               address: { line1: s("line1"), line2: s("line2"), city: s("city"), postcode: s("postcode"), country: s("country") },
             });
             setMsg(r.ok ? t("saved") : t("error"));
+            if (r.ok) notice("settings_saved");
             if (r.ok && s("locale") !== initial.locale) router.replace(path, { locale: s("locale") });
             else router.refresh();
           });
