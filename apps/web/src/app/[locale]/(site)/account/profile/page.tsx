@@ -35,8 +35,11 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
   return (
     <div className="space-y-6">
       <Panel title={t("title")} className="relative overflow-hidden">
+        {/* The Venus sign floats between the title and the text, never over the text. */}
         {profile?.venus_sign && (
-          <SignGlyph sign={profile.venus_sign as Sign} variant="emblem" className="hov-float pointer-events-none absolute top-6 right-6 hidden h-40 w-40 opacity-80 md:block" />
+          <div className="-mt-2 mb-6 flex justify-center">
+            <SignGlyph sign={profile.venus_sign as Sign} variant="emblem" className="hov-float pointer-events-none h-32 w-32 opacity-90 md:h-40 md:w-40" />
+          </div>
         )}
         <p className="mb-8 max-w-xl text-[15px] leading-relaxed text-muted">{t("lead")}</p>
         <AstroProfileForm

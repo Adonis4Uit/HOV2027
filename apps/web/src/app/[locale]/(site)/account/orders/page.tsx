@@ -38,7 +38,24 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
         <Link href="/shop" className="mt-6 inline-block border-b border-ink pb-1 text-[11px] tracking-[0.24em] uppercase">{t("orders.browse")}</Link>
       </div>
     );
+  const legend = ["pending", "paid", "shipped", "delivered", "cancelled", "refunded"] as const;
   return (
+    <div className="space-y-6">
+    {/* What each state means (also in the e-mails sent at every change). */}
+    <details className="group border border-hairline px-5 py-4 open:pb-5">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[11px] tracking-[0.24em] uppercase">
+        {t("orders.legendTitle")}
+        <span aria-hidden className="text-gold transition-transform group-open:rotate-45">＋</span>
+      </summary>
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+        {legend.map((st) => (
+          <li key={st} className="flex items-start gap-3 text-sm leading-relaxed">
+            <span className="mt-0.5 shrink-0"><StatusBadge status={st} label={t(`status.${st}`)} /></span>
+            <span className="text-muted">{t(`orders.legend.${st}`)}</span>
+          </li>
+        ))}
+      </ul>
+    </details>
     <ul className="space-y-6">
       {orders.map((o) => (
         <li key={o.id} className="border border-hairline">
@@ -92,5 +109,6 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
         </li>
       ))}
     </ul>
+    </div>
   );
 }

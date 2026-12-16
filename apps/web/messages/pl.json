@@ -939,7 +939,16 @@
       "progress": "Postęp zamówienia",
       "track": "Śledź paczkę",
       "help": "Pomoc",
-      "write": "Napisz w sprawie tego zamówienia"
+      "write": "Napisz w sprawie tego zamówienia",
+      "legendTitle": "Co oznaczają statusy",
+      "legend": {
+        "pending": "Zamówienie przyjęte, czekamy na płatność. Sztuki są zarezerwowane dla Ciebie.",
+        "paid": "Płatność dotarła: przygotowujemy i pakujemy Twoje zamówienie.",
+        "shipped": "Paczka jest w drodze. Numer przesyłki i link do śledzenia znajdziesz poniżej i w e-mailu.",
+        "delivered": "Paczka dotarła. Jeśli coś jest nie tak, napisz do nas: masz 14 dni na zwrot.",
+        "cancelled": "Zamówienie anulowane: nic nie zostało pobrane albo pieniądze wróciły do Ciebie.",
+        "refunded": "Zwrot gotowy: pieniądze wracają tą samą drogą, którą zapłaciłaś."
+      }
     },
     "profile": {
       "title": "Profil astralny",
@@ -2612,7 +2621,12 @@
       "city": "Z godziną potrzebne jest też miejsce urodzenia.",
       "save": "Nie udało się zapisać. Spróbuj ponownie.",
       "label": "Wpisz imię, aby zapisać paszport."
-    }
+    },
+    "mineSaved": "Zapisany jako Twój Paszport Wenus: Twój profil astralny jest zaktualizowany.",
+    "undo": "Cofnij, wróć do poprzedniego",
+    "undone": "Twój poprzedni Paszport Wenus wrócił. Ten wynik możesz zapisać jako paszport innej osoby.",
+    "savingMine": "Zapisuję Twój Paszport Wenus…",
+    "meHintCalc": "Wypełnione z Twojego profilu astralnego. Gdy klikniesz „Utwórz mój Paszport Wenus”, profil zostanie zaktualizowany (możesz to cofnąć)."
   },
   "ReadingOrder": {
     "discover": "Dowiedz się więcej",

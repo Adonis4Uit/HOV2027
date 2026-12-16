@@ -50,7 +50,7 @@ export function useForWhom(fill: (p: Person) => void) {
   const birth = useBirth();
   const [mode, setModeState] = useState<"me" | "other">("me");
   const [people, setPeople] = useState<Saved[]>([]);
-  const [status, setStatus] = useState<"" | "saving" | "saved" | "error" | "kept" | "ask">("");
+  const [status, setStatus] = useState<"" | "saving" | "saved" | "error" | "kept" | "ask" | "undone">("");
   const [error, setError] = useState<"" | "limit" | "auth" | "city" | "save" | "label">("");
   const [last, setLast] = useState<Person | null>(null);
   const [subject, setSubject] = useState<Subject | null>(null);
@@ -103,7 +103,7 @@ export function useForWhom(fill: (p: Person) => void) {
 
   /** Call after a successful calculation. `dateOnly` for tools that only use the date (matrix, numbers). */
   // A calculation that runs on arrival waits until we know who is signed in.
-  const pending = useRef<[Person, { dateOnly?: boolean; auto?: boolean }] | null>(null);
+  const pending = useRef<[Person, { dateOnly?: boolean; auto?: boolean; direct?: boolean }] | null>(null);
   useEffect(() => {
     if (loading || !pending.current) return;
     const [p, o] = pending.current;
@@ -111,16 +111,32 @@ export function useForWhom(fill: (p: Person) => void) {
     void after(p, o);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading]);
-  const saveMine = async (d: Pending) => {
+  // The profile before the last change: "Undo" puts it back.
+  const [prev, setPrev] = useState<Pending | null>(null);
+  const saveMine = async (d: Pending, before?: Pending | null) => {
     setStatus("saving");
-    const r = await saveAstroProfile({ date: d.date, time: d.time || undefined, cityId: d.cityId });
+    let r: { ok: boolean; error?: string } = { ok: false, error: "save" };
+    try {
+      const res = await fetch("/api/me/astro", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: d.date, time: d.time || undefined, cityId: d.cityId }) });
+      r = await res.json();
+    } catch {
+      // The route is not there (an older deploy): the server action still works.
+      try {
+        r = await saveAstroProfile({ date: d.date, time: d.time || undefined, cityId: d.cityId });
+      } catch { /* stays an error */ }
+    }
     setAskData(null);
     if (r.ok) {
+      if (before !== undefined) setPrev(before);
       await refresh();
       setStatus("saved");
-    } else setStatus("error");
+    } else {
+      setError((["auth", "city"] as const).find((x) => x === r.error) ?? "save");
+      setStatus("error");
+    }
   };
-  const after = async (p: Person, opts: { dateOnly?: boolean; auto?: boolean } = {}) => {
+  const current = (): Pending | null => (profile?.birth_date ? { date: profile.birth_date, time: profile.birth_time?.slice(0, 5) || undefined, cityId: profile.birth_city_id ?? null } : null);
+  const after = async (p: Person, opts: { dateOnly?: boolean; auto?: boolean; direct?: boolean } = {}) => {
     if (loading) {
       pending.current = [p, opts];
       return;
@@ -136,15 +152,27 @@ export function useForWhom(fill: (p: Person) => void) {
     if (same) return;
     const data: Pending = { date: p.date, time: keepTime || undefined, cityId: keepCity?.id ?? null };
     // No profile yet: the first calculation becomes the profile.
-    if (!profile?.birth_date) return saveMine(data);
+    if (!profile?.birth_date) return saveMine(data, null);
     // Opened from a link with other data: it is someone else, quietly.
     if (opts.auto || (linkRef.current?.fromLink && !linkRef.current.me)) return setModeState("other");
+    // "Create my Venus Passport" pressed on "For me": it is yours, saved at once (with Undo next to the result).
+    if (opts.direct) return saveMine(data, current());
     // Different from the saved profile: ask before changing it (another person's date never overwrites yours).
     setAskData(data);
     setStatus("ask");
   };
   /** "Yes, update my profile" after the question. */
-  const confirmMine = () => askData && saveMine(askData);
+  const confirmMine = () => askData && saveMine(askData, current());
+  /** Puts back the profile as it was before the last update. */
+  const undo = async () => {
+    if (!prev) return;
+    const back = prev;
+    await saveMine(back, null);
+    setPrev(null);
+    setStatus("undone");
+    // The result on screen stays: it can still be kept as someone else's passport.
+    setModeState("other");
+  };
   /** "No, it is someone else": the result stays, the profile is untouched, the passport can be kept. */
   const notMine = () => {
     setAskData(null);
@@ -182,11 +210,11 @@ export function useForWhom(fill: (p: Person) => void) {
     } catch { /* ignore */ }
     setMode("me");
   };
-  return { signedIn: !!user, hasProfile: !!profile?.birth_date, mode, setMode, reset, pick, people, after, keep, known, quietOther, status, error, last, subject, confirmMine, notMine, backToMe };
+  return { signedIn: !!user, hasProfile: !!profile?.birth_date, mode, setMode, reset, pick, people, after, keep, known, quietOther, status, error, last, subject, confirmMine, notMine, backToMe, prev, undo };
 }
 
 /** The bar above a form: for me / for someone else, saved people, reset, and what happened after. */
-export function ForWhomBar({ fw, tone = "light", className }: { fw: ReturnType<typeof useForWhom>; tone?: "light" | "dark"; className?: string }) {
+export function ForWhomBar({ fw, tone = "light", className, direct }: { fw: ReturnType<typeof useForWhom>; tone?: "light" | "dark"; className?: string; direct?: boolean }) {
   const t = useTranslations("ForWhom");
   const D = tone === "dark";
   const [label, setLabel] = useState("");
@@ -219,7 +247,7 @@ export function ForWhomBar({ fw, tone = "light", className }: { fw: ReturnType<t
         </button>
       </div>
       <p className={cn("text-[12px] leading-relaxed", D ? "text-[#EDE6DA]/55" : "text-muted")}>
-        {fw.mode === "me" ? (fw.hasProfile ? t("meHint") : t("meFirst")) : t("otherHint")}
+        {fw.mode === "me" ? (fw.hasProfile ? t(direct ? "meHintCalc" : "meHint") : t("meFirst")) : t("otherHint")}
         {fw.mode === "me" && (
           <>
             {" "}
@@ -288,7 +316,38 @@ export function ForWhomBar({ fw, tone = "light", className }: { fw: ReturnType<t
 export function KeepPassport({ fw, className }: { fw: ReturnType<typeof useForWhom>; className?: string }) {
   const t = useTranslations("ForWhom");
   const [label, setLabel] = useState("");
-  if (!fw.signedIn || fw.mode !== "other" || !fw.last) return null;
+  if (!fw.signedIn || !fw.last) return null;
+  // "For me": what happened to your own passport, right under the result (the bar above may be out of sight).
+  if (fw.mode === "me") {
+    const box = cn("animate-[hov-pop_.45s_ease-out] rounded-2xl border border-[#C9A46A]/40 bg-[#C9A46A]/[0.07] p-4 text-[13px] leading-relaxed text-[#EDE6DA]", className);
+    const btn = "inline-flex min-h-10 items-center justify-center rounded-full px-4 py-2 text-center text-[10px] leading-snug tracking-[0.16em] uppercase";
+    if (fw.status === "ask")
+      return (
+        <div role="alertdialog" className={box}>
+          <p>{t("askText")}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button type="button" onClick={() => void fw.confirmMine()} className={cn(btn, "bg-[#C9A46A] text-[#0C0B0D]")}>{t("askYes")}</button>
+            <button type="button" onClick={fw.notMine} className={cn(btn, "border border-[#EDE6DA]/30")}>{t("askNo")}</button>
+          </div>
+        </div>
+      );
+    if (fw.status === "saving") return <p className={cn("text-[12px] text-[#C9A46A]", className)}>{t("savingMine")}</p>;
+    if (fw.status === "saved")
+      return (
+        <div role="status" className={cn(box, "flex flex-wrap items-center gap-x-4 gap-y-2")}>
+          <span className="flex min-w-0 flex-1 items-center gap-2 text-[#C9A46A]">
+            <Icon name="check" className="h-4 w-4 shrink-0" /> {t("mineSaved")}
+          </span>
+          {fw.prev && (
+            <button type="button" onClick={() => void fw.undo()} className={cn(btn, "border border-[#EDE6DA]/30 hover:border-[#C9A46A]")}>↺ {t("undo")}</button>
+          )}
+          <Link href="/account/profile" className="text-[11px] text-[#C9A46A] underline-offset-4 hover:underline">{t("open")} →</Link>
+        </div>
+      );
+    if (fw.status === "error") return <p role="alert" className={cn("text-[12px] text-[#E08A7A]", className)}>{fw.error ? t(`err.${fw.error}`) : t("error")}</p>;
+    return null;
+  }
+  if (fw.mode !== "other") return null;
   if (fw.status === "kept")
     return (
       <p role="status" className={cn("flex animate-[hov-pop_.45s_ease-out] flex-wrap items-center gap-2 text-[13px] text-[#C9A46A]", className)}>
@@ -299,11 +358,13 @@ export function KeepPassport({ fw, className }: { fw: ReturnType<typeof useForWh
   return (
     <form
       className={cn("flex animate-[hov-pop_.45s_ease-out] flex-wrap items-end gap-3 rounded-2xl border border-[#C9A46A]/40 bg-[#C9A46A]/[0.07] p-4", className)}
+      data-undone={fw.status === "undone" ? 1 : undefined}
       onSubmit={(e) => {
         e.preventDefault();
         void fw.keep(label || fw.last?.name || t("defaultLabel", { date: fw.last?.date ?? "" }));
       }}
     >
+      {fw.status === "undone" && <p className="w-full text-[13px] leading-relaxed text-[#EDE6DA]/80">{t("undone")}</p>}
       <label className="min-w-[160px] flex-1">
         <span className="block text-[10px] tracking-[0.2em] text-[#C9A46A] uppercase">{t("keepPassport")}</span>
         <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder={fw.last.name || t("keepPh")} maxLength={60} className="h-10 w-full border-b border-[#EDE6DA]/30 bg-transparent text-sm text-[#EDE6DA] focus:border-[#C9A46A] focus:outline-none" />

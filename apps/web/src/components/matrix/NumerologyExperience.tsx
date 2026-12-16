@@ -11,6 +11,7 @@ import { ForWhomBar, useForWhom } from "@/components/auth/ForWhom";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { useScrollToResult } from "@/lib/useScrollToResult";
 import { NUMBER_PLANET, numerology, reduce, SIGN_NUMBER } from "@/lib/numerology";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { pickLang } from "@/lib/tarot";
@@ -47,6 +48,7 @@ export function NumerologyExperience({ signNames }: { signNames: Record<string, 
     setName(p.name);
     setShown(p.date ? { date: p.date, name: p.name } : null);
   });
+  const [resultRef, scrollToResult] = useScrollToResult<HTMLDivElement>();
   const n = useMemo(() => (shown ? numerology(shown.date, shown.name) : null), [shown]);
   const venus = profile?.venus_sign as Sign | null;
 
@@ -88,6 +90,7 @@ export function NumerologyExperience({ signNames }: { signNames: Record<string, 
           if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
             setShown({ date, name });
             void fw.after({ date, time: "", city: null, name }, { dateOnly: true });
+            scrollToResult();
           }
         }}
       >
@@ -105,7 +108,7 @@ export function NumerologyExperience({ signNames }: { signNames: Record<string, 
       </form>
 
       {n && (
-        <div key={`${shown?.date}${shown?.name}`} className="mt-16 space-y-6">
+        <div ref={resultRef} key={`${shown?.date}${shown?.name}`} className="mt-16 scroll-mt-[var(--hov-header-h)] space-y-6">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <NumberCard k="lifePath" value={n.lifePath} />
             <NumberCard k="birthday" value={n.birthday} />

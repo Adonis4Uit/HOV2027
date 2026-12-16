@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { EclipticWheel } from "@/components/home/EclipticWheel";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
+import { useScrollToResult } from "@/lib/useScrollToResult";
 import type { StaticImageData } from "next/image";
 import { PALETTES, formatDegree } from "@/lib/style";
 import { CityField, type CityOption } from "./CityField";
@@ -52,7 +53,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
   const [result, setResult] = useState<Result | null>(null);
   const [wheelLon, setWheelLon] = useState(0);
   const [copied, setCopied] = useState(false);
-  const resultRef = useRef<HTMLDivElement>(null);
+  const [resultRef, scrollToResult] = useScrollToResult<HTMLDivElement>();
   const autoRan = useRef(false);
   const birth = useBirth();
   const fw = useForWhom((p) => {
@@ -154,7 +155,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
       }
       const r: Result = { chart: data.chart, city: data.city, date, time: useTime ? time : "", name: name.trim() };
       setResult(r);
-      void fw.after({ date, time: r.time, city: city ?? null, name: r.name }, { auto }).then(() => {
+      void fw.after({ date, time: r.time, city: city ?? null, name: r.name }, { auto, direct: scroll }).then(() => {
         if (savedLink.current) fw.known();
       });
       // Sweep Venus round the wheel at least once before it settles on the birth position.
@@ -164,7 +165,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
       if (city) q.set("c", String(city.id));
       if (r.name) q.set("n", r.name);
       history.replaceState(null, "", `${location.pathname}?${q}`);
-      if (scroll) requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      if (scroll) scrollToResult();
     } catch {
       setError(t("errors.generic"));
     } finally {
@@ -243,7 +244,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
             data-pf={prefill ? 1 : undefined}
             className="hov-rise col-span-12 border border-[#EDE6DA]/12 transition-shadow duration-700 data-[pf=1]:shadow-[0_0_0_1px_#C9A46A,0_0_60px_-12px_#C9A46A] bg-[#0C0B0D]/70 p-6 backdrop-blur-sm [animation-delay:200ms] md:p-10 lg:col-span-6 lg:col-start-7"
           >
-            <ForWhomBar fw={fw} tone="dark" className="mb-8 border-b border-[#EDE6DA]/12 pb-6" />
+            <ForWhomBar fw={fw} tone="dark" direct className="mb-8 border-b border-[#EDE6DA]/12 pb-6" />
             <div className="grid gap-8 sm:grid-cols-2">
               <div>
                 <label htmlFor="calc-date" className={labelCls}>{label(t("form.date"))}</label>

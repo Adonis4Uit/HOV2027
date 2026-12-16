@@ -939,7 +939,16 @@
       "progress": "Order progress",
       "track": "Track the parcel",
       "help": "Help",
-      "write": "Write about this order"
+      "write": "Write about this order",
+      "legendTitle": "What the statuses mean",
+      "legend": {
+        "pending": "Order received, waiting for the payment. The pieces are kept aside for you.",
+        "paid": "Payment received: we are preparing and wrapping your order.",
+        "shipped": "The parcel is on its way. The tracking number and link are below and in the e-mail.",
+        "delivered": "The parcel has arrived. If something is not right, write to us: you have 14 days to return it.",
+        "cancelled": "Order cancelled: nothing was charged, or the money went back to you.",
+        "refunded": "Refund done: the money goes back the same way you paid."
+      }
     },
     "profile": {
       "title": "Astral profile",
@@ -2612,7 +2621,12 @@
       "city": "With a time, the place of birth is needed too.",
       "save": "Could not save. Try again.",
       "label": "Type a name to save the passport."
-    }
+    },
+    "mineSaved": "Saved as your Venus Passport: your astral profile is up to date.",
+    "undo": "Undo, go back to the previous one",
+    "undone": "Your previous Venus Passport is back. You can keep this result as someone else's passport.",
+    "savingMine": "Saving your Venus Passport…",
+    "meHintCalc": "Filled from your astral profile. When you tap “Create my Venus Passport” the profile is updated (you can undo it)."
   },
   "ReadingOrder": {
     "discover": "Discover more",

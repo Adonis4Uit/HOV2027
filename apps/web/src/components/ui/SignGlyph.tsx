@@ -24,7 +24,7 @@ export function SignGlyph({ sign, className, variant, large, title }: { sign: Si
   const style = variant ?? (large ? zodiacStyle : "line");
   if (style === "emblem")
     return (
-      <span className={cn("relative inline-block shrink-0", className)} role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
+      <span className={cn(/(^|\s)(absolute|fixed|sticky)(\s|$)/.test(className ?? "") ? "" : "relative", /(^|\s)(hidden|block|flex|grid)(\s|$)/.test(className ?? "") ? "" : "inline-block", "shrink-0", className)} role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
         <Image src={src} alt="" fill sizes="160px" className="object-contain drop-shadow-[0_6px_18px_rgba(201,164,106,0.25)]" />
       </span>
     );

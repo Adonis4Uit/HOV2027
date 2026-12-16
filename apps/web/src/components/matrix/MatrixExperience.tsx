@@ -15,6 +15,7 @@ import { ArcanumCard } from "./ArcanumCard";
 import { MatrixChapters } from "./MatrixChapters";
 import { MatrixDiagram } from "./MatrixDiagram";
 import { PrintButton } from "@/components/ui/PrintButton";
+import { useScrollToResult } from "@/lib/useScrollToResult";
 
 const FREE: MatrixPointKey[] = ["core", "personality", "talent"];
 const ALL: MatrixPointKey[] = ["core", "personality", "talent", "material", "karmic", "love", "money", "fatherAncestry", "motherAncestry", "fatherKarma", "motherKarma"];
@@ -33,6 +34,8 @@ export function MatrixExperience({ unlockAll = false }: { /** HOV app: Premium o
   }, [birth.ready, birth.date, birth.fromProfile]);
   const [shown, setShown] = useState(/^\d{4}-\d{2}-\d{2}$/.test(params.get("d") ?? "") ? params.get("d")! : "");
   const [sel, setSel] = useState<MatrixPointKey>("core");
+  // After "Calculate": straight to the matrix, not back to the form.
+  const [resultRef, scrollToResult] = useScrollToResult<HTMLDivElement>();
   const fw = useForWhom((p) => {
     setDate(p.date);
     setShown(p.date);
@@ -71,6 +74,7 @@ export function MatrixExperience({ unlockAll = false }: { /** HOV app: Premium o
             setShown(date);
             void fw.after({ date, time: "", city: null, name: "" }, { dateOnly: true });
             setSel("core");
+            scrollToResult();
             const u = new URL(window.location.href);
             u.searchParams.set("d", date);
             window.history.replaceState(null, "", u);
@@ -87,7 +91,7 @@ export function MatrixExperience({ unlockAll = false }: { /** HOV app: Premium o
       </form>
 
       {m && card && (
-        <div data-print-area className="mt-16 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.1fr_1fr]" key={shown}>
+        <div ref={resultRef} data-print-area className="mt-16 grid scroll-mt-[var(--hov-header-h)] grid-cols-1 items-start gap-12 lg:grid-cols-[1.1fr_1fr]" key={shown}>
           <div className="flex flex-col items-center">
             <MatrixDiagram m={m} selected={sel} onSelect={setSel} locked={locked} />
             <div className="mt-8 flex flex-wrap justify-center gap-2">

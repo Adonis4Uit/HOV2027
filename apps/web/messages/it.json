@@ -939,7 +939,16 @@
       "progress": "Avanzamento dell'ordine",
       "track": "Segui il pacco",
       "help": "Aiuto",
-      "write": "Scrivi per questo ordine"
+      "write": "Scrivi per questo ordine",
+      "legendTitle": "Cosa vogliono dire gli stati",
+      "legend": {
+        "pending": "Ordine ricevuto, aspettiamo il pagamento. I capi sono tenuti da parte per te.",
+        "paid": "Pagamento arrivato: stiamo preparando e impacchettando il tuo ordine.",
+        "shipped": "Il pacco è in viaggio. Numero di spedizione e link per seguirlo sono qui sotto e nella mail.",
+        "delivered": "Il pacco è arrivato. Se qualcosa non va, scrivici: hai 14 giorni per il reso.",
+        "cancelled": "Ordine annullato: non è stato addebitato niente, oppure i soldi ti sono tornati.",
+        "refunded": "Rimborso fatto: i soldi tornano per la stessa strada con cui hai pagato."
+      }
     },
     "profile": {
       "title": "Profilo astrale",
@@ -2612,7 +2621,12 @@
       "city": "Con l'ora serve anche il luogo di nascita.",
       "save": "Impossibile salvare. Riprova.",
       "label": "Scrivi un nome per salvare il passaporto."
-    }
+    },
+    "mineSaved": "Salvato come il tuo Passaporto di Venere: il tuo profilo astrale è aggiornato.",
+    "undo": "Annulla, torna a quello di prima",
+    "undone": "Il tuo Passaporto di Venere di prima è tornato. Questo risultato puoi salvarlo come passaporto di un'altra persona.",
+    "savingMine": "Salvo il tuo Passaporto di Venere…",
+    "meHintCalc": "Compilato dal tuo profilo astrale. Quando premi «Crea il mio Passaporto di Venere» il profilo viene aggiornato (puoi annullare)."
   },
   "ReadingOrder": {
     "discover": "Scopri di più",
