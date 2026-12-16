@@ -987,7 +987,9 @@
         "m": "Al maschile",
         "x": "Neutro",
         "none": "Preferisco non dirlo"
-      }
+      },
+      "venusAlerts": "Avvisi Venus match",
+      "venusAlertsHint": "Un'email quando entra in casa un capo 1 of 1 per la tua Venere. Di rado, una per capo."
     },
     "saved": {
       "title": "Date di nascita salvate",
@@ -1102,7 +1104,8 @@
       "unavailable": "Uno dei capi è appena stato riservato da qualcun altro. Rimuovilo e riprova.",
       "closed": "La boutique ha appena chiuso. Riprova più tardi.",
       "empty": "La tua borsa è vuota.",
-      "generic": "Qualcosa è andato storto. Riprova."
+      "generic": "Qualcosa è andato storto. Riprova.",
+      "held": "Uno dei capi è tenuto da parte da un altro membro per qualche ora. Riprova più tardi."
     },
     "code": {
       "label": "Codice sconto o invito",
@@ -4674,5 +4677,41 @@
       },
       "open": "Apri"
     }
+  },
+  "Hold": {
+    "hold": "Tienilo per me · {h} h",
+    "heldMine": "Tenuto per te · restano {h} h {m} min",
+    "heldOther": "Tenuto da un membro · libero tra {h} h {m} min",
+    "release": "Lascialo",
+    "signIn": "Accedi per tenerlo {h} h",
+    "errors": {
+      "held": "Qualcuno l'ha appena tenuto da parte.",
+      "hold_limit": "Stai già tenendo un capo: lascialo per tenere questo.",
+      "hold_again_later": "Hai già tenuto questo capo nei giorni scorsi: ora tocca agli altri.",
+      "hold_off": "Le prenotazioni sono in pausa.",
+      "unavailable": "Questo capo non è più disponibile.",
+      "already_held": "Lo stai già tenendo.",
+      "generic": "Qualcosa è andato storto. Riprova."
+    }
+  },
+  "Velvet": {
+    "kicker": "The Velvet Rope",
+    "title": "The Velvet Rope",
+    "title1": "Oltre il",
+    "title2": "cordone di velluto.",
+    "lead": "Capi che non arrivano mai in vetrina. Alcuni si aprono con un codice sussurrato in una newsletter o a un drop, altri si aprono da soli a un segno di Venere.",
+    "code": "Il tuo codice",
+    "open": "Apri",
+    "opened": "Il cordone si apre.",
+    "wrong": "Questo codice ora non apre nulla.",
+    "byVenus": "I capi per una Venere in {sign} si aprono da soli per te.",
+    "signInHint": "Accedi con il tuo tema: alcuni capi si aprono da soli alla loro Venere.",
+    "badge": "Velvet Rope",
+    "empty": "Stasera dietro il cordone non c'è nulla. Torna al prossimo drop.",
+    "allClosed": "Dietro il cordone ci sono capi, ma nessuno è ancora aperto per te.",
+    "moreClosed": "{n, plural, one {Un altro capo aspetta} other {Altri # capi aspettano}} dietro il cordone.",
+    "teaserTitle": "Questo capo è dietro il cordone.",
+    "teaserLead": "Non è in vetrina: si apre con un codice, o da solo per la Venere per cui è stato scelto.",
+    "enter": "Vai alla Velvet Rope"
   }
 }

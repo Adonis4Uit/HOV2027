@@ -92,6 +92,8 @@ export type SiteSettings = {
   appPlans: AppPlans;
   hovApp: HovAppSettings;
   lab: LabSettings;
+  /** Cosmic Hold (Admin › Venus Lab): members keep a piece aside for some hours. */
+  hold: { enabled: boolean; hours: number; max: number };
   authProviders: AuthProviders;
   /** The tab bar at the foot of the phone: which tabs, in which order (Admin › Sections). */
   bottomNav: BottomNav;
@@ -126,6 +128,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   appPlans: APP_PLANS_DEFAULT,
   hovApp: HOV_APP_DEFAULT,
   lab: LAB_DEFAULT,
+  hold: { enabled: true, hours: 24, max: 1 },
   authProviders: { google: false, facebook: false, apple: false },
   bottomNav: normalizeBottomNav(null),
   testMode: { site: false, app: false },
@@ -161,6 +164,7 @@ export async function getSettings(): Promise<SiteSettings> {
       appPlans: normalizeAppPlans(m.app_plans),
       hovApp: normalizeHovApp(m.hov_app),
       lab: normalizeLab(m.lab),
+      hold: normalizeHold(m.hold),
       authProviders: normalizeProviders(m.auth_providers),
       bottomNav: normalizeBottomNav(m.bottom_nav),
       testMode: { site: (m.test_mode as { site?: boolean } | undefined)?.site === true, app: (m.test_mode as { app?: boolean } | undefined)?.app === true },
@@ -182,4 +186,10 @@ export const toEur = (pln: number, rate: number) => Math.round(pln / rate);
 /** For a section page: is it switched on? (Off pages answer 404.) */
 export async function sectionOn(key: keyof Sections): Promise<boolean> {
   return (await getSettings()).sections[key];
+}
+
+export function normalizeHold(v: unknown): { enabled: boolean; hours: number; max: number } {
+  const o = (v && typeof v === "object" ? v : {}) as Record<string, unknown>;
+  const n = (x: unknown, d: number, lo: number, hi: number) => (Number.isFinite(Number(x)) ? Math.min(hi, Math.max(lo, Math.round(Number(x)))) : d);
+  return { enabled: o.enabled !== false, hours: n(o.hours, 24, 1, 72), max: n(o.max, 1, 1, 5) };
 }

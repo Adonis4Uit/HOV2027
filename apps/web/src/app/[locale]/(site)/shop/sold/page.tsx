@@ -1,3 +1,5 @@
+import { ShopClosed } from "@/components/shop/ShopClosed";
+import { getSettings } from "@/lib/settings";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ProductCard } from "@/components/ui/ProductCard";
@@ -15,6 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function SoldPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (!(await getSettings()).shopEnabled) return <ShopClosed />;
   const t = await getTranslations("Shop");
   const { signsIn } = await signNames();
   const labels = await productCardLabels();

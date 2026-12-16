@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Icon, ZODIAC_ICONS, type IconName } from "@/components/icons/Icon";
 import { AddToBag } from "@/components/bag/AddToBag";
+import { HoldButton } from "@/components/shop/HoldButton";
+import { VelvetTeaser } from "@/components/velvet/VelvetTeaser";
 import { WishlistButton } from "@/components/bag/WishlistButton";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { Placeholder } from "@/components/ui/Placeholder";
@@ -12,7 +14,7 @@ import { Countdown } from "@/components/home/Countdown";
 import { MyVenusMatch } from "@/components/shop/MyVenusMatch";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { forSign, listProducts, productBySlug } from "@/lib/catalog";
+import { forSign, isRoped, listProducts, productBySlug, productBySlugAll } from "@/lib/catalog";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { getSiteImages, ph } from "@/lib/site-media";
 import { PRODUCT_CREDITS, productImage, unsplashHomeUrl, unsplashProfileUrl } from "@/lib/media";
@@ -42,8 +44,9 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const { looks: GUIDE_LOOKS } = await getSiteImages();
-  const p = await productBySlug(slug);
+  const p = await productBySlugAll(slug);
   if (!p) notFound();
+  if (isRoped(p)) return <VelvetTeaser product={p} />;
   const t = await getTranslations("Shop");
   const tg = await getTranslations("Guide");
   const tStyle = await getTranslations("Style");
@@ -171,6 +174,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
               </div>
               {p.id && <WishlistButton productId={p.id} />}
             </div>
+            {p.id && !p.sold && !p.reserved && siteSettings.hold.enabled && siteSettings.shopEnabled && <HoldButton productId={p.id} hours={siteSettings.hold.hours} />}
             {!p.sold && <p className="mt-3 text-xs leading-relaxed text-muted">{t("product.reserveNote")}</p>}
             <div className="mt-6 flex flex-wrap gap-3">
               <SizeGuide size={p.size} measurements={p.measurements} />

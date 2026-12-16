@@ -8,7 +8,7 @@ import { useTheme } from "next-themes";
 import { useEffect } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
-type Initial = { full_name: string; phone: string; locale: string; newsletter: boolean; address: Record<string, string>; gender?: string | null };
+type Initial = { full_name: string; phone: string; locale: string; newsletter: boolean; venus_alerts?: boolean; address: Record<string, string>; gender?: string | null };
 
 export function SettingsForm({ email, initial }: { email: string; initial: Initial }) {
   const t = useTranslations("Account.settings");
@@ -33,6 +33,7 @@ export function SettingsForm({ email, initial }: { email: string; initial: Initi
               phone: s("phone"),
               locale: s("locale"),
               newsletter: f.get("newsletter") === "on",
+              venus_alerts: f.get("venus_alerts") === "on",
               gender: s("gender"),
               address: { line1: s("line1"), line2: s("line2"), city: s("city"), postcode: s("postcode"), country: s("country") },
             });
@@ -77,6 +78,10 @@ export function SettingsForm({ email, initial }: { email: string; initial: Initi
         </div>
         <label className="flex items-center gap-3 text-sm md:col-span-2">
           <input type="checkbox" name="newsletter" defaultChecked={initial.newsletter} /> {t("newsletter")}
+        </label>
+        <label className="flex items-start gap-3 text-sm md:col-span-2">
+          <input type="checkbox" name="venus_alerts" defaultChecked={!!initial.venus_alerts} className="mt-1" />
+          <span>{t("venusAlerts")}<span className="mt-1 block text-xs text-muted">{t("venusAlertsHint")}</span></span>
         </label>
         <div className="flex items-center gap-4 md:col-span-2">
           <button type="submit" disabled={pending} className={`${buttonClass} md:w-auto md:px-10`}>{pending ? t("saving") : t("save")}</button>

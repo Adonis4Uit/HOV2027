@@ -987,7 +987,9 @@
         "m": "Masculine",
         "x": "Neutral",
         "none": "Prefer not to say"
-      }
+      },
+      "venusAlerts": "Venus match alerts",
+      "venusAlertsHint": "An e-mail when a 1 of 1 piece for your Venus comes into the house. Rare, one per piece."
     },
     "saved": {
       "title": "Saved birth dates",
@@ -1102,7 +1104,8 @@
       "unavailable": "One of the pieces has just been reserved by someone else. Remove it and try again.",
       "closed": "The boutique has just closed. Try again later.",
       "empty": "Your bag is empty.",
-      "generic": "Something went wrong. Try again."
+      "generic": "Something went wrong. Try again.",
+      "held": "One of the pieces is being held by another member for a few hours. Try again later."
     },
     "code": {
       "label": "Discount or invite code",
@@ -4674,5 +4677,41 @@
       },
       "open": "Open"
     }
+  },
+  "Hold": {
+    "hold": "Hold it for me · {h} h",
+    "heldMine": "Held for you · {h} h {m} min left",
+    "heldOther": "Held by a member · free again in {h} h {m} min",
+    "release": "Let it go",
+    "signIn": "Sign in to hold it for {h} h",
+    "errors": {
+      "held": "Someone has just held it.",
+      "hold_limit": "You are already holding a piece: let it go to hold this one.",
+      "hold_again_later": "You held this piece in the last few days: it is open to others now.",
+      "hold_off": "Holds are paused right now.",
+      "unavailable": "This piece is no longer available.",
+      "already_held": "You are already holding it.",
+      "generic": "Something went wrong. Try again."
+    }
+  },
+  "Velvet": {
+    "kicker": "The Velvet Rope",
+    "title": "The Velvet Rope",
+    "title1": "Behind the",
+    "title2": "velvet rope.",
+    "lead": "Pieces that never reach the shop window. Some open to a code whispered in a newsletter or at a drop, some open by themselves to a Venus sign.",
+    "code": "Your code",
+    "open": "Open",
+    "opened": "The rope opens.",
+    "wrong": "This code opens nothing right now.",
+    "byVenus": "Pieces for a Venus in {sign} open by themselves for you.",
+    "signInHint": "Sign in with your chart: some pieces open by themselves to their Venus.",
+    "badge": "Velvet Rope",
+    "empty": "Nothing behind the rope tonight. Come back with the next drop.",
+    "allClosed": "There are pieces behind the rope, but none is open to you yet.",
+    "moreClosed": "{n, plural, one {# more piece waits} other {# more pieces wait}} behind the rope.",
+    "teaserTitle": "This piece is behind the rope.",
+    "teaserLead": "It is not in the shop window: it opens with a code, or by itself to the Venus it was chosen for.",
+    "enter": "Go to the Velvet Rope"
   }
 }

@@ -47,6 +47,11 @@ export interface Product {
   /** Saved values for the editor. */
   salePrice?: number | null;
   salePriceEur?: number | null;
+  /** The Velvet Rope: hidden until opened by a code or by the member's Venus, or until `velvetUntil`. */
+  velvet?: boolean;
+  velvetCode?: string | null;
+  velvetSigns?: Sign[];
+  velvetUntil?: string | null;
 }
 
 type Row = {
@@ -56,6 +61,7 @@ type Row = {
   tone: string; note: string | null; images: string[]; status: ProductStatus; is_new: boolean; sort: number;
   sale_price?: number | string | null; sale_price_eur?: number | string | null; sale_ends_at?: string | null;
   sale_starts_at?: string | null; sale_label?: string | null;
+  velvet?: boolean; velvet_code?: string | null; velvet_signs?: string[] | null; velvet_until?: string | null;
 };
 
 export const fromRow = (r: Row): Product => ({
@@ -87,7 +93,18 @@ export const fromRow = (r: Row): Product => ({
   saleEndsAt: r.sale_ends_at ?? null,
   saleStartsAt: r.sale_starts_at ?? null,
   saleLabel: r.sale_label ?? null,
+  velvet: !!r.velvet,
+  velvetCode: r.velvet_code ?? null,
+  velvetSigns: (r.velvet_signs ?? []) as Sign[],
+  velvetUntil: r.velvet_until ?? null,
 });
+
+/** A Velvet Rope piece still behind the rope (its public date not reached). */
+export const isRoped = (p: Product, now = Date.now()) => !!p.velvet && (!p.velvetUntil || new Date(p.velvetUntil).getTime() > now);
+
+/** Whether this visitor may see a roped piece: one of their codes, or their Venus sign. */
+export const ropeOpen = (p: Product, codes: string[], venus: string | null) =>
+  !isRoped(p) || (!!p.velvetCode && codes.includes(p.velvetCode.trim().toUpperCase())) || (!!venus && (p.velvetSigns ?? []).includes(venus as Sign));
 
 /** Applies a running sale: the shown price becomes the sale price, the original moves to `was`. */
 export function withSale(p: Product, rate: number, now = Date.now()): Product {
@@ -122,8 +139,15 @@ export const CATEGORIES: Category[] = ["dresses", "coats", "tailoring", "tops", 
 export const ERAS: Era[] = ["Pre-1950", "50s", "60s", "70s", "80s", "90s", "Y2K", "2010s", "Contemporary"];
 export const SIZES = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "One size"] as const;
 
-/** Every published piece (not drafts), in shop order. Falls back to the built-in list offline. */
+/** Every published piece the public may see (no drafts, no piece still behind the Velvet Rope), in shop order. */
 export async function listProducts(): Promise<Product[]> {
+  return (await listAllProducts()).filter((p) => !isRoped(p));
+}
+
+/** Every published piece, Velvet Rope pieces included. Falls back to the built-in list offline. */
+export async function listAllProducts(): Promise<Product[]> {
+  // Shop switched off in the dashboard: no piece, price or suggestion anywhere on the site.
+  if (!(await getSettings()).shopEnabled) return [];
   try {
     const { data, error } = await createPublicClient()
       .from("products")
@@ -147,3 +171,5 @@ export const soldProducts = async () => (await listProducts()).filter((p) => p.s
 export const forSign = async (sign: Sign) => (await available()).filter((p) => p.venus.includes(sign));
 export const onSaleProducts = async () => (await available()).filter((p) => p.onSale);
 export const productBySlug = async (slug: string) => (await listProducts()).find((p) => p.slug === slug) ?? null;
+/** Includes pieces behind the Velvet Rope (the page shows them a teaser instead). */
+export const productBySlugAll = async (slug: string) => (await listAllProducts()).find((p) => p.slug === slug) ?? null;

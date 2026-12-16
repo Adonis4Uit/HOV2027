@@ -987,7 +987,9 @@
         "m": "Forma męska",
         "x": "Neutralnie",
         "none": "Wolę nie mówić"
-      }
+      },
+      "venusAlerts": "Alerty Venus match",
+      "venusAlertsHint": "E-mail, gdy do domu trafi rzecz 1 of 1 dla twojej Wenus. Rzadko, jeden na rzecz."
     },
     "saved": {
       "title": "Zapisane daty urodzenia",
@@ -1102,7 +1104,8 @@
       "unavailable": "Jedna z rzeczy została właśnie zarezerwowana przez kogoś innego. Usuń ją i spróbuj ponownie.",
       "closed": "Butik właśnie się zamknął. Spróbuj później.",
       "empty": "Twój koszyk jest pusty.",
-      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+      "generic": "Coś poszło nie tak. Spróbuj ponownie.",
+      "held": "Jedną z rzeczy przez kilka godzin trzyma inna osoba. Spróbuj później."
     },
     "code": {
       "label": "Kod rabatowy lub polecający",
@@ -4674,5 +4677,41 @@
       },
       "open": "Otwórz"
     }
+  },
+  "Hold": {
+    "hold": "Zatrzymaj dla mnie · {h} h",
+    "heldMine": "Trzymamy dla ciebie · zostało {h} h {m} min",
+    "heldOther": "Trzymane przez kogoś · wolne za {h} h {m} min",
+    "release": "Zwolnij",
+    "signIn": "Zaloguj się, by zatrzymać na {h} h",
+    "errors": {
+      "held": "Ktoś właśnie ją zatrzymał.",
+      "hold_limit": "Już trzymasz jedną rzecz: zwolnij ją, aby zatrzymać tę.",
+      "hold_again_later": "Trzymałaś lub trzymałeś tę rzecz w ostatnich dniach: teraz kolej innych.",
+      "hold_off": "Zatrzymywanie jest teraz wstrzymane.",
+      "unavailable": "Ta rzecz nie jest już dostępna.",
+      "already_held": "Już ją trzymasz.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    }
+  },
+  "Velvet": {
+    "kicker": "The Velvet Rope",
+    "title": "The Velvet Rope",
+    "title1": "Za",
+    "title2": "aksamitnym sznurem.",
+    "lead": "Rzeczy, które nigdy nie trafiają na wystawę. Jedne otwiera kod szepnięty w newsletterze albo przy dropie, inne otwierają się same dla znaku Wenus.",
+    "code": "Twój kod",
+    "open": "Otwórz",
+    "opened": "Sznur się otwiera.",
+    "wrong": "Ten kod teraz niczego nie otwiera.",
+    "byVenus": "Rzeczy dla Wenus {sign} otwierają się dla ciebie same.",
+    "signInHint": "Zaloguj się z kartą urodzenia: niektóre rzeczy otwierają się same dla swojej Wenus.",
+    "badge": "Velvet Rope",
+    "empty": "Dziś za sznurem nic nie ma. Wróć przy następnym dropie.",
+    "allClosed": "Za sznurem są rzeczy, ale żadna nie jest jeszcze otwarta dla ciebie.",
+    "moreClosed": "{n, plural, one {Jeszcze # rzecz czeka} few {Jeszcze # rzeczy czekają} other {Jeszcze # rzeczy czeka}} za sznurem.",
+    "teaserTitle": "Ta rzecz jest za sznurem.",
+    "teaserLead": "Nie ma jej na wystawie: otwiera ją kod albo sama się otwiera dla Wenus, dla której ją wybrano.",
+    "enter": "Przejdź za Velvet Rope"
   }
 }

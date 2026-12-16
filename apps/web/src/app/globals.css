@@ -330,3 +330,13 @@ html[data-bottombar] .hov-dock { bottom: calc(5rem + env(safe-area-inset-bottom)
 
 /* Venus Lab: the bars of the element sound */
 @keyframes hov-eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+
+/* The Velvet Rope: a gold cord that sways. */
+.hov-velvet-rope { background: radial-gradient(circle at 0 50%, #C9A46A 3px, transparent 4px), radial-gradient(circle at 100% 50%, #C9A46A 3px, transparent 4px), linear-gradient(90deg, transparent 6px, #7a1f3d 6px, #b0395f 50%, #7a1f3d calc(100% - 6px), transparent calc(100% - 6px)); height: 6px; border-radius: 6px; transform-origin: center; animation: hov-rope 5s ease-in-out infinite; box-shadow: 0 6px 18px -6px rgba(176,57,95,.6); }
+@keyframes hov-rope { 0%,100% { transform: perspective(300px) rotateX(0deg) scaleX(1); } 50% { transform: perspective(300px) rotateX(18deg) scaleX(.97); } }
+@media (prefers-reduced-motion: reduce) { .hov-velvet-rope { animation: none; } }
+
+/* Shop switched off in the dashboard: every link into the shop, the drops, the bag, checkout or the Velvet Rope
+   disappears from the pages (product lists are already empty on the server), and so does anything marked shop-only. */
+[data-shop="off"] a[href*="/shop"], [data-shop="off"] a[href*="/drops"], [data-shop="off"] a[href*="/checkout"],
+[data-shop="off"] a[href*="/velvet"], [data-shop="off"] a[href*="/account/wishlist"], [data-shop="off"] [data-shop-only] { display: none !important; }

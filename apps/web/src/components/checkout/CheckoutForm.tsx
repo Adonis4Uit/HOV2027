@@ -112,7 +112,7 @@ export function CheckoutForm({ shipping, payment, initial }: { shipping: Shippin
           } else if (r.error.startsWith("code_")) {
             setApplied(null);
             setError(t(`code.errors.${r.error.slice(5)}`));
-          } else setError(t(`errors.${["auth", "unavailable", "closed", "empty"].includes(r.error) ? r.error : "generic"}`));
+          } else setError(t(`errors.${["auth", "unavailable", "held", "closed", "empty"].includes(r.error) ? r.error : "generic"}`));
         });
       }}
     >

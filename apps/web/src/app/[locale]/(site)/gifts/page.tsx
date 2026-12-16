@@ -20,7 +20,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   setRequestLocale(locale);
   const settings = await getSettings();
-  if (!settings.sections.gifts) notFound();
+  // Shop off: only the gift of a reading stays (and the page goes when readings are off too).
+  if (!settings.sections.gifts || (!settings.shopEnabled && settings.sections.readings === false)) notFound();
   const t = await getTranslations("Gifts");
   const tStyle = await getTranslations("Style");
   const { signs, signsIn } = await signNames();
@@ -38,9 +39,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <>
       <PageHero image={heroImg.gifts} align="center" kicker={t("heroKicker")} title1={t("heroTitle1")} title2={t("heroTitle2")} lead={t("heroLead")} />
-      <div className="pt-16">
-        <GiftFinder data={data} names={signs} archetypes={archetypes} />
-      </div>
+      {settings.shopEnabled && (
+        <div className="pt-16">
+          <GiftFinder data={data} names={signs} archetypes={archetypes} />
+        </div>
+      )}
       {settings.sections.readings !== false && <GiftReading />}
     </>
   );

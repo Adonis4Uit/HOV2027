@@ -2,6 +2,7 @@ import type { Sign } from "@hov/astro/zodiac";
 import { getTranslations } from "next-intl/server";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
+import { getSettings } from "@/lib/settings";
 import { venusNow } from "@/lib/transit";
 import { Countdown } from "./Countdown";
 
@@ -11,6 +12,7 @@ export async function TransitBar() {
   const s = await getTranslations("SignsIn");
   const n = await getTranslations("Signs");
   const v = venusNow();
+  const shopOn = (await getSettings()).shopEnabled;
   const units = { d: "d", h: "h", m: "m", s: "s" };
   return (
     <div className="border-b border-hairline bg-ink text-bg">
@@ -23,7 +25,7 @@ export async function TransitBar() {
           </span>
         </Link>
         {v.nextDate && v.nextSign && (
-          <Link href="/drops" className="flex shrink-0 items-center gap-2 whitespace-nowrap hover:opacity-70" title={t("next", { sign: s(v.nextSign) })}>
+          <Link href={shopOn ? "/drops" : `/venus/${v.nextSign}`} className="flex shrink-0 items-center gap-2 whitespace-nowrap hover:opacity-70" title={t("next", { sign: s(v.nextSign) })}>
             <span className="hidden opacity-70 md:inline">{t("next", { sign: s(v.nextSign) })}</span>
             <span className="flex items-center gap-1 text-gold md:hidden">
               <span aria-hidden>→</span>

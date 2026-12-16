@@ -54,7 +54,7 @@ export default async function SiteLayout({ children, params }: { children: React
         <div className="bg-ink px-6 py-2.5 text-center text-[11px] tracking-[0.22em] text-bg uppercase">{note}</div>
       )}
       <SiteHeader shopEnabled={settings.shopEnabled} items={settings.nav} extra={settings.navExtra} locale={locale} sections={settings.sections} />
-      <main>{children}</main>
+      <main data-shop={settings.shopEnabled ? "on" : "off"}>{children}</main>
       <SiteFooter shopEnabled={settings.shopEnabled} contact={settings.contact} paymentMethods={settings.paymentMethods} columns={settings.footer} locale={locale} sections={settings.sections} />
       <BagDrawer />
       <SearchPalette />

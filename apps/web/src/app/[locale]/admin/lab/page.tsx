@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { HoldSettings } from "@/components/admin/HoldSettings";
 import { LabManager, type LabRequest } from "@/components/admin/LabManager";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { PageHead } from "@/components/admin/ui";
@@ -26,6 +27,7 @@ export default async function AdminLab({ params }: { params: Promise<{ locale: s
   return (
     <>
       <PageHead title="Venus Lab" lead={LEAD[locale] ?? LEAD.en} />
+      <HoldSettings initial={settings.hold} />
       <LabManager initial={settings.lab} requests={rows.map((r) => ({ ...r, email: who.get(r.user_id)?.email as string | null, name: who.get(r.user_id)?.full_name as string | null }))} />
     </>
   );

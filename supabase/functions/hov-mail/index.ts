@@ -13,7 +13,7 @@
 import { Webhook } from "https://esm.sh/standardwebhooks@1.0.0";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import {
-  DEFAULT_MAIL_SETTINGS, KINDS, LOCALES, DESIGNS, SITE, designFor, pickLocale, renderEmail, sampleVars,
+  DEFAULT_MAIL_SETTINGS, KINDS, LOCALES, DESIGNS, SITE, designFor, money, pickLocale, renderEmail, sampleVars,
   type Design, type Kind, type Locale, type MailSettings, type MailVars,
 } from "./house-emails.ts";
 
@@ -209,6 +209,24 @@ async function onEvent(event: string, ref: string) {
         name: p?.full_name || a?.display_name || null, gender: (p?.gender ?? null) as MailVars["gender"], url: `${SITE}/${locale}/hovapp/me`,
         app: { number: o.id, kind: o.kind, credits: Number(o.credits ?? 0), months: o.kind === "premium_yearly" ? 12 : 1, amount: Number(o.amount_pln ?? 0), balance: typeof a?.credits === "number" ? a.credits : null, until: o.kind === "credits" ? null : (a?.premium_until ?? null) },
       },
+    });
+  }
+
+  if (kind === "venus_match") {
+    const [productId, userId] = ref.split(":");
+    const [{ data: pr }, { data: p }] = await Promise.all([
+      db.from("products").select("slug, title, year, origin, price, images, status").eq("id", productId).maybeSingle(),
+      db.from("profiles").select("email, locale, full_name, gender, venus_alerts, blocked").eq("id", userId).maybeSingle(),
+    ]);
+    if (!pr || pr.status !== "available") throw new Error("product_unavailable");
+    if (!p?.email || !p.venus_alerts || p.blocked) throw new Error("not_subscribed");
+    const locale = pickLocale(p.locale);
+    const href = `${SITE}/${locale}/shop/${pr.slug}`;
+    const image = abs((pr.images as string[] | null)?.[0] ?? `/media/products/${pr.slug}.jpg`) ?? "";
+    const meta = [pr.year, pr.origin, money(Number(pr.price), "PLN", locale)].filter(Boolean).join(" · ");
+    return send({
+      kind, to: p.email, locale, ref,
+      vars: { name: p.full_name, gender: p.gender, url: href, newsletter: { kicker: "", title: "", italic: "", text: "", button: "", href, pieces: [{ title: pr.title, meta, image, href }] } },
     });
   }
 

@@ -1,3 +1,4 @@
+import { getSettings } from "@/lib/settings";
 import { sectionOn } from "@/lib/settings";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -12,6 +13,7 @@ import Image from "next/image";
 export default async function WishlistPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (!(await getSettings()).shopEnabled) notFound();
   if (!(await sectionOn("wishlist"))) notFound();
   const { supabase } = await getSession();
   const t = await getTranslations("Account");

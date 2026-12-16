@@ -26,9 +26,9 @@ const slugify = (s: string) =>
 
 // Settings ------------------------------------------------------------------------
 export async function setSetting(key: string, value: unknown): Promise<Result> {
-  const g = await guard(key === "decks_limit" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" ? "sections" : key === "app_plans" ? "hovapp" : key === "lab" ? "lab" : key === "social" ? "social" : key === "hov_app" || key === "tryon_garments" ? "hovapp" : key === "auth_providers" ? "settings" : "settings");
+  const g = await guard(key === "decks_limit" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" ? "sections" : key === "app_plans" ? "hovapp" : key === "lab" || key === "hold" ? "lab" : key === "social" ? "social" : key === "hov_app" || key === "tryon_garments" ? "hovapp" : key === "auth_providers" ? "settings" : "settings");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "test_mode", "bottom_nav", "lab"];
+  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "test_mode", "bottom_nav", "lab", "hold"];
   if (!allowed.includes(key)) return { ok: false, error: "key" };
   const { error } = await g.supabase.from("site_settings").upsert({ key, value });
   if (error) return { ok: false, error: error.message };
@@ -60,6 +60,7 @@ export type ProductInput = {
   price: number; price_eur: number | null; fabric: string; color: string; condition: string; measurements: string; venus: string[];
   tone: string; note: string; images: string[]; status: string; is_new: boolean; sort: number;
   sale_price?: number | null; sale_price_eur?: number | null; sale_ends_at?: string | null; sale_starts_at?: string | null; sale_label?: string | null;
+  velvet?: boolean; velvet_code?: string | null; velvet_signs?: string[]; velvet_until?: string | null;
 };
 
 export async function saveProduct(p: ProductInput): Promise<Result> {
@@ -93,6 +94,10 @@ export async function saveProduct(p: ProductInput): Promise<Result> {
     sale_ends_at: p.sale_price != null && p.sale_ends_at && !Number.isNaN(Date.parse(p.sale_ends_at)) ? new Date(p.sale_ends_at).toISOString() : null,
     sale_starts_at: p.sale_price != null && p.sale_starts_at && !Number.isNaN(Date.parse(p.sale_starts_at)) ? new Date(p.sale_starts_at).toISOString() : null,
     sale_label: p.sale_price != null ? str(p.sale_label, 40) || null : null,
+    velvet: !!p.velvet,
+    velvet_code: p.velvet ? str(p.velvet_code, 40).toUpperCase().replace(/[^A-Z0-9-]/g, "") || null : null,
+    velvet_signs: p.velvet ? (p.velvet_signs ?? []).filter((s) => /^[a-z]+$/.test(s)).slice(0, 12) : [],
+    velvet_until: p.velvet && p.velvet_until && !Number.isNaN(Date.parse(p.velvet_until)) ? new Date(p.velvet_until).toISOString() : null,
   };
   const q = p.id ? g.supabase.from("products").update(row).eq("id", p.id).select("id").single() : g.supabase.from("products").insert(row).select("id").single();
   const { data, error } = await q;
@@ -473,4 +478,22 @@ export async function saveCustomerNote(userId: string, notes: string, tags: stri
   const { error } = await g.supabase.from("customer_notes").upsert({ user_id: userId, notes: str(notes, 5000), tags: clean, updated_at: new Date().toISOString(), updated_by: g.user.id });
   if (error) return { ok: false, error: error.message };
   return { ok: true };
+}
+
+/** Venus match alerts for one piece: members with that Venus who opted in, and how many were told. */
+export async function venusMatchCount(productId: string): Promise<{ members: number; sent: number } | null> {
+  const g = await guard("products");
+  if (!g.ok) return null;
+  const { data } = await g.supabase.rpc("venus_match_count", { p_product: productId });
+  const row = (data as { members: number; sent: number }[] | null)?.[0];
+  return row ? { members: row.members ?? 0, sent: row.sent ?? 0 } : null;
+}
+
+/** Sends the "Venus match" e-mail (through the hov-mail function) to every opted-in member not told yet. */
+export async function notifyVenusMatches(productId: string): Promise<{ ok: true; sent: number } | { ok: false; error: string }> {
+  const g = await guard("products");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const { data, error } = await g.supabase.rpc("notify_venus_matches", { p_product: productId });
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, sent: Number(data ?? 0) };
 }

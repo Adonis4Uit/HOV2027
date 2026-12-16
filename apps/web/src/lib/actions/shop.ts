@@ -32,7 +32,7 @@ export async function placeOrder(input: {
     const m = error.message;
     const code = /code_([a-z_]+)/.exec(m)?.[1];
     if (code) return { ok: false, error: `code_${code}` };
-    return { ok: false, error: m.includes("unavailable") ? "unavailable" : m.includes("shop_closed") ? "closed" : m.includes("auth") ? "auth" : "generic" };
+    return { ok: false, error: m.includes("held") ? "held" : m.includes("unavailable") ? "unavailable" : m.includes("shop_closed") ? "closed" : m.includes("auth") ? "auth" : "generic" };
   }
   const row = (data as { order_id: string; order_number: number }[])[0]!;
   // Keep the saved address for next time when the profile has none yet.
@@ -78,4 +78,38 @@ export async function myReferral(): Promise<{ enabled: boolean; code?: string; f
   const { data, error } = await supabase.rpc("my_referral_code");
   if (error) return null;
   return data as never;
+}
+
+const HOLD_ERRORS = ["auth_required", "hold_off", "blocked", "unavailable", "already_held", "held", "hold_limit", "hold_again_later"];
+
+/** Cosmic Hold: keeps a 1-of-1 piece aside for the member for a few hours (rules in Admin › Venus Lab). */
+export async function holdPiece(productId: string): Promise<{ ok: true; until: string } | { ok: false; error: string }> {
+  if (!/^[0-9a-f-]{36}$/.test(productId)) return { ok: false, error: "unavailable" };
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("hold_piece", { p_product: productId });
+  if (error) return { ok: false, error: HOLD_ERRORS.find((e) => error.message.includes(e)) ?? "generic" };
+  revalidatePath("/[locale]/shop", "layout");
+  return { ok: true, until: String(data) };
+}
+
+export async function releaseHold(productId: string): Promise<{ ok: boolean }> {
+  if (!/^[0-9a-f-]{36}$/.test(productId)) return { ok: false };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("release_hold", { p_product: productId });
+  revalidatePath("/[locale]/shop", "layout");
+  return { ok: !error };
+}
+
+/** The Velvet Rope: remembers a code the visitor typed (cookie, 90 days). */
+export async function enterVelvetCode(code: string): Promise<{ ok: boolean }> {
+  const { cookies } = await import("next/headers");
+  const { listAllProducts, isRoped } = await import("@/lib/catalog");
+  const c = code.trim().toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 40);
+  if (!c) return { ok: false };
+  const match = (await listAllProducts()).some((p) => isRoped(p) && p.velvetCode?.toUpperCase() === c);
+  if (!match) return { ok: false };
+  const jar = await cookies();
+  const have = (jar.get("hov_velvet")?.value ?? "").split(",").filter(Boolean);
+  jar.set("hov_velvet", [...new Set([...have, c])].slice(-12).join(","), { maxAge: 60 * 60 * 24 * 90, path: "/", sameSite: "lax", httpOnly: true });
+  return { ok: true };
 }

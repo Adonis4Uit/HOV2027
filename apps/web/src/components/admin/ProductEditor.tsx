@@ -3,7 +3,7 @@ import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link, useRouter } from "@/i18n/navigation";
-import { deleteProduct, saveProduct, type ProductInput } from "@/lib/actions/admin";
+import { deleteProduct, notifyVenusMatches, saveProduct, venusMatchCount, type ProductInput } from "@/lib/actions/admin";
 import type { AdminDict } from "@/lib/admin-i18n";
 import { ERAS, SIZES } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
@@ -204,6 +204,7 @@ export function ProductEditor({
         </Card>
 
         <SaleCard p={p} set={set} />
+        <VelvetCard p={p} set={set} />
 
         <Card title={t.sShop}>
           <div className="space-y-5">
@@ -316,6 +317,82 @@ function SaleCard({ p, set }: { p: ProductInput; set: <K extends keyof ProductIn
           </>
         )}
         <p className="text-[11px] leading-relaxed text-black/45 dark:text-white/45">{L.help}</p>
+      </div>
+    </Card>
+  );
+}
+
+const VL = {
+  it: { title: "Velvet Rope e Venus match", on: "Nascosto dietro la Velvet Rope", onHint: "Non appare nello shop: si vede solo su /velvet con il codice o per le Veneri scelte.", code: "Codice di accesso", codePh: "es. SCORPIO-NIGHT", signs: "Visibile da sole per queste Veneri", until: "Diventa pubblico il", untilHint: "Vuoto = resta nascosto finché non lo togli.", alerts: "Avviso Venus match", alertsHint: "Email ai membri con questa Venere che hanno attivato gli avvisi (una sola volta per capo).", members: "iscritti con questa Venere", sent: "già avvisati", send: "Invia avviso", sentOk: "Avvisi inviati", save: "Salva prima il capo e mettilo Disponibile." },
+  en: { title: "Velvet Rope and Venus match", on: "Hidden behind the Velvet Rope", onHint: "Not in the shop: seen only on /velvet with the code or by the chosen Venus signs.", code: "Access code", codePh: "e.g. SCORPIO-NIGHT", signs: "Open by themselves to these Venus signs", until: "Becomes public on", untilHint: "Empty = stays hidden until you switch it off.", alerts: "Venus match alert", alertsHint: "E-mail to members with this Venus who turned alerts on (once per piece).", members: "members with this Venus", sent: "already told", send: "Send the alert", sentOk: "Alerts sent", save: "Save the piece first and make it Available." },
+  pl: { title: "Velvet Rope i Venus match", on: "Ukryte za Velvet Rope", onHint: "Nie ma go w sklepie: widać je tylko na /velvet z kodem albo dla wybranych Wenus.", code: "Kod dostępu", codePh: "np. SCORPIO-NIGHT", signs: "Otwarte same dla tych Wenus", until: "Publiczne od", untilHint: "Puste = ukryte, dopóki go nie wyłączysz.", alerts: "Alert Venus match", alertsHint: "E-mail do członków z tą Wenus, którzy włączyli alerty (raz na rzecz).", members: "członków z tą Wenus", sent: "już powiadomionych", send: "Wyślij alert", sentOk: "Alerty wysłane", save: "Najpierw zapisz rzecz i ustaw Dostępne." },
+};
+
+function VelvetCard({ p, set }: { p: ProductInput; set: <K extends keyof ProductInput>(k: K, v: ProductInput[K]) => void }) {
+  const loc = useLocale();
+  const L = VL[(loc in VL ? loc : "en") as keyof typeof VL];
+  const toast = useToast();
+  const [count, setCount] = useState<{ members: number; sent: number } | null>(null);
+  const [pending, start] = useTransition();
+  useEffect(() => {
+    if (p.id) void venusMatchCount(p.id).then(setCount);
+  }, [p.id]);
+  const toLocal = (iso: string | null | undefined) => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  };
+  const signs = p.velvet_signs ?? [];
+  return (
+    <Card title={L.title} className={cn(p.velvet ? "border-[#6E2340]/40" : "")}>
+      <div className="space-y-5">
+        <label className="flex cursor-pointer items-start justify-between gap-3 text-sm">
+          <span>{L.on}<span className="mt-1 block text-[11px] text-black/45 dark:text-white/45">{L.onHint}</span></span>
+          <input type="checkbox" checked={!!p.velvet} onChange={(e) => set("velvet", e.target.checked)} className="mt-1" />
+        </label>
+        {p.velvet && (
+          <>
+            <Field label={L.code}>
+              <input value={p.velvet_code ?? ""} maxLength={40} placeholder={L.codePh} onChange={(e) => set("velvet_code", e.target.value.toUpperCase() || null)} className={cn(inputClass, "font-mono tracking-widest")} />
+            </Field>
+            <div>
+              <p className="mb-2 text-xs text-black/55 dark:text-white/55">{L.signs}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {SIGNS.map((s: Sign) => (
+                  <button key={s} type="button" onClick={() => set("velvet_signs", signs.includes(s) ? signs.filter((x) => x !== s) : [...signs, s])} className={cn("flex h-9 w-9 items-center justify-center border transition", signs.includes(s) ? "border-[#6E2340] bg-[#6E2340] text-white" : "border-black/15 dark:border-white/15")} title={s}>
+                    <Icon name={ZODIAC_ICONS[s]} className="h-4 w-4" />
+                  </button>
+                ))}
+              </div>
+            </div>
+            <Field label={L.until}>
+              <input type="datetime-local" value={toLocal(p.velvet_until)} onChange={(e) => set("velvet_until", e.target.value ? new Date(e.target.value).toISOString() : null)} className={inputClass} />
+              <p className="mt-1.5 text-[11px] text-black/45 dark:text-white/45">{L.untilHint}</p>
+            </Field>
+          </>
+        )}
+        <div className="border-t border-black/10 pt-4 dark:border-white/10">
+          <p className="text-sm">{L.alerts}</p>
+          <p className="mt-1 text-[11px] text-black/45 dark:text-white/45">{L.alertsHint}</p>
+          {p.id && p.status === "available" ? (
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              {count && <span className="text-xs text-black/55 dark:text-white/55">{count.members} {L.members} · {count.sent} {L.sent}</span>}
+              <button
+                type="button"
+                disabled={pending || !count || count.members - count.sent <= 0}
+                onClick={() => start(async () => {
+                  const r = await notifyVenusMatches(p.id!);
+                  if (r.ok) { toast(`${L.sentOk}: ${r.sent}`); setCount(await venusMatchCount(p.id!)); } else toast(r.error, "error");
+                })}
+                className={btnGhost}
+              >
+                {L.send}
+              </button>
+            </div>
+          ) : (
+            <p className="mt-3 text-xs text-black/45 dark:text-white/45">{L.save}</p>
+          )}
+        </div>
       </div>
     </Card>
   );

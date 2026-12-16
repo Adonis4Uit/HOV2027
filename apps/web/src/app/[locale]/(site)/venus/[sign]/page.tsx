@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { available, forSign } from "@/lib/catalog";
+import { getSettings } from "@/lib/settings";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { getSiteImages, ph } from "@/lib/site-media";
 import { PALETTES } from "@/lib/style";
@@ -63,6 +64,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
   const prev = SIGNS[(i + 11) % 12]!;
   const next = SIGNS[(i + 1) % 12]!;
   const element = ELEMENT_OF[sign];
+  const shopOn = (await getSettings()).shopEnabled;
   const pieces = (await forSign(sign)).slice(0, 12);
   const kin = SIGNS.filter((x) => x !== sign && ELEMENT_OF[x] === element);
   const also = (await available()).filter((p) => !p.venus.includes(sign) && p.venus.some((v) => kin.includes(v))).slice(0, 8);
@@ -89,7 +91,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
     { id: "wardrobe", label: tsp("nav.wardrobe") },
     { id: "palette", label: tsp("nav.palette") },
     { id: "rituals", label: tsp("nav.rituals") },
-    { id: "pieces", label: tsp("nav.pieces") },
+    ...(shopOn ? [{ id: "pieces", label: tsp("nav.pieces") }] : []),
     { id: "oracle", label: tsp("nav.oracle") },
     { id: "affinity", label: tsp("nav.affinity") },
   ];
@@ -214,7 +216,8 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* Pieces: a rail to drag, then the pieces of the same element */}
+      {/* Pieces: a rail to drag, then the pieces of the same element (only while the shop is open) */}
+      {shopOn && (
       <section id="pieces" className="mx-auto max-w-[1440px] scroll-mt-32 px-6 pt-20 md:pt-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -247,6 +250,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
           </div>
         )}
       </section>
+      )}
 
       {/* Oracle card */}
       <section id="oracle" className="mt-24 scroll-mt-32 bg-[#0C0B0D] text-[#EDE6DA]">
