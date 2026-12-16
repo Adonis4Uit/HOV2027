@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DockPreview } from "@/components/admin/DockPreview";
 import { HeaderLookEditor } from "@/components/admin/HeaderLookEditor";
+import { UserMenuEditor } from "@/components/admin/UserMenuEditor";
 import { BottomNavEditor } from "@/components/admin/BottomNavEditor";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { SectionsManager } from "@/components/admin/SectionsManager";
@@ -15,12 +16,12 @@ import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, type L } from "@/lib/si
 
 export const dynamic = "force-dynamic";
 
-const MENUS = ["top", "header", "footer", "bottom", "fan"] as const;
+const MENUS = ["top", "header", "user", "footer", "bottom", "fan"] as const;
 type M = (typeof MENUS)[number];
 const T: Record<string, { title: string; lead: string; tabs: Record<M, string> }> = {
-  it: { title: "Menu", lead: "Tutti i menu del sito in un posto: scegli in alto quale stai modificando. Le stesse impostazioni restano anche in Editor del sito e Sezioni.", tabs: { top: "Menu in alto", header: "Aspetto dell'header", footer: "Footer", bottom: "Barra in basso (telefono)", fan: "Menu a ventaglio" } },
-  en: { title: "Menus", lead: "Every menu of the site in one place: pick above which one you are editing. The same settings also stay in Site editor and Sections.", tabs: { top: "Top menu", header: "Header look", footer: "Footer", bottom: "Bottom bar (phone)", fan: "Fan menu" } },
-  pl: { title: "Menu", lead: "Wszystkie menu strony w jednym miejscu: wybierz u góry, które edytujesz. Te same ustawienia zostają też w Edytorze strony i Sekcjach.", tabs: { top: "Górne menu", header: "Wygląd nagłówka", footer: "Stopka", bottom: "Dolny pasek (telefon)", fan: "Menu wachlarz" } },
+  it: { title: "Menu", lead: "Tutti i menu del sito in un posto: scegli in alto quale stai modificando. Le stesse impostazioni restano anche in Editor del sito e Sezioni.", tabs: { top: "Menu in alto", header: "Aspetto dell'header", user: "Menu utente", footer: "Footer", bottom: "Barra in basso (telefono)", fan: "Menu a ventaglio" } },
+  en: { title: "Menus", lead: "Every menu of the site in one place: pick above which one you are editing. The same settings also stay in Site editor and Sections.", tabs: { top: "Top menu", header: "Header look", user: "Member menu", footer: "Footer", bottom: "Bottom bar (phone)", fan: "Fan menu" } },
+  pl: { title: "Menu", lead: "Wszystkie menu strony w jednym miejscu: wybierz u góry, które edytujesz. Te same ustawienia zostają też w Edytorze strony i Sekcjach.", tabs: { top: "Górne menu", header: "Wygląd nagłówka", user: "Menu użytkownika", footer: "Stopka", bottom: "Dolny pasek (telefon)", fan: "Menu wachlarz" } },
 };
 
 export default async function AdminMenus({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ m?: string }> }) {
@@ -44,6 +45,13 @@ export default async function AdminMenus({ params, searchParams }: { params: Pro
       }
     }
   }
+  const umTexts: Record<string, Record<L, string>> = {};
+  if (m === "user") {
+    for (const l of ["pl", "en", "it"] as L[]) {
+      const ta = await getTranslations({ locale: l, namespace: "AccountMenu" });
+      for (const k of ["admin", "overview", "orders", "profile", "readings", "wishlist", "matrix", "salon", "settings", "logout"]) (umTexts[k] ??= {} as Record<L, string>)[l] = ta(k as Parameters<typeof ta>[0]);
+    }
+  }
   return (
     <>
       <PageHead title={t.title} lead={t.lead} />
@@ -62,6 +70,7 @@ export default async function AdminMenus({ params, searchParams }: { params: Pro
           items={s.nav.flatMap((x) => [x, ...(x.children ?? [])]).filter((x, i, a) => a.findIndex((y) => y.href === x.href) === i).map((x) => ({ href: x.href, label: (x.label as Record<string, string> | undefined)?.[locale] || (x.key ? nav[x.key]?.[locale as L] : "") || x.href }))}
         />
       )}
+      {m === "user" && <UserMenuEditor initial={s.userMenu} locale={locale} texts={umTexts} />}
       {m === "bottom" && (
         <div className="space-y-6">
           <BottomNavEditor initial={s.bottomNav} mode={s.mobileNav} locale={locale} savedLabel={d.common.saved} errorLabel={d.common.error} />

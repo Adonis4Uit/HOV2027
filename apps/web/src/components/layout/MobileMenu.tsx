@@ -8,7 +8,9 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { cn } from "@/lib/cn";
 import { PrefsPanel } from "./PrefsMenu";
 import { openSearch } from "@/components/search/SearchPalette";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { USER_MENU_DEFAULT } from "@/lib/user-menu";
+import { UMLink, umLabel } from "./UserMenuPanel";
 import { useSiteUi } from "@/components/ui/SiteUi";
 import { setMyMobileNav } from "@/lib/actions/account";
 import { useMobileNav } from "./BottomBar";
@@ -38,9 +40,12 @@ export function MobileMenu({
 }) {
   const [open, setOpen] = useState(false);
   const searchLabel = useTranslations("Search")("ph");
-  const { profile } = useAuth();
+  const { user, profile } = useAuth();
+  const tm = useTranslations("AccountMenu");
+  const locale = useLocale();
   const staff = !!profile && profile.role !== "customer";
-  const { hovApp } = useSiteUi();
+  const { hovApp, userMenu } = useSiteUi();
+  const um = userMenu ?? USER_MENU_DEFAULT;
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
 
@@ -119,10 +124,15 @@ export function MobileMenu({
             </nav>
 
             <div className="flex flex-col gap-3 px-6 pt-8">
-              {staff && (
-                <Link href="/admin" onClick={() => setOpen(false)} className="mb-2 flex items-center gap-3 bg-ink px-4 py-3 text-[11px] tracking-[0.24em] text-bg uppercase">
-                  <Icon name="shield" className="h-4 w-4 text-[#C6A15B]" /> Admin · Studio
-                </Link>
+              {user && (
+                <div className="hov-um-m flex flex-col gap-2">
+                  {staff && um.admin.visible && um.admin.mobile && (
+                    <UMLink it={{ icon: "shield" }} style={um.admin.style} label={umLabel({ key: "admin", label: um.admin.label }, locale, (k) => tm(k as Parameters<typeof tm>[0]))} href="/admin" onClick={() => setOpen(false)} />
+                  )}
+                  {um.items.filter((it) => it.visible && it.mobile && (!it.staff || staff) && (!it.hovapp || hovApp?.account)).map((it) => (
+                    <UMLink key={it.id} it={it} style={it.style} label={umLabel(it, locale, (k) => tm(k as Parameters<typeof tm>[0]))} href={it.href} onClick={() => setOpen(false)} />
+                  ))}
+                </div>
               )}
               {hovApp?.menu && (
                 <Link href="/hovapp" onClick={() => setOpen(false)} className="flex items-center justify-between gap-3 rounded-full border border-gold/50 bg-gold/10 px-4 py-3 text-[11px] tracking-[0.24em] uppercase">

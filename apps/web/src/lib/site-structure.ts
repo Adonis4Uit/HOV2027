@@ -19,7 +19,9 @@ export const NAV_DEFAULT: NavItem[] = [
   { href: "/drops", key: "drops", icon: "drops", visible: true, shopOnly: true },
   { href: "/atelier", key: "atelier", icon: "atelier", visible: true },
   { href: "/journal", key: "journal", icon: "journal", visible: true },
-  { href: "/social", key: "social", icon: "social", visible: true },
+  { href: "/social", key: "social", icon: "social", visible: true, children: [
+    { href: "/salon", key: "salon", icon: "users", visible: true },
+  ] },
 ];
 
 export const NAV_EXTRA_DEFAULT: NavItem[] = [

@@ -1,4 +1,5 @@
 import { HEADER_DEFAULT, normalizeHeader, type HeaderStyle } from "./header-style";
+import { normalizeUserMenu, USER_MENU_DEFAULT, type UserMenu } from "./user-menu";
 import { NOTICE_DEFAULT, normalizeNotices, type NoticeConfig } from "@/lib/notices";
 import { normalizeTheme, THEME_DEFAULT, type SiteTheme } from "@/lib/site-themes";
 import { TAB_SETS, type TabSet } from "@/components/icons/TabIcons";
@@ -102,6 +103,7 @@ export type SiteSettings = {
   floatDock: FloatDock;
   /** Look of the site header (Admin › Menus › Header look). */
   headerStyle: HeaderStyle;
+  userMenu: UserMenu;
   appPlans: AppPlans;
   hovApp: HovAppSettings;
   lab: LabSettings;
@@ -145,6 +147,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   decksLimit: 3,
   floatDock: DOCK_DEFAULT,
   headerStyle: HEADER_DEFAULT,
+  userMenu: USER_MENU_DEFAULT,
   appPlans: APP_PLANS_DEFAULT,
   hovApp: HOV_APP_DEFAULT,
   lab: LAB_DEFAULT,
@@ -185,6 +188,7 @@ export async function getSettings(): Promise<SiteSettings> {
       maintenance: { ...((m.maintenance as Maintenance) ?? {}), enabled: (m.maintenance as Maintenance | undefined)?.enabled === true },
       floatDock: normalizeDock(m.float_dock),
       headerStyle: normalizeHeader(m.header_style),
+      userMenu: normalizeUserMenu(m.user_menu),
       appPlans: normalizeAppPlans(m.app_plans),
       hovApp: normalizeHovApp(m.hov_app),
       lab: normalizeLab(m.lab),

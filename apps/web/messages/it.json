@@ -1494,7 +1494,8 @@
     "wishlist": "Preferiti",
     "matrix": "La mia Matrice",
     "settings": "Impostazioni",
-    "logout": "Esci"
+    "logout": "Esci",
+    "salon": "Salon · community"
   },
   "Roles": {
     "customer": "Venus User",
