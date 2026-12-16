@@ -2,7 +2,7 @@
 import { NumInput } from "@/components/ui/NumInput";
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { setSimulation } from "@/components/hovapp/useAppAccount";
+import { reloadSimulation, setSimulation } from "@/components/hovapp/useAppAccount";
 import { CityField, type CityOption } from "@/components/calculator/CityField";
 import { SimCheckout, type SimMethod, type SimOutcome, type SimResult } from "@/components/sim/SimCheckout";
 import { cn } from "@/lib/cn";
@@ -124,6 +124,15 @@ const T = {
   eForbidden: { pl: "Tylko administrator może tworzyć konta testowe.", en: "Only an administrator can create test accounts.", it: "Solo un amministratore può creare account di prova." },
   eAuth: { pl: "Sesja wygasła: zaloguj się ponownie.", en: "The session has expired: sign in again.", it: "La sessione è scaduta: accedi di nuovo." },
   eOther: { pl: "Nie udało się utworzyć konta", en: "The account could not be created", it: "Non sono riuscito a creare l'account" },
+  edit: { pl: "Edytuj", en: "Edit", it: "Modifica" },
+  editTitle: { pl: "Edycja konta testowego", en: "Edit the test account", it: "Modifica l'account di prova" },
+  editNote: { pl: "Zmieni się tylko to, co wpiszesz; puste pole zostaje jak jest. Dni Premium: 0 = bez Premium.", en: "Only what you type changes; an empty field stays as it is. Premium days: 0 = no Premium.", it: "Cambia solo quello che scrivi; un campo vuoto resta com'è. Giorni Premium: 0 = senza Premium." },
+  newEmail: { pl: "Nowy e-mail", en: "New e-mail", it: "Nuova email" },
+  newPassword: { pl: "Nowe hasło", en: "New password", it: "Nuova password" },
+  newHandle: { pl: "Nazwa użytkownika («-» usuwa)", en: "Username («-» removes it)", it: "Nome utente («-» lo toglie)" },
+  saveEdit: { pl: "Zapisz zmiany", en: "Save changes", it: "Salva le modifiche" },
+  cancel: { pl: "Anuluj", en: "Cancel", it: "Annulla" },
+  eHandle: { pl: "Ta nazwa użytkownika jest zajęta.", en: "That username is taken.", it: "Questo nome utente è già preso." },
   realPresets: { pl: "Gotowe profile", en: "Ready profiles", it: "Profili pronti" },
   has: { pl: "Co ma", en: "What it has", it: "Cosa ha" },
   hMoney: { pl: "Pieniądze", en: "Money", it: "Soldi" },
@@ -265,6 +274,58 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
   const [link, setLink] = useState<{ id: string; url: string } | null>(null);
   const lastErrRef = useRef("");
   const [createErr, setCreateErr] = useState("");
+  // Editing a test account (real) or a simulated profile: only the fields typed change.
+  type Ed = { kind: "t" | "p"; id: string; f: Record<string, string>; b: Record<string, boolean>; err?: string };
+  const [ed, setEd] = useState<Ed | null>(null);
+  const edNum = (v: string | undefined) => (v === undefined || v.trim() === "" ? undefined : Math.max(0, Number(v) || 0));
+  const saveEd = async () => {
+    if (!ed) return;
+    const f = ed.f;
+    if (ed.kind === "p") {
+      const { error } = await sb.rpc("app_persona_edit", { p_persona: ed.id, p_name: f.name || null, p_note: f.note ?? null, p_credits: edNum(f.credits) ?? null, p_days: edNum(f.days) ?? null, p_pln: edNum(f.pln) ?? null, p_eur: edNum(f.eur) ?? null });
+      if (error) return setEd({ ...ed, err: error.message });
+      setEd(null); toast("✓", "ok"); void loadPeople(); reloadSimulation();
+      return;
+    }
+    if (f.email?.trim() && (user?.email ?? "").toLowerCase() === f.email.trim().toLowerCase()) return setEd({ ...ed, err: T.eMine[L] });
+    lastErrRef.current = "";
+    setBusy("edit");
+    const r = await call({ action: "update", user: ed.id, name: f.name?.trim() || undefined, label: f.label ?? undefined, email: f.email?.trim() || undefined, password: f.password || undefined, handle: f.handle?.trim() || undefined, credits: edNum(f.credits), premiumDays: edNum(f.days), pln: edNum(f.pln), eur: edNum(f.eur), site: ed.b.site, app: ed.b.app, simulate: ed.b.simulate, community: "community" in ed.b ? ed.b.community : undefined });
+    setBusy("");
+    if (!r?.ok) return setEd({ ...ed, err: lastErrRef.current === "handle" ? T.eHandle[L] : errText(lastErrRef.current || "update") });
+    setEd(null); toast("✓", "ok"); void loadTesters();
+  };
+  const edForm = () => ed && (
+    <div className="mt-3 rounded-lg border border-[#B08D57]/40 bg-[#B08D57]/[0.06] p-4 text-sm">
+      <p className="font-medium">{T.editTitle[L]}</p>
+      <p className="mt-1 text-xs text-black/50 dark:text-white/50">{T.editNote[L]}</p>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        {([
+          ["name", T.name[L], "text"],
+          ...(ed.kind === "t" ? [["label", T.label[L], "text"], ["email", T.newEmail[L], "email"], ["password", T.newPassword[L], "text"], ["handle", T.newHandle[L], "text"]] : [["note", T.note[L], "text"]]),
+          ["credits", T.credits[L], "number"], ["days", T.premiumDays[L], "number"], ["pln", T.pln[L], "number"], ["eur", T.eur[L], "number"],
+        ] as [string, string, string][]).map(([k, label, type]) => (
+          <Field key={k} label={label}>
+            {type === "number"
+              ? <NumInput type="number" min={0} inputMode="decimal" className={inputClass} value={ed.f[k] ?? ""} onChange={(e) => setEd({ ...ed, err: "", f: { ...ed.f, [k]: e.target.value } })} />
+              : <input type={type} className={inputClass} value={ed.f[k] ?? ""} autoComplete="off" onChange={(e) => setEd({ ...ed, err: "", f: { ...ed.f, [k]: e.target.value } })} />}
+          </Field>
+        ))}
+      </div>
+      {ed.kind === "t" && (
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          {(["site", "app", "simulate", "community"] as const).map((k) => (
+            <label key={k} className="flex items-center gap-2"><input type="checkbox" className="h-4 w-4 accent-[#B08D57]" checked={!!ed.b[k]} onChange={(e) => setEd({ ...ed, b: { ...ed.b, [k]: e.target.checked } })} />{k === "site" ? T.site[L] : k === "app" ? T.app[L] : k === "simulate" ? T.simOn[L] : T.community[L]}</label>
+          ))}
+        </div>
+      )}
+      {ed.err && <p role="alert" className="mt-3 rounded-md bg-red-500/10 px-3 py-2 text-sm text-red-800 dark:text-red-200">{ed.err}</p>}
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" className={btnPrimary} disabled={busy === "edit"} onClick={() => void saveEd()}>{busy === "edit" ? "…" : T.saveEdit[L]}</button>
+        <button type="button" className={btnGhost} onClick={() => setEd(null)}>{T.cancel[L]}</button>
+      </div>
+    </div>
+  );
   const errText = (m: string) => (m === "exists" ? T.eExists[L] : m === "email" ? T.eEmail[L] : m === "forbidden" ? T.eForbidden[L] : m === "auth" ? T.eAuth[L] : `${T.eOther[L]}: ${m}`);
   // The inbox that receives the e-mails of test accounts made with "Your inbox": set here, seen only by this admin.
   const { user } = useAuth();
@@ -416,9 +477,11 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <button type="button" className={cn(btnPrimary, "h-9 text-xs")} onClick={() => pickSim(simId === p.id ? null : p.id)}>{simId === p.id ? T.stop[L] : T.use[L]}</button>
+                  <button type="button" className={small} onClick={() => setEd(ed?.id === p.id ? null : { kind: "p", id: p.id, f: { name: p.name, note: p.note ?? "", credits: String(p.credits), days: "", pln: String(Number(p.pln ?? 0)), eur: String(Number(p.eur ?? 0)) }, b: {} })}>✎ {T.edit[L]}</button>
                   <a href={`/${loc}/hovapp`} target="_blank" rel="noopener" onClick={() => pickSim(p.id)} className={small + " inline-flex items-center"}>↗ HOV APP</a>
                 </div>
               </div>
+              {ed?.kind === "p" && ed.id === p.id && edForm()}
               <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
                 <NumInput type="number" min={0} aria-label="PLN" className={cn(inputClass, "h-9 w-28")} value={(pw[p.id] ?? { pln: Number(p.pln), eur: Number(p.eur) }).pln} onChange={(e) => setPw({ ...pw, [p.id]: { ...(pw[p.id] ?? { pln: Number(p.pln), eur: Number(p.eur) }), pln: Number(e.target.value) } })} /><span>zł</span>
                 <NumInput type="number" min={0} aria-label="EUR" className={cn(inputClass, "h-9 w-28")} value={(pw[p.id] ?? { pln: Number(p.pln), eur: Number(p.eur) }).eur} onChange={(e) => setPw({ ...pw, [p.id]: { ...(pw[p.id] ?? { pln: Number(p.pln), eur: Number(p.eur) }), eur: Number(e.target.value) } })} /><span>€</span>
@@ -555,12 +618,14 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
                     <div className="flex flex-wrap gap-2">
                       <button type="button" className={cn(btnPrimary, "h-9 text-xs")} disabled={!!busy} onClick={async () => { setBusy(t.id); const r = await enterAs(t.id, t.name || t.email, `/${loc}/account`); setBusy(""); if (r !== "ok") toast(r, "error"); }}>{T.enterSite[L]}</button>
                       {t.app && <button type="button" className={small} disabled={!!busy} onClick={async () => { setBusy(t.id); const r = await enterAs(t.id, t.name || t.email, `/${loc}/hovapp`); setBusy(""); if (r !== "ok") toast(r, "error"); }}>{T.enterApp[L]}</button>}
+                      <button type="button" className={small} onClick={() => setEd(ed?.id === t.id ? null : { kind: "t", id: t.id, f: { name: t.name ?? "", label: t.label ?? "", credits: String(t.credits), days: "", pln: String(Number(t.pln)), eur: String(Number(t.eur)) }, b: { site: t.site, app: t.app, simulate: t.simulate } })}>✎ {T.edit[L]}</button>
                       <button type="button" className={small} disabled={!!busy} onClick={async () => { setBusy(t.id); const r = await call({ action: "link", user: t.id, next: "/account" }); setBusy(""); if (r?.url) setLink({ id: t.id, url: r.url }); }}>{T.link[L]}</button>
                       <button type="button" className={small} disabled={!!busy} onClick={async () => { const r = await call({ action: "password", user: t.id }); if (r?.password) setMade({ email: t.email, password: r.password }); }}>{T.newPass[L]}</button>
                       <button type="button" className={cn(btnDanger, "h-9 text-xs")} onClick={async () => { if (confirm !== t.id) { setConfirm(t.id); return toast(T.sure[L], "ok"); } setConfirm(""); const r = await call({ action: "delete", user: t.id }); if (r?.ok) void loadTesters(); }}>{confirm === t.id ? T.sure[L] : T.del[L]}</button>
                     </div>
                   )}
                 </div>
+                {ed?.kind === "t" && ed.id === t.id && edForm()}
                 <div className="mt-3 text-xs">
                   <p className="mb-1.5 text-black/55 dark:text-white/55">{T.wallet[L]}</p>
                   <div className="grid grid-cols-2 gap-2">

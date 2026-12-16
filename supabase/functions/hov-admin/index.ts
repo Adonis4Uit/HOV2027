@@ -2,7 +2,8 @@
 // Only signed-in administrators. Creates and manages TEST accounts ("puppets") through the official
 // Auth Admin API: they are real accounts (visible like everybody else) flagged in `testers` (puppet = true),
 // with play money in `test_wallets` and, if wanted, app credits / Premium.
-// Actions: create | link (sign-in link for a puppet) | password | delete (puppets only).
+// Actions: create | update (edit a puppet: name, e-mail, password, label, flags, username, credits, Premium,
+// wallet) | link (sign-in link for a puppet) | password | delete (puppets only).
 // create accepts: name, handle (community username), community (visible in the community), emailMode
 // (mine = the admin's own inbox with a +tag | fake = invented address @test.houseofvenus.pl, no e-mails are sent |
 // custom = the typed address), password (empty = generated), locale, pln, eur, credits, premiumDays, site, app,
@@ -122,6 +123,59 @@ Deno.serve(async (req) => {
       const { error } = await db.auth.admin.updateUserById(id, { password: pass });
       if (error) return json({ error: error.message }, 400);
       return json({ ok: true, password: pass });
+    }
+    if (body.action === "update") {
+      // Only the fields sent change; an empty value leaves the field as it is.
+      const name = typeof body.name === "string" ? body.name.trim().slice(0, 60) : "";
+      const locale = ["pl", "en", "it"].includes(String(body.locale)) ? String(body.locale) : null;
+      const attrs: Record<string, unknown> = {};
+      const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+      if (email) {
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "email" }, 400);
+        attrs.email = email;
+        attrs.email_confirm = true;
+      }
+      if (typeof body.password === "string" && body.password.length >= 8) attrs.password = body.password;
+      if (name) attrs.user_metadata = { full_name: name, ...(locale ? { locale } : {}) };
+      if (Object.keys(attrs).length) {
+        const { error } = await db.auth.admin.updateUserById(id, attrs);
+        if (error) return json({ error: error.message.includes("registered") || error.message.includes("exists") ? "exists" : error.message }, 400);
+      }
+      if (email) await db.from("profiles").update({ email }).eq("id", id);
+      if (name || locale) await db.from("profiles").update({ ...(name ? { full_name: name } : {}), ...(locale ? { locale } : {}) }).eq("id", id);
+      const flags: Record<string, unknown> = {};
+      for (const k of ["site", "app", "simulate"]) if (typeof body[k] === "boolean") flags[k] = body[k];
+      if (typeof body.label === "string") flags.label = body.label.trim().slice(0, 60) || null;
+      if (Object.keys(flags).length) await db.from("testers").update(flags).eq("user_id", id);
+      if (body.pln !== undefined || body.eur !== undefined) {
+        const { data: w } = await db.from("test_wallets").select("pln, eur").eq("user_id", id).maybeSingle();
+        await db.from("test_wallets").upsert({ user_id: id, pln: body.pln !== undefined ? num(body.pln, 10_000_000) : Number(w?.pln ?? 0), eur: body.eur !== undefined ? num(body.eur, 10_000_000) : Number(w?.eur ?? 0), updated_at: new Date().toISOString() });
+      }
+      const app: Record<string, unknown> = {};
+      if (body.credits !== undefined) app.credits = num(body.credits, 1_000_000);
+      if (body.premiumDays !== undefined) { const d = num(body.premiumDays, 3660); app.premium_until = d ? new Date(Date.now() + d * 86400000).toISOString() : null; }
+      if (name) app.display_name = name;
+      if (email) app.email = email;
+      if (Object.keys(app).length) {
+        const { data: ap } = await db.from("app_profiles").select("id").eq("id", id).maybeSingle();
+        if (ap) await db.from("app_profiles").update(app).eq("id", id);
+        else if ((body.credits !== undefined || body.premiumDays !== undefined) && body.app !== false) {
+          const { data: u } = await db.auth.admin.getUserById(id);
+          await db.from("app_profiles").insert({ id, email: u.user?.email ?? email, display_name: name || u.user?.user_metadata?.full_name || "Test", locale: locale ?? "pl", origin: "web", credits: 0, ...app });
+        }
+      }
+      // Username in the community (empty = unchanged; "-" removes it).
+      let handle: string | undefined;
+      if (body.handle === "-") { await db.from("community_profiles").delete().eq("id", id); handle = ""; }
+      else if (handleOf(body.handle)) {
+        handle = handleOf(body.handle);
+        const { data: cp } = await db.from("community_profiles").select("id").eq("id", id).maybeSingle();
+        const { error: he } = cp
+          ? await db.from("community_profiles").update({ handle, ...(name ? { display_name: name } : {}), ...(typeof body.community === "boolean" ? { visible: body.community } : {}) }).eq("id", id)
+          : await db.from("community_profiles").insert({ id, handle, display_name: name || "Test", visible: body.community === true });
+        if (he) return json({ error: String(he.message).includes("duplicate") ? "handle" : he.message }, 400);
+      } else if (typeof body.community === "boolean") await db.from("community_profiles").update({ visible: body.community }).eq("id", id);
+      return json({ ok: true, handle });
     }
     if (body.action === "delete") {
       const { error } = await db.auth.admin.deleteUser(id);
