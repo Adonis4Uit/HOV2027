@@ -1,9 +1,9 @@
 "use client";
 import { TestReturn } from "@/components/admin/TestReturn";
 import { useTranslations } from "next-intl";
-import { Icon, type IconName } from "@/components/icons/Icon";
+import { type IconName } from "@/components/icons/Icon";
+import { AppTile } from "../AppTile";
 import { useFeature } from "@/components/ui/SiteUi";
-import { Link } from "@/i18n/navigation";
 import { AppReadingOptions } from "./AppSystem";
 import type { FeatureKey } from "@/lib/features";
 
@@ -32,23 +32,7 @@ function TileCard({ x }: { x: Tile }) {
   const on = useFeature(x.feature);
   const studioAlt = useFeature("wallpaper");
   if (!READY.has(x.key) || (!on && !(x.key === "studio" && studioAlt))) return null;
-  return (
-    <Link
-      href={x.href}
-      className="app-tile group relative flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 transition-[border-color,transform] duration-300 hover:border-[color:var(--app-gold)]/55 active:scale-[0.985] sm:p-4"
-    >
-      <span className="flex items-start justify-between gap-2">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[color:var(--app-gold)]/12 text-[color:var(--app-glow)] ring-1 ring-[color:var(--app-gold)]/25 ring-inset">
-          <Icon name={x.icon} className="h-[18px] w-[18px]" />
-        </span>
-        <span aria-hidden className="mt-1 flex h-6 w-6 items-center justify-center rounded-full text-[color:var(--app-ink)]/40 transition-colors group-hover:text-[color:var(--app-glow)]">
-          <Icon name={x.site ? "external" : "arrow"} className="h-3.5 w-3.5" />
-        </span>
-      </span>
-      <span className="mt-3 line-clamp-2 min-h-[2.3em] font-display text-[clamp(0.9rem,3.7vw,1.08rem)] leading-[1.15] break-words text-balance">{t(`${x.key}.t`)}</span>
-      <span className="mt-1.5 line-clamp-2 min-h-[2.7em] text-[11.5px] leading-[1.35] text-[color:var(--app-ink)]/58 sm:text-xs">{t(`${x.key}.s`)}</span>
-    </Link>
-  );
+  return <AppTile href={x.href} icon={x.icon} title={t(`${x.key}.t`)} text={t(`${x.key}.s`)} external={x.site} />;
 }
 
 /** HOV APP › More: every extra of the house in one grid, plus reading options and the offline copy. */

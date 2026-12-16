@@ -3,6 +3,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { Fragment, useEffect, useState } from "react";
 import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { AppTile } from "./AppTile";
 import { Icon, ZODIAC_ICONS, type IconName } from "@/components/icons/Icon";
 import { MoonGlyph } from "@/components/sky/MoonGlyph";
 import { Link } from "@/i18n/navigation";
@@ -183,14 +184,9 @@ export function TodayView({ sky }: { sky: TodaySky }) {
     tools: (
       <>
 {/* Tools */}
-      <section className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <section className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
         {([["/hovapp/oracle#tarot", "tarot", "tarot"], ["/hovapp/oracle#matrix", "matrix", "matrix"], ["/hovapp/oracle#numbers", "numbers", "numerology"], ["/hovapp/venus", "compat", "heart"], ["/hovapp/scanner", "scanner", "eye"], ["/hovapp/me#readings", "readings", "reading"]] as [string, string, IconName][]).map(([href, k, icon], i) => (
-          <Link key={k} href={href} className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-all duration-500 hover:-translate-y-0.5 hover:border-[color:var(--app-gold)]/60" style={{ animation: `hov-app-in .6s ${i * 60}ms both` }}>
-            <span aria-hidden className="absolute -top-8 -right-8 h-24 w-24 rounded-full bg-[radial-gradient(circle,rgb(var(--app-halo)/.35),transparent_65%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-            <Icon name={icon} className="h-6 w-6 text-[color:var(--app-glow)]" />
-            <p className="mt-3 font-display text-lg leading-tight">{t(`tools.${k}.title`)}</p>
-            <p className="mt-1 text-[11px] text-[color:var(--app-ink)]/55">{t(`tools.${k}.text`)}</p>
-          </Link>
+          <AppTile key={k} href={href} icon={icon} title={t(`tools.${k}.title`)} text={t(`tools.${k}.text`)} style={{ animation: `hov-app-in .6s ${i * 60}ms both` }} />
         ))}
       </section>
 </>
