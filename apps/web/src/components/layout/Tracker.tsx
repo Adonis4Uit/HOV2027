@@ -16,7 +16,6 @@ export function Tracker({ locale }: { locale: string }) {
     const full = `/${locale}${path === "/" ? "" : path}`;
     if (last.current === full) return;
     const first = !last.current;
-    last.current = full;
     let isNew = false;
     try {
       const day = new Date().toISOString().slice(0, 10);
@@ -31,7 +30,9 @@ export function Tracker({ locale }: { locale: string }) {
     const dev = standalone ? "app" : w < 600 ? "phone" : w < 1024 && navigator.maxTouchPoints > 0 ? "tablet" : "desktop";
     const ref = first ? document.referrer : "";
     const t = setTimeout(() => {
-      void supabaseBrowser().rpc("track_hit", { p_path: full, p_ref: ref, p_dev: dev, p_lang: locale, p_new: isNew });
+      last.current = full;
+      // A Supabase query is lazy: it is sent only when awaited or then-ed.
+      supabaseBrowser().rpc("track_hit", { p_path: full, p_ref: ref, p_dev: dev, p_lang: locale, p_new: isNew }).then(() => {}, () => {});
     }, 1200);
     return () => clearTimeout(t);
   }, [path, locale]);

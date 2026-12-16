@@ -35,7 +35,7 @@ export function useMeasures() {
   const save = useCallback((next: Measures) => {
     const clean = cleanMeasures(next);
     saveMeasures(clean);
-    if (user) void supabaseBrowser().from("profiles").update({ measures: clean } as never).eq("id", user.id);
+    if (user) void supabaseBrowser().from("profiles").update({ measures: clean } as never).eq("id", user.id).then(() => {}, () => {});
   }, [user]);
   return { m, save };
 }

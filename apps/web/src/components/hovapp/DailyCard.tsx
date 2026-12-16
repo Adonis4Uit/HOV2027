@@ -29,7 +29,7 @@ export function DailyCard({ seed }: { seed: string }) {
       localStorage.setItem("hov.app.daily", `${today}|${seed}`);
     } catch { /* storage blocked */ }
     // Signed in: the day's card is kept in the app's own diary.
-    if (user) void supabaseBrowser().from("app_daily_cards").upsert({ user_id: user.id, day: today, card: (Math.abs(h) % 22) + 1 }, { onConflict: "user_id,day", ignoreDuplicates: true });
+    if (user) void supabaseBrowser().from("app_daily_cards").upsert({ user_id: user.id, day: today, card: (Math.abs(h) % 22) + 1 }, { onConflict: "user_id,day", ignoreDuplicates: true }).then(() => {}, () => {});
   };
   return (
     <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur">

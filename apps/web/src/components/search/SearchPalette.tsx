@@ -99,7 +99,7 @@ export function SearchPalette() {
       try {
         localStorage.setItem(RECENT, JSON.stringify(next));
       } catch { /* storage blocked */ }
-      void supabaseBrowser().rpc("track_search", { p_q: q.trim() });
+      supabaseBrowser().rpc("track_search", { p_q: q.trim() }).then(() => {}, () => {});
     }
     setOpen(false);
     setQ("");
