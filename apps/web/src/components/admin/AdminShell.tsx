@@ -28,6 +28,7 @@ const ICONS: Record<string, IconName> = {
   community: "users",
   guides: "journal",
   hovapp: "venus",
+  ai: "eye",
   lab: "star",
   extras: "gift",
   pages: "reading",

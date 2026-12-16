@@ -1882,15 +1882,15 @@
   },
   "Scanner": {
     "metaTitle": "Clothes scanner",
-    "heroKicker": "Beta · in your browser",
+    "heroKicker": "Beta · with AI",
     "heroTitle1": "Scan a piece,",
     "heroTitle2": "meet its Venus.",
     "heroLead": "Photograph a garment you love: we read its colours and tell you which Venus it speaks to, with pieces from the house that match.",
     "kicker": "Clothes scanner",
     "title": "Which Venus is it?",
-    "lead": "Fill the frame with the fabric, in daylight. The photo stays on your device: nothing is uploaded.",
+    "lead": "Fill the frame with the fabric, in daylight. An AI reads the photo to find the piece's true colours: it is not kept.",
     "drop": "Drop a photo or tap",
-    "privacy": "The photo never leaves your device",
+    "privacy": "The photo is not kept",
     "choose": "Take or choose a photo",
     "another": "Scan another",
     "scanning": "Reading the colours…",
@@ -1908,6 +1908,17 @@
       "earth": "earth",
       "air": "air",
       "water": "water"
+    },
+    "notGarment": "There is no garment in this photo: these are the colours of the whole picture.",
+    "aiTitle": "What the AI sees",
+    "pairs": "Wear it with",
+    "care": "Care",
+    "f": {
+      "material": "Material",
+      "pattern": "Pattern",
+      "style": "Style",
+      "era": "Era",
+      "fit": "Fit"
     }
   },
   "Dossier": {
@@ -3502,7 +3513,7 @@
     "scanner": {
       "kicker": "Scanners",
       "title": "Read what you wear",
-      "lead": "Photograph a piece: its colours tell you which Venus it speaks to. Nothing leaves your phone.",
+      "lead": "Photograph a piece: its colours tell you which Venus it speaks to. An AI reads the photo; it is not kept.",
       "soon": "Coming soon",
       "self": {
         "title": "Scan yourself",
@@ -3516,7 +3527,7 @@
       },
       "chooseTitle": "What shall we scan?",
       "chooseLead": "Yourself, to find the colours and lines that are yours. Or a piece from your wardrobe, to hear which Venus it speaks to.",
-      "privacy": "Every scan is read on your phone. No picture is sent or stored.",
+      "privacy": "Every scan is read on your phone and completed by an AI. No picture is kept.",
       "wardrobe": {
         "kicker": "Wardrobe scanner",
         "title": "Scan your wardrobe",
@@ -3934,7 +3945,7 @@
           "c": "Keep still for three seconds: it shoots by itself"
         },
         "start": "Start the scan",
-        "private": "Everything is read on your phone: the photo is never sent."
+        "private": "Your phone reads the photo and an AI checks it more closely: it is not saved anywhere."
       },
       "live": {
         "loading": "Preparing the scanner…",
@@ -4214,6 +4225,12 @@
         "continue": "Continue",
         "see": "See it again",
         "delete": "Delete"
+      },
+      "ai": {
+        "busy": "The AI is checking the colours of your photo…",
+        "done": "Colours checked by the AI · {n}% sure",
+        "issues": "About the photo",
+        "weak": "The AI was not sure about this photo (light, filter or make-up): the phone's reading is kept. Try in daylight."
       }
     },
     "extras": {
@@ -4273,7 +4290,20 @@
         "closest": "closest in your palette",
         "yesTip": "This shade is in your palette: wear it near your face.",
         "maybeTip": "Keep it away from your face, or add a scarf in a palette colour.",
-        "noTip": "This colour dulls your skin: choose it for trousers or shoes."
+        "noTip": "This colour dulls your skin: choose it for trousers or shoes.",
+        "aiBusy": "The AI is looking closely at the piece…",
+        "aiTitle": "What the AI sees",
+        "notGarment": "There is no garment in this photo. Photograph one piece, on a plain background.",
+        "pairs": "Wear it with",
+        "care": "Care",
+        "f": {
+          "type": "Piece",
+          "material": "Material",
+          "pattern": "Pattern",
+          "style": "Style",
+          "era": "Era",
+          "fit": "Fit"
+        }
       },
       "shop": {
         "title": "Your palette in the shop",

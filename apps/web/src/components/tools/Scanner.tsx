@@ -1,12 +1,13 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
 import { PALETTES } from "@/lib/style";
+import { askVision, toDataUrl, type VisionGarment } from "@/lib/vision";
 import { Matches, type ToolProducts } from "./ToolsShared";
 
 type RGB = [number, number, number];
@@ -63,10 +64,15 @@ function scoreSigns(colors: RGB[], share: number[]): Sign[] {
 
 /**
  * Clothes scanner: a photo of a garment → its palette, the Venus signs it speaks to, a mood
- * (light/dark, soft/vivid) and pieces from the shop. Everything runs in the browser; the photo is not uploaded.
+ * (light/dark, soft/vivid) and pieces from the shop. The colours are read on the phone and, when the AI is on
+ * (Admin › HOV APP › AI vision), by an AI that sees the piece and not the background; the photo is never stored.
  */
 export function Scanner({ data, names, archetypes }: { data: ToolProducts; names: Record<string, string>; archetypes: Record<string, string> }) {
   const t = useTranslations("Scanner");
+  const locale = useLocale();
+  const run = useRef(0);
+  const [ai, setAi] = useState<{ data: VisionGarment; model: string } | null>(null);
+  const [notGarment, setNotGarment] = useState(false);
   const file = useRef<HTMLInputElement>(null);
   const [src, setSrc] = useState<string | null>(null);
   const [phase, setPhase] = useState<"idle" | "scanning" | "done">("idle");
@@ -78,15 +84,32 @@ export function Scanner({ data, names, archetypes }: { data: ToolProducts; names
     setSrc(url);
     setRes(null);
     setPhase("scanning");
+    setAi(null);
+    setNotGarment(false);
+    const id = ++run.current;
     const img = new Image();
-    img.onload = () => {
-      const p = palette(img);
+    img.onload = async () => {
+      const t0 = Date.now();
+      const local = palette(img);
+      const r = await askVision<VisionGarment>("garment", toDataUrl(img), locale, { use: "wardrobe", timeoutMs: 45_000 });
+      if (id !== run.current) return;
+      let p = local;
+      if (r.ok && r.data.is_garment && r.data.colors?.length) {
+        // The AI's colours are the piece's own: they replace the k-means guess, with mood from them.
+        const colors = r.data.colors.map((x) => fromHex(x.hex));
+        const share = r.data.colors.map((x) => x.share || 1 / colors.length);
+        const light = colors.reduce((a, c, i) => a + share[i]! * ((Math.max(...c) + Math.min(...c)) / 510), 0);
+        const sat = colors.reduce((a, c, i) => a + share[i]! * (Math.max(...c) ? (Math.max(...c) - Math.min(...c)) / Math.max(...c) : 0), 0);
+        p = { colors, share, light, sat };
+        setAi({ data: r.data, model: r.model });
+      } else if (r.ok && !r.data.is_garment) setNotGarment(true);
       const signs = scoreSigns(p.colors, p.share).slice(0, 3);
-      // Let the scan line run a little: the analysis itself is instant.
-      setTimeout(() => {
+      // Let the scan line run a little even when the reading is instant.
+      window.setTimeout(() => {
+        if (id !== run.current) return;
         setRes({ ...p, signs });
         setPhase("done");
-      }, 2200);
+      }, Math.max(0, 2200 - (Date.now() - t0)));
     };
     img.src = url;
   };
@@ -149,6 +172,25 @@ export function Scanner({ data, names, archetypes }: { data: ToolProducts; names
                   ))}
                 </div>
               </div>
+              {notGarment && <p className="border border-hairline px-4 py-3 text-sm text-muted">{t("notGarment")}</p>}
+              {ai && (
+                <div className="border border-hairline p-5">
+                  <p className="text-[10px] tracking-[0.24em] text-gold uppercase">{t("aiTitle")}</p>
+                  {ai.data.type && <p className="mt-2 font-display text-2xl leading-tight">{ai.data.type}</p>}
+                  {ai.data.summary && <p className="mt-2 text-[14px] leading-relaxed text-muted">{ai.data.summary}</p>}
+                  {!!ai.data.colors?.length && <p className="mt-3 text-[13px]">{ai.data.colors.map((c) => c.name).filter(Boolean).join(" · ")}</p>}
+                  <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-[13px]">
+                    {(["material", "pattern", "style", "era", "fit"] as const).filter((k) => ai.data[k]).map((k) => (
+                      <div key={k} className="min-w-0"><dt className="text-[10px] tracking-[0.2em] text-muted uppercase">{t(`f.${k}`)}</dt><dd className="break-words">{ai.data[k]}</dd></div>
+                    ))}
+                  </dl>
+                  {!!ai.data.details?.length && <p className="mt-4 text-[13px] text-muted">{ai.data.details.join(" · ")}</p>}
+                  {!!ai.data.pairs_with?.length && (
+                    <div className="mt-4"><p className="text-[10px] tracking-[0.2em] text-muted uppercase">{t("pairs")}</p><ul className="mt-1 list-disc space-y-0.5 ps-5 text-[13px]">{ai.data.pairs_with.map((x) => <li key={x}>{x}</li>)}</ul></div>
+                  )}
+                  {ai.data.care && <p className="mt-3 text-[13px] text-muted">{t("care")}: {ai.data.care}</p>}
+                </div>
+              )}
               <div>
                 <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("speaks")}</p>
                 <ol className="mt-3 space-y-2">

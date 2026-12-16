@@ -1,11 +1,12 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Sign } from "@hov/astro/zodiac";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { analyse, getLandmarker, meshEdges, pushScan, samplePoints, skinBox, type Box, type FaceScan, type Pt } from "@/lib/face-scan";
+import { analyse, getLandmarker, meshEdges, pushScan, samplePoints, skinBox, withAi, type Box, type FaceScan, type Pt } from "@/lib/face-scan";
+import { askVision, toDataUrl, type VisionFace } from "@/lib/vision";
 import { signsForColor } from "@/lib/look";
 import { SEASON_PALETTE } from "@/lib/season";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -33,6 +34,10 @@ const KEY_COLOR: Record<string, string> = { skin: "#F4C9A8", eyes: "#9FD8FF", ha
  */
 export function SelfScannerV2(_props: { cost?: number }) {
   const t = useTranslations("HovApp.scan2");
+  const locale = useLocale();
+  /** AI check of the colours: idle | busy | done (used) | weak (answer too unsure, phone kept) | off (no AI). */
+  const [aiState, setAiState] = useState<"idle" | "busy" | "done" | "weak" | "off">("idle");
+  const aiRun = useRef(0);
   const tl = useTranslations("HovApp.self");
   const ts = useTranslations("Signs");
   const { user } = useAuth();
@@ -408,7 +413,23 @@ export function SelfScannerV2(_props: { cost?: number }) {
     writeScan("hov.app.self2", owner, { ...out, step: 0 });
     writeScan("hov.app.self", owner, out.reading);
     setLast({ ...out, step: 0 });
-    pushScan(out);
+    // Then the AI looks at the same photo and, if it is sure enough, corrects the colours (and the season).
+    const id = ++aiRun.current;
+    const c = photo.current;
+    if (!c) { pushScan(out); setAiState("off"); return; }
+    setAiState("busy");
+    void askVision<VisionFace>("face", toDataUrl(c, 900), locale).then((r) => {
+      if (id !== aiRun.current) return;
+      if (!r.ok) { pushScan(out); setAiState("off"); return; }
+      if (!r.data.face_found || (r.data.confidence ?? 0) < r.minConf) { pushScan(out); setAiState("weak"); return; }
+      const next = withAi(out, r.data, r.model);
+      setRes(next);
+      writeScan("hov.app.self2", owner, { ...next, step: 0 });
+      writeScan("hov.app.self", owner, next.reading);
+      setLast({ ...next, step: 0 });
+      pushScan(next);
+      setAiState("done");
+    });
   };
 
   // ——— results ———
@@ -420,7 +441,7 @@ export function SelfScannerV2(_props: { cost?: number }) {
     const { error } = await supabaseBrowser().from("app_saves").insert({ user_id: user.id, kind: "selfscan", title: t(`nuance.${res.reading.season}.${res.nuance}.name`), data: { ...res.reading, scan2: { nuance: res.nuance, shape: res.shape, gauges: res.gauges, lips: res.lips, brows: res.brows, names: res.names } } });
     setSaved(!error);
   };
-  const again = () => { setRes(null); setStage("intro"); setStep(0); setCard(""); };
+  const again = () => { aiRun.current++; setAiState("idle"); setRes(null); setStage("intro"); setStep(0); setCard(""); };
 
   const pal = res ? SEASON_PALETTE[res.reading.season] : null;
   const mine = pal && venus ? pal.colors.filter((c) => signsForColor(c).includes(venus)).slice(0, 4) : [];
@@ -620,6 +641,19 @@ export function SelfScannerV2(_props: { cost?: number }) {
             <p className="min-w-0 truncate text-[10px] tracking-[0.26em] text-[color:var(--app-gold)] uppercase">{t(`screen.${SCREENS[step]}`)}</p>
             <p className="shrink-0 text-[10px] tracking-[0.18em] text-[color:var(--app-ink)]/50 uppercase">{t("stepOf", { n: step + 1, total: SCREENS.length })}</p>
           </div>
+          {aiState === "busy" && (
+            <p className="mx-5 mt-3 flex items-center gap-2 rounded-xl border border-[color:var(--app-gold)]/30 px-3 py-2 text-xs text-[color:var(--app-glow)]">
+              <span className="inline-block h-3.5 w-3.5 shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden />{t("ai.busy")}
+            </p>
+          )}
+          {aiState === "done" && res.ai && (
+            <details className="mx-5 mt-3 rounded-xl border border-[color:var(--app-gold)]/30 px-3 py-2 text-xs">
+              <summary className="cursor-pointer text-[color:var(--app-glow)]">{t("ai.done", { n: Math.round(res.ai.conf * 100) })}</summary>
+              {res.ai.notes && <p className="mt-2 leading-relaxed text-[color:var(--app-ink)]/80">{res.ai.notes}</p>}
+              {res.ai.issues.length > 0 && <p className="mt-1 text-[color:var(--app-ink)]/60">{t("ai.issues")}: {res.ai.issues.join(" · ")}</p>}
+            </details>
+          )}
+          {aiState === "weak" && <p className="mx-5 mt-3 rounded-xl border border-white/10 px-3 py-2 text-xs text-[color:var(--app-ink)]/65">{t("ai.weak")}</p>}
           <div className="mt-3 flex gap-1.5 px-5">
             {SCREENS.map((s, i) => (
               <button key={s} type="button" aria-label={t(`screen.${s}`)} onClick={() => setStep(i)} className={cn("h-1.5 flex-1 rounded-full transition-colors", i <= step ? "bg-[color:var(--app-gold)]" : "bg-white/15")} />

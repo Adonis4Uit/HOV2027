@@ -106,6 +106,8 @@ export type FaceScan = {
   names: { skin: string; hair: string; eyes: string };
   oval: Pt[];
   at: string;
+  /** Set when an AI that sees images checked the colours (Admin › HOV APP › AI vision). */
+  ai?: { model: string; conf: number; notes: string; issues: string[] };
 };
 
 const hueOf = (c: RGB) => { const [, a, b] = lab(c); return (Math.atan2(b, a) * 180) / Math.PI; };
@@ -404,6 +406,28 @@ export function loadImage(file: File): Promise<HTMLImageElement> {
     img.onerror = () => ko(new Error("image"));
     img.src = url;
   });
+}
+
+/**
+ * The phone's reading corrected by the AI's look at the same photo: colours, season, nuance and face shape
+ * come from the AI (it corrects the light as a colour analyst would); gauges are measured again on its colours.
+ */
+export function withAi(scan: FaceScan, ai: { skin_hex?: string | null; hair_hex?: string | null; eyes_hex?: string | null; season?: Season; undertone?: SelfReading["undertone"]; contrast?: SelfReading["contrast"]; nuance?: Nuance; face_shape?: FaceShape; confidence?: number; notes?: string; issues?: string[] }, model: string): FaceScan {
+  const ok = (h?: string | null) => !!h && /^#[0-9a-fA-F]{6}$/.test(h);
+  const skin = ok(ai.skin_hex) ? hexRgb(ai.skin_hex!) : hexRgb(scan.reading.skin);
+  const hair = ok(ai.hair_hex) ? hexRgb(ai.hair_hex!) : hexRgb(scan.reading.hair);
+  const eyes = ok(ai.eyes_hex) ? hexRgb(ai.eyes_hex!) : hexRgb(scan.reading.eyes);
+  const { reading, traits } = classify(skin, hair, eyes);
+  const season = ai.season ?? reading.season;
+  return {
+    ...scan,
+    reading: { ...reading, season, undertone: ai.undertone ?? reading.undertone, contrast: ai.contrast ?? reading.contrast },
+    nuance: ai.nuance ?? nuanceOf(season, traits.value, traits.chroma, traits.contrast),
+    gauges: { warmth: traits.warmth, value: traits.value, chroma: traits.chroma, contrast: traits.contrast },
+    shape: scan.mode === "mesh" ? scan.shape : ai.face_shape ?? scan.shape,
+    names: { skin: skinName(skin), hair: hairName(hair), eyes: eyeName(eyes) },
+    ai: { model, conf: Math.round((ai.confidence ?? 0) * 100) / 100, notes: ai.notes ?? "", issues: ai.issues ?? [] },
+  };
 }
 
 /** Scan history kept on the phone (newest first, at most 40). */

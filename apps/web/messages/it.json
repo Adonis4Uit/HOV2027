@@ -1882,15 +1882,15 @@
   },
   "Scanner": {
     "metaTitle": "Scanner dei vestiti",
-    "heroKicker": "Beta · nel tuo browser",
+    "heroKicker": "Beta · con IA",
     "heroTitle1": "Scansiona un capo,",
     "heroTitle2": "scopri la sua Venere.",
     "heroLead": "Fotografa un capo che ami: leggiamo i suoi colori e ti diciamo a quale Venere parla, con i capi della casa in tono.",
     "kicker": "Scanner dei vestiti",
     "title": "Quale Venere è?",
-    "lead": "Riempi l'inquadratura con il tessuto, alla luce del giorno. La foto resta sul tuo dispositivo: non viene caricata.",
+    "lead": "Riempi l'inquadratura con il tessuto, alla luce del giorno. La foto la legge un'IA per trovare i colori veri del capo: non viene conservata.",
     "drop": "Trascina una foto o tocca",
-    "privacy": "La foto non lascia il tuo dispositivo",
+    "privacy": "La foto non viene conservata",
     "choose": "Scatta o scegli una foto",
     "another": "Scansiona un altro",
     "scanning": "Leggo i colori…",
@@ -1908,6 +1908,17 @@
       "earth": "terra",
       "air": "aria",
       "water": "acqua"
+    },
+    "notGarment": "In questa foto non c'è un capo: questi sono i colori di tutta la foto.",
+    "aiTitle": "Cosa vede l'IA",
+    "pairs": "Da abbinare con",
+    "care": "Cura",
+    "f": {
+      "material": "Materiale",
+      "pattern": "Fantasia",
+      "style": "Stile",
+      "era": "Epoca",
+      "fit": "Vestibilità"
     }
   },
   "Dossier": {
@@ -3502,7 +3513,7 @@
     "scanner": {
       "kicker": "Scanner",
       "title": "Leggi ciò che indossi",
-      "lead": "Fotografa un capo: i suoi colori ti dicono a quale Venere parla. Nulla lascia il tuo telefono.",
+      "lead": "Fotografa un capo: i suoi colori ti dicono a quale Venere parla. La foto la legge un'IA e non viene conservata.",
       "soon": "In arrivo",
       "self": {
         "title": "Scansiona te",
@@ -3516,7 +3527,7 @@
       },
       "chooseTitle": "Cosa scansioniamo?",
       "chooseLead": "Te, per trovare i colori e le linee che sono tuoi. Oppure un capo del tuo guardaroba, per sentire a quale Venere parla.",
-      "privacy": "Ogni scansione è letta sul tuo telefono. Nessuna foto viene inviata o salvata.",
+      "privacy": "Ogni scansione la legge il telefono e la completa un'IA. Nessuna foto viene conservata.",
       "wardrobe": {
         "kicker": "Scanner del guardaroba",
         "title": "Scansiona il guardaroba",
@@ -3934,7 +3945,7 @@
           "c": "Resta ferma tre secondi: scatta da sola"
         },
         "start": "Inizia lo scan",
-        "private": "Tutto viene letto sul telefono: la foto non viene mai inviata."
+        "private": "Il telefono legge la foto e un'IA la controlla meglio: non viene salvata da nessuna parte."
       },
       "live": {
         "loading": "Preparo lo scanner…",
@@ -4214,6 +4225,12 @@
         "continue": "Continua",
         "see": "Rivedilo",
         "delete": "Elimina"
+      },
+      "ai": {
+        "busy": "L'IA sta controllando i colori della tua foto…",
+        "done": "Colori controllati dall'IA · sicura al {n}%",
+        "issues": "Sulla foto",
+        "weak": "L'IA non era sicura di questa foto (luce, filtro o trucco): resta la lettura del telefono. Riprova alla luce del giorno."
       }
     },
     "extras": {
@@ -4273,7 +4290,20 @@
         "closest": "il più vicino della palette",
         "yesTip": "Questa sfumatura è nella tua palette: portala vicino al viso.",
         "maybeTip": "Meglio lontano dal viso, o con una sciarpa in un colore della palette.",
-        "noTip": "Questo colore spegne la pelle: sceglilo per pantaloni o scarpe."
+        "noTip": "Questo colore spegne la pelle: sceglilo per pantaloni o scarpe.",
+        "aiBusy": "L'IA sta guardando il capo da vicino…",
+        "aiTitle": "Cosa vede l'IA",
+        "notGarment": "In questa foto non c'è un capo. Fotografa un solo pezzo, su uno sfondo liscio.",
+        "pairs": "Da abbinare con",
+        "care": "Cura",
+        "f": {
+          "type": "Capo",
+          "material": "Materiale",
+          "pattern": "Fantasia",
+          "style": "Stile",
+          "era": "Epoca",
+          "fit": "Vestibilità"
+        }
       },
       "shop": {
         "title": "La tua palette nel negozio",

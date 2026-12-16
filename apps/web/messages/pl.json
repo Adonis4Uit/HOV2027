@@ -1882,15 +1882,15 @@
   },
   "Scanner": {
     "metaTitle": "Skaner ubrań",
-    "heroKicker": "Beta · w twojej przeglądarce",
+    "heroKicker": "Beta · z AI",
     "heroTitle1": "Zeskanuj rzecz,",
     "heroTitle2": "poznaj jej Wenus.",
     "heroLead": "Sfotografuj ubranie, które kochasz: odczytamy jego kolory i powiemy, do której Wenus mówi, z pasującymi rzeczami z domu.",
     "kicker": "Skaner ubrań",
     "title": "Która to Wenus?",
-    "lead": "Wypełnij kadr tkaniną, w świetle dziennym. Zdjęcie zostaje na twoim urządzeniu: nic nie jest wysyłane.",
+    "lead": "Wypełnij kadr tkaniną, w świetle dziennym. Zdjęcie czyta AI, żeby znaleźć prawdziwe kolory rzeczy: nie jest przechowywane.",
     "drop": "Upuść zdjęcie lub stuknij",
-    "privacy": "Zdjęcie nie opuszcza twojego urządzenia",
+    "privacy": "Zdjęcie nie jest przechowywane",
     "choose": "Zrób lub wybierz zdjęcie",
     "another": "Zeskanuj inne",
     "scanning": "Czytam kolory…",
@@ -1908,6 +1908,17 @@
       "earth": "ziemia",
       "air": "powietrze",
       "water": "woda"
+    },
+    "notGarment": "Na zdjęciu nie widać ubrania: pokazujemy kolory całego zdjęcia.",
+    "aiTitle": "Co widzi AI",
+    "pairs": "Do czego założyć",
+    "care": "Pielęgnacja",
+    "f": {
+      "material": "Materiał",
+      "pattern": "Wzór",
+      "style": "Styl",
+      "era": "Epoka",
+      "fit": "Krój"
     }
   },
   "Dossier": {
@@ -3502,7 +3513,7 @@
     "scanner": {
       "kicker": "Skanery",
       "title": "Odczytaj to, co nosisz",
-      "lead": "Sfotografuj rzecz: jej kolory powiedzą, do której Wenus mówi. Nic nie opuszcza Twojego telefonu.",
+      "lead": "Sfotografuj rzecz: jej kolory powiedzą, do której Wenus przemawia. Zdjęcie czyta AI i nie jest przechowywane.",
       "soon": "Wkrótce",
       "self": {
         "title": "Zeskanuj siebie",
@@ -3516,7 +3527,7 @@
       },
       "chooseTitle": "Co skanujemy?",
       "chooseLead": "Siebie, by znaleźć kolory i linie, które są twoje. Albo rzecz z szafy, by usłyszeć, do której Wenus mówi.",
-      "privacy": "Każdy skan jest odczytywany w telefonie. Żadne zdjęcie nie jest wysyłane ani zapisywane.",
+      "privacy": "Każdy skan odczytuje telefon, a AI go uzupełnia. Żadne zdjęcie nie jest przechowywane.",
       "wardrobe": {
         "kicker": "Skaner garderoby",
         "title": "Zeskanuj swoją szafę",
@@ -3934,7 +3945,7 @@
           "c": "Nie ruszaj się trzy sekundy: zdjęcie zrobi się samo"
         },
         "start": "Zacznij skan",
-        "private": "Wszystko odczytuje telefon: zdjęcie nigdy nie jest wysyłane."
+        "private": "Zdjęcie odczytuje telefon, a dokładniej sprawdza je AI: nie jest nigdzie zapisywane."
       },
       "live": {
         "loading": "Przygotowuję skaner…",
@@ -4214,6 +4225,12 @@
         "continue": "Kontynuuj",
         "see": "Zobacz znowu",
         "delete": "Usuń"
+      },
+      "ai": {
+        "busy": "AI sprawdza kolory na Twoim zdjęciu…",
+        "done": "Kolory sprawdzone przez AI · pewność {n}%",
+        "issues": "Uwagi do zdjęcia",
+        "weak": "AI nie było pewne tego zdjęcia (światło, filtr lub makijaż): zostaje odczyt z telefonu. Spróbuj przy świetle dziennym."
       }
     },
     "extras": {
@@ -4273,7 +4290,20 @@
         "closest": "najbliższy z palety",
         "yesTip": "Ten odcień jest w Twojej palecie: noś go przy twarzy.",
         "maybeTip": "Lepiej daleko od twarzy, albo z szalem w kolorze z palety.",
-        "noTip": "Ten kolor gasi cerę: wybierz go do spodni lub butów."
+        "noTip": "Ten kolor gasi cerę: wybierz go do spodni lub butów.",
+        "aiBusy": "AI dokładnie przygląda się ubraniu…",
+        "aiTitle": "Co widzi AI",
+        "notGarment": "Na zdjęciu nie widać ubrania. Sfotografuj jedną rzecz, na gładkim tle.",
+        "pairs": "Do czego założyć",
+        "care": "Pielęgnacja",
+        "f": {
+          "type": "Rzecz",
+          "material": "Materiał",
+          "pattern": "Wzór",
+          "style": "Styl",
+          "era": "Epoka",
+          "fit": "Krój"
+        }
       },
       "shop": {
         "title": "Twoja paleta w sklepie",
