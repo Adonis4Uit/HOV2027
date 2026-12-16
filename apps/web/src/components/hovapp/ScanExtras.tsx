@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 import { colourHex } from "@/lib/colour-names";
 import { colourFit, dropScan, garmentColour, getLandmarker, hexRgb, loadImage, scanHistory, scanImage, type FaceScan, type Pt, type ScanEntry } from "@/lib/face-scan";
 import { hex, SEASON_PALETTE, type Season } from "@/lib/season";
+import { markBadge } from "@/lib/app-badges";
 
 export type PalettePiece = { slug: string; title: string; colour: string | null; price: string; img: string | null };
 
@@ -238,6 +239,7 @@ function Couple() {
     setBusy(null);
   };
   const [A, B] = res;
+  useEffect(() => { if (A && B) markBadge("couple"); }, [A, B]);
   let shared: string[] = [];
   if (A && B) {
     const pa = SEASON_PALETTE[A.reading.season], pb = SEASON_PALETTE[B.reading.season];
@@ -291,6 +293,7 @@ function Garment({ season, hasScan }: { season: Season; hasScan: boolean }) {
       const p = SEASON_PALETTE[season];
       const fit = colourFit(c, p.colors, p.avoid);
       setOut({ src: img.src, col: hex(c), ...fit });
+      markBadge("garment");
     } catch { setErr(t("garment.fail")); }
   };
   const verdict = out ? (out.score >= 70 ? "yes" : out.score >= 45 ? "maybe" : "no") : null;

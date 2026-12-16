@@ -4254,6 +4254,76 @@
         "intro": "Buongiorno. Oggi è {date}.",
         "venus": "Venere è in {sign}."
       }
+    },
+    "badges": {
+      "kicker": "Traguardi",
+      "title": "{n} di {total} traguardi",
+      "streak": "Serie: {n, plural, one {# giorno} other {# giorni}}",
+      "b": {
+        "firstScan": {
+          "name": "Prima scansione",
+          "how": "Fai la prima scansione del viso."
+        },
+        "fiveScans": {
+          "name": "Cinque scansioni",
+          "how": "Fai cinque scansioni e guarda come cambiano i colori."
+        },
+        "daily": {
+          "name": "Carta del giorno",
+          "how": "Scopri la carta del giorno."
+        },
+        "chart": {
+          "name": "La mia Venere",
+          "how": "Inserisci la data di nascita e scopri la tua Venere."
+        },
+        "streak3": {
+          "name": "3 giorni di fila",
+          "how": "Apri l'app tre giorni di fila."
+        },
+        "streak7": {
+          "name": "Una settimana con Venere",
+          "how": "Sette giorni di fila."
+        },
+        "streak30": {
+          "name": "Un mese di stelle",
+          "how": "Trenta giorni di fila."
+        },
+        "voice": {
+          "name": "In ascolto",
+          "how": "Ascolta la lettura del giorno ad alta voce."
+        },
+        "couple": {
+          "name": "In due",
+          "how": "Usa lo scanner di coppia."
+        },
+        "garment": {
+          "name": "Occhio da stylist",
+          "how": "Controlla il colore di un capo da una foto."
+        },
+        "fullMoon": {
+          "name": "Luna piena",
+          "how": "Apri l'app in un giorno di luna piena."
+        },
+        "nightOwl": {
+          "name": "Nottambula",
+          "how": "Guarda le stelle dopo mezzanotte."
+        }
+      }
+    },
+    "homeWidget": {
+      "yours": "La tua Venere",
+      "sky": "Venere nel cielo",
+      "venusSky": "Venere oggi",
+      "moon": "Luna",
+      "wear": "Cosa indossare",
+      "open": "Apri HOV APP",
+      "shortcut": "La mia Venere oggi",
+      "how": {
+        "title": "Aggiungila alla schermata Home",
+        "android": "Android: tieni premuta l'icona di HOV APP, scegli «La mia Venere oggi» e trascina la scorciatoia sulla schermata Home.",
+        "ios": "iPhone: apri questa pagina in Safari, tocca Condividi › Aggiungi alla schermata Home.",
+        "note": "È una scorciatoia che apre questa scheda: i veri widget di sistema richiedono un'app dello store."
+      }
     }
   },
   "Fitting": {

@@ -4254,6 +4254,76 @@
         "intro": "Good day. Today is {date}.",
         "venus": "Venus is in {sign}."
       }
+    },
+    "badges": {
+      "kicker": "Badges",
+      "title": "{n} of {total} badges",
+      "streak": "Streak: {n, plural, one {# day} other {# days}}",
+      "b": {
+        "firstScan": {
+          "name": "First scan",
+          "how": "Take your first face scan."
+        },
+        "fiveScans": {
+          "name": "Five scans",
+          "how": "Take five scans and watch your colours change."
+        },
+        "daily": {
+          "name": "Card of the day",
+          "how": "Turn the card of the day."
+        },
+        "chart": {
+          "name": "My Venus",
+          "how": "Add your birth date and meet your Venus."
+        },
+        "streak3": {
+          "name": "3 days in a row",
+          "how": "Open the app three days in a row."
+        },
+        "streak7": {
+          "name": "A week with Venus",
+          "how": "Seven days in a row."
+        },
+        "streak30": {
+          "name": "A month of stars",
+          "how": "Thirty days in a row."
+        },
+        "voice": {
+          "name": "Listener",
+          "how": "Listen to the day's reading aloud."
+        },
+        "couple": {
+          "name": "The two of you",
+          "how": "Use the couple scanner."
+        },
+        "garment": {
+          "name": "Stylist's eye",
+          "how": "Check a garment's colour from a photo."
+        },
+        "fullMoon": {
+          "name": "Full Moon",
+          "how": "Open the app on a full Moon day."
+        },
+        "nightOwl": {
+          "name": "Night owl",
+          "how": "Look at the stars after midnight."
+        }
+      }
+    },
+    "homeWidget": {
+      "yours": "Your Venus",
+      "sky": "Venus in the sky",
+      "venusSky": "Venus today",
+      "moon": "Moon",
+      "wear": "What to wear",
+      "open": "Open HOV APP",
+      "shortcut": "My Venus today",
+      "how": {
+        "title": "Add it to the home screen",
+        "android": "Android: long-press the HOV APP icon, pick «My Venus today» and drag the shortcut to your home screen.",
+        "ios": "iPhone: open this page in Safari, tap Share › Add to Home Screen.",
+        "note": "It's a shortcut that opens this card: real system widgets need an app from the store."
+      }
     }
   },
   "Fitting": {

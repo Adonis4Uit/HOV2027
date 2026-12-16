@@ -10,6 +10,7 @@ import { useAppConfig } from "./AppConfig";
 import { AppWallet, type PayInfo, type WalletPlans } from "./AppWallet";
 import { useMyChart } from "./useMyChart";
 import { PassportsBlock } from "./PassportsBlock";
+import { Badges, WidgetLink } from "./Badges";
 
 type Reading = { kind: string; price: string };
 
@@ -59,6 +60,8 @@ export function MeView({ plans, readings, pay, moonSign }: { plans: WalletPlans;
         </div>
       </section>
 
+      <Badges />
+      <WidgetLink />
       <PassportsBlock moonSign={moonSign} />
 
       {profile?.role === "admin" && (

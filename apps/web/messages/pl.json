@@ -4254,6 +4254,76 @@
         "intro": "Dzień dobry. Dziś jest {date}.",
         "venus": "Wenus jest w znaku {sign}."
       }
+    },
+    "badges": {
+      "kicker": "Odznaki",
+      "title": "{n} z {total} odznak",
+      "streak": "Seria: {n, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+      "b": {
+        "firstScan": {
+          "name": "Pierwszy skan",
+          "how": "Zrób pierwszy skan twarzy."
+        },
+        "fiveScans": {
+          "name": "Pięć skanów",
+          "how": "Zrób pięć skanów: zobaczysz, jak zmieniają się kolory."
+        },
+        "daily": {
+          "name": "Karta dnia",
+          "how": "Odkryj kartę dnia."
+        },
+        "chart": {
+          "name": "Moja Wenus",
+          "how": "Wpisz datę urodzenia i poznaj swoją Wenus."
+        },
+        "streak3": {
+          "name": "3 dni z rzędu",
+          "how": "Otwieraj aplikację trzy dni z rzędu."
+        },
+        "streak7": {
+          "name": "Tydzień z Wenus",
+          "how": "Siedem dni z rzędu."
+        },
+        "streak30": {
+          "name": "Miesiąc gwiazd",
+          "how": "Trzydzieści dni z rzędu."
+        },
+        "voice": {
+          "name": "Słuchaczka",
+          "how": "Posłuchaj czytania dnia na głos."
+        },
+        "couple": {
+          "name": "We dwoje",
+          "how": "Użyj skanera dla dwojga."
+        },
+        "garment": {
+          "name": "Oko stylistki",
+          "how": "Sprawdź kolor ubrania ze zdjęcia."
+        },
+        "fullMoon": {
+          "name": "Pełnia",
+          "how": "Otwórz aplikację w dzień pełni."
+        },
+        "nightOwl": {
+          "name": "Nocny marek",
+          "how": "Zajrzyj do gwiazd po północy."
+        }
+      }
+    },
+    "homeWidget": {
+      "yours": "Twoja Wenus",
+      "sky": "Wenus na niebie",
+      "venusSky": "Wenus dziś",
+      "moon": "Księżyc",
+      "wear": "Co założyć",
+      "open": "Otwórz HOV APP",
+      "shortcut": "Moja Wenus dziś",
+      "how": {
+        "title": "Dodaj na ekran główny",
+        "android": "Android: przytrzymaj ikonę HOV APP, wybierz «Moja Wenus dziś» i przeciągnij skrót na ekran główny.",
+        "ios": "iPhone: otwórz tę stronę w Safari, stuknij Udostępnij › Do ekranu początkowego.",
+        "note": "To skrót, który otwiera tę kartę: prawdziwe widżety systemowe wymagają aplikacji ze sklepu."
+      }
     }
   },
   "Fitting": {

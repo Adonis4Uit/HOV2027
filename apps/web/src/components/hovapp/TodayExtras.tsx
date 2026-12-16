@@ -7,6 +7,7 @@ import { useFeature } from "@/components/ui/SiteUi";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { shopDay } from "@/lib/lunar-shop";
+import { markBadge, trackVisit } from "@/lib/app-badges";
 import { PALETTES } from "@/lib/style";
 import type { TodaySky } from "./TodayView";
 import { useMyChart } from "./useMyChart";
@@ -22,6 +23,7 @@ export function TodayExtras({ sky }: { sky: TodaySky }) {
   const on = { alert: useFeature("venusAlerts"), voice: useFeature("voiceReading"), shop: useFeature("lunarShop"), perfume: useFeature("perfume") };
   const { chart } = useMyChart();
   const myVenus = (chart?.venus.sign ?? null) as Sign | null;
+  useEffect(() => trackVisit(sky.moon.step), [sky.moon.step]);
   return (
     <div className="space-y-6">
       {on.voice && <VoiceReading sky={sky} myVenus={myVenus} />}
@@ -163,6 +165,7 @@ function VoiceReading({ sky, myVenus }: { sky: TodaySky; myVenus: Sign | null })
     speechSynthesis.cancel();
     speechSynthesis.speak(x);
     setState("play");
+    markBadge("voice");
   };
   if (state === "none") return null;
   return (
