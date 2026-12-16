@@ -3619,8 +3619,8 @@
       "close": "Chiudi",
       "copied": "Copiato ✓",
       "testBadge": "Modalità test",
-      "testText": "Questo account è in modalità test: tutto si apre gratis e gli acquisti risultano pagati subito, senza un pagamento reale.",
-      "howTest": "Modalità test: l'ordine risulta pagato subito e crediti o Premium arrivano all'istante. Non viene preso alcun pagamento.",
+      "testText": "Questo account è in modalità test: ogni acquisto passa da un pagamento simulato, passo per passo (carta, BLIK, bonifico…), pagato con soldi finti. Non viene preso nessun soldo vero.",
+      "howTest": "Account di prova: fai un pagamento simulato passo per passo, pagato con soldi finti. Non viene preso nessun soldo vero.",
       "vipBadge": "Admin · tutto aperto",
       "simBadge": "Profilo di prova",
       "vipText": "Sei l'amministratore: nell'app è tutto aperto e gratis. Per vederla come una cliente, accendi un profilo di prova in Admin › Prove.",
@@ -5859,7 +5859,8 @@
       "error": "Qualcosa è andato storto"
     },
     "payTest": "Paga (prova)",
-    "testNote": "Account di prova: paghi con soldi finti, passo per passo come per davvero."
+    "testNote": "Account di prova: paghi con soldi finti, passo per passo come per davvero.",
+    "intro": "È una prova di pagamento: scegli un metodo e segui i passi come in un acquisto vero. Paghi con i soldi finti del tuo saldo di prova."
   },
   "Extras": {
     "pulse": {

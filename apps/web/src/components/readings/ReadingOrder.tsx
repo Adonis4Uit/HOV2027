@@ -11,6 +11,7 @@ import { Icon } from "@/components/icons/Icon";
 import { useSiteUi } from "@/components/ui/SiteUi";
 import { Link } from "@/i18n/navigation";
 import { orderReading } from "@/lib/actions/shop";
+import { supabaseBrowser } from "@/lib/supabase/client";
 import { TestPay } from "@/components/sim/TestPay";
 import { cn } from "@/lib/cn";
 import { READING_KINDS, type ReadingKind } from "@/lib/reading-kinds";
@@ -55,6 +56,16 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
   const [email, setEmail] = useState("");
   const [note, setNote] = useState("");
   const [done, setDone] = useState<{ id: string; number: number } | null>(null);
+  // The confirmation replaces the form: bring the page to its top once it is drawn (not before: it would miss it).
+  useEffect(() => {
+    if (!done) return;
+    const id = requestAnimationFrame(() => {
+      const el = top.current;
+      const h = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hov-header-h")) || 80;
+      window.scrollTo({ top: el ? Math.max(0, el.getBoundingClientRect().top + window.scrollY - h - 24) : 0, behavior: "smooth" });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [done]);
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
   const panel = useRef<HTMLDivElement>(null);
@@ -128,17 +139,27 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
   const submit = () =>
     start(async () => {
       setError("");
-      const r = await orderReading({
+      const input = {
         kind,
         currency,
         email: email.trim(),
         note,
         subject: { name: name.trim(), date, time: needsPlace ? time : "", cityId: needsPlace && city ? String(city.id) : "", city: needsPlace && city ? `${city.name}, ${city.country}` : "", lang, locale, for: fw.mode },
-      });
-      if (r.ok) {
-        setDone({ id: r.id, number: r.number });
-        requestAnimationFrame(() => toTop(top.current));
-      } else setError(r.error === "email" ? to("errEmail") : t("error"));
+      };
+      // Straight to the database from the browser (the rules are in order_reading_v2): an order never fails because
+      // the site was updated while the page was open. The server action stays as the fallback.
+      let r: Awaited<ReturnType<typeof orderReading>>;
+      try {
+        const { data, error } = await supabaseBrowser().rpc("order_reading_v2", { p_kind: input.kind, p_subject: input.subject, p_currency: input.currency === "EUR" ? "EUR" : "PLN", p_email: input.email || null, p_note: input.note.slice(0, 1000) || null });
+        const row = (data as { reading_id: string; reading_number: number }[] | null)?.[0];
+        if (error) r = { ok: false, error: error.message.includes("bad_email") ? "email" : "generic" };
+        else if (row) r = { ok: true, id: row.reading_id, number: row.reading_number };
+        else r = await orderReading(input);
+      } catch {
+        r = { ok: false, error: "generic" };
+      }
+      if (r.ok) setDone({ id: r.id, number: r.number });
+      else setError(r.error === "email" ? to("errEmail") : t("error"));
     });
 
   const prettyDate = (d: string) => (d ? fmt.dateTime(new Date(`${d}T12:00:00`), { dateStyle: "long" }) : "—");

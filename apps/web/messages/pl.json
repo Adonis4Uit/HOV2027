@@ -3619,8 +3619,8 @@
       "close": "Zamknij",
       "copied": "Skopiowano ✓",
       "testBadge": "Tryb testowy",
-      "testText": "To konto jest w trybie testowym: wszystko otwiera się bezpłatnie, a zakupy są od razu oznaczane jako opłacone, bez prawdziwej płatności.",
-      "howTest": "Tryb testowy: zamówienie jest od razu opłacone, a kredyty lub Premium pojawiają się natychmiast. Żadna płatność nie jest pobierana.",
+      "testText": "To konto jest w trybie testowym: każdy zakup przechodzi przez symulowaną płatność krok po kroku (karta, BLIK, przelew…), opłaconą wirtualnymi pieniędzmi. Prawdziwe pieniądze nie są pobierane.",
+      "howTest": "Konto testowe: przejdziesz przez symulowaną płatność krok po kroku, opłaconą wirtualnymi pieniędzmi. Prawdziwe pieniądze nie są pobierane.",
       "vipBadge": "Admin · wszystko otwarte",
       "simBadge": "Profil testowy",
       "vipText": "Jesteś administratorem: w aplikacji wszystko jest otwarte za darmo. Aby zobaczyć ją oczami klienta, włącz profil testowy w Panelu › Testy.",
@@ -5859,7 +5859,8 @@
       "error": "Coś poszło nie tak"
     },
     "payTest": "Zapłać (test)",
-    "testNote": "Konto testowe: płacisz pieniędzmi na niby, krok po kroku jak naprawdę."
+    "testNote": "Konto testowe: płacisz pieniędzmi na niby, krok po kroku jak naprawdę.",
+    "intro": "To próba płatności: wybierz metodę i przejdź kroki jak przy prawdziwym zakupie. Płacisz wirtualnymi pieniędzmi z salda testowego."
   },
   "Extras": {
     "pulse": {

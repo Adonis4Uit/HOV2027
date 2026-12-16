@@ -1,7 +1,7 @@
 "use client";
 import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 
 /**
@@ -14,6 +14,13 @@ export type SimOutcome = "success" | "declined" | "pending";
 export type SimResult = { ok: boolean; outcome: string; balance?: number; currency?: string };
 const METHODS: SimMethod[] = ["card", "blik", "p24", "gpay", "apple", "transfer"];
 const BANKS = ["PKO BP", "mBank", "Pekao", "ING", "Santander", "Millennium"];
+/** The app's colours live on its root ([data-app-skin]); the sheet is drawn on <body>, so it takes them along. */
+const APP_VARS: [string, string][] = [["--app-panel", "#140D1A"], ["--app-ink", "#EDE6DA"], ["--app-gold", "#C9A46A"], ["--app-glow", "#FFE2A8"], ["--app-btn1", "#E3C27E"], ["--app-btn2", "#B98A3E"]];
+function appVars(): CSSProperties {
+  const root = document.querySelector<HTMLElement>("[data-app-skin]");
+  const cs = root ? getComputedStyle(root) : null;
+  return { ...Object.fromEntries(APP_VARS.map(([n, d]) => [n, cs?.getPropertyValue(n).trim() || d])), fontFamily: cs?.fontFamily || undefined } as CSSProperties;
+}
 
 export function SimCheckout({
   title, amount, currency, balance, tone = "app", onPay, onClose, onDone,
@@ -48,8 +55,8 @@ export function SimCheckout({
   };
 
   const shell = app
-    ? "w-full max-w-md animate-[hov-rise_.35s_ease_backwards] rounded-[1.75rem] border border-[color:var(--app-gold)]/40 bg-[#120b16] p-6 text-[color:var(--app-ink)]"
-    : "w-full max-w-md animate-[hov-rise_.35s_ease_backwards] border border-hairline bg-bg p-6 text-ink shadow-2xl";
+    ? "max-h-[92svh] w-full max-w-md animate-[hov-rise_.35s_ease_backwards] overflow-y-auto rounded-[1.75rem] border border-[color:var(--app-gold)]/40 bg-[color:var(--app-panel)] p-6 text-[color:var(--app-ink)] shadow-2xl"
+    : "max-h-[92svh] w-full max-w-md animate-[hov-rise_.35s_ease_backwards] overflow-y-auto border border-hairline bg-bg p-6 text-ink shadow-2xl";
   const muted = app ? "text-[color:var(--app-ink)]/60" : "text-muted";
   const choice = (on: boolean) => cn("flex min-h-12 items-center justify-center rounded-xl border px-3 text-center text-[11px] leading-tight tracking-[0.12em] uppercase transition", on ? (app ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)]/15 text-[color:var(--app-glow)]" : "border-gold bg-gold/10") : app ? "border-white/15" : "border-hairline");
   const main = app
@@ -62,7 +69,7 @@ export function SimCheckout({
   // Rendered on <body>: a transformed ancestor (an enter animation, a glass card) would otherwise trap a fixed sheet off-screen.
   if (typeof document === "undefined") return null;
   return createPortal(
-    <div className="fixed inset-0 z-[120] flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center" onClick={() => step !== "work" && onClose()}>
+    <div className="fixed inset-0 z-[120] flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center" style={app ? appVars() : undefined} onClick={() => step !== "work" && onClose()}>
       <div className={shell} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={t("title")}>
         <div className="flex items-center justify-between gap-3">
           <p className={cn("text-[10px] tracking-[0.28em] uppercase", app ? "text-[color:var(--app-gold)]" : "text-gold")}>{t("kicker")}</p>
@@ -74,6 +81,7 @@ export function SimCheckout({
 
         {step === "method" && (
           <>
+            <p className={cn("mt-4 text-xs leading-relaxed", muted)}>{t("intro")}</p>
             <p className={cn("mt-5 text-[10px] tracking-[0.22em] uppercase", muted)}>{t("how")}</p>
             <div className="mt-2 grid grid-cols-3 gap-2">
               {METHODS.map((m) => <button key={m} type="button" aria-pressed={method === m} onClick={() => setMethod(m)} className={choice(method === m)}>{t(`m.${m}`)}</button>)}

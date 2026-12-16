@@ -1,9 +1,10 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { useToast } from "@/components/ui/Notices";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { SimCheckout, type SimMethod, type SimOutcome, type SimResult } from "@/components/sim/SimCheckout";
 import { type Currency } from "@/lib/money";
@@ -24,11 +25,15 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
   const { account, realPremium: premium, vip, sim, tester, loading, refresh } = useAppAccount();
   const canBuy = plans.payments || tester || !!sim;
   // Simulated checkout: a test profile (admin) or a test account pays with play money, step by step.
-  const [simPay, setSimPay] = useState<{ title: string; amount: number; currency: Currency; run: (m: SimMethod, o: SimOutcome) => Promise<SimResult> } | null>(null);
+  const [simPay, setSimPay] = useState<{ title: string; amount: number; currency: Currency; run: (m: SimMethod, o: SimOutcome) => Promise<SimResult>; order?: number } | null>(null);
+  /** Outcome of the simulated payment that is open (a test order closed without paying is cancelled, not left waiting). */
+  const simOut = useRef<string>("");
+  const toast = useToast();
   // Prices are set in PLN; outside Poland the app shows euro until the member chooses (same choice as on the site).
   const [cur, pickCur] = useCurrency(plans.geo !== false, !!plans.eur);
   const P: PriceSet = cur === "EUR" && plans.eur ? plans.eur : { monthly: plans.monthly, yearly: plans.yearly, num: plans.num ?? { monthly: 0, yearly: 0 }, packs: plans.packs.map((p) => ({ credits: p.credits, price: p.price, amount: p.pln ?? 0 })) };
   const [playPln, setPlayPln] = useState<number | null>(null);
+  const [playEur, setPlayEur] = useState<number | null>(null);
   const [orders, setOrders] = useState<AppOrder[]>([]);
   const [ledger, setLedger] = useState<AppEntry[]>([]);
   const [pick, setPick] = useState<Pick | null>(null);
@@ -49,8 +54,9 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
       return;
     }
     if (tester) {
-      const { data: w } = await sb.from("test_wallets").select("pln").maybeSingle();
+      const { data: w } = await sb.from("test_wallets").select("pln, eur").maybeSingle();
       setPlayPln(w ? Number(w.pln) : 0);
+      setPlayEur(w ? Number(w.eur) : 0);
     }
     const [o, l] = await Promise.all([
       sb.from("app_orders").select("id, kind, credits, amount_pln, amount, currency, method, status, created_at, is_test").eq("user_id", user.id).order("created_at", { ascending: false }).limit(8),
@@ -64,11 +70,13 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
   }, [account, load]);
 
   const priceOf = (p: Pick) => p.amount ?? 0;
-  const order = async () => {
-    if (!pick) return;
+  const order = async (given?: Pick) => {
+    const pk = given ?? pick;
+    if (!pk) return;
     if (sim) {
-      const p = pick;
+      const p = pk;
       setPick(null);
+      simOut.current = "";
       setSimPay({
         title: p.label, amount: priceOf(p), currency: p.currency,
         run: async (m, o) => {
@@ -82,9 +90,13 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
     }
     setBusy(true);
     setErr("");
-    const { data, error } = await supabaseBrowser().rpc("app_order", { p_kind: pick.kind, p_pack: pick.pack ?? null, p_method: method, p_currency: pick.currency });
+    const { data, error } = await supabaseBrowser().rpc("app_order", { p_kind: pk.kind, p_pack: pk.pack ?? null, p_method: given ? "transfer" : method, p_currency: pk.currency });
     setBusy(false);
-    if (error || !data) return setErr(error?.message.includes("too_many") ? w("tooMany") : w("error"));
+    if (error || !data) {
+      const msg = error?.message.includes("too_many") ? w("tooMany") : w("error");
+      if (given) return toast(msg);
+      return setErr(msg);
+    }
     setPick(null);
     const made = data as AppOrder & { is_test?: boolean };
     if (made.is_test && made.status === "pending") payTest(made);
@@ -94,7 +106,9 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
   };
   const payTest = (o: AppOrder) => {
     setShow(null);
+    simOut.current = "";
     setSimPay({
+      order: o.id,
       title: kindLabel(o), amount: Number(o.amount ?? o.amount_pln), currency: o.currency === "EUR" ? "EUR" : "PLN",
       run: async (m, out) => {
         const { data, error } = await supabaseBrowser().rpc("test_pay_app", { p_order: o.id, p_method: m, p_outcome: out });
@@ -124,6 +138,8 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
     if (!canBuy) return;
     setErr("");
     if (p.currency === "EUR") setMethod("transfer"); // BLIK works in złoty only
+    // Test accounts and simulated profiles: straight to the simulated payment, step by step like a real one.
+    if (user && (tester || sim)) return void order(p);
     setPick(p);
   };
   const kindLabel = (o: AppOrder) => (o.kind === "credits" ? `${o.credits} ${t("credits")}` : `Premium · ${t(`plan.${o.kind === "premium_yearly" ? "yearly" : "monthly"}`)}`);
@@ -318,7 +334,20 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
           </div>
         </div>
       )}
-      {simPay && <SimCheckout title={simPay.title} amount={simPay.amount} currency={simPay.currency} balance={sim ? { pln: Number(sim.pln ?? 0), eur: Number(sim.eur ?? 0) } : playPln} onPay={simPay.run} onClose={() => setSimPay(null)} />}
+      {simPay && (
+        <SimCheckout
+          title={simPay.title} amount={simPay.amount} currency={simPay.currency}
+          balance={sim ? { pln: Number(sim.pln ?? 0), eur: Number(sim.eur ?? 0) } : playPln !== null ? { pln: playPln, eur: playEur ?? 0 } : null}
+          onPay={simPay.run}
+          onDone={(r) => { simOut.current = r.ok ? "paid" : r.outcome; }}
+          onClose={() => {
+            const id = simPay.order;
+            setSimPay(null);
+            // Closed without paying (or refused): the test order is cancelled, so nothing stays «waiting».
+            if (id && simOut.current !== "paid" && simOut.current !== "pending") void cancel(id);
+          }}
+        />
+      )}
     </>
   );
 }

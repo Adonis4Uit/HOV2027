@@ -3619,8 +3619,8 @@
       "close": "Close",
       "copied": "Copied ✓",
       "testBadge": "Test mode",
-      "testText": "This account is in test mode: everything opens for free and purchases are marked paid at once, with no real payment.",
-      "howTest": "Test mode: the order is marked paid at once and credits or Premium arrive immediately. No payment is taken.",
+      "testText": "This account is in test mode: every purchase goes through a simulated payment, step by step (card, BLIK, transfer…), paid with play money. No real money is taken.",
+      "howTest": "Test account: you go through a simulated payment, step by step, paid with play money. No real money is taken.",
       "vipBadge": "Admin · all open",
       "simBadge": "Test profile",
       "vipText": "You are the administrator: everything in the app is open for free. To see it as a customer, switch on a test profile in Admin › Tests.",
@@ -5859,7 +5859,8 @@
       "error": "Something went wrong"
     },
     "payTest": "Pay (test)",
-    "testNote": "Test account: you pay with play money, step by step as for real."
+    "testNote": "Test account: you pay with play money, step by step as for real.",
+    "intro": "This is a test payment: choose a method and follow the steps as in a real purchase. You pay with the play money of your test balance."
   },
   "Extras": {
     "pulse": {
