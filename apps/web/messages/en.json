@@ -6265,6 +6265,315 @@
       "avgMood": "Average mood",
       "bestCard": "You feel best on days of “{card}”.",
       "history": "History"
+    },
+    "solar": {
+      "kicker": "Your new year",
+      "title": "Solar return",
+      "lead": "The minute the Sun returns to where it stood at your birth, and the sky of that minute translated into style.",
+      "off": "Solar return is switched off right now.",
+      "noBirth": "Add your birth date (ideally with time and city) to work out your solar return.",
+      "addBirth": "Add your details",
+      "thisYear": "This year",
+      "nextYear": "Next",
+      "moment": "Your {year} begins",
+      "where": "Worked out for: {city}",
+      "noCity": "Add your birth city to see the ascendant of the year.",
+      "ascTitle": "Ascendant of the year",
+      "moonTitle": "Moon of the year",
+      "venusTitle": "Venus of the year",
+      "cardTitle": "Card of the year",
+      "py": "personal year {n}",
+      "asc": {
+        "aries": "A year of bold first impressions: red, strong lines, less hesitation.",
+        "taurus": "A year of quality: fewer things, better fabrics, comfort that looks expensive.",
+        "gemini": "A year of change and lightness: layers, prints, pieces to combine a hundred ways.",
+        "cancer": "A year of softness and home: knits, pieces with history, something from grandma.",
+        "leo": "A year on stage: gold, one strong piece everyone will remember.",
+        "virgo": "A year of order: the perfect white shirt, a flawless cut, repairs.",
+        "libra": "A year of harmony: pastels, proportion, beauty shared with someone.",
+        "scorpio": "A year of transformation: black, leather, pieces that speak without words.",
+        "sagittarius": "A year of travel: comfortable shoes, a coat for the road, ethnic touches.",
+        "capricorn": "A year of structure: classics, a blazer, an investment for years.",
+        "aquarius": "A year of originality: pieces nobody else has, experiments.",
+        "pisces": "A year of dreams: airy fabrics, water colours, intuition instead of rules."
+      },
+      "moon": {
+        "fire": "Quick, warm emotions: dress for energy, not for comfort.",
+        "earth": "You need calm and touch: natural fabrics will ground you.",
+        "air": "A head full of ideas: light pieces and conversations about style.",
+        "water": "A year of sensitivity: soft fabrics and sentimental pieces."
+      },
+      "venus": {
+        "fire": "Bold colours and pieces with character attract you.",
+        "earth": "You look for pieces for years: good materials, a timeless cut.",
+        "air": "You enjoy playing with style: prints, contrasts, something unexpected.",
+        "water": "Beauty through mood: drapes, shine, delicacy."
+      },
+      "pyText": {
+        "1": "A year of beginnings: a new wardrobe starts with one decision.",
+        "2": "A year of partnership: style for two, swaps, gifts.",
+        "3": "A year of expression: colour, play, show yourself.",
+        "4": "A year of foundations: build a capsule wardrobe.",
+        "5": "A year of change: travel, experiments, new tailoring adventures.",
+        "6": "A year of home and heart: everyday beauty, repairs.",
+        "7": "A year of reflection: less but meaningful, pieces with a soul.",
+        "8": "A year of power: invest in one great piece.",
+        "9": "A year of endings: let go of what was, make room for a new cycle."
+      }
+    },
+    "wheel": {
+      "kicker": "Your chart",
+      "title": "Birth wheel",
+      "lead": "Touch a planet to see what it says about your style and how it connects with the others.",
+      "off": "The birth wheel is switched off right now.",
+      "noBirth": "Add your birth date to draw your wheel.",
+      "addBirth": "Add your details",
+      "hint": "Touch a planet on the wheel or below.",
+      "with": "with {p}",
+      "p": {
+        "sun": "Sun",
+        "moon": "Moon",
+        "mercury": "Mercury",
+        "venus": "Venus",
+        "mars": "Mars",
+        "jupiter": "Jupiter",
+        "saturn": "Saturn"
+      },
+      "m": {
+        "sun": {
+          "t": "Your light",
+          "s": "Who you are when you walk into a room: the colour and silhouette in which you feel yourself."
+        },
+        "moon": {
+          "t": "Your comfort",
+          "s": "What you rest in: the fabrics and pieces that soothe you."
+        },
+        "mercury": {
+          "t": "Your details",
+          "s": "How you speak through clothes: accessories, prints, words, small signals."
+        },
+        "venus": {
+          "t": "Your taste",
+          "s": "What you find beautiful: the heart of your wardrobe."
+        },
+        "mars": {
+          "t": "Your movement",
+          "s": "Cut and energy: how you move and how much daring you wear."
+        },
+        "jupiter": {
+          "t": "Your luxury",
+          "s": "Where it's worth investing and what helps you grow."
+        },
+        "saturn": {
+          "t": "Your structure",
+          "s": "Classics, discipline and pieces that stay for years."
+        }
+      },
+      "a": {
+        "conj": {
+          "n": "Conjunction",
+          "s": "these energies work together, strongly visible in your style."
+        },
+        "sext": {
+          "n": "Sextile",
+          "s": "easy cooperation: one small step is enough to use it."
+        },
+        "square": {
+          "n": "Square",
+          "s": "tension that gives courage: turn it into contrast."
+        },
+        "trine": {
+          "n": "Trine",
+          "s": "a natural talent: it comes to you without effort."
+        },
+        "opp": {
+          "n": "Opposition",
+          "s": "two poles: look for the balance between them."
+        }
+      }
+    },
+    "audio": {
+      "kicker": "To listen to",
+      "title": "Your week",
+      "lead": "The sky of the next seven days seen from your Venus and your Sun, read aloud.",
+      "off": "The horoscope to listen to is switched off right now.",
+      "noBirth": "Add your birth date to prepare your week.",
+      "addBirth": "Add your details",
+      "forSigns": "Venus {venus} · Sun {sun}",
+      "intro": "Here is your week at House of Venus.",
+      "introName": "{name}, here is your week at House of Venus.",
+      "venusHouse": "Venus is now in {sign} and {text}.",
+      "sunHouse": "The Sun in {sign} {text}.",
+      "yourSign": "That's your sign: you will feel it more.",
+      "ingress": "On {day} {body} moves into {sign}.",
+      "phase": {
+        "new": "On {day} a new moon in {sign}: a good day to begin something new.",
+        "full": "On {day} a full moon in {sign}: time to finish something and let go.",
+        "quarter1": "On {day} the first quarter in {sign}: take a step forward.",
+        "quarter3": "On {day} the last quarter in {sign}: tidy up and draw conclusions."
+      },
+      "tip": {
+        "fire": "Tip of the week: one bold colour is enough.",
+        "earth": "Tip of the week: choose a good fabric and comfort.",
+        "air": "Tip of the week: play with a print or an accessory.",
+        "water": "Tip of the week: softness and something sentimental."
+      },
+      "outro": "Have a good week. Talk to you next time.",
+      "play": "Listen",
+      "pause": "Pause",
+      "resume": "Continue",
+      "stop": "Stop",
+      "speed": "Speed",
+      "noVoice": "This browser does not read aloud. The text is below.",
+      "house": {
+        "1": "focuses on you: a new image, a haircut, courage in the mirror",
+        "2": "looks at your money: buy less but better",
+        "3": "livens up conversations: accessories that start a dialogue",
+        "4": "comes home: comfort, knits, a tidy wardrobe",
+        "5": "brings pleasure: a date, colour, something playful",
+        "6": "tidies your days: practical pieces, repairs, a plan",
+        "7": "looks at partnership: outfits for two, gifts",
+        "8": "goes deep: black, sensuality, letting go of the old",
+        "9": "invites you to travel: pieces for the road, new inspiration",
+        "10": "backs your career: a blazer, classics, a strong entrance",
+        "11": "connects you with people: meetings, swaps, something unusual",
+        "12": "asks you to rest: soft fabrics, quiet, intuition"
+      }
+    },
+    "course": {
+      "kicker": "Mini course",
+      "title": "Astrology of style",
+      "lead": "Six short lessons, a quiz and a certificate. Learn to read your chart like a wardrobe.",
+      "off": "The course is switched off right now.",
+      "signIn": "Create an account or sign in to save your progress and get the certificate.",
+      "signInBtn": "Sign in",
+      "tab": {
+        "lessons": "Lessons",
+        "quiz": "Quiz",
+        "cert": "Certificate"
+      },
+      "try": "Try it:",
+      "done": "Read, next",
+      "toQuiz": "All lessons done: on to the quiz",
+      "retry": "You have {score}/{total}. You need {pass}: try again.",
+      "check": "Check answers",
+      "certTitle": "Certificate of completion · Astrology of style",
+      "certText": "completed the course and can read a chart like a wardrobe",
+      "certScore": "Score",
+      "certAnon": "House of Venus guest",
+      "download": "Download the certificate (PNG)",
+      "lessons": {
+        "venus": {
+          "t": "Venus: your taste",
+          "p": {
+            "0": "Venus tells what you find beautiful. It is the heart of the wardrobe: colours, textures and the pieces you return to without thinking.",
+            "1": "Venus in fire loves daring, in earth quality, in air play, in water mood.",
+            "2": "When you buy with your Venus, pieces stay with you for years."
+          },
+          "task": "Check your Venus sign and find three pieces in your wardrobe that suit it."
+        },
+        "elements": {
+          "t": "Four elements in the wardrobe",
+          "p": {
+            "0": "Fire: colour, movement, shine. Earth: natural fabrics, a solid cut. Air: prints, lightness, contrasts. Water: softness, drapes, pastels.",
+            "1": "Your dominant element is the safe everyday choice.",
+            "2": "The element you lack is an accent that brings freshness."
+          },
+          "task": "Put together one outfit from the element you have least of."
+        },
+        "moon": {
+          "t": "Moon: comfort and home",
+          "p": {
+            "0": "The Moon tells what you rest in and what soothes you.",
+            "1": "These are the pieces you wear when nobody is looking: pyjamas, a sweater, favourite socks.",
+            "2": "Good clothes for home are style too: care for them like the ones you wear out."
+          },
+          "task": "Choose one piece you wear at home that you want to swap for a more beautiful one."
+        },
+        "asc": {
+          "t": "Ascendant: the first impression",
+          "p": {
+            "0": "The ascendant is how you walk into a room. It is the cover, not the whole book.",
+            "1": "For work, a date, an interview: dress the ascendant first.",
+            "2": "Without a birth time the ascendant is unknown: then Venus and the Sun are enough."
+          },
+          "task": "Think how you want to come across at a first meeting and choose one piece for it."
+        },
+        "mars": {
+          "t": "Mars and Mercury: cut and details",
+          "p": {
+            "0": "Mars is energy and cut: straight lines, sharp shoulders or soft movement.",
+            "1": "Mercury is the details you speak with: jewellery, scarves, words, prints.",
+            "2": "Together they tell how you move and what you say without words."
+          },
+          "task": "Add to tomorrow's outfit one detail that says something about you."
+        },
+        "cycles": {
+          "t": "Cycles: the Moon and the seasons",
+          "p": {
+            "0": "The new moon is a good moment to start a new style, the full moon to let go of what you don't wear.",
+            "1": "Seasons change fabrics, not you: your Venus stays the same.",
+            "2": "Less, better, longer: vintage is the most astrological way to dress, because it knows cycles."
+          },
+          "task": "Mark the next full moon in your calendar as a wardrobe tidying day."
+        }
+      },
+      "quiz": {
+        "0": {
+          "q": "Which planet says most about your taste?",
+          "o": {
+            "0": "Mars",
+            "1": "Venus",
+            "2": "Saturn"
+          },
+          "a": "1"
+        },
+        "1": {
+          "q": "Which element loves natural fabrics and a solid cut?",
+          "o": {
+            "0": "Earth",
+            "1": "Air",
+            "2": "Fire"
+          },
+          "a": "0"
+        },
+        "2": {
+          "q": "What does the Moon say in style?",
+          "o": {
+            "0": "How you look at work",
+            "1": "What you rest in",
+            "2": "How much you spend"
+          },
+          "a": "1"
+        },
+        "3": {
+          "q": "What do you need to know your ascendant?",
+          "o": {
+            "0": "Just the date",
+            "1": "Time and place of birth",
+            "2": "Your Chinese sign"
+          },
+          "a": "1"
+        },
+        "4": {
+          "q": "Which moment of the Moon is good for tidying your wardrobe?",
+          "o": {
+            "0": "Full moon",
+            "1": "First quarter",
+            "2": "Every day the same"
+          },
+          "a": "0"
+        },
+        "5": {
+          "q": "The details you speak with belong to:",
+          "o": {
+            "0": "Jupiter",
+            "1": "Mercury",
+            "2": "The Moon"
+          },
+          "a": "1"
+        }
+      }
     }
   }
 }

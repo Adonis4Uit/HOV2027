@@ -24,7 +24,7 @@ const TILES: Tile[] = [
 ];
 
 /** Pages already built (the others join as they are finished). */
-const READY = new Set(["rituals", "diary", "looks", "auctions", "care", "birthday"]);
+const READY = new Set(["rituals", "diary", "wheel", "solar", "audio", "course", "looks", "auctions", "care", "birthday"]);
 
 function TileCard({ x }: { x: Tile }) {
   const t = useTranslations("Extras.app.more");

@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BlockedGate } from "@/components/auth/BlockedGate";
 import { BagDrawer } from "@/components/bag/BagDrawer";
 import { BagHolds } from "@/components/shop/PieceExtras";
+import { ImpersonateBar } from "@/components/admin/ImpersonateBar";
 import { BottomBar } from "@/components/layout/BottomBar";
 import { ServiceWorker } from "@/components/layout/InstallApp";
 import { MaintenanceGate } from "@/components/layout/MaintenanceGate";
@@ -97,6 +98,7 @@ export default async function SiteLayout({ children, params }: { children: React
       {note && (
         <div className="bg-ink px-6 py-2.5 text-center text-[11px] tracking-[0.22em] text-bg uppercase">{note}</div>
       )}
+      <ImpersonateBar />
       <SiteHeader shopEnabled={settings.shopEnabled} items={settings.nav} extra={settings.navExtra} locale={locale} sections={settings.sections} look={settings.headerStyle} />
       <main data-shop={settings.shopEnabled ? "on" : "off"}>{children}</main>
       <SiteFooter shopEnabled={settings.shopEnabled} contact={settings.contact} paymentMethods={settings.paymentMethods} columns={settings.footer} locale={locale} sections={settings.sections} />

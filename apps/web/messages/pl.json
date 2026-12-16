@@ -6265,6 +6265,315 @@
       "avgMood": "Średni nastrój",
       "bestCard": "Najlepiej czujesz się w dni karty „{card}”.",
       "history": "Historia"
+    },
+    "solar": {
+      "kicker": "Twój nowy rok",
+      "title": "Powrót Słońca",
+      "lead": "Minuta, w której Słońce wraca na miejsce z Twoich narodzin, i niebo tej chwili przetłumaczone na styl.",
+      "off": "Powrót Słońca jest teraz wyłączony.",
+      "noBirth": "Dodaj datę urodzenia (najlepiej z godziną i miastem), aby policzyć powrót Słońca.",
+      "addBirth": "Uzupełnij dane",
+      "thisYear": "Ten rok",
+      "nextYear": "Następny",
+      "moment": "Twój rok {year} zaczyna się",
+      "where": "Liczone dla miasta: {city}",
+      "noCity": "Dodaj miasto urodzenia, by poznać ascendent roku.",
+      "ascTitle": "Ascendent roku",
+      "moonTitle": "Księżyc roku",
+      "venusTitle": "Wenus roku",
+      "cardTitle": "Karta roku",
+      "py": "rok osobisty {n}",
+      "asc": {
+        "aries": "Rok odważnych pierwszych wrażeń: czerwień, mocne linie, mniej wahania.",
+        "taurus": "Rok jakości: mniej rzeczy, lepsze tkaniny, wygoda, która wygląda drogo.",
+        "gemini": "Rok zmian i lekkości: warstwy, wzory, rzeczy do łączenia na sto sposobów.",
+        "cancer": "Rok miękkości i domu: dzianiny, rzeczy z historią, coś po babci.",
+        "leo": "Rok sceny: złoto, jeden mocny element, który wszyscy zapamiętają.",
+        "virgo": "Rok porządku: idealna biała koszula, krój bez błędu, naprawy.",
+        "libra": "Rok harmonii: pastele, proporcje, piękno w parze z kimś.",
+        "scorpio": "Rok przemiany: czerń, skóra, rzeczy, które coś mówią bez słów.",
+        "sagittarius": "Rok podróży: wygodne buty, płaszcz na drogę, etniczne akcenty.",
+        "capricorn": "Rok struktury: klasyka, marynarka, inwestycja na lata.",
+        "aquarius": "Rok oryginalności: rzeczy, których nikt nie ma, eksperymenty.",
+        "pisces": "Rok marzeń: zwiewne tkaniny, kolory wody, intuicja zamiast reguł."
+      },
+      "moon": {
+        "fire": "Emocje szybkie i gorące: ubieraj się dla energii, nie dla wygody.",
+        "earth": "Potrzebujesz spokoju i dotyku: naturalne tkaniny dadzą Ci oparcie.",
+        "air": "Głowa pełna pomysłów: lekkie rzeczy i rozmowy o stylu.",
+        "water": "Rok wrażliwości: miękkie tkaniny i rzeczy z sentymentem."
+      },
+      "venus": {
+        "fire": "Pociągają Cię odważne kolory i rzeczy z charakterem.",
+        "earth": "Szukasz rzeczy na lata: dobre materiały, ponadczasowy krój.",
+        "air": "Lubisz zabawę stylem: wzory, kontrasty, coś nieoczywistego.",
+        "water": "Piękno przez nastrój: drapowania, połysk, delikatność."
+      },
+      "pyText": {
+        "1": "Rok początków: nowa garderoba zaczyna się od jednej decyzji.",
+        "2": "Rok współpracy: styl w parze, wymiany, prezenty.",
+        "3": "Rok ekspresji: kolor, zabawa, pokaż się.",
+        "4": "Rok fundamentów: buduj szafę kapsułową.",
+        "5": "Rok zmian: podróże, eksperymenty, nowe krawieckie przygody.",
+        "6": "Rok domu i serca: piękno na co dzień, naprawy.",
+        "7": "Rok refleksji: mniej, ale z sensem, rzeczy z duszą.",
+        "8": "Rok mocy: inwestycja w jedną wielką rzecz.",
+        "9": "Rok zamknięć: oddaj, co było, zrób miejsce na nowy cykl."
+      }
+    },
+    "wheel": {
+      "kicker": "Twój horoskop",
+      "title": "Koło urodzeniowe",
+      "lead": "Dotknij planety, aby zobaczyć, co mówi o Twoim stylu, i jak łączy się z innymi.",
+      "off": "Koło urodzeniowe jest teraz wyłączone.",
+      "noBirth": "Dodaj datę urodzenia, aby narysować Twoje koło.",
+      "addBirth": "Uzupełnij dane",
+      "hint": "Dotknij planety na kole lub poniżej.",
+      "with": "z: {p}",
+      "p": {
+        "sun": "Słońce",
+        "moon": "Księżyc",
+        "mercury": "Merkury",
+        "venus": "Wenus",
+        "mars": "Mars",
+        "jupiter": "Jowisz",
+        "saturn": "Saturn"
+      },
+      "m": {
+        "sun": {
+          "t": "Twoje światło",
+          "s": "Kim jesteś, gdy wchodzisz do pokoju: kolor i sylwetka, w których czujesz się sobą."
+        },
+        "moon": {
+          "t": "Twoja wygoda",
+          "s": "W czym odpoczywasz: tkaniny i rzeczy, które Cię koją."
+        },
+        "mercury": {
+          "t": "Twoje detale",
+          "s": "Jak mówisz przez ubrania: dodatki, wzory, napisy, małe sygnały."
+        },
+        "venus": {
+          "t": "Twój gust",
+          "s": "Co uważasz za piękne: to serce Twojej szafy."
+        },
+        "mars": {
+          "t": "Twój ruch",
+          "s": "Krój i energia: jak się poruszasz i ile odwagi nosisz."
+        },
+        "jupiter": {
+          "t": "Twój luksus",
+          "s": "Gdzie warto zainwestować i co Cię rozwija."
+        },
+        "saturn": {
+          "t": "Twoja struktura",
+          "s": "Klasyka, dyscyplina i rzeczy, które zostają na lata."
+        }
+      },
+      "a": {
+        "conj": {
+          "n": "Koniunkcja",
+          "s": "te energie działają razem, mocno widoczne w Twoim stylu."
+        },
+        "sext": {
+          "n": "Sekstyl",
+          "s": "łatwa współpraca: wystarczy mały krok, by to wykorzystać."
+        },
+        "square": {
+          "n": "Kwadratura",
+          "s": "napięcie, które daje odwagę: rób z niego kontrast."
+        },
+        "trine": {
+          "n": "Trygon",
+          "s": "naturalny talent: to Ci wychodzi bez wysiłku."
+        },
+        "opp": {
+          "n": "Opozycja",
+          "s": "dwa bieguny: szukaj równowagi między nimi."
+        }
+      }
+    },
+    "audio": {
+      "kicker": "Do słuchania",
+      "title": "Twój tydzień",
+      "lead": "Niebo najbliższych siedmiu dni widziane z Twojej Wenus i Twojego Słońca, przeczytane na głos.",
+      "off": "Horoskop do słuchania jest teraz wyłączony.",
+      "noBirth": "Dodaj datę urodzenia, aby przygotować Twój tydzień.",
+      "addBirth": "Uzupełnij dane",
+      "forSigns": "Wenus {venus} · Słońce {sun}",
+      "intro": "Oto Twój tydzień w House of Venus.",
+      "introName": "{name}, oto Twój tydzień w House of Venus.",
+      "venusHouse": "Wenus jest teraz w znaku {sign} i {text}.",
+      "sunHouse": "Słońce w znaku {sign} {text}.",
+      "yourSign": "To Twój znak: poczujesz to mocniej.",
+      "ingress": "{day} · {body} wchodzi do znaku {sign}.",
+      "phase": {
+        "new": "{day} · nów w znaku {sign}: dobry dzień, by zacząć coś nowego.",
+        "full": "{day} · pełnia w znaku {sign}: czas, by coś zakończyć i odpuścić.",
+        "quarter1": "{day} · pierwsza kwadra w znaku {sign}: zrób krok naprzód.",
+        "quarter3": "{day} · ostatnia kwadra w znaku {sign}: porządki i wnioski."
+      },
+      "tip": {
+        "fire": "Wskazówka tygodnia: jeden śmiały kolor wystarczy.",
+        "earth": "Wskazówka tygodnia: postaw na dobrą tkaninę i wygodę.",
+        "air": "Wskazówka tygodnia: pobaw się wzorem albo dodatkiem.",
+        "water": "Wskazówka tygodnia: miękkość i coś z sentymentem."
+      },
+      "outro": "Dobrego tygodnia. Do usłyszenia w następnym.",
+      "play": "Słuchaj",
+      "pause": "Pauza",
+      "resume": "Dalej",
+      "stop": "Stop",
+      "speed": "Tempo",
+      "noVoice": "Ta przeglądarka nie czyta na głos. Tekst jest poniżej.",
+      "house": {
+        "1": "skupia się na Tobie: nowy wizerunek, fryzura, odwaga w lustrze",
+        "2": "patrzy na Twoje finanse: kupuj mniej, ale lepiej",
+        "3": "ożywia rozmowy: dodatki, które zaczynają dialog",
+        "4": "wraca do domu: wygoda, dzianiny, porządek w szafie",
+        "5": "przynosi przyjemność: randka, kolor, coś dla zabawy",
+        "6": "porządkuje codzienność: rzeczy praktyczne, naprawy, plan",
+        "7": "patrzy na partnerstwo: stylizacje w parze, prezenty",
+        "8": "pogłębia: czerń, zmysłowość, oddanie tego, co stare",
+        "9": "zaprasza w drogę: rzeczy na podróż, nowe inspiracje",
+        "10": "stawia na karierę: marynarka, klasyka, mocne wejście",
+        "11": "łączy z ludźmi: spotkania, wymiany, coś nietypowego",
+        "12": "prosi o odpoczynek: miękkie tkaniny, cisza, intuicja"
+      }
+    },
+    "course": {
+      "kicker": "Mini kurs",
+      "title": "Astrologia stylu",
+      "lead": "Sześć krótkich lekcji, quiz i certyfikat. Naucz się czytać swój horoskop jak szafę.",
+      "off": "Kurs jest teraz wyłączony.",
+      "signIn": "Załóż konto lub zaloguj się, aby zapisywać postępy i dostać certyfikat.",
+      "signInBtn": "Zaloguj się",
+      "tab": {
+        "lessons": "Lekcje",
+        "quiz": "Quiz",
+        "cert": "Certyfikat"
+      },
+      "try": "Spróbuj:",
+      "done": "Przeczytane, dalej",
+      "toQuiz": "Wszystkie lekcje za Tobą: do quizu",
+      "retry": "Masz {score}/{total}. Potrzeba {pass}: spróbuj jeszcze raz.",
+      "check": "Sprawdź odpowiedzi",
+      "certTitle": "Certyfikat ukończenia kursu Astrologia stylu",
+      "certText": "ukończył(a) kurs i umie czytać horoskop jak szafę",
+      "certScore": "Wynik",
+      "certAnon": "Gość House of Venus",
+      "download": "Pobierz certyfikat (PNG)",
+      "lessons": {
+        "venus": {
+          "t": "Wenus: Twój gust",
+          "p": {
+            "0": "Wenus mówi, co uważasz za piękne. To serce szafy: kolory, faktury i rzeczy, do których wracasz bez zastanowienia.",
+            "1": "Wenus w ogniu kocha odwagę, w ziemi jakość, w powietrzu zabawę, w wodzie nastrój.",
+            "2": "Gdy kupujesz zgodnie z Wenus, rzeczy zostają z Tobą na lata."
+          },
+          "task": "Sprawdź znak swojej Wenus i znajdź w szafie trzy rzeczy, które do niego pasują."
+        },
+        "elements": {
+          "t": "Cztery żywioły w szafie",
+          "p": {
+            "0": "Ogień: kolor, ruch, połysk. Ziemia: naturalne tkaniny, solidny krój. Powietrze: wzory, lekkość, kontrasty. Woda: miękkość, drapowania, pastele.",
+            "1": "Twój dominujący żywioł to bezpieczny wybór na co dzień.",
+            "2": "Żywioł, którego Ci brakuje, to akcent, który dodaje świeżości."
+          },
+          "task": "Ułóż jedną stylizację z żywiołu, którego masz najmniej."
+        },
+        "moon": {
+          "t": "Księżyc: wygoda i dom",
+          "p": {
+            "0": "Księżyc mówi, w czym odpoczywasz i co Cię koi.",
+            "1": "To rzeczy, które nosisz, gdy nikt nie patrzy: piżama, sweter, ulubione skarpety.",
+            "2": "Dobre ubrania domowe to też styl: zadbaj o nie jak o te wyjściowe."
+          },
+          "task": "Wybierz jedną rzecz domową, którą chcesz zamienić na piękniejszą."
+        },
+        "asc": {
+          "t": "Ascendent: pierwsze wrażenie",
+          "p": {
+            "0": "Ascendent to sposób, w jaki wchodzisz do pokoju. To okładka, nie cała książka.",
+            "1": "Do pracy, na randkę, na rozmowę: ubierz najpierw ascendent.",
+            "2": "Bez godziny urodzenia ascendent jest nieznany: wtedy wystarczą Wenus i Słońce."
+          },
+          "task": "Pomyśl, jak chcesz być odebrana/odebrany na pierwszym spotkaniu, i dobierz do tego jeden element."
+        },
+        "mars": {
+          "t": "Mars i Merkury: krój i detale",
+          "p": {
+            "0": "Mars to energia i krój: proste linie, ostre ramiona albo miękki ruch.",
+            "1": "Merkury to detale, którymi mówisz: biżuteria, apaszki, napisy, wzory.",
+            "2": "Razem mówią, jak się poruszasz i co komunikujesz bez słów."
+          },
+          "task": "Dodaj do jutrzejszej stylizacji jeden detal, który coś o Tobie mówi."
+        },
+        "cycles": {
+          "t": "Cykle: Księżyc i pory roku",
+          "p": {
+            "0": "Nów to dobry moment, by zacząć nowy styl, pełnia by oddać to, czego nie nosisz.",
+            "1": "Pory roku zmieniają tkaniny, nie Ciebie: Twoja Wenus zostaje ta sama.",
+            "2": "Mniej, lepiej, dłużej: vintage to najbardziej astrologiczny sposób ubierania się, bo zna cykle."
+          },
+          "task": "Zapisz w kalendarzu najbliższą pełnię jako dzień porządków w szafie."
+        }
+      },
+      "quiz": {
+        "0": {
+          "q": "Która planeta najbardziej mówi o Twoim guście?",
+          "o": {
+            "0": "Mars",
+            "1": "Wenus",
+            "2": "Saturn"
+          },
+          "a": "1"
+        },
+        "1": {
+          "q": "Jaki żywioł lubi naturalne tkaniny i solidny krój?",
+          "o": {
+            "0": "Ziemia",
+            "1": "Powietrze",
+            "2": "Ogień"
+          },
+          "a": "0"
+        },
+        "2": {
+          "q": "Co mówi Księżyc w stylu?",
+          "o": {
+            "0": "Jak wyglądasz w pracy",
+            "1": "W czym odpoczywasz",
+            "2": "Ile wydajesz"
+          },
+          "a": "1"
+        },
+        "3": {
+          "q": "Czego potrzeba, by znać ascendent?",
+          "o": {
+            "0": "Tylko daty",
+            "1": "Godziny i miejsca urodzenia",
+            "2": "Znaku chińskiego"
+          },
+          "a": "1"
+        },
+        "4": {
+          "q": "Który moment Księżyca jest dobry na porządki w szafie?",
+          "o": {
+            "0": "Pełnia",
+            "1": "Pierwsza kwadra",
+            "2": "Każdy dzień tak samo"
+          },
+          "a": "0"
+        },
+        "5": {
+          "q": "Za detale, którymi mówisz, odpowiada:",
+          "o": {
+            "0": "Jowisz",
+            "1": "Merkury",
+            "2": "Księżyc"
+          },
+          "a": "1"
+        }
+      }
     }
   }
 }

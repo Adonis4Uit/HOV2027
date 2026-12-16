@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { setSimulation } from "@/components/hovapp/useAppAccount";
 import { SimCheckout, type SimMethod, type SimOutcome, type SimResult } from "@/components/sim/SimCheckout";
 import { cn } from "@/lib/cn";
+import { enterAs } from "@/lib/impersonate";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useToast } from "./Toaster";
 import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass } from "./ui";
@@ -73,6 +74,16 @@ const T = {
   simOn: { pl: "krok po kroku", en: "step by step", it: "passo per passo" },
   simOff: { pl: "opłacane od razu", en: "paid at once", it: "pagato subito" },
   reload: { pl: "Odśwież", en: "Reload", it: "Aggiorna" },
+  enterSite: { pl: "Wejdź jako (strona)", en: "Enter as (site)", it: "Entra come (sito)" },
+  enterApp: { pl: "Wejdź jako (aplikacja)", en: "Enter as (app)", it: "Entra come (app)" },
+  enterNote: {
+    pl: "„Wejdź jako” loguje Cię na to konto testowe w tej samej przeglądarce, bez hasła. U góry zobaczysz złoty pasek „Jesteś w koncie testowym” z przyciskiem „Wróć do administratora”: jedno kliknięcie i wracasz na swoje konto. Hasło i link są potrzebne tylko na innym urządzeniu.",
+    en: "“Enter as” signs you in to this test account in this same browser, with no password. At the top you will see a gold bar “You are in a test account” with “Back to administrator”: one click and you are back in your own account. The password and the link are only needed on another device.",
+    it: "«Entra come» ti fa entrare in questo account di prova nello stesso browser, senza password. In alto vedrai una barra dorata «Sei in un account di prova» con «Torna all'amministratore»: un clic e torni nel tuo account. Password e link servono solo su un altro dispositivo.",
+  },
+  namePh: { pl: "np. Anna Testowa (puste = wymyślę imię)", en: "e.g. Anna Test (empty = I'll pick a name)", it: "es. Anna Prova (vuoto = scelgo io un nome)" },
+  emailPh: { pl: "puste = Twój e-mail z dopiskiem +hovtest", en: "empty = your e-mail with a +hovtest tag", it: "vuoto = la tua email con +hovtest" },
+  quickNote: { pl: "Szybkie przyciski używają nazwy wpisanej wyżej (jeśli jest).", en: "The quick buttons use the name typed above (if any).", it: "I pulsanti rapidi usano il nome scritto sopra (se c'è)." },
   testModeOff: { pl: "Tryb testowy jest wyłączony: włącz go niżej (Strona / Aplikacja), aby konta testowe płaciły na niby.", en: "Test mode is off: switch it on below (Site / App) so test accounts pay with play money.", it: "La modalità di prova è spenta: accendila qui sotto (Sito / App) perché gli account di prova paghino con soldi finti." },
 } satisfies Record<string, P3>;
 
@@ -112,7 +123,8 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
   useEffect(() => { if (open) void loadLedger(open); }, [open, loadLedger]);
 
   const create = async (preset?: { name: string; credits: number; days: number }) => {
-    const f = preset ?? form;
+    const base = form.name.trim() || autoName();
+    const f = preset ? { ...preset, name: `${base} · ${preset.name}` } : { ...form, name: base };
     if (!f.name.trim()) return;
     const { error } = await sb.from("app_personas").insert({ name: f.name.trim().slice(0, 60), credits: Math.max(0, f.credits | 0), premium_until: f.days > 0 ? new Date(Date.now() + f.days * 864e5).toISOString() : null, note: ("note" in f ? (f as typeof form).note : "") || null });
     toast(error ? error.message : "✓", error ? "error" : "ok");
@@ -130,6 +142,10 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
     if (simId === p.id) { setSimulation(null); setSimId(null); }
     setConfirm("");
     void loadPeople();
+  };
+  const autoName = () => {
+    const pool = ["Anna", "Bianca", "Celina", "Dora", "Ewa", "Flora", "Giulia", "Hanna", "Iga", "Julia", "Kinga", "Lena", "Marta", "Nina", "Olga", "Paola", "Róża", "Sara", "Tosia", "Wiktoria"];
+    return `${pool[Math.floor(Math.random() * pool.length)]} Test ${Math.floor(Math.random() * 90 + 10)}`;
   };
   const pickSim = (id: string | null) => { setSimulation(id); setSimId(id); toast("✓", "ok"); };
   const refund = async (e: PEntry) => {
@@ -164,7 +180,7 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
   };
   const createAcc = async () => {
     setBusy("create");
-    const r = await call({ action: "create", name: acc.name, label: acc.label, email: acc.email || undefined, pln: acc.pln, eur: acc.eur, credits: acc.credits, premiumDays: acc.days, site: acc.site, app: acc.app, simulate: acc.simulate, locale: loc });
+    const r = await call({ action: "create", name: acc.name.trim() || autoName(), label: acc.label, email: acc.email || undefined, pln: acc.pln, eur: acc.eur, credits: acc.credits, premiumDays: acc.days, site: acc.site, app: acc.app, simulate: acc.simulate, locale: loc });
     setBusy("");
     if (r?.ok) { setMade({ email: r.email!, password: r.password! }); void loadTesters(); }
   };
@@ -197,19 +213,20 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
       {only !== "site" && <Card title={T.appTitle[L]} action={<button type="button" className={btnGhost} onClick={() => void loadPeople()}>{T.reload[L]}</button>}>
         <p className="mb-5 text-sm leading-relaxed text-black/55 dark:text-white/55">{T.appLead[L]}</p>
         <div className="grid gap-3 sm:grid-cols-4">
-          <Field label={T.name[L]}><input className={inputClass} value={form.name} maxLength={60} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
+          <Field label={T.name[L]}><input className={inputClass} value={form.name} maxLength={60} placeholder={T.namePh[L]} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
           <Field label={T.credits[L]}><input type="number" min={0} className={inputClass} value={form.credits} onChange={(e) => setForm({ ...form, credits: Number(e.target.value) })} /></Field>
           <Field label={T.premiumDays[L]}><input type="number" min={0} className={inputClass} value={form.days} onChange={(e) => setForm({ ...form, days: Number(e.target.value) })} /></Field>
           <Field label={T.note[L]}><input className={inputClass} value={form.note} maxLength={120} onChange={(e) => setForm({ ...form, note: e.target.value })} /></Field>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <button type="button" className={btnPrimary} disabled={!form.name.trim()} onClick={() => void create()}>{T.create[L]}</button>
+          <button type="button" className={btnPrimary} onClick={() => void create()}>{T.create[L]}</button>
           <span className="ml-2 text-xs text-black/45 dark:text-white/45">{T.presets[L]}:</span>
           <button type="button" className={small} onClick={() => void create({ name: T.pOnly[L], credits: 0, days: 30 })}>{T.pOnly[L]}</button>
           <button type="button" className={small} onClick={() => void create({ name: T.cOnly[L], credits: 100, days: 0 })}>{T.cOnly[L]}</button>
           <button type="button" className={small} onClick={() => void create({ name: T.both[L], credits: 100, days: 30 })}>{T.both[L]}</button>
           <button type="button" className={small} onClick={() => void create({ name: T.none[L], credits: 0, days: 0 })}>{T.none[L]}</button>
         </div>
+        <p className="mt-2 text-xs text-black/45 dark:text-white/45">{T.quickNote[L]}</p>
 
         {simId && <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-sky-500/10 px-4 py-3 text-sm"><span>{people.find((p) => p.id === simId)?.name} · {T.active[L]}</span><button type="button" className={small} onClick={() => pickSim(null)}>{T.stop[L]}</button></div>}
 
@@ -263,11 +280,12 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
       </Card>}
 
       <Card title={T.siteTitle[L]} action={<button type="button" className={btnGhost} onClick={() => void loadTesters()}>{T.reload[L]}</button>}>
-        <p className="mb-5 text-sm leading-relaxed text-black/55 dark:text-white/55">{T.siteLead[L]}</p>
+        <p className="mb-3 text-sm leading-relaxed text-black/55 dark:text-white/55">{T.siteLead[L]}</p>
+        <p className="mb-5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm leading-relaxed">{T.enterNote[L]}</p>
         <div className="grid gap-3 sm:grid-cols-3">
-          <Field label={T.name[L]}><input className={inputClass} value={acc.name} maxLength={60} onChange={(e) => setAcc({ ...acc, name: e.target.value })} /></Field>
+          <Field label={T.name[L]}><input className={inputClass} value={acc.name} maxLength={60} placeholder={T.namePh[L]} onChange={(e) => setAcc({ ...acc, name: e.target.value })} /></Field>
           <Field label={T.label[L]}><input className={inputClass} value={acc.label} maxLength={60} onChange={(e) => setAcc({ ...acc, label: e.target.value })} /></Field>
-          <Field label={T.email[L]}><input type="email" className={inputClass} value={acc.email} onChange={(e) => setAcc({ ...acc, email: e.target.value })} /></Field>
+          <Field label={T.email[L]}><input type="email" className={inputClass} value={acc.email} placeholder={T.emailPh[L]} onChange={(e) => setAcc({ ...acc, email: e.target.value })} /></Field>
           <Field label={T.pln[L]}><input type="number" min={0} className={inputClass} value={acc.pln} onChange={(e) => setAcc({ ...acc, pln: Number(e.target.value) })} /></Field>
           <Field label={T.eur[L]}><input type="number" min={0} className={inputClass} value={acc.eur} onChange={(e) => setAcc({ ...acc, eur: Number(e.target.value) })} /></Field>
           <Field label={`${T.credits[L]} · ${T.premiumDays[L]}`}>
@@ -279,7 +297,7 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
           <label className="flex items-center gap-2"><input type="checkbox" checked={acc.app} onChange={(e) => setAcc({ ...acc, app: e.target.checked })} className="h-4 w-4 accent-[#B08D57]" />{T.app[L]}</label>
           <label className="flex items-center gap-2"><input type="checkbox" checked={acc.simulate} onChange={(e) => setAcc({ ...acc, simulate: e.target.checked })} className="h-4 w-4 accent-[#B08D57]" />{T.simulate[L]}</label>
         </div>
-        <div className="mt-4"><button type="button" className={btnPrimary} disabled={busy === "create" || !acc.name.trim()} onClick={() => void createAcc()}>{busy === "create" ? "…" : T.createAcc[L]}</button></div>
+        <div className="mt-4"><button type="button" className={btnPrimary} disabled={busy === "create"} onClick={() => void createAcc()}>{busy === "create" ? "…" : T.createAcc[L]}</button></div>
         {made && (
           <div className="mt-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm">
             <p className="font-medium">{T.made[L]}</p>
@@ -309,6 +327,8 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
                   </div>
                   {t.puppet && (
                     <div className="flex flex-wrap gap-2">
+                      <button type="button" className={cn(btnPrimary, "h-9 text-xs")} disabled={!!busy} onClick={async () => { setBusy(t.id); const r = await enterAs(t.id, t.name || t.email, `/${loc}/account`); setBusy(""); if (r !== "ok") toast(r, "error"); }}>{T.enterSite[L]}</button>
+                      {t.app && <button type="button" className={small} disabled={!!busy} onClick={async () => { setBusy(t.id); const r = await enterAs(t.id, t.name || t.email, `/${loc}/hovapp`); setBusy(""); if (r !== "ok") toast(r, "error"); }}>{T.enterApp[L]}</button>}
                       <button type="button" className={small} disabled={!!busy} onClick={async () => { setBusy(t.id); const r = await call({ action: "link", user: t.id, next: "/account" }); setBusy(""); if (r?.url) setLink({ id: t.id, url: r.url }); }}>{T.link[L]}</button>
                       <button type="button" className={small} disabled={!!busy} onClick={async () => { const r = await call({ action: "password", user: t.id }); if (r?.password) setMade({ email: t.email, password: r.password }); }}>{T.newPass[L]}</button>
                       <button type="button" className={cn(btnDanger, "h-9 text-xs")} onClick={async () => { if (confirm !== t.id) { setConfirm(t.id); return toast(T.sure[L], "ok"); } setConfirm(""); const r = await call({ action: "delete", user: t.id }); if (r?.ok) void loadTesters(); }}>{confirm === t.id ? T.sure[L] : T.del[L]}</button>

@@ -6265,6 +6265,315 @@
       "avgMood": "Umore medio",
       "bestCard": "Ti senti meglio nei giorni della carta «{card}».",
       "history": "Storico"
+    },
+    "solar": {
+      "kicker": "Il tuo nuovo anno",
+      "title": "Ritorno solare",
+      "lead": "Il minuto in cui il Sole torna dov'era alla tua nascita, e il cielo di quel minuto tradotto in stile.",
+      "off": "Il ritorno solare ora è spento.",
+      "noBirth": "Aggiungi la data di nascita (meglio con ora e città) per calcolare il ritorno solare.",
+      "addBirth": "Completa i dati",
+      "thisYear": "Quest'anno",
+      "nextYear": "Il prossimo",
+      "moment": "Il tuo {year} comincia",
+      "where": "Calcolato per: {city}",
+      "noCity": "Aggiungi la città di nascita per vedere l'ascendente dell'anno.",
+      "ascTitle": "Ascendente dell'anno",
+      "moonTitle": "Luna dell'anno",
+      "venusTitle": "Venere dell'anno",
+      "cardTitle": "Carta dell'anno",
+      "py": "anno personale {n}",
+      "asc": {
+        "aries": "Un anno di prime impressioni audaci: rosso, linee forti, meno esitazioni.",
+        "taurus": "Un anno di qualità: meno cose, tessuti migliori, comodità che sembra preziosa.",
+        "gemini": "Un anno di cambiamento e leggerezza: strati, stampe, pezzi da abbinare in cento modi.",
+        "cancer": "Un anno di morbidezza e di casa: maglie, pezzi con una storia, qualcosa della nonna.",
+        "leo": "Un anno sul palco: oro, un pezzo forte che tutti ricorderanno.",
+        "virgo": "Un anno di ordine: la camicia bianca perfetta, un taglio impeccabile, riparazioni.",
+        "libra": "Un anno di armonia: pastelli, proporzioni, bellezza condivisa con qualcuno.",
+        "scorpio": "Un anno di trasformazione: nero, pelle, pezzi che parlano senza parole.",
+        "sagittarius": "Un anno di viaggi: scarpe comode, un cappotto per la strada, tocchi etnici.",
+        "capricorn": "Un anno di struttura: classici, un blazer, un investimento per anni.",
+        "aquarius": "Un anno di originalità: pezzi che nessuno ha, esperimenti.",
+        "pisces": "Un anno di sogni: tessuti leggeri, colori dell'acqua, intuito al posto delle regole."
+      },
+      "moon": {
+        "fire": "Emozioni rapide e calde: vestiti per l'energia, non per la comodità.",
+        "earth": "Ti servono calma e tatto: i tessuti naturali ti daranno stabilità.",
+        "air": "Testa piena di idee: pezzi leggeri e conversazioni sullo stile.",
+        "water": "Un anno di sensibilità: tessuti morbidi e pezzi del cuore."
+      },
+      "venus": {
+        "fire": "Ti attirano colori audaci e pezzi con carattere.",
+        "earth": "Cerchi pezzi per anni: buoni materiali, un taglio senza tempo.",
+        "air": "Ti piace giocare con lo stile: stampe, contrasti, qualcosa di inatteso.",
+        "water": "La bellezza passa dall'umore: drappeggi, lucentezza, delicatezza."
+      },
+      "pyText": {
+        "1": "Un anno di inizi: un nuovo guardaroba comincia da una decisione.",
+        "2": "Un anno di collaborazione: stile in coppia, scambi, regali.",
+        "3": "Un anno di espressione: colore, gioco, mostrati.",
+        "4": "Un anno di fondamenta: costruisci un guardaroba capsula.",
+        "5": "Un anno di cambiamento: viaggi, esperimenti, nuove avventure sartoriali.",
+        "6": "Un anno di casa e cuore: bellezza quotidiana, riparazioni.",
+        "7": "Un anno di riflessione: meno ma con senso, pezzi con un'anima.",
+        "8": "Un anno di forza: investi in un grande pezzo.",
+        "9": "Un anno di chiusure: lascia andare ciò che è stato, fai spazio a un nuovo ciclo."
+      }
+    },
+    "wheel": {
+      "kicker": "Il tuo tema",
+      "title": "Ruota natale",
+      "lead": "Tocca un pianeta per vedere cosa dice del tuo stile e come si lega agli altri.",
+      "off": "La ruota natale ora è spenta.",
+      "noBirth": "Aggiungi la data di nascita per disegnare la tua ruota.",
+      "addBirth": "Completa i dati",
+      "hint": "Tocca un pianeta sulla ruota o qui sotto.",
+      "with": "con {p}",
+      "p": {
+        "sun": "Sole",
+        "moon": "Luna",
+        "mercury": "Mercurio",
+        "venus": "Venere",
+        "mars": "Marte",
+        "jupiter": "Giove",
+        "saturn": "Saturno"
+      },
+      "m": {
+        "sun": {
+          "t": "La tua luce",
+          "s": "Chi sei quando entri in una stanza: il colore e la silhouette in cui ti senti te."
+        },
+        "moon": {
+          "t": "Il tuo comfort",
+          "s": "In cosa riposi: i tessuti e i pezzi che ti calmano."
+        },
+        "mercury": {
+          "t": "I tuoi dettagli",
+          "s": "Come parli attraverso gli abiti: accessori, stampe, scritte, piccoli segnali."
+        },
+        "venus": {
+          "t": "Il tuo gusto",
+          "s": "Ciò che trovi bello: il cuore del tuo armadio."
+        },
+        "mars": {
+          "t": "Il tuo movimento",
+          "s": "Taglio ed energia: come ti muovi e quanto coraggio indossi."
+        },
+        "jupiter": {
+          "t": "Il tuo lusso",
+          "s": "Dove vale la pena investire e cosa ti fa crescere."
+        },
+        "saturn": {
+          "t": "La tua struttura",
+          "s": "Classici, disciplina e pezzi che restano per anni."
+        }
+      },
+      "a": {
+        "conj": {
+          "n": "Congiunzione",
+          "s": "queste energie lavorano insieme, molto visibili nel tuo stile."
+        },
+        "sext": {
+          "n": "Sestile",
+          "s": "collaborazione facile: basta un piccolo passo per usarla."
+        },
+        "square": {
+          "n": "Quadratura",
+          "s": "tensione che dà coraggio: trasformala in contrasto."
+        },
+        "trine": {
+          "n": "Trigono",
+          "s": "un talento naturale: ti riesce senza sforzo."
+        },
+        "opp": {
+          "n": "Opposizione",
+          "s": "due poli: cerca l'equilibrio tra loro."
+        }
+      }
+    },
+    "audio": {
+      "kicker": "Da ascoltare",
+      "title": "La tua settimana",
+      "lead": "Il cielo dei prossimi sette giorni visto dalla tua Venere e dal tuo Sole, letto ad alta voce.",
+      "off": "L'oroscopo da ascoltare ora è spento.",
+      "noBirth": "Aggiungi la data di nascita per preparare la tua settimana.",
+      "addBirth": "Completa i dati",
+      "forSigns": "Venere {venus} · Sole {sun}",
+      "intro": "Ecco la tua settimana da House of Venus.",
+      "introName": "{name}, ecco la tua settimana da House of Venus.",
+      "venusHouse": "Venere ora è in {sign} e {text}.",
+      "sunHouse": "Il Sole in {sign} {text}.",
+      "yourSign": "È il tuo segno: lo sentirai di più.",
+      "ingress": "{day} · {body} entra in {sign}.",
+      "phase": {
+        "new": "{day} · luna nuova in {sign}: un buon giorno per iniziare qualcosa.",
+        "full": "{day} · luna piena in {sign}: tempo di chiudere e lasciare andare.",
+        "quarter1": "{day} · primo quarto in {sign}: fai un passo avanti.",
+        "quarter3": "{day} · ultimo quarto in {sign}: riordina e tira le somme."
+      },
+      "tip": {
+        "fire": "Consiglio della settimana: basta un colore audace.",
+        "earth": "Consiglio della settimana: scegli un buon tessuto e la comodità.",
+        "air": "Consiglio della settimana: gioca con una stampa o un accessorio.",
+        "water": "Consiglio della settimana: morbidezza e qualcosa del cuore."
+      },
+      "outro": "Buona settimana. Ci sentiamo alla prossima.",
+      "play": "Ascolta",
+      "pause": "Pausa",
+      "resume": "Continua",
+      "stop": "Stop",
+      "speed": "Velocità",
+      "noVoice": "Questo browser non legge ad alta voce. Il testo è qui sotto.",
+      "house": {
+        "1": "si concentra su di te: una nuova immagine, un taglio, coraggio allo specchio",
+        "2": "guarda le tue finanze: compra meno ma meglio",
+        "3": "anima le conversazioni: accessori che aprono un dialogo",
+        "4": "torna a casa: comodità, maglie, ordine nell'armadio",
+        "5": "porta piacere: un appuntamento, colore, qualcosa di giocoso",
+        "6": "mette ordine nei giorni: pezzi pratici, riparazioni, un piano",
+        "7": "guarda alla coppia: outfit in due, regali",
+        "8": "va in profondità: nero, sensualità, lasciare andare il vecchio",
+        "9": "invita a viaggiare: pezzi per la strada, nuove ispirazioni",
+        "10": "sostiene la carriera: un blazer, i classici, un'entrata forte",
+        "11": "ti unisce alle persone: incontri, scambi, qualcosa di insolito",
+        "12": "ti chiede riposo: tessuti morbidi, silenzio, intuito"
+      }
+    },
+    "course": {
+      "kicker": "Mini corso",
+      "title": "Astrologia dello stile",
+      "lead": "Sei lezioni brevi, un quiz e un certificato. Impara a leggere il tuo tema come un armadio.",
+      "off": "Il corso ora è spento.",
+      "signIn": "Crea un account o accedi per salvare i progressi e ricevere il certificato.",
+      "signInBtn": "Accedi",
+      "tab": {
+        "lessons": "Lezioni",
+        "quiz": "Quiz",
+        "cert": "Certificato"
+      },
+      "try": "Prova:",
+      "done": "Letto, avanti",
+      "toQuiz": "Tutte le lezioni fatte: al quiz",
+      "retry": "Hai {score}/{total}. Ne servono {pass}: riprova.",
+      "check": "Controlla le risposte",
+      "certTitle": "Certificato di completamento · Astrologia dello stile",
+      "certText": "ha completato il corso e sa leggere un tema come un armadio",
+      "certScore": "Punteggio",
+      "certAnon": "Ospite di House of Venus",
+      "download": "Scarica il certificato (PNG)",
+      "lessons": {
+        "venus": {
+          "t": "Venere: il tuo gusto",
+          "p": {
+            "0": "Venere dice cosa trovi bello. È il cuore dell'armadio: colori, texture e i pezzi a cui torni senza pensarci.",
+            "1": "Venere nel fuoco ama il coraggio, nella terra la qualità, nell'aria il gioco, nell'acqua l'umore.",
+            "2": "Quando compri seguendo Venere, i pezzi restano con te per anni."
+          },
+          "task": "Controlla il segno della tua Venere e trova nell'armadio tre pezzi che le somigliano."
+        },
+        "elements": {
+          "t": "I quattro elementi nell'armadio",
+          "p": {
+            "0": "Fuoco: colore, movimento, lucentezza. Terra: tessuti naturali, taglio solido. Aria: stampe, leggerezza, contrasti. Acqua: morbidezza, drappeggi, pastelli.",
+            "1": "Il tuo elemento dominante è la scelta sicura di ogni giorno.",
+            "2": "L'elemento che ti manca è un accento che dà freschezza."
+          },
+          "task": "Componi un outfit con l'elemento che hai di meno."
+        },
+        "moon": {
+          "t": "Luna: comodità e casa",
+          "p": {
+            "0": "La Luna dice in cosa riposi e cosa ti calma.",
+            "1": "Sono i pezzi che indossi quando nessuno guarda: pigiama, maglione, calze preferite.",
+            "2": "Anche i vestiti di casa sono stile: curali come quelli per uscire."
+          },
+          "task": "Scegli un capo di casa che vuoi sostituire con uno più bello."
+        },
+        "asc": {
+          "t": "Ascendente: la prima impressione",
+          "p": {
+            "0": "L'ascendente è il modo in cui entri in una stanza. È la copertina, non tutto il libro.",
+            "1": "Per il lavoro, un appuntamento, un colloquio: vesti prima l'ascendente.",
+            "2": "Senza l'ora di nascita l'ascendente non si conosce: allora bastano Venere e Sole."
+          },
+          "task": "Pensa a come vuoi apparire a un primo incontro e scegli un pezzo per questo."
+        },
+        "mars": {
+          "t": "Marte e Mercurio: taglio e dettagli",
+          "p": {
+            "0": "Marte è energia e taglio: linee dritte, spalle decise o movimento morbido.",
+            "1": "Mercurio sono i dettagli con cui parli: gioielli, foulard, scritte, stampe.",
+            "2": "Insieme dicono come ti muovi e cosa comunichi senza parole."
+          },
+          "task": "Aggiungi all'outfit di domani un dettaglio che dice qualcosa di te."
+        },
+        "cycles": {
+          "t": "Cicli: la Luna e le stagioni",
+          "p": {
+            "0": "La luna nuova è il momento buono per iniziare uno stile nuovo, la luna piena per lasciare andare ciò che non indossi.",
+            "1": "Le stagioni cambiano i tessuti, non te: la tua Venere resta la stessa.",
+            "2": "Meno, meglio, più a lungo: il vintage è il modo più astrologico di vestirsi, perché conosce i cicli."
+          },
+          "task": "Segna in calendario la prossima luna piena come giorno di riordino dell'armadio."
+        }
+      },
+      "quiz": {
+        "0": {
+          "q": "Quale pianeta dice di più sul tuo gusto?",
+          "o": {
+            "0": "Marte",
+            "1": "Venere",
+            "2": "Saturno"
+          },
+          "a": "1"
+        },
+        "1": {
+          "q": "Quale elemento ama i tessuti naturali e un taglio solido?",
+          "o": {
+            "0": "Terra",
+            "1": "Aria",
+            "2": "Fuoco"
+          },
+          "a": "0"
+        },
+        "2": {
+          "q": "Cosa dice la Luna nello stile?",
+          "o": {
+            "0": "Come appari al lavoro",
+            "1": "In cosa riposi",
+            "2": "Quanto spendi"
+          },
+          "a": "1"
+        },
+        "3": {
+          "q": "Cosa serve per conoscere l'ascendente?",
+          "o": {
+            "0": "Solo la data",
+            "1": "Ora e luogo di nascita",
+            "2": "Il segno cinese"
+          },
+          "a": "1"
+        },
+        "4": {
+          "q": "Quale momento della Luna è buono per riordinare l'armadio?",
+          "o": {
+            "0": "Luna piena",
+            "1": "Primo quarto",
+            "2": "Ogni giorno è uguale"
+          },
+          "a": "0"
+        },
+        "5": {
+          "q": "I dettagli con cui parli appartengono a:",
+          "o": {
+            "0": "Giove",
+            "1": "Mercurio",
+            "2": "La Luna"
+          },
+          "a": "1"
+        }
+      }
     }
   }
 }

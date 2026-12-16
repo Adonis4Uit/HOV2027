@@ -13,6 +13,7 @@ import { SimBanner } from "./SimBanner";
 import { AppLogo } from "./AppLogo";
 import { Starfield } from "./Starfield";
 import { AppSystem } from "./extras/AppSystem";
+import { ImpersonateBar } from "@/components/admin/ImpersonateBar";
 
 /**
  * The HOV app: its own night-sky shell (dark theme, top bar, tabs at the bottom like a phone app), separate from
@@ -103,6 +104,7 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
           </div>
         )}
         <SimBanner />
+        <ImpersonateBar app />
       </header>
       <AppSystem />
 
