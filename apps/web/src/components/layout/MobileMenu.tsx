@@ -92,20 +92,20 @@ export function MobileMenu({
               open ? "visible opacity-100" : "invisible opacity-0",
             )}
           >
-            <PrefsPanel className="border-b border-hairline px-6 pt-4 pb-4" />
+            <PrefsPanel className="shrink-0 border-b border-hairline px-6 pt-4 pb-4" />
             {/* Not installed yet: «Install House of Venus» comes first, above the search. */}
-            <InstallApp variant="top" className="mx-6 mt-4" />
+            <InstallApp variant="top" className="mx-6 mt-4 shrink-0" />
             <button
               type="button"
               onClick={() => {
                 setOpen(false);
                 setTimeout(openSearch, 50);
               }}
-              className="mx-6 mt-4 flex h-12 items-center gap-3 rounded-full border border-hairline px-5 text-left text-sm text-muted transition-colors hover:border-gold"
+              className="mx-6 mt-4 flex h-12 shrink-0 items-center gap-3 rounded-full border border-hairline px-5 text-left text-sm text-muted transition-colors hover:border-gold"
             >
               <Icon name="search" className="h-4 w-4 text-gold" /> {searchLabel}
             </button>
-            <nav className="flex flex-col px-6 pt-2">
+            <nav className="flex shrink-0 flex-col px-6 pt-2">
               {items.map((it, i) => (
                 <Link
                   key={it.href}
@@ -126,7 +126,7 @@ export function MobileMenu({
               ))}
             </nav>
 
-            <div className="flex flex-col gap-3 px-6 pt-8">
+            <div className="flex shrink-0 flex-col gap-3 px-6 pt-8">
               {user && (
                 <div className="hov-um-m flex flex-col gap-2">
                   <TestReturn variant="menu" onDone={() => setOpen(false)} />
@@ -157,7 +157,7 @@ export function MobileMenu({
               ))}
             </div>
 
-            <div className="space-y-4 px-6 pt-8 pb-6">
+            <div className="shrink-0 space-y-4 px-6 pt-8 pb-6">
               <NavChoice />
               <InstallApp />
             </div>
