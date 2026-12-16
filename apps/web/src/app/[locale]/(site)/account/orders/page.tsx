@@ -7,13 +7,13 @@ import { Link } from "@/i18n/navigation";
 import { getSession } from "@/lib/supabase/server";
 import { getUiMedia } from "@/lib/site-media";
 import { getSettings } from "@/lib/settings";
-import { cn } from "@/lib/cn";
+import { OrderTimeline } from "@/components/extras/OrderTimeline";
 
 const STEPS = ["pending", "paid", "shipped", "delivered"] as const;
 
 type Order = {
   id: string; number: number; status: string; total: number; subtotal: number; shipping: number; currency: string; created_at: string;
-  tracking: string | null; shipping_method: string | null;
+  tracking: string | null; shipping_method: string | null; deliver_on: string | null;
   order_items: { id: string; slug: string | null; title: string; price: number; image: string | null }[];
 };
 
@@ -25,7 +25,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
   const fmt = await getFormatter();
   const { data } = await supabase
     .from("orders")
-    .select("id, number, status, total, subtotal, shipping, currency, created_at, tracking, shipping_method, order_items(id, slug, title, price, image)")
+    .select("id, number, status, total, subtotal, shipping, currency, created_at, tracking, shipping_method, deliver_on, order_items(id, slug, title, price, image)")
     .order("created_at", { ascending: false });
   const orders = (data ?? []) as Order[];
   const mail = (await getSettings()).contact.email;
@@ -49,19 +49,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
             </div>
             <p className="text-xs text-muted">{fmt.dateTime(new Date(o.created_at), { dateStyle: "long" })}</p>
           </header>
-          {!["cancelled", "refunded"].includes(o.status) && (
-            <ol className="grid grid-cols-4 gap-1 px-6 pt-5" aria-label={t("orders.progress")}>
-              {STEPS.map((st, i) => {
-                const reached = STEPS.indexOf(o.status as (typeof STEPS)[number]) >= i;
-                return (
-                  <li key={st} className="min-w-0">
-                    <span className={cn("block h-1 rounded-full", reached ? "bg-gold" : "bg-ink/10")} />
-                    <span className={cn("mt-2 block truncate text-[10px] tracking-[0.14em] uppercase", reached ? "text-ink" : "text-muted")}>{t(`status.${st}`)}</span>
-                  </li>
-                );
-              })}
-            </ol>
-          )}
+          {!["cancelled", "refunded"].includes(o.status) && <OrderTimeline status={o.status} deliverOn={o.deliver_on} labels={Object.fromEntries(STEPS.map((st) => [st, t(`status.${st}`)]))} />}
           <div className="grid grid-cols-1 gap-6 p-6 md:grid-cols-[1fr_240px]">
             <ul className="space-y-4">
               {o.order_items.map((i) => (

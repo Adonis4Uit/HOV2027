@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { ArcanumCard } from "@/components/matrix/ArcanumCard";
 import { useOracle } from "@/components/matrix/OracleProvider";
 import { pickLang } from "@/lib/tarot";
+import { useFeature } from "@/components/ui/SiteUi";
+import { Flip3D } from "./extras/Flip3D";
 
 /** The card of the day: face down until you turn it; the same card all day for the same person. */
 export function DailyCard({ seed }: { seed: string }) {
@@ -15,6 +17,7 @@ export function DailyCard({ seed }: { seed: string }) {
   const today = new Date().toISOString().slice(0, 10);
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
+  const fancy = useFeature("cards3d");
   useEffect(() => {
     try {
       setOpen(localStorage.getItem("hov.app.daily") === `${today}|${seed}`);
@@ -36,7 +39,9 @@ export function DailyCard({ seed }: { seed: string }) {
       <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
       <div className="mt-4 grid grid-cols-[130px_1fr] items-center gap-5 sm:grid-cols-[160px_1fr]">
         <div className="[perspective:900px]">
-          {open ? (
+          {fancy ? (
+            <Flip3D a={a} lang={lang} open={open} onTurn={turn} label={t("turn")} sizes="160px" />
+          ) : open ? (
             <div className="animate-[hov-flip-in_.8s_cubic-bezier(.2,.8,.2,1)_both] [transform-style:preserve-3d]">
               <ArcanumCard a={a} lang={lang} sizes="160px" />
             </div>

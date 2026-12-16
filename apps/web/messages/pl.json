@@ -4400,7 +4400,8 @@
       "credits": "{n} kr.",
       "manage": "Zarządzaj",
       "exit": "Wyjdź"
-    }
+    },
+    "moreLabel": "Więcej"
   },
   "Fitting": {
     "metaTitle": "Przymierzalnia 3D",
@@ -4706,6 +4707,26 @@
       "kicker": "Pomoc",
       "title": "Centrum pomocy",
       "text": "Odpowiedzi na najczęstsze pytania, z wyszukiwarką."
+    },
+    "auctions": {
+      "kicker": "Dla członków",
+      "title": "Aukcje",
+      "text": "Wyjątkowe rzeczy na licytację: oferty na żywo, ostatnie minuty wydłużają czas."
+    },
+    "looks": {
+      "kicker": "Społeczność",
+      "title": "Look tygodnia",
+      "text": "Pokaż swoją stylizację, głosuj i podejmij wyzwanie miesiąca."
+    },
+    "care": {
+      "kicker": "Poradnik",
+      "title": "Pielęgnacja vintage",
+      "text": "Tkanina po tkaninie: pranie, przechowanie i małe naprawy, z przypomnieniami co sezon."
+    },
+    "birthday": {
+      "kicker": "Twój dzień",
+      "title": "Urodziny",
+      "text": "Dokładny powrót Słońca, karta Twojego roku i prezent od domu."
     }
   },
   "DateNight": {
@@ -5811,5 +5832,439 @@
     },
     "payTest": "Zapłać (test)",
     "testNote": "Konto testowe: płacisz pieniędzmi na niby, krok po kroku jak naprawdę."
+  },
+  "Extras": {
+    "pulse": {
+      "watchers": "{n, plural, one {# osoba ogląda} few {# osoby oglądają} other {# osób ogląda}} tę rzecz teraz",
+      "held": "W czyimś koszyku do {time}. Jeśli nie kupi, wróci do Ciebie.",
+      "mine": "Trzymamy ją dla Ciebie jeszcze {time}"
+    },
+    "similar": {
+      "kicker": "Podobna rzecz",
+      "text": "Ta rzecz już znalazła dom. Napiszemy, gdy przyjdzie coś podobnego (ta sama kategoria i rozmiar).",
+      "button": "Powiadom mnie",
+      "on": "Napiszemy do Ciebie, gdy przyjdzie podobna rzecz.",
+      "off": "Nie powiadamiaj"
+    },
+    "story": {
+      "kicker": "Historia rzeczy",
+      "title": "Życie: {title}",
+      "restorations": "Renowacje",
+      "before": "Przed",
+      "after": "Po",
+      "drag": "Przesuń linię, aby porównać."
+    },
+    "voice": {
+      "title": "Głos atelier",
+      "text": "30 sekund o tej rzeczy",
+      "play": "Posłuchaj",
+      "pause": "Pauza"
+    },
+    "auction": {
+      "pageTitle": "Aukcje błyskawiczne",
+      "kicker": "Tylko dla członków",
+      "lead": "Najrzadsze rzeczy idą pod młotek na kilka godzin. Licytować mogą zalogowani członkowie; oferta w ostatnich minutach przedłuża czas.",
+      "none": "Teraz nie ma aukcji. Wróć wkrótce albo włącz powiadomienia.",
+      "past": "Zakończone",
+      "live": "Na żywo",
+      "soon": "Wkrótce",
+      "closed": "Zakończona",
+      "from": "Od {price}",
+      "back": "Wszystkie aukcje",
+      "seePiece": "Zobacz rzecz w sklepie",
+      "startPrice": "Cena wywoławcza",
+      "topBid": "Najwyższa oferta",
+      "bids": "{n, plural, =0 {Brak ofert} one {# oferta} few {# oferty} other {# ofert}} · {people, plural, =0 {nikt jeszcze} one {# osoba} few {# osoby} other {# osób}}",
+      "startsIn": "Start za",
+      "endsIn": "Koniec za",
+      "ended": "Zakończona",
+      "leading": "Prowadzisz z ofertą {amount}",
+      "outbid": "Twoja oferta {amount} została przebita",
+      "won": "Wygrana! Twoja oferta: {amount}. Napiszemy w sprawie płatności i wysyłki.",
+      "closedAt": "Zakończona na {amount}.",
+      "noBids": "Zakończona bez ofert.",
+      "contact": "Wiadomości",
+      "yourBid": "Twoja oferta",
+      "bid": "Licytuj {amount}",
+      "membersOnly": "Zaloguj się, aby licytować",
+      "rules": "Minimalne przebicie: {step}. Oferta w ostatnich minutach przedłuża aukcję.",
+      "placed": "Oferta przyjęta.",
+      "err": {
+        "low": "Za mało: minimum to {min}.",
+        "leading": "Już prowadzisz. Minimum na kolejną ofertę: {min}.",
+        "closed": "Aukcja jest zamknięta.",
+        "not_started": "Aukcja jeszcze się nie zaczęła.",
+        "auth": "Zaloguj się, aby licytować.",
+        "blocked": "Konto jest zablokowane.",
+        "generic": "Nie udało się. Spróbuj ponownie."
+      }
+    },
+    "order": {
+      "now": {
+        "pending": "Czekamy na płatność, potem pakujemy z bibułką.",
+        "paid": "Opłacone: przygotowujemy paczkę w atelier.",
+        "shipped": "W drodze do Ciebie.",
+        "delivered": "Dotarło. Noś ją z radością."
+      },
+      "gift": "prezent na {date}"
+    },
+    "gift": {
+      "title": "To prezent: dostawa na konkretny dzień",
+      "text": "Wyślemy tak, aby paczka dotarła w wybranym dniu (np. urodziny). Bez cen w środku, z kartką.",
+      "date": "Dzień dostawy",
+      "hint": "Najwcześniej za {min} dni. W razie problemu z terminem napiszemy."
+    },
+    "wishShare": {
+      "title": "Udostępnij listę życzeń",
+      "text": "Prywatny link do Twoich ulubionych rzeczy: dla partnera, rodziny, na urodziny.",
+      "on": "Link jest aktywny. Widać tylko Twoje imię i rzeczy z listy.",
+      "create": "Utwórz link",
+      "share": "Udostępnij",
+      "copied": "Skopiowano",
+      "stop": "Wyłącz link",
+      "shareTitle": "Moja lista życzeń House of Venus",
+      "pageKicker": "Lista życzeń",
+      "pageTitle": "Ulubione rzeczy: {name}",
+      "pageTitleAnon": "Lista życzeń",
+      "pageLead": "Rzeczy vintage wybrane z House of Venus. Każda jest jedyna: jeśli chcesz zrobić prezent, nie czekaj za długo.",
+      "empty": "Ta lista jest teraz pusta.",
+      "sold": "Sprzedane",
+      "reserved": "Zarezerwowane"
+    },
+    "care": {
+      "kicker": "Pielęgnacja vintage",
+      "pageTitle": "Jak dbać o vintage",
+      "lead": "Ubrania, które przeżyły dekady, mogą przeżyć jeszcze kolejne. Tkanina po tkaninie: pranie, suszenie, przechowywanie, prasowanie, małe naprawy.",
+      "signIn": "Zaloguj się, by dostawać przypomnienia",
+      "remind": "Przypominaj mi co sezon",
+      "remindOn": "Przypomnienia włączone",
+      "nowTitle": "Teraz w szafie",
+      "fabrics": "Tkaniny",
+      "yearTitle": "Rok w szafie",
+      "row": {
+        "wash": "Pranie",
+        "dry": "Suszenie",
+        "store": "Przechowanie",
+        "press": "Prasowanie",
+        "fix": "Naprawy"
+      },
+      "seasonName": {
+        "spring": "Wiosna",
+        "summer": "Lato",
+        "autumn": "Jesień",
+        "winter": "Zima"
+      },
+      "season": {
+        "spring": "Wyjmij lżejsze rzeczy, przewietrz je. Wełny i futra wyczyść przed schowaniem: mole lubią brud.",
+        "summer": "Chroń jedwab i kolory przed słońcem. Skóra i futra w chłodnym, przewiewnym miejscu.",
+        "autumn": "Sprawdź płaszcze i swetry: guziki, podszewki, dziurki. Dobry moment na krawcową.",
+        "winter": "Wełna po każdym noszeniu na powietrze. Śnieg i sól: wyczyść buty i skórę od razu."
+      },
+      "f": {
+        "silk": {
+          "name": "Jedwab",
+          "lead": "Lekki i żywy, ale wrażliwy na wodę, pot i słońce.",
+          "wash": "Ręcznie w zimnej wodzie z łagodnym płynem do jedwabiu, bez wykręcania. Stare jedwabie: najlepiej pralnia.",
+          "dry": "Płasko na ręczniku, w cieniu, z dala od kaloryfera.",
+          "store": "Na wyściełanym wieszaku lub złożony z bibułką, w bawełnianym worku, nigdy w plastiku.",
+          "press": "Na lewej stronie, chłodne żelazko, przez ściereczkę. Para z daleka.",
+          "fix": "Plamy od wody znikają po ponownym, równym zwilżeniu całości. Nie trzyj."
+        },
+        "wool": {
+          "name": "Wełna",
+          "lead": "Ciepła, sprężysta, sama się wietrzy. Wróg: mole i gorąca woda.",
+          "wash": "Rzadko. Wietrz na powietrzu; prać ręcznie w letniej wodzie z płynem do wełny.",
+          "dry": "Płasko, nadając kształt dłońmi. Nigdy na wieszaku mokra.",
+          "store": "Złożona, czysta, z drewnem cedrowym lub lawendą przeciw molom.",
+          "press": "Parą, bez dociskania żelaza. Szczotka do ubrań po każdym noszeniu.",
+          "fix": "Kulki usuń golarką do swetrów. Małe dziurki od moli: cerowanie u krawcowej."
+        },
+        "cashmere": {
+          "name": "Kaszmir",
+          "lead": "Najdelikatniejsze włókno: miękkie, ale łatwo się mechaci i rozciąga.",
+          "wash": "Ręcznie, zimna woda, szampon do kaszmiru lub delikatny szampon do włosów.",
+          "dry": "Odciśnij w ręczniku, susz płasko.",
+          "store": "Złożony, nigdy na wieszaku. Torebka z oddychającej tkaniny.",
+          "press": "Para z daleka, bez żelaza.",
+          "fix": "Grzebień do kaszmiru na kulki; daj mu odpocząć dzień między noszeniami."
+        },
+        "linen": {
+          "name": "Len",
+          "lead": "Mocny i chłodny, gniecie się z wdziękiem.",
+          "wash": "W pralce, 30–40 °C, program delikatny. Bez wybielaczy.",
+          "dry": "Na wieszaku, lekko wilgotny wygładź dłonią.",
+          "store": "Na wieszaku albo zwinięty (nie złożony na ostro: zagięcia pękają z czasem).",
+          "press": "Wilgotny, gorące żelazko, na lewej stronie dla ciemnych kolorów.",
+          "fix": "Zagniecenia to część uroku. Żółte plamy: namoczenie z sodą oczyszczoną."
+        },
+        "cotton": {
+          "name": "Bawełna",
+          "lead": "Najłatwiejsza w pielęgnacji, ale vintage może farbować.",
+          "wash": "Pierwszy raz osobno (test na kolor), potem 30 °C na lewej stronie.",
+          "dry": "Na wieszaku lub płasko; suszarka bębnowa skraca i niszczy.",
+          "store": "Złożona, w suchym miejscu.",
+          "press": "Wilgotna, średnio gorące żelazko.",
+          "fix": "Stare plamy: ostrożnie, najpierw test w niewidocznym miejscu."
+        },
+        "velvet": {
+          "name": "Aksamit",
+          "lead": "Runo, które łatwo się gniecie i błyszczy w złym miejscu.",
+          "wash": "Pralnia chemiczna. Odświeżaj parą.",
+          "dry": "—",
+          "store": "Na wieszaku, z miejscem wokół, by runo się nie gniotło.",
+          "press": "Nigdy żelazkiem bezpośrednio. Para od lewej strony, runo szczotką z włosem.",
+          "fix": "Odgniecenia: para + miękka szczotka w kierunku runa."
+        },
+        "leather": {
+          "name": "Skóra",
+          "lead": "Żyje i wysycha: potrzebuje kremu i oddechu.",
+          "wash": "Nie prać. Wilgotna ściereczka, potem odżywka do skóry.",
+          "dry": "Jeśli zmoknie: z dala od ciepła, wypchaj papierem.",
+          "store": "Na szerokim wieszaku, w worku z tkaniny. Nie w plastiku (pleśń).",
+          "press": "Nie prasować.",
+          "fix": "Zarysowania: krem w kolorze. Pęknięcia i podszewki: rymarz."
+        },
+        "fur": {
+          "name": "Futro i sztuczne futro",
+          "lead": "Wymaga chłodu, powietrza i spokoju.",
+          "wash": "Tylko specjalistyczna pralnia futer.",
+          "dry": "Jeśli zmoknie: potrząśnij, susz z dala od ciepła, nie szczotkuj mokrego.",
+          "store": "Szeroki wieszak, przestrzeń, latem chłodne miejsce. Nigdy plastik.",
+          "press": "Nie prasować.",
+          "fix": "Raz w roku przegląd u kuśnierza. Sztuczne futro: delikatna szczotka."
+        },
+        "lace": {
+          "name": "Koronka",
+          "lead": "Ażurowa i łatwo się zahacza.",
+          "wash": "Ręcznie, w worku z siateczki, zimna woda.",
+          "dry": "Płasko, ułóż wzór dłońmi.",
+          "store": "Płasko, między bibułką.",
+          "press": "Na lewej stronie, przez ściereczkę, chłodno.",
+          "fix": "Rozdarcia: od razu, zanim się powiększą."
+        },
+        "beads": {
+          "name": "Cekiny i koraliki",
+          "lead": "Ciężkie zdobienia ciągną tkaninę w dół.",
+          "wash": "Pralnia lub delikatnie ręcznie na lewej stronie.",
+          "dry": "Płasko.",
+          "store": "Złożony płasko, nigdy na wieszaku (ciężar rozciąga).",
+          "press": "Nie prasować po zdobieniach.",
+          "fix": "Luźne koraliki przyszyj od razu; trzymaj zapasowe w kopercie."
+        },
+        "denim": {
+          "name": "Denim",
+          "lead": "Im rzadziej prany, tym piękniej się starzeje.",
+          "wash": "Rzadko, na lewej stronie, zimna woda.",
+          "dry": "Na wieszaku, nie w suszarce.",
+          "store": "Złożony lub na wieszaku.",
+          "press": "Na lewej stronie, gdy wilgotny.",
+          "fix": "Przetarcia w kroku: łata od środka zanim pęknie."
+        },
+        "synthetic": {
+          "name": "Poliester i włókna syntetyczne",
+          "lead": "Trwałe, ale nie lubią gorąca.",
+          "wash": "30 °C, program delikatny.",
+          "dry": "Na wieszaku, szybko schnie.",
+          "store": "Jak chcesz, byle nie przy grzejniku.",
+          "press": "Chłodne żelazko, łatwo się topi.",
+          "fix": "Zapach: ocet w ostatnim płukaniu."
+        }
+      }
+    },
+    "birthday": {
+      "kicker": "Twoje urodziny",
+      "title": "Twój nowy rok",
+      "titleName": "{name}, Twój nowy rok",
+      "lead": "Dokładny powrót Słońca, karta Twojego roku i mały prezent od domu.",
+      "countdown": "Jeszcze {days, plural, one {# dzień} few {# dni} other {# dni}} do Twoich urodzin.",
+      "happy": "Wszystkiego najlepszego! Ten miesiąc jest Twój.",
+      "signIn": "Zaloguj się",
+      "noBirth": "Dodaj datę urodzenia, a pokażemy Twój powrót Słońca i kartę roku.",
+      "addBirth": "Uzupełnij profil",
+      "returnTitle": "Powrót Słońca",
+      "returnText": "Minuta, w której Słońce wraca dokładnie na miejsce z dnia Twoich narodzin: prawdziwy początek Twojego roku.",
+      "returnMissing": "Potrzebujemy Twojego horoskopu, by policzyć dokładną minutę.",
+      "personalYear": "Rok osobisty",
+      "cardYear": "Karta roku",
+      "cardOf": "Karta Twojego roku {year}",
+      "shadow": "Pułapka:",
+      "giftTitle": "Prezent urodzinowy",
+      "giftText": "Rabat {percent}% na jedną rzecz, ważny do {date}. Wpisz kod przy zamówieniu.",
+      "giftLater": "Prezent czeka na Twój miesiąc urodzin ({date}). Przyjdzie też powiadomienie.",
+      "giftOff": "W tym roku prezent jest wyłączony.",
+      "shop": "Do sklepu",
+      "reading": "Odczyt na nowy rok",
+      "matrix": "Matryca roku"
+    },
+    "looks": {
+      "kicker": "Społeczność",
+      "title": "Look tygodnia i wyzwanie miesiąca",
+      "lead": "Pokaż, jak nosisz vintage. Głosuj na ulubione stylizacje, podejmij wyzwanie miesiąca i zbieraj odznaki.",
+      "chKicker": "Wyzwanie miesiąca",
+      "chCount": "{n, plural, one {# osoba już to zrobiła} few {# osoby już to zrobiły} other {# osób już to zrobiło}}",
+      "chNote": "Jak Ci poszło? (opcjonalnie)",
+      "chDo": "Zrobione!",
+      "chDone": "Wyzwanie zaliczone w tym miesiącu. Brawo!",
+      "signIn": "Zaloguj się, by wziąć udział",
+      "badges": "Odznaki",
+      "badge": {
+        "1": "Pierwsze",
+        "3": "Trzy miesiące",
+        "6": "Pół roku",
+        "12": "Cały rok"
+      },
+      "winner": "Look zeszłego tygodnia",
+      "noCaption": "Bez podpisu",
+      "by": "autorka/autor: {name}",
+      "someone": "Ktoś z klubu",
+      "votes": "{n, plural, one {# głos} few {# głosy} other {# głosów}}",
+      "weekTitle": "Ten tydzień",
+      "caption": "Podpis (opcjonalnie)",
+      "post": "Dodaj swój look",
+      "sending": "Wysyłam…",
+      "err": "Nie udało się wysłać zdjęcia. Spróbuj z mniejszym plikiem.",
+      "empty": "Jeszcze nikt nie dodał looku w tym tygodniu. Bądź pierwsza/pierwszy!",
+      "mine": "Twoje looki",
+      "remove": "Usuń",
+      "status": {
+        "pending": "Czeka",
+        "approved": "Opublikowany",
+        "hidden": "Ukryty"
+      }
+    },
+    "app": {
+      "back": "Więcej",
+      "offline": "Jesteś offline: pokazuję zapisane strony",
+      "optsKicker": "Czytanie i dostęp",
+      "textSize": "Wielkość tekstu",
+      "size": {
+        "md": "Zwykły",
+        "lg": "Większy",
+        "xl": "Duży"
+      },
+      "contrast": "Więcej kontrastu",
+      "lessMotion": "Mniej ruchu",
+      "reset": "Przywróć",
+      "offlineTitle": "Aplikacja bez internetu",
+      "offlineText": "Zapisz najważniejsze ekrany w telefonie, by otworzyć je także bez zasięgu.",
+      "offlineKeep": "Zapisz offline",
+      "offlineDone": "Zapisane",
+      "offlineNo": "Niedostępne w tej przeglądarce",
+      "moreKicker": "Atelier",
+      "moreTitle": "Więcej",
+      "more": {
+        "rituals": {
+          "t": "Rytuały Księżyca",
+          "s": "Nów i pełnia dla szafy"
+        },
+        "diary": {
+          "t": "Dziennik kart",
+          "s": "Karta dnia, nastrój, notatka"
+        },
+        "wheel": {
+          "t": "Koło urodzeniowe",
+          "s": "Twój horoskop do dotknięcia"
+        },
+        "solar": {
+          "t": "Powrót Słońca",
+          "s": "Mapa Twojego nowego roku"
+        },
+        "audio": {
+          "t": "Horoskop do słuchania",
+          "s": "Twój tydzień na głos"
+        },
+        "course": {
+          "t": "Astrologia stylu",
+          "s": "Mini kurs z certyfikatem"
+        },
+        "twin": {
+          "t": "Bliźniaki Wenus",
+          "s": "Osoby z Twoją Wenus"
+        },
+        "boards": {
+          "t": "Moodboardy",
+          "s": "Rzeczy, kolory, inspiracje"
+        },
+        "studio": {
+          "t": "Studio",
+          "s": "Story i tapeta dnia"
+        },
+        "looks": {
+          "t": "Look tygodnia",
+          "s": "Głosuj i wyzwanie miesiąca"
+        },
+        "auctions": {
+          "t": "Aukcje",
+          "s": "Licytacje dla członków"
+        },
+        "care": {
+          "t": "Pielęgnacja",
+          "s": "Jak dbać o vintage"
+        },
+        "birthday": {
+          "t": "Urodziny",
+          "s": "Prezent i karta roku"
+        }
+      }
+    },
+    "rituals": {
+      "kicker": "Księżyc i szafa",
+      "title": "Rytuały",
+      "off": "Rytuały są teraz wyłączone.",
+      "new": "Nów",
+      "full": "Pełnia",
+      "newTitle": "Nów: zasiej nowy styl",
+      "fullTitle": "Pełnia: oddaj, co nie służy",
+      "newLead": "Nów to początek. Wybierz jedną intencję stylu na najbliższy miesiąc i zrób w szafie miejsce na nowe.",
+      "fullLead": "Pełnia oświetla wszystko. Zobacz, czego nie nosisz, i pozwól tym rzeczom odejść z wdzięcznością.",
+      "inDays": "za {n, plural, one {# dzień} few {# dni} other {# dni}}",
+      "today": "dziś",
+      "complete": "Rytuał zakończony. Piękna robota.",
+      "remind": "Przypominaj mi w dniu nowiu i pełni",
+      "remindOn": "Przypomnienia włączone",
+      "newItems": {
+        "0": "Zapisz jedną intencję stylu na ten miesiąc",
+        "1": "Przejrzyj jedną półkę i zrób miejsce",
+        "2": "Wybierz kolor, który chcesz nosić częściej",
+        "3": "Połóż na wierzchu jedną rzecz, której dawno nie nosiłaś/nosiłeś",
+        "4": "Dodaj jedną rzecz do listy życzeń zamiast kupować od razu",
+        "5": "Zapal świecę i ubierz się dla siebie, nie dla innych"
+      },
+      "fullItems": {
+        "0": "Wyjmij trzy rzeczy, których nie nosiłaś/nosiłeś od roku",
+        "1": "Zdecyduj: oddać, sprzedać (wymiana w House of Venus) czy naprawić",
+        "2": "Wypierz lub przewietrz to, co zostaje",
+        "3": "Zrób zdjęcie ulubionej stylizacji tego miesiąca",
+        "4": "Podziękuj jednej rzeczy, która z Tobą odchodzi",
+        "5": "Zapisz, czego się nauczyłaś/nauczyłeś o swoim stylu"
+      }
+    },
+    "diary": {
+      "kicker": "Tarot",
+      "title": "Dziennik kart",
+      "lead": "Jedna karta dziennie, Twój nastrój i jedna linijka. Z czasem zobaczysz, które karty wracają.",
+      "off": "Dziennik jest teraz wyłączony.",
+      "signIn": "Zaloguj się, aby prowadzić dziennik kart w telefonie i na stronie.",
+      "signInBtn": "Zaloguj się",
+      "today": "Dzisiaj",
+      "draw": "Odwróć",
+      "drawLead": "Odwróć kartę dnia i zapisz, jak się czujesz.",
+      "mood": "Jaki masz dziś nastrój?",
+      "moods": {
+        "1": "Ciężko",
+        "2": "Tak sobie",
+        "3": "Spokojnie",
+        "4": "Dobrze",
+        "5": "Wspaniale"
+      },
+      "notePh": "Jedna linijka o dniu (opcjonalnie)",
+      "save": "Zapisz",
+      "stats": "Twoje statystyki",
+      "total": "Wpisy",
+      "streak": "Dni z rzędu",
+      "avgMood": "Średni nastrój",
+      "bestCard": "Najlepiej czujesz się w dni karty „{card}”.",
+      "history": "Historia"
+    }
   }
 }

@@ -12,6 +12,7 @@ import { AppConfigProvider, useAppConfig, type AppConfigValue } from "./AppConfi
 import { SimBanner } from "./SimBanner";
 import { AppLogo } from "./AppLogo";
 import { Starfield } from "./Starfield";
+import { AppSystem } from "./extras/AppSystem";
 
 /**
  * The HOV app: its own night-sky shell (dark theme, top bar, tabs at the bottom like a phone app), separate from
@@ -57,6 +58,11 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
       {first ? first[0] : <Icon name="account" className="h-4 w-4" />}
     </Link>
   );
+  const more = (
+    <Link href="/hovapp/more" aria-label={t("moreLabel")} className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-[color:var(--app-ink)]/80", path.startsWith("/hovapp/more") && "border-[color:var(--app-gold)] text-[color:var(--app-glow)]")}>
+      <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4"><path fill="currentColor" d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z" opacity=".9" /></svg>
+    </Link>
+  );
   const adminLink = isAdmin && (
     <Link href="/hovapp/admin" aria-label="Admin" className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[color:var(--app-gold)]/40 text-[color:var(--app-glow)]", path.startsWith("/hovapp/admin") && "bg-[color:var(--app-gold)]/20")}>
       <Icon name="shield" className="h-4 w-4" />
@@ -83,13 +89,14 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
           <div className="mx-auto grid h-16 max-w-3xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4">
             <span className="flex min-w-0 items-center gap-2">{premium}</span>
             <Link href="/hovapp" aria-label={t("name")} className="min-w-0"><AppLogo compact /></Link>
-            <span className="flex items-center justify-end gap-2">{adminLink}{me}</span>
+            <span className="flex items-center justify-end gap-2">{more}{adminLink}{me}</span>
           </div>
         ) : (
           <div className="mx-auto flex h-16 max-w-3xl items-center justify-between gap-2 px-5">
             <Link href="/hovapp" aria-label={t("name")} className="min-w-0"><AppLogo /></Link>
             <div className="flex shrink-0 items-center gap-2">
               {premium}
+              {more}
               {adminLink}
               {me}
             </div>
@@ -97,6 +104,7 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
         )}
         <SimBanner />
       </header>
+      <AppSystem />
 
       <main key={path} className={cn("mx-auto animate-[hov-app-in_.6s_cubic-bezier(.2,.8,.2,1)_both] px-5 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))]", path.startsWith("/hovapp/admin") ? "max-w-6xl" : "max-w-3xl")}>
         {children}

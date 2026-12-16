@@ -36,6 +36,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
         </div>
       ) : (
         <CheckoutForm
+          gift={settings.features.giftDate ? { min: settings.extras.giftMinDays, max: settings.extras.giftMaxDays } : null}
           shipping={settings.shipping}
           payment={settings.payment}
           initial={{ name: profile?.full_name ?? "", phone: profile?.phone ?? "", ...((profile?.address as Record<string, string>) ?? {}) }}

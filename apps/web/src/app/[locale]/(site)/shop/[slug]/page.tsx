@@ -14,7 +14,8 @@ import { Countdown } from "@/components/home/Countdown";
 import { MyVenusMatch } from "@/components/shop/MyVenusMatch";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { forSign, isRoped, listProducts, productBySlug, productBySlugAll } from "@/lib/catalog";
+import { forSign, hasStory, isRoped, listProducts, productBySlug, productBySlugAll } from "@/lib/catalog";
+import { PiecePulse, PieceStoryBlock, SimilarAlert, VoiceNote } from "@/components/shop/PieceExtras";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { getSiteImages, ph } from "@/lib/site-media";
 import { PRODUCT_CREDITS, productImage, unsplashHomeUrl, unsplashProfileUrl } from "@/lib/media";
@@ -203,6 +204,9 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             </div>
             {p.id && !p.sold && !p.reserved && siteSettings.hold.enabled && siteSettings.shopEnabled && <HoldButton productId={p.id} hours={siteSettings.hold.hours} />}
             {!p.sold && <p className="mt-3 text-xs leading-relaxed text-muted">{t("product.reserveNote")}</p>}
+            {p.id && !p.sold && siteSettings.shopEnabled && <PiecePulse productId={p.id} from={siteSettings.extras.watchersFrom} />}
+            {p.id && (p.sold || p.reserved) && <SimilarAlert productId={p.id} category={p.category} size={p.size} />}
+            {p.audioUrl && <VoiceNote src={p.audioUrl} />}
             <div className="mt-6 flex flex-wrap gap-3">
               <SizeGuide size={p.size} measurements={p.measurements} />
               <ShareButton title={p.title} />
@@ -248,6 +252,8 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
           </div>
         </div>
       </article>
+
+      {hasStory(p.story) && <PieceStoryBlock story={p.story} title={p.title} />}
 
       {/* The sign behind the piece. */}
       <section className="mt-28 bg-[#0C0B0D] text-[#EDE6DA]">

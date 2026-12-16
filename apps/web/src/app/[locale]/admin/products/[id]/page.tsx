@@ -26,6 +26,7 @@ export default async function EditProduct({ params }: { params: Promise<{ locale
     tone: data.tone, note: n(data.note), images: data.images ?? [], status: data.status, is_new: data.is_new, sort: data.sort,
     sale_price: data.sale_price == null ? null : Number(data.sale_price), sale_price_eur: data.sale_price_eur == null ? null : Number(data.sale_price_eur), sale_ends_at: data.sale_ends_at ?? null, sale_starts_at: data.sale_starts_at ?? null, sale_label: data.sale_label ?? null,
     velvet: !!data.velvet, velvet_code: data.velvet_code ?? null, velvet_signs: data.velvet_signs ?? [], velvet_until: data.velvet_until ?? null,
+    story: data.story ?? null, audio_url: data.audio_url ?? null,
   };
   return (
     <>

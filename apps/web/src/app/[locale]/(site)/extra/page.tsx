@@ -32,6 +32,10 @@ export default async function ExtraPage({ params }: { params: Promise<{ locale: 
     { key: "salon", href: "/salon", icon: "users", show: on("community") },
     { key: "zine", href: "/zine", icon: "journal", show: on("zine") },
     { key: "help", href: "/help", icon: "reading", show: on("help") },
+    { key: "auctions", href: "/auctions", icon: "star", show: s.features.auction },
+    { key: "looks", href: "/looks", icon: "users", show: s.features.lookOfWeek || s.features.challenges },
+    { key: "care", href: "/care", icon: "atelier", show: s.features.careGuide },
+    { key: "birthday", href: "/birthday", icon: "gift", show: s.features.birthdaySurprise },
   ];
   const cards = list.filter((c) => c.show);
   return (

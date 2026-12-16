@@ -12,6 +12,8 @@ export async function placeOrder(input: {
   notes: string;
   address: Record<string, string>;
   code?: string;
+  /** A gift: the day it should arrive (YYYY-MM-DD). */
+  deliverOn?: string | null;
 }): Promise<PlaceOrderResult> {
   const supabase = await createClient();
   const { data: u } = await supabase.auth.getUser();
@@ -35,6 +37,7 @@ export async function placeOrder(input: {
     return { ok: false, error: m.includes("held") ? "held" : m.includes("unavailable") ? "unavailable" : m.includes("shop_closed") ? "closed" : m.includes("auth") ? "auth" : "generic" };
   }
   const row = (data as { order_id: string; order_number: number }[])[0]!;
+  if (input.deliverOn && /^\d{4}-\d{2}-\d{2}$/.test(input.deliverOn)) await supabase.rpc("order_set_deliver", { p_order: row.order_id, p_date: input.deliverOn });
   // Keep the saved address for next time when the profile has none yet.
   await supabase.from("profiles").update({ address }).eq("id", u.user.id).is("address", null);
   revalidatePath("/[locale]/shop", "layout");

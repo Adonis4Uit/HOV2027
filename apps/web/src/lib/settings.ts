@@ -5,6 +5,7 @@ import { normalizeUserMenu, USER_MENU_DEFAULT, type UserMenu } from "./user-menu
 import { NOTICE_DEFAULT, normalizeNotices, type NoticeConfig } from "@/lib/notices";
 import { normalizeTheme, THEME_DEFAULT, type SiteTheme } from "@/lib/site-themes";
 import { FEATURES_DEFAULT, normalizeFeatures, type Features } from "@/lib/features";
+import { EXTRAS_DEFAULT, normalizeExtras, type ExtrasSettings } from "@/lib/extras";
 import { TAB_SETS, type TabSet } from "@/components/icons/TabIcons";
 import { LAB_DEFAULT, normalizeLab, type LabSettings } from "./lab";
 import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, normalizeMethods, PAYMENT_DEFAULT, type FooterCol, type NavItem, type PaymentMethod } from "./site-structure";
@@ -130,6 +131,8 @@ export type SiteSettings = {
   testMode: { site: boolean; app: boolean };
   /** Extra features, each with a switch (Admin › HOV APP › Features). */
   features: Features;
+  /** Settings of the extra features (Admin › Extras). */
+  extras: ExtrasSettings;
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -171,6 +174,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   notices: NOTICE_DEFAULT,
   testMode: { site: false, app: false },
   features: FEATURES_DEFAULT,
+  extras: EXTRAS_DEFAULT,
   contact: { email: "hov@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "https://www.instagram.com/houseofvenus.pl", pinterest: "", tiktok: "https://www.tiktok.com/@houseofvenus.pl", facebook: "https://www.instagram.com/houseofvenus.pl", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
 };
 
@@ -194,6 +198,7 @@ export async function getSettings(): Promise<SiteSettings> {
       heroVideo: HERO_KEYS.find((x) => x === m.hero_video) ?? "still",
       pageVideos: normalizePageVideos(m.page_videos),
       features: normalizeFeatures(m.features),
+      extras: normalizeExtras(m.extras),
       appBrand: normalizeAppBrand(m.app_brand),
       contact: { ...DEFAULT_SETTINGS.contact, ...((m.contact as Contact) ?? {}) },
       sections: normalizeSections(m.sections),

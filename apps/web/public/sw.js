@@ -1,6 +1,6 @@
 /* House of Venus service worker: fast repeat visits and a graceful offline page.
    Static files (hashed by Next) are cache-first; pages are network-first with the last copy as fallback. */
-const V = "hov-v1";
+const V = "hov-v2";
 const STATIC = /\/_next\/static\/|\/media\/|\/brand\/|\/payments\//;
 
 self.addEventListener("install", () => self.skipWaiting());
@@ -46,4 +46,20 @@ self.addEventListener("fetch", (e) => {
         .catch(() => caches.match(req).then((hit) => hit || caches.match("/pl") || new Response("Offline · House of Venus", { headers: { "Content-Type": "text/plain; charset=utf-8" } }))),
     );
   }
+});
+
+/* The app asks to keep some pages for offline use ("Keep the app offline" in the app's settings). */
+self.addEventListener("message", (e) => {
+  const d = e.data || {};
+  if (d.type !== "hov-cache" || !Array.isArray(d.urls)) return;
+  e.waitUntil(
+    caches.open(V).then((c) =>
+      Promise.all(
+        d.urls
+          .filter((u) => typeof u === "string" && u.startsWith("/"))
+          .slice(0, 20)
+          .map((u) => fetch(u, { credentials: "same-origin" }).then((r) => (r.ok ? c.put(u, r) : null)).catch(() => null)),
+      ),
+    ),
+  );
 });

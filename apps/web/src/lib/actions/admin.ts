@@ -26,9 +26,9 @@ const slugify = (s: string) =>
 
 // Settings ------------------------------------------------------------------------
 export async function setSetting(key: string, value: unknown): Promise<Result> {
-  const g = await guard(key === "decks_limit" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" || key === "bottom_icon_set" ? "sections" : key === "app_plans" ? "hovapp" : key === "lab" || key === "hold" ? "lab" : key === "notifications" || key === "admin_events" ? "notifications" : key === "social" ? "social" : key === "hov_app" || key === "tryon_garments" || key === "app_brand" || key === "features" ? "hovapp" : key === "auth_providers" ? "settings" : key === "site_theme" ? "theme" : key === "notices" ? "notices" : key === "zine" ? "zine" : key === "seo" ? "sitemap" : key === "help" ? "help" : key === "analytics" ? "settings" : key === "header_style" || key === "user_menu" ? "menus" : "settings");
+  const g = await guard(key === "decks_limit" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" || key === "bottom_icon_set" ? "sections" : key === "app_plans" ? "hovapp" : key === "lab" || key === "hold" ? "lab" : key === "notifications" || key === "admin_events" ? "notifications" : key === "social" ? "social" : key === "hov_app" || key === "tryon_garments" || key === "app_brand" || key === "features" || key === "extras" ? "hovapp" : key === "auth_providers" ? "settings" : key === "site_theme" ? "theme" : key === "notices" ? "notices" : key === "zine" ? "zine" : key === "seo" ? "sitemap" : key === "help" ? "help" : key === "analytics" ? "settings" : key === "header_style" || key === "user_menu" ? "menus" : "settings");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "test_mode", "bottom_nav", "lab", "hold", "notifications", "admin_events", "bottom_icon_set", "site_theme", "notices", "zine", "seo", "help", "analytics", "header_style", "user_menu", "page_videos", "app_brand", "features"];
+  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "test_mode", "bottom_nav", "lab", "hold", "notifications", "admin_events", "bottom_icon_set", "site_theme", "notices", "zine", "seo", "help", "analytics", "header_style", "user_menu", "page_videos", "app_brand", "features", "extras"];
   if (!allowed.includes(key)) return { ok: false, error: "key" };
   const { error } = await g.supabase.from("site_settings").upsert({ key, value });
   if (error) return { ok: false, error: error.message };
@@ -61,7 +61,22 @@ export type ProductInput = {
   tone: string; note: string; images: string[]; status: string; is_new: boolean; sort: number;
   sale_price?: number | null; sale_price_eur?: number | null; sale_ends_at?: string | null; sale_starts_at?: string | null; sale_label?: string | null;
   velvet?: boolean; velvet_code?: string | null; velvet_signs?: string[]; velvet_until?: string | null;
+  story?: { intro?: string; restorations?: string; before?: string; after?: string; timeline?: { year: string; text: string }[] } | null;
+  audio_url?: string | null;
 };
+
+const mediaUrl = (u: unknown) => typeof u === "string" && (u.startsWith("/media/") || u.startsWith("https://")) ? u.slice(0, 600) : "";
+function cleanStory(v: ProductInput["story"]) {
+  if (!v || typeof v !== "object") return null;
+  const s = {
+    intro: str(v.intro, 3000),
+    restorations: str(v.restorations, 2000),
+    before: mediaUrl(v.before),
+    after: mediaUrl(v.after),
+    timeline: (Array.isArray(v.timeline) ? v.timeline : []).map((x) => ({ year: str(x?.year, 20), text: str(x?.text, 400) })).filter((x) => x.text).slice(0, 12),
+  };
+  return s.intro || s.restorations || s.before || s.after || s.timeline.length ? s : null;
+}
 
 export async function saveProduct(p: ProductInput): Promise<Result> {
   const g = await guard("products");
@@ -98,6 +113,8 @@ export async function saveProduct(p: ProductInput): Promise<Result> {
     velvet_code: p.velvet ? str(p.velvet_code, 40).toUpperCase().replace(/[^A-Z0-9-]/g, "") || null : null,
     velvet_signs: p.velvet ? (p.velvet_signs ?? []).filter((s) => /^[a-z]+$/.test(s)).slice(0, 12) : [],
     velvet_until: p.velvet && p.velvet_until && !Number.isNaN(Date.parse(p.velvet_until)) ? new Date(p.velvet_until).toISOString() : null,
+    story: cleanStory(p.story),
+    audio_url: mediaUrl(p.audio_url) || null,
   };
   const q = p.id ? g.supabase.from("products").update(row).eq("id", p.id).select("id").single() : g.supabase.from("products").insert(row).select("id").single();
   const { data, error } = await q;

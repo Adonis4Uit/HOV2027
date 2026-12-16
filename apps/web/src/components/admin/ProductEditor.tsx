@@ -8,6 +8,7 @@ import type { AdminDict } from "@/lib/admin-i18n";
 import { ERAS, SIZES } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 import { ImageUploader } from "./ImageUploader";
+import { PieceStoryCard } from "./PieceStoryCard";
 import { useToast } from "./Toaster";
 import { useLocale } from "next-intl";
 import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass, textareaClass } from "./ui";
@@ -205,6 +206,7 @@ export function ProductEditor({
 
         <SaleCard p={p} set={set} />
         <VelvetCard p={p} set={set} />
+        <PieceStoryCard p={p} set={set} />
 
         <Card title={t.sShop}>
           <div className="space-y-5">

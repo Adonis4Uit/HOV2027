@@ -2,6 +2,7 @@ import { NoticeProvider } from "@/components/ui/Notices";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BlockedGate } from "@/components/auth/BlockedGate";
 import { BagDrawer } from "@/components/bag/BagDrawer";
+import { BagHolds } from "@/components/shop/PieceExtras";
 import { BottomBar } from "@/components/layout/BottomBar";
 import { ServiceWorker } from "@/components/layout/InstallApp";
 import { MaintenanceGate } from "@/components/layout/MaintenanceGate";
@@ -100,6 +101,7 @@ export default async function SiteLayout({ children, params }: { children: React
       <main data-shop={settings.shopEnabled ? "on" : "off"}>{children}</main>
       <SiteFooter shopEnabled={settings.shopEnabled} contact={settings.contact} paymentMethods={settings.paymentMethods} columns={settings.footer} locale={locale} sections={settings.sections} />
       <BagDrawer />
+      <BagHolds />
       <SearchPalette />
       <ScrollProgress />
       <BottomBar shopEnabled={settings.shopEnabled} />

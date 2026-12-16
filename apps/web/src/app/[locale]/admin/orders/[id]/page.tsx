@@ -51,6 +51,11 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
               <p className="text-sm leading-relaxed">{[a.line1, a.line2, `${a.postcode ?? ""} ${a.city ?? ""}`.trim(), a.country].filter(Boolean).map((l) => <span key={l} className="block">{l}</span>)}</p>
             </Card>
           </div>
+          {o.deliver_on && (
+            <Card title={({ pl: "Prezent: dostawa na dzień", en: "Gift: deliver on", it: "Regalo: consegna il giorno" } as Record<string, string>)[locale] ?? "Gift: deliver on"}>
+              <p className="flex items-center gap-2 text-sm font-medium">🎁 {new Date(`${o.deliver_on}T12:00:00`).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
+            </Card>
+          )}
           {o.notes && <Card title={d.orders.notes}><p className="text-sm whitespace-pre-line">{o.notes}</p></Card>}
         </div>
         <Card className="h-fit xl:sticky xl:top-6">

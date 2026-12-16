@@ -4400,7 +4400,8 @@
       "credits": "{n} cr.",
       "manage": "Gestisci",
       "exit": "Esci"
-    }
+    },
+    "moreLabel": "Altro"
   },
   "Fitting": {
     "metaTitle": "Camerino 3D",
@@ -4706,6 +4707,26 @@
       "kicker": "Aiuto",
       "title": "Centro assistenza",
       "text": "Le risposte alle domande più frequenti, con la ricerca."
+    },
+    "auctions": {
+      "kicker": "Per i membri",
+      "title": "Aste",
+      "text": "Pezzi speciali all'asta: offerte dal vivo, gli ultimi minuti allungano il tempo."
+    },
+    "looks": {
+      "kicker": "Comunità",
+      "title": "Look della settimana",
+      "text": "Mostra il tuo outfit, vota e accetta la sfida del mese."
+    },
+    "care": {
+      "kicker": "Guida",
+      "title": "Cura del vintage",
+      "text": "Tessuto per tessuto: lavaggio, conservazione e piccole riparazioni, con un promemoria ogni stagione."
+    },
+    "birthday": {
+      "kicker": "Il tuo giorno",
+      "title": "Compleanno",
+      "text": "Il ritorno solare esatto, la carta del tuo anno e un regalo della casa."
     }
   },
   "DateNight": {
@@ -5811,5 +5832,439 @@
     },
     "payTest": "Paga (prova)",
     "testNote": "Account di prova: paghi con soldi finti, passo per passo come per davvero."
+  },
+  "Extras": {
+    "pulse": {
+      "watchers": "{n, plural, one {# persona sta} other {# persone stanno}} guardando questo pezzo ora",
+      "held": "Nel carrello di qualcuno fino alle {time}. Se non lo compra, torna disponibile per te.",
+      "mine": "Lo teniamo per te ancora {time}"
+    },
+    "similar": {
+      "kicker": "Un pezzo simile",
+      "text": "Questo pezzo ha trovato casa. Ti scriviamo quando arriva qualcosa di simile (stessa categoria e taglia).",
+      "button": "Avvisami",
+      "on": "Ti scriveremo quando arriva un pezzo simile.",
+      "off": "Non avvisarmi più"
+    },
+    "story": {
+      "kicker": "La storia del pezzo",
+      "title": "La vita di {title}",
+      "restorations": "Restauri",
+      "before": "Prima",
+      "after": "Dopo",
+      "drag": "Trascina la linea per confrontare."
+    },
+    "voice": {
+      "title": "La voce dell'atelier",
+      "text": "30 secondi su questo pezzo",
+      "play": "Ascolta",
+      "pause": "Pausa"
+    },
+    "auction": {
+      "pageTitle": "Aste lampo",
+      "kicker": "Solo per i membri",
+      "lead": "I pezzi più rari vanno all'asta per poche ore. Possono offrire i membri con l'accesso; un'offerta negli ultimi minuti allunga il tempo.",
+      "none": "Nessuna asta in questo momento. Torna presto o attiva le notifiche.",
+      "past": "Concluse",
+      "live": "In corso",
+      "soon": "A breve",
+      "closed": "Conclusa",
+      "from": "Da {price}",
+      "back": "Tutte le aste",
+      "seePiece": "Vedi il pezzo nello shop",
+      "startPrice": "Prezzo di partenza",
+      "topBid": "Offerta più alta",
+      "bids": "{n, plural, =0 {Nessuna offerta} one {# offerta} other {# offerte}} · {people, plural, =0 {ancora nessuno} one {# persona} other {# persone}}",
+      "startsIn": "Inizia tra",
+      "endsIn": "Finisce tra",
+      "ended": "Conclusa",
+      "leading": "Sei in testa con {amount}",
+      "outbid": "La tua offerta di {amount} è stata superata",
+      "won": "Hai vinto! La tua offerta: {amount}. Ti scriviamo per pagamento e spedizione.",
+      "closedAt": "Conclusa a {amount}.",
+      "noBids": "Conclusa senza offerte.",
+      "contact": "Messaggi",
+      "yourBid": "La tua offerta",
+      "bid": "Offri {amount}",
+      "membersOnly": "Accedi per fare un'offerta",
+      "rules": "Rilancio minimo: {step}. Un'offerta negli ultimi minuti allunga l'asta.",
+      "placed": "Offerta registrata.",
+      "err": {
+        "low": "Troppo bassa: il minimo è {min}.",
+        "leading": "Sei già in testa. Minimo per una nuova offerta: {min}.",
+        "closed": "L'asta è chiusa.",
+        "not_started": "L'asta non è ancora iniziata.",
+        "auth": "Accedi per fare un'offerta.",
+        "blocked": "L'account è bloccato.",
+        "generic": "Qualcosa è andato storto. Riprova."
+      }
+    },
+    "order": {
+      "now": {
+        "pending": "Aspettiamo il pagamento, poi lo avvolgiamo nella carta velina.",
+        "paid": "Pagato: prepariamo il pacco in atelier.",
+        "shipped": "In viaggio verso di te.",
+        "delivered": "Arrivato. Indossalo con gioia."
+      },
+      "gift": "un regalo per il {date}"
+    },
+    "gift": {
+      "title": "È un regalo: consegna in un giorno preciso",
+      "text": "Spediamo in modo che il pacco arrivi quel giorno (un compleanno, per esempio). Senza prezzi dentro, con un biglietto.",
+      "date": "Giorno di consegna",
+      "hint": "Al più presto tra {min} giorni. Se la data è un problema, ti scriviamo."
+    },
+    "wishShare": {
+      "title": "Condividi la lista dei desideri",
+      "text": "Un link privato ai tuoi pezzi preferiti: per il partner, la famiglia, un compleanno.",
+      "on": "Il link è attivo. Si vedono solo il tuo nome e i pezzi della lista.",
+      "create": "Crea il link",
+      "share": "Condividi",
+      "copied": "Copiato",
+      "stop": "Spegni il link",
+      "shareTitle": "La mia lista dei desideri House of Venus",
+      "pageKicker": "Lista dei desideri",
+      "pageTitle": "I pezzi preferiti di {name}",
+      "pageTitleAnon": "Lista dei desideri",
+      "pageLead": "Pezzi vintage scelti da House of Venus. Ognuno è unico: se vuoi regalarne uno, non aspettare troppo.",
+      "empty": "Questa lista ora è vuota.",
+      "sold": "Venduto",
+      "reserved": "Riservato"
+    },
+    "care": {
+      "kicker": "Cura del vintage",
+      "pageTitle": "Come curare il vintage",
+      "lead": "Abiti che hanno attraversato decenni possono attraversarne altri. Tessuto per tessuto: lavaggio, asciugatura, conservazione, stiratura, piccole riparazioni.",
+      "signIn": "Accedi per ricevere i promemoria",
+      "remind": "Ricordamelo ogni stagione",
+      "remindOn": "Promemoria attivi",
+      "nowTitle": "Adesso nell'armadio",
+      "fabrics": "Tessuti",
+      "yearTitle": "Un anno nell'armadio",
+      "row": {
+        "wash": "Lavaggio",
+        "dry": "Asciugatura",
+        "store": "Conservazione",
+        "press": "Stiratura",
+        "fix": "Riparazioni"
+      },
+      "seasonName": {
+        "spring": "Primavera",
+        "summer": "Estate",
+        "autumn": "Autunno",
+        "winter": "Inverno"
+      },
+      "season": {
+        "spring": "Tira fuori i capi leggeri e arieggiali. Pulisci lana e pellicce prima di riporle: le tarme amano lo sporco.",
+        "summer": "Tieni seta e colori lontani dal sole. Pelle e pellicce in un posto fresco e arieggiato.",
+        "autumn": "Controlla cappotti e maglioni: bottoni, fodere, buchi. Il momento giusto per la sarta.",
+        "winter": "Arieggia la lana dopo ogni uso. Neve e sale: pulisci subito scarpe e pelle."
+      },
+      "f": {
+        "silk": {
+          "name": "Seta",
+          "lead": "Leggera e viva, ma sensibile ad acqua, sudore e sole.",
+          "wash": "A mano in acqua fredda con un detergente delicato per seta, senza strizzare. Sete antiche: meglio la tintoria.",
+          "dry": "In piano su un asciugamano, all'ombra, lontano dai termosifoni.",
+          "store": "Su gruccia imbottita o piegata con carta velina, in un sacchetto di cotone, mai plastica.",
+          "press": "Al rovescio, ferro freddo, con un panno. Il vapore da lontano.",
+          "fix": "Gli aloni d'acqua spariscono inumidendo di nuovo tutta la zona in modo uniforme. Non strofinare."
+        },
+        "wool": {
+          "name": "Lana",
+          "lead": "Calda, elastica, si arieggia da sola. Nemici: tarme e acqua calda.",
+          "wash": "Di rado. Arieggiala all'aperto; lavaggio a mano in acqua tiepida con detergente per lana.",
+          "dry": "In piano, dando forma con le mani. Mai appesa bagnata.",
+          "store": "Piegata, pulita, con cedro o lavanda contro le tarme.",
+          "press": "Vapore, senza premere il ferro. Spazzola per abiti dopo ogni uso.",
+          "fix": "I pallini si tolgono con il levapelucchi. Piccoli buchi di tarma: rammendo dalla sarta."
+        },
+        "cashmere": {
+          "name": "Cashmere",
+          "lead": "La fibra più morbida: delicata, ma fa pallini e si allarga facilmente.",
+          "wash": "A mano, acqua fredda, shampoo per cashmere o uno shampoo delicato.",
+          "dry": "Pressalo in un asciugamano, asciuga in piano.",
+          "store": "Piegato, mai su gruccia. Un sacchetto di tessuto traspirante.",
+          "press": "Vapore da lontano, niente ferro.",
+          "fix": "Pettine per cashmere contro i pallini; fallo riposare un giorno tra un uso e l'altro."
+        },
+        "linen": {
+          "name": "Lino",
+          "lead": "Forte e fresco, si stropiccia con grazia.",
+          "wash": "In lavatrice, 30–40 °C, programma delicato. Niente candeggina.",
+          "dry": "Su gruccia; lisciarlo a mano mentre è ancora un po' umido.",
+          "store": "Su gruccia o arrotolato (non piegato a spigolo: le pieghe si rompono col tempo).",
+          "press": "Umido, ferro caldo, al rovescio per i colori scuri.",
+          "fix": "Le pieghe fanno parte del fascino. Macchie gialle: ammollo con bicarbonato."
+        },
+        "cotton": {
+          "name": "Cotone",
+          "lead": "Il più facile da curare, ma il cotone vintage può stingere.",
+          "wash": "Il primo lavaggio da solo (prova colore), poi 30 °C al rovescio.",
+          "dry": "Su gruccia o in piano; l'asciugatrice lo restringe e lo consuma.",
+          "store": "Piegato, in un posto asciutto.",
+          "press": "Umido, ferro medio.",
+          "fix": "Macchie vecchie: con cautela, prova prima in un punto nascosto."
+        },
+        "velvet": {
+          "name": "Velluto",
+          "lead": "Un pelo che si schiaccia facilmente e luccica nel punto sbagliato.",
+          "wash": "Tintoria. Rinfrescalo col vapore.",
+          "dry": "—",
+          "store": "Su gruccia, con spazio intorno perché il pelo resti dritto.",
+          "press": "Mai il ferro diretto. Vapore dal rovescio, spazzola il pelo nel suo verso.",
+          "fix": "Zone schiacciate: vapore e una spazzola morbida nel verso del pelo."
+        },
+        "leather": {
+          "name": "Pelle",
+          "lead": "Vive e si secca: ha bisogno di crema e aria.",
+          "wash": "Non si lava. Un panno umido, poi un balsamo per pelle.",
+          "dry": "Se si bagna: lontano dal calore, imbottita di carta.",
+          "store": "Su gruccia larga, in un sacco di tessuto. Non nella plastica (muffa).",
+          "press": "Non si stira.",
+          "fix": "Graffi: crema colorata. Crepe e fodere: un pellettiere."
+        },
+        "fur": {
+          "name": "Pelliccia ed ecopelliccia",
+          "lead": "Vuole fresco, aria e tranquillità.",
+          "wash": "Solo un pellicciaio specializzato.",
+          "dry": "Se si bagna: scuotila, asciuga lontano dal calore, non spazzolarla bagnata.",
+          "store": "Gruccia larga, spazio, d'estate in un posto fresco. Mai plastica.",
+          "press": "Non si stira.",
+          "fix": "Una volta l'anno un controllo dal pellicciaio. Ecopelliccia: spazzola morbida."
+        },
+        "lace": {
+          "name": "Pizzo",
+          "lead": "Traforato, si impiglia facilmente.",
+          "wash": "A mano, in un sacchetto a rete, acqua fredda.",
+          "dry": "In piano, sistemando il disegno con le mani.",
+          "store": "In piano, tra fogli di carta velina.",
+          "press": "Al rovescio, con un panno, freddo.",
+          "fix": "Strappi: sistemali subito, prima che si allarghino."
+        },
+        "beads": {
+          "name": "Paillettes e perline",
+          "lead": "I decori pesanti tirano giù il tessuto.",
+          "wash": "Tintoria, o delicatamente a mano al rovescio.",
+          "dry": "In piano.",
+          "store": "Piegato in piano, mai su gruccia (il peso lo allarga).",
+          "press": "Non stirare sopra i decori.",
+          "fix": "Ricuci subito le perline staccate; tieni quelle di scorta in una busta."
+        },
+        "denim": {
+          "name": "Denim",
+          "lead": "Meno lo lavi, meglio invecchia.",
+          "wash": "Di rado, al rovescio, acqua fredda.",
+          "dry": "Su gruccia, non in asciugatrice.",
+          "store": "Piegato o su gruccia.",
+          "press": "Al rovescio, quando è umido.",
+          "fix": "Cavallo consumato: una toppa all'interno prima che si rompa."
+        },
+        "synthetic": {
+          "name": "Poliestere e sintetici",
+          "lead": "Resistenti, ma non amano il caldo.",
+          "wash": "30 °C, programma delicato.",
+          "dry": "Su gruccia, asciuga in fretta.",
+          "store": "Come vuoi, ma non vicino al termosifone.",
+          "press": "Ferro freddo: si scioglie facilmente.",
+          "fix": "Odori: aceto nell'ultimo risciacquo."
+        }
+      }
+    },
+    "birthday": {
+      "kicker": "Il tuo compleanno",
+      "title": "Il tuo nuovo anno",
+      "titleName": "{name}, il tuo nuovo anno",
+      "lead": "Il ritorno esatto del Sole, la carta del tuo anno e un piccolo regalo della casa.",
+      "countdown": "{days, plural, one {Manca # giorno} other {Mancano # giorni}} al tuo compleanno.",
+      "happy": "Buon compleanno! Questo mese è tuo.",
+      "signIn": "Accedi",
+      "noBirth": "Aggiungi la data di nascita e ti mostriamo il ritorno solare e la carta del tuo anno.",
+      "addBirth": "Completa il profilo",
+      "returnTitle": "Ritorno solare",
+      "returnText": "Il minuto in cui il Sole torna esattamente dov'era quando sei nata/o: il vero inizio del tuo anno.",
+      "returnMissing": "Ci serve il tuo tema natale per calcolare il minuto esatto.",
+      "personalYear": "Anno personale",
+      "cardYear": "Carta dell'anno",
+      "cardOf": "La carta del tuo {year}",
+      "shadow": "La trappola:",
+      "giftTitle": "Regalo di compleanno",
+      "giftText": "{percent}% di sconto su un pezzo, valido fino al {date}. Inserisci il codice al checkout.",
+      "giftLater": "Il regalo aspetta il mese del tuo compleanno ({date}). Arriverà anche una notifica.",
+      "giftOff": "Quest'anno il regalo è spento.",
+      "shop": "Vai al negozio",
+      "reading": "Una lettura per il nuovo anno",
+      "matrix": "Matrice dell'anno"
+    },
+    "looks": {
+      "kicker": "Comunità",
+      "title": "Look della settimana e sfida del mese",
+      "lead": "Mostra come indossi il vintage. Vota i look preferiti, accetta la sfida del mese e colleziona i badge.",
+      "chKicker": "Sfida del mese",
+      "chCount": "{n, plural, one {# persona l'ha già fatta} other {# persone l'hanno già fatta}}",
+      "chNote": "Com'è andata? (facoltativo)",
+      "chDo": "Fatto!",
+      "chDone": "Sfida completata questo mese. Brava/o!",
+      "signIn": "Accedi per partecipare",
+      "badges": "Badge",
+      "badge": {
+        "1": "La prima",
+        "3": "Tre mesi",
+        "6": "Mezzo anno",
+        "12": "Un anno intero"
+      },
+      "winner": "Il look della settimana scorsa",
+      "noCaption": "Senza didascalia",
+      "by": "di {name}",
+      "someone": "Qualcuno del club",
+      "votes": "{n, plural, one {# voto} other {# voti}}",
+      "weekTitle": "Questa settimana",
+      "caption": "Didascalia (facoltativa)",
+      "post": "Pubblica il tuo look",
+      "sending": "Invio…",
+      "err": "Non sono riuscito a inviare la foto. Prova con un file più piccolo.",
+      "empty": "Nessuno ha ancora pubblicato un look questa settimana. Sii la prima/il primo!",
+      "mine": "I tuoi look",
+      "remove": "Togli",
+      "status": {
+        "pending": "In attesa",
+        "approved": "Pubblicato",
+        "hidden": "Nascosto"
+      }
+    },
+    "app": {
+      "back": "Altro",
+      "offline": "Sei offline: mostro le pagine salvate",
+      "optsKicker": "Lettura e accessibilità",
+      "textSize": "Dimensione del testo",
+      "size": {
+        "md": "Normale",
+        "lg": "Più grande",
+        "xl": "Grande"
+      },
+      "contrast": "Più contrasto",
+      "lessMotion": "Meno movimento",
+      "reset": "Ripristina",
+      "offlineTitle": "L'app senza internet",
+      "offlineText": "Salva le schermate principali sul telefono per aprirle anche senza campo.",
+      "offlineKeep": "Salva offline",
+      "offlineDone": "Salvato",
+      "offlineNo": "Non disponibile in questo browser",
+      "moreKicker": "Atelier",
+      "moreTitle": "Altro",
+      "more": {
+        "rituals": {
+          "t": "Rituali della Luna",
+          "s": "Luna nuova e piena per l'armadio"
+        },
+        "diary": {
+          "t": "Diario delle carte",
+          "s": "Carta del giorno, umore, una nota"
+        },
+        "wheel": {
+          "t": "Ruota natale",
+          "s": "Il tuo tema da toccare"
+        },
+        "solar": {
+          "t": "Ritorno solare",
+          "s": "La mappa del tuo nuovo anno"
+        },
+        "audio": {
+          "t": "Oroscopo da ascoltare",
+          "s": "La tua settimana letta ad alta voce"
+        },
+        "course": {
+          "t": "Astrologia dello stile",
+          "s": "Un mini corso con certificato"
+        },
+        "twin": {
+          "t": "Gemelli di Venere",
+          "s": "Persone con la tua Venere"
+        },
+        "boards": {
+          "t": "Mood board",
+          "s": "Pezzi, colori, ispirazioni"
+        },
+        "studio": {
+          "t": "Studio",
+          "s": "Storie e sfondo del giorno"
+        },
+        "looks": {
+          "t": "Look della settimana",
+          "s": "Vota, e la sfida del mese"
+        },
+        "auctions": {
+          "t": "Aste",
+          "s": "Rilanci per i membri"
+        },
+        "care": {
+          "t": "Cura",
+          "s": "Come curare il vintage"
+        },
+        "birthday": {
+          "t": "Compleanno",
+          "s": "Regalo e carta dell'anno"
+        }
+      }
+    },
+    "rituals": {
+      "kicker": "Luna e armadio",
+      "title": "Rituali",
+      "off": "I rituali ora sono spenti.",
+      "new": "Luna nuova",
+      "full": "Luna piena",
+      "newTitle": "Luna nuova: semina uno stile nuovo",
+      "fullTitle": "Luna piena: lascia andare ciò che non serve",
+      "newLead": "La luna nuova è un inizio. Scegli un'intenzione di stile per il mese che viene e fai spazio nell'armadio per il nuovo.",
+      "fullLead": "La luna piena illumina tutto. Guarda cosa non indossi e lascialo andare con gratitudine.",
+      "inDays": "tra {n, plural, one {# giorno} other {# giorni}}",
+      "today": "oggi",
+      "complete": "Rituale completato. Bel lavoro.",
+      "remind": "Ricordamelo nei giorni di luna nuova e piena",
+      "remindOn": "Promemoria attivi",
+      "newItems": {
+        "0": "Scrivi un'intenzione di stile per questo mese",
+        "1": "Riordina un ripiano e fai spazio",
+        "2": "Scegli un colore che vuoi indossare più spesso",
+        "3": "Metti in cima un pezzo che non indossi da tanto",
+        "4": "Aggiungi un pezzo alla lista dei desideri invece di comprarlo subito",
+        "5": "Accendi una candela e vestiti per te, non per gli altri"
+      },
+      "fullItems": {
+        "0": "Tira fuori tre pezzi che non indossi da un anno",
+        "1": "Decidi: regalare, vendere (permuta da House of Venus) o riparare",
+        "2": "Lava o arieggia ciò che resta",
+        "3": "Fai una foto del tuo outfit preferito del mese",
+        "4": "Ringrazia un pezzo che se ne va",
+        "5": "Scrivi cosa hai imparato sul tuo stile"
+      }
+    },
+    "diary": {
+      "kicker": "Tarocchi",
+      "title": "Diario delle carte",
+      "lead": "Una carta al giorno, il tuo umore e una riga. Col tempo vedrai quali carte tornano.",
+      "off": "Il diario ora è spento.",
+      "signIn": "Accedi per tenere il diario delle carte sul telefono e sul sito.",
+      "signInBtn": "Accedi",
+      "today": "Oggi",
+      "draw": "Gira",
+      "drawLead": "Gira la carta del giorno e scrivi come ti senti.",
+      "mood": "Che umore hai oggi?",
+      "moods": {
+        "1": "Pesante",
+        "2": "Così così",
+        "3": "Tranquilla/o",
+        "4": "Bene",
+        "5": "Benissimo"
+      },
+      "notePh": "Una riga sulla giornata (facoltativa)",
+      "save": "Salva",
+      "stats": "Le tue statistiche",
+      "total": "Voci",
+      "streak": "Giorni di fila",
+      "avgMood": "Umore medio",
+      "bestCard": "Ti senti meglio nei giorni della carta «{card}».",
+      "history": "Storico"
+    }
   }
 }

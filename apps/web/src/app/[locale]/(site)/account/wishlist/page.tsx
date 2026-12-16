@@ -9,6 +9,7 @@ import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers
 import { getSession } from "@/lib/supabase/server";
 import { getUiMedia } from "@/lib/site-media";
 import Image from "next/image";
+import { WishlistShare } from "@/components/extras/WishlistShare";
 
 export default async function WishlistPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -32,10 +33,13 @@ export default async function WishlistPage({ params }: { params: Promise<{ local
       </div>
     );
   return (
+    <>
+    <WishlistShare />
     <div className="grid grid-cols-2 gap-x-6 gap-y-12 xl:grid-cols-3">
       {items.map((p) => (
         <ProductCard key={p.slug} product={p} price={fmt.format(p.price)} was={p.onSale && p.was ? fmt.format(p.was) : undefined} signsIn={signsIn} labels={labels} />
       ))}
     </div>
+    </>
   );
 }

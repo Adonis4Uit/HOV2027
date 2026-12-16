@@ -52,7 +52,16 @@ export interface Product {
   velvetCode?: string | null;
   velvetSigns?: Sign[];
   velvetUntil?: string | null;
+  /** Story of the piece (Admin › Products): provenance, a timeline, restorations, before/after photos. */
+  story?: PieceStory | null;
+  /** 30-second atelier voice note about the piece. */
+  audioUrl?: string | null;
 }
+
+export type PieceStory = { intro?: string; restorations?: string; before?: string; after?: string; timeline?: { year: string; text: string }[] };
+/** A story worth showing: at least one of its parts is filled in. */
+export const hasStory = (s: PieceStory | null | undefined): s is PieceStory =>
+  !!s && !!(s.intro?.trim() || s.restorations?.trim() || s.before || s.after || s.timeline?.some((x) => x.text?.trim()));
 
 type Row = {
   id: string; slug: string; title: string; maker: string | null; origin: string | null; year: number | null;
@@ -62,6 +71,7 @@ type Row = {
   sale_price?: number | string | null; sale_price_eur?: number | string | null; sale_ends_at?: string | null;
   sale_starts_at?: string | null; sale_label?: string | null;
   velvet?: boolean; velvet_code?: string | null; velvet_signs?: string[] | null; velvet_until?: string | null;
+  story?: PieceStory | null; audio_url?: string | null;
 };
 
 export const fromRow = (r: Row): Product => ({
@@ -97,6 +107,8 @@ export const fromRow = (r: Row): Product => ({
   velvetCode: r.velvet_code ?? null,
   velvetSigns: (r.velvet_signs ?? []) as Sign[],
   velvetUntil: r.velvet_until ?? null,
+  story: r.story && typeof r.story === "object" ? r.story : null,
+  audioUrl: r.audio_url ?? null,
 });
 
 /** A Velvet Rope piece still behind the rope (its public date not reached). */

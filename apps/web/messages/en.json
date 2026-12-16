@@ -4400,7 +4400,8 @@
       "credits": "{n} cr.",
       "manage": "Manage",
       "exit": "Exit"
-    }
+    },
+    "moreLabel": "More"
   },
   "Fitting": {
     "metaTitle": "3D fitting room",
@@ -4706,6 +4707,26 @@
       "kicker": "Help",
       "title": "Help centre",
       "text": "Answers to the questions you ask most, with search."
+    },
+    "auctions": {
+      "kicker": "For members",
+      "title": "Auctions",
+      "text": "Special pieces up for bidding: live bids, the last minutes extend the time."
+    },
+    "looks": {
+      "kicker": "Community",
+      "title": "Look of the week",
+      "text": "Show your outfit, vote and take the challenge of the month."
+    },
+    "care": {
+      "kicker": "Guide",
+      "title": "Vintage care",
+      "text": "Fabric by fabric: washing, storing and small repairs, with a reminder each season."
+    },
+    "birthday": {
+      "kicker": "Your day",
+      "title": "Birthday",
+      "text": "The exact solar return, the card of your year and a gift from the house."
     }
   },
   "DateNight": {
@@ -5811,5 +5832,439 @@
     },
     "payTest": "Pay (test)",
     "testNote": "Test account: you pay with play money, step by step as for real."
+  },
+  "Extras": {
+    "pulse": {
+      "watchers": "{n, plural, one {# person is} other {# people are}} looking at this piece now",
+      "held": "In someone's basket until {time}. If they don't buy it, it comes back to you.",
+      "mine": "We are keeping it for you for {time} more"
+    },
+    "similar": {
+      "kicker": "A similar piece",
+      "text": "This piece has found a home. We'll write when something similar arrives (same category and size).",
+      "button": "Tell me",
+      "on": "We'll write to you when a similar piece arrives.",
+      "off": "Stop telling me"
+    },
+    "story": {
+      "kicker": "Story of the piece",
+      "title": "The life of {title}",
+      "restorations": "Restorations",
+      "before": "Before",
+      "after": "After",
+      "drag": "Drag the line to compare."
+    },
+    "voice": {
+      "title": "Atelier voice",
+      "text": "30 seconds about this piece",
+      "play": "Listen",
+      "pause": "Pause"
+    },
+    "auction": {
+      "pageTitle": "Flash auctions",
+      "kicker": "Members only",
+      "lead": "The rarest pieces go under the hammer for a few hours. Signed-in members can bid; a bid in the last minutes adds time.",
+      "none": "No auction right now. Come back soon or turn notifications on.",
+      "past": "Closed",
+      "live": "Live",
+      "soon": "Soon",
+      "closed": "Closed",
+      "from": "From {price}",
+      "back": "All auctions",
+      "seePiece": "See the piece in the shop",
+      "startPrice": "Starting price",
+      "topBid": "Top bid",
+      "bids": "{n, plural, =0 {No bids} one {# bid} other {# bids}} · {people, plural, =0 {nobody yet} one {# person} other {# people}}",
+      "startsIn": "Starts in",
+      "endsIn": "Ends in",
+      "ended": "Closed",
+      "leading": "You lead with {amount}",
+      "outbid": "Your bid of {amount} has been beaten",
+      "won": "You won! Your bid: {amount}. We'll write about payment and shipping.",
+      "closedAt": "Closed at {amount}.",
+      "noBids": "Closed without bids.",
+      "contact": "Messages",
+      "yourBid": "Your bid",
+      "bid": "Bid {amount}",
+      "membersOnly": "Sign in to bid",
+      "rules": "Minimum raise: {step}. A bid in the last minutes extends the auction.",
+      "placed": "Bid placed.",
+      "err": {
+        "low": "Too low: the minimum is {min}.",
+        "leading": "You are already leading. Minimum for a new bid: {min}.",
+        "closed": "The auction is closed.",
+        "not_started": "The auction hasn't started yet.",
+        "auth": "Sign in to bid.",
+        "blocked": "The account is blocked.",
+        "generic": "Something went wrong. Try again."
+      }
+    },
+    "order": {
+      "now": {
+        "pending": "Waiting for the payment, then we wrap it in tissue.",
+        "paid": "Paid: we are preparing the parcel in the atelier.",
+        "shipped": "On its way to you.",
+        "delivered": "Arrived. Wear it with joy."
+      },
+      "gift": "a gift for {date}"
+    },
+    "gift": {
+      "title": "It's a gift: deliver on a chosen day",
+      "text": "We ship so that the parcel arrives on that day (a birthday, say). No prices inside, with a card.",
+      "date": "Delivery day",
+      "hint": "At the earliest in {min} days. If the date is a problem, we will write to you."
+    },
+    "wishShare": {
+      "title": "Share your wishlist",
+      "text": "A private link to your favourite pieces: for a partner, family, a birthday.",
+      "on": "The link is on. Only your first name and the pieces in the list are shown.",
+      "create": "Create the link",
+      "share": "Share",
+      "copied": "Copied",
+      "stop": "Switch the link off",
+      "shareTitle": "My House of Venus wishlist",
+      "pageKicker": "Wishlist",
+      "pageTitle": "{name}'s favourite pieces",
+      "pageTitleAnon": "Wishlist",
+      "pageLead": "Vintage pieces chosen at House of Venus. Each one is unique: if you want to give one, don't wait too long.",
+      "empty": "This list is empty right now.",
+      "sold": "Sold",
+      "reserved": "Reserved"
+    },
+    "care": {
+      "kicker": "Vintage care",
+      "pageTitle": "How to look after vintage",
+      "lead": "Clothes that lived through decades can live through more. Fabric by fabric: washing, drying, storing, pressing, small repairs.",
+      "signIn": "Sign in to get reminders",
+      "remind": "Remind me each season",
+      "remindOn": "Reminders on",
+      "nowTitle": "In the wardrobe now",
+      "fabrics": "Fabrics",
+      "yearTitle": "A year in the wardrobe",
+      "row": {
+        "wash": "Washing",
+        "dry": "Drying",
+        "store": "Storing",
+        "press": "Pressing",
+        "fix": "Repairs"
+      },
+      "seasonName": {
+        "spring": "Spring",
+        "summer": "Summer",
+        "autumn": "Autumn",
+        "winter": "Winter"
+      },
+      "season": {
+        "spring": "Bring out lighter pieces and air them. Clean wool and furs before putting them away: moths love dirt.",
+        "summer": "Keep silk and colours out of the sun. Leather and furs somewhere cool and airy.",
+        "autumn": "Check coats and sweaters: buttons, linings, holes. A good moment for the seamstress.",
+        "winter": "Air wool after every wear. Snow and salt: clean shoes and leather right away."
+      },
+      "f": {
+        "silk": {
+          "name": "Silk",
+          "lead": "Light and alive, but sensitive to water, sweat and sunlight.",
+          "wash": "By hand in cold water with a gentle silk wash, no wringing. Old silks: better a dry cleaner.",
+          "dry": "Flat on a towel, in the shade, away from radiators.",
+          "store": "On a padded hanger or folded with tissue, in a cotton bag, never plastic.",
+          "press": "Inside out, cool iron, through a cloth. Steam from a distance.",
+          "fix": "Water marks fade if you dampen the whole area evenly again. Do not rub."
+        },
+        "wool": {
+          "name": "Wool",
+          "lead": "Warm, springy, airs itself out. Enemies: moths and hot water.",
+          "wash": "Rarely. Air it outside; hand wash in lukewarm water with a wool wash.",
+          "dry": "Flat, shaping it with your hands. Never hang it wet.",
+          "store": "Folded, clean, with cedar or lavender against moths.",
+          "press": "Steam, without pressing the iron down. A clothes brush after each wear.",
+          "fix": "Remove pilling with a sweater shaver. Small moth holes: darning by a seamstress."
+        },
+        "cashmere": {
+          "name": "Cashmere",
+          "lead": "The softest fibre: gentle, but it pills and stretches easily.",
+          "wash": "By hand, cold water, cashmere shampoo or a mild hair shampoo.",
+          "dry": "Press it in a towel, dry flat.",
+          "store": "Folded, never on a hanger. A breathable fabric bag.",
+          "press": "Steam from a distance, no iron.",
+          "fix": "A cashmere comb for pilling; let it rest a day between wears."
+        },
+        "linen": {
+          "name": "Linen",
+          "lead": "Strong and cool, it creases gracefully.",
+          "wash": "Machine, 30–40 °C, gentle cycle. No bleach.",
+          "dry": "On a hanger; smooth it by hand while slightly damp.",
+          "store": "On a hanger or rolled (not sharply folded: creases crack over time).",
+          "press": "Damp, hot iron, inside out for dark colours.",
+          "fix": "Creases are part of the charm. Yellow marks: a soak with baking soda."
+        },
+        "cotton": {
+          "name": "Cotton",
+          "lead": "The easiest to care for, but vintage cotton may bleed.",
+          "wash": "First wash alone (colour test), then 30 °C inside out.",
+          "dry": "On a hanger or flat; a tumble dryer shrinks and wears it.",
+          "store": "Folded, somewhere dry.",
+          "press": "Damp, medium-hot iron.",
+          "fix": "Old stains: carefully, test first in a hidden spot."
+        },
+        "velvet": {
+          "name": "Velvet",
+          "lead": "A pile that crushes easily and shines in the wrong place.",
+          "wash": "Dry clean. Refresh with steam.",
+          "dry": "—",
+          "store": "On a hanger, with space around it so the pile stays upright.",
+          "press": "Never an iron directly. Steam from the inside, brush the pile with the grain.",
+          "fix": "Crushed areas: steam plus a soft brush along the pile."
+        },
+        "leather": {
+          "name": "Leather",
+          "lead": "It lives and dries out: it needs cream and air.",
+          "wash": "Do not wash. A damp cloth, then leather conditioner.",
+          "dry": "If it gets wet: away from heat, stuffed with paper.",
+          "store": "On a wide hanger, in a fabric bag. Not plastic (mould).",
+          "press": "Do not iron.",
+          "fix": "Scratches: coloured cream. Cracks and linings: a leather craftsman."
+        },
+        "fur": {
+          "name": "Fur and faux fur",
+          "lead": "It needs cool air and peace.",
+          "wash": "Only a specialist fur cleaner.",
+          "dry": "If it gets wet: shake it, dry away from heat, don't brush it wet.",
+          "store": "A wide hanger, space, somewhere cool in summer. Never plastic.",
+          "press": "Do not iron.",
+          "fix": "Once a year, a furrier's check. Faux fur: a soft brush."
+        },
+        "lace": {
+          "name": "Lace",
+          "lead": "Openwork, it snags easily.",
+          "wash": "By hand, in a mesh bag, cold water.",
+          "dry": "Flat, arrange the pattern with your hands.",
+          "store": "Flat, between sheets of tissue.",
+          "press": "Inside out, through a cloth, cool.",
+          "fix": "Tears: fix them at once, before they grow."
+        },
+        "beads": {
+          "name": "Sequins and beads",
+          "lead": "Heavy decoration pulls the fabric down.",
+          "wash": "A cleaner, or gently by hand inside out.",
+          "dry": "Flat.",
+          "store": "Folded flat, never on a hanger (the weight stretches it).",
+          "press": "Do not iron over the decoration.",
+          "fix": "Sew loose beads on at once; keep spares in an envelope."
+        },
+        "denim": {
+          "name": "Denim",
+          "lead": "The less you wash it, the better it ages.",
+          "wash": "Rarely, inside out, cold water.",
+          "dry": "On a hanger, not in the dryer.",
+          "store": "Folded or on a hanger.",
+          "press": "Inside out, while damp.",
+          "fix": "Worn crotch: a patch inside before it splits."
+        },
+        "synthetic": {
+          "name": "Polyester and synthetics",
+          "lead": "Durable, but they dislike heat.",
+          "wash": "30 °C, gentle cycle.",
+          "dry": "On a hanger, it dries quickly.",
+          "store": "As you like, just not by a radiator.",
+          "press": "Cool iron: it melts easily.",
+          "fix": "Odours: vinegar in the last rinse."
+        }
+      }
+    },
+    "birthday": {
+      "kicker": "Your birthday",
+      "title": "Your new year",
+      "titleName": "{name}, your new year",
+      "lead": "The exact return of the Sun, the card of your year and a little gift from the house.",
+      "countdown": "{days, plural, one {# day} other {# days}} to your birthday.",
+      "happy": "Happy birthday! This month is yours.",
+      "signIn": "Sign in",
+      "noBirth": "Add your birth date and we will show your solar return and the card of your year.",
+      "addBirth": "Complete your profile",
+      "returnTitle": "Solar return",
+      "returnText": "The minute the Sun returns exactly to where it stood when you were born: the true start of your year.",
+      "returnMissing": "We need your chart to work out the exact minute.",
+      "personalYear": "Personal year",
+      "cardYear": "Card of the year",
+      "cardOf": "The card of your {year}",
+      "shadow": "The trap:",
+      "giftTitle": "Birthday gift",
+      "giftText": "{percent}% off one piece, valid until {date}. Enter the code at checkout.",
+      "giftLater": "The gift waits for your birthday month ({date}). A notification will come too.",
+      "giftOff": "The gift is switched off this year.",
+      "shop": "Go to the shop",
+      "reading": "A reading for the new year",
+      "matrix": "Matrix of the year"
+    },
+    "looks": {
+      "kicker": "Community",
+      "title": "Look of the week and challenge of the month",
+      "lead": "Show how you wear vintage. Vote for your favourite looks, take the challenge of the month and collect badges.",
+      "chKicker": "Challenge of the month",
+      "chCount": "{n, plural, one {# person has done it} other {# people have done it}}",
+      "chNote": "How did it go? (optional)",
+      "chDo": "Done!",
+      "chDone": "Challenge completed this month. Well done!",
+      "signIn": "Sign in to take part",
+      "badges": "Badges",
+      "badge": {
+        "1": "First",
+        "3": "Three months",
+        "6": "Half a year",
+        "12": "A whole year"
+      },
+      "winner": "Last week's look",
+      "noCaption": "No caption",
+      "by": "by {name}",
+      "someone": "A club member",
+      "votes": "{n, plural, one {# vote} other {# votes}}",
+      "weekTitle": "This week",
+      "caption": "Caption (optional)",
+      "post": "Post your look",
+      "sending": "Sending…",
+      "err": "The photo could not be sent. Try a smaller file.",
+      "empty": "Nobody has posted a look this week yet. Be the first!",
+      "mine": "Your looks",
+      "remove": "Remove",
+      "status": {
+        "pending": "Waiting",
+        "approved": "Published",
+        "hidden": "Hidden"
+      }
+    },
+    "app": {
+      "back": "More",
+      "offline": "You are offline: showing saved pages",
+      "optsKicker": "Reading and access",
+      "textSize": "Text size",
+      "size": {
+        "md": "Regular",
+        "lg": "Larger",
+        "xl": "Large"
+      },
+      "contrast": "More contrast",
+      "lessMotion": "Less motion",
+      "reset": "Reset",
+      "offlineTitle": "The app without internet",
+      "offlineText": "Keep the main screens on your phone so they open even with no signal.",
+      "offlineKeep": "Keep offline",
+      "offlineDone": "Saved",
+      "offlineNo": "Not available in this browser",
+      "moreKicker": "Atelier",
+      "moreTitle": "More",
+      "more": {
+        "rituals": {
+          "t": "Moon rituals",
+          "s": "New and full moon for the wardrobe"
+        },
+        "diary": {
+          "t": "Card diary",
+          "s": "Card of the day, mood, a note"
+        },
+        "wheel": {
+          "t": "Birth wheel",
+          "s": "Your chart to touch"
+        },
+        "solar": {
+          "t": "Solar return",
+          "s": "The map of your new year"
+        },
+        "audio": {
+          "t": "Horoscope to listen to",
+          "s": "Your week, read aloud"
+        },
+        "course": {
+          "t": "Astrology of style",
+          "s": "A mini course with a certificate"
+        },
+        "twin": {
+          "t": "Venus twins",
+          "s": "People with your Venus"
+        },
+        "boards": {
+          "t": "Mood boards",
+          "s": "Pieces, colours, inspiration"
+        },
+        "studio": {
+          "t": "Studio",
+          "s": "Stories and wallpaper of the day"
+        },
+        "looks": {
+          "t": "Look of the week",
+          "s": "Vote, and the monthly challenge"
+        },
+        "auctions": {
+          "t": "Auctions",
+          "s": "Bidding for members"
+        },
+        "care": {
+          "t": "Care",
+          "s": "How to look after vintage"
+        },
+        "birthday": {
+          "t": "Birthday",
+          "s": "Gift and card of the year"
+        }
+      }
+    },
+    "rituals": {
+      "kicker": "Moon and wardrobe",
+      "title": "Rituals",
+      "off": "Rituals are switched off right now.",
+      "new": "New moon",
+      "full": "Full moon",
+      "newTitle": "New moon: sow a new style",
+      "fullTitle": "Full moon: let go of what doesn't serve",
+      "newLead": "The new moon is a beginning. Choose one style intention for the month ahead and make room in your wardrobe for something new.",
+      "fullLead": "The full moon lights everything up. See what you don't wear and let it go with gratitude.",
+      "inDays": "in {n, plural, one {# day} other {# days}}",
+      "today": "today",
+      "complete": "Ritual complete. Beautiful work.",
+      "remind": "Remind me on new and full moon days",
+      "remindOn": "Reminders on",
+      "newItems": {
+        "0": "Write one style intention for this month",
+        "1": "Go through one shelf and make room",
+        "2": "Choose a colour you want to wear more often",
+        "3": "Put on top one piece you haven't worn for a long time",
+        "4": "Add one piece to your wishlist instead of buying at once",
+        "5": "Light a candle and dress for yourself, not for others"
+      },
+      "fullItems": {
+        "0": "Take out three pieces you haven't worn for a year",
+        "1": "Decide: give away, sell (trade-in at House of Venus) or repair",
+        "2": "Wash or air what stays",
+        "3": "Take a photo of your favourite outfit of the month",
+        "4": "Thank one piece that is leaving you",
+        "5": "Write down what you learned about your style"
+      }
+    },
+    "diary": {
+      "kicker": "Tarot",
+      "title": "Card diary",
+      "lead": "One card a day, your mood and one line. In time you will see which cards come back.",
+      "off": "The diary is switched off right now.",
+      "signIn": "Sign in to keep your card diary on your phone and on the site.",
+      "signInBtn": "Sign in",
+      "today": "Today",
+      "draw": "Turn",
+      "drawLead": "Turn the card of the day and write down how you feel.",
+      "mood": "What's your mood today?",
+      "moods": {
+        "1": "Hard",
+        "2": "So-so",
+        "3": "Calm",
+        "4": "Good",
+        "5": "Wonderful"
+      },
+      "notePh": "One line about the day (optional)",
+      "save": "Save",
+      "stats": "Your statistics",
+      "total": "Entries",
+      "streak": "Days in a row",
+      "avgMood": "Average mood",
+      "bestCard": "You feel best on days of “{card}”.",
+      "history": "History"
+    }
   }
 }

@@ -14,7 +14,7 @@ import type { Payment, Shipping } from "@/lib/settings";
 
 type Method = "pl" | "eu" | "pickup";
 
-export function CheckoutForm({ shipping, payment, initial }: { shipping: Shipping; payment: Payment; initial: Record<string, string> }) {
+export function CheckoutForm({ shipping, payment, initial, gift = null }: { shipping: Shipping; payment: Payment; initial: Record<string, string>; gift?: { min: number; max: number } | null }) {
   const t = useTranslations("Checkout");
   const locale = useLocale();
   const { items, currency, clear, remove, priceOf, itemPrice } = useBag();
@@ -26,6 +26,10 @@ export function CheckoutForm({ shipping, payment, initial }: { shipping: Shippin
   const [applied, setApplied] = useState<{ code: string; kind: string; discount: number } | null>(null);
   const [codeMsg, setCodeMsg] = useState("");
   const [checking, startCheck] = useTransition();
+  const [isGift, setIsGift] = useState(false);
+  const [giftDay, setGiftDay] = useState("");
+  const tg = useTranslations("Extras.gift");
+  const dayIso = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 
   // A code from a referral link (?ref=…) or ?code=… waits here, ready to apply.
   useEffect(() => {
@@ -102,6 +106,7 @@ export function CheckoutForm({ shipping, payment, initial }: { shipping: Shippin
             notes: s("notes"),
             address: { name: s("name"), phone: s("phone"), line1: s("line1"), line2: s("line2"), city: s("city"), postcode: s("postcode"), country: s("country") },
             code: applied?.code,
+            deliverOn: gift && isGift && giftDay ? giftDay : null,
           });
           if (r.ok) {
             setDone({ id: r.id, number: r.number, total });
@@ -149,6 +154,24 @@ export function CheckoutForm({ shipping, payment, initial }: { shipping: Shippin
             </>
           )}
           <label className="block sm:col-span-2"><span className={labelClass}>{t("fields.notes")}</span><textarea name="notes" rows={3} maxLength={2000} className={`${fieldClass} h-auto py-3`} /></label>
+          {gift && method !== "pickup" && (
+            <div className="rounded-2xl border border-hairline p-5 sm:col-span-2">
+              <label className="flex cursor-pointer items-start gap-3">
+                <input type="checkbox" checked={isGift} onChange={(e) => setIsGift(e.target.checked)} className="mt-1 h-4 w-4 accent-[#C9A46A]" />
+                <span>
+                  <span className="flex items-center gap-2 text-sm font-medium"><Icon name="gift" className="h-4 w-4 text-gold" /> {tg("title")}</span>
+                  <span className="mt-1 block text-xs leading-relaxed text-muted">{tg("text")}</span>
+                </span>
+              </label>
+              {isGift && (
+                <label className="mt-4 block">
+                  <span className={labelClass}>{tg("date")}</span>
+                  <input type="date" required min={dayIso(gift.min)} max={dayIso(gift.max)} value={giftDay} onChange={(e) => setGiftDay(e.target.value)} className={fieldClass} />
+                  <span className="mt-2 block text-xs text-muted">{tg("hint", { min: gift.min })}</span>
+                </label>
+              )}
+            </div>
+          )}
         </fieldset>
       </div>
 
