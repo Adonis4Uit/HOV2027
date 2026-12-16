@@ -9,6 +9,7 @@ import { signsForColor } from "@/lib/look";
 import { readSelf, SEASON_PALETTE, type SelfReading } from "@/lib/season";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useAppAccount } from "./useAppAccount";
+import { readScan, scanOwner, writeScan } from "@/lib/scan-store";
 import { useMyChart } from "./useMyChart";
 
 const STEPS = ["skin", "hair", "eyes"] as const;
@@ -39,7 +40,8 @@ export function SelfScanner({ cost }: { cost: number }) {
   const t = useTranslations("HovApp.self");
   const ts = useTranslations("Signs");
   const { user } = useAuth();
-  const { account, premium, unlock, unlocked } = useAppAccount();
+  const { account, premium, unlock, unlocked, sim } = useAppAccount();
+  const owner = scanOwner(user?.id, sim?.id);
   const { chart } = useMyChart();
   const canvas = useRef<HTMLCanvasElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -57,12 +59,11 @@ export function SelfScanner({ cost }: { cost: number }) {
   const venus = chart?.venus.sign as Sign | undefined;
 
   // What was read last time comes back (this phone), and the full palette stays open once paid.
+  // Only this account's last reading (never another person's on the same phone).
   useEffect(() => {
-    try {
-      const r = JSON.parse(localStorage.getItem("hov.app.self") ?? "null") as SelfReading | null;
-      if (r?.season) setRes(r);
-    } catch { /* storage blocked */ }
-  }, []);
+    const r = readScan<SelfReading>("hov.app.self", owner);
+    setRes(r?.season ? r : null);
+  }, [owner]);
   useEffect(() => {
     if (premium) return setFull(true);
     if (account) void unlocked("selfscan").then((l) => l.length > 0 && setFull(true));
@@ -78,7 +79,7 @@ export function SelfScanner({ cost }: { cost: number }) {
     if (next.length < 3) return;
     const reading = readSelf(next[0]!.rgb, next[1]!.rgb, next[2]!.rgb);
     setRes(reading);
-    try { localStorage.setItem("hov.app.self", JSON.stringify(reading)); } catch { /* storage blocked */ }
+    writeScan("hov.app.self", owner, reading);
   };
   /** The scan itself: a line sweeps the picture while cheek, hair and eyes are read one after the other. */
   const runScan = () => {

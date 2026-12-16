@@ -4188,6 +4188,14 @@
         "shared": "Udostępniono ✓",
         "download": "Pobierz",
         "shareText": "Moje kolory by House of Venus"
+      },
+      "last": {
+        "kicker": "Twój ostatni skan",
+        "done": "Gotowy. Możesz go obejrzeć jeszcze raz albo zrobić nowy poniżej.",
+        "leftAt": "Przerwany na ekranie {n} z {all}.",
+        "continue": "Kontynuuj",
+        "see": "Zobacz znowu",
+        "delete": "Usuń"
       }
     },
     "extras": {

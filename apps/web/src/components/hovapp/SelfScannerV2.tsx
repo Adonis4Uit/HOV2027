@@ -10,6 +10,7 @@ import { signsForColor } from "@/lib/look";
 import { SEASON_PALETTE } from "@/lib/season";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useAppAccount } from "./useAppAccount";
+import { clearScan, readScan, scanOwner, writeScan } from "@/lib/scan-store";
 import { useAppConfig } from "./AppConfig";
 import { LockCard, useGate } from "./Gate";
 import { useMyChart } from "./useMyChart";
@@ -35,7 +36,8 @@ export function SelfScannerV2(_props: { cost?: number }) {
   const tl = useTranslations("HovApp.self");
   const ts = useTranslations("Signs");
   const { user } = useAuth();
-  const { account } = useAppAccount();
+  const { account, sim } = useAppAccount();
+  const owner = scanOwner(user?.id, sim?.id);
   const { access } = useAppConfig();
   // Admin › HOV APP › Access: the rule for the full reading and which screens everyone sees for free.
   const gate = useGate("selfscan", "palette");
@@ -67,13 +69,24 @@ export function SelfScannerV2(_props: { cost?: number }) {
   const [shared, setShared] = useState(false);
   const pending = useRef<{ lm: Pt[] | null; box: Box | null } | null>(null);
 
-  // The last scan comes back (this phone); the whole palette stays open once paid.
+  // The scanner always opens on its first screen. The last scan of THIS account (never another one's on the same
+  // phone) is offered there: see it again / continue where you left it, or start a new one.
+  const [last, setLast] = useState<(FaceScan & { step?: number }) | null>(null);
   useEffect(() => {
-    try {
-      const r = JSON.parse(localStorage.getItem("hov.app.self2") ?? "null") as FaceScan | null;
-      if (r?.v === 2 && r.reading?.season) { setRes(r); setStage("result"); }
-    } catch { /* storage blocked */ }
-  }, []);
+    const r = readScan<FaceScan & { step?: number }>("hov.app.self2", owner);
+    setLast(r?.v === 2 && r.reading?.season ? r : null);
+    stopCam();
+    setRes(null);
+    setStep(0);
+    setStage("intro");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [owner]);
+  // Where you were in the result screens, so «Continue» brings you back there.
+  useEffect(() => {
+    if (stage !== "result" || !res) return;
+    const r = readScan<FaceScan>("hov.app.self2", owner);
+    if (r) writeScan("hov.app.self2", owner, { ...r, step });
+  }, [step, stage, res, owner]);
   useEffect(() => {
     if (gate.open) setFull(true);
   }, [gate.open]);
@@ -392,10 +405,9 @@ export function SelfScannerV2(_props: { cost?: number }) {
     setRes(out);
     setStep(0);
     setStage("result");
-    try {
-      localStorage.setItem("hov.app.self2", JSON.stringify(out));
-      localStorage.setItem("hov.app.self", JSON.stringify(out.reading));
-    } catch { /* storage blocked */ }
+    writeScan("hov.app.self2", owner, { ...out, step: 0 });
+    writeScan("hov.app.self", owner, out.reading);
+    setLast({ ...out, step: 0 });
     pushScan(out);
   };
 
@@ -496,6 +508,20 @@ export function SelfScannerV2(_props: { cost?: number }) {
   return (
     <div className="space-y-6">
       {/* ——— Intro ——— */}
+      {stage === "intro" && last && (
+        <section className="flex flex-wrap items-center gap-4 rounded-[1.5rem] border border-[color:var(--app-gold)]/35 bg-[color:var(--app-gold)]/[0.07] p-4">
+          <span aria-hidden className="flex shrink-0 gap-1">{(SEASON_PALETTE[last.reading.season]?.colors ?? []).slice(0, 3).map((c) => <span key={c} className="h-9 w-4 rounded-full ring-1 ring-white/20" style={{ background: c }} />)}</span>
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] tracking-[0.26em] text-[color:var(--app-gold)] uppercase">{t("last.kicker")}{last.at ? ` · ${new Date(last.at).toLocaleDateString(undefined, { day: "numeric", month: "short" })}` : ""}</p>
+            <p className="mt-1 truncate font-display text-lg leading-tight">{t(`nuance.${last.reading.season}.${last.nuance}.name`)}</p>
+            <p className="mt-0.5 text-xs text-[color:var(--app-ink)]/60">{last.step ? t("last.leftAt", { n: last.step + 1, all: SCREENS.length }) : t("last.done")}</p>
+          </div>
+          <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+            <button type="button" onClick={() => { setRes(last); setStep(Math.min(last.step ?? 0, SCREENS.length - 1)); setStage("result"); }} className={cn(btn, gold, "h-10 flex-1 px-4 sm:flex-none")}>{last.step ? t("last.continue") : t("last.see")}</button>
+            <button type="button" onClick={() => { clearScan("hov.app.self2", owner); clearScan("hov.app.self", owner); setLast(null); }} className={cn(btn, ghost, "h-10 px-4")}>{t("last.delete")}</button>
+          </div>
+        </section>
+      )}
       {stage === "intro" && (
         <section className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[radial-gradient(120%_80%_at_50%_0%,rgb(var(--app-halo)/.28),transparent_60%),rgba(255,255,255,.03)] p-6 text-center">
           <div aria-hidden className="relative mx-auto h-40 w-32">

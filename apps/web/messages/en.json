@@ -4188,6 +4188,14 @@
         "shared": "Shared ✓",
         "download": "Download",
         "shareText": "My colours by House of Venus"
+      },
+      "last": {
+        "kicker": "Your last scan",
+        "done": "Finished. See it again, or make a new one below.",
+        "leftAt": "Stopped at screen {n} of {all}.",
+        "continue": "Continue",
+        "see": "See it again",
+        "delete": "Delete"
       }
     },
     "extras": {

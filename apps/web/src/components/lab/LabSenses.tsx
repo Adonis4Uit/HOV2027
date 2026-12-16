@@ -11,6 +11,8 @@ import { FABRIC_NOTE, noteForFabric, SCENT, SOUND } from "@/lib/lab";
 import { SEASON_PALETTE, SEASONS, type Season } from "@/lib/season";
 import { PALETTES } from "@/lib/style";
 import { useLabChart } from "./useLabChart";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { readScan } from "@/lib/scan-store";
 
 const ELEMENTS: Element[] = ["fire", "earth", "air", "water"];
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -67,14 +69,15 @@ export function FabricScent({ fabric }: { fabric: string | null | undefined }) {
 export function AstroPalette({ signs, shop }: { signs: Record<string, string>; shop: boolean }) {
   const t = useTranslations("Lab");
   const { pts } = useLabChart();
+  const { user } = useAuth();
   const [season, setSeason] = useState<Season>("autumn");
   const [scanned, setScanned] = useState(false);
   useEffect(() => {
     try {
-      const r = JSON.parse(localStorage.getItem("hov.app.self") ?? "null") as { season?: Season } | null;
+      const r = user ? readScan<{ season?: Season }>("hov.app.self", user.id) : null;
       if (r?.season && SEASONS.includes(r.season)) { setSeason(r.season); setScanned(true); }
     } catch { /* storage blocked */ }
-  }, []);
+  }, [user]);
   const pal = SEASON_PALETTE[season];
   const venus = PALETTES[pts.venus];
   const both = useMemo(() => [...pal.colors].sort((a, b) => Math.min(...venus.map((v) => dist(a, v))) - Math.min(...venus.map((v) => dist(b, v)))), [pal, venus]);
