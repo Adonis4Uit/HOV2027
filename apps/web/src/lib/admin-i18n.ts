@@ -2,7 +2,7 @@
 const it = {
   brand: "Studio",
   backToSite: "Torna al sito",
-  nav: { overview: "Panoramica", stats: "Statistiche", site: "Editor del sito", menus: "Menu", theme: "Tema del sito", notices: "Avvisi a comparsa", zine: "Zine", help: "Centro assistenza", more: "Altre voci", sitemap: "Mappa del sito e SEO", sections: "Sezioni e moduli", discounts: "Sconti e referral", notifications: "Notifiche", emails: "Email", social: "Social", community: "Salotto", guides: "Guide", hovapp: "HOV APP", lab: "Venus Lab", categories: "Categorie", content: "Testi", media: "Immagini", oracle: "Oracolo", pages: "Pagine", products: "Capi", orders: "Ordini", readings: "Letture", users: "Utenti", journal: "Journal", newsletter: "Newsletter", settings: "Impostazioni" },
+  nav: { overview: "Panoramica", stats: "Statistiche", site: "Editor del sito", menus: "Menu", theme: "Tema del sito", notices: "Avvisi a comparsa", zine: "Zine", help: "Centro assistenza", more: "Altre voci", sitemap: "Mappa del sito e SEO", sections: "Sezioni e moduli", discounts: "Sconti e referral", notifications: "Notifiche", emails: "Email", social: "Social", community: "Salotto", guides: "Guide", hovapp: "HOV APP", lab: "Venus Lab", extras: "Extra", categories: "Categorie", content: "Testi", media: "Immagini", oracle: "Oracolo", pages: "Pagine", products: "Capi", orders: "Ordini", readings: "Letture", users: "Utenti", journal: "Journal", newsletter: "Newsletter", settings: "Impostazioni" },
   roles: { customer: "Venus User", moderator: "Moderatore", editor: "Redattore", shop_manager: "Shop manager", astrologer: "Astrologa", admin: "Admin" },
   roleHelp: {
     customer: "Cliente del sito: ordini, profilo, letture.",
@@ -74,7 +74,7 @@ type Dict = typeof it;
 const en: Dict = {
   brand: "Studio",
   backToSite: "Back to site",
-  nav: { overview: "Overview", stats: "Statistics", site: "Site editor", menus: "Menus", theme: "Theme Site", notices: "Pop-up notices", zine: "Zine", help: "Help centre", more: "More below", sitemap: "Site map & SEO", sections: "Sections & modules", discounts: "Discounts & referrals", notifications: "Notifications", emails: "E-mails", social: "Social", community: "Salon", guides: "Guides", hovapp: "HOV APP", lab: "Venus Lab", categories: "Categories", content: "Texts", media: "Images", oracle: "Oracle", pages: "Pages", products: "Pieces", orders: "Orders", readings: "Readings", users: "Users", journal: "Journal", newsletter: "Newsletter", settings: "Settings" },
+  nav: { overview: "Overview", stats: "Statistics", site: "Site editor", menus: "Menus", theme: "Theme Site", notices: "Pop-up notices", zine: "Zine", help: "Help centre", more: "More below", sitemap: "Site map & SEO", sections: "Sections & modules", discounts: "Discounts & referrals", notifications: "Notifications", emails: "E-mails", social: "Social", community: "Salon", guides: "Guides", hovapp: "HOV APP", lab: "Venus Lab", extras: "Extras", categories: "Categories", content: "Texts", media: "Images", oracle: "Oracle", pages: "Pages", products: "Pieces", orders: "Orders", readings: "Readings", users: "Users", journal: "Journal", newsletter: "Newsletter", settings: "Settings" },
   roles: { customer: "Venus User", moderator: "Moderator", editor: "Editor", shop_manager: "Shop manager", astrologer: "Astrologer", admin: "Admin" },
   roleHelp: {
     customer: "Site customer: orders, profile, readings.",
@@ -144,7 +144,7 @@ const en: Dict = {
 const pl: Dict = {
   brand: "Studio",
   backToSite: "Wróć do strony",
-  nav: { overview: "Podsumowanie", stats: "Statystyki", site: "Edytor strony", menus: "Menu", theme: "Motyw strony", notices: "Powiadomienia wyskakujące", zine: "Zin", help: "Centrum pomocy", more: "Więcej niżej", sitemap: "Mapa strony i SEO", sections: "Sekcje i moduły", discounts: "Rabaty i polecenia", notifications: "Powiadomienia", emails: "E-maile", social: "Social", community: "Salon", guides: "Poradniki", hovapp: "HOV APP", lab: "Venus Lab", categories: "Kategorie", content: "Teksty", media: "Obrazy", oracle: "Wyrocznia", pages: "Strony", products: "Rzeczy", orders: "Zamówienia", readings: "Odczyty", users: "Użytkownicy", journal: "Journal", newsletter: "Newsletter", settings: "Ustawienia" },
+  nav: { overview: "Podsumowanie", stats: "Statystyki", site: "Edytor strony", menus: "Menu", theme: "Motyw strony", notices: "Powiadomienia wyskakujące", zine: "Zin", help: "Centrum pomocy", more: "Więcej niżej", sitemap: "Mapa strony i SEO", sections: "Sekcje i moduły", discounts: "Rabaty i polecenia", notifications: "Powiadomienia", emails: "E-maile", social: "Social", community: "Salon", guides: "Poradniki", hovapp: "HOV APP", lab: "Venus Lab", extras: "Dodatki", categories: "Kategorie", content: "Teksty", media: "Obrazy", oracle: "Wyrocznia", pages: "Strony", products: "Rzeczy", orders: "Zamówienia", readings: "Odczyty", users: "Użytkownicy", journal: "Journal", newsletter: "Newsletter", settings: "Ustawienia" },
   roles: { customer: "Venus User", moderator: "Moderator", editor: "Redaktorka", shop_manager: "Shop manager", astrologer: "Astrolożka", admin: "Admin" },
   roleHelp: {
     customer: "Klientka strony: zamówienia, profil, odczyty.",
@@ -248,6 +248,7 @@ export const ACCESS: Record<string, AppRole[]> = {
   guides: ["moderator", "editor", "shop_manager", "astrologer", "admin"],
   hovapp: ["shop_manager", "admin"],
   lab: ["shop_manager", "admin"],
+  extras: ["shop_manager", "admin"],
   notifications: ["admin"],
 };
 export const can = (role: string | null | undefined, section: keyof typeof ACCESS) => !!role && (ACCESS[section] as string[]).includes(role);

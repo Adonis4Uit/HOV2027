@@ -16,6 +16,8 @@ export default async function proxy(request: NextRequest) {
     req = new NextRequest(request, { headers });
   }
   const response = intl(req);
+  // Home A/B test: a lasting random bucket 0-99 for this browser (the share of version B is set in Admin › Extras).
+  if (!request.cookies.has("hov_ab")) response.cookies.set("hov_ab", String(Math.floor(Math.random() * 100)), { path: "/", maxAge: 31_536_000, sameSite: "lax" });
   if (!request.cookies.getAll().some((c) => c.name.startsWith("sb-"))) return response;
   const supabase = createServerClient(SUPABASE_URL, SUPABASE_KEY, {
     cookies: {

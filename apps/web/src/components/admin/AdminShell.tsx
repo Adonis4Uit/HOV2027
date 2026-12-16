@@ -29,6 +29,7 @@ const ICONS: Record<string, IconName> = {
   guides: "journal",
   hovapp: "venus",
   lab: "star",
+  extras: "gift",
   pages: "reading",
   content: "edit",
   oracle: "tarot",

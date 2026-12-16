@@ -120,3 +120,18 @@ export function viewerId(): string {
     return "anon-" + Math.random().toString(36).slice(2, 12);
   }
 }
+
+/** Version B of the home page: the same blocks, in another order (or a quieter top). Version A is the dashboard's order. */
+export function abHomeOrder<T extends { key: string; visible: boolean }>(blocks: T[], variant: ExtrasSettings["ab"]["variant"]): T[] {
+  const list = [...blocks];
+  const lift = (keys: string[]) => {
+    const moved = list.filter((b) => keys.includes(b.key));
+    const rest = list.filter((b) => !keys.includes(b.key));
+    const at = Math.max(0, rest.findIndex((b) => b.key === "hero") + 1);
+    return [...rest.slice(0, at), ...moved, ...rest.slice(at)];
+  };
+  if (variant === "shopFirst") return lift(["arrivals", "drop"]);
+  if (variant === "venusFirst") return lift(["venusNow", "calculator"]);
+  // quietHero: no big hero and no ribbon: the page opens with the sky of today and the manifesto.
+  return list.filter((b) => b.key !== "hero" && b.key !== "marquee" && b.key !== "transit");
+}
