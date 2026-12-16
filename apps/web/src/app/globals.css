@@ -342,3 +342,132 @@ html[data-bottombar] .hov-dock { bottom: calc(5rem + env(safe-area-inset-bottom)
 [data-shop="off"] a[href*="/velvet"], [data-shop="off"] a[href*="/account/wishlist"], [data-shop="off"] [data-shop-only] { display: none !important; }
 
 @keyframes hov-bell { 0%, 70%, 100% { transform: rotate(0); } 74% { transform: rotate(14deg); } 80% { transform: rotate(-12deg); } 86% { transform: rotate(8deg); } 92% { transform: rotate(-4deg); } }
+
+/* Tighter rhythm between sections (owner's request): big spacing steps are shorter on phones and a little shorter
+   on tablets and desktops, on every page of the site. */
+@media (max-width: 767px) {
+main .pt-16{padding-top:3rem}
+main .pt-20{padding-top:3.25rem}
+main .pt-24{padding-top:3.5rem}
+main .pt-28{padding-top:4rem}
+main .pt-32{padding-top:4.5rem}
+main .pt-40{padding-top:5rem}
+main .pb-16{padding-bottom:3rem}
+main .pb-20{padding-bottom:3.25rem}
+main .pb-24{padding-bottom:3.5rem}
+main .pb-28{padding-bottom:4rem}
+main .pb-32{padding-bottom:4.5rem}
+main .pb-40{padding-bottom:5rem}
+main .py-16{padding-top:3rem;padding-bottom:3rem}
+main .py-20{padding-top:3.25rem;padding-bottom:3.25rem}
+main .py-24{padding-top:3.5rem;padding-bottom:3.5rem}
+main .py-28{padding-top:4rem;padding-bottom:4rem}
+main .py-32{padding-top:4.5rem;padding-bottom:4.5rem}
+main .py-40{padding-top:5rem;padding-bottom:5rem}
+main .mt-16{margin-top:3rem}
+main .mt-20{margin-top:3.25rem}
+main .mt-24{margin-top:3.5rem}
+main .mt-28{margin-top:4rem}
+main .mt-32{margin-top:4.5rem}
+main .mt-40{margin-top:5rem}
+main .mb-16{margin-bottom:3rem}
+main .mb-20{margin-bottom:3.25rem}
+main .mb-24{margin-bottom:3.5rem}
+main .mb-28{margin-bottom:4rem}
+main .mb-32{margin-bottom:4.5rem}
+main .mb-40{margin-bottom:5rem}
+}
+@media (min-width: 768px) {
+main .pt-16{padding-top:3.5rem}
+main .pt-20{padding-top:4rem}
+main .pt-24{padding-top:4.5rem}
+main .pt-28{padding-top:5rem}
+main .pt-32{padding-top:6rem}
+main .pt-40{padding-top:7rem}
+main .pb-16{padding-bottom:3.5rem}
+main .pb-20{padding-bottom:4rem}
+main .pb-24{padding-bottom:4.5rem}
+main .pb-28{padding-bottom:5rem}
+main .pb-32{padding-bottom:6rem}
+main .pb-40{padding-bottom:7rem}
+main .py-16{padding-top:3.5rem;padding-bottom:3.5rem}
+main .py-20{padding-top:4rem;padding-bottom:4rem}
+main .py-24{padding-top:4.5rem;padding-bottom:4.5rem}
+main .py-28{padding-top:5rem;padding-bottom:5rem}
+main .py-32{padding-top:6rem;padding-bottom:6rem}
+main .py-40{padding-top:7rem;padding-bottom:7rem}
+main .mt-16{margin-top:3.5rem}
+main .mt-20{margin-top:4rem}
+main .mt-24{margin-top:4.5rem}
+main .mt-28{margin-top:5rem}
+main .mt-32{margin-top:6rem}
+main .mt-40{margin-top:7rem}
+main .mb-16{margin-bottom:3.5rem}
+main .mb-20{margin-bottom:4rem}
+main .mb-24{margin-bottom:4.5rem}
+main .mb-28{margin-bottom:5rem}
+main .mb-32{margin-bottom:6rem}
+main .mb-40{margin-bottom:7rem}
+main .md\:pt-16{padding-top:3.5rem}
+main .md\:pt-20{padding-top:4rem}
+main .md\:pt-24{padding-top:4.5rem}
+main .md\:pt-28{padding-top:5rem}
+main .md\:pt-32{padding-top:6rem}
+main .md\:pt-40{padding-top:7rem}
+main .md\:pb-16{padding-bottom:3.5rem}
+main .md\:pb-20{padding-bottom:4rem}
+main .md\:pb-24{padding-bottom:4.5rem}
+main .md\:pb-28{padding-bottom:5rem}
+main .md\:pb-32{padding-bottom:6rem}
+main .md\:pb-40{padding-bottom:7rem}
+main .md\:py-16{padding-top:3.5rem;padding-bottom:3.5rem}
+main .md\:py-20{padding-top:4rem;padding-bottom:4rem}
+main .md\:py-24{padding-top:4.5rem;padding-bottom:4.5rem}
+main .md\:py-28{padding-top:5rem;padding-bottom:5rem}
+main .md\:py-32{padding-top:6rem;padding-bottom:6rem}
+main .md\:py-40{padding-top:7rem;padding-bottom:7rem}
+main .md\:mt-16{margin-top:3.5rem}
+main .md\:mt-20{margin-top:4rem}
+main .md\:mt-24{margin-top:4.5rem}
+main .md\:mt-28{margin-top:5rem}
+main .md\:mt-32{margin-top:6rem}
+main .md\:mt-40{margin-top:7rem}
+main .md\:mb-16{margin-bottom:3.5rem}
+main .md\:mb-20{margin-bottom:4rem}
+main .md\:mb-24{margin-bottom:4.5rem}
+main .md\:mb-28{margin-bottom:5rem}
+main .md\:mb-32{margin-bottom:6rem}
+main .md\:mb-40{margin-bottom:7rem}
+}
+@media (min-width: 1024px) {
+main .lg\:pt-16{padding-top:3.5rem}
+main .lg\:pt-20{padding-top:4rem}
+main .lg\:pt-24{padding-top:4.5rem}
+main .lg\:pt-28{padding-top:5rem}
+main .lg\:pt-32{padding-top:6rem}
+main .lg\:pt-40{padding-top:7rem}
+main .lg\:pb-16{padding-bottom:3.5rem}
+main .lg\:pb-20{padding-bottom:4rem}
+main .lg\:pb-24{padding-bottom:4.5rem}
+main .lg\:pb-28{padding-bottom:5rem}
+main .lg\:pb-32{padding-bottom:6rem}
+main .lg\:pb-40{padding-bottom:7rem}
+main .lg\:py-16{padding-top:3.5rem;padding-bottom:3.5rem}
+main .lg\:py-20{padding-top:4rem;padding-bottom:4rem}
+main .lg\:py-24{padding-top:4.5rem;padding-bottom:4.5rem}
+main .lg\:py-28{padding-top:5rem;padding-bottom:5rem}
+main .lg\:py-32{padding-top:6rem;padding-bottom:6rem}
+main .lg\:py-40{padding-top:7rem;padding-bottom:7rem}
+main .lg\:mt-16{margin-top:3.5rem}
+main .lg\:mt-20{margin-top:4rem}
+main .lg\:mt-24{margin-top:4.5rem}
+main .lg\:mt-28{margin-top:5rem}
+main .lg\:mt-32{margin-top:6rem}
+main .lg\:mt-40{margin-top:7rem}
+main .lg\:mb-16{margin-bottom:3.5rem}
+main .lg\:mb-20{margin-bottom:4rem}
+main .lg\:mb-24{margin-bottom:4.5rem}
+main .lg\:mb-28{margin-bottom:5rem}
+main .lg\:mb-32{margin-bottom:6rem}
+main .lg\:mb-40{margin-bottom:7rem}
+}
