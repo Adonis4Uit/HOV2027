@@ -24,6 +24,7 @@ export function ProductCard({
   priority,
   className,
   mine,
+  sign: forSign,
 }: {
   product: Product;
   price: string;
@@ -35,9 +36,11 @@ export function ProductCard({
   className?: string;
   /** The piece is chosen for the visitor's own Venus: gold ring and a personal badge. */
   mine?: { label: string; rank: 1 | 2 } | null;
+  /** Show this Venus sign on the badge (the one the piece was chosen for) instead of its first sign. */
+  sign?: Product["venus"][number];
 }) {
   const image = productImage(p);
-  const sign = p.venus[0]!;
+  const sign = forSign && p.venus.includes(forSign) ? forSign : p.venus[0]!;
   const off = p.onSale && p.was ? Math.round((1 - p.price / p.was) * 100) : 0;
   return (
     <Link href={`/shop/${p.slug}`} className={cn("group block", className)} data-cursor="view">

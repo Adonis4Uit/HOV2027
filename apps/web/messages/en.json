@@ -1866,7 +1866,9 @@
     "guide": "Read their wardrobe",
     "none": "Nothing in this budget right now.",
     "shop": "See the whole shop",
-    "saved": "From your saved charts"
+    "saved": "From your saved charts",
+    "exact": "For Venus in {sign}",
+    "kin": "Same element, also right for them"
   },
   "Scanner": {
     "metaTitle": "Clothes scanner",

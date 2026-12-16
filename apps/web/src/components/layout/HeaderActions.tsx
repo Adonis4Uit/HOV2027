@@ -16,6 +16,7 @@ export function HeaderActions() {
   const { items, setOpen, enabled } = useBag();
   return (
     <>
+      {!loading && !user && <span data-hd-guest hidden />}
       <SearchButton />
       <MessagesBell />
       <NotificationsBell />

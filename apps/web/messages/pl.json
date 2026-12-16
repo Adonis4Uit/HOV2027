@@ -1866,7 +1866,9 @@
     "guide": "Przeczytaj ich garderobę",
     "none": "Teraz nic w tym budżecie.",
     "shop": "Zobacz cały sklep",
-    "saved": "Z twoich zapisanych kart"
+    "saved": "Z twoich zapisanych kart",
+    "exact": "Dla Wenus w znaku: {sign}",
+    "kin": "Ten sam żywioł, też do niej pasuje"
   },
   "Scanner": {
     "metaTitle": "Skaner ubrań",

@@ -1866,7 +1866,9 @@
     "guide": "Leggi il suo guardaroba",
     "none": "Niente in questo budget per ora.",
     "shop": "Vedi tutto lo shop",
-    "saved": "Dai tuoi temi salvati"
+    "saved": "Dai tuoi temi salvati",
+    "exact": "Per Venere in {sign}",
+    "kin": "Stesso elemento, adatti anche così"
   },
   "Scanner": {
     "metaTitle": "Scanner dei vestiti",

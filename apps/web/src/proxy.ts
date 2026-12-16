@@ -25,7 +25,10 @@ export default async function proxy(request: NextRequest) {
       },
     },
   });
-  await supabase.auth.getUser();
+  // Refresh the session, but never keep the page waiting on a slow auth server.
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  await Promise.race([supabase.auth.getUser().catch(() => null), new Promise((r) => { timer = setTimeout(r, 4000); })]);
+  clearTimeout(timer);
   return response;
 }
 

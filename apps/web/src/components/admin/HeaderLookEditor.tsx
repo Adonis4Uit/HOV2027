@@ -20,7 +20,7 @@ const T = {
     enter: "Animazione all'apertura", enters: { none: "Nessuna", fade: "Dissolvenza", drop: "Cade dall'alto", stagger: "Una dopo l'altra" },
     drop: "Menu a tendina", dropW: "Larghezza", dropS: "Grandezza testo", dropI: "Icone nelle voci",
     logo: "Logo", logoH: "Altezza", logoLight: "Logo per tema chiaro", logoDark: "Logo per tema scuro e sfondi scuri", upload: "Carica", remove: "Togli (torna al logo originale)", logoHover: "Effetto sul logo", logoHovers: { fade: "Sfuma", glow: "Bagliore oro", tilt: "Si inclina", none: "Nessuno" },
-    right: "Parte destra", aSize: "Grandezza testi", aGap: "Distanza tra gli elementi (computer)", aGapM: "Spazio tra le icone (telefono)", iconM: "Grandezza icone (telefono)", clearM: "Spazio libero accanto al logo (telefono)", avM: "Grandezza cerchio profilo (telefono)", spreadM: "Distribuisci le icone fino al bordo (telefono)", sLoc: "Lingue", sCur: "Valute", sTheme: "Pulsante tema",
+    right: "Parte destra", aSize: "Grandezza testi", aGap: "Distanza tra gli elementi (computer)", aGapM: "Spazio tra le icone (telefono)", iconM: "Grandezza icone (telefono)", clearM: "Spazio libero accanto al logo (telefono)", avM: "Grandezza cerchio profilo (telefono)", spreadM: "Distribuisci le icone fino al bordo (telefono)", gGapM: "Spazio tra le icone senza accesso (telefono)", sLoc: "Lingue", sCur: "Valute", sTheme: "Pulsante tema",
     items: "Ogni singola voce", itemsLead: "Cambia solo la voce scelta; vuoto = come le altre.", hide: "Nascondi", same: "come le altre",
     preview: "Anteprima dal vivo", save: "Salva", saved: "Salvato", reset: "Torna all'originale", resetAsk: "Tocca ancora per confermare", def: "Stile predefinito", unsaved: "Modifiche non salvate",
   },
@@ -34,7 +34,7 @@ const T = {
     enter: "Opening animation", enters: { none: "None", fade: "Fade in", drop: "Drop from above", stagger: "One after another" },
     drop: "Drop-down menu", dropW: "Width", dropS: "Text size", dropI: "Icons in entries",
     logo: "Logo", logoH: "Height", logoLight: "Logo for the light theme", logoDark: "Logo for the dark theme and dark backgrounds", upload: "Upload", remove: "Remove (back to the original logo)", logoHover: "Logo effect", logoHovers: { fade: "Fade", glow: "Gold glow", tilt: "Tilt", none: "None" },
-    right: "Right side", aSize: "Text size", aGap: "Space between items (desktop)", aGapM: "Space between icons (phone)", iconM: "Icon size (phone)", clearM: "Free space beside the logo (phone)", avM: "Profile circle size (phone)", spreadM: "Spread the icons to the edge (phone)", sLoc: "Languages", sCur: "Currencies", sTheme: "Theme button",
+    right: "Right side", aSize: "Text size", aGap: "Space between items (desktop)", aGapM: "Space between icons (phone)", iconM: "Icon size (phone)", clearM: "Free space beside the logo (phone)", avM: "Profile circle size (phone)", spreadM: "Spread the icons to the edge (phone)", gGapM: "Space between the icons when signed out (phone)", sLoc: "Languages", sCur: "Currencies", sTheme: "Theme button",
     items: "Each single entry", itemsLead: "Changes only that entry; empty = like the others.", hide: "Hide", same: "like the others",
     preview: "Live preview", save: "Save", saved: "Saved", reset: "Back to the original", resetAsk: "Tap again to confirm", def: "Default look", unsaved: "Unsaved changes",
   },
@@ -48,7 +48,7 @@ const T = {
     enter: "Animacja przy otwarciu", enters: { none: "Brak", fade: "Pojawienie", drop: "Spada z góry", stagger: "Jedna po drugiej" },
     drop: "Menu rozwijane", dropW: "Szerokość", dropS: "Rozmiar tekstu", dropI: "Ikony w pozycjach",
     logo: "Logo", logoH: "Wysokość", logoLight: "Logo dla jasnego motywu", logoDark: "Logo dla ciemnego motywu i ciemnego tła", upload: "Wgraj", remove: "Usuń (wraca oryginalne logo)", logoHover: "Efekt logo", logoHovers: { fade: "Przygaszenie", glow: "Złoty blask", tilt: "Przechylenie", none: "Brak" },
-    right: "Prawa strona", aSize: "Rozmiar tekstów", aGap: "Odstęp między elementami (komputer)", aGapM: "Odstęp między ikonami (telefon)", iconM: "Rozmiar ikon (telefon)", clearM: "Wolne miejsce obok logo (telefon)", avM: "Rozmiar kółka profilu (telefon)", spreadM: "Rozłóż ikony do krawędzi (telefon)", sLoc: "Języki", sCur: "Waluty", sTheme: "Przycisk motywu",
+    right: "Prawa strona", aSize: "Rozmiar tekstów", aGap: "Odstęp między elementami (komputer)", aGapM: "Odstęp między ikonami (telefon)", iconM: "Rozmiar ikon (telefon)", clearM: "Wolne miejsce obok logo (telefon)", avM: "Rozmiar kółka profilu (telefon)", spreadM: "Rozłóż ikony do krawędzi (telefon)", gGapM: "Odstęp między ikonami bez logowania (telefon)", sLoc: "Języki", sCur: "Waluty", sTheme: "Przycisk motywu",
     items: "Każda pozycja osobno", itemsLead: "Zmienia tylko tę pozycję; puste = jak pozostałe.", hide: "Ukryj", same: "jak pozostałe",
     preview: "Podgląd na żywo", save: "Zapisz", saved: "Zapisano", reset: "Wróć do oryginału", resetAsk: "Dotknij ponownie, aby potwierdzić", def: "Styl domyślny", unsaved: "Niezapisane zmiany",
   },
@@ -215,7 +215,7 @@ export function HeaderLookEditor({ initial, items, locale }: { initial: HeaderSt
         </Card>
 
         <Card title={t.right}>
-          <div className="grid gap-5 sm:grid-cols-2">{N({ k: "actionsSize", label: t.aSize, min: 8, max: 16, step: 0.5 })}{N({ k: "actionsGap", label: t.aGap, min: 0, max: 48 })}{N({ k: "actionsGapMobile", label: t.aGapM, min: 0, max: 24 })}{N({ k: "iconMobile", label: t.iconM, min: 22, max: 40 })}{N({ k: "logoClearMobile", label: t.clearM, min: 0, max: 60 })}{N({ k: "avatarMobile", label: t.avM, min: 24, max: 44 })}</div>
+          <div className="grid gap-5 sm:grid-cols-2">{N({ k: "actionsSize", label: t.aSize, min: 8, max: 16, step: 0.5 })}{N({ k: "actionsGap", label: t.aGap, min: 0, max: 48 })}{N({ k: "actionsGapMobile", label: t.aGapM, min: 0, max: 24 })}{N({ k: "iconMobile", label: t.iconM, min: 22, max: 40 })}{N({ k: "logoClearMobile", label: t.clearM, min: 0, max: 60 })}{N({ k: "avatarMobile", label: t.avM, min: 24, max: 44 })}{N({ k: "guestGapMobile", label: t.gGapM, min: 0, max: 60 })}</div>
           <div className="mt-4">{B({ k: "spreadMobile", label: t.spreadM })}</div>
           <div className="mt-4 flex flex-wrap gap-5">{B({ k: "showLocale", label: t.sLoc })}{B({ k: "showCurrency", label: t.sCur })}{B({ k: "showTheme", label: t.sTheme })}</div>
         </Card>

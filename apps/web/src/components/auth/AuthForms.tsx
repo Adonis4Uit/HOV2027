@@ -4,13 +4,22 @@ import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/components/icons/Icon";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { CityField, type CityOption } from "@/components/calculator/CityField";
 import { buttonClass, fieldClass, labelClass } from "./AuthShell";
 import { rememberBirth } from "./useBirth";
 
 /** Only same-site paths, so a crafted link cannot send people elsewhere after sign-in. */
+/**
+ * After signing in or up, open the next page with a full load: the server then reads the new session cookies at once.
+ * (A client replace followed by a refresh could leave the old page on screen under the new address.)
+ */
+function goSignedIn(next: string, locale: string) {
+  const path = next.startsWith("/") ? next : "/account";
+  window.location.assign(`/${locale}${path === "/" ? "" : path}`);
+}
+
 function safeNext(raw: string | null, fallback = "/account") {
   if (!raw || !raw.startsWith("/") || raw.startsWith("//")) return fallback;
   return raw.replace(/^\/(en|pl|it)(?=\/|$)/, "") || "/";
@@ -63,7 +72,6 @@ function OAuthButtons({ next }: { next: string }) {
 export function LoginForm() {
   const t = useTranslations("Auth");
   const locale = useLocale();
-  const router = useRouter();
   const params = useSearchParams();
   const next = safeNext(params.get("next"));
   const [busy, setBusy] = useState(false);
@@ -85,8 +93,7 @@ export function LoginForm() {
         const { data: p } = await sb.from("profiles").select("locale").eq("id", data.user.id).single();
         setBusy(false);
         const preferred = ["pl", "en", "it"].includes(p?.locale) ? p!.locale : locale;
-        router.replace(next, { locale: preferred });
-        router.refresh();
+        goSignedIn(next, preferred);
       }}
     >
       <label className="block">
@@ -116,7 +123,6 @@ export function LoginForm() {
 export function RegisterForm() {
   const t = useTranslations("Auth");
   const locale = useLocale();
-  const router = useRouter();
   const next = safeNext(useSearchParams().get("next"));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -158,8 +164,7 @@ export function RegisterForm() {
         if (error) return setError(error.message.toLowerCase().includes("registered") ? t("errors.exists") : error.message);
         if (bDate) rememberBirth({ date: bDate, time: bTime, city });
         if (data.session) {
-          router.replace(next, { locale: String(f.get("locale") || locale) });
-          router.refresh();
+          goSignedIn(next, String(f.get("locale") || locale));
         } else setSent(email);
       }}
     >
@@ -273,7 +278,7 @@ export function ForgotForm() {
 
 export function ResetForm() {
   const t = useTranslations("Auth");
-  const router = useRouter();
+  const locale = useLocale();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   return (
@@ -287,7 +292,7 @@ export function ResetForm() {
         const { error } = await supabaseBrowser().auth.updateUser({ password });
         setBusy(false);
         if (error) return setError(t("errors.resetExpired"));
-        router.replace("/account");
+        goSignedIn("/account", locale);
       }}
     >
       <label className="block">

@@ -86,7 +86,7 @@ export function GiftFinder({ data, archetypes, names }: { data: ToolProducts; ar
             <Link href={`/venus/${sign}`} className="mt-6 border-b border-gold pb-1 text-[10px] tracking-[0.28em] uppercase">{t("guide")} →</Link>
           </div>
           <div className="mt-14">
-            <Matches signs={kin} max={budget} data={data} />
+            <Matches signs={kin} max={budget} data={data} groups={{ exact: t("exact", { sign: names[sign] ?? sign }), kin: t("kin") }} />
             {!data.products.some((p) => !p.sold && p.venus.some((v) => kin.includes(v)) && (budget == null || p.price <= budget)) && (
               <p className="mx-auto max-w-xl text-center text-muted">{t("none")} <Link href="/shop" className="underline">{t("shop")}</Link></p>
             )}

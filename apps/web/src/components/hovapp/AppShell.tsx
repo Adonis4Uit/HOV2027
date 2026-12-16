@@ -58,7 +58,7 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
   );
   const adminLink = isAdmin && (
     <Link href="/hovapp/admin" aria-label="Admin" className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[color:var(--app-gold)]/40 text-[color:var(--app-glow)]", path.startsWith("/hovapp/admin") && "bg-[color:var(--app-gold)]/20")}>
-      <Icon name="settings" className="h-4 w-4" />
+      <Icon name="shield" className="h-4 w-4" />
     </Link>
   );
 
