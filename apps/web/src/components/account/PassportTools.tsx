@@ -217,7 +217,7 @@ function GiftPostcard({ card, signsIn, emblem, archetype, locale, onClose }: { c
   const [tone, setTone] = useState(0);
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
-  const link = typeof window !== "undefined" ? `${window.location.origin}/${locale}/calculator?${passportQs({ ...card, me: false })}` : "";
+  const link = typeof window !== "undefined" ? `${window.location.origin}/${locale}/calculator?${passportQs({ ...card, me: false, id: undefined })}` : "";
 
   useEffect(() => {
     let alive = true;

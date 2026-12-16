@@ -3,9 +3,13 @@ import { SIGNS, type Sign } from "@hov/astro/zodiac";
 
 export type PassportCard = { id: string; name: string; relation: string; date: string; time: string | null; cityId: number | null; venus: string | null; sun: string | null; moon: string | null; asc: string | null; me?: boolean };
 
-/** Query string that opens a passport in the calculator. */
-export const passportQs = (c: Pick<PassportCard, "date" | "time" | "cityId" | "name" | "me">) =>
-  `d=${c.date}${c.time && c.cityId ? `&t=${c.time.slice(0, 5)}` : ""}${c.cityId ? `&c=${c.cityId}` : ""}${c.me ? "&me=1" : `&n=${encodeURIComponent(c.name)}&s=1`}`;
+/**
+ * Query string that opens a passport in any calculator (Venus calculator, Matrix, numbers, readings).
+ * Someone else's passport carries s=1 and its id (pid): the pages then calculate for that person and
+ * never write the result into your own astral profile.
+ */
+export const passportQs = (c: Pick<PassportCard, "date" | "time" | "cityId" | "name" | "me"> & { id?: string }) =>
+  `d=${c.date}${c.time && c.cityId ? `&t=${c.time.slice(0, 5)}` : ""}${c.cityId ? `&c=${c.cityId}` : ""}${c.me ? "&me=1" : `&n=${encodeURIComponent(c.name)}&s=1${c.id && /^[0-9a-f-]{36}$/i.test(c.id) ? `&pid=${c.id}` : ""}`}`;
 
 /** Days to the next birthday (0 = today) and the age they turn. */
 export function nextBirthday(date: string, now = new Date()): { days: number; turns: number } {

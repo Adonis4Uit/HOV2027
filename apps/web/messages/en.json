@@ -2583,7 +2583,7 @@
     "me": "For me",
     "other": "Someone else",
     "reset": "Clear",
-    "meHint": "Filled from your astral profile. Change anything and calculate: your profile is updated.",
+    "meHint": "Filled from your astral profile. If you change anything, we ask before updating your profile.",
     "meFirst": "Calculate once and it is saved in your astral profile, ready in every tool.",
     "otherHint": "A partner, a friend, a client: nothing is changed in your profile.",
     "open": "My astral profile",
@@ -2594,7 +2594,21 @@
     "keep": "Save",
     "kept": "Saved in your Venus Passports.",
     "keepPassport": "Save this Venus Passport as",
-    "allPassports": "All passports"
+    "allPassports": "All passports",
+    "forSubject": "Calculating for {name}. Your astral profile is not touched.",
+    "someone": "someone else",
+    "backToMe": "Back to me",
+    "askText": "These details differ from your astral profile. Are they your birth details or someone else's?",
+    "askYes": "It's me: update my profile",
+    "askNo": "It's someone else",
+    "defaultLabel": "Passport {date}",
+    "err": {
+      "limit": "You already keep 40 passports: remove one in My passports.",
+      "auth": "Sign in to save the passport.",
+      "city": "With a time, the place of birth is needed too.",
+      "save": "Could not save. Try again.",
+      "label": "Type a name to save the passport."
+    }
   },
   "ReadingOrder": {
     "discover": "Discover more",
@@ -5473,7 +5487,8 @@
     "emptyTitle": "No passport yet",
     "emptyLead": "Start with yours, then add the people you dress or love.",
     "mine": "Create my Venus Passport",
-    "metaTitle": "Venus Passports"
+    "metaTitle": "Venus Passports",
+    "readingFor": "A reading for them"
   },
   "PassportTools": {
     "compareKicker": "Passport with passport",

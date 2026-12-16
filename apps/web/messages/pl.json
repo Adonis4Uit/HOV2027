@@ -2583,7 +2583,7 @@
     "me": "Dla mnie",
     "other": "Dla kogoś",
     "reset": "Wyczyść",
-    "meHint": "Uzupełnione z Twojego profilu astralnego. Zmień coś i oblicz: profil się zaktualizuje.",
+    "meHint": "Wypełnione z Twojego profilu astralnego. Jeśli coś zmienisz, zapytamy, zanim zaktualizujemy profil.",
     "meFirst": "Oblicz raz, a dane zapiszą się w Twoim profilu astralnym, gotowe w każdym narzędziu.",
     "otherHint": "Partner, przyjaciółka, klientka: Twój profil zostaje bez zmian.",
     "open": "Mój profil astralny",
@@ -2594,7 +2594,21 @@
     "keep": "Zapisz",
     "kept": "Zapisano w Twoich Paszportach Wenus.",
     "keepPassport": "Zapisz ten Paszport Wenus jako",
-    "allPassports": "Wszystkie paszporty"
+    "allPassports": "Wszystkie paszporty",
+    "forSubject": "Liczysz dla: {name}. Twój profil astralny zostaje bez zmian.",
+    "someone": "ktoś inny",
+    "backToMe": "Wróć do mnie",
+    "askText": "Te dane różnią się od Twojego profilu astralnego. To Twoje dane urodzenia czy kogoś innego?",
+    "askYes": "To ja: zaktualizuj mój profil",
+    "askNo": "To ktoś inny",
+    "defaultLabel": "Paszport {date}",
+    "err": {
+      "limit": "Masz już 40 paszportów: usuń jeden w Moje paszporty.",
+      "auth": "Zaloguj się, aby zapisać paszport.",
+      "city": "Z godziną potrzebne jest też miejsce urodzenia.",
+      "save": "Nie udało się zapisać. Spróbuj ponownie.",
+      "label": "Wpisz imię, aby zapisać paszport."
+    }
   },
   "ReadingOrder": {
     "discover": "Dowiedz się więcej",
@@ -5473,7 +5487,8 @@
     "emptyTitle": "Jeszcze żadnego paszportu",
     "emptyLead": "Zacznij od swojego, a potem dodaj osoby, które ubierasz lub kochasz.",
     "mine": "Utwórz mój Paszport Wenus",
-    "metaTitle": "Paszporty Wenus"
+    "metaTitle": "Paszporty Wenus",
+    "readingFor": "Odczyt dla tej osoby"
   },
   "PassportTools": {
     "compareKicker": "Paszport z paszportem",

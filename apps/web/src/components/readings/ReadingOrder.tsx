@@ -70,7 +70,15 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
   const gift = useRef(false);
   useEffect(() => {
     const q = new URLSearchParams(location.search);
-    if (q.get("for") === "other") {
+    // A Venus Passport opened "for someone" (?s=1&d=&n=…): their data, never the account's.
+    if (q.get("s") === "1" && /^\d{4}-\d{2}-\d{2}$/.test(q.get("d") ?? "")) {
+      gift.current = true;
+      setName((q.get("n") ?? "").slice(0, 80));
+      setDate(q.get("d")!);
+      if (/^\d{2}:\d{2}$/.test(q.get("t") ?? "")) setTime(q.get("t")!);
+      const c = /^\d+$/.test(q.get("c") ?? "") ? q.get("c") : null;
+      if (c) fetch(`/api/cities?id=${c}`).then((r) => r.json()).then((j) => j.cities?.[0] && setCity(j.cities[0])).catch(() => {});
+    } else if (q.get("for") === "other") {
       gift.current = true;
       fw.setMode("other");
     }

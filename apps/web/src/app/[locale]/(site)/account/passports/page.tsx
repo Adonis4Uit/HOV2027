@@ -12,13 +12,13 @@ import { getSession } from "@/lib/supabase/server";
 import { PassportTools } from "@/components/account/PassportTools";
 import { PrintPassport } from "@/components/account/PassportExtras";
 import { skyNow } from "@/lib/sky";
+import { passportQs } from "@/lib/passports";
 
 export const dynamic = "force-dynamic";
 
 type Card = { id: string; name: string; relation: string; date: string; time: string | null; cityId: number | null; venus: string | null; sun: string | null; moon: string | null; asc: string | null; me?: boolean };
 
-const qs = (c: Card) =>
-  `d=${c.date}${c.time && c.cityId ? `&t=${c.time.slice(0, 5)}` : ""}${c.cityId ? `&c=${c.cityId}` : ""}${c.me ? "&me=1" : `&n=${encodeURIComponent(c.name)}&s=1`}`;
+const qs = (c: Card) => passportQs(c);
 
 /** Every Venus Passport of the account: yours first, then the people you keep. Open, edit, add. */
 export default async function PassportsPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -100,8 +100,9 @@ export default async function PassportsPage({ params }: { params: Promise<{ loca
                       {t("open")} <span aria-hidden>→</span>
                     </Link>
                     <PrintPassport card={c} signsIn={signsIn} emblem={em ? (typeof em === "string" ? em : em.src) : undefined} archetype={v ? tst(`${v}.archetype` as "aries.archetype") : undefined} essence={v ? tst(`${v}.essence` as "aries.essence") : undefined} className="border-[#EDE6DA]/20 hover:border-[#C9A46A] hover:text-[#C9A46A]" />
-                    <Link href={`/matrix?d=${c.date}`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[10px] tracking-[0.2em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{ts("matrix")}</Link>
-                    <Link href={`/numerology?d=${c.date}`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[10px] tracking-[0.2em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{ts("numerology")}</Link>
+                    <Link href={`/matrix?${qs(c)}`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[10px] tracking-[0.2em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{ts("matrix")}</Link>
+                    <Link href={`/numerology?${qs(c)}`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[10px] tracking-[0.2em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{ts("numerology")}</Link>
+                    {!c.me && <Link href={`/readings?${qs(c)}#order`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[10px] tracking-[0.2em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{t("readingFor")}</Link>}
                     {v && <Link href={`/venus/${v}`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[10px] tracking-[0.2em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{t("wardrobe")}</Link>}
                   </div>
                 </article>

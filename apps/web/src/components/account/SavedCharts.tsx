@@ -9,6 +9,11 @@ import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link, useRouter } from "@/i18n/navigation";
 import { deleteChart, saveChart } from "@/lib/actions/account";
 import { cn } from "@/lib/cn";
+import { passportQs } from "@/lib/passports";
+
+/** The saved person, opened as "someone else" everywhere (never your own profile). */
+const pqs = (c: { id: string; label: string; birth_date: string; birth_time: string | null; birth_city_id: number | null }) =>
+  passportQs({ id: c.id, name: c.label, date: c.birth_date, time: c.birth_time, cityId: c.birth_city_id });
 
 export type SavedChart = {
   id: string;
@@ -68,9 +73,9 @@ export function SavedCharts({ charts, signNames, cityOf }: { charts: SavedChart[
                 ))}
               </dl>
               <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[10px] tracking-[0.2em] uppercase">
-                <Link href={`/calculator?d=${c.birth_date}${c.birth_time && c.birth_city_id ? `&t=${c.birth_time.slice(0, 5)}` : ""}${c.birth_city_id ? `&c=${c.birth_city_id}` : ""}&n=${encodeURIComponent(c.label)}`} className="hover:text-gold">{t("passport")} →</Link>
-                <Link href={`/matrix?d=${c.birth_date}`} className="hover:text-gold">{t("matrix")} →</Link>
-                <Link href={`/numerology?d=${c.birth_date}`} className="hover:text-gold">{t("numerology")} →</Link>
+                <Link href={`/calculator?${pqs(c)}`} className="hover:text-gold">{t("passport")} →</Link>
+                <Link href={`/matrix?${pqs(c)}`} className="hover:text-gold">{t("matrix")} →</Link>
+                <Link href={`/numerology?${pqs(c)}`} className="hover:text-gold">{t("numerology")} →</Link>
                 <button type="button" onClick={() => setEditing(c.id)} className="ml-auto text-muted hover:text-ink">{t("edit")}</button>
               </div>
             </li>

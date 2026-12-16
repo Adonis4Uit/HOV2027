@@ -28,8 +28,8 @@ export function NumerologyExperience({ signNames }: { signNames: Record<string, 
   useEffect(() => {
     if (birth.ready && birth.date && !birth.fromProfile) setDate((d) => d || birth.date);
   }, [birth.ready, birth.date, birth.fromProfile]);
-  const [name, setName] = useState("");
-  const [shown, setShown] = useState<{ date: string; name: string } | null>(/^\d{4}-\d{2}-\d{2}$/.test(params.get("d") ?? "") ? { date: params.get("d")!, name: "" } : null);
+  const [name, setName] = useState((params.get("n") ?? "").slice(0, 120));
+  const [shown, setShown] = useState<{ date: string; name: string } | null>(/^\d{4}-\d{2}-\d{2}$/.test(params.get("d") ?? "") ? { date: params.get("d")!, name: (params.get("n") ?? "").slice(0, 120) } : null);
 
   useEffect(() => {
     if (shown || !user) return;

@@ -2583,7 +2583,7 @@
     "me": "Per me",
     "other": "Per un'altra persona",
     "reset": "Azzera",
-    "meHint": "Compilato dal tuo profilo astrale. Cambia qualcosa e calcola: il profilo si aggiorna.",
+    "meHint": "Compilato dal tuo profilo astrale. Se cambi qualcosa, ti chiediamo prima di aggiornare il profilo.",
     "meFirst": "Calcola una volta e resta salvato nel tuo profilo astrale, pronto in ogni strumento.",
     "otherHint": "Partner, amica, cliente: il tuo profilo non viene toccato.",
     "open": "Mio profilo astrale",
@@ -2594,7 +2594,21 @@
     "keep": "Salva",
     "kept": "Salvato nei tuoi Passaporti di Venere.",
     "keepPassport": "Salva questo Passaporto di Venere come",
-    "allPassports": "Tutti i passaporti"
+    "allPassports": "Tutti i passaporti",
+    "forSubject": "Stai calcolando per {name}. Il tuo profilo astrale non viene toccato.",
+    "someone": "un'altra persona",
+    "backToMe": "Torna a me",
+    "askText": "Questi dati sono diversi dal tuo profilo astrale. Sono i tuoi dati di nascita o di un'altra persona?",
+    "askYes": "Sono io: aggiorna il mio profilo",
+    "askNo": "È un'altra persona",
+    "defaultLabel": "Passaporto {date}",
+    "err": {
+      "limit": "Hai già 40 passaporti: eliminane uno in I miei passaporti.",
+      "auth": "Accedi per salvare il passaporto.",
+      "city": "Con l'ora serve anche il luogo di nascita.",
+      "save": "Impossibile salvare. Riprova.",
+      "label": "Scrivi un nome per salvare il passaporto."
+    }
   },
   "ReadingOrder": {
     "discover": "Scopri di più",
@@ -5473,7 +5487,8 @@
     "emptyTitle": "Ancora nessun passaporto",
     "emptyLead": "Inizia dal tuo, poi aggiungi le persone che vesti o ami.",
     "mine": "Crea il mio Passaporto di Venere",
-    "metaTitle": "Passaporti di Venere"
+    "metaTitle": "Passaporti di Venere",
+    "readingFor": "Una lettura per questa persona"
   },
   "PassportTools": {
     "compareKicker": "Passaporto con passaporto",
