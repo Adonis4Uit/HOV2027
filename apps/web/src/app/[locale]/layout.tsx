@@ -38,7 +38,12 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning className={`${bodoni.variable} ${inter.variable} ${mono.variable}`}>
-      <head>{skinCss && <style id="hov-skin" dangerouslySetInnerHTML={{ __html: skinCss }} />}</head>
+      <head>
+        {skinCss && <style id="hov-skin" dangerouslySetInnerHTML={{ __html: skinCss }} />}
+        {/* If the page arrives without its stylesheet (it can happen for a few seconds while a new version is being
+            published), reload once so the visitor never sees a bare page. */}
+        <script dangerouslySetInnerHTML={{ __html: `addEventListener("load",function(){try{if(getComputedStyle(document.documentElement).getPropertyValue("--hov-bg").trim())return;var k="hov-css-retry",t=+sessionStorage.getItem(k)||0;if(Date.now()-t<20000)return;sessionStorage.setItem(k,Date.now());setTimeout(function(){location.reload()},400)}catch(e){}})` }} />
+      </head>
       <body>
         <NextIntlClientProvider>
           <Providers defaultTheme={siteTheme.mode}>{children}</Providers>
