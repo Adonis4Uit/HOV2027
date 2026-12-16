@@ -674,6 +674,9 @@ other account.
   The fitting room was NOT touched (other account): check there that shop garments respect the switch.
 
 ### Open
-- Deploy `hov-mail` (verify_jwt false) with the two files from `supabase/functions/hov-mail/` so `venus_match` works.
+- Deploy `hov-mail` (verify_jwt false) with the two files from `supabase/functions/hov-mail/` so `venus_match` works,
+  then `insert into site_settings (key, value) values ('venus_mail_ready', 'true') on conflict (key) do update set value = 'true';`
+  Until then `notify_venus_matches` refuses with `mail_not_ready` (so nobody is marked as told without an e-mail).
+- Build of 49484ca (all of session 13) completed and published; not yet clicked through on the live site.
 - Ideas still not built: 15 runway archive (licensed pictures), 17 video lookbook (credits: propose first), 20 the Zine.
 - Salon notifications; saved-chart picker in the gift finder; the "round of ~20 new things per section".
