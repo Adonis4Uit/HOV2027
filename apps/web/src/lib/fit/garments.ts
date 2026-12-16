@@ -429,15 +429,15 @@ export function cutGarment(m: BodyMap, category: Category, shape: string | null 
         const st = piece(), d: Vec3 = [0, -Math.cos(pitch), Math.sin(pitch)];
         grid(st, 5, 11, (i, j) => { const q = i / 4, th = (j / 10) * TAU, r = (0.016 - 0.011 * Math.pow(q, 0.6)) * k; return [hb[0] + r * Math.cos(th) + d[0] * hy * q, hb[1] + d[1] * hy * q + r * Math.sin(th) * Math.sin(pitch), hb[2] + d[2] * hy * q + r * Math.sin(th) * Math.cos(pitch), j * 0.003, q * 0.05]; }, bone);
         pieces.push(st);
-      } else {
-        const so = piece(1);
-        // A slab under the foot: left edge, down, across, up the right edge, and closed over the top.
+      }
+      {
+        // A slab under the foot: left edge, down, across, up the right edge, and closed over the top. A thin plate under a pump.
+        const so = piece(heels ? 0 : 1);
         grid(so, F.rows + ex, 5, (i, j) => {
-          const l = at(i, -Math.PI / 2, e + 0.004), r = at(i, Math.PI / 2, e + 0.004);
-          return [j === 0 || j === 1 || j === 4 ? l[0] : r[0], j === 1 || j === 2 ? -sole : 0.006, l[2], j * 0.02, l[2]];
+          const l = at(i, -Math.PI / 2, e + (heels ? 0.001 : 0.004)), r = at(i, Math.PI / 2, e + (heels ? 0.001 : 0.004));
+          return [j === 0 || j === 1 || j === 4 ? l[0] : r[0], j === 1 || j === 2 ? -sole - (heels ? 0.003 : 0) : 0.006, l[2], j * 0.02, l[2]];
         }, bone);
         pieces.push(so);
-
       }
     }
     return { pieces, lift, pitch };

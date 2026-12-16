@@ -22,6 +22,8 @@ export type BodyMap = {
   armpit: [number, number]; cutX: [number, number];
   col: Rings; hull: Rings; legs: [Rings, Rings]; arms: [Arm, Arm]; feet: [Foot, Foot];
   flipped: boolean;
+  /** What the scan held besides the figure, and what was removed before reading it (a plate under the feet). */
+  note?: string;
 };
 
 const DY = 0.01;
@@ -139,16 +141,70 @@ export function convexRing(r: ArrayLike<number>, cols: number, amount = 1): Floa
 }
 
 /** Read a body. `src` holds x,y,z triples in any unit and placement; `targetH` is the height it is scaled to (metres). */
+/**
+ * A scan often stands on a plate or a patch of floor. It is not part of the body: measured as feet it gives shoes the
+ * size of the plate. Loose pieces lying on the floor are dropped; a plate fused to the soles is cut off at its thickness.
+ * Returns the faces to keep, the points left without a face, and a note for the probe.
+ */
+function dropBase(src: ArrayLike<number>, index: Uint32Array): { index: Uint32Array; dead: Uint8Array; note: string } {
+  const n = Math.floor(src.length / 3), dead = new Uint8Array(n);
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < n; i++) { const y = src[i * 3 + 1]!; if (y < lo) lo = y; if (y > hi) hi = y; }
+  const h = Math.max(1e-9, hi - lo), q = 1e4 / h;
+  // Points at the same place are one point (scans repeat points along the seams of their picture).
+  const weld = new Map<string, number>(), root = new Int32Array(n), par = new Int32Array(n);
+  for (let i = 0; i < n; i++) { const k = `${Math.round(src[i * 3]! * q)},${Math.round(src[i * 3 + 1]! * q)},${Math.round(src[i * 3 + 2]! * q)}`; const w = weld.get(k); if (w === undefined) { weld.set(k, i); root[i] = i; } else root[i] = w; par[i] = i; }
+  const find = (a: number): number => { while (par[a] !== a) { par[a] = par[par[a]!]!; a = par[a]!; } return a; };
+  for (let t = 0; t + 2 < index.length; t += 3) { const a = find(root[index[t]!]!), b = find(root[index[t + 1]!]!), c = find(root[index[t + 2]!]!); if (a !== b) par[b] = a; const a2 = find(a); if (a2 !== c) par[c] = a2; }
+  const box = new Map<number, number[]>();
+  for (let i = 0; i < n; i++) { const r = find(root[i]!), x = src[i * 3]!, y = src[i * 3 + 1]!, z = src[i * 3 + 2]!, b = box.get(r); if (!b) box.set(r, [y, y, 1, x, x, z, z]); else { if (y < b[0]!) b[0] = y; if (y > b[1]!) b[1] = y; b[2] = b[2]! + 1; if (x < b[3]!) b[3] = x; if (x > b[4]!) b[4] = x; if (z < b[5]!) b[5] = z; if (z > b[6]!) b[6] = z; } }
+  let main = -1, tall = -1;
+  for (const [r, b] of box) if (b[1]! - b[0]! > tall) { tall = b[1]! - b[0]!; main = r; }
+  // A piece that is not the figure, lies on the floor (its top under 5% of the height) and is wider and deeper than
+  // any pair of feet, or is a thin wide sheet, is a plate, a shadow or a stand. (Feet made as pieces of their own stay.)
+  const flat = new Set<number>();
+  for (const [r, b] of box) { const ex = b[4]! - b[3]!, ez = b[6]! - b[5]!; if (r !== main && b[1]! < lo + 0.05 * h && ((ex > 0.2 * h && ez > 0.2 * h) || (b[1]! - b[0]! < 0.012 * h && Math.max(ex, ez) > 0.2 * h))) flat.add(r); }
+  let faces: number[] = [];
+  for (let t = 0; t + 2 < index.length; t += 3) if (!flat.has(find(root[index[t]!]!))) faces.push(index[t]!, index[t + 1]!, index[t + 2]!);
+  let note = `${box.size} piece(s)` + (flat.size ? `, loose base removed: ${flat.size}` : "");
+  // A plate fused to the soles: the lowest slab is wider than the feet just above it.
+  const used = new Uint8Array(n);
+  for (const v of faces) used[v] = 1;
+  const ext = (y0: number, y1: number) => { let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, c = 0; for (let i = 0; i < n; i++) { if (!used[i]) continue; const y = src[i * 3 + 1]! - lo; if (y < y0 || y >= y1) continue; const x = src[i * 3]!, z = src[i * 3 + 2]!; if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; c++; } return c > 8 ? [x1 - x0, z1 - z0] : null; };
+  let floor = Infinity;
+  for (let i = 0; i < n; i++) if (used[i] && src[i * 3 + 1]! < floor) floor = src[i * 3 + 1]!;
+  const off = floor - lo, feet = ext(off + 0.022 * h, off + 0.04 * h), low = ext(off, off + 0.006 * h), wide = (e: number[] | null) => !!e && !!feet && (e[0]! > feet[0]! * 1.2 + 0.02 * h || e[1]! > feet[1]! * 1.2 + 0.02 * h);
+  const pc = (v: number) => Math.round((v / h) * 1000) / 10;
+  if (feet && low) note += `, floor slab ${pc(low[0]!)}x${pc(low[1]!)}% vs feet ${pc(feet[0]!)}x${pc(feet[1]!)}%`;
+  if (feet && wide(low)) {
+    let t = 0.006 * h;
+    while (t < 0.04 * h && wide(ext(off + t, off + t + 0.003 * h))) t += 0.003 * h;
+    const cutY = floor + t + 0.001 * h, keep: number[] = [];
+    for (let f = 0; f + 2 < faces.length; f += 3) { const under = (src[faces[f]! * 3 + 1]! < cutY ? 1 : 0) + (src[faces[f + 1]! * 3 + 1]! < cutY ? 1 : 0) + (src[faces[f + 2]! * 3 + 1]! < cutY ? 1 : 0); if (under < 2) keep.push(faces[f]!, faces[f + 1]!, faces[f + 2]!); }
+    note += `, fused plate cut at ${pc(t)}%`;
+    faces = keep;
+  }
+  used.fill(0);
+  for (const v of faces) used[v] = 1;
+  for (let i = 0; i < n; i++) if (!used[i]) dead[i] = 1;
+  return { index: Uint32Array.from(faces), dead, note };
+}
+
 export function readBody(src: ArrayLike<number>, idx: ArrayLike<number> | null, targetH: number): BodyMap {
   const n = Math.floor(src.length / 3);
   const pos = new Float32Array(n * 3);
-  let minY = Infinity, maxY = -Infinity;
-  for (let i = 0; i < n; i++) { const y = src[i * 3 + 1]!; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+  const index0 = new Uint32Array(idx ? idx.length : n);
+  if (idx) for (let i = 0; i < idx.length; i++) index0[i] = idx[i]!; else for (let i = 0; i < n; i++) index0[i] = i;
+  const base = dropBase(src, index0), dead = base.dead;
+  let minY = Infinity, maxY = -Infinity, anchor = 0;
+  for (let i = 0; i < n; i++) { if (dead[i]) continue; const y = src[i * 3 + 1]!; if (y < minY) minY = y; if (y > maxY) { maxY = y; anchor = i; } }
   const k = targetH / Math.max(1e-9, maxY - minY), H = targetH;
   for (let i = 0; i < n; i++) { pos[i * 3] = src[i * 3]! * k; pos[i * 3 + 1] = (src[i * 3 + 1]! - minY) * k; pos[i * 3 + 2] = src[i * 3 + 2]! * k; }
   // Stand it on the axis: the trunk's middle goes to x = 0, z = 0.
   const bx: number[] = [], bz: number[] = [];
-  for (let i = 0; i < n; i++) { const y = pos[i * 3 + 1]!; if (y > 0.5 * H && y < 0.62 * H) { bx.push(pos[i * 3]!); bz.push(pos[i * 3 + 2]!); } }
+  // Points that belonged to the plate go to a point of the figure, where they are harmless (they carry no face).
+  for (let i = 0; i < n; i++) if (dead[i]) { pos[i * 3] = pos[anchor * 3]!; pos[i * 3 + 1] = pos[anchor * 3 + 1]!; pos[i * 3 + 2] = pos[anchor * 3 + 2]!; }
+  for (let i = 0; i < n; i++) { const y = pos[i * 3 + 1]!; if (!dead[i] && y > 0.5 * H && y < 0.62 * H) { bx.push(pos[i * 3]!); bz.push(pos[i * 3 + 2]!); } }
   const mx = median(bx), mz = median(bz);
   // Which way does it face? The toes tell: they reach further forward than the ankles.
   let zf = 0, nf = 0, za = 0, na = 0;
@@ -156,8 +212,7 @@ export function readBody(src: ArrayLike<number>, idx: ArrayLike<number> | null, 
   const flipped = nf > 0 && na > 0 && zf / nf < za / na - 0.008 * H;
   const sg = flipped ? -1 : 1;
   for (let i = 0; i < n; i++) { pos[i * 3] = (pos[i * 3]! - mx) * sg; pos[i * 3 + 2] = (pos[i * 3 + 2]! - mz) * sg; }
-  const index = new Uint32Array(idx ? idx.length : n);
-  if (idx) for (let i = 0; i < idx.length; i++) index[i] = idx[i]!; else for (let i = 0; i < n; i++) index[i] = i;
+  const index = base.index;
 
   // Points spread evenly over the surface (about every 4 mm): everything below is measured on them.
   const sx: number[] = [], sy: number[] = [], sz: number[] = [];
@@ -346,7 +401,7 @@ export function readBody(src: ArrayLike<number>, idx: ArrayLike<number> | null, 
 
   const part = new Uint8Array(n);
   for (let i = 0; i < n; i++) { const p = partOf(pos[i * 3]!, pos[i * 3 + 1]!); part[i] = p === 0 && pos[i * 3 + 1]! > neckMin ? 1 : p; }
-  return { H, pos, index, part, crotch, hipJ: crotch + 0.045 * H, waist, hipY, bust, neckBase, neckMin, knee, ankle, armpit, cutX, col, hull, legs, arms, feet, flipped };
+  return { H, pos, index, part, crotch, hipJ: crotch + 0.045 * H, waist, hipY, bust, neckBase, neckMin, knee, ankle, armpit, cutX, col, hull, legs, arms, feet, flipped, note: base.note };
 }
 
 /** The trunk as cloth meets it: the body above the crotch, the two legs taken together below it. */
@@ -390,7 +445,7 @@ export function plausible(m: BodyMap): string | null {
 
 export function summary(m: BodyMap) {
   const f = (v: number) => Math.round((v / m.H) * 1000) / 1000;
-  return { H: m.H, flipped: m.flipped, crotch: f(m.crotch), waist: f(m.waist), hip: f(m.hipY), bust: f(m.bust), armpit: m.armpit.map(f), cutX: m.cutX.map(f), neckBase: f(m.neckBase), neckMin: f(m.neckMin), ankle: f(m.ankle), knee: f(m.knee),
+  return { H: m.H, base: m.note || "none", faces: m.index.length / 3, footLen: [0, 1].map((s) => Math.round(m.feet[s as 0 | 1].dz * (m.feet[s as 0 | 1].rows - 1) * 1000)), flipped: m.flipped, crotch: f(m.crotch), waist: f(m.waist), hip: f(m.hipY), bust: f(m.bust), armpit: m.armpit.map(f), cutX: m.cutX.map(f), neckBase: f(m.neckBase), neckMin: f(m.neckMin), ankle: f(m.ankle), knee: f(m.knee),
     arms: m.arms.map((a) => ({ A: a.A.map(f), d: a.d.map((v) => Math.round(v * 100) / 100), len: f(a.len), wrist: a.tWrist, angle: Math.round((Math.acos(Math.min(1, -a.d[1])) * 180) / Math.PI) })),
     waistW: f(ringR(m.col, m.waist, Math.PI / 2)), hipW: f(ringR(m.col, m.hipY, Math.PI / 2)), bustF: f(ringR(m.col, m.bust, 0)), verts: m.pos.length / 3 };
 }
