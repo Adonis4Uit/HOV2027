@@ -1,6 +1,6 @@
 # House of Venus — handoff
 
-Last update: 2026-12-16, session 12 (Claude, owner adonis.gagliardi@gmail.com). The newest section is at the bottom.
+Last update: 2026-12-16, session 17 (Claude, owner adonis.gagliardi@gmail.com). The newest section is at the bottom.
 Read `CLAUDE.md` (rules) and `docs/PROJECT.md` (architecture) first.
 
 ## State of the site
@@ -846,3 +846,45 @@ Done:
 Next (from the owner's 15:01 request, still open): new site theme skins, alternative icon sets (Higgsfield), more effects,
 admin and HOV APP features, page-by-page additions, the idea list for the owner; check the phone header and the
 previews on real devices.
+
+## Session 17 (2026-12-16 late afternoon, commits d4bfd68 → 18b2b55, both deployed)
+Done:
+- **Bug "Calculate your Venus" → blank page**: `app/[locale]/(site)/error.tsx` now also recovers from stale-build errors
+  (`React error #130`, `Element type is invalid`) with one reload; the same boundary is re-exported by
+  `app/[locale]/hovapp/error.tsx` and `app/[locale]/admin/error.tsx`.
+- **Header videos for every page** (`lib/page-videos.ts`, key `page_videos`, `components/ui/PageVideo.tsx`): `PageHero`
+  is async and takes `page=` (18 pages wired, plus `/venus`, `/astrology`, calculator `video` prop). Default = as before
+  (photo only). Admin › Site › Hero tab → `components/admin/PageVideosEditor.tsx` (loop per page, strength, reset per page
+  and "all pages as now").
+- **HOV APP design & brand** (`lib/app-brand.ts`, key `app_brand`, `components/admin/AppDesignEditor.tsx` in Admin › HOV APP
+  › Design and in the in-app admin): admin skins (separate from the visitor's "Dress the app"), fonts (`lib/app-fonts.ts`,
+  next/font Google, not preloaded), stars density (`Starfield`), compact logo, texts. Manifest of the app:
+  `app/api/hovapp/manifest/route.ts`. `AppConfig` gives `brand`, `scanner`; the visitor colourings live in
+  `lib/app-skins.ts` (9 skins, **default `cobalt` = Nero cobalto**, plus `garnet`, `pearl`; `HOV_APP_DEFAULT.skinsV`
+  resets an old pick once).
+- **In-app admin** `/hovapp/admin` (`app/[locale]/hovapp/admin/page.tsx`): same settings as the site page Admin › HOV APP
+  (same `site_settings` keys, so they stay in sync). Admins see a shield in the app header and a card in Me.
+- **Venus Passports tools** (`lib/passports.ts`, `components/account/PassportTools.tsx` on `/account/passports`): compare two
+  passports (Venus/Sun aspects), gift postcard (canvas JPEG), next birthdays with reminder. In the app: `VenusTodayWidget`
+  («la tua Venere oggi») and `PassportsBlock` (Today = compact, Me = full); `TodayView` block order in settings.
+- **Scanner v2** (owner request: automatic, realistic, interactive): `lib/face-scan.ts` + `components/hovapp/SelfScannerV2.tsx`.
+  MediaPipe Tasks Vision **1.4.0** loaded at runtime from jsDelivr (module script → `window.__hovVision`), model
+  `face_landmarker.task` from storage.googleapis.com, 478 points with iris. Live camera with face guide and auto-shoot,
+  or a photo; animated scan (mesh, laser, reading points, measures, terminal), then 6 result screens (season + nuance,
+  gauges, palette with lock, face shape + advice, Venus, share card 1080×1350). Saves localStorage `hov.app.self2`
+  (+ `hov.app.self` for the old screens) and `app_saves` kind `selfscan`. Without the model it falls back to a skin-box
+  "quick" reading. **Classic scanner kept**: Admin › HOV APP › Scanner `v2 | classic` (`hovApp.scanner`, default v2).
+  Texts `HovApp.scan2.*` (pl/en/it). Calibration was done on 7 generated test faces in the Higgsfield sandbox
+  (`~/fs2/`, `t_dbg.mjs` + `test_dbg.html`); the reading is an estimate from one photo, not a professional analysis.
+- **Site skins and effects** (`lib/site-themes.ts`, Admin › Theme Site): 3 new skins `cobalt` (Nero cobalto),
+  `nocturne` (Notturno di Venere), `terracotta` (Sabbia e terracotta). `siteTheme.fx` = `{ nav: orb|curtain|stars|none,
+  cursor: off|stars|hearts }`, default `{orb, off}` (= the original). `NavMotion` draws the velvet curtain (`.hov-curtain`)
+  or the star veil; `components/layout/CardCursor.tsx` sparkles on cards (mouse only, never with calm motion). Card
+  "Effects" in `ThemeManager` with "Back to the original".
+- Local build helper `/home/claude/localbuild.sh` now also stubs `lib/app-fonts.ts` (Google fonts unreachable here).
+Next:
+- Test the new scanner on a real phone (camera permission, auto-shoot, lighting messages) and tune thresholds in
+  `classify()` if seasons look off for real selfies; the admin can switch back to the classic scanner at any time.
+- Alternative icon sets with Higgsfield (still open from 15:01), more app skins, header/theme previews on real devices.
+- Mannequin 3D still paused (owner's request).
+

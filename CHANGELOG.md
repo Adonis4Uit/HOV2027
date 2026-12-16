@@ -3,6 +3,22 @@
 Newest first. Each entry is one work session; details (files, tables, commits) are in
 `docs/HANDOFF.md`. Dates are 2026.
 
+## 16 December — session 17 (scanner v2, app design, effects)
+- **New colour scanner in the HOV APP**: it finds the face by itself (478 points, eyes and iris included), with a
+  live camera guide that shoots on its own when the face is steady, or a photo. A realistic scan animation (mesh,
+  laser, measures) is followed by screens: season and nuance, warmth/depth/brightness/contrast gauges, palette,
+  face shape with advice for necklines, earrings, glasses and hair, your Venus, and a card to share. The previous
+  scanner is kept and can be chosen again in Admin › HOV APP.
+- **HOV APP design**: admin-only skins, fonts and stars, logo and texts (Admin › HOV APP › Design, also inside the
+  app); visitors' "Dress the app" has 3 new colourings, default **Nero cobalto**.
+- **Admin panel inside the app** (shield icon for admins), synced with the website.
+- **Venus Passports**: compare two passports, gift postcard, next birthdays; in the app the «Your Venus today»
+  widget and the passports list.
+- **Video in the page headers**: each page can have its own loop (default: as before), one-click reset.
+- **Site**: 3 new skins (Cobalt black, Venus nocturne, Sand & terracotta); page change with velvet curtain or star
+  shower, sparkles on cards (Admin › Theme Site › Effects, default = original).
+- Fixed: "Calculate your Venus" from the home could open a blank error page after an update.
+
 ## 16 December — session 16 (previews, hero videos, Venus page)
 - **Admin previews** (Header look, Site editor, Fan menu): one shared device preview with 12 real screen
   sizes (iPhone SE → Full HD), wider default phone (412 px) and tablet (834 px), rotate, frame on/off,

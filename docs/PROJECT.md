@@ -111,3 +111,13 @@ Storage: public bucket `media` (staff upload/update/delete).
 - Public routes: `/zine`, `/zine/[slug]`, `/help`, `/sitemap.xml`, `/robots.txt`.
 - Admin routes: `/admin/zine`, `/admin/sitemap` (map + SEO), `/admin/help`, `/admin/stats`; quick search Ctrl/⌘ K.
 - Salon alert triggers: `notify_salon_dm`, `notify_salon_wall`, `notify_salon_like` (kinds message, wall, like).
+
+## Session 17 additions
+- Scanner v2: `lib/face-scan.ts` (MediaPipe Face Landmarker 1.4.0 at runtime, colour reading, face shape) +
+  `components/hovapp/SelfScannerV2.tsx`; `/hovapp/self` picks v2 or the classic `SelfScanner` from `hovApp.scanner`.
+- App design: `lib/app-brand.ts` (`app_brand`), `lib/app-fonts.ts`, `lib/app-skins.ts`, `components/admin/AppDesignEditor.tsx`;
+  in-app admin `/hovapp/admin`.
+- Page header videos: `lib/page-videos.ts` (`page_videos`), `components/ui/PageVideo.tsx`, `PageHero page=`.
+- Passports: `lib/passports.ts`, `components/account/PassportTools.tsx`, `components/hovapp/{PassportsBlock,VenusTodayWidget}.tsx`.
+- Site effects: `siteTheme.fx` in `lib/site-themes.ts`, `NavMotion fx`, `components/layout/CardCursor.tsx`.
+
