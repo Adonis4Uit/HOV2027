@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import { useLocale } from "next-intl";
 import { useMemo, useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -106,8 +107,8 @@ export function DiscountsManager({ rows, referral, savedLabel, errorLabel, canSe
               <input type="checkbox" checked={ref.enabled} onChange={(e) => setRef({ ...ref, enabled: e.target.checked })} className="h-5 w-5 accent-[#B08D57]" />
             </label>
             <div className="grid grid-cols-2 gap-3">
-              <Field label={t.friend}><input type="number" min={1} max={50} value={ref.friend_percent} onChange={(e) => setRef({ ...ref, friend_percent: Number(e.target.value) })} className={inputClass} /></Field>
-              <Field label={t.owner}><input type="number" min={1} max={50} value={ref.owner_percent} onChange={(e) => setRef({ ...ref, owner_percent: Number(e.target.value) })} className={inputClass} /></Field>
+              <Field label={t.friend}><NumInput type="number" min={1} max={50} value={ref.friend_percent} onChange={(e) => setRef({ ...ref, friend_percent: Number(e.target.value) })} className={inputClass} /></Field>
+              <Field label={t.owner}><NumInput type="number" min={1} max={50} value={ref.owner_percent} onChange={(e) => setRef({ ...ref, owner_percent: Number(e.target.value) })} className={inputClass} /></Field>
             </div>
             <button type="button" disabled={pending} onClick={() => run(() => setSetting("referral", { enabled: ref.enabled, friend_percent: Math.min(50, Math.max(1, ref.friend_percent)), owner_percent: Math.min(50, Math.max(1, ref.owner_percent)) }))} className={cn(btnPrimary, "mt-4")}>
               <Icon name="check" className="h-4 w-4" /> {t.save}
@@ -136,15 +137,15 @@ function CodeForm({ initial, t, pending, onSave, onDelete, onCancel }: { initial
         ))}
       </div>
       {v.kind !== "shipping" && (
-        <Field label={`${t.value} ${v.kind === "percent" ? "%" : "zł"}`}><input type="number" min={0} max={v.kind === "percent" ? 100 : undefined} value={v.value} onChange={(e) => set("value", Number(e.target.value))} className={cn(inputClass, "font-mono")} /></Field>
+        <Field label={`${t.value} ${v.kind === "percent" ? "%" : "zł"}`}><NumInput type="number" min={0} max={v.kind === "percent" ? 100 : undefined} value={v.value} onChange={(e) => set("value", Number(e.target.value))} className={cn(inputClass, "font-mono")} /></Field>
       )}
       <div className="grid grid-cols-2 gap-3">
-        <Field label={t.min}><input type="number" min={0} value={v.min_subtotal} onChange={(e) => set("min_subtotal", Number(e.target.value))} className={inputClass} /></Field>
-        <Field label={t.perUser}><input type="number" min={1} value={v.per_user} onChange={(e) => set("per_user", Number(e.target.value))} className={inputClass} /></Field>
+        <Field label={t.min}><NumInput type="number" min={0} value={v.min_subtotal} onChange={(e) => set("min_subtotal", Number(e.target.value))} className={inputClass} /></Field>
+        <Field label={t.perUser}><NumInput type="number" min={1} value={v.per_user} onChange={(e) => set("per_user", Number(e.target.value))} className={inputClass} /></Field>
         <Field label={t.starts}><input type="datetime-local" value={toLocal(v.starts_at)} onChange={(e) => set("starts_at", e.target.value ? new Date(e.target.value).toISOString() : null)} className={inputClass} /></Field>
         <Field label={t.ends}><input type="datetime-local" value={toLocal(v.ends_at)} onChange={(e) => set("ends_at", e.target.value ? new Date(e.target.value).toISOString() : null)} className={inputClass} /></Field>
       </div>
-      <Field label={t.maxUses}><input type="number" min={1} value={v.max_uses ?? ""} onChange={(e) => set("max_uses", e.target.value ? Number(e.target.value) : null)} className={inputClass} /></Field>
+      <Field label={t.maxUses}><NumInput type="number" min={1} value={v.max_uses ?? ""} onChange={(e) => set("max_uses", e.target.value ? Number(e.target.value) : null)} className={inputClass} /></Field>
       <Field label={t.note}><input value={v.note ?? ""} onChange={(e) => set("note", e.target.value)} className={inputClass} /></Field>
       <label className="flex items-center justify-between gap-3 text-sm">{t.first}<input type="checkbox" checked={v.first_order_only} onChange={(e) => set("first_order_only", e.target.checked)} className="h-5 w-5 accent-[#B08D57]" /></label>
       <label className="flex items-center justify-between gap-3 text-sm">{t.active}<input type="checkbox" checked={v.active} onChange={(e) => set("active", e.target.checked)} className="h-5 w-5 accent-[#B08D57]" /></label>

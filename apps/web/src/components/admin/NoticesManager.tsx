@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import { useLocale } from "next-intl";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
@@ -44,7 +45,7 @@ export function NoticesManager({ initial }: { initial: NoticeConfig }) {
             <p className="mb-2 text-xs text-black/55 dark:text-white/55">{t.style}</p>
             <div className="grid grid-cols-2 gap-2">{(Object.keys(t.styles) as (keyof typeof t.styles)[]).map((s) => <button key={s} type="button" onClick={() => setCfg({ ...cfg, style: s })} className={cn("rounded-lg border px-3 py-2 text-xs", cfg.style === s ? "border-[#C6A15B] bg-[#C6A15B]/10" : "border-black/10 dark:border-white/15")}>{t.styles[s]}</button>)}</div>
           </div>
-          <label className="block"><span className="text-xs text-black/55 dark:text-white/55">{t.duration}: {(cfg.duration / 1000).toFixed(1)}</span><input type="range" min={1500} max={12000} step={500} value={cfg.duration} onChange={(e) => setCfg({ ...cfg, duration: Number(e.target.value) })} className="mt-2 w-full accent-[#C6A15B]" /></label>
+          <label className="block"><span className="text-xs text-black/55 dark:text-white/55">{t.duration}: {(cfg.duration / 1000).toFixed(1)}</span><NumInput type="range" min={1500} max={12000} step={500} value={cfg.duration} onChange={(e) => setCfg({ ...cfg, duration: Number(e.target.value) })} className="mt-2 w-full accent-[#C6A15B]" /></label>
           <label className="flex items-center justify-between gap-3">{t.icons}<input type="checkbox" checked={cfg.icons} onChange={(e) => setCfg({ ...cfg, icons: e.target.checked })} /></label>
           <button type="button" disabled={pending} onClick={save} className={btnPrimary}>{t.save}</button>
           <p className="text-[11px] text-black/45 dark:text-white/45">{t.placeholders}</p>

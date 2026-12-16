@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { refreshFx, setSetting } from "@/lib/actions/admin";
@@ -149,7 +150,7 @@ function FxSection({ s, d }: { s: SiteSettings; d: AdminDict }) {
           ))}
         </div>
         {mode === "manual" && (
-          <Field label={t.fxRate}><input type="number" step="0.0001" min={3} max={7} value={rate} onChange={(e) => setRate(e.target.value)} className={inputClass} /></Field>
+          <Field label={t.fxRate}><NumInput type="number" step="0.0001" min={3} max={7} value={rate} onChange={(e) => setRate(e.target.value)} className={inputClass} /></Field>
         )}
         <p className="text-xs leading-relaxed text-black/50 dark:text-white/50">{t.fxHelp}</p>
         <button

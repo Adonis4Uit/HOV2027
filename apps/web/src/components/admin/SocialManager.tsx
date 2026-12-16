@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import Image from "next/image";
 import { useLocale } from "next-intl";
 import { useEffect, useRef, useState, useTransition } from "react";
@@ -344,7 +345,7 @@ export function SocialManager({ contact, posts, status, isAdmin, config }: { con
           </div>
           <label className="mt-5 block">
             <span className={labelClass}>{t("homeCount")}: {cfg.homeCount}</span>
-            <input type="range" min={3} max={24} value={cfg.homeCount} onChange={(e) => setCfg({ ...cfg, homeCount: Number(e.target.value) })} onPointerUp={() => saveCfg(cfg)} onKeyUp={() => saveCfg(cfg)} className="w-full accent-[#B08D57]" />
+            <NumInput type="range" min={3} max={24} value={cfg.homeCount} onChange={(e) => setCfg({ ...cfg, homeCount: Number(e.target.value) })} onPointerUp={() => saveCfg(cfg)} onKeyUp={() => saveCfg(cfg)} className="w-full accent-[#B08D57]" />
           </label>
           <p className={cn(labelClass, "mt-5")}>{t("blocks")}</p>
           <ul className="space-y-1.5">

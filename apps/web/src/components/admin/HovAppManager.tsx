@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import { SIGNS } from "@hov/astro/zodiac";
 import { useLocale } from "next-intl";
 import { useEffect, useState, useTransition } from "react";
@@ -456,7 +457,7 @@ export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inAp
                             ))}
                             {FLARE_ON.includes(g.category) && (
                               <Field label={`${CUT_UI[cl].flare} · ${g.cut?.flare === undefined ? CUT_UI[cl].auto : Math.round((g.cut.flare ?? 0) * 100) + "%"}`}>
-                                <input type="range" min={0} max={1} step={0.05} value={g.cut?.flare ?? 0.25} onChange={(e) => patch(g.id, { cut: { ...(g.cut ?? {}), flare: Number(e.target.value) } })} className="h-10 w-full accent-[#B08D57]" />
+                                <NumInput type="range" min={0} max={1} step={0.05} value={g.cut?.flare ?? 0.25} onChange={(e) => patch(g.id, { cut: { ...(g.cut ?? {}), flare: Number(e.target.value) } })} className="h-10 w-full accent-[#B08D57]" />
                               </Field>
                             )}
                           </div>
@@ -508,10 +509,10 @@ export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inAp
           <p className="mb-4 text-sm text-black/55 dark:text-white/55">{t.pricesLead}</p>
           <p className="mb-4 font-mono text-[11px] text-black/50 dark:text-white/50">{t.rateNow.replace("{r}", eurRate.toFixed(4))}</p>
           <div className="grid grid-cols-2 items-end gap-3">
-            <Field label={t.monthly}><input type="number" min={0} className={inputClass} value={plans.monthly} onChange={(e) => setPlans({ ...plans, monthly: Number(e.target.value) })} /></Field>
-            <Field label={t.monthlyEur}><input type="number" min={0} step="0.01" className={inputClass} value={plans.monthlyEur ?? ""} placeholder={`≈ ${eurOf(plans.monthly, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, monthlyEur: Number(e.target.value) > 0 ? Number(e.target.value) : null })} /></Field>
-            <Field label={t.yearly}><input type="number" min={0} className={inputClass} value={plans.yearly} onChange={(e) => setPlans({ ...plans, yearly: Number(e.target.value) })} /></Field>
-            <Field label={t.yearlyEur}><input type="number" min={0} step="0.01" className={inputClass} value={plans.yearlyEur ?? ""} placeholder={`≈ ${eurOf(plans.yearly, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, yearlyEur: Number(e.target.value) > 0 ? Number(e.target.value) : null })} /></Field>
+            <Field label={t.monthly}><NumInput type="number" min={0} className={inputClass} value={plans.monthly} onChange={(e) => setPlans({ ...plans, monthly: Number(e.target.value) })} /></Field>
+            <Field label={t.monthlyEur}><NumInput type="number" min={0} step="0.01" className={inputClass} value={plans.monthlyEur ?? ""} placeholder={`≈ ${eurOf(plans.monthly, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, monthlyEur: Number(e.target.value) > 0 ? Number(e.target.value) : null })} /></Field>
+            <Field label={t.yearly}><NumInput type="number" min={0} className={inputClass} value={plans.yearly} onChange={(e) => setPlans({ ...plans, yearly: Number(e.target.value) })} /></Field>
+            <Field label={t.yearlyEur}><NumInput type="number" min={0} step="0.01" className={inputClass} value={plans.yearlyEur ?? ""} placeholder={`≈ ${eurOf(plans.yearly, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, yearlyEur: Number(e.target.value) > 0 ? Number(e.target.value) : null })} /></Field>
           </div>
           <p className={cn(labelClass, "mt-5")}>{t.packs}</p>
           <div className="space-y-2">
@@ -520,9 +521,9 @@ export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inAp
             </div>
             {plans.packs.map((p, i) => (
               <div key={i} className="grid grid-cols-[1fr_1fr_1fr_2.25rem] items-center gap-2">
-                <input type="number" min={1} aria-label={t.credits} className={cn(inputClass, "min-w-0")} value={p.credits} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, credits: Number(e.target.value) } : x)) })} />
-                <input type="number" min={0} aria-label="PLN" className={cn(inputClass, "min-w-0")} value={p.pln} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, pln: Number(e.target.value) } : x)) })} />
-                <input type="number" min={0} step="0.01" aria-label="EUR" className={cn(inputClass, "min-w-0")} value={p.eur ?? ""} placeholder={`≈ ${eurOf(p.pln, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, eur: Number(e.target.value) > 0 ? Number(e.target.value) : null } : x)) })} />
+                <NumInput type="number" min={1} aria-label={t.credits} className={cn(inputClass, "min-w-0")} value={p.credits} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, credits: Number(e.target.value) } : x)) })} />
+                <NumInput type="number" min={0} aria-label="PLN" className={cn(inputClass, "min-w-0")} value={p.pln} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, pln: Number(e.target.value) } : x)) })} />
+                <NumInput type="number" min={0} step="0.01" aria-label="EUR" className={cn(inputClass, "min-w-0")} value={p.eur ?? ""} placeholder={`≈ ${eurOf(p.pln, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, eur: Number(e.target.value) > 0 ? Number(e.target.value) : null } : x)) })} />
                 <button type="button" aria-label={t.remove} onClick={() => setPlans({ ...plans, packs: plans.packs.filter((_, j) => j !== i) })} className="grid h-9 w-9 place-items-center rounded-md border border-black/10 dark:border-white/15">×</button>
               </div>
             ))}
@@ -532,8 +533,8 @@ export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inAp
             </div>
           </div>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <Field label={t.welcome}><input type="number" min={0} className={inputClass} value={plans.welcome} onChange={(e) => setPlans({ ...plans, welcome: Number(e.target.value) })} /></Field>
-            <Field label={t.premiumCredits}><input type="number" min={0} className={inputClass} value={plans.premiumCredits} onChange={(e) => setPlans({ ...plans, premiumCredits: Number(e.target.value) })} /></Field>
+            <Field label={t.welcome}><NumInput type="number" min={0} className={inputClass} value={plans.welcome} onChange={(e) => setPlans({ ...plans, welcome: Number(e.target.value) })} /></Field>
+            <Field label={t.premiumCredits}><NumInput type="number" min={0} className={inputClass} value={plans.premiumCredits} onChange={(e) => setPlans({ ...plans, premiumCredits: Number(e.target.value) })} /></Field>
           </div>
           <p className="mt-5 rounded-lg bg-black/[0.03] px-4 py-3 text-sm text-black/60 dark:bg-white/[0.04] dark:text-white/60">{t.costsMoved} <button type="button" className="underline" onClick={() => setTab("access")}>{t.tabs.access}</button></p>
           <div className="mt-4">

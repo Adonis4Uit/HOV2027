@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -143,7 +144,7 @@ function BeforeAfter({ before, after, labels }: { before: string; after: string;
       </div>
       <span className="absolute top-3 left-3 bg-black/60 px-2 py-1 text-[10px] tracking-[0.2em] text-white uppercase">{labels[0]}</span>
       <span className="absolute top-3 right-3 bg-black/60 px-2 py-1 text-[10px] tracking-[0.2em] text-white uppercase">{labels[1]}</span>
-      <input type="range" min={0} max={100} value={Math.round(x)} onChange={(e) => setX(Number(e.target.value))} aria-label={`${labels[0]} / ${labels[1]}`} className="absolute inset-x-0 bottom-0 h-1 w-full opacity-0" />
+      <NumInput type="range" min={0} max={100} value={Math.round(x)} onChange={(e) => setX(Number(e.target.value))} aria-label={`${labels[0]} / ${labels[1]}`} className="absolute inset-x-0 bottom-0 h-1 w-full opacity-0" />
     </div>
   );
 }

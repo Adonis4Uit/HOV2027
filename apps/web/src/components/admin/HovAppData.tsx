@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -103,8 +104,8 @@ export function HovAppData({ orders, members, locale, savedLabel, errorLabel }: 
                 </div>
                 {gift === m.id && (
                   <div className="mt-3 grid gap-3 rounded-lg bg-black/[0.025] p-3 sm:grid-cols-[1fr_1fr_2fr_auto] sm:items-end dark:bg-white/[0.04]">
-                    <label><span className={labelClass}>{t.giftCredits}</span><input type="number" className={inputClass} value={g.credits} onChange={(e) => setG({ ...g, credits: Math.round(Number(e.target.value)) })} /></label>
-                    <label><span className={labelClass}>{t.giftDays}</span><input type="number" className={inputClass} value={g.days} onChange={(e) => setG({ ...g, days: Math.round(Number(e.target.value)) })} /></label>
+                    <label><span className={labelClass}>{t.giftCredits}</span><NumInput type="number" className={inputClass} value={g.credits} onChange={(e) => setG({ ...g, credits: Math.round(Number(e.target.value)) })} /></label>
+                    <label><span className={labelClass}>{t.giftDays}</span><NumInput type="number" className={inputClass} value={g.days} onChange={(e) => setG({ ...g, days: Math.round(Number(e.target.value)) })} /></label>
                     <label><span className={labelClass}>{t.note}</span><input className={inputClass} value={g.note} onChange={(e) => setG({ ...g, note: e.target.value })} /></label>
                     <button type="button" disabled={pending || (!g.credits && !g.days)} className={btnPrimary} onClick={() => run("app_grant", { p_user: m.id, p_credits: g.credits, p_days: g.days, p_note: g.note }, () => setGift(null))}>{t.send}</button>
                   </div>

@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { cn } from "@/lib/cn";
 
@@ -111,8 +112,8 @@ export function DevicePreview({
         </select>
         {s.custom && (
           <>
-            <label className="flex items-center gap-1">{t.w}<input type="number" min={280} max={2560} value={s.custom.w} onChange={(e) => setS((x) => ({ ...x, custom: { w: Math.max(280, +e.target.value || 280), h: x.custom!.h } }))} className="h-8 w-20 rounded-md border border-black/10 bg-transparent px-2 dark:border-white/15" /></label>
-            <label className="flex items-center gap-1">{t.h}<input type="number" min={400} max={2000} value={s.custom.h} onChange={(e) => setS((x) => ({ ...x, custom: { w: x.custom!.w, h: Math.max(400, +e.target.value || 400) } }))} className="h-8 w-20 rounded-md border border-black/10 bg-transparent px-2 dark:border-white/15" /></label>
+            <label className="flex items-center gap-1">{t.w}<NumInput type="number" min={280} max={2560} value={s.custom.w} onChange={(e) => setS((x) => ({ ...x, custom: { w: Math.max(280, +e.target.value || 280), h: x.custom!.h } }))} className="h-8 w-20 rounded-md border border-black/10 bg-transparent px-2 dark:border-white/15" /></label>
+            <label className="flex items-center gap-1">{t.h}<NumInput type="number" min={400} max={2000} value={s.custom.h} onChange={(e) => setS((x) => ({ ...x, custom: { w: x.custom!.w, h: Math.max(400, +e.target.value || 400) } }))} className="h-8 w-20 rounded-md border border-black/10 bg-transparent px-2 dark:border-white/15" /></label>
           </>
         )}
         {!s.custom && dev.kind !== "desktop" && <button type="button" onClick={() => setS((x) => ({ ...x, land: !x.land }))} className={cn(chip, "border border-black/10 dark:border-white/15", s.land && on)}>⟳ {t.rotate}</button>}

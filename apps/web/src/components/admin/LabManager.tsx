@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import { useLocale } from "next-intl";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
@@ -102,7 +103,7 @@ export function LabManager({ initial, requests }: { initial: LabSettings; reques
         <div className="mt-6 flex flex-wrap items-end gap-3 border-t border-black/10 pt-5 dark:border-white/10">
           <label className="block">
             <span className="mb-1.5 block text-[11px] font-medium tracking-[0.08em] text-black/55 uppercase dark:text-white/55">{t("percent")}</span>
-            <input type="number" min={1} max={50} value={lab.birthdayPercent} onChange={(e) => setLab({ ...lab, birthdayPercent: Number(e.target.value) })} className={cn(inputClass, "w-28")} />
+            <NumInput type="number" min={1} max={50} value={lab.birthdayPercent} onChange={(e) => setLab({ ...lab, birthdayPercent: Number(e.target.value) })} className={cn(inputClass, "w-28")} />
           </label>
           <button type="button" disabled={busy} onClick={() => save({ ...lab, birthdayPercent: Math.min(50, Math.max(1, Math.round(lab.birthdayPercent || 10))) })} className={btnPrimary}>{t("save")}</button>
           <p className="min-w-0 flex-1 text-xs leading-relaxed text-black/50 dark:text-white/50">{t("percentHelp")}</p>

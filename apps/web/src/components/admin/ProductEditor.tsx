@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
@@ -117,7 +118,7 @@ export function ProductEditor({
               </div>
             </Field>
             <Field label={f.year}>
-              <input type="number" inputMode="numeric" min={1850} max={2100} value={p.year ?? ""} onChange={(e) => set("year", e.target.value ? Number(e.target.value) : null)} className={inputClass} />
+              <NumInput type="number" inputMode="numeric" min={1850} max={2100} value={p.year ?? ""} onChange={(e) => set("year", e.target.value ? Number(e.target.value) : null)} className={inputClass} />
             </Field>
             <Field label={f.era}>
               <select value={p.era} onChange={(e) => set("era", e.target.value)} className={inputClass}>
@@ -175,7 +176,7 @@ export function ProductEditor({
 
             <Field label={f.price}>
               <div className="relative">
-                <input type="number" inputMode="numeric" min={0} required value={p.price || ""} onChange={(e) => set("price", Number(e.target.value))} className={cn(inputClass, "pr-12 font-mono text-lg")} />
+                <NumInput type="number" inputMode="numeric" min={0} required value={p.price || ""} onChange={(e) => set("price", Number(e.target.value))} className={cn(inputClass, "pr-12 font-mono text-lg")} />
                 <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-black/45 dark:text-white/45">zł</span>
               </div>
             </Field>
@@ -193,7 +194,7 @@ export function ProductEditor({
               </div>
               <div className="relative">
                 {eurManual ? (
-                  <input type="number" inputMode="numeric" min={0} value={p.price_eur ?? ""} onChange={(e) => set("price_eur", e.target.value ? Number(e.target.value) : null)} className={cn(inputClass, "pr-10 font-mono text-lg")} />
+                  <NumInput type="number" inputMode="numeric" min={0} value={p.price_eur ?? ""} onChange={(e) => set("price_eur", e.target.value ? Number(e.target.value) : null)} className={cn(inputClass, "pr-10 font-mono text-lg")} />
                 ) : (
                   <p className="flex h-10 items-center rounded-md border border-dashed border-black/15 px-3 font-mono text-lg text-black/60 dark:border-white/15 dark:text-white/60">≈ {autoEur}</p>
                 )}
@@ -216,7 +217,7 @@ export function ProductEditor({
             </label>
             <Field label={f.slug} help={t.slugHelp}><input value={p.slug ?? ""} onChange={(e) => set("slug", e.target.value)} className={cn(inputClass, "font-mono text-xs")} /></Field>
             <div className="grid grid-cols-2 gap-3">
-              <Field label={f.sort}><input type="number" value={p.sort} onChange={(e) => set("sort", Number(e.target.value))} className={inputClass} /></Field>
+              <Field label={f.sort}><NumInput type="number" value={p.sort} onChange={(e) => set("sort", Number(e.target.value))} className={inputClass} /></Field>
               <Field label={f.tone}>
                 <select value={p.tone} onChange={(e) => set("tone", e.target.value)} className={inputClass}>{["plum", "ink", "gold", "celeste"].map((x) => <option key={x}>{x}</option>)}</select>
               </Field>
@@ -284,7 +285,7 @@ function SaleCard({ p, set }: { p: ProductInput; set: <K extends keyof ProductIn
         </div>
         <Field label={L.price}>
           <div className="relative">
-            <input type="number" inputMode="numeric" min={0} value={sale ?? ""} onChange={(e) => set("sale_price", e.target.value ? Number(e.target.value) : null)} className={cn(inputClass, "pr-12 font-mono text-lg", sale != null && sale >= p.price ? "border-red-500" : null)} />
+            <NumInput type="number" inputMode="numeric" min={0} value={sale ?? ""} onChange={(e) => set("sale_price", e.target.value ? Number(e.target.value) : null)} className={cn(inputClass, "pr-12 font-mono text-lg", sale != null && sale >= p.price ? "border-red-500" : null)} />
             <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-black/45 dark:text-white/45">zł</span>
           </div>
         </Field>
@@ -299,7 +300,7 @@ function SaleCard({ p, set }: { p: ProductInput; set: <K extends keyof ProductIn
         {sale != null && (
           <>
             <Field label={L.eur}>
-              <input type="number" inputMode="numeric" min={0} value={p.sale_price_eur ?? ""} onChange={(e) => set("sale_price_eur", e.target.value ? Number(e.target.value) : null)} className={cn(inputClass, "font-mono")} />
+              <NumInput type="number" inputMode="numeric" min={0} value={p.sale_price_eur ?? ""} onChange={(e) => set("sale_price_eur", e.target.value ? Number(e.target.value) : null)} className={cn(inputClass, "font-mono")} />
             </Field>
             <Field label={L.label}>
               <input value={p.sale_label ?? ""} maxLength={40} placeholder={L.labelPh} onChange={(e) => set("sale_label", e.target.value || null)} className={inputClass} />

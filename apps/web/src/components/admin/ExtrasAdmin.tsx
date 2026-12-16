@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import { setSetting } from "@/lib/actions/admin";
@@ -229,7 +230,7 @@ export function ExtrasAdmin({ initial, features }: { initial: ExtrasSettings; fe
   const numF = (k: "holdMinutes" | "watchersFrom" | "birthdayDays" | "venusDaysBefore" | "giftMinDays" | "giftMaxDays" | "audioRate", min: number, max: number, step = 1) => (
     <Field label={tr(T[k], l)}>
       <span className="flex gap-2">
-        <input type="number" min={min} max={max} step={step} className={inputClass} value={s[k]} onChange={(e) => setS({ ...s, [k]: Number(e.target.value) })} />
+        <NumInput type="number" min={min} max={max} step={step} className={inputClass} value={s[k]} onChange={(e) => setS({ ...s, [k]: Number(e.target.value) })} />
         <button type="button" className={cn(btnGhost, "shrink-0 px-3 text-xs")} disabled={s[k] === EXTRAS_DEFAULT[k]} onClick={() => setS({ ...s, [k]: EXTRAS_DEFAULT[k] })}>{tr(T.reset, l)}</button>
       </span>
     </Field>
@@ -295,10 +296,10 @@ export function ExtrasAdmin({ initial, features }: { initial: ExtrasSettings; fe
               <Field label={tr(T.title, l)}><input className={inputClass} value={af.title} maxLength={160} onChange={(e) => setAf({ ...af, title: e.target.value })} /></Field>
               <Field label={tr(T.image, l)}><input className={inputClass} value={af.image} onChange={(e) => setAf({ ...af, image: e.target.value })} /></Field>
               {(["pl", "en", "it"] as const).map((k) => <Field key={k} label={`${tr(T.note, l)} · ${k.toUpperCase()}`}><textarea className={textareaClass} rows={2} value={af.note[k]} onChange={(e) => setAf({ ...af, note: { ...af.note, [k]: e.target.value } })} /></Field>)}
-              <Field label={tr(T.start, l)}><input type="number" min={0} className={inputClass} value={af.start_price} onChange={(e) => setAf({ ...af, start_price: Number(e.target.value) })} /></Field>
-              <Field label={tr(T.step, l)}><input type="number" min={1} className={inputClass} value={af.min_step} onChange={(e) => setAf({ ...af, min_step: Number(e.target.value) })} /></Field>
+              <Field label={tr(T.start, l)}><NumInput type="number" min={0} className={inputClass} value={af.start_price} onChange={(e) => setAf({ ...af, start_price: Number(e.target.value) })} /></Field>
+              <Field label={tr(T.step, l)}><NumInput type="number" min={1} className={inputClass} value={af.min_step} onChange={(e) => setAf({ ...af, min_step: Number(e.target.value) })} /></Field>
               <Field label={tr(T.currency, l)}><select className={inputClass} value={af.currency} onChange={(e) => setAf({ ...af, currency: e.target.value as "PLN" | "EUR" })}><option>PLN</option><option>EUR</option></select></Field>
-              <Field label={tr(T.extend, l)}><input type="number" min={0} max={30} className={inputClass} value={af.extend_minutes} onChange={(e) => setAf({ ...af, extend_minutes: Number(e.target.value) })} /></Field>
+              <Field label={tr(T.extend, l)}><NumInput type="number" min={0} max={30} className={inputClass} value={af.extend_minutes} onChange={(e) => setAf({ ...af, extend_minutes: Number(e.target.value) })} /></Field>
               <Field label={tr(T.startsAt, l)}><input type="datetime-local" className={inputClass} value={af.starts_at} onChange={(e) => setAf({ ...af, starts_at: e.target.value })} /></Field>
               <Field label={tr(T.endsAt, l)}><input type="datetime-local" className={inputClass} value={af.ends_at} onChange={(e) => setAf({ ...af, ends_at: e.target.value })} /></Field>
             </div>
@@ -403,7 +404,7 @@ export function ExtrasAdmin({ initial, features }: { initial: ExtrasSettings; fe
             {numF("holdMinutes", 1, 120)}{numF("watchersFrom", 1, 20)}{numF("birthdayDays", 1, 60)}{numF("venusDaysBefore", 0, 7)}
             {numF("giftMinDays", 2, 30)}{numF("giftMaxDays", 7, 120)}{numF("audioRate", 0.7, 1.3, 0.05)}
             <Field label={tr(T.lookAuto, l)}><label className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" checked={s.lookAuto} onChange={(e) => setS({ ...s, lookAuto: e.target.checked })} className="h-4 w-4 accent-[#B08D57]" />{s.lookAuto ? "✓" : "—"}</label></Field>
-            <Field label={tr(T.abShare, l)}><span className="flex gap-2"><input type="number" min={0} max={100} className={inputClass} value={s.ab.share} onChange={(e) => setS({ ...s, ab: { ...s.ab, share: Number(e.target.value) } })} /><button type="button" className={cn(btnGhost, "shrink-0 px-3 text-xs")} onClick={() => setS({ ...s, ab: EXTRAS_DEFAULT.ab })}>{tr(T.reset, l)}</button></span></Field>
+            <Field label={tr(T.abShare, l)}><span className="flex gap-2"><NumInput type="number" min={0} max={100} className={inputClass} value={s.ab.share} onChange={(e) => setS({ ...s, ab: { ...s.ab, share: Number(e.target.value) } })} /><button type="button" className={cn(btnGhost, "shrink-0 px-3 text-xs")} onClick={() => setS({ ...s, ab: EXTRAS_DEFAULT.ab })}>{tr(T.reset, l)}</button></span></Field>
             <Field label={tr(T.abVariant, l)}><select className={inputClass} value={s.ab.variant} onChange={(e) => setS({ ...s, ab: { ...s.ab, variant: e.target.value as ExtrasSettings["ab"]["variant"] } })}><option value="shopFirst">{tr(T.vShop, l)}</option><option value="venusFirst">{tr(T.vVenus, l)}</option><option value="quietHero">{tr(T.vQuiet, l)}</option></select></Field>
           </div>
           <h3 className="mt-6 mb-3 text-[11px] font-medium tracking-[0.2em] text-black/45 uppercase dark:text-white/45">{tr(T.challenges, l)}</h3>

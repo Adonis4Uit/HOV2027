@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { UMLink, UserMenuPanel, umLabel } from "@/components/layout/UserMenuPanel";
@@ -164,8 +165,8 @@ export function UserMenuEditor({ initial, locale, texts }: { initial: UserMenu; 
             <Switch on={m.logout.visible} onClick={() => setM((s) => ({ ...s, logout: { ...s.logout, visible: !s.logout.visible } }))} label={t.logoutShow} />
           </div>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <label className="text-xs">{t.width}: <b>{m.width}</b><input type="range" min={240} max={420} value={m.width} onChange={(e) => setM((s) => ({ ...s, width: +e.target.value }))} className="mt-1 w-full accent-[#B08D57]" /></label>
-            <label className="text-xs">{t.size}: <b>{m.size}</b><input type="range" min={11} max={17} value={m.size} onChange={(e) => setM((s) => ({ ...s, size: +e.target.value }))} className="mt-1 w-full accent-[#B08D57]" /></label>
+            <label className="text-xs">{t.width}: <b>{m.width}</b><NumInput type="range" min={240} max={420} value={m.width} onChange={(e) => setM((s) => ({ ...s, width: +e.target.value }))} className="mt-1 w-full accent-[#B08D57]" /></label>
+            <label className="text-xs">{t.size}: <b>{m.size}</b><NumInput type="range" min={11} max={17} value={m.size} onChange={(e) => setM((s) => ({ ...s, size: +e.target.value }))} className="mt-1 w-full accent-[#B08D57]" /></label>
           </div>
           <p className="mt-3 mb-1 text-xs text-black/55 dark:text-white/55">{t.logout} · {t.labels}</p>
           <Labels value={m.logout.label} onChange={(label) => setM((s) => ({ ...s, logout: { ...s.logout, label } }))} ph={texts.logout ?? {}} />

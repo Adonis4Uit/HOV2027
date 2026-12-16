@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import Image, { type StaticImageData } from "next/image";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -210,7 +211,7 @@ export function ElementSound({ signs }: { signs: Record<string, string> }) {
             {ELEMENTS.map((e) => (
               <button key={e} type="button" aria-pressed={el === e} onClick={() => pick(e)} className={cn("flex h-10 items-center gap-2 rounded-full border px-4 text-[11px] tracking-[0.16em] uppercase transition", el === e ? "border-gold bg-gold text-[#17151A]" : "border-hairline")}><Icon name={e} className="h-3.5 w-3.5" /> {t(`sound.el.${e}.name`)}</button>
             ))}
-            <label className="ml-2 flex items-center gap-2 text-[10px] tracking-[0.16em] text-muted uppercase">{t("sound.volume")}<input type="range" min={0} max={1} step={0.05} value={vol} onChange={(e) => setVol(Number(e.target.value))} className="w-28 accent-[#C6A15B]" /></label>
+            <label className="ml-2 flex items-center gap-2 text-[10px] tracking-[0.16em] text-muted uppercase">{t("sound.volume")}<NumInput type="range" min={0} max={1} step={0.05} value={vol} onChange={(e) => setVol(Number(e.target.value))} className="w-28 accent-[#C6A15B]" /></label>
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DevicePreview } from "./DevicePreview";
 import { setSetting } from "@/lib/actions/admin";
@@ -107,7 +108,7 @@ export function HeaderLookEditor({ initial, items, locale }: { initial: HeaderSt
   const N = ({ k, label, min, max, step = 1, unit = "px" }: { k: keyof HeaderStyle; label: string; min: number; max: number; step?: number; unit?: string }) => (
     <label key={k} className="block text-xs">
       <span className="mb-1 flex justify-between text-black/60 dark:text-white/60"><span>{label}</span><b>{String(s[k])}{unit}</b></span>
-      <input type="range" min={min} max={max} step={step} value={Number(s[k])} onChange={(e) => set({ [k]: Number(e.target.value) } as Partial<HeaderStyle>)} className="w-full accent-[#7A1E4E]" />
+      <NumInput type="range" min={min} max={max} step={step} value={Number(s[k])} onChange={(e) => set({ [k]: Number(e.target.value) } as Partial<HeaderStyle>)} className="w-full accent-[#7A1E4E]" />
     </label>
   );
   const B = ({ k, label }: { k: keyof HeaderStyle; label: string }) => (
@@ -232,7 +233,7 @@ export function HeaderLookEditor({ initial, items, locale }: { initial: HeaderSt
                     <option value="">{t.font}: {t.same}</option>
                     {HEADER_FONTS.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
                   </select>
-                  <input type="number" min={7} max={30} step={0.5} placeholder={t.size} value={o.size ?? ""} onChange={(e) => setItem(it.href, { size: Number(e.target.value) || undefined })} className={cn(inputClass, "h-9 w-20")} />
+                  <NumInput type="number" min={7} max={30} step={0.5} placeholder={t.size} value={o.size ?? ""} onChange={(e) => setItem(it.href, { size: Number(e.target.value) || undefined })} className={cn(inputClass, "h-9 w-20")} />
                   <select value={o.weight ?? ""} onChange={(e) => setItem(it.href, { weight: Number(e.target.value) || undefined })} className={cn(inputClass, "h-9 w-24")}>
                     <option value="">{t.weight}</option>
                     {[300, 400, 500, 600, 700, 800].map((w) => <option key={w} value={w}>{w}</option>)}

@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 /* eslint-disable @next/next/no-img-element */
 import { useLocale } from "next-intl";
 import { useState, useTransition, type CSSProperties } from "react";
@@ -206,13 +207,13 @@ export function AppDesignEditor({ initial, defaultSkin, inApp = false, fontClass
             <label className="block">
               <span className={labelClass}>{t.radius} · {look.radius.toFixed(2)}</span>
               <span className="flex items-center gap-2">
-                <input type="range" min={0.2} max={2} step={0.05} value={look.radius} onChange={(e) => set({ radius: Number(e.target.value) })} className="w-full accent-[#B08D57]" />
+                <NumInput type="range" min={0.2} max={2} step={0.05} value={look.radius} onChange={(e) => set({ radius: Number(e.target.value) })} className="w-full accent-[#B08D57]" />
                 {b.radius !== null && <button type="button" onClick={() => set({ radius: null })} className="shrink-0 text-xs underline">{t.asSkin}</button>}
               </span>
             </label>
             <label className="block">
               <span className={labelClass}>{t.stars} · {b.stars.toFixed(1)}</span>
-              <input type="range" min={0} max={2} step={0.1} value={b.stars} onChange={(e) => set({ stars: Number(e.target.value) })} className="w-full accent-[#B08D57]" />
+              <NumInput type="range" min={0} max={2} step={0.1} value={b.stars} onChange={(e) => set({ stars: Number(e.target.value) })} className="w-full accent-[#B08D57]" />
             </label>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-black/5 pt-4 dark:border-white/10">

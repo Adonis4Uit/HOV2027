@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -81,7 +82,7 @@ export function AuctionRoom({ id }: { id: string }) {
           <form className="mt-6 flex flex-col gap-3 sm:flex-row" onSubmit={(e) => { e.preventDefault(); void bid(); }}>
             <label className="min-w-0 flex-1">
               <span className="sr-only">{t("yourBid")}</span>
-              <input type="number" inputMode="decimal" min={min} step={s.step} value={amount} onChange={(e) => setAmount(e.target.value)} className="h-12 w-full rounded-full border border-hairline bg-transparent px-5 font-mono text-lg focus:border-gold focus:outline-none" />
+              <NumInput type="number" inputMode="decimal" min={min} step={s.step} value={amount} onChange={(e) => setAmount(e.target.value)} className="h-12 w-full rounded-full border border-hairline bg-transparent px-5 font-mono text-lg focus:border-gold focus:outline-none" />
             </label>
             <button type="submit" disabled={busy || Number(amount) < min} className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-7 text-[11px] tracking-[0.22em] text-bg uppercase transition-colors hover:bg-plum disabled:opacity-50">
               <Icon name="star" className="h-4 w-4" /> {busy ? "…" : t("bid", { amount: money(Number(amount) || min) })}

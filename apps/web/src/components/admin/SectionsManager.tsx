@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import Image from "next/image";
 import { useLocale } from "next-intl";
 import { useState, useTransition } from "react";
@@ -355,20 +356,20 @@ export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel, 
         <Card title={A.title}>
           <p className="mb-4 text-xs text-black/50 dark:text-white/50">{A.lead}</p>
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="text-sm">{A.monthly}<input type="number" min={1} step="0.01" value={plans.monthly} onChange={(e) => setPlans({ ...plans, monthly: Number(e.target.value) })} className={inputClass} /></label>
-            <label className="text-sm">{A.yearly}<input type="number" min={1} step="0.01" value={plans.yearly} onChange={(e) => setPlans({ ...plans, yearly: Number(e.target.value) })} className={inputClass} /></label>
-            <label className="text-sm">{A.monthly.replace("PLN", "EUR")}<input type="number" min={0} step="0.01" value={plans.monthlyEur ?? ""} placeholder={`≈ ${eurOf(plans.monthly, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, monthlyEur: Number(e.target.value) > 0 ? Number(e.target.value) : null })} className={inputClass} /></label>
-            <label className="text-sm">{A.yearly.replace("PLN", "EUR")}<input type="number" min={0} step="0.01" value={plans.yearlyEur ?? ""} placeholder={`≈ ${eurOf(plans.yearly, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, yearlyEur: Number(e.target.value) > 0 ? Number(e.target.value) : null })} className={inputClass} /></label>
+            <label className="text-sm">{A.monthly}<NumInput type="number" min={1} step="0.01" value={plans.monthly} onChange={(e) => setPlans({ ...plans, monthly: Number(e.target.value) })} className={inputClass} /></label>
+            <label className="text-sm">{A.yearly}<NumInput type="number" min={1} step="0.01" value={plans.yearly} onChange={(e) => setPlans({ ...plans, yearly: Number(e.target.value) })} className={inputClass} /></label>
+            <label className="text-sm">{A.monthly.replace("PLN", "EUR")}<NumInput type="number" min={0} step="0.01" value={plans.monthlyEur ?? ""} placeholder={`≈ ${eurOf(plans.monthly, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, monthlyEur: Number(e.target.value) > 0 ? Number(e.target.value) : null })} className={inputClass} /></label>
+            <label className="text-sm">{A.yearly.replace("PLN", "EUR")}<NumInput type="number" min={0} step="0.01" value={plans.yearlyEur ?? ""} placeholder={`≈ ${eurOf(plans.yearly, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, yearlyEur: Number(e.target.value) > 0 ? Number(e.target.value) : null })} className={inputClass} /></label>
           </div>
           <p className="mt-4 text-sm font-medium">{A.packs}</p>
           <ul className="mt-2 space-y-2">
             {plans.packs.map((p, i) => (
               <li key={i} className="flex flex-wrap items-center gap-2 text-sm">
-                <input type="number" min={1} value={p.credits} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, credits: Number(e.target.value) } : x)) })} className={cn(inputClass, "w-24")} aria-label={A.credits} />
+                <NumInput type="number" min={1} value={p.credits} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, credits: Number(e.target.value) } : x)) })} className={cn(inputClass, "w-24")} aria-label={A.credits} />
                 <span>{A.credits} =</span>
-                <input type="number" min={1} step="0.01" value={p.pln} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, pln: Number(e.target.value) } : x)) })} className={cn(inputClass, "w-24")} aria-label="PLN" />
+                <NumInput type="number" min={1} step="0.01" value={p.pln} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, pln: Number(e.target.value) } : x)) })} className={cn(inputClass, "w-24")} aria-label="PLN" />
                 <span>PLN</span>
-                <input type="number" min={0} step="0.01" value={p.eur ?? ""} placeholder={`≈ ${eurOf(p.pln, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, eur: Number(e.target.value) > 0 ? Number(e.target.value) : null } : x)) })} className={cn(inputClass, "w-24")} aria-label={A.eur} />
+                <NumInput type="number" min={0} step="0.01" value={p.eur ?? ""} placeholder={`≈ ${eurOf(p.pln, null, eurRate)}`} onChange={(e) => setPlans({ ...plans, packs: plans.packs.map((x, j) => (j === i ? { ...x, eur: Number(e.target.value) > 0 ? Number(e.target.value) : null } : x)) })} className={cn(inputClass, "w-24")} aria-label={A.eur} />
                 <span>EUR</span>
                 <button type="button" onClick={() => setPlans({ ...plans, packs: plans.packs.filter((_, j) => j !== i) })} className="ml-auto text-red-700 hover:underline dark:text-red-300">{t.remove}</button>
               </li>

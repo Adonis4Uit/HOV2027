@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import Image from "next/image";
 import { useLocale } from "next-intl";
 import { useMemo, useState, useTransition } from "react";
@@ -141,7 +142,7 @@ export function ZineManager({ initial }: { initial: ZineSettings }) {
       <Card title={`N° ${issue.no} · ${issue.title[ui] || issue.title.en || ""}`} action={issue.published ? <a href={`/${loc}/zine/${issue.slug}`} target="_blank" rel="noreferrer" className={btnGhost}>{t("open")} ↗</a> : undefined}>
         <div className="grid gap-4 md:grid-cols-4">
           <label className="flex items-center gap-3 md:col-span-4"><input type="checkbox" checked={issue.published} onChange={(e) => setIssue(issue.id, (i) => ({ ...i, published: e.target.checked }))} className="h-4 w-4 accent-[#7A1E4E]" /><span className="text-sm font-medium">{t("published")}</span></label>
-          <div><p className={labelClass}>{t("no")}</p><input type="number" min={1} value={issue.no} onChange={(e) => setIssue(issue.id, (i) => ({ ...i, no: Math.max(1, Number(e.target.value) || 1) }))} className={inputClass} /></div>
+          <div><p className={labelClass}>{t("no")}</p><NumInput type="number" min={1} value={issue.no} onChange={(e) => setIssue(issue.id, (i) => ({ ...i, no: Math.max(1, Number(e.target.value) || 1) }))} className={inputClass} /></div>
           <div><p className={labelClass}>{t("date")}</p><input type="date" value={issue.date} onChange={(e) => setIssue(issue.id, (i) => ({ ...i, date: e.target.value }))} className={inputClass} /></div>
           <div><p className={labelClass}>{t("slug")}</p><input value={issue.slug} onChange={(e) => setIssue(issue.id, (i) => ({ ...i, slug: slugify(e.target.value) }))} className={inputClass} /></div>
           <div><p className={labelClass}>{t("accent")}</p><input type="color" value={issue.accent} onChange={(e) => setIssue(issue.id, (i) => ({ ...i, accent: e.target.value }))} className="h-10 w-full rounded-md border border-black/15" /></div>

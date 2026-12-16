@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import { useLocale } from "next-intl";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
@@ -82,7 +83,7 @@ export function AccessEditor({ initial }: { initial: AppPlans }) {
                       </select>
                       {(g.mode === "credits" || g.mode === "either") && (
                         <>
-                          <input type="number" min={0} max={999} className={cn(inputClass, "w-20")} value={g.cost} onChange={(e) => set(d.kind, { cost: Math.max(0, Math.round(Number(e.target.value) || 0)) })} aria-label={T.cost[L]} />
+                          <NumInput type="number" min={0} max={999} className={cn(inputClass, "w-20")} value={g.cost} onChange={(e) => set(d.kind, { cost: Math.max(0, Math.round(Number(e.target.value) || 0)) })} aria-label={T.cost[L]} />
                           <select className={cn(inputClass, "w-auto")} value={g.per} onChange={(e) => set(d.kind, { per: e.target.value as Gate["per"] })}>
                             <option value="once">{T.per.once[L]}</option>
                             <option value="use">{T.per.use[L]}</option>

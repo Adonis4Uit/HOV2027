@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import { Icon, ICON_NAMES, type IconName } from "@/components/icons/Icon";
 import { NavIcon } from "@/components/icons/NavIcon";
 import { cn } from "@/lib/cn";
@@ -105,7 +106,7 @@ function DockSpacing({ dock, setDock, locale }: { dock: FloatDock; setDock: (f: 
         {rows.map(([k, label, max, a]) => (
           <label key={k} className="block text-xs">
             <span className="mb-1 block text-black/60 dark:text-white/60">{label}: <b>{dock[k] || `${t.auto} ${a}`}</b> px</span>
-            <input type="range" min={0} max={max} value={dock[k] ?? 0} onChange={(e) => { const v = Number(e.target.value); setDock((d) => ({ ...d, [k]: v })); }} className="w-full accent-[#7A1E4E]" />
+            <NumInput type="range" min={0} max={max} value={dock[k] ?? 0} onChange={(e) => { const v = Number(e.target.value); setDock((d) => ({ ...d, [k]: v })); }} className="w-full accent-[#7A1E4E]" />
           </label>
         ))}
       </div>

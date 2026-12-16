@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { setSimulation } from "@/components/hovapp/useAppAccount";
@@ -366,10 +367,10 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
         <Combo L={L} v={form} set={(p) => setForm((f) => ({ ...f, ...p }))} />
         <div className="grid gap-3 sm:grid-cols-3">
           <Field label={T.name[L]}><input className={inputClass} value={form.name} maxLength={60} placeholder={T.namePh[L]} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
-          <Field label={T.pln[L]}><input type="number" min={0} inputMode="decimal" className={inputClass} value={form.pln} placeholder="1000" onChange={(e) => setForm({ ...form, pln: e.target.value })} /></Field>
-          <Field label={T.eur[L]}><input type="number" min={0} inputMode="decimal" className={inputClass} value={form.eur} placeholder="1000" onChange={(e) => setForm({ ...form, eur: e.target.value })} /></Field>
-          <Field label={T.credits[L]}><input type="number" min={0} className={inputClass} value={form.credits} onChange={(e) => setForm({ ...form, credits: Number(e.target.value) })} /></Field>
-          <Field label={T.premiumDays[L]}><input type="number" min={0} className={inputClass} value={form.days} onChange={(e) => setForm({ ...form, days: Number(e.target.value) })} /></Field>
+          <Field label={T.pln[L]}><NumInput type="number" min={0} inputMode="decimal" className={inputClass} value={form.pln} placeholder="1000" onChange={(e) => setForm({ ...form, pln: e.target.value })} /></Field>
+          <Field label={T.eur[L]}><NumInput type="number" min={0} inputMode="decimal" className={inputClass} value={form.eur} placeholder="1000" onChange={(e) => setForm({ ...form, eur: e.target.value })} /></Field>
+          <Field label={T.credits[L]}><NumInput type="number" min={0} className={inputClass} value={form.credits} onChange={(e) => setForm({ ...form, credits: Number(e.target.value) })} /></Field>
+          <Field label={T.premiumDays[L]}><NumInput type="number" min={0} className={inputClass} value={form.days} onChange={(e) => setForm({ ...form, days: Number(e.target.value) })} /></Field>
           <Field label={T.note[L]}><input className={inputClass} value={form.note} maxLength={120} onChange={(e) => setForm({ ...form, note: e.target.value })} /></Field>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -399,15 +400,15 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
                 </div>
               </div>
               <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-                <input type="number" min={0} aria-label="PLN" className={cn(inputClass, "h-9 w-28")} value={(pw[p.id] ?? { pln: Number(p.pln), eur: Number(p.eur) }).pln} onChange={(e) => setPw({ ...pw, [p.id]: { ...(pw[p.id] ?? { pln: Number(p.pln), eur: Number(p.eur) }), pln: Number(e.target.value) } })} /><span>zł</span>
-                <input type="number" min={0} aria-label="EUR" className={cn(inputClass, "h-9 w-28")} value={(pw[p.id] ?? { pln: Number(p.pln), eur: Number(p.eur) }).eur} onChange={(e) => setPw({ ...pw, [p.id]: { ...(pw[p.id] ?? { pln: Number(p.pln), eur: Number(p.eur) }), eur: Number(e.target.value) } })} /><span>€</span>
+                <NumInput type="number" min={0} aria-label="PLN" className={cn(inputClass, "h-9 w-28")} value={(pw[p.id] ?? { pln: Number(p.pln), eur: Number(p.eur) }).pln} onChange={(e) => setPw({ ...pw, [p.id]: { ...(pw[p.id] ?? { pln: Number(p.pln), eur: Number(p.eur) }), pln: Number(e.target.value) } })} /><span>zł</span>
+                <NumInput type="number" min={0} aria-label="EUR" className={cn(inputClass, "h-9 w-28")} value={(pw[p.id] ?? { pln: Number(p.pln), eur: Number(p.eur) }).eur} onChange={(e) => setPw({ ...pw, [p.id]: { ...(pw[p.id] ?? { pln: Number(p.pln), eur: Number(p.eur) }), eur: Number(e.target.value) } })} /><span>€</span>
                 <button type="button" className={small} onClick={() => void setPersonaWallet(p, false)}>{T.setTo[L]}</button>
                 <button type="button" className={small} onClick={() => { setPw({ ...pw, [p.id]: { pln: 1000, eur: 1000 } }); void sb.rpc("app_persona_wallet", { p_persona: p.id, p_pln: 1000, p_eur: 1000, p_add: true }).then(() => loadPeople()); }}>+1000 zł / +1000 €</button>
               </div>
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 {[10, 50, 100].map((n) => <button key={n} type="button" className={small} onClick={() => void adjust(p, { credits: n })}>+{n}</button>)}
                 <button type="button" className={small} onClick={() => void adjust(p, { credits: -10 })}>−10</button>
-                <input type="number" min={0} aria-label={T.setTo[L]} className={cn(inputClass, "h-9 w-24")} value={setVal[p.id] ?? p.credits} onChange={(e) => setSetVal({ ...setVal, [p.id]: Number(e.target.value) })} />
+                <NumInput type="number" min={0} aria-label={T.setTo[L]} className={cn(inputClass, "h-9 w-24")} value={setVal[p.id] ?? p.credits} onChange={(e) => setSetVal({ ...setVal, [p.id]: Number(e.target.value) })} />
                 <button type="button" className={small} onClick={() => void adjust(p, { set: setVal[p.id] ?? p.credits })}>{T.setTo[L]}</button>
                 <button type="button" className={small} onClick={() => void adjust(p, { days: 30 })}>{T.plus30[L]}</button>
                 {isPrem(p.premium_until) && <button type="button" className={small} onClick={() => void adjust(p, { clear: true })}>{T.endPremium[L]}</button>}
@@ -479,10 +480,10 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
         </fieldset>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           <Field label={T.passwordOpt[L]}><input className={inputClass} value={acc.password} placeholder={T.passwordPh[L]} autoComplete="new-password" onChange={(e) => setAcc({ ...acc, password: e.target.value })} /></Field>
-          <Field label={T.pln[L]}><input type="number" min={0} inputMode="decimal" className={inputClass} value={acc.pln} placeholder="1000" onChange={(e) => setAcc({ ...acc, pln: e.target.value })} /></Field>
-          <Field label={T.eur[L]}><input type="number" min={0} inputMode="decimal" className={inputClass} value={acc.eur} placeholder="1000" onChange={(e) => setAcc({ ...acc, eur: e.target.value })} /></Field>
-          <Field label={T.credits[L]}><input type="number" min={0} className={inputClass} value={acc.credits} onChange={(e) => setAcc({ ...acc, credits: Number(e.target.value) })} /></Field>
-          <Field label={T.premiumDays[L]}><input type="number" min={0} className={inputClass} value={acc.days} onChange={(e) => setAcc({ ...acc, days: Number(e.target.value) })} /></Field>
+          <Field label={T.pln[L]}><NumInput type="number" min={0} inputMode="decimal" className={inputClass} value={acc.pln} placeholder="1000" onChange={(e) => setAcc({ ...acc, pln: e.target.value })} /></Field>
+          <Field label={T.eur[L]}><NumInput type="number" min={0} inputMode="decimal" className={inputClass} value={acc.eur} placeholder="1000" onChange={(e) => setAcc({ ...acc, eur: e.target.value })} /></Field>
+          <Field label={T.credits[L]}><NumInput type="number" min={0} className={inputClass} value={acc.credits} onChange={(e) => setAcc({ ...acc, credits: Number(e.target.value) })} /></Field>
+          <Field label={T.premiumDays[L]}><NumInput type="number" min={0} className={inputClass} value={acc.days} onChange={(e) => setAcc({ ...acc, days: Number(e.target.value) })} /></Field>
         </div>
         <fieldset className="mt-4 rounded-lg border border-black/10 p-3 dark:border-white/15">
           <legend className="px-1 text-xs font-medium">{T.birth[L]}</legend>
@@ -541,8 +542,8 @@ export function TestLab({ plans, testMode, only }: { plans: Plans; testMode: { s
                 </div>
                 <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
                   <span className="text-black/55 dark:text-white/55">{T.wallet[L]}:</span>
-                  <input type="number" min={0} aria-label="PLN" className={cn(inputClass, "h-9 w-28")} value={w.pln} onChange={(e) => setWallet({ ...wallet, [t.id]: { ...w, pln: Number(e.target.value) } })} /><span>zł</span>
-                  <input type="number" min={0} aria-label="EUR" className={cn(inputClass, "h-9 w-28")} value={w.eur} onChange={(e) => setWallet({ ...wallet, [t.id]: { ...w, eur: Number(e.target.value) } })} /><span>€</span>
+                  <NumInput type="number" min={0} aria-label="PLN" className={cn(inputClass, "h-9 w-28")} value={w.pln} onChange={(e) => setWallet({ ...wallet, [t.id]: { ...w, pln: Number(e.target.value) } })} /><span>zł</span>
+                  <NumInput type="number" min={0} aria-label="EUR" className={cn(inputClass, "h-9 w-28")} value={w.eur} onChange={(e) => setWallet({ ...wallet, [t.id]: { ...w, eur: Number(e.target.value) } })} /><span>€</span>
                   <button type="button" className={small} onClick={() => void saveWallet(t, false)}>{T.setTo[L]}</button>
                   <button type="button" className={small} onClick={() => void saveWallet(t, true)}>{T.add[L]}</button>
                 </div>

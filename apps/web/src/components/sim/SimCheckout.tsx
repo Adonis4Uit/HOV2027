@@ -1,4 +1,5 @@
 "use client";
+import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -58,7 +59,9 @@ export function SimCheckout({
   const field = app ? "mt-1 h-11 w-full rounded-xl border border-white/15 bg-black/30 px-3 font-mono text-sm" : "mt-1 h-11 w-full border border-hairline bg-transparent px-3 font-mono text-sm";
   const bal = typeof balance === "number" ? money(balance) : balance ? `${money(balance.pln, "PLN")} · ${money(balance.eur, "EUR")}` : null;
 
-  return (
+  // Rendered on <body>: a transformed ancestor (an enter animation, a glass card) would otherwise trap a fixed sheet off-screen.
+  if (typeof document === "undefined") return null;
+  return createPortal(
     <div className="fixed inset-0 z-[120] flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center" onClick={() => step !== "work" && onClose()}>
       <div className={shell} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={t("title")}>
         <div className="flex items-center justify-between gap-3">
@@ -138,6 +141,7 @@ export function SimCheckout({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

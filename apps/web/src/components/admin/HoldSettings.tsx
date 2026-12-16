@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui/NumInput";
 import { useLocale } from "next-intl";
 import { useState, useTransition } from "react";
 import { setSetting } from "@/lib/actions/admin";
@@ -23,8 +24,8 @@ export function HoldSettings({ initial }: { initial: { enabled: boolean; hours: 
         <label className="flex items-center gap-3 text-sm md:col-span-3">
           <input type="checkbox" checked={v.enabled} onChange={(e) => setV({ ...v, enabled: e.target.checked })} /> {t.on}
         </label>
-        <Field label={t.hours}><input type="number" min={1} max={72} value={v.hours} onChange={(e) => setV({ ...v, hours: Number(e.target.value) })} className={inputClass} /></Field>
-        <Field label={t.max}><input type="number" min={1} max={5} value={v.max} onChange={(e) => setV({ ...v, max: Number(e.target.value) })} className={inputClass} /></Field>
+        <Field label={t.hours}><NumInput type="number" min={1} max={72} value={v.hours} onChange={(e) => setV({ ...v, hours: Number(e.target.value) })} className={inputClass} /></Field>
+        <Field label={t.max}><NumInput type="number" min={1} max={5} value={v.max} onChange={(e) => setV({ ...v, max: Number(e.target.value) })} className={inputClass} /></Field>
         <div className="flex items-end">
           <button type="button" disabled={pending} className={btnPrimary} onClick={() => start(async () => { const r = await setSetting("hold", v); r.ok ? toast(t.saved) : toast(r.error, "error"); })}>{t.save}</button>
         </div>
