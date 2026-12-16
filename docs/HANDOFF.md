@@ -694,6 +694,13 @@ other account.
   The owner asked for icon sets "made with Higgsfield": the sets were drawn as SVG (crisp at 20 px, follow the
   theme colour); if he still wants Higgsfield pictures, generate them cheaply and upload per tab.
 - Gift finder: picks a saved chart (`saved_charts`).
+- **Venus Lab strip** `components/lab/LabStrip.tsx` (server): swipeable tiles (wardrobe, today, date night, hunt,
+  trade-in, club, certificates; each follows its Admin › Venus Lab switch, hunt/trade-in vanish with the shop) at the
+  foot of /extra (replaces the old big cards), /venus and /astrology. Pictures: Admin › Images `lab.*`.
+- **Fan menu (FloatDock)** editor in Admin › Sections › Floating buttons: hide/show an item, uploaded icon
+  (`IconUpload`, stored as the URL in `icon`), quick-add from a list of site pages, up to 12 items, layout
+  `floatDock.layout` (rise | column | arc), names on/off (`floatDock.labels`); the "Sphere menu" switch turns it off
+  for everyone.
 
 ### Open
 - Deploy `hov-mail` (verify_jwt false) with the two files from `supabase/functions/hov-mail/` so `venus_match` works,
