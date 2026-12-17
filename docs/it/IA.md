@@ -59,3 +59,56 @@ cambiali insieme.
   `NANOGPT_API_KEY` (stesso nome), poi cancella la vecchia.
 * Le foto vengono mandate una volta, ridotte a circa 1024 px, e non vengono salvate.
 * L'assistente legge soltanto (non scrive) e risponde solo agli account dello staff.
+
+## AI Venus Studio (`/aistudio`) e AI Venus Mini (`/admin/ai`) — sessione 20
+
+**AI Venus Studio** è il grande spazio dell'IA (menu della dashboard, anche `/aistudio?s=<sezione>`). Sezioni:
+Panoramica, Chat, Studio immagini, **ArliAI Image Studio**, Libreria, Prompt, Modelli, Costi, Controllo, App,
+Impostazioni, Guida. **AI Venus Mini** è quello piccolo dentro Admin › IA (e HOV APP › IA).
+
+* **Chat**: chat interne salvate per lo staff, personalità per chat, foto, Venus + IA o IA pura.
+* **Studio immagini**: tutti i modelli di immagini di NanoGPT, ArliAI e dei servizi gratuiti. Si sceglie **prima il
+  servizio** (pulsanti con l'icona del sito, quanti modelli e l'etichetta del costo), poi il modello: l'elenco è
+  diviso per servizio. Formato, quante, passi, guida, seed, prompt negativo, foto di riferimento (img2img), effetti
+  salvati come nuova immagine, ingrandimento.
+* **ArliAI Image Studio** (`?s=arliai`): lo studio SD.Next completo di ArliAI (illimitato con l'abbonamento).
+  Crea / Da una foto / Ritocca con maschera (pennello, gomma, annulla, inverti) / Ingrandisci / Coda. Catalogo dei
+  modelli con categorie (foto, anime, semi-realistico, veloci, senza censura, Qwen, Lumina), preferiti, impostazioni
+  consigliate del modello («Usa le impostazioni del modello»), sampler, upscaler e LoRA letti dal vivo, clip skip,
+  flow shift, hires fix, correzione volti, tiling, seed di variazione, negativi pronti, aiuto IA per il prompt e
+  «prompt dalla foto», preset, ultime impostazioni, seed vero di ogni immagine, confronto prima/dopo, sfocatura privacy
+  (H) e nascondi veloce (Esc). Può usare anche i modelli degli altri servizi («Anche i modelli degli altri servizi»,
+  poi scegli il servizio).
+* **Libreria**: tutte le immagini caricate e create (tabella `ai_images`: origine, album, preferita, 18+, tag).
+* **Prompt**: archivio dei prompt con i loro risultati (tabella `ai_prompts`).
+* **Costi**: costo reale (quanto pagato) e ipotetico (prezzo di listino degli stessi token) per modello; abbonamenti
+  (NanoGPT Pro 12 $, ArliAI Core 15 $ di base: correggili con i tuoi piani veri). I campi numerici si possono svuotare.
+* **Controllo**: interruttori **IA totale**, **IA nell'admin del sito**, **IA nell'admin dell'app**; **Venus + IA /
+  IA pura** per ogni posto; e **Servizi attivi**.
+
+### Servizi attivi (spegnere un servizio a pagamento)
+
+Abbonamenti e crediti finiscono: in **Controllo › Servizi attivi** (anche in Costi e nel Mini) ogni servizio ha un
+interruttore. Un servizio spento viene saltato ovunque (chat, testi, immagini, foto di `hov-vision`, ingrandimento);
+quelli gratuiti continuano a funzionare. «Solo servizi gratuiti» spegne tutti quelli in abbonamento/a pagamento,
+«Accendi tutti» e «↺ Predefiniti» rimettono tutto. Salvato in `site_settings.ai.off` (elenco dei servizi).
+Se tutti i modelli di un compito sono di servizi spenti, compare un messaggio chiaro (errore `provider_off`).
+
+### Etichette del costo
+
+Accanto a ogni nome di servizio e di modello c'è una piccola etichetta colorata:
+verde **Gratis**, azzurro **Prova**, viola **Abbonamento** (incluso in un abbonamento attivo), indaco **Abbon. + pag.**
+(alcuni modelli inclusi, altri a pagamento: NanoGPT), ambra **Gratis + pag.** (OpenRouter: i modelli `:free` gratis,
+gli altri a pagamento), rosso **A pagamento**, grigio **Spento** (spento in Servizi attivi). Negli elenchi a tendina,
+dove i colori non si vedono, c'è un pallino 🟢 🔵 🟣 🟡 🔴 ⚫. «Cosa vogliono dire le etichette» apre la legenda.
+Le etichette seguono subito interruttori e abbonamenti (`lib/ai-bill.ts`).
+
+### Chiavi Gemini
+
+Una chiave di AI Studio è il piano gratuito; Gemini PRO (l'abbonamento dell'app) non alza i limiti delle API.
+Altre chiavi solo da altri progetti Google Cloud, come segreti in più `GEMINI_API_KEY_ADO2`, `_ADO3`…: quando una
+finisce la quota si usa la successiva. Vale per ogni servizio con «più chiavi» (nome del segreto + `_` + qualsiasi cosa).
+
+Altri servizi gratuiti pronti (basta aggiungere il segreto): `GROQ_API_KEY`, `CEREBRAS_API_KEY`, `MISTRAL_API_KEY`,
+`SAMBANOVA_API_KEY`, `NVIDIA_API_KEY`, `HF_TOKEN`, `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`, `ZAI_API_KEY`,
+`COHERE_API_KEY` (prova).

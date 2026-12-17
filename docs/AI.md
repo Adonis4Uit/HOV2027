@@ -45,7 +45,7 @@ Models are written `provider:model` (for photos NanoGPT models have no prefix an
 To add one: create the key on the provider's site, add it in Supabase › Edge Functions › Secrets with the name in
 the table, then put its models in **Text models** (the button "Load models of" lists them).
 
-`ARLIAI_API_KEY_IMAGE` is ready for image creation (not used yet).
+`ARLIAI_API_KEY_IMAGE` is used for image creation (ArliAI Image Studio).
 
 ## Settings
 
@@ -59,3 +59,54 @@ Function: change both together.
   `NANOGPT_API_KEY` (same name), then delete the old key.
 * Photos are sent once, reduced to about 1024 px, and not stored.
 * The assistant only reads (no writes) and answers staff accounts only.
+
+## AI Venus Studio (`/aistudio`) and AI Venus Mini (`/admin/ai`) — session 20
+
+**AI Venus Studio** is the big AI workspace (menu of the dashboard, also `/aistudio?s=<section>`). Sections:
+Overview, Chat, Image studio, **ArliAI Image Studio**, Library, Prompts, Models, Costs, Control, App, Settings, Guide.
+**AI Venus Mini** is the smaller one inside Admin › AI (and HOV APP › AI).
+
+* **Chat**: internal chats saved for the staff, persona per chat, photos, Venus + AI or Pure AI.
+* **Image studio**: every image model of NanoGPT, ArliAI and the free services. Pick the **service first** (chips with
+  the favicon, how many models and the cost tag), then the model: the list is grouped by service. Size, how many,
+  steps, guidance, seed, negative prompt, reference photo (img2img), effects saved as a new image, upscale.
+* **ArliAI Image Studio** (`?s=arliai`): the full SD.Next studio of ArliAI (unlimited with the subscription).
+  Create / From a photo / Retouch with a mask (brush, eraser, undo, invert) / Upscale / Queue. Model catalogue with
+  categories (photo, anime, semi-real, fast, uncensored, Qwen, Lumina), favourites, the model's own defaults
+  ("Use the model settings"), samplers, upscalers and LoRA read live, clip skip, flow shift, hires fix, face fix,
+  tiling, variation seed, negative presets, AI prompt helper and "prompt from a photo", presets, last settings, real
+  seed of every image, compare before/after, privacy blur (H) and quick hide (Esc). It can also use the models of the
+  other services ("Also models of other services", then pick the service).
+* **Library**: every uploaded and created image (table `ai_images`, source, album, favourite, 18+, tags).
+* **Prompts**: archive of prompts with their results (table `ai_prompts`).
+* **Costs**: real cost (what was paid) and hypothetical cost (list price of the same tokens) per model; subscriptions
+  (NanoGPT Pro $12, ArliAI Core $15 by default: edit them to your real plans). Number fields can be emptied.
+* **Control**: switches **AI total**, **AI in the site admin**, **AI in the app admin**; **Venus + AI / Pure AI** per
+  place; and **Active services**.
+
+### Active services (switch a paid service off)
+
+Subscriptions and credits end: in **Control › Active services** (also in Costs and in the Mini) every service has a
+switch. A service switched off is skipped everywhere (chat, texts, images, photos of `hov-vision`, upscale); the free
+ones keep working. "Only free services" switches off every subscription/paid service at once, "Switch all on" and
+"↺ Default" put everything back. Saved in `site_settings.ai.off` (list of provider keys).
+If every model of a task belongs to switched-off services, the answer is a clear message (error `provider_off`).
+
+### Cost tags
+
+Next to every service and model name there is a small coloured tag:
+green **Free**, teal **Trial**, violet **Subscription** (included in an active subscription), indigo **Sub + paid**
+(some models included, others paid: NanoGPT), amber **Free + paid** (OpenRouter: `:free` models free, others paid),
+red **Paid**, grey **Off** (switched off in Active services). In the drop-down lists, where colours cannot be shown,
+a dot 🟢 🔵 🟣 🟡 🔴 ⚫ does the same. "What the tags mean" opens the legend. The tags follow the switches and
+subscriptions at once (`lib/ai-bill.ts`).
+
+### Gemini keys
+
+An AI Studio key is the free tier; Gemini PRO (the app subscription) does not raise the API limits. More keys only
+from other Google Cloud projects, as extra secrets `GEMINI_API_KEY_ADO2`, `_ADO3`…: when one is out of quota the next
+is used. Same for every provider with "more keys" (secret name + `_` + anything).
+
+Other free services ready (add the secret and they work): `GROQ_API_KEY`, `CEREBRAS_API_KEY`, `MISTRAL_API_KEY`,
+`SAMBANOVA_API_KEY`, `NVIDIA_API_KEY`, `HF_TOKEN`, `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`, `ZAI_API_KEY`,
+`COHERE_API_KEY` (trial).

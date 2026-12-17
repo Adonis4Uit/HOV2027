@@ -1133,3 +1133,36 @@ Next (owner's requests 17/12):
 3. Image creation (secret `ARLIAI_API_KEY_IMAGE`, free options), a member-facing chat (switchable), local/free AI in the
    browser and the future APK (ideas from NOVAdonis: WebLLM/wllama, plus199/plus404).
 4. Rotate the NanoGPT key (it was pasted in chat once) and update the secret `NANOGPT_API_KEY`.
+
+## Session 20 (2026-12-17 night, commits 881085a → 7b2815d → 332de15 → 3e47746)
+
+Guide: [AI.md](AI.md) / [it/IA.md](it/IA.md) (section «AI Venus Studio»). Technical: PROJECT.md › «AI Venus Studio».
+
+Done:
+* **AI Venus Studio** `/aistudio` (chat, image studio, library, prompt archive, models with cards, costs real and
+  hypothetical, control, app, settings, guide) and **AI Venus Mini** in Admin › AI (model provenance everywhere, lab
+  with all models, compare up to 6). Quick AI panel in the app admin.
+* **Venus + AI / Pure AI** per place, switches **AI total / site admin / app admin**.
+* **ArliAI Image Studio** (`/aistudio?s=arliai`, `components/aistudio/ArliAiStudio.tsx`, icon `public/aistudio/arliai.webp`,
+  Higgsfield job 64f049bc-0a6a-4571-af39-f0b673850c8f): txt2img, img2img, inpaint with mask, upscale, queue, presets,
+  LoRA, hires fix, clip skip, flow shift, model defaults, privacy blur, other services optional.
+* **Active services** (`site_settings.ai.off`): paid services switched off are skipped everywhere (hov-ai and
+  hov-vision), free ones keep working. Friendly AI errors (`aiErrText`).
+* **Number fields** can be emptied (`NumInput` in Costs and ArliAI Studio).
+* **Service filter + cost tags**: in the image studios the service is chosen first (`ProviderFilter`), model lists are
+  grouped by service, a coloured tag (free / trial / subscription / sub+paid / free+paid / paid / off) next to every
+  service and model (`ModelChip`, Active services, Mini selects), legend. `src/lib/ai-bill.ts`.
+* Edge Functions deployed: **hov-ai v9**, **hov-vision v11** (same `providers.ts` as `_shared`).
+* SQL applied: `2026-12-17_ai_studio.sql`, `_ai_costs.sql`, `_ai_library.sql` (tables `ai_images`, `ai_prompts`,
+  columns of `vision_calls`).
+
+Not tried by Claude (no password typed): everything behind the staff login. The owner tries:
+1. `/aistudio?s=arliai`: a txt2img with an ArliAI model, then img2img and a mask retouch; upscale.
+2. Image studio: service chips, grouped list, tags; Control › Active services: switch NanoGPT off → its models show
+   «Off» and are skipped.
+3. Costs: put the real plans (ArliAI plan? default Core $15; NanoGPT Pro $12).
+
+Next:
+* Rotate the NanoGPT key (pasted in chat once) → secret `NANOGPT_API_KEY`.
+* Cost tags also in the text model lists of the Settings (Text models) and in ModelsExplorer rows if wanted.
+* 3D models: paused by the owner.

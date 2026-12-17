@@ -154,3 +154,21 @@ Guide: [AI.md](AI.md). Two Supabase Edge Functions (verify_jwt off, they check t
 * Admin: `/admin/ai` and `/admin/hovapp?tab=ai` → `components/admin/AiManager.tsx` (photo side) with the text tabs from
   `components/admin/AiAssistant.tsx` (`AiChat`, `AiStudio`, `AiTextSettings`, `AiProvidersList`). Section `ai` in
   `ACCESS` (shop_manager, admin).
+
+## AI Venus Studio (session 20, 2026-12-17)
+
+* Route `/aistudio` (`components/aistudio/AiVenusStudio.tsx`), sections `home, chat, images, arliai, library, prompts,
+  models, costs, control, app, settings, guide`. Components: `ImageStudio`, `ArliAiStudio`, `MediaLibrary`,
+  `PromptVault`, `ModelsExplorer`, `ModelCard`, `ModelChip`, `AiCosts`, `AiControl` (`saveAi`, `ProviderSwitches`),
+  `BillTag` (`BillTag`, `ProviderFilter`, `BillLegend`), `StudioGallery`, `StudioGuide`.
+* `site_settings.ai` adds `subs` (subscriptions), `brain` (Venus + AI / Pure AI per place, house knowledge),
+  `adminSite`, `adminApp` (switches) and `off` (switched-off services). Defaults in `src/lib/ai-settings.ts` and at the
+  top of `hov-ai`.
+* Tables `ai_images` (library: kind, source, album, favorite, nsfw, tags, cost_usd, est_usd) and `ai_prompts`;
+  `vision_calls` adds provider, real_model, billing, est_usd. SQL in `supabase/sql/2026-12-17_ai_*.sql`.
+* `supabase/functions/_shared/providers.ts` is the source of the providers (copied as `providers.ts` into `hov-ai` and
+  `hov-vision`): keys with rotation, image creation (`makeImages`, ArliAI SD.Next with mask, hires, clip skip, flow
+  shift…), catalogues, `arliaiLists`, `upscale`, real/hypothetical costs. hov-ai ops: providers, models, imgModels,
+  arliaiLists, image, upload, gallery, imgUpdate, imgDelete, upscale, saveImage, ping, modelInfo, costs, prices, chat.
+* Cost tags: `src/lib/ai-bill.ts` (`setBill`, `useBill`, `modelBill`, `provBill`, `groupModels`).
+
