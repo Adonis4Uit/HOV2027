@@ -240,7 +240,8 @@ export async function setUserRole(id: string, role: string): Promise<Result> {
   if (!(ALL_ROLES as readonly string[]).includes(role)) return { ok: false, error: "role" };
   if (id === g.user.id && role !== "admin") return { ok: false, error: "self" };
   const { error } = await g.supabase.from("profiles").update({ role }).eq("id", id);
-  if (error) return { ok: false, error: error.message };
+  // Admins are made and changed only by the super administrator (database rule guard_profile_role).
+  if (error) return { ok: false, error: /super only/.test(error.message) ? "Solo il super amministratore / Only the super administrator / Tylko super administratorka" : error.message };
   revalidatePath("/[locale]/admin/users", "page");
   return { ok: true };
 }

@@ -20,7 +20,7 @@ export default async function AdminLayout({ children, params }: { children: Reac
   if (preferred !== locale) return redirect({ href: "/admin", locale: preferred });
   const sections = (Object.keys(ACCESS) as (keyof typeof ACCESS)[]).filter((s) => role === "admin" || (ACCESS[s] as string[]).includes(role));
   return (
-    <AdminShell notices={(await getSettings()).notices} sections={sections} d={{ nav: d.nav, roles: d.roles, brand: d.brand, backToSite: d.backToSite }} lang={lang} user={{ name: profile?.full_name ?? user.email ?? "", role }}>
+    <AdminShell notices={(await getSettings()).notices} sections={sections} d={{ nav: d.nav, roles: d.roles, brand: d.brand, backToSite: d.backToSite }} lang={lang} user={{ name: profile?.full_name ?? user.email ?? "", role: (profile as { super?: boolean } | null)?.super ? "super" : role }}>
       {children}
     </AdminShell>
   );

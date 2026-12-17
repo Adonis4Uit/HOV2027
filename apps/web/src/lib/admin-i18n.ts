@@ -3,7 +3,7 @@ const it = {
   brand: "Studio",
   backToSite: "Torna al sito",
   nav: { files: "Gestione file", overview: "Panoramica", stats: "Statistiche", site: "Editor del sito", menus: "Menu", theme: "Tema del sito", notices: "Avvisi a comparsa", zine: "Zine", help: "Centro assistenza", more: "Altre voci", sitemap: "Mappa del sito e SEO", sections: "Sezioni e moduli", discounts: "Sconti e referral", notifications: "Notifiche", emails: "Email", social: "Social", community: "Salotto", guides: "Guide", hovapp: "HOV APP", ai: "AI Venus Mini", aistudio: "AI Venus Studio", lab: "Venus Lab", extras: "Extra", categories: "Categorie", content: "Testi", media: "Immagini", oracle: "Oracolo", pages: "Pagine", products: "Capi", orders: "Ordini", readings: "Letture", users: "Utenti", journal: "Journal", newsletter: "Newsletter", settings: "Impostazioni" },
-  roles: { customer: "Venus User", moderator: "Moderatore", editor: "Redattore", shop_manager: "Shop manager", astrologer: "Astrologa", admin: "Admin" },
+  roles: { customer: "Venus User", moderator: "Moderatore", editor: "Redattore", shop_manager: "Shop manager", astrologer: "Astrologa", admin: "Admin", super: "Super amministratore" },
   roleHelp: {
     customer: "Cliente del sito: ordini, profilo, letture.",
     moderator: "Gestisce ordini, letture e vede gli utenti.",
@@ -77,7 +77,7 @@ const en: Dict = {
   brand: "Studio",
   backToSite: "Back to site",
   nav: { files: "File manager", overview: "Overview", stats: "Statistics", site: "Site editor", menus: "Menus", theme: "Theme Site", notices: "Pop-up notices", zine: "Zine", help: "Help centre", more: "More below", sitemap: "Site map & SEO", sections: "Sections & modules", discounts: "Discounts & referrals", notifications: "Notifications", emails: "E-mails", social: "Social", community: "Salon", guides: "Guides", hovapp: "HOV APP", ai: "AI Venus Mini", aistudio: "AI Venus Studio", lab: "Venus Lab", extras: "Extras", categories: "Categories", content: "Texts", media: "Images", oracle: "Oracle", pages: "Pages", products: "Pieces", orders: "Orders", readings: "Readings", users: "Users", journal: "Journal", newsletter: "Newsletter", settings: "Settings" },
-  roles: { customer: "Venus User", moderator: "Moderator", editor: "Editor", shop_manager: "Shop manager", astrologer: "Astrologer", admin: "Admin" },
+  roles: { customer: "Venus User", moderator: "Moderator", editor: "Editor", shop_manager: "Shop manager", astrologer: "Astrologer", admin: "Admin", super: "Super administrator" },
   roleHelp: {
     customer: "Site customer: orders, profile, readings.",
     moderator: "Handles orders and readings, sees users.",
@@ -149,7 +149,7 @@ const pl: Dict = {
   brand: "Studio",
   backToSite: "Wróć do strony",
   nav: { files: "Menedżer plików", overview: "Podsumowanie", stats: "Statystyki", site: "Edytor strony", menus: "Menu", theme: "Motyw strony", notices: "Powiadomienia wyskakujące", zine: "Zin", help: "Centrum pomocy", more: "Więcej niżej", sitemap: "Mapa strony i SEO", sections: "Sekcje i moduły", discounts: "Rabaty i polecenia", notifications: "Powiadomienia", emails: "E-maile", social: "Social", community: "Salon", guides: "Poradniki", hovapp: "HOV APP", ai: "AI Venus Mini", aistudio: "AI Venus Studio", lab: "Venus Lab", extras: "Dodatki", categories: "Kategorie", content: "Teksty", media: "Obrazy", oracle: "Wyrocznia", pages: "Strony", products: "Rzeczy", orders: "Zamówienia", readings: "Odczyty", users: "Użytkownicy", journal: "Journal", newsletter: "Newsletter", settings: "Ustawienia" },
-  roles: { customer: "Venus User", moderator: "Moderator", editor: "Redaktorka", shop_manager: "Shop manager", astrologer: "Astrolożka", admin: "Admin" },
+  roles: { customer: "Venus User", moderator: "Moderator", editor: "Redaktorka", shop_manager: "Shop manager", astrologer: "Astrolożka", admin: "Admin", super: "Super administratorka" },
   roleHelp: {
     customer: "Klientka strony: zamówienia, profil, odczyty.",
     moderator: "Obsługuje zamówienia i odczyty, widzi użytkowników.",
