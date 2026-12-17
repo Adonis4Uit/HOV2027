@@ -12,6 +12,7 @@
  * Images are saved in the library (source "arliai"). Light and dark.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Icon as SIcon } from "./Icon";
 import { useLocale } from "next-intl";
 import { aiArliaiLists, aiImage, aiImgModels, aiImgUpdate, aiUpscaleX, askAi, photoData, type AiImg, type ImgModel, type ImgReq } from "@/lib/ai-client";
 import { libUpload, pickMedia, pickPrompt, promptQuick } from "@/lib/ai-library";
@@ -411,8 +412,8 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
             <section className="rounded-2xl border border-black/[0.08] bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]">
               <span className={lbl}>{t.photo}</span>
               <div className="mt-2 flex flex-wrap gap-2">
-                <button type="button" onClick={() => { fileFor.current = "img"; file.current?.click(); }} className={pill(false)}>⬆ {t.upload}</button>
-                <button type="button" onClick={() => void fromLib("img")} className={pill(false)}>🖼 {t.lib}</button>
+                <button type="button" onClick={() => { fileFor.current = "img"; file.current?.click(); }} className={pill(false)}><SIcon name="upload" size={14} className="mr-1 inline-block align-[-2px]" />{t.upload}</button>
+                <button type="button" onClick={() => void fromLib("img")} className={pill(false)}><SIcon name="images" size={14} className="mr-1 inline-block align-[-2px]" />{t.lib}</button>
                 {init && <button type="button" onClick={() => void promptFromPhoto()} disabled={aiBusy} className={pill(false)}>✦ {t.fromPhoto}</button>}
                 {init && <button type="button" onClick={() => { setInit(null); setMask(null); }} className={pill(false)}>✕ {t.rm}</button>}
               </div>
@@ -435,8 +436,8 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
             <section className="rounded-2xl border border-black/[0.08] bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]">
               <span className={lbl}>{t.photo}</span>
               <div className="mt-2 flex flex-wrap gap-2">
-                <button type="button" onClick={() => { fileFor.current = "up"; file.current?.click(); }} className={pill(false)}>⬆ {t.upload}</button>
-                <button type="button" onClick={() => void fromLib("up")} className={pill(false)}>🖼 {t.lib}</button>
+                <button type="button" onClick={() => { fileFor.current = "up"; file.current?.click(); }} className={pill(false)}><SIcon name="upload" size={14} className="mr-1 inline-block align-[-2px]" />{t.upload}</button>
+                <button type="button" onClick={() => void fromLib("up")} className={pill(false)}><SIcon name="images" size={14} className="mr-1 inline-block align-[-2px]" />{t.lib}</button>
                 {upSrc && <button type="button" onClick={() => setUpSrc(null)} className={pill(false)}>✕ {t.rm}</button>}
               </div>
               {upSrc && <img src={upSrc} alt="" className="mt-3 max-h-64 w-full rounded-lg object-contain" />}
@@ -487,7 +488,7 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
                 <button type="button" onClick={() => void pickPrompt("image").then((x) => { if (x) setP((o) => ({ ...o, prompt: x.prompt, neg: x.negative ?? o.neg })); })} className={pill(false)}>✎ {t.fromP}</button>
-                <button type="button" onClick={() => void promptQuick({ prompt: p.prompt, negative: p.neg, kind: "image", model: p.model, params: { ...p, prompt: undefined, neg: undefined }, source: "arliai" }).then(() => setNote(t.savedP), () => null)} disabled={!p.prompt.trim()} className={pill(false)}>💾 {t.saveP}</button>
+                <button type="button" onClick={() => void promptQuick({ prompt: p.prompt, negative: p.neg, kind: "image", model: p.model, params: { ...p, prompt: undefined, neg: undefined }, source: "arliai" }).then(() => setNote(t.savedP), () => null)} disabled={!p.prompt.trim()} className={pill(false)}><SIcon name="download" size={14} className="mr-1 inline-block align-[-2px]" />{t.saveP}</button>
               </div>
 
               <div className="mt-3 flex flex-wrap items-end justify-between gap-2">
@@ -517,8 +518,8 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
               </div>
               <div className="mt-2 flex flex-wrap items-end gap-2">
                 <label className="min-w-0 flex-1 basis-32 text-xs">{t.seed}<input value={p.seed} onChange={(e) => set("seed", e.target.value)} inputMode="numeric" placeholder="-1" className={field} /></label>
-                <button type="button" onClick={() => set("seed", "")} className="h-10 rounded-lg border border-black/10 px-3 text-xs dark:border-white/15">🎲 {t.rnd}</button>
-                <button type="button" disabled={lastSeed.current == null} onClick={() => set("seed", String(lastSeed.current))} className="h-10 rounded-lg border border-black/10 px-3 text-xs disabled:opacity-40 dark:border-white/15">♻ {t.last}</button>
+                <button type="button" onClick={() => set("seed", "")} className="h-10 rounded-lg border border-black/10 px-3 text-xs dark:border-white/15"><SIcon name="refresh" size={14} className="mr-1 inline-block align-[-2px]" />{t.rnd}</button>
+                <button type="button" disabled={lastSeed.current == null} onClick={() => set("seed", String(lastSeed.current))} className="h-10 rounded-lg border border-black/10 px-3 text-xs disabled:opacity-40 dark:border-white/15"><SIcon name="refresh" size={14} className="mr-1 inline-block align-[-2px]" />{t.last}</button>
               </div>
 
               {isArli(p.model) && (
@@ -630,7 +631,7 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
                   <button type="button" onClick={() => void sendTo(sel, "img")} className={pill(false)}>{t.toImg}</button>
                   <button type="button" onClick={() => void sendTo(sel, "inp")} className={pill(false)}>{t.toInp}</button>
                   <button type="button" onClick={() => void sendTo(sel, "up")} className={pill(false)}>{t.toUp}</button>
-                  {sel.p && <button type="button" onClick={() => setP({ ...P0, ...sel.p!, seed: sel.seed != null ? String(sel.seed) : sel.p!.seed })} className={pill(false)}>♻ {t.reuse}</button>}
+                  {sel.p && <button type="button" onClick={() => setP({ ...P0, ...sel.p!, seed: sel.seed != null ? String(sel.seed) : sel.p!.seed })} className={pill(false)}><SIcon name="refresh" size={14} className="mr-1 inline-block align-[-2px]" />{t.reuse}</button>}
                   {sel.seed != null && <button type="button" onClick={() => void navigator.clipboard.writeText(String(sel.seed))} className={pill(false)}>{t.copySeed}</button>}
                   {sel.id && <button type="button" onClick={() => { void aiImgUpdate(sel.id!, { favorite: !sel.favorite }); const f = !sel.favorite; setSel({ ...sel, favorite: f }); setOut((l) => l.map((x) => (x.id === sel.id ? { ...x, favorite: f } : x))); }} className={pill(!!sel.favorite)}>★ {t.fav}</button>}
                   <a href={sel.url} download target="_blank" rel="noreferrer" className={`${pill(false)} inline-flex items-center`}>⬇ {t.dl}</a>
@@ -736,7 +737,7 @@ function MaskEditor({ src, onMask, t }: { src: string; onMask: (d: string | null
         />
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
-        <button type="button" onClick={() => setErase(false)} className={pill(!erase)}>🖌 {t.brush}</button>
+        <button type="button" onClick={() => setErase(false)} className={pill(!erase)}><SIcon name="edit" size={14} className="mr-1 inline-block align-[-2px]" />{t.brush}</button>
         <button type="button" onClick={() => setErase(true)} className={pill(erase)}>⌫ {t.erase}</button>
         <label className="flex min-w-0 flex-1 basis-32 items-center gap-2">{t.bsize}<input type="range" min={6} max={200} value={size} onChange={(e) => setSize(Number(e.target.value))} className="min-w-0 flex-1" /></label>
       </div>

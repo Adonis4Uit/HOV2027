@@ -7,6 +7,7 @@
  * Edge Function `hov-vision` with the secrets NANOGPT_API_KEY and ARLIAI_API_KEY_TEXT.
  */
 import { useLocale } from "next-intl";
+import { Icon as SIcon } from "@/components/aistudio/Icon";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { setBill } from "@/lib/ai-bill";
 import { NumInput } from "@/components/ui/NumInput";
@@ -609,7 +610,7 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
             <label className={cn(btnGhost, "cursor-pointer")}>
               <input type="file" accept="image/*" className="sr-only" onChange={(e) => pick(e.target.files?.[0])} />{t.lab.photo}
             </label>
-            <button type="button" onClick={async () => { const l = await pickMedia({ max: 1, source: "lab" }); if (l[0]) { const d = await photoData(l[0].url, 1280); if (d) setLab((o) => ({ ...o, img: d })); } }} className={btnGhost}>🖼 {t.tabs.library}</button>
+            <button type="button" onClick={async () => { const l = await pickMedia({ max: 1, source: "lab" }); if (l[0]) { const d = await photoData(l[0].url, 1280); if (d) setLab((o) => ({ ...o, img: d })); } }} className={btnGhost}><SIcon name="images" size={14} className="mr-1 inline-block align-[-2px]" />{t.tabs.library}</button>
             <button type="button" onClick={() => void runLab()} disabled={!lab.img || labBusy || (lab.kind === "ask" && !lab.question.trim())} className={btnPrimary}>{labBusy ? t.lab.running : lab.pick.length > 1 ? `${t.labX.compare} (${lab.pick.length})` : t.lab.run}</button>
           </div>
           {lab.img && <img src={lab.img} alt="" className="mt-5 max-h-64 rounded-lg border border-black/10 object-contain dark:border-white/15" />}

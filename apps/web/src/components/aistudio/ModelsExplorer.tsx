@@ -2,6 +2,7 @@
 /** Every model we can use, read live from the providers' APIs: text models per provider, image models of all providers.
  * Each row shows provider and maker, and its "i" opens the model card (price, billing, our use). */
 import { useEffect, useMemo, useState } from "react";
+import { Icon as SIcon } from "./Icon";
 import { useLocale } from "next-intl";
 import { aiImgModels, aiModels, aiProviders, type AiProv, type ImgModel } from "@/lib/ai-client";
 import { AI_PROVIDERS } from "@/lib/ai-settings";
@@ -70,7 +71,7 @@ export function ModelsExplorer() {
           <li key={m.id} className="flex min-w-0 items-center gap-2 rounded-lg border border-black/10 bg-white dark:border-white/10 dark:bg-white/[0.03] px-3 py-2">
             <ModelChip id={m.id} className="min-w-0 flex-1" />
             {m.free && <span className="shrink-0 rounded bg-emerald-500/20 px-1.5 text-[10px] text-emerald-200">{t.free}</span>}
-            {m.vision && <span className="shrink-0 text-xs" title={t.vision}>👁</span>}
+            {m.vision && <span className="shrink-0 text-xs" title={t.vision}><SIcon name="eye" size={14} className="inline-block align-[-2px]" /></span>}
             <button type="button" onClick={() => copy(m.id)} className="h-7 shrink-0 rounded-full border border-black/15 dark:border-white/15 px-2 text-[11px]">{copied === m.id ? t.copied : t.copy}</button>
           </li>
         ))}

@@ -7,6 +7,7 @@
  * results. Light and dark.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Icon as SIcon } from "./Icon";
 import { useLocale } from "next-intl";
 import { aiImage, aiImgModels, aiSaveImage, aiUpscale, askAi, photoData, type AiImg, type ImgModel } from "@/lib/ai-client";
 import { libUpdate, libUpload, pickMedia, pickPrompt, promptQuick } from "@/lib/ai-library";
@@ -160,7 +161,7 @@ export function ImageStudio({ ai, seed, refUrl }: { ai: AiSettings; seed?: strin
               <img src={ref.data} alt="" className="h-24 w-24 shrink-0 rounded-lg object-cover" />
               <div className="min-w-0 flex-1">
                 <label className="block text-[11px]">{t.strength}: {Math.round(strength * 100)}%<input type="range" min={0.1} max={1} step={0.05} value={strength} onChange={(e) => setStrength(Number(e.target.value))} className="mt-1 w-full accent-[#B08D57]" /></label>
-                {cur && !cur.i2i && <p className="mt-1 text-[10px] text-amber-700 dark:text-amber-300">⚠ {t.i2i}: ✗</p>}
+                {cur && !cur.i2i && <p className="mt-1 text-[10px] text-amber-700 dark:text-amber-300"><SIcon name="info" size={14} className="mr-1 inline-block align-[-2px]" />{t.i2i}: ✗</p>}
                 <button type="button" onClick={() => setRef(null)} className="mt-2 text-xs underline">{t.rm}</button>
               </div>
             </div>
@@ -168,7 +169,7 @@ export function ImageStudio({ ai, seed, refUrl }: { ai: AiSettings; seed?: strin
             <div className="mt-2 flex flex-wrap gap-2 text-xs">
               <input ref={file} type="file" accept="image/*" hidden onChange={(e) => { void setRefFile(e.target.files?.[0]); e.target.value = ""; }} />
               <button type="button" onClick={() => file.current?.click()} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">⤒ {t.up}</button>
-              <button type="button" onClick={async () => { const l = await pickMedia({ max: 1, source: "images" }); if (l[0]) { const d = await photoData(l[0].url, 1280); if (d) setRef({ data: d, url: l[0].url }); } }} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">🖼 {t.lib}</button>
+              <button type="button" onClick={async () => { const l = await pickMedia({ max: 1, source: "images" }); if (l[0]) { const d = await photoData(l[0].url, 1280); if (d) setRef({ data: d, url: l[0].url }); } }} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15"><SIcon name="images" size={14} className="mr-1 inline-block align-[-2px]" />{t.lib}</button>
             </div>
           )}
         </div>

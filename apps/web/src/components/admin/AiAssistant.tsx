@@ -8,6 +8,7 @@
  * which keys are set (names only) and how to add more.
  */
 import { useLocale } from "next-intl";
+import { Icon as SIcon } from "@/components/aistudio/Icon";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { NumInput } from "@/components/ui/NumInput";
 import { useRouter } from "@/i18n/navigation";
@@ -300,8 +301,8 @@ export function AiChat({ settings, onMakeImage, seed }: { settings: AiSettings; 
           <div className="flex gap-2">
             <input ref={file} type="file" accept="image/*" multiple hidden onChange={(e) => { void photos.add(e.target.files); e.target.value = ""; }} />
             <div className="flex shrink-0 flex-col gap-1">
-              <button type="button" onClick={() => file.current?.click()} title={t.attach} aria-label={t.attach} className="h-8 rounded-md border border-black/10 px-2.5 text-sm dark:border-white/15">📷</button>
-              <button type="button" onClick={() => void photos.fromLib()} title={t.lib} aria-label={t.lib} className="h-8 rounded-md border border-black/10 px-2.5 text-sm dark:border-white/15">🖼</button>
+              <button type="button" onClick={() => file.current?.click()} title={t.attach} aria-label={t.attach} className="h-8 rounded-md border border-black/10 px-2.5 text-sm dark:border-white/15"><SIcon name="clip" size={14} className="inline-block align-[-2px]" /></button>
+              <button type="button" onClick={() => void photos.fromLib()} title={t.lib} aria-label={t.lib} className="h-8 rounded-md border border-black/10 px-2.5 text-sm dark:border-white/15"><SIcon name="images" size={14} className="inline-block align-[-2px]" /></button>
               <button type="button" onClick={async () => { const p = await pickPrompt(); if (p) setText((x) => (x ? `${x}\n${p.prompt}` : p.prompt)); }} title={t.prompts} aria-label={t.prompts} className="h-8 rounded-md border border-black/10 px-2.5 text-sm dark:border-white/15">✎</button>
             </div>
             <textarea
@@ -361,8 +362,8 @@ export function AiStudio() {
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" onClick={() => void go()} disabled={busy || (!input.trim() && !photos.list.length)} className={btnPrimary}>{busy ? "…" : t.studio.go}</button>
         <input ref={file} type="file" accept="image/*" multiple hidden onChange={(e) => { void photos.add(e.target.files); e.target.value = ""; }} />
-        <button type="button" onClick={() => file.current?.click()} className={btnGhost}>📷 {t.attach}</button>
-        <button type="button" onClick={() => void photos.fromLib()} className={btnGhost}>🖼 {t.lib}</button>
+        <button type="button" onClick={() => file.current?.click()} className={btnGhost}><SIcon name="clip" size={14} className="mr-1 inline-block align-[-2px]" />{t.attach}</button>
+        <button type="button" onClick={() => void photos.fromLib()} className={btnGhost}><SIcon name="images" size={14} className="mr-1 inline-block align-[-2px]" />{t.lib}</button>
         <button type="button" onClick={async () => { const p = await pickPrompt("text"); if (p) setInput(p.prompt); }} className={btnGhost}>✎ {t.prompts}</button>
       </div>
       {out && (
@@ -535,7 +536,7 @@ export function AiTextSettings({ initial }: { initial: AiSettings }) {
             {shown.map((m) => (
               <li key={m.id} className="flex min-w-0 items-center gap-2 rounded px-2 py-1 text-[11px] hover:bg-black/[0.03] dark:hover:bg-white/5">
                 <span className="min-w-0 flex-1 font-mono break-all" title={m.id}>{m.id}</span>
-                {m.vision && <span title={s.onlyVision}>👁</span>}
+                {m.vision && <span title={s.onlyVision}><SIcon name="eye" size={14} className="inline-block align-[-2px]" /></span>}
                 {m.free && <span className="text-emerald-700 dark:text-emerald-300">free</span>}
                 <button type="button" onClick={() => void navigator.clipboard?.writeText(m.id)} className="shrink-0 underline">{t.copy}</button>
               </li>
