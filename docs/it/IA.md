@@ -112,3 +112,50 @@ finisce la quota si usa la successiva. Vale per ogni servizio con «più chiavi�
 Altri servizi gratuiti pronti (basta aggiungere il segreto): `GROQ_API_KEY`, `CEREBRAS_API_KEY`, `MISTRAL_API_KEY`,
 `SAMBANOVA_API_KEY`, `NVIDIA_API_KEY`, `HF_TOKEN`, `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`, `ZAI_API_KEY`,
 `COHERE_API_KEY` (prova).
+
+## Sessione 21: skin, Venus AI Chat, cartella privata, password dello studio
+
+### Aspetto dello studio
+AI Venus Studio › **Impostazioni** › «Aspetto e ingresso dello Studio». Tre aspetti: **Avorio (chiara)**, la predefinita,
+**Prugna e avorio (media)**: menu prugna scuro e pagine chiare, **Notte (scura)**: il primo aspetto. «Torna al predefinito» rimette Avorio con la
+password accesa.
+
+### Password dello studio
+Nella stessa scheda c'è l'interruttore «Chiedi la password dello Studio all'ingresso» (acceso di serie). Da acceso, ogni
+admin scrive la password dello studio una volta per sessione del browser. Il titolare la cambia in **Cartella privata ›
+Impostazioni della cartella › Password dello studio**.
+
+### Venus AI Chat
+Nel menu dopo «Chat» (la chat semplice resta). Cosa fa:
+* chat salvate per persona, con **progetti**, **chat fissate**, ricerca in tutte le chat e **chat temporanea** (tasto
+  con l'orologio);
+* **modello**: pulsante in alto → per servizio, con l'etichetta del costo; la stella tiene i preferiti; «Carica tutti i
+  modelli» mostra tutto il catalogo di un servizio; **Automatico** usa le catene delle Impostazioni;
+* **Venus + IA / IA pura**, e **Senza filtri** (modelli senza censura, strumento privato del team);
+* **assistenti** (stylist, copywriter, social, astrologa, traduttrice, SEO, assistenza clienti, analista, insegnante,
+  sviluppatore, prompt engineer) e i tuoi;
+* **impostazioni della chat** (tasto con i cursori): istruzioni, lunghezza, tono, modalità studio, pensa a fondo,
+  creatività, su di te, grandezza del testo, Invio manda, torna al predefinito, «Riassumi e continua»;
+* scrivi **/** per i comandi (summary/riassumi, translate/traduci, table/tabella, proscons/procontro, outline/scaletta,
+  titles/titoli, formal/formale, friendly/informale, fix/correggi, email, instagram, product/prodotto, seo,
+  explain/spiega, ideas/idee, img/immagine, new/nuova, export/esporta);
+* foto (graffetta, incolla, trascina, libreria), archivio prompt, dettatura, «Migliora la domanda», modalità immagine;
+* sotto ogni risposta: copia, rifai, rifai con un altro modello, ascolta, stella, buona / non va, e in «…» più breve,
+  più lunga, più semplice, traduci, nuova chat da qui, immagine da questa, togli;
+* **Confronta modelli** (tasto con le due colonne): l'ultima domanda a 2–3 modelli, tieni la risposta che preferisci;
+* esporta in .md e i numeri della chat.
+Le foto non restano nella chat salvata (solo un segno).
+
+### Cartella privata
+Solo il titolare vede la sezione **Cartella privata** (e-mail in Impostazioni della cartella › Chi può usarla).
+* Si sblocca con la password della cartella. Viene chiesta di nuovo quando ricarichi la pagina.
+* **Creare qualcosa di privato**: in Studio immagini, ArliAI Image Studio, AI Mini › Immagini e nella modalità immagine
+  di Venus AI Chat c'è l'interruttore **Privata** (lucchetto). Finché è acceso, quello che crei va solo nella cartella.
+* **Rendere privata un'immagine già fatta**: Libreria → apri l'immagine → «Rendi privata».
+* Nella cartella: guarda, scarica, copia il prompt, preferita, «Rendi pubblica» (torna in libreria), elimina.
+* Le immagini private stanno in uno spazio privato: non hanno un indirizzo pubblico, non sono nella libreria, nei
+  selettori, sul sito o nell'app. Le password sono salvate solo come impronta; 8 errori = 10 minuti di pausa.
+
+### Scanner
+La foto va all'IA mentre gira l'animazione della scansione; un cerchio con la percentuale mostra l'attesa; la prima cosa
+che leggi è quello che l'IA ha visto (il capo descritto), poi colori, stagione e il resto.

@@ -110,3 +110,46 @@ is used. Same for every provider with "more keys" (secret name + `_` + anything)
 Other free services ready (add the secret and they work): `GROQ_API_KEY`, `CEREBRAS_API_KEY`, `MISTRAL_API_KEY`,
 `SAMBANOVA_API_KEY`, `NVIDIA_API_KEY`, `HF_TOKEN`, `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`, `ZAI_API_KEY`,
 `COHERE_API_KEY` (trial).
+
+## Session 21: skins, Venus AI Chat, private vault, studio password
+
+### Look of the studio
+AI Venus Studio › **Settings** › «Look and entrance of the Studio». Three looks: **Ivory (light)**, the default, **Plum and
+ivory (medium)**: dark plum menu with light pages, **Night (dark)**: the first look. «Back to default» returns to Ivory with the password on.
+
+### Studio password
+The same card has the switch «Ask the Studio password at the entrance» (on by default). When on, every admin types the
+studio password once per browser session. The owner changes it in **Private vault › Vault settings › Studio password**.
+
+### Venus AI Chat
+After «Chat» in the menu (the simple chat stays). What it does:
+* chats saved per person, with **projects**, **pins**, search in every chat and a **temporary chat** (clock button);
+* **model**: button at the top → by service, with the cost tag; the star keeps favourites; «Load every model» shows the
+  whole catalogue of a service; **Automatic** uses the chains of the Settings;
+* **Venus + AI / Pure AI**, and **No filters** (uncensored models, private tool of the team);
+* **assistants** (stylist, copywriter, social, astrologer, translator, SEO, customer care, analyst, teacher, developer,
+  prompt engineer) and your own;
+* **chat settings** (sliders button): instructions, length, tone, study mode, think it through, creativity, about you,
+  text size, Enter sends, back to default, «Summarise and continue»;
+* type **/** for the commands (summary, translate, table, pros and cons, outline, titles, formal, friendly, fix, email,
+  instagram, product, seo, explain, ideas, img, new, export);
+* photos (clip, paste, drop, library), prompt archive, dictation, «Improve my question», image mode (with model);
+* under every answer: copy, redo, redo with another model, listen, star, good / bad, and in «…» shorter, longer,
+  simpler, translate, new chat from here, image from this, remove;
+* **Compare models** (two columns button): the last question to 2–3 models, keep the answer you prefer;
+* export in .md and the numbers of the chat.
+Photos are not kept in the saved chat (only a mark).
+
+### Private vault
+Only the owner sees the section **Private vault** (e-mails in Vault settings › Who can use it).
+* Unlock with the vault password. It is asked again when the page is reloaded.
+* **Create something private**: in Image studio, ArliAI Image Studio, AI Mini › Images and in the image mode of Venus
+  AI Chat there is the switch **Private** (lock). While it is on, what you create is saved only in the vault.
+* **Make an old image private**: Library → open the image → «Make private».
+* In the vault: view, download, copy the prompt, favourite, «Make public» (back to the library), delete.
+* Private images are in a private storage bucket: they have no public address, they are not in the library, in the
+  pickers, on the site or in the app. Passwords are stored only as a hash; 8 wrong tries = 10 minutes of pause.
+
+### Scanners
+The photo is sent to the AI while the scanning animation runs; a ring with the percentage shows the wait; the first
+thing you read is what the AI saw (the garment described), then colours, season and the rest.

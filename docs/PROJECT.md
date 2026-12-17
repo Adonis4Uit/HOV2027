@@ -172,3 +172,20 @@ Guide: [AI.md](AI.md). Two Supabase Edge Functions (verify_jwt off, they check t
   arliaiLists, image, upload, gallery, imgUpdate, imgDelete, upscale, saveImage, ping, modelInfo, costs, prices, chat.
 * Cost tags: `src/lib/ai-bill.ts` (`setBill`, `useBill`, `modelBill`, `provBill`, `groupModels`).
 
+
+## AI Venus Studio 2 (session 21, 2026-12-17)
+
+* Sections of `/aistudio`: `home, chat, vchat, images, arliai, library, vault, prompts, models, costs, control, app,
+  settings, guide` (`vault` only for the owners of the vault). Skins `ivory | duo | night` and the entrance password
+  switch in `site_settings.ai.studio` (`AiStudioLook`, `AI_STUDIO_DEFAULT` in `src/lib/ai-settings.ts`).
+* Light skin inside a dark site: the root has `data-hov-light`; `globals.css` defines the light tokens for it and the
+  Tailwind `dark` variant is `[data-theme="dark"]` minus `[data-hov-light]`. Dark skin: `data-theme="dark"` on the root.
+* `components/aistudio/Icon.tsx` (line icons), `VenusChat.tsx` (table `ai_chats`: id, user_id, title, folder, pinned,
+  settings jsonb, messages jsonb; photos are not saved), `Vault.tsx` + `src/lib/ai-vault.ts` (password kept in memory
+  only; `vaultExtra` adds `private` + `password` to the calls of `lib/ai-client.ts` and `lib/ai-library.ts` while
+  private mode is on).
+* Private images: column `ai_images.private`, bucket `ai-private` (private), table `ai_vault` (keys `vault` {salt,
+  hash, owners}, `gate` {salt, hash}, `fails:*`), RLS of `ai_images` = staff and not private. Only `hov-ai` (service
+  role) reads them, for an owner with the password.
+* `components/tools/ScanRing.tsx`: progress ring used by the three scanners while the AI answers.
+* App: `app_brand.site` (link to the site, `components/hovapp/SiteBanner.tsx`); `hov_app.fitOpen` (`photo` | `last`).

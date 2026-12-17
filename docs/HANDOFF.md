@@ -1,6 +1,6 @@
 # House of Venus — handoff
 
-Last update: 2026-12-16, session 19 (Claude, owner adonis.gagliardi@gmail.com). The newest section is at the bottom.
+Last update: 2026-12-17, session 21 (Claude, owner adonis.gagliardi@gmail.com). The newest section is at the bottom.
 Read `CLAUDE.md` (rules) and `docs/PROJECT.md` (architecture) first.
 
 ## State of the site
@@ -1166,3 +1166,65 @@ Next:
 * Rotate the NanoGPT key (pasted in chat once) → secret `NANOGPT_API_KEY`.
 * Cost tags also in the text model lists of the Settings (Text models) and in ModelsExplorer rows if wanted.
 * 3D models: paused by the owner.
+
+## Session 21 (2026-12-17 day, commit 40ba53c + docs)
+
+Guide: [AI.md](AI.md) / [it/IA.md](it/IA.md) (section «Session 21»). Technical: PROJECT.md › «AI Venus Studio 2».
+
+Done:
+* **Skins of AI Venus Studio** (`site_settings.ai.studio.skin`): `ivory` (light, default), `duo` (plum side bar + light
+  pages), `night` (the first dark look). Chosen in Studio › Settings › «Look of the studio» (`StudioLook` in
+  `AiVenusStudio.tsx`), with «Back to default». Light skins stay light inside a dark site thanks to `data-hov-light`
+  (`app/globals.css`: the Tailwind `dark` variant excludes it). Light banner `public/aistudio/banner-light(.sm).webp`
+  (Higgsfield job 7115ec88-bfef-46c2-bcfd-ca981edb8602, made before the cheap-models rule).
+* **Line icons** instead of emojis in the studio menu and in the new parts: `components/aistudio/Icon.tsx`.
+* **Venus AI Chat** (`components/aistudio/VenusChat.tsx`, section `vchat`, after «Chat» which stays): chats saved in the
+  table `ai_chats` (own rows), projects, pins, search in every chat, temporary chat, model picker by service with cost
+  tags + favourites + whole catalogue of a service, Venus + AI / Pure AI / no filters, assistants (11 ready + own),
+  per-chat instructions, length, tone, study mode, deep thinking, creativity, «about you», text size, «/» commands,
+  photos (file, paste, drop, library), prompt archive, dictation, listen, improve the question, image creation in the
+  chat (also private), on every answer copy / redo / redo with another model / shorter-longer-simpler / translate /
+  star / vote / fork / image / remove, compare up to 3 models, export .md, numbers of the chat, starred answers.
+  Personal preferences in localStorage `hov.vchat.prefs`.
+* **Private vault** (owner only, e-mail list in `ai_vault.vault.owners`, default the owner's): `lib/ai-vault.ts`,
+  `components/aistudio/Vault.tsx` (`VaultHost`, `PrivateToggle`, `PrivateNote`, `MakePrivate`, `VaultSection`,
+  `StudioGate`). Private images go to the private bucket `ai-private` (signed links, 1 h), are never in the library,
+  site or app. The switch «Private» is in Image studio, ArliAI Image Studio, AI Mini › Images, Venus AI Chat (image
+  mode); «Make private» in the library viewer. Passwords: only salt + sha256 in the table `ai_vault` (RLS without
+  policies = service role only); 8 wrong tries lock for 10 minutes. The owner changes them in Private vault › Vault
+  settings. SQL `supabase/sql/2026-12-17_ai_vault.sql` (applied).
+* **Studio entrance password** (`ai.studio.gate`, default on, switch in Studio › Settings): `StudioGate` asks it once
+  per browser session (sessionStorage `hov.ai.gate`), checked by hov-ai op `gate`.
+* **hov-ai v10** deployed (ops gate, vaultInfo, vaultCheck, vaultList, vaultAdd, vaultPublic, vaultDelete, vaultUpdate,
+  vaultPass, vaultOwners; `private` + `password` on image/upload/saveImage/upscale). Deployed files checked identical
+  to the repo (md5).
+* **Scanners**: the photo goes to the AI at the start of the scanning animation; the first result is what the AI saw
+  (garment described first, also in the wardrobe scan); while waiting a ring with percentage
+  (`components/tools/ScanRing.tsx`) in `tools/Scanner.tsx`, `hovapp/ScanExtras.tsx` (Garment), `hovapp/SelfScannerV2.tsx`.
+* **HOV APP**: credits are now called **Venus Point** in every text (pl/en/it, 111 strings in `messages/*.json`;
+  code and DB names unchanged). **Link to the site**: `app_brand.site` (`lib/app-brand.ts`), component
+  `hovapp/SiteBanner.tsx` → small banner at the top of the profile, banner at the bottom of the home, link «The House
+  of Venus Site» next to the languages; editable in Admin › HOV APP › Design › «Link to the site» (3 switches, texts in
+  3 languages, address, image, back to default).
+* **Fitting room**: opens always on the bare female mannequin in photo view (`hov_app.fitOpen = "photo"`, default); the
+  photograph of the mannequin is shown at once (no 3D figure flashing). Switch in Admin › HOV APP › Fitting room
+  («Always open on the bare mannequin»); off = last look in 3D as before. Male/female choice unchanged.
+* **Rule 11 in CLAUDE.md**: Higgsfield always with the cheap models (`nano_banana_2`, `kling3_0` std 5 s no audio);
+  anything dearer only after the owner's yes.
+
+Not tried by Claude (no password typed): everything behind the staff login. The owner tries, in order:
+1. `/aistudio`: it asks the studio password; then Settings › Look of the studio (3 skins).
+2. Venus AI Chat: a question with Automatic, one with a chosen model, «/» commands, an image, compare.
+3. Private vault: unlock, create a private image from the Image studio (switch «Private»), «Make private» on an old one.
+4. App: scanners (ring + AI description first), Me page (banner and link to the site), fitting room.
+
+Next (asked by the owner on 17/12, not done yet):
+* HOV APP: plan of free / locked / Venus Point / Premium areas, hyper-configurable from the admin; fewer links to the
+  site; tester accounts; deep readings paid. Propose the plan before building.
+* Fitting room: paid try-on of the member's own packshot (2 Venus Point, default off) and research on dressing the
+  mannequin photo with packshots without AI.
+* Studio: replace the remaining emojis with `Icon` in ImageStudio, ArliAiStudio, MediaLibrary, PromptVault,
+  StudioGallery, AiAssistant, AiControl; private switch also for uploads to the library; more upgrades of the sections.
+* New standalone app **ADOStudio AI** (repo `ADOStudio-Ai`, APK, 5 skins, releases from 1.0.0, cheap-models rule in its
+  CLAUDE.md): not started.
+* Older: rotate the NanoGPT key; hov-pay Stripe; Furgonetka labels; cost tags in Settings › Text models. 3D models paused.
