@@ -189,7 +189,7 @@ export function VaultSection() {
       {list && !list.length && <p className="rounded-xl border border-dashed border-black/15 p-6 text-center text-sm opacity-70 dark:border-white/15">{t.empty}</p>}
       {list && <ImageGrid list={list} view={view} selecting={s.on} sel={s.sel} toggle={s.toggle} open={setAt} />}
       {list && (
-        <ImageViewer
+        <ImageViewer<VaultImg>
           list={list} at={at} setAt={setAt}
           onPatch={(img, p) => setList((l) => (l ?? []).map((x) => (x.id === img.id ? { ...x, ...(p as Partial<VaultImg>) } : x)))}
           onRemoved={(img) => setList((l) => (l ?? []).filter((x) => x.id !== img.id))}

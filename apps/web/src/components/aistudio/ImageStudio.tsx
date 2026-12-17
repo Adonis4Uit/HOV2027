@@ -315,7 +315,7 @@ export function ImageStudio({ ai, seed, refUrl }: { ai: AiSettings; seed?: strin
         )}
       </section>
 
-      <ImageViewer
+      <ImageViewer<Out>
         list={out} at={view} setAt={setView}
         onPatch={(img, p) => setOut((l) => l.map((x) => (x.url === img.url ? { ...x, ...(p as Partial<Out>) } : x)))}
         onRemoved={(img) => setOut((l) => l.filter((x) => x.url !== img.url))}

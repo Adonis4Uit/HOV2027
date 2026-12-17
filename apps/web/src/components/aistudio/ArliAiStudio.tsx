@@ -663,7 +663,7 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
         </div>
       </div>
       {!priv && (
-        <ImageViewer
+        <ImageViewer<Out>
           list={out} at={view} setAt={setView}
           onPatch={(img, pt) => setOut((l) => l.map((x) => (x.url === img.url ? { ...x, ...(pt as Partial<Out>) } : x)))}
           onRemoved={(img) => { setOut((l) => l.filter((x) => x.url !== img.url)); if (sel?.url === img.url) setSel(null); }}

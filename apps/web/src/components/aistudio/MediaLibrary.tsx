@@ -90,7 +90,7 @@ function Library({ pick, onPick, onReuse, onRef, source = "studio" }: { pick?: {
     setList((l) => [...out, ...(l ?? [])]);
     if (pick) pick.set([...pick.sel, ...out].slice(-pick.max));
   };
-  const patch = (img: InfoImg, p: Partial<InfoImg>) => setList((l) => l?.map((x) => (keyOf(x) === keyOf(img as LibImg) ? { ...x, ...p } : x)) ?? null);
+  const patch = (img: InfoImg, p: Partial<InfoImg>) => setList((l) => l?.map((x) => (keyOf(x) === keyOf(img as LibImg) ? ({ ...x, ...p } as LibImg) : x)) ?? null);
   const drop = (img: InfoImg) => setList((l) => l?.filter((x) => keyOf(x) !== keyOf(img as LibImg)) ?? null);
   const isSel = (img: LibImg) => !!pick?.sel.some((x) => x.path === img.path);
   const pickToggle = (img: LibImg) => {
@@ -142,7 +142,7 @@ function Library({ pick, onPick, onReuse, onRef, source = "studio" }: { pick?: {
         )}
       </div>
       {!pick && list && (
-        <ImageViewer
+        <ImageViewer<LibImg>
           list={list} at={at} setAt={setAt}
           onPatch={patch} onRemoved={drop} onAdd={(x) => setList((l) => [x as LibImg, ...(l ?? [])])}
           onReuse={onReuse ? (p) => onReuse(p) : undefined} onRef={onRef ? (x) => onRef(x) : undefined}
