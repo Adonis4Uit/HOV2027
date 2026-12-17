@@ -73,7 +73,7 @@ export function AdminCommand({ sections, nav, icons, lang, dark }: { sections: s
     const s = q.trim().toLowerCase();
     const sec: Hit[] = sections
       .filter((x) => !s || `${nav[x] ?? x} ${x}`.toLowerCase().includes(s))
-      .map((x) => ({ kind: "section", title: nav[x] ?? x, href: x === "overview" ? "/admin" : `/admin/${x}`, icon: icons[x] ?? "star" }));
+      .map((x) => ({ kind: "section", title: nav[x] ?? x, href: x === "overview" ? "/admin" : x === "aistudio" ? "/aistudio" : `/admin/${x}`, icon: icons[x] ?? "star" }));
     const site: Hit[] = s ? PUBLIC.filter(([h, n]) => `${n} ${h}`.toLowerCase().includes(s)).map(([h, n]) => ({ kind: "site", title: n, sub: h, href: `/${lang}${h === "/" ? "" : h}`, icon: "external", external: true })) : [];
     return [...sec.slice(0, s ? 8 : 40), ...db, ...site];
   }, [q, db, sections, nav, icons, lang]);

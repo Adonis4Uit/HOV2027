@@ -9,6 +9,8 @@ export type VisionSettings = {
   face: boolean;
   garment: boolean;
   wardrobe: boolean;
+  /** The public site may ask the AI (the /scanner page). Off: only the HOV APP uses it. */
+  site: boolean;
   /** Models tried in order; "arliai:Name" goes to ArliAI, any other name to NanoGPT. */
   models: string[];
   /** Photos per person per 24 h (guests = per network address). */
@@ -30,7 +32,8 @@ export const VISION_DEFAULT: VisionSettings = {
   face: true,
   garment: true,
   wardrobe: true,
-  models: ["google/gemma-4-31b-it", "arliai:Qwen3.8-27B", "qwen/qwen3.7-flash", "google/gemini-3.8-flash"],
+  site: false,
+  models: ["google/gemma-4-31b-it", "arliai:Qwen3.8-27B", "gemini:gemini-flash-latest", "qwen/qwen3.7-flash", "pollinations:openai", "ovh:qwen3-vl-30b-a3b"],
   guestDay: 6,
   userDay: 40,
   minConf: 0.55,
@@ -74,6 +77,7 @@ export function normalizeVision(v: unknown): VisionSettings {
     face: bool(o.face, VISION_DEFAULT.face),
     garment: bool(o.garment, VISION_DEFAULT.garment),
     wardrobe: bool(o.wardrobe, VISION_DEFAULT.wardrobe),
+    site: bool(o.site, VISION_DEFAULT.site),
     models: models.length ? models : VISION_DEFAULT.models,
     guestDay: Math.round(num(o.guestDay, 0, 500, VISION_DEFAULT.guestDay)),
     userDay: Math.round(num(o.userDay, 0, 2000, VISION_DEFAULT.userDay)),

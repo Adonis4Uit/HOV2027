@@ -13,9 +13,10 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { setSetting } from "@/lib/actions/admin";
 import type { AiCall } from "@/lib/ai-admin";
 import { cn } from "@/lib/cn";
-import { askVision, toDataUrl, visionOp } from "@/lib/vision";
+import { askVision, toDataUrl, visionOp, type VisionKind } from "@/lib/vision";
 import { VISION_DEFAULT, VISION_PRESETS, VISION_PRICES, type VisionSettings } from "@/lib/vision-settings";
 import type { AiSettings } from "@/lib/ai-settings";
+import { ModelChip } from "@/components/aistudio/ModelChip";
 import { AiChat, AiProvidersList, AiStudio, AiTextSettings } from "./AiAssistant";
 import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card, inputClass, labelClass, textareaClass } from "./ui";
@@ -40,6 +41,8 @@ const TXT = {
     limits: { guestDay: "Photos per day for a guest", userDay: "Photos per day for a signed-in member", minConf: "Face scan: minimum confidence (0–1)", minConfHelp: "Below this the phone's reading is kept and the member sees that the photo was not clear enough.", dayBudget: "Daily spending cap (USD, 0 = none)", dayBudgetHelp: "When the photos of the last 24 hours cost more than this, the scans use only the phone until the next day.", timeout: "Seconds per model before the next one", staffNote: "Staff accounts ignore limits and switches (for the tests)." },
     calc: "Cost calculator", photosDay: "photos a day", perMonth: "≈ per month with the first model", tokensNote: "A photo is about 1,500 tokens in and 300 out.",
     brief: { lead: "The AI receives a fixed brief (answer only in JSON, colours of the piece and not of the background, no guessing who a person is). Here you can add your own instructions per tool, e.g. the house style or words to use.", garment: "Extra instructions for garments (garment check and wardrobe)", face: "Extra instructions for the face scan", ph: "e.g. Use the vocabulary of vintage fashion; mention if the piece looks 70s or 80s.", fixed: "What the brief already says" , fixedGarment: "Look at ONE piece; give type, category, 1–4 colours with hex and share, pattern, material, style, era, fit, visible details, 3 pairing ideas, a care tip and a two-sentence summary, in the member's language. If there is no garment, say so.", fixedFace: "Only colours and face shape: never who the person is, age or ethnicity. Correct the light like a colour analyst; give skin, hair, eye colours, undertone, contrast, season, nuance, face shape, confidence and two sentences of advice." },
+    labX: { kinds: { garment: "Garment (colours, fabric, era)", face: "Face scan (colours and season)", outfit: "Full outfit → Venus sign and look", venus: "One piece → Venus signs, title and description", ask: "Free question about the photo" }, question: "Your question about the photo", questionPh: "e.g. Which Venus sign would love this dress, and how would you style it for a dinner?", models: "Models to try", saved: "Saved order", all: "Choose models (compare up to 6 side by side)", filter: "Search among all the models", compare: "Compare", picked: "chosen", clear: "Clear", venus: "Venus signs", look: "Look", answer: "Answer", none: "Choose one or more models, or leave empty for the saved order." },
+    siteName: "Public site (the /scanner page)", siteHelp: "Off (default): only the HOV APP asks the AI; the scanner of the public site reads the photo only on the phone.",
     lab: { lead: "Try a photo with the saved settings or with one model only. Staff tests ignore the switches and the limits; they are logged like the others.", kind: "What to read", photo: "Choose a photo", lang: "Answer language", onlyModel: "Only this model (empty = the saved order)", run: "Read the photo", running: "Reading…", result: "Answer", raw: "What the AI wrote", failed: "No answer", tried: "Tried" },
     logFilter: { all: "All", ok: "Answered", fail: "Problems" }, exportCsv: "Export CSV", showing: "Showing", of: "of",
     guide: [
@@ -70,6 +73,8 @@ const TXT = {
     limits: { guestDay: "Foto al giorno per un ospite", userDay: "Foto al giorno per un iscritto", minConf: "Scansione del viso: fiducia minima (0–1)", minConfHelp: "Sotto questo valore resta la lettura del telefono e l'utente vede che la foto non era abbastanza chiara.", dayBudget: "Tetto di spesa giornaliero (USD, 0 = nessuno)", dayBudgetHelp: "Quando le foto delle ultime 24 ore costano più di così, le scansioni usano solo il telefono fino al giorno dopo.", timeout: "Secondi per modello prima di passare al successivo", staffNote: "Gli account dello staff ignorano limiti e interruttori (per le prove)." },
     calc: "Calcolatore dei costi", photosDay: "foto al giorno", perMonth: "≈ al mese con il primo modello", tokensNote: "Una foto vale circa 1.500 token in entrata e 300 in uscita.",
     brief: { lead: "L'IA riceve istruzioni fisse (rispondere solo in JSON, colori del capo e non dello sfondo, non indovinare chi è una persona). Qui puoi aggiungere istruzioni tue per ogni strumento, per esempio lo stile della casa o le parole da usare.", garment: "Istruzioni in più per i capi (prova del capo e guardaroba)", face: "Istruzioni in più per la scansione del viso", ph: "es. Usa il lessico della moda vintage; di' se il capo sembra anni '70 o '80.", fixed: "Cosa dicono già le istruzioni", fixedGarment: "Guarda UN capo; dai tipo, categoria, 1–4 colori con hex e percentuale, fantasia, materiale, stile, epoca, vestibilità, dettagli visibili, 3 idee di abbinamento, un consiglio di cura e un riassunto di due frasi, nella lingua dell'utente. Se non c'è un capo, dillo.", fixedFace: "Solo colori e forma del viso: mai chi è la persona, età o etnia. Correggi la luce come un'armocromista; dai colori di pelle, capelli e occhi, sottotono, contrasto, stagione, sfumatura, forma del viso, fiducia e due frasi di consiglio." },
+    labX: { kinds: { garment: "Capo (colori, tessuto, epoca)", face: "Scansione del viso (colori e stagione)", outfit: "Outfit completo → segno di Venere e look", venus: "Un capo → segni di Venere, titolo e descrizione", ask: "Domanda libera sulla foto" }, question: "La tua domanda sulla foto", questionPh: "es. A quale segno di Venere piacerebbe questo abito, e come lo abbineresti per una cena?", models: "Modelli da provare", saved: "Ordine salvato", all: "Scegli i modelli (confronta fino a 6 affiancati)", filter: "Cerca tra tutti i modelli", compare: "Confronta", picked: "scelti", clear: "Svuota", venus: "Segni di Venere", look: "Look", answer: "Risposta", none: "Scegli uno o più modelli, oppure lascia vuoto per l'ordine salvato." },
+    siteName: "Sito pubblico (la pagina /scanner)", siteHelp: "Spento (predefinito): solo la HOV APP usa l'IA; lo scanner del sito pubblico legge la foto solo sul telefono.",
     lab: { lead: "Prova una foto con le impostazioni salvate o con un solo modello. Le prove dello staff ignorano interruttori e limiti; finiscono nel registro come le altre.", kind: "Cosa leggere", photo: "Scegli una foto", lang: "Lingua della risposta", onlyModel: "Solo questo modello (vuoto = l'ordine salvato)", run: "Leggi la foto", running: "Leggo…", result: "Risposta", raw: "Cosa ha scritto l'IA", failed: "Nessuna risposta", tried: "Provati" },
     logFilter: { all: "Tutti", ok: "Con risposta", fail: "Problemi" }, exportCsv: "Esporta CSV", showing: "Mostrati", of: "di",
     guide: [
@@ -100,6 +105,8 @@ const TXT = {
     limits: { guestDay: "Zdjęć dziennie dla gościa", userDay: "Zdjęć dziennie dla zalogowanego", minConf: "Skan twarzy: minimalna pewność (0–1)", minConfHelp: "Poniżej zostaje odczyt telefonu, a użytkownik widzi, że zdjęcie nie było dość wyraźne.", dayBudget: "Dzienny limit wydatków (USD, 0 = brak)", dayBudgetHelp: "Gdy zdjęcia z ostatnich 24 godzin kosztują więcej, skany używają tylko telefonu do następnego dnia.", timeout: "Sekund na model przed przejściem do następnego", staffNote: "Konta zespołu ignorują limity i przełączniki (do testów)." },
     calc: "Kalkulator kosztów", photosDay: "zdjęć dziennie", perMonth: "≈ miesięcznie z pierwszym modelem", tokensNote: "Zdjęcie to około 1500 tokenów na wejściu i 300 na wyjściu.",
     brief: { lead: "AI dostaje stałe instrukcje (odpowiadaj tylko w JSON, kolory ubrania, a nie tła, nie zgaduj, kim jest osoba). Tu możesz dodać własne instrukcje dla każdego narzędzia, np. styl domu lub słowa do użycia.", garment: "Dodatkowe instrukcje dla ubrań (sprawdzenie ubrania i garderoba)", face: "Dodatkowe instrukcje dla skanu twarzy", ph: "np. Używaj słownictwa mody vintage; powiedz, czy rzecz wygląda na lata 70. lub 80.", fixed: "Co już mówią instrukcje", fixedGarment: "Patrz na JEDNĄ rzecz; podaj typ, kategorię, 1–4 kolory z hex i udziałem, wzór, materiał, styl, epokę, krój, widoczne detale, 3 pomysły na zestawienie, radę pielęgnacyjną i podsumowanie w dwóch zdaniach, w języku użytkownika. Jeśli nie ma ubrania, powiedz to.", fixedFace: "Tylko kolory i kształt twarzy: nigdy kim jest osoba, wiek czy pochodzenie. Skoryguj światło jak analityk kolorystyczny; podaj kolor skóry, włosów i oczu, podton, kontrast, porę roku, odcień, kształt twarzy, pewność i dwa zdania porady." },
+    labX: { kinds: { garment: "Ubranie (kolory, tkanina, epoka)", face: "Skan twarzy (kolory i pora roku)", outfit: "Cały strój → znak Wenus i styl", venus: "Jedna rzecz → znaki Wenus, tytuł i opis", ask: "Dowolne pytanie o zdjęcie" }, question: "Twoje pytanie o zdjęcie", questionPh: "np. Któremu znakowi Wenus spodobałaby się ta sukienka i jak ją zestawić na kolację?", models: "Modele do sprawdzenia", saved: "Zapisana kolejność", all: "Wybierz modele (porównaj do 6 obok siebie)", filter: "Szukaj wśród wszystkich modeli", compare: "Porównaj", picked: "wybrane", clear: "Wyczyść", venus: "Znaki Wenus", look: "Styl", answer: "Odpowiedź", none: "Wybierz jeden lub więcej modeli albo zostaw puste dla zapisanej kolejności." },
+    siteName: "Strona publiczna (strona /scanner)", siteHelp: "Wyłączone (domyślnie): tylko HOV APP korzysta z AI; skaner strony publicznej czyta zdjęcie tylko w telefonie.",
     lab: { lead: "Sprawdź zdjęcie z zapisanymi ustawieniami lub tylko jednym modelem. Testy zespołu ignorują przełączniki i limity; trafiają do dziennika jak inne.", kind: "Co odczytać", photo: "Wybierz zdjęcie", lang: "Język odpowiedzi", onlyModel: "Tylko ten model (puste = zapisana kolejność)", run: "Odczytaj zdjęcie", running: "Odczytuję…", result: "Odpowiedź", raw: "Co napisało AI", failed: "Brak odpowiedzi", tried: "Próbowane" },
     logFilter: { all: "Wszystkie", ok: "Z odpowiedzią", fail: "Problemy" }, exportCsv: "Eksport CSV", showing: "Pokazano", of: "z",
     guide: [
@@ -123,7 +130,7 @@ const TOOL_HREF: Record<(typeof TOOLS)[number], string> = { face: "/hovapp/scann
 /** USD for one photo with this model (≈1500 tokens in, 300 out); null when the price is not known. */
 const perPhoto = (m: string) => {
   const p = VISION_PRICES[m];
-  return p ? (1500 * p[0] + 300 * p[1]) / 1e6 : m.startsWith("arliai:") ? 0 : null;
+  return p ? (1500 * p[0] + 300 * p[1]) / 1e6 : /^(arliai|gemini|pollinations|ovh|llm7|kilo):/.test(m) ? 0 : null;
 };
 const usd = (v: number) => (v === 0 ? "$0" : v < 0.01 ? `$${v.toFixed(4)}` : `$${v.toFixed(2)}`);
 
@@ -151,8 +158,8 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
   );
 }
 
-type Status = { ok: boolean; keys?: { nanogpt: boolean; arliaiText: boolean; arliaiImage: boolean }; spent24h?: number; calls24h?: number };
-type Catalogue = { nano: { ok: boolean; error: string; models: string[] }; arliai: { ok: boolean; error: string; models: string[] } };
+type Status = { ok: boolean; keys?: { nanogpt: boolean; arliaiText: boolean; arliaiImage: boolean; gemini?: number; openrouter?: boolean; pollinations?: boolean; llm7?: boolean }; spent24h?: number; calls24h?: number };
+type Catalogue = Record<string, { ok: boolean; error: string; models: string[] }>;
 
 export function AiManager({ initial, aiInitial, calls, startTab }: { initial: VisionSettings; aiInitial: AiSettings; calls: AiCall[]; startTab?: string }) {
   const locale = useLocale();
@@ -215,16 +222,22 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
   const loadCat = () => { setCatBusy(true); void visionOp<Catalogue>("models").then((c) => { setCat(c); setCatBusy(false); }); };
   const addModel = (m: string) => { const x = m.trim(); if (!x || v.models.includes(x)) return; set("models", [...v.models, x].slice(0, 6)); };
   const move = (i: number, d: -1 | 1) => { const l = [...v.models]; const j = i + d; if (j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j]!, l[i]!]; set("models", l); };
+  useEffect(() => { if ((tab === "models" || tab === "lab") && !cat && !catBusy) loadCat(); }, [tab]); // eslint-disable-line react-hooks/exhaustive-deps
   const catList = useMemo(() => {
     if (!cat) return [];
-    const all = [...(cat.nano?.models ?? []).map((m) => m), ...(cat.arliai?.models ?? []).map((m) => `arliai:${m}`)];
+    const all = Object.values(cat).flatMap((c) => (c && typeof c === "object" && Array.isArray(c.models) ? c.models : []));
     const s = q.trim().toLowerCase();
-    return all.filter((m) => !s || m.toLowerCase().includes(s)).slice(0, 120);
+    return all.filter((m) => !s || m.toLowerCase().includes(s)).slice(0, 400);
   }, [cat, q]);
 
   // Test lab.
-  const [lab, setLab] = useState<{ kind: "garment" | "face"; lang: string; model: string; img: string }>({ kind: "garment", lang: locale, model: "", img: "" });
-  const [labOut, setLabOut] = useState<Awaited<ReturnType<typeof askVision>> | null>(null);
+  const [lab, setLab] = useState<{ kind: VisionKind; lang: string; model: string; img: string; question: string; pick: string[]; q: string }>({ kind: "garment", lang: locale, model: "", img: "", question: "", pick: [], q: "" });
+  const [labOut, setLabOut] = useState<Awaited<ReturnType<typeof askVision<Record<string, unknown>>>> | null>(null);
+  const [labMany, setLabMany] = useState<{ model: string; r: Awaited<ReturnType<typeof askVision<Record<string, unknown>>>> | null }[]>([]);
+  const allModels = useMemo(() => {
+    if (!cat) return [] as string[];
+    return [...new Set(Object.values(cat).flatMap((c) => (c && typeof c === "object" && Array.isArray(c.models) ? c.models : [])))];
+  }, [cat]);
   const [labBusy, setLabBusy] = useState(false);
   const pick = (f?: File) => {
     if (!f) return;
@@ -236,9 +249,18 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
     if (!lab.img) return;
     setLabBusy(true);
     setLabOut(null);
-    setLabOut(await askVision(lab.kind, lab.img, lab.lang, { model: lab.model || undefined, timeoutMs: 120_000 }));
+    setLabMany([]);
+    const opts = (model?: string) => ({ model, timeoutMs: 150_000, question: lab.question });
+    if (lab.pick.length > 1) {
+      setLabMany(lab.pick.map((model) => ({ model, r: null })));
+      await Promise.all(lab.pick.map(async (model) => {
+        const r = await askVision<Record<string, unknown>>(lab.kind, lab.img, lab.lang, opts(model));
+        setLabMany((l) => l.map((x) => (x.model === model ? { model, r } : x)));
+      }));
+    } else setLabOut(await askVision<Record<string, unknown>>(lab.kind, lab.img, lab.lang, opts(lab.pick[0] || lab.model || undefined)));
     setLabBusy(false);
   };
+
 
   // Log.
   const [lf, setLf] = useState<"all" | "ok" | "fail">("all");
@@ -314,16 +336,16 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
           <div className="grid gap-6 lg:grid-cols-2">
             <Card title={t.byModel}>
               {group("model").length ? (
-                <table className="w-full text-sm"><tbody>
+                <ul className="divide-y divide-black/[0.05] text-sm dark:divide-white/10">
                   {group("model").map((r) => (
-                    <tr key={r.k} className="border-b border-black/[0.05] last:border-0 dark:border-white/10">
-                      <td className="max-w-0 truncate py-2 pr-3 font-mono text-xs">{r.k}</td>
-                      <td className="py-2 pr-3 text-right whitespace-nowrap">{r.n}</td>
-                      <td className="py-2 pr-3 text-right whitespace-nowrap">{r.rate}%</td>
-                      <td className="py-2 text-right whitespace-nowrap">{usd(r.cost)}</td>
-                    </tr>
+                    <li key={r.k} className="py-2.5">
+                      <ModelChip id={r.k} />
+                      <p className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-black/55 dark:text-white/55">
+                        <span>{r.n} {t.calls}</span><span>{r.rate}% {t.success}</span><span>{r.ms ? `${r.ms} s` : ""}</span><span>{usd(r.cost)}</span>
+                      </p>
+                    </li>
                   ))}
-                </tbody></table>
+                </ul>
               ) : <p className="text-sm text-black/45 dark:text-white/45">{t.none}</p>}
             </Card>
             <Card title={t.byTool}>
@@ -345,7 +367,7 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
                 {errors.map((c) => (
                   <li key={c.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <span className="text-xs text-black/45 dark:text-white/45">{when(c.at)}</span>
-                    <span className="font-mono text-xs">{c.model}</span>
+                    {c.model ? <ModelChip id={c.model} className="min-w-0" /> : null}
                     <span className="min-w-0 break-words text-red-700 dark:text-red-300">{c.error}</span>
                   </li>
                 ))}
@@ -370,6 +392,10 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
               {keyRow("NANOGPT_API_KEY", status ? status.keys?.nanogpt ?? false : undefined)}
               {keyRow("ARLIAI_API_KEY_TEXT", status ? status.keys?.arliaiText ?? false : undefined)}
               {keyRow("ARLIAI_API_KEY_IMAGE", status ? status.keys?.arliaiImage ?? false : undefined)}
+              {keyRow(`GEMINI_API_KEY…${status?.keys?.gemini ? ` (${status.keys.gemini})` : ""}`, status ? !!status.keys?.gemini : undefined)}
+              {keyRow("OPENROUTER_API_KEY", status ? status.keys?.openrouter ?? false : undefined)}
+              {keyRow("POLLINATIONS_API", status ? status.keys?.pollinations ?? false : undefined)}
+              {keyRow("INWORLD_AI_LLM7_API", status ? status.keys?.llm7 ?? false : undefined)}
             </ul>
             <p className="mt-4 text-xs text-black/50 dark:text-white/50">{t.keysHelp}</p>
             <div className="mt-4 flex flex-wrap gap-3">
@@ -399,8 +425,8 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
                 return (
                   <li key={m} className="flex flex-wrap items-center gap-2 rounded-md border border-black/[0.06] px-3 py-2 dark:border-white/10">
                     <span className="w-5 shrink-0 font-mono text-xs text-black/45 dark:text-white/45">{i + 1}</span>
-                    <span className="min-w-0 flex-1 basis-48 break-all font-mono text-xs">{m}</span>
-                    <span className="shrink-0 text-[11px] text-black/50 dark:text-white/50">{m.startsWith("arliai:") ? "ArliAI · $0" : pp === null ? t.unknownPrice : `${usd(pp)} ${t.estimate}`}</span>
+                    <ModelChip id={m} className="min-w-0 flex-1 basis-48" />
+                    <span className="shrink-0 text-[11px] text-black/50 dark:text-white/50">{pp === 0 ? `${m.split(":")[0]} · $0` : pp === null ? t.unknownPrice : `${usd(pp)} ${t.estimate}`}</span>
                     <span className="flex shrink-0 gap-1">
                       <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="h-8 rounded border border-black/10 px-2 text-xs disabled:opacity-30 dark:border-white/15">{t.up}</button>
                       <button type="button" onClick={() => move(i, 1)} disabled={i === v.models.length - 1} className="h-8 rounded border border-black/10 px-2 text-xs disabled:opacity-30 dark:border-white/15">{t.down}</button>
@@ -430,15 +456,15 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
             {cat && (
               <>
                 <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.search} className={cn(inputClass, "mt-4")} />
-                <p className="mt-2 text-xs text-black/45 dark:text-white/45">NanoGPT: {cat.nano?.models?.length ?? 0} · ArliAI: {cat.arliai?.models?.length ?? 0}</p>
+                <p className="mt-2 text-xs text-black/45 dark:text-white/45">{Object.entries(cat).filter(([, c]) => c && typeof c === "object" && Array.isArray(c.models)).map(([k, c]) => `${k}: ${c.models.length}`).join(" · ")}</p>
                 <ul className="mt-3 max-h-96 space-y-1 overflow-y-auto">
                   {catList.map((m) => {
                     const p = VISION_PRICES[m];
                     return (
                       <li key={m} className="flex items-center justify-between gap-3 rounded px-2 py-1.5 hover:bg-black/[0.03] dark:hover:bg-white/5">
-                        <span className="min-w-0 break-all font-mono text-xs">{m}</span>
+                        <ModelChip id={m} className="min-w-0" />
                         <span className="flex shrink-0 items-center gap-2">
-                          <span className="hidden text-[11px] text-black/45 sm:inline dark:text-white/45">{m.startsWith("arliai:") ? "ArliAI" : p ? `$${p[0]}/$${p[1]} ${t.perM}` : ""}</span>
+                          <span className="hidden text-[11px] text-black/45 sm:inline dark:text-white/45">{m.includes(":") ? m.split(":")[0] : p ? `$${p[0]}/$${p[1]} ${t.perM}` : ""}</span>
                           <button type="button" onClick={() => addModel(m)} disabled={v.models.includes(m) || v.models.length >= 6} className="h-7 rounded border border-black/10 px-2 text-xs disabled:opacity-30 dark:border-white/15">{t.add}</button>
                         </span>
                       </li>
@@ -455,6 +481,9 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
         <>
           <Card action={saveBar}>
             <Switch on={v.on} onChange={(x) => set("on", x)} label={t.master} help={t.masterHelp} />
+          </Card>
+          <Card>
+            <Switch on={v.site} onChange={(x) => set("site", x)} label={t.siteName} help={t.siteHelp} />
           </Card>
           {TOOLS.map((k) => (
             <Card key={k}>
@@ -523,9 +552,8 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
           <div className="grid gap-4 md:grid-cols-2">
             <label className="block">
               <span className={labelClass}>{t.lab.kind}</span>
-              <select value={lab.kind} onChange={(e) => setLab({ ...lab, kind: e.target.value as "garment" | "face" })} className={inputClass}>
-                <option value="garment">{t.toolNames.garment}</option>
-                <option value="face">{t.toolNames.face}</option>
+              <select value={lab.kind} onChange={(e) => setLab({ ...lab, kind: e.target.value as VisionKind })} className={inputClass}>
+                {(Object.keys(t.labX.kinds) as VisionKind[]).map((k) => <option key={k} value={k}>{t.labX.kinds[k]}</option>)}
               </select>
             </label>
             <label className="block">
@@ -534,17 +562,42 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
                 <option value="pl">Polski</option><option value="en">English</option><option value="it">Italiano</option>
               </select>
             </label>
-            <label className="block md:col-span-2">
-              <span className={labelClass}>{t.lab.onlyModel}</span>
-              <input list="ai-lab-models" value={lab.model} onChange={(e) => setLab({ ...lab, model: e.target.value })} placeholder={v.models.join(" → ")} className={inputClass} />
-              <datalist id="ai-lab-models">{[...new Set([...v.models, ...Object.keys(VISION_PRICES), ...catList])].map((m) => <option key={m} value={m} />)}</datalist>
-            </label>
+            {lab.kind === "ask" && (
+              <label className="block md:col-span-2">
+                <span className={labelClass}>{t.labX.question}</span>
+                <textarea rows={3} value={lab.question} onChange={(e) => setLab({ ...lab, question: e.target.value })} placeholder={t.labX.questionPh} className={textareaClass} />
+              </label>
+            )}
+          </div>
+          <div className="mt-5 rounded-lg border border-black/[0.06] p-3 dark:border-white/10">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className={cn(labelClass, "mb-0")}>{t.labX.all}</p>
+              <span className="text-[11px] text-black/50 dark:text-white/50">{lab.pick.length ? `${lab.pick.length} ${t.labX.picked}` : t.labX.saved} {lab.pick.length > 0 && <button type="button" onClick={() => setLab({ ...lab, pick: [] })} className="ms-2 underline">{t.labX.clear}</button>}</span>
+            </div>
+            {lab.pick.length > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{lab.pick.map((m) => <button key={m} type="button" onClick={() => setLab({ ...lab, pick: lab.pick.filter((x) => x !== m) })} className="flex max-w-full items-center gap-1 rounded-full border border-[#B08D57] bg-[#B08D57]/10 px-2 py-1"><ModelChip id={m} compact /><span className="text-xs">×</span></button>)}</div>}
+            <input value={lab.q} onChange={(e) => setLab({ ...lab, q: e.target.value })} placeholder={`${t.labX.filter}${allModels.length ? ` (${allModels.length})` : ""}`} className={cn(inputClass, "mt-3")} />
+            {catBusy && <p className="mt-2 text-xs opacity-60">{t.loading}</p>}
+            <ul className="mt-2 max-h-64 space-y-0.5 overflow-y-auto">
+              {[...new Set([...v.models, ...allModels])].filter((m) => !lab.q.trim() || m.toLowerCase().includes(lab.q.trim().toLowerCase())).slice(0, 300).map((m) => {
+                const on = lab.pick.includes(m);
+                return (
+                  <li key={m}>
+                    <button type="button" onClick={() => setLab({ ...lab, pick: on ? lab.pick.filter((x) => x !== m) : [...lab.pick, m].slice(0, 6) })} className={cn("flex w-full min-w-0 items-center gap-2 rounded px-2 py-1.5 text-left", on ? "bg-[#B08D57]/15" : "hover:bg-black/[0.04] dark:hover:bg-white/5")}>
+                      <span className={cn("flex h-4 w-4 shrink-0 items-center justify-center rounded border text-[10px]", on ? "border-[#B08D57] bg-[#B08D57] text-white" : "border-black/20 dark:border-white/25")}>{on ? "✓" : ""}</span>
+                      <ModelChip id={m} className="min-w-0 flex-1" />
+                      {v.models.includes(m) && <span className="shrink-0 text-[10px] text-[#B08D57]">#{v.models.indexOf(m) + 1}</span>}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-2 text-[11px] text-black/45 dark:text-white/45">{t.labX.none}</p>
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <label className={cn(btnGhost, "cursor-pointer")}>
               <input type="file" accept="image/*" className="sr-only" onChange={(e) => pick(e.target.files?.[0])} />{t.lab.photo}
             </label>
-            <button type="button" onClick={() => void runLab()} disabled={!lab.img || labBusy} className={btnPrimary}>{labBusy ? t.lab.running : t.lab.run}</button>
+            <button type="button" onClick={() => void runLab()} disabled={!lab.img || labBusy || (lab.kind === "ask" && !lab.question.trim())} className={btnPrimary}>{labBusy ? t.lab.running : lab.pick.length > 1 ? `${t.labX.compare} (${lab.pick.length})` : t.lab.run}</button>
           </div>
           {lab.img && <img src={lab.img} alt="" className="mt-5 max-h-64 rounded-lg border border-black/10 object-contain dark:border-white/15" />}
           {labOut && (
@@ -558,7 +611,8 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
                   {"skin_hex" in labOut.data && (
                     <div className="flex flex-wrap gap-2">{(["skin_hex", "hair_hex", "eyes_hex"] as const).map((k) => { const h = (labOut.data as Record<string, unknown>)[k] as string | null; return h ? <span key={k} className="inline-flex items-center gap-1.5 rounded-full border border-black/10 px-2 py-1 text-xs dark:border-white/15"><span className="h-4 w-4 rounded-full ring-1 ring-black/10" style={{ background: h }} />{k.replace("_hex", "")} {h}</span> : null; })}</div>
                   )}
-                  <pre className="max-h-96 overflow-auto rounded-lg bg-black/[0.04] p-4 text-xs leading-relaxed whitespace-pre-wrap dark:bg-white/5">{JSON.stringify(labOut.data, null, 2)}</pre>
+                  <LabView data={labOut.data} t={t} />
+                  <details className="text-xs"><summary className="cursor-pointer text-black/55 dark:text-white/55">JSON</summary><pre className="mt-2 max-h-96 overflow-auto rounded-lg bg-black/[0.04] p-4 leading-relaxed whitespace-pre-wrap dark:bg-white/5">{JSON.stringify(labOut.data, null, 2)}</pre></details>
                   {labOut.raw && <details className="text-xs"><summary className="cursor-pointer text-black/55 dark:text-white/55">{t.lab.raw}</summary><pre className="mt-2 max-h-72 overflow-auto rounded-lg bg-black/[0.04] p-3 whitespace-pre-wrap dark:bg-white/5">{labOut.raw}</pre></details>}
                 </>
               ) : (
@@ -567,6 +621,21 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
                   {labOut.tried && <ul className="space-y-1 text-xs text-black/55 dark:text-white/55">{labOut.tried.map((x) => <li key={x} className="break-words">{t.lab.tried}: {x}</li>)}</ul>}
                 </>
               )}
+            </div>
+          )}
+          {labMany.length > 0 && (
+            <div className="mt-6 grid gap-3 lg:grid-cols-2">
+              {labMany.map(({ model, r }) => (
+                <div key={model} className="min-w-0 rounded-lg border border-black/[0.08] p-3 dark:border-white/10">
+                  <ModelChip id={model} />
+                  {!r ? <p className="mt-3 text-sm text-[#B08D57]">{t.lab.running}</p> : r.ok ? (
+                    <div className="mt-2 space-y-2">
+                      <p className="text-[11px] text-black/50 dark:text-white/50">{r.ms ? `${(r.ms / 1000).toFixed(1)} s` : ""} · {r.tokensIn ?? "?"}/{r.tokensOut ?? "?"} {t.tokens} · {r.cost != null ? usd(r.cost) : "—"}</p>
+                      <LabView data={r.data} t={t} />
+                    </div>
+                  ) : <p className="mt-2 text-sm break-words text-red-700 dark:text-red-300">{t.lab.failed}: {r.error} {r.tried?.join(" · ")}</p>}
+                </div>
+              ))}
             </div>
           )}
         </Card>
@@ -596,7 +665,7 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
                   <tr key={c.id} className="border-t border-black/[0.05] align-top dark:border-white/10">
                     <td className="py-2 pr-3 whitespace-nowrap">{when(c.at)}</td>
                     <td className="py-2 pr-3 whitespace-nowrap">{c.kind}</td>
-                    <td className="max-w-[16rem] truncate py-2 pr-3 font-mono text-xs">{c.model}</td>
+                    <td className="min-w-[13rem] py-2 pr-3">{c.model ? <ModelChip id={c.model} /> : "—"}</td>
                     <td className="py-2 pr-3 whitespace-nowrap">{c.who.startsWith("u:") ? t.member : t.guest}</td>
                     <td className="py-2 pr-3 text-right whitespace-nowrap">{c.ms ? `${(c.ms / 1000).toFixed(1)} s` : "—"}</td>
                     <td className="py-2 pr-3 text-right whitespace-nowrap">{c.tokens_in ?? "—"}/{c.tokens_out ?? "—"}</td>
@@ -625,6 +694,30 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
           </Card>
         </>
       )}
+    </div>
+  );
+}
+
+/** Readable view of a test answer: colours, Venus signs, look, free answer. */
+function LabView({ data, t }: { data: Record<string, unknown>; t: (typeof TXT)["en"] }) {
+  const d = data as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  const cols: { hex: string; name?: string; share?: number }[] = Array.isArray(d.colors) ? d.colors.filter((c: unknown) => c && typeof c === "object") : Array.isArray(d.palette) ? d.palette : [];
+  return (
+    <div className="space-y-2 text-sm">
+      {typeof d.answer === "string" && <div className="rounded-lg bg-black/[0.03] p-3 whitespace-pre-wrap dark:bg-white/5">{d.answer}</div>}
+      {(d.title || d.look || d.type) && <p><b>{String(d.title ?? d.look ?? d.type)}</b>{d.era ? ` · ${String(d.era)}` : ""}{d.style ? ` · ${String(d.style)}` : ""}</p>}
+      {cols.length > 0 && <div className="flex flex-wrap gap-1.5">{cols.map((c, i) => <span key={i} className="inline-flex items-center gap-1.5 rounded-full border border-black/10 px-2 py-0.5 text-xs dark:border-white/15"><span className="h-3.5 w-3.5 rounded-full ring-1 ring-black/10" style={{ background: c.hex }} />{c.name ?? c.hex}{typeof c.share === "number" ? ` ${Math.round(c.share * 100)}%` : ""}</span>)}</div>}
+      {(["skin_hex", "hair_hex", "eyes_hex"] as const).some((k) => d[k]) && <div className="flex flex-wrap gap-1.5">{(["skin_hex", "hair_hex", "eyes_hex"] as const).map((k) => d[k] ? <span key={k} className="inline-flex items-center gap-1.5 rounded-full border border-black/10 px-2 py-0.5 text-xs dark:border-white/15"><span className="h-3.5 w-3.5 rounded-full" style={{ background: d[k] }} />{k.replace("_hex", "")}</span> : null)}{d.season && <span className="text-xs">· {String(d.season)} {String(d.nuance ?? "")} · {Math.round((Number(d.confidence) || 0) * 100)}%</span>}</div>}
+      {Array.isArray(d.venus) && d.venus.length > 0 && (
+        <div>
+          <p className="text-[11px] tracking-[0.12em] text-black/45 uppercase dark:text-white/45">{t.labX.venus}</p>
+          <ul className="mt-1 space-y-1">{d.venus.map((x: { sign?: string; score?: number; why?: string }, i: number) => <li key={i} className="flex gap-2"><span className="w-24 shrink-0 font-medium capitalize">♀ {x.sign}</span><span className="w-10 shrink-0 text-xs text-[#B08D57]">{Math.round((Number(x.score) || 0) * 100)}%</span><span className="min-w-0 text-xs text-black/60 dark:text-white/60">{x.why}</span></li>)}</ul>
+        </div>
+      )}
+      {typeof d.description === "string" && <p className="text-xs text-black/65 dark:text-white/65">{d.description}</p>}
+      {typeof d.summary === "string" && <p className="text-xs text-black/65 dark:text-white/65">{d.summary}</p>}
+      {Array.isArray(d.works) && <p className="text-xs">✓ {d.works.join(" · ")}</p>}
+      {Array.isArray(d.change) && <p className="text-xs">↻ {d.change.join(" · ")}</p>}
     </div>
   );
 }

@@ -2,9 +2,9 @@
  * Text AI settings (site_settings key `ai`), used by Admin › AI › Assistant and text studio and by the Supabase
  * Edge Function `hov-ai` (which keeps its own copy of these defaults: change both together).
  */
-export const AI_TASKS = ["agent", "write", "translate", "summary"] as const;
+export const AI_TASKS = ["agent", "write", "translate", "summary", "vision", "uncensored", "image"] as const;
 export type AiTask = (typeof AI_TASKS)[number];
-export const AI_TOOLS = ["stats", "orders", "products", "members", "readings", "app", "ai"] as const;
+export const AI_TOOLS = ["stats", "orders", "products", "catalog", "members", "readings", "app", "ai", "wiki"] as const;
 export type AiToolKey = (typeof AI_TOOLS)[number];
 
 export type AiSettings = {
@@ -16,6 +16,10 @@ export type AiSettings = {
   temperature: number;
   maxTokens: number;
   timeout: number;
+  /** Default size of created images, "WxH". */
+  imageSize: string;
+  /** Style added to every image prompt (house look). */
+  imageStyle: string;
   /** What the assistant may read. */
   tools: Record<AiToolKey, boolean>;
 };
@@ -23,29 +27,50 @@ export type AiSettings = {
 export const AI_DEFAULT: AiSettings = {
   on: true,
   models: {
-    agent: ["ovh:DeepSeek-V4.1-Flash-1017", "nano:deepseek/deepseek-v4.1-flash", "arliai:Qwen3.8-27B", "ovh:Meta-Llama-3_3-70B-Instruct"],
-    write: ["ovh:DeepSeek-V4.1-Flash-1017", "arliai:Qwen3.8-27B", "nano:google/gemma-4-31b-it"],
-    translate: ["ovh:Meta-Llama-3_3-70B-Instruct", "ovh:DeepSeek-V4.1-Flash-1017", "arliai:Qwen3.8-27B"],
-    summary: ["ovh:DeepSeek-V4.1-Flash-1017", "ovh:Meta-Llama-3_3-70B-Instruct", "arliai:Qwen3.8-27B"],
+    agent: ["ovh:DeepSeek-V4.1-Flash-1017", "gemini:gemini-flash-latest", "pollinations:deepseek/deepseek-v4.1-flash-1017", "nano:deepseek/deepseek-v4.1-flash", "arliai:Qwen3.8-27B", "ovh:Meta-Llama-3_3-70B-Instruct"],
+    write: ["gemini:gemini-flash-latest", "ovh:DeepSeek-V4.1-Flash-1017", "pollinations:mistralai/mistral-large-4", "arliai:Qwen3.8-27B", "nano:google/gemma-4-31b-it"],
+    translate: ["ovh:Meta-Llama-3_3-70B-Instruct", "gemini:gemini-flash-latest", "ovh:DeepSeek-V4.1-Flash-1017", "arliai:Qwen3.8-27B"],
+    summary: ["ovh:DeepSeek-V4.1-Flash-1017", "gemini:gemini-flash-latest", "ovh:Meta-Llama-3_3-70B-Instruct", "arliai:Qwen3.8-27B"],
+    vision: ["gemini:gemini-flash-latest", "nano:google/gemma-4-31b-it", "pollinations:openai", "openrouter:google/gemma-4-31b-it:free", "arliai:Qwen3.8-27B", "ovh:qwen3-vl-30b-a3b"],
+    uncensored: ["nano:deepseek/deepseek-v4.1-flash-uncensored", "nano:qwen/qwen3.8-27b-uncensored", "nano:z-ai/glm-5.3-flash-uncensored", "arliai:Qwen3.8-27B", "nano:huihui-ai/Llama-3.3-70B-Instruct-abliterated"],
+    image: ["arliai:Z-Image", "pollinations:zimage", "gemini:gemini-2.5-flash-image", "ovh:stable-diffusion-xl-base-v10", "llm7:z-image-turbo", "pollinations:flux-2-flex"],
   },
   persona: "",
   temperature: 0.5,
   maxTokens: 1800,
   timeout: 45,
-  tools: { stats: true, orders: true, products: true, members: true, readings: true, app: true, ai: true },
+  imageSize: "1024x1024",
+  imageStyle: "",
+  tools: { stats: true, orders: true, products: true, catalog: true, members: true, readings: true, app: true, ai: true, wiki: true },
 };
 
-/** Providers of `hov-ai` (all OpenAI-compatible). secret = Supabase secret name; "" = works without a key. */
-export const AI_PROVIDERS: { k: string; name: string; secret: string; site: string; kind: "sub" | "nokey" | "free" | "paid" }[] = [
-  { k: "ovh", name: "OVHcloud AI Endpoints", secret: "", site: "https://endpoints.ai.cloud.ovh.net", kind: "nokey" },
-  { k: "kilo", name: "Kilo Gateway (free models)", secret: "", site: "https://kilo.ai", kind: "nokey" },
-  { k: "nano", name: "NanoGPT", secret: "NANOGPT_API_KEY", site: "https://nano-gpt.com", kind: "sub" },
-  { k: "arliai", name: "ArliAI", secret: "ARLIAI_API_KEY_TEXT", site: "https://www.arliai.com", kind: "sub" },
-  { k: "groq", name: "Groq", secret: "GROQ_API_KEY", site: "https://console.groq.com/keys", kind: "free" },
-  { k: "gemini", name: "Google Gemini (AI Studio)", secret: "GEMINI_API_KEY", site: "https://aistudio.google.com/apikey", kind: "free" },
-  { k: "openrouter", name: "OpenRouter (:free models)", secret: "OPENROUTER_API_KEY", site: "https://openrouter.ai/keys", kind: "free" },
+/** Providers of `hov-ai` (all OpenAI-compatible; keep in step with supabase/functions/_shared/providers.ts).
+ * secret = first Supabase secret name; more keys: same name + "_" + anything (e.g. GEMINI_API_KEY_ADO2). */
+export type AiProviderInfo = { k: string; name: string; secret: string; site: string; kind: "sub" | "nokey" | "free" | "paid" | "trial"; image?: boolean; multi?: boolean };
+export const AI_PROVIDERS: AiProviderInfo[] = [
+  { k: "ovh", name: "OVHcloud AI Endpoints", secret: "", site: "https://endpoints.ai.cloud.ovh.net", kind: "nokey", image: true },
+  { k: "pollinations", name: "Pollinations", secret: "POLLINATIONS_API", site: "https://enter.pollinations.ai", kind: "free", image: true, multi: true },
+  { k: "kilo", name: "Kilo Gateway", secret: "", site: "https://kilo.ai", kind: "nokey" },
+  { k: "llm7", name: "LLM7 (Inworld)", secret: "INWORLD_AI_LLM7_API", site: "https://llm7.io", kind: "free", image: true, multi: true },
+  { k: "gemini", name: "Google Gemini (AI Studio)", secret: "GEMINI_API_KEY", site: "https://aistudio.google.com/apikey", kind: "free", image: true, multi: true },
+  { k: "openrouter", name: "OpenRouter", secret: "OPENROUTER_API_KEY", site: "https://openrouter.ai/keys", kind: "free", image: true, multi: true },
+  { k: "nano", name: "NanoGPT", secret: "NANOGPT_API_KEY", site: "https://nano-gpt.com", kind: "sub", multi: true },
+  { k: "arliai", name: "ArliAI", secret: "ARLIAI_API_KEY_TEXT", site: "https://www.arliai.com", kind: "sub", image: true },
+  { k: "groq", name: "Groq", secret: "GROQ_API_KEY", site: "https://console.groq.com/keys", kind: "free", multi: true },
+  { k: "cerebras", name: "Cerebras", secret: "CEREBRAS_API_KEY", site: "https://cloud.cerebras.ai", kind: "free" },
   { k: "mistral", name: "Mistral", secret: "MISTRAL_API_KEY", site: "https://console.mistral.ai/api-keys", kind: "free" },
+  { k: "sambanova", name: "SambaNova Cloud", secret: "SAMBANOVA_API_KEY", site: "https://cloud.sambanova.ai/apis", kind: "free" },
+  { k: "nvidia", name: "NVIDIA NIM", secret: "NVIDIA_API_KEY", site: "https://build.nvidia.com", kind: "free" },
+  { k: "huggingface", name: "Hugging Face", secret: "HF_TOKEN", site: "https://huggingface.co/settings/tokens", kind: "free" },
+  { k: "cloudflare", name: "Cloudflare Workers AI", secret: "CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID", site: "https://dash.cloudflare.com", kind: "free", image: true },
+  { k: "zai", name: "Z.ai (GLM)", secret: "ZAI_API_KEY", site: "https://z.ai/manage-apikey/apikey-list", kind: "free" },
+  { k: "cohere", name: "Cohere", secret: "COHERE_API_KEY", site: "https://dashboard.cohere.com/api-keys", kind: "trial" },
+  { k: "deepseek", name: "DeepSeek", secret: "DEEPSEEK_API_KEY", site: "https://platform.deepseek.com/api_keys", kind: "paid" },
+  { k: "together", name: "Together AI", secret: "TOGETHER_API_KEY", site: "https://api.together.ai/settings/api-keys", kind: "paid" },
 ];
+
+/** Ready-made image sizes and house looks for the image studio. */
+export const AI_IMAGE_SIZES = [["1024x1024", "1:1"], ["1024x1280", "4:5"], ["1080x1920", "9:16"], ["1536x1024", "3:2"], ["1920x1080", "16:9"]] as const;
 
 const num = (v: unknown, lo: number, hi: number, d: number) => {
   const n = Number(v);
@@ -66,8 +91,32 @@ export function normalizeAi(v: unknown): AiSettings {
     models,
     persona: typeof o.persona === "string" ? o.persona.slice(0, 1500) : "",
     temperature: num(o.temperature, 0, 1.5, AI_DEFAULT.temperature),
-    maxTokens: Math.round(num(o.maxTokens, 256, 8000, AI_DEFAULT.maxTokens)),
+    maxTokens: Math.round(num(o.maxTokens, 256, 16000, AI_DEFAULT.maxTokens)),
     timeout: Math.round(num(o.timeout, 10, 90, AI_DEFAULT.timeout)),
+    imageSize: typeof o.imageSize === "string" && /^\d{3,4}x\d{3,4}$/.test(o.imageSize) ? o.imageSize : AI_DEFAULT.imageSize,
+    imageStyle: typeof o.imageStyle === "string" ? o.imageStyle.slice(0, 500) : "",
     tools,
   };
 }
+
+/** Who makes a model, guessed from its name (for the badges "NanoGPT · Google"). */
+const MAKERS: [RegExp, string][] = [
+  [/gemini|gemma|nano.?banana|imagen|veo/i, "Google"], [/qwen|wan2|z-?image|tongyi/i, "Alibaba Qwen"], [/deepseek/i, "DeepSeek"], [/llama|meta-/i, "Meta"],
+  [/mistral|mixtral|magistral|devstral|ministral/i, "Mistral"], [/gpt|openai|o\d-|dall-?e|sora/i, "OpenAI"], [/claude|anthropic/i, "Anthropic"], [/grok|x-ai/i, "xAI"],
+  [/kimi|moonshot/i, "Moonshot"], [/glm|z-ai|zhipu/i, "Zhipu (Z.ai)"], [/flux|black-forest/i, "Black Forest Labs"], [/sdxl|stable-diffusion|stability/i, "Stability AI"],
+  [/hidream/i, "HiDream"], [/seedream|doubao|bytedance|seed/i, "ByteDance"], [/mai-image|microsoft|phi-/i, "Microsoft"], [/nemotron|nvidia/i, "NVIDIA"],
+  [/hermes|nous/i, "Nous Research"], [/magnum|anthracite/i, "Anthracite"], [/recraft/i, "Recraft"], [/mimo|xiaomi/i, "Xiaomi"], [/minimax/i, "MiniMax"],
+  [/command|cohere|aya/i, "Cohere"], [/granite|ibm/i, "IBM"], [/pony|illustrious|animagine|realpony|cyberrealistic/i, "Community (SDXL)"],
+];
+/** Where a model comes from: provider (the service we call), maker (who built it) and the bare model name. */
+export function modelSource(id: string, unprefixed = "nano") {
+  const i = id.indexOf(":");
+  const pre = i > 0 ? id.slice(0, i) : "";
+  const known = AI_PROVIDERS.find((p) => p.k === pre);
+  const k = known ? pre : unprefixed;
+  const model = known ? id.slice(i + 1) : id;
+  const prov = AI_PROVIDERS.find((p) => p.k === k);
+  const maker = MAKERS.find(([re]) => re.test(model))?.[1] ?? (model.includes("/") ? model.split("/")[0]! : "");
+  return { k, provider: prov?.name ?? k, host: prov ? new URL(prov.site).hostname.replace(/^www\./, "") : "", maker, model, uncensored: /uncensor|abliter|nsfw|hentai|heretic/i.test(model) };
+}
+export const favicon = (host: string) => (host ? `https://icons.duckduckgo.com/ip3/${host}.ico` : "");

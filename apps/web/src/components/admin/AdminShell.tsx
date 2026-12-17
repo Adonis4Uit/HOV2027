@@ -29,6 +29,7 @@ const ICONS: Record<string, IconName> = {
   guides: "journal",
   hovapp: "venus",
   ai: "eye",
+  aistudio: "star",
   lab: "star",
   extras: "gift",
   pages: "reading",
@@ -48,7 +49,7 @@ export function AdminShell({ sections, d, lang, user, children, notices }: { sec
   const [open, setOpen] = useState(false);
   const [more, setMore] = useState<boolean | null>(null);
   useEffect(() => setOpen(false), [path]);
-  const href = (s: string) => (s === "overview" ? "/admin" : `/admin/${s}`);
+  const href = (s: string) => (s === "overview" ? "/admin" : s === "aistudio" ? "/aistudio" : `/admin/${s}`);
   const setLang = async (l: string) => {
     await setMyLocale(l);
     router.replace(path, { locale: l });

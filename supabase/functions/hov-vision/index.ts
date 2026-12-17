@@ -2,21 +2,21 @@
 // the HOV APP scanners also work for guests, so the function checks callers itself).
 // POST { kind: "garment" | "face", image: "data:image/jpeg;base64,…", lang: "it" | "en" | "pl" }
 // POST { op: "status" } (staff) → which secrets are set, spend of the last 24 h, the settings in force.
-// POST { op: "models" } → the models each provider offers (names only, for the Admin; ArliAI with ARLIAI_API_KEY_TEXT).
+// POST { op: "models" } → the vision models each provider offers (names only, for the Admin).
 //   → { ok, model, data }  or  { ok: false, error: "off" | "limit" | "image" | "ai" | … }
-// The photo is sent to NanoGPT (secret NANOGPT_API_KEY) or ArliAI (ARLIAI_API_KEY_TEXT) and never stored. Every call is logged in
+// The photo is sent to the models of the chain (providers.ts: NanoGPT, ArliAI, Gemini, Pollinations, OVHcloud…) and never stored. Logged in
 // `vision_calls` (who, kind, model, time, tokens, cost) for the limits and the admin page.
 // Settings: site_settings key `vision` (Admin › HOV APP › AI vision): on, garment, face, models (tried in order),
 // guestDay / userDay (photos per day), minConf (face), dayBudget (USD per 24 h), timeout, extraGarment / extraFace.
+// `use: "site"` = the public site (not the app): needs the switch `site` (off by default).
+// Staff-only test kinds: "outfit" (a full look: pieces, Venus sign, style), "venus" (one piece → Venus signs), "ask" (free question, text answer).
 // `use: "wardrobe"` marks a garment photo from the wardrobe scanner (own switch, logged as kind "wardrobe").
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { chat, keysOf, listModels, PROV, ready } from "./providers.ts";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-// Two providers, both OpenAI-compatible. A model written "arliai:Name" goes to ArliAI, any other to NanoGPT.
-const NANO = { key: Deno.env.get("NANOGPT_API_KEY") ?? "", url: "https://nano-gpt.com/api/v1" };
-const ARLI = { key: Deno.env.get("ARLIAI_API_KEY_TEXT") ?? "", url: "https://api.arliai.com/v1" };
-const route = (m: string) => (m.startsWith("arliai:") ? { ...ARLI, model: m.slice(7) } : { ...NANO, model: m });
+// Models: "provider:model" (providers.ts); a model without prefix goes to NanoGPT.
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -30,7 +30,8 @@ export const DEFAULTS = {
   face: true,
   garment: true,
   wardrobe: true,
-  models: ["google/gemma-4-31b-it", "arliai:Qwen3.8-27B", "qwen/qwen3.7-flash", "google/gemini-3.8-flash"],
+  site: false,
+  models: ["google/gemma-4-31b-it", "arliai:Qwen3.8-27B", "gemini:gemini-flash-latest", "qwen/qwen3.7-flash", "pollinations:openai", "ovh:qwen3-vl-30b-a3b"],
   guestDay: 6,
   userDay: 40,
   minConf: 0.55,
@@ -55,9 +56,24 @@ const PRICE: Record<string, [number, number]> = {
 
 const LANG: Record<string, string> = { it: "Italian", en: "English", pl: "Polish" };
 
-function prompt(kind: string, lang: string, extra: string) {
+const VENUS = "aries, taurus, gemini, cancer, leo, virgo, libra, scorpio, sagittarius, capricorn, aquarius, pisces";
+function prompt(kind: string, lang: string, extra: string, question = "") {
   const L = LANG[lang] ?? "English";
   const add = extra.trim() ? `\nExtra instructions from the shop (follow them, but keep the JSON shape): ${extra.trim().slice(0, 800)}` : "";
+  if (kind === "ask") return `You are the fashion, colour and style expert of House of Venus, a vintage boutique joined with astrology (Venus signs). Look at the photo and answer the question in ${L}, clearly, with short paragraphs or a list. Do not identify people. Question: ${question.slice(0, 1500) || "Describe what you see and what is useful for a vintage fashion shop."}`;
+  if (kind === "outfit") {
+    return `You are the stylist of House of Venus: vintage fashion read through the Venus sign (the sign of Venus in a birth chart says how a person loves beauty and dresses). Look at the WHOLE outfit in the photo (do not identify the person, no age or ethnicity).
+Answer ONLY with one JSON object, no other text:
+{"is_outfit":true,"look":"name of the look, e.g. 70s bohemian","pieces":[{"type":"","colors":["#RRGGBB"],"era":""}],"palette":[{"hex":"#RRGGBB","name":""}],
+"venus":[{"sign":"one of: ${VENUS}","score":0.0,"why":"one sentence"}],"occasion":"","works":["what works"],"change":["what to change"],"summary":"two sentences"}
+Rules: venus = the 3 Venus signs this look suits best, score 0–1, best first; colours of the clothes only. If there is no outfit, answer {"is_outfit":false,"summary":"what you see"}. Text in ${L}; sign names in English.${add}`;
+  }
+  if (kind === "venus") {
+    return `You are the stylist of House of Venus. Look at ONE piece of clothing or accessory and say for which Venus signs it is made (Venus in a birth chart: ${VENUS}).
+Answer ONLY with one JSON object, no other text:
+{"is_garment":true,"type":"","colors":[{"hex":"#RRGGBB","name":""}],"style":"","era":"","venus":[{"sign":"","score":0.0,"why":"one sentence"}],"element":"fire|earth|air|water","mood":["3 words"],"title":"a poetic product title","description":"60 words for the shop page","summary":"two sentences"}
+Rules: venus = 3 signs, best first, score 0–1. Text in ${L}; sign and element names in English.${add}`;
+  }
   if (kind === "garment") {
     return `You are the fashion expert of House of Venus, a vintage boutique. Look at the photo of ONE piece of clothing,
 shoes, bag or accessory. Answer ONLY with one JSON object, no other text, no markdown:
@@ -123,6 +139,7 @@ function clean(kind: string, d: Record<string, unknown>) {
       summary: s(d.summary, 400),
     };
   }
+  if (kind === "outfit" || kind === "venus" || kind === "ask") return d;
   if (d.face_found === false) return { face_found: false };
   return {
     face_found: true,
@@ -144,7 +161,7 @@ function clean(kind: string, d: Record<string, unknown>) {
 async function settings(): Promise<Cfg> {
   const { data } = await db.from("site_settings").select("value").eq("key", "vision").maybeSingle();
   const v = (data?.value ?? {}) as Partial<Cfg>;
-  for (const k of ["on", "face", "garment", "wardrobe"] as const) if (typeof v[k] !== "boolean") delete v[k];
+  for (const k of ["on", "face", "garment", "wardrobe", "site"] as const) if (typeof v[k] !== "boolean") delete v[k];
   const models = Array.isArray(v.models) ? v.models.filter((m) => typeof m === "string" && m.trim()).map((m) => m.trim()).slice(0, 6) : [];
   return { ...DEFAULTS, ...v, models: models.length ? models : DEFAULTS.models };
 }
@@ -167,27 +184,20 @@ async function who(req: Request): Promise<{ who: string; user: string | null; st
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ ok: false, error: "method" }, 405);
-  let body: { kind?: string; image?: string; lang?: string; op?: string; use?: string; model?: string };
+  let body: { kind?: string; image?: string; lang?: string; op?: string; use?: string; model?: string; question?: string };
   try {
     body = await req.json();
   } catch {
     return json({ ok: false, error: "body" }, 400);
   }
   if ((body as { op?: string }).op === "models") {
-    const list = async (P: { key: string; url: string }, vision: boolean) => {
-      if (!P.key) return { ok: false, error: "nokey", models: [] as string[] };
-      try {
-        const r = await fetch(`${P.url}/models${vision ? "?detailed=true" : ""}`, { headers: { Authorization: `Bearer ${P.key}` } });
-        const j = await r.json();
-        const all = (j?.data ?? []) as { id: string; capabilities?: { vision?: boolean } }[];
-        const ids = all.filter((m) => !vision || m.capabilities?.vision).map((m) => m.id).filter(Boolean).sort();
-        return { ok: r.ok, error: r.ok ? "" : `http ${r.status}`, models: ids };
-      } catch (e) {
-        return { ok: false, error: e instanceof Error ? e.message : "fetch", models: [] as string[] };
-      }
+    const vis = async (k: string) => {
+      const r = await listModels(k);
+      return { ok: r.ok, error: r.error ?? "", models: r.models.filter((m) => k === "arliai" || m.vision !== false).map((m) => (k === "nano" ? m.id : `${k}:${m.id}`)) };
     };
-    const [nano, arli] = await Promise.all([list(NANO, true), list(ARLI, false)]);
-    return json({ ok: true, nano, arliai: arli });
+    const ks = ["nano", "arliai", "gemini", "openrouter", "pollinations", "llm7", "ovh"];
+    const res = await Promise.all(ks.map(vis));
+    return json({ ok: true, ...Object.fromEntries(ks.map((k, i) => [k, res[i]])) });
   }
   if (body.op === "status") {
     const me = await who(req);
@@ -195,9 +205,9 @@ Deno.serve(async (req) => {
     const since = new Date(Date.now() - 86_400_000).toISOString();
     const { data: day } = await db.from("vision_calls").select("cost_usd").gte("at", since);
     const spent = (day ?? []).reduce((a, r) => a + Number(r.cost_usd ?? 0), 0);
-    return json({ ok: true, keys: { nanogpt: !!NANO.key, arliaiText: !!ARLI.key, arliaiImage: !!Deno.env.get("ARLIAI_API_KEY_IMAGE") }, spent24h: spent, calls24h: day?.length ?? 0, settings: await settings() });
+    return json({ ok: true, keys: { nanogpt: keysOf("nano").length > 0, arliaiText: keysOf("arliai").length > 0, arliaiImage: !!Deno.env.get("ARLIAI_API_KEY_IMAGE"), gemini: keysOf("gemini").length, openrouter: keysOf("openrouter").length > 0, pollinations: keysOf("pollinations").length > 0, llm7: keysOf("llm7").length > 0 }, ready: Object.fromEntries(Object.keys(PROV).map((k) => [k, ready(k)])), spent24h: spent, calls24h: day?.length ?? 0, settings: await settings() });
   }
-  const kind = body.kind === "face" ? "face" : body.kind === "garment" ? "garment" : "";
+  const kind = ["face", "garment", "outfit", "venus", "ask"].includes(String(body.kind)) ? String(body.kind) : "";
   if (!kind) return json({ ok: false, error: "kind" }, 400);
   const img = String(body.image ?? "");
   if (!/^data:image\/(jpeg|png|webp);base64,/.test(img) || img.length > 2_800_000) return json({ ok: false, error: "image" }, 400);
@@ -205,8 +215,8 @@ Deno.serve(async (req) => {
   const me = await who(req);
   // Admins can always try (the test box in the admin), even with the feature switched off.
   const tool = kind === "garment" && body.use === "wardrobe" ? "wardrobe" : kind;
-  if (!me.staff && (!cfg.on || !cfg[tool])) return json({ ok: false, error: "off" });
-  if (!NANO.key && !ARLI.key) return json({ ok: false, error: "nokey" });
+  if (!me.staff && !["face", "garment", "wardrobe"].includes(tool)) return json({ ok: false, error: "forbidden" }, 403);
+  if (!me.staff && (!cfg.on || !cfg[tool as "face"] || (body.use === "site" && !cfg.site))) return json({ ok: false, error: "off" });
   if (!me.staff) {
     const since = new Date(Date.now() - 86_400_000).toISOString();
     const { count } = await db.from("vision_calls").select("id", { count: "exact", head: true }).eq("who", me.who).gte("at", since);
@@ -225,35 +235,17 @@ Deno.serve(async (req) => {
     const t0 = Date.now();
     let err = "";
     try {
-      const ctl = new AbortController();
-      const timer = setTimeout(() => ctl.abort(), Math.max(8, Math.min(60, Number(cfg.timeout) || 30)) * 1000);
-      const P = route(model);
-      if (!P.key) throw new Error("nokey");
-      const r = await fetch(`${P.url}/chat/completions`, {
-        method: "POST",
-        signal: ctl.signal,
-        headers: { Authorization: `Bearer ${P.key}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: P.model,
-          temperature: 0.2,
-          max_tokens: 900,
-          messages: [{ role: "user", content: [{ type: "text", text: prompt(kind, lang, kind === "garment" ? String(cfg.extraGarment ?? "") : String(cfg.extraFace ?? "")) }, { type: "image_url", image_url: { url: img } }] }],
-        }),
-      });
-      clearTimeout(timer);
-      const out = await r.json().catch(() => null);
-      const text = out?.choices?.[0]?.message?.content;
-      const usage = out?.usage ?? {};
-      const tin = Number(usage.prompt_tokens) || null;
-      const tout = Number(usage.completion_tokens) || null;
+      const prompt0 = prompt(kind, lang, kind === "face" ? String(cfg.extraFace ?? "") : String(cfg.extraGarment ?? ""), String(body.question ?? ""));
+      const r0 = await chat(model, { temperature: kind === "ask" ? 0.5 : 0.2, max_tokens: kind === "ask" ? 2500 : 1600, messages: [{ role: "user", content: [{ type: "text", text: prompt0 }, { type: "image_url", image_url: { url: img } }] }] }, Math.max(8, Math.min(60, Number(cfg.timeout) || 30)));
+      const { text, tin, tout } = r0;
       const p = PRICE[model];
       const cost = p && tin != null ? ((tin * p[0] + (tout ?? 0) * p[1]) / 1e6) : null;
-      const parsed = typeof text === "string" ? parse(text) : null;
-      if (r.ok && parsed) {
+      const parsed = kind === "ask" ? (text.trim() ? { answer: text.replace(/<think>[\s\S]*?<\/think>/g, "").trim().slice(0, 8000) } : null) : parse(text);
+      if (parsed) {
         await db.from("vision_calls").insert({ who: me.who, user_id: me.user, kind: tool, model, ok: true, ms: Date.now() - t0, tokens_in: tin, tokens_out: tout, cost_usd: cost });
         return json({ ok: true, model, tried, ms: Date.now() - t0, tokensIn: tin, tokensOut: tout, cost, minConf: cfg.minConf, data: clean(kind, parsed), raw: me.staff ? String(text).slice(0, 4000) : undefined });
       }
-      err = r.ok ? "parse" : String(out?.error?.message ?? out?.error ?? `http ${r.status}`).slice(0, 200);
+      err = "parse";
       await db.from("vision_calls").insert({ who: me.who, user_id: me.user, kind: tool, model, ok: false, ms: Date.now() - t0, tokens_in: tin, tokens_out: tout, cost_usd: cost, error: err });
     } catch (e) {
       err = e instanceof Error ? e.message.slice(0, 200) : "fetch";

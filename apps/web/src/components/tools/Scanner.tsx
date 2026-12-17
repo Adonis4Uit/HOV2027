@@ -91,7 +91,7 @@ export function Scanner({ data, names, archetypes }: { data: ToolProducts; names
     img.onload = async () => {
       const t0 = Date.now();
       const local = palette(img);
-      const r = await askVision<VisionGarment>("garment", toDataUrl(img), locale, { use: "wardrobe", timeoutMs: 45_000 });
+      const r = await askVision<VisionGarment>("garment", toDataUrl(img), locale, { use: location.pathname.includes("/hovapp") ? "wardrobe" : "site", timeoutMs: 45_000 });
       if (id !== run.current) return;
       let p = local;
       if (r.ok && r.data.is_garment && r.data.colors?.length) {
