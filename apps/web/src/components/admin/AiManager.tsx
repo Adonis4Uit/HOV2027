@@ -8,6 +8,7 @@
  */
 import { useLocale } from "next-intl";
 import { useEffect, useMemo, useState, useTransition } from "react";
+import { setBill } from "@/lib/ai-bill";
 import { NumInput } from "@/components/ui/NumInput";
 import { Link, useRouter } from "@/i18n/navigation";
 import { setSetting } from "@/lib/actions/admin";
@@ -171,6 +172,7 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
   const locale = useLocale();
   const t = TXT[(locale as keyof typeof TXT)] ?? TXT.en;
   const toast = useToast();
+  useEffect(() => { setBill({ off: aiInitial.off, subs: aiInitial.subs }); }, [aiInitial.off, aiInitial.subs]);
   const router = useRouter();
   const [pending, start] = useTransition();
   const [tab, setTab] = useState<Tab>((TABS as readonly string[]).includes(startTab ?? "") ? (startTab as Tab) : "overview");

@@ -17,7 +17,9 @@ import { aiArliaiLists, aiImage, aiImgModels, aiImgUpdate, aiUpscaleX, askAi, ph
 import { libUpload, pickMedia, pickPrompt, promptQuick } from "@/lib/ai-library";
 import type { AiSettings } from "@/lib/ai-settings";
 import { NumInput } from "@/components/ui/NumInput";
+import { BillTag, ProviderFilter, provHost, provName } from "./BillTag";
 import { ModelChip } from "./ModelChip";
+import { favicon } from "@/lib/ai-settings";
 
 type L = "en" | "it" | "pl";
 const T = {
@@ -171,16 +173,19 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
 
   const all = useMemo(() => [...(cat ?? []), ...(showOthers ? others ?? [] : [])], [cat, others, showOthers]);
   const cur = all.find((m) => m.id === p.model) ?? null;
+  const [mp, setMp] = useState("");
+  const counts = useMemo(() => { const c: Record<string, number> = {}; for (const m of all) c[m.provider] = (c[m.provider] ?? 0) + 1; return c; }, [all]);
   const list = useMemo(() => {
     const q = mq.trim().toLowerCase();
     return all.filter((m) => {
+      if (showOthers && mp && m.provider !== mp) return false;
       if (q && !`${m.name} ${m.note ?? ""} ${m.type ?? ""} ${m.provider}`.toLowerCase().includes(q)) return false;
       if (mc === "all") return true;
       if (mc === "fav") return favs.includes(m.id);
       if (mc === "other") return m.provider !== "arliai";
       return (m.tags ?? []).includes(mc);
     });
-  }, [all, mq, mc, favs]);
+  }, [all, mq, mc, favs, mp, showOthers]);
 
   const applyModel = useCallback((m: ImgModel | null, forceNeg = false) => {
     if (!m) return;
@@ -367,6 +372,7 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
                 <span className={lbl}>{t.model}</span>
                 <label className="flex items-center gap-1.5 text-xs"><input type="checkbox" checked={showOthers} onChange={(e) => setShowOthers(e.target.checked)} />{t.others}</label>
               </div>
+              {showOthers && <ProviderFilter counts={counts} value={mp} onChange={setMp} className="mt-2" />}
               <input value={mq} onChange={(e) => setMq(e.target.value)} placeholder={t.search} className={field} />
               <div className="mt-2 flex gap-1.5 overflow-x-auto pb-1">
                 {CATS.filter((c) => c !== "other" || showOthers).map((c) => <button key={c} type="button" onClick={() => setMc(c)} className={pill(mc === c)}>{t.cats[c]}</button>)}
@@ -377,7 +383,8 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
                     <button type="button" onClick={() => choose(m)} className="min-w-0 flex-1 text-left">
                       <span className="block text-sm leading-snug break-words">{m.name}</span>
                       <span className="mt-0.5 flex flex-wrap gap-1 text-[10px] opacity-75">
-                        {m.provider !== "arliai" && <span className="rounded bg-sky-500/15 px-1.5">{m.provider}</span>}
+                        <span className="inline-flex items-center gap-1 rounded bg-sky-500/15 px-1.5">{provHost(m.provider) && <img src={favicon(provHost(m.provider))} alt="" className="h-3 w-3 rounded-sm" />}{provName(m.provider)}</span>
+                        <BillTag model={m.id} price={m.price} image />
                         {m.type && <span className="rounded bg-black/5 px-1.5 dark:bg-white/10">{m.type}</span>}
                         {(m.tags ?? []).map((g) => <span key={g} className={`rounded px-1.5 ${g === "uncensored" ? "bg-rose-500/15" : "bg-black/5 dark:bg-white/10"}`}>{t.cats[g] ?? g}</span>)}
                         {m.price != null && m.price > 0 && <span className="rounded bg-amber-500/15 px-1.5">${m.price.toFixed(3)}</span>}
@@ -389,7 +396,7 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
               </div>
               {cur && (
                 <div className="mt-3 rounded-lg bg-black/[0.03] p-2.5 text-[11px] leading-relaxed dark:bg-white/[0.05]">
-                  <ModelChip id={cur.id} />
+                  <ModelChip id={cur.id} price={cur.price} image />
                   <p className="mt-1 break-words opacity-75">{cur.type && <b>{cur.type}</b>} · {t.i2i}: {cur.i2i ? t.yes : t.no} · {t.inp}: {cur.inpaint === false ? t.no : t.yes}{cur.maxSteps ? ` · ${t.max} ${cur.maxSteps}` : ""}{cur.steps ? ` · ${t.steps} ${cur.steps}` : ""}{cur.cfg != null ? ` · CFG ${cur.cfg}` : ""}{cur.sampler ? ` · ${cur.sampler}` : ""}{cur.flow != null ? ` · flow ${cur.flow}` : ""}{isArli(cur.id) ? ` · ${t.incl}` : ""}</p>
                   {cur.note && <p className="mt-1 break-words opacity-60">{cur.note}</p>}
                   <button type="button" onClick={() => applyModel(cur, true)} className="mt-2 h-8 rounded-full border border-black/10 px-3 text-xs dark:border-white/15">{t.apply}</button>

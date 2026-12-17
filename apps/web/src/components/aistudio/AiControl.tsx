@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 /**
  * One-touch AI switches (AI total, site admin, app admin, app features, public site, Venus + AI) and the
  * «Venus + AI / Pure AI» settings (what the AI knows about House of Venus, mode per place). Light and dark.
@@ -8,10 +9,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { aiProviders, askAi, type AiProv } from "@/lib/ai-client";
-import { modeOf } from "@/lib/ai-settings";
+import { favicon, modeOf } from "@/lib/ai-settings";
 import { useLocale } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { setSetting } from "@/lib/actions/admin";
+import { setBill } from "@/lib/ai-bill";
+import { BillLegend, BillTag, provHost } from "./BillTag";
 import { AI_BRAIN_DEFAULT, AI_KNOWLEDGE, AI_PLACES, normalizeAi, type AiBrain, type AiMode, type AiPlace, type AiSettings } from "@/lib/ai-settings";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import type { VisionSettings } from "@/lib/vision-settings";
@@ -67,7 +70,10 @@ async function fresh<V>(key: string, fallback: V): Promise<V> {
 }
 export async function saveAi(patch: Partial<AiSettings>, base: AiSettings) {
   const cur = normalizeAi(await fresh<unknown>("ai", base));
-  return setSetting("ai", { ...cur, ...patch });
+  const next = { ...cur, ...patch };
+  const r = await setSetting("ai", next);
+  if (r.ok) setBill({ off: next.off, subs: next.subs });
+  return r;
 }
 
 function Switch({ on, label, help, onChange, big }: { on: boolean; label: string; help: string; onChange: (v: boolean) => void; big?: boolean }) {
@@ -161,7 +167,7 @@ export function ProviderSwitches({ ai }: { ai: AiSettings }) {
                 <button type="button" role="switch" aria-checked={on} onClick={() => void put(on ? [...off, k] : off.filter((x) => x !== k))} className="flex min-w-0 items-center gap-3 text-left">
                   <span className={`relative h-6 w-11 shrink-0 rounded-full transition ${on ? "bg-emerald-600" : "bg-black/20 dark:bg-white/20"}`}><span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${on ? "left-[22px]" : "left-0.5"}`} /></span>
                   <span className="min-w-0">
-                    <span className="block text-sm font-medium break-words">{p.name}</span>
+                    <span className="flex min-w-0 items-center gap-1.5 text-sm font-medium break-words">{provHost(k) && <img src={favicon(provHost(k))} alt="" className="h-4 w-4 shrink-0 rounded-sm" />}<span className="min-w-0 break-words">{p.name}</span><BillTag provider={k} /></span>
                     <span className="flex flex-wrap gap-1 text-[10px]">
                       <span className={`rounded-full px-2 py-0.5 ${paid(p) ? "bg-amber-500/15 text-amber-700 dark:text-amber-200" : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-200"}`}>{t.kind[p.kind] ?? p.kind}</span>
                       <span className="rounded-full bg-black/5 px-2 py-0.5 dark:bg-white/10">{on ? t.onS : t.offS}</span>
@@ -181,6 +187,7 @@ export function ProviderSwitches({ ai }: { ai: AiSettings }) {
           })}
         </div>
       )}
+      <BillLegend className="mt-3" />
       <div className="mt-3 flex flex-wrap gap-2 text-xs">
         <button type="button" onClick={() => void put((list ?? []).filter(([, p]) => paid(p)).map(([k]) => k))} className="h-9 rounded-full border border-amber-500/40 px-3">{t.pvFree}</button>
         <button type="button" onClick={() => void put([])} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">{t.pvAll}</button>

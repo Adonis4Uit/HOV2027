@@ -11,7 +11,9 @@ import { useLocale } from "next-intl";
 import { aiImage, aiImgModels, aiSaveImage, aiUpscale, askAi, photoData, type AiImg, type ImgModel } from "@/lib/ai-client";
 import { libUpdate, libUpload, pickMedia, pickPrompt, promptQuick } from "@/lib/ai-library";
 import { AI_IMAGE_SIZES, modeOf, type AiMode, type AiSettings } from "@/lib/ai-settings";
+import { BillLegend, BillTag, ProviderFilter, provName } from "./BillTag";
 import { ModelChip } from "./ModelChip";
+import { BILL_DOT, BILL_TEXT, modelBill, useBill } from "@/lib/ai-bill";
 
 const T = {
   en: {
@@ -60,6 +62,8 @@ export function ImageStudio({ ai, seed, refUrl }: { ai: AiSettings; seed?: strin
   const [cat, setCat] = useState<ImgModel[] | null>(null);
   const [mq, setMq] = useState("");
   const [mf, setMf] = useState<"all" | "free" | "nsfw" | "i2i">("all");
+  const [mp, setMp] = useState("");
+  const bctx = useBill();
   const [model, setModel] = useState("");
   const [size, setSize] = useState(ai.imageSize);
   const [n, setN] = useState(1);
@@ -83,8 +87,11 @@ export function ImageStudio({ ai, seed, refUrl }: { ai: AiSettings; seed?: strin
   const cur = cat?.find((m) => m.id === model);
   const models = useMemo(() => {
     const s = mq.trim().toLowerCase();
-    return (cat ?? []).filter((m) => (mf === "all" || (mf === "free" ? m.price === null || m.price === 0 : mf === "nsfw" ? m.nsfw : m.i2i)) && (!s || `${m.id} ${m.name} ${m.maker}`.toLowerCase().includes(s)));
-  }, [cat, mq, mf]);
+    return (cat ?? []).filter((m) => (mf === "all" || (mf === "free" ? ["free", "sub", "trial"].includes(modelBill(m.id, { price: m.price, image: true }, bctx)) : mf === "nsfw" ? m.nsfw : m.i2i)) && (!s || `${m.id} ${m.name} ${m.maker} ${provName(m.provider)}`.toLowerCase().includes(s)));
+  }, [cat, mq, mf, bctx]);
+  const counts = useMemo(() => { const c: Record<string, number> = {}; for (const m of models) c[m.provider] = (c[m.provider] ?? 0) + 1; return c; }, [models]);
+  const shown = useMemo(() => (mp ? models.filter((m) => m.provider === mp) : models), [models, mp]);
+  const groups = useMemo(() => { const g: Record<string, ImgModel[]> = {}; for (const m of shown) (g[m.provider] ??= []).push(m); return Object.entries(g); }, [shown]);
   const sizes = cur?.sizes?.length ? cur.sizes : AI_IMAGE_SIZES.map(([v]) => v);
 
   const go = async () => {
@@ -170,11 +177,20 @@ export function ImageStudio({ ai, seed, refUrl }: { ai: AiSettings; seed?: strin
             {(["all", "free", "i2i", "nsfw"] as const).map((k) => <button key={k} type="button" onClick={() => setMf(k)} className={`h-8 rounded-full px-3 text-xs ${mf === k ? "bg-[#17151A] text-white dark:bg-[#E8D4A8] dark:text-[#1c1424]" : "border border-black/10 dark:border-white/15"}`}>{k === "all" ? t.all : k === "free" ? t.free : k === "i2i" ? t.i2i : t.nsfw}</button>)}
           </div>
           <input type="search" value={mq} onChange={(e) => setMq(e.target.value)} placeholder={t.search} className={field} />
+          <ProviderFilter counts={counts} value={mp} onChange={(v) => { setMp(v); if (v && model && cur?.provider !== v) setModel(""); }} className="mt-2" />
+          <BillLegend className="mt-2" />
           <select value={model} onChange={(e) => setModel(e.target.value)} className={field}>
             <option value="">{t.auto}</option>
-            {models.slice(0, 400).map((m) => <option key={m.id} value={m.id}>{m.name || m.id} · {m.maker}{m.price ? ` · $${m.price}` : ""}{m.nsfw ? " · 18+" : ""}</option>)}
+            {groups.map(([p, list]) => {
+              const B = BILL_TEXT[locale === "it" || locale === "pl" ? locale : "en"]!;
+              return (
+                <optgroup key={p} label={`${provName(p)} · ${list.length}`}>
+                  {list.slice(0, 400).map((m) => { const b = modelBill(m.id, { price: m.price, image: true }, bctx); return <option key={m.id} value={m.id}>{BILL_DOT[b]} {m.name || m.id} · {B[b]}{m.price ? ` · $${m.price}` : ""}{m.nsfw ? " · 18+" : ""}</option>; })}
+                </optgroup>
+              );
+            })}
           </select>
-          {model && <div className="mt-2"><ModelChip id={model} /></div>}
+          {model ? <div className="mt-2"><ModelChip id={model} price={cur?.price} image /></div> : mp ? <div className="mt-2 flex items-center gap-1.5 text-[11px] opacity-80">{provName(mp)} <BillTag provider={mp} /></div> : null}
           {cur?.note && <p className="mt-1 text-[10px] break-words opacity-60">{cur.note}</p>}
         </div>
 

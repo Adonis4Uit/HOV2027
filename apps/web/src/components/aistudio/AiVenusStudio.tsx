@@ -5,7 +5,8 @@
  * Sections: overview, chat, images, library, prompts, models, switches/Venus + AI,, costs, app AI (AI Venus Mini inside), settings, guide.
  * Icons and banner made with Higgsfield (public/aistudio/*). Every model name opens its card (ModelCardHost).
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { setBill } from "@/lib/ai-bill";
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { AiCall } from "@/lib/ai-admin";
@@ -48,6 +49,7 @@ const T = {
 export function AiVenusStudio({ ai, vision, calls, start }: { ai: AiSettings; vision: VisionSettings; calls: AiCall[]; start?: string }) {
   const locale = useLocale();
   const t = T[(locale as keyof typeof T)] ?? T.en;
+  useEffect(() => { setBill({ off: ai.off, subs: ai.subs }); }, [ai.off, ai.subs]);
   const [s, setS] = useState<S>((SECTIONS as readonly string[]).includes(start ?? "") ? (start as S) : "home");
   const [seed, setSeed] = useState<string | undefined>();
   const [chatSeed, setChatSeed] = useState<string | undefined>();

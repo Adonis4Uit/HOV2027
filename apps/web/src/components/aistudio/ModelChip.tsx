@@ -3,9 +3,10 @@
 /** A model shown with where it comes from: provider favicon + "NanoGPT · Google · model", and an "i" that opens its card. */
 import { favicon, modelSource } from "@/lib/ai-settings";
 import { cn } from "@/lib/cn";
+import { BillTag } from "./BillTag";
 import { openModelCard } from "./ModelCard";
 
-export function ModelChip({ id, unprefixed = "nano", compact, info = true, className }: { id: string; unprefixed?: string; compact?: boolean; info?: boolean; className?: string }) {
+export function ModelChip({ id, unprefixed = "nano", compact, info = true, className, price, image, bill = true }: { id: string; unprefixed?: string; compact?: boolean; info?: boolean; className?: string; price?: number | null; image?: boolean; bill?: boolean }) {
   const s = modelSource(id, unprefixed);
   const full = s.k === unprefixed && !id.startsWith(`${s.k}:`) ? `${s.k}:${id}` : id;
   return (
@@ -15,6 +16,7 @@ export function ModelChip({ id, unprefixed = "nano", compact, info = true, class
       {s.maker && !compact && <span className="shrink-0 text-[10px] whitespace-nowrap text-black/50 dark:text-white/50">{s.maker}</span>}
       {s.uncensored && <span className="shrink-0 rounded bg-rose-100 px-1 text-[9px] font-semibold text-rose-800 dark:bg-rose-500/20 dark:text-rose-200">18+</span>}
       <span className={cn("min-w-0 font-mono text-[11px]", compact ? "truncate" : "break-all")}>{s.model}</span>
+      {bill && <BillTag model={full} price={price} image={image} />}
       {info && (
         <span
           role="button"

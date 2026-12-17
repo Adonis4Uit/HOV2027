@@ -16,6 +16,7 @@ import { AI_DEFAULT, AI_IMAGE_SIZES, AI_PROVIDERS, AI_TASKS, AI_TOOLS, modeOf, t
 import { libUpload, pickMedia, pickPrompt, promptQuick } from "@/lib/ai-library";
 import { saveAi } from "@/components/aistudio/AiControl";
 import { cn } from "@/lib/cn";
+import { groupModels } from "@/lib/ai-bill";
 import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card, inputClass, labelClass, textareaClass } from "./ui";
 
@@ -252,7 +253,7 @@ export function AiChat({ settings, onMakeImage, seed }: { settings: AiSettings; 
             )}
             <select value={model} onChange={(e) => setModel(e.target.value)} className="h-8 max-w-[240px] min-w-0 rounded-md border border-black/10 bg-transparent px-2 text-xs dark:border-white/15">
               <option value="">{t.auto}</option>
-              {models.map((m) => <option key={m} value={m}>{m}</option>)}
+              {groupModels(models, locale).map(([k, label, list]) => <optgroup key={k} label={label}>{list.map(([id, l]) => <option key={id} value={id}>{l}</option>)}</optgroup>)}
             </select>
           </div>
         </div>
@@ -418,7 +419,7 @@ export function AiImages({ settings, seed }: { settings: AiSettings; seed?: stri
             <select value={size} onChange={(e) => setSize(e.target.value)} className={inputClass}>{AI_IMAGE_SIZES.map(([v, n]) => <option key={v} value={v}>{n} · {v}</option>)}</select>
           </label>
           <label className="block min-w-0"><span className={labelClass}>{t.img.model}</span>
-            <select value={model} onChange={(e) => setModel(e.target.value)} className={inputClass}><option value="">{t.auto}</option>{settings.models.image.map((m) => <option key={m} value={m}>{m}</option>)}</select>
+            <select value={model} onChange={(e) => setModel(e.target.value)} className={inputClass}><option value="">{t.auto}</option>{groupModels(settings.models.image, locale, { image: true, unprefixed: "pollinations" }).map(([k, label, list]) => <optgroup key={k} label={label}>{list.map(([id, l]) => <option key={id} value={id}>{l}</option>)}</optgroup>)}</select>
           </label>
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
