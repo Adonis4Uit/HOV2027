@@ -6,6 +6,7 @@
 | Deploy and hosting (Hostinger, by hand, any server, Docker) — *Deploy e hosting* | [DEPLOY.md](DEPLOY.md) | [it/DEPLOY.md](it/DEPLOY.md) |
 | AI: photos, Venus Assistant, models and keys — *L'IA* | [AI.md](AI.md) | [it/IA.md](it/IA.md) |
 | Payments and shipping (Stripe, P24, Furgonetka, InPost…) — *Pagamenti e spedizioni* | [PAYMENTS-AND-SHIPPING.md](PAYMENTS-AND-SHIPPING.md) | [it/PAGAMENTI-E-SPEDIZIONI.md](it/PAGAMENTI-E-SPEDIZIONI.md) |
+| HOV APP: areas and levels, deep readings, promotions — *Aree, letture profonde, promozioni* | [HOV-APP.md](HOV-APP.md) | [it/HOV-APP.md](it/HOV-APP.md) |
 
 Technical references (English, for developers and Claude):
 

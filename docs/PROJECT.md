@@ -202,3 +202,14 @@ Guide: [AI.md](AI.md). Two Supabase Edge Functions (verify_jwt off, they check t
 * `ImageStudio` generates one image per call (`runRef` counter = Stop), mode default `pure`.
 * hov-ai: `vaultList` accepts `kind`, `source`; `vaultUpdate` accepts `tags`. Deployed as an entry stub that imports
   `supabase/functions/hov-ai/index.ts` from a pinned commit (v12).
+
+## HOV APP areas, deep readings, promotions (session 23, 2026-12-17)
+
+* `src/lib/app-areas.ts`: `AREA_DEFS` (key, path, label), `AreaMode`, `AreaRule`, `normalizeAppAreas`, `areaOf(path)`,
+  `siteLinkAllowed`. Settings `appAreas` (`app_areas`) and `appPromo` (`app_promo`, `src/lib/app-promo.ts`) in
+  `getSettings`; both in the `setSetting` allowed list (guard `hovapp`) and in the app config (`useAppConfig().areas`,
+  `.promo`, passed by `app/[locale]/hovapp/layout.tsx`).
+* App shell: `AreaGate` around the page, `PromoRunner` in a Suspense. `SiteLink` for links leaving the app.
+* Server rules: `app_gate(kind)` handles `area.*` and `deep.*`; `app_unlock` returns `need: "closed"` for closed areas.
+* Deep readings: edge function `hov-deep`, table `app_deep_readings`, UI `components/hovapp/DeepReading.tsx`.
+* Promotions: `app_join` (trial), `app_birthday_gift()`, `app_invite_redeem(code)`; code = first 10 hex chars of the id.

@@ -1289,3 +1289,50 @@ Next:
   Stripe; Furgonetka labels. Paused until asked: mannequin / 3D, the round of ~20 novelties per section.
 * Notes: «cost tags in Settings › Text models» is already covered (ModelChip shows BillTag by default). The fitting
   room links to the shop are hidden by the global `[data-shop="off"]` CSS when the shop is off.
+
+## Session 23 (2026-12-17 afternoon, commits d48… → df98af0 → 885ce5c → 1f2588b; hov-deep v1)
+
+Guide: [HOV-APP.md](HOV-APP.md) / [it/HOV-APP.md](it/HOV-APP.md). Technical: PROJECT.md › «HOV APP areas, deep readings, promotions».
+The owner said yes to the areas plan («tutto il resto facciamo tutto quanto»).
+
+Done:
+* **Session 22 polish**: the full-screen viewer owns the keyboard while open (capture listener, no clash with the
+  ArliAI shortcuts H / Esc or with typing in album / tags), double tap on touch, pan limits, lazy thumbnail strip;
+  ArliAI applies the suggested settings to the first model chosen automatically (only if steps / CFG are empty).
+* **Areas** (`src/lib/app-areas.ts`, setting `site_settings.app_areas` {rules: {<key>: {mode, cost, preview, title,
+  text, image}}, siteLinks}): 14 sections, modes open | account | credits | premium | either | soon | hidden.
+  `components/hovapp/AreaGate.tsx` wraps every page in `AppShell` (`areaOf(path)`, `useArea`), lock card over a blurred
+  `inert` preview; hidden areas leave the dock tabs (venus, oracle, fitting, scanner) and «More» (`MoreHub`, badge on
+  `AppTile`). Admin › HOV APP › «Areas & levels» (`components/admin/AreasEditor.tsx` › `AreasEditor`).
+* **Server**: migration `app_areas_deep_promo` (file `supabase/sql/2026-12-17_app_areas.sql`): `app_gate` (plpgsql now)
+  reads `app_areas` for kinds `area.*` (open/account → free, soon/hidden → `closed`) and has defaults for `deep.*`;
+  `app_unlock` / `app_persona_unlock` refuse `closed`; `app_join` adds the Premium trial days; new
+  `app_birthday_gift()`, `app_invite_redeem(p_code)`, table `app_deep_readings` (RLS: own select / delete) and
+  `app_deep_refund` (service role only). Checked: `app_gate('matrix')` = either 20, `area.wheel` = free, `deep.tarot`
+  = credits 8.
+* **Links to the site**: `components/hovapp/SiteLink.tsx` (`SiteLink`, `keep` keeps the content) replaces the links to
+  the site in MeView (readings), AppMatrixChapters, SelfScannerV2, SelfScanner, TodayExtras, PassportsBlock, ScanExtras,
+  MoodBoards, `hovapp/venus/[sign]`; switch All / Shop only / None in Areas.
+* **Deep readings**: edge function `hov-deep` (`supabase/functions/hov-deep/index.ts` + `providers.ts` copy; deployed as
+  a stub pinned to commit 885ce5cc57e6d0a449a8cac9913b20158c6c4c59, verify_jwt off; checks the member token, pays with
+  `app_unlock("deep.<kind>", uuid)` using the member's token, writes with the `ai`.models.write chain, saves, refunds
+  with `app_deep_refund` if every model fails; 6 per day; logged in `vision_calls` kind `deep:<kind>`). Gates
+  `deep.matrix|compat|tarot|solar|scan` in `ACCESS_DEFS` (group `deep`, Access tab). UI
+  `components/hovapp/DeepReading.tsx` (`DeepReading`, `DeepShelf`, `printDeep`) in AppMatrixChapters (after unlock),
+  AppUnlocks (compat after DateNight; tarot via the new `after` prop of `TarotReading`), SolarReturn, SelfScannerV2;
+  shelf in MeView (`#deep`). Boot checked: fake token → 401.
+* **Promotions** (`src/lib/app-promo.ts`, setting `app_promo` {trialDays, birthdayVp, inviteVp, friendVp, inviteMax},
+  all 0 = off): Admin tab «Promotions» (`PromoEditor`); `components/hovapp/Promo.tsx`: `PromoRunner` in AppShell
+  (keeps `?ref=`, redeems once, birthday gift once per session), `InviteCard` in MeView.
+* Messages: `HovApp.area`, `HovApp.promo`, `HovApp.deep` (pl/en/it). Testers: the existing Tests tab (test profiles,
+  «try as») covers «see the app as»; nothing new needed.
+* ADOStudio AI: repo attached read-only, no work (another account).
+
+Not tried by Claude (needs a member login): an area set to Venus Point, a deep reading, an invite code. The owner tries:
+1. Admin › HOV APP › Areas: set «Birth chart» to Venus Point 10, Save; open /hovapp/wheel with a test profile.
+2. Access › Deep readings: price; then Oracle › Matrix (opened) › «Go deeper».
+3. Promotions: invite 5 + 5; Me page shows the code and Share.
+
+Next / waiting:
+* Owner credentials needed: rotate the NanoGPT key (new key in Supabase secrets), Stripe for hov-pay, Furgonetka API.
+* Paused until asked: mannequin / fitting room / 3D, the round of ~20 novelties, ADOStudio AI (other account).
