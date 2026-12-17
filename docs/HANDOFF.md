@@ -1223,8 +1223,11 @@ Next (asked by the owner on 17/12, not done yet):
   site; tester accounts; deep readings paid. Propose the plan before building.
 * Fitting room: paid try-on of the member's own packshot (2 Venus Point, default off) and research on dressing the
   mannequin photo with packshots without AI.
-* Studio: replace the remaining emojis with `Icon` in ImageStudio, ArliAiStudio, MediaLibrary, PromptVault,
-  StudioGallery, AiAssistant, AiControl; private switch also for uploads to the library; more upgrades of the sections.
-* New standalone app **ADOStudio AI** (repo `ADOStudio-Ai`, APK, 5 skins, releases from 1.0.0, cheap-models rule in its
-  CLAUDE.md): not started.
+* Studio: private switch also for uploads to the library; more upgrades of the sections. (The emojis on the buttons
+  of ImageStudio, ArliAiStudio, ModelsExplorer, AiAssistant and AiManager became line icons in commit `53836d0`,
+  deployed and CDN cleared; the small typographic marks ♥ ↺ ✎ ✦ ★ ✓ in the library and the vault are still text.)
+* New standalone app **ADOStudio AI**: **started and pushed** in its own private repo `Adonis4Uit/ADOStudio-AI`
+  (commit `5c7840f`, version 1.0.0). It is NOT part of this repo and shares nothing with the site: plain web app in
+  `www/` + Capacitor 8 Android project, APK built by GitHub Actions into the Release `v1.0.0`. Its own `CLAUDE.md`
+  (with the cheap-models rule) and `PIANO_LAVORO.md` say what is done and what comes next: continue there.
 * Older: rotate the NanoGPT key; hov-pay Stripe; Furgonetka labels; cost tags in Settings › Text models. 3D models paused.
