@@ -40,6 +40,7 @@ const ICONS: Record<string, IconName> = {
   content: "edit",
   oracle: "tarot",
   media: "upload",
+  files: "atelier",
   notifications: "mail",
   overview: "dashboard", products: "shop", orders: "orders", readings: "reading", users: "users", journal: "journal", newsletter: "mail", settings: "settings",
 };

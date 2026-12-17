@@ -8,6 +8,7 @@ import { HEADER_DEFAULT, HEADER_FONTS, HEADER_ORIGINAL, HEADER_SKINS, headerCss,
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card, inputClass } from "./ui";
+import { uploadMedia } from "@/lib/files/upload";
 
 type Lg = "pl" | "en" | "it";
 const T = {
@@ -269,10 +270,10 @@ function LogoField({ label, value, onChange, t, dark }: { label: string; value: 
     const sb = supabaseBrowser();
     const ext = (f.name.split(".").pop() ?? "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
     const path = `icons/logo-${crypto.randomUUID()}.${ext}`;
-    const { error } = await sb.storage.from("media").upload(path, f, { contentType: f.type, cacheControl: "31536000" });
+    const up = await uploadMedia(path, f);
     setBusy(false);
-    if (error) return toast(error.message, "error");
-    onChange(sb.storage.from("media").getPublicUrl(path).data.publicUrl);
+    if (!up.ok) return toast(up.error, "error");
+    onChange(up.url);
   };
   return (
     <div className="rounded-lg border border-black/10 p-3 dark:border-white/10">

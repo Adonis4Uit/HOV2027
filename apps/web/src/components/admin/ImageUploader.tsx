@@ -9,6 +9,7 @@ import { useLocale } from "next-intl";
 import { ZoomButton } from "./Lightbox";
 import { libraryLabels, MediaLibrary } from "./MediaLibrary";
 import { useToast } from "./Toaster";
+import { uploadMedia } from "@/lib/files/upload";
 
 type Labels = { upload: string; uploading: string; help: string; setCover?: string; dropHere?: string };
 
@@ -50,12 +51,12 @@ export function ImageUploader({ value, onChange, folder, labels, max = 12 }: { v
       }
       const ext = (f.name.split(".").pop() ?? "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
       const path = `${folder}/${crypto.randomUUID()}.${ext}`;
-      const { error } = await sb.storage.from("media").upload(path, f, { contentType: f.type, cacheControl: "31536000" });
-      if (error) {
-        setError(error.message);
-        toast(`${f.name}: ${error.message}`, "error");
+      const up = await uploadMedia(path, f);
+      if (!up.ok) {
+        setError(up.error);
+        toast(`${f.name}: ${up.error}`, "error");
       }
-      else urls.push(sb.storage.from("media").getPublicUrl(path).data.publicUrl);
+      else urls.push(up.url);
       setBusy((n) => n - 1);
     }
     onChange([...value, ...urls]);

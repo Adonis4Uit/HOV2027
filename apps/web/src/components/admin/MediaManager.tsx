@@ -12,6 +12,7 @@ import { useLocale } from "next-intl";
 import { ZoomButton } from "./Lightbox";
 import { libraryLabels, MediaLibrary } from "./MediaLibrary";
 import { useToast } from "./Toaster";
+import { uploadMedia } from "@/lib/files/upload";
 
 type Slot = { group: string; key: string; label: string; original: StaticImageData | string };
 
@@ -67,13 +68,13 @@ function Tile({ slot, url, label, d }: { slot: Slot; url?: string; label: string
       const sb = supabaseBrowser();
       const ext = (f.name.split(".").pop() ?? "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
       const path = `site/${slot.key.replace(/\./g, "-")}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
-      const { error } = await sb.storage.from("media").upload(path, f, { contentType: f.type, cacheControl: "31536000" });
-      if (error) {
-        setErr(error.message);
-        toast(error.message, "error");
+      const up = await uploadMedia(path, f);
+      if (!up.ok) {
+        setErr(up.error);
+        toast(up.error, "error");
         return;
       }
-      done(await saveMedia(slot.key, sb.storage.from("media").getPublicUrl(path).data.publicUrl));
+      done(await saveMedia(slot.key, up.url));
     });
   };
   return (

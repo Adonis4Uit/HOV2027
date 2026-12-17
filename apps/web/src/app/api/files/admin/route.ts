@@ -1,0 +1,232 @@
+/**
+ * POST /api/files/admin — the File manager (staff only). JSON body { op, … }:
+ *   list      { store, path }            → { dirs, files }      store: server | private | media | social
+ *   totals    {}                         → totals of the four stores
+ *   mkdir     { store, path }            (server stores)
+ *   delete    { store, paths[] }
+ *   move      { store, from, to }        (server stores)
+ *   copy      { items: [{ store, path }], to: "server" | "media", dir?, relink? }
+ *             copies without duplicates (same content already there = reused); relink = use the new place everywhere
+ *   sign      { path }                   → a 1-hour link to a private file
+ * POST /api/files/admin?op=zip  (form field `items` = JSON [{ store, path }]) → a .zip of the files.
+ * POST /api/files/admin?op=upload  (multipart: file, store, dir) → stores uploads.
+ */
+import { createHash } from "node:crypto";
+import { staff } from "@/lib/files/auth";
+import { clean, list, mimeOf, mkdir, move, put, read, remove, totals, type Scope } from "@/lib/files/store";
+import { zip } from "@/lib/files/zip";
+import { SUPABASE_URL } from "@/lib/supabase/config";
+import { SITE_URL } from "@/lib/site-url";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+export const maxDuration = 120;
+
+type Store = "server" | "private" | "media" | "social";
+const STORES: Store[] = ["server", "private", "media", "social"];
+const scopeOf = (s: Store): Scope => (s === "private" ? "private" : "public");
+const isServer = (s: Store) => s === "server" || s === "private";
+const pubUrl = (bucket: string, p: string) => `${SUPABASE_URL}/storage/v1/object/public/${bucket}/${p.split("/").map(encodeURIComponent).join("/")}`;
+const j = (v: unknown, status = 200) => Response.json(v, { status, headers: { "Cache-Control": "no-store" } });
+
+async function bytesOf(store: Store, p: string): Promise<Uint8Array> {
+  if (isServer(store)) return read(scopeOf(store), p);
+  const r = await fetch(pubUrl(store, p), { cache: "no-store" });
+  if (!r.ok) throw new Error(`download ${r.status}`);
+  return new Uint8Array(await r.arrayBuffer());
+}
+
+export async function POST(req: Request) {
+  const me = await staff();
+  if (!me) return j({ ok: false, error: "forbidden" }, 403);
+  const u = new URL(req.url);
+  const qop = u.searchParams.get("op");
+
+  if (qop === "zip") {
+    const form = await req.formData();
+    let items: { store: Store; path: string }[] = [];
+    try { items = JSON.parse(String(form.get("items") ?? "[]")); } catch { /* empty */ }
+    items = items.filter((x) => STORES.includes(x.store)).slice(0, 400);
+    if (items.some((x) => x.store === "private") && me.role !== "admin") return j({ ok: false, error: "forbidden" }, 403);
+    const files: { name: string; data: Uint8Array }[] = [];
+    let size = 0;
+    for (const x of items) {
+      try {
+        const data = await bytesOf(x.store, x.path);
+        size += data.length;
+        if (size > 400 * 1024 * 1024) break;
+        files.push({ name: `${x.store}/${clean(x.path)}`, data });
+      } catch { /* skipped */ }
+    }
+    const out = zip(files);
+    const name = `house-of-venus-${new Date().toISOString().slice(0, 10)}.zip`;
+    return new Response(out as unknown as BodyInit, { headers: { "Content-Type": "application/zip", "Content-Disposition": `attachment; filename="${name}"`, "Cache-Control": "no-store" } });
+  }
+
+  if (qop === "auto") {
+    // An upload of a dashboard field: goes where «Where to save» says for its area (server falls back to Supabase).
+    const form = await req.formData();
+    const f = form.get("file");
+    const rel = clean(String(form.get("path") ?? ""));
+    const area = form.get("area") === "app" ? "app" : "site";
+    if (!(f instanceof File) || !rel || f.size > 60 * 1024 * 1024) return j({ ok: false, error: "file" }, 400);
+    const data = new Uint8Array(await f.arrayBuffer());
+    const { getSettings } = await import("@/lib/settings");
+    const where = (await getSettings()).files[area];
+    if (where === "server") {
+      const r = await put("public", `${area}/${rel}`, data).catch(() => null);
+      if (r?.url) return j({ ok: true, url: `${SITE_URL}${r.url}`, store: "server", dup: r.dup });
+    }
+    const up = await me.supabase.storage.from("media").upload(rel, data, { contentType: f.type || mimeOf(rel), cacheControl: "31536000", upsert: false });
+    if (up.error) return j({ ok: false, error: up.error.message });
+    return j({ ok: true, url: pubUrl("media", rel), store: "supabase" });
+  }
+
+  if (qop === "upload") {
+    const form = await req.formData();
+    const store = (String(form.get("store") ?? "server") as Store);
+    const dir = clean(String(form.get("dir") ?? ""));
+    if (!STORES.includes(store)) return j({ ok: false, error: "store" }, 400);
+    if (store === "private" && me.role !== "admin") return j({ ok: false, error: "forbidden" }, 403);
+    const out: { name: string; path: string; url?: string; dup: boolean }[] = [];
+    for (const f of form.getAll("file")) {
+      if (!(f instanceof File) || f.size > 60 * 1024 * 1024) continue;
+      const data = new Uint8Array(await f.arrayBuffer());
+      const rel = clean(`${dir}/${f.name}`);
+      if (isServer(store)) {
+        const r = await put(scopeOf(store), rel, data);
+        out.push({ name: f.name, path: r.path, url: r.url, dup: r.dup });
+      } else {
+        const md5 = createHash("md5").update(data).digest("hex");
+        const { data: had } = await me.supabase.rpc("admin_files_find", { p_bucket: store, p_md5: md5 });
+        if (had) { out.push({ name: f.name, path: String(had), url: pubUrl(store, String(had)), dup: true }); continue; }
+        const up = await me.supabase.storage.from(store).upload(rel, data, { contentType: f.type || mimeOf(f.name), upsert: false });
+        if (!up.error) out.push({ name: f.name, path: rel, url: pubUrl(store, rel), dup: false });
+      }
+    }
+    return j({ ok: true, files: out });
+  }
+
+  const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+  const op = String(body.op ?? "");
+  const store = String(body.store ?? "server") as Store;
+  if (!["totals", "copy", "sign", "moved", "cleanup"].includes(op) && !STORES.includes(store)) return j({ ok: false, error: "store" }, 400);
+  if (store === "private" && me.role !== "admin" && op !== "totals") return j({ ok: false, error: "forbidden" }, 403);
+
+  try {
+    if (op === "list") {
+      const p = clean(String(body.path ?? ""));
+      if (isServer(store)) return j({ ok: true, ...(await list(scopeOf(store), p)) });
+      const { data, error } = await me.supabase.rpc("admin_files_list", { p_bucket: store, p_prefix: p });
+      if (error) return j({ ok: false, error: error.message });
+      const d = data as { dirs: { name: string; count: number; size: number }[]; files: { name: string; path: string; size: number; mime: string; at: string }[] };
+      return j({
+        ok: true,
+        dirs: d.dirs.map((x) => ({ name: x.name, path: clean(`${p}/${x.name}`), dir: true, size: Number(x.size ?? 0), count: x.count, at: "" })),
+        files: d.files.map((x) => ({ name: x.name, path: x.path, dir: false, size: Number(x.size ?? 0), mime: x.mime, at: x.at, url: pubUrl(store, x.path) })),
+      });
+    }
+    if (op === "totals") {
+      const [s, pv, m, so] = await Promise.all([
+        totals("public"), me.role === "admin" ? totals("private") : Promise.resolve({ count: 0, size: 0 }),
+        me.supabase.rpc("admin_files_list", { p_bucket: "media", p_prefix: "" }), me.supabase.rpc("admin_files_list", { p_bucket: "social", p_prefix: "" }),
+      ]);
+      const tot = (r: { data: unknown }) => ((r.data as { total?: { count: number; size: number } } | null)?.total ?? { count: 0, size: 0 });
+      return j({ ok: true, server: s, private: pv, media: tot(m), social: tot(so) });
+    }
+    if (op === "mkdir") {
+      if (!isServer(store)) return j({ ok: false, error: "store" }, 400);
+      await mkdir(scopeOf(store), String(body.path ?? ""));
+      return j({ ok: true });
+    }
+    if (op === "move") {
+      if (!isServer(store)) return j({ ok: false, error: "store" }, 400);
+      const to = await move(scopeOf(store), String(body.from ?? ""), String(body.to ?? ""));
+      return j({ ok: true, path: to });
+    }
+    if (op === "delete") {
+      if (me.role !== "admin") return j({ ok: false, error: "forbidden" }, 403);
+      const paths = (Array.isArray(body.paths) ? body.paths : []).map(String).slice(0, 500);
+      if (isServer(store)) { for (const p of paths) await remove(scopeOf(store), p); }
+      else { const { error } = await me.supabase.storage.from(store).remove(paths); if (error) return j({ ok: false, error: error.message }); }
+      return j({ ok: true, n: paths.length });
+    }
+    if (op === "all") {
+      // Everything of a bucket not moved yet (for «Move everything to the server»).
+      if (me.role !== "admin" || (store !== "media" && store !== "social")) return j({ ok: false, error: "forbidden" }, 403);
+      const { data, error } = await me.supabase.rpc("admin_files_all", { p_bucket: store });
+      if (error) return j({ ok: false, error: error.message });
+      return j({ ok: true, items: (data ?? []) as { name: string; size: number }[] });
+    }
+    if (op === "moved") {
+      if (me.role !== "admin") return j({ ok: false, error: "forbidden" }, 403);
+      const { data } = await me.supabase.from("file_moves").select("id, old_url, new_url, old_bucket, old_path, rows, at, cleaned_at").order("at", { ascending: false }).limit(2000);
+      return j({ ok: true, moves: data ?? [] });
+    }
+    if (op === "cleanup") {
+      // Removes from Supabase the old copies of files already moved (and used) elsewhere. Admins only.
+      if (me.role !== "admin") return j({ ok: false, error: "forbidden" }, 403);
+      const { data } = await me.supabase.from("file_moves").select("id, old_bucket, old_path, new_url").is("cleaned_at", null).not("old_bucket", "is", null).limit(300);
+      const rows = (data ?? []) as { id: number; old_bucket: string; old_path: string; new_url: string }[];
+      // Only when the new copy answers.
+      const ok: typeof rows = [];
+      for (const r of rows) { const h = await fetch(r.new_url, { method: "HEAD", cache: "no-store" }).catch(() => null); if (h?.ok) ok.push(r); }
+      for (const b of ["media", "social"]) {
+        const paths = ok.filter((r) => r.old_bucket === b).map((r) => r.old_path);
+        for (let i = 0; i < paths.length; i += 100) await me.supabase.storage.from(b).remove(paths.slice(i, i + 100));
+      }
+      if (ok.length) await me.supabase.rpc("admin_files_cleaned", { p_ids: ok.map((r) => r.id) });
+      return j({ ok: true, removed: ok.length, skipped: rows.length - ok.length });
+    }
+    if (op === "sign") {
+      const p = clean(String(body.path ?? ""));
+      const { data, error } = await me.supabase.rpc("files_sign", { p_path: p, p_ttl: 3600 });
+      if (error || !data) return j({ ok: false, error: error?.message ?? "sign" });
+      const [e, s] = String(data).split(".");
+      return j({ ok: true, url: `/api/files/p/${p.split("/").map(encodeURIComponent).join("/")}?e=${e}&s=${s}` });
+    }
+    if (op === "copy") {
+      const to = String(body.to ?? "server") as Store;
+      if (to !== "server" && to !== "media") return j({ ok: false, error: "store" }, 400);
+      const relink = body.relink === true && me.role === "admin";
+      const dir = clean(String(body.dir ?? ""));
+      const items = (Array.isArray(body.items) ? body.items : []).slice(0, 200) as { store: Store; path: string }[];
+      const out: { from: string; path?: string; url?: string; dup?: boolean; error?: string; relinked?: number }[] = [];
+      for (const x of items) {
+        if (!STORES.includes(x.store) || x.store === "private" || x.store === to) { out.push({ from: x.path, error: "store" }); continue; }
+        try {
+          const data = await bytesOf(x.store, x.path);
+          const rel = clean(dir ? `${dir}/${x.path.split("/").pop()}` : isServer(to) ? `${x.store}/${x.path}` : x.path);
+          let path = rel, url = "", dup = false;
+          if (to === "server") {
+            const r = await put("public", rel, data);
+            path = r.path; url = `${SITE_URL}${r.url}`; dup = r.dup;
+          } else {
+            const md5 = createHash("md5").update(data).digest("hex");
+            const { data: had } = await me.supabase.rpc("admin_files_find", { p_bucket: "media", p_md5: md5 });
+            if (had) { path = String(had); dup = true; }
+            else {
+              const up = await me.supabase.storage.from("media").upload(rel, data, { contentType: mimeOf(rel), upsert: false });
+              if (up.error && !/exists/i.test(up.error.message)) throw new Error(up.error.message);
+            }
+            url = pubUrl("media", path);
+          }
+          let relinked: number | undefined;
+          if (relink) {
+            const oldUrl = isServer(x.store) ? `${SITE_URL}/files/${x.path.split("/").map(encodeURIComponent).join("/")}` : pubUrl(x.store, x.path);
+            const { data: rl } = await me.supabase.rpc("admin_files_relink", { p_old: oldUrl, p_new: url, p_old_path: isServer(x.store) ? `srv:${x.path}` : x.path, p_new_path: to === "server" ? `srv:${path}` : path });
+            relinked = Number((rl as { rows?: number } | null)?.rows ?? 0);
+            await me.supabase.rpc("admin_files_moved", { p_old: oldUrl, p_new: url, p_bucket: isServer(x.store) ? null : x.store, p_path: x.path, p_rows: relinked });
+          }
+          out.push({ from: x.path, path, url, dup, relinked });
+        } catch (e) {
+          out.push({ from: x.path, error: e instanceof Error ? e.message : "error" });
+        }
+      }
+      return j({ ok: true, files: out });
+    }
+  } catch (e) {
+    return j({ ok: false, error: e instanceof Error ? e.message : "error" }, 500);
+  }
+  return j({ ok: false, error: "op" }, 400);
+}

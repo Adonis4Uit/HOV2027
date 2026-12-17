@@ -14,6 +14,7 @@ import { cn } from "@/lib/cn";
 import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, PAYMENT_DEFAULT, PAYMENT_FILES, type FooterCol, type L, type NavItem, type PaymentMethod } from "@/lib/site-structure";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { btnGhost, btnPrimary, Card, inputClass } from "./ui";
+import { uploadMedia } from "@/lib/files/upload";
 
 const LANGS: L[] = ["pl", "en", "it"];
 type Defaults = { nav: Record<string, Record<L, string>>; footer: Record<string, Record<L, string>> };
@@ -249,8 +250,8 @@ function PaymentsEditor({ methods: init, d, pending, onSave }: { methods: Paymen
     const sb = supabaseBrowser();
     const ext = (f.name.split(".").pop() ?? "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
     const path = `payments/${crypto.randomUUID().slice(0, 8)}.${ext}`;
-    const { error } = await sb.storage.from("media").upload(path, f, { contentType: f.type, cacheControl: "31536000" });
-    if (!error) setItems(items.map((x, k) => (k === i ? { ...x, image: sb.storage.from("media").getPublicUrl(path).data.publicUrl } : x)));
+    const up = await uploadMedia(path, f);
+    if (up.ok) setItems(items.map((x, k) => (k === i ? { ...x, image: up.url } : x)));
     setBusy(null);
   };
   return (

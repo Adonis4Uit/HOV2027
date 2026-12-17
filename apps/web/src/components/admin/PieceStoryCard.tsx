@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { ImageUploader } from "./ImageUploader";
 import { btnGhost, Card, inputClass, textareaClass } from "./ui";
+import { uploadMedia } from "@/lib/files/upload";
 
 const L = {
   pl: {
@@ -65,10 +66,10 @@ export function PieceStoryCard({ p, set }: { p: ProductInput; set: Set }) {
     setErr("");
     const sb = supabaseBrowser();
     const path = `voice/${p.slug || "piece"}-${Date.now()}.${ext}`;
-    const { error } = await sb.storage.from("media").upload(path, blob, { contentType: blob.type || "audio/webm", cacheControl: "31536000" });
+    const up = await uploadMedia(path, blob);
     setBusy(false);
-    if (error) return setErr(T.upErr);
-    set("audio_url", sb.storage.from("media").getPublicUrl(path).data.publicUrl);
+    if (!up.ok) return setErr(T.upErr);
+    set("audio_url", up.url);
   };
   const start = async () => {
     setErr("");

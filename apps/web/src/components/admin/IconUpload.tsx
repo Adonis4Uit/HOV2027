@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { NavIcon } from "@/components/icons/NavIcon";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useToast } from "./Toaster";
+import { uploadMedia } from "@/lib/files/upload";
 
 const T = {
   it: { up: "Icona tua", clear: "Togli l'icona personalizzata", hint: "PNG, SVG o WebP con sfondo trasparente (prende il colore del menu), max 1 MB" },
@@ -23,10 +24,10 @@ export function IconUpload({ value, onChange, locale }: { value?: string; onChan
     const sb = supabaseBrowser();
     const ext = (f.name.split(".").pop() ?? "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
     const path = `icons/${crypto.randomUUID()}.${ext}`;
-    const { error } = await sb.storage.from("media").upload(path, f, { contentType: f.type, cacheControl: "31536000" });
+    const up = await uploadMedia(path, f);
     setBusy(false);
-    if (error) return toast(error.message, "error");
-    onChange(sb.storage.from("media").getPublicUrl(path).data.publicUrl);
+    if (!up.ok) return toast(up.error, "error");
+    onChange(up.url);
   };
   return (
     <span className="inline-flex items-center gap-1.5">

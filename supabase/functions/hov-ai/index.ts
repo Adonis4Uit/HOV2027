@@ -101,7 +101,43 @@ async function setPass(key: "vault" | "gate", pw: string) {
   await vput(key, { ...(await vrow(key)), salt, hash: await hex(`${salt}:${pw}`) });
 }
 const isOwner = async (email: string) => !!email && ((await vrow("vault")).owners ?? []).map((x) => String(x).toLowerCase()).includes(email);
-const sign = async (path: string) => (await db.storage.from("ai-private").createSignedUrl(path, 3600)).data?.signedUrl ?? "";
+// ——— the file store on the site server (Admin › File manager › «Where to save»: ai = "server") ———
+// Rows stored there have a path that starts with "srv:"; public files are at <site>/files/<path>, private ones only
+// through a signed link <site>/api/files/p/<path>?e=&s= (HMAC with the Vault key hov_files_key).
+const SITE = (Deno.env.get("HOV_SITE_URL") ?? "https://houseofvenus.pl").replace(/\/$/, "");
+let FKEY = "";
+const fkey = async () => (FKEY ||= String((await db.rpc("files_key")).data ?? ""));
+const enc = (p: string) => p.split("/").map(encodeURIComponent).join("/");
+const isSrv = (p: string) => p.startsWith("srv:");
+const srvRel = (p: string) => p.replace(/^srv:/, "");
+async function filesMode(priv = false): Promise<"supabase" | "server"> {
+  const { data } = await db.from("site_settings").select("value").eq("key", "files").maybeSingle();
+  const v = (data?.value ?? null) as { ai?: string; vault?: string } | null;
+  return (priv ? v?.vault : v?.ai) === "server" ? "server" : "supabase";
+}
+async function srvPut(rel: string, bytes: Uint8Array, priv: boolean): Promise<string> {
+  const r = await fetch(`${SITE}/api/files/put`, { method: "POST", headers: { "x-hov-files-key": await fkey(), "x-path": rel, "x-private": priv ? "1" : "0", "Content-Type": "application/octet-stream" }, body: bytes });
+  const j = (await r.json().catch(() => ({}))) as { ok?: boolean; path?: string; error?: string };
+  if (!j.ok || !j.path) throw new Error(`server store: ${j.error ?? r.status}`);
+  return j.path;
+}
+async function srvGet(rel: string, priv: boolean): Promise<Uint8Array> {
+  const r = await fetch(`${SITE}/api/files/put?path=${encodeURIComponent(rel)}&private=${priv ? 1 : 0}`, { headers: { "x-hov-files-key": await fkey() } });
+  if (!r.ok) throw new Error(`server store: ${r.status}`);
+  return new Uint8Array(await r.arrayBuffer());
+}
+async function srvDel(rel: string, priv: boolean) {
+  await fetch(`${SITE}/api/files/put?path=${encodeURIComponent(rel)}&private=${priv ? 1 : 0}`, { method: "DELETE", headers: { "x-hov-files-key": await fkey() } }).catch(() => null);
+}
+async function srvSign(rel: string, ttl = 3600) {
+  const e = Math.floor(Date.now() / 1000) + ttl;
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(await fkey()), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(`${rel}:${e}`)));
+  return `${SITE}/api/files/p/${enc(rel)}?e=${e}&s=${[...sig].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
+}
+const slugPart = (v: unknown, f: string) => String(v ?? "").toLowerCase().replace(/[^a-z0-9.]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || f;
+
+const sign = async (path: string) => (isSrv(path) ? srvSign(srvRel(path)) : (await db.storage.from("ai-private").createSignedUrl(path, 3600)).data?.signedUrl ?? "");
 
 // ——— the agent's tools (read only) ———
 const since = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
@@ -318,8 +354,11 @@ Deno.serve(async (req) => {
       if (body.source) q = q.eq("source", String(body.source));
       const { data } = await q;
       const rows = data ?? [];
-      const signed = rows.length ? (await db.storage.from("ai-private").createSignedUrls(rows.map((r) => r.path), 3600)).data ?? [] : [];
-      return json({ ok: true, images: rows.map((r, i) => ({ ...r, private: true, at: r.created_at, url: signed[i]?.signedUrl ?? "" })) });
+      const sup = rows.filter((r) => !isSrv(r.path));
+      const signedSup = sup.length ? (await db.storage.from("ai-private").createSignedUrls(sup.map((r) => r.path), 3600)).data ?? [] : [];
+      const byPath = new Map(sup.map((r, i) => [r.path, signedSup[i]?.signedUrl ?? ""]));
+      const urls = await Promise.all(rows.map((r) => (isSrv(r.path) ? srvSign(srvRel(r.path)) : Promise.resolve(byPath.get(r.path) ?? ""))));
+      return json({ ok: true, images: rows.map((r, i) => ({ ...r, private: true, at: r.created_at, url: urls[i] ?? "" })) });
     }
     const { data: row } = await db.from("ai_images").select("id, path, private").eq("id", String(body.id ?? "")).maybeSingle();
     if (!row) return json({ ok: false, error: "notfound" });
@@ -333,13 +372,26 @@ Deno.serve(async (req) => {
     }
     if (body.op === "vaultDelete") {
       if (!row.private) return json({ ok: false, error: "notprivate" });
-      await db.storage.from("ai-private").remove([row.path]);
+      if (isSrv(row.path)) await srvDel(srvRel(row.path), true);
+      else await db.storage.from("ai-private").remove([row.path]);
       await db.from("ai_images").delete().eq("id", row.id);
       return json({ ok: true });
     }
     if (body.op === "vaultAdd" || body.op === "vaultPublic") {
       const toPriv = body.op === "vaultAdd";
       if (row.private === toPriv) return json({ ok: true });
+      if (isSrv(row.path)) {
+        // On the site server: copy to the other folder (public ↔ private), then remove the old copy.
+        const rel = srvRel(row.path);
+        const bytes = await srvGet(rel, !toPriv).catch(() => null);
+        if (!bytes) return json({ ok: false, error: "server store: download" });
+        const np = await srvPut(`${toPriv ? "vault" : "ai"}/${rel.split("/").slice(1).join("/")}`, bytes, toPriv);
+        const url = toPriv ? "" : `${SITE}/files/${enc(np)}`;
+        const { error } = await db.from("ai_images").update({ private: toPriv, path: `srv:${np}`, url }).eq("id", row.id);
+        if (error) return json({ ok: false, error: error.message });
+        await srvDel(rel, !toPriv);
+        return json({ ok: true, id: row.id, path: `srv:${np}`, url: toPriv ? await srvSign(np) : url, private: toPriv });
+      }
       const from = toPriv ? "media" : "ai-private", to = toPriv ? "ai-private" : "media";
       const dl = await db.storage.from(from).download(row.path);
       if (dl.error || !dl.data) return json({ ok: false, error: `storage: ${dl.error?.message ?? "download"}` });
@@ -433,6 +485,19 @@ Deno.serve(async (req) => {
 
   const save = async (bytes: Uint8Array, mime: string, row: Record<string, unknown>, priv = false) => {
     const ext = mime.includes("jpeg") ? "jpg" : mime.includes("webp") ? "webp" : mime.includes("gif") ? "gif" : "png";
+    if ((await filesMode(priv)) === "server") {
+      // Organised on the site server: ai|vault / service / model / month / file. If the server does not answer,
+      // the image goes to Supabase below (nothing lost; the File manager can move it later).
+      const m = String(row.model ?? "");
+      const prov = slugPart(row.provider ?? m.split(":")[0], "other");
+      const rel0 = `${priv ? "vault" : "ai"}/${prov}/${slugPart(m.split(":").slice(1).join("-") || m || row.kind, "image")}/${new Date().toISOString().slice(0, 7)}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
+      const rel = await srvPut(rel0, bytes, priv).catch(() => "");
+      if (rel) {
+        const url = priv ? await srvSign(rel) : `${SITE}/files/${enc(rel)}`;
+        const { data } = await db.from("ai_images").insert({ path: `srv:${rel}`, url: priv ? "" : url, private: priv, created_by: me.id, ...row }).select("id").maybeSingle();
+        return { id: data?.id ?? null, url, path: `srv:${rel}`, private: priv };
+      }
+    }
     const bucket = priv ? "ai-private" : "media";
     const path = `${priv ? "vault" : "ai"}/${new Date().toISOString().slice(0, 7)}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
     const up = await db.storage.from(bucket).upload(path, bytes, { contentType: mime, upsert: false });
@@ -546,7 +611,8 @@ Deno.serve(async (req) => {
       p = data?.path ?? path;
       await db.from("ai_images").delete().eq("id", String(body.id));
     }
-    if (p.startsWith("ai/")) await db.storage.from("media").remove([p]);
+    if (isSrv(p)) await srvDel(srvRel(p), false);
+    else if (p.startsWith("ai/")) await db.storage.from("media").remove([p]);
     return json({ ok: true });
   }
 

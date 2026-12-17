@@ -13,6 +13,8 @@ import { HovAppData, type AdminAppMember, type AdminAppOrder } from "./HovAppDat
 import { TestMode } from "./TestMode";
 import { AccessEditor } from "./AccessEditor";
 import { AreasEditor, PromoEditor } from "./AreasEditor";
+import { FileManager } from "./FileManager";
+import { FILES_DEFAULT, type FilesSettings } from "@/lib/files-settings";
 import { APP_AREAS_DEFAULT, type AppAreas } from "@/lib/app-areas";
 import { APP_PROMO_DEFAULT, type AppPromo } from "@/lib/app-promo";
 import { TestLab } from "./TestLab";
@@ -29,7 +31,7 @@ import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass, labelClass, t
 const L = {
   it: {
     lead: "La seconda dashboard: tutto ciò che riguarda la HOV APP (/hovapp) e il camerino 3D. Ogni cosa qui si accende, si spegne e si modifica senza toccare il codice.",
-    tabs: { areas: "Aree e livelli", promo: "Promozioni", ai: "Intelligenza artificiale", overview: "Panoramica", design: "Skin e design dell'app", features: "Funzioni extra", links: "Collegamenti", look: "Aspetto e logo", fitting: "Camerino 3D", pieces: "Capi del camerino", prices: "Prezzi e pagamenti", access: "Accesso: gratis o a pagamento", tests: "Prove e profili di prova", data: "Utenti e ordini", signin: "Accesso Google / Facebook" },
+    tabs: { files: "File dell'app", areas: "Aree e livelli", promo: "Promozioni", ai: "Intelligenza artificiale", overview: "Panoramica", design: "Skin e design dell'app", features: "Funzioni extra", links: "Collegamenti", look: "Aspetto e logo", fitting: "Camerino 3D", pieces: "Capi del camerino", prices: "Prezzi e pagamenti", access: "Accesso: gratis o a pagamento", tests: "Prove e profili di prova", data: "Utenti e ordini", signin: "Accesso Google / Facebook" },
     lookLead: "L'aspetto dell'app: le skin tra cui scegliere, il logo, la tenda del camerino e la fascia in home.",
     skinsTitle: "Skin attive", skinsHelp: "Accendi le skin che chi usa l'app può scegliere (in Io › Aspetto). Quella predefinita resta sempre disponibile.", skinDefault: "predefinita", makeDefault: "Rendi predefinita", scannerTitle: "Self scanner", scannerV2: "Nuovo: automatico, con riconoscimento del viso", scannerClassic: "Classico: punti scelti a mano", scannerHelp: "Puoi tornare al primo scanner in qualsiasi momento: resta disponibile.", skinPicker: "Lascia scegliere la skin a chi usa l'app", skinPickerHelp: "Spento: tutti vedono solo la skin predefinita.",
     skinNames: { venus: "Venere (viola e oro)", midnight: "Mezzanotte (zaffiro)", emerald: "Smeraldo", rosegold: "Oro rosa", obsidian: "Ossidiana (nero e oro)", aurora: "Aurora (menta e viola)", cobalt: "Nero cobalto (predefinita)", garnet: "Granato (vino e oro)", pearl: "Perla nera (argento)", graphite: "Grafite (pro, sobria)", navy: "Blu navy (pro, sobria)", stone: "Pietra (pro, sobria)", glassice: "Vetro ghiaccio", glassrose: "Vetro rosa", glasssmoke: "Vetro fumé" },
@@ -62,7 +64,7 @@ const L = {
   },
   en: {
     lead: "The second dashboard: everything about the HOV APP (/hovapp) and the 3D fitting room. Each thing here can be switched on, off and edited without touching code.",
-    tabs: { areas: "Areas & levels", promo: "Promotions", ai: "AI", overview: "Overview", design: "App skins & design", features: "Extra features", links: "Links", look: "Look & logo", fitting: "3D fitting room", pieces: "Fitting-room pieces", prices: "Prices & payments", access: "Access: free or paid", tests: "Tests & test profiles", data: "Members & orders", signin: "Google / Facebook sign-in" },
+    tabs: { files: "App files", areas: "Areas & levels", promo: "Promotions", ai: "AI", overview: "Overview", design: "App skins & design", features: "Extra features", links: "Links", look: "Look & logo", fitting: "3D fitting room", pieces: "Fitting-room pieces", prices: "Prices & payments", access: "Access: free or paid", tests: "Tests & test profiles", data: "Members & orders", signin: "Google / Facebook sign-in" },
     lookLead: "How the app looks: the skins to choose from, the logo, the fitting-room curtain and the band on the home screen.",
     skinsTitle: "Skins switched on", skinsHelp: "Switch on the skins members may choose (in Me › Look). The default one is always available.", skinDefault: "default", makeDefault: "Make default", scannerTitle: "Self scanner", scannerV2: "New: automatic, with face detection", scannerClassic: "Classic: points set by hand", scannerHelp: "You can go back to the first scanner at any time: it stays available.", skinPicker: "Let members choose their skin", skinPickerHelp: "Off: everyone sees the default skin only.",
     skinNames: { venus: "Venus (plum and gold)", midnight: "Midnight (sapphire)", emerald: "Emerald", rosegold: "Rose gold", obsidian: "Obsidian (black and gold)", aurora: "Aurora (mint and violet)", cobalt: "Cobalt black (default)", garnet: "Garnet (wine and gold)", pearl: "Black pearl (silver)", graphite: "Graphite (pro, sober)", navy: "Navy (pro, sober)", stone: "Stone (pro, sober)", glassice: "Ice glass", glassrose: "Rose glass", glasssmoke: "Smoked glass" },
@@ -95,7 +97,7 @@ const L = {
   },
   pl: {
     lead: "Drugi panel: wszystko, co dotyczy HOV APP (/hovapp) i przymierzalni 3D. Każdą rzecz można tu włączyć, wyłączyć i edytować bez dotykania kodu.",
-    tabs: { areas: "Obszary i poziomy", promo: "Promocje", ai: "Sztuczna inteligencja", overview: "Podsumowanie", design: "Skórki i projekt aplikacji", features: "Funkcje dodatkowe", links: "Odnośniki", look: "Wygląd i logo", fitting: "Przymierzalnia 3D", pieces: "Rzeczy w przymierzalni", prices: "Ceny i płatności", access: "Dostęp: darmowe czy płatne", tests: "Testy i profile testowe", data: "Użytkownicy i zamówienia", signin: "Logowanie Google / Facebook" },
+    tabs: { files: "Pliki aplikacji", areas: "Obszary i poziomy", promo: "Promocje", ai: "Sztuczna inteligencja", overview: "Podsumowanie", design: "Skórki i projekt aplikacji", features: "Funkcje dodatkowe", links: "Odnośniki", look: "Wygląd i logo", fitting: "Przymierzalnia 3D", pieces: "Rzeczy w przymierzalni", prices: "Ceny i płatności", access: "Dostęp: darmowe czy płatne", tests: "Testy i profile testowe", data: "Użytkownicy i zamówienia", signin: "Logowanie Google / Facebook" },
     lookLead: "Wygląd aplikacji: skórki do wyboru, logo, kotara przymierzalni i pas na ekranie głównym.",
     skinsTitle: "Włączone skórki", skinsHelp: "Włącz skórki, które użytkownicy mogą wybrać (w Ja › Wygląd). Domyślna jest zawsze dostępna.", skinDefault: "domyślna", makeDefault: "Ustaw jako domyślną", scannerTitle: "Self scanner", scannerV2: "Nowy: automatyczny, z rozpoznawaniem twarzy", scannerClassic: "Klasyczny: punkty wybierane ręcznie", scannerHelp: "Do pierwszego skanera można wrócić w każdej chwili: zostaje dostępny.", skinPicker: "Pozwól użytkownikom wybierać skórkę", skinPickerHelp: "Wyłączone: wszyscy widzą tylko domyślną skórkę.",
     skinNames: { venus: "Wenus (śliwka i złoto)", midnight: "Północ (szafir)", emerald: "Szmaragd", rosegold: "Różowe złoto", obsidian: "Obsydian (czerń i złoto)", aurora: "Zorza (mięta i fiolet)", cobalt: "Czerń kobaltowa (domyślna)", garnet: "Granat (wino i złoto)", pearl: "Czarna perła (srebro)", graphite: "Grafit (pro, stonowana)", navy: "Navy (pro, stonowana)", stone: "Kamień (pro, stonowana)", glassice: "Szkło lodowe", glassrose: "Szkło różane", glasssmoke: "Szkło dymione" },
@@ -131,7 +133,7 @@ type Lang = keyof typeof L;
 export const hovAppLead = (locale: string) => (L[locale as Lang] ?? L.en).lead;
 
 const LANGS = ["pl", "en", "it"] as const;
-const TABS = ["overview", "design", "features", "ai", "areas", "access", "promo", "prices", "tests", "data", "links", "look", "fitting", "pieces", "signin"] as const;
+const TABS = ["overview", "design", "features", "ai", "areas", "access", "promo", "prices", "tests", "files", "data", "links", "look", "fitting", "pieces", "signin"] as const;
 const viewsToList = (v?: Views) => [v?.front, v?.side, v?.back].filter((x): x is string => !!x);
 const listToViews = (l: string[]): Views | undefined => (l.length ? { front: l[0], side: l[1], back: l[2] } : undefined);
 
@@ -156,7 +158,7 @@ const OPEN_UI = {
   pl: { label: "Zawsze otwieraj na pustym manekinie (kobieta, widok foto)", help: "Włączone: każda wizyta zaczyna się od pustego manekina kobiecego w widoku foto. Wyłączone: wraca ostatni look, w 3D." },
 } as const;
 
-export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inApp = false, startTab, eurRate = 4.3, aiPanel }: { aiPanel?: React.ReactNode; fontClass?: string; inApp?: boolean; startTab?: string; eurRate?: number; initial: { brand?: AppBrand; features?: Features; app: HovAppSettings; plans: AppPlans; areas?: AppAreas; promo?: AppPromo; garments: Garment[]; saved: boolean; providers: AuthProviders; orders: AdminAppOrder[]; members: AdminAppMember[]; testMode: { site: boolean; app: boolean }; myEmail: string; admin: boolean }; savedLabel: string; errorLabel: string }) {
+export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inApp = false, startTab, eurRate = 4.3, aiPanel }: { aiPanel?: React.ReactNode; fontClass?: string; inApp?: boolean; startTab?: string; eurRate?: number; initial: { brand?: AppBrand; features?: Features; app: HovAppSettings; plans: AppPlans; areas?: AppAreas; promo?: AppPromo; files?: FilesSettings; garments: Garment[]; saved: boolean; providers: AuthProviders; orders: AdminAppOrder[]; members: AdminAppMember[]; testMode: { site: boolean; app: boolean }; myEmail: string; admin: boolean }; savedLabel: string; errorLabel: string }) {
   const locale = useLocale();
   const t = L[locale as Lang] ?? L.en;
   const cl = (locale === "it" || locale === "pl" ? locale : "en") as "it" | "en" | "pl";
@@ -248,6 +250,7 @@ export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inAp
       {tab === "access" && <AccessEditor initial={initial.plans} />}
       {tab === "areas" && <AreasEditor initial={initial.areas ?? APP_AREAS_DEFAULT} />}
       {tab === "promo" && <PromoEditor initial={initial.promo ?? APP_PROMO_DEFAULT} />}
+      {tab === "files" && <FileManager initial={initial.files ?? FILES_DEFAULT} admin={initial.admin} root="app" />}
       {tab === "tests" && (
         <>
           <TestLab plans={{ monthly: initial.plans.monthly, yearly: initial.plans.yearly, packs: initial.plans.packs }} testMode={initial.testMode} />
