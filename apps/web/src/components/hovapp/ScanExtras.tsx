@@ -11,6 +11,7 @@ import { hex, SEASON_PALETTE, type Season } from "@/lib/season";
 import { markBadge } from "@/lib/app-badges";
 import { askVision, toDataUrl, type VisionGarment } from "@/lib/vision";
 import { ScanRing } from "@/components/tools/ScanRing";
+import { SiteLink } from "@/components/hovapp/SiteLink";
 
 export type PalettePiece = { slug: string; title: string; colour: string | null; price: string; img: string | null };
 
@@ -401,7 +402,7 @@ function PaletteShop({ season, hasScan, pieces }: { season: Season; hasScan: boo
       {list.length ? (
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {list.map((x) => (
-            <Link key={x.slug} href={`/shop/${x.slug}`} className="group min-w-0 overflow-hidden rounded-2xl border border-white/10">
+            <SiteLink key={x.slug} href={`/shop/${x.slug}`} className="group min-w-0 overflow-hidden rounded-2xl border border-white/10">
               <span className="relative block aspect-[3/4] bg-white/5">
                 {x.img && <img src={x.img} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />}
                 <span className="absolute top-2 right-2">{sw(x.h, "h-5 w-5")}</span>
@@ -410,7 +411,7 @@ function PaletteShop({ season, hasScan, pieces }: { season: Season; hasScan: boo
                 <span className="block truncate font-display text-base leading-tight">{x.title}</span>
                 <span className="block font-mono text-[11px] text-[color:var(--app-ink)]/70">{x.price}</span>
               </span>
-            </Link>
+            </SiteLink>
           ))}
         </div>
       ) : <p className="mt-3 text-sm text-[color:var(--app-ink)]/60">{t("shop.none")}</p>}

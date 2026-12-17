@@ -18,7 +18,7 @@ const T = {
     en: "For each app feature: free, Premium only, credits only, or Premium or credits. The cost in credits opens it once for good or each time it is used. The administrator always sees everything (unless trying a test profile). The rule is also checked on the server.",
     it: "Per ogni funzione dell'app: gratis, solo Premium, solo crediti, oppure Premium o crediti. Il costo in crediti la apre una volta per sempre o a ogni uso. L'amministratrice vede sempre tutto (tranne quando prova un profilo di prova). La regola è controllata anche sul server.",
   },
-  groups: { scanner: { pl: "Skaner", en: "Scanner", it: "Scanner" }, astro: { pl: "Astrologia", en: "Astrology", it: "Astrologia" }, extras: { pl: "Dodatki", en: "Extras", it: "Extra" } },
+  groups: { scanner: { pl: "Skaner", en: "Scanner", it: "Scanner" }, astro: { pl: "Astrologia", en: "Astrology", it: "Astrologia" }, extras: { pl: "Dodatki", en: "Extras", it: "Extra" }, deep: { pl: "Głębokie odczyty (AI, zapisane w profilu)", en: "Deep readings (AI, saved in the profile)", it: "Letture profonde (IA, salvate nel profilo)" } },
   mode: { free: { pl: "Darmowe", en: "Free", it: "Gratis" }, premium: { pl: "Tylko Premium", en: "Premium only", it: "Solo Premium" }, credits: { pl: "Tylko kredyty", en: "Credits only", it: "Solo crediti" }, either: { pl: "Premium lub kredyty", en: "Premium or credits", it: "Premium o crediti" } },
   per: { once: { pl: "raz na zawsze", en: "once for good", it: "una volta per sempre" }, use: { pl: "za każde użycie", en: "each use", it: "a ogni uso" } },
   cost: { pl: "kredyty", en: "credits", it: "crediti" },
@@ -64,7 +64,7 @@ export function AccessEditor({ initial }: { initial: AppPlans }) {
     <div className="space-y-6">
       <Card title={T.title[L]} action={<button type="button" disabled={pending} className={btnGhost} onClick={() => { const g = { ...ACCESS_DEFAULT }; const f = [...SCAN_FREE_DEFAULT]; setGates(g); setFree(f); saveAll(g, f); }}>{T.resetAll[L]}</button>}>
         <p className="mb-5 text-sm leading-relaxed text-black/55 dark:text-white/55">{T.lead[L]}</p>
-        {(["scanner", "astro", "extras"] as const).map((grp) => (
+        {(["scanner", "astro", "extras", "deep"] as const).map((grp) => (
           <div key={grp} className="mb-6">
             <p className="mb-2 text-[11px] tracking-[0.2em] text-[#8A6A33] uppercase dark:text-[#C6A15B]">{T.groups[grp][L]}</p>
             <ul className="divide-y divide-black/5 rounded-lg border border-black/5 dark:divide-white/10 dark:border-white/10">

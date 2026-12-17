@@ -13,6 +13,7 @@ import { useOracle } from "@/components/matrix/OracleProvider";
 import { pickLang } from "@/lib/tarot";
 import { track } from "@/lib/track";
 import { Gated, appSignIn } from "../Gate";
+import { SiteLink } from "@/components/hovapp/SiteLink";
 
 type Board = { id: string; title: string; updated_at: string };
 type Item = { id: number; board_id: string; kind: "piece" | "color" | "card" | "quote" | "image" | "note"; ref: string; note: string | null; sort: number };
@@ -211,7 +212,7 @@ export function MoodBoards() {
           </div>
           {add === "piece" && (
             <div className={cn(tile, "p-3")}>
-              {wish.length === 0 ? <p className="p-2 text-center text-sm opacity-70">{t("noWish")} <Link href="/shop" className="underline">{t("toShop")}</Link></p> : (
+              {wish.length === 0 ? <p className="p-2 text-center text-sm opacity-70">{t("noWish")} <SiteLink href="/shop" className="underline">{t("toShop")}</SiteLink></p> : (
                 <ul className="grid grid-cols-3 gap-2">
                   {wish.map((p) => (
                     <li key={p.id}><button type="button" onClick={() => void addItem("piece", p.id)} className="block w-full overflow-hidden rounded-xl text-left"><img src={pImg(p)} alt="" className="aspect-[4/5] w-full object-cover" /><span className="mt-1 line-clamp-2 block text-[11px] leading-snug">{p.title}</span></button></li>
@@ -253,7 +254,7 @@ export function MoodBoards() {
                 const a = it.kind === "card" ? arcanum(Number(it.ref)) : null;
                 return (
                   <li key={it.id} className={cn(tile, "break-inside-avoid overflow-hidden")}>
-                    {it.kind === "piece" && p && <Link href={`/shop/${p.slug}`} className="block"><img src={pImg(p)} alt="" className="aspect-[4/5] w-full object-cover" /><span className="block p-2 text-[11px] leading-snug">{p.title}</span></Link>}
+                    {it.kind === "piece" && p && <SiteLink keep href={`/shop/${p.slug}`} className="block"><img src={pImg(p)} alt="" className="aspect-[4/5] w-full object-cover" /><span className="block p-2 text-[11px] leading-snug">{p.title}</span></SiteLink>}
                     {it.kind === "card" && a && <div><img src={imgSrc(a.image)} alt="" className="aspect-[2/3] w-full object-cover" /><span className="block p-2 text-center text-[11px]">{a.numeral} · {a.name[lang]}</span></div>}
                     {it.kind === "image" && <img src={it.ref} alt="" className="w-full object-cover" />}
                     {it.kind === "color" && <div className="flex aspect-square items-end p-3" style={{ background: it.ref }}><span className="rounded-full bg-black/40 px-2 py-0.5 text-[10px] text-white">{it.note || it.ref}</span></div>}

@@ -10,6 +10,7 @@ import { routing } from "@/i18n/routing";
 import { signNames } from "@/lib/i18n-helpers";
 import { getSiteImages } from "@/lib/site-media";
 import { PALETTES } from "@/lib/style";
+import { SiteLink } from "@/components/hovapp/SiteLink";
 
 export const revalidate = 3600;
 export function generateStaticParams() {
@@ -51,8 +52,8 @@ export default async function AppSign({ params }: { params: Promise<{ locale: st
       <VenusVisit sign={s} signIn={signsIn[s] ?? s} />
       <Decans sign={s} />
       <div className="grid grid-cols-2 gap-3">
-        <Link href={`/venus/${s}`} className="flex h-12 items-center justify-center rounded-2xl bg-[color:var(--app-ink)] text-[10px] tracking-[0.22em] text-[#0C0B0D] uppercase">{t("chapter")}</Link>
-        <Link href={`/shop?venus=${s}`} className="flex h-12 items-center justify-center rounded-2xl border border-white/20 text-[10px] tracking-[0.22em] uppercase">{t("pieces")}</Link>
+        <SiteLink href={`/venus/${s}`} className="flex h-12 items-center justify-center rounded-2xl bg-[color:var(--app-ink)] text-[10px] tracking-[0.22em] text-[#0C0B0D] uppercase">{t("chapter")}</SiteLink>
+        <SiteLink href={`/shop?venus=${s}`} className="flex h-12 items-center justify-center rounded-2xl border border-white/20 text-[10px] tracking-[0.22em] uppercase">{t("pieces")}</SiteLink>
       </div>
       <nav className="flex items-center justify-between text-[10px] tracking-[0.22em] uppercase">
         <Link href={`/hovapp/venus/${prev}`} className="flex h-11 items-center gap-2 rounded-full border border-white/15 px-4">← {signs[prev]}</Link>

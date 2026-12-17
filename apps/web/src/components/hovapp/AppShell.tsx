@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useLocale, useTranslations } from "next-intl";
 import { AppInstall } from "./AppInstall";
-import type { CSSProperties } from "react";
+import { Suspense, type CSSProperties } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { TabIcon, type TabSet } from "@/components/icons/TabIcons";
@@ -46,7 +46,9 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
   const look = resolveLook(brand);
   const first = (profile?.full_name ?? "").split(" ")[0];
   const active = (href: string) => (href === "/hovapp" ? path === href : path.startsWith(href));
-  const tabs = brand.tabs.filter((x) => x.on);
+  const { areas } = useAppConfig();
+  const TAB_AREA: Record<string, string> = { venus: "venus", oracle: "oracle", fitting: "fitting", scanner: "scanner" };
+  const tabs = brand.tabs.filter((x) => x.on && areas.rules[TAB_AREA[x.key] ?? ""]?.mode !== "hidden");
   const label = (x: AppTab) => say3(x.label, locale) || t(`tabs.${x.key}`);
   const style = { "--app-r": String(look.radius), ...fontVars(look.display, look.body), ...colorVars(brand.colors) } as CSSProperties;
   const isAdmin = profile?.role === "admin";
@@ -113,9 +115,10 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
         <ImpersonateBar app />
       </header>
       <AppSystem />
+      <Suspense fallback={null}><PromoRunner /></Suspense>
 
       <main key={path} className={cn("mx-auto animate-[hov-app-in_.6s_cubic-bezier(.2,.8,.2,1)_backwards] px-5 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))]", path.startsWith("/hovapp/admin") ? "max-w-6xl" : "max-w-3xl")}>
-        {children}
+        <AreaGate>{children}</AreaGate>
       </main>
 
       <Dock tabs={tabs} dock={look.dock} labels={look.labels} iconSet={look.icons} active={active} label={label} name={t("name")} />

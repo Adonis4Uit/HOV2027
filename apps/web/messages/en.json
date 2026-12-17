@@ -4473,6 +4473,50 @@
       "ios": "On iPhone: tap Share (the square with the arrow), then “Add to Home Screen”.",
       "close": "Close",
       "later": "Not now"
+    },
+    "area": {
+      "mode": {
+        "open": "Open",
+        "account": "With an account",
+        "credits": "With Venus Point",
+        "premium": "Premium only",
+        "either": "Premium or Venus Point",
+        "soon": "Coming soon",
+        "hidden": "Not available"
+      },
+      "text": {
+        "open": "",
+        "account": "Create a free House of Venus account (the same on the site and in the app) to open {name}.",
+        "credits": "Open {name} for good with {cost} Venus Point.",
+        "premium": "{name} is part of Premium.",
+        "either": "{name} is open with Premium, or for good with {cost} Venus Point.",
+        "soon": "{name} is being prepared: it opens soon.",
+        "hidden": "This part of the app is not available."
+      },
+      "home": "Back to Today",
+      "badge": {
+        "credits": "Venus Point",
+        "premium": "Premium",
+        "either": "Premium · VP",
+        "soon": "Soon"
+      }
+    },
+    "promo": {
+      "title": "Invite a friend",
+      "lead": "Share your code: when a friend joins and enters it, you get {me} Venus Point and she gets {friend}.",
+      "share": "Share the invite",
+      "copied": "Invite copied: paste it in a message.",
+      "shareText": "Join me in the HOV Venus App: with my code you get {n} Venus Point.",
+      "enter": "A friend's code",
+      "redeem": "Use the code",
+      "invited": "Welcome gift: {n} Venus Point added.",
+      "birthday": "Happy birthday from House of Venus: {n} Venus Point for you.",
+      "err": {
+        "code": "This code doesn't exist.",
+        "used": "You have already used an invite code.",
+        "late": "Codes can be used in the first 14 days after joining.",
+        "off": "Invites are not active right now."
+      }
     }
   },
   "Fitting": {

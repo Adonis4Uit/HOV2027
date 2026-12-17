@@ -16,6 +16,7 @@ import { clearScan, readScan, scanOwner, writeScan } from "@/lib/scan-store";
 import { useAppConfig } from "./AppConfig";
 import { LockCard, useGate } from "./Gate";
 import { useMyChart } from "./useMyChart";
+import { SiteLink } from "@/components/hovapp/SiteLink";
 
 type Stage = "intro" | "camera" | "scan" | "noface" | "result";
 type Model = "idle" | "loading" | "ready" | "off";
@@ -793,12 +794,12 @@ export function SelfScannerV2(_props: { cost?: number }) {
                   <>
                     <p className="font-display text-2xl leading-tight">{t("venus.noneTitle")}</p>
                     <p className="mt-2 text-sm leading-relaxed text-[color:var(--app-ink)]/75">{t("venus.noneText")}</p>
-                    <Link href="/calculator" className={cn(btn, gold, "mt-4")}>{t("venus.calc")}</Link>
+                    <SiteLink href="/calculator" className={cn(btn, gold, "mt-4")}>{t("venus.calc")}</SiteLink>
                   </>
                 )}
                 <div className="mt-6 grid gap-2 sm:flex sm:flex-wrap">
                   <Link href="/hovapp/fitting" className={cn(btn, "bg-[color:var(--app-ink)] text-[#0C0B0D]")}>{tl("toFitting")}</Link>
-                  {venus && <Link href={`/shop?venus=${venus}`} className={cn(btn, ghost)}>{tl("toShop")}</Link>}
+                  {venus && <SiteLink href={`/shop?venus=${venus}`} className={cn(btn, ghost)}>{tl("toShop")}</SiteLink>}
                 </div>
               </div>
             )}

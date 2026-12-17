@@ -9,7 +9,7 @@ type L3 = { pl: string; en: string; it: string };
 export type GateMode = "free" | "premium" | "credits" | "either";
 export type GatePer = "once" | "use";
 export type Gate = { mode: GateMode; cost: number; per: GatePer };
-export type AccessGroup = "scanner" | "astro" | "extras";
+export type AccessGroup = "scanner" | "astro" | "extras" | "deep";
 
 type Def = { kind: string; group: AccessGroup; label: L3; def: Gate };
 
@@ -33,6 +33,11 @@ export const ACCESS_DEFS = [
   { kind: "venusTwin", group: "extras", label: { pl: "Bliźniaczki Wenus", en: "Venus twins", it: "Gemelle di Venere" }, def: { mode: "premium", cost: 0, per: "once" } },
   { kind: "rituals", group: "extras", label: { pl: "Rytuały nowiu i pełni", en: "New and full moon rituals", it: "Rituali di luna nuova e piena" }, def: { mode: "free", cost: 0, per: "once" } },
   { kind: "wallpaper", group: "extras", label: { pl: "Tapeta dnia", en: "Wallpaper of the day", it: "Sfondo del giorno" }, def: { mode: "free", cost: 0, per: "once" } },
+  { kind: "deep.matrix", group: "deep", label: { pl: "Głęboki odczyt Matrycy", en: "Deep reading of the Matrix", it: "Lettura profonda della Matrice" }, def: { mode: "credits", cost: 15, per: "use" } },
+  { kind: "deep.compat", group: "deep", label: { pl: "Głęboki odczyt zgodności", en: "Deep compatibility reading", it: "Lettura profonda della compatibilità" }, def: { mode: "credits", cost: 12, per: "use" } },
+  { kind: "deep.tarot", group: "deep", label: { pl: "Głęboki odczyt kart", en: "Deep tarot reading", it: "Lettura profonda dei tarocchi" }, def: { mode: "credits", cost: 8, per: "use" } },
+  { kind: "deep.solar", group: "deep", label: { pl: "Głęboki odczyt Powrotu Słońca", en: "Deep solar return reading", it: "Lettura profonda del ritorno solare" }, def: { mode: "credits", cost: 12, per: "use" } },
+  { kind: "deep.scan", group: "deep", label: { pl: "Głęboki odczyt skanu", en: "Deep scan reading", it: "Lettura profonda dello scan" }, def: { mode: "credits", cost: 10, per: "use" } },
   { kind: "boards", group: "extras", label: { pl: "Moje tablice", en: "My boards", it: "Le mie bacheche" }, def: { mode: "free", cost: 0, per: "once" } },
 ] as const satisfies readonly Def[];
 

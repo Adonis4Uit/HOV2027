@@ -12,6 +12,7 @@ import { destinyMatrix, yearArcanum, type MatrixPointKey } from "@/lib/numerolog
 import { pickLang } from "@/lib/tarot";
 import { useAppAccount } from "./useAppAccount";
 import { useMyChart } from "./useMyChart";
+import { SiteLink } from "@/components/hovapp/SiteLink";
 
 type Chapter = { key: string; icon: IconName; points: MatrixPointKey[]; free?: boolean; year?: boolean };
 /** The Matrix read as a book: who you are first (free), then love, money, the karmic tail, the family lines and the purposes. */
@@ -172,7 +173,7 @@ export function AppMatrixChapters({ cost }: { cost: number }) {
                         c.points.map(point)
                       )}
                       {!isLocked && c.key === "love" && <Link href="/hovapp/venus#compat" className="inline-flex h-10 items-center rounded-full border border-white/20 px-4 text-[10px] tracking-[0.2em] uppercase">{t("toCompat")} →</Link>}
-                      {!isLocked && c.key === "purpose" && <Link href="/readings/matrix" className="inline-flex h-10 items-center rounded-full border border-white/20 px-4 text-[10px] tracking-[0.2em] uppercase">{t("toReading")} →</Link>}
+                      {!isLocked && c.key === "purpose" && <SiteLink href="/readings/matrix" className="inline-flex h-10 items-center rounded-full border border-white/20 px-4 text-[10px] tracking-[0.2em] uppercase">{t("toReading")} →</SiteLink>}
                     </div>
                   )}
                 </li>

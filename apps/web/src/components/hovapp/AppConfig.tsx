@@ -3,9 +3,11 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import { allowedSkins, DEFAULT_SKIN, isSkin, type AppSkin } from "@/lib/app-skins";
 import { APP_BRAND_DEFAULT, type AppBrand } from "@/lib/app-brand";
 import { ACCESS_DEFAULT, SCAN_FREE_DEFAULT, type Gate, type ScanScreen } from "@/lib/app-access";
+import { APP_AREAS_DEFAULT, type AppAreas } from "@/lib/app-areas";
+import { APP_PROMO_DEFAULT, type AppPromo } from "@/lib/app-promo";
 
-export type AppConfigValue = { skins: AppSkin[]; skin: AppSkin; skinPicker: boolean; curtain: boolean; curtainTone: "plum" | "noir" | "ivory" | "emerald"; curtainEvery: boolean; logo: string; homeBanner: boolean; brand?: AppBrand; scanner?: "v2" | "classic"; pick?: string | null; skinRev?: number; access?: { gates: Record<string, Gate>; scanFree: ScanScreen[] } };
-type Ctx = AppConfigValue & { brand: AppBrand; current: AppSkin; setSkin: (s: AppSkin) => void; resetSkin: () => void; access: { gates: Record<string, Gate>; scanFree: ScanScreen[] } };
+export type AppConfigValue = { skins: AppSkin[]; skin: AppSkin; skinPicker: boolean; curtain: boolean; curtainTone: "plum" | "noir" | "ivory" | "emerald"; curtainEvery: boolean; logo: string; homeBanner: boolean; brand?: AppBrand; scanner?: "v2" | "classic"; pick?: string | null; skinRev?: number; access?: { gates: Record<string, Gate>; scanFree: ScanScreen[] }; areas?: AppAreas; promo?: AppPromo };
+type Ctx = AppConfigValue & { brand: AppBrand; current: AppSkin; setSkin: (s: AppSkin) => void; resetSkin: () => void; access: { gates: Record<string, Gate>; scanFree: ScanScreen[] }; areas: AppAreas; promo: AppPromo };
 const C = createContext<Ctx | null>(null);
 const KEY = "hov.app.skin";
 /** Bumped when the default palette changed (cobalt black, session 17): older picks are shown the new default once. */
@@ -39,10 +41,10 @@ export function AppConfigProvider({ value, children }: { value: AppConfigValue; 
     setCurrent(value.skin);
     clearCookie();
   }, [value.skin]);
-  return <C.Provider value={{ ...value, brand: value.brand ?? APP_BRAND_DEFAULT, skins: list, current, setSkin, resetSkin, access: value.access ?? { gates: ACCESS_DEFAULT, scanFree: SCAN_FREE_DEFAULT } }}>{children}</C.Provider>;
+  return <C.Provider value={{ ...value, brand: value.brand ?? APP_BRAND_DEFAULT, skins: list, current, setSkin, resetSkin, access: value.access ?? { gates: ACCESS_DEFAULT, scanFree: SCAN_FREE_DEFAULT }, areas: value.areas ?? APP_AREAS_DEFAULT, promo: value.promo ?? APP_PROMO_DEFAULT }}>{children}</C.Provider>;
 }
 export function useAppConfig(): Ctx {
   const c = useContext(C);
   if (c) return c;
-  return { skins: [DEFAULT_SKIN], skin: DEFAULT_SKIN, skinPicker: false, curtain: false, curtainTone: "plum", curtainEvery: false, logo: "", homeBanner: false, brand: APP_BRAND_DEFAULT, current: DEFAULT_SKIN, setSkin: () => {}, resetSkin: () => {}, access: { gates: ACCESS_DEFAULT, scanFree: SCAN_FREE_DEFAULT } };
+  return { skins: [DEFAULT_SKIN], skin: DEFAULT_SKIN, skinPicker: false, curtain: false, curtainTone: "plum", curtainEvery: false, logo: "", homeBanner: false, brand: APP_BRAND_DEFAULT, current: DEFAULT_SKIN, setSkin: () => {}, resetSkin: () => {}, access: { gates: ACCESS_DEFAULT, scanFree: SCAN_FREE_DEFAULT }, areas: APP_AREAS_DEFAULT, promo: APP_PROMO_DEFAULT };
 }

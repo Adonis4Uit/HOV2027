@@ -14,7 +14,9 @@ import { useAppConfig } from "./AppConfig";
 import { AppWallet, type PayInfo, type WalletPlans } from "./AppWallet";
 import { useMyChart } from "./useMyChart";
 import { PassportsBlock } from "./PassportsBlock";
+import { InviteCard } from "./Promo";
 import { Badges, WidgetLink } from "./Badges";
+import { SiteLink } from "@/components/hovapp/SiteLink";
 
 type Reading = { kind: string; price: string; priceEur?: string };
 
@@ -86,6 +88,7 @@ export function MeView({ plans, readings, pay, moonSign }: { plans: WalletPlans;
       )}
 
       <AppWallet plans={plans} pay={pay} />
+      <InviteCard />
 
       {/* Readings */}
       <section id="readings" className="scroll-mt-24">
@@ -94,10 +97,10 @@ export function MeView({ plans, readings, pay, moonSign }: { plans: WalletPlans;
         <ul className="mt-4 space-y-2">
           {readings.map((r) => (
             <li key={r.kind}>
-              <Link href={`/readings/${r.kind}`} className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-[color:var(--app-gold)]/60">
+              <SiteLink href={`/readings/${r.kind}`} className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-[color:var(--app-gold)]/60">
                 <span className="flex items-center gap-3"><Icon name="reading" className="h-5 w-5 text-[color:var(--app-glow)]" /> <span className="font-display text-lg">{tr(`kinds.${r.kind}.title`)}</span></span>
                 <span className="font-mono text-sm text-[color:var(--app-ink)]/70">{cur === "EUR" && r.priceEur ? r.priceEur : r.price} →</span>
-              </Link>
+              </SiteLink>
             </li>
           ))}
         </ul>

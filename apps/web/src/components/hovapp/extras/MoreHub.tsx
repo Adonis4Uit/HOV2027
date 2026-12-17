@@ -3,6 +3,8 @@ import { TestReturn } from "@/components/admin/TestReturn";
 import { useTranslations } from "next-intl";
 import { type IconName } from "@/components/icons/Icon";
 import { AppTile } from "../AppTile";
+import { useAppConfig } from "../AppConfig";
+import { areaOf } from "@/lib/app-areas";
 import { useFeature } from "@/components/ui/SiteUi";
 import { AppReadingOptions } from "./AppSystem";
 import type { FeatureKey } from "@/lib/features";
@@ -31,8 +33,14 @@ function TileCard({ x }: { x: Tile }) {
   const t = useTranslations("Extras.app.more");
   const on = useFeature(x.feature);
   const studioAlt = useFeature("wallpaper");
+  const { areas } = useAppConfig();
+  const ta = useTranslations("HovApp.area.badge");
   if (!READY.has(x.key) || (!on && !(x.key === "studio" && studioAlt))) return null;
-  return <AppTile href={x.href} icon={x.icon} title={t(`${x.key}.t`)} text={t(`${x.key}.s`)} external={x.site} />;
+  if (x.site && areas.siteLinks !== "all") return null;
+  const area = areaOf(x.href);
+  const mode = area ? areas.rules[area.key]?.mode ?? "open" : "open";
+  if (mode === "hidden") return null;
+  return <AppTile href={x.href} icon={x.icon} title={t(`${x.key}.t`)} text={t(`${x.key}.s`)} external={x.site} badge={mode === "open" || mode === "account" ? undefined : ta(mode)} />;
 }
 
 /** HOV APP › More: every extra of the house in one grid, plus reading options and the offline copy. */

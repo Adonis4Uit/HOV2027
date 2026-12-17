@@ -11,6 +11,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { useAppAccount } from "./useAppAccount";
 import { readScan, scanOwner, writeScan } from "@/lib/scan-store";
 import { useMyChart } from "./useMyChart";
+import { SiteLink } from "@/components/hovapp/SiteLink";
 
 const STEPS = ["skin", "hair", "eyes"] as const;
 type RGB = [number, number, number];
@@ -263,7 +264,7 @@ export function SelfScanner({ cost }: { cost: number }) {
               )}
               <div className="mt-6 flex flex-wrap gap-2">
                 <Link href="/hovapp/fitting" className="inline-flex h-11 items-center rounded-full bg-[color:var(--app-ink)] px-5 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("toFitting")}</Link>
-                {venus && <Link href={`/shop?venus=${venus}`} className="inline-flex h-11 items-center rounded-full border border-white/20 px-5 text-[10px] tracking-[0.2em] uppercase">{t("toShop")}</Link>}
+                {venus && <SiteLink href={`/shop?venus=${venus}`} className="inline-flex h-11 items-center rounded-full border border-white/20 px-5 text-[10px] tracking-[0.2em] uppercase">{t("toShop")}</SiteLink>}
                 {user && <button type="button" disabled={saved} onClick={() => void save()} className="h-11 rounded-full border border-white/20 px-5 text-[10px] tracking-[0.2em] uppercase disabled:opacity-50">{saved ? t("savedOk") : t("save")}</button>}
               </div>
             </>

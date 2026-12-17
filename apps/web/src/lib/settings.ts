@@ -16,6 +16,8 @@ import { createPublicClient } from "./supabase/public";
 import { ACCESS_DEFAULT, normalizeGates, normalizeScanFree, SCAN_FREE_DEFAULT, type Gate, type ScanScreen } from "./app-access";
 import { APP_SKINS, DEFAULT_SKIN, isSkin, NEW_SKINS, SKINS_V3, type AppSkin } from "./app-skins";
 import { APP_BRAND_DEFAULT, normalizeAppBrand, type AppBrand } from "./app-brand";
+import { APP_AREAS_DEFAULT, normalizeAppAreas, type AppAreas } from "./app-areas";
+import { APP_PROMO_DEFAULT, normalizeAppPromo, type AppPromo } from "./app-promo";
 
 export type Announcement = { enabled: boolean; en?: string; pl?: string; it?: string };
 export type { ReadingKind } from "./reading-kinds";
@@ -118,6 +120,8 @@ export type SiteSettings = {
   headerStyle: HeaderStyle;
   userMenu: UserMenu;
   appPlans: AppPlans;
+  appAreas: AppAreas;
+  appPromo: AppPromo;
   hovApp: HovAppSettings;
   /** AI vision for the scans (Admin › AI). */
   vision: VisionSettings;
@@ -172,6 +176,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   headerStyle: HEADER_DEFAULT,
   userMenu: USER_MENU_DEFAULT,
   appPlans: APP_PLANS_DEFAULT,
+  appAreas: APP_AREAS_DEFAULT,
+  appPromo: APP_PROMO_DEFAULT,
   hovApp: HOV_APP_DEFAULT,
   vision: VISION_DEFAULT,
   ai: AI_DEFAULT,
@@ -221,6 +227,8 @@ export async function getSettings(): Promise<SiteSettings> {
       headerStyle: normalizeHeader(m.header_style),
       userMenu: normalizeUserMenu(m.user_menu),
       appPlans: normalizeAppPlans(m.app_plans),
+      appAreas: normalizeAppAreas(m.app_areas),
+      appPromo: normalizeAppPromo(m.app_promo),
       hovApp: normalizeHovApp(m.hov_app),
       vision: normalizeVision(m.vision),
       ai: normalizeAi(m.ai),

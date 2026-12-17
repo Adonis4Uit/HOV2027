@@ -1,0 +1,69 @@
+/**
+ * HOV APP areas (Admin › HOV APP › Areas): every section of the app has a level — open to all, needs an account,
+ * opens with Venus Point, Premium only, Premium or Venus Point, coming soon, or hidden — and the text of the
+ * preview shown in place of a closed section. Saved in `site_settings.app_areas`; the database function `app_gate`
+ * reads the same setting for the kinds `area.<key>`, so paying for an area is checked on the server.
+ * Default: everything open (nothing changes until the owner decides).
+ */
+type L3 = { pl: string; en: string; it: string };
+const EMPTY: L3 = { pl: "", en: "", it: "" };
+
+export type AreaMode = "open" | "account" | "credits" | "premium" | "either" | "soon" | "hidden";
+export const AREA_MODES: AreaMode[] = ["open", "account", "credits", "premium", "either", "soon", "hidden"];
+export type AreaRule = { mode: AreaMode; cost: number; preview: boolean; title: L3; text: L3; image: string };
+
+export const AREA_DEFS = [
+  { key: "scanner", path: "/hovapp/scanner", label: { pl: "Skaner (ubrania i kolory)", en: "Scanner (garments and colours)", it: "Scanner (capi e colori)" } },
+  { key: "self", path: "/hovapp/self", label: { pl: "Skan siebie", en: "Self scan", it: "Scan di te" } },
+  { key: "venus", path: "/hovapp/venus", label: { pl: "Wenus i znaki", en: "Venus and the signs", it: "Venere e i segni" } },
+  { key: "oracle", path: "/hovapp/oracle", label: { pl: "Wyrocznia i tarot", en: "Oracle and tarot", it: "Oracolo e tarocchi" } },
+  { key: "wheel", path: "/hovapp/wheel", label: { pl: "Horoskop urodzeniowy", en: "Birth chart", it: "Tema natale" } },
+  { key: "diary", path: "/hovapp/diary", label: { pl: "Dziennik kart", en: "Card diary", it: "Diario delle carte" } },
+  { key: "rituals", path: "/hovapp/rituals", label: { pl: "Rytuały", en: "Rituals", it: "Rituali" } },
+  { key: "studio", path: "/hovapp/studio", label: { pl: "Studio kart", en: "Card studio", it: "Studio delle card" } },
+  { key: "fitting", path: "/hovapp/fitting", label: { pl: "Przymierzalnia", en: "Fitting room", it: "Camerino" } },
+  { key: "course", path: "/hovapp/course", label: { pl: "Kurs", en: "Course", it: "Corso" } },
+  { key: "boards", path: "/hovapp/boards", label: { pl: "Tablice", en: "Boards", it: "Bacheche" } },
+  { key: "audio", path: "/hovapp/audio", label: { pl: "Audio tygodnia", en: "Weekly audio", it: "Audio della settimana" } },
+  { key: "twin", path: "/hovapp/twin", label: { pl: "Bliźniaczki Wenus", en: "Venus twins", it: "Gemelle di Venere" } },
+  { key: "solar", path: "/hovapp/solar", label: { pl: "Powrót Słońca", en: "Solar return", it: "Ritorno solare" } },
+] as const;
+export type AreaKey = (typeof AREA_DEFS)[number]["key"];
+
+export const AREA_RULE_DEFAULT: AreaRule = { mode: "open", cost: 10, preview: true, title: { ...EMPTY }, text: { ...EMPTY }, image: "" };
+export type AppAreas = { rules: Record<string, AreaRule>; siteLinks: "all" | "shop" | "none" };
+export const APP_AREAS_DEFAULT: AppAreas = { rules: Object.fromEntries(AREA_DEFS.map((d) => [d.key, { ...AREA_RULE_DEFAULT, title: { ...EMPTY }, text: { ...EMPTY } }])), siteLinks: "all" };
+
+const l3 = (v: unknown, max = 400): L3 => {
+  const o = (v ?? {}) as Record<string, unknown>;
+  const s = (x: unknown) => (typeof x === "string" ? x.slice(0, max) : "");
+  return { pl: s(o.pl), en: s(o.en), it: s(o.it) };
+};
+const url = (v: unknown) => (typeof v === "string" && /^(https:\/\/|\/)[^\s"'<>]+$/.test(v) ? v.slice(0, 600) : "");
+
+export function normalizeAreaRule(v: unknown): AreaRule {
+  const o = (v ?? {}) as Partial<AreaRule>;
+  const mode = AREA_MODES.find((m) => m === o.mode) ?? "open";
+  const cost = Math.max(0, Math.min(100000, Math.round(Number(o.cost ?? AREA_RULE_DEFAULT.cost)) || 0));
+  return { mode, cost, preview: o.preview !== false, title: l3(o.title, 80), text: l3(o.text), image: url(o.image) };
+}
+export function normalizeAppAreas(v: unknown): AppAreas {
+  const o = (v ?? {}) as { rules?: Record<string, unknown>; siteLinks?: unknown };
+  const rules = Object.fromEntries(AREA_DEFS.map((d) => [d.key, normalizeAreaRule(o.rules?.[d.key])]));
+  const siteLinks = o.siteLinks === "shop" || o.siteLinks === "none" ? o.siteLinks : "all";
+  return { rules, siteLinks };
+}
+
+/** The area a path belongs to (longest prefix), or null for pages that are always open (home, me, more, login…). */
+export function areaOf(path: string): (typeof AREA_DEFS)[number] | null {
+  const p = path.replace(/^\/(pl|en|it)(?=\/|$)/, "");
+  let best: (typeof AREA_DEFS)[number] | null = null;
+  for (const d of AREA_DEFS) if ((p === d.path || p.startsWith(`${d.path}/`)) && (!best || d.path.length > best.path.length)) best = d;
+  return best;
+}
+/** A path that leaves the app for the site: hidden or kept according to `siteLinks`. */
+export function siteLinkAllowed(href: string, siteLinks: AppAreas["siteLinks"]) {
+  if (siteLinks === "all") return true;
+  if (siteLinks === "none") return false;
+  return /^\/(pl\/|en\/|it\/)?(shop|drops|velvet|checkout)(\/|\?|$)/.test(href);
+}

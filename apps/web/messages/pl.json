@@ -4473,6 +4473,50 @@
       "ios": "Na iPhonie: dotknij Udostępnij (kwadrat ze strzałką), potem „Do ekranu początkowego”.",
       "close": "Zamknij",
       "later": "Nie teraz"
+    },
+    "area": {
+      "mode": {
+        "open": "Otwarte",
+        "account": "Z kontem",
+        "credits": "Za Venus Point",
+        "premium": "Tylko Premium",
+        "either": "Premium lub Venus Point",
+        "soon": "Wkrótce",
+        "hidden": "Niedostępne"
+      },
+      "text": {
+        "open": "",
+        "account": "Załóż darmowe konto House of Venus (to samo na stronie i w aplikacji), aby otworzyć: {name}.",
+        "credits": "Otwórz na zawsze: {name} za {cost} Venus Point.",
+        "premium": "{name} – część Premium.",
+        "either": "{name}: otwarte z Premium albo na zawsze za {cost} Venus Point.",
+        "soon": "{name} – w przygotowaniu, wkrótce otwieramy.",
+        "hidden": "Ta część aplikacji jest niedostępna."
+      },
+      "home": "Wróć do Dziś",
+      "badge": {
+        "credits": "Venus Point",
+        "premium": "Premium",
+        "either": "Premium · VP",
+        "soon": "Wkrótce"
+      }
+    },
+    "promo": {
+      "title": "Zaproś przyjaciółkę",
+      "lead": "Udostępnij swój kod: gdy przyjaciółka dołączy i go wpisze, dostajesz {me} Venus Point, a ona {friend}.",
+      "share": "Udostępnij zaproszenie",
+      "copied": "Zaproszenie skopiowane: wklej je w wiadomości.",
+      "shareText": "Dołącz do mnie w HOV Venus App: z moim kodem dostajesz {n} Venus Point.",
+      "enter": "Kod przyjaciółki",
+      "redeem": "Użyj kodu",
+      "invited": "Prezent powitalny: dodano {n} Venus Point.",
+      "birthday": "Wszystkiego najlepszego od House of Venus: {n} Venus Point dla Ciebie.",
+      "err": {
+        "code": "Ten kod nie istnieje.",
+        "used": "Kod zaproszenia został już użyty.",
+        "late": "Kody można użyć w ciągu 14 dni od dołączenia.",
+        "off": "Zaproszenia są teraz wyłączone."
+      }
     }
   },
   "Fitting": {

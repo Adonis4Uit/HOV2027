@@ -4473,6 +4473,50 @@
       "ios": "Su iPhone: tocca Condividi (il quadrato con la freccia), poi «Aggiungi a schermata Home».",
       "close": "Chiudi",
       "later": "Non ora"
+    },
+    "area": {
+      "mode": {
+        "open": "Aperta",
+        "account": "Con un account",
+        "credits": "Con i Venus Point",
+        "premium": "Solo Premium",
+        "either": "Premium o Venus Point",
+        "soon": "In arrivo",
+        "hidden": "Non disponibile"
+      },
+      "text": {
+        "open": "",
+        "account": "Crea un account House of Venus gratuito (lo stesso sul sito e nell'app) per aprire {name}.",
+        "credits": "Apri {name} per sempre con {cost} Venus Point.",
+        "premium": "{name} fa parte di Premium.",
+        "either": "{name} è aperta con Premium, oppure per sempre con {cost} Venus Point.",
+        "soon": "{name} è in preparazione: apre presto.",
+        "hidden": "Questa parte dell'app non è disponibile."
+      },
+      "home": "Torna a Oggi",
+      "badge": {
+        "credits": "Venus Point",
+        "premium": "Premium",
+        "either": "Premium · VP",
+        "soon": "Presto"
+      }
+    },
+    "promo": {
+      "title": "Invita un'amica",
+      "lead": "Condividi il tuo codice: quando un'amica si iscrive e lo inserisce, tu ricevi {me} Venus Point e lei {friend}.",
+      "share": "Condividi l'invito",
+      "copied": "Invito copiato: incollalo in un messaggio.",
+      "shareText": "Vieni nella HOV Venus App: con il mio codice ricevi {n} Venus Point.",
+      "enter": "Il codice di un'amica",
+      "redeem": "Usa il codice",
+      "invited": "Regalo di benvenuto: {n} Venus Point aggiunti.",
+      "birthday": "Buon compleanno da House of Venus: {n} Venus Point per te.",
+      "err": {
+        "code": "Questo codice non esiste.",
+        "used": "Hai già usato un codice invito.",
+        "late": "I codici si usano nei primi 14 giorni dall'iscrizione.",
+        "off": "Gli inviti adesso non sono attivi."
+      }
     }
   },
   "Fitting": {

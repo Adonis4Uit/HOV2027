@@ -11,6 +11,7 @@ import { markBadge, trackVisit } from "@/lib/app-badges";
 import { PALETTES } from "@/lib/style";
 import type { TodaySky } from "./TodayView";
 import { useMyChart } from "./useMyChart";
+import { SiteLink } from "@/components/hovapp/SiteLink";
 
 const card = "rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur";
 const kicker = "text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase";
@@ -101,7 +102,7 @@ function VenusChange({ sky }: { sky: TodaySky }) {
       <div className="mt-5 flex flex-wrap gap-2">
         {soon && !watch && <button type="button" onClick={() => void ask()} className={cn(btn, "border-[color:var(--app-gold)] bg-[color:var(--app-gold)]/15 text-[color:var(--app-glow)]")}>{t("notify")}</button>}
         {soon && watch && <span className={cn(btn, "border-white/15 text-[color:var(--app-ink)]/70")}>✓ {t("notifyOn")}</span>}
-        <Link href={`/shop?venus=${sign}`} className={cn(btn, "border-white/20")}>{t("outfit.shop")} →</Link>
+        <SiteLink href={`/shop?venus=${sign}`} className={cn(btn, "border-white/20")}>{t("outfit.shop")} →</SiteLink>
       </div>
       {msg && <p className="mt-3 text-xs text-[color:var(--app-ink)]/65">{msg}</p>}
     </section>
