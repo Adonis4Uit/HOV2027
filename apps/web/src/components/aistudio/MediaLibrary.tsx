@@ -8,10 +8,12 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
-import { aiImgDelete, aiUpscale, photoData } from "@/lib/ai-client";
-import { MakePrivate } from "./Vault";
-import { libList, libUpdate, libUpload, PICK_EVENT, promptQuick, type LibImg, type PickOpts } from "@/lib/ai-library";
-import { ModelChip } from "./ModelChip";
+import { aiImgDelete, photoData } from "@/lib/ai-client";
+import { libList, libUpdate, libUpload, PICK_EVENT, type LibImg, type PickOpts } from "@/lib/ai-library";
+import { useVault, vaultAdd } from "@/lib/ai-vault";
+import { Icon } from "./Icon";
+import { ImageViewer, type InfoImg } from "./ImageInfo";
+import { AlbumChips, BulkBar, each, ImageGrid, useGridT, useSelection, ViewSwitch, type View } from "./ImageGrid";
 
 const T = {
   en: {
@@ -40,7 +42,6 @@ type Cat = "all" | "upload" | "gen" | "edit" | "fav";
 const CATS: Cat[] = ["all", "upload", "gen", "edit", "fav"];
 const FROM = ["", "chat", "images", "arliai", "studio", "mini", "lab"] as const;
 const chip = (on: boolean) => `h-9 shrink-0 rounded-full px-3.5 text-xs whitespace-nowrap transition ${on ? "bg-[#17151A] text-white dark:bg-[#E8D4A8] dark:text-[#1c1424]" : "border border-black/10 hover:bg-black/[0.04] dark:border-white/15 dark:hover:bg-white/5"}`;
-const usd = (n: number) => `$${n < 0.01 ? n.toFixed(4) : n.toFixed(3)}`;
 
 function useT() {
   const locale = useLocale();
@@ -50,21 +51,30 @@ function useT() {
 /** Grid + filters, shared by the page and the picker. */
 function Library({ pick, onPick, onReuse, onRef, source = "studio" }: { pick?: { max: number; sel: LibImg[]; set: (l: LibImg[]) => void }; onPick?: () => void; onReuse?: (prompt: string) => void; onRef?: (img: LibImg) => void; source?: string }) {
   const t = useT();
+  const gt = useGridT();
+  const v = useVault();
   const [cat, setCat] = useState<Cat>("all");
   const [from, setFrom] = useState<string>("");
   const [album, setAlbum] = useState<string>("");
   const [q, setQ] = useState("");
-  const [big, setBig] = useState(false);
+  const [view, setViewS] = useState<View>(() => { try { return (localStorage.getItem("hov-lib-view") as View) || "grid"; } catch { return "grid"; } });
+  const setView = (x: View) => { setViewS(x); try { localStorage.setItem("hov-lib-view", x); } catch { /* private mode */ } };
   const [list, setList] = useState<LibImg[] | null>(null);
-  const [cur, setCur] = useState<LibImg | null>(null);
+  const [allAlbums, setAllAlbums] = useState<string[]>([]);
+  const [at, setAt] = useState<number | null>(null);
   const [upBusy, setUpBusy] = useState(false);
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const s = useSelection();
   const file = useRef<HTMLInputElement>(null);
   const load = () => {
     setList(null);
-    void libList({ q: q.trim() || undefined, fav: cat === "fav" || undefined, kind: cat === "upload" || cat === "gen" || cat === "edit" ? cat : "", source: from || undefined, album: album || undefined, limit: 400 }).then(setList);
+    void libList({ q: q.trim() || undefined, fav: cat === "fav" || undefined, kind: cat === "upload" || cat === "gen" || cat === "edit" ? cat : "", source: from || undefined, album: album || undefined, limit: 400 }).then((l) => {
+      setList(l);
+      if (!album) setAllAlbums((a) => [...new Set([...a, ...(l.map((x) => x.album).filter(Boolean) as string[])])].sort());
+    });
   };
   useEffect(load, [cat, from, album]); // eslint-disable-line react-hooks/exhaustive-deps
-  const albums = useMemo(() => [...new Set((list ?? []).map((x) => x.album).filter(Boolean) as string[])].sort(), [list]);
+  const keyOf = (x: LibImg) => x.id ?? x.path ?? x.url;
   const upload = async (files: FileList | null) => {
     if (!files?.length) return;
     setUpBusy(true);
@@ -74,101 +84,70 @@ function Library({ pick, onPick, onReuse, onRef, source = "studio" }: { pick?: {
       const d = await photoData(f, 1600);
       if (!d) continue;
       const img = await libUpload(d, { source, album: album || undefined, name: f.name });
-      if (img) out.push({ ...img, prompt: f.name, at: new Date().toISOString() });
+      if (img) out.push({ ...img, prompt: f.name, kind: "upload", at: new Date().toISOString() });
     }
     setUpBusy(false);
     setList((l) => [...out, ...(l ?? [])]);
     if (pick) pick.set([...pick.sel, ...out].slice(-pick.max));
   };
-  const patch = (img: LibImg, p: Partial<LibImg>) => { setList((l) => l?.map((x) => (x.path === img.path ? { ...x, ...p } : x)) ?? null); setCur((c) => (c && c.path === img.path ? { ...c, ...p } : c)); };
+  const patch = (img: InfoImg, p: Partial<InfoImg>) => setList((l) => l?.map((x) => (keyOf(x) === keyOf(img as LibImg) ? { ...x, ...p } : x)) ?? null);
+  const drop = (img: InfoImg) => setList((l) => l?.filter((x) => keyOf(x) !== keyOf(img as LibImg)) ?? null);
   const isSel = (img: LibImg) => !!pick?.sel.some((x) => x.path === img.path);
-  const toggle = (img: LibImg) => {
-    if (!pick) return setCur(img);
+  const pickToggle = (img: LibImg) => {
+    if (!pick) return;
     if (isSel(img)) pick.set(pick.sel.filter((x) => x.path !== img.path));
     else if (pick.max === 1) { pick.set([img]); onPick?.(); }
     else pick.set([...pick.sel, img].slice(-pick.max));
   };
+  const chosen = (list ?? []).filter((x) => s.sel.has(keyOf(x)));
+  const bulk = async (fn: (x: LibImg) => Promise<unknown>, after: (x: LibImg[]) => void) => { setBulkBusy(true); await each(chosen, fn); after(chosen); setBulkBusy(false); s.none(); };
+  const gone = (xs: LibImg[]) => { const k = new Set(xs.map(keyOf)); setList((l) => l?.filter((x) => !k.has(keyOf(x))) ?? null); };
 
   return (
     <div className="space-y-3">
-      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-        {CATS.map((c) => <button key={c} type="button" onClick={() => setCat(c)} className={chip(cat === c)}>{c === "fav" ? "♥ " : ""}{t.cats[c]}</button>)}
+      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" data-lenis-prevent>
+        {CATS.map((c) => <button key={c} type="button" onClick={() => setCat(c)} className={chip(cat === c)}>{c === "fav" && <Icon name="heart" size={12} className="mr-1 inline-block align-[-2px]" />}{t.cats[c]}</button>)}
         <span className="mx-1 w-px shrink-0 bg-black/10 dark:bg-white/15" />
         {FROM.map((f) => <button key={f} type="button" onClick={() => setFrom(f)} className={chip(from === f)}>{t.from[f]}</button>)}
       </div>
+      <AlbumChips albums={allAlbums} value={album} set={setAlbum} />
       <form onSubmit={(e) => { e.preventDefault(); load(); }} className="flex flex-wrap items-center gap-2">
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.search} className="h-10 min-w-0 flex-1 basis-56 rounded-lg border border-black/10 bg-transparent px-3 text-sm dark:border-white/15" />
-        {albums.length > 0 || album ? (
-          <select value={album} onChange={(e) => setAlbum(e.target.value)} aria-label={t.albums} className="h-10 max-w-[12rem] min-w-0 rounded-lg border border-black/10 bg-transparent px-2 text-sm dark:border-white/15">
-            <option value="">{t.albums}</option>
-            {[...new Set([album, ...albums].filter(Boolean))].map((a) => <option key={a} value={a}>{a}</option>)}
-          </select>
-        ) : null}
-        <button type="button" onClick={() => setBig(!big)} className="h-10 rounded-lg border border-black/10 px-3 text-xs whitespace-nowrap dark:border-white/15">{big ? t.grid : t.large}</button>
+        <ViewSwitch view={view} setView={setView} />
+        {!pick && <button type="button" onClick={() => s.setOn(!s.on)} className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-xs whitespace-nowrap ${s.on ? "border-[#B08D57] bg-[#B08D57]/15" : "border-black/10 dark:border-white/15"}`}><Icon name="checkSquare" size={15} />{s.on ? gt.done : gt.select}</button>}
         <input ref={file} type="file" accept="image/*" multiple hidden onChange={(e) => { void upload(e.target.files); e.target.value = ""; }} />
-        <button type="button" onClick={() => file.current?.click()} disabled={upBusy} className="h-10 rounded-lg bg-[#B08D57] px-4 text-sm whitespace-nowrap text-white disabled:opacity-60">⤒ {upBusy ? t.uploading : t.upload}</button>
+        <button type="button" onClick={() => file.current?.click()} disabled={upBusy} className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#B08D57] px-4 text-sm whitespace-nowrap text-white disabled:opacity-60"><Icon name="upload" size={15} />{upBusy ? t.uploading : t.upload}</button>
       </form>
+      {s.on && list && (
+        <BulkBar
+          count={chosen.length} total={list.length} albums={allAlbums} busy={bulkBusy}
+          onAll={() => s.all(list.map(keyOf))} onNone={s.none}
+          onAlbum={(a) => void bulk((x) => (x.id ? libUpdate(x.id, { album: a }) : Promise.resolve()), (xs) => { const k = new Set(xs.map(keyOf)); setList((l) => l?.map((x) => (k.has(keyOf(x)) ? { ...x, album: a } : x)) ?? null); if (a) setAllAlbums((o) => [...new Set([...o, a])].sort()); })}
+          onFav={(f) => void bulk((x) => (x.id ? libUpdate(x.id, { favorite: f }) : Promise.resolve()), (xs) => { const k = new Set(xs.map(keyOf)); setList((l) => l?.map((x) => (k.has(keyOf(x)) ? { ...x, favorite: f } : x)) ?? null); })}
+          onPrivate={v.owner ? () => void bulk(async (x) => { if (x.id) { const r = await vaultAdd(x.id); if (!r.ok) throw new Error(r.error); } }, gone) : undefined}
+          onDelete={() => void bulk((x) => aiImgDelete(x.id ?? null, x.path), gone)}
+        />
+      )}
       {!list && <p className="text-sm opacity-60">{t.loading}</p>}
       {list && !list.length && <p className="text-sm opacity-60">{t.none}</p>}
-      <div className={big ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" : "grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6"} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); void upload(e.dataTransfer.files); }}>
-        {list?.map((img) => (
-          <button key={img.path} type="button" onClick={() => toggle(img)} className={`group relative overflow-hidden rounded-lg bg-black/5 dark:bg-white/5 ${big ? "aspect-[4/5]" : "aspect-square"} ${isSel(img) ? "ring-2 ring-[#B08D57] ring-offset-2 ring-offset-transparent" : ""}`}>
-            <img src={img.url} alt="" loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" />
-            <span className="absolute top-1 left-1 rounded bg-black/55 px-1.5 py-0.5 text-[9px] text-white uppercase">{img.kind === "upload" ? "⤒" : img.kind === "edit" ? "✎" : "✦"}</span>
-            {img.favorite && <span className="absolute top-1 right-1 text-xs text-rose-400">♥</span>}
-            {isSel(img) && <span className="absolute inset-0 flex items-center justify-center bg-[#B08D57]/30 text-2xl text-white">✓</span>}
-          </button>
-        ))}
+      <div onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); void upload(e.dataTransfer.files); }}>
+        {list && (
+          <ImageGrid
+            list={list} view={view}
+            selecting={!!pick || s.on}
+            sel={pick ? new Set(pick.sel.map(keyOf)) : s.sel}
+            toggle={(k) => { if (pick) { const x = list.find((y) => keyOf(y) === k); if (x) pickToggle(x); } else s.toggle(k); }}
+            open={setAt}
+          />
+        )}
       </div>
-      {cur && <Detail img={cur} onClose={() => setCur(null)} onPatch={(p) => patch(cur, p)} onDelete={() => { setList((l) => l?.filter((x) => x.path !== cur.path) ?? null); setCur(null); }} onAdd={(x) => setList((l) => [x, ...(l ?? [])])} onReuse={onReuse} onRef={onRef} />}
-    </div>
-  );
-}
-
-function Detail({ img, onClose, onPatch, onDelete, onAdd, onReuse, onRef }: { img: LibImg; onClose: () => void; onPatch: (p: Partial<LibImg>) => void; onDelete: () => void; onAdd: (x: LibImg) => void; onReuse?: (p: string) => void; onRef?: (img: LibImg) => void }) {
-  const t = useT();
-  const locale = useLocale();
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState("");
-  const [album, setAlbum] = useState(img.album ?? "");
-  const [tags, setTags] = useState((img.tags ?? []).join(", "));
-  const save = (p: { favorite?: boolean; album?: string; tags?: string[] }) => { onPatch(p); if (img.id) void libUpdate(img.id, p); };
-  const params = img.params && typeof img.params === "object" ? Object.entries(img.params).filter(([, v]) => v !== null && v !== "" && v !== undefined) : [];
-  return (
-    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/70 p-0 sm:items-center sm:p-6" onClick={onClose}>
-      <div className="max-h-[94dvh] w-full max-w-4xl overflow-y-auto rounded-t-2xl bg-white text-[#1c1424] sm:rounded-2xl dark:bg-[#1c1424] dark:text-white" onClick={(e) => e.stopPropagation()}>
-        <div className="grid gap-0 md:grid-cols-[1.2fr_1fr]">
-          <div className="flex items-center justify-center bg-black/90 p-2"><img src={img.url} alt="" className="max-h-[60dvh] w-auto max-w-full object-contain" /></div>
-          <div className="min-w-0 space-y-3 p-4 sm:p-5">
-            <div className="flex flex-wrap items-center gap-2 text-[11px] opacity-70">
-              <span className="rounded-full border border-current/20 px-2 py-0.5">{t.kind}: {t.cats[(img.kind ?? "gen") as Cat]}</span>
-              {img.source && <span className="rounded-full border border-current/20 px-2 py-0.5">{t.from2}: {t.from[img.source as keyof typeof t.from] ?? img.source}</span>}
-              {img.at && <span>{t.made} {new Date(img.at).toLocaleString(locale)}</span>}
-            </div>
-            {img.model ? <ModelChip id={img.model} /> : null}
-            {img.prompt ? <p className="text-sm leading-relaxed break-words whitespace-pre-wrap">{img.prompt}</p> : null}
-            {(img.cost_usd != null || img.est_usd != null) && <p className="text-xs opacity-75">{t.cost}: {img.cost_usd ? usd(img.cost_usd) : t.free}{img.est_usd != null ? ` · ${t.hypo} ${usd(img.est_usd)}` : ""}</p>}
-            {params.length > 0 && <div className="flex flex-wrap gap-1.5">{params.map(([k, v]) => <span key={k} className="rounded bg-black/[0.05] px-1.5 py-0.5 text-[10px] break-all dark:bg-white/10">{k}: {String(typeof v === "object" ? JSON.stringify(v) : v).slice(0, 60)}</span>)}</div>}
-            <div className="grid grid-cols-2 gap-2">
-              <label className="min-w-0 text-[11px]">{t.album}<input value={album} onChange={(e) => setAlbum(e.target.value)} onBlur={() => album !== (img.album ?? "") && save({ album })} className="mt-1 h-9 w-full rounded-md border border-black/10 bg-transparent px-2 text-sm dark:border-white/15" /></label>
-              <label className="min-w-0 text-[11px]">{t.tags}<input value={tags} onChange={(e) => setTags(e.target.value)} onBlur={() => save({ tags: tags.split(",").map((x) => x.trim()).filter(Boolean) })} className="mt-1 h-9 w-full rounded-md border border-black/10 bg-transparent px-2 text-sm dark:border-white/15" /></label>
-            </div>
-            <div className="flex flex-wrap gap-2 text-xs">
-              <button type="button" onClick={() => save({ favorite: !img.favorite })} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">{img.favorite ? "♥" : "♡"}</button>
-              {onReuse && img.prompt && img.kind !== "upload" && <button type="button" onClick={() => { onReuse(img.prompt!); onClose(); }} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">↺ {t.reuse}</button>}
-              {onRef && <button type="button" onClick={() => { onRef(img); onClose(); }} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">◎ {t.asRef}</button>}
-              {img.prompt && img.kind !== "upload" && <button type="button" onClick={async () => { await promptQuick({ prompt: img.prompt!, kind: "image", model: img.model ?? "", params: img.params ?? {}, results: [{ id: img.id, url: img.url }], source: "gallery" }).catch(() => null); setMsg(t.saved); }} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">✎ {t.save}</button>}
-              <button type="button" disabled={busy} onClick={async () => { setBusy(true); const r = await aiUpscale(img.id, img.url, 2); setBusy(false); if (r.ok) onAdd({ ...r.images[0]!, kind: "edit", at: new Date().toISOString() }); else setMsg(r.error); }} className="h-9 rounded-full border border-black/10 px-3 disabled:opacity-50 dark:border-white/15">{busy ? "…" : `⤢ ${t.up}`}</button>
-              <button type="button" onClick={() => { void navigator.clipboard?.writeText(img.url); setMsg("✓"); }} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">⧉ {t.copy}</button>
-              <a href={img.url} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center rounded-full border border-black/10 px-3 dark:border-white/15">↗ {t.open}</a>
-              <MakePrivate id={img.id} onDone={onDelete} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#8a2b4b]/40 px-3 text-[#8a2b4b] disabled:opacity-50 dark:text-[#f0b6c8]" />
-              <button type="button" onClick={async () => { if (!window.confirm(t.delAsk)) return; await aiImgDelete(img.id, img.path); onDelete(); }} className="h-9 rounded-full border border-red-500/40 px-3 text-red-600 dark:text-red-300">{t.del}</button>
-            </div>
-            {msg && <p className="text-xs break-words opacity-75">{msg}</p>}
-            <button type="button" onClick={onClose} className="h-10 w-full rounded-lg bg-[#17151A] text-sm text-white dark:bg-[#E8D4A8] dark:text-[#1c1424]">{t.close}</button>
-          </div>
-        </div>
-      </div>
+      {!pick && list && (
+        <ImageViewer
+          list={list} at={at} setAt={setAt}
+          onPatch={patch} onRemoved={drop} onAdd={(x) => setList((l) => [x as LibImg, ...(l ?? [])])}
+          onReuse={onReuse ? (p) => onReuse(p) : undefined} onRef={onRef ? (x) => onRef(x) : undefined}
+        />
+      )}
     </div>
   );
 }

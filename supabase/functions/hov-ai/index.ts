@@ -314,6 +314,8 @@ Deno.serve(async (req) => {
       if (body.q) q = q.ilike("prompt", `%${String(body.q).replace(/[%_]/g, "").slice(0, 80)}%`);
       if (body.album) q = q.eq("album", String(body.album));
       if (body.fav) q = q.eq("favorite", true);
+      if (body.kind) q = q.eq("kind", String(body.kind));
+      if (body.source) q = q.eq("source", String(body.source));
       const { data } = await q;
       const rows = data ?? [];
       const signed = rows.length ? (await db.storage.from("ai-private").createSignedUrls(rows.map((r) => r.path), 3600)).data ?? [] : [];
@@ -325,6 +327,7 @@ Deno.serve(async (req) => {
       const patch: Record<string, unknown> = {};
       if (typeof body.favorite === "boolean") patch.favorite = body.favorite;
       if (typeof body.album === "string") patch.album = body.album.slice(0, 60);
+      if (Array.isArray(body.tags)) patch.tags = body.tags.map((x: unknown) => String(x).slice(0, 40)).slice(0, 20);
       await db.from("ai_images").update(patch).eq("id", row.id).eq("private", true);
       return json({ ok: true });
     }

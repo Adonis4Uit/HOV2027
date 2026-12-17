@@ -10,6 +10,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { gatePassed, gateTry, useVault, VAULT_EVENT, vaultEnsure, vaultAdd, vaultDelete, vaultInfo, vaultList, vaultLock, vaultMode, vaultOwners, vaultPass, vaultPublic, vaultUnlock, vaultUpdate, type VaultImg } from "@/lib/ai-vault";
 import { Icon } from "./Icon";
+import { ImageViewer } from "./ImageInfo";
+import { AlbumChips, BulkBar, each, ImageGrid, useGridT, useSelection, ViewSwitch, type View } from "./ImageGrid";
 
 const T = {
   en: {
@@ -115,16 +117,31 @@ export function MakePrivate({ id, onDone, className, label = true }: { id: strin
   );
 }
 
-/** The vault: locked screen, then the private images with their actions and the settings. */
+/** The vault: locked screen, then the private images with views, categories, multi-select and the settings. */
 export function VaultSection() {
   const t = useT();
+  const gt = useGridT();
   const v = useVault();
   const [list, setList] = useState<VaultImg[] | null>(null);
   const [q, setQ] = useState("");
   const [fav, setFav] = useState(false);
-  const [view, setView] = useState<VaultImg | null>(null);
+  const [kind, setKind] = useState("");
+  const [album, setAlbum] = useState("");
+  const [albums, setAlbums] = useState<string[]>([]);
+  const [view, setViewS] = useState<View>(() => { try { return (localStorage.getItem("hov-vault-view") as View) || "grid"; } catch { return "grid"; } });
+  const setView = (x: View) => { setViewS(x); try { localStorage.setItem("hov-vault-view", x); } catch { /* private mode */ } };
+  const [at, setAt] = useState<number | null>(null);
   const [msg, setMsg] = useState("");
-  const load = useCallback(async () => { const r = await vaultList({ q: q.trim() || undefined, fav: fav || undefined }); if (r.ok && "images" in r) setList(r.images ?? []); }, [q, fav]);
+  const [busy, setBusy] = useState(false);
+  const s = useSelection();
+  const load = useCallback(async () => {
+    const r = await vaultList({ q: q.trim() || undefined, fav: fav || undefined, kind: kind || undefined, album: album || undefined });
+    if (r.ok && "images" in r) {
+      const l = r.images ?? [];
+      setList(l);
+      if (!album) setAlbums((a) => [...new Set([...a, ...(l.map((x) => x.album).filter(Boolean) as string[])])].sort());
+    }
+  }, [q, fav, kind, album]);
   useEffect(() => { void vaultInfo(); }, []);
   useEffect(() => { if (v.unlocked) void load(); else setList(null); }, [v.unlocked, load]);
   if (v.owner === false) return <p className="rounded-xl border border-black/10 p-4 text-sm opacity-70 dark:border-white/15">{t.onlyOwner}</p>;
@@ -138,46 +155,48 @@ export function VaultSection() {
       </div>
     );
   }
-  const act = async (fnc: () => Promise<{ ok: boolean }>, id: string) => { const r = await fnc(); if (r.ok) { setList((l) => (l ?? []).filter((x) => x.id !== id)); setView(null); } };
+  const chosen = (list ?? []).filter((x) => s.sel.has(x.id));
+  const bulk = async (fn: (x: VaultImg) => Promise<unknown>, after: (xs: VaultImg[]) => void) => { setBusy(true); await each(chosen, fn); after(chosen); setBusy(false); s.none(); };
+  const gone = (xs: VaultImg[]) => { const k = new Set(xs.map((x) => x.id)); setList((l) => (l ?? []).filter((x) => !k.has(x.id))); };
+  const mark = (xs: VaultImg[], p: Partial<VaultImg>) => { const k = new Set(xs.map((x) => x.id)); setList((l) => (l ?? []).map((x) => (k.has(x.id) ? { ...x, ...p } : x))); };
+  const chip = (on: boolean) => `inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs whitespace-nowrap ${on ? "border-[#B08D57] bg-[#B08D57]/15" : "border-black/10 dark:border-white/15"}`;
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <label className="relative min-w-0 flex-1"><Icon name="search" size={16} className="absolute top-1/2 left-3 -translate-y-1/2 opacity-50" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.search} className="h-10 w-full rounded-full border border-black/10 bg-transparent pr-3 pl-9 text-sm dark:border-white/15" /></label>
-        <button type="button" onClick={() => setFav(!fav)} className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-3 text-xs ${fav ? "border-[#B08D57] bg-[#B08D57]/15" : "border-black/10 dark:border-white/15"}`}><Icon name="star" size={14} />{t.fav}</button>
-        <button type="button" onClick={() => void load()} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-black/10 px-3 text-xs dark:border-white/15"><Icon name="refresh" size={14} />{t.reload}</button>
-        <button type="button" onClick={vaultLock} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#8a2b4b]/40 px-3 text-xs text-[#8a2b4b] dark:text-[#f0b6c8]"><Icon name="lock" size={14} />{t.lock}</button>
+        <label className="relative min-w-0 flex-1 basis-48"><Icon name="search" size={16} className="absolute top-1/2 left-3 -translate-y-1/2 opacity-50" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.search} className="h-10 w-full rounded-full border border-black/10 bg-transparent pr-3 pl-9 text-sm dark:border-white/15" /></label>
+        <ViewSwitch view={view} setView={setView} />
+        <button type="button" onClick={() => s.setOn(!s.on)} className={chip(s.on)}><Icon name="checkSquare" size={14} />{s.on ? gt.done : gt.select}</button>
+        <button type="button" onClick={() => void load()} className={chip(false)}><Icon name="refresh" size={14} />{t.reload}</button>
+        <button type="button" onClick={vaultLock} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#8a2b4b]/40 px-3 text-xs text-[#8a2b4b] dark:text-[#f0b6c8]"><Icon name="lock" size={14} />{t.lock}</button>
       </div>
+      <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1" data-lenis-prevent>
+        <button type="button" onClick={() => { setKind(""); setFav(false); }} className={chip(!kind && !fav)}>{t.all}</button>
+        <button type="button" onClick={() => setFav(!fav)} className={chip(fav)}><Icon name="heart" size={13} />{t.fav}</button>
+        {(["gen", "edit", "upload"] as const).map((k) => <button key={k} type="button" onClick={() => setKind(kind === k ? "" : k)} className={chip(kind === k)}>{gt.kinds[k]}</button>)}
+      </div>
+      <AlbumChips albums={albums} value={album} set={setAlbum} />
       <p className="text-xs opacity-60">{list ? `${list.length} ${t.count}` : "…"}</p>
+      {s.on && list && (
+        <BulkBar
+          count={chosen.length} total={list.length} albums={albums} busy={busy}
+          onAll={() => s.all(list.map((x) => x.id))} onNone={s.none}
+          onAlbum={(a) => void bulk((x) => vaultUpdate(x.id, { album: a }), (xs) => { mark(xs, { album: a }); if (a) setAlbums((o) => [...new Set([...o, a])].sort()); })}
+          onFav={(f) => void bulk((x) => vaultUpdate(x.id, { favorite: f }), (xs) => mark(xs, { favorite: f }))}
+          onPublic={() => void bulk(async (x) => { const r = await vaultPublic(x.id); if (!r.ok) throw new Error(r.error); }, gone)}
+          onDelete={() => void bulk((x) => vaultDelete(x.id), gone)}
+        />
+      )}
       {list && !list.length && <p className="rounded-xl border border-dashed border-black/15 p-6 text-center text-sm opacity-70 dark:border-white/15">{t.empty}</p>}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-        {(list ?? []).map((im) => (
-          <button key={im.id} type="button" onClick={() => setView(im)} className="group relative aspect-square overflow-hidden rounded-xl border border-black/10 bg-black/5 dark:border-white/10">
-            {im.url && <img src={im.url} alt="" loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" />}
-            {im.favorite && <span className="absolute top-1.5 right-1.5 rounded-full bg-black/60 p-1 text-[#E8D4A8]"><Icon name="star" size={12} /></span>}
-          </button>
-        ))}
-      </div>
+      {list && <ImageGrid list={list} view={view} selecting={s.on} sel={s.sel} toggle={s.toggle} open={setAt} />}
+      {list && (
+        <ImageViewer
+          list={list} at={at} setAt={setAt}
+          onPatch={(img, p) => setList((l) => (l ?? []).map((x) => (x.id === img.id ? { ...x, ...(p as Partial<VaultImg>) } : x)))}
+          onRemoved={(img) => setList((l) => (l ?? []).filter((x) => x.id !== img.id))}
+        />
+      )}
       <VaultSettings onMsg={setMsg} />
       {msg && <p className="text-xs text-emerald-600 dark:text-emerald-300">{msg}</p>}
-      {view && (
-        <div className="fixed inset-0 z-[90] flex items-end justify-center bg-black/80 sm:items-center sm:p-6" onClick={() => setView(null)}>
-          <div className="max-h-[94dvh] w-full max-w-3xl overflow-y-auto rounded-t-2xl bg-white text-[#17151A] sm:rounded-2xl dark:bg-[#231a2b] dark:text-white" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-center bg-black"><img src={view.url} alt="" className="max-h-[62dvh] w-auto max-w-full object-contain" /></div>
-            <div className="space-y-3 p-4">
-              {view.prompt && <p className="text-xs leading-relaxed break-words opacity-80">{view.prompt}</p>}
-              <p className="text-[11px] break-all opacity-55">{view.model}{view.width ? ` · ${view.width}×${view.height}` : ""}{view.at ? ` · ${new Date(view.at).toLocaleString()}` : ""}</p>
-              <div className="flex flex-wrap gap-2 text-xs">
-                <a href={view.url} download target="_blank" rel="noreferrer" className={`${btnLine} inline-flex items-center gap-1.5`}><Icon name="download" size={14} />{t.dl}</a>
-                {view.prompt && <button type="button" onClick={() => void navigator.clipboard.writeText(view.prompt ?? "")} className={`${btnLine} inline-flex items-center gap-1.5`}><Icon name="copy" size={14} />{t.copyP}</button>}
-                <button type="button" onClick={async () => { await vaultUpdate(view.id, { favorite: !view.favorite }); setList((l) => (l ?? []).map((x) => (x.id === view.id ? { ...x, favorite: !view.favorite } : x))); setView({ ...view, favorite: !view.favorite }); }} className={`${btnLine} inline-flex items-center gap-1.5`}><Icon name="star" size={14} className={view.favorite ? "text-[#B08D57]" : ""} />{t.fav}</button>
-                <button type="button" onClick={() => { if (window.confirm(t.pubQ)) void act(() => vaultPublic(view.id), view.id); }} className={`${btnLine} inline-flex items-center gap-1.5`}><Icon name="unlock" size={14} />{t.pub}</button>
-                <button type="button" onClick={() => { if (window.confirm(t.delQ)) void act(() => vaultDelete(view.id), view.id); }} className={`${btnLine} inline-flex items-center gap-1.5 border-red-500/40 text-red-600 dark:text-red-300`}><Icon name="trash" size={14} />{t.del}</button>
-                <button type="button" onClick={() => setView(null)} className={`${btnLine} ml-auto inline-flex items-center gap-1.5`}><Icon name="x" size={14} />{t.cancel}</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

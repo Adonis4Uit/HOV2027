@@ -10,7 +10,7 @@ import { useSyncExternalStore } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 
-export type VaultImg = { id: string; url: string; path: string; prompt?: string; model?: string; provider?: string; params?: Record<string, unknown>; width?: number | null; height?: number | null; favorite?: boolean; nsfw?: boolean; album?: string; kind?: string; source?: string | null; at?: string; private: true };
+export type VaultImg = { id: string; url: string; path: string; prompt?: string; model?: string; provider?: string; params?: Record<string, unknown>; width?: number | null; height?: number | null; favorite?: boolean; nsfw?: boolean; album?: string; kind?: string; source?: string | null; tags?: string[]; cost_usd?: number | null; est_usd?: number | null; at?: string; private: true };
 type State = { owner: boolean | null; on: boolean; unlocked: boolean };
 
 let ST: State = { owner: null, on: false, unlocked: false };
@@ -75,13 +75,13 @@ export function vaultExtra(body: unknown): Record<string, unknown> {
 }
 
 const withPw = async <T,>(body: Record<string, unknown>, ms?: number) => ((await vaultEnsure()) ? fn<T>({ ...body, password: PW }, ms) : ({ ok: false, error: "password" } as { ok: false; error: string }));
-export const vaultList = (o: { q?: string; album?: string; fav?: boolean } = {}) => withPw<{ ok: boolean; images?: VaultImg[]; error?: string }>({ op: "vaultList", ...o });
+export const vaultList = (o: { q?: string; album?: string; fav?: boolean; kind?: string; source?: string } = {}) => withPw<{ ok: boolean; images?: VaultImg[]; error?: string }>({ op: "vaultList", ...o });
 /** Moves a public image of the library into the vault. */
 export const vaultAdd = (id: string) => withPw<{ ok: boolean; url?: string; error?: string }>({ op: "vaultAdd", id }, 120_000);
 /** Moves a private image back to the shared library. */
 export const vaultPublic = (id: string) => withPw<{ ok: boolean; url?: string; error?: string }>({ op: "vaultPublic", id }, 120_000);
 export const vaultDelete = (id: string) => withPw<{ ok: boolean; error?: string }>({ op: "vaultDelete", id });
-export const vaultUpdate = (id: string, patch: { favorite?: boolean; album?: string }) => withPw<{ ok: boolean }>({ op: "vaultUpdate", id, ...patch });
+export const vaultUpdate = (id: string, patch: { favorite?: boolean; album?: string; tags?: string[] }) => withPw<{ ok: boolean }>({ op: "vaultUpdate", id, ...patch });
 export const vaultPass = (which: "vault" | "gate", next: string) => withPw<{ ok: boolean; error?: string }>({ op: "vaultPass", which, next }).then((r) => { if (r.ok && which === "vault") PW = next; return r; });
 export const vaultOwners = (owners?: string[]) => withPw<{ ok: boolean; owners?: string[]; error?: string }>(owners ? { op: "vaultOwners", owners } : { op: "vaultCheck" });
 

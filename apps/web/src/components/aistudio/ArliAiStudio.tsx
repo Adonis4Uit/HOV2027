@@ -22,6 +22,8 @@ import type { AiSettings } from "@/lib/ai-settings";
 import { NumInput } from "@/components/ui/NumInput";
 import { BillTag, ProviderFilter, provHost, provName } from "./BillTag";
 import { ModelChip } from "./ModelChip";
+import { ImageViewer } from "./ImageInfo";
+import { ModelTags, ModelTips, suggestFor, useAutoTips, type Tip } from "./ModelTips";
 import { favicon } from "@/lib/ai-settings";
 
 type L = "en" | "it" | "pl";
@@ -36,7 +38,7 @@ const T = {
     idea: "Your idea in any language", improve: "✦ Write the prompt with AI", unc: "Uncensored", fromPhoto: "Prompt from the photo", fromP: "From prompts", saveP: "Save prompt", savedP: "Saved in the prompts", chips: "Add", hot: "18+",
     size: "Size", w: "Width", h: "Height", swap: "Swap", n: "How many", steps: "Steps", cfg: "CFG", sampler: "Sampler", seed: "Seed", rnd: "Random", last: "Last", clip: "Clip skip", flow: "Flow shift", adv: "Advanced", hires: "Hires fix (sharper, bigger)", hScale: "Scale", hUp: "Upscaler", hSteps: "Steps (0 = same)", hDen: "Denoise", faces: "Fix faces", tiling: "Seamless tile", vari: "Variation strength", lora: "LoRA", loraW: "Weight", addLora: "Add to the prompt", noLora: "No LoRA listed by ArliAI.", house: "House image style", album: "Album", nsfw: "Mark as 18+",
     photo: "Photo", upload: "Upload", lib: "Library", strength: "How much to change", brush: "Brush", erase: "Eraser", bsize: "Size", undo: "Undo", invert: "Invert", clear: "Clear", fillAll: "Everything", blur: "Mask blur", fill: "Masked area starts from", fills: ["fill", "original", "noise", "nothing"], fullRes: "Only the masked area at full resolution", maskHelp: "Paint in white what to change.",
-    upF: "Factor", upName: "Upscaler", upGo: "Upscale", go: "Create", busy: "Working…", stop: "Stop", queueAdd: "＋ Queue", queueRun: "Run the queue", queueEmpty: "The queue is empty. Prepare a job and press «＋ Queue».", queueDone: "done", rm: "Remove",
+    upF: "Factor", upName: "Upscaler", upGo: "Upscale", go: "Create", busy: "Working…", stop: "Stop", full: "Full screen", queueAdd: "＋ Queue", queueRun: "Run the queue", queueEmpty: "The queue is empty. Prepare a job and press «＋ Queue».", queueDone: "done", rm: "Remove",
     presets: "My presets", presetName: "Preset name", presetSave: "Save preset", presetNone: "No preset yet.", reset: "↺ Default",
     priv: "Privacy blur", privOn: "Blur on (H)", privOff: "Blur off (H)", show: "Show", hide: "Quick hide (Esc)",
     results: "Results", empty: "Your images will appear here.", toImg: "→ From a photo", toInp: "→ Retouch", toUp: "→ Upscale", reuse: "Reuse settings", copySeed: "Copy seed", dl: "Download", favOk: "★", open: "Open", before: "Before", after: "After", session: "This session",
@@ -52,7 +54,7 @@ const T = {
     idea: "La tua idea in qualsiasi lingua", improve: "✦ Scrivi il prompt con l'IA", unc: "Senza filtri", fromPhoto: "Prompt dalla foto", fromP: "Dai prompt", saveP: "Salva il prompt", savedP: "Salvato nei prompt", chips: "Aggiungi", hot: "18+",
     size: "Formato", w: "Larghezza", h: "Altezza", swap: "Scambia", n: "Quante", steps: "Passi", cfg: "CFG", sampler: "Sampler", seed: "Seed", rnd: "Casuale", last: "Ultimo", clip: "Clip skip", flow: "Flow shift", adv: "Avanzate", hires: "Hires fix (più nitida e grande)", hScale: "Scala", hUp: "Upscaler", hSteps: "Passi (0 = uguali)", hDen: "Denoise", faces: "Correggi i volti", tiling: "Motivo continuo", vari: "Forza della variazione", lora: "LoRA", loraW: "Peso", addLora: "Aggiungi al prompt", noLora: "ArliAI non ha elencato LoRA.", house: "Stile immagine della casa", album: "Album", nsfw: "Segna come 18+",
     photo: "Foto", upload: "Carica", lib: "Libreria", strength: "Quanto cambiare", brush: "Pennello", erase: "Gomma", bsize: "Misura", undo: "Annulla", invert: "Inverti", clear: "Pulisci", fillAll: "Tutto", blur: "Sfumatura maschera", fill: "L'area parte da", fills: ["riempimento", "originale", "rumore", "niente"], fullRes: "Solo l'area della maschera a piena risoluzione", maskHelp: "Dipingi in bianco cosa cambiare.",
-    upF: "Fattore", upName: "Upscaler", upGo: "Ingrandisci", go: "Crea", busy: "Lavoro…", stop: "Ferma", queueAdd: "＋ Coda", queueRun: "Avvia la coda", queueEmpty: "La coda è vuota. Prepara un lavoro e premi «＋ Coda».", queueDone: "fatti", rm: "Togli",
+    upF: "Fattore", upName: "Upscaler", upGo: "Ingrandisci", go: "Crea", busy: "Lavoro…", stop: "Ferma", full: "Schermo intero", queueAdd: "＋ Coda", queueRun: "Avvia la coda", queueEmpty: "La coda è vuota. Prepara un lavoro e premi «＋ Coda».", queueDone: "fatti", rm: "Togli",
     presets: "I miei preset", presetName: "Nome del preset", presetSave: "Salva preset", presetNone: "Ancora nessun preset.", reset: "↺ Predefiniti",
     priv: "Sfocatura privacy", privOn: "Sfocatura accesa (H)", privOff: "Sfocatura spenta (H)", show: "Mostra", hide: "Nascondi subito (Esc)",
     results: "Risultati", empty: "Qui appariranno le tue immagini.", toImg: "→ Da una foto", toInp: "→ Ritocco", toUp: "→ Ingrandisci", reuse: "Riusa le impostazioni", copySeed: "Copia il seed", dl: "Scarica", favOk: "★", open: "Apri", before: "Prima", after: "Dopo", session: "Questa sessione",
@@ -68,7 +70,7 @@ const T = {
     idea: "Twój pomysł w dowolnym języku", improve: "✦ Napisz opis z AI", unc: "Bez cenzury", fromPhoto: "Opis ze zdjęcia", fromP: "Z opisów", saveP: "Zapisz opis", savedP: "Zapisano w opisach", chips: "Dodaj", hot: "18+",
     size: "Rozmiar", w: "Szerokość", h: "Wysokość", swap: "Zamień", n: "Ile", steps: "Kroki", cfg: "CFG", sampler: "Sampler", seed: "Seed", rnd: "Losowy", last: "Ostatni", clip: "Clip skip", flow: "Flow shift", adv: "Zaawansowane", hires: "Hires fix (ostrzej, większy)", hScale: "Skala", hUp: "Upscaler", hSteps: "Kroki (0 = te same)", hDen: "Denoise", faces: "Popraw twarze", tiling: "Wzór bez łączeń", vari: "Siła wariacji", lora: "LoRA", loraW: "Waga", addLora: "Dodaj do opisu", noLora: "ArliAI nie podało LoRA.", house: "Styl obrazów domu", album: "Album", nsfw: "Oznacz jako 18+",
     photo: "Zdjęcie", upload: "Prześlij", lib: "Biblioteka", strength: "Jak bardzo zmienić", brush: "Pędzel", erase: "Gumka", bsize: "Rozmiar", undo: "Cofnij", invert: "Odwróć", clear: "Wyczyść", fillAll: "Wszystko", blur: "Rozmycie maski", fill: "Obszar zaczyna od", fills: ["wypełnienie", "oryginał", "szum", "nic"], fullRes: "Tylko obszar maski w pełnej rozdzielczości", maskHelp: "Zamaluj na biało, co zmienić.",
-    upF: "Mnożnik", upName: "Upscaler", upGo: "Powiększ", go: "Utwórz", busy: "Pracuję…", stop: "Zatrzymaj", queueAdd: "＋ Kolejka", queueRun: "Uruchom kolejkę", queueEmpty: "Kolejka jest pusta. Przygotuj zadanie i naciśnij «＋ Kolejka».", queueDone: "gotowe", rm: "Usuń",
+    upF: "Mnożnik", upName: "Upscaler", upGo: "Powiększ", go: "Utwórz", busy: "Pracuję…", stop: "Zatrzymaj", full: "Pełny ekran", queueAdd: "＋ Kolejka", queueRun: "Uruchom kolejkę", queueEmpty: "Kolejka jest pusta. Przygotuj zadanie i naciśnij «＋ Kolejka».", queueDone: "gotowe", rm: "Usuń",
     presets: "Moje presety", presetName: "Nazwa presetu", presetSave: "Zapisz preset", presetNone: "Brak presetów.", reset: "↺ Domyślne",
     priv: "Rozmycie prywatności", privOn: "Rozmycie włączone (H)", privOff: "Rozmycie wyłączone (H)", show: "Pokaż", hide: "Szybko ukryj (Esc)",
     results: "Wyniki", empty: "Tu pojawią się twoje obrazy.", toImg: "→ Ze zdjęcia", toInp: "→ Retusz", toUp: "→ Powiększ", reuse: "Użyj ustawień", copySeed: "Kopiuj seed", dl: "Pobierz", favOk: "★", open: "Otwórz", before: "Przed", after: "Po", session: "Ta sesja",
@@ -190,11 +192,15 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
     });
   }, [all, mq, mc, favs, mp, showOthers]);
 
-  const applyModel = useCallback((m: ImgModel | null, forceNeg = false) => {
-    if (!m) return;
-    setP((o) => ({ ...o, steps: m.steps ? String(m.steps) : o.steps, cfg: m.cfg != null ? String(m.cfg) : o.cfg, sampler: m.sampler ?? o.sampler, flow: m.flow != null ? String(m.flow) : "", neg: forceNeg || !o.neg.trim() ? m.negative ?? o.neg : o.neg }));
+  const [autoTips, setAutoTips] = useAutoTips();
+  const [view, setView] = useState<number | null>(null);
+  const applyTip = useCallback((tp: Tip) => {
+    setP((o) => {
+      const [w, h] = (tp.size ?? "").split("x").map(Number);
+      return { ...o, steps: tp.steps != null ? String(tp.steps) : o.steps, cfg: tp.cfg != null ? String(tp.cfg) : o.cfg, sampler: tp.sampler ?? o.sampler, flow: tp.flow != null ? String(tp.flow) : "", neg: tp.negative && !o.neg.trim() ? tp.negative : o.neg, ...(w && h ? { w, h } : {}) };
+    });
   }, []);
-  const choose = (m: ImgModel) => { set("model", m.id); applyModel(m); };
+  const choose = (m: ImgModel) => { set("model", m.id); if (autoTips) applyTip(suggestFor(m)); };
   const toggleFav = (id: string) => setFavs((l) => { const n = l.includes(id) ? l.filter((x) => x !== id) : [...l, id]; lsSet("hov-arli-fav", n); return n; });
   const add = (x: string) => set("prompt", p.prompt.trim() ? `${p.prompt.trim().replace(/,\s*$/, "")}, ${x}` : x);
 
@@ -402,9 +408,10 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
                   <ModelChip id={cur.id} price={cur.price} image />
                   <p className="mt-1 break-words opacity-75">{cur.type && <b>{cur.type}</b>} · {t.i2i}: {cur.i2i ? t.yes : t.no} · {t.inp}: {cur.inpaint === false ? t.no : t.yes}{cur.maxSteps ? ` · ${t.max} ${cur.maxSteps}` : ""}{cur.steps ? ` · ${t.steps} ${cur.steps}` : ""}{cur.cfg != null ? ` · CFG ${cur.cfg}` : ""}{cur.sampler ? ` · ${cur.sampler}` : ""}{cur.flow != null ? ` · flow ${cur.flow}` : ""}{isArli(cur.id) ? ` · ${t.incl}` : ""}</p>
                   {cur.note && <p className="mt-1 break-words opacity-60">{cur.note}</p>}
-                  <button type="button" onClick={() => applyModel(cur, true)} className="mt-2 h-8 rounded-full border border-black/10 px-3 text-xs dark:border-white/15">{t.apply}</button>
+                  <ModelTags m={cur} className="mt-1" />
                 </div>
               )}
+              {cur && <ModelTips m={cur} cur={{ steps: p.steps, cfg: p.cfg, sampler: isArli(p.model) ? p.sampler : undefined, flow: p.flow, size: `${p.w}x${p.h}`, negative: p.neg }} apply={(tp) => { applyTip(tp); if (tp.negative) set("neg", tp.negative); }} reset={() => setP((o) => ({ ...o, steps: "", cfg: "", sampler: "", flow: "" }))} auto={autoTips} setAuto={setAutoTips} />}
             </section>
           )}
 
@@ -634,7 +641,8 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
                   {sel.p && <button type="button" onClick={() => setP({ ...P0, ...sel.p!, seed: sel.seed != null ? String(sel.seed) : sel.p!.seed })} className={pill(false)}><SIcon name="refresh" size={14} className="mr-1 inline-block align-[-2px]" />{t.reuse}</button>}
                   {sel.seed != null && <button type="button" onClick={() => void navigator.clipboard.writeText(String(sel.seed))} className={pill(false)}>{t.copySeed}</button>}
                   {sel.id && <button type="button" onClick={() => { void aiImgUpdate(sel.id!, { favorite: !sel.favorite }); const f = !sel.favorite; setSel({ ...sel, favorite: f }); setOut((l) => l.map((x) => (x.id === sel.id ? { ...x, favorite: f } : x))); }} className={pill(!!sel.favorite)}>★ {t.fav}</button>}
-                  <a href={sel.url} download target="_blank" rel="noreferrer" className={`${pill(false)} inline-flex items-center`}>⬇ {t.dl}</a>
+                  <a href={sel.url} download target="_blank" rel="noreferrer" className={`${pill(false)} inline-flex items-center`}><SIcon name="download" size={14} className="mr-1" />{t.dl}</a>
+                  <button type="button" onClick={() => setView(Math.max(0, out.indexOf(sel)))} className={`${pill(false)} inline-flex items-center`}><SIcon name="expand" size={14} className="mr-1" />{t.full}</button>
                 </div>
               </div>
             )}
@@ -644,7 +652,7 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
               <span className={lbl}>{t.session} · {out.length}</span>
               <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-5">
                 {out.map((o, i) => (
-                  <button key={`${o.url}${i}`} type="button" onClick={() => setSel(o)} className={`relative aspect-square overflow-hidden rounded-lg border ${sel?.url === o.url ? "border-[#B08D57]" : "border-transparent"}`}>
+                  <button key={`${o.url}${i}`} type="button" onClick={() => { setSel(o); if (!priv) setView(i); }} className={`relative aspect-square overflow-hidden rounded-lg border ${sel?.url === o.url ? "border-[#B08D57]" : "border-transparent"}`}>
                     <img src={o.url} alt="" loading="lazy" className={`h-full w-full object-cover ${priv ? "blur-lg brightness-50" : ""}`} />
                     {o.favorite && <span className="absolute top-1 right-1 text-xs text-[#E8D4A8]">★</span>}
                   </button>
@@ -654,6 +662,16 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
           )}
         </div>
       </div>
+      {!priv && (
+        <ImageViewer
+          list={out} at={view} setAt={setView}
+          onPatch={(img, pt) => setOut((l) => l.map((x) => (x.url === img.url ? { ...x, ...(pt as Partial<Out>) } : x)))}
+          onRemoved={(img) => { setOut((l) => l.filter((x) => x.url !== img.url)); if (sel?.url === img.url) setSel(null); }}
+          onAdd={(x) => setOut((l) => [x as Out, ...l])}
+          onReuse={(pr, img) => { if (img.p) setP({ ...P0, ...img.p, seed: img.seed != null ? String(img.seed) : img.p.seed }); else set("prompt", pr); }}
+          onRef={(img) => void sendTo(img, "img")}
+        />
+      )}
       <input ref={file} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void loadFile(f, fileFor.current); e.target.value = ""; }} />
     </div>
   );
