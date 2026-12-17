@@ -13,6 +13,7 @@ import { setSetting } from "@/lib/actions/admin";
 import { FILE_AREAS, type FileArea, type FilesSettings, type FileStore } from "@/lib/files-settings";
 import { cn } from "@/lib/cn";
 import { ZoomViewer } from "@/components/aistudio/ZoomViewer";
+import { useVault, vaultInfo } from "@/lib/ai-vault";
 import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card } from "./ui";
 
@@ -116,7 +117,10 @@ export function FileManager({ initial, admin, root = "" }: { initial: FilesSetti
   const [pwErr, setPwErr] = useState(false);
   useEffect(() => () => { VPW = ""; }, []);
   const file = useRef<HTMLInputElement>(null);
-  const stores: Store[] = admin ? ["server", "private", "media", "social"] : ["server", "media", "social"];
+  // The private folder exists only for the owner of the vault (and the accounts she allowed).
+  const vault = useVault();
+  useEffect(() => { void vaultInfo(); }, []);
+  const stores: Store[] = admin && vault.owner ? ["server", "private", "media", "social"] : ["server", "media", "social"];
 
   const load = useCallback(async () => {
     if (store === "private" && !unlocked) return setData({ dirs: [], files: [] });

@@ -195,7 +195,7 @@ export function VaultSection() {
           onRemoved={(img) => setList((l) => (l ?? []).filter((x) => x.id !== img.id))}
         />
       )}
-      <VaultSettings onMsg={setMsg} />
+      {v.primary && <VaultSettings onMsg={setMsg} />}
       {msg && <p className="text-xs text-emerald-600 dark:text-emerald-300">{msg}</p>}
     </div>
   );

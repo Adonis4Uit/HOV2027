@@ -11,7 +11,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 
 export type VaultImg = { id: string; url: string; path: string; prompt?: string; model?: string; provider?: string; params?: Record<string, unknown>; width?: number | null; height?: number | null; favorite?: boolean; nsfw?: boolean; album?: string; kind?: string; source?: string | null; tags?: string[]; cost_usd?: number | null; est_usd?: number | null; at?: string; private: true };
-type State = { owner: boolean | null; on: boolean; unlocked: boolean };
+type State = { owner: boolean | null; on: boolean; unlocked: boolean; /** The owner of the house: only she gives access and changes the passwords. */ primary?: boolean };
 
 let ST: State = { owner: null, on: false, unlocked: false };
 let PW = "";
@@ -38,7 +38,7 @@ async function fn<T>(body: Record<string, unknown>, ms = 60_000): Promise<T | { 
 /** Is this account an owner of the vault? (asked once) */
 let infoP: Promise<boolean> | null = null;
 export function vaultInfo(): Promise<boolean> {
-  infoP ??= fn<{ ok: boolean; owner?: boolean }>({ op: "vaultInfo" }, 20_000).then((r) => { const o = !!("owner" in r && r.owner); set({ owner: o }); return o; });
+  infoP ??= fn<{ ok: boolean; owner?: boolean; primary?: boolean }>({ op: "vaultInfo" }, 20_000).then((r) => { const o = !!("owner" in r && r.owner); set({ owner: o, primary: !!("primary" in r && r.primary) }); return o; });
   return infoP;
 }
 

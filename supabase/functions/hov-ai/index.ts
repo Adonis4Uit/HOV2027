@@ -100,7 +100,9 @@ async function setPass(key: "vault" | "gate", pw: string) {
   const salt = crypto.randomUUID().replace(/-/g, "");
   await vput(key, { ...(await vrow(key)), salt, hash: await hex(`${salt}:${pw}`) });
 }
-const isOwner = async (email: string) => !!email && ((await vrow("vault")).owners ?? []).map((x) => String(x).toLowerCase()).includes(email);
+// The owner of the house (only she gives access to the vault to other accounts, and only she changes its passwords).
+const PRIMARY = (Deno.env.get("VAULT_PRIMARY") ?? "adonis.gagliardi@gmail.com").toLowerCase();
+const isOwner = async (email: string) => !!email && (email.toLowerCase() === PRIMARY || ((await vrow("vault")).owners ?? []).map((x) => String(x).toLowerCase()).includes(email.toLowerCase()));
 // ——— the file store on the site server (Admin › File manager › «Where to save»: ai = "server") ———
 // Rows stored there have a path that starts with "srv:"; public files are at <site>/files/<path>, private ones only
 // through a signed link <site>/api/files/p/<path>?e=&s= (HMAC with the Vault key hov_files_key).
@@ -326,7 +328,7 @@ Deno.serve(async (req) => {
     return json({ ok: r === true, error: r === "locked" ? "locked" : r ? undefined : "password" });
   }
   const owner = await isOwner(me.email);
-  if (body.op === "vaultInfo") return json({ ok: true, owner });
+  if (body.op === "vaultInfo") return json({ ok: true, owner, primary: owner && me.email.toLowerCase() === PRIMARY });
   /** True when the caller owns the vault and sent its password. */
   const vaultOk = async () => (owner ? (await passOk("vault", body.password, me.id)) === true : false);
   if (typeof body.op === "string" && body.op.startsWith("vault")) {
@@ -339,6 +341,7 @@ Deno.serve(async (req) => {
       const paths = (Array.isArray(body.paths) ? body.paths : []).map((x: unknown) => String(x).replace(/^srv:/, "").replace(/\.\.+/g, "")).slice(0, 200);
       return json({ ok: true, urls: await Promise.all(paths.map((p: string) => srvSign(p))) });
     }
+    if ((body.op === "vaultPass" || body.op === "vaultOwners") && me.email.toLowerCase() !== PRIMARY) return json({ ok: false, error: "primary" }, 403);
     if (body.op === "vaultPass") {
       const next = String(body.next ?? "");
       if (next.length < 6 || next.length > 100) return json({ ok: false, error: "short" });
@@ -346,7 +349,7 @@ Deno.serve(async (req) => {
       return json({ ok: true });
     }
     if (body.op === "vaultOwners") {
-      const list = [...new Set([me.email, ...(Array.isArray(body.owners) ? body.owners : []).map((x: unknown) => String(x).trim().toLowerCase()).filter((x: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x))])].slice(0, 10);
+      const list = [...new Set([PRIMARY, ...(Array.isArray(body.owners) ? body.owners : []).map((x: unknown) => String(x).trim().toLowerCase()).filter((x: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x))])].slice(0, 10);
       await vput("vault", { ...(await vrow("vault")), owners: list });
       return json({ ok: true, owners: list });
     }
