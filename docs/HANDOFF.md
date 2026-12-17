@@ -1336,3 +1336,31 @@ Not tried by Claude (needs a member login): an area set to Venus Point, a deep r
 Next / waiting:
 * Owner credentials needed: rotate the NanoGPT key (new key in Supabase secrets), Stripe for hov-pay, Furgonetka API.
 * Paused until asked: mannequin / fitting room / 3D, the round of ~20 novelties, ADOStudio AI (other account).
+
+### Session 23, second part (commits 3e3a797 → 75fd87c → 5d101b1 → 9665f4c; hov-ai v13 → v15)
+Guide: [FILES.md](FILES.md) / [it/FILE.md](it/FILE.md). SQL summary: `supabase/sql/2026-12-17_files_super.sql`.
+* **File store on the Hostinger server** (`src/lib/files/store.ts`, `zip.ts`, `auth.ts`, `upload.ts`):
+  public `~/domains/houseofvenus.pl/public_html/files` (its `.htaccess` has `PassengerEnabled off`: tested, served by
+  the web server, not by Next) and private `~/domains/houseofvenus.pl/private_files` (+ `.index.json` sha256 → path for
+  no duplicates). Routes: `/api/files/put` (edge functions, header `x-hov-files-key` = Vault secret `hov_files_key`,
+  checked by `files_check`), `/api/files/p/<path>?e=&s=` (private, HMAC checked by `files_sign_ok`),
+  `/api/files/admin` (staff: list, totals, mkdir, delete, move, copy (+relink), all, moved, cleanup, sign, `?op=zip`,
+  `?op=upload`, `?op=auto`).
+* **Where to save**: setting `files` {ai, vault, site, app} (`src/lib/files-settings.ts`), default all Supabase.
+  `hov-ai` `save()` writes to the server when chosen (paths `srv:ai/<prov>/<model>/<yyyy-mm>/…`, `srv:vault/…`), falls
+  back to Supabase if the server does not answer; delete / vault moves / signed links handle `srv:` paths; new op
+  `vaultSign`. Dashboard uploads (ImageUploader, MediaManager, IconUpload, RichEditor, PieceStoryCard,
+  HeaderLookEditor, SiteEditor) go through `uploadMedia` → `/api/files/admin?op=auto` (area site/app). Member uploads
+  (LooksRoom, MoodBoards) stay on Supabase.
+* **Admin › File manager** (`/admin/files`, ACCESS key `files`, `components/admin/FileManager.tsx`; also HOV APP tab
+  «App files» with `root="app"`): stores, totals, where-to-save, move everything to the server (batches of 6,
+  relink, `file_moves`), empty from Supabase, browser with select / ZIP / share / e-mail / copy / move / delete /
+  upload, links to the other media pages. Private folder: only vault owners, vault password checked by hov-ai, kept in
+  memory only; links signed only by hov-ai (`files_sign` dropped).
+* **Vault primary**: hov-ai `PRIMARY = adonis.gagliardi@gmail.com` (env `VAULT_PRIMARY`): always owner; only she changes
+  the owners and the passwords (`vaultInfo` returns `primary`; VaultSettings shown only to her).
+* **Super administrator**: `profiles.super` (unique, only her account), `is_super()`; `guard_profile_role`: `super`
+  can't be changed from the site and only the super admin touches the super account; admins manage other admins as
+  before. Label «Super amministratore» in the admin rail. hov-admin only works on test puppets (no change needed).
+* Not done yet: moving the existing Supabase private vault files to the server (stay in the `ai-private` bucket);
+  member uploads to the server.

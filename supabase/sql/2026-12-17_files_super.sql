@@ -1,0 +1,8 @@
+-- Session 23 (applied as migrations files_server_keys, admin_files_list, admin_files_relink, file_moves,
+-- files_sign_revoke, super_admin, super_admin_rules_v2). Summary for reference:
+-- * Vault secret hov_files_key (random, never shown); files_key() (service role), files_check(key), files_sign_ok(path, exp, sig).
+-- * admin_files_list(bucket, prefix), admin_files_find(bucket, md5), admin_files_all(bucket) (staff / admin).
+-- * admin_files_relink(old, new, old_path, new_path): replaces an address in every text/json/array column (admin).
+-- * file_moves (+ admin_files_moved, admin_files_cleaned): what was moved, for «Empty from Supabase».
+-- * profiles.super (one account only: adonis.gagliardi@gmail.com), is_super(); guard_profile_role: nobody sets `super`
+--   from the site, and only the super admin changes the super account. Admins manage other admins as before.
