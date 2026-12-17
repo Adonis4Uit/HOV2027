@@ -10,7 +10,7 @@ import { useLocale } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { Link } from "@/i18n/navigation";
 import { setSetting } from "@/lib/actions/admin";
-import { FILE_AREAS, type FileArea, type FilesSettings, type FileStore } from "@/lib/files-settings";
+import { FILE_AREAS, USE_AREAS, USE_DEFAULT, type FileArea, type FilesSettings, type FilesUse, type FileStore, type UseArea } from "@/lib/files-settings";
 import { cn } from "@/lib/cn";
 import { ZoomViewer } from "@/components/aistudio/ZoomViewer";
 import { useVault, vaultInfo } from "@/lib/ai-vault";
@@ -45,6 +45,10 @@ const T = {
   cleanQ: { pl: "Usunąć z Supabase stare kopie plików już przeniesionych (tylko te, których nowa kopia odpowiada)?", en: "Remove from Supabase the old copies of files already moved (only those whose new copy answers)?", it: "Togliere da Supabase le vecchie copie dei file già spostati (solo quelli la cui nuova copia risponde)?" },
   cleaned: { pl: "Usunięte z Supabase", en: "Removed from Supabase", it: "Tolti da Supabase" },
   stop: { pl: "Zatrzymaj", en: "Stop", it: "Ferma" },
+  useTitle: { pl: "Skąd strona i aplikacja biorą pliki", en: "Where the site and the app take the files from", it: "Da dove sito e app prendono i file" },
+  useLead: { pl: "Dla każdej kategorii: kopia w Supabase albo kopia na serwerze (najpierw skopiuj pliki na serwer). Przełączenie zmienia adresy wszędzie i można je cofnąć w każdej chwili. Obrazy domu zapisane w kodzie (folder gen) przełączam w kodzie po sprawdzeniu, że wszystkie są na serwerze.", en: "For each category: the copy in Supabase or the copy on the server (copy the files to the server first). Switching changes the addresses everywhere and can be undone at any time. The house images written in the code (gen folder) are switched in the code once they are all on the server.", it: "Per ogni categoria: la copia su Supabase o quella sul server (prima copia i file sul server). Il cambio aggiorna gli indirizzi ovunque e si può annullare quando vuoi. Le immagini della casa scritte nel codice (cartella gen) le passo nel codice dopo aver controllato che siano tutte sul server." },
+  useAreas: { site: { pl: "Strona", en: "Site", it: "Sito" }, app: { pl: "Aplikacja HOV APP", en: "HOV APP", it: "HOV APP" }, ai: { pl: "Biblioteka AI", en: "AI library", it: "Libreria IA" }, social: { pl: "Social", en: "Social", it: "Social" } } as Record<UseArea, Record<Loc, string>>,
+  useBusy: { pl: "Przełączam", en: "Switching", it: "Cambio" },
   locked: { pl: "Folder prywatny jest zamknięty", en: "The private folder is locked", it: "La cartella privata è chiusa" },
   lockedLead: { pl: "Otwiera go tylko właścicielka sejfu z hasłem sejfu. Hasło nie jest nigdzie zapisywane; pliki otwierają się tylko przez linki podpisane na 1 godzinę.", en: "Only the owner of the vault opens it, with the vault password. The password is not saved anywhere; files open only through links signed for 1 hour.", it: "La apre solo la proprietaria della cartella, con la password della cartella. La password non viene salvata da nessuna parte; i file si aprono solo con link firmati per 1 ora." },
   pw: { pl: "Hasło sejfu", en: "Vault password", it: "Password della cartella" },
@@ -92,7 +96,7 @@ async function api<R>(body: Record<string, unknown>): Promise<R & { ok: boolean;
   return (await r.json().catch(() => ({ ok: false, error: `http${r.status}` }))) as R & { ok: boolean; error?: string };
 }
 
-export function FileManager({ initial, admin, root = "" }: { initial: FilesSettings; admin: boolean; root?: string }) {
+export function FileManager({ initial, admin, root = "", use: use0 = USE_DEFAULT }: { initial: FilesSettings; admin: boolean; root?: string; use?: FilesUse }) {
   const loc = useLocale();
   const L = (["pl", "en", "it"].includes(loc) ? loc : "en") as Loc;
   const toast = useToast();
@@ -145,6 +149,21 @@ export function FileManager({ initial, admin, root = "" }: { initial: FilesSetti
   const go = (p: string) => { if (root && !`${p}/`.startsWith(`${root}/`) && p !== root) return; setDir(p); setQ(""); };
   const urlOf = (f: Entry) => (store === "private" ? signed[f.path] ?? "" : f.url ? (f.url.startsWith("/") ? `${location.origin}${f.url}` : f.url) : "");
 
+  const [use, setUse] = useState<FilesUse>(use0);
+  const [useBusy, setUseBusy] = useState<{ area: UseArea; done: number; total: number } | null>(null);
+  const switchUse = async (area: UseArea, to: FileStore) => {
+    if (useBusy || use[area] === to) return;
+    let offset = 0;
+    setUseBusy({ area, done: 0, total: 0 });
+    for (let k = 0; k < 400; k++) {
+      const r = await api<{ total: number; done: number; finished: boolean }>({ op: "use", area, to, offset });
+      if (!r.ok) { toast(`${T.err[L]}: ${r.error}`, "error"); break; }
+      setUseBusy({ area, done: r.done, total: r.total });
+      offset = r.done;
+      if (r.finished) { setUse((u) => ({ ...u, [area]: to })); toast(T.saved[L], "ok"); break; }
+    }
+    setUseBusy(null);
+  };
   const [mig, setMig] = useState({ on: false, total: 0, done: 0, dup: 0, err: 0, rel: 0 });
   const migStop = useRef(false);
   const moveAll = async () => {
@@ -287,6 +306,20 @@ export function FileManager({ initial, admin, root = "" }: { initial: FilesSetti
             </div>
           ))}
           <p className="mt-2 text-xs text-black/45 dark:text-white/45">{T.fallback[L]} {T.siteSoon[L]}</p>
+        </Card>
+      )}
+
+      {admin && !root && (
+        <Card title={T.useTitle[L]}>
+          <p className="mb-3 text-sm leading-relaxed text-black/55 dark:text-white/55">{T.useLead[L]}</p>
+          {USE_AREAS.map((k) => (
+            <div key={k} className="flex flex-wrap items-center justify-between gap-3 border-b border-black/5 py-3 last:border-0 dark:border-white/10">
+              <span className="text-sm">{T.useAreas[k][L]}{useBusy?.area === k ? ` · ${T.useBusy[L]} ${useBusy.done}/${useBusy.total || "…"}` : ""}</span>
+              <span className="inline-flex overflow-hidden rounded-full border border-black/10 dark:border-white/15">
+                {(["supabase", "server"] as const).map((v) => <button key={v} type="button" disabled={!!useBusy} onClick={() => void switchUse(k, v)} className={cn("h-9 px-4 text-xs disabled:opacity-60", use[k] === v ? "bg-[#B08D57] text-white" : "")}>{T.opt[v][L]}</button>)}
+              </span>
+            </div>
+          ))}
         </Card>
       )}
 

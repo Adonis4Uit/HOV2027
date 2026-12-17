@@ -13,7 +13,8 @@
  */
 import { createHash } from "node:crypto";
 import { staff, vaultOk, vaultSign } from "@/lib/files/auth";
-import { clean, list, mimeOf, mkdir, move, put, read, remove, totals, type Scope } from "@/lib/files/store";
+import { clean, list, mimeOf, mkdir, move, put, read, remove, totals, walk, type Scope } from "@/lib/files/store";
+import { USE_AREAS, useAreaOf, type UseArea } from "@/lib/files-settings";
 import { zip } from "@/lib/files/zip";
 import { SUPABASE_URL } from "@/lib/supabase/config";
 import { SITE_URL } from "@/lib/site-url";
@@ -110,7 +111,7 @@ export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const op = String(body.op ?? "");
   const store = String(body.store ?? "server") as Store;
-  if (!["totals", "copy", "sign", "moved", "cleanup"].includes(op) && !STORES.includes(store)) return j({ ok: false, error: "store" }, 400);
+  if (!["totals", "copy", "sign", "moved", "cleanup", "use"].includes(op) && !STORES.includes(store)) return j({ ok: false, error: "store" }, 400);
   // The private vault folder: administrators who own the vault, with its password (asked again after 10 minutes).
   if ((store === "private" || op === "sign") && op !== "totals" && (me.role !== "admin" || !(await vaultOk(me.supabase, me.user.id, body.vaultPw)))) return j({ ok: false, error: "vault" }, 403);
 
@@ -158,6 +159,33 @@ export async function POST(req: Request) {
       const { data, error } = await me.supabase.rpc("admin_files_all", { p_bucket: store });
       if (error) return j({ ok: false, error: error.message });
       return j({ ok: true, items: (data ?? []) as { name: string; size: number }[] });
+    }
+    if (op === "use") {
+      // «Use the files from»: switches the addresses of one category between the Supabase copy and the server copy
+      // (copies on the server keep the bucket path: files/media/<path>, files/social/<path>). In batches of 150.
+      if (me.role !== "admin") return j({ ok: false, error: "forbidden" }, 403);
+      const area = String(body.area ?? "") as UseArea;
+      const to = body.to === "server" ? "server" : "supabase";
+      if (!USE_AREAS.includes(area)) return j({ ok: false, error: "area" }, 400);
+      const offset = Math.max(0, Number(body.offset) || 0);
+      const all: { bucket: string; path: string; srv: string }[] = [];
+      for (const b of ["media", "social"]) for (const p of await walk("public", b)) { const rest = p.slice(b.length + 1); if (useAreaOf(b, rest) === area) all.push({ bucket: b, path: rest, srv: p }); }
+      const batch = all.slice(offset, offset + 150);
+      const pairs = batch.map((x) => {
+        const sup = pubUrl(x.bucket, x.path), srv = `${SITE_URL}/files/${x.srv.split("/").map(encodeURIComponent).join("/")}`;
+        return to === "server" ? { o: sup, n: srv, op: x.path, np: `srv:${x.srv}` } : { o: srv, n: sup, op: `srv:${x.srv}`, np: x.path };
+      });
+      const { data, error } = await me.supabase.rpc("admin_files_relink_many", { p_pairs: pairs });
+      if (error) return j({ ok: false, error: error.message });
+      const next = offset + batch.length;
+      if (next >= all.length) {
+        const { getSettings } = await import("@/lib/settings");
+        const cur = (await getSettings()).filesUse;
+        await me.supabase.from("site_settings").upsert({ key: "files_use", value: { ...cur, [area]: to } });
+        const { revalidatePath } = await import("next/cache");
+        revalidatePath("/", "layout");
+      }
+      return j({ ok: true, total: all.length, done: next, rows: Number((data as { rows?: number } | null)?.rows ?? 0), finished: next >= all.length });
     }
     if (op === "moved") {
       if (me.role !== "admin") return j({ ok: false, error: "forbidden" }, 403);

@@ -22,7 +22,7 @@ export default async function AdminFiles({ params }: { params: Promise<{ locale:
   return (
     <>
       <PageHead title={d.nav.files ?? "Files"} lead={LEAD[(locale in LEAD ? locale : "en") as keyof typeof LEAD]} />
-      <FileManager initial={s.files} admin={role === "admin"} />
+      <FileManager initial={s.files} use={s.filesUse} admin={role === "admin"} />
     </>
   );
 }

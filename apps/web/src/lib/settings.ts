@@ -18,7 +18,7 @@ import { APP_SKINS, DEFAULT_SKIN, isSkin, NEW_SKINS, SKINS_V3, type AppSkin } fr
 import { APP_BRAND_DEFAULT, normalizeAppBrand, type AppBrand } from "./app-brand";
 import { APP_AREAS_DEFAULT, normalizeAppAreas, type AppAreas } from "./app-areas";
 import { APP_PROMO_DEFAULT, normalizeAppPromo, type AppPromo } from "./app-promo";
-import { FILES_DEFAULT, normalizeFiles, type FilesSettings } from "./files-settings";
+import { FILES_DEFAULT, normalizeFiles, normalizeUse, USE_DEFAULT, type FilesSettings, type FilesUse } from "./files-settings";
 
 export type Announcement = { enabled: boolean; en?: string; pl?: string; it?: string };
 export type { ReadingKind } from "./reading-kinds";
@@ -124,6 +124,7 @@ export type SiteSettings = {
   appAreas: AppAreas;
   appPromo: AppPromo;
   files: FilesSettings;
+  filesUse: FilesUse;
   hovApp: HovAppSettings;
   /** AI vision for the scans (Admin › AI). */
   vision: VisionSettings;
@@ -181,6 +182,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   appAreas: APP_AREAS_DEFAULT,
   appPromo: APP_PROMO_DEFAULT,
   files: FILES_DEFAULT,
+  filesUse: USE_DEFAULT,
   hovApp: HOV_APP_DEFAULT,
   vision: VISION_DEFAULT,
   ai: AI_DEFAULT,
@@ -233,6 +235,7 @@ export async function getSettings(): Promise<SiteSettings> {
       appAreas: normalizeAppAreas(m.app_areas),
       appPromo: normalizeAppPromo(m.app_promo),
       files: normalizeFiles(m.files),
+      filesUse: normalizeUse(m.files_use),
       hovApp: normalizeHovApp(m.hov_app),
       vision: normalizeVision(m.vision),
       ai: normalizeAi(m.ai),

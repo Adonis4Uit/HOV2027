@@ -14,3 +14,20 @@ export function normalizeFiles(v: unknown): FilesSettings {
   const o = (v ?? {}) as Partial<FilesSettings>;
   return { ai: o.ai === "server" ? "server" : "supabase", vault: o.vault === "server" ? "server" : "supabase", site: o.site === "server" ? "server" : "supabase", app: o.app === "server" ? "server" : "supabase" };
 }
+
+/** Which copy the site and the app show, per category (Admin › File manager › «Use the files from»). */
+export const USE_AREAS = ["site", "app", "ai", "social"] as const;
+export type UseArea = (typeof USE_AREAS)[number];
+export type FilesUse = Record<UseArea, FileStore>;
+export const USE_DEFAULT: FilesUse = { site: "supabase", app: "supabase", ai: "supabase", social: "supabase" };
+export function normalizeUse(v: unknown): FilesUse {
+  const o = (v ?? {}) as Partial<FilesUse>;
+  return Object.fromEntries(USE_AREAS.map((k) => [k, o[k] === "server" ? "server" : "supabase"])) as FilesUse;
+}
+/** The category of a file of a Supabase bucket, from its path. */
+export function useAreaOf(bucket: string, path: string): UseArea {
+  if (bucket === "social") return "social";
+  if (/^ai\//.test(path)) return "ai";
+  if (/^(gen\/tryon|gen\/app|app|tryon|fitting|hovapp)\//.test(path)) return "app";
+  return "site";
+}

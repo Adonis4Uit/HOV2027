@@ -161,3 +161,19 @@ export async function mkdir(scope: Scope, rel: string) {
 export async function findHash(sha: string): Promise<{ scope: Scope; path: string } | null> {
   return (await readIndex())[sha] ?? null;
 }
+
+/** Every file under a folder (relative paths), at most 20 000. */
+export async function walk(scope: Scope, rel = ""): Promise<string[]> {
+  const out: string[] = [];
+  const go = async (r: string) => {
+    let items: import("node:fs").Dirent[] = [];
+    try { items = await fs.readdir(abs(scope, r), { withFileTypes: true }); } catch { return; }
+    for (const d of items) {
+      if (d.name.startsWith(".") || out.length >= 20000) continue;
+      const p = r ? `${r}/${d.name}` : d.name;
+      if (d.isDirectory()) await go(p); else out.push(p);
+    }
+  };
+  await go(clean(rel));
+  return out;
+}
