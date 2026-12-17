@@ -11,9 +11,10 @@ import { useLocale } from "next-intl";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { NumInput } from "@/components/ui/NumInput";
 import { useRouter } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
 import { aiGallery, aiImage, aiModels, aiPing, aiProviders, askAi, photoData, type AiMsg, type AiProv } from "@/lib/ai-client";
-import { AI_DEFAULT, AI_IMAGE_SIZES, AI_PROVIDERS, AI_TASKS, AI_TOOLS, type AiSettings, type AiTask } from "@/lib/ai-settings";
+import { AI_DEFAULT, AI_IMAGE_SIZES, AI_PROVIDERS, AI_TASKS, AI_TOOLS, modeOf, type AiMode, type AiSettings, type AiTask } from "@/lib/ai-settings";
+import { libUpload, pickMedia, pickPrompt, promptQuick } from "@/lib/ai-library";
+import { saveAi } from "@/components/aistudio/AiControl";
 import { cn } from "@/lib/cn";
 import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card, inputClass, labelClass, textareaClass } from "./ui";
@@ -22,7 +23,7 @@ type Lang = "en" | "it" | "pl";
 const T = {
   en: {
     hello: "Hi, I'm Venus Assistant. Ask me about orders, pieces, members, readings, the HOV APP or the AI: I read the live data (I can't change anything). Attach photos and I'll look at them. I also write, translate and plan.",
-    ph: "Ask, or ask for a text… (Enter sends, Shift+Enter new line, paste a photo)", send: "Send", newChat: "New chat", thinking: "Thinking and reading the data…", used: "Data read", auto: "Automatic (saved order)", copy: "Copy", copied: "Copied", err: "No answer", tried: "Tried", history: "Chats", search: "Search chats", attach: "Photo", remove: "Remove", regen: "Answer again", exportMd: "Export", clearAll: "Delete all chats", clearAsk: "Delete every chat kept in this browser?", stop: "Stop", tokens: "tokens", toImage: "Make an image of this",
+    ph: "Ask, or ask for a text… (Enter sends, Shift+Enter new line, paste a photo)", send: "Send", newChat: "New chat", thinking: "Thinking and reading the data…", used: "Data read", auto: "Automatic (saved order)", copy: "Copy", copied: "Copied", err: "No answer", tried: "Tried", history: "Chats", search: "Search chats", attach: "Photo", remove: "Remove", regen: "Answer again", exportMd: "Export", clearAll: "Delete all chats", clearAsk: "Delete every chat kept in this browser?", stop: "Stop", tokens: "tokens", toImage: "Make an image of this", lib: "Library", savePrompt: "Save as prompt", savedP: "Saved in the prompts", prompts: "Prompts", venus: "Venus + AI", pure: "Pure AI", modeHelp: "Venus + AI knows House of Venus and reads the shop; Pure AI is a plain AI, not linked to the house.",
     sugg: ["How did the last 30 days go?", "Which orders are still pending?", "The shop in numbers", "Latest pieces added", "How many people use the HOV APP?", "How much did the AI cost this week?", "Write an Instagram post for a 70s silk blouse", "Who was Elsa Schiaparelli? (Wikipedia)", "Plan a Venus-in-Libra week of posts"],
     studio: { lead: "Quick text tools with the models of each task. Attach a photo to describe it.", tasks: { write: "Write", translate: "Translate", summary: "Summarise", agent: "Ask the assistant" }, input: "Text or request", go: "Go", out: "Result", useIt: "Use as new input", presets: [["write", "Description of a vintage piece: 70s silk blouse, ivory, size M, perfect condition. 60 words, elegant, mention the Venus sign that fits it."], ["write", "Newsletter: the new pieces of the week, warm tone, 120 words, with a call to visit the shop."], ["write", "Instagram caption for a 1980s wool coat in camel, with 5 hashtags."], ["write", "Polite reply to a customer whose parcel is late: apologise, give the tracking, offer help."], ["write", "SEO title (max 60 characters) and meta description (max 155) for the page of a 90s slip dress."], ["write", "Five names for a capsule collection of autumn pieces, with one line each."], ["summary", "Paste a long text here to summarise it in 5 points."], ["translate", "Paste a text to translate into Polish, English or Italian."]] },
     img: { title: "Image studio", lead: "Creates editorial images, moods, backgrounds, emblems. Saved in the media library (media/ai). Product photos stay real photos: don't use AI for the pieces themselves.", prompt: "Describe the image", promptPh: "e.g. a vintage boutique window in Warsaw at dusk, warm light, silk dresses, film photo", size: "Format", model: "Model", go: "Create", busy: "Creating… (up to a minute)", gallery: "Created images", copyUrl: "Copy link", open: "Open", reload: "Reload", styles: [["Editorial", "editorial fashion photograph, soft natural light, 35mm film grain, muted vintage palette"], ["Flat-lay", "flat lay on linen, top view, soft shadows, minimal, warm neutral tones"], ["Tarot", "art nouveau tarot card illustration, gold line work, deep plum and ivory, ornamental border"], ["Emblem", "minimal gold emblem on dark plum background, centered, elegant, vector style"], ["Moodboard", "collage moodboard of fabrics, photos and colour swatches, editorial layout"], ["Night sky", "starry night sky over an old European city, dreamy, deep blue and gold"]], improve: "Improve the prompt", empty: "No images yet." },
@@ -31,7 +32,7 @@ const T = {
   },
   it: {
     hello: "Ciao, sono Venus Assistant. Chiedimi di ordini, capi, iscritti, letture, HOV APP o IA: leggo i dati dal vivo (non posso cambiare niente). Allega delle foto e le guardo. Scrivo, traduco e pianifico.",
-    ph: "Chiedi o fatti scrivere un testo… (Invio manda, Maiusc+Invio a capo, incolla una foto)", send: "Invia", newChat: "Nuova chat", thinking: "Penso e leggo i dati…", used: "Dati letti", auto: "Automatico (ordine salvato)", copy: "Copia", copied: "Copiato", err: "Nessuna risposta", tried: "Provati", history: "Chat", search: "Cerca nelle chat", attach: "Foto", remove: "Togli", regen: "Rispondi di nuovo", exportMd: "Esporta", clearAll: "Cancella tutte le chat", clearAsk: "Cancellare tutte le chat salvate in questo browser?", stop: "Ferma", tokens: "token", toImage: "Crea un'immagine da qui",
+    ph: "Chiedi o fatti scrivere un testo… (Invio manda, Maiusc+Invio a capo, incolla una foto)", send: "Invia", newChat: "Nuova chat", thinking: "Penso e leggo i dati…", used: "Dati letti", auto: "Automatico (ordine salvato)", copy: "Copia", copied: "Copiato", err: "Nessuna risposta", tried: "Provati", history: "Chat", search: "Cerca nelle chat", attach: "Foto", remove: "Togli", regen: "Rispondi di nuovo", exportMd: "Esporta", clearAll: "Cancella tutte le chat", clearAsk: "Cancellare tutte le chat salvate in questo browser?", stop: "Ferma", tokens: "token", toImage: "Crea un'immagine da qui", lib: "Libreria", savePrompt: "Salva come prompt", savedP: "Salvato nei prompt", prompts: "Prompt", venus: "Venus + IA", pure: "IA pura", modeHelp: "Venus + IA conosce House of Venus e legge il negozio; IA pura è un'IA semplice, scollegata dalla casa.",
     sugg: ["Come sono andati gli ultimi 30 giorni?", "Quali ordini sono ancora in attesa?", "Il negozio in numeri", "Gli ultimi capi aggiunti", "Quante persone usano la HOV APP?", "Quanto è costata l'IA questa settimana?", "Scrivi un post Instagram per una camicetta di seta anni '70", "Chi era Elsa Schiaparelli? (Wikipedia)", "Pianifica una settimana di post per Venere in Bilancia"],
     studio: { lead: "Strumenti rapidi per i testi, con i modelli di ogni compito. Allega una foto per descriverla.", tasks: { write: "Scrivi", translate: "Traduci", summary: "Riassumi", agent: "Chiedi all'assistente" }, input: "Testo o richiesta", go: "Vai", out: "Risultato", useIt: "Usalo come nuovo testo", presets: [["write", "Descrizione di un capo vintage: camicetta di seta anni '70, avorio, taglia M, condizioni perfette. 60 parole, elegante, cita il segno di Venere adatto."], ["write", "Newsletter: i nuovi capi della settimana, tono caldo, 120 parole, con invito a visitare il negozio."], ["write", "Didascalia Instagram per un cappotto di lana anni '80 color cammello, con 5 hashtag."], ["write", "Risposta cortese a una cliente il cui pacco è in ritardo: scuse, tracking, offerta di aiuto."], ["write", "Titolo SEO (max 60 caratteri) e meta description (max 155) per la pagina di una sottoveste anni '90."], ["write", "Cinque nomi per una capsule collection autunnale, con una riga ciascuno."], ["summary", "Incolla qui un testo lungo per riassumerlo in 5 punti."], ["translate", "Incolla un testo da tradurre in polacco, inglese o italiano."]] },
     img: { title: "Studio immagini", lead: "Crea immagini editoriali, atmosfere, sfondi, emblemi. Vengono salvate nella libreria media (media/ai). Le foto dei capi restano foto vere: non usare l'IA per i capi stessi.", prompt: "Descrivi l'immagine", promptPh: "es. vetrina di una boutique vintage a Varsavia al tramonto, luce calda, abiti di seta, foto su pellicola", size: "Formato", model: "Modello", go: "Crea", busy: "Sto creando… (fino a un minuto)", gallery: "Immagini create", copyUrl: "Copia link", open: "Apri", reload: "Aggiorna", styles: [["Editoriale", "editorial fashion photograph, soft natural light, 35mm film grain, muted vintage palette"], ["Flat-lay", "flat lay on linen, top view, soft shadows, minimal, warm neutral tones"], ["Tarocco", "art nouveau tarot card illustration, gold line work, deep plum and ivory, ornamental border"], ["Emblema", "minimal gold emblem on dark plum background, centered, elegant, vector style"], ["Moodboard", "collage moodboard of fabrics, photos and colour swatches, editorial layout"], ["Cielo notturno", "starry night sky over an old European city, dreamy, deep blue and gold"]], improve: "Migliora la descrizione", empty: "Ancora nessuna immagine." },
@@ -40,7 +41,7 @@ const T = {
   },
   pl: {
     hello: "Cześć, jestem Venus Assistant. Pytaj o zamówienia, rzeczy, użytkowników, odczyty, HOV APP lub AI: czytam dane na żywo (nic nie mogę zmienić). Załącz zdjęcia, a je obejrzę. Piszę, tłumaczę i planuję.",
-    ph: "Zapytaj lub poproś o tekst… (Enter wysyła, Shift+Enter nowa linia, wklej zdjęcie)", send: "Wyślij", newChat: "Nowy czat", thinking: "Myślę i czytam dane…", used: "Odczytane dane", auto: "Automatycznie (zapisana kolejność)", copy: "Kopiuj", copied: "Skopiowano", err: "Brak odpowiedzi", tried: "Próbowane", history: "Czaty", search: "Szukaj w czatach", attach: "Zdjęcie", remove: "Usuń", regen: "Odpowiedz ponownie", exportMd: "Eksportuj", clearAll: "Usuń wszystkie czaty", clearAsk: "Usunąć wszystkie czaty zapisane w tej przeglądarce?", stop: "Zatrzymaj", tokens: "tokenów", toImage: "Zrób z tego obraz",
+    ph: "Zapytaj lub poproś o tekst… (Enter wysyła, Shift+Enter nowa linia, wklej zdjęcie)", send: "Wyślij", newChat: "Nowy czat", thinking: "Myślę i czytam dane…", used: "Odczytane dane", auto: "Automatycznie (zapisana kolejność)", copy: "Kopiuj", copied: "Skopiowano", err: "Brak odpowiedzi", tried: "Próbowane", history: "Czaty", search: "Szukaj w czatach", attach: "Zdjęcie", remove: "Usuń", regen: "Odpowiedz ponownie", exportMd: "Eksportuj", clearAll: "Usuń wszystkie czaty", clearAsk: "Usunąć wszystkie czaty zapisane w tej przeglądarce?", stop: "Zatrzymaj", tokens: "tokenów", toImage: "Zrób z tego obraz", lib: "Biblioteka", savePrompt: "Zapisz jako opis", savedP: "Zapisano w opisach", prompts: "Opisy", venus: "Venus + AI", pure: "Czyste AI", modeHelp: "Venus + AI zna House of Venus i czyta sklep; czyste AI to zwykłe AI, niepowiązane z domem.",
     sugg: ["Jak poszło ostatnie 30 dni?", "Które zamówienia jeszcze czekają?", "Sklep w liczbach", "Ostatnio dodane rzeczy", "Ile osób korzysta z HOV APP?", "Ile kosztowało AI w tym tygodniu?", "Napisz post na Instagram o jedwabnej bluzce z lat 70.", "Kim była Elsa Schiaparelli? (Wikipedia)", "Zaplanuj tydzień postów na Wenus w Wadze"],
     studio: { lead: "Szybkie narzędzia do tekstów, z modelami każdego zadania. Załącz zdjęcie, aby je opisać.", tasks: { write: "Pisz", translate: "Tłumacz", summary: "Streść", agent: "Zapytaj asystenta" }, input: "Tekst lub prośba", go: "Start", out: "Wynik", useIt: "Użyj jako nowego tekstu", presets: [["write", "Opis rzeczy vintage: jedwabna bluzka z lat 70., kość słoniowa, rozmiar M, idealny stan. 60 słów, elegancko, wspomnij pasujący znak Wenus."], ["write", "Newsletter: nowe rzeczy tygodnia, ciepły ton, 120 słów, z zaproszeniem do sklepu."], ["write", "Podpis na Instagram do wełnianego płaszcza z lat 80. w kolorze camel, z 5 hashtagami."], ["write", "Uprzejma odpowiedź klientce, której paczka się spóźnia: przeprosiny, numer śledzenia, oferta pomocy."], ["write", "Tytuł SEO (maks. 60 znaków) i meta opis (maks. 155) dla strony halki z lat 90."], ["write", "Pięć nazw dla jesiennej kolekcji kapsułowej, po jednym zdaniu."], ["summary", "Wklej tu długi tekst, aby streścić go w 5 punktach."], ["translate", "Wklej tekst do przetłumaczenia na polski, angielski lub włoski."]] },
     img: { title: "Studio obrazów", lead: "Tworzy obrazy redakcyjne, nastroje, tła, emblematy. Zapisywane w bibliotece mediów (media/ai). Zdjęcia rzeczy pozostają prawdziwymi zdjęciami: nie używaj AI do samych rzeczy.", prompt: "Opisz obraz", promptPh: "np. witryna butiku vintage w Warszawie o zmierzchu, ciepłe światło, jedwabne suknie, zdjęcie na kliszy", size: "Format", model: "Model", go: "Utwórz", busy: "Tworzę… (do minuty)", gallery: "Utworzone obrazy", copyUrl: "Kopiuj link", open: "Otwórz", reload: "Odśwież", styles: [["Redakcyjny", "editorial fashion photograph, soft natural light, 35mm film grain, muted vintage palette"], ["Flat-lay", "flat lay on linen, top view, soft shadows, minimal, warm neutral tones"], ["Tarot", "art nouveau tarot card illustration, gold line work, deep plum and ivory, ornamental border"], ["Emblemat", "minimal gold emblem on dark plum background, centered, elegant, vector style"], ["Moodboard", "collage moodboard of fabrics, photos and colour swatches, editorial layout"], ["Nocne niebo", "starry night sky over an old European city, dreamy, deep blue and gold"]], improve: "Popraw opis", empty: "Jeszcze brak obrazów." },
@@ -102,15 +103,22 @@ export function Md({ text }: { text: string }) {
 }
 
 /** Small photo picker: data URLs from paste, file choice or drop. */
-function usePhotos(max = 4) {
+function usePhotos(max = 4, source = "chat") {
   const [list, setList] = useState<string[]>([]);
   const add = async (files: FileList | File[] | null) => {
     if (!files) return;
     const out: string[] = [];
-    for (const f of Array.from(files).slice(0, max)) if (f.type.startsWith("image/")) { const d = await photoData(f, 1100); if (d) out.push(d); }
+    for (const f of Array.from(files).slice(0, max)) if (f.type.startsWith("image/")) { const d = await photoData(f, 1100); if (d) { out.push(d); void libUpload(d, { source, name: f.name }); } }
     setList((x) => [...x, ...out].slice(0, max));
   };
-  return { list, setList, add, clear: () => setList([]) };
+  /** Photos chosen in the library (already saved). */
+  const fromLib = async () => {
+    const l = await pickMedia({ max, source });
+    const out: string[] = [];
+    for (const x of l) { const d = await photoData(x.url, 1100); if (d) out.push(d); }
+    setList((x) => [...x, ...out].slice(0, max));
+  };
+  return { list, setList, add, fromLib, clear: () => setList([]) };
 }
 
 function Thumbs({ list, onRemove }: { list: string[]; onRemove?: (i: number) => void }) {
@@ -131,7 +139,7 @@ type Msg = AiMsg & { meta?: string; steps?: string[] };
 type Chat = { id: string; title: string; msgs: Msg[]; at: number };
 const KEY = "hov.admin.ai.chats";
 
-export function AiChat({ settings, onMakeImage }: { settings: AiSettings; onMakeImage?: (prompt: string) => void }) {
+export function AiChat({ settings, onMakeImage, seed }: { settings: AiSettings; onMakeImage?: (prompt: string) => void; seed?: string }) {
   const { t, locale } = useT();
   const [chats, setChats] = useState<Chat[]>([]);
   const [cur, setCur] = useState<string>("");
@@ -141,9 +149,13 @@ export function AiChat({ settings, onMakeImage }: { settings: AiSettings; onMake
   const [err, setErr] = useState("");
   const [q, setQ] = useState("");
   const [copied, setCopied] = useState(-1);
-  const photos = usePhotos(4);
+  const photos = usePhotos(4, "chat");
   const file = useRef<HTMLInputElement>(null);
   const run = useRef(0);
+  const brain = settings.brain;
+  const [mode, setMode] = useState<AiMode>(modeOf(brain, "chat"));
+  const [savedI, setSavedI] = useState(-1);
+  useEffect(() => { if (seed) setText(seed); }, [seed]);
   const end = useRef<HTMLDivElement>(null);
   useEffect(() => {
     try {
@@ -166,11 +178,11 @@ export function AiChat({ settings, onMakeImage }: { settings: AiSettings; onMake
     const id = ++run.current;
     setBusy(true);
     setErr("");
-    const r = await askAi("agent", base.msgs.map(({ role, content, images }) => ({ role, content, images })), locale, model || undefined);
+    const r = await askAi("agent", base.msgs.map(({ role, content, images }) => ({ role, content, images })), locale, model || undefined, { place: "chat", mode });
     if (id !== run.current) return;
     setBusy(false);
     if (!r.ok) { const tr = "tried" in r ? r.tried : undefined; setErr(`${t.err}: ${r.error}${tr?.length ? ` · ${t.tried}: ${tr.join(" | ")}` : ""}`); return; }
-    const done: Chat = { ...base, msgs: [...base.msgs, { role: "assistant", content: r.reply, meta: `${r.model} · ${(r.ms / 1000).toFixed(1)} s${r.tokensIn + r.tokensOut ? ` · ${r.tokensIn + r.tokensOut} ${t.tokens}` : ""}`, steps: r.steps.map((s) => `${s.ok ? "✓" : "✗"} ${s.tool}`) }] };
+    const done: Chat = { ...base, msgs: [...base.msgs, { role: "assistant", content: r.reply, meta: `${(r.mode ?? mode) === "pure" ? t.pure : t.venus} · ${r.model} · ${(r.ms / 1000).toFixed(1)} s${r.tokensIn + r.tokensOut ? ` · ${r.tokensIn + r.tokensOut} ${t.tokens}` : ""}`, steps: r.steps.map((s) => `${s.ok ? "✓" : "✗"} ${s.tool}`) }] };
     persist([done, ...list.filter((x) => x.id !== done.id)]);
   };
 
@@ -233,6 +245,11 @@ export function AiChat({ settings, onMakeImage }: { settings: AiSettings; onMake
               <button type="button" onClick={regen} disabled={busy} className="h-8 rounded-md border border-black/10 px-2.5 text-xs disabled:opacity-40 dark:border-white/15">↻ {t.regen}</button>
               <button type="button" onClick={exportMd} className="h-8 rounded-md border border-black/10 px-2.5 text-xs dark:border-white/15">⤓ {t.exportMd}</button>
             </>}
+            {brain.on && brain.toggle && (
+              <span title={t.modeHelp} className="inline-flex h-8 shrink-0 overflow-hidden rounded-md border border-black/10 text-xs dark:border-white/15">
+                {(["venus", "pure"] as const).map((m) => <button key={m} type="button" onClick={() => setMode(m)} className={cn("px-2.5 whitespace-nowrap", mode === m ? "bg-[#B08D57] text-white" : "")}>{m === "venus" ? `♀ ${t.venus}` : t.pure}</button>)}
+              </span>
+            )}
             <select value={model} onChange={(e) => setModel(e.target.value)} className="h-8 max-w-[240px] min-w-0 rounded-md border border-black/10 bg-transparent px-2 text-xs dark:border-white/15">
               <option value="">{t.auto}</option>
               {models.map((m) => <option key={m} value={m}>{m}</option>)}
@@ -253,6 +270,9 @@ export function AiChat({ settings, onMakeImage }: { settings: AiSettings; onMake
               <div className={cn("max-w-[90%] min-w-0 rounded-2xl px-4 py-3", m.role === "user" ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-[#111014]" : "bg-black/[0.04] dark:bg-white/[0.06]")}>
                 {m.images?.length ? <div className="mb-2"><Thumbs list={m.images} /></div> : null}
                 {m.role === "user" ? <p className="text-sm whitespace-pre-wrap">{m.content}</p> : <Md text={m.content} />}
+                {m.role === "user" && m.content.trim().length > 8 && (
+                  <button type="button" onClick={async () => { await promptQuick({ prompt: m.content.replace(/\n\[📷 ×\d+\]$/, ""), kind: "chat", model, params: { mode }, source: "chat" }).catch(() => null); setSavedI(i); setTimeout(() => setSavedI(-1), 1800); }} className="mt-1 text-[10px] underline opacity-70">{savedI === i ? `✓ ${t.savedP}` : `✎ ${t.savePrompt}`}</button>
+                )}
                 {m.role === "assistant" && (
                   <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-black/45 dark:text-white/45">
                     {m.steps?.length ? <span>{t.used}: {m.steps.join(" · ")}</span> : null}
@@ -277,7 +297,11 @@ export function AiChat({ settings, onMakeImage }: { settings: AiSettings; onMake
           <Thumbs list={photos.list} onRemove={(i) => photos.setList((x) => x.filter((_, j) => j !== i))} />
           <div className="flex gap-2">
             <input ref={file} type="file" accept="image/*" multiple hidden onChange={(e) => { void photos.add(e.target.files); e.target.value = ""; }} />
-            <button type="button" onClick={() => file.current?.click()} title={t.attach} aria-label={t.attach} className="shrink-0 self-stretch rounded-md border border-black/10 px-3 text-sm dark:border-white/15">📷</button>
+            <div className="flex shrink-0 flex-col gap-1">
+              <button type="button" onClick={() => file.current?.click()} title={t.attach} aria-label={t.attach} className="h-8 rounded-md border border-black/10 px-2.5 text-sm dark:border-white/15">📷</button>
+              <button type="button" onClick={() => void photos.fromLib()} title={t.lib} aria-label={t.lib} className="h-8 rounded-md border border-black/10 px-2.5 text-sm dark:border-white/15">🖼</button>
+              <button type="button" onClick={async () => { const p = await pickPrompt(); if (p) setText((x) => (x ? `${x}\n${p.prompt}` : p.prompt)); }} title={t.prompts} aria-label={t.prompts} className="h-8 rounded-md border border-black/10 px-2.5 text-sm dark:border-white/15">✎</button>
+            </div>
             <textarea
               value={text}
               onChange={(e) => setText(e.target.value)}
@@ -303,14 +327,14 @@ export function AiStudio() {
   const [out, setOut] = useState("");
   const [meta, setMeta] = useState("");
   const [busy, setBusy] = useState(false);
-  const photos = usePhotos(3);
+  const photos = usePhotos(3, "studio");
   const file = useRef<HTMLInputElement>(null);
   const go = async () => {
     if (!input.trim() && !photos.list.length) return;
     setBusy(true);
     setOut("");
     const content = task === "translate" ? `Translate into ${{ pl: "Polish", en: "English", it: "Italian" }[to]}:\n\n${input}` : input || "Describe this piece for the shop.";
-    const r = await askAi(task, [{ role: "user", content, images: photos.list.length ? photos.list : undefined }], locale);
+    const r = await askAi(task, [{ role: "user", content, images: photos.list.length ? photos.list : undefined }], locale, undefined, { place: "text" });
     setBusy(false);
     if (r.ok) { setOut(r.reply); setMeta(`${r.model} · ${(r.ms / 1000).toFixed(1)} s`); } else setOut(`${t.err}: ${r.error}${"tried" in r && r.tried?.length ? `\n${r.tried.join("\n")}` : ""}`);
   };
@@ -336,6 +360,8 @@ export function AiStudio() {
         <button type="button" onClick={() => void go()} disabled={busy || (!input.trim() && !photos.list.length)} className={btnPrimary}>{busy ? "…" : t.studio.go}</button>
         <input ref={file} type="file" accept="image/*" multiple hidden onChange={(e) => { void photos.add(e.target.files); e.target.value = ""; }} />
         <button type="button" onClick={() => file.current?.click()} className={btnGhost}>📷 {t.attach}</button>
+        <button type="button" onClick={() => void photos.fromLib()} className={btnGhost}>🖼 {t.lib}</button>
+        <button type="button" onClick={async () => { const p = await pickPrompt("text"); if (p) setInput(p.prompt); }} className={btnGhost}>✎ {t.prompts}</button>
       </div>
       {out && (
         <div className="mt-5 rounded-lg border border-black/[0.06] p-4 dark:border-white/10">
@@ -446,7 +472,8 @@ export function AiTextSettings({ initial }: { initial: AiSettings }) {
   const [fFree, setFFree] = useState(false);
   const [fVis, setFVis] = useState(false);
   const [tests, setTests] = useState<Record<string, Test>>({});
-  const save = (next = v) => start(async () => { const r = await setSetting("ai", next); toast(r.ok ? s.saved : `Error (${r.ok ? "" : r.error})`, r.ok ? "ok" : "error"); if (r.ok) router.refresh(); });
+  // Subscriptions, switches and Venus + AI are saved by their own panels: keep their fresh values.
+  const save = (next = v) => start(async () => { const { subs: _s, brain: _b, adminSite: _a, adminApp: _p, ...mine } = next; void _s; void _b; void _a; void _p; const r = await saveAi(mine, next); toast(r.ok ? s.saved : `Error (${r.ok ? "" : r.error})`, r.ok ? "ok" : "error"); if (r.ok) router.refresh(); });
   const setList = (k: AiTask, l: string[]) => setV({ ...v, models: { ...v.models, [k]: l.slice(0, 6) } });
   const test = async (m: string) => {
     setTests((x) => ({ ...x, [m]: "busy" }));

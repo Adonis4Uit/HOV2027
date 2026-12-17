@@ -13,7 +13,7 @@
 // `use: "wardrobe"` marks a garment photo from the wardrobe scanner (own switch, logged as kind "wardrobe").
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { chat, keysOf, listModels, PROV, ready } from "./providers.ts";
+import { chat, costOf, keysOf, listModels, PROV, ready, route, type Sub } from "./providers.ts";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 // Models: "provider:model" (providers.ts); a model without prefix goes to NanoGPT.
@@ -158,6 +158,24 @@ function clean(kind: string, d: Record<string, unknown>) {
   };
 }
 
+/** Active subscriptions (site_settings `ai`.subs) — they decide whether a call is paid or included. */
+type Brain = { on?: boolean; knowledge?: string; places?: Record<string, string> };
+async function aiCfg(): Promise<{ subs?: Sub[]; brain?: Brain }> {
+  const { data } = await db.from("site_settings").select("value").eq("key", "ai").maybeSingle();
+  return (data?.value ?? {}) as { subs?: Sub[]; brain?: Brain };
+}
+async function subsOf(): Promise<Sub[]> {
+  const v = await aiCfg();
+  return Array.isArray(v.subs) ? v.subs : [{ p: "nano", plan: "Pro", usd: 12, on: true }, { p: "arliai", plan: "Core", usd: 15, on: true }];
+}
+/** «Venus + AI» for the photo tools: a short line about the house goes before the brief (off = Pure AI). */
+async function houseLine(): Promise<string> {
+  const b = (await aiCfg()).brain ?? {};
+  if (b.on === false || b.places?.vision === "pure") return "";
+  const k = (b.knowledge ?? "").trim();
+  return `Context: you work for House of Venus (houseofvenus.pl), a boutique of one-of-a-kind vintage and couture pieces guided by the natal Venus sign, with an app (HOV APP) for members.${k ? `\nMore about the house:\n${k.slice(0, 2500)}` : ""}\n\n`;
+}
+
 async function settings(): Promise<Cfg> {
   const { data } = await db.from("site_settings").select("value").eq("key", "vision").maybeSingle();
   const v = (data?.value ?? {}) as Partial<Cfg>;
@@ -217,6 +235,11 @@ Deno.serve(async (req) => {
   const tool = kind === "garment" && body.use === "wardrobe" ? "wardrobe" : kind;
   if (!me.staff && !["face", "garment", "wardrobe"].includes(tool)) return json({ ok: false, error: "forbidden" }, 403);
   if (!me.staff && (!cfg.on || !cfg[tool as "face"] || (body.use === "site" && !cfg.site))) return json({ ok: false, error: "off" });
+  { // AI total switch (site_settings ai.on) and AI in the admin panels: they stop the photo tools for everyone, staff too.
+    const a = (await aiCfg().catch(() => ({}))) as { on?: boolean; adminSite?: boolean; adminApp?: boolean };
+    if (a.on === false) return json({ ok: false, error: "off" });
+    if (me.staff && body.admin && ((body.where === "app" && a.adminApp === false) || (body.where !== "app" && a.adminSite === false))) return json({ ok: false, error: "off_admin" });
+  }
   if (!me.staff) {
     const since = new Date(Date.now() - 86_400_000).toISOString();
     const { count } = await db.from("vision_calls").select("id", { count: "exact", head: true }).eq("who", me.who).gte("at", since);
@@ -231,22 +254,25 @@ Deno.serve(async (req) => {
   const tried: string[] = [];
   // The admin test box can try one model on its own.
   const chain = me.staff && typeof body.model === "string" && body.model.trim() ? [body.model.trim().slice(0, 120)] : cfg.models;
+  const house = body.mode === "pure" ? "" : await houseLine().catch(() => "");
   for (const model of chain) {
     const t0 = Date.now();
     let err = "";
     try {
-      const prompt0 = prompt(kind, lang, kind === "face" ? String(cfg.extraFace ?? "") : String(cfg.extraGarment ?? ""), String(body.question ?? ""));
+      const prompt0 = house + prompt(kind, lang, kind === "face" ? String(cfg.extraFace ?? "") : String(cfg.extraGarment ?? ""), String(body.question ?? ""));
       const r0 = await chat(model, { temperature: kind === "ask" ? 0.5 : 0.2, max_tokens: kind === "ask" ? 2500 : 1600, messages: [{ role: "user", content: [{ type: "text", text: prompt0 }, { type: "image_url", image_url: { url: img } }] }] }, Math.max(8, Math.min(60, Number(cfg.timeout) || 30)));
       const { text, tin, tout } = r0;
-      const p = PRICE[model];
-      const cost = p && tin != null ? ((tin * p[0] + (tout ?? 0) * p[1]) / 1e6) : null;
+      const subs = await subsOf();
+      const cc = await costOf(model, tin, tout, r0.cost, subs).catch(() => null);
+      const cost = cc ? cc.real : null;
+      const extraCols = { est_usd: cc?.est ?? null, billing: cc?.billing ?? null, provider: route(model).p, real_model: r0.real };
       const parsed = kind === "ask" ? (text.trim() ? { answer: text.replace(/<think>[\s\S]*?<\/think>/g, "").trim().slice(0, 8000) } : null) : parse(text);
       if (parsed) {
-        await db.from("vision_calls").insert({ who: me.who, user_id: me.user, kind: tool, model, ok: true, ms: Date.now() - t0, tokens_in: tin, tokens_out: tout, cost_usd: cost });
-        return json({ ok: true, model, tried, ms: Date.now() - t0, tokensIn: tin, tokensOut: tout, cost, minConf: cfg.minConf, data: clean(kind, parsed), raw: me.staff ? String(text).slice(0, 4000) : undefined });
+        await db.from("vision_calls").insert({ who: me.who, user_id: me.user, kind: tool, model, ok: true, ms: Date.now() - t0, tokens_in: tin, tokens_out: tout, cost_usd: cost, ...extraCols });
+        return json({ ok: true, model, tried, ms: Date.now() - t0, tokensIn: tin, tokensOut: tout, cost, est: cc?.est ?? null, billing: cc?.billing ?? null, real: r0.real, minConf: cfg.minConf, data: clean(kind, parsed), raw: me.staff ? String(text).slice(0, 4000) : undefined });
       }
       err = "parse";
-      await db.from("vision_calls").insert({ who: me.who, user_id: me.user, kind: tool, model, ok: false, ms: Date.now() - t0, tokens_in: tin, tokens_out: tout, cost_usd: cost, error: err });
+      await db.from("vision_calls").insert({ who: me.who, user_id: me.user, kind: tool, model, ok: false, ms: Date.now() - t0, tokens_in: tin, tokens_out: tout, cost_usd: cost, ...extraCols, error: err });
     } catch (e) {
       err = e instanceof Error ? e.message.slice(0, 200) : "fetch";
       await db.from("vision_calls").insert({ who: me.who, user_id: me.user, kind: tool, model, ok: false, ms: Date.now() - t0, error: err });

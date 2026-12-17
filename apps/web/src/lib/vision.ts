@@ -65,7 +65,7 @@ export async function askVision<T = VisionGarment | VisionFace>(kind: VisionKind
       method: "POST",
       signal: ctl.signal,
       headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, ...(tok ? { Authorization: `Bearer ${tok}` } : {}) },
-      body: JSON.stringify({ kind, image, lang, use: opts.use, model: opts.model, question: opts.question }),
+      body: JSON.stringify({ kind, image, lang, use: opts.use, model: opts.model, question: opts.question, admin: /\/(admin|aistudio)/.test(location.pathname) || undefined, where: location.pathname.includes("/hovapp") ? "app" : "site" }),
     });
     const j = await r.json().catch(() => null);
     if (j?.ok && j.data) return { ok: true, model: String(j.model ?? ""), minConf: Number(j.minConf ?? 0.55), data: j.data as T, ms: j.ms, tokensIn: j.tokensIn, tokensOut: j.tokensOut, cost: j.cost, raw: j.raw };

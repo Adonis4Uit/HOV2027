@@ -8,7 +8,12 @@ export const AI_TOOLS = ["stats", "orders", "products", "catalog", "members", "r
 export type AiToolKey = (typeof AI_TOOLS)[number];
 
 export type AiSettings = {
+  /** AI total: off = no AI anywhere (site, app, both admin panels). */
   on: boolean;
+  /** AI inside the site dashboard (Admin, AI Venus Mini, AI Venus Studio). */
+  adminSite: boolean;
+  /** AI inside the admin of the HOV APP. */
+  adminApp: boolean;
   /** Models tried in order for each task, written "provider:model". */
   models: Record<AiTask, string[]>;
   /** House style added to every brief (tone, words to use or avoid…). */
@@ -22,10 +27,56 @@ export type AiSettings = {
   imageStyle: string;
   /** What the assistant may read. */
   tools: Record<AiToolKey, boolean>;
+  /** Active subscriptions: models included in them cost 0 per call; the monthly fee is counted apart. */
+  subs: AiSub[];
+  /** «Venus + AI» (the AI knows House of Venus) or «Pure AI» (plain AI, no house context), per place. */
+  brain: AiBrain;
+};
+/** Places where an AI answers inside the dashboards and the app. */
+export const AI_PLACES = ["chat", "text", "image", "vision", "quick", "uncensored"] as const;
+export type AiPlace = (typeof AI_PLACES)[number];
+export type AiMode = "venus" | "pure";
+export type AiBrain = {
+  /** Master switch: off = every place answers as Pure AI. */
+  on: boolean;
+  /** What the AI knows about House of Venus (English is best for every model; editable). */
+  knowledge: string;
+  places: Record<AiPlace, AiMode>;
+  /** The team can switch Venus + AI / Pure AI by hand in the chat. */
+  toggle: boolean;
+};
+export const AI_KNOWLEDGE = `House of Venus (houseofvenus.pl) is a fashion magazine and boutique of one-of-a-kind vintage and couture pieces, guided by the natal Venus, based in Poland.
+- Shop: every piece is 1 of 1 (vintage or couture), with real photos, measurements, condition and era; each piece is matched to a Venus sign. Prices in PLN; EUR shown at the official NBP rate unless a piece has its own EUR price. Wishlist, discount codes, referral, shipping in Poland and Europe.
+- Astrology: natal chart and Venus sign of every member, oracle with tarot decks (22 major arcana) and numbers, readings by an astrologer (paid), zodiac pages, horoscope and journal articles.
+- Community: members (Venus Users) with profile, saved charts, newsletter, notices.
+- HOV APP (/hovapp): the members' app with a digital wardrobe, scanners (garment, face colours, outfit, Venus sign of a piece) that use AI on photos, a 3D fitting room with a mannequin, looks and style advice.
+- Languages: Polish (default), English, Italian. Tone of the house: elegant, warm, precise, a little mystical, never pushy; no clichés; never invent measurements, brands, years or prices.
+- Team roles: admin, shop manager, editor, astrologer, moderator. Everything on the site is edited from the dashboard (Admin).`;
+export const AI_BRAIN_DEFAULT: AiBrain = {
+  on: true,
+  knowledge: AI_KNOWLEDGE,
+  places: { chat: "venus", text: "venus", image: "venus", vision: "venus", quick: "venus", uncensored: "pure" },
+  toggle: true,
+};
+/** One subscription (provider key, plan, USD per month, active). */
+export type AiSub = { p: string; plan: string; usd: number; on: boolean; note?: string };
+/** Plans checked on the providers' sites on 17/12/2026 (USD per month). */
+export const SUB_PLANS: Record<string, { plan: string; usd: number; what: string }[]> = {
+  nano: [{ plan: "Pro", usd: 12, what: "60M input tokens a week on included open models, output free, 100 images a day on 4 image models, 5% off paid text models" }],
+  arliai: [
+    { plan: "Core", usd: 15, what: "unlimited tokens, 1 request at a time, 32K context, images up to 3 MP" },
+    { plan: "Plus", usd: 20, what: "unlimited tokens, 1 request at a time, 128K context, images up to 3 MP" },
+    { plan: "Pro", usd: 30, what: "unlimited tokens, 2 parallel requests, 256K context, images up to 6 MP" },
+    { plan: "Max", usd: 160, what: "unlimited tokens, 6 parallel requests, 512K context, images up to 6 MP" },
+  ],
+  openrouter: [{ plan: "Credits", usd: 0, what: "pay per token; 50 free requests a day on :free models (1000 with $10 of credits)" }],
+  gemini: [{ plan: "Free tier", usd: 0, what: "free per Google Cloud project, limits per minute and per day" }],
 };
 
 export const AI_DEFAULT: AiSettings = {
   on: true,
+  adminSite: true,
+  adminApp: true,
   models: {
     agent: ["ovh:DeepSeek-V4.1-Flash-1017", "gemini:gemini-flash-latest", "pollinations:deepseek/deepseek-v4.1-flash-1017", "nano:deepseek/deepseek-v4.1-flash", "arliai:Qwen3.8-27B", "ovh:Meta-Llama-3_3-70B-Instruct"],
     write: ["gemini:gemini-flash-latest", "ovh:DeepSeek-V4.1-Flash-1017", "pollinations:mistralai/mistral-large-4", "arliai:Qwen3.8-27B", "nano:google/gemma-4-31b-it"],
@@ -41,6 +92,8 @@ export const AI_DEFAULT: AiSettings = {
   timeout: 45,
   imageSize: "1024x1024",
   imageStyle: "",
+  subs: [{ p: "nano", plan: "Pro", usd: 12, on: true }, { p: "arliai", plan: "Core", usd: 15, on: true }],
+  brain: AI_BRAIN_DEFAULT,
   tools: { stats: true, orders: true, products: true, catalog: true, members: true, readings: true, app: true, ai: true, wiki: true },
 };
 
@@ -88,6 +141,8 @@ export function normalizeAi(v: unknown): AiSettings {
   for (const k of AI_TOOLS) tools[k] = typeof o.tools?.[k] === "boolean" ? o.tools[k] : true;
   return {
     on: typeof o.on === "boolean" ? o.on : true,
+    adminSite: o.adminSite !== false,
+    adminApp: o.adminApp !== false,
     models,
     persona: typeof o.persona === "string" ? o.persona.slice(0, 1500) : "",
     temperature: num(o.temperature, 0, 1.5, AI_DEFAULT.temperature),
@@ -96,8 +151,26 @@ export function normalizeAi(v: unknown): AiSettings {
     imageSize: typeof o.imageSize === "string" && /^\d{3,4}x\d{3,4}$/.test(o.imageSize) ? o.imageSize : AI_DEFAULT.imageSize,
     imageStyle: typeof o.imageStyle === "string" ? o.imageStyle.slice(0, 500) : "",
     tools,
+    subs: Array.isArray(o.subs)
+      ? o.subs.filter((x) => x && typeof x.p === "string").slice(0, 20).map((x) => ({ p: String(x.p).slice(0, 30), plan: String(x.plan ?? "").slice(0, 40), usd: Math.max(0, Math.min(10000, Number(x.usd) || 0)), on: x.on !== false, note: x.note ? String(x.note).slice(0, 200) : undefined }))
+      : AI_DEFAULT.subs,
+    brain: normalizeBrain(o.brain),
   };
 }
+
+export function normalizeBrain(v: unknown): AiBrain {
+  const b = (v && typeof v === "object" ? v : {}) as Partial<AiBrain>;
+  const places = {} as Record<AiPlace, AiMode>;
+  for (const k of AI_PLACES) places[k] = b.places?.[k] === "pure" || b.places?.[k] === "venus" ? b.places[k] : AI_BRAIN_DEFAULT.places[k];
+  return {
+    on: typeof b.on === "boolean" ? b.on : true,
+    knowledge: typeof b.knowledge === "string" && b.knowledge.trim() ? b.knowledge.slice(0, 6000) : AI_KNOWLEDGE,
+    places,
+    toggle: b.toggle !== false,
+  };
+}
+/** The mode a place uses now (master switch off = Pure AI). */
+export const modeOf = (b: AiBrain, place: AiPlace): AiMode => (b.on ? b.places[place] : "pure");
 
 /** Who makes a model, guessed from its name (for the badges "NanoGPT · Google"). */
 const MAKERS: [RegExp, string][] = [

@@ -87,7 +87,7 @@ const RETRY = /(429|quota|rate.?limit|exhaust|resource_exhausted|insufficient|cr
 /** Last key index that worked per provider (kept while the function instance is warm). */
 const lastGood: Record<string, number> = {};
 
-export type ChatOut = { text: string; real: string; tin: number | null; tout: number | null; key: number; raw: unknown };
+export type ChatOut = { text: string; real: string; tin: number | null; tout: number | null; key: number; raw: unknown; cost: number | null };
 
 /**
  * One chat completion. Tries every key of the provider (starting from the last one that worked) when a key is out of
@@ -109,14 +109,14 @@ export async function chat(model: string, body: Record<string, unknown>, timeout
       const headers: Record<string, string> = { "Content-Type": "application/json" };
       if (key) Object.assign(headers, P.header ? P.header(key) : { Authorization: `Bearer ${key}` });
       if (p === "openrouter") Object.assign(headers, { "HTTP-Referer": "https://houseofvenus.pl", "X-Title": "House of Venus" });
-      const r = await fetch(`${P.url()}/chat/completions`, { method: "POST", signal: ctl.signal, headers, body: JSON.stringify({ ...body, model: id }) });
+      const r = await fetch(`${P.url()}/chat/completions`, { method: "POST", signal: ctl.signal, headers, body: JSON.stringify({ ...body, model: id, ...(p === "nano" || p === "openrouter" ? { usage: { include: true } } : {}) }) });
       const out = await r.json().catch(() => null);
       const msg = out?.choices?.[0]?.message;
       let text = typeof msg?.content === "string" ? msg.content : Array.isArray(msg?.content) ? msg.content.map((c: { text?: string }) => c?.text ?? "").join("") : "";
       text = text.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
       if (r.ok && text) {
         if (k >= 0) lastGood[p] = k;
-        return { text, real: String(out?.model ?? id), tin: Number(out?.usage?.prompt_tokens) || null, tout: Number(out?.usage?.completion_tokens) || null, key: k, raw: out };
+        return { text, real: String(out?.model ?? id), tin: Number(out?.usage?.prompt_tokens) || null, tout: Number(out?.usage?.completion_tokens) || null, key: k, raw: out, cost: Number.isFinite(Number(out?.usage?.cost)) ? Number(out.usage.cost) : null };
       }
       last = r.ok ? (out?.choices?.[0]?.finish_reason === "length" ? "too long (more tokens)" : "empty") : String(out?.error?.message ?? out?.error ?? out?.message ?? `http ${r.status}`).slice(0, 220);
       if (r.ok || !RETRY.test(`${r.status} ${last}`)) break;
@@ -162,7 +162,7 @@ export type ImgOpts = {
   prompt: string; negative?: string; size?: string; n?: number; steps?: number; cfg?: number; sampler?: string; seed?: number;
   init?: string; strength?: number; timeoutSec?: number;
 };
-export type ImgOut = { bytes: Uint8Array; mime: string; real: string };
+export type ImgOut = { bytes: Uint8Array; mime: string; real: string; cost?: number | null };
 
 const dataB64 = (d: string) => (d.includes(",") ? d.split(",")[1]! : d);
 
@@ -249,7 +249,11 @@ export async function makeImages(model: string, o: ImgOpts): Promise<ImgOut[]> {
           if (im.ok) out.push({ bytes: new Uint8Array(await im.arrayBuffer()), mime: im.headers.get("content-type") ?? "image/png", real: id });
         }
       }
-      if (r.ok && out.length) return out;
+      if (r.ok && out.length) {
+        const c = Number(j?.cost);
+        if (Number.isFinite(c)) out.forEach((x) => (x.cost = c / out.length));
+        return out;
+      }
       last = String(j?.error?.message ?? j?.error ?? j?.message ?? `http ${r.status}`).slice(0, 220);
       if (!RETRY.test(`${r.status} ${last}`)) break;
     } catch (e) {
@@ -362,4 +366,105 @@ function sniff(b: Uint8Array) {
   if (b[0] === 0xff && b[1] === 0xd8) return "image/jpeg";
   if (b[0] === 0x52 && b[1] === 0x49 && b[8] === 0x57) return "image/webp";
   return "image/png";
+}
+
+// ——— prices and real costs ———
+// Real price lists read live (cache 6 h): NanoGPT /api/v1/models?detailed=true (USD per million tokens, and whether the
+// model is included in the NanoGPT Pro subscription) and OpenRouter /api/v1/models (USD per token, public).
+// Every call gets two numbers: `real` = what was really paid for that call (0 for free services and for models included
+// in a subscription; the provider's own reported charge when it gives one) and `est` = what the same tokens would cost
+// at the list price of the cheapest paid route of the same model (the "hypothetical" value of free use).
+
+export type Price = { in: number; out: number; ctx: number | null; maxOut: number | null; name: string; maker: string; vision: boolean; reasoning: boolean; sub: boolean; src: string; desc: string; created: number | null; openWeights: boolean | null };
+type PriceBook = { at: number; nano: Map<string, Price>; or: Map<string, Price> };
+let BOOK: PriceBook | null = null;
+
+export async function priceBook(force = false): Promise<PriceBook> {
+  if (BOOK && !force && Date.now() - BOOK.at < 6 * 3_600_000) return BOOK;
+  const nano = new Map<string, Price>(), or = new Map<string, Price>();
+  const [a, b] = await Promise.all([
+    fetch("https://nano-gpt.com/api/v1/models?detailed=true").then((r) => r.json()).catch(() => null),
+    fetch("https://openrouter.ai/api/v1/models").then((r) => r.json()).catch(() => null),
+  ]);
+  for (const m of (a?.data ?? []) as Record<string, any>[]) {
+    const pr = m.pricing ?? {};
+    nano.set(String(m.id), {
+      in: Number(pr.prompt) || 0, out: Number(pr.completion) || 0, ctx: Number(m.context_length) || null, maxOut: Number(m.max_output_tokens) || null,
+      name: String(m.name ?? m.id), maker: String(m.owned_by ?? ""), vision: !!m.capabilities?.vision, reasoning: !!m.capabilities?.reasoning,
+      sub: !!m.subscription?.included, src: "NanoGPT", desc: String(m.description ?? "").slice(0, 600), created: Number(m.created) || null, openWeights: typeof m.open_weights === "boolean" ? m.open_weights : null,
+    });
+    for (const al of (m.aliases ?? []) as string[]) if (!nano.has(al)) nano.set(al, nano.get(String(m.id))!);
+  }
+  for (const m of (b?.data ?? []) as Record<string, any>[]) {
+    const pr = m.pricing ?? {};
+    or.set(String(m.id), {
+      in: (Number(pr.prompt) || 0) * 1e6, out: (Number(pr.completion) || 0) * 1e6, ctx: Number(m.context_length) || null, maxOut: Number(m.top_provider?.max_completion_tokens) || null,
+      name: String(m.name ?? m.id).replace(/^[^:]+:\s*/, ""), maker: String(m.id).split("/")[0] ?? "", vision: (m.architecture?.input_modalities ?? []).includes("image"),
+      reasoning: (m.supported_parameters ?? []).includes("reasoning"), sub: false, src: "OpenRouter", desc: String(m.description ?? "").slice(0, 600), created: Number(m.created) || null, openWeights: typeof m.is_open_weight === "boolean" ? m.is_open_weight : null,
+    });
+  }
+  BOOK = { at: Date.now(), nano, or };
+  return BOOK;
+}
+
+const norm = (s: string) => s.toLowerCase().replace(/:free$|:thinking$|-instruct$|-it$|-\d{4}$/g, "").replace(/[._\s]/g, "-").replace(/^.*\//, "").replace(/^meta-/, "");
+/** Google "latest" aliases → the model they point to today (checked 17/12/2026). */
+const ALIAS: Record<string, string> = { "gemini-flash-latest": "google/gemini-3.8-flash", "gemini-flash-lite-latest": "google/gemini-3.5-flash-lite", openai: "openai/gpt-5.4-nano" };
+
+/** List price of a model ("provider:model"), with where the price comes from. */
+export async function priceOf(model: string): Promise<Price | null> {
+  const B = await priceBook();
+  const { p, model: id } = route(model);
+  if (p === "nano") return B.nano.get(id) ?? null;
+  if (p === "openrouter") {
+    const x = B.or.get(id) ?? B.or.get(id.replace(/:free$/, ""));
+    return x ? { ...x, in: id.endsWith(":free") ? 0 : x.in, out: id.endsWith(":free") ? 0 : x.out } : null;
+  }
+  const want = ALIAS[id] ?? id;
+  const exact = B.or.get(want) ?? B.nano.get(want);
+  if (exact) return { ...exact, src: `${exact.src} (same model)` };
+  const k = norm(want);
+  let best: Price | null = null;
+  for (const [mid, x] of [...B.or.entries(), ...B.nano.entries()]) {
+    if (mid.endsWith(":free") || !(x.in || x.out)) continue;
+    if (norm(mid) === k && (!best || x.in < best.in)) best = { ...x, src: `${x.src} · ${mid}` };
+  }
+  return best;
+}
+
+export type Sub = { p: string; plan: string; usd: number; on: boolean; note?: string };
+export type Billing = "free" | "sub" | "paid";
+
+/** How a call is paid: free service, included in an active subscription, or paid per token. */
+export async function billingOf(model: string, subs: Sub[] = []): Promise<Billing> {
+  const { p, model: id } = route(model);
+  const has = (x: string) => subs.some((s) => s.on && s.p === x);
+  if (p === "arliai") return has("arliai") ? "sub" : "paid";
+  if (p === "nano") { const pr = await priceOf(model); return pr?.sub && has("nano") ? "sub" : "paid"; }
+  if (p === "openrouter") return id.endsWith(":free") ? "free" : "paid";
+  if (has(p)) return "sub";
+  return ["deepseek", "together"].includes(p) ? "paid" : "free";
+}
+
+/** Real and hypothetical cost (USD) of one call. `reported` = the charge the provider itself returned, when any. */
+export async function costOf(model: string, tin: number | null, tout: number | null, reported: number | null, subs: Sub[] = []) {
+  const pr = await priceOf(model).catch(() => null);
+  const billing = await billingOf(model, subs).catch(() => "free" as Billing);
+  const est = pr && tin != null ? ((tin * pr.in) + ((tout ?? 0) * pr.out)) / 1e6 : null;
+  const real = billing === "paid" ? (reported != null && reported >= 0 ? reported : est) : 0;
+  return { real, est, billing, priced: !!pr, priceSrc: pr?.src ?? null };
+}
+
+/** Real and hypothetical cost of one image. Real = charge reported by NanoGPT, 0 for free services and ArliAI with its
+ * subscription; hypothetical = NanoGPT list price of the same model (or of the model with the same name). */
+export async function imageCost(model: string, reported: number | null | undefined, subs: Sub[] = []) {
+  const { p, model: id } = route(model, "pollinations");
+  const nano = (await imageModels("nano").catch(() => ({ models: [] as ImgModel[] }))).models;
+  const k = id.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const same = nano.find((m) => m.id === `nano:${id}`) ?? nano.find((m) => m.id.slice(5).toLowerCase().replace(/[^a-z0-9]/g, "") === k || m.name.toLowerCase().replace(/[^a-z0-9]/g, "") === k);
+  const est = same?.price ?? null;
+  const onSub = subs.some((s) => s.on && s.p === p);
+  const billing: Billing = p === "nano" ? (reported === 0 && onSub ? "sub" : "paid") : p === "arliai" ? (onSub ? "sub" : "paid") : "free";
+  const real = billing === "paid" ? (reported ?? est ?? null) : 0;
+  return { real, est, billing };
 }

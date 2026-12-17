@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import type { AdminAppMember, AdminAppOrder } from "@/components/admin/HovAppData";
 import { HovAppManager } from "@/components/admin/HovAppManager";
+import { AiQuick } from "@/components/aistudio/AiControl";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
@@ -46,6 +47,7 @@ export default async function HovAppAdmin({ params, searchParams }: { params: Pr
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-[color:var(--app-ink)]/70">{t.lead}</p>
         <Link href="/admin/hovapp" className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 px-4 text-[10px] tracking-[0.18em] uppercase">{t.full} ↗</Link>
       </header>
+      {allowed("ai") && <details className="rounded-3xl border border-white/10 bg-white/[0.02] p-4"><summary className="cursor-pointer font-display text-xl">✦ AI · House of Venus</summary><div className="mt-4"><AiQuick ai={s.ai} vision={s.vision} /></div></details>}
       <div className="hov-app-admin">
         <HovAppManager inApp startTab={tab ?? "design"} fontClass={appFontClass} initial={{ brand: s.appBrand, features: s.features, app: s.hovApp, plans: s.appPlans, garments: g.list, saved: g.saved, providers: s.authProviders, testMode: s.testMode, myEmail: profile?.email ?? user?.email ?? "", admin: role === "admin", orders: (o.data ?? []) as AdminAppOrder[], members: (m.data ?? []) as AdminAppMember[] }} savedLabel={d.common.saved} errorLabel={d.common.error} eurRate={s.fx.eur_pln} />
       </div>
