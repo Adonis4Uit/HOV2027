@@ -10,6 +10,8 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { APP_TAB_HREF, APP_TAB_ICON, APP_TAB_SETKEY, colorVars, fontVars, resolveLook, say3, type AppTab } from "@/lib/app-brand";
 import { cn } from "@/lib/cn";
 import { AppConfigProvider, useAppConfig, type AppConfigValue } from "./AppConfig";
+import { AreaGate } from "./AreaGate";
+import { PromoRunner } from "./Promo";
 import { SimBanner } from "./SimBanner";
 import { AppLogo } from "./AppLogo";
 import { Starfield } from "./Starfield";
