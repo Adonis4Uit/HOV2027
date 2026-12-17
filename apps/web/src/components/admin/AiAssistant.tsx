@@ -473,7 +473,7 @@ export function AiTextSettings({ initial }: { initial: AiSettings }) {
   const [fVis, setFVis] = useState(false);
   const [tests, setTests] = useState<Record<string, Test>>({});
   // Subscriptions, switches and Venus + AI are saved by their own panels: keep their fresh values.
-  const save = (next = v) => start(async () => { const { subs: _s, brain: _b, adminSite: _a, adminApp: _p, ...mine } = next; void _s; void _b; void _a; void _p; const r = await saveAi(mine, next); toast(r.ok ? s.saved : `Error (${r.ok ? "" : r.error})`, r.ok ? "ok" : "error"); if (r.ok) router.refresh(); });
+  const save = (next = v) => start(async () => { const { subs: _s, brain: _b, adminSite: _a, adminApp: _p, off: _o, ...mine } = next; void _s; void _b; void _a; void _p; void _o; const r = await saveAi(mine, next); toast(r.ok ? s.saved : `Error (${r.ok ? "" : r.error})`, r.ok ? "ok" : "error"); if (r.ok) router.refresh(); });
   const setList = (k: AiTask, l: string[]) => setV({ ...v, models: { ...v.models, [k]: l.slice(0, 6) } });
   const test = async (m: string) => {
     setTests((x) => ({ ...x, [m]: "busy" }));

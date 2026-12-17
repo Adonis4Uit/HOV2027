@@ -31,6 +31,8 @@ export type AiSettings = {
   subs: AiSub[];
   /** «Venus + AI» (the AI knows House of Venus) or «Pure AI» (plain AI, no house context), per place. */
   brain: AiBrain;
+  /** Services switched off (no subscription or credits left): their models are skipped everywhere until switched on. */
+  off: string[];
 };
 /** Places where an AI answers inside the dashboards and the app. */
 export const AI_PLACES = ["chat", "text", "image", "vision", "quick", "uncensored"] as const;
@@ -94,6 +96,7 @@ export const AI_DEFAULT: AiSettings = {
   imageStyle: "",
   subs: [{ p: "nano", plan: "Pro", usd: 12, on: true }, { p: "arliai", plan: "Core", usd: 15, on: true }],
   brain: AI_BRAIN_DEFAULT,
+  off: [],
   tools: { stats: true, orders: true, products: true, catalog: true, members: true, readings: true, app: true, ai: true, wiki: true },
 };
 
@@ -155,6 +158,7 @@ export function normalizeAi(v: unknown): AiSettings {
       ? o.subs.filter((x) => x && typeof x.p === "string").slice(0, 20).map((x) => ({ p: String(x.p).slice(0, 30), plan: String(x.plan ?? "").slice(0, 40), usd: Math.max(0, Math.min(10000, Number(x.usd) || 0)), on: x.on !== false, note: x.note ? String(x.note).slice(0, 200) : undefined }))
       : AI_DEFAULT.subs,
     brain: normalizeBrain(o.brain),
+    off: Array.isArray(o.off) ? [...new Set((o.off as unknown[]).map((x) => String(x).slice(0, 30)))].slice(0, 40) : [],
   };
 }
 

@@ -16,30 +16,31 @@ import { AiManager } from "@/components/admin/AiManager";
 import { AiCosts } from "./AiCosts";
 import { ModelCardHost } from "./ModelCard";
 import { ModelsExplorer } from "./ModelsExplorer";
-import { AiSwitches, BrainSettings } from "./AiControl";
+import { AiSwitches, BrainSettings, ProviderSwitches } from "./AiControl";
+import { ArliAiStudio } from "./ArliAiStudio";
 import { ImageStudio } from "./ImageStudio";
 import { MediaLibrary, MediaPickerHost } from "./MediaLibrary";
 import { PromptPickerHost, PromptVault } from "./PromptVault";
 import { StudioGuide } from "./StudioGuide";
 
-const SECTIONS = ["home", "chat", "images", "library", "prompts", "models", "costs", "control", "app", "settings", "guide"] as const;
+const SECTIONS = ["home", "chat", "images", "arliai", "library", "prompts", "models", "costs", "control", "app", "settings", "guide"] as const;
 type S = (typeof SECTIONS)[number];
-const ICON: Record<S, string> = { home: "magic", chat: "chat", images: "imgstudio", library: "library", prompts: "prompts", models: "models", costs: "costs", control: "keys", app: "gallery", settings: "settings", guide: "guide" };
+const ICON: Record<S, string> = { home: "magic", chat: "chat", images: "imgstudio", arliai: "arliai", library: "library", prompts: "prompts", models: "models", costs: "costs", control: "keys", app: "gallery", settings: "settings", guide: "guide" };
 
 const T = {
   en: {
-    names: { home: "Overview", chat: "Chat", images: "Image studio", library: "Library", prompts: "Prompts", control: "Switches · Venus + AI", models: "All models", costs: "Costs and use", app: "App AI (Mini)", settings: "Settings", guide: "Guide" },
-    help: { home: "", chat: "Talk with any model: the agent reads the shop, photos, uncensored chats, image from a reply.", images: "Create and edit images with every model of NanoGPT, ArliAI and the free services.", library: "Uploaded, created and edited images by category, albums, favourites; use them anywhere.", prompts: "Prompt archive: text, model, settings, references, results, versions, tags, collections.", control: "Switch AI on or off everywhere; Venus + AI or Pure AI for every place.", models: "Every model of every service, read live, with its card.", costs: "Real cost, hypothetical cost, tokens, subscriptions.", app: "The AI of the HOV APP scanners: tools, limits, lab and log.", settings: "Models of each task, house style, tools of the agent.", guide: "How it works, costs, Gemini, free keys, ideas." },
+    names: { home: "Overview", chat: "Chat", images: "Image studio", arliai: "ArliAI Image Studio", library: "Library", prompts: "Prompts", control: "Switches · Venus + AI", models: "All models", costs: "Costs and use", app: "App AI (Mini)", settings: "Settings", guide: "Guide" },
+    help: { home: "", chat: "Talk with any model: the agent reads the shop, photos, uncensored chats, image from a reply.", images: "Create and edit images with every model of NanoGPT, ArliAI and the free services.", arliai: "Unlimited ArliAI images: every SD.Next option, retouch with a mask, upscale, queue, presets.", library: "Uploaded, created and edited images by category, albums, favourites; use them anywhere.", prompts: "Prompt archive: text, model, settings, references, results, versions, tags, collections.", control: "Switch AI on or off everywhere; Venus + AI or Pure AI for every place.", models: "Every model of every service, read live, with its card.", costs: "Real cost, hypothetical cost, tokens, subscriptions.", app: "The AI of the HOV APP scanners: tools, limits, lab and log.", settings: "Models of each task, house style, tools of the agent.", guide: "How it works, costs, Gemini, free keys, ideas." },
     sub: "The AI studio of House of Venus", back: "Back to the dashboard", open: "Open", private: "Private: only for the team. Nothing here is shown on the site.",
   },
   it: {
-    names: { home: "Panoramica", chat: "Chat", images: "Studio immagini", library: "Libreria", prompts: "Prompt", control: "Interruttori · Venus + IA", models: "Tutti i modelli", costs: "Costi e consumi", app: "IA dell'app (Mini)", settings: "Impostazioni", guide: "Guida" },
-    help: { home: "", chat: "Parla con qualsiasi modello: l'agente legge il negozio, foto, chat senza filtri, immagine da una risposta.", images: "Crea e modifica immagini con tutti i modelli di NanoGPT, ArliAI e dei servizi gratuiti.", library: "Immagini caricate, create e modificate per categoria, album, preferite; usale ovunque.", prompts: "Archivio dei prompt: testo, modello, impostazioni, riferimenti, risultati, versioni, etichette, raccolte.", control: "Accendi o spegni l'IA ovunque; Venus + IA o IA pura per ogni parte.", models: "Tutti i modelli di tutti i servizi, letti dal vivo, con la loro scheda.", costs: "Costo reale, costo ipotetico, token, abbonamenti.", app: "L'IA degli scanner della HOV APP: strumenti, limiti, laboratorio e registro.", settings: "Modelli di ogni compito, stile della casa, strumenti dell'agente.", guide: "Come funziona, costi, Gemini, chiavi gratuite, idee." },
+    names: { home: "Panoramica", chat: "Chat", images: "Studio immagini", arliai: "ArliAI Image Studio", library: "Libreria", prompts: "Prompt", control: "Interruttori · Venus + IA", models: "Tutti i modelli", costs: "Costi e consumi", app: "IA dell'app (Mini)", settings: "Impostazioni", guide: "Guida" },
+    help: { home: "", chat: "Parla con qualsiasi modello: l'agente legge il negozio, foto, chat senza filtri, immagine da una risposta.", images: "Crea e modifica immagini con tutti i modelli di NanoGPT, ArliAI e dei servizi gratuiti.", arliai: "Immagini ArliAI illimitate: tutte le opzioni SD.Next, ritocco con maschera, ingrandimento, coda, preset.", library: "Immagini caricate, create e modificate per categoria, album, preferite; usale ovunque.", prompts: "Archivio dei prompt: testo, modello, impostazioni, riferimenti, risultati, versioni, etichette, raccolte.", control: "Accendi o spegni l'IA ovunque; Venus + IA o IA pura per ogni parte.", models: "Tutti i modelli di tutti i servizi, letti dal vivo, con la loro scheda.", costs: "Costo reale, costo ipotetico, token, abbonamenti.", app: "L'IA degli scanner della HOV APP: strumenti, limiti, laboratorio e registro.", settings: "Modelli di ogni compito, stile della casa, strumenti dell'agente.", guide: "Come funziona, costi, Gemini, chiavi gratuite, idee." },
     sub: "Lo studio dell'IA di House of Venus", back: "Torna alla dashboard", open: "Apri", private: "Privato: solo per il team. Niente di qui appare sul sito.",
   },
   pl: {
-    names: { home: "Przegląd", chat: "Czat", images: "Studio obrazów", library: "Biblioteka", prompts: "Opisy", control: "Przełączniki · Venus + AI", models: "Wszystkie modele", costs: "Koszty i zużycie", app: "AI aplikacji (Mini)", settings: "Ustawienia", guide: "Poradnik" },
-    help: { home: "", chat: "Rozmawiaj z dowolnym modelem: agent czyta sklep, zdjęcia, czaty bez cenzury, obraz z odpowiedzi.", images: "Twórz i edytuj obrazy wszystkimi modelami NanoGPT, ArliAI i darmowych usług.", library: "Przesłane, utworzone i edytowane obrazy według kategorii, albumy, ulubione; używaj ich wszędzie.", prompts: "Archiwum opisów: tekst, model, ustawienia, odniesienia, wyniki, wersje, tagi, kolekcje.", control: "Włączaj i wyłączaj AI wszędzie; Venus + AI lub czyste AI dla każdego miejsca.", models: "Każdy model każdego dostawcy, czytany na żywo, z kartą.", costs: "Koszt rzeczywisty, hipotetyczny, tokeny, subskrypcje.", app: "AI skanerów HOV APP: narzędzia, limity, laboratorium i dziennik.", settings: "Modele każdego zadania, styl domu, narzędzia agenta.", guide: "Jak to działa, koszty, Gemini, darmowe klucze, pomysły." },
+    names: { home: "Przegląd", chat: "Czat", images: "Studio obrazów", arliai: "ArliAI Image Studio", library: "Biblioteka", prompts: "Opisy", control: "Przełączniki · Venus + AI", models: "Wszystkie modele", costs: "Koszty i zużycie", app: "AI aplikacji (Mini)", settings: "Ustawienia", guide: "Poradnik" },
+    help: { home: "", chat: "Rozmawiaj z dowolnym modelem: agent czyta sklep, zdjęcia, czaty bez cenzury, obraz z odpowiedzi.", images: "Twórz i edytuj obrazy wszystkimi modelami NanoGPT, ArliAI i darmowych usług.", arliai: "Nielimitowane obrazy ArliAI: wszystkie opcje SD.Next, retusz maską, powiększanie, kolejka, presety.", library: "Przesłane, utworzone i edytowane obrazy według kategorii, albumy, ulubione; używaj ich wszędzie.", prompts: "Archiwum opisów: tekst, model, ustawienia, odniesienia, wyniki, wersje, tagi, kolekcje.", control: "Włączaj i wyłączaj AI wszędzie; Venus + AI lub czyste AI dla każdego miejsca.", models: "Każdy model każdego dostawcy, czytany na żywo, z kartą.", costs: "Koszt rzeczywisty, hipotetyczny, tokeny, subskrypcje.", app: "AI skanerów HOV APP: narzędzia, limity, laboratorium i dziennik.", settings: "Modele każdego zadania, styl domu, narzędzia agenta.", guide: "Jak to działa, koszty, Gemini, darmowe klucze, pomysły." },
     sub: "Studio AI House of Venus", back: "Wróć do panelu", open: "Otwórz", private: "Prywatne: tylko dla zespołu. Nic stąd nie jest widoczne na stronie.",
   },
 };
@@ -113,9 +114,10 @@ export function AiVenusStudio({ ai, vision, calls, start }: { ai: AiSettings; vi
               <div className="min-w-0">
                 {s === "chat" && <AiChat settings={ai} seed={chatSeed} onMakeImage={(p) => { setSeed(p); go("images"); }} />}
                 {s === "images" && <ImageStudio ai={ai} seed={seed} refUrl={refUrl} />}
+                {s === "arliai" && <ArliAiStudio ai={ai} seed={seed} />}
                 {s === "library" && <MediaLibrary source="studio" onReuse={(p) => { setSeed(p); go("images"); }} onRef={(img) => { setRefUrl(img.url); go("images"); }} />}
                 {s === "prompts" && <PromptVault onUse={(p) => { if (p.kind === "image" || p.kind === "video") { setSeed(p.prompt); if (p.refs?.[0]) setRefUrl(p.refs[0].url); go("images"); } else { setChatSeed(p.prompt); go("chat"); } }} />}
-                {s === "control" && <div className="space-y-5"><AiSwitches ai={ai} vision={vision} /><BrainSettings ai={ai} /></div>}
+                {s === "control" && <div className="space-y-5"><AiSwitches ai={ai} vision={vision} /><ProviderSwitches ai={ai} /><BrainSettings ai={ai} /></div>}
                 {s === "models" && <ModelsExplorer />}
                 {s === "costs" && <AiCosts ai={ai} />}
                 {s === "app" && <AiManager initial={vision} aiInitial={ai} calls={calls} />}

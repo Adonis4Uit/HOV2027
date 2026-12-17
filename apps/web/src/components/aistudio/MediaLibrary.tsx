@@ -15,21 +15,21 @@ import { ModelChip } from "./ModelChip";
 const T = {
   en: {
     cats: { all: "All", upload: "Uploaded", gen: "Created", edit: "Edited", fav: "Favourites" },
-    from: { "": "Everywhere", chat: "Chat", images: "Image studio", studio: "Studio", mini: "AI Venus Mini", lab: "Test lab", app: "App" },
+    from: { "": "Everywhere", chat: "Chat", images: "Image studio", studio: "Studio", mini: "AI Venus Mini", lab: "Test lab", app: "App", arliai: "ArliAI Studio" },
     search: "Search prompts and names", upload: "Upload photos", uploading: "Uploading…", none: "Nothing here yet.", loading: "Loading…", albums: "Albums", noAlbum: "No album",
     pick: "Choose", picked: "chosen", cancel: "Cancel", max: "max", title: "Your library",
     reuse: "Use the prompt", asRef: "Use as reference", up: "Upscale ×2", del: "Delete", delAsk: "Delete this image for good?", album: "Album", tags: "Tags (comma)", open: "Open full size", copy: "Copy link", close: "Close", save: "Save prompt", saved: "Saved in the prompts", cost: "Cost", hypo: "hypothetical", free: "free", made: "Added", from2: "From", kind: "Type", grid: "Grid", large: "Large",
   },
   it: {
     cats: { all: "Tutte", upload: "Caricate", gen: "Create", edit: "Modificate", fav: "Preferite" },
-    from: { "": "Ovunque", chat: "Chat", images: "Studio immagini", studio: "Studio", mini: "AI Venus Mini", lab: "Laboratorio", app: "App" },
+    from: { "": "Ovunque", chat: "Chat", images: "Studio immagini", studio: "Studio", mini: "AI Venus Mini", lab: "Laboratorio", app: "App", arliai: "ArliAI Studio" },
     search: "Cerca nei prompt e nei nomi", upload: "Carica foto", uploading: "Carico…", none: "Ancora niente qui.", loading: "Carico…", albums: "Album", noAlbum: "Senza album",
     pick: "Scegli", picked: "scelte", cancel: "Annulla", max: "max", title: "La tua libreria",
     reuse: "Usa il prompt", asRef: "Usa come riferimento", up: "Ingrandisci ×2", del: "Elimina", delAsk: "Eliminare definitivamente questa immagine?", album: "Album", tags: "Etichette (virgola)", open: "Apri a grandezza piena", copy: "Copia il link", close: "Chiudi", save: "Salva il prompt", saved: "Salvato nei prompt", cost: "Costo", hypo: "ipotetico", free: "gratis", made: "Aggiunta", from2: "Da", kind: "Tipo", grid: "Griglia", large: "Grandi",
   },
   pl: {
     cats: { all: "Wszystkie", upload: "Przesłane", gen: "Utworzone", edit: "Edytowane", fav: "Ulubione" },
-    from: { "": "Wszędzie", chat: "Czat", images: "Studio obrazów", studio: "Studio", mini: "AI Venus Mini", lab: "Laboratorium", app: "Aplikacja" },
+    from: { "": "Wszędzie", chat: "Czat", images: "Studio obrazów", studio: "Studio", mini: "AI Venus Mini", lab: "Laboratorium", app: "Aplikacja", arliai: "ArliAI Studio" },
     search: "Szukaj w opisach i nazwach", upload: "Prześlij zdjęcia", uploading: "Przesyłam…", none: "Jeszcze nic tu nie ma.", loading: "Ładowanie…", albums: "Albumy", noAlbum: "Bez albumu",
     pick: "Wybierz", picked: "wybrane", cancel: "Anuluj", max: "maks.", title: "Twoja biblioteka",
     reuse: "Użyj opisu", asRef: "Użyj jako odniesienia", up: "Powiększ ×2", del: "Usuń", delAsk: "Usunąć ten obraz na zawsze?", album: "Album", tags: "Tagi (przecinek)", open: "Otwórz w pełnym rozmiarze", copy: "Kopiuj link", close: "Zamknij", save: "Zapisz opis", saved: "Zapisano w opisach", cost: "Koszt", hypo: "hipotetyczny", free: "darmowe", made: "Dodano", from2: "Z", kind: "Typ", grid: "Siatka", large: "Duże",
@@ -37,7 +37,7 @@ const T = {
 };
 type Cat = "all" | "upload" | "gen" | "edit" | "fav";
 const CATS: Cat[] = ["all", "upload", "gen", "edit", "fav"];
-const FROM = ["", "chat", "images", "studio", "mini", "lab"] as const;
+const FROM = ["", "chat", "images", "arliai", "studio", "mini", "lab"] as const;
 const chip = (on: boolean) => `h-9 shrink-0 rounded-full px-3.5 text-xs whitespace-nowrap transition ${on ? "bg-[#17151A] text-white dark:bg-[#E8D4A8] dark:text-[#1c1424]" : "border border-black/10 hover:bg-black/[0.04] dark:border-white/15 dark:hover:bg-white/5"}`;
 const usd = (n: number) => `$${n < 0.01 ? n.toFixed(4) : n.toFixed(3)}`;
 

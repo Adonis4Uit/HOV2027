@@ -11,7 +11,8 @@ import { useEffect, useState, useTransition } from "react";
 import { useLocale } from "next-intl";
 import { aiCosts, aiPrices, type Costs } from "@/lib/ai-client";
 import { AI_DEFAULT, AI_PROVIDERS, SUB_PLANS, type AiSettings, type AiSub } from "@/lib/ai-settings";
-import { saveAi } from "./AiControl";
+import { NumInput } from "@/components/ui/NumInput";
+import { ProviderSwitches, saveAi } from "./AiControl";
 import { ModelChip } from "./ModelChip";
 import { BILL_CLS, usd } from "./ModelCard";
 
@@ -136,7 +137,7 @@ export function AiCosts({ ai }: { ai: AiSettings }) {
               </label>
               <label className="block min-w-0">
                 <span className="text-[11px] text-black/55 dark:text-white/55">{t.perMonth}</span>
-                <input type="number" min={0} step={0.5} value={x.usd} onChange={(e) => setSub(i, { usd: Math.max(0, Number(e.target.value) || 0) })} className="mt-1 h-10 w-full rounded-md border border-black/10 bg-transparent px-2 text-sm dark:border-white/15" />
+                <NumInput type="number" min={0} step={0.5} value={x.usd} onChange={(e) => setSub(i, { usd: Math.max(0, Number(e.target.value) || 0) })} className="mt-1 h-10 w-full rounded-md border border-black/10 bg-transparent px-2 text-sm dark:border-white/15" />
               </label>
               <div className="flex items-center gap-3 sm:pb-2">
                 <label className="flex items-center gap-1.5 text-xs whitespace-nowrap"><input type="checkbox" checked={x.on} onChange={(e) => setSub(i, { on: e.target.checked })} />{t.active}</label>
@@ -152,6 +153,7 @@ export function AiCosts({ ai }: { ai: AiSettings }) {
           <ul className="mt-2 space-y-1">{Object.entries(SUB_PLANS).flatMap(([p, l]) => l.map((q) => <li key={p + q.plan}><b>{AI_PROVIDERS.find((x) => x.k === p)?.name ?? p} {q.plan}</b> · ${q.usd} · {q.what}</li>))}</ul>
         </details>
       </div>
+      <ProviderSwitches ai={ai} />
     </div>
   );
 }

@@ -5,9 +5,9 @@
  * Shown in AI Venus Studio, AI Venus Mini and the admin of the HOV APP. Every change is saved at once;
  * «Default» puts back the starting values.
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
-import { askAi } from "@/lib/ai-client";
+import { aiProviders, askAi, type AiProv } from "@/lib/ai-client";
 import { modeOf } from "@/lib/ai-settings";
 import { useLocale } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
@@ -18,6 +18,7 @@ import type { VisionSettings } from "@/lib/vision-settings";
 
 const T = {
   en: {
+    pv: "Active services", pvLead: "A service you don't pay any more (subscription ended, no credits) can be switched off: its models are skipped everywhere (chat, images, scanners, lab) and the next model of the list answers. Free services keep working. Switch it on again when you renew.", pvFree: "Only free services", pvAll: "Switch all on", kind: { nokey: "Free, no key", free: "Free", sub: "Subscription", paid: "Pay per use", trial: "Trial credits" } as Record<string, string>, nokey: "no key yet", keys: "keys", subOff: "Its subscription is marked as not active in Costs: switch the service off?", off1: "Switch off", onS: "On", offS: "Off", load: "Loading…",
     sw: "AI switches", swLead: "Every switch works at once, for everyone. With «AI total» off nothing uses AI, not even the dashboards (you can always switch it on again here).",
     all: "AI total", allH: "All AI: site, app, both admin panels", site: "AI in the site admin", siteH: "Admin, AI Venus Mini, AI Venus Studio", app: "AI in the app admin", appH: "Admin of the HOV APP", feat: "AI features in the app", featH: "Scanners of the HOV APP for members", pub: "AI on the public site", pubH: "Tools on houseofvenus.pl (off by default)", venus: "Venus + AI", venusH: "The AI knows House of Venus (off = Pure AI everywhere)",
     allOn: "Switch all on", allOff: "Switch all off", def: "Default", saved: "Saved", err: "Not saved",
@@ -28,6 +29,7 @@ const T = {
     q: "Quick AI", qLead: "Ask anything, have a text written or translated. Full tools: AI Venus Studio and AI Venus Mini on the site.", qPh: "e.g. write 3 short Instagram captions for a 70s silk dress", ask: "Ask", busyQ: "Thinking…", studio: "Open AI Venus Studio", mini: "Open AI Venus Mini", copy: "Copy",
   },
   it: {
+    pv: "Servizi attivi", pvLead: "Un servizio che non paghi più (abbonamento finito, crediti esauriti) si può spegnere: i suoi modelli vengono saltati ovunque (chat, immagini, scanner, laboratorio) e risponde il modello successivo della lista. I servizi gratuiti continuano a funzionare. Riaccendilo quando rinnovi.", pvFree: "Solo servizi gratuiti", pvAll: "Accendi tutti", kind: { nokey: "Gratis, senza chiave", free: "Gratis", sub: "Abbonamento", paid: "A consumo", trial: "Crediti di prova" } as Record<string, string>, nokey: "manca la chiave", keys: "chiavi", subOff: "Il suo abbonamento è segnato come non attivo in Costi: spegnere il servizio?", off1: "Spegni", onS: "Acceso", offS: "Spento", load: "Carico…",
     sw: "Interruttori dell'IA", swLead: "Ogni interruttore vale subito, per tutti. Con «IA totale» spenta niente usa l'IA, nemmeno le dashboard (puoi sempre riaccenderla da qui).",
     all: "IA totale", allH: "Tutta l'IA: sito, app, i due pannelli admin", site: "IA nell'admin del sito", siteH: "Admin, AI Venus Mini, AI Venus Studio", app: "IA nell'admin dell'app", appH: "Admin della HOV APP", feat: "Funzioni IA nell'app", featH: "Scanner della HOV APP per i membri", pub: "IA sul sito pubblico", pubH: "Strumenti su houseofvenus.pl (spenta di base)", venus: "Venus + IA", venusH: "L'IA conosce House of Venus (spenta = IA pura ovunque)",
     allOn: "Accendi tutto", allOff: "Spegni tutto", def: "Predefiniti", saved: "Salvato", err: "Non salvato",
@@ -38,6 +40,7 @@ const T = {
     q: "IA rapida", qLead: "Chiedi qualcosa, fatti scrivere o tradurre un testo. Strumenti completi: AI Venus Studio e AI Venus Mini sul sito.", qPh: "es. scrivi 3 brevi didascalie Instagram per un abito di seta anni '70", ask: "Chiedi", busyQ: "Penso…", studio: "Apri AI Venus Studio", mini: "Apri AI Venus Mini", copy: "Copia",
   },
   pl: {
+    pv: "Aktywne usługi", pvLead: "Usługę, za którą już nie płacisz (koniec subskrypcji, brak kredytów), można wyłączyć: jej modele są pomijane wszędzie (czat, obrazy, skanery, laboratorium) i odpowiada następny model z listy. Darmowe usługi działają dalej. Włącz ją ponownie po odnowieniu.", pvFree: "Tylko darmowe usługi", pvAll: "Włącz wszystkie", kind: { nokey: "Darmowe, bez klucza", free: "Darmowe", sub: "Subskrypcja", paid: "Płatne za użycie", trial: "Kredyty próbne" } as Record<string, string>, nokey: "brak klucza", keys: "klucze", subOff: "Jego subskrypcja jest oznaczona jako nieaktywna w Kosztach: wyłączyć usługę?", off1: "Wyłącz", onS: "Włączone", offS: "Wyłączone", load: "Ładuję…",
     sw: "Przełączniki AI", swLead: "Każdy przełącznik działa od razu, dla wszystkich. Gdy «AI całkowicie» jest wyłączone, nic nie używa AI, nawet panele (zawsze możesz je tu włączyć).",
     all: "AI całkowicie", allH: "Całe AI: strona, aplikacja, oba panele admina", site: "AI w panelu strony", siteH: "Admin, AI Venus Mini, AI Venus Studio", app: "AI w panelu aplikacji", appH: "Admin HOV APP", feat: "Funkcje AI w aplikacji", featH: "Skanery HOV APP dla członków", pub: "AI na stronie publicznej", pubH: "Narzędzia na houseofvenus.pl (domyślnie wyłączone)", venus: "Venus + AI", venusH: "AI zna House of Venus (wyłączone = czyste AI wszędzie)",
     allOn: "Włącz wszystko", allOff: "Wyłącz wszystko", def: "Domyślne", saved: "Zapisano", err: "Nie zapisano",
@@ -117,6 +120,71 @@ export function AiSwitches({ ai, vision }: { ai: AiSettings; vision: VisionSetti
         <button type="button" onClick={() => void put({ on: true, adminSite: true, adminApp: true, brain: true }, { on: true, site: v.site })} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">{t.allOn}</button>
         <button type="button" onClick={() => void put({ ...a, on: false }, { on: false, site: false })} className="h-9 rounded-full border border-red-500/40 px-3 text-red-600 dark:text-red-300">{t.allOff}</button>
         <button type="button" onClick={() => void put({ on: true, adminSite: true, adminApp: true, brain: true }, { on: true, site: false })} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">↺ {t.def}</button>
+      </div>
+    </section>
+  );
+}
+
+/** Services on/off: a service without subscription or credits is switched off and skipped everywhere; free ones stay. */
+export function ProviderSwitches({ ai }: { ai: AiSettings }) {
+  const t = useT();
+  const router = useRouter();
+  const [off, setOff] = useState<string[]>(ai.off ?? []);
+  const [list, setList] = useState<[string, AiProv][] | null>(null);
+  const [msg, setMsg] = useState("");
+  useEffect(() => { void aiProviders().then((r) => setList("providers" in r && r.providers ? Object.entries(r.providers) : [])); }, []);
+  const put = async (next: string[]) => {
+    setOff(next);
+    const r = await saveAi({ off: next }, ai);
+    setMsg(r.ok ? t.saved : t.err);
+    setTimeout(() => setMsg(""), 1800);
+    router.refresh();
+  };
+  const paid = (p: AiProv) => p.kind === "sub" || p.kind === "paid" || p.kind === "trial";
+  const subOff = (k: string) => ai.subs.some((x) => x.p === k && !x.on);
+  const ORDER = ["sub", "paid", "trial", "free", "nokey"];
+  return (
+    <section className="rounded-2xl border border-black/[0.08] bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h3 className="font-display text-xl">{t.pv}</h3>
+          <p className="mt-1 max-w-2xl text-xs break-words opacity-65">{t.pvLead}</p>
+        </div>
+        {msg && <span className="text-xs text-emerald-600 dark:text-emerald-300">{msg}</span>}
+      </div>
+      {!list ? <p className="mt-3 text-xs opacity-60">{t.load}</p> : (
+        <div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+          {[...list].sort((a, b) => ORDER.indexOf(a[1].kind) - ORDER.indexOf(b[1].kind) || a[1].name.localeCompare(b[1].name)).map(([k, p]) => {
+            const on = !off.includes(k);
+            return (
+              <div key={k} className={`flex min-w-0 flex-col gap-2 rounded-xl border p-3 ${on ? "border-emerald-500/30" : "border-red-500/30 bg-red-500/[0.04]"}`}>
+                <button type="button" role="switch" aria-checked={on} onClick={() => void put(on ? [...off, k] : off.filter((x) => x !== k))} className="flex min-w-0 items-center gap-3 text-left">
+                  <span className={`relative h-6 w-11 shrink-0 rounded-full transition ${on ? "bg-emerald-600" : "bg-black/20 dark:bg-white/20"}`}><span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${on ? "left-[22px]" : "left-0.5"}`} /></span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-medium break-words">{p.name}</span>
+                    <span className="flex flex-wrap gap-1 text-[10px]">
+                      <span className={`rounded-full px-2 py-0.5 ${paid(p) ? "bg-amber-500/15 text-amber-700 dark:text-amber-200" : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-200"}`}>{t.kind[p.kind] ?? p.kind}</span>
+                      <span className="rounded-full bg-black/5 px-2 py-0.5 dark:bg-white/10">{on ? t.onS : t.offS}</span>
+                      {!p.ready && <span className="rounded-full bg-black/5 px-2 py-0.5 opacity-70 dark:bg-white/10">{t.nokey}</span>}
+                      {p.keys.length > 1 && <span className="rounded-full bg-black/5 px-2 py-0.5 dark:bg-white/10">{p.keys.length} {t.keys}</span>}
+                    </span>
+                  </span>
+                </button>
+                {on && subOff(k) && (
+                  <div className="flex flex-wrap items-center gap-2 rounded-lg bg-amber-500/10 p-2 text-[11px]">
+                    <span className="min-w-0 flex-1 break-words">{t.subOff}</span>
+                    <button type="button" onClick={() => void put([...off, k])} className="h-8 shrink-0 rounded-full border border-red-500/40 px-3 text-red-600 dark:text-red-300">{t.off1}</button>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+      <div className="mt-3 flex flex-wrap gap-2 text-xs">
+        <button type="button" onClick={() => void put((list ?? []).filter(([, p]) => paid(p)).map(([k]) => k))} className="h-9 rounded-full border border-amber-500/40 px-3">{t.pvFree}</button>
+        <button type="button" onClick={() => void put([])} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">{t.pvAll}</button>
+        <button type="button" onClick={() => void put([])} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">↺ {t.def}</button>
       </div>
     </section>
   );

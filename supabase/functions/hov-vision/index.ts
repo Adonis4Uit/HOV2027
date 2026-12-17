@@ -202,7 +202,7 @@ async function who(req: Request): Promise<{ who: string; user: string | null; st
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ ok: false, error: "method" }, 405);
-  let body: { kind?: string; image?: string; lang?: string; op?: string; use?: string; model?: string; question?: string };
+  let body: { kind?: string; image?: string; lang?: string; op?: string; use?: string; model?: string; question?: string; admin?: boolean; where?: string; mode?: string };
   try {
     body = await req.json();
   } catch {
@@ -253,7 +253,10 @@ Deno.serve(async (req) => {
   const lang = ["it", "en", "pl"].includes(String(body.lang)) ? String(body.lang) : "en";
   const tried: string[] = [];
   // The admin test box can try one model on its own.
-  const chain = me.staff && typeof body.model === "string" && body.model.trim() ? [body.model.trim().slice(0, 120)] : cfg.models;
+  // Services switched off in the dashboard (e.g. a subscription that ended) are skipped; the free ones keep working.
+  const offP = (((await aiCfg().catch(() => ({}))) as { off?: string[] }).off ?? []);
+  const chain = (me.staff && typeof body.model === "string" && body.model.trim() ? [body.model.trim().slice(0, 120)] : cfg.models).filter((m: string) => !offP.includes(route(m).p));
+  if (!chain.length) return json({ ok: false, error: "provider_off" });
   const house = body.mode === "pure" ? "" : await houseLine().catch(() => "");
   for (const model of chain) {
     const t0 = Date.now();

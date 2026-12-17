@@ -7,6 +7,20 @@ import type { AiTask } from "@/lib/ai-settings";
 export type AiMsg = { role: "user" | "assistant"; content: string; images?: string[] };
 export type AiReply = { ok: true; reply: string; model: string; real?: string; mode?: "venus" | "pure"; steps: { tool: string; args: unknown; ok: boolean }[]; ms: number; tokensIn: number; tokensOut: number; tried?: string[] } | { ok: false; error: string; tried?: string[] };
 
+/** Friendly words for the error codes of the AI functions (pl, en, it). */
+const AI_ERR: Record<string, Record<string, string>> = {
+  off: { en: "AI is switched off (AI total). Switch it on in AI Venus Studio › Switches.", it: "L'IA è spenta (IA totale). Riaccendila in AI Venus Studio › Interruttori.", pl: "AI jest wyłączone (AI całkowicie). Włącz je w AI Venus Studio › Przełączniki." },
+  off_admin: { en: "AI is switched off in the site admin.", it: "L'IA è spenta nell'admin del sito.", pl: "AI jest wyłączone w panelu strony." },
+  off_app: { en: "AI is switched off in the app admin.", it: "L'IA è spenta nell'admin dell'app.", pl: "AI jest wyłączone w panelu aplikacji." },
+  provider_off: { en: "This service is switched off (Active services). Choose another model or switch it on.", it: "Questo servizio è spento (Servizi attivi). Scegli un altro modello o riaccendilo.", pl: "Ta usługa jest wyłączona (Aktywne usługi). Wybierz inny model lub ją włącz." },
+  forbidden: { en: "Only the team can use this.", it: "Solo il team può usarlo.", pl: "Tylko zespół może z tego korzystać." },
+  net: { en: "No connection or the answer took too long.", it: "Nessuna connessione o la risposta ci ha messo troppo.", pl: "Brak połączenia lub odpowiedź trwała zbyt długo." },
+};
+export function aiErrText(code: string) {
+  const l = typeof document !== "undefined" ? (document.documentElement.lang || "pl").slice(0, 2) : "pl";
+  const m = AI_ERR[code];
+  return m ? (m[l] ?? m.en!) : code;
+}
 async function call<T>(body: unknown, timeoutMs = 150_000): Promise<T | { ok: false; error: string }> {
   const ctl = new AbortController();
   const timer = window.setTimeout(() => ctl.abort(), timeoutMs);
@@ -19,9 +33,11 @@ async function call<T>(body: unknown, timeoutMs = 150_000): Promise<T | { ok: fa
       headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, ...(tok ? { Authorization: `Bearer ${tok}` } : {}) },
       body: JSON.stringify({ where: location.pathname.includes("/hovapp") ? "app" : "site", ...(body as object) }),
     });
-    return ((await r.json().catch(() => null)) ?? { ok: false, error: `http${r.status}` }) as T;
+    const j = ((await r.json().catch(() => null)) ?? { ok: false, error: `http${r.status}` }) as { ok?: boolean; error?: string };
+    if (j && j.ok === false && typeof j.error === "string" && AI_ERR[j.error]) j.error = aiErrText(j.error);
+    return j as T;
   } catch {
-    return { ok: false, error: "net" };
+    return { ok: false, error: aiErrText("net") };
   } finally {
     window.clearTimeout(timer);
   }
@@ -34,13 +50,17 @@ export const aiProviders = () => call<{ ok: boolean; providers?: Record<string, 
 export const aiModels = (provider: string) => call<{ ok: boolean; models?: string[]; info?: { id: string; vision?: boolean; free?: boolean }[]; error?: string }>({ op: "models", provider }, 30_000);
 export const aiPing = (model: string) => call<{ ok: boolean; ms?: number; reply?: string; real?: string; error?: string }>({ op: "ping", model }, 70_000);
 /** Options of an image request (providers use what they understand). */
-export type ImgReq = { prompt: string; size?: string; model?: string; negative?: string; n?: number; steps?: number; cfg?: number; sampler?: string; seed?: number; init?: string; strength?: number; raw?: boolean; album?: string; nsfw?: boolean; source?: string; mode?: "venus" | "pure" };
+export type ImgReq = { prompt: string; size?: string; model?: string; negative?: string; n?: number; steps?: number; cfg?: number; sampler?: string; seed?: number; init?: string; strength?: number; raw?: boolean; album?: string; nsfw?: boolean; source?: string; mode?: "venus" | "pure"; mask?: string; maskBlur?: number; inpaintFill?: number; fullRes?: boolean; clipSkip?: number; flowShift?: number; hiresScale?: number; hiresUpscaler?: string; hiresSteps?: number; hiresDenoise?: number; faces?: boolean; tiling?: boolean; variation?: number; subseed?: number };
 export type AiImg = { id: string | null; url: string; path: string; prompt?: string; model?: string; provider?: string; params?: Record<string, unknown>; width?: number | null; height?: number | null; favorite?: boolean; nsfw?: boolean; album?: string; at?: string };
 export type ImgReply = { ok: true; url: string; path: string; images: AiImg[]; model: string; real: string; ms: number; cost?: number | null; est?: number | null; billing?: string; tried?: string[] } | { ok: false; error: string; tried?: string[] };
 export const aiImage = (prompt: string | ImgReq, size?: string, model?: string) => call<ImgReply>({ op: "image", ...(typeof prompt === "string" ? { prompt, size, model } : prompt) }, 320_000);
 export const aiGallery = (o: { q?: string; fav?: boolean; album?: string; limit?: number } = {}) => call<{ ok: boolean; images?: AiImg[] }>({ op: "gallery", ...o }, 30_000);
 /** One entry of the image catalogue of hov-ai. */
-export type ImgModel = { id: string; name: string; maker: string; provider: string; nsfw: boolean; i2i: boolean; price: number | null; sizes: string[]; steps?: number; cfg?: number; sampler?: string; negative?: string; note?: string };
+export type ImgModel = { id: string; name: string; maker: string; provider: string; nsfw: boolean; i2i: boolean; price: number | null; sizes: string[]; steps?: number; cfg?: number; sampler?: string; negative?: string; note?: string; type?: string; inpaint?: boolean; maxSteps?: number; flow?: number; tags?: string[] };
+/** Samplers, upscalers and LoRAs of the ArliAI image server. */
+export const aiArliaiLists = () => call<{ ok: boolean; samplers?: string[]; upscalers?: string[]; loras?: string[] }>({ op: "arliaiLists" }, 30_000);
+/** Upscale with a chosen ArliAI upscaler (from a saved image, a URL or a data URL). */
+export const aiUpscaleX = (o: { id?: string | null; url?: string; data?: string; factor?: number; upscaler?: string; source?: string }) => call<ImgReply>({ op: "upscale", ...o }, 240_000);
 export const aiImgModels = (provider = "all") => call<{ ok: boolean; models?: ImgModel[]; error?: string }>({ op: "imgModels", provider }, 40_000);
 export const aiImgUpdate = (id: string, patch: { favorite?: boolean; album?: string; nsfw?: boolean }) => call<{ ok: boolean; error?: string }>({ op: "imgUpdate", id, ...patch }, 20_000);
 export const aiImgDelete = (id: string | null, path: string) => call<{ ok: boolean }>({ op: "imgDelete", id, path }, 20_000);

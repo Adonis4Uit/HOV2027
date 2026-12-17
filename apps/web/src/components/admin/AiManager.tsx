@@ -19,7 +19,7 @@ import type { AiSettings } from "@/lib/ai-settings";
 import { ModelChip } from "@/components/aistudio/ModelChip";
 import { AiCosts } from "@/components/aistudio/AiCosts";
 import { AiChat, AiProvidersList, AiStudio, AiTextSettings } from "./AiAssistant";
-import { AiSwitches, BrainSettings } from "@/components/aistudio/AiControl";
+import { AiSwitches, BrainSettings, ProviderSwitches } from "@/components/aistudio/AiControl";
 import { MediaLibrary } from "@/components/aistudio/MediaLibrary";
 import { PromptVault } from "@/components/aistudio/PromptVault";
 import { photoData } from "@/lib/ai-client";
@@ -319,7 +319,7 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
         ))}
       </div>
 
-      {tab === "control" && <><AiSwitches ai={aiInitial} vision={initial} /><BrainSettings ai={aiInitial} /></>}
+      {tab === "control" && <><AiSwitches ai={aiInitial} vision={initial} /><ProviderSwitches ai={aiInitial} /><BrainSettings ai={aiInitial} /></>}
       {tab === "library" && <MediaLibrary source="mini" onRef={(img) => { void photoData(img.url, 1280).then((d) => d && setLab((o) => ({ ...o, img: d }))); setTab("lab"); }} />}
       {tab === "prompts" && <PromptVault />}
       {tab === "assistant" && <AiChat settings={aiInitial} />}

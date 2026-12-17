@@ -161,8 +161,11 @@ export const IMG_PROV = ["nano", "arliai", "pollinations", "ovh", "gemini", "llm
 export type ImgOpts = {
   prompt: string; negative?: string; size?: string; n?: number; steps?: number; cfg?: number; sampler?: string; seed?: number;
   init?: string; strength?: number; timeoutSec?: number;
+  /** ArliAI (SD.Next): inpaint mask (white = change), clip skip, flow shift, hires fix, face fix, tiling, LoRA in the prompt. */
+  mask?: string; maskBlur?: number; inpaintFill?: number; fullRes?: boolean; clipSkip?: number; flowShift?: number;
+  hires?: { scale: number; upscaler?: string; steps?: number; denoise?: number }; faces?: boolean; tiling?: boolean; subseed?: number; variation?: number;
 };
-export type ImgOut = { bytes: Uint8Array; mime: string; real: string; cost?: number | null };
+export type ImgOut = { bytes: Uint8Array; mime: string; real: string; cost?: number | null; seed?: number | null };
 
 const dataB64 = (d: string) => (d.includes(",") ? d.split(",")[1]! : d);
 
@@ -196,19 +199,46 @@ export async function makeImages(model: string, o: ImgOpts): Promise<ImgOut[]> {
         continue;
       }
       if (p === "arliai") {
-        const base: Record<string, unknown> = {
-          prompt: o.prompt, negative_prompt: o.negative ?? "", width: w, height: h, batch_size: n,
-          ...(o.steps ? { steps: o.steps } : {}), ...(o.cfg ? { cfg_scale: o.cfg } : {}), ...(o.sampler ? { sampler_name: o.sampler } : {}),
-          ...(o.seed != null && o.seed >= 0 ? { seed: o.seed } : {}), ...(id && id !== "default" ? { sd_model_checkpoint: id } : {}),
-        };
-        const url = o.init ? "https://api.arliai.com/v1/img2img" : "https://api.arliai.com/v1/txt2img";
-        const r = await fetch(url, {
-          method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-          body: JSON.stringify(o.init ? { ...base, init_images: [dataB64(o.init)], denoising_strength: o.strength ?? 0.6 } : base),
-        });
-        const j = await r.json().catch(() => null);
-        if (r.ok && Array.isArray(j?.images) && j.images.length) return (j.images as string[]).slice(0, n).map((s) => { const by = b64(dataB64(s)); return { bytes: by, mime: sniff(by), real: id || "arliai" }; });
-        last = String(j?.error?.message ?? j?.error ?? j?.detail ?? j?.message ?? `http ${r.status}`).slice(0, 220);
+        // SD.Next API of ArliAI (same as the owner's «ArliAI Studio PRO»): one image per call, model defaults applied.
+        const meta = (await imageModels("arliai").catch(() => ({ models: [] as ImgModel[] }))).models.find((m) => m.id === `arliai:${id}`);
+        const out: ImgOut[] = [];
+        for (let i = 0; i < n; i++) {
+          const seed = o.seed != null && o.seed >= 0 ? o.seed + i : -1;
+          const base: Record<string, unknown> = {
+            prompt: o.prompt, negative_prompt: o.negative ?? meta?.negative ?? "", width: w, height: h, batch_size: 1, seed,
+            steps: o.steps ?? meta?.steps ?? 20, cfg_scale: o.cfg ?? meta?.cfg ?? 6, sampler_name: o.sampler || meta?.sampler || "Euler a",
+            ...(id && id !== "default" ? { sd_model_checkpoint: id } : {}),
+            ...(meta?.extra ?? {}),
+          };
+          const fs = o.flowShift ?? meta?.flow;
+          if (fs != null && Number.isFinite(fs)) base.flow_shift = fs;
+          if (o.clipSkip && o.clipSkip > 0) base.override_settings = { CLIP_stop_at_last_layers: o.clipSkip };
+          if (o.faces) base.restore_faces = true;
+          if (o.tiling) base.tiling = true;
+          if (o.variation && o.variation > 0) { base.subseed = o.subseed ?? -1; base.subseed_strength = o.variation; }
+          if (o.init) {
+            Object.assign(base, { init_images: [dataB64(o.init)], denoising_strength: o.strength ?? 0.6 });
+            if (o.mask) Object.assign(base, { mask: dataB64(o.mask), mask_blur: o.maskBlur ?? 4, inpainting_fill: o.inpaintFill ?? 1, inpaint_full_res: o.fullRes !== false });
+          } else if (o.hires && o.hires.scale > 1) {
+            Object.assign(base, { enable_hr: true, hr_scale: Math.min(2, o.hires.scale), hr_upscaler: o.hires.upscaler || "R-ESRGAN 4x+", hr_second_pass_steps: o.hires.steps ?? 0, denoising_strength: o.hires.denoise ?? 0.4 });
+          }
+          let got: string | null = null, used: number | null = seed;
+          for (const path of o.init ? ["/sdapi/v1/img2img", "/v1/img2img"] : ["/sdapi/v1/txt2img", "/v1/txt2img"]) {
+            const r = await fetch(`https://api.arliai.com${path}`, { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` }, body: JSON.stringify(base) });
+            const j = await r.json().catch(() => null);
+            if (r.ok && Array.isArray(j?.images) && j.images.length) {
+              got = String(j.images[0]);
+              try { const info = typeof j.info === "string" ? JSON.parse(j.info) : j.info; if (info?.seed != null) used = Number(info.seed); } catch { /* */ }
+              break;
+            }
+            last = String(j?.error?.message ?? j?.error ?? j?.detail ?? j?.message ?? `http ${r.status}`).slice(0, 220);
+            if (r.status !== 404 && r.status !== 405) break;
+          }
+          if (!got) break;
+          const by = b64(dataB64(got));
+          out.push({ bytes: by, mime: sniff(by), real: id || "arliai", seed: used });
+        }
+        if (out.length) return out;
         break;
       }
       const headers: Record<string, string> = { "Content-Type": "application/json" };
@@ -273,7 +303,9 @@ export async function makeImage(model: string, prompt: string, size = "1024x1024
 }
 
 /** One entry of the image catalogue. */
-export type ImgModel = { id: string; name: string; maker: string; provider: string; nsfw: boolean; i2i: boolean; price: number | null; sizes: string[]; steps?: number; cfg?: number; sampler?: string; negative?: string; note?: string };
+export type ImgModel = { id: string; name: string; maker: string; provider: string; nsfw: boolean; i2i: boolean; price: number | null; sizes: string[]; steps?: number; cfg?: number; sampler?: string; negative?: string; note?: string;
+  /** ArliAI only: model family (SDXL, FLUX, QWEN…), inpaint support, max steps, flow shift and extra params of the model, tags. */
+  type?: string; inpaint?: boolean; maxSteps?: number; flow?: number; extra?: Record<string, unknown>; tags?: string[] };
 
 const STATIC_IMG: ImgModel[] = [
   { id: "pollinations:zimage", name: "Z-Image Turbo", maker: "tongyi", provider: "pollinations", nsfw: false, i2i: false, price: 0, sizes: [] },
@@ -312,18 +344,31 @@ export async function imageModels(p: string): Promise<{ ok: boolean; error?: str
       const j = await r.json().catch(() => null);
       const arr = (Array.isArray(j) ? j : j?.data ?? j?.models ?? j?.img_models ?? []) as Record<string, any>[];
       list = arr.map((m) => {
-        const name = String(m.name ?? m.model_name ?? m.id ?? m.title ?? m.sd_model_checkpoint ?? "");
+        const name = String(m.model_name ?? m.name ?? m.id ?? m.title ?? m.sd_model_checkpoint ?? "");
         const caps = JSON.stringify(m.capabilities ?? m.features ?? "").toLowerCase();
         const d = m.defaults ?? m.recommended ?? m;
+        const type = String(m.modelType ?? m.model_type ?? m.type ?? m.model_class ?? m.base ?? "");
+        const info = String(m.extraInfo ?? m.description ?? "");
+        const n = `${name} ${info}`.toLowerCase(), T = type.toUpperCase();
+        const tags: string[] = [];
+        if (T === "FLUX" || n.includes("turbo")) tags.push("fast");
+        if (T === "QWEN") tags.push("qwen");
+        if (T === "LUMINA" || T === "MOSS") tags.push("lumina");
+        if (/halcyon|krea|z-image|comradeship|photoreal|realis/.test(n)) tags.push("photo");
+        if (/unreal|illustrij|naixl|lunarcherry|2\.5d/.test(n)) tags.push("semi");
+        if (/nsfw|lunarcherry|harem|pony|confetti|prefect|toonify|naixl|wai|arlimix|janku|uncensor/.test(n)) tags.push("uncensored");
+        if (T === "SDXL" && !n.includes("halcyon")) tags.push("anime");
         return {
-          id: `arliai:${name}`, name, maker: String(m.model_type ?? m.type ?? m.model_class ?? m.base ?? "arliai"), provider: "arliai", nsfw: true,
-          i2i: !/no.?img2img/.test(caps), price: 0, sizes: [],
-          steps: Number(d.steps ?? d.recommended_steps ?? d.default_steps) || undefined, cfg: Number(d.cfg ?? d.cfg_scale ?? d.recommended_cfg) || undefined,
-          sampler: (d.sampler ?? d.sampler_name ?? d.recommended_sampler) ? String(d.sampler ?? d.sampler_name ?? d.recommended_sampler) : undefined,
-          negative: (d.negative_prompt ?? d.recommended_negative_prompt) ? String(d.negative_prompt ?? d.recommended_negative_prompt).slice(0, 400) : undefined,
-          note: m.description ? String(m.description).slice(0, 160) : undefined,
+          id: `arliai:${name}`, name, maker: type || "arliai", provider: "arliai", nsfw: true, type,
+          i2i: m.supportsImg2Img ?? !/no.?img2img/.test(caps), inpaint: m.supportsInpaint ?? undefined, maxSteps: Number(m.maxSteps) || undefined, price: 0, sizes: [],
+          steps: Number(d.steps ?? d.recommended_steps ?? d.default_steps) || undefined, cfg: Number.isFinite(Number(d.cfg_scale ?? d.cfg ?? d.recommended_cfg)) && (d.cfg_scale ?? d.cfg ?? d.recommended_cfg) != null ? Number(d.cfg_scale ?? d.cfg ?? d.recommended_cfg) : undefined,
+          sampler: (d.sampler_name ?? d.sampler ?? d.recommended_sampler) ? String(d.sampler_name ?? d.sampler ?? d.recommended_sampler) : undefined,
+          negative: (m.recommendedNegativePrompt ?? d.negative_prompt ?? d.recommended_negative_prompt) ? String(m.recommendedNegativePrompt ?? d.negative_prompt ?? d.recommended_negative_prompt).slice(0, 600) : undefined,
+          flow: d.flow_shift != null && Number.isFinite(Number(d.flow_shift)) ? Number(d.flow_shift) : undefined,
+          extra: d.extra_params && typeof d.extra_params === "object" ? d.extra_params as Record<string, unknown> : undefined,
+          tags, note: info ? info.slice(0, 240) : undefined,
         };
-      }).filter((m) => m.name);
+      }).filter((m) => m.name && !/^(caption|tagger)$/i.test(m.type ?? ""));
       if (!r.ok && !list.length) return { ok: false, error: `http ${r.status}`, models: [] };
     } else {
       list = STATIC_IMG.filter((m) => m.provider === p);
@@ -341,10 +386,10 @@ export async function upscale(image: string, factor = 2, upscaler = ""): Promise
   const key = (env("ARLIAI_API_KEY_IMAGE") || env("ARLIAI_API_KEY_TEXT"));
   if (!key) throw new Error("nokey");
   let last = "";
-  for (const url of ["https://api.arliai.com/v1/upscale", "https://api.arliai.com/sdapi/v1/extra-single-image"]) {
+  for (const url of ["https://api.arliai.com/sdapi/v1/extra-single-image", "https://api.arliai.com/v1/upscale"]) {
     const r = await fetch(url, {
       method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-      body: JSON.stringify({ image: dataB64(image), upscaling_resize: Math.max(1, Math.min(4, factor)), upscaler_1: upscaler || "R-ESRGAN 4x+" }),
+      body: JSON.stringify({ image: dataB64(image), resize_mode: 0, upscaling_resize: Math.max(1, Math.min(4, factor)), upscaler_1: upscaler || "R-ESRGAN 4x+" }),
     });
     const j = await r.json().catch(() => null);
     const out = j?.image ?? j?.images?.[0];
@@ -352,6 +397,21 @@ export async function upscale(image: string, factor = 2, upscaler = ""): Promise
     last = String(j?.error?.message ?? j?.error ?? j?.detail ?? `http ${r.status}`).slice(0, 220);
   }
   throw new Error(last);
+}
+
+/** Samplers, upscalers and LoRAs of the ArliAI image server (cache 6 h). */
+let ARLI_LISTS: { at: number; samplers: string[]; upscalers: string[]; loras: string[] } | null = null;
+export async function arliaiLists() {
+  if (ARLI_LISTS && Date.now() - ARLI_LISTS.at < 6 * 3_600_000) return ARLI_LISTS;
+  const key = (env("ARLIAI_API_KEY_IMAGE") || env("ARLIAI_API_KEY_TEXT"));
+  const get = async (path: string) => { if (!key) return null; const r = await fetch(`https://api.arliai.com${path}`, { headers: { Authorization: `Bearer ${key}` } }).catch(() => null); return r && r.ok ? await r.json().catch(() => null) : null; };
+  const names = (x: unknown) => (Array.isArray(x) ? x : []).map((v) => (v && typeof v === "object" ? String((v as Record<string, unknown>).name ?? (v as Record<string, unknown>).alias ?? "") : String(v))).filter(Boolean);
+  const [s, u, l1, l2] = await Promise.all([get("/sdapi/v1/samplers"), get("/sdapi/v1/upscalers"), get("/sdapi/v1/loras"), get("/v1/loras")]);
+  const samplers = names(s);
+  const upscalers = names(u).filter((x) => x.toLowerCase() !== "none");
+  const loras = [...new Set([...names(l1), ...names(l2)])];
+  ARLI_LISTS = { at: Date.now(), samplers: samplers.length ? samplers : ["Euler a", "Euler", "DPM++ 2M", "DPM++ 2M SDE", "DPM++ 3M SDE", "UniPC"], upscalers: upscalers.length ? upscalers : ["R-ESRGAN 4x+", "R-ESRGAN 4x+ Anime6B", "4x-UltraSharp", "Lanczos"], loras };
+  return ARLI_LISTS;
 }
 
 function b64(s: string) {

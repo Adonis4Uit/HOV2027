@@ -17,7 +17,7 @@
 // Every call is logged in `vision_calls` (kind = task, "image" or "ping"). The agent only READS the shop.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { billingOf, chat, costOf, imageCost, imageModels, IMG_PROV, keyNames, listModels, makeImages, priceBook, priceOf, PROV, ready, route, type Sub, upscale } from "./providers.ts";
+import { arliaiLists, billingOf, chat, costOf, imageCost, imageModels, IMG_PROV, keyNames, listModels, makeImages, priceBook, priceOf, PROV, ready, route, type Sub, upscale } from "./providers.ts";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const CORS = {
@@ -52,13 +52,15 @@ const DEFAULTS = {
   adminSite: true,
   adminApp: true,
   brain: { on: true, knowledge: "", toggle: true, places: { chat: "venus", text: "venus", image: "venus", vision: "venus", quick: "venus", uncensored: "pure" } as Record<string, string> },
+  /** Services switched off (no subscription or credits): their models are skipped everywhere until switched on again. */
+  off: [] as string[],
 };
 type Cfg = typeof DEFAULTS;
 
 async function settings(): Promise<Cfg> {
   const { data } = await db.from("site_settings").select("value").eq("key", "ai").maybeSingle();
   const v = (data?.value ?? {}) as Partial<Cfg>;
-  return { ...DEFAULTS, ...v, models: { ...DEFAULTS.models, ...(v.models ?? {}) }, tools: { ...DEFAULTS.tools, ...(v.tools ?? {}) }, subs: Array.isArray(v.subs) ? v.subs : DEFAULTS.subs, brain: { ...DEFAULTS.brain, ...(v.brain ?? {}), places: { ...DEFAULTS.brain.places, ...(v.brain?.places ?? {}) } } };
+  return { ...DEFAULTS, ...v, models: { ...DEFAULTS.models, ...(v.models ?? {}) }, tools: { ...DEFAULTS.tools, ...(v.tools ?? {}) }, subs: Array.isArray(v.subs) ? v.subs : DEFAULTS.subs, off: Array.isArray(v.off) ? v.off.map(String) : [], brain: { ...DEFAULTS.brain, ...(v.brain ?? {}), places: { ...DEFAULTS.brain.places, ...(v.brain?.places ?? {}) } } };
 }
 
 async function staff(req: Request) {
@@ -309,9 +311,12 @@ Deno.serve(async (req) => {
   const blocked = !cfg.on ? "off" : where === "app" ? (cfg.adminApp === false ? "off_app" : "") : cfg.adminSite === false ? "off_admin" : "";
   if (blocked && ["ping", "image", "upscale", "chat"].includes(String(body.op ?? "chat"))) return json({ ok: false, error: blocked });
 
+  const isOff = (m: string) => cfg.off.includes(route(m).p);
+  const offOf = (m: string, fb = "nano") => cfg.off.includes(route(m, fb).p);
   if (body.op === "ping") {
     const model = String(body.model ?? "").trim();
     if (!model) return json({ ok: false, error: "model" }, 400);
+    if (isOff(model)) return json({ ok: false, error: "provider_off" });
     const t0 = Date.now();
     try {
       const r = await chat(model, { messages: [{ role: "user", content: "Reply with one short friendly sentence in Italian about vintage fashion." }], temperature: 0.4, max_tokens: 400 }, Math.min(60, cfg.timeout || 45));
@@ -336,6 +341,8 @@ Deno.serve(async (req) => {
   };
   const num = (v: unknown, lo: number, hi: number) => (v === undefined || v === null || v === "" || !Number.isFinite(Number(v)) ? undefined : Math.max(lo, Math.min(hi, Number(v))));
 
+  if (body.op === "arliaiLists") return json({ ok: true, ...(await arliaiLists()) });
+
   if (body.op === "imgModels") {
     const k = String(body.provider ?? "");
     const ps = k === "all" ? [...IMG_PROV] : [k];
@@ -350,8 +357,14 @@ Deno.serve(async (req) => {
     const imgPure = body.mode === "pure" || (body.mode !== "venus" && (!cfg.brain.on || cfg.brain.places.image === "pure"));
     const full = !body.raw && !imgPure && cfg.imageStyle?.trim() ? `${prompt}. Style: ${cfg.imageStyle.trim().slice(0, 500)}` : prompt;
     const init = typeof body.init === "string" && /^data:image\//.test(body.init) && body.init.length < 6_000_000 ? body.init : undefined;
-    const opts = { prompt: full, negative: String(body.negative ?? "").slice(0, 1500) || undefined, size, n: num(body.n, 1, 4), steps: num(body.steps, 1, 80), cfg: num(body.cfg, 0, 30), sampler: body.sampler ? String(body.sampler).slice(0, 60) : undefined, seed: num(body.seed, -1, 4294967295), init, strength: num(body.strength, 0, 1) };
-    const chain = typeof body.model === "string" && body.model.trim() ? [body.model.trim()] : cfg.models.image ?? DEFAULTS.models.image!;
+    const mask = init && typeof body.mask === "string" && /^data:image\//.test(body.mask) && body.mask.length < 6_000_000 ? body.mask : undefined;
+    const hs = num(body.hiresScale, 1, 2);
+    const opts = { prompt: full, negative: String(body.negative ?? "").slice(0, 1500) || undefined, size, n: num(body.n, 1, 4), steps: num(body.steps, 1, 80), cfg: num(body.cfg, 0, 30), sampler: body.sampler ? String(body.sampler).slice(0, 60) : undefined, seed: num(body.seed, -1, 4294967295), init, strength: num(body.strength, 0, 1),
+      mask, maskBlur: num(body.maskBlur, 0, 64), inpaintFill: num(body.inpaintFill, 0, 3), fullRes: body.fullRes !== false, clipSkip: num(body.clipSkip, 0, 12), flowShift: num(body.flowShift, 0, 20),
+      hires: hs && hs > 1 ? { scale: hs, upscaler: body.hiresUpscaler ? String(body.hiresUpscaler).slice(0, 60) : undefined, steps: num(body.hiresSteps, 0, 60), denoise: num(body.hiresDenoise, 0, 1) } : undefined,
+      faces: !!body.faces, tiling: !!body.tiling, variation: num(body.variation, 0, 1), subseed: num(body.subseed, -1, 4294967295), timeoutSec: 140 };
+    const chain = (typeof body.model === "string" && body.model.trim() ? [body.model.trim()] : cfg.models.image ?? DEFAULTS.models.image!).filter((m) => !offOf(m, "pollinations"));
+    if (!chain.length) return json({ ok: false, error: "provider_off" });
     const tried: string[] = [];
     for (const model of chain) {
       const t0 = Date.now();
@@ -363,7 +376,7 @@ Deno.serve(async (req) => {
         for (const img of imgs) {
           const c = await imageCost(model, img.cost ?? null, SUBS);
           real += c.real ?? 0; if (c.est != null) est = (est ?? 0) + c.est; billing = c.billing;
-          out.push(await save(img.bytes, img.mime, { kind: init ? "edit" : "gen", source: String(body.source ?? "studio").slice(0, 20), cost_usd: c.real, est_usd: c.est, prompt, model, provider: model.split(":")[0], params: { negative: opts.negative, size, steps: opts.steps, cfg: opts.cfg, sampler: opts.sampler, seed: opts.seed, strength: init ? opts.strength : undefined, img2img: !!init, style: !body.raw && !!cfg.imageStyle }, width: w, height: h, nsfw: !!body.nsfw, album: String(body.album ?? "").slice(0, 60) }));
+          out.push({ seed: img.seed ?? null, ...await save(img.bytes, img.mime, { kind: init ? "edit" : "gen", source: String(body.source ?? "studio").slice(0, 20), cost_usd: c.real, est_usd: c.est, prompt, model, provider: model.split(":")[0], params: { negative: opts.negative, size, steps: opts.steps, cfg: opts.cfg, sampler: opts.sampler, seed: img.seed ?? opts.seed, strength: init ? opts.strength : undefined, img2img: !!init, inpaint: !!mask, clipSkip: opts.clipSkip, flowShift: opts.flowShift, hires: opts.hires, faces: opts.faces || undefined, tiling: opts.tiling || undefined, style: !body.raw && !imgPure && !!cfg.imageStyle }, width: w, height: h, nsfw: !!body.nsfw, album: String(body.album ?? "").slice(0, 60) }) });
         }
         await log({ who: `u:${me.id}`, user_id: me.id, kind: init ? "image+img" : "image", model, ok: true, ms: Date.now() - t0, cost_usd: real, est_usd: est, billing });
         return json({ ok: true, url: out[0]!.url, path: out[0]!.path, images: out, model, real: imgs[0]!.real, ms: Date.now() - t0, cost: real, est, billing, tried });
@@ -431,6 +444,7 @@ Deno.serve(async (req) => {
     return json({ ok: true });
   }
 
+  if (body.op === "upscale" && cfg.off.includes("arliai")) return json({ ok: false, error: "provider_off" });
   if (body.op === "upscale" || body.op === "saveImage") {
     const t0 = Date.now();
     try {
@@ -484,7 +498,8 @@ Deno.serve(async (req) => {
     .map((m: InMsg) => ({ role: m.role, content: m.content.slice(0, 16000), images: Array.isArray(m.images) ? m.images : undefined }));
   if (!history.length) return json({ ok: false, error: "empty" }, 400);
   const hasImg = history.some((m: InMsg, i: number) => i === history.length - 1 && m.images?.length);
-  const chain = typeof body.model === "string" && body.model.trim() ? [body.model.trim()] : hasImg ? cfg.models.vision ?? DEFAULTS.models.vision! : cfg.models[task] ?? DEFAULTS.models[task]!;
+  const chain = (typeof body.model === "string" && body.model.trim() ? [body.model.trim()] : hasImg ? cfg.models.vision ?? DEFAULTS.models.vision! : cfg.models[task] ?? DEFAULTS.models[task]!).filter((m) => !isOff(m));
+  if (!chain.length) return json({ ok: false, error: "provider_off" });
   const extra = typeof body.system === "string" && body.system.trim() ? `\n\nInstructions for this chat:\n${body.system.trim().slice(0, 4000)}` : "";
   const L = LANG[lang] ?? "English";
   const pure = task === "translate" ? `You are a precise translator. Keep meaning, tone and formatting; reply with the translation only.` : task === "summary" ? `You summarise texts: short, clear, key facts first, in ${L}.` : `You are a helpful, honest, general-purpose AI assistant. Answer in ${L} unless asked otherwise, clearly and completely (markdown is fine).`;
