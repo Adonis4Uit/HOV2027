@@ -10,7 +10,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { aiImgDelete, photoData } from "@/lib/ai-client";
 import { libList, libUpdate, libUpload, PICK_EVENT, type LibImg, type PickOpts } from "@/lib/ai-library";
-import { useVault, vaultAdd } from "@/lib/ai-vault";
+import { useVault, vaultAdd, vaultOn } from "@/lib/ai-vault";
+import { PrivateToggle } from "./Vault";
 import { Icon } from "./Icon";
 import { ImageViewer, type InfoImg } from "./ImageInfo";
 import { AlbumChips, BulkBar, each, ImageGrid, useGridT, useSelection, ViewSwitch, type View } from "./ImageGrid";
@@ -78,6 +79,7 @@ function Library({ pick, onPick, onReuse, onRef, source = "studio" }: { pick?: {
   const upload = async (files: FileList | null) => {
     if (!files?.length) return;
     setUpBusy(true);
+    const priv = vaultOn();
     const out: LibImg[] = [];
     for (const f of Array.from(files).slice(0, 20)) {
       if (!f.type.startsWith("image/")) continue;
@@ -87,6 +89,7 @@ function Library({ pick, onPick, onReuse, onRef, source = "studio" }: { pick?: {
       if (img) out.push({ ...img, prompt: f.name, kind: "upload", at: new Date().toISOString() });
     }
     setUpBusy(false);
+    if (priv && !pick) return;
     setList((l) => [...out, ...(l ?? [])]);
     if (pick) pick.set([...pick.sel, ...out].slice(-pick.max));
   };
@@ -115,6 +118,7 @@ function Library({ pick, onPick, onReuse, onRef, source = "studio" }: { pick?: {
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.search} className="h-10 min-w-0 flex-1 basis-56 rounded-lg border border-black/10 bg-transparent px-3 text-sm dark:border-white/15" />
         <ViewSwitch view={view} setView={setView} />
         {!pick && <button type="button" onClick={() => s.setOn(!s.on)} className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-xs whitespace-nowrap ${s.on ? "border-[#B08D57] bg-[#B08D57]/15" : "border-black/10 dark:border-white/15"}`}><Icon name="checkSquare" size={15} />{s.on ? gt.done : gt.select}</button>}
+        {!pick && <PrivateToggle />}
         <input ref={file} type="file" accept="image/*" multiple hidden onChange={(e) => { void upload(e.target.files); e.target.value = ""; }} />
         <button type="button" onClick={() => file.current?.click()} disabled={upBusy} className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#B08D57] px-4 text-sm whitespace-nowrap text-white disabled:opacity-60"><Icon name="upload" size={15} />{upBusy ? t.uploading : t.upload}</button>
       </form>

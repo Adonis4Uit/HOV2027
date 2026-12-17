@@ -6,6 +6,7 @@
  * earlier versions and use count. Search, filters, sort, edit, duplicate, restore a version, export/import JSON.
  * `PromptPickerHost` opens it as a picker (pickPrompt()). Light and dark.
  */
+import { Icon } from "./Icon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { pickMedia, promptDelete, promptEdit, promptList, promptSave, PROMPT_EVENT, titleOf, type Prompt, type PromptKind, type PromptRef } from "@/lib/ai-library";
@@ -91,7 +92,7 @@ export function PromptVault({ onUse, pickKind }: { onUse?: (p: Prompt) => void; 
     <div className="space-y-3">
       <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         <button type="button" onClick={() => { setKind(""); setFav(false); }} className={chip(!kind && !fav)}>{t.all}</button>
-        <button type="button" onClick={() => setFav(!fav)} className={chip(fav)}>♥ {t.fav}</button>
+        <button type="button" onClick={() => setFav(!fav)} className={chip(fav)}><Icon name="heart" size={14} className="mr-1 inline-block align-[-2px]" />{t.fav}</button>
         {KINDS.map((k) => <button key={k} type="button" onClick={() => setKind(kind === k ? "" : k)} className={chip(kind === k)}>{t.kinds[k]}</button>)}
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -102,7 +103,7 @@ export function PromptVault({ onUse, pickKind }: { onUse?: (p: Prompt) => void; 
         <button type="button" onClick={() => setEd({ ...blank(), kind: pickKind ?? (kind || "image") })} className="h-10 rounded-lg bg-[#B08D57] px-4 text-sm whitespace-nowrap text-white">＋ {t.add}</button>
         <button type="button" onClick={exportAll} className="h-10 rounded-lg border border-black/10 px-3 text-xs whitespace-nowrap dark:border-white/15">⤓ {t.exp}</button>
         <input ref={imp} type="file" accept="application/json" hidden onChange={(e) => { void importFile(e.target.files?.[0]); e.target.value = ""; }} />
-        <button type="button" onClick={() => imp.current?.click()} className="h-10 rounded-lg border border-black/10 px-3 text-xs whitespace-nowrap dark:border-white/15">⤒ {t.imp}</button>
+        <button type="button" onClick={() => imp.current?.click()} className="h-10 rounded-lg border border-black/10 px-3 text-xs whitespace-nowrap dark:border-white/15"><Icon name="upload" size={14} className="mr-1 inline-block align-[-2px]" />{t.imp}</button>
       </div>
       {err && <p className="text-xs break-words text-amber-700 dark:text-amber-300">{err}</p>}
       {!list && <p className="text-sm opacity-60">{t.loading}</p>}

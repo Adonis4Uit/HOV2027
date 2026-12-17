@@ -189,8 +189,8 @@ export function ImageStudio({ ai, seed, refUrl }: { ai: AiSettings; seed?: strin
         </div>
         <div className="flex flex-wrap gap-2 text-xs">
           <button type="button" onClick={() => void improve()} disabled={imp || !prompt.trim()} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-black/10 px-3 disabled:opacity-50 dark:border-white/15"><SIcon name="wand" size={14} />{imp ? "…" : t.improve}</button>
-          <button type="button" onClick={async () => { const p = await pickPrompt("image"); if (p) { setPrompt(p.prompt); setNeg(p.negative); if (p.model) setModel(p.model); if (p.refs?.[0]) void photoData(p.refs[0].url, 1280).then((d) => d && setRef({ data: d, url: p.refs[0]!.url })); } }} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">✎ {t.fromP}</button>
-          <button type="button" disabled={!prompt.trim()} onClick={async () => { await promptQuick({ prompt: prompt.trim(), negative: neg, kind: "image", model, params: { size, n, steps, cfg, style, mode }, refs: ref?.url ? [{ url: ref.url }] : [], source: "images" }).catch(() => null); setNote(t.savedP); setTimeout(() => setNote(""), 1800); }} className="h-9 rounded-full border border-black/10 px-3 disabled:opacity-50 dark:border-white/15">★ {t.saveP}</button>
+          <button type="button" onClick={async () => { const p = await pickPrompt("image"); if (p) { setPrompt(p.prompt); setNeg(p.negative); if (p.model) setModel(p.model); if (p.refs?.[0]) void photoData(p.refs[0].url, 1280).then((d) => d && setRef({ data: d, url: p.refs[0]!.url })); } }} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15"><SIcon name="edit" size={14} className="mr-1 inline-block align-[-2px]" />{t.fromP}</button>
+          <button type="button" disabled={!prompt.trim()} onClick={async () => { await promptQuick({ prompt: prompt.trim(), negative: neg, kind: "image", model, params: { size, n, steps, cfg, style, mode }, refs: ref?.url ? [{ url: ref.url }] : [], source: "images" }).catch(() => null); setNote(t.savedP); setTimeout(() => setNote(""), 1800); }} className="h-9 rounded-full border border-black/10 px-3 disabled:opacity-50 dark:border-white/15"><SIcon name="star" size={14} className="mr-1 inline-block align-[-2px]" />{t.saveP}</button>
         </div>
         <label className="block text-[11px]">{t.neg}<input value={neg} onChange={(e) => setNeg(e.target.value)} className={field} /></label>
 
@@ -208,7 +208,7 @@ export function ImageStudio({ ai, seed, refUrl }: { ai: AiSettings; seed?: strin
           ) : (
             <div className="mt-2 flex flex-wrap gap-2 text-xs">
               <input ref={file} type="file" accept="image/*" hidden onChange={(e) => { void setRefFile(e.target.files?.[0]); e.target.value = ""; }} />
-              <button type="button" onClick={() => file.current?.click()} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">⤒ {t.up}</button>
+              <button type="button" onClick={() => file.current?.click()} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15"><SIcon name="upload" size={14} className="mr-1 inline-block align-[-2px]" />{t.up}</button>
               <button type="button" onClick={async () => { const l = await pickMedia({ max: 1, source: "images" }); if (l[0]) { const d = await photoData(l[0].url, 1280); if (d) setRef({ data: d, url: l[0].url }); } }} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15"><SIcon name="images" size={14} className="mr-1 inline-block align-[-2px]" />{t.lib}</button>
             </div>
           )}

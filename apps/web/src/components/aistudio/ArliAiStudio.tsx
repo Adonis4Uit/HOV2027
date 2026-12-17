@@ -421,7 +421,7 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
               <div className="mt-2 flex flex-wrap gap-2">
                 <button type="button" onClick={() => { fileFor.current = "img"; file.current?.click(); }} className={pill(false)}><SIcon name="upload" size={14} className="mr-1 inline-block align-[-2px]" />{t.upload}</button>
                 <button type="button" onClick={() => void fromLib("img")} className={pill(false)}><SIcon name="images" size={14} className="mr-1 inline-block align-[-2px]" />{t.lib}</button>
-                {init && <button type="button" onClick={() => void promptFromPhoto()} disabled={aiBusy} className={pill(false)}>✦ {t.fromPhoto}</button>}
+                {init && <button type="button" onClick={() => void promptFromPhoto()} disabled={aiBusy} className={pill(false)}><SIcon name="sparkles" size={14} className="mr-1 inline-block align-[-2px]" />{t.fromPhoto}</button>}
                 {init && <button type="button" onClick={() => { setInit(null); setMask(null); }} className={pill(false)}>✕ {t.rm}</button>}
               </div>
               {mode === "inp" && init ? (
@@ -494,7 +494,7 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
                 {(unc || p.nsfw) && HOT.map(([k, v]) => <button key={k} type="button" onClick={() => add(v)} className="rounded-md border border-rose-500/40 px-2 py-1 text-[11px] text-rose-700 dark:text-rose-200">+ {k}</button>)}
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
-                <button type="button" onClick={() => void pickPrompt("image").then((x) => { if (x) setP((o) => ({ ...o, prompt: x.prompt, neg: x.negative ?? o.neg })); })} className={pill(false)}>✎ {t.fromP}</button>
+                <button type="button" onClick={() => void pickPrompt("image").then((x) => { if (x) setP((o) => ({ ...o, prompt: x.prompt, neg: x.negative ?? o.neg })); })} className={pill(false)}><SIcon name="edit" size={14} className="mr-1 inline-block align-[-2px]" />{t.fromP}</button>
                 <button type="button" onClick={() => void promptQuick({ prompt: p.prompt, negative: p.neg, kind: "image", model: p.model, params: { ...p, prompt: undefined, neg: undefined }, source: "arliai" }).then(() => setNote(t.savedP), () => null)} disabled={!p.prompt.trim()} className={pill(false)}><SIcon name="download" size={14} className="mr-1 inline-block align-[-2px]" />{t.saveP}</button>
               </div>
 
@@ -640,7 +640,7 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
                   <button type="button" onClick={() => void sendTo(sel, "up")} className={pill(false)}>{t.toUp}</button>
                   {sel.p && <button type="button" onClick={() => setP({ ...P0, ...sel.p!, seed: sel.seed != null ? String(sel.seed) : sel.p!.seed })} className={pill(false)}><SIcon name="refresh" size={14} className="mr-1 inline-block align-[-2px]" />{t.reuse}</button>}
                   {sel.seed != null && <button type="button" onClick={() => void navigator.clipboard.writeText(String(sel.seed))} className={pill(false)}>{t.copySeed}</button>}
-                  {sel.id && <button type="button" onClick={() => { void aiImgUpdate(sel.id!, { favorite: !sel.favorite }); const f = !sel.favorite; setSel({ ...sel, favorite: f }); setOut((l) => l.map((x) => (x.id === sel.id ? { ...x, favorite: f } : x))); }} className={pill(!!sel.favorite)}>★ {t.fav}</button>}
+                  {sel.id && <button type="button" onClick={() => { void aiImgUpdate(sel.id!, { favorite: !sel.favorite }); const f = !sel.favorite; setSel({ ...sel, favorite: f }); setOut((l) => l.map((x) => (x.id === sel.id ? { ...x, favorite: f } : x))); }} className={pill(!!sel.favorite)}><SIcon name="star" size={14} className="mr-1 inline-block align-[-2px]" />{t.fav}</button>}
                   <a href={sel.url} download target="_blank" rel="noreferrer" className={`${pill(false)} inline-flex items-center`}><SIcon name="download" size={14} className="mr-1" />{t.dl}</a>
                   <button type="button" onClick={() => setView(Math.max(0, out.indexOf(sel)))} className={`${pill(false)} inline-flex items-center`}><SIcon name="expand" size={14} className="mr-1" />{t.full}</button>
                 </div>
@@ -761,7 +761,7 @@ function MaskEditor({ src, onMask, t }: { src: string; onMask: (d: string | null
       </div>
       <div className="mt-1.5 flex flex-wrap gap-1.5">
         <button type="button" onClick={undo} className={pill(false)}>↶ {t.undo}</button>
-        <button type="button" onClick={() => whole("invert")} className={pill(false)}>◐ {t.invert}</button>
+        <button type="button" onClick={() => whole("invert")} className={pill(false)}><SIcon name="sliders" size={14} className="mr-1 inline-block align-[-2px]" />{t.invert}</button>
         <button type="button" onClick={() => whole("all")} className={pill(false)}>■ {t.fillAll}</button>
         <button type="button" onClick={() => whole("clear")} className={pill(false)}>✕ {t.clear}</button>
       </div>
