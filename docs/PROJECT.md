@@ -189,3 +189,16 @@ Guide: [AI.md](AI.md). Two Supabase Edge Functions (verify_jwt off, they check t
   role) reads them, for an owner with the password.
 * `components/tools/ScanRing.tsx`: progress ring used by the three scanners while the AI answers.
 * App: `app_brand.site` (link to the site, `components/hovapp/SiteBanner.tsx`); `hov_app.fitOpen` (`photo` | `last`).
+
+## AI Venus Studio 3 (session 22, 2026-12-17)
+
+* Shared image UI in `components/aistudio/`: `ZoomViewer.tsx` (full screen, zoom/pan/swipe), `ImageInfo.tsx`
+  (`InfoImg` type, `ImageInfo` sheet, `ImageViewer<I>` = both; private images → vault ops), `ImageGrid.tsx`
+  (`ImageGrid` views grid|large|list, `BulkBar`, `AlbumChips`, `ViewSwitch`, `useSelection`, `each`),
+  `ModelTips.tsx` (`suggestFor(model)` → steps/cfg/sampler/flow/size/negative from the catalogue or the family,
+  `ModelTips` card, `ModelTags`, `useAutoTips` = localStorage `hov-model-auto`).
+* Used by `MediaLibrary.tsx` (Library + picker), `Vault.tsx` (VaultSection), `ImageStudio.tsx`, `ArliAiStudio.tsx`.
+  `StudioGallery.tsx` is not mounted anywhere (old).
+* `ImageStudio` generates one image per call (`runRef` counter = Stop), mode default `pure`.
+* hov-ai: `vaultList` accepts `kind`, `source`; `vaultUpdate` accepts `tags`. Deployed as an entry stub that imports
+  `supabase/functions/hov-ai/index.ts` from a pinned commit (v12).

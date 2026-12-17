@@ -1231,3 +1231,61 @@ Next (asked by the owner on 17/12, not done yet):
   `www/` + Capacitor 8 Android project, APK built by GitHub Actions into the Release `v1.0.0`. Its own `CLAUDE.md`
   (with the cheap-models rule) and `PIANO_LAVORO.md` say what is done and what comes next: continue there.
 * Older: rotate the NanoGPT key; hov-pay Stripe; Furgonetka labels; cost tags in Settings › Text models. 3D models paused.
+
+## Session 22 (2026-12-17 afternoon, commits d2c5879 → 63b8745 → 62cbab2, all pushed; hov-ai v12)
+
+Guide: [AI.md](AI.md) / [it/IA.md](it/IA.md) (section «Session 22»). Technical: PROJECT.md › «AI Venus Studio 3».
+
+Done:
+* **One full-screen viewer everywhere**: `components/aistudio/ZoomViewer.tsx` (pinch, wheel, double tap, +/− and
+  «Fit», drag to pan, swipe / arrows for the next image, thumbnail strip, download, Esc closes) and
+  `components/aistudio/ImageInfo.tsx` (`ImageInfo` = the image sheet, `ImageViewer` = viewer + sheet). The sheet is
+  the same in the Library, the Private vault, Image Studio and ArliAI Image Studio: type, origin, date, size, model
+  chip, prompt, cost, time, seed, parameter chips, album, tags, favourite, use the prompt, use as reference, save
+  prompt, upscale ×2, copy link, open full size, download, make private / make public, delete, close. In the vault it
+  calls the vault ops (no upscale / save prompt / copy link, the prompt can be copied).
+* **Libraries** (`MediaLibrary.tsx` › `Library`, `Vault.tsx` › `VaultSection`) share `components/aistudio/ImageGrid.tsx`:
+  views grid / large / list (remembered in localStorage `hov-lib-view`, `hov-vault-view`), album chips, «Select» with a
+  sticky bulk bar (all, none, move to album or «no album», favourite / not favourite, make private (library) or
+  public (vault), delete; 4 at a time via `each()`). Vault filters: all, favourites, created / edited / uploaded,
+  albums. The old `Detail` sheet of the library is gone (replaced by `ImageViewer`). Library toolbar has the
+  «Private» switch: uploads made while it is on go to the vault (not added to the public list).
+* **Image Studio** (`ImageStudio.tsx`): «Pure AI» selected by default (Private stays off unless switched on); one call
+  per image with a red «Stop · image i/n · seconds» button, a real progress bar and each picture shown as soon as it
+  arrives (fix: answers with `url` but empty `images` were dropped before); big preview of the last image + «This
+  session» thumbnails, all open the full-screen viewer; on phones the page scrolls to the results at the first image.
+  «Improve the prompt» no longer shows the Stop bar.
+* **Suggested settings** (`components/aistudio/ModelTips.tsx`, both studios, every service): highlighted gold card
+  under the chosen model with steps / CFG / sampler / flow shift / size / negative from the catalogue or, when the
+  catalogue is silent, the usual values of the family (Flux, Flux Schnell, SD3, SDXL, Pony, Illustrious, SD 1.5,
+  Turbo / Lightning); closed services say they choose by themselves. Values already in use turn green; «Use the
+  model's settings», «Service defaults», and «Apply automatically when I choose a model» (on by default, localStorage
+  `hov-model-auto`). `ModelTags`: Uncensored, 18+, From a photo, Retouch, type. In ArliAI the old «Use the model's
+  settings» line is replaced by the card; the result has «Full screen» and the session thumbnails open the viewer
+  (not while «Privacy blur» is on).
+* **Icons**: new line icons in `Icon.tsx` (target, bookmark, link, external, grid, list, square, checkSquare, move,
+  wand); the last text marks on buttons of ImageStudio, ArliAiStudio and PromptVault are icons now.
+* **hov-ai v12** (entry stub pinned to commit d2c5879835d263a6aa20e89443240b7f8ee77203, imports the repo file):
+  `vaultList` filters `kind` / `source`, `vaultUpdate` saves `tags`. Boot checked (anonymous call → 403 forbidden).
+* ADOStudio AI repo attached to the session read-only (`/home/claude/adostudio-ai`, commit 5c7840f); no work done
+  there (another account continues it).
+
+Checked: Hostinger build of 63b8745 passed TypeScript and published. Not tried by Claude (staff login): the owner tries
+Image Studio (Create 3 images, Stop, viewer zoom), ArliAI suggestions card, Library «Select» + move to album, vault views.
+
+Waiting for the owner's yes — **HOV APP areas plan** (sent in chat on 17/12):
+1. Every app section (Today, Scanner, Venus, Oracle, Wheel, Diary, Rituals, Studio, Fitting, Course, Boards, Audio,
+   Twins, Solar) gets a level in Admin › HOV APP › Areas: open / account / Venus Point (once or per use) / Premium /
+   Premium-or-VP / coming soon / hidden, with a blurred locked preview (texts in 3 languages). Builds on
+   `lib/app-access.ts` (`ACCESS_DEFS`, `app_plans.gates`, `app_gate`) — new table + `app_area_gate` on the server.
+2. Deep readings (Matrix, Compatibility, Tarot, Solar return, Scanner) as a separate paid level (VP), saved + PDF.
+3. Fewer links to the site (~15 now: PassportsBlock, MoodBoards, SelfScanner(V2), MeView, venus/[sign], TodayExtras,
+   ScanExtras, AppMatrixChapters) → in-app pages; one switch «links to the site: yes / shop only / no».
+4. Testers: one panel, fake level per tester, «see the app as» button (builds on `testers`, `app_personas`).
+5. Promotions: Premium trial days, VP gifts (birthday, invite a friend), all switchable.
+
+Next:
+* Build the areas plan after the yes. Fitting room paid try-on (2 VP, default off). Rotate the NanoGPT key; hov-pay
+  Stripe; Furgonetka labels. Paused until asked: mannequin / 3D, the round of ~20 novelties per section.
+* Notes: «cost tags in Settings › Text models» is already covered (ModelChip shows BillTag by default). The fitting
+  room links to the shop are hidden by the global `[data-shop="off"]` CSS when the shop is off.

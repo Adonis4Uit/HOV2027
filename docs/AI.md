@@ -153,3 +153,28 @@ Only the owner sees the section **Private vault** (e-mails in Vault settings ›
 ### Scanners
 The photo is sent to the AI while the scanning animation runs; a ring with the percentage shows the wait; the first
 thing you read is what the AI saw (the garment described), then colours, season and the rest.
+
+## Session 22: viewer, libraries, suggested settings
+
+### Full-screen viewer (everywhere)
+Tap any image in the Library, the Private vault, the Image studio or ArliAI Image Studio: it opens full screen. Zoom
+with two fingers, the mouse wheel, a double tap or the + / − buttons («Fit» goes back); drag to move, swipe or use the
+arrows for the next image; the strip at the bottom shows all of them. «Info» opens the same sheet everywhere: type,
+origin, date, model, prompt, cost, settings, album, tags and the buttons (favourite, use the prompt, use as reference,
+save the prompt, upscale ×2, copy link, open full size, download, make private / public, delete).
+
+### Libraries
+Library and Private vault have three views (grid, large, list), album chips and «Select»: tick images, then move them
+to an album (or «No album»), mark or unmark favourites, make them private (library) or public (vault), or delete them.
+In the vault you can also filter Created / Edited / Uploaded. The «Private» switch next to «Upload photos» sends the
+uploads straight to the vault.
+
+### Image studio
+«Pure AI» is chosen by default. While it works the red «Stop» button shows the image number and the seconds; each image
+appears as soon as it is ready, the last one big and the others under «This session».
+
+### Suggested settings (both studios)
+Under the chosen model a gold card shows the best starting values (steps, CFG, sampler, size, negative prompt) and the
+tags Uncensored / 18+ / From a photo / Retouch. Values already in use are green. «Use the model's settings» applies
+them, «Service defaults» clears them; «Apply automatically when I choose a model» (on by default) does it at every
+choice.

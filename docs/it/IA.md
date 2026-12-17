@@ -159,3 +159,29 @@ Solo il titolare vede la sezione **Cartella privata** (e-mail in Impostazioni de
 ### Scanner
 La foto va all'IA mentre gira l'animazione della scansione; un cerchio con la percentuale mostra l'attesa; la prima cosa
 che leggi è quello che l'IA ha visto (il capo descritto), poi colori, stagione e il resto.
+
+## Sessione 22: visualizzatore, librerie, impostazioni consigliate
+
+### Visualizzatore a tutto schermo (ovunque)
+Tocca un'immagine nella Libreria, nella Cartella privata, nello Studio immagini o in ArliAI Image Studio: si apre a tutto
+schermo. Zoom con due dita, con la rotella, con un doppio tocco o con i pulsanti + / − («Adatta» torna indietro);
+trascina per spostarti, scorri o usa le frecce per l'immagine successiva; la striscia in basso le mostra tutte.
+«Info» apre la stessa scheda ovunque: tipo, provenienza, data, modello, prompt, costo, impostazioni, album, tag e i
+pulsanti (preferita, usa il prompt, usa come riferimento, salva prompt, ingrandisci ×2, copia link, apri a grandezza
+piena, scarica, rendi privata / pubblica, elimina).
+
+### Librerie
+Libreria e Cartella privata hanno tre viste (griglia, grandi, elenco), gli album come pulsanti e «Seleziona»: spunti le
+immagini e poi le sposti in un album (o «Senza album»), le metti o togli dalle preferite, le rendi private (libreria) o
+pubbliche (cartella) oppure le elimini. Nella cartella puoi filtrare anche Create / Modificate / Caricate.
+L'interruttore «Privata» accanto a «Carica foto» manda i caricamenti direttamente nella cartella privata.
+
+### Studio immagini
+«IA pura» è scelta di base. Mentre lavora, il pulsante rosso «Ferma» mostra il numero dell'immagine e i secondi; ogni
+immagine compare appena è pronta, l'ultima in grande e le altre sotto «Questa sessione».
+
+### Impostazioni consigliate (tutti e due gli studi)
+Sotto il modello scelto una scheda dorata mostra i valori di partenza migliori (passi, CFG, sampler, misura, prompt
+negativo) e i tag Senza censura / 18+ / Da foto / Ritocco. I valori già in uso sono verdi. «Usa le impostazioni del
+modello» li applica, «Predefinite del servizio» li toglie; «Applica da sole quando scelgo un modello» (accesa di base)
+lo fa a ogni scelta.
