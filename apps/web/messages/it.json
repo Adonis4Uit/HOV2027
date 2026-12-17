@@ -4517,6 +4517,48 @@
         "late": "I codici si usano nei primi 14 giorni dall'iscrizione.",
         "off": "Gli inviti adesso non sono attivi."
       }
+    },
+    "deep": {
+      "kicker": "Lettura profonda",
+      "title": "Vai più a fondo: la tua lettura personale",
+      "kind": {
+        "matrix": "Matrice del destino",
+        "compat": "Compatibilità",
+        "tarot": "Tarocchi",
+        "solar": "Ritorno solare",
+        "scan": "Scan dei colori"
+      },
+      "lead": {
+        "matrix": "Una lettura lunga scritta per te dalla tua Matrice: doni, amore, soldi, scopo e come si vedono nel tuo stile. Resta salvata nel tuo profilo.",
+        "compat": "Una lettura lunga di voi due: attrazione, valori, conflitti e come ognuno può vestirsi per l'altro. Resta salvata nel tuo profilo.",
+        "tarot": "Ogni carta della tua stesa letta a fondo, la storia che raccontano insieme e i consigli per le prossime settimane. Resta salvata nel tuo profilo.",
+        "solar": "I temi del tuo anno da questo compleanno: amore, lavoro, spirito e lo stile dell'anno. Resta salvata nel tuo profilo.",
+        "scan": "La tua palette spiegata, cosa indossare ed evitare, tessuti, metalli, trucco e un guardaroba capsula di 12 capi. Resta salvata nel tuo profilo."
+      },
+      "go": "Scrivila · {cost} Venus Point",
+      "goFree": "Scrivi la mia lettura",
+      "writing": "Sto scrivendo…",
+      "wait": "La lettura richiede circa mezzo minuto: non chiudere la pagina.",
+      "premium": "Premium",
+      "join": "Crea un account",
+      "balance": "I tuoi Venus Point: {n}",
+      "pdf": "Salva in PDF",
+      "saved": "Nel tuo profilo",
+      "shelf": "Le mie letture profonde",
+      "del": "Elimina",
+      "delQ": "Eliminare questa lettura?",
+      "get": "Ricarica i Venus Point",
+      "err": {
+        "credits": "Servono {cost} Venus Point, ne hai {n}.",
+        "premium": "Questa lettura è solo per Premium.",
+        "limit": "Oggi hai già scritto molte letture: riprova domani.",
+        "off": "Le letture sono in pausa in questo momento.",
+        "ai": "Non è stato possibile scrivere la lettura: i Venus Point ti sono stati restituiti. Riprova tra poco.",
+        "closed": "Adesso non è disponibile.",
+        "auth": "Accedi di nuovo, per favore.",
+        "join": "Apri l'app una volta per creare il tuo profilo.",
+        "net": "Nessuna connessione: riprova."
+      }
     }
   },
   "Fitting": {

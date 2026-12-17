@@ -15,6 +15,7 @@ import { useAppAccount } from "./useAppAccount";
 import { clearScan, readScan, scanOwner, writeScan } from "@/lib/scan-store";
 import { useAppConfig } from "./AppConfig";
 import { LockCard, useGate } from "./Gate";
+import { DeepReading } from "./DeepReading";
 import { useMyChart } from "./useMyChart";
 import { SiteLink } from "@/components/hovapp/SiteLink";
 
@@ -827,6 +828,13 @@ export function SelfScannerV2(_props: { cost?: number }) {
           </div>
           <p className="px-5 pb-5 text-[11px] leading-relaxed text-[color:var(--app-ink)]/45">{tl("disclaimer")}</p>
         </section>
+      )}
+      {stage === "result" && res && gate.open && (
+        <DeepReading
+          kind="scan"
+          className="mt-6"
+          data={{ season: res.reading.season, undertone: res.reading.undertone, contrast: res.reading.contrast, skin: res.reading.skin, hair: res.reading.hair, eyes: res.reading.eyes, nuance: res.nuance, gauges: res.gauges, shape: res.shape, lips: res.lips, brows: res.brows, venus: venus ?? null }}
+        />
       )}
     </div>
   );

@@ -10,6 +10,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { destinyMatrix, yearArcanum, type MatrixPointKey } from "@/lib/numerology";
 import { pickLang } from "@/lib/tarot";
+import { DeepReading } from "./DeepReading";
 import { useAppAccount } from "./useAppAccount";
 import { useMyChart } from "./useMyChart";
 import { SiteLink } from "@/components/hovapp/SiteLink";
@@ -180,6 +181,14 @@ export function AppMatrixChapters({ cost }: { cost: number }) {
               );
             })}
           </ol>
+          {all && (
+            <DeepReading
+              key={shown}
+              kind="matrix"
+              subject={shown}
+              data={{ birthDate: shown, points: Object.fromEntries(Object.entries(m).map(([k, n]) => [k, { n, arcanum: arcanum(n).title.en }])) }}
+            />
+          )}
         </>
       )}
     </div>

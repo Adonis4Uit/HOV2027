@@ -12,6 +12,7 @@ import { solarReturn } from "@/lib/sky";
 import { pickLang } from "@/lib/tarot";
 import { track } from "@/lib/track";
 import { Gated } from "../Gate";
+import { DeepReading } from "../DeepReading";
 import { useMyChart } from "../useMyChart";
 
 type Pos = { sign: Sign; degree: number; longitude: number };
@@ -108,6 +109,14 @@ export function SolarReturn() {
             <p className="mt-2 text-sm leading-relaxed opacity-80">{t(`pyText.${info.py > 9 ? 9 : info.py}`)}</p>
           </div>
         </section>
+        {rc && (
+          <DeepReading
+            key={info.year}
+            kind="solar"
+            subject={t("moment", { year: info.year })}
+            data={{ year: info.year, moment: info.ret.toISOString(), timeZone: tz, city: birth.city?.name ?? null, ascendant: rc.ascendant?.sign ?? null, sun: rc.sun?.sign ?? null, moon: rc.moon.sign, venus: rc.venus.sign, personalYear: info.py, yearCard: a.title.en }}
+          />
+        )}
       </div>
     </Gated>
   );

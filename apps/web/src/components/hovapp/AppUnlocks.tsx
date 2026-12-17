@@ -10,6 +10,7 @@ import { VenusCompat } from "@/components/venus/VenusCompat";
 import { Link } from "@/i18n/navigation";
 import { ARCANA, pickLang } from "@/lib/tarot";
 import { useAppAccount } from "./useAppAccount";
+import { DeepReading } from "./DeepReading";
 
 /** The gold button every paid door of the app uses: credits, or "join" when there is no account. */
 function PayBar({ title, text, cost, next, onPay, onCancel }: { title: string; text: string; cost: number; next: string; onPay: () => Promise<string | null>; onCancel?: () => void }) {
@@ -54,7 +55,9 @@ export function AppTarot({ signs, cost }: { signs: Record<string, string>; cost:
   const done = (ok: boolean) => { setAsk(false); answer.current?.(ok); answer.current = null; };
   return (
     <>
-      <TarotReading signs={signs} gate={gate} onOpen={(a) => setOpen(Math.max(0, ARCANA.findIndex((x) => x.n === a.n)))} />
+      <TarotReading signs={signs} gate={gate} onOpen={(a) => setOpen(Math.max(0, ARCANA.findIndex((x) => x.n === a.n)))} after={({ spread, cards, positions }) => (
+        <DeepReading key={cards.map((c) => c.n).join("-")} kind="tarot" subject={cards.map((c) => c.title[lang]).join(" · ")} data={{ spread, cards: cards.map((c, i) => ({ position: positions[i] ?? "", card: c.title.en, numeral: c.numeral, style: c.style.en, shadow: c.shadow.en })) }} className="mt-10 text-left" />
+      )} />
       {ask && (
         <div className="mt-4">
           <PayBar title={t("tarotTitle")} text={t("tarotText")} cost={cost} next="/hovapp/oracle" onCancel={() => done(false)} onPay={async () => {
@@ -77,7 +80,12 @@ function CoupleStyle({ a, b, signs, cost }: { a: Sign; b: Sign; signs: Record<st
   useEffect(() => {
     if (account) void unlocked("compat").then(setOpen);
   }, [account, unlocked]);
-  if (premium || tester || cost <= 0 || open.includes(key)) return <DateNight a={a} b={b} signs={signs} />;
+  if (premium || tester || cost <= 0 || open.includes(key)) return (
+    <>
+      <DateNight a={a} b={b} signs={signs} />
+      <DeepReading key={key} kind="compat" subject={`${signs[a] ?? a} × ${signs[b] ?? b}`} data={{ venusA: a, venusB: b }} className="mt-6" />
+    </>
+  );
   return (
     <PayBar title={t("compatTitle", { a: signs[a]!, b: signs[b]! })} text={t("compatText")} cost={cost} next="/hovapp/venus" onPay={async () => {
       const r = await unlock("compat", key);

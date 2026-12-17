@@ -189,3 +189,16 @@ drop policy if exists "own deep readings" on public.app_deep_readings;
 create policy "own deep readings" on public.app_deep_readings for select to authenticated using (user_id = (select auth.uid()));
 drop policy if exists "delete own deep readings" on public.app_deep_readings;
 create policy "delete own deep readings" on public.app_deep_readings for delete to authenticated using (user_id = (select auth.uid()));
+
+-- 7. Refund of a deep reading the AI could not write (hov-deep, service role only).
+create or replace function public.app_deep_refund(p_user uuid, p_n integer, p_ref text)
+returns integer language plpgsql security definer set search_path to 'public', 'pg_temp' as $$
+declare bal integer;
+begin
+  if p_n <= 0 or exists (select 1 from public.app_ledger where user_id = p_user and ref = p_ref) then return null; end if;
+  update public.app_profiles set credits = credits + p_n, updated_at = now() where id = p_user returning credits into bal;
+  insert into public.app_ledger (user_id, delta, balance, reason, ref) values (p_user, p_n, bal, 'refund', p_ref);
+  return bal;
+end $$;
+revoke all on function public.app_deep_refund(uuid, integer, text) from public, anon, authenticated;
+grant execute on function public.app_deep_refund(uuid, integer, text) to service_role;

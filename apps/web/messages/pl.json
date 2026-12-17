@@ -4517,6 +4517,48 @@
         "late": "Kody można użyć w ciągu 14 dni od dołączenia.",
         "off": "Zaproszenia są teraz wyłączone."
       }
+    },
+    "deep": {
+      "kicker": "Głęboki odczyt",
+      "title": "Sięgnij głębiej: Twój osobisty odczyt",
+      "kind": {
+        "matrix": "Matryca przeznaczenia",
+        "compat": "Zgodność",
+        "tarot": "Tarot",
+        "solar": "Powrót Słońca",
+        "scan": "Skan kolorów"
+      },
+      "lead": {
+        "matrix": "Długi odczyt napisany dla Ciebie z Twojej Matrycy: talenty, miłość, pieniądze, cel i jak widać je w Twoim stylu. Zapisany w Twoim profilu.",
+        "compat": "Długi odczyt Was dwojga: przyciąganie, wartości, konflikty i jak każde z Was może ubrać się dla drugiego. Zapisany w Twoim profilu.",
+        "tarot": "Każda karta Twojego rozkładu odczytana dogłębnie, historia, którą razem opowiadają, i rady na najbliższe tygodnie. Zapisany w Twoim profilu.",
+        "solar": "Tematy Twojego roku od tych urodzin: miłość, praca, duch i styl roku. Zapisany w Twoim profilu.",
+        "scan": "Twoja paleta wyjaśniona, co nosić, a czego unikać, tkaniny, metale, makijaż i kapsuła 12 rzeczy. Zapisany w Twoim profilu."
+      },
+      "go": "Napisz · {cost} Venus Point",
+      "goFree": "Napisz mój odczyt",
+      "writing": "Piszę…",
+      "wait": "Odczyt zajmuje około pół minuty: nie zamykaj strony.",
+      "premium": "Premium",
+      "join": "Załóż konto",
+      "balance": "Twoje Venus Point: {n}",
+      "pdf": "Zapisz jako PDF",
+      "saved": "W Twoim profilu",
+      "shelf": "Moje głębokie odczyty",
+      "del": "Usuń",
+      "delQ": "Usunąć ten odczyt?",
+      "get": "Doładuj Venus Point",
+      "err": {
+        "credits": "Potrzeba {cost} Venus Point, masz {n}.",
+        "premium": "Ten odczyt jest tylko dla Premium.",
+        "limit": "Dziś napisano już wiele odczytów: spróbuj jutro.",
+        "off": "Odczyty są teraz wstrzymane.",
+        "ai": "Nie udało się napisać odczytu: Venus Point zostały zwrócone. Spróbuj za chwilę.",
+        "closed": "Teraz niedostępne.",
+        "auth": "Zaloguj się ponownie.",
+        "join": "Otwórz aplikację raz, aby utworzyć profil.",
+        "net": "Brak połączenia: spróbuj ponownie."
+      }
     }
   },
   "Fitting": {

@@ -4517,6 +4517,48 @@
         "late": "Codes can be used in the first 14 days after joining.",
         "off": "Invites are not active right now."
       }
+    },
+    "deep": {
+      "kicker": "Deep reading",
+      "title": "Go deeper: your personal reading",
+      "kind": {
+        "matrix": "Destiny Matrix",
+        "compat": "Compatibility",
+        "tarot": "Tarot",
+        "solar": "Solar return",
+        "scan": "Colour scan"
+      },
+      "lead": {
+        "matrix": "A long reading written for you from your Matrix: gifts, love, money, purpose and how they show in your style. Saved in your profile.",
+        "compat": "A long reading of the two of you: attraction, values, conflicts and how each can dress for the other. Saved in your profile.",
+        "tarot": "Every card of your spread read in depth, the story they tell together and advice for the coming weeks. Saved in your profile.",
+        "solar": "The themes of your year from this birthday: love, work, spirit and the style of the year. Saved in your profile.",
+        "scan": "Your palette explained, what to wear and avoid, fabrics, metals, make-up and a capsule of 12 pieces. Saved in your profile."
+      },
+      "go": "Write it · {cost} Venus Point",
+      "goFree": "Write my reading",
+      "writing": "Writing…",
+      "wait": "The reading takes about half a minute: don't close the page.",
+      "premium": "Premium",
+      "join": "Create an account",
+      "balance": "Your Venus Point: {n}",
+      "pdf": "Save as PDF",
+      "saved": "In your profile",
+      "shelf": "My deep readings",
+      "del": "Delete",
+      "delQ": "Delete this reading?",
+      "get": "Top up Venus Point",
+      "err": {
+        "credits": "It needs {cost} Venus Point, you have {n}.",
+        "premium": "This reading is only for Premium.",
+        "limit": "You have written many readings today: try again tomorrow.",
+        "off": "Readings are paused right now.",
+        "ai": "The reading could not be written: your Venus Point have been given back. Try again in a moment.",
+        "closed": "Not available right now.",
+        "auth": "Sign in again, please.",
+        "join": "Open the app once to create your profile.",
+        "net": "No connection: try again."
+      }
     }
   },
   "Fitting": {

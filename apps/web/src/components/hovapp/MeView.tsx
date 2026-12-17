@@ -15,6 +15,7 @@ import { AppWallet, type PayInfo, type WalletPlans } from "./AppWallet";
 import { useMyChart } from "./useMyChart";
 import { PassportsBlock } from "./PassportsBlock";
 import { InviteCard } from "./Promo";
+import { DeepShelf } from "./DeepReading";
 import { Badges, WidgetLink } from "./Badges";
 import { SiteLink } from "@/components/hovapp/SiteLink";
 
@@ -89,6 +90,7 @@ export function MeView({ plans, readings, pay, moonSign }: { plans: WalletPlans;
 
       <AppWallet plans={plans} pay={pay} />
       <InviteCard />
+      <DeepShelf />
 
       {/* Readings */}
       <section id="readings" className="scroll-mt-24">
