@@ -34,7 +34,7 @@ export function ModelsExplorer() {
   const shownText = useMemo(() => (list ?? []).filter((m) => (!s || m.id.toLowerCase().includes(s)) && (!f.free || m.free) && (!f.vision || m.vision)), [list, s, f]);
   const shownImg = useMemo(() => (imgs ?? []).filter((m) => (!s || `${m.id} ${m.name} ${m.maker}`.toLowerCase().includes(s)) && (!f.nsfw || m.nsfw) && (!f.i2i || m.i2i) && (f.ip === "all" || m.provider === f.ip)), [imgs, s, f]);
   const copy = (id: string) => { void navigator.clipboard?.writeText(id); setCopied(id); window.setTimeout(() => setCopied(""), 1500); };
-  const chip = (on: boolean, label: string, fn: () => void) => <button type="button" onClick={fn} className={`h-8 shrink-0 rounded-full px-3 text-xs whitespace-nowrap ${on ? "bg-[#B08D57] text-white" : "border border-white/15"}`}>{label}</button>;
+  const chip = (on: boolean, label: string, fn: () => void) => <button type="button" onClick={fn} className={`h-8 shrink-0 rounded-full px-3 text-xs whitespace-nowrap ${on ? "bg-[#B08D57] text-white" : "border border-black/15 dark:border-white/15"}`}>{label}</button>;
 
   return (
     <div className="space-y-4">
@@ -42,45 +42,45 @@ export function ModelsExplorer() {
         {chip(kind === "text", t.text, () => setKind("text"))}
         {chip(kind === "image", t.image, () => setKind("image"))}
       </div>
-      <p className="text-xs text-white/55">{t.help}</p>
+      <p className="text-xs text-black/55 dark:text-white/55">{t.help}</p>
       {kind === "text" && (
         <div className="flex gap-2 overflow-x-auto pb-1">
           {AI_PROVIDERS.map((x) => (
-            <button key={x.k} type="button" onClick={() => loadText(x.k)} className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs whitespace-nowrap ${p === x.k ? "bg-white text-[#1c1424]" : "border border-white/15"}`}>
-              <span className={`h-2 w-2 rounded-full ${prov[x.k]?.ready ? "bg-emerald-400" : "bg-white/25"}`} />{x.name}
+            <button key={x.k} type="button" onClick={() => loadText(x.k)} className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs whitespace-nowrap ${p === x.k ? "bg-[#17151A] text-white dark:bg-white dark:text-[#1c1424]" : "border border-black/15 dark:border-white/15"}`}>
+              <span className={`h-2 w-2 rounded-full ${prov[x.k]?.ready ? "bg-emerald-400" : "bg-black/25 dark:bg-white/25"}`} />{x.name}
             </button>
           ))}
         </div>
       )}
       <div className="flex flex-wrap items-center gap-2">
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.search} className="h-10 min-w-0 flex-1 basis-56 rounded-lg border border-white/15 bg-white/5 px-3 text-sm" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.search} className="h-10 min-w-0 flex-1 basis-56 rounded-lg border border-black/15 dark:border-white/15 bg-black/[0.04] dark:bg-white/5 px-3 text-sm" />
         {kind === "text" ? <>{chip(f.free, t.free, () => setF({ ...f, free: !f.free }))}{chip(f.vision, t.vision, () => setF({ ...f, vision: !f.vision }))}</> : <>
           {chip(f.nsfw, t.only18, () => setF({ ...f, nsfw: !f.nsfw }))}{chip(f.i2i, t.i2i, () => setF({ ...f, i2i: !f.i2i }))}
-          <select value={f.ip} onChange={(e) => setF({ ...f, ip: e.target.value })} className="h-8 rounded-full border border-white/15 bg-[#1c1424] px-2 text-xs">
+          <select value={f.ip} onChange={(e) => setF({ ...f, ip: e.target.value })} className="h-8 rounded-full border border-black/15 dark:border-white/15 bg-white px-2 dark:bg-[#1c1424] text-xs">
             <option value="all">{t.all}</option>{[...new Set((imgs ?? []).map((m) => m.provider))].map((x) => <option key={x} value={x}>{AI_PROVIDERS.find((y) => y.k === x)?.name ?? x}</option>)}
           </select>
         </>}
       </div>
-      {busy && <p className="text-sm text-white/60">{t.loading}</p>}
+      {busy && <p className="text-sm text-black/60 dark:text-white/60">{t.loading}</p>}
       {!busy && (
-        <p className="text-xs text-white/50">{kind === "text" ? shownText.length : shownImg.length} {t.count}{kind === "text" && prov[p] && !prov[p]!.ready ? ` · ${t.nokey}` : ""}</p>
+        <p className="text-xs text-black/50 dark:text-white/50">{kind === "text" ? shownText.length : shownImg.length} {t.count}{kind === "text" && prov[p] && !prov[p]!.ready ? ` · ${t.nokey}` : ""}</p>
       )}
       <ul className="grid gap-2 lg:grid-cols-2">
         {kind === "text" && shownText.slice(0, 400).map((m) => (
-          <li key={m.id} className="flex min-w-0 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2">
+          <li key={m.id} className="flex min-w-0 items-center gap-2 rounded-lg border border-black/10 bg-white dark:border-white/10 dark:bg-white/[0.03] px-3 py-2">
             <ModelChip id={m.id} className="min-w-0 flex-1" />
             {m.free && <span className="shrink-0 rounded bg-emerald-500/20 px-1.5 text-[10px] text-emerald-200">{t.free}</span>}
             {m.vision && <span className="shrink-0 text-xs" title={t.vision}>👁</span>}
-            <button type="button" onClick={() => copy(m.id)} className="h-7 shrink-0 rounded-full border border-white/15 px-2 text-[11px]">{copied === m.id ? t.copied : t.copy}</button>
+            <button type="button" onClick={() => copy(m.id)} className="h-7 shrink-0 rounded-full border border-black/15 dark:border-white/15 px-2 text-[11px]">{copied === m.id ? t.copied : t.copy}</button>
           </li>
         ))}
         {kind === "image" && shownImg.slice(0, 400).map((m) => (
-          <li key={m.id} className="min-w-0 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2">
+          <li key={m.id} className="min-w-0 rounded-lg border border-black/10 bg-white dark:border-white/10 dark:bg-white/[0.03] px-3 py-2">
             <div className="flex min-w-0 items-center gap-2">
               <ModelChip id={m.id} className="min-w-0 flex-1" />
-              <button type="button" onClick={() => copy(m.id)} className="h-7 shrink-0 rounded-full border border-white/15 px-2 text-[11px]">{copied === m.id ? t.copied : t.copy}</button>
+              <button type="button" onClick={() => copy(m.id)} className="h-7 shrink-0 rounded-full border border-black/15 dark:border-white/15 px-2 text-[11px]">{copied === m.id ? t.copied : t.copy}</button>
             </div>
-            <p className="mt-1 flex flex-wrap gap-x-3 text-[11px] text-white/55">
+            <p className="mt-1 flex flex-wrap gap-x-3 text-[11px] text-black/55 dark:text-white/55">
               <span>{m.name}</span>
               {m.price != null && <span>{m.price === 0 ? t.free : `$${m.price.toFixed(4)} ${t.perImg}`}</span>}
               {m.i2i && <span>{t.i2i}</span>}
@@ -90,7 +90,7 @@ export function ModelsExplorer() {
           </li>
         ))}
       </ul>
-      {!busy && (kind === "text" ? list && !shownText.length : imgs && !shownImg.length) && <p className="text-sm text-white/55">{t.none}</p>}
+      {!busy && (kind === "text" ? list && !shownText.length : imgs && !shownImg.length) && <p className="text-sm text-black/55 dark:text-white/55">{t.none}</p>}
     </div>
   );
 }

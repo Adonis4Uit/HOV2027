@@ -10,6 +10,7 @@ import { colourFit, dropScan, garmentColour, getLandmarker, hexRgb, loadImage, s
 import { hex, SEASON_PALETTE, type Season } from "@/lib/season";
 import { markBadge } from "@/lib/app-badges";
 import { askVision, toDataUrl, type VisionGarment } from "@/lib/vision";
+import { ScanRing } from "@/components/tools/ScanRing";
 
 export type PalettePiece = { slug: string; title: string; colour: string | null; price: string; img: string | null };
 
@@ -286,6 +287,8 @@ function Garment({ season, hasScan }: { season: Season; hasScan: boolean }) {
   const [out, setOut] = useState<{ src: string; col: string; score: number; best: string; ai?: VisionGarment; model?: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [shot, setShot] = useState("");
+  const [aiDone, setAiDone] = useState(false);
   const run = useRef(0);
   const go = async (f?: File) => {
     if (!f) return;
@@ -293,13 +296,18 @@ function Garment({ season, hasScan }: { season: Season; hasScan: boolean }) {
     const id = ++run.current;
     try {
       const img = await loadImage(f);
+      setShot(img.src);
       const p = SEASON_PALETTE[season];
-      // First the reading made on the phone (instant), then the AI, which sees the piece and not the background.
+      // The photo goes to the AI at once (it sees the piece and not the background); the ring runs until it answers,
+      // then everything is filled in together. The reading made on the phone is kept only if the AI does not answer.
       const c = garmentColour(img);
-      if (c) setOut({ src: img.src, col: hex(c), ...colourFit(c, p.colors, p.avoid) });
-      else setOut(null);
+      setOut(null);
+      setAiDone(false);
       setBusy(true);
       const r = await askVision<VisionGarment>("garment", toDataUrl(img), locale);
+      if (id !== run.current) return;
+      setAiDone(true);
+      await new Promise((ok) => window.setTimeout(ok, 650));
       if (id !== run.current) return;
       setBusy(false);
       if (r.ok && r.data.is_garment && r.data.colors?.length) {
@@ -308,16 +316,16 @@ function Garment({ season, hasScan }: { season: Season; hasScan: boolean }) {
         const score = Math.round(fits.reduce((a, y) => a + y.f.score * (y.x.share || 1 / fits.length), 0));
         setOut({ src: img.src, col: r.data.colors[0]!.hex, score, best: fits[0]!.f.best, ai: r.data, model: r.model });
       } else if (r.ok && !r.data.is_garment) {
-        setOut(null);
         setErr(t("garment.notGarment"));
         return;
-      } else if (!c) return setErr(t("garment.fail"));
+      } else if (c) setOut({ src: img.src, col: hex(c), ...colourFit(c, p.colors, p.avoid) });
+      else return setErr(t("garment.fail"));
       markBadge("garment");
     } catch { setBusy(false); setErr(t("garment.fail")); }
   };
   const verdict = out ? (out.score >= 70 ? "yes" : out.score >= 45 ? "maybe" : "no") : null;
   const ai = out?.ai;
-  const facts = ai ? ([["type", ai.type], ["material", ai.material], ["pattern", ai.pattern], ["style", ai.style], ["era", ai.era], ["fit", ai.fit]] as const).filter(([, v]) => !!v) : [];
+  const facts = ai ? ([["material", ai.material], ["pattern", ai.pattern], ["style", ai.style], ["era", ai.era], ["fit", ai.fit]] as const).filter(([, v]) => !!v) : [];
   return (
     <section className={card}>
       <p className={kicker}>{t("garment.title")}</p>
@@ -326,22 +334,19 @@ function Garment({ season, hasScan }: { season: Season; hasScan: boolean }) {
         <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => void go(e.target.files?.[0])} />
         {t("garment.pick")}
       </label>
-      {busy && <p className="mt-3 flex items-center gap-2 text-sm text-[color:var(--app-glow)]"><span className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden />{t("garment.aiBusy")}</p>}
-      {err && <p className="mt-3 text-sm text-[#ffb3b3]">{err}</p>}
-      {out && verdict && (
-        <div className="mt-5 grid grid-cols-[96px_1fr] gap-4">
-          <img src={out.src} alt="" className="aspect-[3/4] w-24 rounded-2xl object-cover" />
-          <div className="min-w-0">
-            <p className={cn("font-display text-2xl leading-tight", verdict === "yes" ? "text-[#9be3b0]" : verdict === "maybe" ? "text-[color:var(--app-glow)]" : "text-[#ffb3b3]")}>{t(`garment.${verdict}`)}</p>
-            <p className="mt-1 font-mono text-xs">{out.score}/100</p>
-            <p className="mt-3 flex flex-wrap items-center gap-2 text-xs">{sw(out.col)} {t("garment.its")} · {sw(out.best)} {t("garment.closest")}</p>
-            <p className="mt-2 text-xs text-[color:var(--app-ink)]/65">{t(`garment.${verdict}Tip`)}</p>
-          </div>
+      {busy && shot && (
+        <div className="relative mx-auto mt-4 aspect-[3/4] w-full max-w-[15rem] overflow-hidden rounded-2xl border border-[color:var(--app-gold)]/40">
+          <img src={shot} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <span className="absolute inset-0 [background-image:linear-gradient(rgba(231,201,142,0.16)_1px,transparent_1px),linear-gradient(90deg,rgba(231,201,142,0.16)_1px,transparent_1px)] [background-size:20px_20px]" />
+          <span className="hov-scanline absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-[#E7C98E]/60 to-transparent" />
+          <span className="absolute inset-0 flex items-center justify-center bg-black/40 px-3 backdrop-blur-[2px]"><ScanRing key={run.current} done={aiDone} kind="garment" tone="dark" size={112} /></span>
         </div>
       )}
+      {err && <p className="mt-3 text-sm text-[#ffb3b3]">{err}</p>}
       {ai && (
-        <div className="mt-5 space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+        <div className="mt-5 animate-[hov-fade-in_.6s_both] space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
           <p className="text-[10px] tracking-[0.2em] text-[color:var(--app-glow)] uppercase">{t("garment.aiTitle")}</p>
+          {ai.type && <p className="font-display text-2xl leading-tight break-words">{ai.type}</p>}
           {ai.summary && <p className="text-sm leading-relaxed text-[color:var(--app-ink)]/85">{ai.summary}</p>}
           {!!ai.colors?.length && (
             <div className="flex flex-wrap gap-2">
@@ -364,6 +369,17 @@ function Garment({ season, hasScan }: { season: Season; hasScan: boolean }) {
             <div><p className="text-[10px] tracking-[0.15em] uppercase opacity-55">{t("garment.pairs")}</p><ul className="mt-1 list-disc space-y-0.5 ps-4 text-xs">{ai.pairs_with.map((x) => <li key={x}>{x}</li>)}</ul></div>
           )}
           {ai.care && <p className="text-xs text-[color:var(--app-ink)]/70">{t("garment.care")}: {ai.care}</p>}
+        </div>
+      )}
+      {out && verdict && (
+        <div className="mt-5 grid grid-cols-[96px_1fr] gap-4">
+          <img src={out.src} alt="" className="aspect-[3/4] w-24 rounded-2xl object-cover" />
+          <div className="min-w-0">
+            <p className={cn("font-display text-2xl leading-tight", verdict === "yes" ? "text-[#9be3b0]" : verdict === "maybe" ? "text-[color:var(--app-glow)]" : "text-[#ffb3b3]")}>{t(`garment.${verdict}`)}</p>
+            <p className="mt-1 font-mono text-xs">{out.score}/100</p>
+            <p className="mt-3 flex flex-wrap items-center gap-2 text-xs">{sw(out.col)} {t("garment.its")} · {sw(out.best)} {t("garment.closest")}</p>
+            <p className="mt-2 text-xs text-[color:var(--app-ink)]/65">{t(`garment.${verdict}Tip`)}</p>
+          </div>
         </div>
       )}
     </section>

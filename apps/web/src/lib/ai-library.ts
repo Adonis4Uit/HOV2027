@@ -4,6 +4,7 @@
  * and the prompt archive (table ai_prompts, staff only by RLS). Used by AI Venus Mini and AI Venus Studio.
  */
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { vaultExtra } from "@/lib/ai-vault";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 import type { AiImg } from "@/lib/ai-client";
 
@@ -16,7 +17,7 @@ async function fn<T>(body: unknown, ms = 60_000): Promise<T | { ok: false; error
   try {
     const { data } = await supabaseBrowser().auth.getSession();
     const tok = data.session?.access_token;
-    const r = await fetch(`${SUPABASE_URL}/functions/v1/hov-ai`, { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, ...(tok ? { Authorization: `Bearer ${tok}` } : {}) }, body: JSON.stringify(body) });
+    const r = await fetch(`${SUPABASE_URL}/functions/v1/hov-ai`, { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, ...(tok ? { Authorization: `Bearer ${tok}` } : {}) }, body: JSON.stringify({ ...(body as object), ...vaultExtra(body) }) });
     return ((await r.json().catch(() => null)) ?? { ok: false, error: `http${r.status}` }) as T;
   } catch {
     return { ok: false, error: "net" };

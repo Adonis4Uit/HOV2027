@@ -146,6 +146,13 @@ function Switch({ on, set, label, help }: { on: boolean; set: (v: boolean) => vo
   );
 }
 
+/** How the fitting room opens. */
+const OPEN_UI = {
+  en: { label: "Always open on the bare mannequin (woman, photo view)", help: "On: every visit starts from the bare female mannequin in photo view, nothing worn. Off: the last look comes back, in 3D." },
+  it: { label: "Apri sempre sul manichino nudo (donna, vista foto)", help: "Acceso: ogni visita parte dal manichino donna senza abiti, in vista foto. Spento: torna l'ultimo look, in 3D." },
+  pl: { label: "Zawsze otwieraj na pustym manekinie (kobieta, widok foto)", help: "Włączone: każda wizyta zaczyna się od pustego manekina kobiecego w widoku foto. Wyłączone: wraca ostatni look, w 3D." },
+} as const;
+
 export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inApp = false, startTab, eurRate = 4.3, aiPanel }: { aiPanel?: React.ReactNode; fontClass?: string; inApp?: boolean; startTab?: string; eurRate?: number; initial: { brand?: AppBrand; features?: Features; app: HovAppSettings; plans: AppPlans; garments: Garment[]; saved: boolean; providers: AuthProviders; orders: AdminAppOrder[]; members: AdminAppMember[]; testMode: { site: boolean; app: boolean }; myEmail: string; admin: boolean }; savedLabel: string; errorLabel: string }) {
   const locale = useLocale();
   const t = L[locale as Lang] ?? L.en;
@@ -335,6 +342,7 @@ export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inAp
             )}
             <Switch on={app.ownPieces} set={(v) => setApp({ ...app, ownPieces: v })} label={t.own} help={t.ownHelp} />
             <Switch on={app.snapshots} set={(v) => setApp({ ...app, snapshots: v })} label={t.snaps} help={t.snapsHelp} />
+            <Switch on={app.fitOpen !== "last"} set={(v) => setApp({ ...app, fitOpen: v ? "photo" : "last" })} label={OPEN_UI[cl].label} help={OPEN_UI[cl].help} />
             <Switch on={app.photoCloth} set={(v) => setApp({ ...app, photoCloth: v })} label={CLOTH_UI[cl].label} help={CLOTH_UI[cl].help} />
             <Switch on={app.advice} set={(v) => setApp({ ...app, advice: v })} label={ADVICE_UI[cl].label} help={ADVICE_UI[cl].help} />
           </div>

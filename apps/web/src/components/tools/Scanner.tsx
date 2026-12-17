@@ -8,6 +8,7 @@ import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
 import { PALETTES } from "@/lib/style";
 import { askVision, toDataUrl, type VisionGarment } from "@/lib/vision";
+import { ScanRing } from "./ScanRing";
 import { Matches, type ToolProducts } from "./ToolsShared";
 
 type RGB = [number, number, number];
@@ -73,6 +74,9 @@ export function Scanner({ data, names, archetypes }: { data: ToolProducts; names
   const run = useRef(0);
   const [ai, setAi] = useState<{ data: VisionGarment; model: string } | null>(null);
   const [notGarment, setNotGarment] = useState(false);
+  /** The AI has answered (the ring runs to 100%, then the reading opens). */
+  const [aiDone, setAiDone] = useState(false);
+  const [aiMiss, setAiMiss] = useState(false);
   const file = useRef<HTMLInputElement>(null);
   const [src, setSrc] = useState<string | null>(null);
   const [phase, setPhase] = useState<"idle" | "scanning" | "done">("idle");
@@ -86,6 +90,8 @@ export function Scanner({ data, names, archetypes }: { data: ToolProducts; names
     setPhase("scanning");
     setAi(null);
     setNotGarment(false);
+    setAiDone(false);
+    setAiMiss(false);
     const id = ++run.current;
     const img = new Image();
     img.onload = async () => {
@@ -103,13 +109,15 @@ export function Scanner({ data, names, archetypes }: { data: ToolProducts; names
         p = { colors, share, light, sat };
         setAi({ data: r.data, model: r.model });
       } else if (r.ok && !r.data.is_garment) setNotGarment(true);
+      else setAiMiss(true);
       const signs = scoreSigns(p.colors, p.share).slice(0, 3);
-      // Let the scan line run a little even when the reading is instant.
+      setAiDone(true);
+      // The ring closes at 100%, then everything opens together (the scan line runs a little even when the answer is instant).
       window.setTimeout(() => {
         if (id !== run.current) return;
         setRes({ ...p, signs });
         setPhase("done");
-      }, Math.max(0, 2200 - (Date.now() - t0)));
+      }, Math.max(650, 2200 - (Date.now() - t0)));
     };
     img.src = url;
   };
@@ -139,6 +147,7 @@ export function Scanner({ data, names, archetypes }: { data: ToolProducts; names
               <span className="hov-scanline absolute inset-x-0 h-24 bg-gradient-to-b from-transparent via-[#E7C98E]/50 to-transparent" />
               <span className="absolute inset-0 [background-image:linear-gradient(rgba(231,201,142,0.15)_1px,transparent_1px),linear-gradient(90deg,rgba(231,201,142,0.15)_1px,transparent_1px)] [background-size:28px_28px]" />
               <span className="absolute bottom-4 left-4 font-mono text-[10px] tracking-[0.24em] text-[#F3E3BC] uppercase">{t("scanning")}</span>
+              <span className="absolute inset-0 flex items-center justify-center bg-black/35 backdrop-blur-[2px]"><ScanRing key={run.current} done={aiDone} kind="garment" tone="dark" size={148} /></span>
             </>
           )}
           {res && (
@@ -161,17 +170,6 @@ export function Scanner({ data, names, archetypes }: { data: ToolProducts; names
 
           {res && (
             <div className="hov-swap mt-10 space-y-6">
-              <div>
-                <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("palette")} · {mood}</p>
-                <div className="mt-3 flex gap-2">
-                  {res.colors.map((c, i) => (
-                    <span key={i} className="flex flex-col items-center gap-1">
-                      <span className="h-12 w-12 rounded-full ring-1 ring-hairline" style={{ background: hex(c) }} />
-                      <span className="font-mono text-[9px] text-muted">{Math.round(res.share[i]! * 100)}%</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
               {notGarment && <p className="border border-hairline px-4 py-3 text-sm text-muted">{t("notGarment")}</p>}
               {ai && (
                 <div className="border border-hairline p-5">
@@ -191,6 +189,17 @@ export function Scanner({ data, names, archetypes }: { data: ToolProducts; names
                   {ai.data.care && <p className="mt-3 text-[13px] text-muted">{t("care")}: {ai.data.care}</p>}
                 </div>
               )}
+              <div>
+                <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("palette")} · {mood}</p>
+                <div className="mt-3 flex gap-2">
+                  {res.colors.map((c, i) => (
+                    <span key={i} className="flex flex-col items-center gap-1">
+                      <span className="h-12 w-12 rounded-full ring-1 ring-hairline" style={{ background: hex(c) }} />
+                      <span className="font-mono text-[9px] text-muted">{Math.round(res.share[i]! * 100)}%</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
               <div>
                 <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("speaks")}</p>
                 <ol className="mt-3 space-y-2">

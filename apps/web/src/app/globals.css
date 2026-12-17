@@ -1,7 +1,9 @@
 @import "tailwindcss";
 @import "@hov/ui/tokens.css";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Dark = inside [data-theme="dark"], unless a nearer part asks for the light look with [data-hov-light]
+   (AI Venus Studio light skins stay light even when the site is in dark mode). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-hov-light], [data-hov-light] *)));
 
 @theme inline {
   --color-bg: var(--hov-bg);
@@ -18,6 +20,8 @@
 }
 
 :root { --hov-header-h: 68px; }
+[data-hov-light] { --hov-bg: #F4EFE6; --hov-surface: #EBE4D8; --hov-ink: #141113; --hov-muted: #6F665C; --hov-hairline: #D6CCBD; --hov-gold: #A8834F; color-scheme: light; }
+[data-hov-light] [data-theme="dark"] { color-scheme: dark; }
 html { background: var(--hov-bg); color: var(--hov-ink); scroll-padding-top: var(--hov-header-h); }
 html, body { overflow-x: clip; }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }

@@ -12,6 +12,10 @@
 // POST { op: "gallery", q?, fav?, album?, limit? } → images of the table ai_images (older files of Storage too).
 // POST { op: "imgUpdate", id, favorite?, album?, nsfw? } / { op: "imgDelete", id } / { op: "upscale", id|url, factor }
 // POST { op: "saveImage", data, prompt?, model?, parent? } → saves an image edited in the studio (effects) as a new one.
+// Private vault (owners of ai_vault.vault.owners only, with the vault password): { op: "vaultInfo" } → { owner };
+//   vaultCheck, vaultList, vaultAdd (public → private), vaultPublic (private → public), vaultDelete, vaultPass, vaultOwners.
+//   image / upload / saveImage / upscale with { private: true, password } save in the bucket `ai-private` (never public).
+// Studio gate: { op: "gate", password } → { ok } (password of ai_vault.gate; the switch is site_settings ai.studio.gate).
 // Chat extras: system? (persona of the chat), temperature?, maxTokens?, plain? (no tools), task "uncensored".
 // Providers and keys: providers.ts (copy of supabase/functions/_shared/providers.ts). Settings: site_settings key `ai`.
 // Every call is logged in `vision_calls` (kind = task, "image" or "ping"). The agent only READS the shop.
@@ -70,8 +74,34 @@ async function staff(req: Request) {
   if (!data?.user) return null;
   const { data: prof } = await db.from("profiles").select("role, full_name").eq("id", data.user.id).maybeSingle();
   if (!prof || prof.role === "customer") return null;
-  return { id: data.user.id, role: String(prof.role), name: String(prof.full_name ?? "") };
+  return { id: data.user.id, role: String(prof.role), name: String(prof.full_name ?? ""), email: String(data.user.email ?? "").toLowerCase() };
 }
+
+// ——— private vault and studio gate (passwords kept as salt + sha256 in the table ai_vault, service role only) ———
+const hex = async (t: string) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t))), (b) => b.toString(16).padStart(2, "0")).join("");
+type VaultRow = { salt?: string; hash?: string; owners?: string[]; n?: number; at?: number };
+const vrow = async (key: string): Promise<VaultRow> => ((await db.from("ai_vault").select("value").eq("key", key).maybeSingle()).data?.value ?? {}) as VaultRow;
+const vput = (key: string, value: VaultRow) => db.from("ai_vault").upsert({ key, value, updated_at: new Date().toISOString() });
+/** Checks a password; 8 wrong tries in 10 minutes lock that person out for 10 minutes. */
+async function passOk(key: "vault" | "gate", pw: unknown, uid: string): Promise<boolean | "locked"> {
+  const v = await vrow(key);
+  if (!v.hash || !v.salt || typeof pw !== "string" || !pw || pw.length > 200) return false;
+  const fk = `fails:${key}:${uid}`;
+  const f = await vrow(fk);
+  const fresh = f.at && Date.now() - f.at < 600_000;
+  if (fresh && (f.n ?? 0) >= 8) return "locked";
+  const ok = (await hex(`${v.salt}:${pw}`)) === v.hash;
+  if (ok) { if (f.n) await db.from("ai_vault").delete().eq("key", fk); return true; }
+  await vput(fk, { n: (fresh ? f.n ?? 0 : 0) + 1, at: fresh ? f.at : Date.now() });
+  await new Promise((r) => setTimeout(r, 600));
+  return false;
+}
+async function setPass(key: "vault" | "gate", pw: string) {
+  const salt = crypto.randomUUID().replace(/-/g, "");
+  await vput(key, { ...(await vrow(key)), salt, hash: await hex(`${salt}:${pw}`) });
+}
+const isOwner = async (email: string) => !!email && ((await vrow("vault")).owners ?? []).map((x) => String(x).toLowerCase()).includes(email);
+const sign = async (path: string) => (await db.storage.from("ai-private").createSignedUrl(path, 3600)).data?.signedUrl ?? "";
 
 // ——— the agent's tools (read only) ———
 const since = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
@@ -255,6 +285,74 @@ Deno.serve(async (req) => {
   const me = await staff(req);
   if (!me) return json({ ok: false, error: "forbidden" }, 403);
 
+  if (body.op === "gate") {
+    const r = await passOk("gate", body.password, me.id);
+    return json({ ok: r === true, error: r === "locked" ? "locked" : r ? undefined : "password" });
+  }
+  const owner = await isOwner(me.email);
+  if (body.op === "vaultInfo") return json({ ok: true, owner });
+  /** True when the caller owns the vault and sent its password. */
+  const vaultOk = async () => (owner ? (await passOk("vault", body.password, me.id)) === true : false);
+  if (typeof body.op === "string" && body.op.startsWith("vault")) {
+    if (!owner) return json({ ok: false, error: "forbidden" }, 403);
+    const pr = await passOk("vault", body.password, me.id);
+    if (pr !== true) return json({ ok: false, error: pr === "locked" ? "locked" : "password" });
+    if (body.op === "vaultCheck") return json({ ok: true, owners: (await vrow("vault")).owners ?? [] });
+    if (body.op === "vaultPass") {
+      const next = String(body.next ?? "");
+      if (next.length < 6 || next.length > 100) return json({ ok: false, error: "short" });
+      await setPass(body.which === "gate" ? "gate" : "vault", next);
+      return json({ ok: true });
+    }
+    if (body.op === "vaultOwners") {
+      const list = [...new Set([me.email, ...(Array.isArray(body.owners) ? body.owners : []).map((x: unknown) => String(x).trim().toLowerCase()).filter((x: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x))])].slice(0, 10);
+      await vput("vault", { ...(await vrow("vault")), owners: list });
+      return json({ ok: true, owners: list });
+    }
+    if (body.op === "vaultList") {
+      let q = db.from("ai_images").select("id, path, prompt, model, provider, params, width, height, favorite, nsfw, album, kind, source, tags, cost_usd, est_usd, created_at").eq("private", true).order("created_at", { ascending: false }).limit(Math.min(600, Number(body.limit) || 300));
+      if (body.q) q = q.ilike("prompt", `%${String(body.q).replace(/[%_]/g, "").slice(0, 80)}%`);
+      if (body.album) q = q.eq("album", String(body.album));
+      if (body.fav) q = q.eq("favorite", true);
+      const { data } = await q;
+      const rows = data ?? [];
+      const signed = rows.length ? (await db.storage.from("ai-private").createSignedUrls(rows.map((r) => r.path), 3600)).data ?? [] : [];
+      return json({ ok: true, images: rows.map((r, i) => ({ ...r, private: true, at: r.created_at, url: signed[i]?.signedUrl ?? "" })) });
+    }
+    const { data: row } = await db.from("ai_images").select("id, path, private").eq("id", String(body.id ?? "")).maybeSingle();
+    if (!row) return json({ ok: false, error: "notfound" });
+    if (body.op === "vaultUpdate") {
+      const patch: Record<string, unknown> = {};
+      if (typeof body.favorite === "boolean") patch.favorite = body.favorite;
+      if (typeof body.album === "string") patch.album = body.album.slice(0, 60);
+      await db.from("ai_images").update(patch).eq("id", row.id).eq("private", true);
+      return json({ ok: true });
+    }
+    if (body.op === "vaultDelete") {
+      if (!row.private) return json({ ok: false, error: "notprivate" });
+      await db.storage.from("ai-private").remove([row.path]);
+      await db.from("ai_images").delete().eq("id", row.id);
+      return json({ ok: true });
+    }
+    if (body.op === "vaultAdd" || body.op === "vaultPublic") {
+      const toPriv = body.op === "vaultAdd";
+      if (row.private === toPriv) return json({ ok: true });
+      const from = toPriv ? "media" : "ai-private", to = toPriv ? "ai-private" : "media";
+      const dl = await db.storage.from(from).download(row.path);
+      if (dl.error || !dl.data) return json({ ok: false, error: `storage: ${dl.error?.message ?? "download"}` });
+      const name = row.path.split("/").slice(-2).join("/");
+      const path = `${toPriv ? "vault" : "ai"}/${name}`;
+      const up = await db.storage.from(to).upload(path, new Uint8Array(await dl.data.arrayBuffer()), { contentType: dl.data.type || "image/png", upsert: true });
+      if (up.error) return json({ ok: false, error: `storage: ${up.error.message}` });
+      const url = toPriv ? "" : db.storage.from("media").getPublicUrl(path).data.publicUrl;
+      const { error } = await db.from("ai_images").update({ private: toPriv, path, url }).eq("id", row.id);
+      if (error) return json({ ok: false, error: error.message });
+      await db.storage.from(from).remove([row.path]);
+      return json({ ok: true, id: row.id, path, url: toPriv ? await sign(path) : url, private: toPriv });
+    }
+    return json({ ok: false, error: "op" }, 400);
+  }
+
   if (body.op === "providers") {
     return json({
       ok: true,
@@ -330,15 +428,19 @@ Deno.serve(async (req) => {
     }
   }
 
-  const save = async (bytes: Uint8Array, mime: string, row: Record<string, unknown>) => {
+  const save = async (bytes: Uint8Array, mime: string, row: Record<string, unknown>, priv = false) => {
     const ext = mime.includes("jpeg") ? "jpg" : mime.includes("webp") ? "webp" : mime.includes("gif") ? "gif" : "png";
-    const path = `ai/${new Date().toISOString().slice(0, 7)}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
-    const up = await db.storage.from("media").upload(path, bytes, { contentType: mime, upsert: false });
+    const bucket = priv ? "ai-private" : "media";
+    const path = `${priv ? "vault" : "ai"}/${new Date().toISOString().slice(0, 7)}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
+    const up = await db.storage.from(bucket).upload(path, bytes, { contentType: mime, upsert: false });
     if (up.error) throw new Error(`storage: ${up.error.message}`);
-    const url = db.storage.from("media").getPublicUrl(path).data.publicUrl;
-    const { data } = await db.from("ai_images").insert({ path, url, created_by: me.id, ...row }).select("id").maybeSingle();
-    return { id: data?.id ?? null, url, path };
+    const url = priv ? await sign(path) : db.storage.from("media").getPublicUrl(path).data.publicUrl;
+    const { data } = await db.from("ai_images").insert({ path, url: priv ? "" : url, private: priv, created_by: me.id, ...row }).select("id").maybeSingle();
+    return { id: data?.id ?? null, url, path, private: priv };
   };
+  // A private save needs the owner of the vault and its password.
+  const wantPriv = !!body.private;
+  if (wantPriv && ["image", "upload", "saveImage", "upscale"].includes(String(body.op)) && !(await vaultOk())) return json({ ok: false, error: "vault" });
   const num = (v: unknown, lo: number, hi: number) => (v === undefined || v === null || v === "" || !Number.isFinite(Number(v)) ? undefined : Math.max(lo, Math.min(hi, Number(v))));
 
   if (body.op === "arliaiLists") return json({ ok: true, ...(await arliaiLists()) });
@@ -376,7 +478,7 @@ Deno.serve(async (req) => {
         for (const img of imgs) {
           const c = await imageCost(model, img.cost ?? null, SUBS);
           real += c.real ?? 0; if (c.est != null) est = (est ?? 0) + c.est; billing = c.billing;
-          out.push({ seed: img.seed ?? null, ...await save(img.bytes, img.mime, { kind: init ? "edit" : "gen", source: String(body.source ?? "studio").slice(0, 20), cost_usd: c.real, est_usd: c.est, prompt, model, provider: model.split(":")[0], params: { negative: opts.negative, size, steps: opts.steps, cfg: opts.cfg, sampler: opts.sampler, seed: img.seed ?? opts.seed, strength: init ? opts.strength : undefined, img2img: !!init, inpaint: !!mask, clipSkip: opts.clipSkip, flowShift: opts.flowShift, hires: opts.hires, faces: opts.faces || undefined, tiling: opts.tiling || undefined, style: !body.raw && !imgPure && !!cfg.imageStyle }, width: w, height: h, nsfw: !!body.nsfw, album: String(body.album ?? "").slice(0, 60) }) });
+          out.push({ seed: img.seed ?? null, ...await save(img.bytes, img.mime, { kind: init ? "edit" : "gen", source: String(body.source ?? "studio").slice(0, 20), cost_usd: c.real, est_usd: c.est, prompt, model, provider: model.split(":")[0], params: { negative: opts.negative, size, steps: opts.steps, cfg: opts.cfg, sampler: opts.sampler, seed: img.seed ?? opts.seed, strength: init ? opts.strength : undefined, img2img: !!init, inpaint: !!mask, clipSkip: opts.clipSkip, flowShift: opts.flowShift, hires: opts.hires, faces: opts.faces || undefined, tiling: opts.tiling || undefined, style: !body.raw && !imgPure && !!cfg.imageStyle }, width: w, height: h, nsfw: !!body.nsfw, album: String(body.album ?? "").slice(0, 60) }, wantPriv) });
         }
         await log({ who: `u:${me.id}`, user_id: me.id, kind: init ? "image+img" : "image", model, ok: true, ms: Date.now() - t0, cost_usd: real, est_usd: est, billing });
         return json({ ok: true, url: out[0]!.url, path: out[0]!.path, images: out, model, real: imgs[0]!.real, ms: Date.now() - t0, cost: real, est, billing, tried });
@@ -395,12 +497,12 @@ Deno.serve(async (req) => {
     const b = atob(data.split(",")[1]!);
     const bytes = new Uint8Array(b.length);
     for (let i = 0; i < b.length; i++) bytes[i] = b.charCodeAt(i);
-    const saved = await save(bytes, data.slice(5, data.indexOf(";")), { kind: "upload", source: String(body.source ?? "studio").slice(0, 20), prompt: String(body.name ?? "").slice(0, 300), model: "", provider: "upload", params: {}, album: String(body.album ?? "").slice(0, 60), nsfw: !!body.nsfw });
+    const saved = await save(bytes, data.slice(5, data.indexOf(";")), { kind: "upload", source: String(body.source ?? "studio").slice(0, 20), prompt: String(body.name ?? "").slice(0, 300), model: "", provider: "upload", params: {}, album: String(body.album ?? "").slice(0, 60), nsfw: !!body.nsfw }, wantPriv);
     return json({ ok: true, ...saved, images: [saved] });
   }
 
   if (body.op === "gallery") {
-    let q = db.from("ai_images").select("id, url, path, prompt, model, provider, params, width, height, favorite, nsfw, album, kind, source, tags, cost_usd, est_usd, created_at").order("created_at", { ascending: false }).limit(Math.min(500, Number(body.limit) || 200));
+    let q = db.from("ai_images").select("id, url, path, prompt, model, provider, params, width, height, favorite, nsfw, album, kind, source, tags, cost_usd, est_usd, created_at").eq("private", false).order("created_at", { ascending: false }).limit(Math.min(500, Number(body.limit) || 200));
     if (body.fav) q = q.eq("favorite", true);
     if (body.album) q = q.eq("album", String(body.album));
     if (body.kind) q = q.eq("kind", String(body.kind));
@@ -428,7 +530,7 @@ Deno.serve(async (req) => {
     if (typeof body.nsfw === "boolean") patch.nsfw = body.nsfw;
     if (typeof body.album === "string") patch.album = body.album.slice(0, 60);
     if (Array.isArray(body.tags)) patch.tags = body.tags.map((x: unknown) => String(x).slice(0, 40)).slice(0, 20);
-    const { error } = await db.from("ai_images").update(patch).eq("id", String(body.id));
+    const { error } = await db.from("ai_images").update(patch).eq("id", String(body.id)).eq("private", false);
     return json({ ok: !error, error: error?.message });
   }
 
@@ -436,7 +538,8 @@ Deno.serve(async (req) => {
     const path = String(body.path ?? "");
     let p = path;
     if (body.id) {
-      const { data } = await db.from("ai_images").select("path").eq("id", String(body.id)).maybeSingle();
+      const { data } = await db.from("ai_images").select("path, private").eq("id", String(body.id)).maybeSingle();
+      if (data?.private) return json({ ok: false, error: "forbidden" }, 403);
       p = data?.path ?? path;
       await db.from("ai_images").delete().eq("id", String(body.id));
     }
@@ -453,7 +556,10 @@ Deno.serve(async (req) => {
       if (body.id) {
         const { data } = await db.from("ai_images").select("*").eq("id", String(body.id)).maybeSingle();
         parent = data;
-        if (!src && data?.url) src = String(data.url);
+        if (data?.private) {
+          if (!wantPriv) return json({ ok: false, error: "vault" });
+          if (!src) src = await sign(String(data.path));
+        } else if (!src && data?.url) src = String(data.url);
       }
       if (!src && body.url) src = String(body.url);
       if (!src.startsWith("data:")) {
@@ -474,7 +580,7 @@ Deno.serve(async (req) => {
         for (let i = 0; i < b.length; i++) bytes[i] = b.charCodeAt(i);
         mime = src.slice(5, src.indexOf(";")) || "image/png";
       }
-      const saved = await save(bytes, mime, { kind: "edit", source: String(body.source ?? "studio").slice(0, 20), prompt: String(body.prompt ?? parent?.prompt ?? "").slice(0, 3000), model: body.op === "upscale" ? "arliai:upscale" : String(body.model ?? "studio:edit"), provider: body.op === "upscale" ? "arliai" : "studio", params: { ...(parent?.params as object ?? {}), parent: parent?.id ?? body.parent ?? null, [body.op]: body.op === "upscale" ? Number(body.factor) || 2 : String(body.effects ?? "") }, album: String(parent?.album ?? body.album ?? ""), nsfw: !!(parent?.nsfw ?? body.nsfw) });
+      const saved = await save(bytes, mime, { kind: "edit", source: String(body.source ?? "studio").slice(0, 20), prompt: String(body.prompt ?? parent?.prompt ?? "").slice(0, 3000), model: body.op === "upscale" ? "arliai:upscale" : String(body.model ?? "studio:edit"), provider: body.op === "upscale" ? "arliai" : "studio", params: { ...(parent?.params as object ?? {}), parent: parent?.id ?? body.parent ?? null, [body.op]: body.op === "upscale" ? Number(body.factor) || 2 : String(body.effects ?? "") }, album: String(parent?.album ?? body.album ?? ""), nsfw: !!(parent?.nsfw ?? body.nsfw) }, wantPriv);
       await log({ who: `u:${me.id}`, user_id: me.id, kind: body.op, model: body.op === "upscale" ? "arliai:upscale" : "studio", ok: true, ms: Date.now() - t0 });
       return json({ ok: true, ...saved, images: [saved], ms: Date.now() - t0 });
     } catch (e) {

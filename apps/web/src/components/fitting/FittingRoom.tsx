@@ -41,7 +41,7 @@ const write = (k: string, v: unknown) => {
  * open full screen; it wears the house pieces and your own (photographed and cut out in the browser). Every
  * combination is read: the Venus sign and the style it speaks to. Looks can be saved and kept as pictures.
  */
-export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { garments: Garment[]; photos?: { female: string; male: string }; /** Admin › HOV APP › Fitting room. */ config?: { mannequin: MannequinStyle; ownPieces: boolean; snapshots: boolean; scans?: { female?: string; male?: string }; photoCloth?: boolean; /** The counsel of Venus, and looks composed for each sign. */ advice?: boolean; signLooks?: Partial<Record<string, string[]>> } }) {
+export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { garments: Garment[]; photos?: { female: string; male: string }; /** Admin › HOV APP › Fitting room. */ config?: { mannequin: MannequinStyle; ownPieces: boolean; snapshots: boolean; scans?: { female?: string; male?: string }; photoCloth?: boolean; /** "photo" (default): always opens on the bare female mannequin, photo view. "last": the last look, in 3D. */ open?: "photo" | "last"; /** The counsel of Venus, and looks composed for each sign. */ advice?: boolean; signLooks?: Partial<Record<string, string[]>> } }) {
   const cfg = config ?? { mannequin: "couture" as MannequinStyle, ownPieces: true, snapshots: true };
   const t = useTranslations("Fitting");
   const ts = useTranslations("Signs");
@@ -57,7 +57,8 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
   const [motion, setMotion] = useState<FitMotion>("idle");
   const [worn, setWorn] = useState<string[]>([]);
   const [focus, setFocus] = useState<string | null>(null);
-  const [mode, setMode] = useState<"3d" | "photo">("3d");
+  const openPhoto = cfg.open !== "last";
+  const [mode, setMode] = useState<"3d" | "photo">(openPhoto ? "photo" : "3d");
   const [view, setView] = useState(0);
   const [mine, setMine] = useState<Garment[]>([]);
   const [looks, setLooks] = useState<SavedLook[]>([]);
@@ -69,14 +70,18 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
   const [restored, setRestored] = useState(false);
   const all = useMemo(() => [...mine, ...garments], [mine, garments]);
 
-  // The last look, your own pieces and your saved looks come back on the next visit (this browser only).
+  // Your own pieces and your saved looks come back on the next visit (this browser only); the last look only when
+  // the admin chose «last look» as the way the room opens.
   useEffect(() => {
     const m = read<Garment[]>(MINE, []);
     setMine(m);
     setLooks(read<SavedLook[]>(LOOKS, []));
     const s = read<Partial<SavedLook> | null>(KEY, null);
     const known = (x: string) => [...m, ...garments].some((g) => g.slug === x);
-    if (s) {
+    if (openPhoto) {
+      // The house rule: every visit starts from the bare female mannequin, in photo view. Only the finish chosen last time is kept.
+      if (s?.finish && s.finish in FINISHES) setFinish(s.finish);
+    } else if (s) {
       if (s.gender === "male" || s.gender === "female") setGender(s.gender);
       if (s.finish && s.finish in FINISHES) setFinish(s.finish);
       if (s.pose && (POSES as readonly string[]).includes(s.pose)) setPose(s.pose);
@@ -138,6 +143,8 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
   useEffect(() => {
     if (mode !== "photo" || editorial) return;
     setStills(null);
+    // Nothing worn: the photograph of the bare mannequin is shown as it is (no still taken from the 3D figure).
+    if (wear.length === 0) return;
     const id = window.setTimeout(() => { try { setStills(mq.current?.studio() ?? null); } catch { setStills(null); } }, 650);
     return () => window.clearTimeout(id);
   }, [mode, editorial, wear, gender, finish, pose, sculpt]);
@@ -286,7 +293,9 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
                 ))}
               </div>
               {pz.z > 1 && <span className="absolute top-16 right-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur">{Math.round(pz.z * 100)}%</span>}
-              {!editorial && !stills && <span className="absolute inset-0 flex items-center justify-center text-[10px] tracking-[0.24em] text-[#141113]/60 uppercase">{t("studioWait")}</span>}
+              {!editorial && !stills && (wear.length === 0
+                ? <Image src={photos[gender]} alt={t("studioPhoto")} fill sizes="(min-width: 1024px) 50vw, 100vw" priority className="object-contain" />
+                : <span className="absolute inset-0 flex items-center justify-center text-[10px] tracking-[0.24em] text-[#141113]/60 uppercase">{t("studioWait")}</span>)}
               {hasEditorial && (
                 <div className="absolute top-16 left-3 inline-flex rounded-full bg-black/45 p-1 text-[9px] tracking-[0.16em] uppercase backdrop-blur" role="group">
                   {(["studio", "editorial"] as const).map((k) => (

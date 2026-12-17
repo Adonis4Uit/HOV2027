@@ -23,3 +23,8 @@ done and what comes next) before touching anything.
    pages, oracle, decks, categories, payment marks).
 10. Before pushing: `pnpm build` in `apps/web` must pass (typecheck included). Pushing to `main`
     deploys automatically to Hostinger in ~1.5 min.
+11. **Higgsfield credits: always the cheap models.** Graphics, icons, banners, animations and video are made with the
+    economical models (images `nano_banana_2`, video `kling3_0` standard, 5 s, no audio). A more advanced or more
+    expensive model (or many credits for one thing) is used only after proposing it to the owner and getting a yes
+    (say what, why and how many credits). The same rule holds for the HOV APP and for every other repository of the
+    owner (ADOStudio AI, NOVAdonis).

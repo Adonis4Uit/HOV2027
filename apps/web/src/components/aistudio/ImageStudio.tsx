@@ -10,6 +10,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { aiImage, aiImgModels, aiSaveImage, aiUpscale, askAi, photoData, type AiImg, type ImgModel } from "@/lib/ai-client";
 import { libUpdate, libUpload, pickMedia, pickPrompt, promptQuick } from "@/lib/ai-library";
+import { vaultOn } from "@/lib/ai-vault";
+import { MakePrivate, PrivateNote, PrivateToggle } from "./Vault";
 import { AI_IMAGE_SIZES, modeOf, type AiMode, type AiSettings } from "@/lib/ai-settings";
 import { BillLegend, BillTag, ProviderFilter, provName } from "./BillTag";
 import { ModelChip } from "./ModelChip";
@@ -105,7 +107,7 @@ export function ImageStudio({ ai, seed, refUrl }: { ai: AiSettings; seed?: strin
     const each = r.images.length || 1;
     const add: Out[] = r.images.map((x) => ({ ...x, model: r.model, ms: r.ms, prompt: full, cost: r.cost != null ? r.cost / each : null, est: r.est != null ? r.est / each : null, billing: r.billing }));
     setOut((o) => [...add, ...o].slice(0, 60));
-    void promptQuick({ prompt: prompt.trim(), negative: neg, kind: "image", model: r.model, params: { size, n, steps, cfg, seed: seedV, style, strength: ref ? strength : undefined, mode }, refs: ref?.url ? [{ url: ref.url }] : [], results: add.map((x) => ({ id: x.id, url: x.url })), source: "images" }).catch(() => null);
+    if (!vaultOn()) void promptQuick({ prompt: prompt.trim(), negative: neg, kind: "image", model: r.model, params: { size, n, steps, cfg, seed: seedV, style, strength: ref ? strength : undefined, mode }, refs: ref?.url ? [{ url: ref.url }] : [], results: add.map((x) => ({ id: x.id, url: x.url })), source: "images" }).catch(() => null);
   };
   const improve = async () => {
     if (!prompt.trim()) return;
@@ -209,6 +211,8 @@ export function ImageStudio({ ai, seed, refUrl }: { ai: AiSettings; seed?: strin
           </span>
           <span className="min-w-0 flex-1 basis-40 text-[10px] leading-snug opacity-60">{t.modeH}</span>
         </div>
+        <div className="flex flex-wrap items-center gap-2"><PrivateToggle /></div>
+        <PrivateNote />
         <button type="button" onClick={() => void go()} disabled={busy || !prompt.trim()} className="h-12 w-full rounded-xl bg-[linear-gradient(135deg,#B08D57,#6B4E7A)] text-sm font-medium text-white disabled:opacity-50">{busy ? t.busy : `✦ ${t.go}`}</button>
         {err && <p className="text-xs break-words text-red-600 dark:text-red-300">{err}</p>}
         {note && <p className="text-xs text-emerald-600 dark:text-emerald-300">{note}</p>}

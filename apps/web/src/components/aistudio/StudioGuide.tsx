@@ -42,9 +42,9 @@ export function StudioGuide() {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       {g.map((s) => (
-        <section key={s.h} className="min-w-0 rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
-          <h3 className="font-display text-xl text-[#E8D4A8]">{s.h}</h3>
-          {s.p.map((x, i) => <p key={i} className="mt-2 text-sm leading-relaxed break-words text-white/75">{x}</p>)}
+        <section key={s.h} className="min-w-0 rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-white/[0.03] p-4 sm:p-5">
+          <h3 className="font-display text-xl text-[#8a6a35] dark:text-[#E8D4A8]">{s.h}</h3>
+          {s.p.map((x, i) => <p key={i} className="mt-2 text-sm leading-relaxed break-words text-black/75 dark:text-white/75">{x}</p>)}
         </section>
       ))}
     </div>

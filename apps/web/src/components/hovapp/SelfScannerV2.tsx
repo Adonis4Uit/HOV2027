@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { analyse, getLandmarker, meshEdges, pushScan, samplePoints, skinBox, withAi, type Box, type FaceScan, type Pt } from "@/lib/face-scan";
 import { askVision, toDataUrl, type VisionFace } from "@/lib/vision";
+import { ScanRing } from "@/components/tools/ScanRing";
 import { signsForColor } from "@/lib/look";
 import { SEASON_PALETTE } from "@/lib/season";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -38,6 +39,8 @@ export function SelfScannerV2(_props: { cost?: number }) {
   /** AI check of the colours: idle | busy | done (used) | weak (answer too unsure, phone kept) | off (no AI). */
   const [aiState, setAiState] = useState<"idle" | "busy" | "done" | "weak" | "off">("idle");
   const aiRun = useRef(0);
+  /** The AI reading of the photo, asked while the scan animation runs. */
+  const aiJob = useRef<{ id: number; at: number; p: ReturnType<typeof askVision<VisionFace>> } | null>(null);
   const tl = useTranslations("HovApp.self");
   const ts = useTranslations("Signs");
   const { user } = useAuth();
@@ -256,6 +259,9 @@ export function SelfScannerV2(_props: { cost?: number }) {
   /** The scan animation on the overlay: search sweep, face map, light, reading points, measures, season. */
   const animate = (lm: Pt[] | null, box: Box | null) => {
     cancelAnimationFrame(anim.current);
+    // The photo goes to the AI now, so that its reading is ready when the animation ends.
+    if (photo.current) { aiJob.current = { id: ++aiRun.current, at: Date.now(), p: askVision<VisionFace>("face", toDataUrl(photo.current, 900), locale) }; setAiState("busy"); }
+    else aiJob.current = null;
     const o = over.current;
     const g = o?.getContext("2d");
     if (!o || !g) return finish();
@@ -413,12 +419,12 @@ export function SelfScannerV2(_props: { cost?: number }) {
     writeScan("hov.app.self2", owner, { ...out, step: 0 });
     writeScan("hov.app.self", owner, out.reading);
     setLast({ ...out, step: 0 });
-    // Then the AI looks at the same photo and, if it is sure enough, corrects the colours (and the season).
-    const id = ++aiRun.current;
-    const c = photo.current;
-    if (!c) { pushScan(out); setAiState("off"); return; }
-    setAiState("busy");
-    void askVision<VisionFace>("face", toDataUrl(c, 900), locale).then((r) => {
+    // The AI was sent the same photo when the scan started (see animate): its answer, if sure enough, corrects the colours
+    // (and the season). When it is already here the first result shown is the corrected one.
+    const job = aiJob.current;
+    if (!job || !photo.current) { pushScan(out); setAiState("off"); return; }
+    const id = job.id;
+    void job.p.then((r) => {
       if (id !== aiRun.current) return;
       if (!r.ok) { pushScan(out); setAiState("off"); return; }
       if (!r.data.face_found || (r.data.confidence ?? 0) < r.minConf) { pushScan(out); setAiState("weak"); return; }
@@ -441,7 +447,7 @@ export function SelfScannerV2(_props: { cost?: number }) {
     const { error } = await supabaseBrowser().from("app_saves").insert({ user_id: user.id, kind: "selfscan", title: t(`nuance.${res.reading.season}.${res.nuance}.name`), data: { ...res.reading, scan2: { nuance: res.nuance, shape: res.shape, gauges: res.gauges, lips: res.lips, brows: res.brows, names: res.names } } });
     setSaved(!error);
   };
-  const again = () => { aiRun.current++; setAiState("idle"); setRes(null); setStage("intro"); setStep(0); setCard(""); };
+  const again = () => { aiRun.current++; aiJob.current = null; setAiState("idle"); setRes(null); setStage("intro"); setStep(0); setCard(""); };
 
   const pal = res ? SEASON_PALETTE[res.reading.season] : null;
   const mine = pal && venus ? pal.colors.filter((c) => signsForColor(c).includes(venus)).slice(0, 4) : [];
@@ -642,9 +648,10 @@ export function SelfScannerV2(_props: { cost?: number }) {
             <p className="shrink-0 text-[10px] tracking-[0.18em] text-[color:var(--app-ink)]/50 uppercase">{t("stepOf", { n: step + 1, total: SCREENS.length })}</p>
           </div>
           {aiState === "busy" && (
-            <p className="mx-5 mt-3 flex items-center gap-2 rounded-xl border border-[color:var(--app-gold)]/30 px-3 py-2 text-xs text-[color:var(--app-glow)]">
-              <span className="inline-block h-3.5 w-3.5 shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden />{t("ai.busy")}
-            </p>
+            <div className="mx-5 mt-3 rounded-xl border border-[color:var(--app-gold)]/30 px-3 py-2.5">
+              <ScanRing done={false} kind="face" tone="dark" size={52} since={aiJob.current?.at} expect={14_000} />
+              <p className="mt-1.5 text-[11px] leading-snug text-[color:var(--app-ink)]/60">{t("ai.busy")}</p>
+            </div>
           )}
           {aiState === "done" && res.ai && (
             <details className="mx-5 mt-3 rounded-xl border border-[color:var(--app-gold)]/30 px-3 py-2 text-xs">

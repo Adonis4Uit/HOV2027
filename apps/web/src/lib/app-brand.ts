@@ -115,7 +115,12 @@ export type AppBrand = {
   stars: number;
   /** Opening screen of the app and name/icon of the installed web app (lib/opening.ts). */
   opening: Opening;
+  /** The call to the site inside the app: a small banner in Me, a band at the end of Today, the link in Me. */
+  site: AppSiteLink;
 };
+/** Empty texts = the default words (SiteBanner.tsx). `url` empty = the home page of the site. */
+export type AppSiteLink = { profile: boolean; home: boolean; link: boolean; label: L3; title: L3; text: L3; url: string; img: string };
+export const APP_SITE_DEFAULT: AppSiteLink = { profile: true, home: true, link: true, label: { ...EMPTY }, title: { ...EMPTY }, text: { ...EMPTY }, url: "", img: "" };
 
 export const APP_TABS_DEFAULT: AppTab[] = APP_TAB_KEYS.map((key) => ({ key, on: true, label: { ...EMPTY }, icon: "", img: "" }));
 export const APP_HOME_DEFAULT: AppHomeBlock[] = APP_HOME_KEYS.map((key) => ({ key, on: true }));
@@ -123,7 +128,7 @@ export const APP_BRAND_DEFAULT: AppBrand = {
   design: "maison", display: "", body: "", dock: "", bg: "", header: "", icons: "", radius: null, labels: null, mat: "",
   name: { ...EMPTY }, sub: { ...EMPTY }, title: { ...EMPTY }, icon: "",
   colors: { accent: "", glow: "", ink: "", bg: "", panel: "" },
-  tabs: APP_TABS_DEFAULT, home: APP_HOME_DEFAULT, premium: true, stars: 1, opening: APP_OPENING_DEFAULT,
+  tabs: APP_TABS_DEFAULT, home: APP_HOME_DEFAULT, premium: true, stars: 1, opening: APP_OPENING_DEFAULT, site: APP_SITE_DEFAULT,
 };
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
@@ -167,6 +172,11 @@ export function normalizeAppBrand(v: unknown): AppBrand {
     colors: { accent: col("accent"), glow: col("glow"), ink: col("ink"), bg: col("bg"), panel: col("panel") },
     tabs, home, premium: o.premium !== false, stars: Number.isFinite(stars) ? Math.max(0, Math.min(2, stars)) : 1,
     opening: normalizeOpening(o.opening, APP_OPENING_DEFAULT),
+    site: (() => {
+      const x = (o.site ?? {}) as Record<string, unknown>;
+      const long = (v: unknown): L3 => { const y = (v ?? {}) as Record<string, unknown>; const z = (q: unknown) => (typeof q === "string" ? q.slice(0, 200) : ""); return { pl: z(y.pl), en: z(y.en), it: z(y.it) }; };
+      return { profile: x.profile !== false, home: x.home !== false, link: x.link !== false, label: l3(x.label), title: l3(x.title), text: long(x.text), url: url(x.url), img: url(x.img) };
+    })(),
   };
 }
 

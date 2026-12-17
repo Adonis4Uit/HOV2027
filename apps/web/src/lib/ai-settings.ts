@@ -33,7 +33,14 @@ export type AiSettings = {
   brain: AiBrain;
   /** Services switched off (no subscription or credits left): their models are skipped everywhere until switched on. */
   off: string[];
+  /** AI Venus Studio itself: its look and the password asked at the entrance. */
+  studio: AiStudioLook;
 };
+/** Skins of AI Venus Studio: ivory (light), duo (plum side bar, light pages), night (the first dark look). */
+export const STUDIO_SKINS = ["ivory", "duo", "night"] as const;
+export type StudioSkin = (typeof STUDIO_SKINS)[number];
+export type AiStudioLook = { skin: StudioSkin; /** Ask the Studio password at the entrance (once per browser session). */ gate: boolean };
+export const AI_STUDIO_DEFAULT: AiStudioLook = { skin: "ivory", gate: true };
 /** Places where an AI answers inside the dashboards and the app. */
 export const AI_PLACES = ["chat", "text", "image", "vision", "quick", "uncensored"] as const;
 export type AiPlace = (typeof AI_PLACES)[number];
@@ -97,6 +104,7 @@ export const AI_DEFAULT: AiSettings = {
   subs: [{ p: "nano", plan: "Pro", usd: 12, on: true }, { p: "arliai", plan: "Core", usd: 15, on: true }],
   brain: AI_BRAIN_DEFAULT,
   off: [],
+  studio: AI_STUDIO_DEFAULT,
   tools: { stats: true, orders: true, products: true, catalog: true, members: true, readings: true, app: true, ai: true, wiki: true },
 };
 
@@ -159,6 +167,7 @@ export function normalizeAi(v: unknown): AiSettings {
       : AI_DEFAULT.subs,
     brain: normalizeBrain(o.brain),
     off: Array.isArray(o.off) ? [...new Set((o.off as unknown[]).map((x) => String(x).slice(0, 30)))].slice(0, 40) : [],
+    studio: { skin: (STUDIO_SKINS as readonly string[]).includes(String(o.studio?.skin)) ? (o.studio!.skin as StudioSkin) : AI_STUDIO_DEFAULT.skin, gate: o.studio?.gate !== false },
   };
 }
 

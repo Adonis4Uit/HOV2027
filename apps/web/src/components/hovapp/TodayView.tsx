@@ -1,4 +1,5 @@
 "use client";
+import { SiteBanner } from "./SiteBanner";
 import { useFormatter, useTranslations } from "next-intl";
 import { Fragment, useEffect, useState } from "react";
 import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
@@ -196,6 +197,7 @@ export function TodayView({ sky }: { sky: TodaySky }) {
     <div className="space-y-6">
       {brand.home.filter((b) => b.on).map((b) => <Fragment key={b.key}>{blocks[b.key]}</Fragment>)}
       <TodayExtras sky={sky} />
+      <SiteBanner place="home" />
     </div>
   );
 }

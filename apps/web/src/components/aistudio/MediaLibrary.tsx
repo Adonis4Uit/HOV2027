@@ -9,6 +9,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { aiImgDelete, aiUpscale, photoData } from "@/lib/ai-client";
+import { MakePrivate } from "./Vault";
 import { libList, libUpdate, libUpload, PICK_EVENT, promptQuick, type LibImg, type PickOpts } from "@/lib/ai-library";
 import { ModelChip } from "./ModelChip";
 
@@ -160,6 +161,7 @@ function Detail({ img, onClose, onPatch, onDelete, onAdd, onReuse, onRef }: { im
               <button type="button" disabled={busy} onClick={async () => { setBusy(true); const r = await aiUpscale(img.id, img.url, 2); setBusy(false); if (r.ok) onAdd({ ...r.images[0]!, kind: "edit", at: new Date().toISOString() }); else setMsg(r.error); }} className="h-9 rounded-full border border-black/10 px-3 disabled:opacity-50 dark:border-white/15">{busy ? "…" : `⤢ ${t.up}`}</button>
               <button type="button" onClick={() => { void navigator.clipboard?.writeText(img.url); setMsg("✓"); }} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">⧉ {t.copy}</button>
               <a href={img.url} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center rounded-full border border-black/10 px-3 dark:border-white/15">↗ {t.open}</a>
+              <MakePrivate id={img.id} onDone={onDelete} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#8a2b4b]/40 px-3 text-[#8a2b4b] disabled:opacity-50 dark:text-[#f0b6c8]" />
               <button type="button" onClick={async () => { if (!window.confirm(t.delAsk)) return; await aiImgDelete(img.id, img.path); onDelete(); }} className="h-9 rounded-full border border-red-500/40 px-3 text-red-600 dark:text-red-300">{t.del}</button>
             </div>
             {msg && <p className="text-xs break-words opacity-75">{msg}</p>}

@@ -1,4 +1,5 @@
 "use client";
+import { SiteBanner } from "./SiteBanner";
 import { TestReturn } from "@/components/admin/TestReturn";
 import { AppInstall } from "./AppInstall";
 import { useLocale, useTranslations } from "next-intl";
@@ -33,6 +34,7 @@ export function MeView({ plans, readings, pay, moonSign }: { plans: WalletPlans;
   return (
     <div className="space-y-8">
       <TestReturn variant="card" app />
+      <SiteBanner place="profile" />
       <AppInstall />
       <section className="rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,rgb(var(--app-tint)/.4),rgb(var(--app-deep)/.7))] p-6">
         <div className="flex items-center gap-4">
@@ -131,7 +133,7 @@ export function MeView({ plans, readings, pay, moonSign }: { plans: WalletPlans;
             <button key={l} type="button" onClick={() => router.replace(path, { locale: l })} className={cn("h-10 w-12 rounded-full border text-[11px] uppercase", l === locale ? "border-[color:var(--app-gold)] text-[color:var(--app-glow)]" : "border-white/15 text-[color:var(--app-ink)]/60")}>{l}</button>
           ))}
         </div>
-        <Link href="/" className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 px-4 text-[10px] tracking-[0.2em] uppercase">{t("boutique")} ↗</Link>
+        <SiteBanner place="link" />
       </section>
     </div>
   );

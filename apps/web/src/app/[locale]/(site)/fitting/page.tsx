@@ -32,7 +32,7 @@ export default async function FittingPage({ params }: { params: Promise<{ locale
         <p className="hov-rise mt-6 max-w-xl text-[16px] leading-relaxed text-muted [animation-delay:260ms]">{t("lead")}</p>
       </header>
       <div className="mt-12 md:mt-16">
-        <FittingRoom garments={garments} config={{ mannequin: hovApp.mannequin, ownPieces: hovApp.ownPieces, snapshots: hovApp.snapshots, photoCloth: hovApp.photoCloth, advice: hovApp.advice, signLooks: hovApp.signLooks, scans: hovApp.scan ? { female: hovApp.scanFemale, male: hovApp.scanMale } : undefined }} />
+        <FittingRoom garments={garments} config={{ mannequin: hovApp.mannequin, ownPieces: hovApp.ownPieces, snapshots: hovApp.snapshots, photoCloth: hovApp.photoCloth, open: hovApp.fitOpen, advice: hovApp.advice, signLooks: hovApp.signLooks, scans: hovApp.scan ? { female: hovApp.scanFemale, male: hovApp.scanMale } : undefined }} />
       </div>
     </div>
   );

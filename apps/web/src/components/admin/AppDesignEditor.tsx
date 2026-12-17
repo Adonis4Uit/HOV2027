@@ -8,7 +8,7 @@ import { TabIcon, type TabSet } from "@/components/icons/TabIcons";
 import { useRouter } from "@/i18n/navigation";
 import { setSetting } from "@/lib/actions/admin";
 import {
-  APP_BGS, APP_BRAND_DEFAULT, APP_DESIGNS, APP_DOCKS, APP_FONTS_BODY, APP_FONTS_DISPLAY, APP_HEADERS, APP_HOME_DEFAULT, APP_HOME_LABEL, APP_ICON_SETS, APP_TAB_ICON, APP_TAB_SETKEY, APP_TABS_DEFAULT,
+  APP_BGS, APP_BRAND_DEFAULT, APP_SITE_DEFAULT, APP_DESIGNS, APP_DOCKS, APP_FONTS_BODY, APP_FONTS_DISPLAY, APP_HEADERS, APP_HOME_DEFAULT, APP_HOME_LABEL, APP_ICON_SETS, APP_TAB_ICON, APP_TAB_SETKEY, APP_TABS_DEFAULT,
   DESIGNS, FONT_CSS, FONT_LABEL, resolveLook, type AppBrand, type AppDesign, type AppTab, type L3,
 } from "@/lib/app-brand";
 import { APP_MATS, APP_SKINS, SKIN_SWATCH, type AppSkin } from "@/lib/app-skins";
@@ -89,6 +89,13 @@ const move = <X,>(a: X[], i: number, j: number) => {
 };
 
 /** Admin › HOV APP › Design (also inside the app at /hovapp/admin): skins of the app, brand, colours, menu, Today. */
+/** Texts of the card «Link to the site» (the call to houseofvenus.pl inside the app). */
+const SITE_T = {
+  en: { title: "Link to the site", help: "The app stays apart from the site: these are the only calls to it. Empty texts use the default words («The House of Venus Site»).", profile: "Small banner at the top of Me", home: "Band at the end of Today", link: "Link next to the languages (Me)", label: "Small label / link name", big: "Title of the band", text: "Short text", url: "Address (empty = home page of the site)", img: "Picture (address; empty = none)" },
+  it: { title: "Collegamento al sito", help: "L'app resta separata dal sito: questi sono gli unici richiami. I testi vuoti usano le parole predefinite («The House of Venus Site»).", profile: "Piccolo banner in cima a Io", home: "Fascia in fondo a Oggi", link: "Link accanto alle lingue (Io)", label: "Etichetta piccola / nome del link", big: "Titolo della fascia", text: "Testo breve", url: "Indirizzo (vuoto = home del sito)", img: "Immagine (indirizzo; vuoto = nessuna)" },
+  pl: { title: "Link do strony", help: "Aplikacja jest oddzielona od strony: to jedyne odwołania do niej. Puste teksty używają domyślnych słów («The House of Venus Site»).", profile: "Mały baner na górze Ja", home: "Pas na końcu Dziś", link: "Link obok języków (Ja)", label: "Mała etykieta / nazwa linku", big: "Tytuł pasa", text: "Krótki tekst", url: "Adres (puste = strona główna)", img: "Obraz (adres; puste = brak)" },
+};
+
 export function AppDesignEditor({ initial, defaultSkin, inApp = false, fontClass, skinNames, onPalette }: { initial: AppBrand; defaultSkin: string; inApp?: boolean; fontClass?: string; skinNames?: Record<string, string>; onPalette?: (k: AppSkin) => void }) {
   const locale = useLocale();
   const L = (LANGS.includes(locale as Loc) ? locale : "en") as Loc;
@@ -303,6 +310,28 @@ export function AppDesignEditor({ initial, defaultSkin, inApp = false, fontClass
             ))}
           </ul>
           <button type="button" onClick={() => set({ home: APP_HOME_DEFAULT.map((x) => ({ ...x })) })} className={cn(btnGhost, "mt-4")}>{t.reset}</button>
+        </Card>
+
+        <Card title={SITE_T[L].title}>
+          <p className="mb-4 text-xs text-black/55 dark:text-white/55">{SITE_T[L].help}</p>
+          <div className="grid gap-2 sm:grid-cols-3">
+            {(["profile", "home", "link"] as const).map((k) => (
+              <label key={k} className="flex min-w-0 items-center gap-2 text-sm"><input type="checkbox" checked={b.site[k]} onChange={(e) => set({ site: { ...b.site, [k]: e.target.checked } })} className="h-4 w-4 shrink-0 accent-[#B08D57]" /><span className="min-w-0 break-words">{SITE_T[L][k]}</span></label>
+            ))}
+          </div>
+          <div className="mt-4 space-y-4">
+            {l3(SITE_T[L].label, b.site.label, (v) => set({ site: { ...b.site, label: v } }))}
+            {l3(SITE_T[L].big, b.site.title, (v) => set({ site: { ...b.site, title: v } }))}
+            <div>
+              <span className={labelClass}>{SITE_T[L].text}</span>
+              <div className="grid gap-2 sm:grid-cols-3">
+                {LANGS.map((l) => <textarea key={l} rows={2} maxLength={200} value={b.site.text[l]} placeholder={`${l.toUpperCase()} · ${t.empty}`} onChange={(e) => set({ site: { ...b.site, text: { ...b.site.text, [l]: e.target.value } } })} className={inputClass + " h-auto py-2"} />)}
+              </div>
+            </div>
+            <label className="block"><span className={labelClass}>{SITE_T[L].url}</span><input value={b.site.url} placeholder="https://houseofvenus.pl" onChange={(e) => set({ site: { ...b.site, url: e.target.value.trim() } })} className={inputClass} /></label>
+            <label className="block"><span className={labelClass}>{SITE_T[L].img}</span><input value={b.site.img} placeholder="https://… / /…" onChange={(e) => set({ site: { ...b.site, img: e.target.value.trim() } })} className={inputClass} /></label>
+          </div>
+          <button type="button" onClick={() => set({ site: { ...APP_SITE_DEFAULT, label: { ...APP_SITE_DEFAULT.label }, title: { ...APP_SITE_DEFAULT.title }, text: { ...APP_SITE_DEFAULT.text } } })} className={cn(btnGhost, "mt-4")}>{t.reset}</button>
         </Card>
 
         <div className={cn("flex flex-wrap justify-end gap-3", inApp && "sticky bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-30 rounded-xl border border-white/10 bg-[color:var(--app-panel)]/90 p-3 backdrop-blur")}>

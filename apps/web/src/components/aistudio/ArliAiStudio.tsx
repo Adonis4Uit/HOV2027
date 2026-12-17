@@ -15,6 +15,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { aiArliaiLists, aiImage, aiImgModels, aiImgUpdate, aiUpscaleX, askAi, photoData, type AiImg, type ImgModel, type ImgReq } from "@/lib/ai-client";
 import { libUpload, pickMedia, pickPrompt, promptQuick } from "@/lib/ai-library";
+import { vaultOn } from "@/lib/ai-vault";
+import { PrivateNote, PrivateToggle } from "./Vault";
 import type { AiSettings } from "@/lib/ai-settings";
 import { NumInput } from "@/components/ui/NumInput";
 import { BillTag, ProviderFilter, provHost, provName } from "./BillTag";
@@ -227,7 +229,7 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
         setOut((o) => [...got, ...o]);
         setSel(got[0]!);
       }
-      if (!fail) void promptQuick({ prompt: pp.prompt, negative: pp.neg, kind: "image", model: pp.model, params: { ...pp, prompt: undefined, neg: undefined }, source: "arliai" }).catch(() => null);
+      if (!fail && !vaultOn()) void promptQuick({ prompt: pp.prompt, negative: pp.neg, kind: "image", model: pp.model, params: { ...pp, prompt: undefined, neg: undefined }, source: "arliai" }).catch(() => null);
     } finally {
       window.clearInterval(timer);
     }
@@ -563,6 +565,7 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
             </section>
           )}
 
+          {mode !== "q" && <div className="space-y-2"><PrivateToggle /><PrivateNote /></div>}
           {mode !== "q" && (
             <div className="sticky bottom-2 z-10 flex flex-wrap gap-2 rounded-2xl border border-black/[0.08] bg-white/95 p-2 backdrop-blur dark:border-white/10 dark:bg-[#1a1220]/95">
               {busy ? (
