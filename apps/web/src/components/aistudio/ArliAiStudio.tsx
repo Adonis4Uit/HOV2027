@@ -153,6 +153,8 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
   const [peek, setPeek] = useState<string | null>(null);
   const [hidden, setHidden] = useState(false);
   const lastSeed = useRef<number | null>(null);
+  const autoTipsRef = useRef(true);
+  const applyTipRef = useRef<((tp: Tip) => void) | null>(null);
   const file = useRef<HTMLInputElement>(null);
   const fileFor = useRef<"img" | "up">("img");
 
@@ -174,7 +176,7 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
     return () => window.removeEventListener("keydown", k);
   }, []);
   // First ArliAI model chosen once the catalogue arrives.
-  useEffect(() => { if (cat?.length && !p.model) setP((o) => ({ ...o, model: (cat.find((m) => /lunarcherry/i.test(m.name)) ?? cat[0]!).id })); }, [cat]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (cat?.length && !p.model) { const m0 = cat.find((m) => /lunarcherry/i.test(m.name)) ?? cat[0]!; setP((o) => ({ ...o, model: m0.id })); if (autoTipsRef.current && !p.steps && !p.cfg) applyTipRef.current?.(suggestFor(m0)); } }, [cat]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const all = useMemo(() => [...(cat ?? []), ...(showOthers ? others ?? [] : [])], [cat, others, showOthers]);
   const cur = all.find((m) => m.id === p.model) ?? null;
@@ -201,6 +203,8 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
     });
   }, []);
   const choose = (m: ImgModel) => { set("model", m.id); if (autoTips) applyTip(suggestFor(m)); };
+  autoTipsRef.current = autoTips;
+  applyTipRef.current = applyTip;
   const toggleFav = (id: string) => setFavs((l) => { const n = l.includes(id) ? l.filter((x) => x !== id) : [...l, id]; lsSet("hov-arli-fav", n); return n; });
   const add = (x: string) => set("prompt", p.prompt.trim() ? `${p.prompt.trim().replace(/,\s*$/, "")}, ${x}` : x);
 
