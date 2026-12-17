@@ -22,6 +22,8 @@ const config: NextConfig = {
     qualities: [40, 75, 85, 90],
     remotePatterns: [
       { protocol: "https", hostname: "kwtphyuywrnlxulanqsd.supabase.co", pathname: "/storage/v1/object/public/**" },
+      // Files kept on the site server (Admin › File manager).
+      { protocol: "https", hostname: "houseofvenus.pl", pathname: "/files/**" },
       // Public-domain tarot scans (Rider–Waite–Smith 1909).
       { protocol: "https", hostname: "upload.wikimedia.org", pathname: "/wikipedia/commons/**" },
     ],

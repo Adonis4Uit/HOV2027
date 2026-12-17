@@ -5,6 +5,8 @@
  */
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs" || process.env.NODE_ENV !== "production") return;
+  // The file store: every deploy rebuilds public_html, so its /files link to ~/hov-files/public is made again.
+  void import("@/lib/files/store").then((m) => m.linkPublic()).catch(() => null);
   const port = process.env.PORT || "3000";
   const base = `http://127.0.0.1:${port}`;
   const GEN = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/hero";

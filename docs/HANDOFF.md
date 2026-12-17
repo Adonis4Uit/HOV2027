@@ -1364,3 +1364,19 @@ Guide: [FILES.md](FILES.md) / [it/FILE.md](it/FILE.md). SQL summary: `supabase/s
   before. Label «Super amministratore» in the admin rail. hov-admin only works on test puppets (no change needed).
 * Not done yet: moving the existing Supabase private vault files to the server (stay in the `ai-private` bucket);
   member uploads to the server.
+
+### Session 23, third part (commit after 9ab6666) — IMPORTANT for the next account
+* Found and fixed: the app runs with HOME = ~/domains/houseofvenus.pl, so the first file store wrote into a nested,
+  non-public folder; and every deploy rebuilds public_html (a folder there is wiped). Files moved by shell to
+  **~/hov-files/public** and **~/hov-files/private** (164 files, 385 MB, nothing lost); `public_html/files` is now a
+  symlink to ~/hov-files/public (static serving tested OK: /files/test/ping.json), recreated at every start by
+  `linkPublic()` (called in `instrumentation.ts`); fallback route `app/files/[...path]/route.ts` serves from disk if the
+  link is missing. Roots in `lib/files/store.ts` use `os.userInfo().homedir`. next.config remotePatterns has
+  houseofvenus.pl/files/**. Folder cards show recursive counts.
+* «Use the files from» per category (op `use`, `admin_files_relink_many`, setting `files_use`); Image speed also
+  rewrites the server copy (`overwrite`); `SourceBadge` (Supabase / Server / Site) on ImageUploader and MediaManager.
+* Next (asked by the owner 13:46): explain + do (1) the house images written in the code (`lib/site-media.ts` GEN,
+  `tryon.ts` TRYON_MEDIA, `hero-videos.ts`, `dock-styles.ts` CH, `settings.ts` SCAN_URL, `instrumentation.ts`) point to
+  Supabase: make them follow «Use the files from» (server copy exists in ~/hov-files/public/media/gen, 155 files);
+  (2) vault: copy the private images to the server too (keep Supabase as backup) and use them from there, visible in
+  the File manager; (3) a more advanced File manager + a link to a full-screen «files super dashboard».

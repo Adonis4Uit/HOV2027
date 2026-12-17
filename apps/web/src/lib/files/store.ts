@@ -11,14 +11,18 @@ import os from "node:os";
 import path from "node:path";
 
 export type Scope = "public" | "private";
-const HOME = os.homedir();
+// The account's real home (the app runs with HOME set to its own folder, so os.homedir() is not it), and folders that
+// no deploy touches: ~/hov-files/public and ~/hov-files/private. public_html is rebuilt by every deploy, so the
+// public folder is linked there again at each start (linkPublic) as public_html/files.
+const HOME = process.env.HOV_HOME || (() => { try { return os.userInfo().homedir; } catch { return os.homedir(); } })();
 export const ROOTS: Record<Scope, string> = {
-  public: process.env.HOV_FILES_DIR || path.join(HOME, "domains/houseofvenus.pl/public_html/files"),
-  private: process.env.HOV_PRIVATE_DIR || path.join(HOME, "domains/houseofvenus.pl/private_files"),
+  public: process.env.HOV_FILES_DIR || path.join(HOME, "hov-files/public"),
+  private: process.env.HOV_PRIVATE_DIR || path.join(HOME, "hov-files/private"),
 };
+const WEBROOT = process.env.HOV_WEBROOT || path.join(HOME, "domains/houseofvenus.pl/public_html");
 export const PUBLIC_BASE = "/files";
 const INDEX = path.join(ROOTS.private, ".index.json");
-const HTACCESS = "PassengerEnabled off\nOptions -Indexes\n<IfModule mod_headers.c>\nHeader set Cache-Control \"public, max-age=31536000, immutable\"\n</IfModule>\n";
+const HTACCESS = "PassengerEnabled off\nOptions -Indexes +SymLinksIfOwnerMatch\n<IfModule mod_headers.c>\nHeader set Cache-Control \"public, max-age=31536000, immutable\"\n</IfModule>\n";
 
 /** A clean relative path (no "..", no leading slash, only safe characters). */
 export function clean(rel: string): string {
@@ -42,6 +46,23 @@ async function ensure(scope: Scope) {
   if (scope === "public") {
     const h = path.join(ROOTS.public, ".htaccess");
     try { await fs.access(h); } catch { await fs.writeFile(h, HTACCESS); }
+  }
+}
+
+/** public_html/files → ~/hov-files/public (served by the web server directly). Safe to call often. */
+export async function linkPublic() {
+  try {
+    await ensure("public");
+    await fs.access(WEBROOT);
+    const link = path.join(WEBROOT, "files");
+    const cur = await fs.readlink(link).catch(() => null);
+    if (cur === ROOTS.public) return true;
+    if (cur === null) { const st = await fs.lstat(link).catch(() => null); if (st) return false; }
+    else await fs.unlink(link);
+    await fs.symlink(ROOTS.public, link);
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -73,9 +94,17 @@ export async function list(scope: Scope, rel = ""): Promise<{ dirs: Entry[]; fil
     const st = await fs.stat(path.join(base, d.name)).catch(() => null);
     if (!st) continue;
     if (d.isDirectory()) {
-      let count = 0;
-      try { count = (await fs.readdir(path.join(base, d.name))).filter((x) => !x.startsWith(".")).length; } catch { /* unreadable */ }
-      dirs.push({ name: d.name, path: p, dir: true, size: 0, at: st.mtime.toISOString(), count });
+      // Files and bytes inside, all levels.
+      let count = 0, size = 0;
+      const deep = async (dir: string) => {
+        for (const x of await fs.readdir(dir, { withFileTypes: true }).catch(() => [])) {
+          if (x.name.startsWith(".") || count > 20000) continue;
+          const f = path.join(dir, x.name);
+          if (x.isDirectory()) await deep(f); else { count++; size += (await fs.stat(f).catch(() => ({ size: 0 }))).size; }
+        }
+      };
+      await deep(path.join(base, d.name));
+      dirs.push({ name: d.name, path: p, dir: true, size, at: st.mtime.toISOString(), count });
     } else files.push({ name: d.name, path: p, dir: false, size: st.size, at: st.mtime.toISOString(), mime: mimeOf(d.name), url: scope === "public" ? publicUrl(p) : undefined });
   }
   dirs.sort((a, b) => a.name.localeCompare(b.name));
@@ -176,4 +205,15 @@ export async function walk(scope: Scope, rel = ""): Promise<string[]> {
   };
   await go(clean(rel));
   return out;
+}
+
+/** Replaces a file in place (same name), e.g. a lighter version of a picture. Only if it already exists. */
+export async function overwrite(scope: Scope, rel: string, bytes: Uint8Array) {
+  const full = abs(scope, rel);
+  await fs.access(full);
+  await fs.writeFile(full, bytes);
+  const idx = await readIndex();
+  for (const [k, v] of Object.entries(idx)) if (v.scope === scope && v.path === clean(rel)) delete idx[k];
+  idx[sha256(bytes)] = { scope, path: clean(rel) };
+  await saveIndex(idx);
 }

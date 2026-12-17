@@ -10,6 +10,7 @@ import { ZoomButton } from "./Lightbox";
 import { libraryLabels, MediaLibrary } from "./MediaLibrary";
 import { useToast } from "./Toaster";
 import { uploadMedia } from "@/lib/files/upload";
+import { SourceBadge } from "./SourceBadge";
 
 type Labels = { upload: string; uploading: string; help: string; setCover?: string; dropHere?: string };
 
@@ -102,6 +103,7 @@ export function ImageUploader({ value, onChange, folder, labels, max = 12 }: { v
             className={cn("group relative aspect-[3/4] cursor-grab overflow-hidden rounded-md bg-[#0C0B0D] ring-1 ring-black/5 active:cursor-grabbing", dragFrom === i && "opacity-40")}
           >
             <Image src={src} alt="" fill sizes="(min-width: 1024px) 200px, 45vw" className="pointer-events-none object-cover" />
+            <SourceBadge src={src} />
             {i === 0 ? (
               <span className="absolute top-2 left-2 rounded bg-[#B08D57] px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-black uppercase">cover</span>
             ) : (

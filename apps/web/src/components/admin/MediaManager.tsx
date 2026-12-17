@@ -13,6 +13,7 @@ import { ZoomButton } from "./Lightbox";
 import { libraryLabels, MediaLibrary } from "./MediaLibrary";
 import { useToast } from "./Toaster";
 import { uploadMedia } from "@/lib/files/upload";
+import { SourceBadge } from "./SourceBadge";
 
 type Slot = { group: string; key: string; label: string; original: StaticImageData | string };
 
@@ -81,6 +82,7 @@ function Tile({ slot, url, label, d }: { slot: Slot; url?: string; label: string
     <figure className="overflow-hidden rounded-xl border border-black/[0.06] bg-white dark:border-white/10 dark:bg-white/[0.03]">
       <div className={cn("relative aspect-[3/4] bg-[#0C0B0D]", (slot.key === "hero" || slot.group === "pages") && "aspect-[4/3]", (slot.group === "planets" || slot.group === "emblems") && "aspect-square")}>
         <Image src={src} alt="" fill sizes="240px" aria-hidden className="scale-110 object-cover opacity-40 blur-xl" />
+        <SourceBadge src={src} />
         <Image src={src} alt="" fill sizes="240px" className={cn("object-contain transition", pending && "opacity-40")} placeholder={typeof src === "string" ? "empty" : "blur"} />
         <ZoomButton images={[typeof src === "string" ? src : src.src]} className="absolute top-2 right-2" />
         {url && <span className="absolute top-2 left-2 rounded bg-[#B08D57] px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-black uppercase">{t.custom}</span>}

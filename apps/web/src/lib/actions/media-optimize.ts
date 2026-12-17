@@ -30,6 +30,8 @@ export async function optimizeMedia(names: string[]): Promise<{ ok: boolean; don
       if (out.length > src.length * 0.75) { done.push({ name, before: src.length, after: src.length }); continue; }
       const { error } = await supabase.storage.from("media").update(name, out, { contentType: "image/webp", cacheControl: "31536000", upsert: true });
       if (error) return { ok: false, done, error: error.message };
+      // The copy on the site server (File manager: files/media/<same path>) gets the same lighter picture.
+      try { const { overwrite } = await import("@/lib/files/store"); await overwrite("public", `media/${name}`, new Uint8Array(out)); } catch { /* no server copy */ }
       done.push({ name, before: src.length, after: out.length });
     } catch (e) {
       return { ok: false, done, error: e instanceof Error ? e.message : String(e) };
