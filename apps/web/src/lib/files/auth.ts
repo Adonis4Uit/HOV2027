@@ -29,3 +29,29 @@ export async function staff() {
   if (!user || !role || !["admin", "shop_manager", "editor"].includes(role)) return null;
   return { supabase, user, role };
 }
+
+/** The private vault folder needs the vault password too (checked by hov-ai: owner of the vault + password). */
+const vaultCache = new Map<string, number>();
+type Sb = Awaited<ReturnType<typeof getSession>>["supabase"];
+async function hovAi<R>(supabase: Sb, body: Record<string, unknown>): Promise<R | null> {
+  const { data } = await supabase.auth.getSession();
+  const tok = data.session?.access_token;
+  if (!tok) return null;
+  const r = await fetch(`${SUPABASE_URL}/functions/v1/hov-ai`, { method: "POST", headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: `Bearer ${tok}` }, body: JSON.stringify(body), cache: "no-store" }).catch(() => null);
+  return r ? ((await r.json().catch(() => null)) as R | null) : null;
+}
+export async function vaultOk(supabase: Sb, userId: string, pw: unknown): Promise<boolean> {
+  const p = typeof pw === "string" ? pw : "";
+  if (p.length < 6) return false;
+  const { createHash } = await import("node:crypto");
+  const k = `${userId}:${createHash("sha256").update(p).digest("hex")}`;
+  const t = vaultCache.get(k);
+  if (t && t > Date.now()) return true;
+  const r = await hovAi<{ ok?: boolean }>(supabase, { op: "vaultCheck", password: p });
+  if (r?.ok) vaultCache.set(k, Date.now() + 600_000);
+  return !!r?.ok;
+}
+export async function vaultSign(supabase: Sb, pw: string, paths: string[]): Promise<string[]> {
+  const r = await hovAi<{ ok?: boolean; urls?: string[] }>(supabase, { op: "vaultSign", password: pw, paths });
+  return r?.ok && Array.isArray(r.urls) ? r.urls : [];
+}

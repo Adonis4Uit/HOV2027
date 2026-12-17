@@ -334,6 +334,11 @@ Deno.serve(async (req) => {
     const pr = await passOk("vault", body.password, me.id);
     if (pr !== true) return json({ ok: false, error: pr === "locked" ? "locked" : "password" });
     if (body.op === "vaultCheck") return json({ ok: true, owners: (await vrow("vault")).owners ?? [] });
+    // File manager: 1-hour links to private files kept on the site server (only owner + vault password).
+    if (body.op === "vaultSign") {
+      const paths = (Array.isArray(body.paths) ? body.paths : []).map((x: unknown) => String(x).replace(/^srv:/, "").replace(/\.\.+/g, "")).slice(0, 200);
+      return json({ ok: true, urls: await Promise.all(paths.map((p: string) => srvSign(p))) });
+    }
     if (body.op === "vaultPass") {
       const next = String(body.next ?? "");
       if (next.length < 6 || next.length > 100) return json({ ok: false, error: "short" });

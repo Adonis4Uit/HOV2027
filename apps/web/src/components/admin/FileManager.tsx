@@ -44,6 +44,12 @@ const T = {
   cleanQ: { pl: "Usunąć z Supabase stare kopie plików już przeniesionych (tylko te, których nowa kopia odpowiada)?", en: "Remove from Supabase the old copies of files already moved (only those whose new copy answers)?", it: "Togliere da Supabase le vecchie copie dei file già spostati (solo quelli la cui nuova copia risponde)?" },
   cleaned: { pl: "Usunięte z Supabase", en: "Removed from Supabase", it: "Tolti da Supabase" },
   stop: { pl: "Zatrzymaj", en: "Stop", it: "Ferma" },
+  locked: { pl: "Folder prywatny jest zamknięty", en: "The private folder is locked", it: "La cartella privata è chiusa" },
+  lockedLead: { pl: "Otwiera go tylko właścicielka sejfu z hasłem sejfu. Hasło nie jest nigdzie zapisywane; pliki otwierają się tylko przez linki podpisane na 1 godzinę.", en: "Only the owner of the vault opens it, with the vault password. The password is not saved anywhere; files open only through links signed for 1 hour.", it: "La apre solo la proprietaria della cartella, con la password della cartella. La password non viene salvata da nessuna parte; i file si aprono solo con link firmati per 1 ora." },
+  pw: { pl: "Hasło sejfu", en: "Vault password", it: "Password della cartella" },
+  unlock: { pl: "Otwórz", en: "Unlock", it: "Sblocca" },
+  wrong: { pl: "Złe hasło albo brak uprawnień", en: "Wrong password or not allowed", it: "Password sbagliata o non autorizzata" },
+  lock: { pl: "Zamknij", en: "Lock", it: "Blocca" },
   opt: { supabase: { pl: "Supabase", en: "Supabase", it: "Supabase" }, server: { pl: "Serwer (foldery)", en: "Server (folders)", it: "Server (cartelle)" } },
   siteSoon: { pl: "Wgrywanie strony na serwer: włączone dla Menedżera plików; inne pola wgrywania korzystają z niego krok po kroku.", en: "Site uploads to the server: active in the File manager; the other upload fields join step by step.", it: "Caricamenti del sito sul server: attivi nella Gestione file; gli altri campi di caricamento si aggiungono passo passo." },
   files: { pl: "plików", en: "files", it: "file" },
@@ -78,8 +84,10 @@ const T = {
 
 const fmt = (n: number) => (n > 1e9 ? `${(n / 1e9).toFixed(2)} GB` : n > 1e6 ? `${(n / 1e6).toFixed(1)} MB` : n > 1e3 ? `${Math.round(n / 1e3)} KB` : `${n} B`);
 const isImg = (e: Entry) => /^image\//.test(e.mime ?? "") || /\.(jpe?g|png|webp|gif|avif|svg)$/i.test(e.name);
-async function api<R>(body: unknown): Promise<R & { ok: boolean; error?: string }> {
-  const r = await fetch("/api/files/admin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+/** The vault password, kept only in memory while this page is open (never saved). */
+let VPW = "";
+async function api<R>(body: Record<string, unknown>): Promise<R & { ok: boolean; error?: string }> {
+  const r = await fetch("/api/files/admin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, vaultPw: VPW || undefined }) });
   return (await r.json().catch(() => ({ ok: false, error: `http${r.status}` }))) as R & { ok: boolean; error?: string };
 }
 
@@ -103,16 +111,27 @@ export function FileManager({ initial, admin, root = "" }: { initial: FilesSetti
   const [nd, setNd] = useState<string | null>(null);
   const [at, setAt] = useState<number | null>(null);
   const [signed, setSigned] = useState<Record<string, string>>({});
+  const [unlocked, setUnlocked] = useState(false);
+  const [pw, setPw] = useState("");
+  const [pwErr, setPwErr] = useState(false);
+  useEffect(() => () => { VPW = ""; }, []);
   const file = useRef<HTMLInputElement>(null);
   const stores: Store[] = admin ? ["server", "private", "media", "social"] : ["server", "media", "social"];
 
   const load = useCallback(async () => {
+    if (store === "private" && !unlocked) return setData({ dirs: [], files: [] });
     setData(null);
     const r = await api<{ dirs: Entry[]; files: Entry[] }>({ op: "list", store, path: dir });
     setData(r.ok ? { dirs: r.dirs, files: r.files } : { dirs: [], files: [] });
     if (!r.ok) toast(`${T.err[L]}: ${r.error}`, "error");
-  }, [store, dir]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [store, dir, unlocked]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { void load(); setSel(new Set()); }, [load]);
+  useEffect(() => {
+    if (store !== "private" || !unlocked || !data?.files.length) return;
+    const need = data.files.filter((f) => isImg(f) && !signed[f.path]).slice(0, 200);
+    if (!need.length) return;
+    void api<{ urls: string[] }>({ op: "sign", paths: need.map((f) => f.path) }).then((r) => r.ok && setSigned((s) => ({ ...s, ...Object.fromEntries(need.map((f, k) => [f.path, r.urls[k] ?? ""])) })));
+  }, [data]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { void api<Record<string, { count: number; size: number }>>({ op: "totals" }).then((r) => r.ok && setTot(r as never)); }, []);
 
   const files = useMemo(() => (data?.files ?? []).filter((f) => !q.trim() || f.name.toLowerCase().includes(q.trim().toLowerCase())), [data, q]);
@@ -135,7 +154,7 @@ export function FileManager({ initial, admin, root = "" }: { initial: FilesSetti
     setMig({ ...m });
     for (let i = 0; i < all.length && !migStop.current; i += 6) {
       const r = await api<{ files: { dup?: boolean; error?: string; relinked?: number }[] }>({ op: "copy", to: "server", relink: true, items: all.slice(i, i + 6) });
-      const fl = r.ok ? r.files : all.slice(i, i + 6).map(() => ({ error: "x" }));
+      const fl: { dup?: boolean; error?: string; relinked?: number }[] = r.ok ? r.files : all.slice(i, i + 6).map(() => ({ error: "x" }));
       m.done += fl.length; m.dup += fl.filter((x) => x.dup).length; m.err += fl.filter((x) => x.error).length; m.rel += fl.reduce((a, x) => a + (x.relinked ?? 0), 0);
       setMig({ ...m });
     }
@@ -170,14 +189,14 @@ export function FileManager({ initial, admin, root = "" }: { initial: FilesSetti
     const f = document.createElement("form");
     f.method = "POST"; f.action = "/api/files/admin?op=zip"; f.style.display = "none";
     const i = document.createElement("input"); i.name = "items"; i.value = JSON.stringify(chosen.map((x) => ({ store, path: x.path })));
-    f.appendChild(i); document.body.appendChild(f); f.submit(); f.remove();
+    f.appendChild(i);
+    if (store === "private") { const v = document.createElement("input"); v.name = "vaultPw"; v.value = VPW; f.appendChild(v); }
+    document.body.appendChild(f); f.submit(); f.remove();
   };
   const links = async () => {
     const out: string[] = [];
-    for (const f of chosen) {
-      if (store === "private") { const r = await api<{ url: string }>({ op: "sign", path: f.path }); if (r.ok) out.push(`${location.origin}${r.url}`); }
-      else out.push(urlOf(f));
-    }
+    if (store === "private") { const r = await api<{ urls: string[] }>({ op: "sign", paths: chosen.map((f) => f.path) }); if (r.ok) out.push(...r.urls); }
+    else for (const f of chosen) out.push(urlOf(f));
     return out.filter(Boolean);
   };
   const share = async () => {
@@ -216,6 +235,7 @@ export function FileManager({ initial, admin, root = "" }: { initial: FilesSetti
     const fd = new FormData();
     fd.set("store", store);
     fd.set("dir", dir);
+    if (store === "private") fd.set("vaultPw", VPW);
     for (const f of Array.from(list).slice(0, 50)) fd.append("file", f);
     const r = await fetch("/api/files/admin?op=upload", { method: "POST", body: fd }).then((x) => x.json()).catch(() => ({ ok: false })) as { ok: boolean; files?: { dup: boolean }[] };
     setBusy(false);
@@ -224,10 +244,11 @@ export function FileManager({ initial, admin, root = "" }: { initial: FilesSetti
   };
   const open = async (i: number) => {
     if (store === "private") {
-      const need = files.filter((f) => isImg(f) && !signed[f.path]).slice(0, 60);
-      const add: Record<string, string> = {};
-      for (const f of need) { const r = await api<{ url: string }>({ op: "sign", path: f.path }); if (r.ok) add[f.path] = r.url; }
-      setSigned((s) => ({ ...s, ...add }));
+      const need = files.filter((f) => isImg(f) && !signed[f.path]).slice(0, 200);
+      if (need.length) {
+        const r = await api<{ urls: string[] }>({ op: "sign", paths: need.map((f) => f.path) });
+        if (r.ok) setSigned((s) => ({ ...s, ...Object.fromEntries(need.map((f, k) => [f.path, r.urls[k] ?? ""])) }));
+      }
     }
     setAt(i);
   };
@@ -281,7 +302,17 @@ export function FileManager({ initial, admin, root = "" }: { initial: FilesSetti
         </Card>
       )}
 
-      <Card title={`${T.title[L]} · ${T.stores[store][L]}`}>
+      {store === "private" && !unlocked ? (
+        <Card title={T.locked[L]}>
+          <p className="mb-3 text-sm leading-relaxed text-black/55 dark:text-white/55">{T.lockedLead[L]}</p>
+          <form onSubmit={async (e) => { e.preventDefault(); VPW = pw; setPwErr(false); const r = await api({ op: "list", store: "private", path: "" }); if (r.ok) { setUnlocked(true); setPw(""); } else { VPW = ""; setPwErr(true); } }} className="flex flex-wrap gap-2">
+            <input type="password" autoComplete="off" value={pw} onChange={(e) => setPw(e.target.value)} placeholder={T.pw[L]} className="h-10 min-w-0 flex-1 basis-48 rounded-lg border border-black/10 bg-transparent px-3 text-sm dark:border-white/15" />
+            <button type="submit" disabled={pw.length < 6} className={btnPrimary}>{T.unlock[L]}</button>
+          </form>
+          {pwErr && <p className="mt-2 text-sm text-red-600 dark:text-red-300">{T.wrong[L]}</p>}
+        </Card>
+      ) : (
+      <Card title={`${T.title[L]} · ${T.stores[store][L]}`} action={store === "private" ? <button type="button" onClick={() => { VPW = ""; setUnlocked(false); setSigned({}); setData(null); }} className={btnGhost}>{T.lock[L]}</button> : undefined}>
         <div className="flex flex-wrap items-center gap-1 text-sm">
           <button type="button" onClick={() => go(root)} className="rounded px-2 py-1 hover:bg-black/5 dark:hover:bg-white/10">{root || T.root[L]}</button>
           {crumbs.slice(root ? root.split("/").length : 0).map((c, i, arr) => {
@@ -373,6 +404,8 @@ export function FileManager({ initial, admin, root = "" }: { initial: FilesSetti
           </ul>
         )}
       </Card>
+
+      )}
 
       {!root && (
         <Card title={T.elsewhere[L]}>

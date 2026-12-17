@@ -12,7 +12,7 @@
  * POST /api/files/admin?op=upload  (multipart: file, store, dir) → stores uploads.
  */
 import { createHash } from "node:crypto";
-import { staff } from "@/lib/files/auth";
+import { staff, vaultOk, vaultSign } from "@/lib/files/auth";
 import { clean, list, mimeOf, mkdir, move, put, read, remove, totals, type Scope } from "@/lib/files/store";
 import { zip } from "@/lib/files/zip";
 import { SUPABASE_URL } from "@/lib/supabase/config";
@@ -47,7 +47,7 @@ export async function POST(req: Request) {
     let items: { store: Store; path: string }[] = [];
     try { items = JSON.parse(String(form.get("items") ?? "[]")); } catch { /* empty */ }
     items = items.filter((x) => STORES.includes(x.store)).slice(0, 400);
-    if (items.some((x) => x.store === "private") && me.role !== "admin") return j({ ok: false, error: "forbidden" }, 403);
+    if (items.some((x) => x.store === "private") && (me.role !== "admin" || !(await vaultOk(me.supabase, me.user.id, form.get("vaultPw"))))) return j({ ok: false, error: "vault" }, 403);
     const files: { name: string; data: Uint8Array }[] = [];
     let size = 0;
     for (const x of items) {
@@ -87,7 +87,7 @@ export async function POST(req: Request) {
     const store = (String(form.get("store") ?? "server") as Store);
     const dir = clean(String(form.get("dir") ?? ""));
     if (!STORES.includes(store)) return j({ ok: false, error: "store" }, 400);
-    if (store === "private" && me.role !== "admin") return j({ ok: false, error: "forbidden" }, 403);
+    if (store === "private" && (me.role !== "admin" || !(await vaultOk(me.supabase, me.user.id, form.get("vaultPw"))))) return j({ ok: false, error: "vault" }, 403);
     const out: { name: string; path: string; url?: string; dup: boolean }[] = [];
     for (const f of form.getAll("file")) {
       if (!(f instanceof File) || f.size > 60 * 1024 * 1024) continue;
@@ -111,7 +111,8 @@ export async function POST(req: Request) {
   const op = String(body.op ?? "");
   const store = String(body.store ?? "server") as Store;
   if (!["totals", "copy", "sign", "moved", "cleanup"].includes(op) && !STORES.includes(store)) return j({ ok: false, error: "store" }, 400);
-  if (store === "private" && me.role !== "admin" && op !== "totals") return j({ ok: false, error: "forbidden" }, 403);
+  // The private vault folder: administrators who own the vault, with its password (asked again after 10 minutes).
+  if ((store === "private" || op === "sign") && op !== "totals" && (me.role !== "admin" || !(await vaultOk(me.supabase, me.user.id, body.vaultPw)))) return j({ ok: false, error: "vault" }, 403);
 
   try {
     if (op === "list") {
@@ -179,11 +180,10 @@ export async function POST(req: Request) {
       return j({ ok: true, removed: ok.length, skipped: rows.length - ok.length });
     }
     if (op === "sign") {
-      const p = clean(String(body.path ?? ""));
-      const { data, error } = await me.supabase.rpc("files_sign", { p_path: p, p_ttl: 3600 });
-      if (error || !data) return j({ ok: false, error: error?.message ?? "sign" });
-      const [e, s] = String(data).split(".");
-      return j({ ok: true, url: `/api/files/p/${p.split("/").map(encodeURIComponent).join("/")}?e=${e}&s=${s}` });
+      const paths = (Array.isArray(body.paths) ? body.paths : [body.path]).map((x) => clean(String(x ?? ""))).filter(Boolean).slice(0, 200);
+      const urls = await vaultSign(me.supabase, String(body.vaultPw), paths);
+      if (!urls.length) return j({ ok: false, error: "vault" });
+      return j({ ok: true, urls, url: urls[0] });
     }
     if (op === "copy") {
       const to = String(body.to ?? "server") as Store;
