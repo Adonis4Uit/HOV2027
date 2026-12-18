@@ -1380,3 +1380,17 @@ Guide: [FILES.md](FILES.md) / [it/FILE.md](it/FILE.md). SQL summary: `supabase/s
   Supabase: make them follow «Use the files from» (server copy exists in ~/hov-files/public/media/gen, 155 files);
   (2) vault: copy the private images to the server too (keep Supabase as backup) and use them from there, visible in
   the File manager; (3) a more advanced File manager + a link to a full-screen «files super dashboard».
+
+## Session 24 (2026-12-18 afternoon, first account) — realignment, no House of Venus code changed
+* Read CLAUDE.md, PROJECT.md and this file up to session 23; the owner asked to continue both projects.
+* Worked on **ADOStudio AI 1.1.4** (other repo, `Adonis4Uit/ADOStudio-AI`, commit 5446bae): rename before saving,
+  web app saving to the server with a folder explorer, desktop view of the simple chat. See that repo's PIANO_LAVORO.md.
+* House of Venus «Next» from session 23 is still open, unchanged. Plan for item (1), the house images written in code:
+  the constants `GEN` (lib/site-media.ts, lib/hero-videos.ts, instrumentation.ts), `TRYON_MEDIA` (lib/tryon.ts),
+  `CH` (lib/dock-styles.ts), `SCAN_URL` (lib/settings.ts) are used in ~64 files, client components included, so a
+  per-request switch is not a one-line change. Suggested way: one module `lib/gen-base.ts` exporting
+  `genBase(area, use)` (Supabase `…/object/public/media/gen` or `https://houseofvenus.pl/files/media/gen`), read
+  `filesUse` once in the root layout and pass it through a small client context (`GenBaseProvider`), replace the
+  constants with `gen(path)` calls file by file; next.config already allows `houseofvenus.pl/files/**`. Server copies
+  exist in `~/hov-files/public/media/gen` (155 files): check that every file referenced in code is there first.
+* Items (2) vault copy to the server and (3) advanced File manager + full-screen files dashboard: not started.
