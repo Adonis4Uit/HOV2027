@@ -1,6 +1,6 @@
 # House of Venus — handoff
 
-Last update: 2026-12-19, session 25 (Claude, owner adonis.gagliardi@gmail.com). The newest section is at the bottom.
+Last update: 2026-12-19, session 27 (Claude, owner adonis.gagliardi@gmail.com). The newest section is at the bottom.
 Read `CLAUDE.md` (rules) and `docs/PROJECT.md` (architecture) first.
 
 ## State of the site
@@ -1468,3 +1468,5 @@ Guide: [FILES.md](FILES.md) / [it/FILE.md](it/FILE.md). SQL summary: `supabase/s
 * **Next**: owner fills company data in Settings › Contact; lawyer review; check the deploy of this commit; then the
   remaining approved ideas (8, 9, 11, 18, 20, 22–25, 32, 33, 35, 36, 38–40, 42, 44, 46, 47, 49, 50), the AI admin
   dashboard upgrade and the page-by-page super upgrade; use `downloadPdf` for AI reports.
+* Deployed and checked live (commits 14ed582, ddb5e9c): banner, shop/readings ribbons, /cookies with real table,
+  footer legal row, /api/legal-pdf (200, PDF). hov-mail v16 pinned to 14ed582. /admin/legal not yet seen logged in.
