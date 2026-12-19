@@ -9,6 +9,7 @@ import type { SectionKey } from "@/lib/sections";
 import { getSiteImages } from "@/lib/site-media";
 
 /** [key, link, icon, section switch that hides it, paid] — texts in messages › Calculators (Admin › Site texts). */
+const PIC: Record<string, string> = { matrix: "matrix_pro", compat: "couple", numerology: "numerology", energies: "energies", passport: "calculators", reports: "first_letter", astrology: "year" };
 const ITEMS: [string, string, IconName, SectionKey, boolean?][] = [
   ["matrix", "/matrix", "matrix", "matrix"],
   ["compat", "/matrix#pair", "heart", "matrix"],
@@ -40,7 +41,11 @@ export default async function CalculatorsPage({ params }: { params: Promise<{ lo
       <PageHero image={(await getSiteImages()).pages.calculator} align="center" kicker={t("kicker")} title1={t("title")} lead={t("lead")} />
       <section className="mx-auto grid max-w-[1280px] gap-4 px-6 py-14 sm:grid-cols-2 md:py-20 lg:grid-cols-3">
         {list.map(([k, href, ic, , paid]) => (
-          <Link key={k} href={href} className="group flex min-h-40 flex-col rounded-xl border border-hairline p-6 transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_24px_50px_-30px_rgba(0,0,0,.5)]">
+          <Link key={k} href={href} className="group flex min-h-40 flex-col overflow-hidden rounded-xl border border-hairline p-6 transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_24px_50px_-30px_rgba(0,0,0,.5)]">
+            {PIC[k] && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={`/media/reports/${PIC[k]}.webp`} alt="" loading="lazy" className="-mx-6 -mt-6 mb-5 aspect-[16/9] w-[calc(100%+3rem)] max-w-none rounded-t-xl object-cover transition duration-700 group-hover:scale-[1.02]" />
+            )}
             <span className="flex items-center justify-between gap-3">
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold/10 text-gold transition group-hover:bg-gold group-hover:text-bg"><Icon name={ic} className="h-6 w-6" /></span>
               <span className="rounded-full border border-hairline px-3 py-1 text-[10px] tracking-[0.18em] text-muted uppercase">{paid ? t("paid") : t("free")}</span>
