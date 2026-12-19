@@ -5,6 +5,8 @@
 export const SECTION_KEYS = [
   "venus",
   "matrix",
+  "matrixPro",
+  "angelHours",
   "astrology",
   "calculator",
   "numerology",
@@ -32,6 +34,8 @@ export type Sections = Record<SectionKey, boolean>;
 export const SECTIONS_DEFAULT: Sections = {
   venus: true,
   matrix: true,
+  matrixPro: true,
+  angelHours: true,
   astrology: true,
   calculator: true,
   numerology: true,

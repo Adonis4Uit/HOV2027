@@ -1392,7 +1392,8 @@
       "lockedText": "The house reads the closed chapters for you: every point with its arcanum, its shadow and what it asks you to wear. You can also open them in the HOV APP with Venus Points or Premium.",
       "reading": "Order the reading",
       "app": "Open in the HOV APP"
-    }
+    },
+    "proCta": "Full Matrix Pro"
   },
   "Tarot": {
     "metaTitle": "The Venus Tarot",
@@ -3507,7 +3508,9 @@
         "tarot": "Tarot",
         "yesno": "Yes or no",
         "matrix": "Destiny Matrix",
-        "numbers": "Numerology"
+        "numbers": "Numerology",
+        "pro": "Matrix Pro",
+        "angel": "Angel numbers"
       }
     },
     "scanner": {
@@ -6835,6 +6838,321 @@
       "share": "Share",
       "download": "Download",
       "wallNote": "Save the image and set it as your wallpaper in your phone's settings. Tomorrow there will be a new one."
+    }
+  },
+  "MatrixPro": {
+    "kicker": "Matrix Pro",
+    "title": "The full Destiny Matrix",
+    "lead": "About 40 points from one date: personality, talent, money, love, family, chakras, life purposes and an age line from 0 to 80. Calculated in your browser, nothing is sent.",
+    "solo": "One person",
+    "pair": "Couple",
+    "date": "Date of birth",
+    "dateB": "Partner's date of birth",
+    "relDate": "Start of the relationship (optional)",
+    "name": "Name (optional)",
+    "calculate": "Calculate",
+    "tabMap": "Map",
+    "tabChakra": "Chakras",
+    "tabAge": "Age line",
+    "tabCode": "Your code",
+    "tabPurpose": "Purposes",
+    "tapHint": "Tap a point to see what it means.",
+    "light": "Light",
+    "shadow": "Shadow",
+    "advice": "Advice",
+    "line": "This line",
+    "chakraBody": "Body",
+    "chakraEnergy": "Energy",
+    "chakraEmotion": "Emotions",
+    "chakraTotal": "Total",
+    "chakraLead": "Health map: body energy, spirit energy and their sum for each chakra. The number is the arcanum at work there.",
+    "ageLead": "Every 10 years a different point of the matrix, and between them an arcanum every 1¼ years.",
+    "ageNow": "Now (age {age})",
+    "ageNext": "Next change at age {age}",
+    "years": "yrs",
+    "codeLead": "Energies that come back in your main points are your code: they play louder than the others.",
+    "repeated": "Repeated",
+    "times": "× {n}",
+    "missing": "Missing from the matrix",
+    "none": "No repeats: your matrix is very varied.",
+    "year": "Arcanum of {year}",
+    "relation": "Relationship number",
+    "relationText": "The arcanum of the day you met or married: the energy guiding your story.",
+    "pairLead": "Couple matrix: each point is the sum of your points. The centre is the heart of the bond, money the shared budget, the karmic tail the shared lesson.",
+    "report": "Order the full PDF report",
+    "disclaimer": "The matrix is a tool for reflection and inspiration, not a diagnosis or medical, legal or financial advice.",
+    "share": "Share",
+    "print": "Print",
+    "energy": {
+      "1": {
+        "light": "Initiative, the word, beginnings: you know how to start and persuade.",
+        "shadow": "Scattered effort, words used to manipulate.",
+        "advice": "Start one thing and see it through."
+      },
+      "2": {
+        "light": "Intuition, wisdom, calm: you know before anyone speaks.",
+        "shadow": "Passivity, secrets, closing yourself off.",
+        "advice": "Listen to your inner voice; write down dreams and hunches."
+      },
+      "3": {
+        "light": "Femininity, abundance, beauty, creation.",
+        "shadow": "Laziness, jealousy, excess.",
+        "advice": "Create with your hands and tend your body like a garden."
+      },
+      "4": {
+        "light": "Structure, leadership, stability.",
+        "shadow": "Control, rigidity, stubbornness.",
+        "advice": "Plan, but hand part of the work to others."
+      },
+      "5": {
+        "light": "Teacher, values, tradition.",
+        "shadow": "Dogma and preaching.",
+        "advice": "Share what you know and find your own mentor."
+      },
+      "6": {
+        "light": "Love, choice, the beauty of bonds.",
+        "shadow": "Indecision and living for approval.",
+        "advice": "Choose with your heart and set boundaries."
+      },
+      "7": {
+        "light": "Movement, goals, victory, travel.",
+        "shadow": "Aggression, haste, running away.",
+        "advice": "One goal at a time and you will go far."
+      },
+      "8": {
+        "light": "Balance, honesty, the law.",
+        "shadow": "Judging and harshness.",
+        "advice": "Keep your word and put your affairs in order."
+      },
+      "9": {
+        "light": "Depth, wisdom, a solitude that teaches.",
+        "shadow": "Isolation and coldness.",
+        "advice": "Make time alone, then share what you found."
+      },
+      "10": {
+        "light": "Luck, flow, change.",
+        "shadow": "Fatalism, chaos, gambling.",
+        "advice": "Say yes to chances and keep your rhythm."
+      },
+      "11": {
+        "light": "Strength, energy, courage.",
+        "shadow": "Overwork, anger, burnout.",
+        "advice": "Move and play sport: give the energy an outlet."
+      },
+      "12": {
+        "light": "Service, a new perspective, empathy.",
+        "shadow": "Victimhood, standstill, feeling wronged.",
+        "advice": "Look from another side; help without losing yourself."
+      },
+      "13": {
+        "light": "Transformation, ending and renewal.",
+        "shadow": "Fear of change, clinging to the old.",
+        "advice": "Let go of what has already ended."
+      },
+      "14": {
+        "light": "Harmony, measure, healing.",
+        "shadow": "Extremes, or lukewarmness.",
+        "advice": "Moderation, art and a calm pace."
+      },
+      "15": {
+        "light": "Charisma, desire, magnetism, money.",
+        "shadow": "Addictions and temptations.",
+        "advice": "Use your magnetism with awareness."
+      },
+      "16": {
+        "light": "Breakthrough, building anew.",
+        "shadow": "Destruction, pride, crises.",
+        "advice": "Build on firm foundations, with humility."
+      },
+      "17": {
+        "light": "Inspiration, talent, hope, fame.",
+        "shadow": "Vanity and unlived dreams.",
+        "advice": "Show your gift to the world."
+      },
+      "18": {
+        "light": "Intuition, imagination, dreams.",
+        "shadow": "Illusions, fears, unclear waters.",
+        "advice": "Look your fears in the eye; trust dreams, check the facts."
+      },
+      "19": {
+        "light": "Joy, success, warmth, children.",
+        "shadow": "Arrogance, shining until you burn out.",
+        "advice": "Share your joy and play."
+      },
+      "20": {
+        "light": "Family line, rebirth, calling.",
+        "shadow": "Family conflicts, guilt.",
+        "advice": "Heal family ties and forgive."
+      },
+      "21": {
+        "light": "Wholeness, travel, freedom, the world.",
+        "shadow": "Lack of fulfilment, scattering.",
+        "advice": "Widen your horizons and close your cycles."
+      },
+      "22": {
+        "light": "Freedom, lightness, a new start.",
+        "shadow": "Irresponsibility, chaos.",
+        "advice": "Freedom, with responsibility."
+      }
+    },
+    "roles": {
+      "personality": {
+        "title": "Personality",
+        "text": "How people see you and how you act day to day (birth day)."
+      },
+      "talent": {
+        "title": "Talent",
+        "text": "Your gift from above: what comes easily to you (month)."
+      },
+      "money": {
+        "title": "Money",
+        "text": "The money channel: how you earn and what supports you materially (year)."
+      },
+      "karma": {
+        "title": "Karmic tail",
+        "text": "The lesson brought from the past: what you learn all your life."
+      },
+      "centre": {
+        "title": "Centre",
+        "text": "Comfort zone and your main energy: you always come back to it."
+      },
+      "father": {
+        "title": "Father's line",
+        "text": "What you get from your father's family: tasks and gifts of the male line."
+      },
+      "mother": {
+        "title": "Mother's line",
+        "text": "What you get from your mother's family: tasks and gifts of the female line."
+      },
+      "heart": {
+        "title": "Heart",
+        "text": "The heart's voice: what you really want."
+      },
+      "work": {
+        "title": "Work",
+        "text": "Where your energy works best in your job."
+      },
+      "balance": {
+        "title": "Balance point",
+        "text": "The middle of the money and love channel: in harmony, both flow."
+      },
+      "moneyPoint": {
+        "title": "Money gate",
+        "text": "What draws money to you: the direction of work and income."
+      },
+      "lovePoint": {
+        "title": "Love gate",
+        "text": "What love you seek and how you draw a partner."
+      },
+      "sky": {
+        "title": "Sky",
+        "text": "Spiritual line (talent + karma): why you are here."
+      },
+      "earth": {
+        "title": "Earth",
+        "text": "Material line (personality + money): what you build in the world."
+      },
+      "personal": {
+        "title": "Personal purpose",
+        "text": "Until about 40: find yourself, join sky and earth."
+      },
+      "male": {
+        "title": "Male line",
+        "text": "Patterns and strength from the male side of the family."
+      },
+      "female": {
+        "title": "Female line",
+        "text": "Patterns and strength from the female side of the family."
+      },
+      "social": {
+        "title": "Social purpose",
+        "text": "From 40 to 60: your place among people and in your family."
+      },
+      "spiritual": {
+        "title": "Spiritual purpose",
+        "text": "After 60: the gift you leave to others."
+      },
+      "planetary": {
+        "title": "Planetary purpose",
+        "text": "The widest circle: what you bring to the world."
+      }
+    },
+    "chakras": {
+      "sahasrara": {
+        "name": "Sahasrara · crown",
+        "area": "meaning, purpose"
+      },
+      "ajna": {
+        "name": "Ajna · third eye",
+        "area": "intuition, vision"
+      },
+      "vishuddha": {
+        "name": "Vishuddha · throat",
+        "area": "voice, expression"
+      },
+      "anahata": {
+        "name": "Anahata · heart",
+        "area": "love, bonds"
+      },
+      "manipura": {
+        "name": "Manipura · solar plexus",
+        "area": "will, centre"
+      },
+      "svadhisthana": {
+        "name": "Svadhisthana · sacral",
+        "area": "pleasure, money"
+      },
+      "muladhara": {
+        "name": "Muladhara · root",
+        "area": "body, safety"
+      }
+    }
+  },
+  "Angel": {
+    "kicker": "Numbers and hours",
+    "title": "Angel numbers and mirror hours",
+    "lead": "Keep seeing 11:11 or 444? Type the number or the time and read what it means.",
+    "tabAngel": "Angel numbers",
+    "tabMirror": "Mirror hours",
+    "search": "Type a number or a time",
+    "go": "Read",
+    "digits": "Digits in this number",
+    "arcanum": "Arcanum",
+    "double": "Double",
+    "reversed": "Reversed",
+    "now": "It is a mirror hour right now!",
+    "nextMirror": "Next: {time}",
+    "mirrorText": "Hour {h} carries arcanum {a}: {light} The sum {s} gives arcanum {b}.",
+    "composed": "This number has no own reading, so we read it from its digits and its arcanum.",
+    "disclaimer": "For reflection and inspiration.",
+    "digit": {
+      "0": "Wholeness, potential, a new cycle.",
+      "1": "Beginnings, will, your thoughts create.",
+      "2": "Partnership, trust, patience.",
+      "3": "Creativity, joy, voice.",
+      "4": "Foundations, order, protection.",
+      "5": "Change, freedom, movement.",
+      "6": "Home, care, balance of the heart.",
+      "7": "Spirit, knowledge, intuition.",
+      "8": "Abundance, power, agency.",
+      "9": "Completion, wisdom, service."
+    },
+    "num": {
+      "000": "Everything begins again: a clean page and support.",
+      "111": "Watch your thoughts: they are coming true. Time for a fresh start.",
+      "222": "You are on the right path. Trust and be patient.",
+      "333": "Your guides are near. Express yourself without fear.",
+      "444": "You are protected. Build calmly, brick by brick.",
+      "555": "Change is coming: let go of the old and open up.",
+      "666": "Come back to balance: body, home and heart before fear.",
+      "777": "A lucky run and a spiritual yes: keep going.",
+      "888": "Abundance is flowing: accept what you have earned.",
+      "999": "A chapter is closing. Say goodbye with gratitude.",
+      "1111": "A gate is opening: make a wish, it is listening.",
+      "1212": "Step out of your comfort zone; support follows you.",
+      "1234": "Step by step: everything is falling into the right order.",
+      "2222": "Harmony in relationships: good decisions made together.",
+      "1010": "Awakening: your life is moving to a new level."
     }
   }
 }

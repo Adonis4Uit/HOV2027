@@ -1392,7 +1392,8 @@
       "lockedText": "Dom czyta zamknięte rozdziały dla Ciebie: każdy punkt z arkanem, jego cieniem i tym, co każe Ci nosić. Możesz je też otworzyć w HOV APP za Venus Point lub w Premium.",
       "reading": "Zamów odczyt",
       "app": "Otwórz w HOV APP"
-    }
+    },
+    "proCta": "Pełna matryca Pro"
   },
   "Tarot": {
     "metaTitle": "Tarot Wenus",
@@ -3507,7 +3508,9 @@
         "tarot": "Tarot",
         "yesno": "Tak czy nie",
         "matrix": "Matryca Przeznaczenia",
-        "numbers": "Numerologia"
+        "numbers": "Numerologia",
+        "pro": "Matryca Pro",
+        "angel": "Liczby anielskie"
       }
     },
     "scanner": {
@@ -6835,6 +6838,321 @@
       "share": "Udostępnij",
       "download": "Pobierz",
       "wallNote": "Zapisz obraz i ustaw go jako tapetę w ustawieniach telefonu. Jutro będzie nowa."
+    }
+  },
+  "MatrixPro": {
+    "kicker": "Matryca Pro",
+    "title": "Pełna matryca przeznaczenia",
+    "lead": "Około 40 punktów z jednej daty: osobowość, talent, pieniądze, miłość, ród, czakry, cele życia i linia wieku od 0 do 80 lat. Liczone w przeglądarce, nic nie wysyłamy.",
+    "solo": "Jedna osoba",
+    "pair": "Para",
+    "date": "Data urodzenia",
+    "dateB": "Data urodzenia partnera",
+    "relDate": "Początek związku (opcjonalnie)",
+    "name": "Imię (opcjonalnie)",
+    "calculate": "Oblicz",
+    "tabMap": "Mapa",
+    "tabChakra": "Czakry",
+    "tabAge": "Linia wieku",
+    "tabCode": "Twój kod",
+    "tabPurpose": "Cele",
+    "tapHint": "Dotknij punktu, aby zobaczyć jego znaczenie.",
+    "light": "Światło",
+    "shadow": "Cień",
+    "advice": "Rada",
+    "line": "Ta linia",
+    "chakraBody": "Ciało",
+    "chakraEnergy": "Energia",
+    "chakraEmotion": "Emocje",
+    "chakraTotal": "Razem",
+    "chakraLead": "Mapa zdrowia: energia ciała, energia ducha i ich suma dla każdej czakry. Liczba to arkan, który na nią działa.",
+    "ageLead": "Co 10 lat inny punkt matrycy, a pomiędzy nimi arkan co 1¼ roku.",
+    "ageNow": "Teraz ({age} lat)",
+    "ageNext": "Następna zmiana w wieku {age}",
+    "years": "lat",
+    "codeLead": "Energie, które powtarzają się w twoich głównych punktach, to twój kod: grają mocniej niż inne.",
+    "repeated": "Powtarzają się",
+    "times": "× {n}",
+    "missing": "Nie ma ich w matrycy",
+    "none": "Brak powtórzeń: twoja matryca jest bardzo zróżnicowana.",
+    "year": "Arkan roku {year}",
+    "relation": "Liczba związku",
+    "relationText": "Arkan dnia, w którym się poznaliście lub pobraliście: energia, która prowadzi waszą historię.",
+    "pairLead": "Matryca pary: każdy punkt to suma waszych punktów. Centrum to serce związku, pieniądze to wspólny budżet, ogon karmiczny to wspólna lekcja.",
+    "report": "Zamów pełny raport PDF",
+    "disclaimer": "Matryca to narzędzie do refleksji i inspiracji, nie diagnoza ani porada medyczna, prawna czy finansowa.",
+    "share": "Udostępnij",
+    "print": "Drukuj",
+    "energy": {
+      "1": {
+        "light": "Inicjatywa, słowo, początek: umiesz zacząć i przekonać.",
+        "shadow": "Rozproszenie i manipulacja słowem.",
+        "advice": "Zacznij jedną rzecz i doprowadź ją do końca."
+      },
+      "2": {
+        "light": "Intuicja, mądrość, spokój: wiesz, zanim ktoś powie.",
+        "shadow": "Bierność, sekrety, zamykanie się w sobie.",
+        "advice": "Słuchaj swojego głosu, zapisuj sny i przeczucia."
+      },
+      "3": {
+        "light": "Kobiecość, obfitość, piękno, tworzenie.",
+        "shadow": "Lenistwo, zazdrość, nadmiar.",
+        "advice": "Twórz rękami i dbaj o ciało jak o ogród."
+      },
+      "4": {
+        "light": "Struktura, przywództwo, stabilność.",
+        "shadow": "Kontrola, sztywność, upór.",
+        "advice": "Planuj, ale oddawaj część pracy innym."
+      },
+      "5": {
+        "light": "Nauczyciel, wartości, tradycja.",
+        "shadow": "Dogmatyzm i pouczanie.",
+        "advice": "Dziel się wiedzą i znajdź swojego mentora."
+      },
+      "6": {
+        "light": "Miłość, wybór, piękno relacji.",
+        "shadow": "Niezdecydowanie i życie dla aprobaty.",
+        "advice": "Wybieraj sercem i stawiaj granice."
+      },
+      "7": {
+        "light": "Ruch, cel, zwycięstwo, podróże.",
+        "shadow": "Agresja, pośpiech, ucieczka.",
+        "advice": "Jeden cel naraz, a dojedziesz daleko."
+      },
+      "8": {
+        "light": "Równowaga, uczciwość, prawo.",
+        "shadow": "Osądzanie i surowość.",
+        "advice": "Dotrzymuj słowa i porządkuj sprawy."
+      },
+      "9": {
+        "light": "Głębia, mądrość, samotność, która uczy.",
+        "shadow": "Izolacja i chłód.",
+        "advice": "Znajdź czas dla siebie, potem dziel się tym, co odkryłaś."
+      },
+      "10": {
+        "light": "Szczęście, przepływ, zmiana.",
+        "shadow": "Fatalizm, chaos, hazard.",
+        "advice": "Mów tak szansom i trzymaj swój rytm."
+      },
+      "11": {
+        "light": "Siła, energia, odwaga.",
+        "shadow": "Przepracowanie, złość, wypalenie.",
+        "advice": "Ruch i sport: daj energii ujście."
+      },
+      "12": {
+        "light": "Służba, nowa perspektywa, empatia.",
+        "shadow": "Ofiara, zastój, poczucie krzywdy.",
+        "advice": "Spójrz z innej strony; pomagaj, nie gubiąc siebie."
+      },
+      "13": {
+        "light": "Przemiana, koniec i odnowa.",
+        "shadow": "Lęk przed zmianą, trzymanie się starego.",
+        "advice": "Puść to, co się już skończyło."
+      },
+      "14": {
+        "light": "Harmonia, umiar, uzdrawianie.",
+        "shadow": "Skrajności albo letniość.",
+        "advice": "Umiar, sztuka i spokojne tempo."
+      },
+      "15": {
+        "light": "Charyzma, pożądanie, magnetyzm, pieniądze.",
+        "shadow": "Uzależnienia i pokusy.",
+        "advice": "Używaj swojego magnetyzmu świadomie."
+      },
+      "16": {
+        "light": "Przełom, budowanie od nowa.",
+        "shadow": "Burzenie, pycha, kryzysy.",
+        "advice": "Buduj na mocnych fundamentach, z pokorą."
+      },
+      "17": {
+        "light": "Inspiracja, talent, nadzieja, sława.",
+        "shadow": "Próżność i niespełnione marzenia.",
+        "advice": "Pokaż swój dar światu."
+      },
+      "18": {
+        "light": "Intuicja, wyobraźnia, sny.",
+        "shadow": "Iluzje, lęki, niejasność.",
+        "advice": "Patrz w oczy swoim lękom; ufaj snom, ale sprawdzaj fakty."
+      },
+      "19": {
+        "light": "Radość, sukces, ciepło, dzieci.",
+        "shadow": "Arogancja, świecenie do wypalenia.",
+        "advice": "Dziel się radością i baw się."
+      },
+      "20": {
+        "light": "Ród, odrodzenie, powołanie.",
+        "shadow": "Konflikty w rodzinie, poczucie winy.",
+        "advice": "Ulecz więzi z rodziną i wybacz."
+      },
+      "21": {
+        "light": "Pełnia, podróże, wolność, świat.",
+        "shadow": "Niespełnienie i rozproszenie.",
+        "advice": "Poszerzaj horyzonty i zamykaj cykle."
+      },
+      "22": {
+        "light": "Wolność, lekkość, nowy początek.",
+        "shadow": "Nieodpowiedzialność, chaos.",
+        "advice": "Wolność, ale z odpowiedzialnością."
+      }
+    },
+    "roles": {
+      "personality": {
+        "title": "Osobowość",
+        "text": "Jak cię widzą i jak działasz na co dzień (dzień urodzenia)."
+      },
+      "talent": {
+        "title": "Talent",
+        "text": "Dar z nieba: to, co przychodzi ci łatwo (miesiąc)."
+      },
+      "money": {
+        "title": "Pieniądze",
+        "text": "Kanał pieniędzy: jak zarabiasz i co cię materialnie wspiera (rok)."
+      },
+      "karma": {
+        "title": "Ogon karmiczny",
+        "text": "Lekcja przyniesiona z przeszłości: to, czego uczysz się całe życie."
+      },
+      "centre": {
+        "title": "Centrum",
+        "text": "Zona komfortu i twoja główna energia: wracasz do niej zawsze."
+      },
+      "father": {
+        "title": "Linia ojca",
+        "text": "Co dostajesz od rodu ojca: zadania i dary męskiej linii."
+      },
+      "mother": {
+        "title": "Linia matki",
+        "text": "Co dostajesz od rodu matki: zadania i dary kobiecej linii."
+      },
+      "heart": {
+        "title": "Serce",
+        "text": "Głos serca: to, czego naprawdę pragniesz."
+      },
+      "work": {
+        "title": "Praca",
+        "text": "Gdzie twoja energia najlepiej się realizuje w pracy."
+      },
+      "balance": {
+        "title": "Punkt równowagi",
+        "text": "Środek kanału pieniędzy i miłości: gdy jest w harmonii, oba płyną."
+      },
+      "moneyPoint": {
+        "title": "Wejście pieniędzy",
+        "text": "Czym przyciągasz pieniądze: kierunek pracy i dochodu."
+      },
+      "lovePoint": {
+        "title": "Wejście miłości",
+        "text": "Jakiej miłości szukasz i jak przyciągasz partnera."
+      },
+      "sky": {
+        "title": "Niebo",
+        "text": "Duchowa linia (talent + karma): po co tu jesteś."
+      },
+      "earth": {
+        "title": "Ziemia",
+        "text": "Materialna linia (osobowość + pieniądze): co budujesz w świecie."
+      },
+      "personal": {
+        "title": "Cel osobisty",
+        "text": "Do 40 lat: odnaleźć siebie, połączyć niebo i ziemię."
+      },
+      "male": {
+        "title": "Linia męska",
+        "text": "Programy i siła z męskiej strony rodu."
+      },
+      "female": {
+        "title": "Linia kobieca",
+        "text": "Programy i siła z kobiecej strony rodu."
+      },
+      "social": {
+        "title": "Cel społeczny",
+        "text": "Od 40 do 60 lat: twoje miejsce wśród ludzi i w rodzie."
+      },
+      "spiritual": {
+        "title": "Cel duchowy",
+        "text": "Po 60 latach: dar, który zostawiasz innym."
+      },
+      "planetary": {
+        "title": "Cel planetarny",
+        "text": "Najszerszy krąg: co wnosisz w świat."
+      }
+    },
+    "chakras": {
+      "sahasrara": {
+        "name": "Sahasrara · korona",
+        "area": "sens, cel"
+      },
+      "ajna": {
+        "name": "Adźna · trzecie oko",
+        "area": "intuicja, wizja"
+      },
+      "vishuddha": {
+        "name": "Wiśuddha · gardło",
+        "area": "głos, wyrażanie"
+      },
+      "anahata": {
+        "name": "Anahata · serce",
+        "area": "miłość, relacje"
+      },
+      "manipura": {
+        "name": "Manipura · splot słoneczny",
+        "area": "wola, centrum"
+      },
+      "svadhisthana": {
+        "name": "Swadhisthana · sakralna",
+        "area": "przyjemność, pieniądze"
+      },
+      "muladhara": {
+        "name": "Muladhara · korzeń",
+        "area": "ciało, bezpieczeństwo"
+      }
+    }
+  },
+  "Angel": {
+    "kicker": "Liczby i godziny",
+    "title": "Liczby anielskie i lustrzane godziny",
+    "lead": "Widzisz wciąż 11:11 albo 444? Wpisz liczbę lub godzinę i przeczytaj, co znaczy.",
+    "tabAngel": "Liczby anielskie",
+    "tabMirror": "Lustrzane godziny",
+    "search": "Wpisz liczbę lub godzinę",
+    "go": "Sprawdź",
+    "digits": "Cyfry w tej liczbie",
+    "arcanum": "Arkan",
+    "double": "Podwójne",
+    "reversed": "Odwrócone",
+    "now": "Teraz jest lustrzana godzina!",
+    "nextMirror": "Następna: {time}",
+    "mirrorText": "Godzina {h} niesie arkan {a}: {light} Suma {s} daje arkan {b}.",
+    "composed": "Ta liczba nie ma osobnego opisu, więc czytamy ją z cyfr i z arkanu.",
+    "disclaimer": "Do refleksji i inspiracji.",
+    "digit": {
+      "0": "Pełnia, potencjał, nowy cykl.",
+      "1": "Początek, wola, twoje myśli tworzą.",
+      "2": "Partnerstwo, zaufanie, cierpliwość.",
+      "3": "Twórczość, radość, głos.",
+      "4": "Fundamenty, porządek, opieka.",
+      "5": "Zmiana, wolność, ruch.",
+      "6": "Dom, troska, równowaga serca.",
+      "7": "Duchowość, wiedza, intuicja.",
+      "8": "Obfitość, siła, sprawczość.",
+      "9": "Zakończenie, mądrość, służba."
+    },
+    "num": {
+      "000": "Wszystko zaczyna się od nowa: czysta karta i wsparcie.",
+      "111": "Pilnuj myśli: właśnie się spełniają. Czas na nowy start.",
+      "222": "Jesteś na dobrej drodze. Ufaj i bądź cierpliwa.",
+      "333": "Opiekunowie są blisko. Wyraź siebie bez lęku.",
+      "444": "Jesteś chroniona. Buduj spokojnie, cegła po cegle.",
+      "555": "Nadchodzi zmiana: puść stare i otwórz się.",
+      "666": "Wróć do równowagi: ciało, dom i serce przed lękiem.",
+      "777": "Szczęśliwa passa i duchowe potwierdzenie: idź dalej.",
+      "888": "Obfitość płynie: przyjmij to, co zapracowane.",
+      "999": "Zamyka się rozdział. Pożegnaj go z wdzięcznością.",
+      "1111": "Brama się otwiera: pomyśl życzenie, ono słucha.",
+      "1212": "Wyjdź ze strefy komfortu, wsparcie idzie za tobą.",
+      "1234": "Krok po kroku: wszystko układa się we właściwej kolejności.",
+      "2222": "Harmonia w związkach: dobre decyzje we dwoje.",
+      "1010": "Przebudzenie: twoje życie wchodzi na nowy poziom."
     }
   }
 }

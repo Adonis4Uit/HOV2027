@@ -2,6 +2,9 @@ import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppTarot } from "@/components/hovapp/AppUnlocks";
 import { AppMatrixChapters } from "@/components/hovapp/AppMatrixChapters";
+import { MatrixPro } from "@/components/matrix/MatrixPro";
+import { AngelHours } from "@/components/numerology/AngelHours";
+import { sectionOn } from "@/lib/settings";
 import { NumerologyExperience } from "@/components/matrix/NumerologyExperience";
 import { YesNo } from "@/components/tarot/TarotExtras";
 import { signNames } from "@/lib/i18n-helpers";
@@ -13,7 +16,8 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale);
   const [t, ui, { signs }, settings] = await Promise.all([getTranslations("HovApp.oracle"), getUiMedia(), signNames(), getSettings()]);
-  const parts = ["tarot", "yesno", "matrix", "numbers"] as const;
+  const [pro, angel] = await Promise.all([sectionOn("matrixPro"), sectionOn("angelHours")]);
+  const parts = ["tarot", "yesno", "matrix", ...(pro ? ["pro"] : []), "numbers", ...(angel ? ["angel"] : [])] as ("tarot" | "yesno" | "matrix" | "pro" | "numbers" | "angel")[];
   return (
     <div className="space-y-10">
       <header className="text-center">
@@ -32,10 +36,12 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
         <h2 className="mb-4 font-display text-3xl">{t("nav.matrix")}</h2>
         <AppMatrixChapters cost={settings.appPlans.costs.matrix} />
       </section>
+      {pro && <section id="pro" className="scroll-mt-32"><MatrixPro reportHref="/hovapp/oracle#matrix" /></section>}
       <section id="numbers" className="scroll-mt-32">
         <h2 className="mb-4 font-display text-3xl">{t("nav.numbers")}</h2>
         <Suspense><NumerologyExperience signNames={signs} /></Suspense>
       </section>
+      {angel && <section id="angel" className="scroll-mt-32"><AngelHours /></section>}
     </div>
   );
 }

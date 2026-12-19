@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { NumerologyExperience } from "@/components/matrix/NumerologyExperience";
+import { AngelHours } from "@/components/numerology/AngelHours";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { getSiteImages, getUiMedia } from "@/lib/site-media";
 import Image from "next/image";
@@ -42,6 +43,12 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
           <NumerologyExperience signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))} />
         </Suspense>
       </section>
+
+      {(await sectionOn("angelHours")) && (
+        <section id="angel" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-24">
+          <AngelHours />
+        </section>
+      )}
 
       {/* Number of the day */}
       <section className="mt-28 bg-[#0C0B0D] text-[#EDE6DA]">

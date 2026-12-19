@@ -12,6 +12,7 @@ import { getSiteImages, PURPOSE_KEYS } from "@/lib/site-media";
 import Image from "next/image";
 import { MatrixCompat } from "@/components/matrix/MatrixCompat";
 import { YearArcanum } from "@/components/matrix/YearArcanum";
+import { MatrixPro } from "@/components/matrix/MatrixPro";
 import { getUiMedia } from "@/lib/site-media";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -28,11 +29,13 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
   const imgs = await getSiteImages();
   const heroImg = imgs.pages;
   const tr = await getTranslations("Readings");
+  const pro = await sectionOn("matrixPro");
   return (
     <>
       <PageHero page="matrix" image={heroImg.matrix} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
         <a href="#calc" className={heroBtn}>{t("calculate")}</a>
         <a href="#pair" className={heroBtnGhost}>{t("pairCta")}</a>
+        {pro && <a href="#pro" className={heroBtnGhost}>{t("proCta")}</a>}
       </PageHero>
       <ArcanaRibbon locale={locale} className="mt-10" mobileArrows={(await getSettings()).floatDock.ribbonArrows} />
       <section id="calc" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-8">
@@ -40,6 +43,11 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
           <MatrixExperience />
         </Suspense>
       </section>
+      {pro && (
+        <section id="pro" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+          <MatrixPro />
+        </section>
+      )}
       <section id="year" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
         <YearArcanum cover={(await getUiMedia())["decor.year"]} />
       </section>
