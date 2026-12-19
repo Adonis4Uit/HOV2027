@@ -1,0 +1,48 @@
+{
+  "name": "house-of-venus-desktop",
+  "productName": "House of Venus",
+  "version": "1.0.0",
+  "description": "House of Venus for Windows and Linux: the boutique and the HOV Venus App in their own window.",
+  "main": "main.js",
+  "author": "AdoniS4U <hov@houseofvenus.pl>",
+  "homepage": "https://houseofvenus.pl",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --x64 --publish never",
+    "dist:linux": "electron-builder --linux --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "pl.houseofvenus.desktop",
+    "productName": "House of Venus",
+    "copyright": "© House of Venus",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "offline.html", "icon.png", "package.json"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "House of Venus",
+      "artifactName": "House-of-Venus-Setup-${version}.${ext}"
+    },
+    "portable": { "artifactName": "House-of-Venus-Portable-${version}.${ext}" },
+    "linux": {
+      "target": ["AppImage"],
+      "icon": "build/icon.png",
+      "category": "Network",
+      "artifactName": "House-of-Venus-${version}.${ext}"
+    },
+    "publish": null
+  }
+}

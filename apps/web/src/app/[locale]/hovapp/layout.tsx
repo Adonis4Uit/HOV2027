@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppShell } from "@/components/hovapp/AppShell";
 import { Opening } from "@/components/brand/Opening";
 import { ServiceWorker } from "@/components/layout/InstallApp";
+import { NativeBridge } from "@/components/hovapp/NativeBridge";
 import { OracleProvider } from "@/components/matrix/OracleProvider";
 import { SiteUiProvider } from "@/components/ui/SiteUi";
 import { getOracle } from "@/lib/oracle";
@@ -49,6 +50,7 @@ export default async function HovAppLayout({ children, params }: { children: Rea
     <>
     <Opening cfg={settings.appBrand.opening} kind="app" locale={locale} />
     <ServiceWorker />
+    <NativeBridge />
     <script dangerouslySetInnerHTML={{ __html: `addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__hovBip=e})` }} />
     <SiteUiProvider value={{ oauth: settings.authProviders, zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets: imgs.planets, media: uiMedia, features: settings.features }}>
       <OracleProvider value={oracle}>

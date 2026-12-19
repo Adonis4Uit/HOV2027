@@ -28,3 +28,8 @@ done and what comes next) before touching anything.
     expensive model (or many credits for one thing) is used only after proposing it to the owner and getting a yes
     (say what, why and how many credits). The same rule holds for the HOV APP and for every other repository of the
     owner (ADOStudio AI, NOVAdonis).
+12. **Native apps (`native/`): version rule.** The Android APK («HOV Venus App») and the Windows / Linux app
+    («House of Venus») share `native/VERSION`, which started at **1.0.0 and always goes up by 0.0.1**, never jumps.
+    Every release builds the APK, the Windows installer + portable and the Linux AppImage
+    (`.github/workflows/native.yml`). The Android signing key is never in the repository (it is public): see
+    `docs/NATIVE-APPS.md`.

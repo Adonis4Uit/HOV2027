@@ -8,6 +8,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { useFeature, useSiteUi } from "@/components/ui/SiteUi";
 import { useAppConfig } from "./AppConfig";
 import { say3 } from "@/lib/app-brand";
+import { nativeShell, openOutside } from "@/lib/native";
 
 type Mode = "login" | "register" | "forgot";
 
@@ -50,8 +51,12 @@ export function AppAuth() {
   const oauthGo = async (p: (typeof providers)[number]) => {
     setBusy(p);
     setError("");
-    const { error } = await supabaseBrowser().auth.signInWithOAuth({ provider: p, options: { redirectTo: callback(locale, next) } });
-    if (error) { setBusy(""); setError(ta("oauthError")); }
+    // Google and Facebook refuse sign-in inside an app's web view: the Android app opens it in a browser tab, and
+    // the return link (an App Link to /api/auth/callback) comes back into the app, which finishes the sign-in.
+    const inApp = nativeShell() === "android";
+    const { data, error } = await supabaseBrowser().auth.signInWithOAuth({ provider: p, options: { redirectTo: callback(locale, next), skipBrowserRedirect: inApp } });
+    if (error) { setBusy(""); setError(ta("oauthError")); return; }
+    if (inApp && data?.url) { openOutside(data.url); setTimeout(() => setBusy(""), 4000); }
   };
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {

@@ -28,3 +28,12 @@ pnpm-debug.log*
 /data/geonames/*.txt
 /data/geonames/*.zip
 apps/web/AGENTS.md
+
+# Native app signing keys (never committed: the repository is public)
+keystore.properties
+*.p12
+*.jks
+*.keystore
+
+# Native apps: build output
+native/desktop/dist/

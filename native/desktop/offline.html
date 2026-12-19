@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>House of Venus</title>
+<style>
+  html,body{margin:0;height:100%;background:#0c0b0d;color:#f3ece1;font-family:"Segoe UI",system-ui,sans-serif}
+  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;box-sizing:border-box;text-align:center}
+  img{width:104px;height:104px;border-radius:24px}
+  h1{font-size:22px;font-weight:600;margin:4px 0 0}
+  p{margin:0;max-width:360px;line-height:1.55;color:#cbbfae}
+  button{margin-top:8px;border:0;border-radius:999px;padding:12px 30px;font-size:15px;font-weight:600;background:#c9a46a;color:#130f0a;cursor:pointer;min-width:190px}
+  button:hover{filter:brightness(1.08)}
+  small{color:#7f7686}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="">
+  <h1 id="t"></h1>
+  <p id="p"></p>
+  <button id="b" type="button"></button>
+  <small id="s"></small>
+</main>
+<script>
+  var q = new URLSearchParams(location.search), L = q.get("l") || "pl", U = q.get("u") || "";
+  var T = {
+    pl: ["Brak połączenia", "House of Venus potrzebuje internetu. Sprawdź połączenie i spróbuj ponownie.", "Spróbuj ponownie", "Spróbuję sam, gdy połączenie wróci."],
+    en: ["No connection", "House of Venus needs the internet. Check your connection and try again.", "Try again", "Trying again by itself when the connection is back."],
+    it: ["Nessuna connessione", "House of Venus ha bisogno di internet. Controlla la connessione e riprova.", "Riprova", "Riprovo da solo quando torna la connessione."]
+  }[L] || null;
+  if (!T) T = ["Brak połączenia", "House of Venus potrzebuje internetu. Sprawdź połączenie i spróbuj ponownie.", "Spróbuj ponownie", "Spróbuję sam, gdy połączenie wróci."];
+  document.documentElement.lang = L;
+  ["t", "p", "b", "s"].forEach(function (id, i) { document.getElementById(id).textContent = T[i]; });
+  var go = function () { window.hovDesktop && window.hovDesktop.retry(U); };
+  document.getElementById("b").onclick = go;
+  addEventListener("online", go);
+</script>
+</body>
+</html>

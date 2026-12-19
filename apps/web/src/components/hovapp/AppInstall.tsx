@@ -40,7 +40,7 @@ function useInstall() {
   useEffect(() => {
     const f = () => bump((n) => n + 1);
     subs.add(f);
-    const standalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    const standalone = /\bHOV(?:App|Desktop)\//.test(navigator.userAgent) || window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
     if (standalone) flag(true);
     let known = false;
     try { known = localStorage.getItem(FLAG) === "1"; } catch { /* storage blocked */ }

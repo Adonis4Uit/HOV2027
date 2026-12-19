@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "pl.houseofvenus.hovapp",
+      "sha256_cert_fingerprints": ["72:FB:57:BE:9D:CB:65:48:B5:77:65:91:3B:BE:C5:66:21:30:E9:91:7F:4D:7B:50:E8:20:36:E3:AB:F3:68:BE"]
+    }
+  }
+]

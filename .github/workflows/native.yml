@@ -1,0 +1,160 @@
+# House of Venus native apps: «HOV Venus App» for Android (APK) and «House of Venus» for Windows (installer and
+# portable) and Linux (AppImage). The pages come from the live site; these are only the windows around it.
+# One version for all: native/VERSION. When the Release native-v<version> does not exist yet, it is created.
+# The repository is public (Actions minutes are free); the Android signing key is never in it: the job gets it
+# from the Supabase edge function hov-sign, which checks GitHub's OIDC token (see docs/NATIVE-APPS.md).
+name: Native apps
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "native/**"
+      - ".github/workflows/native.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: native/android
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: Android SDK licences
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+      - name: Dependencies
+        run: npm ci || (sleep 15 && npm ci)
+      - name: Version into the user agent
+        run: |
+          V=$(cat ../VERSION)
+          node -e "const f='capacitor.config.json',c=require('./'+f);c.android.appendUserAgent='HOVApp/$V (Android)';require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
+          grep appendUserAgent capacitor.config.json
+      - name: Copy the config into the Android project
+        run: npx cap sync android
+      - name: Signing key (from hov-sign, checked with GitHub's OIDC token)
+        run: |
+          set -e
+          TOK=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=hov-sign" | jq -r .value)
+          test -n "$TOK" && test "$TOK" != null
+          R=$(curl -sS -X POST -H "Authorization: Bearer $TOK" https://kwtphyuywrnlxulanqsd.supabase.co/functions/v1/hov-sign)
+          KS=$(printf %s "$R" | jq -r '.ks // empty')
+          if [ -z "$KS" ]; then echo "::error title=Signing key::hov-sign gave no key ($(printf %s "$R" | jq -r '.error // "no answer"')). See docs/NATIVE-APPS.md"; exit 1; fi
+          PASS=$(printf %s "$R" | jq -r .pass)
+          echo "::add-mask::$PASS"
+          printf %s "$KS" | base64 -d > android/hovapp.p12
+          printf 'storeFile=hovapp.p12\nstorePassword=%s\nkeyAlias=hovapp\nkeyPassword=%s\n' "$PASS" "$PASS" > android/keystore.properties
+      - name: Build the signed APK
+        run: |
+          chmod +x android/gradlew
+          cd android && (./gradlew assembleRelease --no-daemon || (sleep 20 && ./gradlew assembleRelease --no-daemon))
+          V=$(cat ../../VERSION)
+          mkdir -p ../out && cp app/build/outputs/apk/release/app-release.apk "../out/HOV-Venus-App-$V.apk"
+          rm -f hovapp.p12 keystore.properties
+      - name: Check the signature (always the same key, or updates would not install)
+        run: |
+          AS=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)apksigner
+          C=$($AS verify --print-certs out/*.apk | grep -m1 "SHA-256" | awk '{print $NF}')
+          echo "::notice title=APK signature::$C"
+          test "$C" = "72fb57be9dcb6548b57765913bbec5662130e9917f4d7b50e82036e3abf368be" || { echo "::error title=Signature::the signature changed: the APK would not install over the previous one"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: native/android/out/*.apk
+          retention-days: 3
+
+  windows:
+    name: Windows app
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: native/desktop
+        shell: bash
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci || (sleep 15 && npm ci)
+      - run: npm pkg set version="$(cat ../VERSION)"
+      - name: Installer and portable
+        run: npx electron-builder --win --x64 --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            native/desktop/dist/*.exe
+          retention-days: 3
+
+  linux:
+    name: Linux app
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: native/desktop
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci || (sleep 15 && npm ci)
+      - run: npm pkg set version="$(cat ../VERSION)"
+      - name: AppImage
+        run: npx electron-builder --linux --x64 --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: native/desktop/dist/*.AppImage
+          retention-days: 3
+
+  release:
+    name: Release
+    needs: [android, windows, linux]
+    if: always() && github.ref == 'refs/heads/main' && needs.android.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Publish (once per version)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(cat native/VERSION); T="native-v$V"
+          ls -la out
+          awk -v v="## $V" '$0==v{f=1;next} /^## /{f=0} f' native/CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "House of Venus apps $V" > notes.md
+          if gh release view "$T" >/dev/null 2>&1; then
+            echo "::notice title=Release::$T exists: files replaced"
+          else
+            gh release create "$T" --title "House of Venus apps $V" --notes-file notes.md --target "$GITHUB_SHA"
+          fi
+          for f in out/*; do
+            for i in 1 2 3 4; do gh release upload "$T" "$f" --clobber && break; sleep $((i*10)); done
+          done
+          gh release view "$T" --json assets --jq '.assets[].name'

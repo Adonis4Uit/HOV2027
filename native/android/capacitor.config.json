@@ -1,0 +1,37 @@
+{
+  "appId": "pl.houseofvenus.hovapp",
+  "appName": "HOV Venus App",
+  "webDir": "www",
+  "server": {
+    "url": "https://houseofvenus.pl/hovapp",
+    "errorPath": "offline.html",
+    "allowNavigation": [
+      "houseofvenus.pl",
+      "www.houseofvenus.pl",
+      "checkout.stripe.com",
+      "*.stripe.com",
+      "secure.przelewy24.pl",
+      "sandbox.przelewy24.pl",
+      "go.przelewy24.pl"
+    ]
+  },
+  "android": {
+    "backgroundColor": "#0A0710",
+    "appendUserAgent": "HOVApp/1.0.0 (Android)",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#0A0710",
+      "androidScaleType": "CENTER_INSIDE",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0A0710",
+      "overlaysWebView": false
+    }
+  }
+}

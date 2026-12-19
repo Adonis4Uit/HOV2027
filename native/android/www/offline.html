@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HOV Venus App</title>
+<style>
+  html,body{margin:0;height:100%;background:#0A0710;color:#f3ece1;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px;box-sizing:border-box;text-align:center}
+  img{width:96px;height:96px;border-radius:24px;box-shadow:0 0 0 1px #ffffff14,0 18px 50px #3b5bff33}
+  h1{font-size:20px;font-weight:600;margin:4px 0 0;letter-spacing:.02em}
+  p{margin:0;max-width:300px;line-height:1.5;color:#cbbfae;font-size:15px}
+  button{margin-top:6px;border:0;border-radius:999px;padding:13px 28px;font-size:15px;font-weight:600;background:#e9d8b4;color:#120d18;min-width:180px}
+  button:active{transform:scale(.97)}
+  small{color:#8d8396;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="">
+  <h1 id="t">Brak połączenia</h1>
+  <p id="p">HOV Venus App potrzebuje internetu. Sprawdź Wi-Fi lub dane komórkowe i spróbuj ponownie.</p>
+  <button id="b" type="button">Spróbuj ponownie</button>
+  <small id="s"></small>
+</main>
+<script>
+  // Polish first (like the site); English or Italian when the phone speaks them.
+  var L = (navigator.language || "pl").slice(0, 2);
+  var T = {
+    en: ["No connection", "HOV Venus App needs the internet. Check your Wi-Fi or mobile data and try again.", "Try again", "Trying again by itself when the connection is back."],
+    it: ["Nessuna connessione", "HOV Venus App ha bisogno di internet. Controlla il Wi-Fi o i dati mobili e riprova.", "Riprova", "Riprovo da solo quando torna la connessione."],
+    pl: ["Brak połączenia", "HOV Venus App potrzebuje internetu. Sprawdź Wi-Fi lub dane komórkowe i spróbuj ponownie.", "Spróbuj ponownie", "Spróbuję sam, gdy połączenie wróci."]
+  }[L] || null;
+  if (!T) T = ["Brak połączenia", "HOV Venus App potrzebuje internetu. Sprawdź Wi-Fi lub dane komórkowe i spróbuj ponownie.", "Spróbuj ponownie", "Spróbuję sam, gdy połączenie wróci."];
+  document.documentElement.lang = ["en", "it"].indexOf(L) >= 0 ? L : "pl";
+  ["t", "p", "b", "s"].forEach(function (id, i) { document.getElementById(id).textContent = T[i]; });
+  var go = function () { location.href = "https://houseofvenus.pl/hovapp"; };
+  document.getElementById("b").onclick = go;
+  addEventListener("online", go);
+</script>
+</body>
+</html>
