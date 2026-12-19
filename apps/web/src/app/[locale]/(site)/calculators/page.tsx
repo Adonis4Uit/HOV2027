@@ -9,7 +9,7 @@ import type { SectionKey } from "@/lib/sections";
 import { getSiteImages } from "@/lib/site-media";
 
 /** [key, link, icon, section switch that hides it, paid] — texts in messages › Calculators (Admin › Site texts). */
-const PIC: Record<string, string> = { matrix: "matrix_pro", compat: "couple", numerology: "numerology", energies: "energies", passport: "calculators", reports: "first_letter", astrology: "year" };
+const PIC: Record<string, string> = { matrix: "matrix_pro", compat: "couple", numerology: "numerology", energies: "energies", passport: "calculators", reports: "first_letter", astrology: "year", angel: "angel", numbers: "numbers", tarot: "tarot" };
 const ITEMS: [string, string, IconName, SectionKey, boolean?][] = [
   ["matrix", "/matrix", "matrix", "matrix"],
   ["compat", "/matrix#pair", "heart", "matrix"],
