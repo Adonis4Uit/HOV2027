@@ -80,6 +80,9 @@ export const vaultList = (o: { q?: string; album?: string; fav?: boolean; kind?:
 export const vaultAdd = (id: string) => withPw<{ ok: boolean; url?: string; error?: string }>({ op: "vaultAdd", id }, 120_000);
 /** Moves a private image back to the shared library. */
 export const vaultPublic = (id: string) => withPw<{ ok: boolean; url?: string; error?: string }>({ op: "vaultPublic", id }, 120_000);
+/** Where the vault lives, and copying it between Supabase and the site server (password given by the File manager). */
+export type VaultStore = { ok: boolean; server?: number; supabase?: number; backups?: number; moved?: number; left?: number; errors?: string[]; error?: string };
+export const vaultStoreOp = (op: "vaultStore" | "vaultToServer" | "vaultToSupabase", password: string) => fn<VaultStore>({ op, password }, 180_000) as Promise<VaultStore>;
 export const vaultDelete = (id: string) => withPw<{ ok: boolean; error?: string }>({ op: "vaultDelete", id });
 export const vaultUpdate = (id: string, patch: { favorite?: boolean; album?: string; tags?: string[] }) => withPw<{ ok: boolean }>({ op: "vaultUpdate", id, ...patch });
 export const vaultPass = (which: "vault" | "gate", next: string) => withPw<{ ok: boolean; error?: string }>({ op: "vaultPass", which, next }).then((r) => { if (r.ok && which === "vault") PW = next; return r; });

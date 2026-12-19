@@ -13,7 +13,7 @@ import { setSetting } from "@/lib/actions/admin";
 import { FILE_AREAS, USE_AREAS, USE_DEFAULT, type FileArea, type FilesSettings, type FilesUse, type FileStore, type UseArea } from "@/lib/files-settings";
 import { cn } from "@/lib/cn";
 import { ZoomViewer } from "@/components/aistudio/ZoomViewer";
-import { useVault, vaultInfo } from "@/lib/ai-vault";
+import { useVault, vaultInfo, vaultStoreOp, type VaultStore } from "@/lib/ai-vault";
 import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card } from "./ui";
 
@@ -50,6 +50,14 @@ const T = {
   useAreas: { site: { pl: "Strona", en: "Site", it: "Sito" }, app: { pl: "Aplikacja HOV APP", en: "HOV APP", it: "HOV APP" }, ai: { pl: "Biblioteka AI", en: "AI library", it: "Libreria IA" }, social: { pl: "Social", en: "Social", it: "Social" } } as Record<UseArea, Record<Loc, string>>,
   useBusy: { pl: "Przełączam", en: "Switching", it: "Cambio" },
   locked: { pl: "Folder prywatny jest zamknięty", en: "The private folder is locked", it: "La cartella privata è chiusa" },
+  vsTitle: { pl: "Gdzie jest sejf", en: "Where the vault lives", it: "Dove sta la cartella privata" },
+  vsLead: { pl: "Kopiuje prywatne obrazy z Supabase na serwer (folder vault). Kopia w Supabase zostaje jako zapasowa; sejf pokazuje odtąd kopię z serwera. Możesz w każdej chwili wrócić.", en: "Copies the private images from Supabase to the server (vault folder). The Supabase copy stays as a backup; from now on the vault shows the server copy. You can switch back at any time.", it: "Copia le immagini private da Supabase al server (cartella vault). La copia su Supabase resta come riserva; da ora la cartella privata mostra la copia del server. Puoi tornare indietro quando vuoi." },
+  vsOnServer: { pl: "na serwerze", en: "on the server", it: "sul server" },
+  vsOnSupa: { pl: "w Supabase", en: "on Supabase", it: "su Supabase" },
+  vsBackups: { pl: "z kopią zapasową", en: "with a backup", it: "con copia di riserva" },
+  vsToServer: { pl: "Skopiuj wszystko na serwer", en: "Copy everything to the server", it: "Copia tutto sul server" },
+  vsToSupa: { pl: "Wróć do Supabase", en: "Back to Supabase", it: "Torna a Supabase" },
+  vsDone: { pl: "Gotowe", en: "Done", it: "Fatto" },
   lockedLead: { pl: "Otwiera go tylko właścicielka sejfu z hasłem sejfu. Hasło nie jest nigdzie zapisywane; pliki otwierają się tylko przez linki podpisane na 1 godzinę.", en: "Only the owner of the vault opens it, with the vault password. The password is not saved anywhere; files open only through links signed for 1 hour.", it: "La apre solo la proprietaria della cartella, con la password della cartella. La password non viene salvata da nessuna parte; i file si aprono solo con link firmati per 1 ora." },
   pw: { pl: "Hasło sejfu", en: "Vault password", it: "Password della cartella" },
   unlock: { pl: "Otwórz", en: "Unlock", it: "Sblocca" },
@@ -339,6 +347,8 @@ export function FileManager({ initial, admin, root = "", use: use0 = USE_DEFAULT
         </Card>
       )}
 
+      {admin && !root && vault.owner && store === "private" && unlocked && <VaultStoreCard L={L} />}
+
       {store === "private" && !unlocked ? (
         <Card title={T.locked[L]}>
           <p className="mb-3 text-sm leading-relaxed text-black/55 dark:text-white/55">{T.lockedLead[L]}</p>
@@ -458,5 +468,43 @@ export function FileManager({ initial, admin, root = "", use: use0 = USE_DEFAULT
         <ZoomViewer items={imgs.map((f) => ({ url: urlOf(f), key: f.path }))} index={Math.min(at, imgs.length - 1)} onIndex={setAt} onClose={() => setAt(null)} />
       )}
     </div>
+  );
+}
+
+/** Owner only, vault open: copies the private images between Supabase and the site server (hov-ai vaultTo*). */
+function VaultStoreCard({ L }: { L: Loc }) {
+  const [st, setSt] = useState<VaultStore | null>(null);
+  const [busy, setBusy] = useState<"" | "srv" | "sup">("");
+  const [err, setErr] = useState<string[]>([]);
+  const load = () => void vaultStoreOp("vaultStore", VPW).then(setSt);
+  useEffect(load, []);
+  const run = async (op: "vaultToServer" | "vaultToSupabase") => {
+    setBusy(op === "vaultToServer" ? "srv" : "sup");
+    setErr([]);
+    for (let i = 0; i < 100; i++) {
+      const r = await vaultStoreOp(op, VPW);
+      if (!r.ok) { setErr([r.error ?? "error"]); break; }
+      if (r.errors?.length) setErr(r.errors);
+      if (!r.left || !r.moved) break;
+    }
+    setBusy("");
+    load();
+  };
+  return (
+    <Card title={T.vsTitle[L]}>
+      <p className="mb-3 text-sm leading-relaxed text-black/55 dark:text-white/55">{T.vsLead[L]}</p>
+      {st?.ok && (
+        <p className="mb-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+          <span><b className="font-display text-lg">{st.server ?? 0}</b> {T.vsOnServer[L]}</span>
+          <span><b className="font-display text-lg">{st.supabase ?? 0}</b> {T.vsOnSupa[L]}</span>
+          <span><b className="font-display text-lg">{st.backups ?? 0}</b> {T.vsBackups[L]}</span>
+        </p>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <button type="button" disabled={!!busy || !st?.supabase} onClick={() => void run("vaultToServer")} className={btnPrimary}>{busy === "srv" ? "…" : T.vsToServer[L]}</button>
+        <button type="button" disabled={!!busy || !st?.server} onClick={() => void run("vaultToSupabase")} className={btnGhost}>{busy === "sup" ? "…" : T.vsToSupa[L]}</button>
+      </div>
+      {err.length > 0 && <p className="mt-2 break-words text-xs text-red-600 dark:text-red-300">{err.join(" · ")}</p>}
+    </Card>
   );
 }

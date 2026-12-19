@@ -13,7 +13,8 @@
 // POST { op: "imgUpdate", id, favorite?, album?, nsfw? } / { op: "imgDelete", id } / { op: "upscale", id|url, factor }
 // POST { op: "saveImage", data, prompt?, model?, parent? } → saves an image edited in the studio (effects) as a new one.
 // Private vault (owners of ai_vault.vault.owners only, with the vault password): { op: "vaultInfo" } → { owner };
-//   vaultCheck, vaultList, vaultAdd (public → private), vaultPublic (private → public), vaultDelete, vaultPass, vaultOwners.
+//   vaultCheck, vaultList, vaultAdd (public → private), vaultPublic (private → public), vaultDelete, vaultPass, vaultOwners,
+//   vaultStore (counts), vaultToServer / vaultToSupabase (copy the vault, the other copy stays as `backup`).
 //   image / upload / saveImage / upscale with { private: true, password } save in the bucket `ai-private` (never public).
 // Studio gate: { op: "gate", password } → { ok } (password of ai_vault.gate; the switch is site_settings ai.studio.gate).
 // Chat extras: system? (persona of the chat), temperature?, maxTokens?, plain? (no tools), task "uncensored".
@@ -368,7 +369,58 @@ Deno.serve(async (req) => {
       const urls = await Promise.all(rows.map((r) => (isSrv(r.path) ? srvSign(srvRel(r.path)) : Promise.resolve(byPath.get(r.path) ?? ""))));
       return json({ ok: true, images: rows.map((r, i) => ({ ...r, private: true, at: r.created_at, url: urls[i] ?? "" })) });
     }
-    const { data: row } = await db.from("ai_images").select("id, path, private").eq("id", String(body.id ?? "")).maybeSingle();
+    // Where the vault lives: how many private images are on the site server and how many on Supabase.
+    if (body.op === "vaultStore") {
+      const { data } = await db.from("ai_images").select("path, backup").eq("private", true).limit(5000);
+      const rows = data ?? [];
+      return json({ ok: true, server: rows.filter((r) => isSrv(r.path)).length, supabase: rows.filter((r) => !isSrv(r.path)).length, backups: rows.filter((r) => isSrv(r.path) && r.backup).length });
+    }
+    // Copies private images from Supabase to the site server (private folder vault/), in batches; the Supabase file
+    // stays as a backup (column backup) and the vault shows the server copy from now on.
+    if (body.op === "vaultToServer") {
+      const { data } = await db.from("ai_images").select("id, path").eq("private", true).not("path", "like", "srv:%").limit(20);
+      let moved = 0;
+      const errors: string[] = [];
+      for (const r of data ?? []) {
+        try {
+          const dl = await db.storage.from("ai-private").download(r.path);
+          if (dl.error || !dl.data) throw new Error(dl.error?.message ?? "download");
+          const np = await srvPut(`vault/${r.path.split("/").slice(-2).join("/")}`, new Uint8Array(await dl.data.arrayBuffer()), true);
+          const { error } = await db.from("ai_images").update({ path: `srv:${np}`, backup: r.path }).eq("id", r.id);
+          if (error) throw new Error(error.message);
+          moved++;
+        } catch (e) {
+          errors.push(`${r.path}: ${(e as Error).message}`);
+        }
+      }
+      const { count } = await db.from("ai_images").select("id", { count: "exact", head: true }).eq("private", true).not("path", "like", "srv:%");
+      return json({ ok: true, moved, left: count ?? 0, errors: errors.slice(0, 5) });
+    }
+    // Back to Supabase: the rows point to their Supabase backup again (or the server file is uploaded there).
+    if (body.op === "vaultToSupabase") {
+      const { data } = await db.from("ai_images").select("id, path, backup").eq("private", true).like("path", "srv:%").limit(20);
+      let moved = 0;
+      const errors: string[] = [];
+      for (const r of data ?? []) {
+        try {
+          let path = r.backup as string | null;
+          if (!path) {
+            const bytes = await srvGet(srvRel(r.path), true);
+            path = `vault/${srvRel(r.path).split("/").slice(-2).join("/")}`;
+            const up = await db.storage.from("ai-private").upload(path, bytes, { contentType: "image/png", upsert: true });
+            if (up.error) throw new Error(up.error.message);
+          }
+          const { error } = await db.from("ai_images").update({ path, backup: r.path }).eq("id", r.id);
+          if (error) throw new Error(error.message);
+          moved++;
+        } catch (e) {
+          errors.push(`${r.path}: ${(e as Error).message}`);
+        }
+      }
+      const { count } = await db.from("ai_images").select("id", { count: "exact", head: true }).eq("private", true).like("path", "srv:%");
+      return json({ ok: true, moved, left: count ?? 0, errors: errors.slice(0, 5) });
+    }
+    const { data: row } = await db.from("ai_images").select("id, path, private, backup").eq("id", String(body.id ?? "")).maybeSingle();
     if (!row) return json({ ok: false, error: "notfound" });
     if (body.op === "vaultUpdate") {
       const patch: Record<string, unknown> = {};
@@ -382,12 +434,19 @@ Deno.serve(async (req) => {
       if (!row.private) return json({ ok: false, error: "notprivate" });
       if (isSrv(row.path)) await srvDel(srvRel(row.path), true);
       else await db.storage.from("ai-private").remove([row.path]);
+      // The other copy (backup) goes too.
+      if (row.backup) { if (isSrv(row.backup)) await srvDel(srvRel(row.backup), true); else await db.storage.from("ai-private").remove([row.backup]); }
       await db.from("ai_images").delete().eq("id", row.id);
       return json({ ok: true });
     }
     if (body.op === "vaultAdd" || body.op === "vaultPublic") {
       const toPriv = body.op === "vaultAdd";
       if (row.private === toPriv) return json({ ok: true });
+      // A backup copy only makes sense inside the vault: it is removed when the image changes side.
+      if (row.backup) {
+        if (isSrv(row.backup)) await srvDel(srvRel(row.backup), true); else await db.storage.from("ai-private").remove([row.backup]);
+        await db.from("ai_images").update({ backup: null }).eq("id", row.id);
+      }
       if (isSrv(row.path)) {
         // On the site server: copy to the other folder (public ↔ private), then remove the old copy.
         const rel = srvRel(row.path);
