@@ -213,3 +213,18 @@ Guide: [AI.md](AI.md). Two Supabase Edge Functions (verify_jwt off, they check t
 * Server rules: `app_gate(kind)` handles `area.*` and `deep.*`; `app_unlock` returns `need: "closed"` for closed areas.
 * Deep readings: edge function `hov-deep`, table `app_deep_readings`, UI `components/hovapp/DeepReading.tsx`.
 * Promotions: `app_join` (trial), `app_birthday_gift()`, `app_invite_redeem(code)`; code = first 10 hex chars of the id.
+
+## Session 25 additions (2026-12-19)
+
+* **Native shells** in `native/` (Capacitor Android = `/hovapp` only, Electron desktop = site + app), shared
+  `native/VERSION` (1.0.0, +0.0.1 each release), workflow `.github/workflows/native.yml`, signing key from the edge
+  function `hov-sign` (GitHub OIDC → Vault RPC `native_sign_key()`); site side `lib/native.ts`,
+  `components/hovapp/NativeBridge.tsx`, `public/.well-known/assetlinks.json`. Guide: `docs/NATIVE-APPS.md`.
+* **Matrix Pro**: `lib/matrix-pro.ts` (Ladini method: points, couple, chakras, age line, code, year) and
+  `components/matrix/MatrixPro.tsx`; messages `MatrixPro`; section key `matrixPro`; on `/matrix#pro` and HOV APP Oracle.
+* **Angel numbers**: `components/numerology/AngelHours.tsx`, messages `Angel`, section key `angelHours`.
+* **House images**: constants point to `${SITE_URL}/gen/...`; route `app/gen/[...path]/route.ts` answers 307 to the
+  server copy `/files/media/gen/...` (when «Use the files from» says server for site/app and the file exists) or to the
+  Supabase public URL.
+* **Vault backup**: `ai_images.backup` (other copy of a private image); hov-ai ops `vaultStore`, `vaultToServer`,
+  `vaultToSupabase` (batches of 20); File manager card `VaultStoreCard` (private folder, owner only).

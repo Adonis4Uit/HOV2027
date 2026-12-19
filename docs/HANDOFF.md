@@ -1,6 +1,6 @@
 # House of Venus — handoff
 
-Last update: 2026-12-17, session 21 (Claude, owner adonis.gagliardi@gmail.com). The newest section is at the bottom.
+Last update: 2026-12-19, session 25 (Claude, owner adonis.gagliardi@gmail.com). The newest section is at the bottom.
 Read `CLAUDE.md` (rules) and `docs/PROJECT.md` (architecture) first.
 
 ## State of the site
@@ -1394,3 +1394,24 @@ Guide: [FILES.md](FILES.md) / [it/FILE.md](it/FILE.md). SQL summary: `supabase/s
   constants with `gen(path)` calls file by file; next.config already allows `houseofvenus.pl/files/**`. Server copies
   exist in `~/hov-files/public/media/gen` (155 files): check that every file referenced in code is there first.
 * Items (2) vault copy to the server and (3) advanced File manager + full-screen files dashboard: not started.
+
+## Session 25 (2026-12-19 evening, commits 26d7aa0 → 81fde36 → dd8621f → 871678c → 0bd5fe0; hov-sign v1, hov-ai v16)
+* ADOStudio AI paused by the owner (CachyOS bug list to come, quick workflows freeze).
+* **Native apps 1.0.0** (26d7aa0): see PROJECT.md «Session 25». **Waiting for the owner's yes** to store the Android
+  signing key in the Supabase Vault as `hov_android_ks` / `hov_android_pass` (the SQL insert was refused by the
+  safety check until she says yes; the key files are in the sandbox only, not in the repo, and must be deleted after).
+  Until then the android job of `native.yml` fails; desktop jobs can run. No Release `native-v1.0.0` yet.
+* **listyzgwiazd.pl studied**: Destiny Matrix (Ladini) with couple, chakras, age line, code, purposes; paid PDF
+  reports with consent checkbox and gift; numerology portraits; angel hours; energy pages 1–22.
+* **Matrix Pro + angel numbers** (81fde36, 871678c): built and checked live in Chrome (desktop and 420 px).
+* **House images through /gen** (dd8621f): done (item 1 of session 23). Check after the deploy that the home images
+  come from `/gen/...` (at 19:10 the build was still pending; the live site still had the Supabase URLs).
+* **Vault on the server** (0bd5fe0, item 2 of session 23): migration `vault_backup` (`ai_images.backup`), hov-ai v16 ops
+  `vaultStore`, `vaultToServer`, `vaultToSupabase`; delete removes both copies; making public removes the backup.
+  Button in File manager › private folder (owner, vault password). State before: 9 private images, 2 on the server,
+  7 on Supabase. The owner presses «Copy everything to the server» (needs the vault password, Claude doesn't have it).
+* **Next**: (a) the Vault signing key after her yes, then run `native.yml` and check the Release (APK, Setup, Portable,
+  AppImage); (b) item 3 of session 23: advanced File manager + full-screen files dashboard; (c) the 50 novelties sent
+  to the owner (paid PDF reports with consent and gift, numerology portrait Pro, energy 1–22 pages, 78 card pages,
+  monthly horoscope, calculators page, lead magnet, synastry, transits…), all pl/en/it and editable from the dashboard;
+  (d) credentials still needed from her: new NanoGPT key, Stripe (hov-pay), Furgonetka API.

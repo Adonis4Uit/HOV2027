@@ -29,6 +29,13 @@ indirizzo ovunque, con una barra di avanzamento (si può fermare). Niente viene 
 (archivio privato di Supabase) a meno che tu non scelga il server per la cartella privata: allora le nuove immagini
 private vanno sul server.
 
+## La cartella privata sul server
+Apri la cartella privata nel File manager (password della cartella): il riquadro **«Dove sta la cartella privata»**
+conta le immagini private sul server e su Supabase. **«Copia tutto sul server»** le copia nella cartella privata del
+server `vault/…`; la copia su Supabase resta come riserva e da allora la cartella privata mostra la copia del server.
+**«Torna a Supabase»** fa il contrario. Eliminare un'immagine privata toglie entrambe le copie; renderla pubblica toglie
+la copia di riserva.
+
 ## Super amministratore
 L'account adonis.gagliardi@gmail.com è **Super amministratore** (ruolo Admin + il segno super, un solo account). Gli
 admin gestiscono utenti e altri admin come prima; nessuno tranne il super amministratore modifica l'account super.

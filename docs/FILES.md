@@ -27,6 +27,12 @@ the new address everywhere, with a progress bar (you can stop it). Nothing is re
 **«Empty from Supabase»**, which removes only the old copies whose new copy answers. The private vault stays where it
 is (Supabase private bucket) unless you choose the server for the vault: new private images then go to the server.
 
+## Private vault on the server
+Open the private folder in the File manager (vault password): the card **«Where the vault lives»** counts the private
+images on the server and on Supabase. **«Copy everything to the server»** copies them to the private server folder
+`vault/…`; the Supabase copy stays as a backup and the vault shows the server copy from then on. **«Back to Supabase»**
+does the opposite. Deleting a private image removes both copies; making it public removes the backup.
+
 ## Super administrator
 The account adonis.gagliardi@gmail.com is **Super administrator** (role Admin + the super flag, one account only).
 Admins manage users and other admins as before; nobody but the super administrator changes the super account. Only

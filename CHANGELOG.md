@@ -3,6 +3,16 @@
 Newest first. Each entry is one work session; details (files, tables, commits) are in
 `docs/HANDOFF.md`. Dates are 2026.
 
+## 19 December — session 25 (native apps, Matrix Pro, angel numbers, files on the server)
+- **Native apps 1.0.0**: Android APK «HOV Venus App» (HOV APP only) and «House of Venus» for Windows and Linux (site +
+  HOV APP). The APK is built only once the owner stores the signing key in the Supabase Vault.
+- **Destiny Matrix Pro** (on the site under the classic matrix and in HOV APP › Oracle): full octagram with 32 points,
+  every point explained, couple matrix, chakra table, age line with today's age, matrix code, purposes, year arcanum.
+- **Angel numbers and mirror hours** (Numerology and HOV APP): any number or hour, the mirror hour now and the next one.
+- **House images** follow «Use the files from»: the server copy when it exists, Supabase otherwise.
+- **Private vault on the server**: one button copies the private images to the server; the Supabase copy stays as a
+  backup and you can go back at any time.
+
 ## 16 December — session 18 (21 ideas, each with its switch)
 - **Fixes**: admin shield icon in the app, tighter header icons on phones when signed out, login from another browser
   no longer stuck, gifts now show pieces of the right Venus sign.
