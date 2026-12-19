@@ -8,6 +8,7 @@
 | Payments and shipping (Stripe, P24, Furgonetka, InPost…) — *Pagamenti e spedizioni* | [PAYMENTS-AND-SHIPPING.md](PAYMENTS-AND-SHIPPING.md) | [it/PAGAMENTI-E-SPEDIZIONI.md](it/PAGAMENTI-E-SPEDIZIONI.md) |
 | HOV APP: areas and levels, deep readings, promotions — *Aree, letture profonde, promozioni* | [HOV-APP.md](HOV-APP.md) | [it/HOV-APP.md](it/HOV-APP.md) |
 | File manager, where files are saved, super admin — *Gestione file, dove si salvano, super admin* | [FILES.md](FILES.md) | [it/FILE.md](it/FILE.md) |
+| AI reports and generators, energies 1–22, calculators — *Report IA, generatori, energie, calcolatori* | [REPORTS.md](REPORTS.md) | [it/REPORT.md](it/REPORT.md) |
 | Native apps: Android APK, Windows / Linux — *App native: APK Android, Windows / Linux* | [NATIVE-APPS.md](NATIVE-APPS.md) | [it/APP-NATIVE.md](it/APP-NATIVE.md) |
 
 Technical references (English, for developers and Claude):

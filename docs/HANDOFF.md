@@ -1419,3 +1419,25 @@ Guide: [FILES.md](FILES.md) / [it/FILE.md](it/FILE.md). SQL summary: `supabase/s
   to the owner (paid PDF reports with consent and gift, numerology portrait Pro, energy 1–22 pages, 78 card pages,
   monthly horoscope, calculators page, lead magnet, synastry, transits…), all pl/en/it and editable from the dashboard;
   (d) credentials still needed from her: new NanoGPT key, Stripe (hov-pay), Furgonetka API.
+
+## Session 26 (2026-12-19 night, commits 3033dfe → 47706cd → 4431c13 → ddec6ce; hov-gen v1)
+* The owner approved the 50 ideas except #21 (energy of the day by push/email: later). Everything editable,
+  switchable, in the site editor / sections / menus; AI configurable per item (model chain per product).
+* **Done**: AI generators engine (ideas 3, 4, 14, 15, 16, 17 via couple, 26, 28–31, 43 partly via gift, 45 via «year»):
+  migration `gen_engine`, settings `ai_gen` seeded, edge `hov-gen` deployed (answers 401 «auth» without a login = boots
+  fine), admin tab Generators. Energies 1–22 SEO pages (7, 27, 34) editable in Oracle; `/numbers` (48); `/calculators`
+  (12); quiz «Which arcanum are you?» (37); scroll hints everywhere (site, app, admin) with switches; report pictures
+  (Higgsfield, 1 sheet, 1.5 credits). Guides `docs/REPORTS.md` + `docs/it/REPORT.md`.
+* **Not checked live yet**: the build of 47706cd/4431c13/ddec6ce was queued when the session ended; check with
+  `hosting_get-deployment` and open `/reports`, `/matrix/energy/6`, `/numbers`, `/calculators`, Admin › AI ›
+  Generators. A real report was never written end to end: do a «Test» in Generators (needs the admin login).
+* **Next (from the 50 ideas)**: 8 pages for the 78 cards, 9 monthly horoscope per sign, 11 SOS card + 30-day plan in
+  the app, 13 lead magnet («first letter» exists as a free report: add the e-mail capture block), 18 love year in the
+  matrix, 19 editable disclaimers (per report done; global page left), 20 kosmogram with houses, 22 synastry,
+  23 transits timeline, 24 lunar return, 25 progressed Moon, 32 tarot diary, 33 Celtic cross, 35 story images,
+  36 Android widget, 38 eclipse calendar with reminders, 39 saved people, 40 report template editor (partly = the
+  product editor), 41 report sales stats (done in Generators › Stats), 42 one report a month in Premium,
+  44 horoscope audio, 46 group compatibility, 47 course lessons, 49 «explain it simply», 50 export all into the
+  profile PDF. Plus the «super upgrade» of all pages, AI dashboard improvements, advanced File manager.
+* Owner to-dos unchanged: «Copy everything to the server» in the vault, test APK / Windows / Linux, make the repo
+  private, new NanoGPT key, Stripe, Furgonetka.

@@ -228,3 +228,23 @@ Guide: [AI.md](AI.md). Two Supabase Edge Functions (verify_jwt off, they check t
   Supabase public URL.
 * **Vault backup**: `ai_images.backup` (other copy of a private image); hov-ai ops `vaultStore`, `vaultToServer`,
   `vaultToSupabase` (batches of 20); File manager card `VaultStoreCard` (private folder, owner only).
+
+## Session 26 additions (2026-12-19 night)
+* **AI generators (paid reports)**: `lib/gen.ts` (types, `normalizeGen`, `genList`, `genCalc` = numbers computed in the
+  browser, `chineseOf`), `lib/gen-defaults.json` (10 products, made by a script outside the repo), `lib/gen-client.ts`
+  (`genOrder` RPC, `genStart`/`genTest` → edge `hov-gen`, `printReport`). Pages `/reports`, `/account/reports[/id]`,
+  `/hovapp/reports[/id]`; components `components/reports/*`; admin `components/admin/GenManager.tsx` = AiManager tab
+  `gen` (products, orders, reviews, stats, test). DB: `gen_orders`, `gen_reviews`, RPC `gen_order`, `gen_set_status`,
+  `gen_review` (`supabase/sql/2026-12-19_gen_engine.sql`). Setting `ai_gen`. Edge `hov-gen` v1 = stub importing
+  commit 3033dfe from GitHub (re-deploy with the new commit after changing it). Guide: `docs/REPORTS.md`.
+* **Energies 1–22**: `lib/energies.json` (made by `/home/claude/work/energies.py`, outside the repo) + `lib/energies.ts`
+  (`getEnergies` with patches from `site_content` key `energy.<n>`, `CHAKRA_NAME`, `toArcanum`). Admin › Oracle tab
+  «Energies 1–22» (`EnergyForm` in OracleEditor; `saveContent` accepts `energy.*`). Pages `/matrix/energy`,
+  `/matrix/energy/[n]` (static params 1–22), strip on `/matrix#energies`, quiz `components/numbers/ArcanaQuiz.tsx`.
+* `/numbers` (`components/numbers/NumberSearch.tsx`, `?n=` prefill), `/calculators` (ITEMS list in the page, pictures
+  `public/media/reports/*.webp` from Higgsfield job f80bebcb).
+* Sections `energies` (listed BEFORE `matrix` so `sectionOf` matches `/matrix/energy`), `numbers`, `calculators`,
+  `reports`. Features `scrollFades`, `scrollPeek`, `scrollSwipe`, `scrollArrows`, `appReports`.
+* **Scroll hints**: `components/layout/ScrollHints.tsx` = `ScrollHints` (site and HOV APP, switches from features) and
+  `ScrollHintsCore` (admin); re-scan with a MutationObserver; scans `main`, `nav`, dialogs, `[data-scroll-root]`,
+  `.hov-scroll-x` (CSS class in globals.css: no scrollbar, contained). Phone «Swipe» label = event `hov:strip`.

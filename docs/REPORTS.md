@@ -1,0 +1,56 @@
+# AI reports and generators
+
+The AI of the house writes reports for clients, on the site (`/reports`) and in HOV APP (`/hovapp/reports`).
+Everything is set in **Admin › AI › Generators** (also in Admin › HOV APP › AI).
+
+## What the client sees
+* `/reports`: the shop of reports (card, what's inside, price with the crossed launch price, Venus Point), how it
+  works, approved reviews. The section switch is **Admin › Sections › AI reports**.
+* The order sheet: the fields of that report (date, name, second date…), her / him form, gift (name, from, message),
+  e-mail, payment (bank transfer, BLIK, Venus Point), invoice data, consent checkbox, disclaimer, total.
+* After payment the report is written at once (about 1–2 minutes), then it is in **Account › Reports**
+  (`/account/reports`) and in HOV APP › More › Reports, with print / save as PDF, copy, share and a review form. An
+  e-mail arrives when it is ready.
+* Free reports (e.g. «The first letter») need only an account.
+
+## The 10 built-in reports
+Matrix Pro, Couple matrix, Numerology portrait, The year ahead, Love, Business name, Baby name, House number,
+Chinese sign, The first letter (free). Prices are in PLN and EUR, each with an old price for the launch.
+
+## What you can change for each report (Admin › AI › Generators › Products)
+* Active, where (site, app, both), order, access (paid, free with an account, free for everyone), daily limit.
+* Prices PLN / EUR, old prices, Venus Point (0 = not payable with points), card picture.
+* Title, short text, what's inside, badge, disclaimer: in Polish, English and Italian.
+* The form fields (key, type, required, label in 3 languages) and which numbers the browser computes first
+  (matrix, couple, numerology, year, chinese, name, none): the AI receives the exact numbers and only writes.
+* Instructions for the AI: what to write, the sections, words from–to, temperature, max tokens, minimum length, an
+  own system prompt.
+* **The models of this report**: a chain tried in order (free models, pay-per-use APIs, your own keys, as in
+  Admin › AI). Empty = the «write» chain of Admin › AI › Text models. Each model has a «Test» button.
+* Switches: gift option, her / him choice, PDF, e-mail when ready.
+* Duplicate a report, create a new one, back to default.
+
+## Orders, reviews, stats, test
+* **Orders**: filter by status. Mark a bank transfer as paid (the report is written at once), write again, cancel,
+  refund (Venus Point go back to the client).
+* **Reviews**: they appear on the site only after you approve them.
+* **Stats**: orders, ready, failures, revenue and Venus Point per report (last 12 months, tests excluded).
+* **Test**: show the prompt the AI receives, or write a test report with test data and, if you want, one model only.
+  Orders made by the admin and testers are marked «test» and cost nothing.
+
+## Technical notes
+* Tables `gen_orders`, `gen_reviews`; RPC `gen_order`, `gen_set_status`, `gen_review` (migration `gen_engine`).
+* Settings key `ai_gen` (only what you changed; defaults in `apps/web/src/lib/gen-defaults.json`).
+* Edge function `hov-gen` (op `generate`, `test`), deployed as a stub that imports the code from GitHub at a fixed commit.
+  After changing `supabase/functions/hov-gen/` or `gen-defaults.json`, deploy the stub again with the new commit.
+* The site AI switch (Admin › AI) and the «Generators on» switch both stop the writing.
+
+## Other new pages (2026-12-19)
+* `/matrix/energy` and `/matrix/energy/1…22`: the 22 energies (light, shadow, love, money, body, crystal, chakra,
+  affirmation) and the quiz «Which arcanum are you?». Texts in **Admin › Oracle › Energies 1–22**.
+* `/numbers`: the meaning of any number (a date, a time, a house number, a price).
+* `/calculators`: all the house's calculators on one page.
+* Each page has its switch in **Admin › Sections**; texts are in **Admin › Site texts** (groups Energy, NumberSearch,
+  Calculators, ArcanaQuiz, Reports).
+* Sideways strips show fading edges, a little peek and, on phones, a «Swipe» label: switch them in
+  **Admin › Features** (group Site).
