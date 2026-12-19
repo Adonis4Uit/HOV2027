@@ -1397,21 +1397,25 @@ Guide: [FILES.md](FILES.md) / [it/FILE.md](it/FILE.md). SQL summary: `supabase/s
 
 ## Session 25 (2026-12-19 evening, commits 26d7aa0 → 81fde36 → dd8621f → 871678c → 0bd5fe0; hov-sign v1, hov-ai v16)
 * ADOStudio AI paused by the owner (CachyOS bug list to come, quick workflows freeze).
-* **Native apps 1.0.0** (26d7aa0): see PROJECT.md «Session 25». **Waiting for the owner's yes** to store the Android
-  signing key in the Supabase Vault as `hov_android_ks` / `hov_android_pass` (the SQL insert was refused by the
-  safety check until she says yes; the key files are in the sandbox only, not in the repo, and must be deleted after).
-  Until then the android job of `native.yml` fails; desktop jobs can run. No Release `native-v1.0.0` yet.
+* **Native apps 1.0.0** (26d7aa0, fix 85e33ad): see PROJECT.md «Session 25». The owner said yes (20:11): the Android
+  signing key is in the Supabase Vault (`hov_android_ks`, `hov_android_pass`); the sandbox copies are deleted.
+  `native.yml` needed `package-manager-cache: false` in setup-node (the root `packageManager` is pnpm, the native
+  folders use npm). **Release `native-v1.0.0` published**: HOV-Venus-App-1.0.0.apk (3.9 MB, certificate SHA-256
+  72:FB:57:BE…68:BE = assetlinks.json), House-of-Venus-Setup-1.0.0.exe, House-of-Venus-Portable-1.0.0.exe,
+  House-of-Venus-1.0.0.AppImage. **The repository is PUBLIC** (checked with the API): the Release files are public too
+  and the signing key must never go in the repo; it can go there only after the owner makes it private (she thought it
+  already was). The only copy of the key is the Vault: if it is lost, the app can't be updated over itself.
 * **listyzgwiazd.pl studied**: Destiny Matrix (Ladini) with couple, chakras, age line, code, purposes; paid PDF
   reports with consent checkbox and gift; numerology portraits; angel hours; energy pages 1–22.
 * **Matrix Pro + angel numbers** (81fde36, 871678c): built and checked live in Chrome (desktop and 420 px).
-* **House images through /gen** (dd8621f): done (item 1 of session 23). Check after the deploy that the home images
-  come from `/gen/...` (at 19:10 the build was still pending; the live site still had the Supabase URLs).
+* **House images through /gen** (dd8621f): done (item 1 of session 23) and checked live (build 85e33ad): the home
+  images are `/gen/...` and answer 307 → `/files/media/gen/...` (server copy); no broken images on home, matrix,
+  hovapp, astrology, numerology.
 * **Vault on the server** (0bd5fe0, item 2 of session 23): migration `vault_backup` (`ai_images.backup`), hov-ai v16 ops
   `vaultStore`, `vaultToServer`, `vaultToSupabase`; delete removes both copies; making public removes the backup.
   Button in File manager › private folder (owner, vault password). State before: 9 private images, 2 on the server,
   7 on Supabase. The owner presses «Copy everything to the server» (needs the vault password, Claude doesn't have it).
-* **Next**: (a) the Vault signing key after her yes, then run `native.yml` and check the Release (APK, Setup, Portable,
-  AppImage); (b) item 3 of session 23: advanced File manager + full-screen files dashboard; (c) the 50 novelties sent
+* **Next**: (a) the owner tries the APK and the Windows/Linux apps; (b) item 3 of session 23: advanced File manager + full-screen files dashboard; (c) the 50 novelties sent
   to the owner (paid PDF reports with consent and gift, numerology portrait Pro, energy 1–22 pages, 78 card pages,
   monthly horoscope, calculators page, lead magnet, synastry, transits…), all pl/en/it and editable from the dashboard;
   (d) credentials still needed from her: new NanoGPT key, Stripe (hov-pay), Furgonetka API.
