@@ -142,7 +142,7 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
           {LEGAL_SLUGS.filter((k) => k !== "withdrawal" || legal?.withdrawal.footer !== false).map((k) => (
             <Link key={k} href={`/${k}`} className="hover:text-gold">{legalTemplate(k).title[asLang(locale)]}</Link>
           ))}
-          {legal?.cookies.on !== false && <CookieSettingsButton label={tl("cookieSettings")} className="uppercase tracking-[0.12em] text-gold hover:text-ink" />}
+          {legal?.cookies.on !== false && <CookieSettingsButton label={tl("cookieSettings")} className="inline-flex items-center gap-1.5 uppercase tracking-[0.12em] text-gold hover:text-ink" />}
         </nav>
       )}
       <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 border-t border-hairline px-6 py-6 lg:flex-row">

@@ -13,7 +13,7 @@ export function PrintButton({ label }: { label: string }) {
 export function CookieSettingsButton({ label, className }: { label: string; className?: string }) {
   return (
     <button type="button" onClick={openCookieSettings} className={className ?? "inline-flex min-h-12 items-center gap-3 rounded-full bg-ink px-6 text-[11px] tracking-[0.2em] text-bg uppercase transition-transform hover:scale-[1.02]"}>
-      <Icon name="shield" className="h-4 w-4" /> {label}
+      <Icon name="shield" className="h-4 w-4 shrink-0" />{label}
     </button>
   );
 }

@@ -71,7 +71,7 @@ export function CookieBanner({ cfg, locale }: { cfg: LegalSettings; locale: stri
 
   if (!c.on || path.startsWith("/admin")) return null;
   const all = Object.fromEntries(cats.map((k) => [k, true])) as Choice;
-  const btn = "inline-flex min-h-11 flex-1 items-center justify-center rounded-full px-4 py-2.5 text-center text-[11px] font-medium tracking-[0.16em] uppercase transition-colors";
+  const btn = "inline-flex min-h-11 flex-1 items-center justify-center rounded-full px-4 py-2.5 text-center text-[11px] font-medium tracking-[0.1em] uppercase transition-colors";
   // The two answers look exactly alike: neither is pushed.
   const answer = `${btn} bg-[#C9A46A] text-[#0C0B0D] hover:bg-[#d8b67f]`;
 
@@ -98,7 +98,8 @@ export function CookieBanner({ cfg, locale }: { cfg: LegalSettings; locale: stri
 
   return (
     <div className={`fixed z-[90] ${where}`} role="dialog" aria-modal={c.layout === "modal"} aria-labelledby="hov-ck-t" aria-describedby="hov-ck-b">
-      <div className={`relative mx-auto max-h-[calc(100dvh-24px)] hov-ck-in overflow-y-auto overscroll-contain rounded-3xl bg-[#0C0B0D] p-5 text-[#EDE6DA] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75)] ring-1 ring-[#C9A46A]/30 md:rounded-2xl md:p-6 ${width}`}>
+      <div className={`relative mx-auto max-h-[calc(100dvh-24px)] hov-ck-in overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl bg-[#0C0B0D] p-5 text-[#EDE6DA] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75)] ring-1 ring-[#C9A46A]/30 md:rounded-2xl md:p-6 ${width}`}>
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(201,164,106,0.28),transparent_65%)]" />
         <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(120,70,140,0.25),transparent_65%)]" />
         <svg aria-hidden viewBox="0 0 120 120" className="hov-ck-orbit pointer-events-none absolute -top-10 -right-10 h-40 w-40 text-[#C9A46A]/35">
@@ -107,6 +108,7 @@ export function CookieBanner({ cfg, locale }: { cfg: LegalSettings; locale: stri
           <path d="M60 2 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="currentColor" />
           <circle cx="116" cy="60" r="2" fill="currentColor" />
         </svg>
+        </div>
         {decided && (
           <button type="button" onClick={() => { setOpen(false); setPanel(false); }} aria-label={T("close")} className="absolute top-3 right-3 z-20 flex h-11 w-11 items-center justify-center rounded-full text-[#EDE6DA]/60 hover:bg-white/10 hover:text-[#EDE6DA]">
             <Icon name="close" className="h-4 w-4" />
