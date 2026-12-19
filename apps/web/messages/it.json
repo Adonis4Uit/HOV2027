@@ -7354,6 +7354,10 @@
       "reports": {
         "t": "Report IA",
         "s": "Report completi scritti per te, pronti subito."
+      },
+      "couple": {
+        "t": "Numeri della coppia",
+        "s": "Data delle nozze e i vostri nomi: numero, anno e anima della coppia."
       }
     }
   },
@@ -7417,5 +7421,25 @@
         "a3": "un biglietto per un posto nuovo"
       }
     }
+  },
+  "CoupleNumbers": {
+    "kicker": "Numeri della coppia",
+    "title": "Il vostro numero comune",
+    "lead": "Il giorno in cui vi siete conosciuti o sposati ha il suo numero. Anche i vostri due nomi insieme.",
+    "tab": {
+      "date": "Data delle nozze",
+      "names": "I vostri nomi"
+    },
+    "dateLabel": "Data delle nozze o del vostro incontro",
+    "coupleNumber": "Numero della coppia",
+    "coupleNote": "L'energia che create insieme: il compito e il dono del vostro legame.",
+    "coupleYear": "Anno della coppia {y}",
+    "yearNote": "Come lavora il vostro legame quest'anno: si conta dal giorno e dal mese della vostra data.",
+    "name1": "Nome e cognome della prima persona",
+    "name2": "Nome e cognome della seconda persona",
+    "namePh": "es. Anna Nowak",
+    "expr": "Espressione della coppia",
+    "soul": "Anima della coppia",
+    "pers": "La coppia vista da fuori"
   }
 }

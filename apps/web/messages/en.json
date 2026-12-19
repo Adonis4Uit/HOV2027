@@ -7354,6 +7354,10 @@
       "reports": {
         "t": "AI reports",
         "s": "Full reports written for you, ready at once."
+      },
+      "couple": {
+        "t": "Couple numbers",
+        "s": "Your wedding date and names: the couple's number, year and soul."
       }
     }
   },
@@ -7417,5 +7421,25 @@
         "a3": "a ticket to somewhere new"
       }
     }
+  },
+  "CoupleNumbers": {
+    "kicker": "Numbers of a couple",
+    "title": "Your shared number",
+    "lead": "The day you met or married has its number. So do your two names together.",
+    "tab": {
+      "date": "Wedding date",
+      "names": "Your names"
+    },
+    "dateLabel": "Wedding date or the day you met",
+    "coupleNumber": "Couple number",
+    "coupleNote": "The energy you make together: the task and the gift of your bond.",
+    "coupleYear": "Couple year {y}",
+    "yearNote": "How your bond works this year: counted from the day and month of your date.",
+    "name1": "First person's full name",
+    "name2": "Second person's full name",
+    "namePh": "e.g. Anna Nowak",
+    "expr": "Expression of the couple",
+    "soul": "Soul of the couple",
+    "pers": "The couple from outside"
   }
 }

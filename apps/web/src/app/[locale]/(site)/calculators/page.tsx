@@ -9,11 +9,12 @@ import type { SectionKey } from "@/lib/sections";
 import { getSiteImages } from "@/lib/site-media";
 
 /** [key, link, icon, section switch that hides it, paid] — texts in messages › Calculators (Admin › Site texts). */
-const PIC: Record<string, string> = { matrix: "matrix_pro", compat: "couple", numerology: "numerology", energies: "energies", passport: "calculators", reports: "first_letter", astrology: "year", angel: "angel", numbers: "numbers", tarot: "tarot" };
+const PIC: Record<string, string> = { matrix: "matrix_pro", compat: "couple", numerology: "numerology", energies: "energies", passport: "calculators", reports: "first_letter", astrology: "year", angel: "angel", couple: "love", numbers: "numbers", tarot: "tarot" };
 const ITEMS: [string, string, IconName, SectionKey, boolean?][] = [
   ["matrix", "/matrix", "matrix", "matrix"],
   ["compat", "/matrix#pair", "heart", "matrix"],
   ["numerology", "/numerology", "numerology", "numerology"],
+  ["couple", "/numerology#couple", "heart", "numerology"],
   ["angel", "/numerology#angel", "star", "angelHours"],
   ["numbers", "/numbers", "search", "numbers"],
   ["energies", "/matrix/energy", "tarot", "energies"],

@@ -14,6 +14,7 @@ import { dayNumber, NUMBER_PLANET } from "@/lib/numerology";
 import { getOracleHelpers } from "@/lib/oracle";
 import { pickLang } from "@/lib/tarot";
 import { Cycles, NumberCompat } from "@/components/numerology/Cycles";
+import { CoupleNumbers } from "@/components/numerology/CoupleNumbers";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -71,6 +72,9 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
       </section>
       <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-20">
         <NumberCompat />
+      </section>
+      <section id="couple" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-16 md:pt-20">
+        <CoupleNumbers />
       </section>
       <section className="mx-auto max-w-[1440px] px-6 pt-24 md:pt-32">
         <LetterGrid labels={{ kicker: tx("gridKicker"), title: tx("gridTitle"), lead: tx("gridLead"), ph: tx("gridPh"), total: tx("gridTotal"), vowels: tx("gridVowels"), consonants: tx("gridConsonants") }} />

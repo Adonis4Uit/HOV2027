@@ -7354,6 +7354,10 @@
       "reports": {
         "t": "Raporty AI",
         "s": "Pełne raporty pisane dla Ciebie, gotowe od razu."
+      },
+      "couple": {
+        "t": "Liczby pary",
+        "s": "Data ślubu i wasze imiona: liczba, rok i dusza pary."
       }
     }
   },
@@ -7417,5 +7421,25 @@
         "a3": "bilet w nowe miejsce"
       }
     }
+  },
+  "CoupleNumbers": {
+    "kicker": "Liczby pary",
+    "title": "Wasza liczba wspólna",
+    "lead": "Dzień, w którym się poznaliście albo wzięliście ślub, ma swoją liczbę. Tak samo wasze dwa imiona razem.",
+    "tab": {
+      "date": "Data ślubu",
+      "names": "Wasze imiona"
+    },
+    "dateLabel": "Data ślubu lub poznania",
+    "coupleNumber": "Liczba pary",
+    "coupleNote": "Energia, którą tworzycie razem: zadanie i dar waszego związku.",
+    "coupleYear": "Rok pary {y}",
+    "yearNote": "Jak w tym roku pracuje wasz związek: liczy się od dnia i miesiąca waszej daty.",
+    "name1": "Imię i nazwisko pierwszej osoby",
+    "name2": "Imię i nazwisko drugiej osoby",
+    "namePh": "np. Anna Nowak",
+    "expr": "Ekspresja pary",
+    "soul": "Dusza pary",
+    "pers": "Para na zewnątrz"
   }
 }
