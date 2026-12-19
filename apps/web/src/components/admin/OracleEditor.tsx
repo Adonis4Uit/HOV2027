@@ -7,6 +7,7 @@ import { saveContent } from "@/lib/actions/admin";
 import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
 import { NUMBERS } from "@/lib/numbers";
+import { CHAKRA_NAME, ENERGY_DEFAULT, ENERGY_FIELDS } from "@/lib/energies";
 import { ARCANA, placeholderFor, type Lang } from "@/lib/tarot";
 import type { Deck } from "@/lib/decks";
 import { DecksManager } from "./DecksManager";
@@ -21,14 +22,15 @@ type Patch = Record<string, unknown>;
 /** Venus Tarot and numbers: images, names and meanings in three languages, over the built-in texts. */
 export function OracleEditor({ patches, d, decks, decksLimit = 3 }: { patches: Record<string, Patch>; d: AdminDict; decks: Deck[]; decksLimit?: number }) {
   const t = d.oracle;
-  const [tab, setTab] = useState<"decks" | "tarot" | "numbers" | "matrix">("decks");
+  const [tab, setTab] = useState<"decks" | "tarot" | "numbers" | "energies" | "matrix">("decks");
   const [card, setCard] = useState(1);
   const [num, setNum] = useState(6);
+  const [en, setEn] = useState(1);
   return (
     <div className="space-y-4">
-      <div className="flex gap-1 rounded-full bg-black/5 p-1 text-sm sm:w-fit dark:bg-white/10">
-        {(["decks", "tarot", "numbers", "matrix"] as const).map((k) => (
-          <button key={k} type="button" onClick={() => setTab(k)} className={cn("flex-1 rounded-full px-3 py-1.5 transition sm:flex-none sm:px-4", tab === k ? "bg-white shadow-sm dark:bg-[#2A272E]" : "text-black/55 dark:text-white/55")}>{t[k]}</button>
+      <div className="hov-scroll-x flex gap-1 rounded-full bg-black/5 p-1 text-sm sm:w-fit dark:bg-white/10">
+        {(["decks", "tarot", "numbers", "energies", "matrix"] as const).map((k) => (
+          <button key={k} type="button" onClick={() => setTab(k)} className={cn("flex-1 shrink-0 rounded-full px-3 py-1.5 whitespace-nowrap transition sm:flex-none sm:px-4", tab === k ? "bg-white shadow-sm dark:bg-[#2A272E]" : "text-black/55 dark:text-white/55")}>{t[k]}</button>
         ))}
       </div>
 
@@ -64,6 +66,21 @@ export function OracleEditor({ patches, d, decks, decksLimit = 3 }: { patches: R
             ))}
           </div>
           <NumberForm key={num} n={num} patch={patches[`number.${num}`] ?? {}} d={d} />
+        </>
+      )}
+
+      {tab === "energies" && (
+        <>
+          <p className="text-sm text-black/60 dark:text-white/60">{t.energiesLead}</p>
+          <div className="flex flex-wrap gap-2">
+            {Array.from({ length: 22 }, (_, i) => i + 1).map((k) => (
+              <button key={k} type="button" onClick={() => setEn(k)} className={cn("relative h-11 w-11 rounded-full border font-display text-lg transition", en === k ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>
+                {k}
+                {patches[`energy.${k}`] && <span className="absolute top-0 right-0 h-2 w-2 rounded-full bg-[#C6A15B]" />}
+              </button>
+            ))}
+          </div>
+          <EnergyForm key={en} n={en} patch={patches[`energy.${en}`] ?? {}} d={d} />
         </>
       )}
 
@@ -204,6 +221,57 @@ function NumberForm({ n, patch, d }: { n: number; patch: Patch; d: AdminDict }) 
           {Object.keys(patch).length > 0 && <button type="button" disabled={pending} onClick={() => save(null)} className={btnGhost}>{t.resetAll}</button>}
           {msg && <span className="text-sm text-[#8A6A33] dark:text-[#C6A15B]">{msg}</span>}
         </div>
+      </div>
+    </Card>
+  );
+}
+
+const EF_LABEL: Record<string, Record<Lang, string>> = {
+  plus: { pl: "Światło (plus)", en: "Light (plus)", it: "Luce (più)" },
+  minus: { pl: "Cień (minus)", en: "Shadow (minus)", it: "Ombra (meno)" },
+  love: { pl: "Miłość", en: "Love", it: "Amore" },
+  money: { pl: "Pieniądze i praca", en: "Money and work", it: "Soldi e lavoro" },
+  body: { pl: "Ciało", en: "Body", it: "Corpo" },
+  crystal: { pl: "Kryształ", en: "Crystal", it: "Cristallo" },
+  aff: { pl: "Afirmacja", en: "Affirmation", it: "Affermazione" },
+};
+/** One energy 1–22: every text in three languages over the built-in one, and the chakra. */
+function EnergyForm({ n, patch, d }: { n: number; patch: Patch; d: AdminDict }) {
+  const base = ENERGY_DEFAULT[String(n)]!;
+  const { pending, msg, save } = useSave(`energy.${n}`, d);
+  const ui: Lang = d.oracle.tarot === "Tarocchi" ? "it" : d.oracle.numbers === "Liczby" ? "pl" : "en";
+  const [v, setV] = useState(() => Object.fromEntries(ENERGY_FIELDS.map((f) => [f, pick(base[f], patch[f])])) as Record<(typeof ENERGY_FIELDS)[number], T>);
+  const [chakra, setChakra] = useState((patch.chakra as string) || base.chakra);
+  const go = () => {
+    const o: Patch = {};
+    for (const f of ENERGY_FIELDS) { const x = diff(base[f], v[f]); if (x) o[f] = x; }
+    if (chakra !== base.chakra) o.chakra = chakra;
+    save(Object.keys(o).length ? o : null);
+  };
+  return (
+    <Card>
+      <div className="grid gap-4">
+        <Field label={ui === "pl" ? "Czakra" : ui === "it" ? "Chakra" : "Chakra"}>
+          <select className={inputClass} value={chakra} onChange={(e) => setChakra(e.target.value)}>{Object.entries(CHAKRA_NAME).map(([k, x]) => <option key={k} value={k}>{x[ui]}</option>)}</select>
+        </Field>
+        {ENERGY_FIELDS.map((f) => (
+          <div key={f} className="grid gap-2">
+            <span className="text-xs font-medium tracking-[0.08em] text-black/55 uppercase dark:text-white/55">{EF_LABEL[f]![ui]}</span>
+            <div className="grid gap-2 md:grid-cols-3">
+              {LANGS.map((l) => (
+                <label key={l} className="grid gap-1">
+                  <span className="text-[10px] tracking-[0.14em] text-black/40 uppercase dark:text-white/40">{l}</span>
+                  {f === "crystal" || f === "aff" ? <input className={inputClass} value={v[f][l]} onChange={(e) => setV({ ...v, [f]: { ...v[f], [l]: e.target.value } })} /> : <textarea rows={3} className={textareaClass} value={v[f][l]} onChange={(e) => setV({ ...v, [f]: { ...v[f], [l]: e.target.value } })} />}
+                </label>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        <button type="button" disabled={pending} onClick={go} className={btnPrimary}>{d.common.save}</button>
+        <button type="button" disabled={pending} onClick={() => save(null)} className={btnGhost}>{d.oracle.resetAll}</button>
+        {msg && <span className="text-sm text-black/55 dark:text-white/55">{msg}</span>}
       </div>
     </Card>
   );

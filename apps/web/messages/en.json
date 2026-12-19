@@ -49,7 +49,10 @@
     "zine": "Zine",
     "help": "Help",
     "installLead": "Web app: opens with one tap, full screen.",
-    "reports": "AI reports"
+    "reports": "AI reports",
+    "calculators": "Calculators",
+    "energies": "Energies 1–22",
+    "numbers": "Number meanings"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -240,7 +243,10 @@
     "hovapp": "Venus app",
     "zine": "Zine",
     "help": "Help",
-    "reports": "AI reports"
+    "reports": "AI reports",
+    "calculators": "Calculators",
+    "energies": "Energies 1–22",
+    "numbers": "Number meanings"
   },
   "Signs": {
     "aries": "Aries",
@@ -7253,6 +7259,102 @@
       "bb": "Our AI writes only from your numbers, inventing nothing.",
       "c": "You keep it",
       "cb": "The report stays in your account and comes by e-mail, ready for PDF."
+    }
+  },
+  "Energy": {
+    "metaTitle": "Energy {n} in the Destiny Matrix: meaning",
+    "metaIndex": "The 22 Destiny Matrix energies: meanings",
+    "kicker": "Destiny Matrix",
+    "title": "Energy {n}",
+    "idxTitle": "The 22 Matrix energies",
+    "lead": "Every number from 1 to 22 is an energy with a light and a shadow side. Here you read what it means in love, money and the body, which crystal supports it and which affirmation to repeat.",
+    "plus": "Light: when the energy works",
+    "minus": "Shadow: when the energy is blocked",
+    "love": "Love",
+    "money": "Money and work",
+    "body": "Body",
+    "crystal": "Crystal",
+    "chakra": "Chakra",
+    "aff": "Affirmation",
+    "calc": "Compute your matrix",
+    "all": "All energies",
+    "prev": "Previous",
+    "next": "Next",
+    "where": "Where you find it",
+    "whereText": "In the matrix a number can sit in the centre (character), in the personality, in the money channel, in love, in the karmic tail or in the ancestral lines. Check where yours is.",
+    "deep": "The full reading of your matrix",
+    "deepText": "The Matrix Pro report writes about all your positions, not only one energy.",
+    "arcanum": "Arcanum",
+    "search": "The meaning of any number",
+    "copy": "Copy the affirmation"
+  },
+  "NumberSearch": {
+    "metaTitle": "The meaning of a number: a date, a time, a house number",
+    "kicker": "Numerology",
+    "title": "The meaning of any number",
+    "lead": "Type the number that keeps following you: a date, a time, a house or phone number, a price. You see its energy 1–22, its root number and the digits it is made of.",
+    "ph": "e.g. 333, 24.11.1984, 1720",
+    "go": "Read",
+    "energy": "Energy",
+    "sum": "Sum of digits {s} · energy {a} · root number {r}",
+    "angel": "Angel number",
+    "light": "Energy",
+    "more": "The full meaning of the energy",
+    "root": "Root number",
+    "digits": "Digits",
+    "isDate": "This is a date",
+    "isDateText": "The whole Destiny Matrix can be computed from this date.",
+    "matrix": "Matrix of this date"
+  },
+  "Calculators": {
+    "metaTitle": "All calculators: matrix, numerology, numbers",
+    "kicker": "Calculators",
+    "title": "All the house's calculators",
+    "lead": "Matrix, numerology, angel numbers, astral passport and reports: everything computed from a date, a name and a number, in one place.",
+    "open": "Open",
+    "free": "Free",
+    "paid": "Full report",
+    "items": {
+      "matrix": {
+        "t": "Destiny Matrix",
+        "s": "22 energies from the birth date: character, money, love, karma."
+      },
+      "compat": {
+        "t": "Couple matrix",
+        "s": "Two dates and the shared matrix: what joins you, what you learn."
+      },
+      "numerology": {
+        "t": "Numerology",
+        "s": "Life path, soul and name numbers, cycles and pinnacles."
+      },
+      "angel": {
+        "t": "Angel numbers and mirror hours",
+        "s": "111, 1212, 14:41: what repeating numbers say."
+      },
+      "numbers": {
+        "t": "Meaning of any number",
+        "s": "A date, a house number, a phone, a price: its energy and digits."
+      },
+      "energies": {
+        "t": "The 22 energies",
+        "s": "Every Matrix energy: light, shadow, crystal, affirmation."
+      },
+      "passport": {
+        "t": "Astral passport",
+        "s": "Sun, Moon, ascendant and the colours that serve you."
+      },
+      "astrology": {
+        "t": "Astrology",
+        "s": "Signs, planets, today's sky and the horoscope."
+      },
+      "tarot": {
+        "t": "Tarot table",
+        "s": "Card of the day and spreads with a reading."
+      },
+      "reports": {
+        "t": "AI reports",
+        "s": "Full reports written for you, ready at once."
+      }
     }
   }
 }

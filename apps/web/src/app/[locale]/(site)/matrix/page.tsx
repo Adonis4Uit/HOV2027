@@ -29,6 +29,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
   const imgs = await getSiteImages();
   const heroImg = imgs.pages;
   const tr = await getTranslations("Readings");
+  const te = await getTranslations("Energy");
   const pro = await sectionOn("matrixPro");
   return (
     <>
@@ -64,6 +65,24 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
       <section id="pair" className="mx-auto mt-28 max-w-[1440px] scroll-mt-24 px-6">
         <MatrixCompat />
       </section>
+
+      {/* The 22 energies, each with its own page (Admin › Oracle › Energies). */}
+      {(await sectionOn("energies")) && (
+        <section id="energies" className="mx-auto mt-24 max-w-[1440px] scroll-mt-24 px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-[11px] tracking-[0.32em] text-gold uppercase">{te("kicker")}</p>
+              <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3rem)] leading-none">{te("idxTitle")}</h2>
+            </div>
+            <Link href="/matrix/energy" className="inline-flex min-h-11 items-center gap-2 text-[11px] tracking-[0.2em] uppercase hover:text-gold">{te("all")}<Icon name="arrow" className="h-4 w-4" /></Link>
+          </div>
+          <div className="hov-scroll-x mt-6 flex gap-2 pb-2">
+            {Array.from({ length: 22 }, (_, i) => i + 1).map((x) => (
+              <Link key={x} href={`/matrix/energy/${x}`} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-hairline font-display text-xl transition hover:border-gold hover:bg-gold hover:text-bg">{x}</Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* The seven lines of purpose, each with its picture (Admin › Images › Destiny lines). */}
       <section id="lines" className="mt-28 scroll-mt-24 bg-[#0C0B0D] py-20 text-[#EDE6DA] md:py-28">

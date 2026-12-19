@@ -336,7 +336,7 @@ export async function saveMessage(key: string, values: Record<string, string>): 
 export async function saveContent(key: string, value: Record<string, unknown> | null): Promise<Result> {
   const g = await guard("oracle");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  if (!/^(tarot|number|matrix)\.[a-z0-9_-]{1,40}$/.test(key)) return { ok: false, error: "key" };
+  if (!/^(tarot|number|matrix|energy)\.[a-z0-9_-]{1,40}$/.test(key)) return { ok: false, error: "key" };
   const json = value ? JSON.stringify(value) : "";
   if (json.length > 50000) return { ok: false, error: "too_long" };
   const { error } = value

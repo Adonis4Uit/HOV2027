@@ -49,7 +49,10 @@
     "zine": "Zine",
     "help": "Aiuto",
     "installLead": "Web app: si apre con un tocco, a tutto schermo.",
-    "reports": "Report IA"
+    "reports": "Report IA",
+    "calculators": "Calcolatori",
+    "energies": "Energie 1–22",
+    "numbers": "Significato dei numeri"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -240,7 +243,10 @@
     "hovapp": "App di Venere",
     "zine": "Zine",
     "help": "Aiuto",
-    "reports": "Report IA"
+    "reports": "Report IA",
+    "calculators": "Calcolatori",
+    "energies": "Energie 1–22",
+    "numbers": "Significato dei numeri"
   },
   "Signs": {
     "aries": "Ariete",
@@ -7253,6 +7259,102 @@
       "bb": "La nostra IA scrive solo dai tuoi numeri, senza inventare.",
       "c": "Lo conservi",
       "cb": "Il report resta nel tuo account e arriva per e-mail, pronto per il PDF."
+    }
+  },
+  "Energy": {
+    "metaTitle": "Energia {n} nella Matrice del Destino: significato",
+    "metaIndex": "Le 22 energie della Matrice del Destino: significati",
+    "kicker": "Matrice del destino",
+    "title": "Energia {n}",
+    "idxTitle": "Le 22 energie della Matrice",
+    "lead": "Ogni numero da 1 a 22 è un'energia con un lato di luce e uno d'ombra. Qui leggi cosa significa in amore, nei soldi e nel corpo, quale cristallo la sostiene e quale affermazione ripetere.",
+    "plus": "Luce: quando l'energia funziona",
+    "minus": "Ombra: quando l'energia è bloccata",
+    "love": "Amore",
+    "money": "Soldi e lavoro",
+    "body": "Corpo",
+    "crystal": "Cristallo",
+    "chakra": "Chakra",
+    "aff": "Affermazione",
+    "calc": "Calcola la tua matrice",
+    "all": "Tutte le energie",
+    "prev": "Precedente",
+    "next": "Successiva",
+    "where": "Dove la trovi",
+    "whereText": "Nella matrice un numero può stare al centro (carattere), nella personalità, nel canale dei soldi, nell'amore, nella coda karmica o nelle linee degli antenati. Guarda dov'è la tua.",
+    "deep": "La lettura completa della tua matrice",
+    "deepText": "Il report Matrice Pro scrive di tutte le tue posizioni, non solo di un'energia.",
+    "arcanum": "Arcano",
+    "search": "Il significato di qualsiasi numero",
+    "copy": "Copia l'affermazione"
+  },
+  "NumberSearch": {
+    "metaTitle": "Il significato di un numero: una data, un'ora, il numero di casa",
+    "kicker": "Numerologia",
+    "title": "Il significato di qualsiasi numero",
+    "lead": "Scrivi il numero che ti segue: una data, un'ora, il numero di casa o di telefono, un prezzo. Vedi la sua energia 1–22, il numero radice e le cifre di cui è fatto.",
+    "ph": "es. 333, 24.11.1984, 1720",
+    "go": "Leggi",
+    "energy": "Energia",
+    "sum": "Somma delle cifre {s} · energia {a} · numero radice {r}",
+    "angel": "Numero angelico",
+    "light": "Energia",
+    "more": "Il significato completo dell'energia",
+    "root": "Numero radice",
+    "digits": "Cifre",
+    "isDate": "Questa è una data",
+    "isDateText": "Da questa data si può calcolare tutta la Matrice del destino.",
+    "matrix": "Matrice di questa data"
+  },
+  "Calculators": {
+    "metaTitle": "Tutti i calcolatori: matrice, numerologia, numeri",
+    "kicker": "Calcolatori",
+    "title": "Tutti i calcolatori della casa",
+    "lead": "Matrice, numerologia, numeri angelici, passaporto astrale e report: tutto ciò che si calcola da una data, un nome e un numero, in un solo posto.",
+    "open": "Apri",
+    "free": "Gratis",
+    "paid": "Report completo",
+    "items": {
+      "matrix": {
+        "t": "Matrice del destino",
+        "s": "22 energie dalla data di nascita: carattere, soldi, amore, karma."
+      },
+      "compat": {
+        "t": "Matrice di coppia",
+        "s": "Due date e la matrice comune: cosa vi unisce, cosa imparate."
+      },
+      "numerology": {
+        "t": "Numerologia",
+        "s": "Numero del cammino, dell'anima e del nome, cicli e apici."
+      },
+      "angel": {
+        "t": "Numeri angelici e ore specchio",
+        "s": "111, 1212, 14:41: cosa dicono i numeri che ritornano."
+      },
+      "numbers": {
+        "t": "Significato di qualsiasi numero",
+        "s": "Una data, il numero di casa, il telefono, un prezzo: la sua energia e le cifre."
+      },
+      "energies": {
+        "t": "Le 22 energie",
+        "s": "Ogni energia della Matrice: luce, ombra, cristallo, affermazione."
+      },
+      "passport": {
+        "t": "Passaporto astrale",
+        "s": "Sole, Luna, ascendente e i colori che ti servono."
+      },
+      "astrology": {
+        "t": "Astrologia",
+        "s": "Segni, pianeti, il cielo di oggi e l'oroscopo."
+      },
+      "tarot": {
+        "t": "Tavolo dei tarocchi",
+        "s": "Carta del giorno e stese con la lettura."
+      },
+      "reports": {
+        "t": "Report IA",
+        "s": "Report completi scritti per te, pronti subito."
+      }
     }
   }
 }

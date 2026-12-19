@@ -26,6 +26,9 @@ export const NAV_DEFAULT: NavItem[] = [
 
 export const NAV_EXTRA_DEFAULT: NavItem[] = [
   { href: "/calculator", key: "calculator", icon: "calculator", visible: true },
+  { href: "/calculators", key: "calculators", icon: "calculator", visible: true },
+  { href: "/matrix/energy", key: "energies", icon: "matrix", visible: true },
+  { href: "/numbers", key: "numbers", icon: "search", visible: true },
   { href: "/numerology", key: "numerology", icon: "numerology", visible: true },
   { href: "/tarot", key: "tarot", icon: "tarot", visible: true },
   { href: "/readings", key: "readings", icon: "reading", visible: true },
@@ -43,7 +46,7 @@ const l = (href: string, key: string): NavItem => ({ href, key, visible: true })
 export const FOOTER_DEFAULT: FooterCol[] = [
   { key: "boutique", visible: true, shopOnly: true, links: [l("/shop", "shopAll"), l("/shop/sold", "sold"), l("/drops", "drops"), l("/gifts", "gifts"), l("/scanner", "scanner"), l("/fitting", "fitting"), l("/account/wishlist", "wishlist")] },
   { key: "house", visible: true, links: [l("/about", "about"), l("/venus", "guide"), l("/journal", "journal"), l("/zine", "zine"), l("/atelier", "atelier"), l("/calculator", "calculator"), l("/social", "social"), l("/salon", "salon"), l("/help", "help")] },
-  { key: "oracle", visible: true, links: [l("/astrology", "astrology"), l("/matrix", "matrix"), l("/numerology", "numerology"), l("/tarot", "tarot"), l("/readings", "readings"), l("/reports", "reports"), l("/hovapp", "hovapp")] },
+  { key: "oracle", visible: true, links: [l("/astrology", "astrology"), l("/matrix", "matrix"), l("/numerology", "numerology"), l("/tarot", "tarot"), l("/readings", "readings"), l("/reports", "reports"), l("/calculators", "calculators"), l("/matrix/energy", "energies"), l("/numbers", "numbers"), l("/hovapp", "hovapp")] },
   { key: "care", visible: true, links: [l("/account", "account"), l("/shipping", "shipping"), l("/privacy", "privacy"), l("/terms", "terms")] },
 ];
 

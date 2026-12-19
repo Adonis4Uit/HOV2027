@@ -1,0 +1,838 @@
+{
+ "1": {
+  "crystal": {
+   "en": "citrine",
+   "pl": "cytryn",
+   "it": "citrino"
+  },
+  "chakra": "manipura",
+  "plus": {
+   "en": "Will, initiative, the gift of starting things and seeing them through. Words turn into action.",
+   "pl": "Wola, inicjatywa, dar zaczynania i doprowadzania spraw do końca. Słowa zamieniają się w czyny.",
+   "it": "Volontà, iniziativa, il dono di iniziare le cose e portarle a termine. Le parole diventano azioni."
+  },
+  "minus": {
+   "en": "Manipulation, scattered energy, many plans and none finished; using charm to get one's way.",
+   "pl": "Manipulacja, rozproszenie, wiele planów i żaden skończony; urok używany, by dopiąć swego.",
+   "it": "Manipolazione, energia dispersa, tanti piani e nessuno finito; il fascino usato per ottenere ciò che si vuole."
+  },
+  "love": {
+   "en": "Needs a partner who admires the mind and the projects; love grows when the two build something together.",
+   "pl": "Potrzebuje partnera, który podziwia umysł i projekty; miłość rośnie, gdy razem coś budujecie.",
+   "it": "Ha bisogno di un partner che ammiri la mente e i progetti; l'amore cresce quando si costruisce qualcosa insieme."
+  },
+  "money": {
+   "en": "Money comes through one's own ideas, words and skills: trade, teaching, sales, one's own business.",
+   "pl": "Pieniądze płyną z własnych pomysłów, słów i umiejętności: handel, nauczanie, sprzedaż, własny biznes.",
+   "it": "Il denaro arriva dalle proprie idee, parole e abilità: commercio, insegnamento, vendita, un'attività propria."
+  },
+  "body": {
+   "en": "Nervous system and throat: rest the mind, speak instead of swallowing words.",
+   "pl": "Układ nerwowy i gardło: odpocznij głową, mów zamiast przełykać słowa.",
+   "it": "Sistema nervoso e gola: riposa la mente, parla invece di ingoiare le parole."
+  },
+  "aff": {
+   "en": "I begin, and I finish what I begin.",
+   "pl": "Zaczynam i kończę to, co zaczęłam.",
+   "it": "Comincio, e finisco ciò che comincio."
+  }
+ },
+ "2": {
+  "crystal": {
+   "en": "moonstone",
+   "pl": "kamień księżycowy",
+   "it": "pietra di luna"
+  },
+  "chakra": "ajna",
+  "plus": {
+   "en": "Intuition, wisdom, calm; the ability to listen, keep a secret and understand without words.",
+   "pl": "Intuicja, mądrość, spokój; umiejętność słuchania, dochowania tajemnicy i rozumienia bez słów.",
+   "it": "Intuizione, saggezza, calma; la capacità di ascoltare, tenere un segreto e capire senza parole."
+  },
+  "minus": {
+   "en": "Passivity, secrets that weigh, waiting for others to decide; doubting one's own inner voice.",
+   "pl": "Bierność, ciążące tajemnice, czekanie, aż inni zdecydują; wątpienie we własny głos wewnętrzny.",
+   "it": "Passività, segreti che pesano, aspettare che gli altri decidano; dubitare della propria voce interiore."
+  },
+  "love": {
+   "en": "Deep and loyal; needs a partner with whom silence is comfortable and trust is total.",
+   "pl": "Głęboka i wierna; potrzebuje partnera, z którym cisza jest wygodna, a zaufanie pełne.",
+   "it": "Profonda e fedele; ha bisogno di un partner con cui il silenzio è comodo e la fiducia totale."
+  },
+  "money": {
+   "en": "Money through knowledge and counsel: psychology, research, advice, work behind the scenes.",
+   "pl": "Pieniądze z wiedzy i doradztwa: psychologia, badania, porady, praca za kulisami.",
+   "it": "Denaro attraverso la conoscenza e il consiglio: psicologia, ricerca, consulenza, lavoro dietro le quinte."
+  },
+  "body": {
+   "en": "Hormones and fluids: sleep, water, the rhythm of the moon.",
+   "pl": "Hormony i płyny: sen, woda, rytm księżyca.",
+   "it": "Ormoni e liquidi: sonno, acqua, il ritmo della luna."
+  },
+  "aff": {
+   "en": "I trust what I know inside.",
+   "pl": "Ufam temu, co wiem w środku.",
+   "it": "Mi fido di ciò che so dentro di me."
+  }
+ },
+ "3": {
+  "crystal": {
+   "en": "rose quartz",
+   "pl": "kwarc różowy",
+   "it": "quarzo rosa"
+  },
+  "chakra": "svadhisthana",
+  "plus": {
+   "en": "Abundance, femininity, beauty, creativity; the power to make things grow, at home and at work.",
+   "pl": "Obfitość, kobiecość, piękno, twórczość; moc sprawiania, że rzeczy rosną, w domu i w pracy.",
+   "it": "Abbondanza, femminilità, bellezza, creatività; il potere di far crescere le cose, a casa e al lavoro."
+  },
+  "minus": {
+   "en": "Control over others' lives, over-mothering, spending to feel loved; neglecting oneself.",
+   "pl": "Kontrola nad życiem innych, nadopiekuńczość, wydawanie, by poczuć się kochaną; zaniedbywanie siebie.",
+   "it": "Controllo sulla vita degli altri, iperprotezione, spendere per sentirsi amata; trascurare sé stessa."
+  },
+  "love": {
+   "en": "Warm and generous; love blossoms when one is cherished, not only when one cares for others.",
+   "pl": "Ciepła i hojna; miłość rozkwita, gdy ktoś o nią dba, a nie tylko gdy ona dba o innych.",
+   "it": "Calda e generosa; l'amore fiorisce quando si è curate, non solo quando ci si prende cura degli altri."
+  },
+  "money": {
+   "en": "Money through beauty, comfort and care: fashion, design, food, home, everything that nourishes.",
+   "pl": "Pieniądze z piękna, wygody i troski: moda, design, jedzenie, dom, wszystko, co karmi.",
+   "it": "Denaro attraverso la bellezza, il comfort e la cura: moda, design, cibo, casa, tutto ciò che nutre."
+  },
+  "body": {
+   "en": "Reproductive system and skin: pleasure, rest, beauty rituals.",
+   "pl": "Układ rozrodczy i skóra: przyjemność, odpoczynek, rytuały piękna.",
+   "it": "Sistema riproduttivo e pelle: piacere, riposo, rituali di bellezza."
+  },
+  "aff": {
+   "en": "I let abundance in and I let myself be cared for.",
+   "pl": "Wpuszczam obfitość i pozwalam o siebie dbać.",
+   "it": "Lascio entrare l'abbondanza e mi lascio curare."
+  }
+ },
+ "4": {
+  "crystal": {
+   "en": "red jasper",
+   "pl": "jaspis czerwony",
+   "it": "diaspro rosso"
+  },
+  "chakra": "muladhara",
+  "plus": {
+   "en": "Structure, leadership, protection; the strength to build a stable home, a company, a family.",
+   "pl": "Struktura, przywództwo, ochrona; siła, by zbudować stabilny dom, firmę, rodzinę.",
+   "it": "Struttura, leadership, protezione; la forza di costruire una casa stabile, un'azienda, una famiglia."
+  },
+  "minus": {
+   "en": "Rigidity, tyranny, the need to control everything; workaholism and fear of losing power.",
+   "pl": "Sztywność, tyrania, potrzeba kontroli; pracoholizm i strach przed utratą władzy.",
+   "it": "Rigidità, tirannia, bisogno di controllare tutto; stacanovismo e paura di perdere il potere."
+  },
+  "love": {
+   "en": "Protective and reliable; needs respect and a partner who does not compete for the lead.",
+   "pl": "Opiekuńcza i niezawodna; potrzebuje szacunku i partnera, który nie walczy o prowadzenie.",
+   "it": "Protettiva e affidabile; ha bisogno di rispetto e di un partner che non competa per il comando."
+  },
+  "money": {
+   "en": "Money through responsibility: management, own company, real estate, everything that lasts.",
+   "pl": "Pieniądze z odpowiedzialności: zarządzanie, własna firma, nieruchomości, to, co trwa.",
+   "it": "Denaro attraverso la responsabilità: gestione, un'azienda propria, immobili, tutto ciò che dura."
+  },
+  "body": {
+   "en": "Spine, joints, blood pressure: move, stretch, delegate.",
+   "pl": "Kręgosłup, stawy, ciśnienie: ruszaj się, rozciągaj, deleguj.",
+   "it": "Colonna, articolazioni, pressione: muoviti, allungati, delega."
+  },
+  "aff": {
+   "en": "I build calmly, and what I build stands.",
+   "pl": "Buduję spokojnie, a to, co buduję, stoi.",
+   "it": "Costruisco con calma, e ciò che costruisco resta in piedi."
+  }
+ },
+ "5": {
+  "crystal": {
+   "en": "sodalite",
+   "pl": "sodalit",
+   "it": "sodalite"
+  },
+  "chakra": "vishuddha",
+  "plus": {
+   "en": "Knowledge, teaching, tradition; the gift of passing wisdom on and being a mentor.",
+   "pl": "Wiedza, nauczanie, tradycja; dar przekazywania mądrości i bycia mentorką.",
+   "it": "Conoscenza, insegnamento, tradizione; il dono di trasmettere saggezza ed essere una guida."
+  },
+  "minus": {
+   "en": "Dogma, moralising, 'I know better'; rules followed out of fear, not conviction.",
+   "pl": "Dogmatyzm, moralizowanie, „ja wiem lepiej”; zasady ze strachu, nie z przekonania.",
+   "it": "Dogmatismo, moralismo, «io so meglio»; regole seguite per paura, non per convinzione."
+  },
+  "love": {
+   "en": "Seeks a partner to grow with; values commitment, shared values and family rituals.",
+   "pl": "Szuka partnera, z którym może się rozwijać; ceni zobowiązanie, wspólne wartości i rodzinne rytuały.",
+   "it": "Cerca un partner con cui crescere; apprezza l'impegno, i valori condivisi e i rituali di famiglia."
+  },
+  "money": {
+   "en": "Money through teaching and expertise: courses, books, consulting, institutions.",
+   "pl": "Pieniądze z nauczania i eksperckości: kursy, książki, doradztwo, instytucje.",
+   "it": "Denaro attraverso l'insegnamento e la competenza: corsi, libri, consulenze, istituzioni."
+  },
+  "body": {
+   "en": "Throat, thyroid, hearing: say what you think, kindly.",
+   "pl": "Gardło, tarczyca, słuch: mów, co myślisz, życzliwie.",
+   "it": "Gola, tiroide, udito: di' ciò che pensi, con gentilezza."
+  },
+  "aff": {
+   "en": "I learn and I share what I learn.",
+   "pl": "Uczę się i dzielę tym, czego się uczę.",
+   "it": "Imparo e condivido ciò che imparo."
+  }
+ },
+ "6": {
+  "crystal": {
+   "en": "emerald",
+   "pl": "szmaragd",
+   "it": "smeraldo"
+  },
+  "chakra": "anahata",
+  "plus": {
+   "en": "Love, beauty, choice; harmony, taste and the ability to see the good in people: Venus's own energy.",
+   "pl": "Miłość, piękno, wybór; harmonia, gust i umiejętność widzenia dobra w ludziach: energia samej Wenus.",
+   "it": "Amore, bellezza, scelta; armonia, gusto e la capacità di vedere il buono nelle persone: l'energia di Venere stessa."
+  },
+  "minus": {
+   "en": "Indecision, dependence on approval, love traded for comfort; judging by appearances.",
+   "pl": "Niezdecydowanie, zależność od aprobaty, miłość wymieniana na wygodę; ocenianie po pozorach.",
+   "it": "Indecisione, dipendenza dall'approvazione, amore scambiato con il comfort; giudicare dalle apparenze."
+  },
+  "love": {
+   "en": "Born for partnership; love is the main theme of life, and choosing freely is the lesson.",
+   "pl": "Stworzona do partnerstwa; miłość jest głównym tematem życia, a wolny wybór lekcją.",
+   "it": "Nata per la relazione; l'amore è il tema principale della vita, e scegliere liberamente è la lezione."
+  },
+  "money": {
+   "en": "Money through beauty and people: fashion, art, events, everything made to please.",
+   "pl": "Pieniądze z piękna i ludzi: moda, sztuka, wydarzenia, wszystko, co ma się podobać.",
+   "it": "Denaro attraverso la bellezza e le persone: moda, arte, eventi, tutto ciò che è fatto per piacere."
+  },
+  "body": {
+   "en": "Heart and kidneys: tenderness towards yourself, less sugar, more joy.",
+   "pl": "Serce i nerki: czułość wobec siebie, mniej cukru, więcej radości.",
+   "it": "Cuore e reni: tenerezza verso te stessa, meno zucchero, più gioia."
+  },
+  "aff": {
+   "en": "I choose love, and I choose myself.",
+   "pl": "Wybieram miłość i wybieram siebie.",
+   "it": "Scelgo l'amore, e scelgo me stessa."
+  }
+ },
+ "7": {
+  "crystal": {
+   "en": "tiger's eye",
+   "pl": "tygrysie oko",
+   "it": "occhio di tigre"
+  },
+  "chakra": "manipura",
+  "plus": {
+   "en": "Victory, movement, determination; the energy of the warrior who reaches the goal.",
+   "pl": "Zwycięstwo, ruch, determinacja; energia wojowniczki, która dochodzi do celu.",
+   "it": "Vittoria, movimento, determinazione; l'energia della guerriera che raggiunge la meta."
+  },
+  "minus": {
+   "en": "Aggression, rushing, winning at any cost; a life always on the road, never at home.",
+   "pl": "Agresja, pośpiech, wygrana za wszelką cenę; życie wciąż w drodze, nigdy w domu.",
+   "it": "Aggressività, fretta, vincere a ogni costo; una vita sempre in viaggio, mai a casa."
+  },
+  "love": {
+   "en": "Passionate and independent; needs a partner who travels alongside, not one who holds back.",
+   "pl": "Namiętna i niezależna; potrzebuje partnera, który idzie obok, a nie hamuje.",
+   "it": "Appassionata e indipendente; ha bisogno di un partner che viaggi accanto, non di uno che freni."
+  },
+  "money": {
+   "en": "Money through goals and movement: sales, sport, logistics, travel, competitive fields.",
+   "pl": "Pieniądze z celów i ruchu: sprzedaż, sport, logistyka, podróże, branże z konkurencją.",
+   "it": "Denaro attraverso obiettivi e movimento: vendite, sport, logistica, viaggi, settori competitivi."
+  },
+  "body": {
+   "en": "Legs and liver: sport as a release, not as a battle.",
+   "pl": "Nogi i wątroba: sport jako ujście, nie walka.",
+   "it": "Gambe e fegato: lo sport come sfogo, non come battaglia."
+  },
+  "aff": {
+   "en": "I move towards my goal, and I arrive.",
+   "pl": "Idę do celu i docieram.",
+   "it": "Vado verso la mia meta, e arrivo."
+  }
+ },
+ "8": {
+  "crystal": {
+   "en": "amazonite",
+   "pl": "amazonit",
+   "it": "amazzonite"
+  },
+  "chakra": "anahata",
+  "plus": {
+   "en": "Justice, balance, truth; the sense of fairness and the courage to take responsibility.",
+   "pl": "Sprawiedliwość, równowaga, prawda; poczucie słuszności i odwaga brania odpowiedzialności.",
+   "it": "Giustizia, equilibrio, verità; il senso dell'equità e il coraggio di assumersi responsabilità."
+  },
+  "minus": {
+   "en": "Judging, coldness, revenge; living by rules without mercy, for oneself and others.",
+   "pl": "Osądzanie, chłód, zemsta; życie według zasad bez litości, dla siebie i innych.",
+   "it": "Giudicare, freddezza, vendetta; vivere secondo regole senza pietà, per sé e per gli altri."
+  },
+  "love": {
+   "en": "Honest and demanding; love works when both keep their word and the balance is fair.",
+   "pl": "Uczciwa i wymagająca; miłość działa, gdy oboje dotrzymują słowa, a równowaga jest uczciwa.",
+   "it": "Onesta ed esigente; l'amore funziona quando entrambi mantengono la parola e l'equilibrio è giusto."
+  },
+  "money": {
+   "en": "Money through order and law: finance, law, administration, quality control.",
+   "pl": "Pieniądze z porządku i prawa: finanse, prawo, administracja, kontrola jakości.",
+   "it": "Denaro attraverso l'ordine e la legge: finanza, diritto, amministrazione, controllo qualità."
+  },
+  "body": {
+   "en": "Breathing and balance: posture, lungs, a steady routine.",
+   "pl": "Oddech i równowaga: postawa, płuca, stały rytm dnia.",
+   "it": "Respiro ed equilibrio: postura, polmoni, una routine costante."
+  },
+  "aff": {
+   "en": "I act fairly and life is fair with me.",
+   "pl": "Działam uczciwie, a życie jest uczciwe wobec mnie.",
+   "it": "Agisco con giustizia e la vita è giusta con me."
+  }
+ },
+ "9": {
+  "crystal": {
+   "en": "amethyst",
+   "pl": "ametyst",
+   "it": "ametista"
+  },
+  "chakra": "sahasrara",
+  "plus": {
+   "en": "Wisdom, solitude, depth; the inner light that guides others; a talent for research and philosophy.",
+   "pl": "Mądrość, samotność, głębia; wewnętrzne światło, które prowadzi innych; talent do badań i filozofii.",
+   "it": "Saggezza, solitudine, profondità; la luce interiore che guida gli altri; un talento per la ricerca e la filosofia."
+  },
+  "minus": {
+   "en": "Isolation, pessimism, closing oneself off; the feeling that nobody understands.",
+   "pl": "Izolacja, pesymizm, zamykanie się; poczucie, że nikt nie rozumie.",
+   "it": "Isolamento, pessimismo, chiudersi; la sensazione che nessuno capisca."
+  },
+  "love": {
+   "en": "Needs space and a partner who understands silence; love is a meeting of two inner worlds.",
+   "pl": "Potrzebuje przestrzeni i partnera, który rozumie ciszę; miłość to spotkanie dwóch wewnętrznych światów.",
+   "it": "Ha bisogno di spazio e di un partner che capisca il silenzio; l'amore è l'incontro di due mondi interiori."
+  },
+  "money": {
+   "en": "Money through knowledge and quiet work: research, writing, IT, analysis, spiritual guidance.",
+   "pl": "Pieniądze z wiedzy i cichej pracy: badania, pisanie, IT, analizy, przewodnictwo duchowe.",
+   "it": "Denaro attraverso la conoscenza e il lavoro silenzioso: ricerca, scrittura, informatica, analisi, guida spirituale."
+  },
+  "body": {
+   "en": "Head and sleep: time alone, nature, a mind not overloaded.",
+   "pl": "Głowa i sen: czas w samotności, natura, umysł nieprzeciążony.",
+   "it": "Testa e sonno: tempo da sola, natura, una mente non sovraccarica."
+  },
+  "aff": {
+   "en": "My light is enough to find my way.",
+   "pl": "Moje światło wystarczy, by znaleźć drogę.",
+   "it": "La mia luce basta per trovare la strada."
+  }
+ },
+ "10": {
+  "crystal": {
+   "en": "aventurine",
+   "pl": "awenturyn",
+   "it": "avventurina"
+  },
+  "chakra": "svadhisthana",
+  "plus": {
+   "en": "Luck, flow, the right moment; trusting life and moving with its cycles.",
+   "pl": "Szczęście, przepływ, właściwy moment; zaufanie do życia i podążanie za jego cyklami.",
+   "it": "Fortuna, flusso, il momento giusto; fidarsi della vita e muoversi con i suoi cicli."
+  },
+  "minus": {
+   "en": "Waiting for luck, gambling, passivity; ups and downs one never learns from.",
+   "pl": "Czekanie na szczęście, hazard, bierność; wzloty i upadki, z których się nie wyciąga nauki.",
+   "it": "Aspettare la fortuna, il gioco d'azzardo, la passività; alti e bassi da cui non si impara."
+  },
+  "love": {
+   "en": "Easy-going and joyful; love comes unexpectedly, often while travelling or changing life.",
+   "pl": "Lekka i radosna; miłość przychodzi niespodziewanie, często w podróży lub w czasie zmiany.",
+   "it": "Leggera e gioiosa; l'amore arriva inaspettato, spesso in viaggio o in un cambiamento di vita."
+  },
+  "money": {
+   "en": "Money through luck and opportunities taken in time: trading, travel, networks, side projects.",
+   "pl": "Pieniądze ze szczęścia i okazji złapanych w porę: handel, podróże, sieci kontaktów, projekty poboczne.",
+   "it": "Denaro dalla fortuna e dalle occasioni colte al momento: commercio, viaggi, reti di contatti, progetti paralleli."
+  },
+  "body": {
+   "en": "Digestion and metabolism: regular meals, movement, laughter.",
+   "pl": "Trawienie i metabolizm: regularne posiłki, ruch, śmiech.",
+   "it": "Digestione e metabolismo: pasti regolari, movimento, risate."
+  },
+  "aff": {
+   "en": "I trust the flow and I say yes to chances.",
+   "pl": "Ufam przepływowi i mówię „tak” okazjom.",
+   "it": "Mi fido del flusso e dico sì alle occasioni."
+  }
+ },
+ "11": {
+  "crystal": {
+   "en": "carnelian",
+   "pl": "karneol",
+   "it": "corniola"
+  },
+  "chakra": "muladhara",
+  "plus": {
+   "en": "Strength, courage, passion; physical energy and the power to tame what is wild.",
+   "pl": "Siła, odwaga, namiętność; energia fizyczna i moc oswajania tego, co dzikie.",
+   "it": "Forza, coraggio, passione; energia fisica e il potere di domare ciò che è selvaggio."
+  },
+  "minus": {
+   "en": "Anger, overwork, forcing things; strength used against oneself or others.",
+   "pl": "Złość, przepracowanie, robienie czegoś na siłę; siła użyta przeciw sobie lub innym.",
+   "it": "Rabbia, sovraccarico, forzare le cose; la forza usata contro sé stessa o gli altri."
+  },
+  "love": {
+   "en": "Intense and sensual; needs a partner strong enough not to be afraid of that fire.",
+   "pl": "Intensywna i zmysłowa; potrzebuje partnera na tyle silnego, by nie bał się tego ognia.",
+   "it": "Intensa e sensuale; ha bisogno di un partner abbastanza forte da non temere quel fuoco."
+  },
+  "money": {
+   "en": "Money through hard work and the body: sport, crafts, manual skills, physical leadership.",
+   "pl": "Pieniądze z ciężkiej pracy i ciała: sport, rzemiosło, praca rąk, przywództwo w działaniu.",
+   "it": "Denaro attraverso il lavoro duro e il corpo: sport, artigianato, lavori manuali, leadership nell'azione."
+  },
+  "body": {
+   "en": "Muscles and blood: real rest after effort, iron, warmth.",
+   "pl": "Mięśnie i krew: prawdziwy odpoczynek po wysiłku, żelazo, ciepło.",
+   "it": "Muscoli e sangue: vero riposo dopo lo sforzo, ferro, calore."
+  },
+  "aff": {
+   "en": "My strength is gentle and it is mine.",
+   "pl": "Moja siła jest łagodna i jest moja.",
+   "it": "La mia forza è gentile ed è mia."
+  }
+ },
+ "12": {
+  "crystal": {
+   "en": "aquamarine",
+   "pl": "akwamaryn",
+   "it": "acquamarina"
+  },
+  "chakra": "vishuddha",
+  "plus": {
+   "en": "Service, a new point of view, sacrifice with meaning; seeing what others don't see.",
+   "pl": "Służba, nowy punkt widzenia, ofiara z sensem; widzenie tego, czego inni nie widzą.",
+   "it": "Servizio, un nuovo punto di vista, sacrificio con senso; vedere ciò che gli altri non vedono."
+  },
+  "minus": {
+   "en": "Victim role, martyrdom, stuck waiting; giving everything and feeling used.",
+   "pl": "Rola ofiary, męczeństwo, utknięcie w czekaniu; dawanie wszystkiego i poczucie bycia wykorzystaną.",
+   "it": "Il ruolo di vittima, il martirio, bloccata nell'attesa; dare tutto e sentirsi sfruttata."
+  },
+  "love": {
+   "en": "Gives a lot; love heals when it is mutual and one stops saving the other.",
+   "pl": "Daje dużo; miłość leczy, gdy jest wzajemna i przestaje się ratować drugą osobę.",
+   "it": "Dà molto; l'amore guarisce quando è reciproco e si smette di salvare l'altro."
+  },
+  "money": {
+   "en": "Money through helping and creativity: medicine, care, art, volunteering that becomes work.",
+   "pl": "Pieniądze z pomagania i twórczości: medycyna, opieka, sztuka, wolontariat, który staje się pracą.",
+   "it": "Denaro attraverso l'aiuto e la creatività: medicina, cura, arte, un volontariato che diventa lavoro."
+  },
+  "body": {
+   "en": "Spine and circulation: stretching, upside-down poses, slowing down.",
+   "pl": "Kręgosłup i krążenie: rozciąganie, pozycje odwrócone, zwolnienie tempa.",
+   "it": "Colonna e circolazione: allungamento, posizioni capovolte, rallentare."
+  },
+  "aff": {
+   "en": "I serve with joy and I receive too.",
+   "pl": "Służę z radością i też przyjmuję.",
+   "it": "Servo con gioia e ricevo anch'io."
+  }
+ },
+ "13": {
+  "crystal": {
+   "en": "obsidian",
+   "pl": "obsydian",
+   "it": "ossidiana"
+  },
+  "chakra": "muladhara",
+  "plus": {
+   "en": "Transformation, endings that free, radical change; the courage to close a chapter.",
+   "pl": "Przemiana, końce, które uwalniają, radykalna zmiana; odwaga zamknięcia rozdziału.",
+   "it": "Trasformazione, finali che liberano, cambiamento radicale; il coraggio di chiudere un capitolo."
+  },
+  "minus": {
+   "en": "Fear of change, holding on, self-destruction; extremes and risky living.",
+   "pl": "Strach przed zmianą, trzymanie się na siłę, autodestrukcja; skrajności i ryzykowne życie.",
+   "it": "Paura del cambiamento, aggrapparsi, autodistruzione; estremi e vita a rischio."
+  },
+  "love": {
+   "en": "Love goes through rebirths; each relationship changes her deeply. Letting go is the art.",
+   "pl": "Miłość przechodzi przez odrodzenia; każdy związek zmienia ją głęboko. Sztuką jest puszczanie.",
+   "it": "L'amore passa per rinascite; ogni relazione la cambia profondamente. L'arte è lasciar andare."
+  },
+  "money": {
+   "en": "Money through change: crisis management, renovation, therapy, everything renewed.",
+   "pl": "Pieniądze ze zmiany: zarządzanie kryzysem, renowacje, terapia, wszystko, co odnowione.",
+   "it": "Denaro attraverso il cambiamento: gestione delle crisi, ristrutturazioni, terapia, tutto ciò che si rinnova."
+  },
+  "body": {
+   "en": "Immunity and detox: cleaning out, letting go, sleep.",
+   "pl": "Odporność i oczyszczanie: porządki, puszczanie, sen.",
+   "it": "Immunità e disintossicazione: fare pulizia, lasciar andare, sonno."
+  },
+  "aff": {
+   "en": "I let go and I am reborn.",
+   "pl": "Puszczam i odradzam się.",
+   "it": "Lascio andare e rinasco."
+  }
+ },
+ "14": {
+  "crystal": {
+   "en": "blue lace agate",
+   "pl": "agat błękitny",
+   "it": "agata blu"
+  },
+  "chakra": "vishuddha",
+  "plus": {
+   "en": "Moderation, harmony, healing; the art of mixing opposites and creating beauty from it.",
+   "pl": "Umiar, harmonia, uzdrawianie; sztuka łączenia przeciwieństw i tworzenia z nich piękna.",
+   "it": "Moderazione, armonia, guarigione; l'arte di mescolare gli opposti e farne bellezza."
+  },
+  "minus": {
+   "en": "Excess, addictions, extremes; losing the measure in food, work or feelings.",
+   "pl": "Nadmiar, uzależnienia, skrajności; utrata miary w jedzeniu, pracy lub uczuciach.",
+   "it": "Eccesso, dipendenze, estremi; perdere la misura nel cibo, nel lavoro o nei sentimenti."
+  },
+  "love": {
+   "en": "Calm and patient; love grows slowly and steadily, in harmony and mutual help.",
+   "pl": "Spokojna i cierpliwa; miłość rośnie powoli i stale, w harmonii i wzajemnej pomocy.",
+   "it": "Calma e paziente; l'amore cresce piano e costante, in armonia e aiuto reciproco."
+  },
+  "money": {
+   "en": "Money through art and balance: design, cooking, healing, wellbeing, mediation.",
+   "pl": "Pieniądze ze sztuki i równowagi: design, gotowanie, uzdrawianie, wellbeing, mediacje.",
+   "it": "Denaro attraverso l'arte e l'equilibrio: design, cucina, cura, benessere, mediazione."
+  },
+  "body": {
+   "en": "Blood vessels and weight: balance, water, no extremes.",
+   "pl": "Naczynia krwionośne i waga: równowaga, woda, bez skrajności.",
+   "it": "Vasi sanguigni e peso: equilibrio, acqua, niente estremi."
+  },
+  "aff": {
+   "en": "I find my measure and I keep it.",
+   "pl": "Znajduję swoją miarę i jej się trzymam.",
+   "it": "Trovo la mia misura e la mantengo."
+  }
+ },
+ "15": {
+  "crystal": {
+   "en": "garnet",
+   "pl": "granat",
+   "it": "granato"
+  },
+  "chakra": "svadhisthana",
+  "plus": {
+   "en": "Magnetism, desire, charisma, material power; the energy that attracts money and people.",
+   "pl": "Magnetyzm, pożądanie, charyzma, moc materialna; energia, która przyciąga pieniądze i ludzi.",
+   "it": "Magnetismo, desiderio, carisma, potere materiale; l'energia che attira denaro e persone."
+  },
+  "minus": {
+   "en": "Temptation, addiction, manipulation, greed; being ruled by desires instead of ruling them.",
+   "pl": "Pokusa, uzależnienie, manipulacja, chciwość; bycie rządzoną przez pragnienia zamiast nimi rządzić.",
+   "it": "Tentazione, dipendenza, manipolazione, avidità; essere governate dai desideri invece di governarli."
+  },
+  "love": {
+   "en": "Seductive and passionate; love must be free, never a cage or a trade.",
+   "pl": "Uwodzicielska i namiętna; miłość musi być wolna, nigdy klatką ani transakcją.",
+   "it": "Seducente e appassionata; l'amore deve essere libero, mai una gabbia né uno scambio."
+  },
+  "money": {
+   "en": "Strong money energy: business, show business, beauty, luxury, finance.",
+   "pl": "Silna energia pieniędzy: biznes, show-biznes, piękno, luksus, finanse.",
+   "it": "Forte energia del denaro: affari, spettacolo, bellezza, lusso, finanza."
+  },
+  "body": {
+   "en": "Reproductive system and habits: notice what you can't stop doing.",
+   "pl": "Układ rozrodczy i nawyki: zauważ, czego nie potrafisz przestać robić.",
+   "it": "Sistema riproduttivo e abitudini: nota ciò che non riesci a smettere di fare."
+  },
+  "aff": {
+   "en": "I use my power with honesty.",
+   "pl": "Używam swojej mocy uczciwie.",
+   "it": "Uso il mio potere con onestà."
+  }
+ },
+ "16": {
+  "crystal": {
+   "en": "smoky quartz",
+   "pl": "kwarc dymny",
+   "it": "quarzo fumé"
+  },
+  "chakra": "muladhara",
+  "plus": {
+   "en": "Breakthrough, sudden awakening, destruction of what was false; building again on truth.",
+   "pl": "Przełom, nagłe przebudzenie, zburzenie tego, co fałszywe; budowanie od nowa na prawdzie.",
+   "it": "Svolta, risveglio improvviso, distruzione di ciò che era falso; ricostruire sulla verità."
+  },
+  "minus": {
+   "en": "Pride, sudden losses, collapse of plans built on illusion; resistance to change.",
+   "pl": "Pycha, nagłe straty, upadek planów zbudowanych na złudzeniu; opór wobec zmian.",
+   "it": "Orgoglio, perdite improvvise, crollo di piani costruiti sull'illusione; resistenza al cambiamento."
+  },
+  "love": {
+   "en": "Relationships that shake her; love is real when it survives the truth.",
+   "pl": "Związki, które nią wstrząsają; miłość jest prawdziwa, gdy przetrwa prawdę.",
+   "it": "Relazioni che la scuotono; l'amore è vero quando sopravvive alla verità."
+  },
+  "money": {
+   "en": "Money through building and rebuilding: construction, engineering, start-ups, crisis jobs.",
+   "pl": "Pieniądze z budowania i odbudowy: budownictwo, inżynieria, start-upy, praca w kryzysie.",
+   "it": "Denaro attraverso il costruire e ricostruire: edilizia, ingegneria, start-up, lavori di crisi."
+  },
+  "body": {
+   "en": "Bones and stress: grounding, walks, a stable base.",
+   "pl": "Kości i stres: uziemienie, spacery, stabilna baza.",
+   "it": "Ossa e stress: radicamento, passeggiate, una base stabile."
+  },
+  "aff": {
+   "en": "I build on truth, and nothing can break it.",
+   "pl": "Buduję na prawdzie i nic jej nie zburzy.",
+   "it": "Costruisco sulla verità, e niente può spezzarla."
+  }
+ },
+ "17": {
+  "crystal": {
+   "en": "lapis lazuli",
+   "pl": "lapis lazuli",
+   "it": "lapislazzuli"
+  },
+  "chakra": "ajna",
+  "plus": {
+   "en": "Hope, talent, fame, inspiration; the star that shines and shows the way.",
+   "pl": "Nadzieja, talent, sława, inspiracja; gwiazda, która świeci i wskazuje drogę.",
+   "it": "Speranza, talento, fama, ispirazione; la stella che brilla e indica la strada."
+  },
+  "minus": {
+   "en": "Vanity, envy, ego; waiting for applause, giving up when it doesn't come.",
+   "pl": "Próżność, zazdrość, ego; czekanie na oklaski i poddawanie się, gdy nie nadchodzą.",
+   "it": "Vanità, invidia, ego; aspettare gli applausi, arrendersi quando non arrivano."
+  },
+  "love": {
+   "en": "Romantic and admired; needs a partner who is proud of her light, not threatened by it.",
+   "pl": "Romantyczna i podziwiana; potrzebuje partnera, który jest dumny z jej światła, a nie czuje się zagrożony.",
+   "it": "Romantica e ammirata; ha bisogno di un partner orgoglioso della sua luce, non minacciato."
+  },
+  "money": {
+   "en": "Money through talent and visibility: art, fashion, media, social media, performance.",
+   "pl": "Pieniądze z talentu i widoczności: sztuka, moda, media, social media, występy.",
+   "it": "Denaro attraverso il talento e la visibilità: arte, moda, media, social, spettacolo."
+  },
+  "body": {
+   "en": "Eyes and skin: light, beauty rituals, protecting your energy.",
+   "pl": "Oczy i skóra: światło, rytuały piękna, ochrona swojej energii.",
+   "it": "Occhi e pelle: luce, rituali di bellezza, proteggere la propria energia."
+  },
+  "aff": {
+   "en": "I shine, and my light helps others.",
+   "pl": "Świecę, a moje światło pomaga innym.",
+   "it": "Brillo, e la mia luce aiuta gli altri."
+  }
+ },
+ "18": {
+  "crystal": {
+   "en": "labradorite",
+   "pl": "labradoryt",
+   "it": "labradorite"
+  },
+  "chakra": "ajna",
+  "plus": {
+   "en": "Imagination, intuition, dreams, the unconscious; a gift for art, film, poetry and the invisible.",
+   "pl": "Wyobraźnia, intuicja, sny, nieświadomość; dar do sztuki, filmu, poezji i tego, co niewidzialne.",
+   "it": "Immaginazione, intuizione, sogni, inconscio; un dono per l'arte, il cinema, la poesia e l'invisibile."
+  },
+  "minus": {
+   "en": "Fears, illusions, self-deception; anxiety and escaping into fantasies.",
+   "pl": "Lęki, złudzenia, oszukiwanie siebie; niepokój i ucieczka w fantazje.",
+   "it": "Paure, illusioni, autoinganno; ansia e fuga nelle fantasie."
+  },
+  "love": {
+   "en": "Dreamy and sensitive; needs a partner who brings calm and clarity, not more fog.",
+   "pl": "Marzycielska i wrażliwa; potrzebuje partnera, który daje spokój i jasność, a nie więcej mgły.",
+   "it": "Sognatrice e sensibile; ha bisogno di un partner che porti calma e chiarezza, non altra nebbia."
+  },
+  "money": {
+   "en": "Money through imagination: art, photography, film, perfume, psychology, the esoteric.",
+   "pl": "Pieniądze z wyobraźni: sztuka, fotografia, film, perfumy, psychologia, ezoteryka.",
+   "it": "Denaro attraverso l'immaginazione: arte, fotografia, cinema, profumi, psicologia, esoterismo."
+  },
+  "body": {
+   "en": "Sleep and lymph: water, the moon's rhythm, no screens at night.",
+   "pl": "Sen i limfa: woda, rytm księżyca, bez ekranów w nocy.",
+   "it": "Sonno e linfa: acqua, il ritmo della luna, niente schermi la sera."
+  },
+  "aff": {
+   "en": "I face my fears and they turn into wisdom.",
+   "pl": "Patrzę na swoje lęki, a one zamieniają się w mądrość.",
+   "it": "Guardo le mie paure e diventano saggezza."
+  }
+ },
+ "19": {
+  "crystal": {
+   "en": "sunstone",
+   "pl": "kamień słoneczny",
+   "it": "pietra del sole"
+  },
+  "chakra": "manipura",
+  "plus": {
+   "en": "Joy, success, warmth, clarity; the sun that lights and warms everyone around.",
+   "pl": "Radość, sukces, ciepło, jasność; słońce, które oświetla i ogrzewa wszystkich wokół.",
+   "it": "Gioia, successo, calore, chiarezza; il sole che illumina e scalda tutti intorno."
+  },
+  "minus": {
+   "en": "Pride, burnout, needing to be the centre; arrogance when the light becomes a spotlight.",
+   "pl": "Duma, wypalenie, potrzeba bycia w centrum; arogancja, gdy światło staje się reflektorem.",
+   "it": "Orgoglio, esaurimento, il bisogno di essere al centro; arroganza quando la luce diventa un riflettore."
+  },
+  "love": {
+   "en": "Warm and open; love is a celebration, with children, family and friends around.",
+   "pl": "Ciepła i otwarta; miłość jest świętem, z dziećmi, rodziną i przyjaciółmi wokół.",
+   "it": "Calda e aperta; l'amore è una festa, con figli, famiglia e amici intorno."
+  },
+  "money": {
+   "en": "Money through leadership and joy: own brand, events, children, education, public roles.",
+   "pl": "Pieniądze z przywództwa i radości: własna marka, wydarzenia, dzieci, edukacja, role publiczne.",
+   "it": "Denaro attraverso la leadership e la gioia: un marchio proprio, eventi, bambini, educazione, ruoli pubblici."
+  },
+  "body": {
+   "en": "Heart and vitamin D: sun, play, warmth.",
+   "pl": "Serce i witamina D: słońce, zabawa, ciepło.",
+   "it": "Cuore e vitamina D: sole, gioco, calore."
+  },
+  "aff": {
+   "en": "I shine and I share the warmth.",
+   "pl": "Świecę i dzielę się ciepłem.",
+   "it": "Brillo e condivido il calore."
+  }
+ },
+ "20": {
+  "crystal": {
+   "en": "fluorite",
+   "pl": "fluoryt",
+   "it": "fluorite"
+  },
+  "chakra": "sahasrara",
+  "plus": {
+   "en": "Awakening, family, ancestors, calling; the voice that unites people and generations.",
+   "pl": "Przebudzenie, rodzina, przodkowie, powołanie; głos, który łączy ludzi i pokolenia.",
+   "it": "Risveglio, famiglia, antenati, vocazione; la voce che unisce le persone e le generazioni."
+  },
+  "minus": {
+   "en": "Judgement, old family wounds, guilt; rejecting the roots instead of healing them.",
+   "pl": "Osądzanie, stare rodzinne rany, poczucie winy; odrzucanie korzeni zamiast ich leczenia.",
+   "it": "Giudizio, vecchie ferite di famiglia, senso di colpa; rifiutare le radici invece di guarirle."
+  },
+  "love": {
+   "en": "Family-minded; love is building a clan, and forgiving the past makes it possible.",
+   "pl": "Rodzinna; miłość to budowanie klanu, a wybaczenie przeszłości to umożliwia.",
+   "it": "Legata alla famiglia; l'amore è costruire un clan, e perdonare il passato lo rende possibile."
+  },
+  "money": {
+   "en": "Money through people and the voice: speaking, coaching, family business, genealogy.",
+   "pl": "Pieniądze z ludzi i głosu: przemówienia, coaching, firma rodzinna, genealogia.",
+   "it": "Denaro attraverso le persone e la voce: parlare in pubblico, coaching, impresa di famiglia, genealogia."
+  },
+  "body": {
+   "en": "Ears and nervous system: silence, music, family rituals.",
+   "pl": "Uszy i układ nerwowy: cisza, muzyka, rodzinne rytuały.",
+   "it": "Orecchie e sistema nervoso: silenzio, musica, rituali di famiglia."
+  },
+  "aff": {
+   "en": "I honour my roots and I grow from them.",
+   "pl": "Szanuję swoje korzenie i z nich wyrastam.",
+   "it": "Onoro le mie radici e cresco da esse."
+  }
+ },
+ "21": {
+  "crystal": {
+   "en": "malachite",
+   "pl": "malachit",
+   "it": "malachite"
+  },
+  "chakra": "anahata",
+  "plus": {
+   "en": "Peace, the whole world, completion; travel, many cultures, the gift of uniting.",
+   "pl": "Pokój, cały świat, spełnienie; podróże, wiele kultur, dar łączenia.",
+   "it": "Pace, il mondo intero, compimento; viaggi, tante culture, il dono di unire."
+  },
+  "minus": {
+   "en": "Restlessness, feeling limited, fear of commitment; leaving before arriving.",
+   "pl": "Niepokój, poczucie ograniczenia, lęk przed zobowiązaniem; odchodzenie, zanim się dotrze.",
+   "it": "Inquietudine, sentirsi limitate, paura dell'impegno; andarsene prima di arrivare."
+  },
+  "love": {
+   "en": "Needs freedom and a partner from 'another world'; love that opens horizons.",
+   "pl": "Potrzebuje wolności i partnera „z innego świata”; miłość, która otwiera horyzonty.",
+   "it": "Ha bisogno di libertà e di un partner «di un altro mondo»; un amore che apre orizzonti."
+  },
+  "money": {
+   "en": "Money through the world: languages, export, tourism, diplomacy, online international work.",
+   "pl": "Pieniądze ze świata: języki, eksport, turystyka, dyplomacja, praca online z zagranicą.",
+   "it": "Denaro attraverso il mondo: lingue, export, turismo, diplomazia, lavoro online internazionale."
+  },
+  "body": {
+   "en": "Whole body: listen to it as one system; travel lightly.",
+   "pl": "Całe ciało: słuchaj go jak jednego systemu; podróżuj lekko.",
+   "it": "Il corpo intero: ascoltalo come un unico sistema; viaggia leggera."
+  },
+  "aff": {
+   "en": "The world is my home and I am at peace in it.",
+   "pl": "Świat jest moim domem i jestem w nim spokojna.",
+   "it": "Il mondo è la mia casa e vi sono in pace."
+  }
+ },
+ "22": {
+  "crystal": {
+   "en": "clear quartz",
+   "pl": "kryształ górski",
+   "it": "cristallo di rocca"
+  },
+  "chakra": "sahasrara",
+  "plus": {
+   "en": "Freedom, lightness, a fresh start; the joy of a child and courage to step into the unknown.",
+   "pl": "Wolność, lekkość, nowy początek; radość dziecka i odwaga, by wejść w nieznane.",
+   "it": "Libertà, leggerezza, un nuovo inizio; la gioia di una bambina e il coraggio di entrare nell'ignoto."
+  },
+  "minus": {
+   "en": "Irresponsibility, chaos, escape; never settling, avoiding adult choices.",
+   "pl": "Nieodpowiedzialność, chaos, ucieczka; brak osiadania, unikanie dorosłych wyborów.",
+   "it": "Irresponsabilità, caos, fuga; non fermarsi mai, evitare le scelte da adulta."
+  },
+  "love": {
+   "en": "Light and free; love must be fun and leave room to breathe.",
+   "pl": "Lekka i wolna; miłość musi być zabawą i zostawiać miejsce na oddech.",
+   "it": "Leggera e libera; l'amore deve essere divertente e lasciare spazio per respirare."
+  },
+  "money": {
+   "en": "Money through freedom: freelance, travel, creative and new professions, games.",
+   "pl": "Pieniądze z wolności: freelancing, podróże, zawody kreatywne i nowe, gry.",
+   "it": "Denaro attraverso la libertà: freelance, viaggi, professioni creative e nuove, giochi."
+  },
+  "body": {
+   "en": "Nervous system and immunity: play, fresh air, no routine overload.",
+   "pl": "Układ nerwowy i odporność: zabawa, świeże powietrze, bez przeciążenia rutyną.",
+   "it": "Sistema nervoso e immunità: gioco, aria fresca, niente sovraccarico di routine."
+  },
+  "aff": {
+   "en": "I am free and I trust the next step.",
+   "pl": "Jestem wolna i ufam następnemu krokowi.",
+   "it": "Sono libera e mi fido del prossimo passo."
+  }
+ }
+}

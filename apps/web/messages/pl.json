@@ -49,7 +49,10 @@
     "zine": "Zin",
     "help": "Pomoc",
     "installLead": "Web app: otwiera się jednym dotknięciem, na pełnym ekranie.",
-    "reports": "Raporty AI"
+    "reports": "Raporty AI",
+    "calculators": "Kalkulatory",
+    "energies": "Energie 1–22",
+    "numbers": "Znaczenie liczb"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -240,7 +243,10 @@
     "hovapp": "Aplikacja Wenus",
     "zine": "Zin",
     "help": "Pomoc",
-    "reports": "Raporty AI"
+    "reports": "Raporty AI",
+    "calculators": "Kalkulatory",
+    "energies": "Energie 1–22",
+    "numbers": "Znaczenie liczb"
   },
   "Signs": {
     "aries": "Baran",
@@ -7253,6 +7259,102 @@
       "bb": "Nasza AI pisze tekst tylko z twoich liczb, bez wymyślania.",
       "c": "Zapisujesz",
       "cb": "Raport zostaje na twoim koncie i przychodzi e-mailem, gotowy do PDF."
+    }
+  },
+  "Energy": {
+    "metaTitle": "Energia {n} w Matrycy Przeznaczenia: znaczenie",
+    "metaIndex": "22 energie Matrycy Przeznaczenia: znaczenia",
+    "kicker": "Matryca przeznaczenia",
+    "title": "Energia {n}",
+    "idxTitle": "22 energie Matrycy",
+    "lead": "Każda liczba od 1 do 22 to energia z jasną i cienistą stroną. Tu przeczytasz, co znaczy w miłości, pieniądzach i ciele, jaki kryształ ją wspiera i jaką afirmację powtarzać.",
+    "plus": "Światło: gdy energia działa",
+    "minus": "Cień: gdy energia jest zablokowana",
+    "love": "Miłość",
+    "money": "Pieniądze i praca",
+    "body": "Ciało",
+    "crystal": "Kryształ",
+    "chakra": "Czakra",
+    "aff": "Afirmacja",
+    "calc": "Oblicz swoją matrycę",
+    "all": "Wszystkie energie",
+    "prev": "Poprzednia",
+    "next": "Następna",
+    "where": "Gdzie ją znajdziesz",
+    "whereText": "W matrycy liczba może stać w centrum (charakter), w osobowości, w kanale pieniędzy, w miłości, w karmicznym ogonie lub w liniach przodków. Sprawdź, gdzie jest Twoja.",
+    "deep": "Pełna analiza Twojej matrycy",
+    "deepText": "Raport Matryca Pro pisze o wszystkich Twoich pozycjach, nie tylko o jednej energii.",
+    "arcanum": "Arkan",
+    "search": "Znaczenie dowolnej liczby",
+    "copy": "Kopiuj afirmację"
+  },
+  "NumberSearch": {
+    "metaTitle": "Znaczenie liczby: data, godzina, numer domu",
+    "kicker": "Numerologia",
+    "title": "Znaczenie dowolnej liczby",
+    "lead": "Wpisz liczbę, która za Tobą chodzi: datę, godzinę, numer domu, telefonu, cenę. Zobaczysz jej energię 1–22, liczbę podstawową i cyfry, z których jest zbudowana.",
+    "ph": "np. 333, 24.11.1984, 1720",
+    "go": "Czytaj",
+    "energy": "Energia",
+    "sum": "Suma cyfr {s} · energia {a} · liczba podstawowa {r}",
+    "angel": "Liczba anielska",
+    "light": "Energia",
+    "more": "Pełne znaczenie energii",
+    "root": "Liczba podstawowa",
+    "digits": "Cyfry",
+    "isDate": "To jest data",
+    "isDateText": "Z tej daty można obliczyć całą matrycę przeznaczenia.",
+    "matrix": "Matryca tej daty"
+  },
+  "Calculators": {
+    "metaTitle": "Wszystkie kalkulatory: matryca, numerologia, liczby",
+    "kicker": "Kalkulatory",
+    "title": "Wszystkie kalkulatory domu",
+    "lead": "Matryca, numerologia, liczby anielskie, paszport astralny i raporty: wszystko, co liczy się z daty, imienia i liczby, w jednym miejscu.",
+    "open": "Otwórz",
+    "free": "Za darmo",
+    "paid": "Pełny raport",
+    "items": {
+      "matrix": {
+        "t": "Matryca przeznaczenia",
+        "s": "22 energie z daty urodzenia: charakter, pieniądze, miłość, karma."
+      },
+      "compat": {
+        "t": "Matryca pary",
+        "s": "Dwie daty i wspólna matryca: co was łączy, czego się uczycie."
+      },
+      "numerology": {
+        "t": "Numerologia",
+        "s": "Liczba drogi życia, duszy i imienia, cykle i szczyty."
+      },
+      "angel": {
+        "t": "Liczby anielskie i lustrzane godziny",
+        "s": "111, 1212, 14:41: co mówią powtarzające się liczby."
+      },
+      "numbers": {
+        "t": "Znaczenie dowolnej liczby",
+        "s": "Data, numer domu, telefon, cena: jej energia i cyfry."
+      },
+      "energies": {
+        "t": "22 energie",
+        "s": "Każda energia Matrycy: światło, cień, kryształ, afirmacja."
+      },
+      "passport": {
+        "t": "Paszport astralny",
+        "s": "Słońce, Księżyc, ascendent i kolory, które Ci służą."
+      },
+      "astrology": {
+        "t": "Astrologia",
+        "s": "Znaki, planety, niebo dzisiaj i horoskop."
+      },
+      "tarot": {
+        "t": "Stół tarota",
+        "s": "Karta dnia i rozkłady z odczytem."
+      },
+      "reports": {
+        "t": "Raporty AI",
+        "s": "Pełne raporty pisane dla Ciebie, gotowe od razu."
+      }
     }
   }
 }

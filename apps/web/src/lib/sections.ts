@@ -4,6 +4,7 @@
  */
 export const SECTION_KEYS = [
   "venus",
+  "energies",
   "matrix",
   "matrixPro",
   "angelHours",
@@ -27,6 +28,8 @@ export const SECTION_KEYS = [
   "help",
   "comfort",
   "reports",
+  "numbers",
+  "calculators",
 ] as const;
 export type SectionKey = (typeof SECTION_KEYS)[number];
 export type Sections = Record<SectionKey, boolean>;
@@ -57,6 +60,9 @@ export const SECTIONS_DEFAULT: Sections = {
   help: true,
   comfort: true,
   reports: true,
+  energies: true,
+  numbers: true,
+  calculators: true,
 };
 
 /** Address prefix of each section (newsletter has no page of its own). */
@@ -81,6 +87,9 @@ export const SECTION_PATHS: Partial<Record<SectionKey, string>> = {
   community: "/salon",
   fitting: "/fitting",
   reports: "/reports",
+  energies: "/matrix/energy",
+  numbers: "/numbers",
+  calculators: "/calculators",
 };
 
 export const normalizeSections = (v: unknown): Sections => {
