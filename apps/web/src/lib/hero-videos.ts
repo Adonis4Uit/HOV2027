@@ -1,5 +1,6 @@
+import { SITE_URL } from "./site-url";
 /** Video loops for the home hero (Admin › Site editor › Hero video). Client-safe: no server imports. */
-const GEN = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/hero-video";
+const GEN = `${SITE_URL}/gen/hero-video`;
 
 export type HeroVideoKey = "still" | "halo" | "moon" | "atelier" | "garnet" | "salon" | "garden" | "random" | "none";
 export type HeroVideo = {

@@ -24,6 +24,8 @@ const config: NextConfig = {
       { protocol: "https", hostname: "kwtphyuywrnlxulanqsd.supabase.co", pathname: "/storage/v1/object/public/**" },
       // Files kept on the site server (Admin › File manager).
       { protocol: "https", hostname: "houseofvenus.pl", pathname: "/files/**" },
+      // House pictures (/gen follows «Use the files from»).
+      { protocol: "https", hostname: "houseofvenus.pl", pathname: "/gen/**" },
       // Public-domain tarot scans (Rider–Waite–Smith 1909).
       { protocol: "https", hostname: "upload.wikimedia.org", pathname: "/wikipedia/commons/**" },
     ],

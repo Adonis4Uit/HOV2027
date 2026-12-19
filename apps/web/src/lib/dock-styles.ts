@@ -1,3 +1,4 @@
+import { SITE_URL } from "./site-url";
 /** Looks of the fan menu (Admin › Menus › Fan menu): ten sphere sets and ten trigger buttons, all overridable. */
 export type SphereSet = { id: string; name: string; bg: string; ring: string; icon: string; shadow: string; shape: "circle" | "square" | "diamond"; /** A picture (Higgsfield charm) instead of a drawn body. */ img?: string };
 export const SPHERE_SETS: SphereSet[] = [
@@ -37,7 +38,7 @@ export const SHAPE_CLIP: Record<string, string | undefined> = {
 export const SPEED: Record<string, number> = { slow: 1.8, normal: 1, fast: 0.55 };
 
 /** The charm set made with Higgsfield (Storage media/gen/charms/): pictures, not only spheres. */
-const CH = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/charms/";
+const CH = `${SITE_URL}/gen/charms/`;
 export const CHARMS: { id: string; name: string; icon: string }[] = [
   { id: "medallion", name: "Deco medallion", icon: "#1E140A" },
   { id: "seal", name: "Wax seal", icon: "#F3E3BC" },

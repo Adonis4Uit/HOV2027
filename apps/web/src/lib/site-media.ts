@@ -4,10 +4,12 @@ import { ATELIER_IMAGES, DROP_CAPSULES, GUIDE_LOOKS, GUIDE_STILLS, ORACLE_CARDS 
 import { EMBLEMS } from "./emblems";
 import { MEDIA, VENUS_PORTRAITS } from "./media";
 import { createPublicClient } from "./supabase/public";
+import { SITE_URL } from "./site-url";
 
 export type Img = StaticImageData | string;
 /** Generated editorial images kept in Storage (bucket media, folder gen/), imported with the hov-import function. */
-const GEN = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen";
+/** The house pictures: /gen follows «Use the files from» (server or Supabase copy). */
+const GEN = `${SITE_URL}/gen`;
 export const PAGE_HERO_KEYS = ["astrology", "matrix", "numerology", "tarot", "readings", "gifts", "scanner", "drops", "shop", "journal", "auth", "mirror", "social", "calculator", "account", "checkout", "newsletter", "venus", "warsaw"] as const;
 export const PLANET_KEYS = ["venus", "mars", "mercury", "sun", "moon", "jupiter", "saturn", "earth", "ascendant"] as const;
 export const NUMBER_KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "11", "22", "33"] as const;

@@ -9,7 +9,7 @@ export async function register() {
   void import("@/lib/files/store").then((m) => m.linkPublic()).catch(() => null);
   const port = process.env.PORT || "3000";
   const base = `http://127.0.0.1:${port}`;
-  const GEN = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/hero";
+  const GEN = `${(process.env.NEXT_PUBLIC_SITE_URL || "https://houseofvenus.pl").replace(/\/$/, "")}/gen/hero`;
   const pages = ["astrology", "matrix", "numerology", "tarot", "readings", "gifts", "scanner", "drops", "shop", "journal", "auth", "mirror", "social", "calculator", "account", "checkout", "newsletter", "venus", "warsaw"];
   setTimeout(async () => {
     const urls: string[] = pages.map((k) => `${GEN}/${k}.png`);

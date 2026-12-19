@@ -23,6 +23,7 @@ import { FILES_DEFAULT, normalizeFiles, normalizeUse, USE_DEFAULT, type FilesSet
 export type Announcement = { enabled: boolean; en?: string; pl?: string; it?: string };
 export type { ReadingKind } from "./reading-kinds";
 import type { ReadingKind } from "./reading-kinds";
+import { SITE_URL } from "./site-url";
 export { READING_KINDS } from "./reading-kinds";
 /** EUR is the rate at the time of saving (kept for old readers); EURfix, when set, is the euro price chosen by hand. */
 export type ReadingPrices = Record<ReadingKind, { PLN: number; EUR: number; EURfix?: number | null }>;
@@ -60,7 +61,7 @@ export function normalizeAppPlans(v: unknown): AppPlans {
 }
 /** The HOV APP on the site: where it is linked from, and how the fitting room opens (Admin › HOV APP). */
 export type HovAppSettings = { menu: boolean; banner: boolean; dock: boolean; account: boolean; bannerImage: string; mannequin: "couture" | "classic" | "scan"; ownPieces: boolean; snapshots: boolean; /** The body modelled from a photograph (GLB), offered as a third mannequin. */ scan: boolean; scanFemale: string; scanMale: string; /** Looks of the app members may choose from, and the one it opens with. */ skins: AppSkin[]; skin: AppSkin; skinPicker: boolean; /** The fitting room opens like a real one: two curtains part. */ curtain: boolean; curtainTone: "plum" | "noir" | "ivory" | "emerald"; curtainEvery: boolean; /** A picture instead of the house mark in the app logo. */ logo: string; /** The band on the app home that leads to the scanners and the fitting room. */ homeBanner: boolean; /** The realistic mannequin wears the cloth of the packshot itself (weave and print read from the photo). */ photoCloth: boolean; /** How the fitting room opens: always on the bare female mannequin in photo view ("photo"), or on the last look in 3D ("last"). */ fitOpen: "photo" | "last"; /** The counsel of Venus in the fitting room, and a look composed for each sign (slugs of pieces; empty = the house picks). */ advice: boolean; signLooks: Record<string, string[]>; /** 2 = the list of skins was saved after cobalt, garnet and pearl existed; 3 = after the pro and glass palettes. */ skinsV?: number; /** When the admin last set the default palette: picks made before it are ignored, so everyone gets the new default. */ skinRev: number; /** Self scanner: the new automatic one (v2) or the first one with points set by hand (classic). */ scanner: "v2" | "classic" };
-const SCAN_URL = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/tryon/";
+const SCAN_URL = `${SITE_URL}/gen/tryon/`;
 export const HOV_APP_DEFAULT: HovAppSettings = { menu: true, banner: true, dock: true, account: true, bannerImage: "", mannequin: "scan", ownPieces: true, snapshots: true, scan: true, scanFemale: SCAN_URL + "mannequin-f.glb", scanMale: SCAN_URL + "mannequin-m.glb", skins: [...APP_SKINS], skin: DEFAULT_SKIN, skinPicker: true, curtain: true, curtainTone: "plum", curtainEvery: false, logo: "", homeBanner: true, photoCloth: true, fitOpen: "photo", advice: true, signLooks: {}, scanner: "v2", skinRev: 0 };
 export function normalizeHovApp(v: unknown): HovAppSettings {
   const d = (v ?? {}) as Partial<HovAppSettings>;

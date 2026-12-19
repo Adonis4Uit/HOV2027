@@ -1,5 +1,6 @@
 import { CUT_OPTIONS, type Cut } from "./fit/garments";
 import { createPublicClient } from "./supabase/public";
+import { SITE_URL } from "./site-url";
 
 export const GARMENT_CATEGORIES = ["dress", "top", "jacket", "coat", "trousers", "skirt", "hat", "shoes", "jewelry"] as const;
 /** How an accessory is built in 3D (clothes do not need one). */
@@ -41,7 +42,7 @@ export type Garment = {
   sort: number;
 };
 
-export const TRYON_MEDIA = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/tryon";
+export const TRYON_MEDIA = `${SITE_URL}/gen/tryon`;
 const v = (slug: string): Views => ({ front: `${TRYON_MEDIA}/${slug}-front.png`, side: `${TRYON_MEDIA}/${slug}-side.png`, back: `${TRYON_MEDIA}/${slug}-back.png` });
 const sample = (i: number, slug: string, category: GarmentCategory, gender: "female" | "male" | "unisex", color: string, finish: GarmentFinish, name: [string, string, string], note: [string, string, string], shape: string | null = null, color2: string | null = null, venus: string[] = [], style: [string, string, string] | null = null): Garment => ({
   venus, style: style ? { pl: style[0], en: style[1], it: style[2] } : null,
