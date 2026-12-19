@@ -33,6 +33,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
+          package-manager-cache: false
           node-version: 22
       - uses: actions/setup-java@v5
         with:
@@ -95,6 +96,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
+          package-manager-cache: false
           node-version: 22
       - run: npm ci || (sleep 15 && npm ci)
       - run: npm pkg set version="$(cat ../VERSION)"
@@ -118,6 +120,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
+          package-manager-cache: false
           node-version: 22
       - run: npm ci || (sleep 15 && npm ci)
       - run: npm pkg set version="$(cat ../VERSION)"
