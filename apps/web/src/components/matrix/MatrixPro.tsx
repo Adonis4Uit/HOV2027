@@ -1,6 +1,6 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useBirth } from "@/components/auth/useBirth";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
@@ -276,6 +276,12 @@ function AgeLine({ m, date, onPick }: { m: ProMatrix; date: string; onPick: (n: 
   const line = useMemo(() => ageLine(m), [m]);
   const age = ageOn(date);
   const { now, next } = ageAt(line, age);
+  const box = useRef<HTMLDivElement>(null);
+  // The strip opens on today's age, not on birth.
+  useEffect(() => {
+    const el = box.current?.querySelector<HTMLElement>("[data-now]");
+    if (box.current && el) box.current.scrollLeft = el.offsetLeft - box.current.clientWidth / 2 + el.clientWidth / 2;
+  }, [now]);
   return (
     <div>
       <p className="mb-5 text-center text-sm leading-relaxed text-muted">{t("ageLead")}</p>
@@ -283,13 +289,13 @@ function AgeLine({ m, date, onPick }: { m: ProMatrix; date: string; onPick: (n: 
         <div className="border border-gold/60 bg-gold/5 p-4"><p className="text-[10px] tracking-[0.24em] text-gold uppercase">{t("ageNow", { age })}</p><p className="mt-1 font-display text-3xl">{now.n}</p><p className="mt-1 text-xs text-muted">{t(`energy.${now.n}.light`)}</p></div>
         <div className="border border-hairline p-4"><p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("ageNext", { age: Math.ceil(next.age) })}</p><p className="mt-1 font-display text-3xl">{next.n}</p><p className="mt-1 text-xs text-muted">{t(`energy.${next.n}.light`)}</p></div>
       </div>
-      <div className="-mx-6 overflow-x-auto px-6 pb-3 [scrollbar-width:thin]">
+      <div ref={box} className="relative -mx-6 overflow-x-auto px-6 pb-3 [scrollbar-width:thin]">
         <ol className="flex w-max gap-1.5">
           {line.map((p) => {
             const cur = p === now;
             return (
               <li key={p.age}>
-                <button type="button" onClick={() => onPick(p.n)} title={`${p.age} ${t("years")}`} className={cn("flex w-11 flex-col items-center border py-2 transition", cur ? "border-gold bg-gold/15" : p.key ? "border-ink/40" : "border-hairline", "hover:border-gold")}>
+                <button type="button" data-now={cur || undefined} onClick={() => onPick(p.n)} title={`${p.age} ${t("years")}`} className={cn("flex w-11 flex-col items-center border py-2 transition", cur ? "border-gold bg-gold/15" : p.key ? "border-ink/40" : "border-hairline", "hover:border-gold")}>
                   <span className="font-mono text-sm">{p.n}</span>
                   <span className="mt-1 text-[9px] text-muted">{Number.isInteger(p.age) ? p.age : p.age.toFixed(1).replace(".0", "")}</span>
                 </button>
