@@ -1,3 +1,4 @@
+import { LEGAL_DEFAULT, normalizeLegal, type LegalSettings } from "./legal";
 import { normalizePageVideos, type PageVideos } from "./page-videos";
 import { HEADER_DEFAULT, normalizeHeader, type HeaderStyle } from "./header-style";
 import { HERO_KEYS, type HeroVideoKey } from "./hero-videos";
@@ -95,6 +96,8 @@ export const DOCK_DEFAULT: FloatDock = {
 export type Payment = { iban: string; holder: string; blik_phone: string; note: string };
 
 export type SiteSettings = {
+  /** Cookies, test notices, withdrawal, AI label, Omnibus (Admin › Legal & cookies). */
+  legal: LegalSettings;
   shopEnabled: boolean;
   announcement: Announcement;
   readingPrices: ReadingPrices;
@@ -198,6 +201,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   bottomIconSet: "classic",
   siteTheme: THEME_DEFAULT,
   notices: NOTICE_DEFAULT,
+  legal: LEGAL_DEFAULT,
   testMode: { site: false, app: false },
   features: FEATURES_DEFAULT,
   extras: EXTRAS_DEFAULT,
@@ -251,6 +255,7 @@ export async function getSettings(): Promise<SiteSettings> {
       bottomNav: normalizeBottomNav(m.bottom_nav),
       siteTheme: normalizeTheme(m.site_theme),
       notices: normalizeNotices(m.notices),
+      legal: normalizeLegal(m.legal),
       bottomIconSet: (TAB_SETS as readonly string[]).includes(String(m.bottom_icon_set)) ? (m.bottom_icon_set as TabSet) : "classic",
       testMode: { site: (m.test_mode as { site?: boolean } | undefined)?.site === true, app: (m.test_mode as { app?: boolean } | undefined)?.app === true },
     };

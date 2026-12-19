@@ -33,3 +33,9 @@ done and what comes next) before touching anything.
     Every release builds the APK, the Windows installer + portable and the Linux AppImage
     (`.github/workflows/native.yml`). The Android signing key is never in the repository (it is public): see
     `docs/NATIVE-APPS.md`.
+13. **«Vintage» means second-hand garments** (pre-owned, sometimes new old stock), not a historical era. No more
+    1900/1950/1960-style graphics or copy unless the owner asks: images and texts show beautiful pre-loved clothes today.
+14. **Legal & cookies (EU/Polish rules).** No cookie or storage outside «necessary» before consent (`lib/consent.ts`,
+    `useConsent`/`hasConsent`); every new service that sets cookies or embeds third-party content goes in
+    `COOKIE_ROWS` (`lib/legal.ts`) and behind `ExternalGate`; bump the cookie version in Admin › Legal & cookies.
+    Legal texts: `lib/legal-docs-{pl,en,it}.ts`, editable in the dashboard; see `docs/LEGAL.md`.

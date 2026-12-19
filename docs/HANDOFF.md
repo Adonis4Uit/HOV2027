@@ -1441,3 +1441,30 @@ Guide: [FILES.md](FILES.md) / [it/FILE.md](it/FILE.md). SQL summary: `supabase/s
   profile PDF. Plus the «super upgrade» of all pages, AI dashboard improvements, advanced File manager.
 * Owner to-dos unchanged: «Copy everything to the server» in the vault, test APK / Windows / Linux, make the repo
   private, new NanoGPT key, Stripe, Furgonetka.
+
+## Session 27 (2026-12-19 late): legal, cookies, test notices, PDF generator
+* **Owner rules added to CLAUDE.md**: 13 «vintage» = second-hand garments, not historical-era graphics or copy
+  (the old 1950s/60s-style images and texts still need a review); 14 consent before any non-essential storage.
+* **Cookie banner** `components/legal/CookieBanner.tsx` (site + HOV APP layouts), consent helpers `lib/consent.ts`,
+  settings `lib/legal.ts` (key `legal`). Gated: `proxy.ts` (`hov_ab`, `hov_cc`), `Tracker.tsx` (analytics),
+  `SocialFeed.tsx` + `InstagramLive.tsx` via `components/legal/ExternalGate.tsx`. Still loads without consent:
+  Google Fonts when the header uses a Google font (`lib/header-style.ts`): consider self-hosting.
+* **Legal pages** `/terms /privacy /cookies /withdrawal /shipping /accessibility /legal` + `/documents`
+  (`components/legal/LegalPage.tsx`, `lib/legal-page.ts`, texts `lib/legal-docs-{pl,en,it}.ts`). Edited texts are
+  stored in `site_pages` slug `legal-<slug>` (the old seed rows `privacy`, `shipping`, `terms` are no longer read).
+  Footer row «Legal» + «Cookie settings».
+* **Withdrawal**: form `components/legal/WithdrawalForm.tsx`; DB migrations `legal_compliance`,
+  `withdrawal_v2_mail_pdf`, `withdrawal_ref_optional` (table `withdrawals` + `locale`, RPC `withdrawal_submit` 7 args,
+  trigger `withdrawal_mail` → `mail_event('withdrawal_received')` + `notify()` to admin/shop_manager). The 6-arg
+  RPC is still there (unused). hov-mail kind `withdrawal_received` (both copies of `house-emails.ts`).
+  Bucket `media` now accepts `application/pdf`.
+* **Test notices** `components/legal/TestNotices.tsx` (shop and readings ON by default, reports and app OFF).
+* **PDF engine** `lib/pdf/markdown-pdf.ts`, fonts `lib/pdf-fonts.ts`, client `lib/pdf/download.ts`, route
+  `/api/legal-pdf/[slug]`. Deps `pdf-lib` 1.17.1, `@pdf-lib/fontkit` 1.1.1.
+* **Admin › Legal & cookies** `/admin/legal` (`components/admin/LegalManager.tsx`; ACCESS `legal`): tabs cookie
+  banner, test notices, legal pages (+AI translate/check), PDF (generate/upload/save all), PDF & text generator,
+  withdrawals, consent log, other rules. Actions `saveLegalPage`, `setWithdrawal` in `lib/actions/admin.ts`.
+* Reports: AI label (`Legal.aiLong`) in `ReportView`; `gen.launch` default is now OFF (no crossed launch price, Omnibus).
+* **Next**: owner fills company data in Settings › Contact; lawyer review; check the deploy of this commit; then the
+  remaining approved ideas (8, 9, 11, 18, 20, 22–25, 32, 33, 35, 36, 38–40, 42, 44, 46, 47, 49, 50), the AI admin
+  dashboard upgrade and the page-by-page super upgrade; use `downloadPdf` for AI reports.

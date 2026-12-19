@@ -1,16 +1,20 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { usePathname } from "@/i18n/navigation";
+import { useConsent } from "@/lib/consent";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
 /**
- * Counts page views for the house's own statistics: no cookie, no identifier, nothing about the person.
+ * Counts page views for the house's own statistics: no identifier, nothing about the person, and only after
+ * the visitor said yes to «Statistics» in the cookie banner (Polish law counts even first-party analytics).
  * The server keeps only daily totals per page, source, device and language (see track_hit).
  */
 export function Tracker({ locale }: { locale: string }) {
   const path = usePathname();
   const last = useRef("");
+  const ok = useConsent("analytics");
   useEffect(() => {
+    if (!ok) return;
     if (navigator.webdriver || /bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent)) return;
     if (navigator.doNotTrack === "1") return;
     const full = `/${locale}${path === "/" ? "" : path}`;
@@ -35,6 +39,6 @@ export function Tracker({ locale }: { locale: string }) {
       supabaseBrowser().rpc("track_hit", { p_path: full, p_ref: ref, p_dev: dev, p_lang: locale, p_new: isNew }).then(() => {}, () => {});
     }, 1200);
     return () => clearTimeout(t);
-  }, [path, locale]);
+  }, [path, locale, ok]);
   return null;
 }

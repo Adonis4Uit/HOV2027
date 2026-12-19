@@ -198,6 +198,14 @@ async function onEvent(event: string, ref: string) {
     return send({ kind, to, locale, vars: { name: p?.full_name, gender: p?.gender, url, reading: { number: r.number, kind: r.kind, price: Number(r.price), currency: r.currency, forName: (r.subject as { name?: string } | null)?.name ?? null, bank: { iban: b.iban, holder: b.holder, blik: b.blik_phone, note: b.note } } }, ref });
   }
 
+  if (kind === "withdrawal_received") {
+    const { data: w } = await db.from("withdrawals").select("id, kind, order_ref, name, email, items, user_id, created_at").eq("id", ref).maybeSingle();
+    if (!w) throw new Error("withdrawal_not_found");
+    const { data: p } = w.user_id ? await db.from("profiles").select("locale, full_name, gender").eq("id", w.user_id).maybeSingle() : { data: null };
+    const locale = pickLocale(p?.locale, (w as { locale?: string }).locale);
+    return send({ kind, to: w.email, locale, ref, vars: { name: w.name || p?.full_name, gender: (p?.gender ?? null) as MailVars["gender"], url: `${SITE}/${locale}/account/orders`, withdrawal: { number: `W-${String(w.id).slice(0, 6).toUpperCase()}`, kind: w.kind, ref: w.order_ref, items: w.items, date: String(w.created_at).slice(0, 10) } } });
+  }
+
   if (kind === "app_order_paid") {
     const { data: o } = await db.from("app_orders").select("id, user_id, email, kind, credits, amount_pln, status, is_test").eq("id", Number(ref)).maybeSingle();
     if (!o) throw new Error("app_order_not_found");

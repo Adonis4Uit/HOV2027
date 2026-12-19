@@ -56,7 +56,7 @@ export function normalizeGen(v: unknown): GenSettings {
   const products: Record<string, GenProduct> = {};
   for (const [k, d] of Object.entries(GEN_DEFAULT.products)) products[k] = { ...d, ...(saved[k] ?? {}) } as GenProduct;
   for (const [k, p] of Object.entries(saved)) if (!products[k] && p && typeof p === "object") products[k] = { ...GEN_DEFAULT.products.first_letter!, ...p, calc: (p.calc ?? "none") as GenCalc } as GenProduct;
-  return { on: s.on !== false, showReviews: s.showReviews !== false, launch: s.launch !== false, products };
+  return { on: s.on !== false, showReviews: s.showReviews !== false, launch: s.launch === true, products };
 }
 
 export const genList = (g: GenSettings, place: "site" | "app") =>

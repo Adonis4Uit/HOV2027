@@ -14,6 +14,9 @@ import { getSiteImages } from "@/lib/site-media";
 import { MoonGlyph } from "@/components/sky/MoonGlyph";
 import { skyNow } from "@/lib/sky";
 import { ComfortButton } from "./Comfort";
+import { CookieSettingsButton } from "@/components/legal/LegalClient";
+import { LEGAL_SLUGS, legalTemplate, asLang } from "@/lib/legal-docs";
+import type { LegalSettings } from "@/lib/legal";
 
 /** The twelve glyphs turning slowly around the house mark: the footer's signature. */
 function ZodiacSeal() {
@@ -41,7 +44,8 @@ function ZodiacSeal() {
   );
 }
 
-export async function SiteFooter({ shopEnabled = true, contact, paymentMethods = [], columns, locale, sections = SECTIONS_DEFAULT }: { shopEnabled?: boolean; contact: Contact; paymentMethods?: PaymentMethod[]; columns: FooterCol[]; locale: string; sections?: Sections }) {
+export async function SiteFooter({ shopEnabled = true, contact, paymentMethods = [], columns, locale, sections = SECTIONS_DEFAULT, legal }: { shopEnabled?: boolean; contact: Contact; paymentMethods?: PaymentMethod[]; columns: FooterCol[]; locale: string; sections?: Sections; legal?: LegalSettings }) {
+  const tl = await getTranslations("Legal");
   const socials = (["instagram", "tiktok", "facebook", "pinterest"] as const).map((n) => [n, contact[n]] as const).filter(([, url]) => url);
   const t = await getTranslations("Footer");
   const tc = await getTranslations("Comfort");
@@ -132,6 +136,15 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
           </div>
         </div>
       </div>
+      {legal?.footerLinks !== false && (
+        <nav aria-label={tl("legalCol")} className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-hairline px-6 py-5 text-[11px] tracking-[0.12em] text-muted uppercase lg:justify-start">
+          <Link href="/documents" className="text-ink hover:text-gold">{tl("docs")}</Link>
+          {LEGAL_SLUGS.filter((k) => k !== "withdrawal" || legal?.withdrawal.footer !== false).map((k) => (
+            <Link key={k} href={`/${k}`} className="hover:text-gold">{legalTemplate(k).title[asLang(locale)]}</Link>
+          ))}
+          {legal?.cookies.on !== false && <CookieSettingsButton label={tl("cookieSettings")} className="uppercase tracking-[0.12em] text-gold hover:text-ink" />}
+        </nav>
+      )}
       <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 border-t border-hairline px-6 py-6 lg:flex-row">
         <span className="text-center font-mono text-[10px] tracking-wider text-muted uppercase lg:text-left">
           © {new Date().getFullYear()} {contact.company || "House of Venus"} · houseofvenus.pl

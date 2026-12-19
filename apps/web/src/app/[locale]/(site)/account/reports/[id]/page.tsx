@@ -26,7 +26,7 @@ export default async function MyReport({ params }: { params: Promise<{ locale: s
       {o.status === "pending" && (
         <PaymentInstructions payment={s.payment} reference={`HOV-AI${o.number}`} amount={fmt.number(Number(o.price), { style: "currency", currency: o.currency, maximumFractionDigits: 0 })} />
       )}
-      <ReportView id={o.id} initial={o} kicker={gl(p?.title, locale) || t("kicker")} />
+      <ReportView id={o.id} initial={o} kicker={gl(p?.title, locale) || t("kicker")} aiLabel={s.legal.aiLabel} />
     </div>
   );
 }

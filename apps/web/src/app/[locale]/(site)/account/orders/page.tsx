@@ -1,3 +1,4 @@
+import { Icon } from "@/components/icons/Icon";
 import Image from "next/image";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { CancelOrderButton } from "@/components/account/CancelOrderButton";
@@ -39,8 +40,15 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
       </div>
     );
   const legend = ["pending", "paid", "shipped", "delivered", "cancelled", "refunded"] as const;
+  const tl = await getTranslations("Legal");
   return (
     <div className="space-y-6">
+    {(await getSettings()).legal.withdrawal.on && (
+      <Link href="/withdrawal" className="flex items-center justify-between gap-3 border border-hairline px-5 py-4 text-sm transition-colors hover:border-gold">
+        <span className="flex items-center gap-3"><Icon name="arrow" className="h-4 w-4 rotate-180 text-gold" />{tl("w.open")}</span>
+        <span className="text-[10px] tracking-[0.2em] text-muted uppercase">14 dni · 14 days</span>
+      </Link>
+    )}
     {/* What each state means (also in the e-mails sent at every change). */}
     <details className="group border border-hairline px-5 py-4 open:pb-5">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[11px] tracking-[0.24em] uppercase">

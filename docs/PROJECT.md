@@ -248,3 +248,8 @@ Guide: [AI.md](AI.md). Two Supabase Edge Functions (verify_jwt off, they check t
 * **Scroll hints**: `components/layout/ScrollHints.tsx` = `ScrollHints` (site and HOV APP, switches from features) and
   `ScrollHintsCore` (admin); re-scan with a MutationObserver; scans `main`, `nav`, dialogs, `[data-scroll-root]`,
   `.hov-scroll-x` (CSS class in globals.css: no scrollbar, contained). Phone «Swipe» label = event `hov:strip`.
+
+## Legal & compliance (session 27)
+Cookie consent (`lib/consent.ts`, `hov_consent`, `consent_log`), legal documents in three languages with an
+editing dashboard and PDF route, withdrawal form and e-mail, test-phase notices, reusable markdown → PDF engine
+(`lib/pdf/`). Full guide: `docs/LEGAL.md` / `docs/it/LEGALE.md`.

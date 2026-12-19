@@ -26,9 +26,9 @@ const slugify = (s: string) =>
 
 // Settings ------------------------------------------------------------------------
 export async function setSetting(key: string, value: unknown): Promise<Result> {
-  const g = await guard(key === "decks_limit" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" || key === "bottom_icon_set" ? "sections" : key === "app_plans" || key === "app_areas" || key === "app_promo" ? "hovapp" : key === "files" ? "files" : key === "lab" || key === "hold" ? "lab" : key === "notifications" || key === "admin_events" ? "notifications" : key === "social" ? "social" : key === "hov_app" || key === "tryon_garments" || key === "app_brand" || key === "features" || key === "extras" ? "hovapp" : key === "vision" || key === "ai" || key === "ai_gen" ? "ai" : key === "auth_providers" ? "settings" : key === "site_theme" ? "theme" : key === "notices" ? "notices" : key === "zine" ? "zine" : key === "seo" ? "sitemap" : key === "help" ? "help" : key === "analytics" ? "settings" : key === "header_style" || key === "user_menu" ? "menus" : "settings");
+  const g = await guard(key === "decks_limit" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" || key === "bottom_icon_set" ? "sections" : key === "app_plans" || key === "app_areas" || key === "app_promo" ? "hovapp" : key === "files" ? "files" : key === "lab" || key === "hold" ? "lab" : key === "notifications" || key === "admin_events" ? "notifications" : key === "social" ? "social" : key === "hov_app" || key === "tryon_garments" || key === "app_brand" || key === "features" || key === "extras" ? "hovapp" : key === "vision" || key === "ai" || key === "ai_gen" ? "ai" : key === "auth_providers" ? "settings" : key === "site_theme" ? "theme" : key === "notices" ? "notices" : key === "legal" ? "legal" : key === "zine" ? "zine" : key === "seo" ? "sitemap" : key === "help" ? "help" : key === "analytics" ? "settings" : key === "header_style" || key === "user_menu" ? "menus" : "settings");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "test_mode", "bottom_nav", "lab", "hold", "notifications", "admin_events", "bottom_icon_set", "site_theme", "notices", "zine", "seo", "help", "analytics", "header_style", "user_menu", "page_videos", "app_brand", "features", "extras", "vision", "ai", "ai_gen", "app_areas", "app_promo", "files"];
+  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "test_mode", "bottom_nav", "lab", "hold", "notifications", "admin_events", "bottom_icon_set", "site_theme", "notices", "zine", "seo", "help", "analytics", "header_style", "user_menu", "page_videos", "app_brand", "features", "extras", "vision", "ai", "ai_gen", "app_areas", "app_promo", "files", "legal"];
   if (!allowed.includes(key)) return { ok: false, error: "key" };
   const { error } = await g.supabase.from("site_settings").upsert({ key, value });
   if (error) return { ok: false, error: error.message };
@@ -538,4 +538,27 @@ export async function unsendNotification(batch: number): Promise<{ ok: boolean }
   if (!g.ok) return { ok: false };
   const { error } = await g.supabase.rpc("admin_unsend", { p_batch: batch });
   return { ok: !error };
+}
+
+// Legal pages & withdrawals (Admin › Legal & cookies) ------------------
+const LEGAL_OK = ["terms", "privacy", "cookies", "withdrawal", "shipping", "accessibility", "legal"];
+/** Saves the text of a legal document per language; an empty language falls back to the built-in template. */
+export async function saveLegalPage(p: { slug: string; title: Record<string, string>; body: Record<string, string> }): Promise<Result> {
+  const g = await guard("legal");
+  if (!g.ok || g.role !== "admin") return { ok: false, error: "forbidden" };
+  if (!LEGAL_OK.includes(p.slug)) return { ok: false, error: "slug" };
+  const pick = (o: Record<string, string>, n: number) => Object.fromEntries(["pl", "en", "it"].map((l) => [l, String(o?.[l] ?? "").slice(0, n)]));
+  const { error } = await g.supabase.from("site_pages").upsert({ slug: `legal-${p.slug}`, title: pick(p.title, 160), body: pick(p.body, 120000), updated_at: new Date().toISOString() });
+  if (error) return { ok: false, error: error.message };
+  refresh();
+  return { ok: true };
+}
+
+export async function setWithdrawal(id: string, status: string, admin_note: string): Promise<Result> {
+  const g = await guard("legal");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  if (!["new", "accepted", "done", "rejected"].includes(status)) return { ok: false, error: "status" };
+  const { error } = await g.supabase.from("withdrawals").update({ status, admin_note: str(admin_note, 2000), updated_at: new Date().toISOString() }).eq("id", id);
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
 }

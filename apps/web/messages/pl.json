@@ -7441,5 +7441,58 @@
     "expr": "Ekspresja pary",
     "soul": "Dusza pary",
     "pers": "Para na zewnątrz"
+  },
+  "Legal": {
+    "kicker": "Dokumenty",
+    "updated": "Ostatnia aktualizacja",
+    "download": "Pobierz PDF",
+    "open": "Otwórz PDF",
+    "print": "Drukuj",
+    "docs": "Wszystkie dokumenty",
+    "hub": "Dokumenty i zasady",
+    "hubLead": "Regulamin, prywatność, cookies, zwroty i dostępność: wszystko w jednym miejscu, do przeczytania i pobrania w PDF po polsku, angielsku i włosku.",
+    "changeCookies": "Zmień ustawienia cookies",
+    "cookieSettings": "Ustawienia cookies",
+    "binding": "Wiążąca jest wersja polska.",
+    "legalCol": "Informacje prawne",
+    "lowest": "Najniższa cena z 30 dni przed obniżką: {price}",
+    "ai": "Tekst przygotowany przez AI",
+    "aiLong": "Ten tekst przygotowała sztuczna inteligencja na podstawie Twoich danych. Może zawierać nieścisłości i ma charakter rozrywkowy.",
+    "w": {
+      "open": "Odstąp od umowy tutaj",
+      "title": "Oświadczenie o odstąpieniu od umowy",
+      "kind": "Czego dotyczy",
+      "kinds": {
+        "shop": "Rzeczy ze sklepu",
+        "report": "Raport AI",
+        "reading": "Odczyt",
+        "app": "HOV APP",
+        "other": "Inne"
+      },
+      "ref": "Numer zamówienia",
+      "refPh": "np. HOV-1234",
+      "name": "Imię i nazwisko",
+      "email": "E-mail (wyślemy potwierdzenie)",
+      "items": "Które rzeczy lub usługi",
+      "itemsPh": "np. sukienka z lat 90., rozmiar M",
+      "note": "Uwagi (nieobowiązkowe)",
+      "confirm": "Potwierdzam odstąpienie od umowy",
+      "back": "Wróć",
+      "review": "Sprawdź dane i potwierdź. Po kliknięciu wyślemy oświadczenie i potwierdzenie na Twój e-mail.",
+      "done": "Gotowe. Otrzymaliśmy Twoje oświadczenie o odstąpieniu od umowy.",
+      "doneId": "Numer zgłoszenia: {id}",
+      "err": "Nie udało się wysłać. Sprawdź dane albo napisz do nas e-mailem.",
+      "tooMany": "Zbyt wiele zgłoszeń w krótkim czasie. Spróbuj za godzinę.",
+      "next": "Dalej"
+    },
+    "embed": {
+      "title": "Treść z zewnątrz",
+      "body": "{provider} zapisze swoje pliki cookies, jeśli wczytasz tę treść.",
+      "load": "Wczytaj tym razem",
+      "always": "Zawsze zezwalaj"
+    },
+    "test": {
+      "close": "Rozumiem"
+    }
   }
 }

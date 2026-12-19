@@ -7441,5 +7441,58 @@
     "expr": "Espressione della coppia",
     "soul": "Anima della coppia",
     "pers": "La coppia vista da fuori"
+  },
+  "Legal": {
+    "kicker": "Documenti",
+    "updated": "Ultimo aggiornamento",
+    "download": "Scarica PDF",
+    "open": "Apri PDF",
+    "print": "Stampa",
+    "docs": "Tutti i documenti",
+    "hub": "Documenti e regole",
+    "hubLead": "Termini, privacy, cookie, resi e accessibilità: tutto in un posto, da leggere e scaricare in PDF in polacco, inglese e italiano.",
+    "changeCookies": "Cambia le impostazioni cookie",
+    "cookieSettings": "Impostazioni cookie",
+    "binding": "Fa fede la versione polacca.",
+    "legalCol": "Note legali",
+    "lowest": "Prezzo più basso nei 30 giorni prima della riduzione: {price}",
+    "ai": "Scritto dall'IA",
+    "aiLong": "Questo testo è stato preparato dall'intelligenza artificiale con i tuoi dati. Può contenere imprecisioni ed è di intrattenimento.",
+    "w": {
+      "open": "Recedi dal contratto qui",
+      "title": "Dichiarazione di recesso dal contratto",
+      "kind": "Di cosa si tratta",
+      "kinds": {
+        "shop": "Capi del negozio",
+        "report": "Report IA",
+        "reading": "Lettura",
+        "app": "HOV APP",
+        "other": "Altro"
+      },
+      "ref": "Numero d'ordine",
+      "refPh": "es. HOV-1234",
+      "name": "Nome e cognome",
+      "email": "E-mail (ti inviamo la conferma)",
+      "items": "Quali capi o servizi",
+      "itemsPh": "es. abito anni '90, taglia M",
+      "note": "Note (facoltative)",
+      "confirm": "Confermo il recesso dal contratto",
+      "back": "Indietro",
+      "review": "Controlla i dati e conferma. Con il clic inviamo la dichiarazione e la conferma alla tua e-mail.",
+      "done": "Fatto. Abbiamo ricevuto la tua dichiarazione di recesso dal contratto.",
+      "doneId": "Numero della richiesta: {id}",
+      "err": "Invio non riuscito. Controlla i dati o scrivici via e-mail.",
+      "tooMany": "Troppe richieste in poco tempo. Riprova tra un'ora.",
+      "next": "Avanti"
+    },
+    "embed": {
+      "title": "Contenuto esterno",
+      "body": "{provider} salverà i suoi cookie se carichi questo contenuto.",
+      "load": "Carica questa volta",
+      "always": "Consenti sempre"
+    },
+    "test": {
+      "close": "Ho capito"
+    }
   }
 }

@@ -84,7 +84,7 @@ export function Markdown({ source, className }: { source: string; className?: st
           );
         if (lines.every((l) => /^\d+\. /.test(l)))
           return (
-            <ol key={k} className="mt-6 list-decimal space-y-2 pl-6 marker:font-mono marker:text-gold">
+            <ol key={k} start={Number(/^\d+/.exec(lines[0]!)?.[0] ?? 1)} className="mt-6 list-decimal space-y-2 pl-6 marker:font-mono marker:text-gold">
               {lines.map((l, j) => <li key={j} className="pl-2">{inline(l.replace(/^\d+\. /, ""), `${k}-${j}`)}</li>)}
             </ol>
           );

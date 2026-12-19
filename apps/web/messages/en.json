@@ -7441,5 +7441,58 @@
     "expr": "Expression of the couple",
     "soul": "Soul of the couple",
     "pers": "The couple from outside"
+  },
+  "Legal": {
+    "kicker": "Documents",
+    "updated": "Last updated",
+    "download": "Download PDF",
+    "open": "Open PDF",
+    "print": "Print",
+    "docs": "All documents",
+    "hub": "Documents and policies",
+    "hubLead": "Terms, privacy, cookies, returns and accessibility: all in one place, to read and to download as PDF in Polish, English and Italian.",
+    "changeCookies": "Change cookie settings",
+    "cookieSettings": "Cookie settings",
+    "binding": "The Polish version is binding.",
+    "legalCol": "Legal",
+    "lowest": "Lowest price in the 30 days before the reduction: {price}",
+    "ai": "Written by AI",
+    "aiLong": "This text was prepared by artificial intelligence from your data. It may contain inaccuracies and is meant for entertainment.",
+    "w": {
+      "open": "Withdraw from the contract here",
+      "title": "Notice of withdrawal from the contract",
+      "kind": "What it is about",
+      "kinds": {
+        "shop": "Pieces from the shop",
+        "report": "AI report",
+        "reading": "Reading",
+        "app": "HOV APP",
+        "other": "Other"
+      },
+      "ref": "Order number",
+      "refPh": "e.g. HOV-1234",
+      "name": "Full name",
+      "email": "E-mail (we send a confirmation)",
+      "items": "Which pieces or services",
+      "itemsPh": "e.g. 90s dress, size M",
+      "note": "Notes (optional)",
+      "confirm": "Confirm withdrawal from the contract",
+      "back": "Back",
+      "review": "Check your details and confirm. When you click, we send the notice and a confirmation to your e-mail.",
+      "done": "Done. We have received your notice of withdrawal from the contract.",
+      "doneId": "Request number: {id}",
+      "err": "It could not be sent. Check your details or write to us by e-mail.",
+      "tooMany": "Too many requests in a short time. Please try again in an hour.",
+      "next": "Next"
+    },
+    "embed": {
+      "title": "Content from outside",
+      "body": "{provider} will save its own cookies if you load this content.",
+      "load": "Load this time",
+      "always": "Always allow"
+    },
+    "test": {
+      "close": "Got it"
+    }
   }
 }

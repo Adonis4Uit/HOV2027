@@ -26,6 +26,8 @@ export const KINDS = [
   "app_order_paid",
   // A new 1-of-1 piece for the member's Venus (opt-in alert)
   "venus_match",
+  // Withdrawal from the contract received (the «Withdraw here» button): receipt on a durable medium
+  "withdrawal_received",
   // Campaign layout (sent from Resend Broadcasts or Brevo)
   "newsletter",
 ] as const;
@@ -33,7 +35,7 @@ export type Kind = (typeof KINDS)[number];
 
 export const GROUPS: { id: "account" | "house" | "campaign"; kinds: Kind[] }[] = [
   { id: "account", kinds: ["signup", "recovery", "magiclink", "email_change_new", "email_change_current", "reauthentication", "invite", "password_changed", "email_changed", "security_notice"] },
-  { id: "house", kinds: ["welcome", "newsletter_welcome", "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled", "reading_received", "reading_ready", "app_order_paid", "venus_match"] },
+  { id: "house", kinds: ["welcome", "newsletter_welcome", "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled", "reading_received", "reading_ready", "app_order_paid", "venus_match", "withdrawal_received"] },
   { id: "campaign", kinds: ["newsletter"] },
 ];
 
@@ -64,6 +66,8 @@ export type MailVars = {
   reading?: { number: number | string; kind: string; price: number; currency: string; forName?: string | null; bank?: { iban?: string; holder?: string; blik?: string; note?: string } | null };
   /** HOV APP order: credits bought, or Premium for some months. */
   app?: { number: number | string; kind: string; credits?: number; months?: number; amount: number; balance?: number | null; until?: string | null };
+  /** Withdrawal from the contract: what was received and when. */
+  withdrawal?: { number: string; kind: string; ref?: string | null; items?: string | null; date: string };
   newsletter?: { kicker: string; title: string; italic: string; text: string; button: string; href: string; pieces?: { title: string; meta: string; image: string; href: string }[] };
 };
 
@@ -259,6 +263,11 @@ const C: Record<Kind, Record<Locale, CopyFn>> = {
     en: (v) => ({ subject: `${readingLabel(v.reading?.kind ?? "", "en")} · order R-${v.reading?.number}`, pre: "We begin reading your sky.", kicker: `Reading R-${v.reading?.number}`, title: "Your sky", italic: "is in our hands.", text: `${cap(hi(v, "en"))}thank you for ordering: ${readingLabel(v.reading?.kind ?? "", "en")}. Once the payment is in, the reading opens in your profile and we will write to you.`, button: "My readings" }),
     it: (v) => ({ subject: `${readingLabel(v.reading?.kind ?? "", "it")} · ordine R-${v.reading?.number}`, pre: "Cominciamo a leggere il tuo cielo.", kicker: `Lettura R-${v.reading?.number}`, title: "Il tuo cielo", italic: "è nelle nostre mani.", text: `${cap(hi(v, "it"))}grazie per l'ordine: ${readingLabel(v.reading?.kind ?? "", "it")}. Appena arriva il pagamento, la lettura si apre nel tuo profilo e ti scriviamo.`, button: "Le mie letture" }),
   },
+  withdrawal_received: {
+    pl: (v) => ({ subject: `Otrzymaliśmy Twoje odstąpienie od umowy · ${v.withdrawal?.number ?? ""}`, pre: "Potwierdzenie otrzymania oświadczenia.", kicker: `Odstąpienie ${v.withdrawal?.number ?? ""}`, title: "Otrzymaliśmy", italic: "Twoje oświadczenie.", text: `${cap(hi(v, "pl"))}potwierdzamy otrzymanie oświadczenia o odstąpieniu od umowy. Jeśli dotyczy ono rzeczy, odeślij ją w ciągu 14 dni; pieniądze zwrócimy w ciągu 14 dni od otrzymania oświadczenia, tą samą metodą płatności.`, button: "Moje zamówienia", small: "To potwierdzenie na trwałym nośniku. Pytania? Odpowiedz na tę wiadomość." }),
+    en: (v) => ({ subject: `We received your withdrawal from the contract · ${v.withdrawal?.number ?? ""}`, pre: "Confirmation that your notice arrived.", kicker: `Withdrawal ${v.withdrawal?.number ?? ""}`, title: "We received", italic: "your notice.", text: `${cap(hi(v, "en"))}we confirm that we received your notice of withdrawal from the contract. If it concerns a piece, send it back within 14 days; we refund you within 14 days of receiving the notice, by the same payment method.`, button: "My orders", small: "This is your confirmation on a durable medium. Questions? Reply to this e-mail." }),
+    it: (v) => ({ subject: `Abbiamo ricevuto il tuo recesso dal contratto · ${v.withdrawal?.number ?? ""}`, pre: "Conferma di ricezione della dichiarazione.", kicker: `Recesso ${v.withdrawal?.number ?? ""}`, title: "Abbiamo ricevuto", italic: "la tua dichiarazione.", text: `${cap(hi(v, "it"))}confermiamo di aver ricevuto la tua dichiarazione di recesso dal contratto. Se riguarda un capo, rispediscilo entro 14 giorni; ti rimborsiamo entro 14 giorni dalla ricezione della dichiarazione, con lo stesso metodo di pagamento.`, button: "I miei ordini", small: "Questa è la conferma su supporto durevole. Domande? Rispondi a questa email." }),
+  },
   venus_match: {
     pl: (v) => ({ subject: `Nowa rzecz dla twojej Wenus: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "Jedna rzecz, jeden egzemplarz. Właśnie przyszła.", kicker: "Venus match", title: "Mówi do", italic: "twojej Wenus.", text: `${cap(hi(v, "pl"))}w domu pojawiła się rzecz 1 of 1, która rezonuje z twoją Wenus. Jest tylko jedna: jeśli ci się podoba, możesz ją zatrzymać na kilka godzin przyciskiem „Zatrzymaj dla mnie”.`, button: "Zobacz rzecz", small: `Te powiadomienia włączyłaś lub włączyłeś w ustawieniach konta. <a href="${esc(`${SITE}/pl/account/settings`)}">Wyłącz je</a>.` }),
     en: (v) => ({ subject: `A new piece for your Venus: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "One piece, one of one. It has just arrived.", kicker: "Venus match", title: "It speaks to", italic: "your Venus.", text: `${cap(hi(v, "en"))}a 1 of 1 piece that resonates with your Venus has just come into the house. There is only one: if you love it, you can keep it aside for a few hours with "Hold it for me".`, button: "See the piece", small: `You turned these alerts on in your account settings. <a href="${esc(`${SITE}/en/account/settings`)}">Turn them off</a>.` }),
@@ -299,7 +308,7 @@ function defaultHref(kind: Kind, l: Locale, site: string): string {
   const m: Partial<Record<Kind, string>> = {
     welcome: "/calculator", newsletter_welcome: "/shop", order_delivered: "/shop", order_cancelled: "/shop",
     order_reserved: "/account/orders", order_paid: "/account/orders", order_shipped: "/account/orders",
-    reading_received: "/account/readings", reading_ready: "/account/readings", app_order_paid: "/hovapp/me", venus_match: "/shop", password_changed: "/account", security_notice: "/account",
+    reading_received: "/account/readings", reading_ready: "/account/readings", app_order_paid: "/hovapp/me", venus_match: "/shop", withdrawal_received: "/account/orders", password_changed: "/account", security_notice: "/account",
   };
   return `${site}/${l}${m[kind] ?? "/account"}`;
 }
@@ -471,6 +480,12 @@ export function renderEmail(kind: Kind, locale: Locale, design: Design, vars: Ma
     extra += `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:28px 0 0;">${line(L.piece === "Capo" ? "Lettura" : L.piece === "Rzecz" ? "Czytanie" : "Reading", readingLabel(r.kind, locale))}${r.forName ? line(locale === "it" ? "Per" : locale === "pl" ? "Dla" : "For", r.forName) : ""}${line(L.total, money(r.price, r.currency, locale), true)}</table>`;
     extra += bankBox(p, vars, locale);
   }
+  if (kind === "withdrawal_received" && vars.withdrawal) {
+    const w = vars.withdrawal;
+    const line = (k: string, val: string) => `<tr><td align="left" style="text-align:left;padding:10px 0;border-bottom:1px solid ${p.line};font:500 10px/1.4 ${SANS};letter-spacing:2px;text-transform:uppercase;color:${p.muted};">${k}</td><td align="right" style="padding:10px 0;border-bottom:1px solid ${p.line};font:400 14px/1.4 ${SANS};color:${p.ink};">${esc(val)}</td></tr>`;
+    const lb = { pl: ["Numer", "Zamówienie", "Dotyczy", "Data"], en: ["Number", "Order", "Concerns", "Date"], it: ["Numero", "Ordine", "Riguarda", "Data"] }[locale];
+    extra += `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:28px 0 0;">${line(lb[0]!, w.number)}${w.ref ? line(lb[1]!, w.ref) : ""}${w.items ? line(lb[2]!, w.items) : ""}${line(lb[3]!, w.date)}</table>`;
+  }
   if (kind === "newsletter" || kind === "venus_match") extra += piecesGrid(p, vars);
   const auth = ["signup", "invite", "magiclink", "recovery", "email_change_new", "email_change_current"].includes(kind);
 
@@ -512,6 +527,7 @@ export function sampleVars(kind: Kind, l: Locale, site = SITE, gender: MailVars[
   if (kind.startsWith("reading_")) base.reading = { number: 207, kind: "complete", price: 299, currency: "PLN" };
   if (kind === "venus_match") base.newsletter = { kicker: "", title: "", italic: "", text: "", button: "", href: "", pieces: [{ title: "Silk Corset Gown", meta: "1987 · Paris · 4 200 zł", image: `${site}/media/products/1987-silk-corset-gown.jpg`, href: `${site}/${l}/shop/1987-silk-corset-gown` }] };
   if (kind === "app_order_paid") base.app = { number: 58, kind: "credits", credits: 60, amount: 49, balance: 72 };
+  if (kind === "withdrawal_received") base.withdrawal = { number: "W-3F9A21", kind: "shop", ref: "HOV-1042", items: "Silk Corset Gown", date: new Date().toISOString().slice(0, 10) };
   return base;
 }
 
@@ -537,6 +553,7 @@ export const KIND_NAMES: Record<Kind, Record<Locale, string>> = {
   reading_received: { pl: "Czytanie zamówione", en: "Reading ordered", it: "Lettura ordinata" },
   reading_ready: { pl: "Czytanie gotowe", en: "Reading ready", it: "Lettura pronta" },
   venus_match: { pl: "Venus match: nowa rzecz dla twojej Wenus", en: "Venus match: a new piece for your Venus", it: "Venus match: un nuovo capo per la tua Venere" },
+  withdrawal_received: { pl: "Odstąpienie od umowy otrzymane", en: "Withdrawal from the contract received", it: "Recesso dal contratto ricevuto" },
   app_order_paid: { pl: "HOV APP: kredyty lub Premium aktywne", en: "HOV APP: credits or Premium active", it: "HOV APP: crediti o Premium attivi" },
   newsletter: { pl: "Newsletter (układ kampanii)", en: "Newsletter (campaign layout)", it: "Newsletter (layout campagna)" },
 };

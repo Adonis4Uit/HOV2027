@@ -24,8 +24,9 @@ export function ReportBody({ text, app = false }: { text: string; app?: boolean 
   );
 }
 
-export function ReportView({ id, initial, app = false, kicker }: { id: string; initial: GenOrder | null; app?: boolean; kicker: string }) {
+export function ReportView({ id, initial, app = false, kicker, aiLabel = true }: { id: string; initial: GenOrder | null; app?: boolean; kicker: string; aiLabel?: boolean }) {
   const t = useTranslations("Reports");
+  const tl = useTranslations("Legal");
   const locale = useLocale();
   const [o, setO] = useState<GenOrder | null>(initial);
   const [copied, setCopied] = useState(false);
@@ -79,6 +80,7 @@ export function ReportView({ id, initial, app = false, kicker }: { id: string; i
             <button type="button" className={btn} onClick={async () => { await navigator.clipboard.writeText(`${o.title}\n\n${o.body}`); setCopied(true); window.setTimeout(() => setCopied(false), 1800); }}><Icon name="check" className="h-4 w-4" />{copied ? t("copied") : t("copy")}</button>
             {typeof navigator !== "undefined" && "share" in navigator && <button type="button" className={btn} onClick={() => void navigator.share({ title: o.title ?? "", text: o.body!.slice(0, 600) }).catch(() => {})}><Icon name="social" className="h-4 w-4" />{t("share")}</button>}
           </div>
+          {aiLabel && <p className={cn("mb-5 flex items-start gap-2 rounded-xl border px-3 py-2.5 text-[12px] leading-snug", app ? "border-[color:var(--app-ink)]/15 text-[color:var(--app-ink)]/70" : "border-hairline text-muted")}><Icon name="star" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />{tl("aiLong")}</p>}
           <ReportBody text={o.body} app={app} />
           <Review id={o.id} app={app} />
         </>

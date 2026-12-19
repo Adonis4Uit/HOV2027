@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextRequest } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
+import { CONSENT_COOKIE, parseConsent } from "./lib/legal";
 import { SUPABASE_KEY, SUPABASE_URL } from "./lib/supabase/config";
 
 const intl = createMiddleware(routing);
@@ -16,10 +17,12 @@ export default async function proxy(request: NextRequest) {
     req = new NextRequest(request, { headers });
   }
   const response = intl(req);
+  // Optional cookies only after the visitor said yes in the cookie banner (Admin › Legal & cookies).
+  const consent = parseConsent(request.cookies.get(CONSENT_COOKIE)?.value);
   // Home A/B test: a lasting random bucket 0-99 for this browser (the share of version B is set in Admin › Extras).
-  if (!request.cookies.has("hov_ab")) response.cookies.set("hov_ab", String(Math.floor(Math.random() * 100)), { path: "/", maxAge: 31_536_000, sameSite: "lax" });
+  if (consent?.a && !request.cookies.has("hov_ab")) response.cookies.set("hov_ab", String(Math.floor(Math.random() * 100)), { path: "/", maxAge: 31_536_000, sameSite: "lax" });
   // Country from the host's geo header, when there is one: visitors outside Poland see euro prices first.
-  if (!request.cookies.has("hov_cc")) {
+  if (consent?.p && !request.cookies.has("hov_cc")) {
     const cc = ["cf-ipcountry", "x-vercel-ip-country", "cloudfront-viewer-country", "x-country-code", "x-geo-country", "x-hcdn-country", "x-client-country"].map((h) => request.headers.get(h)).find((v) => v && /^[A-Za-z]{2}$/.test(v));
     if (cc) response.cookies.set("hov_cc", cc.toUpperCase(), { path: "/", maxAge: 2_592_000, sameSite: "lax" });
   }

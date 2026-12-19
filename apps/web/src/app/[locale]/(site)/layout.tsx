@@ -32,6 +32,8 @@ import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Tracker } from "@/components/layout/Tracker";
+import { CookieBanner } from "@/components/legal/CookieBanner";
+import { TestNotices } from "@/components/legal/TestNotices";
 import { abs, pick } from "@/lib/seo";
 import { getSeo } from "@/lib/seo-server";
 import { SITE_URL } from "@/lib/site-url";
@@ -91,6 +93,7 @@ export default async function SiteLayout({ children, params }: { children: React
         />
       )}
       <Tracker locale={locale} />
+      <CookieBanner cfg={settings.legal} locale={locale} />
       <SmoothScroll />
       <NavMotion fx={settings.siteTheme.fx.nav} curtain={{ color: settings.siteTheme.fx.curtainColor, mark: settings.siteTheme.fx.curtainMark, logo: settings.siteTheme.fx.curtainLogo }} />
       <SitePointer kind={settings.siteTheme.fx.pointer} />
@@ -104,8 +107,9 @@ export default async function SiteLayout({ children, params }: { children: React
       )}
       <ImpersonateBar />
       <SiteHeader shopEnabled={settings.shopEnabled} items={settings.nav} extra={settings.navExtra} locale={locale} sections={settings.sections} look={settings.headerStyle} />
+      <TestNotices cfg={settings.legal} locale={locale} closeLabel={td("close")} />
       <main data-shop={settings.shopEnabled ? "on" : "off"}>{children}</main>
-      <SiteFooter shopEnabled={settings.shopEnabled} contact={settings.contact} paymentMethods={settings.paymentMethods} columns={settings.footer} locale={locale} sections={settings.sections} />
+      <SiteFooter shopEnabled={settings.shopEnabled} contact={settings.contact} paymentMethods={settings.paymentMethods} columns={settings.footer} locale={locale} sections={settings.sections} legal={settings.legal} />
       <BagDrawer />
       <BagHolds />
       <SearchPalette />

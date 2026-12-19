@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SocialIcon } from "@/components/icons/SocialIcons";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { ExternalGate } from "@/components/legal/ExternalGate";
 
 /**
  * The latest Instagram posts through Instagram's official post embed (instagram.com/p/<code>/embed):
@@ -62,6 +63,7 @@ export function InstagramLive({ handle, url, embeds, labels }: { handle: string;
           {!embeds.length && staff && <p className="text-xs text-muted md:col-span-2">{labels.empty}</p>}
         </div>
       ) : (
+        <ExternalGate provider="Instagram (Meta)" className="flex min-h-[420px] items-center justify-center p-8">
         <div className="relative grid min-h-[520px] gap-4 p-4 sm:grid-cols-2 lg:grid-cols-3">
           {!ready && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-5 bg-surface/95 backdrop-blur-sm" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
@@ -87,6 +89,7 @@ export function InstagramLive({ handle, url, embeds, labels }: { handle: string;
             />
           ))}
         </div>
+        </ExternalGate>
       )}
       <p className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline px-8 py-3 text-[11px] text-muted md:px-12">
         <span>{labels.note}</span>
