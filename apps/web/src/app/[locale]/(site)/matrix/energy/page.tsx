@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CardImage } from "@/components/matrix/CardImage";
+import { ArcanaQuiz } from "@/components/numbers/ArcanaQuiz";
 import { PageHero } from "@/components/ui/PageHero";
 import { Link } from "@/i18n/navigation";
 import { getEnergies } from "@/lib/energies";
@@ -39,6 +40,7 @@ export default async function EnergiesPage({ params }: { params: Promise<{ local
           </Link>
         ))}
       </section>
+      <section className="px-6 pb-20"><ArcanaQuiz /></section>
     </>
   );
 }

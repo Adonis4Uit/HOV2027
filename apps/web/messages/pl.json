@@ -7356,5 +7356,66 @@
         "s": "Pełne raporty pisane dla Ciebie, gotowe od razu."
       }
     }
+  },
+  "ArcanaQuiz": {
+    "kicker": "Quiz",
+    "title": "Jakim arkanem jesteś?",
+    "lead": "Siedem szybkich pytań, odpowiadaj sercem. Na końcu energia, która najbardziej mówi Twoim głosem.",
+    "start": "Zaczynamy",
+    "you": "Twój arkan",
+    "read": "Przeczytaj swoją energię",
+    "again": "Jeszcze raz",
+    "note": "Zabawa, by poznać energie: Twoja prawdziwa matryca wynika z daty urodzenia.",
+    "q": {
+      "0": {
+        "q": "Gdy zaczyna się coś nowego, Ty…",
+        "a0": "wskakujesz pierwsza",
+        "a1": "patrzysz i wyczuwasz",
+        "a2": "sprawiasz, że jest pięknie i przytulnie",
+        "a3": "sprawdzasz, dokąd poniesie wiatr"
+      },
+      "1": {
+        "q": "W pracy ludzie przychodzą do Ciebie po…",
+        "a0": "porządek i decyzje",
+        "a1": "radę i wiedzę",
+        "a2": "pomysły i inspirację",
+        "a3": "pomoc, gdy wszystko się sypie"
+      },
+      "2": {
+        "q": "W miłości potrzebujesz przede wszystkim…",
+        "a0": "namiętności",
+        "a1": "głębi i ciszy",
+        "a2": "wspólnych projektów",
+        "a3": "wolności"
+      },
+      "3": {
+        "q": "Twój ukryty talent to…",
+        "a0": "błyszczenie publicznie",
+        "a1": "rozumienie bez słów",
+        "a2": "budowanie rzeczy na lata",
+        "a3": "zmienianie się i zaczynanie od nowa"
+      },
+      "4": {
+        "q": "Pieniądze to dla Ciebie…",
+        "a0": "magnes, którego umiem używać",
+        "a1": "bezpieczeństwo i zasady",
+        "a2": "sposób, by zwiedzać świat",
+        "a3": "narzędzie harmonii i piękna"
+      },
+      "5": {
+        "q": "Gdy ktoś Cię zrani, Ty…",
+        "a0": "walczysz",
+        "a1": "zamykasz się w sobie",
+        "a2": "wybaczasz i pomagasz innym",
+        "a3": "znowu szukasz światła"
+      },
+      "6": {
+        "q": "Twoja idealna niedziela…",
+        "a0": "skończony projekt",
+        "a1": "książka i księżyc",
+        "a2": "stół pełen ludzi i kwiatów",
+        "a3": "bilet w nowe miejsce"
+      }
+    }
   }
 }

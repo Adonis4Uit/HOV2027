@@ -7356,5 +7356,66 @@
         "s": "Full reports written for you, ready at once."
       }
     }
+  },
+  "ArcanaQuiz": {
+    "kicker": "Quiz",
+    "title": "Which arcanum are you?",
+    "lead": "Seven quick questions, answered with the heart. At the end, the energy that speaks the most like you.",
+    "start": "Start",
+    "you": "Your arcanum",
+    "read": "Read your energy",
+    "again": "Again",
+    "note": "A game to get to know the energies: your real matrix comes from your birth date.",
+    "q": {
+      "0": {
+        "q": "When something new starts, you…",
+        "a0": "jump in first",
+        "a1": "watch and feel it out",
+        "a2": "make it beautiful and welcoming",
+        "a3": "see where the wind takes you"
+      },
+      "1": {
+        "q": "At work, people come to you for…",
+        "a0": "order and decisions",
+        "a1": "advice and knowledge",
+        "a2": "ideas and inspiration",
+        "a3": "help when things fall apart"
+      },
+      "2": {
+        "q": "In love you need above all…",
+        "a0": "passion",
+        "a1": "depth and silence",
+        "a2": "shared projects",
+        "a3": "freedom"
+      },
+      "3": {
+        "q": "Your secret talent is…",
+        "a0": "shining in public",
+        "a1": "understanding without words",
+        "a2": "building things that last",
+        "a3": "changing and starting again"
+      },
+      "4": {
+        "q": "Money for you is…",
+        "a0": "a magnet I know how to use",
+        "a1": "security and rules",
+        "a2": "a way to travel the world",
+        "a3": "a tool for harmony and beauty"
+      },
+      "5": {
+        "q": "When you are hurt, you…",
+        "a0": "fight back",
+        "a1": "go inside yourself",
+        "a2": "forgive and help others",
+        "a3": "look for the light again"
+      },
+      "6": {
+        "q": "Your ideal Sunday…",
+        "a0": "a finished project",
+        "a1": "a book and the moon",
+        "a2": "a table full of people and flowers",
+        "a3": "a ticket to somewhere new"
+      }
+    }
   }
 }

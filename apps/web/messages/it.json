@@ -7356,5 +7356,66 @@
         "s": "Report completi scritti per te, pronti subito."
       }
     }
+  },
+  "ArcanaQuiz": {
+    "kicker": "Quiz",
+    "title": "Che arcano sei?",
+    "lead": "Sette domande veloci, rispondi con il cuore. Alla fine, l'energia che parla di più con la tua voce.",
+    "start": "Inizia",
+    "you": "Il tuo arcano",
+    "read": "Leggi la tua energia",
+    "again": "Ancora",
+    "note": "Un gioco per conoscere le energie: la tua vera matrice viene dalla data di nascita.",
+    "q": {
+      "0": {
+        "q": "Quando inizia qualcosa di nuovo, tu…",
+        "a0": "ti butti per prima",
+        "a1": "guardi e senti",
+        "a2": "lo rendi bello e accogliente",
+        "a3": "vedi dove ti porta il vento"
+      },
+      "1": {
+        "q": "Al lavoro le persone vengono da te per…",
+        "a0": "ordine e decisioni",
+        "a1": "consigli e conoscenza",
+        "a2": "idee e ispirazione",
+        "a3": "aiuto quando tutto crolla"
+      },
+      "2": {
+        "q": "In amore ti serve soprattutto…",
+        "a0": "la passione",
+        "a1": "profondità e silenzio",
+        "a2": "progetti comuni",
+        "a3": "libertà"
+      },
+      "3": {
+        "q": "Il tuo talento segreto è…",
+        "a0": "brillare in pubblico",
+        "a1": "capire senza parole",
+        "a2": "costruire cose che durano",
+        "a3": "cambiare e ricominciare"
+      },
+      "4": {
+        "q": "I soldi per te sono…",
+        "a0": "una calamita che so usare",
+        "a1": "sicurezza e regole",
+        "a2": "un modo per girare il mondo",
+        "a3": "uno strumento di armonia e bellezza"
+      },
+      "5": {
+        "q": "Quando qualcuno ti ferisce, tu…",
+        "a0": "combatti",
+        "a1": "ti chiudi in te stessa",
+        "a2": "perdoni e aiuti gli altri",
+        "a3": "cerchi di nuovo la luce"
+      },
+      "6": {
+        "q": "La tua domenica ideale…",
+        "a0": "un progetto finito",
+        "a1": "un libro e la luna",
+        "a2": "una tavola piena di persone e fiori",
+        "a3": "un biglietto per un posto nuovo"
+      }
+    }
   }
 }
