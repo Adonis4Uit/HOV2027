@@ -21,6 +21,8 @@ import type { AiSettings } from "@/lib/ai-settings";
 import { ModelChip } from "@/components/aistudio/ModelChip";
 import { AiCosts } from "@/components/aistudio/AiCosts";
 import { AiChat, AiProvidersList, AiStudio, AiTextSettings } from "./AiAssistant";
+import { GenManager } from "./GenManager";
+import type { GenSettings } from "@/lib/gen";
 import { AiSwitches, BrainSettings, ProviderSwitches } from "@/components/aistudio/AiControl";
 import { MediaLibrary } from "@/components/aistudio/MediaLibrary";
 import { PromptVault } from "@/components/aistudio/PromptVault";
@@ -33,7 +35,7 @@ const SUPA = "https://supabase.com/dashboard/project/kwtphyuywrnlxulanqsd";
 
 const TXT = {
   en: {
-    tabs: { overview: "Overview", control: "Switches · Venus + AI", library: "Library", prompts: "Prompts", assistant: "Venus Assistant", studio: "Text studio", text: "Text models", providers: "Providers & keys", models: "Photo models", tools: "Tools", limits: "Limits & costs", brief: "AI brief", lab: "Test lab", log: "Log", guide: "Guide" },
+    tabs: { overview: "Overview", control: "Switches · Venus + AI", library: "Library", prompts: "Prompts", assistant: "Venus Assistant", studio: "Text studio", gen: "Generators · reports", text: "Text models", providers: "Providers & keys", models: "Photo models", tools: "Tools", limits: "Limits & costs", brief: "AI brief", lab: "Test lab", log: "Log", guide: "Guide" },
     lead: "Everything the site and the HOV APP ask an AI to do, in one place: which AI, for which tools, how much it may spend, what it answered. The scans always keep working without AI: when it is off, slow or over its limits, the reading made on the phone is used.",
     on: "AI vision switched on", off: "AI vision switched off", master: "Master switch", masterHelp: "Off: no photo is sent to any AI; every scan uses only the reading made on the phone.",
     today: "Today", d7: "7 days", d30: "30 days", calls: "photos read", success: "answered", avgTime: "average time", cost: "cost", users: "people", spent24: "Spent in the last 24 h", budgetLeft: "left of the daily cap", noCap: "no daily cap",
@@ -65,7 +67,7 @@ const TXT = {
     save: "Save", saved: "Saved", reset: "Default settings", resetAsk: "Put back the default AI settings?", unsaved: "Changes not saved yet", usd: "USD",
   },
   it: {
-    tabs: { overview: "Panoramica", control: "Interruttori · Venus + IA", library: "Libreria", prompts: "Prompt", assistant: "Venus Assistant", studio: "Studio testi", text: "Modelli testo", providers: "Fornitori e chiavi", models: "Modelli foto", tools: "Strumenti", limits: "Limiti e costi", brief: "Istruzioni all'IA", lab: "Laboratorio di prova", log: "Registro", guide: "Guida" },
+    tabs: { overview: "Panoramica", control: "Interruttori · Venus + IA", library: "Libreria", prompts: "Prompt", assistant: "Venus Assistant", studio: "Studio testi", gen: "Generatori · report", text: "Modelli testo", providers: "Fornitori e chiavi", models: "Modelli foto", tools: "Strumenti", limits: "Limiti e costi", brief: "Istruzioni all'IA", lab: "Laboratorio di prova", log: "Registro", guide: "Guida" },
     lead: "Tutto ciò che il sito e la HOV APP chiedono a un'intelligenza artificiale, in un unico posto: quale IA, per quali strumenti, quanto può spendere, cosa ha risposto. Le scansioni funzionano sempre anche senza IA: se è spenta, lenta o oltre i limiti, si usa la lettura fatta sul telefono.",
     on: "Visione IA accesa", off: "Visione IA spenta", master: "Interruttore generale", masterHelp: "Spento: nessuna foto va a un'IA; ogni scansione usa solo la lettura fatta sul telefono.",
     today: "Oggi", d7: "7 giorni", d30: "30 giorni", calls: "foto lette", success: "con risposta", avgTime: "tempo medio", cost: "costo", users: "persone", spent24: "Speso nelle ultime 24 ore", budgetLeft: "rimasti del tetto giornaliero", noCap: "nessun tetto giornaliero",
@@ -97,7 +99,7 @@ const TXT = {
     save: "Salva", saved: "Salvato", reset: "Impostazioni predefinite", resetAsk: "Rimettere le impostazioni IA predefinite?", unsaved: "Modifiche non ancora salvate", usd: "USD",
   },
   pl: {
-    tabs: { overview: "Podsumowanie", control: "Przełączniki · Venus + AI", library: "Biblioteka", prompts: "Opisy", assistant: "Venus Assistant", studio: "Studio tekstów", text: "Modele tekstu", providers: "Dostawcy i klucze", models: "Modele zdjęć", tools: "Narzędzia", limits: "Limity i koszty", brief: "Instrukcje dla AI", lab: "Laboratorium testów", log: "Dziennik", guide: "Poradnik" },
+    tabs: { overview: "Podsumowanie", control: "Przełączniki · Venus + AI", library: "Biblioteka", prompts: "Opisy", assistant: "Venus Assistant", studio: "Studio tekstów", gen: "Generatory · raporty", text: "Modele tekstu", providers: "Dostawcy i klucze", models: "Modele zdjęć", tools: "Narzędzia", limits: "Limity i koszty", brief: "Instrukcje dla AI", lab: "Laboratorium testów", log: "Dziennik", guide: "Poradnik" },
     lead: "Wszystko, o co strona i HOV APP proszą sztuczną inteligencję, w jednym miejscu: które AI, do jakich narzędzi, ile może wydać, co odpowiedziało. Skany zawsze działają także bez AI: gdy jest wyłączone, wolne lub ponad limitem, używany jest odczyt z telefonu.",
     on: "Wizja AI włączona", off: "Wizja AI wyłączona", master: "Główny przełącznik", masterHelp: "Wyłączone: żadne zdjęcie nie trafia do AI; każdy skan używa tylko odczytu z telefonu.",
     today: "Dziś", d7: "7 dni", d30: "30 dni", calls: "odczytanych zdjęć", success: "z odpowiedzią", avgTime: "średni czas", cost: "koszt", users: "osoby", spent24: "Wydano w ostatnich 24 h", budgetLeft: "pozostało z dziennego limitu", noCap: "bez dziennego limitu",
@@ -130,7 +132,7 @@ const TXT = {
   },
 };
 
-const TABS = ["overview", "control", "assistant", "studio", "library", "prompts", "text", "providers", "models", "tools", "limits", "brief", "lab", "log", "guide"] as const;
+const TABS = ["overview", "control", "assistant", "studio", "gen", "library", "prompts", "text", "providers", "models", "tools", "limits", "brief", "lab", "log", "guide"] as const;
 type Tab = (typeof TABS)[number];
 const TOOLS = ["face", "garment", "wardrobe"] as const;
 const TOOL_HREF: Record<(typeof TOOLS)[number], string> = { face: "/hovapp/scanner", garment: "/hovapp/extras", wardrobe: "/scanner" };
@@ -169,7 +171,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
 type Status = { ok: boolean; keys?: { nanogpt: boolean; arliaiText: boolean; arliaiImage: boolean; gemini?: number; openrouter?: boolean; pollinations?: boolean; llm7?: boolean }; spent24h?: number; calls24h?: number };
 type Catalogue = Record<string, { ok: boolean; error: string; models: string[] }>;
 
-export function AiManager({ initial, aiInitial, calls, startTab }: { initial: VisionSettings; aiInitial: AiSettings; calls: AiCall[]; startTab?: string }) {
+export function AiManager({ initial, aiInitial, calls, startTab, genInitial }: { initial: VisionSettings; aiInitial: AiSettings; calls: AiCall[]; startTab?: string; genInitial?: GenSettings }) {
   const locale = useLocale();
   const t = TXT[(locale as keyof typeof TXT)] ?? TXT.en;
   const toast = useToast();
@@ -327,6 +329,7 @@ export function AiManager({ initial, aiInitial, calls, startTab }: { initial: Vi
       {tab === "prompts" && <PromptVault />}
       {tab === "assistant" && <AiChat settings={aiInitial} />}
       {tab === "studio" && <AiStudio />}
+      {tab === "gen" && genInitial && <GenManager initial={genInitial} />}
       {tab === "text" && <><AiTextSettings initial={aiInitial} /><AiProvidersList /></>}
 
       {tab === "overview" && (

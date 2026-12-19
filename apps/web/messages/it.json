@@ -48,7 +48,8 @@
     "extra": "Extra",
     "zine": "Zine",
     "help": "Aiuto",
-    "installLead": "Web app: si apre con un tocco, a tutto schermo."
+    "installLead": "Web app: si apre con un tocco, a tutto schermo.",
+    "reports": "Report IA"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -238,7 +239,8 @@
     "fitting": "Camerino 3D",
     "hovapp": "App di Venere",
     "zine": "Zine",
-    "help": "Aiuto"
+    "help": "Aiuto",
+    "reports": "Report IA"
   },
   "Signs": {
     "aries": "Ariete",
@@ -893,7 +895,8 @@
       "messages": "Messaggi",
       "certificates": "Certificati",
       "club": "Club degli elementi",
-      "passports": "Passaporti di Venere"
+      "passports": "Passaporti di Venere",
+      "reports": "Report"
     },
     "planets": {
       "sun": "Sole",
@@ -1524,7 +1527,8 @@
     "settings": "Impostazioni",
     "logout": "Esci",
     "salon": "Salon · community",
-    "passports": "Passaporti di Venere"
+    "passports": "Passaporti di Venere",
+    "reports": "I miei report"
   },
   "Roles": {
     "customer": "Venus User",
@@ -6366,6 +6370,10 @@
         "birthday": {
           "t": "Compleanno",
           "s": "Regalo e carta dell'anno"
+        },
+        "reports": {
+          "t": "Report IA",
+          "s": "Matrice, numeri, anno, amore: report scritti per te."
         }
       }
     },
@@ -7153,6 +7161,98 @@
       "1234": "Passo dopo passo: tutto va nell'ordine giusto.",
       "2222": "Armonia nelle relazioni: buone decisioni prese insieme.",
       "1010": "Risveglio: la tua vita sale di livello."
+    }
+  },
+  "Reports": {
+    "kicker": "Report di Venere",
+    "title": "Report scritti per te",
+    "lead": "Report personali sulla tua matrice, i tuoi numeri e le tue stelle, scritti subito e salvati nel tuo account. Li leggi nel browser e li salvi in PDF.",
+    "from": "da",
+    "free": "Gratis",
+    "buy": "Ordina il report",
+    "open": "Vedi",
+    "launch": "Prezzo di lancio",
+    "credits": "{n} Venus Point",
+    "orPay": "oppure",
+    "pages": "Cosa ricevi",
+    "form": {
+      "title": "I tuoi dati per il report",
+      "voice": "Come dobbiamo rivolgerci a te?",
+      "voiceF": "Al femminile",
+      "voiceM": "Al maschile",
+      "voiceN": "Neutro",
+      "gift": "È un regalo",
+      "giftTo": "Per chi (nome)",
+      "giftFrom": "Da parte di",
+      "giftMsg": "Dedica (facoltativa)",
+      "invoice": "Voglio la fattura",
+      "invName": "Ragione sociale o nome e cognome",
+      "invTax": "Partita IVA",
+      "invAddr": "Indirizzo",
+      "email": "E-mail per il report",
+      "method": "Come paghi",
+      "mTransfer": "Bonifico",
+      "mBlik": "BLIK",
+      "mCredits": "Venus Point (app HOV)",
+      "currency": "Valuta",
+      "consent": "Accetto la consegna immediata del contenuto digitale e capisco che, una volta consegnato, perdo il diritto di recesso.",
+      "consentFree": "Capisco che il report ha carattere di intrattenimento e di crescita personale.",
+      "send": "Ordino",
+      "sendFree": "Scrivi il mio report",
+      "need": "Compila: {f}",
+      "login": "Accedi per ordinare",
+      "total": "Totale",
+      "cancel": "Annulla"
+    },
+    "err": {
+      "auth": "Accedi.",
+      "consent": "Spunta il consenso.",
+      "limit": "Limite giornaliero dei report raggiunto. Riprova domani.",
+      "off": "Questo report ora è spento.",
+      "credits": "Venus Point insufficienti.",
+      "email": "Controlla l'indirizzo e-mail.",
+      "net": "Nessuna connessione. Riprova.",
+      "generic": "Qualcosa è andato storto: {e}"
+    },
+    "st": {
+      "pending": "In attesa di pagamento",
+      "paid": "Pagato, in coda",
+      "generating": "Stiamo scrivendo il tuo report",
+      "ready": "Pronto",
+      "failed": "Non riuscito",
+      "cancelled": "Annullato",
+      "refunded": "Rimborsato"
+    },
+    "writing": "Stiamo scrivendo il tuo report. Di solito ci vogliono 1–3 minuti; puoi lasciare questa pagina: resterà nel tuo account e arriverà per e-mail.",
+    "failed": "La scrittura non è riuscita. Riprova: il pagamento resta valido.",
+    "retry": "Riprova",
+    "print": "Salva in PDF",
+    "copy": "Copia il testo",
+    "copied": "Copiato",
+    "share": "Condividi",
+    "pay": "Paga, e scriviamo il report appena arriva il pagamento.",
+    "mine": "I miei report",
+    "empty": "Non hai ancora report.",
+    "discover": "Vedi i report",
+    "back": "Tutti i report",
+    "test": "Ordine di prova",
+    "forGift": "Regalo per: {n}",
+    "review": {
+      "title": "Ti piace il report?",
+      "body": "Qualche parola (facoltativa)",
+      "name": "Firma (es. Anna da Cracovia)",
+      "send": "Invia la recensione",
+      "thanks": "Grazie! La recensione comparirà dopo il controllo.",
+      "list": "Recensioni dei report"
+    },
+    "why": {
+      "t": "Come nasce un report",
+      "a": "Calcoliamo",
+      "ab": "I tuoi numeri sono calcolati esattamente con i metodi Ladini e pitagorico.",
+      "b": "Scriviamo",
+      "bb": "La nostra IA scrive solo dai tuoi numeri, senza inventare.",
+      "c": "Lo conservi",
+      "cb": "Il report resta nel tuo account e arriva per e-mail, pronto per il PDF."
     }
   }
 }

@@ -1,0 +1,336 @@
+"use client";
+/**
+ * Admin › AI › Generators: the reports the AI writes for the clients (site and HOV APP).
+ * Products: texts in pl/en/it, price (PLN, EUR, crossed launch price), Venus Point, access, where it shows, the form
+ * fields, which numbers the browser computes, the brief and the sections for the AI, the model chain of THIS product
+ * (empty = Admin › AI › Text models › write), temperature, length, gift / voice / PDF / e-mail switches, limits.
+ * Orders: mark paid, write again, cancel, refund (Venus Point go back). Reviews: approve or hide. Stats. Test run.
+ * Saved in site_settings key `ai_gen` (setSetting). Defaults: lib/gen-defaults.json.
+ */
+import { useLocale } from "next-intl";
+import { useEffect, useMemo, useState, useTransition } from "react";
+import { setSetting } from "@/lib/actions/admin";
+import { aiModels, aiPing } from "@/lib/ai-client";
+import { AI_PROVIDERS } from "@/lib/ai-settings";
+import { cn } from "@/lib/cn";
+import { GEN_DEFAULT, GEN_STATUS, gl, type GenField, type GenOrder, type GenProduct, type GenSettings, type GL } from "@/lib/gen";
+import { genStart, genTest } from "@/lib/gen-client";
+import { supabaseBrowser } from "@/lib/supabase/client";
+import { useToast } from "./Toaster";
+import { btnDanger, btnGhost, btnPrimary, Card, inputClass, labelClass, textareaClass } from "./ui";
+
+type Lang = "pl" | "en" | "it";
+const TX = {
+  pl: { lead: "Raporty pisane przez AI dla klientów, na stronie i w aplikacji. Każdy produkt ma własne teksty, ceny, pola formularza, instrukcje i własny łańcuch modeli.", on: "Generatory włączone", reviews: "Pokazuj opinie", launch: "Pokazuj przekreśloną cenę startową", save: "Zapisz", saved: "Zapisano", reset: "Domyślne", resetAll: "Wszystko domyślne", sure: "Na pewno?", tabs: { products: "Produkty", orders: "Zamówienia", reviews: "Opinie", stats: "Statystyki", test: "Test" }, add: "Nowy produkt", dup: "Duplikuj", del: "Usuń", active: "Aktywny", place: "Gdzie", site: "Strona", app: "Aplikacja", both: "Oba", order: "Kolejność", access: "Dostęp", free: "Darmowy dla wszystkich", account: "Darmowy z kontem", paid: "Płatny", pricePln: "Cena PLN", priceEur: "Cena EUR", oldPln: "Stara cena PLN", oldEur: "Stara cena EUR", credits: "Venus Point (0 = nie)", perDay: "Limit dziennie na osobę", icon: "Obraz karty (adres)", texts: "Teksty", title: "Tytuł", short: "Opis krótki", bullets: "Co zawiera (jedna linia = jeden punkt)", badge: "Plakietka (np. Nowość)", disclaimer: "Zastrzeżenie", fields: "Pola formularza", addField: "Dodaj pole", key: "Klucz", type: "Typ", req: "Wymagane", label: "Etykieta", calc: "Liczby liczone w przeglądarce", ai: "Instrukcje dla AI (po angielsku działa najlepiej)", brief: "Co ma napisać", sections: "Sekcje (jedna na linię)", words: "Słowa od–do", models: "Modele tego produktu (puste = łańcuch «write»)", addModel: "Dodaj model", catalogue: "Katalog", temp: "Temperatura", maxTok: "Max tokenów", minLen: "Min. znaków (0 = auto)", system: "Własny prompt systemowy (puste = domyślny domu)", toggles: "Przełączniki", gift: "Opcja prezentu", voice: "Wybór formy (ona/on)", pdf: "PDF", email: "E-mail gdy gotowy", show: "Pokaż prompt", run: "Napisz próbny tekst", running: "Piszę…", ping: "Test", status: "Stan", all: "Wszystkie", markPaid: "Opłacone", again: "Napisz ponownie", cancel: "Anuluj", refund: "Zwrot", open: "Tekst", approve: "Zatwierdź", hide: "Ukryj", count: "Zamówienia", ready: "Gotowe", revenue: "Przychód", vp: "Venus Point", fail: "Błędy", input: "Dane próbne (JSON)", lang: "Język", empty: "Brak.", only: "Tylko ten model (opcjonalnie)", custom: "Własny" },
+  en: { lead: "Reports the AI writes for the clients, on the site and in the app. Every product has its own texts, prices, form fields, instructions and its own model chain.", on: "Generators on", reviews: "Show reviews", launch: "Show the crossed launch price", save: "Save", saved: "Saved", reset: "Default", resetAll: "All to defaults", sure: "Sure?", tabs: { products: "Products", orders: "Orders", reviews: "Reviews", stats: "Stats", test: "Test" }, add: "New product", dup: "Duplicate", del: "Delete", active: "Active", place: "Where", site: "Site", app: "App", both: "Both", order: "Order", access: "Access", free: "Free for everyone", account: "Free with an account", paid: "Paid", pricePln: "Price PLN", priceEur: "Price EUR", oldPln: "Old price PLN", oldEur: "Old price EUR", credits: "Venus Point (0 = no)", perDay: "Daily limit per person", icon: "Card picture (address)", texts: "Texts", title: "Title", short: "Short text", bullets: "What's inside (one line = one point)", badge: "Badge (e.g. New)", disclaimer: "Disclaimer", fields: "Form fields", addField: "Add a field", key: "Key", type: "Type", req: "Required", label: "Label", calc: "Numbers computed in the browser", ai: "Instructions for the AI (English works best)", brief: "What to write", sections: "Sections (one per line)", words: "Words from–to", models: "Models of this product (empty = «write» chain)", addModel: "Add a model", catalogue: "Catalogue", temp: "Temperature", maxTok: "Max tokens", minLen: "Min characters (0 = auto)", system: "Own system prompt (empty = the house default)", toggles: "Switches", gift: "Gift option", voice: "Her / him choice", pdf: "PDF", email: "E-mail when ready", show: "Show the prompt", run: "Write a test text", running: "Writing…", ping: "Test", status: "Status", all: "All", markPaid: "Paid", again: "Write again", cancel: "Cancel", refund: "Refund", open: "Text", approve: "Approve", hide: "Hide", count: "Orders", ready: "Ready", revenue: "Revenue", vp: "Venus Point", fail: "Failures", input: "Test data (JSON)", lang: "Language", empty: "None.", only: "Only this model (optional)", custom: "Custom" },
+  it: { lead: "Report che l'IA scrive per i clienti, sul sito e nell'app. Ogni prodotto ha i suoi testi, prezzi, campi del modulo, istruzioni e la sua catena di modelli.", on: "Generatori accesi", reviews: "Mostra le recensioni", launch: "Mostra il prezzo di lancio barrato", save: "Salva", saved: "Salvato", reset: "Predefinito", resetAll: "Tutto predefinito", sure: "Sicura?", tabs: { products: "Prodotti", orders: "Ordini", reviews: "Recensioni", stats: "Statistiche", test: "Prova" }, add: "Nuovo prodotto", dup: "Duplica", del: "Elimina", active: "Attivo", place: "Dove", site: "Sito", app: "App", both: "Entrambi", order: "Ordine", access: "Accesso", free: "Gratis per tutti", account: "Gratis con account", paid: "A pagamento", pricePln: "Prezzo PLN", priceEur: "Prezzo EUR", oldPln: "Prezzo vecchio PLN", oldEur: "Prezzo vecchio EUR", credits: "Venus Point (0 = no)", perDay: "Limite al giorno per persona", icon: "Immagine della scheda (indirizzo)", texts: "Testi", title: "Titolo", short: "Testo breve", bullets: "Cosa contiene (una riga = un punto)", badge: "Etichetta (es. Novità)", disclaimer: "Avvertenza", fields: "Campi del modulo", addField: "Aggiungi campo", key: "Chiave", type: "Tipo", req: "Obbligatorio", label: "Etichetta", calc: "Numeri calcolati nel browser", ai: "Istruzioni per l'IA (in inglese funziona meglio)", brief: "Cosa scrivere", sections: "Sezioni (una per riga)", words: "Parole da–a", models: "Modelli di questo prodotto (vuoto = catena «write»)", addModel: "Aggiungi modello", catalogue: "Catalogo", temp: "Temperatura", maxTok: "Token massimi", minLen: "Caratteri minimi (0 = auto)", system: "Prompt di sistema proprio (vuoto = quello della casa)", toggles: "Interruttori", gift: "Opzione regalo", voice: "Scelta lei / lui", pdf: "PDF", email: "E-mail quando pronto", show: "Mostra il prompt", run: "Scrivi un testo di prova", running: "Scrivo…", ping: "Prova", status: "Stato", all: "Tutti", markPaid: "Pagato", again: "Riscrivi", cancel: "Annulla", refund: "Rimborso", open: "Testo", approve: "Approva", hide: "Nascondi", count: "Ordini", ready: "Pronti", revenue: "Incasso", vp: "Venus Point", fail: "Errori", input: "Dati di prova (JSON)", lang: "Lingua", empty: "Nessuno.", only: "Solo questo modello (facoltativo)", custom: "Personalizzato" },
+};
+const TYPES: GenField["t"][] = ["text", "name", "date", "time", "number", "textarea", "select"];
+const CALCS = ["matrix", "couple", "numerology", "year", "chinese", "name", "none"] as const;
+const LANGS: Lang[] = ["pl", "en", "it"];
+
+function Sw({ on, set, label }: { on: boolean; set: (v: boolean) => void; label: string }) {
+  return (
+    <button type="button" role="switch" aria-checked={on} onClick={() => set(!on)} className="flex min-h-10 items-center gap-3 text-left text-sm">
+      <span className={cn("relative inline-flex h-6 w-11 shrink-0 rounded-full transition", on ? "bg-[#B08D57]" : "bg-black/15 dark:bg-white/20")}><span className={cn("absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition", on && "translate-x-5")} /></span>
+      <span>{label}</span>
+    </button>
+  );
+}
+function L3({ v, set, area, lang }: { v: GL; set: (v: GL) => void; area?: boolean; lang: Lang }) {
+  const val = v?.[lang] ?? "";
+  return area ? <textarea rows={4} className={textareaClass} value={val} onChange={(e) => set({ ...v, [lang]: e.target.value })} /> : <input className={inputClass} value={val} onChange={(e) => set({ ...v, [lang]: e.target.value })} />;
+}
+
+export function GenManager({ initial }: { initial: GenSettings }) {
+  const lc = useLocale();
+  const locale = (["pl", "en", "it"].includes(lc) ? lc : "en") as Lang;
+  const t = TX[locale];
+  const toast = useToast();
+  const [g, setG] = useState<GenSettings>(initial);
+  const [sel, setSel] = useState<string>(Object.keys(initial.products)[0] ?? "");
+  const [tab, setTab] = useState<"products" | "orders" | "reviews" | "stats" | "test">("products");
+  const [lang, setLang] = useState<Lang>(locale);
+  const [pending, start] = useTransition();
+  const save = (next = g) => start(async () => { const r = await setSetting("ai_gen", next); toast(r.ok ? t.saved : String(r.error ?? "error")); });
+  const p = g.products[sel];
+  const setP = (patch: Partial<GenProduct>) => setG((o) => ({ ...o, products: { ...o.products, [sel]: { ...o.products[sel]!, ...patch } } }));
+  const keys = Object.entries(g.products).sort((a, b) => a[1].order - b[1].order);
+
+  return (
+    <div className="space-y-5">
+      <Card>
+        <p className="text-sm text-black/60 dark:text-white/60">{t.lead}</p>
+        <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
+          <Sw on={g.on} set={(on) => setG({ ...g, on })} label={t.on} />
+          <Sw on={g.showReviews} set={(showReviews) => setG({ ...g, showReviews })} label={t.reviews} />
+          <Sw on={g.launch} set={(launch) => setG({ ...g, launch })} label={t.launch} />
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button type="button" disabled={pending} onClick={() => save()} className={btnPrimary}>{t.save}</button>
+          <button type="button" onClick={() => { if (confirm(t.sure)) { setG(GEN_DEFAULT); save(GEN_DEFAULT); } }} className={btnGhost}>{t.resetAll}</button>
+        </div>
+      </Card>
+      <div className="hov-scroll-x -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+        {(Object.keys(t.tabs) as (keyof typeof t.tabs)[]).map((k) => (
+          <button key={k} type="button" onClick={() => setTab(k)} className={cn("h-10 shrink-0 rounded-full border px-4 text-[13px] whitespace-nowrap", tab === k ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-[#111014]" : "border-black/10 dark:border-white/15")}>{t.tabs[k]}</button>
+        ))}
+      </div>
+
+      {tab === "products" && (
+        <div className="grid gap-5 lg:grid-cols-[260px_1fr]">
+          <div className="space-y-2">
+            <ul className="hov-scroll-x flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
+              {keys.map(([k, x]) => (
+                <li key={k} className="shrink-0">
+                  <button type="button" onClick={() => setSel(k)} className={cn("flex w-full min-w-44 items-center gap-3 rounded-lg border p-2 text-left text-sm", sel === k ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/10", !x.active && "opacity-50")}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={x.icon} alt="" className="h-9 w-9 shrink-0 rounded-md bg-black/10 object-cover" onError={(e) => { (e.currentTarget as HTMLImageElement).style.visibility = "hidden"; }} />
+                    <span className="min-w-0 truncate">{gl(x.title, locale) || k}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button type="button" className={cn(btnGhost, "w-full")} onClick={() => { const k = `custom_${Date.now().toString(36)}`; setG((o) => ({ ...o, products: { ...o.products, [k]: { ...GEN_DEFAULT.products.first_letter!, access: "paid", title: { pl: "Nowy raport", en: "New report", it: "Nuovo report" }, order: keys.length + 1, calc: "none", fields: [] } } })); setSel(k); }}>+ {t.add}</button>
+          </div>
+          {p && <ProductEditor k={sel} p={p} setP={setP} lang={lang} setLang={setLang} t={t} onDup={() => { const k = `${sel}_copy${Math.floor(Math.random() * 99)}`; setG((o) => ({ ...o, products: { ...o.products, [k]: { ...p, order: p.order + 0.5 } } })); setSel(k); }} onDel={() => { if (!confirm(t.sure)) return; const n = { ...g.products }; delete n[sel]; setG({ ...g, products: n }); setSel(Object.keys(n)[0] ?? ""); }} onReset={GEN_DEFAULT.products[sel] ? () => setP(GEN_DEFAULT.products[sel]!) : undefined} onSave={() => save()} pending={pending} />}
+        </div>
+      )}
+      {tab === "orders" && <Orders g={g} t={t} />}
+      {tab === "reviews" && <Reviews g={g} t={t} />}
+      {tab === "stats" && <Stats g={g} t={t} />}
+      {tab === "test" && p && <TestRun k={sel} p={p} t={t} keys={keys} setSel={setSel} />}
+    </div>
+  );
+}
+
+type T = (typeof TX)["en"];
+function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, onSave, pending }: { k: string; p: GenProduct; setP: (x: Partial<GenProduct>) => void; lang: Lang; setLang: (l: Lang) => void; t: T; onDup: () => void; onDel: () => void; onReset?: () => void; onSave: () => void; pending: boolean }) {
+  const num = (v: string) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+  const setF = (i: number, x: Partial<GenField>) => setP({ fields: p.fields.map((f, j) => (j === i ? { ...f, ...x } : f)) });
+  return (
+    <div className="min-w-0 space-y-5">
+      <Card title={`${gl(p.title, lang) || k} · ${k}`} action={<div className="flex flex-wrap gap-2"><button type="button" onClick={onDup} className={btnGhost}>{t.dup}</button>{onReset && <button type="button" onClick={onReset} className={btnGhost}>{t.reset}</button>}{!onReset && <button type="button" onClick={onDel} className={btnDanger}>{t.del}</button>}</div>}>
+        <div className="flex flex-wrap gap-x-8 gap-y-2"><Sw on={p.active} set={(active) => setP({ active })} label={t.active} /></div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <label><span className={labelClass}>{t.place}</span><select className={inputClass} value={p.place} onChange={(e) => setP({ place: e.target.value as GenProduct["place"] })}><option value="both">{t.both}</option><option value="site">{t.site}</option><option value="app">{t.app}</option></select></label>
+          <label><span className={labelClass}>{t.access}</span><select className={inputClass} value={p.access} onChange={(e) => setP({ access: e.target.value as GenProduct["access"] })}><option value="paid">{t.paid}</option><option value="account">{t.account}</option><option value="free">{t.free}</option></select></label>
+          <label><span className={labelClass}>{t.order}</span><input type="number" className={inputClass} value={p.order} onChange={(e) => setP({ order: num(e.target.value) })} /></label>
+          <label><span className={labelClass}>{t.perDay}</span><input type="number" className={inputClass} value={p.perDay} onChange={(e) => setP({ perDay: Math.max(1, num(e.target.value)) })} /></label>
+          <label><span className={labelClass}>{t.pricePln}</span><input type="number" className={inputClass} value={p.price.pln} onChange={(e) => setP({ price: { ...p.price, pln: num(e.target.value) } })} /></label>
+          <label><span className={labelClass}>{t.priceEur}</span><input type="number" className={inputClass} value={p.price.eur} onChange={(e) => setP({ price: { ...p.price, eur: num(e.target.value) } })} /></label>
+          <label><span className={labelClass}>{t.oldPln}</span><input type="number" className={inputClass} value={p.price.oldPln} onChange={(e) => setP({ price: { ...p.price, oldPln: num(e.target.value) } })} /></label>
+          <label><span className={labelClass}>{t.oldEur}</span><input type="number" className={inputClass} value={p.price.oldEur} onChange={(e) => setP({ price: { ...p.price, oldEur: num(e.target.value) } })} /></label>
+          <label><span className={labelClass}>{t.credits}</span><input type="number" className={inputClass} value={p.credits} onChange={(e) => setP({ credits: Math.max(0, num(e.target.value)) })} /></label>
+          <label className="sm:col-span-2 lg:col-span-3"><span className={labelClass}>{t.icon}</span><input className={inputClass} value={p.icon} onChange={(e) => setP({ icon: e.target.value })} /></label>
+        </div>
+      </Card>
+      <Card title={t.texts} action={<div className="flex gap-1">{LANGS.map((l) => <button key={l} type="button" onClick={() => setLang(l)} className={cn("h-9 w-11 rounded-md border text-xs uppercase", lang === l ? "border-[#B08D57] bg-[#B08D57] text-white" : "border-black/10 dark:border-white/15")}>{l}</button>)}</div>}>
+        <div className="grid gap-4">
+          <label><span className={labelClass}>{t.title}</span><L3 v={p.title} set={(title) => setP({ title })} lang={lang} /></label>
+          <label><span className={labelClass}>{t.short}</span><L3 v={p.short} set={(short) => setP({ short })} lang={lang} area /></label>
+          <label><span className={labelClass}>{t.bullets}</span><L3 v={p.bullets} set={(bullets) => setP({ bullets })} lang={lang} area /></label>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label><span className={labelClass}>{t.badge}</span><L3 v={p.badge} set={(badge) => setP({ badge })} lang={lang} /></label>
+            <label><span className={labelClass}>{t.disclaimer}</span><L3 v={p.disclaimer} set={(disclaimer) => setP({ disclaimer })} lang={lang} /></label>
+          </div>
+        </div>
+      </Card>
+      <Card title={t.fields}>
+        <ul className="space-y-3">
+          {p.fields.map((f, i) => (
+            <li key={i} className="grid gap-2 rounded-lg border border-black/10 p-3 sm:grid-cols-[110px_120px_1fr_auto] dark:border-white/10">
+              <input className={inputClass} value={f.k} placeholder={t.key} onChange={(e) => setF(i, { k: e.target.value.replace(/[^a-z0-9_]/gi, "").slice(0, 24) })} />
+              <select className={inputClass} value={f.t} onChange={(e) => setF(i, { t: e.target.value as GenField["t"] })}>{TYPES.map((x) => <option key={x}>{x}</option>)}</select>
+              <input className={inputClass} placeholder={`${t.label} (${lang})`} value={f.l?.[lang] ?? ""} onChange={(e) => setF(i, { l: { ...f.l, [lang]: e.target.value } })} />
+              <div className="flex items-center gap-1">
+                <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={!!f.req} onChange={(e) => setF(i, { req: e.target.checked })} />{t.req}</label>
+                <button type="button" aria-label="up" disabled={!i} className="h-9 w-9 rounded-md border border-black/10 disabled:opacity-30 dark:border-white/10" onClick={() => { const a = [...p.fields]; [a[i - 1], a[i]] = [a[i]!, a[i - 1]!]; setP({ fields: a }); }}>↑</button>
+                <button type="button" aria-label="remove" className="h-9 w-9 rounded-md border border-black/10 text-red-600 dark:border-white/10" onClick={() => setP({ fields: p.fields.filter((_, j) => j !== i) })}>×</button>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-3 flex flex-wrap items-end gap-3">
+          <button type="button" className={btnGhost} onClick={() => setP({ fields: [...p.fields, { k: `f${p.fields.length + 1}`, t: "text", l: { pl: "", en: "", it: "" } }] })}>+ {t.addField}</button>
+          <label><span className={labelClass}>{t.calc}</span><select className={inputClass} value={p.calc} onChange={(e) => setP({ calc: e.target.value as GenProduct["calc"] })}>{CALCS.map((c) => <option key={c}>{c}</option>)}</select></label>
+        </div>
+      </Card>
+      <Card title={t.ai}>
+        <div className="grid gap-4">
+          <label><span className={labelClass}>{t.brief}</span><textarea rows={5} className={textareaClass} value={p.brief} onChange={(e) => setP({ brief: e.target.value })} /></label>
+          <label><span className={labelClass}>{t.sections}</span><textarea rows={6} className={textareaClass} value={p.sections} onChange={(e) => setP({ sections: e.target.value })} /></label>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <label><span className={labelClass}>{t.words}</span><div className="flex gap-2"><input type="number" className={inputClass} value={p.words[0]} onChange={(e) => setP({ words: [num(e.target.value), p.words[1]] })} /><input type="number" className={inputClass} value={p.words[1]} onChange={(e) => setP({ words: [p.words[0], num(e.target.value)] })} /></div></label>
+            <label><span className={labelClass}>{t.temp}</span><input type="number" step="0.05" min="0" max="1.5" className={inputClass} value={p.temperature} onChange={(e) => setP({ temperature: num(e.target.value) })} /></label>
+            <label><span className={labelClass}>{t.maxTok}</span><input type="number" className={inputClass} value={p.maxTokens} onChange={(e) => setP({ maxTokens: num(e.target.value) })} /></label>
+            <label><span className={labelClass}>{t.minLen}</span><input type="number" className={inputClass} value={p.minLength} onChange={(e) => setP({ minLength: num(e.target.value) })} /></label>
+          </div>
+          <label><span className={labelClass}>{t.system}</span><textarea rows={4} className={textareaClass} value={p.system} onChange={(e) => setP({ system: e.target.value })} /></label>
+          <Chain models={p.models} set={(models) => setP({ models })} t={t} />
+        </div>
+      </Card>
+      <Card title={t.toggles}>
+        <div className="flex flex-wrap gap-x-8 gap-y-2">
+          <Sw on={p.gift} set={(gift) => setP({ gift })} label={t.gift} />
+          <Sw on={p.voice} set={(voice) => setP({ voice })} label={t.voice} />
+          <Sw on={p.pdf} set={(pdf) => setP({ pdf })} label={t.pdf} />
+          <Sw on={p.email} set={(email) => setP({ email })} label={t.email} />
+        </div>
+      </Card>
+      <div className="sticky bottom-3 z-10 flex justify-end"><button type="button" disabled={pending} onClick={onSave} className={cn(btnPrimary, "shadow-lg")}>{t.save}</button></div>
+    </div>
+  );
+}
+
+/** The model chain of one product: tried in order; the first that answers writes the report. */
+function Chain({ models, set, t }: { models: string[]; set: (m: string[]) => void; t: T }) {
+  const [prov, setProv] = useState("ovh");
+  const [list, setList] = useState<string[]>([]);
+  const [free, setFree] = useState("");
+  const [ping, setPing] = useState<Record<string, string>>({});
+  const load = async (p: string) => { setProv(p); setList([]); const r = await aiModels(p); setList(r.ok ? (r.models ?? []) : []); };
+  return (
+    <div>
+      <span className={labelClass}>{t.models}</span>
+      <ol className="space-y-2">
+        {models.map((m, i) => (
+          <li key={m + i} className="flex flex-wrap items-center gap-2 rounded-md border border-black/10 px-3 py-2 text-xs dark:border-white/10">
+            <span className="w-5 text-black/40 dark:text-white/40">{i + 1}</span>
+            <code className="min-w-0 flex-1 truncate">{m}</code>
+            {ping[m] && <span className="text-[11px] text-black/50 dark:text-white/50">{ping[m]}</span>}
+            <button type="button" className="h-8 rounded border border-black/10 px-2 dark:border-white/10" onClick={async () => { setPing((o) => ({ ...o, [m]: "…" })); const r = await aiPing(m); setPing((o) => ({ ...o, [m]: r.ok ? `✓ ${r.ms} ms` : `✗ ${r.error ?? ""}`.slice(0, 40) })); }}>{t.ping}</button>
+            <button type="button" disabled={!i} className="h-8 w-8 rounded border border-black/10 disabled:opacity-30 dark:border-white/10" onClick={() => { const a = [...models]; [a[i - 1], a[i]] = [a[i]!, a[i - 1]!]; set(a); }}>↑</button>
+            <button type="button" className="h-8 w-8 rounded border border-black/10 text-red-600 dark:border-white/10" onClick={() => set(models.filter((_, j) => j !== i))}>×</button>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-3 grid gap-2 sm:grid-cols-[180px_1fr_auto]">
+        <select className={inputClass} value={prov} onChange={(e) => void load(e.target.value)}>{AI_PROVIDERS.map((p) => <option key={p.k} value={p.k}>{p.name}</option>)}</select>
+        <input className={inputClass} list="gen-models" placeholder="provider:model" value={free} onChange={(e) => setFree(e.target.value)} onFocus={() => !list.length && void load(prov)} />
+        <button type="button" className={btnGhost} disabled={!free.trim()} onClick={() => { const m = free.includes(":") ? free.trim() : `${prov}:${free.trim()}`; if (!models.includes(m)) set([...models, m]); setFree(""); }}>+ {t.addModel}</button>
+        <datalist id="gen-models">{list.slice(0, 400).map((m) => <option key={m} value={`${prov}:${m}`} />)}</datalist>
+      </div>
+    </div>
+  );
+}
+
+function Orders({ g, t }: { g: GenSettings; t: T }) {
+  const [rows, setRows] = useState<GenOrder[]>([]);
+  const [st, setSt] = useState("");
+  const [open, setOpen] = useState<string | null>(null);
+  const load = async () => { let q = supabaseBrowser().from("gen_orders").select("*").order("created_at", { ascending: false }).limit(150); if (st) q = q.eq("status", st); const { data } = await q; setRows((data as GenOrder[] | null) ?? []); };
+  useEffect(() => { void load(); }, [st]); // eslint-disable-line react-hooks/exhaustive-deps
+  const set = async (id: string, s: string) => { await supabaseBrowser().rpc("gen_set_status", { p_id: id, p_status: s }); void load(); };
+  return (
+    <Card>
+      <div className="hov-scroll-x -mx-1 mb-4 flex gap-2 overflow-x-auto px-1">
+        {["", ...GEN_STATUS].map((s) => <button key={s} type="button" onClick={() => setSt(s)} className={cn("h-9 shrink-0 rounded-full border px-3 text-xs", st === s ? "border-[#B08D57] bg-[#B08D57] text-white" : "border-black/10 dark:border-white/15")}>{s || t.all}</button>)}
+      </div>
+      {!rows.length && <p className="text-sm text-black/50">{t.empty}</p>}
+      <ul className="space-y-2">
+        {rows.map((r) => (
+          <li key={r.id} className="rounded-lg border border-black/10 p-3 text-sm dark:border-white/10">
+            <div className="flex flex-wrap items-center gap-2">
+              <b>#{r.number}</b><span>{gl(g.products[r.product]?.title, "en") || r.product}</span>
+              <span className="rounded-full bg-black/5 px-2 py-0.5 text-[11px] dark:bg-white/10">{r.status}</span>
+              <span className="text-xs text-black/50 dark:text-white/50">{r.method} · {r.method === "credits" ? `${r.credits} VP` : `${r.price} ${r.currency}`} · {r.email} · {new Date(r.created_at).toLocaleString()}</span>
+              {r.is_test && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] text-amber-800">test</span>}
+            </div>
+            {r.error && <p className="mt-1 text-xs break-words text-red-600">{r.error}</p>}
+            <div className="mt-2 flex flex-wrap gap-2">
+              {r.status === "pending" && <button type="button" className={btnGhost} onClick={async () => { await set(r.id, "paid"); await genStart(r.id); void load(); }}>{t.markPaid}</button>}
+              {["ready", "failed", "paid"].includes(r.status) && <button type="button" className={btnGhost} onClick={async () => { await genStart(r.id, true); void load(); }}>{t.again}</button>}
+              {r.body && <button type="button" className={btnGhost} onClick={() => setOpen(open === r.id ? null : r.id)}>{t.open}</button>}
+              {r.status !== "cancelled" && r.status !== "refunded" && <button type="button" className={btnGhost} onClick={() => void set(r.id, "cancelled")}>{t.cancel}</button>}
+              {r.status !== "refunded" && r.status !== "pending" && <button type="button" className={btnDanger} onClick={() => confirm(t.sure) && void set(r.id, "refunded")}>{t.refund}</button>}
+            </div>
+            {open === r.id && <pre className="mt-3 max-h-96 overflow-auto rounded-md bg-black/[0.03] p-3 text-xs whitespace-pre-wrap dark:bg-white/5">{r.body}</pre>}
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+function Reviews({ g, t }: { g: GenSettings; t: T }) {
+  const [rows, setRows] = useState<{ id: string; product: string; stars: number; body: string | null; name: string | null; approved: boolean; created_at: string }[]>([]);
+  const load = async () => { const { data } = await supabaseBrowser().from("gen_reviews").select("*").order("created_at", { ascending: false }).limit(200); setRows((data as typeof rows | null) ?? []); };
+  useEffect(() => { void load(); }, []);
+  return (
+    <Card>
+      {!rows.length && <p className="text-sm text-black/50">{t.empty}</p>}
+      <ul className="space-y-2">
+        {rows.map((r) => (
+          <li key={r.id} className="flex flex-wrap items-start justify-between gap-3 rounded-lg border border-black/10 p-3 text-sm dark:border-white/10">
+            <div className="min-w-0"><p>{"★".repeat(r.stars)}{"☆".repeat(5 - r.stars)} · {gl(g.products[r.product]?.title, "en") || r.product}</p>{r.body && <p className="mt-1">{r.body}</p>}<p className="mt-1 text-xs text-black/50">{r.name}</p></div>
+            <div className="flex gap-2">
+              <button type="button" className={btnGhost} onClick={async () => { await supabaseBrowser().from("gen_reviews").update({ approved: !r.approved }).eq("id", r.id); void load(); }}>{r.approved ? t.hide : t.approve}</button>
+              <button type="button" className={btnDanger} onClick={async () => { if (!confirm(t.sure)) return; await supabaseBrowser().from("gen_reviews").delete().eq("id", r.id); void load(); }}>{t.del}</button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+function Stats({ g, t }: { g: GenSettings; t: T }) {
+  const [rows, setRows] = useState<GenOrder[]>([]);
+  useEffect(() => { void supabaseBrowser().from("gen_orders").select("product,status,price,currency,credits,method,is_test,created_at").gte("created_at", new Date(Date.now() - 365 * 864e5).toISOString()).limit(5000).then(({ data }) => setRows((data as GenOrder[] | null) ?? [])); }, []);
+  const by = useMemo(() => {
+    const m: Record<string, { n: number; ready: number; fail: number; pln: number; eur: number; vp: number }> = {};
+    for (const r of rows) {
+      if (r.is_test) continue;
+      const x = (m[r.product] ??= { n: 0, ready: 0, fail: 0, pln: 0, eur: 0, vp: 0 });
+      x.n++;
+      if (r.status === "ready") x.ready++;
+      if (r.status === "failed") x.fail++;
+      if (!["pending", "cancelled", "refunded"].includes(r.status)) { if (r.currency === "EUR") x.eur += Number(r.price); else x.pln += Number(r.price); x.vp += Number(r.credits); }
+    }
+    return Object.entries(m).sort((a, b) => b[1].n - a[1].n);
+  }, [rows]);
+  return (
+    <Card>
+      {!by.length && <p className="text-sm text-black/50">{t.empty}</p>}
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[560px] text-sm">
+          <thead><tr className="text-left text-[11px] tracking-[0.1em] text-black/50 uppercase dark:text-white/50"><th className="py-2">#</th><th>{t.count}</th><th>{t.ready}</th><th>{t.fail}</th><th>{t.revenue}</th><th>{t.vp}</th></tr></thead>
+          <tbody>{by.map(([k, x]) => <tr key={k} className="border-t border-black/5 dark:border-white/10"><td className="py-2">{gl(g.products[k]?.title, "en") || k}</td><td>{x.n}</td><td>{x.ready}</td><td>{x.fail}</td><td>{x.pln.toFixed(0)} PLN{x.eur ? ` · ${x.eur.toFixed(0)} EUR` : ""}</td><td>{x.vp}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </Card>
+  );
+}
+
+function TestRun({ k, p, t, keys, setSel }: { k: string; p: GenProduct; t: T; keys: [string, GenProduct][]; setSel: (k: string) => void }) {
+  const [lang, setLang] = useState<Lang>("pl");
+  const [input, setInput] = useState(`{"name":"Anna","date":"1990-05-17","date2":"1988-11-02","year":"${new Date().getFullYear()}","brand":"Venus Atelier","surname":"Nowak","address":"12/4"}`);
+  const [model, setModel] = useState("");
+  const [out, setOut] = useState("");
+  const [busy, setBusy] = useState(false);
+  const go = async (show: boolean) => {
+    setBusy(true); setOut("");
+    let v: Record<string, string> = {};
+    try { v = JSON.parse(input); } catch { /* keep empty */ }
+    const { genCalc } = await import("@/lib/gen");
+    const r = await genTest(k, p, { ...v, calc: genCalc(p.calc, v) }, lang, "f", model || undefined, show);
+    setOut(r.ok ? (show ? `SYSTEM:\n${r.system}\n\nUSER:\n${r.prompt}` : `${r.model} · ${Math.round((r.ms ?? 0) / 1000)} s${r.cost != null ? ` · $${r.cost}` : ""}\n\n${r.text}`) : `✗ ${r.error}`);
+    setBusy(false);
+  };
+  return (
+    <Card>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <label><span className={labelClass}>#</span><select className={inputClass} value={k} onChange={(e) => setSel(e.target.value)}>{keys.map(([x, y]) => <option key={x} value={x}>{gl(y.title, "en") || x}</option>)}</select></label>
+        <label><span className={labelClass}>{t.lang}</span><select className={inputClass} value={lang} onChange={(e) => setLang(e.target.value as Lang)}>{LANGS.map((l) => <option key={l}>{l}</option>)}</select></label>
+        <label><span className={labelClass}>{t.only}</span><input className={inputClass} placeholder="ovh:…" value={model} onChange={(e) => setModel(e.target.value)} /></label>
+      </div>
+      <label className="mt-4 block"><span className={labelClass}>{t.input}</span><textarea rows={3} className={textareaClass} value={input} onChange={(e) => setInput(e.target.value)} /></label>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" disabled={busy} onClick={() => void go(true)} className={btnGhost}>{t.show}</button>
+        <button type="button" disabled={busy} onClick={() => void go(false)} className={btnPrimary}>{busy ? t.running : t.run}</button>
+      </div>
+      {out && <pre className="mt-4 max-h-[70vh] overflow-auto rounded-md bg-black/[0.03] p-3 text-xs whitespace-pre-wrap dark:bg-white/5">{out}</pre>}
+    </Card>
+  );
+}

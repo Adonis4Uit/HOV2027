@@ -11,6 +11,7 @@ import type { FeatureKey } from "@/lib/features";
 
 type Tile = { key: string; href: string; icon: IconName; feature: FeatureKey; site?: boolean };
 const TILES: Tile[] = [
+  { key: "reports", href: "/hovapp/reports", icon: "journal", feature: "appReports" },
   { key: "rituals", href: "/hovapp/rituals", icon: "moon", feature: "rituals" },
   { key: "diary", href: "/hovapp/diary", icon: "tarot", feature: "cardDiary" },
   { key: "wheel", href: "/hovapp/wheel", icon: "ascendant", feature: "natalWheel" },
@@ -27,7 +28,7 @@ const TILES: Tile[] = [
 ];
 
 /** Pages already built (the others join as they are finished). */
-const READY = new Set(["rituals", "diary", "wheel", "solar", "audio", "course", "twin", "boards", "studio", "looks", "auctions", "care", "birthday"]);
+const READY = new Set(["reports", "rituals", "diary", "wheel", "solar", "audio", "course", "twin", "boards", "studio", "looks", "auctions", "care", "birthday"]);
 
 function TileCard({ x }: { x: Tile }) {
   const t = useTranslations("Extras.app.more");

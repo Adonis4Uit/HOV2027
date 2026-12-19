@@ -13,6 +13,7 @@ const TABS: [string, string, IconName][] = [
   ["/account/profile", "profile", "venus"],
   ["/account/passports", "passports", "calculator"],
   ["/account/readings", "readings", "reading"],
+  ["/account/reports", "reports", "journal"],
   ["/account/wishlist", "wishlist", "heart"],
   ["/account/certificates", "certificates", "shield"],
   ["/account/club", "club", "star"],

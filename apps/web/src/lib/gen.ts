@@ -1,0 +1,132 @@
+/**
+ * AI generators (reports): products that the AI of the house writes on demand, free or paid, on the site and in
+ * the HOV APP. Saved in site_settings key `ai_gen` ({on, showReviews, launch, products}); the defaults are in
+ * gen-defaults.json (merged under what the house saved). Orders: table `gen_orders` (RPC `gen_order`), text written
+ * by the edge function `hov-gen` with the model chain of the product (empty = Admin › AI › Models › write).
+ * The numbers of the report (matrix, numerology, Chinese zodiac…) are computed here, in the browser, and sent with the
+ * order (`input.calc`): the AI only explains them.
+ */
+import DEF from "./gen-defaults.json";
+import { matrixPro, couplePro, relationArcanum, chakraMap, ageLine } from "./matrix-pro";
+import { arcana, numerology, personalCycles, reduce, yearArcanum, letters, LETTER, VOWELS } from "./numerology";
+import { nextPhase } from "./sky";
+
+export type GL = { pl: string; en: string; it: string };
+export type GenField = { k: string; t: "text" | "name" | "date" | "time" | "textarea" | "select" | "number"; l: GL; req?: boolean; o?: { v: string; l: GL }[] };
+export type GenCalc = "matrix" | "couple" | "numerology" | "year" | "chinese" | "name" | "none";
+export type GenProduct = {
+  active: boolean;
+  place: "site" | "app" | "both";
+  order: number;
+  icon: string;
+  image: string;
+  title: GL;
+  short: GL;
+  bullets: GL;
+  badge: GL;
+  disclaimer: GL;
+  price: { pln: number; eur: number; oldPln: number; oldEur: number };
+  credits: number;
+  access: "free" | "account" | "paid";
+  fields: GenField[];
+  calc: GenCalc;
+  brief: string;
+  sections: string;
+  words: [number, number];
+  models: string[];
+  temperature: number;
+  maxTokens: number;
+  minLength: number;
+  system: string;
+  gift: boolean;
+  voice: boolean;
+  pdf: boolean;
+  email: boolean;
+  perDay: number;
+};
+export type GenSettings = { on: boolean; showReviews: boolean; launch: boolean; products: Record<string, GenProduct> };
+
+export const GEN_DEFAULT = DEF as unknown as GenSettings;
+export const GEN_KEYS = Object.keys(GEN_DEFAULT.products);
+
+/** What the house saved, on top of the defaults (new default products appear, deleted custom ones stay deleted). */
+export function normalizeGen(v: unknown): GenSettings {
+  const s = (v && typeof v === "object" ? v : {}) as Partial<GenSettings>;
+  const saved = (s.products && typeof s.products === "object" ? s.products : {}) as Record<string, Partial<GenProduct>>;
+  const products: Record<string, GenProduct> = {};
+  for (const [k, d] of Object.entries(GEN_DEFAULT.products)) products[k] = { ...d, ...(saved[k] ?? {}) } as GenProduct;
+  for (const [k, p] of Object.entries(saved)) if (!products[k] && p && typeof p === "object") products[k] = { ...GEN_DEFAULT.products.first_letter!, ...p, calc: (p.calc ?? "none") as GenCalc } as GenProduct;
+  return { on: s.on !== false, showReviews: s.showReviews !== false, launch: s.launch !== false, products };
+}
+
+export const genList = (g: GenSettings, place: "site" | "app") =>
+  Object.entries(g.products)
+    .filter(([, p]) => p.active && (p.place === "both" || p.place === place))
+    .sort((a, b) => a[1].order - b[1].order);
+
+export const gl = (x: GL | undefined, locale: string) => (x ? (x as Record<string, string>)[locale] || x.en || x.pl || "" : "");
+
+/** Chinese animal, element and polarity (the year starts at the second new moon after the winter solstice). */
+const ANIMALS = ["rat", "ox", "tiger", "rabbit", "dragon", "snake", "horse", "goat", "monkey", "rooster", "dog", "pig"];
+const ELEMENTS = ["wood", "fire", "earth", "metal", "water"];
+export function chineseOf(date: string) {
+  const [y] = date.split("-").map(Number) as [number];
+  const first = nextPhase(0, new Date(Date.UTC(y - 1, 11, 21)));
+  const cny = nextPhase(0, new Date(first.getTime() + 86_400_000 * 3));
+  const year = new Date(`${date}T12:00:00Z`) < cny ? y - 1 : y;
+  const animal = ANIMALS[(((year - 4) % 12) + 12) % 12]!;
+  const stem = (((year - 4) % 10) + 10) % 10;
+  return { year, animal, element: ELEMENTS[Math.floor(stem / 2)]!, polarity: stem % 2 === 0 ? "yang" : "yin", newYear: cny.toISOString().slice(0, 10) };
+}
+
+const nameNum = (s: string, pick: (c: string) => boolean = () => true) => reduce([...letters(s)].filter(pick).reduce((a, c) => a + (LETTER[c] ?? 0), 0));
+
+/** Pythagorean grid (how many times each digit 1–9 appears in the birth date and its working numbers). */
+function grid(date: string) {
+  const ds = date.replace(/\D/g, "");
+  const sum = (s: string) => [...s].reduce((a, x) => a + Number(x), 0);
+  const w1 = sum(ds), w2 = sum(String(w1)), w3 = w1 - 2 * Number(ds[6] === "0" ? ds[7] : ds[6]), w4 = sum(String(Math.abs(w3)));
+  const all = ds + w1 + w2 + Math.abs(w3) + w4;
+  const out: Record<number, number> = {};
+  for (let i = 1; i <= 9; i++) out[i] = [...all].filter((c) => c === String(i)).length;
+  return out;
+}
+
+/** The numbers behind a report, computed in the browser and sent with the order. */
+export function genCalc(calc: GenCalc, v: Record<string, string>, now = new Date()): Record<string, unknown> {
+  const ok = (d?: string) => !!d && /^\d{4}-\d{2}-\d{2}$/.test(d);
+  try {
+    if (calc === "matrix" && ok(v.date)) {
+      const m = matrixPro(v.date!);
+      const age = (now.getTime() - new Date(v.date!).getTime()) / 31_557_600_000;
+      const line = ageLine(m);
+      const cur = line.reduce((b, p) => (p.age <= age ? p : b), line[0]!);
+      return { method: "Destiny Matrix, Ladini method", points: m, chakras: chakraMap(m), age: Math.floor(age), currentPeriod: cur, yearArcanum: yearArcanum(v.date!, now.getFullYear()) };
+    }
+    if (calc === "couple" && ok(v.date) && ok(v.date2)) {
+      return { method: "Couple Destiny Matrix, Ladini method", couple: couplePro(v.date!, v.date2!), personA: { centre: matrixPro(v.date!).E }, personB: { centre: matrixPro(v.date2!).E }, relationNumber: ok(v.since) ? relationArcanum(v.since!) : null };
+    }
+    if ((calc === "numerology" || calc === "year") && ok(v.date)) {
+      const n = numerology(v.date!, v.name || null, now);
+      const [, mo, d] = v.date!.split("-").map(Number) as [number, number, number];
+      const y = calc === "year" ? Number(v.year) || now.getFullYear() : now.getFullYear();
+      const py = reduce(reduce(d) + reduce(mo) + reduce(y), false);
+      const months = Array.from({ length: 12 }, (_, i) => ({ month: i + 1, personalMonth: reduce(py + i + 1, false) }));
+      const lp = reduce(n.lifePath, false);
+      const debts = [13, 14, 16, 19].filter((k) => [d, mo + d, reduce(mo) + reduce(d) + reduce(y, false)].includes(k));
+      const pin = [reduce(mo + d, false), reduce(d + reduce(y, false), false)];
+      return { method: "Pythagorean numerology", ...n, maturity: n.expression ? reduce(n.lifePath + n.expression) : null, grid: grid(v.date!), karmicDebts: debts, pinnacles: [pin[0], pin[1], reduce(pin[0]! + pin[1]!, false), reduce(reduce(mo, false) + reduce(y, false), false)], firstPinnacleEndsAt: 36 - lp, year: y, personalYear: py, yearArcanum: yearArcanum(v.date!, y), months, cycles: personalCycles(v.date!, now), destinyMatrixCentre: matrixPro(v.date!).E };
+    }
+    if (calc === "chinese" && ok(v.date)) return { method: "Chinese zodiac", ...chineseOf(v.date!), currentYear: chineseOf(`${now.getFullYear()}-06-01`) };
+    if (calc === "name") {
+      const b = v.brand ?? "";
+      return { method: "Pythagorean numerology of a name", name: b, total: nameNum(b), vowels: nameNum(b, (c) => VOWELS.has(c)), consonants: nameNum(b, (c) => !VOWELS.has(c)), founderLifePath: ok(v.date) ? numerology(v.date!).lifePath : null, arcanum: arcana([...letters(b)].reduce((a, c) => a + (LETTER[c] ?? 0), 0)) };
+    }
+  } catch {
+    /* bad input: the AI gets the raw fields */
+  }
+  return {};
+}
+
+export type GenOrder = { id: string; number: number; product: string; status: string; method: string | null; price: number; currency: string; credits: number; title: string | null; body: string | null; created_at: string; ready_at: string | null; lang: string; input: Record<string, unknown>; gift: Record<string, string> | null; is_test: boolean; error: string | null; email?: string | null; user_id?: string | null; model?: string | null; tries?: number };
+export const GEN_STATUS = ["pending", "paid", "generating", "ready", "failed", "cancelled", "refunded"] as const;

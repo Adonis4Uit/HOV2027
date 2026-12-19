@@ -48,7 +48,8 @@
     "extra": "Extra",
     "zine": "Zine",
     "help": "Help",
-    "installLead": "Web app: opens with one tap, full screen."
+    "installLead": "Web app: opens with one tap, full screen.",
+    "reports": "AI reports"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -238,7 +239,8 @@
     "fitting": "3D fitting room",
     "hovapp": "Venus app",
     "zine": "Zine",
-    "help": "Help"
+    "help": "Help",
+    "reports": "AI reports"
   },
   "Signs": {
     "aries": "Aries",
@@ -893,7 +895,8 @@
       "messages": "Messages",
       "certificates": "Certificates",
       "club": "Element club",
-      "passports": "Venus Passports"
+      "passports": "Venus Passports",
+      "reports": "Reports"
     },
     "planets": {
       "sun": "Sun",
@@ -1524,7 +1527,8 @@
     "settings": "Settings",
     "logout": "Sign out",
     "salon": "Salon · community",
-    "passports": "Venus Passports"
+    "passports": "Venus Passports",
+    "reports": "My reports"
   },
   "Roles": {
     "customer": "Venus User",
@@ -6366,6 +6370,10 @@
         "birthday": {
           "t": "Birthday",
           "s": "Gift and card of the year"
+        },
+        "reports": {
+          "t": "AI reports",
+          "s": "Matrix, numbers, year, love: reports written for you."
         }
       }
     },
@@ -7153,6 +7161,98 @@
       "1234": "Step by step: everything is falling into the right order.",
       "2222": "Harmony in relationships: good decisions made together.",
       "1010": "Awakening: your life is moving to a new level."
+    }
+  },
+  "Reports": {
+    "kicker": "Venus reports",
+    "title": "Reports written for you",
+    "lead": "Personal reports on your matrix, numbers and stars, written at once and kept in your account. Read them in the browser and save them as PDF.",
+    "from": "from",
+    "free": "Free",
+    "buy": "Order the report",
+    "open": "See",
+    "launch": "Launch price",
+    "credits": "{n} Venus Point",
+    "orPay": "or",
+    "pages": "What you get",
+    "form": {
+      "title": "Your details for the report",
+      "voice": "How should we address you?",
+      "voiceF": "As a woman",
+      "voiceM": "As a man",
+      "voiceN": "Neutral",
+      "gift": "It's a gift",
+      "giftTo": "For whom (name)",
+      "giftFrom": "From",
+      "giftMsg": "Dedication (optional)",
+      "invoice": "I want an invoice",
+      "invName": "Company or full name",
+      "invTax": "VAT number",
+      "invAddr": "Address",
+      "email": "E-mail for the report",
+      "method": "How you pay",
+      "mTransfer": "Bank transfer",
+      "mBlik": "BLIK",
+      "mCredits": "Venus Point (HOV app)",
+      "currency": "Currency",
+      "consent": "I agree to the immediate delivery of digital content and understand that I lose the right of withdrawal once it is delivered.",
+      "consentFree": "I understand the report is for entertainment and personal growth.",
+      "send": "Place the order",
+      "sendFree": "Write my report",
+      "need": "Fill in: {f}",
+      "login": "Sign in to order",
+      "total": "Total",
+      "cancel": "Cancel"
+    },
+    "err": {
+      "auth": "Please sign in.",
+      "consent": "Please tick the consent.",
+      "limit": "Daily limit of reports reached. Try tomorrow.",
+      "off": "This report is switched off now.",
+      "credits": "Not enough Venus Point.",
+      "email": "Check the e-mail address.",
+      "net": "No connection. Try again.",
+      "generic": "Something went wrong: {e}"
+    },
+    "st": {
+      "pending": "Waiting for payment",
+      "paid": "Paid, in the queue",
+      "generating": "Writing your report",
+      "ready": "Ready",
+      "failed": "Failed",
+      "cancelled": "Cancelled",
+      "refunded": "Refunded"
+    },
+    "writing": "We are writing your report. It usually takes 1–3 minutes; you can leave this page: it will be saved in your account and sent by e-mail.",
+    "failed": "The writing did not work. Try again: your payment is kept.",
+    "retry": "Try again",
+    "print": "Save as PDF",
+    "copy": "Copy the text",
+    "copied": "Copied",
+    "share": "Share",
+    "pay": "Pay, and we write the report as soon as the payment arrives.",
+    "mine": "My reports",
+    "empty": "You have no reports yet.",
+    "discover": "See the reports",
+    "back": "All reports",
+    "test": "Test order",
+    "forGift": "Gift for: {n}",
+    "review": {
+      "title": "How do you like the report?",
+      "body": "A few words (optional)",
+      "name": "Signature (e.g. Anna from Kraków)",
+      "send": "Send the review",
+      "thanks": "Thank you! The review appears once checked.",
+      "list": "Reviews of the reports"
+    },
+    "why": {
+      "t": "How a report is made",
+      "a": "We compute",
+      "ab": "Your numbers are computed exactly with the Ladini and Pythagorean methods.",
+      "b": "We write",
+      "bb": "Our AI writes only from your numbers, inventing nothing.",
+      "c": "You keep it",
+      "cb": "The report stays in your account and comes by e-mail, ready for PDF."
     }
   }
 }

@@ -1,0 +1,953 @@
+{
+ "on": true,
+ "showReviews": true,
+ "launch": true,
+ "products": {
+  "matrix_pro": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "",
+    "en": "",
+    "it": ""
+   },
+   "image": "",
+   "order": 1,
+   "icon": "/media/reports/matrix_pro.webp",
+   "calc": "matrix",
+   "title": {
+    "pl": "Raport Matrycy Przeznaczenia",
+    "en": "Destiny Matrix report",
+    "it": "Report della Matrice del Destino"
+   },
+   "short": {
+    "pl": "Pełna analiza twojej matrycy: charakter, talenty, miłość, pieniądze, karma i cel.",
+    "en": "The full reading of your matrix: character, gifts, love, money, karma and purpose.",
+    "it": "La lettura completa della tua matrice: carattere, talenti, amore, denaro, karma e scopo."
+   },
+   "bullets": {
+    "pl": "Ponad 20 stron osobistego tekstu\nKanał pieniędzy i miłości\nKarmiczny ogon i lekcje\nCel osobisty, społeczny i duchowy\nMapa czakr i linia wieku",
+    "en": "Over 20 pages of personal text\nMoney and love channels\nKarmic tail and lessons\nPersonal, social and spiritual purpose\nChakra map and age line",
+    "it": "Oltre 20 pagine di testo personale\nCanali del denaro e dell'amore\nCoda karmica e lezioni\nScopo personale, sociale e spirituale\nMappa dei chakra e linea dell'età"
+   },
+   "price": {
+    "pln": 79,
+    "eur": 19,
+    "oldPln": 129,
+    "oldEur": 32
+   },
+   "credits": 60,
+   "fields": [
+    {
+     "k": "name",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię (i nazwisko)",
+      "en": "Name (and surname)",
+      "it": "Nome (e cognome)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    },
+    {
+     "k": "question",
+     "t": "textarea",
+     "req": false,
+     "l": {
+      "pl": "Twoje pytanie lub to, co chcesz zrozumieć (opcjonalnie)",
+      "en": "Your question or what you want to understand (optional)",
+      "it": "La tua domanda o cosa vuoi capire (facoltativo)"
+     }
+    }
+   ],
+   "brief": "the full Destiny Matrix report of this person (Ladini method). Explain every point given: the centre (E) as the core of the personality, the personal square A B C D, the corners F G H I (the ancestral lines), the money channel and the love channel, the karmic tail (C1 C2 C3), the purposes (sky, earth, personal, male, female, social, spiritual, planetary), the chakra map and the age line with the current period of life.",
+   "sections": "Who you are (the centre)\nYour gifts and talents\nCharacter and the shadow side\nLove and relationships\nMoney and work\nThe karmic tail and its lessons\nThe ancestral lines\nYour purposes\nBody and energy (the chakras)\nThe current period of your life\nYour advice for the coming months",
+   "words": [
+    2500,
+    3800
+   ],
+   "maxTokens": 7000
+  },
+  "couple": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "",
+    "en": "",
+    "it": ""
+   },
+   "image": "",
+   "order": 2,
+   "icon": "/media/reports/couple.webp",
+   "calc": "couple",
+   "title": {
+    "pl": "Matryca Pary",
+    "en": "Couple Matrix",
+    "it": "Matrice di Coppia"
+   },
+   "short": {
+    "pl": "Wasza wspólna matryca: przyciąganie, wyzwania, cel związku i rada na przyszłość.",
+    "en": "Your shared matrix: attraction, challenges, the purpose of the bond and advice.",
+    "it": "La vostra matrice condivisa: attrazione, sfide, scopo del legame e consigli."
+   },
+   "bullets": {
+    "pl": "Matryca związku i liczba pary\nCo was łączy i co was różni\nKarma związku\nPieniądze i dom razem\nRada dla każdej osoby",
+    "en": "The relationship matrix and couple number\nWhat unites and what divides you\nThe karma of the bond\nMoney and home together\nAdvice for each of you",
+    "it": "Matrice della relazione e numero di coppia\nCosa vi unisce e cosa vi divide\nIl karma del legame\nDenaro e casa insieme\nConsigli per ciascuno"
+   },
+   "price": {
+    "pln": 89,
+    "eur": 22,
+    "oldPln": 139,
+    "oldEur": 34
+   },
+   "credits": 70,
+   "fields": [
+    {
+     "k": "name",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię (i nazwisko)",
+      "en": "Name (and surname)",
+      "it": "Nome (e cognome)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    },
+    {
+     "k": "name2",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię drugiej osoby",
+      "en": "Name of the other person",
+      "it": "Nome dell'altra persona"
+     }
+    },
+    {
+     "k": "date2",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia drugiej osoby",
+      "en": "Date of birth of the other person",
+      "it": "Data di nascita dell'altra persona"
+     }
+    },
+    {
+     "k": "since",
+     "t": "date",
+     "req": false,
+     "l": {
+      "pl": "Początek związku lub ślub (opcjonalnie)",
+      "en": "Start of the relationship or wedding (optional)",
+      "it": "Inizio della relazione o matrimonio (facoltativo)"
+     }
+    },
+    {
+     "k": "question",
+     "t": "textarea",
+     "req": false,
+     "l": {
+      "pl": "Twoje pytanie lub to, co chcesz zrozumieć (opcjonalnie)",
+      "en": "Your question or what you want to understand (optional)",
+      "it": "La tua domanda o cosa vuoi capire (facoltativo)"
+     }
+    }
+   ],
+   "brief": "the couple Destiny Matrix (Ladini method) of these two people: the relationship matrix given, each person's centre, what attracts them, the challenges and conflicts, the karma of the bond, money and home together, intimacy and tenderness, the purpose of the relationship, the number of the relationship from its start date if given, and concrete advice for each of the two.",
+   "sections": "The energy of your bond\nWhat attracts you\nThe challenges between you\nThe karma of the relationship\nMoney, home and daily life\nTenderness and intimacy\nThe purpose of your relationship\nAdvice for you\nAdvice for the other person",
+   "words": [
+    2200,
+    3400
+   ],
+   "maxTokens": 6500
+  },
+  "numerology": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "",
+    "en": "",
+    "it": ""
+   },
+   "image": "",
+   "order": 3,
+   "icon": "/media/reports/numerology.webp",
+   "calc": "numerology",
+   "title": {
+    "pl": "Portret numerologiczny",
+    "en": "Numerology portrait",
+    "it": "Ritratto numerologico"
+   },
+   "short": {
+    "pl": "Liczba drogi życia, duszy, osobowości i przeznaczenia, karmiczne długi i cykle.",
+    "en": "Life path, soul, personality and destiny numbers, karmic debts and cycles.",
+    "it": "Numero del cammino, dell'anima, della personalità e del destino, debiti karmici e cicli."
+   },
+   "bullets": {
+    "pl": "Pitagorejska siatka 3×3\nLiczby imienia i daty\nKarmiczne długi i lekcje\nCykle życia i szczyty\nRok, miesiąc i dzień osobisty",
+    "en": "Pythagorean 3×3 grid\nNumbers of the name and date\nKarmic debts and lessons\nLife cycles and pinnacles\nPersonal year, month and day",
+    "it": "Griglia pitagorica 3×3\nNumeri del nome e della data\nDebiti karmici e lezioni\nCicli e picchi della vita\nAnno, mese e giorno personale"
+   },
+   "price": {
+    "pln": 59,
+    "eur": 15,
+    "oldPln": 89,
+    "oldEur": 22
+   },
+   "credits": 45,
+   "fields": [
+    {
+     "k": "name",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Pełne imię i nazwisko z aktu urodzenia",
+      "en": "Full name as on the birth certificate",
+      "it": "Nome e cognome completi come all'anagrafe"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    },
+    {
+     "k": "question",
+     "t": "textarea",
+     "req": false,
+     "l": {
+      "pl": "Twoje pytanie lub to, co chcesz zrozumieć (opcjonalnie)",
+      "en": "Your question or what you want to understand (optional)",
+      "it": "La tua domanda o cosa vuoi capire (facoltativo)"
+     }
+    }
+   ],
+   "brief": "the full numerology portrait of this person: life path, expression (destiny), soul urge, personality, birthday number, maturity number, the Pythagorean grid (present and missing numbers), karmic debts (13, 14, 16, 19) and karmic lessons if given, the four pinnacles and challenges, and the personal year, month and day. Explain what each number means for her character, love, work and style.",
+   "sections": "Your life path\nYour destiny number\nThe desire of your soul\nHow others see you\nYour grid: strengths and missing numbers\nKarmic debts and lessons\nThe cycles and pinnacles of your life\nThis year for you\nAdvice",
+   "words": [
+    2000,
+    3200
+   ],
+   "maxTokens": 6000
+  },
+  "year": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "",
+    "en": "",
+    "it": ""
+   },
+   "image": "",
+   "order": 4,
+   "icon": "/media/reports/year.webp",
+   "calc": "year",
+   "title": {
+    "pl": "Twój rok osobisty",
+    "en": "Your personal year",
+    "it": "Il tuo anno personale"
+   },
+   "short": {
+    "pl": "Rok miesiąc po miesiącu: liczba roku, arkan roku i rada na każdy miesiąc.",
+    "en": "The year month by month: the year number, the year arcanum and advice for each month.",
+    "it": "L'anno mese per mese: numero dell'anno, arcano dell'anno e consiglio per ogni mese."
+   },
+   "bullets": {
+    "pl": "Liczba i arkan roku\n12 miesięcy z radą\nMiłość, praca, zdrowie ducha\nNajlepsze dni na decyzje",
+    "en": "The number and arcanum of the year\n12 months with advice\nLove, work, health of the spirit\nThe best days for decisions",
+    "it": "Numero e arcano dell'anno\n12 mesi con consigli\nAmore, lavoro, salute dello spirito\nI giorni migliori per decidere"
+   },
+   "price": {
+    "pln": 39,
+    "eur": 10,
+    "oldPln": 59,
+    "oldEur": 15
+   },
+   "credits": 30,
+   "fields": [
+    {
+     "k": "name",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię (i nazwisko)",
+      "en": "Name (and surname)",
+      "it": "Nome (e cognome)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    },
+    {
+     "k": "year",
+     "t": "number",
+     "req": true,
+     "l": {
+      "pl": "Rok",
+      "en": "Year",
+      "it": "Anno"
+     }
+    }
+   ],
+   "brief": "the personal year of this person for the year given: the personal year number and the arcanum of the year from the data, the theme of the year, then each of the 12 months with its personal month number, what it brings for love, work and the spirit, and one concrete piece of advice per month.",
+   "sections": "The theme of your year\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember\nYour intention for the year",
+   "words": [
+    1800,
+    2800
+   ],
+   "maxTokens": 5500
+  },
+  "love": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "",
+    "en": "",
+    "it": ""
+   },
+   "image": "",
+   "order": 5,
+   "icon": "/media/reports/love.webp",
+   "calc": "numerology",
+   "title": {
+    "pl": "Raport miłosny",
+    "en": "Love report",
+    "it": "Report d'amore"
+   },
+   "short": {
+    "pl": "Jak kochasz, kogo przyciągasz i czego potrzebujesz w związku.",
+    "en": "How you love, whom you attract and what you need in a relationship.",
+    "it": "Come ami, chi attiri e di cosa hai bisogno in una relazione."
+   },
+   "bullets": {
+    "pl": "Twój język miłości\nTyp partnera, który cię przyciąga\nBlokady i jak je rozpuścić\nRok miłości",
+    "en": "Your love language\nThe partner who attracts you\nBlocks and how to melt them\nYour love year",
+    "it": "Il tuo linguaggio dell'amore\nIl partner che ti attrae\nBlocchi e come scioglierli\nIl tuo anno d'amore"
+   },
+   "price": {
+    "pln": 49,
+    "eur": 12,
+    "oldPln": 69,
+    "oldEur": 17
+   },
+   "credits": 35,
+   "fields": [
+    {
+     "k": "name",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię (i nazwisko)",
+      "en": "Name (and surname)",
+      "it": "Nome (e cognome)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    },
+    {
+     "k": "question",
+     "t": "textarea",
+     "req": false,
+     "l": {
+      "pl": "Twoje pytanie lub to, co chcesz zrozumieć (opcjonalnie)",
+      "en": "Your question or what you want to understand (optional)",
+      "it": "La tua domanda o cosa vuoi capire (facoltativo)"
+     }
+    }
+   ],
+   "brief": "the love report of this person from her numbers and matrix: how she loves, what she gives and needs, the kind of partner she attracts and the one who is good for her, the blocks and old patterns, tenderness and intimacy, and her love year (the theme of love in the current year).",
+   "sections": "How you love\nWhat you need\nWhom you attract\nYour blocks and old patterns\nTenderness and intimacy\nYour love year\nAdvice for your heart",
+   "words": [
+    1600,
+    2600
+   ],
+   "maxTokens": 5000
+  },
+  "business": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "",
+    "en": "",
+    "it": ""
+   },
+   "image": "",
+   "order": 6,
+   "icon": "/media/reports/business.webp",
+   "calc": "name",
+   "title": {
+    "pl": "Numerologia nazwy firmy",
+    "en": "Numerology of a business name",
+    "it": "Numerologia del nome di un'attività"
+   },
+   "short": {
+    "pl": "Czy nazwa twojej marki niesie energię, której potrzebujesz? Analiza i propozycje.",
+    "en": "Does your brand name carry the energy you need? Analysis and alternatives.",
+    "it": "Il nome del tuo marchio porta l'energia che ti serve? Analisi e alternative."
+   },
+   "bullets": {
+    "pl": "Liczba nazwy i jej wibracja\nZgodność z twoją datą urodzenia\nMocne i słabe strony\n5 alternatywnych nazw",
+    "en": "The number of the name and its vibration\nMatch with your date of birth\nStrengths and weaknesses\n5 alternative names",
+    "it": "Numero del nome e la sua vibrazione\nAffinità con la tua data di nascita\nPunti di forza e di debolezza\n5 nomi alternativi"
+   },
+   "price": {
+    "pln": 69,
+    "eur": 17,
+    "oldPln": 99,
+    "oldEur": 25
+   },
+   "credits": 50,
+   "fields": [
+    {
+     "k": "brand",
+     "t": "text",
+     "req": true,
+     "l": {
+      "pl": "Nazwa firmy lub marki",
+      "en": "Business or brand name",
+      "it": "Nome dell'attività o del marchio"
+     }
+    },
+    {
+     "k": "field",
+     "t": "text",
+     "req": false,
+     "l": {
+      "pl": "Branża (opcjonalnie)",
+      "en": "Field (optional)",
+      "it": "Settore (facoltativo)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    }
+   ],
+   "brief": "the numerology of this business name: the number of the whole name, of its vowels and consonants, what each vibration brings to a business, how it matches the founder's life path, its strengths and risks, and 5 alternative names (or small spelling changes) with their numbers, explained.",
+   "sections": "The vibration of the name\nWhat it brings to your business\nThe match with you\nStrengths\nRisks\nFive alternatives\nAdvice",
+   "words": [
+    1200,
+    2000
+   ],
+   "maxTokens": 4000
+  },
+  "baby": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "",
+    "en": "",
+    "it": ""
+   },
+   "image": "",
+   "order": 7,
+   "icon": "/media/reports/baby.webp",
+   "calc": "none",
+   "title": {
+    "pl": "Imiona dla dziecka",
+    "en": "Names for your baby",
+    "it": "Nomi per il tuo bambino"
+   },
+   "short": {
+    "pl": "Imiona dobrane numerologicznie do nazwiska i dat rodziców.",
+    "en": "Names chosen by numerology for the surname and the parents' dates.",
+    "it": "Nomi scelti con la numerologia per il cognome e le date dei genitori."
+   },
+   "bullets": {
+    "pl": "15 imion z liczbami\nZgodność z nazwiskiem\nZnaczenie i pochodzenie\nTwoje 3 ulubione omówione",
+    "en": "15 names with their numbers\nMatch with the surname\nMeaning and origin\nYour 3 favourites discussed",
+    "it": "15 nomi con i loro numeri\nAffinità con il cognome\nSignificato e origine\nI tuoi 3 preferiti analizzati"
+   },
+   "price": {
+    "pln": 49,
+    "eur": 12,
+    "oldPln": 69,
+    "oldEur": 17
+   },
+   "credits": 35,
+   "fields": [
+    {
+     "k": "surname",
+     "t": "text",
+     "req": true,
+     "l": {
+      "pl": "Nazwisko dziecka",
+      "en": "The baby's surname",
+      "it": "Cognome del bambino"
+     }
+    },
+    {
+     "k": "sex",
+     "t": "select",
+     "req": false,
+     "l": {
+      "pl": "Płeć",
+      "en": "Sex",
+      "it": "Sesso"
+     },
+     "o": [
+      {
+       "v": "f",
+       "l": {
+        "pl": "Dziewczynka",
+        "en": "Girl",
+        "it": "Femmina"
+       }
+      },
+      {
+       "v": "m",
+       "l": {
+        "pl": "Chłopiec",
+        "en": "Boy",
+        "it": "Maschio"
+       }
+      },
+      {
+       "v": "x",
+       "l": {
+        "pl": "Jeszcze nie wiem",
+        "en": "I don't know yet",
+        "it": "Non lo so ancora"
+       }
+      }
+     ]
+    },
+    {
+     "k": "due",
+     "t": "date",
+     "req": false,
+     "l": {
+      "pl": "Data porodu (jeśli znana)",
+      "en": "Due date (if known)",
+      "it": "Data del parto (se nota)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": false,
+     "l": {
+      "pl": "Data urodzenia mamy",
+      "en": "Mother's date of birth",
+      "it": "Data di nascita della mamma"
+     }
+    },
+    {
+     "k": "date2",
+     "t": "date",
+     "req": false,
+     "l": {
+      "pl": "Data urodzenia taty",
+      "en": "Father's date of birth",
+      "it": "Data di nascita del papà"
+     }
+    },
+    {
+     "k": "likes",
+     "t": "textarea",
+     "req": false,
+     "l": {
+      "pl": "Imiona, które już lubisz (opcjonalnie)",
+      "en": "Names you already like (optional)",
+      "it": "Nomi che ti piacciono già (facoltativo)"
+     }
+    }
+   ],
+   "brief": "a list of 15 first names for this baby, chosen by numerology for the surname given (Pythagorean values), with the number of each full name, its meaning and origin, and how it matches the parents' life paths if their dates are given. Use names common in the language of the reader. Then discuss in depth the names the parents already like, if any.",
+   "sections": "How we chose the names\nFifteen names\nThe names you like\nOur three favourites\nAdvice",
+   "words": [
+    1200,
+    2200
+   ],
+   "maxTokens": 4500
+  },
+  "house": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "",
+    "en": "",
+    "it": ""
+   },
+   "image": "",
+   "order": 8,
+   "icon": "/media/reports/house.webp",
+   "calc": "none",
+   "title": {
+    "pl": "Numerologia domu",
+    "en": "House numerology",
+    "it": "Numerologia della casa"
+   },
+   "short": {
+    "pl": "Energia twojego adresu i jak urządzić dom w zgodzie z nią.",
+    "en": "The energy of your address and how to furnish your home in tune with it.",
+    "it": "L'energia del tuo indirizzo e come arredare la casa in armonia con essa."
+   },
+   "bullets": {
+    "pl": "Liczba domu lub mieszkania\nCo sprzyja, a co przeszkadza\nKolory, materiały, rytuały\nZgodność z domownikami",
+    "en": "The number of the house or flat\nWhat helps and what hinders\nColours, materials, rituals\nMatch with the household",
+    "it": "Il numero della casa o dell'appartamento\nCosa aiuta e cosa ostacola\nColori, materiali, rituali\nAffinità con chi ci vive"
+   },
+   "price": {
+    "pln": 29,
+    "eur": 8,
+    "oldPln": 45,
+    "oldEur": 11
+   },
+   "credits": 20,
+   "fields": [
+    {
+     "k": "address",
+     "t": "text",
+     "req": true,
+     "l": {
+      "pl": "Numer domu i mieszkania (np. 12/4)",
+      "en": "House and flat number (e.g. 12/4)",
+      "it": "Numero civico e interno (es. 12/4)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    }
+   ],
+   "brief": "the numerology of this home: reduce the house and flat numbers (and their sum) to a single number, explain its energy, what it favours and what it challenges, the colours, materials, plants and small rituals that balance it, and how it matches the life path of the person who lives there.",
+   "sections": "The number of your home\nWhat it favours\nWhat it challenges\nColours and materials\nSmall rituals\nThe match with you",
+   "words": [
+    900,
+    1500
+   ],
+   "maxTokens": 3000
+  },
+  "chinese": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "",
+    "en": "",
+    "it": ""
+   },
+   "image": "",
+   "order": 9,
+   "icon": "/media/reports/chinese.webp",
+   "calc": "chinese",
+   "title": {
+    "pl": "Chiński zodiak i żywioły",
+    "en": "Chinese zodiac and elements",
+    "it": "Zodiaco cinese ed elementi"
+   },
+   "short": {
+    "pl": "Twoje zwierzę, żywioł i biegunowość oraz rok, który nadchodzi.",
+    "en": "Your animal, element and polarity, and the year ahead.",
+    "it": "Il tuo animale, elemento e polarità, e l'anno che arriva."
+   },
+   "bullets": {
+    "pl": "Zwierzę i żywioł roku urodzenia\nCharakter, miłość, praca\nNajlepsze i trudne pary\nPrognoza na rok",
+    "en": "The animal and element of your birth year\nCharacter, love, work\nBest and hardest matches\nThe year ahead",
+    "it": "Animale ed elemento dell'anno di nascita\nCarattere, amore, lavoro\nCoppie migliori e difficili\nL'anno che arriva"
+   },
+   "price": {
+    "pln": 29,
+    "eur": 8,
+    "oldPln": 45,
+    "oldEur": 11
+   },
+   "credits": 20,
+   "fields": [
+    {
+     "k": "name",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię (i nazwisko)",
+      "en": "Name (and surname)",
+      "it": "Nome (e cognome)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    }
+   ],
+   "brief": "the Chinese zodiac reading of this person from the animal, element and polarity given (calculated from the lunar new year): character, love, work, best and hardest matches with the other animals, lucky colours and numbers, and the year ahead for her.",
+   "sections": "Your animal\nYour element\nCharacter\nLove and matches\nWork\nLucky colours and numbers\nThe year ahead",
+   "words": [
+    900,
+    1500
+   ],
+   "maxTokens": 3000
+  },
+  "first_letter": {
+   "active": true,
+   "place": "both",
+   "access": "account",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": false,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 1,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "",
+    "en": "",
+    "it": ""
+   },
+   "image": "",
+   "order": 10,
+   "icon": "/media/reports/first_letter.webp",
+   "calc": "matrix",
+   "title": {
+    "pl": "Twoja pierwsza litera od Venus",
+    "en": "Your first letter from Venus",
+    "it": "La tua prima lettera da Venere"
+   },
+   "short": {
+    "pl": "Bezpłatny krótki list o twojej energii centralnej. Wystarczy konto.",
+    "en": "A free short letter about your central energy. All you need is an account.",
+    "it": "Una breve lettera gratuita sulla tua energia centrale. Basta un account."
+   },
+   "bullets": {
+    "pl": "Darmowy, od razu\nTwoja energia centralna\nJedna rada na ten miesiąc",
+    "en": "Free, at once\nYour central energy\nOne piece of advice for this month",
+    "it": "Gratis, subito\nLa tua energia centrale\nUn consiglio per questo mese"
+   },
+   "price": {
+    "pln": 0,
+    "eur": 0,
+    "oldPln": 0,
+    "oldEur": 0
+   },
+   "credits": 0,
+   "fields": [
+    {
+     "k": "name",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię (i nazwisko)",
+      "en": "Name (and surname)",
+      "it": "Nome (e cognome)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    }
+   ],
+   "brief": "a short warm letter to this person about her central energy (the centre E of her Destiny Matrix) and her personal square: who she is in essence, one gift, one lesson, and one piece of advice for this month. Write it as a letter, signed by House of Venus.",
+   "sections": "",
+   "words": [
+    350,
+    600
+   ],
+   "maxTokens": 1500
+  }
+ }
+}

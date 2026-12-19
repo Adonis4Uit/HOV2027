@@ -48,7 +48,8 @@
     "extra": "Extra",
     "zine": "Zin",
     "help": "Pomoc",
-    "installLead": "Web app: otwiera się jednym dotknięciem, na pełnym ekranie."
+    "installLead": "Web app: otwiera się jednym dotknięciem, na pełnym ekranie.",
+    "reports": "Raporty AI"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -238,7 +239,8 @@
     "fitting": "Przymierzalnia 3D",
     "hovapp": "Aplikacja Wenus",
     "zine": "Zin",
-    "help": "Pomoc"
+    "help": "Pomoc",
+    "reports": "Raporty AI"
   },
   "Signs": {
     "aries": "Baran",
@@ -893,7 +895,8 @@
       "messages": "Wiadomości",
       "certificates": "Certyfikaty",
       "club": "Klub żywiołów",
-      "passports": "Paszporty Wenus"
+      "passports": "Paszporty Wenus",
+      "reports": "Raporty"
     },
     "planets": {
       "sun": "Słońce",
@@ -1524,7 +1527,8 @@
     "settings": "Ustawienia",
     "logout": "Wyloguj",
     "salon": "Salon · społeczność",
-    "passports": "Paszporty Wenus"
+    "passports": "Paszporty Wenus",
+    "reports": "Moje raporty"
   },
   "Roles": {
     "customer": "Venus User",
@@ -6366,6 +6370,10 @@
         "birthday": {
           "t": "Urodziny",
           "s": "Prezent i karta roku"
+        },
+        "reports": {
+          "t": "Raporty AI",
+          "s": "Matryca, liczby, rok, miłość: raporty pisane dla ciebie."
         }
       }
     },
@@ -7153,6 +7161,98 @@
       "1234": "Krok po kroku: wszystko układa się we właściwej kolejności.",
       "2222": "Harmonia w związkach: dobre decyzje we dwoje.",
       "1010": "Przebudzenie: twoje życie wchodzi na nowy poziom."
+    }
+  },
+  "Reports": {
+    "kicker": "Raporty Venus",
+    "title": "Raporty pisane dla ciebie",
+    "lead": "Osobiste raporty o twojej matrycy, liczbach i gwiazdach, pisane od razu i zapisane na twoim koncie. Czytasz je w przeglądarce i zapisujesz jako PDF.",
+    "from": "od",
+    "free": "Za darmo",
+    "buy": "Zamów raport",
+    "open": "Zobacz",
+    "launch": "Cena na start",
+    "credits": "{n} Venus Point",
+    "orPay": "albo",
+    "pages": "Co dostajesz",
+    "form": {
+      "title": "Twoje dane do raportu",
+      "voice": "Jak mamy się do ciebie zwracać?",
+      "voiceF": "Jak do kobiety",
+      "voiceM": "Jak do mężczyzny",
+      "voiceN": "Neutralnie",
+      "gift": "To prezent",
+      "giftTo": "Dla kogo (imię)",
+      "giftFrom": "Od kogo",
+      "giftMsg": "Dedykacja (opcjonalnie)",
+      "invoice": "Chcę fakturę",
+      "invName": "Nazwa firmy lub imię i nazwisko",
+      "invTax": "NIP",
+      "invAddr": "Adres",
+      "email": "E-mail, na który wyślemy raport",
+      "method": "Jak płacisz",
+      "mTransfer": "Przelew",
+      "mBlik": "BLIK",
+      "mCredits": "Venus Point (aplikacja HOV)",
+      "currency": "Waluta",
+      "consent": "Zgadzam się na natychmiastowe dostarczenie treści cyfrowej i rozumiem, że po jej dostarczeniu tracę prawo do odstąpienia od umowy.",
+      "consentFree": "Rozumiem, że raport ma charakter rozrywkowy i rozwojowy.",
+      "send": "Zamawiam",
+      "sendFree": "Napisz mój raport",
+      "need": "Uzupełnij pole: {f}",
+      "login": "Zaloguj się, aby zamówić",
+      "total": "Do zapłaty",
+      "cancel": "Anuluj"
+    },
+    "err": {
+      "auth": "Zaloguj się.",
+      "consent": "Zaznacz zgodę.",
+      "limit": "Osiągnięto dzienny limit raportów. Spróbuj jutro.",
+      "off": "Ten raport jest teraz wyłączony.",
+      "credits": "Za mało Venus Point.",
+      "email": "Sprawdź adres e-mail.",
+      "net": "Brak połączenia. Spróbuj ponownie.",
+      "generic": "Coś poszło nie tak: {e}"
+    },
+    "st": {
+      "pending": "Czeka na płatność",
+      "paid": "Opłacony, w kolejce",
+      "generating": "Piszemy twój raport",
+      "ready": "Gotowy",
+      "failed": "Nie udało się",
+      "cancelled": "Anulowany",
+      "refunded": "Zwrócony"
+    },
+    "writing": "Piszemy twój raport. To zajmuje zwykle 1–3 minuty, możesz zostawić tę stronę: zapisze się na twoim koncie i przyjdzie e-mailem.",
+    "failed": "Pisanie się nie udało. Spróbuj jeszcze raz: płatność jest zachowana.",
+    "retry": "Spróbuj ponownie",
+    "print": "Zapisz jako PDF",
+    "copy": "Kopiuj tekst",
+    "copied": "Skopiowano",
+    "share": "Udostępnij",
+    "pay": "Zapłać, a raport napiszemy od razu po zaksięgowaniu.",
+    "mine": "Moje raporty",
+    "empty": "Nie masz jeszcze raportów.",
+    "discover": "Zobacz raporty",
+    "back": "Wszystkie raporty",
+    "test": "Zamówienie testowe",
+    "forGift": "Prezent dla: {n}",
+    "review": {
+      "title": "Jak ci się podoba raport?",
+      "body": "Kilka słów (opcjonalnie)",
+      "name": "Podpis (np. Anna z Krakowa)",
+      "send": "Wyślij opinię",
+      "thanks": "Dziękujemy! Opinia pojawi się po sprawdzeniu.",
+      "list": "Opinie o raportach"
+    },
+    "why": {
+      "t": "Jak powstaje raport",
+      "a": "Liczymy",
+      "ab": "Twoje liczby wyliczamy dokładnie metodą Ladiniego i pitagorejską.",
+      "b": "Piszemy",
+      "bb": "Nasza AI pisze tekst tylko z twoich liczb, bez wymyślania.",
+      "c": "Zapisujesz",
+      "cb": "Raport zostaje na twoim koncie i przychodzi e-mailem, gotowy do PDF."
     }
   }
 }

@@ -8,6 +8,7 @@ import { FEATURES_DEFAULT, normalizeFeatures, type Features } from "@/lib/featur
 import { EXTRAS_DEFAULT, normalizeExtras, type ExtrasSettings } from "@/lib/extras";
 import { TAB_SETS, type TabSet } from "@/components/icons/TabIcons";
 import { LAB_DEFAULT, normalizeLab, type LabSettings } from "./lab";
+import { GEN_DEFAULT, normalizeGen, type GenSettings } from "./gen";
 import { normalizeVision, VISION_DEFAULT, type VisionSettings } from "./vision-settings";
 import { AI_DEFAULT, normalizeAi, type AiSettings } from "./ai-settings";
 import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, normalizeMethods, PAYMENT_DEFAULT, type FooterCol, type NavItem, type PaymentMethod } from "./site-structure";
@@ -131,6 +132,8 @@ export type SiteSettings = {
   vision: VisionSettings;
   /** Text AI of the dashboard (Admin › AI › Assistant). */
   ai: AiSettings;
+  /** AI generators: reports the AI writes on demand, free or paid (Admin › AI › Generators). */
+  gen: GenSettings;
   lab: LabSettings;
   /** Cosmic Hold (Admin › Venus Lab): members keep a piece aside for some hours. */
   hold: { enabled: boolean; hours: number; max: number };
@@ -187,6 +190,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   hovApp: HOV_APP_DEFAULT,
   vision: VISION_DEFAULT,
   ai: AI_DEFAULT,
+  gen: GEN_DEFAULT,
   lab: LAB_DEFAULT,
   hold: { enabled: true, hours: 24, max: 1 },
   authProviders: { google: false, facebook: false, apple: false },
@@ -240,6 +244,7 @@ export async function getSettings(): Promise<SiteSettings> {
       hovApp: normalizeHovApp(m.hov_app),
       vision: normalizeVision(m.vision),
       ai: normalizeAi(m.ai),
+      gen: normalizeGen(m.ai_gen),
       lab: normalizeLab(m.lab),
       hold: normalizeHold(m.hold),
       authProviders: normalizeProviders(m.auth_providers),

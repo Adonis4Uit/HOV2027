@@ -58,6 +58,7 @@ export const USER_MENU_DEFAULT: UserMenu = {
     { id: "profile", href: "/account/profile", key: "profile", icon: "venus", visible: true, style: "list" },
     { id: "passports", href: "/account/passports", key: "passports", icon: "calculator", visible: true, style: "list" },
     { id: "readings", href: "/account/readings", key: "readings", icon: "reading", visible: true, style: "list" },
+    { id: "reports", href: "/account/reports", key: "reports", icon: "journal", visible: true, style: "list" },
     { id: "wishlist", href: "/account/wishlist", key: "wishlist", icon: "heart", visible: true, style: "list" },
     { id: "matrix", href: "/matrix", key: "matrix", icon: "matrix", visible: true, style: "list" },
     { id: "salon", href: "/salon", key: "salon", icon: "users", visible: true, style: "list" },

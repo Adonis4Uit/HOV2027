@@ -32,6 +32,7 @@ const PAGES: Row[] = [
   { path: "/tarot", name: W("Stół tarota", "Tarot table", "Tavolo dei tarocchi"), group: "sky", icon: "tarot", section: "tarot", texts: "Tarot", admin: [["/admin/oracle", W("Talie i karty", "Decks and cards", "Mazzi e carte")]] },
   { path: "/today", name: W("Co dziś założyć", "What to wear today", "Cosa indossare oggi"), group: "sky", icon: "star", texts: "Lab" },
   { path: "/readings", name: W("Płatne odczyty", "Paid readings", "Letture a pagamento"), group: "sky", icon: "reading", section: "readings", texts: "Readings", admin: [["/admin/readings", W("Zamówione odczyty", "Ordered readings", "Letture ordinate")], ["/admin/settings", W("Ceny", "Prices", "Prezzi")]] },
+  { path: "/reports", name: W("Raporty AI", "AI reports", "Report IA"), group: "sky", icon: "journal", section: "reports", texts: "Reports", admin: [["/admin/ai?tab=gen", W("Generatory i zamówienia", "Generators and orders", "Generatori e ordini")]] },
   { path: "/shop", name: W("Butik", "Boutique", "Boutique"), group: "shop", icon: "shop", shop: true, texts: "Shop", admin: [["/admin/products", W("Rzeczy", "Pieces", "Capi")], ["/admin/categories", W("Kategorie", "Categories", "Categorie")], ["/admin/discounts", W("Rabaty", "Discounts", "Sconti")]] },
   { path: "/drops", name: W("Dropy", "Drops", "Drop"), group: "shop", icon: "drops", section: "drops", shop: true, texts: "Drops" },
   { path: "/shop/sold", name: W("Archiwum sprzedanych", "Sold archive", "Archivio venduti"), group: "shop", icon: "shop", shop: true },

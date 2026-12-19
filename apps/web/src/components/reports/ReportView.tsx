@@ -1,0 +1,111 @@
+"use client";
+/**
+ * One report of the member (gen_orders row): follows the writing (the page reads the row again every few seconds),
+ * shows the text with its "## " headings, saves it as PDF, copies or shares it, and asks for a review when ready.
+ */
+import { useLocale, useTranslations } from "next-intl";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Icon } from "@/components/icons/Icon";
+import { cn } from "@/lib/cn";
+import type { GenOrder } from "@/lib/gen";
+import { genGet, genStart, printReport } from "@/lib/gen-client";
+import { supabaseBrowser } from "@/lib/supabase/client";
+
+export function ReportBody({ text, app = false }: { text: string; app?: boolean }) {
+  return (
+    <div className={cn("space-y-3 text-[15.5px] leading-[1.75]", app ? "text-[color:var(--app-ink)]/85" : "text-ink/85")}>
+      {text.split(/\n{2,}|\n(?=## )/).map((p, i) => {
+        const s = p.trim();
+        if (!s) return null;
+        if (s.startsWith("## ")) return <h2 key={i} className={cn("pt-5 font-display text-2xl leading-tight", app ? "text-[color:var(--app-ink)]" : "text-ink")}>{s.slice(3)}</h2>;
+        return <p key={i} className="whitespace-pre-line">{s}</p>;
+      })}
+    </div>
+  );
+}
+
+export function ReportView({ id, initial, app = false, kicker }: { id: string; initial: GenOrder | null; app?: boolean; kicker: string }) {
+  const t = useTranslations("Reports");
+  const locale = useLocale();
+  const [o, setO] = useState<GenOrder | null>(initial);
+  const [copied, setCopied] = useState(false);
+  const started = useRef(false);
+  const load = useCallback(async () => setO(await genGet(id)), [id]);
+
+  useEffect(() => {
+    if (!o) return;
+    if (o.status === "paid" && !started.current) {
+      started.current = true;
+      void genStart(id).then(load);
+    }
+    if (o.status === "paid" || o.status === "generating") {
+      const tm = window.setTimeout(() => void load(), 4000);
+      return () => window.clearTimeout(tm);
+    }
+  }, [o, id, load]);
+
+  const ink = app ? "text-[color:var(--app-ink)]" : "text-ink";
+  const mute = app ? "text-[color:var(--app-ink)]/60" : "text-muted";
+  const btn = app ? "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/15 px-4 text-[11px] tracking-[0.16em] uppercase" : "inline-flex min-h-11 items-center justify-center gap-2 border border-hairline px-4 text-[11px] tracking-[0.18em] uppercase hover:border-ink";
+  if (!o) return <p className={mute}>…</p>;
+  const name = String(o.gift?.to || "");
+  return (
+    <article className="space-y-6">
+      <header className={cn("rounded-2xl p-6 sm:p-8", app ? "border border-[color:var(--app-gold)]/35 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.4),rgb(var(--app-deep)/.8))]" : "border border-hairline bg-[linear-gradient(160deg,#fbf6ee,#f3e8f3)] dark:bg-[linear-gradient(160deg,#1c1424,#120d1a)]")}>
+        <p className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase">{kicker} · #{o.number}{o.is_test ? ` · ${t("test")}` : ""}</p>
+        <h1 className={cn("mt-2 font-display text-[clamp(1.8rem,4.5vw,2.8rem)] leading-[1.05]", ink)}>{o.title || kicker}</h1>
+        {name && <p className={cn("mt-2 text-sm", mute)}><Icon name="gift" className="mr-1 inline h-4 w-4 text-[#C6A15B]" />{t("forGift", { n: name })}</p>}
+        <p className={cn("mt-3 inline-flex rounded-full px-3 py-1 text-[11px] tracking-[0.14em] uppercase", o.status === "ready" ? "bg-[#C6A15B]/20 text-[#8A6A33] dark:text-[#e6c98c]" : "bg-current/10", app && "text-[color:var(--app-ink)]")}>{t(`st.${o.status}` as "st.ready")}</p>
+      </header>
+
+      {(o.status === "paid" || o.status === "generating") && (
+        <div className="space-y-3">
+          <div className="h-1.5 overflow-hidden rounded-full bg-current/10"><div className="h-full w-1/3 animate-[hov-deep_1.6s_ease-in-out_infinite] rounded-full bg-[#C6A15B]" /></div>
+          <p className={cn("text-sm leading-relaxed", mute)}>{t("writing")}</p>
+        </div>
+      )}
+      {o.status === "failed" && (
+        <div className="space-y-3">
+          <p className={cn("text-sm", ink)}>{t("failed")}</p>
+          <button type="button" className={btn} onClick={async () => { await genStart(id); started.current = true; void load(); }}><Icon name="arrow" className="h-4 w-4" />{t("retry")}</button>
+        </div>
+      )}
+      {o.status === "pending" && <p className={cn("text-sm", mute)}>{t("pay")}</p>}
+
+      {o.status === "ready" && o.body && (
+        <>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className={btn} onClick={() => printReport(o.title || kicker, o.body!, kicker, new Date(o.ready_at ?? o.created_at).toLocaleDateString(locale))}><Icon name="upload" className="h-4 w-4 rotate-180" />{t("print")}</button>
+            <button type="button" className={btn} onClick={async () => { await navigator.clipboard.writeText(`${o.title}\n\n${o.body}`); setCopied(true); window.setTimeout(() => setCopied(false), 1800); }}><Icon name="check" className="h-4 w-4" />{copied ? t("copied") : t("copy")}</button>
+            {typeof navigator !== "undefined" && "share" in navigator && <button type="button" className={btn} onClick={() => void navigator.share({ title: o.title ?? "", text: o.body!.slice(0, 600) }).catch(() => {})}><Icon name="social" className="h-4 w-4" />{t("share")}</button>}
+          </div>
+          <ReportBody text={o.body} app={app} />
+          <Review id={o.id} app={app} />
+        </>
+      )}
+    </article>
+  );
+}
+
+function Review({ id, app }: { id: string; app: boolean }) {
+  const t = useTranslations("Reports.review");
+  const [stars, setStars] = useState(5);
+  const [body, setBody] = useState("");
+  const [name, setName] = useState("");
+  const [done, setDone] = useState(false);
+  const field = app ? "w-full rounded-xl border border-white/15 bg-black/25 px-3 py-2.5 text-sm" : "w-full border border-hairline bg-bg px-3 py-2.5 text-sm";
+  if (done) return <p className="rounded-xl border border-[#C6A15B]/40 p-4 text-sm">{t("thanks")}</p>;
+  return (
+    <section className={cn("mt-10 space-y-3 rounded-2xl p-5", app ? "border border-white/10" : "border border-hairline")}>
+      <p className="font-display text-xl">{t("title")}</p>
+      <div className="flex gap-1" role="radiogroup">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <button key={n} type="button" aria-label={`${n}`} onClick={() => setStars(n)} className="flex h-10 w-10 items-center justify-center"><Icon name="star" className={cn("h-6 w-6", n <= stars ? "text-[#C6A15B]" : "opacity-25")} /></button>
+        ))}
+      </div>
+      <textarea rows={3} placeholder={t("body")} value={body} onChange={(e) => setBody(e.target.value.slice(0, 1500))} className={field} />
+      <input placeholder={t("name")} value={name} onChange={(e) => setName(e.target.value.slice(0, 60))} className={field} />
+      <button type="button" onClick={async () => { const { error } = await supabaseBrowser().rpc("gen_review", { p_order: id, p_stars: stars, p_body: body, p_name: name }); if (!error) setDone(true); }} className={app ? "inline-flex min-h-11 items-center rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-5 text-[11px] tracking-[0.18em] text-[#1A0410] uppercase" : "inline-flex min-h-11 items-center bg-ink px-5 text-[11px] tracking-[0.2em] text-bg uppercase hover:bg-plum"}>{t("send")}</button>
+    </section>
+  );
+}
