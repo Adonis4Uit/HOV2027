@@ -211,6 +211,10 @@ html:not(.js) .hov-draw { stroke-dashoffset: 0; }
 [data-hscroll][data-at-start] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent 100%); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent 100%); }
 [data-hscroll][data-at-end] { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px); mask-image: linear-gradient(to right, transparent 0, #000 28px); }
 [data-hscroll][data-at-start][data-at-end] { -webkit-mask-image: none; mask-image: none; }
+html[data-hfade-off] [data-hscroll] { -webkit-mask-image: none !important; mask-image: none !important; }
+/* A sideways strip: no scrollbar, smooth on touch, stays inside its box. */
+.hov-scroll-x { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-padding-inline: 12px; }
+.hov-scroll-x::-webkit-scrollbar { display: none; }
 @keyframes hov-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
 @keyframes hov-sheet-up { from { transform: translateY(100%); } }
 /* Floating dock: above the phone bottom bar when there is one. */

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { ScrollHintsCore } from "@/components/layout/ScrollHints";
 import { redirect } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
 import { ACCESS } from "@/lib/admin-i18n";
@@ -22,6 +23,7 @@ export default async function AdminLayout({ children, params }: { children: Reac
   return (
     <AdminShell notices={(await getSettings()).notices} sections={sections} d={{ nav: d.nav, roles: d.roles, brand: d.brand, backToSite: d.backToSite }} lang={lang} user={{ name: profile?.full_name ?? user.email ?? "", role: (profile as { super?: boolean } | null)?.super ? "super" : role }}>
       {children}
+      <ScrollHintsCore peek={false} />
     </AdminShell>
   );
 }

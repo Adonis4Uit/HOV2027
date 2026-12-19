@@ -1,5 +1,7 @@
 "use client";
+import { useLocale } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { useFeature } from "@/components/ui/SiteUi";
 import { usePathname } from "@/i18n/navigation";
 
 /**
@@ -10,12 +12,23 @@ import { usePathname } from "@/i18n/navigation";
  */
 const GRABBED = new WeakSet<HTMLElement>();
 
+type Opts = { fades?: boolean; peek?: boolean; swipe?: boolean; arrows?: boolean };
+/** Site and HOV APP: the switches come from Admin › Features (group «Site»). */
 export function ScrollHints() {
+  const o = { fades: useFeature("scrollFades"), peek: useFeature("scrollPeek"), swipe: useFeature("scrollSwipe"), arrows: useFeature("scrollArrows") };
+  return <ScrollHintsCore {...o} />;
+}
+/** Admin (no site context): everything on. */
+export function ScrollHintsCore({ fades = true, peek = true, swipe = true, arrows = true }: Opts) {
   const path = usePathname();
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-hfade-off", !fades);
+  }, [fades]);
   useEffect(() => {
     const seen = new WeakSet<Element>();
     const tracked = new Set<HTMLElement>();
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const coarse = matchMedia("(pointer: coarse)").matches;
     const mark = (el: HTMLElement) => {
       const start = el.scrollLeft <= 4;
       const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
@@ -26,9 +39,11 @@ export function ScrollHints() {
       (entries) => {
         for (const e of entries) {
           const el = e.target as HTMLElement;
-          if (!e.isIntersecting || seen.has(el) || reduce) continue;
+          if (!e.isIntersecting || seen.has(el)) continue;
           seen.add(el);
           if (el.scrollLeft > 4) continue;
+          if (swipe && coarse && !el.hasAttribute("data-at-end")) window.dispatchEvent(new CustomEvent("hov:strip", { detail: el }));
+          if (reduce || !peek) continue;
           // The peek: a little slide to the right, then back.
           setTimeout(() => {
             el.scrollTo({ left: Math.min(72, el.scrollWidth - el.clientWidth), behavior: "smooth" });
@@ -81,7 +96,7 @@ export function ScrollHints() {
       el.addEventListener("dragstart", (e) => moved && e.preventDefault());
     };
     const scan = () => {
-      document.querySelectorAll<HTMLElement>("main *, nav *").forEach((el) => {
+      document.querySelectorAll<HTMLElement>("main *, nav *, [role=dialog] *, [data-scroll-root] *, .hov-scroll-x").forEach((el) => {
         if (tracked.has(el) || el.closest("[data-no-hint]")) return;
         const ox = getComputedStyle(el).overflowX;
         if ((ox !== "auto" && ox !== "scroll") || el.scrollWidth <= el.clientWidth + 8 || el.clientHeight < 24) return;
@@ -107,17 +122,62 @@ export function ScrollHints() {
     };
     const t1 = setTimeout(scan, 400);
     const t2 = setTimeout(scan, 2000);
-    const onResize = () => tracked.forEach(mark);
+    // New strips (tabs, sheets, lists loaded later) are picked up too.
+    let deb: number | undefined;
+    const mo = new MutationObserver(() => { window.clearTimeout(deb); deb = window.setTimeout(scan, 450); });
+    mo.observe(document.body, { childList: true, subtree: true });
+    const onResize = () => { tracked.forEach(mark); scan(); };
     window.addEventListener("resize", onResize);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
+      window.clearTimeout(deb);
+      mo.disconnect();
       window.removeEventListener("resize", onResize);
       io.disconnect();
       tracked.forEach((el) => el.removeAttribute("data-hscroll"));
     };
-  }, [path]);
-  return <StripArrows path={path} />;
+  }, [path, peek, swipe]);
+  return (
+    <>
+      {arrows && <StripArrows path={path} />}
+      {swipe && <SwipeTag path={path} />}
+    </>
+  );
+}
+
+/** Phones: the first time a strip shows, a small «swipe» label with a moving arrow sits on its right edge, then goes. */
+function SwipeTag({ path }: { path: string }) {
+  const l = useLocale();
+  const word = l === "pl" ? "Przesuń" : l === "it" ? "Scorri" : "Swipe";
+  const [tag, setTag] = useState<{ el: HTMLElement; r: DOMRect } | null>(null);
+  const shown = useRef(0);
+  useEffect(() => {
+    let t: number | undefined;
+    const on = (e: Event) => {
+      const el = (e as CustomEvent<HTMLElement>).detail;
+      if (!el || shown.current >= 3 || el.clientHeight < 28) return;
+      shown.current++;
+      setTag({ el, r: el.getBoundingClientRect() });
+      const off = () => setTag((x) => (x?.el === el ? null : x));
+      el.addEventListener("scroll", off, { once: true, passive: true });
+      window.clearTimeout(t);
+      t = window.setTimeout(off, 2800);
+    };
+    const away = () => setTag(null);
+    window.addEventListener("hov:strip", on);
+    window.addEventListener("scroll", away, { passive: true });
+    return () => { window.removeEventListener("hov:strip", on); window.removeEventListener("scroll", away); window.clearTimeout(t); };
+  }, []);
+  useEffect(() => { shown.current = 0; setTag(null); }, [path]);
+  if (!tag) return null;
+  const top = tag.r.top + tag.r.height / 2 - 15;
+  return (
+    <span aria-hidden className="pointer-events-none fixed z-[46] flex h-[30px] animate-[hov-fade-in_.3s_both] items-center gap-1.5 rounded-full bg-ink/85 px-3 text-[11px] font-medium tracking-[0.08em] whitespace-nowrap text-bg shadow-[0_8px_24px_-10px_rgba(0,0,0,.5)] backdrop-blur" style={{ top, right: Math.max(10, window.innerWidth - tag.r.right + 10) }}>
+      {word}
+      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 animate-[hov-nudge_1s_ease-in-out_infinite]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    </span>
+  );
 }
 
 /**
