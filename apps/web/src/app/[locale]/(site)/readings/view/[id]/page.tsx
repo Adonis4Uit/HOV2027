@@ -8,6 +8,7 @@ import { PaymentInstructions } from "@/components/account/PaymentInstructions";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { PrintButton } from "@/components/readings/PrintButton";
 import { PagePdfButton } from "@/components/ui/PagePdfButton";
+import { ReportBody } from "@/components/reports/ReportView";
 import { Link, redirect } from "@/i18n/navigation";
 import { cityById } from "@/lib/cities";
 import { getSiteImages, ph } from "@/lib/site-media";
@@ -91,6 +92,12 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
         <section className="mx-auto mt-14 max-w-2xl border-l-2 border-gold pl-6">
           <p className="text-[10px] tracking-[0.28em] text-gold uppercase">{t("note")}</p>
           <p className="mt-4 font-display text-xl leading-relaxed whitespace-pre-line italic">{r.astrologer_note}</p>
+        </section>
+      )}
+
+      {(r as { body?: string | null }).body && (
+        <section className="mx-auto mt-14 max-w-2xl">
+          <ReportBody text={(r as { body: string }).body} />
         </section>
       )}
 

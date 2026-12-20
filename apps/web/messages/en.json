@@ -49,7 +49,7 @@
     "zine": "Zine",
     "help": "Help",
     "installLead": "Web app: opens with one tap, full screen.",
-    "reports": "AI reports",
+    "reports": "HOV reports",
     "calculators": "Calculators",
     "energies": "Energies 1–22",
     "numbers": "Number meanings",
@@ -250,7 +250,7 @@
     "hovapp": "Venus app",
     "zine": "Zine",
     "help": "Help",
-    "reports": "AI reports",
+    "reports": "HOV reports",
     "calculators": "Calculators",
     "energies": "Energies 1–22",
     "numbers": "Number meanings"
@@ -6399,7 +6399,7 @@
           "s": "Gift and card of the year"
         },
         "reports": {
-          "t": "AI reports",
+          "t": "HOV reports",
           "s": "Matrix, numbers, year, love: reports written for you."
         }
       }
@@ -7391,7 +7391,7 @@
         "s": "Card of the day and spreads with a reading."
       },
       "reports": {
-        "t": "AI reports",
+        "t": "HOV reports",
         "s": "Full reports written for you, ready at once."
       },
       "couple": {
@@ -7503,7 +7503,7 @@
       "kind": "What it is about",
       "kinds": {
         "shop": "Pieces from the shop",
-        "report": "AI report",
+        "report": "HOV report",
         "reading": "Reading",
         "app": "HOV APP",
         "other": "Other"

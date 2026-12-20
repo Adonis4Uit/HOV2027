@@ -12,6 +12,8 @@ import { genGet, genStart, printReport } from "@/lib/gen-client";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { cleanReport } from "@/lib/gen-text";
 import { downloadPdf, downloadText } from "@/lib/pdf/download";
+import { jpegBytes, reportVisuals } from "@/lib/report-visuals";
+import { ReportHero } from "./ReportHero";
 
 export function ReportBody({ text, app = false }: { text: string; app?: boolean }) {
   return (
@@ -20,18 +22,42 @@ export function ReportBody({ text, app = false }: { text: string; app?: boolean 
         const s = p.trim();
         if (!s) return null;
         if (s.startsWith("## ")) return <h2 key={i} className={cn("pt-5 font-display text-2xl leading-tight", app ? "text-[color:var(--app-ink)]" : "text-ink")}>{s.slice(3)}</h2>;
+        const im = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(s);
+        // eslint-disable-next-line @next/next/no-img-element
+        if (im) return <figure key={i} className="my-6"><img src={im[2]} alt={im[1]} className="mx-auto max-h-[480px] rounded-xl object-contain" />{im[1] && <figcaption className="mt-2 text-center text-xs opacity-60">{im[1]}</figcaption>}</figure>;
         return <p key={i} className="whitespace-pre-line">{s}</p>;
       })}
     </div>
   );
 }
 
-export function ReportView({ id, initial, app = false, kicker, aiLabel = true }: { id: string; initial: GenOrder | null; app?: boolean; kicker: string; aiLabel?: boolean }) {
+/** The report as PDF: the cover (banner, facts, cards) and the text with its pictures, in the house engine. */
+export async function reportPdf(o: GenOrder, kicker: string, locale: string, banner?: string | null, signs?: Record<string, string>) {
+  const v = reportVisuals(o, locale, signs, kicker);
+  const body = cleanReport(o.body ?? "");
+  const pics = [...body.matchAll(/^!\[[^\]]*\]\(([^)\s]+)\)$/gm)].map((m) => m[1]!);
+  const [bn, cards, imgs] = await Promise.all([
+    v.banner && banner ? jpegBytes(banner, 1800) : Promise.resolve(null),
+    Promise.all(v.cards.map(async (c) => ({ img: await jpegBytes(c.img, 600), label: c.title }))),
+    Promise.all([...pics, ...v.images.map((i) => i.url)].map(async (u) => [u, await jpegBytes(u, 1400)] as const)),
+  ]);
+  const images = Object.fromEntries(imgs.filter((x) => x[1]).map(([u, b]) => [u, b!]));
+  const extra = v.images.map((i) => `![${i.caption ?? ""}](${i.url})`).join("\n\n");
+  await downloadPdf({
+    title: o.title || kicker, kicker: `House of Venus · ${kicker}`, subtitle: new Date(o.ready_at ?? o.created_at).toLocaleDateString(locale), lang: o.lang, footer: "House of Venus · houseofvenus.pl", file: `house-of-venus-${o.number}`,
+    body: [extra, body].filter(Boolean).join("\n\n"),
+    hero: { banner: v.banner ? bn : null, facts: v.facts.map((f) => [f.label, f.value] as [string, string]), cards: cards.filter((c) => c.img).map((c) => ({ img: c.img!, label: c.label })) },
+    images,
+  });
+}
+
+export function ReportView({ id, initial, app = false, kicker, aiLabel = true, banner, signs }: { id: string; initial: GenOrder | null; app?: boolean; kicker: string; aiLabel?: boolean; banner?: string | null; signs?: Record<string, string> }) {
   const t = useTranslations("Reports");
   const tl = useTranslations("Legal");
   const locale = useLocale();
   const [o, setO] = useState<GenOrder | null>(initial);
   const [copied, setCopied] = useState(false);
+  const [pdfBusy, setPdfBusy] = useState(false);
   const started = useRef(false);
   const [missing, setMissing] = useState(false);
   const load = useCallback(async () => {
@@ -113,13 +139,19 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true }:
       {o.status === "ready" && o.body && (
         <>
           <div className="flex flex-wrap gap-2">
-            <button type="button" className={btn} onClick={() => void downloadPdf({ title: o.title || kicker, kicker: `House of Venus · ${kicker}`, subtitle: new Date(o.ready_at ?? o.created_at).toLocaleDateString(locale), body: cleanReport(o.body!), lang: o.lang, footer: "House of Venus · houseofvenus.pl", file: `house-of-venus-${o.number}` })}><Icon name="upload" className="h-4 w-4 rotate-180" />{t("pdf")}</button>
+            <button type="button" className={btn} disabled={pdfBusy} onClick={async () => { setPdfBusy(true); try { await reportPdf(o, kicker, locale, banner, signs); } finally { setPdfBusy(false); } }}><Icon name="upload" className="h-4 w-4 rotate-180" />{pdfBusy ? "…" : t("pdf")}</button>
             <button type="button" className={btn} onClick={() => printReport(o.title || kicker, cleanReport(o.body!), kicker, new Date(o.ready_at ?? o.created_at).toLocaleDateString(locale))}><Icon name="journal" className="h-4 w-4" />{t("print")}</button>
             <button type="button" className={btn} onClick={() => downloadText(`${o.title ?? kicker}\n\n${cleanReport(o.body!)}`, `house-of-venus-${o.number}`)}><Icon name="journal" className="h-4 w-4" />TXT</button>
             <button type="button" className={btn} onClick={async () => { await navigator.clipboard.writeText(`${o.title}\n\n${o.body}`); setCopied(true); window.setTimeout(() => setCopied(false), 1800); }}><Icon name="check" className="h-4 w-4" />{copied ? t("copied") : t("copy")}</button>
             {typeof navigator !== "undefined" && "share" in navigator && <button type="button" className={btn} onClick={() => void navigator.share({ title: o.title ?? "", text: o.body!.slice(0, 600) }).catch(() => {})}><Icon name="social" className="h-4 w-4" />{t("share")}</button>}
           </div>
           {aiLabel && <p className={cn("mb-5 flex items-start gap-2 rounded-xl border px-3 py-2.5 text-[12px] leading-snug", app ? "border-[color:var(--app-ink)]/15 text-[color:var(--app-ink)]/70" : "border-hairline text-muted")}><Icon name="star" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />{tl("aiLong")}</p>}
+          {(() => { const v = reportVisuals(o, locale, signs, kicker); return (
+            <>
+              <ReportHero banner={v.banner ? (banner ?? "") : null} kicker={kicker} facts={v.facts} cards={v.cards} app={app} />
+              {v.images.length > 0 && <div className="grid gap-3 sm:grid-cols-2">{v.images.map((im) => <figure key={im.url}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={im.url} alt={im.caption ?? ""} className="w-full rounded-xl object-cover" />{im.caption && <figcaption className="mt-1 text-center text-xs opacity-60">{im.caption}</figcaption>}</figure>)}</div>}
+            </>
+          ); })()}
           <ReportBody text={o.body} app={app} />
           <Review id={o.id} app={app} />
         </>

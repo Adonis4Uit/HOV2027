@@ -147,7 +147,7 @@ export const LEGAL_DEFAULT: LegalSettings = {
       t("Odczyty w fazie testów", "Readings are in a test phase", "Le letture sono in fase di prova"),
       t("Płatne odczyty nie są jeszcze w sprzedaży: możesz zobaczyć, jak działają, ale zamówienia nie są realizowane ani obciążane.", "Paid readings are not on sale yet: you can see how they work, but orders are not fulfilled or charged.", "Le letture a pagamento non sono ancora in vendita: puoi vedere come funzionano, ma gli ordini non vengono evasi né addebitati.")),
     reports: notice(false,
-      t("Raporty AI w fazie testów", "AI reports are in a test phase", "I report IA sono in fase di prova"),
+      t("Raporty HOV w fazie testów", "HOV reports are in a test phase", "I report di HOV sono in fase di prova"),
       t("Raporty są w trakcie testów: zamówienia nie są jeszcze obciążane.", "Reports are being tested: orders are not charged yet.", "I report sono in prova: gli ordini non vengono ancora addebitati.")),
     app: notice(false,
       t("HOV APP w fazie testów", "HOV APP is in a test phase", "HOV APP è in fase di prova"),

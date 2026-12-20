@@ -17,6 +17,7 @@ import { GEN_DEFAULT, GEN_STATUS, gl, type GenField, type GenOrder, type GenProd
 import { genChain, genStart, genTest } from "@/lib/gen-client";
 import { DefOpt, GenPolicyEditor, HX, ModelList, ModelPicker, optimizedModels } from "./GenPolicyEditor";
 import { GenProblems, OrderDetail, StatusPill, stale, type Recovery } from "./GenProblems";
+import { ReportPreview } from "./ReportPreview";
 import { useLocale as useLc } from "next-intl";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useToast } from "./Toaster";
@@ -45,7 +46,7 @@ function L3({ v, set, area, lang }: { v: GL; set: (v: GL) => void; area?: boolea
   return area ? <textarea rows={4} className={textareaClass} value={val} onChange={(e) => set({ ...v, [lang]: e.target.value })} /> : <input className={inputClass} value={val} onChange={(e) => set({ ...v, [lang]: e.target.value })} />;
 }
 
-export function GenManager({ initial }: { initial: GenSettings }) {
+export function GenManager({ initial, banner }: { initial: GenSettings; banner?: string }) {
   const lc = useLocale();
   const locale = (["pl", "en", "it"].includes(lc) ? lc : "en") as Lang;
   const t = TX[locale];
@@ -135,7 +136,7 @@ export function GenManager({ initial }: { initial: GenSettings }) {
           <div className="sticky bottom-3 z-10 mt-6 flex justify-end"><button type="button" disabled={pending} onClick={() => save()} className={cn(btnPrimary, "shadow-lg")}>{t.save}</button></div>
         </Card>
       )}
-      {tab === "orders" && <Orders g={g} t={t} />}
+      {tab === "orders" && <Orders g={g} t={t} banner={banner} />}
       {tab === "reviews" && <Reviews g={g} t={t} />}
       {tab === "stats" && <Stats g={g} t={t} />}
       {tab === "test" && p && <TestRun k={sel} p={p} t={t} keys={keys} setSel={setSel} />}
@@ -235,11 +236,13 @@ function Chain({ models, set, t, initial }: { models: string[]; set: (m: string[
   );
 }
 
-function Orders({ g, t }: { g: GenSettings; t: T }) {
+function Orders({ g, t, banner }: { g: GenSettings; t: T; banner?: string }) {
   const [rows, setRows] = useState<GenOrder[]>([]);
   const [st, setSt] = useState("");
   const [open, setOpen] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
+  const [pv, setPv] = useState<GenOrder | null>(null);
+  const lcO = useLc();
   const load = async () => { let q = supabaseBrowser().from("gen_orders").select("*").order("created_at", { ascending: false }).limit(150); if (st) q = q.eq("status", st); const { data } = await q; setRows((data as GenOrder[] | null) ?? []); };
   useEffect(() => { void load(); const id = window.setInterval(() => void load(), 10000); return () => window.clearInterval(id); }, [st]); // eslint-disable-line react-hooks/exhaustive-deps
   const set = async (id: string, s: string) => { await supabaseBrowser().rpc("gen_set_status", { p_id: id, p_status: s }); void load(); };
@@ -263,6 +266,7 @@ function Orders({ g, t }: { g: GenSettings; t: T }) {
               {r.status === "pending" && <button type="button" className={btnGhost} onClick={async () => { await set(r.id, "paid"); await genStart(r.id); void load(); }}>{t.markPaid}</button>}
               {(["ready", "failed", "paid", "retry", "cancelled"].includes(r.status) || stale(r)) && <button type="button" className={btnGhost} onClick={async () => { await genStart(r.id, true); void load(); }}>{t.again}</button>}
               <button type="button" className={cn(btnGhost, (stale(r) || r.status === "failed" || r.status === "retry") && "border-red-400/60 text-red-700 dark:text-red-300")} onClick={() => setInfo(info === r.id ? null : r.id)}>ⓘ Info</button>
+              {r.body && <button type="button" className={cn(btnGhost, "border-[#B08D57]/60")} onClick={() => setPv(r)}>{({ it: "Anteprima e modifica", en: "Preview and edit", pl: "Podgląd i edycja" } as Record<string, string>)[lcO] ?? "Preview"}{r.edited_at ? " ✎" : ""}</button>}
               {r.body && <button type="button" className={btnGhost} onClick={() => setOpen(open === r.id ? null : r.id)}>{t.open}</button>}
               {r.status !== "cancelled" && r.status !== "refunded" && <button type="button" className={btnGhost} onClick={() => void set(r.id, "cancelled")}>{t.cancel}</button>}
               {r.status !== "refunded" && r.status !== "pending" && <button type="button" className={btnDanger} onClick={() => confirm(t.sure) && void set(r.id, "refunded")}>{t.refund}</button>}
@@ -272,6 +276,7 @@ function Orders({ g, t }: { g: GenSettings; t: T }) {
           </li>
         ))}
       </ul>
+      {pv && <ReportPreview o={pv} g={g} banner={banner} onClose={() => setPv(null)} onSaved={() => void load()} />}
     </Card>
   );
 }

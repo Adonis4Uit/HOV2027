@@ -203,12 +203,14 @@ export async function saveOrderNotes(id: string, notes: string): Promise<Result>
 }
 
 // Readings ---------------------------------------------------------------------------
-export async function updateReading(id: string, patch: { status?: string; astrologer_note?: string }): Promise<Result> {
+export async function updateReading(id: string, patch: { status?: string; astrologer_note?: string; body?: string }): Promise<Result> {
   const g = await guard("readings");
   if (!g.ok) return { ok: false, error: "forbidden" };
   const row: Record<string, string> = {};
   if (patch.status && ["pending", "paid", "cancelled", "refunded"].includes(patch.status)) row.status = patch.status;
   if (patch.astrologer_note !== undefined) row.astrologer_note = str(patch.astrologer_note, 8000);
+  // The reading written by hand (Admin › Readings › Write the reading), Markdown of the house.
+  if (patch.body !== undefined) { row.body = String(patch.body ?? "").slice(0, 200000); row.body_at = new Date().toISOString(); }
   const { error } = await g.supabase.from("readings").update(row).eq("id", id);
   if (error) return { ok: false, error: error.message };
   revalidatePath("/[locale]/admin/readings", "page");

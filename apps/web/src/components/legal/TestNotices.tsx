@@ -13,7 +13,7 @@ const AREAS: [NoticeArea, RegExp][] = [
 ];
 
 /**
- * «This is a test phase» notices for the shop, the readings, the AI reports and the HOV APP: a clear ribbon at
+ * «This is a test phase» notices for the shop, the readings, the HOV reports and the HOV APP: a clear ribbon at
  * the top of those pages (or a card), switched on and written in Admin › Legal & cookies. Closing hides it for the
  * visit only, so nobody can miss it on a later visit.
  */

@@ -272,7 +272,7 @@ async function run(o: Order, p: Product, ai: Awaited<ReturnType<typeof cfg>>["ai
   const r = await write(p, o.product, o, o.user_id ? `u:${o.user_id}` : "gen", o.user_id, ai, opt.only, gen.policy, { id: o.id, from: opt.only ? 0 : o.chain_pos, deadline }) as WriteOut;
   const now = new Date().toISOString();
   if (r.ok) {
-    await db.from("gen_orders").update({ status: "ready", title, body: r.text, model: r.model, error: null, ready_at: now, updated_at: now, next_at: null, cur_model: null, chain_pos: 0, refund_due: false, resolved_at: o.alerted_at || o.warned_at ? now : null }).eq("id", o.id);
+    await db.from("gen_orders").update({ status: "ready", title, body: r.text, model: r.model, error: null, ready_at: now, updated_at: now, next_at: null, cur_model: null, chain_pos: 0, refund_due: false, body_ai: null, edited_at: null, resolved_at: o.alerted_at || o.warned_at ? now : null }).eq("id", o.id);
     await ev(o.id, jkind, "ok", "ready", { model: r.model, msg: "saved, buyer told" });
     if (p.email !== false) await tellUser(o, "ready", title).catch(() => {});
     return;

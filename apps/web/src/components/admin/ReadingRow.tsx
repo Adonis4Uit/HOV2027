@@ -7,9 +7,12 @@ import { StatusBadge } from "@/components/account/ui";
 import { useRouter } from "@/i18n/navigation";
 import { resendMail, updateReading } from "@/lib/actions/admin";
 import { btnGhost, btnPrimary, textareaClass } from "./ui";
+import { ReportEditor } from "./ReportEditor";
 
-export function ReadingRow({ r, d }: { r: { test?: boolean; id: string; number: number; kind: string; status: string; price: string; email: string; name: string; subject: string; date: string; note: string }; d: { kinds: Record<string, string>; status: Record<string, string>; markPaid: string; markCancelled: string; note: string; save: string; saved: string } }) {
+export function ReadingRow({ r, d }: { r: { test?: boolean; id: string; number: number; kind: string; status: string; price: string; email: string; name: string; subject: string; date: string; note: string; body?: string; lang?: string }; d: { kinds: Record<string, string>; status: Record<string, string>; markPaid: string; markCancelled: string; note: string; save: string; saved: string } }) {
   const [note, setNote] = useState(r.note);
+  const [body, setBody] = useState(r.body ?? "");
+  const [desk, setDesk] = useState(false);
   const [open, setOpen] = useState(false);
   const [msg, setMsg] = useState("");
   const [mailed, setMailed] = useState<string | null>(null);
@@ -17,13 +20,13 @@ export function ReadingRow({ r, d }: { r: { test?: boolean; id: string; number: 
   const toast = useToast();
   const loc = useLocale();
   const L = ({
-    it: { mail: r.status === "paid" ? "Rimanda l'email “lettura pronta”" : "Rimanda l'email di conferma ordine", mailHint: "Invia di nuovo al cliente l'email di questa lettura", note: "Nota per il cliente", sent: "Email inviata a", at: "alle" },
-    en: { mail: r.status === "paid" ? "Send the “reading ready” e-mail again" : "Send the order e-mail again", mailHint: "Send the client this reading's e-mail again", note: "Note for the client", sent: "E-mail sent to", at: "at" },
-    pl: { mail: r.status === "paid" ? "Wyślij ponownie e-mail „odczyt gotowy”" : "Wyślij ponownie e-mail zamówienia", mailHint: "Wyślij klientowi ponownie e-mail tego odczytu", note: "Notatka dla klienta", sent: "E-mail wysłany do", at: "o" },
+    it: { write: "Scrivi la lettura", writeT: "La lettura scritta da te (con aiuto IA, immagini, titoli): il cliente la legge nella sua pagina e nel PDF.", view: "Apri come la vede il cliente", close: "Chiudi", mail: r.status === "paid" ? "Rimanda l'email “lettura pronta”" : "Rimanda l'email di conferma ordine", mailHint: "Invia di nuovo al cliente l'email di questa lettura", note: "Nota per il cliente", sent: "Email inviata a", at: "alle" },
+    en: { write: "Write the reading", writeT: "The reading written by you (with AI help, pictures, titles): the client reads it on her page and in the PDF.", view: "Open as the client sees it", close: "Close", mail: r.status === "paid" ? "Send the “reading ready” e-mail again" : "Send the order e-mail again", mailHint: "Send the client this reading's e-mail again", note: "Note for the client", sent: "E-mail sent to", at: "at" },
+    pl: { write: "Napisz odczyt", writeT: "Odczyt napisany przez Ciebie (z pomocą AI, obrazami, tytułami): klient czyta go na swojej stronie i w PDF.", view: "Otwórz tak, jak widzi klient", close: "Zamknij", mail: r.status === "paid" ? "Wyślij ponownie e-mail „odczyt gotowy”" : "Wyślij ponownie e-mail zamówienia", mailHint: "Wyślij klientowi ponownie e-mail tego odczytu", note: "Notatka dla klienta", sent: "E-mail wysłany do", at: "o" },
   } as const)[(["it", "en", "pl"].includes(loc) ? loc : "en") as "it"];
   const [pending, start] = useTransition();
   const router = useRouter();
-  const act = (patch: { status?: string; astrologer_note?: string }) =>
+  const act = (patch: { status?: string; astrologer_note?: string; body?: string }) =>
     start(async () => {
       const res = await updateReading(r.id, patch);
       setMsg(res.ok ? "" : res.error);
@@ -48,6 +51,7 @@ export function ReadingRow({ r, d }: { r: { test?: boolean; id: string; number: 
           {r.status === "pending" && <button type="button" disabled={pending} onClick={() => act({ status: "cancelled" })} className={btnGhost}>{d.markCancelled}</button>}
           <button type="button" disabled={pending} title={L.mailHint} onClick={() => start(async () => { const res = await resendMail(r.status === "paid" ? "reading_ready" : "reading_received", r.id); if (res.ok) { setMailed(new Date().toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" })); notice("email_sent", { to: r.email }); } else { setMsg(res.error); toast(res.error, "error"); } })} className={`${btnGhost} inline-flex items-center gap-2`}><Icon name="mail" className="h-4 w-4" />{L.mail}</button>
           <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className={`${btnGhost} inline-flex items-center gap-2`}><Icon name="edit" className="h-4 w-4" />{L.note}</button>
+          <button type="button" onClick={() => setDesk(true)} className={`${btnGhost} inline-flex items-center gap-2 border-[#B08D57]/60`}><Icon name="journal" className="h-4 w-4" />{L.write}{r.body ? " ✎" : ""}</button>
         </div>
       </div>
       {open && (
@@ -55,6 +59,22 @@ export function ReadingRow({ r, d }: { r: { test?: boolean; id: string; number: 
           <label className="block text-[11px] tracking-[0.08em] text-black/55 uppercase dark:text-white/55">{d.note}</label>
           <textarea rows={4} value={note} onChange={(e) => setNote(e.target.value)} className={textareaClass} />
           <button type="button" disabled={pending} onClick={() => act({ astrologer_note: note })} className={btnPrimary}>{d.save}</button>
+        </div>
+      )}
+      {desk && (
+        <div className="fixed inset-0 z-[90] flex flex-col bg-[#F6F2EC] dark:bg-[#0f0d12]" role="dialog" aria-modal>
+          <div className="flex flex-wrap items-center gap-2 border-b border-black/10 bg-white/80 px-4 py-3 backdrop-blur dark:border-white/10 dark:bg-black/40">
+            <b className="mr-auto truncate">#{r.number} · {d.kinds[r.kind]} · {r.name || r.email}</b>
+            <a href={`/${loc}/readings/view/${r.id}`} target="_blank" rel="noreferrer" className={btnGhost}>{L.view} ↗</a>
+            <button type="button" className={btnGhost} onClick={() => setDesk(false)}>{L.close}</button>
+          </div>
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            <div className="mx-auto max-w-6xl space-y-4 px-4 py-6">
+              <p className="text-sm text-black/60 dark:text-white/60">{L.writeT}</p>
+              <ReportEditor value={body} onChange={setBody} lang={r.lang || loc} folder="readings" rows={26} />
+              <div className="sticky bottom-3 flex justify-end"><button type="button" disabled={pending} onClick={() => act({ body })} className={`${btnPrimary} shadow-lg`}>{d.save}</button></div>
+            </div>
+          </div>
         </div>
       )}
       {mailed && (

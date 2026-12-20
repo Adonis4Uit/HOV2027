@@ -49,7 +49,7 @@
     "zine": "Zine",
     "help": "Aiuto",
     "installLead": "Web app: si apre con un tocco, a tutto schermo.",
-    "reports": "Report IA",
+    "reports": "Report di HOV",
     "calculators": "Calcolatori",
     "energies": "Energie 1–22",
     "numbers": "Significato dei numeri",
@@ -250,7 +250,7 @@
     "hovapp": "App di Venere",
     "zine": "Zine",
     "help": "Aiuto",
-    "reports": "Report IA",
+    "reports": "Report di HOV",
     "calculators": "Calcolatori",
     "energies": "Energie 1–22",
     "numbers": "Significato dei numeri"
@@ -6399,7 +6399,7 @@
           "s": "Regalo e carta dell'anno"
         },
         "reports": {
-          "t": "Report IA",
+          "t": "Report di HOV",
           "s": "Matrice, numeri, anno, amore: report scritti per te."
         }
       }
@@ -7391,7 +7391,7 @@
         "s": "Carta del giorno e stese con la lettura."
       },
       "reports": {
-        "t": "Report IA",
+        "t": "Report di HOV",
         "s": "Report completi scritti per te, pronti subito."
       },
       "couple": {
@@ -7503,7 +7503,7 @@
       "kind": "Di cosa si tratta",
       "kinds": {
         "shop": "Capi del negozio",
-        "report": "Report IA",
+        "report": "Report di HOV",
         "reading": "Lettura",
         "app": "HOV APP",
         "other": "Altro"

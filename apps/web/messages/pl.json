@@ -49,7 +49,7 @@
     "zine": "Zin",
     "help": "Pomoc",
     "installLead": "Web app: otwiera się jednym dotknięciem, na pełnym ekranie.",
-    "reports": "Raporty AI",
+    "reports": "Raporty HOV",
     "calculators": "Kalkulatory",
     "energies": "Energie 1–22",
     "numbers": "Znaczenie liczb",
@@ -250,7 +250,7 @@
     "hovapp": "Aplikacja Wenus",
     "zine": "Zin",
     "help": "Pomoc",
-    "reports": "Raporty AI",
+    "reports": "Raporty HOV",
     "calculators": "Kalkulatory",
     "energies": "Energie 1–22",
     "numbers": "Znaczenie liczb"
@@ -6399,7 +6399,7 @@
           "s": "Prezent i karta roku"
         },
         "reports": {
-          "t": "Raporty AI",
+          "t": "Raporty HOV",
           "s": "Matryca, liczby, rok, miłość: raporty pisane dla ciebie."
         }
       }
@@ -7391,7 +7391,7 @@
         "s": "Karta dnia i rozkłady z odczytem."
       },
       "reports": {
-        "t": "Raporty AI",
+        "t": "Raporty HOV",
         "s": "Pełne raporty pisane dla Ciebie, gotowe od razu."
       },
       "couple": {
@@ -7503,7 +7503,7 @@
       "kind": "Czego dotyczy",
       "kinds": {
         "shop": "Rzeczy ze sklepu",
-        "report": "Raport AI",
+        "report": "Raport HOV",
         "reading": "Odczyt",
         "app": "HOV APP",
         "other": "Inne"
