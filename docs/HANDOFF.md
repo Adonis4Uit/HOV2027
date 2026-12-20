@@ -1739,3 +1739,24 @@ account can continue.
     `?v=video` = `SiteEditor only="hero"` (home video, video set, page videos). Still to do: page videos split one
     page per tab with its own set switch (they are already one page per chip inside PageVideosEditor).
   - Not checked live: Venus `n_home` video (site in maintenance, browser not signed in).
+
+## Session 32 (2026-12-20 afternoon) — Video section, picture info sheet
+Realigned from sessions 30–31. Checked: `hov_import_queue` rows 100–153 all `ok`; build of 4b3d15e completed.
+- **Admin › Images and video › Video** now uses `components/admin/VideoManager.tsx` (was `SiteEditor only="hero"`):
+  site video set on top, tabs **Home** / **Pages** (hash `#home`, `#pages/<page>`), one page at a time, each page with its
+  own set («Like the whole site» or Custom · Modern · Classic · Modern classic · Mix), «Playing now», strength, reset,
+  «show only the loops of the set». Previews: poster always under the video (hero photo for `still` / `halo`, which have
+  no poster), play on hover (mouse) or tap (stays on), the chosen loop plays by itself (owner 14:09: previews were black).
+  `PageVideoSetting.s` (per-page set) in `lib/page-videos.ts`: a page with its own set plays a loop of that set even without
+  a hand-picked loop; `pageVideoOf` uses `s ?? site set`. Site editor › Hero video still works (same settings).
+- **Admin › Images «i»** (`components/admin/SlotInfo.tsx`, button in `MediaManager` Tile): zoom, where used (group › slot ·
+  key · custom/set), address, where the file sits (Supabase / server / `/gen` = copy chosen in File manager / site code),
+  which copy `/gen` serves now, dimensions, sizes of both copies, **duplicate notice** with «Use the server copy / the Supabase
+  copy» (saves the slot). API `/api/files/admin` op **`where`** {url}. `SourceBadge` has «Auto» (violet) for `/gen/...`.
+- Venus `n_home`: saved in `page_videos.venus`; the video is added in the browser only (PageVideo is client-side), the site
+  is in maintenance for visitors → to be checked by the owner on the phone.
+- Vault: 7 private images still only in Supabase, 2 on the server; the copy is the File manager «Copy the vault to the
+  server» button (`vaultToServer`, needs the vault password: owner only).
+- Next: Images 2.0 rest (info button in the AI library/gallery already = ImageViewer; badges on other admin pictures:
+  oracle decks, pieces), effects editor «save as new» in the info sheet, phone check of admin pages, list #83
+  (PDFs orders/readings/wardrobe, AI dashboard, ideas…), Site editor › Hero video → link to the new Video page.
