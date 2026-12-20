@@ -58,7 +58,8 @@
     "grpBoutique": "Boutique",
     "grpHouse": "Casa e comunità",
     "grpMore": "Altro",
-    "moreBelow": "Scorri, c’è altro"
+    "moreBelow": "Scorri, c’è altro",
+    "back": "Indietro"
   },
   "Transit": {
     "now": "Venere in {sign}",

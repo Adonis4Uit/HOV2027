@@ -58,7 +58,8 @@
     "grpBoutique": "Boutique",
     "grpHouse": "House and community",
     "grpMore": "More",
-    "moreBelow": "Scroll, there is more"
+    "moreBelow": "Scroll, there is more",
+    "back": "Back"
   },
   "Transit": {
     "now": "Venus in {sign}",

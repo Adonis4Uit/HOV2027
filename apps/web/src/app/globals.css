@@ -737,3 +737,12 @@ html[data-bottombar] .hov-mm-more { bottom: calc(4rem + env(safe-area-inset-bott
 .hov-mm-dots i:nth-child(3) { animation-delay: .36s; }
 @keyframes hov-mm-dot { 0%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(2px); } }
 @media (prefers-reduced-motion: reduce) { .hov-mm-arrow, .hov-mm-dots i { animation: none; } }
+
+/* «Back» on page covers: comes in from the left, a light sweeps it once, then again on hover. */
+.hov-back { animation: hov-back-in .7s cubic-bezier(.2,.9,.25,1) .35s both; }
+@keyframes hov-back-in { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+.hov-back-shine { background: linear-gradient(105deg, transparent 30%, rgba(237,230,218,.28) 48%, transparent 66%); transform: translateX(-120%); animation: hov-back-sweep 1.4s ease-out 1.1s 1 both; }
+.hov-back:hover .hov-back-shine { animation: hov-back-sweep 1s ease-out both; }
+@keyframes hov-back-sweep { to { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .hov-back, .hov-back-shine { animation: none; } .hov-back-shine { display: none; } }
+@media print { .hov-back { display: none; } }

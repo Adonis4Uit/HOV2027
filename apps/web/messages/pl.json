@@ -58,7 +58,8 @@
     "grpBoutique": "Butik",
     "grpHouse": "Dom i społeczność",
     "grpMore": "Więcej",
-    "moreBelow": "Przewiń, jest więcej"
+    "moreBelow": "Przewiń, jest więcej",
+    "back": "Wstecz"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",

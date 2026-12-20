@@ -4,6 +4,7 @@ import { cn } from "@/lib/cn";
 import { pageVideoOf, type PageVideoPage } from "@/lib/page-videos";
 import { getSettings } from "@/lib/settings";
 import { PageVideo } from "./PageVideo";
+import { HeroBack } from "./HeroBack";
 
 /**
  * The cinematic page opening shared by the inner pages: a full-bleed editorial picture (replaceable in
@@ -37,7 +38,9 @@ export async function PageHero({
   page?: PageVideoPage;
 }) {
   const center = align === "center";
-  const video = page ? pageVideoOf((await getSettings()).pageVideos, page) : null;
+  const st = await getSettings();
+  const video = page ? pageVideoOf(st.pageVideos, page) : null;
+  const back = st.features.heroBack !== false;
   return (
     <header className={cn("relative isolate overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]", className)}>
       <div aria-hidden className="absolute inset-0 -z-10">
@@ -46,6 +49,7 @@ export async function PageHero({
         <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-[#0C0B0D]/55 to-[#0C0B0D]/25" />
         <div className={cn("absolute inset-0", center ? "bg-[radial-gradient(ellipse_at_center,rgba(12,11,13,.55),transparent_70%)]" : "bg-gradient-to-r from-[#0C0B0D]/85 via-[#0C0B0D]/35 to-transparent")} />
       </div>
+      {back && <HeroBack />}
       <div className={cn("mx-auto grid min-h-[min(66svh,720px)] max-w-[1440px] items-end gap-10 px-6 pt-20 pb-14 md:pt-28 md:pb-20", aside ? "lg:grid-cols-[1fr_auto]" : "", center && "justify-items-center text-center")}>
         <div className={cn(center ? "max-w-[1000px]" : "max-w-[880px]")}>
           <p className="hov-rise flex items-center gap-3 text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase" style={center ? { justifyContent: "center" } : undefined}>
@@ -76,4 +80,9 @@ export const heroBtnGhost = "inline-flex h-12 items-center gap-3 border border-[
 export async function PageVideoLayer({ page }: { page: PageVideoPage }) {
   const video = pageVideoOf((await getSettings()).pageVideos, page);
   return video ? <PageVideo src={video.src} focus={video.focus} opacity={video.opacity} /> : null;
+}
+
+/** «Back» for pages that draw their own header (Venus, Astrology…), with the same switch (Admin › Features). */
+export async function HeroBackSlot() {
+  return (await getSettings()).features.heroBack !== false ? <HeroBack /> : null;
 }

@@ -1,3 +1,4 @@
+import { NavTrail } from "@/components/ui/HeroBack";
 import { cn } from "@/lib/cn";
 import { getTranslations } from "next-intl/server";
 import { Logo } from "@/components/brand/Logo";
@@ -54,6 +55,7 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
       {fonts && <link rel="stylesheet" href={fonts} precedence="default" />}
       <style id="hov-hd-css" dangerouslySetInnerHTML={{ __html: headerCss(look) }} />
       <HeaderScroll />
+      <NavTrail />
       {/* Phones and very wide screens: the mark in the middle. Between them (tablets, laptops) there is no room for a
           centred mark beside the languages or the full menu, so it sits at the left: after the menu button on tablets,
           before the menu on laptops. A long menu (more than seven entries) keeps the mark at the left on wide screens too. */}
