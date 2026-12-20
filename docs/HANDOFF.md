@@ -1616,15 +1616,14 @@ account can continue.
 - **Private prompts** (owner 10:55): prompt vault in AI Venus Mini › Prompts (chip «Private vault», lock on each prompt,
   never in «All»); with the private mode on, `promptQuick` saves prompts as private. Master options has «Private mode for
   the other admins» (`master.priv`, default on): off = only the super admin sees the «Private» lock (`usePrivAllowed` in
-  `lib/ai-vault.ts`). The database part is in `supabase/sql/2026-12-20_ai_prompts_private.sql` and is **NOT applied
-  yet** (the migration needed the owner's approval): column `ai_prompts.private`, `private_allowed()`, policies so
+  `lib/ai-vault.ts`). The database part is in `supabase/sql/2026-12-20_ai_prompts_private.sql` and is applied (11:05): column `ai_prompts.private`, `private_allowed()`, policies so
   private prompts are seen only by their author and the super admin, and the existing explicit prompt made private.
   Until it is applied the app saves prompts as before (fallback in `promptSave`).
 - **«Make private» that came back** (owner 11:00): the two images were public leftovers in Storage `media/ai/2026-12/`
   of images already private (their private copy is on the site server, `srv:vault/...`); the library listed them as loose
   files, so «Make private» found no row and nothing changed. Edge function `hov-clean` (new, source in
   `supabase/functions/hov-clean`) removes every public copy whose name matches a private image; run once on 20/12
-  (media/ai now empty). Scheduling it daily with pg_cron was blocked by the auto-mode check: ask the owner. Better fix
+  (media/ai now empty), and every night at 03:17 (pg_cron job `hov-clean-private`). Better fix
   still to do in `hov-ai`: when moving an image to the server vault, delete the Supabase public copy, and in `gallery`
   skip loose files whose name matches any `ai_images` row. The prompts migration
-  (`supabase/sql/2026-12-20_ai_prompts_private.sql`) was blocked too: it needs the owner's explicit yes.
+  (`supabase/sql/2026-12-20_ai_prompts_private.sql`) is applied (owner's yes at 11:05); the explicit prompt is private.

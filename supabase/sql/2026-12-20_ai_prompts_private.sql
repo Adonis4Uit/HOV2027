@@ -1,4 +1,4 @@
--- Session 29: private prompts + «Private mode for the other admins» (Master options). NOT APPLIED YET (needs approval).
+-- Session 29: private prompts + «Private mode for the other admins» (Master options). Applied 20/12 11:05 as migration ai_prompts_private_master.
 alter table public.ai_prompts add column if not exists private boolean not null default false;
 create or replace function public.private_allowed() returns boolean
 language sql stable security definer set search_path = public as $$
