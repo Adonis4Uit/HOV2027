@@ -8475,5 +8475,10 @@
     "shop": "Capi della mia taglia",
     "reset": "Cancella le misure",
     "saved": "Salvato"
+  },
+  "PieceDay": {
+    "kicker": "Pezzo del giorno",
+    "ends": "Prezzo fino a mezzanotte:",
+    "cta": "Guarda il capo"
   }
 }

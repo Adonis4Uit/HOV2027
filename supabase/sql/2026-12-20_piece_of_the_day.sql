@@ -1,0 +1,3 @@
+-- Piece of the day: public.piece_of_day_roll(p_force) (cron hov-piece-of-day, every hour at :02; rolls at Warsaw
+-- midnight, uses the normal sale fields), public.piece_of_day_now() for admins / shop managers. Settings
+-- site_settings 'piece_day' {on, percent, label} and 'piece_day_current' {id, slug, until, percent, label}.

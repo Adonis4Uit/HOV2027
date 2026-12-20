@@ -1,7 +1,7 @@
 "use client";
 import { NumInput } from "@/components/ui/NumInput";
 import { useLocale } from "next-intl";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
@@ -83,6 +83,7 @@ export function LabManager({ initial, requests }: { initial: LabSettings; reques
   const fmt = new Intl.DateTimeFormat(loc, { dateStyle: "medium" });
   return (
     <div className="space-y-6">
+      <PieceDayCard lang={lang} />
       <Card title={`${t("switches")} · ${LAB_KEYS.filter((k) => lab[k]).length}/${LAB_KEYS.length} ${t("on")}`}>
         <p className="mb-5 text-sm leading-relaxed text-black/60 dark:text-white/60">{t("switchesLead")}</p>
         <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
@@ -143,5 +144,67 @@ export function LabManager({ initial, requests }: { initial: LabSettings; reques
         )}
       </Card>
     </div>
+  );
+}
+
+const PD = {
+  title: { pl: "Rzecz dnia", en: "Piece of the day", it: "Pezzo del giorno" },
+  lead: { pl: "Co noc o północy (Warszawa) jedna dostępna rzecz dostaje zniżkę do następnej północy. Cena w kasie liczy się sama. Widać ją na górze sklepu.", en: "Every night at midnight (Warsaw) one available piece gets a discount until the next midnight. The checkout price follows by itself. It shows at the top of the shop.", it: "Ogni notte a mezzanotte (Varsavia) un capo disponibile riceve uno sconto fino alla mezzanotte dopo. Il prezzo alla cassa segue da solo. Si vede in cima allo shop." },
+  on: { pl: "Włączone", en: "On", it: "Attivo" },
+  percent: { pl: "Zniżka (%)", en: "Discount (%)", it: "Sconto (%)" },
+  label: { pl: "Etykieta", en: "Label", it: "Etichetta" },
+  save: { pl: "Zapisz", en: "Save", it: "Salva" },
+  now: { pl: "Wybierz nową rzecz teraz", en: "Pick a new piece now", it: "Scegli un nuovo capo adesso" },
+  cur: { pl: "Dziś", en: "Today", it: "Oggi" },
+  until: { pl: "do", en: "until", it: "fino a" },
+  none: { pl: "Brak dostępnych rzeczy bez promocji.", en: "No available pieces without a sale.", it: "Nessun capo disponibile senza promozione." },
+  reset: { pl: "Przywróć domyślne", en: "Back to default", it: "Torna al predefinito" },
+  saved: { pl: "Zapisano", en: "Saved", it: "Salvato" },
+} as const;
+type PieceDay = { on: boolean; percent: number; label: string };
+const PD_DEFAULT: PieceDay = { on: false, percent: 15, label: "★" };
+
+/** Venus Lab › Piece of the day: on/off, discount, label, and «pick a new piece now». */
+function PieceDayCard({ lang }: { lang: keyof L3 }) {
+  const toast = useToast();
+  const [cfg, setCfg] = useState<PieceDay>(PD_DEFAULT);
+  const [cur, setCur] = useState<{ slug?: string; until?: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    void supabaseBrowser().from("site_settings").select("key, value").in("key", ["piece_day", "piece_day_current"]).then(({ data }) => {
+      for (const r of (data ?? []) as { key: string; value: unknown }[]) {
+        if (r.key === "piece_day") setCfg({ ...PD_DEFAULT, ...(r.value as Partial<PieceDay>) });
+        if (r.key === "piece_day_current") setCur(r.value as { slug?: string; until?: string });
+      }
+    });
+  }, []);
+  const save = async (next: PieceDay) => {
+    setCfg(next); setBusy(true);
+    const r = await setSetting("piece_day", { on: !!next.on, percent: Math.min(70, Math.max(5, Math.round(Number(next.percent) || 15))), label: String(next.label || "★").slice(0, 40) });
+    setBusy(false);
+    toast(r.ok ? PD.saved[lang] : r.error, r.ok ? "ok" : "error");
+  };
+  const roll = async () => {
+    setBusy(true);
+    const { data, error } = await supabaseBrowser().rpc("piece_of_day_now" as never);
+    setBusy(false);
+    const d = data as { ok?: boolean; slug?: string; until?: string; error?: string; off?: boolean } | null;
+    if (error || !d?.ok) return toast(error?.message ?? (d?.error === "none" ? PD.none[lang] : d?.off ? PD.on[lang] : "error"), "error");
+    setCur({ slug: d.slug, until: d.until });
+    toast(PD.saved[lang], "ok");
+  };
+  return (
+    <Card title={PD.title[lang]}>
+      <p className="mb-4 text-sm leading-relaxed text-black/60 dark:text-white/60">{PD.lead[lang]}</p>
+      <div className="flex flex-wrap items-end gap-4">
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={cfg.on} disabled={busy} onChange={(e) => void save({ ...cfg, on: e.target.checked })} className="h-5 w-5 accent-[#B08D57]" /> {PD.on[lang]}</label>
+        <label className="block w-28 text-xs">{PD.percent[lang]}<NumInput type="number" min={5} max={70} value={cfg.percent} onChange={(e) => setCfg({ ...cfg, percent: Number(e.target.value) })} className={cn(inputClass, "mt-1")} /></label>
+        <label className="block w-40 text-xs">{PD.label[lang]}<input value={cfg.label} maxLength={40} onChange={(e) => setCfg({ ...cfg, label: e.target.value })} className={cn(inputClass, "mt-1")} /></label>
+        <button type="button" disabled={busy} onClick={() => void save(cfg)} className={btnPrimary}>{PD.save[lang]}</button>
+        <button type="button" disabled={busy || !cfg.on} onClick={() => void roll()} className={btnGhost}>★ {PD.now[lang]}</button>
+        <button type="button" disabled={busy} onClick={() => void save(PD_DEFAULT)} className={btnGhost}>{PD.reset[lang]}</button>
+      </div>
+      {cur?.slug && <p className="mt-4 text-sm">{PD.cur[lang]}: <a href={`/${lang}/shop/${cur.slug}`} target="_blank" rel="noreferrer" className="font-mono underline">{cur.slug}</a>{cur.until ? ` · ${PD.until[lang]} ${new Date(cur.until).toLocaleString(lang)}` : ""}</p>}
+    </Card>
   );
 }

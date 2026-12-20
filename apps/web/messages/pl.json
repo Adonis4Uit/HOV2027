@@ -8475,5 +8475,10 @@
     "shop": "Rzeczy w moim rozmiarze",
     "reset": "Wyczyść wymiary",
     "saved": "Zapisano"
+  },
+  "PieceDay": {
+    "kicker": "Rzecz dnia",
+    "ends": "Cena do północy:",
+    "cta": "Zobacz rzecz"
   }
 }

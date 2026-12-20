@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { available } from "@/lib/catalog";
 import { categoryLabel, getCategories } from "@/lib/categories";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
+import { PieceOfDay } from "@/components/shop/PieceOfDay";
 import { getSiteImages } from "@/lib/site-media";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { RecentlyViewed } from "@/components/shop/Recent";
@@ -47,6 +48,7 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
         <a href="#pieces" className={heroBtn}>{t("browse")}</a>
         <Link href="/shop/sold" className={heroBtnGhost}>{t("soldArchive")} →</Link>
       </PageHero>
+      <PieceOfDay locale={locale} className="mx-auto mb-12 max-w-[1440px] px-4 sm:px-6" />
       <div id="pieces" className="scroll-mt-20" />
       <ShopBrowser
         products={products}

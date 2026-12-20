@@ -8475,5 +8475,10 @@
     "shop": "Pieces in my size",
     "reset": "Clear my measures",
     "saved": "Saved"
+  },
+  "PieceDay": {
+    "kicker": "Piece of the day",
+    "ends": "This price until midnight:",
+    "cta": "See the piece"
   }
 }
