@@ -21,6 +21,8 @@ import { BODY_GLYPH, ingresses, moonMonth, retrograde, skyNow } from "@/lib/sky"
 import { eclipticLongitude } from "@hov/astro";
 import { MoonCalendar } from "@/components/sky/MoonCalendar";
 import { RetroTracker } from "@/components/sky/RetroTracker";
+import { EclipseCalendar } from "@/components/sky/EclipseCalendar";
+import { nextEclipses } from "@/lib/eclipses";
 import { IngressTimeline } from "@/components/sky/IngressTimeline";
 import { Armillary } from "@/components/sky/Armillary";
 import { ElementQuiz } from "@/components/quiz/ElementQuiz";
@@ -184,6 +186,11 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       {/* ——— Retrogrades ——— */}
       <section id="retro" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
         <RetroTracker stations={stations} image={ui["decor.orrery"]} signs={signs} />
+      </section>
+
+      {/* ——— Eclipses ——— */}
+      <section id="eclipses" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+        <EclipseCalendar list={nextEclipses(8)} signs={signs} />
       </section>
 
       {/* ——— Coming sign changes + 3D sphere ——— */}

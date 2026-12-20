@@ -7632,5 +7632,40 @@
         "hint": "Il risultato se segui la strada attuale."
       }
     ]
+  },
+  "Eclipses": {
+    "kicker": "Il calendario delle eclissi",
+    "title": "Le eclissi che cambiano il guardaroba",
+    "lead": "Le eclissi arrivano a coppie, circa ogni sei mesi. Quelle di Sole aprono un nuovo capitolo, quelle di Luna ne chiudono uno vecchio. Aggiungile al calendario: ti avvisa il giorno prima.",
+    "today": "oggi",
+    "in": "tra {n} giorni",
+    "add": "Aggiungi al calendario",
+    "addAll": "Aggiungile tutte al calendario",
+    "note": "Il file .ics funziona con Google, Apple e Outlook; promemoria il giorno prima.",
+    "kind": {
+      "total-solar": "Eclissi totale di Sole",
+      "annular-solar": "Eclissi anulare di Sole",
+      "hybrid-solar": "Eclissi ibrida di Sole",
+      "partial-solar": "Eclissi parziale di Sole",
+      "total-lunar": "Eclissi totale di Luna",
+      "partial-lunar": "Eclissi parziale di Luna",
+      "penumbral-lunar": "Eclissi penombrale di Luna"
+    },
+    "solar": "Un’eclissi di Sole è una luna nuova molto forte: un inizio. Buon momento per scegliere una nuova direzione per il tuo stile, non per comprare tutto subito.",
+    "lunar": "Un’eclissi di Luna è una luna piena molto forte: una fine e un riordino. Vedi chiaramente cosa non ti rappresenta più.",
+    "el": {
+      "fire": "In un segno di fuoco: coraggio, colore, silhouette che si notano.",
+      "earth": "In un segno di terra: qualità, tessuti, capi che durano anni.",
+      "air": "In un segno d’aria: leggerezza, mescolare gli stili, idee nuove.",
+      "water": "In un segno d’acqua: morbidezza, ricordi, capi che significano qualcosa."
+    },
+    "elName": {
+      "fire": "fuoco",
+      "earth": "terra",
+      "air": "aria",
+      "water": "acqua"
+    },
+    "doSolar": "Cosa fare: scrivi tre parole per il tuo nuovo stile e scegli un capo vintage che le porti.",
+    "doLunar": "Cosa fare: passa in rassegna l’armadio e metti da parte ciò che non indossi da un anno: vendilo, scambialo o regalalo."
   }
 }

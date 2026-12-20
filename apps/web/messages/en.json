@@ -7632,5 +7632,40 @@
         "hint": "The outcome if you keep to the present path."
       }
     ]
+  },
+  "Eclipses": {
+    "kicker": "The eclipse calendar",
+    "title": "Eclipses that change the wardrobe",
+    "lead": "Eclipses come in pairs, about every six months. Solar ones open a new chapter, lunar ones close an old one. Add them to your calendar: you will be reminded the day before.",
+    "today": "today",
+    "in": "in {n} days",
+    "add": "Add to my calendar",
+    "addAll": "Add them all to my calendar",
+    "note": "The .ics file works in Google, Apple and Outlook; reminder the day before.",
+    "kind": {
+      "total-solar": "Total solar eclipse",
+      "annular-solar": "Annular solar eclipse",
+      "hybrid-solar": "Hybrid solar eclipse",
+      "partial-solar": "Partial solar eclipse",
+      "total-lunar": "Total lunar eclipse",
+      "partial-lunar": "Partial lunar eclipse",
+      "penumbral-lunar": "Penumbral lunar eclipse"
+    },
+    "solar": "A solar eclipse is a very strong new moon: a beginning. A good moment to choose a new direction for your style, not to buy everything at once.",
+    "lunar": "A lunar eclipse is a very strong full moon: an ending and a clear-out. You see what no longer fits you.",
+    "el": {
+      "fire": "In a fire sign: courage, colour, silhouettes that get noticed.",
+      "earth": "In an earth sign: quality, fabrics, pieces that last for years.",
+      "air": "In an air sign: lightness, mixing styles, new ideas.",
+      "water": "In a water sign: softness, memories, pieces that mean something."
+    },
+    "elName": {
+      "fire": "fire",
+      "earth": "earth",
+      "air": "air",
+      "water": "water"
+    },
+    "doSolar": "What to do: write three words for your new style and choose one vintage piece that wears them.",
+    "doLunar": "What to do: go through your wardrobe and set aside what you have not worn for a year: sell, swap or give it away."
   }
 }

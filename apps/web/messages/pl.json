@@ -7632,5 +7632,40 @@
         "hint": "Wynik, jeśli pójdziesz obecną drogą."
       }
     ]
+  },
+  "Eclipses": {
+    "kicker": "Kalendarz zaćmień",
+    "title": "Zaćmienia, które zmieniają szafę",
+    "lead": "Zaćmienia przychodzą parami, co około pół roku. Słoneczne otwierają nowy rozdział, księżycowe zamykają stary. Dodaj je do kalendarza: przypomnimy dzień wcześniej.",
+    "today": "dziś",
+    "in": "za {n} dni",
+    "add": "Dodaj do kalendarza",
+    "addAll": "Dodaj wszystkie do kalendarza",
+    "note": "Plik .ics działa w Google, Apple i Outlook; przypomnienie dzień wcześniej.",
+    "kind": {
+      "total-solar": "Całkowite zaćmienie Słońca",
+      "annular-solar": "Obrączkowe zaćmienie Słońca",
+      "hybrid-solar": "Hybrydowe zaćmienie Słońca",
+      "partial-solar": "Częściowe zaćmienie Słońca",
+      "total-lunar": "Całkowite zaćmienie Księżyca",
+      "partial-lunar": "Częściowe zaćmienie Księżyca",
+      "penumbral-lunar": "Półcieniowe zaćmienie Księżyca"
+    },
+    "solar": "Zaćmienie Słońca to bardzo mocny nów: początek. To dobry moment, by wybrać nowy kierunek stylu, nie żeby wszystko od razu kupić.",
+    "lunar": "Zaćmienie Księżyca to bardzo mocna pełnia: koniec i porządek. Widać, co już do Ciebie nie pasuje.",
+    "el": {
+      "fire": "W znaku ognia: odwaga, kolor, sylwetki, które się zauważa.",
+      "earth": "W znaku ziemi: jakość, tkaniny, rzeczy na lata.",
+      "air": "W znaku powietrza: lekkość, łączenie stylów, nowe pomysły.",
+      "water": "W znaku wody: miękkość, wspomnienia, rzeczy, które coś znaczą."
+    },
+    "elName": {
+      "fire": "ogień",
+      "earth": "ziemia",
+      "air": "powietrze",
+      "water": "woda"
+    },
+    "doSolar": "Co zrobić: zapisz trzy słowa dla swojego nowego stylu i wybierz jedną rzecz vintage, która je nosi.",
+    "doLunar": "Co zrobić: przejrzyj szafę i odłóż to, czego nie nosisz od roku: sprzedaj, wymień albo podaruj."
   }
 }
