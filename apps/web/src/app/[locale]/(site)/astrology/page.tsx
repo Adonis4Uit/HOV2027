@@ -55,6 +55,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
   const { signs } = await signNames();
   const th = await getTranslations("Horoscope");
   const tpl = await getTranslations("Planets");
+  const tho = await getTranslations("Houses");
   const tm = await getTranslations("MoonCal");
   const tStyle = await getTranslations("Style");
   const archetypes = Object.fromEntries(SIGNS.map((s) => [s, tStyle(`${s}.archetype`)]));
@@ -187,7 +188,11 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
               <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{th("kicker")}</p>
               <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{th("title1")} {th("title2")}</h2>
             </div>
-            <Link href="/horoscope" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{th("allSigns")} →</Link>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/astrology/planets" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tpl("kicker")} →</Link>
+              <Link href="/astrology/houses" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tho("kicker")} →</Link>
+              <Link href="/horoscope" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{th("allSigns")} →</Link>
+            </div>
           </div>
           <ul className="mt-8 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
             {SIGNS.map((s) => (

@@ -8018,5 +8018,110 @@
       "retro": "Retrogradny Saturn (około czterech i pół miesiąca w roku): przeglądasz zobowiązania i wzmacniasz fundamenty.",
       "words": "Czas · praca · granice · dojrzałość"
     }
+  },
+  "Houses": {
+    "kicker": "Domy astrologiczne",
+    "title": "Dwanaście domów, dwanaście sfer życia",
+    "lead": "Znaki mówią «jak», planety «co», a domy «gdzie». Wybierz swój znak i zobacz, które planety odwiedzają teraz każdy Twój dom.",
+    "house": "{n}. dom",
+    "natural": "Naturalny znak",
+    "ruler": "Planeta",
+    "meaning": "Co znaczy",
+    "style": "W szafie",
+    "forSign": "Dla znaku",
+    "pickSign": "Wybierz swój znak Słońca (lub ascendent), aby zobaczyć swój dom.",
+    "yourHouse": "Twój {n}. dom jest w znaku {sign}",
+    "visitors": "Teraz przechodzą tu",
+    "empty": "Teraz żadna planeta tu nie przechodzi: spokojny czas dla tej sfery.",
+    "sunVisit": "Słońce odwiedza ten dom od {start} do {end}.",
+    "all": "Wszystkie domy",
+    "open": "Otwórz",
+    "wheelHint": "Dotknij domu na kole.",
+    "h": {
+      "1": {
+        "name": "Dom osobowości",
+        "tag": "Ty, Twoje ciało i pierwsze wrażenie",
+        "meaning": "Pierwszy dom zaczyna się od ascendentu: to Twoja twarz dla świata, temperament i sposób, w jaki wchodzisz do pokoju. Planety, które tu przechodzą, zmieniają Twój wygląd i energię.",
+        "style": "Rzecz, w której jesteś «Ty» od pierwszego spojrzenia: sylwetka, fryzura, okulary, płaszcz.",
+        "words": "Wygląd · start · charakter"
+      },
+      "2": {
+        "name": "Dom zasobów",
+        "tag": "Pieniądze, rzeczy i to, co cenisz",
+        "meaning": "Drugi dom mówi o tym, co posiadasz i jak zarabiasz, ale też o poczuciu własnej wartości. To dom zmysłów: dotyku, smaku, jakości.",
+        "style": "Inwestycje w jakość: jedna dobra torba zamiast pięciu, naturalne tkaniny, rzeczy na lata.",
+        "words": "Pieniądze · wartość · zmysły"
+      },
+      "3": {
+        "name": "Dom komunikacji",
+        "tag": "Słowa, wiadomości i krótkie podróże",
+        "meaning": "Trzeci dom to codzienne rozmowy, nauka, rodzeństwo, sąsiedzi i drogi po mieście. Gdy jest aktywny, telefon dzwoni częściej, a pomysły przychodzą szybko.",
+        "style": "Lekkość w ruchu: torba na co dzień, wygodne buty, detal, który zaczyna rozmowę.",
+        "words": "Rozmowa · nauka · miasto"
+      },
+      "4": {
+        "name": "Dom korzeni",
+        "tag": "Dom, rodzina i pochodzenie",
+        "meaning": "Czwarty dom to fundament: miejsce, w którym czujesz się bezpiecznie, rodzina i pamięć. Tu mieszkają Twoje najgłębsze potrzeby.",
+        "style": "Rzeczy z historią: vintage po babci, miękkie domowe dzianiny, coś, co pachnie domem.",
+        "words": "Dom · rodzina · pamięć"
+      },
+      "5": {
+        "name": "Dom przyjemności",
+        "tag": "Miłość, zabawa i twórczość",
+        "meaning": "Piąty dom to radość: romanse, flirt, sztuka, dzieci i wszystko, co robisz z miłości do życia. To dom serca, które się bawi.",
+        "style": "Rzecz na randkę i na scenę: kolor, połysk, coś, co sprawia, że się uśmiechasz.",
+        "words": "Romans · sztuka · radość"
+      },
+      "6": {
+        "name": "Dom codzienności",
+        "tag": "Praca, zdrowie i rytuały",
+        "meaning": "Szósty dom to codzienna praca, nawyki, ciało i drobne rytuały, które trzymają wszystko w porządku. Gdy działa dobrze, życie płynie lekko.",
+        "style": "Kapsułowa szafa do pracy: kilka rzeczy, które łączą się ze wszystkim, i dbanie o ubrania.",
+        "words": "Praca · zdrowie · porządek"
+      },
+      "7": {
+        "name": "Dom relacji",
+        "tag": "Partnerzy, związki i umowy",
+        "meaning": "Siódmy dom leży naprzeciw pierwszego: to «Ty i ja». Mówi o partnerach, małżeństwie, współpracach, a także o tym, kogo przyciągasz.",
+        "style": "Stroje we dwoje: coś na wesele, na kolację we dwoje, stylizacje, które się uzupełniają.",
+        "words": "Partner · umowa · równowaga"
+      },
+      "8": {
+        "name": "Dom przemiany",
+        "tag": "Bliskość, wspólne pieniądze i odnowa",
+        "meaning": "Ósmy dom to głębia: intymność, zaufanie, spadki, kredyty i wielkie przemiany. Tu coś się kończy, by mogło narodzić się nowe.",
+        "style": "Uwodzenie i odnowa: bielizna, aksamit, czerń, rzeczy przerobione i odrodzone.",
+        "words": "Głębia · zaufanie · przemiana"
+      },
+      "9": {
+        "name": "Dom horyzontów",
+        "tag": "Podróże, nauka i wielkie idee",
+        "meaning": "Dziewiąty dom to dalekie drogi: podróże, studia, filozofia, wiara i wszystko, co poszerza Twój świat.",
+        "style": "Szafa podróżniczki: rzeczy z innych krajów, lniane spodnie, kapelusz, walizka na weekend.",
+        "words": "Podróż · wiedza · sens"
+      },
+      "10": {
+        "name": "Dom kariery",
+        "tag": "Cele, reputacja i to, jak Cię widzą",
+        "meaning": "Dziesiąty dom to szczyt kosmogramu: kariera, ambicje, publiczny wizerunek. Planety, które tu przechodzą, wynoszą Cię wyżej albo każą przemyśleć kierunek.",
+        "style": "Ubiór władzy: marynarka, dobry płaszcz, rzeczy, w których czujesz się szefową.",
+        "words": "Kariera · status · cel"
+      },
+      "11": {
+        "name": "Dom przyjaźni",
+        "tag": "Przyjaciele, grupy i marzenia",
+        "meaning": "Jedenasty dom to wspólnota: przyjaciele, sieci, sprawy, w które wierzysz, i marzenia o przyszłości. Tu rodzą się plany większe niż jedna osoba.",
+        "style": "Styl, który łączy: wymiana ubrań z przyjaciółkami, rzeczy z misją, coś nowatorskiego.",
+        "words": "Przyjaźń · grupa · przyszłość"
+      },
+      "12": {
+        "name": "Dom tajemnic",
+        "tag": "Odpoczynek, sny i to, co ukryte",
+        "meaning": "Dwunasty dom to cisza przed nowym początkiem: sny, intuicja, samotność, która leczy, i to, czego nie widać. Gdy jest aktywny, potrzebujesz więcej snu i spokoju.",
+        "style": "Rzeczy tylko dla siebie: piżama z jedwabiu, szlafrok, zapach, który nosisz w ciszy.",
+        "words": "Sen · intuicja · odpoczynek"
+      }
+    }
   }
 }

@@ -8018,5 +8018,110 @@
       "retro": "Saturn retrograde (about four and a half months a year): you review commitments and strengthen foundations.",
       "words": "Time · work · limits · maturity"
     }
+  },
+  "Houses": {
+    "kicker": "The astrological houses",
+    "title": "Twelve houses, twelve areas of life",
+    "lead": "Signs say «how», planets «what», houses «where». Choose your sign and see which planets are visiting each of your houses now.",
+    "house": "House {n}",
+    "natural": "Natural sign",
+    "ruler": "Planet",
+    "meaning": "What it means",
+    "style": "In the wardrobe",
+    "forSign": "For the sign",
+    "pickSign": "Choose your Sun sign (or ascendant) to see your house.",
+    "yourHouse": "Your house {n} is in {sign}",
+    "visitors": "Passing through now",
+    "empty": "No planet is passing here now: a quiet time for this area.",
+    "sunVisit": "The Sun visits this house from {start} to {end}.",
+    "all": "All houses",
+    "open": "Open",
+    "wheelHint": "Tap a house on the wheel.",
+    "h": {
+      "1": {
+        "name": "House of the self",
+        "tag": "You, your body and the first impression",
+        "meaning": "The first house starts at the ascendant: your face to the world, your temperament and the way you walk into a room. Planets passing here change your look and your energy.",
+        "style": "The piece that says «you» at first sight: silhouette, hair, glasses, coat.",
+        "words": "Look · beginnings · character"
+      },
+      "2": {
+        "name": "House of resources",
+        "tag": "Money, possessions and what you value",
+        "meaning": "The second house speaks of what you own and how you earn, and also of your sense of worth. It is the house of the senses: touch, taste, quality.",
+        "style": "Investing in quality: one good bag instead of five, natural fabrics, pieces for years.",
+        "words": "Money · worth · senses"
+      },
+      "3": {
+        "name": "House of communication",
+        "tag": "Words, messages and short trips",
+        "meaning": "The third house is daily talk, learning, siblings, neighbours and city errands. When it is active the phone rings more and ideas come fast.",
+        "style": "Ease on the move: an everyday bag, comfortable shoes, a detail that starts a conversation.",
+        "words": "Talk · learning · the city"
+      },
+      "4": {
+        "name": "House of roots",
+        "tag": "Home, family and origins",
+        "meaning": "The fourth house is the foundation: the place where you feel safe, family and memory. Your deepest needs live here.",
+        "style": "Pieces with a story: a grandmother’s vintage, soft knits for home, something that smells of home.",
+        "words": "Home · family · memory"
+      },
+      "5": {
+        "name": "House of pleasure",
+        "tag": "Love, fun and creativity",
+        "meaning": "The fifth house is joy: romance, flirting, art, children and everything you do for the love of life. It is the house of the playing heart.",
+        "style": "The piece for a date and for the stage: colour, shine, something that makes you smile.",
+        "words": "Romance · art · joy"
+      },
+      "6": {
+        "name": "House of daily life",
+        "tag": "Work, health and rituals",
+        "meaning": "The sixth house is daily work, habits, the body and the small rituals that keep everything in order. When it works well, life flows lightly.",
+        "style": "A capsule wardrobe for work: a few pieces that go with everything, and caring for your clothes.",
+        "words": "Work · health · order"
+      },
+      "7": {
+        "name": "House of partnership",
+        "tag": "Partners, relationships and contracts",
+        "meaning": "The seventh house lies opposite the first: it is «you and I». It speaks of partners, marriage, collaborations and who you attract.",
+        "style": "Dressing for two: something for a wedding, a dinner for two, looks that complete each other.",
+        "words": "Partner · contract · balance"
+      },
+      "8": {
+        "name": "House of transformation",
+        "tag": "Intimacy, shared money and renewal",
+        "meaning": "The eighth house is depth: intimacy, trust, inheritance, loans and great changes. Here something ends so that something new can be born.",
+        "style": "Seduction and renewal: lingerie, velvet, black, pieces remade and reborn.",
+        "words": "Depth · trust · change"
+      },
+      "9": {
+        "name": "House of horizons",
+        "tag": "Travel, study and big ideas",
+        "meaning": "The ninth house is the long road: travel, study, philosophy, faith and everything that widens your world.",
+        "style": "A traveller’s wardrobe: pieces from other countries, linen trousers, a hat, a weekend case.",
+        "words": "Travel · knowledge · meaning"
+      },
+      "10": {
+        "name": "House of career",
+        "tag": "Goals, reputation and how you are seen",
+        "meaning": "The tenth house is the top of the chart: career, ambition, public image. Planets passing here lift you higher or ask you to rethink the direction.",
+        "style": "Power dressing: a blazer, a good coat, pieces in which you feel like the boss.",
+        "words": "Career · status · goal"
+      },
+      "11": {
+        "name": "House of friendship",
+        "tag": "Friends, groups and wishes",
+        "meaning": "The eleventh house is community: friends, networks, causes you believe in and dreams of the future. Plans bigger than one person are born here.",
+        "style": "Style that connects: swapping clothes with friends, pieces with a mission, something innovative.",
+        "words": "Friendship · group · future"
+      },
+      "12": {
+        "name": "House of secrets",
+        "tag": "Rest, dreams and what is hidden",
+        "meaning": "The twelfth house is the silence before a new beginning: dreams, intuition, healing solitude and what cannot be seen. When it is active you need more sleep and calm.",
+        "style": "Pieces just for you: silk pyjamas, a robe, a scent you wear in silence.",
+        "words": "Sleep · intuition · rest"
+      }
+    }
   }
 }

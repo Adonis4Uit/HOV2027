@@ -8018,5 +8018,110 @@
       "retro": "Saturno retrogrado (circa quattro mesi e mezzo l’anno): rivedi gli impegni e rinforzi le fondamenta.",
       "words": "Tempo · lavoro · limiti · maturità"
     }
+  },
+  "Houses": {
+    "kicker": "Le case astrologiche",
+    "title": "Dodici case, dodici aree della vita",
+    "lead": "I segni dicono «come», i pianeti «cosa», le case «dove». Scegli il tuo segno e guarda quali pianeti visitano adesso ognuna delle tue case.",
+    "house": "Casa {n}",
+    "natural": "Segno naturale",
+    "ruler": "Pianeta",
+    "meaning": "Cosa significa",
+    "style": "Nel guardaroba",
+    "forSign": "Per il segno",
+    "pickSign": "Scegli il tuo segno solare (o l’ascendente) per vedere la tua casa.",
+    "yourHouse": "La tua casa {n} è in {sign}",
+    "visitors": "Adesso ci passano",
+    "empty": "Adesso nessun pianeta passa di qui: un periodo tranquillo per quest’area.",
+    "sunVisit": "Il Sole visita questa casa dal {start} al {end}.",
+    "all": "Tutte le case",
+    "open": "Apri",
+    "wheelHint": "Tocca una casa sulla ruota.",
+    "h": {
+      "1": {
+        "name": "Casa dell’io",
+        "tag": "Tu, il tuo corpo e la prima impressione",
+        "meaning": "La prima casa comincia dall’ascendente: il tuo volto per il mondo, il temperamento e il modo in cui entri in una stanza. I pianeti che passano qui cambiano il tuo look e la tua energia.",
+        "style": "Il capo che dice «te» al primo sguardo: silhouette, capelli, occhiali, cappotto.",
+        "words": "Aspetto · inizi · carattere"
+      },
+      "2": {
+        "name": "Casa delle risorse",
+        "tag": "Soldi, beni e ciò che conta per te",
+        "meaning": "La seconda casa parla di ciò che possiedi e di come guadagni, ma anche del tuo senso di valore. È la casa dei sensi: tatto, gusto, qualità.",
+        "style": "Investire nella qualità: una borsa buona invece di cinque, fibre naturali, capi per anni.",
+        "words": "Soldi · valore · sensi"
+      },
+      "3": {
+        "name": "Casa della comunicazione",
+        "tag": "Parole, messaggi e piccoli viaggi",
+        "meaning": "La terza casa sono le chiacchiere di ogni giorno, lo studio, i fratelli, i vicini e i giri in città. Quando è attiva il telefono squilla di più e le idee arrivano veloci.",
+        "style": "Leggerezza in movimento: borsa di tutti i giorni, scarpe comode, un dettaglio che fa conversazione.",
+        "words": "Dialogo · studio · città"
+      },
+      "4": {
+        "name": "Casa delle radici",
+        "tag": "Casa, famiglia e origini",
+        "meaning": "La quarta casa è la base: il posto dove ti senti al sicuro, la famiglia e la memoria. Qui abitano i tuoi bisogni più profondi.",
+        "style": "Capi con una storia: il vintage della nonna, maglie morbide da casa, qualcosa che sa di casa.",
+        "words": "Casa · famiglia · memoria"
+      },
+      "5": {
+        "name": "Casa del piacere",
+        "tag": "Amore, gioco e creatività",
+        "meaning": "La quinta casa è la gioia: flirt, amori, arte, figli e tutto ciò che fai per amore della vita. È la casa del cuore che gioca.",
+        "style": "Il capo per un appuntamento e per il palco: colore, brillantezza, qualcosa che ti fa sorridere.",
+        "words": "Amore · arte · gioia"
+      },
+      "6": {
+        "name": "Casa della vita quotidiana",
+        "tag": "Lavoro, salute e rituali",
+        "meaning": "La sesta casa è il lavoro di ogni giorno, le abitudini, il corpo e i piccoli rituali che tengono tutto in ordine. Quando funziona, la vita scorre leggera.",
+        "style": "Un guardaroba capsula per il lavoro: pochi capi che stanno con tutto, e la cura dei vestiti.",
+        "words": "Lavoro · salute · ordine"
+      },
+      "7": {
+        "name": "Casa delle relazioni",
+        "tag": "Partner, relazioni e contratti",
+        "meaning": "La settima casa sta di fronte alla prima: è «io e te». Parla di partner, matrimonio, collaborazioni e di chi attrai.",
+        "style": "Vestire in due: qualcosa per un matrimonio, una cena a due, look che si completano.",
+        "words": "Partner · contratto · equilibrio"
+      },
+      "8": {
+        "name": "Casa della trasformazione",
+        "tag": "Intimità, soldi condivisi e rinascita",
+        "meaning": "L’ottava casa è profondità: intimità, fiducia, eredità, prestiti e grandi cambiamenti. Qui qualcosa finisce perché nasca qualcosa di nuovo.",
+        "style": "Seduzione e rinascita: lingerie, velluto, nero, capi rifatti e rinati.",
+        "words": "Profondità · fiducia · cambiamento"
+      },
+      "9": {
+        "name": "Casa degli orizzonti",
+        "tag": "Viaggi, studio e grandi idee",
+        "meaning": "La nona casa è la strada lunga: viaggi, studi, filosofia, fede e tutto ciò che allarga il tuo mondo.",
+        "style": "Il guardaroba della viaggiatrice: capi da altri paesi, pantaloni di lino, un cappello, una valigia per il weekend.",
+        "words": "Viaggio · sapere · senso"
+      },
+      "10": {
+        "name": "Casa della carriera",
+        "tag": "Obiettivi, reputazione e come ti vedono",
+        "meaning": "La decima casa è il punto più alto del tema: carriera, ambizioni, immagine pubblica. I pianeti che passano qui ti portano più in alto o ti chiedono di ripensare la direzione.",
+        "style": "Vestire il potere: un blazer, un buon cappotto, capi in cui ti senti la capa.",
+        "words": "Carriera · status · obiettivo"
+      },
+      "11": {
+        "name": "Casa delle amicizie",
+        "tag": "Amici, gruppi e desideri",
+        "meaning": "L’undicesima casa è la comunità: amici, reti, cause in cui credi e sogni per il futuro. Qui nascono progetti più grandi di una persona.",
+        "style": "Lo stile che unisce: scambio di vestiti con le amiche, capi con una missione, qualcosa di innovativo.",
+        "words": "Amicizia · gruppo · futuro"
+      },
+      "12": {
+        "name": "Casa dei segreti",
+        "tag": "Riposo, sogni e ciò che è nascosto",
+        "meaning": "La dodicesima casa è il silenzio prima di un nuovo inizio: sogni, intuito, la solitudine che cura e ciò che non si vede. Quando è attiva hai bisogno di più sonno e calma.",
+        "style": "Capi solo per te: pigiama di seta, vestaglia, un profumo da portare in silenzio.",
+        "words": "Sonno · intuito · riposo"
+      }
+    }
   }
 }
