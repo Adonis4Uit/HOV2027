@@ -8390,5 +8390,27 @@
         "text": "A 3 × 3 grid from the digits of your birth date: character, energy, talents."
       }
     }
+  },
+  "PlanetHour": {
+    "kicker": "Planetary hour",
+    "dayOf": "day of {planet}",
+    "hourOf": "Hour of {planet}",
+    "left": "{n} min left",
+    "useMine": "Use my location",
+    "here": "Your place",
+    "warsaw": "Computed for Warsaw.",
+    "shopNow": "Venus hour: to the shop",
+    "today": "The 24 planetary hours of the day",
+    "venusHours": "Venus hours still today",
+    "note": "The day from sunrise to sunset and the night to the next sunrise are each split into 12 unequal hours; each one is ruled by a planet in the Chaldean order.",
+    "tip": {
+      "Sun": "Good for being seen: a job talk, a photo, the piece that catches the light.",
+      "Moon": "Good for home, rest and soft things; listen to your intuition.",
+      "Mercury": "Good for messages, contracts, lists and smart small purchases.",
+      "Venus": "Venus hour: beauty, love and shopping. The best moment to choose something for yourself.",
+      "Mars": "Good for sport, courage and quick decisions; mind the quarrels.",
+      "Jupiter": "Good for requests, study, travel and big plans.",
+      "Saturn": "Good for tidying, focused work and pieces for years."
+    }
   }
 }

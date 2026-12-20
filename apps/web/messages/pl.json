@@ -8390,5 +8390,27 @@
         "text": "Siatka 3 × 3 z cyfr daty urodzenia: charakter, energia, talenty."
       }
     }
+  },
+  "PlanetHour": {
+    "kicker": "Godzina planetarna",
+    "dayOf": "dzień: {planet}",
+    "hourOf": "Godzina: {planet}",
+    "left": "jeszcze {n} min",
+    "useMine": "Użyj mojej lokalizacji",
+    "here": "Twoje miejsce",
+    "warsaw": "Liczone dla Warszawy.",
+    "shopNow": "Godzina Wenus: do sklepu",
+    "today": "24 godziny planetarne dnia",
+    "venusHours": "Godziny Wenus jeszcze dziś",
+    "note": "Dzień od wschodu do zachodu Słońca i noc do następnego wschodu dzielą się na 12 nierównych godzin; każdą rządzi inna planeta w porządku chaldejskim.",
+    "tip": {
+      "Sun": "Dobra na to, by się pokazać: rozmowa o pracę, zdjęcie, rzecz, która przyciąga światło.",
+      "Moon": "Dobra na dom, odpoczynek i rzeczy miękkie; słuchaj intuicji.",
+      "Mercury": "Dobra na wiadomości, umowy, listy i drobne zakupy z głową.",
+      "Venus": "Godzina Wenus: piękno, miłość i zakupy. To najlepsza chwila, by wybrać coś dla siebie.",
+      "Mars": "Dobra na sport, odwagę i szybkie decyzje; uważaj na kłótnie.",
+      "Jupiter": "Dobra na prośby, naukę, podróże i duże plany.",
+      "Saturn": "Dobra na porządki, pracę w skupieniu i rzeczy na lata."
+    }
   }
 }

@@ -8390,5 +8390,27 @@
         "text": "Una griglia 3 × 3 dalle cifre della data di nascita: carattere, energia, talenti."
       }
     }
+  },
+  "PlanetHour": {
+    "kicker": "Ora planetaria",
+    "dayOf": "giorno di {planet}",
+    "hourOf": "Ora di {planet}",
+    "left": "ancora {n} min",
+    "useMine": "Usa la mia posizione",
+    "here": "La tua posizione",
+    "warsaw": "Calcolato per Varsavia.",
+    "shopNow": "Ora di Venere: allo shop",
+    "today": "Le 24 ore planetarie del giorno",
+    "venusHours": "Ore di Venere ancora oggi",
+    "note": "Il giorno dall’alba al tramonto e la notte fino all’alba dopo si dividono in 12 ore diseguali; ognuna è governata da un pianeta nell’ordine caldeo.",
+    "tip": {
+      "Sun": "Buona per farsi vedere: un colloquio, una foto, il capo che cattura la luce.",
+      "Moon": "Buona per la casa, il riposo e le cose morbide; ascolta l’intuito.",
+      "Mercury": "Buona per messaggi, contratti, liste e piccoli acquisti furbi.",
+      "Venus": "Ora di Venere: bellezza, amore e acquisti. Il momento migliore per scegliere qualcosa per te.",
+      "Mars": "Buona per lo sport, il coraggio e le decisioni rapide; attenta ai litigi.",
+      "Jupiter": "Buona per richieste, studio, viaggi e grandi progetti.",
+      "Saturn": "Buona per riordinare, lavoro concentrato e capi per anni."
+    }
   }
 }

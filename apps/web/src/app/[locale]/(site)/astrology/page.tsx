@@ -1,4 +1,5 @@
 import { LabStrip } from "@/components/lab/LabStrip";
+import { PlanetaryHour } from "@/components/astrology/PlanetaryHour";
 import { OracleNav } from "@/components/oracle/OracleNav";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -207,6 +208,11 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
           </ul>
         </section>
       )}
+
+      {/* ——— Planetary hour ——— */}
+      <section id="hour" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+        <PlanetaryHour />
+      </section>
 
       {/* ——— Moon calendar ——— */}
       <section id="moon" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
