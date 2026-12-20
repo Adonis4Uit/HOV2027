@@ -1597,3 +1597,7 @@ account can continue.
   (then ↑ / × to reorder or remove) and «Change the house rules».
 - Still to do there: the same search pop-up in `GenManager.tsx` `Chain` (product models) and in `AiAssistant.tsx`
   (models for each task).
+- Legal texts: «Venus Mini» removed from the AI paragraph of the privacy template (pl/en/it): it is an admin-only tool,
+  not something visitors use. No saved copy in `site_pages` mentioned it.
+- To do (owner 10:46): bring the same AI improvements (model search pop-up, «like the house» info, chain editing) to
+  AI Venus Mini and the other AI screens (`components/aistudio/*`, `AiAssistant.tsx`, `GenManager.tsx` Chain).

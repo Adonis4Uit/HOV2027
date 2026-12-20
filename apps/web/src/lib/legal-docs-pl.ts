@@ -35,7 +35,7 @@ Dane o urodzeniu nie są danymi szczególnej kategorii. Nie prosimy o dane o zdr
 
 ## 4. Sztuczna inteligencja
 
-Część funkcji (raporty AI, generatory tekstów, Venus Mini) korzysta z modeli sztucznej inteligencji. Dane potrzebne do odpowiedzi (np. data urodzenia i pytanie) przekazujemy wtedy dostawcy modelu, wyłącznie po to, by przygotować tekst. Nie używamy Twoich danych do trenowania modeli. Treści wygenerowane przez AI są oznaczone. Nie podejmujemy wobec Ciebie decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, które wywoływałyby skutki prawne (art. 22 RODO).
+Część funkcji (raporty AI, generatory tekstów) korzysta z modeli sztucznej inteligencji. Dane potrzebne do odpowiedzi (np. data urodzenia i pytanie) przekazujemy wtedy dostawcy modelu, wyłącznie po to, by przygotować tekst. Nie używamy Twoich danych do trenowania modeli. Treści wygenerowane przez AI są oznaczone. Nie podejmujemy wobec Ciebie decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, które wywoływałyby skutki prawne (art. 22 RODO).
 
 ## 5. Komu przekazujemy dane
 

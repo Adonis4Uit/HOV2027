@@ -35,7 +35,7 @@ I dati di nascita non sono categorie particolari di dati. Non chiediamo informaz
 
 ## 4. Intelligenza artificiale
 
-Alcune funzioni (report IA, generatori di testi, Venus Mini) usano modelli di intelligenza artificiale. I dati necessari per la risposta (per esempio la data di nascita e la domanda) vengono allora inviati al fornitore del modello, solo per preparare il testo. Non usiamo i tuoi dati per addestrare modelli. I contenuti creati dall'IA sono segnalati. Non prendiamo decisioni basate solo su trattamenti automatizzati che producono effetti giuridici (art. 22 GDPR).
+Alcune funzioni (report IA, generatori di testi) usano modelli di intelligenza artificiale. I dati necessari per la risposta (per esempio la data di nascita e la domanda) vengono allora inviati al fornitore del modello, solo per preparare il testo. Non usiamo i tuoi dati per addestrare modelli. I contenuti creati dall'IA sono segnalati. Non prendiamo decisioni basate solo su trattamenti automatizzati che producono effetti giuridici (art. 22 GDPR).
 
 ## 5. A chi trasmettiamo i dati
 
