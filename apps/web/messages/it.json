@@ -8412,5 +8412,40 @@
       "Jupiter": "Buona per richieste, studio, viaggi e grandi progetti.",
       "Saturn": "Buona per riordinare, lavoro concentrato e capi per anni."
     }
+  },
+  "BestDays": {
+    "week": [
+      "Lu",
+      "Ma",
+      "Me",
+      "Gi",
+      "Ve",
+      "Sa",
+      "Do"
+    ],
+    "kicker": "Calendario dei giorni migliori",
+    "title": "Quando fare acquisti, tagliare i capelli e uscire",
+    "lead": "La Luna cambia segno ogni due o tre giorni. Il calendario lunare tradizionale dice quali giorni favoriscono cosa. Scegli cosa cerchi.",
+    "all": "Tutto",
+    "acts": {
+      "shop": "Acquisti",
+      "hair": "Parrucchiere",
+      "date": "Appuntamento",
+      "start": "Nuovi inizi",
+      "rest": "Riordino e riposo"
+    },
+    "why": {
+      "shop": "Luna in un segno di Venere, del Sole o della Luna: gusto e gioia nello scegliere.",
+      "hair": "Luna crescente in un segno di terra o di fuoco: i capelli ricrescono forti.",
+      "date": "Luna in un segno d’amore e di piacere, Venere non retrograda.",
+      "start": "Subito dopo la luna nuova, Luna in un segno d’azione.",
+      "rest": "Luna calante in un segno di ordine o di quiete."
+    },
+    "mercuryRx": "Mercurio retrogrado: prudenza con grandi acquisti e contratti.",
+    "venusRx": "Venere retrograda: niente cambi di look drastici.",
+    "moonIn": "Luna in {sign}",
+    "pickDay": "Tocca un giorno per vedere i dettagli.",
+    "nothing": "Niente di speciale in questo giorno: un giorno come gli altri.",
+    "note": "Regole tradizionali del calendario lunare, calcolate sul cielo vero (mezzogiorno UTC). Per intrattenimento."
   }
 }

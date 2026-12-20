@@ -8412,5 +8412,40 @@
       "Jupiter": "Dobra na prośby, naukę, podróże i duże plany.",
       "Saturn": "Dobra na porządki, pracę w skupieniu i rzeczy na lata."
     }
+  },
+  "BestDays": {
+    "week": [
+      "Pn",
+      "Wt",
+      "Śr",
+      "Cz",
+      "Pt",
+      "So",
+      "Nd"
+    ],
+    "kicker": "Kalendarz dobrych dni",
+    "title": "Kiedy kupować, ścinać włosy i umawiać się",
+    "lead": "Księżyc zmienia znak co dwa, trzy dni. Tradycyjny kalendarz księżycowy mówi, które dni sprzyjają czemu. Wybierz, czego szukasz.",
+    "all": "Wszystko",
+    "acts": {
+      "shop": "Zakupy",
+      "hair": "Fryzjer",
+      "date": "Randka",
+      "start": "Nowe początki",
+      "rest": "Porządki i odpoczynek"
+    },
+    "why": {
+      "shop": "Księżyc w znaku Wenus, Słońca lub Księżyca: gust i radość z wyboru.",
+      "hair": "Księżyc przybywający w znaku ziemi lub ognia: włosy rosną mocne.",
+      "date": "Księżyc w znaku miłości i przyjemności, Wenus nie jest retrogradna.",
+      "start": "Tuż po nowiu, Księżyc w znaku działania.",
+      "rest": "Księżyc ubywający w znaku porządku lub wyciszenia."
+    },
+    "mercuryRx": "Merkury retrogradny: ostrożnie z dużymi zakupami i umowami.",
+    "venusRx": "Wenus retrogradna: bez radykalnych zmian wyglądu.",
+    "moonIn": "Księżyc: {sign}",
+    "pickDay": "Dotknij dnia, aby zobaczyć szczegóły.",
+    "nothing": "W tym dniu nic szczególnego: dzień jak każdy inny.",
+    "note": "Tradycyjne zasady kalendarza księżycowego, liczone na prawdziwym niebie (południe UTC). Dla rozrywki."
   }
 }

@@ -8412,5 +8412,40 @@
       "Jupiter": "Good for requests, study, travel and big plans.",
       "Saturn": "Good for tidying, focused work and pieces for years."
     }
+  },
+  "BestDays": {
+    "week": [
+      "Mo",
+      "Tu",
+      "We",
+      "Th",
+      "Fr",
+      "Sa",
+      "Su"
+    ],
+    "kicker": "Calendar of good days",
+    "title": "When to shop, cut your hair and go on a date",
+    "lead": "The Moon changes sign every two or three days. The traditional lunar calendar says which days favour what. Choose what you are looking for.",
+    "all": "Everything",
+    "acts": {
+      "shop": "Shopping",
+      "hair": "Haircut",
+      "date": "Date",
+      "start": "New starts",
+      "rest": "Tidying and rest"
+    },
+    "why": {
+      "shop": "Moon in a sign of Venus, the Sun or the Moon: taste and joy in choosing.",
+      "hair": "Waxing Moon in an earth or fire sign: hair grows back strong.",
+      "date": "Moon in a sign of love and pleasure, Venus not retrograde.",
+      "start": "Just after the new moon, Moon in a sign of action.",
+      "rest": "Waning Moon in a sign of order or quiet."
+    },
+    "mercuryRx": "Mercury retrograde: careful with big purchases and contracts.",
+    "venusRx": "Venus retrograde: no drastic changes of look.",
+    "moonIn": "Moon in {sign}",
+    "pickDay": "Tap a day to see the details.",
+    "nothing": "Nothing special on this day: an ordinary day.",
+    "note": "Traditional lunar-calendar rules, computed on the real sky (noon UTC). For entertainment."
   }
 }
