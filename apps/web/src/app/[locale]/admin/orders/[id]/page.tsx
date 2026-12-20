@@ -7,6 +7,8 @@ import { OrderControls } from "@/components/admin/OrderControls";
 import { Card, PageHead } from "@/components/admin/ui";
 import { Link } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
+import { OrderPdfButton } from "@/components/account/OrderPdfButton";
+import { getSettings } from "@/lib/settings";
 
 export default async function AdminOrder({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
@@ -18,6 +20,13 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
   if (!o) notFound();
   const money = (n: number) => fmt.number(Number(n), { style: "currency", currency: o.currency, maximumFractionDigits: 0 });
   const a = (o.shipping_address ?? {}) as Record<string, string>;
+  const W = (m: Record<string, string>) => m[locale] ?? m.en!;
+  const c = (await getSettings()).contact;
+  const items = (o.order_items as { title: string; price: number }[]).map((i) => ({ title: i.title, price: money(i.price) }));
+  const pdfO = { number: o.number as number, date: fmt.dateTime(new Date(o.created_at), { dateStyle: "long" }), status: d.status[o.status as keyof typeof d.status] ?? o.status, method: (d.orders.methods[o.shipping_method as keyof typeof d.orders.methods] as string | undefined) ?? o.shipping_method, tracking: o.tracking, items, subtotal: money(o.subtotal), shipping: money(o.shipping), total: money(o.total) };
+  const pdfL = { pdf: W({ pl: "PDF zamówienia", en: "Order PDF", it: "PDF ordine" }), title: W({ pl: "Zamówienie", en: "Order", it: "Ordine" }), pieces: d.orders.items, subtotal: "Subtotal", shipping: d.orders.method, total: d.common.total, status: W({ pl: "Stan", en: "Status", it: "Stato" }), method: d.orders.method, tracking: d.orders.tracking, note: "", footer: [c.company || "House of Venus", c.nip ? `NIP ${c.nip}` : "", "houseofvenus.pl"].filter(Boolean).join(" · ") };
+  const slip = [`## ${d.orders.customer}`, [a.name, o.email, a.phone].filter(Boolean).join("\n"), `## ${d.orders.address}`, [a.line1, a.line2, `${a.postcode ?? ""} ${a.city ?? ""}`.trim(), a.country].filter(Boolean).join("\n"), o.notes ? `## ${d.orders.notes}\n\n${o.notes}` : ""].filter(Boolean).join("\n\n");
+  const pdfBtn = "inline-flex h-10 items-center gap-2 rounded-full border border-black/10 px-4 text-sm hover:bg-black/[0.04] dark:border-white/15 dark:hover:bg-white/5 disabled:opacity-50";
   return (
     <>
       <Link href="/admin/orders" className="mb-5 inline-flex h-11 items-center gap-2 rounded-full border border-black/10 px-4 text-sm text-black/70 hover:bg-black/[0.04] hover:text-black dark:border-white/15 dark:text-white/70 dark:hover:bg-white/5"><span aria-hidden className="text-base">←</span> {d.orders.title}</Link>
@@ -58,9 +67,17 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
           )}
           {o.notes && <Card title={d.orders.notes}><p className="text-sm whitespace-pre-line">{o.notes}</p></Card>}
         </div>
-        <Card className="h-fit xl:sticky xl:top-6">
+        <div className="h-fit space-y-4 xl:sticky xl:top-6">
+        <Card title="PDF">
+          <div className="flex flex-wrap gap-2">
+            <OrderPdfButton lang={locale} o={pdfO} L={pdfL} className={pdfBtn} />
+            <OrderPdfButton lang={locale} o={pdfO} L={{ ...pdfL, pdf: W({ pl: "List przewozowy (do paczki)", en: "Packing slip", it: "Distinta per il pacco" }), title: W({ pl: "List przewozowy", en: "Packing slip", it: "Distinta" }) }} extra={slip} file="packing-slip" className={pdfBtn} />
+          </div>
+        </Card>
+        <Card>
           <OrderControls id={o.id} status={o.status} tracking={o.tracking ?? ""} notes={o.admin_notes ?? ""} d={{ setStatus: d.orders.setStatus, tracking: d.orders.tracking, adminNotes: d.orders.adminNotes, help: d.orders.statusHelp, save: d.common.save, saved: d.common.saved, status: d.status }} />
         </Card>
+        </div>
       </div>
     </>
   );

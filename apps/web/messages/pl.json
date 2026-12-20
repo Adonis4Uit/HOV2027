@@ -964,7 +964,13 @@
         "delivered": "Paczka dotarła. Jeśli coś jest nie tak, napisz do nas: masz 14 dni na zwrot.",
         "cancelled": "Zamówienie anulowane: nic nie zostało pobrane albo pieniądze wróciły do Ciebie.",
         "refunded": "Zwrot gotowy: pieniądze wracają tą samą drogą, którą zapłaciłaś."
-      }
+      },
+      "pdf": "Podsumowanie PDF",
+      "pdfTitle": "Zamówienie",
+      "pdfPieces": "Rzeczy",
+      "pdfStatus": "Stan",
+      "pdfMethod": "Dostawa",
+      "pdfNote": "To podsumowanie zamówienia, nie faktura. Fakturę wysyłamy osobno, jeśli o nią poprosisz."
     },
     "profile": {
       "title": "Profil astralny",

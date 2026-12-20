@@ -9,6 +9,7 @@ import { getSession } from "@/lib/supabase/server";
 import { getUiMedia } from "@/lib/site-media";
 import { getSettings } from "@/lib/settings";
 import { OrderTimeline } from "@/components/extras/OrderTimeline";
+import { OrderPdfButton } from "@/components/account/OrderPdfButton";
 
 const STEPS = ["pending", "paid", "shipped", "delivered"] as const;
 
@@ -41,6 +42,8 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
     );
   const legend = ["pending", "paid", "shipped", "delivered", "cancelled", "refunded"] as const;
   const tl = await getTranslations("Legal");
+  const st = await getSettings();
+  const pdfL = { pdf: t("orders.pdf"), title: t("orders.pdfTitle"), pieces: t("orders.pdfPieces"), subtotal: t("orders.subtotal"), shipping: t("orders.shipping"), total: t("orders.total"), status: t("orders.pdfStatus"), method: t("orders.pdfMethod"), tracking: t("orders.tracking"), note: t("orders.pdfNote"), footer: [st.contact.company || "House of Venus", st.contact.nip ? `NIP ${st.contact.nip}` : "", "houseofvenus.pl"].filter(Boolean).join(" · ") };
   return (
     <div className="space-y-6">
     {(await getSettings()).legal.withdrawal.on && (
@@ -104,6 +107,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
               <div className="flex flex-wrap gap-x-4 gap-y-1 pt-3 text-xs">
                 <Link href="/help" className="text-muted underline-offset-4 hover:text-ink hover:underline">{t("orders.help")}</Link>
                 {mail && <a href={`mailto:${mail}?subject=${encodeURIComponent(`House of Venus #${o.number}`)}`} className="text-muted underline-offset-4 hover:text-ink hover:underline">{t("orders.write")}</a>}
+                <OrderPdfButton lang={locale} L={pdfL} o={{ number: o.number, date: fmt.dateTime(new Date(o.created_at), { dateStyle: "long" }), status: t(`status.${o.status}`), method: o.shipping_method, tracking: o.tracking, items: o.order_items.map((i) => ({ title: i.title, price: money(i.price, o.currency) })), subtotal: money(o.subtotal, o.currency), shipping: money(o.shipping, o.currency), total: money(o.total, o.currency) }} />
               </div>
               {o.status === "pending" && (
                 <div className="space-y-3 pt-4">

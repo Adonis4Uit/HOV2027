@@ -6,6 +6,7 @@ import { SolarReturn } from "@/components/lab/LabAccount";
 import { VenusStory } from "@/components/lab/VenusStory";
 import { WardrobeWheel } from "@/components/lab/WardrobeWheel";
 import { PageHero } from "@/components/ui/PageHero";
+import { PagePdfButton } from "@/components/ui/PagePdfButton";
 import { available } from "@/lib/catalog";
 import { categoryLabel, getCategories } from "@/lib/categories";
 import { productImage } from "@/lib/media";
@@ -43,7 +44,7 @@ export default async function WardrobePage({ params }: { params: Promise<{ local
           ))}
         </ul>
       </nav>
-      <div className="mx-auto max-w-[1440px] space-y-24 px-4 py-16 sm:px-6 md:py-24 [&_section]:scroll-mt-32">
+      <div id="hov-wardrobe" className="mx-auto max-w-[1440px] space-y-24 px-4 py-16 sm:px-6 md:py-24 [&_section]:scroll-mt-32">
         {wheelOn && <WardrobeWheel signs={signs} cats={catNames} shop={settings.shopEnabled} show={{ wheel: lab.wheel, tension: lab.tension, decans: lab.decans }} />}
         {lab.scent && <ScentBar signs={signs} />}
         {lab.palette && <AstroPalette signs={signs} shop={settings.shopEnabled} />}
@@ -51,6 +52,10 @@ export default async function WardrobePage({ params }: { params: Promise<{ local
         {lab.light && pieces.length > 0 && <LightSim pieces={pieces} />}
         {lab.story && <VenusStory signs={signs} />}
         {lab.birthday && <div id="birthday" className="scroll-mt-32"><SolarReturn signs={signs} shop={settings.shopEnabled} /></div>}
+      </div>
+      <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-2 px-4 pb-20 text-center sm:px-6" data-pdf-skip>
+        <p className="max-w-md text-sm text-muted">{({ pl: "Zapisz swoją astralną garderobę jako PDF: to, co widzisz teraz na stronie (Twój znak, kolory, zapach).", en: "Save your astral wardrobe as a PDF: what you see on the page right now (your sign, colours, scent).", it: "Salva il tuo guardaroba astrale in PDF: quello che vedi ora nella pagina (il tuo segno, i colori, il profumo)." } as Record<string, string>)[locale] ?? ""}</p>
+        <PagePdfButton label={({ pl: "Moja garderoba w PDF", en: "My wardrobe as PDF", it: "Il mio guardaroba in PDF" } as Record<string, string>)[locale] ?? "PDF"} title={t("metaTitle")} kicker="House of Venus · Venus Lab" target="hov-wardrobe" lang={locale} file="house-of-venus-wardrobe" />
       </div>
     </>
   );

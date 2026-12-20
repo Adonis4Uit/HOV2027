@@ -7,6 +7,7 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { PaymentInstructions } from "@/components/account/PaymentInstructions";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { PrintButton } from "@/components/readings/PrintButton";
+import { PagePdfButton } from "@/components/ui/PagePdfButton";
 import { Link, redirect } from "@/i18n/navigation";
 import { cityById } from "@/lib/cities";
 import { getSiteImages, ph } from "@/lib/site-media";
@@ -81,6 +82,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
         <p className="mt-4 font-display text-xl italic">{subject.name}{date ? ` · ${fmt.dateTime(new Date(`${date}T12:00:00Z`), { dateStyle: "long" })}` : ""}{subject.city ? ` · ${subject.city}` : ""}</p>
         <div className="mt-8 flex justify-center gap-3 print:hidden">
           <PrintButton label={t("print")} />
+          <PagePdfButton label="PDF" lang={locale} title={t(`kinds.${r.kind}.title`)} kicker={`House of Venus · #${r.number}`} subtitle={[subject.name, date ? fmt.dateTime(new Date(`${date}T12:00:00Z`), { dateStyle: "long" }) : "", subject.city ?? ""].filter(Boolean).join(" · ")} file={`house-of-venus-reading-${r.number}`} />
           <BackLink href="/account/readings">{t("back")}</BackLink>
         </div>
       </header>

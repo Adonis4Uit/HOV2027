@@ -964,7 +964,13 @@
         "delivered": "Il pacco è arrivato. Se qualcosa non va, scrivici: hai 14 giorni per il reso.",
         "cancelled": "Ordine annullato: non è stato addebitato niente, oppure i soldi ti sono tornati.",
         "refunded": "Rimborso fatto: i soldi tornano per la stessa strada con cui hai pagato."
-      }
+      },
+      "pdf": "Riepilogo PDF",
+      "pdfTitle": "Ordine",
+      "pdfPieces": "Pezzi",
+      "pdfStatus": "Stato",
+      "pdfMethod": "Consegna",
+      "pdfNote": "Questo è un riepilogo dell’ordine, non una fattura. La fattura la mandiamo a parte se la chiedi."
     },
     "profile": {
       "title": "Profilo astrale",

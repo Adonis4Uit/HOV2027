@@ -964,7 +964,13 @@
         "delivered": "The parcel has arrived. If something is not right, write to us: you have 14 days to return it.",
         "cancelled": "Order cancelled: nothing was charged, or the money went back to you.",
         "refunded": "Refund done: the money goes back the same way you paid."
-      }
+      },
+      "pdf": "Summary PDF",
+      "pdfTitle": "Order",
+      "pdfPieces": "Pieces",
+      "pdfStatus": "Status",
+      "pdfMethod": "Delivery",
+      "pdfNote": "This is an order summary, not an invoice. We send the invoice separately if you ask for one."
     },
     "profile": {
       "title": "Astral profile",
