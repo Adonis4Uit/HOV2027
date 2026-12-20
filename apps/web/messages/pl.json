@@ -8461,5 +8461,11 @@
     "venus": "Znaki Wenus",
     "compareWith": "Porównaj z inną rzeczą",
     "back": "Sklep"
+  },
+  "Seasons": {
+    "kicker": "Pory astrologiczne",
+    "title": "Koło pór roku",
+    "lead": "Słońce przechodzi przez jeden znak w miesiąc i barwi go swoimi kolorami. Teraz trwa pora znaku {sign}. Przy każdym znaku data początku jego pory.",
+    "now": "Teraz"
   }
 }

@@ -8461,5 +8461,11 @@
     "venus": "Segni di Venere",
     "compareWith": "Confronta con un altro capo",
     "back": "Shop"
+  },
+  "Seasons": {
+    "kicker": "Stagioni astrologiche",
+    "title": "La ruota delle stagioni",
+    "lead": "Il Sole attraversa un segno al mese e lo colora dei suoi colori. Adesso è la stagione di {sign}. Accanto a ogni segno, la data in cui comincia la sua stagione.",
+    "now": "Adesso"
   }
 }

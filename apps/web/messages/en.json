@@ -8461,5 +8461,11 @@
     "venus": "Venus signs",
     "compareWith": "Compare with another piece",
     "back": "Shop"
+  },
+  "Seasons": {
+    "kicker": "Astrological seasons",
+    "title": "The wheel of the seasons",
+    "lead": "The Sun walks one sign a month and colours it. Now it is the season of {sign}. Next to each sign, the date its season starts.",
+    "now": "Now"
   }
 }
