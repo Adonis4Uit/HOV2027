@@ -1,4 +1,5 @@
 import { LabStrip } from "@/components/lab/LabStrip";
+import { OracleNav } from "@/components/oracle/OracleNav";
 import { VenusQuizTeaser } from "@/components/quiz/VenusQuizTeaser";
 import { getSettings, sectionOn } from "@/lib/settings";
 import { notFound } from "next/navigation";
@@ -89,6 +90,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
           </div>
         </nav>
       </header>
+      <OracleNav current="/venus" />
 
       <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-20">
         <VenusNow v={vn} emblem={imgsV.emblems[vn.sign]} signs={signs} signsIn={signsIn} />

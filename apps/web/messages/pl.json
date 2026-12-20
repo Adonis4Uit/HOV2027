@@ -52,7 +52,12 @@
     "reports": "Raporty AI",
     "calculators": "Kalkulatory",
     "energies": "Energie 1–22",
-    "numbers": "Znaczenie liczb"
+    "numbers": "Znaczenie liczb",
+    "oracleTools": "Narzędzia wyroczni",
+    "grpOracle": "Astrologia i wyrocznia",
+    "grpBoutique": "Butik",
+    "grpHouse": "Dom i społeczność",
+    "grpMore": "Więcej"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",

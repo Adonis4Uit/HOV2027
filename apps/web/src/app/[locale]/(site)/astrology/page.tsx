@@ -1,4 +1,5 @@
 import { LabStrip } from "@/components/lab/LabStrip";
+import { OracleNav } from "@/components/oracle/OracleNav";
 import { SIGNS } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -111,6 +112,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
           </div>
         </div>
       </header>
+      <OracleNav current="/astrology" />
 
       {/* ——— The sky today ——— */}
       <section id="sky" className="scroll-mt-24 border-b border-hairline">

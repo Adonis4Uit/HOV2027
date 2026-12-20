@@ -14,6 +14,15 @@ import { labelOf, type NavItem } from "@/lib/site-structure";
 import { HeaderScroll } from "./HeaderScroll";
 import { HEADER_DEFAULT, headerCss, headerFontsHref, type HeaderStyle } from "@/lib/header-style";
 import { linkAllowed, SECTIONS_DEFAULT, type Sections } from "@/lib/sections";
+import { getSettings } from "@/lib/settings";
+import { ORACLE_TOOLS } from "@/components/oracle/OracleNav";
+
+/** Groups of the phone menu's extra entries (Admin › Features › «menuGroups»). */
+const GROUP_OF: Record<string, "grpOracle" | "grpBoutique" | "grpHouse"> = {
+  ...Object.fromEntries(ORACLE_TOOLS.map((x) => [x.href, "grpOracle" as const])),
+  "/gifts": "grpBoutique", "/scanner": "grpBoutique", "/fitting": "grpBoutique", "/shop": "grpBoutique", "/drops": "grpBoutique", "/looks": "grpBoutique", "/wardrobe": "grpBoutique",
+  "/about": "grpHouse", "/social": "grpHouse", "/salon": "grpHouse", "/account": "grpHouse", "/journal": "grpHouse", "/atelier": "grpHouse", "/zine": "grpHouse", "/help": "grpHouse",
+};
 
 export async function SiteHeader({ shopEnabled = true, items, extra, locale, sections = SECTIONS_DEFAULT, look = HEADER_DEFAULT }: { shopEnabled?: boolean; items: NavItem[]; extra: NavItem[]; locale: string; sections?: Sections; look?: HeaderStyle }) {
   const t = await getTranslations("Nav");
@@ -25,7 +34,18 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
     // A sub-menu always opens with the entry itself, so its own page stays one click away.
     return { ...own, children: kids.length && !kids.some((c) => c.href === x.href) ? [own, ...kids] : kids };
   });
-  const secondary = extra.filter(keep).map((x) => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon, iconUrl: x.iconUrl }));
+  const groupsOn = (await getSettings()).features.menuGroups !== false;
+  // With groups on, «Astrology» on the computer opens every oracle tool (not only the two of its sub-menu).
+  if (groupsOn) {
+    const astro = nav.find((x) => x.href === "/astrology");
+    if (astro) {
+      const own = astro.children.length ? astro.children : [{ href: astro.href, label: astro.label, icon: astro.icon, iconUrl: astro.iconUrl }];
+      const more = ORACLE_TOOLS.filter((x) => linkAllowed(x.href, sections) && !own.some((c) => c.href === x.href) && !nav.some((n) => n.href === x.href)).map((x) => ({ href: x.href, label: tr(x.key), icon: x.icon, iconUrl: undefined as string | undefined }));
+      astro.children = [...own, ...more];
+    }
+  }
+  const secondary = extra.filter(keep).map((x) => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon, iconUrl: x.iconUrl, group: groupsOn ? (GROUP_OF[x.href] ?? "grpMore") : undefined }));
+  const groupNames = { grpOracle: t("grpOracle"), grpBoutique: t("grpBoutique"), grpHouse: t("grpHouse"), grpMore: t("grpMore") };
   const roomy = nav.length <= 7;
   const fonts = headerFontsHref(look);
   return (
@@ -41,6 +61,7 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
           <MobileMenu
             items={nav.flatMap((x) => [{ href: x.href, label: x.label, icon: x.icon, iconUrl: x.iconUrl }, ...x.children.filter((c) => c.href !== x.href)])}
             secondary={secondary}
+            groupNames={groupNames}
             label={t("menu")}
             closeLabel={t("close")}
             footnote={t("menuNote")}
@@ -54,8 +75,8 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
                   {it.label}
                   <svg aria-hidden viewBox="0 0 10 6" className="h-1.5 w-2.5 transition-transform duration-300 group-hover/sub:rotate-180 group-focus-within/sub:rotate-180"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
                 </Link>
-                <div className="hov-hd-drop invisible absolute top-full left-1/2 z-[80] w-64 -translate-x-1/2 translate-y-1 pt-7 opacity-0 transition-[opacity,transform,visibility] duration-300 ease-[var(--hov-ease)] group-hover/sub:visible group-hover/sub:translate-y-0 group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:translate-y-0 group-focus-within/sub:opacity-100">
-                  <ul role="menu" className="border border-hairline bg-bg py-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)]">
+                <div className={cn("hov-hd-drop invisible absolute top-full left-1/2 z-[80] ", it.children.length > 6 ? "w-[34rem]" : "w-64", " -translate-x-1/2 translate-y-1 pt-7 opacity-0 transition-[opacity,transform,visibility] duration-300 ease-[var(--hov-ease)] group-hover/sub:visible group-hover/sub:translate-y-0 group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:translate-y-0 group-focus-within/sub:opacity-100")}>
+                  <ul role="menu" className={cn("border border-hairline bg-bg py-2 ", it.children.length > 6 && "grid grid-cols-2", " shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)]")}>
                     {it.children.map((c) => (
                       <li key={c.href} role="none">
                         <Link href={c.href} role="menuitem" className="group/it flex items-center gap-3 px-4 py-3 text-[11px] tracking-[0.22em] text-muted uppercase transition-colors hover:bg-surface hover:text-ink">

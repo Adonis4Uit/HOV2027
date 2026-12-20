@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OracleNav } from "@/components/oracle/OracleNav";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Icon, type IconName } from "@/components/icons/Icon";
@@ -40,6 +41,7 @@ export default async function CalculatorsPage({ params }: { params: Promise<{ lo
   return (
     <>
       <PageHero image={(await getSiteImages()).pages.calculator} align="center" kicker={t("kicker")} title1={t("title")} lead={t("lead")} />
+      <OracleNav current="/calculators" />
       <section className="mx-auto grid max-w-[1280px] gap-4 px-6 py-14 sm:grid-cols-2 md:py-20 lg:grid-cols-3">
         {list.map(([k, href, ic, , paid]) => (
           <Link key={k} href={href} className="group flex min-h-40 flex-col overflow-hidden rounded-xl border border-hairline p-6 transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_24px_50px_-30px_rgba(0,0,0,.5)]">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OracleNav } from "@/components/oracle/OracleNav";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CardImage } from "@/components/matrix/CardImage";
@@ -28,6 +29,7 @@ export default async function EnergiesPage({ params }: { params: Promise<{ local
   return (
     <>
       <PageHero image={imgs.pages.matrix} align="center" kicker={t("kicker")} title1={t("idxTitle")} lead={t("lead")} />
+      <OracleNav current="/matrix/energy" />
       <section className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-4 gap-y-10 px-6 py-14 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
         {oracle.arcana.map((a) => (
           <Link key={a.n} href={`/matrix/energy/${a.n}`} className="group block">

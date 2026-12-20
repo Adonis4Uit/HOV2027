@@ -52,7 +52,12 @@
     "reports": "AI reports",
     "calculators": "Calculators",
     "energies": "Energies 1–22",
-    "numbers": "Number meanings"
+    "numbers": "Number meanings",
+    "oracleTools": "Oracle tools",
+    "grpOracle": "Astrology and oracle",
+    "grpBoutique": "Boutique",
+    "grpHouse": "House and community",
+    "grpMore": "More"
   },
   "Transit": {
     "now": "Venus in {sign}",

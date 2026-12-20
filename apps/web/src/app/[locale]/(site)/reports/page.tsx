@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OracleNav } from "@/components/oracle/OracleNav";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Icon } from "@/components/icons/Icon";
@@ -37,6 +38,7 @@ export default async function ReportsPage({ params }: { params: Promise<{ locale
       <PageHero image={imgs.pages.readings} align="center" kicker={t("kicker")} title1={t("title")} lead={t("lead")}>
         <Link href="/account/reports" className="inline-flex min-h-12 items-center gap-2 border border-white/40 px-6 text-[11px] tracking-[0.24em] text-white uppercase backdrop-blur-sm hover:bg-white/10"><Icon name="journal" className="h-4 w-4" />{t("mine")}</Link>
       </PageHero>
+      <OracleNav current="/reports" />
       <section className="mx-auto max-w-[1440px] px-6 py-14 md:py-20">
         <ul className="mb-12 grid gap-4 sm:grid-cols-3">
           {why.map(([ic, a, b], i) => (

@@ -1,4 +1,5 @@
 import { sectionOn } from "@/lib/settings";
+import { OracleNav } from "@/components/oracle/OracleNav";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -30,6 +31,7 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
       <PageHero page="tarot" image={heroImg.tarot} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-16">
         <Link href="/matrix" className={heroBtnGhost}>{t("toMatrix")} →</Link>
       </PageHero>
+      <OracleNav current="/tarot" />
       <TarotDeck signs={signs} />
 
       <section className="mx-auto max-w-[1440px] px-6 pt-20 md:pt-28">

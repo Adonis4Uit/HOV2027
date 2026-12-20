@@ -52,7 +52,12 @@
     "reports": "Report IA",
     "calculators": "Calcolatori",
     "energies": "Energie 1–22",
-    "numbers": "Significato dei numeri"
+    "numbers": "Significato dei numeri",
+    "oracleTools": "Strumenti dell'oracolo",
+    "grpOracle": "Astrologia e oracolo",
+    "grpBoutique": "Boutique",
+    "grpHouse": "Casa e comunità",
+    "grpMore": "Altro"
   },
   "Transit": {
     "now": "Venere in {sign}",

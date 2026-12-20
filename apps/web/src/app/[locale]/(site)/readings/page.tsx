@@ -1,4 +1,5 @@
 import { eurOf } from "@/lib/money";
+import { OracleNav } from "@/components/oracle/OracleNav";
 import { notFound } from "next/navigation";
 import { getOracleHelpers } from "@/lib/oracle";
 import type { Metadata } from "next";
@@ -40,6 +41,7 @@ export default async function ReadingsPage({ params }: { params: Promise<{ local
           {[2, 3, 17].map((n, i) => (
             <div key={n} className="w-[150px]" style={{ transform: `rotate(${(i - 1) * 6}deg) translateY(${i === 1 ? -16 : 0}px)` }}>
               <ArcanumCard a={arcanum(n)} lang={lang} sizes="150px" />
+              <OracleNav current="/readings" />
             </div>
           ))}
         </div>} />

@@ -19,7 +19,7 @@ import { InstallApp } from "./InstallApp";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
-type Item = { href: string; label: string; icon?: IconName; iconUrl?: string };
+type Item = { href: string; label: string; icon?: IconName; iconUrl?: string; group?: string };
 
 /**
  * Full-screen menu for small screens. It is portalled to <body>: the header has a
@@ -32,9 +32,11 @@ export function MobileMenu({
   label,
   closeLabel,
   footnote,
+  groupNames,
 }: {
   items: Item[];
   secondary: Item[];
+  groupNames?: Record<string, string>;
   label: string;
   closeLabel: string;
   footnote: string;
@@ -144,17 +146,30 @@ export function MobileMenu({
                   <Icon name="arrow" className="h-3.5 w-3.5 text-gold" />
                 </Link>
               )}
-              {secondary.filter((it) => !(hovApp?.menu && it.href === "/hovapp")).map((it) => (
-                <Link
-                  key={it.href}
-                  href={it.href}
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-3 text-[11px] tracking-[0.24em] text-muted uppercase"
-                >
-                  <NavIcon name={it.icon} url={it.iconUrl} className="h-4 w-4 text-gold" />
-                  {it.label}
-                </Link>
-              ))}
+              {(() => {
+                const list = secondary.filter((it) => !(hovApp?.menu && it.href === "/hovapp"));
+                const row = (it: Item) => (
+                  <Link key={it.href} href={it.href} onClick={() => setOpen(false)} className="flex min-h-10 items-center gap-3 text-[11px] tracking-[0.24em] text-muted uppercase">
+                    <NavIcon name={it.icon} url={it.iconUrl} className="h-4 w-4 shrink-0 text-gold" />
+                    <span className="min-w-0 truncate">{it.label}</span>
+                  </Link>
+                );
+                if (!list.some((it) => it.group)) return list.map(row);
+                const order = ["grpOracle", "grpBoutique", "grpHouse", "grpMore"];
+                return order.map((g, gi) => {
+                  const xs = list.filter((it) => (it.group ?? "grpMore") === g);
+                  if (!xs.length) return null;
+                  return (
+                    <details key={g} open={gi === 0} className="group/g border-t border-hairline pt-2">
+                      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-display text-xl [&::-webkit-details-marker]:hidden">
+                        {groupNames?.[g] ?? g}
+                        <span className="flex items-center gap-2 font-mono text-[10px] text-muted">{xs.length}<svg aria-hidden viewBox="0 0 10 6" className="h-1.5 w-2.5 transition-transform group-open/g:rotate-180"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg></span>
+                      </summary>
+                      <div className="grid grid-cols-2 gap-x-4 pb-3">{xs.map(row)}</div>
+                    </details>
+                  );
+                });
+              })()}
             </div>
 
             <div className="shrink-0 space-y-4 px-6 pt-8 pb-6">
