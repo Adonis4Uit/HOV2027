@@ -156,7 +156,7 @@ export function ModelPicker({ prov0, onPick, onClose, x, chosen = [], left, max 
     setOpts(null);
     const r = await aiModels(pv);
     const b: Record<string, Bill3> = {};
-    for (const i of r.info ?? []) if (i.billing) { b[fixModel(i.id)] = i.billing; billCache[fixModel(i.id)] = i.billing; }
+    for (const i of ("info" in r ? r.info : undefined) ?? []) if (i.billing) { b[fixModel(i.id)] = i.billing; billCache[fixModel(i.id)] = i.billing; }
     setBills((o) => ({ ...o, ...b }));
     setOpts(r.ok ? (r.models ?? []) : []);
   };
