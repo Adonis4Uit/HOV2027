@@ -1867,3 +1867,11 @@ Realigned from sessions 30–31. Checked: `hov_import_queue` rows 100–153 all 
   `explain`, only text of the own report, 14/day/report, free→sub models, events step `explain`; deployed d5f79a3).
   Free reports end with the Letters from Venus sign-up (idea 13). Living lists created: `docs/it/LISTA-LAVORI.md`,
   `docs/it/IDEE.md`, `docs/it/RIPRESA.md` (CLAUDE.md rule 15). Typecheck d5f79a3 = exit 0.
+- 19:40 → : owner asked items 13, 14, 16 of the work list. **16** was already live (Extra theme «images», 14 pictures in
+  `media/gen/extra/*`). **14 done**: `components/admin/FilesOverview.tsx` on top of Admin › File manager (admins):
+  bucket media/social → by folder, by type, 40 biggest, duplicates (same eTag+size, uploads only), uploads not referenced
+  anywhere (site_settings, site_media, products, articles, auctions, looks, order_items, community, forum, social,
+  tarot_decks, ai_images, gen_orders layout/body, readings body; gen/ excluded) with multi-select «Move to the trash»;
+  route ops `report`, `trash`, `untrash` (move to/from `trash/` in the bucket); RPC `admin_files_report` (v3).
+  **13 (mega upgrade page by page) is next**: no browser in the sandbox, so do it by code review page by page (shop,
+  astrology, matrix, tarot, numerology, account), 390 px rules (no cut text in buttons, scroll hints), everything editable.

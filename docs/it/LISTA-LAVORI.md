@@ -21,10 +21,8 @@
 
 ### Grandi lavori non iniziati
 12. **HOV APP standalone**: interfaccia dentro l'APK, contenuti sincronizzati dal sito, cache, aggiornamento all'apertura / ogni X ore, impostazioni nell'app e nell'admin.
-13. **Mega upgrade pagina per pagina** del sito: shop, astrologia, matrice, tarocchi, numerologia, account, con controllo da telefono di ogni pagina.
-14. **Super dashboard del File manager** (spazio occupato, doppioni, spostamenti in massa, foto non usate).
+13. **Mega upgrade pagina per pagina** (IN CORSO, prossimo) del sito: shop, astrologia, matrice, tarocchi, numerologia, account, con controllo da telefono di ogni pagina.
 15. Nuove skin del sito, set di icone alternativi (Higgsfield, economico), più effetti.
-16. Pagina Extra: tema «immagini» (ogni riquadro con la sua foto che sfuma); le immagini sono ancora da generare.
 
 ### Iniziati ma non finiti
 17. Immagini 2.0: badge della provenienza (server / Supabase) su tutte le immagini rimaste, editor effetti «salva come nuova» nella scheda info, controllo che ogni immagine sia sostituibile.
@@ -37,5 +35,10 @@
 24. Azioni dell'admin oltre al Save: dopo una nuova pubblicazione possono ancora dare «Opening the page again». Serve una chiave fissa nelle variabili di Hostinger.
 
 ## Fatti oggi (20/12, per riferimento)
+- Sera: banner dei report rifatto (spazio vuoto al centro), niente numero d'ordine, grafico in mezzo al testo (matrice /
+  quadrato di Pitagora / ruota dello zodiaco), banner di chiusura, «spiegamelo semplice», iscrizione alle Lettere sotto i
+  report gratuiti, case nel tema natale dell'app, **super dashboard del File manager** (Panoramica dello spazio:
+  cartelle, tipi, più grandi, doppioni, caricate non usate, cestino), pagina Extra con le immagini (già attiva, tema
+  «images» con le 14 foto).
 Recupero dei report bloccati, Problemi e terminale, Report di HOV con copertina, dati, carte, grafico in mezzo al testo e banner di chiusura, anteprima e modifica dell'admin, editor tipo Word con aiuto IA (anche per le letture), tipi di servizio IA e credito, priorità gratis → abbonamento → a consumo, copia dei modelli su altri report, limite giornaliero per singolo report, campi numerici senza lo «0» bloccato, PDF (ordini, distinta del pacco, letture, guardaroba, profilo), croce celtica con diario dei tarocchi, calendario delle eclissi.
 
