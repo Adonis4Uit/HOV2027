@@ -1607,3 +1607,9 @@ account can continue.
   went off the screen). A set picture that is not in Storage yet never shows broken: `getMediaOverrides` lists the
   `gen/v1`, `gen/v3`, `gen/hero` folders (cached 5 min, `genExisting`) and falls back to the classic picture; the admin
   tile falls back to the original on an image error.
+- **Master options** (owner 10:52): `/admin/master`, only for the super admin (`profiles.super`, adonis.gagliardi@gmail.com).
+  Setting `master` = `{off: [section keys]}` (`lib/master.ts`, action `saveMaster` checks `profile.super`). Sections in
+  `off` vanish from the menu of everyone else (`admin/layout.tsx`), their pages send them back to the overview
+  (client guard in `AdminShell`, server guard on `/aistudio`); the AI helper disappears with «ai» off. The super admin
+  still sees them with an «off» badge. Next: the big super-admin dashboard (server-side guard on every hidden page,
+  per-role / per-person rules).

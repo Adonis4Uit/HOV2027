@@ -43,19 +43,25 @@ const ICONS: Record<string, IconName> = {
   media: "upload",
   files: "atelier",
   notifications: "mail",
+  master: "shield",
   overview: "dashboard", products: "shop", orders: "orders", readings: "reading", users: "users", journal: "journal", newsletter: "mail", settings: "settings",
 };
 
 type ShellDict = { nav: Record<string, string>; roles: Record<string, string>; brand: string; backToSite: string };
 
 /** The Studio: dark rail, quiet canvas. Collapses to a drawer on phones. */
-export function AdminShell({ sections, d, lang, user, children, notices }: { sections: string[]; d: ShellDict; lang: string; user: { name: string; role: string }; children: React.ReactNode; notices?: NoticeConfig }) {
+export function AdminShell({ sections, d, lang, user, children, notices, hidden = [], blocked = [] }: { hidden?: string[]; blocked?: string[]; sections: string[]; d: ShellDict; lang: string; user: { name: string; role: string }; children: React.ReactNode; notices?: NoticeConfig }) {
   const path = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [more, setMore] = useState<boolean | null>(null);
   useEffect(() => setOpen(false), [path]);
   const href = (s: string) => (s === "overview" ? "/admin" : s === "aistudio" ? "/aistudio" : `/admin/${s}`);
+  // A section turned off in «Master options»: whoever opens its address goes back to the overview.
+  const stop = blocked.some((s) => s !== "overview" && (path === href(s) || path.startsWith(href(s) + "/")));
+  useEffect(() => {
+    if (stop) router.replace("/admin");
+  }, [stop, router]);
   const setLang = async (l: string) => {
     await setMyLocale(l);
     router.replace(path, { locale: l });
@@ -85,6 +91,7 @@ export function AdminShell({ sections, d, lang, user, children, notices }: { sec
             >
               <Icon name={ICONS[s] ?? "star"} className={cn("h-[18px] w-[18px]", active ? "text-[#C6A15B]" : "text-white/40 group-hover:text-white/70")} />
               {d.nav[s]}
+              {hidden.includes(s) && <span className="ml-auto rounded-full border border-red-400/40 px-1.5 text-[9px] tracking-wider text-red-300 uppercase">off</span>}
               {active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#C6A15B]" />}
             </Link>
           );
@@ -140,7 +147,7 @@ export function AdminShell({ sections, d, lang, user, children, notices }: { sec
       <PromptPickerHost />
         <main className="hov-admin-main mx-auto max-w-[1400px] min-w-0 px-4 py-8 md:px-10 md:py-10">
           <div className="mb-6 flex justify-end"><AdminCommand sections={sections} nav={d.nav} icons={ICONS} lang={lang} /></div>
-          {children}
+          {stop ? null : children}
         </main>
       </div>
     </div>
