@@ -5,7 +5,7 @@ import { redirect } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
 import { getAiCalls } from "@/lib/ai-admin";
 import { getSettings } from "@/lib/settings";
-import { getMaster } from "@/lib/master";
+import { getMaster, masterBinds } from "@/lib/master";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "AI Venus Studio · House of Venus", robots: { index: false, follow: false } };
@@ -19,7 +19,8 @@ export default async function AiStudioPage({ params, searchParams }: { params: P
   if (!user) return redirect({ href: "/login?next=/aistudio", locale });
   if (role === "customer" || !allowed("aistudio")) return redirect({ href: "/admin", locale });
   // Turned off in «Master options»: only the super admin still gets in.
-  if (!(profile as { super?: boolean } | null)?.super && (await getMaster()).off.includes("aistudio")) return redirect({ href: "/admin", locale });
+  const mst = await getMaster();
+  if (masterBinds(mst, !!(profile as { super?: boolean } | null)?.super) && mst.off.includes("aistudio")) return redirect({ href: "/admin", locale });
   const [s, calls] = await Promise.all([getSettings(), getAiCalls(supabase)]);
   return <AiVenusStudio ai={s.ai} vision={s.vision} calls={calls} start={s0} />;
 }
