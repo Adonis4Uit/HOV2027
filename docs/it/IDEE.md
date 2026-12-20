@@ -20,6 +20,59 @@
 - 46 — compatibilità di gruppo.
 - 47 — lezioni del corso.
 
+## Approvate il 20/12 sera — mega upgrade pagina per pagina (tutto sì)
+Shop 1-7 · Astrologia 8-11 (+ qualcosa di figo) · Matrice 12-15 + **matrice avanzata a schermo intero, semi-3D,
+interattiva, piena di informazioni, animazioni e tarocchi abbinati** · Tarocchi 16-18 · Numerologia 19-21 · Account 22-25
+· Tutte le pagine 26-28. Immagini: **originali di default**; in File manager l'interruttore «versione leggera come
+principale»; a ogni caricamento due versioni (originale + copia leggera `.light.webp`).
+- Fatto: oroscopo del mese (/horoscope), pagina «Uso dell'IA» (/ai), Completa il look, chip «Per la mia Venere», «Per te»
+  con elemento e palette, rail a scatto, due versioni delle immagini, matrice a schermo intero semi-3D, pagine dei 22
+  arcani maggiori (/tarot/1-22) con galleria, quadrato di Pitagora interattivo, Mercurio e Marte nei passaporti.
+
+## Approvate il 20/12 sera — le 120 nuove (1-30 con le note di Adonis; 31-120 in attesa)
+Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa il look»).
+- 1 Completa il look (fatto, senza IA) · 2 prova colore da foto (pelle e capelli) · 3 asta lampo 24 h con conto alla
+  rovescia in home (attivabile) · 5 pezzo del giorno con sconto fino a mezzanotte · 6 filtro «solo pezzi unici, firmati» ·
+  7 scheda «storia del capo» (epoca, casa di moda, info automatiche da Wikipedia o altre fonti) con impostazioni delle
+  fonti in una **nuova sezione admin «Venus Plus»** che raccoglierà tutti gli strumenti del sito · 8 confronto di due capi ·
+  9 avviso quando un capo nel carrello sta per essere preso (anche per le aste) · 10 bundle «capsula del segno» con prezzo
+  speciale (attivabile) · 12 etichetta «consegna rapida» · 13 recensioni con foto (opzionale, attivabile) · 14 guida taglie
+  personale nell'account · 15 buono regalo digitale col tema del segno.
+- Astrologia: 16 **cielo in tempo reale a tutto schermo, animato** (fatto benissimo) · 17 **cielo di nascita in 3D da
+  esplorare** (fatto benissimo) · 18 avvisi quando un pianeta tocca la tua Venere o il tuo Sole · 19 ora planetaria · 20
+  calendario dei giorni migliori (acquisti, capelli, appuntamenti) · 21 biografie astrologiche di icone della moda · 23
+  rivoluzione solare con la capsula · 24 ruota delle stagioni astrologiche · 25 **pagina di ogni pianeta** · 26 **pagina di
+  ogni casa** · 27 **glossario illustrato e interattivo** (pagine «strafighe» e complete) · 29 widget «cielo di oggi» per le
+  Lettere · 30 podcast / voce del mese con una **sezione admin** che lo accende o lo spegne del tutto.
+- Scartate: 4, 11, 22, 28.
+
+## Da approvare — le 120 del 20/12, numeri 31-120 (Adonis le sta guardando)
+- **Matrice** 31 semi-3D a schermo intero (fatto) · 32 animazione del calcolo · 33 arcano + carta + capo per ogni punto ·
+  34 percorsi colorati (fatto nella vista a schermo intero) · 35 matrice di coppia sovrapposta · 36 poster da stampare ·
+  37 arcano dell'anno mese per mese · 38 domande guidate salvate nel diario · 39 matrice dei bambini · 40 matrice del
+  brand · 41 celebrità con lo stesso arcano · 42 modalità lezione · 43 suoni leggeri (spegnibili) · 44 immagine per le
+  storie · 45 report profondo a capitoli.
+- **Tarocchi** 46 mazzo animato (mescola e taglia col gesto) · 47 stese amore / carriera / luna nuova · 48 carta del
+  giorno con notifica · 49 carte rovesciate · 50 più mazzi in vetrina · 51 «chiedi alla carta» · 52 statistiche del diario ·
+  53 lettura dal vivo prenotabile · 54 stesa condivisibile · 55 carta dell'anno · 56 galleria dei 78 con filtri · 57
+  combinazioni di due carte · 58 rituale di 3 minuti · 59 stesa in PDF · 60 stesa «outfit».
+- **Numerologia** 61 numero del nome / nome d'arte · 62 date buone · 63 numero della casa · 64 compatibilità di gruppo ·
+  65 numeri karmici · 66 pinnacoli e sfide · 67 telefono e targa · 68 animazione del calcolo · 69 numero del giorno in
+  home · 70 numero → colore → capo · 71 mini-corso in 7 lezioni · 72 quiz · 73 nome di nascita vs nome attuale · 74 report
+  dell'anno nuovo · 75 immagine da condividere.
+- **Account** 76 guardaroba personale · 77 calendario personale · 78 livelli del club · 79 sfide mensili · 80 export dei
+  dati · 81 diario unico · 82 compleanni delle persone salvate con idea regalo · 83 avatar con l'emblema · 84 tema e font
+  personali · 85 «il mio anno» a dicembre · 86 invita un'amica · 87 cronologia delle consultazioni · 88 notifiche voce per
+  voce · 89 pagina pubblica facoltativa · 90 passkey.
+- **Home e tutte le pagine** 91 home che cambia con luna e stagione · 92 ricerca globale con anteprime · 93 modalità
+  lettura · 94 briciole di pane e «torna su» · 95 pagine di campagna dalla dashboard · 96 banner a tempo · 97 popup di
+  benvenuto con Venere in 1 passo · 98 pagina «novità del sito» · 99 musica d'atmosfera · 100 transizioni più fluide · 101
+  chi siamo · 102 stampa e collaborazioni · 103 FAQ ricercabile · 104 tour guidato · 105 versione leggera con rete lenta.
+- **Dashboard** 106 cruscotto del giorno · 107 calendario editoriale · 108 modifica dal vivo · 109 cronologia con
+  «annulla» · 110 ruoli più fini · 111 scheda prodotto dalla foto · 112 report settimanale via email · 113 controllo SEO ·
+  114 centro notifiche · 115 anteprima «come la vede una cliente» · 116 import/export CSV · 117 «controlla tutto» · 118
+  statistiche dell'IA · 119 note del team sugli ordini · 120 backup con un clic.
+
 ## Fatte
 - 32 diario dei tarocchi · 33 croce celtica · 38 calendario delle eclissi · 39 persone salvate (passaporti, già esistenti)
   · 41 statistiche delle vendite dei report · 49 «spiegamelo semplice» nei report · 50 profilo in PDF · 13 iscrizione alle Lettere da Venere sotto i report gratuiti · 20 case nel tema natale dell'app (sistema a segni interi, con l'ora di nascita).
