@@ -7,9 +7,10 @@ import { eclipticLongitude } from "@hov/astro";
 import { toZodiac, type Sign } from "@hov/astro/zodiac";
 import type { GenOrder } from "./gen";
 import { numerology } from "./numerology";
+import { reportChart } from "./report-chart";
 import { ARCANA, pickLang } from "./tarot";
 
-export type ReportLayout = { banner?: boolean; facts?: boolean; cards?: boolean; images?: { url: string; caption?: string }[] };
+export type ReportLayout = { banner?: boolean; facts?: boolean; cards?: boolean; chart?: boolean; images?: { url: string; caption?: string }[] };
 export type ReportFact = { k: string; label: string; value: string; sign?: Sign };
 export type ReportCard = { n: number; label: string; title: string; img: string };
 
@@ -41,7 +42,6 @@ export function reportVisuals(o: GenOrder, locale: string, signs: Record<string,
   const centre = pts?.E ?? (typeof calc.destinyMatrixCentre === "number" ? calc.destinyMatrixCentre : null);
   if (centre) facts.push({ k: "centre", label: t.centre, value: `${ARCANA[(centre - 1) % 22]?.numeral ?? centre} · ${ARCANA[(centre - 1) % 22]?.title[lang] ?? ""}` });
   facts.push({ k: "report", label: t.report, value: kicker || o.title || o.product });
-  facts.push({ k: "order", label: t.order, value: `#${o.number}` });
   if (o.ready_at) facts.push({ k: "ready", label: t.ready, value: new Date(o.ready_at).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" }) });
 
   const cards: ReportCard[] = [];
@@ -59,7 +59,8 @@ export function reportVisuals(o: GenOrder, locale: string, signs: Record<string,
     if (lp >= 1 && lp <= 22) add(lp, t.life);
   }
   const lay = (o.layout ?? {}) as ReportLayout;
-  return { facts: lay.facts === false ? [] : facts, cards: lay.cards === false ? [] : cards, banner: lay.banner !== false, images: lay.images ?? [], sun };
+  const chart = lay.chart === false ? null : reportChart(o.product, date, sun, locale, signs);
+  return { facts: lay.facts === false ? [] : facts, cards: lay.cards === false ? [] : cards, banner: lay.banner !== false, images: lay.images ?? [], sun, chart };
 }
 
 /** Any picture → JPEG bytes for the PDF (canvas: also WebP and AVIF work). */

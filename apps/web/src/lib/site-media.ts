@@ -41,7 +41,7 @@ export const MEDIA_SLOTS: { group: string; key: string; label: string; original:
   { group: "home", key: "hero", label: "Hero", original: MEDIA.hero.src },
   { group: "pages", key: "page.legal", label: "legal", original: `${GEN}/hero/legal.jpg` as unknown as Img },
   // The banner on top of every report and its PDF (Higgsfield, 20/12/2026).
-  { group: "pages", key: "report.banner", label: "report banner", original: `${GEN}/report/banner-src.png` as unknown as Img },
+  { group: "pages", key: "report.banner", label: "report banner", original: `${GEN}/report/banner-v2.png` as unknown as Img },
   // Sign-up and password pages (until now they borrowed two Venus portraits).
   { group: "pages", key: "page.register", label: "register", original: VENUS_PORTRAITS.taurus! },
   { group: "pages", key: "page.password", label: "password", original: VENUS_PORTRAITS.pisces! },
@@ -85,7 +85,7 @@ export async function getUiMedia(): Promise<Record<string, string>> {
   DECOR_KEYS.forEach((k) => (out[`decor.${k}`] = o[`decor.${k}`] || decorSrc(k)));
   EXTRA_KEYS.forEach((k) => (out[`extra.${k}`] = o[`extra.${k}`] || `${GEN}/extra/${k}.jpg`));
   ELEMENT_KEYS.forEach((k) => (out[`passport.${k}`] = o[`passport.${k}`] || ELEMENT_ART[k].src));
-  out["report.banner"] = o["report.banner"] || `${GEN}/report/banner-src.png`;
+  out["report.banner"] = o["report.banner"] || `${GEN}/report/banner-v2.png`;
   return out;
 }
 

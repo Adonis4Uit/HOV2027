@@ -29,6 +29,8 @@ export type PdfOptions = {
   hero?: { banner?: Uint8Array | null; facts?: [string, string][]; cards?: { img: Uint8Array; label: string }[] };
   /** Pictures of the body: «![caption](url)» lines are drawn when their bytes are here (JPEG or PNG). */
   images?: Record<string, Uint8Array>;
+  /** A closing band at the end: the banner (if any) with «House of Venus» and the astral strip. */
+  closing?: { banner?: Uint8Array | null };
 };
 
 type Face = { L: PDFFont; X: PDFFont; cs: Set<number> };
@@ -316,6 +318,30 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
     y -= 7;
   }
 
+  if (o.closing) {
+    const H = 92;
+    need(H + 40);
+    y -= 18;
+    strip(page, y);
+    y -= 14;
+    const bn = o.closing.banner ? await embed(o.closing.banner) : null;
+    const top = y;
+    if (bn) {
+      const w = W, h = Math.max(H, (w / bn.width) * bn.height);
+      page.drawImage(bn, { x: M.x, y: top - H - (h - H) / 2, width: w, height: h });
+      // Paper over the overflow (no clipping in pdf-lib).
+      page.drawRectangle({ x: M.x - 1, y: top, width: W + 2, height: (h - H) / 2 + 2, color: BG });
+      page.drawRectangle({ x: M.x - 1, y: top - H - (h - H) / 2 - 2, width: W + 2, height: (h - H) / 2 + 2, color: BG });
+      page.drawRectangle({ x: M.x, y: top - H, width: W, height: H, color: rgb(0.05, 0.03, 0.07), opacity: 0.3 });
+    } else page.drawRectangle({ x: M.x, y: top - H, width: W, height: H, color: rgb(0.09, 0.06, 0.1) });
+    const CREAM = rgb(0.95, 0.91, 0.86);
+    const nm = "House of Venus";
+    draw(page, nm, M.x + (W - width(nm, disp, 22)) / 2, top - 46, disp, 22, CREAM);
+    star(page, M.x + W / 2, top - 58, 2.6, GOLD);
+    const u = "HOUSEOFVENUS.PL";
+    draw(page, u, M.x + (W - width(u, sans, 7)) / 2, top - 74, sans, 7, rgb(0.9, 0.79, 0.55));
+    y = top - H - 8;
+  }
   // Header line and page numbers on every page.
   const n = pages.length;
   pages.forEach((pg, i) => {

@@ -13,19 +13,33 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { cleanReport } from "@/lib/gen-text";
 import { downloadPdf, downloadText } from "@/lib/pdf/download";
 import { jpegBytes, reportVisuals } from "@/lib/report-visuals";
-import { ReportHero } from "./ReportHero";
+import { svgJpeg } from "@/lib/report-chart";
+import { ReportChart, ReportClosing, ReportHero } from "./ReportHero";
 
-export function ReportBody({ text, app = false }: { text: string; app?: boolean }) {
+/** Where the middle picture goes: before the title in the middle of the report (or the middle paragraph). */
+export function middleIndex(blocks: string[]): number {
+  const heads = blocks.map((b, i) => (b.trim().startsWith("## ") ? i : -1)).filter((i) => i > 0);
+  if (heads.length >= 2) return heads[Math.floor(heads.length / 2)]!;
+  return blocks.length > 4 ? Math.floor(blocks.length / 2) : -1;
+}
+export const splitBlocks = (text: string) => cleanReport(text).split(/\n{2,}|\n(?=## )/).filter((x) => x.trim());
+
+export function ReportBody({ text, app = false, middle }: { text: string; app?: boolean; middle?: React.ReactNode }) {
+  const blocks = splitBlocks(text);
+  const mid = middle ? middleIndex(blocks) : -1;
   return (
     <div className={cn("space-y-3 text-[15.5px] leading-[1.75]", app ? "text-[color:var(--app-ink)]/85" : "text-ink/85")}>
-      {cleanReport(text).split(/\n{2,}|\n(?=## )/).map((p, i) => {
+      {blocks.map((p, i) => {
         const s = p.trim();
-        if (!s) return null;
-        if (s.startsWith("## ")) return <h2 key={i} className={cn("pt-5 font-display text-2xl leading-tight", app ? "text-[color:var(--app-ink)]" : "text-ink")}>{s.slice(3)}</h2>;
-        const im = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(s);
-        // eslint-disable-next-line @next/next/no-img-element
-        if (im) return <figure key={i} className="my-6"><img src={im[2]} alt={im[1]} className="mx-auto max-h-[480px] rounded-xl object-contain" />{im[1] && <figcaption className="mt-2 text-center text-xs opacity-60">{im[1]}</figcaption>}</figure>;
-        return <p key={i} className="whitespace-pre-line">{s}</p>;
+        const before = i === mid ? <div key={`m${i}`} className="py-6">{middle}</div> : null;
+        let el: React.ReactNode;
+        if (s.startsWith("## ")) el = <h2 key={i} className={cn("pt-5 font-display text-2xl leading-tight", app ? "text-[color:var(--app-ink)]" : "text-ink")}>{s.slice(3)}</h2>;
+        else {
+          const im = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(s);
+          // eslint-disable-next-line @next/next/no-img-element
+          el = im ? <figure key={i} className="my-6"><img src={im[2]} alt={im[1]} className="mx-auto max-h-[480px] rounded-xl object-contain" />{im[1] && <figcaption className="mt-2 text-center text-xs opacity-60">{im[1]}</figcaption>}</figure> : <p key={i} className="whitespace-pre-line">{s}</p>;
+        }
+        return before ? [before, el] : el;
       })}
     </div>
   );
@@ -34,7 +48,11 @@ export function ReportBody({ text, app = false }: { text: string; app?: boolean 
 /** The report as PDF: the cover (banner, facts, cards) and the text with its pictures, in the house engine. */
 export async function reportPdf(o: GenOrder, kicker: string, locale: string, banner?: string | null, signs?: Record<string, string>) {
   const v = reportVisuals(o, locale, signs, kicker);
-  const body = cleanReport(o.body ?? "");
+  const ch = v.chart;
+  const blocks = splitBlocks(o.body ?? "");
+  const mi = ch ? middleIndex(blocks) : -1;
+  if (ch && mi >= 0) blocks.splice(mi, 0, `![${ch.caption.replace(/[\]\n]/g, "")}](chart:mid)`);
+  const body = blocks.join("\n\n");
   const pics = [...body.matchAll(/^!\[[^\]]*\]\(([^)\s]+)\)$/gm)].map((m) => m[1]!);
   const [bn, cards, imgs] = await Promise.all([
     v.banner && banner ? jpegBytes(banner, 1800) : Promise.resolve(null),
@@ -42,12 +60,14 @@ export async function reportPdf(o: GenOrder, kicker: string, locale: string, ban
     Promise.all([...pics, ...v.images.map((i) => i.url)].map(async (u) => [u, await jpegBytes(u, 1400)] as const)),
   ]);
   const images = Object.fromEntries(imgs.filter((x) => x[1]).map(([u, b]) => [u, b!]));
+  if (ch && mi >= 0) { const cj = await svgJpeg(ch.svg); if (cj) images["chart:mid"] = cj; }
   const extra = v.images.map((i) => `![${i.caption ?? ""}](${i.url})`).join("\n\n");
   await downloadPdf({
     title: o.title || kicker, kicker: `House of Venus · ${kicker}`, subtitle: new Date(o.ready_at ?? o.created_at).toLocaleDateString(locale), lang: o.lang, footer: "House of Venus · houseofvenus.pl", file: `house-of-venus-${o.number}`,
     body: [extra, body].filter(Boolean).join("\n\n"),
     hero: { banner: v.banner ? bn : null, facts: v.facts.map((f) => [f.label, f.value] as [string, string]), cards: cards.filter((c) => c.img).map((c) => ({ img: c.img!, label: c.label })) },
     images,
+    closing: v.banner ? { banner: bn } : undefined,
   });
 }
 
@@ -152,7 +172,12 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
               {v.images.length > 0 && <div className="grid gap-3 sm:grid-cols-2">{v.images.map((im) => <figure key={im.url}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={im.url} alt={im.caption ?? ""} className="w-full rounded-xl object-cover" />{im.caption && <figcaption className="mt-1 text-center text-xs opacity-60">{im.caption}</figcaption>}</figure>)}</div>}
             </>
           ); })()}
-          <ReportBody text={o.body} app={app} />
+          {(() => { const v = reportVisuals(o, locale, signs, kicker); return (
+            <>
+              <ReportBody text={o.body} app={app} middle={v.chart ? <ReportChart svg={v.chart.svg} caption={v.chart.caption} /> : undefined} />
+              {v.banner && <ReportClosing banner={banner ?? null} />}
+            </>
+          ); })()}
           <Review id={o.id} app={app} />
         </>
       )}

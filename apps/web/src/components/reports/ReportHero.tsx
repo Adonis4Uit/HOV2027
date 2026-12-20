@@ -58,3 +58,32 @@ export function ReportHero({ banner, kicker, facts, cards, app = false }: { bann
     </div>
   );
 }
+
+/** The picture in the middle of the text (matrix, Pythagorean square or zodiac wheel), drawn from the report's numbers. */
+export function ReportChart({ svg, caption }: { svg: string; caption: string }) {
+  return (
+    <figure className="mx-auto max-w-md">
+      <AstralStrip className="mb-4" />
+      <div className="overflow-hidden rounded-2xl ring-1 ring-[#C6A15B]/40 [&>svg]:h-auto [&>svg]:w-full" role="img" aria-label={caption} dangerouslySetInnerHTML={{ __html: svg }} />
+      <AstralStrip className="mt-4" />
+    </figure>
+  );
+}
+
+/** The closing banner at the end of a report. */
+export function ReportClosing({ banner }: { banner: string | null }) {
+  return (
+    <div className="mt-10 space-y-4">
+      <AstralStrip />
+      <div className="relative overflow-hidden rounded-2xl bg-[#140d18] text-[#F3E9DC]">
+        {banner && <img src={banner} alt="" className="absolute inset-0 h-full w-full object-cover opacity-80" />}
+        <span aria-hidden className="absolute inset-0 bg-black/35" />
+        <div className="relative flex min-h-[110px] flex-col items-center justify-center px-6 py-6 text-center">
+          <p className="font-display text-2xl tracking-[0.06em]">House of Venus</p>
+          <span aria-hidden className="mt-2 flex items-center gap-2 text-[#C9A45C]"><span className="h-px w-8 bg-current" />✦<span className="h-px w-8 bg-current" /></span>
+          <p className="mt-2 text-[10px] tracking-[0.3em] text-[#e6c98c] uppercase">houseofvenus.pl</p>
+        </div>
+      </div>
+    </div>
+  );
+}
