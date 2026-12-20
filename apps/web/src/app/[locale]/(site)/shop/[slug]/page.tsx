@@ -8,13 +8,16 @@ import { HoldButton } from "@/components/shop/HoldButton";
 import { VelvetTeaser } from "@/components/velvet/VelvetTeaser";
 import { WishlistButton } from "@/components/bag/WishlistButton";
 import { ProductCard } from "@/components/ui/ProductCard";
+import { CompleteLook } from "@/components/shop/CompleteLook";
+import { categoryLabel, getCategories } from "@/lib/categories";
+import { ELEMENT_OF, type Sign as LookSign } from "@hov/astro/zodiac";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { ProductGallery } from "@/components/shop/ProductGallery";
 import { Countdown } from "@/components/home/Countdown";
 import { MyVenusMatch } from "@/components/shop/MyVenusMatch";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { forSign, hasStory, isRoped, listProducts, productBySlug, productBySlugAll } from "@/lib/catalog";
+import { available, forSign, hasStory, isRoped, listProducts, productBySlug, productBySlugAll } from "@/lib/catalog";
 import { PiecePulse, PieceStoryBlock, SimilarAlert, VoiceNote } from "@/components/shop/PieceExtras";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { getSiteImages, ph } from "@/lib/site-media";
@@ -69,6 +72,15 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const credit = typeof image === "string" ? undefined : PRODUCT_CREDITS[p.slug];
   const gallery = [image, ...(p.images ?? []).slice(1)].filter((x): x is NonNullable<typeof image> => !!x);
   const related = (await forSign(sign)).filter((r) => r.slug !== p.slug).slice(0, 4);
+  // «Complete the look»: pieces of other categories that go with this one (same element first), at most one per category.
+  const GOES: Record<string, string[]> = { dresses: ["coats", "accessories", "knitwear"], coats: ["dresses", "tailoring", "accessories"], tailoring: ["tops", "coats", "accessories"], tops: ["tailoring", "accessories", "knitwear"], knitwear: ["tailoring", "coats", "accessories"], accessories: ["dresses", "coats", "tops"] };
+  const els = new Set(p.venus.map((s) => ELEMENT_OF[s as LookSign]));
+  const pool = (await available()).filter((r) => r.slug !== p.slug && !r.reserved && r.category !== p.category);
+  const wanted = GOES[p.category] ?? [...new Set(pool.map((r) => r.category))];
+  const score = (r: (typeof pool)[number]) => (r.venus.includes(sign) ? 0 : r.venus.some((s) => els.has(ELEMENT_OF[s as LookSign])) ? 1 : 2);
+  const look = wanted.map((c) => pool.filter((r) => r.category === c && score(r) < 2).sort((a, b) => score(a) - score(b))[0]).filter((r): r is (typeof pool)[number] => !!r).slice(0, 3);
+  const cats = look.length ? await getCategories() : [];
+  const bagOf = (r: (typeof pool)[number]) => { const im = productImage(r); return { id: r.id ?? r.slug, slug: r.slug, title: r.title, price: r.price, priceEur: r.priceEur, image: typeof im === "string" ? im : (im?.src ?? null), meta: `${r.era} · ${r.origin} · ${r.size}` }; };
 
   const details: [string, string][] = [
     [t("product.fabric"), p.fabric],
@@ -276,6 +288,14 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
       </section>
 
       {(await sectionOn("community")) && p.id && <ProductReviews productId={p.id} />}
+
+      {lab.look && look.length > 0 && (
+        <CompleteLook
+          main={!p.sold && !p.reserved ? bagOf(p) : null}
+          pieces={look.map((r) => ({ item: bagOf(r), price: pln.format(r.price), category: categoryLabel(cats.find((c) => c.slug === r.category), r.category, locale) }))}
+          total={pln.format(look.reduce((a, r) => a + r.price, !p.sold && !p.reserved ? p.price : 0))}
+        />
+      )}
 
       <RecentlyViewed exclude={p.slug} className="mx-auto max-w-[1440px] px-6 pt-24" />
 

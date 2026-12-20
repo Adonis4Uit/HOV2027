@@ -8,12 +8,17 @@
 export type FileStore = "supabase" | "server";
 export const FILE_AREAS = ["ai", "vault", "site", "app"] as const;
 export type FileArea = (typeof FILE_AREAS)[number];
-export type FilesSettings = Record<FileArea, FileStore>;
-export const FILES_DEFAULT: FilesSettings = { ai: "supabase", vault: "supabase", site: "supabase", app: "supabase" };
+/** New pictures (Admin › File manager › «New pictures»): "original" keeps the file as uploaded (default), "light"
+ *  saves the lighter WebP as the main file. Both ways a light copy «name.light.webp» is saved next to it. */
+export type ImageMode = "original" | "light";
+export type FilesSettings = Record<FileArea, FileStore> & { images?: ImageMode };
+export const FILES_DEFAULT: FilesSettings = { ai: "supabase", vault: "supabase", site: "supabase", app: "supabase", images: "original" };
 export function normalizeFiles(v: unknown): FilesSettings {
   const o = (v ?? {}) as Partial<FilesSettings>;
-  return { ai: o.ai === "server" ? "server" : "supabase", vault: o.vault === "server" ? "server" : "supabase", site: o.site === "server" ? "server" : "supabase", app: o.app === "server" ? "server" : "supabase" };
+  return { ai: o.ai === "server" ? "server" : "supabase", vault: o.vault === "server" ? "server" : "supabase", site: o.site === "server" ? "server" : "supabase", app: o.app === "server" ? "server" : "supabase", images: o.images === "light" ? "light" : "original" };
 }
+/** The light copy of a picture: same path, «.light.webp» in place of the extension. */
+export const lightPath = (path: string) => path.replace(/\.[a-z0-9]+$/i, "") + ".light.webp";
 
 /** Which copy the site and the app show, per category (Admin › File manager › «Use the files from»).
  *  supabase = always the Supabase copy; server = the server copy (Supabase only for a file that is not there);

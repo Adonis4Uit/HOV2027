@@ -142,6 +142,11 @@ export function ShopBrowser({
         <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-6 py-3">
           <ArrowStrip wrap="flex-1" className="-mx-1 flex gap-2 overflow-x-auto scroll-smooth px-1 [scrollbar-width:none]">
             <Chip active={!f.cat} onClick={() => setF((p) => ({ ...p, cat: null }))}>{t("all")}</Chip>
+            {myVenus && products.some((p) => p.venus.includes(myVenus)) && (
+              <Chip active={f.venus === myVenus} onClick={() => setF((p) => ({ ...p, venus: p.venus === myVenus ? null : myVenus }))}>
+                <Icon name={ZODIAC_ICONS[myVenus]} className="h-3.5 w-3.5 text-gold" /> {t("forMyVenus")}
+              </Chip>
+            )}
             {products.some((p) => p.onSale) && (
               <button type="button" onClick={() => setF((p) => ({ ...p, sale: !p.sale }))} aria-pressed={!!f.sale} className={cn("hov-sale-chip relative flex h-10 shrink-0 items-center gap-2 overflow-hidden px-4 text-[11px] font-semibold tracking-[0.2em] uppercase transition-colors", f.sale ? "bg-plum text-white" : "bg-plum/10 text-plum dark:bg-gold/15 dark:text-gold")}>
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-current" /> {t("sale")} <span className="font-mono text-[9px] opacity-60">{products.filter((p) => p.onSale).length}</span>
@@ -168,7 +173,7 @@ export function ShopBrowser({
             )}
           >
             <Icon name="filter" className="h-4 w-4" />
-            <span className="hidden sm:inline">{t("filters")}</span>
+            <span className="hidden min-[400px]:inline">{t("filters")}</span>
             {active > 0 && <span className="font-mono text-gold">{active}</span>}
           </button>
         </div>

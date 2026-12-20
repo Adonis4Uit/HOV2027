@@ -518,7 +518,13 @@
       "photoOf": "of",
       "ask": "Ask about this piece",
       "askSubject": "Question about: {title}",
-      "askBody": "Hello House of Venus,\n\nI have a question about “{title}” ({url}):\n\n"
+      "askBody": "Hello House of Venus,\n\nI have a question about “{title}” ({url}):\n\n",
+      "lookKicker": "Complete the look",
+      "lookTitle": "What to wear it with",
+      "lookLead": "Pieces of other categories that go with this one: the same Venus sign or the same element.",
+      "lookAll": "Add the whole look · {total}",
+      "lookIn": "The look is in your bag",
+      "lookAdded": "{n} pieces (the look)"
     },
     "closed": {
       "kicker": "The boutique",
@@ -549,7 +555,10 @@
       "earth": "Earth",
       "air": "Air",
       "water": "Water"
-    }
+    },
+    "forMyVenus": "For my Venus",
+    "matchElement": "The same element as your Venus in {sign}: it pairs with you easily.",
+    "matchPalette": "Your palette"
   },
   "Guide": {
     "metaTitle": "The Venus guide · Twelve Venuses, twelve wardrobes",

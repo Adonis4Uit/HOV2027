@@ -1,11 +1,10 @@
 "use client";
-import { shrinkImage } from "@/lib/shrink-image";
 import { useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
 import { Markdown, readingStats } from "@/lib/markdown";
 import { supabaseBrowser } from "@/lib/supabase/client";
-import { uploadMedia } from "@/lib/files/upload";
+import { uploadImage } from "@/lib/files/upload";
 
 export type EditorLabels = {
   h2: string; h3: string; bold: string; italic: string; quote: string; list: string; numbered: string; link: string;
@@ -57,10 +56,10 @@ export function RichEditor({ value, onChange, labels, folder = "journal", rows =
     setBusy(true);
     const sb = supabaseBrowser();
     const urls: string[] = [];
-    for (const f of await Promise.all(files.slice(0, pending.current === "gallery" ? 6 : 1).map((x) => shrinkImage(x)))) {
+    for (const f of files.slice(0, pending.current === "gallery" ? 6 : 1)) {
       const ext = (f.name.split(".").pop() ?? "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
       const path = `${folder}/${crypto.randomUUID()}.${ext}`;
-      const up = await uploadMedia(path, f);
+      const up = await uploadImage(path, f);
       if (up.ok) urls.push(up.url);
     }
     setBusy(false);

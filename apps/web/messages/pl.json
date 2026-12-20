@@ -518,7 +518,13 @@
       "photoOf": "z",
       "ask": "Zapytaj o tę rzecz",
       "askSubject": "Pytanie o: {title}",
-      "askBody": "Dzień dobry House of Venus,\n\nmam pytanie o „{title}” ({url}):\n\n"
+      "askBody": "Dzień dobry House of Venus,\n\nmam pytanie o „{title}” ({url}):\n\n",
+      "lookKicker": "Dopełnij look",
+      "lookTitle": "Co do tego założyć",
+      "lookLead": "Rzeczy z innych kategorii, które pasują do tej: ten sam znak Wenus albo ten sam żywioł.",
+      "lookAll": "Dodaj cały look · {total}",
+      "lookIn": "Look jest w torbie",
+      "lookAdded": "{n} rzeczy (look)"
     },
     "closed": {
       "kicker": "Butik",
@@ -549,7 +555,10 @@
       "earth": "Ziemia",
       "air": "Powietrze",
       "water": "Woda"
-    }
+    },
+    "forMyVenus": "Dla mojej Wenus",
+    "matchElement": "Ten sam żywioł co Twoja Wenus w znaku {sign}: łatwo ją połączysz.",
+    "matchPalette": "Twoja paleta"
   },
   "Guide": {
     "metaTitle": "Przewodnik Wenus · Dwanaście Wenus, dwanaście garderób",

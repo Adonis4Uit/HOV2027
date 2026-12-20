@@ -24,6 +24,9 @@ const T = {
   title: { pl: "Menedżer plików", en: "File manager", it: "Gestione file" },
   stores: { server: { pl: "Serwer strony", en: "Site server", it: "Server del sito" }, private: { pl: "Serwer · prywatne", en: "Server · private", it: "Server · private" }, media: { pl: "Supabase · media", en: "Supabase · media", it: "Supabase · media" }, social: { pl: "Supabase · social", en: "Supabase · social", it: "Supabase · social" } },
   storeLead: { server: { pl: "Pliki na serwerze Hostinger, podawane bezpośrednio pod /files.", en: "Files on the Hostinger server, served directly at /files.", it: "File sul server Hostinger, serviti direttamente da /files." }, private: { pl: "Prywatny sejf na serwerze: tylko podpisane linki.", en: "Private vault on the server: signed links only.", it: "Cartella privata sul server: solo link firmati." }, media: { pl: "Supabase Storage (jak dotąd).", en: "Supabase Storage (as before).", it: "Supabase Storage (come finora)." }, social: { pl: "Obrazy postów social.", en: "Social post images.", it: "Immagini dei post social." } },
+  pics: { pl: "Nowe zdjęcia", en: "New pictures", it: "Nuove immagini" },
+  picsLead: { pl: "Przy każdym przesłaniu zapisujemy dwie wersje: główną i lekką kopię «nazwa.light.webp» (maks. 1600 px) do PDF-ów, e-maili i szybkiego ładowania. Strona i tak wysyła na telefon mniejszy rozmiar zdjęcia.", en: "Every upload saves two versions: the main file and a light copy «name.light.webp» (max 1600 px) for PDFs, e-mails and fast loading. The site already sends phones a smaller size of the picture.", it: "A ogni caricamento salviamo due versioni: il file principale e una copia leggera «nome.light.webp» (max 1600 px) per PDF, e-mail e caricamento veloce. Il sito manda comunque ai telefoni una misura più piccola della foto." },
+  picsOpt: { original: { pl: "Oryginał jako główny (domyślnie)", en: "Original as main (default)", it: "Originale come principale (predefinito)" }, light: { pl: "Lekka wersja jako główna", en: "Light version as main", it: "Versione leggera come principale" } },
   where: { pl: "Gdzie zapisywać nowe pliki", en: "Where to save new files", it: "Dove salvare i nuovi file" },
   whereLead: { pl: "Dotyczy tylko nowych plików. Stare zostają tam, gdzie są: przenieś je narzędziem kopiowania poniżej.", en: "Only new files. Old ones stay where they are: move them with the copy tool below.", it: "Vale solo per i nuovi file. Quelli vecchi restano dove sono: spostali con lo strumento di copia qui sotto." },
   areas: {
@@ -215,12 +218,17 @@ export function FileManager({ initial, admin, root = "", use: use0 = USE_DEFAULT
     void api<Record<string, { count: number; size: number }>>({ op: "totals" }).then((r) => r.ok && setTot(r as never));
   };
   const saveAll = (v: FileStore) => {
-    const next = Object.fromEntries(FILE_AREAS.map((k) => [k, v])) as FilesSettings;
+    const next = { ...cfg, ...(Object.fromEntries(FILE_AREAS.map((k) => [k, v])) as Record<FileArea, FileStore>) } as FilesSettings;
     setCfg(next);
     start(async () => { const r = await setSetting("files", next); toast(r.ok ? T.saved[L] : r.error, r.ok ? "ok" : "error"); });
   };
   const saveCfg = (k: keyof FilesSettings, v: FileStore) => {
     const next = { ...cfg, [k]: v };
+    setCfg(next);
+    start(async () => { const r = await setSetting("files", next); toast(r.ok ? T.saved[L] : r.error, r.ok ? "ok" : "error"); });
+  };
+  const savePics = (v: "original" | "light") => {
+    const next = { ...cfg, images: v };
     setCfg(next);
     start(async () => { const r = await setSetting("files", next); toast(r.ok ? T.saved[L] : r.error, r.ok ? "ok" : "error"); });
   };
@@ -322,6 +330,17 @@ export function FileManager({ initial, admin, root = "", use: use0 = USE_DEFAULT
             </div>
           ))}
           <p className="mt-2 text-xs text-black/45 dark:text-white/45">{T.fallback[L]} {T.siteSoon[L]}</p>
+        </Card>
+      )}
+
+      {admin && !root && (
+        <Card title={T.pics[L]}>
+          <p className="mb-3 text-sm leading-relaxed text-black/55 dark:text-white/55">{T.picsLead[L]}</p>
+          <div className="flex flex-wrap gap-2">
+            {(["original", "light"] as const).map((v) => (
+              <button key={v} type="button" disabled={pending} onClick={() => savePics(v)} className={cn("min-h-10 rounded-full border px-4 text-left text-xs leading-snug", (cfg.images ?? "original") === v ? "border-[#B08D57] bg-[#B08D57] text-white" : "border-black/10 dark:border-white/15")}>{T.picsOpt[v][L]}</button>
+            ))}
+          </div>
         </Card>
       )}
 

@@ -518,7 +518,13 @@
       "photoOf": "di",
       "ask": "Chiedi di questo capo",
       "askSubject": "Domanda su: {title}",
-      "askBody": "Buongiorno House of Venus,\n\nho una domanda su «{title}» ({url}):\n\n"
+      "askBody": "Buongiorno House of Venus,\n\nho una domanda su «{title}» ({url}):\n\n",
+      "lookKicker": "Completa il look",
+      "lookTitle": "Con cosa indossarlo",
+      "lookLead": "Capi di altre categorie che stanno bene con questo: stesso segno di Venere o stesso elemento.",
+      "lookAll": "Aggiungi tutto il look · {total}",
+      "lookIn": "Il look è nel carrello",
+      "lookAdded": "{n} capi (il look)"
     },
     "closed": {
       "kicker": "La boutique",
@@ -549,7 +555,10 @@
       "earth": "Terra",
       "air": "Aria",
       "water": "Acqua"
-    }
+    },
+    "forMyVenus": "Per la mia Venere",
+    "matchElement": "Stesso elemento della tua Venere in {sign}: si abbina a te con naturalezza.",
+    "matchPalette": "La tua palette"
   },
   "Guide": {
     "metaTitle": "La guida di Venere · Dodici Veneri, dodici guardaroba",

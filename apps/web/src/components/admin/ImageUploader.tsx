@@ -1,5 +1,4 @@
 "use client";
-import { shrinkImage } from "@/lib/shrink-image";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -9,7 +8,7 @@ import { useLocale } from "next-intl";
 import { ZoomButton } from "./Lightbox";
 import { libraryLabels, MediaLibrary } from "./MediaLibrary";
 import { useToast } from "./Toaster";
-import { uploadMedia } from "@/lib/files/upload";
+import { uploadImage } from "@/lib/files/upload";
 import { SourceBadge } from "./SourceBadge";
 
 type Labels = { upload: string; uploading: string; help: string; setCover?: string; dropHere?: string };
@@ -44,15 +43,11 @@ export function ImageUploader({ value, onChange, folder, labels, max = 12 }: { v
     setError("");
     const sb = supabaseBrowser();
     const urls: string[] = [];
-    for (const f of await Promise.all(files.map((x) => shrinkImage(x)))) {
-      if (f.size > 10 * 1024 * 1024) {
-        setError(`${f.name}: > 10 MB`);
-        setBusy((n) => n - 1);
-        continue;
-      }
+    for (const f of files) {
       const ext = (f.name.split(".").pop() ?? "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
       const path = `${folder}/${crypto.randomUUID()}.${ext}`;
-      const up = await uploadMedia(path, f);
+      // Two versions (Admin › File manager › «New pictures»): the original or the light one as main + a light copy.
+      const up = await uploadImage(path, f);
       if (!up.ok) {
         setError(up.error);
         toast(`${f.name}: ${up.error}`, "error");

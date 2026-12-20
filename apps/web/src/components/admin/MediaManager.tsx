@@ -1,5 +1,4 @@
 "use client";
-import { shrinkImage } from "@/lib/shrink-image";
 import Image, { type StaticImageData } from "next/image";
 import { useRef, useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -15,7 +14,7 @@ import { ZoomButton } from "./Lightbox";
 import { SlotInfo } from "./SlotInfo";
 import { libraryLabels, MediaLibrary } from "./MediaLibrary";
 import { useToast } from "./Toaster";
-import { uploadMedia } from "@/lib/files/upload";
+import { uploadImage } from "@/lib/files/upload";
 import { SourceBadge } from "./SourceBadge";
 
 type Slot = { group: string; key: string; label: string; original: StaticImageData | string; modern?: string; d3?: string };
@@ -110,11 +109,11 @@ function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; u
     if (!f0) return;
     start(async () => {
       setErr("");
-      const f = await shrinkImage(f0);
+      const f = f0;
       const sb = supabaseBrowser();
       const ext = (f.name.split(".").pop() ?? "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
       const path = `site/${slot.key.replace(/\./g, "-")}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
-      const up = await uploadMedia(path, f);
+      const up = await uploadImage(path, f);
       if (!up.ok) {
         setErr(up.error);
         toast(up.error, "error");

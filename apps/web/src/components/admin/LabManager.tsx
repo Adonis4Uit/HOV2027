@@ -13,7 +13,7 @@ import { btnDanger, btnGhost, btnPrimary, Card, inputClass, textareaClass } from
 export type LabRequest = { id: string; user_id: string; kind: "hunt" | "tradein"; title: string; details: Record<string, string>; status: string; reply: string | null; admin_note: string | null; created_at: string; email?: string | null; name?: string | null };
 type L3 = Record<"pl" | "en" | "it", string>;
 const STATUSES = ["open", "found", "offered", "accepted", "declined", "closed"] as const;
-const WHERE: Record<LabKey, string> = { wheel: "/wardrobe#wheel", tension: "/wardrobe#tension", decans: "/wardrobe#decans", scent: "/wardrobe#scent", palette: "/wardrobe#palette", sound: "/wardrobe#sound", light: "/wardrobe#light", story: "/wardrobe#story", today: "/today", datenight: "/date-night", certificate: "/account/certificates", measures: "/shop/…", hunt: "/hunt", tradein: "/trade-in", club: "/account/club", birthday: "/wardrobe#birthday", horoscope: "/horoscope" };
+const WHERE: Record<LabKey, string> = { wheel: "/wardrobe#wheel", tension: "/wardrobe#tension", decans: "/wardrobe#decans", scent: "/wardrobe#scent", palette: "/wardrobe#palette", sound: "/wardrobe#sound", light: "/wardrobe#light", story: "/wardrobe#story", today: "/today", datenight: "/date-night", certificate: "/account/certificates", measures: "/shop/…", hunt: "/hunt", tradein: "/trade-in", club: "/account/club", birthday: "/wardrobe#birthday", horoscope: "/horoscope", look: "/shop/…" };
 const NAMES: Record<LabKey, L3> = {
   wheel: { pl: "Koło astralnej garderoby", en: "Astral wardrobe wheel", it: "Ruota del guardaroba astrale" },
   tension: { pl: "Napięcie Wenus / Ascendent", en: "Venus / Ascendant tension", it: "Tensione Venere / Ascendente" },
@@ -32,6 +32,7 @@ const NAMES: Record<LabKey, L3> = {
   club: { pl: "Klub „4 Żywioły”", en: "The “4 Elements” club", it: "Club «I 4 Elementi»" },
   birthday: { pl: "Kapsuła powrotu Słońca", en: "Solar return capsule", it: "Capsula ritorno solare" },
   horoscope: { pl: "Horoskop miesięczny", en: "Monthly horoscope", it: "Oroscopo del mese" },
+  look: { pl: "Dopełnij look (strona rzeczy)", en: "Complete the look (piece page)", it: "Completa il look (pagina del capo)" },
 };
 const T = {
   switches: { pl: "Funkcje Venus Lab", en: "Venus Lab features", it: "Funzioni del Venus Lab" },

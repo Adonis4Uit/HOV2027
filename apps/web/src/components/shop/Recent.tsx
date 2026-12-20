@@ -34,9 +34,9 @@ export function RecentlyViewed({ exclude, className }: { exclude?: string; class
         <h2 className="font-display text-[clamp(1.8rem,3.5vw,2.8rem)] leading-none">{t("title")}</h2>
         <button type="button" onClick={() => { try { localStorage.removeItem(KEY); } catch { /* */ } setList([]); }} className="text-[10px] tracking-[0.22em] text-muted uppercase hover:text-ink">{t("clear")}</button>
       </div>
-      <ul className="hov-noscrollbar -mx-6 mt-8 flex gap-4 overflow-x-auto px-6 pb-2">
+      <ul className="hov-noscrollbar -mx-6 mt-8 flex snap-x scroll-px-6 gap-4 overflow-x-auto px-6 pb-2">
         {list.map((p) => (
-          <li key={p.slug} className="w-40 shrink-0 md:w-48">
+          <li key={p.slug} className="w-40 shrink-0 snap-start md:w-48">
             <Link href={`/shop/${p.slug}`} className="group block">
               <span className="relative block aspect-[3/4] overflow-hidden bg-surface">
                 {p.image && <Image src={p.image} alt="" fill sizes="192px" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
