@@ -21,7 +21,7 @@ export function CosmicBackdrop({ className, wheel = "right", tone = "plum" }: { 
   const glow = tone === "gold" ? "rgba(201,164,106,0.28)" : tone === "celeste" ? "rgba(120,150,200,0.25)" : "rgba(110,35,64,0.55)";
   return (
     <div aria-hidden className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}>
-      <div className="absolute inset-0" style={{ background: `radial-gradient(60% 70% at 85% 20%, ${glow}, transparent 70%), radial-gradient(45% 55% at 10% 95%, rgba(201,164,106,0.16), transparent 70%), radial-gradient(80% 60% at 50% 120%, rgba(59,42,63,0.6), transparent 70%)` }} />
+      <div className="absolute inset-0" style={{ background: `radial-gradient(min(110vw,900px) min(90vw,620px) at 85% 18%, ${glow}, transparent 70%), radial-gradient(min(90vw,700px) min(70vw,520px) at 10% 95%, rgba(201,164,106,0.16), transparent 70%), radial-gradient(min(140vw,1200px) min(80vw,640px) at 50% 115%, rgba(59,42,63,0.6), transparent 70%)` }} />
       <div className="absolute inset-0">
         {STARS.map((s, i) => (
           <span
