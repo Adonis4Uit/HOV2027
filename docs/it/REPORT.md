@@ -47,3 +47,10 @@ Numero di casa, Segno cinese, La prima lettera (gratis). Prezzi in PLN ed EUR, o
   (gruppi Energy, NumberSearch, Calculators, ArcanaQuiz, Reports).
 * Le strisce che scorrono di lato mostrano i bordi sfumati, un piccolo movimento e, sul telefono, l'etichetta
   «Scorri»: si accendono e spengono in **Admin › Funzioni** (gruppo Sito).
+
+## Regole dell'IA (dal 20/12/2026)
+In **Admin › Generatori › Regole dell'IA**: quali modelli (scaletta, uno solo, N modelli, a caso, esclusi, solo
+gratis, misto), per tipo di report, lingua, stile, lunghezza e cosa l'IA può sapere di chi compra. La lingua del report
+è quella del sito e chi compra la può cambiare. Il testo viene ripulito (niente «#» sparsi) e controllato nella
+lingua giusta. Con l'interruttore generale dell'IA spento spariscono generatori, report e tutte le funzioni IA.
+Ogni report e lettura profonda si scarica in PDF.

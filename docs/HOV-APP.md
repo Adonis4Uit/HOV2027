@@ -42,3 +42,9 @@ day per member. Models: the «write» chain of AI settings.
 * **Invite a friend**: each member has a 10-character code and a share button in the profile; the friend enters it (or
   arrives with the link) in her first 14 days. Venus Point to both; a maximum of rewarded invites per member.
 * 0 = off. The welcome Venus Point stay in Prices & payments.
+
+## Explore and «More» (from 20/12/2026)
+**Today** has an «Explore» block with the app's four rooms (Oracle, Style, Sky, House) and the highlighted features;
+**More** has a search, the highlighted features and every room. The block is moved or switched off in Admin › HOV APP ›
+Today page (block «Explore»). New design «Venere 2026» (Silk palette, couture cards) and a new gold-on-plum icon: the
+old icon stays in the `legacy` folder, and the icon can always be changed in Admin › HOV APP › Design.

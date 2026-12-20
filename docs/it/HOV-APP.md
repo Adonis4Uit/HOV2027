@@ -46,3 +46,10 @@ in PDF e si possono eliminare. Al massimo 6 al giorno per persona. Modelli: la c
   inserisce (o arriva con il link) nei suoi primi 14 giorni. Venus Point a tutte e due; un massimo di inviti premiati
   per persona.
 * 0 = spento. I Venus Point di benvenuto restano in Prezzi e pagamenti.
+
+## Esplora e «Altro» (dal 20/12/2026)
+Nella pagina **Oggi** c'è il blocco «Esplora» con le quattro stanze dell'app (Oracolo, Stile, Cielo, Casa) e le
+funzioni in evidenza; in **Altro** c'è la ricerca, le funzioni in evidenza e tutte le stanze. Il blocco si sposta o si
+spegne in Admin › HOV APP › Pagina Oggi (blocco «Esplora»). Nuovo design «Venere 2026» (palette Seta, schede
+couture) e nuova icona d'oro su prugna: la vecchia icona resta nella cartella `legacy`, e l'icona si può sempre
+cambiare in Admin › HOV APP › Design.

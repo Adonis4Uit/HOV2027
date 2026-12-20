@@ -49,3 +49,9 @@ Start frames: moon d8edeac9…, atelier 6111ebf1…, garnet bb772929…, salon 6
 046128f3…, aa511ec4…, 4625b4da…, 22625ef7…. Loops made with ffmpeg xfade in the Higgsfield sandbox, uploaded as media
 and copied with `hov-import` (now also allows the `d2ol7oe51mr4n9.cloudfront.net` upload CDN). The `media` bucket now
 accepts `video/mp4` and `video/webm`. Chosen in Admin › Site › Hero (`lib/hero-videos.ts`, key `hero_video`).
+
+## 2026-12-20 — modern «Default 1» set (nano_banana_2, 24 × 1.5 credits)
+`gen/v1/hero/{astrology,matrix,numerology,tarot,readings,venus,calculator,gifts,scanner,journal,social,account}.png`
+(page heroes) and `gen/v1/portraits/<sign>.png` (12 Venus portraits): contemporary second-hand fashion, no
+historical eras. Mapped in `lib/media-defaults.ts`; the old images stay as «Default 2». Imported with `hov-import`.
+HOV APP icon (job 33672ff2-96eb-47d1-983f-0a3bebe28679; the unused option bda0ca74-19da-4a6b-af87-c73f47dd18a1).

@@ -253,3 +253,13 @@ Guide: [AI.md](AI.md). Two Supabase Edge Functions (verify_jwt off, they check t
 Cookie consent (`lib/consent.ts`, `hov_consent`, `consent_log`), legal documents in three languages with an
 editing dashboard and PDF route, withdrawal form and e-mail, test-phase notices, reusable markdown → PDF engine
 (`lib/pdf/`). Full guide: `docs/LEGAL.md` / `docs/it/LEGALE.md`.
+
+## Session 28 additions (2026-12-20)
+- AI policy: `lib/gen-policy.ts` + `lib/gen-text.ts`, editor `components/admin/GenPolicyEditor.tsx`; total switch
+  `aiGate` in `lib/settings.ts`; admin helper `components/admin/AdminAiHelper.tsx`.
+- Oracle tools strip `components/oracle/OracleNav.tsx`; header/menu groups (`menuGroups`).
+- Images: `lib/media-defaults.ts` (Default 1 modern `gen/v1/…`, Default 2 classic; setting `media_defaults`),
+  merged in `getMediaOverrides` (`lib/site-media.ts`); switch in `components/admin/MediaManager.tsx`.
+- Fonts proxy `/api/gfonts/css` and `/api/gfonts/f/[...p]` (used by `lib/header-style.ts`).
+- HOV APP: catalog `lib/app-catalog.ts`, `components/hovapp/AppExplore.tsx` (home block `explore`, More = `AppHubView`),
+  design `venere`, skin `silk`, material `couture`; icons in `public/brand/` (old in `public/brand/legacy/`).

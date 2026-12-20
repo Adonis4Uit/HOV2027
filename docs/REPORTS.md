@@ -54,3 +54,9 @@ Chinese sign, The first letter (free). Prices are in PLN and EUR, each with an o
   Calculators, ArcanaQuiz, Reports).
 * Sideways strips show fading edges, a little peek and, on phones, a «Swipe» label: switch them in
   **Admin › Features** (group Site).
+
+## AI rules (from 20/12/2026)
+In **Admin › Generators › AI rules**: which models (ladder, single, N models, random, excluded, free only, mix), per
+report type, language, style, length and what the AI may know about the buyer. The report language is the site
+language and the buyer can change it. The text is cleaned (no stray «#») and checked in the right language. With the
+AI total switch off, generators, reports and every AI feature disappear. Every report and deep reading downloads as PDF.

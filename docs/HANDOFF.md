@@ -1,6 +1,6 @@
 # House of Venus — handoff
 
-Last update: 2026-12-19, session 27 (Claude, owner adonis.gagliardi@gmail.com). The newest section is at the bottom.
+Last update: 2026-12-20, session 28 (Claude, owner adonis.gagliardi@gmail.com). The newest section is at the bottom.
 Read `CLAUDE.md` (rules) and `docs/PROJECT.md` (architecture) first.
 
 ## State of the site
@@ -1470,3 +1470,44 @@ Guide: [FILES.md](FILES.md) / [it/FILE.md](it/FILE.md). SQL summary: `supabase/s
   dashboard upgrade and the page-by-page super upgrade; use `downloadPdf` for AI reports.
 * Deployed and checked live (commits 14ed582, ddb5e9c): banner, shop/readings ribbons, /cookies with real table,
   footer legal row, /api/legal-pdf (200, PDF). hov-mail v16 pinned to 14ed582. /admin/legal not yet seen logged in.
+
+## Session 28 (2026-12-20 night): fixes, AI rules, modern images, HOV APP restyle
+Commits 53b8e7d → b316eef (all pushed, auto-deploy).
+* **Site fixes (53b8e7d)**: Venus signs in a grid (`features.venusSignGrid`, old strip as option + edge cue
+  `scrollCue`), home social ribbon no longer cuts the cards, section links land on their anchor
+  (`SmoothScroll placeNewPage`, `ReadingOrder` anchors `#reading-X`), numbers page explains its card, HSTS in
+  `next.config.ts`. App: reveal cursor mounted in the hovapp layout, solar return loop (deps `[retMs, cityId]`),
+  report view loading/retry, oracle spacing, Venus decans.
+* **Menu in categories (a5f8b08)**: `components/oracle/OracleNav.tsx` (tool strip on astrology, venus, calculators,
+  matrix, energy, numerology, numbers, tarot, readings, reports; feature `oracleNav`), header dropdown and phone menu
+  groups (`menuGroups`).
+* **AI writing rules (f4cc26d)**: `lib/gen-policy.ts` (models: ladder / single / N / random, exclusions, free-only,
+  mix; per report type, language, style, length; what the AI may know), `lib/gen-text.ts` (`langCheck`, `cleanReport`
+  removes stray «#» etc., `jsonOf`, `cleanField` for form filling). Editor `components/admin/GenPolicyEditor.tsx`
+  (Generators › «AI rules»). Report language = site language, the buyer can change it (ReportShop chips).
+  Edge `hov-gen` v2 pinned to f4cc26d.
+* **AI total switch (3012791)**: `aiGate` in `lib/settings.ts` (`AI_FEATURES`): with AI off every AI feature, the
+  generators and the reports section disappear. `useFeature("ai")`. Admin AI helper on every dashboard text field
+  (`components/admin/AdminAiHelper.tsx`, feature `aiHelper`, only when AI is on). Real PDF for reports and deep
+  readings (`downloadPdf`), plus print/TXT. Edge `hov-deep` v2 pinned to 3012791.
+* **Images Default 1 / Default 2 (3cdb87b)**: `lib/media-defaults.ts` (`MODERN_PATHS`, setting `media_defaults`
+  {pick: d1|d2, slots}), `getMediaOverrides` returns the modern image for slots without an own upload. Admin ›
+  Images: site switch «Default 1 · modern / Default 2 · classic» + per picture (like the site / 1 / 2). New images
+  (nano_banana_2): `gen/v1/hero/<page>.png` (astrology, matrix, numerology, tarot, readings, venus, calculator,
+  gifts, scanner, journal, social, account) and `gen/v1/portraits/<sign>.png` (12). Second-hand wording: Style
+  signatures, GuideSigns eras, Atelier steps (no more 1950s/60s eras). Header Google fonts now through
+  `/api/gfonts/css` + `/api/gfonts/f/…` (served from our domain, cached).
+* **HOV APP restyle (1de0b46)**: `lib/app-catalog.ts` (4 rooms: oracle, style, sky, house; 22 items with star =
+  highlighted), `components/hovapp/AppExplore.tsx` (`AppExploreBlock` on Today, block key `explore`; `AppHubView` =
+  the new «More»: search, highlighted rail, room chips, sections `#cat-<room>`; old grid kept as `MoreGrid`).
+  Design «Venere 2026» (`venere`, default for new setups; the owner's saved «gallery» is untouched), skin `silk`,
+  material `couture` (globals.css). **New icon** gold Venus + orbit on plum (Higgsfield job 33672ff2…): web
+  `public/brand/hovapp-*.png`, Android mipmaps (background `#3A0D2A`), desktop icon.png/.ico; old icons in
+  `public/brand/legacy/` and `native/legacy-icons/`. Native **1.0.1** (VERSION, package.json, locks, CHANGELOG).
+* Higgsfield this session: 26 images ≈ 39 credits (12 heroes, 12 portraits, 2 icons).
+* **Next**: check the deploy of b316eef live (heroes, portraits, app Explore, icon); modern versions for the other
+  image groups (looks, oracle, stills: add keys to `MODERN_PATHS`); more PDF exports (orders, readings, app wardrobe);
+  apply `gen-policy`/`gen-text` to `hov-ai` text tasks; gate scanner vision on `features.ai`; AI admin dashboard
+  upgrade; remaining approved ideas (8, 9, 11, 18, 20, 22–25, 32, 33, 35, 36, 38–40, 42, 44, 46, 47, 49, 50).
+  Owner to-dos: company data, lawyer review, test APK 1.0.1 (Actions builds it), regenerate the API keys seen in
+  the e-mail screenshot.
