@@ -1682,3 +1682,25 @@ account can continue.
   Legal banner tone and print/PDF black-and-white vs colour; Extra page theme «classic» vs «images»; Images 2.0 extras (info
   viewer, storage badge, duplicate pop-up, file manager upgrade); phone check of every admin page; a separate cover picture
   for register and password pages (now they use the Taurus and Pisces portraits); a wider check for gendered phrases in the texts.
+- **Session 30, part 2 (owner 12:00–12:06)**:
+  - **Back button** (`components/ui/HeroBack.tsx`) is now in the page flow (its own row above the cover texts), not floating:
+    it can no longer cover the kicker (Astrology, Venus guide). `PageHero` top padding is smaller when Back is on.
+  - **White vertical stripe in the Venus guide hero** = the «Mirror salon» video (portrait 832×1104) enlarged ×1.5 on a very
+    tall phone header, only the candle wall between the mirrors showed. `PageVideo` on phones (< md) covers only the first
+    screen (`min(100%,100svh)`) and fades out below (mask) — fixes every page video.
+  - **Pictures not following the sets**: the home «Venus Transit Drop» (`components/home/DropFeature.tsx`) read the built-in
+    `DROP_IMAGES`; now `getSiteImages().drops` (slot `drop.*`, sets 1/2/3). Audit of all `<Image src>` on the site: the other
+    pages already use the slots. New slot group **«Venus passport»** (`passport.fire|earth|air|water`, background of
+    `PassportCard`, read through `useSiteUi().media`), sets 1 and 3 generated with `nano_banana_2` (8 jobs 0b84a5e2, 84a9d9e2,
+    11a47edd, 6f9f216a, 34a8656d, 39fb0e7f, 7f25d148, 37ce8ca8) and imported to `gen/v1|v3/passport/*.jpg` (queue rows 80–87);
+    set 2 = the original `public/media/passport/*.jpg`. Help and Zine use the `hero` slot instead of a fixed file.
+  - **Birth date of another account** shown on the home: `useBirth.ts` now stores `hov.birth.v2` stamped with the account
+    (`u`); another account, or a visitor after signing out, sees an empty form; a date typed before signing in still
+    helps. `AuthProvider` sets the owner (`setBirthOwner`). The old key `hov.birth` is removed on read.
+  - **Video sets**: `site_settings.video_set` = custom | d1 | d2 | d3 | mix (`VIDEO_PICKS`, `videoForPlace()` in
+    `lib/hero-videos.ts`, `settings.videoSet`); applied to the home hero (`components/home/Hero.tsx`, with a set chosen the
+    loop plays even over set pictures) and to the page videos (`pageVideoOf(..., pick)`: pages with a video take a loop of
+    the same style, pages without a video stay photo-only). Selector in Admin › Site editor › Hero video (cards show the set
+    of each loop). New loops (kling3_0 std 5 s, no audio, 10 credits each): `m_home` modern (job 72241475, frame h75_0) and
+    `n_home` modern classic (job f90ca66e, frame h76_0), in `gen/hero-video/{m,n}-home.{mp4,jpg}` (queue rows 90–93).
+    **To propose to the owner**: 6 more loops for the pages (frames ready: `~/g20/h/h75_1..3`, `h76_1..3`; 60 credits).
