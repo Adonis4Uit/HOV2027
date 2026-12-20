@@ -52,6 +52,8 @@ export const askAi = (task: AiTask | "uncensored", messages: AiMsg[], lang: stri
 export type AiProv = { name: string; site: string; kind: string; secret: string; prefixes: string[]; ready: boolean; nokey: boolean; keys: string[]; image: boolean };
 export const aiProviders = () => call<{ ok: boolean; providers?: Record<string, AiProv>; imageKeyArliai?: boolean }>({ op: "providers" }, 20_000);
 export const aiModels = (provider: string) => call<{ ok: boolean; models?: string[]; info?: { id: string; vision?: boolean; free?: boolean; billing?: "free" | "sub" | "paid" | null }[]; error?: string }>({ op: "models", provider }, 30_000);
+/** Credit left on a service, where its API tells it (OpenRouter, DeepSeek); «manual» for the others. */
+export const aiBalance = (provider: string) => call<{ ok: boolean; usd?: number; currency?: string; error?: string }>({ op: "balance", provider }, 30_000);
 export const aiPing = (model: string) => call<{ ok: boolean; ms?: number; reply?: string; real?: string; error?: string }>({ op: "ping", model }, 70_000);
 /** Options of an image request (providers use what they understand). */
 export type ImgReq = { prompt: string; size?: string; model?: string; negative?: string; n?: number; steps?: number; cfg?: number; sampler?: string; seed?: number; init?: string; strength?: number; raw?: boolean; album?: string; nsfw?: boolean; source?: string; mode?: "venus" | "pure"; mask?: string; maskBlur?: number; inpaintFill?: number; fullRes?: boolean; clipSkip?: number; flowShift?: number; hiresScale?: number; hiresUpscaler?: string; hiresSteps?: number; hiresDenoise?: number; faces?: boolean; tiling?: boolean; variation?: number; subseed?: number };

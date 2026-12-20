@@ -9,7 +9,7 @@ import { useSyncExternalStore } from "react";
 import { AI_PROVIDERS, modelSource } from "./ai-settings";
 
 export type Bill = "free" | "trial" | "sub" | "subpaid" | "freepaid" | "paid" | "off";
-type Ctx = { off: string[]; subs: { p: string; on: boolean }[] };
+type Ctx = { off: string[]; subs: { p: string; on: boolean; mode?: "sub" | "credit" | "free" }[] };
 
 let CTX: Ctx = { off: [], subs: [{ p: "nano", on: true }, { p: "arliai", on: true }] };
 const subs = new Set<() => void>();
@@ -22,7 +22,8 @@ export function setBill(c: Partial<Ctx>) {
 const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
 export const useBill = () => useSyncExternalStore(subscribe, () => CTX, () => CTX);
 
-const subOn = (c: Ctx, p: string) => c.subs.some((s) => s.p === p && s.on);
+const subOn = (c: Ctx, p: string) => c.subs.some((s) => s.p === p && s.on && (s.mode ?? "sub") === "sub");
+const modeOn = (c: Ctx, p: string, m: "credit" | "free") => c.subs.some((s) => s.p === p && s.on && s.mode === m);
 
 /** Tag of a whole service (provider key). */
 export function provBill(p: string, c: Ctx = CTX): Bill {
@@ -32,6 +33,8 @@ export function provBill(p: string, c: Ctx = CTX): Bill {
   if (p === "arliai") return subOn(c, p) ? "sub" : "paid";
   const k = AI_PROVIDERS.find((x) => x.k === p)?.kind ?? "free";
   if (subOn(c, p)) return "sub";
+  if (modeOn(c, p, "credit")) return "paid";
+  if (modeOn(c, p, "free")) return "free";
   return k === "paid" ? "paid" : k === "trial" ? "trial" : k === "sub" ? "paid" : "free";
 }
 

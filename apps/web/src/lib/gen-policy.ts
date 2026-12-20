@@ -23,6 +23,8 @@ export type GenPolicy = {
   cost: GenCost;
   /** When every chosen model fails, try the house «write» chain before giving up. */
   fallback: boolean;
+  /** Always the cheapest way first: free services, then those in an active subscription, then pay per use (API credit). */
+  priority: boolean;
   /** Check that titles and text are in the language asked; translate or try the next model when not. */
   langCheck: boolean;
   /** Remove stray symbols, markdown, chatty openings and empty sections. */
@@ -49,6 +51,7 @@ export const GEN_POLICY_DEFAULT: GenPolicy = {
   exclude: [],
   cost: "any",
   fallback: true,
+  priority: true,
   langCheck: true,
   clean: true,
   tone: "house",
@@ -91,6 +94,7 @@ export function normalizePolicy(v: unknown, base: GenPolicy = GEN_POLICY_DEFAULT
     exclude: Array.isArray(d.exclude) ? strs(d.exclude) : base.exclude,
     cost: COSTS.includes(d.cost as GenCost) ? (d.cost as GenCost) : base.cost,
     fallback: typeof d.fallback === "boolean" ? d.fallback : base.fallback,
+    priority: typeof d.priority === "boolean" ? d.priority : (base.priority ?? true),
     langCheck: typeof d.langCheck === "boolean" ? d.langCheck : base.langCheck,
     clean: typeof d.clean === "boolean" ? d.clean : base.clean,
     tone: TONES.includes(d.tone as GenTone) ? (d.tone as GenTone) : base.tone,
@@ -117,7 +121,7 @@ const provOf = (m: string) => (m.includes(":") ? m.slice(0, m.indexOf(":")) : m)
  * The models to try, in order. `list` = policy models, else the product's, else the house chain; `free(m)` says
  * whether a model costs nothing; `off` = providers switched off in Admin › AI.
  */
-export function modelChain(p: GenPolicy, lists: { product: string[]; house: string[]; fallback: string[] }, free: (m: string) => boolean, off: string[] = []): string[] {
+export function modelChain(p: GenPolicy, lists: { product: string[]; house: string[]; fallback: string[] }, free: (m: string) => boolean, off: string[] = [], tier?: (m: string) => number): string[] {
   const base = p.models.length ? p.models : lists.product.length ? lists.product : lists.house.length ? lists.house : lists.fallback;
   const banned = (m: string) => off.includes(provOf(m)) || p.exclude.some((x) => x === m || (!x.includes(":") && x === provOf(m)));
   let xs = [...new Set(base)].filter((m) => !banned(m));
@@ -131,6 +135,8 @@ export function modelChain(p: GenPolicy, lists: { product: string[]; house: stri
     const more = [...lists.house, ...lists.fallback].filter((m) => !xs.includes(m) && !banned(m) && (p.cost !== "free" || free(m)) && (p.cost !== "paid" || !free(m)));
     xs = [...xs, ...more];
   }
+  // Free → subscription → pay per use, keeping the chosen order inside each group (stable sort).
+  if (p.priority !== false && tier) xs = xs.map((m, i) => [tier(m), i, m] as const).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
   return xs;
 }
 

@@ -22,7 +22,7 @@
 // Every call is logged in `vision_calls` (kind = task, "image" or "ping"). The agent only READS the shop.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { arliaiLists, billingOf, chat, costOf, imageCost, imageModels, IMG_PROV, keyNames, listModels, makeImages, priceBook, priceOf, PROV, ready, route, type Sub, upscale } from "./providers.ts";
+import { arliaiLists, billingOf, chat, costOf, imageCost, imageModels, IMG_PROV, keyNames, keysOf, listModels, makeImages, priceBook, priceOf, PROV, ready, route, type Sub, upscale } from "./providers.ts";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const CORS = {
@@ -517,8 +517,33 @@ Deno.serve(async (req) => {
     }
     const models = Object.values(by).sort((a, b) => b.calls - a.calls);
     for (const m of models) if (!m.billing && m.model !== "—") m.billing = await billingOf(m.model, SUBS).catch(() => "free");
-    const subsMonth = SUBS.filter((x) => x.on).reduce((a, x) => a + Number(x.usd || 0), 0);
+    const subsMonth = SUBS.filter((x) => x.on && (x.mode ?? "sub") === "sub").reduce((a, x) => a + Number(x.usd || 0), 0);
     return json({ ok: true, days, subs: SUBS, subsMonth, subsPeriod: (subsMonth / 30) * days, models, real: models.reduce((a, m) => a + m.real, 0), est: models.reduce((a, m) => a + m.est, 0), tin: models.reduce((a, m) => a + m.tin, 0), tout: models.reduce((a, m) => a + m.tout, 0) });
+  }
+  if (body.op === "balance") {
+    // The credit left on a service, where its API tells it (OpenRouter, DeepSeek); the others are typed by hand.
+    const p = String(body.provider ?? "");
+    const key = keysOf(p)[0];
+    if (!key) return json({ ok: false, error: "nokey" });
+    try {
+      if (p === "openrouter") {
+        const r = await fetch("https://openrouter.ai/api/v1/credits", { headers: { Authorization: `Bearer ${key}` } });
+        const j = await r.json().catch(() => null);
+        if (!r.ok) return json({ ok: false, error: `http ${r.status}` });
+        return json({ ok: true, usd: Math.round(((Number(j?.data?.total_credits) || 0) - (Number(j?.data?.total_usage) || 0)) * 100) / 100 });
+      }
+      if (p === "deepseek") {
+        const r = await fetch("https://api.deepseek.com/user/balance", { headers: { Authorization: `Bearer ${key}` } });
+        const j = await r.json().catch(() => null);
+        if (!r.ok) return json({ ok: false, error: `http ${r.status}` });
+        const b = (j?.balance_infos ?? []) as { currency: string; total_balance: string }[];
+        const usd = b.find((x) => x.currency === "USD") ?? b[0];
+        return json({ ok: true, usd: usd ? Number(usd.total_balance) : 0, currency: usd?.currency ?? "USD" });
+      }
+      return json({ ok: false, error: "manual" });
+    } catch (e) {
+      return json({ ok: false, error: String((e as Error).message ?? e).slice(0, 120) });
+    }
   }
   if (body.op === "models") {
     const k = String(body.provider ?? "");

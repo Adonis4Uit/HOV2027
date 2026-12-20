@@ -68,7 +68,9 @@ export const AI_BRAIN_DEFAULT: AiBrain = {
   toggle: true,
 };
 /** One subscription (provider key, plan, USD per month, active). */
-export type AiSub = { p: string; plan: string; usd: number; on: boolean; note?: string };
+/** mode: sub = monthly plan (its models cost 0 per call), credit = prepaid API credit (paid per use, `credit` USD left on
+ * `creditAt`), free = free tier (costs nothing). The writers use the cheapest first: free → sub → credit. */
+export type AiSub = { p: string; plan: string; usd: number; on: boolean; note?: string; mode?: "sub" | "credit" | "free"; credit?: number; creditAt?: string };
 /** Plans checked on the providers' sites on 17/12/2026 (USD per month). */
 export const SUB_PLANS: Record<string, { plan: string; usd: number; what: string }[]> = {
   nano: [{ plan: "Pro", usd: 12, what: "60M input tokens a week on included open models, output free, 100 images a day on 4 image models, 5% off paid text models" }],
@@ -163,7 +165,7 @@ export function normalizeAi(v: unknown): AiSettings {
     imageStyle: typeof o.imageStyle === "string" ? o.imageStyle.slice(0, 500) : "",
     tools,
     subs: Array.isArray(o.subs)
-      ? o.subs.filter((x) => x && typeof x.p === "string").slice(0, 20).map((x) => ({ p: String(x.p).slice(0, 30), plan: String(x.plan ?? "").slice(0, 40), usd: Math.max(0, Math.min(10000, Number(x.usd) || 0)), on: x.on !== false, note: x.note ? String(x.note).slice(0, 200) : undefined }))
+      ? o.subs.filter((x) => x && typeof x.p === "string").slice(0, 20).map((x) => ({ p: String(x.p).slice(0, 30), plan: String(x.plan ?? "").slice(0, 40), usd: Math.max(0, Math.min(10000, Number(x.usd) || 0)), on: x.on !== false, note: x.note ? String(x.note).slice(0, 200) : undefined, ...(x.mode === "credit" || x.mode === "free" ? { mode: x.mode } : {}), ...(Number.isFinite(Number(x.credit)) && x.credit != null ? { credit: Math.max(0, Number(x.credit)) } : {}), ...(x.creditAt ? { creditAt: String(x.creditAt).slice(0, 40) } : {}) }))
       : AI_DEFAULT.subs,
     brain: normalizeBrain(o.brain),
     off: Array.isArray(o.off) ? [...new Set((o.off as unknown[]).map((x) => String(x).slice(0, 30)))].slice(0, 40) : [],

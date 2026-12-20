@@ -9,7 +9,7 @@
  */
 import { useEffect, useState, useTransition } from "react";
 import { useLocale } from "next-intl";
-import { aiCosts, aiPrices, type Costs } from "@/lib/ai-client";
+import { aiBalance, aiCosts, aiPrices, type Costs } from "@/lib/ai-client";
 import { AI_DEFAULT, AI_PROVIDERS, SUB_PLANS, type AiSettings, type AiSub } from "@/lib/ai-settings";
 import { NumInput } from "@/components/ui/NumInput";
 import { ProviderSwitches, saveAi } from "./AiControl";
@@ -18,6 +18,7 @@ import { BILL_CLS, usd } from "./ModelCard";
 
 const T = {
   en: {
+    kind: "Type", kSub: "Monthly subscription", kCredit: "Prepaid API credit (pay per use)", kFree: "Free tier", credit: "Credit left (USD)", creditAt: "updated", upd: "Read now", updMan: "This service does not tell its credit: type it by hand", order: "The writers always use free services first, then subscriptions, then pay per use.", 
     title: "Costs and use, real and hypothetical", period: "Period", realApi: "Paid per token (real)", subs: "Subscriptions in the period", total: "Total really spent",
     est: "Hypothetical cost of all use", saved: "Saved (free + subscriptions)", tokens: "Tokens in / out", calls: "calls", byModel: "By model", none: "No calls in this period.",
     free: "free", sub: "subscription", paid: "paid", mySubs: "Your subscriptions (monthly fees)", plan: "Plan", perMonth: "USD / month", active: "active", add: "Add a subscription",
@@ -26,6 +27,7 @@ const T = {
     checked: "Plans checked on 17/12/2026:", subNote: "Models included in an active subscription cost 0 per call; the fee is added once for the period.", loading: "Loading…", realS: "real", estS: "hypothetical",
   },
   it: {
+    kind: "Tipo", kSub: "Abbonamento mensile", kCredit: "Credito API prepagato (a consumo)", kFree: "Gratuito (free tier)", credit: "Credito rimasto (USD)", creditAt: "aggiornato", upd: "Leggi adesso", updMan: "Questo servizio non dice il credito: scrivilo a mano", order: "I generatori usano sempre prima i servizi gratuiti, poi gli abbonamenti, poi quelli a consumo.", 
     title: "Costi e consumi, reali e ipotetici", period: "Periodo", realApi: "A pagamento per token (reale)", subs: "Abbonamenti nel periodo", total: "Totale speso davvero",
     est: "Costo ipotetico di tutto l'uso", saved: "Risparmiato (gratis + abbonamenti)", tokens: "Token in / out", calls: "chiamate", byModel: "Per modello", none: "Nessuna chiamata in questo periodo.",
     free: "gratis", sub: "abbonamento", paid: "a pagamento", mySubs: "I tuoi abbonamenti (canoni mensili)", plan: "Piano", perMonth: "USD / mese", active: "attivo", add: "Aggiungi un abbonamento",
@@ -34,6 +36,7 @@ const T = {
     checked: "Piani verificati il 17/12/2026:", subNote: "I modelli inclusi in un abbonamento attivo costano 0 a chiamata; il canone si aggiunge una volta per il periodo.", loading: "Carico…", realS: "reale", estS: "ipotetico",
   },
   pl: {
+    kind: "Rodzaj", kSub: "Abonament miesięczny", kCredit: "Przedpłacony kredyt API (za użycie)", kFree: "Darmowy limit", credit: "Pozostały kredyt (USD)", creditAt: "zaktualizowano", upd: "Odczytaj teraz", updMan: "Ta usługa nie podaje kredytu: wpisz go ręcznie", order: "Generatory zawsze używają najpierw darmowych usług, potem abonamentów, potem płatnych za użycie.", 
     title: "Koszty i zużycie, rzeczywiste i hipotetyczne", period: "Okres", realApi: "Płatne za tokeny (rzeczywiste)", subs: "Subskrypcje w okresie", total: "Łącznie wydane naprawdę",
     est: "Hipotetyczny koszt całego użycia", saved: "Zaoszczędzone (darmowe + subskrypcje)", tokens: "Tokeny we / wy", calls: "wywołań", byModel: "Według modelu", none: "Brak wywołań w tym okresie.",
     free: "darmowe", sub: "subskrypcja", paid: "płatne", mySubs: "Twoje subskrypcje (opłaty miesięczne)", plan: "Plan", perMonth: "USD / mies.", active: "aktywna", add: "Dodaj subskrypcję",
@@ -120,7 +123,7 @@ export function AiCosts({ ai }: { ai: AiSettings }) {
           </div>
         </div>
         {msg && <p className="mt-2 text-xs text-emerald-700 dark:text-emerald-300">{msg}</p>}
-        <p className="mt-2 text-[11px] text-black/50 dark:text-white/50">{t.subNote}</p>
+        <p className="mt-2 text-[11px] text-black/50 dark:text-white/50">{t.subNote} {t.order}</p>
         <ul className="mt-3 space-y-3">
           {subs.map((x, i) => (
             <li key={i} className="grid gap-2 rounded-lg border border-black/[0.06] p-3 sm:grid-cols-[1fr_1fr_110px_auto] sm:items-end dark:border-white/10">
@@ -144,6 +147,21 @@ export function AiCosts({ ai }: { ai: AiSettings }) {
                 <button type="button" onClick={() => setSubs((l) => l.filter((_, j) => j !== i))} className="text-xs whitespace-nowrap text-red-700 dark:text-red-300">{t.remove}</button>
               </div>
               {SUB_PLANS[x.p]?.find((q) => q.plan === x.plan) && <p className="text-[11px] text-black/50 sm:col-span-4 dark:text-white/50">{SUB_PLANS[x.p]!.find((q) => q.plan === x.plan)!.what}</p>}
+              <div className="grid gap-2 sm:col-span-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+                <label className="block min-w-0">
+                  <span className="text-[11px] text-black/55 dark:text-white/55">{t.kind}</span>
+                  <select value={x.mode ?? "sub"} onChange={(e) => setSub(i, { mode: e.target.value as AiSub["mode"] })} className="mt-1 h-10 w-full rounded-md border border-black/10 bg-transparent px-2 text-sm dark:border-white/15">
+                    <option value="sub">{t.kSub}</option><option value="credit">{t.kCredit}</option><option value="free">{t.kFree}</option>
+                  </select>
+                </label>
+                {x.mode === "credit" && (
+                  <label className="block min-w-0">
+                    <span className="text-[11px] text-black/55 dark:text-white/55">{t.credit}{x.creditAt ? ` · ${t.creditAt} ${new Date(x.creditAt).toLocaleDateString()}` : ""}</span>
+                    <NumInput type="number" min={0} step={0.01} value={x.credit ?? 0} onChange={(e) => setSub(i, { credit: Math.max(0, Number(e.target.value) || 0), creditAt: new Date().toISOString() })} className="mt-1 h-10 w-full rounded-md border border-black/10 bg-transparent px-2 text-sm dark:border-white/15" />
+                  </label>
+                )}
+                {x.mode === "credit" && <button type="button" className="h-10 rounded-md border border-black/10 px-3 text-xs dark:border-white/15" onClick={async () => { const r = await aiBalance(x.p); if (r.ok && r.usd != null) setSub(i, { credit: r.usd, creditAt: new Date().toISOString() }); else setMsg(r.error === "manual" ? t.updMan : String(r.error ?? "")); }}>{t.upd}</button>}
+              </div>
             </li>
           ))}
         </ul>

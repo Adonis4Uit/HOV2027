@@ -495,17 +495,21 @@ export async function priceOf(model: string): Promise<Price | null> {
   return best;
 }
 
-export type Sub = { p: string; plan: string; usd: number; on: boolean; note?: string };
+/** mode: sub = monthly plan (included models cost 0), credit = prepaid API credit (paid per use), free = free tier. */
+export type Sub = { p: string; plan: string; usd: number; on: boolean; note?: string; mode?: "sub" | "credit" | "free"; credit?: number; creditAt?: string };
 export type Billing = "free" | "sub" | "paid";
 
 /** How a call is paid: free service, included in an active subscription, or paid per token. */
 export async function billingOf(model: string, subs: Sub[] = []): Promise<Billing> {
   const { p, model: id } = route(model);
-  const has = (x: string) => subs.some((s) => s.on && s.p === x);
+  const has = (x: string) => subs.some((s) => s.on && s.p === x && (s.mode ?? "sub") === "sub");
   if (p === "arliai") return has("arliai") ? "sub" : "paid";
   if (p === "nano") { const pr = await priceOf(model); return pr?.sub && has("nano") ? "sub" : "paid"; }
   if (p === "openrouter") return id.endsWith(":free") ? "free" : "paid";
   if (has(p)) return "sub";
+  // A service set as «prepaid API credit» is paid per use; «free tier» costs nothing (Admin › AI › Costs).
+  if (subs.some((s) => s.on && s.p === p && s.mode === "credit")) return "paid";
+  if (subs.some((s) => s.on && s.p === p && s.mode === "free")) return "free";
   return ["deepseek", "together"].includes(p) ? "paid" : "free";
 }
 

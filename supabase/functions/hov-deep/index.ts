@@ -84,7 +84,7 @@ Deno.serve(async (req) => {
   const house = Array.isArray(cfg.models?.write) ? cfg.models!.write : [];
   const all = [...new Set([...pol.models, ...house, ...WRITE])];
   const bill = new Map(await Promise.all(all.map(async (m) => [m, await billingOf(m, subs).catch(() => "paid")] as const)));
-  const chain = modelChain(pol, { product: [], house, fallback: WRITE }, (m) => bill.get(m) !== "paid", off);
+  const chain = modelChain(pol, { product: [], house, fallback: WRITE }, (m) => bill.get(m) !== "paid", off, (m) => (bill.get(m) === "free" ? 0 : bill.get(m) === "sub" ? 1 : 2));
   const sys2 = system + "\n" + styleRules(pol, LANG[lang] ?? "Polish");
   // The member waits for the answer: stay well inside the server time limit, so the refund below always runs.
   const deadline = Date.now() + 115_000;

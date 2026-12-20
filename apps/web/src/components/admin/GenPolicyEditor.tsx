@@ -20,7 +20,7 @@ const TX = {
   pl: {
     how: "Jak wybierać modele", mode_ladder: "Drabinka: po kolei, aż któryś napisze", mode_single: "Tylko jeden model", mode_pick: "Pierwsze N z listy", mode_random: "N w losowej kolejności",
     n: "Ile modeli (N)", models: "Modele (po kolei; puste = modele produktu, potem łańcuch «write»)", exclude: "Nigdy nie używaj (model albo cały dostawca)", add: "Dodaj", cost: "Koszt",
-    cost_any: "Wszystkie", cost_free: "Tylko darmowe", cost_freeFirst: "Najpierw darmowe", cost_paid: "Tylko płatne", fallback: "Gdy wszystkie zawiodą, spróbuj łańcuch domu",
+    cost_any: "Wszystkie", cost_free: "Tylko darmowe", cost_freeFirst: "Najpierw darmowe", cost_paid: "Tylko płatne", fallback: "Gdy wszystkie zawiodą, spróbuj łańcuch domu", priority: "Zawsze najpierw darmowe, potem abonament, potem płatne za użycie",
     quality: "Jakość tekstu", langCheck: "Sprawdzaj język (tytuły i tekst w jednym języku; tłumacz albo kolejny model)", clean: "Czyść tekst (bez #, **, emoji, zbędnych zdań, pustych sekcji)",
     style: "Styl", tone: "Ton", tone_house: "Jak dom (domyślny)", tone_warm: "Ciepły", tone_elegant: "Elegancki", tone_poetic: "Poetycki", tone_plain: "Prosty", tone_direct: "Konkretny", tone_playful: "Lekki",
     level: "Poziom", level_simple: "Dla początkujących", level_standard: "Standard", level_expert: "Dla znawców", length: "Długość (% zakresu słów)", avoid: "Czego unikać (jedno w linii)", extra: "Dodatkowe zasady dla AI",
@@ -30,7 +30,7 @@ const TX = {
   en: {
     how: "How to choose the models", mode_ladder: "Ladder: in order, until one writes", mode_single: "Only one model", mode_pick: "The first N of the list", mode_random: "N in a random order",
     n: "How many models (N)", models: "Models (in order; empty = the product's models, then the «write» chain)", exclude: "Never use (a model or a whole provider)", add: "Add", cost: "Cost",
-    cost_any: "All", cost_free: "Free only", cost_freeFirst: "Free first", cost_paid: "Paid only", fallback: "When all fail, try the house chain",
+    cost_any: "All", cost_free: "Free only", cost_freeFirst: "Free first", cost_paid: "Paid only", fallback: "When all fail, try the house chain", priority: "Always free first, then subscription, then pay per use",
     quality: "Text quality", langCheck: "Check the language (titles and text in one language; translate or next model)", clean: "Clean the text (no #, **, emojis, chatty lines, empty sections)",
     style: "Style", tone: "Tone", tone_house: "Like the house (default)", tone_warm: "Warm", tone_elegant: "Elegant", tone_poetic: "Poetic", tone_plain: "Plain", tone_direct: "Direct", tone_playful: "Light",
     level: "Level", level_simple: "For beginners", level_standard: "Standard", level_expert: "For experts", length: "Length (% of the word range)", avoid: "What to avoid (one per line)", extra: "More rules for the AI",
@@ -40,7 +40,7 @@ const TX = {
   it: {
     how: "Come scegliere i modelli", mode_ladder: "Scaletta: in ordine, finché uno scrive", mode_single: "Un solo modello", mode_pick: "I primi N della lista", mode_random: "N in ordine casuale",
     n: "Quanti modelli (N)", models: "Modelli (in ordine; vuoto = i modelli del prodotto, poi la catena «write»)", exclude: "Non usare mai (un modello o un intero fornitore)", add: "Aggiungi", cost: "Costo",
-    cost_any: "Tutti", cost_free: "Solo gratuiti", cost_freeFirst: "Prima i gratuiti", cost_paid: "Solo a pagamento", fallback: "Se falliscono tutti, prova la catena della casa",
+    cost_any: "Tutti", cost_free: "Solo gratuiti", cost_freeFirst: "Prima i gratuiti", cost_paid: "Solo a pagamento", fallback: "Se falliscono tutti, prova la catena della casa", priority: "Sempre prima i gratuiti, poi l’abbonamento, poi a consumo",
     quality: "Qualità del testo", langCheck: "Controlla la lingua (titoli e testo in una sola lingua; traduce o prova il modello dopo)", clean: "Pulisci il testo (niente #, **, emoji, frasi inutili, sezioni vuote)",
     style: "Stile", tone: "Tono", tone_house: "Come la casa (predefinito)", tone_warm: "Caldo", tone_elegant: "Elegante", tone_poetic: "Poetico", tone_plain: "Semplice", tone_direct: "Concreto", tone_playful: "Leggero",
     level: "Livello", level_simple: "Per principianti", level_standard: "Standard", level_expert: "Per esperti", length: "Lunghezza (% delle parole)", avoid: "Cosa evitare (uno per riga)", extra: "Regole in più per l'IA",
@@ -378,6 +378,7 @@ export function GenPolicyEditor({ value, set, own = false, onChain, house, onHou
         <ModelList label={t.models} list={value.models ?? []} set={(models) => put({ models })} t={t} x={x} max={(value.mode ?? (own ? hv("mode") : d.mode)) === "single" ? 1 : ["pick", "random"].includes(String(value.mode ?? (own ? hv("mode") : d.mode))) ? get("n") : undefined} opts={value.opts ?? {}} setOpts={(opts) => put({ opts })} />
         <ModelList label={t.exclude} list={value.exclude ?? []} set={(exclude) => put({ exclude })} t={t} x={x} />
         <Sw on={get("fallback")} set={(fallback) => put({ fallback })} label={t.fallback} />
+        <Sw on={get("priority") !== false} set={(priority) => put({ priority })} label={t.priority} />
         {onChain && (
           <div>
             <button type="button" className={btnGhost} onClick={async () => setChain(await onChain())}>{t.chain}</button>

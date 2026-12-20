@@ -106,7 +106,7 @@ async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | 
   const subs = Array.isArray(ai.subs) ? ai.subs : [];
   const all = [...new Set([...pol.models, ...own, ...house, ...WRITE])];
   const bill = new Map(await Promise.all(all.map(async (m) => [m, await billingOf(m, subs).catch(() => "paid")] as const)));
-  const chain = only ? [fixModel(only)] : modelChain(pol, { product: own, house, fallback: WRITE }, (m) => bill.get(m) !== "paid", off);
+  const chain = only ? [fixModel(only)] : modelChain(pol, { product: own, house, fallback: WRITE }, (m) => bill.get(m) !== "paid", off, (m) => (bill.get(m) === "free" ? 0 : bill.get(m) === "sub" ? 1 : 2));
   const words = Array.isArray(p.words) ? p.words : [1500, 2500];
   const min = Math.max(300, Number(p.minLength) || Math.round(words[0] * 3 * (pol.length / 100)));
   // A report shorter than 60% of what was asked is not accepted (a model that stopped half-way): the next model writes it.
@@ -416,7 +416,7 @@ Deno.serve(async (req) => {
       const house = Array.isArray(ai.models?.write) ? ai.models!.write : [];
       const all = [...new Set([...pol.models, ...own, ...house, ...WRITE])];
       const bill = new Map(await Promise.all(all.map(async (m) => [m, await billingOf(m, subs).catch(() => "paid")] as const)));
-      const chain = modelChain(pol, { product: own, house, fallback: WRITE }, (m) => bill.get(m) !== "paid", Array.isArray(ai.off) ? ai.off.map(String) : []);
+      const chain = modelChain(pol, { product: own, house, fallback: WRITE }, (m) => bill.get(m) !== "paid", Array.isArray(ai.off) ? ai.off.map(String) : [], (m) => (bill.get(m) === "free" ? 0 : bill.get(m) === "sub" ? 1 : 2));
       return json({ ok: true, chain: chain.map((m) => ({ m, billing: bill.get(m) ?? "paid" })) });
     }
     const r = await write(p, key || "test", o, `u:${uid}`, uid, ai, body.model ? String(body.model) : undefined, housePol);
