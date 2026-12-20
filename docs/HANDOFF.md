@@ -1875,3 +1875,48 @@ Realigned from sessions 30–31. Checked: `hov_import_queue` rows 100–153 all 
   route ops `report`, `trash`, `untrash` (move to/from `trash/` in the bucket); RPC `admin_files_report` (v3).
   **13 (mega upgrade page by page) is next**: no browser in the sandbox, so do it by code review page by page (shop,
   astrology, matrix, tarot, numerology, account), 390 px rules (no cut text in buttons, scroll hints), everything editable.
+
+## Session 34 (2026-12-20 evening, 19:56 →) — mega upgrade of the pages, horoscope, planets, houses, advanced File manager
+
+Typecheck flow now: push to the branch **`tsc`** (`git push origin HEAD:refs/heads/tsc -f`), then on the hosting
+`cd ~/tsccheck/r && git fetch -q origin tsc && git checkout -q -f FETCH_HEAD && cd apps/web && tsc --noEmit` (in the
+background, log in `~/tsccheck/tscNN.log`); push to `main` only after `exit: 0`. The live app runs from
+`~/domains/houseofvenus.pl/hbuilds/versions/<build uuid>/nodejs` (source + build).
+
+### Done
+- **Monthly horoscope** (idea 9): `lib/horoscope.ts` (`monthSky`: lunations by bisection, ingresses incl. retrograde
+  returns, retrograde windows, eclipses, Venus/Mars mid-month, Moon sign per day; `houseOf` whole-sign; `brightDays`;
+  `parseMonth` ±12 months), pages `/horoscope` (12 signs, «my sign» from the profile) and `/horoscope/[sign]?m=YYYY-MM`.
+  Words: messages `Horoscope` (houses.1-12, gift.<planet>…). Venus Lab switch `lab.horoscope`; hero slot `lab.horoscope`
+  (`gen/lab/horoscope.png`, Higgsfield nano_banana_2). Strip on `/astrology#horoscope`.
+- **AI use notice** `/ai`: new legal slug `ai` (LEGAL_SLUGS, templates in `lib/legal-docs-{pl,en,it}.ts`, editable in
+  Admin › Legal), linked from the AI note of every report (`Legal.aiMore`).
+- **Passports**: Mercury and Mars computed from the birth date.
+- **Shop**: «Complete the look» on the piece page (`components/shop/CompleteLook.tsx`: complementary categories, same
+  sign/element, «add the whole look»; Venus Lab switch `lab.look`; never mentions AI), «For my Venus» chip in the shop
+  bar, «For you» also for the same element + palette, snap rails.
+- **Pictures, two versions**: `uploadImage()` in `lib/files/upload.ts` (main = original by default, or the light WebP
+  when `files.images = "light"`; light copy `name.light.webp` max 1600 px). Used by ImageUploader, MediaManager,
+  RichEditor. Switch in Admin › File manager › «New pictures». RPC `admin_files_report` v4 ignores light copies of used
+  pictures.
+- **Matrix full screen**: `components/matrix/MatrixStage.tsx` (semi-3D octagram: drag to tilt, slow turn, zoom, points
+  light up one by one at their depth, coloured paths, ring of the ages with today, card + energy + style per point).
+- **Tarot**: `/tarot/[1-22]` page per major arcanum + gallery `#arcana` on `/tarot` (messages `ArcanumPage`).
+- **Numerology**: interactive Pythagorean square `components/numerology/PythagorasSquare.tsx` (`#square`, messages `Square`).
+- **Planets**: `lib/planets.ts`, `/astrology/planets` and `/astrology/planets/[planet]` (live position, path of the year,
+  retrogrades, meaning, wardrobe, colours, your placement, pieces; messages `Planets`).
+- **Houses**: `lib/houses.ts`, `components/astrology/HouseWheel.tsx` + `SignPicker.tsx`, `/astrology/houses` and
+  `/astrology/houses/[n]?sign=` (messages `Houses`).
+- **Glossary**: `/astrology/glossary` (`components/astrology/Glossary.tsx`, 34 words, messages `Glossary`).
+- **File manager**: `/admin/files` now shows two cards that open in a new tab: `/admin/files/explorer`
+  (`components/admin/FileExplorer.tsx`, full screen; sources server / media / social / code read-only; tree, grid/list,
+  filters, multi-select, upload, info bar, viewer + text editor; settings in localStorage `hov-explorer`) and
+  `/admin/files/overview` (the Space overview). API `app/api/files/explorer/route.ts` (ops code, read, write, rename,
+  usage; GET streams code files; secrets hidden: .env*, keys, .git…). RPC `public.admin_file_usage(p_needle)`.
+- Sitemap: horoscope, planets, houses, glossary, tarot/1-22, /ai.
+
+### Next
+- Approved 1-30 of the 120 ideas (docs/it/IDEE.md): Venus Plus admin section (tools + sources for «story of the piece»),
+  live sky full screen, 3D birth sky, compare two pieces, piece of the day, flash auction, signed-only filter, fast
+  delivery label, size guide in the account, gift voucher, planetary hour, best days calendar, podcast/voice section…
+- Account 22-25 and pages 26-28 of the mega upgrade; owner's notes on 31-120.
