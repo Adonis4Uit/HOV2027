@@ -4,7 +4,7 @@
  * and the prompt archive (table ai_prompts, staff only by RLS). Used by AI Venus Mini and AI Venus Studio.
  */
 import { supabaseBrowser } from "@/lib/supabase/client";
-import { vaultExtra } from "@/lib/ai-vault";
+import { vaultExtra, vaultOn } from "@/lib/ai-vault";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 import type { AiImg } from "@/lib/ai-client";
 
@@ -60,6 +60,7 @@ export type Prompt = {
   tags: string[];
   collection: string;
   favorite: boolean;
+  private?: boolean;
   rating: number | null;
   notes: string;
   refs: PromptRef[];
@@ -85,6 +86,15 @@ export async function promptList(): Promise<Prompt[]> {
 export const titleOf = (p: string) => p.replace(/\s+/g, " ").trim().split(" ").slice(0, 8).join(" ").slice(0, 70);
 
 export async function promptSave(p: PromptIn & { id?: string }): Promise<Prompt> {
+  try {
+    return await promptSave0(p);
+  } catch (e) {
+    // Database without the «private» column yet: save it as before.
+    if ("private" in p && /private/i.test(String((e as Error).message))) { const { private: _, ...rest } = p; return promptSave0(rest); }
+    throw e;
+  }
+}
+async function promptSave0(p: PromptIn & { id?: string }): Promise<Prompt> {
   const row = { ...p, title: (p.title ?? "").trim() || titleOf(p.prompt), updated_at: new Date().toISOString() };
   if (p.id) {
     const { data, error } = await db().update(row).eq("id", p.id).select("*").single();
@@ -115,7 +125,9 @@ export async function promptUsed(p: Prompt, result?: PromptRef) {
 }
 
 /** Quick save from anywhere (chat, studios, lab). Same text of the same kind is updated, not doubled. */
-export async function promptQuick(p: PromptIn): Promise<Prompt> {
+export async function promptQuick(p0: PromptIn): Promise<Prompt> {
+  // Private mode on (the lock next to «Create»): the prompt goes to the private prompt vault.
+  const p: PromptIn = vaultOn() && p0.private === undefined ? { ...p0, private: true } : p0;
   const { data } = await db().select("*").eq("prompt", p.prompt).eq("kind", p.kind ?? "image").limit(1);
   const old = (data?.[0] as Prompt | undefined) ?? null;
   if (old) {

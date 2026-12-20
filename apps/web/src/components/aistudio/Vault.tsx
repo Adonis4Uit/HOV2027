@@ -8,6 +8,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
+import { usePrivAllowed } from "@/lib/ai-vault";
 import { gatePassed, gateTry, useVault, VAULT_EVENT, vaultEnsure, vaultAdd, vaultDelete, vaultInfo, vaultList, vaultLock, vaultMode, vaultOwners, vaultPass, vaultPublic, vaultUnlock, vaultUpdate, type VaultImg } from "@/lib/ai-vault";
 import { Icon } from "./Icon";
 import { ImageViewer } from "./ImageInfo";
@@ -85,8 +86,9 @@ export function VaultHost() {
 export function PrivateToggle({ className }: { className?: string }) {
   const t = useT();
   const v = useVault();
+  const privOk = usePrivAllowed();
   useEffect(() => { void vaultInfo(); }, []);
-  if (!v.owner) return null;
+  if (!v.owner || !privOk) return null;
   return (
     <button type="button" role="switch" aria-checked={v.on} title={v.on ? t.privOn : t.privOff} onClick={() => void vaultMode(!v.on)}
       className={`inline-flex h-10 max-w-full items-center gap-2 rounded-full border px-3 text-xs font-medium transition ${v.on ? "border-[#8a2b4b] bg-[#8a2b4b] text-white" : "border-black/15 dark:border-white/20"} ${className ?? ""}`}>

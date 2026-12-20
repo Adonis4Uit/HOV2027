@@ -6,7 +6,7 @@
  * or enlarged goes straight to the vault (ai-client and ai-library add `private` + the password to those calls).
  * The password is kept in memory only (asked again after a reload). Also: the gate password of AI Venus Studio.
  */
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 
@@ -95,4 +95,33 @@ export async function gateTry(password: string): Promise<{ ok: boolean; error?: 
   const r = await fn<{ ok: boolean; error?: string }>({ op: "gate", password }, 20_000);
   if (r.ok) { try { sessionStorage.setItem(GATE_KEY, "1"); } catch { /* private browsing */ } }
   return r;
+}
+
+/**
+ * Master options: may this account use the private mode? The super admin always may; the others only if
+ * «Private mode for the other admins» is on (default on). Read once per page.
+ */
+let PRIV: Promise<boolean> | null = null;
+export function privAllowed(): Promise<boolean> {
+  if (!PRIV)
+    PRIV = (async () => {
+      try {
+        const sb = supabaseBrowser();
+        const [{ data: m }, { data: u }] = await Promise.all([sb.from("site_settings").select("value").eq("key", "master").maybeSingle(), sb.auth.getUser()]);
+        if ((m?.value as { priv?: boolean } | null)?.priv !== false) return true;
+        if (!u.user) return false;
+        const { data: pr } = await sb.from("profiles").select("super").eq("id", u.user.id).maybeSingle();
+        return !!(pr as { super?: boolean } | null)?.super;
+      } catch {
+        return true;
+      }
+    })();
+  return PRIV;
+}
+export function usePrivAllowed(): boolean {
+  const [ok, setOk] = useState(true);
+  useEffect(() => {
+    void privAllowed().then(setOk);
+  }, []);
+  return ok;
 }

@@ -1613,3 +1613,10 @@ account can continue.
   (client guard in `AdminShell`, server guard on `/aistudio`); the AI helper disappears with «ai» off. The super admin
   still sees them with an «off» badge. Next: the big super-admin dashboard (server-side guard on every hidden page,
   per-role / per-person rules).
+- **Private prompts** (owner 10:55): prompt vault in AI Venus Mini › Prompts (chip «Private vault», lock on each prompt,
+  never in «All»); with the private mode on, `promptQuick` saves prompts as private. Master options has «Private mode for
+  the other admins» (`master.priv`, default on): off = only the super admin sees the «Private» lock (`usePrivAllowed` in
+  `lib/ai-vault.ts`). The database part is in `supabase/sql/2026-12-20_ai_prompts_private.sql` and is **NOT applied
+  yet** (the migration needed the owner's approval): column `ai_prompts.private`, `private_allowed()`, policies so
+  private prompts are seen only by their author and the super admin, and the existing explicit prompt made private.
+  Until it is applied the app saves prompts as before (fallback in `promptSave`).

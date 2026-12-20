@@ -570,11 +570,11 @@ export async function setWithdrawal(id: string, status: string, admin_note: stri
 }
 
 // Master options (super admin only) ------------------------------------------------
-export async function saveMaster(value: { off: string[] }): Promise<Result> {
+export async function saveMaster(value: { off: string[]; priv?: boolean }): Promise<Result> {
   const { supabase, user, profile } = await getSession();
   if (!user || !(profile as { super?: boolean } | null)?.super) return { ok: false, error: "forbidden" };
   const off = Array.isArray(value?.off) ? value.off.filter((x) => typeof x === "string" && x !== "master").slice(0, 80) : [];
-  const { error } = await supabase.from("site_settings").upsert({ key: "master", value: { off } });
+  const { error } = await supabase.from("site_settings").upsert({ key: "master", value: { off, priv: value?.priv !== false } });
   if (error) return { ok: false, error: error.message };
   refresh();
   return { ok: true };

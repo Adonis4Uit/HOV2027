@@ -11,26 +11,27 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { pickMedia, promptDelete, promptEdit, promptList, promptSave, PROMPT_EVENT, titleOf, type Prompt, type PromptKind, type PromptRef } from "@/lib/ai-library";
 import { ModelChip } from "./ModelChip";
+import { usePrivAllowed } from "@/lib/ai-vault";
 
 const KINDS: PromptKind[] = ["image", "text", "video", "chat", "vision"];
 const T = {
   en: {
     kinds: { image: "Image", text: "Text", video: "Video", chat: "Chat", vision: "Photo reading" },
-    all: "All", fav: "Favourites", search: "Search title, text, tags, notes", add: "New prompt", none: "No prompts yet. Save them from the chat, the image studio, the gallery, or write one here.", loading: "Loading…",
+    all: "All", priv: "Private vault", privOn: "Private", privMake: "Make private", privPub: "Make shared", privLead: "Private prompts: only you (and the super admin) see them. They never appear in «All».", fav: "Favourites", search: "Search title, text, tags, notes", add: "New prompt", none: "No prompts yet. Save them from the chat, the image studio, the gallery, or write one here.", loading: "Loading…",
     sort: { recent: "Latest", used: "Most used", rating: "Best rated", az: "A–Z" }, collections: "Collections", tags: "Tags", uses: "uses",
     title: "Title", prompt: "Prompt", negative: "Negative prompt", kind: "Type", model: "Model (optional)", tagsF: "Tags (comma)", coll: "Collection", rating: "Rating", notes: "Notes", refs: "Reference images", results: "Results", versions: "Earlier versions", restore: "Restore", params: "Settings",
     addRef: "Add from library", save: "Save", cancel: "Cancel", use: "Use", copy: "Copy", copied: "Copied", dup: "Duplicate", del: "Delete", delAsk: "Delete this prompt?", edit: "Edit", exp: "Export", imp: "Import", impOk: "imported", made: "Created", upd: "Updated", src: "From", choose: "Choose a prompt", close: "Close",
   },
   it: {
     kinds: { image: "Immagine", text: "Testo", video: "Video", chat: "Chat", vision: "Lettura foto" },
-    all: "Tutti", fav: "Preferiti", search: "Cerca titolo, testo, etichette, note", add: "Nuovo prompt", none: "Ancora nessun prompt. Salvali dalla chat, dallo studio immagini, dalla galleria o scrivine uno qui.", loading: "Carico…",
+    all: "Tutti", priv: "Cartella privata", privOn: "Privato", privMake: "Rendi privato", privPub: "Rendi condiviso", privLead: "Prompt privati: li vedi solo tu (e il super amministratore). Non compaiono mai in «Tutti».", fav: "Preferiti", search: "Cerca titolo, testo, etichette, note", add: "Nuovo prompt", none: "Ancora nessun prompt. Salvali dalla chat, dallo studio immagini, dalla galleria o scrivine uno qui.", loading: "Carico…",
     sort: { recent: "Più recenti", used: "Più usati", rating: "Voto migliore", az: "A–Z" }, collections: "Raccolte", tags: "Etichette", uses: "usi",
     title: "Titolo", prompt: "Prompt", negative: "Prompt negativo", kind: "Tipo", model: "Modello (facoltativo)", tagsF: "Etichette (virgola)", coll: "Raccolta", rating: "Voto", notes: "Note", refs: "Immagini di riferimento", results: "Risultati", versions: "Versioni precedenti", restore: "Ripristina", params: "Impostazioni",
     addRef: "Aggiungi dalla libreria", save: "Salva", cancel: "Annulla", use: "Usa", copy: "Copia", copied: "Copiato", dup: "Duplica", del: "Elimina", delAsk: "Eliminare questo prompt?", edit: "Modifica", exp: "Esporta", imp: "Importa", impOk: "importati", made: "Creato", upd: "Aggiornato", src: "Da", choose: "Scegli un prompt", close: "Chiudi",
   },
   pl: {
     kinds: { image: "Obraz", text: "Tekst", video: "Wideo", chat: "Czat", vision: "Odczyt zdjęć" },
-    all: "Wszystkie", fav: "Ulubione", search: "Szukaj w tytule, tekście, tagach, notatkach", add: "Nowy opis", none: "Brak zapisanych opisów. Zapisuj je z czatu, studia obrazów, galerii lub napisz tutaj.", loading: "Ładowanie…",
+    all: "Wszystkie", priv: "Prywatny sejf", privOn: "Prywatny", privMake: "Ustaw jako prywatny", privPub: "Udostępnij", privLead: "Prywatne opisy: widzisz je tylko ty (i super administrator). Nigdy nie pojawiają się w «Wszystkie».", fav: "Ulubione", search: "Szukaj w tytule, tekście, tagach, notatkach", add: "Nowy opis", none: "Brak zapisanych opisów. Zapisuj je z czatu, studia obrazów, galerii lub napisz tutaj.", loading: "Ładowanie…",
     sort: { recent: "Najnowsze", used: "Najczęściej używane", rating: "Najlepiej ocenione", az: "A–Z" }, collections: "Kolekcje", tags: "Tagi", uses: "użyć",
     title: "Tytuł", prompt: "Opis (prompt)", negative: "Opis negatywny", kind: "Typ", model: "Model (opcjonalnie)", tagsF: "Tagi (przecinek)", coll: "Kolekcja", rating: "Ocena", notes: "Notatki", refs: "Obrazy odniesienia", results: "Wyniki", versions: "Poprzednie wersje", restore: "Przywróć", params: "Ustawienia",
     addRef: "Dodaj z biblioteki", save: "Zapisz", cancel: "Anuluj", use: "Użyj", copy: "Kopiuj", copied: "Skopiowano", dup: "Duplikuj", del: "Usuń", delAsk: "Usunąć ten opis?", edit: "Edytuj", exp: "Eksportuj", imp: "Importuj", impOk: "zaimportowano", made: "Utworzono", upd: "Zmieniono", src: "Z", choose: "Wybierz opis", close: "Zamknij",
@@ -52,6 +53,8 @@ export function PromptVault({ onUse, pickKind }: { onUse?: (p: Prompt) => void; 
   const [q, setQ] = useState("");
   const [kind, setKind] = useState<PromptKind | "">(pickKind ?? "");
   const [fav, setFav] = useState(false);
+  const [priv, setPriv] = useState(false);
+  const privOk = usePrivAllowed();
   const [coll, setColl] = useState("");
   const [tag, setTag] = useState("");
   const [sort, setSort] = useState<Sort>("recent");
@@ -65,9 +68,9 @@ export function PromptVault({ onUse, pickKind }: { onUse?: (p: Prompt) => void; 
   const tags = useMemo(() => [...new Set((list ?? []).flatMap((p) => p.tags ?? []))].sort(), [list]);
   const shown = useMemo(() => {
     const s = q.trim().toLowerCase();
-    const l = (list ?? []).filter((p) => (!kind || p.kind === kind) && (!fav || p.favorite) && (!coll || p.collection === coll) && (!tag || p.tags?.includes(tag)) && (!s || `${p.title} ${p.prompt} ${p.negative} ${p.notes} ${p.tags?.join(" ")} ${p.model}`.toLowerCase().includes(s)));
+    const l = (list ?? []).filter((p) => !!p.private === priv && (!kind || p.kind === kind) && (!fav || p.favorite) && (!coll || p.collection === coll) && (!tag || p.tags?.includes(tag)) && (!s || `${p.title} ${p.prompt} ${p.negative} ${p.notes} ${p.tags?.join(" ")} ${p.model}`.toLowerCase().includes(s)));
     return [...l].sort((a, b) => (sort === "used" ? b.uses - a.uses : sort === "rating" ? (b.rating ?? 0) - (a.rating ?? 0) : sort === "az" ? a.title.localeCompare(b.title) : b.updated_at.localeCompare(a.updated_at)));
-  }, [list, q, kind, fav, coll, tag, sort]);
+  }, [list, q, kind, fav, coll, tag, sort, priv]);
 
   const put = (p: Prompt) => setList((l) => [p, ...(l ?? []).filter((x) => x.id !== p.id)]);
   const quickPatch = async (p: Prompt, patch: Partial<Prompt>) => { put({ ...p, ...patch }); await promptSave({ ...p, ...patch, id: p.id }).catch((e: Error) => setErr(e.message)); };
@@ -91,7 +94,8 @@ export function PromptVault({ onUse, pickKind }: { onUse?: (p: Prompt) => void; 
   return (
     <div className="space-y-3">
       <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-        <button type="button" onClick={() => { setKind(""); setFav(false); }} className={chip(!kind && !fav)}>{t.all}</button>
+        <button type="button" onClick={() => { setKind(""); setFav(false); setPriv(false); }} className={chip(!kind && !fav && !priv)}>{t.all}</button>
+        {(privOk || (list ?? []).some((p) => p.private)) && <button type="button" onClick={() => setPriv(!priv)} className={chip(priv)}><Icon name="lock" size={14} className="mr-1 inline-block align-[-2px]" />{t.priv} · {(list ?? []).filter((p) => p.private).length}</button>}
         <button type="button" onClick={() => setFav(!fav)} className={chip(fav)}><Icon name="heart" size={14} className="mr-1 inline-block align-[-2px]" />{t.fav}</button>
         {KINDS.map((k) => <button key={k} type="button" onClick={() => setKind(kind === k ? "" : k)} className={chip(kind === k)}>{t.kinds[k]}</button>)}
       </div>
@@ -107,6 +111,7 @@ export function PromptVault({ onUse, pickKind }: { onUse?: (p: Prompt) => void; 
       </div>
       {err && <p className="text-xs break-words text-amber-700 dark:text-amber-300">{err}</p>}
       {!list && <p className="text-sm opacity-60">{t.loading}</p>}
+      {priv && <p className="rounded-xl border border-[#C6A15B]/40 bg-[#C6A15B]/10 px-3 py-2 text-xs">{t.privLead}</p>}
       {list && !shown.length && <p className="text-sm opacity-60">{t.none}</p>}
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {shown.map((p) => {
@@ -118,6 +123,7 @@ export function PromptVault({ onUse, pickKind }: { onUse?: (p: Prompt) => void; 
                   <p className="text-sm font-medium break-words">{p.title || titleOf(p.prompt)}</p>
                   <p className="mt-0.5 text-[10px] opacity-60">{t.kinds[p.kind] ?? p.kind}{p.collection ? ` · ${p.collection}` : ""} · {p.uses} {t.uses} · {new Date(p.updated_at).toLocaleDateString(locale)}</p>
                 </div>
+                {(privOk || p.private) && <button type="button" onClick={() => void quickPatch(p, { private: !p.private })} aria-label={p.private ? t.privPub : t.privMake} title={p.private ? t.privPub : t.privMake} className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${p.private ? "text-[#C6A15B]" : "opacity-50"}`}><Icon name="lock" size={15} /></button>}
                 <button type="button" onClick={() => void quickPatch(p, { favorite: !p.favorite })} aria-label={t.fav} className={`h-8 w-8 shrink-0 rounded-full text-sm ${p.favorite ? "text-rose-500" : "opacity-50"}`}>{p.favorite ? "♥" : "♡"}</button>
               </div>
               {thumbs.length > 0 && <div className="mt-2 flex gap-1.5">{thumbs.map((r) => <img key={r.url} src={r.url} alt="" loading="lazy" className="h-14 w-14 rounded-md object-cover" />)}</div>}

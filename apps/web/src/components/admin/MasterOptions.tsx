@@ -9,9 +9,9 @@ import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card, inputClass } from "./ui";
 
 const T = {
-  it: { title: "Opzioni master", lead: "Le vedi solo tu (account super amministratore). Qui scegli quali sezioni della dashboard spariscono per tutti gli altri: non le vedono nel menu e, se aprono l'indirizzo, tornano alla panoramica. Tu le vedi sempre (con il segno «nascosta»).", menu: "Sezioni della dashboard", hint: "Spento = nascosta a tutti tranne te.", on: "Visibile", off: "Nascosta", search: "Cerca una sezione", all: "Mostra tutte", ai: "Spegni tutta l'IA (Venus Mini e Studio)", save: "Salva", saved: "Salvato", roles: "Chi la vedeva", soon: "Prossimamente qui: la mega dashboard del super amministratore.", count: "nascoste" },
-  en: { title: "Master options", lead: "Only you see them (super admin account). Choose which dashboard sections disappear for everyone else: they don't see them in the menu and, if they open the address, they go back to the overview. You always see them (marked «hidden»).", menu: "Dashboard sections", hint: "Off = hidden from everyone but you.", on: "Visible", off: "Hidden", search: "Find a section", all: "Show all", ai: "Turn off all the AI (Venus Mini and Studio)", save: "Save", saved: "Saved", roles: "Who saw it", soon: "Coming here: the super admin's big dashboard.", count: "hidden" },
-  pl: { title: "Opcje master", lead: "Widzisz je tylko ty (konto super administratora). Wybierz, które sekcje panelu znikają dla wszystkich innych: nie widzą ich w menu, a jeśli otworzą adres, wracają do podsumowania. Ty widzisz je zawsze (z oznaczeniem «ukryta»).", menu: "Sekcje panelu", hint: "Wyłączone = ukryte dla wszystkich oprócz ciebie.", on: "Widoczna", off: "Ukryta", search: "Szukaj sekcji", all: "Pokaż wszystkie", ai: "Wyłącz całe AI (Venus Mini i Studio)", save: "Zapisz", saved: "Zapisano", roles: "Kto ją widział", soon: "Wkrótce tutaj: wielki panel super administratora.", count: "ukryte" },
+  it: { privT: "Modalità privata per gli altri amministratori", privH: "Accesa: anche gli altri possono creare immagini e prompt privati (che vedono solo loro e tu). Spenta: solo tu vedi il lucchetto «Privato» e la cartella privata; gli altri non possono creare niente di privato. Le cose private degli altri non sono mai visibili agli altri amministratori.", title: "Opzioni master", lead: "Le vedi solo tu (account super amministratore). Qui scegli quali sezioni della dashboard spariscono per tutti gli altri: non le vedono nel menu e, se aprono l'indirizzo, tornano alla panoramica. Tu le vedi sempre (con il segno «nascosta»).", menu: "Sezioni della dashboard", hint: "Spento = nascosta a tutti tranne te.", on: "Visibile", off: "Nascosta", search: "Cerca una sezione", all: "Mostra tutte", ai: "Spegni tutta l'IA (Venus Mini e Studio)", save: "Salva", saved: "Salvato", roles: "Chi la vedeva", soon: "Prossimamente qui: la mega dashboard del super amministratore.", count: "nascoste" },
+  en: { privT: "Private mode for the other admins", privH: "On: the others can also create private images and prompts (seen only by them and you). Off: only you see the «Private» lock and the private vault; the others can create nothing private. Private things are never visible to other admins.", title: "Master options", lead: "Only you see them (super admin account). Choose which dashboard sections disappear for everyone else: they don't see them in the menu and, if they open the address, they go back to the overview. You always see them (marked «hidden»).", menu: "Dashboard sections", hint: "Off = hidden from everyone but you.", on: "Visible", off: "Hidden", search: "Find a section", all: "Show all", ai: "Turn off all the AI (Venus Mini and Studio)", save: "Save", saved: "Saved", roles: "Who saw it", soon: "Coming here: the super admin's big dashboard.", count: "hidden" },
+  pl: { privT: "Tryb prywatny dla innych administratorów", privH: "Włączony: inni też mogą tworzyć prywatne obrazy i opisy (widzą je tylko oni i ty). Wyłączony: tylko ty widzisz kłódkę «Prywatne» i sejf; inni nie mogą tworzyć niczego prywatnego. Prywatne rzeczy nigdy nie są widoczne dla innych administratorów.", title: "Opcje master", lead: "Widzisz je tylko ty (konto super administratora). Wybierz, które sekcje panelu znikają dla wszystkich innych: nie widzą ich w menu, a jeśli otworzą adres, wracają do podsumowania. Ty widzisz je zawsze (z oznaczeniem «ukryta»).", menu: "Sekcje panelu", hint: "Wyłączone = ukryte dla wszystkich oprócz ciebie.", on: "Widoczna", off: "Ukryta", search: "Szukaj sekcji", all: "Pokaż wszystkie", ai: "Wyłącz całe AI (Venus Mini i Studio)", save: "Zapisz", saved: "Zapisano", roles: "Kto ją widział", soon: "Wkrótce tutaj: wielki panel super administratora.", count: "ukryte" },
 };
 
 export function MasterOptions({ initial, sections }: { initial: Master; sections: { k: string; name: string; roles: string[] }[] }) {
@@ -20,13 +20,14 @@ export function MasterOptions({ initial, sections }: { initial: Master; sections
   const toast = useToast();
   const router = useRouter();
   const [off, setOff] = useState<string[]>(initial.off);
+  const [priv, setPriv] = useState(initial.priv);
   const [q, setQ] = useState("");
   const [pending, start] = useTransition();
   const list = useMemo(() => sections.filter((s) => !q.trim() || `${s.name} ${s.k}`.toLowerCase().includes(q.trim().toLowerCase())), [sections, q]);
   const tog = (k: string) => setOff((o) => (o.includes(k) ? o.filter((x) => x !== k) : [...o, k]));
   const save = (v = off) =>
     start(async () => {
-      const r = await saveMaster({ off: v });
+      const r = await saveMaster({ off: v, priv });
       if (r.ok) {
         toast(t.saved, "ok");
         router.refresh();
@@ -73,6 +74,18 @@ export function MasterOptions({ initial, sections }: { initial: Master; sections
         <div className="mt-5">
           <button type="button" disabled={pending} onClick={() => save()} className={btnPrimary}>{pending ? "…" : t.save}</button>
         </div>
+      </Card>
+      <Card>
+        <button type="button" onClick={() => setPriv(!priv)} aria-pressed={priv} className="flex w-full items-start gap-3 text-left">
+          <span className={cn("relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition", priv ? "bg-[#C6A15B]" : "bg-black/20 dark:bg-white/20")}>
+            <span className={cn("absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all", priv ? "left-[22px]" : "left-0.5")} />
+          </span>
+          <span className="min-w-0">
+            <span className="block text-sm font-medium">{t.privT}</span>
+            <span className="mt-1 block text-xs text-black/55 dark:text-white/55">{t.privH}</span>
+          </span>
+        </button>
+        <div className="mt-4"><button type="button" disabled={pending} onClick={() => save()} className={btnPrimary}>{pending ? "…" : t.save}</button></div>
       </Card>
       <p className="text-xs text-black/45 dark:text-white/45">{t.soon}</p>
     </div>
