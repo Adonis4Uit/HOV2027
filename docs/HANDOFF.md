@@ -1915,6 +1915,17 @@ background, log in `~/tsccheck/tscNN.log`); push to `main` only after `exit: 0`.
   usage; GET streams code files; secrets hidden: .env*, keys, .git…). RPC `public.admin_file_usage(p_needle)`.
 - Sitemap: horoscope, planets, houses, glossary, tarot/1-22, /ai.
 
+### Done later in the session (20/12 night)
+- Account: Venus Points panel (`app_ledger`), «My size guide» in Profile (`MyMeasures` in `components/lab/LabAccount.tsx`,
+  EU size from the measures).
+- Shop: «Signed pieces only» chip, **fast delivery** (`products.fast_ship`, editor switch, badges), **compare**
+  `/shop/compare?a=&b=`, **piece of the day** (SQL `piece_of_day_roll` with cron `hov-piece-of-day` hourly at :02,
+  `piece_of_day_now()`; settings `piece_day` / `piece_day_current`; card in Admin › Venus Lab; banner
+  `components/shop/PieceOfDay.tsx` on /shop; OFF by default).
+- Astrology: planetary hour (`lib/planetary-hours.ts`, `components/astrology/PlanetaryHour.tsx`, `/astrology#hour`),
+  best days calendar (`lib/best-days.ts`, `/astrology/calendar`), seasons wheel (`components/astrology/SeasonWheel.tsx`),
+  **3D sky full screen** (`components/sky/SkyStage.tsx`: live on /astrology, birth sky in Account › Profile).
+
 ### Next
 - Approved 1-30 of the 120 ideas (docs/it/IDEE.md): Venus Plus admin section (tools + sources for «story of the piece»),
   live sky full screen, 3D birth sky, compare two pieces, piece of the day, flash auction, signed-only filter, fast

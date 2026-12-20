@@ -22,7 +22,8 @@
 ### Grandi lavori non iniziati
 12. **HOV APP standalone**: interfaccia dentro l'APK, contenuti sincronizzati dal sito, cache, aggiornamento all'apertura / ogni X ore, impostazioni nell'app e nell'admin.
 13. **Mega upgrade pagina per pagina** (IN CORSO): fatti shop (look, Per la mia Venere), astrologia (oroscopo del mese, pianeti, case, glossario), matrice a schermo intero, tarocchi (22 pagine), numerologia (quadrato di Pitagora). Restano: account 22-25, uniformare tutte le pagine (26-28), le idee 1-30 approvate (vedi IDEE.md), le note di Adonis su 31-120.
-14. **Venus Plus**: nuova sezione admin che raccoglie gli strumenti del sito (fonti per la «storia del capo», interruttori).
+14. Restano delle 1-30: 2 prova colore da foto, 3 asta lampo, 7 storia del capo + **Venus Plus**, 9 avviso carrello/asta, 10 capsula del segno (serve toccare la cassa), 13 recensioni con foto, 15 buono regalo (serve la cassa), 18 avvisi personali dei transiti, 21 biografie di icone della moda, 23 capsula del compleanno più ricca, 29 widget cielo per le Lettere, 30 sezione podcast / voce.
+15b. **Venus Plus**: nuova sezione admin che raccoglie gli strumenti del sito (fonti per la «storia del capo», interruttori).
 15. Nuove skin del sito, set di icone alternativi (Higgsfield, economico), più effetti.
 
 ### Iniziati ma non finiti
@@ -32,7 +33,7 @@
 24. Azioni dell'admin oltre al Save: dopo una nuova pubblicazione possono ancora dare «Opening the page again». Serve una chiave fissa nelle variabili di Hostinger.
 
 ## Fatti oggi (20/12, per riferimento)
-- Sessione 34: oroscopo del mese (/horoscope), pagina «Uso dell'IA» (/ai), Mercurio e Marte nei passaporti, Completa il look, chip «Per la mia Venere», due versioni delle immagini (originale + leggera) con interruttore, matrice a schermo intero semi-3D, pagine dei 22 arcani, quadrato di Pitagora, pagine dei pianeti e delle case, glossario interattivo, **File manager avanzato a tutto schermo** (scheda nuova: albero, anteprime, editor di testo, barra informativa, impostazioni) e Panoramica su una pagina sua. Già fatti da prima (tolti dalla lista): rinvio email ordine e filtri del registro, gift finder con temi salvati, «Per te» negli Arrivi.
+- Sessione 34: oroscopo del mese (/horoscope), pagina «Uso dell'IA» (/ai), Mercurio e Marte nei passaporti, Completa il look, chip «Per la mia Venere», due versioni delle immagini (originale + leggera) con interruttore, matrice a schermo intero semi-3D, pagine dei 22 arcani, quadrato di Pitagora, pagine dei pianeti e delle case, glossario interattivo, **File manager avanzato a tutto schermo** (scheda nuova: albero, anteprime, editor di testo, barra informativa, impostazioni) e Panoramica su una pagina sua. Poi: Venus Point e guida taglie nell'account, filtro «firmati», consegna rapida, confronto di due capi, pezzo del giorno (spento: accendilo in Venus Lab), ora planetaria, calendario dei giorni migliori, ruota delle stagioni, cielo in 3D dal vivo e di nascita. Già fatti da prima (tolti dalla lista): rinvio email ordine e filtri del registro, gift finder con temi salvati, «Per te» negli Arrivi.
 - Sera: banner dei report rifatto (spazio vuoto al centro), niente numero d'ordine, grafico in mezzo al testo (matrice /
   quadrato di Pitagora / ruota dello zodiaco), banner di chiusura, «spiegamelo semplice», iscrizione alle Lettere sotto i
   report gratuiti, case nel tema natale dell'app, **super dashboard del File manager** (Panoramica dello spazio:
