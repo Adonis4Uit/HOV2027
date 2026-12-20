@@ -3,6 +3,14 @@
 One version for the Android app («HOV Venus App») and the computer app («House of Venus»), from `native/VERSION`.
 The pages are the live site: everything new on houseofvenus.pl is already in the apps without a new version.
 
+## 1.0.1
+**EN** — New icon: a gold Venus symbol with its orbit on plum silk (Android, Windows, Linux and the web app). The old
+blue icon is kept in `native/legacy-icons/` and `apps/web/public/brand/legacy/`.
+**IT** — Nuova icona: il simbolo di Venere in oro con la sua orbita su seta prugna (Android, Windows, Linux e web app).
+La vecchia icona blu resta in `native/legacy-icons/` e `apps/web/public/brand/legacy/`.
+**PL** — Nowa ikona: złoty symbol Wenus z orbitą na śliwkowym jedwabiu (Android, Windows, Linux i aplikacja webowa).
+Stara niebieska ikona zostaje w `native/legacy-icons/` i `apps/web/public/brand/legacy/`.
+
 ## 1.0.0
 **EN** — First version.
 - **HOV Venus App for Android** (APK): opens houseofvenus.pl/hovapp in its own window, with its icon, splash and

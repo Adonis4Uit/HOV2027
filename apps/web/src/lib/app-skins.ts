@@ -3,11 +3,11 @@
  * default since session 17; the others are switched on in Admin › HOV APP › Look. The full designs of the app
  * (fonts, menu, icons…) are admin-only: app-brand.ts.
  */
-export const APP_SKINS = ["cobalt", "venus", "midnight", "emerald", "rosegold", "obsidian", "aurora", "garnet", "pearl", "graphite", "navy", "stone", "glassice", "glassrose", "glasssmoke"] as const;
+export const APP_SKINS = ["cobalt", "venus", "midnight", "emerald", "rosegold", "obsidian", "aurora", "garnet", "pearl", "graphite", "navy", "stone", "glassice", "glassrose", "glasssmoke", "silk"] as const;
 /** Added after the first six: switched on for everyone once, even where an older list was saved. */
 export const NEW_SKINS = ["cobalt", "garnet", "pearl"] as const;
 /** Added in session 19 (three sober "pro" palettes and three glass ones): switched on once for lists saved before. */
-export const SKINS_V3 = ["graphite", "navy", "stone", "glassice", "glassrose", "glasssmoke"] as const;
+export const SKINS_V3 = ["graphite", "navy", "stone", "glassice", "glassrose", "glasssmoke", "silk"] as const;
 export const DEFAULT_SKIN = "cobalt" as const;
 export type AppSkin = (typeof APP_SKINS)[number];
 /** Background, accent and light of each skin (for the little preview in the picker and the browser bar). */
@@ -27,14 +27,15 @@ export const SKIN_SWATCH: Record<AppSkin, { bg: string; accent: string; halo: st
   glassice: { bg: "#0B1020", accent: "#9FD4FF", halo: "#5A4FE0" },
   glassrose: { bg: "#1A0F18", accent: "#F7C3D2", halo: "#C2508A" },
   glasssmoke: { bg: "#0D0E11", accent: "#E6E8EE", halo: "#5B6070" },
+  silk: { bg: "#100A12", accent: "#DDB582", halo: "#A0486F" },
 };
 /**
  * The surface a palette asks for: "pro" = flat, calm cards and no glow; "glass" = frosted, see-through cards on a soft
  * gradient. Palettes not listed follow the app design (Admin › HOV APP › Design).
  */
-export type AppMat = "std" | "pro" | "glass";
-export const APP_MATS = ["std", "pro", "glass"] as const;
-export const SKIN_MAT: Partial<Record<AppSkin, AppMat>> = { graphite: "pro", navy: "pro", stone: "pro", glassice: "glass", glassrose: "glass", glasssmoke: "glass" };
+export type AppMat = "std" | "pro" | "glass" | "couture";
+export const APP_MATS = ["std", "pro", "glass", "couture"] as const;
+export const SKIN_MAT: Partial<Record<AppSkin, AppMat>> = { graphite: "pro", navy: "pro", stone: "pro", glassice: "glass", glassrose: "glass", glasssmoke: "glass", silk: "couture" };
 export const isSkin = (v: unknown): v is AppSkin => (APP_SKINS as readonly string[]).includes(String(v));
 /** The skins a visitor may choose: the default first, then the ones switched on (always at least one). */
 export function allowedSkins(on: unknown, fallback: unknown): AppSkin[] {

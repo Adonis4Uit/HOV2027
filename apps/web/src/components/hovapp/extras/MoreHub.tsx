@@ -7,6 +7,7 @@ import { useAppConfig } from "../AppConfig";
 import { areaOf } from "@/lib/app-areas";
 import { useFeature } from "@/components/ui/SiteUi";
 import { AppReadingOptions } from "./AppSystem";
+import { AppHubView } from "../AppExplore";
 import type { FeatureKey } from "@/lib/features";
 
 type Tile = { key: string; href: string; icon: IconName; feature: FeatureKey; site?: boolean };
@@ -44,18 +45,18 @@ function TileCard({ x }: { x: Tile }) {
   return <AppTile href={x.href} icon={x.icon} title={t(`${x.key}.t`)} text={t(`${x.key}.s`)} external={x.site} badge={mode === "open" || mode === "account" ? undefined : ta(mode)} />;
 }
 
-/** HOV APP › More: every extra of the house in one grid, plus reading options and the offline copy. */
+/** HOV APP › More: every feature of the app by room (search, highlights), plus reading options and the offline copy. */
 export function MoreHub() {
-  const t = useTranslations("Extras.app");
   return (
     <div className="space-y-8">
       <TestReturn variant="card" app />
-      <header className="text-center">
-        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("moreKicker")}</p>
-        <h1 className="mt-2 font-display text-[clamp(2.4rem,8vw,3.4rem)] leading-[0.95]">{t("moreTitle")}</h1>
-      </header>
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">{TILES.map((x) => <TileCard key={x.key} x={x} />)}</div>
+      <AppHubView />
       <AppReadingOptions />
     </div>
   );
+}
+
+/** The old flat grid, kept for reference by other screens. */
+export function MoreGrid() {
+  return <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">{TILES.map((x) => <TileCard key={x.key} x={x} />)}</div>;
 }

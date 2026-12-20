@@ -19,6 +19,7 @@ import { VenusOrb } from "./VenusOrb";
 import { VenusTodayWidget } from "./VenusTodayWidget";
 import { PassportsBlock } from "./PassportsBlock";
 import { TodayExtras } from "./TodayExtras";
+import { AppExploreBlock } from "./AppExplore";
 import type { AppHomeKey } from "@/lib/app-brand";
 
 export type TodaySky = {
@@ -74,6 +75,7 @@ export function TodayView({ sky }: { sky: TodaySky }) {
       </section>
 </>
     ),
+    explore: <AppExploreBlock />,
     myVenus: <VenusTodayWidget venusSign={sky.venus.sign} moonSign={sky.moon.sign} />,
     banner: (
       <>

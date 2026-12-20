@@ -13,7 +13,7 @@ export type L3 = { pl: string; en: string; it: string };
 const L = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 const EMPTY: L3 = { pl: "", en: "", it: "" };
 
-export const APP_DESIGNS = ["maison", "atelier", "neon", "celeste", "boudoir", "minimal", "studio", "executive", "gallery", "frost", "quartz", "smoke"] as const;
+export const APP_DESIGNS = ["venere", "maison", "atelier", "neon", "celeste", "boudoir", "minimal", "studio", "executive", "gallery", "frost", "quartz", "smoke"] as const;
 export type AppDesign = (typeof APP_DESIGNS)[number];
 export const APP_FONTS_DISPLAY = ["bodoni", "cormorant", "playfair", "cinzel", "italiana", "unbounded", "inter"] as const;
 export const APP_FONTS_BODY = ["inter", "jost", "manrope", "cormorant"] as const;
@@ -54,6 +54,7 @@ export function fontVars(display: FontDisplay, body: FontBody): Record<string, s
 
 export type DesignPreset = { name: L3; desc: L3; display: FontDisplay; body: FontBody; dock: AppDock; bg: AppBg; header: AppHeader; icons: AppIconSet; radius: number; labels: boolean; skin: AppSkin; mat: AppMat };
 export const DESIGNS: Record<AppDesign, DesignPreset> = {
+  venere: { name: L("Wenus 2026 (nowy)", "Venus 2026 (new)", "Venere 2026 (nuovo)"), desc: L("Nowoczesny dom mody: jedwab w kolorze śliwki i różu, karty couture ze świetlistą krawędzią, szklane menu.", "A modern fashion house: plum and rose silk, couture cards with a glowing edge, a glass menu.", "Una maison moderna: seta prugna e rosa, schede couture con bordo luminoso, menu di vetro."), display: "bodoni", body: "jost", dock: "glass", bg: "velvet", header: "glass", icons: "house", radius: 1.15, labels: true, skin: "silk", mat: "couture" },
   maison: { name: L("Maison (oryginał)", "Maison (original)", "Maison (originale)"), desc: L("Bodoni, gwiazdy, kapsuła na dole: wygląd od początku.", "Bodoni, stars, the capsule at the bottom: the look from the start.", "Bodoni, stelle, capsula in basso: l'aspetto di partenza."), display: "bodoni", body: "inter", dock: "pill", bg: "stars", header: "glass", icons: "house", radius: 1, labels: true, skin: "cobalt", mat: "std" },
   atelier: { name: L("Atelier", "Atelier", "Atelier"), desc: L("Redakcyjny: Cormorant, płaski pasek, ostre rogi, ziarno papieru.", "Editorial: Cormorant, flat bar, sharp corners, paper grain.", "Editoriale: Cormorant, barra piatta, angoli netti, grana della carta."), display: "cormorant", body: "jost", dock: "bar", bg: "grain", header: "center", icons: "deco", radius: 0.35, labels: true, skin: "obsidian", mat: "std" },
   neon: { name: L("Neon noir", "Neon noir", "Neon noir"), desc: L("Nocny klub: Unbounded, pływające menu z samymi ikonami, zorza.", "Night club: Unbounded, floating icon-only menu, aurora.", "Night club: Unbounded, menu fluttuante con sole icone, aurora."), display: "unbounded", body: "manrope", dock: "float", bg: "aurora", header: "glass", icons: "solid", radius: 1.4, labels: false, skin: "aurora", mat: "std" },
@@ -77,13 +78,14 @@ export const APP_TAB_SETKEY: Record<AppTabKey, string> = { today: "today", venus
 export type AppTab = { key: AppTabKey; on: boolean; label: L3; icon: string; img: string };
 
 /** Blocks of the app's first screen (Today), in order. */
-export const APP_HOME_KEYS = ["venusNow", "myVenus", "banner", "yourSky", "card", "wear", "passports", "next", "tools"] as const;
+export const APP_HOME_KEYS = ["venusNow", "myVenus", "banner", "explore", "yourSky", "card", "wear", "passports", "next", "tools"] as const;
 export type AppHomeKey = (typeof APP_HOME_KEYS)[number];
 export type AppHomeBlock = { key: AppHomeKey; on: boolean };
 export const APP_HOME_LABEL: Record<AppHomeKey, L3> = {
   venusNow: L("Wenus na niebie teraz", "Venus in the sky now", "Venere nel cielo ora"),
   myVenus: L("Widżet „Twoja Wenus dziś”", "Widget “Your Venus today”", "Widget «La tua Venere oggi»"),
   banner: L("Baner skanerów i przymierzalni", "Scanners and fitting room band", "Banda scanner e camerino"),
+  explore: L("Odkrywaj: pokoje aplikacji i wyróżnione funkcje", "Explore: the app's rooms and highlighted features", "Esplora: le stanze dell'app e le funzioni in evidenza"),
   yourSky: L("Twoje niebo dziś", "Your sky today", "Il tuo cielo oggi"),
   card: L("Karta dnia", "Card of the day", "Carta del giorno"),
   wear: L("Co założyć", "What to wear", "Cosa indossare"),
@@ -125,7 +127,7 @@ export const APP_SITE_DEFAULT: AppSiteLink = { profile: true, home: true, link: 
 export const APP_TABS_DEFAULT: AppTab[] = APP_TAB_KEYS.map((key) => ({ key, on: true, label: { ...EMPTY }, icon: "", img: "" }));
 export const APP_HOME_DEFAULT: AppHomeBlock[] = APP_HOME_KEYS.map((key) => ({ key, on: true }));
 export const APP_BRAND_DEFAULT: AppBrand = {
-  design: "maison", display: "", body: "", dock: "", bg: "", header: "", icons: "", radius: null, labels: null, mat: "",
+  design: "venere", display: "", body: "", dock: "", bg: "", header: "", icons: "", radius: null, labels: null, mat: "",
   name: { ...EMPTY }, sub: { ...EMPTY }, title: { ...EMPTY }, icon: "",
   colors: { accent: "", glow: "", ink: "", bg: "", panel: "" },
   tabs: APP_TABS_DEFAULT, home: APP_HOME_DEFAULT, premium: true, stars: 1, opening: APP_OPENING_DEFAULT, site: APP_SITE_DEFAULT,
@@ -159,11 +161,18 @@ export function normalizeAppBrand(v: unknown): AppBrand {
     const key = pick(APP_HOME_KEYS, h?.key);
     if (key && !home.some((x) => x.key === key)) home.push({ key, on: h.on !== false });
   }
-  for (const d of APP_HOME_DEFAULT) if (!home.some((x) => x.key === d.key)) home.push({ ...d });
+  for (const d of APP_HOME_DEFAULT) {
+    if (home.some((x) => x.key === d.key)) continue;
+    // A new block joins after the one it follows by default (not at the end of an owner's saved order).
+    const prev = APP_HOME_KEYS[APP_HOME_KEYS.indexOf(d.key) - 1];
+    const at = prev ? home.findIndex((x) => x.key === prev) : -1;
+    if (at >= 0) home.splice(at + 1, 0, { ...d });
+    else home.push({ ...d });
+  }
   const r = Number(o.radius);
   const stars = Number(o.stars);
   return {
-    design: pick(APP_DESIGNS, o.design) || "maison",
+    design: pick(APP_DESIGNS, o.design) || "venere",
     display: pick(APP_FONTS_DISPLAY, o.display), body: pick(APP_FONTS_BODY, o.body), dock: pick(APP_DOCKS, o.dock), bg: pick(APP_BGS, o.bg), header: pick(APP_HEADERS, o.header), icons: pick(APP_ICON_SETS, o.icons),
     radius: o.radius === null || o.radius === undefined || o.radius === "" || !Number.isFinite(r) ? null : Math.max(0.2, Math.min(2, r)),
     labels: typeof o.labels === "boolean" ? o.labels : null,

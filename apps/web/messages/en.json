@@ -3604,7 +3604,8 @@
         "stone": "Stone",
         "glassice": "Ice glass",
         "glassrose": "Rose glass",
-        "glasssmoke": "Smoked glass"
+        "glasssmoke": "Smoked glass",
+        "silk": "Silk"
       },
       "adminTitle": "HOV APP admin panel",
       "adminText": "Look, skins, scanner and every text of the app, in sync with the website.",
@@ -7510,5 +7511,45 @@
     "test": {
       "close": "Got it"
     }
+  },
+  "AppHub": {
+    "kicker": "Everything in the app",
+    "title": "Explore",
+    "lead": "Four rooms, every feature one tap away.",
+    "search": "Search the app…",
+    "none": "Nothing found.",
+    "featured": "In the spotlight",
+    "all": "See everything",
+    "open": "Open",
+    "cats": {
+      "oracle": {
+        "t": "Oracle",
+        "s": "Tarot, matrix, numbers, written reports"
+      },
+      "style": {
+        "t": "Style & wardrobe",
+        "s": "Scanner, fitting room, boards, your Venus twin"
+      },
+      "sky": {
+        "t": "Venus & sky",
+        "s": "Venus today, compatibility, rituals, audio"
+      },
+      "house": {
+        "t": "The house",
+        "s": "Looks, auctions, care, birthday"
+      }
+    },
+    "items": {
+      "fitting": {
+        "t": "Fitting room",
+        "s": "Try pieces on your photo"
+      },
+      "venus": {
+        "t": "Venus today",
+        "s": "Where she is and what it means for you"
+      }
+    },
+    "homeTitle": "Explore the app",
+    "homeLead": "Tools you may not have found yet."
   }
 }

@@ -3604,7 +3604,8 @@
         "stone": "Pietra",
         "glassice": "Vetro ghiaccio",
         "glassrose": "Vetro rosa",
-        "glasssmoke": "Vetro fumé"
+        "glasssmoke": "Vetro fumé",
+        "silk": "Seta"
       },
       "adminTitle": "Pannello admin HOV APP",
       "adminText": "Aspetto, skin, scanner e tutti i testi dell'app, sincronizzati con il sito.",
@@ -7510,5 +7511,45 @@
     "test": {
       "close": "Ho capito"
     }
+  },
+  "AppHub": {
+    "kicker": "Tutto nell'app",
+    "title": "Esplora",
+    "lead": "Quattro stanze, ogni funzione a un tocco.",
+    "search": "Cerca nell'app…",
+    "none": "Nessun risultato.",
+    "featured": "In evidenza",
+    "all": "Vedi tutto",
+    "open": "Apri",
+    "cats": {
+      "oracle": {
+        "t": "Oracolo",
+        "s": "Tarocchi, matrice, numeri, report scritti"
+      },
+      "style": {
+        "t": "Stile e guardaroba",
+        "s": "Scanner, camerino, bacheche, la tua gemella di Venere"
+      },
+      "sky": {
+        "t": "Venere e cielo",
+        "s": "Venere oggi, affinità, rituali, audio"
+      },
+      "house": {
+        "t": "La maison",
+        "s": "Look, aste, cura dei capi, compleanno"
+      }
+    },
+    "items": {
+      "fitting": {
+        "t": "Camerino",
+        "s": "Prova i capi sulla tua foto"
+      },
+      "venus": {
+        "t": "Venere oggi",
+        "s": "Dove si trova e cosa significa per te"
+      }
+    },
+    "homeTitle": "Esplora l'app",
+    "homeLead": "Strumenti che forse non hai ancora scoperto."
   }
 }

@@ -3604,7 +3604,8 @@
         "stone": "Kamień",
         "glassice": "Szkło lodowe",
         "glassrose": "Szkło różane",
-        "glasssmoke": "Szkło dymione"
+        "glasssmoke": "Szkło dymione",
+        "silk": "Jedwab"
       },
       "adminTitle": "Panel administratora HOV APP",
       "adminText": "Wygląd, skórki, skaner i wszystkie teksty aplikacji, zsynchronizowane ze stroną.",
@@ -7510,5 +7511,45 @@
     "test": {
       "close": "Rozumiem"
     }
+  },
+  "AppHub": {
+    "kicker": "Wszystko w aplikacji",
+    "title": "Odkrywaj",
+    "lead": "Cztery pokoje, każda funkcja na jedno dotknięcie.",
+    "search": "Szukaj w aplikacji…",
+    "none": "Nic nie znaleziono.",
+    "featured": "Wyróżnione",
+    "all": "Zobacz wszystko",
+    "open": "Otwórz",
+    "cats": {
+      "oracle": {
+        "t": "Wyrocznia",
+        "s": "Tarot, matryca, liczby, pisane raporty"
+      },
+      "style": {
+        "t": "Styl i garderoba",
+        "s": "Skaner, przymierzalnia, tablice, Twoja bliźniaczka Wenus"
+      },
+      "sky": {
+        "t": "Wenus i niebo",
+        "s": "Wenus dziś, zgodność, rytuały, audio"
+      },
+      "house": {
+        "t": "Dom",
+        "s": "Looki, aukcje, pielęgnacja, urodziny"
+      }
+    },
+    "items": {
+      "fitting": {
+        "t": "Przymierzalnia",
+        "s": "Przymierz rzeczy na swoim zdjęciu"
+      },
+      "venus": {
+        "t": "Wenus dziś",
+        "s": "Gdzie jest i co to dla Ciebie znaczy"
+      }
+    },
+    "homeTitle": "Odkrywaj aplikację",
+    "homeLead": "Narzędzia, których może jeszcze nie znasz."
   }
 }

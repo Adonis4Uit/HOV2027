@@ -46,7 +46,7 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
           ))}
         </ul>
       </section>
-      <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-2">
+      <section id="compat" className="scroll-mt-32 rounded-3xl border border-white/10 bg-white/[0.02] p-2">
         <AppCompat signs={signs} cover={ui["decor.coupes"]} cost={settings.appPlans.costs.compat} />
       </section>
     </div>

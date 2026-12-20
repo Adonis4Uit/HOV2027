@@ -711,3 +711,16 @@ html[data-spacing] p, html[data-spacing] li { line-height: 1.85 !important; lett
 @keyframes hov-ck-orbit { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .hov-test-in, .hov-ck-in, .hov-ck-in > .hov-ck-stagger > *, .hov-test-dot, .hov-test-sheen, .hov-ck-orbit { animation: none !important; } }
 @media print { [data-noprint], #hov-header, footer, nav[aria-label], .hov-test-in { display: none !important; } article { max-width: none !important; } }
+
+/* Silk 2026: plum, rose and champagne, the modern house palette of the HOV APP (design «Venere 2026»). */
+[data-app-skin="silk"] { --app-bg: #100A12; --app-panel: #1B1220; --app-ink: #F5EDE7; --app-gold: #DDB582; --app-glow: #FFE8C8; --app-rose: #EDB9C9; --app-tint: 150 62 104; --app-tint2: 96 44 118; --app-tint3: 168 96 84; --app-deep: 22 12 27; --app-halo: 232 150 184; --app-orb1: #FFD9E6; --app-orb2: #A0486F; --app-orb3: #2D1024; --app-btn1: #F1D09E; --app-btn2: #C08F52; --app-mesh1: 190 80 130; --app-mesh2: 110 60 170; --app-mesh3: 230 160 120; --hov-bg: #110B13; --hov-surface: #1D1422; --hov-ink: #F5EDE7; --hov-muted: #B09BA7; --hov-hairline: #33232F; --hov-gold: #DDB582; --hov-plum: #A0486F; }
+/* Couture cards: a soft lit gradient, a thin glowing edge and a deep shadow; tiles lift a little. */
+[data-app-mat="couture"] main :is(.bg-white\/\[0\.02\], .bg-white\/\[0\.03\], .bg-white\/\[0\.04\]):not(:has(.fixed)) {
+  background-image: linear-gradient(158deg, rgb(255 255 255 / .075), rgb(255 255 255 / .018) 46%, rgb(var(--app-halo) / .05));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .07), 0 18px 40px -26px rgb(0 0 0 / .85);
+}
+[data-app-mat="couture"] main :is(.border-white\/10, .border-white\/15) { border-color: rgb(var(--app-halo) / .2); }
+[data-app-mat="couture"] main .app-tile { background-image: linear-gradient(160deg, rgb(255 255 255 / .07), rgb(255 255 255 / .015)); }
+[data-app-mat="couture"] main .app-tile:hover { box-shadow: 0 0 0 1px rgb(var(--app-halo) / .35), 0 20px 40px -24px rgb(var(--app-halo) / .45); transform: translateY(-2px); }
+[data-app-mat="couture"] > header { background-color: rgb(var(--app-deep) / .55); }
+@media (prefers-reduced-motion: reduce) { [data-app-mat="couture"] main .app-tile:hover { transform: none; } }

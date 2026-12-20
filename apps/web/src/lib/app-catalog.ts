@@ -1,0 +1,40 @@
+import type { IconName } from "@/components/icons/Icon";
+import type { FeatureKey } from "./features";
+
+/**
+ * Every feature of the HOV APP in four rooms, used by the home «Explore» block and by «More».
+ * `t` names the text: "tools.x" = HovApp.today.tools, "more.x" = Extras.app.more, "hub.x" = AppHub.items.
+ * `img` is a picture key of Admin › Images (useUiMedia), shown on the highlighted cards.
+ */
+export type AppCat = "oracle" | "style" | "sky" | "house";
+export type AppItem = { key: string; cat: AppCat; href: string; icon: IconName; t: string; feature?: FeatureKey; site?: boolean; img?: string; star?: boolean };
+export const APP_CATS: { key: AppCat; icon: IconName; img: string }[] = [
+  { key: "oracle", icon: "tarot", img: "kind.complete" },
+  { key: "style", icon: "eye", img: "app.wardrobe" },
+  { key: "sky", icon: "moon", img: "moon.4" },
+  { key: "house", icon: "atelier", img: "decor.salon-room" },
+];
+export const APP_ITEMS: AppItem[] = [
+  { key: "tarot", cat: "oracle", href: "/hovapp/oracle#tarot", icon: "tarot", t: "tools.tarot", img: "kind.astral" },
+  { key: "matrix", cat: "oracle", href: "/hovapp/oracle#matrix", icon: "matrix", t: "tools.matrix", img: "kind.matrix", star: true },
+  { key: "numbers", cat: "oracle", href: "/hovapp/oracle#numbers", icon: "numerology", t: "tools.numbers", img: "kind.numerology" },
+  { key: "reports", cat: "oracle", href: "/hovapp/reports", icon: "journal", t: "more.reports", feature: "appReports", img: "kind.complete", star: true },
+  { key: "wheel", cat: "oracle", href: "/hovapp/wheel", icon: "ascendant", t: "more.wheel", feature: "natalWheel", img: "decor.orrery" },
+  { key: "solar", cat: "oracle", href: "/hovapp/solar", icon: "sun", t: "more.solar", feature: "solarReturn", img: "planet.sun", star: true },
+  { key: "diary", cat: "oracle", href: "/hovapp/diary", icon: "tarot", t: "more.diary", feature: "cardDiary", img: "decor.letters" },
+  { key: "readings", cat: "oracle", href: "/hovapp/me#readings", icon: "reading", t: "tools.readings", img: "kind.astral" },
+  { key: "scanner", cat: "style", href: "/hovapp/scanner", icon: "eye", t: "tools.scanner", img: "app.self", star: true },
+  { key: "fitting", cat: "style", href: "/hovapp/fitting", icon: "users", t: "hub.fitting", img: "app.fitting" },
+  { key: "twin", cat: "style", href: "/hovapp/twin", icon: "venus", t: "more.twin", feature: "venusTwin", img: "planet.venus", star: true },
+  { key: "boards", cat: "style", href: "/hovapp/boards", icon: "heart", t: "more.boards", feature: "moodBoards", img: "lab.wardrobe" },
+  { key: "course", cat: "style", href: "/hovapp/course", icon: "journal", t: "more.course", feature: "styleCourse", img: "guide.sizes" },
+  { key: "studio", cat: "style", href: "/hovapp/studio", icon: "upload", t: "more.studio", feature: "storyCards", img: "lab.certificate" },
+  { key: "venus", cat: "sky", href: "/hovapp/venus", icon: "venus", t: "hub.venus", img: "planet.venus-pendant" },
+  { key: "compat", cat: "sky", href: "/hovapp/venus#compat", icon: "heart", t: "tools.compat", img: "lab.datenight" },
+  { key: "rituals", cat: "sky", href: "/hovapp/rituals", icon: "moon", t: "more.rituals", feature: "rituals", img: "moon.0", star: true },
+  { key: "audio", cat: "sky", href: "/hovapp/audio", icon: "star", t: "more.audio", feature: "weeklyAudio", img: "decor.night-window" },
+  { key: "looks", cat: "house", href: "/looks", icon: "users", t: "more.looks", feature: "lookOfWeek", site: true, img: "lab.club" },
+  { key: "auctions", cat: "house", href: "/auctions", icon: "star", t: "more.auctions", feature: "auction", site: true, img: "decor.trunk" },
+  { key: "care", cat: "house", href: "/care", icon: "atelier", t: "more.care", feature: "careGuide", site: true, img: "guide.care" },
+  { key: "birthday", cat: "house", href: "/birthday", icon: "gift", t: "more.birthday", feature: "birthdaySurprise", site: true, img: "decor.coupes" },
+];
