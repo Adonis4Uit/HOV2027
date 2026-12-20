@@ -56,6 +56,10 @@ export type LegalSettings = {
   pdfButtons: boolean;
   /** Show the legal pages in the footer (column «Legal»). */
   footerLinks: boolean;
+  /** Text over the banner: auto (as the theme), light (cream on a darker fade) or dark (ink on a lighter fade). */
+  bannerTone: "auto" | "light" | "dark";
+  /** Print and generated PDF: colour (gold rules), bw (black and white) or ask (the visitor picks under the buttons). */
+  pdfColor: "color" | "bw" | "ask";
 };
 
 const t = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
@@ -156,6 +160,8 @@ export const LEGAL_DEFAULT: LegalSettings = {
   pdfs: {},
   pdfButtons: true,
   footerLinks: true,
+  bannerTone: "auto",
+  pdfColor: "color",
 };
 
 const isL3 = (x: unknown): x is L3 => !!x && typeof x === "object" && typeof (x as L3).pl === "string";
@@ -196,6 +202,8 @@ export function normalizeLegal(raw: unknown): LegalSettings {
     pdfs: Object.fromEntries(Object.entries(r.pdfs && typeof r.pdfs === "object" ? r.pdfs : {}).map(([k, v]) => [k, Object.fromEntries(Object.entries(v ?? {}).filter(([l, u]) => ["pl", "en", "it"].includes(l) && typeof u === "string" && /^(https:\/\/|\/)/.test(u)))])),
     pdfButtons: bool(r.pdfButtons, true),
     footerLinks: bool(r.footerLinks, true),
+    bannerTone: r.bannerTone === "light" || r.bannerTone === "dark" ? r.bannerTone : "auto",
+    pdfColor: r.pdfColor === "bw" || r.pdfColor === "ask" ? r.pdfColor : "color",
   };
 }
 

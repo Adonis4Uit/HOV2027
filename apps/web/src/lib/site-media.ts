@@ -40,6 +40,9 @@ export const SIGN_KEYS = ["aries", "taurus", "gemini", "cancer", "leo", "virgo",
 export const MEDIA_SLOTS: { group: string; key: string; label: string; original: Img; modern?: string; d3?: string }[] = ([
   { group: "home", key: "hero", label: "Hero", original: MEDIA.hero.src },
   { group: "pages", key: "page.legal", label: "legal", original: `${GEN}/hero/legal.jpg` as unknown as Img },
+  // Sign-up and password pages (until now they borrowed two Venus portraits).
+  { group: "pages", key: "page.register", label: "register", original: VENUS_PORTRAITS.taurus! },
+  { group: "pages", key: "page.password", label: "password", original: VENUS_PORTRAITS.pisces! },
   ...(["repair", "fitting", "archive", "packaging"] as const).map((k) => ({ group: "atelier", key: `atelier.${k}`, label: k, original: ATELIER_IMAGES[k] })),
   ...SIGN_KEYS.map((s) => ({ group: "portraits", key: `portrait.${s}`, label: s, original: VENUS_PORTRAITS[s]! })),
   ...SIGN_KEYS.map((s) => ({ group: "looks", key: `look.${s}`, label: s, original: GUIDE_LOOKS[s]! })),
@@ -146,6 +149,8 @@ export async function getSiteImages() {
     stills: bySign("still", GUIDE_STILLS),
     oracle: bySign("oracle", ORACLE_CARDS),
     emblems: bySign("emblem", EMBLEMS),
+    register: (o["page.register"] || o["portrait.taurus"] || VENUS_PORTRAITS.taurus) as Img,
+    password: (o["page.password"] || o["portrait.pisces"] || VENUS_PORTRAITS.pisces) as Img,
     pages: Object.fromEntries(PAGE_HERO_KEYS.map((k) => [k, o[`page.${k}`] || gen("hero", k)])) as Record<PageHeroKey, string>,
     planets: Object.fromEntries(PLANET_KEYS.map((k) => [k, o[`planet.${k}`] || gen("planets", k)])) as Record<PlanetKey, string>,
     purposes: Object.fromEntries(PURPOSE_KEYS.map((k) => [k, o[`purpose.${k}`] || gen("readings", k)])) as Record<(typeof PURPOSE_KEYS)[number], string>,

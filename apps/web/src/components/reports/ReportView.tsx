@@ -52,6 +52,13 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true }:
       started.current = true;
       void genStart(id).then(load);
     }
+    // A writer that died (server time limit) leaves «generating» forever: after 10 minutes ask once to write again
+    // (hov-gen counts it as failed and restarts it, at most 4 tries).
+    const x = o as typeof o & { updated_at?: string; tries?: number };
+    if (o.status === "generating" && !started.current && x.updated_at && Date.now() - new Date(x.updated_at).getTime() > 600_000 && (x.tries ?? 0) < 4) {
+      started.current = true;
+      void genStart(id).then(load);
+    }
     if (o.status === "paid" || o.status === "generating") {
       const tm = window.setTimeout(() => void load(), 4000);
       return () => window.clearTimeout(tm);

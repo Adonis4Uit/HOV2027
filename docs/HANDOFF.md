@@ -1704,3 +1704,29 @@ account can continue.
     of each loop). New loops (kling3_0 std 5 s, no audio, 10 credits each): `m_home` modern (job 72241475, frame h75_0) and
     `n_home` modern classic (job f90ca66e, frame h76_0), in `gen/hero-video/{m,n}-home.{mp4,jpg}` (queue rows 90–93).
     **To propose to the owner**: 6 more loops for the pages (frames ready: `~/g20/h/h75_1..3`, `h76_1..3`; 60 credits).
+- **Session 30, part 3 (owner 13:11–13:26)** — done:
+  - Extra page **«images» theme**: `settings.extras.theme` classic|images (Admin › Extra › Settings, top), slots `extra.<tile>`
+    (14 tiles, group «Extra page» in Images, sets v1/extra, extra (d2), v3/extra, 42 pictures nano_banana_2, queue rows 100–141),
+    tile picture fades in from the left (`extra/page.tsx`). `gen_set_files()` also lists `gen/extra/`.
+  - Extra › Usage: readable bars (share + active days) instead of the 30 tiny day lines.
+  - Maintenance: `MaintenanceGate.tsx` rewritten — no flash for the team (script before paint + `.hov-gate-wait`), glass bar
+    two lines, «Disattiva» (turns it off at once) and «Nascondi» (until reload), hides scrolling down; `maintenance.roles`
+    (default admin; super always) chosen in Admin › Sections with the team link; **/ciaobella** team sign-in page (open while
+    closed, `LoginForm defaultNext="/"`). Profile now loads `super`.
+  - 6 page loops (kling3_0 std, 60 credits): m_gallery, m_terrace, m_sofa (modern), n_moon, n_sphere, n_curtain (modern
+    classic) in `gen/hero-video/p-m1..3`, `p-n1..3` (+ .jpg posters), rows 142–153.
+  - Images admin card: blurred layer clipped (`overflow-hidden`, `contain:paint`) — no flicker.
+  - Reports stuck on «generating» (#4, #5 died at the function time limit): `ReportView` asks `generate` again after 10 min.
+  - Own cover slots `page.register`, `page.password` (original = Taurus/Pisces portraits).
+  - Legal: settings `bannerTone` auto|light|dark and `pdfColor` color|bw|ask added in `lib/legal.ts`; `markdownPdf({mono})`.
+- **Next (not finished)**:
+  1. Wire the Legal settings: LegalPage (banner text classes by `bannerTone`, print grayscale when bw, B/W links when ask),
+     `api/legal-pdf` (`mono` from `pdfColor` or `?bw=1`), two selects in Admin › Legal › Options (PL/EN/IT).
+  2. **Venus guide stripe** still visible: not the video (it stays below the first screen). Check the cover
+     `pages.venus` (set 3 `v3/hero/venus.jpg`, `opacity-40 hov-kenburns`) and `CosmicBackdrop wheel="right"` on a 390 px phone;
+     downloaded copies were in /tmp/vc of the session (not kept).
+  3. Check live that Venus plays `n_home` (saved in `page_videos`); if not, the ISR page (revalidate 3600) was not refreshed.
+  4. Owner request 13:25: Admin «Immagini» → «Immagini e video»: a first screen with two choices; «Video» = a page like Images
+     with the set switch (custom/1/2/3/mix, from Site editor › Hero video), tabs Home / Pages and one page per tab (lighter
+     to load) — move `PageVideosEditor` there.
+  5. Images 2.0 extras, phone check of admin pages, older list #83.

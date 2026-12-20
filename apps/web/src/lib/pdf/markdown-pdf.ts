@@ -9,6 +9,8 @@ import { PDFDocument, PDFString, rgb, type PDFFont, type PDFPage } from "pdf-lib
 import { PDF_FONTS } from "../pdf-fonts";
 
 export type PdfOptions = {
+  /** Black and white: gold rules and links in grey (Admin › Legal › PDF colour). */
+  mono?: boolean;
   title: string;
   kicker?: string;
   /** Under the title, e.g. «Last updated: …». */
@@ -49,6 +51,8 @@ function inline(text: string): Run[] {
 }
 
 export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
+  // Black and white (Admin › Legal › PDF colour): the gold rules and links become grey.
+  const ACC = o.mono ? rgb(0.35, 0.35, 0.35) : GOLD;
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const face = async (l: string, x: string): Promise<Face> => {
@@ -152,7 +156,7 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
     lines.forEach((ln, i) => {
       need(o2.lead);
       y -= o2.lead;
-      if (i === 0 && o2.first) draw(page, o2.first, x0 - 12, y, sans, size, GOLD);
+      if (i === 0 && o2.first) draw(page, o2.first, x0 - 12, y, sans, size, ACC);
       let x = x0;
       ln.forEach((wd, j) => {
         const start = x;
@@ -168,18 +172,18 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
 
   newPage();
   // Title block.
-  if (o.kicker) { y -= 10; draw(page, o.kicker.toUpperCase(), M.x, y, sans, 8, GOLD); }
+  if (o.kicker) { y -= 10; draw(page, o.kicker.toUpperCase(), M.x, y, sans, 8, ACC); }
   y -= 8;
   para([{ t: o.title }], { size: 30, lead: 34, face: disp });
   if (o.subtitle) { y -= 4; para([{ t: o.subtitle }], { size: 8.5, lead: 14, color: MUTED }); }
   y -= 12;
-  page.drawLine({ start: { x: M.x, y }, end: { x: M.x + 46, y }, thickness: 1, color: GOLD });
+  page.drawLine({ start: { x: M.x, y }, end: { x: M.x + 46, y }, thickness: 1, color: ACC });
   y -= 10;
 
   const blocks = o.body.replace(/\r\n/g, "\n").split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
   for (const b of blocks) {
     const lines = b.split("\n").map((l) => l.trim());
-    if (b === "---") { need(24); y -= 16; page.drawLine({ start: { x: A4.w / 2 - 24, y }, end: { x: A4.w / 2 + 24, y }, thickness: 0.8, color: GOLD }); y -= 8; continue; }
+    if (b === "---") { need(24); y -= 16; page.drawLine({ start: { x: A4.w / 2 - 24, y }, end: { x: A4.w / 2 + 24, y }, thickness: 0.8, color: ACC }); y -= 8; continue; }
     if (/^!\[/.test(b)) continue; // images are left out of the PDF
     if (b.startsWith("### ")) { need(40); y -= 10; para(inline(b.slice(4)), { size: 12.5, lead: 17, face: bold }); y -= 2; continue; }
     if (b.startsWith("## ")) { need(56); y -= 16; para(inline(b.slice(3)), { size: 17, lead: 22, face: disp }); y -= 4; continue; }
@@ -187,7 +191,7 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
     if (b.startsWith("> ")) {
       const top = y;
       para(inline(b.replace(/^> ?/gm, "")), { size: 11.5, lead: 17, face: disp, indent: 16 });
-      if (top > y) page.drawLine({ start: { x: M.x + 2, y: Math.min(top - 4, A4.h - M.top) }, end: { x: M.x + 2, y: y - 4 }, thickness: 1.2, color: GOLD });
+      if (top > y) page.drawLine({ start: { x: M.x + 2, y: Math.min(top - 4, A4.h - M.top) }, end: { x: M.x + 2, y: y - 4 }, thickness: 1.2, color: ACC });
       y -= 6; continue;
     }
     if (lines.every((l) => /^[-*] /.test(l))) {
@@ -206,11 +210,11 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
   // Header line and page numbers on every page.
   const n = pages.length;
   pages.forEach((pg, i) => {
-    pg.drawLine({ start: { x: M.x, y: A4.h - 40 }, end: { x: A4.w - M.x, y: A4.h - 40 }, thickness: 0.4, color: GOLD });
+    pg.drawLine({ start: { x: M.x, y: A4.h - 40 }, end: { x: A4.w - M.x, y: A4.h - 40 }, thickness: 0.4, color: ACC });
     draw(pg, "HOUSE OF VENUS", M.x, A4.h - 34, sans, 7, MUTED);
     const t = o.title.length > 60 ? o.title.slice(0, 58) + "…" : o.title;
     draw(pg, t, A4.w - M.x - width(t, sans, 7), A4.h - 34, sans, 7, MUTED);
-    pg.drawLine({ start: { x: M.x, y: 42 }, end: { x: A4.w - M.x, y: 42 }, thickness: 0.4, color: GOLD });
+    pg.drawLine({ start: { x: M.x, y: 42 }, end: { x: A4.w - M.x, y: 42 }, thickness: 0.4, color: ACC });
     const f = site.length > 90 ? site.slice(0, 88) + "…" : site;
     draw(pg, f, M.x, 30, sans, 7, MUTED);
     const num = `${i + 1} / ${n}`;

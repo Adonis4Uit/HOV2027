@@ -17,7 +17,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations("Auth.forgot");
   return (
-    <AuthShell o={await getAuthPages()} image={(await getSiteImages()).portraits.pisces!} kicker={t("kicker")} title={t("title")} lead={t("lead")}>
+    <AuthShell o={await getAuthPages()} image={(await getSiteImages()).password} kicker={t("kicker")} title={t("title")} lead={t("lead")}>
       <Suspense>
         <ForgotForm />
       </Suspense>
