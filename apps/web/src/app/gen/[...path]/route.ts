@@ -1,7 +1,7 @@
 /**
  * /gen/<path> — the house's own pictures, videos and 3D models (heroes, planets, decor, try-on samples, charms…).
  * The code always points here; this route sends the visitor to the copy chosen in Admin › File manager ›
- * «Use the files from»: the site server (/files/media/gen/…) or Supabase Storage. If the server copy is missing,
+ * «Use the files from»: the site server (/files/media/gen/…), Supabase Storage, or Mix (server first, else Supabase). If the server copy is missing,
  * the Supabase one is used, so nothing ever breaks.
  */
 import { promises as fs } from "node:fs";
@@ -29,7 +29,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ path: s
   const area = /^(tryon|app)\//.test(rel) ? "app" : "site";
   let to = `${SUPABASE_URL}/storage/v1/object/public/media/gen/${enc}`;
   try {
-    if ((await getSettings()).filesUse[area] === "server" && (await onServer(rel))) to = `${SITE_URL}/files/media/gen/${enc}`;
+    if ((await getSettings()).filesUse[area] !== "supabase" && (await onServer(rel))) to = `${SITE_URL}/files/media/gen/${enc}`;
   } catch {
     /* Supabase copy */
   }

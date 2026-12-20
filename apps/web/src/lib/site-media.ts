@@ -81,19 +81,21 @@ export async function getEmblemOverrides(): Promise<Record<string, string>> {
   return Object.fromEntries(SIGN_KEYS.filter((s) => o[`emblem.${s}`]).map((s) => [s, o[`emblem.${s}`]!]));
 }
 
-/** Which built-in set pictures are really in Storage (cached 5 min), so a picture not imported yet never shows broken. */
+/**
+ * Which built-in set pictures are really in Storage (cached 5 min), so a picture not imported yet never shows broken.
+ * Read through the RPC gen_set_files(): Storage gives visitors no right to list folders, so a plain list() came back
+ * empty and every slot fell back to the classic picture (the site ignored the chosen set).
+ */
 let GENSEEN: { at: number; set: Set<string> } | null = null;
 async function genExisting(sb: ReturnType<typeof createPublicClient>): Promise<Set<string> | null> {
   if (GENSEEN && Date.now() - GENSEEN.at < 300_000) return GENSEEN.set;
   try {
-    const dirs = new Set<string>();
-    for (const m of [SET_PATHS.d1, SET_PATHS.d3, SET_PATHS.d2]) for (const p of Object.values(m)) dirs.add(p.split("/").slice(0, -1).join("/"));
-    const set = new Set<string>();
-    await Promise.all([...dirs].map(async (dir) => {
-      const { data, error } = await sb.storage.from("media").list(`gen/${dir}`, { limit: 1000 });
-      if (error) throw error;
-      for (const f of data ?? []) if (f.id) set.add(dir ? `${dir}/${f.name}` : f.name);
-    }));
+    const { data, error } = await sb.rpc("gen_set_files");
+    if (error) throw error;
+    const list = (data ?? []) as unknown[];
+    const set = new Set(list.map((x) => (typeof x === "string" ? x : String((x as Record<string, unknown>)?.gen_set_files ?? ""))).filter(Boolean));
+    // An empty answer is never right (hundreds of set pictures exist): don't let it hide every set picture.
+    if (!set.size) return GENSEEN?.set ?? null;
     GENSEEN = { at: Date.now(), set };
     return set;
   } catch {

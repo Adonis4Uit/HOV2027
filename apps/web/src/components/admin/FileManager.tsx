@@ -10,7 +10,7 @@ import { useLocale } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { Link } from "@/i18n/navigation";
 import { setSetting } from "@/lib/actions/admin";
-import { FILE_AREAS, USE_AREAS, USE_DEFAULT, type FileArea, type FilesSettings, type FilesUse, type FileStore, type UseArea } from "@/lib/files-settings";
+import { FILE_AREAS, USE_AREAS, USE_DEFAULT, type FileArea, type FilesSettings, type FilesUse, type FileStore, type UseArea, type UseStore } from "@/lib/files-settings";
 import { cn } from "@/lib/cn";
 import { ZoomViewer } from "@/components/aistudio/ZoomViewer";
 import { useVault, vaultInfo, vaultStoreOp, type VaultStore } from "@/lib/ai-vault";
@@ -49,6 +49,12 @@ const T = {
   useLead: { pl: "Dla każdej kategorii: kopia w Supabase albo kopia na serwerze (najpierw skopiuj pliki na serwer). Przełączenie zmienia adresy wszędzie i można je cofnąć w każdej chwili. Obrazy domu zapisane w kodzie (folder gen) przełączam w kodzie po sprawdzeniu, że wszystkie są na serwerze.", en: "For each category: the copy in Supabase or the copy on the server (copy the files to the server first). Switching changes the addresses everywhere and can be undone at any time. The house images written in the code (gen folder) are switched in the code once they are all on the server.", it: "Per ogni categoria: la copia su Supabase o quella sul server (prima copia i file sul server). Il cambio aggiorna gli indirizzi ovunque e si può annullare quando vuoi. Le immagini della casa scritte nel codice (cartella gen) le passo nel codice dopo aver controllato che siano tutte sul server." },
   useAreas: { site: { pl: "Strona", en: "Site", it: "Sito" }, app: { pl: "Aplikacja HOV APP", en: "HOV APP", it: "HOV APP" }, ai: { pl: "Biblioteka AI", en: "AI library", it: "Libreria IA" }, social: { pl: "Social", en: "Social", it: "Social" } } as Record<UseArea, Record<Loc, string>>,
   useBusy: { pl: "Przełączam", en: "Switching", it: "Cambio" },
+  useMix: { pl: "Mix", en: "Mix", it: "Mix" },
+  useMixHelp: { pl: "Mix = najpierw kopia z serwera, a gdy jej brak — Supabase. Włącza się sam, gdy pliki naprawdę są w obu miejscach.", en: "Mix = the server copy first, Supabase when it is missing. It switches on by itself when files really are in both places.", it: "Mix = prima la copia del server, Supabase quando manca. Si accende da solo quando i file sono davvero in tutti e due i posti." },
+  useCount: { pl: "tylko Supabase", en: "only Supabase", it: "solo Supabase" },
+  useCountSrv: { pl: "tylko serwer", en: "only server", it: "solo server" },
+  useCountBoth: { pl: "w obu", en: "in both", it: "in entrambi" },
+  useAuto: { pl: "Część plików jest tylko w Supabase: ustawiono Mix.", en: "Some files are only in Supabase: set to Mix.", it: "Alcuni file sono solo in Supabase: impostato Mix." },
   locked: { pl: "Folder prywatny jest zamknięty", en: "The private folder is locked", it: "La cartella privata è chiusa" },
   vsTitle: { pl: "Gdzie jest sejf", en: "Where the vault lives", it: "Dove sta la cartella privata" },
   vsLead: { pl: "Kopiuje prywatne obrazy z Supabase na serwer (folder vault). Kopia w Supabase zostaje jako zapasowa; sejf pokazuje odtąd kopię z serwera. Możesz w każdej chwili wrócić.", en: "Copies the private images from Supabase to the server (vault folder). The Supabase copy stays as a backup; from now on the vault shows the server copy. You can switch back at any time.", it: "Copia le immagini private da Supabase al server (cartella vault). La copia su Supabase resta come riserva; da ora la cartella privata mostra la copia del server. Puoi tornare indietro quando vuoi." },
@@ -159,16 +165,18 @@ export function FileManager({ initial, admin, root = "", use: use0 = USE_DEFAULT
 
   const [use, setUse] = useState<FilesUse>(use0);
   const [useBusy, setUseBusy] = useState<{ area: UseArea; done: number; total: number } | null>(null);
-  const switchUse = async (area: UseArea, to: FileStore) => {
+  const [useState0, setUseState0] = useState<Record<string, { sup: number; srv: number; both: number }> | null>(null);
+  useEffect(() => { if (admin && !root) void api<{ areas: Record<string, { sup: number; srv: number; both: number }> }>({ op: "usestate" }).then((r) => { if (r.ok && r.areas) setUseState0(r.areas); }); }, [admin, root]); // eslint-disable-line react-hooks/exhaustive-deps
+  const switchUse = async (area: UseArea, to: UseStore) => {
     if (useBusy || use[area] === to) return;
     let offset = 0;
     setUseBusy({ area, done: 0, total: 0 });
     for (let k = 0; k < 400; k++) {
-      const r = await api<{ total: number; done: number; finished: boolean }>({ op: "use", area, to, offset });
+      const r = await api<{ total: number; done: number; finished: boolean; now?: UseStore }>({ op: "use", area, to, offset });
       if (!r.ok) { toast(`${T.err[L]}: ${r.error}`, "error"); break; }
       setUseBusy({ area, done: r.done, total: r.total });
       offset = r.done;
-      if (r.finished) { setUse((u) => ({ ...u, [area]: to })); toast(T.saved[L], "ok"); break; }
+      if (r.finished) { const now = r.now ?? to; setUse((u) => ({ ...u, [area]: now })); toast(now === "mix" && to !== "mix" ? T.useAuto[L] : T.saved[L], "ok"); break; }
     }
     setUseBusy(null);
   };
@@ -319,12 +327,15 @@ export function FileManager({ initial, admin, root = "", use: use0 = USE_DEFAULT
 
       {admin && !root && (
         <Card title={T.useTitle[L]}>
-          <p className="mb-3 text-sm leading-relaxed text-black/55 dark:text-white/55">{T.useLead[L]}</p>
+          <p className="mb-1 text-sm leading-relaxed text-black/55 dark:text-white/55">{T.useLead[L]}</p>
+          <p className="mb-3 text-xs leading-relaxed text-black/50 dark:text-white/50">{T.useMixHelp[L]}</p>
           {USE_AREAS.map((k) => (
             <div key={k} className="flex flex-wrap items-center justify-between gap-3 border-b border-black/5 py-3 last:border-0 dark:border-white/10">
-              <span className="text-sm">{T.useAreas[k][L]}{useBusy?.area === k ? ` · ${T.useBusy[L]} ${useBusy.done}/${useBusy.total || "…"}` : ""}</span>
-              <span className="inline-flex overflow-hidden rounded-full border border-black/10 dark:border-white/15">
-                {(["supabase", "server"] as const).map((v) => <button key={v} type="button" disabled={!!useBusy} onClick={() => void switchUse(k, v)} className={cn("h-9 px-4 text-xs disabled:opacity-60", use[k] === v ? "bg-[#B08D57] text-white" : "")}>{T.opt[v][L]}</button>)}
+              <span className="min-w-0 text-sm">{T.useAreas[k][L]}{useBusy?.area === k ? ` · ${T.useBusy[L]} ${useBusy.done}/${useBusy.total || "…"}` : ""}
+                {useState0?.[k] && <span className="block text-[11px] text-black/45 dark:text-white/45">{useState0[k].sup} {T.useCount[L]} · {useState0[k].srv} {T.useCountSrv[L]} · {useState0[k].both} {T.useCountBoth[L]}</span>}
+              </span>
+              <span className="grid grid-cols-3 overflow-hidden rounded-full border border-black/10 dark:border-white/15">
+                {(["supabase", "mix", "server"] as const).map((v) => <button key={v} type="button" disabled={!!useBusy} onClick={() => void switchUse(k, v)} className={cn("h-9 whitespace-nowrap px-3 text-xs disabled:opacity-60 sm:px-4", use[k] === v ? "bg-[#B08D57] text-white" : "")}>{v === "mix" ? T.useMix[L] : T.opt[v][L]}</button>)}
               </span>
             </div>
           ))}

@@ -111,7 +111,7 @@ export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const op = String(body.op ?? "");
   const store = String(body.store ?? "server") as Store;
-  if (!["totals", "copy", "sign", "moved", "cleanup", "use"].includes(op) && !STORES.includes(store)) return j({ ok: false, error: "store" }, 400);
+  if (!["totals", "copy", "sign", "moved", "cleanup", "use", "usestate"].includes(op) && !STORES.includes(store)) return j({ ok: false, error: "store" }, 400);
   // The private vault folder: administrators who own the vault, with its password (asked again after 10 minutes).
   if ((store === "private" || op === "sign") && op !== "totals" && (me.role !== "admin" || !(await vaultOk(me.supabase, me.user.id, body.vaultPw)))) return j({ ok: false, error: "vault" }, 403);
 
@@ -165,7 +165,8 @@ export async function POST(req: Request) {
       // (copies on the server keep the bucket path: files/media/<path>, files/social/<path>). In batches of 150.
       if (me.role !== "admin") return j({ ok: false, error: "forbidden" }, 403);
       const area = String(body.area ?? "") as UseArea;
-      const to = body.to === "server" ? "server" : "supabase";
+      const want = body.to === "server" ? "server" : body.to === "mix" ? "mix" : "supabase";
+      const to = want === "supabase" ? "supabase" : "server";
       if (!USE_AREAS.includes(area)) return j({ ok: false, error: "area" }, 400);
       const offset = Math.max(0, Number(body.offset) || 0);
       const all: { bucket: string; path: string; srv: string }[] = [];
@@ -181,11 +182,43 @@ export async function POST(req: Request) {
       if (next >= all.length) {
         const { getSettings } = await import("@/lib/settings");
         const cur = (await getSettings()).filesUse;
-        await me.supabase.from("site_settings").upsert({ key: "files_use", value: { ...cur, [area]: to } });
+        // Server or Mix: if some files of this category exist only in Supabase, the category is really «Mix».
+        let val: string = want;
+        if (want !== "supabase") {
+          const srvSet = new Set(all.map((x) => `${x.bucket}/${x.path}`));
+          let supOnly = 0;
+          for (const b of ["media", "social"]) {
+            const { data: names } = await me.supabase.rpc("admin_storage_paths" as never, { p_bucket: b } as never);
+            for (const n of ((names ?? []) as unknown as string[])) if (useAreaOf(b, n) === area && !srvSet.has(`${b}/${n}`)) supOnly++;
+          }
+          val = supOnly > 0 ? "mix" : "server";
+        }
+        await me.supabase.from("site_settings").upsert({ key: "files_use", value: { ...cur, [area]: val } });
         const { revalidatePath } = await import("next/cache");
         revalidatePath("/", "layout");
       }
-      return j({ ok: true, total: all.length, done: next, rows: Number((data as { rows?: number } | null)?.rows ?? 0), finished: next >= all.length });
+      let now: string | undefined;
+      if (next >= all.length) { const { getSettings } = await import("@/lib/settings"); now = (await getSettings()).filesUse[area]; }
+      return j({ ok: true, total: all.length, done: next, rows: Number((data as { rows?: number } | null)?.rows ?? 0), finished: next >= all.length, now });
+    }
+    if (op === "usestate") {
+      // How many files of each category are in Supabase only, on the server only, or in both places.
+      if (me.role !== "admin") return j({ ok: false, error: "forbidden" }, 403);
+      const out: Record<string, { sup: number; srv: number; both: number }> = {};
+      for (const a of USE_AREAS) out[a] = { sup: 0, srv: 0, both: 0 };
+      const srvSet = new Set<string>();
+      for (const b of ["media", "social"]) for (const p of await walk("public", b)) srvSet.add(p);
+      const supSet = new Set<string>();
+      for (const b of ["media", "social"]) {
+        const { data: names } = await me.supabase.rpc("admin_storage_paths" as never, { p_bucket: b } as never);
+        for (const n of ((names ?? []) as unknown as string[])) supSet.add(`${b}/${n}`);
+      }
+      for (const k of new Set([...srvSet, ...supSet])) {
+        const b = k.split("/")[0] ?? "", rest = k.slice(b.length + 1), a = useAreaOf(b, rest);
+        if (!out[a]) continue;
+        if (srvSet.has(k) && supSet.has(k)) out[a].both++; else if (srvSet.has(k)) out[a].srv++; else out[a].sup++;
+      }
+      return j({ ok: true, areas: out });
     }
     if (op === "moved") {
       if (me.role !== "admin") return j({ ok: false, error: "forbidden" }, 403);

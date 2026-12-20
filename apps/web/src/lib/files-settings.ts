@@ -15,14 +15,18 @@ export function normalizeFiles(v: unknown): FilesSettings {
   return { ai: o.ai === "server" ? "server" : "supabase", vault: o.vault === "server" ? "server" : "supabase", site: o.site === "server" ? "server" : "supabase", app: o.app === "server" ? "server" : "supabase" };
 }
 
-/** Which copy the site and the app show, per category (Admin › File manager › «Use the files from»). */
+/** Which copy the site and the app show, per category (Admin › File manager › «Use the files from»).
+ *  supabase = always the Supabase copy; server = the server copy (Supabase only for a file that is not there);
+ *  mix = files really come from both places (some only in Supabase): server copy first, else Supabase.
+ *  «Mix» is also set by itself when a switch to «Server» finds files that exist only in Supabase. */
+export type UseStore = FileStore | "mix";
 export const USE_AREAS = ["site", "app", "ai", "social"] as const;
 export type UseArea = (typeof USE_AREAS)[number];
-export type FilesUse = Record<UseArea, FileStore>;
+export type FilesUse = Record<UseArea, UseStore>;
 export const USE_DEFAULT: FilesUse = { site: "supabase", app: "supabase", ai: "supabase", social: "supabase" };
 export function normalizeUse(v: unknown): FilesUse {
-  const o = (v ?? {}) as Partial<FilesUse>;
-  return Object.fromEntries(USE_AREAS.map((k) => [k, o[k] === "server" ? "server" : "supabase"])) as FilesUse;
+  const o = (v ?? {}) as Partial<Record<UseArea, string>>;
+  return Object.fromEntries(USE_AREAS.map((k) => [k, o[k] === "server" ? "server" : o[k] === "mix" ? "mix" : "supabase"])) as FilesUse;
 }
 /** The category of a file of a Supabase bucket, from its path. */
 export function useAreaOf(bucket: string, path: string): UseArea {
