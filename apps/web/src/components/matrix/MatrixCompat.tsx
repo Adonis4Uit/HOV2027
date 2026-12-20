@@ -89,7 +89,7 @@ export function MatrixCompat() {
                 );
               })}
             </div>
-            <Link href="/readings?kind=matrix" className="mt-8 inline-flex items-center gap-2 border-b border-gold pb-1 text-[11px] tracking-[0.24em] uppercase">{t("more")} →</Link>
+            <Link href="/readings?kind=matrix#reading-matrix" className="mt-8 inline-flex items-center gap-2 border-b border-gold pb-1 text-[11px] tracking-[0.24em] uppercase">{t("more")} →</Link>
           </div>
         ) : (
           <div className="flex items-center justify-center gap-4">

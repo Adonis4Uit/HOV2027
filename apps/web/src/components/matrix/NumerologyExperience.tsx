@@ -133,7 +133,7 @@ export function NumerologyExperience({ signNames }: { signNames: Record<string, 
           </div>
           <div className="flex flex-col items-start justify-between gap-6 border border-gold/50 bg-gold/5 p-8 md:flex-row md:items-center">
             <p className="max-w-xl font-display text-2xl leading-snug">{t("deepTitle")}</p>
-            <Link href="/readings?kind=numerology" className="inline-flex h-12 shrink-0 items-center gap-3 bg-ink px-8 text-[11px] tracking-[0.24em] text-bg uppercase hover:bg-plum">{t("deepCta")} <Icon name="arrow" className="h-4 w-4" /></Link>
+            <Link href="/readings?kind=numerology#reading-numerology" className="inline-flex h-12 shrink-0 items-center gap-3 bg-ink px-8 text-[11px] tracking-[0.24em] text-bg uppercase hover:bg-plum">{t("deepCta")} <Icon name="arrow" className="h-4 w-4" /></Link>
           </div>
         </div>
       )}

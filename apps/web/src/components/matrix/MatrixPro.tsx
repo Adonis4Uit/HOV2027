@@ -45,7 +45,7 @@ type Tab = "map" | "chakra" | "age" | "code" | "purpose";
 const ok = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
 
 /** Destiny Matrix Pro: the full octagram with every point, chakras, age line, «your code», purposes, couple mode. */
-export function MatrixPro({ reportHref = "/readings?kind=matrix" }: { reportHref?: string }) {
+export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" }: { reportHref?: string }) {
   const t = useTranslations("MatrixPro");
   const lang = pickLang(useLocale());
   const { arcanum } = useOracle();

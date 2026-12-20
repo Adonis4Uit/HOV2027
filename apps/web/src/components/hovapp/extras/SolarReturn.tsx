@@ -39,9 +39,12 @@ export function SolarReturn() {
     const ret = solarReturn(lon, new Date(bday.getTime() - 86_400_000 * 3));
     return { ret, year: bday.getFullYear(), py: personalCycles(birth.date, bday).year, card: yearArcanum(birth.date, bday.getFullYear()) };
   }, [chart, birth.date, which]);
+  // Only primitive keys: birth.city is a new object on every render, and with it as a dependency the chart was
+  // cleared and fetched again in a loop (the page flashed between the placeholder and the result).
+  const retMs = info?.ret.getTime() ?? 0;
+  const cityId = birth.city?.id ?? null;
   useEffect(() => {
-    setRc(null);
-    if (!info) return;
+    if (!info) return setRc(null);
     const tz = birth.city?.timeZone ?? "Europe/Warsaw";
     const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(info.ret).map((p) => [p.type, p.value]));
     const date = `${parts.year}-${parts.month}-${parts.day}`;
@@ -51,7 +54,8 @@ export function SolarReturn() {
       .then((r) => r.json())
       .then((d) => d.chart && setRc(d.chart))
       .catch(() => {});
-  }, [info, birth.city]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [retMs, cityId]);
   if (!on) return <p className="text-center text-sm opacity-70">{t("off")}</p>;
   if (loading) return <div className="h-56 animate-pulse rounded-3xl bg-white/5" />;
   if (!info)

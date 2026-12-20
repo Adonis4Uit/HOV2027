@@ -60,7 +60,7 @@ function Ribbon({ posts, openLabel }: { posts: SocialPost[]; openLabel: (n: stri
   return (
     <RibbonFx>
       {rows.map((row, r) => (
-        <div key={r} className={`group/rb relative [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] ${r ? "mt-5 hidden md:block" : "mt-14"}`} data-no-hint>
+        <div key={r} className={`group/rb relative [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] ${r ? "-mt-4 hidden md:block" : "mt-6"} pt-8 pb-10`} data-no-hint>
           <ul
             className="flex w-max animate-[hov-marquee_70s_linear_infinite] group-hover/rb:[animation-play-state:paused] motion-reduce:animate-none"
             style={{ animationDuration: `${Math.max(45, row.length * 6)}s`, animationDirection: r ? "reverse" : undefined }}

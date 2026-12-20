@@ -11,12 +11,44 @@ function scrollToY(y: number) {
   window.scrollTo({ top: y, left: 0, behavior: "instant" as ScrollBehavior });
 }
 
-/** Where a new page should start: its anchor (#id) if it has one, otherwise the top. */
+/** Where an element should sit: under the header (its own scroll-margin-top when it has one). */
+function yOf(el: HTMLElement) {
+  const m = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+  return Math.max(0, el.getBoundingClientRect().top + window.scrollY - (m > 0 ? m : HEADER));
+}
+
+let stopSettle: (() => void) | null = null;
+/**
+ * Where a new page should start: its anchor (#id) if it has one, otherwise the top. Pages stream in, images
+ * take their space and the router may scroll on its own, so for a short while the place is kept (or the anchor
+ * is waited for), until the visitor touches, scrolls or types.
+ */
 function placeNewPage() {
+  stopSettle?.();
   const id = decodeURIComponent(location.hash.slice(1));
-  const el = id ? document.getElementById(id) : null;
-  if (el) scrollToY(el.getBoundingClientRect().top + window.scrollY - HEADER);
-  else scrollToY(0);
+  const until = performance.now() + (id ? 4500 : 1400);
+  let found = 0;
+  let raf = 0;
+  const stop = () => {
+    cancelAnimationFrame(raf);
+    for (const ev of ["wheel", "touchstart", "keydown", "pointerdown"]) window.removeEventListener(ev, stop, true);
+    if (stopSettle === stop) stopSettle = null;
+  };
+  for (const ev of ["wheel", "touchstart", "keydown", "pointerdown"]) window.addEventListener(ev, stop, { capture: true, passive: true });
+  stopSettle = stop;
+  const tick = () => {
+    const el = id ? document.getElementById(decodeURIComponent(location.hash.slice(1)) || id) : null;
+    let y: number | null = id ? null : 0;
+    if (el) {
+      if (!found) found = performance.now();
+      y = yOf(el);
+    }
+    if (y !== null && Math.abs(window.scrollY - y) > 2) scrollToY(y);
+    const end = id && found ? Math.min(until, found + 1600) : until;
+    if (performance.now() < end) raf = requestAnimationFrame(tick);
+    else stop();
+  };
+  tick();
 }
 
 /**
@@ -86,9 +118,7 @@ function ScrollManager() {
       };
     }
     placeNewPage();
-    requestAnimationFrame(placeNewPage);
-    const id = window.setTimeout(() => location.hash && placeNewPage(), 400);
-    return () => window.clearTimeout(id);
+    return () => stopSettle?.();
   }, [key]);
 
   return null;

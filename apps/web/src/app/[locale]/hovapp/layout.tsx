@@ -1,5 +1,6 @@
 import { NoticeProvider } from "@/components/ui/Notices";
 import { ScrollHints } from "@/components/layout/ScrollHints";
+import { MotionRoot } from "@/components/motion/MotionRoot";
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -61,6 +62,8 @@ export default async function HovAppLayout({ children, params }: { children: Rea
         <AppShell config={{ skins: settings.hovApp.skins, skin: settings.hovApp.skin, skinPicker: settings.hovApp.skinPicker, curtain: settings.hovApp.curtain, curtainTone: settings.hovApp.curtainTone, curtainEvery: settings.hovApp.curtainEvery, logo: settings.hovApp.logo, homeBanner: settings.hovApp.homeBanner, brand: settings.appBrand, scanner: settings.hovApp.scanner, pick, skinRev: settings.hovApp.skinRev, access: { gates: settings.appPlans.gates, scanFree: settings.appPlans.scanFree }, areas: settings.appAreas, promo: settings.appPromo }} fontClass={appFontClass}><div data-shop={settings.shopEnabled ? "on" : "off"} className="contents"><TestNotices cfg={settings.legal} locale={locale} only="app" closeLabel={(await getTranslations("Legal"))("test.close")} />{children}</div></AppShell>
         <CookieBanner cfg={settings.legal} locale={locale} />
         <ScrollHints />
+        {/* Scroll reveals ([data-reveal]) work in the app too: without it, content shared with the site stayed invisible. */}
+        <MotionRoot viewLabel="" cursor={false} />
         </NoticeProvider>
       </OracleProvider>
     </SiteUiProvider>

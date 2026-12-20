@@ -5,7 +5,7 @@
  * and the Matrix of the date when it is a date. Texts: messages › NumberSearch, Angel; energies from Admin › Oracle.
  */
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { CardImage } from "@/components/matrix/CardImage";
 import { useOracle } from "@/components/matrix/OracleProvider";
@@ -33,7 +33,8 @@ export function NumberSearch({ energies, start = "" }: { energies: Record<number
   const l = pickLang(useLocale());
   const { arcanum, meaning } = useOracle();
   const [q, setQ] = useState(start);
-  const [shown, setShown] = useState(start || "1984");
+  const [shown, setShown] = useState(start);
+  const res = useRef<HTMLDivElement>(null);
   const r = useMemo(() => {
     const digits = shown.replace(/\D/g, "");
     if (!digits) return null;
@@ -43,7 +44,12 @@ export function NumberSearch({ energies, start = "" }: { energies: Record<number
     const freq = Object.entries(digits.split("").reduce<Record<string, number>>((a, d) => ({ ...a, [d]: (a[d] ?? 0) + 1 }), {})).sort((a, b) => b[1] - a[1]);
     return { digits, total, arc, root, freq, date: asDate(shown), angel: KNOWN.includes(digits) ? digits : null };
   }, [shown]);
-  const go = (v: string) => { const x = v.trim().slice(0, 40); if (/\d/.test(x)) setShown(x); };
+  const go = (v: string) => {
+    const x = v.trim().slice(0, 40);
+    if (!/\d/.test(x)) return;
+    setShown(x);
+    setTimeout(() => res.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+  };
   const EX = ["7", "333", "1111", "24.11.1984", "2027", "42"];
   return (
     <div className="mx-auto max-w-4xl">
@@ -54,15 +60,29 @@ export function NumberSearch({ energies, start = "" }: { energies: Record<number
       <div className="hov-scroll-x mt-4 flex gap-2 pb-1">
         {EX.map((x) => <button key={x} type="button" onClick={() => { setQ(x); go(x); }} className="h-10 shrink-0 rounded-full border border-hairline px-4 font-mono text-sm hover:border-gold">{x}</button>)}
       </div>
+      {!r && (
+        <div className="mt-10 flex flex-col items-center gap-4 rounded-2xl border border-dashed border-hairline px-6 py-12 text-center">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/50 text-gold"><Icon name="search" className="h-6 w-6" /></span>
+          <p className="font-display text-2xl leading-tight">{t("emptyTitle")}</p>
+          <p className="max-w-md text-sm leading-relaxed text-muted">{t("emptyText")}</p>
+        </div>
+      )}
       {r && (
-        <div className="mt-10 grid gap-6 md:grid-cols-[220px_1fr]" aria-live="polite">
-          <Link href={`/matrix/energy/${r.arc}`} className="group mx-auto block w-full max-w-[220px]">
-            <div className="relative aspect-[2/3] overflow-hidden rounded-lg shadow-[0_24px_50px_-26px_rgba(0,0,0,.6)] transition group-hover:-translate-y-1">
-              <CardImage src={arcanum(r.arc).image} alt={arcanum(r.arc).name[l]} sizes="220px" />
+        <div ref={res} className="mt-10 grid scroll-mt-28 gap-6 md:grid-cols-[220px_1fr]" aria-live="polite">
+          <div className="grid grid-cols-[110px_1fr] items-center gap-5 md:block">
+            <Link href={`/matrix/energy/${r.arc}`} className="group block w-full md:max-w-[220px]">
+              <div className="relative aspect-[2/3] overflow-hidden rounded-lg shadow-[0_24px_50px_-26px_rgba(0,0,0,.6)] transition group-hover:-translate-y-1">
+                <CardImage src={arcanum(r.arc).image} alt={arcanum(r.arc).name[l]} sizes="220px" />
+              </div>
+            </Link>
+            <div className="min-w-0 md:mt-3 md:text-center">
+              <p className="text-[10px] tracking-[0.22em] text-gold uppercase">{t("cardOf", { n: shown })}</p>
+              <p className="mt-1 font-display text-2xl leading-tight md:text-xl">{arcanum(r.arc).name[l]}</p>
+              <p className="mt-1 text-[11px] tracking-[0.18em] text-muted uppercase">{t("energy")} {r.arc}</p>
+              <p className="mt-2 text-xs leading-relaxed text-muted">{t("cardWhy")}</p>
+              <Link href="/matrix" className="mt-2 inline-flex min-h-9 items-center gap-1.5 text-[10px] tracking-[0.18em] uppercase underline-offset-4 hover:text-gold hover:underline">{t("yourCard")} <Icon name="arrow" className="h-3.5 w-3.5" /></Link>
             </div>
-            <p className="mt-3 text-center text-[11px] tracking-[0.22em] text-gold uppercase">{t("energy")} {r.arc}</p>
-            <p className="text-center font-display text-xl">{arcanum(r.arc).name[l]}</p>
-          </Link>
+          </div>
           <div className="min-w-0 space-y-4">
             <p className="font-display text-5xl break-all">{shown}</p>
             <p className="text-sm text-muted">{t("sum", { s: r.total, a: r.arc, r: r.root })}</p>

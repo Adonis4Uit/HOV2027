@@ -12,14 +12,14 @@ import { usePathname } from "@/i18n/navigation";
  */
 const GRABBED = new WeakSet<HTMLElement>();
 
-type Opts = { fades?: boolean; peek?: boolean; swipe?: boolean; arrows?: boolean };
+type Opts = { fades?: boolean; peek?: boolean; swipe?: boolean; arrows?: boolean; cue?: boolean };
 /** Site and HOV APP: the switches come from Admin › Features (group «Site»). */
 export function ScrollHints() {
-  const o = { fades: useFeature("scrollFades"), peek: useFeature("scrollPeek"), swipe: useFeature("scrollSwipe"), arrows: useFeature("scrollArrows") };
+  const o = { fades: useFeature("scrollFades"), peek: useFeature("scrollPeek"), swipe: useFeature("scrollSwipe"), arrows: useFeature("scrollArrows"), cue: useFeature("scrollCue") };
   return <ScrollHintsCore {...o} />;
 }
 /** Admin (no site context): everything on. */
-export function ScrollHintsCore({ fades = true, peek = true, swipe = true, arrows = true }: Opts) {
+export function ScrollHintsCore({ fades = true, peek = true, swipe = true, arrows = true, cue = false }: Opts) {
   const path = usePathname();
   useEffect(() => {
     document.documentElement.toggleAttribute("data-hfade-off", !fades);
@@ -46,8 +46,9 @@ export function ScrollHintsCore({ fades = true, peek = true, swipe = true, arrow
           if (reduce || !peek) continue;
           // The peek: a little slide to the right, then back.
           setTimeout(() => {
-            el.scrollTo({ left: Math.min(72, el.scrollWidth - el.clientWidth), behavior: "smooth" });
-            setTimeout(() => el.scrollTo({ left: 0, behavior: "smooth" }), 650);
+            const far = Math.min(coarse ? 110 : 72, el.scrollWidth - el.clientWidth);
+            el.scrollTo({ left: far, behavior: "smooth" });
+            setTimeout(() => el.scrollLeft < far + 4 && el.scrollTo({ left: 0, behavior: "smooth" }), 700);
           }, 350);
         }
       },
@@ -142,6 +143,7 @@ export function ScrollHintsCore({ fades = true, peek = true, swipe = true, arrow
     <>
       {arrows && <StripArrows path={path} />}
       {swipe && <SwipeTag path={path} />}
+      {cue && <EdgeCues path={path} />}
     </>
   );
 }
@@ -235,6 +237,54 @@ function StripArrows({ path }: { path: string }) {
     <>
       {btn(-1)}
       {btn(1)}
+    </>
+  );
+}
+
+/**
+ * Phones: a small round arrow that pulses at the right edge of every strip on screen until the strip
+ * reaches its end, so it is always clear that more is hidden. Tapping it scrolls the strip.
+ */
+function EdgeCues({ path }: { path: string }) {
+  const [list, setList] = useState<{ el: HTMLElement; top: number; right: number }[]>([]);
+  useEffect(() => {
+    if (!matchMedia("(pointer: coarse)").matches) return;
+    let raf = 0;
+    const calc = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      const out: { el: HTMLElement; top: number; right: number }[] = [];
+      document.querySelectorAll<HTMLElement>("[data-hscroll]:not([data-at-end])").forEach((el) => {
+        if (out.length >= 6 || el.closest("[data-no-cue],[data-no-hint],[role=dialog][aria-hidden=true]")) return;
+        if (el.clientHeight < 36 || el.scrollWidth <= el.clientWidth + 8) return;
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 60 || r.top > vh - 60 || r.width < 120) return;
+        out.push({ el, top: r.top + r.height / 2 - 14, right: Math.max(6, window.innerWidth - r.right + 6) });
+      });
+      setList(out);
+    };
+    const q = () => { if (!raf) raf = requestAnimationFrame(calc); };
+    const t = window.setInterval(q, 1200);
+    q();
+    window.addEventListener("scroll", q, { passive: true, capture: true });
+    window.addEventListener("resize", q);
+    return () => { window.clearInterval(t); cancelAnimationFrame(raf); window.removeEventListener("scroll", q, { capture: true }); window.removeEventListener("resize", q); };
+  }, [path]);
+  return (
+    <>
+      {list.map((c, i) => (
+        <button
+          key={i}
+          type="button"
+          aria-hidden
+          tabIndex={-1}
+          onClick={() => c.el.scrollBy({ left: c.el.clientWidth * 0.7, behavior: "smooth" })}
+          className="hov-edge-cue fixed z-[45] flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-black/55 text-white shadow-[0_6px_18px_-6px_rgba(0,0,0,.6)] backdrop-blur"
+          style={{ top: c.top, right: c.right }}
+        >
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+      ))}
     </>
   );
 }

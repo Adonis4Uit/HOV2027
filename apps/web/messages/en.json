@@ -7259,7 +7259,8 @@
       "bb": "Our AI writes only from your numbers, inventing nothing.",
       "c": "You keep it",
       "cb": "The report stays in your account and comes by e-mail, ready for PDF."
-    }
+    },
+    "notFound": "I can't see this report. Check that you are signed in with the same account, or try again."
   },
   "Energy": {
     "metaTitle": "Energy {n} in the Destiny Matrix: meaning",
@@ -7304,7 +7305,12 @@
     "digits": "Digits",
     "isDate": "This is a date",
     "isDateText": "The whole Destiny Matrix can be computed from this date.",
-    "matrix": "Matrix of this date"
+    "matrix": "Matrix of this date",
+    "cardOf": "The card of {n}",
+    "cardWhy": "Every number reduces to one energy from 1 to 22, one card of the Venus Tarot. It is not your personal card: it is the card of the number you typed.",
+    "emptyTitle": "Type the number that keeps following you",
+    "emptyText": "A time, a date, a house number, a price: you see its card (energy 1–22), its root number and what each digit means.",
+    "yourCard": "Your personal card is in the Destiny Matrix"
   },
   "Calculators": {
     "metaTitle": "All calculators: matrix, numerology, numbers",

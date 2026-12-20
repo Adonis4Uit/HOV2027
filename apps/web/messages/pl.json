@@ -7259,7 +7259,8 @@
       "bb": "Nasza AI pisze tekst tylko z twoich liczb, bez wymyślania.",
       "c": "Zapisujesz",
       "cb": "Raport zostaje na twoim koncie i przychodzi e-mailem, gotowy do PDF."
-    }
+    },
+    "notFound": "Nie widzę tego raportu. Sprawdź, czy jesteś zalogowana na tym samym koncie, albo spróbuj ponownie."
   },
   "Energy": {
     "metaTitle": "Energia {n} w Matrycy Przeznaczenia: znaczenie",
@@ -7304,7 +7305,12 @@
     "digits": "Cyfry",
     "isDate": "To jest data",
     "isDateText": "Z tej daty można obliczyć całą matrycę przeznaczenia.",
-    "matrix": "Matryca tej daty"
+    "matrix": "Matryca tej daty",
+    "cardOf": "Karta liczby {n}",
+    "cardWhy": "Każda liczba sprowadza się do jednej energii od 1 do 22, czyli jednej karty Tarota Wenus. To nie jest Twoja osobista karta: to karta liczby, którą wpisałaś.",
+    "emptyTitle": "Wpisz liczbę, która za Tobą chodzi",
+    "emptyText": "Godzina, data, numer domu, cena: zobaczysz jej kartę (energię 1–22), liczbę korzenia i znaczenie każdej cyfry.",
+    "yourCard": "Twoja osobista karta jest w Matrycy Przeznaczenia"
   },
   "Calculators": {
     "metaTitle": "Wszystkie kalkulatory: matryca, numerologia, liczby",

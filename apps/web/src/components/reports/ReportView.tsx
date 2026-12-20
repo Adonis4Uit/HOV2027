@@ -31,7 +31,18 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true }:
   const [o, setO] = useState<GenOrder | null>(initial);
   const [copied, setCopied] = useState(false);
   const started = useRef(false);
-  const load = useCallback(async () => setO(await genGet(id)), [id]);
+  const [missing, setMissing] = useState(false);
+  const load = useCallback(async () => {
+    let r = await genGet(id).catch(() => null);
+    // Just after the app opens the session may still be on its way: one more try before saying it is missing.
+    if (!r) r = await new Promise<GenOrder | null>((ok) => window.setTimeout(() => void genGet(id).catch(() => null).then(ok), 1500));
+    if (r) setO(r);
+    else setMissing(true);
+  }, [id]);
+  // Opened without the row (HOV APP): read it here, then follow the writing below.
+  useEffect(() => {
+    if (!initial) void load();
+  }, [initial, load]);
 
   useEffect(() => {
     if (!o) return;
@@ -48,7 +59,21 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true }:
   const ink = app ? "text-[color:var(--app-ink)]" : "text-ink";
   const mute = app ? "text-[color:var(--app-ink)]/60" : "text-muted";
   const btn = app ? "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/15 px-4 text-[11px] tracking-[0.16em] uppercase" : "inline-flex min-h-11 items-center justify-center gap-2 border border-hairline px-4 text-[11px] tracking-[0.18em] uppercase hover:border-ink";
-  if (!o) return <p className={mute}>…</p>;
+  if (!o && missing)
+    return (
+      <div className={cn("rounded-2xl border p-6 text-sm", app ? "border-white/10 text-[color:var(--app-ink)]/80" : "border-hairline text-muted")}>
+        <p>{t("notFound")}</p>
+        <button type="button" className={cn(btn, "mt-4")} onClick={() => { setMissing(false); void load(); }}><Icon name="arrow" className="h-4 w-4" />{t("retry")}</button>
+      </div>
+    );
+  if (!o)
+    return (
+      <div className="space-y-4" aria-busy>
+        <div className={cn("h-40 animate-pulse rounded-2xl", app ? "bg-white/5" : "bg-ink/5")} />
+        <div className={cn("h-4 w-2/3 animate-pulse rounded", app ? "bg-white/5" : "bg-ink/5")} />
+        <div className={cn("h-4 w-1/2 animate-pulse rounded", app ? "bg-white/5" : "bg-ink/5")} />
+      </div>
+    );
   const name = String(o.gift?.to || "");
   return (
     <article className="space-y-6">

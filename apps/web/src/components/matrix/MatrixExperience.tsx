@@ -116,7 +116,7 @@ export function MatrixExperience({ unlockAll = false }: { /** HOV app: Premium o
                 <div className="mt-8 border border-gold/50 bg-gold/5 p-6">
                   <p className="flex items-center gap-2 text-[10px] tracking-[0.24em] text-gold uppercase"><Icon name="lock" className="h-3.5 w-3.5" /> {t("lockedKicker")}</p>
                   <p className="mt-3 font-display text-xl leading-snug">{t("lockedTitle")}</p>
-                  <Link href="/readings?kind=matrix" className="mt-5 inline-flex h-11 items-center gap-3 bg-ink px-6 text-[11px] tracking-[0.24em] text-bg uppercase hover:bg-plum">{t("unlock")} <Icon name="arrow" className="h-4 w-4" /></Link>
+                  <Link href="/readings?kind=matrix#reading-matrix" className="mt-5 inline-flex h-11 items-center gap-3 bg-ink px-6 text-[11px] tracking-[0.24em] text-bg uppercase hover:bg-plum">{t("unlock")} <Icon name="arrow" className="h-4 w-4" /></Link>
                 </div>
               ) : (
                 <>

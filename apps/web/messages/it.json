@@ -7259,7 +7259,8 @@
       "bb": "La nostra IA scrive solo dai tuoi numeri, senza inventare.",
       "c": "Lo conservi",
       "cb": "Il report resta nel tuo account e arriva per e-mail, pronto per il PDF."
-    }
+    },
+    "notFound": "Non vedo questo report. Controlla di aver fatto l'accesso con lo stesso account, oppure riprova."
   },
   "Energy": {
     "metaTitle": "Energia {n} nella Matrice del Destino: significato",
@@ -7304,7 +7305,12 @@
     "digits": "Cifre",
     "isDate": "Questa è una data",
     "isDateText": "Da questa data si può calcolare tutta la Matrice del destino.",
-    "matrix": "Matrice di questa data"
+    "matrix": "Matrice di questa data",
+    "cardOf": "La carta del numero {n}",
+    "cardWhy": "Ogni numero si riduce a un'energia da 1 a 22, cioè una carta del Tarocco di Venere. Non è la tua carta personale: è la carta del numero che hai scritto.",
+    "emptyTitle": "Scrivi il numero che ti segue",
+    "emptyText": "Un'ora, una data, un numero civico, un prezzo: vedi la sua carta (energia 1–22), il numero radice e il significato di ogni cifra.",
+    "yourCard": "La tua carta personale è nella Matrice del Destino"
   },
   "Calculators": {
     "metaTitle": "Tutti i calcolatori: matrice, numerologia, numeri",

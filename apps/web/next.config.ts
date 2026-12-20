@@ -12,6 +12,10 @@ const config: NextConfig = {
   transpilePackages: ["@hov/ui", "@hov/api-client"],
   // Shared hosts (Hostinger) block loopback TCP between Turbopack and its PostCSS workers.
   experimental: { turbopackPluginRuntimeStrategy: "workerThreads" },
+  // Browsers that once saw the site always go straight to https (no http step that some show as «not secure»).
+  async headers() {
+    return [{ source: "/:path*", headers: [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }] }];
+  },
   images: {
     // WebP only: AVIF takes many times longer to encode on a shared server, so first views waited on it.
     formats: ["image/webp"],

@@ -96,7 +96,7 @@ export default async function ThreadPage({ params }: { params: Promise<{ locale:
             <p className="mt-1 text-[10px] tracking-[0.24em] text-muted uppercase group-hover:text-gold">Shop →</p>
           </Link>
         )}
-        <Link href={oracleRoom ? "/readings?kind=complete" : "/readings"} className="group relative block overflow-hidden bg-[#0C0B0D] p-6 text-[#EDE6DA]">
+        <Link href={oracleRoom ? "/readings?kind=complete#reading-complete" : "/readings"} className="group relative block overflow-hidden bg-[#0C0B0D] p-6 text-[#EDE6DA]">
           <span aria-hidden className="absolute -right-12 -bottom-12 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(201,164,106,.35),transparent_65%)] transition-transform duration-700 group-hover:scale-125" />
           <p className="relative text-[10px] tracking-[0.28em] text-[#C9A46A] uppercase">{tr("kicker")}</p>
           <p className="relative mt-3 font-display text-2xl leading-tight">{tr("title1")} <em className="text-[#C9A46A]">{tr("title2")}</em></p>

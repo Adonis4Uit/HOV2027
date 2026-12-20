@@ -63,7 +63,7 @@ export function MatrixChapters({ date, m, unlockAll, onSelect }: { date: string;
                       <p className="font-display text-2xl leading-tight">{t("chapters.lockedTitle")}</p>
                       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{t("chapters.lockedText")}</p>
                       <div className="mt-5 flex flex-wrap gap-3">
-                        <Link href="/readings?kind=matrix" className="inline-flex h-11 items-center gap-2 bg-ink px-6 text-[11px] tracking-[0.22em] text-bg uppercase hover:bg-plum">{t("chapters.reading")} <Icon name="arrow" className="h-3.5 w-3.5" /></Link>
+                        <Link href="/readings?kind=matrix#reading-matrix" className="inline-flex h-11 items-center gap-2 bg-ink px-6 text-[11px] tracking-[0.22em] text-bg uppercase hover:bg-plum">{t("chapters.reading")} <Icon name="arrow" className="h-3.5 w-3.5" /></Link>
                         <Link href="/hovapp/oracle" className="inline-flex h-11 items-center gap-2 border border-ink px-6 text-[11px] tracking-[0.22em] uppercase hover:bg-ink hover:text-bg">{t("chapters.app")}</Link>
                       </div>
                     </div>

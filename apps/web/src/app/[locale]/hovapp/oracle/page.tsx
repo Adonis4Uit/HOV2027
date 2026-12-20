@@ -19,7 +19,7 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
   const [pro, angel] = await Promise.all([sectionOn("matrixPro"), sectionOn("angelHours")]);
   const parts = ["tarot", "yesno", "matrix", ...(pro ? ["pro"] : []), "numbers", ...(angel ? ["angel"] : [])] as ("tarot" | "yesno" | "matrix" | "pro" | "numbers" | "angel")[];
   return (
-    <div className="space-y-10">
+    <div className="space-y-12 [&>section+section]:relative [&>section+section]:border-t [&>section+section]:border-white/10 [&>section+section]:pt-12 [&>section+section]:before:absolute [&>section+section]:before:-top-[5px] [&>section+section]:before:left-1/2 [&>section+section]:before:h-2.5 [&>section+section]:before:w-2.5 [&>section+section]:before:-translate-x-1/2 [&>section+section]:before:rotate-45 [&>section+section]:before:border [&>section+section]:before:border-[color:var(--app-gold)]/60 [&>section+section]:before:bg-[color:var(--app-bg)] [&>section+section]:before:content-['']">
       <header className="text-center">
         <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
         <h1 className="mt-2 font-display text-[clamp(2.4rem,8vw,3.6rem)] leading-[0.95]">{t("title")}</h1>

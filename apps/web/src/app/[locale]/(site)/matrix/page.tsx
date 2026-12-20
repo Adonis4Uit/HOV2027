@@ -110,7 +110,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
             ))}
           </div>
           <div className="mt-12 flex flex-wrap items-center gap-6" data-reveal="rise">
-            <Link href="/readings?kind=matrix" className={heroBtn}>{t("linesCta")}</Link>
+            <Link href="/readings?kind=matrix#reading-matrix" className={heroBtn}>{t("linesCta")}</Link>
             <p className="max-w-md text-sm text-[#EDE6DA]/55">{t("linesNote")}</p>
           </div>
         </div>

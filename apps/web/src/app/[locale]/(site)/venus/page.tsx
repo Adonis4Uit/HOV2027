@@ -1,6 +1,6 @@
 import { LabStrip } from "@/components/lab/LabStrip";
 import { VenusQuizTeaser } from "@/components/quiz/VenusQuizTeaser";
-import { sectionOn } from "@/lib/settings";
+import { getSettings, sectionOn } from "@/lib/settings";
 import { notFound } from "next/navigation";
 import { ELEMENT_OF, SIGNS } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
@@ -38,6 +38,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
   const { signs, signsIn } = await signNames();
   const [imgsV, uiV] = await Promise.all([getSiteImages(), getUiMedia()]);
   const vn = venusNow();
+  const grid = (await getSettings()).features.venusSignGrid !== false;
   return (
     <>
       <header className="relative isolate overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
@@ -76,13 +77,13 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
         </div>
         {/* Twelve signs as a quick rail, drifting slowly; each opens its chapter. */}
         <nav className="relative border-t border-white/10" aria-label={t("kicker")}>
-          <div className="hov-noscrollbar mx-auto flex max-w-[1440px] gap-2 overflow-x-auto px-6 py-5 md:justify-between" data-lenis-prevent>
+          <div className={grid ? "mx-auto grid max-w-[1440px] grid-cols-4 gap-x-1 gap-y-4 px-4 py-6 sm:grid-cols-6 md:flex md:justify-between md:px-6 md:py-5" : "hov-noscrollbar mx-auto flex max-w-[1440px] gap-2 overflow-x-auto px-6 py-5 md:justify-between"} data-lenis-prevent>
             {SIGNS.map((s, i) => (
-              <Link key={s} href={`/venus/${s}`} className="group flex shrink-0 flex-col items-center gap-2 px-2 text-[#EDE6DA]/70 transition hover:text-[#C9A46A]" style={{ ["--r" as string]: "0deg", animationDelay: `${i * 0.4}s` }}>
+              <Link key={s} href={`/venus/${s}`} className="group flex min-w-0 shrink-0 flex-col items-center gap-2 px-1 text-[#EDE6DA]/70 md:px-2 transition hover:text-[#C9A46A]" style={{ ["--r" as string]: "0deg", animationDelay: `${i * 0.4}s` }}>
                 <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 transition duration-500 group-hover:scale-110 group-hover:border-[#C9A46A]/60 group-hover:bg-[#C9A46A]/10">
                   <SignGlyph sign={s} large className="h-7 w-7 text-[#C9A46A]" />
                 </span>
-                <span className="font-mono text-[9px] tracking-[0.2em] uppercase">{signs[s]}</span>
+                <span className="max-w-full truncate font-mono text-[9px] tracking-[0.16em] uppercase">{signs[s]}</span>
               </Link>
             ))}
           </div>

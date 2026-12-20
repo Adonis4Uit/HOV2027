@@ -8,7 +8,7 @@ import { usePathname } from "@/i18n/navigation";
  * custom cursor (links grow it; [data-cursor="view"] shows a label). Reduced motion and
  * touch screens get the plain site.
  */
-export function MotionRoot({ viewLabel }: { viewLabel: string }) {
+export function MotionRoot({ viewLabel, cursor: withCursor = true }: { viewLabel: string; cursor?: boolean }) {
   const pathname = usePathname();
   const cursor = useRef<HTMLDivElement>(null);
   const [fine, setFine] = useState(false);
@@ -96,7 +96,7 @@ export function MotionRoot({ viewLabel }: { viewLabel: string }) {
 
   // Cursor and magnetic buttons: fine pointers only.
   useEffect(() => {
-    const ok = matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ok = withCursor && matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
     setFine(ok);
     if (!ok) return;
     document.documentElement.classList.add("hov-cursor-on");
@@ -141,7 +141,7 @@ export function MotionRoot({ viewLabel }: { viewLabel: string }) {
       cancelAnimationFrame(raf);
       document.documentElement.classList.remove("hov-cursor-on");
     };
-  }, [viewLabel]);
+  }, [viewLabel, withCursor]);
 
   if (!fine) return null;
   return (

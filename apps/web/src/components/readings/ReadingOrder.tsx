@@ -323,6 +323,7 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
         {READING_KINDS.map((k) => (
           <div
             key={k}
+            id={`reading-${k}`}
             role="button"
             tabIndex={0}
             aria-pressed={kind === k}
@@ -331,7 +332,7 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
               if (window.innerWidth < 1024) requestAnimationFrame(() => toTop(panel.current));
             }}
             onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setKind(k))}
-            className={cn("group relative flex cursor-pointer flex-col border p-6 text-left transition-all duration-500", kind === k ? "border-gold bg-gold/5" : "border-hairline hover:-translate-y-0.5 hover:border-ink", k === "complete" && "sm:col-span-2")}
+            className={cn("group relative flex scroll-mt-28 cursor-pointer flex-col border p-6 text-left transition-all duration-500", kind === k ? "border-gold bg-gold/5" : "border-hairline hover:-translate-y-0.5 hover:border-ink", k === "complete" && "sm:col-span-2")}
           >
             {k === "complete" && <span className="absolute -top-3 left-6 z-10 bg-gold px-3 py-1 text-[9px] font-semibold tracking-[0.24em] text-ink uppercase">{t("best")}</span>}
             {media?.[`kind.${k}`] && (

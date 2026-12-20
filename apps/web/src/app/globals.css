@@ -216,6 +216,9 @@ html[data-hfade-off] [data-hscroll] { -webkit-mask-image: none !important; mask-
 .hov-scroll-x { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-padding-inline: 12px; }
 .hov-scroll-x::-webkit-scrollbar { display: none; }
 @keyframes hov-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+@keyframes hov-edge-cue { 0%, 100% { transform: translateX(0); opacity: .9; } 50% { transform: translateX(5px); opacity: 1; } }
+.hov-edge-cue { animation: hov-fade-in .3s both, hov-edge-cue 1.4s ease-in-out .3s infinite; }
+@media (prefers-reduced-motion: reduce) { .hov-edge-cue { animation: none; } }
 @keyframes hov-sheet-up { from { transform: translateY(100%); } }
 /* Floating dock: above the phone bottom bar when there is one. */
 .hov-dock { bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
