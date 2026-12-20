@@ -7,7 +7,6 @@
 - 8 — una pagina per ognuna delle 78 carte (oggi ci sono i 22 arcani maggiori).
 - 9 — oroscopo mensile per segno.
 - 11 — carta SOS + piano di 30 giorni nell'app.
-- 13 — raccolta email sul report gratuito «prima lettera».
 - 18 — anno dell'amore nella matrice.
 - 20 — tema natale con le case.
 - 22 — sinastria (compatibilità tra due temi).
@@ -24,7 +23,7 @@
 
 ## Fatte
 - 32 diario dei tarocchi · 33 croce celtica · 38 calendario delle eclissi · 39 persone salvate (passaporti, già esistenti)
-  · 41 statistiche delle vendite dei report · 49 «spiegamelo semplice» nei report · 50 profilo in PDF.
+  · 41 statistiche delle vendite dei report · 49 «spiegamelo semplice» nei report · 50 profilo in PDF · 13 iscrizione alle Lettere da Venere sotto i report gratuiti.
 
 ## Da approvare (proposte del 20/12)
 

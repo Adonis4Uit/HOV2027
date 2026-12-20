@@ -1860,3 +1860,10 @@ Realigned from sessions 30–31. Checked: `hov_import_queue` rows 100–153 all 
   range sliders untouched). New number fields: always `NumInput`. Generators › product: `CopyBar` «Copy to every other
   report» / «Copy to…» for the models and for the writing rules (then Save). `gen_order` daily limit `perDay` now counts
   only the same product (migration gen_order_limit_per_product). Typecheck 97109f7 = exit 0.
+- 19:35 → : reports got the new banner `gen/report/banner-v2.png` (centred empty space), no order number on the cover,
+  middle chart (`lib/report-chart.ts`: matrix octagram / Pythagorean square / zodiac wheel as SVG; page via
+  `ReportChart`, PDF via `svgJpeg` as `![](chart:mid)` before the middle title), closing banner (`ReportClosing`, PDF
+  option `closing`), «chart» switch in Preview and edit. «Explain it simply» under each section (`hov-gen` op
+  `explain`, only text of the own report, 14/day/report, free→sub models, events step `explain`; deployed d5f79a3).
+  Free reports end with the Letters from Venus sign-up (idea 13). Living lists created: `docs/it/LISTA-LAVORI.md`,
+  `docs/it/IDEE.md`, `docs/it/RIPRESA.md` (CLAUDE.md rule 15). Typecheck d5f79a3 = exit 0.

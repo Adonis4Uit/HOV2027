@@ -15,6 +15,7 @@ import { downloadPdf, downloadText } from "@/lib/pdf/download";
 import { jpegBytes, reportVisuals } from "@/lib/report-visuals";
 import { svgJpeg } from "@/lib/report-chart";
 import { ReportChart, ReportClosing, ReportHero } from "./ReportHero";
+import { NewsletterForm } from "@/components/layout/NewsletterForm";
 
 /** Where the middle picture goes: before the title in the middle of the report (or the middle paragraph). */
 export function middleIndex(blocks: string[]): number {
@@ -194,6 +195,14 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
             <>
               <ReportBody text={o.body} app={app} middle={v.chart ? <ReportChart svg={v.chart.svg} caption={v.chart.caption} /> : undefined} explain={(part) => genExplain(o.id, part)} explainL={{ btn: t("explain"), busy: t("explainBusy"), fail: t("explainFail"), limit: t("explainLimit"), close: t("explainClose") }} />
               {v.banner && <ReportClosing banner={banner ?? null} />}
+              {o.method === "free" && !app && (
+                <div className="mt-8 rounded-2xl border border-gold/40 p-6 text-center">
+                  <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("leadKicker")}</p>
+                  <p className="mt-2 font-display text-2xl">{t("leadTitle")}</p>
+                  <p className="mx-auto mt-2 max-w-md text-sm text-muted">{t("leadText")}</p>
+                  <div className="mx-auto mt-4 max-w-md"><NewsletterForm /></div>
+                </div>
+              )}
             </>
           ); })()}
           <Review id={o.id} app={app} />

@@ -7298,7 +7298,10 @@
     "explainBusy": "Lo stiamo dicendo in modo semplice…",
     "explainFail": "Non è riuscito adesso. Riprova tra poco.",
     "explainLimit": "Per oggi le spiegazioni di questo report sono finite. Torna domani.",
-    "explainClose": "Chiudi"
+    "explainClose": "Chiudi",
+    "leadKicker": "Lettere da Venere",
+    "leadTitle": "Ti è piaciuto questo report?",
+    "leadText": "Iscriviti: a ogni transito di Venere ti mandiamo una breve lettera con lo stile per le settimane in arrivo e sconti sui report."
   },
   "Energy": {
     "metaTitle": "Energia {n} nella Matrice del Destino: significato",

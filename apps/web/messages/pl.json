@@ -7298,7 +7298,10 @@
     "explainBusy": "Piszemy prościej…",
     "explainFail": "Nie udało się teraz. Spróbuj za chwilę.",
     "explainLimit": "Na dziś to już wszystkie wyjaśnienia dla tego raportu. Wróć jutro.",
-    "explainClose": "Zamknij"
+    "explainClose": "Zamknij",
+    "leadKicker": "Lettere da Venere",
+    "leadTitle": "Spodobał Ci się ten raport?",
+    "leadText": "Zapisz się: przy każdym tranzycie Wenus wyślemy Ci krótki list ze stylem na nadchodzące tygodnie i zniżkami na raporty."
   },
   "Energy": {
     "metaTitle": "Energia {n} w Matrycy Przeznaczenia: znaczenie",

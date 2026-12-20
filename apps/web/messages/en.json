@@ -7298,7 +7298,10 @@
     "explainBusy": "Putting it simply…",
     "explainFail": "It did not work right now. Try again in a moment.",
     "explainLimit": "That is all the explanations for this report today. Come back tomorrow.",
-    "explainClose": "Close"
+    "explainClose": "Close",
+    "leadKicker": "Letters from Venus",
+    "leadTitle": "Did you like this report?",
+    "leadText": "Sign up: at every Venus transit we send you a short letter with the style for the weeks ahead and discounts on reports."
   },
   "Energy": {
     "metaTitle": "Energy {n} in the Destiny Matrix: meaning",
