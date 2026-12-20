@@ -54,3 +54,13 @@ gratis, misto), per tipo di report, lingua, stile, lunghezza e cosa l'IA può sa
 è quella del sito e chi compra la può cambiare. Il testo viene ripulito (niente «#» sparsi) e controllato nella
 lingua giusta. Con l'interruttore generale dell'IA spento spariscono generatori, report e tutte le funzioni IA.
 Ogni report e lettura profonda si scarica in PDF.
+
+## Quando un report si blocca (dal 20/12/2026)
+* Uno scrittore lavora al massimo 130 secondi; se il tempo finisce, il successivo riparte un minuto dopo dal modello seguente.
+* Se tutti i modelli falliscono, l’app aspetta e riprova tutta la catena (dopo 2, 10, 30 e 60 minuti, 4 passaggi).
+* Il cliente vede «Stiamo riprovando» e riceve un’e-mail; gli admin ricevono una notifica e un’e-mail con il terminale.
+* Alla fine: i Venus Point tornano da soli; un bonifico / BLIK viene segnato «rimborso da fare» per la casa.
+* **Admin › Report AI › Problemi** (anche Generatori › Problemi e AI Venus Studio): terminale in diretta di ogni passaggio,
+  i modelli provati con le impostazioni e cosa cambiare, rielabora (anche con un solo modello), avvisa il cliente,
+  rimborsa, segna come gestito, e le regole di recupero (passaggi, attese, tempo, chi avvisare, rimborso automatico, e-mail).
+* Elenchi dei modelli: consigliati con la % di successo, «Predefinito» e «Ottimizzato», impostazioni ⚙ per ogni modello.

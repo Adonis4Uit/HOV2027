@@ -1760,3 +1760,46 @@ Realigned from sessions 30–31. Checked: `hov_import_queue` rows 100–153 all 
 - Next: Images 2.0 rest (info button in the AI library/gallery already = ImageViewer; badges on other admin pictures:
   oracle decks, pieces), effects editor «save as new» in the info sheet, phone check of admin pages, list #83
   (PDFs orders/readings/wardrobe, AI dashboard, ideas…), Site editor › Hero video → link to the new Video page.
+
+## Session 33 (2026-12-20 14:14 →) — quick fixes, PDFs, tarot, AI recovery
+- Quick fixes: `/ciaobella` title = the login one (Felici di rivederti / Welcome back / Witaj ponownie); IT sign-up «terms»:
+  the ASCII apostrophe in `l'<privacy>` is an ICU escape (the tag showed raw) → typographic ’. Grep `'<` in messages: none left.
+- Source badges on decks, tarot cards, zine covers. Site editor › Hero video links to Images and video › Video.
+- PDFs (house engine `lib/pdf/markdown-pdf.ts`): Account › Orders «Summary PDF» (`components/account/OrderPdfButton.tsx`),
+  Admin › Order: order PDF + **packing slip** (customer, address, notes); reading view «PDF» next to Print and the Venus
+  Lab «My wardrobe as PDF» via `components/ui/PagePdfButton.tsx` + `lib/pdf/dom-markdown.ts` (page section → Markdown);
+  Account overview «PDF» of the profile (sky, numbers, matrix) via `components/ui/MarkdownPdfButton.tsx` (idea 50).
+- Tarot: **Celtic cross** (`components/tarot/CelticCross.tsx`, `/tarot#celtic-cross`, messages `CelticCross`, 10 positions
+  in 3 languages, reversed cards, PDF) with a **tarot diary** (last 30 spreads, localStorage `hov.tarot.diary`) = ideas 32/33.
+- **Why report #5 hung for 1h38** (owner 14:23): Gemini answers 403 (key: owner must renew it in Admin › AI › Keys), OVH
+  DeepSeek «rate limit», Pollinations mistral-large-4 is a thinking model that spent its 7000 tokens thinking; the next model
+  then ran past the server limit of the background task and the worker died with the order left «generating». The page
+  only restarted it after 10 min if open. #5 finally came out (14:20) but only 1787 characters (the length check was capped at
+  1200). #4 (numerology, test) is still «generating» since 09:18.
+- **AI recovery** (reports; deep readings partly):
+  - `supabase/functions/hov-gen/index.ts` rewritten around `write()`: time budget per writer (`recovery.budget`, 130 s),
+    `chat(..., deadline)` never waits past it (also `providers.ts`), the next writer goes on from the model where the last
+    stopped (`gen_orders.chain_pos`, `cur_model`), a failed pass waits `backoff` minutes (2/10/30/60), after `rounds` (4) it
+    stops: Venus Point refunded at once (`gen_refund(p_id, true)`), money → `refund_due` for the house. Buyer: notification +
+    e-mail «retry» / «refunded» / «refund_due» / «failed»; admins (`gen_admin_targets()` or `recovery.adminEmails`):
+    notification + e-mail with the last terminal lines and the link `/admin/reports?g=problems&o=<id>`. Thinking models that
+    run out of tokens are retried once with 16000 tokens and `reasoning_effort: low`. Min length = 60 % of the asked one.
+    New ops: `sweep` (x-hov-key, cron `hov-gen-sweep` every minute, only when something is due), `notify`, `refund`,
+    `resolve`; `generate` takes `model` (staff: write again with one model). Every step → `gen_events` (the terminal).
+  - `hov-deep`: 115 s budget so the refund always runs, per-model settings, events, member + admin notifications.
+    **Deployed** (stub → commit 6c25113).
+  - Migration **`supabase/sql/2026-12-20_gen_recovery.sql`** (columns on `gen_orders`, table `gen_events`, `gen_refund`,
+    `gen_admin_targets`, `gen_set_status` with «retry», cron). **NOT APPLIED YET**: the confirmation could not be shown to
+    the owner. After it: deploy the `hov-gen` stub with the commit of this session, then the sweep restarts #4 by itself.
+  - Admin: `components/admin/GenProblems.tsx` = tab **Problems** in Generators (badge with the count), AI Venus Studio
+    section «Problems and stalls», new menu entry **Admin › AI reports** (`/admin/reports`, ACCESS `reports`, full-page
+    GenManager). Counters, filters, live terminal, models tried (settings, result, time, what to do + link), write again /
+    with one model / tell the buyer / refund / handled, deep reading failures, recovery rules editor (`ai_gen.recovery`).
+  - Report page (site + app, `ReportView`): states «retry» (next try time), final failure, refund due, refunded.
+- **Model picker** (`GenPolicyEditor.tsx`): `fixModel()` (no more `ovh:ovh:…`; also cleaned when policies are read), slots
+  «1 of 3» for single / N modes (stops at N), picker stays open to add several, **suggested models** with % succeeded,
+  average time, recently used (from `vision_calls`, 30 days), ⚙ **per-model settings** (`policy.opts`: temperature, max
+  tokens, thinking, wait; used by hov-gen and hov-deep), «Default» and «✦ Optimized» buttons on the writing rules and on the
+  product model chain (which now uses the same `ModelList`, with Test).
+- Next: apply the migration + deploy hov-gen (owner OK), owner renews the Gemini key, check #4 comes out; then list #83 rest
+  (9 monthly horoscope, 18 love year, 22 synastry, 23 transits, 38 eclipse calendar, 39 saved people…).

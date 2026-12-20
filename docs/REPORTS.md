@@ -60,3 +60,13 @@ In **Admin › Generators › AI rules**: which models (ladder, single, N models
 report type, language, style, length and what the AI may know about the buyer. The report language is the site
 language and the buyer can change it. The text is cleaned (no stray «#») and checked in the right language. With the
 AI total switch off, generators, reports and every AI feature disappear. Every report and deep reading downloads as PDF.
+
+## When a report gets stuck (from 20/12/2026)
+* A writer works at most 130 seconds; if time runs out, the next one starts a minute later from the next model.
+* If every model fails, the app waits and tries the whole chain again (after 2, 10, 30 and 60 minutes, 4 passes).
+* The buyer sees «Trying again» and gets an e-mail; the admins get a notification and an e-mail with the terminal.
+* At the end: Venus Point go back by themselves; a bank transfer / BLIK is marked «refund to do» for the house.
+* **Admin › AI reports › Problems** (also Generators › Problems and AI Venus Studio): live terminal of every step, the
+  models tried with their settings and what to change, write again (also with one model), tell the buyer, refund,
+  mark handled, and the recovery rules (passes, waits, time, who is told, automatic refund, alert e-mails).
+* Model lists: suggested models with their success %, «Default» and «Optimized», ⚙ settings for each model.
