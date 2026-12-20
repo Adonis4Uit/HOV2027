@@ -329,14 +329,17 @@ export function MyCertificates({ empty, open }: { empty: string; open: string })
 }
 
 /** EU women's sizes by bust / waist / hips (cm, the middle of each size). */
-const EU: [string, string, number, number, number][] = [["XS", "34", 80, 63, 88], ["S", "36", 84, 67, 92], ["M", "38", 88, 71, 96], ["M", "40", 92, 75, 100], ["L", "42", 97, 80, 105], ["XL", "44", 102, 85, 110], ["XL", "46", 108, 91, 116], ["XXL", "48", 114, 97, 122]];
+const EU: { letter: string; eu: string; bust: number; waist: number; hips: number }[] = [
+  { letter: "XS", eu: "34", bust: 80, waist: 63, hips: 88 }, { letter: "S", eu: "36", bust: 84, waist: 67, hips: 92 }, { letter: "M", eu: "38", bust: 88, waist: 71, hips: 96 }, { letter: "M", eu: "40", bust: 92, waist: 75, hips: 100 },
+  { letter: "L", eu: "42", bust: 97, waist: 80, hips: 105 }, { letter: "XL", eu: "44", bust: 102, waist: 85, hips: 110 }, { letter: "XL", eu: "46", bust: 108, waist: 91, hips: 116 }, { letter: "XXL", eu: "48", bust: 114, waist: 97, hips: 122 },
+];
 function sizeOf(m: Measures): { letter: string; eu: string } | null {
   const have = (["bust", "waist", "hips"] as const).filter((k) => m[k]);
   if (!have.length) return null;
-  const i = (k: "bust" | "waist" | "hips") => ({ bust: 2, waist: 3, hips: 4 })[k];
   // The size whose middle is closest; the largest of the three lines wins (a garment must close).
-  const idx = Math.max(...have.map((k) => EU.reduce((best, row, j) => (Math.abs(row[i(k)] - m[k]!) < Math.abs(EU[best]![i(k)] - m[k]!) ? j : best), 0)));
-  return { letter: EU[idx]![0], eu: EU[idx]![1] };
+  const near = (k: "bust" | "waist" | "hips") => { const v = m[k] ?? 0; let best = 0; EU.forEach((row, j) => { if (Math.abs(row[k] - v) < Math.abs(EU[best]![k] - v)) best = j; }); return best; };
+  const idx = Math.max(...have.map(near));
+  return { letter: EU[idx]!.letter, eu: EU[idx]!.eu };
 }
 
 /** Account › Profile: my personal size guide — every measure, saved with the profile, the size it gives, back to empty. */
