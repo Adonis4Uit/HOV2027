@@ -66,15 +66,15 @@ function Sw({ on, set, label }: { on: boolean; set: (v: boolean) => void; label:
   );
 }
 
-const HX = {
+export const HX = {
   it: { search: "Cerca", pick: "Scegli un modello", find: "Cerca il modello…", none: "Nessun modello trovato (serve la chiave del servizio).", loading: "Carico i modelli…", close: "Chiudi", house: "Come la casa", houseNow: "Adesso la casa usa", info: "Le regole della casa", change: "Cambia le regole della casa", useHere: "Usa quest'ordine solo per questo prodotto", empty: "vuoto", chainHint: "Poi puoi spostare (↑) o togliere (×) i modelli qui sopra in «Modelli»." },
   en: { search: "Search", pick: "Choose a model", find: "Search the model…", none: "No model found (the service needs its key).", loading: "Loading the models…", close: "Close", house: "Like the house", houseNow: "The house now uses", info: "The house rules", change: "Change the house rules", useHere: "Use this order for this product only", empty: "empty", chainHint: "Then move (↑) or remove (×) the models above in «Models»." },
   pl: { search: "Szukaj", pick: "Wybierz model", find: "Szukaj modelu…", none: "Nie znaleziono modeli (usługa potrzebuje klucza).", loading: "Wczytuję modele…", close: "Zamknij", house: "Jak w domu", houseNow: "Dom używa teraz", info: "Zasady domu", change: "Zmień zasady domu", useHere: "Użyj tej kolejności tylko dla tego produktu", empty: "puste", chainHint: "Potem przesuń (↑) lub usuń (×) modele powyżej w «Modele»." },
 } as const;
-type HXT = (typeof HX)[keyof typeof HX];
+export type HXT = (typeof HX)[keyof typeof HX];
 
 /** Pop-up to search a model among those of the chosen service. */
-function ModelPicker({ prov0, onPick, onClose, x }: { prov0: string; onPick: (m: string) => void; onClose: () => void; x: HXT }) {
+export function ModelPicker({ prov0, onPick, onClose, x }: { prov0: string; onPick: (m: string) => void; onClose: () => void; x: HXT }) {
   const [prov, setProv] = useState(prov0);
   const [opts, setOpts] = useState<string[] | null>(null);
   const [q, setQ] = useState("");

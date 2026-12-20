@@ -20,6 +20,7 @@ import { PrivateNote, PrivateToggle } from "@/components/aistudio/Vault";
 import { cn } from "@/lib/cn";
 import { groupModels } from "@/lib/ai-bill";
 import { useToast } from "./Toaster";
+import { HX, ModelPicker } from "./GenPolicyEditor";
 import { btnGhost, btnPrimary, Card, inputClass, labelClass, textareaClass } from "./ui";
 
 type Lang = "en" | "it" | "pl";
@@ -471,6 +472,8 @@ export function AiTextSettings({ initial }: { initial: AiSettings }) {
   const [pending, start] = useTransition();
   const [v, setV] = useState(initial);
   const [add, setAdd] = useState<Record<string, string>>({});
+  const [pickK, setPickK] = useState<string | null>(null);
+  const locale = useLocale();
   const [cat, setCat] = useState<{ id: string; vision?: boolean; free?: boolean }[]>([]);
   const [catP, setCatP] = useState("ovh");
   const [catBusy, setCatBusy] = useState(false);
@@ -519,7 +522,9 @@ export function AiTextSettings({ initial }: { initial: AiSettings }) {
               <div className="mt-2 flex gap-2">
                 <input list="ai-text-models" value={add[k] ?? ""} onChange={(e) => setAdd({ ...add, [k]: e.target.value })} placeholder="gemini:… / ovh:… / pollinations:…" className={cn(inputClass, "min-w-0 flex-1")} />
                 <button type="button" onClick={() => { const x = (add[k] ?? "").trim(); if (x && !v.models[k].includes(x)) setList(k, [...v.models[k], x]); setAdd({ ...add, [k]: "" }); }} className={btnGhost}>{s.add}</button>
+                <button type="button" onClick={() => setPickK(k)} className={btnGhost}>⌕ {HX[(["pl", "en", "it"].includes(locale) ? locale : "en") as keyof typeof HX].search}</button>
               </div>
+              {pickK === k && <ModelPicker prov0={(v.models[k][0] ?? "ovh").split(":")[0] || "ovh"} x={HX[(["pl", "en", "it"].includes(locale) ? locale : "en") as keyof typeof HX]} onClose={() => setPickK(null)} onPick={(m) => { if (!v.models[k].includes(m)) setList(k, [...v.models[k], m]); }} />}
             </div>
           ))}
         </div>

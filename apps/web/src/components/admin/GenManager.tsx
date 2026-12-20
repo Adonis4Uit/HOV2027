@@ -15,7 +15,8 @@ import { AI_PROVIDERS } from "@/lib/ai-settings";
 import { cn } from "@/lib/cn";
 import { GEN_DEFAULT, GEN_STATUS, gl, type GenField, type GenOrder, type GenProduct, type GenSettings, type GL } from "@/lib/gen";
 import { genChain, genStart, genTest } from "@/lib/gen-client";
-import { GenPolicyEditor } from "./GenPolicyEditor";
+import { GenPolicyEditor, HX, ModelPicker } from "./GenPolicyEditor";
+import { useLocale as useLc } from "next-intl";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useToast } from "./Toaster";
 import { btnDanger, btnGhost, btnPrimary, Card, inputClass, labelClass, textareaClass } from "./ui";
@@ -200,6 +201,9 @@ function Chain({ models, set, t }: { models: string[]; set: (m: string[]) => voi
   const [list, setList] = useState<string[]>([]);
   const [free, setFree] = useState("");
   const [ping, setPing] = useState<Record<string, string>>({});
+  const [pick, setPick] = useState(false);
+  const lc0 = useLc();
+  const x = HX[(["pl", "en", "it"].includes(lc0) ? lc0 : "en") as keyof typeof HX];
   const load = async (p: string) => { setProv(p); setList([]); const r = await aiModels(p); setList(r.ok ? (r.models ?? []) : []); };
   return (
     <div>
@@ -216,10 +220,12 @@ function Chain({ models, set, t }: { models: string[]; set: (m: string[]) => voi
           </li>
         ))}
       </ol>
-      <div className="mt-3 grid gap-2 sm:grid-cols-[180px_1fr_auto]">
+      {pick && <ModelPicker prov0={prov} x={x} onClose={() => setPick(false)} onPick={(m) => { if (!models.includes(m)) set([...models, m]); }} />}
+      <div className="mt-3 grid gap-2 sm:grid-cols-[180px_1fr_auto_auto]">
         <select className={inputClass} value={prov} onChange={(e) => void load(e.target.value)}>{AI_PROVIDERS.map((p) => <option key={p.k} value={p.k}>{p.name}</option>)}</select>
         <input className={inputClass} list="gen-models" placeholder="provider:model" value={free} onChange={(e) => setFree(e.target.value)} onFocus={() => !list.length && void load(prov)} />
         <button type="button" className={btnGhost} disabled={!free.trim()} onClick={() => { const m = free.includes(":") ? free.trim() : `${prov}:${free.trim()}`; if (!models.includes(m)) set([...models, m]); setFree(""); }}>+ {t.addModel}</button>
+        <button type="button" className={btnGhost} onClick={() => setPick(true)}>⌕ {x.search}</button>
         <datalist id="gen-models">{list.slice(0, 400).map((m) => <option key={m} value={`${prov}:${m}`} />)}</datalist>
       </div>
     </div>
@@ -315,6 +321,10 @@ function Stats({ g, t }: { g: GenSettings; t: T }) {
 }
 
 function TestRun({ k, p, t, keys, setSel }: { k: string; p: GenProduct; t: T; keys: [string, GenProduct][]; setSel: (k: string) => void }) {
+  const [pk, setPk] = useState(false);
+  const lcT = useLc();
+  const xT = HX[(["pl", "en", "it"].includes(lcT) ? lcT : "en") as keyof typeof HX];
+  const cn0 = (...a: string[]) => a.join(" ");
   const [lang, setLang] = useState<Lang>("pl");
   const [input, setInput] = useState(`{"name":"Anna","date":"1990-05-17","date2":"1988-11-02","year":"${new Date().getFullYear()}","brand":"Venus Atelier","surname":"Nowak","address":"12/4"}`);
   const [model, setModel] = useState("");
@@ -334,7 +344,7 @@ function TestRun({ k, p, t, keys, setSel }: { k: string; p: GenProduct; t: T; ke
       <div className="grid gap-4 sm:grid-cols-3">
         <label><span className={labelClass}>#</span><select className={inputClass} value={k} onChange={(e) => setSel(e.target.value)}>{keys.map(([x, y]) => <option key={x} value={x}>{gl(y.title, "en") || x}</option>)}</select></label>
         <label><span className={labelClass}>{t.lang}</span><select className={inputClass} value={lang} onChange={(e) => setLang(e.target.value as Lang)}>{LANGS.map((l) => <option key={l}>{l}</option>)}</select></label>
-        <label><span className={labelClass}>{t.only}</span><input className={inputClass} placeholder="ovh:…" value={model} onChange={(e) => setModel(e.target.value)} /></label>
+        <div><span className={labelClass}>{t.only}</span><div className="flex gap-2"><input className={cn0(inputClass, "min-w-0 flex-1")} placeholder="ovh:…" value={model} onChange={(e) => setModel(e.target.value)} /><button type="button" className={btnGhost} aria-label={xT.search} onClick={() => setPk(true)}>⌕</button></div>{pk && <ModelPicker prov0={model.split(":")[0] || "ovh"} x={xT} onClose={() => setPk(false)} onPick={(m) => { setModel(m); setPk(false); }} />}</div>
       </div>
       <label className="mt-4 block"><span className={labelClass}>{t.input}</span><textarea rows={3} className={textareaClass} value={input} onChange={(e) => setInput(e.target.value)} /></label>
       <div className="mt-3 flex flex-wrap gap-2">

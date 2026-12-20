@@ -1599,5 +1599,7 @@ account can continue.
   (models for each task).
 - Legal texts: «Venus Mini» removed from the AI paragraph of the privacy template (pl/en/it): it is an admin-only tool,
   not something visitors use. No saved copy in `site_pages` mentioned it.
-- To do (owner 10:46): bring the same AI improvements (model search pop-up, «like the house» info, chain editing) to
-  AI Venus Mini and the other AI screens (`components/aistudio/*`, `AiAssistant.tsx`, `GenManager.tsx` Chain).
+- Done (10:50): the model search pop-up (`ModelPicker`, exported from `GenPolicyEditor.tsx`) is now also in
+  GenManager «Models of this product» (`Chain`), in the test run «Only this model» field and in Admin › AI › models
+  for each task (`AiAssistant.tsx`, which is also where AI Venus Studio / Venus Mini take their models from).
+  Any new «provider:model» field must get the same «⌕» button.
