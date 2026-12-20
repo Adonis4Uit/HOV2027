@@ -1652,7 +1652,14 @@
     "lead": "Układamy garderobę na nowo. Dom otworzy się już niedługo.",
     "strip": "Tryb konserwacji: odwiedzający widzą stronę zamkniętą",
     "staff": "Logowanie zespołu",
-    "manage": "Wyłącz"
+    "manage": "Wyłącz",
+    "stripTitle": "Tryb serwisowy włączony",
+    "stripText": "Odwiedzający widzą stronę zamknięcia",
+    "hide": "Ukryj",
+    "disabling": "Wyłączam…",
+    "ciaoKicker": "Wejście zespołu",
+    "ciaoTitle": "Ciao bella",
+    "ciaoLead": "Zaloguj się swoim kontem, aby wejść na stronę, także gdy jest zamknięta."
   },
   "About": {
     "metaTitle": "O nas · House of Venus",

@@ -11,7 +11,7 @@ security definer
 set search_path = ''
 as $$
   select substr(o.name, 5) from storage.objects o
-  where o.bucket_id = 'media' and (o.name like 'gen/v1/%' or o.name like 'gen/v3/%' or o.name like 'gen/hero/%');
+  where o.bucket_id = 'media' and (o.name like 'gen/v1/%' or o.name like 'gen/v3/%' or o.name like 'gen/hero/%' or o.name like 'gen/extra/%'); -- gen/extra added 20/12 (migration gen_set_files_extra)
 $$;
 revoke all on function public.gen_set_files() from public;
 grant execute on function public.gen_set_files() to anon, authenticated;

@@ -26,6 +26,8 @@ export const APP_KEYS = ["self", "wardrobe", "fitting"] as const;
 /** Pictures of the Venus Lab pages (astral wardrobe, scent, date night, certificate, club…). */
 export const LAB_KEYS = ["wardrobe", "tension", "scent", "datenight", "today", "certificate", "club", "hunt", "tradein"] as const;
 export const PURPOSE_KEYS = ["sky", "earth", "personal", "male", "female", "social", "spiritual"] as const;
+/** Tiles of the Extra page (pictures for its «images» theme, Admin › Extra › Settings). */
+export const EXTRA_KEYS = ["fitting", "wardrobe", "self", "app", "calculator", "numerology", "tarot", "salon", "zine", "help", "auctions", "looks", "care", "birthday"] as const;
 export const GUIDE_KEYS = ["glossary", "sizes", "care"] as const;
 export type PageHeroKey = (typeof PAGE_HERO_KEYS)[number];
 export type PlanetKey = (typeof PLANET_KEYS)[number];
@@ -52,6 +54,7 @@ export const MEDIA_SLOTS: { group: string; key: string; label: string; original:
   ...NUMBER_KEYS.map((k) => ({ group: "numbers", key: `number.${k}`, label: k, original: gen("numbers", k) })),
   ...MOON_KEYS.map((k) => ({ group: "moon", key: `moon.${k}`, label: MOON_LABELS[Number(k)]!, original: gen("moon", k) })),
   ...ELEMENT_KEYS.map((k) => ({ group: "elements", key: `element.${k}`, label: k, original: gen("elements", k) })),
+  ...EXTRA_KEYS.map((k) => ({ group: "extra", key: `extra.${k}`, label: k, original: `${GEN}/extra/${k}.jpg` as unknown as Img })),
   // Background of the Venus passport card (calculator), one per dominant element.
   ...ELEMENT_KEYS.map((k) => ({ group: "passport", key: `passport.${k}`, label: k, original: ELEMENT_ART[k] })),
   ...KIND_KEYS.map((k) => ({ group: "kinds", key: `kind.${k}`, label: k, original: gen("readings", `kind-${k}`) })),
@@ -75,6 +78,7 @@ export async function getUiMedia(): Promise<Record<string, string>> {
   put("app", APP_KEYS, "app");
   put("lab", LAB_KEYS, "lab");
   DECOR_KEYS.forEach((k) => (out[`decor.${k}`] = o[`decor.${k}`] || decorSrc(k)));
+  EXTRA_KEYS.forEach((k) => (out[`extra.${k}`] = o[`extra.${k}`] || `${GEN}/extra/${k}.jpg`));
   ELEMENT_KEYS.forEach((k) => (out[`passport.${k}`] = o[`passport.${k}`] || ELEMENT_ART[k].src));
   return out;
 }

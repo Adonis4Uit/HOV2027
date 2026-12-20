@@ -762,3 +762,6 @@ html[data-bottombar] .hov-mm-more { bottom: calc(4rem + env(safe-area-inset-bott
 .hov-admin-main input, .hov-admin-main select, .hov-admin-main textarea { max-width: 100%; min-width: 0; }
 /* The same safety on the public site, phones only. */
 @media (max-width: 767px) { .grid > * { min-width: 0; } }
+
+/* Maintenance: while a signed-in session is read, the closed page waits instead of flashing (MaintenanceGate). */
+html[data-hov-sess] .hov-gate-wait { visibility: hidden; }

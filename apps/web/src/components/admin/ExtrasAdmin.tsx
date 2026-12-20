@@ -24,6 +24,13 @@ const T = {
   uses: { pl: "użyć", en: "uses", it: "usi" },
   people: { pl: "osób", en: "people", it: "persone" },
   noUse: { pl: "Jeszcze nikt nie użył tych funkcji w tym okresie.", en: "Nobody has used these features in this period yet.", it: "Nessuno ha ancora usato queste funzioni in questo periodo." },
+  theme: { pl: "Wygląd kafelków strony Extra", en: "Look of the Extra page tiles", it: "Aspetto delle schede della pagina Extra" },
+  themeH: { pl: "Klasyczny = jednolite tło (jak dotąd). Ze zdjęciami = zdjęcie pojawia się od połowy kafelka, z płynnym przejściem od lewej do prawej. Zdjęcia: Obrazy › Strona Extra (zestawy 1, 2, 3 i Mix).", en: "Classic = plain background (as today). With pictures = a picture appears from the middle of the tile, fading in from left to right. Pictures: Images › Extra page (sets 1, 2, 3 and Mix).", it: "Classico = sfondo in tinta unita (come oggi). Con immagini = un'immagine compare da metà scheda, in dissolvenza da sinistra a destra. Immagini: Immagini › Pagina Extra (set 1, 2, 3 e Mix)." },
+  themeC: { pl: "Klasyczny", en: "Classic", it: "Classico" },
+  themeI: { pl: "Ze zdjęciami", en: "With pictures", it: "Con immagini" },
+  themePics: { pl: "Zmień zdjęcia", en: "Change the pictures", it: "Cambia le immagini" },
+  share: { pl: "udział", en: "share", it: "quota" },
+  activeDays: { pl: "dni aktywne", en: "active days", it: "giorni attivi" },
   usageLead: { pl: "Ile razy użyto każdej funkcji (strona i aplikacja). Zalogowana osoba liczy się najwyżej raz na 30 sekund.", en: "How many times each feature was used (site and app). A signed-in person counts at most once every 30 seconds.", it: "Quante volte è stata usata ogni funzione (sito e app). Una persona collegata conta al massimo una volta ogni 30 secondi." },
   abTitle: { pl: "Test A/B strony głównej", en: "Home page A/B test", it: "Test A/B della home" },
   abOff: { pl: "Test jest wyłączony (Włączniki › Test A/B strony głównej).", en: "The test is off (Switches › A/B test of the home page).", it: "Il test è spento (Interruttori › Test A/B della home)." },
@@ -133,11 +140,15 @@ export function ExtrasAdmin({ initial, features }: { initial: ExtrasSettings; fe
     return (["a", "b"] as const).map((v) => ({ v, view: c(`ab:${v}:view`), piece: c(`ab:${v}:piece`), shop: c(`ab:${v}:shop`), reading: c(`ab:${v}:reading`), venus: c(`ab:${v}:venus`) }));
   }, [stats]);
   const label = (k: string) => FEATURE_DEFS.find((f) => f.key === k)?.label[l] ?? k;
-  const spark = (byDay: Map<string, number>) => {
-    const pts = Array.from({ length: Math.min(days, 30) }, (_, i) => { const d = new Date(Date.now() - (Math.min(days, 30) - 1 - i) * 864e5).toISOString().slice(0, 10); return byDay.get(d) ?? 0; });
-    const max = Math.max(1, ...pts);
-    return <svg viewBox={`0 0 ${pts.length * 4} 20`} className="h-5 w-28" aria-hidden>{pts.map((v, i) => <rect key={i} x={i * 4} y={20 - (v / max) * 20} width="3" height={(v / max) * 20} className="fill-[#B08D57]" />)}</svg>;
-  };
+  // A readable bar: this feature's uses against the most used one, with its share of all uses and the days it was used.
+  const spark = (byDay: Map<string, number>, n: number, max: number, all: number) => (
+    <span className="flex w-full min-w-0 items-center gap-2 sm:w-56">
+      <span className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-black/5 dark:bg-white/10" title={`${n}`}>
+        <span className="block h-full rounded-full bg-gradient-to-r from-[#C6A15B] to-[#8A6A33]" style={{ width: `${Math.max(4, Math.round((n / Math.max(1, max)) * 100))}%` }} />
+      </span>
+      <span className="shrink-0 text-[11px] text-black/50 dark:text-white/50">{all ? Math.round((n / all) * 100) : 0}% · {[...byDay.values()].filter((v) => v > 0).length} {tr(T.activeDays, l)}</span>
+    </span>
+  );
 
   // ——— Auctions ———
   const [auctions, setAuctions] = useState<Auction[]>([]);
@@ -273,8 +284,8 @@ export function ExtrasAdmin({ initial, features }: { initial: ExtrasSettings; fe
                 {totals.map(([k, x]) => (
                   <li key={k} className="flex flex-wrap items-center justify-between gap-3 py-2.5 text-sm">
                     <span className="min-w-0 flex-1">{label(k)} <span className={cn("ml-1", stChip(features[k as keyof Features] === false ? "hidden" : "approved"))}>{features[k as keyof Features] === false ? "off" : "on"}</span></span>
-                    {spark(x.byDay)}
-                    <span className="w-36 text-right font-mono text-xs">{x.n} {tr(T.uses, l)}</span>
+                    {spark(x.byDay, x.n, Math.max(...totals.map(([, y]) => y.n)), totals.reduce((a, [, y]) => a + y.n, 0))}
+                    <span className="w-20 text-right font-mono text-xs">{x.n} {tr(T.uses, l)}</span>
                   </li>
                 ))}
               </ul>
@@ -400,6 +411,18 @@ export function ExtrasAdmin({ initial, features }: { initial: ExtrasSettings; fe
 
       {tab === "settings" && (
         <Card title={tr(T.tSettings, l)} action={<button type="button" className={btnGhost} disabled={pending} onClick={() => { setS(EXTRAS_DEFAULT); save(EXTRAS_DEFAULT); }}>{tr(T.resetAll, l)}</button>}>
+          <div className="mb-6 rounded-xl border border-black/10 p-4 dark:border-white/15">
+            <p className="text-sm font-medium">{tr(T.theme, l)}</p>
+            <p className="mt-1 text-xs text-black/55 dark:text-white/55">{tr(T.themeH, l)}</p>
+            <div className="mt-3 grid grid-cols-2 gap-1 rounded-2xl border border-black/10 p-1 sm:max-w-md dark:border-white/15">
+              {(["classic", "images"] as const).map((k) => (
+                <button key={k} type="button" disabled={pending} onClick={() => { const n = { ...s, theme: k }; setS(n); save(n); }} className={cn("min-w-0 truncate rounded-xl px-3 py-2 text-sm transition", s.theme === k ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/65 hover:bg-black/5 dark:text-white/65")}>
+                  {tr(k === "classic" ? T.themeC : T.themeI, l)}
+                </button>
+              ))}
+            </div>
+            <a href="../media#extra" className="mt-3 inline-block text-xs underline underline-offset-4">{tr(T.themePics, l)} →</a>
+          </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {numF("holdMinutes", 1, 120)}{numF("watchersFrom", 1, 20)}{numF("birthdayDays", 1, 60)}{numF("venusDaysBefore", 0, 7)}
             {numF("giftMinDays", 2, 30)}{numF("giftMaxDays", 7, 120)}{numF("audioRate", 0.7, 1.3, 0.05)}

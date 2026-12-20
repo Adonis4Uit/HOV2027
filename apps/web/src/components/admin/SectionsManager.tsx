@@ -112,6 +112,14 @@ export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel, 
   const [zodiac, setZodiac] = useState(initial.zodiacStyle);
   const [mobile, setMobile] = useState(initial.mobileNav);
   const [maint, setMaint] = useState<Maintenance>(initial.maintenance);
+  const MR = {
+    it: { who: "Chi può usare il sito chiuso", whoH: "Il super amministratore entra sempre. Gli altri ruoli scelti qui vedono il sito con la barra di manutenzione; tutti gli altri vedono la pagina di chiusura.", link: "Link di accesso per il team", linkH: "Manda questo indirizzo a chi deve entrare: ci accede con il suo account anche a sito chiuso.", copy: "Copia", copied: "Copiato" },
+    en: { who: "Who can use the closed site", whoH: "The super admin always enters. The roles chosen here see the site with the maintenance bar; everybody else sees the closed page.", link: "Team sign-in link", linkH: "Send this address to whoever must enter: they sign in with their own account, also while the site is closed.", copy: "Copy", copied: "Copied" },
+    pl: { who: "Kto może korzystać z zamkniętej strony", whoH: "Super administrator wchodzi zawsze. Wybrane tu role widzą stronę z paskiem serwisowym; wszyscy inni widzą stronę zamknięcia.", link: "Link logowania dla zespołu", linkH: "Wyślij ten adres osobom, które mają wejść: logują się swoim kontem, także gdy strona jest zamknięta.", copy: "Kopiuj", copied: "Skopiowano" },
+  }[lang];
+  const ROLE_N: Record<string, Record<"pl" | "en" | "it", string>> = { admin: { pl: "Administrator", en: "Admin", it: "Amministratore" }, shop_manager: { pl: "Kierownik sklepu", en: "Shop manager", it: "Responsabile negozio" }, editor: { pl: "Redaktor", en: "Editor", it: "Redattore" }, moderator: { pl: "Moderator", en: "Moderator", it: "Moderatore" }, astrologer: { pl: "Astrolog", en: "Astrologer", it: "Astrologo" }, customer: { pl: "Klienci", en: "Customers", it: "Clienti" } };
+  const [copied, setCopied] = useState(false);
+  const mroles = maint.roles?.length ? maint.roles : ["admin"];
   const [dock, setDock] = useState<FloatDock>(initial.floatDock);
   const [plans, setPlans] = useState<AppPlans>(initial.appPlans);
   const setItem = (i: number, patch: Partial<DockItem>) => setDock((d) => ({ ...d, items: d.items.map((x, j) => (j === i ? { ...x, ...patch } : x)) }));
@@ -239,6 +247,28 @@ export function SectionsManager({ initial, shopEnabled, savedLabel, errorLabel, 
                 <input value={maint[l] ?? ""} onChange={(e) => setMaint({ ...maint, [l]: e.target.value.slice(0, 200) })} className={inputClass} />
               </label>
             ))}
+            <div className="sm:col-span-3">
+              <p className="text-sm font-medium">{MR.who}</p>
+              <p className="mt-1 text-xs text-black/50 dark:text-white/50">{MR.whoH}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {Object.keys(ROLE_N).map((r) => {
+                  const on = mroles.includes(r);
+                  return (
+                    <button key={r} type="button" aria-pressed={on} onClick={() => setMaint({ ...maint, roles: on ? mroles.filter((x) => x !== r) : [...mroles, r] })} className={cn("rounded-full border px-3 py-1.5 text-xs transition", on ? "border-[#B08D57] bg-[#B08D57]/15 text-[#6E5326] dark:text-[#E3C98F]" : "border-black/15 text-black/60 dark:border-white/20 dark:text-white/60")}>
+                      {on ? "✓ " : ""}{ROLE_N[r]![lang]}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="sm:col-span-3 rounded-xl border border-black/10 p-3 dark:border-white/15">
+              <p className="text-sm font-medium">{MR.link}</p>
+              <p className="mt-1 text-xs text-black/50 dark:text-white/50">{MR.linkH}</p>
+              <div className="mt-2 flex min-w-0 items-center gap-2">
+                <code className="min-w-0 flex-1 truncate rounded-lg bg-black/5 px-3 py-2 text-xs dark:bg-white/10">https://houseofvenus.pl/ciaobella</code>
+                <button type="button" className="shrink-0 rounded-lg border border-black/15 px-3 py-2 text-xs dark:border-white/20" onClick={() => { void navigator.clipboard?.writeText("https://houseofvenus.pl/ciaobella"); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>{copied ? MR.copied : MR.copy}</button>
+              </div>
+            </div>
             <button type="button" disabled={pending} onClick={() => save("maintenance", maint, t.maint)} className={cn(btnPrimary, "sm:col-span-3 sm:justify-self-start")}>
               <Icon name="check" className="h-4 w-4" /> {t.maintSave}
             </button>

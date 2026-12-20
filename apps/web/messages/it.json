@@ -1652,7 +1652,14 @@
     "lead": "Stiamo riordinando il guardaroba. La casa riapre prestissimo.",
     "strip": "Manutenzione attiva: chi visita vede la pagina di chiusura",
     "staff": "Accesso team",
-    "manage": "Disattiva"
+    "manage": "Disattiva",
+    "stripTitle": "Manutenzione attiva",
+    "stripText": "Chi visita vede la pagina di chiusura",
+    "hide": "Nascondi",
+    "disabling": "Disattivo…",
+    "ciaoKicker": "Ingresso del team",
+    "ciaoTitle": "Ciao bella",
+    "ciaoLead": "Accedi con il tuo account per entrare nel sito, anche quando è chiuso."
   },
   "About": {
     "metaTitle": "Chi siamo · House of Venus",

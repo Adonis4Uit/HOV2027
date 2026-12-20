@@ -69,11 +69,12 @@ function OAuthButtons({ next }: { next: string }) {
   );
 }
 
-export function LoginForm() {
+/** `defaultNext`: where to go after signing in when the address has no ?next= (the team entrance goes home). */
+export function LoginForm({ defaultNext }: { defaultNext?: string } = {}) {
   const t = useTranslations("Auth");
   const locale = useLocale();
   const params = useSearchParams();
-  const next = safeNext(params.get("next"));
+  const next = safeNext(params.get("next") ?? defaultNext ?? null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(params.get("error") === "link" ? t("errors.link") : "");
   return (

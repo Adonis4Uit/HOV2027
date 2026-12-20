@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
 import { getSettings } from "@/lib/settings";
 import { getUiMedia } from "@/lib/site-media";
 
@@ -38,6 +39,9 @@ export default async function ExtraPage({ params }: { params: Promise<{ locale: 
     { key: "birthday", href: "/birthday", icon: "gift", show: s.features.birthdaySurprise },
   ];
   const cards = list.filter((c) => c.show);
+  // «With pictures» theme (Admin › Extra › Settings): each tile's picture (Admin › Images › Extra page) appears from the
+  // middle of the tile, fading in from left to right; «classic» keeps the plain tiles.
+  const pics = s.extras.theme === "images";
   return (
     <div className="mx-auto max-w-[1440px] px-4 pt-10 pb-24 sm:px-6 md:pt-16">
       <header className="relative overflow-hidden rounded-[28px] bg-[#170b16] px-7 py-14 text-[#F3ECE0] sm:px-14 sm:py-20">
@@ -53,8 +57,13 @@ export default async function ExtraPage({ params }: { params: Promise<{ locale: 
         {cards.map((c, i) => (
           <li key={c.key} className={c.big ? "sm:col-span-2" : undefined} style={{ animation: `hov-card .7s ${i * 70}ms both` }}>
             <Link href={c.href} className="group relative flex h-full min-h-52 flex-col justify-between overflow-hidden rounded-[24px] border border-hairline bg-surface/70 p-7 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_30px_60px_-40px_rgba(0,0,0,.5)]">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 text-gold transition-transform duration-500 group-hover:scale-110"><Icon name={c.icon} className="h-5 w-5" /></span>
-              <span>
+              {pics && ui[`extra.${c.key}`] && (
+                <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 right-0", c.big ? "w-[62%]" : "w-[72%]")} style={{ maskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,.25) 22%, rgba(0,0,0,.8) 55%, #000 80%)", WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,.25) 22%, rgba(0,0,0,.8) 55%, #000 80%)" }}>
+                  <Image src={ui[`extra.${c.key}`]!} alt="" fill sizes="(min-width: 1024px) 30vw, 70vw" className="object-cover transition-transform duration-[1600ms] ease-[var(--hov-ease)] group-hover:scale-105" />
+                </span>
+              )}
+              <span className="relative flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 bg-surface/60 text-gold backdrop-blur-sm transition-transform duration-500 group-hover:scale-110"><Icon name={c.icon} className="h-5 w-5" /></span>
+              <span className={cn("relative", pics && "max-w-[68%] sm:max-w-[60%]")}>
                 <span className="block text-[10px] tracking-[0.28em] text-gold uppercase">{t(`${c.key}.kicker`)}</span>
                 <span className="mt-2 block font-display text-3xl leading-tight">{t(`${c.key}.title`)}</span>
                 <span className="mt-2 block text-sm leading-relaxed text-muted">{t(`${c.key}.text`)}</span>

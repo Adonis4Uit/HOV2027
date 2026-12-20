@@ -122,8 +122,8 @@ function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; u
   };
   return (
     <figure className="overflow-hidden rounded-xl border border-black/[0.06] bg-white dark:border-white/10 dark:bg-white/[0.03]">
-      <div className={cn("relative aspect-[3/4] bg-[#0C0B0D]", (slot.key === "hero" || slot.group === "pages") && "aspect-[4/3]", (slot.group === "planets" || slot.group === "emblems") && "aspect-square")}>
-        <Image src={src} alt="" fill sizes="240px" aria-hidden className="scale-110 object-cover opacity-40 blur-xl" />
+      <div className={cn("relative isolate aspect-[3/4] overflow-hidden bg-[#0C0B0D] [contain:paint]", (slot.key === "hero" || slot.group === "pages") && "aspect-[4/3]", (slot.group === "planets" || slot.group === "emblems") && "aspect-square")}>
+        <Image src={src} alt="" fill sizes="240px" aria-hidden className="scale-110 transform-gpu object-cover opacity-40 blur-xl will-change-transform" />
         <SourceBadge src={src} />
         <Image src={src} alt="" fill sizes="240px" onError={() => { if (src !== slot.original) setBad(String(want)); }} className={cn("object-contain transition", pending && "opacity-40")} placeholder={typeof src === "string" ? "empty" : "blur"} />
         <ZoomButton images={[typeof src === "string" ? src : src.src]} className="absolute top-2 right-2" />

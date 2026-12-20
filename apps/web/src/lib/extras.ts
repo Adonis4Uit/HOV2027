@@ -6,6 +6,8 @@
 type L3 = { pl: string; en: string; it: string };
 
 export type ExtrasSettings = {
+  /** Look of the Extra page tiles: «classic» (plain background, default) or «images» (a picture fading in from the left). */
+  theme: "classic" | "images";
   /** Minutes a unique piece stays in someone's basket before others can take it. */
   holdMinutes: number;
   /** Show "N people are looking at this piece" from this many viewers up (1 = always). */
@@ -43,6 +45,7 @@ export const CHALLENGES_DEFAULT: Record<string, L3> = {
 };
 
 export const EXTRAS_DEFAULT: ExtrasSettings = {
+  theme: "classic",
   holdMinutes: 15,
   watchersFrom: 1,
   birthdayDays: 14,
@@ -69,6 +72,7 @@ export function normalizeExtras(v: unknown): ExtrasSettings {
   const ab = (o.ab && typeof o.ab === "object" ? o.ab : {}) as Record<string, unknown>;
   const giftMin = Math.round(num(o.giftMinDays, 2, 30, EXTRAS_DEFAULT.giftMinDays));
   return {
+    theme: o.theme === "images" ? "images" : "classic",
     holdMinutes: Math.round(num(o.holdMinutes, 1, 120, EXTRAS_DEFAULT.holdMinutes)),
     watchersFrom: Math.round(num(o.watchersFrom, 1, 20, EXTRAS_DEFAULT.watchersFrom)),
     birthdayDays: Math.round(num(o.birthdayDays, 1, 60, EXTRAS_DEFAULT.birthdayDays)),

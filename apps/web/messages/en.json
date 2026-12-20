@@ -1652,7 +1652,14 @@
     "lead": "We are rearranging the wardrobe. The house reopens very soon.",
     "strip": "Maintenance mode: visitors see the closed page",
     "staff": "Team sign-in",
-    "manage": "Turn off"
+    "manage": "Turn off",
+    "stripTitle": "Maintenance is on",
+    "stripText": "Visitors see the closed page",
+    "hide": "Hide",
+    "disabling": "Turning off…",
+    "ciaoKicker": "Team entrance",
+    "ciaoTitle": "Ciao bella",
+    "ciaoLead": "Sign in with your account to enter the site, also while it is closed."
   },
   "About": {
     "metaTitle": "About · House of Venus",

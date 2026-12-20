@@ -81,7 +81,8 @@ export default async function SiteLayout({ children, params }: { children: React
       {settings.maintenance.enabled && (
         <MaintenanceGate
           message={settings.maintenance[locale as "pl" | "en" | "it"] ?? ""}
-          labels={{ title: tm("title"), lead: tm("lead"), strip: tm("strip"), staff: tm("staff"), manage: tm("manage") }}
+          maint={settings.maintenance}
+          labels={{ title: tm("title"), lead: tm("lead"), strip: tm("strip"), staff: tm("staff"), manage: tm("manage"), stripTitle: tm("stripTitle"), stripText: tm("stripText"), hide: tm("hide"), disabling: tm("disabling") }}
         />
       )}
       {seo.structured && (

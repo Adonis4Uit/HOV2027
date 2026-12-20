@@ -33,7 +33,8 @@ export type ReadingPrices = Record<ReadingKind, { PLN: number; EUR: number; EURf
 export type Shipping = { pl: number; eu: number; free_over: number };
 export type Contact = { email: string; phone: string; address: string; instagram: string; pinterest: string; tiktok: string; facebook: string; company?: string; nip?: string; regon?: string; legal_visible?: boolean };
 export type Fx = { mode: "auto" | "manual"; eur_pln: number; source: string; updated_at: string | null };
-export type Maintenance = { enabled: boolean; pl?: string; en?: string; it?: string };
+/** roles = who may use the site while it is closed (the super admin always can); default admins only. */
+export type Maintenance = { enabled: boolean; pl?: string; en?: string; it?: string; roles?: string[] };
 export type DockItem = { href: string; icon: string; label: { pl: string; en: string; it: string }; /** Kept in the list but not shown. */ hidden?: boolean };
 /** Prices of the HOV app (/hovapp): Premium subscription and credit packs, in PLN (EUR from the rate). */
 /** What a credit unlocks in the app, and what each thing costs (Premium opens them all). */
@@ -245,7 +246,7 @@ export async function getSettings(): Promise<SiteSettings> {
       zodiacStyle: m.zodiac_style === "emblem" ? "emblem" : "line",
       mobileNav: (["bar", "menu", "choice"] as const).find((x) => x === m.mobile_nav) ?? "choice",
       decksLimit: Number.isFinite(Number(m.decks_limit)) && m.decks_limit !== undefined ? Math.max(0, Math.min(50, Math.round(Number(m.decks_limit)))) : 3,
-      maintenance: { ...((m.maintenance as Maintenance) ?? {}), enabled: (m.maintenance as Maintenance | undefined)?.enabled === true },
+      maintenance: { ...((m.maintenance as Maintenance) ?? {}), enabled: (m.maintenance as Maintenance | undefined)?.enabled === true, roles: Array.isArray((m.maintenance as Maintenance | undefined)?.roles) ? (m.maintenance as Maintenance).roles!.filter((r) => typeof r === "string").slice(0, 8) : ["admin"] },
       floatDock: normalizeDock(m.float_dock),
       headerStyle: normalizeHeader(m.header_style),
       userMenu: normalizeUserMenu(m.user_menu),
