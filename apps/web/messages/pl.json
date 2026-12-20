@@ -382,7 +382,7 @@
       "archetype": "Narratorka",
       "essence": "Dwa nastroje dziennie to norma: wzory, apaszki i rzeczy, które zaczynają rozmowę.",
       "fabrics": "Drukowany jedwab · Cienka dzianina · Popelina",
-      "signature": "Graficzna jedwabna bluzka z lat 60."
+      "signature": "Graficzna jedwabna bluzka z drugiej ręki"
     },
     "cancer": {
       "archetype": "Strażniczka",
@@ -394,7 +394,7 @@
       "archetype": "Władczyni",
       "essence": "Światło to twój żywioł: złoto, objętość i wejście, którego nikt nie zapomni.",
       "fabrics": "Lamé · Aksamit · Sztuczne futro",
-      "signature": "Złota suknia z lamé z lat 70."
+      "signature": "Drapowana sukienka w kolorze płynnego złota"
     },
     "virgo": {
       "archetype": "Purystka",
@@ -418,19 +418,19 @@
       "archetype": "Podróżniczka",
       "essence": "Ubrania na gdzie indziej: zamsz, jedwabne apaszki i kieszenie na paszport.",
       "fabrics": "Zamsz · Jedwabny twill · Prana bawełna",
-      "signature": "Zamszowa kurtka safari vintage"
+      "signature": "Zamszowa kurtka utility z drugiej ręki"
     },
     "capricorn": {
       "archetype": "Architektka",
       "essence": "Struktura, która przetrwa sezony: archiwalna wełna, wysokie kołnierze, cichy autorytet.",
       "fabrics": "Wełna gotowana · Tweed · Cienka skóra",
-      "signature": "Strukturalny wełniany płaszcz z lat 40."
+      "signature": "Strukturalny wełniany płaszcz z drugiej ręki z niedawnej kolekcji"
     },
     "aquarius": {
       "archetype": "Futurystka",
       "essence": "Wczorajsza wizja jutra: metaliczne tkaniny, geometria i chłodny dystans.",
       "fabrics": "Metaliczny dżersej · Winyl · Jedwab techniczny",
-      "signature": "Srebrna sukienka space age z lat 60."
+      "signature": "Srebrna metaliczna rzecz, Y2K albo dzisiejsza"
     },
     "pisces": {
       "archetype": "Marzycielka",
@@ -586,7 +586,7 @@
     "aries": {
       "intro": "Wenus w Baranie chce przybyć pierwsza. Ubranie to deklaracja, nigdy przeprosiny: czyste linie, mocne ramiona, czerwień, która coś znaczy.",
       "silhouettes": "Mocne ramiona · Proste spodnie · Krótkie marynarki",
-      "eras": "Paryskie krawiectwo lat 80. · Mod lat 60."
+      "eras": "Mocne krawiectwo lat 90. · Wyraziste garnitury lat 2010."
     },
     "taurus": {
       "intro": "Wenus w Byku wybiera dłońmi. Ciężar, ciepło i złoto, które za dwadzieścia lat wciąż będzie kochane.",
@@ -596,27 +596,27 @@
     "gemini": {
       "intro": "Wenus w Bliźniętach ubiera się do rozmowy. Wzory, apaszki i dwa nastroje w jednym stroju to nie niezdecydowanie, to dowcip.",
       "silhouettes": "Sukienki koszulowe · Krótkie żakiety · Warstwy apaszek",
-      "eras": "Graficzne wzory lat 60. · Y2K"
+      "eras": "Graficzne wzory lat 2000. · Y2K"
     },
     "cancer": {
       "intro": "Wenus w Raku nosi pamięć. Miękkość jest zbroją: jasny jedwab, perły i rzeczy, które mają już swoją historię.",
       "silhouettes": "Bluzki kopertowe · Sukienki halkowe · Miękkie kardigany",
-      "eras": "Skos lat 30. · Halki lat 90."
+      "eras": "Halki lat 90. · Miękkie dzianiny lat 2010."
     },
     "leo": {
       "intro": "Wenus w Lwie stworzono do światła. Złoto, objętość i długi tren: sala ma zauważyć, zanim się odezwiesz.",
       "silhouettes": "Suknie z trenem · Peleryny · Wyraziste kołnierze",
-      "eras": "Disco lat 70. · Couture lat 80."
+      "eras": "Glam lat 80. · Złoto lat 2000."
     },
     "virgo": {
       "intro": "Wenus w Pannie znajduje przyjemność w precyzji. Idealne szwy, uczciwy len, właściwy guzik we właściwym miejscu.",
       "silhouettes": "Sukienki koszulowe · Proste garnitury · Plisowane spódnice",
-      "eras": "Antwerpia lat 90. · Sukienki dzienne lat 50."
+      "eras": "Antwerpia lat 90. · Quiet luxury lat 2010."
     },
     "libra": {
       "intro": "Wenus w Wadze ubiera się w równowadze. Proporcje couture, miękki kolor i jeden idealny detal, który wszystko spina.",
       "silhouettes": "Dopasowane gorsety · Rozkloszowane spódnice · Długie rękawiczki",
-      "eras": "Couture lat 50. · Koktajl lat 80."
+      "eras": "Koktajl lat 80. · Czerwony dywan lat 2000."
     },
     "scorpio": {
       "intro": "Wenus w Skorpionie odsłania się powoli. Skóra, czarna koronka i struktura: kontrola na zewnątrz, żar pod spodem.",
@@ -626,22 +626,22 @@
     "sagittarius": {
       "intro": "Wenus w Strzelcu ubiera się na gdzie indziej. Zamsz, jedwabne apaszki i kieszenie dość głębokie na paszport.",
       "silhouettes": "Kurtki safari · Szerokie spodnie · Oficerki",
-      "eras": "Podróże lat 70. · Riwiera lat 60."
+      "eras": "Utility lat 2000. · Podróże lat 2010."
     },
     "capricorn": {
       "intro": "Wenus w Koziorożcu inwestuje w strukturę. Archiwalna wełna, wysokie kołnierze i cichy autorytet, który przetrwa każdy sezon.",
       "silhouettes": "Strukturalne płaszcze · Ołówkowe spódnice · Rękawiczki",
-      "eras": "Krawiectwo lat 40. · Minimalizm lat 90."
+      "eras": "Minimalizm lat 90. · Krawiectwo lat 2010."
     },
     "aquarius": {
       "intro": "Wenus w Wodniku nosi wczorajszą wizję jutra. Metaliczne tkaniny, geometria i chłodny dystans, którego nikt nie skopiuje.",
       "silhouettes": "Sukienki trapezowe · Geometryczne płaszcze · Białe kozaki",
-      "eras": "Space age lat 60. · Y2K"
+      "eras": "Metaliki Y2K · Techniczne tkaniny lat 2020."
     },
     "pisces": {
       "intro": "Wenus w Rybach ubiera się jak woda. Przejrzyste warstwy, mglisty kolor i tkanina, która płynie dalej, gdy się zatrzymasz.",
       "silhouettes": "Warstwowe suknie · Halki ze skosu · Zwiewne rękawy",
-      "eras": "Szyfon lat 30. · Romantyzm lat 70."
+      "eras": "Szyfon lat 90. · Romantyzm lat 2000."
     }
   },
   "Journal": {
@@ -786,7 +786,7 @@
     "steps": [
       {
         "title": "Poszukiwania",
-        "text": "Archiwa, kolekcje i antykwariusze w Paryżu, Mediolanie, Londynie i Antwerpii. Kupujemy tylko to, co sami byśmy zatrzymały."
+        "text": "Butiki second-hand, kolekcje i archiwa w Paryżu, Mediolanie, Londynie i Antwerpii. Kupujemy tylko to, co same byśmy zatrzymały."
       },
       {
         "title": "Inspekcja",
@@ -794,7 +794,7 @@
       },
       {
         "title": "Naprawa",
-        "text": "Ręczne naprawy nićmi i guzikami z epoki. Nie zmieniamy niczego ponad to, czego rzecz potrzebuje."
+        "text": "Ręczne naprawy dopasowanymi nićmi i guzikami. Nie zmieniamy niczego ponad to, czego rzecz potrzebuje."
       },
       {
         "title": "Archiwum",

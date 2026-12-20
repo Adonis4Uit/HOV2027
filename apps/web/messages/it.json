@@ -382,7 +382,7 @@
       "archetype": "La Narratrice",
       "essence": "Due umori al giorno sono normali: stampe, foulard e capi che aprono una conversazione.",
       "fabrics": "Seta stampata · Maglia fine · Popeline",
-      "signature": "Una blusa in seta grafica anni '60"
+      "signature": "Una blusa in seta grafica, di seconda mano"
     },
     "cancer": {
       "archetype": "La Custode",
@@ -394,7 +394,7 @@
       "archetype": "La Sovrana",
       "essence": "La luce è il tuo elemento: oro, volume e un'entrata che nessuno dimentica.",
       "fabrics": "Lamé · Velluto · Ecopelliccia",
-      "signature": "Un abito in lamé oro anni '70"
+      "signature": "Un abito drappeggiato oro liquido"
     },
     "virgo": {
       "archetype": "La Purista",
@@ -418,19 +418,19 @@
       "archetype": "La Viaggiatrice",
       "essence": "Abiti per un altrove: suede, foulard di seta e tasche per il passaporto.",
       "fabrics": "Suede · Twill di seta · Cotone lavato",
-      "signature": "Una sahariana vintage in suede"
+      "signature": "Una giacca utility in suede di seconda mano"
     },
     "capricorn": {
       "archetype": "L'Architetta",
       "essence": "Struttura che sopravvive alle stagioni: lana d'archivio, colli alti, autorità silenziosa.",
       "fabrics": "Lana cotta · Tweed · Pelle fine",
-      "signature": "Un cappotto in lana strutturato anni '40"
+      "signature": "Un cappotto in lana strutturato, di seconda mano da una collezione recente"
     },
     "aquarius": {
       "archetype": "La Futurista",
       "essence": "L'idea di domani di ieri: metallici, geometrie e una fredda distanza.",
       "fabrics": "Jersey metallico · Vinile · Seta tecnica",
-      "signature": "Un abito space age argento anni '60"
+      "signature": "Un capo argento metallizzato, Y2K o di oggi"
     },
     "pisces": {
       "archetype": "La Sognatrice",
@@ -586,7 +586,7 @@
     "aries": {
       "intro": "Venere in Ariete vuole arrivare per prima. L'abito è una dichiarazione, mai una scusa: linee pulite, spalle decise, un rosso che dice sul serio.",
       "silhouettes": "Spalle decise · Pantaloni dritti · Giacche corte",
-      "eras": "Sartoria parigina anni '80 · Mod anni '60"
+      "eras": "Sartoria power anni '90 · Completi decisi anni 2010"
     },
     "taurus": {
       "intro": "Venere in Toro sceglie con le mani. Peso, calore e oro che saranno ancora amati tra vent'anni.",
@@ -596,27 +596,27 @@
     "gemini": {
       "intro": "Venere in Gemelli si veste per conversare. Stampe, foulard e due umori nello stesso look non sono indecisione: sono spirito.",
       "silhouettes": "Chemisier · Giacche corte · Foulard a strati",
-      "eras": "Stampe grafiche anni '60 · Y2K"
+      "eras": "Stampe grafiche anni 2000 · Y2K"
     },
     "cancer": {
       "intro": "Venere in Cancro indossa la memoria. La morbidezza è un'armatura: seta chiara, perle e capi che hanno già una storia.",
       "silhouettes": "Bluse a portafoglio · Slip dress · Cardigan morbidi",
-      "eras": "Sbieco anni '30 · Slip anni '90"
+      "eras": "Slip dress anni '90 · Maglie morbide anni 2010"
     },
     "leo": {
       "intro": "Venere in Leone è fatta per la luce. Oro, volume e uno strascico: la sala deve accorgersene prima che tu parli.",
       "silhouettes": "Abiti con strascico · Mantelle · Colli importanti",
-      "eras": "Disco anni '70 · Couture anni '80"
+      "eras": "Glam anni '80 · Oro anni 2000"
     },
     "virgo": {
       "intro": "Venere in Vergine trova piacere nella precisione. Cuciture perfette, lino onesto, il bottone giusto al posto giusto.",
       "silhouettes": "Chemisier · Completi dritti · Gonne plissé",
-      "eras": "Anversa anni '90 · Abiti da giorno anni '50"
+      "eras": "Anversa anni '90 · Quiet luxury anni 2010"
     },
     "libra": {
       "intro": "Venere in Bilancia si veste in equilibrio. Proporzioni couture, colori morbidi e un dettaglio perfetto che lega tutto.",
       "silhouettes": "Corpetti aderenti · Gonne ampie · Guanti lunghi",
-      "eras": "Couture anni '50 · Cocktail anni '80"
+      "eras": "Cocktail anni '80 · Red carpet anni 2000"
     },
     "scorpio": {
       "intro": "Venere in Scorpione si rivela piano. Pelle, pizzo nero e struttura: controllo fuori, calore sotto.",
@@ -626,22 +626,22 @@
     "sagittarius": {
       "intro": "Venere in Sagittario si veste per un altrove. Suede, foulard di seta e tasche abbastanza profonde per un passaporto.",
       "silhouettes": "Sahariane · Pantaloni ampi · Stivali da equitazione",
-      "eras": "Viaggi anni '70 · Riviera anni '60"
+      "eras": "Utility anni 2000 · Viaggio anni 2010"
     },
     "capricorn": {
       "intro": "Venere in Capricorno investe nella struttura. Lana d'archivio, colli alti e un'autorità silenziosa che sopravvive alle stagioni.",
       "silhouettes": "Cappotti strutturati · Gonne a tubino · Guanti",
-      "eras": "Sartoria anni '40 · Minimalismo anni '90"
+      "eras": "Minimalismo anni '90 · Sartoria anni 2010"
     },
     "aquarius": {
       "intro": "Venere in Acquario indossa l'idea di domani di ieri. Metallici, geometrie e una distanza fredda che nessuno può copiare.",
       "silhouettes": "Abiti a trapezio · Cappotti geometrici · Stivali bianchi",
-      "eras": "Space age anni '60 · Y2K"
+      "eras": "Metallici Y2K · Tessuti tecnici anni 2020"
     },
     "pisces": {
       "intro": "Venere in Pesci si veste come l'acqua. Strati trasparenti, colori nebbiosi e tessuti che continuano a muoversi quando ti fermi.",
       "silhouettes": "Abiti a strati · Slip in sbieco · Maniche fluttuanti",
-      "eras": "Chiffon anni '30 · Romanticismo anni '70"
+      "eras": "Chiffon anni '90 · Romanticismo anni 2000"
     }
   },
   "Journal": {
@@ -717,7 +717,7 @@
       ],
       [
         "Deadstock",
-        "Tessuti o capi d'epoca mai venduti né indossati."
+        "Tessuti o capi mai venduti né indossati."
       ],
       [
         "Dignità",
@@ -786,7 +786,7 @@
     "steps": [
       {
         "title": "Ricerca",
-        "text": "Archivi, collezioni e mercanti tra Parigi, Milano, Londra e Anversa. Compriamo solo ciò che terremmo."
+        "text": "Boutique second-hand, guardaroba privati e archivi tra Parigi, Milano, Londra e Anversa. Compriamo solo ciò che terremmo."
       },
       {
         "title": "Ispezione",
@@ -794,7 +794,7 @@
       },
       {
         "title": "Riparazione",
-        "text": "Riparazioni a mano con fili e bottoni d'epoca. Non si cambia nulla oltre ciò che serve al capo."
+        "text": "Riparazioni a mano con fili e bottoni abbinati. Non si cambia nulla oltre ciò che serve al capo."
       },
       {
         "title": "Archivio",

@@ -5,6 +5,7 @@ import { EMBLEMS } from "./emblems";
 import { MEDIA, VENUS_PORTRAITS } from "./media";
 import { createPublicClient } from "./supabase/public";
 import { SITE_URL } from "./site-url";
+import { MODERN_PATHS, normalizeMediaDefaults, setOf } from "./media-defaults";
 
 export type Img = StaticImageData | string;
 /** Generated editorial images kept in Storage (bucket media, folder gen/), imported with the hov-import function. */
@@ -33,7 +34,7 @@ const gen = (folder: string, k: string) => `${GEN}/${folder}/${k}.png`;
 export const SIGN_KEYS = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"] as const;
 
 /** Every replaceable image of the site: its key, its group in the dashboard and the built-in original. */
-export const MEDIA_SLOTS: { group: string; key: string; label: string; original: Img }[] = [
+export const MEDIA_SLOTS: { group: string; key: string; label: string; original: Img; modern?: string }[] = ([
   { group: "home", key: "hero", label: "Hero", original: MEDIA.hero.src },
   ...(["repair", "fitting", "archive", "packaging"] as const).map((k) => ({ group: "atelier", key: `atelier.${k}`, label: k, original: ATELIER_IMAGES[k] })),
   ...SIGN_KEYS.map((s) => ({ group: "portraits", key: `portrait.${s}`, label: s, original: VENUS_PORTRAITS[s]! })),
@@ -54,7 +55,7 @@ export const MEDIA_SLOTS: { group: string; key: string; label: string; original:
   ...DECOR_KEYS.map((k) => ({ group: "decor", key: `decor.${k}`, label: k, original: decorSrc(k) })),
   ...APP_KEYS.map((k) => ({ group: "app", key: `app.${k}`, label: k, original: gen("app", k) })),
   ...LAB_KEYS.map((k) => ({ group: "lab", key: `lab.${k}`, label: k, original: gen("lab", k) })),
-];
+] as { group: string; key: string; label: string; original: Img; modern?: string }[]).map((s) => (MODERN_PATHS[s.key] ? { ...s, modern: `${GEN}/${MODERN_PATHS[s.key]}` } : s));
 
 /** Small decorative pictures (medallions, moon phases, empty states…) for client components, keyed like "number.7". */
 export async function getUiMedia(): Promise<Record<string, string>> {
@@ -79,10 +80,15 @@ export async function getEmblemOverrides(): Promise<Record<string, string>> {
   return Object.fromEntries(SIGN_KEYS.filter((s) => o[`emblem.${s}`]).map((s) => [s, o[`emblem.${s}`]!]));
 }
 
+/** Own uploads (site_media) plus, where no upload exists, the modern «Default 1» picture of the slots that have one. */
 export const getMediaOverrides = cache(async function getMediaOverrides(): Promise<Record<string, string>> {
   try {
-    const { data } = await createPublicClient().from("site_media").select("key, url");
-    return Object.fromEntries((data ?? []).map((r) => [r.key, r.url]));
+    const sb = createPublicClient();
+    const [{ data }, { data: def }] = await Promise.all([sb.from("site_media").select("key, url"), sb.from("site_settings").select("value").eq("key", "media_defaults").maybeSingle()]);
+    const own = Object.fromEntries((data ?? []).map((r) => [r.key, r.url as string]));
+    const d = normalizeMediaDefaults(def?.value);
+    const modern = Object.fromEntries(Object.entries(MODERN_PATHS).filter(([k]) => !own[k] && setOf(d, k) === "d1").map(([k, p]) => [k, `${GEN}/${p}`]));
+    return { ...modern, ...own };
   } catch {
     return {};
   }

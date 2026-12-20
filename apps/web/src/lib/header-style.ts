@@ -238,11 +238,11 @@ export function normalizeHeader(v: unknown): HeaderStyle {
 
 export const fontOf = (id: string) => HEADER_FONTS.find((f) => f.id === id) ?? HEADER_FONTS[0]!;
 
-/** Google Fonts stylesheet for the fonts in use (null when only the site's own fonts are used). */
+/** Google Fonts stylesheet (served from our domain, see /api/gfonts) for the fonts in use (null when only the site's own fonts are used). */
 export function headerFontsHref(s: HeaderStyle): string | null {
   const ids = new Set([s.font, ...Object.values(s.items).map((x) => x.font).filter(Boolean)] as string[]);
   const fams = [...ids].map((id) => fontOf(id).google).filter(Boolean);
-  return fams.length ? `https://fonts.googleapis.com/css2?${fams.map((f) => `family=${f}`).join("&")}&display=swap` : null;
+  return fams.length ? `/api/gfonts/css?${fams.map((f) => `family=${f}`).join("&")}&display=swap` : null;
 }
 
 const XL = "@media (min-width:1280px)";

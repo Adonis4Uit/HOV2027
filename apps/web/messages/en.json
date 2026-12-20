@@ -382,7 +382,7 @@
       "archetype": "The Storyteller",
       "essence": "Two moods a day is normal: prints, scarves and pieces that start a conversation.",
       "fabrics": "Printed silk · Fine knit · Cotton poplin",
-      "signature": "A 1960s graphic silk blouse"
+      "signature": "A graphic silk blouse, pre-loved"
     },
     "cancer": {
       "archetype": "The Keeper",
@@ -394,7 +394,7 @@
       "archetype": "The Sovereign",
       "essence": "You were made to be lit: gold, volume and an entrance nobody forgets.",
       "fabrics": "Lamé · Velvet · Faux fur",
-      "signature": "A 1970s gold lamé gown"
+      "signature": "A liquid gold draped dress"
     },
     "virgo": {
       "archetype": "The Purist",
@@ -418,19 +418,19 @@
       "archetype": "The Voyager",
       "essence": "Clothes for somewhere else: suede, silk scarves and pockets for a passport.",
       "fabrics": "Suede · Silk twill · Washed cotton",
-      "signature": "A vintage suede safari jacket"
+      "signature": "A pre-loved suede utility jacket"
     },
     "capricorn": {
       "archetype": "The Architect",
       "essence": "Structure that outlives seasons: archive wool, high collars, quiet authority.",
       "fabrics": "Boiled wool · Tweed · Fine leather",
-      "signature": "A structured 1940s wool coat"
+      "signature": "A structured wool coat, pre-loved from a recent collection"
     },
     "aquarius": {
       "archetype": "The Futurist",
       "essence": "Yesterday's idea of tomorrow: metallics, geometry and a cool distance.",
       "fabrics": "Metallic jersey · Vinyl · Technical silk",
-      "signature": "A 1960s silver space-age dress"
+      "signature": "A silver metallic piece, Y2K or today"
     },
     "pisces": {
       "archetype": "The Dreamer",
@@ -586,7 +586,7 @@
     "aries": {
       "intro": "Venus in Aries wants to arrive first. Clothes are a declaration, never an apology: clean lines, strong shoulders, a red that means it.",
       "silhouettes": "Sharp shoulders · Straight trousers · Short jackets",
-      "eras": "1980s Paris tailoring · 1960s mod"
+      "eras": "1990s power tailoring · 2010s sharp suiting"
     },
     "taurus": {
       "intro": "Venus in Taurus chooses with the hands. Weight, warmth and gold that will still be loved in twenty years.",
@@ -596,27 +596,27 @@
     "gemini": {
       "intro": "Venus in Gemini dresses for conversation. Prints, scarves and two moods in one outfit are not indecision: they are wit.",
       "silhouettes": "Shirt dresses · Cropped jackets · Layered scarves",
-      "eras": "1960s graphic prints · Y2K"
+      "eras": "2000s graphic prints · Y2K"
     },
     "cancer": {
       "intro": "Venus in Cancer wears memory. Softness is armour: pale silk, pearls and pieces that already have a story.",
       "silhouettes": "Wrap tops · Slip dresses · Soft cardigans",
-      "eras": "1930s bias cut · 1990s slip dresses"
+      "eras": "1990s slip dresses · 2010s soft knits"
     },
     "leo": {
       "intro": "Venus in Leo was made to be lit. Gold, volume and a long train: the room should notice before you speak.",
       "silhouettes": "Gowns with trains · Capes · Statement collars",
-      "eras": "1970s disco · 1980s couture"
+      "eras": "1980s glam · 2000s gold"
     },
     "virgo": {
       "intro": "Venus in Virgo finds pleasure in precision. Perfect seams, honest linen, the right button in the right place.",
       "silhouettes": "Shirt dresses · Straight suits · Pleated skirts",
-      "eras": "1990s Antwerp · 1950s day dresses"
+      "eras": "1990s Antwerp · 2010s quiet luxury"
     },
     "libra": {
       "intro": "Venus in Libra dresses in balance. Couture proportions, soft colour and one perfect detail that ties it together.",
       "silhouettes": "Fitted bodices · Full skirts · Opera gloves",
-      "eras": "1950s couture · 1980s cocktail"
+      "eras": "1980s cocktail · 2000s red carpet"
     },
     "scorpio": {
       "intro": "Venus in Scorpio reveals slowly. Leather, black lace and structure: control on the outside, heat underneath.",
@@ -626,22 +626,22 @@
     "sagittarius": {
       "intro": "Venus in Sagittarius dresses for somewhere else. Suede, silk scarves and pockets deep enough for a passport.",
       "silhouettes": "Safari jackets · Wide trousers · Riding boots",
-      "eras": "1970s travel · 1960s riviera"
+      "eras": "2000s utility · 2010s travel wear"
     },
     "capricorn": {
       "intro": "Venus in Capricorn invests in structure. Archive wool, high collars and quiet authority that outlives every season.",
       "silhouettes": "Structured coats · Pencil skirts · Gloves",
-      "eras": "1940s tailoring · 1990s minimalism"
+      "eras": "1990s minimalism · 2010s tailoring"
     },
     "aquarius": {
       "intro": "Venus in Aquarius wears yesterday's idea of tomorrow. Metallics, geometry and a cool distance nobody can copy.",
       "silhouettes": "Shift dresses · Geometric coats · White boots",
-      "eras": "1960s space age · Y2K"
+      "eras": "Y2K metallics · 2020s tech fabrics"
     },
     "pisces": {
       "intro": "Venus in Pisces dresses like water. Sheer layers, misty colour and fabric that keeps moving after you stop.",
       "silhouettes": "Layered gowns · Bias-cut slips · Floating sleeves",
-      "eras": "1930s chiffon · 1970s romanticism"
+      "eras": "1990s chiffon · 2000s romanticism"
     }
   },
   "Journal": {
@@ -786,7 +786,7 @@
     "steps": [
       {
         "title": "Sourcing",
-        "text": "Archives, estates and dealers across Paris, Milan, London and Antwerp. We buy only what we would keep."
+        "text": "Second-hand boutiques, private wardrobes and archives across Paris, Milan, London and Antwerp. We buy only what we would keep."
       },
       {
         "title": "Inspection",
@@ -794,7 +794,7 @@
       },
       {
         "title": "Repair",
-        "text": "Hand repairs with period-correct thread and buttons. Nothing is altered beyond what the piece needs."
+        "text": "Hand repairs with matching thread and buttons. Nothing is altered beyond what the piece needs."
       },
       {
         "title": "Archive",

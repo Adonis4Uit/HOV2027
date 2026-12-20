@@ -4,7 +4,8 @@ import Image, { type StaticImageData } from "next/image";
 import { useRef, useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { useRouter } from "@/i18n/navigation";
-import { saveMedia } from "@/lib/actions/admin";
+import { saveMedia, setSetting } from "@/lib/actions/admin";
+import type { MediaDefaults, MediaSet } from "@/lib/media-defaults";
 import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -15,15 +16,36 @@ import { useToast } from "./Toaster";
 import { uploadMedia } from "@/lib/files/upload";
 import { SourceBadge } from "./SourceBadge";
 
-type Slot = { group: string; key: string; label: string; original: StaticImageData | string };
+type Slot = { group: string; key: string; label: string; original: StaticImageData | string; modern?: string };
 
 /** Every editorial image, grouped; each can be replaced by an upload or returned to the original. */
-export function MediaManager({ slots, overrides, signNames, d }: { slots: Slot[]; overrides: Record<string, string>; signNames: Record<string, string>; d: AdminDict }) {
+export function MediaManager({ slots, overrides, signNames, d, defaults }: { slots: Slot[]; overrides: Record<string, string>; signNames: Record<string, string>; d: AdminDict; defaults: MediaDefaults }) {
   const t = d.media;
+  const router = useRouter();
+  const toast = useToast();
+  const [def, setDef] = useState(defaults);
+  const [saving, startSave] = useTransition();
+  const saveDef = (next: MediaDefaults) => {
+    setDef(next);
+    startSave(async () => {
+      const r = await setSetting("media_defaults", next);
+      toast(r.ok ? t.defSaved : `${d.common.error} (${r.error})`, r.ok ? undefined : "error");
+      router.refresh();
+    });
+  };
   const groups = [...new Set(slots.map((s) => s.group))];
   const [g, setG] = useState(groups[0]!);
   return (
     <div className="space-y-4">
+      <section className="rounded-xl border border-black/[0.06] bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0 flex-1 basis-64">
+            <p className="text-sm font-semibold">{t.defTitle}</p>
+            <p className="mt-1 text-xs leading-relaxed text-black/55 dark:text-white/55">{t.defLead}</p>
+          </div>
+          <SetSwitch value={def.pick} disabled={saving} labels={[t.def1, t.def2]} onChange={(v) => v && saveDef({ ...def, pick: v })} />
+        </div>
+      </section>
       <div className="-mx-1 flex gap-1 overflow-x-auto hov-noscrollbar px-1">
         {groups.map((x) => {
           const n = slots.filter((s) => s.group === x && overrides[s.key]).length;
@@ -36,14 +58,14 @@ export function MediaManager({ slots, overrides, signNames, d }: { slots: Slot[]
       </div>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
         {slots.filter((s) => s.group === g).map((s) => (
-          <Tile key={s.key} slot={s} url={overrides[s.key]} label={signNames[s.label] ?? s.label} d={d} />
+          <Tile key={s.key} slot={s} url={overrides[s.key]} label={signNames[s.label] ?? s.label} d={d} pin={def.slots[s.key]} site={def.pick} saving={saving} onPin={(v) => { const slots2 = { ...def.slots }; if (v) slots2[s.key] = v; else delete slots2[s.key]; saveDef({ ...def, slots: slots2 }); }} />
         ))}
       </div>
     </div>
   );
 }
 
-function Tile({ slot, url, label, d }: { slot: Slot; url?: string; label: string; d: AdminDict }) {
+function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; url?: string; label: string; d: AdminDict; pin?: MediaSet; site: MediaSet; saving: boolean; onPin: (v: MediaSet | null) => void }) {
   const t = d.media;
   const router = useRouter();
   const file = useRef<HTMLInputElement>(null);
@@ -51,7 +73,8 @@ function Tile({ slot, url, label, d }: { slot: Slot; url?: string; label: string
   const [err, setErr] = useState("");
   const [lib, setLib] = useState(false);
   const libText = libraryLabels(useLocale()).open;
-  const src = url || slot.original;
+  const set = pin ?? site;
+  const src = url || (slot.modern && set === "d1" ? slot.modern : slot.original);
   const toast = useToast();
   const done = (r: { ok: boolean; error?: string }) => {
     if (r.ok) toast(`${label} · ${d.common.saved}`);
@@ -103,10 +126,31 @@ function Tile({ slot, url, label, d }: { slot: Slot; url?: string; label: string
             </button>
           )}
         </div>
+        {slot.modern && (
+          <div className="flex rounded-md border border-black/10 p-0.5 text-[10px] dark:border-white/15">
+            {([[null, t.defSite], ["d1", "1"], ["d2", "2"]] as const).map(([v, l]) => (
+              <button key={String(v)} type="button" disabled={saving} onClick={() => onPin(v)} title={v === "d1" ? t.def1 : v === "d2" ? t.def2 : t.defSite} className={cn("h-6 min-w-0 flex-1 truncate rounded px-1.5 transition", (pin ?? null) === v ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/55 dark:text-white/55")}>
+                {l}
+              </button>
+            ))}
+          </div>
+        )}
         {err && <p className="text-[11px] text-red-700">{err}</p>}
       </figcaption>
       <MediaLibrary open={lib} onClose={() => setLib(false)} onPick={(u) => u[0] && start(async () => done(await saveMedia(slot.key, u[0]!)))} />
       <input ref={file} type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden onChange={(e) => { upload(e.target.files?.[0]); e.target.value = ""; }} />
     </figure>
+  );
+}
+
+function SetSwitch({ value, labels, disabled, onChange }: { value: MediaSet; labels: [string, string]; disabled?: boolean; onChange: (v: MediaSet) => void }) {
+  return (
+    <div className="flex shrink-0 rounded-full border border-black/10 p-1 text-xs dark:border-white/15">
+      {(["d1", "d2"] as const).map((v, i) => (
+        <button key={v} type="button" disabled={disabled} onClick={() => onChange(v)} className={cn("h-8 rounded-full px-3.5 whitespace-nowrap transition", value === v ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 dark:text-white/60")}>
+          {labels[i]}
+        </button>
+      ))}
+    </div>
   );
 }
