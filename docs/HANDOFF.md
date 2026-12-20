@@ -1855,3 +1855,8 @@ Realigned from sessions 30–31. Checked: `hov_import_queue` rows 100–153 all 
   in `~/tsccheck/r` on the hosting account; run in the background with hosting_shell_run:
   `cd ~/tsccheck/r && git pull -q && cd apps/web && ../../node_modules/.bin/tsc --noEmit -p tsconfig.json > ~/tsccheck/tsc.log 2>&1`
   (about 60 s; 4eff03d = exit 0). Failed build logs: `hosting_get-deployment` with `_save_result_to_file`, `.logs.logs`.
+- 19:30: every controlled `<input type="number">` is now `NumInput` (components/ui/NumInput.tsx: keeps the typed text,
+  selects all on focus, so no stuck «0»; GenManager, GenPolicyEditor, GenProblems converted, the rest already used it;
+  range sliders untouched). New number fields: always `NumInput`. Generators › product: `CopyBar` «Copy to every other
+  report» / «Copy to…» for the models and for the writing rules (then Save). `gen_order` daily limit `perDay` now counts
+  only the same product (migration gen_order_limit_per_product). Typecheck 97109f7 = exit 0.
