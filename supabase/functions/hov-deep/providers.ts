@@ -93,7 +93,8 @@ export type ChatOut = { text: string; real: string; tin: number | null; tout: nu
  * One chat completion. Tries every key of the provider (starting from the last one that worked) when a key is out of
  * quota or refused. Throws Error(message) when nothing answered.
  */
-export async function chat(model: string, body: Record<string, unknown>, timeoutSec = 45, fallback = "nano"): Promise<ChatOut> {
+/** `deadline` (ms since epoch, optional): never wait past it, also across keys (the writer has a time budget). */
+export async function chat(model: string, body: Record<string, unknown>, timeoutSec = 45, fallback = "nano", deadline?: number): Promise<ChatOut> {
   const { p, model: id } = route(model, fallback);
   const P = PROV[p]!;
   if (p === "cloudflare" && !env("CLOUDFLARE_ACCOUNT_ID")) throw new Error("nokey (CLOUDFLARE_ACCOUNT_ID)");
@@ -103,8 +104,10 @@ export async function chat(model: string, body: Record<string, unknown>, timeout
   let last = "";
   for (const k of order) {
     const key = k >= 0 ? keys[k]! : "";
+    const left = deadline ? Math.floor((deadline - Date.now()) / 1000) : 9999;
+    if (left < 8) { last = last || "timeout"; break; }
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), Math.max(5, Math.min(120, timeoutSec)) * 1000);
+    const timer = setTimeout(() => ctl.abort(), Math.max(5, Math.min(120, timeoutSec, left)) * 1000);
     try {
       const headers: Record<string, string> = { "Content-Type": "application/json" };
       if (key) Object.assign(headers, P.header ? P.header(key) : { Authorization: `Bearer ${key}` });

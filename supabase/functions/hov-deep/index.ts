@@ -9,7 +9,7 @@
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { billingOf, chat, costOf, route, type Sub } from "./providers.ts";
-import { modelChain, normalizePolicy, styleRules } from "../../../apps/web/src/lib/gen-policy.ts";
+import { fixModel, modelChain, normalizePolicy, styleRules } from "../../../apps/web/src/lib/gen-policy.ts";
 import { cleanReport, langCheck, type GenLang } from "../../../apps/web/src/lib/gen-text.ts";
 
 const URL = Deno.env.get("SUPABASE_URL")!;
@@ -86,10 +86,17 @@ Deno.serve(async (req) => {
   const bill = new Map(await Promise.all(all.map(async (m) => [m, await billingOf(m, subs).catch(() => "paid")] as const)));
   const chain = modelChain(pol, { product: [], house, fallback: WRITE }, (m) => bill.get(m) !== "paid", off);
   const sys2 = system + "\n" + styleRules(pol, LANG[lang] ?? "Polish");
-  for (const model of chain) {
+  // The member waits for the answer: stay well inside the server time limit, so the refund below always runs.
+  const deadline = Date.now() + 115_000;
+  const job = `deep:${kind}`;
+  const ev = (level: string, step: string, x: { model?: string; ms?: number; msg?: string } = {}) => db.from("gen_events").insert({ job, level, step, model: x.model ?? null, ms: x.ms ?? null, msg: x.msg?.slice(0, 600) ?? null, detail: { user: uid } }).then(() => {}, () => {});
+  const errors: string[] = [];
+  for (const model of chain.map(fixModel)) {
     const t0 = Date.now();
+    if (deadline - t0 < 25_000) { errors.push(`${model}: no time left`); break; }
+    const mo = pol.opts?.[model] ?? {};
     try {
-      const r = await chat(model, { messages: [{ role: "system", content: sys2 }, { role: "user", content: prompt }], temperature: 0.75, max_tokens: 3200 }, 80);
+      const r = await chat(model, { messages: [{ role: "system", content: sys2 }, { role: "user", content: prompt }], temperature: mo.temperature ?? 0.75, max_tokens: mo.maxTokens ?? 3200, ...(mo.reasoning ? { reasoning_effort: mo.reasoning } : {}) }, Math.min(mo.timeout ?? 80, 80), "nano", deadline);
       const text = pol.clean ? cleanReport(r.text) : r.text.replace(/\r/g, "").replace(/^```[a-z]*\n?|```$/g, "").trim();
       if (text.length < 400) throw new Error("short");
       // A text in another language (or titles in one, text in another) goes to the next model; the last one is kept.
@@ -101,10 +108,21 @@ Deno.serve(async (req) => {
       const { data: row } = await db.from("app_deep_readings").insert({ user_id: uid, kind, subject, lang, title, body: text, model: r.real || model, cost: charged }).select("id").single();
       return json({ ok: true, id: row?.id ?? null, title, body: text, credits: p.credits ?? null, cost: charged });
     } catch (e) {
-      await db.from("vision_calls").insert({ who: `u:${uid}`, user_id: uid, kind: `deep:${kind}`, model, ok: false, ms: Date.now() - t0, error: (e instanceof Error ? e.message : "error").slice(0, 200), provider: route(model).p }).then(() => {}, () => {});
+      const msg = (e instanceof Error ? e.message : "error").slice(0, 200);
+      errors.push(`${model}: ${msg}`);
+      await db.from("vision_calls").insert({ who: `u:${uid}`, user_id: uid, kind: `deep:${kind}`, model, ok: false, ms: Date.now() - t0, error: msg, provider: route(model).p }).then(() => {}, () => {});
+      await ev("error", "failed", { model, ms: Date.now() - t0, msg });
     }
   }
-  // Every model failed: the Venus Point go back.
+  // Every model failed: the Venus Point go back, the member and the admins are told (Admin › AI reports › Problems).
   if (charged > 0) await db.rpc("app_deep_refund", { p_user: uid, p_n: charged, p_ref: `refund:deep.${kind}:${key}` });
+  await ev("error", "gave-up", { msg: `every model failed${charged > 0 ? `; ${charged} Venus Point given back` : ""}: ${errors.join(" · ").slice(0, 400)}` });
+  if (charged > 0) await db.from("notifications").insert({ user_id: uid, kind: "deep_refunded", href: "/hovapp", icon: "bell",
+    title: { pl: "Zwróciliśmy Twoje Venus Point", en: "Your Venus Point are back", it: "Ti abbiamo restituito i Venus Point" },
+    body: { pl: `Odczyt się nie udał, więc ${charged} Venus Point wróciło na Twoje konto. Spróbuj ponownie za chwilę.`, en: `The reading did not work, so ${charged} Venus Point are back in your account. Try again in a moment.`, it: `La lettura non è riuscita: ${charged} Venus Point sono tornati nel tuo account. Riprova tra poco.` } }).then(() => {}, () => {});
+  const { data: admins } = await db.rpc("gen_admin_targets");
+  for (const a of (admins ?? []) as { user_id: string }[]) await db.from("notifications").insert({ user_id: a.user_id, kind: "gen_admin_deep", href: "/admin/reports?g=problems", icon: "shield",
+    title: { pl: "Głęboki odczyt nie powiódł się", en: "A deep reading failed", it: "Una lettura profonda non è riuscita" },
+    body: { pl: `${kind}: wszystkie modele zawiodły`, en: `${kind}: every model failed`, it: `${kind}: tutti i modelli hanno fallito` } }).then(() => {}, () => {});
   return json({ ok: false, error: "ai", refunded: charged });
 });
