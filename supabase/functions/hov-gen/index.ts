@@ -112,7 +112,7 @@ async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | 
   // A report shorter than 60% of what was asked is not accepted (a model that stopped half-way): the next model writes it.
   const need = Math.min(min, Math.max(1200, Math.round(min * 0.6)));
   // Enough tokens for the words asked (thinking models spend part of them before writing).
-  const maxTok = Math.min(16000, Math.max(800, Number(p.maxTokens) || 5000, Math.round((words[1] * pol.length) / 100 * 2.2)));
+  const maxTok = Math.min(16000, Math.max(800, Number(p.maxTokens) || 5000, Math.round((words[1] * pol.length) / 100 * 3)));
   const lang = (["pl", "en", "it"].includes(o.lang) ? o.lang : "pl") as GenLang;
   const errors: string[] = [];
   const jid = job?.id ?? null;
@@ -143,6 +143,11 @@ async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | 
         if (!/exhaust|output token limit|reasoning|too long \(more tokens\)/i.test(m)) throw e;
         if (job) await ev(jid, jkind, "warn", "retry-model", { model, msg: `${m.slice(0, 140)} → again with max_tokens 16000, reasoning low` });
         r = await chat(model, { ...body, max_tokens: 16000, reasoning_effort: "low" }, wait, "nano", job?.deadline);
+      }
+      // Cut at the token limit (the end of the report is missing): once more with all the room there is.
+      if ((r.raw as { choices?: { finish_reason?: string }[] } | null)?.choices?.[0]?.finish_reason === "length" && Number(body.max_tokens) < 16000) {
+        if (job) await ev(jid, jkind, "warn", "cut", { model, msg: `stopped at ${body.max_tokens} tokens (text cut): again with 16000` });
+        r = await chat(model, { ...body, max_tokens: 16000 }, wait, "nano", job?.deadline);
       }
       let text = pol.clean ? cleanReport(r.text) : r.text.replace(/\r/g, "").replace(/^```[a-z]*\n?|```$/g, "").replace(/\*\*/g, "").trim();
       if (text.length < need) throw new Error(`short (${text.length} of at least ${need} characters)`);
@@ -427,7 +432,9 @@ Deno.serve(async (req) => {
     const again = !!staff && body.again === true;
     // A writer that died long ago: the sweep would restart it; the page may ask too.
     const stale = o.status === "generating" && Date.now() - new Date(o.updated_at).getTime() > 300_000;
-    if (!["paid", "failed", "retry"].includes(o.status) && !stale && !(again && o.status === "ready")) return json({ ok: true, status: o.status });
+    // The house may write again anything already paid (ready, cancelled, stuck), not what waits for payment or was refunded.
+    const houseAgain = again && !["pending", "refunded"].includes(o.status);
+    if (!["paid", "failed", "retry"].includes(o.status) && !stale && !houseAgain) return json({ ok: true, status: o.status });
     // The buyer cannot jump the queue of automatic retries; the house can.
     if (o.status === "retry" && !staff && o.next_at && new Date(o.next_at).getTime() > Date.now()) return json({ ok: true, status: "retry" });
     if (o.status === "failed" && !staff) return json({ ok: false, error: "tries" });

@@ -24,6 +24,7 @@ type Ev = { id: number; at: string; order_id: string | null; job: string; level:
 
 const TX = {
   it: {
+    d: { created: "Creato", paid: "Pagato", ready: "Pronto", took: "Durata", chars: "Caratteri", lang: "Lingua", pay: "Pagamento", noLog: "Ancora nessuna riga nel terminale (i report scritti prima del 20/12 non ne hanno; si riempie a ogni nuova scrittura).", info: "Info", infoT: "Info e terminale", strip: "{n} report con problemi: bloccati, in nuovo tentativo o non riusciti. Tocca per vederli." },
     title: "Problemi e stalli", lead: "Report e lavori dell’IA bloccati, in attesa di un nuovo tentativo, non riusciti o da rimborsare. L’app riprova da sola secondo le regole sotto; qui vedi tutto quello che è successo e puoi intervenire.",
     f: { open: "Da guardare", all: "Tutti con errori", deep: "Letture profonde", log: "Terminale di oggi" },
     k: { stuck: "Bloccati ora", retry: "In nuovo tentativo", failed: "Non riusciti", refund: "Rimborsi da fare", deep: "Letture fallite (7 gg)" },
@@ -41,6 +42,7 @@ const TX = {
     migr: "La tabella del terminale non c’è ancora: va applicata la migrazione 2026-12-20_gen_recovery.sql.",
   },
   en: {
+    d: { created: "Created", paid: "Paid", ready: "Ready", took: "Took", chars: "Characters", lang: "Language", pay: "Payment", noLog: "No terminal lines yet (reports written before 20/12 have none; it fills at every new writing).", info: "Info", infoT: "Info and terminal", strip: "{n} reports with problems: stuck, trying again or failed. Tap to see them." },
     title: "Problems and stalls", lead: "Reports and AI jobs that are stuck, waiting for a new try, failed or to refund. The app tries again by itself with the rules below; here you see everything that happened and can step in.",
     f: { open: "To look at", all: "All with errors", deep: "Deep readings", log: "Today's terminal" },
     k: { stuck: "Stuck now", retry: "Trying again", failed: "Failed", refund: "Refunds to do", deep: "Failed readings (7 d)" },
@@ -58,6 +60,7 @@ const TX = {
     migr: "The terminal table is not there yet: the migration 2026-12-20_gen_recovery.sql must be applied.",
   },
   pl: {
+    d: { created: "Utworzono", paid: "Opłacono", ready: "Gotowe", took: "Czas", chars: "Znaki", lang: "Język", pay: "Płatność", noLog: "Brak linii w terminalu (raporty sprzed 20.12 ich nie mają; wypełnia się przy każdym nowym pisaniu).", info: "Info", infoT: "Info i terminal", strip: "{n} raportów z problemami: zablokowane, ponawiane lub nieudane. Dotknij, aby zobaczyć." },
     title: "Problemy i zastoje", lead: "Raporty i zadania AI, które utknęły, czekają na kolejną próbę, nie udały się albo wymagają zwrotu. Aplikacja ponawia sama według zasad poniżej; tutaj widzisz wszystko, co się stało, i możesz zareagować.",
     f: { open: "Do sprawdzenia", all: "Wszystkie z błędami", deep: "Głębokie odczyty", log: "Terminal z dziś" },
     k: { stuck: "Utknęły teraz", retry: "Ponawiane", failed: "Nieudane", refund: "Zwroty do zrobienia", deep: "Nieudane odczyty (7 dni)" },
@@ -94,7 +97,7 @@ export function hintOf(msg: string, L: Lang): string {
 }
 const linkFor = (msg: string) => (/\b40[13]\b|invalid.?api.?key|unauthori|permission|nokey/i.test(msg) ? "/admin/ai?tab=providers" : "/admin/reports");
 
-const stale = (o: GenOrder) => o.status === "generating" && !!o.updated_at && Date.now() - new Date(o.updated_at).getTime() > 240_000;
+export const stale = (o: GenOrder) => o.status === "generating" && !!o.updated_at && Date.now() - new Date(o.updated_at).getTime() > 240_000;
 const isOpen = (o: GenOrder) => !o.resolved_at && (o.status === "retry" || o.status === "failed" || stale(o) || !!o.refund_due);
 const levelCls = { info: "text-sky-300", ok: "text-emerald-300", warn: "text-amber-300", error: "text-red-300" } as const;
 const fmtT = (s: string) => new Date(s).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -207,6 +210,54 @@ function Terminal({ evs, t, toast, live }: { evs: Ev[]; t: T; toast: (s: string)
 }
 
 function ProblemRow({ o, g, t, x, L, open, toggle, reload, toast, onProduct, onRules }: { o: GenOrder; g: GenSettings; t: T; x: (typeof HX)[Lang]; L: Lang; open: boolean; toggle: () => void; reload: () => Promise<void>; toast: (s: string) => void; onProduct?: (k: string) => void; onRules?: () => void }) {
+  const title = gl(g.products[o.product]?.title, L) || o.product;
+  const st = stale(o) ? "stuck" : o.status;
+  return (
+    <li className={cn("rounded-2xl border bg-white dark:bg-[#17151A]", o.refund_due || st === "stuck" ? "border-red-400/50" : o.status === "retry" ? "border-amber-400/50" : "border-black/10 dark:border-white/10")}>
+      <button type="button" onClick={toggle} className="flex w-full flex-wrap items-center gap-2 p-4 text-left">
+        <b>#{o.number}</b><span className="min-w-0 truncate">{title}</span>
+        <StatusPill o={o} t={t} />
+        {o.refund_due && <span className="rounded-full bg-red-600 px-2 py-0.5 text-[11px] text-white">{t.k.refund}</span>}
+        {o.is_test && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] text-amber-800">test</span>}
+        <span className="w-full text-xs text-black/55 dark:text-white/55">
+          {t.buyer}: {o.email ?? "—"} · {o.method} {o.method === "credits" ? `${o.credits} VP` : `${o.price} ${o.currency}`} · {t.pass} {(o.rounds ?? 0) + (o.status === "retry" || o.status === "generating" ? 1 : 0)} · {t.tries} {o.tries ?? 0}
+          {o.next_at && o.status === "retry" ? ` · ${t.next} ${new Date(o.next_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : ""}
+          {o.cur_model && o.status === "generating" ? ` · ${t.now}: ${o.cur_model}` : ""}
+        </span>
+        {o.error && <span className="w-full truncate text-xs text-red-600 dark:text-red-300">{o.error}</span>}
+      </button>
+      {open && <div className="border-t border-black/5 p-4 dark:border-white/10"><OrderDetail o={o} g={g} reload={reload} onProduct={onProduct} onRules={onRules} /></div>}
+    </li>
+  );
+}
+
+/** How long it has been writing (or since it was paid): «12 min», «3 h 05». */
+export function since(iso: string | null | undefined) {
+  if (!iso) return "";
+  const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`;
+}
+
+/** The state of an order, with «stuck for 3 h 05» when a writer stopped answering. */
+export function StatusPill({ o, t: t0 }: { o: GenOrder; t?: T }) {
+  const lc = useLocale();
+  const t = t0 ?? TX[(["pl", "en", "it"].includes(lc) ? lc : "en") as Lang];
+  const st = stale(o) ? "stuck" : o.status;
+  const label = st === "stuck" ? `${t.k.stuck} · ${since(o.updated_at)}` : o.status === "generating" ? `${o.status} · ${since(o.updated_at)}` : o.status;
+  return <span className={cn("rounded-full px-2 py-0.5 text-[11px]", st === "stuck" || o.status === "failed" ? "bg-red-500/15 text-red-700 dark:text-red-300" : o.status === "retry" ? "bg-amber-500/15 text-amber-800 dark:text-amber-200" : o.status === "generating" ? "bg-sky-500/15 text-sky-800 dark:text-sky-200" : "bg-black/5 dark:bg-white/10")}>{label}</span>;
+}
+
+/**
+ * Everything about one order (also while it is being written): actions, models tried with their settings and why they
+ * failed, the live terminal, where to change things. Used by Problems and by the «Info» of every order in Orders.
+ */
+export function OrderDetail({ o, g, reload, onProduct, onRules }: { o: GenOrder; g: GenSettings; reload: () => Promise<void> | void; onProduct?: (k: string) => void; onRules?: () => void }) {
+  const lc = useLocale();
+  const L = (["pl", "en", "it"].includes(lc) ? lc : "en") as Lang;
+  const t = TX[L];
+  const x = HX[L];
+  const toast = useToast();
+  const open = true;
   const [evs, setEvs] = useState<Ev[]>([]);
   const [busy, setBusy] = useState(false);
   const [pick, setPick] = useState(false);
@@ -235,25 +286,25 @@ function ProblemRow({ o, g, t, x, L, open, toggle, reload, toast, onProduct, onR
     return out;
   }, [evs]);
   const chain = (evs.find((e) => e.step === "chain")?.detail?.chain as { m: string }[] | undefined)?.map((c) => c.m) ?? [];
-  const title = gl(g.products[o.product]?.title, L) || o.product;
-  const st = stale(o) ? "stuck" : o.status;
 
+  const fmt = (v?: string | null) => (v ? new Date(v).toLocaleString([], { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "—");
+  const took = o.ready_at && o.paid_at ? Math.round((new Date(o.ready_at).getTime() - new Date(o.paid_at).getTime()) / 1000) : null;
+  const tookTxt = took == null ? null : took < 120 ? `${took} s` : took < 7200 ? `${Math.round(took / 60)} min` : `${Math.floor(took / 3600)} h ${String(Math.round((took % 3600) / 60)).padStart(2, "0")}`;
+  const facts: [string, React.ReactNode][] = [
+    [t.status, <StatusPill key="s" o={o} t={t} />],
+    [t.d.created, fmt(o.created_at)], [t.d.paid, fmt(o.paid_at)], [t.d.ready, fmt(o.ready_at)],
+    [t.d.took, tookTxt ?? (o.status === "generating" ? `${since(o.updated_at)} …` : "—")],
+    [t.model, o.model ?? o.cur_model ?? "—"], [t.d.chars, o.body ? `${o.body.length.toLocaleString()}` : "—"],
+    [t.tries, `${o.tries ?? 0} · ${t.pass} ${o.rounds ?? 0}`], [t.buyer, o.email ?? "—"],
+    [t.d.lang, o.lang], [t.d.pay, `${o.method} ${o.method === "credits" ? `${o.credits} VP` : `${o.price} ${o.currency}`}${o.is_test ? " · test" : ""}`],
+  ];
   return (
-    <li className={cn("rounded-2xl border bg-white dark:bg-[#17151A]", o.refund_due || st === "stuck" ? "border-red-400/50" : o.status === "retry" ? "border-amber-400/50" : "border-black/10 dark:border-white/10")}>
-      <button type="button" onClick={toggle} className="flex w-full flex-wrap items-center gap-2 p-4 text-left">
-        <b>#{o.number}</b><span className="min-w-0 truncate">{title}</span>
-        <span className={cn("rounded-full px-2 py-0.5 text-[11px]", st === "stuck" || o.status === "failed" ? "bg-red-500/15 text-red-700 dark:text-red-300" : o.status === "retry" ? "bg-amber-500/15 text-amber-800 dark:text-amber-200" : "bg-black/5 dark:bg-white/10")}>{st === "stuck" ? t.k.stuck : o.status}</span>
-        {o.refund_due && <span className="rounded-full bg-red-600 px-2 py-0.5 text-[11px] text-white">{t.k.refund}</span>}
-        {o.is_test && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] text-amber-800">test</span>}
-        <span className="w-full text-xs text-black/55 dark:text-white/55">
-          {t.buyer}: {o.email ?? "—"} · {o.method} {o.method === "credits" ? `${o.credits} VP` : `${o.price} ${o.currency}`} · {t.pass} {(o.rounds ?? 0) + (o.status === "retry" || o.status === "generating" ? 1 : 0)} · {t.tries} {o.tries ?? 0}
-          {o.next_at && o.status === "retry" ? ` · ${t.next} ${new Date(o.next_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : ""}
-          {o.cur_model && o.status === "generating" ? ` · ${t.now}: ${o.cur_model}` : ""}
-        </span>
-        {o.error && <span className="w-full truncate text-xs text-red-600 dark:text-red-300">{o.error}</span>}
-      </button>
-      {open && (
-        <div className="space-y-4 border-t border-black/5 p-4 dark:border-white/10">
+        <div className="space-y-4">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-xl bg-black/[0.03] p-3 text-xs sm:grid-cols-4 dark:bg-white/5">
+            {facts.map(([k, v]) => <div key={k} className="min-w-0"><dt className="text-[10px] tracking-[0.1em] text-black/50 uppercase dark:text-white/50">{k}</dt><dd className="mt-0.5 truncate font-mono">{v}</dd></div>)}
+          </dl>
+          {o.error && <p className="rounded-lg bg-red-500/[0.06] p-3 text-xs break-words text-red-700 dark:text-red-300">{o.error}</p>}
+          {!evs.length && <p className="text-xs text-black/55 dark:text-white/55">{t.d.noLog}</p>}
           <div className="flex flex-wrap gap-2">
             <button type="button" disabled={busy} className={btnPrimary} onClick={() => void act(() => genStart(o.id, true), t.done)}>{t.a.again}</button>
             <button type="button" disabled={busy} className={btnGhost} onClick={() => setPick(true)}>{t.a.only}</button>
@@ -310,8 +361,6 @@ function ProblemRow({ o, g, t, x, L, open, toggle, reload, toast, onProduct, onR
             </div>
           </div>
         </div>
-      )}
-    </li>
   );
 }
 

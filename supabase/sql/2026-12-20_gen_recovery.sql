@@ -96,3 +96,7 @@ select cron.schedule('hov-gen-sweep', '* * * * *', $cron$
     or (status = 'generating' and updated_at < now() - interval '4 minutes')
     or (status = 'paid' and coalesce(paid_at, created_at) < now() - interval '2 minutes'))
 $cron$);
+
+-- The status «retry» (applied as migration gen_status_retry).
+alter table public.gen_orders drop constraint if exists gen_orders_status_check;
+alter table public.gen_orders add constraint gen_orders_status_check check (status in ('pending', 'paid', 'generating', 'retry', 'ready', 'failed', 'cancelled', 'refunded'));

@@ -16,7 +16,7 @@ import { cn } from "@/lib/cn";
 import { GEN_DEFAULT, GEN_STATUS, gl, type GenField, type GenOrder, type GenProduct, type GenSettings, type GL } from "@/lib/gen";
 import { genChain, genStart, genTest } from "@/lib/gen-client";
 import { DefOpt, GenPolicyEditor, HX, ModelList, ModelPicker, optimizedModels } from "./GenPolicyEditor";
-import { GenProblems, type Recovery } from "./GenProblems";
+import { GenProblems, OrderDetail, StatusPill, stale, type Recovery } from "./GenProblems";
 import { useLocale as useLc } from "next-intl";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useToast } from "./Toaster";
@@ -62,8 +62,13 @@ export function GenManager({ initial }: { initial: GenSettings }) {
   }, []);
   useEffect(() => {
     const count = async () => {
-      const { count: n } = await supabaseBrowser().from("gen_orders").select("id", { count: "exact", head: true }).in("status", ["retry", "failed"]).is("resolved_at", null);
-      setIssues(n ?? 0);
+      const sb = supabaseBrowser();
+      const [{ count: n }, { count: m }, { count: r }] = await Promise.all([
+        sb.from("gen_orders").select("id", { count: "exact", head: true }).in("status", ["retry", "failed"]).is("resolved_at", null),
+        sb.from("gen_orders").select("id", { count: "exact", head: true }).eq("status", "generating").lt("updated_at", new Date(Date.now() - 240_000).toISOString()),
+        sb.from("gen_orders").select("id", { count: "exact", head: true }).eq("refund_due", true),
+      ]);
+      setIssues((n ?? 0) + (m ?? 0) + (r ?? 0));
     };
     void count();
     const id = window.setInterval(() => void count(), 30000);
@@ -90,6 +95,13 @@ export function GenManager({ initial }: { initial: GenSettings }) {
           <button type="button" onClick={() => { if (confirm(t.sure)) { setG(GEN_DEFAULT); save(GEN_DEFAULT); } }} className={btnGhost}>{t.resetAll}</button>
         </div>
       </Card>
+      {issues > 0 && tab !== "problems" && (
+        <button type="button" onClick={() => setTab("problems")} className="flex w-full items-center gap-3 rounded-2xl border border-red-400/50 bg-red-500/[0.07] px-4 py-3 text-left text-sm text-red-800 transition hover:bg-red-500/[0.12] dark:text-red-200">
+          <span className="relative flex h-3 w-3 shrink-0"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-60" /><span className="relative inline-flex h-3 w-3 rounded-full bg-red-600" /></span>
+          <span className="min-w-0 flex-1">{({ it: "{n} report con problemi: bloccati, in nuovo tentativo, non riusciti o da rimborsare. Tocca per vederli.", en: "{n} reports with problems: stuck, trying again, failed or to refund. Tap to see them.", pl: "{n} raportów z problemami: zablokowane, ponawiane, nieudane lub do zwrotu. Dotknij, aby zobaczyć." } as Record<string, string>)[locale]!.replace("{n}", String(issues))}</span>
+          <span aria-hidden>→</span>
+        </button>
+      )}
       <div className="hov-scroll-x -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         {(Object.keys(t.tabs) as (keyof typeof t.tabs)[]).map((k) => (
           <button key={k} type="button" onClick={() => setTab(k)} className={cn("h-10 shrink-0 rounded-full border px-4 text-[13px] whitespace-nowrap", tab === k ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-[#111014]" : "border-black/10 dark:border-white/15")}>{t.tabs[k]}{k === "problems" && issues > 0 && <span className="ml-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] text-white">{issues}</span>}</button>
@@ -227,8 +239,9 @@ function Orders({ g, t }: { g: GenSettings; t: T }) {
   const [rows, setRows] = useState<GenOrder[]>([]);
   const [st, setSt] = useState("");
   const [open, setOpen] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
   const load = async () => { let q = supabaseBrowser().from("gen_orders").select("*").order("created_at", { ascending: false }).limit(150); if (st) q = q.eq("status", st); const { data } = await q; setRows((data as GenOrder[] | null) ?? []); };
-  useEffect(() => { void load(); }, [st]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { void load(); const id = window.setInterval(() => void load(), 10000); return () => window.clearInterval(id); }, [st]); // eslint-disable-line react-hooks/exhaustive-deps
   const set = async (id: string, s: string) => { await supabaseBrowser().rpc("gen_set_status", { p_id: id, p_status: s }); void load(); };
   return (
     <Card>
@@ -241,18 +254,20 @@ function Orders({ g, t }: { g: GenSettings; t: T }) {
           <li key={r.id} className="rounded-lg border border-black/10 p-3 text-sm dark:border-white/10">
             <div className="flex flex-wrap items-center gap-2">
               <b>#{r.number}</b><span>{gl(g.products[r.product]?.title, "en") || r.product}</span>
-              <span className="rounded-full bg-black/5 px-2 py-0.5 text-[11px] dark:bg-white/10">{r.status}</span>
+              <StatusPill o={r} />
               <span className="text-xs text-black/50 dark:text-white/50">{r.method} · {r.method === "credits" ? `${r.credits} VP` : `${r.price} ${r.currency}`} · {r.email} · {new Date(r.created_at).toLocaleString()}</span>
               {r.is_test && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] text-amber-800">test</span>}
             </div>
             {r.error && <p className="mt-1 text-xs break-words text-red-600">{r.error}</p>}
             <div className="mt-2 flex flex-wrap gap-2">
               {r.status === "pending" && <button type="button" className={btnGhost} onClick={async () => { await set(r.id, "paid"); await genStart(r.id); void load(); }}>{t.markPaid}</button>}
-              {["ready", "failed", "paid"].includes(r.status) && <button type="button" className={btnGhost} onClick={async () => { await genStart(r.id, true); void load(); }}>{t.again}</button>}
+              {(["ready", "failed", "paid", "retry", "cancelled"].includes(r.status) || stale(r)) && <button type="button" className={btnGhost} onClick={async () => { await genStart(r.id, true); void load(); }}>{t.again}</button>}
+              <button type="button" className={cn(btnGhost, (stale(r) || r.status === "failed" || r.status === "retry") && "border-red-400/60 text-red-700 dark:text-red-300")} onClick={() => setInfo(info === r.id ? null : r.id)}>ⓘ Info</button>
               {r.body && <button type="button" className={btnGhost} onClick={() => setOpen(open === r.id ? null : r.id)}>{t.open}</button>}
               {r.status !== "cancelled" && r.status !== "refunded" && <button type="button" className={btnGhost} onClick={() => void set(r.id, "cancelled")}>{t.cancel}</button>}
               {r.status !== "refunded" && r.status !== "pending" && <button type="button" className={btnDanger} onClick={() => confirm(t.sure) && void set(r.id, "refunded")}>{t.refund}</button>}
             </div>
+            {info === r.id && <div className="mt-3 border-t border-black/5 pt-3 dark:border-white/10"><OrderDetail o={r} g={g} reload={load} /></div>}
             {open === r.id && <pre className="mt-3 max-h-96 overflow-auto rounded-md bg-black/[0.03] p-3 text-xs whitespace-pre-wrap dark:bg-white/5">{r.body}</pre>}
           </li>
         ))}
