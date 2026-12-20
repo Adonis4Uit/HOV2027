@@ -1,3 +1,4 @@
+import type { GenPolicy } from "./gen-policy";
 /**
  * AI generators (reports): products that the AI of the house writes on demand, free or paid, on the site and in
  * the HOV APP. Saved in site_settings key `ai_gen` ({on, showReviews, launch, products}); the defaults are in
@@ -43,8 +44,10 @@ export type GenProduct = {
   pdf: boolean;
   email: boolean;
   perDay: number;
+  /** What this product changes in the house writing rules (empty = like the house). */
+  policy?: Partial<GenPolicy>;
 };
-export type GenSettings = { on: boolean; showReviews: boolean; launch: boolean; products: Record<string, GenProduct> };
+export type GenSettings = { on: boolean; showReviews: boolean; launch: boolean; products: Record<string, GenProduct>; /** The house writing rules (Admin › AI › Generators › Rules). */ policy: Partial<GenPolicy> };
 
 export const GEN_DEFAULT = DEF as unknown as GenSettings;
 export const GEN_KEYS = Object.keys(GEN_DEFAULT.products);
@@ -56,7 +59,7 @@ export function normalizeGen(v: unknown): GenSettings {
   const products: Record<string, GenProduct> = {};
   for (const [k, d] of Object.entries(GEN_DEFAULT.products)) products[k] = { ...d, ...(saved[k] ?? {}) } as GenProduct;
   for (const [k, p] of Object.entries(saved)) if (!products[k] && p && typeof p === "object") products[k] = { ...GEN_DEFAULT.products.first_letter!, ...p, calc: (p.calc ?? "none") as GenCalc } as GenProduct;
-  return { on: s.on !== false, showReviews: s.showReviews !== false, launch: s.launch === true, products };
+  return { on: s.on !== false, showReviews: s.showReviews !== false, launch: s.launch === true, products, policy: s.policy && typeof s.policy === "object" ? s.policy : {} };
 }
 
 export const genList = (g: GenSettings, place: "site" | "app") =>

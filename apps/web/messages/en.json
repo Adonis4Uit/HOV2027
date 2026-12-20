@@ -7213,7 +7213,11 @@
       "need": "Fill in: {f}",
       "login": "Sign in to order",
       "total": "Total",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "lang": "Language of the report",
+      "lang_pl": "Polish",
+      "lang_en": "English",
+      "lang_it": "Italian"
     },
     "err": {
       "auth": "Please sign in.",

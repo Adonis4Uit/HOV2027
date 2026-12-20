@@ -7213,7 +7213,11 @@
       "need": "Compila: {f}",
       "login": "Accedi per ordinare",
       "total": "Totale",
-      "cancel": "Annulla"
+      "cancel": "Annulla",
+      "lang": "Lingua del report",
+      "lang_pl": "Polacco",
+      "lang_en": "Inglese",
+      "lang_it": "Italiano"
     },
     "err": {
       "auth": "Accedi.",

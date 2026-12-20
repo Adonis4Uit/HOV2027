@@ -9,7 +9,9 @@
 // (Resend key from Vault, like hov-mail) unless the product has `email: false`.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { chat, costOf, route, type Sub } from "./providers.ts";
+import { billingOf, chat, costOf, route, type Sub } from "./providers.ts";
+import { allowedInput, modelChain, normalizePolicy, productPolicy, styleRules, type GenPolicy } from "../../../apps/web/src/lib/gen-policy.ts";
+import { cleanReport, langCheck, type GenLang } from "../../../apps/web/src/lib/gen-text.ts";
 // The default products (the same file the site uses); what the house saved in `ai_gen` goes on top.
 import DEF from "../../../apps/web/src/lib/gen-defaults.json" with { type: "json" };
 
@@ -34,7 +36,7 @@ type L = { pl?: string; en?: string; it?: string };
 type Product = {
   active?: boolean; title?: L; brief?: string; sections?: string; words?: [number, number]; models?: string[];
   temperature?: number; maxTokens?: number; minLength?: number; system?: string; email?: boolean; calc?: string;
-  fields?: { k: string; l?: L }[];
+  fields?: { k: string; l?: L }[]; policy?: Partial<GenPolicy>;
 };
 type Order = { id: string; number: number; user_id: string | null; email: string | null; product: string; lang: string; input: Record<string, unknown>; voice: string; gift: Record<string, string> | null; status: string; tries: number; is_test: boolean; updated_at: string };
 
@@ -43,49 +45,69 @@ async function cfg() {
     db.from("site_settings").select("value").eq("key", "ai").maybeSingle(),
     db.from("site_settings").select("value").eq("key", "ai_gen").maybeSingle(),
   ]);
-  return { ai: (a?.value ?? {}) as { on?: boolean; models?: Record<string, string[]>; off?: string[]; subs?: Sub[]; brain?: { on?: boolean; knowledge?: string } }, gen: (g?.value ?? {}) as { on?: boolean; products?: Record<string, Product> } };
+  return { ai: (a?.value ?? {}) as { on?: boolean; models?: Record<string, string[]>; off?: string[]; subs?: Sub[]; brain?: { on?: boolean; knowledge?: string } }, gen: (g?.value ?? {}) as { on?: boolean; products?: Record<string, Product>; policy?: Partial<GenPolicy> } };
 }
 
 const t = (x: L | undefined, lang: string) => (x ? (x as Record<string, string>)[lang] || x.en || x.pl || "" : "");
 
-function prompts(p: Product, o: Pick<Order, "lang" | "input" | "voice" | "gift">, know: string) {
+function prompts(p: Product, o: Pick<Order, "lang" | "input" | "voice" | "gift">, know: string, pol: GenPolicy = normalizePolicy({})) {
   const lang = LANG[o.lang] ?? "Polish";
-  const words = Array.isArray(p.words) ? p.words : [1500, 2500];
+  const w0 = Array.isArray(p.words) ? p.words : [1500, 2500];
+  const words = [Math.round((w0[0] * pol.length) / 100), Math.round((w0[1] * pol.length) / 100)];
   const sections = String(p.sections ?? "").split("\n").map((s) => s.trim()).filter(Boolean);
-  const gift = o.gift && (o.gift.to || o.gift.message) ? `\nThis report is a gift${o.gift.to ? ` for ${String(o.gift.to).slice(0, 60)}` : ""}${o.gift.from ? ` from ${String(o.gift.from).slice(0, 60)}` : ""}. Start with one short warm line of dedication${o.gift.message ? ` that includes this message: "${String(o.gift.message).slice(0, 300)}"` : ""}, then write the report to the person it is for.` : "";
-  const base = `You are the senior astrologer, numerologist and stylist of House of Venus (houseofvenus.pl), a boutique of one-of-a-kind vintage and couture pieces guided by the natal Venus. You write deep, personal, warm and precise reports for its clients. Write in ${lang}, addressing the person as "you". ${VOICE[o.voice] ?? VOICE.f} Use only the data given: never invent numbers, dates or placements; if a number is given, explain it, do not recompute it. Where the data is thin, say what it suggests, not more. No medical, legal or financial advice; no predictions of death, illness or disasters. Plain text: each section starts with a line "## Title" (titles in ${lang}); no other markdown, no emojis, no tables.`;
-  const system = (p.system?.trim() ? p.system.trim() : base) + know;
+  const gift = pol.know.gift && o.gift && (o.gift.to || o.gift.message) ? `\nThis report is a gift${o.gift.to ? ` for ${String(o.gift.to).slice(0, 60)}` : ""}${o.gift.from ? ` from ${String(o.gift.from).slice(0, 60)}` : ""}. Start with one short warm line of dedication${o.gift.message ? ` that includes this message: "${String(o.gift.message).slice(0, 300)}"` : ""}, then write the report to the person it is for.` : "";
+  const base = `You are the senior astrologer, numerologist and stylist of House of Venus (houseofvenus.pl), a boutique of one-of-a-kind vintage and couture pieces guided by the natal Venus. You write deep, personal, warm and precise reports for its clients. Write in ${lang}, addressing the person as "you". ${VOICE[o.voice] ?? VOICE.f} Use only the data given: never invent numbers, dates or placements; if a number is given, explain it, do not recompute it. Where the data is thin, say what it suggests, not more. No medical, legal or financial advice; no predictions of death, illness or disasters. Plain text: each section starts with a line "## Title" (titles in ${lang}).`;
+  const system = (p.system?.trim() ? p.system.trim() : base) + know + "\n" + styleRules(pol, lang);
   const fields: Record<string, unknown> = {};
-  for (const f of p.fields ?? []) if (o.input[f.k] != null && o.input[f.k] !== "") fields[t(f.l, "en") || f.k] = o.input[f.k];
+  const seen = allowedInput(pol, o.input);
+  for (const f of p.fields ?? []) if (seen[f.k] != null && seen[f.k] !== "") fields[t(f.l, "en") || f.k] = seen[f.k];
   const prompt = `Write ${p.brief || "a personal report"}\n${sections.length ? `Sections, in this order (translate the titles): ${sections.join(" | ")}\n` : ""}Length: ${words[0]}–${words[1]} words.${gift}\nThe person: ${JSON.stringify(fields).slice(0, 3000)}\nThe numbers (already computed, explain them): ${JSON.stringify(o.input.calc ?? {}).slice(0, 7000)}`;
   return { system, prompt };
 }
 
-async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | "voice" | "gift">, who: string, uid: string | null, ai: Awaited<ReturnType<typeof cfg>>["ai"], only?: string) {
-  const know = ai.brain?.on !== false && ai.brain?.knowledge?.trim() ? `\nAbout the house:\n${ai.brain.knowledge.trim().slice(0, 2000)}` : "";
-  const { system, prompt } = prompts(p, o, know);
+async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | "voice" | "gift">, who: string, uid: string | null, ai: Awaited<ReturnType<typeof cfg>>["ai"], only?: string, housePol?: Partial<GenPolicy>) {
+  const pol = productPolicy(normalizePolicy(housePol ?? {}), p.policy);
+  const know = pol.know.house && ai.brain?.on !== false && ai.brain?.knowledge?.trim() ? `\nAbout the house:\n${ai.brain.knowledge.trim().slice(0, 2000)}` : "";
+  const { system, prompt } = prompts(p, o, know, pol);
   const off = Array.isArray(ai.off) ? ai.off.map(String) : [];
   const own = Array.isArray(p.models) ? p.models.filter(Boolean) : [];
-  const chain = only ? [only] : (own.length ? own : Array.isArray(ai.models?.write) && ai.models!.write.length ? ai.models!.write : WRITE).filter((m) => !off.includes(route(m).p));
+  const house = Array.isArray(ai.models?.write) ? ai.models!.write : [];
   const subs = Array.isArray(ai.subs) ? ai.subs : [];
-  const min = Math.max(300, Number(p.minLength) || Math.round((Array.isArray(p.words) ? p.words[0] : 800) * 3));
+  const all = [...new Set([...pol.models, ...own, ...house, ...WRITE])];
+  const bill = new Map(await Promise.all(all.map(async (m) => [m, await billingOf(m, subs).catch(() => "paid")] as const)));
+  const chain = only ? [only] : modelChain(pol, { product: own, house, fallback: WRITE }, (m) => bill.get(m) !== "paid", off);
+  const min = Math.max(300, Number(p.minLength) || Math.round((Array.isArray(p.words) ? p.words[0] : 800) * 3 * (pol.length / 100)));
+  const lang = (["pl", "en", "it"].includes(o.lang) ? o.lang : "pl") as GenLang;
   const errors: string[] = [];
+  const log = (model: string, t0: number, extra: Record<string, unknown>) => db.from("vision_calls").insert({ who, user_id: uid, kind: `gen:${key}`, model, ms: Date.now() - t0, provider: route(model).p, ...extra }).then(() => {}, () => {});
   for (const model of chain) {
     const t0 = Date.now();
     try {
-      const r = await chat(model, { messages: [{ role: "system", content: system }, { role: "user", content: prompt }], temperature: Number(p.temperature ?? 0.75), max_tokens: Math.min(16000, Math.max(800, Number(p.maxTokens) || 5000)) }, 150);
-      const text = r.text.replace(/\r/g, "").replace(/^```[a-z]*\n?|```$/g, "").replace(/\*\*/g, "").trim();
+      const body = { messages: [{ role: "system", content: system }, { role: "user", content: prompt }], temperature: Number(p.temperature ?? 0.75), max_tokens: Math.min(16000, Math.max(800, Number(p.maxTokens) || 5000)) };
+      const r = await chat(model, body, 150);
+      let text = pol.clean ? cleanReport(r.text) : r.text.replace(/\r/g, "").replace(/^```[a-z]*\n?|```$/g, "").replace(/\*\*/g, "").trim();
       if (text.length < Math.min(min, 1200)) throw new Error(`short (${text.length})`);
-      const c = await costOf(model, r.tin, r.tout, r.cost, subs).catch(() => null);
-      await db.from("vision_calls").insert({ who, user_id: uid, kind: `gen:${key}`, model, ok: true, ms: Date.now() - t0, tokens_in: r.tin, tokens_out: r.tout, provider: route(model).p, real_model: r.real, billing: c?.billing ?? null, cost_usd: c?.real ?? null, est_usd: c?.est ?? null }).then(() => {}, () => {});
-      return { ok: true as const, text, model: r.real || model, ms: Date.now() - t0, cost: c?.real ?? c?.est ?? null };
+      let tin = r.tin, tout = r.tout;
+      // The whole report in the language asked: a mixed text is translated once by the same model, else next model.
+      if (pol.langCheck && !langCheck(text, lang).ok) {
+        const c0 = langCheck(text, lang);
+        const tr = await chat(model, { messages: [{ role: "system", content: `You translate texts into ${LANG[lang]}. Keep every line that starts with "## " as a title line (translate the title). Translate everything, change nothing else, add nothing.` }, { role: "user", content: text }], temperature: 0.2, max_tokens: body.max_tokens }, 150);
+        const t2 = pol.clean ? cleanReport(tr.text) : tr.text.trim();
+        if (!langCheck(t2, lang).ok || t2.length < text.length * 0.6) throw new Error(`language (${c0.titles ?? "?"}/${c0.body ?? "?"} instead of ${lang})`);
+        text = t2;
+        tin = (tin ?? 0) + (tr.tin ?? 0);
+        tout = (tout ?? 0) + (tr.tout ?? 0);
+      }
+      const c = await costOf(model, tin, tout, r.cost, subs).catch(() => null);
+      await log(model, t0, { ok: true, tokens_in: tin, tokens_out: tout, real_model: r.real, billing: c?.billing ?? null, cost_usd: c?.real ?? null, est_usd: c?.est ?? null });
+      return { ok: true as const, text, model: r.real || model, ms: Date.now() - t0, cost: c?.real ?? c?.est ?? null, tried: errors };
     } catch (e) {
       const msg = (e instanceof Error ? e.message : "error").slice(0, 200);
       errors.push(`${model}: ${msg}`);
-      await db.from("vision_calls").insert({ who, user_id: uid, kind: `gen:${key}`, model, ok: false, ms: Date.now() - t0, error: msg, provider: route(model).p }).then(() => {}, () => {});
+      await log(model, t0, { ok: false, error: msg });
     }
   }
-  return { ok: false as const, error: errors.join(" · ").slice(0, 900) || "no model" };
+  return { ok: false as const, error: errors.join(" · ").slice(0, 900) || "no model (check the policy: models, exclusions, free only)" };
 }
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -111,8 +133,8 @@ async function mailReady(o: Order, title: string) {
   await db.from("email_log").insert({ kind: "gen_ready", to_email: o.email, locale: o.lang, status: r?.ok ? "sent" : "error", ref: `gen:${o.id}`, error: r && !r.ok ? `http ${r.status}` : null }).then(() => {}, () => {});
 }
 
-async function run(o: Order, p: Product, ai: Awaited<ReturnType<typeof cfg>>["ai"]) {
-  const r = await write(p, o.product, o, o.user_id ? `u:${o.user_id}` : "gen", o.user_id, ai);
+async function run(o: Order, p: Product, ai: Awaited<ReturnType<typeof cfg>>["ai"], pol?: Partial<GenPolicy>) {
+  const r = await write(p, o.product, o, o.user_id ? `u:${o.user_id}` : "gen", o.user_id, ai, undefined, pol);
   const name = String(o.gift?.to || o.input.name || o.input.brand || o.input.surname || "").slice(0, 60);
   const title = `${t(p.title, o.lang) || o.product}${name ? ` · ${name}` : ""}`;
   if (r.ok) {
@@ -149,8 +171,19 @@ Deno.serve(async (req) => {
     if (!p) return json({ ok: false, error: "product" });
     const lang = ["pl", "en", "it"].includes(String(body.lang)) ? String(body.lang) : "pl";
     const o = { lang, input: (body.input ?? {}) as Record<string, unknown>, voice: String(body.voice ?? "f"), gift: (body.gift ?? null) as Record<string, string> | null };
-    if (body.show) return json({ ok: true, ...prompts(p, o, "") });
-    const r = await write(p, key || "test", o, `u:${uid}`, uid, ai, body.model ? String(body.model) : undefined);
+    const housePol = body.policy && typeof body.policy === "object" ? (body.policy as Partial<GenPolicy>) : gen.policy;
+    if (body.show) return json({ ok: true, ...prompts(p, o, "", productPolicy(normalizePolicy(housePol ?? {}), p.policy)) });
+    if (body.chain) {
+      const pol = productPolicy(normalizePolicy(housePol ?? {}), p.policy);
+      const subs = Array.isArray(ai.subs) ? ai.subs : [];
+      const own = Array.isArray(p.models) ? p.models.filter(Boolean) : [];
+      const house = Array.isArray(ai.models?.write) ? ai.models!.write : [];
+      const all = [...new Set([...pol.models, ...own, ...house, ...WRITE])];
+      const bill = new Map(await Promise.all(all.map(async (m) => [m, await billingOf(m, subs).catch(() => "paid")] as const)));
+      const chain = modelChain(pol, { product: own, house, fallback: WRITE }, (m) => bill.get(m) !== "paid", Array.isArray(ai.off) ? ai.off.map(String) : []);
+      return json({ ok: true, chain: chain.map((m) => ({ m, billing: bill.get(m) ?? "paid" })) });
+    }
+    const r = await write(p, key || "test", o, `u:${uid}`, uid, ai, body.model ? String(body.model) : undefined, housePol);
     return json(r);
   }
 
@@ -171,7 +204,7 @@ Deno.serve(async (req) => {
     const { data: claimed } = await db.from("gen_orders").update({ status: "generating", tries: o.tries + 1, updated_at: new Date().toISOString() }).eq("id", o.id).eq("status", was).select("id");
     if (!claimed?.length) return json({ ok: true, status: "generating" });
     // @ts-ignore EdgeRuntime exists on Supabase
-    EdgeRuntime.waitUntil(run(o, p, ai).catch(async (e) => { await db.from("gen_orders").update({ status: "failed", error: String(e).slice(0, 300) }).eq("id", o.id); }));
+    EdgeRuntime.waitUntil(run(o, p, ai, gen.policy).catch(async (e) => { await db.from("gen_orders").update({ status: "failed", error: String(e).slice(0, 300) }).eq("id", o.id); }));
     return json({ ok: true, status: "generating" });
   }
   return json({ ok: false, error: "op" }, 400);

@@ -7213,7 +7213,11 @@
       "need": "Uzupełnij pole: {f}",
       "login": "Zaloguj się, aby zamówić",
       "total": "Do zapłaty",
-      "cancel": "Anuluj"
+      "cancel": "Anuluj",
+      "lang": "Język raportu",
+      "lang_pl": "Polski",
+      "lang_en": "Angielski",
+      "lang_it": "Włoski"
     },
     "err": {
       "auth": "Zaloguj się.",

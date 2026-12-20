@@ -31,6 +31,10 @@ export const genStart = (id: string, again = false) => fn<{ ok: boolean; status?
 export const genTest = (product: string, def: GenProduct, input: Record<string, unknown>, lang: string, voice: string, model?: string, show = false) =>
   fn<{ ok: boolean; text?: string; model?: string; ms?: number; cost?: number | null; error?: string; system?: string; prompt?: string }>({ op: "test", product, def, input, lang, voice, model, show }, 200_000);
 
+/** The models the writer would try for a product, in order, with how each is paid (staff only). */
+export const genChain = (product: string, def: GenProduct, policy: unknown) =>
+  fn<{ ok: boolean; chain?: { m: string; billing: string }[]; error?: string }>({ op: "test", product, def, policy, chain: true }, 60_000);
+
 export async function genGet(id: string): Promise<GenOrder | null> {
   const { data } = await supabaseBrowser().from("gen_orders").select("*").eq("id", id).maybeSingle();
   return (data as GenOrder | null) ?? null;

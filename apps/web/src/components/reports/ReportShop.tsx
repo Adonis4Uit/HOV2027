@@ -108,6 +108,8 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
   const free = p.access !== "paid" || (pr === 0 && p.credits === 0);
   const [v, setV] = useState<Record<string, string>>({});
   const [voice, setVoice] = useState("f");
+  // The report is written in the language of the site; the reader may pick another.
+  const [lang, setLang] = useState(["pl", "en", "it"].includes(locale) ? locale : "pl");
   const [gift, setGift] = useState(false);
   const [g, setG] = useState({ to: "", from: "", message: "" });
   const [inv, setInv] = useState(false);
@@ -136,7 +138,7 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
     if (!consent) return setErr(t("err.consent"));
     setBusy(true);
     const input: Record<string, unknown> = { ...v, calc: genCalc(p.calc, v) };
-    const r = await genOrder({ product: key, input, lang: locale, voice, gift: gift && p.gift ? g : null, invoice: inv && !free ? iv : null, consent, method: free ? "free" : method, currency, email });
+    const r = await genOrder({ product: key, input, lang, voice, gift: gift && p.gift ? g : null, invoice: inv && !free ? iv : null, consent, method: free ? "free" : method, currency, email });
     if (!r.ok || !r.id) {
       setBusy(false);
       const code = r.need === "credits" ? "credits" : (r.error ?? "");
@@ -179,6 +181,14 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
                 )}
               </label>
             ))}
+            <div>
+              {label(t("form.lang"))}
+              <div className="flex flex-wrap gap-2">
+                {(["pl", "en", "it"] as const).map((x) => (
+                  <button key={x} type="button" aria-pressed={lang === x} onClick={() => setLang(x)} className={cn("min-h-10 px-4 text-[12px]", lang === x ? K.chipOn : K.chip)}>{t(`form.lang_${x}`)}</button>
+                ))}
+              </div>
+            </div>
             {p.voice && (
               <div>
                 {label(t("form.voice"))}

@@ -10,11 +10,12 @@ import { cn } from "@/lib/cn";
 import type { GenOrder } from "@/lib/gen";
 import { genGet, genStart, printReport } from "@/lib/gen-client";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { cleanReport } from "@/lib/gen-text";
 
 export function ReportBody({ text, app = false }: { text: string; app?: boolean }) {
   return (
     <div className={cn("space-y-3 text-[15.5px] leading-[1.75]", app ? "text-[color:var(--app-ink)]/85" : "text-ink/85")}>
-      {text.split(/\n{2,}|\n(?=## )/).map((p, i) => {
+      {cleanReport(text).split(/\n{2,}|\n(?=## )/).map((p, i) => {
         const s = p.trim();
         if (!s) return null;
         if (s.startsWith("## ")) return <h2 key={i} className={cn("pt-5 font-display text-2xl leading-tight", app ? "text-[color:var(--app-ink)]" : "text-ink")}>{s.slice(3)}</h2>;
@@ -101,7 +102,7 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true }:
       {o.status === "ready" && o.body && (
         <>
           <div className="flex flex-wrap gap-2">
-            <button type="button" className={btn} onClick={() => printReport(o.title || kicker, o.body!, kicker, new Date(o.ready_at ?? o.created_at).toLocaleDateString(locale))}><Icon name="upload" className="h-4 w-4 rotate-180" />{t("print")}</button>
+            <button type="button" className={btn} onClick={() => printReport(o.title || kicker, cleanReport(o.body!), kicker, new Date(o.ready_at ?? o.created_at).toLocaleDateString(locale))}><Icon name="upload" className="h-4 w-4 rotate-180" />{t("print")}</button>
             <button type="button" className={btn} onClick={async () => { await navigator.clipboard.writeText(`${o.title}\n\n${o.body}`); setCopied(true); window.setTimeout(() => setCopied(false), 1800); }}><Icon name="check" className="h-4 w-4" />{copied ? t("copied") : t("copy")}</button>
             {typeof navigator !== "undefined" && "share" in navigator && <button type="button" className={btn} onClick={() => void navigator.share({ title: o.title ?? "", text: o.body!.slice(0, 600) }).catch(() => {})}><Icon name="social" className="h-4 w-4" />{t("share")}</button>}
           </div>
