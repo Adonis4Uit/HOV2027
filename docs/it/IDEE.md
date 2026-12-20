@@ -44,6 +44,7 @@ Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa i
   rivoluzione solare con la capsula · 24 ruota delle stagioni astrologiche · 25 **pagina di ogni pianeta** · 26 **pagina di
   ogni casa** · 27 **glossario illustrato e interattivo** (pagine «strafighe» e complete) · 29 widget «cielo di oggi» per le
   Lettere · 30 podcast / voce del mese con una **sezione admin** che lo accende o lo spegne del tutto.
+- Fatte (20/12 sera): 1 Completa il look · 5 pezzo del giorno (Venus Lab, spento di default) · 6 filtro «firmati» · 8 confronto di due capi (/shop/compare) · 12 consegna rapida (editor prodotto) · 14 guida taglie nell'account · 19 ora planetaria · 20 calendario dei giorni migliori (/astrology/calendar) · 24 ruota delle stagioni · 25 pagine dei pianeti · 26 pagine delle case · 27 glossario.
 - Scartate: 4, 11, 22, 28.
 
 ## Da approvare — le 120 del 20/12, numeri 31-120 (Adonis le sta guardando)
