@@ -1588,3 +1588,12 @@ account can continue.
    upgrade, audit that every image is replaceable.
 7. Older list (#83): PDFs for orders/readings/wardrobe, AI dashboard, page upgrades, ideas 8, 9, 11, 18, 20, 22–25,
    32, 33, 35, 36, 38–40, 42, 44, 46, 47, 49, 50.
+
+### Session 29, last fixes (10:45)
+- AI paid products (`GenPolicyEditor.tsx`): «⌕ Search» next to «+ Add» opens `ModelPicker` (pick the service, search its
+  models with `aiModels`, tap to add). Under every «Empty = like the house» field a small «i Like the house: <value>»
+  line opens a pop-up with all the house rules now in use and «Change the house rules» (goes to the «AI rules» tab).
+  After «Show the model order»: «Use this order for this product only» copies the chain into the product's models
+  (then ↑ / × to reorder or remove) and «Change the house rules».
+- Still to do there: the same search pop-up in `GenManager.tsx` `Chain` (product models) and in `AiAssistant.tsx`
+  (models for each task).

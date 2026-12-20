@@ -94,7 +94,7 @@ export function GenManager({ initial }: { initial: GenSettings }) {
             </ul>
             <button type="button" className={cn(btnGhost, "w-full")} onClick={() => { const k = `custom_${Date.now().toString(36)}`; setG((o) => ({ ...o, products: { ...o.products, [k]: { ...GEN_DEFAULT.products.first_letter!, access: "paid", title: { pl: "Nowy raport", en: "New report", it: "Nuovo report" }, order: keys.length + 1, calc: "none", fields: [] } } })); setSel(k); }}>+ {t.add}</button>
           </div>
-          {p && <ProductEditor k={sel} p={p} setP={setP} lang={lang} setLang={setLang} t={t} onDup={() => { const k = `${sel}_copy${Math.floor(Math.random() * 99)}`; setG((o) => ({ ...o, products: { ...o.products, [k]: { ...p, order: p.order + 0.5 } } })); setSel(k); }} onDel={() => { if (!confirm(t.sure)) return; const n = { ...g.products }; delete n[sel]; setG({ ...g, products: n }); setSel(Object.keys(n)[0] ?? ""); }} onReset={GEN_DEFAULT.products[sel] ? () => setP(GEN_DEFAULT.products[sel]!) : undefined} onSave={() => save()} pending={pending} />}
+          {p && <ProductEditor k={sel} p={p} setP={setP} lang={lang} setLang={setLang} t={t} onDup={() => { const k = `${sel}_copy${Math.floor(Math.random() * 99)}`; setG((o) => ({ ...o, products: { ...o.products, [k]: { ...p, order: p.order + 0.5 } } })); setSel(k); }} onDel={() => { if (!confirm(t.sure)) return; const n = { ...g.products }; delete n[sel]; setG({ ...g, products: n }); setSel(Object.keys(n)[0] ?? ""); }} onReset={GEN_DEFAULT.products[sel] ? () => setP(GEN_DEFAULT.products[sel]!) : undefined} onSave={() => save()} pending={pending} house={g.policy} onHouse={() => { setTab("rules"); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
         </div>
       )}
       {tab === "rules" && (
@@ -113,7 +113,7 @@ export function GenManager({ initial }: { initial: GenSettings }) {
 }
 
 type T = (typeof TX)["en"];
-function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, onSave, pending }: { k: string; p: GenProduct; setP: (x: Partial<GenProduct>) => void; lang: Lang; setLang: (l: Lang) => void; t: T; onDup: () => void; onDel: () => void; onReset?: () => void; onSave: () => void; pending: boolean }) {
+function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, onSave, pending, house, onHouse }: { house?: GenSettings["policy"]; onHouse?: () => void; k: string; p: GenProduct; setP: (x: Partial<GenProduct>) => void; lang: Lang; setLang: (l: Lang) => void; t: T; onDup: () => void; onDel: () => void; onReset?: () => void; onSave: () => void; pending: boolean }) {
   const num = (v: string) => (Number.isFinite(Number(v)) ? Number(v) : 0);
   const setF = (i: number, x: Partial<GenField>) => setP({ fields: p.fields.map((f, j) => (j === i ? { ...f, ...x } : f)) });
   return (
@@ -179,7 +179,7 @@ function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, on
         </div>
       </Card>
       <Card title={t.ownRules}>
-        <GenPolicyEditor own value={p.policy ?? {}} set={(policy) => setP({ policy })} onChain={async () => { const r = await genChain(k, p, undefined); return r.ok ? (r.chain ?? []) : null; }} />
+        <GenPolicyEditor own house={house} onHouse={onHouse} value={p.policy ?? {}} set={(policy) => setP({ policy })} onChain={async () => { const r = await genChain(k, p, undefined); return r.ok ? (r.chain ?? []) : null; }} />
       </Card>
       <Card title={t.toggles}>
         <div className="flex flex-wrap gap-x-8 gap-y-2">
