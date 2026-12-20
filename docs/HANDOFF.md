@@ -1801,5 +1801,25 @@ Realigned from sessions 30–31. Checked: `hov_import_queue` rows 100–153 all 
   average time, recently used (from `vision_calls`, 30 days), ⚙ **per-model settings** (`policy.opts`: temperature, max
   tokens, thinking, wait; used by hov-gen and hov-deep), «Default» and «✦ Optimized» buttons on the writing rules and on the
   product model chain (which now uses the same `ModelList`, with Test).
-- Next: apply the migration + deploy hov-gen (owner OK), owner renews the Gemini key, check #4 comes out; then list #83 rest
-  (9 monthly horoscope, 18 love year, 22 synastry, 23 transits, 38 eclipse calendar, 39 saved people…).
+- **15:27 owner OK**: migration `gen_recovery` applied + `gen_status_retry` (the check constraint of `gen_orders.status`
+  did not allow «retry»: the first sweeps got PATCH 400), `notify pgrst, 'reload schema'`. hov-gen deployed (stub →
+  a5b250c). End-to-end test: test order #6 (copy of #4, which the owner had cancelled) «never started» → sweep → Gemini 403
+  → OVH DeepSeek wrote 13 592 characters in 37 s → ready, e-mail and notification. Text cut at the token limit
+  (`finish_reason: length`) → the same model again with 16000 tokens; max tokens = words × 3.
+- Orders tab: «ⓘ Info» on every order (summary: status, created / paid / ready, duration, model, characters, tries, buyer,
+  language, payment; error; models tried; live terminal; actions), status «stuck · 3 h 05», auto refresh 10 s, the house can
+  write again cancelled / stuck orders. Red strip on top of AI reports when something is wrong (stuck, retry, failed,
+  refund due) → Problems.
+- **«Opening the page again» after Save** (owner 15:44): `client_errors` shows `UnrecognizedActionError` = the page was
+  opened before a new deploy and the server action of the old build no longer exists → error page → reload. Now every
+  `setSetting` of the dashboard (39 client components) goes through **`/api/admin/setting`** (`lib/save-setting.ts`, same
+  checks) + soft `router.refresh()` via `components/admin/AdminRefresh.tsx` (mounted in `app/[locale]/providers.tsx`,
+  event `hov:refresh`). Other server actions can still hit this after a deploy; a stable `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY`
+  in Hostinger env would help (the env replace is all-or-nothing, so not done blindly).
+- Model lists: one framed box «Models added · n» / «Add a model:», each model with billing pill (free / subscription / pay
+  per use: exact from hov-ai op `models` → `info[].billing`, deployed hov-ai → 4d0eb01), success %, ⚙ summary, ⓘ (opens
+  `ModelCard`, the existing card with provider, maker, price, our use, errors); same in the picker rows; «2 of 101» fixed.
+- Astrology: **eclipse calendar** (`lib/eclipses.ts` 2026–2030 dates, sign/degree from the house ephemeris;
+  `components/sky/EclipseCalendar.tsx`, `/astrology#eclipses`, messages `Eclipses`, .ics with a reminder the day before) = idea 38.
+- Next: owner renews the Gemini key (403); list #83 rest (9 monthly horoscope, 18 love year, 22 synastry, 23 transits,
+  24 lunar return, 25 progressed Moon, 39 saved people, 44 audio, 46 group compatibility, 49 «explain it simply»…).
