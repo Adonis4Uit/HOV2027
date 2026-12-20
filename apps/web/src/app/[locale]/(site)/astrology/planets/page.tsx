@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { signNames } from "@/lib/i18n-helpers";
+import { BODY, COLOURS, GLYPH, PLANETS } from "@/lib/planets";
+import { getUiMedia } from "@/lib/site-media";
+import { skyNow } from "@/lib/sky";
+
+export const revalidate = 3600;
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Planets" });
+  return { title: `${t("kicker")} · House of Venus`, description: t("lead") };
+}
+
+/** The seven planets: where each one is now and what it says about style. */
+export default async function PlanetsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const [t, ta, { signs }, ui] = await Promise.all([getTranslations("Planets"), getTranslations("Astrology"), signNames(), getUiMedia()]);
+  const sky = skyNow();
+  return (
+    <div className="pb-20">
+      <section className="relative overflow-hidden bg-[#07060A] text-[#F3ECE0]">
+        <div aria-hidden className="absolute inset-0 opacity-60" style={{ background: "radial-gradient(50% 60% at 70% 30%, rgba(198,161,91,.22), transparent 70%), radial-gradient(40% 50% at 20% 80%, rgba(155,107,255,.18), transparent 70%)" }} />
+        <div className="relative mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:py-24">
+          <Link href="/astrology" className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase hover:underline">← {ta("kicker")}</Link>
+          <p className="mt-6 text-[11px] tracking-[0.32em] text-white/60 uppercase">{t("kicker")}</p>
+          <h1 className="mt-3 max-w-3xl font-display text-[clamp(2.4rem,6vw,4.6rem)] leading-[0.95]">{t("title")}</h1>
+          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/75">{t("lead")}</p>
+        </div>
+      </section>
+      <ul className="mx-auto mt-12 grid max-w-[1440px] gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
+        {PLANETS.map((p, i) => {
+          const now = sky.planets.find((x) => x.body === BODY[p])!;
+          const img = ui[`planet.${p}`];
+          return (
+            <li key={p} className="hov-rise" style={{ animationDelay: `${i * 60}ms` }}>
+              <Link href={`/astrology/planets/${p}`} className="group relative flex h-full min-h-[220px] overflow-hidden rounded-[24px] bg-[#0F0C16] p-6 text-[#F3ECE0] transition duration-500 hover:-translate-y-1">
+                <span aria-hidden className="absolute inset-0 opacity-50 transition-opacity duration-700 group-hover:opacity-80" style={{ background: `radial-gradient(60% 70% at 90% 10%, ${COLOURS[p][0]}66, transparent 70%)` }} />
+                {img && <Image src={img} alt="" width={200} height={200} className="absolute -right-8 -bottom-8 h-44 w-44 rounded-full object-cover opacity-80 transition-transform duration-[1.6s] group-hover:scale-110 group-hover:rotate-12" />}
+                <span className="relative flex min-w-0 flex-col">
+                  <span className="font-display text-4xl leading-none text-[#C6A15B]">{GLYPH[p]}</span>
+                  <span className="mt-3 font-display text-3xl leading-tight">{ta(`bodies.${BODY[p]}` as "bodies.Sun")}</span>
+                  <span className="mt-1 max-w-[70%] text-sm leading-snug text-white/70">{t(`${BODY[p]}.tag` as "Sun.tag")}</span>
+                  <span className="mt-auto pt-5 text-[10px] tracking-[0.22em] text-white/60 uppercase">{t("now")} · {signs[now.sign]} {now.degree}°{now.retro ? ` · ${t("retro")}` : ""}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}

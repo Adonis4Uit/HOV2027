@@ -7920,5 +7920,103 @@
         "what": "Przekątna 3-5-7: namiętność i zmysłowość."
       }
     }
+  },
+  "Planets": {
+    "kicker": "Planety",
+    "title": "Siedem planet, siedem dróg do stylu",
+    "lead": "Każda planeta opowiada inną część Ciebie. Zobacz, gdzie jest teraz, co znaczy i jak ją nosić.",
+    "now": "Teraz",
+    "nowIn": "w znaku {sign}",
+    "retro": "ruch wsteczny",
+    "direct": "ruch prosty",
+    "nextIn": "Następny znak: {sign}, {date}",
+    "retroNow": "Ruch wsteczny do {date}",
+    "retroNext": "Następny ruch wsteczny: {start} – {end}",
+    "meaning": "Co znaczy",
+    "style": "W szafie",
+    "fabrics": "Materiały i symbole",
+    "colours": "Kolory",
+    "day": "Dzień",
+    "metal": "Metal",
+    "rules": "Rządzi znakami",
+    "retroTitle": "Ruch wsteczny",
+    "path": "Jej droga w najbliższych miesiącach",
+    "yours": "{planet} w Twoim kosmogramie: znak {sign}",
+    "yoursHint": "Z Twojego profilu astralnego.",
+    "yoursAdd": "Dodaj dane urodzenia, aby zobaczyć swoją planetę.",
+    "pieces": "Rzeczy pod tę planetę",
+    "others": "Inne planety",
+    "all": "Wszystkie planety",
+    "open": "Odkryj",
+    "Sun": {
+      "tag": "Twoje światło i Twoja sylwetka",
+      "meaning": "Słońce to Twoje «ja»: energia, wola i to, co pokazujesz światu. W horoskopie wskazuje, gdzie świecisz najmocniej i co daje Ci siłę. Przechodzi przez jeden znak w około miesiąc i wyznacza pory roku astrologii.",
+      "style": "Sylwetka, która Cię niesie: kroje dopasowane do Twojej postawy, jeden mocny element, który przyciąga światło.",
+      "fabrics": "Jedwab, lame, satyna, złote nici",
+      "day": "Niedziela",
+      "metal": "Złoto",
+      "retro": "Słońce nigdy nie jest retrogradne.",
+      "words": "Ego · witalność · twórczość · duma"
+    },
+    "Moon": {
+      "tag": "Twoje emocje i Twoja wygoda",
+      "meaning": "Księżyc to świat uczuć, nawyków i potrzeby bezpieczeństwa. Mówi, co Cię uspokaja i jak reagujesz instynktownie. Zmienia znak co dwa, trzy dni, a jego fazy wyznaczają rytm miesiąca.",
+      "style": "Miękkość i wygoda: dzianiny, rzeczy noszone w domu, kolory, które Cię koją.",
+      "fabrics": "Kaszmir, perły, satyna, len",
+      "day": "Poniedziałek",
+      "metal": "Srebro",
+      "retro": "Księżyc nigdy nie jest retrogradny; ma za to fazy.",
+      "words": "Uczucia · dom · pamięć · intuicja"
+    },
+    "Mercury": {
+      "tag": "Twoje słowa i Twoje detale",
+      "meaning": "Merkury rządzi myśleniem, mową, wiadomościami i krótkimi podróżami. Pokazuje, jak się uczysz i komunikujesz. Trzy razy w roku jest retrogradny: to czas, by czytać jeszcze raz, poprawiać i wracać do spraw.",
+      "style": "Detale, które mówią: dodatki, nadruki, kieszenie, mądre zestawienia.",
+      "fabrics": "Bawełna w paski, wzory, lekkie mieszanki",
+      "day": "Środa",
+      "metal": "Rtęć (i srebro)",
+      "retro": "Retrogradny Merkury: odkładaj podpisy i duże zakupy, naprawiaj, wracaj do ulubionych rzeczy.",
+      "words": "Umysł · słowo · handel · ciekawość"
+    },
+    "Venus": {
+      "tag": "Twój gust i Twoja miłość",
+      "meaning": "Wenus to planeta domu: piękno, miłość, przyjemność i wartości. Mówi, co Cię zachwyca, jak kochasz i co uważasz za piękne. Znak Twojej Wenus to serce Twojego stylu. Co półtora roku jest retrogradna przez około sześć tygodni.",
+      "style": "To, w czym się zakochujesz: kolory, faktury i kroje Twojego znaku Wenus.",
+      "fabrics": "Aksamit, jedwab, koronka, róża",
+      "day": "Piątek",
+      "metal": "Miedź",
+      "retro": "Retrogradna Wenus: nie zmieniaj radykalnie wyglądu; odkrywaj na nowo to, co już masz.",
+      "words": "Piękno · miłość · przyjemność · wartość"
+    },
+    "Mars": {
+      "tag": "Twoja odwaga i Twój ogień",
+      "meaning": "Mars to działanie, pragnienie i odwaga. Pokazuje, jak walczysz o swoje i co Cię nakręca. Zostaje w znaku około sześciu tygodni, a co dwa lata jest retrogradny przez dwa miesiące.",
+      "style": "Rzecz, która ośmiela: mocny kolor, ostry krój, skóra, czerwień.",
+      "fabrics": "Skóra, wełna techniczna, metal, czerwień",
+      "day": "Wtorek",
+      "metal": "Żelazo",
+      "retro": "Retrogradny Mars: energia wraca do środka; kończ zaczęte sprawy, zanim zaczniesz nowe.",
+      "words": "Działanie · pragnienie · siła · sport"
+    },
+    "Jupiter": {
+      "tag": "Twoje szczęście i Twój rozmach",
+      "meaning": "Jowisz to wzrost, szczęście, podróże i wiara. Gdzie przechodzi, tam rzeczy się powiększają. Zostaje w znaku około roku, więc jego przejście przez Twój dom trwa długo i hojnie.",
+      "style": "Obfitość: szerokie kroje, długie płaszcze, wzory z podróży, luksus, który się nosi.",
+      "fabrics": "Brokat, kaszmir, fiolet, złoto",
+      "day": "Czwartek",
+      "metal": "Cyna",
+      "retro": "Retrogradny Jowisz (około czterech miesięcy w roku): rośniesz w środku, zanim urośniesz na zewnątrz.",
+      "words": "Wzrost · szczęście · podróże · mądrość"
+    },
+    "Saturn": {
+      "tag": "Twoja struktura i Twój czas",
+      "meaning": "Saturn to czas, granice, praca i dojrzałość. Uczy cierpliwości i nagradza to, co zbudowane solidnie. Zostaje w znaku około dwóch i pół roku; jego powrót koło 29. roku życia to wielki krok w dorosłość.",
+      "style": "Struktura: krawiectwo, ponadczasowe klasyki, rzeczy kupione raz na lata.",
+      "fabrics": "Tweed, wełna, czerń, grafit",
+      "day": "Sobota",
+      "metal": "Ołów",
+      "retro": "Retrogradny Saturn (około czterech i pół miesiąca w roku): przeglądasz zobowiązania i wzmacniasz fundamenty.",
+      "words": "Czas · praca · granice · dojrzałość"
+    }
   }
 }

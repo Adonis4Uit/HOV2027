@@ -7920,5 +7920,103 @@
         "what": "Diagonal 3-5-7: passion and sensuality."
       }
     }
+  },
+  "Planets": {
+    "kicker": "The planets",
+    "title": "Seven planets, seven ways into style",
+    "lead": "Each planet tells a different part of you. See where it is now, what it means and how to wear it.",
+    "now": "Right now",
+    "nowIn": "in {sign}",
+    "retro": "retrograde",
+    "direct": "direct",
+    "nextIn": "Next sign: {sign}, {date}",
+    "retroNow": "Retrograde until {date}",
+    "retroNext": "Next retrograde: {start} – {end}",
+    "meaning": "What it means",
+    "style": "In the wardrobe",
+    "fabrics": "Fabrics and symbols",
+    "colours": "Colours",
+    "day": "Day",
+    "metal": "Metal",
+    "rules": "Rules the signs",
+    "retroTitle": "When it is retrograde",
+    "path": "Its path in the coming months",
+    "yours": "Your {planet}: {sign}",
+    "yoursHint": "From your astral profile.",
+    "yoursAdd": "Add your birth data to see your own planet.",
+    "pieces": "Pieces for this planet",
+    "others": "Other planets",
+    "all": "All planets",
+    "open": "Discover",
+    "Sun": {
+      "tag": "Your light and your silhouette",
+      "meaning": "The Sun is your «I»: energy, will and what you show the world. In a chart it shows where you shine most and what gives you strength. It stays about a month in each sign and sets the seasons of astrology.",
+      "style": "The silhouette that carries you: cuts that follow your posture, one strong piece that catches the light.",
+      "fabrics": "Silk, lamé, satin, gold thread",
+      "day": "Sunday",
+      "metal": "Gold",
+      "retro": "The Sun is never retrograde.",
+      "words": "Ego · vitality · creativity · pride"
+    },
+    "Moon": {
+      "tag": "Your feelings and your comfort",
+      "meaning": "The Moon is the world of feelings, habits and the need for safety. It says what calms you and how you react by instinct. It changes sign every two or three days, and its phases set the rhythm of the month.",
+      "style": "Softness and comfort: knits, what you wear at home, colours that soothe you.",
+      "fabrics": "Cashmere, pearls, satin, linen",
+      "day": "Monday",
+      "metal": "Silver",
+      "retro": "The Moon is never retrograde; it has phases instead.",
+      "words": "Feelings · home · memory · intuition"
+    },
+    "Mercury": {
+      "tag": "Your words and your details",
+      "meaning": "Mercury rules thinking, speech, messages and short trips. It shows how you learn and talk. Three times a year it goes retrograde: a time to reread, fix and come back to things.",
+      "style": "Details that talk: accessories, prints, pockets, clever pairings.",
+      "fabrics": "Striped cotton, patterns, light blends",
+      "day": "Wednesday",
+      "metal": "Quicksilver (and silver)",
+      "retro": "Mercury retrograde: put off signatures and big purchases, mend, go back to old favourites.",
+      "words": "Mind · words · trade · curiosity"
+    },
+    "Venus": {
+      "tag": "Your taste and your love",
+      "meaning": "Venus is the planet of the house: beauty, love, pleasure and values. It says what enchants you, how you love and what you find beautiful. The sign of your Venus is the heart of your style. Every year and a half it goes retrograde for about six weeks.",
+      "style": "What you fall in love with: the colours, textures and cuts of your Venus sign.",
+      "fabrics": "Velvet, silk, lace, rose",
+      "day": "Friday",
+      "metal": "Copper",
+      "retro": "Venus retrograde: no drastic changes of look; rediscover what you already own.",
+      "words": "Beauty · love · pleasure · value"
+    },
+    "Mars": {
+      "tag": "Your courage and your fire",
+      "meaning": "Mars is action, desire and courage. It shows how you go for what you want and what drives you. It stays about six weeks in a sign, and every two years it goes retrograde for two months.",
+      "style": "The piece that dares: a strong colour, a sharp cut, leather, red.",
+      "fabrics": "Leather, technical wool, metal, red",
+      "day": "Tuesday",
+      "metal": "Iron",
+      "retro": "Mars retrograde: energy turns inward; finish what you started before beginning anything new.",
+      "words": "Action · desire · strength · sport"
+    },
+    "Jupiter": {
+      "tag": "Your luck and your generosity",
+      "meaning": "Jupiter is growth, luck, travel and faith. Wherever it goes, things get bigger. It stays about a year in a sign, so its walk through your house is long and generous.",
+      "style": "Abundance: generous cuts, long coats, prints from travels, luxury you wear.",
+      "fabrics": "Brocade, cashmere, purple, gold",
+      "day": "Thursday",
+      "metal": "Tin",
+      "retro": "Jupiter retrograde (about four months a year): you grow inside before you grow outside.",
+      "words": "Growth · luck · travel · wisdom"
+    },
+    "Saturn": {
+      "tag": "Your structure and your time",
+      "meaning": "Saturn is time, limits, work and maturity. It teaches patience and rewards what is built to last. It stays about two and a half years in a sign; its return around age 29 is a big step into adulthood.",
+      "style": "Structure: tailoring, timeless classics, pieces bought once for years.",
+      "fabrics": "Tweed, wool, black, graphite",
+      "day": "Saturday",
+      "metal": "Lead",
+      "retro": "Saturn retrograde (about four and a half months a year): you review commitments and strengthen foundations.",
+      "words": "Time · work · limits · maturity"
+    }
   }
 }

@@ -54,6 +54,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
   const t = await getTranslations("Astrology");
   const { signs } = await signNames();
   const th = await getTranslations("Horoscope");
+  const tpl = await getTranslations("Planets");
   const tm = await getTranslations("MoonCal");
   const tStyle = await getTranslations("Style");
   const archetypes = Object.fromEntries(SIGNS.map((s) => [s, tStyle(`${s}.archetype`)]));
@@ -168,6 +169,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
                 </p>
                 {p.retro && <p className="mt-2 inline-block border border-plum/40 px-2 py-0.5 font-mono text-[10px] tracking-[0.16em] text-plum uppercase dark:border-gold/40 dark:text-gold">℞ {t("retro")}</p>}
                 <p className="mt-4 text-sm leading-relaxed text-muted">{t(`rules.${p.body}`)}</p>
+                <Link href={`/astrology/planets/${p.body.toLowerCase()}`} className="mt-4 inline-flex min-h-9 items-center gap-1 text-[10px] tracking-[0.22em] uppercase underline-offset-4 hover:text-gold hover:underline">{tpl("open")} →</Link>
               </li>
             ))}
             <li className="bg-[#0C0B0D] p-6 text-[#EDE6DA]">

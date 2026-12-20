@@ -7920,5 +7920,103 @@
         "what": "Diagonale 3-5-7: passione e sensualità."
       }
     }
+  },
+  "Planets": {
+    "kicker": "I pianeti",
+    "title": "Sette pianeti, sette vie per lo stile",
+    "lead": "Ogni pianeta racconta una parte diversa di te. Guarda dov’è adesso, cosa significa e come indossarlo.",
+    "now": "Adesso",
+    "nowIn": "in {sign}",
+    "retro": "moto retrogrado",
+    "direct": "moto diretto",
+    "nextIn": "Prossimo segno: {sign}, {date}",
+    "retroNow": "Moto retrogrado fino al {date}",
+    "retroNext": "Prossimo moto retrogrado: {start} – {end}",
+    "meaning": "Cosa significa",
+    "style": "Nel guardaroba",
+    "fabrics": "Materiali e simboli",
+    "colours": "Colori",
+    "day": "Giorno",
+    "metal": "Metallo",
+    "rules": "Governa i segni",
+    "retroTitle": "Il moto retrogrado",
+    "path": "Il suo cammino nei prossimi mesi",
+    "yours": "{planet} nel tuo tema: {sign}",
+    "yoursHint": "Dal tuo profilo astrale.",
+    "yoursAdd": "Aggiungi i dati di nascita per vedere il tuo pianeta.",
+    "pieces": "Capi per questo pianeta",
+    "others": "Gli altri pianeti",
+    "all": "Tutti i pianeti",
+    "open": "Scopri",
+    "Sun": {
+      "tag": "La tua luce e la tua silhouette",
+      "meaning": "Il Sole è il tuo «io»: energia, volontà e ciò che mostri al mondo. Nel tema dice dove brilli di più e cosa ti dà forza. Resta circa un mese in ogni segno e segna le stagioni dell’astrologia.",
+      "style": "La silhouette che ti porta: tagli che seguono la tua postura, un capo forte che cattura la luce.",
+      "fabrics": "Seta, lamé, raso, fili d’oro",
+      "day": "Domenica",
+      "metal": "Oro",
+      "retro": "Il Sole non è mai retrogrado.",
+      "words": "Ego · vitalità · creatività · orgoglio"
+    },
+    "Moon": {
+      "tag": "Le tue emozioni e il tuo comfort",
+      "meaning": "La Luna è il mondo dei sentimenti, delle abitudini e del bisogno di sicurezza. Dice cosa ti calma e come reagisci d’istinto. Cambia segno ogni due o tre giorni e le sue fasi danno il ritmo al mese.",
+      "style": "Morbidezza e comfort: maglie, ciò che indossi in casa, i colori che ti calmano.",
+      "fabrics": "Cashmere, perle, raso, lino",
+      "day": "Lunedì",
+      "metal": "Argento",
+      "retro": "La Luna non è mai retrograda; ha invece le fasi.",
+      "words": "Sentimenti · casa · memoria · intuito"
+    },
+    "Mercury": {
+      "tag": "Le tue parole e i tuoi dettagli",
+      "meaning": "Mercurio governa il pensiero, la parola, i messaggi e i piccoli viaggi. Mostra come impari e comunichi. Tre volte l’anno è retrogrado: tempo di rileggere, correggere e tornare sulle cose.",
+      "style": "Dettagli che parlano: accessori, stampe, tasche, abbinamenti furbi.",
+      "fabrics": "Cotone a righe, fantasie, misti leggeri",
+      "day": "Mercoledì",
+      "metal": "Mercurio (e argento)",
+      "retro": "Mercurio retrogrado: rimanda firme e grandi acquisti, ripara, torna ai preferiti.",
+      "words": "Mente · parola · commercio · curiosità"
+    },
+    "Venus": {
+      "tag": "Il tuo gusto e il tuo amore",
+      "meaning": "Venere è il pianeta della casa: bellezza, amore, piacere e valori. Dice cosa ti incanta, come ami e cosa trovi bello. Il segno della tua Venere è il cuore del tuo stile. Ogni anno e mezzo è retrograda per circa sei settimane.",
+      "style": "Ciò di cui ti innamori: i colori, le texture e i tagli del tuo segno di Venere.",
+      "fabrics": "Velluto, seta, pizzo, rosa",
+      "day": "Venerdì",
+      "metal": "Rame",
+      "retro": "Venere retrograda: niente cambi di look drastici; riscopri ciò che hai già.",
+      "words": "Bellezza · amore · piacere · valore"
+    },
+    "Mars": {
+      "tag": "Il tuo coraggio e il tuo fuoco",
+      "meaning": "Marte è azione, desiderio e coraggio. Mostra come lotti per ciò che vuoi e cosa ti accende. Resta circa sei settimane in un segno, e ogni due anni è retrogrado per due mesi.",
+      "style": "Il capo che osa: un colore forte, un taglio deciso, la pelle, il rosso.",
+      "fabrics": "Pelle, lana tecnica, metallo, rosso",
+      "day": "Martedì",
+      "metal": "Ferro",
+      "retro": "Marte retrogrado: l’energia torna dentro; finisci ciò che hai iniziato prima di cominciare altro.",
+      "words": "Azione · desiderio · forza · sport"
+    },
+    "Jupiter": {
+      "tag": "La tua fortuna e la tua generosità",
+      "meaning": "Giove è crescita, fortuna, viaggi e fede. Dove passa, le cose si ingrandiscono. Resta circa un anno in un segno, così il suo passaggio nella tua casa è lungo e generoso.",
+      "style": "Abbondanza: tagli ampi, cappotti lunghi, stampe di viaggio, lusso da indossare.",
+      "fabrics": "Broccato, cashmere, viola, oro",
+      "day": "Giovedì",
+      "metal": "Stagno",
+      "retro": "Giove retrogrado (circa quattro mesi l’anno): cresci dentro prima di crescere fuori.",
+      "words": "Crescita · fortuna · viaggi · saggezza"
+    },
+    "Saturn": {
+      "tag": "La tua struttura e il tuo tempo",
+      "meaning": "Saturno è il tempo, i limiti, il lavoro e la maturità. Insegna la pazienza e premia ciò che è costruito per durare. Resta circa due anni e mezzo in un segno; il suo ritorno verso i 29 anni è un grande passo verso l’età adulta.",
+      "style": "Struttura: sartoria, classici senza tempo, capi comprati una volta per anni.",
+      "fabrics": "Tweed, lana, nero, grafite",
+      "day": "Sabato",
+      "metal": "Piombo",
+      "retro": "Saturno retrogrado (circa quattro mesi e mezzo l’anno): rivedi gli impegni e rinforzi le fondamenta.",
+      "words": "Tempo · lavoro · limiti · maturità"
+    }
   }
 }
