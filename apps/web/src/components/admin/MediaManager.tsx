@@ -129,7 +129,7 @@ function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; u
         <SourceBadge src={src} />
         <Image src={src} alt="" fill sizes="240px" onError={() => { if (src !== slot.original) setBad(String(want)); }} className={cn("object-contain transition", pending && "opacity-40")} placeholder={typeof src === "string" ? "empty" : "blur"} />
         <ZoomButton images={[typeof src === "string" ? src : src.src]} className="absolute top-2 right-2" />
-        <button type="button" onClick={() => setInfo(true)} aria-label="Info" title="Info" className="absolute top-2 right-12 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 font-serif text-sm text-white italic backdrop-blur hover:bg-black/75">i</button>
+        <button type="button" onClick={() => setInfo(true)} aria-label="Info" title="Info" className="absolute top-2 right-11 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 font-serif text-sm text-white italic backdrop-blur hover:bg-[#B08D57] hover:text-black">i</button>
         {url && <span className="absolute top-2 left-2 rounded bg-[#B08D57] px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-black uppercase">{t.custom}</span>}
         {pending && <span className="absolute inset-0 m-auto h-6 w-6 animate-spin rounded-full border-2 border-white border-t-transparent" />}
       </div>

@@ -43,18 +43,40 @@ const T = {
   only: { pl: "Pokaż tylko pętle zestawu", en: "Show only the loops of the set", it: "Mostra solo i video del set" },
 };
 
-/** A loop preview: poster only, plays while hovered or after a tap (keeps the page light). */
+/** The two first loops have no poster of their own: they animate the home hero photo. */
+const HERO_POSTER = "/media/hero/hero-trench-eclipse.jpg";
+/**
+ * A loop preview: the poster, and the video while the mouse is over it, after a tap (stays on: touch screens fire
+ * «leave» when scrolling) or when it is the chosen one. The poster stays under the video, so it is never black.
+ */
 function Preview({ k, active }: { k: HeroVideoKey; active?: boolean }) {
   const v = HERO_VIDEOS.find((x) => x.key === k);
   const [play, setPlay] = useState(false);
+  const [ready, setReady] = useState(false);
   if (!v?.src) return null;
+  const poster = v.poster ?? HERO_POSTER;
   return (
-    <span className="relative block h-full w-full" onPointerEnter={() => setPlay(true)} onPointerLeave={() => setPlay(false)} onClick={() => setPlay(true)}>
-      {play || active ? (
-        <video src={v.src} poster={v.poster ?? undefined} autoPlay muted loop playsInline preload="none" className="h-full w-full object-cover" style={{ objectPosition: v.focus }} />
-      ) : v.poster ? (
-        <img src={v.poster} alt="" loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: v.focus }} />
-      ) : null}
+    <span
+      className="relative block h-full w-full"
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") setPlay(true); }}
+      onPointerLeave={(e) => { if (e.pointerType === "mouse") { setPlay(false); setReady(false); } }}
+      onPointerUp={(e) => { if (e.pointerType !== "mouse") setPlay(true); }}
+    >
+      <img src={poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: v.focus }} />
+      {(play || active) && (
+        <video
+          src={v.src}
+          poster={poster}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          onPlaying={() => setReady(true)}
+          className={cn("absolute inset-0 h-full w-full object-cover transition-opacity duration-500", ready ? "opacity-100" : "opacity-0")}
+          style={{ objectPosition: v.focus }}
+        />
+      )}
     </span>
   );
 }
@@ -130,7 +152,7 @@ export function VideoManager({ locale, heroVideo: hero0, videoSet: set0, pageVid
             {HERO_VIDEOS.map((v) => (
               <button key={v.key} type="button" disabled={pending} onClick={() => { setHero(v.key); save("hero_video", v.key); }} className={cn("overflow-hidden rounded-xl border-2 text-left transition", hero === v.key ? "border-[#B08D57] shadow-[0_10px_30px_-12px_rgba(176,141,87,.7)]" : "border-transparent hover:border-black/10 dark:hover:border-white/15")}>
                 <span className="relative block aspect-[4/5] bg-[#0C0B0D]">
-                  {v.src ? <Preview k={v.key} /> : v.key === "random" ? (
+                  {v.src ? <Preview k={v.key} active={hero === v.key} /> : v.key === "random" ? (
                     <span className="grid h-full grid-cols-2 gap-0.5">{HERO_VIDEOS.filter((x) => x.poster).slice(0, 4).map((x) => <img key={x.key} src={x.poster!} alt="" loading="lazy" className="h-full w-full object-cover" />)}</span>
                   ) : <img src="/media/hero/hero-trench-eclipse.jpg" alt="" loading="lazy" className="h-full w-full object-cover" />}
                   {v.src && <span className="absolute top-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] text-white">{T.picks[setOfVideo(v)][L]}</span>}
@@ -175,7 +197,7 @@ export function VideoManager({ locale, heroVideo: hero0, videoSet: set0, pageVid
                     <span className="relative block aspect-video bg-[#0C0B0D]">
                       {k === "default" ? <span className="grid h-full place-items-center px-3 text-center text-[11px] tracking-[0.16em] text-[#EDE6DA]/75 uppercase">{T.asNow[L]}</span>
                         : k === "random" ? <span className="grid h-full grid-cols-2 gap-0.5">{HERO_VIDEOS.filter((x) => x.poster).slice(0, 4).map((x) => <img key={x.key} src={x.poster!} alt="" loading="lazy" className="h-full w-full object-cover" />)}</span>
-                        : <Preview k={k} />}
+                        : <Preview k={k} active={on} />}
                       {k !== "default" && k !== "random" && <span className="absolute top-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] text-white">{T.picks[setOfVideo(HERO_VIDEOS.find((x) => x.key === k)!)][L]}</span>}
                       {on && <span className="absolute top-2 right-2 rounded-full bg-[#B08D57] px-2 py-0.5 text-[10px] text-black">✓</span>}
                       {!on && playing === k && <span className="absolute right-2 bottom-2 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] text-white">{T.playing[L]}</span>}
