@@ -37,3 +37,8 @@ does the opposite. Deleting a private image removes both copies; making it publi
 The account adonis.gagliardi@gmail.com is **Super administrator** (role Admin + the super flag, one account only).
 Admins manage users and other admins as before; nobody but the super administrator changes the super account. Only
 the super administrator decides who opens the private vault and changes its passwords.
+
+## Picture sets (2026-12-20)
+Admin › Images: set 1 «Modern 2026» (default), 2 «Classic» (original), 3 «Modern classic», Mix, and 4 «Yours»
+(«Save the current pictures as Default 4»). «Custom» on = your uploads win; off = everything back to the set
+(uploads kept); it turns on when you upload. Per-tile pins 1/2/3. The legal banner is the «legal» tile in Pages.

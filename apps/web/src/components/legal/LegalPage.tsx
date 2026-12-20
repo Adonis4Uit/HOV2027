@@ -7,6 +7,8 @@ import { LEGAL_ICON, LEGAL_SLUGS, legalTemplate, asLang, type LegalSlug } from "
 import { getLegalDoc } from "@/lib/legal-page";
 import { Markdown } from "@/lib/markdown";
 import { getPage } from "@/lib/pages";
+import { getMediaOverrides } from "@/lib/site-media";
+import { getSettings } from "@/lib/settings";
 import { CookieSettingsButton, PrintButton } from "./LegalClient";
 import { WithdrawalForm } from "./WithdrawalForm";
 
@@ -14,13 +16,22 @@ const LANG_NAME = { pl: "Polski", en: "English", it: "Italiano" } as const;
 
 /** One legal document: title, date, PDF in three languages, the text, the cookie table or the withdrawal form, and the other documents. */
 export async function LegalPage({ slug, locale }: { slug: LegalSlug; locale: string }) {
-  const [doc, t, fmt] = await Promise.all([getLegalDoc(slug, locale), getTranslations("Legal"), getFormatter()]);
+  const [doc, t, fmt, media, st] = await Promise.all([getLegalDoc(slug, locale), getTranslations("Legal"), getFormatter(), getMediaOverrides(), getSettings()]);
+  const banner = st.features.legalBanner !== false ? media["page.legal"] || "/gen/hero/legal.jpg" : null;
   const s = doc.settings;
   const L = asLang(locale);
   const parts = doc.body.split("{{cookie_table}}");
   const titles = await Promise.all(LEGAL_SLUGS.map(async (k) => (await getPage(k))?.title?.[L] || legalTemplate(k).title[L]));
   return (
-    <article className="mx-auto max-w-[820px] px-6 pt-14 pb-24 md:pt-20">
+    <>
+    {banner && (
+      <div className="hov-legal-banner relative mx-auto h-[clamp(180px,30vw,340px)] max-w-[1440px] overflow-hidden" data-noprint aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={banner} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/10 to-[var(--color-bg,#0C0B0D)]" />
+      </div>
+    )}
+    <article className={`mx-auto max-w-[820px] px-6 pb-24 ${banner ? "-mt-10 pt-0 md:-mt-16" : "pt-14 md:pt-20"} relative`}>
       <p className="hov-rise text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>
       <h1 className="mt-5 font-display text-[clamp(2.4rem,6vw,4.4rem)] leading-[0.98] tracking-[-0.02em]">
         <span className="hov-mask"><span>{doc.title}</span></span>
@@ -65,6 +76,7 @@ export async function LegalPage({ slug, locale }: { slug: LegalSlug; locale: str
         </ul>
       </nav>
     </article>
+    </>
   );
 }
 

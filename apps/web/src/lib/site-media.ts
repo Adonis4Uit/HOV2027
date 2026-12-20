@@ -5,7 +5,7 @@ import { EMBLEMS } from "./emblems";
 import { MEDIA, VENUS_PORTRAITS } from "./media";
 import { createPublicClient } from "./supabase/public";
 import { SITE_URL } from "./site-url";
-import { MODERN_PATHS, normalizeMediaDefaults, setOf } from "./media-defaults";
+import { MODERN_PATHS, normalizeMediaDefaults, pathOf, setOf, SET_PATHS } from "./media-defaults";
 
 export type Img = StaticImageData | string;
 /** Generated editorial images kept in Storage (bucket media, folder gen/), imported with the hov-import function. */
@@ -34,8 +34,9 @@ const gen = (folder: string, k: string) => `${GEN}/${folder}/${k}.png`;
 export const SIGN_KEYS = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"] as const;
 
 /** Every replaceable image of the site: its key, its group in the dashboard and the built-in original. */
-export const MEDIA_SLOTS: { group: string; key: string; label: string; original: Img; modern?: string }[] = ([
+export const MEDIA_SLOTS: { group: string; key: string; label: string; original: Img; modern?: string; d3?: string }[] = ([
   { group: "home", key: "hero", label: "Hero", original: MEDIA.hero.src },
+  { group: "pages", key: "page.legal", label: "legal", original: `${GEN}/hero/legal.jpg` as unknown as Img },
   ...(["repair", "fitting", "archive", "packaging"] as const).map((k) => ({ group: "atelier", key: `atelier.${k}`, label: k, original: ATELIER_IMAGES[k] })),
   ...SIGN_KEYS.map((s) => ({ group: "portraits", key: `portrait.${s}`, label: s, original: VENUS_PORTRAITS[s]! })),
   ...SIGN_KEYS.map((s) => ({ group: "looks", key: `look.${s}`, label: s, original: GUIDE_LOOKS[s]! })),
@@ -55,7 +56,7 @@ export const MEDIA_SLOTS: { group: string; key: string; label: string; original:
   ...DECOR_KEYS.map((k) => ({ group: "decor", key: `decor.${k}`, label: k, original: decorSrc(k) })),
   ...APP_KEYS.map((k) => ({ group: "app", key: `app.${k}`, label: k, original: gen("app", k) })),
   ...LAB_KEYS.map((k) => ({ group: "lab", key: `lab.${k}`, label: k, original: gen("lab", k) })),
-] as { group: string; key: string; label: string; original: Img; modern?: string }[]).map((s) => (MODERN_PATHS[s.key] ? { ...s, modern: `${GEN}/${MODERN_PATHS[s.key]}` } : s));
+] as { group: string; key: string; label: string; original: Img; modern?: string; d3?: string }[]).map((s) => ({ ...s, ...(MODERN_PATHS[s.key] ? { modern: `${GEN}/${MODERN_PATHS[s.key]}` } : {}), ...(SET_PATHS.d3[s.key] ? { d3: `${GEN}/${SET_PATHS.d3[s.key]}` } : {}) }));
 
 /** Small decorative pictures (medallions, moon phases, empty states…) for client components, keyed like "number.7". */
 export async function getUiMedia(): Promise<Record<string, string>> {
@@ -87,8 +88,12 @@ export const getMediaOverrides = cache(async function getMediaOverrides(): Promi
     const [{ data }, { data: def }] = await Promise.all([sb.from("site_media").select("key, url"), sb.from("site_settings").select("value").eq("key", "media_defaults").maybeSingle()]);
     const own = Object.fromEntries((data ?? []).map((r) => [r.key, r.url as string]));
     const d = normalizeMediaDefaults(def?.value);
-    const modern = Object.fromEntries(Object.entries(MODERN_PATHS).filter(([k]) => !own[k] && setOf(d, k) === "d1").map(([k, p]) => [k, `${GEN}/${p}`]));
-    return { ...modern, ...own };
+    if (!d.custom) for (const k of Object.keys(own)) delete own[k];
+    const keys = new Set([...Object.keys(SET_PATHS.d1), ...Object.keys(SET_PATHS.d3), ...Object.keys(SET_PATHS.d2)]);
+    const modern = Object.fromEntries([...keys].filter((k) => !own[k]).map((k) => [k, pathOf(setOf(d, k), k)]).filter(([, p]) => !!p).map(([k, p]) => [k, `${GEN}/${p}`]));
+    // «Default 4»: the owner's saved set wins over the built-in sets (slots it doesn't have fall back to «1»).
+    const d4 = d.pick === "d4" ? Object.fromEntries(Object.entries(d.d4 ?? {}).filter(([k]) => !own[k] && !d.slots[k])) : {};
+    return { ...modern, ...d4, ...own };
   } catch {
     return {};
   }

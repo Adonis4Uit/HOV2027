@@ -5,7 +5,7 @@ import { useRef, useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { useRouter } from "@/i18n/navigation";
 import { saveMedia, setSetting } from "@/lib/actions/admin";
-import type { MediaDefaults, MediaSet } from "@/lib/media-defaults";
+import { setsOf, type MediaDefaults, type MediaPick, type MediaSet } from "@/lib/media-defaults";
 import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -16,7 +16,12 @@ import { useToast } from "./Toaster";
 import { uploadMedia } from "@/lib/files/upload";
 import { SourceBadge } from "./SourceBadge";
 
-type Slot = { group: string; key: string; label: string; original: StaticImageData | string; modern?: string };
+type Slot = { group: string; key: string; label: string; original: StaticImageData | string; modern?: string; d3?: string };
+const X = {
+  it: { d4: "Default 4 · il tuo", d4Save: "Salva le immagini attuali come Default 4", d4H: "Fotografa le immagini che il sito mostra adesso (caricamenti compresi) e le salva come un tuo set: potrai tornarci quando vuoi, anche dopo aver cambiato tutto.", d3: "Default 3 · classico moderno", mix: "Mix", mixH: "Ogni immagine prende uno dei tre set (sempre lo stesso per quell'immagine).", custom: "Personalizzate", customH: "Acceso: le immagini che hai caricato hanno la precedenza. Spento: tutto torna al set scelto (i caricamenti restano salvati). Si accende da solo quando carichi un'immagine." },
+  en: { d4: "Default 4 · yours", d4Save: "Save the current pictures as Default 4", d4H: "Takes the pictures the site shows now (uploads included) and saves them as your own set: you can go back to it whenever you like, even after changing everything.", d3: "Default 3 · modern classic", mix: "Mix", mixH: "Each picture takes one of the three sets (always the same one for that picture).", custom: "Custom", customH: "On: the pictures you uploaded win. Off: everything goes back to the chosen set (uploads stay saved). It turns on by itself when you upload a picture." },
+  pl: { d4: "Domyślny 4 · twój", d4Save: "Zapisz obecne zdjęcia jako Domyślny 4", d4H: "Zapisuje zdjęcia, które strona pokazuje teraz (z wgranymi), jako twój własny zestaw: możesz do niego wrócić kiedy chcesz, nawet po zmianie wszystkiego.", d3: "Domyślny 3 · nowoczesny klasyk", mix: "Mix", mixH: "Każde zdjęcie bierze jeden z trzech zestawów (zawsze ten sam dla tego zdjęcia).", custom: "Własne", customH: "Włączone: wgrane zdjęcia mają pierwszeństwo. Wyłączone: wszystko wraca do wybranego zestawu (wgrane zostają zapisane). Włącza się samo, gdy wgrasz zdjęcie." },
+} as const;
 
 /** Every editorial image, grouped; each can be replaced by an upload or returned to the original. */
 export function MediaManager({ slots, overrides, signNames, d, defaults }: { slots: Slot[]; overrides: Record<string, string>; signNames: Record<string, string>; d: AdminDict; defaults: MediaDefaults }) {
@@ -33,6 +38,7 @@ export function MediaManager({ slots, overrides, signNames, d, defaults }: { slo
       router.refresh();
     });
   };
+  const x = X[useLocale() as keyof typeof X] ?? X.en;
   const groups = [...new Set(slots.map((s) => s.group))];
   const [g, setG] = useState(groups[0]!);
   return (
@@ -43,8 +49,17 @@ export function MediaManager({ slots, overrides, signNames, d, defaults }: { slo
             <p className="text-sm font-semibold">{t.defTitle}</p>
             <p className="mt-1 text-xs leading-relaxed text-black/55 dark:text-white/55">{t.defLead}</p>
           </div>
-          <SetSwitch value={def.pick} disabled={saving} labels={[t.def1, t.def2]} onChange={(v) => v && saveDef({ ...def, pick: v })} />
+          <SetSwitch value={def.pick} disabled={saving} labels={[t.def1, t.def2, x.d3, x.mix, x.d4]} has4={!!def.d4} onChange={(v) => v && saveDef({ ...def, pick: v })} />
         </div>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <button type="button" disabled={saving} onClick={() => saveDef({ ...def, d4: Object.fromEntries(slots.map((sl) => { const st = def.slots[sl.key] ?? def.pick; return [sl.key, (def.custom && overrides[sl.key]) || (st === "d1" && sl.modern) || (st === "d3" && sl.d3) || (typeof sl.original === "string" ? sl.original : "")]; }).filter(([, u]) => /^https:\/\//.test(u as string))) as Record<string, string>, d4At: new Date().toISOString() })} className="rounded-full border border-[#C6A15B] px-4 py-2 text-xs whitespace-nowrap">{x.d4Save}</button>
+          <span className="min-w-0 flex-1 basis-56 text-xs text-black/55 dark:text-white/55">{x.d4H}{def.d4At ? ` · ${new Date(def.d4At).toLocaleString()}` : ""}</span>
+        </div>
+        {def.pick === "mix" && <p className="mt-2 text-xs text-black/55 dark:text-white/55">{x.mixH}</p>}
+        <label className="mt-4 flex cursor-pointer items-start gap-3 border-t border-black/[0.06] pt-3 dark:border-white/10">
+          <input type="checkbox" checked={def.custom} disabled={saving} onChange={(e) => saveDef({ ...def, custom: e.target.checked })} className="mt-1 h-4 w-4 accent-[#C6A15B]" />
+          <span><span className="block text-sm font-medium">{x.custom}</span><span className="block text-xs text-black/55 dark:text-white/55">{x.customH}</span></span>
+        </label>
       </section>
       <div className="-mx-1 flex gap-1 overflow-x-auto hov-noscrollbar px-1">
         {groups.map((x) => {
@@ -58,14 +73,14 @@ export function MediaManager({ slots, overrides, signNames, d, defaults }: { slo
       </div>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
         {slots.filter((s) => s.group === g).map((s) => (
-          <Tile key={s.key} slot={s} url={overrides[s.key]} label={signNames[s.label] ?? s.label} d={d} pin={def.slots[s.key]} site={def.pick} saving={saving} onPin={(v) => { const slots2 = { ...def.slots }; if (v) slots2[s.key] = v; else delete slots2[s.key]; saveDef({ ...def, slots: slots2 }); }} />
+          <Tile key={s.key} slot={s} url={def.custom ? overrides[s.key] : undefined} label={signNames[s.label] ?? s.label} d={d} pin={def.slots[s.key]} site={def.pick} saving={saving} onPin={(v) => { const slots2 = { ...def.slots }; if (v) slots2[s.key] = v; else delete slots2[s.key]; saveDef({ ...def, slots: slots2 }); }} />
         ))}
       </div>
     </div>
   );
 }
 
-function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; url?: string; label: string; d: AdminDict; pin?: MediaSet; site: MediaSet; saving: boolean; onPin: (v: MediaSet | null) => void }) {
+function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; url?: string; label: string; d: AdminDict; pin?: MediaSet; site: MediaPick; saving: boolean; onPin: (v: MediaSet | null) => void }) {
   const t = d.media;
   const router = useRouter();
   const file = useRef<HTMLInputElement>(null);
@@ -73,8 +88,9 @@ function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; u
   const [err, setErr] = useState("");
   const [lib, setLib] = useState(false);
   const libText = libraryLabels(useLocale()).open;
-  const set = pin ?? site;
-  const src = url || (slot.modern && set === "d1" ? slot.modern : slot.original);
+  const set = pin ?? (site === "mix" ? null : site);
+  const src = url || (set === "d1" && slot.modern ? slot.modern : set === "d3" && slot.d3 ? slot.d3 : slot.original);
+  const avail = setsOf(slot.key);
   const toast = useToast();
   const done = (r: { ok: boolean; error?: string }) => {
     if (r.ok) toast(`${label} · ${d.common.saved}`);
@@ -126,10 +142,10 @@ function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; u
             </button>
           )}
         </div>
-        {slot.modern && (
+        {avail.length > 1 && (
           <div className="flex rounded-md border border-black/10 p-0.5 text-[10px] dark:border-white/15">
-            {([[null, t.defSite], ["d1", "1"], ["d2", "2"]] as const).map(([v, l]) => (
-              <button key={String(v)} type="button" disabled={saving} onClick={() => onPin(v)} title={v === "d1" ? t.def1 : v === "d2" ? t.def2 : t.defSite} className={cn("h-6 min-w-0 flex-1 truncate rounded px-1.5 transition", (pin ?? null) === v ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/55 dark:text-white/55")}>
+            {([[null, t.defSite], ["d1", "1"], ["d2", "2"], ["d3", "3"]] as const).filter(([v]) => !v || avail.includes(v)).map(([v, l]) => (
+              <button key={String(v)} type="button" disabled={saving} onClick={() => onPin(v)} title={v === "d1" ? t.def1 : v === "d2" ? t.def2 : v === "d3" ? "3" : t.defSite} className={cn("h-6 min-w-0 flex-1 truncate rounded px-1.5 transition", (pin ?? null) === v ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/55 dark:text-white/55")}>
                 {l}
               </button>
             ))}
@@ -143,10 +159,10 @@ function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; u
   );
 }
 
-function SetSwitch({ value, labels, disabled, onChange }: { value: MediaSet; labels: [string, string]; disabled?: boolean; onChange: (v: MediaSet) => void }) {
+function SetSwitch({ value, labels, disabled, onChange, has4 }: { value: MediaPick; labels: string[]; disabled?: boolean; onChange: (v: MediaPick) => void; has4?: boolean }) {
   return (
-    <div className="flex shrink-0 rounded-full border border-black/10 p-1 text-xs dark:border-white/15">
-      {(["d1", "d2"] as const).map((v, i) => (
+    <div className="flex shrink-0 flex-wrap rounded-2xl border border-black/10 p-1 text-xs dark:border-white/15">
+      {(["d1", "d2", "d3", "mix", "d4"] as const).filter((v) => v !== "d4" || has4).map((v, i) => (
         <button key={v} type="button" disabled={disabled} onClick={() => onChange(v)} className={cn("h-8 rounded-full px-3.5 whitespace-nowrap transition", value === v ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 dark:text-white/60")}>
           {labels[i]}
         </button>

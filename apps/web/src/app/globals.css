@@ -746,3 +746,10 @@ html[data-bottombar] .hov-mm-more { bottom: calc(4rem + env(safe-area-inset-bott
 @keyframes hov-back-sweep { to { transform: translateX(120%); } }
 @media (prefers-reduced-motion: reduce) { .hov-back, .hov-back-shine { animation: none; } .hov-back-shine { display: none; } }
 @media print { .hov-back { display: none; } }
+
+/* Legal pages: readable black-and-white print (banner, buttons and menus hidden). */
+@media print {
+  .hov-legal-banner { display: none !important; }
+  article, article * { color: #000 !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important; }
+  article a { text-decoration: underline; }
+}

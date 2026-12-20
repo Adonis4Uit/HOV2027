@@ -1515,3 +1515,67 @@ Commits 53b8e7d → b316eef (all pushed, auto-deploy).
   upgrade; remaining approved ideas (8, 9, 11, 18, 20, 22–25, 32, 33, 35, 36, 38–40, 42, 44, 46, 47, 49, 50).
   Owner to-dos: company data, lawyer review, test APK 1.0.1 (Actions builds it), regenerate the API keys seen in
   the e-mail screenshot.
+
+## Session 29 (2026-12-20, morning) — Images 2.0, menu, Back button, legal banner
+Weekly usage hit 97%: this section lists exactly what is done and what is left, so another Claude
+account can continue.
+
+### Done and pushed
+- Mobile menu: «scroll, there is more» fade + pill (`MobileMenu.tsx`, `.hov-mm-more` in `globals.css`).
+- Mobile menu categories open/closed by default per category, set in Admin › Menus › top tab
+  (`MenuGroupsEditor.tsx`, setting `menu_groups` = `{open:{grpOracle,grpBoutique,grpHouse,grpMore}, remember}`,
+  `src/lib/menu-groups.ts`); each visitor's choice is remembered in localStorage `hov-mm-groups`.
+- «Back» pill on every page hero (`components/ui/HeroBack.tsx`, `NavTrail` keeps sessionStorage `hov-trail`;
+  feature `heroBack`). `HeroBackSlot` used in astrology and venus pages.
+- Cookie floating button: hint text under its switch in Admin › Legal (`legal.cookie.floating`).
+- Shop: element filters on one row on phones (icon above label).
+- **Picture sets 1 / 2 / 3 / Mix / Default 4 + «Custom»** (Admin › Images):
+  - `src/lib/media-defaults.ts`: `MediaSet = d1|d2|d3`, `MediaPick = d1|d2|d3|mix|d4`,
+    `MediaDefaults = {pick, custom, slots (per-slot pin), d4?, d4At?}`; `setOf` (Mix = stable hash among the sets
+    that have the slot), `pathOf`, `setsOf`. Setting key `media_defaults` in `site_settings`.
+  - `src/lib/media-set-paths.ts` (generated): `SET_PATHS.d1/d2/d3` = slot key → path under `/gen`
+    (d1 161 keys, d3 161 keys, d2 only `page.legal`; d2 = the original pictures).
+  - `site-media.ts getMediaOverrides`: built-in set per slot, then «Default 4», then own uploads (`site_media`) only
+    when `custom` is on. New slot `page.legal`.
+  - `MediaManager.tsx`: switch 1 / 2 / 3 / Mix (/ 4 once saved), «Save the current pictures as Default 4»
+    (snapshot key → URL), «Custom» checkbox; per-tile 1/2/3 pins only for the sets the slot has.
+  - `saveMedia` turns «Custom» on by itself when a picture is uploaded.
+  - **Image style direction (owner):** modern over vintage. «Vintage» = second-hand garments worn today, never
+    period costume. Set 1 «Modern 2026» = bright editorial daylight, ivory/beige with plum, burgundy and gold.
+    Set 2 = the first, darker classic pictures. Set 3 «Neo-classic / modern classic» = the old Venus sign-card
+    style made modern: black and burgundy velvet, golden rim light, contemporary fashion. Medallions (planets,
+    numbers, moon, elements, venus pendant) are round PNG with alpha, 512 px.
+- **The pictures**: 77 Higgsfield `nano_banana_2` sheets (2×2 or 3×3 grids, ~180 credits). Job ids
+  `docs/media/sets-2026-12-20-jobs.json`, CDN URLs `…-urls.json`, prompts and keys `…-sheets.json`, crop boxes
+  `…-crops.json` ([file, [path, x, y, w, h, maxW, circle]…]). Files: `gen/v1/<prefix>/<name>.jpg` (set 1),
+  `gen/v3/<prefix>/<name>.jpg` (set 3), legal banner `gen/{v1,v3,}/hero/legal.jpg`.
+  - Cut server-side by edge function `hov-import` (v10, imagescript, `{items:[{url, crops:[…]}]}`, header `x-hov-key`
+    = `mail_secret('hov_mail_key')`).
+  - Imported by a queue: table `public.hov_import_queue` (o, body, req, tries, ok, err; RLS on, no policies) and
+    function `public.hov_import_tick()`, run every 20 s by pg_cron job `hov-import-queue` (one sheet at a time:
+    72 at once failed with WORKER_RESOURCE_LIMIT). The job unschedules itself when everything is done.
+    Check: `select o, ok, tries, err from hov_import_queue where not ok;` Sheet 0 was imported by hand (pg_net 1707).
+  - Unverified crops to look at: sheet 1 panel 0, sheets 6, 16–18, 23, 25, 26, 55, 58, 72, and the medallion sheets
+    28–31 and 68 (centred 625 px boxes, a grey ring may show). Drop sheets 7–8 were bad (faces inside / sign text):
+    their keys come from sheets 70–71.
+- **Legal pages banner**: `LegalPage.tsx` shows `page.legal` (or `/gen/hero/legal.jpg`) above the title, feature
+  `legalBanner`; print hides it and prints black and white (`@media print` in `globals.css`).
+
+### Left to do (in this order)
+1. When the queue is done, check `hov_import_queue` for failures and look at the crops listed above
+   (contact sheets were made in the Higgsfield sandbox `~/g20/ct*.jpg`).
+2. Files source switch **Supabase · Mix · Server** per area (Site, HOV APP, AI library, Social):
+   `files-settings.ts` (`FileStore` + "mix"), FileManager three-position switch, `/gen` route: server copy first,
+   else Supabase. Mix turns on by itself only when files really come from both places.
+3. Hero videos: Classic / Modern / Neo-classic variants with a switch (`hero-videos.ts`, `page-videos.ts`); 3 more
+   modern home videos. Frames ready in the sandbox `~/g20/h/h75_*` (set 1) and `h76_*` (set 3); `kling3_0` std 5 s,
+   no audio.
+4. Legal: tone of the text over the banner (auto/light/dark), admin settings for print/PDF black-and-white vs
+   colour per area/document kind, PDF generation that asks B/W or colour.
+5. Extra page: admin theme «classic» (today, default) vs «images» — each tile (fitting room, wardrobe, scanner…)
+   with its own picture fading left to right. Pictures still to generate.
+6. Images 2.0 extras: info button on gallery/library images (zoom, path, storage, where used, effects editor
+   «save as new»), storage badge everywhere, duplicate pop-up (same image in Supabase and server), file manager
+   upgrade, audit that every image is replaceable.
+7. Older list (#83): PDFs for orders/readings/wardrobe, AI dashboard, page upgrades, ideas 8, 9, 11, 18, 20, 22–25,
+   32, 33, 35, 36, 38–40, 42, 44, 46, 47, 49, 50.

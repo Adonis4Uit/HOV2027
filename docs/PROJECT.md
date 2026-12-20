@@ -263,3 +263,11 @@ editing dashboard and PDF route, withdrawal form and e-mail, test-phase notices,
 - Fonts proxy `/api/gfonts/css` and `/api/gfonts/f/[...p]` (used by `lib/header-style.ts`).
 - HOV APP: catalog `lib/app-catalog.ts`, `components/hovapp/AppExplore.tsx` (home block `explore`, More = `AppHubView`),
   design `venere`, skin `silk`, material `couture`; icons in `public/brand/` (old in `public/brand/legacy/`).
+
+## Picture sets (2026-12-20)
+Admin › Images chooses the built-in set: «1» modern 2026 (default), «2» the original darker classic pictures,
+«3» modern classic (black/burgundy velvet, gold light), «Mix», or «4» = the owner's own saved snapshot.
+`media_defaults` setting (`src/lib/media-defaults.ts`), paths in `src/lib/media-set-paths.ts`, resolution in
+`getMediaOverrides()` (`site-media.ts`). «Custom» on = own uploads in `site_media` win. Files live in Storage
+`media/gen/v1/…` and `media/gen/v3/…`, served through `/gen/<path>`. Details and job ids: `docs/media/generated.md`
+and `docs/HANDOFF.md` session 29.

@@ -40,3 +40,16 @@ la copia di riserva.
 L'account adonis.gagliardi@gmail.com è **Super amministratore** (ruolo Admin + il segno super, un solo account). Gli
 admin gestiscono utenti e altri admin come prima; nessuno tranne il super amministratore modifica l'account super.
 Solo il super amministratore decide chi apre la cartella privata e ne cambia le password.
+
+## Set di immagini (20/12/2026)
+In Admin › Immagini scegli il set delle immagini della casa:
+- **1 · Moderno 2026** (predefinito): foto editoriali luminose, abiti second-hand di oggi.
+- **2 · Classico**: le prime immagini, più scure.
+- **3 · Classico moderno**: lo stile delle vecchie carte dei segni reso moderno (velluto nero e bordeaux, luce dorata).
+- **Mix**: ogni immagine prende uno dei tre set (sempre lo stesso per quell'immagine).
+- **4 · Il tuo**: premi «Salva le immagini attuali come Default 4» per salvare quello che il sito mostra adesso
+  (caricamenti compresi) e tornarci quando vuoi.
+
+L'interruttore **«Personalizzate»**: acceso, le immagini che hai caricato hanno la precedenza; spento, tutto torna al
+set scelto (i caricamenti restano salvati). Si accende da solo quando carichi un'immagine. Su ogni riquadro puoi
+anche fissare 1, 2 o 3 solo per quell'immagine. Il banner delle pagine legali è il riquadro «legal» in Pagine.

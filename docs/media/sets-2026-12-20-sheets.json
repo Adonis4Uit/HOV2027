@@ -1,0 +1,882 @@
+[
+ {
+  "set": "d1",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "hero",
+   "atelier.repair",
+   "atelier.fitting",
+   "atelier.archive"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: a woman in a black leather trench with a cream faux-fur collar, the moon behind her like a halo. Panel top right: close-up of hands mending a silk blouse with needle and thread at a work table. Panel bottom left: a gown on a dress form in a fitting room with a tall mirror. Panel bottom right: an archive room of labelled garment boxes and rails of second-hand dresses. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "atelier.packaging",
+   "look.aries",
+   "look.taurus",
+   "look.gemini"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: a silk garment folded in a box with tissue paper and a ribbon. Panel top right: full-length fashion photo of one woman wearing a sharp black tailored trouser suit with a deep red silk shirt, confident stride. Panel bottom left: full-length fashion photo of one woman wearing a long camel wool coat over a cream rib-knit dress, gold cuff bracelet. Panel bottom right: full-length fashion photo of one woman wearing a black-and-white graphic print silk dress with a pussy-bow, playful smile. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "look.cancer",
+   "look.leo",
+   "look.virgo",
+   "look.libra"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: full-length fashion photo of one woman wearing a silver-grey satin slip dress with a soft grey cardigan and pearls. Panel top right: full-length fashion photo of one woman wearing a liquid gold lame gown with a voluminous faux-shearling shawl, radiant. Panel bottom left: full-length fashion photo of one woman wearing a cream linen tailored trouser suit with a camel silk blouse, crisp. Panel bottom right: full-length fashion photo of one woman wearing a dusty-rose satin gown with a big sculptural bow and long satin gloves. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "look.scorpio",
+   "look.sagittarius",
+   "look.capricorn",
+   "look.aquarius"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: full-length fashion photo of one woman wearing a black leather trench over a black lace dress, intense gaze. Panel top right: full-length fashion photo of one woman wearing a suede safari jacket, wide trousers, amber silk scarf in the wind, leather travel bag. Panel bottom left: full-length fashion photo of one woman wearing a charcoal structured long coat, black turtleneck, tweed skirt, leather gloves. Panel bottom right: full-length fashion photo of one woman wearing a metallic silver leather jacket-dress with white knee boots, futuristic. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "look.pisces",
+   "purpose.sky",
+   "purpose.earth",
+   "purpose.personal"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: full-length fashion photo of one woman wearing a flowing lavender-blue chiffon dress, dreamy movement. Panel top right: a brass telescope by a window, a star chart on the desk. Panel bottom left: an open leather journal, an old key and a wheat ear on wool. Panel bottom right: a hand with a garnet ring resting on a satin blouse. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "purpose.male",
+   "purpose.female",
+   "purpose.social",
+   "purpose.spiritual"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: a men's navy double-breasted jacket, a striped tie, a watch and gloves on a valet stand. Panel top right: pearls, a red lipstick, a powder compact and satin gloves. Panel bottom left: two hands toasting with champagne coupes over a table with roses. Panel bottom right: a candle, white lilies, a crystal sphere and pearl beads. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "guide.glossary",
+   "guide.sizes",
+   "guide.care",
+   "drop.aries"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: an open book of fabric swatches with a magnifying glass and a pressed rose. Panel top right: a tape measure, tailor's scissors, chalk and pins on fabric. Panel bottom left: a folded cashmere sweater, lavender sachets, a clothes brush and a cedar block. Panel bottom right: a curated capsule of second-hand designer pieces inspired by a sharp black tailored trouser suit with a deep red silk shirt, hung on a slim brass rail with shoes and a bag below. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "drop.taurus",
+   "drop.gemini",
+   "drop.cancer",
+   "drop.leo"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: a curated capsule of second-hand designer pieces inspired by a long camel wool coat over a cream rib-knit dress, hung on a slim brass rail with shoes and a bag below. Panel top right: a curated capsule of second-hand designer pieces inspired by a black-and-white graphic print silk dress with a pussy-bow, hung on a slim brass rail with shoes and a bag below. Panel bottom left: a curated capsule of second-hand designer pieces inspired by a silver-grey satin slip dress with a soft grey cardigan and pearls, hung on a slim brass rail with shoes and a bag below. Panel bottom right: a curated capsule of second-hand designer pieces inspired by a liquid gold lame gown with a voluminous faux-shearling shawl, hung on a slim brass rail with shoes and a bag below. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "drop.virgo",
+   "drop.libra",
+   "drop.scorpio",
+   "drop.sagittarius"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: a curated capsule of second-hand designer pieces inspired by a cream linen tailored trouser suit with a camel silk blouse, hung on a slim brass rail with shoes and a bag below. Panel top right: a curated capsule of second-hand designer pieces inspired by a dusty-rose satin gown with a big sculptural bow and long satin gloves, hung on a slim brass rail with shoes and a bag below. Panel bottom left: a curated capsule of second-hand designer pieces inspired by a black leather trench over a black lace dress, hung on a slim brass rail with shoes and a bag below. Panel bottom right: a curated capsule of second-hand designer pieces inspired by a suede safari jacket, hung on a slim brass rail with shoes and a bag below. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "drop.capricorn",
+   "drop.aquarius",
+   "drop.pisces",
+   "kind.complete"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: a curated capsule of second-hand designer pieces inspired by a charcoal structured long coat, hung on a slim brass rail with shoes and a bag below. Panel top right: a curated capsule of second-hand designer pieces inspired by a metallic silver leather jacket-dress with white knee boots, hung on a slim brass rail with shoes and a bag below. Panel bottom left: a curated capsule of second-hand designer pieces inspired by a flowing lavender-blue chiffon dress, hung on a slim brass rail with shoes and a bag below. Panel bottom right: a zodiac chart, three tarot cards, a book and a candle. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "kind.matrix",
+   "kind.astral",
+   "kind.numerology",
+   "decor.voucher"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: three tarot cards laid on a golden eight-pointed star diagram. Panel top right: a brass astrolabe on a star map with a magnifying glass. Panel bottom left: golden numbers, a brass abacus and a blank card. Panel bottom right: a gift card in a burgundy envelope with a ribbon. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "decor.pendulum",
+   "page.auth",
+   null,
+   null
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: a crystal pendulum hanging over a single card on a table. Panel top right: a woman on a balcony looking at a city skyline at night, seen from behind. Panel bottom left: a crystal pendulum hanging over a single card on a table, an alternative view. Panel bottom right: a woman on a balcony looking at a city skyline at night, seen from behind, an alternative view. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "C",
+  "ar": "2:3",
+  "keys": [
+   "oracle.aries",
+   "oracle.taurus",
+   "oracle.gemini",
+   "oracle.cancer"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: an oracle card illustration: a burning flame wrapped in a red silk ribbon, framed by a thin golden arch line, centred, vertical card. Panel top right: an oracle card illustration: a golden key and a ripe fig on velvet, framed by a thin golden arch line, centred, vertical card. Panel bottom left: an oracle card illustration: two hand mirrors facing each other, framed by a thin golden arch line, centred, vertical card. Panel bottom right: an oracle card illustration: a pearl inside an open shell, framed by a thin golden arch line, centred, vertical card. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "C",
+  "ar": "2:3",
+  "keys": [
+   "oracle.leo",
+   "oracle.virgo",
+   "oracle.libra",
+   "oracle.scorpio"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: an oracle card illustration: a radiant golden sun, framed by a thin golden arch line, centred, vertical card. Panel top right: an oracle card illustration: a golden needle with thread and a wheat ear on linen, framed by a thin golden arch line, centred, vertical card. Panel bottom left: an oracle card illustration: balanced scales with a bow and a pearl, framed by a thin golden arch line, centred, vertical card. Panel bottom right: an oracle card illustration: a dark rose with a thin golden serpent, framed by a thin golden arch line, centred, vertical card. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "C",
+  "ar": "2:3",
+  "keys": [
+   "oracle.sagittarius",
+   "oracle.capricorn",
+   "oracle.aquarius",
+   "oracle.pisces"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: an oracle card illustration: a golden compass with an arrow, framed by a thin golden arch line, centred, vertical card. Panel top right: an oracle card illustration: a golden ring on a mountain peak, framed by a thin golden arch line, centred, vertical card. Panel bottom left: an oracle card illustration: a glass sphere pouring a stream of water, framed by a thin golden arch line, centred, vertical card. Panel bottom right: an oracle card illustration: two silver fish circling in lavender water, framed by a thin golden arch line, centred, vertical card. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "S",
+  "ar": "1:1",
+  "keys": [
+   "still.aries",
+   "still.taurus",
+   "still.gemini",
+   "still.cancer"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: still life of black patent heels, a black blazer with a red pocket square, a polished black stone. Panel top right: still life of folded camel cashmere, a gold cuff, gold earrings and fresh figs on linen. Panel bottom left: still life of a graphic black-orange silk scarf, geometric earrings, reading glasses and a notebook. Panel bottom right: still life of pearl strands, a silver compact, ivory lace on silver satin. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "S",
+  "ar": "1:1",
+  "keys": [
+   "still.leo",
+   "still.virgo",
+   "still.libra",
+   "still.scorpio"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: still life of a gold clutch, a gold collar necklace and a copper velvet ribbon on gold satin. Panel top right: still life of a folded cream linen shirt, a slim gold watch and a tape measure on linen. Panel bottom left: still life of a pink satin bow, small brass scales with a pearl, pink satin gloves. Panel bottom right: still life of black leather gloves, black lace and a dark red rose. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "S",
+  "ar": "1:1",
+  "keys": [
+   "still.sagittarius",
+   "still.capricorn",
+   "still.aquarius",
+   "still.pisces"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: still life of a cognac leather weekender bag, an amber silk scarf, a brass compass and a map. Panel top right: still life of a charcoal wool coat, black leather gloves, a fountain pen on slate. Panel bottom left: still life of silver gloves, a glass sphere and clear acrylic earrings on silver silk. Panel bottom right: still life of lavender chiffon, a glass bowl of water and a pearl shell. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "S",
+  "ar": "1:1",
+  "keys": [
+   "empty.bag",
+   "empty.orders",
+   "empty.wishlist",
+   "decor.search"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: an empty shopping bag with tissue paper. Panel top right: a wrapped parcel with a wax seal. Panel bottom left: an open ring box with a single rose. Panel bottom right: a magnifying glass over a sketchbook of fashion drawings. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "S",
+  "ar": "1:1",
+  "keys": [
+   "page.mirror",
+   null,
+   null,
+   null
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: an ornate mirror on a wall reflecting a starry night sky. Panel top right: an ornate mirror on a wall reflecting a starry night sky, an alternative view. Panel bottom left: an ornate mirror on a wall reflecting a starry night sky, an alternative view. Panel bottom right: an ornate mirror on a wall reflecting a starry night sky, an alternative view. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "W",
+  "ar": "16:9",
+  "keys": [
+   "page.drops",
+   "page.shop",
+   "page.checkout",
+   "page.newsletter"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: a rail of curated second-hand designer coats and dresses. Panel top right: a boutique interior with second-hand designer clothes, shoes and bags. Panel bottom left: an open gift box with tissue paper, a wax seal and a ribbon. Panel bottom right: an envelope sealed with a Venus-symbol wax seal on velvet. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "W",
+  "ar": "16:9",
+  "keys": [
+   "page.warsaw",
+   "decor.moon-window",
+   "decor.salon-room",
+   "decor.trunk"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: a woman in a long coat walking through Warsaw Old Town square at night. Panel top right: a window with a crescent moon and an armchair. Panel bottom left: an elegant salon with a chandelier and sofas. Panel bottom right: an open travel trunk of folded garments by a window. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "W",
+  "ar": "16:9",
+  "keys": [
+   "decor.night-window",
+   null,
+   null,
+   null
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: a vanity table by a window at night with a crescent moon. Panel top right: a vanity table by a window at night with a crescent moon, an alternative view. Panel bottom left: a vanity table by a window at night with a crescent moon, an alternative view. Panel bottom right: a vanity table by a window at night with a crescent moon, an alternative view. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "L",
+  "ar": "3:2",
+  "keys": [
+   "app.self",
+   "app.wardrobe",
+   "app.fitting",
+   "lab.wardrobe"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: close-up of a woman's face with a soft line of light scanning across it. Panel top right: a wardrobe rail of curated garments in soft light. Panel bottom left: a fitting room with a dress on a mannequin and heavy curtains. Panel bottom right: a flat lay of scarves, pearls, gloves and a corset top around a golden astrological wheel. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "L",
+  "ar": "3:2",
+  "keys": [
+   "lab.tension",
+   "lab.scent",
+   "lab.datenight",
+   "lab.today"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: two gowns on mannequins facing each other between two tall mirrors. Panel top right: perfume bottles with roses and iris flowers on silk. Panel bottom left: an emerald satin gown and a velvet tuxedo on mannequins before a night city window. Panel bottom right: a silk blouse and trousers laid on an armchair by a window at dawn. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "L",
+  "ar": "3:2",
+  "keys": [
+   "lab.certificate",
+   "lab.club",
+   "lab.hunt",
+   "lab.tradein"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: a blank cream card with a wax seal and a luggage tag on silk. Panel top right: a candle, an emerald stone, a feather under a glass dome and a bowl with a pearl. Panel bottom left: a moodboard of fashion photos and fabric swatches with a magnifying glass. Panel bottom right: an open suitcase with a tweed jacket, a silk scarf and a clutch. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "L",
+  "ar": "3:2",
+  "keys": [
+   "decor.coupes",
+   "decor.elements",
+   "decor.letters",
+   "decor.orrery"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: two champagne coupes by a window at night with candles. Panel top right: four perfume bottles in red, green, blue and teal. Panel bottom left: letters, a pen and a candle on a writing desk. Panel bottom right: a brass orrery between candles. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "L",
+  "ar": "3:2",
+  "keys": [
+   "decor.sizes",
+   "decor.year",
+   null,
+   null
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Modern 2026 editorial photography: bright soft natural daylight, clean minimal contemporary setting, warm ivory and beige tones with soft plum, burgundy and gold accents, airy and crisp, today's second-hand fashion, real diverse women, no vintage film look. Panel top left: a tape measure and a notebook of measurements. Panel top right: a desk calendar with a candle and notes. Panel bottom left: a tape measure and a notebook of measurements, an alternative view. Panel bottom right: a desk calendar with a candle and notes, an alternative view. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d1",
+  "kind": "M",
+  "ar": "1:1",
+  "keys": [
+   "planet.venus",
+   "planet.mars",
+   "planet.mercury",
+   "planet.sun",
+   "planet.moon",
+   "planet.jupiter",
+   "planet.saturn",
+   "planet.earth",
+   "planet.ascendant"
+  ],
+  "prompt": "A 3x3 grid of nine separate medallions on a perfectly plain flat light grey background (#D8D8D8), evenly spaced, each round medallion centred in its cell and filling about 82 percent of it, no shadows touching the cells, same design family: modern minimal medallion: smooth matte plum enamel disc with a thin polished gold rim and the motif in clean polished gold line-relief, flat soft daylight. Top left: the Venus planet symbol. Top centre: the Mars planet symbol. Top right: the Mercury planet symbol. Middle left: a radiant sun face. Centre: a crescent moon face. Middle right: the Jupiter planet symbol. Bottom left: a ringed Saturn planet. Bottom centre: a small globe of the Earth. Bottom right: an arrow rising over a horizon line. Crisp edges, no text other than the numerals asked for, no labels."
+ },
+ {
+  "set": "d1",
+  "kind": "M",
+  "ar": "1:1",
+  "keys": [
+   "decor.venus-pendant",
+   "number.1",
+   "number.2",
+   "number.3",
+   "number.4",
+   "number.5",
+   "number.6",
+   "number.7",
+   "number.8"
+  ],
+  "prompt": "A 3x3 grid of nine separate medallions on a perfectly plain flat light grey background (#D8D8D8), evenly spaced, each round medallion centred in its cell and filling about 82 percent of it, no shadows touching the cells, same design family: modern minimal medallion: smooth matte plum enamel disc with a thin polished gold rim and the motif in clean polished gold line-relief, flat soft daylight. Top left: a Venus-symbol pendant on a fine chain (a jewel, not a coin). Top centre: the number 1 in large elegant numerals. Top right: the number 2 in large elegant numerals. Middle left: the number 3 in large elegant numerals. Centre: the number 4 in large elegant numerals. Middle right: the number 5 in large elegant numerals. Bottom left: the number 6 in large elegant numerals. Bottom centre: the number 7 in large elegant numerals. Bottom right: the number 8 in large elegant numerals. Crisp edges, no text other than the numerals asked for, no labels."
+ },
+ {
+  "set": "d1",
+  "kind": "M",
+  "ar": "1:1",
+  "keys": [
+   "number.9",
+   "number.11",
+   "number.22",
+   "number.33",
+   "moon.0",
+   "moon.1",
+   "moon.2",
+   "moon.3",
+   "moon.4"
+  ],
+  "prompt": "A 3x3 grid of nine separate medallions on a perfectly plain flat light grey background (#D8D8D8), evenly spaced, each round medallion centred in its cell and filling about 82 percent of it, no shadows touching the cells, same design family: modern minimal medallion: smooth matte plum enamel disc with a thin polished gold rim and the motif in clean polished gold line-relief, flat soft daylight. Top left: the number 9 in large elegant numerals. Top centre: the number 11 in large elegant numerals. Top right: the number 22 in large elegant numerals. Middle left: the number 33 in large elegant numerals. Centre: a new moon (dark disc). Middle right: a waxing crescent moon. Bottom left: a first quarter half moon. Bottom centre: a waxing gibbous moon. Bottom right: a full moon. Crisp edges, no text other than the numerals asked for, no labels."
+ },
+ {
+  "set": "d1",
+  "kind": "M",
+  "ar": "1:1",
+  "keys": [
+   "moon.5",
+   "moon.6",
+   "moon.7",
+   "element.fire",
+   "element.earth",
+   "element.air",
+   "element.water",
+   null,
+   null
+  ],
+  "prompt": "A 3x3 grid of nine separate medallions on a perfectly plain flat light grey background (#D8D8D8), evenly spaced, each round medallion centred in its cell and filling about 82 percent of it, no shadows touching the cells, same design family: modern minimal medallion: smooth matte plum enamel disc with a thin polished gold rim and the motif in clean polished gold line-relief, flat soft daylight. Top left: a waning gibbous moon. Top centre: a last quarter half moon. Top right: a waning crescent moon. Middle left: a flame (the fire element). Centre: a mountain with a flower (the earth element). Middle right: wings and a feather (the air element). Bottom left: a wave (the water element). Bottom centre: a waning gibbous moon, an alternative view. Bottom right: a last quarter half moon, an alternative view. Crisp edges, no text other than the numerals asked for, no labels."
+ },
+ {
+  "set": "d3",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "hero",
+   "atelier.repair",
+   "atelier.fitting",
+   "atelier.archive"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: a woman in a black leather trench with a cream faux-fur collar, the moon behind her like a halo. Panel top right: close-up of hands mending a silk blouse with needle and thread at a work table. Panel bottom left: a gown on a dress form in a fitting room with a tall mirror. Panel bottom right: an archive room of labelled garment boxes and rails of second-hand dresses. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "atelier.packaging",
+   "look.aries",
+   "look.taurus",
+   "look.gemini"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: a silk garment folded in a box with tissue paper and a ribbon. Panel top right: full-length fashion photo of one woman wearing a sharp black tailored trouser suit with a deep red silk shirt, confident stride. Panel bottom left: full-length fashion photo of one woman wearing a long camel wool coat over a cream rib-knit dress, gold cuff bracelet. Panel bottom right: full-length fashion photo of one woman wearing a black-and-white graphic print silk dress with a pussy-bow, playful smile. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "look.cancer",
+   "look.leo",
+   "look.virgo",
+   "look.libra"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: full-length fashion photo of one woman wearing a silver-grey satin slip dress with a soft grey cardigan and pearls. Panel top right: full-length fashion photo of one woman wearing a liquid gold lame gown with a voluminous faux-shearling shawl, radiant. Panel bottom left: full-length fashion photo of one woman wearing a cream linen tailored trouser suit with a camel silk blouse, crisp. Panel bottom right: full-length fashion photo of one woman wearing a dusty-rose satin gown with a big sculptural bow and long satin gloves. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "look.scorpio",
+   "look.sagittarius",
+   "look.capricorn",
+   "look.aquarius"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: full-length fashion photo of one woman wearing a black leather trench over a black lace dress, intense gaze. Panel top right: full-length fashion photo of one woman wearing a suede safari jacket, wide trousers, amber silk scarf in the wind, leather travel bag. Panel bottom left: full-length fashion photo of one woman wearing a charcoal structured long coat, black turtleneck, tweed skirt, leather gloves. Panel bottom right: full-length fashion photo of one woman wearing a metallic silver leather jacket-dress with white knee boots, futuristic. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "look.pisces",
+   "portrait.aries",
+   "portrait.taurus",
+   "portrait.gemini"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: full-length fashion photo of one woman wearing a flowing lavender-blue chiffon dress, dreamy movement. Panel top right: waist-up portrait of one woman wearing a sharp black tailored trouser suit with a deep red silk shirt, confident stride. Panel bottom left: waist-up portrait of one woman wearing a long camel wool coat over a cream rib-knit dress, gold cuff bracelet. Panel bottom right: waist-up portrait of one woman wearing a black-and-white graphic print silk dress with a pussy-bow, playful smile. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "portrait.cancer",
+   "portrait.leo",
+   "portrait.virgo",
+   "portrait.libra"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: waist-up portrait of one woman wearing a silver-grey satin slip dress with a soft grey cardigan and pearls. Panel top right: waist-up portrait of one woman wearing a liquid gold lame gown with a voluminous faux-shearling shawl, radiant. Panel bottom left: waist-up portrait of one woman wearing a cream linen tailored trouser suit with a camel silk blouse, crisp. Panel bottom right: waist-up portrait of one woman wearing a dusty-rose satin gown with a big sculptural bow and long satin gloves. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "portrait.scorpio",
+   "portrait.sagittarius",
+   "portrait.capricorn",
+   "portrait.aquarius"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: waist-up portrait of one woman wearing a black leather trench over a black lace dress, intense gaze. Panel top right: waist-up portrait of one woman wearing a suede safari jacket, wide trousers, amber silk scarf in the wind, leather travel bag. Panel bottom left: waist-up portrait of one woman wearing a charcoal structured long coat, black turtleneck, tweed skirt, leather gloves. Panel bottom right: waist-up portrait of one woman wearing a metallic silver leather jacket-dress with white knee boots, futuristic. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "portrait.pisces",
+   "purpose.sky",
+   "purpose.earth",
+   "purpose.personal"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: waist-up portrait of one woman wearing a flowing lavender-blue chiffon dress, dreamy movement. Panel top right: a brass telescope by a window, a star chart on the desk. Panel bottom left: an open leather journal, an old key and a wheat ear on wool. Panel bottom right: a hand with a garnet ring resting on a satin blouse. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "purpose.male",
+   "purpose.female",
+   "purpose.social",
+   "purpose.spiritual"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: a men's navy double-breasted jacket, a striped tie, a watch and gloves on a valet stand. Panel top right: pearls, a red lipstick, a powder compact and satin gloves. Panel bottom left: two hands toasting with champagne coupes over a table with roses. Panel bottom right: a candle, white lilies, a crystal sphere and pearl beads. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "guide.glossary",
+   "guide.sizes",
+   "guide.care",
+   "drop.aries"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: an open book of fabric swatches with a magnifying glass and a pressed rose. Panel top right: a tape measure, tailor's scissors, chalk and pins on fabric. Panel bottom left: a folded cashmere sweater, lavender sachets, a clothes brush and a cedar block. Panel bottom right: a curated capsule of second-hand designer pieces inspired by a sharp black tailored trouser suit with a deep red silk shirt, hung on a slim brass rail with shoes and a bag below. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "drop.taurus",
+   "drop.gemini",
+   "drop.cancer",
+   "drop.leo"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: a curated capsule of second-hand designer pieces inspired by a long camel wool coat over a cream rib-knit dress, hung on a slim brass rail with shoes and a bag below. Panel top right: a curated capsule of second-hand designer pieces inspired by a black-and-white graphic print silk dress with a pussy-bow, hung on a slim brass rail with shoes and a bag below. Panel bottom left: a curated capsule of second-hand designer pieces inspired by a silver-grey satin slip dress with a soft grey cardigan and pearls, hung on a slim brass rail with shoes and a bag below. Panel bottom right: a curated capsule of second-hand designer pieces inspired by a liquid gold lame gown with a voluminous faux-shearling shawl, hung on a slim brass rail with shoes and a bag below. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "drop.virgo",
+   "drop.libra",
+   "drop.scorpio",
+   "drop.sagittarius"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: a curated capsule of second-hand designer pieces inspired by a cream linen tailored trouser suit with a camel silk blouse, hung on a slim brass rail with shoes and a bag below. Panel top right: a curated capsule of second-hand designer pieces inspired by a dusty-rose satin gown with a big sculptural bow and long satin gloves, hung on a slim brass rail with shoes and a bag below. Panel bottom left: a curated capsule of second-hand designer pieces inspired by a black leather trench over a black lace dress, hung on a slim brass rail with shoes and a bag below. Panel bottom right: a curated capsule of second-hand designer pieces inspired by a suede safari jacket, hung on a slim brass rail with shoes and a bag below. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "drop.capricorn",
+   "drop.aquarius",
+   "drop.pisces",
+   "kind.complete"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: a curated capsule of second-hand designer pieces inspired by a charcoal structured long coat, hung on a slim brass rail with shoes and a bag below. Panel top right: a curated capsule of second-hand designer pieces inspired by a metallic silver leather jacket-dress with white knee boots, hung on a slim brass rail with shoes and a bag below. Panel bottom left: a curated capsule of second-hand designer pieces inspired by a flowing lavender-blue chiffon dress, hung on a slim brass rail with shoes and a bag below. Panel bottom right: a zodiac chart, three tarot cards, a book and a candle. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "kind.matrix",
+   "kind.astral",
+   "kind.numerology",
+   "decor.voucher"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: three tarot cards laid on a golden eight-pointed star diagram. Panel top right: a brass astrolabe on a star map with a magnifying glass. Panel bottom left: golden numbers, a brass abacus and a blank card. Panel bottom right: a gift card in a burgundy envelope with a ribbon. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "P",
+  "ar": "4:5",
+  "keys": [
+   "decor.pendulum",
+   "page.auth",
+   null,
+   null
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: a crystal pendulum hanging over a single card on a table. Panel top right: a woman on a balcony looking at a city skyline at night, seen from behind. Panel bottom left: a crystal pendulum hanging over a single card on a table, an alternative view. Panel bottom right: a woman on a balcony looking at a city skyline at night, seen from behind, an alternative view. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "C",
+  "ar": "2:3",
+  "keys": [
+   "oracle.aries",
+   "oracle.taurus",
+   "oracle.gemini",
+   "oracle.cancer"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: an oracle card illustration: a burning flame wrapped in a red silk ribbon, framed by a thin golden arch line, centred, vertical card. Panel top right: an oracle card illustration: a golden key and a ripe fig on velvet, framed by a thin golden arch line, centred, vertical card. Panel bottom left: an oracle card illustration: two hand mirrors facing each other, framed by a thin golden arch line, centred, vertical card. Panel bottom right: an oracle card illustration: a pearl inside an open shell, framed by a thin golden arch line, centred, vertical card. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "C",
+  "ar": "2:3",
+  "keys": [
+   "oracle.leo",
+   "oracle.virgo",
+   "oracle.libra",
+   "oracle.scorpio"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: an oracle card illustration: a radiant golden sun, framed by a thin golden arch line, centred, vertical card. Panel top right: an oracle card illustration: a golden needle with thread and a wheat ear on linen, framed by a thin golden arch line, centred, vertical card. Panel bottom left: an oracle card illustration: balanced scales with a bow and a pearl, framed by a thin golden arch line, centred, vertical card. Panel bottom right: an oracle card illustration: a dark rose with a thin golden serpent, framed by a thin golden arch line, centred, vertical card. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "C",
+  "ar": "2:3",
+  "keys": [
+   "oracle.sagittarius",
+   "oracle.capricorn",
+   "oracle.aquarius",
+   "oracle.pisces"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: an oracle card illustration: a golden compass with an arrow, framed by a thin golden arch line, centred, vertical card. Panel top right: an oracle card illustration: a golden ring on a mountain peak, framed by a thin golden arch line, centred, vertical card. Panel bottom left: an oracle card illustration: a glass sphere pouring a stream of water, framed by a thin golden arch line, centred, vertical card. Panel bottom right: an oracle card illustration: two silver fish circling in lavender water, framed by a thin golden arch line, centred, vertical card. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "S",
+  "ar": "1:1",
+  "keys": [
+   "still.aries",
+   "still.taurus",
+   "still.gemini",
+   "still.cancer"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: still life of black patent heels, a black blazer with a red pocket square, a polished black stone. Panel top right: still life of folded camel cashmere, a gold cuff, gold earrings and fresh figs on linen. Panel bottom left: still life of a graphic black-orange silk scarf, geometric earrings, reading glasses and a notebook. Panel bottom right: still life of pearl strands, a silver compact, ivory lace on silver satin. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "S",
+  "ar": "1:1",
+  "keys": [
+   "still.leo",
+   "still.virgo",
+   "still.libra",
+   "still.scorpio"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: still life of a gold clutch, a gold collar necklace and a copper velvet ribbon on gold satin. Panel top right: still life of a folded cream linen shirt, a slim gold watch and a tape measure on linen. Panel bottom left: still life of a pink satin bow, small brass scales with a pearl, pink satin gloves. Panel bottom right: still life of black leather gloves, black lace and a dark red rose. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "S",
+  "ar": "1:1",
+  "keys": [
+   "still.sagittarius",
+   "still.capricorn",
+   "still.aquarius",
+   "still.pisces"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: still life of a cognac leather weekender bag, an amber silk scarf, a brass compass and a map. Panel top right: still life of a charcoal wool coat, black leather gloves, a fountain pen on slate. Panel bottom left: still life of silver gloves, a glass sphere and clear acrylic earrings on silver silk. Panel bottom right: still life of lavender chiffon, a glass bowl of water and a pearl shell. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "S",
+  "ar": "1:1",
+  "keys": [
+   "empty.bag",
+   "empty.orders",
+   "empty.wishlist",
+   "decor.search"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: an empty shopping bag with tissue paper. Panel top right: a wrapped parcel with a wax seal. Panel bottom left: an open ring box with a single rose. Panel bottom right: a magnifying glass over a sketchbook of fashion drawings. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "S",
+  "ar": "1:1",
+  "keys": [
+   "page.mirror",
+   null,
+   null,
+   null
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: an ornate mirror on a wall reflecting a starry night sky. Panel top right: an ornate mirror on a wall reflecting a starry night sky, an alternative view. Panel bottom left: an ornate mirror on a wall reflecting a starry night sky, an alternative view. Panel bottom right: an ornate mirror on a wall reflecting a starry night sky, an alternative view. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "W",
+  "ar": "16:9",
+  "keys": [
+   "page.astrology",
+   "page.matrix",
+   "page.numerology",
+   "page.tarot"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: a room with a brass armillary sphere and a star chart. Panel top right: tarot cards around a golden star diagram. Panel bottom left: large golden numbers as sculptures on a table. Panel bottom right: hands fanning a deck of tarot cards. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "W",
+  "ar": "16:9",
+  "keys": [
+   "page.readings",
+   "page.gifts",
+   "page.scanner",
+   "page.drops"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: a handwritten letter, a wax seal and tarot cards on a table. Panel top right: wrapped gift boxes with ribbons. Panel bottom left: a woman photographing a jacket with her phone in a boutique. Panel bottom right: a rail of curated second-hand designer coats and dresses. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "W",
+  "ar": "16:9",
+  "keys": [
+   "page.shop",
+   "page.journal",
+   "page.social",
+   "page.calculator"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: a boutique interior with second-hand designer clothes, shoes and bags. Panel top right: an open journal, a fashion magazine, polaroids and a coffee. Panel bottom left: three friends laughing over a phone on a terrace. Panel bottom right: a woman at home looking at her birth chart on a phone. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "W",
+  "ar": "16:9",
+  "keys": [
+   "page.account",
+   "page.checkout",
+   "page.newsletter",
+   "page.venus"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: a personal walk-in wardrobe with a mirror and a pouf. Panel top right: an open gift box with tissue paper, a wax seal and a ribbon. Panel bottom left: an envelope sealed with a Venus-symbol wax seal on velvet. Panel bottom right: a woman in a flowing slip dress with sculptural pink fabric. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "W",
+  "ar": "16:9",
+  "keys": [
+   "page.warsaw",
+   "decor.moon-window",
+   "decor.salon-room",
+   "decor.trunk"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: a woman in a long coat walking through Warsaw Old Town square at night. Panel top right: a window with a crescent moon and an armchair. Panel bottom left: an elegant salon with a chandelier and sofas. Panel bottom right: an open travel trunk of folded garments by a window. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "W",
+  "ar": "16:9",
+  "keys": [
+   "decor.night-window",
+   null,
+   null,
+   null
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: a vanity table by a window at night with a crescent moon. Panel top right: a vanity table by a window at night with a crescent moon, an alternative view. Panel bottom left: a vanity table by a window at night with a crescent moon, an alternative view. Panel bottom right: a vanity table by a window at night with a crescent moon, an alternative view. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "L",
+  "ar": "3:2",
+  "keys": [
+   "app.self",
+   "app.wardrobe",
+   "app.fitting",
+   "lab.wardrobe"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: close-up of a woman's face with a soft line of light scanning across it. Panel top right: a wardrobe rail of curated garments in soft light. Panel bottom left: a fitting room with a dress on a mannequin and heavy curtains. Panel bottom right: a flat lay of scarves, pearls, gloves and a corset top around a golden astrological wheel. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "L",
+  "ar": "3:2",
+  "keys": [
+   "lab.tension",
+   "lab.scent",
+   "lab.datenight",
+   "lab.today"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: two gowns on mannequins facing each other between two tall mirrors. Panel top right: perfume bottles with roses and iris flowers on silk. Panel bottom left: an emerald satin gown and a velvet tuxedo on mannequins before a night city window. Panel bottom right: a silk blouse and trousers laid on an armchair by a window at dawn. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "L",
+  "ar": "3:2",
+  "keys": [
+   "lab.certificate",
+   "lab.club",
+   "lab.hunt",
+   "lab.tradein"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: a blank cream card with a wax seal and a luggage tag on silk. Panel top right: a candle, an emerald stone, a feather under a glass dome and a bowl with a pearl. Panel bottom left: a moodboard of fashion photos and fabric swatches with a magnifying glass. Panel bottom right: an open suitcase with a tweed jacket, a silk scarf and a clutch. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "L",
+  "ar": "3:2",
+  "keys": [
+   "decor.coupes",
+   "decor.elements",
+   "decor.letters",
+   "decor.orrery"
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: two champagne coupes by a window at night with candles. Panel top right: four perfume bottles in red, green, blue and teal. Panel bottom left: letters, a pen and a candle on a writing desk. Panel bottom right: a brass orrery between candles. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "L",
+  "ar": "3:2",
+  "keys": [
+   "decor.sizes",
+   "decor.year",
+   null,
+   null
+  ],
+  "prompt": "A 2x2 grid of four separate complete photographs, each in its own panel, divided by thin straight pure white gutters, the same visual style in all four. Style: Neo-classic luxury editorial photography, a modern reinterpretation of a classic dark style: deep black and burgundy velvet backdrop, warm golden rim light, rich chiaroscuro, sleek contemporary styling and today's fashion silhouettes, refined and uncluttered, no antique clutter. Panel top left: a tape measure and a notebook of measurements. Panel top right: a desk calendar with a candle and notes. Panel bottom left: a tape measure and a notebook of measurements, an alternative view. Panel bottom right: a desk calendar with a candle and notes, an alternative view. No text, no letters, no captions, no logos, no frames inside the panels, no brand names, no inset photos."
+ },
+ {
+  "set": "d3",
+  "kind": "M",
+  "ar": "1:1",
+  "keys": [
+   "planet.venus",
+   "planet.mars",
+   "planet.mercury",
+   "planet.sun",
+   "planet.moon",
+   "planet.jupiter",
+   "planet.saturn",
+   "planet.earth",
+   "planet.ascendant"
+  ],
+  "prompt": "A 3x3 grid of nine separate medallions on a perfectly plain flat light grey background (#D8D8D8), evenly spaced, each round medallion centred in its cell and filling about 82 percent of it, no shadows touching the cells, same design family: neo-classic medallion: glossy black onyx disc with a bold polished gold rim and the motif in sculpted polished gold relief with burgundy enamel details, warm golden light. Top left: the Venus planet symbol. Top centre: the Mars planet symbol. Top right: the Mercury planet symbol. Middle left: a radiant sun face. Centre: a crescent moon face. Middle right: the Jupiter planet symbol. Bottom left: a ringed Saturn planet. Bottom centre: a small globe of the Earth. Bottom right: an arrow rising over a horizon line. Crisp edges, no text other than the numerals asked for, no labels."
+ },
+ {
+  "set": "d3",
+  "kind": "M",
+  "ar": "1:1",
+  "keys": [
+   "decor.venus-pendant",
+   "number.1",
+   "number.2",
+   "number.3",
+   "number.4",
+   "number.5",
+   "number.6",
+   "number.7",
+   "number.8"
+  ],
+  "prompt": "A 3x3 grid of nine separate medallions on a perfectly plain flat light grey background (#D8D8D8), evenly spaced, each round medallion centred in its cell and filling about 82 percent of it, no shadows touching the cells, same design family: neo-classic medallion: glossy black onyx disc with a bold polished gold rim and the motif in sculpted polished gold relief with burgundy enamel details, warm golden light. Top left: a Venus-symbol pendant on a fine chain (a jewel, not a coin). Top centre: the number 1 in large elegant numerals. Top right: the number 2 in large elegant numerals. Middle left: the number 3 in large elegant numerals. Centre: the number 4 in large elegant numerals. Middle right: the number 5 in large elegant numerals. Bottom left: the number 6 in large elegant numerals. Bottom centre: the number 7 in large elegant numerals. Bottom right: the number 8 in large elegant numerals. Crisp edges, no text other than the numerals asked for, no labels."
+ },
+ {
+  "set": "d3",
+  "kind": "M",
+  "ar": "1:1",
+  "keys": [
+   "number.9",
+   "number.11",
+   "number.22",
+   "number.33",
+   "moon.0",
+   "moon.1",
+   "moon.2",
+   "moon.3",
+   "moon.4"
+  ],
+  "prompt": "A 3x3 grid of nine separate medallions on a perfectly plain flat light grey background (#D8D8D8), evenly spaced, each round medallion centred in its cell and filling about 82 percent of it, no shadows touching the cells, same design family: neo-classic medallion: glossy black onyx disc with a bold polished gold rim and the motif in sculpted polished gold relief with burgundy enamel details, warm golden light. Top left: the number 9 in large elegant numerals. Top centre: the number 11 in large elegant numerals. Top right: the number 22 in large elegant numerals. Middle left: the number 33 in large elegant numerals. Centre: a new moon (dark disc). Middle right: a waxing crescent moon. Bottom left: a first quarter half moon. Bottom centre: a waxing gibbous moon. Bottom right: a full moon. Crisp edges, no text other than the numerals asked for, no labels."
+ },
+ {
+  "set": "d3",
+  "kind": "M",
+  "ar": "1:1",
+  "keys": [
+   "moon.5",
+   "moon.6",
+   "moon.7",
+   "element.fire",
+   "element.earth",
+   "element.air",
+   "element.water",
+   null,
+   null
+  ],
+  "prompt": "A 3x3 grid of nine separate medallions on a perfectly plain flat light grey background (#D8D8D8), evenly spaced, each round medallion centred in its cell and filling about 82 percent of it, no shadows touching the cells, same design family: neo-classic medallion: glossy black onyx disc with a bold polished gold rim and the motif in sculpted polished gold relief with burgundy enamel details, warm golden light. Top left: a waning gibbous moon. Top centre: a last quarter half moon. Top right: a waning crescent moon. Middle left: a flame (the fire element). Centre: a mountain with a flower (the earth element). Middle right: wings and a feather (the air element). Bottom left: a wave (the water element). Bottom centre: a waning gibbous moon, an alternative view. Bottom right: a last quarter half moon, an alternative view. Crisp edges, no text other than the numerals asked for, no labels."
+ }
+]

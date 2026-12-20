@@ -55,3 +55,9 @@ accepts `video/mp4` and `video/webm`. Chosen in Admin › Site › Hero (`lib/he
 (page heroes) and `gen/v1/portraits/<sign>.png` (12 Venus portraits): contemporary second-hand fashion, no
 historical eras. Mapped in `lib/media-defaults.ts`; the old images stay as «Default 2». Imported with `hov-import`.
 HOV APP icon (job 33672ff2-96eb-47d1-983f-0a3bebe28679; the unused option bda0ca74-19da-4a6b-af87-c73f47dd18a1).
+
+## Picture sets 1 and 3 (2026-12-20)
+77 `nano_banana_2` sheets. Job ids: `sets-2026-12-20-jobs.json`; CDN: `sets-2026-12-20-urls.json`; prompts and slot
+keys: `sets-2026-12-20-sheets.json`; crops: `sets-2026-12-20-crops.json`. Cut and stored by the edge function
+`hov-import` into `media/gen/v1/…` (set 1) and `media/gen/v3/…` (set 3). Style: modern over vintage
+(second-hand fashion worn today), see HANDOFF session 29.

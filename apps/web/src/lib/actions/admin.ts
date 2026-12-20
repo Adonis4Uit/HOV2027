@@ -357,6 +357,12 @@ export async function saveMedia(key: string, url: string | null): Promise<Result
     ? await g.supabase.from("site_media").upsert({ key, url, updated_at: new Date().toISOString() })
     : await g.supabase.from("site_media").delete().eq("key", key);
   if (error) return { ok: false, error: error.message };
+  // An upload switches «Custom» on, so it shows at once.
+  if (url) {
+    const { data: def } = await g.supabase.from("site_settings").select("value").eq("key", "media_defaults").maybeSingle();
+    const v = (def?.value ?? {}) as { custom?: boolean };
+    if (v.custom === false) await g.supabase.from("site_settings").upsert({ key: "media_defaults", value: { ...v, custom: true } });
+  }
   refresh();
   return { ok: true };
 }
