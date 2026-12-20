@@ -1,0 +1,2 @@
+-- admin_file_usage(p_needle): where a file is used (settings, image slots, products, articles, decks, looks, social,
+-- reports, readings, AI images). Admins only. Used by the advanced File manager's info bar. See the database for the body.
