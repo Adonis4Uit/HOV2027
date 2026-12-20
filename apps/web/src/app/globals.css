@@ -753,3 +753,12 @@ html[data-bottombar] .hov-mm-more { bottom: calc(4rem + env(safe-area-inset-bott
   article, article * { color: #000 !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important; }
   article a { text-decoration: underline; }
 }
+
+/* Admin on phones: nothing may be wider than the screen. Grid/flex children shrink (a scrolling row of tabs
+   inside a one-column grid used to push the whole page to its own width), long labels wrap. */
+.hov-admin-main { overflow-x: clip; }
+.hov-admin-main .grid > *, .hov-admin-main .flex-col > *, .hov-admin-main section, .hov-admin-main form { min-width: 0; }
+.hov-admin-main label > span, .hov-admin-main p { overflow-wrap: anywhere; }
+.hov-admin-main input, .hov-admin-main select, .hov-admin-main textarea { max-width: 100%; min-width: 0; }
+/* The same safety on the public site, phones only. */
+@media (max-width: 767px) { .grid > * { min-width: 0; } }

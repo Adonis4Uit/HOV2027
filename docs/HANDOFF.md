@@ -1561,6 +1561,10 @@ account can continue.
 - **Legal pages banner**: `LegalPage.tsx` shows `page.legal` (or `/gen/hero/legal.jpg`) above the title, feature
   `legalBanner`; print hides it and prints black and white (`@media print` in `globals.css`).
 
+- Admin on phones: pages wider than the screen (AI paid products: a one-column grid whose scrolling tab row set the
+  width). `AdminShell` main has `hov-admin-main` (overflow-x clip, grid/flex-col children `min-width:0`, labels
+  wrap); on the public site every grid child has `min-width:0` below 768 px. Re-check other admin pages on a phone.
+
 ### Left to do (in this order)
 1. When the queue is done, check `hov_import_queue` for failures and look at the crops listed above
    (contact sheets were made in the Higgsfield sandbox `~/g20/ct*.jpg`).
