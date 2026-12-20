@@ -7293,7 +7293,12 @@
     "failedFinal": "Nie udało się napisać raportu mimo kilku prób. Nasz zespół już o tym wie i się tym zajmuje: raport zostanie napisany ponownie albo otrzymasz zwrot.",
     "refundDue": "Nie udało się napisać raportu. Zwrot płatności zlecimy w ciągu 3 dni roboczych; dostaniesz potwierdzenie e-mailem.",
     "refundedVp": "Zwrot wykonany: {n} Venus Point wróciło na Twoje konto.",
-    "refundedMoney": "Zwrot płatności został wykonany."
+    "refundedMoney": "Zwrot płatności został wykonany.",
+    "explain": "Wyjaśnij prosto",
+    "explainBusy": "Piszemy prościej…",
+    "explainFail": "Nie udało się teraz. Spróbuj za chwilę.",
+    "explainLimit": "Na dziś to już wszystkie wyjaśnienia dla tego raportu. Wróć jutro.",
+    "explainClose": "Zamknij"
   },
   "Energy": {
     "metaTitle": "Energia {n} w Matrycy Przeznaczenia: znaczenie",

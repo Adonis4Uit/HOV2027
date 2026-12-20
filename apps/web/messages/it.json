@@ -7293,7 +7293,12 @@
     "failedFinal": "Non siamo riusciti a scrivere il report, nemmeno dopo vari tentativi. Il nostro team lo sa già e se ne sta occupando: il report verrà riscritto oppure riceverai il rimborso.",
     "refundDue": "Non siamo riusciti a scrivere il report. Faremo il rimborso entro 3 giorni lavorativi; riceverai la conferma per e-mail.",
     "refundedVp": "Rimborso fatto: {n} Venus Point sono tornati nel tuo account.",
-    "refundedMoney": "Il pagamento è stato rimborsato."
+    "refundedMoney": "Il pagamento è stato rimborsato.",
+    "explain": "Spiegamelo semplice",
+    "explainBusy": "Lo stiamo dicendo in modo semplice…",
+    "explainFail": "Non è riuscito adesso. Riprova tra poco.",
+    "explainLimit": "Per oggi le spiegazioni di questo report sono finite. Torna domani.",
+    "explainClose": "Chiudi"
   },
   "Energy": {
     "metaTitle": "Energia {n} nella Matrice del Destino: significato",

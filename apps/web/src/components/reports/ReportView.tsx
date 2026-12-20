@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
 import type { GenOrder } from "@/lib/gen";
-import { genGet, genStart, printReport } from "@/lib/gen-client";
+import { genExplain, genGet, genStart, printReport } from "@/lib/gen-client";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { cleanReport } from "@/lib/gen-text";
 import { downloadPdf, downloadText } from "@/lib/pdf/download";
@@ -24,9 +24,24 @@ export function middleIndex(blocks: string[]): number {
 }
 export const splitBlocks = (text: string) => cleanReport(text).split(/\n{2,}|\n(?=## )/).filter((x) => x.trim());
 
-export function ReportBody({ text, app = false, middle }: { text: string; app?: boolean; middle?: React.ReactNode }) {
+/** «Explain it simply» under a section: asks the writer (hov-gen op explain) and shows the answer. */
+function Explain({ part, ask, labels, app }: { part: string; ask: (p: string) => Promise<{ ok: boolean; text?: string; error?: string }>; labels: { btn: string; busy: string; fail: string; limit: string; close: string }; app?: boolean }) {
+  const [st, setSt] = useState<{ busy?: boolean; text?: string; err?: string } | null>(null);
+  if (!st) return <button type="button" onClick={async () => { setSt({ busy: true }); const r = await ask(part); setSt(r.ok ? { text: r.text } : { err: r.error === "limit" ? labels.limit : labels.fail }); }} className={cn("mt-1 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] tracking-[0.12em] uppercase transition", app ? "border-[color:var(--app-gold)]/40 text-[color:var(--app-ink)]/75" : "border-hairline text-muted hover:border-gold hover:text-ink")}>✦ {labels.btn}</button>;
+  return (
+    <div className={cn("mt-2 rounded-xl border p-4 text-[14.5px] leading-relaxed", app ? "border-[color:var(--app-gold)]/40" : "border-gold/40 bg-[#fbf6ee] dark:bg-white/[0.04]")}>
+      {st.busy ? <p className="animate-pulse text-sm opacity-70">{labels.busy}</p> : st.err ? <p className="text-sm text-red-700 dark:text-red-300">{st.err}</p> : <p className="whitespace-pre-line">{st.text}</p>}
+      {!st.busy && <button type="button" onClick={() => setSt(null)} className="mt-2 text-[11px] underline opacity-60">{labels.close}</button>}
+    </div>
+  );
+}
+
+export function ReportBody({ text, app = false, middle, explain, explainL }: { text: string; app?: boolean; middle?: React.ReactNode; explain?: (part: string) => Promise<{ ok: boolean; text?: string; error?: string }>; explainL?: { btn: string; busy: string; fail: string; limit: string; close: string } }) {
   const blocks = splitBlocks(text);
   const mid = middle ? middleIndex(blocks) : -1;
+  // The end of each section (the block before the next title, or the last one) gets «Explain it simply».
+  const isHead = (b?: string) => !!b && b.trim().startsWith("## ");
+  const secText = (end: number) => { const out: string[] = []; for (let j = end; j >= 0 && !isHead(blocks[j]); j--) if (!/^!\[/.test(blocks[j]!.trim())) out.unshift(blocks[j]!.trim()); return out.join("\n\n"); };
   return (
     <div className={cn("space-y-3 text-[15.5px] leading-[1.75]", app ? "text-[color:var(--app-ink)]/85" : "text-ink/85")}>
       {blocks.map((p, i) => {
@@ -39,7 +54,10 @@ export function ReportBody({ text, app = false, middle }: { text: string; app?: 
           // eslint-disable-next-line @next/next/no-img-element
           el = im ? <figure key={i} className="my-6"><img src={im[2]} alt={im[1]} className="mx-auto max-h-[480px] rounded-xl object-contain" />{im[1] && <figcaption className="mt-2 text-center text-xs opacity-60">{im[1]}</figcaption>}</figure> : <p key={i} className="whitespace-pre-line">{s}</p>;
         }
-        return before ? [before, el] : el;
+        const endOfSec = explain && explainL && !s.startsWith("## ") && (i === blocks.length - 1 || isHead(blocks[i + 1]));
+        const part = endOfSec ? secText(i) : "";
+        const ex = endOfSec && part.length >= 60 ? <Explain key={`x${i}`} part={part.slice(0, 5000)} ask={explain!} labels={explainL!} app={app} /> : null;
+        return [before, el, ex].filter(Boolean);
       })}
     </div>
   );
@@ -174,7 +192,7 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
           ); })()}
           {(() => { const v = reportVisuals(o, locale, signs, kicker); return (
             <>
-              <ReportBody text={o.body} app={app} middle={v.chart ? <ReportChart svg={v.chart.svg} caption={v.chart.caption} /> : undefined} />
+              <ReportBody text={o.body} app={app} middle={v.chart ? <ReportChart svg={v.chart.svg} caption={v.chart.caption} /> : undefined} explain={(part) => genExplain(o.id, part)} explainL={{ btn: t("explain"), busy: t("explainBusy"), fail: t("explainFail"), limit: t("explainLimit"), close: t("explainClose") }} />
               {v.banner && <ReportClosing banner={banner ?? null} />}
             </>
           ); })()}

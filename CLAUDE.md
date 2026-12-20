@@ -39,3 +39,7 @@ done and what comes next) before touching anything.
     `useConsent`/`hasConsent`); every new service that sets cookies or embeds third-party content goes in
     `COOKIE_ROWS` (`lib/legal.ts`) and behind `ExternalGate`; bump the cookie version in Admin › Legal & cookies.
     Legal texts: `lib/legal-docs-{pl,en,it}.ts`, editable in the dashboard; see `docs/LEGAL.md`.
+15. **Living lists (owner's request 20/12).** At the end of every session also update, in Italian:
+    `docs/it/LISTA-LAVORI.md` (everything still to do, paused, owner to-dos, done today), `docs/it/IDEE.md` (ideas to
+    approve / approved / done — new proposals go in «Da approvare») and `docs/it/RIPRESA.md` (the paste-ready message
+    for the next account). Send these files to the owner with the final summary.

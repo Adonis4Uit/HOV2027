@@ -428,6 +428,38 @@ Deno.serve(async (req) => {
   const o = row as Order | null;
   if (!o || (o.user_id !== uid && !staff)) return json({ ok: false, error: "order" });
 
+  if (body.op === "explain") {
+    // «Explain it simply» (idea 49): a part of the buyer's own report, said again in plain words. Only text that is in
+    // the report, at most 14 a day per report, free or subscription models first.
+    if (o.status !== "ready" || !o.body) return json({ ok: false, error: "order" });
+    const part = String(body.part ?? "").slice(0, 5000).trim();
+    const norm = (x: string) => x.replace(/\s+/g, " ").trim();
+    if (part.length < 40 || !norm(o.body).includes(norm(part).slice(0, 300))) return json({ ok: false, error: "part" });
+    const since = new Date(Date.now() - 86400_000).toISOString();
+    const { count } = await db.from("gen_events").select("id", { count: "exact", head: true }).eq("order_id", o.id).eq("step", "explain").gte("at", since);
+    if ((count ?? 0) >= 14 && !staff) return json({ ok: false, error: "limit" });
+    const lang = (["pl", "en", "it"].includes(o.lang) ? o.lang : "pl") as GenLang;
+    const subs = Array.isArray(ai.subs) ? ai.subs : [];
+    const house = Array.isArray(ai.models?.write) ? ai.models!.write.map(fixModel) : [];
+    const cands = [...new Set([...house, ...WRITE])];
+    const bill = new Map(await Promise.all(cands.map(async (m) => [m, await billingOf(m, subs).catch(() => "paid")] as const)));
+    const off = Array.isArray(ai.off) ? ai.off.map(String) : [];
+    const chain = cands.filter((m) => bill.get(m) !== "paid" && !off.some((x) => m === x || m.startsWith(`${x}:`))).sort((a, b) => (bill.get(a) === "free" ? 0 : 1) - (bill.get(b) === "free" ? 0 : 1));
+    for (const model of chain.slice(0, 4)) {
+      const t0 = Date.now();
+      try {
+        const r = await chat(model, { messages: [{ role: "system", content: `You explain astrology, numerology and tarot in very simple words, warm and kind, for someone who knows nothing about it. Write in ${LANG[lang]} only. 3 to 6 short sentences, no titles, no lists, no jargon (or explain each term in a few words), then one practical tip for style or daily life. Keep to what the text says; add no new predictions.` }, { role: "user", content: part }], temperature: 0.5, max_tokens: 700 }, 40, "nano", Date.now() + 60_000);
+        const text = r.text.replace(/\*\*/g, "").replace(/^#+\s*/gm, "").trim();
+        if (text.length < 60) throw new Error("short");
+        await ev(o.id, `gen:${o.product}`, "ok", "explain", { model: r.real || model, ms: Date.now() - t0, msg: `${text.length} characters` });
+        return json({ ok: true, text });
+      } catch (e) {
+        await ev(o.id, `gen:${o.product}`, "warn", "explain", { model, ms: Date.now() - t0, msg: String((e as Error).message ?? e).slice(0, 160) });
+      }
+    }
+    return json({ ok: false, error: "ai" });
+  }
+
   if (body.op === "generate") {
     const again = !!staff && body.again === true;
     // A writer that died long ago: the sweep would restart it; the page may ask too.

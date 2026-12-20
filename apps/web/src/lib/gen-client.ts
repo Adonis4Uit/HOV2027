@@ -29,6 +29,8 @@ export async function genOrder(o: OrderIn): Promise<OrderOut> {
 }
 export const genStart = (id: string, again = false, model?: string) => fn<{ ok: boolean; status?: string; error?: string }>({ op: "generate", id, again, model });
 /** The house (Admin › Generators › Problems): tell the buyer, refund (Venus Point at once, money marked done), mark handled. */
+/** «Explain it simply»: a part of the buyer's own report in plain words (14 a day per report). */
+export const genExplain = (id: string, part: string) => fn<{ ok: boolean; text?: string; error?: string }>({ op: "explain", id, part });
 export const genNotify = (id: string, kind: "retry" | "refunded" | "refund_due" | "failed" | "ready") => fn<{ ok: boolean; error?: string }>({ op: "notify", id, kind });
 export const genRefund = (id: string) => fn<{ ok: boolean; kind?: string; error?: string }>({ op: "refund", id });
 export const genResolve = (id: string, refund = false) => fn<{ ok: boolean; error?: string }>({ op: "resolve", id, refund });

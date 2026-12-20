@@ -7293,7 +7293,12 @@
     "failedFinal": "We could not write the report, even after several tries. Our team already knows and is on it: the report will be written again or you will get a refund.",
     "refundDue": "We could not write the report. We will send the refund within 3 working days; you will get a confirmation by e-mail.",
     "refundedVp": "Refund done: {n} Venus Point are back in your account.",
-    "refundedMoney": "The payment has been refunded."
+    "refundedMoney": "The payment has been refunded.",
+    "explain": "Explain it simply",
+    "explainBusy": "Putting it simply…",
+    "explainFail": "It did not work right now. Try again in a moment.",
+    "explainLimit": "That is all the explanations for this report today. Come back tomorrow.",
+    "explainClose": "Close"
   },
   "Energy": {
     "metaTitle": "Energy {n} in the Destiny Matrix: meaning",
