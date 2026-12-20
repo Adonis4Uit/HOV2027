@@ -1620,3 +1620,11 @@ account can continue.
   yet** (the migration needed the owner's approval): column `ai_prompts.private`, `private_allowed()`, policies so
   private prompts are seen only by their author and the super admin, and the existing explicit prompt made private.
   Until it is applied the app saves prompts as before (fallback in `promptSave`).
+- **«Make private» that came back** (owner 11:00): the two images were public leftovers in Storage `media/ai/2026-12/`
+  of images already private (their private copy is on the site server, `srv:vault/...`); the library listed them as loose
+  files, so «Make private» found no row and nothing changed. Edge function `hov-clean` (new, source in
+  `supabase/functions/hov-clean`) removes every public copy whose name matches a private image; run once on 20/12
+  (media/ai now empty). Scheduling it daily with pg_cron was blocked by the auto-mode check: ask the owner. Better fix
+  still to do in `hov-ai`: when moving an image to the server vault, delete the Supabase public copy, and in `gallery`
+  skip loose files whose name matches any `ai_images` row. The prompts migration
+  (`supabase/sql/2026-12-20_ai_prompts_private.sql`) was blocked too: it needs the owner's explicit yes.
