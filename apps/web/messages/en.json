@@ -8480,5 +8480,27 @@
     "kicker": "Piece of the day",
     "ends": "This price until midnight:",
     "cta": "See the piece"
+  },
+  "SkyStage": {
+    "title": "The sky in 3D",
+    "open": "The live sky full screen",
+    "openBirth": "Open my birth sky in 3D",
+    "birthKicker": "Your birth sky",
+    "birthTitle": "The planets on the day you were born, to explore in 3D",
+    "liveKicker": "The live sky",
+    "now": "Now",
+    "birth": "Birth",
+    "turn": "Turn",
+    "close": "Close",
+    "retro": "retrograde",
+    "planetPage": "Planet page",
+    "hint": "Drag to turn · wheel to zoom · tap a planet",
+    "speed": {
+      "0": "Pause",
+      "1": "Live",
+      "3600": "1 h/s",
+      "86400": "1 day/s",
+      "604800": "1 week/s"
+    }
   }
 }

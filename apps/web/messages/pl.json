@@ -8480,5 +8480,27 @@
     "kicker": "Rzecz dnia",
     "ends": "Cena do północy:",
     "cta": "Zobacz rzecz"
+  },
+  "SkyStage": {
+    "title": "Niebo w 3D",
+    "open": "Niebo na żywo na pełnym ekranie",
+    "openBirth": "Otwórz moje niebo urodzenia w 3D",
+    "birthKicker": "Twoje niebo urodzenia",
+    "birthTitle": "Planety w dniu Twoich narodzin, do zwiedzania w 3D",
+    "liveKicker": "Niebo na żywo",
+    "now": "Teraz",
+    "birth": "Narodziny",
+    "turn": "Obrót",
+    "close": "Zamknij",
+    "retro": "ruch wsteczny",
+    "planetPage": "Strona planety",
+    "hint": "Przeciągnij, aby obrócić · kółko, aby przybliżyć · dotknij planety",
+    "speed": {
+      "0": "Pauza",
+      "1": "Na żywo",
+      "3600": "1 h/s",
+      "86400": "1 dzień/s",
+      "604800": "1 tydz./s"
+    }
   }
 }

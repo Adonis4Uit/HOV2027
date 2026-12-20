@@ -1,6 +1,7 @@
 import { LabStrip } from "@/components/lab/LabStrip";
 import { PlanetaryHour } from "@/components/astrology/PlanetaryHour";
 import { SeasonWheel } from "@/components/astrology/SeasonWheel";
+import { SkyStageButton } from "@/components/sky/SkyStage";
 import { OracleNav } from "@/components/oracle/OracleNav";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -60,6 +61,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
   const tho = await getTranslations("Houses");
   const tgl = await getTranslations("Glossary");
   const tbd = await getTranslations("BestDays");
+  const tss = await getTranslations("SkyStage");
   const tm = await getTranslations("MoonCal");
   const tStyle = await getTranslations("Style");
   const archetypes = Object.fromEntries(SIGNS.map((s) => [s, tStyle(`${s}.archetype`)]));
@@ -135,6 +137,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
               </p>
               <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.95]" data-reveal="mask">{t("skyTitle")}</h2>
               <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">{t("skyLead")}</p>
+              <SkyStageButton label={tss("open")} signs={signs} className="mt-6 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#0F0C16] px-6 text-[11px] tracking-[0.22em] text-[#F3ECE0] uppercase shadow-[0_18px_40px_-20px_rgba(155,107,255,.8)] transition hover:bg-plum" />
             </div>
             {/* Moon phase */}
             <div className="col-span-12 flex items-center gap-6 md:col-span-6 md:col-start-7 md:justify-end">
