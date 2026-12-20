@@ -4,7 +4,7 @@
  * and the prompt archive (table ai_prompts, staff only by RLS). Used by AI Venus Mini and AI Venus Studio.
  */
 import { supabaseBrowser } from "@/lib/supabase/client";
-import { vaultExtra, vaultOn } from "@/lib/ai-vault";
+import { promptPrivOn, vaultExtra } from "@/lib/ai-vault";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 import type { AiImg } from "@/lib/ai-client";
 
@@ -126,14 +126,14 @@ export async function promptUsed(p: Prompt, result?: PromptRef) {
 
 /** Quick save from anywhere (chat, studios, lab). Same text of the same kind is updated, not doubled. */
 export async function promptQuick(p0: PromptIn): Promise<Prompt> {
-  // Private mode on (the lock next to «Create»): the prompt goes to the private prompt vault.
-  const p: PromptIn = vaultOn() && p0.private === undefined ? { ...p0, private: true } : p0;
+  // «Private» or «Prompt» switch on (next to «Create»): the prompt goes to the private prompt vault.
+  const p: PromptIn = promptPrivOn() && p0.private === undefined ? { ...p0, private: true } : p0;
   const { data } = await db().select("*").eq("prompt", p.prompt).eq("kind", p.kind ?? "image").limit(1);
   const old = (data?.[0] as Prompt | undefined) ?? null;
   if (old) {
     const refs = [...(old.refs ?? []), ...(p.refs ?? [])].filter((r, i, a) => a.findIndex((x) => x.url === r.url) === i).slice(0, 12);
     const results = [...(p.results ?? []), ...(old.results ?? [])].filter((r, i, a) => a.findIndex((x) => x.url === r.url) === i).slice(0, 40);
-    return promptSave({ ...old, refs, results, model: p.model || old.model, params: { ...old.params, ...(p.params ?? {}) }, id: old.id });
+    return promptSave({ ...old, refs, results, model: p.model || old.model, params: { ...old.params, ...(p.params ?? {}) }, id: old.id, ...(p.private ? { private: true } : {}) });
   }
   return promptSave(p);
 }

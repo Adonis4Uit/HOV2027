@@ -16,7 +16,7 @@ import { aiGallery, aiImage, aiModels, aiPing, aiProviders, askAi, photoData, ty
 import { AI_DEFAULT, AI_IMAGE_SIZES, AI_PROVIDERS, AI_TASKS, AI_TOOLS, modeOf, type AiMode, type AiSettings, type AiTask } from "@/lib/ai-settings";
 import { libUpload, pickMedia, pickPrompt, promptQuick } from "@/lib/ai-library";
 import { saveAi } from "@/components/aistudio/AiControl";
-import { PrivateNote, PrivateToggle } from "@/components/aistudio/Vault";
+import { PrivateNote, PrivateSwitches } from "@/components/aistudio/Vault";
 import { cn } from "@/lib/cn";
 import { groupModels } from "@/lib/ai-bill";
 import { useToast } from "./Toaster";
@@ -427,10 +427,9 @@ export function AiImages({ settings, seed }: { settings: AiSettings; seed?: stri
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           <button type="button" onClick={() => void go()} disabled={busy || !prompt.trim()} className={btnPrimary}>{busy ? t.img.busy : t.img.go}</button>
-          <PrivateToggle />
           <button type="button" onClick={() => void improve()} disabled={busy || !prompt.trim()} className={btnGhost}>✦ {t.img.improve}</button>
         </div>
-        <div className="mt-2"><PrivateNote /></div>
+        <div className="mt-3 space-y-2"><PrivateSwitches /><PrivateNote /></div>
         {err && <p className="mt-3 text-sm break-words text-red-700 dark:text-red-300">{err}</p>}
         {last && (
           <figure className="mt-5">

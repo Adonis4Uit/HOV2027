@@ -11,8 +11,8 @@ import { Icon as SIcon } from "./Icon";
 import { useLocale } from "next-intl";
 import { aiImage, aiImgModels, aiSaveImage, askAi, photoData, type AiImg, type ImgModel } from "@/lib/ai-client";
 import { libUpdate, libUpload, pickMedia, pickPrompt, promptQuick } from "@/lib/ai-library";
-import { vaultOn } from "@/lib/ai-vault";
-import { PrivateNote, PrivateToggle } from "./Vault";
+import { promptPrivOn, vaultOn } from "@/lib/ai-vault";
+import { PrivateNote, PrivateSwitches } from "./Vault";
 import { ImageViewer } from "./ImageInfo";
 import { ModelTags, ModelTips, suggestFor, useAutoTips, type Tip } from "./ModelTips";
 import { AI_IMAGE_SIZES, type AiMode, type AiSettings } from "@/lib/ai-settings";
@@ -148,7 +148,7 @@ export function ImageStudio({ ai, seed, refUrl }: { ai: AiSettings; seed?: strin
       window.clearInterval(timer);
       if (run === runRef.current) setBusy(false);
     }
-    if (made.length && !vaultOn()) void promptQuick({ prompt: prompt.trim(), negative: neg, kind: "image", model: model0, params: { size, n, steps, cfg, seed: seedV, style, strength: ref ? strength : undefined, mode }, refs: ref?.url ? [{ url: ref.url }] : [], results: made.map((x) => ({ id: x.id, url: x.url })), source: "images" }).catch(() => null);
+    if (made.length) void promptQuick({ prompt: prompt.trim(), negative: neg, kind: "image", model: model0, params: { size, n, steps, cfg, seed: seedV, style, strength: ref ? strength : undefined, mode }, refs: ref?.url ? [{ url: ref.url }] : [], results: vaultOn() && !promptPrivOn() ? [] : made.map((x) => ({ id: x.id, url: x.url })), source: "images" }).catch(() => null);
   };
   const improve = async () => {
     if (!prompt.trim()) return;
@@ -254,7 +254,7 @@ export function ImageStudio({ ai, seed, refUrl }: { ai: AiSettings; seed?: strin
           </span>
           <span className="min-w-0 flex-1 basis-40 text-[10px] leading-snug opacity-60">{t.modeH}</span>
         </div>
-        <div className="flex flex-wrap items-center gap-2"><PrivateToggle /></div>
+        <PrivateSwitches />
         <PrivateNote />
         {busy ? (
           <button type="button" onClick={() => { runRef.current++; setBusy(false); setNote(t.stopped); }} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-red-600 text-sm font-medium text-white">

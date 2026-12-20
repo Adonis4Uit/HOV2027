@@ -11,7 +11,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 
 export type VaultImg = { id: string; url: string; path: string; prompt?: string; model?: string; provider?: string; params?: Record<string, unknown>; width?: number | null; height?: number | null; favorite?: boolean; nsfw?: boolean; album?: string; kind?: string; source?: string | null; tags?: string[]; cost_usd?: number | null; est_usd?: number | null; at?: string; private: true };
-type State = { owner: boolean | null; on: boolean; unlocked: boolean; /** The owner of the house: only she gives access and changes the passwords. */ primary?: boolean };
+type State = { owner: boolean | null; /** Both private (image and prompt). */ on: boolean; /** Images go to the vault. */ img?: boolean; /** Prompts are saved as private. */ prm?: boolean; unlocked: boolean; /** The owner of the house: only she gives access and changes the passwords. */ primary?: boolean };
 
 let ST: State = { owner: null, on: false, unlocked: false };
 let PW = "";
@@ -48,10 +48,14 @@ export async function vaultUnlock(password: string): Promise<{ ok: boolean; erro
   if (r.ok) { PW = password; set({ unlocked: true }); }
   return r;
 }
-export function vaultLock() { PW = ""; set({ unlocked: false, on: false }); }
+export function vaultLock() { PW = ""; set({ unlocked: false, on: false, img: false, prm: !!ST.prm }); sync(); }
 
-/** True while private mode is on (what is created now goes to the vault). */
-export const vaultOn = () => ST.on && !!PW;
+/** «Private» = image AND prompt; the two halves can also be switched on alone. `on` is true only when both are. */
+const sync = () => set({ on: !!ST.img && !!ST.prm });
+/** True while created images go to the vault (private image mode, vault unlocked). */
+export const vaultOn = () => !!ST.img && !!PW;
+/** True while the prompts used now are saved as private (prompt vault: only the author and the super admin see them). */
+export const promptPrivOn = () => !!ST.prm;
 
 /** Opens the password dialog (VaultHost) when the vault is locked. Resolves true once unlocked. */
 export const VAULT_EVENT = "hov:vault-ask";
@@ -61,17 +65,25 @@ export function vaultEnsure(): Promise<boolean> {
 }
 /** Private mode on/off (asks the password when switching on). */
 export async function vaultMode(on: boolean) {
-  if (!on) { set({ on: false }); return false; }
+  if (!on) { set({ img: false, prm: false }); sync(); return false; }
   if (!(await vaultEnsure())) return false;
-  set({ on: true });
+  set({ img: true, prm: true }); sync();
   return true;
 }
+/** Only the image private (asks the vault password when switching on). */
+export async function vaultImgMode(on: boolean) {
+  if (on && !(await vaultEnsure())) return false;
+  set({ img: on }); sync();
+  return on;
+}
+/** Only the prompt private (no password: private prompts are protected by the database rules). */
+export function vaultPromptMode(on: boolean) { set({ prm: on }); sync(); return on; }
 
 /** Added by ai-client / ai-library to the calls that save an image, while private mode is on. */
 const SAVE_OPS = new Set(["image", "upload", "saveImage", "upscale"]);
 export function vaultExtra(body: unknown): Record<string, unknown> {
   const op = (body as { op?: string } | null)?.op ?? "";
-  return ST.on && PW && SAVE_OPS.has(op) ? { private: true, password: PW } : {};
+  return ST.img && PW && SAVE_OPS.has(op) ? { private: true, password: PW } : {};
 }
 
 const withPw = async <T,>(body: Record<string, unknown>, ms?: number) => ((await vaultEnsure()) ? fn<T>({ ...body, password: PW }, ms) : ({ ok: false, error: "password" } as { ok: false; error: string }));

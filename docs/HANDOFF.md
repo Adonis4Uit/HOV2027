@@ -1627,3 +1627,26 @@ account can continue.
   still to do in `hov-ai`: when moving an image to the server vault, delete the Supabase public copy, and in `gallery`
   skip loose files whose name matches any `ai_images` row. The prompts migration
   (`supabase/sql/2026-12-20_ai_prompts_private.sql`) is applied (owner's yes at 11:05); the explicit prompt is private.
+
+## Session 30 (2026-12-20, late morning) — Users hub, privacy switches
+- **Admin › Users is now four tabs** (`components/admin/UsersHub.tsx`, page `app/[locale]/admin/users/page.tsx`; tab in the URL hash
+  `#list|#team|#new|#test`; non-admin staff still see only the list):
+  - «Users» = the old list (`UsersTable`) + privacy requests.
+  - «Team and roles» = staff first, then customers; pick an account → edit name, e-mail, language and role (role cards with
+    the help text; warning when promoting to admin), «Set a new password» link (one-time recovery link to copy or send by
+    e-mail; no sign-in links to real accounts, no impersonation), «Full card» → `/admin/users/[id]`.
+  - «New user» = REAL account already confirmed, with role and language; without a password you get the «set your password»
+    link to give the person.
+  - «Test» = the same `TestMode` + `TestLab` (site) as Settings (still also in Settings).
+  - Server side: edge function **`hov-admin` v11** (`supabase/functions/hov-admin/index.ts`) has `realCreate`, `realUpdate`,
+    `realLink` (admins only; the super account is changed only by itself; you cannot drop your own admin role). Accounts are
+    created with the Auth Admin API (never SQL into auth.users), then `profiles` gets name, locale, role.
+- **Private switches next to «Create»** (owner 11:31): `PrivateSwitches` in `components/aistudio/Vault.tsx` = three pills in
+  one row (also at 360 px): «Private» (image + prompt), «Image» only, «Prompt» only, with a one-line help above; both halves on
+  = «Private» on. State in `lib/ai-vault.ts`: `img`, `prm` (`on` = both), `vaultImgMode` (asks the vault password),
+  `vaultPromptMode` (no password: private prompts are protected by RLS), `vaultOn()` = image private, `promptPrivOn()` = prompt
+  private; `vaultExtra` sends `private` for images only when `img`. `promptQuick` saves the prompt private when `prm` (also
+  when it updates an existing prompt with the same text). Used in Image studio, ArliAI Image Studio and Admin › AI helper;
+  the studios now always save the prompt (before: skipped in private mode); with only the image private, the prompt is saved
+  without the private image links. `PrivateToggle` (both) stays in Venus chat and the library upload.
+- Not yet tested signed in by the owner: create a real user, change a role, the recovery link, the three switches.

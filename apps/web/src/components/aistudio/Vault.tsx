@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { usePrivAllowed } from "@/lib/ai-vault";
-import { gatePassed, gateTry, useVault, VAULT_EVENT, vaultEnsure, vaultAdd, vaultDelete, vaultInfo, vaultList, vaultLock, vaultMode, vaultOwners, vaultPass, vaultPublic, vaultUnlock, vaultUpdate, type VaultImg } from "@/lib/ai-vault";
+import { gatePassed, gateTry, useVault, VAULT_EVENT, vaultEnsure, vaultAdd, vaultDelete, vaultInfo, vaultList, vaultLock, vaultImgMode, vaultMode, vaultOwners, vaultPromptMode, vaultPass, vaultPublic, vaultUnlock, vaultUpdate, type VaultImg } from "@/lib/ai-vault";
 import { Icon } from "./Icon";
 import { ImageViewer } from "./ImageInfo";
 import { AlbumChips, BulkBar, each, ImageGrid, useGridT, useSelection, ViewSwitch, type View } from "./ImageGrid";
@@ -17,21 +17,21 @@ import { AlbumChips, BulkBar, each, ImageGrid, useGridT, useSelection, ViewSwitc
 const T = {
   en: {
     title: "Private vault", ask: "Vault password", lead: "Private images are kept in a protected folder: nobody else sees them, they never appear in the library, on the site or in the app.", open: "Unlock", cancel: "Cancel", wrong: "Wrong password", locked: "Too many tries: wait 10 minutes", net: "No connection",
-    priv: "Private", privOn: "Private mode is on: what you create now goes only to your vault.", privOff: "Create as private (vault)", make: "Make private", made: "Moved to the vault", lock: "Lock the vault", empty: "The vault is empty. Switch on «Private» next to a Create button, or use «Make private» on an image of the library.",
+    pImg: "Image", pPrm: "Prompt", pAll: "Private", pHelp: "«Private» hides both the image and the prompt. Or hide only the image (it goes to the vault) or only the prompt (prompt vault).", onImg: "Only the image is private: it goes to your vault, the prompt stays in the shared prompts.", onPrm: "Only the prompt is private: it goes to your prompt vault, the image stays in the shared library.", priv: "Private", privOn: "Private mode is on: what you create now goes only to your vault.", privOff: "Create as private (vault)", make: "Make private", made: "Moved to the vault", lock: "Lock the vault", empty: "The vault is empty. Switch on «Private» next to a Create button, or use «Make private» on an image of the library.",
     search: "Search the prompts", fav: "Favourites", all: "All", pub: "Make public", pubQ: "Move this image back to the shared library?", del: "Delete", delQ: "Delete this private image for ever?", dl: "Download", copyP: "Copy the prompt", count: "private images", reload: "Reload",
     sett: "Vault settings", chV: "New vault password", chG: "New password of the Studio entrance", save: "Save", saved: "Saved", short: "At least 6 characters", owners: "Who can open the vault (e-mails, one per line). You always stay in the list.",
     gate: "AI Venus Studio", gateLead: "Enter the Studio password.", enter: "Enter", onlyOwner: "Only the owner of the vault can see this section.",
   },
   it: {
     title: "Cartella privata", ask: "Password della cartella privata", lead: "Le immagini private stanno in una cartella protetta: nessun altro le vede, non compaiono in libreria, sul sito o nell'app.", open: "Sblocca", cancel: "Annulla", wrong: "Password sbagliata", locked: "Troppi tentativi: aspetta 10 minuti", net: "Nessuna connessione",
-    priv: "Privata", privOn: "Modalità privata accesa: quello che crei adesso va solo nella tua cartella privata.", privOff: "Crea come privata (cartella protetta)", make: "Rendi privata", made: "Spostata nella cartella privata", lock: "Blocca la cartella", empty: "La cartella è vuota. Accendi «Privata» accanto a un pulsante Crea, oppure usa «Rendi privata» su un'immagine della libreria.",
+    pImg: "Immagine", pPrm: "Prompt", pAll: "Privato", pHelp: "«Privato» nasconde sia l'immagine sia il prompt. Oppure nascondi solo l'immagine (va nella cartella privata) o solo il prompt (cartella privata dei prompt).", onImg: "Solo l'immagine è privata: va nella tua cartella privata, il prompt resta tra quelli condivisi.", onPrm: "Solo il prompt è privato: va nella cartella privata dei prompt, l'immagine resta nella libreria condivisa.", priv: "Privata", privOn: "Modalità privata accesa: quello che crei adesso va solo nella tua cartella privata.", privOff: "Crea come privata (cartella protetta)", make: "Rendi privata", made: "Spostata nella cartella privata", lock: "Blocca la cartella", empty: "La cartella è vuota. Accendi «Privata» accanto a un pulsante Crea, oppure usa «Rendi privata» su un'immagine della libreria.",
     search: "Cerca nei prompt", fav: "Preferite", all: "Tutte", pub: "Rendi pubblica", pubQ: "Riportare questa immagine nella libreria condivisa?", del: "Elimina", delQ: "Eliminare per sempre questa immagine privata?", dl: "Scarica", copyP: "Copia il prompt", count: "immagini private", reload: "Ricarica",
     sett: "Impostazioni della cartella", chV: "Nuova password della cartella", chG: "Nuova password d'ingresso dello Studio", save: "Salva", saved: "Salvato", short: "Almeno 6 caratteri", owners: "Chi può aprire la cartella (e-mail, una per riga). Tu resti sempre nell'elenco.",
     gate: "AI Venus Studio", gateLead: "Inserisci la password dello Studio.", enter: "Entra", onlyOwner: "Solo il proprietario della cartella può vedere questa sezione.",
   },
   pl: {
     title: "Prywatny sejf", ask: "Hasło sejfu", lead: "Prywatne obrazy są w chronionym folderze: nikt inny ich nie widzi, nie pojawiają się w bibliotece, na stronie ani w aplikacji.", open: "Odblokuj", cancel: "Anuluj", wrong: "Złe hasło", locked: "Za dużo prób: poczekaj 10 minut", net: "Brak połączenia",
-    priv: "Prywatne", privOn: "Tryb prywatny włączony: to, co teraz tworzysz, trafia tylko do Twojego sejfu.", privOff: "Twórz jako prywatne (sejf)", make: "Ustaw jako prywatne", made: "Przeniesiono do sejfu", lock: "Zablokuj sejf", empty: "Sejf jest pusty. Włącz «Prywatne» obok przycisku Utwórz albo użyj «Ustaw jako prywatne» na obrazie z biblioteki.",
+    pImg: "Obraz", pPrm: "Prompt", pAll: "Prywatne", pHelp: "«Prywatne» ukrywa obraz i prompt. Albo ukryj tylko obraz (trafia do sejfu) lub tylko prompt (sejf promptów).", onImg: "Prywatny jest tylko obraz: trafia do Twojego sejfu, prompt zostaje we wspólnych promptach.", onPrm: "Prywatny jest tylko prompt: trafia do sejfu promptów, obraz zostaje we wspólnej bibliotece.", priv: "Prywatne", privOn: "Tryb prywatny włączony: to, co teraz tworzysz, trafia tylko do Twojego sejfu.", privOff: "Twórz jako prywatne (sejf)", make: "Ustaw jako prywatne", made: "Przeniesiono do sejfu", lock: "Zablokuj sejf", empty: "Sejf jest pusty. Włącz «Prywatne» obok przycisku Utwórz albo użyj «Ustaw jako prywatne» na obrazie z biblioteki.",
     search: "Szukaj w opisach", fav: "Ulubione", all: "Wszystkie", pub: "Upublicznij", pubQ: "Przenieść ten obraz z powrotem do wspólnej biblioteki?", del: "Usuń", delQ: "Usunąć ten prywatny obraz na zawsze?", dl: "Pobierz", copyP: "Kopiuj opis", count: "prywatnych obrazów", reload: "Odśwież",
     sett: "Ustawienia sejfu", chV: "Nowe hasło sejfu", chG: "Nowe hasło wejścia do Studia", save: "Zapisz", saved: "Zapisano", short: "Co najmniej 6 znaków", owners: "Kto może otworzyć sejf (e-maile, po jednym w wierszu). Ty zawsze zostajesz na liście.",
     gate: "AI Venus Studio", gateLead: "Wpisz hasło Studia.", enter: "Wejdź", onlyOwner: "Tylko właściciel sejfu widzi tę sekcję.",
@@ -98,11 +98,40 @@ export function PrivateToggle({ className }: { className?: string }) {
     </button>
   );
 }
-/** One line that reminds that private mode is on. */
+/** The three switches next to «Create»: «Private» (image + prompt), «Image» only, «Prompt» only.
+ *  Both halves on = «Private» on; «Private» on/off switches both. One row, never wrapping, also at 360 px. */
+export function PrivateSwitches({ className }: { className?: string }) {
+  const t = useT();
+  const v = useVault();
+  const privOk = usePrivAllowed();
+  useEffect(() => { void vaultInfo(); }, []);
+  if (!v.owner || !privOk) return null;
+  const img = !!v.img, prm = !!v.prm, all = img && prm;
+  const pill = (on: boolean, icon: "lock" | "unlock" | "image" | "edit", label: string, title: string, click: () => void) => (
+    <button type="button" role="switch" aria-checked={on} title={title} onClick={click}
+      className={`flex h-10 min-w-0 items-center justify-between gap-1 rounded-full border px-2 text-[11px] min-[420px]:px-2.5 font-medium transition ${on ? "border-[#8a2b4b] bg-[#8a2b4b] text-white" : "border-black/15 dark:border-white/20"}`}>
+      <span className="flex min-w-0 items-center gap-1"><Icon name={icon} size={14} className="hidden shrink-0 min-[420px]:block" /><span className="truncate">{label}</span></span>
+      <span className={`relative h-3.5 w-6 shrink-0 rounded-full ${on ? "bg-white/40" : "bg-black/20 dark:bg-white/25"}`}><span className={`absolute top-0.5 h-2.5 w-2.5 rounded-full bg-white transition-all ${on ? "left-3" : "left-0.5"}`} /></span>
+    </button>
+  );
+  return (
+    <div className={`space-y-1.5 ${className ?? ""}`}>
+      <p className="text-[11px] leading-snug opacity-65">{t.pHelp}</p>
+      <div className="grid grid-cols-3 gap-1.5 sm:max-w-md">
+        {pill(all, all ? "lock" : "unlock", t.pAll, all ? t.privOn : t.privOff, () => void vaultMode(!all))}
+        {pill(img, "image", t.pImg, t.onImg, () => void vaultImgMode(!img))}
+        {pill(prm, "edit", t.pPrm, t.onPrm, () => vaultPromptMode(!prm))}
+      </div>
+    </div>
+  );
+}
+
+/** One line that says what is private right now. */
 export function PrivateNote() {
   const t = useT();
   const v = useVault();
-  return v.owner && v.on ? <p className="flex items-start gap-1.5 rounded-lg bg-[#8a2b4b]/10 p-2 text-[11px] leading-snug text-[#8a2b4b] dark:text-[#f0b6c8]"><Icon name="lock" size={14} className="mt-px" />{t.privOn}</p> : null;
+  const msg = !v.owner ? "" : v.img && v.prm ? t.privOn : v.img ? t.onImg : v.prm ? t.onPrm : "";
+  return msg ? <p className="flex items-start gap-1.5 rounded-lg bg-[#8a2b4b]/10 p-2 text-[11px] leading-snug text-[#8a2b4b] dark:text-[#f0b6c8]"><Icon name="lock" size={14} className="mt-px shrink-0" />{msg}</p> : null;
 }
 
 /** Button «Make private» for a public image (owners only). `onDone` removes it from the list it was in. */

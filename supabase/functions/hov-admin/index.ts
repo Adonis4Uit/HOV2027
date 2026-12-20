@@ -4,6 +4,8 @@
 // with play money in `test_wallets` and, if wanted, app credits / Premium.
 // Actions: create | update (edit a puppet: name, e-mail, password, label, flags, username, credits, Premium,
 // wallet) | link (sign-in link for a puppet) | password | delete (puppets only).
+// Real accounts: realCreate (name, email, role, locale, password or a «set your password» link) | realUpdate (name, e-mail,
+// language, role) | realLink («set a new password» link to give the person). The super account only by itself.
 // create accepts: name, handle (community username), community (visible in the community), emailMode
 // (mine = the admin's own inbox with a +tag | fake = invented address @test.houseofvenus.pl, no e-mails are sent |
 // custom = the typed address), password (empty = generated), locale, pln, eur, credits, premiumDays, site, app,
@@ -104,6 +106,64 @@ Deno.serve(async (req) => {
         }
       }
       return json({ ok: true, id, email, password: pass, handle, fake: mode === "fake" });
+    }
+
+    // ---------- REAL accounts (Admin › Users › «New user» and «Manage»): never puppets, the super account only by itself ----------
+    const ROLES = ["customer", "moderator", "editor", "shop_manager", "astrologer", "admin"];
+    const isSuperMe = await db.from("profiles").select("super").eq("id", me.user.id).maybeSingle().then((r) => r.data?.super === true);
+    const linkFor = async (email: string, type: "magiclink" | "recovery", locale: string) => {
+      const { data, error } = await db.auth.admin.generateLink({ type, email });
+      if (error || !data.properties?.hashed_token) throw new Error(error?.message ?? "link");
+      const next = type === "recovery" ? `/${locale}/reset-password` : `/${locale}/account`;
+      return `${SITE}/api/auth/confirm?token_hash=${data.properties.hashed_token}&type=${type}&next=${encodeURIComponent(next)}`;
+    };
+    if (body.action === "realCreate") {
+      const email = String(body.email ?? "").trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "email" }, 400);
+      const name = String(body.name ?? "").trim().slice(0, 80);
+      const locale = ["pl", "en", "it"].includes(String(body.locale)) ? String(body.locale) : "pl";
+      const role = ROLES.includes(String(body.role)) ? String(body.role) : "customer";
+      const pass = String(body.password ?? "").trim();
+      if (pass && pass.length < 8) return json({ error: "password" }, 400);
+      const { data: cu, error } = await db.auth.admin.createUser({ email, password: pass || password(), email_confirm: true, user_metadata: { full_name: name, locale } });
+      if (error || !cu.user) return json({ error: error?.message?.includes("registered") ? "exists" : error?.message ?? "create" }, 400);
+      const nid = cu.user.id;
+      // The profile row is made by the sign-up trigger: wait for it, then set name, language and role.
+      for (let i = 0; i < 10; i++) { const { data } = await db.from("profiles").select("id").eq("id", nid).maybeSingle(); if (data) break; await new Promise((r) => setTimeout(r, 300)); }
+      const { error: pe } = await db.from("profiles").update({ full_name: name || null, locale, role, email }).eq("id", nid);
+      if (pe) return json({ error: pe.message, id: nid }, 400);
+      const url = pass ? null : await linkFor(email, "recovery", locale).catch(() => null);
+      return json({ ok: true, id: nid, email, role, url, password: pass ? null : undefined });
+    }
+    if (body.action === "realUpdate" || body.action === "realLink") {
+      const rid = String(body.user ?? "");
+      if (!/^[0-9a-f-]{36}$/.test(rid)) return json({ error: "user" }, 400);
+      const { data: tp } = await db.from("profiles").select("id, email, role, super, locale").eq("id", rid).maybeSingle();
+      if (!tp) return json({ error: "user" }, 404);
+      if (tp.super && !isSuperMe) return json({ error: "super" }, 403);
+      const locale = ["pl", "en", "it"].includes(String(body.locale ?? tp.locale)) ? String(body.locale ?? tp.locale) : "pl";
+      if (body.action === "realLink") {
+        // Only «set a new password»: a sign-in link to someone else's real account is never made (no impersonation).
+        return json({ ok: true, url: await linkFor(String(tp.email), "recovery", locale) });
+      }
+      const upd: Record<string, unknown> = {};
+      if (typeof body.name === "string") upd.full_name = body.name.trim().slice(0, 80) || null;
+      if (body.locale) upd.locale = locale;
+      if (typeof body.role === "string") {
+        if (!ROLES.includes(body.role)) return json({ error: "role" }, 400);
+        if (rid === me.user.id && body.role !== "admin") return json({ error: "self" }, 400);
+        upd.role = body.role;
+      }
+      if (typeof body.email === "string" && body.email.trim().toLowerCase() !== String(tp.email ?? "").toLowerCase()) {
+        const em = body.email.trim().toLowerCase();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return json({ error: "email" }, 400);
+        const { error } = await db.auth.admin.updateUserById(rid, { email: em, email_confirm: true });
+        if (error) return json({ error: error.message.includes("registered") || error.message.includes("exists") ? "exists" : error.message }, 400);
+        upd.email = em;
+      }
+      if (typeof body.name === "string") await db.auth.admin.updateUserById(rid, { user_metadata: { full_name: upd.full_name ?? "" } }).catch(() => null);
+      if (Object.keys(upd).length) { const { error } = await db.from("profiles").update(upd).eq("id", rid); if (error) return json({ error: error.message }, 400); }
+      return json({ ok: true });
     }
 
     const id = String(body.user ?? "");
