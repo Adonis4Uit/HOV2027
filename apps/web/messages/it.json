@@ -5701,7 +5701,9 @@
     "emptyLead": "Inizia dal tuo, poi aggiungi le persone che vesti o ami.",
     "mine": "Crea il mio Passaporto di Venere",
     "metaTitle": "Passaporti di Venere",
-    "readingFor": "Una lettura per questa persona"
+    "readingFor": "Una lettura per questa persona",
+    "mercury": "Mercurio",
+    "mars": "Marte"
   },
   "PassportTools": {
     "compareKicker": "Passaporto con passaporto",
@@ -7555,7 +7557,8 @@
     },
     "test": {
       "close": "Ho capito"
-    }
+    },
+    "aiMore": "Come usiamo l’IA"
   },
   "AppHub": {
     "kicker": "Tutto nell'app",
@@ -7690,5 +7693,79 @@
     },
     "doSolar": "Cosa fare: scrivi tre parole per il tuo nuovo stile e scegli un capo vintage che le porti.",
     "doLunar": "Cosa fare: passa in rassegna l’armadio e metti da parte ciò che non indossi da un anno: vendilo, scambialo o regalalo."
+  },
+  "Horoscope": {
+    "metaTitle": "Oroscopo del mese",
+    "kicker": "Oroscopo del mese",
+    "title1": "Il tuo mese",
+    "title2": "nelle stelle",
+    "lead": "Il cielo vero di questo mese letto per ogni segno: lune nuove e piene, pianeti che cambiano segno, retrogradi, eclissi e lo stile del mese.",
+    "pick": "Scegli il tuo segno",
+    "mine": "Il mio segno",
+    "hint": "Leggi il tuo segno solare; se conosci l’ascendente, leggi anche quello.",
+    "prev": "Mese prima",
+    "next": "Mese dopo",
+    "now": "Questo mese",
+    "allSigns": "Tutti i segni",
+    "forSign": "Oroscopo per {sign}",
+    "secMonth": "Il mese in breve",
+    "secMoons": "Le lune del mese",
+    "secPlanets": "I pianeti cambiano segno",
+    "secRetro": "Retrogradi",
+    "secEclipse": "Eclissi",
+    "secStyle": "Lo stile del mese",
+    "secDays": "I giorni luminosi",
+    "secPieces": "Capi per il tuo mese",
+    "focus": "Il Sole del mese illumina la tua casa {n}: {theme}.",
+    "house": "Casa {n} · {theme}",
+    "newT": "Luna nuova in {sign}",
+    "fullT": "Luna piena in {sign}",
+    "newTxt": "Semina: un buon momento per iniziare qualcosa in quest’area.",
+    "fullTxt": "Raccolto: qualcosa in quest’area arriva a compimento e viene alla luce.",
+    "ingT": "{planet} entra in {sign}",
+    "backT": "{planet} torna in {sign}",
+    "backTxt": "Un passo indietro: rivedi e sistema le cose di quest’area.",
+    "retroT": "{planet} retrogrado in {sign}",
+    "retroTxt": "Rallenta: rileggi, ripara e torna sulle questioni di quest’area.",
+    "noRetro": "Nessun pianeta retrogrado questo mese: via libera.",
+    "noIngress": "Questo mese i pianeti restano nei loro segni.",
+    "eclS": "Eclissi di Sole in {sign}",
+    "eclL": "Eclissi di Luna in {sign}",
+    "eclSTxt": "Si apre un nuovo capitolo in quest’area.",
+    "eclLTxt": "Una svolta: qualcosa in quest’area si chiude.",
+    "venus": "Venere in {sign}",
+    "mars": "Marte in {sign}",
+    "marsTxt": "Qui va la tua spinta e il tuo coraggio questo mese.",
+    "palette": "I colori del mese",
+    "daysLead": "Giorni in cui la Luna passa nel tuo segno o nel tuo elemento: buoni per scelte, appuntamenti e acquisti.",
+    "own": "nel tuo segno",
+    "note": "Calcolato sul cielo vero del mese, con le case a segni interi contate dal tuo segno solare. Per intrattenimento e riflessione.",
+    "cta": "Vuoi un oroscopo sul tuo tema natale completo? Ordina un report di HOV.",
+    "ctaBtn": "Report di HOV",
+    "railHint": "Scorri per vederne altri",
+    "forYou": "Per te",
+    "cardLead": "Leggi il mese",
+    "gift": {
+      "Sun": "Qui va la tua energia per circa un mese.",
+      "Mercury": "Più parole, messaggi e piani in quest’area.",
+      "Venus": "Bellezza, amore e piacere colorano quest’area.",
+      "Mars": "Spinta e coraggio: qui agisci, ma senza fretta.",
+      "Jupiter": "Crescita e fortuna in quest’area, per circa un anno.",
+      "Saturn": "Struttura e pazienza: qui costruisci per durare."
+    },
+    "houses": {
+      "1": "te, il tuo look e i nuovi inizi",
+      "2": "soldi, cose tue e ciò che conta per te",
+      "3": "messaggi, piccoli viaggi e fratelli",
+      "4": "casa, famiglia e radici",
+      "5": "amore, piacere e creatività",
+      "6": "lavoro, salute e routine",
+      "7": "partner e relazioni strette",
+      "8": "intimità, soldi condivisi e trasformazione",
+      "9": "viaggi, studio e grandi idee",
+      "10": "carriera, obiettivi e reputazione",
+      "11": "amicizie, gruppi e desideri",
+      "12": "riposo, sogni e ciò che è nascosto"
+    }
   }
 }

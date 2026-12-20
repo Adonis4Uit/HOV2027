@@ -5701,7 +5701,9 @@
     "emptyLead": "Start with yours, then add the people you dress or love.",
     "mine": "Create my Venus Passport",
     "metaTitle": "Venus Passports",
-    "readingFor": "A reading for them"
+    "readingFor": "A reading for them",
+    "mercury": "Mercury",
+    "mars": "Mars"
   },
   "PassportTools": {
     "compareKicker": "Passport with passport",
@@ -7555,7 +7557,8 @@
     },
     "test": {
       "close": "Got it"
-    }
+    },
+    "aiMore": "How we use AI"
   },
   "AppHub": {
     "kicker": "Everything in the app",
@@ -7690,5 +7693,79 @@
     },
     "doSolar": "What to do: write three words for your new style and choose one vintage piece that wears them.",
     "doLunar": "What to do: go through your wardrobe and set aside what you have not worn for a year: sell, swap or give it away."
+  },
+  "Horoscope": {
+    "metaTitle": "Monthly horoscope",
+    "kicker": "Monthly horoscope",
+    "title1": "Your month",
+    "title2": "in the stars",
+    "lead": "The real sky of this month read for every sign: new and full moons, planets changing sign, retrogrades, eclipses and the style of the month.",
+    "pick": "Choose your sign",
+    "mine": "My sign",
+    "hint": "Read your Sun sign; if you know your ascendant, read that one too.",
+    "prev": "Previous month",
+    "next": "Next month",
+    "now": "This month",
+    "allSigns": "All signs",
+    "forSign": "Horoscope for {sign}",
+    "secMonth": "The month at a glance",
+    "secMoons": "Moons of the month",
+    "secPlanets": "Planets changing sign",
+    "secRetro": "Retrogrades",
+    "secEclipse": "Eclipses",
+    "secStyle": "Style of the month",
+    "secDays": "Bright days",
+    "secPieces": "Pieces for your month",
+    "focus": "This month the Sun lights your house {n}: {theme}.",
+    "house": "House {n} · {theme}",
+    "newT": "New Moon in {sign}",
+    "fullT": "Full Moon in {sign}",
+    "newTxt": "Sowing: a good moment to start something in this area.",
+    "fullTxt": "Harvest: something in this area comes to completion and to light.",
+    "ingT": "{planet} enters {sign}",
+    "backT": "{planet} moves back into {sign}",
+    "backTxt": "A step back: review and fix what belongs to this area.",
+    "retroT": "{planet} retrograde in {sign}",
+    "retroTxt": "Slow down: reread, repair and come back to matters of this area.",
+    "noRetro": "No planet is retrograde this month: green light.",
+    "noIngress": "This month the planets stay in their signs.",
+    "eclS": "Solar eclipse in {sign}",
+    "eclL": "Lunar eclipse in {sign}",
+    "eclSTxt": "A new chapter opens in this area.",
+    "eclLTxt": "A turning point: something in this area comes to an end.",
+    "venus": "Venus in {sign}",
+    "mars": "Mars in {sign}",
+    "marsTxt": "This is where your drive and courage go this month.",
+    "palette": "Colours of the month",
+    "daysLead": "Days when the Moon walks through your sign or your element: good for choices, dates and shopping.",
+    "own": "in your sign",
+    "note": "Computed on the real sky of the month, with whole-sign houses counted from your Sun sign. For entertainment and reflection.",
+    "cta": "Want a horoscope on your full birth chart? Order a HOV report.",
+    "ctaBtn": "HOV reports",
+    "railHint": "Swipe to see more",
+    "forYou": "For you",
+    "cardLead": "Read the month",
+    "gift": {
+      "Sun": "Your energy goes here for about a month.",
+      "Mercury": "More words, messages and plans in this area.",
+      "Venus": "Beauty, love and pleasure colour this area.",
+      "Mars": "Drive and courage: here you act, mind the rush.",
+      "Jupiter": "Growth and luck in this area, for about a year.",
+      "Saturn": "Structure and patience: here you build to last."
+    },
+    "houses": {
+      "1": "you, your look and new starts",
+      "2": "money, possessions and what you value",
+      "3": "messages, short trips and siblings",
+      "4": "home, family and roots",
+      "5": "love, pleasure and creativity",
+      "6": "work, health and daily routine",
+      "7": "partners and close relationships",
+      "8": "intimacy, shared money and change",
+      "9": "travel, study and big ideas",
+      "10": "career, goals and reputation",
+      "11": "friends, groups and wishes",
+      "12": "rest, dreams and what is hidden"
+    }
   }
 }

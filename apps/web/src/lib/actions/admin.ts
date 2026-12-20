@@ -549,7 +549,7 @@ export async function unsendNotification(batch: number): Promise<{ ok: boolean }
 }
 
 // Legal pages & withdrawals (Admin › Legal & cookies) ------------------
-const LEGAL_OK = ["terms", "privacy", "cookies", "withdrawal", "shipping", "accessibility", "legal"];
+const LEGAL_OK = ["terms", "privacy", "cookies", "withdrawal", "shipping", "accessibility", "ai", "legal"];
 /** Saves the text of a legal document per language; an empty language falls back to the built-in template. */
 export async function saveLegalPage(p: { slug: string; title: Record<string, string>; body: Record<string, string> }): Promise<Result> {
   const g = await guard("legal");

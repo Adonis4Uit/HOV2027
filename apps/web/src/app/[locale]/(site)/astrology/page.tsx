@@ -5,7 +5,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Icon, type IconName } from "@/components/icons/Icon";
+import { Icon, ZODIAC_ICONS, type IconName } from "@/components/icons/Icon";
+import { SIGNS } from "@hov/astro/zodiac";
 import { CosmicBackdrop } from "@/components/ui/CosmicBackdrop";
 import { HeroBackSlot, PageVideoLayer } from "@/components/ui/PageHero";
 import { Orbits } from "@/components/ui/Orbits";
@@ -53,6 +54,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
   if (!settings.sections.astrology) notFound();
   const t = await getTranslations("Astrology");
   const { signs } = await signNames();
+  const th = await getTranslations("Horoscope");
   const tm = await getTranslations("MoonCal");
   const tStyle = await getTranslations("Style");
   const archetypes = Object.fromEntries(SIGNS.map((s) => [s, tStyle(`${s}.archetype`)]));
@@ -175,6 +177,28 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
           </ol>
         </div>
       </section>
+
+      {/* ——— Monthly horoscope (Admin › Venus Lab › Monthly horoscope) ——— */}
+      {settings.lab.horoscope && (
+        <section id="horoscope" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-xl">
+              <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{th("kicker")}</p>
+              <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{th("title1")} {th("title2")}</h2>
+            </div>
+            <Link href="/horoscope" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{th("allSigns")} →</Link>
+          </div>
+          <ul className="mt-8 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+            {SIGNS.map((s) => (
+              <li key={s}>
+                <Link href={`/horoscope/${s}`} className="flex min-h-12 items-center gap-2 rounded-full border border-hairline px-3 text-[12px] transition-colors hover:border-gold hover:text-gold">
+                  <Icon name={ZODIAC_ICONS[s]} className="h-4 w-4 shrink-0 text-gold" /> <span className="min-w-0 truncate">{signs[s]}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* ——— Moon calendar ——— */}
       <section id="moon" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">

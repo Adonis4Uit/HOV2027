@@ -5701,7 +5701,9 @@
     "emptyLead": "Zacznij od swojego, a potem dodaj osoby, które ubierasz lub kochasz.",
     "mine": "Utwórz mój Paszport Wenus",
     "metaTitle": "Paszporty Wenus",
-    "readingFor": "Odczyt dla tej osoby"
+    "readingFor": "Odczyt dla tej osoby",
+    "mercury": "Merkury",
+    "mars": "Mars"
   },
   "PassportTools": {
     "compareKicker": "Paszport z paszportem",
@@ -7555,7 +7557,8 @@
     },
     "test": {
       "close": "Rozumiem"
-    }
+    },
+    "aiMore": "Jak korzystamy z AI"
   },
   "AppHub": {
     "kicker": "Wszystko w aplikacji",
@@ -7690,5 +7693,79 @@
     },
     "doSolar": "Co zrobić: zapisz trzy słowa dla swojego nowego stylu i wybierz jedną rzecz vintage, która je nosi.",
     "doLunar": "Co zrobić: przejrzyj szafę i odłóż to, czego nie nosisz od roku: sprzedaj, wymień albo podaruj."
+  },
+  "Horoscope": {
+    "metaTitle": "Horoskop miesięczny",
+    "kicker": "Horoskop miesięczny",
+    "title1": "Twój miesiąc",
+    "title2": "w gwiazdach",
+    "lead": "Prawdziwe niebo tego miesiąca czytane dla każdego znaku: nowie i pełnie, planety zmieniające znak, retrogradacje, zaćmienia i styl miesiąca.",
+    "pick": "Wybierz swój znak",
+    "mine": "Mój znak",
+    "hint": "Czytaj swój znak Słońca; jeśli znasz ascendent, przeczytaj też jego horoskop.",
+    "prev": "Poprzedni miesiąc",
+    "next": "Następny miesiąc",
+    "now": "Ten miesiąc",
+    "allSigns": "Wszystkie znaki",
+    "forSign": "Horoskop dla znaku {sign}",
+    "secMonth": "Miesiąc w skrócie",
+    "secMoons": "Księżyce miesiąca",
+    "secPlanets": "Planety zmieniają znak",
+    "secRetro": "Retrogradacje",
+    "secEclipse": "Zaćmienia",
+    "secStyle": "Styl miesiąca",
+    "secDays": "Jasne dni",
+    "secPieces": "Rzeczy na Twój miesiąc",
+    "focus": "Słońce miesiąca świeci w Twoim {n}. domu: {theme}.",
+    "house": "{n}. dom · {theme}",
+    "newT": "Nów w znaku {sign}",
+    "fullT": "Pełnia w znaku {sign}",
+    "newTxt": "Sianie: dobry moment, by zacząć coś w tej sferze.",
+    "fullTxt": "Zbiory: coś w tej sferze dojrzewa i wychodzi na światło.",
+    "ingT": "{planet} wchodzi w znak {sign}",
+    "backT": "{planet} wraca do znaku {sign}",
+    "backTxt": "Krok wstecz: przejrzyj i popraw sprawy tej sfery.",
+    "retroT": "{planet} retrogradny w znaku {sign}",
+    "retroTxt": "Zwolnij: czytaj jeszcze raz, naprawiaj, wracaj do spraw tej sfery.",
+    "noRetro": "W tym miesiącu żadna planeta nie jest retrogradna: zielone światło.",
+    "noIngress": "W tym miesiącu planety zostają w swoich znakach.",
+    "eclS": "Zaćmienie Słońca w znaku {sign}",
+    "eclL": "Zaćmienie Księżyca w znaku {sign}",
+    "eclSTxt": "Otwiera się nowy rozdział w tej sferze.",
+    "eclLTxt": "Punkt zwrotny: coś w tej sferze się zamyka.",
+    "venus": "Wenus w znaku {sign}",
+    "mars": "Mars w znaku {sign}",
+    "marsTxt": "Tu idzie Twoja energia i odwaga w tym miesiącu.",
+    "palette": "Kolory miesiąca",
+    "daysLead": "Dni, gdy Księżyc przechodzi przez Twój znak lub Twój żywioł: dobre na wybory, spotkania i zakupy.",
+    "own": "w Twoim znaku",
+    "note": "Obliczone na prawdziwym niebie miesiąca, z domami całych znaków liczonymi od Twojego znaku Słońca. Dla rozrywki i refleksji.",
+    "cta": "Chcesz horoskop na swoim pełnym kosmogramie? Zamów raport HOV.",
+    "ctaBtn": "Raporty HOV",
+    "railHint": "Przesuń, aby zobaczyć więcej",
+    "forYou": "Dla Ciebie",
+    "cardLead": "Czytaj miesiąc",
+    "gift": {
+      "Sun": "Tu idzie Twoja energia przez około miesiąc.",
+      "Mercury": "Więcej słów, wiadomości i planów w tej sferze.",
+      "Venus": "Piękno, miłość i przyjemność barwią tę sferę.",
+      "Mars": "Napęd i odwaga: tu działasz, uważaj na pośpiech.",
+      "Jupiter": "Wzrost i szczęście w tej sferze, przez około rok.",
+      "Saturn": "Struktura i cierpliwość: tu budujesz na lata."
+    },
+    "houses": {
+      "1": "ty, Twój wygląd i nowe początki",
+      "2": "pieniądze, rzeczy i to, co cenisz",
+      "3": "wiadomości, krótkie podróże i rodzeństwo",
+      "4": "dom, rodzina i korzenie",
+      "5": "miłość, przyjemność i kreatywność",
+      "6": "praca, zdrowie i codzienność",
+      "7": "partnerzy i bliskie relacje",
+      "8": "bliskość, wspólne pieniądze i przemiana",
+      "9": "podróże, nauka i wielkie idee",
+      "10": "kariera, cele i reputacja",
+      "11": "przyjaciele, grupy i marzenia",
+      "12": "odpoczynek, sny i to, co ukryte"
+    }
   }
 }

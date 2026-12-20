@@ -315,6 +315,37 @@ We do our best to keep information current and correct. Astrology, tarot and num
 
 ## Documents
 
-[Terms](/terms) · [Privacy policy](/privacy) · [Cookie policy](/cookies) · [Withdrawal](/withdrawal) · [Shipping and returns](/shipping) · [Accessibility statement](/accessibility)`,
+[Terms](/terms) · [Privacy policy](/privacy) · [Cookie policy](/cookies) · [Withdrawal](/withdrawal) · [Shipping and returns](/shipping) · [Accessibility statement](/accessibility) · [AI use](/ai)`,
+  },
+  ai: {
+    title: 'AI use notice',
+    body: `^ Some parts of House of Venus are made with the help of artificial intelligence. Here we say where, how we label it and what it means for you (Art. 50 of the EU AI Act, Regulation 2024/1689).
+
+## Where we use AI
+
+- **HOV reports** (astrology, Venus Matrix, numerology, tarot and the other reports you order): the text is written by a language model from your birth data and the house's writing rules.
+- **Venus Mini and the oracle**: the answers in the chat are written by a language model.
+- **Pictures**: some editorial pictures, tarot cards, emblems and banners are made with image models. Photos of the pieces for sale are real photos of the garment.
+- **Help in the dashboard**: the team may use AI to draft descriptions, translations and texts, which a person checks before publishing.
+
+Readings ordered from an astrologer are written by a person, unless the page of the reading says otherwise.
+
+## How we label it
+
+Every text made by AI carries a short note next to it, and the PDF of a report carries the same note. When you talk to Venus Mini you know you are talking to an AI, not to a person.
+
+## What it means for you
+
+- Astrology, tarot and numerology content is for entertainment and reflection: it is not medical, legal, financial or psychological advice.
+- An AI text can contain mistakes or inaccuracies. If something looks wrong, write to us and we will check it.
+- If a paid report cannot be written, the system tries again and, if it still fails, gives you back the Venus Points or the payment (see the page of the report).
+
+## Your data
+
+To write a report we send the AI service only what the report needs (for example the birth date, time and place and the name you chose). We do not use your data to train models. The services we use and their role are listed in the [Privacy policy](/privacy).
+
+## Contact
+
+Questions or a text to check: {{email}}.`,
   },
 };

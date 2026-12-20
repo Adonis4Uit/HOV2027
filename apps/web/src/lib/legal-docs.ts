@@ -12,9 +12,9 @@ import { cookieRows, pickL3, type LegalSettings } from "./legal";
 import type { Contact } from "./settings";
 import type { IconName } from "@/components/icons/Icon";
 
-export const LEGAL_SLUGS = ["terms", "privacy", "cookies", "withdrawal", "shipping", "accessibility", "legal"] as const;
+export const LEGAL_SLUGS = ["terms", "privacy", "cookies", "withdrawal", "shipping", "accessibility", "ai", "legal"] as const;
 export type LegalSlug = (typeof LEGAL_SLUGS)[number];
-export const LEGAL_ICON: Record<LegalSlug, IconName> = { terms: "journal", privacy: "shield", cookies: "eye", withdrawal: "arrow", shipping: "truck", accessibility: "users", legal: "reading" };
+export const LEGAL_ICON: Record<LegalSlug, IconName> = { terms: "journal", privacy: "shield", cookies: "eye", withdrawal: "arrow", shipping: "truck", accessibility: "users", ai: "star", legal: "reading" };
 export const isLegalSlug = (s: string): s is LegalSlug => (LEGAL_SLUGS as readonly string[]).includes(s);
 
 const SRC = { pl: PL, en: EN, it: IT } as const;

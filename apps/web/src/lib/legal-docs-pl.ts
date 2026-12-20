@@ -315,6 +315,37 @@ Dokładamy starań, by informacje były aktualne i poprawne. Treści astrologicz
 
 ## Dokumenty
 
-[Regulamin](/terms) · [Polityka prywatności](/privacy) · [Polityka cookies](/cookies) · [Odstąpienie od umowy](/withdrawal) · [Dostawa i zwroty](/shipping) · [Deklaracja dostępności](/accessibility)`,
+[Regulamin](/terms) · [Polityka prywatności](/privacy) · [Polityka cookies](/cookies) · [Odstąpienie od umowy](/withdrawal) · [Dostawa i zwroty](/shipping) · [Deklaracja dostępności](/accessibility) · [Sztuczna inteligencja](/ai)`,
+  },
+  ai: {
+    title: 'Korzystanie ze sztucznej inteligencji',
+    body: `^ Niektóre części House of Venus powstają z pomocą sztucznej inteligencji. Tu wyjaśniamy gdzie, jak to oznaczamy i co to dla Ciebie znaczy (art. 50 unijnego aktu w sprawie sztucznej inteligencji, rozporządzenie 2024/1689).
+
+## Gdzie używamy AI
+
+- **Raporty HOV** (astrologia, Matryca Wenus, numerologia, tarot i inne zamawiane raporty): tekst pisze model językowy na podstawie Twoich danych urodzenia i zasad pisania domu.
+- **Venus Mini i wyrocznia**: odpowiedzi na czacie pisze model językowy.
+- **Obrazy**: część zdjęć redakcyjnych, kart tarota, emblematów i banerów powstaje z pomocą modeli graficznych. Zdjęcia rzeczy na sprzedaż to prawdziwe zdjęcia ubrania.
+- **Pomoc w panelu**: zespół może używać AI do przygotowania opisów, tłumaczeń i tekstów, które przed publikacją sprawdza człowiek.
+
+Odczyty zamówione u astrolożki pisze człowiek, chyba że strona odczytu mówi inaczej.
+
+## Jak to oznaczamy
+
+Każdy tekst przygotowany przez AI ma obok krótką notę, a PDF raportu zawiera tę samą notę. Rozmawiając z Venus Mini wiesz, że rozmawiasz z AI, a nie z człowiekiem.
+
+## Co to dla Ciebie znaczy
+
+- Treści astrologiczne, tarota i numerologii służą rozrywce i refleksji: nie są poradą medyczną, prawną, finansową ani psychologiczną.
+- Tekst AI może zawierać błędy lub nieścisłości. Jeśli coś się nie zgadza, napisz do nas, a sprawdzimy to.
+- Jeśli płatnego raportu nie uda się napisać, system próbuje ponownie, a jeśli dalej się nie uda, zwraca Punkty Wenus lub płatność (widać to na stronie raportu).
+
+## Twoje dane
+
+Aby napisać raport, wysyłamy do usługi AI tylko to, czego raport potrzebuje (na przykład datę, godzinę i miejsce urodzenia oraz wybrane imię). Nie używamy Twoich danych do trenowania modeli. Usługi, z których korzystamy, i ich rolę opisuje [Polityka prywatności](/privacy).
+
+## Kontakt
+
+Pytania lub tekst do sprawdzenia: {{email}}.`,
   },
 };

@@ -13,10 +13,18 @@ import { PassportTools } from "@/components/account/PassportTools";
 import { PrintPassport } from "@/components/account/PassportExtras";
 import { skyNow } from "@/lib/sky";
 import { passportQs } from "@/lib/passports";
+import { eclipticLongitude, toZodiac } from "@hov/astro";
 
 export const dynamic = "force-dynamic";
 
 type Card = { id: string; name: string; relation: string; date: string; time: string | null; cityId: number | null; venus: string | null; sun: string | null; moon: string | null; asc: string | null; me?: boolean };
+
+/** Mercury and Mars of a birth date (at the hour if known, else noon UTC): they move slowly, the sign is right almost always. */
+function inner(date: string, time: string | null): { mercury: string; mars: string } | null {
+  const d = new Date(`${date}T${time && /^\d{2}:\d{2}/.test(time) ? time.slice(0, 5) : "12:00"}:00Z`);
+  if (Number.isNaN(d.getTime())) return null;
+  return { mercury: toZodiac(eclipticLongitude("Mercury", d)).sign, mars: toZodiac(eclipticLongitude("Mars", d)).sign };
+}
 
 const qs = (c: Card) => passportQs(c);
 
@@ -87,8 +95,8 @@ export default async function PassportsPage({ params }: { params: Promise<{ loca
                     </span>
                   </div>
                   {v && <p className="relative mt-4 font-display text-xl italic text-[#C9A46A]">{t("venusIn", { sign: signsIn[v] ?? signs[v] ?? v })}</p>}
-                  <dl className="relative mt-3 grid grid-cols-3 gap-2 border-t border-[#EDE6DA]/10 pt-3 text-center">
-                    {([["sun", c.sun], ["moon", c.moon], ["asc", c.asc]] as const).map(([k, s]) => (
+                  <dl className="relative mt-3 grid grid-cols-3 gap-x-2 gap-y-3 border-t border-[#EDE6DA]/10 pt-3 text-center">
+                    {([["sun", c.sun], ["moon", c.moon], ["asc", c.asc], ["mercury", inner(c.date, c.time)?.mercury ?? null], ["mars", inner(c.date, c.time)?.mars ?? null]] as const).map(([k, s]) => (
                       <div key={k}>
                         <dt className="text-[9px] tracking-[0.24em] text-[#EDE6DA]/45 uppercase">{t(k)}</dt>
                         <dd className="mt-1 truncate text-[12px]">{s ? signs[s as Sign] ?? s : "—"}</dd>

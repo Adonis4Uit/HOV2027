@@ -16,6 +16,7 @@ import { jpegBytes, reportVisuals } from "@/lib/report-visuals";
 import { svgJpeg } from "@/lib/report-chart";
 import { ReportChart, ReportClosing, ReportHero } from "./ReportHero";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
+import { Link } from "@/i18n/navigation";
 
 /** Where the middle picture goes: before the title in the middle of the report (or the middle paragraph). */
 export function middleIndex(blocks: string[]): number {
@@ -184,7 +185,7 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
             <button type="button" className={btn} onClick={async () => { await navigator.clipboard.writeText(`${o.title}\n\n${o.body}`); setCopied(true); window.setTimeout(() => setCopied(false), 1800); }}><Icon name="check" className="h-4 w-4" />{copied ? t("copied") : t("copy")}</button>
             {typeof navigator !== "undefined" && "share" in navigator && <button type="button" className={btn} onClick={() => void navigator.share({ title: o.title ?? "", text: o.body!.slice(0, 600) }).catch(() => {})}><Icon name="social" className="h-4 w-4" />{t("share")}</button>}
           </div>
-          {aiLabel && <p className={cn("mb-5 flex items-start gap-2 rounded-xl border px-3 py-2.5 text-[12px] leading-snug", app ? "border-[color:var(--app-ink)]/15 text-[color:var(--app-ink)]/70" : "border-hairline text-muted")}><Icon name="star" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />{tl("aiLong")}</p>}
+          {aiLabel && <p className={cn("mb-5 flex items-start gap-2 rounded-xl border px-3 py-2.5 text-[12px] leading-snug", app ? "border-[color:var(--app-ink)]/15 text-[color:var(--app-ink)]/70" : "border-hairline text-muted")}><Icon name="star" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" /><span>{tl("aiLong")} <Link href="/ai" className="underline underline-offset-2 hover:text-gold">{tl("aiMore")}</Link></span></p>}
           {(() => { const v = reportVisuals(o, locale, signs, kicker); return (
             <>
               <ReportHero banner={v.banner ? (banner ?? "") : null} kicker={kicker} facts={v.facts} cards={v.cards} app={app} />

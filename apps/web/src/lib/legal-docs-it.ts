@@ -315,6 +315,37 @@ Facciamo il possibile perché le informazioni siano aggiornate e corrette. I con
 
 ## Documenti
 
-[Termini](/terms) · [Privacy](/privacy) · [Cookie](/cookies) · [Recesso](/withdrawal) · [Spedizioni e resi](/shipping) · [Accessibilità](/accessibility)`,
+[Termini](/terms) · [Privacy](/privacy) · [Cookie](/cookies) · [Recesso](/withdrawal) · [Spedizioni e resi](/shipping) · [Accessibilità](/accessibility) · [Uso dell'IA](/ai)`,
+  },
+  ai: {
+    title: "Uso dell'intelligenza artificiale",
+    body: `^ Alcune parti di House of Venus sono fatte con l'aiuto dell'intelligenza artificiale. Qui diciamo dove, come lo segnaliamo e cosa significa per te (art. 50 del Regolamento UE sull'IA, 2024/1689).
+
+## Dove usiamo l'IA
+
+- **Report di HOV** (astrologia, Matrice di Venere, numerologia, tarocchi e gli altri report che ordini): il testo lo scrive un modello linguistico partendo dai tuoi dati di nascita e dalle regole di scrittura della casa.
+- **Venus Mini e l'oracolo**: le risposte della chat le scrive un modello linguistico.
+- **Immagini**: alcune immagini editoriali, carte dei tarocchi, emblemi e banner sono fatti con modelli per immagini. Le foto dei capi in vendita sono foto vere del capo.
+- **Aiuto nella dashboard**: il team può usare l'IA per preparare descrizioni, traduzioni e testi, che una persona controlla prima di pubblicarli.
+
+Le letture ordinate a un'astrologa le scrive una persona, salvo che la pagina della lettura dica altrimenti.
+
+## Come lo segnaliamo
+
+Ogni testo fatto dall'IA ha accanto una breve nota, e il PDF del report porta la stessa nota. Quando parli con Venus Mini sai che parli con un'IA, non con una persona.
+
+## Cosa significa per te
+
+- I contenuti di astrologia, tarocchi e numerologia sono di intrattenimento e di riflessione: non sono consigli medici, legali, finanziari o psicologici.
+- Un testo dell'IA può contenere errori o imprecisioni. Se qualcosa non ti torna, scrivici e lo controlliamo.
+- Se un report pagato non si riesce a scrivere, il sistema riprova e, se non ci riesce, ti restituisce i Venus Point o il pagamento (lo vedi nella pagina del report).
+
+## I tuoi dati
+
+Per scrivere un report mandiamo al servizio di IA solo quello che serve al report (per esempio data, ora e luogo di nascita e il nome che hai scelto). Non usiamo i tuoi dati per addestrare modelli. I servizi che usiamo e il loro ruolo sono nell'[Informativa privacy](/privacy).
+
+## Contatti
+
+Domande o un testo da controllare: {{email}}.`,
   },
 };
