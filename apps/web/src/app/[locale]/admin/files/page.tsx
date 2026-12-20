@@ -1,3 +1,4 @@
+import { FilesOverview } from "@/components/admin/FilesOverview";
 import { setRequestLocale } from "next-intl/server";
 import { FileManager } from "@/components/admin/FileManager";
 import { NoAccess } from "@/components/admin/NoAccess";
@@ -22,6 +23,7 @@ export default async function AdminFiles({ params }: { params: Promise<{ locale:
   return (
     <>
       <PageHead title={d.nav.files ?? "Files"} lead={LEAD[(locale in LEAD ? locale : "en") as keyof typeof LEAD]} />
+      {role === "admin" && <div className="mb-6"><FilesOverview /></div>}
       <FileManager initial={s.files} use={s.filesUse} admin={role === "admin"} />
     </>
   );

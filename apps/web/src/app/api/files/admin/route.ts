@@ -111,7 +111,7 @@ export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const op = String(body.op ?? "");
   const store = String(body.store ?? "server") as Store;
-  if (!["totals", "copy", "sign", "moved", "cleanup", "use", "usestate", "where"].includes(op) && !STORES.includes(store)) return j({ ok: false, error: "store" }, 400);
+  if (!["totals", "copy", "sign", "moved", "cleanup", "use", "usestate", "where", "report"].includes(op) && !STORES.includes(store)) return j({ ok: false, error: "store" }, 400);
   // The private vault folder: administrators who own the vault, with its password (asked again after 10 minutes).
   if ((store === "private" || op === "sign") && op !== "totals" && (me.role !== "admin" || !(await vaultOk(me.supabase, me.user.id, body.vaultPw)))) return j({ ok: false, error: "vault" }, 403);
 
@@ -135,6 +135,27 @@ export async function POST(req: Request) {
       ]);
       const tot = (r: { data: unknown }) => ((r.data as { total?: { count: number; size: number } } | null)?.total ?? { count: 0, size: 0 });
       return j({ ok: true, server: s, private: pv, media: tot(m), social: tot(so) });
+    }
+    if (op === "report") {
+      // Overview of a bucket: folders, types, biggest, duplicates, uploads not found anywhere (admins).
+      if (me.role !== "admin") return j({ ok: false, error: "forbidden" }, 403);
+      const b = body.bucket === "social" ? "social" : "media";
+      const { data, error } = await me.supabase.rpc("admin_files_report", { p_bucket: b, p_keep: [] });
+      if (error) return j({ ok: false, error: error.message });
+      return j({ ok: true, report: data });
+    }
+    if (op === "trash" || op === "untrash") {
+      // Move files of a bucket to (or back from) its «trash/» folder: nothing is lost until the trash is emptied.
+      if (me.role !== "admin" || isServer(store)) return j({ ok: false, error: "forbidden" }, 403);
+      const paths = (Array.isArray(body.paths) ? body.paths : []).map(String).slice(0, 300);
+      let n = 0;
+      for (const p of paths) {
+        const from = clean(p), to = op === "trash" ? `trash/${from}` : from.replace(/^trash\//, "");
+        if (from === to) continue;
+        const { error } = await me.supabase.storage.from(store).move(from, to);
+        if (!error) n++;
+      }
+      return j({ ok: true, n });
     }
     if (op === "mkdir") {
       if (!isServer(store)) return j({ ok: false, error: "store" }, 400);

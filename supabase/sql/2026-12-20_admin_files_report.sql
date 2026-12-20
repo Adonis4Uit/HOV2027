@@ -1,0 +1,2 @@
+-- File manager › Space overview (applied as admin_files_report + admin_files_report_v2): folders, types, biggest,
+-- duplicates (same eTag and size), uploads not referenced by any setting/table (gen/ excluded). See the function in the database.
