@@ -60,6 +60,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const t = await getTranslations("Shop");
   const tg = await getTranslations("Guide");
   const tStyle = await getTranslations("Style");
+  const tc = await getTranslations("Compare");
   const { signs, signsIn } = await signNames();
   const labels = await productCardLabels();
   const pln = priceFormatter(locale, "PLN");
@@ -217,6 +218,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
               </div>
               {p.id && <WishlistButton productId={p.id} />}
             </div>
+            <Link href={`/shop/compare?a=${p.slug}`} className="mt-4 inline-flex min-h-10 items-center gap-2 text-[10px] tracking-[0.22em] text-muted uppercase underline-offset-4 hover:text-ink hover:underline">⇄ {tc("compareWith")}</Link>
             {p.id && !p.sold && !p.reserved && siteSettings.hold.enabled && siteSettings.shopEnabled && <HoldButton productId={p.id} hours={siteSettings.hold.hours} />}
             {!p.sold && <p className="mt-3 text-xs leading-relaxed text-muted">{t("product.reserveNote")}</p>}
             {p.id && !p.sold && siteSettings.shopEnabled && <PiecePulse productId={p.id} from={siteSettings.extras.watchersFrom} />}

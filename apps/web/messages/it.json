@@ -8447,5 +8447,19 @@
     "pickDay": "Tocca un giorno per vedere i dettagli.",
     "nothing": "Niente di speciale in questo giorno: un giorno come gli altri.",
     "note": "Regole tradizionali del calendario lunare, calcolate sul cielo vero (mezzogiorno UTC). Per intrattenimento."
+  },
+  "Compare": {
+    "title": "Confronta due capi",
+    "lead": "Scegli due capi e guardali affiancati: prezzo, misure, tessuto, condizioni e segni di Venere.",
+    "choose": "Scegli un capo…",
+    "go": "Confronta",
+    "empty": "Scegli un capo dalla lista qui sopra.",
+    "price": "Prezzo",
+    "category": "Categoria",
+    "maker": "Maison",
+    "size": "Taglia",
+    "venus": "Segni di Venere",
+    "compareWith": "Confronta con un altro capo",
+    "back": "Shop"
   }
 }

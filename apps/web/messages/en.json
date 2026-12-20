@@ -8447,5 +8447,19 @@
     "pickDay": "Tap a day to see the details.",
     "nothing": "Nothing special on this day: an ordinary day.",
     "note": "Traditional lunar-calendar rules, computed on the real sky (noon UTC). For entertainment."
+  },
+  "Compare": {
+    "title": "Compare two pieces",
+    "lead": "Choose two pieces and see them side by side: price, measurements, fabric, condition and Venus signs.",
+    "choose": "Choose a piece…",
+    "go": "Compare",
+    "empty": "Choose a piece from the list above.",
+    "price": "Price",
+    "category": "Category",
+    "maker": "Fashion house",
+    "size": "Size",
+    "venus": "Venus signs",
+    "compareWith": "Compare with another piece",
+    "back": "Shop"
   }
 }

@@ -8447,5 +8447,19 @@
     "pickDay": "Dotknij dnia, aby zobaczyć szczegóły.",
     "nothing": "W tym dniu nic szczególnego: dzień jak każdy inny.",
     "note": "Tradycyjne zasady kalendarza księżycowego, liczone na prawdziwym niebie (południe UTC). Dla rozrywki."
+  },
+  "Compare": {
+    "title": "Porównaj dwie rzeczy",
+    "lead": "Wybierz dwie rzeczy i zobacz je obok siebie: cena, wymiary, tkanina, stan i znaki Wenus.",
+    "choose": "Wybierz rzecz…",
+    "go": "Porównaj",
+    "empty": "Wybierz rzecz z listy powyżej.",
+    "price": "Cena",
+    "category": "Kategoria",
+    "maker": "Dom mody",
+    "size": "Rozmiar",
+    "venus": "Znaki Wenus",
+    "compareWith": "Porównaj z inną rzeczą",
+    "back": "Sklep"
   }
 }
