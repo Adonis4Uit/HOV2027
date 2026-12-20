@@ -7786,5 +7786,17 @@
       "11": "przyjaciele, grupy i marzenia",
       "12": "odpoczynek, sny i to, co ukryte"
     }
+  },
+  "ArcanumPage": {
+    "back": "Tarot",
+    "style": "W szafie",
+    "shadow": "Pułapka",
+    "inMatrix": "W Matrycy Wenus",
+    "inMatrixLead": "Gdy w Twojej matrycy pojawia się liczba {n}, ta energia działa tak:",
+    "pieces": "Rzeczy w kolorach tej karty",
+    "cta": "Wylosuj swoje karty: jedna, trzy lub pięć, albo krzyż celtycki.",
+    "ctaBtn": "Do rozkładu",
+    "all": "22 Arkana Wielkie",
+    "galleryKicker": "Każda karta ma swoją stronę"
   }
 }

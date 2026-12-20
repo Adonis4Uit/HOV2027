@@ -7786,5 +7786,17 @@
       "11": "amicizie, gruppi e desideri",
       "12": "riposo, sogni e ciò che è nascosto"
     }
+  },
+  "ArcanumPage": {
+    "back": "Tarocchi",
+    "style": "Nel guardaroba",
+    "shadow": "La trappola",
+    "inMatrix": "Nella Matrice di Venere",
+    "inMatrixLead": "Quando nella tua matrice compare il numero {n}, questa energia funziona così:",
+    "pieces": "Capi nei colori di questa carta",
+    "cta": "Pesca le tue carte: una, tre o cinque, oppure la croce celtica.",
+    "ctaBtn": "Alla stesa",
+    "all": "I 22 arcani maggiori",
+    "galleryKicker": "Ogni carta ha la sua pagina"
   }
 }

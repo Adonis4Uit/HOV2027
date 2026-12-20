@@ -7786,5 +7786,17 @@
       "11": "friends, groups and wishes",
       "12": "rest, dreams and what is hidden"
     }
+  },
+  "ArcanumPage": {
+    "back": "Tarot",
+    "style": "In the wardrobe",
+    "shadow": "The trap",
+    "inMatrix": "In the Venus Matrix",
+    "inMatrixLead": "When the number {n} appears in your matrix, this energy works like this:",
+    "pieces": "Pieces in the colours of this card",
+    "cta": "Draw your own cards: one, three or five, or the Celtic cross.",
+    "ctaBtn": "To the spread",
+    "all": "The 22 major arcana",
+    "galleryKicker": "Every card has its own page"
   }
 }
