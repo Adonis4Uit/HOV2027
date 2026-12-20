@@ -457,6 +457,8 @@ Deno.serve(async (req) => {
         const { error } = await db.from("ai_images").update({ private: toPriv, path: `srv:${np}`, url }).eq("id", row.id);
         if (error) return json({ ok: false, error: error.message });
         await srvDel(rel, !toPriv);
+        // A public copy with the same name may still sit in Storage (made before the server store): remove it too.
+        if (toPriv) await db.storage.from("media").remove([`ai/${rel.split("/").slice(1).join("/")}`]).catch(() => null);
         return json({ ok: true, id: row.id, path: `srv:${np}`, url: toPriv ? await srvSign(np) : url, private: toPriv });
       }
       const from = toPriv ? "media" : "ai-private", to = toPriv ? "ai-private" : "media";
@@ -647,12 +649,16 @@ Deno.serve(async (req) => {
     const rows = (data ?? []).map((r) => ({ ...r, at: r.created_at }));
     if (!body.fav && !body.album && !body.q && (!body.kind || body.kind === "gen") && !body.source) {
       const known = new Set(rows.map((r) => r.path));
+      // Never list as «loose files» the copies of images that have a row (above all the private ones: their public
+      // leftovers must not come back in the library).
+      const { data: all } = await db.from("ai_images").select("path").limit(20000);
+      const names = new Set((all ?? []).map((r) => String(r.path ?? "").split("/").pop()).filter(Boolean));
       const { data: months } = await db.storage.from("media").list("ai", { limit: 12, sortBy: { column: "name", order: "desc" } });
       for (const m of months ?? []) {
         const { data: files } = await db.storage.from("media").list(`ai/${m.name}`, { limit: 200, sortBy: { column: "created_at", order: "desc" } });
         for (const f of files ?? []) {
           const path = `ai/${m.name}/${f.name}`;
-          if (!known.has(path)) rows.push({ id: null, path, url: db.storage.from("media").getPublicUrl(path).data.publicUrl, prompt: "", model: "", provider: "", params: {}, width: null, height: null, favorite: false, nsfw: false, album: "", kind: "gen", source: "", tags: [], cost_usd: null, est_usd: null, created_at: String(f.created_at ?? ""), at: String(f.created_at ?? "") } as never);
+          if (!known.has(path) && !names.has(f.name)) rows.push({ id: null, path, url: db.storage.from("media").getPublicUrl(path).data.publicUrl, prompt: "", model: "", provider: "", params: {}, width: null, height: null, favorite: false, nsfw: false, album: "", kind: "gen", source: "", tags: [], cost_usd: null, est_usd: null, created_at: String(f.created_at ?? ""), at: String(f.created_at ?? "") } as never);
         }
       }
     }
