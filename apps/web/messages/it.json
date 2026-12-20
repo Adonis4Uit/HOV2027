@@ -6587,6 +6587,21 @@
           "n": "Opposizione",
           "s": "due poli: cerca l'equilibrio tra loro."
         }
+      },
+      "house": "Casa {n}",
+      "h": {
+        "1": "come ti mostri: la tua prima immagine",
+        "2": "soldi, oggetti, la qualità su cui investi",
+        "3": "il quotidiano, le parole, i piccoli viaggi",
+        "4": "casa, radici, comodità",
+        "5": "piacere, amore, creatività, gioco con lo stile",
+        "6": "lavoro, rituali, salute, l’armadio di tutti i giorni",
+        "7": "relazioni e partner, lo stile in coppia",
+        "8": "trasformazioni, intimità, ciò che è nascosto",
+        "9": "viaggi, studio, altre culture",
+        "10": "carriera, immagine pubblica",
+        "11": "amici, comunità, sogni",
+        "12": "il mondo interiore, i sogni, la solitudine, il privato"
       }
     },
     "audio": {

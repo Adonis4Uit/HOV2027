@@ -6587,6 +6587,21 @@
           "n": "Opozycja",
           "s": "dwa bieguny: szukaj równowagi między nimi."
         }
+      },
+      "house": "Dom {n}",
+      "h": {
+        "1": "jak się pokazujesz: Twój pierwszy wizerunek",
+        "2": "pieniądze, rzeczy, jakość, w którą inwestujesz",
+        "3": "codzienność, rozmowy, krótkie podróże",
+        "4": "dom, korzenie, wygoda",
+        "5": "przyjemność, miłość, kreatywność, zabawa ze stylem",
+        "6": "praca, rytuały, zdrowie, szafa na co dzień",
+        "7": "związki i partnerzy, styl we dwoje",
+        "8": "przemiany, intymność, to, co ukryte",
+        "9": "podróże, nauka, inne kultury",
+        "10": "kariera, publiczny wizerunek",
+        "11": "przyjaciele, społeczności, marzenia",
+        "12": "wnętrze, sny, samotność, to, co prywatne"
       }
     },
     "audio": {

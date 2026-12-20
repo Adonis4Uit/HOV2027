@@ -8,7 +8,6 @@
 - 9 — oroscopo mensile per segno.
 - 11 — carta SOS + piano di 30 giorni nell'app.
 - 18 — anno dell'amore nella matrice.
-- 20 — tema natale con le case.
 - 22 — sinastria (compatibilità tra due temi).
 - 23 — linea del tempo dei transiti.
 - 24 — ritorno lunare.
@@ -23,7 +22,7 @@
 
 ## Fatte
 - 32 diario dei tarocchi · 33 croce celtica · 38 calendario delle eclissi · 39 persone salvate (passaporti, già esistenti)
-  · 41 statistiche delle vendite dei report · 49 «spiegamelo semplice» nei report · 50 profilo in PDF · 13 iscrizione alle Lettere da Venere sotto i report gratuiti.
+  · 41 statistiche delle vendite dei report · 49 «spiegamelo semplice» nei report · 50 profilo in PDF · 13 iscrizione alle Lettere da Venere sotto i report gratuiti · 20 case nel tema natale dell'app (sistema a segni interi, con l'ora di nascita).
 
 ## Da approvare (proposte del 20/12)
 

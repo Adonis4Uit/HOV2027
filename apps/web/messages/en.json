@@ -6587,6 +6587,21 @@
           "n": "Opposition",
           "s": "two poles: look for the balance between them."
         }
+      },
+      "house": "House {n}",
+      "h": {
+        "1": "how you show yourself: your first image",
+        "2": "money, belongings, the quality you invest in",
+        "3": "everyday life, talk, short trips",
+        "4": "home, roots, comfort",
+        "5": "pleasure, love, creativity, play with style",
+        "6": "work, rituals, health, the everyday wardrobe",
+        "7": "relationships and partners, style for two",
+        "8": "change, intimacy, what is hidden",
+        "9": "travel, study, other cultures",
+        "10": "career, public image",
+        "11": "friends, communities, dreams",
+        "12": "the inner world, dreams, solitude, what is private"
       }
     },
     "audio": {

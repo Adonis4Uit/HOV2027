@@ -22,7 +22,7 @@ const ASPECTS = [
 ] as const;
 type P = { k: string; lon: number };
 
-/** The birth chart as a wheel you can touch: signs, planets, aspects, and what each means for your style. */
+/** The birth chart as a wheel you can touch: signs, planets, aspects, whole-sign houses (with the birth time), and what each means for your style. */
 export function NatalWheel() {
   const t = useTranslations("Extras.wheel");
   const tSign = useTranslations("Signs");
@@ -93,6 +93,7 @@ export function NatalWheel() {
             const dim = sel && sel !== x.a && sel !== x.b;
             return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={x.c} strokeWidth={dim ? 0.6 : 1.4} opacity={dim ? 0.25 : 0.85} strokeDasharray={x.k === "sext" ? "3 3" : undefined} />;
           })}
+          {data.asc !== null && Array.from({ length: 12 }, (_, h) => { const a0 = (Math.floor(data.asc! / 30) + h) * 30; const [hx, hy] = pt(a0 + 15, R - 41); return <text key={`h${h}`} x={hx} y={hy} fill="rgba(252,239,214,.55)" fontSize="8.5" textAnchor="middle" dominantBaseline="central">{h + 1}</text>; })}
           {data.asc !== null && (() => { const [x1, y1] = pt(data.asc!, R + 4); const [x2, y2] = pt(data.asc!, R - 92); return <g><line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#F2D28B" strokeWidth="1.6" /><text x={x1 - 14} y={y1} fill="#F2D28B" fontSize="10" dominantBaseline="central">AC</text></g>; })()}
           {placed.map((p) => {
             const [x, y] = pt(p.show, R - 58);
@@ -117,6 +118,7 @@ export function NatalWheel() {
           <section className="rounded-3xl border border-[color:var(--app-gold)]/40 bg-white/[0.03] p-5">
             <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t(`p.${cur.k}`)} · {tSign(z.sign)} {Math.floor(z.degree)}°</p>
             <p className="mt-2 font-display text-2xl leading-tight">{t(`m.${cur.k}.t`)}</p>
+            {data.asc !== null && (() => { const h = ((Math.floor(cur.lon / 30) - Math.floor(data.asc! / 30) + 12) % 12) + 1; return <p className="mt-2 text-sm"><b className="font-medium">{t("house", { n: h })}</b> · {t(`h.${h}`)}</p>; })()}
             <p className="mt-2 text-sm leading-relaxed opacity-80">{t(`m.${cur.k}.s`)}</p>
             {data.asp.filter((x) => x.a === cur.k || x.b === cur.k).length > 0 && (
               <ul className="mt-4 space-y-1.5 text-sm">
