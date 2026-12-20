@@ -63,6 +63,7 @@ export const FEATURE_DEFS = [
   { key: "venusSignGrid", group: "site", on: true, label: { pl: "Wenus: wszystkie 12 znaków w siatce", en: "Venus: all 12 signs in a grid", it: "Venere: tutti i 12 segni in griglia" }, hint: { pl: "Wyłączone = stary przewijany pasek (stara wersja).", en: "Off = the old sideways strip (old version).", it: "Spento = la vecchia striscia scorrevole (vecchia versione)." } },
   { key: "scrollCue", group: "site", on: true, label: { pl: "Przewijane paski: pulsująca strzałka na brzegu", en: "Scrolling strips: pulsing arrow at the edge", it: "Strisce scorrevoli: freccia che pulsa sul bordo" }, hint: { pl: "Na telefonie mała strzałka na prawym brzegu, dopóki nie przewiniesz do końca.", en: "On phones, a small arrow at the right edge until you reach the end.", it: "Sul telefono una piccola freccia sul bordo destro finché non arrivi in fondo." } },
   { key: "scrollArrows", group: "site", on: true, label: { pl: "Przewijane paski: strzałki z myszką", en: "Scrolling strips: arrows with a mouse", it: "Strisce scorrevoli: frecce con il mouse" }, hint: { pl: "Na komputerze dwie okrągłe strzałki nad paskiem.", en: "On a computer, two round arrows over the strip.", it: "Sul computer, due frecce tonde sulla striscia." } },
+  { key: "aiHelper", group: "admin", on: true, label: { pl: "Pomoc AI w polach panelu", en: "AI help in the dashboard fields", it: "Aiuto IA nei campi del pannello" }, hint: { pl: "Mała różdżka na polu tekstowym: napisz, popraw, skróć, przetłumacz, opis SEO. Działa tylko gdy AI jest włączone.", en: "A small wand on the text field: write, improve, shorten, translate, SEO description. Only with the AI on.", it: "Una piccola bacchetta sul campo di testo: scrivi, migliora, accorcia, traduci, descrizione SEO. Solo con l'IA accesa." } },
   { key: "featureStats", group: "admin", on: true, label: { pl: "Statystyki funkcji", en: "Feature statistics", it: "Statistiche delle funzioni" }, hint: { pl: "Ile razy używa się każdej funkcji.", en: "How often each feature is used.", it: "Quante volte si usa ogni funzione." } },
   { key: "abHome", group: "admin", on: false, label: { pl: "Test A/B strony głównej", en: "A/B test of the home page", it: "Test A/B della home" }, hint: { pl: "Dwie wersje, połowa odwiedzających każda.", en: "Two versions, half of the visitors each.", it: "Due versioni, metà dei visitatori ciascuna." } },
   { key: "editorialCal", group: "admin", on: true, label: { pl: "Kalendarz redakcyjny", en: "Editorial calendar", it: "Calendario editoriale" }, hint: { pl: "Dziennik, newsletter, dropy na miesiąc.", en: "Journal, newsletter, drops for the month.", it: "Diario, newsletter, drop del mese." } },
@@ -70,7 +71,8 @@ export const FEATURE_DEFS = [
 ] as const satisfies readonly Def[];
 
 export type FeatureKey = (typeof FEATURE_DEFS)[number]["key"];
-export type Features = Record<FeatureKey, boolean>;
+/** `ai` and `aiReports` are not switches: they follow Admin › AI «AI total» and the generators (set in getSettings). */
+export type Features = Record<FeatureKey, boolean> & { ai?: boolean; aiReports?: boolean };
 export const FEATURES_DEFAULT = Object.fromEntries(FEATURE_DEFS.map((d) => [d.key, d.on])) as Features;
 
 export function normalizeFeatures(v: unknown): Features {

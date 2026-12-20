@@ -214,7 +214,7 @@ export async function getSettings(): Promise<SiteSettings> {
     const { data, error } = await createPublicClient().from("site_settings").select("key, value");
     if (error || !data) throw error;
     const m = Object.fromEntries(data.map((r: { key: string; value: unknown }) => [r.key, r.value]));
-    return {
+    return aiGate({
       shopEnabled: m.shop_enabled !== false,
       announcement: (m.announcement as Announcement) ?? DEFAULT_SETTINGS.announcement,
       readingPrices: { ...DEFAULT_SETTINGS.readingPrices, ...((m.reading_prices as ReadingPrices) ?? {}) },
@@ -258,10 +258,24 @@ export async function getSettings(): Promise<SiteSettings> {
       legal: normalizeLegal(m.legal),
       bottomIconSet: (TAB_SETS as readonly string[]).includes(String(m.bottom_icon_set)) ? (m.bottom_icon_set as TabSet) : "classic",
       testMode: { site: (m.test_mode as { site?: boolean } | undefined)?.site === true, app: (m.test_mode as { app?: boolean } | undefined)?.app === true },
-    };
+    });
   } catch {
     return DEFAULT_SETTINGS;
   }
+}
+
+/** Features that need the AI: with Admin › AI «AI total» off they are off everywhere, as if they did not exist. */
+export const AI_FEATURES = ["appReports", "voiceReading", "scanLive", "scanCompare", "scanCouple", "wardrobeScan", "scanHistory", "pieceStory", "voiceStory", "weeklyAudio"] as const;
+/**
+ * The AI total switch, applied once here for every page: `features.ai` (read by the AI parts of the site and app),
+ * the generators, the AI features and the AI reports section all follow it.
+ */
+function aiGate(s: SiteSettings): SiteSettings {
+  const on = s.ai.on !== false;
+  const features = { ...s.features, ai: on, aiReports: on && s.gen.on !== false } as typeof s.features;
+  if (on) return { ...s, features };
+  for (const k of AI_FEATURES) (features as Record<string, boolean>)[k] = false;
+  return { ...s, features, gen: { ...s.gen, on: false }, sections: { ...s.sections, reports: false } };
 }
 
 const px = (v: unknown, lo: number, hi: number) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Math.round(Number(v)))) : 0);

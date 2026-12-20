@@ -11,6 +11,7 @@ import type { GenOrder } from "@/lib/gen";
 import { genGet, genStart, printReport } from "@/lib/gen-client";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { cleanReport } from "@/lib/gen-text";
+import { downloadPdf, downloadText } from "@/lib/pdf/download";
 
 export function ReportBody({ text, app = false }: { text: string; app?: boolean }) {
   return (
@@ -102,7 +103,9 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true }:
       {o.status === "ready" && o.body && (
         <>
           <div className="flex flex-wrap gap-2">
-            <button type="button" className={btn} onClick={() => printReport(o.title || kicker, cleanReport(o.body!), kicker, new Date(o.ready_at ?? o.created_at).toLocaleDateString(locale))}><Icon name="upload" className="h-4 w-4 rotate-180" />{t("print")}</button>
+            <button type="button" className={btn} onClick={() => void downloadPdf({ title: o.title || kicker, kicker: `House of Venus · ${kicker}`, subtitle: new Date(o.ready_at ?? o.created_at).toLocaleDateString(locale), body: cleanReport(o.body!), lang: o.lang, footer: "House of Venus · houseofvenus.pl", file: `house-of-venus-${o.number}` })}><Icon name="upload" className="h-4 w-4 rotate-180" />{t("pdf")}</button>
+            <button type="button" className={btn} onClick={() => printReport(o.title || kicker, cleanReport(o.body!), kicker, new Date(o.ready_at ?? o.created_at).toLocaleDateString(locale))}><Icon name="journal" className="h-4 w-4" />{t("print")}</button>
+            <button type="button" className={btn} onClick={() => downloadText(`${o.title ?? kicker}\n\n${cleanReport(o.body!)}`, `house-of-venus-${o.number}`)}><Icon name="journal" className="h-4 w-4" />TXT</button>
             <button type="button" className={btn} onClick={async () => { await navigator.clipboard.writeText(`${o.title}\n\n${o.body}`); setCopied(true); window.setTimeout(() => setCopied(false), 1800); }}><Icon name="check" className="h-4 w-4" />{copied ? t("copied") : t("copy")}</button>
             {typeof navigator !== "undefined" && "share" in navigator && <button type="button" className={btn} onClick={() => void navigator.share({ title: o.title ?? "", text: o.body!.slice(0, 600) }).catch(() => {})}><Icon name="social" className="h-4 w-4" />{t("share")}</button>}
           </div>

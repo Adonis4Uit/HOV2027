@@ -4,6 +4,9 @@
  * base reading, paid in Venus Point on the server (edge function `hov-deep`), saved in the profile
  * (`app_deep_readings`) and printable as PDF. DeepReading = the button + the text; DeepShelf = the saved ones (profile).
  */
+import { useFeature } from "@/components/ui/SiteUi";
+import { cleanReport } from "@/lib/gen-text";
+import { downloadPdf } from "@/lib/pdf/download";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -23,7 +26,7 @@ type Saved = { id: string; kind: DeepKind; subject: string; title: string; body:
 function Body({ text }: { text: string }) {
   return (
     <div className="space-y-3 text-[15px] leading-relaxed text-[color:var(--app-ink)]/85">
-      {text.split(/\n{2,}|\n(?=## )/).map((p, i) => {
+      {cleanReport(text).split(/\n{2,}|\n(?=## )/).map((p, i) => {
         const s = p.trim();
         if (!s) return null;
         if (s.startsWith("## ")) return <h3 key={i} className="pt-3 font-display text-xl text-[color:var(--app-ink)]">{s.slice(3)}</h3>;
@@ -34,16 +37,21 @@ function Body({ text }: { text: string }) {
 }
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-/** Opens a clean printable page: the phone or the browser saves it as PDF. */
+/** The reading as a real PDF (house engine, the same as the legal documents); a printable page if it fails. */
 export function printDeep(title: string, body: string, kicker: string) {
+  const text = cleanReport(body);
+  void downloadPdf({ title, kicker: `House of Venus · ${kicker}`, subtitle: new Date().toLocaleDateString(), body: text, footer: "House of Venus · houseofvenus.pl", file: `house-of-venus-${title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 50)}` }).catch(() => printPage(title, text, kicker));
+}
+function printPage(title: string, body: string, kicker: string) {
   const w = window.open("", "_blank");
   if (!w) return;
-  const html = body.split(/\n{2,}|\n(?=## )/).map((p) => { const s = p.trim(); return !s ? "" : s.startsWith("## ") ? `<h2>${esc(s.slice(3))}</h2>` : `<p>${esc(s.replace(/\*\*/g, ""))}</p>`; }).join("");
+  const html = body.split(/\n{2,}|\n(?=## )/).map((p) => { const s = p.trim(); return !s ? "" : s.startsWith("## ") ? `<h2>${esc(s.slice(3))}</h2>` : `<p>${esc(s)}</p>`; }).join("");
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:16px/1.6 Georgia,serif;color:#1c1424;max-width:40rem;margin:2.5rem auto;padding:0 1.5rem}h1{font-size:2rem;line-height:1.1;margin:.2rem 0 1.5rem}h2{font-size:1.25rem;margin:1.6rem 0 .4rem}small{letter-spacing:.25em;text-transform:uppercase;color:#8A6A33;font:11px sans-serif}footer{margin-top:3rem;font:11px sans-serif;color:#8A6A33}</style></head><body><small>${esc(kicker)}</small><h1>${esc(title)}</h1>${html}<footer>House of Venus · houseofvenus.pl</footer><script>setTimeout(function(){print()},400)</script></body></html>`);
   w.document.close();
 }
 
 export function DeepReading({ kind, subject, data, className }: { kind: DeepKind; subject?: string; data: Record<string, unknown>; className?: string }) {
+  const aiOn = useFeature("ai");
   const t = useTranslations("HovApp.deep");
   const locale = useLocale();
   const path = usePathname() ?? "/hovapp";
@@ -76,6 +84,7 @@ export function DeepReading({ kind, subject, data, className }: { kind: DeepKind
     setBusy(false);
   };
   const kicker = t(`kind.${kind}`);
+  if (!aiOn) return null;
   return (
     <section className={cn("rounded-3xl border border-[color:var(--app-gold)]/45 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.4),rgb(var(--app-deep)/.75))] p-5 sm:p-6", className)} data-deep={kind}>
       <p className="text-[10px] tracking-[0.28em] text-[color:var(--app-gold)] uppercase">{t("kicker")} · {kicker}</p>

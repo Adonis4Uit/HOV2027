@@ -8,7 +8,9 @@
 // `vision_calls` (kind "deep:<kind>"), like the other AI calls of the house. Text models: site_settings `ai`.models.write.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { chat, costOf, route, type Sub } from "./providers.ts";
+import { billingOf, chat, costOf, route, type Sub } from "./providers.ts";
+import { modelChain, normalizePolicy, styleRules } from "../../../apps/web/src/lib/gen-policy.ts";
+import { cleanReport, langCheck, type GenLang } from "../../../apps/web/src/lib/gen-text.ts";
 
 const URL = Deno.env.get("SUPABASE_URL")!;
 const db = createClient(URL, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
@@ -75,14 +77,23 @@ Deno.serve(async (req) => {
   const prompt = `Write the deep reading of ${WHAT[kind]}.\n${subject ? `Subject: ${subject}\n` : ""}Member: ${JSON.stringify({ name: prof?.display_name ?? null, born: prof?.birth_date ?? null, sun: prof?.sun_sign ?? null, moon: prof?.moon_sign ?? null, venus: prof?.venus_sign ?? null })}\nData of the reading: ${data}`;
 
   const off = Array.isArray(cfg.off) ? cfg.off.map(String) : [];
-  const chain = (Array.isArray(cfg.models?.write) && cfg.models!.write.length ? cfg.models!.write : WRITE).filter((m) => !off.includes(route(m).p));
   const subs = Array.isArray(cfg.subs) ? cfg.subs : [];
+  // The house writing rules (Admin › AI › Generators › AI rules): models, style, language, cleaning.
+  const { data: gs } = await db.from("site_settings").select("value").eq("key", "ai_gen").maybeSingle();
+  const pol = normalizePolicy((gs?.value as { policy?: unknown } | null)?.policy ?? {});
+  const house = Array.isArray(cfg.models?.write) ? cfg.models!.write : [];
+  const all = [...new Set([...pol.models, ...house, ...WRITE])];
+  const bill = new Map(await Promise.all(all.map(async (m) => [m, await billingOf(m, subs).catch(() => "paid")] as const)));
+  const chain = modelChain(pol, { product: [], house, fallback: WRITE }, (m) => bill.get(m) !== "paid", off);
+  const sys2 = system + "\n" + styleRules(pol, LANG[lang] ?? "Polish");
   for (const model of chain) {
     const t0 = Date.now();
     try {
-      const r = await chat(model, { messages: [{ role: "system", content: system }, { role: "user", content: prompt }], temperature: 0.75, max_tokens: 3200 }, 80);
-      const text = r.text.replace(/\r/g, "").replace(/^```[a-z]*\n?|```$/g, "").trim();
+      const r = await chat(model, { messages: [{ role: "system", content: sys2 }, { role: "user", content: prompt }], temperature: 0.75, max_tokens: 3200 }, 80);
+      const text = pol.clean ? cleanReport(r.text) : r.text.replace(/\r/g, "").replace(/^```[a-z]*\n?|```$/g, "").trim();
       if (text.length < 400) throw new Error("short");
+      // A text in another language (or titles in one, text in another) goes to the next model; the last one is kept.
+      if (pol.langCheck && model !== chain[chain.length - 1] && !langCheck(text, lang as GenLang).ok) throw new Error("language");
       const c = await costOf(model, r.tin, r.tout, r.cost, subs).catch(() => null);
       await db.from("vision_calls").insert({ who: `u:${uid}`, user_id: uid, kind: `deep:${kind}`, model, ok: true, ms: Date.now() - t0, tokens_in: r.tin, tokens_out: r.tout, provider: route(model).p, real_model: r.real, billing: c?.billing ?? null, cost_usd: c?.real ?? null, est_usd: c?.est ?? null }).then(() => {}, () => {});
       const first = text.split("\n").find((l) => l.trim() && !l.startsWith("## ")) ?? "";

@@ -9,7 +9,7 @@ export type SiteUi = { zodiacStyle: ZodiacStyle; sections: Sections | null; mobi
 const Ctx = createContext<SiteUi>({ zodiacStyle: "line", sections: null, mobileNav: "choice" });
 export const useSiteUi = () => useContext(Ctx);
 /** Is an extra feature switched on? (defaults when the context has none). */
-export const useFeature = (k: FeatureKey) => (useContext(Ctx).features ?? FEATURES_DEFAULT)[k];
+export const useFeature = (k: FeatureKey | "ai" | "aiReports") => (useContext(Ctx).features ?? FEATURES_DEFAULT)[k] !== false;
 
 export function SiteUiProvider({ value, children }: { value: SiteUi; children: React.ReactNode }) {
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

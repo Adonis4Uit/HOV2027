@@ -7241,7 +7241,7 @@
     "writing": "We are writing your report. It usually takes 1–3 minutes; you can leave this page: it will be saved in your account and sent by e-mail.",
     "failed": "The writing did not work. Try again: your payment is kept.",
     "retry": "Try again",
-    "print": "Save as PDF",
+    "print": "Print",
     "copy": "Copy the text",
     "copied": "Copied",
     "share": "Share",
@@ -7269,7 +7269,8 @@
       "c": "You keep it",
       "cb": "The report stays in your account and comes by e-mail, ready for PDF."
     },
-    "notFound": "I can't see this report. Check that you are signed in with the same account, or try again."
+    "notFound": "I can't see this report. Check that you are signed in with the same account, or try again.",
+    "pdf": "Download PDF"
   },
   "Energy": {
     "metaTitle": "Energy {n} in the Destiny Matrix: meaning",

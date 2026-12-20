@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { ScrollHintsCore } from "@/components/layout/ScrollHints";
+import { AdminAiHelper } from "@/components/admin/AdminAiHelper";
 import { redirect } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
 import { ACCESS } from "@/lib/admin-i18n";
@@ -20,10 +21,14 @@ export default async function AdminLayout({ children, params }: { children: Reac
   const preferred = ["pl", "en", "it"].includes(profile?.locale) ? profile!.locale : "en";
   if (preferred !== locale) return redirect({ href: "/admin", locale: preferred });
   const sections = (Object.keys(ACCESS) as (keyof typeof ACCESS)[]).filter((s) => role === "admin" || (ACCESS[s] as string[]).includes(role));
+  const st = await getSettings();
+  // The AI helper exists only with the AI total, the AI in the dashboard and its own switch on.
+  const aiHelp = st.ai.on !== false && st.ai.adminSite !== false && st.features.aiHelper !== false;
   return (
-    <AdminShell notices={(await getSettings()).notices} sections={sections} d={{ nav: d.nav, roles: d.roles, brand: d.brand, backToSite: d.backToSite }} lang={lang} user={{ name: profile?.full_name ?? user.email ?? "", role: (profile as { super?: boolean } | null)?.super ? "super" : role }}>
+    <AdminShell notices={st.notices} sections={sections} d={{ nav: d.nav, roles: d.roles, brand: d.brand, backToSite: d.backToSite }} lang={lang} user={{ name: profile?.full_name ?? user.email ?? "", role: (profile as { super?: boolean } | null)?.super ? "super" : role }}>
       {children}
       <ScrollHintsCore peek={false} />
+      {aiHelp && <AdminAiHelper />}
     </AdminShell>
   );
 }
