@@ -2,7 +2,7 @@ import { MENU_GROUPS_DEFAULT, normalizeMenuGroups, type MenuGroups } from "./men
 import { LEGAL_DEFAULT, normalizeLegal, type LegalSettings } from "./legal";
 import { normalizePageVideos, type PageVideos } from "./page-videos";
 import { HEADER_DEFAULT, normalizeHeader, type HeaderStyle } from "./header-style";
-import { HERO_KEYS, type HeroVideoKey } from "./hero-videos";
+import { HERO_KEYS, VIDEO_PICKS, type HeroVideoKey, type VideoPick } from "./hero-videos";
 import { normalizeUserMenu, USER_MENU_DEFAULT, type UserMenu } from "./user-menu";
 import { NOTICE_DEFAULT, normalizeNotices, type NoticeConfig } from "@/lib/notices";
 import { normalizeTheme, THEME_DEFAULT, type SiteTheme } from "@/lib/site-themes";
@@ -111,6 +111,8 @@ export type SiteSettings = {
   navExtra: NavItem[];
   footer: FooterCol[];
   heroVideo: HeroVideoKey;
+  /** Video set: custom (choices one by one) or a style for the whole site (site_settings.video_set). */
+  videoSet: VideoPick;
   pageVideos: PageVideos;
   /** Phone menu groups: open or closed at first (Admin › Menus › Top menu). */
   menuGroups: MenuGroups;
@@ -177,6 +179,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   navExtra: NAV_EXTRA_DEFAULT,
   footer: FOOTER_DEFAULT,
   heroVideo: "still",
+  videoSet: "custom",
   pageVideos: {},
   menuGroups: MENU_GROUPS_DEFAULT,
   appBrand: APP_BRAND_DEFAULT,
@@ -230,6 +233,7 @@ export async function getSettings(): Promise<SiteSettings> {
       navExtra: Array.isArray(m.nav_extra) && m.nav_extra.length ? (m.nav_extra as NavItem[]) : NAV_EXTRA_DEFAULT,
       footer: Array.isArray(m.footer) && m.footer.length ? (m.footer as FooterCol[]) : FOOTER_DEFAULT,
       heroVideo: HERO_KEYS.find((x) => x === m.hero_video) ?? "still",
+      videoSet: VIDEO_PICKS.find((x) => x === m.video_set) ?? "custom",
       pageVideos: normalizePageVideos(m.page_videos),
       menuGroups: normalizeMenuGroups(m.menu_groups),
       features: normalizeFeatures(m.features),

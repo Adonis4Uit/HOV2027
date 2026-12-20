@@ -3,7 +3,7 @@
  * Every page starts as it is today ("default": photo only); a video can be chosen per page and reset
  * with one tap. Client-safe: no server imports.
  */
-import { HERO_VIDEOS, pickHeroVideo, type HeroVideoKey } from "./hero-videos";
+import { HERO_VIDEOS, pickHeroVideo, videoForPlace, type HeroVideoKey, type VideoPick } from "./hero-videos";
 
 export type PageVideoPage =
   | "venus" | "astrology" | "calculator" | "shop" | "matrix" | "numerology" | "tarot" | "readings" | "journal" | "drops"
@@ -58,10 +58,11 @@ export function normalizePageVideos(v: unknown): PageVideos {
 }
 
 /** The loop to play behind a page header, or null when the page keeps its photo (the default). */
-export function pageVideoOf(all: PageVideos | undefined, page: PageVideoPage): { src: string; poster: string | null; focus: string; opacity: number } | null {
+export function pageVideoOf(all: PageVideos | undefined, page: PageVideoPage, pick?: VideoPick): { src: string; poster: string | null; focus: string; opacity: number } | null {
   const s = all?.[page];
   if (!s || s.v === "default") return null;
-  const hv = pickHeroVideo(s.v);
+  // The video set (Admin › Site editor) swaps the loop for one of the same style; pages without a video stay photo-only.
+  const hv = pickHeroVideo(s.v === "random" ? s.v : videoForPlace(pick, s.v, page));
   if (!hv.src) return null;
   return { src: hv.src, poster: hv.poster, focus: hv.focus, opacity: s.o / 100 };
 }

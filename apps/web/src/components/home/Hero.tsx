@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { venusNow } from "@/lib/transit";
 import { getSettings } from "@/lib/settings";
 import { getSiteImages } from "@/lib/site-media";
-import { pickHeroVideo } from "@/lib/hero-videos";
+import { pickHeroVideo, videoForPlace } from "@/lib/hero-videos";
 import { HeroInteractive } from "./HeroInteractive";
 
 export async function Hero() {
@@ -13,10 +13,12 @@ export async function Hero() {
   const sIn = await getTranslations("SignsIn");
   const d = await getTranslations("SignDNA");
   const v = venusNow();
-  const [img, { heroVideo }] = await Promise.all([getSiteImages(), getSettings()]);
-  const hv = pickHeroVideo(heroVideo);
-  // A photo the owner uploaded always wins; the new loops bring their own first frame.
-  const own = typeof img.hero === "string";
+  const [img, { heroVideo, videoSet }] = await Promise.all([getSiteImages(), getSettings()]);
+  const setOn = videoSet !== "custom";
+  const hv = pickHeroVideo(setOn && heroVideo !== "random" ? videoForPlace(videoSet, heroVideo, "home") : heroVideo);
+  // A photo the owner uploaded always wins (custom videos); with a video set chosen, the set's loop plays.
+  // The new loops bring their own first frame.
+  const own = !setOn && typeof img.hero === "string";
   const video = own || !hv.src ? undefined : hv.src;
   const src = !own && hv.poster ? hv.poster : img.hero;
   const labels = Object.fromEntries(SIGNS.map((k) => [k, s(k)])) as Record<Sign, string>;

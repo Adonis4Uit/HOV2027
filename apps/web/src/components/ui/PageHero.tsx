@@ -39,7 +39,7 @@ export async function PageHero({
 }) {
   const center = align === "center";
   const st = await getSettings();
-  const video = page ? pageVideoOf(st.pageVideos, page) : null;
+  const video = page ? pageVideoOf(st.pageVideos, page, st.videoSet) : null;
   const back = st.features.heroBack !== false;
   return (
     <header className={cn("relative isolate overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]", className)}>
@@ -78,7 +78,8 @@ export const heroBtnGhost = "inline-flex h-12 items-center gap-3 border border-[
 
 /** The video layer alone, for pages that draw their own header (Venus, Astrology…). Renders nothing by default. */
 export async function PageVideoLayer({ page }: { page: PageVideoPage }) {
-  const video = pageVideoOf((await getSettings()).pageVideos, page);
+  const st2 = await getSettings();
+  const video = pageVideoOf(st2.pageVideos, page, st2.videoSet);
   return video ? <PageVideo src={video.src} focus={video.focus} opacity={video.opacity} /> : null;
 }
 

@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { useRef, useState, useTransition } from "react";
-import { HERO_VIDEOS } from "@/lib/hero-videos";
+import { HERO_VIDEOS, VIDEO_PICKS, type VideoPick } from "@/lib/hero-videos";
 import { DevicePreview } from "./DevicePreview";
 import { TextsEditor, type TextEntry } from "./TextsEditor";
 import type { AuthPages } from "@/lib/auth-pages-type";
@@ -22,6 +22,12 @@ const LANGS: L[] = ["pl", "en", "it"];
 type Defaults = { nav: Record<string, Record<L, string>>; footer: Record<string, Record<L, string>> };
 type Tab = "nav" | "footer" | "pay" | "hero" | "auth" | "more";
 /** «Login and account» tab: texts in the three languages. */
+/** «Video set» texts. */
+const VS = {
+  it: { title: "Set dei video", lead: "Come per le immagini: scegli lo stile dei video di tutto il sito (home e pagine che hanno un video). «Su misura» = le scelte fatte una per una qui sotto.", custom: "Su misura", d1: "Moderno", d2: "Classico", d3: "Classico moderno", mix: "Mix", mixH: "uno stile per ogni pagina" },
+  en: { title: "Video set", lead: "As for pictures: pick the style of the videos of the whole site (home and the pages that have a video). «Custom» = the choices made one by one below.", custom: "Custom", d1: "Modern", d2: "Classic", d3: "Modern classic", mix: "Mix", mixH: "a style per page" },
+  pl: { title: "Zestaw wideo", lead: "Jak przy obrazach: wybierz styl wideo całej strony (strona główna i strony z wideo). «Własny» = wybory zrobione pojedynczo poniżej.", custom: "Własny", d1: "Nowoczesny", d2: "Klasyczny", d3: "Nowoczesna klasyka", mix: "Mix", mixH: "styl dla każdej strony" },
+};
 const AT = {
   it: { tab: "Accesso e account", lead: "Le pagine di accesso, registrazione e password (sito e HOV APP): cosa si vede e i testi. Ogni interruttore si salva da solo.", pic: "Immagine accanto al modulo (computer)", band: "Fascia con l'immagine sopra il modulo (telefono)", kicker: "Riga piccola sopra il titolo", lead2: "Frase sotto il titolo", texts: "Testi delle pagine", img: "Cambia l'immagine (Immagini › Copertine delle pagine › auth)", oauth: "Accesso con Google, Facebook, Apple (HOV APP › Accesso)", all: "Tutti i testi del sito" },
   en: { tab: "Login and account", lead: "The sign-in, sign-up and password pages (site and HOV APP): what shows and the texts. Every switch saves by itself.", pic: "Picture beside the form (computer)", band: "Picture band above the form (phone)", kicker: "Small line above the title", lead2: "Sentence under the title", texts: "Texts of the pages", img: "Change the picture (Images › Page covers › auth)", oauth: "Sign-in with Google, Facebook, Apple (HOV APP › Sign-in)", all: "All the site's texts" },
@@ -47,13 +53,15 @@ export function SiteEditor({
 }: {
   d: AdminDict;
   locale: string;
-  initial: { nav: NavItem[]; navExtra: NavItem[]; footer: FooterCol[]; payments: PaymentMethod[]; heroVideo: string; pageVideos?: PageVideos; authPages?: AuthPages; authTexts?: TextEntry[] };
+  initial: { nav: NavItem[]; navExtra: NavItem[]; footer: FooterCol[]; payments: PaymentMethod[]; heroVideo: string; videoSet?: VideoPick; pageVideos?: PageVideos; authPages?: AuthPages; authTexts?: TextEntry[] };
   defaults: Defaults;
   /** Show a single tab without the tab bar (Admin › Menus). */
   only?: Tab;
 }) {
   const t = d.siteEd;
   const at = AT[(locale in AT ? locale : "en") as keyof typeof AT];
+  const vs = VS[(locale in VS ? locale : "en") as keyof typeof VS];
+  const [vset, setVset] = useState<VideoPick>(initial.videoSet ?? "custom");
   const [ap, setAp] = useState<AuthPages | undefined>(initial.authPages);
   const apSet = (k: keyof AuthPages) => { if (!ap) return; const v = { ...ap, [k]: !ap[k] }; setAp(v); save("auth_pages", v); };
   const [tab, setTab] = useState<Tab>(only ?? "nav");
@@ -88,6 +96,18 @@ export function SiteEditor({
         {tab === "footer" && <FooterEditor cols={initial.footer} defaults={defaults.footer} d={d} pending={pending} onSave={(v) => save("footer", v)} />}
         {tab === "pay" && <PaymentsEditor methods={initial.payments} d={d} pending={pending} onSave={(v) => save("payment_methods", v)} />}
         {tab === "hero" && (
+          <Card title={vs.title}>
+            <p className="text-sm text-black/60 dark:text-white/60">{vs.lead}</p>
+            <div className="mt-3 grid grid-cols-2 gap-1 rounded-2xl border border-black/10 p-1 sm:grid-cols-5 dark:border-white/15">
+              {VIDEO_PICKS.map((k) => (
+                <button key={k} type="button" disabled={pending} onClick={() => { setVset(k); save("video_set", k); }} className={cn("min-w-0 truncate rounded-xl px-3 py-2 text-sm transition", vset === k ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/65 hover:bg-black/5 dark:text-white/65")} title={k === "mix" ? vs.mixH : undefined}>
+                  {vs[k]}
+                </button>
+              ))}
+            </div>
+          </Card>
+        )}
+        {tab === "hero" && (
           <Card title={t.tabHero}>
             <div className="grid gap-4 sm:grid-cols-3 xl:grid-cols-4">
               {HERO_VIDEOS.map((v) => (
@@ -100,6 +120,7 @@ export function SiteEditor({
                     ) : (
                       <img src="/media/hero/hero-trench-eclipse.jpg" alt="" className="h-full w-full object-cover" />
                     )}
+                    {v.src && <span className="absolute top-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] text-white">{vs[v.set ?? "d2"]}</span>}
                     {initial.heroVideo === v.key && <span className="absolute top-2 right-2 rounded-full bg-[#B08D57] px-2 py-0.5 text-[10px] tracking-[0.15em] text-black uppercase">✓</span>}
                   </span>
                   <span className="block p-3 text-sm">{v.label[(locale as "pl" | "en" | "it")] ?? v.label.en}</span>

@@ -23,7 +23,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ loc
     <CalculatorExperience
       portraits={(await getSiteImages()).portraits}
       cover={(await getSiteImages()).pages.calculator}
-      video={pageVideoOf((await getSettings()).pageVideos, "calculator")}
+      video={pageVideoOf((await getSettings()).pageVideos, "calculator", (await getSettings()).videoSet)}
       initial={{ date: "", time: "", cityId: null, name: "" }}
       initialCity={null}
     />

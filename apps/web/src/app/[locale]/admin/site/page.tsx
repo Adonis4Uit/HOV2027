@@ -48,7 +48,7 @@ export default async function AdminSite({ params }: { params: Promise<{ locale: 
   return (
     <>
       <PageHead title={d.siteEd.title} lead={d.siteEd.lead} />
-      <SiteEditor d={d} locale={locale} defaults={{ nav, footer }} initial={{ nav: s.nav, navExtra: s.navExtra, footer: s.footer, payments: s.paymentMethods, heroVideo: s.heroVideo, pageVideos: s.pageVideos, authPages: await getAuthPages(), authTexts }} />
+      <SiteEditor d={d} locale={locale} defaults={{ nav, footer }} initial={{ nav: s.nav, navExtra: s.navExtra, footer: s.footer, payments: s.paymentMethods, heroVideo: s.heroVideo, videoSet: s.videoSet, pageVideos: s.pageVideos, authPages: await getAuthPages(), authTexts }} />
     </>
   );
 }

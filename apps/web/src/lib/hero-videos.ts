@@ -2,7 +2,13 @@ import { SITE_URL } from "./site-url";
 /** Video loops for the home hero (Admin › Site editor › Hero video). Client-safe: no server imports. */
 const GEN = `${SITE_URL}/gen/hero-video`;
 
-export type HeroVideoKey = "still" | "halo" | "moon" | "atelier" | "garnet" | "salon" | "garden" | "random" | "none";
+export type HeroVideoKey = "still" | "halo" | "moon" | "atelier" | "garnet" | "salon" | "garden" | "m_home" | "n_home" | "random" | "none";
+/** Picture-set style of a loop: d1 = modern (bright), d2 = classic (the first, darker loops), d3 = modern classic. */
+export type VideoSet = "d1" | "d2" | "d3";
+/** Admin › Site editor › Hero video › «Video set»: custom = the choices made one by one (as before); a set = every place
+ * plays that style; mix = a style per place (always the same for a place). */
+export type VideoPick = "custom" | VideoSet | "mix";
+export const VIDEO_PICKS: VideoPick[] = ["custom", "d1", "d2", "d3", "mix"];
 export type HeroVideo = {
   key: HeroVideoKey;
   /** Empty for "photo only". */
@@ -12,6 +18,8 @@ export type HeroVideo = {
   label: { pl: string; en: string; it: string };
   /** Where the subject sits in the frame (object-position). */
   focus: string;
+  /** Style set of the loop (default d2, the classic ones). */
+  set?: VideoSet;
 };
 
 export const HERO_VIDEOS: HeroVideo[] = [
@@ -22,11 +30,32 @@ export const HERO_VIDEOS: HeroVideo[] = [
   { key: "garnet", src: `${GEN}/garnet.mp4`, poster: `${GEN}/garnet.webp`, focus: "50% 40%", label: { pl: "Granaty na mapie nieba", en: "Garnets on a star chart", it: "Granati su una carta del cielo" } },
   { key: "salon", src: `${GEN}/salon.mp4`, poster: `${GEN}/salon.webp`, focus: "40% 25%", label: { pl: "Salon luster i perły", en: "Mirror salon and pearls", it: "Salotto di specchi e perle" } },
   { key: "garden", src: `${GEN}/garden.mp4`, poster: `${GEN}/garden.webp`, focus: "60% 25%", label: { pl: "Szmaragdowy płaszcz wśród planet", en: "Emerald coat among the planets", it: "Cappotto smeraldo tra i pianeti" } },
+  { key: "m_home", set: "d1", src: `${GEN}/m-home.mp4`, poster: `${GEN}/m-home.jpg`, focus: "35% 30%", label: { pl: "Nowoczesna: płaszcz w słońcu", en: "Modern: cream coat in the sun", it: "Moderno: cappotto chiaro al sole" } },
+  { key: "n_home", set: "d3", src: `${GEN}/n-home.mp4`, poster: `${GEN}/n-home.jpg`, focus: "30% 25%", label: { pl: "Nowoczesna klasyka: złota aureola", en: "Modern classic: golden halo", it: "Classico moderno: aureola dorata" } },
   { key: "random", src: "", poster: null, focus: "50% 25%", label: { pl: "Za każdym razem inne (losowo)", en: "A different one each visit (shuffle)", it: "Ogni visita uno diverso (a caso)" } },
   { key: "none", src: "", poster: null, focus: "62% 18%", label: { pl: "Tylko zdjęcie, bez wideo", en: "Photo only, no video", it: "Solo foto, senza video" } },
 ];
 
 export const HERO_KEYS = HERO_VIDEOS.map((v) => v.key);
+export const setOfVideo = (v: HeroVideo): VideoSet => v.set ?? "d2";
+/** The loops of a style set. */
+export const videosOfSet = (set: VideoSet) => HERO_VIDEOS.filter((v) => v.src && setOfVideo(v) === set);
+const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+
+/**
+ * The loop of a place («home» or a page key) under the chosen video set. `chosen` = the one picked for that place by hand.
+ * A set keeps the hand-picked loop when it already belongs to that set, otherwise takes one of the set (stable per place).
+ */
+export function videoForPlace(pick: VideoPick | undefined, chosen: HeroVideoKey, place: string): HeroVideoKey {
+  if (!pick || pick === "custom" || chosen === "none") return chosen;
+  const set: VideoSet = pick === "mix" ? (["d1", "d2", "d3"] as const)[hash(place) % 3]! : pick;
+  const cur = HERO_VIDEOS.find((v) => v.key === chosen);
+  if (cur?.src && setOfVideo(cur) === set) return chosen;
+  const pool = videosOfSet(set);
+  if (!pool.length) return chosen;
+  if (place === "home" && set === "d2") return "still";
+  return pool[hash(place) % pool.length]!.key;
+}
 export const heroVideoOf = (k: string | undefined) => HERO_VIDEOS.find((v) => v.key === k) ?? HERO_VIDEOS[0]!;
 
 /** "random" picks one of the loops (not the photo-only choice) for this visit. */
