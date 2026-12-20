@@ -7566,5 +7566,64 @@
     },
     "homeTitle": "Explore the app",
     "homeLead": "Tools you may not have found yet."
+  },
+  "CelticCross": {
+    "kicker": "The ten-card spread",
+    "title": "The Celtic cross",
+    "lead": "The great classic spread, read the house way: ten arcana on who you are now, what holds you back and where your image is heading. Tap a card to read it.",
+    "ph": "Your question (optional)",
+    "lay": "Lay the cross",
+    "again": "New spread",
+    "reversed": "reversed",
+    "prev": "Previous",
+    "next": "Next",
+    "diary": "Your tarot diary",
+    "diaryNote": "Your last 30 spreads stay only in this browser. Open, download as PDF or delete them.",
+    "noQ": "No question",
+    "del": "Delete",
+    "clear": "Clear the diary",
+    "disclaimer": "Tarot here is inspiration and play with style, not a prediction or advice.",
+    "pos": [
+      {
+        "name": "The heart",
+        "hint": "Where you are now, with your style and with yourself."
+      },
+      {
+        "name": "The challenge",
+        "hint": "The crossing card: what holds you back or tests you."
+      },
+      {
+        "name": "The roots",
+        "hint": "The base: where this situation comes from."
+      },
+      {
+        "name": "The past",
+        "hint": "What is ending and can be let go."
+      },
+      {
+        "name": "The crown",
+        "hint": "The aim: the image you are reaching for."
+      },
+      {
+        "name": "The next step",
+        "hint": "What comes in the next weeks."
+      },
+      {
+        "name": "You",
+        "hint": "How you present yourself and how you see yourself."
+      },
+      {
+        "name": "The others",
+        "hint": "Your surroundings: how they see you and what they ask of you."
+      },
+      {
+        "name": "Hopes and fears",
+        "hint": "What you wish for and what you fear, often the same thing."
+      },
+      {
+        "name": "Where it leads",
+        "hint": "The outcome if you keep to the present path."
+      }
+    ]
   }
 }

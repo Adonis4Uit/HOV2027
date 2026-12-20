@@ -11,12 +11,13 @@ import { getSession } from "@/lib/supabase/server";
 import { pickLang } from "@/lib/tarot";
 import type { Sign } from "@hov/astro/zodiac";
 import { YourDay } from "@/components/account/YourDay";
+import { MarkdownPdfButton } from "@/components/ui/MarkdownPdfButton";
 
 export default async function AccountOverview({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const { portraits } = await getSiteImages();
-  const { arcanum } = await getOracleHelpers();
+  const { arcanum, meaning } = await getOracleHelpers();
   const { supabase, user, profile } = await getSession();
   if (!user) return null;
   const t = await getTranslations("Account");
@@ -36,6 +37,19 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
   const money = (n: number, c: string) => fmt.number(Number(n), { style: "currency", currency: c, maximumFractionDigits: 0 });
 
   const staff = profile?.role && profile.role !== "customer";
+  // «My profile as PDF»: the sky, the numbers and the matrix in one document (idea 50).
+  const tst = await getTranslations("Style");
+  const tm = await getTranslations("Matrix.points");
+  const profilePdf = birth && venus ? [
+    `## ${t("overview.astro")}`,
+    (["sun", "moon", "venus", "ascendant"] as const).map((k) => { const s = profile?.[`${k}_sign`] as Sign | null; return s ? `- **${t(`planets.${k}`)}: ${ts(s)}** — ${tst(`${s}.archetype`)}. ${tst(`${s}.essence`)}` : ""; }).filter(Boolean).join("\n"),
+    `### ${tst(`${venus}.archetype`)}`,
+    `${tst(`${venus}.fabrics`)} · ${tst(`${venus}.signature`)}`,
+    nums ? `## ${({ pl: "Liczby", en: "Numbers", it: "Numeri" } as Record<string, string>)[locale] ?? "Numbers"}` : "",
+    nums ? [[t("overview.lifePath"), nums.lifePath] as const, [t("overview.personalYear"), nums.personalYear] as const].map(([l, n]) => { const m = meaning(n); return `- **${l}: ${n} · ${m.title[lang]}** — ${m.essence[lang]} ${m.style[lang]}`; }).join("\n") : "",
+    matrix ? `## ${({ pl: "Matryca przeznaczenia", en: "Destiny matrix", it: "Matrice del destino" } as Record<string, string>)[locale] ?? "Matrix"}` : "",
+    matrix ? (["core", "personality", "talent", "love", "money", "karmic"] as const).map((k) => { const a = arcanum(matrix[k]); return `### ${tm(`${k}.title`)} · ${a.numeral} ${a.title[lang]}\n\n${a.style[lang]}\n\n${a.keywords[lang].join(" · ")}`; }).join("\n\n") : "",
+  ].filter(Boolean).join("\n\n") : "";
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
       {staff && (
@@ -52,7 +66,7 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
       )}
       {birth && venus && <div className="xl:col-span-2"><YourDay venus={venus} birthDate={birth} /></div>}
       <div className="xl:col-span-2"><ReferralCard /></div>
-      <Panel title={t("overview.astro")} className="xl:col-span-2" action={<Link href="/account/profile" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{birth ? t("edit") : t("overview.setUp")}</Link>}>
+      <Panel title={t("overview.astro")} className="xl:col-span-2" action={<span className="flex items-center gap-4">{profilePdf && <MarkdownPdfButton label="PDF" title={profile?.full_name || t("overview.astro")} kicker={`House of Venus · ${t("overview.astro")}`} subtitle={fmt.dateTime(new Date(`${birth}T12:00:00Z`), { dateStyle: "long" })} body={profilePdf} lang={locale} file="house-of-venus-profile" />}<Link href="/account/profile" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{birth ? t("edit") : t("overview.setUp")}</Link></span>}>
         {birth && venus ? (
           <div className="grid grid-cols-1 gap-8 md:grid-cols-[180px_1fr_160px] md:items-center">
             <div className="relative aspect-[3/4] overflow-hidden bg-[#0C0B0D]">

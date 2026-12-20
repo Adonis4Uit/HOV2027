@@ -7566,5 +7566,64 @@
     },
     "homeTitle": "Odkrywaj aplikację",
     "homeLead": "Narzędzia, których może jeszcze nie znasz."
+  },
+  "CelticCross": {
+    "kicker": "Rozkład dziesięciu kart",
+    "title": "Krzyż celtycki",
+    "lead": "Najstarszy wielki rozkład, czytany w stylu domu: dziesięć arkanów o tym, kim jesteś teraz, co Cię blokuje i dokąd zmierza Twój wizerunek. Kliknij kartę, aby ją przeczytać.",
+    "ph": "Twoje pytanie (nie musisz go pisać)",
+    "lay": "Rozłóż krzyż",
+    "again": "Nowy rozkład",
+    "reversed": "odwrócona",
+    "prev": "Poprzednia",
+    "next": "Następna",
+    "diary": "Twój dziennik tarota",
+    "diaryNote": "Ostatnie 30 rozkładów zostaje tylko w tej przeglądarce. Możesz je otworzyć, pobrać w PDF albo usunąć.",
+    "noQ": "Bez pytania",
+    "del": "Usuń",
+    "clear": "Wyczyść dziennik",
+    "disclaimer": "Tarot to inspiracja i zabawa ze stylem, nie wróżba ani porada.",
+    "pos": [
+      {
+        "name": "Serce",
+        "hint": "Gdzie jesteś teraz, ze swoim stylem i ze sobą."
+      },
+      {
+        "name": "Wyzwanie",
+        "hint": "Karta, która krzyżuje: co Cię hamuje lub wystawia na próbę."
+      },
+      {
+        "name": "Korzenie",
+        "hint": "Podstawa: skąd bierze się ta sytuacja."
+      },
+      {
+        "name": "Przeszłość",
+        "hint": "To, co się kończy i co możesz puścić."
+      },
+      {
+        "name": "Korona",
+        "hint": "Cel: wizerunek, do którego dążysz."
+      },
+      {
+        "name": "Następny krok",
+        "hint": "Co przyjdzie w najbliższych tygodniach."
+      },
+      {
+        "name": "Ty",
+        "hint": "Jak się pokazujesz i jak siebie widzisz."
+      },
+      {
+        "name": "Inni",
+        "hint": "Otoczenie: jak Cię widzą i czego od Ciebie chcą."
+      },
+      {
+        "name": "Nadzieje i obawy",
+        "hint": "To, czego pragniesz i czego się boisz, często to samo."
+      },
+      {
+        "name": "Dokąd prowadzi",
+        "hint": "Wynik, jeśli pójdziesz obecną drogą."
+      }
+    ]
   }
 }

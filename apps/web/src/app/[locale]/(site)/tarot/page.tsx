@@ -9,6 +9,7 @@ import { signNames } from "@/lib/i18n-helpers";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { getSiteImages } from "@/lib/site-media";
 import { CardOfWeek, YesNo } from "@/components/tarot/TarotExtras";
+import { CelticCross } from "@/components/tarot/CelticCross";
 import { getUiMedia } from "@/lib/site-media";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -39,6 +40,9 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
       </section>
       <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-20">
         <CardOfWeek signs={signs} />
+      </section>
+      <section id="celtic-cross" className="mx-auto max-w-[1440px] scroll-mt-32 px-6 pt-20 md:pt-28">
+        <CelticCross />
       </section>
 
 

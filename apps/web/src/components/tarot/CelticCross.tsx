@@ -1,0 +1,141 @@
+"use client";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
+import { Icon } from "@/components/icons/Icon";
+import { ArcanumCard } from "@/components/matrix/ArcanumCard";
+import { useOracle } from "@/components/matrix/OracleProvider";
+import { cn } from "@/lib/cn";
+import { pickLang } from "@/lib/tarot";
+
+/** The classic ten-card Celtic cross with the 22 arcana, read for the wardrobe. Draws are kept in a diary (this browser). */
+const DIARY = "hov.tarot.diary";
+type Draw = { at: number; q: string; cards: { n: number; rev: boolean }[] };
+// Where each position sits: the cross (3×3) and the staff (column 4, from the bottom up).
+const SPOT: { col: number; row: number }[] = [
+  { col: 2, row: 2 }, { col: 2, row: 2 }, { col: 2, row: 3 }, { col: 1, row: 2 }, { col: 2, row: 1 }, { col: 3, row: 2 },
+  { col: 4, row: 4 }, { col: 4, row: 3 }, { col: 4, row: 2 }, { col: 4, row: 1 },
+];
+
+function deal(): Draw["cards"] {
+  const pool = Array.from({ length: 22 }, (_, i) => i + 1);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j]!, pool[i]!]; }
+  return pool.slice(0, 10).map((n) => ({ n, rev: Math.random() < 0.25 }));
+}
+
+export function CelticCross() {
+  const t = useTranslations("CelticCross");
+  const { arcanum } = useOracle();
+  const locale = useLocale();
+  const lang = pickLang(locale);
+  const [q, setQ] = useState("");
+  const [cur, setCur] = useState<Draw | null>(null);
+  const [shown, setShown] = useState(0);
+  const [sel, setSel] = useState(0);
+  const [diary, setDiary] = useState<Draw[]>([]);
+  const pos = t.raw("pos") as { name: string; hint: string }[];
+
+  useEffect(() => { try { setDiary(JSON.parse(localStorage.getItem(DIARY) ?? "[]")); } catch { /* storage blocked */ } }, []);
+  useEffect(() => {
+    if (!cur || shown >= 10) return;
+    const id = setTimeout(() => setShown((s) => s + 1), 220);
+    return () => clearTimeout(id);
+  }, [cur, shown]);
+
+  const save = (next: Draw[]) => { setDiary(next); try { localStorage.setItem(DIARY, JSON.stringify(next)); } catch { /* storage blocked */ } };
+  const lay = () => {
+    const d = { at: Date.now(), q: q.trim(), cards: deal() };
+    setCur(d); setShown(0); setSel(0);
+    save([d, ...diary].slice(0, 30));
+  };
+  const text = (c: { n: number; rev: boolean }) => { const a = arcanum(c.n); return c.rev ? a.shadow[lang] : a.style[lang]; };
+  const pdf = async (d: Draw) => {
+    const { downloadPdf } = await import("@/lib/pdf/download");
+    const body = [
+      d.q ? `> ${d.q}` : "",
+      ...d.cards.map((c, i) => { const a = arcanum(c.n); return `### ${i + 1}. ${pos[i]?.name ?? ""} — ${a.numeral} · ${a.title[lang]}${c.rev ? ` (${t("reversed")})` : ""}\n\n${pos[i]?.hint ?? ""}\n\n${text(c)}\n\n${a.keywords[lang].join(" · ")}`; }),
+      "---",
+      t("disclaimer"),
+    ].filter(Boolean).join("\n\n");
+    await downloadPdf({ title: t("title"), kicker: "House of Venus · Tarot", subtitle: new Date(d.at).toLocaleString(locale, { dateStyle: "long", timeStyle: "short" }), body, lang, footer: "House of Venus · houseofvenus.pl", file: `house-of-venus-celtic-cross-${new Date(d.at).toISOString().slice(0, 10)}` });
+  };
+
+  const c = cur?.cards[sel];
+  const a = c ? arcanum(c.n) : null;
+  return (
+    <div>
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-2xl">
+          <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>
+          <h2 className="mt-3 font-display text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[0.95]">{t("title")}</h2>
+          <p className="mt-4 text-[15px] leading-relaxed text-muted">{t("lead")}</p>
+        </div>
+      </div>
+      <form onSubmit={(e) => { e.preventDefault(); lay(); }} className="mt-8 flex max-w-2xl flex-col gap-3 sm:flex-row">
+        <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={160} placeholder={t("ph")} className="h-12 flex-1 border-b border-hairline bg-transparent text-[15px] placeholder:text-muted focus:border-gold focus:outline-none" />
+        <button type="submit" className="h-12 bg-ink px-7 text-[11px] tracking-[0.24em] text-bg uppercase transition hover:bg-plum">{cur ? t("again") : t("lay")}</button>
+      </form>
+
+      {cur && (
+        <div className="mt-12 grid items-start gap-10 lg:grid-cols-[minmax(0,560px)_1fr]">
+          <div className="grid grid-cols-4 grid-rows-4 gap-2 sm:gap-3" style={{ gridTemplateRows: "repeat(4, auto)" }}>
+            {cur.cards.map((x, i) => {
+              const s = SPOT[i]!;
+              const ar = arcanum(x.n);
+              return (
+                <button key={i} type="button" onClick={() => setSel(i)} aria-label={`${i + 1}. ${pos[i]?.name} · ${ar.title[lang]}`}
+                  className={cn("relative self-center justify-self-center transition-all duration-500", i < shown ? "opacity-100" : "translate-y-3 opacity-0", i === 1 ? "z-10 w-[62%] rotate-90" : "w-full", sel === i && "drop-shadow-[0_0_14px_rgba(201,164,106,0.55)]")}
+                  style={{ gridColumn: s.col, gridRow: s.row }}>
+                  <span className={cn("block", x.rev && "[&>div]:rotate-180")}><ArcanumCard a={ar} lang={lang} sizes="140px" /></span>
+                  <span className={cn("absolute -top-2 -left-2 flex h-6 w-6 items-center justify-center rounded-full font-mono text-[10px]", sel === i ? "bg-gold text-[#17151A]" : "bg-ink text-bg")}>{i + 1}</span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="lg:sticky lg:top-32">
+            {cur.q && <p className="mb-4 font-display text-xl italic">“{cur.q}”</p>}
+            {a && c && (
+              <div key={sel} className="animate-[hov-fade-in_.4s_both] border border-hairline p-6">
+                <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{sel + 1} · {pos[sel]?.name}</p>
+                <p className="mt-1 text-sm text-muted">{pos[sel]?.hint}</p>
+                <h3 className="mt-4 font-display text-3xl">{a.numeral} · {a.title[lang]}{c.rev && <span className="ml-2 text-base text-muted italic">({t("reversed")})</span>}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed">{text(c)}</p>
+                <p className="mt-3 text-xs tracking-[0.12em] text-muted uppercase">{a.keywords[lang].join(" · ")}</p>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  <button type="button" onClick={() => setSel((sel + 9) % 10)} className="inline-flex h-10 items-center gap-2 border border-hairline px-4 text-[11px] tracking-[0.2em] uppercase hover:border-gold"><Icon name="arrow" className="h-3.5 w-3.5 rotate-180" />{t("prev")}</button>
+                  <button type="button" onClick={() => setSel((sel + 1) % 10)} className="inline-flex h-10 items-center gap-2 border border-hairline px-4 text-[11px] tracking-[0.2em] uppercase hover:border-gold">{t("next")}<Icon name="arrow" className="h-3.5 w-3.5" /></button>
+                  <button type="button" onClick={() => void pdf(cur)} className="inline-flex h-10 items-center gap-2 border border-ink px-4 text-[11px] tracking-[0.2em] uppercase hover:bg-ink hover:text-bg"><Icon name="upload" className="h-3.5 w-3.5 rotate-180" />PDF</button>
+                </div>
+              </div>
+            )}
+            <p className="mt-4 text-xs leading-relaxed text-muted">{t("disclaimer")}</p>
+          </div>
+        </div>
+      )}
+
+      {diary.length > 0 && (
+        <details className="group mt-14 border-t border-hairline pt-6">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[11px] tracking-[0.24em] uppercase">
+            {t("diary")} · {diary.length}
+            <span aria-hidden className="text-gold transition-transform group-open:rotate-45">＋</span>
+          </summary>
+          <p className="mt-3 text-xs text-muted">{t("diaryNote")}</p>
+          <ul className="mt-4 divide-y divide-hairline">
+            {diary.map((d) => (
+              <li key={d.at} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
+                <button type="button" onClick={() => { setCur(d); setShown(10); setSel(0); }} className="min-w-0 flex-1 text-left hover:text-gold">
+                  <span className="font-mono text-xs text-muted">{new Date(d.at).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" })}</span>{" "}
+                  {d.q ? `“${d.q.slice(0, 60)}”` : t("noQ")} · <span className="text-muted">{arcanum(d.cards[0]!.n).title[lang]} / {arcanum(d.cards[9]!.n).title[lang]}</span>
+                </button>
+                <span className="flex gap-3">
+                  <button type="button" onClick={() => void pdf(d)} className="text-xs text-muted underline-offset-4 hover:text-ink hover:underline">PDF</button>
+                  <button type="button" onClick={() => save(diary.filter((x) => x.at !== d.at))} className="text-xs text-muted underline-offset-4 hover:text-ink hover:underline">{t("del")}</button>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <button type="button" onClick={() => save([])} className="mt-3 text-xs text-muted underline-offset-4 hover:text-ink hover:underline">{t("clear")}</button>
+        </details>
+      )}
+    </div>
+  );
+}

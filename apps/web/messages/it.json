@@ -7566,5 +7566,64 @@
     },
     "homeTitle": "Esplora l'app",
     "homeLead": "Strumenti che forse non hai ancora scoperto."
+  },
+  "CelticCross": {
+    "kicker": "La stesa di dieci carte",
+    "title": "La croce celtica",
+    "lead": "La grande stesa classica, letta alla maniera della casa: dieci arcani su chi sei ora, cosa ti frena e dove sta andando la tua immagine. Tocca una carta per leggerla.",
+    "ph": "La tua domanda (facoltativa)",
+    "lay": "Stendi la croce",
+    "again": "Nuova stesa",
+    "reversed": "rovesciata",
+    "prev": "Precedente",
+    "next": "Successiva",
+    "diary": "Il tuo diario dei tarocchi",
+    "diaryNote": "Le ultime 30 stese restano solo in questo browser. Puoi riaprirle, scaricarle in PDF o cancellarle.",
+    "noQ": "Senza domanda",
+    "del": "Elimina",
+    "clear": "Svuota il diario",
+    "disclaimer": "I tarocchi qui sono ispirazione e gioco con lo stile, non una previsione né un consiglio.",
+    "pos": [
+      {
+        "name": "Il cuore",
+        "hint": "Dove sei adesso, con il tuo stile e con te stessa."
+      },
+      {
+        "name": "La sfida",
+        "hint": "La carta che incrocia: cosa ti frena o ti mette alla prova."
+      },
+      {
+        "name": "Le radici",
+        "hint": "La base: da dove viene questa situazione."
+      },
+      {
+        "name": "Il passato",
+        "hint": "Ciò che sta finendo e puoi lasciare andare."
+      },
+      {
+        "name": "La corona",
+        "hint": "L’obiettivo: l’immagine a cui tendi."
+      },
+      {
+        "name": "Il prossimo passo",
+        "hint": "Cosa arriva nelle prossime settimane."
+      },
+      {
+        "name": "Tu",
+        "hint": "Come ti presenti e come ti vedi."
+      },
+      {
+        "name": "Gli altri",
+        "hint": "L’ambiente: come ti vedono e cosa ti chiedono."
+      },
+      {
+        "name": "Speranze e timori",
+        "hint": "Ciò che desideri e ciò che temi, spesso la stessa cosa."
+      },
+      {
+        "name": "Dove porta",
+        "hint": "Il risultato se segui la strada attuale."
+      }
+    ]
   }
 }
