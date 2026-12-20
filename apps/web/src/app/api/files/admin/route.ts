@@ -111,7 +111,7 @@ export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const op = String(body.op ?? "");
   const store = String(body.store ?? "server") as Store;
-  if (!["totals", "copy", "sign", "moved", "cleanup", "use", "usestate"].includes(op) && !STORES.includes(store)) return j({ ok: false, error: "store" }, 400);
+  if (!["totals", "copy", "sign", "moved", "cleanup", "use", "usestate", "where"].includes(op) && !STORES.includes(store)) return j({ ok: false, error: "store" }, 400);
   // The private vault folder: administrators who own the vault, with its password (asked again after 10 minutes).
   if ((store === "private" || op === "sign") && op !== "totals" && (me.role !== "admin" || !(await vaultOk(me.supabase, me.user.id, body.vaultPw)))) return j({ ok: false, error: "vault" }, 403);
 
@@ -219,6 +219,36 @@ export async function POST(req: Request) {
         if (srvSet.has(k) && supSet.has(k)) out[a].both++; else if (srvSet.has(k)) out[a].srv++; else out[a].sup++;
       }
       return j({ ok: true, areas: out });
+    }
+    if (op === "where") {
+      // Where a picture really is: its two possible copies (Supabase media and the site server), sizes, and what a
+      // /gen/... address serves now. For the info sheet of Admin › Images (and the duplicate check).
+      const raw = String(body.url ?? "");
+      const SUPA = `${SUPABASE_URL}/storage/v1/object/public/media/`;
+      let rel = "";
+      let kind: "supabase" | "server" | "gen" | "site" | "other" = "other";
+      const u = raw.replace(/^https?:\/\/(www\.)?houseofvenus\.pl/, "");
+      if (raw.startsWith(SUPA)) { kind = "supabase"; rel = decodeURIComponent(raw.slice(SUPA.length).split("?")[0] ?? ""); }
+      else if (u.startsWith("/files/media/")) { kind = "server"; rel = decodeURIComponent(u.slice("/files/media/".length).split("?")[0] ?? ""); }
+      else if (u.startsWith("/gen/")) { kind = "gen"; rel = `gen/${decodeURIComponent(u.slice(5).split("?")[0] ?? "")}`; }
+      else if (u.startsWith("/")) kind = "site";
+      rel = clean(rel);
+      const head = async (url: string) => { const r = await fetch(url, { method: "HEAD", cache: "no-store" }).catch(() => null); return r?.ok ? Number(r.headers.get("content-length") ?? 0) : -1; };
+      const { stat } = await import("node:fs/promises");
+      const { abs: absPath } = await import("@/lib/files/store");
+      const srv = rel ? await stat(absPath("public", `media/${rel}`)).then((x) => x.size).catch(() => -1) : -1;
+      const sup = rel ? await head(pubUrl("media", rel)) : -1;
+      let serves: "server" | "supabase" | null = null;
+      if (kind === "gen") {
+        const { getSettings } = await import("@/lib/settings");
+        const area = /^gen\/(tryon|app)\//.test(rel) ? "app" : "site";
+        serves = (await getSettings()).filesUse[area] !== "supabase" && srv >= 0 ? "server" : "supabase";
+      }
+      return j({
+        ok: true, kind, path: rel || null, serves,
+        server: { exists: srv >= 0, size: srv >= 0 ? srv : null, url: rel ? `${SITE_URL}/files/media/${rel.split("/").map(encodeURIComponent).join("/")}` : null },
+        supabase: { exists: sup >= 0, size: sup >= 0 ? sup : null, url: rel ? pubUrl("media", rel) : null },
+      });
     }
     if (op === "moved") {
       if (me.role !== "admin") return j({ ok: false, error: "forbidden" }, 403);

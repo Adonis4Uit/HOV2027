@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useLocale } from "next-intl";
 import { ZoomButton } from "./Lightbox";
+import { SlotInfo } from "./SlotInfo";
 import { libraryLabels, MediaLibrary } from "./MediaLibrary";
 import { useToast } from "./Toaster";
 import { uploadMedia } from "@/lib/files/upload";
@@ -87,6 +88,7 @@ function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; u
   const [pending, start] = useTransition();
   const [err, setErr] = useState("");
   const [lib, setLib] = useState(false);
+  const [info, setInfo] = useState(false);
   const libText = libraryLabels(useLocale()).open;
   const set = pin ?? (site === "mix" ? null : site);
   const [bad, setBad] = useState("");
@@ -127,6 +129,7 @@ function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; u
         <SourceBadge src={src} />
         <Image src={src} alt="" fill sizes="240px" onError={() => { if (src !== slot.original) setBad(String(want)); }} className={cn("object-contain transition", pending && "opacity-40")} placeholder={typeof src === "string" ? "empty" : "blur"} />
         <ZoomButton images={[typeof src === "string" ? src : src.src]} className="absolute top-2 right-2" />
+        <button type="button" onClick={() => setInfo(true)} aria-label="Info" title="Info" className="absolute top-2 right-12 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 font-serif text-sm text-white italic backdrop-blur hover:bg-black/75">i</button>
         {url && <span className="absolute top-2 left-2 rounded bg-[#B08D57] px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-black uppercase">{t.custom}</span>}
         {pending && <span className="absolute inset-0 m-auto h-6 w-6 animate-spin rounded-full border-2 border-white border-t-transparent" />}
       </div>
@@ -156,6 +159,7 @@ function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; u
         )}
         {err && <p className="text-[11px] text-red-700">{err}</p>}
       </figcaption>
+      <SlotInfo open={info} onClose={() => setInfo(false)} src={typeof src === "string" ? src : src.src} title={label} used={`${t.groups[slot.group as keyof typeof t.groups] ?? slot.group} › ${label} · ${slot.key}${url ? ` · ${t.custom}` : set ? ` · set ${set.slice(1)}` : ""}`} onUse={(u) => start(async () => done(await saveMedia(slot.key, u)))} />
       <MediaLibrary open={lib} onClose={() => setLib(false)} onPick={(u) => u[0] && start(async () => done(await saveMedia(slot.key, u[0]!)))} />
       <input ref={file} type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden onChange={(e) => { upload(e.target.files?.[0]); e.target.value = ""; }} />
     </figure>
