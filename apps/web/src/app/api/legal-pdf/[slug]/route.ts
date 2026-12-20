@@ -28,9 +28,10 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
     subtitle: `${UPDATED[L]}: ${date}`,
     body: doc.body,
     lang: L,
+    mono: req.nextUrl.searchParams.get("bw") === "1" || (doc.settings.legal.pdfColor === "bw" && req.nextUrl.searchParams.get("bw") !== "0"),
     footer: [c.company || "House of Venus", c.nip ? `NIP ${c.nip}` : "", "houseofvenus.pl"].filter(Boolean).join(" · "),
   });
-  const name = `house-of-venus-${slug}-${L}.pdf`;
+  const name = `house-of-venus-${slug}-${L}${req.nextUrl.searchParams.get("bw") === "1" ? "-bw" : ""}.pdf`;
   return new NextResponse(Buffer.from(bytes), {
     headers: {
       "content-type": "application/pdf",

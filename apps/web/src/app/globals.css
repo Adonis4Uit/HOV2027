@@ -765,3 +765,9 @@ html[data-bottombar] .hov-mm-more { bottom: calc(4rem + env(safe-area-inset-bott
 
 /* Maintenance: while a signed-in session is read, the closed page waits instead of flashing (MaintenanceGate). */
 html[data-hov-sess] .hov-gate-wait { visibility: hidden; }
+
+/* Legal pages: «PDF and print» = black and white (Admin › Legal › Options). */
+@media print {
+  .hov-print-bw, .hov-print-bw * { color: #000 !important; background: transparent !important; border-color: #999 !important; }
+  .hov-print-bw img { filter: grayscale(1); }
+}

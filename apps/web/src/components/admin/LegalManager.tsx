@@ -264,7 +264,21 @@ export function LegalManager({ initial, docs, missing, withdrawals, consent, isA
             <Sw on={cfg.footerLinks} set={(v) => setCfg({ ...cfg, footerLinks: v })} label={t.op.footer} />
             <Sw on={cfg.pdfButtons} set={(v) => setCfg({ ...cfg, pdfButtons: v })} label={t.pdf.btns} />
           </div>
-          <div className="mt-4 flex gap-2"><button type="button" disabled={pending} onClick={() => save()} className={btnPrimary}>{t.save}</button><button type="button" onClick={() => setCfg({ ...cfg, aiLabel: true, omnibus: true, ageNote: true, footerLinks: true, pdfButtons: true })} className={btnGhost}>{t.reset}</button></div>
+          {(() => {
+            const X = { it: { tone: "Copertina in cima alle pagine legali", toneH: "Come viene sfumata la foto sotto il titolo, per leggere bene.", auto: "Automatica", light: "Chiara", dark: "Scura", pdf: "PDF e stampa", pdfH: "A colori, in bianco e nero (si legge su ogni stampante) o lasciar scegliere al visitatore.", color: "A colori", bw: "Bianco e nero", ask: "Fai scegliere" }, en: { tone: "Cover at the top of the legal pages", toneH: "How the photo under the title is faded, so the text reads well.", auto: "Automatic", light: "Light", dark: "Dark", pdf: "PDF and print", pdfH: "In colour, in black and white (reads on every printer) or let the visitor choose.", color: "Colour", bw: "Black and white", ask: "Let them choose" }, pl: { tone: "Okładka na górze stron prawnych", toneH: "Jak zdjęcie pod tytułem jest wygaszane, aby tekst był czytelny.", auto: "Automatyczna", light: "Jasna", dark: "Ciemna", pdf: "PDF i druk", pdfH: "W kolorze, czarno-biały (czytelny na każdej drukarce) lub do wyboru odwiedzającego.", color: "Kolor", bw: "Czarno-biały", ask: "Do wyboru" } }[(["it", "en", "pl"].includes(loc) ? loc : "en") as "it" | "en" | "pl"];
+            const seg = (val: string, opts: [string, string][], set: (v: string) => void) => (
+              <div className="mt-2 grid grid-cols-3 gap-1 rounded-2xl border border-black/10 p-1 text-xs dark:border-white/15">
+                {opts.map(([k, n]) => <button key={k} type="button" onClick={() => set(k)} className={cn("min-h-9 min-w-0 rounded-full px-2 text-center leading-tight", val === k ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 dark:text-white/60")}>{n}</button>)}
+              </div>
+            );
+            return (
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                <div className="min-w-0"><p className="text-sm">{X.tone}</p><p className="text-xs text-black/50 dark:text-white/50">{X.toneH}</p>{seg(cfg.bannerTone, [["auto", X.auto], ["light", X.light], ["dark", X.dark]], (v) => setCfg({ ...cfg, bannerTone: v as LegalSettings["bannerTone"] }))}</div>
+                <div className="min-w-0"><p className="text-sm">{X.pdf}</p><p className="text-xs text-black/50 dark:text-white/50">{X.pdfH}</p>{seg(cfg.pdfColor, [["color", X.color], ["bw", X.bw], ["ask", X.ask]], (v) => setCfg({ ...cfg, pdfColor: v as LegalSettings["pdfColor"] }))}</div>
+              </div>
+            );
+          })()}
+          <div className="mt-4 flex gap-2"><button type="button" disabled={pending} onClick={() => save()} className={btnPrimary}>{t.save}</button><button type="button" onClick={() => setCfg({ ...cfg, aiLabel: true, omnibus: true, ageNote: true, footerLinks: true, pdfButtons: true, bannerTone: "auto", pdfColor: "color" })} className={btnGhost}>{t.reset}</button></div>
         </Card>
       )}
     </div>

@@ -28,10 +28,10 @@ export async function LegalPage({ slug, locale }: { slug: LegalSlug; locale: str
       <div className="hov-legal-banner relative mx-auto h-[clamp(180px,30vw,340px)] max-w-[1440px] overflow-hidden" data-noprint aria-hidden>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={banner} alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/10 to-[var(--color-bg,#0C0B0D)]" />
+        <div className={`absolute inset-0 bg-gradient-to-b ${s.legal.bannerTone === "dark" ? "from-black/45 via-black/40" : s.legal.bannerTone === "light" ? "from-white/25 via-white/15" : "from-black/10 via-black/10"} to-[var(--color-bg,#0C0B0D)]`} />
       </div>
     )}
-    <article className={`mx-auto max-w-[820px] px-6 pb-24 ${banner ? "-mt-10 pt-0 md:-mt-16" : "pt-14 md:pt-20"} relative`}>
+    <article className={`${s.legal.pdfColor === "bw" ? "hov-print-bw " : ""}mx-auto max-w-[820px] px-6 pb-24 ${banner ? "-mt-10 pt-0 md:-mt-16" : "pt-14 md:pt-20"} relative`}>
       <p className="hov-rise text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>
       <h1 className="mt-5 font-display text-[clamp(2.4rem,6vw,4.4rem)] leading-[0.98] tracking-[-0.02em]">
         <span className="hov-mask"><span>{doc.title}</span></span>
@@ -40,9 +40,9 @@ export async function LegalPage({ slug, locale }: { slug: LegalSlug; locale: str
 
       {s.legal.pdfButtons && (
         <div className="hov-rise mt-7 flex flex-wrap items-center gap-2 [animation-delay:120ms]" data-noprint>
-          {(["pl", "en", "it"] as const).map((l) => (
-            <a key={l} href={`/api/legal-pdf/${slug}?lang=${l}&dl=1`} className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-[11px] tracking-[0.14em] uppercase transition-colors ${l === L ? "border-gold bg-gold/10 text-ink" : "border-hairline text-muted hover:border-gold hover:text-ink"}`}>
-              <Icon name="upload" className="h-3.5 w-3.5 rotate-180" /> PDF · {LANG_NAME[l]}
+          {(["pl", "en", "it"] as const).flatMap((l) => (s.legal.pdfColor === "ask" ? [false, true] : [null]).map((bw) => ({ l, bw }))).map(({ l, bw }) => (
+            <a key={l + String(bw)} href={`/api/legal-pdf/${slug}?lang=${l}&dl=1${bw === true ? "&bw=1" : bw === false ? "&bw=0" : ""}`} className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-[11px] tracking-[0.14em] uppercase transition-colors ${l === L ? "border-gold bg-gold/10 text-ink" : "border-hairline text-muted hover:border-gold hover:text-ink"}`}>
+              <Icon name="upload" className="h-3.5 w-3.5 rotate-180" /> PDF · {LANG_NAME[l]}{bw === true ? ` · ${{ pl: "cz-b", en: "B/W", it: "B/N" }[L]}` : bw === false ? ` · ${{ pl: "kolor", en: "colour", it: "colori" }[L]}` : ""}
             </a>
           ))}
           <PrintButton label={t("print")} />
