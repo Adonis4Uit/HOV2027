@@ -1,6 +1,5 @@
 import { LabStrip } from "@/components/lab/LabStrip";
 import { OracleNav } from "@/components/oracle/OracleNav";
-import { SIGNS } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
