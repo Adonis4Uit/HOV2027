@@ -1823,3 +1823,30 @@ Realigned from sessions 30–31. Checked: `hov_import_queue` rows 100–153 all 
   `components/sky/EclipseCalendar.tsx`, `/astrology#eclipses`, messages `Eclipses`, .ics with a reminder the day before) = idea 38.
 - Next: owner renews the Gemini key (403); list #83 rest (9 monthly horoscope, 18 love year, 22 synastry, 23 transits,
   24 lunar return, 25 progressed Moon, 39 saved people, 44 audio, 46 group compatibility, 49 «explain it simply»…).
+
+## Session 33 (part 3, 16:26 →) — HOV reports look, edit, writing desk, billing types
+- **No more «AI reports» in the interface**: menus, sections, site map, features, test notice, messages → «Report di HOV» /
+  «HOV reports» / «Raporty HOV». Legal texts still say AI (AI Act transparency, keep them).
+- **Report cover** (page site + app and PDF): banner (Higgsfield nano_banana_2, job 83b3cfe6…, imported to Storage
+  `media/gen/report/banner-src.png`, slot **`report.banner`** in Admin › Images › pages, editable) with HOUSE OF / VENUS
+  typography, astral strip, facts of the person (`lib/report-visuals.ts`: name, birth date, sun sign from the ephemeris,
+  life path, matrix centre, report, number, written on) and up to 3 arcana cards (matrix E/A/B, else matrix centre, year
+  arcanum, life path), extra pictures (`layout.images`), pictures in the text (`![caption](url)`).
+  Components `components/reports/ReportHero.tsx`, `reportPdf()` in `ReportView.tsx` (pictures → JPEG via canvas,
+  `jpegBytes`). PDF engine `lib/pdf/markdown-pdf.ts`: options **`hero`** (banner, facts, cards) and **`images`**.
+- **Admin › HOV reports › Orders › «Preview and edit»** (`components/admin/ReportPreview.tsx`, full screen): exactly what
+  the client sees, PDF, edit title / text / banner-facts-cards switches / extra pictures with captions; save = RPC
+  **`gen_edit`** (migration `gen_edit`, columns `layout`, `body_ai` = the AI text kept at the first edit, `edited_at`,
+  `edited_by`); «Back to the AI text» (p_restore). hov-gen resets `body_ai`/`edited_at` when it writes again.
+- **Writing desk** `components/admin/ReportEditor.tsx` (house Markdown, toolbar, pictures upload/address, preview side by
+  side, AI help on selection or all: fix, improve, expand, shorten, warmer, simpler, titles, translate; accept/discard).
+  Also in **Admin › Readings › «Write the reading»** (`ReadingRow.tsx`, `readings.body` + `body_at`, migration
+  `readings_body`, `updateReading({ body })`), shown on `/readings/view/[id]` under the astrologer's note.
+- **AI services billing**: each row of Costs › subscriptions has a type `mode` sub / credit (prepaid API, pay per use) /
+  free (free tier), `credit` + `creditAt`, «Read now» = hov-ai op **`balance`** (OpenRouter credits, DeepSeek balance; the
+  others manual). `billingOf` (all providers.ts copies) and `lib/ai-bill.ts` follow the type; monthly fees count only
+  `sub`. Writers sort the chain free → sub → paid (`GenPolicy.priority`, default on, switch in AI rules; `modelChain(...,
+  tier)`). Deployed hov-ai / hov-gen / hov-deep at b69a20a (all boot).
+- Owner idea, **not started**: HOV APP standalone (the APK carries the whole interface, syncs content with the site,
+  cache, update on open / every X, settings). Today the APK opens `houseofvenus.pl/hovapp` (docs/NATIVE-APPS.md). Plan
+  in the final message of session 33; needs its own session (static app shell + API sync).
