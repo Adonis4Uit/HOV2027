@@ -3,7 +3,7 @@
  * Every page starts as it is today ("default": photo only); a video can be chosen per page and reset
  * with one tap. Client-safe: no server imports.
  */
-import { HERO_VIDEOS, pickHeroVideo, videoForPlace, type HeroVideoKey, type VideoPick } from "./hero-videos";
+import { HERO_VIDEOS, pickHeroVideo, VIDEO_PICKS, videoForPlace, type HeroVideoKey, type VideoPick } from "./hero-videos";
 
 export type PageVideoPage =
   | "venus" | "astrology" | "calculator" | "shop" | "matrix" | "numerology" | "tarot" | "readings" | "journal" | "drops"
@@ -36,7 +36,8 @@ export const PAGE_VIDEO_PAGES: { key: PageVideoPage; path: string; label: L3 }[]
 ];
 
 export type PageVideoChoice = HeroVideoKey | "default";
-export type PageVideoSetting = { v: PageVideoChoice; o: number };
+/** v = loop chosen by hand ("default" = photo only), o = strength %, s = this page's own video set (absent = the site's set). */
+export type PageVideoSetting = { v: PageVideoChoice; o: number; s?: VideoPick };
 export type PageVideos = Partial<Record<PageVideoPage, PageVideoSetting>>;
 
 /** Choices offered for a page: "as today" first, then every loop (the photo-only choice is "as today"). */
@@ -50,9 +51,11 @@ export function normalizePageVideos(v: unknown): PageVideos {
     const x = (v as Record<string, unknown>)[p.key] as Record<string, unknown> | undefined;
     if (!x || typeof x !== "object") continue;
     const choice = PAGE_VIDEO_CHOICES.find((c) => c === x.v) ?? "default";
-    if (choice === "default") continue;
+    const set = VIDEO_PICKS.find((k) => k === x.s);
+    // A page with its own set (1 · 2 · 3 · Mix) plays a loop of that set even without a loop chosen by hand.
+    if (choice === "default" && (!set || set === "custom")) continue;
     const o = Number(x.o);
-    out[p.key] = { v: choice, o: Number.isFinite(o) ? Math.max(15, Math.min(100, Math.round(o))) : PAGE_VIDEO_OPACITY };
+    out[p.key] = { v: choice, o: Number.isFinite(o) ? Math.max(15, Math.min(100, Math.round(o))) : PAGE_VIDEO_OPACITY, ...(set ? { s: set } : {}) };
   }
   return out;
 }
@@ -60,9 +63,13 @@ export function normalizePageVideos(v: unknown): PageVideos {
 /** The loop to play behind a page header, or null when the page keeps its photo (the default). */
 export function pageVideoOf(all: PageVideos | undefined, page: PageVideoPage, pick?: VideoPick): { src: string; poster: string | null; focus: string; opacity: number } | null {
   const s = all?.[page];
-  if (!s || s.v === "default") return null;
-  // The video set (Admin › Site editor) swaps the loop for one of the same style; pages without a video stay photo-only.
-  const hv = pickHeroVideo(s.v === "random" ? s.v : videoForPlace(pick, s.v, page));
+  if (!s) return null;
+  // The page's own set wins over the site's set (Admin › Images and video › Video › Pages).
+  const set = s.s ?? pick;
+  if (s.v === "default" && (!set || set === "custom")) return null;
+  // The video set swaps the loop for one of the same style; pages without a video and without their own set stay photo-only.
+  const chosen: HeroVideoKey = s.v === "default" ? (HERO_VIDEOS.find((v) => v.src)?.key ?? "none") : s.v;
+  const hv = pickHeroVideo(chosen === "random" ? chosen : videoForPlace(set, chosen, page));
   if (!hv.src) return null;
   return { src: hv.src, poster: hv.poster, focus: hv.focus, opacity: s.o / 100 };
 }

@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { MediaOptimizer } from "@/components/admin/MediaOptimizer";
 import { MediaManager } from "@/components/admin/MediaManager";
 import { NoAccess } from "@/components/admin/NoAccess";
-import { SiteEditor } from "@/components/admin/SiteEditor";
+import { VideoManager } from "@/components/admin/VideoManager";
 import { PageHead } from "@/components/admin/ui";
 import { Link } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
@@ -39,7 +39,7 @@ export default async function AdminMedia({ params, searchParams }: { params: Pro
       <>
         <PageHead title={t.vid} lead={t.vidH} />
         {tabs}
-        <SiteEditor d={d} locale={locale} only="hero" defaults={{ nav: {}, footer: {} }} initial={{ nav: s.nav, navExtra: s.navExtra, footer: s.footer, payments: s.paymentMethods, heroVideo: s.heroVideo, videoSet: s.videoSet, pageVideos: s.pageVideos }} />
+        <VideoManager locale={locale} heroVideo={s.heroVideo} videoSet={s.videoSet ?? "custom"} pageVideos={s.pageVideos ?? {}} />
       </>
     );
   }
