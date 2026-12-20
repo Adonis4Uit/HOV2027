@@ -1505,7 +1505,11 @@ Commits 53b8e7d → b316eef (all pushed, auto-deploy).
   `public/brand/hovapp-*.png`, Android mipmaps (background `#3A0D2A`), desktop icon.png/.ico; old icons in
   `public/brand/legacy/` and `native/legacy-icons/`. Native **1.0.1** (VERSION, package.json, locks, CHANGELOG).
 * Higgsfield this session: 26 images ≈ 39 credits (12 heroes, 12 portraits, 2 icons).
-* **Next**: check the deploy of b316eef live (heroes, portraits, app Explore, icon); modern versions for the other
+* Scanner and wardrobe scan send no photo to the AI when the AI total switch is off (0221560).
+* **Checked live (deploy 0221560, 20/12 00:50 UTC)**: new icon, `/api/gfonts/css`, `gen/v1/hero/*` on venus/astrology/
+  tarot/matrix, `gen/v1/portraits/<sign>` on /venus/<sign>, HOV APP «More» with the four rooms. Not yet seen logged in:
+  Admin › Images switch, Generators › AI rules.
+* **Next**: modern versions for the other
   image groups (looks, oracle, stills: add keys to `MODERN_PATHS`); more PDF exports (orders, readings, app wardrobe);
   apply `gen-policy`/`gen-text` to `hov-ai` text tasks; gate scanner vision on `features.ai`; AI admin dashboard
   upgrade; remaining approved ideas (8, 9, 11, 18, 20, 22–25, 32, 33, 35, 36, 38–40, 42, 44, 46, 47, 49, 50).
