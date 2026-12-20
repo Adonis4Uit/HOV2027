@@ -832,7 +832,7 @@
     "wait": "Un momento…",
     "signIn": "Accedi",
     "createAccount": "Crea account",
-    "noAccount": "Nuova nella maison?",
+    "noAccount": "Prima volta nella maison?",
     "haveAccount": "Hai già un account?",
     "passwordHint": "Almeno 8 caratteri.",
     "newsletter": "Mandami le lettere di Venere: nuovi capi 1 of 1, drop e la previsione della mia Venere.",
@@ -852,7 +852,7 @@
     },
     "login": {
       "kicker": "Il tuo account",
-      "title": "Bentornata",
+      "title": "Felici di rivederti",
       "lead": "Ordini, profilo astrale, letture e capi salvati, tutto in un posto."
     },
     "register": {
@@ -3442,7 +3442,7 @@
       "kicker": "La carta del giorno",
       "turn": "Gira la carta",
       "title": "Una carta per tutto il giorno",
-      "lead": "Girala quando sei pronta: resta la stessa fino a mezzanotte."
+      "lead": "Girala quando vuoi: resta la stessa fino a mezzanotte."
     },
     "today": {
       "greet": {
@@ -4458,7 +4458,7 @@
     },
     "auth": {
       "title": {
-        "login": "Bentornata",
+        "login": "Felici di rivederti",
         "register": "Entra in House of Venus",
         "forgot": "Una nuova password"
       },
@@ -5733,7 +5733,7 @@
       },
       "try": {
         "title": "Prova",
-        "text": "Luna crescente: prova il colore di cui non eri sicura."
+        "text": "Luna crescente: prova il colore che non hai ancora osato."
       },
       "buy": {
         "title": "Compra con giudizio",

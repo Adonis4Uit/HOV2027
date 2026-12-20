@@ -832,7 +832,7 @@
     "wait": "Chwileczkę…",
     "signIn": "Zaloguj się",
     "createAccount": "Załóż konto",
-    "noAccount": "Nowa w domu?",
+    "noAccount": "Pierwszy raz w naszym domu?",
     "haveAccount": "Masz już konto?",
     "passwordHint": "Co najmniej 8 znaków.",
     "newsletter": "Wysyłaj mi listy od Wenus: nowe rzeczy 1 of 1, dropy i prognozę mojej Wenus.",
@@ -3442,7 +3442,7 @@
       "kicker": "Karta dnia",
       "turn": "Odwróć kartę",
       "title": "Jedna karta na cały dzień",
-      "lead": "Odwróć ją, kiedy będziesz gotowa: zostaje ta sama do północy."
+      "lead": "Odwróć ją, kiedy zechcesz: zostaje ta sama do północy."
     },
     "today": {
       "greet": {
@@ -5733,7 +5733,7 @@
       },
       "try": {
         "title": "Przymierz",
-        "text": "Księżyc rośnie: przymierz kolor, którego nie byłaś pewna."
+        "text": "Księżyc rośnie: przymierz kolor, na który jeszcze się nie zdecydowano."
       },
       "buy": {
         "title": "Kupuj z głową",
@@ -7272,7 +7272,7 @@
       "c": "Zapisujesz",
       "cb": "Raport zostaje na twoim koncie i przychodzi e-mailem, gotowy do PDF."
     },
-    "notFound": "Nie widzę tego raportu. Sprawdź, czy jesteś zalogowana na tym samym koncie, albo spróbuj ponownie.",
+    "notFound": "Nie widzę tego raportu. Sprawdź, czy logowanie nastąpiło na to samo konto, albo spróbuj ponownie.",
     "pdf": "Pobierz PDF"
   },
   "Energy": {

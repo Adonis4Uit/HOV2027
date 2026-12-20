@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { RegisterForm } from "@/components/auth/AuthForms";
 import { AuthShell } from "@/components/auth/AuthShell";
+import { getAuthPages } from "@/lib/auth-pages";
 import { getSiteImages } from "@/lib/site-media";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -16,7 +17,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations("Auth.register");
   return (
-    <AuthShell image={(await getSiteImages()).portraits.taurus!} kicker={t("kicker")} title={t("title")} lead={t("lead")}>
+    <AuthShell o={await getAuthPages()} image={(await getSiteImages()).portraits.taurus!} kicker={t("kicker")} title={t("title")} lead={t("lead")}>
       <Suspense>
         <RegisterForm />
       </Suspense>

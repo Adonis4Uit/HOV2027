@@ -3,6 +3,8 @@
 import { useRef, useState, useTransition } from "react";
 import { HERO_VIDEOS } from "@/lib/hero-videos";
 import { DevicePreview } from "./DevicePreview";
+import { TextsEditor, type TextEntry } from "./TextsEditor";
+import type { AuthPages } from "@/lib/auth-pages-type";
 import { PageVideosEditor } from "./PageVideosEditor";
 import type { PageVideos } from "@/lib/page-videos";
 import { Icon, type IconName } from "@/components/icons/Icon";
@@ -18,7 +20,13 @@ import { uploadMedia } from "@/lib/files/upload";
 
 const LANGS: L[] = ["pl", "en", "it"];
 type Defaults = { nav: Record<string, Record<L, string>>; footer: Record<string, Record<L, string>> };
-type Tab = "nav" | "footer" | "pay" | "hero" | "more";
+type Tab = "nav" | "footer" | "pay" | "hero" | "auth" | "more";
+/** «Login and account» tab: texts in the three languages. */
+const AT = {
+  it: { tab: "Accesso e account", lead: "Le pagine di accesso, registrazione e password (sito e HOV APP): cosa si vede e i testi. Ogni interruttore si salva da solo.", pic: "Immagine accanto al modulo (computer)", band: "Fascia con l'immagine sopra il modulo (telefono)", kicker: "Riga piccola sopra il titolo", lead2: "Frase sotto il titolo", texts: "Testi delle pagine", img: "Cambia l'immagine (Immagini › Copertine delle pagine › auth)", oauth: "Accesso con Google, Facebook, Apple (HOV APP › Accesso)", all: "Tutti i testi del sito" },
+  en: { tab: "Login and account", lead: "The sign-in, sign-up and password pages (site and HOV APP): what shows and the texts. Every switch saves by itself.", pic: "Picture beside the form (computer)", band: "Picture band above the form (phone)", kicker: "Small line above the title", lead2: "Sentence under the title", texts: "Texts of the pages", img: "Change the picture (Images › Page covers › auth)", oauth: "Sign-in with Google, Facebook, Apple (HOV APP › Sign-in)", all: "All the site's texts" },
+  pl: { tab: "Logowanie i konto", lead: "Strony logowania, rejestracji i hasła (strona i HOV APP): co widać i teksty. Każdy przełącznik zapisuje się sam.", pic: "Zdjęcie obok formularza (komputer)", band: "Pas ze zdjęciem nad formularzem (telefon)", kicker: "Mała linia nad tytułem", lead2: "Zdanie pod tytułem", texts: "Teksty stron", img: "Zmień zdjęcie (Obrazy › Okładki stron › auth)", oauth: "Logowanie przez Google, Facebook, Apple (HOV APP › Logowanie)", all: "Wszystkie teksty strony" },
+};
 const ICONS: IconName[] = ["shop", "venus", "matrix", "drops", "atelier", "journal", "calculator", "numerology", "tarot", "reading", "account", "star", "heart", "gift", "globe", "moon", "sun", "plus", "social", "users", "search", "eye", "bag", "mail", "lock", "shield"];
 
 const move = <T,>(arr: T[], i: number, j: number) => {
@@ -39,12 +47,15 @@ export function SiteEditor({
 }: {
   d: AdminDict;
   locale: string;
-  initial: { nav: NavItem[]; navExtra: NavItem[]; footer: FooterCol[]; payments: PaymentMethod[]; heroVideo: string; pageVideos?: PageVideos };
+  initial: { nav: NavItem[]; navExtra: NavItem[]; footer: FooterCol[]; payments: PaymentMethod[]; heroVideo: string; pageVideos?: PageVideos; authPages?: AuthPages; authTexts?: TextEntry[] };
   defaults: Defaults;
   /** Show a single tab without the tab bar (Admin › Menus). */
   only?: Tab;
 }) {
   const t = d.siteEd;
+  const at = AT[(locale in AT ? locale : "en") as keyof typeof AT];
+  const [ap, setAp] = useState<AuthPages | undefined>(initial.authPages);
+  const apSet = (k: keyof AuthPages) => { if (!ap) return; const v = { ...ap, [k]: !ap[k] }; setAp(v); save("auth_pages", v); };
   const [tab, setTab] = useState<Tab>(only ?? "nav");
   const frame = useRef<HTMLIFrameElement>(null);
   const [msg, setMsg] = useState("");
@@ -60,9 +71,9 @@ export function SiteEditor({
     <div className="grid gap-6 2xl:grid-cols-[minmax(0,1fr)_440px]">
       <div className="min-w-0 space-y-4">
         <div className={cn("hov-noscrollbar -mx-1 flex gap-1 overflow-x-auto px-1 pb-1", only && "hidden")}>
-          {(["nav", "footer", "pay", "hero", "more"] as Tab[]).map((k) => (
+          {(["nav", "footer", "pay", "hero", ...(initial.authPages ? ["auth"] : []), "more"] as Tab[]).map((k) => (
             <button key={k} type="button" onClick={() => setTab(k)} className={cn("shrink-0 rounded-full px-4 py-1.5 text-sm transition", tab === k ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 hover:bg-black/5 dark:text-white/60")}>
-              {t[`tab${k === "nav" ? "Nav" : k === "footer" ? "Footer" : k === "pay" ? "Pay" : k === "hero" ? "Hero" : "More"}` as "tabNav"]}
+              {k === "auth" ? at.tab : t[`tab${k === "nav" ? "Nav" : k === "footer" ? "Footer" : k === "pay" ? "Pay" : k === "hero" ? "Hero" : "More"}` as "tabNav"]}
             </button>
           ))}
         </div>
@@ -98,6 +109,34 @@ export function SiteEditor({
           </Card>
         )}
         {tab === "hero" && <PageVideosEditor locale={locale} initial={initial.pageVideos ?? {}} />}
+        {tab === "auth" && ap && (
+          <>
+            <Card>
+              <p className="text-sm text-black/60 dark:text-white/60">{at.lead}</p>
+              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                {(["pic", "band", "kicker", "lead"] as (keyof AuthPages)[]).map((k) => (
+                  <li key={k}>
+                    <button type="button" disabled={pending} onClick={() => apSet(k)} aria-pressed={ap[k]} className="flex w-full min-w-0 items-center gap-3 rounded-xl border border-black/10 px-3 py-2.5 text-left dark:border-white/15">
+                      <span className={cn("relative h-6 w-11 shrink-0 rounded-full transition", ap[k] ? "bg-[#C6A15B]" : "bg-black/20 dark:bg-white/20")}>
+                        <span className={cn("absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all", ap[k] ? "left-[22px]" : "left-0.5")} />
+                      </span>
+                      <span className="min-w-0 flex-1 text-sm">{k === "lead" ? at.lead2 : at[k]}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 grid gap-2 sm:grid-cols-3">
+                {([["/admin/media", at.img, "upload"], ["/admin/hovapp", at.oauth, "lock"], ["/admin/content", at.all, "edit"]] as const).map(([href, label, icon]) => (
+                  <Link key={href} href={href} className="flex min-w-0 items-center gap-3 rounded-lg border border-black/10 p-3 text-sm transition hover:border-[#B08D57] dark:border-white/15">
+                    <Icon name={icon as IconName} className="h-5 w-5 shrink-0 text-[#B08D57]" /> <span className="min-w-0 flex-1">{label}</span> <span>→</span>
+                  </Link>
+                ))}
+              </div>
+            </Card>
+            <h2 className="pt-2 text-lg">{at.texts}</h2>
+            <TextsEditor entries={initial.authTexts ?? []} d={d} lang={locale} initialNs="Auth" />
+          </>
+        )}
         {tab === "more" && (
           <Card>
             <div className="grid gap-2 sm:grid-cols-2">
