@@ -8123,5 +8123,265 @@
         "words": "Sleep · intuition · rest"
       }
     }
+  },
+  "Glossary": {
+    "kicker": "Glossary",
+    "title": "The glossary of the sky",
+    "lead": "Every word of astrology, the matrix and numerology explained simply, with its symbol and a link to the page where you see it.",
+    "search": "Search a word…",
+    "all": "All",
+    "cats": {
+      "basics": "Basics",
+      "planets": "Planets",
+      "points": "Points",
+      "aspects": "Aspects",
+      "motion": "Sky motion",
+      "techniques": "Techniques",
+      "oracle": "Matrix and numbers"
+    },
+    "none": "No results.",
+    "see": "See it",
+    "count": "{n} words",
+    "random": "Random word",
+    "terms": {
+      "zodiac": {
+        "cat": "basics",
+        "glyph": "♈",
+        "href": "/horoscope",
+        "title": "Zodiac",
+        "text": "The belt of twelve 30° signs through which the Sun, Moon and planets move across the sky."
+      },
+      "sign": {
+        "cat": "basics",
+        "glyph": "♉",
+        "href": "/horoscope",
+        "title": "Sign",
+        "text": "One twelfth of the zodiac. It describes «how» the planet standing in it works."
+      },
+      "element": {
+        "cat": "basics",
+        "glyph": "🜂",
+        "href": "/astrology#quiz",
+        "title": "Element",
+        "text": "Fire, Earth, Air and Water: each one gathers three signs with a similar temperament."
+      },
+      "modality": {
+        "cat": "basics",
+        "glyph": "△",
+        "href": "/horoscope",
+        "title": "Modality (cardinal, fixed, mutable)",
+        "text": "How a sign acts: starting, keeping or changing."
+      },
+      "chart": {
+        "cat": "basics",
+        "glyph": "◎",
+        "href": "/account/profile",
+        "title": "Birth chart",
+        "text": "The map of the sky at the moment and place of your birth: planets, signs and houses."
+      },
+      "house": {
+        "cat": "basics",
+        "glyph": "⌂",
+        "href": "/astrology/houses",
+        "title": "House",
+        "text": "One of the twelve areas of life (work, love, home…). It says «where» a planet acts."
+      },
+      "wholesign": {
+        "cat": "basics",
+        "glyph": "▦",
+        "href": "/astrology/houses",
+        "title": "Whole-sign houses",
+        "text": "The oldest house system: each house is a whole sign, counted from the sign of the ascendant (or the Sun)."
+      },
+      "sun": {
+        "cat": "planets",
+        "glyph": "☉",
+        "href": "/astrology/planets/sun",
+        "title": "Sun",
+        "text": "Your «I», energy and silhouette. The Sun sign is the one you usually say."
+      },
+      "moon": {
+        "cat": "planets",
+        "glyph": "☽",
+        "href": "/astrology/planets/moon",
+        "title": "Moon",
+        "text": "Feelings, habits and comfort. It changes sign every two or three days."
+      },
+      "venus": {
+        "cat": "planets",
+        "glyph": "♀",
+        "href": "/astrology/planets/venus",
+        "title": "Venus",
+        "text": "Taste, love and beauty: the planet of the house and the heart of your style."
+      },
+      "mars": {
+        "cat": "planets",
+        "glyph": "♂",
+        "href": "/astrology/planets/mars",
+        "title": "Mars",
+        "text": "Courage, action and desire: the piece that dares."
+      },
+      "mercury": {
+        "cat": "planets",
+        "glyph": "☿",
+        "href": "/astrology/planets/mercury",
+        "title": "Mercury",
+        "text": "Thought, words and details. Retrograde three times a year."
+      },
+      "jupiter": {
+        "cat": "planets",
+        "glyph": "♃",
+        "href": "/astrology/planets/jupiter",
+        "title": "Jupiter",
+        "text": "Growth and luck; it stays about a year in a sign."
+      },
+      "saturn": {
+        "cat": "planets",
+        "glyph": "♄",
+        "href": "/astrology/planets/saturn",
+        "title": "Saturn",
+        "text": "Structure and time; its return around age 29 is a big step."
+      },
+      "ascendant": {
+        "cat": "points",
+        "glyph": "↑",
+        "href": "/astrology/houses/1",
+        "title": "Ascendant",
+        "text": "The sign rising on the horizon at birth: your face to the world. It needs the exact time."
+      },
+      "mc": {
+        "cat": "points",
+        "glyph": "MC",
+        "href": "/astrology/houses/10",
+        "title": "Midheaven (MC)",
+        "text": "The highest point of the chart: career and public image."
+      },
+      "nodes": {
+        "cat": "points",
+        "glyph": "☊",
+        "href": "/astrology",
+        "title": "Lunar nodes",
+        "text": "The points where the Moon’s path crosses the Sun’s; eclipses happen there."
+      },
+      "conjunction": {
+        "cat": "aspects",
+        "glyph": "☌",
+        "href": "/astrology",
+        "title": "Conjunction (0°)",
+        "text": "Two planets in the same place: their energies merge."
+      },
+      "opposition": {
+        "cat": "aspects",
+        "glyph": "☍",
+        "href": "/astrology",
+        "title": "Opposition (180°)",
+        "text": "Planets facing each other: a tension that looks for balance."
+      },
+      "trine": {
+        "cat": "aspects",
+        "glyph": "△",
+        "href": "/astrology",
+        "title": "Trine (120°)",
+        "text": "An easy flow between planets of the same element."
+      },
+      "square": {
+        "cat": "aspects",
+        "glyph": "□",
+        "href": "/astrology",
+        "title": "Square (90°)",
+        "text": "Friction that pushes you to act and grow."
+      },
+      "sextile": {
+        "cat": "aspects",
+        "glyph": "✶",
+        "href": "/astrology",
+        "title": "Sextile (60°)",
+        "text": "An opportunity: a door that opens when you reach for it."
+      },
+      "retrograde": {
+        "cat": "motion",
+        "glyph": "℞",
+        "href": "/astrology#retro",
+        "title": "Retrograde",
+        "text": "Seen from Earth a planet seems to move backwards. A time for returns, fixes and second thoughts."
+      },
+      "ingress": {
+        "cat": "motion",
+        "glyph": "→",
+        "href": "/astrology#ingress",
+        "title": "Ingress",
+        "text": "The moment a planet moves into a new sign."
+      },
+      "transit": {
+        "cat": "motion",
+        "glyph": "⟳",
+        "href": "/horoscope",
+        "title": "Transit",
+        "text": "Where the planets are today, read against your birth chart."
+      },
+      "lunation": {
+        "cat": "motion",
+        "glyph": "🌑",
+        "href": "/astrology#moon",
+        "title": "New and full moon",
+        "text": "The new moon starts the cycle (sowing), the full moon is its peak (harvest)."
+      },
+      "eclipse": {
+        "cat": "motion",
+        "glyph": "◐",
+        "href": "/astrology#eclipses",
+        "title": "Eclipse",
+        "text": "A new or full moon near the nodes: strong turning points, twice a year."
+      },
+      "solarreturn": {
+        "cat": "techniques",
+        "glyph": "☀",
+        "href": "/wardrobe#birthday",
+        "title": "Solar return",
+        "text": "The moment the Sun comes back to its place at your birth: your astrological new year."
+      },
+      "synastry": {
+        "cat": "techniques",
+        "glyph": "⚭",
+        "href": "/matrix#compat",
+        "title": "Synastry",
+        "text": "Comparing two charts: how two people act on each other."
+      },
+      "decan": {
+        "cat": "techniques",
+        "glyph": "⅓",
+        "href": "/wardrobe#decans",
+        "title": "Decan",
+        "text": "One third of a sign (10°), with its own nuance."
+      },
+      "matrix": {
+        "cat": "oracle",
+        "glyph": "✧",
+        "href": "/matrix",
+        "title": "Venus Matrix",
+        "text": "An octagram of the 22 arcana from your birth date: personality, talents, money, love and karma."
+      },
+      "arcanum": {
+        "cat": "oracle",
+        "glyph": "🂠",
+        "href": "/tarot#arcana",
+        "title": "Arcanum",
+        "text": "A tarot card. The 22 major arcana are the great stages of the journey."
+      },
+      "lifepath": {
+        "cat": "oracle",
+        "glyph": "∞",
+        "href": "/numerology",
+        "title": "Life path number",
+        "text": "The sum of the digits of your birth date: the main theme of your numerology."
+      },
+      "pythagoras": {
+        "cat": "oracle",
+        "glyph": "⊞",
+        "href": "/numerology#square",
+        "title": "Pythagorean square",
+        "text": "A 3 × 3 grid from the digits of your birth date: character, energy, talents."
+      }
+    }
   }
 }

@@ -8123,5 +8123,265 @@
         "words": "Sonno · intuito · riposo"
       }
     }
+  },
+  "Glossary": {
+    "kicker": "Glossario",
+    "title": "Il glossario del cielo",
+    "lead": "Tutte le parole dell’astrologia, della matrice e della numerologia spiegate semplici, con il simbolo e il link alla pagina dove le vedi.",
+    "search": "Cerca una parola…",
+    "all": "Tutto",
+    "cats": {
+      "basics": "Basi",
+      "planets": "Pianeti",
+      "points": "Punti",
+      "aspects": "Aspetti",
+      "motion": "Moto del cielo",
+      "techniques": "Tecniche",
+      "oracle": "Matrice e numeri"
+    },
+    "none": "Nessun risultato.",
+    "see": "Vedi",
+    "count": "{n} parole",
+    "random": "Parola a caso",
+    "terms": {
+      "zodiac": {
+        "cat": "basics",
+        "glyph": "♈",
+        "href": "/horoscope",
+        "title": "Zodiaco",
+        "text": "La fascia di dodici segni da 30° in cui si muovono nel cielo Sole, Luna e pianeti."
+      },
+      "sign": {
+        "cat": "basics",
+        "glyph": "♉",
+        "href": "/horoscope",
+        "title": "Segno",
+        "text": "Un dodicesimo dello zodiaco. Descrive «come» agisce il pianeta che ci si trova."
+      },
+      "element": {
+        "cat": "basics",
+        "glyph": "🜂",
+        "href": "/astrology#quiz",
+        "title": "Elemento",
+        "text": "Fuoco, Terra, Aria e Acqua: ognuno riunisce tre segni dal temperamento simile."
+      },
+      "modality": {
+        "cat": "basics",
+        "glyph": "△",
+        "href": "/horoscope",
+        "title": "Modalità (cardinale, fisso, mobile)",
+        "text": "Il modo di agire di un segno: iniziare, mantenere o cambiare."
+      },
+      "chart": {
+        "cat": "basics",
+        "glyph": "◎",
+        "href": "/account/profile",
+        "title": "Tema natale",
+        "text": "La mappa del cielo nel momento e nel luogo della tua nascita: pianeti, segni e case."
+      },
+      "house": {
+        "cat": "basics",
+        "glyph": "⌂",
+        "href": "/astrology/houses",
+        "title": "Casa",
+        "text": "Una delle dodici aree della vita (lavoro, amore, casa…). Dice «dove» agisce un pianeta."
+      },
+      "wholesign": {
+        "cat": "basics",
+        "glyph": "▦",
+        "href": "/astrology/houses",
+        "title": "Case a segni interi",
+        "text": "Il sistema di case più antico: ogni casa è un segno intero, contato dal segno dell’ascendente (o del Sole)."
+      },
+      "sun": {
+        "cat": "planets",
+        "glyph": "☉",
+        "href": "/astrology/planets/sun",
+        "title": "Sole",
+        "text": "Il tuo «io», l’energia e la silhouette. Il segno solare è quello che dici di solito."
+      },
+      "moon": {
+        "cat": "planets",
+        "glyph": "☽",
+        "href": "/astrology/planets/moon",
+        "title": "Luna",
+        "text": "Emozioni, abitudini e comfort. Cambia segno ogni due o tre giorni."
+      },
+      "venus": {
+        "cat": "planets",
+        "glyph": "♀",
+        "href": "/astrology/planets/venus",
+        "title": "Venere",
+        "text": "Gusto, amore e bellezza: il pianeta della casa e il cuore del tuo stile."
+      },
+      "mars": {
+        "cat": "planets",
+        "glyph": "♂",
+        "href": "/astrology/planets/mars",
+        "title": "Marte",
+        "text": "Coraggio, azione e desiderio: il capo che osa."
+      },
+      "mercury": {
+        "cat": "planets",
+        "glyph": "☿",
+        "href": "/astrology/planets/mercury",
+        "title": "Mercurio",
+        "text": "Pensiero, parole e dettagli. Retrogrado tre volte l’anno."
+      },
+      "jupiter": {
+        "cat": "planets",
+        "glyph": "♃",
+        "href": "/astrology/planets/jupiter",
+        "title": "Giove",
+        "text": "Crescita e fortuna; resta circa un anno in un segno."
+      },
+      "saturn": {
+        "cat": "planets",
+        "glyph": "♄",
+        "href": "/astrology/planets/saturn",
+        "title": "Saturno",
+        "text": "Struttura e tempo; il suo ritorno verso i 29 anni è un grande passo."
+      },
+      "ascendant": {
+        "cat": "points",
+        "glyph": "↑",
+        "href": "/astrology/houses/1",
+        "title": "Ascendente",
+        "text": "Il segno che sorge all’orizzonte alla nascita: il tuo volto per il mondo. Serve l’ora esatta."
+      },
+      "mc": {
+        "cat": "points",
+        "glyph": "MC",
+        "href": "/astrology/houses/10",
+        "title": "Medio Cielo (MC)",
+        "text": "Il punto più alto del tema: carriera e immagine pubblica."
+      },
+      "nodes": {
+        "cat": "points",
+        "glyph": "☊",
+        "href": "/astrology",
+        "title": "Nodi lunari",
+        "text": "I punti in cui il cammino della Luna incrocia quello del Sole; lì avvengono le eclissi."
+      },
+      "conjunction": {
+        "cat": "aspects",
+        "glyph": "☌",
+        "href": "/astrology",
+        "title": "Congiunzione (0°)",
+        "text": "Due pianeti nello stesso punto: le loro energie si fondono."
+      },
+      "opposition": {
+        "cat": "aspects",
+        "glyph": "☍",
+        "href": "/astrology",
+        "title": "Opposizione (180°)",
+        "text": "Pianeti uno di fronte all’altro: una tensione che cerca equilibrio."
+      },
+      "trine": {
+        "cat": "aspects",
+        "glyph": "△",
+        "href": "/astrology",
+        "title": "Trigono (120°)",
+        "text": "Un flusso facile tra pianeti dello stesso elemento."
+      },
+      "square": {
+        "cat": "aspects",
+        "glyph": "□",
+        "href": "/astrology",
+        "title": "Quadratura (90°)",
+        "text": "Un attrito che spinge ad agire e a crescere."
+      },
+      "sextile": {
+        "cat": "aspects",
+        "glyph": "✶",
+        "href": "/astrology",
+        "title": "Sestile (60°)",
+        "text": "Un’occasione: una porta che si apre quando la cerchi."
+      },
+      "retrograde": {
+        "cat": "motion",
+        "glyph": "℞",
+        "href": "/astrology#retro",
+        "title": "Moto retrogrado",
+        "text": "Vista dalla Terra un pianeta sembra tornare indietro. Tempo di ritorni, correzioni e ripensamenti."
+      },
+      "ingress": {
+        "cat": "motion",
+        "glyph": "→",
+        "href": "/astrology#ingress",
+        "title": "Ingresso",
+        "text": "Il momento in cui un pianeta entra in un nuovo segno."
+      },
+      "transit": {
+        "cat": "motion",
+        "glyph": "⟳",
+        "href": "/horoscope",
+        "title": "Transito",
+        "text": "Dove sono i pianeti oggi, letti sul tuo tema natale."
+      },
+      "lunation": {
+        "cat": "motion",
+        "glyph": "🌑",
+        "href": "/astrology#moon",
+        "title": "Luna nuova e luna piena",
+        "text": "La luna nuova apre il ciclo (semina), la luna piena è il suo culmine (raccolto)."
+      },
+      "eclipse": {
+        "cat": "motion",
+        "glyph": "◐",
+        "href": "/astrology#eclipses",
+        "title": "Eclissi",
+        "text": "Una luna nuova o piena vicino ai nodi: forti punti di svolta, due volte l’anno."
+      },
+      "solarreturn": {
+        "cat": "techniques",
+        "glyph": "☀",
+        "href": "/wardrobe#birthday",
+        "title": "Rivoluzione solare",
+        "text": "Il momento in cui il Sole torna dov’era alla tua nascita: il tuo capodanno astrologico."
+      },
+      "synastry": {
+        "cat": "techniques",
+        "glyph": "⚭",
+        "href": "/matrix#compat",
+        "title": "Sinastria",
+        "text": "Il confronto tra due temi: come due persone agiscono l’una sull’altra."
+      },
+      "decan": {
+        "cat": "techniques",
+        "glyph": "⅓",
+        "href": "/wardrobe#decans",
+        "title": "Decade",
+        "text": "Un terzo di segno (10°), con una sfumatura propria."
+      },
+      "matrix": {
+        "cat": "oracle",
+        "glyph": "✧",
+        "href": "/matrix",
+        "title": "Matrice di Venere",
+        "text": "Un ottagramma dei 22 arcani dalla data di nascita: personalità, talenti, soldi, amore e karma."
+      },
+      "arcanum": {
+        "cat": "oracle",
+        "glyph": "🂠",
+        "href": "/tarot#arcana",
+        "title": "Arcano",
+        "text": "Una carta dei tarocchi. I 22 arcani maggiori sono le grandi tappe del cammino."
+      },
+      "lifepath": {
+        "cat": "oracle",
+        "glyph": "∞",
+        "href": "/numerology",
+        "title": "Numero del percorso di vita",
+        "text": "La somma delle cifre della data di nascita: il tema principale della tua numerologia."
+      },
+      "pythagoras": {
+        "cat": "oracle",
+        "glyph": "⊞",
+        "href": "/numerology#square",
+        "title": "Quadrato di Pitagora",
+        "text": "Una griglia 3 × 3 dalle cifre della data di nascita: carattere, energia, talenti."
+      }
+    }
   }
 }

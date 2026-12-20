@@ -8123,5 +8123,265 @@
         "words": "Sen · intuicja · odpoczynek"
       }
     }
+  },
+  "Glossary": {
+    "kicker": "Słownik",
+    "title": "Słownik nieba",
+    "lead": "Wszystkie słowa astrologii, matrycy i numerologii wyjaśnione prosto, z symbolem i linkiem do strony, gdzie je zobaczysz.",
+    "search": "Szukaj słowa…",
+    "all": "Wszystko",
+    "cats": {
+      "basics": "Podstawy",
+      "planets": "Planety",
+      "points": "Punkty",
+      "aspects": "Aspekty",
+      "motion": "Ruch nieba",
+      "techniques": "Techniki",
+      "oracle": "Matryca i liczby"
+    },
+    "none": "Brak wyników.",
+    "see": "Zobacz",
+    "count": "{n} słów",
+    "random": "Losowe słowo",
+    "terms": {
+      "zodiac": {
+        "cat": "basics",
+        "glyph": "♈",
+        "href": "/horoscope",
+        "title": "Zodiak",
+        "text": "Pas dwunastu znaków po 30°, przez który na niebie przesuwają się Słońce, Księżyc i planety."
+      },
+      "sign": {
+        "cat": "basics",
+        "glyph": "♉",
+        "href": "/horoscope",
+        "title": "Znak",
+        "text": "Jedna dwunasta zodiaku. Opisuje «jak» działa planeta, która w nim stoi."
+      },
+      "element": {
+        "cat": "basics",
+        "glyph": "🜂",
+        "href": "/astrology#quiz",
+        "title": "Żywioł",
+        "text": "Ogień, Ziemia, Powietrze i Woda: każdy obejmuje trzy znaki o podobnym temperamencie."
+      },
+      "modality": {
+        "cat": "basics",
+        "glyph": "△",
+        "href": "/horoscope",
+        "title": "Jakość (kardynalny, stały, zmienny)",
+        "text": "Sposób działania znaku: zaczynać, utrzymywać albo zmieniać."
+      },
+      "chart": {
+        "cat": "basics",
+        "glyph": "◎",
+        "href": "/account/profile",
+        "title": "Kosmogram (horoskop urodzeniowy)",
+        "text": "Mapa nieba w chwili i miejscu Twoich narodzin: planety, znaki i domy."
+      },
+      "house": {
+        "cat": "basics",
+        "glyph": "⌂",
+        "href": "/astrology/houses",
+        "title": "Dom",
+        "text": "Jedna z dwunastu sfer życia (praca, miłość, dom…). Mówi «gdzie» działa planeta."
+      },
+      "wholesign": {
+        "cat": "basics",
+        "glyph": "▦",
+        "href": "/astrology/houses",
+        "title": "Domy całych znaków",
+        "text": "Najstarszy system domów: każdy dom to cały znak, licząc od znaku ascendentu (lub Słońca)."
+      },
+      "sun": {
+        "cat": "planets",
+        "glyph": "☉",
+        "href": "/astrology/planets/sun",
+        "title": "Słońce",
+        "text": "Twoje «ja», energia i sylwetka. Znak Słońca to ten, który zwykle podajesz."
+      },
+      "moon": {
+        "cat": "planets",
+        "glyph": "☽",
+        "href": "/astrology/planets/moon",
+        "title": "Księżyc",
+        "text": "Emocje, nawyki i wygoda. Zmienia znak co dwa, trzy dni."
+      },
+      "venus": {
+        "cat": "planets",
+        "glyph": "♀",
+        "href": "/astrology/planets/venus",
+        "title": "Wenus",
+        "text": "Gust, miłość i piękno: planeta domu i serce Twojego stylu."
+      },
+      "mars": {
+        "cat": "planets",
+        "glyph": "♂",
+        "href": "/astrology/planets/mars",
+        "title": "Mars",
+        "text": "Odwaga, działanie i pragnienie: rzecz, która ośmiela."
+      },
+      "mercury": {
+        "cat": "planets",
+        "glyph": "☿",
+        "href": "/astrology/planets/mercury",
+        "title": "Merkury",
+        "text": "Myśl, słowa i detale. Trzy razy w roku retrogradny."
+      },
+      "jupiter": {
+        "cat": "planets",
+        "glyph": "♃",
+        "href": "/astrology/planets/jupiter",
+        "title": "Jowisz",
+        "text": "Wzrost i szczęście; zostaje w znaku około roku."
+      },
+      "saturn": {
+        "cat": "planets",
+        "glyph": "♄",
+        "href": "/astrology/planets/saturn",
+        "title": "Saturn",
+        "text": "Struktura i czas; jego powrót koło 29. roku życia to wielki krok."
+      },
+      "ascendant": {
+        "cat": "points",
+        "glyph": "↑",
+        "href": "/astrology/houses/1",
+        "title": "Ascendent",
+        "text": "Znak wschodzący na horyzoncie w chwili narodzin: Twoja twarz dla świata. Potrzebna dokładna godzina."
+      },
+      "mc": {
+        "cat": "points",
+        "glyph": "MC",
+        "href": "/astrology/houses/10",
+        "title": "Medium Coeli (MC)",
+        "text": "Najwyższy punkt kosmogramu: kariera i publiczny wizerunek."
+      },
+      "nodes": {
+        "cat": "points",
+        "glyph": "☊",
+        "href": "/astrology",
+        "title": "Węzły księżycowe",
+        "text": "Punkty, w których droga Księżyca przecina drogę Słońca; tam zdarzają się zaćmienia."
+      },
+      "conjunction": {
+        "cat": "aspects",
+        "glyph": "☌",
+        "href": "/astrology",
+        "title": "Koniunkcja (0°)",
+        "text": "Dwie planety w tym samym miejscu: ich energie się łączą."
+      },
+      "opposition": {
+        "cat": "aspects",
+        "glyph": "☍",
+        "href": "/astrology",
+        "title": "Opozycja (180°)",
+        "text": "Planety naprzeciw siebie: napięcie, które szuka równowagi."
+      },
+      "trine": {
+        "cat": "aspects",
+        "glyph": "△",
+        "href": "/astrology",
+        "title": "Trygon (120°)",
+        "text": "Łatwy przepływ między planetami tego samego żywiołu."
+      },
+      "square": {
+        "cat": "aspects",
+        "glyph": "□",
+        "href": "/astrology",
+        "title": "Kwadratura (90°)",
+        "text": "Tarcie, które zmusza do działania i wzrostu."
+      },
+      "sextile": {
+        "cat": "aspects",
+        "glyph": "✶",
+        "href": "/astrology",
+        "title": "Sekstyl (60°)",
+        "text": "Okazja: drzwi, które otwierają się, gdy po nie sięgniesz."
+      },
+      "retrograde": {
+        "cat": "motion",
+        "glyph": "℞",
+        "href": "/astrology#retro",
+        "title": "Ruch wsteczny (retrogradacja)",
+        "text": "Z Ziemi planeta wydaje się cofać. Czas na powroty, poprawki i przemyślenia."
+      },
+      "ingress": {
+        "cat": "motion",
+        "glyph": "→",
+        "href": "/astrology#ingress",
+        "title": "Wejście w znak (ingres)",
+        "text": "Chwila, w której planeta przechodzi do nowego znaku."
+      },
+      "transit": {
+        "cat": "motion",
+        "glyph": "⟳",
+        "href": "/horoscope",
+        "title": "Tranzyt",
+        "text": "Gdzie są planety dziś, czytane na tle Twojego kosmogramu."
+      },
+      "lunation": {
+        "cat": "motion",
+        "glyph": "🌑",
+        "href": "/astrology#moon",
+        "title": "Nów i pełnia",
+        "text": "Nów to początek cyklu (sianie), pełnia to jego szczyt (zbiory)."
+      },
+      "eclipse": {
+        "cat": "motion",
+        "glyph": "◐",
+        "href": "/astrology#eclipses",
+        "title": "Zaćmienie",
+        "text": "Nów lub pełnia blisko węzłów: mocne punkty zwrotne, dwa razy w roku."
+      },
+      "solarreturn": {
+        "cat": "techniques",
+        "glyph": "☀",
+        "href": "/wardrobe#birthday",
+        "title": "Powrót Słońca",
+        "text": "Chwila, w której Słońce wraca do miejsca z Twoich narodzin: Twój astrologiczny nowy rok."
+      },
+      "synastry": {
+        "cat": "techniques",
+        "glyph": "⚭",
+        "href": "/matrix#compat",
+        "title": "Synastria",
+        "text": "Porównanie dwóch kosmogramów: jak dwie osoby na siebie działają."
+      },
+      "decan": {
+        "cat": "techniques",
+        "glyph": "⅓",
+        "href": "/wardrobe#decans",
+        "title": "Dekanat",
+        "text": "Jedna trzecia znaku (10°), z własnym odcieniem."
+      },
+      "matrix": {
+        "cat": "oracle",
+        "glyph": "✧",
+        "href": "/matrix",
+        "title": "Matryca Wenus",
+        "text": "Ośmiokąt 22 arkanów z daty urodzenia: osobowość, talenty, pieniądze, miłość i karma."
+      },
+      "arcanum": {
+        "cat": "oracle",
+        "glyph": "🂠",
+        "href": "/tarot#arcana",
+        "title": "Arkanum",
+        "text": "Karta tarota. 22 Arkana Wielkie to wielkie etapy drogi."
+      },
+      "lifepath": {
+        "cat": "oracle",
+        "glyph": "∞",
+        "href": "/numerology",
+        "title": "Liczba drogi życia",
+        "text": "Suma cyfr daty urodzenia: główny temat Twojej numerologii."
+      },
+      "pythagoras": {
+        "cat": "oracle",
+        "glyph": "⊞",
+        "href": "/numerology#square",
+        "title": "Kwadrat Pitagorasa",
+        "text": "Siatka 3 × 3 z cyfr daty urodzenia: charakter, energia, talenty."
+      }
+    }
   }
 }
