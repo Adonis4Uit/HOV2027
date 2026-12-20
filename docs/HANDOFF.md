@@ -1650,3 +1650,35 @@ account can continue.
   the studios now always save the prompt (before: skipped in private mode); with only the image private, the prompt is saved
   without the private image links. `PrivateToggle` (both) stays in Venus chat and the library upload.
 - Not yet tested signed in by the owner: create a real user, change a role, the recovery link, the three switches.
+- **Image queue fixed** (`hov_import_queue`): the 12 sheets of 5504×3072 that hit WORKER_RESOURCE_LIMIT were shrunk ×0.62
+  (3412×1905 JPEG, CDN of Higgsfield) and the crops scaled the same way; rows 19–21, 54–59, 70–73 are now `ok`. The d2 pins on
+  `page.drops/shop/checkout/newsletter/warsaw` and `decor.moon-window/salon-room/trunk/night-window` were removed
+  (`site_settings.media_defaults.slots`); the medallion/planet/moon/element pins (d2) and the d3 pins stay.
+- **The site ignored the chosen picture set** (owner 11:47: «Default 3» changed the admin, not the site): `genExisting()` in
+  `lib/site-media.ts` listed `media/gen/...` with the public key, but Storage has no SELECT policy for visitors → empty list →
+  every set picture looked «not imported» → classic pictures everywhere. Now it reads the RPC **`public.gen_set_files()`**
+  (security definer, only names under `gen/v1`, `gen/v3`, `gen/hero`; migration `gen_set_files_list`, SQL in
+  `supabase/sql/2026-12-20_gen_set_files.sql`); an empty answer never hides the set. Checked on the live site: home, Astrology
+  and Legal show `v3/...`. All 342 set files exist in Storage (Legal included).
+- **File source switch Supabase · Mix · Server** (Admin › File manager): `UseStore = FileStore | "mix"` in
+  `lib/files-settings.ts`; `/gen` serves the server copy first for anything not «supabase»; `api/files/admin` op `use` accepts
+  `mix` and saves «mix» by itself if some files exist only on Supabase (RPC `admin_storage_paths`, migration
+  `storage_paths_for_admins`, SQL `supabase/sql/2026-12-20_storage_paths.sql`), op `usestate` = counts per area.
+- **hov-ai** (commit c366b92, deployed stub v17): `vaultAdd` also removes `media ai/<month>/<file>`; `gallery` skips loose files
+  already in `ai_images`.
+- **Master options** (owner 11:51: Mini and Studio hidden but a normal admin still saw them): the switches only changed the page;
+  nothing was saved unless «Save» at the bottom was pressed (`site_settings.master` did not exist). Now every switch saves at once
+  (`components/admin/MasterOptions.tsx`). New optional switch **«Hide them from me too»** (`master.mine`): `masterBinds(m,
+  isSuper)` in `lib/master.ts`, used by `admin/layout.tsx` (menu, blocked addresses, AI helper) and `aistudio/page.tsx`. Master
+  options itself always stays for the super admin.
+- **Login and account** (owner 11:55): IT «Bentornata» → «Felici di rivederti», «Nuova nella maison?» → «Prima volta nella
+  maison?»; other gendered lines changed (IT/PL: `HovApp.daily.lead`, `LunarShop.kind.try.text`, PL `Auth.noAccount`,
+  `Reports.notFound`). New tab **Site editor › «Login and account»**: switches in `site_settings.auth_pages` (`lib/auth-pages.ts`,
+  type in `lib/auth-pages-type.ts`: `pic` picture beside the form on a computer, `band` picture band above the form on a phone,
+  new and on by default, `kicker`, `lead`; guard «site»), applied by `AuthShell` (prop `o`) on login, register, forgot and reset;
+  below them the editor of all `Auth.*` and `HovApp.auth.*` texts (same `site_messages` as Admin › Texts) and links to the picture
+  and to the OAuth switches (HOV APP).
+- **Still to do** (from the handoff of the other account): hero videos Classic / Modern / Neo-classic + 3 modern home videos;
+  Legal banner tone and print/PDF black-and-white vs colour; Extra page theme «classic» vs «images»; Images 2.0 extras (info
+  viewer, storage badge, duplicate pop-up, file manager upgrade); phone check of every admin page; a separate cover picture
+  for register and password pages (now they use the Taurus and Pisces portraits); a wider check for gendered phrases in the texts.
