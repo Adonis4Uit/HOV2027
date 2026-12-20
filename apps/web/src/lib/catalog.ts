@@ -35,6 +35,8 @@ export interface Product {
   sold?: boolean;
   reserved?: boolean;
   isNew?: boolean;
+  /** «Fast delivery»: ready to leave, ships within 24 hours. */
+  fastShip?: boolean;
   /** On sale: `price`/`priceEur` hold the sale price, `was`/`wasEur` the original. */
   onSale?: boolean;
   was?: number;
@@ -67,7 +69,7 @@ type Row = {
   id: string; slug: string; title: string; maker: string | null; origin: string | null; year: number | null;
   era: string | null; category: string; size: string | null; price: number | string; price_eur: number | string | null;
   fabric: string | null; color: string | null; condition: string | null; measurements: string | null; venus: string[];
-  tone: string; note: string | null; images: string[]; status: ProductStatus; is_new: boolean; sort: number;
+  tone: string; note: string | null; images: string[]; status: ProductStatus; is_new: boolean; fast_ship?: boolean | null; sort: number;
   sale_price?: number | string | null; sale_price_eur?: number | string | null; sale_ends_at?: string | null;
   sale_starts_at?: string | null; sale_label?: string | null;
   velvet?: boolean; velvet_code?: string | null; velvet_signs?: string[] | null; velvet_until?: string | null;
@@ -98,6 +100,7 @@ export const fromRow = (r: Row): Product => ({
   sold: r.status === "sold",
   reserved: r.status === "reserved",
   isNew: r.is_new,
+  fastShip: !!r.fast_ship,
   salePrice: r.sale_price == null ? null : Number(r.sale_price),
   salePriceEur: r.sale_price_eur == null ? null : Number(r.sale_price_eur),
   saleEndsAt: r.sale_ends_at ?? null,

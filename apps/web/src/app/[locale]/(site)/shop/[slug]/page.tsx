@@ -197,6 +197,9 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
               <p className="mt-3 font-display text-2xl leading-snug italic">{p.note}</p>
             </div>
 
+            {p.fastShip && !p.sold && (
+              <p className="hov-rise mt-8 inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-2 text-[12px] [animation-delay:350ms]"><span aria-hidden>⚡</span> {t("fastShipLong")}</p>
+            )}
             <div className="hov-rise mt-10 flex gap-3 [animation-delay:400ms]">
               <div className="flex-1">
                 <AddToBag

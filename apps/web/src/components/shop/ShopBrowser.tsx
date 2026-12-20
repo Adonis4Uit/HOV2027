@@ -11,8 +11,11 @@ import { Link } from "@/i18n/navigation";
 import { ERAS, SIZES, type Product } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 
-export type Filters = { cat: string | null; era: string | null; venus: Sign | null; size: string | null; sort: "new" | "asc" | "desc" | "old" | "young" | "mine"; q: string; min: number | null; max: number | null; isNew: boolean; sale?: boolean; element?: Element | null };
+export type Filters = { cat: string | null; era: string | null; venus: Sign | null; size: string | null; sort: "new" | "asc" | "desc" | "old" | "young" | "mine"; q: string; min: number | null; max: number | null; isNew: boolean; sale?: boolean; element?: Element | null; signed?: boolean };
 export const EMPTY_FILTERS: Filters = { cat: null, era: null, venus: null, size: null, sort: "new", q: "", min: null, max: null, isNew: false, sale: false };
+
+/** A piece with a real maker (a fashion house or a designer), not «unknown» or an empty field. */
+const isSigned = (m: string | null | undefined) => !!m && m.trim().length > 1 && !/^(—|-|n\/?a|brak|unknown|sconosciut[oa]|nieznan[ay]|bez metki|no label|senza etichetta)$/i.test(m.trim());
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -77,6 +80,7 @@ export function ShopBrowser({
       max: num(q.get("max")) ?? cur.max,
       isNew: q.get("new") === "1" || cur.isNew,
       sale: q.get("sale") === "1" || cur.sale,
+      signed: q.get("signed") === "1" || cur.signed,
       element: (["fire", "earth", "air", "water"] as const).find((e) => e === q.get("el")) ?? cur.element ?? null,
     }));
     setReady(true);
@@ -96,6 +100,7 @@ export function ShopBrowser({
     if (f.max != null) q.set("max", String(f.max));
     if (f.isNew) q.set("new", "1");
     if (f.sale) q.set("sale", "1");
+    if (f.signed) q.set("signed", "1");
     if (f.element) q.set("el", f.element);
     const qs = q.toString();
     history.replaceState(null, "", `${location.pathname}${qs ? `?${qs}` : ""}`);
@@ -111,6 +116,7 @@ export function ShopBrowser({
         (!f.size || p.size === f.size) &&
         (!f.isNew || p.isNew) &&
         (!f.sale || p.onSale) &&
+        (!f.signed || isSigned(p.maker)) &&
         (f.min == null || p.price >= f.min) &&
         (f.max == null || p.price <= f.max) &&
         (!f.q || `${p.title} ${p.maker} ${p.origin} ${p.fabric} ${p.color} ${p.year}`.toLowerCase().includes(f.q.toLowerCase())),
@@ -151,6 +157,9 @@ export function ShopBrowser({
               <button type="button" onClick={() => setF((p) => ({ ...p, sale: !p.sale }))} aria-pressed={!!f.sale} className={cn("hov-sale-chip relative flex h-10 shrink-0 items-center gap-2 overflow-hidden px-4 text-[11px] font-semibold tracking-[0.2em] uppercase transition-colors", f.sale ? "bg-plum text-white" : "bg-plum/10 text-plum dark:bg-gold/15 dark:text-gold")}>
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-current" /> {t("sale")} <span className="font-mono text-[9px] opacity-60">{products.filter((p) => p.onSale).length}</span>
               </button>
+            )}
+            {products.some((p) => isSigned(p.maker)) && (
+              <Chip active={!!f.signed} onClick={() => setF((p) => ({ ...p, signed: !p.signed }))}>✦ {t("signed")}</Chip>
             )}
             {categories.map((c) => (
               <Chip key={c.slug} active={f.cat === c.slug} onClick={() => set("cat", c.slug)}>

@@ -1,0 +1,1 @@
+-- products.fast_ship boolean (fast delivery label)

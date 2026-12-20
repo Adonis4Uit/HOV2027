@@ -12,6 +12,7 @@ export type ProductCardLabels = {
   isNew: string;
   photosSoon: string;
   oneOfOne: string;
+  fastShip?: string;
 };
 
 /** A boutique piece: photo (or a tonal stand-in), the Venus it is for, and why it resonates on hover. */
@@ -92,6 +93,9 @@ export function ProductCard({
           <span className="absolute top-3 right-3 font-mono text-[10px] tracking-widest text-white/85 uppercase mix-blend-difference">
             {p.sold ? labels.sold : p.isNew ? labels.isNew : labels.oneOfOne}
           </span>
+        )}
+        {p.fastShip && !p.sold && labels.fastShip && (
+          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[9px] tracking-[0.16em] text-white uppercase backdrop-blur">⚡ {labels.fastShip}</span>
         )}
         {/* Why it resonates: slides up on hover. */}
         <div className="absolute inset-x-0 bottom-0 translate-y-full bg-bg/92 p-4 backdrop-blur-sm transition-transform duration-700 ease-[var(--hov-ease)] group-hover:translate-y-0">

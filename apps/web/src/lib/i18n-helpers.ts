@@ -19,6 +19,7 @@ export async function productCardLabels() {
     isNew: t("new"),
     photosSoon: t("product.photosSoon"),
     oneOfOne: t("oneOfOne"),
+    fastShip: t("fastShip"),
   };
 }
 

@@ -558,7 +558,10 @@
     },
     "forMyVenus": "Per la mia Venere",
     "matchElement": "Stesso elemento della tua Venere in {sign}: si abbina a te con naturalezza.",
-    "matchPalette": "La tua palette"
+    "matchPalette": "La tua palette",
+    "signed": "Solo pezzi firmati",
+    "fastShip": "Consegna rapida",
+    "fastShipLong": "Consegna rapida: il capo è pronto e parte entro 24 ore."
   },
   "Guide": {
     "metaTitle": "La guida di Venere · Dodici Veneri, dodici guardaroba",

@@ -558,7 +558,10 @@
     },
     "forMyVenus": "Dla mojej Wenus",
     "matchElement": "Ten sam żywioł co Twoja Wenus w znaku {sign}: łatwo ją połączysz.",
-    "matchPalette": "Twoja paleta"
+    "matchPalette": "Twoja paleta",
+    "signed": "Tylko z metką projektanta",
+    "fastShip": "Szybka wysyłka",
+    "fastShipLong": "Szybka wysyłka: rzecz jest gotowa i wychodzi w ciągu 24 godzin."
   },
   "Guide": {
     "metaTitle": "Przewodnik Wenus · Dwanaście Wenus, dwanaście garderób",

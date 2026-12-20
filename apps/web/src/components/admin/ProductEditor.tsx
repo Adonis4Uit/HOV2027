@@ -215,6 +215,10 @@ export function ProductEditor({
               <span className="flex items-center gap-2"><Icon name="star" className="h-4 w-4 text-[#B08D57]" /> {f.isNew}</span>
               <input type="checkbox" checked={p.is_new} onChange={(e) => set("is_new", e.target.checked)} className="h-5 w-5 accent-[#B08D57]" />
             </label>
+            <label className="flex cursor-pointer items-center justify-between gap-3 text-sm">
+              <span className="flex items-center gap-2"><Icon name="truck" className="h-4 w-4 text-[#B08D57]" /> {f.fastShip}</span>
+              <input type="checkbox" checked={!!p.fast_ship} onChange={(e) => set("fast_ship", e.target.checked)} className="h-5 w-5 accent-[#B08D57]" />
+            </label>
             <Field label={f.slug} help={t.slugHelp}><input value={p.slug ?? ""} onChange={(e) => set("slug", e.target.value)} className={cn(inputClass, "font-mono text-xs")} /></Field>
             <div className="grid grid-cols-2 gap-3">
               <Field label={f.sort}><NumInput type="number" value={p.sort} onChange={(e) => set("sort", Number(e.target.value))} className={inputClass} /></Field>
