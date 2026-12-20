@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getSiteImages } from "@/lib/site-media";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -26,7 +27,7 @@ export default async function ZineArchive({ params }: { params: Promise<{ locale
   const [latest, ...rest] = issues;
   return (
     <>
-      <PageHero page="zine" image={latest?.cover || "/media/hero/hero-trench-eclipse.jpg"} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} />
+      <PageHero page="zine" image={latest?.cover || (await getSiteImages()).hero} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} />
       <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 md:py-20">
         {!latest ? (
           <p className="text-center text-muted">{t("empty")}</p>

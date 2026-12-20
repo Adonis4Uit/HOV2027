@@ -2,6 +2,7 @@
 import type { AstroChart } from "@hov/astro";
 import Image from "next/image";
 import { Logo, Mark } from "@/components/brand/Logo";
+import { useSiteUi } from "@/components/ui/SiteUi";
 import { ELEMENT_ART, formatDegree } from "@/lib/style";
 import type { CityOption } from "./CityField";
 
@@ -65,15 +66,17 @@ export function PassportCard({
   const issued = new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric" }).format(new Date());
   const pos = (p: { sign: string; degree: number } | null) => (p ? `${signs[p.sign]} ${formatDegree(p.degree)}` : "—");
   const [l1, l2] = mrz(name, chart, date);
+  // The background follows Admin › Images › Venus passport (with the picture sets); the built-in one otherwise.
+  const art = useSiteUi().media?.[`passport.${chart.dominantElement}`] || ELEMENT_ART[chart.dominantElement];
   const venusTitle = t.venusIn.replace("{sign}", "\u0000").split("\u0000");
 
   return (
     <article className="relative isolate overflow-hidden border border-[#C9A46A]/35 bg-[#0C0B0D] text-[#EDE6DA] shadow-[0_60px_120px_-40px_rgba(0,0,0,.9)]">
       <Image
-        src={ELEMENT_ART[chart.dominantElement]}
+        src={art}
         alt=""
         fill
-        placeholder="blur"
+        placeholder={typeof art === "string" ? "empty" : "blur"}
         sizes="(min-width: 1024px) 50vw, 100vw"
         className="-z-10 object-cover opacity-70"
       />

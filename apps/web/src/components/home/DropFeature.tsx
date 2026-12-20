@@ -2,7 +2,7 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/Button";
 import { Placeholder } from "@/components/ui/Placeholder";
-import { DROP_IMAGES } from "@/lib/media";
+import { getSiteImages, ph } from "@/lib/site-media";
 import { venusNow } from "@/lib/transit";
 import { Countdown } from "./Countdown";
 
@@ -11,18 +11,20 @@ export async function DropFeature() {
   const s = await getTranslations("SignsIn");
   const locale = await getLocale();
   const v = venusNow();
+  // The replaceable picture (Admin › Images › Drops, with the three sets), not the built-in file.
+  const drops = (await getSiteImages()).drops;
   if (!v.nextSign || !v.nextDate) return null;
   const date = new Date(v.nextDate);
   return (
     <section className="mt-32 bg-plum text-[#F4EFE6]">
       <div className="mx-auto grid max-w-[1440px] gap-x-6 md:grid-cols-12">
-        {DROP_IMAGES[v.nextSign] ? (
+        {drops[v.nextSign] ? (
           <div className="relative aspect-[4/5] overflow-hidden md:col-span-6 md:aspect-auto md:min-h-[720px]">
             <Image
-              src={DROP_IMAGES[v.nextSign]!}
+              src={drops[v.nextSign]!}
               alt=""
               fill
-              placeholder="blur"
+              placeholder={ph(drops[v.nextSign]!)}
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
             />

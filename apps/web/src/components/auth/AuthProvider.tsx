@@ -1,4 +1,5 @@
 "use client";
+import { setBirthOwner } from "./useBirth";
 import { useTheme } from "next-themes";
 import type { User } from "@supabase/supabase-js";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
@@ -45,6 +46,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const load = useCallback(async (u: User | null) => {
     setUser(u);
+    // The birth date remembered in this browser belongs to this account only (see useBirth).
+    setBirthOwner(u?.id ?? "");
     if (!u) {
       setProfile(null);
       setLoading(false);

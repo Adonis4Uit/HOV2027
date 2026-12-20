@@ -2,6 +2,7 @@ import { cache } from "react";
 import type { StaticImageData } from "next/image";
 import { ATELIER_IMAGES, DROP_CAPSULES, GUIDE_LOOKS, GUIDE_STILLS, ORACLE_CARDS } from "./imagery";
 import { EMBLEMS } from "./emblems";
+import { ELEMENT_ART } from "./style";
 import { MEDIA, VENUS_PORTRAITS } from "./media";
 import { createPublicClient } from "./supabase/public";
 import { SITE_URL } from "./site-url";
@@ -51,6 +52,8 @@ export const MEDIA_SLOTS: { group: string; key: string; label: string; original:
   ...NUMBER_KEYS.map((k) => ({ group: "numbers", key: `number.${k}`, label: k, original: gen("numbers", k) })),
   ...MOON_KEYS.map((k) => ({ group: "moon", key: `moon.${k}`, label: MOON_LABELS[Number(k)]!, original: gen("moon", k) })),
   ...ELEMENT_KEYS.map((k) => ({ group: "elements", key: `element.${k}`, label: k, original: gen("elements", k) })),
+  // Background of the Venus passport card (calculator), one per dominant element.
+  ...ELEMENT_KEYS.map((k) => ({ group: "passport", key: `passport.${k}`, label: k, original: ELEMENT_ART[k] })),
   ...KIND_KEYS.map((k) => ({ group: "kinds", key: `kind.${k}`, label: k, original: gen("readings", `kind-${k}`) })),
   ...EMPTY_KEYS.map((k) => ({ group: "empty", key: `empty.${k}`, label: k, original: gen("empty", k) })),
   ...DECOR_KEYS.map((k) => ({ group: "decor", key: `decor.${k}`, label: k, original: decorSrc(k) })),
@@ -72,6 +75,7 @@ export async function getUiMedia(): Promise<Record<string, string>> {
   put("app", APP_KEYS, "app");
   put("lab", LAB_KEYS, "lab");
   DECOR_KEYS.forEach((k) => (out[`decor.${k}`] = o[`decor.${k}`] || decorSrc(k)));
+  ELEMENT_KEYS.forEach((k) => (out[`passport.${k}`] = o[`passport.${k}`] || ELEMENT_ART[k].src));
   return out;
 }
 

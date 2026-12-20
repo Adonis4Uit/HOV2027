@@ -24,7 +24,7 @@ export async function PageHero({
   className,
   page,
 }: {
-  image: string;
+  image: string | import("next/image").StaticImageData;
   kicker: ReactNode;
   title1: ReactNode;
   title2?: ReactNode;
@@ -50,7 +50,7 @@ export async function PageHero({
         <div className={cn("absolute inset-0", center ? "bg-[radial-gradient(ellipse_at_center,rgba(12,11,13,.55),transparent_70%)]" : "bg-gradient-to-r from-[#0C0B0D]/85 via-[#0C0B0D]/35 to-transparent")} />
       </div>
       {back && <HeroBack />}
-      <div className={cn("mx-auto grid min-h-[min(66svh,720px)] max-w-[1440px] items-end gap-10 px-6 pt-20 pb-14 md:pt-28 md:pb-20", aside ? "lg:grid-cols-[1fr_auto]" : "", center && "justify-items-center text-center")}>
+      <div className={cn("mx-auto grid min-h-[min(66svh,720px)] max-w-[1440px] items-end gap-10 px-6 pb-14 md:pb-20", back ? "pt-10 md:pt-16" : "pt-20 md:pt-28", aside ? "lg:grid-cols-[1fr_auto]" : "", center && "justify-items-center text-center")}>
         <div className={cn(center ? "max-w-[1000px]" : "max-w-[880px]")}>
           <p className="hov-rise flex items-center gap-3 text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase" style={center ? { justifyContent: "center" } : undefined}>
             <span aria-hidden className="h-px w-8 bg-[#C9A46A]/70" />

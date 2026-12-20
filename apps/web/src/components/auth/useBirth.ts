@@ -4,12 +4,26 @@ import type { CityOption } from "@/components/calculator/CityField";
 import { useAuth } from "./AuthProvider";
 
 export type BirthData = { date: string; time: string; city: CityOption | null };
-const KEY = "hov.birth";
+/** v2 = stamped with the account (the old key had no owner and showed one account's date to the next: removed). */
+const KEY = "hov.birth.v2";
+const OLD = "hov.birth";
 const EMPTY: BirthData = { date: "", time: "", city: null };
+
+/**
+ * The account using this browser now ("" = nobody signed in), set by AuthProvider. The saved date is stamped with the
+ * account that typed it: another account (or a visitor after signing out) never sees it; a date typed before signing in
+ * (no stamp) still helps whoever signs in.
+ */
+let OWNER = "";
+export function setBirthOwner(id: string) {
+  OWNER = id;
+}
 
 function readLocal(): BirthData {
   try {
-    const v = JSON.parse(localStorage.getItem(KEY) ?? "null") as Partial<BirthData> | null;
+    localStorage.removeItem(OLD);
+    const v = JSON.parse(localStorage.getItem(KEY) ?? "null") as (Partial<BirthData> & { u?: string }) | null;
+    if (v && v.u && v.u !== OWNER) return EMPTY;
     if (v && typeof v.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.date)) return { date: v.date, time: typeof v.time === "string" ? v.time : "", city: v.city ?? null };
   } catch {
     /* storage blocked */
@@ -22,7 +36,7 @@ export function rememberBirth(b: Partial<BirthData>) {
   if (!b.date || !/^\d{4}-\d{2}-\d{2}$/.test(b.date)) return;
   try {
     const prev = readLocal();
-    const next: BirthData = { date: b.date, time: b.time ?? (prev.date === b.date ? prev.time : ""), city: b.city ?? (prev.date === b.date ? prev.city : null) };
+    const next: BirthData & { u: string } = { u: OWNER, date: b.date, time: b.time ?? (prev.date === b.date ? prev.time : ""), city: b.city ?? (prev.date === b.date ? prev.city : null) };
     localStorage.setItem(KEY, JSON.stringify(next));
   } catch {
     /* storage blocked */
@@ -42,13 +56,16 @@ export function forgetBirth() {
  * typed in this browser. `ready` turns true once known, so forms fill only empty fields, once.
  */
 export function useBirth(): BirthData & { ready: boolean; fromProfile: boolean } {
-  const { profile, loading } = useAuth();
+  const { user, profile, loading } = useAuth();
   const [local, setLocal] = useState<BirthData>(EMPTY);
   const [read, setRead] = useState(false);
+  const uid = user?.id ?? "";
   useEffect(() => {
+    if (loading) return;
+    setBirthOwner(uid);
     setLocal(readLocal());
     setRead(true);
-  }, []);
+  }, [uid, loading]);
   if (profile?.birth_date) {
     const [name, country = ""] = (profile.birth_city_name ?? "").split(", ");
     return {
