@@ -1850,3 +1850,8 @@ Realigned from sessions 30–31. Checked: `hov_import_queue` rows 100–153 all 
 - Owner idea, **not started**: HOV APP standalone (the APK carries the whole interface, syncs content with the site,
   cache, update on open / every X, settings). Today the APK opens `houseofvenus.pl/hovapp` (docs/NATIVE-APPS.md). Plan
   in the final message of session 33; needs its own session (static app shell + API sync).
+- **Builds 4d0eb01 → e09cee4 failed** (one TS2339 in GenPolicyEditor, `r.info` on the union): fixed in 4eff03d. The site
+  stayed on the 14:45 UTC build until then. **Typecheck without waiting for Hostinger**: a full clone with node_modules lives
+  in `~/tsccheck/r` on the hosting account; run in the background with hosting_shell_run:
+  `cd ~/tsccheck/r && git pull -q && cd apps/web && ../../node_modules/.bin/tsc --noEmit -p tsconfig.json > ~/tsccheck/tsc.log 2>&1`
+  (about 60 s; 4eff03d = exit 0). Failed build logs: `hosting_get-deployment` with `_save_result_to_file`, `.logs.logs`.
