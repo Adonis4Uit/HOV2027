@@ -1,0 +1,2 @@
+-- The daily limit «perDay» counts only the orders of the same report (applied as gen_order_limit_per_product):
+-- in gen_order: where user_id = u and product = p_product and created_at > now() - interval '1 day'

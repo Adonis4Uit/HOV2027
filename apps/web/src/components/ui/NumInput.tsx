@@ -8,7 +8,7 @@ import { useState, type ComponentPropsWithoutRef } from "react";
  */
 export function NumInput({ value, onChange, onBlur, onFocus, ...rest }: ComponentPropsWithoutRef<"input">) {
   const [draft, setDraft] = useState<string | null>(null);
-  if (value === undefined) return <input {...rest} onChange={onChange} onBlur={onBlur} onFocus={onFocus} />;
+  if (value === undefined) return <input {...rest} onChange={onChange} onBlur={onBlur} onFocus={(e) => { const el = e.currentTarget; requestAnimationFrame(() => { try { el.select(); } catch { /* not selectable */ } }); onFocus?.(e); }} />;
   const shown = draft ?? (value === null ? "" : String(value));
   return (
     <input
@@ -16,6 +16,9 @@ export function NumInput({ value, onChange, onBlur, onFocus, ...rest }: Componen
       value={shown}
       onFocus={(e) => {
         setDraft(String(value ?? ""));
+        // Everything is selected: what you type replaces the old number (no «0» left in front).
+        const el = e.currentTarget;
+        requestAnimationFrame(() => { try { el.select(); } catch { /* not selectable */ } });
         onFocus?.(e);
       }}
       onChange={(e) => {

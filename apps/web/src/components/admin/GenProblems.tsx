@@ -16,6 +16,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { ModelPicker, HX } from "./GenPolicyEditor";
 import { useToast } from "./Toaster";
 import { btnDanger, btnGhost, btnPrimary, Card, inputClass, labelClass } from "./ui";
+import { NumInput } from "@/components/ui/NumInput";
 
 type Lang = "pl" | "en" | "it";
 export type Recovery = { rounds: number; backoff: number[]; budget: number; warnUser: number; alertAdmin: number; autoRefund: boolean; adminEmails: string; mailUser: boolean };
@@ -368,7 +369,7 @@ function RecoveryCard({ value, save, t }: { value: Recovery; save: (r: Recovery)
   const [v, setV] = useState<Recovery>(value);
   const [bo, setBo] = useState(value.backoff.join(", "));
   const num = (k: "rounds" | "budget" | "warnUser" | "alertAdmin", label: string, min: number, max: number) => (
-    <label className="block"><span className={labelClass}>{label}</span><input type="number" min={min} max={max} className={inputClass} value={v[k]} onChange={(e) => setV({ ...v, [k]: Number(e.target.value) })} /></label>
+    <label className="block"><span className={labelClass}>{label}</span><NumInput type="number" min={min} max={max} className={inputClass} value={v[k]} onChange={(e) => setV({ ...v, [k]: Number(e.target.value) })} /></label>
   );
   const sw = (k: "autoRefund" | "mailUser", label: string) => (
     <label className="flex items-center gap-3 py-1 text-sm"><input type="checkbox" className="h-4 w-4 accent-[#B08D57]" checked={v[k]} onChange={(e) => setV({ ...v, [k]: e.target.checked })} />{label}</label>

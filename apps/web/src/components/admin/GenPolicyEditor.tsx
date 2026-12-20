@@ -14,6 +14,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { openModelCard } from "@/components/aistudio/ModelCard";
 import { modelBill, useBill } from "@/lib/ai-bill";
 import { btnGhost, inputClass, labelClass, textareaClass } from "./ui";
+import { NumInput } from "@/components/ui/NumInput";
 
 type Lang = "pl" | "en" | "it";
 const TX = {
@@ -235,14 +236,14 @@ function ModelOptsBox({ v, set, x }: { v: ModelOpts; set: (v: ModelOpts | null) 
   return (
     <div className="mt-1 mb-2 ml-7 grid gap-2 rounded-lg border border-black/10 p-3 sm:grid-cols-4 dark:border-white/10">
       <p className="text-[11px] font-semibold sm:col-span-4">{x.set}</p>
-      <label className="block"><span className={labelClass}>{x.temp}</span><input type="number" step={0.05} min={0} max={2} className={inputClass} placeholder="0.75" value={v.temperature ?? ""} onChange={(e) => n("temperature", e.target.value)} /></label>
-      <label className="block"><span className={labelClass}>{x.maxTok}</span><input type="number" step={500} min={200} max={32000} className={inputClass} placeholder="auto" value={v.maxTokens ?? ""} onChange={(e) => n("maxTokens", e.target.value)} /></label>
+      <label className="block"><span className={labelClass}>{x.temp}</span><NumInput type="number" step={0.05} min={0} max={2} className={inputClass} placeholder="0.75" value={v.temperature ?? ""} onChange={(e) => n("temperature", e.target.value)} /></label>
+      <label className="block"><span className={labelClass}>{x.maxTok}</span><NumInput type="number" step={500} min={200} max={32000} className={inputClass} placeholder="auto" value={v.maxTokens ?? ""} onChange={(e) => n("maxTokens", e.target.value)} /></label>
       <label className="block"><span className={labelClass}>{x.reason}</span>
         <select className={inputClass} value={v.reasoning ?? ""} onChange={(e) => { const o = { ...v }; if (!e.target.value) delete o.reasoning; else o.reasoning = e.target.value as ModelOpts["reasoning"]; set(Object.keys(o).length ? o : null); }}>
           <option value="">{x.rDef}</option><option value="low">low</option><option value="medium">medium</option><option value="high">high</option>
         </select>
       </label>
-      <label className="block"><span className={labelClass}>{x.tout}</span><input type="number" min={10} max={150} className={inputClass} placeholder="150" value={v.timeout ?? ""} onChange={(e) => n("timeout", e.target.value)} /></label>
+      <label className="block"><span className={labelClass}>{x.tout}</span><NumInput type="number" min={10} max={150} className={inputClass} placeholder="150" value={v.timeout ?? ""} onChange={(e) => n("timeout", e.target.value)} /></label>
       <button type="button" className={cn(btnGhost, "sm:col-span-4 sm:justify-self-start")} onClick={() => set(null)}>{x.reset}</button>
     </div>
   );
@@ -372,7 +373,7 @@ export function GenPolicyEditor({ value, set, own = false, onChain, house, onHou
         </div>
         <div className="grid gap-3 sm:grid-cols-3">
           {sel("mode", MODES, t.how)}
-          <label className="block"><span className={labelClass}>{t.n}</span><input type="number" min={1} max={10} className={inputClass} value={get("n")} onChange={(e) => put({ n: Number(e.target.value) })} /></label>
+          <label className="block"><span className={labelClass}>{t.n}</span><NumInput type="number" min={1} max={10} className={inputClass} value={get("n")} onChange={(e) => put({ n: Number(e.target.value) })} /></label>
           {sel("cost", COSTS, t.cost)}
         </div>
         <ModelList label={t.models} list={value.models ?? []} set={(models) => put({ models })} t={t} x={x} max={(value.mode ?? (own ? hv("mode") : d.mode)) === "single" ? 1 : ["pick", "random"].includes(String(value.mode ?? (own ? hv("mode") : d.mode))) ? get("n") : undefined} opts={value.opts ?? {}} setOpts={(opts) => put({ opts })} />

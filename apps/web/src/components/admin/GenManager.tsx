@@ -22,6 +22,7 @@ import { useLocale as useLc } from "next-intl";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useToast } from "./Toaster";
 import { btnDanger, btnGhost, btnPrimary, Card, inputClass, labelClass, textareaClass } from "./ui";
+import { NumInput } from "@/components/ui/NumInput";
 
 type Lang = "pl" | "en" | "it";
 const TX = {
@@ -126,7 +127,7 @@ export function GenManager({ initial, banner }: { initial: GenSettings; banner?:
             </ul>
             <button type="button" className={cn(btnGhost, "w-full")} onClick={() => { const k = `custom_${Date.now().toString(36)}`; setG((o) => ({ ...o, products: { ...o.products, [k]: { ...GEN_DEFAULT.products.first_letter!, access: "paid", title: { pl: "Nowy raport", en: "New report", it: "Nuovo report" }, order: keys.length + 1, calc: "none", fields: [] } } })); setSel(k); }}>+ {t.add}</button>
           </div>
-          {p && <ProductEditor k={sel} p={p} setP={setP} lang={lang} setLang={setLang} t={t} onDup={() => { const k = `${sel}_copy${Math.floor(Math.random() * 99)}`; setG((o) => ({ ...o, products: { ...o.products, [k]: { ...p, order: p.order + 0.5 } } })); setSel(k); }} onDel={() => { if (!confirm(t.sure)) return; const n = { ...g.products }; delete n[sel]; setG({ ...g, products: n }); setSel(Object.keys(n)[0] ?? ""); }} onReset={GEN_DEFAULT.products[sel] ? () => setP(GEN_DEFAULT.products[sel]!) : undefined} onSave={() => save()} pending={pending} house={g.policy} onHouse={() => { setTab("rules"); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
+          {p && <ProductEditor k={sel} p={p} setP={setP} others={keys.filter(([x]) => x !== sel).map(([x, v]) => ({ k: x, title: gl(v.title, lang) || x }))} copyTo={(to, patch) => setG((o) => { const prods = { ...o.products }; for (const x of to === "all" ? Object.keys(prods).filter((y) => y !== sel) : to) if (prods[x]) prods[x] = { ...prods[x]!, ...JSON.parse(JSON.stringify(patch)) }; return { ...o, products: prods }; })} lang={lang} setLang={setLang} t={t} onDup={() => { const k = `${sel}_copy${Math.floor(Math.random() * 99)}`; setG((o) => ({ ...o, products: { ...o.products, [k]: { ...p, order: p.order + 0.5 } } })); setSel(k); }} onDel={() => { if (!confirm(t.sure)) return; const n = { ...g.products }; delete n[sel]; setG({ ...g, products: n }); setSel(Object.keys(n)[0] ?? ""); }} onReset={GEN_DEFAULT.products[sel] ? () => setP(GEN_DEFAULT.products[sel]!) : undefined} onSave={() => save()} pending={pending} house={g.policy} onHouse={() => { setTab("rules"); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
         </div>
       )}
       {tab === "rules" && (
@@ -145,7 +146,7 @@ export function GenManager({ initial, banner }: { initial: GenSettings; banner?:
 }
 
 type T = (typeof TX)["en"];
-function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, onSave, pending, house, onHouse }: { house?: GenSettings["policy"]; onHouse?: () => void; k: string; p: GenProduct; setP: (x: Partial<GenProduct>) => void; lang: Lang; setLang: (l: Lang) => void; t: T; onDup: () => void; onDel: () => void; onReset?: () => void; onSave: () => void; pending: boolean }) {
+function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, onSave, pending, house, onHouse, others, copyTo }: { others: { k: string; title: string }[]; copyTo: (to: string[] | "all", patch: Partial<GenProduct>) => void; house?: GenSettings["policy"]; onHouse?: () => void; k: string; p: GenProduct; setP: (x: Partial<GenProduct>) => void; lang: Lang; setLang: (l: Lang) => void; t: T; onDup: () => void; onDel: () => void; onReset?: () => void; onSave: () => void; pending: boolean }) {
   const num = (v: string) => (Number.isFinite(Number(v)) ? Number(v) : 0);
   const setF = (i: number, x: Partial<GenField>) => setP({ fields: p.fields.map((f, j) => (j === i ? { ...f, ...x } : f)) });
   return (
@@ -155,13 +156,13 @@ function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, on
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <label><span className={labelClass}>{t.place}</span><select className={inputClass} value={p.place} onChange={(e) => setP({ place: e.target.value as GenProduct["place"] })}><option value="both">{t.both}</option><option value="site">{t.site}</option><option value="app">{t.app}</option></select></label>
           <label><span className={labelClass}>{t.access}</span><select className={inputClass} value={p.access} onChange={(e) => setP({ access: e.target.value as GenProduct["access"] })}><option value="paid">{t.paid}</option><option value="account">{t.account}</option><option value="free">{t.free}</option></select></label>
-          <label><span className={labelClass}>{t.order}</span><input type="number" className={inputClass} value={p.order} onChange={(e) => setP({ order: num(e.target.value) })} /></label>
-          <label><span className={labelClass}>{t.perDay}</span><input type="number" className={inputClass} value={p.perDay} onChange={(e) => setP({ perDay: Math.max(1, num(e.target.value)) })} /></label>
-          <label><span className={labelClass}>{t.pricePln}</span><input type="number" className={inputClass} value={p.price.pln} onChange={(e) => setP({ price: { ...p.price, pln: num(e.target.value) } })} /></label>
-          <label><span className={labelClass}>{t.priceEur}</span><input type="number" className={inputClass} value={p.price.eur} onChange={(e) => setP({ price: { ...p.price, eur: num(e.target.value) } })} /></label>
-          <label><span className={labelClass}>{t.oldPln}</span><input type="number" className={inputClass} value={p.price.oldPln} onChange={(e) => setP({ price: { ...p.price, oldPln: num(e.target.value) } })} /></label>
-          <label><span className={labelClass}>{t.oldEur}</span><input type="number" className={inputClass} value={p.price.oldEur} onChange={(e) => setP({ price: { ...p.price, oldEur: num(e.target.value) } })} /></label>
-          <label><span className={labelClass}>{t.credits}</span><input type="number" className={inputClass} value={p.credits} onChange={(e) => setP({ credits: Math.max(0, num(e.target.value)) })} /></label>
+          <label><span className={labelClass}>{t.order}</span><NumInput type="number" className={inputClass} value={p.order} onChange={(e) => setP({ order: num(e.target.value) })} /></label>
+          <label><span className={labelClass}>{t.perDay}</span><NumInput type="number" className={inputClass} value={p.perDay} onChange={(e) => setP({ perDay: Math.max(1, num(e.target.value)) })} /></label>
+          <label><span className={labelClass}>{t.pricePln}</span><NumInput type="number" className={inputClass} value={p.price.pln} onChange={(e) => setP({ price: { ...p.price, pln: num(e.target.value) } })} /></label>
+          <label><span className={labelClass}>{t.priceEur}</span><NumInput type="number" className={inputClass} value={p.price.eur} onChange={(e) => setP({ price: { ...p.price, eur: num(e.target.value) } })} /></label>
+          <label><span className={labelClass}>{t.oldPln}</span><NumInput type="number" className={inputClass} value={p.price.oldPln} onChange={(e) => setP({ price: { ...p.price, oldPln: num(e.target.value) } })} /></label>
+          <label><span className={labelClass}>{t.oldEur}</span><NumInput type="number" className={inputClass} value={p.price.oldEur} onChange={(e) => setP({ price: { ...p.price, oldEur: num(e.target.value) } })} /></label>
+          <label><span className={labelClass}>{t.credits}</span><NumInput type="number" className={inputClass} value={p.credits} onChange={(e) => setP({ credits: Math.max(0, num(e.target.value)) })} /></label>
           <label className="sm:col-span-2 lg:col-span-3"><span className={labelClass}>{t.icon}</span><input className={inputClass} value={p.icon} onChange={(e) => setP({ icon: e.target.value })} /></label>
         </div>
       </Card>
@@ -201,17 +202,19 @@ function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, on
           <label><span className={labelClass}>{t.brief}</span><textarea rows={5} className={textareaClass} value={p.brief} onChange={(e) => setP({ brief: e.target.value })} /></label>
           <label><span className={labelClass}>{t.sections}</span><textarea rows={6} className={textareaClass} value={p.sections} onChange={(e) => setP({ sections: e.target.value })} /></label>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            <label><span className={labelClass}>{t.words}</span><div className="flex gap-2"><input type="number" className={inputClass} value={p.words[0]} onChange={(e) => setP({ words: [num(e.target.value), p.words[1]] })} /><input type="number" className={inputClass} value={p.words[1]} onChange={(e) => setP({ words: [p.words[0], num(e.target.value)] })} /></div></label>
-            <label><span className={labelClass}>{t.temp}</span><input type="number" step="0.05" min="0" max="1.5" className={inputClass} value={p.temperature} onChange={(e) => setP({ temperature: num(e.target.value) })} /></label>
-            <label><span className={labelClass}>{t.maxTok}</span><input type="number" className={inputClass} value={p.maxTokens} onChange={(e) => setP({ maxTokens: num(e.target.value) })} /></label>
-            <label><span className={labelClass}>{t.minLen}</span><input type="number" className={inputClass} value={p.minLength} onChange={(e) => setP({ minLength: num(e.target.value) })} /></label>
+            <label><span className={labelClass}>{t.words}</span><div className="flex gap-2"><NumInput type="number" className={inputClass} value={p.words[0]} onChange={(e) => setP({ words: [num(e.target.value), p.words[1]] })} /><NumInput type="number" className={inputClass} value={p.words[1]} onChange={(e) => setP({ words: [p.words[0], num(e.target.value)] })} /></div></label>
+            <label><span className={labelClass}>{t.temp}</span><NumInput type="number" step="0.05" min="0" max="1.5" className={inputClass} value={p.temperature} onChange={(e) => setP({ temperature: num(e.target.value) })} /></label>
+            <label><span className={labelClass}>{t.maxTok}</span><NumInput type="number" className={inputClass} value={p.maxTokens} onChange={(e) => setP({ maxTokens: num(e.target.value) })} /></label>
+            <label><span className={labelClass}>{t.minLen}</span><NumInput type="number" className={inputClass} value={p.minLength} onChange={(e) => setP({ minLength: num(e.target.value) })} /></label>
           </div>
           <label><span className={labelClass}>{t.system}</span><textarea rows={4} className={textareaClass} value={p.system} onChange={(e) => setP({ system: e.target.value })} /></label>
           <Chain models={p.models} set={(models) => setP({ models })} t={t} initial={GEN_DEFAULT.products[k]?.models ?? []} />
+          <CopyBar others={others} onCopy={(to) => copyTo(to, { models: [...p.models] })} />
         </div>
       </Card>
       <Card title={t.ownRules}>
         <GenPolicyEditor own initial={GEN_DEFAULT.products[k]?.policy ?? {}} house={house} onHouse={onHouse} value={p.policy ?? {}} set={(policy) => setP({ policy })} onChain={async () => { const r = await genChain(k, p, undefined); return r.ok ? (r.chain ?? []) : null; }} />
+        <CopyBar others={others} onCopy={(to) => copyTo(to, { policy: JSON.parse(JSON.stringify(p.policy ?? {})) })} />
       </Card>
       <Card title={t.toggles}>
         <div className="flex flex-wrap gap-x-8 gap-y-2">
@@ -222,6 +225,34 @@ function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, on
         </div>
       </Card>
       <div className="sticky bottom-3 z-10 flex justify-end"><button type="button" disabled={pending} onClick={onSave} className={cn(btnPrimary, "shadow-lg")}>{t.save}</button></div>
+    </div>
+  );
+}
+
+/** «Copy to every report» / «Copy to…» (choose the reports): the models or the rules of this report go to the others. Save after. */
+function CopyBar({ others, onCopy }: { others: { k: string; title: string }[]; onCopy: (to: string[] | "all") => void }) {
+  const lc = useLc();
+  const T = ({ it: { all: "Copia su tutti gli altri report", some: "Copia su…", pick: "Scegli i report", go: "Copia", done: "Copiato: ricordati di salvare" }, en: { all: "Copy to every other report", some: "Copy to…", pick: "Choose the reports", go: "Copy", done: "Copied: remember to save" }, pl: { all: "Kopiuj do wszystkich raportów", some: "Kopiuj do…", pick: "Wybierz raporty", go: "Kopiuj", done: "Skopiowano: pamiętaj, aby zapisać" } } as const)[(["pl", "en", "it"].includes(lc) ? lc : "en") as "pl" | "en" | "it"];
+  const [open, setOpen] = useState(false);
+  const [sel, setSel] = useState<string[]>([]);
+  const [ok, setOk] = useState(false);
+  const done = () => { setOk(true); setTimeout(() => setOk(false), 2500); };
+  return (
+    <div className="mt-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" className={btnGhost} onClick={() => { if (confirm(`${T.all}?`)) { onCopy("all"); done(); } }}>⧉ {T.all}</button>
+        <button type="button" className={btnGhost} onClick={() => setOpen(!open)}>⧉ {T.some} ▾</button>
+        {ok && <span className="text-xs text-emerald-700 dark:text-emerald-300">✓ {T.done}</span>}
+      </div>
+      {open && (
+        <div className="mt-2 rounded-xl border border-black/10 p-3 dark:border-white/10">
+          <p className="mb-2 text-[11px] text-black/55 dark:text-white/55">{T.pick}</p>
+          <div className="grid max-h-56 gap-1 overflow-y-auto sm:grid-cols-2">
+            {others.map((o) => <label key={o.k} className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 accent-[#B08D57]" checked={sel.includes(o.k)} onChange={(e) => setSel(e.target.checked ? [...sel, o.k] : sel.filter((x) => x !== o.k))} />{o.title}</label>)}
+          </div>
+          <button type="button" disabled={!sel.length} className={cn(btnPrimary, "mt-3")} onClick={() => { onCopy(sel); setSel([]); setOpen(false); done(); }}>{T.go} ({sel.length})</button>
+        </div>
+      )}
     </div>
   );
 }
