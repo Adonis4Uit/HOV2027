@@ -9,7 +9,7 @@ import { colourHex } from "@/lib/colour-names";
 import { colourFit, dropScan, garmentColour, getLandmarker, hexRgb, loadImage, scanHistory, scanImage, type FaceScan, type Pt, type ScanEntry } from "@/lib/face-scan";
 import { hex, SEASON_PALETTE, type Season } from "@/lib/season";
 import { markBadge } from "@/lib/app-badges";
-import { askVision, toDataUrl, type VisionGarment } from "@/lib/vision";
+import { askVision, toDataUrl, type VisionAnswer, type VisionGarment } from "@/lib/vision";
 import { ScanRing } from "@/components/tools/ScanRing";
 import { SiteLink } from "@/components/hovapp/SiteLink";
 
@@ -284,6 +284,7 @@ function Couple() {
 
 function Garment({ season, hasScan }: { season: Season; hasScan: boolean }) {
   const t = useTranslations("HovApp.extras");
+  const aiOn = useFeature("ai");
   const locale = useLocale();
   const [out, setOut] = useState<{ src: string; col: string; score: number; best: string; ai?: VisionGarment; model?: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -305,7 +306,8 @@ function Garment({ season, hasScan }: { season: Season; hasScan: boolean }) {
       setOut(null);
       setAiDone(false);
       setBusy(true);
-      const r = await askVision<VisionGarment>("garment", toDataUrl(img), locale);
+      // With the AI switched off in Admin the photo is never sent: the reading made on the phone is used.
+      const r: VisionAnswer<VisionGarment> = aiOn ? await askVision<VisionGarment>("garment", toDataUrl(img), locale) : { ok: false, error: "off" };
       if (id !== run.current) return;
       setAiDone(true);
       await new Promise((ok) => window.setTimeout(ok, 650));

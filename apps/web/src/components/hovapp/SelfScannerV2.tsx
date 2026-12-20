@@ -6,6 +6,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { analyse, getLandmarker, meshEdges, pushScan, samplePoints, skinBox, withAi, type Box, type FaceScan, type Pt } from "@/lib/face-scan";
+import { useFeature } from "@/components/ui/SiteUi";
 import { askVision, toDataUrl, type VisionFace } from "@/lib/vision";
 import { ScanRing } from "@/components/tools/ScanRing";
 import { signsForColor } from "@/lib/look";
@@ -41,6 +42,8 @@ export function SelfScannerV2(_props: { cost?: number }) {
   /** AI check of the colours: idle | busy | done (used) | weak (answer too unsure, phone kept) | off (no AI). */
   const [aiState, setAiState] = useState<"idle" | "busy" | "done" | "weak" | "off">("idle");
   const aiRun = useRef(0);
+  /** AI total switch (Admin): off = the photo is read only on the phone. */
+  const aiOn = useFeature("ai");
   /** The AI reading of the photo, asked while the scan animation runs. */
   const aiJob = useRef<{ id: number; at: number; p: ReturnType<typeof askVision<VisionFace>> } | null>(null);
   const tl = useTranslations("HovApp.self");
@@ -262,7 +265,7 @@ export function SelfScannerV2(_props: { cost?: number }) {
   const animate = (lm: Pt[] | null, box: Box | null) => {
     cancelAnimationFrame(anim.current);
     // The photo goes to the AI now, so that its reading is ready when the animation ends.
-    if (photo.current) { aiJob.current = { id: ++aiRun.current, at: Date.now(), p: askVision<VisionFace>("face", toDataUrl(photo.current, 900), locale) }; setAiState("busy"); }
+    if (photo.current && aiOn) { aiJob.current = { id: ++aiRun.current, at: Date.now(), p: askVision<VisionFace>("face", toDataUrl(photo.current, 900), locale) }; setAiState("busy"); }
     else aiJob.current = null;
     const o = over.current;
     const g = o?.getContext("2d");
