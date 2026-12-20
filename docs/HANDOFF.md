@@ -1730,3 +1730,12 @@ account can continue.
      with the set switch (custom/1/2/3/mix, from Site editor › Hero video), tabs Home / Pages and one page per tab (lighter
      to load) — move `PageVideosEditor` there.
   5. Images 2.0 extras, phone check of admin pages, older list #83.
+- **Session 31 (13:32, another account's list)**:
+  - Legal wired: `bannerTone` (gradient of the legal banner), `pdfColor` (PDF route `mono`, `?bw=1|0`; «ask» = two
+    links per language; print B/W via `.hov-print-bw`), two selects in Admin › Legal › Options (PL/EN/IT).
+  - Venus guide stripe: `CosmicBackdrop` glows were `radial-gradient(60% 70% …)` = a tall narrow ellipse on phones (the
+    light plum band, also on the maintenance page). Now sized in px/vw. To verify on the phone.
+  - Admin «Immagini» → **«Immagini e video»** (`/admin/media`): first screen with two cards; `?v=img` = MediaManager,
+    `?v=video` = `SiteEditor only="hero"` (home video, video set, page videos). Still to do: page videos split one
+    page per tab with its own set switch (they are already one page per chip inside PageVideosEditor).
+  - Not checked live: Venus `n_home` video (site in maintenance, browser not signed in).

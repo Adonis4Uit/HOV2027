@@ -2,27 +2,80 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { MediaOptimizer } from "@/components/admin/MediaOptimizer";
 import { MediaManager } from "@/components/admin/MediaManager";
 import { NoAccess } from "@/components/admin/NoAccess";
+import { SiteEditor } from "@/components/admin/SiteEditor";
 import { PageHead } from "@/components/admin/ui";
+import { Link } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
 import { MEDIA_SLOTS, SIGN_KEYS } from "@/lib/site-media";
 import { normalizeMediaDefaults } from "@/lib/media-defaults";
+import { getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminMedia({ params }: { params: Promise<{ locale: string }> }) {
+const T = {
+  it: { title: "Immagini e video", lead: "Scegli cosa vuoi cambiare: le immagini del sito o i video (Home e pagine).", img: "Immagini", imgH: "Copertine, ritratti, emblemi, set 1 · 2 · 3 e Mix, foto più leggere.", vid: "Video", vidH: "Video della Home e delle pagine, set dei video (Custom, Moderno, Classico, Mix).", back: "Immagini e video", open: "Apri" },
+  en: { title: "Images and video", lead: "Choose what to change: the pictures of the site or the videos (Home and pages).", img: "Images", imgH: "Covers, portraits, emblems, sets 1 · 2 · 3 and Mix, lighter photos.", vid: "Video", vidH: "Home and page videos, video sets (Custom, Modern, Classic, Mix).", back: "Images and video", open: "Open" },
+  pl: { title: "Obrazy i wideo", lead: "Wybierz, co chcesz zmienić: obrazy strony czy wideo (strona główna i podstrony).", img: "Obrazy", imgH: "Okładki, portrety, emblematy, zestawy 1 · 2 · 3 i Mix, lżejsze zdjęcia.", vid: "Wideo", vidH: "Wideo strony głównej i podstron, zestawy wideo (Custom, Nowoczesny, Klasyczny, Mix).", back: "Obrazy i wideo", open: "Otwórz" },
+};
+
+/** Admin › Images and video: a first screen with two choices, then Images (MediaManager) or Video (hero videos and page videos). */
+export default async function AdminMedia({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ v?: string }> }) {
   const { locale } = await params;
+  const v = (await searchParams).v;
   setRequestLocale(locale);
   const { supabase, d, allowed } = await getAdmin();
   if (!allowed("media")) return <NoAccess text={d.common.noAccess} />;
-  const ts = await getTranslations("Signs");
-  const { data } = await supabase.from("site_media").select("key, url");
-  const overrides = Object.fromEntries((data ?? []).map((r) => [r.key, r.url as string]));
-  const { data: def } = await supabase.from("site_settings").select("value").eq("key", "media_defaults").maybeSingle();
+  const t = T[(locale in T ? locale : "en") as keyof typeof T];
+  const tabs = (
+    <div className="mb-6 grid max-w-md grid-cols-3 gap-1 rounded-2xl border border-black/10 p-1 text-xs dark:border-white/15">
+      {([["", t.back], ["img", t.img], ["video", t.vid]] as const).map(([k, n]) => (
+        <Link key={k} href={k ? `/admin/media?v=${k}` : "/admin/media"} className={`flex min-h-9 min-w-0 items-center justify-center rounded-full px-2 text-center leading-tight ${(v ?? "") === k ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 dark:text-white/60"}`}>{n}</Link>
+      ))}
+    </div>
+  );
+  if (v === "video") {
+    const s = await getSettings();
+    return (
+      <>
+        <PageHead title={t.vid} lead={t.vidH} />
+        {tabs}
+        <SiteEditor d={d} locale={locale} only="hero" defaults={{ nav: {}, footer: {} }} initial={{ nav: s.nav, navExtra: s.navExtra, footer: s.footer, payments: s.paymentMethods, heroVideo: s.heroVideo, videoSet: s.videoSet, pageVideos: s.pageVideos }} />
+      </>
+    );
+  }
+  if (v === "img") {
+    const ts = await getTranslations("Signs");
+    const { data } = await supabase.from("site_media").select("key, url");
+    const overrides = Object.fromEntries((data ?? []).map((r) => [r.key, r.url as string]));
+    const { data: def } = await supabase.from("site_settings").select("value").eq("key", "media_defaults").maybeSingle();
+    return (
+      <>
+        <PageHead title={d.media.title} lead={d.media.lead} />
+        {tabs}
+        <MediaOptimizer locale={locale} />
+        <MediaManager slots={MEDIA_SLOTS} overrides={overrides} signNames={Object.fromEntries(SIGN_KEYS.map((s) => [s, ts(s)]))} d={d} defaults={normalizeMediaDefaults(def?.value)} />
+      </>
+    );
+  }
+  const card = (href: string, img: string, title: string, hint: string) => (
+    <Link href={href} className="group relative block min-h-[220px] overflow-hidden rounded-3xl border border-black/10 bg-[#111014] text-white dark:border-white/10">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={img} alt="" className="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-700 group-hover:scale-105 group-hover:opacity-70" />
+      <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+      <span className="relative flex h-full min-h-[220px] flex-col justify-end p-6">
+        <span className="font-display text-3xl">{title}</span>
+        <span className="mt-2 max-w-sm text-sm text-white/75">{hint}</span>
+        <span className="mt-4 inline-flex w-fit items-center rounded-full bg-[#C6A15B] px-4 py-2 text-xs tracking-[0.15em] text-black uppercase">{t.open} →</span>
+      </span>
+    </Link>
+  );
   return (
     <>
-      <PageHead title={d.media.title} lead={d.media.lead} />
-      <MediaOptimizer locale={locale} />
-      <MediaManager slots={MEDIA_SLOTS} overrides={overrides} signNames={Object.fromEntries(SIGN_KEYS.map((s) => [s, ts(s)]))} d={d} defaults={normalizeMediaDefaults(def?.value)} />
+      <PageHead title={t.title} lead={t.lead} />
+      <div className="grid gap-4 md:grid-cols-2">
+        {card("/admin/media?v=img", "/gen/v1/home/hero.jpg", t.img, t.imgH)}
+        {card("/admin/media?v=video", "/media/hero/hero-trench-eclipse.jpg", t.vid, t.vidH)}
+      </div>
     </>
   );
 }
