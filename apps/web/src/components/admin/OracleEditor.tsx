@@ -14,6 +14,7 @@ import { DecksManager } from "./DecksManager";
 import { ImageUploader } from "./ImageUploader";
 import { ZoomButton } from "./Lightbox";
 import { btnGhost, btnPrimary, Card, Field, inputClass, textareaClass } from "./ui";
+import { SourceBadge } from "./SourceBadge";
 
 const LANGS: Lang[] = ["pl", "en", "it"];
 type T = Record<Lang, string>;
@@ -155,6 +156,7 @@ function TarotForm({ n, patch, d }: { n: number; patch: Patch; d: AdminDict }) {
     <div className="grid gap-4 xl:grid-cols-[260px_minmax(0,1fr)]">
       <Card title={`${a.numeral} · ${t.image}`}>
         <div className="relative mx-auto mb-4 aspect-[2/3] w-40 overflow-hidden rounded-lg">
+          <SourceBadge src={image[0] || a.image} />
           <Image src={image[0] || a.image} alt="" fill sizes="160px" placeholder={placeholderFor(image[0] || a.image)} className="object-cover" />
           <ZoomButton images={[image[0] || a.image]} className="absolute top-2 right-2" />
         </div>

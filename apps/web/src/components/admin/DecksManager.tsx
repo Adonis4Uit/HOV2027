@@ -13,6 +13,7 @@ import { useLightbox } from "./Lightbox";
 import { useToast } from "./Toaster";
 import { useLocale } from "next-intl";
 import { btnGhost, btnPrimary, Card, Field, inputClass, textareaClass } from "./ui";
+import { SourceBadge } from "./SourceBadge";
 
 const LANGS = ["pl", "en", "it"] as const;
 const blank: Deck = { slug: "", name: { pl: "", en: "", it: "" }, description: { pl: "", en: "", it: "" }, cover: null, back: null, cards: {}, builtin: false, active: false, is_default: false, sort: 100 };
@@ -34,7 +35,7 @@ export function DecksManager({ decks, d, limit = 3 }: { decks: Deck[]; d: AdminD
         {decks.map((x) => (
           <button key={x.slug} type="button" onClick={() => setSel(x.slug)} className={cn("w-28 shrink-0 text-left", sel === x.slug ? "" : "opacity-70 hover:opacity-100")}>
             <span className={cn("relative block aspect-[2/3] overflow-hidden rounded-lg bg-[#1A1320] ring-2", sel === x.slug ? "ring-[#B08D57]" : "ring-transparent")}>
-              {x.cover && <Image src={x.cover} alt="" fill sizes="112px" className="object-cover" />}
+              {x.cover && <><Image src={x.cover} alt="" fill sizes="112px" className="object-cover" /><SourceBadge src={x.cover} className="bottom-1 left-1" /></>}
               {x.is_default && <span className="absolute top-1.5 left-1.5 rounded bg-[#B08D57] px-1.5 py-0.5 text-[9px] font-semibold text-black uppercase">{t.isDefault}</span>}
               {!x.is_default && x.active && <span className="absolute top-1.5 left-1.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />}
             </span>
@@ -115,6 +116,7 @@ function DeckForm({ deck, d, onCreated }: { deck: Deck; d: AdminDict; onCreated:
                 const src = deck.cards[String(a.n)] || a.image;
                 return (
                   <button key={a.n} type="button" onClick={() => lightbox(all, k)} title={`${a.numeral} · ${a.name.en}`} className="group relative aspect-[2/3] cursor-zoom-in overflow-hidden rounded bg-[#1A1320]">
+                    <SourceBadge src={src} className="top-1 left-1" />
                     <Image src={src} alt="" fill sizes="(min-width: 1536px) 90px, 120px" placeholder={placeholderFor(src)} className="object-cover transition duration-500 group-hover:scale-105" />
                     <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-1 pt-3 pb-0.5 text-center font-mono text-[9px] text-white/80 opacity-0 transition group-hover:opacity-100">{a.numeral}</span>
                   </button>

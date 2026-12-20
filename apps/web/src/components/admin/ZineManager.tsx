@@ -10,6 +10,7 @@ import { blankPage, newId, normalizeZine, slugify, ZINE_KINDS, type L3, type Zin
 import { ImageUploader } from "./ImageUploader";
 import { useToast } from "./Toaster";
 import { btnDanger, btnGhost, btnPrimary, Card, inputClass, labelClass, textareaClass } from "./ui";
+import { SourceBadge } from "./SourceBadge";
 
 type Lang = "pl" | "en" | "it";
 const W = (pl: string, en: string, it: string) => ({ pl, en, it });
@@ -91,7 +92,7 @@ export function ZineManager({ initial }: { initial: ZineSettings }) {
             {[...z.issues].sort((a, b) => b.no - a.no).map((i) => (
               <div key={i.id} className="overflow-hidden rounded-xl border border-black/10 dark:border-white/10">
                 <button type="button" onClick={() => setOpen(i.id)} className="relative block aspect-[3/4] w-full bg-black/5">
-                  {i.cover && <Image src={i.cover} alt="" fill sizes="240px" className="object-cover" />}
+                  {i.cover && <><Image src={i.cover} alt="" fill sizes="240px" className="object-cover" /><SourceBadge src={i.cover} /></>}
                   <span className={cn("absolute top-2 left-2 rounded-full px-2 py-0.5 text-[10px] font-medium", i.published ? "bg-emerald-600 text-white" : "bg-black/60 text-white")}>{i.published ? t("published") : t("draft")}</span>
                   <span className="absolute top-2 right-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] text-black">N° {i.no}</span>
                 </button>

@@ -98,6 +98,7 @@ export function SiteEditor({
         {tab === "hero" && (
           <Card title={vs.title}>
             <p className="text-sm text-black/60 dark:text-white/60">{vs.lead}</p>
+            <a href={`/${locale}/admin/media?v=video`} className="mt-2 inline-block text-sm text-[#8A6A33] underline underline-offset-4 dark:text-[#C6A15B]">{({ it: "Gestione completa: Immagini e video › Video (Home e una pagina per scheda) →", en: "Full manager: Images and video › Video (Home and one page per tab) →", pl: "Pełne zarządzanie: Obrazy i wideo › Wideo (strona główna i jedna strona na kartę) →" } as Record<string, string>)[locale] ?? "Images and video › Video →"}</a>
             <div className="mt-3 grid grid-cols-2 gap-1 rounded-2xl border border-black/10 p-1 sm:grid-cols-5 dark:border-white/15">
               {VIDEO_PICKS.map((k) => (
                 <button key={k} type="button" disabled={pending} onClick={() => { setVset(k); save("video_set", k); }} className={cn("min-w-0 truncate rounded-xl px-3 py-2 text-sm transition", vset === k ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/65 hover:bg-black/5 dark:text-white/65")} title={k === "mix" ? vs.mixH : undefined}>
