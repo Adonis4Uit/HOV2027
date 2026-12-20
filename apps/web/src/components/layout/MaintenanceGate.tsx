@@ -6,7 +6,7 @@ import { Icon } from "@/components/icons/Icon";
 import { CosmicBackdrop } from "@/components/ui/CosmicBackdrop";
 import { Orbits } from "@/components/ui/Orbits";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import type { Maintenance } from "@/lib/settings";
 import { cn } from "@/lib/cn";
 

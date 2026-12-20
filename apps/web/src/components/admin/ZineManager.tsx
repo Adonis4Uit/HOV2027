@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useLocale } from "next-intl";
 import { useMemo, useState, useTransition } from "react";
 import { ZinePageView } from "@/components/zine/ZineReader";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { blankPage, newId, normalizeZine, slugify, ZINE_KINDS, type L3, type ZineIssue, type ZineKind, type ZinePage, type ZineSettings } from "@/lib/zine";
 import { ImageUploader } from "./ImageUploader";

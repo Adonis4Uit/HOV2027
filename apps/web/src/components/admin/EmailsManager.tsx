@@ -2,7 +2,8 @@
 import { useLocale } from "next-intl";
 import { useMemo, useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
-import { setMailSecret, setSetting } from "@/lib/actions/admin";
+import { setMailSecret } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import {
   DEFAULT_MAIL_SETTINGS, DESIGN_NAMES, DESIGNS, GROUPS, KIND_NAMES, LOCALES, designFor, renderEmail, sampleVars,

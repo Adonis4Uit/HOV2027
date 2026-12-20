@@ -3,7 +3,7 @@ import { NumInput } from "@/components/ui/NumInput";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { UMLink, UserMenuPanel, umLabel } from "@/components/layout/UserMenuPanel";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { USER_MENU_DEFAULT, UM_STYLES, type UL, type UMItem, type UMStyle, type UserMenu } from "@/lib/user-menu";
 import { IconPicker } from "./IconPicker";

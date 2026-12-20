@@ -12,7 +12,7 @@ import { aiProviders, askAi, type AiProv } from "@/lib/ai-client";
 import { favicon, modeOf } from "@/lib/ai-settings";
 import { useLocale } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { setBill } from "@/lib/ai-bill";
 import { BillLegend, BillTag, provHost } from "./BillTag";
 import { AI_BRAIN_DEFAULT, AI_KNOWLEDGE, AI_PLACES, normalizeAi, type AiBrain, type AiMode, type AiPlace, type AiSettings } from "@/lib/ai-settings";

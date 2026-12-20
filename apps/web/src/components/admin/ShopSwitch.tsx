@@ -1,7 +1,7 @@
 "use client";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 
 /** One-tap shop on/off, used on the overview and in settings. */

@@ -3,7 +3,7 @@ import { NumInput } from "@/components/ui/NumInput";
 import { useLocale } from "next-intl";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { ACCESS_DEFAULT, ACCESS_DEFS, SCAN_FREE_DEFAULT, SCAN_SCREENS, type Gate, type GateMode, type ScanScreen } from "@/lib/app-access";
 import { cn } from "@/lib/cn";
 import type { AppPlans } from "@/lib/settings";

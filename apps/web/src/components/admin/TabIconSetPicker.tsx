@@ -2,7 +2,7 @@
 import { useState, useTransition } from "react";
 import { TAB_KEYS, TAB_SETS, TabIcon, type TabSet } from "@/components/icons/TabIcons";
 import { useRouter } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { useToast } from "./Toaster";
 import { btnPrimary, Card } from "./ui";

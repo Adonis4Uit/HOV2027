@@ -523,7 +523,10 @@ Deno.serve(async (req) => {
   if (body.op === "models") {
     const k = String(body.provider ?? "");
     const r = await listModels(k);
-    return json({ ok: r.ok, error: r.error, models: r.models.map((m) => `${k}:${m.id}`), info: r.models.map((m) => ({ id: `${k}:${m.id}`, vision: m.vision, free: m.free })) });
+    // How each model is paid with the subscriptions of the house: free / sub (included) / paid (per use).
+    const subs0 = (await settings().catch(() => null))?.subs ?? [];
+    const bills = await Promise.all(r.models.map((m) => billingOf(`${k}:${m.id}`, subs0).catch(() => null)));
+    return json({ ok: r.ok, error: r.error, models: r.models.map((m) => `${k}:${m.id}`), info: r.models.map((m, i) => ({ id: `${k}:${m.id}`, vision: m.vision, free: m.free, billing: m.free ? "free" : bills[i] })) });
   }
   const cfg = await settings();
   SUBS = cfg.subs;

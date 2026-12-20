@@ -3,7 +3,7 @@ import { useLocale } from "next-intl";
 import { useMemo, useState, useTransition } from "react";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import type { SectionKey, Sections } from "@/lib/sections";
 import { useToast } from "./Toaster";

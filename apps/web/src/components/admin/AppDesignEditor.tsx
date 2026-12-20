@@ -6,7 +6,7 @@ import { useState, useTransition, type CSSProperties } from "react";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { TabIcon, type TabSet } from "@/components/icons/TabIcons";
 import { useRouter } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import {
   APP_BGS, APP_BRAND_DEFAULT, APP_SITE_DEFAULT, APP_DESIGNS, APP_DOCKS, APP_FONTS_BODY, APP_FONTS_DISPLAY, APP_HEADERS, APP_HOME_DEFAULT, APP_HOME_LABEL, APP_ICON_SETS, APP_TAB_ICON, APP_TAB_SETKEY, APP_TABS_DEFAULT,
   DESIGNS, FONT_CSS, FONT_LABEL, resolveLook, type AppBrand, type AppDesign, type AppTab, type L3,

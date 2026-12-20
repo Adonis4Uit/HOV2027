@@ -1,6 +1,6 @@
 "use client";
 import { useState, useTransition } from "react";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { useToast } from "./Toaster";
 
 export function StatsSwitch({ initial, label, saved }: { initial: boolean; label: string; saved: string }) {

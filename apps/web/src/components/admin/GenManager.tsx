@@ -9,7 +9,7 @@
  */
 import { useLocale } from "next-intl";
 import { useEffect, useMemo, useState, useTransition } from "react";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { aiModels, aiPing } from "@/lib/ai-client";
 import { AI_PROVIDERS } from "@/lib/ai-settings";
 import { cn } from "@/lib/cn";

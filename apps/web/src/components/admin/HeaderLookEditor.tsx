@@ -2,7 +2,7 @@
 import { NumInput } from "@/components/ui/NumInput";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DevicePreview } from "./DevicePreview";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { HEADER_DEFAULT, HEADER_FONTS, HEADER_ORIGINAL, HEADER_SKINS, headerCss, headerFontsHref, normalizeHeader, type HeaderStyle, type ItemStyle } from "@/lib/header-style";
 import { supabaseBrowser } from "@/lib/supabase/client";

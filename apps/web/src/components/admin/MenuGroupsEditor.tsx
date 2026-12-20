@@ -1,7 +1,7 @@
 "use client";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { MENU_GROUP_KEYS, MENU_GROUPS_DEFAULT, type MenuGroupKey, type MenuGroups } from "@/lib/menu-groups";
 import { useToast } from "./Toaster";

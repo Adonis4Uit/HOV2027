@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { HERO_VIDEOS } from "@/lib/hero-videos";
 import { PAGE_VIDEO_CHOICES, PAGE_VIDEO_OPACITY, PAGE_VIDEO_PAGES, type PageVideoChoice, type PageVideoPage, type PageVideos } from "@/lib/page-videos";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { btnGhost, Card } from "./ui";
 

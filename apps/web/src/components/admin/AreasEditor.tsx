@@ -7,7 +7,7 @@ import { NumInput } from "@/components/ui/NumInput";
 import { useLocale } from "next-intl";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { APP_AREAS_DEFAULT, AREA_DEFS, AREA_MODES, AREA_RULE_DEFAULT, type AppAreas, type AreaMode, type AreaRule } from "@/lib/app-areas";
 import { APP_PROMO_DEFAULT, type AppPromo } from "@/lib/app-promo";
 import { cn } from "@/lib/cn";

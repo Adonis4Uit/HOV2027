@@ -3,7 +3,7 @@ import { NumInput } from "@/components/ui/NumInput";
 import { useLocale } from "next-intl";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { NOTICES, noticeText, type Lang, type NoticeConfig, type NoticeDef } from "@/lib/notices";
 import { useToast } from "./Toaster";

@@ -1,7 +1,7 @@
 "use client";
 import { useLocale } from "next-intl";
 import { useState, useTransition } from "react";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { normalizeSeo, type L3, type SeoSettings } from "@/lib/seo";
 import { ImageUploader } from "./ImageUploader";

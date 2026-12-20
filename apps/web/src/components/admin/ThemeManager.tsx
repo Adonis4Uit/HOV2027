@@ -2,7 +2,7 @@
 import { useLocale } from "next-intl";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { CURSOR_FX, FX_DEFAULT, NAV_FX, POINTER_FX, SKY_FX, SKINS, THEME_TOKENS, themePalettes, type Palette, type SiteFx, type SiteTheme, type ThemeToken } from "@/lib/site-themes";
 import { useToast } from "./Toaster";

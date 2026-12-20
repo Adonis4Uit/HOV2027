@@ -6,7 +6,7 @@ import { useState, useTransition } from "react";
 import { SIGNS } from "@hov/astro/zodiac";
 import { Icon, ZODIAC_ICONS, type IconName } from "@/components/icons/Icon";
 import { Link, useRouter } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { eurOf } from "@/lib/money";
 import { HOME_BLOCK_KEYS, HOME_BLOCK_NEEDS, SECTION_KEYS, SECTION_PATHS, type HomeBlock, type HomeBlockKey, type SectionKey, type Sections, type ZodiacStyle } from "@/lib/sections";

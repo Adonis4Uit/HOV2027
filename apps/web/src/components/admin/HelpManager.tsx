@@ -2,7 +2,7 @@
 import { useLocale } from "next-intl";
 import { useState, useTransition } from "react";
 import { Icon, type IconName } from "@/components/icons/Icon";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { HELP_DEFAULT, HELP_ICONS, normalizeHelp, type HelpCat, type HelpItem, type HelpSettings, type L3 } from "@/lib/help";
 import { useToast } from "./Toaster";

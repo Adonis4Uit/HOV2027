@@ -2,7 +2,8 @@
 import { NumInput } from "@/components/ui/NumInput";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { refreshFx, setSetting } from "@/lib/actions/admin";
+import { refreshFx } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import type { AdminDict } from "@/lib/admin-i18n";
 import type { SiteSettings } from "@/lib/settings";
 import { ShopSwitch } from "./ShopSwitch";

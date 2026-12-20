@@ -9,7 +9,7 @@
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { Link } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { FILE_AREAS, USE_AREAS, USE_DEFAULT, type FileArea, type FilesSettings, type FilesUse, type FileStore, type UseArea, type UseStore } from "@/lib/files-settings";
 import { cn } from "@/lib/cn";
 import { ZoomViewer } from "@/components/aistudio/ZoomViewer";

@@ -2,7 +2,7 @@
 import { NumInput } from "@/components/ui/NumInput";
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { CHALLENGES_DEFAULT, EXTRAS_DEFAULT, type ExtrasSettings } from "@/lib/extras";
 import { FEATURE_DEFS, type Features } from "@/lib/features";

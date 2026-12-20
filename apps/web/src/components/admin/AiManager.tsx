@@ -12,7 +12,7 @@ import { useEffect, useMemo, useState, useTransition } from "react";
 import { setBill } from "@/lib/ai-bill";
 import { NumInput } from "@/components/ui/NumInput";
 import { Link, useRouter } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import type { AiCall } from "@/lib/ai-admin";
 import { cn } from "@/lib/cn";
 import { askVision, toDataUrl, visionOp, type VisionKind } from "@/lib/vision";

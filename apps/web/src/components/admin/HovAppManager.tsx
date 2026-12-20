@@ -4,7 +4,7 @@ import { SIGNS } from "@hov/astro/zodiac";
 import { useLocale } from "next-intl";
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { eurOf } from "@/lib/money";
 import { APP_SKINS, SKIN_SWATCH } from "@/lib/app-skins";

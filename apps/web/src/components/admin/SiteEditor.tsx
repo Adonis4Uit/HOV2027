@@ -10,7 +10,7 @@ import type { PageVideos } from "@/lib/page-videos";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { IconUpload } from "./IconUpload";
 import { Link } from "@/i18n/navigation";
-import { setSetting } from "@/lib/actions/admin";
+import { setSetting } from "@/lib/save-setting";
 import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
 import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, PAYMENT_DEFAULT, PAYMENT_FILES, type FooterCol, type L, type NavItem, type PaymentMethod } from "@/lib/site-structure";
