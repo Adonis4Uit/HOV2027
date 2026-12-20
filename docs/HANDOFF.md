@@ -1566,7 +1566,12 @@ account can continue.
   wrap); on the public site every grid child has `min-width:0` below 768 px. Re-check other admin pages on a phone.
 
 ### Left to do (in this order)
-1. When the queue is done, check `hov_import_queue` for failures and look at the crops listed above
+1. The wide 4K hero sheets (queue rows 19–21 and probably the other 2×2 hero sheets of 5.5K px) fail in `hov-import`
+   with WORKER_RESOURCE_LIMIT (decoding is too heavy for the edge function). Fix: shrink those sheets first
+   (e.g. in the Higgsfield sandbox to 2752 px wide, halve the crop numbers) or cut one crop per call, then reset
+   `tries=0, req=null` for those rows and re-schedule `hov-import-queue`. Until then those slots show a broken
+   picture in set 1/3: pin them to «2» in Admin › Images or use set 2.
+   When the queue is done, check `hov_import_queue` for failures and look at the crops listed above
    (contact sheets were made in the Higgsfield sandbox `~/g20/ct*.jpg`).
 2. Files source switch **Supabase · Mix · Server** per area (Site, HOV APP, AI library, Social):
    `files-settings.ts` (`FileStore` + "mix"), FileManager three-position switch, `/gen` route: server copy first,
