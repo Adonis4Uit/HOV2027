@@ -836,7 +836,7 @@
     "haveAccount": "Hai già un account?",
     "passwordHint": "Almeno 8 caratteri.",
     "newsletter": "Mandami le lettere di Venere: nuovi capi 1 of 1, drop e la previsione della mia Venere.",
-    "terms": "Accetto i <terms>termini</terms> e l'<privacy>informativa privacy</privacy>.",
+    "terms": "Accetto i <terms>termini</terms> e l’<privacy>informativa privacy</privacy>.",
     "checkEmail": "Abbiamo inviato un link di conferma a {email}. Aprilo per attivare l'account.",
     "resetSent": "Se esiste un account con questo indirizzo, è in arrivo un link per impostare una nuova password.",
     "sendReset": "Invia il link",
@@ -1658,7 +1658,7 @@
     "hide": "Nascondi",
     "disabling": "Disattivo…",
     "ciaoKicker": "Ingresso del team",
-    "ciaoTitle": "Ciao bella",
+    "ciaoTitle": "Felici di rivederti",
     "ciaoLead": "Accedi con il tuo account per entrare nel sito, anche quando è chiuso."
   },
   "About": {
