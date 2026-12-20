@@ -1603,3 +1603,7 @@ account can continue.
   GenManager «Models of this product» (`Chain`), in the test run «Only this model» field and in Admin › AI › models
   for each task (`AiAssistant.tsx`, which is also where AI Venus Studio / Venus Mini take their models from).
   Any new «provider:model» field must get the same «⌕» button.
+- 10:55 fixes (owner screenshot): the «Default 1/2/3/Mix» switch in Admin › Images is now a 2-column grid on phones (it
+  went off the screen). A set picture that is not in Storage yet never shows broken: `getMediaOverrides` lists the
+  `gen/v1`, `gen/v3`, `gen/hero` folders (cached 5 min, `genExisting`) and falls back to the classic picture; the admin
+  tile falls back to the original on an image error.

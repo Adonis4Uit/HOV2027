@@ -81,6 +81,26 @@ export async function getEmblemOverrides(): Promise<Record<string, string>> {
   return Object.fromEntries(SIGN_KEYS.filter((s) => o[`emblem.${s}`]).map((s) => [s, o[`emblem.${s}`]!]));
 }
 
+/** Which built-in set pictures are really in Storage (cached 5 min), so a picture not imported yet never shows broken. */
+let GENSEEN: { at: number; set: Set<string> } | null = null;
+async function genExisting(sb: ReturnType<typeof createPublicClient>): Promise<Set<string> | null> {
+  if (GENSEEN && Date.now() - GENSEEN.at < 300_000) return GENSEEN.set;
+  try {
+    const dirs = new Set<string>();
+    for (const m of [SET_PATHS.d1, SET_PATHS.d3, SET_PATHS.d2]) for (const p of Object.values(m)) dirs.add(p.split("/").slice(0, -1).join("/"));
+    const set = new Set<string>();
+    await Promise.all([...dirs].map(async (dir) => {
+      const { data, error } = await sb.storage.from("media").list(`gen/${dir}`, { limit: 1000 });
+      if (error) throw error;
+      for (const f of data ?? []) if (f.id) set.add(dir ? `${dir}/${f.name}` : f.name);
+    }));
+    GENSEEN = { at: Date.now(), set };
+    return set;
+  } catch {
+    return GENSEEN?.set ?? null;
+  }
+}
+
 /** Own uploads (site_media) plus, where no upload exists, the modern «Default 1» picture of the slots that have one. */
 export const getMediaOverrides = cache(async function getMediaOverrides(): Promise<Record<string, string>> {
   try {
@@ -90,7 +110,11 @@ export const getMediaOverrides = cache(async function getMediaOverrides(): Promi
     const d = normalizeMediaDefaults(def?.value);
     if (!d.custom) for (const k of Object.keys(own)) delete own[k];
     const keys = new Set([...Object.keys(SET_PATHS.d1), ...Object.keys(SET_PATHS.d3), ...Object.keys(SET_PATHS.d2)]);
-    const modern = Object.fromEntries([...keys].filter((k) => !own[k]).map((k) => [k, pathOf(setOf(d, k), k)]).filter(([, p]) => !!p).map(([k, p]) => [k, `${GEN}/${p}`]));
+    const have = await genExisting(sb);
+    // A set picture that is not in Storage yet falls back to the classic one (or the slot's original).
+    const ok = (p: string | null | undefined) => !!p && (!have || have.has(p));
+    const pick = (k: string) => { const p = pathOf(setOf(d, k), k); if (ok(p)) return p; const c = pathOf("d2", k); return ok(c) ? c : undefined; };
+    const modern = Object.fromEntries([...keys].filter((k) => !own[k]).map((k) => [k, pick(k)]).filter(([, p]) => !!p).map(([k, p]) => [k, `${GEN}/${p}`]));
     // «Default 4»: the owner's saved set wins over the built-in sets (slots it doesn't have fall back to «1»).
     const d4 = d.pick === "d4" ? Object.fromEntries(Object.entries(d.d4 ?? {}).filter(([k]) => !own[k] && !d.slots[k])) : {};
     return { ...modern, ...d4, ...own };

@@ -89,7 +89,10 @@ function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; u
   const [lib, setLib] = useState(false);
   const libText = libraryLabels(useLocale()).open;
   const set = pin ?? (site === "mix" ? null : site);
-  const src = url || (set === "d1" && slot.modern ? slot.modern : set === "d3" && slot.d3 ? slot.d3 : slot.original);
+  const [bad, setBad] = useState("");
+  const want = url || (set === "d1" && slot.modern ? slot.modern : set === "d3" && slot.d3 ? slot.d3 : slot.original);
+  // A set picture not imported yet (or a broken link) shows the original instead of an empty frame.
+  const src = bad && bad === String(want) ? slot.original : want;
   const avail = setsOf(slot.key);
   const toast = useToast();
   const done = (r: { ok: boolean; error?: string }) => {
@@ -122,7 +125,7 @@ function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; u
       <div className={cn("relative aspect-[3/4] bg-[#0C0B0D]", (slot.key === "hero" || slot.group === "pages") && "aspect-[4/3]", (slot.group === "planets" || slot.group === "emblems") && "aspect-square")}>
         <Image src={src} alt="" fill sizes="240px" aria-hidden className="scale-110 object-cover opacity-40 blur-xl" />
         <SourceBadge src={src} />
-        <Image src={src} alt="" fill sizes="240px" className={cn("object-contain transition", pending && "opacity-40")} placeholder={typeof src === "string" ? "empty" : "blur"} />
+        <Image src={src} alt="" fill sizes="240px" onError={() => { if (src !== slot.original) setBad(String(want)); }} className={cn("object-contain transition", pending && "opacity-40")} placeholder={typeof src === "string" ? "empty" : "blur"} />
         <ZoomButton images={[typeof src === "string" ? src : src.src]} className="absolute top-2 right-2" />
         {url && <span className="absolute top-2 left-2 rounded bg-[#B08D57] px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-black uppercase">{t.custom}</span>}
         {pending && <span className="absolute inset-0 m-auto h-6 w-6 animate-spin rounded-full border-2 border-white border-t-transparent" />}
@@ -161,9 +164,9 @@ function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; u
 
 function SetSwitch({ value, labels, disabled, onChange, has4 }: { value: MediaPick; labels: string[]; disabled?: boolean; onChange: (v: MediaPick) => void; has4?: boolean }) {
   return (
-    <div className="flex shrink-0 flex-wrap rounded-2xl border border-black/10 p-1 text-xs dark:border-white/15">
+    <div className="grid w-full min-w-0 max-w-full grid-cols-2 gap-1 rounded-2xl border border-black/10 p-1 text-xs sm:flex sm:w-auto sm:flex-wrap dark:border-white/15">
       {(["d1", "d2", "d3", "mix", "d4"] as const).filter((v) => v !== "d4" || has4).map((v, i) => (
-        <button key={v} type="button" disabled={disabled} onClick={() => onChange(v)} className={cn("h-8 rounded-full px-3.5 whitespace-nowrap transition", value === v ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 dark:text-white/60")}>
+        <button key={v} type="button" disabled={disabled} onClick={() => onChange(v)} className={cn("min-h-8 min-w-0 rounded-full px-3 py-1.5 text-center leading-tight transition sm:whitespace-nowrap", value === v ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 dark:text-white/60")}>
           {labels[i]}
         </button>
       ))}
