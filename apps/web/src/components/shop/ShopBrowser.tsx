@@ -271,8 +271,8 @@ export function ShopBrowser({
         <span className="mr-1 basis-full text-[10px] tracking-[0.28em] text-muted uppercase sm:basis-auto">{t("elements")}</span>
         <div className="grid w-full grid-cols-4 gap-1.5 sm:flex sm:w-auto sm:gap-2">
           {(["fire", "earth", "air", "water"] as const).map((e) => (
-            <button key={e} type="button" aria-pressed={f.element === e} onClick={() => setF((p) => ({ ...p, element: p.element === e ? null : e }))} className={cn("inline-flex h-8 min-w-0 items-center justify-center gap-1 rounded-full border px-1.5 text-[9px] tracking-[0.08em] whitespace-nowrap uppercase transition-all sm:gap-1.5 sm:px-3 sm:text-[10px] sm:tracking-[0.16em]", f.element === e ? "border-gold bg-gold/15 text-ink" : "border-hairline text-muted hover:border-ink hover:text-ink")}>
-              <Icon name={e} className="h-3 w-3 shrink-0 text-gold sm:h-3.5 sm:w-3.5" /> <span className="min-w-0 truncate">{t(`element.${e}` as "element.fire")}</span>
+            <button key={e} type="button" aria-pressed={f.element === e} onClick={() => setF((p) => ({ ...p, element: p.element === e ? null : e }))} className={cn("inline-flex h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-2xl border px-1 text-[9px] tracking-[0.08em] whitespace-nowrap uppercase transition-all sm:h-8 sm:flex-row sm:gap-1.5 sm:rounded-full sm:px-3 sm:text-[10px] sm:tracking-[0.16em]", f.element === e ? "border-gold bg-gold/15 text-ink" : "border-hairline text-muted hover:border-ink hover:text-ink")}>
+              <Icon name={e} className="h-3 w-3 shrink-0 text-gold sm:h-3.5 sm:w-3.5" /> <span className="max-w-full min-w-0 truncate">{t(`element.${e}` as "element.fire")}</span>
             </button>
           ))}
         </div>
