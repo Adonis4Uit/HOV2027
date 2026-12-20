@@ -9,12 +9,15 @@ import { SignGlyph } from "@/components/ui/SignGlyph";
 import { signNames } from "@/lib/i18n-helpers";
 import type { Sign } from "@hov/astro/zodiac";
 import { BirthdayCard } from "@/components/account/BirthdayCard";
+import { MyMeasures } from "@/components/lab/LabAccount";
 
 export default async function ProfilePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const { profile, supabase, user } = await getSession();
   const t = await getTranslations("Account.profile");
+  const tmm = await getTranslations("MyMeasures");
+  const tfig = await getTranslations("HovApp.figure");
   const ts = await getTranslations("Account.saved");
   const { signs } = await signNames();
   const ta = await getTranslations("Astrology");
@@ -71,6 +74,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
         )}
       </Panel>
       {profile?.birth_date && <BirthdayCard birthDate={profile.birth_date} sun={chart?.sun ?? null} locale={locale} />}
+      <MyMeasures labels={{ title: tmm("title"), lead: tmm("lead"), size: tmm("size"), shop: tmm("shop"), reset: tmm("reset"), saved: tmm("saved"), m: tfig.raw("m") as Record<string, string> }} />
       <Panel title={ts("title")}>
         <p className="mb-6 max-w-xl text-[15px] leading-relaxed text-muted">{ts("lead")}</p>
         <SavedCharts charts={(charts ?? []) as SavedChart[]} signNames={signs} cityOf={cityOf} />

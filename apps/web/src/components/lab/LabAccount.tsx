@@ -7,7 +7,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { cleanMeasures, loadMeasures, saveMeasures, type Measures } from "@/lib/figure";
+import { cleanMeasures, loadMeasures, MEASURE_KEYS, saveMeasures, type Measures } from "@/lib/figure";
 import { CLUB_TIERS, clubOf, EASE, fitWord, parseMeasures, type FitWord } from "@/lib/lab";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
@@ -325,5 +325,51 @@ export function MyCertificates({ empty, open }: { empty: string; open: string })
         </li>
       ))}
     </ul>
+  );
+}
+
+/** EU women's sizes by bust / waist / hips (cm, the middle of each size). */
+const EU: [string, string, number, number, number][] = [["XS", "34", 80, 63, 88], ["S", "36", 84, 67, 92], ["M", "38", 88, 71, 96], ["M", "40", 92, 75, 100], ["L", "42", 97, 80, 105], ["XL", "44", 102, 85, 110], ["XL", "46", 108, 91, 116], ["XXL", "48", 114, 97, 122]];
+function sizeOf(m: Measures): { letter: string; eu: string } | null {
+  const have = (["bust", "waist", "hips"] as const).filter((k) => m[k]);
+  if (!have.length) return null;
+  const i = (k: "bust" | "waist" | "hips") => ({ bust: 2, waist: 3, hips: 4 })[k];
+  // The size whose middle is closest; the largest of the three lines wins (a garment must close).
+  const idx = Math.max(...have.map((k) => EU.reduce((best, row, j) => (Math.abs(row[i(k)] - m[k]!) < Math.abs(EU[best]![i(k)] - m[k]!) ? j : best), 0)));
+  return { letter: EU[idx]![0], eu: EU[idx]![1] };
+}
+
+/** Account › Profile: my personal size guide — every measure, saved with the profile, the size it gives, back to empty. */
+export function MyMeasures({ labels }: { labels: { title: string; lead: string; size: string; shop: string; reset: string; saved: string; m: Record<string, string> } }) {
+  const t = useTranslations("Lab.measures");
+  const { m, save } = useMeasures();
+  const [draft, setDraft] = useState<Record<string, string>>({});
+  const [ok, setOk] = useState(false);
+  const size = sizeOf(m);
+  return (
+    <section className="border border-hairline p-6 md:p-8">
+      <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{labels.title}</p>
+      <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">{labels.lead}</p>
+      <form className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4" onSubmit={(e) => { e.preventDefault(); save({ ...m, ...Object.fromEntries(Object.entries(draft).filter(([, v]) => v.trim()).map(([k, v]) => [k, Number(v.replace(",", "."))])) }); setOk(true); setTimeout(() => setOk(false), 2500); }}>
+        {MEASURE_KEYS.map((k) => (
+          <label key={k} className="text-[10px] tracking-[0.16em] text-muted uppercase">{labels.m[k] ?? k}
+            <input inputMode="decimal" defaultValue={m[k] ?? ""} key={`${k}${m[k] ?? ""}`} onChange={(e) => setDraft((d) => ({ ...d, [k]: e.target.value }))} placeholder="cm" className={cn(input, "mt-1")} />
+          </label>
+        ))}
+        <div className="col-span-2 flex flex-wrap items-center gap-2 sm:col-span-4">
+          <button type="submit" className={btn}>{t("save")}</button>
+          <button type="button" className={ghost} onClick={() => { save({}); setDraft({}); }}>{labels.reset}</button>
+          {ok && <span role="status" className="text-sm text-gold">✓ {labels.saved}</span>}
+        </div>
+        <p className="col-span-2 text-xs leading-relaxed text-muted sm:col-span-4">{t("privacy")}</p>
+      </form>
+      {size && (
+        <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-hairline pt-5">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-ink font-display text-2xl text-bg">{size.letter}</span>
+          <span><span className="block text-[10px] tracking-[0.24em] text-muted uppercase">{labels.size}</span><span className="block font-display text-2xl">{size.letter} · EU {size.eu}</span></span>
+          <Link href={`/shop?size=${encodeURIComponent(size.letter)}`} className={cn(ghost, "ml-auto")}>{labels.shop} →</Link>
+        </div>
+      )}
+    </section>
   );
 }

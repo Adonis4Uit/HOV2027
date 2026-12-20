@@ -8467,5 +8467,13 @@
     "title": "La ruota delle stagioni",
     "lead": "Il Sole attraversa un segno al mese e lo colora dei suoi colori. Adesso è la stagione di {sign}. Accanto a ogni segno, la data in cui comincia la sua stagione.",
     "now": "Adesso"
+  },
+  "MyMeasures": {
+    "title": "La mia guida alle taglie",
+    "lead": "Salva le tue misure una volta: su ogni pagina di un capo vedrai se ti sta, e qui la taglia che ne risulta.",
+    "size": "La tua taglia",
+    "shop": "Capi della mia taglia",
+    "reset": "Cancella le misure",
+    "saved": "Salvato"
   }
 }

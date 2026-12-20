@@ -8467,5 +8467,13 @@
     "title": "The wheel of the seasons",
     "lead": "The Sun walks one sign a month and colours it. Now it is the season of {sign}. Next to each sign, the date its season starts.",
     "now": "Now"
+  },
+  "MyMeasures": {
+    "title": "My size guide",
+    "lead": "Save your measures once: on every piece page you will see whether it fits, and here the size they give.",
+    "size": "Your size",
+    "shop": "Pieces in my size",
+    "reset": "Clear my measures",
+    "saved": "Saved"
   }
 }
