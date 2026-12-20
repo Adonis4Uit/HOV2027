@@ -3,6 +3,7 @@ import { DockPreview } from "@/components/admin/DockPreview";
 import { HeaderLookEditor } from "@/components/admin/HeaderLookEditor";
 import { UserMenuEditor } from "@/components/admin/UserMenuEditor";
 import { BottomNavEditor } from "@/components/admin/BottomNavEditor";
+import { MenuGroupsEditor } from "@/components/admin/MenuGroupsEditor";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { SectionsManager } from "@/components/admin/SectionsManager";
 import { SiteEditor } from "@/components/admin/SiteEditor";
@@ -60,6 +61,7 @@ export default async function AdminMenus({ params, searchParams }: { params: Pro
           <Link key={k} href={`/admin/menus?m=${k}`} className={cn("shrink-0 rounded-full px-4 py-2 text-sm transition", m === k ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 hover:bg-black/5 dark:text-white/60 dark:hover:bg-white/5")}>{t.tabs[k]}</Link>
         ))}
       </nav>
+      {m === "top" && <div className="mb-6"><MenuGroupsEditor initial={s.menuGroups} locale={locale} savedLabel={d.common.saved} /></div>}
       {(m === "top" || m === "footer") && (
         <SiteEditor key={m} only={m === "top" ? "nav" : "footer"} d={d} locale={locale} defaults={{ nav, footer }} initial={{ nav: s.nav, navExtra: s.navExtra, footer: s.footer, payments: s.paymentMethods, heroVideo: s.heroVideo }} />
       )}

@@ -1,6 +1,6 @@
 "use client";
 import { TestReturn } from "@/components/admin/TestReturn";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Icon, type IconName } from "@/components/icons/Icon";
@@ -16,6 +16,7 @@ import { useSiteUi } from "@/components/ui/SiteUi";
 import { setMyMobileNav } from "@/lib/actions/account";
 import { useMobileNav } from "./BottomBar";
 import { InstallApp } from "./InstallApp";
+import { MENU_GROUPS_DEFAULT, type MenuGroups } from "@/lib/menu-groups";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
@@ -33,6 +34,7 @@ export function MobileMenu({
   closeLabel,
   footnote,
   groupNames,
+  groupsCfg = MENU_GROUPS_DEFAULT,
 }: {
   items: Item[];
   secondary: Item[];
@@ -40,6 +42,7 @@ export function MobileMenu({
   label: string;
   closeLabel: string;
   footnote: string;
+  groupsCfg?: MenuGroups;
 }) {
   const [open, setOpen] = useState(false);
   const searchLabel = useTranslations("Search")("ph");
@@ -51,6 +54,40 @@ export function MobileMenu({
   const um = userMenu ?? USER_MENU_DEFAULT;
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
+
+  const tn = useTranslations("Nav");
+  const panel = useRef<HTMLDivElement>(null);
+  // «More below»: a fade over the last entries and a small hint while the menu can still scroll down.
+  const [more, setMore] = useState(false);
+  const check = useCallback(() => {
+    const el = panel.current;
+    if (!el) return;
+    setMore(el.scrollHeight - el.scrollTop - el.clientHeight > 28);
+  }, []);
+  useEffect(() => {
+    if (!open) return;
+    const id = window.setTimeout(check, 60);
+    window.addEventListener("resize", check);
+    return () => {
+      window.clearTimeout(id);
+      window.removeEventListener("resize", check);
+    };
+  }, [open, check]);
+
+  // Each visitor's own open/closed groups, remembered in the browser (unless the owner turned that off).
+  const [mine, setMine] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    if (!groupsCfg.remember) return;
+    try { setMine(JSON.parse(localStorage.getItem("hov-mm-groups") || "{}")); } catch {}
+  }, [groupsCfg.remember]);
+  const isOpen = (g: string) => mine[g] ?? groupsCfg.open[g as keyof MenuGroups["open"]] ?? true;
+  const toggleGroup = (g: string, v: boolean) => {
+    if (isOpen(g) === v) return;
+    const next = { ...mine, [g]: v };
+    setMine(next);
+    if (groupsCfg.remember) try { localStorage.setItem("hov-mm-groups", JSON.stringify(next)); } catch {}
+    window.setTimeout(check, 80);
+  };
 
   useEffect(() => setMounted(true), []);
   useEffect(() => setOpen(false), [pathname]);
@@ -89,8 +126,10 @@ export function MobileMenu({
             aria-modal="true"
             aria-label={label}
             data-lenis-prevent
+            ref={panel}
+            onScroll={check}
             className={cn(
-              "fixed inset-x-0 top-[var(--hov-header-h)] bottom-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-bg text-ink transition-[opacity,visibility] duration-500 xl:hidden",
+              "hov-mm fixed inset-x-0 top-[var(--hov-header-h)] bottom-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-bg text-ink transition-[opacity,visibility] duration-500 xl:hidden",
               open ? "visible opacity-100" : "invisible opacity-0",
             )}
           >
@@ -156,11 +195,11 @@ export function MobileMenu({
                 );
                 if (!list.some((it) => it.group)) return list.map(row);
                 const order = ["grpOracle", "grpBoutique", "grpHouse", "grpMore"];
-                return order.map((g, gi) => {
+                return order.map((g) => {
                   const xs = list.filter((it) => (it.group ?? "grpMore") === g);
                   if (!xs.length) return null;
                   return (
-                    <details key={g} open={gi === 0} className="group/g border-t border-hairline pt-2">
+                    <details key={g} open={isOpen(g)} onToggle={(e) => toggleGroup(g, (e.currentTarget as HTMLDetailsElement).open)} className="group/g border-t border-hairline pt-2">
                       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-display text-xl [&::-webkit-details-marker]:hidden">
                         {groupNames?.[g] ?? g}
                         <span className="flex items-center gap-2 font-mono text-[10px] text-muted">{xs.length}<svg aria-hidden viewBox="0 0 10 6" className="h-1.5 w-2.5 transition-transform group-open/g:rotate-180"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg></span>
@@ -180,6 +219,23 @@ export function MobileMenu({
             <p className="mt-auto border-t border-hairline px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
               {footnote}
             </p>
+          </div>,
+          document.body,
+        )}
+      {mounted &&
+        createPortal(
+          <div aria-hidden={!more} className={cn("hov-mm-more pointer-events-none fixed inset-x-0 bottom-0 z-[41] h-28 transition-opacity duration-500 xl:hidden", open && more ? "opacity-100" : "opacity-0")}>
+            <span className="absolute inset-0 bg-gradient-to-b from-transparent via-bg/80 to-bg" />
+            <button
+              type="button"
+              tabIndex={open && more ? 0 : -1}
+              onClick={() => panel.current?.scrollBy({ top: panel.current.clientHeight * 0.7, behavior: "smooth" })}
+              className={cn("absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-gold/50 bg-bg/90 px-4 py-2 text-[10px] tracking-[0.22em] whitespace-nowrap text-ink uppercase shadow-[0_10px_30px_-12px_rgba(0,0,0,0.35)] backdrop-blur-sm", open && more && "pointer-events-auto")}
+            >
+              <span className="hov-mm-dots flex gap-1" aria-hidden><i /><i /><i /></span>
+              {tn("moreBelow")}
+              <svg aria-hidden viewBox="0 0 10 6" className="hov-mm-arrow h-1.5 w-2.5 text-gold"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
+            </button>
           </div>,
           document.body,
         )}

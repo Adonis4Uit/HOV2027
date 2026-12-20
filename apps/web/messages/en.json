@@ -57,7 +57,8 @@
     "grpOracle": "Astrology and oracle",
     "grpBoutique": "Boutique",
     "grpHouse": "House and community",
-    "grpMore": "More"
+    "grpMore": "More",
+    "moreBelow": "Scroll, there is more"
   },
   "Transit": {
     "now": "Venus in {sign}",

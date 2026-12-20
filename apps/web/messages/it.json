@@ -57,7 +57,8 @@
     "grpOracle": "Astrologia e oracolo",
     "grpBoutique": "Boutique",
     "grpHouse": "Casa e comunità",
-    "grpMore": "Altro"
+    "grpMore": "Altro",
+    "moreBelow": "Scorri, c’è altro"
   },
   "Transit": {
     "now": "Venere in {sign}",

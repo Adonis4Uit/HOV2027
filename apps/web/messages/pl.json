@@ -57,7 +57,8 @@
     "grpOracle": "Astrologia i wyrocznia",
     "grpBoutique": "Butik",
     "grpHouse": "Dom i społeczność",
-    "grpMore": "Więcej"
+    "grpMore": "Więcej",
+    "moreBelow": "Przewiń, jest więcej"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",

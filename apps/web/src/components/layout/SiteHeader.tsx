@@ -34,7 +34,8 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
     // A sub-menu always opens with the entry itself, so its own page stays one click away.
     return { ...own, children: kids.length && !kids.some((c) => c.href === x.href) ? [own, ...kids] : kids };
   });
-  const groupsOn = (await getSettings()).features.menuGroups !== false;
+  const st = await getSettings();
+  const groupsOn = st.features.menuGroups !== false;
   // With groups on, «Astrology» on the computer opens every oracle tool (not only the two of its sub-menu).
   if (groupsOn) {
     const astro = nav.find((x) => x.href === "/astrology");
@@ -65,6 +66,7 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
             label={t("menu")}
             closeLabel={t("close")}
             footnote={t("menuNote")}
+            groupsCfg={st.menuGroups}
           />
           <PrefsMenu className="md:hidden" />
           <nav className="hov-hd-nav hidden items-center gap-5 xl:flex 2xl:gap-7">

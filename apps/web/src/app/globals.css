@@ -724,3 +724,16 @@ html[data-spacing] p, html[data-spacing] li { line-height: 1.85 !important; lett
 [data-app-mat="couture"] main .app-tile:hover { box-shadow: 0 0 0 1px rgb(var(--app-halo) / .35), 0 20px 40px -24px rgb(var(--app-halo) / .45); transform: translateY(-2px); }
 [data-app-mat="couture"] > header { background-color: rgb(var(--app-deep) / .55); }
 @media (prefers-reduced-motion: reduce) { [data-app-mat="couture"] main .app-tile:hover { transform: none; } }
+
+/* Phone menu: it ends above the bottom bar, and «more below» sits on its lower edge. */
+html[data-bottombar] .hov-mm { bottom: calc(4rem + env(safe-area-inset-bottom)); }
+@media (min-width: 768px) { html[data-bottombar] .hov-mm { bottom: 0; } }
+html[data-bottombar] .hov-mm-more { bottom: calc(4rem + env(safe-area-inset-bottom)); }
+@media (min-width: 768px) { html[data-bottombar] .hov-mm-more { bottom: 0; } }
+.hov-mm-arrow { animation: hov-mm-bob 1.6s ease-in-out infinite; }
+@keyframes hov-mm-bob { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
+.hov-mm-dots i { display: block; width: 4px; height: 4px; border-radius: 9999px; background: var(--color-gold); opacity: .35; animation: hov-mm-dot 1.4s ease-in-out infinite; }
+.hov-mm-dots i:nth-child(2) { animation-delay: .18s; }
+.hov-mm-dots i:nth-child(3) { animation-delay: .36s; }
+@keyframes hov-mm-dot { 0%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(2px); } }
+@media (prefers-reduced-motion: reduce) { .hov-mm-arrow, .hov-mm-dots i { animation: none; } }

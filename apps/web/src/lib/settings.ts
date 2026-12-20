@@ -1,3 +1,4 @@
+import { MENU_GROUPS_DEFAULT, normalizeMenuGroups, type MenuGroups } from "./menu-groups";
 import { LEGAL_DEFAULT, normalizeLegal, type LegalSettings } from "./legal";
 import { normalizePageVideos, type PageVideos } from "./page-videos";
 import { HEADER_DEFAULT, normalizeHeader, type HeaderStyle } from "./header-style";
@@ -111,6 +112,8 @@ export type SiteSettings = {
   footer: FooterCol[];
   heroVideo: HeroVideoKey;
   pageVideos: PageVideos;
+  /** Phone menu groups: open or closed at first (Admin › Menus › Top menu). */
+  menuGroups: MenuGroups;
   /** HOV APP design and brand (admin only). */
   appBrand: AppBrand;
   sections: Sections;
@@ -175,6 +178,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   footer: FOOTER_DEFAULT,
   heroVideo: "still",
   pageVideos: {},
+  menuGroups: MENU_GROUPS_DEFAULT,
   appBrand: APP_BRAND_DEFAULT,
   sections: SECTIONS_DEFAULT,
   home: HOME_DEFAULT,
@@ -227,6 +231,7 @@ export async function getSettings(): Promise<SiteSettings> {
       footer: Array.isArray(m.footer) && m.footer.length ? (m.footer as FooterCol[]) : FOOTER_DEFAULT,
       heroVideo: HERO_KEYS.find((x) => x === m.hero_video) ?? "still",
       pageVideos: normalizePageVideos(m.page_videos),
+      menuGroups: normalizeMenuGroups(m.menu_groups),
       features: normalizeFeatures(m.features),
       extras: normalizeExtras(m.extras),
       appBrand: normalizeAppBrand(m.app_brand),
