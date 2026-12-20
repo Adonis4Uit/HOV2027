@@ -24,11 +24,15 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
   const ts = await getTranslations("Signs");
   const fmt = await getFormatter();
   const lang = pickLang(locale);
-  const [{ data: orders }, { count: wish }, { data: readings }] = await Promise.all([
+  const [{ data: orders }, { count: wish }, { data: readings }, { data: vp }] = await Promise.all([
     supabase.from("orders").select("id, number, status, total, currency, created_at").order("created_at", { ascending: false }).limit(3),
     supabase.from("wishlist").select("product_id", { count: "exact", head: true }),
     supabase.from("readings").select("id, kind, status").order("created_at", { ascending: false }).limit(5),
+    // Venus Points: the last movements of the wallet (shared with the HOV APP).
+    supabase.from("app_ledger").select("id, delta, balance, reason, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(8),
   ]);
+  const tw = await getTranslations("HovApp.wallet");
+  const vpRows = (vp ?? []) as { id: number; delta: number; balance: number; reason: string; created_at: string }[];
   const birth = profile?.birth_date as string | null;
   const venus = profile?.venus_sign as Sign | null;
   const matrix = birth ? destinyMatrix(birth) : null;
@@ -130,6 +134,28 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
         ) : (
           <p className="text-sm text-muted">{t("orders.empty")}</p>
         )}
+      </Panel>
+
+      <Panel title={t("overview.vp")} className="xl:col-span-2" action={<Link href="/hovapp" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{t("overview.vpMore")}</Link>}>
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+          <div className="flex shrink-0 items-center gap-4">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full border border-gold bg-gold/10 font-display text-2xl text-gold">♀</span>
+            <span>
+              <span className="block font-display text-4xl leading-none">{vpRows[0]?.balance ?? 0}</span>
+              <span className="mt-1 block text-[10px] tracking-[0.24em] text-muted uppercase">{t("overview.vpBalance")}</span>
+            </span>
+          </div>
+          {vpRows.length ? (
+            <ul className="min-w-0 flex-1 divide-y divide-hairline">
+              {vpRows.map((e) => (
+                <li key={e.id} className="flex items-center justify-between gap-3 py-2 text-sm">
+                  <span className="min-w-0 truncate">{tw(`reason.${["welcome", "order", "premium", "unlock", "grant"].includes(e.reason) ? e.reason : "other"}` as "reason.other")}<span className="ml-2 text-[11px] text-muted">{fmt.dateTime(new Date(e.created_at), { dateStyle: "medium" })}</span></span>
+                  <span className={`shrink-0 font-mono tabular-nums ${e.delta < 0 ? "text-muted" : "text-gold"}`}>{e.delta > 0 ? "+" : ""}{e.delta}</span>
+                </li>
+              ))}
+            </ul>
+          ) : <p className="text-sm text-muted">{t("overview.vpEmpty")}</p>}
+        </div>
       </Panel>
 
       <div className="grid grid-cols-2 gap-6">

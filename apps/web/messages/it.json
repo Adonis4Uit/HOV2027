@@ -949,7 +949,11 @@
       "deepTitle": "La tua Venere, Matrice e numeri, letti per intero",
       "adminTitle": "Fai parte del team",
       "adminText": "Apri lo Studio per gestire capi, ordini, letture, utenti e Journal.",
-      "adminCta": "Apri la dashboard"
+      "adminCta": "Apri la dashboard",
+      "vp": "Venus Point",
+      "vpMore": "Portafoglio nella HOV APP",
+      "vpBalance": "saldo",
+      "vpEmpty": "Ancora nessun movimento. I punti li raccogli con gli acquisti e nella HOV APP."
     },
     "orders": {
       "empty": "Nessun ordine.",

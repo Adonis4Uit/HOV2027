@@ -949,7 +949,11 @@
       "deepTitle": "Your Venus, Matrix and numbers, read in full",
       "adminTitle": "You are part of the team",
       "adminText": "Open the Studio to manage pieces, orders, readings, users and the Journal.",
-      "adminCta": "Open the dashboard"
+      "adminCta": "Open the dashboard",
+      "vp": "Venus Points",
+      "vpMore": "Wallet in the HOV APP",
+      "vpBalance": "balance",
+      "vpEmpty": "No movements yet. You collect points with purchases and in the HOV APP."
     },
     "orders": {
       "empty": "No orders yet.",

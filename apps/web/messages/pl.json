@@ -949,7 +949,11 @@
       "deepTitle": "Twoja Wenus, Matryca i liczby, odczytane w całości",
       "adminTitle": "Należysz do zespołu",
       "adminText": "Otwórz Studio, aby zarządzać rzeczami, zamówieniami, odczytami, użytkownikami i Journalem.",
-      "adminCta": "Otwórz panel"
+      "adminCta": "Otwórz panel",
+      "vp": "Punkty Wenus",
+      "vpMore": "Portfel w HOV APP",
+      "vpBalance": "saldo",
+      "vpEmpty": "Jeszcze żadnych ruchów. Punkty zbierasz z zakupami i w HOV APP."
     },
     "orders": {
       "empty": "Nie masz jeszcze zamówień.",
