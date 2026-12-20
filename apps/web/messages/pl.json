@@ -7167,7 +7167,17 @@
         "name": "Muladhara · korzeń",
         "area": "ciało, bezpieczeństwo"
       }
-    }
+    },
+    "stageOpen": "Otwórz matrycę na pełnym ekranie",
+    "stageSpin": "Obrót",
+    "stageZoomIn": "Powiększ",
+    "stageZoomOut": "Pomniejsz",
+    "stageReset": "Wróć do widoku domyślnego",
+    "stageClose": "Zamknij",
+    "stagePaths": "Ścieżki",
+    "stageSheet": "Pokaż lub ukryj opis",
+    "stageStyle": "W stylu",
+    "stageHint": "Przeciągnij, aby obrócić matrycę; dotknij punktu, aby go przeczytać. Esc zamyka."
   },
   "Angel": {
     "kicker": "Liczby i godziny",

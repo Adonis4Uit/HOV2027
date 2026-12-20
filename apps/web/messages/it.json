@@ -7167,7 +7167,17 @@
         "name": "Muladhara · radice",
         "area": "corpo, sicurezza"
       }
-    }
+    },
+    "stageOpen": "Apri la matrice a schermo intero",
+    "stageSpin": "Rotazione",
+    "stageZoomIn": "Ingrandisci",
+    "stageZoomOut": "Rimpicciolisci",
+    "stageReset": "Torna alla vista predefinita",
+    "stageClose": "Chiudi",
+    "stagePaths": "Percorsi",
+    "stageSheet": "Mostra o nascondi la scheda",
+    "stageStyle": "Nello stile",
+    "stageHint": "Trascina per inclinare la matrice; tocca un punto per leggerlo. Esc chiude."
   },
   "Angel": {
     "kicker": "Numeri e ore",

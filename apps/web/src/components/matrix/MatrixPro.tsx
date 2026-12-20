@@ -10,6 +10,7 @@ import { pickLang } from "@/lib/tarot";
 import { useScrollToResult } from "@/lib/useScrollToResult";
 import { ArcanumCard } from "./ArcanumCard";
 import { useOracle } from "./OracleProvider";
+import { MatrixStage } from "./MatrixStage";
 
 const C = 220;
 const R = 180;
@@ -58,6 +59,7 @@ export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" 
   const [shown, setShown] = useState<{ a: string; b: string; rel: string; mode: "solo" | "pair" } | null>(null);
   const [sel, setSel] = useState<ProKey>("E");
   const [tab, setTab] = useState<Tab>("map");
+  const [stage, setStage] = useState(false);
   const [ref, scroll] = useScrollToResult<HTMLDivElement>();
   useEffect(() => {
     if (birth.ready && birth.date) setA((d) => d || birth.date);
@@ -111,6 +113,7 @@ export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" 
         </button>
       </form>
 
+      {m && shown && stage && <MatrixStage m={m} date={pair ? undefined : shown.a} lang={lang} sel={sel} onSel={setSel} onClose={() => setStage(false)} />}
       {m && shown && (
         <div ref={ref} data-print-area className="mt-14 scroll-mt-[var(--hov-header-h)]" key={JSON.stringify(shown)}>
           {name && !pair && <p className="mb-4 text-center font-display text-2xl">{name}</p>}
@@ -128,6 +131,10 @@ export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" 
               <div className="flex flex-col items-center">
                 <Octagram m={m} sel={sel} onSel={setSel} />
                 <p className="mt-3 text-xs text-muted">{t("tapHint")}</p>
+                <button type="button" onClick={() => setStage(true)} className="group mt-5 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#0F0C16] px-6 text-[11px] tracking-[0.22em] text-[#F3ECE0] uppercase shadow-[0_18px_40px_-20px_rgba(155,107,255,.8)] transition hover:bg-plum">
+                  <span aria-hidden className="relative flex h-5 w-5 items-center justify-center"><span className="absolute inset-0 animate-ping rounded-full bg-[#9B6BFF]/40" /><Icon name="matrix" className="relative h-4 w-4 text-[#C6A15B]" /></span>
+                  {t("stageOpen")}
+                </button>
               </div>
               <PointPanel m={m} k={sel} onSel={setSel} lang={lang} card={arcanum(m[sel])} />
             </div>

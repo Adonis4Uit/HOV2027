@@ -7167,7 +7167,17 @@
         "name": "Muladhara · root",
         "area": "body, safety"
       }
-    }
+    },
+    "stageOpen": "Open the matrix full screen",
+    "stageSpin": "Turn",
+    "stageZoomIn": "Zoom in",
+    "stageZoomOut": "Zoom out",
+    "stageReset": "Back to the default view",
+    "stageClose": "Close",
+    "stagePaths": "Paths",
+    "stageSheet": "Show or hide the text",
+    "stageStyle": "In your style",
+    "stageHint": "Drag to tilt the matrix; tap a point to read it. Esc closes."
   },
   "Angel": {
     "kicker": "Numbers and hours",
