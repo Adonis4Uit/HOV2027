@@ -37,7 +37,10 @@ export type GenPolicy = {
   extra: string;
   /** What the AI may know. */
   know: GenKnow;
+  /** Settings of single models ("provider:model" → temperature, max tokens, thinking, wait), on top of the product's. */
+  opts: Record<string, ModelOpts>;
 };
+export type ModelOpts = { temperature?: number; maxTokens?: number; reasoning?: "" | "low" | "medium" | "high"; timeout?: number };
 
 export const GEN_POLICY_DEFAULT: GenPolicy = {
   mode: "ladder",
@@ -54,13 +57,28 @@ export const GEN_POLICY_DEFAULT: GenPolicy = {
   avoid: "",
   extra: "",
   know: { name: true, birth: true, place: true, gift: true, house: true, shop: false },
+  opts: {},
 };
 
 const MODES: GenMode[] = ["ladder", "single", "pick", "random"];
 const COSTS: GenCost[] = ["any", "free", "freeFirst", "paid"];
 const TONES: GenTone[] = ["house", "warm", "elegant", "poetic", "plain", "direct", "playful"];
 const LEVELS: GenLevel[] = ["simple", "standard", "expert"];
-const strs = (v: unknown) => (Array.isArray(v) ? v.map(String).map((x) => x.trim()).filter(Boolean).slice(0, 30) : []);
+/** "ovh:ovh:Model" (a picker that added the provider twice) → "ovh:Model". */
+export const fixModel = (m: string) => m.trim().replace(/^([a-z0-9_-]+):(?:\1:)+/i, "$1:");
+const strs = (v: unknown) => (Array.isArray(v) ? [...new Set(v.map(String).map(fixModel).filter(Boolean))].slice(0, 30) : []);
+const num = (v: unknown, lo: number, hi: number) => (v === "" || v == null || !Number.isFinite(Number(v)) ? undefined : Math.min(hi, Math.max(lo, Number(v))));
+function cleanOpts(v: unknown): Record<string, ModelOpts> {
+  if (!v || typeof v !== "object") return {};
+  const out: Record<string, ModelOpts> = {};
+  for (const [k, o] of Object.entries(v as Record<string, Partial<ModelOpts>>).slice(0, 40)) {
+    if (!o || typeof o !== "object") continue;
+    const x: ModelOpts = { temperature: num(o.temperature, 0, 2), maxTokens: num(o.maxTokens, 200, 32000), timeout: num(o.timeout, 10, 150), reasoning: ["low", "medium", "high"].includes(String(o.reasoning)) ? (o.reasoning as ModelOpts["reasoning"]) : undefined };
+    for (const key of Object.keys(x) as (keyof ModelOpts)[]) if (x[key] === undefined) delete x[key];
+    if (Object.keys(x).length) out[fixModel(k)] = x;
+  }
+  return out;
+}
 
 /** A saved policy, cleaned up; missing values come from `base` (the house policy for a product, the defaults for the house). */
 export function normalizePolicy(v: unknown, base: GenPolicy = GEN_POLICY_DEFAULT): GenPolicy {
@@ -81,6 +99,7 @@ export function normalizePolicy(v: unknown, base: GenPolicy = GEN_POLICY_DEFAULT
     avoid: typeof d.avoid === "string" ? d.avoid.slice(0, 2000) : base.avoid,
     extra: typeof d.extra === "string" ? d.extra.slice(0, 3000) : base.extra,
     know: Object.fromEntries((Object.keys(base.know) as (keyof GenKnow)[]).map((x) => [x, typeof k[x] === "boolean" ? k[x] : base.know[x]])) as GenKnow,
+    opts: d.opts && typeof d.opts === "object" ? cleanOpts(d.opts) : (base.opts ?? {}),
   };
 }
 
@@ -88,7 +107,7 @@ export function normalizePolicy(v: unknown, base: GenPolicy = GEN_POLICY_DEFAULT
 export function productPolicy(house: GenPolicy, own: unknown): GenPolicy {
   if (!own || typeof own !== "object") return house;
   const o = own as Partial<GenPolicy>;
-  const merged = normalizePolicy({ ...own, models: o.models?.length ? o.models : house.models, avoid: [house.avoid, o.avoid].filter(Boolean).join("\n"), extra: [house.extra, o.extra].filter(Boolean).join("\n") }, house);
+  const merged = normalizePolicy({ ...own, opts: { ...(house.opts ?? {}), ...(o.opts ?? {}) }, models: o.models?.length ? o.models : house.models, avoid: [house.avoid, o.avoid].filter(Boolean).join("\n"), extra: [house.extra, o.extra].filter(Boolean).join("\n") }, house);
   return merged;
 }
 

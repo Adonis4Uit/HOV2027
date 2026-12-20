@@ -7252,7 +7252,8 @@
       "ready": "Gotowy",
       "failed": "Nie udało się",
       "cancelled": "Anulowany",
-      "refunded": "Zwrócony"
+      "refunded": "Zwrócony",
+      "retry": "Próbujemy ponownie"
     },
     "writing": "Piszemy twój raport. To zajmuje zwykle 1–3 minuty, możesz zostawić tę stronę: zapisze się na twoim koncie i przyjdzie e-mailem.",
     "failed": "Pisanie się nie udało. Spróbuj jeszcze raz: płatność jest zachowana.",
@@ -7286,7 +7287,13 @@
       "cb": "Raport zostaje na twoim koncie i przychodzi e-mailem, gotowy do PDF."
     },
     "notFound": "Nie widzę tego raportu. Sprawdź, czy logowanie nastąpiło na to samo konto, albo spróbuj ponownie.",
-    "pdf": "Pobierz PDF"
+    "pdf": "Pobierz PDF",
+    "retrying": "Pisanie trwa dłużej niż zwykle, więc próbujemy ponownie automatycznie. Nic nie musisz robić: raport pojawi się tutaj i dostaniesz e-mail. Jeśli się nie uda, otrzymasz zwrot.",
+    "nextTry": "Następna próba około {t}.",
+    "failedFinal": "Nie udało się napisać raportu mimo kilku prób. Nasz zespół już o tym wie i się tym zajmuje: raport zostanie napisany ponownie albo otrzymasz zwrot.",
+    "refundDue": "Nie udało się napisać raportu. Zwrot płatności zlecimy w ciągu 3 dni roboczych; dostaniesz potwierdzenie e-mailem.",
+    "refundedVp": "Zwrot wykonany: {n} Venus Point wróciło na Twoje konto.",
+    "refundedMoney": "Zwrot płatności został wykonany."
   },
   "Energy": {
     "metaTitle": "Energia {n} w Matrycy Przeznaczenia: znaczenie",

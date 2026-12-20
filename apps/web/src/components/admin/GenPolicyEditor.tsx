@@ -9,7 +9,8 @@ import { useEffect, useState } from "react";
 import { aiModels } from "@/lib/ai-client";
 import { AI_PROVIDERS } from "@/lib/ai-settings";
 import { cn } from "@/lib/cn";
-import { GEN_POLICY_DEFAULT, type GenCost, type GenKnow, type GenLevel, type GenMode, type GenPolicy, type GenTone } from "@/lib/gen-policy";
+import { GEN_POLICY_DEFAULT, fixModel, type GenCost, type GenKnow, type GenLevel, type GenMode, type GenPolicy, type GenTone, type ModelOpts } from "@/lib/gen-policy";
+import { supabaseBrowser } from "@/lib/supabase/client";
 import { btnGhost, inputClass, labelClass, textareaClass } from "./ui";
 
 type Lang = "pl" | "en" | "it";
@@ -67,67 +68,185 @@ function Sw({ on, set, label }: { on: boolean; set: (v: boolean) => void; label:
 }
 
 export const HX = {
-  it: { search: "Cerca", pick: "Scegli un modello", find: "Cerca il modello…", none: "Nessun modello trovato (serve la chiave del servizio).", loading: "Carico i modelli…", close: "Chiudi", house: "Come la casa", houseNow: "Adesso la casa usa", info: "Le regole della casa", change: "Cambia le regole della casa", useHere: "Usa quest'ordine solo per questo prodotto", empty: "vuoto", chainHint: "Poi puoi spostare (↑) o togliere (×) i modelli qui sopra in «Modelli»." },
-  en: { search: "Search", pick: "Choose a model", find: "Search the model…", none: "No model found (the service needs its key).", loading: "Loading the models…", close: "Close", house: "Like the house", houseNow: "The house now uses", info: "The house rules", change: "Change the house rules", useHere: "Use this order for this product only", empty: "empty", chainHint: "Then move (↑) or remove (×) the models above in «Models»." },
-  pl: { search: "Szukaj", pick: "Wybierz model", find: "Szukaj modelu…", none: "Nie znaleziono modeli (usługa potrzebuje klucza).", loading: "Wczytuję modele…", close: "Zamknij", house: "Jak w domu", houseNow: "Dom używa teraz", info: "Zasady domu", change: "Zmień zasady domu", useHere: "Użyj tej kolejności tylko dla tego produktu", empty: "puste", chainHint: "Potem przesuń (↑) lub usuń (×) modele powyżej w «Modele»." },
+  it: { search: "Cerca", pick: "Scegli un modello", find: "Cerca il modello…", none: "Nessun modello trovato (serve la chiave del servizio).", loading: "Carico i modelli…", close: "Chiudi", house: "Come la casa", houseNow: "Adesso la casa usa", info: "Le regole della casa", change: "Cambia le regole della casa", useHere: "Usa quest'ordine solo per questo prodotto", empty: "vuoto", chainHint: "Poi puoi spostare (↑) o togliere (×) i modelli qui sopra in «Modelli».", tipsT: "Consigliati (ultimi 30 giorni)", tipsL: "Riusciti / provati, tempo medio, ultimo uso. Tocca per aggiungere.", recent: "Usati di recente", all: "Tutti i modelli del servizio", ok: "riusciti", slots: "{n} di {max}", full: "Hai già {max} modelli: togline uno o alza «Quanti modelli».", added: "aggiunto", set: "Impostazioni di questo modello", temp: "Temperatura", maxTok: "Token massimi", reason: "Ragionamento", rDef: "come il prodotto", tout: "Attesa max (s)", reset: "Togli le impostazioni", noData: "Ancora nessun dato: dopo i primi report qui vedrai quali modelli funzionano meglio." },
+  en: { search: "Search", pick: "Choose a model", find: "Search the model…", none: "No model found (the service needs its key).", loading: "Loading the models…", close: "Close", house: "Like the house", houseNow: "The house now uses", info: "The house rules", change: "Change the house rules", useHere: "Use this order for this product only", empty: "empty", chainHint: "Then move (↑) or remove (×) the models above in «Models».", tipsT: "Suggested (last 30 days)", tipsL: "Succeeded / tried, average time, last use. Tap to add.", recent: "Used recently", all: "All the models of the service", ok: "succeeded", slots: "{n} of {max}", full: "You already have {max} models: remove one or raise «How many models».", added: "added", set: "Settings of this model", temp: "Temperature", maxTok: "Max tokens", reason: "Thinking", rDef: "like the product", tout: "Max wait (s)", reset: "Remove the settings", noData: "No data yet: after the first reports you will see here which models work best." },
+  pl: { search: "Szukaj", pick: "Wybierz model", find: "Szukaj modelu…", none: "Nie znaleziono modeli (usługa potrzebuje klucza).", loading: "Wczytuję modele…", close: "Zamknij", house: "Jak w domu", houseNow: "Dom używa teraz", info: "Zasady domu", change: "Zmień zasady domu", useHere: "Użyj tej kolejności tylko dla tego produktu", empty: "puste", chainHint: "Potem przesuń (↑) lub usuń (×) modele powyżej w «Modele».", tipsT: "Polecane (ostatnie 30 dni)", tipsL: "Udane / próby, średni czas, ostatnie użycie. Dotknij, aby dodać.", recent: "Ostatnio używane", all: "Wszystkie modele usługi", ok: "udanych", slots: "{n} z {max}", full: "Masz już {max} modele: usuń jeden albo zwiększ «Ile modeli».", added: "dodany", set: "Ustawienia tego modelu", temp: "Temperatura", maxTok: "Maks. tokenów", reason: "Myślenie", rDef: "jak produkt", tout: "Maks. czekanie (s)", reset: "Usuń ustawienia", noData: "Brak danych: po pierwszych raportach zobaczysz tu, które modele działają najlepiej." },
 } as const;
 export type HXT = (typeof HX)[keyof typeof HX];
+const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""));
 
-/** Pop-up to search a model among those of the chosen service. */
-export function ModelPicker({ prov0, onPick, onClose, x }: { prov0: string; onPick: (m: string) => void; onClose: () => void; x: HXT }) {
+/** «provider:model» from what a catalogue gives (some services already put their name in front). */
+const withProv = (prov: string, m: string) => fixModel(m.startsWith(`${prov}:`) ? m : m.includes(":") && AI_PROVIDERS.some((p) => m.startsWith(`${p.k}:`)) ? m : `${prov}:${m}`);
+
+type Stat = { m: string; n: number; ok: number; ms: number; last: string };
+let statsCache: { at: number; list: Stat[] } | null = null;
+/** How the text models went in the last 30 days (reports, deep readings, assistant): from `vision_calls`. */
+async function modelStats(): Promise<Stat[]> {
+  if (statsCache && Date.now() - statsCache.at < 120_000) return statsCache.list;
+  const since = new Date(Date.now() - 30 * 86400_000).toISOString();
+  const { data } = await supabaseBrowser().from("vision_calls").select("model, ok, ms, at").or("kind.like.gen:%,kind.like.deep:%,kind.like.chat%,kind.like.assist%").gte("at", since).order("at", { ascending: false }).limit(3000);
+  const by = new Map<string, Stat>();
+  for (const r of (data ?? []) as { model: string; ok: boolean; ms: number | null; at: string }[]) {
+    const m = fixModel(r.model || "");
+    if (!m) continue;
+    const x = by.get(m) ?? { m, n: 0, ok: 0, ms: 0, last: r.at };
+    x.n++; if (r.ok) { x.ok++; x.ms += r.ms ?? 0; }
+    by.set(m, x);
+  }
+  const list = [...by.values()].map((x) => ({ ...x, ms: x.ok ? Math.round(x.ms / x.ok) : 0 }));
+  statsCache = { at: Date.now(), list };
+  return list;
+}
+const pct = (s: Stat) => Math.round((s.ok / Math.max(1, s.n)) * 100);
+function StatChip({ s, x }: { s: Stat; x: HXT }) {
+  const p = pct(s);
+  return (
+    <span className="flex shrink-0 items-center gap-1.5 text-[10px]">
+      <span className={cn("rounded-full px-1.5 py-0.5 font-semibold", p >= 70 ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" : p >= 35 ? "bg-amber-500/15 text-amber-700 dark:text-amber-300" : "bg-red-500/15 text-red-700 dark:text-red-300")}>{p}%</span>
+      <span className="opacity-60">{s.ok}/{s.n} {x.ok}{s.ms ? ` · ${Math.round(s.ms / 1000)} s` : ""}</span>
+    </span>
+  );
+}
+
+/**
+ * Pop-up to choose a model: on top the suggested ones (how they went lately: % succeeded, average time) and the
+ * recently used, below every model of the chosen service. With `left` > 1 it stays open to add more (1 of 3, 2 of 3…).
+ */
+export function ModelPicker({ prov0, onPick, onClose, x, chosen = [], left }: { prov0: string; onPick: (m: string) => void; onClose: () => void; x: HXT; chosen?: string[]; left?: number }) {
   const [prov, setProv] = useState(prov0);
   const [opts, setOpts] = useState<string[] | null>(null);
   const [q, setQ] = useState("");
+  const [stats, setStats] = useState<Stat[] | null>(null);
+  const [tips, setTips] = useState(true);
+  const [have, setHave] = useState<string[]>(chosen);
+  const [room, setRoom] = useState(left ?? 1);
   const load = async (pv: string) => { setOpts(null); const r = await aiModels(pv); setOpts(r.ok ? (r.models ?? []) : []); };
-  useEffect(() => { void load(prov0); }, [prov0]);
-  const list = (opts ?? []).filter((m) => m.toLowerCase().includes(q.toLowerCase())).slice(0, 300);
+  useEffect(() => { void load(prov0); void modelStats().then(setStats).catch(() => setStats([])); }, [prov0]);
+  const pick = (m: string) => {
+    if (have.includes(m)) return;
+    onPick(m);
+    setHave((h) => [...h, m]);
+    const r = room - 1;
+    setRoom(r);
+    if (r <= 0) onClose();
+  };
+  const ql = q.toLowerCase();
+  const list = (opts ?? []).map((m) => withProv(prov, m)).filter((m) => m.toLowerCase().includes(ql)).slice(0, 300);
+  const st = new Map((stats ?? []).map((s) => [s.m, s]));
+  const best = (stats ?? []).filter((s) => s.n >= 2 && (!ql || s.m.toLowerCase().includes(ql))).sort((a, b) => pct(b) - pct(a) || b.n - a.n).slice(0, 8);
+  const recent = (stats ?? []).filter((s) => !ql || s.m.toLowerCase().includes(ql)).sort((a, b) => b.last.localeCompare(a.last)).slice(0, 6);
+  const row = (m: string, s?: Stat) => (
+    <li key={m}>
+      <button type="button" disabled={have.includes(m)} className={cn("flex w-full items-center justify-between gap-2 rounded-lg border px-3 py-2.5 text-left hover:border-[#B08D57]", have.includes(m) ? "border-[#B08D57]/60 bg-[#B08D57]/10" : "border-black/10 dark:border-white/10")} onClick={() => pick(m)}>
+        <span className="min-w-0 truncate font-mono text-xs">{have.includes(m) ? "✓ " : ""}{m}</span>
+        {s && <StatChip s={s} x={x} />}
+      </button>
+    </li>
+  );
   return (
     <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-6" onClick={onClose}>
-      <div className="flex max-h-[85dvh] w-full max-w-lg flex-col rounded-t-2xl bg-white p-4 shadow-2xl sm:rounded-2xl dark:bg-[#17151A]" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between gap-3"><p className="text-sm font-semibold">{x.pick}</p><button type="button" className="h-9 rounded-full border border-black/10 px-3 text-xs dark:border-white/15" onClick={onClose}>{x.close}</button></div>
+      <div className="flex max-h-[88dvh] w-full max-w-lg flex-col rounded-t-2xl bg-white p-4 shadow-2xl sm:rounded-2xl dark:bg-[#17151A]" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-sm font-semibold">{x.pick}{left && left > 1 ? <span className="ml-2 rounded-full bg-[#B08D57]/15 px-2 py-0.5 text-[11px] text-[#8A6A33] dark:text-[#e6c98c]">{fill(x.slots, { n: have.length, max: have.length + room })}</span> : null}</p>
+          <button type="button" className="h-9 rounded-full border border-black/10 px-3 text-xs dark:border-white/15" onClick={onClose}>{x.close}</button>
+        </div>
         <div className="mt-3 grid gap-2 sm:grid-cols-[150px_1fr]">
           <select className={inputClass} value={prov} onChange={(e) => { setProv(e.target.value); void load(e.target.value); }}>{AI_PROVIDERS.map((p) => <option key={p.k} value={p.k}>{p.name}</option>)}</select>
           <input autoFocus className={inputClass} placeholder={x.find} value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
-        <ul className="mt-3 min-h-0 flex-1 space-y-1 overflow-y-auto">
-          {opts === null && <li className="py-6 text-center text-xs opacity-60">{x.loading}</li>}
-          {opts !== null && !list.length && <li className="py-6 text-center text-xs opacity-60">{x.none}</li>}
-          {list.map((m) => <li key={m}><button type="button" className="w-full truncate rounded-lg border border-black/10 px-3 py-2.5 text-left font-mono text-xs hover:border-[#B08D57] dark:border-white/10" onClick={() => { onPick(`${prov}:${m}`); onClose(); }}>{m}</button></li>)}
-        </ul>
+        <div className="mt-3 min-h-0 flex-1 space-y-4 overflow-y-auto">
+          <section className="rounded-xl border border-[#B08D57]/30 bg-[#B08D57]/[0.05] p-2.5">
+            <button type="button" onClick={() => setTips(!tips)} className="flex w-full items-center justify-between text-left text-[11px] font-semibold tracking-[0.12em] text-[#8A6A33] uppercase dark:text-[#e6c98c]">{x.tipsT}<span aria-hidden>{tips ? "−" : "+"}</span></button>
+            {tips && (
+              <>
+                <p className="mt-1 text-[11px] text-black/55 dark:text-white/55">{x.tipsL}</p>
+                {stats === null && <p className="py-3 text-center text-xs opacity-60">{x.loading}</p>}
+                {stats && !stats.length && <p className="py-3 text-xs opacity-60">{x.noData}</p>}
+                {best.length > 0 && <ul className="mt-2 space-y-1">{best.map((s) => row(s.m, s))}</ul>}
+                {recent.length > 0 && (
+                  <>
+                    <p className="mt-3 text-[10px] tracking-[0.14em] text-black/50 uppercase dark:text-white/50">{x.recent}</p>
+                    <ul className="mt-1 space-y-1">{recent.map((s) => row(s.m, s))}</ul>
+                  </>
+                )}
+              </>
+            )}
+          </section>
+          <section>
+            <p className="mb-1 text-[10px] tracking-[0.14em] text-black/50 uppercase dark:text-white/50">{x.all}</p>
+            <ul className="space-y-1">
+              {opts === null && <li className="py-6 text-center text-xs opacity-60">{x.loading}</li>}
+              {opts !== null && !list.length && <li className="py-6 text-center text-xs opacity-60">{x.none}</li>}
+              {list.map((m) => row(m, st.get(m)))}
+            </ul>
+          </section>
+        </div>
       </div>
     </div>
   );
 }
 
-function ModelList({ label, list, set, t, x }: { label: string; list: string[]; set: (v: string[]) => void; t: T; x: HXT }) {
+/** The settings of one model inside a policy (temperature, max tokens, thinking, wait). Empty = like the product. */
+function ModelOptsBox({ v, set, x }: { v: ModelOpts; set: (v: ModelOpts | null) => void; x: HXT }) {
+  const n = (k: "temperature" | "maxTokens" | "timeout", raw: string) => { const o = { ...v }; if (raw === "") delete o[k]; else o[k] = Number(raw); set(Object.keys(o).length ? o : null); };
+  return (
+    <div className="mt-1 mb-2 ml-7 grid gap-2 rounded-lg border border-black/10 p-3 sm:grid-cols-4 dark:border-white/10">
+      <p className="text-[11px] font-semibold sm:col-span-4">{x.set}</p>
+      <label className="block"><span className={labelClass}>{x.temp}</span><input type="number" step={0.05} min={0} max={2} className={inputClass} placeholder="0.75" value={v.temperature ?? ""} onChange={(e) => n("temperature", e.target.value)} /></label>
+      <label className="block"><span className={labelClass}>{x.maxTok}</span><input type="number" step={500} min={200} max={32000} className={inputClass} placeholder="auto" value={v.maxTokens ?? ""} onChange={(e) => n("maxTokens", e.target.value)} /></label>
+      <label className="block"><span className={labelClass}>{x.reason}</span>
+        <select className={inputClass} value={v.reasoning ?? ""} onChange={(e) => { const o = { ...v }; if (!e.target.value) delete o.reasoning; else o.reasoning = e.target.value as ModelOpts["reasoning"]; set(Object.keys(o).length ? o : null); }}>
+          <option value="">{x.rDef}</option><option value="low">low</option><option value="medium">medium</option><option value="high">high</option>
+        </select>
+      </label>
+      <label className="block"><span className={labelClass}>{x.tout}</span><input type="number" min={10} max={150} className={inputClass} placeholder="150" value={v.timeout ?? ""} onChange={(e) => n("timeout", e.target.value)} /></label>
+      <button type="button" className={cn(btnGhost, "sm:col-span-4 sm:justify-self-start")} onClick={() => set(null)}>{x.reset}</button>
+    </div>
+  );
+}
+
+function ModelList({ label, list, set, t, x, max, opts, setOpts }: { label: string; list: string[]; set: (v: string[]) => void; t: T; x: HXT; max?: number; opts?: Record<string, ModelOpts>; setOpts?: (v: Record<string, ModelOpts>) => void }) {
   const [prov, setProv] = useState<string>(AI_PROVIDERS[0]?.k ?? "nano");
   const [pick, setPick] = useState(false);
-  const [opts, setOpts] = useState<string[]>([]);
+  const [cat, setCat] = useState<string[]>([]);
   const [v, setV] = useState("");
+  const [open, setOpen] = useState<string | null>(null);
+  const [stats, setStats] = useState<Stat[]>([]);
+  useEffect(() => { void modelStats().then(setStats).catch(() => {}); }, []);
+  const st = new Map(stats.map((s) => [s.m, s]));
   const id = `gp-${label.length}-${list.length}`;
+  const left = max ? Math.max(0, max - list.length) : 99;
+  const add = (raw: string) => { const r = raw.trim(); if (!r || !left) return; const m = AI_PROVIDERS.some((p) => p.k === r) ? r : withProv(r.includes(":") ? r.slice(0, r.indexOf(":")) : prov, r); if (!list.includes(m)) set([...list, m]); setV(""); };
   return (
     <div>
-      <span className={labelClass}>{label}</span>
+      <span className={labelClass}>{label}{max ? <span className={cn("ml-2 rounded-full px-2 py-0.5 text-[10px] normal-case tracking-normal", left ? "bg-[#B08D57]/15 text-[#8A6A33] dark:text-[#e6c98c]" : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300")}>{fill(x.slots, { n: list.length, max })}</span> : null}</span>
       <div className="space-y-1.5">
         {list.map((m, i) => (
-          <div key={m + i} className="flex items-center gap-1.5">
-            <span className="w-6 shrink-0 text-right font-mono text-[11px] text-black/50 dark:text-white/50">{i + 1}</span>
-            <code className="min-w-0 flex-1 truncate rounded border border-black/10 px-2 py-1.5 text-xs dark:border-white/10">{m}</code>
-            <button type="button" aria-label="up" disabled={!i} className="h-8 w-8 shrink-0 rounded border border-black/10 disabled:opacity-30 dark:border-white/10" onClick={() => { const a = [...list]; [a[i - 1], a[i]] = [a[i]!, a[i - 1]!]; set(a); }}>↑</button>
-            <button type="button" aria-label="remove" className="h-8 w-8 shrink-0 rounded border border-black/10 text-red-600 dark:border-white/10" onClick={() => set(list.filter((_, j) => j !== i))}>×</button>
+          <div key={m + i}>
+            <div className="flex items-center gap-1.5">
+              <span className="w-6 shrink-0 text-right font-mono text-[11px] text-black/50 dark:text-white/50">{i + 1}</span>
+              <code className={cn("min-w-0 flex-1 truncate rounded border px-2 py-1.5 text-xs", max && i >= max ? "border-red-400/50 opacity-50" : "border-black/10 dark:border-white/10")}>{m}</code>
+              {st.get(m) && <span className="hidden sm:block"><StatChip s={st.get(m)!} x={x} /></span>}
+              {setOpts && <button type="button" aria-label={x.set} title={x.set} className={cn("h-8 w-8 shrink-0 rounded border text-sm", opts?.[m] ? "border-[#B08D57] text-[#B08D57]" : "border-black/10 dark:border-white/10")} onClick={() => setOpen(open === m ? null : m)}>⚙</button>}
+              <button type="button" aria-label="up" disabled={!i} className="h-8 w-8 shrink-0 rounded border border-black/10 disabled:opacity-30 dark:border-white/10" onClick={() => { const a = [...list]; [a[i - 1], a[i]] = [a[i]!, a[i - 1]!]; set(a); }}>↑</button>
+              <button type="button" aria-label="remove" className="h-8 w-8 shrink-0 rounded border border-black/10 text-red-600 dark:border-white/10" onClick={() => set(list.filter((_, j) => j !== i))}>×</button>
+            </div>
+            {setOpts && open === m && <ModelOptsBox v={opts?.[m] ?? {}} x={x} set={(o) => { const n = { ...(opts ?? {}) }; if (o) n[m] = o; else delete n[m]; setOpts(n); }} />}
           </div>
         ))}
       </div>
-      {pick && <ModelPicker prov0={prov} x={x} onClose={() => setPick(false)} onPick={(m) => { if (!list.includes(m)) set([...list, m]); }} />}
-      <div className="mt-2 grid gap-2 sm:grid-cols-[150px_1fr_auto_auto]">
-        <select className={inputClass} value={prov} onChange={async (e) => { setProv(e.target.value); setOpts([]); const r = await aiModels(e.target.value); setOpts(r.ok ? (r.models ?? []) : []); }}>
-          {AI_PROVIDERS.map((p) => <option key={p.k} value={p.k}>{p.name}</option>)}
-        </select>
-        <input className={inputClass} list={id} placeholder="provider:model / provider" value={v} onChange={(e) => setV(e.target.value)} onFocus={async () => { if (!opts.length) { const r = await aiModels(prov); setOpts(r.ok ? (r.models ?? []) : []); } }} />
-        <button type="button" className={btnGhost} disabled={!v.trim()} onClick={() => { const m = v.includes(":") || AI_PROVIDERS.some((p) => p.k === v.trim()) ? v.trim() : `${prov}:${v.trim()}`; if (!list.includes(m)) set([...list, m]); setV(""); }}>+ {t.add}</button>
-        <button type="button" className={btnGhost} onClick={() => setPick(true)}>⌕ {x.search}</button>
-        <datalist id={id}>{opts.slice(0, 400).map((m) => <option key={m} value={`${prov}:${m}`} />)}</datalist>
-      </div>
+      {pick && <ModelPicker prov0={prov} x={x} chosen={list} left={left} onClose={() => setPick(false)} onPick={(m) => set([...list.filter((y) => y !== m), m].slice(0, max ?? 30))} />}
+      {max && !left ? <p className="mt-2 text-[11px] text-black/55 dark:text-white/55">{fill(x.full, { max })}</p> : (
+        <div className="mt-2 grid gap-2 sm:grid-cols-[150px_1fr_auto_auto]">
+          <select className={inputClass} value={prov} onChange={async (e) => { setProv(e.target.value); setCat([]); const r = await aiModels(e.target.value); setCat(r.ok ? (r.models ?? []) : []); }}>
+            {AI_PROVIDERS.map((p) => <option key={p.k} value={p.k}>{p.name}</option>)}
+          </select>
+          <input className={inputClass} list={id} placeholder="provider:model / provider" value={v} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); add(v); } }} onFocus={async () => { if (!cat.length) { const r = await aiModels(prov); setCat(r.ok ? (r.models ?? []) : []); } }} />
+          <button type="button" className={btnGhost} disabled={!v.trim()} onClick={() => add(v)}>+ {t.add}</button>
+          <button type="button" className={btnGhost} onClick={() => setPick(true)}>⌕ {x.search}</button>
+          <datalist id={id}>{cat.slice(0, 400).map((m) => <option key={m} value={withProv(prov, m)} />)}</datalist>
+        </div>
+      )}
     </div>
   );
 }
@@ -186,7 +305,7 @@ export function GenPolicyEditor({ value, set, own = false, onChain, house, onHou
           <label className="block"><span className={labelClass}>{t.n}</span><input type="number" min={1} max={10} className={inputClass} value={get("n")} onChange={(e) => put({ n: Number(e.target.value) })} /></label>
           {sel("cost", COSTS, t.cost)}
         </div>
-        <ModelList label={t.models} list={value.models ?? []} set={(models) => put({ models })} t={t} x={x} />
+        <ModelList label={t.models} list={value.models ?? []} set={(models) => put({ models })} t={t} x={x} max={(value.mode ?? (own ? hv("mode") : d.mode)) === "single" ? 1 : ["pick", "random"].includes(String(value.mode ?? (own ? hv("mode") : d.mode))) ? get("n") : undefined} opts={value.opts ?? {}} setOpts={(opts) => put({ opts })} />
         <ModelList label={t.exclude} list={value.exclude ?? []} set={(exclude) => put({ exclude })} t={t} x={x} />
         <Sw on={get("fallback")} set={(fallback) => put({ fallback })} label={t.fallback} />
         {onChain && (

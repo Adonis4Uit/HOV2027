@@ -4,13 +4,20 @@
 //   POST { op: "generate", id }   the member (or the house) asks to write a paid order → { ok, status: "generating" }
 //        (the text is written in the background; the page reads the order again until it is "ready" or "failed")
 //   POST { op: "test", product, input, lang, voice, model? }   staff only: writes a preview, saves nothing
+//   POST { op: "sweep" } + header x-hov-key   the database clock (cron hov-gen-sweep, every minute): starts automatic
+//        retries, writers the server stopped, paid orders never started
+//   POST { op: "generate", id, again?, model? } / { op: "notify"|"refund"|"resolve", id }   the house (Admin › Problems)
+// Recovery (ai_gen.recovery, Admin › Generators › Problems): a writer works at most `budget` seconds and goes on from the
+// model where the last one stopped; a failed pass over the whole chain waits `backoff` minutes; after `rounds` passes it
+// stops, gives the Venus Point back (money: «refund to do» for the house) and tells the buyer and the admins.
+// Every step is written in `gen_events` (the terminal of Admin › Problems).
 // The text model chain: the product's own `models`, else site_settings `ai`.models.write, else WRITE below.
 // Every call is logged in `vision_calls` (kind "gen:<product>"). When the text is ready an e-mail goes to the buyer
 // (Resend key from Vault, like hov-mail) unless the product has `email: false`.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { billingOf, chat, costOf, route, type Sub } from "./providers.ts";
-import { allowedInput, modelChain, normalizePolicy, productPolicy, styleRules, type GenPolicy } from "../../../apps/web/src/lib/gen-policy.ts";
+import { allowedInput, fixModel, modelChain, normalizePolicy, productPolicy, styleRules, type GenPolicy } from "../../../apps/web/src/lib/gen-policy.ts";
 import { cleanReport, langCheck, type GenLang } from "../../../apps/web/src/lib/gen-text.ts";
 // The default products (the same file the site uses); what the house saved in `ai_gen` goes on top.
 import DEF from "../../../apps/web/src/lib/gen-defaults.json" with { type: "json" };
@@ -38,14 +45,14 @@ type Product = {
   temperature?: number; maxTokens?: number; minLength?: number; system?: string; email?: boolean; calc?: string;
   fields?: { k: string; l?: L }[]; policy?: Partial<GenPolicy>;
 };
-type Order = { id: string; number: number; user_id: string | null; email: string | null; product: string; lang: string; input: Record<string, unknown>; voice: string; gift: Record<string, string> | null; status: string; tries: number; is_test: boolean; updated_at: string };
+type Order = { id: string; number: number; user_id: string | null; email: string | null; product: string; lang: string; input: Record<string, unknown>; voice: string; gift: Record<string, string> | null; status: string; tries: number; is_test: boolean; updated_at: string; rounds: number; chain_pos: number; warned_at: string | null; alerted_at: string | null; paid_at: string | null; created_at: string; next_at: string | null };
 
 async function cfg() {
   const [{ data: a }, { data: g }] = await Promise.all([
     db.from("site_settings").select("value").eq("key", "ai").maybeSingle(),
     db.from("site_settings").select("value").eq("key", "ai_gen").maybeSingle(),
   ]);
-  return { ai: (a?.value ?? {}) as { on?: boolean; models?: Record<string, string[]>; off?: string[]; subs?: Sub[]; brain?: { on?: boolean; knowledge?: string } }, gen: (g?.value ?? {}) as { on?: boolean; products?: Record<string, Product>; policy?: Partial<GenPolicy> } };
+  return { ai: (a?.value ?? {}) as { on?: boolean; models?: Record<string, string[]>; off?: string[]; subs?: Sub[]; brain?: { on?: boolean; knowledge?: string } }, gen: (g?.value ?? {}) as { on?: boolean; products?: Record<string, Product>; policy?: Partial<GenPolicy>; recovery?: Partial<Recovery> } };
 }
 
 const t = (x: L | undefined, lang: string) => (x ? (x as Record<string, string>)[lang] || x.en || x.pl || "" : "");
@@ -65,33 +72,85 @@ function prompts(p: Product, o: Pick<Order, "lang" | "input" | "voice" | "gift">
   return { system, prompt };
 }
 
-async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | "voice" | "gift">, who: string, uid: string | null, ai: Awaited<ReturnType<typeof cfg>>["ai"], only?: string, housePol?: Partial<GenPolicy>) {
+// ─── Recovery: how stuck jobs are retried, who is told, what is refunded (Admin › AI › Generators › Problems) ───
+export type Recovery = {
+  /** Full passes over the model chain before giving up. */ rounds: number;
+  /** Minutes to wait before pass 2, 3, 4… */ backoff: number[];
+  /** Seconds one writer may work (the server stops a background task at about 150 s). */ budget: number;
+  /** After how many failed passes the buyer gets «it takes longer, we try again». 0 = never. */ warnUser: number;
+  /** After how many failed passes the admins get an alert (e-mail + notification). 0 = never. */ alertAdmin: number;
+  /** Give the Venus Point back by itself when it finally fails. */ autoRefund: boolean;
+  /** E-mails for the alerts, comma separated (empty = every admin). */ adminEmails: string;
+  /** E-mails to the buyer about retries and refunds. */ mailUser: boolean;
+};
+export const RECOVERY: Recovery = { rounds: 4, backoff: [2, 10, 30, 60], budget: 130, warnUser: 1, alertAdmin: 1, autoRefund: true, adminEmails: "", mailUser: true };
+const recoveryOf = (g: { recovery?: Partial<Recovery> }): Recovery => {
+  const r = { ...RECOVERY, ...(g.recovery ?? {}) };
+  return { ...r, rounds: Math.max(1, Math.min(10, Number(r.rounds) || 4)), budget: Math.max(40, Math.min(380, Number(r.budget) || 130)), backoff: (Array.isArray(r.backoff) && r.backoff.length ? r.backoff : RECOVERY.backoff).map((n) => Math.max(1, Number(n) || 5)) };
+};
+
+/** One line of the job's terminal (Admin › Problems). Never throws. */
+function ev(orderId: string | null, job: string, level: "info" | "ok" | "warn" | "error", step: string, x: { model?: string; ms?: number; msg?: string; detail?: Record<string, unknown> } = {}) {
+  return db.from("gen_events").insert({ order_id: orderId, job, level, step, model: x.model ?? null, ms: x.ms ?? null, msg: x.msg?.slice(0, 600) ?? null, detail: x.detail ?? null }).then(() => {}, () => {});
+}
+
+type WriteOut = { ok: true; text: string; model: string; ms: number; cost: number | null; tried: string[] } | { ok: false; error: string; timeUp?: boolean; next?: number; tried?: string[] };
+
+async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | "voice" | "gift">, who: string, uid: string | null, ai: Awaited<ReturnType<typeof cfg>>["ai"], only?: string, housePol?: Partial<GenPolicy>, job?: { id: string; from: number; deadline: number }) {
   const pol = productPolicy(normalizePolicy(housePol ?? {}), p.policy);
   const know = pol.know.house && ai.brain?.on !== false && ai.brain?.knowledge?.trim() ? `\nAbout the house:\n${ai.brain.knowledge.trim().slice(0, 2000)}` : "";
   const { system, prompt } = prompts(p, o, know, pol);
   const off = Array.isArray(ai.off) ? ai.off.map(String) : [];
-  const own = Array.isArray(p.models) ? p.models.filter(Boolean) : [];
-  const house = Array.isArray(ai.models?.write) ? ai.models!.write : [];
+  const own = Array.isArray(p.models) ? p.models.filter(Boolean).map(fixModel) : [];
+  const house = Array.isArray(ai.models?.write) ? ai.models!.write.map(fixModel) : [];
   const subs = Array.isArray(ai.subs) ? ai.subs : [];
   const all = [...new Set([...pol.models, ...own, ...house, ...WRITE])];
   const bill = new Map(await Promise.all(all.map(async (m) => [m, await billingOf(m, subs).catch(() => "paid")] as const)));
-  const chain = only ? [only] : modelChain(pol, { product: own, house, fallback: WRITE }, (m) => bill.get(m) !== "paid", off);
-  const min = Math.max(300, Number(p.minLength) || Math.round((Array.isArray(p.words) ? p.words[0] : 800) * 3 * (pol.length / 100)));
+  const chain = only ? [fixModel(only)] : modelChain(pol, { product: own, house, fallback: WRITE }, (m) => bill.get(m) !== "paid", off);
+  const words = Array.isArray(p.words) ? p.words : [1500, 2500];
+  const min = Math.max(300, Number(p.minLength) || Math.round(words[0] * 3 * (pol.length / 100)));
+  // A report shorter than 60% of what was asked is not accepted (a model that stopped half-way): the next model writes it.
+  const need = Math.min(min, Math.max(1200, Math.round(min * 0.6)));
+  // Enough tokens for the words asked (thinking models spend part of them before writing).
+  const maxTok = Math.min(16000, Math.max(800, Number(p.maxTokens) || 5000, Math.round((words[1] * pol.length) / 100 * 2.2)));
   const lang = (["pl", "en", "it"].includes(o.lang) ? o.lang : "pl") as GenLang;
   const errors: string[] = [];
-  const log = (model: string, t0: number, extra: Record<string, unknown>) => db.from("vision_calls").insert({ who, user_id: uid, kind: `gen:${key}`, model, ms: Date.now() - t0, provider: route(model).p, ...extra }).then(() => {}, () => {});
-  for (const model of chain) {
+  const jid = job?.id ?? null;
+  const jkind = `gen:${key}`;
+  const log = (model: string, t0: number, extra: Record<string, unknown>) => db.from("vision_calls").insert({ who, user_id: uid, kind: jkind, model, ms: Date.now() - t0, provider: route(model).p, ...extra }).then(() => {}, () => {});
+  if (job) await ev(jid, jkind, "info", "chain", { msg: chain.map((m, i) => `${i + 1}. ${m} (${bill.get(m) ?? "?"})`).join(" · "), detail: { chain: chain.map((m) => ({ m, billing: bill.get(m) ?? "paid" })), from: job.from, minChars: need, maxTokens: maxTok, temperature: Number(p.temperature ?? 0.75), words, policy: { mode: pol.mode, n: pol.n, cost: pol.cost, length: pol.length, fallback: pol.fallback } } });
+  if (!chain.length) return { ok: false as const, error: "no model (check the policy: models, exclusions, free only)", tried: [] } satisfies WriteOut;
+  for (let i = job?.from ?? 0; i < chain.length; i++) {
+    const model = chain[i]!;
+    const left = job ? job.deadline - Date.now() : 999_999;
+    // Not enough time for one more model: stop cleanly, the next writer goes on from this model.
+    if (left < 35_000) return { ok: false as const, error: errors.join(" · ").slice(0, 900) || "time", timeUp: true, next: i, tried: errors } satisfies WriteOut;
+    if (job) await db.from("gen_orders").update({ chain_pos: i, cur_model: model, updated_at: new Date().toISOString() }).eq("id", job.id);
     const t0 = Date.now();
+    // The model's own settings (Generators › rules › ⚙ next to the model) win over the product's.
+    const mo = pol.opts?.[model] ?? {};
+    const opts: Record<string, unknown> = { temperature: mo.temperature ?? Number(p.temperature ?? 0.75), max_tokens: mo.maxTokens ?? maxTok, ...(mo.reasoning ? { reasoning_effort: mo.reasoning } : {}) };
+    const wait = Math.max(10, Math.min(150, mo.timeout ?? 150));
+    if (job) await ev(jid, jkind, "info", "try", { model, msg: `${i + 1}/${chain.length} · ${route(model).p} · ${bill.get(model) ?? "?"} · temp ${opts.temperature} · max_tokens ${opts.max_tokens}${mo.reasoning ? ` · thinking ${mo.reasoning}` : ""} · wait ${Math.round(Math.min(wait, left / 1000 - 5))} s`, detail: { ...opts, provider: route(model).p, billing: bill.get(model) ?? null } });
     try {
-      const body = { messages: [{ role: "system", content: system }, { role: "user", content: prompt }], temperature: Number(p.temperature ?? 0.75), max_tokens: Math.min(16000, Math.max(800, Number(p.maxTokens) || 5000)) };
-      const r = await chat(model, body, 150);
+      const body = { messages: [{ role: "system", content: system }, { role: "user", content: prompt }], ...opts };
+      let r;
+      try {
+        r = await chat(model, body, wait, "nano", job?.deadline);
+      } catch (e) {
+        // A thinking model that used all its tokens to think: once more with more room and little thinking.
+        const m = e instanceof Error ? e.message : "";
+        if (!/exhaust|output token limit|reasoning|too long \(more tokens\)/i.test(m)) throw e;
+        if (job) await ev(jid, jkind, "warn", "retry-model", { model, msg: `${m.slice(0, 140)} → again with max_tokens 16000, reasoning low` });
+        r = await chat(model, { ...body, max_tokens: 16000, reasoning_effort: "low" }, wait, "nano", job?.deadline);
+      }
       let text = pol.clean ? cleanReport(r.text) : r.text.replace(/\r/g, "").replace(/^```[a-z]*\n?|```$/g, "").replace(/\*\*/g, "").trim();
-      if (text.length < Math.min(min, 1200)) throw new Error(`short (${text.length})`);
+      if (text.length < need) throw new Error(`short (${text.length} of at least ${need} characters)`);
       let tin = r.tin, tout = r.tout;
-      // The whole report in the language asked: a mixed text is translated once by the same model, else next model.
       if (pol.langCheck && !langCheck(text, lang).ok) {
         const c0 = langCheck(text, lang);
-        const tr = await chat(model, { messages: [{ role: "system", content: `You translate texts into ${LANG[lang]}. Keep every line that starts with "## " as a title line (translate the title). Translate everything, change nothing else, add nothing.` }, { role: "user", content: text }], temperature: 0.2, max_tokens: body.max_tokens }, 150);
+        if (job) await ev(jid, jkind, "warn", "language", { model, msg: `mixed language (${c0.titles ?? "?"}/${c0.body ?? "?"}): translating once` });
+        const tr = await chat(model, { messages: [{ role: "system", content: `You translate texts into ${LANG[lang]}. Keep every line that starts with "## " as a title line (translate the title). Translate everything, change nothing else, add nothing.` }, { role: "user", content: text }], temperature: 0.2, max_tokens: body.max_tokens }, wait, "nano", job?.deadline);
         const t2 = pol.clean ? cleanReport(tr.text) : tr.text.trim();
         if (!langCheck(t2, lang).ok || t2.length < text.length * 0.6) throw new Error(`language (${c0.titles ?? "?"}/${c0.body ?? "?"} instead of ${lang})`);
         text = t2;
@@ -100,54 +159,232 @@ async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | 
       }
       const c = await costOf(model, tin, tout, r.cost, subs).catch(() => null);
       await log(model, t0, { ok: true, tokens_in: tin, tokens_out: tout, real_model: r.real, billing: c?.billing ?? null, cost_usd: c?.real ?? null, est_usd: c?.est ?? null });
-      return { ok: true as const, text, model: r.real || model, ms: Date.now() - t0, cost: c?.real ?? c?.est ?? null, tried: errors };
+      if (job) await ev(jid, jkind, "ok", "written", { model: r.real || model, ms: Date.now() - t0, msg: `${text.length} characters · ${tout ?? "?"} tokens out${c?.real != null ? ` · $${c.real.toFixed(4)}` : ""}` });
+      return { ok: true as const, text, model: r.real || model, ms: Date.now() - t0, cost: c?.real ?? c?.est ?? null, tried: errors } satisfies WriteOut;
     } catch (e) {
       const msg = (e instanceof Error ? e.message : "error").slice(0, 200);
       errors.push(`${model}: ${msg}`);
       await log(model, t0, { ok: false, error: msg });
+      if (job) await ev(jid, jkind, "error", "failed", { model, ms: Date.now() - t0, msg, detail: { hint: hintOf(msg) } });
     }
   }
-  return { ok: false as const, error: errors.join(" · ").slice(0, 900) || "no model (check the policy: models, exclusions, free only)" };
+  return { ok: false as const, error: errors.join(" · ").slice(0, 900) || "no model (check the policy: models, exclusions, free only)", tried: errors } satisfies WriteOut;
 }
 
+/** What the admin can do about an error (shown in the terminal). */
+function hintOf(msg: string): string {
+  if (/\b40[13]\b|invalid.?api.?key|unauthori|permission|nokey/i.test(msg)) return "key: the provider refuses the key (missing, wrong or expired). Admin › AI › Keys.";
+  if (/rate.?limit|429|quota|too many/i.test(msg)) return "limit: the free quota of this provider is used up for now. It passes by itself; or move the model down the chain.";
+  if (/exhaust|output token|reasoning|more tokens/i.test(msg)) return "tokens: a thinking model needs more max tokens (Generators › Products › Max tokens) or a non-thinking model.";
+  if (/short/i.test(msg)) return "short: the model stopped early. Raise max tokens or use a stronger model for this report.";
+  if (/timeout|time/i.test(msg)) return "slow: the model did not answer in time. Put a faster model first.";
+  if (/language/i.test(msg)) return "language: the model wrote in another language. Use a model that writes this language well.";
+  return "see the provider's message.";
+}
+
+// ─── E-mails (3 languages, the house look) ───
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-const MAIL: Record<string, { s: string; h: string; p: string; b: string }> = {
-  pl: { s: "Twój raport jest gotowy", h: "Twój raport jest gotowy", p: "Napisaliśmy go specjalnie dla ciebie. Przeczytasz go i zapiszesz jako PDF na swoim koncie.", b: "Otwórz raport" },
-  en: { s: "Your report is ready", h: "Your report is ready", p: "We wrote it just for you. Read it and save it as PDF in your account.", b: "Open the report" },
-  it: { s: "Il tuo report è pronto", h: "Il tuo report è pronto", p: "L'abbiamo scritto apposta per te. Leggilo e salvalo in PDF nel tuo account.", b: "Apri il report" },
+type MailKind = "ready" | "retry" | "refunded" | "refund_due" | "failed";
+const MAIL: Record<string, Record<MailKind, { s: string; h: string; p: string; b: string }>> = {
+  pl: {
+    ready: { s: "Twój raport jest gotowy", h: "Twój raport jest gotowy", p: "Napisaliśmy go specjalnie dla ciebie. Przeczytasz go i zapiszesz jako PDF na swoim koncie.", b: "Otwórz raport" },
+    retry: { s: "Twój raport potrzebuje jeszcze chwili", h: "Potrzebujemy jeszcze chwili", p: "Pisanie Twojego raportu trwa dłużej niż zwykle. Próbujemy ponownie automatycznie i napiszemy, gdy będzie gotowy. Nic nie musisz robić.", b: "Zobacz stan" },
+    refunded: { s: "Zwróciliśmy Twoje Venus Point", h: "Zwrot wykonany", p: "Nie udało nam się napisać Twojego raportu mimo kilku prób. Venus Point wróciły już na Twoje konto. Przepraszamy, możesz zamówić go ponownie, kiedy chcesz.", b: "Moje raporty" },
+    refund_due: { s: "Zwrócimy Ci pieniądze za raport", h: "Zwrócimy Ci pieniądze", p: "Nie udało nam się napisać Twojego raportu mimo kilku prób. Zwrot płatności zlecimy w ciągu 3 dni roboczych. Przepraszamy za kłopot.", b: "Moje raporty" },
+    failed: { s: "Twój raport: zajmujemy się tym", h: "Zajmujemy się tym", p: "Pisanie Twojego raportu się nie udało. Nasz zespół już to sprawdza: raport zostanie napisany ponownie albo otrzymasz zwrot.", b: "Zobacz stan" },
+  },
+  en: {
+    ready: { s: "Your report is ready", h: "Your report is ready", p: "We wrote it just for you. Read it and save it as PDF in your account.", b: "Open the report" },
+    retry: { s: "Your report needs a little more time", h: "A little more time", p: "Writing your report is taking longer than usual. We are trying again automatically and will write to you when it is ready. You don't need to do anything.", b: "See the status" },
+    refunded: { s: "Your Venus Point are back", h: "Refund done", p: "We could not write your report, even after several tries. Your Venus Point are already back in your account. We are sorry; you can order it again whenever you like.", b: "My reports" },
+    refund_due: { s: "We will refund your report", h: "We will refund you", p: "We could not write your report, even after several tries. We will send the refund within 3 working days. Sorry for the trouble.", b: "My reports" },
+    failed: { s: "Your report: we are on it", h: "We are on it", p: "Writing your report did not work. Our team is already looking at it: the report will be written again or you will get a refund.", b: "See the status" },
+  },
+  it: {
+    ready: { s: "Il tuo report è pronto", h: "Il tuo report è pronto", p: "L’abbiamo scritto apposta per te. Leggilo e salvalo in PDF nel tuo account.", b: "Apri il report" },
+    retry: { s: "Il tuo report ha bisogno di un po’ più di tempo", h: "Ancora un momento", p: "La scrittura del tuo report sta richiedendo più tempo del solito. Riproviamo da soli e ti scriviamo appena è pronto. Non devi fare niente.", b: "Vedi lo stato" },
+    refunded: { s: "Ti abbiamo restituito i Venus Point", h: "Rimborso fatto", p: "Non siamo riusciti a scrivere il tuo report, nemmeno dopo vari tentativi. I Venus Point sono già tornati nel tuo account. Ci dispiace: puoi ordinarlo di nuovo quando vuoi.", b: "I miei report" },
+    refund_due: { s: "Ti rimborsiamo il report", h: "Ti rimborsiamo", p: "Non siamo riusciti a scrivere il tuo report, nemmeno dopo vari tentativi. Faremo il rimborso entro 3 giorni lavorativi. Scusa per il disagio.", b: "I miei report" },
+    failed: { s: "Il tuo report: ce ne stiamo occupando", h: "Ce ne stiamo occupando", p: "La scrittura del tuo report non è riuscita. Il nostro team la sta già guardando: il report verrà riscritto oppure riceverai il rimborso.", b: "Vedi lo stato" },
+  },
 };
-async function mailReady(o: Order, title: string) {
-  if (!o.email || /@test\.houseofvenus\.pl$|\.(test|invalid|example)$/i.test(o.email)) return;
+const NOTE: Record<MailKind, Record<string, string>> = Object.fromEntries((["ready", "retry", "refunded", "refund_due", "failed"] as MailKind[]).map((k) => [k, { pl: MAIL.pl![k].h, en: MAIL.en![k].h, it: MAIL.it![k].h }])) as Record<MailKind, Record<string, string>>;
+const NOTE_BODY: Record<MailKind, Record<string, string>> = Object.fromEntries((["ready", "retry", "refunded", "refund_due", "failed"] as MailKind[]).map((k) => [k, { pl: MAIL.pl![k].p, en: MAIL.en![k].p, it: MAIL.it![k].p }])) as Record<MailKind, Record<string, string>>;
+
+async function resend(to: string[], subject: string, html: string, kind: string, ref: string, locale: string) {
+  if (!to.length) return false;
   const { data: key } = await db.rpc("mail_secret", { p_name: "resend_api_key" });
-  if (!key) return;
+  if (!key) return false;
   const { data: es } = await db.from("site_settings").select("value").eq("key", "emails").maybeSingle();
   const s = (es?.value ?? {}) as { from?: string; replyTo?: string };
-  const m = MAIL[o.lang] ?? MAIL.pl!;
-  const url = `${SITE}/${o.lang}/account/reports/${o.id}`;
-  const html = `<div style="background:#120d1a;padding:32px 16px;font-family:Georgia,serif"><div style="max-width:520px;margin:0 auto;background:#1c1424;border:1px solid #3a2a44;border-radius:18px;padding:32px;color:#f3e9dc"><p style="letter-spacing:.3em;text-transform:uppercase;color:#c9a45c;font:11px Arial,sans-serif;margin:0 0 12px">House of Venus</p><h1 style="font-size:26px;line-height:1.2;margin:0 0 12px">${esc(m.h)}</h1><p style="font-size:18px;color:#e6c98c;margin:0 0 16px">${esc(title)}</p><p style="font-size:15px;line-height:1.6;color:#d9cfe3;margin:0 0 24px">${esc(m.p)}</p><a href="${url}" style="display:inline-block;background:#c9a45c;color:#1c1424;text-decoration:none;padding:12px 22px;border-radius:999px;font:bold 14px Arial,sans-serif">${esc(m.b)}</a></div></div>`;
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: s.from || "House of Venus <hello@houseofvenus.pl>", to: [o.email], reply_to: s.replyTo || undefined, subject: `${m.s}: ${title}`, html }),
+    body: JSON.stringify({ from: s.from || "House of Venus <hello@houseofvenus.pl>", to, reply_to: s.replyTo || undefined, subject, html }),
   }).catch(() => null);
-  await db.from("email_log").insert({ kind: "gen_ready", to_email: o.email, locale: o.lang, status: r?.ok ? "sent" : "error", ref: `gen:${o.id}`, error: r && !r.ok ? `http ${r.status}` : null }).then(() => {}, () => {});
+  for (const t0 of to) await db.from("email_log").insert({ kind, to_email: t0, locale, status: r?.ok ? "sent" : "error", ref, error: r && !r.ok ? `http ${r.status}` : null }).then(() => {}, () => {});
+  return !!r?.ok;
+}
+const shell = (kicker: string, h: string, sub: string, p: string, url: string, b: string, extra = "") => `<div style="background:#120d1a;padding:32px 16px;font-family:Georgia,serif"><div style="max-width:560px;margin:0 auto;background:#1c1424;border:1px solid #3a2a44;border-radius:18px;padding:32px;color:#f3e9dc"><p style="letter-spacing:.3em;text-transform:uppercase;color:#c9a45c;font:11px Arial,sans-serif;margin:0 0 12px">${esc(kicker)}</p><h1 style="font-size:26px;line-height:1.2;margin:0 0 12px">${esc(h)}</h1>${sub ? `<p style="font-size:18px;color:#e6c98c;margin:0 0 16px">${esc(sub)}</p>` : ""}<p style="font-size:15px;line-height:1.6;color:#d9cfe3;margin:0 0 24px">${esc(p)}</p>${extra}<a href="${url}" style="display:inline-block;background:#c9a45c;color:#1c1424;text-decoration:none;padding:12px 22px;border-radius:999px;font:bold 14px Arial,sans-serif">${esc(b)}</a></div></div>`;
+const fake = (e: string | null) => !e || /@test\.houseofvenus\.pl$|\.(test|invalid|example)$/i.test(e);
+
+/** The buyer: e-mail (if allowed) and a notification in the account / app bell. */
+async function tellUser(o: Order, kind: MailKind, title: string, mail = true) {
+  const href = `/account/reports/${o.id}`;
+  if (o.user_id) await db.from("notifications").insert({ user_id: o.user_id, kind: `gen_${kind}`, title: NOTE[kind], body: NOTE_BODY[kind], href, icon: kind === "ready" ? "reading" : kind === "retry" ? "clock" : "bell" }).then(() => {}, () => {});
+  if (!mail || fake(o.email)) return;
+  const m = MAIL[o.lang]?.[kind] ?? MAIL.pl![kind];
+  await resend([o.email!], `${m.s}: ${title}`, shell("House of Venus", m.h, title, m.p, `${SITE}/${o.lang}${href}`, m.b), `gen_${kind}`, `gen:${o.id}`, o.lang);
 }
 
-async function run(o: Order, p: Product, ai: Awaited<ReturnType<typeof cfg>>["ai"], pol?: Partial<GenPolicy>) {
-  const r = await write(p, o.product, o, o.user_id ? `u:${o.user_id}` : "gen", o.user_id, ai, undefined, pol);
+/** The admins: notification + e-mail with what happened and a link to the terminal. */
+async function tellAdmins(o: Order, what: "stuck" | "failed" | "refund_due", title: string, rec: Recovery, lines: string[]) {
+  const head = { stuck: "Un report non riesce a essere scritto", failed: "Un report non è stato scritto (fine dei tentativi)", refund_due: "Rimborso da fare per un report" }[what];
+  const href = `/admin/ai?tab=gen&g=problems&o=${o.id}`;
+  const { data: admins } = await db.rpc("gen_admin_targets");
+  const list = (admins ?? []) as { user_id: string; email: string }[];
+  for (const a of list) await db.from("notifications").insert({ user_id: a.user_id, kind: `gen_admin_${what}`, title: { pl: head, en: head, it: head }, body: { pl: `#${o.number} · ${title}`, en: `#${o.number} · ${title}`, it: `#${o.number} · ${title}` }, href, icon: "shield" }).then(() => {}, () => {});
+  const to = rec.adminEmails.split(/[,;\s]+/).map((x) => x.trim()).filter((x) => /@/.test(x));
+  const dest = to.length ? to : list.map((a) => a.email);
+  const extra = `<pre style="white-space:pre-wrap;background:#0c0910;border:1px solid #3a2a44;border-radius:10px;padding:12px;color:#cfc3dc;font:12px/1.5 Menlo,monospace;margin:0 0 20px">${esc(lines.join("\n").slice(0, 3500))}</pre>`;
+  const p = `#${o.number} · ${o.product} · ${o.email ?? "—"} · ${o.is_test ? "TEST" : "cliente"}. ${what === "refund_due" ? "È stato pagato con bonifico / BLIK: fai il rimborso e segnalo come fatto in Admin." : "L'app continua a riprovare da sola secondo le regole di recupero."}`;
+  await resend(dest, `[House of Venus] ${head} · #${o.number}`, shell("Admin · AI", head, title, p, `${SITE}/it${href}`, "Apri il terminale", extra), `gen_admin_${what}`, `gen:${o.id}`, "it");
+}
+
+async function lastLines(id: string) {
+  const { data } = await db.from("gen_events").select("at,level,step,model,msg").eq("order_id", id).order("at", { ascending: false }).limit(14);
+  return ((data ?? []) as { at: string; level: string; step: string; model: string | null; msg: string | null }[]).reverse().map((e) => `${e.at.slice(11, 19)} ${e.level.toUpperCase().padEnd(5)} ${e.step}${e.model ? ` [${e.model}]` : ""} ${e.msg ?? ""}`);
+}
+
+/** One writer: goes on from the model where the last one stopped, inside its time budget. */
+async function run(o: Order, p: Product, ai: Awaited<ReturnType<typeof cfg>>["ai"], gen: Awaited<ReturnType<typeof cfg>>["gen"], opt: { only?: string; reason?: string } = {}) {
+  const rec = recoveryOf(gen);
+  const deadline = Date.now() + rec.budget * 1000;
+  const jkind = `gen:${o.product}`;
   const name = String(o.gift?.to || o.input.name || o.input.brand || o.input.surname || "").slice(0, 60);
   const title = `${t(p.title, o.lang) || o.product}${name ? ` · ${name}` : ""}`;
+  await ev(o.id, jkind, "info", "start", { msg: `writer ${o.tries} · pass ${o.rounds + 1}/${rec.rounds} · from model ${o.chain_pos + 1}${opt.reason ? ` · ${opt.reason}` : ""}${opt.only ? ` · only ${opt.only}` : ""}`, detail: { budget: rec.budget, lang: o.lang, test: o.is_test } });
+  const r = await write(p, o.product, o, o.user_id ? `u:${o.user_id}` : "gen", o.user_id, ai, opt.only, gen.policy, { id: o.id, from: opt.only ? 0 : o.chain_pos, deadline }) as WriteOut;
+  const now = new Date().toISOString();
   if (r.ok) {
-    await db.from("gen_orders").update({ status: "ready", title, body: r.text, model: r.model, error: null, ready_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", o.id);
-    if (p.email !== false) await mailReady(o, title).catch(() => {});
-  } else {
-    await db.from("gen_orders").update({ status: "failed", error: r.error, updated_at: new Date().toISOString() }).eq("id", o.id);
+    await db.from("gen_orders").update({ status: "ready", title, body: r.text, model: r.model, error: null, ready_at: now, updated_at: now, next_at: null, cur_model: null, chain_pos: 0, refund_due: false, resolved_at: o.alerted_at || o.warned_at ? now : null }).eq("id", o.id);
+    await ev(o.id, jkind, "ok", "ready", { model: r.model, msg: "saved, buyer told" });
+    if (p.email !== false) await tellUser(o, "ready", title).catch(() => {});
+    return;
   }
+  if (r.timeUp) {
+    // Out of time but models are left: the next writer starts in a minute from model r.next.
+    await db.from("gen_orders").update({ status: "retry", chain_pos: r.next ?? 0, next_at: now, error: r.error, updated_at: now, cur_model: null }).eq("id", o.id);
+    await ev(o.id, jkind, "warn", "continue", { msg: `time budget used (${rec.budget} s): the next writer goes on from model ${(r.next ?? 0) + 1}` });
+    return;
+  }
+  await afterPass(o, title, r.error, rec, jkind);
+}
+
+/** The whole chain failed once: wait and try again, tell who needs to know, refund at the end. */
+async function afterPass(o: Order, title: string, error: string, rec: Recovery, jkind: string) {
+  const rounds = o.rounds + 1;
+  const now = new Date();
+  const lines = await lastLines(o.id);
+  if (rounds < rec.rounds) {
+    const wait = rec.backoff[Math.min(rounds - 1, rec.backoff.length - 1)]!;
+    const next = new Date(now.getTime() + wait * 60_000).toISOString();
+    await db.from("gen_orders").update({ status: "retry", rounds, chain_pos: 0, next_at: next, error, updated_at: now.toISOString(), cur_model: null }).eq("id", o.id);
+    await ev(o.id, jkind, "warn", "wait", { msg: `pass ${rounds}/${rec.rounds} failed: next try in ${wait} min (${next.slice(11, 16)} UTC)` });
+    if (rec.warnUser > 0 && rounds >= rec.warnUser && !o.warned_at) {
+      await db.from("gen_orders").update({ warned_at: now.toISOString() }).eq("id", o.id);
+      await tellUser(o, "retry", title, rec.mailUser).catch(() => {});
+      await ev(o.id, jkind, "info", "told-user", { msg: "buyer told: it takes longer, we try again" });
+    }
+    if (rec.alertAdmin > 0 && rounds >= rec.alertAdmin && !o.alerted_at) {
+      await db.from("gen_orders").update({ alerted_at: now.toISOString() }).eq("id", o.id);
+      await tellAdmins(o, "stuck", title, rec, lines).catch(() => {});
+      await ev(o.id, jkind, "info", "told-admin", { msg: "admins alerted (notification + e-mail)" });
+    }
+    return;
+  }
+  // The last pass failed.
+  await db.from("gen_orders").update({ status: "failed", rounds, chain_pos: 0, next_at: null, error, updated_at: now.toISOString(), cur_model: null }).eq("id", o.id);
+  await ev(o.id, jkind, "error", "gave-up", { msg: `${rounds} passes failed: stopped` });
+  const { data: rf } = rec.autoRefund && !o.is_test ? await db.rpc("gen_refund", { p_id: o.id, p_auto: true }) : { data: null };
+  const kind = (rf as { kind?: string } | null)?.kind;
+  if (kind === "credits") {
+    await ev(o.id, jkind, "ok", "refund", { msg: "Venus Point given back automatically" });
+    await tellUser(o, "refunded", title, rec.mailUser).catch(() => {});
+    await tellAdmins(o, "failed", title, rec, [...lines, "→ Venus Point restituiti in automatico."]).catch(() => {});
+  } else if (kind === "money_due") {
+    await ev(o.id, jkind, "warn", "refund-due", { msg: "paid with money: refund to do by the house" });
+    await tellUser(o, "refund_due", title, rec.mailUser).catch(() => {});
+    await tellAdmins(o, "refund_due", title, rec, lines).catch(() => {});
+  } else {
+    await tellUser(o, "failed", title, rec.mailUser).catch(() => {});
+    await tellAdmins(o, "failed", title, rec, lines).catch(() => {});
+  }
+}
+
+/** Claim an order for one writer (only one at a time) and start it in the background. */
+async function start(o: Order, products: Record<string, Product>, ai: Awaited<ReturnType<typeof cfg>>["ai"], gen: Awaited<ReturnType<typeof cfg>>["gen"], opt: { only?: string; reason?: string; reset?: boolean } = {}) {
+  const p = products[o.product];
+  if (!p) return { ok: false, error: "product" };
+  const patch: Record<string, unknown> = { status: "generating", tries: o.tries + 1, updated_at: new Date().toISOString(), next_at: null };
+  if (opt.reset) Object.assign(patch, { rounds: 0, chain_pos: 0 });
+  const { data: claimed } = await db.from("gen_orders").update(patch).eq("id", o.id).eq("status", o.status).select("*");
+  if (!claimed?.length) return { ok: true, status: "generating" };
+  const cur = claimed[0] as Order;
+  // @ts-ignore EdgeRuntime exists on Supabase
+  EdgeRuntime.waitUntil(run(cur, p, ai, gen, opt).catch(async (e) => {
+    await ev(o.id, `gen:${o.product}`, "error", "crash", { msg: String(e).slice(0, 300) });
+    await db.from("gen_orders").update({ status: "retry", next_at: new Date(Date.now() + 60_000).toISOString(), error: String(e).slice(0, 300), updated_at: new Date().toISOString() }).eq("id", o.id);
+  }));
+  return { ok: true, status: "generating" };
 }
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ ok: false, error: "method" }, 405);
+  let body: Record<string, unknown>;
+  try { body = await req.json(); } catch { return json({ ok: false, error: "json" }, 400); }
+  const loadAll = async () => {
+    const { ai, gen } = await cfg();
+    const def = (DEF as { products: Record<string, Product> }).products;
+    const products: Record<string, Product> = {};
+    for (const k of new Set([...Object.keys(def), ...Object.keys(gen.products ?? {})])) products[k] = { ...(def[k] ?? {}), ...((gen.products ?? {})[k] ?? {}) };
+    return { ai, gen, products };
+  };
+
+  // The database clock (every minute): start what is due. Header x-hov-key = Vault hov_mail_key.
+  const hov = req.headers.get("x-hov-key");
+  if (hov) {
+    const { data: key } = await db.rpc("mail_secret", { p_name: "hov_mail_key" });
+    if (!key || hov !== key) return json({ ok: false, error: "key" }, 401);
+    if (body.op !== "sweep") return json({ ok: false, error: "op" }, 400);
+    const { ai, gen, products } = await loadAll();
+    if (ai.on === false || gen.on === false) return json({ ok: true, off: true });
+    const rec = recoveryOf(gen);
+    const nowIso = new Date().toISOString();
+    const dead = new Date(Date.now() - Math.max(240, rec.budget + 90) * 1000).toISOString();
+    const never = new Date(Date.now() - 120_000).toISOString();
+    const [{ data: due }, { data: stopped }, { data: idle }] = await Promise.all([
+      db.from("gen_orders").select("*").eq("status", "retry").lte("next_at", nowIso).order("next_at").limit(4),
+      db.from("gen_orders").select("*").eq("status", "generating").lt("updated_at", dead).limit(4),
+      db.from("gen_orders").select("*").eq("status", "paid").lt("paid_at", never).limit(4),
+    ]);
+    const started: number[] = [];
+    // A writer the server stopped (time limit) while a model was writing: skip that model and go on.
+    for (const o of (stopped ?? []) as (Order & { cur_model: string | null })[]) {
+      await ev(o.id, `gen:${o.product}`, "warn", "stopped", { model: o.cur_model ?? undefined, msg: "the server stopped the writer (time limit) while this model was writing: going on with the next model" });
+      const { data: fixed } = await db.from("gen_orders").update({ status: "retry", chain_pos: o.chain_pos + 1, next_at: nowIso, updated_at: nowIso }).eq("id", o.id).eq("status", "generating").select("*");
+      const f = fixed?.[0] as Order | undefined;
+      if (!f) continue;
+      (due ?? []).push(f);
+    }
+    for (const o of [...((due ?? []) as Order[]), ...((idle ?? []) as Order[])].slice(0, 6)) {
+      const r = await start(o, products, ai, gen, { reason: o.status === "paid" ? "never started" : "automatic retry" });
+      if (r.ok) started.push(o.number);
+    }
+    return json({ ok: true, started });
+  }
+
   const auth = req.headers.get("Authorization") ?? "";
   if (!auth.startsWith("Bearer ")) return json({ ok: false, error: "auth" }, 401);
   const user = createClient(URL, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: auth } }, auth: { persistSession: false } });
@@ -155,14 +392,8 @@ Deno.serve(async (req) => {
   const uid = u?.user?.id;
   if (!uid) return json({ ok: false, error: "auth" }, 401);
   const { data: staff } = await user.rpc("is_staff");
-
-  let body: Record<string, unknown>;
-  try { body = await req.json(); } catch { return json({ ok: false, error: "json" }, 400); }
-  const { ai, gen } = await cfg();
+  const { ai, gen, products } = await loadAll();
   if (ai.on === false || gen.on === false) return json({ ok: false, error: "off" });
-  const def = (DEF as { products: Record<string, Product> }).products;
-  const products: Record<string, Product> = {};
-  for (const k of new Set([...Object.keys(def), ...Object.keys(gen.products ?? {})])) products[k] = { ...(def[k] ?? {}), ...((gen.products ?? {})[k] ?? {}) };
 
   if (body.op === "test") {
     if (!staff) return json({ ok: false, error: "forbidden" }, 403);
@@ -187,25 +418,46 @@ Deno.serve(async (req) => {
     return json(r);
   }
 
+  const id = String(body.id ?? "");
+  const { data: row } = await db.from("gen_orders").select("*").eq("id", id).maybeSingle();
+  const o = row as Order | null;
+  if (!o || (o.user_id !== uid && !staff)) return json({ ok: false, error: "order" });
+
   if (body.op === "generate") {
-    const id = String(body.id ?? "");
-    const { data: row } = await db.from("gen_orders").select("*").eq("id", id).maybeSingle();
-    const o = row as Order | null;
-    if (!o || (o.user_id !== uid && !staff)) return json({ ok: false, error: "order" });
-    const was = o.status;
     const again = !!staff && body.again === true;
-    // A writer that died (time limit) leaves "generating": after 10 minutes it counts as failed.
-    if (o.status === "generating" && Date.now() - new Date(o.updated_at).getTime() > 600_000) o.status = "failed";
-    if (!["paid", "failed"].includes(o.status) && !(again && o.status === "ready")) return json({ ok: true, status: o.status });
-    if (o.status === "failed" && o.tries >= 4 && !staff) return json({ ok: false, error: "tries" });
-    const p = products[o.product];
-    if (!p) return json({ ok: false, error: "product" });
-    // Claim the order (only one writer at a time).
-    const { data: claimed } = await db.from("gen_orders").update({ status: "generating", tries: o.tries + 1, updated_at: new Date().toISOString() }).eq("id", o.id).eq("status", was).select("id");
-    if (!claimed?.length) return json({ ok: true, status: "generating" });
-    // @ts-ignore EdgeRuntime exists on Supabase
-    EdgeRuntime.waitUntil(run(o, p, ai, gen.policy).catch(async (e) => { await db.from("gen_orders").update({ status: "failed", error: String(e).slice(0, 300) }).eq("id", o.id); }));
-    return json({ ok: true, status: "generating" });
+    // A writer that died long ago: the sweep would restart it; the page may ask too.
+    const stale = o.status === "generating" && Date.now() - new Date(o.updated_at).getTime() > 300_000;
+    if (!["paid", "failed", "retry"].includes(o.status) && !stale && !(again && o.status === "ready")) return json({ ok: true, status: o.status });
+    // The buyer cannot jump the queue of automatic retries; the house can.
+    if (o.status === "retry" && !staff && o.next_at && new Date(o.next_at).getTime() > Date.now()) return json({ ok: true, status: "retry" });
+    if (o.status === "failed" && !staff) return json({ ok: false, error: "tries" });
+    if (again || staff) await ev(o.id, `gen:${o.product}`, "info", "admin", { msg: `the house asked to write again${body.model ? ` with ${String(body.model)}` : ""}` });
+    return json(await start(o, products, ai, gen, { only: staff && body.model ? String(body.model) : undefined, reason: again ? "the house asked again" : staff ? "the house" : "the buyer's page", reset: !!staff }));
+  }
+
+  if (!staff) return json({ ok: false, error: "forbidden" }, 403);
+  const p = products[o.product];
+  const name = String(o.gift?.to || o.input.name || o.input.brand || o.input.surname || "").slice(0, 60);
+  const title = `${t(p?.title, o.lang) || o.product}${name ? ` · ${name}` : ""}`;
+  if (body.op === "notify") {
+    const kind = String(body.kind ?? "failed") as MailKind;
+    if (!["retry", "refunded", "refund_due", "failed", "ready"].includes(kind)) return json({ ok: false, error: "kind" });
+    await tellUser(o, kind, title, true);
+    await ev(o.id, `gen:${o.product}`, "info", "told-user", { msg: `the house sent «${kind}» to the buyer` });
+    return json({ ok: true });
+  }
+  if (body.op === "refund") {
+    const { data: rf, error } = await user.rpc("gen_refund", { p_id: o.id, p_auto: false });
+    if (error) return json({ ok: false, error: error.message });
+    const kind = (rf as { kind?: string } | null)?.kind;
+    await ev(o.id, `gen:${o.product}`, "ok", "refund", { msg: `refund by the house (${kind})` });
+    if (kind === "credits" || kind === "money") await tellUser(o, "refunded", title, true);
+    return json({ ok: true, kind });
+  }
+  if (body.op === "resolve") {
+    await db.from("gen_orders").update({ resolved_at: new Date().toISOString(), refund_due: body.refund === true ? false : undefined }).eq("id", o.id);
+    await ev(o.id, `gen:${o.product}`, "info", "resolved", { msg: "marked as handled by the house" });
+    return json({ ok: true });
   }
   return json({ ok: false, error: "op" }, 400);
 });

@@ -27,7 +27,11 @@ export async function genOrder(o: OrderIn): Promise<OrderOut> {
   if (error) return { ok: false, error: error.message.replace(/^.*?:\s*/, "").slice(0, 40) };
   return data as OrderOut;
 }
-export const genStart = (id: string, again = false) => fn<{ ok: boolean; status?: string; error?: string }>({ op: "generate", id, again });
+export const genStart = (id: string, again = false, model?: string) => fn<{ ok: boolean; status?: string; error?: string }>({ op: "generate", id, again, model });
+/** The house (Admin › Generators › Problems): tell the buyer, refund (Venus Point at once, money marked done), mark handled. */
+export const genNotify = (id: string, kind: "retry" | "refunded" | "refund_due" | "failed" | "ready") => fn<{ ok: boolean; error?: string }>({ op: "notify", id, kind });
+export const genRefund = (id: string) => fn<{ ok: boolean; kind?: string; error?: string }>({ op: "refund", id });
+export const genResolve = (id: string, refund = false) => fn<{ ok: boolean; error?: string }>({ op: "resolve", id, refund });
 export const genTest = (product: string, def: GenProduct, input: Record<string, unknown>, lang: string, voice: string, model?: string, show = false) =>
   fn<{ ok: boolean; text?: string; model?: string; ms?: number; cost?: number | null; error?: string; system?: string; prompt?: string }>({ op: "test", product, def, input, lang, voice, model, show }, 200_000);
 
@@ -43,7 +47,7 @@ export async function genMine(): Promise<GenOrder[]> {
   const sb = supabaseBrowser();
   const { data: u } = await sb.auth.getUser();
   if (!u.user) return [];
-  const { data } = await sb.from("gen_orders").select("id,number,product,status,method,price,currency,credits,title,created_at,ready_at,lang,is_test,error,gift,input").eq("user_id", u.user.id).order("created_at", { ascending: false }).limit(100);
+  const { data } = await sb.from("gen_orders").select("*").eq("user_id", u.user.id).order("created_at", { ascending: false }).limit(100);
   return (data as GenOrder[] | null) ?? [];
 }
 

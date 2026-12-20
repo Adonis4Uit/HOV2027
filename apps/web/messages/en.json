@@ -7252,7 +7252,8 @@
       "ready": "Ready",
       "failed": "Failed",
       "cancelled": "Cancelled",
-      "refunded": "Refunded"
+      "refunded": "Refunded",
+      "retry": "Trying again"
     },
     "writing": "We are writing your report. It usually takes 1–3 minutes; you can leave this page: it will be saved in your account and sent by e-mail.",
     "failed": "The writing did not work. Try again: your payment is kept.",
@@ -7286,7 +7287,13 @@
       "cb": "The report stays in your account and comes by e-mail, ready for PDF."
     },
     "notFound": "I can't see this report. Check that you are signed in with the same account, or try again.",
-    "pdf": "Download PDF"
+    "pdf": "Download PDF",
+    "retrying": "Writing is taking longer than usual, so we are trying again automatically. You don't need to do anything: the report will appear here and you will get an e-mail. If it doesn't work, you get a refund.",
+    "nextTry": "Next try around {t}.",
+    "failedFinal": "We could not write the report, even after several tries. Our team already knows and is on it: the report will be written again or you will get a refund.",
+    "refundDue": "We could not write the report. We will send the refund within 3 working days; you will get a confirmation by e-mail.",
+    "refundedVp": "Refund done: {n} Venus Point are back in your account.",
+    "refundedMoney": "The payment has been refunded."
   },
   "Energy": {
     "metaTitle": "Energy {n} in the Destiny Matrix: meaning",

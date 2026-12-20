@@ -52,15 +52,9 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true }:
       started.current = true;
       void genStart(id).then(load);
     }
-    // A writer that died (server time limit) leaves «generating» forever: after 10 minutes ask once to write again
-    // (hov-gen counts it as failed and restarts it, at most 4 tries).
-    const x = o as typeof o & { updated_at?: string; tries?: number };
-    if (o.status === "generating" && !started.current && x.updated_at && Date.now() - new Date(x.updated_at).getTime() > 600_000 && (x.tries ?? 0) < 4) {
-      started.current = true;
-      void genStart(id).then(load);
-    }
-    if (o.status === "paid" || o.status === "generating") {
-      const tm = window.setTimeout(() => void load(), 4000);
+    // Stopped writers and retries are restarted by the server clock (every minute); the page only follows.
+    if (o.status === "paid" || o.status === "generating" || o.status === "retry") {
+      const tm = window.setTimeout(() => void load(), o.status === "retry" ? 15000 : 4000);
       return () => window.clearTimeout(tm);
     }
   }, [o, id, load]);
@@ -99,11 +93,20 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true }:
           <p className={cn("text-sm leading-relaxed", mute)}>{t("writing")}</p>
         </div>
       )}
+      {o.status === "retry" && (
+        <div className="space-y-3">
+          <div className="h-1.5 overflow-hidden rounded-full bg-current/10"><div className="h-full w-1/4 animate-[hov-deep_2.6s_ease-in-out_infinite] rounded-full bg-[#C6A15B]/70" /></div>
+          <p className={cn("text-sm leading-relaxed", ink)}>{t("retrying")}</p>
+          {o.next_at && new Date(o.next_at).getTime() > Date.now() && <p className={cn("text-xs", mute)}>{t("nextTry", { t: new Date(o.next_at).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" }) })}</p>}
+        </div>
+      )}
       {o.status === "failed" && (
         <div className="space-y-3">
-          <p className={cn("text-sm", ink)}>{t("failed")}</p>
-          <button type="button" className={btn} onClick={async () => { await genStart(id); started.current = true; void load(); }}><Icon name="arrow" className="h-4 w-4" />{t("retry")}</button>
+          <p className={cn("text-sm leading-relaxed", ink)}>{o.refund_due ? t("refundDue") : t("failedFinal")}</p>
         </div>
+      )}
+      {o.status === "refunded" && (
+        <p className={cn("text-sm leading-relaxed", ink)}>{o.method === "credits" ? t("refundedVp", { n: o.credits }) : t("refundedMoney")}</p>
       )}
       {o.status === "pending" && <p className={cn("text-sm", mute)}>{t("pay")}</p>}
 

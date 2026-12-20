@@ -131,5 +131,5 @@ export function genCalc(calc: GenCalc, v: Record<string, string>, now = new Date
   return {};
 }
 
-export type GenOrder = { id: string; number: number; product: string; status: string; method: string | null; price: number; currency: string; credits: number; title: string | null; body: string | null; created_at: string; ready_at: string | null; lang: string; input: Record<string, unknown>; gift: Record<string, string> | null; is_test: boolean; error: string | null; email?: string | null; user_id?: string | null; model?: string | null; tries?: number };
-export const GEN_STATUS = ["pending", "paid", "generating", "ready", "failed", "cancelled", "refunded"] as const;
+export type GenOrder = { id: string; number: number; product: string; status: string; method: string | null; price: number; currency: string; credits: number; title: string | null; body: string | null; created_at: string; ready_at: string | null; lang: string; input: Record<string, unknown>; gift: Record<string, string> | null; is_test: boolean; error: string | null; email?: string | null; user_id?: string | null; model?: string | null; tries?: number; updated_at?: string; next_at?: string | null; rounds?: number; chain_pos?: number; cur_model?: string | null; warned_at?: string | null; alerted_at?: string | null; refund_due?: boolean; refunded_at?: string | null; resolved_at?: string | null; paid_at?: string | null };
+export const GEN_STATUS = ["pending", "paid", "generating", "retry", "ready", "failed", "cancelled", "refunded"] as const;

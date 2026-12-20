@@ -7252,7 +7252,8 @@
       "ready": "Pronto",
       "failed": "Non riuscito",
       "cancelled": "Annullato",
-      "refunded": "Rimborsato"
+      "refunded": "Rimborsato",
+      "retry": "Stiamo riprovando"
     },
     "writing": "Stiamo scrivendo il tuo report. Di solito ci vogliono 1–3 minuti; puoi lasciare questa pagina: resterà nel tuo account e arriverà per e-mail.",
     "failed": "La scrittura non è riuscita. Riprova: il pagamento resta valido.",
@@ -7286,7 +7287,13 @@
       "cb": "Il report resta nel tuo account e arriva per e-mail, pronto per il PDF."
     },
     "notFound": "Non vedo questo report. Controlla di aver fatto l'accesso con lo stesso account, oppure riprova.",
-    "pdf": "Scarica PDF"
+    "pdf": "Scarica PDF",
+    "retrying": "La scrittura sta richiedendo più del solito, quindi riproviamo da soli. Non devi fare niente: il report apparirà qui e riceverai un’e-mail. Se non riesce, ricevi il rimborso.",
+    "nextTry": "Prossimo tentativo verso le {t}.",
+    "failedFinal": "Non siamo riusciti a scrivere il report, nemmeno dopo vari tentativi. Il nostro team lo sa già e se ne sta occupando: il report verrà riscritto oppure riceverai il rimborso.",
+    "refundDue": "Non siamo riusciti a scrivere il report. Faremo il rimborso entro 3 giorni lavorativi; riceverai la conferma per e-mail.",
+    "refundedVp": "Rimborso fatto: {n} Venus Point sono tornati nel tuo account.",
+    "refundedMoney": "Il pagamento è stato rimborsato."
   },
   "Energy": {
     "metaTitle": "Energia {n} nella Matrice del Destino: significato",
