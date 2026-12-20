@@ -7798,5 +7798,127 @@
     "ctaBtn": "Do rozkładu",
     "all": "22 Arkana Wielkie",
     "galleryKicker": "Każda karta ma swoją stronę"
+  },
+  "Square": {
+    "kicker": "Kwadrat Pitagorasa",
+    "title": "Twoja psychomatryca",
+    "lead": "Cyfry Twojej daty urodzenia i cztery liczby robocze układają się w kwadrat 3 × 3. Dotknij komórki albo linii, aby ją przeczytać.",
+    "date": "Data urodzenia",
+    "show": "Pokaż kwadrat",
+    "work": "Liczby robocze",
+    "linesTitle": "Wiersze, kolumny i przekątne",
+    "strength": "Siła {n}",
+    "lineLow": "Słaba linia: ta sfera wymaga świadomej pracy i wsparcia.",
+    "lineMid": "Linia w równowadze: ta sfera działa, gdy o nią dbasz.",
+    "lineHigh": "Mocna linia: to jedna z Twoich naturalnych sił.",
+    "tapHint": "Dotknij komórki lub linii. Dla rozrywki i refleksji.",
+    "cells": {
+      "1": {
+        "name": "Charakter",
+        "what": "Wola, pewność siebie i to, jak się pokazujesz.",
+        "none": "Brak jedynek: delikatność, łatwo ulegasz innym; ucz się mówić «nie».",
+        "one": "Jedna jedynka: potrzeba uznania, lubisz, gdy ktoś Cię docenia.",
+        "two": "Dwie jedynki: charakter w równowadze, umiesz się postawić i ustąpić.",
+        "many": "Trzy i więcej: silna wola i przywództwo; uważaj na upór."
+      },
+      "2": {
+        "name": "Energia",
+        "what": "Siła życiowa, wrażliwość i kontakt z ludźmi.",
+        "none": "Brak dwójek: energię trzeba odzyskiwać: sen, natura, ruch.",
+        "one": "Jedna dwójka: energii starcza na Ciebie; dawkuj ją mądrze.",
+        "two": "Dwie dwójki: dużo energii, dzielisz się nią z innymi.",
+        "many": "Trzy i więcej: ogromna energia i intuicja; szukaj ujścia w twórczości."
+      },
+      "3": {
+        "name": "Wiedza",
+        "what": "Ciekawość, nauka, porządek i zmysł techniczny.",
+        "none": "Brak trójek: uczysz się przez doświadczenie, nie z książek.",
+        "one": "Jedna trójka: ciekawość tego, co Cię naprawdę interesuje.",
+        "two": "Dwie trójki: talent do nauki i porządku; lubisz rozumieć.",
+        "many": "Trzy i więcej: umysł analityczny i naukowy; łatwo tracisz zainteresowanie tym, co proste."
+      },
+      "4": {
+        "name": "Zdrowie",
+        "what": "Siła ciała i odporność.",
+        "none": "Brak czwórek: ciało prosi o troskę i regularność.",
+        "one": "Jedna czwórka: zdrowie w normie, dbaj o ruch.",
+        "two": "Dwie czwórki: dobra kondycja i wytrzymałość.",
+        "many": "Trzy i więcej: wielka siła fizyczna; lubisz sport i pracę rąk."
+      },
+      "5": {
+        "name": "Logika i intuicja",
+        "what": "Umiejętność przewidywania i planowania.",
+        "none": "Brak piątek: działasz sercem; zapisuj plany.",
+        "one": "Jedna piątka: dobra intuicja, czasem się wahasz.",
+        "two": "Dwie piątki: jasny umysł, trafnie przewidujesz.",
+        "many": "Trzy i więcej: silna intuicja i logika; ufaj sobie."
+      },
+      "6": {
+        "name": "Praca i rzemiosło",
+        "what": "Praca rąk, zmysł materii i wytrwałość.",
+        "none": "Brak szóstek: wolisz pracę głową niż rękami.",
+        "one": "Jedna szóstka: pracujesz chętnie, gdy widzisz sens.",
+        "two": "Dwie szóstki: zręczne ręce i smak; idealna do szycia i dekoracji.",
+        "many": "Trzy i więcej: wielka pracowitość; nie zapominaj o odpoczynku."
+      },
+      "7": {
+        "name": "Szczęście i talent",
+        "what": "Dary, które przychodzą łatwo, i szczęśliwe przypadki.",
+        "none": "Brak siódemek: wszystko zdobywasz pracą i to Cię wzmacnia.",
+        "one": "Jedna siódemka: jeden wyraźny talent do rozwinięcia.",
+        "two": "Dwie siódemki: wiele talentów i opieka losu.",
+        "many": "Trzy i więcej: wyjątkowe dary; dziel się nimi."
+      },
+      "8": {
+        "name": "Obowiązek",
+        "what": "Odpowiedzialność, troska o innych i tolerancja.",
+        "none": "Brak ósemek: wolność ponad obowiązek; uważaj na obietnice.",
+        "one": "Jedna ósemka: odpowiedzialna i uczciwa.",
+        "two": "Dwie ósemki: silne poczucie obowiązku wobec bliskich.",
+        "many": "Trzy i więcej: powołanie do pomagania; nie zapomnij o sobie."
+      },
+      "9": {
+        "name": "Umysł i pamięć",
+        "what": "Inteligencja, pamięć i spojrzenie na całość.",
+        "none": "Brak dziewiątek: ćwicz pamięć, notuj.",
+        "one": "Jedna dziewiątka: dobra pamięć do tego, co lubisz.",
+        "two": "Dwie dziewiątki: bystry umysł, łatwo się uczysz.",
+        "many": "Trzy i więcej: wielka inteligencja i mądrość; bywasz zbyt krytyczna."
+      }
+    },
+    "lines": {
+      "purpose": {
+        "name": "Cel",
+        "what": "Wiersz 1-4-7: dążenie do celu i wytrwałość."
+      },
+      "family": {
+        "name": "Rodzina",
+        "what": "Wiersz 2-5-8: potrzeba bliskości i założenia rodziny."
+      },
+      "habits": {
+        "name": "Nawyki",
+        "what": "Wiersz 3-6-9: stabilność, rytuały i przywiązanie do rzeczy."
+      },
+      "selfesteem": {
+        "name": "Poczucie wartości",
+        "what": "Kolumna 1-2-3: jak siebie cenisz."
+      },
+      "money": {
+        "name": "Dom i pieniądze",
+        "what": "Kolumna 4-5-6: zarabianie i dbanie o dom."
+      },
+      "talent": {
+        "name": "Talent",
+        "what": "Kolumna 7-8-9: dary i ich rozwój."
+      },
+      "spirit": {
+        "name": "Duchowość",
+        "what": "Przekątna 1-5-9: wiara, sens i wewnętrzny kompas."
+      },
+      "temperament": {
+        "name": "Temperament",
+        "what": "Przekątna 3-5-7: namiętność i zmysłowość."
+      }
+    }
   }
 }

@@ -11,6 +11,7 @@ import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { getSiteImages, getUiMedia } from "@/lib/site-media";
 import Image from "next/image";
 import { LetterGrid } from "@/components/numerology/LetterGrid";
+import { PythagorasSquare } from "@/components/numerology/PythagorasSquare";
 import { dayNumber, NUMBER_PLANET } from "@/lib/numerology";
 import { getOracleHelpers } from "@/lib/oracle";
 import { pickLang } from "@/lib/tarot";
@@ -78,6 +79,10 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
       <section id="couple" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-16 md:pt-20">
         <CoupleNumbers />
       </section>
+      <section id="square" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-24 md:pt-32">
+        <PythagorasSquare />
+      </section>
+
       <section className="mx-auto max-w-[1440px] px-6 pt-24 md:pt-32">
         <LetterGrid labels={{ kicker: tx("gridKicker"), title: tx("gridTitle"), lead: tx("gridLead"), ph: tx("gridPh"), total: tx("gridTotal"), vowels: tx("gridVowels"), consonants: tx("gridConsonants") }} />
       </section>

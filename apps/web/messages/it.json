@@ -7798,5 +7798,127 @@
     "ctaBtn": "Alla stesa",
     "all": "I 22 arcani maggiori",
     "galleryKicker": "Ogni carta ha la sua pagina"
+  },
+  "Square": {
+    "kicker": "Quadrato di Pitagora",
+    "title": "La tua psicomatrice",
+    "lead": "Le cifre della tua data di nascita e quattro numeri di lavoro riempiono un quadrato 3 × 3. Tocca una casella o una linea per leggerla.",
+    "date": "Data di nascita",
+    "show": "Mostra il quadrato",
+    "work": "Numeri di lavoro",
+    "linesTitle": "Righe, colonne e diagonali",
+    "strength": "Forza {n}",
+    "lineLow": "Linea debole: quest’area chiede lavoro consapevole e sostegno.",
+    "lineMid": "Linea in equilibrio: quest’area funziona quando te ne prendi cura.",
+    "lineHigh": "Linea forte: è una delle tue forze naturali.",
+    "tapHint": "Tocca una casella o una linea. Per intrattenimento e riflessione.",
+    "cells": {
+      "1": {
+        "name": "Carattere",
+        "what": "Volontà, sicurezza e come ti mostri.",
+        "none": "Nessun uno: dolcezza, cedi facilmente agli altri; impara a dire «no».",
+        "one": "Un uno: bisogno di riconoscimento, ti piace essere apprezzata.",
+        "two": "Due uno: carattere in equilibrio, sai farti valere e cedere.",
+        "many": "Tre o più: volontà forte e leadership; attenta alla testardaggine."
+      },
+      "2": {
+        "name": "Energia",
+        "what": "Forza vitale, sensibilità e contatto con le persone.",
+        "none": "Nessun due: l’energia va ricaricata: sonno, natura, movimento.",
+        "one": "Un due: energia sufficiente per te; dosala con saggezza.",
+        "two": "Due due: tanta energia, la condividi con gli altri.",
+        "many": "Tre o più: grande energia e intuito; dagli uno sfogo creativo."
+      },
+      "3": {
+        "name": "Conoscenza",
+        "what": "Curiosità, studio, ordine e senso pratico.",
+        "none": "Nessun tre: impari facendo, non dai libri.",
+        "one": "Un tre: curiosità per ciò che ti interessa davvero.",
+        "two": "Due tre: talento per lo studio e l’ordine; ti piace capire.",
+        "many": "Tre o più: mente analitica e scientifica; le cose facili ti annoiano."
+      },
+      "4": {
+        "name": "Salute",
+        "what": "Forza del corpo e resistenza.",
+        "none": "Nessun quattro: il corpo chiede cura e regolarità.",
+        "one": "Un quattro: salute nella norma, tieniti in movimento.",
+        "two": "Due quattro: buona forma e resistenza.",
+        "many": "Tre o più: grande forza fisica; ti piacciono lo sport e il lavoro manuale."
+      },
+      "5": {
+        "name": "Logica e intuito",
+        "what": "La capacità di prevedere e pianificare.",
+        "none": "Nessun cinque: agisci col cuore; scrivi i tuoi piani.",
+        "one": "Un cinque: buon intuito, a volte esiti.",
+        "two": "Due cinque: mente lucida, prevedi bene.",
+        "many": "Tre o più: intuito e logica forti; fidati di te."
+      },
+      "6": {
+        "name": "Lavoro e mestiere",
+        "what": "Lavoro manuale, senso della materia e costanza.",
+        "none": "Nessun sei: preferisci il lavoro di testa a quello di mano.",
+        "one": "Un sei: lavori volentieri quando vedi il senso.",
+        "two": "Due sei: mani abili e gusto; ideale per cucito e decorazione.",
+        "many": "Tre o più: grande laboriosità; non dimenticare il riposo."
+      },
+      "7": {
+        "name": "Fortuna e talento",
+        "what": "Doni che arrivano facili e colpi di fortuna.",
+        "none": "Nessun sette: conquisti tutto col lavoro, e ti rende forte.",
+        "one": "Un sette: un talento chiaro da coltivare.",
+        "two": "Due sette: tanti talenti e una buona stella.",
+        "many": "Tre o più: doni rari; condividili."
+      },
+      "8": {
+        "name": "Dovere",
+        "what": "Responsabilità, cura degli altri e tolleranza.",
+        "none": "Nessun otto: libertà prima del dovere; attenta alle promesse.",
+        "one": "Un otto: responsabile e corretta.",
+        "two": "Due otto: forte senso del dovere verso i tuoi cari.",
+        "many": "Tre o più: vocazione ad aiutare; non dimenticare te stessa."
+      },
+      "9": {
+        "name": "Mente e memoria",
+        "what": "Intelligenza, memoria e visione d’insieme.",
+        "none": "Nessun nove: allena la memoria, prendi appunti.",
+        "one": "Un nove: buona memoria per ciò che ami.",
+        "two": "Due nove: mente brillante, impari facilmente.",
+        "many": "Tre o più: grande intelligenza e saggezza; a volte sei troppo critica."
+      }
+    },
+    "lines": {
+      "purpose": {
+        "name": "Scopo",
+        "what": "Riga 1-4-7: spinta verso gli obiettivi e costanza."
+      },
+      "family": {
+        "name": "Famiglia",
+        "what": "Riga 2-5-8: il bisogno di vicinanza e di una famiglia."
+      },
+      "habits": {
+        "name": "Abitudini",
+        "what": "Riga 3-6-9: stabilità, rituali e attaccamento alle cose."
+      },
+      "selfesteem": {
+        "name": "Autostima",
+        "what": "Colonna 1-2-3: quanto ti dai valore."
+      },
+      "money": {
+        "name": "Casa e soldi",
+        "what": "Colonna 4-5-6: guadagnare e curare la casa."
+      },
+      "talent": {
+        "name": "Talento",
+        "what": "Colonna 7-8-9: i doni e come li coltivi."
+      },
+      "spirit": {
+        "name": "Spiritualità",
+        "what": "Diagonale 1-5-9: fede, senso e bussola interiore."
+      },
+      "temperament": {
+        "name": "Temperamento",
+        "what": "Diagonale 3-5-7: passione e sensualità."
+      }
+    }
   }
 }

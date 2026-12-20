@@ -7798,5 +7798,127 @@
     "ctaBtn": "To the spread",
     "all": "The 22 major arcana",
     "galleryKicker": "Every card has its own page"
+  },
+  "Square": {
+    "kicker": "Pythagorean square",
+    "title": "Your psychomatrix",
+    "lead": "The digits of your birth date and four working numbers fill a 3 × 3 square. Tap a cell or a line to read it.",
+    "date": "Birth date",
+    "show": "Show the square",
+    "work": "Working numbers",
+    "linesTitle": "Rows, columns and diagonals",
+    "strength": "Strength {n}",
+    "lineLow": "A weak line: this area asks for conscious work and support.",
+    "lineMid": "A balanced line: this area works when you look after it.",
+    "lineHigh": "A strong line: this is one of your natural strengths.",
+    "tapHint": "Tap a cell or a line. For entertainment and reflection.",
+    "cells": {
+      "1": {
+        "name": "Character",
+        "what": "Will, self-confidence and how you show yourself.",
+        "none": "No ones: gentleness, you give in easily; learn to say «no».",
+        "one": "One one: a need to be recognised, you like being appreciated.",
+        "two": "Two ones: a balanced character, you can hold firm and give way.",
+        "many": "Three or more: strong will and leadership; mind the stubbornness."
+      },
+      "2": {
+        "name": "Energy",
+        "what": "Life force, sensitivity and contact with people.",
+        "none": "No twos: energy has to be refilled: sleep, nature, movement.",
+        "one": "One two: enough energy for you; spend it wisely.",
+        "two": "Two twos: plenty of energy, you share it with others.",
+        "many": "Three or more: great energy and intuition; give it a creative outlet."
+      },
+      "3": {
+        "name": "Knowledge",
+        "what": "Curiosity, learning, order and practical sense.",
+        "none": "No threes: you learn by doing, not from books.",
+        "one": "One three: curiosity for what truly interests you.",
+        "two": "Two threes: a gift for study and order; you like to understand.",
+        "many": "Three or more: an analytic, scientific mind; easy things bore you."
+      },
+      "4": {
+        "name": "Health",
+        "what": "Body strength and resilience.",
+        "none": "No fours: the body asks for care and routine.",
+        "one": "One four: normal health, keep moving.",
+        "two": "Two fours: good condition and stamina.",
+        "many": "Three or more: great physical strength; you like sport and handwork."
+      },
+      "5": {
+        "name": "Logic and intuition",
+        "what": "The gift of foreseeing and planning.",
+        "none": "No fives: you act from the heart; write your plans down.",
+        "one": "One five: good intuition, sometimes you hesitate.",
+        "two": "Two fives: a clear mind, you foresee well.",
+        "many": "Three or more: strong intuition and logic; trust yourself."
+      },
+      "6": {
+        "name": "Work and craft",
+        "what": "Handwork, a feel for materials and perseverance.",
+        "none": "No sixes: you prefer working with the mind than with the hands.",
+        "one": "One six: you work gladly when you see the point.",
+        "two": "Two sixes: skilled hands and taste; ideal for sewing and decoration.",
+        "many": "Three or more: great diligence; do not forget to rest."
+      },
+      "7": {
+        "name": "Luck and talent",
+        "what": "Gifts that come easily, and lucky chances.",
+        "none": "No sevens: you earn everything by work, and it makes you strong.",
+        "one": "One seven: one clear talent to grow.",
+        "two": "Two sevens: many talents and a lucky star.",
+        "many": "Three or more: rare gifts; share them."
+      },
+      "8": {
+        "name": "Duty",
+        "what": "Responsibility, care for others and tolerance.",
+        "none": "No eights: freedom over duty; be careful with promises.",
+        "one": "One eight: responsible and fair.",
+        "two": "Two eights: a strong sense of duty to your loved ones.",
+        "many": "Three or more: a calling to help; do not forget yourself."
+      },
+      "9": {
+        "name": "Mind and memory",
+        "what": "Intelligence, memory and seeing the whole.",
+        "none": "No nines: train your memory, take notes.",
+        "one": "One nine: a good memory for what you love.",
+        "two": "Two nines: a sharp mind, you learn easily.",
+        "many": "Three or more: great intelligence and wisdom; you can be too critical."
+      }
+    },
+    "lines": {
+      "purpose": {
+        "name": "Purpose",
+        "what": "Row 1-4-7: drive towards goals and perseverance."
+      },
+      "family": {
+        "name": "Family",
+        "what": "Row 2-5-8: the need for closeness and a family."
+      },
+      "habits": {
+        "name": "Habits",
+        "what": "Row 3-6-9: stability, rituals and attachment to things."
+      },
+      "selfesteem": {
+        "name": "Self-esteem",
+        "what": "Column 1-2-3: how you value yourself."
+      },
+      "money": {
+        "name": "Home and money",
+        "what": "Column 4-5-6: earning and keeping a home."
+      },
+      "talent": {
+        "name": "Talent",
+        "what": "Column 7-8-9: gifts and how you grow them."
+      },
+      "spirit": {
+        "name": "Spirituality",
+        "what": "Diagonal 1-5-9: faith, meaning and an inner compass."
+      },
+      "temperament": {
+        "name": "Temperament",
+        "what": "Diagonal 3-5-7: passion and sensuality."
+      }
+    }
   }
 }
