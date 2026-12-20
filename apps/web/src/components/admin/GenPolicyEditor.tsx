@@ -6,7 +6,7 @@
  */
 import { useLocale } from "next-intl";
 import { useEffect, useState } from "react";
-import { aiModels } from "@/lib/ai-client";
+import { aiModels, aiPing } from "@/lib/ai-client";
 import { AI_PROVIDERS } from "@/lib/ai-settings";
 import { cn } from "@/lib/cn";
 import { GEN_POLICY_DEFAULT, fixModel, type GenCost, type GenKnow, type GenLevel, type GenMode, type GenPolicy, type GenTone, type ModelOpts } from "@/lib/gen-policy";
@@ -68,9 +68,9 @@ function Sw({ on, set, label }: { on: boolean; set: (v: boolean) => void; label:
 }
 
 export const HX = {
-  it: { search: "Cerca", pick: "Scegli un modello", find: "Cerca il modello…", none: "Nessun modello trovato (serve la chiave del servizio).", loading: "Carico i modelli…", close: "Chiudi", house: "Come la casa", houseNow: "Adesso la casa usa", info: "Le regole della casa", change: "Cambia le regole della casa", useHere: "Usa quest'ordine solo per questo prodotto", empty: "vuoto", chainHint: "Poi puoi spostare (↑) o togliere (×) i modelli qui sopra in «Modelli».", tipsT: "Consigliati (ultimi 30 giorni)", tipsL: "Riusciti / provati, tempo medio, ultimo uso. Tocca per aggiungere.", recent: "Usati di recente", all: "Tutti i modelli del servizio", ok: "riusciti", slots: "{n} di {max}", full: "Hai già {max} modelli: togline uno o alza «Quanti modelli».", added: "aggiunto", set: "Impostazioni di questo modello", temp: "Temperatura", maxTok: "Token massimi", reason: "Ragionamento", rDef: "come il prodotto", tout: "Attesa max (s)", reset: "Togli le impostazioni", noData: "Ancora nessun dato: dopo i primi report qui vedrai quali modelli funzionano meglio." },
-  en: { search: "Search", pick: "Choose a model", find: "Search the model…", none: "No model found (the service needs its key).", loading: "Loading the models…", close: "Close", house: "Like the house", houseNow: "The house now uses", info: "The house rules", change: "Change the house rules", useHere: "Use this order for this product only", empty: "empty", chainHint: "Then move (↑) or remove (×) the models above in «Models».", tipsT: "Suggested (last 30 days)", tipsL: "Succeeded / tried, average time, last use. Tap to add.", recent: "Used recently", all: "All the models of the service", ok: "succeeded", slots: "{n} of {max}", full: "You already have {max} models: remove one or raise «How many models».", added: "added", set: "Settings of this model", temp: "Temperature", maxTok: "Max tokens", reason: "Thinking", rDef: "like the product", tout: "Max wait (s)", reset: "Remove the settings", noData: "No data yet: after the first reports you will see here which models work best." },
-  pl: { search: "Szukaj", pick: "Wybierz model", find: "Szukaj modelu…", none: "Nie znaleziono modeli (usługa potrzebuje klucza).", loading: "Wczytuję modele…", close: "Zamknij", house: "Jak w domu", houseNow: "Dom używa teraz", info: "Zasady domu", change: "Zmień zasady domu", useHere: "Użyj tej kolejności tylko dla tego produktu", empty: "puste", chainHint: "Potem przesuń (↑) lub usuń (×) modele powyżej w «Modele».", tipsT: "Polecane (ostatnie 30 dni)", tipsL: "Udane / próby, średni czas, ostatnie użycie. Dotknij, aby dodać.", recent: "Ostatnio używane", all: "Wszystkie modele usługi", ok: "udanych", slots: "{n} z {max}", full: "Masz już {max} modele: usuń jeden albo zwiększ «Ile modeli».", added: "dodany", set: "Ustawienia tego modelu", temp: "Temperatura", maxTok: "Maks. tokenów", reason: "Myślenie", rDef: "jak produkt", tout: "Maks. czekanie (s)", reset: "Usuń ustawienia", noData: "Brak danych: po pierwszych raportach zobaczysz tu, które modele działają najlepiej." },
+  it: { def: "Predefinito", opt: "Ottimizzato", defH: "Torna alle impostazioni iniziali", optH: "Sceglie i modelli con più successi negli ultimi 30 giorni", optNone: "Non ci sono ancora abbastanza dati sui modelli.", search: "Cerca", pick: "Scegli un modello", find: "Cerca il modello…", none: "Nessun modello trovato (serve la chiave del servizio).", loading: "Carico i modelli…", close: "Chiudi", house: "Come la casa", houseNow: "Adesso la casa usa", info: "Le regole della casa", change: "Cambia le regole della casa", useHere: "Usa quest'ordine solo per questo prodotto", empty: "vuoto", chainHint: "Poi puoi spostare (↑) o togliere (×) i modelli qui sopra in «Modelli».", tipsT: "Consigliati (ultimi 30 giorni)", tipsL: "Riusciti / provati, tempo medio, ultimo uso. Tocca per aggiungere.", recent: "Usati di recente", all: "Tutti i modelli del servizio", ok: "riusciti", slots: "{n} di {max}", full: "Hai già {max} modelli: togline uno o alza «Quanti modelli».", added: "aggiunto", set: "Impostazioni di questo modello", temp: "Temperatura", maxTok: "Token massimi", reason: "Ragionamento", rDef: "come il prodotto", tout: "Attesa max (s)", reset: "Togli le impostazioni", noData: "Ancora nessun dato: dopo i primi report qui vedrai quali modelli funzionano meglio." },
+  en: { def: "Default", opt: "Optimized", defH: "Back to the first settings", optH: "Picks the models that succeeded most in the last 30 days", optNone: "Not enough data on the models yet.", search: "Search", pick: "Choose a model", find: "Search the model…", none: "No model found (the service needs its key).", loading: "Loading the models…", close: "Close", house: "Like the house", houseNow: "The house now uses", info: "The house rules", change: "Change the house rules", useHere: "Use this order for this product only", empty: "empty", chainHint: "Then move (↑) or remove (×) the models above in «Models».", tipsT: "Suggested (last 30 days)", tipsL: "Succeeded / tried, average time, last use. Tap to add.", recent: "Used recently", all: "All the models of the service", ok: "succeeded", slots: "{n} of {max}", full: "You already have {max} models: remove one or raise «How many models».", added: "added", set: "Settings of this model", temp: "Temperature", maxTok: "Max tokens", reason: "Thinking", rDef: "like the product", tout: "Max wait (s)", reset: "Remove the settings", noData: "No data yet: after the first reports you will see here which models work best." },
+  pl: { def: "Domyślne", opt: "Optymalne", defH: "Powrót do ustawień początkowych", optH: "Wybiera modele z największą skutecznością w ostatnich 30 dniach", optNone: "Za mało danych o modelach.", search: "Szukaj", pick: "Wybierz model", find: "Szukaj modelu…", none: "Nie znaleziono modeli (usługa potrzebuje klucza).", loading: "Wczytuję modele…", close: "Zamknij", house: "Jak w domu", houseNow: "Dom używa teraz", info: "Zasady domu", change: "Zmień zasady domu", useHere: "Użyj tej kolejności tylko dla tego produktu", empty: "puste", chainHint: "Potem przesuń (↑) lub usuń (×) modele powyżej w «Modele».", tipsT: "Polecane (ostatnie 30 dni)", tipsL: "Udane / próby, średni czas, ostatnie użycie. Dotknij, aby dodać.", recent: "Ostatnio używane", all: "Wszystkie modele usługi", ok: "udanych", slots: "{n} z {max}", full: "Masz już {max} modele: usuń jeden albo zwiększ «Ile modeli».", added: "dodany", set: "Ustawienia tego modelu", temp: "Temperatura", maxTok: "Maks. tokenów", reason: "Myślenie", rDef: "jak produkt", tout: "Maks. czekanie (s)", reset: "Usuń ustawienia", noData: "Brak danych: po pierwszych raportach zobaczysz tu, które modele działają najlepiej." },
 } as const;
 export type HXT = (typeof HX)[keyof typeof HX];
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""));
@@ -98,6 +98,21 @@ async function modelStats(): Promise<Stat[]> {
   return list;
 }
 const pct = (s: Stat) => Math.round((s.ok / Math.max(1, s.n)) * 100);
+/** The best text models lately: at least 2 tries and half of them succeeded, the most reliable and fastest first. */
+export async function optimizedModels(n = 4): Promise<string[]> {
+  const st = await modelStats().catch(() => [] as Stat[]);
+  return st.filter((s) => s.n >= 2 && pct(s) >= 50).sort((a, b) => pct(b) - pct(a) || (a.ms || 9e9) - (b.ms || 9e9)).slice(0, n).map((s) => s.m);
+}
+/** «Default» and «Optimized» buttons, top right of a block. */
+export function DefOpt({ x, onDef, onOpt }: { x: HXT; onDef: () => void; onOpt: () => void | Promise<void> }) {
+  const [busy, setBusy] = useState(false);
+  return (
+    <span className="flex shrink-0 gap-1.5">
+      <button type="button" title={x.defH} onClick={onDef} className="h-8 rounded-full border border-black/10 px-3 text-[11px] normal-case tracking-normal hover:bg-black/[0.04] dark:border-white/15 dark:hover:bg-white/5">{x.def}</button>
+      <button type="button" title={x.optH} disabled={busy} onClick={async () => { setBusy(true); try { await onOpt(); } finally { setBusy(false); } }} className="h-8 rounded-full bg-[#B08D57] px-3 text-[11px] normal-case tracking-normal text-white hover:bg-[#8A6A33] disabled:opacity-50">{busy ? "…" : `✦ ${x.opt}`}</button>
+    </span>
+  );
+}
 function StatChip({ s, x }: { s: Stat; x: HXT }) {
   const p = pct(s);
   return (
@@ -205,13 +220,14 @@ function ModelOptsBox({ v, set, x }: { v: ModelOpts; set: (v: ModelOpts | null) 
   );
 }
 
-function ModelList({ label, list, set, t, x, max, opts, setOpts }: { label: string; list: string[]; set: (v: string[]) => void; t: T; x: HXT; max?: number; opts?: Record<string, ModelOpts>; setOpts?: (v: Record<string, ModelOpts>) => void }) {
+export function ModelList({ label, list, set, t, x, max, opts, setOpts, ping, actions }: { label: string; list: string[]; set: (v: string[]) => void; t: { add: string }; x: HXT; max?: number; opts?: Record<string, ModelOpts>; setOpts?: (v: Record<string, ModelOpts>) => void; ping?: string; actions?: React.ReactNode }) {
   const [prov, setProv] = useState<string>(AI_PROVIDERS[0]?.k ?? "nano");
   const [pick, setPick] = useState(false);
   const [cat, setCat] = useState<string[]>([]);
   const [v, setV] = useState("");
   const [open, setOpen] = useState<string | null>(null);
   const [stats, setStats] = useState<Stat[]>([]);
+  const [pg, setPg] = useState<Record<string, string>>({});
   useEffect(() => { void modelStats().then(setStats).catch(() => {}); }, []);
   const st = new Map(stats.map((s) => [s.m, s]));
   const id = `gp-${label.length}-${list.length}`;
@@ -219,7 +235,10 @@ function ModelList({ label, list, set, t, x, max, opts, setOpts }: { label: stri
   const add = (raw: string) => { const r = raw.trim(); if (!r || !left) return; const m = AI_PROVIDERS.some((p) => p.k === r) ? r : withProv(r.includes(":") ? r.slice(0, r.indexOf(":")) : prov, r); if (!list.includes(m)) set([...list, m]); setV(""); };
   return (
     <div>
-      <span className={labelClass}>{label}{max ? <span className={cn("ml-2 rounded-full px-2 py-0.5 text-[10px] normal-case tracking-normal", left ? "bg-[#B08D57]/15 text-[#8A6A33] dark:text-[#e6c98c]" : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300")}>{fill(x.slots, { n: list.length, max })}</span> : null}</span>
+      <div className="mb-1.5 flex flex-wrap items-end justify-between gap-2">
+        <span className={cn(labelClass, "mb-0")}>{label}{max ? <span className={cn("ml-2 rounded-full px-2 py-0.5 text-[10px] normal-case tracking-normal", left ? "bg-[#B08D57]/15 text-[#8A6A33] dark:text-[#e6c98c]" : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300")}>{fill(x.slots, { n: list.length, max })}</span> : null}</span>
+        {actions}
+      </div>
       <div className="space-y-1.5">
         {list.map((m, i) => (
           <div key={m + i}>
@@ -227,6 +246,8 @@ function ModelList({ label, list, set, t, x, max, opts, setOpts }: { label: stri
               <span className="w-6 shrink-0 text-right font-mono text-[11px] text-black/50 dark:text-white/50">{i + 1}</span>
               <code className={cn("min-w-0 flex-1 truncate rounded border px-2 py-1.5 text-xs", max && i >= max ? "border-red-400/50 opacity-50" : "border-black/10 dark:border-white/10")}>{m}</code>
               {st.get(m) && <span className="hidden sm:block"><StatChip s={st.get(m)!} x={x} /></span>}
+              {pg[m] && <span className="hidden max-w-[9rem] truncate text-[10px] text-black/55 sm:block dark:text-white/55">{pg[m]}</span>}
+              {ping && <button type="button" className="h-8 shrink-0 rounded border border-black/10 px-2 text-[11px] dark:border-white/10" onClick={async () => { setPg((o) => ({ ...o, [m]: "…" })); const r = await aiPing(m); setPg((o) => ({ ...o, [m]: r.ok ? `✓ ${r.ms} ms` : `✗ ${r.error ?? ""}`.slice(0, 40) })); }}>{ping}</button>}
               {setOpts && <button type="button" aria-label={x.set} title={x.set} className={cn("h-8 w-8 shrink-0 rounded border text-sm", opts?.[m] ? "border-[#B08D57] text-[#B08D57]" : "border-black/10 dark:border-white/10")} onClick={() => setOpen(open === m ? null : m)}>⚙</button>}
               <button type="button" aria-label="up" disabled={!i} className="h-8 w-8 shrink-0 rounded border border-black/10 disabled:opacity-30 dark:border-white/10" onClick={() => { const a = [...list]; [a[i - 1], a[i]] = [a[i]!, a[i - 1]!]; set(a); }}>↑</button>
               <button type="button" aria-label="remove" className="h-8 w-8 shrink-0 rounded border border-black/10 text-red-600 dark:border-white/10" onClick={() => set(list.filter((_, j) => j !== i))}>×</button>
@@ -251,7 +272,7 @@ function ModelList({ label, list, set, t, x, max, opts, setOpts }: { label: stri
   );
 }
 
-export function GenPolicyEditor({ value, set, own = false, onChain, house, onHouse }: { value: Partial<GenPolicy>; set: (v: Partial<GenPolicy>) => void; own?: boolean; onChain?: () => Promise<{ m: string; billing: string }[] | null>; house?: Partial<GenPolicy>; onHouse?: () => void }) {
+export function GenPolicyEditor({ value, set, own = false, onChain, house, onHouse, initial }: { value: Partial<GenPolicy>; set: (v: Partial<GenPolicy>) => void; own?: boolean; onChain?: () => Promise<{ m: string; billing: string }[] | null>; house?: Partial<GenPolicy>; onHouse?: () => void; /** The first settings of this product (gen-defaults.json): «Default» goes back to them. */ initial?: Partial<GenPolicy> }) {
   const lc = useLocale();
   const t = tx((["pl", "en", "it"].includes(lc) ? lc : "en") as Lang);
   const tk = (k: string) => (t as Record<string, string | undefined>)[k] ?? k;
@@ -299,7 +320,10 @@ export function GenPolicyEditor({ value, set, own = false, onChain, house, onHou
         </div>
       )}
       <section className="space-y-3">
-        <h3 className="text-[11px] tracking-[0.2em] text-[#B08D57] uppercase">{t.how}</h3>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-[11px] tracking-[0.2em] text-[#B08D57] uppercase">{t.how}</h3>
+          <DefOpt x={x} onDef={() => set(own ? { ...(initial ?? {}) } : { ...GEN_POLICY_DEFAULT })} onOpt={async () => { const ms = await optimizedModels(4); if (!ms.length) { alert(x.optNone); return; } put(own ? { mode: "ladder", models: ms, fallback: true } : { mode: "ladder", models: ms, fallback: true, cost: "any" }); }} />
+        </div>
         <div className="grid gap-3 sm:grid-cols-3">
           {sel("mode", MODES, t.how)}
           <label className="block"><span className={labelClass}>{t.n}</span><input type="number" min={1} max={10} className={inputClass} value={get("n")} onChange={(e) => put({ n: Number(e.target.value) })} /></label>

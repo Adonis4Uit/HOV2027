@@ -240,7 +240,7 @@ async function tellUser(o: Order, kind: MailKind, title: string, mail = true) {
 /** The admins: notification + e-mail with what happened and a link to the terminal. */
 async function tellAdmins(o: Order, what: "stuck" | "failed" | "refund_due", title: string, rec: Recovery, lines: string[]) {
   const head = { stuck: "Un report non riesce a essere scritto", failed: "Un report non è stato scritto (fine dei tentativi)", refund_due: "Rimborso da fare per un report" }[what];
-  const href = `/admin/ai?tab=gen&g=problems&o=${o.id}`;
+  const href = `/admin/reports?g=problems&o=${o.id}`;
   const { data: admins } = await db.rpc("gen_admin_targets");
   const list = (admins ?? []) as { user_id: string; email: string }[];
   for (const a of list) await db.from("notifications").insert({ user_id: a.user_id, kind: `gen_admin_${what}`, title: { pl: head, en: head, it: head }, body: { pl: `#${o.number} · ${title}`, en: `#${o.number} · ${title}`, it: `#${o.number} · ${title}` }, href, icon: "shield" }).then(() => {}, () => {});

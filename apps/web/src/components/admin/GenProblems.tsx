@@ -92,7 +92,7 @@ export function hintOf(msg: string, L: Lang): string {
   const k = /\b40[13]\b|invalid.?api.?key|unauthori|permission|nokey/i.test(msg) ? "key" : /rate.?limit|429|quota|too many/i.test(msg) ? "limit" : /exhaust|output token|reasoning|more tokens/i.test(msg) ? "tokens" : /short/i.test(msg) ? "short" : /stopped|time limit/i.test(msg) ? "stop" : /timeout|\btime\b/i.test(msg) ? "slow" : /language/i.test(msg) ? "lang" : "other";
   return H[k][L];
 }
-const linkFor = (msg: string) => (/\b40[13]\b|invalid.?api.?key|unauthori|permission|nokey/i.test(msg) ? "/admin/ai?tab=providers" : "/admin/ai?tab=gen");
+const linkFor = (msg: string) => (/\b40[13]\b|invalid.?api.?key|unauthori|permission|nokey/i.test(msg) ? "/admin/ai?tab=providers" : "/admin/reports");
 
 const stale = (o: GenOrder) => o.status === "generating" && !!o.updated_at && Date.now() - new Date(o.updated_at).getTime() > 240_000;
 const isOpen = (o: GenOrder) => !o.resolved_at && (o.status === "retry" || o.status === "failed" || stale(o) || !!o.refund_due);

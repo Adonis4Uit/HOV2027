@@ -15,7 +15,7 @@ import { AI_PROVIDERS } from "@/lib/ai-settings";
 import { cn } from "@/lib/cn";
 import { GEN_DEFAULT, GEN_STATUS, gl, type GenField, type GenOrder, type GenProduct, type GenSettings, type GL } from "@/lib/gen";
 import { genChain, genStart, genTest } from "@/lib/gen-client";
-import { GenPolicyEditor, HX, ModelPicker } from "./GenPolicyEditor";
+import { DefOpt, GenPolicyEditor, HX, ModelList, ModelPicker, optimizedModels } from "./GenPolicyEditor";
 import { GenProblems, type Recovery } from "./GenProblems";
 import { useLocale as useLc } from "next-intl";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -194,11 +194,11 @@ function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, on
             <label><span className={labelClass}>{t.minLen}</span><input type="number" className={inputClass} value={p.minLength} onChange={(e) => setP({ minLength: num(e.target.value) })} /></label>
           </div>
           <label><span className={labelClass}>{t.system}</span><textarea rows={4} className={textareaClass} value={p.system} onChange={(e) => setP({ system: e.target.value })} /></label>
-          <Chain models={p.models} set={(models) => setP({ models })} t={t} />
+          <Chain models={p.models} set={(models) => setP({ models })} t={t} initial={GEN_DEFAULT.products[k]?.models ?? []} />
         </div>
       </Card>
       <Card title={t.ownRules}>
-        <GenPolicyEditor own house={house} onHouse={onHouse} value={p.policy ?? {}} set={(policy) => setP({ policy })} onChain={async () => { const r = await genChain(k, p, undefined); return r.ok ? (r.chain ?? []) : null; }} />
+        <GenPolicyEditor own initial={GEN_DEFAULT.products[k]?.policy ?? {}} house={house} onHouse={onHouse} value={p.policy ?? {}} set={(policy) => setP({ policy })} onChain={async () => { const r = await genChain(k, p, undefined); return r.ok ? (r.chain ?? []) : null; }} />
       </Card>
       <Card title={t.toggles}>
         <div className="flex flex-wrap gap-x-8 gap-y-2">
@@ -214,39 +214,12 @@ function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, on
 }
 
 /** The model chain of one product: tried in order; the first that answers writes the report. */
-function Chain({ models, set, t }: { models: string[]; set: (m: string[]) => void; t: T }) {
-  const [prov, setProv] = useState("ovh");
-  const [list, setList] = useState<string[]>([]);
-  const [free, setFree] = useState("");
-  const [ping, setPing] = useState<Record<string, string>>({});
-  const [pick, setPick] = useState(false);
+function Chain({ models, set, t, initial }: { models: string[]; set: (m: string[]) => void; t: T; initial: string[] }) {
   const lc0 = useLc();
   const x = HX[(["pl", "en", "it"].includes(lc0) ? lc0 : "en") as keyof typeof HX];
-  const load = async (p: string) => { setProv(p); setList([]); const r = await aiModels(p); setList(r.ok ? (r.models ?? []) : []); };
   return (
-    <div>
-      <span className={labelClass}>{t.models}</span>
-      <ol className="space-y-2">
-        {models.map((m, i) => (
-          <li key={m + i} className="flex flex-wrap items-center gap-2 rounded-md border border-black/10 px-3 py-2 text-xs dark:border-white/10">
-            <span className="w-5 text-black/40 dark:text-white/40">{i + 1}</span>
-            <code className="min-w-0 flex-1 truncate">{m}</code>
-            {ping[m] && <span className="text-[11px] text-black/50 dark:text-white/50">{ping[m]}</span>}
-            <button type="button" className="h-8 rounded border border-black/10 px-2 dark:border-white/10" onClick={async () => { setPing((o) => ({ ...o, [m]: "…" })); const r = await aiPing(m); setPing((o) => ({ ...o, [m]: r.ok ? `✓ ${r.ms} ms` : `✗ ${r.error ?? ""}`.slice(0, 40) })); }}>{t.ping}</button>
-            <button type="button" disabled={!i} className="h-8 w-8 rounded border border-black/10 disabled:opacity-30 dark:border-white/10" onClick={() => { const a = [...models]; [a[i - 1], a[i]] = [a[i]!, a[i - 1]!]; set(a); }}>↑</button>
-            <button type="button" className="h-8 w-8 rounded border border-black/10 text-red-600 dark:border-white/10" onClick={() => set(models.filter((_, j) => j !== i))}>×</button>
-          </li>
-        ))}
-      </ol>
-      {pick && <ModelPicker prov0={prov} x={x} onClose={() => setPick(false)} onPick={(m) => { if (!models.includes(m)) set([...models, m]); }} />}
-      <div className="mt-3 grid gap-2 sm:grid-cols-[180px_1fr_auto_auto]">
-        <select className={inputClass} value={prov} onChange={(e) => void load(e.target.value)}>{AI_PROVIDERS.map((p) => <option key={p.k} value={p.k}>{p.name}</option>)}</select>
-        <input className={inputClass} list="gen-models" placeholder="provider:model" value={free} onChange={(e) => setFree(e.target.value)} onFocus={() => !list.length && void load(prov)} />
-        <button type="button" className={btnGhost} disabled={!free.trim()} onClick={() => { const m = free.includes(":") ? free.trim() : `${prov}:${free.trim()}`; if (!models.includes(m)) set([...models, m]); setFree(""); }}>+ {t.addModel}</button>
-        <button type="button" className={btnGhost} onClick={() => setPick(true)}>⌕ {x.search}</button>
-        <datalist id="gen-models">{list.slice(0, 400).map((m) => <option key={m} value={`${prov}:${m}`} />)}</datalist>
-      </div>
-    </div>
+    <ModelList label={t.models} list={models} set={set} t={{ add: t.addModel }} x={x} ping={t.ping}
+      actions={<DefOpt x={x} onDef={() => set([...initial])} onOpt={async () => { const ms = await optimizedModels(4); if (!ms.length) { alert(x.optNone); return; } set(ms); }} />} />
   );
 }
 

@@ -44,7 +44,7 @@ const ICONS: Record<string, IconName> = {
   files: "atelier",
   notifications: "mail",
   master: "shield",
-  overview: "dashboard", products: "shop", orders: "orders", readings: "reading", users: "users", journal: "journal", newsletter: "mail", settings: "settings",
+  overview: "dashboard", products: "shop", orders: "orders", readings: "reading", reports: "star", users: "users", journal: "journal", newsletter: "mail", settings: "settings",
 };
 
 type ShellDict = { nav: Record<string, string>; roles: Record<string, string>; brand: string; backToSite: string };
