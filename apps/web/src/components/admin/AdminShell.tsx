@@ -36,6 +36,7 @@ const ICONS: Record<string, IconName> = {
   aistudio: "star",
   lab: "star",
   plus: "star",
+  podcast: "journal",
   extras: "gift",
   pages: "reading",
   legal: "shield",
