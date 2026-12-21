@@ -2376,3 +2376,6 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   editable. GenLook: headerPic (default 35, 5–100), headerFade, plate, plateColor (#FBF6EE = follows the theme via CSS
   var --plate), plateAlpha (86), titleColor, kickerColor, logoColor ("" = house), logoAlign, textAlign; Look tab has all of
   them + «Header with picture: back to default». Files: lib/gen.ts, ReportView.tsx, GenManager.tsx.
+- 20:35 tsc93 + tsc94 exit 0, pushed to main (d467719: ring of signs, 3D shuffle, header plate). `tarot_decks.back` of «venus»
+  set to «…venus-back-hov.png#logo» (after 950a3cd went live). 3D ideas 1–10: all done except 3 (birth sky 3D: the
+  existing SkyStage covers part of it) and 6 (wardrobe of the signs).
