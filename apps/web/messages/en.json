@@ -8926,5 +8926,17 @@
     "mercury": "Mercury",
     "venus": "Venus",
     "earth": "Earth"
+  },
+  "ZodiacRing": {
+    "title": "The ring of signs",
+    "lead": "Turn the ring: the sign in front shows its colours, fabrics and pieces.",
+    "prev": "Previous sign",
+    "next": "Next sign",
+    "colours": "Colours",
+    "fabrics": "Fabrics",
+    "signature": "Signature piece",
+    "pieces": "In the shop for this sign",
+    "open": "The whole sign",
+    "hint": "Drag sideways or the arrows"
   }
 }

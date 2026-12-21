@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "zodiac-ring", date: "2026-12-21", area: "astro", page: "/venus", toggle: { set: "feature", key: "zodiacRing" },
+    title: l("Pierścień znaków ze szkła i złota", "The ring of signs in glass and gold", "L'anello dei segni in vetro e oro"),
+    what: l("Na stronie Wenus 12 znaków na pierścieniu 3D: obracasz palcem, myszą, strzałkami lub klawiaturą; znak z przodu pokazuje kolory, tkaniny, rzecz-podpis i do 3 rzeczy ze sklepu.", "On the Venus page the 12 signs on a 3D ring: turn it with a finger, the mouse, the arrows or the keyboard; the sign in front shows colours, fabrics, signature piece and up to 3 pieces of the shop.", "Nella pagina Venere i 12 segni su un anello 3D: lo giri con il dito, il mouse, le frecce o la tastiera; il segno davanti mostra colori, tessuti, capo firma e fino a 3 capi del negozio."),
+    where: l("Wenus (strona główna działu). Wyłącznik: Funkcje › «Pierścień znaków».", "Venus (the section's main page). Switch: Features › «Ring of signs».", "Venere (pagina principale della sezione). Interruttore: Funzioni › «Anello dei segni».") },
   { id: "venus-rose", date: "2026-12-21", area: "astro", page: "/astrology/planets/venus", toggle: { set: "feature", key: "venusRose" },
     title: l("Pentagram Wenus", "The pentagram of Venus", "Il pentagramma di Venere"),
     what: l("Na stronie Wenus róża o pięciu płatkach, którą Wenus rysuje w 8 lat widziana z Ziemi, rysuje się sama; pięć złotych punktów to spotkania ze Słońcem (dotknij: data), łączy je gwiazda.", "On the Venus page the five-petal rose Venus draws in 8 years seen from the Earth traces itself; five gold points are the meetings with the Sun (tap: the date), joined by a star.", "Nella pagina di Venere la rosa a cinque petali che Venere disegna in 8 anni vista dalla Terra si traccia da sola; cinque punti d'oro sono gli incontri con il Sole (tocca: la data), uniti da una stella."),

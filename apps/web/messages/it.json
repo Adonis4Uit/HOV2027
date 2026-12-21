@@ -8926,5 +8926,17 @@
     "mercury": "Mercurio",
     "venus": "Venere",
     "earth": "Terra"
+  },
+  "ZodiacRing": {
+    "title": "L'anello dei segni",
+    "lead": "Gira l'anello: il segno davanti mostra i suoi colori, tessuti e capi.",
+    "prev": "Segno precedente",
+    "next": "Segno successivo",
+    "colours": "Colori",
+    "fabrics": "Tessuti",
+    "signature": "Capo firma",
+    "pieces": "Nel negozio per questo segno",
+    "open": "Tutto il segno",
+    "hint": "Trascina di lato o le frecce"
   }
 }

@@ -2367,3 +2367,6 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   The logo is NOT drawn by the AI (rule 7): `CardBack` (TarotReading.tsx) adds the official `Logo` in gold on two dark
   plates (top upside down) when the back address ends with «#logo». First of BACK_PRESETS. TO DO after deploy: set
   tarot_decks.back of «venus» to the «…venus-back-hov.png#logo» address.
+- 20:10 3D idea 5 done: `components/venus/ZodiacRing.tsx` (CSS 3D carousel, radius 300, drag / arrows / keyboard, snap; front
+  sign panel: palette PALETTES, Style.<sign>.fabrics/signature/archetype, up to 3 products of that Venus sign), on /venus
+  after «Venus now»; feature `zodiacRing`; keys ZodiacRing.*. Checked with Playwright.

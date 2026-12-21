@@ -8926,5 +8926,17 @@
     "mercury": "Merkury",
     "venus": "Wenus",
     "earth": "Ziemia"
+  },
+  "ZodiacRing": {
+    "title": "Pierścień znaków",
+    "lead": "Obróć pierścień: znak z przodu pokazuje swoje kolory, tkaniny i rzeczy.",
+    "prev": "Poprzedni znak",
+    "next": "Następny znak",
+    "colours": "Kolory",
+    "fabrics": "Tkaniny",
+    "signature": "Rzecz-podpis",
+    "pieces": "W sklepie dla tego znaku",
+    "open": "Cały znak",
+    "hint": "Przesuń w bok lub strzałki"
   }
 }

@@ -15,6 +15,10 @@ import { Link } from "@/i18n/navigation";
 import { signNames } from "@/lib/i18n-helpers";
 import { getSiteImages, getUiMedia, ph } from "@/lib/site-media";
 import { VenusNow } from "@/components/sky/VenusNow";
+import { ZodiacRing } from "@/components/venus/ZodiacRing";
+import { available } from "@/lib/catalog";
+import { productImage } from "@/lib/media";
+import { PALETTES } from "@/lib/style";
 import { VenusCompat } from "@/components/venus/VenusCompat";
 import { VenusSelf } from "@/components/venus/VenusSelf";
 import { venusNow } from "@/lib/sky";
@@ -40,7 +44,11 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
   const { signs, signsIn } = await signNames();
   const [imgsV, uiV] = await Promise.all([getSiteImages(), getUiMedia()]);
   const vn = venusNow();
-  const grid = (await getSettings()).features.venusSignGrid !== false;
+  const st = await getSettings();
+  const grid = st.features.venusSignGrid !== false;
+  const ringOn = (st.features as unknown as Record<string, boolean>).zodiacRing !== false;
+  const pieces = ringOn && st.shopEnabled ? await available() : [];
+  const tr = await getTranslations("ZodiacRing");
   return (
     <>
       <header className="relative isolate overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
@@ -97,6 +105,18 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
       <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-20">
         <VenusNow v={vn} emblem={imgsV.emblems[vn.sign]} signs={signs} signsIn={signsIn} />
       </section>
+      {ringOn && (
+        <section className="mx-auto max-w-[1440px] px-4 pt-16 sm:px-6 md:pt-20">
+          <ZodiacRing
+            items={SIGNS.map((s) => ({
+              sign: s, name: signs[s], archetype: tStyle(`${s}.archetype`), fabrics: tStyle(`${s}.fabrics`), signature: tStyle(`${s}.signature`),
+              palette: PALETTES[s], emblem: imgsV.emblems[s] as string | import("next/image").StaticImageData | undefined,
+              pieces: pieces.filter((p) => p.venus[0] === s).concat(pieces.filter((p) => p.venus[0] !== s && p.venus.includes(s))).slice(0, 3).map((p) => ({ slug: p.slug, title: p.title, image: productImage(p) })),
+            }))}
+            labels={{ title: tr("title"), lead: tr("lead"), prev: tr("prev"), next: tr("next"), colours: tr("colours"), fabrics: tr("fabrics"), signature: tr("signature"), pieces: tr("pieces"), open: tr("open"), hint: tr("hint") }}
+          />
+        </section>
+      )}
       <section id="compat" className="mx-auto max-w-[1440px] scroll-mt-[calc(var(--hov-header-h)+16px)] px-6 pt-16 md:pt-20">
         <VenusCompat signs={signs} cover={uiV["decor.coupes"]} />
         <VenusQuizTeaser className="mt-10" />
