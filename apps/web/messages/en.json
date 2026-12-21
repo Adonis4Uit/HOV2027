@@ -1074,7 +1074,8 @@
         "message": "Private messages in the Salon",
         "wall": "Posts on my wall",
         "like": "Likes on my posts"
-      }
+      },
+      "notifyDefault": "Back to default (all on)"
     },
     "saved": {
       "title": "Saved birth dates",

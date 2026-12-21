@@ -96,6 +96,7 @@ export function SettingsForm({ email, initial }: { email: string; initial: Initi
               </label>
             ))}
           </div>
+          <button type="button" onClick={(e) => { e.currentTarget.closest("fieldset")?.querySelectorAll<HTMLInputElement>("input[type=checkbox]").forEach((i) => { i.checked = true; }); }} className="mt-3 text-[11px] tracking-[0.16em] text-muted uppercase underline underline-offset-4 hover:text-ink">{t("notifyDefault")}</button>
         </fieldset>
         <div className="flex items-center gap-4 md:col-span-2">
           <button type="submit" disabled={pending} className={`${buttonClass} md:w-auto md:px-10`}>{pending ? t("saving") : t("save")}</button>

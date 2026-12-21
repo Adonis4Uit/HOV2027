@@ -1074,7 +1074,8 @@
         "message": "Messaggi privati nel Salon",
         "wall": "Messaggi sulla mia bacheca",
         "like": "Mi piace ai miei post"
-      }
+      },
+      "notifyDefault": "Torna al predefinito (tutte attive)"
     },
     "saved": {
       "title": "Date di nascita salvate",

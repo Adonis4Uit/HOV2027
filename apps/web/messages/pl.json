@@ -1074,7 +1074,8 @@
         "message": "Prywatne wiadomości w Salonie",
         "wall": "Wpisy na mojej tablicy",
         "like": "Polubienia moich wpisów"
-      }
+      },
+      "notifyDefault": "Przywróć domyślne (wszystkie włączone)"
     },
     "saved": {
       "title": "Zapisane daty urodzenia",
