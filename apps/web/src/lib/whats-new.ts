@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "extra-pic-veil", date: "2026-12-21", area: "site", page: "/extra", admin: "/admin/extras?tab=settings",
+    title: l("Extra ze zdjęciami: tekst zawsze czytelny", "Extra with pictures: the text always reads", "Extra con immagini: il testo si legge sempre"),
+    what: l("Zdjęcie kafelka zaczyna się dalej w prawo, a za tekstem jest delikatna zasłona w kolorze kafelka. Oba ustawienia (gdzie zaczyna się zdjęcie, zasłona wł./wył.) z «Domyślne».", "The tile picture starts further right and a soft veil in the tile colour sits behind the text. Both settings (where the picture starts, veil on/off) with «Default».", "L'immagine della scheda parte più a destra e dietro al testo c'è un velo leggero del colore della scheda. Entrambe le impostazioni (da dove parte l'immagine, velo sì/no) con «Predefinito»."),
+    where: l("Admin › Extra › Ustawienia › Wygląd kafelków › Ze zdjęciami.", "Admin › Extras › Settings › Look of the tiles › With pictures.", "Admin › Extra › Impostazioni › Aspetto delle schede › Con immagini.") },
   { id: "explain-full", date: "2026-12-21", area: "astro", page: "/reports", admin: "/admin/reports?tab=look",
     title: l("«Wyjaśnij prosto»: zawsze cała odpowiedź", "«Explain it simply»: always the whole answer", "«Spiegamelo semplice»: sempre la risposta intera"),
     what: l("Odpowiedź nie urywa się już w połowie zdania: model ma więcej miejsca, a ucięta odpowiedź nigdy się nie pokazuje (próbuje następny model). Włoskie teksty bez apostrofów są poprawiane same.", "The answer no longer stops mid-sentence: the model has more room, and a cut answer is never shown (the next model tries). Italian texts with no apostrophes are fixed by themselves.", "La risposta non si ferma più a metà frase: il modello ha più spazio e una risposta tagliata non si mostra mai (prova il modello successivo). I testi italiani senza apostrofi si correggono da soli."),

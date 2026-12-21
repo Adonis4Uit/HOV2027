@@ -13,6 +13,7 @@
   quando si vede l'ultima voce e ricompare scorrendo a sinistra, ovunque. Da provare sul telefono.
 - R35. (15:17) «Spiegamelo semplice» tagliato a metà frase. **Fatto 15:25** (più spazio al modello, mai risposte tagliate).
 - R36. (15:17) Scritta dell'intestazione illeggibile sopra l'immagine: lo screenshot era della versione vecchia; da riprovare.
+- R37. (15:19) Extra «Con immagini»: testo illeggibile sopra l'immagine. **Fatto 15:30** (velo + punto di partenza dell'immagine, nell'admin).
 - R31. Intestazione del report con immagine. **Fatto 15:12** (Aspetto › Intestazione: immagine).
 
 ### Richieste del 21/12 ore 12:38 (sessione 36, da fare)

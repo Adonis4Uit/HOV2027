@@ -2295,3 +2295,7 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   recheck. (b) «Explain it simply» cut («Questa parte desc»): gemini-flash spent max_tokens 1400 on thinking (53 tokens
   out). Fix in hov-gen op explain: max_tokens 6000, at finish_reason=length once more with 12000 + reasoning_effort low,
   answers < 200 chars or not ending a sentence are refused (next model). hov-gen v15.
+- 15:19 owner (screenshot /extra, «With pictures»): text unreadable where the picture fades in. Fix: `extras.picStart`
+  (30–75, default 50: picture starts at picStart−14 %, text max picStart % + 1rem) and `extras.picVeil` (default on: veil in
+  the tile colour behind the text) in `lib/extras.ts`, `(site)/extra/page.tsx`, Admin › Extras › Settings (with Default).
+  Other picture tiles (salon, salon/[slug], about FlipValues) already had a from-bg veil.

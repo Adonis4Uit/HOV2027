@@ -28,6 +28,8 @@ const T = {
   themeH: { pl: "Klasyczny = jednolite tło (jak dotąd). Ze zdjęciami = zdjęcie pojawia się od połowy kafelka, z płynnym przejściem od lewej do prawej. Zdjęcia: Obrazy › Strona Extra (zestawy 1, 2, 3 i Mix).", en: "Classic = plain background (as today). With pictures = a picture appears from the middle of the tile, fading in from left to right. Pictures: Images › Extra page (sets 1, 2, 3 and Mix).", it: "Classico = sfondo in tinta unita (come oggi). Con immagini = un'immagine compare da metà scheda, in dissolvenza da sinistra a destra. Immagini: Immagini › Pagina Extra (set 1, 2, 3 e Mix)." },
   themeC: { pl: "Klasyczny", en: "Classic", it: "Classico" },
   themeI: { pl: "Ze zdjęciami", en: "With pictures", it: "Con immagini" },
+  picStart: { pl: "Gdzie zaczyna się zdjęcie (% szerokości kafelka od lewej)", en: "Where the picture starts (% of the tile width from the left)", it: "Da dove parte l'immagine (% della larghezza della scheda da sinistra)" },
+  picVeil: { pl: "Delikatna zasłona za tekstem (tekst zawsze czytelny)", en: "Soft veil behind the text (the text always reads)", it: "Velo leggero dietro al testo (il testo si legge sempre)" },
   themePics: { pl: "Zmień zdjęcia", en: "Change the pictures", it: "Cambia le immagini" },
   share: { pl: "udział", en: "share", it: "quota" },
   activeDays: { pl: "dni aktywne", en: "active days", it: "giorni attivi" },
@@ -245,7 +247,7 @@ export function ExtrasAdmin({ initial, features }: { initial: ExtrasSettings; fe
   const [s, setS] = useState<ExtrasSettings>(initial);
   const [pending, start] = useTransition();
   const save = (v: ExtrasSettings) => start(async () => { const r = await setSetting("extras", v); toast(r.ok ? tr(T.saved, l) : r.error, r.ok ? "ok" : "error"); if (r.ok) setS(v); });
-  const numF = (k: "holdMinutes" | "watchersFrom" | "birthdayDays" | "venusDaysBefore" | "giftMinDays" | "giftMaxDays" | "audioRate", min: number, max: number, step = 1) => (
+  const numF = (k: "picStart" | "holdMinutes" | "watchersFrom" | "birthdayDays" | "venusDaysBefore" | "giftMinDays" | "giftMaxDays" | "audioRate", min: number, max: number, step = 1) => (
     <Field label={tr(T[k], l)}>
       <span className="flex gap-2">
         <NumInput type="number" min={min} max={max} step={step} className={inputClass} value={s[k]} onChange={(e) => setS({ ...s, [k]: Number(e.target.value) })} />
@@ -429,6 +431,16 @@ export function ExtrasAdmin({ initial, features }: { initial: ExtrasSettings; fe
                 </button>
               ))}
             </div>
+            {s.theme === "images" && (
+              <div className="mt-4 grid gap-3 sm:max-w-md">
+                {numF("picStart", 30, 75)}
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={s.picVeil} onChange={(e) => setS({ ...s, picVeil: e.target.checked })} />{tr(T.picVeil, l)}</label>
+                <span className="flex gap-2">
+                  <button type="button" className={btnGhost} disabled={pending} onClick={() => save(s)}>{tr(T.save, l)}</button>
+                  <button type="button" className={btnGhost} disabled={pending || (s.picStart === EXTRAS_DEFAULT.picStart && s.picVeil === EXTRAS_DEFAULT.picVeil)} onClick={() => { const n = { ...s, picStart: EXTRAS_DEFAULT.picStart, picVeil: EXTRAS_DEFAULT.picVeil }; setS(n); save(n); }}>{tr(T.reset, l)}</button>
+                </span>
+              </div>
+            )}
             <a href="../media#extra" className="mt-3 inline-block text-xs underline underline-offset-4">{tr(T.themePics, l)} →</a>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
