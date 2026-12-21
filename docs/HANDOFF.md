@@ -2021,3 +2021,11 @@ Owner's notes of 21/12 (all from his phone screenshots). Replies to the owner on
   `docs/it/RIPRESA.md` rewritten as the complete paste-ready message. Live site = commit 4215c4e, nothing pending in code.
   Next in order: (a) small pictures in report text inside the HOV APP (ask first), (b) idea 23 birthday capsule and
   idea 21 style-icon biographies, (c) owner's notes on ideas 31–120 + proposals A/B/C of 21/12, (d) HOV APP standalone.
+
+## Session 36 (2026-12-21 12:25 →) — hand-over from session 35, rule 17
+- 12:25 owner (new account): pasted the session-35 hand-over message; asked to also fix in the rules that everything is
+  documented as we go (HANDOFF sessions, living lists, new docs) so nothing is lost between accounts.
+  → CLAUDE.md **rule 17** «Document as you go» + RIPRESA point 7 updated. Repo realigned (main at 8f12c48 before this).
+- Next, in order (from RIPRESA): (a) small pictures in report text inside the HOV APP — **asked the owner for the ok**;
+  (b) idea 23 richer birthday capsule, idea 21 style-icon biographies; (c) owner's notes on ideas 31–120 + proposals
+  A/B/C; (d) HOV APP standalone.

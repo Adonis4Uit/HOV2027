@@ -1,6 +1,6 @@
 # House of Venus — lista dei lavori
 
-> Aggiornata alla fine di ogni sessione (regola 15 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
+> Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
 > riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 21/12/2026 ore 12:30 (sessione 35, fine). Il sito online è al commit 4215c4e.
 
 

@@ -18,7 +18,7 @@ sito e della dashboard esiste in polacco (predefinito), inglese e italiano.
 
 2) DA LEGGERE PRIMA DI TOCCARE QUALSIASI COSA (in quest'ordine)
 - CLAUDE.md (le regole fisse: lingue, segreti, crediti Higgsfield economici, versioni app native, cookie/legale,
-  liste vive, messaggio di fine sessione).
+  liste vive, messaggio di fine sessione, documentare DURANTE il lavoro – regola 17).
 - docs/PROJECT.md (cosa esiste e come funziona) e docs/HANDOFF.md: leggi bene le sessioni 33, 34 e 35 (in fondo).
 - docs/it/LISTA-LAVORI.md (cosa resta, cosa è in pausa, cose da fare per me), docs/it/IDEE.md (idee approvate e da
   approvare), questo file docs/it/RIPRESA.md.
@@ -71,7 +71,11 @@ Furgonetka; rendere privato il repository; provare le app native; controllare il
 pagamento di Gemini; accendere se voglio: capsula del segno, pezzo del giorno, podcast, foto nelle recensioni
 (tutto anche da Admin › Novità); provare buono regalo, PDF di un report, stampa del passaporto, scheda Aspetto.
 
-7) A FINE SESSIONE (sempre, è una regola fissa)
+7) DURANTE E A FINE SESSIONE (sempre, regole fisse 1, 15, 16, 17)
+Durante: apri subito la tua sezione in docs/HANDOFF.md, scrivi ogni mia richiesta appena arriva (anche quelle dagli
+screenshot) in HANDOFF e in docs/it/LISTA-LAVORI.md, e dopo ogni blocco finito aggiorna cosa è fatto / in corso / dopo,
+con file, impostazioni, tabelle, job e commit. Se ti dico che la sessione sta finendo, fermati e chiudi prima la sessione.
+A fine sessione:
 Aggiorna docs/HANDOFF.md (e PROJECT.md se cambia l'architettura), le guide in inglese e italiano toccate,
 docs/it/LISTA-LAVORI.md, docs/it/IDEE.md, questo docs/it/RIPRESA.md e lib/whats-new.ts; fai push; poi mandami i file
 delle liste con un riassunto in italiano e il messaggio completo per il prossimo account (come questo).

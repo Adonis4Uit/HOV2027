@@ -50,3 +50,17 @@ done and what comes next) before touching anything.
     work, where we are, what to do next in order, his own to-dos, the end-of-session rule), push, then send him the
     living lists and RIPRESA.md and write, in Italian, the summary plus the full message for the next account.
     Every message to the owner, also the short ones between steps, is in Italian.
+17. **Document as you go, nothing gets lost (owner's request 21/12).** Sessions can end suddenly (context full), so the
+    docs are written DURING the work, not only at the end:
+    - At the start of a session open its section in `docs/HANDOFF.md` («## Session N (date time →) — topic») and note
+      every owner request at once, in words (also those sent as screenshots), with the time.
+    - Every new owner request goes at once into `docs/it/LISTA-LAVORI.md` (and ideas into `docs/it/IDEE.md`).
+    - After every finished block, and before any long job (generations, imports, builds): add to the session section
+      what was done / is in progress / comes next, with exact file paths, settings keys, DB tables, migrations, job ids,
+      queue rows, commits; push the docs together with the code.
+    - Never delete history from HANDOFF: correct with a new dated line. Leftovers of a session are carried into
+      LISTA-LAVORI and into the «Next» of the following session.
+    - A new doc file is added to `docs/README.md`, to the reading list in `docs/it/RIPRESA.md` and, for guides, in both
+      English (`docs/`) and Italian (`docs/it/`).
+    - When the owner says the session is almost over (e.g. «siamo al 9x%»), stop the work and do the end-of-session
+      routine (rules 1, 15, 16) first.
