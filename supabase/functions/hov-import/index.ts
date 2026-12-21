@@ -7,7 +7,8 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 import { Image } from "https://deno.land/x/imagescript@1.3.0/mod.ts";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-const ALLOWED = ["d8j0ntlcm91z4.cloudfront.net", "d2ol7oe51mr4n9.cloudfront.net", "cdn.higgsfield.ai", "higgsfield.ai"];
+// solarsystemscope.com: planet maps (CC BY 4.0, based on NASA data) for the 3D planets (session 38).
+const ALLOWED = ["d8j0ntlcm91z4.cloudfront.net", "d2ol7oe51mr4n9.cloudfront.net", "cdn.higgsfield.ai", "higgsfield.ai", "solarsystemscope.com"];
 
 const TYPES: Record<string, string> = { mp4: "video/mp4", webm: "video/webm", webp: "image/webp", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", svg: "image/svg+xml", glb: "model/gltf-binary" };
 

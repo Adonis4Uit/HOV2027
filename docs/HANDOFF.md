@@ -2398,3 +2398,5 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   0. realistic 3D planets (PlanetGlobe.tsx) with real maps — ask the owner first (NASA public domain or Higgsfield);
   then improve all the 3D pieces of 21/12; a. ask how the 21/12 afternoon/evening fixes went; b. 3D idea 3 (ascendant in
   the birth sky); c. idea 21 (24 icons); d. ask about ideas 31–120, A/B/C, 3D 11–50.
+- 19:55 owner answers: maps from **Solar System Scope** (CC BY 4.0, based on NASA data; credit line under the globe and in
+  the credits). Has NOT tested the 21/12 afternoon/evening fixes yet (ask again later).
