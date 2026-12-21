@@ -59,7 +59,11 @@
     "grpHouse": "House and community",
     "grpMore": "More",
     "moreBelow": "Scroll, there is more",
-    "back": "Back"
+    "back": "Back",
+    "horoscope": "Monthly horoscope",
+    "planets": "The planets",
+    "houses": "The houses",
+    "bestDays": "Best days"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -253,7 +257,11 @@
     "reports": "HOV reports",
     "calculators": "Calculators",
     "energies": "Energies 1–22",
-    "numbers": "Number meanings"
+    "numbers": "Number meanings",
+    "horoscope": "Monthly horoscope",
+    "planets": "The planets",
+    "houses": "The houses",
+    "bestDays": "Best days"
   },
   "Signs": {
     "aries": "Aries",

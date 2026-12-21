@@ -9,6 +9,10 @@ import { getSettings } from "@/lib/settings";
 /** The astrology and oracle tools, in the order a visitor discovers them. Shared by the menu groups and the strip. */
 export const ORACLE_TOOLS: { href: string; key: string; icon: IconName }[] = [
   { href: "/astrology", key: "astrology", icon: "star" },
+  { href: "/horoscope", key: "horoscope", icon: "moon" },
+  { href: "/astrology/planets", key: "planets", icon: "sun" },
+  { href: "/astrology/houses", key: "houses", icon: "globe" },
+  { href: "/astrology/calendar", key: "bestDays", icon: "star" },
   { href: "/venus", key: "venus", icon: "venus" },
   { href: "/calculator", key: "calculator", icon: "calculator" },
   { href: "/calculators", key: "calculators", icon: "calculator" },
@@ -29,7 +33,9 @@ export async function OracleNav({ current, className, dark = false }: { current:
   const s = await getSettings();
   if (s.features.oracleNav === false) return null;
   const t = await getTranslations("Nav");
-  const tools = ORACLE_TOOLS.filter((x) => linkAllowed(x.href, s.sections));
+  // The Venus Plus / Venus Lab switches hide their pages here too.
+  const off = new Set([!s.lab.horoscope && "/horoscope", !s.plus.tools.planets && "/astrology/planets", !s.plus.tools.houses && "/astrology/houses", !s.plus.tools.calendar && "/astrology/calendar"].filter(Boolean) as string[]);
+  const tools = ORACLE_TOOLS.filter((x) => linkAllowed(x.href, s.sections) && !off.has(x.href));
   return (
     <nav aria-label={t("oracleTools")} className={cn("border-b", dark ? "border-white/10 bg-[#0C0B0D] text-[#EDE6DA]" : "border-hairline bg-bg", className)}>
       <div data-hscroll className="hov-noscrollbar mx-auto flex max-w-[1440px] gap-2 overflow-x-auto px-4 py-3 md:px-6">

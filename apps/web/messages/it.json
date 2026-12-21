@@ -59,7 +59,11 @@
     "grpHouse": "Casa e comunità",
     "grpMore": "Altro",
     "moreBelow": "Scorri, c’è altro",
-    "back": "Indietro"
+    "back": "Indietro",
+    "horoscope": "Oroscopo del mese",
+    "planets": "I pianeti",
+    "houses": "Le case",
+    "bestDays": "Giorni migliori"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -253,7 +257,11 @@
     "reports": "Report di HOV",
     "calculators": "Calcolatori",
     "energies": "Energie 1–22",
-    "numbers": "Significato dei numeri"
+    "numbers": "Significato dei numeri",
+    "horoscope": "Oroscopo del mese",
+    "planets": "I pianeti",
+    "houses": "Le case",
+    "bestDays": "Giorni migliori"
   },
   "Signs": {
     "aries": "Ariete",

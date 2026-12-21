@@ -40,6 +40,7 @@ const ICONS: Record<string, IconName> = {
   extras: "gift",
   pages: "reading",
   legal: "shield",
+  news: "star",
   content: "edit",
   oracle: "tarot",
   media: "upload",

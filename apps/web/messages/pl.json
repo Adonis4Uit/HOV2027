@@ -59,7 +59,11 @@
     "grpHouse": "Dom i społeczność",
     "grpMore": "Więcej",
     "moreBelow": "Przewiń, jest więcej",
-    "back": "Wstecz"
+    "back": "Wstecz",
+    "horoscope": "Horoskop miesiąca",
+    "planets": "Planety",
+    "houses": "Domy",
+    "bestDays": "Najlepsze dni"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -253,7 +257,11 @@
     "reports": "Raporty HOV",
     "calculators": "Kalkulatory",
     "energies": "Energie 1–22",
-    "numbers": "Znaczenie liczb"
+    "numbers": "Znaczenie liczb",
+    "horoscope": "Horoskop miesiąca",
+    "planets": "Planety",
+    "houses": "Domy",
+    "bestDays": "Najlepsze dni"
   },
   "Signs": {
     "aries": "Baran",
