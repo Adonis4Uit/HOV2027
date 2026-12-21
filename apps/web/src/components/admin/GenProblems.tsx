@@ -291,6 +291,8 @@ export function OrderDetail({ o, g, reload, onProduct, onRules }: { o: GenOrder;
   const [evs, setEvs] = useState<Ev[]>([]);
   const [busy, setBusy] = useState(false);
   const [pick, setPick] = useState(false);
+  // «Simple» (default): what is happening, in plain words, and the attempts; «Technical»: everything as before.
+  const [view, setView] = useState<"simple" | "tech">("simple");
   const [kind, setKind] = useState<keyof T["nk"]>(o.refund_due ? "refund_due" : o.status === "retry" ? "retry" : "failed");
   const loadEv = useCallback(async () => {
     const { data } = await supabaseBrowser().from("gen_events").select("*").eq("order_id", o.id).order("at").limit(500);
@@ -340,11 +342,33 @@ export function OrderDetail({ o, g, reload, onProduct, onRules }: { o: GenOrder;
     [TK[0], tok.sent ? `~${tok.sent.toLocaleString()}${tok.real ? ` · ${tok.real.toLocaleString()} ✓` : ""}` : "—"], [TK[1], tok.got ? tok.got.toLocaleString() : "—"],
     [t.d.lang, o.lang], [t.d.pay, `${o.method} ${o.method === "credits" ? `${o.credits} VP` : `${o.price} ${o.currency}`}${o.is_test ? " · test" : ""}`],
   ];
+  const SX = {
+    it: { simple: "Semplice", tech: "Tecnica", gen: (n: number, of: number, m: string, ago: string) => `L'IA sta scrivendo questo report adesso: sta provando il modello ${n} di ${of} (${m}), da ${ago}. Non serve fare nulla.`, paid: "Pagato: lo scrittore parte entro un minuto.", retry: (at: string) => `Il primo giro non è riuscito. La casa riprova da sola${at ? ` alle ${at}` : ""}: non serve fare nulla, a meno che non vuoi riprovare subito.`, ready: (took: string, m: string) => `Pronto${took ? ` in ${took}` : ""}, scritto da ${m}. Il cliente l'ha ricevuto.`, failed: "Non è riuscito: nessun modello ha scritto il report. Puoi riprovare, scegliere un modello o rimborsare.", refunded: "Rimborsato: il cliente ha riavuto quanto pagato.", pending: "In attesa del pagamento.", why: "Perché ha fallito l'ultimo modello" },
+    en: { simple: "Simple", tech: "Technical", gen: (n: number, of: number, m: string, ago: string) => `The AI is writing this report right now: it is trying model ${n} of ${of} (${m}), for ${ago}. Nothing to do.`, paid: "Paid: the writer starts within a minute.", retry: (at: string) => `The first round did not work. The house tries again by itself${at ? ` at ${at}` : ""}: nothing to do, unless you want to retry now.`, ready: (took: string, m: string) => `Ready${took ? ` in ${took}` : ""}, written by ${m}. The buyer got it.`, failed: "It did not work: no model wrote the report. You can retry, pick a model or refund.", refunded: "Refunded: the buyer got the payment back.", pending: "Waiting for the payment.", why: "Why the last model failed" },
+    pl: { simple: "Prosto", tech: "Technicznie", gen: (n: number, of: number, m: string, ago: string) => `AI pisze teraz ten raport: próbuje modelu ${n} z ${of} (${m}), od ${ago}. Nic nie trzeba robić.`, paid: "Opłacone: pisarz startuje w ciągu minuty.", retry: (at: string) => `Pierwsza runda się nie udała. Dom spróbuje sam${at ? ` o ${at}` : ""}: nic nie trzeba robić, chyba że chcesz spróbować od razu.`, ready: (took: string, m: string) => `Gotowe${took ? ` w ${took}` : ""}, napisał ${m}. Klient je otrzymał.`, failed: "Nie udało się: żaden model nie napisał raportu. Możesz spróbować ponownie, wybrać model albo zwrócić.", refunded: "Zwrócone: klient odzyskał płatność.", pending: "Czeka na płatność.", why: "Dlaczego ostatni model zawiódł" },
+  }[L]!;
+  const lastErr = [...tried].reverse().find((r) => r.res === "error");
+  const plain = o.status === "generating" ? SX.gen((o.chain_pos ?? 0) + 1, Math.max(chain.length, (o.chain_pos ?? 0) + 1), o.cur_model ?? "…", since(o.updated_at) || "0 min")
+    : o.status === "paid" ? SX.paid
+    : o.status === "retry" ? SX.retry(o.next_at ? new Date(o.next_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "")
+    : o.status === "ready" ? SX.ready(tookTxt ?? "", o.model ?? "—")
+    : o.status === "refunded" ? SX.refunded
+    : o.status === "pending" ? SX.pending
+    : SX.failed;
   return (
         <div className="space-y-4">
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-xl bg-black/[0.03] p-3 text-xs sm:grid-cols-4 dark:bg-white/5">
+          <div className="flex flex-wrap items-center gap-2">
+            {(["simple", "tech"] as const).map((k) => (
+              <button key={k} type="button" aria-pressed={view === k} onClick={() => setView(k)} className={cn("h-8 rounded-full border px-3 text-xs", view === k ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#EDE8E0] dark:bg-[#EDE8E0] dark:text-[#17151A]" : "border-black/10 dark:border-white/15")}>{SX[k]}</button>
+            ))}
+          </div>
+          <div className={cn("rounded-xl border-l-4 p-4 text-sm leading-relaxed", o.status === "ready" ? "border-emerald-500 bg-emerald-500/[0.06]" : o.status === "failed" ? "border-red-500 bg-red-500/[0.06]" : o.status === "retry" ? "border-amber-500 bg-amber-500/[0.07]" : "border-[#B08D57] bg-[#B08D57]/[0.06]")}>
+            <p>{plain}</p>
+            {view === "simple" && lastErr && o.status !== "ready" && <p className="mt-2 text-xs text-black/70 dark:text-white/70"><b>{SX.why}:</b> {hintOf(lastErr.msg, L)}</p>}
+          </div>
+          {view === "tech" && <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-xl bg-black/[0.03] p-3 text-xs sm:grid-cols-4 dark:bg-white/5">
             {facts.map(([k, v]) => <div key={k} className="min-w-0"><dt className="text-[10px] tracking-[0.1em] text-black/50 uppercase dark:text-white/50">{k}</dt><dd className="mt-0.5 truncate font-mono">{v}</dd></div>)}
-          </dl>
+          </dl>}
           {tried.length > 0 && (
             <div>
               <p className="mb-1.5 text-[10px] tracking-[0.1em] text-black/50 uppercase dark:text-white/50">{TK[2]} · {tried.length}</p>
@@ -383,6 +407,7 @@ export function OrderDetail({ o, g, reload, onProduct, onRules }: { o: GenOrder;
             <button type="button" disabled={busy} className={btnGhost} onClick={() => void act(() => genNotify(o.id, kind), t.sent)}>{t.a.notify}</button>
           </div>
 
+          {view === "tech" && (<>
           {tried.length > 0 && (
             <div>
               <p className="mb-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase">{t.models}</p>
@@ -405,6 +430,7 @@ export function OrderDetail({ o, g, reload, onProduct, onRules }: { o: GenOrder;
 
           <Terminal evs={evs} t={t} toast={toast} live={o.status === "generating" || o.status === "retry"} />
           <DetailedInfo evs={evs} L={L} toast={toast} />
+          </>)}
 
           <div>
             <p className="mb-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase">{t.go}</p>

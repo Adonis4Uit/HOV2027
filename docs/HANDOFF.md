@@ -2237,3 +2237,6 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - 15:1x done (R20, HOV APP): `AppRelated({cats, here})` in `components/hovapp/AppExplore.tsx` (same Spot cards as Home ›
   Explore, built from `APP_ITEMS`, respects app switches/areas) at the end of /hovapp/venus, /hovapp/venus/[sign],
   /hovapp/oracle, /hovapp/wheel, /hovapp/solar; texts `AppHub.relTitle/relMore`. Checked on Pixel 7.
+- 15:2x done (R4): `OrderDetail` (GenProblems.tsx) opens in «Simple»: one plain sentence per status (`SX`), the reason of
+  the last failed model (`hintOf`), the attempt strips and the actions; «Technical» = the facts grid, models with
+  settings, terminal and detailed info as before.
