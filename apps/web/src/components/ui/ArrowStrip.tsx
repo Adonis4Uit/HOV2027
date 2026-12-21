@@ -1,4 +1,5 @@
 "use client";
+import { atEnd } from "@/components/layout/ScrollHints";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
@@ -11,7 +12,7 @@ export function ArrowStrip({ children, className, wrap }: { children: React.Reac
   const [edge, setEdge] = useState({ start: true, end: true });
   const mark = () => {
     const el = row.current;
-    if (el) setEdge({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+    if (el) setEdge({ start: el.scrollLeft <= 4, end: atEnd(el) });
   };
   useEffect(() => {
     mark();

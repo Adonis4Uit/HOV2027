@@ -2282,3 +2282,7 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   one piece per line, colour, brand). Merged into the saved settings by SQL (adds ph/help only where missing; response
   2446). R31 header picture: `ReportView.tsx` (`look.header === "image"` → product image or icon; `arts` prop from
   `hovapp/reports/[id]/page.tsx`). Test order #12 (wardrobe_reset, is_test) picked up by the sweep at 14:08 UTC.
+- 15:08 owner (screenshots, Profile strip): the grey «›» cue stays on top of the last item (Sign out) at the end of a strip;
+  must hide at the end and come back when scrolling left, everywhere. Fix: `atEnd(el)` in `components/layout/ScrollHints.tsx`
+  (end = can't scroll OR last item in view with ≤48 px hidden), used by StripCues, EdgeCues, StripArrows, `data-at-end`,
+  plus `ArrowStrip.tsx` and `ShopBrowser.tsx`; also re-checked on `scrollend`.

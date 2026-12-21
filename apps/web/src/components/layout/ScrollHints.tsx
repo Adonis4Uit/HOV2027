@@ -12,6 +12,19 @@ import { usePathname } from "@/i18n/navigation";
  */
 const GRABBED = new WeakSet<HTMLElement>();
 
+/**
+ * A strip counts as «at the end» when it can't scroll further OR its last item is already in view (at most 48 px of it
+ * hidden): on phones a strip often stops a few pixels before its real end, and the arrow must not cover the last item.
+ */
+export function atEnd(el: HTMLElement) {
+  if (el.scrollWidth <= el.clientWidth + 8) return true;
+  if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 24) return true;
+  let last = el.lastElementChild as HTMLElement | null;
+  while (last && last.getBoundingClientRect().width < 2) last = last.previousElementSibling as HTMLElement | null;
+  if (!last || el.scrollLeft <= 4) return false;
+  return last.getBoundingClientRect().right <= el.getBoundingClientRect().right + 48;
+}
+
 type Opts = { fades?: boolean; peek?: boolean; swipe?: boolean; arrows?: boolean; cue?: boolean; cueFloat?: boolean };
 /** Site and HOV APP: the switches come from Admin › Features (group «Site»). */
 export function ScrollHints() {
@@ -31,7 +44,7 @@ export function ScrollHintsCore({ fades = true, peek = true, swipe = true, arrow
     const coarse = matchMedia("(pointer: coarse)").matches;
     const mark = (el: HTMLElement) => {
       const start = el.scrollLeft <= 4;
-      const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+      const end = atEnd(el);
       el.toggleAttribute("data-at-start", start);
       el.toggleAttribute("data-at-end", end);
     };
@@ -117,6 +130,7 @@ export function ScrollHintsCore({ fades = true, peek = true, swipe = true, arrow
         }
         mark(el);
         el.addEventListener("scroll", () => mark(el), { passive: true });
+        el.addEventListener("scrollend", () => mark(el), { passive: true });
         grab(el);
         io.observe(el);
       });
@@ -194,7 +208,7 @@ function StripArrows({ path }: { path: string }) {
     const show = (el: HTMLElement) => {
       window.clearTimeout(hide.current);
       const r = el.getBoundingClientRect();
-      setBox({ el, r, start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+      setBox({ el, r, start: el.scrollLeft <= 4, end: atEnd(el) });
     };
     const over = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
@@ -207,7 +221,7 @@ function StripArrows({ path }: { path: string }) {
         hide.current = window.setTimeout(() => setBox(null), 250);
       }
     };
-    const refresh = () => setBox((b) => (b && document.contains(b.el) ? { el: b.el, r: b.el.getBoundingClientRect(), start: b.el.scrollLeft <= 4, end: b.el.scrollLeft + b.el.clientWidth >= b.el.scrollWidth - 4 } : null));
+    const refresh = () => setBox((b) => (b && document.contains(b.el) ? { el: b.el, r: b.el.getBoundingClientRect(), start: b.el.scrollLeft <= 4, end: atEnd(b.el) } : null));
     document.addEventListener("pointerover", over);
     window.addEventListener("scroll", refresh, { passive: true, capture: true });
     window.addEventListener("resize", refresh);
@@ -254,7 +268,8 @@ function EdgeCues({ path }: { path: string }) {
       raf = 0;
       const vh = window.innerHeight;
       const out: { el: HTMLElement; top: number; right: number }[] = [];
-      document.querySelectorAll<HTMLElement>("[data-hscroll]:not([data-at-end])").forEach((el) => {
+      document.querySelectorAll<HTMLElement>("[data-hscroll]").forEach((el) => {
+        if (atEnd(el)) return;
         if (out.length >= 6 || el.closest("[data-no-cue],[data-no-hint],[role=dialog][aria-hidden=true]")) return;
         if (el.clientHeight < 36 || el.scrollWidth <= el.clientWidth + 8) return;
         const r = el.getBoundingClientRect();
@@ -303,8 +318,8 @@ function StripCues({ path }: { path: string }) {
       const right = Math.max(6, c.host.clientWidth - (el.offsetLeft + el.offsetWidth) + 6);
       c.cue.style.top = `${top}px`;
       c.cue.style.right = `${right}px`;
-      // At the end (a little margin for snap and padding) or nothing to scroll: hidden.
-      const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 24 || el.scrollWidth <= el.clientWidth + 8;
+      // At the end (last item in view) or nothing to scroll: hidden; it comes back when the strip goes left again.
+      const end = atEnd(el);
       c.cue.style.opacity = end ? "0" : "1";
       c.cue.style.pointerEvents = end ? "none" : "auto";
     };
@@ -329,6 +344,7 @@ function StripCues({ path }: { path: string }) {
         made.set(el, c);
         place(el, c);
         el.addEventListener("scroll", () => place(el, c), { passive: true });
+        el.addEventListener("scrollend", () => place(el, c), { passive: true });
       });
     };
     const t1 = window.setTimeout(scan, 700);

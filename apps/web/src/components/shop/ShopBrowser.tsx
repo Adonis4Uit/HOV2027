@@ -1,4 +1,5 @@
 "use client";
+import { atEnd } from "@/components/layout/ScrollHints";
 import { ArrowStrip } from "@/components/ui/ArrowStrip";
 import { ELEMENT_OF, SIGNS, type Element, type Sign } from "@hov/astro/zodiac";
 import Image, { type StaticImageData } from "next/image";
@@ -356,7 +357,7 @@ function ZodiacStrip({ value, onPick, names, allLabel, label }: { value: Sign | 
   const [edge, setEdge] = useState({ start: true, end: false });
   const mark = () => {
     const el = row.current;
-    if (el) setEdge({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+    if (el) setEdge({ start: el.scrollLeft <= 4, end: atEnd(el) });
   };
   // The chosen sign slides to the middle of the strip (without moving the page).
   useEffect(() => {

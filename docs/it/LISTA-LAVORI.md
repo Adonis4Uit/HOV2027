@@ -9,6 +9,8 @@
   sono stati aggiunti alle impostazioni salvate (prima c'erano solo i 10 vecchi). Ordine di prova n. 12 in scrittura.
 - R33. Spiegare come si compilano i campi (es. il guardaroba). **Fatto 15:12**: ogni campo può avere un esempio dentro e una riga
   d'aiuto sotto (3 lingue, modificabili in Report HOV › Prodotti › Campi del modulo); i report nuovi li hanno già.
+- R34. (15:08) Il pallino grigio «›» delle strisce resta sopra l'ultima voce (es. Esci nel Profilo). **Fatto 15:15**: sparisce
+  quando si vede l'ultima voce e ricompare scorrendo a sinistra, ovunque. Da provare sul telefono.
 - R31. Intestazione del report con immagine. **Fatto 15:12** (Aspetto › Intestazione: immagine).
 
 ### Richieste del 21/12 ore 12:38 (sessione 36, da fare)
