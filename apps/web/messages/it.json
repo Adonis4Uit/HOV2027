@@ -8506,5 +8506,13 @@
   "HouseStory": {
     "kicker": "La storia della maison",
     "source": "Fonte:"
+  },
+  "SkyCard": {
+    "title": "Il cielo di oggi",
+    "footer": "leggi il tuo oroscopo del mese",
+    "widget": "Widget «Il cielo di oggi» per le Lettere",
+    "widgetLead": "L’immagine si aggiorna ogni ora: incolla questo HTML nella campagna (Resend › Broadcasts o Brevo).",
+    "copy": "Copia l’HTML",
+    "copied": "Copiato"
   }
 }

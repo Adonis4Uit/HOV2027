@@ -8506,5 +8506,13 @@
   "HouseStory": {
     "kicker": "Historia domu mody",
     "source": "Źródło:"
+  },
+  "SkyCard": {
+    "title": "Niebo dziś",
+    "footer": "przeczytaj swój horoskop miesiąca",
+    "widget": "Widget «Niebo dziś» do listów",
+    "widgetLead": "Obrazek aktualizuje się co godzinę: wklej ten kod HTML do kampanii (Resend › Broadcasts albo Brevo).",
+    "copy": "Kopiuj HTML",
+    "copied": "Skopiowano"
   }
 }

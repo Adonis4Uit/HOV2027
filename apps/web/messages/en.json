@@ -8506,5 +8506,13 @@
   "HouseStory": {
     "kicker": "The story of the house",
     "source": "Source:"
+  },
+  "SkyCard": {
+    "title": "Today's sky",
+    "footer": "read your horoscope of the month",
+    "widget": "«Today's sky» widget for the letters",
+    "widgetLead": "The picture updates every hour: paste this HTML into the campaign (Resend › Broadcasts or Brevo).",
+    "copy": "Copy the HTML",
+    "copied": "Copied"
   }
 }

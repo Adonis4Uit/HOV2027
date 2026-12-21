@@ -1,4 +1,5 @@
 "use client";
+import { SkyWidget } from "./SkyWidget";
 import { useLocale } from "next-intl";
 import { useMemo, useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -215,6 +216,7 @@ export function EmailsManager({ initial, status, log }: { initial: Partial<MailS
               )}
             </div>
             <p className="mt-3 text-xs text-black/55 dark:text-white/55">{kind === "newsletter" ? t.newsletterNote : t.langNote}</p>
+            {kind === "newsletter" && <SkyWidget />}
           </div>
         </Card>
 
