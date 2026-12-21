@@ -38,6 +38,12 @@ const VOICE: Record<string, string> = {
   m: "Address the reader as a man (masculine grammatical forms where the language has them).",
   n: "Address the reader in a gender-neutral way.",
 };
+/** The second person of a couple report (input.voice2): how to refer to them. Same-sex couples are written as such. */
+const VOICE2: Record<string, string> = {
+  f: "Refer to {name} as a woman (she / her, feminine forms where the language has them).",
+  m: "Refer to {name} as a man (he / him, masculine forms where the language has them).",
+  n: "Refer to {name} in a gender-neutral way (by name or neutral forms; no she or he).",
+};
 
 type L = { pl?: string; en?: string; it?: string };
 type Product = {
@@ -63,7 +69,7 @@ function prompts(p: Product, o: Pick<Order, "lang" | "input" | "voice" | "gift">
   const words = [Math.round((w0[0] * pol.length) / 100), Math.round((w0[1] * pol.length) / 100)];
   const sections = String(p.sections ?? "").split("\n").map((s) => s.trim()).filter(Boolean);
   const gift = pol.know.gift && o.gift && (o.gift.to || o.gift.message) ? `\nThis report is a gift${o.gift.to ? ` for ${String(o.gift.to).slice(0, 60)}` : ""}${o.gift.from ? ` from ${String(o.gift.from).slice(0, 60)}` : ""}. Start with one short warm line of dedication${o.gift.message ? ` that includes this message: "${String(o.gift.message).slice(0, 300)}"` : ""}, then write the report to the person it is for.` : "";
-  const base = `You are the senior astrologer, numerologist and stylist of House of Venus (houseofvenus.pl), a boutique of one-of-a-kind vintage and couture pieces guided by the natal Venus. You write deep, personal, warm and precise reports for its clients. Write in ${lang}, addressing the person as "you". ${VOICE[o.voice] ?? VOICE.f} Use only the data given: never invent numbers, dates or placements; if a number is given, explain it, do not recompute it. Where the data is thin, say what it suggests, not more. No medical, legal or financial advice; no predictions of death, illness or disasters. Plain text: each section starts with a line "## Title" (titles in ${lang}).`;
+  const base = `You are the senior astrologer, numerologist and stylist of House of Venus (houseofvenus.pl), a boutique of one-of-a-kind vintage and couture pieces guided by the natal Venus. You write deep, personal, warm and precise reports for its clients. Write in ${lang}, addressing the person as "you". ${VOICE[o.voice] ?? VOICE.f}${VOICE2[String(o.input?.voice2 ?? "")] ? ` ${VOICE2[String(o.input.voice2)]!.replace("{name}", String(o.input.name2 || "the other person"))}` : ""} Use only the data given: never invent numbers, dates or placements; if a number is given, explain it, do not recompute it. Where the data is thin, say what it suggests, not more. No medical, legal or financial advice; no predictions of death, illness or disasters. Plain text: each section starts with a line "## Title" (titles in ${lang}).`;
   const system = (p.system?.trim() ? p.system.trim() : base) + know + "\n" + styleRules(pol, lang);
   const fields: Record<string, unknown> = {};
   const seen = allowedInput(pol, o.input);

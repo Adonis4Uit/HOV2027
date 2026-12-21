@@ -2188,3 +2188,12 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   `jpegBytes`; a failed fetch drops the card) and make the «Print» button (`printReport` in lib/gen-client.ts, text only)
   print the same cover as the PDF; matrix reports: put the person's own matrix chart in the text.
   23. (13:03) 3D ideas **1–10 approved** (all of them); 11–50 still being evaluated.
+  24. (13:05) **Affinity wheel** (Venus page › 06 Affinity, «Who shares your taste»): on phones the first tap opens the sign
+      page at once after half a second; it must only show the bond, with a visible «tap again to open», and open on the
+      second tap. Also: the lines draw and connect as an animation when the wheel scrolls into view (mainly mobile).
+- 13:2x done: (R2) couple reports — `Reports.form.voice2` chips in `ReportShop.tsx` (shown when the product has field
+  `name2`), saved as `input.voice2`; hov-gen `VOICE2` adds «refer to {name2} as …» to the system prompt. (R11) phones: new
+  `StripCues` in `components/layout/ScrollHints.tsx` (arrow inserted next to each strip, moves with the page) is the
+  default; old `EdgeCues` behind switch `scrollCueFloat`. (R24) `guide/AffinityWheel.tsx`: `armed` sign separate from
+  hover/focus (a tap fired focus first = opened at once), «Tap again ↻» pill (`SignPage.wheelAgain`), lines drawn with a
+  mask when the wheel enters the view; same first-tap fix in `ui/EmblemWheel.tsx` (Astrology wheel). Tested on Pixel 7.

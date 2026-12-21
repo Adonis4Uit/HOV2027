@@ -199,6 +199,17 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
                 </div>
               </div>
             )}
+            {/* Couple reports: how to refer to the other person too (also same-sex couples). */}
+            {p.fields.some((f) => f.k === "name2") && (
+              <div>
+                {label(t("form.voice2", { name: String(v.name2 ?? "").trim() || t("form.other") }))}
+                <div className="flex flex-wrap gap-2">
+                  {(["f", "m", "n"] as const).map((x) => (
+                    <button key={x} type="button" aria-pressed={(v.voice2 ?? "") === x} onClick={() => setV((o) => ({ ...o, voice2: x }))} className={cn("min-h-10 px-4 text-[12px]", (v.voice2 ?? "") === x ? K.chipOn : K.chip)}>{t(x === "f" ? "form.voice2F" : x === "m" ? "form.voice2M" : "form.voice2N")}</button>
+                  ))}
+                </div>
+              </div>
+            )}
             {p.gift && (
               <div>
                 <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={gift} onChange={(e) => setGift(e.target.checked)} /> <Icon name="gift" className="h-4 w-4 text-[#C6A15B]" /> {t("form.gift")}</label>

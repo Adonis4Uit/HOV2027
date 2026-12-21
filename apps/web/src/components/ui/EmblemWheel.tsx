@@ -1,7 +1,7 @@
 "use client";
 import Image, { type StaticImageData } from "next/image";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { emblemSrc } from "./SignGlyph";
@@ -15,6 +15,9 @@ export function EmblemWheel({ names, archetypes, center, hint, hintTouch, openLa
   const [active, setActive] = useState<Sign | null>(null);
   const [leaving, setLeaving] = useState<Sign | null>(null);
   const [touch, setTouch] = useState(false);
+  // The sign tapped once; a second tap on it opens it (focus from the tap must not count as the first tap).
+  const armed = useRef<Sign | null>(null);
+  const lastPointer = useRef("mouse");
   const router = useRouter();
   useEffect(() => setTouch(window.matchMedia("(hover: none)").matches), []);
   // Phones: the first tap lights the sign up (name, centre), the second opens it with a short exit.
@@ -42,10 +45,11 @@ export function EmblemWheel({ names, archetypes, center, hint, hintTouch, openLa
                   onMouseEnter={() => !touch && setActive(s)}
                   onFocus={() => setActive(s)}
                   onBlur={() => !touch && setActive(null)}
+                  onPointerDown={(e) => (lastPointer.current = e.pointerType)}
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
                     e.preventDefault();
-                    if (touch && active !== s) return setActive(s);
+                    if ((touch || lastPointer.current !== "mouse") && armed.current !== s) { armed.current = s; return setActive(s); }
                     go(s);
                   }}
                   className={cn("group relative block h-full w-full transition-transform duration-300", leaving === s && "scale-125")}

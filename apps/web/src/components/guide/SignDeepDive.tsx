@@ -123,7 +123,7 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("compatKicker")}</p>
         <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.4rem)] leading-none" data-reveal="mask">{t("compatTitle")}</h2>
         <div className="mt-10">
-          <AffinityWheel sign={sign} harmony={harmony} complement={complement} opposite={opposite} names={names} labels={{ harmony: t("harmony"), complement: t("complement"), magnetic: t("magnetic"), hint: tPage("wheelHint"), hintTouch: tPage("wheelHintTouch"), open: tPage("wheelOpen") }} />
+          <AffinityWheel sign={sign} harmony={harmony} complement={complement} opposite={opposite} names={names} labels={{ harmony: t("harmony"), complement: t("complement"), magnetic: t("magnetic"), hint: tPage("wheelHint"), hintTouch: tPage("wheelHintTouch"), open: tPage("wheelOpen"), again: tPage("wheelAgain") }} />
         </div>
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
           {[

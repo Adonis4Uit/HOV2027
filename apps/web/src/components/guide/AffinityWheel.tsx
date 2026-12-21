@@ -1,6 +1,6 @@
 "use client";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { emblemSrc } from "@/components/ui/SignGlyph";
 import { useSiteUi } from "@/components/ui/SiteUi";
 import { useRouter } from "@/i18n/navigation";
@@ -8,13 +8,28 @@ import { useRouter } from "@/i18n/navigation";
 type Rel = "self" | "harmony" | "complement" | "magnetic" | "other";
 
 /** The zodiac as a wheel of emblems: lines from this Venus to the signs it meets; hover tells how. */
-export function AffinityWheel({ sign, harmony, complement, opposite, names, labels }: { sign: Sign; harmony: Sign[]; complement: Sign[]; opposite: Sign; names: Record<string, string>; labels: { harmony: string; complement: string; magnetic: string; hint: string; hintTouch?: string; open?: string } }) {
+export function AffinityWheel({ sign, harmony, complement, opposite, names, labels }: { sign: Sign; harmony: Sign[]; complement: Sign[]; opposite: Sign; names: Record<string, string>; labels: { harmony: string; complement: string; magnetic: string; hint: string; hintTouch?: string; open?: string; again?: string } }) {
   const router = useRouter();
   const { emblems } = useSiteUi();
   const [hover, setHover] = useState<Sign | null>(null);
   const [touch, setTouch] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  // The sign touched once (the bond is shown); a second tap on it opens it. Kept apart from hover and focus, which a
+  // touch also fires before the click (that made the first tap open the page at once).
+  const [armed, setArmed] = useState<Sign | null>(null);
+  const lastPointer = useRef<string>("mouse");
+  // The lines draw themselves when the wheel comes into view.
+  const box = useRef<HTMLDivElement>(null);
+  const [drawn, setDrawn] = useState(false);
   useEffect(() => setTouch(window.matchMedia("(hover: none)").matches), []);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setDrawn(true);
+    const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { setDrawn(true); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const go = (s: Sign) => {
     setLeaving(true);
     window.setTimeout(() => router.push(`/venus/${s}`), 320);
@@ -30,17 +45,24 @@ export function AffinityWheel({ sign, harmony, complement, opposite, names, labe
   const h = hover ? rel(hover) : null;
   return (
     <>
-    <div className="relative mx-auto w-full max-w-[520px]">
+    <div ref={box} className="relative mx-auto w-full max-w-[520px]">
       <svg viewBox="0 0 500 500" className="w-full overflow-visible">
         <circle cx={C} cy={C} r={R} fill="none" stroke="currentColor" strokeOpacity={0.12} />
         <circle cx={C} cy={C} r={R - 46} fill="none" stroke="currentColor" strokeOpacity={0.06} strokeDasharray="2 6" className="animate-[hov-spin_90s_linear_infinite]" style={{ transformOrigin: "250px 250px" }} />
-        {SIGNS.filter((s) => rel(s) !== "self" && rel(s) !== "other").map((s) => {
+        {SIGNS.filter((s) => rel(s) !== "self" && rel(s) !== "other").map((s, i) => {
           const p = pos(s);
           const r = rel(s);
           const on = !hover || hover === s;
+          // A mask line that grows from this Venus to the other sign (works for the dashed lines too).
           return (
-            <line key={s} x1={me.x} y1={me.y} x2={p.x} y2={p.y} stroke={color[r]} strokeWidth={r === "magnetic" ? 2 : 1.4} strokeDasharray={r === "complement" ? "5 6" : undefined}
-              style={{ opacity: on ? 0.9 : 0.15, transition: "opacity .4s", strokeDashoffset: 0 }} />
+            <g key={s}>
+              <mask id={`aw-${sign}-${s}`} maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="500">
+                <line x1={me.x} y1={me.y} x2={p.x} y2={p.y} stroke="#fff" strokeWidth={6} pathLength={1} strokeDasharray="1" style={{ strokeDashoffset: drawn ? 0 : 1, transition: `stroke-dashoffset 1.1s cubic-bezier(.6,.1,.2,1) ${0.15 + i * 0.18}s` }} />
+              </mask>
+              <line x1={me.x} y1={me.y} x2={p.x} y2={p.y} mask={`url(#aw-${sign}-${s})`} stroke={color[r]} strokeWidth={r === "magnetic" ? 2 : 1.4} strokeDasharray={r === "complement" ? "5 6" : undefined}
+                style={{ opacity: on ? 0.9 : 0.15, transition: "opacity .4s" }} />
+              {drawn && <circle cx={p.x} cy={p.y} r={4} fill={color[r]} className="animate-[hov-fade-in_.5s_both]" style={{ animationDelay: `${1.1 + i * 0.18}s` }} />}
+            </g>
           );
         })}
         <text x={C} y={C - 8} textAnchor="middle" className="fill-current font-display" style={{ fontSize: 28 }}>{names[hover ?? sign]}</text>
@@ -60,26 +82,30 @@ export function AffinityWheel({ sign, harmony, complement, opposite, names, labe
             onMouseLeave={() => window.matchMedia("(hover: hover)").matches && setHover(null)}
             onFocus={() => setHover(s)}
             onBlur={() => setHover(null)}
+            onPointerDown={(e) => (lastPointer.current = e.pointerType)}
             onClick={() => {
-              // Touch screens have no hover: the first tap shows the bond, the second opens the sign.
-              if (hover !== s && touch) return setHover(s);
+              // Touch: the first tap shows the bond and «Tap again», the second tap on the same sign opens it.
+              if ((touch || lastPointer.current !== "mouse") && armed !== s) { setArmed(s); setHover(s); return; }
               if (s !== sign) go(s);
             }}
             aria-label={names[s]}
-            className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-500 hover:scale-125 ${touch && hover === s && s !== sign ? "scale-125 ring-2 ring-gold ring-offset-2 ring-offset-bg" : ""}`}
+            className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-500 hover:scale-125 ${armed === s && s !== sign ? "scale-125 ring-2 ring-gold ring-offset-2 ring-offset-bg" : ""}`}
             style={{ left: `${(p.x / 500) * 100}%`, top: `${(p.y / 500) * 100}%`, width: big ? "17%" : "11%", opacity: r === "other" ? 0.35 : 1, filter: big ? "drop-shadow(0 0 18px rgba(201,164,106,.6))" : undefined }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={emblems?.[s] || emblemSrc(s)} alt="" className="aspect-square w-full object-contain" />
+            {armed === s && s !== sign && (
+              <span aria-hidden className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 animate-[hov-fade-in_.3s_both] rounded-full bg-ink px-2.5 py-1 text-[9px] tracking-[0.16em] whitespace-nowrap text-bg uppercase shadow-lg">{labels.again ?? "Tap again"} ↻</span>
+            )}
           </button>
         );
       })}
     </div>
-    {touch && hover && hover !== sign && (
+    {armed && armed !== sign && (
       <div className="mt-4 flex justify-center">
-        <button type="button" onClick={() => go(hover)} className="inline-flex h-10 animate-[hov-fade_.4s_both] items-center gap-2 rounded-full bg-ink px-5 text-[10px] tracking-[0.22em] text-bg uppercase">
+        <button type="button" onClick={() => go(armed)} className="inline-flex h-10 animate-[hov-fade_.4s_both] items-center gap-2 rounded-full bg-ink px-5 text-[10px] tracking-[0.22em] text-bg uppercase">
           {leaving && <span className="h-3 w-3 animate-spin rounded-full border border-bg border-t-transparent" />}
-          {labels.open ?? "Open"} · {names[hover]} →
+          {labels.open ?? "Open"} · {names[armed]} →
         </button>
       </div>
     )}

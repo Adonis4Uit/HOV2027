@@ -1680,7 +1680,8 @@
     "meDossier": "My style dossier",
     "wheelHintTouch": "Tap a sign · tap again to open it",
     "wheelOpen": "Open",
-    "ctaPassportSub": "Calculate my Venus"
+    "ctaPassportSub": "Calculate my Venus",
+    "wheelAgain": "Tap again"
   },
   "Maintenance": {
     "title": "House of Venus · Back soon",
@@ -2353,7 +2354,8 @@
     "gifts": "Find a gift for this Venus",
     "scanner": "Scan your wardrobe",
     "wheelHintTouch": "Tap a sign to see the bond · tap again to open it",
-    "wheelOpen": "Open"
+    "wheelOpen": "Open",
+    "wheelAgain": "Tap again"
   },
   "Dock": {
     "top": "Back to the top",
@@ -7318,7 +7320,12 @@
       "lang": "Language of the report",
       "lang_pl": "Polish",
       "lang_en": "English",
-      "lang_it": "Italian"
+      "lang_it": "Italian",
+      "voice2": "How should we refer to {name}?",
+      "other": "the other person",
+      "voice2F": "As a woman",
+      "voice2M": "As a man",
+      "voice2N": "Neutral"
     },
     "err": {
       "auth": "Please sign in.",

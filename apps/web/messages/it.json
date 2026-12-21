@@ -1680,7 +1680,8 @@
     "meDossier": "Il mio dossier di stile",
     "wheelHintTouch": "Tocca un segno · tocca di nuovo per aprirlo",
     "wheelOpen": "Apri",
-    "ctaPassportSub": "Calcola la mia Venere"
+    "ctaPassportSub": "Calcola la mia Venere",
+    "wheelAgain": "Tocca ancora"
   },
   "Maintenance": {
     "title": "House of Venus · Torniamo presto",
@@ -2353,7 +2354,8 @@
     "gifts": "Trova un regalo per questa Venere",
     "scanner": "Scansiona il tuo guardaroba",
     "wheelHintTouch": "Tocca un segno per vedere il legame · tocca di nuovo per aprirlo",
-    "wheelOpen": "Apri"
+    "wheelOpen": "Apri",
+    "wheelAgain": "Tocca ancora"
   },
   "Dock": {
     "top": "Torna su",
@@ -7318,7 +7320,12 @@
       "lang": "Lingua del report",
       "lang_pl": "Polacco",
       "lang_en": "Inglese",
-      "lang_it": "Italiano"
+      "lang_it": "Italiano",
+      "voice2": "Come dobbiamo parlare di {name}?",
+      "other": "l'altra persona",
+      "voice2F": "Come di una donna",
+      "voice2M": "Come di un uomo",
+      "voice2N": "In modo neutro"
     },
     "err": {
       "auth": "Accedi.",

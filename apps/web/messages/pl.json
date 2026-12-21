@@ -1680,7 +1680,8 @@
     "meDossier": "Moje dossier stylu",
     "wheelHintTouch": "Dotknij znaku · dotknij ponownie, aby otworzyć",
     "wheelOpen": "Otwórz",
-    "ctaPassportSub": "Oblicz moją Wenus"
+    "ctaPassportSub": "Oblicz moją Wenus",
+    "wheelAgain": "Dotknij ponownie"
   },
   "Maintenance": {
     "title": "House of Venus · Wracamy wkrótce",
@@ -2353,7 +2354,8 @@
     "gifts": "Znajdź prezent dla tej Wenus",
     "scanner": "Zeskanuj swoją szafę",
     "wheelHintTouch": "Dotknij znaku, by zobaczyć relację · dotknij ponownie, aby otworzyć",
-    "wheelOpen": "Otwórz"
+    "wheelOpen": "Otwórz",
+    "wheelAgain": "Dotknij ponownie"
   },
   "Dock": {
     "top": "Wróć na górę",
@@ -7318,7 +7320,12 @@
       "lang": "Język raportu",
       "lang_pl": "Polski",
       "lang_en": "Angielski",
-      "lang_it": "Włoski"
+      "lang_it": "Włoski",
+      "voice2": "Jak pisać o {name}?",
+      "other": "drugiej osobie",
+      "voice2F": "Jako o kobiecie",
+      "voice2M": "Jako o mężczyźnie",
+      "voice2N": "Neutralnie"
     },
     "err": {
       "auth": "Zaloguj się.",
