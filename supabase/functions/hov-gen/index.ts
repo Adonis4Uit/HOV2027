@@ -473,9 +473,14 @@ Deno.serve(async (req) => {
       const t0 = Date.now();
       try {
         const sys = `You explain astrology, numerology and tarot in very simple words, warm and kind, for someone who knows nothing about it. Write in ${LANG[lang]} only. 5 to 9 sentences in two short paragraphs, no titles, no lists, no jargon (or explain each term in a few words): first what this part says in everyday words, then what it means for the person's daily life and one practical tip for style. Keep to what the text says; add no new predictions.`;
-        const r = await chat(model, { messages: [{ role: "system", content: sys }, { role: "user", content: part }], temperature: 0.5, max_tokens: 1400 }, 40, "nano", Date.now() + 60_000);
-        const text = r.text.replace(/\*\*/g, "").replace(/^#+\s*/gm, "").trim();
-        if (text.length < 60) throw new Error("short");
+        // Thinking models spend part of max_tokens on their reasoning: plenty of room, little thinking; an answer cut at
+        // the limit (or not ending a sentence) is never shown, the next model tries.
+        let r = await chat(model, { messages: [{ role: "system", content: sys }, { role: "user", content: part }], temperature: 0.5, max_tokens: 6000 }, 40, "nano", Date.now() + 60_000);
+        const cut = () => (r.raw as { choices?: { finish_reason?: string }[] } | null)?.choices?.[0]?.finish_reason === "length";
+        if (cut()) r = await chat(model, { messages: [{ role: "system", content: sys }, { role: "user", content: part }], temperature: 0.5, max_tokens: 12000, reasoning_effort: "low" }, 40, "nano", Date.now() + 60_000);
+        const text = fixElision(r.text.replace(/\*\*/g, "").replace(/^#+\s*/gm, "").trim(), lang);
+        if (text.length < 200) throw new Error(`short (${text.length} characters${cut() ? ", cut at the token limit" : ""})`);
+        if (cut() || !/[.!?…»”")]\s*$/.test(text)) throw new Error("cut: the answer stops in the middle of a sentence");
         const c = await costOf(model, r.tin, r.tout, r.cost, subs).catch(() => null);
         await db.from("vision_calls").insert({ who: `u:${uid}`, user_id: uid, kind: `gen:${o.product}:explain`, model, ms: Date.now() - t0, provider: route(model).p, ok: true, tokens_in: r.tin, tokens_out: r.tout, real_model: r.real, billing: c?.billing ?? null, cost_usd: c?.real ?? null, est_usd: c?.est ?? null }).then(() => {}, () => {});
         await ev(o.id, `gen:${o.product}`, "ok", "explain", { model: r.real || model, ms: Date.now() - t0, msg: `${text.length} characters · ${r.tout ?? "?"} tokens out`, detail: { system: sys, part, answer: text, raw: r.text.slice(0, 20000), tokensIn: r.tin, tokensOut: r.tout, cost: c?.real ?? c?.est ?? null } });

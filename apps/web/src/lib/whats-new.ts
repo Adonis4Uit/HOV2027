@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "explain-full", date: "2026-12-21", area: "astro", page: "/reports", admin: "/admin/reports?tab=look",
+    title: l("«Wyjaśnij prosto»: zawsze cała odpowiedź", "«Explain it simply»: always the whole answer", "«Spiegamelo semplice»: sempre la risposta intera"),
+    what: l("Odpowiedź nie urywa się już w połowie zdania: model ma więcej miejsca, a ucięta odpowiedź nigdy się nie pokazuje (próbuje następny model). Włoskie teksty bez apostrofów są poprawiane same.", "The answer no longer stops mid-sentence: the model has more room, and a cut answer is never shown (the next model tries). Italian texts with no apostrophes are fixed by themselves.", "La risposta non si ferma più a metà frase: il modello ha più spazio e una risposta tagliata non si mostra mai (prova il modello successivo). I testi italiani senza apostrofi si correggono da soli."),
+    where: l("Każdy raport › «Wyjaśnij prosto» pod sekcją. Model: Raporty HOV › Wygląd.", "Any report › «Explain it simply» under a section. Model: HOV reports › Look.", "Ogni report › «Spiegamelo semplice» sotto una sezione. Modello: Report HOV › Aspetto.") },
   { id: "strip-cue-end", date: "2026-12-21", area: "site",
     title: l("Szara strzałka pasków znika na końcu", "The grey strip arrow goes away at the end", "La freccia grigia delle strisce sparisce alla fine"),
     what: l("Okrągła strzałka «›» na przesuwanych paskach (profil, zakładki, galerie, sklep) chowa się, gdy widać ostatnią pozycję, i wraca po przesunięciu w lewo. Wszędzie na stronie, w aplikacji i w panelu.", "The round «›» arrow on sideways strips (profile, tabs, galleries, shop) hides once the last item is in view and comes back when you scroll left. Everywhere on the site, in the app and in the dashboard.", "La freccia tonda «›» delle strisce che scorrono (profilo, schede, gallerie, negozio) si nasconde quando si vede l'ultima voce e ricompare scorrendo a sinistra. Ovunque nel sito, nell'app e nel pannello."),

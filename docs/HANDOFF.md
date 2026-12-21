@@ -2290,3 +2290,8 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   raw answer already lacked them (gen_events.detail.raw). Fix: `fixElision()` in `apps/web/src/lib/gen-text.ts` (only Italian
   texts with zero apostrophes: puts back nell’/dell’/l’/c’/s’… before a vowel), called in hov-gen after the clean.
   hov-gen redeployed as v14 → commit c38599c. Order #12 body fixed by SQL (same regex).
+- 15:17 owner (screenshots, order #13 La tua Luna): (a) header title unreadable over the picture → that screenshot was the
+  build before 14:15 UTC; the live one (dd4e99b) puts the picture as a band on top on phones, text under it: owner to
+  recheck. (b) «Explain it simply» cut («Questa parte desc»): gemini-flash spent max_tokens 1400 on thinking (53 tokens
+  out). Fix in hov-gen op explain: max_tokens 6000, at finish_reason=length once more with 12000 + reasoning_effort low,
+  answers < 200 chars or not ending a sentence are refused (next model). hov-gen v15.
