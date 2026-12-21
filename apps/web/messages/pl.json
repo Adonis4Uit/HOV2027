@@ -1987,7 +1987,8 @@
       "style": "Styl",
       "era": "Epoka",
       "fit": "Krój"
-    }
+    },
+    "gallery": "Z galerii"
   },
   "Dossier": {
     "kicker": "Twoje dossier stylu",
@@ -4383,7 +4384,8 @@
           "style": "Styl",
           "era": "Epoka",
           "fit": "Krój"
-        }
+        },
+        "gallery": "Z galerii"
       },
       "shop": {
         "title": "Twoja paleta w sklepie",

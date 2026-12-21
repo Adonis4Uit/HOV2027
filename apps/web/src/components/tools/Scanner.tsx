@@ -78,6 +78,7 @@ export function Scanner({ data, names, archetypes }: { data: ToolProducts; names
   const [aiDone, setAiDone] = useState(false);
   const [aiMiss, setAiMiss] = useState(false);
   const file = useRef<HTMLInputElement>(null);
+  const gallery = useRef<HTMLInputElement>(null);
   const [src, setSrc] = useState<string | null>(null);
   const [phase, setPhase] = useState<"idle" | "scanning" | "done">("idle");
   const [res, setRes] = useState<{ colors: RGB[]; share: number[]; signs: Sign[]; light: number; sat: number } | null>(null);
@@ -163,10 +164,15 @@ export function Scanner({ data, names, archetypes }: { data: ToolProducts; names
           <p className="mt-5 text-[15px] leading-relaxed text-muted">{t("lead")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <button type="button" onClick={() => file.current?.click()} className="inline-flex h-12 items-center gap-3 bg-ink px-7 text-[11px] tracking-[0.24em] text-bg uppercase hover:bg-plum">
-              <Icon name="upload" className="h-4 w-4" /> {src ? t("another") : t("choose")}
+              <Icon name="camera" className="h-4 w-4" /> {src ? t("another") : t("choose")}
+            </button>
+            {/* R27: the camera above, the phone's gallery / the computer's files here (no «capture»). */}
+            <button type="button" onClick={() => gallery.current?.click()} className="inline-flex h-12 items-center gap-3 border border-ink px-7 text-[11px] tracking-[0.24em] uppercase hover:bg-ink hover:text-bg">
+              <Icon name="upload" className="h-4 w-4" /> {t("gallery")}
             </button>
           </div>
           <input ref={file} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { load(e.target.files?.[0]); e.target.value = ""; }} />
+          <input ref={gallery} type="file" accept="image/*" hidden onChange={(e) => { load(e.target.files?.[0]); e.target.value = ""; }} />
 
           {res && (
             <div className="hov-swap mt-10 space-y-6">

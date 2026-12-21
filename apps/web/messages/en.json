@@ -1987,7 +1987,8 @@
       "style": "Style",
       "era": "Era",
       "fit": "Fit"
-    }
+    },
+    "gallery": "From the gallery"
   },
   "Dossier": {
     "kicker": "Your style dossier",
@@ -4383,7 +4384,8 @@
           "style": "Style",
           "era": "Era",
           "fit": "Fit"
-        }
+        },
+        "gallery": "From the gallery"
       },
       "shop": {
         "title": "Your palette in the shop",

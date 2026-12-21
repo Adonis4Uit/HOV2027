@@ -333,10 +333,16 @@ function Garment({ season, hasScan }: { season: Season; hasScan: boolean }) {
     <section className={card}>
       <p className={kicker}>{t("garment.title")}</p>
       <p className="mt-2 text-sm text-[color:var(--app-ink)]/65">{hasScan ? t("garment.lead", { season: t(`season.${season}`) }) : t("garment.noScan")}</p>
-      <label className={cn(btn, gold, "mt-4 cursor-pointer")}>
-        <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => void go(e.target.files?.[0])} />
-        {t("garment.pick")}
-      </label>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <label className={cn(btn, gold, "cursor-pointer")}>
+          <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => void go(e.target.files?.[0])} />
+          {t("garment.pick")}
+        </label>
+        <label className={cn(btn, "cursor-pointer border border-[color:var(--app-gold)]/50")}>
+          <input type="file" accept="image/*" className="sr-only" onChange={(e) => void go(e.target.files?.[0])} />
+          {t("garment.gallery")}
+        </label>
+      </div>
       {busy && shot && (
         <div className="relative mx-auto mt-4 aspect-[3/4] w-full max-w-[15rem] overflow-hidden rounded-2xl border border-[color:var(--app-gold)]/40">
           <img src={shot} alt="" className="absolute inset-0 h-full w-full object-cover" />

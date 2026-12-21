@@ -133,6 +133,7 @@ const PATHS = {
   edit: <path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5ZM14 7l3 3" />,
   trash: <path d="M5 7h14M10 7V4.5h4V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" />,
   upload: <path d="M12 16V4M7.5 8.5 12 4l4.5 4.5M4.5 15v5h15v-5" />,
+  camera: <><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></>,
   check: <path d="M4.5 12.5 9.5 17.5 19.5 6.5" />,
   eye: (
     <>
