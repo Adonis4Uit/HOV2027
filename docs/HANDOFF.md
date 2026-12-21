@@ -2346,3 +2346,5 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - 19:30 3D idea 10 done: `components/matrix/DigitsFall.tsx` (day, month, year lines + sum line, same reduction as
   lib/numerology `reduce`, masters kept; hidden if the final number disagreed with lifePath), CSS `.hov-digit-fall` in
   globals.css (reduced motion = none), shown at the top of the Numerology result; key Numerology.fall.
+- 19:40 pushed to main (tsc90 exit 0). RIPRESA.md rewritten for session 37 (state, next steps, deploy versions).
+  Next: 3D ideas 1, 3, 4, 5, 6, 7 (flip gesture), 8; idea 21 (24 icons); ask about 31–120, A/B/C, 3D 11–50.

@@ -1,7 +1,7 @@
 # Messaggio per riprendere (da incollare in un nuovo account Claude)
 
-> Aggiornato alla fine di ogni sessione. Ultimo: sessione 36, 21/12/2026 ore 14:55.
-> Il sito online è alla versione del commit `e2453bb` (tutto pubblicato, niente in sospeso nel codice).
+> Aggiornato alla fine di ogni sessione. Ultimo: sessione 37, 21/12/2026 ore 19:35.
+> Il sito online: vedi l'ultimo commit di `main` (tutto pubblicato; HANDOFF «Session 37» dice cosa è dove).
 
 ```
 Ciao. Sono Adonis (Antonio Gagliardi, adonis.gagliardi@gmail.com), proprietario di House of Venus: negozio di abiti
@@ -19,7 +19,7 @@ sito e della dashboard esiste in polacco (predefinito), inglese e italiano.
 2) DA LEGGERE PRIMA DI TOCCARE QUALSIASI COSA (in quest'ordine)
 - CLAUDE.md (le regole fisse: lingue, segreti, crediti Higgsfield economici, versioni app native, cookie/legale,
   liste vive, messaggio di fine sessione, documentare DURANTE il lavoro – regola 17).
-- docs/PROJECT.md (cosa esiste e come funziona) e docs/HANDOFF.md: leggi bene le sessioni 33, 34 e 35 (in fondo).
+- docs/PROJECT.md (cosa esiste e come funziona) e docs/HANDOFF.md: leggi bene le sessioni 35, 36 e 37 (in fondo).
 - docs/it/LISTA-LAVORI.md (cosa resta, cosa è in pausa, cose da fare per me), docs/it/IDEE.md (idee approvate e da
   approvare), questo file docs/it/RIPRESA.md.
 - Guide per settore (inglese in docs/, italiano in docs/it/): REPORTS.md / REPORT.md, AI.md / IA.md, FILES.md / FILE.md,
@@ -31,13 +31,17 @@ sito e della dashboard esiste in polacco (predefinito), inglese e italiano.
   nohup sh -c "cd ~/tsccheck/r && git fetch -q origin tsc && git checkout -q -f FETCH_HEAD && cd apps/web &&
   ../../node_modules/.bin/tsc --noEmit -p tsconfig.json > ~/tsccheck/tscNN.log 2>&1; echo exit: \$? >> ~/tsccheck/tscNN.log" > /dev/null 2>&1 &
   dopo ~70 s `tail ~/tsccheck/tscNN.log` (ogni chiamata dura max 13 s: niente sleep lunghi). Su `main` solo con «exit: 0».
-  L'ultimo log usato è tsc79.
+  L'ultimo log usato è tsc90.
 - Migrazioni Supabase (apply_migration): mi compare una conferma da accettare. AVVISAMI PRIMA di lanciarla, dimmi cosa
   fa in parole semplici; se scade senza risposta, non rilanciarla finché non ti rispondo. SQL salvato in supabase/sql/.
 - Funzioni edge con codice nel repo (hov-gen, hov-ai, hov-deep, hov-mail…): si pubblicano come «stub» che importa il
   file da raw.githubusercontent.com/Adonis4Uit/HOV2027/<commit completo>/supabase/functions/<nome>/index.ts, dopo il push.
-  Oggi: hov-gen v13 (commit 7169b19c886e0a238447c6fbe245e318fd61d5ee), hov-ai v22 e hov-deep v7 (commit e0ee94c…).
-  hov-vision è ancora la vecchia pubblicazione a file interi (v12): non legge le chiavi incollate.
+  Oggi: hov-gen v16 e hov-vision v13 (commit 3b87128720710df39d9e427e2b2ea21363505917; hov-vision ora è uno stub e
+  legge le chiavi incollate), hov-deep v9 (commit c567d0624100919418b4880ed4e2344e286c25a2), hov-ai v22 (e0ee94c…).
+- Prodotti dei report: la funzione del database gen_order legge SOLO i prodotti salvati (site_settings ai_gen). Un report
+  nuovo messo in lib/gen-defaults.json va unito ai salvati (SQL in HANDOFF sessione 37, 15:08) o non si può ordinare.
+- Prova del PDF dei report in locale: copia lib/pdf/markdown-pdf.ts con font standard (vedi HANDOFF 15:23) + pdftoppm.
+- Prova di disegni su canvas: esbuild in /opt/npm-tools/node_modules/esbuild/bin/esbuild + Playwright.
 - Prova locale possibile: `pnpm build` in apps/web, poi `node .next/standalone/apps/web/server.js` (PORT=3311) e
   Playwright (`PW=$(npm root -g)/playwright node test.js`); la pagina «Torniamo presto» va tolta nel test. L'admin no (serve login).
 - Controllo funzioni: `npm i -g deno`, copia supabase/functions in /tmp con deno.json {"nodeModulesDir":"auto"}, `deno check`.
@@ -50,38 +54,38 @@ sito e della dashboard esiste in polacco (predefinito), inglese e italiano.
 - Il browser non c'è nella sandbox: si controlla con il codice, i typecheck e anteprime fatte con Playwright su file
   locali; dillo quando una cosa non l'hai potuta provare dal vivo.
 
-4) A CHE PUNTO SIAMO (sessione 36, 21/12)
-Fatto e online oggi (dettagli in HANDOFF «Session 36»): regola 17 (documentare mentre si lavora); immagini piccole nei
-report anche nell'app; capsula del compleanno (/birthday#capsule); report più veloci (attesa «prima parola» 25 s, niente
-pausa tra scrittori, tempi in Report HOV › Problemi › Regole di recupero › Tempi, cliente «circa 3–10 minuti»); strisce
-dei tentativi e token nella scheda ordine, Info «Semplice/Tecnica»; Terminale → che apre l'ordine; errore vero di Gemini
-nel registro (=problema di fatturazione Google); passaporto Avanzato/Semplice con anteprima; Stampa report = PDF
-completo, impaginazione avanzata (titoli mai soli), segno di Venere nei dati; report di coppia con la forma dell'altra
-persona; ruote dei segni «Tocca ancora»; freccia «›» attaccata alle strisce (sparisce in fondo); zoom nella sfera
-armillare; cerca dell'admin (lente accanto alla campanella, strumenti con percorso e «i»); chiavi IA da Supabase o
-incollate (tabella ai_keys + Vault); sezione admin «IA semplice» con Terminale dal vivo e Archivio; «Esplora la casa»
-(riquadri) su Venere, segni, Astrologia, Oggi, Oroscopo, Pianeti, Numerologia, Matrice, Tarocchi + «Da qui puoi andare
-anche» nell'app; 10 report nuovi (tema natale completo con /api/natal e città, Domanda a Venere, Scelta, DNA stile,
-Amicizia, Lavoro, Luna, Ritorno a te, Reset guardaroba, Genitore e figlio); barra di manutenzione che non blocca più il
-menu (di serie solo in cima alla pagina). 50 idee 3D in IDEE.md: approvate 1-10.
+4) A CHE PUNTO SIAMO (sessioni 36-37, 21/12)
+Sessione 36: report più veloci, passaporto, 10 report nuovi, «Esplora la casa», IA semplice, chiavi IA (dettagli HANDOFF).
+Sessione 37 (fatto e online): i 10 report nuovi ora si ordinano (prodotti uniti ai salvati); ogni campo dei report ha
+un esempio dentro e un aiuto sotto (modificabili); icone nuove per i 10 report (Higgsfield); intestazione con immagine
+schiarita su tutto lo sfondo + logo in alto (% e logo in Report HOV › Aspetto); anteprima su un report pronto in Aspetto;
+«Spiegamelo semplice» mai tagliato; apostrofi italiani rimessi se un modello li toglie; PDF dei report continuo (niente
+spazi vuoti, immagini piccole a lato, grandi a striscia, chiusura subito dopo il testo); pallino grigio «›» delle strisce
+che sparisce davvero in fondo (era l'animazione); schede Extra «Con immagini» con velo dietro al testo (regolabile);
+riquadro 3D dei pianeti con «il cielo adesso»; scanner con «Dalla galleria»; STAFF SENZA LIMITI (Admin › IA ›
+Interruttori, di serie acceso; anche gen_order nel database); idee 3D: n. 2 pianeti 3D con la fase di oggi su ogni
+pagina di pianeta (Funzioni › «Pianeti 3D»), n. 7 prima parte (bordo d'oro delle carte), n. 10 cifre che cadono in
+Numerologia; n. 9 era già fatta (matrice 3D).
 
 5) DA FARE ADESSO (in ordine) — tutto anche nell'HOV APP con la sua grafica
-a. R31: intestazione con immagine dei report (testo illeggibile, immagine tagliata male): sfumatura vera o immagini
-   nuove fatte apposta per ogni report (Higgsfield economico; chiedimi se servono tante).
-b. Verificare sul telefono R25 (matrice: secondo scorrimento dopo 900 ms) e R30 (sfera: un dito scorre la pagina),
-   fatti a fine sessione 36; applicare lo stesso agli altri 3D. R29: riempire il riquadro nero
-   «Esplora in 3D» della pagina pianeta con informazioni. R28: link all'anteprima in Report HOV › Aspetto.
-c. R27 scanner (capi in Extra e selfie nel negozio): sopra fotocamera/trascina, sotto «scegli una foto» che apre la galleria.
-d. I report nuovi: dopo che premo Salva in Report HOV, controlla che si ordinino; icone nuove per i 10 report.
-e. R21/R23: idee 3D 1-10 + pianeta 3D per ogni pagina dei pianeti. Idea 21: 24 icone (2 per segno, date da verificare).
-f. Le mie note sulle idee 31-120 e A, B, C: chiedimi se le ho guardate.
+a. Adonis non ha ancora provato le correzioni del pomeriggio del 21/12: chiedigli com'è andata (pallino, PDF,
+   intestazione, Extra, pianeti 3D sul telefono).
+b. Idee 3D approvate che restano: 1 sistema solare di Venere in Home (tocchi un pianeta → scheda), 3 cielo di nascita
+   in 3D, 4 pentagramma di Venere, 5 ruota zodiacale di vetro e oro, 6 guardaroba dei segni, 7 seconda parte (gesto
+   per girare le carte), 8 mazzo che si mescola.
+c. Idea 21: 24 icone della moda (2 per segno di Venere; elenco con i segni calcolati in HANDOFF sessione 36, date da
+   verificare); pagine /venus/<segno>, /icons, Journal, ognuno con interruttore.
+d. Chiedi le note di Adonis sulle idee 31-120 e su A, B, C (IDEE.md) e sulle idee 3D 11-50.
+e. Il riquadro 3D di PlanetGlobe non è stato visto dal vivo (niente WebGL qui): se Adonis segnala problemi, partire da
+   components/sky/PlanetGlobe.tsx.
 In pausa: HOV APP standalone, manichino/camerino. ADOStudio AI lo segue un altro account: non toccarlo.
 
 6) COSE CHE DEVO FARE IO (ricordamele)
 NIP / REGON e dati aziendali; copiare la cassaforte sul server (serve la mia password); chiavi NanoGPT, Stripe,
-Furgonetka; rendere privato il repository; provare le app native; controllare il video di Venere; tipo di
-sistemare la fatturazione di Google AI Studio (Gemini dà 403 per un problema di pagamento/verifica); premere
-Salva in Report HOV per attivare i 10 report nuovi; guardare la sezione «IA semplice»; accendere se voglio: capsula del segno, pezzo del giorno, podcast, foto nelle recensioni
+Furgonetka; rendere privato il repository; provare le app native; controllare il video di Venere; scegliere il tipo
+di Gemini in Costi (ora l'account ha la fatturazione); guardare la sezione «IA semplice»; Higgsfield: 298,63 crediti
+il 21/12 sera, quando staranno per finire farò un nuovo abbonamento / account da collegare a tutti gli account Claude;
+accendere se voglio: capsula del segno, pezzo del giorno, podcast, foto nelle recensioni
 (tutto anche da Admin › Novità); provare buono regalo, PDF di un report, stampa del passaporto, scheda Aspetto.
 
 7) DURANTE E A FINE SESSIONE (sempre, regole fisse 1, 15, 16, 17)
