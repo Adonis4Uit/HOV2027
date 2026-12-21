@@ -14,6 +14,9 @@
 - R35. (15:17) «Spiegamelo semplice» tagliato a metà frase. **Fatto 15:25** (più spazio al modello, mai risposte tagliate).
 - R36. (15:17) Scritta dell'intestazione illeggibile sopra l'immagine: lo screenshot era della versione vecchia; da riprovare.
 - R37. (15:19) Extra «Con immagini»: testo illeggibile sopra l'immagine. **Fatto 15:30** (velo + punto di partenza dell'immagine, nell'admin).
+- R38. (15:23) PDF del report: niente spazi bianchi, immagini a lato, strisce banner. **Fatto 15:50** (da provare).
+- R39. (15:24) Admin/staff senza limiti (report, letture, IA), attivo di default e spegnibile. **Fatto 15:50** in IA; per i report serve la modifica al database (in attesa del sì).
+- R34b. (15:26) Il pallino grigio non spariva davvero: corretto il motivo vero (animazione). Da riprovare.
 - R31. Intestazione del report con immagine. **Fatto 15:12** (Aspetto › Intestazione: immagine).
 
 ### Richieste del 21/12 ore 12:38 (sessione 36, da fare)
@@ -42,7 +45,7 @@
 - R24. (13:05) Ruota delle affinità (Venere › 06 Affinità): sul telefono il primo tocco apre subito la pagina del segno; deve solo mostrare il legame con scritto «tocca ancora per aprire» e aprire al secondo tocco. In più le linee che si disegnano e si collegano quando la ruota entra nello schermo.
 - R25. (14:44) Matrix normale: «Read my matrix» deve portare alla matrice generata, non all'inizio della pagina.
 - R26. (14:44) La freccia «›» attaccata deve sparire quando la striscia arriva in fondo.
-- R27. (14:44) Scanner (capi in Extra e quello del negozio con il selfie): sopra = fotocamera sul telefono / trascina o scegli sul computer; il pulsante sotto deve aprire la galleria/archivio per caricare una foto.
+- R27. **Fatto 15:45** (fotocamera + «Dalla galleria»). (14:44) Scanner (capi in Extra e quello del negozio con il selfie): sopra = fotocamera sul telefono / trascina o scegli sul computer; il pulsante sotto deve aprire la galleria/archivio per caricare una foto.
 - R28. (14:44) Admin › Report HOV › Aspetto: link a una pagina di anteprima per vedere cosa si modifica. **Fatto 15:40**.
 - R29. (14:44) Pagina del pianeta: riempire lo spazio nero sotto «Esplora in 3D» con informazioni sul pianeta. **Fatto 15:35** (Astrologia › griglia dei pianeti: il cielo adesso).
 - R30. (14:44) Le viste 3D non devono bloccare lo scorrimento della pagina con il dito.

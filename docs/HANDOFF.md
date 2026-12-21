@@ -2305,3 +2305,17 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   keys `Astrology.sky3d.{nowTitle,venus,retro,noRetro,next,how,all}` in pl/en/it.
 - 15:40 R28 done: `LookEditor` (GenManager.tsx) has «Preview on a finished report»: select of the last 12 ready orders →
   opens `/{locale}/account/reports/{id}` or `/{locale}/hovapp/reports/{id}` in a new tab (save first).
+- 15:45 R27 done: `components/tools/Scanner.tsx` (camera button + «From the gallery», second input without capture),
+  `hovapp/ScanExtras.tsx` garment (two labels); keys Scanner.gallery, HovApp.extras.garment.gallery; icon `camera` added.
+- 15:23 owner (PDF of #13): empty spaces (sections pushed to new pages), small pictures alone in the middle → rework of
+  `lib/pdf/markdown-pdf.ts`: new flow «linear» (default; GenLook.pdf.flow, saved setting switched smart→linear by SQL):
+  text runs on, a title keeps ≥3 lines; «#small» pictures float on the right (104 pt, caption under, text lines shorter
+  beside them, a picture that does not fit waits for the next block); other pictures = full-width strips cut to
+  `pdf.stripH` (default 120, Look editor); chart:mid stays whole; the closing band follows the text. Tested locally with
+  standard fonts (pdftoppm).
+- 15:26 owner: the strip cue still does not hide (screenshot 15:25). Real cause: `.hov-edge-cue` animation (fill both +
+  infinite pulse) overrides the inline opacity 0 → now animation none + visibility hidden at the end (StripCues and the
+  mouse StripArrows); `atEnd` goes down through a single wrapper (nav > ul > li) to the last item.
+- 15:24 owner: admin/staff without limits (default on, switch in admin). `ai.staffUnlimited` (lib/ai-settings.ts, switch in
+  `AiControl.tsx` AiSwitches); hov-vision (limits skipped for staff unless off), hov-deep (PER_DAY), hov-gen explain (14/day).
+  Reports' perDay is in the RPC gen_order → migration `supabase/sql/2026-12-21_staff_unlimited.sql` WAITING for the owner's yes.

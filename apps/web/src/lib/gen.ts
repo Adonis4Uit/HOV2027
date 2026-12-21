@@ -62,9 +62,9 @@ export type GenLook = {
   /** Empty = the same models as the report. */
   explainModel: string;
   /** flow: page breaks of the PDF — smart (titles kept with their text, default), section (every title on a new page), classic (as before). */
-  pdf: { bannerH: number; cardW: number; titleSize: number; imageMaxH: number; flow: "smart" | "section" | "classic" };
+  pdf: { bannerH: number; cardW: number; titleSize: number; imageMaxH: number; stripH: number; flow: "linear" | "smart" | "section" | "classic" };
 };
-export const LOOK_DEFAULT: GenLook = { header: "plain", inText: true, inTextMax: 5, chart: true, explain: true, explainModel: "", pdf: { bannerH: 150, cardW: 66, titleSize: 26, imageMaxH: 300, flow: "smart" } };
+export const LOOK_DEFAULT: GenLook = { header: "plain", inText: true, inTextMax: 5, chart: true, explain: true, explainModel: "", pdf: { bannerH: 150, cardW: 66, titleSize: 26, imageMaxH: 300, stripH: 120, flow: "linear" } };
 export function normalizeLook(v: unknown): GenLook {
   const o = (v && typeof v === "object" ? v : {}) as Partial<GenLook>;
   const n = (x: unknown, d: number, lo: number, hi: number) => (Number.isFinite(Number(x)) ? Math.min(hi, Math.max(lo, Math.round(Number(x)))) : d);
@@ -76,7 +76,7 @@ export function normalizeLook(v: unknown): GenLook {
     chart: o.chart !== false,
     explain: o.explain !== false,
     explainModel: typeof o.explainModel === "string" ? o.explainModel.trim().slice(0, 160) : "",
-    pdf: { bannerH: n(pdf.bannerH, 150, 110, 220), cardW: n(pdf.cardW, 66, 50, 120), titleSize: n(pdf.titleSize, 26, 18, 34), imageMaxH: n(pdf.imageMaxH, 300, 120, 420), flow: pdf.flow === "section" || pdf.flow === "classic" ? pdf.flow : "smart" },
+    pdf: { bannerH: n(pdf.bannerH, 150, 110, 220), cardW: n(pdf.cardW, 66, 50, 120), titleSize: n(pdf.titleSize, 26, 18, 34), imageMaxH: n(pdf.imageMaxH, 300, 120, 420), stripH: n(pdf.stripH, 120, 70, 200), flow: pdf.flow === "smart" || pdf.flow === "section" || pdf.flow === "classic" ? pdf.flow : "linear" },
   };
 }
 

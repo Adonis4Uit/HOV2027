@@ -236,12 +236,12 @@ Deno.serve(async (req) => {
   const tool = kind === "garment" && body.use === "wardrobe" ? "wardrobe" : kind;
   if (!me.staff && !["face", "garment", "wardrobe"].includes(tool)) return json({ ok: false, error: "forbidden" }, 403);
   if (!me.staff && (!cfg.on || !cfg[tool as "face"] || (body.use === "site" && !cfg.site))) return json({ ok: false, error: "off" });
-  { // AI total switch (site_settings ai.on) and AI in the admin panels: they stop the photo tools for everyone, staff too.
-    const a = (await aiCfg().catch(() => ({}))) as { on?: boolean; adminSite?: boolean; adminApp?: boolean };
-    if (a.on === false) return json({ ok: false, error: "off" });
-    if (me.staff && body.admin && ((body.where === "app" && a.adminApp === false) || (body.where !== "app" && a.adminSite === false))) return json({ ok: false, error: "off_admin" });
-  }
-  if (!me.staff) {
+  // AI total switch (site_settings ai.on) and AI in the admin panels: they stop the photo tools for everyone, staff too.
+  const aiS = (await aiCfg().catch(() => ({}))) as { on?: boolean; adminSite?: boolean; adminApp?: boolean; staffUnlimited?: boolean };
+  if (aiS.on === false) return json({ ok: false, error: "off" });
+  if (me.staff && body.admin && ((body.where === "app" && aiS.adminApp === false) || (body.where !== "app" && aiS.adminSite === false))) return json({ ok: false, error: "off_admin" });
+  // Limits: for everyone but the staff (Admin › AI › «Staff without limits», on by default).
+  if (!me.staff || aiS.staffUnlimited === false) {
     const since = new Date(Date.now() - 86_400_000).toISOString();
     const { count } = await db.from("vision_calls").select("id", { count: "exact", head: true }).eq("who", me.who).gte("at", since);
     if ((count ?? 0) >= (me.user ? cfg.userDay : cfg.guestDay)) return json({ ok: false, error: "limit" });

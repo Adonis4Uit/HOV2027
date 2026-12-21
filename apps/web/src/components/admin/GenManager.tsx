@@ -425,7 +425,9 @@ const LK = {
   pdf: { pl: "Układ PDF i druku", en: "PDF and print layout", it: "Impaginazione PDF e stampa" },
   bannerH: { pl: "Wysokość banera na górze (pt)", en: "Top banner height (pt)", it: "Altezza del banner in alto (pt)" },
   flow: { pl: "Podział stron w PDF", en: "Page breaks in the PDF", it: "Cambi pagina nel PDF" },
-  flowSmart: { pl: "Zaawansowany (domyślny): tytuł nigdy sam na dole strony, cała sekcja na nowej stronie, jeśli się mieści", en: "Advanced (default): a title never alone at the bottom, a whole section on a new page when it fits", it: "Avanzato (predefinito): un titolo mai da solo in fondo, una sezione intera su una pagina nuova se ci sta" },
+  flowLinear: { pl: "Ciągły (domyślny): tekst płynie bez pustych miejsc, tytuł nigdy sam na dole strony, małe obrazy z boku, duże jako pasy", en: "Continuous (default): the text runs on with no empty space, a title never alone at the bottom, small pictures at the side, big ones as strips", it: "Continuo (predefinito): il testo scorre senza spazi vuoti, un titolo mai da solo in fondo, immagini piccole a lato, grandi a striscia" },
+  stripH: { pl: "Wysokość pasów ze zdjęciem", en: "Height of the picture strips", it: "Altezza delle strisce con immagine" },
+  flowSmart: { pl: "Sekcje na nowej stronie: tytuł nigdy sam na dole strony, cała sekcja na nowej stronie, jeśli się mieści", en: "Sections on a new page: a title never alone at the bottom, a whole section on a new page when it fits", it: "Sezioni su pagina nuova: un titolo mai da solo in fondo, una sezione intera su una pagina nuova se ci sta" },
   flowSection: { pl: "Każdy tytuł od nowej strony", en: "Every title on a new page", it: "Ogni titolo su una pagina nuova" },
   flowClassic: { pl: "Klasyczny (jak wcześniej)", en: "Classic (as before)", it: "Classico (come prima)" },
   cardW: { pl: "Szerokość kart (pt)", en: "Card width (pt)", it: "Larghezza delle carte (pt)" },
@@ -482,10 +484,10 @@ function LookEditor({ look, set, onSave, pending }: { look: GenLook; set: (l: Ge
         </div>
         <div>
           <p className="mb-2 text-xs text-black/55 dark:text-white/55">{LK.pdf[L]}</p>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{num("bannerH", 110, 220)}{num("cardW", 50, 120)}{num("titleSize", 18, 34)}{num("imageMaxH", 120, 420)}</div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{num("bannerH", 110, 220)}{num("cardW", 50, 120)}{num("titleSize", 18, 34)}{num("imageMaxH", 120, 420)}{num("stripH", 70, 200)}</div>
           <label className="mt-3 block text-xs">{LK.flow[L]}
             <select value={look.pdf.flow} onChange={(e) => set({ ...look, pdf: { ...look.pdf, flow: e.target.value as GenLook["pdf"]["flow"] } })} className={cn(inputClass, "mt-1")}>
-              <option value="smart">{LK.flowSmart[L]}</option><option value="section">{LK.flowSection[L]}</option><option value="classic">{LK.flowClassic[L]}</option>
+              <option value="linear">{LK.flowLinear[L]}</option><option value="smart">{LK.flowSmart[L]}</option><option value="section">{LK.flowSection[L]}</option><option value="classic">{LK.flowClassic[L]}</option>
             </select>
           </label>
         </div>

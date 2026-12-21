@@ -62,7 +62,10 @@ Deno.serve(async (req) => {
   if (cfg.on === false) return json({ ok: false, error: "off" });
   const since = new Date(Date.now() - 86_400_000).toISOString();
   const { count } = await db.from("app_deep_readings").select("id", { count: "exact", head: true }).eq("user_id", uid).gte("created_at", since);
-  if ((count ?? 0) >= PER_DAY) return json({ ok: false, error: "limit" });
+  // The staff have no daily limit (Admin › AI › «Staff without limits», on by default).
+  const { data: prof } = await db.from("profiles").select("role").eq("id", uid).maybeSingle();
+  const unlimited = !!prof && (prof as { role?: string }).role !== "customer" && (cfg as { staffUnlimited?: boolean }).staffUnlimited !== false;
+  if ((count ?? 0) >= PER_DAY && !unlimited) return json({ ok: false, error: "limit" });
 
   // Pay first (on the server, with the member's own token: app_unlock reads auth.uid()).
   const key = crypto.randomUUID();

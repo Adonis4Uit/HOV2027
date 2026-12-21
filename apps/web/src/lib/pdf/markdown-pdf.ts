@@ -29,9 +29,11 @@ export type PdfOptions = {
   hero?: { banner?: Uint8Array | null; facts?: [string, string][]; cards?: { img: Uint8Array; label: string }[] };
   /** Page layout of a report (Admin › Reports › editor): banner height, card width, title size, small pictures. */
   layout?: { bannerH?: number; cardW?: number; titleSize?: number; imageMaxH?: number;
-    /** Page breaks: «smart» (default) keeps a title with its text and moves a whole section that fits on one page to a new
+    /** Page breaks: «linear» (default) lets the text run on, a title is never left alone at the bottom; «smart» keeps a title with its text and moves a whole section that fits on one page to a new
      *  page; «section» starts every «## » title on a new page; «classic» = the old flow (a title needs only a little room). */
-    flow?: "smart" | "section" | "classic" };
+    flow?: "linear" | "smart" | "section" | "classic";
+    /** Height of the picture strips (banner) in the text, in points. */
+    stripH?: number; };
   /** Under the title, on its own line in a different face (the name in «Love report · Anna»). */
   titleName?: string;
   /** Pictures of the body: «![caption](url)» lines are drawn when their bytes are here (JPEG or PNG). */
@@ -128,12 +130,19 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
   };
   const need = (h: number) => { if (y - h < M.bottom) newPage(); };
   const W = A4.w - M.x * 2;
+  /** A small picture on the right with the text running beside it, until y passes its bottom (on the same page). */
+  let float: { page: PDFPage; bottom: number; w: number } | null = null;
+  const besideFloat = (lineTop: number) => !!float && float.page === page && lineTop > float.bottom;
+  /** Below the floating picture before a block that needs the whole width. */
+  const clearFloat = () => { if (float && float.page === page && y > float.bottom) y = float.bottom - 6; float = null; };
 
   /** Wrap mixed runs into lines and draw them; returns nothing, moves y. */
   const para = (runs: Run[], o2: { size: number; lead: number; face?: Face; indent?: number; color?: ReturnType<typeof rgb>; first?: string; dry?: boolean }): number => {
     const size = o2.size;
     const x0 = M.x + (o2.indent ?? 0);
-    const maxW = W - (o2.indent ?? 0);
+    const fullW = W - (o2.indent ?? 0);
+    // Beside a floating picture the lines are shorter (predicted from where each line will be drawn).
+    const maxOf = (i: number) => (!o2.dry && besideFloat(y - i * o2.lead) ? fullW - float!.w - 16 : fullW);
     type Word = { t: string; f: Face; link?: string; space: boolean };
     const words: Word[] = [];
     for (const r of runs) {
@@ -152,7 +161,8 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
     for (const wd of words) {
       const ww = width(wd.t, wd.f, size);
       const add = (cur.length ? (cur[cur.length - 1]!.space ? sp : 0) : 0) + ww;
-      if (cur.length && w + add > maxW) { lines.push(cur); cur = []; w = 0; }
+      let maxW = maxOf(lines.length);
+      if (cur.length && w + add > maxW) { lines.push(cur); cur = []; w = 0; maxW = maxOf(lines.length); }
       if (!cur.length && ww > maxW) {
         // A very long word (an address): cut it.
         let s = wd.t;
@@ -289,7 +299,7 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
   }
 
   const blocks = o.body.replace(/\r\n/g, "\n").split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
-  const flow = o.layout?.flow ?? "smart";
+  const flow = o.layout?.flow ?? "linear";
   const ROOM = A4.h - M.top - M.bottom;
   /** About how tall a block will be once drawn (without drawing it). */
   const hOf = (b: string): number => {
@@ -303,13 +313,39 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
     if (ls.every((l) => /^[-*] /.test(l)) || ls.every((l) => /^\d+[.)] /.test(l))) return 6 + ls.reduce((a, l) => a + para(inline(l.replace(/^([-*]|\d+[.)]) /, "")), { size: 10, lead: 15, indent: 16, dry: true }), 0);
     return 7 + ls.reduce((a, l) => a + para(inline(l), { size: 10, lead: 15, dry: true }), 0);
   };
+  let pending: { im: PDFImage; cap: string } | null = null;
+  const FW = 104;
+  const placeFloat = () => {
+    if (!pending) return;
+    const { im, cap } = pending;
+    const fh = Math.min(FW * 1.5, (FW / im.width) * im.height);
+    const words = cap ? cap.split(" ") : [];
+    const out: string[] = [];
+    let ln = "";
+    for (const wd of words) { const t = ln ? `${ln} ${wd}` : wd; if (width(t, sans, 7.5) > FW && ln) { out.push(ln); ln = wd; } else ln = t; }
+    if (ln) out.push(ln);
+    const capH = Math.min(3, out.length) * 9.5;
+    if (y - (fh + capH + 18) < M.bottom) return; // not here: the next block tries again
+    if (float && float.page === page && y > float.bottom) return; // one picture at a time
+    pending = null;
+    const x = M.x + W - FW;
+    const top = y - 4;
+    cover(page, im, x, top - fh, FW, fh);
+    page.drawRectangle({ x, y: top - fh, width: FW, height: fh, borderColor: ACC, borderWidth: 0.5 });
+    let cy = top - fh - 10;
+    for (const l of out.slice(0, 3)) { draw(page, l, x + (FW - width(l, sans, 7.5)) / 2, cy, sans, 7.5, MUTED); cy -= 9.5; }
+    float = { page, bottom: cy - 2, w: FW };
+  };
   let drawn = 0;
   for (const [bi, b] of blocks.entries()) {
+    // A small picture still waiting: beside this block, if the page has room now.
+    if (pending && !/^!\[/.test(b) && b !== "---") placeFloat();
     // Before a title: never leave it alone at the bottom of a page.
     if (flow !== "classic" && (b.startsWith("## ") || b.startsWith("### "))) {
       const head = hOf(b);
       const next = blocks[bi + 1] && !blocks[bi + 1]!.startsWith("## ") ? hOf(blocks[bi + 1]!) : 0;
-      if (flow === "section" && b.startsWith("## ") && drawn > 0 && y < A4.h - M.top - 1) newPage();
+      if (flow === "section" && b.startsWith("## ") && drawn > 0 && y < A4.h - M.top - 1) { float = null; newPage(); }
+      else if (flow === "linear") need(head + Math.min(next, 15 * 3 + 7)); // the title with at least three lines of its text
       else if (b.startsWith("## ")) {
         // The whole section, up to the next «## ».
         let sec = head;
@@ -321,23 +357,43 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
     }
     drawn++;
     const lines = b.split("\n").map((l) => l.trim());
-    if (b === "---") { need(24); y -= 16; page.drawLine({ start: { x: A4.w / 2 - 24, y }, end: { x: A4.w / 2 + 24, y }, thickness: 0.8, color: ACC }); y -= 8; continue; }
+    if (b === "---") { clearFloat(); need(24); y -= 16; page.drawLine({ start: { x: A4.w / 2 - 24, y }, end: { x: A4.w / 2 + 24, y }, thickness: 0.8, color: ACC }); y -= 8; continue; }
     if (/^!\[/.test(b)) {
       // A picture of the body, when its bytes were given; otherwise it is left out.
       const m = /^!\[([^\]]*)\]\(([^)\s]+)\)/.exec(b);
       const bytes = m ? o.images?.[m[2]!] : undefined;
       const im = bytes ? await embed(bytes) : null;
       if (im && m) {
-        const small = m[2]!.endsWith("#small");
-        const iw = Math.min(W, im.width);
-        const ih = (iw / im.width) * im.height;
-        const h = Math.min(ih, small ? 92 : Math.max(120, Math.min(420, o.layout?.imageMaxH ?? 300)));
-        const w2 = (h / ih) * iw;
-        need(h + (m[1] ? 22 : 10));
-        y -= h + 4;
-        page.drawImage(im, { x: M.x + (W - w2) / 2, y, width: w2, height: h });
-        if (m[1]) { y -= 12; draw(page, m[1], M.x + (W - width(m[1], sans, 8)) / 2, y, sans, 8, MUTED); }
-        y -= 10;
+        const cap = m[1] ? (m[1].length > 60 ? m[1].slice(0, 58) + "…" : m[1]) : "";
+        if (m[2]!.endsWith("#small")) {
+          // Small picture: on the right, the text runs beside it (like on the site). When it does not fit in what is left
+          // of the page, the text goes on and the picture waits for the next block that has room.
+          pending = { im, cap };
+          placeFloat();
+          continue;
+        }
+        clearFloat();
+        if (m[2] === "chart:mid") {
+          // The chart: whole, centred.
+          const iw = Math.min(W, im.width);
+          const ih = (iw / im.width) * im.height;
+          const h = Math.min(ih, Math.max(120, Math.min(420, o.layout?.imageMaxH ?? 300)));
+          const w2 = (h / ih) * iw;
+          need(h + (cap ? 22 : 10));
+          y -= h + 4;
+          page.drawImage(im, { x: M.x + (W - w2) / 2, y, width: w2, height: h });
+          if (cap) { y -= 12; draw(page, cap, M.x + (W - width(cap, sans, 8)) / 2, y, sans, 8, MUTED); }
+          y -= 10;
+        } else {
+          // Any other picture: a banner strip across the text width, cut to fit, caption under it.
+          const h = Math.max(70, Math.min(200, o.layout?.stripH ?? 120));
+          need(h + (cap ? 30 : 18));
+          y -= 6;
+          cover(page, im, M.x, y - h, W, h);
+          y -= h;
+          if (cap) { y -= 11; draw(page, cap, M.x + (W - width(cap, sans, 7.5)) / 2, y, sans, 7.5, MUTED); }
+          y -= 12;
+        }
       }
       continue;
     }
@@ -363,11 +419,12 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
     y -= 7;
   }
 
+  clearFloat();
   if (o.closing) {
-    // The closing band sits at the bottom of the last page, just above the footer line; a new page only if it does not fit.
+    // The closing band follows the text (no empty space before it); a new page only if it does not fit.
     const H = 84;
-    if (y - (H + 34) < M.bottom) newPage();
-    const top = M.bottom + H + 4;
+    if (y - (H + 40) < M.bottom) newPage();
+    const top = y - 30;
     strip(page, top + 14);
     const bn = o.closing.banner ? await embed(o.closing.banner) : null;
     if (bn) {

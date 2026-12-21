@@ -22,6 +22,18 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "staff-unlimited", date: "2026-12-21", area: "admin", admin: "/admin/ai",
+    title: l("Zespół bez limitów", "Staff without limits", "Staff senza limiti"),
+    what: l("Administrator i zespół mogą robić raporty, odczyty, skany i odpowiedzi AI bez dziennego limitu (do testów). Limity zostają dla klientów. Przełącznik domyślnie włączony.", "Admin and staff can make reports, readings, scans and AI answers with no daily limit (for testing). Limits stay for the clients. The switch is on by default.", "Amministratore e staff possono fare report, letture, scansioni e risposte IA senza limite giornaliero (per i test). I limiti restano per i clienti. L'interruttore è acceso di default."),
+    where: l("Admin › AI › Przełączniki › «Zespół bez limitów».", "Admin › AI › Switches › «Staff without limits».", "Admin › IA › Interruttori › «Staff senza limiti».") },
+  { id: "report-pdf-flow", date: "2026-12-21", area: "astro", admin: "/admin/reports?tab=look",
+    title: l("PDF raportu: ciągły tekst, obrazy z boku", "Report PDF: continuous text, pictures at the side", "PDF del report: testo continuo, immagini a lato"),
+    what: l("Bez pustych miejsc: tekst płynie dalej, tytuł nigdy sam na dole strony, małe obrazy z boku z tekstem obok (jak na stronie), duże jako pasy na całą szerokość, zakończenie zaraz po tekście. Wysokość pasów w Wygląd.", "No empty spaces: the text runs on, a title never alone at the bottom of a page, small pictures at the side with the text beside them (like on the site), big ones as full-width strips, the closing band right after the text. Strip height in Look.", "Niente spazi vuoti: il testo scorre, un titolo mai da solo in fondo alla pagina, immagini piccole a lato con il testo accanto (come sul sito), grandi a striscia su tutta la larghezza, la chiusura subito dopo il testo. Altezza delle strisce in Aspetto."),
+    where: l("Każdy raport › Pobierz PDF. Ustawienia: Raporty HOV › Wygląd › PDF.", "Any report › Download PDF. Settings: HOV reports › Look › PDF.", "Ogni report › Scarica PDF. Impostazioni: Report HOV › Aspetto › PDF.") },
+  { id: "scanner-gallery", date: "2026-12-21", area: "site", page: "/scanner",
+    title: l("Skanery: aparat i galeria", "Scanners: camera and gallery", "Scanner: fotocamera e galleria"),
+    what: l("Skaner ubrań (Extra) i skaner ubrania w aplikacji mają dwa przyciski: aparat oraz «Z galerii» (zdjęcie z telefonu lub pliku).", "The garment scanner (Extra) and the garment scan in the app have two buttons: the camera and «From the gallery» (a photo from the phone or a file).", "Lo scanner dei capi (Extra) e quello del capo nell'app hanno due pulsanti: la fotocamera e «Dalla galleria» (una foto del telefono o un file)."),
+    where: l("Extra › Skaner szafy; Aplikacja › Skaner › Ubranie.", "Extra › Wardrobe scanner; App › Scanner › Garment.", "Extra › Scanner del guardaroba; App › Scanner › Capo.") },
   { id: "report-look-preview", date: "2026-12-21", area: "admin", admin: "/admin/reports?tab=look",
     title: l("Wygląd raportów: podgląd", "Look of the reports: preview", "Aspetto dei report: anteprima"),
     what: l("W zakładce Wygląd wybierasz gotowy raport i otwierasz go na stronie lub w aplikacji, z zapisanym wyglądem.", "In the Look tab you pick a finished report and open it on the site or in the app, with the saved look.", "Nella scheda Aspetto scegli un report pronto e lo apri sul sito o nell'app, con l'aspetto salvato."),

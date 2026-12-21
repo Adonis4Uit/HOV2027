@@ -14,6 +14,8 @@ export type AiSettings = {
   adminSite: boolean;
   /** AI inside the admin of the HOV APP. */
   adminApp: boolean;
+  /** Staff (admin, editors) have no daily limits: reports, readings, scanners, «explain it simply» (default on). */
+  staffUnlimited: boolean;
   /** Models tried in order for each task, written "provider:model". */
   models: Record<AiTask, string[]>;
   /** House style added to every brief (tone, words to use or avoid…). */
@@ -92,6 +94,7 @@ export const AI_DEFAULT: AiSettings = {
   on: true,
   adminSite: true,
   adminApp: true,
+  staffUnlimited: true,
   models: {
     agent: ["ovh:DeepSeek-V4.1-Flash-1017", "gemini:gemini-flash-latest", "pollinations:deepseek/deepseek-v4.1-flash-1017", "nano:deepseek/deepseek-v4.1-flash", "arliai:Qwen3.8-27B", "ovh:Meta-Llama-3_3-70B-Instruct"],
     write: ["gemini:gemini-flash-latest", "ovh:DeepSeek-V4.1-Flash-1017", "pollinations:mistralai/mistral-large-4", "arliai:Qwen3.8-27B", "nano:google/gemma-4-31b-it"],
@@ -160,6 +163,7 @@ export function normalizeAi(v: unknown): AiSettings {
     on: typeof o.on === "boolean" ? o.on : true,
     adminSite: o.adminSite !== false,
     adminApp: o.adminApp !== false,
+    staffUnlimited: o.staffUnlimited !== false,
     models,
     persona: typeof o.persona === "string" ? o.persona.slice(0, 1500) : "",
     temperature: num(o.temperature, 0, 1.5, AI_DEFAULT.temperature),

@@ -458,7 +458,7 @@ Deno.serve(async (req) => {
     if (part.length < 40 || !norm(o.body).includes(norm(part).slice(0, 300))) return json({ ok: false, error: "part" });
     const since = new Date(Date.now() - 86400_000).toISOString();
     const { count } = await db.from("gen_events").select("id", { count: "exact", head: true }).eq("order_id", o.id).eq("step", "explain").gte("at", since);
-    if ((count ?? 0) >= 14 && !staff) return json({ ok: false, error: "limit" });
+    if ((count ?? 0) >= 14 && !(staff && (ai as { staffUnlimited?: boolean }).staffUnlimited !== false)) return json({ ok: false, error: "limit" });
     // The switch and the model of «Explain it simply» (Admin › Reports › Look): empty model = like the report.
     if (gen.look?.explain === false) return json({ ok: false, error: "off" });
     const lang = (["pl", "en", "it"].includes(o.lang) ? o.lang : "pl") as GenLang;

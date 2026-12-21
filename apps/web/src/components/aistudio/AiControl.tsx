@@ -23,7 +23,7 @@ const T = {
   en: {
     pv: "Active services", pvLead: "A service you don't pay any more (subscription ended, no credits) can be switched off: its models are skipped everywhere (chat, images, scanners, lab) and the next model of the list answers. Free services keep working. Switch it on again when you renew.", pvFree: "Only free services", pvAll: "Switch all on", kind: { nokey: "Free, no key", free: "Free", sub: "Subscription", paid: "Pay per use", trial: "Trial credits" } as Record<string, string>, nokey: "no key yet", keys: "keys", subOff: "Its subscription is marked as not active in Costs: switch the service off?", off1: "Switch off", onS: "On", offS: "Off", load: "Loading…",
     sw: "AI switches", swLead: "Every switch works at once, for everyone. With «AI total» off nothing uses AI, not even the dashboards (you can always switch it on again here).",
-    all: "AI total", allH: "All AI: site, app, both admin panels", site: "AI in the site admin", siteH: "Admin, AI Venus Mini, AI Venus Studio", app: "AI in the app admin", appH: "Admin of the HOV APP", feat: "AI features in the app", featH: "Scanners of the HOV APP for members", pub: "AI on the public site", pubH: "Tools on houseofvenus.pl (off by default)", venus: "Venus + AI", venusH: "The AI knows House of Venus (off = Pure AI everywhere)",
+    staffU: "Staff without limits", staffUH: "Admin and staff: unlimited reports, readings, scanners and AI answers (limits stay for everyone else)", all: "AI total", allH: "All AI: site, app, both admin panels", site: "AI in the site admin", siteH: "Admin, AI Venus Mini, AI Venus Studio", app: "AI in the app admin", appH: "Admin of the HOV APP", feat: "AI features in the app", featH: "Scanners of the HOV APP for members", pub: "AI on the public site", pubH: "Tools on houseofvenus.pl (off by default)", venus: "Venus + AI", venusH: "The AI knows House of Venus (off = Pure AI everywhere)",
     allOn: "Switch all on", allOff: "Switch all off", def: "Default", saved: "Saved", err: "Not saved",
     br: "Venus + AI or Pure AI", brLead: "Venus + AI answers as part of House of Venus: it knows the house, its shop, astrology, app and tone, and in the chat it reads live data. Pure AI is a plain AI, not linked to the house. Choose the mode for every place.",
     toggle: "The team can switch mode by hand in the chat", know: "What the AI knows about House of Venus", knowH: "Written in English (works best with every model). Keep it short and true: it goes before every answer in Venus + AI mode.", knowDef: "Default text", save: "Save",
@@ -34,7 +34,7 @@ const T = {
   it: {
     pv: "Servizi attivi", pvLead: "Un servizio che non paghi più (abbonamento finito, crediti esauriti) si può spegnere: i suoi modelli vengono saltati ovunque (chat, immagini, scanner, laboratorio) e risponde il modello successivo della lista. I servizi gratuiti continuano a funzionare. Riaccendilo quando rinnovi.", pvFree: "Solo servizi gratuiti", pvAll: "Accendi tutti", kind: { nokey: "Gratis, senza chiave", free: "Gratis", sub: "Abbonamento", paid: "A consumo", trial: "Crediti di prova" } as Record<string, string>, nokey: "manca la chiave", keys: "chiavi", subOff: "Il suo abbonamento è segnato come non attivo in Costi: spegnere il servizio?", off1: "Spegni", onS: "Acceso", offS: "Spento", load: "Carico…",
     sw: "Interruttori dell'IA", swLead: "Ogni interruttore vale subito, per tutti. Con «IA totale» spenta niente usa l'IA, nemmeno le dashboard (puoi sempre riaccenderla da qui).",
-    all: "IA totale", allH: "Tutta l'IA: sito, app, i due pannelli admin", site: "IA nell'admin del sito", siteH: "Admin, AI Venus Mini, AI Venus Studio", app: "IA nell'admin dell'app", appH: "Admin della HOV APP", feat: "Funzioni IA nell'app", featH: "Scanner della HOV APP per i membri", pub: "IA sul sito pubblico", pubH: "Strumenti su houseofvenus.pl (spenta di base)", venus: "Venus + IA", venusH: "L'IA conosce House of Venus (spenta = IA pura ovunque)",
+    staffU: "Staff senza limiti", staffUH: "Amministratore e staff: report, letture, scanner e risposte IA infiniti (i limiti restano per tutti gli altri)", all: "IA totale", allH: "Tutta l'IA: sito, app, i due pannelli admin", site: "IA nell'admin del sito", siteH: "Admin, AI Venus Mini, AI Venus Studio", app: "IA nell'admin dell'app", appH: "Admin della HOV APP", feat: "Funzioni IA nell'app", featH: "Scanner della HOV APP per i membri", pub: "IA sul sito pubblico", pubH: "Strumenti su houseofvenus.pl (spenta di base)", venus: "Venus + IA", venusH: "L'IA conosce House of Venus (spenta = IA pura ovunque)",
     allOn: "Accendi tutto", allOff: "Spegni tutto", def: "Predefiniti", saved: "Salvato", err: "Non salvato",
     br: "Venus + IA o IA pura", brLead: "Venus + IA risponde come parte di House of Venus: conosce la casa, il negozio, l'astrologia, l'app e il tono, e nella chat legge i dati dal vivo. IA pura è un'IA semplice, scollegata dalla casa. Scegli la modalità per ogni parte.",
     toggle: "Il team può cambiare modalità a mano nella chat", know: "Cosa sa l'IA di House of Venus", knowH: "Scritto in inglese (funziona meglio con tutti i modelli). Breve e vero: va prima di ogni risposta in modalità Venus + IA.", knowDef: "Testo predefinito", save: "Salva",
@@ -45,7 +45,7 @@ const T = {
   pl: {
     pv: "Aktywne usługi", pvLead: "Usługę, za którą już nie płacisz (koniec subskrypcji, brak kredytów), można wyłączyć: jej modele są pomijane wszędzie (czat, obrazy, skanery, laboratorium) i odpowiada następny model z listy. Darmowe usługi działają dalej. Włącz ją ponownie po odnowieniu.", pvFree: "Tylko darmowe usługi", pvAll: "Włącz wszystkie", kind: { nokey: "Darmowe, bez klucza", free: "Darmowe", sub: "Subskrypcja", paid: "Płatne za użycie", trial: "Kredyty próbne" } as Record<string, string>, nokey: "brak klucza", keys: "klucze", subOff: "Jego subskrypcja jest oznaczona jako nieaktywna w Kosztach: wyłączyć usługę?", off1: "Wyłącz", onS: "Włączone", offS: "Wyłączone", load: "Ładuję…",
     sw: "Przełączniki AI", swLead: "Każdy przełącznik działa od razu, dla wszystkich. Gdy «AI całkowicie» jest wyłączone, nic nie używa AI, nawet panele (zawsze możesz je tu włączyć).",
-    all: "AI całkowicie", allH: "Całe AI: strona, aplikacja, oba panele admina", site: "AI w panelu strony", siteH: "Admin, AI Venus Mini, AI Venus Studio", app: "AI w panelu aplikacji", appH: "Admin HOV APP", feat: "Funkcje AI w aplikacji", featH: "Skanery HOV APP dla członków", pub: "AI na stronie publicznej", pubH: "Narzędzia na houseofvenus.pl (domyślnie wyłączone)", venus: "Venus + AI", venusH: "AI zna House of Venus (wyłączone = czyste AI wszędzie)",
+    staffU: "Zespół bez limitów", staffUH: "Administrator i zespół: raporty, odczyty, skanery i odpowiedzi AI bez limitu (limity zostają dla wszystkich innych)", all: "AI całkowicie", allH: "Całe AI: strona, aplikacja, oba panele admina", site: "AI w panelu strony", siteH: "Admin, AI Venus Mini, AI Venus Studio", app: "AI w panelu aplikacji", appH: "Admin HOV APP", feat: "Funkcje AI w aplikacji", featH: "Skanery HOV APP dla członków", pub: "AI na stronie publicznej", pubH: "Narzędzia na houseofvenus.pl (domyślnie wyłączone)", venus: "Venus + AI", venusH: "AI zna House of Venus (wyłączone = czyste AI wszędzie)",
     allOn: "Włącz wszystko", allOff: "Wyłącz wszystko", def: "Domyślne", saved: "Zapisano", err: "Nie zapisano",
     br: "Venus + AI czy czyste AI", brLead: "Venus + AI odpowiada jako część House of Venus: zna dom, sklep, astrologię, aplikację i ton, a w czacie czyta dane na żywo. Czyste AI to zwykłe AI, niepowiązane z domem. Wybierz tryb dla każdego miejsca.",
     toggle: "Zespół może zmieniać tryb ręcznie w czacie", know: "Co AI wie o House of Venus", knowH: "Po angielsku (działa najlepiej z każdym modelem). Krótko i prawdziwie: trafia przed każdą odpowiedź w trybie Venus + AI.", knowDef: "Tekst domyślny", save: "Zapisz",
@@ -91,14 +91,14 @@ function Switch({ on, label, help, onChange, big }: { on: boolean; label: string
 export function AiSwitches({ ai, vision }: { ai: AiSettings; vision: VisionSettings }) {
   const t = useT();
   const router = useRouter();
-  const [a, setA] = useState({ on: ai.on, adminSite: ai.adminSite, adminApp: ai.adminApp, brain: ai.brain.on });
+  const [a, setA] = useState({ on: ai.on, adminSite: ai.adminSite, adminApp: ai.adminApp, brain: ai.brain.on, staffUnlimited: ai.staffUnlimited });
   const [v, setV] = useState({ on: vision.on, site: vision.site });
   const [msg, setMsg] = useState("");
   const put = async (na: typeof a, nv: typeof v) => {
     setA(na);
     setV(nv);
     const cur = normalizeAi(await fresh<unknown>("ai", ai));
-    const r1 = await setSetting("ai", { ...cur, on: na.on, adminSite: na.adminSite, adminApp: na.adminApp, brain: { ...cur.brain, on: na.brain } });
+    const r1 = await setSetting("ai", { ...cur, on: na.on, adminSite: na.adminSite, adminApp: na.adminApp, staffUnlimited: na.staffUnlimited, brain: { ...cur.brain, on: na.brain } });
     const vc = await fresh<Record<string, unknown>>("vision", vision as unknown as Record<string, unknown>);
     const r2 = nv.on !== v.on || nv.site !== v.site ? await setSetting("vision", { ...vc, on: nv.on, site: nv.site }) : { ok: true };
     setMsg(r1.ok && r2.ok ? t.saved : t.err);
@@ -121,11 +121,12 @@ export function AiSwitches({ ai, vision }: { ai: AiSettings; vision: VisionSetti
         <Switch on={v.on} label={t.feat} help={t.featH} onChange={(x) => void put(a, { ...v, on: x })} />
         <Switch on={v.site} label={t.pub} help={t.pubH} onChange={(x) => void put(a, { ...v, site: x })} />
         <Switch big on={a.brain} label={t.venus} help={t.venusH} onChange={(x) => void put({ ...a, brain: x }, v)} />
+        <Switch big on={a.staffUnlimited} label={t.staffU} help={t.staffUH} onChange={(x) => void put({ ...a, staffUnlimited: x }, v)} />
       </div>
       <div className="mt-3 flex flex-wrap gap-2 text-xs">
-        <button type="button" onClick={() => void put({ on: true, adminSite: true, adminApp: true, brain: true }, { on: true, site: v.site })} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">{t.allOn}</button>
+        <button type="button" onClick={() => void put({ on: true, adminSite: true, adminApp: true, brain: true, staffUnlimited: true }, { on: true, site: v.site })} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">{t.allOn}</button>
         <button type="button" onClick={() => void put({ ...a, on: false }, { on: false, site: false })} className="h-9 rounded-full border border-red-500/40 px-3 text-red-600 dark:text-red-300">{t.allOff}</button>
-        <button type="button" onClick={() => void put({ on: true, adminSite: true, adminApp: true, brain: true }, { on: true, site: false })} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">↺ {t.def}</button>
+        <button type="button" onClick={() => void put({ on: true, adminSite: true, adminApp: true, brain: true, staffUnlimited: true }, { on: true, site: false })} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15">↺ {t.def}</button>
       </div>
     </section>
   );
