@@ -15,7 +15,7 @@
 - R36. (15:17) Scritta dell'intestazione illeggibile sopra l'immagine: lo screenshot era della versione vecchia; da riprovare.
 - R37. (15:19) Extra «Con immagini»: testo illeggibile sopra l'immagine. **Fatto 15:30** (velo + punto di partenza dell'immagine, nell'admin).
 - R38. (15:23) PDF del report: niente spazi bianchi, immagini a lato, strisce banner. **Fatto 15:50** (da provare).
-- R39. (15:24) Admin/staff senza limiti (report, letture, IA), attivo di default e spegnibile. **Fatto 15:50** in IA; per i report serve la modifica al database (in attesa del sì).
+- R39. (15:24) Admin/staff senza limiti (report, letture, IA), attivo di default e spegnibile. **Fatto 15:50** in IA; anche per i report (modifica al database applicata 15:32).
 - R34b. (15:26) Il pallino grigio non spariva davvero: corretto il motivo vero (animazione). Da riprovare.
 - R31. Intestazione del report con immagine. **Fatto 15:12** (Aspetto › Intestazione: immagine).
 

@@ -2318,4 +2318,4 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   mouse StripArrows); `atEnd` goes down through a single wrapper (nav > ul > li) to the last item.
 - 15:24 owner: admin/staff without limits (default on, switch in admin). `ai.staffUnlimited` (lib/ai-settings.ts, switch in
   `AiControl.tsx` AiSwitches); hov-vision (limits skipped for staff unless off), hov-deep (PER_DAY), hov-gen explain (14/day).
-  Reports' perDay is in the RPC gen_order → migration `supabase/sql/2026-12-21_staff_unlimited.sql` WAITING for the owner's yes.
+  Reports' perDay is in the RPC gen_order → migration `supabase/sql/2026-12-21_staff_unlimited.sql` APPLIED 15:32 (owner said yes).
