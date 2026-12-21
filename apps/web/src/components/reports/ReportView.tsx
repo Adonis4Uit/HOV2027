@@ -17,6 +17,7 @@ import { svgJpeg } from "@/lib/report-chart";
 import { ReportChart, ReportClosing, ReportHero } from "./ReportHero";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { Link } from "@/i18n/navigation";
+import { Logo } from "@/components/brand/Logo";
 
 /** Where the middle picture goes: before the title in the middle of the report (or the middle paragraph). */
 export function middleIndex(blocks: string[]): number {
@@ -177,14 +178,20 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
   const name = String(o.gift?.to || "");
   return (
     <article className="space-y-6">
-      <header className={cn("relative isolate overflow-hidden rounded-2xl p-6 sm:p-8", pic && "pt-40 sm:pt-8 [&>*:not([aria-hidden])]:sm:max-w-[52%]", app ? "border border-[color:var(--app-gold)]/35 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.4),rgb(var(--app-deep)/.8))]" : "border border-hairline bg-[linear-gradient(160deg,#fbf6ee,#f3e8f3)] dark:bg-[linear-gradient(160deg,#1c1424,#120d1a)]")}>
-        {/* Admin › Reports › Look › «image»: the colour fades into the report's own picture on the right. */}
-        {/* Admin › Reports › Look › «image»: the report's own picture fades in (right on computers, a band on top on
-            phones), never under the text. */}
+      <header className={cn("relative isolate overflow-hidden rounded-2xl p-6 sm:p-8", app ? "border border-[color:var(--app-gold)]/35 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.4),rgb(var(--app-deep)/.8))]" : "border border-hairline bg-[linear-gradient(160deg,#fbf6ee,#f3e8f3)] dark:bg-[linear-gradient(160deg,#1c1424,#120d1a)]")}>
+        {/* Admin › Reports › Look › «image»: the report's own picture behind the whole header, lightened (only a hint of
+            it shows, % in the Look tab), with a veil in the header colour so the text always reads, and the House of
+            Venus logo on top in the middle. */}
         {pic && (
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-44 sm:inset-y-0 sm:left-auto sm:h-full sm:w-[56%]">
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={pic} alt="" className="h-full w-full object-cover [mask-image:linear-gradient(to_bottom,#000_40%,transparent)] sm:[mask-image:linear-gradient(to_right,transparent,#000_55%)]" />
+            <img src={pic} alt="" className="h-full w-full object-cover" style={{ opacity: (look?.headerPic ?? 22) / 100 }} />
+            <div className="absolute inset-0" style={{ background: app ? "linear-gradient(180deg, rgb(var(--app-deep) / .15), rgb(var(--app-deep) / .55))" : "linear-gradient(180deg, rgba(251,246,238,.15), rgba(251,246,238,.6))" }} />
+          </div>
+        )}
+        {pic && look?.headerLogo !== false && (
+          <div className={cn("mb-5 flex justify-center", app ? "text-[#E6CB91]" : "text-ink")}>
+            <Logo className="h-9 w-auto sm:h-11" />
           </div>
         )}
         <p className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase">{kicker} · #{o.number}{o.is_test ? ` · ${t("test")}` : ""}</p>

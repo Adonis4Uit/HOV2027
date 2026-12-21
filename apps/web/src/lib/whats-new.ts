@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "report-header-veil", date: "2026-12-21", area: "astro", admin: "/admin/reports?tab=look",
+    title: l("Nagłówek raportu z obrazem: zawsze czytelny", "Report header with picture: always readable", "Intestazione del report con immagine: sempre leggibile"),
+    what: l("Obraz raportu jest rozjaśniony w całym tle (ile go widać ustawiasz w %), na górze na środku logo House of Venus, pod nim tytuł i imię czytelne. Każdy z 10 nowych raportów ma własną ikonę.", "The report picture is lightened across the whole background (you set how much shows, in %), the House of Venus logo on top in the middle, the title and name readable under it. Each of the 10 new reports has its own icon.", "L'immagine del report è schiarita su tutto lo sfondo (quanto si vede lo scegli in %), in alto al centro il logo House of Venus, sotto titolo e nome leggibili. Ognuno dei 10 report nuovi ha la sua icona."),
+    where: l("Raporty HOV › Wygląd › Nagłówek: obraz (procent, logo tak/nie).", "HOV reports › Look › Header: picture (percentage, logo yes/no).", "Report HOV › Aspetto › Intestazione: immagine (percentuale, logo sì/no).") },
   { id: "staff-unlimited", date: "2026-12-21", area: "admin", admin: "/admin/ai",
     title: l("Zespół bez limitów", "Staff without limits", "Staff senza limiti"),
     what: l("Administrator i zespół mogą robić raporty, odczyty, skany i odpowiedzi AI bez dziennego limitu (do testów). Limity zostają dla klientów. Przełącznik domyślnie włączony.", "Admin and staff can make reports, readings, scans and AI answers with no daily limit (for testing). Limits stay for the clients. The switch is on by default.", "Amministratore e staff possono fare report, letture, scansioni e risposte IA senza limite giornaliero (per i test). I limiti restano per i clienti. L'interruttore è acceso di default."),

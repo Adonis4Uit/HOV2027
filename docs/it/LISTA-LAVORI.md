@@ -8,7 +8,8 @@
 - Adonis non ha tempo di provare adesso: andare avanti con tutto (finire quello aperto, idee 3D e non 3D, creare immagini e icone).
 - Crediti Higgsfield alle 18:45: **298,63** (piano Plus). **Nota di Adonis:** quando i crediti staranno per finire farà un nuovo
   abbonamento / account e lo collegherà a tutti gli account di Claude. Non vuol dire consumarli adesso: sempre modelli economici.
-- Icone dei 10 report nuovi: in corso (nano_banana_2, 15 crediti).
+- Icone dei 10 report nuovi: **fatte 18:52** (nano_banana_2, 15 crediti), collegate ai report.
+- (18:45) Intestazione del report con immagine ancora illeggibile: **rifatta 19:00** (immagine schiarita su tutto lo sfondo, logo in alto al centro, % e logo nell'admin).
 
 ### Richieste del 21/12 ore 15:03 (sessione 37)
 - R32. I report nuovi davano «Something went wrong: product» (Reset del guardaroba, La tua Luna). **Fatto 15:08**: i 10 report nuovi

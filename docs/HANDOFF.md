@@ -2330,3 +2330,7 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   self_love 37d2c18d, wardrobe_reset 7858c9d7, family 2d436a39 → import to media/reports/<key>.webp via hov-import.
 - 18:52 icons imported (response 2509, 10/10, 480 px JPEG) to Storage `media/gen/reports/<key>.jpg`; saved
   `ai_gen.products.<key>.icon` set by SQL only where the borrowed icon was still there; `gen-defaults.json` updated too.
+- 18:45 owner (screenshot #14 venus_question, 18:44): header text still unreadable over the picture (the band layout did
+  not hold: `cn` is a plain join, the pt-40 did not win). New design, with inline styles: picture behind the whole header at
+  `look.headerPic` % opacity (default 22, 5–60) + a veil in the header colour, House of Venus `Logo` on top in the middle
+  (`look.headerLogo`, default on); both in Admin › Reports › Look. Files: lib/gen.ts, ReportView.tsx, GenManager.tsx.

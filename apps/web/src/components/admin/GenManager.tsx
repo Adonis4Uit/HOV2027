@@ -415,8 +415,10 @@ const LK = {
   prevApp: { pl: "Otwórz w aplikacji", en: "Open in the app", it: "Apri nell'app" },
   prevNone: { pl: "Brak gotowego raportu: napisz jeden w zakładce Test.", en: "No finished report yet: write one in the Test tab.", it: "Nessun report pronto: scrivine uno nella scheda Prova." },
   header: { pl: "Nagłówek raportu", en: "Report header", it: "Intestazione del report" },
+  headerPic: { pl: "Ile widać obrazu w nagłówku (%)", en: "How much of the picture shows in the header (%)", it: "Quanto si vede l'immagine nell'intestazione (%)" },
+  headerLogo: { pl: "Logo House of Venus na górze nagłówka", en: "House of Venus logo at the top of the header", it: "Logo House of Venus in alto nell'intestazione" },
   plain: { pl: "Gładki (domyślny, bez obrazu)", en: "Plain (default, no picture)", it: "Semplice (predefinito, senza immagine)" },
-  image: { pl: "Kolor przechodzący w obraz raportu (z prawej)", en: "Colour fading into the report's picture (on the right)", it: "Colore che sfuma nell'immagine del report (a destra)" },
+  image: { pl: "Rozjaśniony obraz raportu w tle, logo na górze", en: "The report picture lightened in the background, logo on top", it: "Immagine del report schiarita sullo sfondo, logo in alto" },
   chart: { pl: "Duży wykres w środku (matryca, kwadrat, koło zodiaku)", en: "Big chart in the middle (matrix, square, zodiac wheel)", it: "Grafico grande al centro (matrice, quadrato, ruota dello zodiaco)" },
   inText: { pl: "Małe obrazy w tekście, dobrane do rodzaju raportu", en: "Small pictures in the text, chosen by the kind of report", it: "Piccole immagini nel testo, scelte in base al tipo di report" },
   inTextMax: { pl: "Ile obrazów w tekście (maks.)", en: "How many pictures in the text (max)", it: "Quante immagini nel testo (max)" },
@@ -469,11 +471,19 @@ function LookEditor({ look, set, onSave, pending }: { look: GenLook; set: (l: Ge
           <div className="flex flex-wrap gap-2">
             {(["plain", "image"] as const).map((h) => (
               <button key={h} type="button" onClick={() => set({ ...look, header: h })} className={cn("rounded-xl border px-3 py-2 text-left text-sm", look.header === h ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>
-                <span className={cn("mb-2 block h-10 w-48 rounded-lg", h === "plain" ? "bg-[linear-gradient(160deg,#fbf6ee,#f3e8f3)]" : "bg-[linear-gradient(90deg,#f6eee6_35%,rgba(110,35,64,.55))]")} />
+                <span className={cn("mb-2 block h-10 w-48 rounded-lg", h === "plain" ? "bg-[linear-gradient(160deg,#fbf6ee,#f3e8f3)]" : "bg-[linear-gradient(160deg,#efe4d8,#d9c3b3)]")} />
                 {LK[h][L]}
               </button>
             ))}
           </div>
+          {look.header === "image" && (
+            <div className="mt-3 grid gap-2 sm:max-w-md">
+              <label className="text-xs">{LK.headerPic[L]}
+                <NumInput type="number" className={inputClass} min={5} max={60} value={look.headerPic} onChange={(e) => set({ ...look, headerPic: Math.min(60, Math.max(5, Number(e.target.value) || 22)) })} />
+              </label>
+              <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={look.headerLogo} onChange={(e) => set({ ...look, headerLogo: e.target.checked })} />{LK.headerLogo[L]}</label>
+            </div>
+          )}
         </div>
         <div className="flex flex-col gap-2">
           <Sw on={look.chart} set={(chart) => set({ ...look, chart })} label={LK.chart[L]} />

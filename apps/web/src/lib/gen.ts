@@ -51,8 +51,11 @@ export type GenProduct = {
 };
 /** How reports look (Admin › Reports › Look): header, pictures in the text, «Explain it simply», PDF layout. */
 export type GenLook = {
-  /** «plain»: the soft gradient (default); «image»: the gradient fading into the product's picture on the right. */
+  /** «plain»: the soft gradient (default); «image»: the product's picture, lightened, behind the whole header. */
   header: "plain" | "image";
+  /** «image»: how much of the picture shows through (%, 5–60) and whether the House of Venus logo sits on top. */
+  headerPic: number;
+  headerLogo: boolean;
   /** Small pictures in the text, chosen by the kind of report (sign emblem, planet, number, cards). */
   inText: boolean;
   inTextMax: number;
@@ -64,13 +67,15 @@ export type GenLook = {
   /** flow: page breaks of the PDF — smart (titles kept with their text, default), section (every title on a new page), classic (as before). */
   pdf: { bannerH: number; cardW: number; titleSize: number; imageMaxH: number; stripH: number; flow: "linear" | "smart" | "section" | "classic" };
 };
-export const LOOK_DEFAULT: GenLook = { header: "plain", inText: true, inTextMax: 5, chart: true, explain: true, explainModel: "", pdf: { bannerH: 150, cardW: 66, titleSize: 26, imageMaxH: 300, stripH: 120, flow: "linear" } };
+export const LOOK_DEFAULT: GenLook = { header: "plain", headerPic: 22, headerLogo: true, inText: true, inTextMax: 5, chart: true, explain: true, explainModel: "", pdf: { bannerH: 150, cardW: 66, titleSize: 26, imageMaxH: 300, stripH: 120, flow: "linear" } };
 export function normalizeLook(v: unknown): GenLook {
   const o = (v && typeof v === "object" ? v : {}) as Partial<GenLook>;
   const n = (x: unknown, d: number, lo: number, hi: number) => (Number.isFinite(Number(x)) ? Math.min(hi, Math.max(lo, Math.round(Number(x)))) : d);
   const pdf = (o.pdf ?? {}) as Partial<GenLook["pdf"]>;
   return {
     header: o.header === "image" ? "image" : "plain",
+    headerPic: n(o.headerPic, 22, 5, 60),
+    headerLogo: o.headerLogo !== false,
     inText: o.inText !== false,
     inTextMax: n(o.inTextMax, 5, 0, 8),
     chart: o.chart !== false,
