@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "tarot-shuffle-3d", date: "2026-12-21", area: "astro", page: "/tarot",
+    title: l("Talia tasuje się w 3D", "The deck shuffles in 3D", "Il mazzo si mescola in 3D"),
+    what: l("W wróżbie tarota po «Potasuj» karty wzlatują, obracają się w przestrzeni i spadają z powrotem na talię, potem wybierasz palcem. Przy «ograniczonym ruchu» bez animacji.", "In the tarot reading, after «Shuffle» the cards fly up, turn in space and fall back onto the deck, then you pick with your finger. No animation with «reduced motion».", "Nella lettura dei tarocchi, dopo «Mescola» le carte volano, girano nello spazio e ricadono sul mazzo, poi scegli con il dito. Senza animazione con «movimento ridotto»."),
+    where: l("Tarot › Wróżba.", "Tarot › Reading.", "Tarocchi › Lettura.") },
   { id: "zodiac-ring", date: "2026-12-21", area: "astro", page: "/venus", toggle: { set: "feature", key: "zodiacRing" },
     title: l("Pierścień znaków ze szkła i złota", "The ring of signs in glass and gold", "L'anello dei segni in vetro e oro"),
     what: l("Na stronie Wenus 12 znaków na pierścieniu 3D: obracasz palcem, myszą, strzałkami lub klawiaturą; znak z przodu pokazuje kolory, tkaniny, rzecz-podpis i do 3 rzeczy ze sklepu.", "On the Venus page the 12 signs on a 3D ring: turn it with a finger, the mouse, the arrows or the keyboard; the sign in front shows colours, fabrics, signature piece and up to 3 pieces of the shop.", "Nella pagina Venere i 12 segni su un anello 3D: lo giri con il dito, il mouse, le frecce o la tastiera; il segno davanti mostra colori, tessuti, capo firma e fino a 3 capi del negozio."),

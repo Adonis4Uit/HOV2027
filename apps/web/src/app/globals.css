@@ -783,3 +783,13 @@ html[data-hov-sess] .hov-gate-wait { visibility: hidden; }
 @keyframes hov-digit-fall { from { opacity: 0; transform: translateY(-1.4em) translateZ(-120px) rotateX(75deg); } 70% { opacity: 1; } to { opacity: 1; transform: none; } }
 .hov-digit-fall { animation: hov-digit-fall 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.15) both; transform-origin: 50% 0; }
 @media (prefers-reduced-motion: reduce) { .hov-digit-fall { animation: none; } }
+
+/* Idea 3D n. 8: the deck shuffles in 3D (Tarot reading). Each card has its own path in --fx/--fy/--fz/--fr/--ft. */
+@keyframes hov-fly3d {
+  0% { transform: none; }
+  35% { transform: translate3d(var(--fx), var(--fy), var(--fz)) rotateY(var(--fr)) rotateZ(var(--ft)); }
+  65% { transform: translate3d(calc(var(--fx) * -0.6), calc(var(--fy) * 0.5), calc(var(--fz) * 0.4)) rotateY(calc(var(--fr) * 1.6)) rotateZ(calc(var(--ft) * -1)); }
+  100% { transform: none; }
+}
+.hov-fly3d { animation: hov-fly3d 1.15s cubic-bezier(0.45, 0.05, 0.25, 1) both; }
+@media (prefers-reduced-motion: reduce) { .hov-fly3d { animation: none; } }

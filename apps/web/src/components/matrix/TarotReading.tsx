@@ -180,12 +180,21 @@ export function TarotReading({ onOpen, signs, gate, after }: { onOpen: (a: Arcan
         <div className="relative mx-auto mt-14 min-h-[300px]">
           {(phase === "idle" || phase === "shuffling") && (
             <div className="flex flex-col items-center">
-              <div className="relative h-[210px] w-[140px]">
-                {Array.from({ length: 7 }).map((_, i) => (
+              {/* Idea 3D n. 8: on «shuffle» the cards fly up and turn in 3D, then fall back onto the deck. */}
+              <div className="relative h-[210px] w-[140px] [perspective:900px] [transform-style:preserve-3d]">
+                {Array.from({ length: 9 }).map((_, i) => (
                   <span
                     key={i}
-                    className={cn("absolute inset-0", phase === "shuffling" && "animate-[hov-riffle_0.8s_ease-in-out_2]")}
-                    style={{ transform: `translate(${(i - 3) * 1.5}px, ${-i * 1.5}px) rotate(${(i - 3) * 1.2}deg)`, animationDelay: `${i * 60}ms`, ["--dx" as string]: `${(i % 2 ? 1 : -1) * (40 + i * 6)}px` }}
+                    className={cn("absolute inset-0 [transform-style:preserve-3d]", phase === "shuffling" && "hov-fly3d")}
+                    style={{
+                      transform: `translate(${(i - 4) * 1.5}px, ${-i * 1.5}px) rotate(${(i - 4) * 1.2}deg)`,
+                      animationDelay: `${i * 55}ms`,
+                      ["--fx" as string]: `${(i % 2 ? 1 : -1) * (60 + ((i * 37) % 90))}px`,
+                      ["--fy" as string]: `${-80 - ((i * 53) % 120)}px`,
+                      ["--fz" as string]: `${60 + ((i * 29) % 140)}px`,
+                      ["--fr" as string]: `${(i % 3 - 1) * 200 + 160}deg`,
+                      ["--ft" as string]: `${(i % 2 ? -1 : 1) * (20 + i * 4)}deg`,
+                    }}
                   >
                     <CardBack src={deck?.back} />
                   </span>

@@ -2370,3 +2370,5 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - 20:10 3D idea 5 done: `components/venus/ZodiacRing.tsx` (CSS 3D carousel, radius 300, drag / arrows / keyboard, snap; front
   sign panel: palette PALETTES, Style.<sign>.fabrics/signature/archetype, up to 3 products of that Venus sign), on /venus
   after «Venus now»; feature `zodiacRing`; keys ZodiacRing.*. Checked with Playwright.
+- 20:20 3D idea 8 done: TarotReading shuffle (phase «shuffling», 1.6 s) now 9 cards with `.hov-fly3d` (globals.css, own path
+  per card in --fx/--fy/--fz/--fr/--ft, 1.15 s, reduced motion = none).
