@@ -8,6 +8,9 @@
 - Adonis non ha tempo di provare adesso: andare avanti con tutto (finire quello aperto, idee 3D e non 3D, creare immagini e icone).
 - Crediti Higgsfield alle 18:45: **298,63** (piano Plus). **Nota di Adonis:** quando i crediti staranno per finire farà un nuovo
   abbonamento / account e lo collegherà a tutti gli account di Claude. Non vuol dire consumarli adesso: sempre modelli economici.
+- (19:44) Pianeti 3D: tolti zoom e pulsanti (riattivabili in Funzioni › «Zoom dei pianeti 3D»), globo mai tagliato, si gira a
+  360°, tolta la linea di Giove. **DA FARE (prossima sessione):** pianeti molto più realistici (Venere, Luna, Giove brutti),
+  migliorare tutte le cose 3D fatte, tutte accese; poi idea 3D n. 3 (ascendente).
 - (19:34) Scritte dell'intestazione del report ancora confuse: **fatto 20:30** (riquadro dietro alle scritte, immagine che sfuma
   dall'alto, tutto regolabile in Report HOV › Aspetto: opacità, colori, logo, posizioni, predefinito).
 - (19:24) Dorso nuovo per il mazzo di Venere in stile House of Venus; quello di oggi resta come scelta. **Fatto 19:35** (3 proposte, messa la n. 1; si cambia in Oracolo › Mazzi).

@@ -31,7 +31,7 @@ sito e della dashboard esiste in polacco (predefinito), inglese e italiano.
   nohup sh -c "cd ~/tsccheck/r && git fetch -q origin tsc && git checkout -q -f FETCH_HEAD && cd apps/web &&
   ../../node_modules/.bin/tsc --noEmit -p tsconfig.json > ~/tsccheck/tscNN.log 2>&1; echo exit: \$? >> ~/tsccheck/tscNN.log" > /dev/null 2>&1 &
   dopo ~70 s `tail ~/tsccheck/tscNN.log` (ogni chiamata dura max 13 s: niente sleep lunghi). Su `main` solo con «exit: 0».
-  L'ultimo log usato è tsc95.
+  L'ultimo log usato è tsc96.
 - Migrazioni Supabase (apply_migration): mi compare una conferma da accettare. AVVISAMI PRIMA di lanciarla, dimmi cosa
   fa in parole semplici; se scade senza risposta, non rilanciarla finché non ti rispondo. SQL salvato in supabase/sql/.
 - Funzioni edge con codice nel repo (hov-gen, hov-ai, hov-deep, hov-mail…): si pubblicano come «stub» che importa il
@@ -68,6 +68,10 @@ pagina di pianeta (Funzioni › «Pianeti 3D»), n. 7 prima parte (bordo d'oro d
 Numerologia; n. 9 era già fatta (matrice 3D).
 
 5) DA FARE ADESSO (in ordine) — tutto anche nell'HOV APP con la sua grafica
+0. PRIMA DI TUTTO: i pianeti 3D (components/sky/PlanetGlobe.tsx) molto più realistici — Adonis trova Venere, Luna e Giove
+   brutti. Le superfici oggi sono disegnate nel codice: meglio mappe vere (mappe NASA di pubblico dominio o mappe
+   equirettangolari fatte con Higgsfield economico; chiedi prima ad Adonis). Poi migliorare tutte le cose 3D fatte il 21/12
+   (sistema di Venere, pentagramma, anello dei segni, guardaroba, carte, mazzo, cifre): le vuole accese e molto più belle.
 a. Adonis non ha ancora provato le correzioni del pomeriggio del 21/12: chiedigli com'è andata (pallino, PDF,
    intestazione, Extra, pianeti 3D sul telefono).
 b. Idea 3D approvata che resta: 3, cielo di nascita in 3D (SkyStage ha già la modalità «nascita»: aggiungere l'ascendente

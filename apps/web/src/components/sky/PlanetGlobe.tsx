@@ -76,10 +76,10 @@ export function paint(planet: PlanetSlug, W = 1024, H = 512) {
       if (kind === "gas") {
         // Bands across the latitude, bent by turbulence.
         // Bands of uneven width (noise along the latitude only), softly bent by a gentle turbulence.
-        const t = v * (planet === "jupiter" ? 7 : 9) + lat(v) * 1.6 + n(u * 0.6, v) * 0.55;
+        const t = v * (planet === "jupiter" ? 7 : 9) + lat(v) * 1.6 + n(u, v) * 0.55;
         const band = 0.5 + 0.5 * Math.sin(t * Math.PI);
         const belt = Math.max(0, band - 0.72) / 0.28;
-        col = mix(mix(c0, c1, band), c2, Math.min(0.8, belt * 0.9 + Math.max(0, n2(u * 1.5, v * 2) - 0.62)));
+        col = mix(mix(c0, c1, band), c2, Math.min(0.8, belt * 0.9 + Math.max(0, n2(u * 2, v * 2) - 0.62)));
       } else if (kind === "venus") {
         const t = v * 7 + n(u, v) * 3.2 + Math.sin(u * Math.PI * 4) * 0.25;
         col = mix(c0, c1, 0.5 + 0.5 * Math.sin(t * Math.PI));
@@ -104,15 +104,17 @@ export function paint(planet: PlanetSlug, W = 1024, H = 512) {
     for (let k = 0; k < count; k++) {
       const x = r() * W, y = H * (0.1 + r() * 0.8), rad = (2 + Math.pow(r(), 4) * (planet === "moon" ? 26 : 20)) * (W / 1024);
       ctx.beginPath(); ctx.ellipse(x, y, rad, rad * 0.9, 0, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.fill();
-      ctx.lineWidth = Math.max(1, rad * 0.18); ctx.strokeStyle = "rgba(255,255,255,.16)"; ctx.stroke();
+      const cg = ctx.createRadialGradient(x - rad * 0.2, y - rad * 0.2, rad * 0.1, x, y, rad);
+      cg.addColorStop(0, "rgba(0,0,0,.22)"); cg.addColorStop(0.85, "rgba(0,0,0,.10)"); cg.addColorStop(1, "rgba(255,255,255,.14)");
+      ctx.fillStyle = cg; ctx.fill();
     }
     if (planet === "moon") {
       // The dark «seas».
       for (let k = 0; k < 9; k++) {
         const x = r() * W, y = H * (0.25 + r() * 0.5), rad = (30 + r() * 70) * (W / 1024);
-        ctx.beginPath(); ctx.ellipse(x, y, rad * 1.4, rad, r() * 3, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(40,40,52,.22)"; ctx.fill();
+        const sg = ctx.createRadialGradient(x, y, 0, x, y, rad * 1.3);
+        sg.addColorStop(0, "rgba(60,60,72,.30)"); sg.addColorStop(1, "rgba(60,60,72,0)");
+        ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(x, y, rad * 1.3, 0, Math.PI * 2); ctx.fill();
       }
     }
   }
@@ -145,9 +147,10 @@ function clouds(W = 1024, H = 512) {
 }
 
 // --- the scene --------------------------------------------------------------------------------------------------
-export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, className }: Props) {
+export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, className, zoomable = false }: Props & { zoomable?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
-  const zoomRef = useRef(3.2);
+  // Far enough that the whole globe always shows (radius 1, field 32°: never closer than 3.9).
+  const zoomRef = useRef(4.4);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -165,7 +168,7 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
       renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       el.appendChild(renderer.domElement);
-      renderer.domElement.style.touchAction = "pan-y";
+      renderer.domElement.style.touchAction = "none"; // the finger turns the globe in every direction
       renderer.domElement.className = "block h-full w-full";
 
       const scene = new THREE.Scene();
@@ -206,7 +209,7 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
         const ring = new THREE.Mesh(rg, new THREE.MeshStandardMaterial({ map: rt, transparent: true, side: THREE.DoubleSide, roughness: 1, depthWrite: false }));
         ring.rotation.x = Math.PI / 2;
         spin.add(ring);
-        zoomRef.current = 5.2;
+        zoomRef.current = 6.8;
         camera.position.z = zoomRef.current;
       }
 
@@ -227,7 +230,7 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
         const light = new THREE.DirectionalLight(0xfff4e0, 2.6);
         light.position.set(Math.sin(a) * (east ? 1 : -1) * 5, 0.6, Math.cos(a) * 5);
         scene.add(light);
-        scene.add(new THREE.AmbientLight(new THREE.Color(colours[2]), 0.12));
+        scene.add(new THREE.AmbientLight(new THREE.Color(colours[1]), 0.28));
       }
 
       const fit = () => {
@@ -250,10 +253,11 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
         lx = e.clientX; ly = e.clientY;
         ball.rotation.y += dx * 0.008;
         vel = reduce ? 0 : Math.max(-0.05, Math.min(0.05, dx * 0.0008)) || vel;
-        if (e.pointerType === "mouse") tilt = Math.max(-0.5, Math.min(0.5, tilt + dy * 0.004));
+        tilt += dy * 0.008; // all the way round, also up and down
       };
       const up = () => { dragging = false; if (!reduce && Math.abs(vel) < 0.001) vel = 0.0025; };
-      const wheel = (e: WheelEvent) => { if (!e.ctrlKey) return; e.preventDefault(); zoomRef.current = Math.max(2.2, Math.min(9, zoomRef.current + e.deltaY * 0.004)); };
+      const minZ = planet === "saturn" ? 5.6 : 3.9;
+      const wheel = (e: WheelEvent) => { if (!zoomable || !e.ctrlKey) return; e.preventDefault(); zoomRef.current = Math.max(minZ, Math.min(10, zoomRef.current + e.deltaY * 0.004)); };
       renderer.domElement.addEventListener("pointerdown", down);
       window.addEventListener("pointermove", move);
       window.addEventListener("pointerup", up);
@@ -268,7 +272,7 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
         if (!visible) return;
         if (!dragging) { ball.rotation.y += vel; vel += (Math.sign(vel || 1) * 0.0025 - vel) * 0.02 * (reduce ? 0 : 1); }
         if (cloud) cloud.rotation.y += reduce ? 0 : 0.0012;
-        spin.rotation.x += (tilt - spin.rotation.x) * 0.1;
+        spin.rotation.x += (tilt - spin.rotation.x) * 0.15;
         camera.position.z += (zoomRef.current - camera.position.z) * 0.12;
         renderer.render(scene, camera);
       };
@@ -284,18 +288,18 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
       };
     })();
     return () => { stop = true; cleanup(); };
-  }, [planet, phase, east, colours]);
+  }, [planet, phase, east, colours, zoomable]);
 
   if (failed) return <>{fallback}</>;
-  const zoom = (d: number) => { zoomRef.current = Math.max(2.2, Math.min(9, zoomRef.current + d)); };
+  const zoom = (d: number) => { zoomRef.current = Math.max(planet === "saturn" ? 5.6 : 3.9, Math.min(10, zoomRef.current + d)); };
   return (
     <div className={cn("relative", className)}>
       <div ref={box} className="absolute inset-0" />
       {!ready && <div aria-hidden className="absolute inset-[18%] animate-pulse rounded-full" style={{ background: `radial-gradient(circle at 35% 35%, ${colours[1]}, ${colours[2]})` }} />}
-      <div className="absolute right-0 bottom-0 flex gap-1.5">
+      {zoomable && <div className="absolute right-0 bottom-0 flex gap-1.5">
         <button type="button" aria-label={labels.zoomOut} onClick={() => zoom(0.8)} className="grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-black/40 text-white/85 backdrop-blur hover:border-[#C6A15B]">−</button>
         <button type="button" aria-label={labels.zoomIn} onClick={() => zoom(-0.8)} className="grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-black/40 text-white/85 backdrop-blur hover:border-[#C6A15B]">+</button>
-      </div>
+      </div>}
       <p className="pointer-events-none absolute bottom-1 left-0 text-[10px] tracking-[0.2em] text-white/45 uppercase">{labels.hint}</p>
     </div>
   );

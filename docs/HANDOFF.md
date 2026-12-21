@@ -2384,3 +2384,10 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   `signWardrobe`; keys SignWardrobe.*. Not checked visually (CSS only).
 - 20:55 tsc95 exit 0, pushed to main. 3D idea 3 left: SkyStage «birth» mode exists; to add: the ascendant on the horizon
   (needs the birth city / coordinates from the profile). Next after that: idea 21 (24 icons), ask about 31–120, A/B/C, 3D 11–50.
+- 19:44 owner (screenshots Sun, Moon, Jupiter, Venus 3D): zoom buttons/wheel off (feature `planetZoom`, default off), the
+  globe was cut at start → camera 4.4 (Saturn 6.8), never closer than 3.9; turn 360° (vertical drag too, touch-action none
+  on the globe); Jupiter seam («1A») = texture noise not wrapping (u×0.6 / u×1.5) → whole multiples only; softer moon seas
+  and craters; ambient light 0.28. Owner wants ALL the 3D things on (they are on by default) and better/more realistic
+  planets: NEXT SESSION = make the planets far more realistic (real texture maps would be best: ask the owner about using
+  NASA public-domain maps or Higgsfield-made equirectangular maps), improve all the 3D pieces, then 3D idea 3 (ascendant).
+- Session 37 ends at the owner's 95%.
