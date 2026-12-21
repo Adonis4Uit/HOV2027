@@ -8756,5 +8756,133 @@
     "off": "Bon nieaktywny",
     "expired": "Bon wygasł",
     "shop": "Do sklepu"
+  },
+  "Hub": {
+    "kicker": "Odkryj dom",
+    "lead": "Wszystko, co wiąże się z tą stroną, i reszta domu, na jedno dotknięcie.",
+    "here": "ta strona",
+    "go": "Otwórz",
+    "title": {
+      "venus": "Wszystko o twojej Wenus",
+      "sky": "Całe niebo",
+      "numbers": "Liczby, Matryca i Tarot",
+      "readings": "Odczyty i raporty"
+    },
+    "group": {
+      "venus": "Wenus i styl",
+      "sky": "Niebo",
+      "numbers": "Liczby i arkana",
+      "readings": "Odczyty, raporty i narzędzia"
+    },
+    "t": {
+      "shopSign": {
+        "n": "Rzeczy dla Wenus w znaku {sign}",
+        "d": "Sklep dobrany do twojej Wenus."
+      },
+      "passport": {
+        "n": "Paszport Wenus",
+        "d": "Oblicz swoją Wenus i zachowaj paszport."
+      },
+      "signs": {
+        "n": "Dwanaście Wenus",
+        "d": "Gust każdego znaku Wenus."
+      },
+      "quiz": {
+        "n": "Quiz Wenus",
+        "d": "Poznaj swoją Wenus w kilku dotknięciach."
+      },
+      "wardrobe": {
+        "n": "Twoja szafa",
+        "d": "Twoje ubrania czytane przez twoją Wenus."
+      },
+      "colours": {
+        "n": "Kolory",
+        "d": "Sklep według koloru i palety."
+      },
+      "fitting": {
+        "n": "Przymierzalnia",
+        "d": "Przymierz rzeczy na manekinie 3D."
+      },
+      "birthday": {
+        "n": "Kapsuła urodzinowa",
+        "d": "Niebo twojego roku i właściwe rzeczy."
+      },
+      "icons": {
+        "n": "Ikony mody",
+        "d": "Wenus wielkich ikon."
+      },
+      "dateNight": {
+        "n": "Randka",
+        "d": "Co założyć na randkę."
+      },
+      "astrology": {
+        "n": "Astrologia",
+        "d": "Sfera, tranzyty i twoja Wenus."
+      },
+      "today": {
+        "n": "Dziś",
+        "d": "Dzisiejsze niebo w skrócie."
+      },
+      "horoscope": {
+        "n": "Horoskop",
+        "d": "Twój znak w tym tygodniu."
+      },
+      "planets": {
+        "n": "Planety",
+        "d": "Każda planeta i co wnosi do stylu."
+      },
+      "houses": {
+        "n": "Domy",
+        "d": "Dwanaście domów horoskopu."
+      },
+      "calendar": {
+        "n": "Kalendarz nieba",
+        "d": "Księżyce, zaćmienia, retrogradacje."
+      },
+      "glossary": {
+        "n": "Słowniczek",
+        "d": "Słowa astrologii, po prostu."
+      },
+      "numerology": {
+        "n": "Numerologia",
+        "d": "Liczba drogi życia i inne."
+      },
+      "matrix": {
+        "n": "Matryca przeznaczenia",
+        "d": "Twoja matryca i jej arkana."
+      },
+      "energies": {
+        "n": "22 energie",
+        "d": "Każdy arkan Matrycy."
+      },
+      "tarot": {
+        "n": "Tarot",
+        "d": "Jedna karta albo rozkład."
+      },
+      "numbers": {
+        "n": "Liczby",
+        "d": "Sprawdź liczbę i jej znaczenie."
+      },
+      "calculators": {
+        "n": "Kalkulatory",
+        "d": "Wszystkie obliczenia domu."
+      },
+      "reports": {
+        "n": "Raporty HOV",
+        "d": "Odczyty pisane dla ciebie."
+      },
+      "readings": {
+        "n": "Odczyty",
+        "d": "Odczyty domu."
+      },
+      "scanner": {
+        "n": "Skaner",
+        "d": "Twoja paleta z twarzy albo ubrania."
+      },
+      "ai": {
+        "n": "Zapytaj dom",
+        "d": "Asystentka House of Venus."
+      }
+    }
   }
 }

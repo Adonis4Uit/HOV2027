@@ -1,5 +1,6 @@
 import { sectionOn } from "@/lib/settings";
 import { OracleNav } from "@/components/oracle/OracleNav";
+import { HubTiles } from "@/components/ui/HubTiles";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -99,6 +100,7 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
           ))}
         </div>
       </section>
+      <HubTiles hub="numbers" here={"/tarot"} />
     </>
   );
 }

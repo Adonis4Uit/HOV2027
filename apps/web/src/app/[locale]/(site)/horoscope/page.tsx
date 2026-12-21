@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { HubTiles } from "@/components/ui/HubTiles";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { eclipticLongitude, toZodiac } from "@hov/astro";
@@ -71,6 +72,7 @@ export default async function HoroscopePage({ params }: { params: Promise<{ loca
         </ul>
         <p className="mt-10 max-w-2xl text-xs leading-relaxed text-muted">{t("note")}</p>
       </div>
+      <HubTiles hub="sky" here={"/horoscope"} />
     </>
   );
 }

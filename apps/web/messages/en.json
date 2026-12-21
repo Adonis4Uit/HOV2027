@@ -8756,5 +8756,133 @@
     "off": "Voucher not active",
     "expired": "Voucher expired",
     "shop": "To the shop"
+  },
+  "Hub": {
+    "kicker": "Explore the house",
+    "lead": "Everything related to this page, and the rest of the house, one tap away.",
+    "here": "this page",
+    "go": "Open",
+    "title": {
+      "venus": "Everything about your Venus",
+      "sky": "The whole sky",
+      "numbers": "Numbers, Matrix and Tarot",
+      "readings": "Readings and reports"
+    },
+    "group": {
+      "venus": "Venus and style",
+      "sky": "The sky",
+      "numbers": "Numbers and arcana",
+      "readings": "Readings, reports and tools"
+    },
+    "t": {
+      "shopSign": {
+        "n": "Pieces for Venus in {sign}",
+        "d": "The shop filtered on your Venus."
+      },
+      "passport": {
+        "n": "Venus Passport",
+        "d": "Calculate your Venus and keep the passport."
+      },
+      "signs": {
+        "n": "The twelve Venuses",
+        "d": "The taste of every Venus sign."
+      },
+      "quiz": {
+        "n": "Venus quiz",
+        "d": "Find your Venus in a few taps."
+      },
+      "wardrobe": {
+        "n": "Your wardrobe",
+        "d": "Your clothes read with your Venus."
+      },
+      "colours": {
+        "n": "Colours",
+        "d": "The shop by colour and palette."
+      },
+      "fitting": {
+        "n": "Fitting room",
+        "d": "Try pieces on the 3D mannequin."
+      },
+      "birthday": {
+        "n": "Birthday capsule",
+        "d": "The sky of your year and the right pieces."
+      },
+      "icons": {
+        "n": "Fashion icons",
+        "d": "The Venuses of the great icons."
+      },
+      "dateNight": {
+        "n": "Date night",
+        "d": "What to wear for a date."
+      },
+      "astrology": {
+        "n": "Astrology",
+        "d": "The sphere, the transits and your Venus."
+      },
+      "today": {
+        "n": "Today",
+        "d": "Today's sky at a glance."
+      },
+      "horoscope": {
+        "n": "Horoscope",
+        "d": "Your sign this week."
+      },
+      "planets": {
+        "n": "The planets",
+        "d": "Each planet and what it brings to style."
+      },
+      "houses": {
+        "n": "The houses",
+        "d": "The twelve houses of the chart."
+      },
+      "calendar": {
+        "n": "Sky calendar",
+        "d": "Moons, eclipses, retrogrades."
+      },
+      "glossary": {
+        "n": "Glossary",
+        "d": "The words of astrology, simply."
+      },
+      "numerology": {
+        "n": "Numerology",
+        "d": "Your life path and the other numbers."
+      },
+      "matrix": {
+        "n": "Destiny Matrix",
+        "d": "Your matrix and its arcana."
+      },
+      "energies": {
+        "n": "The 22 energies",
+        "d": "Every arcanum of the Matrix."
+      },
+      "tarot": {
+        "n": "Tarot",
+        "d": "One card or a spread."
+      },
+      "numbers": {
+        "n": "Numbers",
+        "d": "Look up a number and its meaning."
+      },
+      "calculators": {
+        "n": "Calculators",
+        "d": "Every calculation of the house."
+      },
+      "reports": {
+        "n": "HOV reports",
+        "d": "Readings written for you."
+      },
+      "readings": {
+        "n": "Readings",
+        "d": "The readings of the house."
+      },
+      "scanner": {
+        "n": "Scanner",
+        "d": "Your palette from your face or a garment."
+      },
+      "ai": {
+        "n": "Ask the house",
+        "d": "The House of Venus assistant."
+      }
+    }
   }
 }

@@ -1,5 +1,6 @@
 import { LabStrip } from "@/components/lab/LabStrip";
 import { OracleNav } from "@/components/oracle/OracleNav";
+import { HubTiles } from "@/components/ui/HubTiles";
 import { VenusQuizTeaser } from "@/components/quiz/VenusQuizTeaser";
 import { getSettings, sectionOn } from "@/lib/settings";
 import { notFound } from "next/navigation";
@@ -123,6 +124,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
         </ol>
       </section>
       <LabStrip className="py-16 md:py-24" />
+      <HubTiles hub="venus" here={"/venus"} />
     </>
   );
 }

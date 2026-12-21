@@ -1,5 +1,6 @@
 import { LabStrip } from "@/components/lab/LabStrip";
 import { PlanetaryHour } from "@/components/astrology/PlanetaryHour";
+import { HubTiles } from "@/components/ui/HubTiles";
 import { SeasonWheel } from "@/components/astrology/SeasonWheel";
 import { SkyStageButton } from "@/components/sky/SkyStage";
 import { OracleNav } from "@/components/oracle/OracleNav";
@@ -313,6 +314,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
         <MyAstroCard />
       </section>
       <LabStrip className="py-16 md:py-24" />
+      <HubTiles hub="sky" here={"/astrology"} />
     </>
   );
 }

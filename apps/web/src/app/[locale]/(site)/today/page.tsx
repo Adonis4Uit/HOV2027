@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { HubTiles } from "@/components/ui/HubTiles";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { ELEMENT_OF, type Sign } from "@hov/astro/zodiac";
@@ -110,6 +111,7 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
           </section>
         )}
       </div>
+      <HubTiles hub="sky" here={"/today"} />
     </>
   );
 }

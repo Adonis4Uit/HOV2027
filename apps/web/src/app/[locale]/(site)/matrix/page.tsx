@@ -1,5 +1,6 @@
 import { getSettings, sectionOn } from "@/lib/settings";
 import { OracleNav } from "@/components/oracle/OracleNav";
+import { HubTiles } from "@/components/ui/HubTiles";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -121,6 +122,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
         <Link href="/tarot" className="inline-flex h-12 items-center gap-3 border border-ink px-8 text-[11px] tracking-[0.24em] uppercase hover:bg-ink hover:text-bg"><Icon name="tarot" className="h-4 w-4" /> {t("toTarot")}</Link>
         <Link href="/numerology" className="inline-flex h-12 items-center gap-3 border border-ink px-8 text-[11px] tracking-[0.24em] uppercase hover:bg-ink hover:text-bg"><Icon name="numerology" className="h-4 w-4" /> {t("toNumerology")}</Link>
       </div>
+      <HubTiles hub="numbers" here={"/matrix"} />
     </>
   );
 }

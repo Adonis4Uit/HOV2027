@@ -1,5 +1,6 @@
 import { sectionOn } from "@/lib/settings";
 import { OracleNav } from "@/components/oracle/OracleNav";
+import { HubTiles } from "@/components/ui/HubTiles";
 import { notFound } from "next/navigation";
 import { SIGNS } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
@@ -107,6 +108,7 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
           })}
         </div>
       </section>
+      <HubTiles hub="numbers" here={"/numerology"} />
     </>
   );
 }

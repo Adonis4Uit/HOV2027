@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getSettings } from "@/lib/settings";
+import { HubTiles } from "@/components/ui/HubTiles";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -55,6 +56,7 @@ export default async function PlanetsPage({ params }: { params: Promise<{ locale
           );
         })}
       </ul>
+      <HubTiles hub="sky" here={"/astrology/planets"} />
     </div>
   );
 }

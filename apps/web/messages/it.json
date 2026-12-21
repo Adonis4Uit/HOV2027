@@ -8756,5 +8756,133 @@
     "off": "Buono non attivo",
     "expired": "Buono scaduto",
     "shop": "Vai al negozio"
+  },
+  "Hub": {
+    "kicker": "Esplora la casa",
+    "lead": "Tutto quello che c'entra con questa pagina, e il resto della casa, a un tocco.",
+    "here": "questa pagina",
+    "go": "Apri",
+    "title": {
+      "venus": "Tutto sulla tua Venere",
+      "sky": "Tutto il cielo",
+      "numbers": "Numeri, Matrice e Tarocchi",
+      "readings": "Letture e report"
+    },
+    "group": {
+      "venus": "Venere e stile",
+      "sky": "Il cielo",
+      "numbers": "Numeri e arcani",
+      "readings": "Letture, report e strumenti"
+    },
+    "t": {
+      "shopSign": {
+        "n": "I pezzi di Venere in {sign}",
+        "d": "Il negozio filtrato sulla tua Venere."
+      },
+      "passport": {
+        "n": "Passaporto di Venere",
+        "d": "Calcola la tua Venere e salva il passaporto."
+      },
+      "signs": {
+        "n": "Le dodici Veneri",
+        "d": "Il gusto di ogni segno di Venere."
+      },
+      "quiz": {
+        "n": "Quiz di Venere",
+        "d": "Scopri la tua Venere in pochi tocchi."
+      },
+      "wardrobe": {
+        "n": "Il tuo guardaroba",
+        "d": "I tuoi capi letti con la tua Venere."
+      },
+      "colours": {
+        "n": "I colori",
+        "d": "Il negozio per colore e palette."
+      },
+      "fitting": {
+        "n": "Camerino",
+        "d": "Prova i pezzi sul manichino 3D."
+      },
+      "birthday": {
+        "n": "Capsula del compleanno",
+        "d": "Il cielo del tuo anno e i pezzi giusti."
+      },
+      "icons": {
+        "n": "Icone della moda",
+        "d": "Le Veneri delle grandi icone."
+      },
+      "dateNight": {
+        "n": "Serata",
+        "d": "Cosa indossare per un appuntamento."
+      },
+      "astrology": {
+        "n": "Astrologia",
+        "d": "La sfera, i transiti e la tua Venere."
+      },
+      "today": {
+        "n": "Oggi",
+        "d": "Il cielo di oggi in un colpo d'occhio."
+      },
+      "horoscope": {
+        "n": "Oroscopo",
+        "d": "Il tuo segno questa settimana."
+      },
+      "planets": {
+        "n": "I pianeti",
+        "d": "Ogni pianeta, cosa porta nello stile."
+      },
+      "houses": {
+        "n": "Le case",
+        "d": "Le dodici case del tema natale."
+      },
+      "calendar": {
+        "n": "Calendario astrale",
+        "d": "Lune, eclissi, retrogradi."
+      },
+      "glossary": {
+        "n": "Glossario",
+        "d": "Le parole dell'astrologia, semplici."
+      },
+      "numerology": {
+        "n": "Numerologia",
+        "d": "Il numero del destino e gli altri."
+      },
+      "matrix": {
+        "n": "Matrice del destino",
+        "d": "La tua matrice e i suoi arcani."
+      },
+      "energies": {
+        "n": "Le 22 energie",
+        "d": "Ogni arcano della Matrice."
+      },
+      "tarot": {
+        "n": "Tarocchi",
+        "d": "Una carta o una stesa."
+      },
+      "numbers": {
+        "n": "I numeri",
+        "d": "Cerca un numero e il suo senso."
+      },
+      "calculators": {
+        "n": "Calcolatori",
+        "d": "Tutti i calcoli della casa."
+      },
+      "reports": {
+        "n": "Report di HOV",
+        "d": "Letture scritte su misura."
+      },
+      "readings": {
+        "n": "Letture",
+        "d": "Le letture della casa."
+      },
+      "scanner": {
+        "n": "Scanner",
+        "d": "La tua palette dal viso o da un capo."
+      },
+      "ai": {
+        "n": "Chiedi alla casa",
+        "d": "L'assistente di House of Venus."
+      }
+    }
   }
 }

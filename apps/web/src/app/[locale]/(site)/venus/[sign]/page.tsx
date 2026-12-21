@@ -1,5 +1,6 @@
 import { sectionOn } from "@/lib/settings";
 import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
+import { HubTiles } from "@/components/ui/HubTiles";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -301,6 +302,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
       <div className="mx-auto max-w-[1440px] px-6 pt-10">
         <BackLink href="/venus">{t("allSigns")}</BackLink>
       </div>
+      <HubTiles hub="venus" here={"/venus"} sign={sign} />
     </>
   );
 }

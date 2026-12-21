@@ -2228,3 +2228,9 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   Notification on a new job, tap = `OrderDetail`) and ARCHIVE (gen_events + vision_calls, search, errors only); Help
   explains every mode (the «Optimized» explanation asked in R10). Not seen in a browser (admin needs login): ask the owner.
   Next: the same live jobs for deep readings and vision scans (only report orders are live now).
+- 15:0x done (R20, part 1): `components/ui/HubTiles.tsx` («Explore the house»: groups venus | sky | numbers | readings,
+  the page's group first as a grid with a big first tile, the others a sideways strip on phones / one row of six on
+  computers; pictures from `getSiteImages()`; tiles hidden when their section is off in Admin › Sections; switch
+  `hubTiles`; texts `Hub.*`) at the end of /venus, /venus/[sign] (first tile = the shop for that Venus), /astrology,
+  /today, /horoscope, /astrology/planets(+[planet]), /numerology, /matrix, /tarot. Checked on Pixel 7 and 1280 px.
+  Next: the same in the HOV APP (its own look and /hovapp links), and richer hub banners at the top of those pages.
