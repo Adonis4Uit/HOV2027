@@ -26,6 +26,8 @@ import { BackLink } from "@/components/ui/BackLink";
 import { Decans } from "@/components/venus/Decans";
 import { ShareButton } from "@/components/ui/ShareButton";
 import { VenusVisit } from "@/components/venus/VenusVisit";
+import { SignWardrobe } from "@/components/venus/SignWardrobe";
+import { productImage } from "@/lib/media";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 const isSign = (s: string): s is Sign => (SIGNS as readonly string[]).includes(s);
@@ -66,7 +68,10 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
   const prev = SIGNS[(i + 11) % 12]!;
   const next = SIGNS[(i + 1) % 12]!;
   const element = ELEMENT_OF[sign];
-  const shopOn = (await getSettings()).shopEnabled;
+  const stg = await getSettings();
+  const shopOn = stg.shopEnabled;
+  const wardrobeOn = (stg.features as unknown as Record<string, boolean>).signWardrobe !== false;
+  const tw = await getTranslations("SignWardrobe");
   const pieces = (await forSign(sign)).slice(0, 12);
   const kin = SIGNS.filter((x) => x !== sign && ELEMENT_OF[x] === element);
   const also = (await available()).filter((p) => !p.venus.includes(sign) && p.venus.some((v) => kin.includes(v))).slice(0, 8);
@@ -228,6 +233,14 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
           </div>
           <Button href={`/shop?venus=${sign}`} variant="link">{tc("result.ctaShop", { sign: signsIn[sign] })} <span aria-hidden>→</span></Button>
         </div>
+        {wardrobeOn && pieces.length > 0 && (
+          <SignWardrobe
+            className="mt-10"
+            accent={PALETTES[sign][0]}
+            pieces={pieces.slice(0, 6).map((p) => ({ slug: p.slug, title: p.title, price: fmt.format(p.price), fabric: p.fabric, image: productImage(p) }))}
+            labels={{ title: tw("title"), open: tw("open"), close: tw("close"), turn: tw("turn"), view: tw("view") }}
+          />
+        )}
         <div className="mt-10">
           <PiecesRail
             pieces={pieces}

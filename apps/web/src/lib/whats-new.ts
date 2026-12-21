@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "sign-wardrobe", date: "2026-12-21", area: "shop", page: "/venus/taurus", toggle: { set: "feature", key: "signWardrobe" },
+    title: l("Szafa znaku 3D", "The sign's 3D wardrobe", "Il guardaroba 3D del segno"),
+    what: l("Na stronie każdego znaku Wenus szafa otwiera drzwi, gdy się pojawi; w środku do 6 rzeczy znaku kołysze się na złotym drążku, dotknięcie obraca rzecz (nazwa, tkanina, cena, link).", "On every Venus sign page a wardrobe opens its doors when it comes into view; inside up to 6 pieces of the sign sway on a gold rail, a tap turns one round (name, fabric, price, link).", "In ogni pagina di segno di Venere un armadio apre le ante quando arriva sullo schermo; dentro fino a 6 capi del segno oscillano su una barra d'oro, un tocco ne gira uno (nome, tessuto, prezzo, link)."),
+    where: l("Wenus › znak › Rzeczy. Wyłącznik: Funkcje › «Szafa znaku 3D».", "Venus › a sign › Pieces. Switch: Features › «The sign's 3D wardrobe».", "Venere › un segno › Capi. Interruttore: Funzioni › «Guardaroba 3D del segno».") },
   { id: "tarot-shuffle-3d", date: "2026-12-21", area: "astro", page: "/tarot",
     title: l("Talia tasuje się w 3D", "The deck shuffles in 3D", "Il mazzo si mescola in 3D"),
     what: l("W wróżbie tarota po «Potasuj» karty wzlatują, obracają się w przestrzeni i spadają z powrotem na talię, potem wybierasz palcem. Przy «ograniczonym ruchu» bez animacji.", "In the tarot reading, after «Shuffle» the cards fly up, turn in space and fall back onto the deck, then you pick with your finger. No animation with «reduced motion».", "Nella lettura dei tarocchi, dopo «Mescola» le carte volano, girano nello spazio e ricadono sul mazzo, poi scegli con il dito. Senza animazione con «movimento ridotto»."),

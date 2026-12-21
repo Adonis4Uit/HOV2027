@@ -8938,5 +8938,12 @@
     "pieces": "Nel negozio per questo segno",
     "open": "Tutto il segno",
     "hint": "Trascina di lato o le frecce"
+  },
+  "SignWardrobe": {
+    "title": "Il guardaroba del segno",
+    "open": "Apri l'armadio",
+    "close": "Chiudi l'armadio",
+    "turn": "Gira il capo",
+    "view": "Vedi"
   }
 }

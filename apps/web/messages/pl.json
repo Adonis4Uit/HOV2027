@@ -8938,5 +8938,12 @@
     "pieces": "W sklepie dla tego znaku",
     "open": "Cały znak",
     "hint": "Przesuń w bok lub strzałki"
+  },
+  "SignWardrobe": {
+    "title": "Szafa znaku",
+    "open": "Otwórz szafę",
+    "close": "Zamknij szafę",
+    "turn": "Obróć rzecz",
+    "view": "Zobacz"
   }
 }

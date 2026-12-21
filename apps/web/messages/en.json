@@ -8938,5 +8938,12 @@
     "pieces": "In the shop for this sign",
     "open": "The whole sign",
     "hint": "Drag sideways or the arrows"
+  },
+  "SignWardrobe": {
+    "title": "The wardrobe of the sign",
+    "open": "Open the wardrobe",
+    "close": "Close the wardrobe",
+    "turn": "Turn the piece round",
+    "view": "View"
   }
 }
