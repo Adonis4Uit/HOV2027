@@ -123,3 +123,8 @@
   «images» con le 14 foto).
 Recupero dei report bloccati, Problemi e terminale, Report di HOV con copertina, dati, carte, grafico in mezzo al testo e banner di chiusura, anteprima e modifica dell'admin, editor tipo Word con aiuto IA (anche per le letture), tipi di servizio IA e credito, priorità gratis → abbonamento → a consumo, copia dei modelli su altri report, limite giornaliero per singolo report, campi numerici senza lo «0» bloccato, PDF (ordini, distinta del pacco, letture, guardaroba, profilo), croce celtica con diario dei tarocchi, calendario delle eclissi.
 
+## Sessione 38 (21/12 sera) — fatto
+- Pianeti 3D con mappe vere (Solar System Scope), versione disegnata come seconda scelta (Admin › Funzioni), Sole senza quadrato, Venere senza linea, Saturno che gira con gli anelli, rotazione nei due versi.
+- Idea 3D n. 3: ascendente nel cielo di nascita (Profilo).
+- Idee 3D 35, 36, 40: cartolina che si inclina, parallasse col giroscopio sulle copertine, sipario del report.
+- Colori dalla foto (/shop/colours): scansione che trova da sola pelle, capelli e occhi, punti sulla foto, conferma o correzione con un tocco.

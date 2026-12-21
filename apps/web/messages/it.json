@@ -8635,7 +8635,7 @@
     "back": "Shop",
     "kicker": "Prova colore",
     "title": "I tuoi colori da una foto",
-    "lead": "Fai un selfie alla luce del giorno, tocca la pelle, poi i capelli: scopri la tua stagione armocromatica, la sua palette e i capi che le stanno bene.",
+    "lead": "Fai un selfie alla luce del giorno: la scansione trova da sola pelle, capelli e occhi, ti mostra i punti e ti chiede se sono giusti. Scopri la tua stagione armocromatica, la sua palette e i capi che le stanno bene.",
     "pick": "Scatta o scegli una foto",
     "another": "Un’altra foto",
     "privacy": "La foto resta nel tuo browser: non la inviamo né la salviamo da nessuna parte.",
@@ -8649,7 +8649,7 @@
     "pieces": "Capi nella tua palette",
     "note": "Un test veloce, non un’analisi armocromatica professionale. Luce e fotocamera cambiano i colori.",
     "s1": "Mettiti vicino a una finestra, senza trucco e senza filtri.",
-    "s2": "Scegli la foto e tocca la pelle, poi i capelli.",
+    "s2": "Scegli la foto: la scansione trova pelle, capelli e occhi. Controlla i punti e correggili con un tocco se serve.",
     "s3": "Guarda la tua stagione, la sua palette e i capi che le stanno bene.",
     "season": {
       "spring": {
@@ -8670,7 +8670,30 @@
       }
     },
     "take": "Scatta una foto",
-    "choose": "Scegli una foto"
+    "choose": "Scegli una foto",
+    "scanning": "Sto scansionando il viso…",
+    "found": "Ho trovato",
+    "eyes": "Occhi",
+    "ask": "I colori di pelle e capelli sono giusti?",
+    "yes": "Sì, sono giusti",
+    "fixSkin": "Correggi la pelle",
+    "fixHair": "Correggi i capelli",
+    "tapFixSkin": "Tocca la pelle dove la luce è normale",
+    "tapFixHair": "Tocca i capelli dove la luce è normale",
+    "checkTip": "I punti dorati: qui ho letto i colori",
+    "noFace": "Non riesco a trovare il viso da sola (poca luce o telefono vecchio): tocca la pelle, poi i capelli.",
+    "change": "Cambia i punti",
+    "rescan": "Scansiona di nuovo",
+    "under": {
+      "warm": "Sottotono caldo",
+      "cool": "Sottotono freddo",
+      "neutral": "Sottotono neutro"
+    },
+    "contrast": {
+      "low": "Contrasto basso",
+      "medium": "Contrasto medio",
+      "high": "Contrasto alto"
+    }
   },
   "Icons": {
     "kicker": "Icone della moda",

@@ -2433,3 +2433,13 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - 20:20 owner request (screenshots /shop colour-from-photo): the picker does not take the real colours (red hair read
   as dark red, skin too light). Wants: a «scan» effect first that finds skin and hair by itself, shows the points, asks
   to confirm or tap to correct; real detection, more precise. → next block.
+- 21:3x done (owner 20:20): /shop/colours rewritten (`components/shop/ColourTry.tsx`): phases idle → scan (veil, grid,
+  sweeping light, face-map dots) → check (hair zone outlined, face oval dotted, pins Skin/Hair/Eyes, «Are they right?»
+  Yes / Correct skin / Correct hair) → done (season + undertone + contrast chips). Tap-to-correct uses `colourAt` (pixels
+  like the tapped spot, lit part). No face/models → «manual» two taps. New in `lib/face-scan.ts`: `getHairSeg`/`hairMask`
+  (MediaPipe hair_segmenter, 0.8 MB, Google storage), `photoColours` (skin = whole face oval minus eyes/brows/lips/
+  nostrils/hair; hair = mask minus edges; with strong side light — spread q90−q30 > 55 — only the upper part of the
+  light counts: skin q.78–.96, hair q.68–.96; else .45–.88 / .40–.90; skin pin on the brighter cheek), `classify` reused.
+  Tested on the owner's example photo (pink hair → #c0605c-ish, skin peach, Spring/neutral) with Playwright + local copies
+  of the MediaPipe files (/tmp/mp, routed). Texts ColourTry.* (scanning, found, ask, yes, fixSkin, fixHair, tapFix*,
+  checkTip, noFace, change, rescan, eyes, under.*, contrast.*) in pl/en/it. Novelty «colour-scan».

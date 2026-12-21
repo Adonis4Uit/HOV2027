@@ -8635,7 +8635,7 @@
     "back": "Sklep",
     "kicker": "Przymierz kolor",
     "title": "Twoje kolory ze zdjęcia",
-    "lead": "Zrób selfie przy dziennym świetle, dotknij skóry, potem włosów: odkryjesz swoją porę kolorystyczną, jej paletę i rzeczy, które do niej pasują.",
+    "lead": "Zrób selfie w dziennym świetle: skan sam znajdzie skórę, włosy i oczy, pokaże punkty i zapyta, czy się zgadzają. Poznasz swoją porę kolorystyczną, paletę i pasujące rzeczy.",
     "pick": "Zrób lub wybierz zdjęcie",
     "another": "Inne zdjęcie",
     "privacy": "Zdjęcie zostaje w Twojej przeglądarce: nigdzie go nie wysyłamy i nie zapisujemy.",
@@ -8649,7 +8649,7 @@
     "pieces": "Rzeczy w Twojej palecie",
     "note": "Szybki test, nie profesjonalna analiza kolorystyczna. Światło i aparat zmieniają kolory.",
     "s1": "Stań przy oknie, bez makijażu i bez filtrów.",
-    "s2": "Wybierz zdjęcie i dotknij skóry, potem włosów.",
+    "s2": "Wybierz zdjęcie: skan znajdzie skórę, włosy i oczy. Sprawdź punkty i popraw dotknięciem, jeśli trzeba.",
     "s3": "Zobacz swoją porę, jej paletę i rzeczy, które do niej pasują.",
     "season": {
       "spring": {
@@ -8670,7 +8670,30 @@
       }
     },
     "take": "Zrób zdjęcie",
-    "choose": "Wybierz zdjęcie"
+    "choose": "Wybierz zdjęcie",
+    "scanning": "Skanuję twarz…",
+    "found": "Znalazłam",
+    "eyes": "Oczy",
+    "ask": "Czy kolory skóry i włosów się zgadzają?",
+    "yes": "Tak, zgadzają się",
+    "fixSkin": "Popraw skórę",
+    "fixHair": "Popraw włosy",
+    "tapFixSkin": "Dotknij skóry w dobrze oświetlonym miejscu",
+    "tapFixHair": "Dotknij włosów w dobrze oświetlonym miejscu",
+    "checkTip": "Złote kropki: tu odczytałam kolory",
+    "noFace": "Nie znajduję twarzy automatycznie (słabe światło lub stary telefon): dotknij skóry, potem włosów.",
+    "change": "Zmień punkty",
+    "rescan": "Skanuj ponownie",
+    "under": {
+      "warm": "Ciepły podton",
+      "cool": "Chłodny podton",
+      "neutral": "Neutralny podton"
+    },
+    "contrast": {
+      "low": "Niski kontrast",
+      "medium": "Średni kontrast",
+      "high": "Wysoki kontrast"
+    }
   },
   "Icons": {
     "kicker": "Ikony mody",

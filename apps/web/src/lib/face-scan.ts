@@ -492,3 +492,153 @@ export function colourFit(c: RGB, palette: string[], avoid: string[]): { score: 
 }
 export { hexRgb };
 function hexRgb(h: string): RGB { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+
+// ——— Colours from a photo, the precise way (shop › Your colours from a photo) ———
+const HAIR_MODEL = "https://storage.googleapis.com/mediapipe-models/image_segmenter/hair_segmenter/float32/latest/hair_segmenter.tflite";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+let segP: Promise<any> | null = null;
+/** MediaPipe hair segmenter (0.8 MB): marks every hair pixel of the photo. */
+export function getHairSeg(): Promise<any> {
+  segP ??= (async () => {
+    await getLandmarker().catch(() => null); // loads the same vision bundle
+    const v = (window as any).__hovVision;
+    if (!v?.ImageSegmenter) throw new Error("no-segmenter");
+    const files = await v.FilesetResolver.forVisionTasks(`${MP_BASE}/wasm`);
+    const opts = (delegate: "GPU" | "CPU") => ({ baseOptions: { modelAssetPath: HAIR_MODEL, delegate }, runningMode: "IMAGE", outputCategoryMask: true, outputConfidenceMasks: false });
+    try { return await v.ImageSegmenter.createFromOptions(files, opts("GPU")); } catch { return await v.ImageSegmenter.createFromOptions(files, opts("CPU")); }
+  })().catch((e) => { segP = null; throw e; });
+  return segP;
+}
+/** Hair mask of a canvas (1 = hair), same size as the canvas; null when the model is not there. */
+export async function hairMask(c: HTMLCanvasElement): Promise<Uint8Array | null> {
+  try {
+    const seg = await getHairSeg();
+    const r = seg.segment(c);
+    const m = r?.categoryMask;
+    if (!m) return null;
+    const src: Uint8Array = m.getAsUint8Array();
+    const mw: number = m.width, mh: number = m.height;
+    const out = new Uint8Array(c.width * c.height);
+    for (let y = 0; y < c.height; y++) {
+      const sy = Math.min(mh - 1, Math.floor((y / c.height) * mh)) * mw;
+      for (let x = 0; x < c.width; x++) out[y * c.width + x] = src[sy + Math.min(mw - 1, Math.floor((x / c.width) * mw))]! > 0 ? 1 : 0;
+    }
+    m.close?.(); r.close?.();
+    return out;
+  } catch { return null; }
+}
+/* eslint-enable @typescript-eslint/no-explicit-any */
+
+/** Point inside a polygon (normalised coordinates). */
+function inPoly(x: number, y: number, poly: Pt[]): boolean {
+  let ins = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i]!, b = poly[j]!;
+    if ((a.y > y) !== (b.y > y) && x < ((b.x - a.x) * (y - a.y)) / (b.y - a.y) + a.x) ins = !ins;
+  }
+  return ins;
+}
+const EYE_L = [33, 160, 159, 158, 133, 153, 145, 144], EYE_R = [263, 387, 386, 385, 362, 380, 374, 373];
+const BROW_L = [70, 63, 105, 66, 107, 55, 65, 52, 53, 46], BROW_R = [300, 293, 334, 296, 336, 285, 295, 282, 283, 276];
+const LIPS = [61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291, 375, 321, 405, 314, 17, 84, 181, 91, 146];
+const NOSTRILS = [98, 97, 2, 326, 327, 294, 278, 48, 64];
+
+export type PhotoColours = { skin: RGB; hair: RGB | null; eyes: RGB | null; skinAt: Pt; hairAt: Pt | null; eyesAt: Pt | null; skinN: number; hairN: number };
+
+/** Median of the pixels whose brightness is between two quantiles; also the pixel of that set nearest the median. */
+function pick(px: { c: RGB; x: number; y: number }[], lo: number, hi: number, near?: Pt): { c: RGB; at: Pt } | null {
+  if (px.length < 12) return null;
+  const s = [...px].sort((a, b) => lum(a.c) - lum(b.c));
+  const part = s.slice(Math.floor(s.length * lo), Math.max(Math.floor(s.length * lo) + 1, Math.floor(s.length * hi)));
+  const med = [0, 1, 2].map((k) => { const v = part.map((p) => p.c[k]!).sort((m, n) => m - n); return v[v.length >> 1]!; }) as RGB;
+  let best = part[0]!, bd = Infinity;
+  for (const p of part) {
+    const d = Math.hypot(p.c[0] - med[0], p.c[1] - med[1], p.c[2] - med[2]) + (near ? Math.hypot(p.x - near.x, p.y - near.y) * 120 : 0);
+    if (d < bd) { bd = d; best = p; }
+  }
+  return { c: med, at: { x: best.x, y: best.y } };
+}
+
+/**
+ * Skin, hair and eyes of a photo from the face map and the hair mask: the skin is every pixel of the face oval that is
+ * not eyes, brows, lips, nostrils or hair (the lit part, without shadows and shine); the hair is every pixel of the mask
+ * outside the face (the lit part too: dyed and red hair keep their real colour).
+ */
+export function photoColours(c: HTMLCanvasElement, lm: Pt[], mask: Uint8Array | null): PhotoColours | null {
+  const g = c.getContext("2d", { willReadFrequently: true });
+  if (!g || lm.length < 468) return null;
+  const W = c.width, H = c.height;
+  const d = g.getImageData(0, 0, W, H).data;
+  const P = (i: number) => lm[i]!;
+  const poly = (ix: number[]) => ix.map(P);
+  const oval = poly(FACE_OVAL), holes = [poly(EYE_L), poly(EYE_R), poly(BROW_L), poly(BROW_R), poly(LIPS), poly(NOSTRILS)];
+  // Box of the face, a little larger, to keep loops short.
+  const xs = oval.map((p) => p.x), ys = oval.map((p) => p.y);
+  const bx0 = Math.max(0, Math.floor(Math.min(...xs) * W)), bx1 = Math.min(W - 1, Math.ceil(Math.max(...xs) * W));
+  const by0 = Math.max(0, Math.floor(Math.min(...ys) * H)), by1 = Math.min(H - 1, Math.ceil(Math.max(...ys) * H));
+  const step = Math.max(1, Math.round(Math.max(W, H) / 450));
+  const skin: { c: RGB; x: number; y: number }[] = [];
+  for (let y = by0; y <= by1; y += step) for (let x = bx0; x <= bx1; x += step) {
+    const nx = x / W, ny = y / H;
+    if (!inPoly(nx, ny, oval) || holes.some((h) => inPoly(nx, ny, h))) continue;
+    if (mask && mask[y * W + x]) continue;
+    const i = (y * W + x) * 4;
+    skin.push({ c: [d[i]!, d[i + 1]!, d[i + 2]!], x: nx, y: ny });
+  }
+  // The lit skin people see, without the shine. With a strong side light (half the face in shadow) the lit part is
+  // much brighter than the middle: then only the upper part of the light counts.
+  const spread = (px: { c: RGB }[]) => { if (px.length < 12) return 0; const l = px.map((p) => lum(p.c)).sort((a, b) => a - b); return l[Math.floor(l.length * 0.9)]! - l[Math.floor(l.length * 0.3)]!; };
+  // The pin goes on the cheek that has more light.
+  const cheekL = (i: number) => { const p = P(i), x = Math.round(p.x * W), y = Math.round(p.y * H), k = (y * W + x) * 4; return lum([d[k]!, d[k + 1]!, d[k + 2]!]); };
+  const cheek = cheekL(50) >= cheekL(280) ? P(50) : P(280);
+  const sk = spread(skin) > 55 ? pick(skin, 0.78, 0.96, cheek) : pick(skin, 0.45, 0.88, cheek);
+  if (!sk) return null;
+  let hair: { c: RGB; at: Pt } | null = null, hairN = 0;
+  if (mask) {
+    const px: { c: RGB; x: number; y: number }[] = [];
+    for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) {
+      if (!mask[y * W + x]) continue;
+      // Away from the edges of the mask (blurred, mixed with the background).
+      const e = step * 3;
+      if (!mask[Math.max(0, y - e) * W + x] || !mask[Math.min(H - 1, y + e) * W + x] || !mask[y * W + Math.max(0, x - e)] || !mask[y * W + Math.min(W - 1, x + e)]) continue;
+      const i = (y * W + x) * 4;
+      px.push({ c: [d[i]!, d[i + 1]!, d[i + 2]!], x: x / W, y: y / H });
+    }
+    hairN = px.length;
+    const top = P(10);
+    hair = spread(px) > 55 ? pick(px, 0.68, 0.96, { x: top.x, y: top.y - 0.05 }) : pick(px, 0.4, 0.9, { x: top.x, y: top.y - 0.05 });
+  }
+  // Eyes: the iris ring, lower part, without the shine.
+  let eyes: { c: RGB; at: Pt } | null = null;
+  if (lm.length > 476) {
+    const ir: { c: RGB; x: number; y: number }[] = [];
+    for (const [ctr, edge] of [[468, 469], [473, 474]] as const) {
+      const c0 = P(ctr), rad = Math.hypot((P(edge).x - c0.x) * W, (P(edge).y - c0.y) * H);
+      for (let a = 0; a < 360; a += 12) for (const f of [0.55, 0.75]) {
+        const x = Math.round(c0.x * W + Math.cos((a * Math.PI) / 180) * rad * f), y = Math.round(c0.y * H + Math.sin((a * Math.PI) / 180) * rad * f);
+        if (x < 0 || y < 0 || x >= W || y >= H || Math.sin((a * Math.PI) / 180) < -0.3) continue;
+        const i = (y * W + x) * 4;
+        ir.push({ c: [d[i]!, d[i + 1]!, d[i + 2]!], x: x / W, y: y / H });
+      }
+    }
+    eyes = pick(ir, 0.3, 0.85, P(468));
+    if (eyes) eyes.at = P(468);
+  }
+  return { skin: sk.c, hair: hair?.c ?? null, eyes: eyes?.c ?? null, skinAt: sk.at, hairAt: hair?.at ?? null, eyesAt: eyes?.at ?? null, skinN: skin.length, hairN };
+}
+
+/** The colour around a tap: the pixels near it that look like the tapped spot, lit part, median (manual correction). */
+export function colourAt(c: HTMLCanvasElement, p: Pt): RGB | null {
+  const g = c.getContext("2d", { willReadFrequently: true });
+  if (!g) return null;
+  const W = c.width, H = c.height, r = Math.max(6, Math.round(Math.max(W, H) / 28));
+  const x0 = Math.max(0, Math.round(p.x * W) - r), y0 = Math.max(0, Math.round(p.y * H) - r);
+  const w = Math.min(W - x0, r * 2 + 1), h = Math.min(H - y0, r * 2 + 1);
+  if (w <= 0 || h <= 0) return null;
+  const d = g.getImageData(x0, y0, w, h).data;
+  const ctr = robust(patch(g, W, H, p, 3), 0.2, 0.8);
+  if (!ctr) return null;
+  const same: { c: RGB; x: number; y: number }[] = [];
+  for (let i = 0; i < d.length; i += 4) { const col: RGB = [d[i]!, d[i + 1]!, d[i + 2]!]; if (dE(col, ctr) < 16) same.push({ c: col, x: 0, y: 0 }); }
+  return pick(same, 0.35, 0.9)?.c ?? ctr;
+}

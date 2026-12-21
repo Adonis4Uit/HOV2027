@@ -8635,7 +8635,7 @@
     "back": "Shop",
     "kicker": "Try a colour",
     "title": "Your colours from a photo",
-    "lead": "Take a selfie in daylight, tap your skin, then your hair: discover your colour season, its palette and the pieces that suit it.",
+    "lead": "Take a selfie in daylight: the scan finds your skin, hair and eyes by itself, shows the points and asks if they are right. Discover your colour season, its palette and the pieces that suit it.",
     "pick": "Take or choose a photo",
     "another": "Another photo",
     "privacy": "The photo stays in your browser: we never send it or save it.",
@@ -8649,7 +8649,7 @@
     "pieces": "Pieces in your palette",
     "note": "A quick test, not a professional colour analysis. Light and camera change colours.",
     "s1": "Stand by a window, without make-up and without filters.",
-    "s2": "Choose the photo and tap your skin, then your hair.",
+    "s2": "Choose the photo: the scan finds skin, hair and eyes. Check the points and tap to correct them if needed.",
     "s3": "See your season, its palette and the pieces that suit it.",
     "season": {
       "spring": {
@@ -8670,7 +8670,30 @@
       }
     },
     "take": "Take a photo",
-    "choose": "Choose a photo"
+    "choose": "Choose a photo",
+    "scanning": "Scanning your face…",
+    "found": "Found",
+    "eyes": "Eyes",
+    "ask": "Are the skin and hair colours right?",
+    "yes": "Yes, they are right",
+    "fixSkin": "Correct the skin",
+    "fixHair": "Correct the hair",
+    "tapFixSkin": "Tap the skin where the light is normal",
+    "tapFixHair": "Tap the hair where the light is normal",
+    "checkTip": "The gold dots: here I read the colours",
+    "noFace": "I cannot find the face by myself (low light or an older phone): tap your skin, then your hair.",
+    "change": "Change the points",
+    "rescan": "Scan again",
+    "under": {
+      "warm": "Warm undertone",
+      "cool": "Cool undertone",
+      "neutral": "Neutral undertone"
+    },
+    "contrast": {
+      "low": "Low contrast",
+      "medium": "Medium contrast",
+      "high": "High contrast"
+    }
   },
   "Icons": {
     "kicker": "Fashion icons",
