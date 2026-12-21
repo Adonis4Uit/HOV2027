@@ -2286,3 +2286,7 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   must hide at the end and come back when scrolling left, everywhere. Fix: `atEnd(el)` in `components/layout/ScrollHints.tsx`
   (end = can't scroll OR last item in view with ≤48 px hidden), used by StripCues, EdgeCues, StripArrows, `data-at-end`,
   plus `ArrowStrip.tsx` and `ShopBrowser.tsx`; also re-checked on `scrollend`.
+- 15:20 test order #12 written by gemini-flash-latest (10 743 chars) but with NO apostrophes («nell ardore»): the model's
+  raw answer already lacked them (gen_events.detail.raw). Fix: `fixElision()` in `apps/web/src/lib/gen-text.ts` (only Italian
+  texts with zero apostrophes: puts back nell’/dell’/l’/c’/s’… before a vowel), called in hov-gen after the clean.
+  hov-gen redeployed as v14 → commit c38599c. Order #12 body fixed by SQL (same regex).
