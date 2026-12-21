@@ -2319,3 +2319,6 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - 15:24 owner: admin/staff without limits (default on, switch in admin). `ai.staffUnlimited` (lib/ai-settings.ts, switch in
   `AiControl.tsx` AiSwitches); hov-vision (limits skipped for staff unless off), hov-deep (PER_DAY), hov-gen explain (14/day).
   Reports' perDay is in the RPC gen_order → migration `supabase/sql/2026-12-21_staff_unlimited.sql` APPLIED 15:32 (owner said yes).
+- 15:34 deployed: hov-gen v16 (3b87128), hov-vision v13 (now a stub from the repo, 3b87128, includes loadKeys of an earlier
+  session), hov-deep v9 (c567d06; v8 had a duplicate `prof` name → boot error for ~1 min, fixed). All three answer.
+  Site main = c567d06 (typecheck tsc86 exit 0).
