@@ -4,6 +4,20 @@
 > riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 21/12/2026 ore 12:30 (sessione 35, fine). Il sito online è al commit 4215c4e.
 
 
+### Richieste del 21/12 ore 12:38 (sessione 36, da fare)
+- R1. Creare il report HOV «oroscopo sul tema natale completo» (la pagina Oroscopo lo promette ma non esiste).
+- R2. Report di coppia: come rivolgersi anche all'altra persona (donna / uomo / neutro).
+- R3. Admin › Report di HOV › «In scrittura adesso»: il pulsante Terminale non funziona.
+- R4. Info del report doppia: una semplice (cosa sta succedendo) e una tecnica (modelli, terminale, prompt).
+- R5. Gemini dà errore 403 «chiave mancante/sbagliata/scaduta» anche se la chiave è valida: capire perché.
+- R6. Tempi di attesa troppo lunghi tra un modello e l'altro: spiegare come funziona; attesa mostrata al cliente «circa 3–10 minuti», modificabile.
+- R7. Impostazioni dei tempi di attesa / cambio modello, con predefinito e «torna al predefinito».
+- R8. Info dettagliate: token totali inviati al modello e dati più completi.
+- R9. Scheda dell'ordine: una striscia per ogni tentativo (fallito / riuscito) al posto del solo ultimo errore.
+- R10. Spiegare «Ottimizzato» con i modelli aggiunti; forse modalità Predefinito / Ottimizzato / Personale / Personale + Ottimizzato.
+- R11. Pallino grigio «›» delle righe che scorrono: si muove su e giù scorrendo veloce; nuovo stile di serie, il vecchio come opzione.
+- R12. Nuova pagina «IA semplice» per scegliere i modelli dei report in modo facilissimo, sincronizzata con quella avanzata.
+
 ### Fermi per tua scelta (riprendo solo se me lo chiedi)
 1. Manichino, camerino di prova e modelli 3D dai packshot.
 2. Il giro di «~20 novità per ogni sezione».
@@ -22,7 +36,7 @@
 ### Grandi lavori non iniziati
 12. **HOV APP standalone**: interfaccia dentro l'APK, contenuti sincronizzati dal sito, cache, aggiornamento all'apertura / ogni X ore, impostazioni nell'app e nell'admin.
 13. **Mega upgrade pagina per pagina** (IN CORSO): fatti shop (look, Per la mia Venere), astrologia (oroscopo del mese, pianeti, case, glossario), matrice a schermo intero, tarocchi (22 pagine), numerologia (quadrato di Pitagora). Restano: account 22-25, uniformare tutte le pagine (26-28), le idee 1-30 approvate (vedi IDEE.md), le note di Adonis su 31-120.
-14. Resta delle 1-30: 21 biografie di icone della moda (serve una ricerca con le fonti). La 23 (capsula del compleanno) è fatta il 21/12. Fatte stanotte: Venus Plus, storia della maison, colori da una foto, asta lampo, avviso nel carrello, recensioni con foto, i tuoi transiti, immagine «cielo di oggi», Podcast e voce.
+14. IN CORSO (sessione 36): 21 biografie di icone della moda — 24 icone, due per segno di Venere, su /venus/<segno>, /icons e nel Journal, ognuno con interruttore. La 23 (capsula del compleanno) è fatta il 21/12. Fatte stanotte: Venus Plus, storia della maison, colori da una foto, asta lampo, avviso nel carrello, recensioni con foto, i tuoi transiti, immagine «cielo di oggi», Podcast e voce.
 14b. Da accendere tu (spenti di default): Pezzo del giorno (Venus Lab), **Capsula del segno (Venus Lab)**, Podcast e voce (sezione nuova), foto nelle recensioni (Venus Plus). Tutto si accende anche da **Admin › Novità**.
 14c. Da provare tu: crea un buono regalo (Admin › Sconti › Buono regalo), scarica il PDF di un report, stampa il passaporto completo, guarda Admin › Report di HOV › Aspetto.
 14d. ~~Report nell'app HOV: piccole immagini nel testo~~ fatto il 21/12 (sessione 36): da provare nell'app.

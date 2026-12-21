@@ -2043,3 +2043,90 @@ Owner's notes of 21/12 (all from his phone screenshots). Replies to the owner on
   your Venus», link `/shop?venus=<sign>`. Switch: new Lab key `birthdayCapsule` (`lib/lab.ts`, Admin › Venus Lab, on by
   default). Texts `Extras.birthday.cap*` PL/EN/IT. What's new item `birthday-capsule`. Build passed; not tested live.
 - Next: idea 21 style-icon biographies (needs research with sources).
+- 12:5x owner on idea 21: **24 style icons, two per Venus sign**; shown on each Venus page (/venus/<sign>), on an own page
+  /icons and in the Journal, each place with its own on/off switch. No photos of real people (rule): sign emblems instead.
+- Idea 21 work so far: Venus signs of ~60 candidate icons computed with `@hov/astro` (Venus at 12:00 UTC of the birth date;
+  `*` = Venus changes sign that day, avoid). Birth dates still to verify with sources before use. List:
+```
+aquarius	11.5	Sade	1959-01-16
+aquarius	13.8	Carolyn Bessette-Kennedy	1966-01-07
+aquarius	17.0	Charlotte Rampling	1946-02-05
+aquarius	20.2	Marlene Dietrich	1901-12-27
+aquarius	7.8	Kate Moss	1974-01-16
+aquarius*	30.0	Anita Pallenberg	1942-04-06
+aries	15.5	Vivienne Westwood	1941-04-08
+aries	17.6	Bianca Jagger	1945-05-02
+aries	17.6	Elizabeth Taylor	1932-02-27
+aries	17.9	Katharine Hepburn	1907-05-12
+aries	22.7	Audrey Hepburn	1929-05-04
+aries	28.5	Marilyn Monroe	1926-06-01
+aries*	29.8	Paloma Picasso	1949-04-19
+cancer	21.4	Iman	1955-07-25
+cancer	27.2	Iris Apfel	1921-08-29
+cancer	7.4	Grace Jones	1948-05-19
+cancer	9.4	Josephine Baker	1906-06-03
+cancer	9.9	Talitha Getty	1940-05-22
+capricorn	8.1	Diane Keaton	1946-01-05
+gemini	20.9	Marella Agnelli	1927-05-04
+gemini	21.5	Jacqueline Kennedy Onassis	1929-07-28
+gemini	23.1	Wallis Simpson	1896-06-19
+gemini	23.6	Babe Paley	1915-07-05
+gemini	24.2	Frida Kahlo	1907-07-06
+gemini	25.6	Cher	1946-05-20
+gemini	5.5	Edie Sedgwick	1943-04-20
+gemini*	29.9	Naomi Campbell	1970-05-22
+leo	17.3	Coco Chanel	1883-08-19
+leo	18.2	Yves Saint Laurent	1936-08-01
+leo	19.6	Greta Garbo	1905-09-18
+leo	7.5	Lauren Bacall	1924-09-16
+leo*	0.5	Madonna	1958-08-16
+libra	13.8	Rita Hayworth	1918-10-17
+libra	17.8	Peggy Guggenheim	1898-08-26
+libra	23.9	Karl Lagerfeld	1933-09-10
+libra	28.9	Grace Kelly	1929-11-12
+pisces	23.7	Hubert de Givenchy	1927-02-21
+pisces*	0.0	Lee Radziwill	1933-03-03
+sagittarius	1.2	Jean Seberg	1938-11-13
+sagittarius	17.1	Françoise Hardy	1944-01-17
+sagittarius	18.5	Jane Fonda	1937-12-21
+sagittarius	2.3	David Bowie	1947-01-08
+sagittarius	27.1	Anna Wintour	1949-11-03
+sagittarius	8.9	Aaliyah	1979-01-16
+scorpio	11.4	Carine Roitfeld	1954-09-19
+scorpio	15.4	Romy Schneider	1938-09-23
+scorpio	17.9	Jane Birkin	1946-12-14
+scorpio	24.8	Monica Vitti	1931-11-03
+scorpio	25.5	Patti Smith	1946-12-30
+scorpio	26.0	Ava Gardner	1922-12-24
+scorpio	3.6	Elsa Schiaparelli	1890-09-10
+scorpio	5.6	Twiggy	1949-09-19
+taurus	12.2	Claudia Cardinale	1938-04-15
+taurus	23.7	Debbie Harry	1945-07-01
+taurus	24.1	Princess Diana	1961-07-01
+taurus*	30.0	Loulou de la Falaise	1948-04-04
+virgo	11.6	Sophia Loren	1934-09-20
+virgo	14.5	Catherine Deneuve	1943-10-22
+virgo	17.6	Diana Vreeland	1903-09-29
+virgo	18.2	Gloria Guinness	1912-08-27
+virgo	19.8	Inès de la Fressange	1957-08-11
+virgo	21.5	Brigitte Bardot	1934-09-28
+```
+- 12:38 owner (screenshots 11:44–12:17), all to do:
+  1. Horoscope page says «Want a horoscope on your full birth chart? Order a HOV report» but there is **no birth-chart
+     report** among the HOV reports → create the product (full natal chart horoscope).
+  2. Couple report form: ask also **how to address the other person** (woman / man / neutral), same-sex couples too.
+  3. Admin › HOV reports › «Being written now» strip: the **Terminal → button does not work**.
+  4. Report Info: **two infos** — a simple one (what is happening, in plain words) and the technical one (today's: models,
+     terminal, prompts).
+  5. Gemini gives **http 403 «key missing/wrong/expired»** although the key is valid and linked → find out why.
+  6. Waits between models too long (each free model waits ~119 s, then «time budget 130 s» hands over to a new writer):
+     **explain the structure** to the owner; user-facing «writing» estimate (now 1–3 min) → default **about 3–10 min**,
+     the two numbers editable in HOV reports settings.
+  7. Settings for the **wait per model / switch times** between models, with default and «back to defaults».
+  8. Detailed info: also the **total tokens sent** to the model and more complete figures.
+  9. Order card: under Status, instead of only the last error, **one strip per attempt** (failed / ok, coloured).
+  10. Explain **«Optimized»** when own models were added; maybe modes Default / Optimized / Custom / Custom + Optimized.
+  11. The **grey round «›» scroll hint** of horizontal rows jumps up and down while scrolling fast (home «Experiments»,
+      shop filters, OracleNav…): make a better default, keep the current one as an option.
+  12. New **«Simple AI settings»** page for HOV reports: choose models / ladder per report in a very easy way, synced
+      with the advanced one.
