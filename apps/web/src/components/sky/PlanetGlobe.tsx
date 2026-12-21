@@ -63,7 +63,7 @@ export function paint(planet: PlanetSlug, W = 1024, H = 512) {
   const ctx = cv.getContext("2d")!;
   const img = ctx.createImageData(W, H);
   const { kind, base } = LOOK[planet];
-  const [c0, c1, c2] = base.map(hex) as [readonly number[], readonly number[], readonly number[]];
+  const [c0, c1, c2] = base.map(hex) as unknown as [readonly number[], readonly number[], readonly number[]];
   const n = fbm(planet.length * 97 + 13);
   const n2 = fbm(planet.length * 31 + 7);
   const latN = noise(planet.length * 53 + 5, 1, 10);

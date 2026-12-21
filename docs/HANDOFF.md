@@ -2340,3 +2340,6 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   `lib/planets.ts` (phase from geocentric longitudes, law of sines, inner planets near/far side from the elongation trend),
   used in `astrology/planets/[planet]/page.tsx`; feature `planet3d` (default on, lib/features.ts); keys Planets.globe.*.
   Textures checked locally (Playwright, /home/claude/globe).
+- 19:20 3D idea 7 (first part): `components/matrix/ArcanumCard.tsx` tilt works with the finger too (touch-pan-y), sheen
+  driven by `--lit`, a gold edge ring (conic gradient, masked) whose bright spot follows the pointer. Still to do for idea 7:
+  the flip gesture to the card back. tsc88 caught a cast in PlanetGlobe (fixed with `as unknown as`).
