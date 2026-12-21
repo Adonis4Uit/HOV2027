@@ -2303,3 +2303,5 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   there; only Armillary was inline (done in session 36). R29 done: Astrology page, planets grid, last tile now spans 2 columns
   (sm/lg) with Orbits + «the sky right now» (Venus sign, retrogrades, next ingress, how to use, link to all planets);
   keys `Astrology.sky3d.{nowTitle,venus,retro,noRetro,next,how,all}` in pl/en/it.
+- 15:40 R28 done: `LookEditor` (GenManager.tsx) has «Preview on a finished report»: select of the last 12 ready orders →
+  opens `/{locale}/account/reports/{id}` or `/{locale}/hovapp/reports/{id}` in a new tab (save first).

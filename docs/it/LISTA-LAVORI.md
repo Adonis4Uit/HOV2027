@@ -43,7 +43,7 @@
 - R25. (14:44) Matrix normale: «Read my matrix» deve portare alla matrice generata, non all'inizio della pagina.
 - R26. (14:44) La freccia «›» attaccata deve sparire quando la striscia arriva in fondo.
 - R27. (14:44) Scanner (capi in Extra e quello del negozio con il selfie): sopra = fotocamera sul telefono / trascina o scegli sul computer; il pulsante sotto deve aprire la galleria/archivio per caricare una foto.
-- R28. (14:44) Admin › Report HOV › Aspetto: link a una pagina di anteprima per vedere cosa si modifica.
+- R28. (14:44) Admin › Report HOV › Aspetto: link a una pagina di anteprima per vedere cosa si modifica. **Fatto 15:40**.
 - R29. (14:44) Pagina del pianeta: riempire lo spazio nero sotto «Esplora in 3D» con informazioni sul pianeta. **Fatto 15:35** (Astrologia › griglia dei pianeti: il cielo adesso).
 - R30. (14:44) Le viste 3D non devono bloccare lo scorrimento della pagina con il dito.
 - R31. (14:51) Intestazione con immagine dei report: il testo si mischia con lo sfondo e l'immagine è tagliata male; sfumatura vera o immagini nuove apposta per ogni report.

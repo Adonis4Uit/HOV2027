@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "report-look-preview", date: "2026-12-21", area: "admin", admin: "/admin/reports?tab=look",
+    title: l("Wygląd raportów: podgląd", "Look of the reports: preview", "Aspetto dei report: anteprima"),
+    what: l("W zakładce Wygląd wybierasz gotowy raport i otwierasz go na stronie lub w aplikacji, z zapisanym wyglądem.", "In the Look tab you pick a finished report and open it on the site or in the app, with the saved look.", "Nella scheda Aspetto scegli un report pronto e lo apri sul sito o nell'app, con l'aspetto salvato."),
+    where: l("Raporty HOV › Wygląd › Podgląd na gotowym raporcie.", "HOV reports › Look › Preview on a finished report.", "Report HOV › Aspetto › Anteprima su un report pronto.") },
   { id: "planets-3d-tile", date: "2026-12-21", area: "astro", page: "/astrology#planets",
     title: l("Kafelek 3D planet: niebo w tej chwili", "The 3D planets tile: the sky right now", "Riquadro 3D dei pianeti: il cielo adesso"),
     what: l("Obok układu słonecznego 3D (Astrologia, siatka planet): gdzie jest Wenus, które planety są retrogradacyjne, następna zmiana znaku i link do wszystkich planet. Bez pustego czarnego miejsca.", "Next to the 3D solar system (Astrology, planets grid): where Venus is, which planets are retrograde, the next change of sign and a link to all the planets. No empty black space.", "Accanto al sistema solare 3D (Astrologia, griglia dei pianeti): dove è Venere, quali pianeti sono retrogradi, il prossimo cambio di segno e il link a tutti i pianeti. Niente spazio nero vuoto."),

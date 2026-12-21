@@ -409,6 +409,11 @@ function TestRun({ k, p, t, keys, setSel }: { k: string; p: GenProduct; t: T; ke
 
 const LK = {
   title: { pl: "Wygląd raportów", en: "Look of the reports", it: "Aspetto dei report" },
+  prev: { pl: "Podgląd na gotowym raporcie", en: "Preview on a finished report", it: "Anteprima su un report pronto" },
+  prevH: { pl: "Najpierw Zapisz, potem otwórz podgląd: strona pokazuje raport z zapisanym wyglądem.", en: "Save first, then open the preview: the page shows the report with the saved look.", it: "Prima Salva, poi apri l'anteprima: la pagina mostra il report con l'aspetto salvato." },
+  prevSite: { pl: "Otwórz na stronie", en: "Open on the site", it: "Apri sul sito" },
+  prevApp: { pl: "Otwórz w aplikacji", en: "Open in the app", it: "Apri nell'app" },
+  prevNone: { pl: "Brak gotowego raportu: napisz jeden w zakładce Test.", en: "No finished report yet: write one in the Test tab.", it: "Nessun report pronto: scrivine uno nella scheda Prova." },
   header: { pl: "Nagłówek raportu", en: "Report header", it: "Intestazione del report" },
   plain: { pl: "Gładki (domyślny, bez obrazu)", en: "Plain (default, no picture)", it: "Semplice (predefinito, senza immagine)" },
   image: { pl: "Kolor przechodzący w obraz raportu (z prawej)", en: "Colour fading into the report's picture (on the right)", it: "Colore che sfuma nell'immagine del report (a destra)" },
@@ -437,9 +442,26 @@ function LookEditor({ look, set, onSave, pending }: { look: GenLook; set: (l: Ge
   const num = (k: keyof GenLook["pdf"], lo: number, hi: number) => (
     <label className="block text-xs">{LK[k][L]}<NumInput type="number" min={lo} max={hi} value={look.pdf[k]} onChange={(e) => set({ ...look, pdf: { ...look.pdf, [k]: Number(e.target.value) } })} className={cn(inputClass, "mt-1")} /></label>
   );
+  // Preview (R28): the last finished reports, opened on the site or in the app with the saved look.
+  const [ready, setReady] = useState<{ id: string; number: number; title: string | null; product: string }[] | null>(null);
+  const [pick, setPick] = useState("");
+  useEffect(() => { void supabaseBrowser().from("gen_orders").select("id,number,title,product").eq("status", "ready").order("ready_at", { ascending: false }).limit(12).then(({ data }) => { const r = (data as { id: string; number: number; title: string | null; product: string }[] | null) ?? []; setReady(r); setPick(r[0]?.id ?? ""); }); }, []);
   return (
     <Card title={LK.title[L]}>
       <div className="space-y-5">
+        <div className="rounded-xl border border-[#C6A15B]/40 bg-[#C6A15B]/5 p-4">
+          <p className="text-sm font-medium">{LK.prev[L]}</p>
+          <p className="mt-1 text-xs text-black/55 dark:text-white/55">{LK.prevH[L]}</p>
+          {ready && !ready.length ? <p className="mt-2 text-xs">{LK.prevNone[L]}</p> : (
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <select className={cn(inputClass, "min-w-0 flex-1 sm:max-w-xs")} value={pick} onChange={(e) => setPick(e.target.value)}>
+                {(ready ?? []).map((o) => <option key={o.id} value={o.id}>#{o.number} · {o.title || o.product}</option>)}
+              </select>
+              <a className={btnGhost} href={pick ? `/${loc}/account/reports/${pick}` : undefined} target="_blank" rel="noreferrer">{LK.prevSite[L]} ↗</a>
+              <a className={btnGhost} href={pick ? `/${loc}/hovapp/reports/${pick}` : undefined} target="_blank" rel="noreferrer">{LK.prevApp[L]} ↗</a>
+            </div>
+          )}
+        </div>
         <div>
           <p className="mb-2 text-xs text-black/55 dark:text-white/55">{LK.header[L]}</p>
           <div className="flex flex-wrap gap-2">
