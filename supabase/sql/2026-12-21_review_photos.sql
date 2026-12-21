@@ -1,0 +1,1 @@
+-- reviews.photo + storage policies media/reviews/<uid>/ (insert, delete own)

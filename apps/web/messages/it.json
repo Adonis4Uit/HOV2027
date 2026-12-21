@@ -2647,7 +2647,11 @@
     "bandKicker": "Recensioni",
     "bandTitle": "Parole delle Veneri della maison",
     "all": "Tutte le recensioni",
-    "house": "La maison"
+    "house": "La maison",
+    "photoAdd": "Aggiungi una foto",
+    "photoChange": "Cambia la foto",
+    "photoHint": "Tu con questo capo (facoltativa, la controlliamo prima di pubblicarla).",
+    "photoAlt": "La cliente con il capo"
   },
   "ForWhom": {
     "guest": "Resta solo in questo browser.",

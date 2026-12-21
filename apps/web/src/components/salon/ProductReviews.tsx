@@ -4,6 +4,7 @@ import { summary, withAuthors, type Review } from "@/lib/community";
 import { createClient } from "@/lib/supabase/server";
 import { Avatar, Stars } from "./Avatar";
 import { ReviewForm } from "./ReviewForm";
+import { getSettings } from "@/lib/settings";
 
 /** Reviews of a piece (and, when it has none yet, of the house) with the form to add one. */
 export async function ProductReviews({ productId }: { productId: string }) {
@@ -11,6 +12,7 @@ export async function ProductReviews({ productId }: { productId: string }) {
   const { data } = await sb.from("reviews").select("*").eq("status", "approved").eq("product_id", productId).order("created_at", { ascending: false }).limit(30);
   const list = await withAuthors(sb, (data ?? []) as Review[]);
   const { avg, n } = summary(list);
+  const photos = (await getSettings()).plus.tools.reviewPhotos;
   return (
     <section id="reviews" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-24">
       <div className="grid gap-10 lg:grid-cols-[320px_1fr]">
@@ -22,7 +24,7 @@ export async function ProductReviews({ productId }: { productId: string }) {
           </div>
           <div className="mt-8 border-t border-hairline pt-6">
             <p className="mb-4 font-display text-2xl">{t("write")}</p>
-            <ReviewForm productId={productId} />
+            <ReviewForm productId={productId} photos={photos} />
           </div>
         </div>
         <ul className="space-y-4">
@@ -43,6 +45,7 @@ export async function ProductReviews({ productId }: { productId: string }) {
                 {r.is_sample && <p className="mt-3 inline-block rounded-full bg-plum/10 px-2 py-0.5 text-[9px] tracking-[0.14em] text-plum uppercase">{t("sample")}</p>}
                 {r.title && <p className="mt-3 font-display text-xl">{r.title}</p>}
                 {r.body && <p className="mt-2 text-[15px] leading-relaxed text-muted">{r.body}</p>}
+                {photos && (r as { photo?: string | null }).photo && <img src={(r as { photo?: string }).photo} alt={t("photoAlt")} loading="lazy" className="mt-4 h-48 w-36 rounded-xl object-cover" />}
                 {r.reply && <p className="mt-4 border-l-2 border-gold pl-4 text-sm"><span className="block text-[10px] tracking-[0.2em] text-gold uppercase">{t("reply")}</span>{r.reply}</p>}
               </li>
             );

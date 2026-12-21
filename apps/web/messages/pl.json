@@ -2647,7 +2647,11 @@
     "bandKicker": "Opinie",
     "bandTitle": "Słowa Wenus z naszego domu",
     "all": "Wszystkie opinie",
-    "house": "Dom"
+    "house": "Dom",
+    "photoAdd": "Dodaj zdjęcie",
+    "photoChange": "Zmień zdjęcie",
+    "photoHint": "Ty w tej rzeczy (opcjonalnie, sprawdzamy przed publikacją).",
+    "photoAlt": "Zdjęcie klientki w tej rzeczy"
   },
   "ForWhom": {
     "guest": "Dane zostają tylko w tej przeglądarce.",

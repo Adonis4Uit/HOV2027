@@ -2647,7 +2647,11 @@
     "bandKicker": "Reviews",
     "bandTitle": "Said by the house's Venuses",
     "all": "All reviews",
-    "house": "The house"
+    "house": "The house",
+    "photoAdd": "Add a photo",
+    "photoChange": "Change the photo",
+    "photoHint": "You wearing it (optional, checked before publishing).",
+    "photoAlt": "The customer wearing the piece"
   },
   "ForWhom": {
     "guest": "This stays in this browser only.",

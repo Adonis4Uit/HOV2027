@@ -280,6 +280,7 @@ function ReviewCard({ r, t, run }: { r: Review; t: (k: K) => string; run: (p: Pr
       </div>
       {r.title && <p className="mt-2 font-medium">{r.title}</p>}
       {r.body && <p className="mt-1 text-sm opacity-75">{r.body}</p>}
+      {(r as { photo?: string | null }).photo && <a href={(r as { photo?: string }).photo} target="_blank" rel="noreferrer"><img src={(r as { photo?: string }).photo} alt="" className="mt-2 h-28 w-20 rounded-lg object-cover" /></a>}
       <textarea value={reply} onChange={(e) => setReply(e.target.value)} rows={2} placeholder={t("reply")} className={cn(textareaClass, "mt-3")} />
       <div className="mt-3 flex flex-wrap gap-2">
         {r.status !== "approved" && <button type="button" className={cn(btnPrimary, "h-8 text-xs")} onClick={() => run(sb.from("reviews").update({ status: "approved", reply: reply || null }).eq("id", r.id))}>{t("approve")}</button>}

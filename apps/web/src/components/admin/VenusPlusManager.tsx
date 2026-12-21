@@ -21,6 +21,7 @@ const TOOL: Record<PlusTool, { name: ReturnType<typeof W>; where: string }> = {
   signed: { name: W("Filtr «z metką projektanta»", "«Signed pieces» filter", "Filtro «pezzi firmati»"), where: "/shop" },
   sizeGuide: { name: W("Mój przewodnik rozmiarów", "My size guide", "La mia guida alle taglie"), where: "/account/profile" },
   flash: { name: W("Baner aukcji błyskawicznej (ostatnie 24 h)", "Flash auction banner (last 24 h)", "Banner dell’asta lampo (ultime 24 ore)"), where: "/shop" },
+  reviewPhotos: { name: W("Zdjęcia w opiniach (moderowane)", "Photos in reviews (moderated)", "Foto nelle recensioni (moderate)"), where: "/shop/…#reviews" },
   story: { name: W("Historia domu mody (Wikipedia)", "Story of the house (Wikipedia)", "Storia della maison (Wikipedia)"), where: "/shop/…" },
 };
 const T = {
