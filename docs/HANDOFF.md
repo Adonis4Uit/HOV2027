@@ -2273,3 +2273,12 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   Repo reset to origin/main c24c7fc. Order of work (RIPRESA 5): R31 report header with picture → R25/R30 check + same
   scrolling on the other 3D → R29 planet «Explore in 3D» box → R28 preview link in Look → R27 scanners (gallery) →
   icons for the 10 new reports → 3D ideas 1–10 + 3D planet per planet page → idea 21 (24 icons) → ask about 31–120, A/B/C.
+- 15:03 owner: the new reports fail («Something went wrong: product», Reset del guardaroba and La tua Luna); explain how they
+  work and how to write the wardrobe. Cause: `gen_order` reads only the SAVED `site_settings.ai_gen.value.products` (10
+  old ones). Fix (SQL, data only): `net.http_get` of raw gen-defaults.json → `jsonb_set(value,'{products}', defaults ||
+  saved)` (saved wins) → 20 products. **Procedure for future new default products: the same merge** (or Save in admin).
+- 15:10 field hints: `GenField.ph` (example inside) + `GenField.help` (line under), rendered in `ReportShop.tsx`, editable in
+  `GenManager.tsx` (two inputs per field, per language). Filled for the 10 new reports in `gen-defaults.json` (wardrobe:
+  one piece per line, colour, brand). Merged into the saved settings by SQL (adds ph/help only where missing; response
+  2446). R31 header picture: `ReportView.tsx` (`look.header === "image"` → product image or icon; `arts` prop from
+  `hovapp/reports/[id]/page.tsx`). Test order #12 (wardrobe_reset, is_test) picked up by the sweep at 14:08 UTC.

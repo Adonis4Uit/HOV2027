@@ -4,6 +4,13 @@
 > riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 21/12/2026 ore 12:30 (sessione 35, fine). Il sito online è al commit 4215c4e.
 
 
+### Richieste del 21/12 ore 15:03 (sessione 37)
+- R32. I report nuovi davano «Something went wrong: product» (Reset del guardaroba, La tua Luna). **Fatto 15:08**: i 10 report nuovi
+  sono stati aggiunti alle impostazioni salvate (prima c'erano solo i 10 vecchi). Ordine di prova n. 12 in scrittura.
+- R33. Spiegare come si compilano i campi (es. il guardaroba). **Fatto 15:12**: ogni campo può avere un esempio dentro e una riga
+  d'aiuto sotto (3 lingue, modificabili in Report HOV › Prodotti › Campi del modulo); i report nuovi li hanno già.
+- R31. Intestazione del report con immagine. **Fatto 15:12** (Aspetto › Intestazione: immagine).
+
 ### Richieste del 21/12 ore 12:38 (sessione 36, da fare)
 - R1. Creare il report HOV «oroscopo sul tema natale completo» (la pagina Oroscopo lo promette ma non esiste).
 - R2. Report di coppia: come rivolgersi anche all'altra persona (donna / uomo / neutro).
