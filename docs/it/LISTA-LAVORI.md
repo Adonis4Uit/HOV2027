@@ -22,7 +22,7 @@
 ### Grandi lavori non iniziati
 12. **HOV APP standalone**: interfaccia dentro l'APK, contenuti sincronizzati dal sito, cache, aggiornamento all'apertura / ogni X ore, impostazioni nell'app e nell'admin.
 13. **Mega upgrade pagina per pagina** (IN CORSO): fatti shop (look, Per la mia Venere), astrologia (oroscopo del mese, pianeti, case, glossario), matrice a schermo intero, tarocchi (22 pagine), numerologia (quadrato di Pitagora). Restano: account 22-25, uniformare tutte le pagine (26-28), le idee 1-30 approvate (vedi IDEE.md), le note di Adonis su 31-120.
-14. Restano delle 1-30: 21 biografie di icone della moda (serve una ricerca con le fonti), 23 capsula del compleanno più ricca. Fatte stanotte: Venus Plus, storia della maison, colori da una foto, asta lampo, avviso nel carrello, recensioni con foto, i tuoi transiti, immagine «cielo di oggi», Podcast e voce.
+14. Resta delle 1-30: 21 biografie di icone della moda (serve una ricerca con le fonti). La 23 (capsula del compleanno) è fatta il 21/12. Fatte stanotte: Venus Plus, storia della maison, colori da una foto, asta lampo, avviso nel carrello, recensioni con foto, i tuoi transiti, immagine «cielo di oggi», Podcast e voce.
 14b. Da accendere tu (spenti di default): Pezzo del giorno (Venus Lab), **Capsula del segno (Venus Lab)**, Podcast e voce (sezione nuova), foto nelle recensioni (Venus Plus). Tutto si accende anche da **Admin › Novità**.
 14c. Da provare tu: crea un buono regalo (Admin › Sconti › Buono regalo), scarica il PDF di un report, stampa il passaporto completo, guarda Admin › Report di HOV › Aspetto.
 14d. ~~Report nell'app HOV: piccole immagini nel testo~~ fatto il 21/12 (sessione 36): da provare nell'app.

@@ -6322,7 +6322,21 @@
       "giftOff": "Quest'anno il regalo è spento.",
       "shop": "Vai al negozio",
       "reading": "Una lettura per il nuovo anno",
-      "matrix": "Matrice dell'anno"
+      "matrix": "Matrice dell'anno",
+      "capTitle": "La tua capsula del compleanno",
+      "capLead": "Quando il Sole ritorna, Venere è in {venus} e la Luna in {moon}. Ecco i colori e i capi per il tuo nuovo anno.",
+      "capVenus": "Venere del ritorno",
+      "capMoon": "Luna del ritorno",
+      "capVenusH": "Come avrai voglia di vestirti quest'anno.",
+      "capMoonH": "Di cosa avrai bisogno per stare bene.",
+      "capPalette": "Palette dell'anno",
+      "capPieces": "Capi per quest'anno",
+      "capPiecesH": "Scelti per la Venere del ritorno e la tua Venere di nascita.",
+      "capEmpty": "Adesso non ci sono capi per questo cielo: ripassa nel negozio più vicino al compleanno.",
+      "capShop": "Tutti i capi per {sign}",
+      "capBoth": "entrambi i cieli",
+      "capReturn": "cielo del ritorno",
+      "capNatal": "la tua Venere"
     },
     "looks": {
       "kicker": "Comunità",

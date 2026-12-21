@@ -6322,7 +6322,21 @@
       "giftOff": "The gift is switched off this year.",
       "shop": "Go to the shop",
       "reading": "A reading for the new year",
-      "matrix": "Matrix of the year"
+      "matrix": "Matrix of the year",
+      "capTitle": "Your birthday capsule",
+      "capLead": "When the Sun returns, Venus is in {venus} and the Moon in {moon}. Here are the colours and the pieces for your new year.",
+      "capVenus": "Venus of the return",
+      "capMoon": "Moon of the return",
+      "capVenusH": "How you will want to dress this year.",
+      "capMoonH": "What you will need to feel good.",
+      "capPalette": "Palette of the year",
+      "capPieces": "Pieces for this year",
+      "capPiecesH": "Chosen for the Venus of the return and your birth Venus.",
+      "capEmpty": "No pieces for this sky right now: look again in the shop closer to your birthday.",
+      "capShop": "All the pieces for {sign}",
+      "capBoth": "both skies",
+      "capReturn": "return sky",
+      "capNatal": "your Venus"
     },
     "looks": {
       "kicker": "Community",

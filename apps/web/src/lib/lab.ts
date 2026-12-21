@@ -5,7 +5,7 @@ import { ELEMENT_OF, SIGNS, type Element, type Sign } from "@hov/astro/zodiac";
  * story, today, date night, certificate, measures, treasure hunt, trade-in, club, solar return).
  * Each one is a switch in Admin › Venus Lab (site_settings key "lab").
  */
-export const LAB_KEYS = ["wheel", "tension", "decans", "scent", "palette", "sound", "light", "story", "today", "datenight", "certificate", "measures", "hunt", "tradein", "club", "birthday", "horoscope", "look"] as const;
+export const LAB_KEYS = ["wheel", "tension", "decans", "scent", "palette", "sound", "light", "story", "today", "datenight", "certificate", "measures", "hunt", "tradein", "club", "birthday", "birthdayCapsule", "horoscope", "look"] as const;
 export type LabKey = (typeof LAB_KEYS)[number];
 export type LabSettings = Record<LabKey, boolean> & { birthdayPercent: number };
 export const LAB_DEFAULT: LabSettings = { ...(Object.fromEntries(LAB_KEYS.map((k) => [k, true])) as Record<LabKey, boolean>), birthdayPercent: 10 };

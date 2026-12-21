@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "birthday-capsule", date: "2026-12-21", area: "account", page: "/birthday#capsule", admin: "/admin/lab",
+    title: l("Kapsuła urodzinowa", "Birthday capsule", "Capsula del compleanno"),
+    what: l("Na stronie urodzin: niebo w chwili powrotu Słońca (Wenus i Księżyc), paleta roku z Wenus powrotu i do 6 rzeczy ze sklepu dobranych do obu Wenus (powrotu i urodzeniowej).", "On the birthday page: the sky at the solar return (Venus and Moon), the palette of the year from the Venus of the return and up to 6 shop pieces chosen for both Venuses (return and birth).", "Nella pagina del compleanno: il cielo al ritorno del Sole (Venere e Luna), la palette dell'anno dalla Venere del ritorno e fino a 6 capi del negozio scelti per entrambe le Veneri (ritorno e nascita)."),
+    where: l("Extra › Urodziny (zalogowana osoba z datą urodzenia). Włącz/wyłącz: Admin › Venus Lab › „Kapsuła urodzinowa”.", "Extra › Birthday (signed in, with a birth date). On/off: Admin › Venus Lab › «Birthday capsule».", "Extra › Compleanno (con accesso e data di nascita). Acceso/spento: Admin › Venus Lab › «Capsula del compleanno».") },
   { id: "app-report-pics", date: "2026-12-21", area: "account", page: "/hovapp/reports", admin: "/admin/reports",
     title: l("Raporty w HOV APP: małe obrazy w tekście", "Reports in the HOV APP: small pictures in the text", "Report nell'app HOV: piccole immagini nel testo"),
     what: l("Raport otwarty w aplikacji pokazuje teraz te same małe obrazy w tekście co strona (znak, karta, liczba…), według ustawień zakładki „Wygląd”.", "A report opened in the app now shows the same small pictures in the text as the site (sign, card, number…), following the «Look» tab.", "Un report aperto nell'app ora mostra le stesse piccole immagini nel testo del sito (segno, carta, numero…), secondo la scheda «Aspetto»."),

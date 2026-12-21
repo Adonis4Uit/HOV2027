@@ -2037,3 +2037,9 @@ Owner's notes of 21/12 (all from his phone screenshots). Replies to the owner on
   passes `picSrc` (from `getUiMedia` + `getSiteImages().emblems`). The PDF from the app uses the same pictures.
   What's new item `app-report-pics`. Not tested live (no browser in the sandbox); `pnpm build` passed.
 - Next: (b) idea 23 richer birthday capsule, then idea 21 style-icon biographies.
+- Done (b, idea 23): **birthday capsule** on `/birthday#capsule` (`app/[locale]/(site)/birthday/page.tsx`): Venus and Moon
+  signs at the solar return (`eclipticLongitude` at `ret`), palette of the year `PALETTES[venus of the return]`, up to 6
+  available pieces scored 2 = Venus of the return, 1 = birth Venus (`profile.venus_sign`), badge «both skies / return sky /
+  your Venus», link `/shop?venus=<sign>`. Switch: new Lab key `birthdayCapsule` (`lib/lab.ts`, Admin › Venus Lab, on by
+  default). Texts `Extras.birthday.cap*` PL/EN/IT. What's new item `birthday-capsule`. Build passed; not tested live.
+- Next: idea 21 style-icon biographies (needs research with sources).

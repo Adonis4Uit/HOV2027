@@ -9,6 +9,12 @@ import { Link } from "@/i18n/navigation";
 import { personalCycles, yearArcanum } from "@/lib/numerology";
 import { getSettings } from "@/lib/settings";
 import { solarReturn } from "@/lib/sky";
+import { eclipticLongitude } from "@hov/astro";
+import { toZodiac, type Sign } from "@hov/astro/zodiac";
+import { listProducts } from "@/lib/catalog";
+import { signNames } from "@/lib/i18n-helpers";
+import { productImage } from "@/lib/media";
+import { PALETTES } from "@/lib/style";
 import { getSession } from "@/lib/supabase/server";
 import { arcanum, pickLang } from "@/lib/tarot";
 
@@ -53,6 +59,17 @@ export default async function BirthdayPage({ params }: { params: Promise<{ local
   const inMonth = now.getMonth() + 1 === bm;
   const gift = inMonth ? ((await supabase.rpc("birthday_code")).data as { code: string; percent: number; ends_at: string } | null) : null;
   const name = String(profile?.full_name ?? "").split(" ")[0];
+  // Idea 23 — birthday capsule (Admin › Venus Lab › «Birthday capsule»): the sky at the solar return (Venus and Moon),
+  // the palette of the year from that Venus, and the pieces of the shop chosen for both Venuses.
+  const cap = settings.lab.birthdayCapsule !== false && ret ? await (async () => {
+    const vr = toZodiac(eclipticLongitude("Venus", ret)).sign as Sign;
+    const mr = toZodiac(eclipticLongitude("Moon", ret)).sign as Sign;
+    const natal = (profile?.venus_sign as Sign | null) ?? null;
+    const all = (await listProducts()).filter((p) => !p.sold && !p.reserved);
+    const score = (p: { venus: Sign[] }) => (p.venus.includes(vr) ? 2 : 0) + (natal && p.venus.includes(natal) ? 1 : 0);
+    const pieces = all.filter((p) => score(p) > 0).sort((a, b) => score(b) - score(a) || a.venus.indexOf(vr) - b.venus.indexOf(vr)).slice(0, 6);
+    return { vr, mr, natal, pieces, score, names: (await signNames()).signs };
+  })() : null;
   const fmt = (d: Date, time = false) => d.toLocaleString(locale, { day: "numeric", month: "long", year: "numeric", ...(time ? { hour: "2-digit", minute: "2-digit", timeZone: (profile?.birth_tz as string) || "Europe/Warsaw" } : {}) });
   return (
     <div className="pb-24">
@@ -102,6 +119,55 @@ export default async function BirthdayPage({ params }: { params: Promise<{ local
           <Link href={`/matrix?d=${birth}&me=1`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline px-5 py-2 text-center text-[10px] leading-snug tracking-[0.2em] uppercase hover:border-ink"><Icon name="matrix" className="h-4 w-4 shrink-0" /> {t("matrix")}</Link>
         </div>
       </section>
+      {cap && (
+        <section id="capsule" className="mx-auto mt-10 max-w-[1100px] scroll-mt-24 px-6">
+          <div className="rounded-3xl border border-hairline p-6 md:p-10">
+            <p className="flex items-center gap-2 text-[11px] tracking-[0.28em] text-gold uppercase"><Icon name="gift" className="h-4 w-4" /> {t("capTitle")}</p>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{t("capLead", { venus: cap.names[cap.vr] ?? cap.vr, moon: cap.names[cap.mr] ?? cap.mr })}</p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              <div className="rounded-2xl border border-hairline p-4">
+                <p className="text-[10px] tracking-[0.2em] text-muted uppercase">{t("capVenus")}</p>
+                <p className="mt-1 font-display text-2xl">{cap.names[cap.vr] ?? cap.vr}</p>
+                <p className="mt-1 text-xs text-muted">{t("capVenusH")}</p>
+              </div>
+              <div className="rounded-2xl border border-hairline p-4">
+                <p className="text-[10px] tracking-[0.2em] text-muted uppercase">{t("capMoon")}</p>
+                <p className="mt-1 font-display text-2xl">{cap.names[cap.mr] ?? cap.mr}</p>
+                <p className="mt-1 text-xs text-muted">{t("capMoonH")}</p>
+              </div>
+              <div className="rounded-2xl border border-hairline p-4">
+                <p className="text-[10px] tracking-[0.2em] text-muted uppercase">{t("capPalette")}</p>
+                <div className="mt-2 flex gap-2">
+                  {PALETTES[cap.vr].map((c) => <span key={c} className="h-9 flex-1 rounded-lg border border-black/10" style={{ background: c }} title={c} />)}
+                </div>
+              </div>
+            </div>
+            <h3 className="mt-8 font-display text-2xl">{t("capPieces")}</h3>
+            <p className="mt-1 text-xs text-muted">{t("capPiecesH")}</p>
+            {cap.pieces.length ? (
+              <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3">
+                {cap.pieces.map((p) => {
+                  const img = productImage(p);
+                  const sc = cap.score(p);
+                  return (
+                    <Link key={p.slug} href={`/shop/${p.slug}`} className="group block min-w-0">
+                      <span className="relative block aspect-[3/4] overflow-hidden rounded-2xl bg-ink/5">
+                        {img && <Image src={img} alt={p.title} fill sizes="(min-width: 768px) 30vw, 45vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
+                        <span className="absolute top-2 left-2 rounded-full bg-black/55 px-2 py-0.5 text-[9px] tracking-[0.14em] text-white uppercase backdrop-blur-sm">{sc >= 3 ? t("capBoth") : sc === 2 ? t("capReturn") : t("capNatal")}</span>
+                      </span>
+                      <span className="mt-2 block truncate text-sm">{p.title}</span>
+                      <span className="block truncate text-xs text-muted">{p.maker} · {p.era}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="mt-4 text-sm text-muted">{t("capEmpty")}</p>
+            )}
+            <Link href={`/shop?venus=${cap.vr}`} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline px-5 text-[10px] tracking-[0.2em] uppercase">{t("capShop", { sign: cap.names[cap.vr] ?? cap.vr })} <Icon name="arrow" className="h-4 w-4" /></Link>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

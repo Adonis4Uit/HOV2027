@@ -6322,7 +6322,21 @@
       "giftOff": "W tym roku prezent jest wyłączony.",
       "shop": "Do sklepu",
       "reading": "Odczyt na nowy rok",
-      "matrix": "Matryca roku"
+      "matrix": "Matryca roku",
+      "capTitle": "Twoja kapsuła urodzinowa",
+      "capLead": "W chwili powrotu Słońca Wenus jest w znaku {venus}, a Księżyc w znaku {moon}. Oto kolory i rzeczy na Twój nowy rok.",
+      "capVenus": "Wenus powrotu",
+      "capMoon": "Księżyc powrotu",
+      "capVenusH": "Jak będziesz chcieć się ubierać w tym roku.",
+      "capMoonH": "Czego będziesz potrzebować, żeby czuć się dobrze.",
+      "capPalette": "Paleta roku",
+      "capPieces": "Rzeczy na ten rok",
+      "capPiecesH": "Wybrane dla Wenus powrotu i Twojej Wenus urodzeniowej.",
+      "capEmpty": "Teraz nie ma rzeczy dla tego nieba: zajrzyj do sklepu bliżej urodzin.",
+      "capShop": "Wszystkie rzeczy dla {sign}",
+      "capBoth": "oba nieba",
+      "capReturn": "niebo powrotu",
+      "capNatal": "Twoja Wenus"
     },
     "looks": {
       "kicker": "Społeczność",
