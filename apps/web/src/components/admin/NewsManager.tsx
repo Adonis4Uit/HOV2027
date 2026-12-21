@@ -3,6 +3,7 @@ import { useLocale } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
+import type { Features } from "@/lib/features";
 import type { LabSettings } from "@/lib/lab";
 import type { Podcast } from "@/lib/podcast";
 import { setSetting } from "@/lib/save-setting";
@@ -31,14 +32,14 @@ const T = {
 const SEEN = "hov-news-seen";
 
 /** The list of new features, grouped by day, with filters, links and live on/off switches. */
-export function NewsManager({ plus, lab, podcast, capsule, pieceDay }: { plus: VenusPlus; lab: LabSettings; podcast: Podcast; capsule: Record<string, unknown>; pieceDay: Record<string, unknown> }) {
+export function NewsManager({ plus, lab, podcast, capsule, pieceDay, features }: { plus: VenusPlus; lab: LabSettings; podcast: Podcast; capsule: Record<string, unknown>; pieceDay: Record<string, unknown>; features: Features }) {
   const loc = useLocale();
   const L = (["pl", "en", "it"].includes(loc) ? loc : "en") as L;
   const toast = useToast();
   const [area, setArea] = useState<NewsArea | "all">("all");
   const [q, setQ] = useState("");
   const [only, setOnly] = useState<"all" | "on" | "off">("all");
-  const [st, setSt] = useState({ plus, lab, podcast, capsule, pieceDay });
+  const [st, setSt] = useState({ plus, lab, podcast, capsule, pieceDay, features });
   const [busy, setBusy] = useState<string | null>(null);
   const [seen, setSeen] = useState<string[] | null>(null);
   // What was already seen in this browser: the rest is marked «new», then remembered.
@@ -53,6 +54,7 @@ export function NewsManager({ plus, lab, podcast, capsule, pieceDay }: { plus: V
     if (!g) return null;
     if (g.set === "plus") return !!st.plus.tools[g.key as keyof VenusPlus["tools"]];
     if (g.set === "lab") return !!st.lab[g.key as keyof LabSettings];
+    if (g.set === "feature") return (st.features as Record<string, boolean | undefined>)[g.key] !== false;
     if (g.set === "podcast") return !!st.podcast.on;
     if (g.set === "capsule") return st.capsule.on === true;
     return st.pieceDay.on === true;
@@ -65,6 +67,7 @@ export function NewsManager({ plus, lab, podcast, capsule, pieceDay }: { plus: V
     let r: { ok: boolean; error?: string };
     if (g.set === "plus") { const next = { ...st.plus, tools: { ...st.plus.tools, [g.key]: v } }; r = await setSetting("venus_plus", next); if (r.ok) setSt((s) => ({ ...s, plus: next })); }
     else if (g.set === "lab") { const next = { ...st.lab, [g.key]: v }; r = await setSetting("lab", next); if (r.ok) setSt((s) => ({ ...s, lab: next })); }
+    else if (g.set === "feature") { const next = { ...st.features, [g.key]: v } as Features; r = await setSetting("features", next); if (r.ok) setSt((s) => ({ ...s, features: next })); }
     else if (g.set === "podcast") { const next = { ...st.podcast, on: v }; r = await setSetting("podcast", next); if (r.ok) setSt((s) => ({ ...s, podcast: next })); }
     else if (g.set === "capsule") { const next = { percent: 10, min: 3, ...st.capsule, on: v }; r = await setSetting("capsule", next); if (r.ok) setSt((s) => ({ ...s, capsule: next })); }
     else { const next = { percent: 15, label: "★", ...st.pieceDay, on: v }; r = await setSetting("piece_day", next); if (r.ok) setSt((s) => ({ ...s, pieceDay: next })); }
