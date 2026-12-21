@@ -671,7 +671,7 @@ export function AiManager({ initial, aiInitial, calls, startTab, genInitial }: {
           </div>
           <p className="mb-3 text-xs text-black/45 dark:text-white/45">{t.showing} {Math.min(200, logRows.length)} {t.of} {logRows.length}</p>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] text-sm">
+            <table className="w-full min-w-[960px] text-xs">
               <thead>
                 <tr className="text-left text-[10px] tracking-[0.14em] text-black/45 uppercase dark:text-white/45">
                   <th className="py-2 pr-3">{t.when}</th><th className="py-2 pr-3">{t.tool}</th><th className="py-2 pr-3">{t.model}</th><th className="py-2 pr-3">{t.who}</th><th className="py-2 pr-3 text-right">{t.ms}</th><th className="py-2 pr-3 text-right">{t.tokens}</th><th className="py-2 pr-3 text-right">{t.cost}</th><th className="py-2">{t.error}</th>
@@ -682,12 +682,12 @@ export function AiManager({ initial, aiInitial, calls, startTab, genInitial }: {
                   <tr key={c.id} className="border-t border-black/[0.05] align-top dark:border-white/10">
                     <td className="py-2 pr-3 whitespace-nowrap">{when(c.at)}</td>
                     <td className="py-2 pr-3 whitespace-nowrap">{c.kind}</td>
-                    <td className="min-w-[13rem] py-2 pr-3">{c.model ? <ModelChip id={c.model} /> : "—"}</td>
+                    <td className="w-[15rem] min-w-[13rem] py-2 pr-3">{c.model ? <ModelChip id={c.model} /> : "—"}</td>
                     <td className="py-2 pr-3 whitespace-nowrap">{c.who.startsWith("u:") ? t.member : t.guest}</td>
                     <td className="py-2 pr-3 text-right whitespace-nowrap">{c.ms ? `${(c.ms / 1000).toFixed(1)} s` : "—"}</td>
                     <td className="py-2 pr-3 text-right whitespace-nowrap">{c.tokens_in ?? "—"}/{c.tokens_out ?? "—"}</td>
                     <td className="py-2 pr-3 text-right whitespace-nowrap">{c.cost_usd != null ? usd(c.cost_usd) : "—"}</td>
-                    <td className={cn("py-2 text-xs break-words", c.ok ? "text-emerald-700 dark:text-emerald-300" : "text-red-700 dark:text-red-300")}>{c.ok ? t.ok : c.error}</td>
+                    <td title={c.ok ? undefined : (c.error ?? "")} className={cn("min-w-[17rem] max-w-[26rem] py-2 text-xs leading-snug", c.ok ? "text-emerald-700 dark:text-emerald-300" : "text-red-700 dark:text-red-300")}><span className="line-clamp-3 break-words">{c.ok ? t.ok : c.error}</span></td>
                   </tr>
                 ))}
               </tbody>

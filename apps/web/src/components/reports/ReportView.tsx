@@ -67,7 +67,7 @@ export function ReportBody({ text, app = false, middle, explain, explainL, pics 
         let el: React.ReactNode;
         const pic = slots.indexOf(i) >= 0 ? pics[slots.indexOf(i)] : undefined;
         // eslint-disable-next-line @next/next/no-img-element
-        const fig = pic ? <figure key={`p${i}`} className={cn("float-right mb-2 ml-4 w-28 sm:w-36", slots.indexOf(i) % 2 && "sm:float-left sm:mr-4 sm:ml-0")}><img src={pic.url} alt={pic.caption} loading="lazy" className="aspect-square w-full rounded-2xl border border-gold/30 object-cover shadow-[0_14px_30px_-18px_rgba(0,0,0,.5)]" /><figcaption className="mt-1.5 text-center text-[10.5px] leading-snug opacity-60">{pic.caption}</figcaption></figure> : null;
+        const fig = pic ? <figure key={`p${i}`} className={cn("float-right mb-2 ml-4 w-28 sm:w-36", slots.indexOf(i) % 2 === 1 && "sm:float-left sm:mr-4 sm:ml-0")}><img src={pic.url} alt={pic.caption} loading="lazy" className="aspect-square w-full rounded-2xl border border-gold/30 object-cover shadow-[0_14px_30px_-18px_rgba(0,0,0,.5)]" /><figcaption className="mt-1.5 text-center text-[10.5px] leading-snug opacity-60">{pic.caption}</figcaption></figure> : null;
         if (s.startsWith("## ")) el = <h2 key={i} className={cn("clear-both pt-5 font-display text-2xl leading-tight", app ? "text-[color:var(--app-ink)]" : "text-ink")}>{s.slice(3)}</h2>;
         else {
           const im = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(s);

@@ -54,7 +54,7 @@ export function GenManager({ initial, banner }: { initial: GenSettings; banner?:
   const toast = useToast();
   const [g, setG] = useState<GenSettings>(initial);
   const [sel, setSel] = useState<string>(Object.keys(initial.products)[0] ?? "");
-  const [tab, setTab] = useState<"problems" | "products" | "rules" | "orders" | "reviews" | "stats" | "test">("products");
+  const [tab, setTab] = useState<"problems" | "products" | "rules" | "orders" | "reviews" | "stats" | "test" | "look">("products");
   const [focus, setFocus] = useState<string | null>(null);
   const [issues, setIssues] = useState(0);
   // ?g=problems&o=<order id> (links in the admin e-mails and notifications) opens that order's terminal.
