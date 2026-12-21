@@ -2029,3 +2029,11 @@ Owner's notes of 21/12 (all from his phone screenshots). Replies to the owner on
 - Next, in order (from RIPRESA): (a) small pictures in report text inside the HOV APP — **asked the owner for the ok**;
   (b) idea 23 richer birthday capsule, idea 21 style-icon biographies; (c) owner's notes on ideas 31–120 + proposals
   A/B/C; (d) HOV APP standalone.
+- 12:3x owner: «Sì» to (a) small pictures in the HOV APP report; ideas 31–120 / A-B-C not looked at yet → after (a) go on
+  with ideas 23 and 21.
+- Done (a): **small pictures in the HOV APP report**. `ReportView` new prop `picSrc` {ui, emblems}: when the page has no
+  server-computed `pics` (the app reads the order in the browser) it runs `reportPics()` in a `useMemo` once the order is
+  loaded (same `look.inText` / `inTextMax` of Admin › HOV reports › Look). `app/[locale]/hovapp/reports/[id]/page.tsx`
+  passes `picSrc` (from `getUiMedia` + `getSiteImages().emblems`). The PDF from the app uses the same pictures.
+  What's new item `app-report-pics`. Not tested live (no browser in the sandbox); `pnpm build` passed.
+- Next: (b) idea 23 richer birthday capsule, then idea 21 style-icon biographies.

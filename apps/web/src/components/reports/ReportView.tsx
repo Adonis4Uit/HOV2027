@@ -4,7 +4,7 @@
  * shows the text with its "## " headings, saves it as PDF, copies or shares it, and asks for a review when ready.
  */
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
 import type { GenLook, GenOrder } from "@/lib/gen";
@@ -12,7 +12,7 @@ import { genExplain, genGet, genStart, printReport } from "@/lib/gen-client";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { cleanReport } from "@/lib/gen-text";
 import { downloadPdf, downloadText } from "@/lib/pdf/download";
-import { jpegBytes, reportVisuals, type ReportPic } from "@/lib/report-visuals";
+import { jpegBytes, reportPics, reportVisuals, type ReportPic } from "@/lib/report-visuals";
 import { svgJpeg } from "@/lib/report-chart";
 import { ReportChart, ReportClosing, ReportHero } from "./ReportHero";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
@@ -117,11 +117,13 @@ export async function reportPdf(o: GenOrder, kicker: string, locale: string, ban
   });
 }
 
-export function ReportView({ id, initial, app = false, kicker, aiLabel = true, banner, signs, look, art, pics = [] }: { id: string; initial: GenOrder | null; app?: boolean; kicker: string; aiLabel?: boolean; banner?: string | null; signs?: Record<string, string>; look?: GenLook; art?: string | null; pics?: ReportPic[] }) {
+export function ReportView({ id, initial, app = false, kicker, aiLabel = true, banner, signs, look, art, pics: picsIn, picSrc }: { id: string; initial: GenOrder | null; app?: boolean; /** HOV APP: the order is read in the browser, so the small pictures are worked out here from these sources. */ picSrc?: { ui: Record<string, string>; emblems: Record<string, string> }; kicker: string; aiLabel?: boolean; banner?: string | null; signs?: Record<string, string>; look?: GenLook; art?: string | null; pics?: ReportPic[] }) {
   const t = useTranslations("Reports");
   const tl = useTranslations("Legal");
   const locale = useLocale();
   const [o, setO] = useState<GenOrder | null>(initial);
+  // Small pictures in the text: given by the site page (worked out on the server), or worked out here in the app.
+  const pics = useMemo<ReportPic[]>(() => picsIn ?? (o && picSrc && look?.inText !== false ? reportPics(o, locale, picSrc.ui, picSrc.emblems, look?.inTextMax) : []), [picsIn, o, picSrc, look, locale]);
   const [copied, setCopied] = useState(false);
   const [pdfBusy, setPdfBusy] = useState(false);
   const started = useRef(false);

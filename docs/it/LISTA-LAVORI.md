@@ -25,7 +25,7 @@
 14. Restano delle 1-30: 21 biografie di icone della moda (serve una ricerca con le fonti), 23 capsula del compleanno più ricca. Fatte stanotte: Venus Plus, storia della maison, colori da una foto, asta lampo, avviso nel carrello, recensioni con foto, i tuoi transiti, immagine «cielo di oggi», Podcast e voce.
 14b. Da accendere tu (spenti di default): Pezzo del giorno (Venus Lab), **Capsula del segno (Venus Lab)**, Podcast e voce (sezione nuova), foto nelle recensioni (Venus Plus). Tutto si accende anche da **Admin › Novità**.
 14c. Da provare tu: crea un buono regalo (Admin › Sconti › Buono regalo), scarica il PDF di un report, stampa il passaporto completo, guarda Admin › Report di HOV › Aspetto.
-14d. Report nell'app HOV: le piccole immagini nel testo per ora ci sono solo sul sito (nell'app si possono aggiungere).
+14d. ~~Report nell'app HOV: piccole immagini nel testo~~ fatto il 21/12 (sessione 36): da provare nell'app.
 15. Nuove skin del sito, set di icone alternativi (Higgsfield, economico), più effetti.
 
 ### Iniziati ma non finiti

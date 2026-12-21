@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "app-report-pics", date: "2026-12-21", area: "account", page: "/hovapp/reports", admin: "/admin/reports",
+    title: l("Raporty w HOV APP: małe obrazy w tekście", "Reports in the HOV APP: small pictures in the text", "Report nell'app HOV: piccole immagini nel testo"),
+    what: l("Raport otwarty w aplikacji pokazuje teraz te same małe obrazy w tekście co strona (znak, karta, liczba…), według ustawień zakładki „Wygląd”.", "A report opened in the app now shows the same small pictures in the text as the site (sign, card, number…), following the «Look» tab.", "Un report aperto nell'app ora mostra le stesse piccole immagini nel testo del sito (segno, carta, numero…), secondo la scheda «Aspetto»."),
+    where: l("HOV APP › Raporty › raport. Włącz/wyłącz: Admin › Raporty HOV › Wygląd › „Małe obrazy w tekście”.", "HOV APP › Reports › a report. On/off: Admin › HOV reports › Look › «Small pictures in the text».", "HOV APP › Report › un report. Acceso/spento: Admin › Report di HOV › Aspetto › «Piccole immagini nel testo».") },
   { id: "passport-full", date: "2026-12-21", area: "account", page: "/account/passports", admin: "/admin/hovapp",
     title: l("Paszport do druku: pełny (czarny)", "Printable passport: full (black)", "Passaporto da stampare: completo (nero)"),
     what: l("Czarny paszport na jednej stronie A4: tło żywiołu, stopnie, dekany, miejsce, linie MRZ, cztery pozycje, archetyp i paleta. Prosty (biały) zostaje jako druga opcja.", "The black passport on one A4 page: the element's background, degrees, decans, place, MRZ lines, the four placements, archetype and palette. The simple (white) one stays as the other choice.", "Il passaporto nero su un foglio A4: sfondo dell'elemento, gradi, decani, luogo, righe MRZ, le quattro posizioni, archetipo e palette. Quello semplice (bianco) resta come seconda scelta."),
