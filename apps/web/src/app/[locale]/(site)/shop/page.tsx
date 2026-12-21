@@ -29,6 +29,7 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
   const st = await getSettings();
   if (!st.shopEnabled) return <ShopClosed />;
   const t = await getTranslations("Shop");
+  const tct = await getTranslations("ColourTry");
   const tm = await getTranslations("Home.manifesto");
   const { signs, signsIn } = await signNames();
   const labels = await productCardLabels();
@@ -49,6 +50,7 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
       <PageHero page="shop" image={heroImg.shop} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-12">
         <a href="#pieces" className={heroBtn}>{t("browse")}</a>
         <Link href="/shop/sold" className={heroBtnGhost}>{t("soldArchive")} →</Link>
+        {st.plus.tools.colours && <Link href="/shop/colours" className={heroBtnGhost}>{tct("title")} →</Link>}
       </PageHero>
       <FlashAuction locale={locale} className="mx-auto mb-6 max-w-[1440px] px-4 sm:px-6" />
       <PieceOfDay locale={locale} className="mx-auto mb-12 max-w-[1440px] px-4 sm:px-6" />

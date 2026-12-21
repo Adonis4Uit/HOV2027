@@ -8556,5 +8556,44 @@
     "kicker": "Flash auction",
     "from": "from {price}",
     "cta": "Bid"
+  },
+  "ColourTry": {
+    "back": "Shop",
+    "kicker": "Try a colour",
+    "title": "Your colours from a photo",
+    "lead": "Take a selfie in daylight, tap your skin, then your hair: discover your colour season, its palette and the pieces that suit it.",
+    "pick": "Take or choose a photo",
+    "another": "Another photo",
+    "privacy": "The photo stays in your browser: we never send it or save it.",
+    "tapSkin": "Tap your skin (cheek or forehead)",
+    "tapHair": "Now tap your hair",
+    "again": "Tap again to change",
+    "skin": "Skin",
+    "hair": "Hair",
+    "reset": "Start again",
+    "your": "Your season",
+    "pieces": "Pieces in your palette",
+    "note": "A quick test, not a professional colour analysis. Light and camera change colours.",
+    "s1": "Stand by a window, without make-up and without filters.",
+    "s2": "Choose the photo and tap your skin, then your hair.",
+    "s3": "See your season, its palette and the pieces that suit it.",
+    "season": {
+      "spring": {
+        "name": "Spring",
+        "text": "Warm and light: peach, coral, creamy gold, fresh greens."
+      },
+      "summer": {
+        "name": "Summer",
+        "text": "Cool and soft: powder pink, lavender, grey-blue, silver."
+      },
+      "autumn": {
+        "name": "Autumn",
+        "text": "Warm and deep: rust, mustard, olive, chocolate, gold."
+      },
+      "winter": {
+        "name": "Winter",
+        "text": "Cool and contrasted: black, white, burgundy, sapphire, fuchsia."
+      }
+    }
   }
 }

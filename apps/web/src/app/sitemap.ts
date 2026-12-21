@@ -39,7 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("venus")) for (const s of SIGNS) paths.push({ p: `/venus/${s}`, prio: 0.7, freq: "monthly" });
   if (on("readings")) for (const k of READING_KINDS) paths.push({ p: `/readings/${k}`, prio: 0.6, freq: "monthly" });
   if (settings.shopEnabled) {
-    paths.push({ p: "/shop", prio: 0.9, freq: "daily" });
+    paths.push({ p: "/shop", prio: 0.9, freq: "daily" }, { p: "/shop/colours", prio: 0.4, freq: "monthly" });
     for (const pr of products) paths.push({ p: `/shop/${pr.slug}`, prio: 0.7, freq: "weekly" });
   }
   if (on("journal")) for (const a of articles) paths.push({ p: `/journal/${a.slug}`, prio: 0.6, freq: "monthly", mod: a.published_at ?? undefined });

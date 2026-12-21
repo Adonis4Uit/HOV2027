@@ -8556,5 +8556,44 @@
     "kicker": "Asta lampo",
     "from": "da {price}",
     "cta": "Fai un’offerta"
+  },
+  "ColourTry": {
+    "back": "Shop",
+    "kicker": "Prova colore",
+    "title": "I tuoi colori da una foto",
+    "lead": "Fai un selfie alla luce del giorno, tocca la pelle, poi i capelli: scopri la tua stagione armocromatica, la sua palette e i capi che le stanno bene.",
+    "pick": "Scatta o scegli una foto",
+    "another": "Un’altra foto",
+    "privacy": "La foto resta nel tuo browser: non la inviamo né la salviamo da nessuna parte.",
+    "tapSkin": "Tocca la pelle (guancia o fronte)",
+    "tapHair": "Ora tocca i capelli",
+    "again": "Tocca di nuovo per cambiare",
+    "skin": "Pelle",
+    "hair": "Capelli",
+    "reset": "Ricomincia",
+    "your": "La tua stagione",
+    "pieces": "Capi nella tua palette",
+    "note": "Un test veloce, non un’analisi armocromatica professionale. Luce e fotocamera cambiano i colori.",
+    "s1": "Mettiti vicino a una finestra, senza trucco e senza filtri.",
+    "s2": "Scegli la foto e tocca la pelle, poi i capelli.",
+    "s3": "Guarda la tua stagione, la sua palette e i capi che le stanno bene.",
+    "season": {
+      "spring": {
+        "name": "Primavera",
+        "text": "Calda e luminosa: pesca, corallo, oro crema, verdi freschi."
+      },
+      "summer": {
+        "name": "Estate",
+        "text": "Fredda e morbida: rosa cipria, lavanda, grigio-azzurro, argento."
+      },
+      "autumn": {
+        "name": "Autunno",
+        "text": "Calda e profonda: ruggine, senape, oliva, cioccolato, oro."
+      },
+      "winter": {
+        "name": "Inverno",
+        "text": "Fredda e contrastata: nero, bianco, bordeaux, zaffiro, fucsia."
+      }
+    }
   }
 }

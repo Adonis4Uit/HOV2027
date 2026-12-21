@@ -8556,5 +8556,44 @@
     "kicker": "Aukcja błyskawiczna",
     "from": "od {price}",
     "cta": "Licytuj"
+  },
+  "ColourTry": {
+    "back": "Sklep",
+    "kicker": "Przymierz kolor",
+    "title": "Twoje kolory ze zdjęcia",
+    "lead": "Zrób selfie przy dziennym świetle, dotknij skóry, potem włosów: odkryjesz swoją porę kolorystyczną, jej paletę i rzeczy, które do niej pasują.",
+    "pick": "Zrób lub wybierz zdjęcie",
+    "another": "Inne zdjęcie",
+    "privacy": "Zdjęcie zostaje w Twojej przeglądarce: nigdzie go nie wysyłamy i nie zapisujemy.",
+    "tapSkin": "Dotknij skóry (policzek lub czoło)",
+    "tapHair": "Teraz dotknij włosów",
+    "again": "Dotknij ponownie, aby zmienić",
+    "skin": "Skóra",
+    "hair": "Włosy",
+    "reset": "Od nowa",
+    "your": "Twoja pora",
+    "pieces": "Rzeczy w Twojej palecie",
+    "note": "Szybki test, nie profesjonalna analiza kolorystyczna. Światło i aparat zmieniają kolory.",
+    "s1": "Stań przy oknie, bez makijażu i bez filtrów.",
+    "s2": "Wybierz zdjęcie i dotknij skóry, potem włosów.",
+    "s3": "Zobacz swoją porę, jej paletę i rzeczy, które do niej pasują.",
+    "season": {
+      "spring": {
+        "name": "Wiosna",
+        "text": "Ciepła i jasna: brzoskwinia, koral, kremowe złoto, świeże zielenie."
+      },
+      "summer": {
+        "name": "Lato",
+        "text": "Chłodne i miękkie: pudrowy róż, lawenda, szaroniebieski, srebro."
+      },
+      "autumn": {
+        "name": "Jesień",
+        "text": "Ciepła i głęboka: rdza, musztarda, oliwka, czekolada, złoto."
+      },
+      "winter": {
+        "name": "Zima",
+        "text": "Chłodna i kontrastowa: czerń, biel, bordo, szafir, fuksja."
+      }
+    }
   }
 }
