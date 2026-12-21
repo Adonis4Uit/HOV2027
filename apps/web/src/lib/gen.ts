@@ -13,8 +13,9 @@ import { arcana, numerology, personalCycles, reduce, yearArcanum, letters, LETTE
 import { nextPhase } from "./sky";
 
 export type GL = { pl: string; en: string; it: string };
-export type GenField = { k: string; t: "text" | "name" | "date" | "time" | "textarea" | "select" | "number"; l: GL; req?: boolean; o?: { v: string; l: GL }[] };
-export type GenCalc = "matrix" | "couple" | "numerology" | "year" | "chinese" | "name" | "none";
+export type GenField = { k: string; t: "text" | "name" | "date" | "time" | "textarea" | "select" | "number" | "city"; l: GL; req?: boolean; o?: { v: string; l: GL }[] };
+/** natal = the full birth chart, computed by /api/natal when the order is sent (needs fields date, time?, city?). */
+export type GenCalc = "matrix" | "couple" | "numerology" | "year" | "chinese" | "name" | "natal" | "none";
 export type GenProduct = {
   active: boolean;
   place: "site" | "app" | "both";

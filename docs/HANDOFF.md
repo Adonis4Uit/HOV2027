@@ -2240,3 +2240,19 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - 15:2x done (R4): `OrderDetail` (GenProblems.tsx) opens in «Simple»: one plain sentence per status (`SX`), the reason of
   the last failed model (`hintOf`), the attempt strips and the actions; «Technical» = the facts grid, models with
   settings, terminal and detailed info as before.
+- 14:44 owner (6 screenshots):
+  25. Matrix (normal): «Read my matrix» scrolls to the top of the page; it must bring the view to the generated matrix
+      (Matrix Pro already does it).
+  26. The new attached «›» arrow must disappear when the strip reaches its end (22 energies row: it stays over the last).
+  27. Scanners (clothes scanner in Extra, and the shop selfie/colour try): the photo can only be TAKEN. Needed: the big
+      box on top = camera on phones / drag or choose a file on computers; the button below «Take or choose a photo» must
+      open the phone's gallery/files to upload a picture. Same in the shop one.
+  28. Admin › HOV reports › Look: under the header choice add a link to a preview page (see what we are changing).
+  29. Planet page: the black «Explore in 3D» box has an empty black space under the orbit: keep the hero as it is, but
+      fill this box nicely (some information about the planet). «Explore in 3D» still opens the 3D.
+  30. 3D on scrolling pages (the armillary sphere): on phones a finger scrolling down over the 3D gets stuck; the page
+      must scroll, the 3D moves only when you mean to move it (and the same for the other 3D views).
+  Also pending from 14:3x: 10 new reports added to `gen-defaults.json` (natal_full, venus_question, decision, style_dna,
+  friendship, career, moon_cycle, self_love, wardrobe_reset, family), `/api/natal` (full chart), field type `city`
+  (CityField in ReportShop), calc `natal` — NOT YET pushed; the products must also be merged into site_settings ai_gen
+  (gen_order reads the saved products) and hov-gen redeployed.

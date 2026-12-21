@@ -137,7 +137,13 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
     if (missing) return setErr(t("form.need", { f: gl(missing.l, locale) }));
     if (!consent) return setErr(t("err.consent"));
     setBusy(true);
-    const input: Record<string, unknown> = { ...v, calc: genCalc(p.calc, v) };
+    // The full birth chart is worked out on the server (cities and time zones live there).
+    let calc: Record<string, unknown> = genCalc(p.calc, v);
+    if (p.calc === "natal") {
+      const cf = p.fields.find((f) => f.t === "city")?.k ?? "city";
+      calc = await fetch("/api/natal", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: v.date, time: v.time || undefined, cityId: Number(v[`${cf}Id`]) || undefined }) }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    }
+    const input: Record<string, unknown> = { ...v, calc };
     const r = await genOrder({ product: key, input, lang, voice, gift: gift && p.gift ? g : null, invoice: inv && !free ? iv : null, consent, method: free ? "free" : method, currency, email });
     if (!r.ok || !r.id) {
       setBusy(false);
@@ -171,6 +177,8 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
                 {label(gl(f.l, locale), f.req)}
                 {f.t === "textarea" ? (
                   <textarea rows={3} value={v[f.k] ?? ""} onChange={(e) => setV({ ...v, [f.k]: e.target.value.slice(0, 1200) })} className={K.field} />
+                ) : f.t === "city" ? (
+                  <CityField value={v[f.k] ?? ""} onPick={(name, id) => setV((o) => ({ ...o, [f.k]: name, [`${f.k}Id`]: id ? String(id) : "" }))} className={K.field} />
                 ) : f.t === "select" ? (
                   <select value={v[f.k] ?? ""} onChange={(e) => setV({ ...v, [f.k]: e.target.value })} className={K.field}>
                     <option value="">—</option>
@@ -264,5 +272,32 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
         )}
       </div>
     </div>
+  );
+}
+
+/** A birth place: type, pick a city from the list (GeoNames, /api/cities); the id gives the time zone and coordinates. */
+function CityField({ value, onPick, className }: { value: string; onPick: (name: string, id: number | null) => void; className: string }) {
+  const [q, setQ] = useState(value);
+  const [list, setList] = useState<{ id: number; name: string; country: string; region: string }[]>([]);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const s = q.trim();
+    if (s.length < 2) return setList([]);
+    const id = window.setTimeout(() => void fetch(`/api/cities?q=${encodeURIComponent(s)}`).then((r) => r.json()).then((d) => setList(d.cities ?? [])).catch(() => setList([])), 220);
+    return () => window.clearTimeout(id);
+  }, [q]);
+  return (
+    <span className="relative block">
+      <input type="text" value={q} autoComplete="off" onFocus={() => setOpen(true)} onBlur={() => window.setTimeout(() => setOpen(false), 150)} onChange={(e) => { setQ(e.target.value.slice(0, 120)); onPick(e.target.value.slice(0, 120), null); setOpen(true); }} className={className} />
+      {open && list.length > 0 && (
+        <span className="absolute inset-x-0 top-full z-20 mt-1 block max-h-56 overflow-y-auto rounded-xl border border-black/10 bg-white text-left text-sm text-[#17151A] shadow-xl">
+          {list.map((c) => (
+            <button key={c.id} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { const n = `${c.name}, ${c.region ? `${c.region}, ` : ""}${c.country}`; setQ(n); onPick(n, c.id); setOpen(false); }} className="block w-full px-3 py-2 text-left hover:bg-black/5">
+              {c.name} <span className="text-xs opacity-60">{c.region ? `${c.region}, ` : ""}{c.country}</span>
+            </button>
+          ))}
+        </span>
+      )}
+    </span>
   );
 }

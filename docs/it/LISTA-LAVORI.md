@@ -28,6 +28,12 @@
 - R22. (12:55) «Le 50 idee per robe 3D»: scritte in docs/it/IDEE.md (da approvare).
 - R23. (13:03) Idee 3D 1-10 approvate, tutte (vedi IDEE.md): sistema solare di Venere in Home, Venere 3D sulle pagine dei pianeti, cielo di nascita 3D, pentagramma di Venere, ruota zodiacale di vetro e oro, armadio 3D, tarocchi 3D, mazzo che si mescola, Matrice 3D, numeri che si sommano.
 - R24. (13:05) Ruota delle affinità (Venere › 06 Affinità): sul telefono il primo tocco apre subito la pagina del segno; deve solo mostrare il legame con scritto «tocca ancora per aprire» e aprire al secondo tocco. In più le linee che si disegnano e si collegano quando la ruota entra nello schermo.
+- R25. (14:44) Matrix normale: «Read my matrix» deve portare alla matrice generata, non all'inizio della pagina.
+- R26. (14:44) La freccia «›» attaccata deve sparire quando la striscia arriva in fondo.
+- R27. (14:44) Scanner (capi in Extra e quello del negozio con il selfie): sopra = fotocamera sul telefono / trascina o scegli sul computer; il pulsante sotto deve aprire la galleria/archivio per caricare una foto.
+- R28. (14:44) Admin › Report HOV › Aspetto: link a una pagina di anteprima per vedere cosa si modifica.
+- R29. (14:44) Pagina del pianeta: riempire lo spazio nero sotto «Esplora in 3D» con informazioni sul pianeta.
+- R30. (14:44) Le viste 3D non devono bloccare lo scorrimento della pagina con il dito.
 - R12. Nuova pagina «IA semplice» per scegliere i modelli dei report in modo facilissimo, sincronizzata con quella avanzata.
 
 ### Fermi per tua scelta (riprendo solo se me lo chiedi)

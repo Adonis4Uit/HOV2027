@@ -948,6 +948,1378 @@
     600
    ],
    "maxTokens": 1500
+  },
+  "natal_full": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "Nowość",
+    "en": "New",
+    "it": "Novità"
+   },
+   "image": "",
+   "order": 11,
+   "icon": "/media/reports/year.webp",
+   "calc": "natal",
+   "title": {
+    "pl": "Pełny horoskop urodzeniowy",
+    "en": "Full birth chart",
+    "it": "Tema natale completo"
+   },
+   "short": {
+    "pl": "Twój cały horoskop: planety, ascendent, domy i aspekty, czytane przez Wenus i styl.",
+    "en": "Your whole chart: planets, rising sign, houses and aspects, read through Venus and style.",
+    "it": "Tutto il tuo tema: pianeti, ascendente, case e aspetti, letti con Venere e lo stile."
+   },
+   "bullets": {
+    "pl": "Słońce, Księżyc i ascendent\nWenus i Mars: miłość i pragnienie\nDomy i aspekty\nTwój styl zapisany w niebie",
+    "en": "Sun, Moon and rising sign\nVenus and Mars: love and desire\nHouses and aspects\nYour style written in the sky",
+    "it": "Sole, Luna e ascendente\nVenere e Marte: amore e desiderio\nCase e aspetti\nIl tuo stile scritto nel cielo"
+   },
+   "price": {
+    "pln": 89,
+    "eur": 22,
+    "oldPln": 129,
+    "oldEur": 32
+   },
+   "credits": 65,
+   "fields": [
+    {
+     "k": "name",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię (i nazwisko)",
+      "en": "Name (and surname)",
+      "it": "Nome (e cognome)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    },
+    {
+     "k": "time",
+     "t": "time",
+     "req": false,
+     "l": {
+      "pl": "Godzina urodzenia (jeśli znasz)",
+      "en": "Time of birth (if you know it)",
+      "it": "Ora di nascita (se la sai)"
+     }
+    },
+    {
+     "k": "city",
+     "t": "city",
+     "req": false,
+     "l": {
+      "pl": "Miejsce urodzenia (miasto)",
+      "en": "Place of birth (city)",
+      "it": "Luogo di nascita (città)"
+     }
+    },
+    {
+     "k": "question",
+     "t": "textarea",
+     "req": false,
+     "l": {
+      "pl": "Twoje pytanie lub to, co chcesz zrozumieć (opcjonalnie)",
+      "en": "Your question or what you want to understand (optional)",
+      "it": "La tua domanda o cosa vuoi capire (facoltativo)"
+     }
+    }
+   ],
+   "brief": "the full birth chart of this person, from the computed chart only: the seven planets with sign, degree, house and retrograde, the ascendant and midheaven when given, elements, modalities and the major aspects. Explain each placement simply, then what they mean together; give a strong place to Venus (love, taste, money, beauty) and to how the chart shows in clothes, colours and style. If there is no birth time or place, say what is missing and do not invent houses or a rising sign.",
+   "sections": "Your chart at a glance\nThe Sun: who you are\nThe Moon: what you need\nThe rising sign and the first impression\nMercury, Mars, Jupiter and Saturn\nVenus: love, taste and beauty\nThe houses of your life\nThe aspects: your inner dialogues\nElements and modalities\nYour style written in the sky\nAdvice for the year",
+   "words": [
+    2600,
+    3800
+   ],
+   "maxTokens": 7000
+  },
+  "venus_question": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "Nowość",
+    "en": "New",
+    "it": "Novità"
+   },
+   "image": "",
+   "order": 12,
+   "icon": "/media/reports/tarot.webp",
+   "calc": "numerology",
+   "title": {
+    "pl": "Twoje pytanie do Wenus",
+    "en": "Your question to Venus",
+    "it": "La tua domanda a Venere"
+   },
+   "short": {
+    "pl": "Zadajesz jedno pytanie, wybierasz temat i nastrój: odpowiedź napisana tylko dla ciebie.",
+    "en": "Ask one question, choose the topic and your mood: an answer written only for you.",
+    "it": "Fai una domanda, scegli l'argomento e il tuo stato d'animo: una risposta scritta solo per te."
+   },
+   "bullets": {
+    "pl": "Odpowiedź na twoje pytanie\nCo mówią twoje liczby\nTrzy konkretne kroki\nKarta na drogę",
+    "en": "The answer to your question\nWhat your numbers say\nThree concrete steps\nA card for the road",
+    "it": "La risposta alla tua domanda\nCosa dicono i tuoi numeri\nTre passi concreti\nUna carta per il cammino"
+   },
+   "price": {
+    "pln": 29,
+    "eur": 8,
+    "oldPln": 45,
+    "oldEur": 11
+   },
+   "credits": 20,
+   "fields": [
+    {
+     "k": "name",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię (i nazwisko)",
+      "en": "Name (and surname)",
+      "it": "Nome (e cognome)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    },
+    {
+     "k": "topic",
+     "t": "select",
+     "req": true,
+     "l": {
+      "pl": "O czym jest twoje pytanie?",
+      "en": "What is your question about?",
+      "it": "Di cosa parla la tua domanda?"
+     },
+     "o": [
+      {
+       "v": "love",
+       "l": {
+        "pl": "Miłość",
+        "en": "Love",
+        "it": "Amore"
+       }
+      },
+      {
+       "v": "work",
+       "l": {
+        "pl": "Praca",
+        "en": "Work",
+        "it": "Lavoro"
+       }
+      },
+      {
+       "v": "style",
+       "l": {
+        "pl": "Styl i wygląd",
+        "en": "Style and looks",
+        "it": "Stile e aspetto"
+       }
+      },
+      {
+       "v": "money",
+       "l": {
+        "pl": "Pieniądze",
+        "en": "Money",
+        "it": "Soldi"
+       }
+      },
+      {
+       "v": "family",
+       "l": {
+        "pl": "Rodzina i przyjaciele",
+        "en": "Family and friends",
+        "it": "Famiglia e amici"
+       }
+      },
+      {
+       "v": "self",
+       "l": {
+        "pl": "Ja sama / ja sam",
+        "en": "Myself",
+        "it": "Me stessa / me stesso"
+       }
+      },
+      {
+       "v": "other",
+       "l": {
+        "pl": "Coś innego",
+        "en": "Something else",
+        "it": "Altro"
+       }
+      }
+     ]
+    },
+    {
+     "k": "question",
+     "t": "textarea",
+     "req": true,
+     "l": {
+      "pl": "Twoje pytanie",
+      "en": "Your question",
+      "it": "La tua domanda"
+     }
+    },
+    {
+     "k": "context",
+     "t": "textarea",
+     "req": false,
+     "l": {
+      "pl": "Co się dzieje teraz? (kilka zdań, opcjonalnie)",
+      "en": "What is happening now? (a few lines, optional)",
+      "it": "Cosa sta succedendo adesso? (qualche riga, facoltativo)"
+     }
+    },
+    {
+     "k": "mood",
+     "t": "select",
+     "req": false,
+     "l": {
+      "pl": "Jak się z tym czujesz?",
+      "en": "How do you feel about it?",
+      "it": "Come ti senti?"
+     },
+     "o": [
+      {
+       "v": "curious",
+       "l": {
+        "pl": "Ciekawa / ciekawy",
+        "en": "Curious",
+        "it": "Curiosa / curioso"
+       }
+      },
+      {
+       "v": "worried",
+       "l": {
+        "pl": "Zmartwiona / zmartwiony",
+        "en": "Worried",
+        "it": "Preoccupata / preoccupato"
+       }
+      },
+      {
+       "v": "hopeful",
+       "l": {
+        "pl": "Pełna nadziei",
+        "en": "Hopeful",
+        "it": "Piena di speranza"
+       }
+      },
+      {
+       "v": "stuck",
+       "l": {
+        "pl": "Utknęłam / utknąłem",
+        "en": "Stuck",
+        "it": "Bloccata / bloccato"
+       }
+      }
+     ]
+    }
+   ],
+   "brief": "a personal answer to ONE question the person asked, on the topic and with the mood she chose. Answer the question directly first, kindly and honestly, using her numbers (life path, personal year and month) as the lens; then the deeper pattern, three concrete small steps for the next weeks, and one arcanum as a symbol to keep. Never predict illness, death or disasters; no medical, legal or financial advice. Address her context if given.",
+   "sections": "The answer\nWhat your numbers say about it\nThe pattern underneath\nThree steps for the coming weeks\nA card for the road",
+   "words": [
+    900,
+    1500
+   ],
+   "maxTokens": 3500
+  },
+  "decision": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "Nowość",
+    "en": "New",
+    "it": "Novità"
+   },
+   "image": "",
+   "order": 13,
+   "icon": "/media/reports/calculators.webp",
+   "calc": "year",
+   "title": {
+    "pl": "Decyzja do podjęcia",
+    "en": "A decision to make",
+    "it": "Una scelta da fare"
+   },
+   "short": {
+    "pl": "Dwie drogi, jedna ty: porównanie wyborów przez twój rok osobisty i to, co dla ciebie ważne.",
+    "en": "Two roads, one you: the choices compared through your personal year and what matters to you.",
+    "it": "Due strade, una te: le scelte confrontate con il tuo anno personale e quello che conta per te."
+   },
+   "bullets": {
+    "pl": "Droga A i droga B\nCo jest dla ciebie ważne\nTwój czas w tym roku\nPytania, które pomogą wybrać",
+    "en": "Road A and road B\nWhat matters to you\nYour timing this year\nQuestions that help you choose",
+    "it": "Strada A e strada B\nCosa conta per te\nIl tuo momento quest'anno\nDomande che aiutano a scegliere"
+   },
+   "price": {
+    "pln": 39,
+    "eur": 10,
+    "oldPln": 59,
+    "oldEur": 15
+   },
+   "credits": 25,
+   "fields": [
+    {
+     "k": "name",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię (i nazwisko)",
+      "en": "Name (and surname)",
+      "it": "Nome (e cognome)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    },
+    {
+     "k": "a",
+     "t": "text",
+     "req": true,
+     "l": {
+      "pl": "Pierwsza możliwość",
+      "en": "The first option",
+      "it": "La prima possibilità"
+     }
+    },
+    {
+     "k": "b",
+     "t": "text",
+     "req": true,
+     "l": {
+      "pl": "Druga możliwość",
+      "en": "The second option",
+      "it": "La seconda possibilità"
+     }
+    },
+    {
+     "k": "matters",
+     "t": "textarea",
+     "req": false,
+     "l": {
+      "pl": "Co jest dla ciebie najważniejsze?",
+      "en": "What matters most to you?",
+      "it": "Cosa conta di più per te?"
+     }
+    },
+    {
+     "k": "by",
+     "t": "date",
+     "req": false,
+     "l": {
+      "pl": "Do kiedy musisz zdecydować? (opcjonalnie)",
+      "en": "By when must you decide? (optional)",
+      "it": "Entro quando devi decidere? (facoltativo)"
+     }
+    }
+   ],
+   "brief": "help this person think through a decision between option A and option B. Do not decide for her: describe each road honestly (what it gives, what it costs, how it fits her life path and her personal year and months up to the date given), connect them with what she said matters most, then offer the questions and small tests that would make the choice clear. Neutral, warm, no fortune telling.",
+   "sections": "The two roads\nRoad A: what it gives and what it asks\nRoad B: what it gives and what it asks\nWhat matters most to you\nYour timing this year\nQuestions and small tests to choose",
+   "words": [
+    1100,
+    1800
+   ],
+   "maxTokens": 4000
+  },
+  "style_dna": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "Nowość",
+    "en": "New",
+    "it": "Novità"
+   },
+   "image": "",
+   "order": 14,
+   "icon": "/media/reports/first_letter.webp",
+   "calc": "natal",
+   "title": {
+    "pl": "DNA twojego stylu",
+    "en": "Your style DNA",
+    "it": "Il DNA del tuo stile"
+   },
+   "short": {
+    "pl": "Twój styl z horoskopu i z tego, co nosisz: kolory, kroje, tkaniny, rzeczy vintage, których szukać.",
+    "en": "Your style from your chart and from what you wear: colours, cuts, fabrics, the second-hand pieces to look for.",
+    "it": "Il tuo stile dal tema natale e da cosa indossi: colori, tagli, tessuti, i capi second hand da cercare."
+   },
+   "bullets": {
+    "pl": "Twoja paleta\nKroje i tkaniny\nRzeczy, których szukać\nCzego unikać",
+    "en": "Your palette\nCuts and fabrics\nPieces to look for\nWhat to avoid",
+    "it": "La tua palette\nTagli e tessuti\nI capi da cercare\nCosa evitare"
+   },
+   "price": {
+    "pln": 69,
+    "eur": 17,
+    "oldPln": 99,
+    "oldEur": 25
+   },
+   "credits": 50,
+   "fields": [
+    {
+     "k": "name",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię (i nazwisko)",
+      "en": "Name (and surname)",
+      "it": "Nome (e cognome)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    },
+    {
+     "k": "time",
+     "t": "time",
+     "req": false,
+     "l": {
+      "pl": "Godzina urodzenia (jeśli znasz)",
+      "en": "Time of birth (if you know it)",
+      "it": "Ora di nascita (se la sai)"
+     }
+    },
+    {
+     "k": "city",
+     "t": "city",
+     "req": false,
+     "l": {
+      "pl": "Miejsce urodzenia (miasto)",
+      "en": "Place of birth (city)",
+      "it": "Luogo di nascita (città)"
+     }
+    },
+    {
+     "k": "love",
+     "t": "textarea",
+     "req": true,
+     "l": {
+      "pl": "Co lubisz nosić?",
+      "en": "What do you love wearing?",
+      "it": "Cosa ami indossare?"
+     }
+    },
+    {
+     "k": "never",
+     "t": "textarea",
+     "req": false,
+     "l": {
+      "pl": "Czego nigdy nie nosisz?",
+      "en": "What do you never wear?",
+      "it": "Cosa non indossi mai?"
+     }
+    },
+    {
+     "k": "life",
+     "t": "select",
+     "req": false,
+     "l": {
+      "pl": "Twoje dni wyglądają tak…",
+      "en": "Your days look like…",
+      "it": "Le tue giornate sono…"
+     },
+     "o": [
+      {
+       "v": "office",
+       "l": {
+        "pl": "Biuro",
+        "en": "Office",
+        "it": "Ufficio"
+       }
+      },
+      {
+       "v": "creative",
+       "l": {
+        "pl": "Praca twórcza",
+        "en": "Creative work",
+        "it": "Lavoro creativo"
+       }
+      },
+      {
+       "v": "home",
+       "l": {
+        "pl": "Dom i rodzina",
+        "en": "Home and family",
+        "it": "Casa e famiglia"
+       }
+      },
+      {
+       "v": "travel",
+       "l": {
+        "pl": "W podróży",
+        "en": "On the move",
+        "it": "In viaggio"
+       }
+      },
+      {
+       "v": "evening",
+       "l": {
+        "pl": "Wieczory i wyjścia",
+        "en": "Evenings out",
+        "it": "Serate ed eventi"
+       }
+      }
+     ]
+    }
+   ],
+   "brief": "the style DNA of this person from her birth chart (Venus first, then the rising sign, Moon, Sun and Mars) and from what she loves and never wears: her palette with real colour names, her cuts and silhouettes, her fabrics, the eras and kinds of pre-loved pieces to look for (second-hand garments, not a historical era), what to avoid and why, and three complete outfits for her days.",
+   "sections": "Your style DNA in one line\nVenus and your taste\nThe rising sign and your silhouette\nYour palette\nCuts, fabrics and details\nThe pre-loved pieces to look for\nWhat to avoid\nThree outfits for your days",
+   "words": [
+    1800,
+    2800
+   ],
+   "maxTokens": 5000
+  },
+  "friendship": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "Nowość",
+    "en": "New",
+    "it": "Novità"
+   },
+   "image": "",
+   "order": 15,
+   "icon": "/media/reports/couple.webp",
+   "calc": "couple",
+   "title": {
+    "pl": "Raport przyjaźni",
+    "en": "Friendship report",
+    "it": "Report dell'amicizia"
+   },
+   "short": {
+    "pl": "Dwie osoby, jedna więź: co was łączy, w czym się wspieracie i gdzie się różnicie.",
+    "en": "Two people, one bond: what joins you, how you support each other and where you differ.",
+    "it": "Due persone, un legame: cosa vi unisce, come vi sostenete e dove siete diverse."
+   },
+   "bullets": {
+    "pl": "Co was łączy\nJak się wspieracie\nGdzie się różnicie\nWasz rok razem",
+    "en": "What joins you\nHow you support each other\nWhere you differ\nYour year together",
+    "it": "Cosa vi unisce\nCome vi sostenete\nDove siete diverse\nIl vostro anno insieme"
+   },
+   "price": {
+    "pln": 39,
+    "eur": 10,
+    "oldPln": 59,
+    "oldEur": 15
+   },
+   "credits": 25,
+   "fields": [
+    {
+     "k": "name",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię (i nazwisko)",
+      "en": "Name (and surname)",
+      "it": "Nome (e cognome)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    },
+    {
+     "k": "name2",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię drugiej osoby",
+      "en": "The other person's name",
+      "it": "Nome dell'altra persona"
+     }
+    },
+    {
+     "k": "date2",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia drugiej osoby",
+      "en": "The other person's date of birth",
+      "it": "Data di nascita dell'altra persona"
+     }
+    },
+    {
+     "k": "question",
+     "t": "textarea",
+     "req": false,
+     "l": {
+      "pl": "Twoje pytanie lub to, co chcesz zrozumieć (opcjonalnie)",
+      "en": "Your question or what you want to understand (optional)",
+      "it": "La tua domanda o cosa vuoi capire (facoltativo)"
+     }
+    }
+   ],
+   "brief": "a friendship report for two people (friends, sisters, colleagues; not a romance) from their couple matrix: what joins them, the gifts they bring each other, the old patterns that can make them clash, how to talk when it is hard, and the theme of their friendship this year.",
+   "sections": "What joins you\nThe gifts you bring each other\nWhere you differ\nWhen it is hard: how to talk\nYour friendship this year",
+   "words": [
+    1300,
+    2100
+   ],
+   "maxTokens": 4000
+  },
+  "career": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "Nowość",
+    "en": "New",
+    "it": "Novità"
+   },
+   "image": "",
+   "order": 16,
+   "icon": "/media/reports/business.webp",
+   "calc": "matrix",
+   "title": {
+    "pl": "Praca i talent",
+    "en": "Work and talent",
+    "it": "Lavoro e talento"
+   },
+   "short": {
+    "pl": "Twoje talenty, sposób pracy i kierunek: z twojej matrycy, z tym, co robisz dziś, i celem, który wybierasz.",
+    "en": "Your talents, way of working and direction: from your matrix, what you do today and the goal you choose.",
+    "it": "I tuoi talenti, il modo di lavorare e la direzione: dalla tua matrice, da cosa fai oggi e dall'obiettivo che scegli."
+   },
+   "bullets": {
+    "pl": "Twoje talenty\nJak najlepiej pracujesz\nPieniądze w twojej matrycy\nNastępny krok",
+    "en": "Your talents\nHow you work best\nMoney in your matrix\nThe next step",
+    "it": "I tuoi talenti\nCome lavori meglio\nI soldi nella tua matrice\nIl prossimo passo"
+   },
+   "price": {
+    "pln": 59,
+    "eur": 15,
+    "oldPln": 89,
+    "oldEur": 22
+   },
+   "credits": 45,
+   "fields": [
+    {
+     "k": "name",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię (i nazwisko)",
+      "en": "Name (and surname)",
+      "it": "Nome (e cognome)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    },
+    {
+     "k": "now",
+     "t": "textarea",
+     "req": false,
+     "l": {
+      "pl": "Czym zajmujesz się dziś?",
+      "en": "What do you do today?",
+      "it": "Di cosa ti occupi oggi?"
+     }
+    },
+    {
+     "k": "goal",
+     "t": "select",
+     "req": true,
+     "l": {
+      "pl": "Czego szukasz?",
+      "en": "What are you looking for?",
+      "it": "Cosa cerchi?"
+     },
+     "o": [
+      {
+       "v": "grow",
+       "l": {
+        "pl": "Rozwój w tym, co robię",
+        "en": "Growing where I am",
+        "it": "Crescere dove sono"
+       }
+      },
+      {
+       "v": "change",
+       "l": {
+        "pl": "Zmiana pracy",
+        "en": "A change of job",
+        "it": "Cambiare lavoro"
+       }
+      },
+      {
+       "v": "own",
+       "l": {
+        "pl": "Własna działalność",
+        "en": "My own business",
+        "it": "Un'attività mia"
+       }
+      },
+      {
+       "v": "balance",
+       "l": {
+        "pl": "Równowaga",
+        "en": "Balance",
+        "it": "Equilibrio"
+       }
+      }
+     ]
+    }
+   ],
+   "brief": "a work and talent report from the destiny matrix: the talents (points of talent and personality), the way she works best, money and the material line, the karmic lessons around work, then advice for the goal she chose and her current job; one concrete next step for the next three months.",
+   "sections": "Your talents\nHow you work best\nMoney and the material line\nThe lessons of your work\nYour goal: the road\nThe next step",
+   "words": [
+    1800,
+    2800
+   ],
+   "maxTokens": 5000
+  },
+  "moon_cycle": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "Nowość",
+    "en": "New",
+    "it": "Novità"
+   },
+   "image": "",
+   "order": 17,
+   "icon": "/media/reports/angel.webp",
+   "calc": "natal",
+   "title": {
+    "pl": "Twój Księżyc",
+    "en": "Your Moon",
+    "it": "La tua Luna"
+   },
+   "short": {
+    "pl": "Księżyc w twoim horoskopie: emocje, potrzeby, dom i jak dbać o siebie w każdej fazie.",
+    "en": "The Moon in your chart: emotions, needs, home and how to care for yourself in each phase.",
+    "it": "La Luna nel tuo tema: emozioni, bisogni, casa e come prenderti cura di te in ogni fase."
+   },
+   "bullets": {
+    "pl": "Twój Księżyc\nCzego potrzebujesz\nRytuały na fazy\nUbrania, które dają spokój",
+    "en": "Your Moon\nWhat you need\nRituals for the phases\nClothes that bring calm",
+    "it": "La tua Luna\nDi cosa hai bisogno\nRituali per le fasi\nVestiti che danno calma"
+   },
+   "price": {
+    "pln": 39,
+    "eur": 10,
+    "oldPln": 59,
+    "oldEur": 15
+   },
+   "credits": 25,
+   "fields": [
+    {
+     "k": "name",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię (i nazwisko)",
+      "en": "Name (and surname)",
+      "it": "Nome (e cognome)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    },
+    {
+     "k": "time",
+     "t": "time",
+     "req": false,
+     "l": {
+      "pl": "Godzina urodzenia (jeśli znasz)",
+      "en": "Time of birth (if you know it)",
+      "it": "Ora di nascita (se la sai)"
+     }
+    },
+    {
+     "k": "city",
+     "t": "city",
+     "req": false,
+     "l": {
+      "pl": "Miejsce urodzenia (miasto)",
+      "en": "Place of birth (city)",
+      "it": "Luogo di nascita (città)"
+     }
+    },
+    {
+     "k": "question",
+     "t": "textarea",
+     "req": false,
+     "l": {
+      "pl": "Twoje pytanie lub to, co chcesz zrozumieć (opcjonalnie)",
+      "en": "Your question or what you want to understand (optional)",
+      "it": "La tua domanda o cosa vuoi capire (facoltativo)"
+     }
+    }
+   ],
+   "brief": "the Moon of this person from her computed chart (sign, degree, house if known, aspects with the other planets): her emotional nature, what makes her feel safe, her home and family patterns, how to care for herself through the new, waxing, full and waning Moon, and the textures and colours that calm her. If the Moon sign is uncertain (no birth time) say so and describe both signs.",
+   "sections": "Your Moon\nWhat you need to feel safe\nHome and family\nThe phases: a small ritual for each\nTextures and colours that calm you",
+   "words": [
+    1200,
+    2000
+   ],
+   "maxTokens": 4000
+  },
+  "self_love": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "Nowość",
+    "en": "New",
+    "it": "Novità"
+   },
+   "image": "",
+   "order": 18,
+   "icon": "/media/reports/energies.webp",
+   "calc": "matrix",
+   "title": {
+    "pl": "Powrót do siebie",
+    "en": "Back to yourself",
+    "it": "Ritorno a te"
+   },
+   "short": {
+    "pl": "Twoje mocne strony, stare schematy i małe kroki, by lepiej się traktować: z twojej matrycy.",
+    "en": "Your strengths, old patterns and small steps to treat yourself better: from your matrix.",
+    "it": "I tuoi punti di forza, i vecchi schemi e piccoli passi per trattarti meglio: dalla tua matrice."
+   },
+   "bullets": {
+    "pl": "Twoje mocne strony\nStare schematy\nMałe codzienne kroki\nTwój rytuał",
+    "en": "Your strengths\nOld patterns\nSmall daily steps\nYour ritual",
+    "it": "I tuoi punti di forza\nI vecchi schemi\nPiccoli passi quotidiani\nIl tuo rituale"
+   },
+   "price": {
+    "pln": 39,
+    "eur": 10,
+    "oldPln": 59,
+    "oldEur": 15
+   },
+   "credits": 25,
+   "fields": [
+    {
+     "k": "name",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię (i nazwisko)",
+      "en": "Name (and surname)",
+      "it": "Nome (e cognome)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    },
+    {
+     "k": "area",
+     "t": "select",
+     "req": true,
+     "l": {
+      "pl": "Gdzie chcesz zacząć?",
+      "en": "Where do you want to start?",
+      "it": "Da dove vuoi cominciare?"
+     },
+     "o": [
+      {
+       "v": "body",
+       "l": {
+        "pl": "Ciało i wygląd",
+        "en": "Body and looks",
+        "it": "Corpo e aspetto"
+       }
+      },
+      {
+       "v": "voice",
+       "l": {
+        "pl": "Mówić, czego chcę",
+        "en": "Saying what I want",
+        "it": "Dire cosa voglio"
+       }
+      },
+      {
+       "v": "rest",
+       "l": {
+        "pl": "Odpoczynek",
+        "en": "Rest",
+        "it": "Riposo"
+       }
+      },
+      {
+       "v": "joy",
+       "l": {
+        "pl": "Radość",
+        "en": "Joy",
+        "it": "Gioia"
+       }
+      }
+     ]
+    },
+    {
+     "k": "change",
+     "t": "textarea",
+     "req": false,
+     "l": {
+      "pl": "Co chcesz zmienić? (opcjonalnie)",
+      "en": "What do you want to change? (optional)",
+      "it": "Cosa vuoi cambiare? (facoltativo)"
+     }
+    }
+   ],
+   "brief": "a gentle self-esteem report from the destiny matrix: her strengths and inner resources, the old patterns that make her harder on herself, and small daily steps and one ritual in the area she chose. Warm and practical. This is not therapy: if she describes deep distress, suggest kindly to talk to someone she trusts or a professional. No medical advice.",
+   "sections": "Your strengths\nThe old patterns\nWhere you start\nSmall daily steps\nYour ritual",
+   "words": [
+    1200,
+    2000
+   ],
+   "maxTokens": 4000
+  },
+  "wardrobe_reset": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "Nowość",
+    "en": "New",
+    "it": "Novità"
+   },
+   "image": "",
+   "order": 19,
+   "icon": "/media/reports/house.webp",
+   "calc": "numerology",
+   "title": {
+    "pl": "Reset szafy",
+    "en": "Wardrobe reset",
+    "it": "Reset del guardaroba"
+   },
+   "short": {
+    "pl": "Opisujesz, co masz i czego ci brakuje: plan szafy, która pasuje do twojej Wenus i twoich dni.",
+    "en": "Describe what you own and what you miss: a plan for a wardrobe that fits your Venus and your days.",
+    "it": "Descrivi cosa hai e cosa ti manca: un piano per un guardaroba che somiglia alla tua Venere e alle tue giornate."
+   },
+   "bullets": {
+    "pl": "Co zostawić\nCo dodać (z drugiej ręki)\nKolory twojej Wenus\nLista zakupów",
+    "en": "What to keep\nWhat to add (pre-loved)\nThe colours of your Venus\nThe shopping list",
+    "it": "Cosa tenere\nCosa aggiungere (second hand)\nI colori della tua Venere\nLa lista della spesa"
+   },
+   "price": {
+    "pln": 49,
+    "eur": 12,
+    "oldPln": 69,
+    "oldEur": 17
+   },
+   "credits": 35,
+   "fields": [
+    {
+     "k": "name",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię (i nazwisko)",
+      "en": "Name (and surname)",
+      "it": "Nome (e cognome)"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia",
+      "en": "Date of birth",
+      "it": "Data di nascita"
+     }
+    },
+    {
+     "k": "have",
+     "t": "textarea",
+     "req": true,
+     "l": {
+      "pl": "Co masz w szafie? (najważniejsze rzeczy)",
+      "en": "What is in your wardrobe? (the main pieces)",
+      "it": "Cosa c'è nel tuo armadio? (i capi principali)"
+     }
+    },
+    {
+     "k": "need",
+     "t": "select",
+     "req": true,
+     "l": {
+      "pl": "Do czego najbardziej?",
+      "en": "For what most?",
+      "it": "Per cosa soprattutto?"
+     },
+     "o": [
+      {
+       "v": "work",
+       "l": {
+        "pl": "Praca",
+        "en": "Work",
+        "it": "Lavoro"
+       }
+      },
+      {
+       "v": "everyday",
+       "l": {
+        "pl": "Na co dzień",
+        "en": "Every day",
+        "it": "Tutti i giorni"
+       }
+      },
+      {
+       "v": "events",
+       "l": {
+        "pl": "Wyjścia i okazje",
+        "en": "Evenings and occasions",
+        "it": "Serate e occasioni"
+       }
+      },
+      {
+       "v": "travel",
+       "l": {
+        "pl": "Podróże",
+        "en": "Travel",
+        "it": "Viaggi"
+       }
+      }
+     ]
+    },
+    {
+     "k": "budget",
+     "t": "select",
+     "req": false,
+     "l": {
+      "pl": "Budżet",
+      "en": "Budget",
+      "it": "Budget"
+     },
+     "o": [
+      {
+       "v": "low",
+       "l": {
+        "pl": "Mały",
+        "en": "Small",
+        "it": "Piccolo"
+       }
+      },
+      {
+       "v": "mid",
+       "l": {
+        "pl": "Średni",
+        "en": "Medium",
+        "it": "Medio"
+       }
+      },
+      {
+       "v": "high",
+       "l": {
+        "pl": "Większy",
+        "en": "Bigger",
+        "it": "Più alto"
+       }
+      }
+     ]
+    }
+   ],
+   "brief": "a wardrobe reset for this person: from what she owns and what she needs it for, tell her what to keep and why, what to let go, and a short list of pre-loved (second-hand) pieces to add, in the colours and shapes of her Venus sign (computed from her date of birth) and her numbers, within her budget; finish with five outfits made only from what she has plus at most three new pieces.",
+   "sections": "Your wardrobe today\nWhat to keep\nWhat to let go\nWhat to add: the pre-loved list\nFive outfits",
+   "words": [
+    1300,
+    2200
+   ],
+   "maxTokens": 4500
+  },
+  "family": {
+   "active": true,
+   "place": "both",
+   "access": "paid",
+   "models": [],
+   "temperature": 0.75,
+   "minLength": 0,
+   "system": "",
+   "gift": true,
+   "voice": true,
+   "pdf": true,
+   "email": true,
+   "perDay": 6,
+   "disclaimer": {
+    "pl": "Raport ma charakter rozrywkowy i rozwojowy. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "en": "This report is for entertainment and personal growth. It does not replace medical, legal or financial advice.",
+    "it": "Il report ha carattere di intrattenimento e di crescita personale. Non sostituisce il parere di un medico, avvocato o consulente finanziario."
+   },
+   "badge": {
+    "pl": "Nowość",
+    "en": "New",
+    "it": "Novità"
+   },
+   "image": "",
+   "order": 20,
+   "icon": "/media/reports/baby.webp",
+   "calc": "couple",
+   "title": {
+    "pl": "Rodzic i dziecko",
+    "en": "Parent and child",
+    "it": "Genitore e figlio"
+   },
+   "short": {
+    "pl": "Dwie daty, jedna rodzina: jak się rozumiecie, czego potrzebuje dziecko i jak rozmawiać.",
+    "en": "Two dates, one family: how you understand each other, what the child needs and how to talk.",
+    "it": "Due date, una famiglia: come vi capite, di cosa ha bisogno il figlio e come parlarvi."
+   },
+   "bullets": {
+    "pl": "Jak się rozumiecie\nCzego potrzebuje dziecko\nRozmowy w trudnych chwilach\nWasz rok",
+    "en": "How you understand each other\nWhat the child needs\nTalking in hard moments\nYour year",
+    "it": "Come vi capite\nDi cosa ha bisogno\nParlarsi nei momenti difficili\nIl vostro anno"
+   },
+   "price": {
+    "pln": 39,
+    "eur": 10,
+    "oldPln": 59,
+    "oldEur": 15
+   },
+   "credits": 25,
+   "fields": [
+    {
+     "k": "name",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię rodzica",
+      "en": "The parent's name",
+      "it": "Nome del genitore"
+     }
+    },
+    {
+     "k": "date",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia rodzica",
+      "en": "The parent's date of birth",
+      "it": "Data di nascita del genitore"
+     }
+    },
+    {
+     "k": "name2",
+     "t": "name",
+     "req": true,
+     "l": {
+      "pl": "Imię dziecka",
+      "en": "The child's name",
+      "it": "Nome del figlio o della figlia"
+     }
+    },
+    {
+     "k": "date2",
+     "t": "date",
+     "req": true,
+     "l": {
+      "pl": "Data urodzenia dziecka",
+      "en": "The child's date of birth",
+      "it": "Data di nascita del figlio o della figlia"
+     }
+    },
+    {
+     "k": "question",
+     "t": "textarea",
+     "req": false,
+     "l": {
+      "pl": "Twoje pytanie lub to, co chcesz zrozumieć (opcjonalnie)",
+      "en": "Your question or what you want to understand (optional)",
+      "it": "La tua domanda o cosa vuoi capire (facoltativo)"
+     }
+    }
+   ],
+   "brief": "a parent and child report from their two matrices (the first person is the parent, the second the child): how they understand each other, what the child needs to feel seen, the parent's own patterns that may come back, how to talk in hard moments, and the theme of their relationship this year. Warm, never blaming. No medical or psychological diagnosis.",
+   "sections": "How you understand each other\nWhat your child needs\nYour own patterns as a parent\nTalking in hard moments\nYour year together",
+   "words": [
+    1300,
+    2100
+   ],
+   "maxTokens": 4000
   }
  }
 }
