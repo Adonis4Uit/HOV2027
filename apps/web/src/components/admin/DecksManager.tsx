@@ -136,15 +136,14 @@ function DeckForm({ deck, d, onCreated }: { deck: Deck; d: AdminDict; onCreated:
           <ImageUploader value={one(v.back)} onChange={(x) => setV({ ...v, back: x[0] ?? null })} folder="decks/backs" max={1} labels={{ upload: d.common.upload, uploading: d.common.uploading, help: "2:3" }} />
           {/* Ready backs of the house + the one drawn in code (no picture). Pick one, then Save. */}
           <p className="mt-4 mb-2 text-xs opacity-60">{BACKS_T.pick[lng]}</p>
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-5 gap-2">
             <button type="button" onClick={() => setV({ ...v, back: null })} className={cn("relative aspect-[2/3] overflow-hidden rounded-md border-2", !v.back ? "border-[#B08D57]" : "border-transparent")} title={BACKS_T.drawn[lng]}>
               <CardBack />
               <span className="absolute inset-x-0 bottom-0 bg-black/60 py-0.5 text-center text-[9px] text-white">{BACKS_T.drawn[lng]}</span>
             </button>
             {BACK_PRESETS.map((u, i) => (
               <button key={u} type="button" onClick={() => setV({ ...v, back: u })} className={cn("relative aspect-[2/3] overflow-hidden rounded-md border-2", v.back === u ? "border-[#B08D57]" : "border-transparent")} title={`${BACKS_T.house[lng]} ${i + 1}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={u} alt="" className="h-full w-full object-cover" />
+                <CardBack src={u} />
               </button>
             ))}
           </div>
@@ -194,7 +193,11 @@ function LimitPicker({ limit, savedLabel }: { limit: number; savedLabel: string 
 }
 
 /** The house's ready card backs (Higgsfield, 21/12/2026), stored in Storage media/gen/decks. */
-export const BACK_PRESETS = [1, 2, 3].map((n) => `https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/decks/venus-back-${n}.png`);
+export const BACK_PRESETS = [
+  // The house back: Venus in the centre, the official logo added on top by CardBack («#logo»).
+  "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/decks/venus-back-hov.png#logo",
+  ...[1, 2, 3].map((n) => `https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/decks/venus-back-${n}.png`),
+];
 const BACKS_T = {
   pick: { pl: "Gotowe rewersy (kliknij, potem Zapisz)", en: "Ready backs (click, then Save)", it: "Dorsi pronti (clicca, poi Salva)" },
   drawn: { pl: "Rysowany", en: "Drawn", it: "Disegnato" },

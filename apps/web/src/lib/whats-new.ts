@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "venus-rose", date: "2026-12-21", area: "astro", page: "/astrology/planets/venus", toggle: { set: "feature", key: "venusRose" },
+    title: l("Pentagram Wenus", "The pentagram of Venus", "Il pentagramma di Venere"),
+    what: l("Na stronie Wenus róża o pięciu płatkach, którą Wenus rysuje w 8 lat widziana z Ziemi, rysuje się sama; pięć złotych punktów to spotkania ze Słońcem (dotknij: data), łączy je gwiazda.", "On the Venus page the five-petal rose Venus draws in 8 years seen from the Earth traces itself; five gold points are the meetings with the Sun (tap: the date), joined by a star.", "Nella pagina di Venere la rosa a cinque petali che Venere disegna in 8 anni vista dalla Terra si traccia da sola; cinque punti d'oro sono gli incontri con il Sole (tocca: la data), uniti da una stella."),
+    where: l("Astrologia › Planety › Wenus. Wyłącznik: Funkcje › «Pentagram Wenus».", "Astrology › Planets › Venus. Switch: Features › «The pentagram of Venus».", "Astrologia › Pianeti › Venere. Interruttore: Funzioni › «Il pentagramma di Venere».") },
   { id: "venus-system-home", date: "2026-12-21", area: "astro", page: "/", admin: "/admin/sections",
     title: l("Strona główna: system Wenus", "Home: Venus's system", "Home: il sistema di Venere"),
     what: l("Słońce, Merkury, Wenus i Ziemia tam, gdzie są dziś (orbity w perspektywie). Przesuń w bok, aby obrócić, «Puść czas» przewija dni, dotknięcie planety otwiera jej kartę (znak dziś, retrogradacja, link do strony).", "The Sun, Mercury, Venus and the Earth where they are today (orbits in perspective). Drag sideways to turn, «Let time run» runs the days, tapping a planet opens its card (sign today, retrograde, link to its page).", "Il Sole, Mercurio, Venere e la Terra dove sono oggi (orbite in prospettiva). Trascina di lato per girare, «Fai scorrere il tempo» fa passare i giorni, toccando un pianeta si apre la sua scheda (segno di oggi, retrogrado, link alla pagina)."),

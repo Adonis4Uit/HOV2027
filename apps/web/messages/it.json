@@ -8091,6 +8091,13 @@
       "zoomIn": "Ingrandisci",
       "zoomOut": "Rimpicciolisci",
       "hint": "Giralo con il dito · la luce del Sole di oggi"
+    },
+    "rose": {
+      "title": "Il pentagramma di Venere",
+      "lead": "Vista dalla Terra, Venere in otto anni disegna una rosa a cinque petali: i suoi cinque incontri con il Sole formano una stella.",
+      "replay": "Di nuovo",
+      "meet": "Incontro con il Sole:",
+      "hint": "Tocca un punto d'oro"
     }
   },
   "Houses": {

@@ -8091,6 +8091,13 @@
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
       "hint": "Turn it with a finger · today's sunlight"
+    },
+    "rose": {
+      "title": "The pentagram of Venus",
+      "lead": "Seen from the Earth, Venus draws a five-petal rose in eight years: its five meetings with the Sun make a star.",
+      "replay": "Again",
+      "meet": "Meeting with the Sun:",
+      "hint": "Tap a gold point"
     }
   },
   "Houses": {

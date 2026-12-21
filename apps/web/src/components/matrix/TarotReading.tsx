@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon, ZODIAC_ICONS, type IconName } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
+import { Logo } from "@/components/brand/Logo";
 import { cn } from "@/lib/cn";
 import { ARCANUM_SKY, deckRatio, isClassic } from "@/lib/decks";
 import { CardImage } from "./CardImage";
@@ -24,11 +25,24 @@ function shuffled(n: number) {
 }
 
 /** The back of every card: the deck's own, or the house back (gold frame, Venus, stars). */
+/**
+ * The back of a card. A back address ending in «#logo» also gets the official House of Venus logo (the file of the
+ * brand, never redrawn) in gold on two small dark plates, top and bottom, upside down at the top so it reads both ways.
+ */
 export function CardBack({ src, className }: { src?: string | null; className?: string }) {
+  const logo = !!src && src.endsWith("#logo");
+  const url = logo ? src!.slice(0, -5) : src;
   return (
-    <span className={cn("absolute inset-0 overflow-hidden rounded-[9px] bg-[#1A1320] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.7)]", className)}>
-      {src ? (
-        <Image src={src} alt="" fill sizes="160px" className="object-cover" />
+    <span className={cn("absolute inset-0 overflow-hidden rounded-[9px] bg-[#1A1320] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.7)] [container-type:inline-size]", className)}>
+      {url ? (
+        <>
+          <Image src={url} alt="" fill sizes="(min-width: 768px) 260px, 160px" className="object-cover" />
+          {logo && ["top-[7%] rotate-180", "bottom-[7%]"].map((pos) => (
+            <span key={pos} aria-hidden className={cn("absolute left-1/2 flex -translate-x-1/2 items-center justify-center rounded-full bg-black/55 px-[6cqw] py-[1.8cqw] text-[#E3C98F] ring-1 ring-[#C6A15B]/45", pos)}>
+              <Logo className="h-[5.5cqw] w-auto" />
+            </span>
+          ))}
+        </>
       ) : (
         <>
           <span className="absolute inset-0 opacity-60 [background:radial-gradient(circle_at_50%_40%,#4A2238_0%,transparent_60%),radial-gradient(1px_1px_at_20%_30%,#E3C98F,transparent),radial-gradient(1px_1px_at_70%_20%,#E3C98F,transparent),radial-gradient(1px_1px_at_40%_80%,#E3C98F,transparent),radial-gradient(1px_1px_at_85%_65%,#E3C98F,transparent)]" />

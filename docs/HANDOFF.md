@@ -2359,3 +2359,11 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   centre, drag to turn, ▶ time, Today, tap → card with today's sign/retro from the server + link), Home block
   `venusSystem` (lib/sections.ts, needs «astrology»; label in SectionsManager), keys VenusSystem.*. Checked with
   Playwright + esbuild (/home/claude/vs).
+- 19:55 3D idea 4 done: `components/sky/VenusRose.tsx` (geocentric Venus from the mean orbits of VenusSystem `helio`, 8 years
+  traced by dashoffset, inferior conjunctions = gold points joined in time order → pentagram; reduced motion = drawn at
+  once), on the Venus planet page; feature `venusRose`; keys Planets.rose.*. Checked with Playwright (/home/claude/vs).
+- 19:29 owner: the 3 backs are fine; make ONE more, nice, with the Venus symbol and the House of Venus symbol. Made
+  ed5eccdc (nano_banana_2, 1.5 cr) with two empty bands; imported as media/gen/decks/venus-back-hov.png (response 2522).
+  The logo is NOT drawn by the AI (rule 7): `CardBack` (TarotReading.tsx) adds the official `Logo` in gold on two dark
+  plates (top upside down) when the back address ends with «#logo». First of BACK_PRESETS. TO DO after deploy: set
+  tarot_decks.back of «venus» to the «…venus-back-hov.png#logo» address.

@@ -8091,6 +8091,13 @@
       "zoomIn": "Przybliż",
       "zoomOut": "Oddal",
       "hint": "Obróć palcem · światło Słońca na dziś"
+    },
+    "rose": {
+      "title": "Pentagram Wenus",
+      "lead": "Widziana z Ziemi, Wenus w osiem lat rysuje różę o pięciu płatkach: jej pięć spotkań ze Słońcem tworzy gwiazdę.",
+      "replay": "Jeszcze raz",
+      "meet": "Spotkanie ze Słońcem:",
+      "hint": "Dotknij złotego punktu"
     }
   },
   "Houses": {

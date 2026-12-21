@@ -28,7 +28,7 @@ const STARS: [number, number, number][] = Array.from({ length: 70 }, (_, i) => {
 });
 const rad = (d: number) => (d * Math.PI) / 180;
 /** Heliocentric ecliptic longitude (deg) and distance (AU) on a date. */
-function helio(k: Key, t: number) {
+export function helio(k: Key, t: number) {
   const { L0, n, w, e, a } = EL[k];
   const d = (t - J2000) / 86_400_000;
   const M = rad(L0 + n * d - w);

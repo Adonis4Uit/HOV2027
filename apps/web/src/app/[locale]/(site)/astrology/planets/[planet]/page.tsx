@@ -12,6 +12,7 @@ import { priceFormatter, signNames } from "@/lib/i18n-helpers";
 import { productImage } from "@/lib/media";
 import { BODY, COLOURS, GLYPH, isPlanet, pathAhead, planetLight, PLANETS, RULES } from "@/lib/planets";
 import { PlanetGlobe } from "@/components/sky/PlanetGlobe";
+import { VenusRose } from "@/components/sky/VenusRose";
 import { getSettings } from "@/lib/settings";
 import { getUiMedia } from "@/lib/site-media";
 import { retrograde, skyNow } from "@/lib/sky";
@@ -94,6 +95,9 @@ export default async function PlanetPage({ params }: { params: Promise<{ locale:
       </section>
 
       <div className="mx-auto max-w-[1440px] space-y-6 px-4 pt-12 sm:px-6 md:pt-16">
+        {planet === "venus" && feat.venusRose !== false && (
+          <VenusRose locale={locale} labels={{ title: t("rose.title"), lead: t("rose.lead"), replay: t("rose.replay"), meet: t("rose.meet"), hint: t("rose.hint") }} />
+        )}
         <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
           <section className={box}>
             <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("meaning")}</p>
