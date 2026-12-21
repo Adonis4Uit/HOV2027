@@ -8578,7 +8578,9 @@
       "604800": "1 tydz./s"
     },
     "zoomIn": "Przybliż",
-    "zoomOut": "Oddal"
+    "zoomOut": "Oddal",
+    "asc": "Ascendent",
+    "noTime": "bez godziny urodzenia nie ma ascendentu"
   },
   "HouseStory": {
     "kicker": "Historia domu mody",

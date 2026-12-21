@@ -8578,7 +8578,9 @@
       "604800": "1 week/s"
     },
     "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out"
+    "zoomOut": "Zoom out",
+    "asc": "Rising",
+    "noTime": "no birth time, no rising sign"
   },
   "HouseStory": {
     "kicker": "The story of the house",

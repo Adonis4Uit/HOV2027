@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AstroProfileForm } from "@/components/account/AstroProfileForm";
 import { Panel } from "@/components/account/ui";
 import { Link } from "@/i18n/navigation";
+import { DateTime } from "luxon";
 import { cityById } from "@/lib/cities";
 import { getSession } from "@/lib/supabase/server";
 import { SavedCharts, type SavedChart } from "@/components/account/SavedCharts";
@@ -39,6 +40,10 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
     }),
   );
   const city = profile?.birth_city_id ? cityById(profile.birth_city_id) : null;
+  // The birth city for the 3D birth sky: the moment in UTC (with the city's time zone) and its coordinates → ascendant.
+  const bt = profile?.birth_time ? String(profile.birth_time).slice(0, 5) : null;
+  const birthLocal = city && profile?.birth_date ? DateTime.fromISO(`${profile.birth_date}T${bt ?? "12:00"}`, { zone: city.timeZone }) : null;
+  const skyPlace = city && birthLocal?.isValid ? { lat: city.latitude, lon: city.longitude, name: `${city.name}, ${city.country}`, utc: birthLocal.toUTC().toISO()!, timeKnown: !!bt } : null;
   return (
     <div className="space-y-6">
       <Panel title={t("title")} className="relative overflow-hidden">
@@ -80,7 +85,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
       {profile?.birth_date && (
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] bg-[#0F0C16] p-6 text-[#F3ECE0] md:p-8">
           <span><span className="block text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{tss("birthKicker")}</span><span className="mt-1 block font-display text-2xl">{tss("birthTitle")}</span></span>
-          {plusOn.sky3d && <SkyStageButton label={tss("openBirth")} birth={profile.birth_date ? `${profile.birth_date}${profile.birth_time ? `T${String(profile.birth_time).slice(0, 5)}` : ""}` : null} signs={signs} className="inline-flex min-h-12 items-center rounded-full bg-[#C6A15B] px-6 text-[11px] tracking-[0.22em] text-[#0F0C16] uppercase" />}
+          {plusOn.sky3d && <SkyStageButton label={tss("openBirth")} birth={profile.birth_date ? `${profile.birth_date}${profile.birth_time ? `T${String(profile.birth_time).slice(0, 5)}` : ""}` : null} signs={signs} place={skyPlace} className="inline-flex min-h-12 items-center rounded-full bg-[#C6A15B] px-6 text-[11px] tracking-[0.22em] text-[#0F0C16] uppercase" />}
         </div>
       )}
       {profile?.birth_date && <BirthdayCard birthDate={profile.birth_date} sun={chart?.sun ?? null} locale={locale} />}

@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "birth-sky-asc", date: "2026-12-21", area: "astro", page: "/account/profile",
+    title: l("Niebo urodzenia 3D z ascendentem", "3D birth sky with the rising sign", "Cielo di nascita 3D con l'ascendente"),
+    what: l("W niebie urodzenia (Profil) linia horyzontu z ascendentem (ASC) i descendentem (DSC) i ich znakami, z miasta i godziny urodzenia z profilu (strefa czasowa miasta).", "In the birth sky (Profile) the horizon line with the rising sign (ASC) and descendant (DSC) and their signs, from the birth city and time of the profile (with the city's time zone).", "Nel cielo di nascita (Profilo) la linea dell'orizzonte con ascendente (ASC) e discendente (DSC) e i loro segni, dalla città e dall'ora di nascita del profilo (con il fuso della città)."),
+    where: l("Profil › Niebo urodzenia 3D.", "Profile › 3D birth sky.", "Profilo › Cielo di nascita 3D.") },
   { id: "planets-real-maps", date: "2026-12-21", area: "astro", page: "/astrology/planets/venus",
     title: l("Planety 3D z prawdziwymi mapami", "3D planets with real maps", "Pianeti 3D con mappe vere"),
     what: l("Słońce, Księżyc, Merkury, Wenus, Mars, Jowisz i Saturn mają prawdziwe mapy powierzchni (Solar System Scope, na zdjęciach NASA), rzeźbę kraterów, delikatną poświatę atmosfery i prawdziwe pierścienie Saturna.", "The Sun, Moon, Mercury, Venus, Mars, Jupiter and Saturn have real surface maps (Solar System Scope, from NASA imagery), relief on the craters, a soft rim of atmosphere and Saturn's real rings.", "Sole, Luna, Mercurio, Venere, Marte, Giove e Saturno hanno mappe vere della superficie (Solar System Scope, dalle foto NASA), rilievo dei crateri, un alone leggero d'atmosfera e i veri anelli di Saturno."),

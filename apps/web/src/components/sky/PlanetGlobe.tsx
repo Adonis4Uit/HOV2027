@@ -154,7 +154,7 @@ function clouds(W = 1024, H = 512) {
 const MAPS_BASE = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/planets/";
 const MAP: Record<PlanetSlug, string> = { sun: "sun.jpg", moon: "moon.jpg", mercury: "mercury.jpg", venus: "venus_atmosphere.jpg", mars: "mars.jpg", jupiter: "jupiter.jpg", saturn: "saturn.jpg" };
 /** The thin glow of the atmosphere seen from space (colour, strength); none for the airless bodies. */
-const AIR: Partial<Record<PlanetSlug, [number, number]>> = { venus: [0xffe2a8, 0.9], mars: [0xff9a6a, 0.45], jupiter: [0xd9c7a8, 0.35], saturn: [0xe8d6a8, 0.3] };
+const AIR: Partial<Record<PlanetSlug, [number, number]>> = { mars: [0xff9a6a, 0.45], jupiter: [0xd9c7a8, 0.35], saturn: [0xe8d6a8, 0.3] };
 
 export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, className, zoomable = false, real = true }: Props & { zoomable?: boolean; /** Real maps (default) or the surfaces painted in code (Admin › Features › «3D planets: painted»). */ real?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
@@ -207,7 +207,8 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
         }
         mat.needsUpdate = true;
         tex.dispose();
-        if (cloud) { (cloud.material as T.MeshStandardMaterial).map = real; (cloud.material as T.MeshStandardMaterial).opacity = 0.35; (cloud.material as T.Material).needsUpdate = true; }
+        // The painted cloud shell sits a little outside the globe: with the real map it showed as a ring round the edge.
+        if (cloud) cloud.visible = false;
       });
       // A soft rim of atmosphere (brighter at the edge, like a real photo from space).
       const air = AIR[planet];
@@ -225,7 +226,10 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
       spin.rotation.z = planet === "saturn" ? -0.47 : planet === "jupiter" ? -0.05 : planet === "mars" ? -0.44 : -0.2;
       // Saturn leans towards us a little, so the rings open (seen exactly side-on they disappear).
       if (planet === "saturn") spin.rotation.x = 0.38;
-      scene.add(spin);
+      // Turning sideways by hand moves this outer group (for Saturn the rings turn with the globe).
+      const turn = new THREE.Group();
+      turn.add(spin);
+      scene.add(turn);
 
       let cloud: T.Mesh | null = null;
       if (planet === "venus") {
@@ -301,7 +305,7 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
         if (!dragging) return;
         const dx = e.clientX - lx, dy = e.clientY - ly;
         lx = e.clientX; ly = e.clientY;
-        ball.rotation.y += dx * 0.008;
+        if (planet === "saturn") turn.rotation.y += dx * 0.008; else ball.rotation.y += dx * 0.008;
         if (Math.abs(dx) > 1) dir = Math.sign(dx);
         vel = reduce ? 0 : Math.max(-0.05, Math.min(0.05, dx * 0.0008)) || vel;
         tilt += dy * 0.008; // all the way round, also up and down

@@ -78,14 +78,21 @@ function drawBody(ctx: CanvasRenderingContext2D, b: Body, x: number, y: number, 
 /** A birth as «YYYY-MM-DD» or «YYYY-MM-DDTHH:MM» (local time); noon when the hour is unknown. */
 const birthDate = (b: string) => new Date(b.length > 10 ? `${b.slice(0, 16)}:00` : `${b}T12:00:00`);
 
-export function SkyStage({ onClose, birth, signs }: { onClose: () => void; birth?: string | null; signs: Record<string, string> }) {
+/** place: the birth city (coordinates, and the birth moment in UTC worked out with its time zone) → ascendant on the horizon. */
+export type SkyPlace = { lat: number; lon: number; name: string; utc: string; timeKnown: boolean };
+export function SkyStage({ onClose, birth, signs, place }: { onClose: () => void; birth?: string | null; signs: Record<string, string>; place?: SkyPlace | null }) {
   const t = useTranslations("SkyStage");
   const tb = useTranslations("Astrology.bodies");
   const tp = useTranslations("Planets");
   const loc = useLocale();
   const cv = useRef<HTMLCanvasElement>(null);
   const [mode, setMode] = useState<"now" | "birth">(birth ? "birth" : "now");
-  const [when, setWhen] = useState(() => (birth && mode === "birth" ? birthDate(birth) : new Date()));
+  const birthAt = useCallback((b: string) => (place?.utc ? new Date(place.utc) : birthDate(b)), [place]);
+  const [when, setWhen] = useState(() => (birth && mode === "birth" ? birthAt(birth) : new Date()));
+  // The ascendant and midheaven of the birth place, for the birth moment only (ecliptic longitudes in degrees).
+  const [axes, setAxes] = useState<{ asc: number; mc: number } | null>(null);
+  const axesRef = useRef<{ asc: number; mc: number } | null>(null);
+  axesRef.current = mode === "birth" ? axes : null;
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
   const [pos, setPos] = useState<Pos | null>(null);
   const [pick, setPick] = useState<Body | null>("Venus");
@@ -103,7 +110,11 @@ export function SkyStage({ onClose, birth, signs }: { onClose: () => void; birth
     const A = astro.current;
     if (!A) return;
     setPos(Object.fromEntries(BODIES.map((b) => [b, { lon: A.eclipticLongitude(b, when), retro: b === "Sun" || b === "Moon" ? false : A.isRetrograde(b, when) }])) as Pos);
-  }, [when]);
+    if (place && place.timeKnown) {
+      const asc = A.ascendant(when, place.lat, place.lon);
+      setAxes({ asc, mc: 0 });
+    } else setAxes(null);
+  }, [when, place]);
   // The clock: live or faster.
   useEffect(() => {
     if (!speed) return;
@@ -165,6 +176,20 @@ export function SkyStage({ onClose, birth, signs }: { onClose: () => void; birth
         const m = proj(((i * 30 + 15) * Math.PI) / 180, 1.1);
         ctx.font = `${Math.round(15 * m.f)}px serif`; ctx.fillStyle = "#F3ECE0"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText(ZG[s] + "\uFE0E", m.x, m.y);
+      }
+      // The birth horizon: ascendant (east) to descendant (west), with their signs.
+      const ax = axesRef.current;
+      if (ax) {
+        const a = (ax.asc * Math.PI) / 180;
+        const p1 = proj(a, 1.34), p2 = proj(a + Math.PI, 1.34);
+        const hg = ctx.createLinearGradient(p1.x, p1.y, p2.x, p2.y);
+        hg.addColorStop(0, "rgba(230,203,145,0.95)"); hg.addColorStop(0.5, "rgba(230,203,145,0.25)"); hg.addColorStop(1, "rgba(230,203,145,0.7)");
+        ctx.strokeStyle = hg; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        for (const [p, lab, sg] of [[p1, "ASC", SIGNS[Math.floor(ax.asc / 30) % 12]!], [p2, "DSC", SIGNS[Math.floor(((ax.asc + 180) % 360) / 30) % 12]!]] as const) {
+          ctx.fillStyle = "#E6CB91"; ctx.beginPath(); ctx.arc(p.x, p.y, 5 * p.f, 0, Math.PI * 2); ctx.fill();
+          ctx.font = `600 ${Math.round(12 * p.f)}px sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(`${lab} ${ZG[sg]}\uFE0E`, p.x, p.y - 16 * p.f);
+        }
       }
       // Rings.
       const pk = pickRef.current;
@@ -252,7 +277,7 @@ export function SkyStage({ onClose, birth, signs }: { onClose: () => void; birth
     }
   };
   const setNow = useCallback(() => { setMode("now"); setWhen(new Date()); setSpeed(1); }, []);
-  const setBirth = useCallback(() => { if (!birth) return; setMode("birth"); setWhen(birthDate(birth)); setSpeed(0); }, [birth]);
+  const setBirth = useCallback(() => { if (!birth) return; setMode("birth"); setWhen(birthAt(birth)); setSpeed(0); }, [birth, birthAt]);
   const signOf = (lon: number) => SIGNS[Math.floor((((lon % 360) + 360) % 360) / 30)]!;
   // The picker shows local time (not UTC), so what you choose is what the title says.
   const dateStr = new Date(when.getTime() - when.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
@@ -265,7 +290,10 @@ export function SkyStage({ onClose, birth, signs }: { onClose: () => void; birth
       <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap items-start justify-between gap-2 p-3 sm:p-5">
         <div className="pointer-events-auto">
           <p className="text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{mode === "birth" ? t("birthKicker") : t("liveKicker")}</p>
-          <p className="mt-1 font-display text-2xl">{new Intl.DateTimeFormat(loc, { dateStyle: "long", timeStyle: "short" }).format(when)}</p>
+          <p className="mt-1 font-display text-2xl">{new Intl.DateTimeFormat(loc, { dateStyle: "long", timeStyle: "short" }).format(mode === "birth" && birth && !speed ? birthDate(birth) : when)}</p>
+          {mode === "birth" && place && (
+            <p className="mt-1 text-xs text-white/70">{place.name}{axes ? ` · ${t("asc")} ${signs[SIGNS[Math.floor(axes.asc / 30) % 12]!] ?? ""} ${Math.floor(axes.asc % 30)}°` : place.timeKnown ? "" : ` · ${t("noTime")}`}</p>
+          )}
         </div>
         <div className="pointer-events-auto flex flex-wrap gap-1.5">
           <button type="button" onClick={setNow} className={cn(btn, mode === "now" && speed === 1 && "border-[#C6A15B] text-[#C6A15B]")}>● {t("now")}</button>
@@ -302,12 +330,12 @@ export function SkyStage({ onClose, birth, signs }: { onClose: () => void; birth
 }
 
 /** The button that opens the live sky (or a birth sky) full screen. */
-export function SkyStageButton({ label, birth, signs, className }: { label: string; birth?: string | null; signs: Record<string, string>; className?: string }) {
+export function SkyStageButton({ label, birth, signs, className, place }: { label: string; birth?: string | null; signs: Record<string, string>; className?: string; place?: SkyPlace | null }) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className={className}>{label}</button>
-      {open && <SkyStage onClose={() => setOpen(false)} birth={birth} signs={signs} />}
+      {open && <SkyStage onClose={() => setOpen(false)} birth={birth} signs={signs} place={place} />}
     </>
   );
 }

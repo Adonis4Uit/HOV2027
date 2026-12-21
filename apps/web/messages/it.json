@@ -8578,7 +8578,9 @@
       "604800": "1 sett./s"
     },
     "zoomIn": "Ingrandisci",
-    "zoomOut": "Riduci"
+    "zoomOut": "Riduci",
+    "asc": "Ascendente",
+    "noTime": "senza l'ora di nascita niente ascendente"
   },
   "HouseStory": {
     "kicker": "La storia della maison",

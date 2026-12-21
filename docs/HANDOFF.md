@@ -2420,3 +2420,8 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - 20:2x done: feature `planetPainted` (default off) → `PlanetGlobe real={feat.planetPainted !== true}` (painted surfaces kept
   as second choice, no maps/credit then); Sun glow sprite 2.6 with a fade to 0 + Sun camera 5.2 (no square); after a drag the
   globe keeps turning the way the finger went (`dir`), both ways; Saturn starts tilted 0.38 in both versions.
+- 20:4x done: Venus without the painted cloud shell (it made a ring round the real globe) and without the rim; Saturn: an
+  outer `turn` group, sideways drags turn the whole planet with its rings. 3D idea 3 done: `SkyStage` prop `place`
+  (`SkyPlace` {lat, lon, name, utc, timeKnown}) from the profile (`cityById` + luxon with the city's time zone): birth
+  moment in UTC, `ascendant()` → gold horizon line ASC–DSC with sign glyphs, «Rising <sign> N°» under the date; keys
+  SkyStage.asc/noTime. The rough midheaven was NOT drawn (not exact). Novelty «birth-sky-asc».
