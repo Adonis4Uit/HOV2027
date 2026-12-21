@@ -128,3 +128,16 @@ Recupero dei report bloccati, Problemi e terminale, Report di HOV con copertina,
 - Idea 3D n. 3: ascendente nel cielo di nascita (Profilo).
 - Idee 3D 35, 36, 40: cartolina che si inclina, parallasse col giroscopio sulle copertine, sipario del report.
 - Colori dalla foto (/shop/colours): scansione che trova da sola pelle, capelli e occhi, punti sulla foto, conferma o correzione con un tocco.
+
+## Richieste del 21/12 ore 22:30 (da fare)
+- N1 Soldi e punti di prova per super admin e admin, modificabili dal profilo admin.
+- N2 Tarocchi: nomi giusti per ogni mazzo (Venus, Rider–Waite, Angeli).
+- N3 Tarocchi: cambiando mazzo cambiano subito tutte le carte della pagina.
+- N4 Tarocchi: il menu della sezione copre la carta del giorno.
+- N5 Sipario del report: non si vede; deve essere anche disattivabile.
+- N6 Admin «Lab Test»: tutte le prove (mail, regalo, sipario, notifiche…) senza comprare.
+- N7 «Editor del pannello admin»: spostare, rinominare e nascondere voci e sezioni, per un admin o per tutti, con ripristino.
+- N8 Checkout: dopo l'ordine la pagina deve aprirsi in alto su «Grazie».
+- N9 Novità: «Apri la pagina» deve portare al posto giusto; collegamento diretto alle Funzioni.
+- N10 Bug: la pagina del sito resta sopra la dashboard.
+

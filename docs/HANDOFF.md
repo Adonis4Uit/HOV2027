@@ -2443,3 +2443,20 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   Tested on the owner's example photo (pink hair → #c0605c-ish, skin peach, Spring/neutral) with Playwright + local copies
   of the MediaPipe files (/tmp/mp, routed). Texts ColourTry.* (scanning, found, ask, yes, fixSkin, fixHair, tapFix*,
   checkTip, noFace, change, rescan, eyes, under.*, contrast.*) in pl/en/it. Novelty «colour-scan».
+- 22:30 owner requests (7 screenshots), numbered N1–N13:
+  N1 unlimited Venus points, 100,000 EUR and 1,000,000 PLN of play money to the super admin; every admin starts with
+     10,000 EUR and 800,000 PLN; every admin (and the super admin) sets his own amounts of money and Venus points in his
+     admin profile (tests only).
+  N2 tarot: the names under the cards («The Atelier», «The Silk Veil») belong to the Venus deck only; with Rider–Waite and
+     Angels the names must be those of that deck.
+  N3 tarot: choosing a deck must change ALL the cards of the page live (22 cards, card of the day, preview), no reload.
+  N4 tarot: the section menu bar covers the top of the card of the day (screenshot 22:23).
+  N5 report curtain never seen (report created, opened from the notification → report section); must be switchable off.
+  N6 cannot find the moving covers nor test the gift postcard: explain how; Admin «Lab Test» with every test (mails,
+     gifts, curtain, notifications…) without buying or ordering.
+  N7 «Admin Panel Editor»: edit admin menu sections, move them, rename entries, etc.; for one admin or for all; defaults.
+  N8 checkout (1B): after placing the order the page stays at the bottom; must open at «Thank you. Order #…».
+  N9 What's new: some «Open the page» do not open the right thing; explain/link «Admin › Features».
+  N10 bug (1C): from the site to the dashboard, the previous page (tarot) stays above the admin, on every Studio page.
+  N11 go on with everything left (3D ideas 31–34, 37–39, 41, etc.).
+
