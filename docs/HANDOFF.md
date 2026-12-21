@@ -2400,3 +2400,14 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   the birth sky); c. idea 21 (24 icons); d. ask about ideas 31–120, A/B/C, 3D 11–50.
 - 19:55 owner answers: maps from **Solar System Scope** (CC BY 4.0, based on NASA data; credit line under the globe and in
   the credits). Has NOT tested the 21/12 afternoon/evening fixes yet (ask again later).
+- 19:53 owner: besides point 5, go on with the **3D ideas 31–41** (IDEE.md, «50 idee 3D»: 31 atlas of the Venuses, 32 year as
+  a ring, 33 oracle lantern, 34 3D shop window, 35 gyroscope postcard, 36 gyroscope parallax, 37 time spiral in the
+  Journal, 38 necklace of planets, 39 sign tapestry, 40 report curtain, 41 3D diary) and part of the normal unfinished
+  items of the work plans; send him NOW the list of what remains to do / change / finish / start.
+- 20:1x done (5.0 part 1, realistic planets): Solar System Scope 2K maps (CC BY 4.0) imported by hov-import (v12, now a stub,
+  ALLOWED + solarsystemscope.com) to Storage `media/gen/planets/{sun,mercury,venus_atmosphere,venus_surface,moon,mars,
+  jupiter,saturn}.jpg` + `saturn_ring_alpha.png` (response 2528). `PlanetGlobe.tsx`: `MAP`/`MAPS_BASE` (painted surface
+  first, real map swapped in on load), bump relief for Moon/Mercury/Mars, Venus cloud layer = same map at 35 % turning,
+  atmosphere rim shader (`AIR`), real ring texture, Saturn tilted 0.38 (rings were exactly side-on = invisible) and camera
+  8.6, credit link «Texture: Solar System Scope · CC BY 4.0». Checked with Playwright + SwiftShader WebGL
+  (`--use-angle=swiftshader --enable-unsafe-swiftshader`): WebGL DOES work headless this way (note for next sessions).

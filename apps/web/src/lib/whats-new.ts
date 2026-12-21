@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "planets-real-maps", date: "2026-12-21", area: "astro", page: "/astrology/planets/venus",
+    title: l("Planety 3D z prawdziwymi mapami", "3D planets with real maps", "Pianeti 3D con mappe vere"),
+    what: l("Słońce, Księżyc, Merkury, Wenus, Mars, Jowisz i Saturn mają prawdziwe mapy powierzchni (Solar System Scope, na zdjęciach NASA), rzeźbę kraterów, delikatną poświatę atmosfery i prawdziwe pierścienie Saturna.", "The Sun, Moon, Mercury, Venus, Mars, Jupiter and Saturn have real surface maps (Solar System Scope, from NASA imagery), relief on the craters, a soft rim of atmosphere and Saturn's real rings.", "Sole, Luna, Mercurio, Venere, Marte, Giove e Saturno hanno mappe vere della superficie (Solar System Scope, dalle foto NASA), rilievo dei crateri, un alone leggero d'atmosfera e i veri anelli di Saturno."),
+    where: l("Astrologia › Planety › każda planeta. Wł./wył.: Admin › Funkcje › «Planety 3D».", "Astrology › Planets › every planet. On/off: Admin › Features › «3D planets».", "Astrologia › Pianeti › ogni pianeta. On/off: Admin › Funzioni › «Pianeti 3D».") },
   { id: "sign-wardrobe", date: "2026-12-21", area: "shop", page: "/venus/taurus", toggle: { set: "feature", key: "signWardrobe" },
     title: l("Szafa znaku 3D", "The sign's 3D wardrobe", "Il guardaroba 3D del segno"),
     what: l("Na stronie każdego znaku Wenus szafa otwiera drzwi, gdy się pojawi; w środku do 6 rzeczy znaku kołysze się na złotym drążku, dotknięcie obraca rzecz (nazwa, tkanina, cena, link).", "On every Venus sign page a wardrobe opens its doors when it comes into view; inside up to 6 pieces of the sign sway on a gold rail, a tap turns one round (name, fabric, price, link).", "In ogni pagina di segno di Venere un armadio apre le ante quando arriva sullo schermo; dentro fino a 6 capi del segno oscillano su una barra d'oro, un tocco ne gira uno (nome, tessuto, prezzo, link)."),

@@ -147,6 +147,15 @@ function clouds(W = 1024, H = 512) {
 }
 
 // --- the scene --------------------------------------------------------------------------------------------------
+/**
+ * Real surface maps (Solar System Scope, CC BY 4.0, based on NASA imagery), copied to Storage media/gen/planets/ by
+ * hov-import (session 38). The painted surface shows at once; the real map replaces it when it has loaded.
+ */
+const MAPS_BASE = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/planets/";
+const MAP: Record<PlanetSlug, string> = { sun: "sun.jpg", moon: "moon.jpg", mercury: "mercury.jpg", venus: "venus_atmosphere.jpg", mars: "mars.jpg", jupiter: "jupiter.jpg", saturn: "saturn.jpg" };
+/** The thin glow of the atmosphere seen from space (colour, strength); none for the airless bodies. */
+const AIR: Partial<Record<PlanetSlug, [number, number]>> = { venus: [0xffe2a8, 0.9], mars: [0xff9a6a, 0.45], jupiter: [0xd9c7a8, 0.35], saturn: [0xe8d6a8, 0.3] };
+
 export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, className, zoomable = false }: Props & { zoomable?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   // Far enough that the whole globe always shows (radius 1, field 32°: never closer than 3.9).
@@ -181,9 +190,41 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
       const geo = new THREE.SphereGeometry(1, 96, 64);
       const mat = sun ? new THREE.MeshBasicMaterial({ map: tex }) : new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92, metalness: 0 });
       const ball = new THREE.Mesh(geo, mat);
+      // The real map: swap it in when it arrives (the painted one stays if it fails).
+      const loader = new THREE.TextureLoader();
+      loader.setCrossOrigin("anonymous");
+      loader.load(MAPS_BASE + MAP[planet], (real) => {
+        if (stop) { real.dispose(); return; }
+        real.colorSpace = THREE.SRGBColorSpace;
+        real.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        (mat as T.MeshStandardMaterial).map = real;
+        // Craters and mountains get a little relief from the map itself.
+        if (!sun && (planet === "moon" || planet === "mercury" || planet === "mars")) {
+          const m = mat as T.MeshStandardMaterial;
+          m.bumpMap = real;
+          m.bumpScale = planet === "mars" ? 0.6 : 1.1;
+          m.roughness = 1;
+        }
+        mat.needsUpdate = true;
+        tex.dispose();
+        if (cloud) { (cloud.material as T.MeshStandardMaterial).map = real; (cloud.material as T.MeshStandardMaterial).opacity = 0.35; (cloud.material as T.Material).needsUpdate = true; }
+      });
+      // A soft rim of atmosphere (brighter at the edge, like a real photo from space).
+      const air = AIR[planet];
+      if (air) {
+        const rim = new THREE.Mesh(new THREE.SphereGeometry(1.028, 64, 48), new THREE.ShaderMaterial({
+          transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
+          uniforms: { c: { value: new THREE.Color(air[0]) }, k: { value: air[1] } },
+          vertexShader: "varying vec3 n; varying vec3 v; void main(){ n = normalize(normalMatrix * normal); vec4 p = modelViewMatrix * vec4(position,1.0); v = normalize(-p.xyz); gl_Position = projectionMatrix * p; }",
+          fragmentShader: "uniform vec3 c; uniform float k; varying vec3 n; varying vec3 v; void main(){ float f = pow(1.0 - abs(dot(n, v)), 4.0); gl_FragColor = vec4(c, f * k * 0.7); }",
+        }));
+        scene.add(rim);
+      }
       const spin = new THREE.Group();
       spin.add(ball);
       spin.rotation.z = planet === "saturn" ? -0.47 : planet === "jupiter" ? -0.05 : planet === "mars" ? -0.44 : -0.2;
+      // Saturn leans towards us a little, so the rings open (seen exactly side-on they disappear).
+      if (planet === "saturn") spin.rotation.x = 0.38;
       scene.add(spin);
 
       let cloud: T.Mesh | null = null;
@@ -206,10 +247,18 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
         const pos = rg.attributes.position!, uv = rg.attributes.uv!;
         const v3 = new THREE.Vector3();
         for (let i = 0; i < pos.count; i++) { v3.fromBufferAttribute(pos, i); uv.setXY(i, (v3.length() - 1.25) / 1, 0.5); }
-        const ring = new THREE.Mesh(rg, new THREE.MeshStandardMaterial({ map: rt, transparent: true, side: THREE.DoubleSide, roughness: 1, depthWrite: false }));
+        const ringMat = new THREE.MeshStandardMaterial({ map: rt, transparent: true, side: THREE.DoubleSide, roughness: 1, depthWrite: false });
+        const ring = new THREE.Mesh(rg, ringMat);
+        loader.load(MAPS_BASE + "saturn_ring_alpha.png", (rr) => {
+          if (stop) { rr.dispose(); return; }
+          rr.colorSpace = THREE.SRGBColorSpace;
+          ringMat.map = rr;
+          ringMat.needsUpdate = true;
+          rt.dispose();
+        });
         ring.rotation.x = Math.PI / 2;
         spin.add(ring);
-        zoomRef.current = 6.8;
+        zoomRef.current = 8.6; // the whole rings in view
         camera.position.z = zoomRef.current;
       }
 
@@ -245,7 +294,7 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
 
       // Turning by hand: sideways drags turn it, up/down tilts a little; vertical swipes keep scrolling the page.
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let dragging = false, lx = 0, ly = 0, vel = reduce ? 0 : 0.0025, tilt = 0;
+      let dragging = false, lx = 0, ly = 0, vel = reduce ? 0 : 0.0025, tilt = planet === "saturn" ? 0.38 : 0;
       const down = (e: PointerEvent) => { dragging = true; lx = e.clientX; ly = e.clientY; };
       const move = (e: PointerEvent) => {
         if (!dragging) return;
@@ -256,7 +305,7 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
         tilt += dy * 0.008; // all the way round, also up and down
       };
       const up = () => { dragging = false; if (!reduce && Math.abs(vel) < 0.001) vel = 0.0025; };
-      const minZ = planet === "saturn" ? 5.6 : 3.9;
+      const minZ = planet === "saturn" ? 7.4 : 3.9;
       const wheel = (e: WheelEvent) => { if (!zoomable || !e.ctrlKey) return; e.preventDefault(); zoomRef.current = Math.max(minZ, Math.min(10, zoomRef.current + e.deltaY * 0.004)); };
       renderer.domElement.addEventListener("pointerdown", down);
       window.addEventListener("pointermove", move);
@@ -291,7 +340,7 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
   }, [planet, phase, east, colours, zoomable]);
 
   if (failed) return <>{fallback}</>;
-  const zoom = (d: number) => { zoomRef.current = Math.max(planet === "saturn" ? 5.6 : 3.9, Math.min(10, zoomRef.current + d)); };
+  const zoom = (d: number) => { zoomRef.current = Math.max(planet === "saturn" ? 7.4 : 3.9, Math.min(11, zoomRef.current + d)); };
   return (
     <div className={cn("relative", className)}>
       <div ref={box} className="absolute inset-0" />
@@ -301,6 +350,7 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
         <button type="button" aria-label={labels.zoomIn} onClick={() => zoom(-0.8)} className="grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-black/40 text-white/85 backdrop-blur hover:border-[#C6A15B]">+</button>
       </div>}
       <p className="pointer-events-none absolute bottom-1 left-0 text-[10px] tracking-[0.2em] text-white/45 uppercase">{labels.hint}</p>
+      <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer" className="absolute top-0 right-0 text-[9px] tracking-[0.08em] text-white/35 hover:text-white/70">Texture: Solar System Scope · CC BY 4.0</a>
     </div>
   );
 }
