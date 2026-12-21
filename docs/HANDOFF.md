@@ -2519,3 +2519,8 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - Scanner v2 (AI that looks at the photo) was already done: `askVision("garment")` in `tools/Scanner.tsx`, Admin › AI › vision.
 - 22/12 01:0x done: all 45 dashboard pages checked at 390 px with a local-only pretend admin (`getSession` patched for one local
   build, then restored; the database gave empty lists, so long real lists were not seen): no sideways scroll, no page errors.
+- 22/12 01:1x done (Images 2.0): `components/admin/PhotoEffects.tsx` (effects, ready looks, «Save as new» → `uploadImage`
+  effects/…, «Use it here») inside `SlotInfo` (now a portal) and from ✦ on every picture of `ImageUploader`; `SourceBadge` also in
+  MediaLibrary, JournalList, SocialManager, VideoManager, ExtrasAdmin. Tested in a preview with a fake upload, not with a real one.
+- LISTA-LAVORI rewritten: «ADESSO: cosa resta davvero» on top, history below. RIPRESA points 3b and 5 updated.
+- NEXT: the owner's answers (3D ideas 11–30 and 42–50, ideas 31–120, A/B/C, standalone app), then the account pages 22–25.

@@ -48,7 +48,7 @@ Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa i
 - Fatte anche (21/12 notte): 2 colori da una foto (/shop/colours) · 3 asta lampo (scorciatoia 24 h + banner in home e shop) · 7 storia della maison (Wikipedia) e **Venus Plus** · 9 avviso nel carrello · 13 recensioni con foto (spente di default) · 18 i tuoi transiti nell'account · 29 immagine «cielo di oggi» per le Lettere · 30 sezione Podcast e voce (spenta di default).
 - Fatte il 21/12: 10 capsula del segno (spenta finché non la accendi in Venus Lab) e 15 buono regalo (Admin › Sconti).
 - Fatta il 21/12 (sessione 36): 23 capsula del compleanno (cielo del ritorno, palette, capi; Admin › Venus Lab).
-- Resta: 21 biografie di icone della moda.
+- Fatta il 22/12: 21 icone di stile, 24 in tutto, due per segno di Venere (/icons, pagine dei segni, Journal).
 - Scartate: 4, 11, 22, 28.
 
 ## Da approvare — le 120 del 20/12, numeri 31-120 (Adonis le sta guardando)

@@ -1,8 +1,51 @@
 # House of Venus — lista dei lavori
 
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
-> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 21/12/2026 ore 12:30 (sessione 35, fine). Il sito online è al commit 4215c4e.
+> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 22/12/2026 ore 01:10 (sessione 38, in corso).
 
+## ADESSO: cosa resta davvero
+
+**Aspettano una risposta di Adonis**
+1. Quali idee 3D tra 11–30 e 42–50 (IDEE.md).
+2. Quali idee tra 31–120, e le proposte A, B, C (IDEE.md).
+3. HOV APP standalone: sì o no, e quando.
+4. Nuove skin del sito e nuovi set di icone (costano crediti Higgsfield, modelli economici).
+
+**Da fare senza aspettare**
+5. Mega upgrade: pagine dell'account (22–25) e aspetto uguale per tutte le pagine (26–28).
+6. Pagine dell'admin a 390 px con dati veri (le 45 pagine sono state controllate con liste vuote: a posto).
+
+**Da fare tu (servono le tue credenziali o un tuo clic)**
+7. Dati fiscali veri (NIP / REGON) in Impostazioni.
+8. File manager › privato › «Copia il vault sul server» (password del vault: 7 immagini sono solo su Supabase).
+9. Chiavi: nuova NanoGPT, Stripe (carta), Furgonetka (etichette).
+10. Rendere privato il repository HOV2027.
+11. Gemini: scegliere il tipo in Costi (gratuito / credito API).
+12. Higgsfield: nuovo abbonamento quando i crediti stanno per finire (circa 280).
+13. Accendere se vuoi: pezzo del giorno, capsula del segno, podcast, foto nelle recensioni (Admin › Novità).
+
+**Da provare tu sul telefono**
+14. Tarocchi: cambio del mazzo (corretto il 22/12 00:35, chiudere e riaprire la pagina).
+15. Lab Test (sipario, giroscopio, email, soldi di prova), checkout, collana (Profilo), diario (HOV APP).
+16. Pentagramma 3D, anello dei segni, guardaroba, sfera; effetti delle immagini (✦) con un salvataggio vero.
+17. App native: APK, Windows, Linux. Video `n_home` della pagina Venere.
+
+**Fermi per tua scelta**: manichino, camerino e modelli 3D dai packshot · «~20 novità per sezione» · ADOStudio AI (altro account) ·
+energia del giorno via push/email.
+
+## Fatto il 22/12 (sessione 38, notte)
+- Aggiornamento del database: soldi e punti di prova per gli admin, menu «Solo per me», nomi delle carte.
+- Tarocchi: cambio del mazzo immediato su tutte le carte; carte Rider–Waite sul nostro sito.
+- Nomi delle 22 carte modificabili per ogni mazzo (Admin › Oracolo › Mazzi).
+- 24 icone di stile, due per segno di Venere (/icons, pagine dei segni, Journal), con interruttori.
+- Pezzi 3D vecchi migliorati: pentagramma in vero 3D con «torre del tempo», anello dei segni, guardaroba, cifre, sfera con Sole e Luna.
+- Effetti delle immagini con «Salva come nuova» su ogni immagine del pannello; etichetta della provenienza anche in libreria, Journal, social, video, Extra.
+- 45 pagine dell'admin controllate a 390 px. Scanner con l'IA che guarda la foto: era già fatto.
+- Azioni dell'admin dopo una pubblicazione: chiave che resta la stessa, creata da sola sul server.
+
+---
+
+# Storico delle richieste (per riferimento)
 
 ### Richieste del 21/12 ore 18:43 (sessione 37)
 - Adonis non ha tempo di provare adesso: andare avanti con tutto (finire quello aperto, idee 3D e non 3D, creare immagini e icone).
@@ -35,7 +78,7 @@
 - R34b. (15:26) Il pallino grigio non spariva davvero: corretto il motivo vero (animazione). Da riprovare.
 - R31. Intestazione del report con immagine. **Fatto 15:12** (Aspetto › Intestazione: immagine).
 
-### Richieste del 21/12 ore 12:38 (sessione 36, da fare)
+### Richieste del 21/12 ore 12:38 (sessione 36: tutte fatte, tranne dove scritto)
 - R1. Creare il report HOV «oroscopo sul tema natale completo» (la pagina Oroscopo lo promette ma non esiste).
 - R2. Report di coppia: come rivolgersi anche all'altra persona (donna / uomo / neutro).
 - R3. Admin › Report di HOV › «In scrittura adesso»: il pulsante Terminale non funziona.
@@ -136,14 +179,8 @@ Recupero dei report bloccati, Problemi e terminale, Report di HOV con copertina,
 - N6 Admin › Lab Test. N7 Admin › Editor del pannello. N8 Checkout che si apre su «Grazie». N9 Novità con i link giusti. N10 Pagina doppia sopra la dashboard.
 - N11 Idee 3D 31–41 tutte fatte (31 atlante, 32 anno ad anello, 33 lanterna, 34 vetrina, 37 spirale, 38 collana, 39 arazzo, 41 diario).
 
-**In attesa di un sì di Adonis in Supabase**
+**Fatto il 22/12 00:05 (dopo il sì di Adonis)**
 - N1 Soldi e Venus Point di prova per gli admin + menu «Solo per me» (`supabase/sql/2026-12-21_admin_test_money_nav_titles.sql`).
 
 **Da provare da Adonis sul telefono**
 - Lab Test (giroscopio, sipario, email), vetrina, atlante, spirale, collana (Profilo), diario (HOV APP).
-
-**Restano**
-- Migliorare i pezzi 3D del 21/12 (pentagramma, anello dei segni, guardaroba, cifre, sfera armillare).
-- Idea 21: 24 icone di moda, 2 per segno (date di nascita da verificare).
-- Badge Immagini 2.0, controllo dell'admin a 390 px, Scanner v2.
-- Nomi delle carte modificabili per ogni mazzo in Admin › Oracolo › Mazzi (colonna `titles`, dopo il sì in Supabase).

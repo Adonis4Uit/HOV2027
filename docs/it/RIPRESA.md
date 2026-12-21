@@ -55,13 +55,12 @@ sito e della dashboard esiste in polacco (predefinito), inglese e italiano.
   locali; dillo quando una cosa non l'hai potuta provare dal vivo.
 
 3b) NOVITÀ DELLA SESSIONE 38 (leggi «Session 38» in fondo a HANDOFF)
-Fatto e online: pianeti 3D con mappe vere; ascendente nel cielo di nascita; tutte le idee 3D 31–41; colori dalla foto con
-scansione; tarocchi che cambiano mazzo dal vivo con i nomi giusti; sipario del report a tutto schermo; Admin › Lab Test;
-Admin › Editor del pannello; corretti checkout e pagina doppia sopra la dashboard.
-IN ATTESA DEL MIO SÌ in Supabase: supabase/sql/2026-12-21_admin_test_money_nav_titles.sql (soldi e Venus Point di prova
-per gli admin, menu «Solo per me», nomi delle carte per mazzo). Chiedimi conferma prima di rilanciarla.
-DOPO: nomi delle carte in Admin › Oracolo › Mazzi (colonna titles); migliorare i pezzi 3D più vecchi; idea 21 (24 icone di
-moda); chiedermi delle idee 31–120, A/B/C e 3D 11–30 e 42–50.
+Fatto e online: pianeti 3D con mappe vere; ascendente nel cielo di nascita; idee 3D 31–41; colori dalla foto con scansione;
+sipario del report; Admin › Lab Test; Admin › Editor del pannello; checkout e pagina doppia corretti; database aggiornato
+(soldi e punti di prova degli admin, menu «Solo per me», nomi delle carte per mazzo); tarocchi che cambiano mazzo subito
+(chiedimi se sul mio telefono ora funziona); 24 icone di stile; pezzi 3D vecchi migliorati; effetti delle immagini con
+«Salva come nuova»; admin controllato a 390 px; chiave fissa delle azioni (scripts/next-build.mjs).
+DOPO: docs/it/LISTA-LAVORI.md, parte «ADESSO: cosa resta davvero».
 
 4) A CHE PUNTO SIAMO (sessioni 36-37, 21/12)
 Sessione 36: report più veloci, passaporto, 10 report nuovi, «Esplora la casa», IA semplice, chiavi IA (dettagli HANDOFF).
@@ -77,22 +76,9 @@ pagina di pianeta (Funzioni › «Pianeti 3D»), n. 7 prima parte (bordo d'oro d
 Numerologia; n. 9 era già fatta (matrice 3D).
 
 5) DA FARE ADESSO (in ordine) — tutto anche nell'HOV APP con la sua grafica
-0. PRIMA DI TUTTO: i pianeti 3D (components/sky/PlanetGlobe.tsx) molto più realistici — Adonis trova Venere, Luna e Giove
-   brutti. Le superfici oggi sono disegnate nel codice: meglio mappe vere (mappe NASA di pubblico dominio o mappe
-   equirettangolari fatte con Higgsfield economico; chiedi prima ad Adonis). Poi migliorare tutte le cose 3D fatte il 21/12
-   (sistema di Venere, pentagramma, anello dei segni, guardaroba, carte, mazzo, cifre): le vuole accese e molto più belle.
-a. Adonis non ha ancora provato le correzioni del pomeriggio del 21/12: chiedigli com'è andata (pallino, PDF,
-   intestazione, Extra, pianeti 3D sul telefono).
-b. Idea 3D approvata che resta: 3, cielo di nascita in 3D (SkyStage ha già la modalità «nascita»: aggiungere l'ascendente
-   all'orizzonte con la città di nascita del profilo). Fatta anche la 6 (guardaroba 3D nelle pagine dei segni). Fatte il 21/12 sera: 1 sistema di Venere in Home, 2 pianeti
-   3D, 4 pentagramma, 5 anello dei segni, 7 carte (bordo d'oro, gesto per girarle), 8 mazzo che si mescola in 3D, 10 cifre.
-   Dorso nuovo del mazzo di Venere con il logo ufficiale (gli altri 3 dorsi e quello disegnato si scelgono in Oracolo › Mazzi).
-   Intestazione dei report: riquadro dietro alle scritte e tutto regolabile in Report HOV › Aspetto.
-c. Idea 21: 24 icone della moda (2 per segno di Venere; elenco con i segni calcolati in HANDOFF sessione 36, date da
-   verificare); pagine /venus/<segno>, /icons, Journal, ognuno con interruttore.
-d. Chiedi le note di Adonis sulle idee 31-120 e su A, B, C (IDEE.md) e sulle idee 3D 11-50.
-e. Il riquadro 3D di PlanetGlobe non è stato visto dal vivo (niente WebGL qui): se Adonis segnala problemi, partire da
-   components/sky/PlanetGlobe.tsx.
+a. Chiedimi com'è andata sul telefono: tarocchi (cambio mazzo), Lab Test, checkout, pezzi 3D.
+b. Le idee che approvo tra 3D 11–30 e 42–50, 31–120, A/B/C (IDEE.md).
+c. Mega upgrade: account (22–25), aspetto uguale per tutte le pagine (26–28).
 In pausa: HOV APP standalone, manichino/camerino. ADOStudio AI lo segue un altro account: non toccarlo.
 
 6) COSE CHE DEVO FARE IO (ricordamele)
