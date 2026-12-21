@@ -230,3 +230,25 @@ export function VoiceNote({ src }: { src: string }) {
     </div>
   );
 }
+
+/** In the bag: a gentle warning when other people are looking at the same piece now, or someone else holds it. */
+export function BagPulse({ productId }: { productId: string }) {
+  const on = useFeature("cartHold");
+  const t = useTranslations("Extras.pulse");
+  const tb = useTranslations("Bag");
+  const locale = useLocale();
+  const [p, setP] = useState<Pulse>({});
+  useEffect(() => {
+    if (!on || !/^[0-9a-f-]{36}$/i.test(productId)) return;
+    const sb = supabaseBrowser();
+    const v = viewerId();
+    const go = () => sb.rpc("piece_pulse", { p_product: productId, p_viewer: v }).then(({ data }) => data && setP(data as Pulse));
+    void go();
+    const id = setInterval(go, 45_000);
+    return () => clearInterval(id);
+  }, [on, productId]);
+  if (!on) return null;
+  if (p.held && !p.mine && p.until) return <p className="mt-1 flex items-center gap-1.5 text-[11px] text-plum dark:text-gold"><Icon name="lock" className="h-3.5 w-3.5" /> {t("held", { time: hm(p.until, locale) })}</p>;
+  if ((p.watchers ?? 0) >= 1) return <p className="mt-1 flex items-center gap-1.5 text-[11px] text-plum dark:text-gold"><Icon name="eye" className="h-3.5 w-3.5" /> {tb("hurry", { n: p.watchers ?? 0 })}</p>;
+  return null;
+}

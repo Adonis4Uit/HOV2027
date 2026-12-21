@@ -829,7 +829,8 @@
     "inBag": "Nella borsa · vedi",
     "reserved": "Riservato",
     "sold": "Venduto",
-    "shopClosed": "La boutique è chiusa per ora"
+    "shopClosed": "La boutique è chiusa per ora",
+    "hurry": "{n, plural, one {# persona sta} other {# persone stanno}} guardando questo pezzo ora: è l’unico."
   },
   "Auth": {
     "email": "Email",

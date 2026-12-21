@@ -829,7 +829,8 @@
     "inBag": "In your bag · view",
     "reserved": "Reserved",
     "sold": "Sold",
-    "shopClosed": "The boutique is closed for now"
+    "shopClosed": "The boutique is closed for now",
+    "hurry": "{n, plural, one {# person is} other {# people are}} looking at this piece now: it is the only one."
   },
   "Auth": {
     "email": "Email",

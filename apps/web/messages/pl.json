@@ -829,7 +829,8 @@
     "inBag": "W koszyku · zobacz",
     "reserved": "Zarezerwowane",
     "sold": "Sprzedane",
-    "shopClosed": "Butik jest chwilowo zamknięty"
+    "shopClosed": "Butik jest chwilowo zamknięty",
+    "hurry": "{n, plural, one {# osoba ogląda} few {# osoby oglądają} other {# osób ogląda}} tę rzecz teraz: to jedyny egzemplarz."
   },
   "Auth": {
     "email": "E-mail",

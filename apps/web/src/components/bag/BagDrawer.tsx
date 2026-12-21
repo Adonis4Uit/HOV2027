@@ -9,6 +9,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { formatMoney, useBag } from "./BagProvider";
 import { RecentMini } from "@/components/shop/Recent";
+import { BagPulse } from "@/components/shop/PieceExtras";
 
 /** Slide-in bag panel, portalled to <body> (the header's backdrop-filter would trap it). */
 export function BagDrawer() {
@@ -86,6 +87,7 @@ export function BagDrawer() {
                     <p className="truncate text-[10px] tracking-[0.2em] text-muted uppercase">{i.meta}</p>
                     <Link href={`/shop/${i.slug}`} className="mt-1 font-display text-lg leading-snug">{i.title}</Link>
                     <p className="mt-1 font-mono text-xs">{formatMoney(itemPrice(i), currency, locale)}</p>
+                    {open && <BagPulse productId={i.id} />}
                     <button type="button" onClick={() => remove(i.id)} className="mt-auto self-start text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">
                       {t("remove")}
                     </button>
