@@ -10,6 +10,7 @@ import { libraryLabels, MediaLibrary } from "./MediaLibrary";
 import { useToast } from "./Toaster";
 import { uploadImage } from "@/lib/files/upload";
 import { SourceBadge } from "./SourceBadge";
+import { SlotInfo } from "./SlotInfo";
 
 type Labels = { upload: string; uploading: string; help: string; setCover?: string; dropHere?: string };
 
@@ -25,6 +26,7 @@ export function ImageUploader({ value, onChange, folder, labels, max = 12 }: { v
   const [dragFrom, setDragFrom] = useState<number | null>(null);
   const [over, setOver] = useState(false);
   const [lib, setLib] = useState(false);
+  const [info, setInfo] = useState<number | null>(null);
   const libText = libraryLabels(useLocale()).open;
   const toast = useToast();
 
@@ -108,6 +110,7 @@ export function ImageUploader({ value, onChange, folder, labels, max = 12 }: { v
             )}
             <span className="absolute top-2 right-11 rounded bg-black/60 px-1.5 font-mono text-[10px] leading-5 text-white">{i + 1}</span>
             <ZoomButton images={value} index={i} className="absolute top-1.5 right-1.5" />
+            <button type="button" onClick={() => setInfo(i)} aria-label="Info · ✦" title="Info · ✦" className="absolute top-11 right-1.5 grid h-8 w-8 place-items-center rounded-full bg-black/55 text-xs text-white backdrop-blur hover:bg-[#B08D57]">✦</button>
             <div className="absolute inset-x-0 bottom-0 flex justify-between bg-gradient-to-t from-black/75 to-transparent p-1.5 pt-6 opacity-100 transition md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100">
               <button type="button" disabled={i === 0} onClick={() => move(i, i - 1)} className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-white/30 disabled:opacity-30" aria-label="←"><Icon name="arrow" className="h-3.5 w-3.5 rotate-180" /></button>
               <button type="button" onClick={() => onChange(value.filter((_, k) => k !== i))} className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-red-500/80" aria-label="remove"><Icon name="trash" className="h-3.5 w-3.5" /></button>
@@ -142,6 +145,7 @@ export function ImageUploader({ value, onChange, folder, labels, max = 12 }: { v
       <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden onChange={(e) => { const fs = Array.from(e.target.files ?? []); e.target.value = ""; void upload(fs); }} />
       {labels.help && <p className="mt-3 text-xs leading-relaxed text-black/50 dark:text-white/50">{labels.help}</p>}
       {error && <p className="mt-2 text-xs text-red-700 dark:text-red-300">{error}</p>}
+      {info !== null && value[info] && <SlotInfo open onClose={() => setInfo(null)} src={value[info]!} title={value[info]!.split("/").pop() ?? ""} used={folder} onUse={(u) => onChange(value.map((x, k) => (k === info ? u : x)))} />}
     </div>
   );
 }

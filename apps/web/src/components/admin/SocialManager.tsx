@@ -1,4 +1,5 @@
 "use client";
+import { SourceBadge } from "@/components/admin/SourceBadge";
 import { NumInput } from "@/components/ui/NumInput";
 import Image from "next/image";
 import { useLocale } from "next-intl";
@@ -546,7 +547,7 @@ function PostCard({ p, t, call, onUp, onDown }: { p: SocialPost; t: (k: K) => st
   return (
     <div className={cn("overflow-hidden rounded-xl border border-black/[0.06] bg-white dark:border-white/10 dark:bg-white/[0.03]", p.visible === false && "opacity-60")}>
       <div className="relative aspect-[4/5] bg-[#0C0B0D]">
-        {p.image ? <Image src={p.image} alt="" fill sizes="320px" unoptimized={p.image.endsWith(".gif")} className="object-cover" /> : <span className="absolute inset-0 flex items-center justify-center p-6 text-center text-xs text-white/60">{t("noImage")}</span>}
+        {p.image ? <><Image src={p.image} alt="" fill sizes="320px" unoptimized={p.image.endsWith(".gif")} className="object-cover" /><SourceBadge src={p.image} /></> : <span className="absolute inset-0 flex items-center justify-center p-6 text-center text-xs text-white/60">{t("noImage")}</span>}
         <span className="absolute top-2 left-2 flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-[10px] text-white uppercase backdrop-blur"><NetworkMark network={p.network as SocialNetwork | "house"} className="h-3 w-3" /> {p.kind}{(p.media?.length ?? 0) > 1 ? ` · ${p.media!.length}` : ""}</span>
         <span className="absolute top-2 right-2 flex flex-col gap-1">
           <button type="button" onClick={onUp} className="h-7 w-7 rounded-full bg-black/60 text-white">↑</button>

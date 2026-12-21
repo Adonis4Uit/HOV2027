@@ -6,6 +6,7 @@
  * its own set, its loop, its strength). Light to load: only the open tab is shown and previews play only while the
  * pointer or a tap is on them (posters otherwise). Every choice saves at once.
  */
+import { SourceBadge } from "@/components/admin/SourceBadge";
 import { useEffect, useState, useTransition } from "react";
 import { HERO_VIDEOS, VIDEO_PICKS, setOfVideo, videoForPlace, type HeroVideoKey, type VideoPick } from "@/lib/hero-videos";
 import { PAGE_VIDEO_CHOICES, PAGE_VIDEO_OPACITY, PAGE_VIDEO_PAGES, type PageVideoChoice, type PageVideoPage, type PageVideos } from "@/lib/page-videos";
@@ -62,7 +63,7 @@ function Preview({ k, active }: { k: HeroVideoKey; active?: boolean }) {
       onPointerLeave={(e) => { if (e.pointerType === "mouse") { setPlay(false); setReady(false); } }}
       onPointerUp={(e) => { if (e.pointerType !== "mouse") setPlay(true); }}
     >
-      <img src={poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: v.focus }} />
+      <img src={poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: v.focus }} /><SourceBadge src={poster} className="top-1.5 left-1.5" />
       {(play || active) && (
         <video
           src={v.src}

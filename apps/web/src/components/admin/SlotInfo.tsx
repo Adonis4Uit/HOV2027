@@ -8,8 +8,10 @@
  */
 import { useLocale } from "next-intl";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ZoomViewer } from "@/components/aistudio/ZoomViewer";
 import { cn } from "@/lib/cn";
+import { EFFECTS_TITLE, PhotoEffects } from "./PhotoEffects";
 
 type Loc = "pl" | "en" | "it";
 type Where = {
@@ -54,10 +56,12 @@ export function SlotInfo({ src, title, used, open, onClose, onUse }: { src: stri
   const [dim, setDim] = useState<string>("");
   const [zoom, setZoom] = useState(false);
   const [msg, setMsg] = useState("");
+  const [fx, setFx] = useState(false);
   useEffect(() => {
     if (!open) return;
     setW(null);
     setDim("");
+    setFx(false);
     void fetch("/api/files/admin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ op: "where", url: abs(src) }) })
       .then((r) => r.json()).then((j: Where) => setW(j.ok ? j : null)).catch(() => null);
   }, [open, src]);
@@ -75,7 +79,7 @@ export function SlotInfo({ src, title, used, open, onClose, onUse }: { src: stri
       <span className="min-w-0 break-words">{v}</span>
     </div>
   );
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-[110] flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="dialog" aria-modal onClick={onClose}>
       <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl bg-white p-5 text-[#1c1424] shadow-2xl sm:rounded-3xl dark:bg-[#17151A] dark:text-white" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
@@ -114,12 +118,15 @@ export function SlotInfo({ src, title, used, open, onClose, onUse }: { src: stri
               <button type="button" onClick={() => { void navigator.clipboard?.writeText(abs(src)); setMsg(T.copied[L]); }} className={cn("h-10 rounded-full border border-black/10 px-4 text-xs dark:border-white/15")}>{T.copy[L]}</button>
               <a href={src} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center rounded-full border border-black/10 px-4 text-xs dark:border-white/15">{T.open[L]} ↗</a>
               <a href={`/${loc}/admin/files`} className="inline-flex h-10 items-center rounded-full border border-black/10 px-4 text-xs dark:border-white/15">{T.files[L]}</a>
+              <button type="button" aria-expanded={fx} onClick={() => setFx((v) => !v)} className={cn("h-10 rounded-full border border-[#B08D57] px-4 text-xs font-medium", fx && "bg-[#B08D57] text-black")}>✦ {EFFECTS_TITLE[L]}</button>
               {msg && <span className="self-center text-xs text-[#8A6A33] dark:text-[#C6A15B]">{msg}</span>}
             </div>
           </div>
         </div>
+        {fx && <div className="mt-6 border-t border-black/10 pt-5 dark:border-white/10"><PhotoEffects key={src} src={src} onUse={onUse && ((u) => { onUse(u); onClose(); })} /></div>}
       </div>
       {zoom && <ZoomViewer items={[{ url: src }]} index={0} onIndex={() => {}} onClose={() => setZoom(false)} />}
-    </div>
+    </div>,
+    document.body,
   );
 }

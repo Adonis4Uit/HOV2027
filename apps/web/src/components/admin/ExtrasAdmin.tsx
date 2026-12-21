@@ -1,4 +1,5 @@
 "use client";
+import { SourceBadge } from "@/components/admin/SourceBadge";
 import { NumInput } from "@/components/ui/NumInput";
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
@@ -371,7 +372,7 @@ export function ExtrasAdmin({ initial, features }: { initial: ExtrasSettings; fe
             <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
               {looks.map((x) => (
                 <li key={x.id} className="overflow-hidden rounded-lg border border-black/10 dark:border-white/15">
-                  <img src={x.image} alt="" className="aspect-[4/5] w-full object-cover" />
+                  <span className="relative block"><img src={x.image} alt="" className="aspect-[4/5] w-full object-cover" /><SourceBadge src={x.image} /></span>
                   <div className="space-y-2 p-2 text-xs">
                     {x.caption && <p className="line-clamp-2">{x.caption}</p>}
                     <p className="text-black/50 dark:text-white/50">{tr(T.week, l)} {x.week} · {votes[x.id] ?? 0} {tr(T.votes, l)}</p>

@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { SourceBadge } from "@/components/admin/SourceBadge";
 import { useLocale } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
@@ -74,7 +75,7 @@ export function MediaLibrary({ open, onClose, onPick, multiple }: { open: boolea
                           onClick={() => (multiple ? setSel(on ? sel.filter((u) => u !== x.url) : [...sel, x.url]) : (onPick([x.url]), onClose()))}
                           className={cn("relative block aspect-square w-full overflow-hidden rounded-md bg-black/5 ring-2 transition", on ? "ring-[#B08D57]" : "ring-transparent hover:ring-black/20")}
                         >
-                          <img src={x.url} alt="" loading="lazy" className="h-full w-full object-cover" />
+                          <img src={x.url} alt="" loading="lazy" className="h-full w-full object-cover" /><SourceBadge src={x.url} className="top-1 left-1" />
                           {on && <span className="absolute top-1 right-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#B08D57] text-[10px] text-black">{sel.indexOf(x.url) + 1}</span>}
                         </button>
                         <ZoomButton images={list.filter((y) => y.group === g).map((y) => y.url)} index={list.filter((y) => y.group === g).findIndex((y) => y.url === x.url)} className="absolute bottom-1 left-1 h-7 w-7 opacity-100 md:opacity-0 md:group-hover:opacity-100" />

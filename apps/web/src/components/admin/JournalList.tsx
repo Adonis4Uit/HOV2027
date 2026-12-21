@@ -1,4 +1,5 @@
 "use client";
+import { SourceBadge } from "@/components/admin/SourceBadge";
 import Image from "next/image";
 import { useLocale } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
@@ -91,7 +92,7 @@ export function JournalList({ rows, covers, statusLabels }: { rows: JournalRow[]
           {list.map((a) => (
             <li key={a.id}>
               <Link href={`/admin/journal/${a.id}`} className="group block overflow-hidden rounded-xl border border-black/[0.06] bg-white transition hover:-translate-y-0.5 hover:shadow-md dark:border-white/10 dark:bg-white/[0.03]">
-                <div className="relative aspect-[16/10] bg-[#0C0B0D]">{covers[a.id] && <Image src={covers[a.id]!} alt="" fill sizes="400px" className="object-cover" />}</div>
+                <div className="relative aspect-[16/10] bg-[#0C0B0D]">{covers[a.id] && <><Image src={covers[a.id]!} alt="" fill sizes="400px" className="object-cover" /><SourceBadge src={covers[a.id]} /></>}</div>
                 <div className="p-4">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-[10px] tracking-[0.2em] text-black/45 uppercase dark:text-white/45">{a.category}</p>
