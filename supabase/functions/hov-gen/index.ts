@@ -16,7 +16,7 @@
 // (Resend key from Vault, like hov-mail) unless the product has `email: false`.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { billingOf, chat, costOf, route, type Sub } from "./providers.ts";
+import { loadKeys, billingOf, chat, costOf, route, type Sub } from "./providers.ts";
 import { allowedInput, fixModel, modelChain, normalizePolicy, productPolicy, styleRules, type GenPolicy } from "../../../apps/web/src/lib/gen-policy.ts";
 import { cleanReport, langCheck, type GenLang } from "../../../apps/web/src/lib/gen-text.ts";
 // The default products (the same file the site uses); what the house saved in `ai_gen` goes on top.
@@ -365,6 +365,7 @@ async function start(o: Order, products: Record<string, Product>, ai: Awaited<Re
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  await loadKeys(); // keys pasted in the admin (Vault), once a minute
   if (req.method !== "POST") return json({ ok: false, error: "method" }, 405);
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return json({ ok: false, error: "json" }, 400); }

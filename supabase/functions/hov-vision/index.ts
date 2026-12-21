@@ -13,7 +13,7 @@
 // `use: "wardrobe"` marks a garment photo from the wardrobe scanner (own switch, logged as kind "wardrobe").
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { chat, costOf, keysOf, listModels, PROV, ready, route, type Sub } from "./providers.ts";
+import { loadKeys, chat, costOf, keysOf, listModels, PROV, ready, route, type Sub } from "./providers.ts";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 // Models: "provider:model" (providers.ts); a model without prefix goes to NanoGPT.
@@ -201,6 +201,7 @@ async function who(req: Request): Promise<{ who: string; user: string | null; st
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  await loadKeys(); // keys pasted in the admin (Vault), once a minute
   if (req.method !== "POST") return json({ ok: false, error: "method" }, 405);
   let body: { kind?: string; image?: string; lang?: string; op?: string; use?: string; model?: string; question?: string; admin?: boolean; where?: string; mode?: string };
   try {

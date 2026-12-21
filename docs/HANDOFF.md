@@ -2203,3 +2203,11 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   articles; each result shows «Admin › … › …» and an «i» info line; compact magnifier next to the bell (`compact`,
   `keys={false}`) in the rail and the phone header. Deep links: `?tab=` in GenManager (reports) and ExtrasAdmin; AI page
   already had `?tab=`.
+- 14:0x IN PROGRESS (R14, keys from two sources): migration written `supabase/sql/2026-12-21_ai_keys.sql` (table
+  `ai_keys` metadata only + key in Vault `aikey_<id>`; RPC `ai_keys_list`, `ai_key_save`, `ai_key_reveal` (super only),
+  `ai_key_delete`, `ai_keys_for_functions` (service role)). **NOT APPLIED YET**: the confirmation asked to the owner got
+  no answer (timeout) — apply it when he says yes. Function code ready and pushed but NOT deployed: `loadKeys()` +
+  `keysOf()` merge in every `providers.ts` (source per provider `site_settings.ai.keysrc[p]` = supabase | pasted | both,
+  default both; without the table nothing changes), `await loadKeys()` at the start of hov-ai/hov-deep/hov-gen/hov-vision
+  handlers and in `chat()`. Still to do: the admin UI (list, add, show/copy, edit, delete, choose the source per
+  provider) in Admin › AI › Providers & keys, then deploy hov-gen/hov-ai/hov-deep stubs (hov-vision is a full-file deploy).

@@ -8,7 +8,7 @@
 // `vision_calls` (kind "deep:<kind>"), like the other AI calls of the house. Text models: site_settings `ai`.models.write.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { billingOf, chat, costOf, route, type Sub } from "./providers.ts";
+import { loadKeys, billingOf, chat, costOf, route, type Sub } from "./providers.ts";
 import { fixModel, modelChain, normalizePolicy, styleRules } from "../../../apps/web/src/lib/gen-policy.ts";
 import { cleanReport, langCheck, type GenLang } from "../../../apps/web/src/lib/gen-text.ts";
 
@@ -41,6 +41,7 @@ async function aiCfg(): Promise<{ on?: boolean; models?: Record<string, string[]
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  await loadKeys(); // keys pasted in the admin (Vault), once a minute
   if (req.method !== "POST") return json({ ok: false, error: "method" }, 405);
   const auth = req.headers.get("Authorization") ?? "";
   if (!auth.startsWith("Bearer ")) return json({ ok: false, error: "auth" }, 401);

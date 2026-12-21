@@ -22,7 +22,7 @@
 // Every call is logged in `vision_calls` (kind = task, "image" or "ping"). The agent only READS the shop.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { arliaiLists, billingOf, chat, costOf, imageCost, imageModels, IMG_PROV, keyNames, keysOf, listModels, makeImages, priceBook, priceOf, PROV, ready, route, type Sub, upscale } from "./providers.ts";
+import { loadKeys, arliaiLists, billingOf, chat, costOf, imageCost, imageModels, IMG_PROV, keyNames, keysOf, listModels, makeImages, priceBook, priceOf, PROV, ready, route, type Sub, upscale } from "./providers.ts";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const CORS = {
@@ -313,6 +313,7 @@ const log = async (row: Record<string, unknown> & { model?: string; tokens_in?: 
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  await loadKeys(); // keys pasted in the admin (Vault), once a minute
   if (req.method !== "POST") return json({ ok: false, error: "method" }, 405);
   // deno-lint-ignore no-explicit-any
   let body: Record<string, any>;

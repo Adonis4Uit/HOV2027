@@ -55,7 +55,37 @@ export function errText(out: unknown, status: number): string {
 }
 
 /** Every key of a provider: its secrets in order, then any other secret with one of its prefixes (sorted). */
+/**
+ * Keys pasted in the admin (Admin › AI › Providers & keys), kept encrypted in Supabase Vault, and the source chosen per
+ * provider (site_settings.ai.keysrc[p]: «supabase» = only the function secrets, «pasted» = only the pasted keys, «both»
+ * = secrets first, then pasted; default both). Read once a minute; call loadKeys() at the start of a request.
+ */
+let DBK: { at: number; keys: Record<string, string[]>; src: Record<string, string> } | null = null;
+export async function loadKeys(force = false): Promise<void> {
+  if (DBK && !force && Date.now() - DBK.at < 60_000) return;
+  try {
+    const url = env("SUPABASE_URL"), sk = env("SUPABASE_SERVICE_ROLE_KEY");
+    if (!url || !sk) return;
+    const h = { apikey: sk, Authorization: `Bearer ${sk}`, "Content-Type": "application/json" };
+    const [k, s] = await Promise.all([
+      fetch(`${url}/rest/v1/rpc/ai_keys_for_functions`, { method: "POST", headers: h, body: "{}", signal: AbortSignal.timeout(5000) }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+      fetch(`${url}/rest/v1/site_settings?key=eq.ai&select=value`, { headers: h, signal: AbortSignal.timeout(5000) }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+    ]);
+    const keys: Record<string, string[]> = {};
+    for (const row of (Array.isArray(k) ? k : []) as { provider: string; key: string }[]) if (row?.key) (keys[row.provider] ??= []).push(String(row.key).trim());
+    const src = ((Array.isArray(s) && s[0]?.value?.keysrc) || {}) as Record<string, string>;
+    DBK = { at: Date.now(), keys, src };
+  } catch { /* keep the last ones */ }
+}
 export function keysOf(p: string): string[] {
+  const src = DBK?.src?.[p] ?? "both";
+  const pasted = (DBK?.keys?.[p] ?? []).filter(Boolean);
+  if (src === "pasted") return [...new Set(pasted)];
+  const sup = supaKeysOf(p);
+  return src === "supabase" ? sup : [...new Set([...sup, ...pasted])];
+}
+/** The keys in the Supabase function secrets (the env names of the provider and its prefixes). */
+function supaKeysOf(p: string): string[] {
   const P = PROV[p];
   if (!P) return [];
   const out: string[] = [];
@@ -104,6 +134,7 @@ export type ChatOut = { text: string; real: string; tin: number | null; tout: nu
  */
 /** `deadline` (ms since epoch, optional): never wait past it, also across keys (the writer has a time budget). */
 export async function chat(model: string, body: Record<string, unknown>, timeoutSec = 45, fallback = "nano", deadline?: number): Promise<ChatOut> {
+  await loadKeys();
   const { p, model: id } = route(model, fallback);
   const P = PROV[p]!;
   if (p === "cloudflare" && !env("CLOUDFLARE_ACCOUNT_ID")) throw new Error("nokey (CLOUDFLARE_ACCOUNT_ID)");
