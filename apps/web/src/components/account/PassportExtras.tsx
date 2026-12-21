@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Sign } from "@hov/astro/zodiac";
 import { Icon } from "@/components/icons/Icon";
-import { useFeature } from "@/components/ui/SiteUi";
+import { useFeature, useSiteUi } from "@/components/ui/SiteUi";
 import { harmony } from "@/components/venus/VenusCompat";
 import { cn } from "@/lib/cn";
 import { isSign, nextBirthday, type PassportCard } from "@/lib/passports";
@@ -58,15 +58,26 @@ export function AffinityRank({ cards, signsIn }: { cards: PassportCard[]; signsI
   );
 }
 
-/** Opens a printable A4 page of a passport (print or save as PDF from the browser). */
-export function PrintPassport({ card, signsIn, emblem, archetype, essence, className }: { card: PassportCard; signsIn: Record<string, string>; emblem?: string; archetype?: string; essence?: string; className?: string }) {
+type Pos = { sign: string; deg: string; decan: number } | null;
+/** What the full (black) printed passport needs beyond the card: degrees, decans, element, place and labels. */
+export type FullPassport = {
+  place: string | null; element: string; elementKey: string; venus: Pos; sun: Pos; moon: Pos; asc: Pos;
+  labels: Record<"passportTitle" | "holder" | "born" | "place" | "issued" | "venus" | "sun" | "moon" | "asc" | "element" | "timeUnknown" | "venusIn" | "decan" | "venusRole" | "sunRole" | "moonRole" | "ascRole" | "archetype" | "palette", string>;
+};
+const ascii = (x: string) => x.normalize("NFD").replace(/\p{M}/gu, "").replace(/ł/g, "l").replace(/Ł/g, "L").toUpperCase().replace(/[^A-Z0-9]+/g, "<");
+
+/** Opens a printable A4 page of a passport (print or save as PDF from the browser): the full black one, or the simple one. */
+export function PrintPassport({ card, signs, signsIn, emblem, archetype, essence, full, className }: { card: PassportCard; signs?: Record<string, string>; signsIn: Record<string, string>; emblem?: string; archetype?: string; essence?: string; full?: FullPassport | null; className?: string }) {
   const t = useTranslations("PassportX");
   const on = useFeature("passportPdf");
+  const fullOn = useFeature("passportFull");
+  const media = useSiteUi().media;
   if (!on) return null;
   const go = () => {
     const { display, sans } = fontOf();
     const w = window.open("", "_blank");
     if (!w) return;
+    if (fullOn && full) { w.document.write(fullHtml(card, full, signs ?? signsIn, signsIn, archetype, essence, emblem, media?.[`passport.${full.elementKey}`], display, sans)); w.document.close(); return; }
     const v = isSign(card.venus) ? card.venus : null;
     const pal = v ? PALETTES[v] : [];
     const row = (k: string, val: string | null) => (val ? `<tr><th>${k}</th><td>${val}</td></tr>` : "");
@@ -220,4 +231,51 @@ function BirthdayVideo({ card, signsIn, archetype, onClose }: { card: PassportCa
       </div>
     </div>
   );
+}
+
+/** The full printed passport: black, the element's background, every position with degree and decan, the MRZ lines. */
+function fullHtml(card: PassportCard, f: FullPassport, signs: Record<string, string>, signsIn: Record<string, string>, archetype: string | undefined, essence: string | undefined, emblem: string | undefined, bg: string | undefined, display: string, sans: string) {
+  const esc = (x: string) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  const L = f.labels;
+  const lang = document.documentElement.lang || undefined;
+  const born = new Date(`${card.date}T12:00:00Z`).toLocaleDateString(lang, { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
+  const issued = new Date().toLocaleDateString(lang, { day: "2-digit", month: "short", year: "numeric" });
+  const pos = (p: Pos) => (p ? `${esc(signs[p.sign] ?? p.sign)} ${esc(p.deg)}` : "—");
+  const v = f.venus?.sign ?? card.venus ?? "";
+  const [a, b] = L.venusIn.split("{sign}");
+  const pal = isSign(v) ? PALETTES[v] : [];
+  const pad = (x: string) => (x + "<".repeat(44)).slice(0, 44);
+  const l1 = pad(`P<HOV${ascii(card.name)}<<VENUS<${v.toUpperCase()}<${f.venus ? f.venus.deg.split("°")[0]!.padStart(2, "0") : "XX"}`);
+  const l2 = pad(`${card.date.replaceAll("-", "")}<SUN${(f.sun?.sign ?? "xxx").slice(0, 3).toUpperCase()}<MOON${(f.moon?.sign ?? "xxx").slice(0, 3).toUpperCase()}<ASC${(f.asc?.sign ?? "xxx").slice(0, 3).toUpperCase()}<${f.elementKey.toUpperCase()}`);
+  const abs = (u?: string) => (u ? new URL(u, location.href).href : "");
+  const cell = (k: string, val: string) => `<div><dt>${esc(k)}</dt><dd>${val}</dd></div>`;
+  const big = (k: string, role: string, p: Pos, gold = false) => `<div class="b"><p class="bk">${esc(k)}</p><p class="br">${esc(role)}</p><p class="bs${gold ? " g" : ""}">${p ? esc(signs[p.sign] ?? p.sign) : "—"}</p>${p ? `<p class="bd">${esc(p.deg)}<br>${esc(L.decan.replace("{n}", String(p.decan)))}</p>` : ""}</div>`;
+  return `<!doctype html><html lang="${lang ?? "en"}"><head><meta charset="utf-8"><title>${esc(L.passportTitle)} · ${esc(card.name)}</title>
+<style>@page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0;background:#0C0B0D;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:${sans};color:#EDE6DA}.pg{width:210mm;height:297mm;padding:10mm 12mm;display:flex;flex-direction:column;gap:5mm;overflow:hidden}
+.card{position:relative;overflow:hidden;border:1px solid rgba(201,164,106,.4);padding:11mm 11mm 9mm;background:#0C0B0D}
+.card .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7}.card .sh{position:absolute;inset:0;background:linear-gradient(90deg,#0C0B0D 0%,rgba(12,11,13,.82) 45%,rgba(12,11,13,.25) 100%)}
+.card .fr{position:absolute;inset:3mm;border:1px solid rgba(201,164,106,.25)}.in{position:relative}
+.top{display:flex;justify-content:space-between;align-items:flex-start}.logo{font-family:${display};line-height:.9}.logo small{display:block;font-size:13px;letter-spacing:.12em}.logo span{font-size:38px;letter-spacing:.02em}
+.mono{font-family:ui-monospace,Menlo,monospace}.k{font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:#C9A46A;margin:8px 0 0}.em{width:28mm;height:28mm;border-radius:50%;object-fit:cover;border:1px solid rgba(201,164,106,.6)}
+.hl{margin-top:9mm;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(237,230,218,.5)}.nm{font-family:${display};font-style:italic;font-size:26px;margin:3px 0 0}
+h1{font-family:${display};font-weight:400;font-size:50px;line-height:.95;margin:6mm 0 0;letter-spacing:-.01em}h1 em{color:#C9A46A}
+dl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm 6mm;margin:8mm 0 0;padding-top:6mm;border-top:1px solid rgba(237,230,218,.15)}dt{font-family:ui-monospace,monospace;font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:rgba(237,230,218,.5)}dd{margin:3px 0 0;font-family:ui-monospace,monospace;font-size:13px}
+.mrz{margin-top:8mm;font-family:ui-monospace,monospace;font-size:10.5px;letter-spacing:.2em;color:rgba(237,230,218,.5);white-space:nowrap;overflow:hidden}.mrz p{margin:0;line-height:1.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(237,230,218,.15)}.b{padding:4.5mm 0;border-bottom:1px solid rgba(237,230,218,.15)}.b:nth-child(odd){padding-right:6mm}
+.bk{margin:0;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(237,230,218,.55)}.br{margin:2px 0 0;font-size:12px;color:rgba(237,230,218,.6)}
+.bs{margin:2mm 0 0;font-family:${display};font-size:30px;line-height:1}.bs.g{color:#C9A46A;font-style:italic}.bd{margin:2mm 0 0;font-family:ui-monospace,monospace;font-size:13px;line-height:1.5;color:rgba(237,230,218,.85)}
+.ar{display:flex;gap:6mm;align-items:center;justify-content:space-between}.ar h2{font-family:${display};font-weight:400;font-size:26px;margin:2px 0 0}.ar p.es{margin:2mm 0 0;font-size:12.5px;line-height:1.6;color:rgba(237,230,218,.75);max-width:120mm}
+.sw{display:flex;gap:3mm}.sw span{width:11mm;height:11mm;border-radius:50%;border:1px solid rgba(237,230,218,.25)}
+.ft{margin-top:auto;display:flex;justify-content:space-between;font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:#C9A46A;border-top:1px solid rgba(201,164,106,.3);padding-top:3mm}</style></head><body><div class="pg">
+<section class="card">${bg ? `<img class="bg" src="${abs(bg)}" alt="">` : ""}<div class="sh"></div><div class="fr"></div><div class="in">
+<div class="top"><div class="logo"><small>HOUSE OF</small><span>VENUS</span><p class="k mono">${esc(L.passportTitle)}</p></div>${emblem ? `<img class="em" src="${abs(emblem)}" alt="">` : ""}</div>
+<p class="hl">${esc(L.holder)}</p><p class="nm">${esc(card.name)}</p>
+<h1>${esc(a ?? "")}<em>${esc(signsIn[v] ?? v)}</em>${esc(b ?? "")}</h1>
+<dl>${cell(L.born, `${esc(born)}${card.time ? ` · ${esc(String(card.time).slice(0, 5))}` : ` · ${esc(L.timeUnknown)}`}`)}${cell(L.place, esc(f.place ?? "—"))}${cell(L.venus, pos(f.venus))}${cell(L.sun, pos(f.sun))}${cell(L.moon, pos(f.moon))}${cell(L.asc, pos(f.asc))}${cell(L.element, esc(f.element))}${cell(L.issued, esc(issued))}</dl>
+<div class="mrz"><p>${esc(l1)}</p><p>${esc(l2)}</p></div></div></section>
+<section class="grid">${big(L.venus, L.venusRole, f.venus, true)}${big(L.sun, L.sunRole, f.sun)}${big(L.moon, L.moonRole, f.moon)}${big(L.asc, L.ascRole, f.asc)}</section>
+${archetype || pal.length ? `<section class="ar"><div>${archetype ? `<p class="k mono" style="margin:0">${esc(L.archetype)}</p><h2>${esc(archetype)}</h2>` : ""}${essence ? `<p class="es">${esc(essence)}</p>` : ""}</div>${pal.length ? `<div><p class="k mono" style="margin:0 0 2mm">${esc(L.palette)}</p><div class="sw">${pal.map((h) => `<span style="background:${h}"></span>`).join("")}</div></div>` : ""}</section>` : ""}
+<div class="ft"><span>House of Venus</span><span>houseofvenus.pl</span></div></div>
+<script>window.onload=function(){setTimeout(function(){window.print()},700)}</script></body></html>`;
 }

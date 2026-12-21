@@ -13,7 +13,9 @@ import { PassportTools } from "@/components/account/PassportTools";
 import { PrintPassport } from "@/components/account/PassportExtras";
 import { skyNow } from "@/lib/sky";
 import { passportQs } from "@/lib/passports";
-import { eclipticLongitude, toZodiac } from "@hov/astro";
+import { computeChart, eclipticLongitude, toZodiac } from "@hov/astro";
+import type { FullPassport } from "@/components/account/PassportExtras";
+import { formatDegree } from "@/lib/style";
 
 export const dynamic = "force-dynamic";
 
@@ -56,6 +58,25 @@ export default async function PassportsPage({ params }: { params: Promise<{ loca
     }),
   );
   const fmt = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" });
+  // The full (black) printed passport: degrees, decans, element and place, computed here for every card.
+  const tc = await getTranslations("Calculator");
+  const full = (c: Card): FullPassport | null => {
+    try {
+      const city = c.cityId ? cityById(c.cityId) : null;
+      const ch = computeChart({ date: c.date, time: c.time ? String(c.time).slice(0, 5) : undefined, timeZone: city?.timeZone ?? "Europe/Warsaw", latitude: city?.latitude ?? 52.23, longitude: city?.longitude ?? 21.01 });
+      const one = (p: { sign: string; degree: number } | null) => (p ? { sign: p.sign, deg: formatDegree(p.degree), decan: Math.min(3, Math.floor(p.degree / 10) + 1) } : null);
+      const tr = (k: string) => tc(`result.${k}` as "result.holder");
+      return {
+        place: city ? `${city.name}, ${city.country}` : null,
+        element: tc(`elements.${ch.dominantElement}` as "elements.fire"),
+        elementKey: ch.dominantElement,
+        venus: one(ch.venus), sun: one(ch.sun), moon: one(ch.moon), asc: c.time && city ? one(ch.ascendant) : null,
+        labels: { passportTitle: tr("passportTitle"), holder: tr("holder"), born: tr("born"), place: tr("place"), issued: tr("issued"), venus: tr("venus"), sun: tr("sun"), moon: tr("moon"), asc: tr("ascendant"), element: tr("element"), timeUnknown: tr("timeUnknown"), venusIn: String(tc.raw("result.venusIn")), decan: String(tc.raw("result.decan")), venusRole: tr("venusRole"), sunRole: tr("sunRole"), moonRole: tr("moonRole"), ascRole: tr("ascRole"), archetype: tr("archetype"), palette: tr("palette") },
+      };
+    } catch {
+      return null;
+    }
+  };
   return (
     <div className="space-y-12">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
@@ -107,7 +128,7 @@ export default async function PassportsPage({ params }: { params: Promise<{ loca
                     <Link href={`/calculator?${qs(c)}`} className="inline-flex h-9 items-center gap-2 rounded-full bg-[#EDE6DA] px-4 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase transition-colors hover:bg-[#C9A46A]">
                       {t("open")} <span aria-hidden>→</span>
                     </Link>
-                    <PrintPassport card={c} signsIn={signsIn} emblem={em ? (typeof em === "string" ? em : em.src) : undefined} archetype={v ? tst(`${v}.archetype` as "aries.archetype") : undefined} essence={v ? tst(`${v}.essence` as "aries.essence") : undefined} className="border-[#EDE6DA]/20 hover:border-[#C9A46A] hover:text-[#C9A46A]" />
+                    <PrintPassport card={c} signs={signs} full={full(c)} signsIn={signsIn} emblem={em ? (typeof em === "string" ? em : em.src) : undefined} archetype={v ? tst(`${v}.archetype` as "aries.archetype") : undefined} essence={v ? tst(`${v}.essence` as "aries.essence") : undefined} className="border-[#EDE6DA]/20 hover:border-[#C9A46A] hover:text-[#C9A46A]" />
                     <Link href={`/matrix?${qs(c)}`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[10px] tracking-[0.2em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{ts("matrix")}</Link>
                     <Link href={`/numerology?${qs(c)}`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[10px] tracking-[0.2em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{ts("numerology")}</Link>
                     {!c.me && <Link href={`/readings?${qs(c)}#order`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[10px] tracking-[0.2em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{t("readingFor")}</Link>}
