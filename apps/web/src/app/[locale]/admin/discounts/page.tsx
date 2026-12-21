@@ -33,7 +33,7 @@ export default async function AdminDiscounts({ params }: { params: Promise<{ loc
   const rows: DiscountRow[] = (codes ?? []).map((c) => ({
     id: c.id, code: c.code, kind: c.kind, value: Number(c.value), min_subtotal: Number(c.min_subtotal), starts_at: c.starts_at, ends_at: c.ends_at,
     max_uses: c.max_uses, per_user: c.per_user, first_order_only: c.first_order_only, active: c.active, note: c.note ?? "",
-    uses: c.uses, source: c.source, owner_name: name(c.owner_id), only_name: name(c.only_user), saved: Math.round(saved[c.id] ?? 0), created_at: c.created_at,
+    uses: c.uses, source: c.source, gift: (c as { gift?: { from?: string; to?: string } | null }).gift ?? null, owner_name: name(c.owner_id), only_name: name(c.only_user), saved: Math.round(saved[c.id] ?? 0), created_at: c.created_at,
   }));
   const r = (ref?.value ?? {}) as { enabled?: boolean; friend_percent?: number; owner_percent?: number };
   return (

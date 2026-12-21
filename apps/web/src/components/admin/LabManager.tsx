@@ -84,6 +84,7 @@ export function LabManager({ initial, requests }: { initial: LabSettings; reques
   return (
     <div className="space-y-6">
       <PieceDayCard lang={lang} />
+      <CapsuleCard lang={lang} />
       <Card title={`${t("switches")} · ${LAB_KEYS.filter((k) => lab[k]).length}/${LAB_KEYS.length} ${t("on")}`}>
         <p className="mb-5 text-sm leading-relaxed text-black/60 dark:text-white/60">{t("switchesLead")}</p>
         <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
@@ -205,6 +206,50 @@ function PieceDayCard({ lang }: { lang: keyof L3 }) {
         <button type="button" disabled={busy} onClick={() => void save(PD_DEFAULT)} className={btnGhost}>{PD.reset[lang]}</button>
       </div>
       {cur?.slug && <p className="mt-4 text-sm">{PD.cur[lang]}: <a href={`/${lang}/shop/${cur.slug}`} target="_blank" rel="noreferrer" className="font-mono underline">{cur.slug}</a>{cur.until ? ` · ${PD.until[lang]} ${new Date(cur.until).toLocaleString(lang)}` : ""}</p>}
+    </Card>
+  );
+}
+
+const CP = {
+  title: { pl: "Kapsuła znaku", en: "Sign capsule", it: "Capsula del segno" },
+  lead: { pl: "Gdy w koszyku jest co najmniej tyle dostępnych rzeczy z tym samym znakiem Wenus, te rzeczy dostają rabat. Sumuje się z kodem rabatowym. Wyłączona: kasa działa jak zwykle.", en: "When the bag holds at least this many available pieces with the same Venus sign, those pieces get a discount. It adds to any discount code. Off: checkout works as usual.", it: "Quando nel carrello ci sono almeno tanti capi disponibili con lo stesso segno di Venere, quei capi ricevono uno sconto. Si somma al codice sconto. Spenta: la cassa funziona come sempre." },
+  on: { pl: "Włączona", en: "On", it: "Accesa" },
+  percent: { pl: "Rabat %", en: "Discount %", it: "Sconto %" },
+  min: { pl: "Ile rzeczy (min.)", en: "How many pieces (min.)", it: "Quanti capi (min.)" },
+  save: { pl: "Zapisz", en: "Save", it: "Salva" },
+  reset: { pl: "Przywróć domyślne", en: "Back to default", it: "Torna al predefinito" },
+  saved: { pl: "Zapisano", en: "Saved", it: "Salvato" },
+} as const;
+type Capsule = { on: boolean; percent: number; min: number };
+const CP_DEFAULT: Capsule = { on: false, percent: 10, min: 3 };
+
+/** Venus Lab › Sign capsule: pieces of the same Venus sign bought together get a discount (place_order applies it). */
+function CapsuleCard({ lang }: { lang: keyof L3 }) {
+  const toast = useToast();
+  const [cfg, setCfg] = useState<Capsule>(CP_DEFAULT);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    void supabaseBrowser().from("site_settings").select("value").eq("key", "capsule").maybeSingle().then(({ data }) => {
+      if (data?.value) setCfg({ ...CP_DEFAULT, ...(data.value as Partial<Capsule>) });
+    });
+  }, []);
+  const save = async (next: Capsule) => {
+    const clean = { on: !!next.on, percent: Math.min(50, Math.max(1, Math.round(Number(next.percent) || 10))), min: Math.min(10, Math.max(2, Math.round(Number(next.min) || 3))) };
+    setCfg(clean); setBusy(true);
+    const r = await setSetting("capsule", clean);
+    setBusy(false);
+    toast(r.ok ? CP.saved[lang] : r.error, r.ok ? "ok" : "error");
+  };
+  return (
+    <Card title={CP.title[lang]}>
+      <p className="mb-4 text-sm leading-relaxed text-black/60 dark:text-white/60">{CP.lead[lang]}</p>
+      <div className="flex flex-wrap items-end gap-4">
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={cfg.on} disabled={busy} onChange={(e) => void save({ ...cfg, on: e.target.checked })} className="h-5 w-5 accent-[#B08D57]" /> {CP.on[lang]}</label>
+        <label className="block w-28 text-xs">{CP.percent[lang]}<NumInput type="number" min={1} max={50} value={cfg.percent} onChange={(e) => setCfg({ ...cfg, percent: Number(e.target.value) })} className={cn(inputClass, "mt-1")} /></label>
+        <label className="block w-36 text-xs">{CP.min[lang]}<NumInput type="number" min={2} max={10} value={cfg.min} onChange={(e) => setCfg({ ...cfg, min: Number(e.target.value) })} className={cn(inputClass, "mt-1")} /></label>
+        <button type="button" disabled={busy} onClick={() => void save(cfg)} className={btnPrimary}>{CP.save[lang]}</button>
+        <button type="button" disabled={busy} onClick={() => void save(CP_DEFAULT)} className={btnGhost}>{CP.reset[lang]}</button>
+      </div>
     </Card>
   );
 }

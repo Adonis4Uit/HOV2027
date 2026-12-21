@@ -923,7 +923,8 @@
       "club": "Element club",
       "passports": "Venus Passports",
       "reports": "Reports",
-      "documents": "My documents"
+      "documents": "My documents",
+      "size": "My size"
     },
     "planets": {
       "sun": "Sun",
@@ -1209,7 +1210,8 @@
         "own_code": "You can't use your own invite code.",
         "auth_required": "Sign in to use a code."
       }
-    }
+    },
+    "capsule": "Sign capsule · {n} pieces with Venus in {sign}"
   },
   "Readings": {
     "kinds": {
@@ -8481,7 +8483,8 @@
     "size": "Your size",
     "shop": "Pieces in my size",
     "reset": "Clear my measures",
-    "saved": "Saved"
+    "saved": "Saved",
+    "kicker": "Your size"
   },
   "PieceDay": {
     "kicker": "Piece of the day",
@@ -8596,7 +8599,9 @@
         "name": "Winter",
         "text": "Cool and contrasted: black, white, burgundy, sapphire, fuchsia."
       }
-    }
+    },
+    "take": "Take a photo",
+    "choose": "Choose a photo"
   },
   "Icons": {
     "kicker": "Fashion icons",
@@ -8694,5 +8699,19 @@
     "order": "Order",
     "none": "No documents.",
     "open": "Open"
+  },
+  "GiftCard": {
+    "kicker": "Gift voucher",
+    "to": "For",
+    "from": "From",
+    "sign": "Sign",
+    "venusIn": "Venus in {sign}",
+    "code": "Code",
+    "how": "Enter the code at checkout on houseofvenus.pl: the amount comes off the order. Single use.",
+    "until": "Valid until {date}.",
+    "used": "Voucher already used",
+    "off": "Voucher not active",
+    "expired": "Voucher expired",
+    "shop": "To the shop"
   }
 }

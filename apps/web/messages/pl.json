@@ -923,7 +923,8 @@
       "club": "Klub żywiołów",
       "passports": "Paszporty Wenus",
       "reports": "Raporty",
-      "documents": "Moje dokumenty"
+      "documents": "Moje dokumenty",
+      "size": "Mój rozmiar"
     },
     "planets": {
       "sun": "Słońce",
@@ -1209,7 +1210,8 @@
         "own_code": "Nie możesz użyć własnego kodu polecającego.",
         "auth_required": "Zaloguj się, aby użyć kodu."
       }
-    }
+    },
+    "capsule": "Kapsuła znaku · {n} rzeczy z Wenus w znaku {sign}"
   },
   "Readings": {
     "kinds": {
@@ -8481,7 +8483,8 @@
     "size": "Twój rozmiar",
     "shop": "Rzeczy w moim rozmiarze",
     "reset": "Wyczyść wymiary",
-    "saved": "Zapisano"
+    "saved": "Zapisano",
+    "kicker": "Twój rozmiar"
   },
   "PieceDay": {
     "kicker": "Rzecz dnia",
@@ -8596,7 +8599,9 @@
         "name": "Zima",
         "text": "Chłodna i kontrastowa: czerń, biel, bordo, szafir, fuksja."
       }
-    }
+    },
+    "take": "Zrób zdjęcie",
+    "choose": "Wybierz zdjęcie"
   },
   "Icons": {
     "kicker": "Ikony mody",
@@ -8694,5 +8699,19 @@
     "order": "Zamówienie",
     "none": "Brak dokumentów.",
     "open": "Otwórz"
+  },
+  "GiftCard": {
+    "kicker": "Bon podarunkowy",
+    "to": "Dla",
+    "from": "Od",
+    "sign": "Znak",
+    "venusIn": "Wenus w znaku {sign}",
+    "code": "Kod",
+    "how": "Wpisz kod w kasie na houseofvenus.pl: kwota odejmie się od zamówienia. Jednorazowy.",
+    "until": "Ważny do {date}.",
+    "used": "Bon już wykorzystany",
+    "off": "Bon nieaktywny",
+    "expired": "Bon wygasł",
+    "shop": "Do sklepu"
   }
 }

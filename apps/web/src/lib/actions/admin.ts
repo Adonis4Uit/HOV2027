@@ -26,9 +26,9 @@ const slugify = (s: string) =>
 
 // Settings ------------------------------------------------------------------------
 export async function setSetting(key: string, value: unknown): Promise<Result> {
-  const g = await guard(key === "decks_limit" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" || key === "bottom_icon_set" ? "sections" : key === "app_plans" || key === "app_areas" || key === "app_promo" ? "hovapp" : key === "files" ? "files" : key === "lab" || key === "hold" || key === "piece_day" ? "lab" : key === "venus_plus" ? "plus" : key === "podcast" ? "podcast" : key === "notifications" || key === "admin_events" ? "notifications" : key === "social" ? "social" : key === "hov_app" || key === "tryon_garments" || key === "app_brand" || key === "features" || key === "extras" ? "hovapp" : key === "vision" || key === "ai" || key === "ai_gen" ? "ai" : key === "auth_providers" ? "settings" : key === "site_theme" ? "theme" : key === "notices" ? "notices" : key === "legal" ? "legal" : key === "zine" ? "zine" : key === "seo" ? "sitemap" : key === "help" ? "help" : key === "analytics" ? "settings" : key === "header_style" || key === "user_menu" || key === "menu_groups" ? "menus" : key === "media_defaults" ? "media" : key === "auth_pages" ? "site" : "settings");
+  const g = await guard(key === "decks_limit" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" || key === "bottom_icon_set" ? "sections" : key === "app_plans" || key === "app_areas" || key === "app_promo" ? "hovapp" : key === "files" ? "files" : key === "lab" || key === "hold" || key === "piece_day" || key === "capsule" ? "lab" : key === "venus_plus" ? "plus" : key === "podcast" ? "podcast" : key === "notifications" || key === "admin_events" ? "notifications" : key === "social" ? "social" : key === "hov_app" || key === "tryon_garments" || key === "app_brand" || key === "features" || key === "extras" ? "hovapp" : key === "vision" || key === "ai" || key === "ai_gen" ? "ai" : key === "auth_providers" ? "settings" : key === "site_theme" ? "theme" : key === "notices" ? "notices" : key === "legal" ? "legal" : key === "zine" ? "zine" : key === "seo" ? "sitemap" : key === "help" ? "help" : key === "analytics" ? "settings" : key === "header_style" || key === "user_menu" || key === "menu_groups" ? "menus" : key === "media_defaults" ? "media" : key === "auth_pages" ? "site" : "settings");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "auth_pages", "video_set", "test_mode", "bottom_nav", "lab", "hold", "piece_day", "venus_plus", "podcast", "notifications", "admin_events", "bottom_icon_set", "site_theme", "notices", "zine", "seo", "help", "analytics", "header_style", "user_menu", "page_videos", "app_brand", "features", "extras", "vision", "ai", "ai_gen", "app_areas", "app_promo", "files", "legal", "media_defaults", "menu_groups"];
+  const allowed = ["shop_enabled", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "auth_pages", "video_set", "test_mode", "bottom_nav", "lab", "hold", "piece_day", "capsule", "venus_plus", "podcast", "notifications", "admin_events", "bottom_icon_set", "site_theme", "notices", "zine", "seo", "help", "analytics", "header_style", "user_menu", "page_videos", "app_brand", "features", "extras", "vision", "ai", "ai_gen", "app_areas", "app_promo", "files", "legal", "media_defaults", "menu_groups"];
   if (!allowed.includes(key)) return { ok: false, error: "key" };
   const { error } = await g.supabase.from("site_settings").upsert({ key, value });
   if (error) return { ok: false, error: error.message };
@@ -486,6 +486,27 @@ export async function saveDiscount(d: DiscountInput): Promise<Result> {
   const { error } = await q;
   if (error) return { ok: false, error: error.code === "23505" ? "exists" : error.message };
   return { ok: true };
+}
+
+export type GiftInput = { value: number; from: string; to: string; sign: string; message: string; ends_at: string | null; note: string };
+
+/** Gift voucher: a single-use fixed code (source «gift») with its card fields; the card is at /gift/<code>. */
+export async function createGift(d: GiftInput): Promise<Result & { code?: string }> {
+  const g = await guard("discounts");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const value = Math.round(Math.max(0, Number(d.value) || 0));
+  if (value <= 0) return { ok: false, error: "value" };
+  const signs = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"];
+  const sign = signs.includes(d.sign) ? d.sign : "";
+  const code = `GIFT-${Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("")}`;
+  const ends = d.ends_at && !Number.isNaN(Date.parse(d.ends_at)) ? new Date(d.ends_at).toISOString() : null;
+  const { error } = await g.supabase.from("discount_codes").insert({
+    code, kind: "fixed", value, min_subtotal: 0, ends_at: ends, max_uses: 1, per_user: 1, first_order_only: false, active: true, source: "gift",
+    note: str(d.note, 300) || null,
+    gift: { from: str(d.from, 80), to: str(d.to, 80), sign, message: str(d.message, 600) },
+  } as never);
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, code };
 }
 
 export async function deleteDiscount(id: string): Promise<Result> {

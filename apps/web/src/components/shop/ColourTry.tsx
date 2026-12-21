@@ -70,10 +70,16 @@ export function ColourTry({ pieces }: { pieces: Piece[] }) {
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
       <div>
-        <label className="inline-flex min-h-12 cursor-pointer items-center gap-2 bg-ink px-6 text-[11px] tracking-[0.22em] text-bg uppercase hover:bg-plum">
-          {img ? t("another") : t("pick")}
-          <input type="file" accept="image/*" capture="user" className="hidden" onChange={(e) => { load(e.target.files?.[0]); e.target.value = ""; }} />
-        </label>
+        <div className="flex flex-wrap gap-3">
+          <label className="inline-flex min-h-12 cursor-pointer items-center gap-2 bg-ink px-6 text-[11px] tracking-[0.22em] text-bg uppercase hover:bg-plum">
+            {t("take")}
+            <input type="file" accept="image/*" capture="user" className="hidden" onChange={(e) => { load(e.target.files?.[0]); e.target.value = ""; }} />
+          </label>
+          <label className="inline-flex min-h-12 cursor-pointer items-center gap-2 border border-ink px-6 text-[11px] tracking-[0.22em] text-ink uppercase hover:bg-ink hover:text-bg">
+            {img ? t("another") : t("choose")}
+            <input type="file" accept="image/*" className="hidden" onChange={(e) => { load(e.target.files?.[0]); e.target.value = ""; }} />
+          </label>
+        </div>
         <p className="mt-3 text-xs text-muted">{t("privacy")}</p>
         <div className={cn("relative mt-5 overflow-hidden rounded-[24px] border border-hairline", !img && "hidden")}>
           <canvas ref={cv} onClick={sample} className="block h-auto w-full cursor-crosshair" />

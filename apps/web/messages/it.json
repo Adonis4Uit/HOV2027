@@ -923,7 +923,8 @@
       "club": "Club degli elementi",
       "passports": "Passaporti di Venere",
       "reports": "Report",
-      "documents": "I miei documenti"
+      "documents": "I miei documenti",
+      "size": "La mia taglia"
     },
     "planets": {
       "sun": "Sole",
@@ -1209,7 +1210,8 @@
         "own_code": "Non puoi usare il tuo codice invito.",
         "auth_required": "Accedi per usare un codice."
       }
-    }
+    },
+    "capsule": "Capsula del segno · {n} capi con Venere in {sign}"
   },
   "Readings": {
     "kinds": {
@@ -8481,7 +8483,8 @@
     "size": "La tua taglia",
     "shop": "Capi della mia taglia",
     "reset": "Cancella le misure",
-    "saved": "Salvato"
+    "saved": "Salvato",
+    "kicker": "La tua taglia"
   },
   "PieceDay": {
     "kicker": "Pezzo del giorno",
@@ -8596,7 +8599,9 @@
         "name": "Inverno",
         "text": "Fredda e contrastata: nero, bianco, bordeaux, zaffiro, fucsia."
       }
-    }
+    },
+    "take": "Scatta una foto",
+    "choose": "Scegli una foto"
   },
   "Icons": {
     "kicker": "Icone della moda",
@@ -8694,5 +8699,19 @@
     "order": "Ordine",
     "none": "Nessun documento.",
     "open": "Apri"
+  },
+  "GiftCard": {
+    "kicker": "Buono regalo",
+    "to": "Per",
+    "from": "Da",
+    "sign": "Segno",
+    "venusIn": "Venere in {sign}",
+    "code": "Codice",
+    "how": "Inserisci il codice alla cassa su houseofvenus.pl: l'importo si toglie dall'ordine. Valido una volta.",
+    "until": "Valido fino al {date}.",
+    "used": "Buono già usato",
+    "off": "Buono non attivo",
+    "expired": "Buono scaduto",
+    "shop": "Vai al negozio"
   }
 }

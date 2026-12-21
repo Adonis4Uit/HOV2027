@@ -25,7 +25,7 @@ $$;
 revoke all on function public.capsule_quote(uuid[], text) from public;
 grant execute on function public.capsule_quote(uuid[], text) to anon, authenticated;
 
-create or replace function public.place_order(p_product_ids uuid[], p_address jsonb, p_shipping_method text, p_notes text, p_currency text, p_code text)
+create or replace function public.place_order(p_product_ids uuid[], p_address jsonb, p_shipping_method text, p_notes text, p_currency text default 'PLN', p_code text default null)
 returns table(order_id uuid, order_number bigint) language plpgsql security definer set search_path = '' as $fn$
 
 declare
