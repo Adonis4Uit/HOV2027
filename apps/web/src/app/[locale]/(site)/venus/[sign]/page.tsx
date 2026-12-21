@@ -26,6 +26,7 @@ import { BackLink } from "@/components/ui/BackLink";
 import { Decans } from "@/components/venus/Decans";
 import { ShareButton } from "@/components/ui/ShareButton";
 import { VenusVisit } from "@/components/venus/VenusVisit";
+import { SignTapestry } from "@/components/venus/SignTapestry";
 import { SignWardrobe } from "@/components/venus/SignWardrobe";
 import { productImage } from "@/lib/media";
 
@@ -72,6 +73,8 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
   const shopOn = stg.shopEnabled;
   const wardrobeOn = (stg.features as unknown as Record<string, boolean>).signWardrobe !== false;
   const tw = await getTranslations("SignWardrobe");
+  const tt = await getTranslations("SignTapestry");
+  const tapEmblem = (await getSiteImages()).emblems[sign] ?? null;
   const pieces = (await forSign(sign)).slice(0, 12);
   const kin = SIGNS.filter((x) => x !== sign && ELEMENT_OF[x] === element);
   const also = (await available()).filter((p) => !p.venus.includes(sign) && p.venus.some((v) => kin.includes(v))).slice(0, 8);
@@ -223,6 +226,13 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      {stg.features.signTapestry !== false && (
+        <SignTapestry
+          className="pt-20 md:pt-28" name={tp("venusIn", { sign: signsIn[sign] ?? sign })} emblem={tapEmblem} palette={PALETTES[sign]} story={tt(`story.${sign}`)}
+          rows={[{ k: tt("fabrics"), v: tStyle(`${sign}.fabrics`) }, { k: tt("silhouettes"), v: tg(`${sign}.silhouettes`) }, { k: tt("stone"), v: tr(`${sign}.stone`) }]}
+          labels={{ kicker: tt("kicker"), roll: tt("roll"), unroll: tt("unroll") }}
+        />
+      )}
       {/* Pieces: a rail to drag, then the pieces of the same element (only while the shop is open) */}
       {shopOn && (
       <section id="pieces" className="mx-auto max-w-[1440px] scroll-mt-32 px-6 pt-20 md:pt-28">

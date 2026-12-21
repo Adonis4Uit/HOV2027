@@ -129,15 +129,21 @@ Recupero dei report bloccati, Problemi e terminale, Report di HOV con copertina,
 - Idee 3D 35, 36, 40: cartolina che si inclina, parallasse col giroscopio sulle copertine, sipario del report.
 - Colori dalla foto (/shop/colours): scansione che trova da sola pelle, capelli e occhi, punti sulla foto, conferma o correzione con un tocco.
 
-## Richieste del 21/12 ore 22:30 (da fare)
-- N1 Soldi e punti di prova per super admin e admin, modificabili dal profilo admin.
-- N2 Tarocchi: nomi giusti per ogni mazzo (Venus, Rider–Waite, Angeli).
-- N3 Tarocchi: cambiando mazzo cambiano subito tutte le carte della pagina.
-- N4 Tarocchi: il menu della sezione copre la carta del giorno.
-- N5 Sipario del report: non si vede; deve essere anche disattivabile.
-- N6 Admin «Lab Test»: tutte le prove (mail, regalo, sipario, notifiche…) senza comprare.
-- N7 «Editor del pannello admin»: spostare, rinominare e nascondere voci e sezioni, per un admin o per tutti, con ripristino.
-- N8 Checkout: dopo l'ordine la pagina deve aprirsi in alto su «Grazie».
-- N9 Novità: «Apri la pagina» deve portare al posto giusto; collegamento diretto alle Funzioni.
-- N10 Bug: la pagina del sito resta sopra la dashboard.
+## Richieste del 21/12 ore 22:30
+**Fatte e online**
+- N2 N3 N4 Tarocchi: tutte le carte cambiano subito con il mazzo, nomi giusti per ogni mazzo, Giustizia e Forza non più scambiate, spazio sopra la carta del giorno.
+- N5 Sipario del report a tutto schermo, con interruttore (Admin › Extra › Interruttori).
+- N6 Admin › Lab Test. N7 Admin › Editor del pannello. N8 Checkout che si apre su «Grazie». N9 Novità con i link giusti. N10 Pagina doppia sopra la dashboard.
+- N11 Idee 3D 31–41 tutte fatte (31 atlante, 32 anno ad anello, 33 lanterna, 34 vetrina, 37 spirale, 38 collana, 39 arazzo, 41 diario).
 
+**In attesa di un sì di Adonis in Supabase**
+- N1 Soldi e Venus Point di prova per gli admin + menu «Solo per me» (`supabase/sql/2026-12-21_admin_test_money_nav_titles.sql`).
+
+**Da provare da Adonis sul telefono**
+- Lab Test (giroscopio, sipario, email), vetrina, atlante, spirale, collana (Profilo), diario (HOV APP).
+
+**Restano**
+- Migliorare i pezzi 3D del 21/12 (pentagramma, anello dei segni, guardaroba, cifre, sfera armillare).
+- Idea 21: 24 icone di moda, 2 per segno (date di nascita da verificare).
+- Badge Immagini 2.0, controllo dell'admin a 390 px, Scanner v2.
+- Nomi delle carte modificabili per ogni mazzo in Admin › Oracolo › Mazzi (colonna `titles`, dopo il sì in Supabase).

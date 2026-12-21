@@ -1,3 +1,4 @@
+import { PlanetNecklace } from "@/components/sky/PlanetNecklace";
 import { getSettings } from "@/lib/settings";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AstroProfileForm } from "@/components/account/AstroProfileForm";
@@ -9,7 +10,7 @@ import { getSession } from "@/lib/supabase/server";
 import { SavedCharts, type SavedChart } from "@/components/account/SavedCharts";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { signNames } from "@/lib/i18n-helpers";
-import type { Sign } from "@hov/astro/zodiac";
+import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { BirthdayCard } from "@/components/account/BirthdayCard";
 import { MyMeasures } from "@/components/lab/LabAccount";
 import { SkyStageButton } from "@/components/sky/SkyStage";
@@ -26,6 +27,8 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
   const ts = await getTranslations("Account.saved");
   const { signs } = await signNames();
   const ta = await getTranslations("Astrology");
+  const tn = await getTranslations("PlanetNecklace");
+  const neckOn = (await getSettings()).features.planetNecklace !== false;
   const chart = (profile?.chart ?? null) as Record<string, { sign: Sign; degree: number } | null> | null;
   const placements = chart
     ? ([["Sun", "sun"], ["Moon", "moon"], ["Venus", "venus"], ["asc", "ascendant"], ["Mercury", "mercury"], ["Mars", "mars"]] as const)
@@ -87,6 +90,12 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
           <span><span className="block text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{tss("birthKicker")}</span><span className="mt-1 block font-display text-2xl">{tss("birthTitle")}</span></span>
           {plusOn.sky3d && <SkyStageButton label={tss("openBirth")} birth={profile.birth_date ? `${profile.birth_date}${profile.birth_time ? `T${String(profile.birth_time).slice(0, 5)}` : ""}` : null} signs={signs} place={skyPlace} className="inline-flex min-h-12 items-center rounded-full bg-[#C6A15B] px-6 text-[11px] tracking-[0.22em] text-[#0F0C16] uppercase" />}
         </div>
+      )}
+      {neckOn && placements.length > 2 && (
+        <PlanetNecklace
+          pearls={placements.map((x) => ({ key: x.k, name: x.label, sign: signs[x.pos!.sign] ?? x.pos!.sign, signKey: x.pos!.sign, degree: Math.floor(x.pos!.degree), lon: SIGNS.indexOf(x.pos!.sign) * 30 + x.pos!.degree, role: tn(`roles.${x.k}` as "roles.sun") }))}
+          labels={{ title: tn("title"), lead: tn("lead"), hint: tn("hint"), at: tn.raw("at") as string }}
+        />
       )}
       {profile?.birth_date && <BirthdayCard birthDate={profile.birth_date} sun={chart?.sun ?? null} locale={locale} />}
       {plusOn.sizeGuide && <MyMeasures labels={{ title: tmm("title"), lead: tmm("lead"), size: tmm("size"), shop: tmm("shop"), reset: tmm("reset"), saved: tmm("saved"), m: tfig.raw("m") as Record<string, string> }} />}

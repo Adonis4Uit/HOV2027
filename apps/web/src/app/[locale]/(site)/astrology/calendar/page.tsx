@@ -1,3 +1,6 @@
+import { VenusYear } from "@/components/sky/VenusYear";
+import { venusYear } from "@/lib/venus-year";
+import { PALETTES } from "@/lib/style";
 import { notFound } from "next/navigation";
 import { getSettings } from "@/lib/settings";
 import type { Metadata } from "next";
@@ -21,8 +24,11 @@ export default async function BestDaysPage({ params, searchParams }: { params: P
   if (!(await getSettings()).plus.tools.calendar) notFound();
   const { m } = await searchParams;
   const { year, month } = parseMonth(m);
-  const [t, th, ta, { signs }, fmt] = await Promise.all([getTranslations("BestDays"), getTranslations("Horoscope"), getTranslations("Astrology"), signNames(), getFormatter()]);
+  const [t, th, ta, { signs, signsIn }, fmt] = await Promise.all([getTranslations("BestDays"), getTranslations("Horoscope"), getTranslations("Astrology"), signNames(), getFormatter()]);
   const days = bestDays(year, month);
+  const tv = await getTranslations("VenusYear");
+  const yearOn = (await getSettings()).features.venusYear !== false;
+  const daysIn = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 86_400_000;
   const first = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7;
   const now = new Date();
   const today = now.getUTCFullYear() === year && now.getUTCMonth() === month ? now.getUTCDate() : null;
@@ -41,6 +47,15 @@ export default async function BestDaysPage({ params, searchParams }: { params: P
         {today === null && <Link href="/astrology/calendar" className={pill}>{th("now")}</Link>}
         <Link href={`/astrology/calendar?m=${monthKey(next.year, next.month)}`} className={pill}>{th("next")} →</Link>
       </nav>
+      {yearOn && (
+        <VenusYear
+          className="mt-8" year={year} days={daysIn} today={now.getUTCFullYear() === year ? (now.getTime() - Date.UTC(year, 0, 1)) / 86_400_000 : null}
+          months={Array.from({ length: 12 }, (_, i) => fmt.dateTime(new Date(Date.UTC(year, i, 15)), { month: "short" }))}
+          pearls={venusYear(year).map((x) => ({ day: x.day, date: fmt.dateTime(x.at, { day: "numeric", month: "long" }), kind: x.kind, sign: x.sign, text: x.kind === "sign" ? tv("enters", { sign: x.sign in signsIn ? (locale === "pl" ? signs[x.sign]! : signsIn[x.sign]!) : x.sign }) : tv(x.kind) }))}
+          colours={Object.fromEntries(Object.entries(PALETTES).map(([k, v]) => [k, v[0]!]))}
+          labels={{ title: `${tv("title")} ${year}`, lead: tv("lead"), prev: tv("prev"), next: tv("next"), today: tv("today"), hint: tv("hint"), kinds: { sign: tv("kSign"), rx: tv("kRx"), direct: tv("kDirect") } }}
+        />
+      )}
       <div className="mt-8">
         <BestDaysCalendar days={days} first={first} acts={ACTS} today={today} signs={signs} labels={{ all: t("all"), acts, why, week: t.raw("week") as string[], mercuryRx: t("mercuryRx"), venusRx: t("venusRx"), moonIn: t.raw("moonIn") as string, pickDay: t("pickDay"), nothing: t("nothing") }} />
       </div>

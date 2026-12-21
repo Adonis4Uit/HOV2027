@@ -8970,5 +8970,161 @@
     "close": "Zamknij szafę",
     "turn": "Obróć rzecz",
     "view": "Zobacz"
+  },
+  "VenusAtlas": {
+    "title": "Atlas Wenus",
+    "lead": "Ziemia teraz, z linią miejsc, w których Wenus właśnie wschodzi, i tych, w których zachodzi. Jasny punkt ma ją dokładnie nad głową.",
+    "rising": "Wenus wschodzi",
+    "setting": "Wenus zachodzi",
+    "overhead": "Wenus najwyżej na niebie",
+    "none": "Teraz pod horyzontem",
+    "now": "Teraz",
+    "hours": "Przesuń godziny, od 12 godzin temu do za 12 godzin",
+    "hint": "Obracaj palcem, dotknij miasta",
+    "high": "nad horyzontem",
+    "credit": "Mapa: Solar System Scope, CC BY 4.0"
+  },
+  "VenusYear": {
+    "title": "Rok Wenus",
+    "lead": "Dwanaście miesięcy na pierścieniu. Każda perła to dzień, w którym Wenus wchodzi w nowy znak; różowe perły to dni, gdy zawraca.",
+    "prev": "Poprzednia perła",
+    "next": "Następna perła",
+    "today": "dziś",
+    "hint": "Przeciągnij pierścień",
+    "enters": "Wenus: {sign}",
+    "rx": "Wenus zawraca",
+    "direct": "Wenus rusza naprzód",
+    "kSign": "Nowy znak: zmienia się styl, w którym czujemy się najlepiej.",
+    "kRx": "Retrogradacja: dobry czas, by wrócić do rzeczy, które już masz.",
+    "kDirect": "Koniec retrogradacji: znów dobry czas na nowe zakupy."
+  },
+  "PlanetNecklace": {
+    "title": "Naszyjnik twoich planet",
+    "lead": "Planety z twojego horoskopu nawleczone w kolejności znaków, od Barana do Ryb.",
+    "hint": "Pociągnij naszyjnik lub przechyl telefon. Dotknij perły.",
+    "at": "{planet}: {sign}",
+    "roles": {
+      "sun": "Kim jesteś, gdy wchodzisz do pokoju.",
+      "moon": "Co nosisz, gdy nikt nie patrzy: wygoda i wspomnienia.",
+      "venus": "Twój gust: kolory, tkaniny i to, w czym się zakochujesz.",
+      "mercury": "Detale, wzory i dodatki, którymi mówisz.",
+      "mars": "Krój, energia i odwaga.",
+      "ascendant": "Pierwsze wrażenie, jakie robisz."
+    }
+  },
+  "SignTapestry": {
+    "kicker": "Gobelin twojej Wenus",
+    "roll": "Zwiń gobelin",
+    "unroll": "Rozwiń gobelin",
+    "fabrics": "Tkaniny",
+    "silhouettes": "Sylwetki",
+    "stone": "Kamień i metal",
+    "story": {
+      "aries": "Baran o złotym runie uniósł na grzbiecie Fryksosa i przeniósł go przez morze. Jego runo stało się najcenniejszą tkaniną mitu: ruszali po nią herosi.",
+      "taurus": "Zeus przybrał postać białego byka, a Europa ozdobiła mu rogi kwiatami, zanim usiadła na jego grzbiecie. To znak dotyku, ogrodu i rzeczy, których nie chce się oddać.",
+      "gemini": "Kastor i Polluks nie chcieli się rozstać nawet po śmierci: Zeus pozwolił im dzielić jedną nieśmiertelność. Dlatego Bliźnięta lubią rzeczy, które mają dwie strony.",
+      "cancer": "Mały krab stanął przeciw Heraklesowi u boku Hydry. Przegrał, lecz Hera umieściła go wśród gwiazd za wierność. Pod skorupą kryje się to, co najdelikatniejsze.",
+      "leo": "Skóry lwa z Nemei nie przebijała żadna broń. Herakles nosił ją potem na ramionach: pierwszy płaszcz, który sam opowiadał, kto w nim idzie.",
+      "virgo": "Astrea, bogini sprawiedliwości, jako ostatnia z nieśmiertelnych opuściła ziemię i stała się Panną z kłosem w dłoni. Zostało po niej umiłowanie rzeczy dobrze zrobionych.",
+      "libra": "To jedyny znak, który nie jest istotą żywą: szala Astrei, bogini sprawiedliwości. Mierzy, waży i czeka na punkt, w którym wszystko jest w równowadze.",
+      "scorpio": "Orion chwalił się, że pokona każde zwierzę, i przegrał z jednym skorpionem. Od tamtej pory na niebie jeden zachodzi, gdy drugi wschodzi: nigdy się nie spotykają.",
+      "sagittarius": "Pół człowiek, pół koń, z łukiem wycelowanym daleko. Łączono go z mądrym centaurem Chironem, nauczycielem herosów. Ubiera się tak, jakby zaraz miał wyruszyć.",
+      "capricorn": "Uciekając przed Tyfonem, Pan skoczył do rzeki i stał się w połowie rybą. Koza, która wchodzi na szczyt i zna głębię: ubrania na całe życie.",
+      "aquarius": "Ganimedes, najpiękniejszy ze śmiertelnych, został podczaszym bogów. Wylewa z dzbana wodę dla wszystkich i nosi to, czego inni jeszcze nie widzieli.",
+      "pisces": "To historia samej Wenus: Afrodyta i Eros, uciekając przed Tyfonem, zamienili się w dwie ryby i związali się wstążką, żeby się nie zgubić."
+    }
+  },
+  "ShopWindow": {
+    "title": "Witryna tygodnia",
+    "lead": "Pięć rzeczy, które zmieniają się w każdy poniedziałek. Dotknij jednej, a wyjdzie do przodu.",
+    "open": "Zobacz rzecz",
+    "close": "Odłóż"
+  },
+  "TimeSpiral": {
+    "title": "Spirala czasu",
+    "lead": "Wiek mody na kręconych schodach. Przewijaj, aby wchodzić.",
+    "look": "Szukaj:",
+    "skip": "Pomiń spiralę",
+    "steps": [
+      {
+        "decade": "lata 20.",
+        "colour": "#E3C98F",
+        "title": "Suknie, które tańczą",
+        "text": "Talia opada na biodra, długość idzie w górę, a koraliki ruszają się przy każdym kroku. W 1926 roku «Vogue» pokazuje małą czarną Chanel.",
+        "look": "koralików przyszytych ręcznie; są ciężkie, więc przechowuj na płasko."
+      },
+      {
+        "decade": "lata 30.",
+        "colour": "#B7C9E2",
+        "title": "Skos",
+        "text": "Madeleine Vionnet kroi tkaninę po skosie: jedwab przestaje stać, zaczyna płynąć po ciele. Wieczorem satyna i odkryte plecy.",
+        "look": "szwów biegnących ukośnie i satyny, która układa się bez zapięć."
+      },
+      {
+        "decade": "lata 40.",
+        "colour": "#C4574A",
+        "title": "Od kartek do New Looku",
+        "text": "Wojna racjonuje tkaniny: krótkie żakiety, mocne ramiona, zero zbędnego materiału. W lutym 1947 Dior odpowiada metrami spódnicy.",
+        "look": "solidnej wełny i podwójnych przeszyć: te rzeczy miały przetrwać lata."
+      },
+      {
+        "decade": "lata 50.",
+        "colour": "#E8B4C8",
+        "title": "Talia w centrum",
+        "text": "Rozkloszowana spódnica albo ołówkowa, zawsze z wyraźną talią. W 1955 roku Chanel wypuszcza pikowaną torebkę na łańcuszku.",
+        "look": "halki pod spódnicą i metalowego zamka z boku."
+      },
+      {
+        "decade": "lata 60.",
+        "colour": "#F2A03D",
+        "title": "Krócej!",
+        "text": "Mary Quant i ulica Londynu skracają spódnicę. W 1966 roku Yves Saint Laurent daje kobietom smoking.",
+        "look": "linii A, dużych guzików i nylonu obok wełny."
+      },
+      {
+        "decade": "lata 70.",
+        "colour": "#C98A4B",
+        "title": "Wolność w ruchu",
+        "text": "Dzwony, zamsz, wzory z podróży. W 1974 roku Diane von Furstenberg pokazuje kopertową sukienkę: jeden węzeł i gotowe.",
+        "look": "zamszu bez wytarć i dżerseju, który nadal wraca do kształtu."
+      },
+      {
+        "decade": "lata 80.",
+        "colour": "#D13F7F",
+        "title": "Ramiona, które wchodzą pierwsze",
+        "text": "Żakiet z poduszkami idzie do biura, a wieczorem dzianina Alaïi obejmuje ciało. Kolor, złote guziki, kontrast.",
+        "look": "poduszek, które da się wypiąć lub wymienić, i guzików w komplecie."
+      },
+      {
+        "decade": "lata 90.",
+        "colour": "#9FB4C7",
+        "title": "Mniej",
+        "text": "Sukienka jak halka, prosta marynarka, prawie żadnej biżuterii. Obok grunge: flanela i dżins z drugiej ręki.",
+        "look": "jedwabiu bez zaciągnięć i ramiączek z oryginalną regulacją."
+      },
+      {
+        "decade": "lata 00.",
+        "colour": "#7FC4C9",
+        "title": "Logo, dżins i internet",
+        "text": "Niska talia, małe torebki, monogramy. Rzeczy z drugiej ręki przenoszą się do sieci: w 2009 roku w Paryżu powstaje Vestiaire Collective.",
+        "look": "numerów seryjnych i metek: tu najłatwiej o podróbki."
+      },
+      {
+        "decade": "♀",
+        "colour": "#C6A15B",
+        "title": "Dziś",
+        "text": "Rzecz z drugiej ręki nie jest już kompromisem, tylko wyborem: jest jedna, ma historię i czeka na następną osobę.",
+        "look": "tego, co pasuje do twojej Wenus. Resztę zostaw komuś innemu."
+      }
+    ]
+  },
+  "DiaryBook": {
+    "title": "Mój dziennik",
+    "open": "Otwórz",
+    "close": "Zamknij",
+    "prev": "Poprzednia strona",
+    "next": "Następna strona",
+    "empty": "Bez notatki tego dnia.",
+    "page": "{a} z {b}"
   }
 }

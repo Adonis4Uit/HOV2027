@@ -1,3 +1,5 @@
+import { getSettings } from "@/lib/settings";
+import { TimeSpiral, type SpiralStep } from "@/components/journal/TimeSpiral";
 import { sectionOn } from "@/lib/settings";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -37,6 +39,8 @@ const SIZES: [string, string, string, string, string, number, number, number][] 
 export default async function JournalPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const tts = await getTranslations("TimeSpiral");
+  const spiralOn = (await getSettings()).features.timeSpiral !== false;
   if (!(await sectionOn("journal"))) notFound();
   const t = await getTranslations("Journal");
   const ta = await getTranslations("ArticleTools");
@@ -109,6 +113,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
       </section>
 
       {/* The editorial calendar of Venus */}
+      {spiralOn && <TimeSpiral className="mt-32" steps={tts.raw("steps") as SpiralStep[]} labels={{ title: tts("title"), lead: tts("lead"), look: tts("look"), skip: tts("skip") }} />}
       <section className="mt-40 bg-[#0C0B0D] text-[#EDE6DA]">
         <div className="mx-auto max-w-[1440px] px-6 py-24 md:py-28">
           <div className="grid grid-cols-12 gap-6">

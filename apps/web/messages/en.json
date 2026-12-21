@@ -8970,5 +8970,161 @@
     "close": "Close the wardrobe",
     "turn": "Turn the piece round",
     "view": "View"
+  },
+  "VenusAtlas": {
+    "title": "Atlas of the Venuses",
+    "lead": "The Earth right now, with the line of places where Venus is rising and the one where she is setting. The bright point has her exactly overhead.",
+    "rising": "Venus is rising",
+    "setting": "Venus is setting",
+    "overhead": "Venus highest in the sky",
+    "none": "Below the horizon now",
+    "now": "Now",
+    "hours": "Move the hours, from 12 hours ago to 12 hours ahead",
+    "hint": "Turn it with a finger, tap a city",
+    "high": "above the horizon",
+    "credit": "Map: Solar System Scope, CC BY 4.0"
+  },
+  "VenusYear": {
+    "title": "The year of Venus",
+    "lead": "Twelve months on a ring. Every pearl is the day Venus enters a new sign; the rose pearls are the days she turns.",
+    "prev": "Previous pearl",
+    "next": "Next pearl",
+    "today": "today",
+    "hint": "Drag the ring",
+    "enters": "Venus in {sign}",
+    "rx": "Venus turns retrograde",
+    "direct": "Venus goes direct",
+    "kSign": "A new sign: the style we feel best in changes.",
+    "kRx": "Retrograde: a good time to go back to the pieces you already own.",
+    "kDirect": "Retrograde is over: a good time for new pieces again."
+  },
+  "PlanetNecklace": {
+    "title": "The necklace of your planets",
+    "lead": "The planets of your birth chart threaded in the order of the signs, from Aries to Pisces.",
+    "hint": "Pull the necklace or tilt the phone. Tap a pearl.",
+    "at": "{planet} in {sign}",
+    "roles": {
+      "sun": "Who you are when you walk into a room.",
+      "moon": "What you wear when nobody is looking: comfort and memories.",
+      "venus": "Your taste: colours, fabrics and what you fall in love with.",
+      "mercury": "The details, prints and accessories you speak with.",
+      "mars": "Cut, energy and daring.",
+      "ascendant": "The first impression you make."
+    }
+  },
+  "SignTapestry": {
+    "kicker": "The tapestry of your Venus",
+    "roll": "Roll it up",
+    "unroll": "Unroll it",
+    "fabrics": "Fabrics",
+    "silhouettes": "Silhouettes",
+    "stone": "Stone and metal",
+    "story": {
+      "aries": "The ram with the golden fleece carried Phrixus on its back across the sea. Its fleece became the most precious cloth in myth: heroes set sail for it.",
+      "taurus": "Zeus took the shape of a white bull, and Europa hung flowers on its horns before climbing on its back. A sign of touch, gardens and things one never gives away.",
+      "gemini": "Castor and Pollux would not be parted even by death, so Zeus let them share one immortality. That is why Gemini loves pieces with two sides.",
+      "cancer": "A small crab stood up to Heracles beside the Hydra. It lost, yet Hera set it among the stars for its loyalty. Under the shell lies what is softest.",
+      "leo": "No weapon could pierce the hide of the Nemean lion. Heracles then wore it on his shoulders: the first coat that told by itself who was coming.",
+      "virgo": "Astraea, goddess of justice, was the last immortal to leave the earth and became the Maiden with an ear of wheat. She left us the love of things made well.",
+      "libra": "The only sign that is not a living being: the scales of Astraea, goddess of justice. It measures, weighs and waits for the point where all is balanced.",
+      "scorpio": "Orion boasted he could beat any beast, and lost to one scorpion. Since then one sets in the sky when the other rises: they never meet.",
+      "sagittarius": "Half man, half horse, with a bow aimed far away. He was linked to Chiron, the wise centaur who taught the heroes. He dresses as if about to set off.",
+      "capricorn": "Fleeing from Typhon, Pan leapt into the river and became half fish. A goat that climbs the peak and knows the deep: clothes for a lifetime.",
+      "aquarius": "Ganymede, the most beautiful of mortals, became cupbearer of the gods. He pours water for everyone and wears what others have not seen yet.",
+      "pisces": "This is Venus's own story: fleeing from Typhon, Aphrodite and Eros turned into two fish and tied themselves with a ribbon so as not to lose each other."
+    }
+  },
+  "ShopWindow": {
+    "title": "This week's window",
+    "lead": "Five pieces that change every Monday. Tap one and it steps forward.",
+    "open": "See the piece",
+    "close": "Put it back"
+  },
+  "TimeSpiral": {
+    "title": "The spiral of time",
+    "lead": "A century of clothes on a winding stair. Scroll to climb it.",
+    "look": "Look for:",
+    "skip": "Skip the spiral",
+    "steps": [
+      {
+        "decade": "20s",
+        "colour": "#E3C98F",
+        "title": "Dresses that dance",
+        "text": "The waist drops to the hips, hems go up, and beads move at every step. In 1926 Vogue shows Chanel's little black dress.",
+        "look": "beads sewn by hand; they are heavy, so store the dress flat."
+      },
+      {
+        "decade": "30s",
+        "colour": "#B7C9E2",
+        "title": "Cut on the bias",
+        "text": "Madeleine Vionnet cuts cloth on the diagonal: silk stops standing and starts to flow over the body. At night, satin and bare backs.",
+        "look": "seams that run diagonally and satin that falls into place without fastenings."
+      },
+      {
+        "decade": "40s",
+        "colour": "#C4574A",
+        "title": "From coupons to the New Look",
+        "text": "War rations cloth: short jackets, strong shoulders, nothing wasted. In February 1947 Dior answers with metres of skirt.",
+        "look": "sturdy wool and double stitching: these pieces were made to last for years."
+      },
+      {
+        "decade": "50s",
+        "colour": "#E8B4C8",
+        "title": "The waist at the centre",
+        "text": "A full skirt or a pencil one, always with a clear waist. In 1955 Chanel launches a quilted bag on a chain.",
+        "look": "a petticoat under the skirt and a metal zip at the side."
+      },
+      {
+        "decade": "60s",
+        "colour": "#F2A03D",
+        "title": "Shorter!",
+        "text": "Mary Quant and the London streets shorten the skirt. In 1966 Yves Saint Laurent gives women the tuxedo.",
+        "look": "A-lines, big buttons, and nylon next to wool."
+      },
+      {
+        "decade": "70s",
+        "colour": "#C98A4B",
+        "title": "Freedom to move",
+        "text": "Flares, suede, prints from travels. In 1974 Diane von Furstenberg shows the wrap dress: one knot and you are ready.",
+        "look": "suede without bald patches and jersey that still springs back."
+      },
+      {
+        "decade": "80s",
+        "colour": "#D13F7F",
+        "title": "Shoulders walk in first",
+        "text": "The padded jacket goes to the office, and at night Alaïa's knits hug the body. Colour, gold buttons, contrast.",
+        "look": "pads that can be taken out or replaced, and a full set of buttons."
+      },
+      {
+        "decade": "90s",
+        "colour": "#9FB4C7",
+        "title": "Less",
+        "text": "A dress like a slip, a plain blazer, hardly any jewellery. Next to it, grunge: flannel and second-hand denim.",
+        "look": "silk without snags and straps with their original sliders."
+      },
+      {
+        "decade": "00s",
+        "colour": "#7FC4C9",
+        "title": "Logos, denim and the internet",
+        "text": "Low waists, small bags, monograms. Second-hand moves online: Vestiaire Collective starts in Paris in 2009.",
+        "look": "serial numbers and labels: this is where fakes are most common."
+      },
+      {
+        "decade": "♀",
+        "colour": "#C6A15B",
+        "title": "Today",
+        "text": "A second-hand piece is no longer a compromise but a choice: there is one of it, it has a story, and it waits for the next person.",
+        "look": "what suits your Venus. Leave the rest to someone else."
+      }
+    ]
+  },
+  "DiaryBook": {
+    "title": "My diary",
+    "open": "Open it",
+    "close": "Close",
+    "prev": "Previous page",
+    "next": "Next page",
+    "empty": "No note that day.",
+    "page": "{a} of {b}"
   }
 }

@@ -10,6 +10,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { pickLang } from "@/lib/tarot";
 import { track } from "@/lib/track";
 import { Gated, appSignIn } from "../Gate";
+import { DiaryBook } from "./DiaryBook";
 import { Flip3D } from "./Flip3D";
 
 type Entry = { id?: string; day: string; card: number; mood: number | null; note: string | null };
@@ -21,6 +22,8 @@ export function CardDiary() {
   const locale = useLocale();
   const lang = pickLang(locale);
   const on = useFeature("cardDiary");
+  const bookOn = useFeature("diaryBook");
+  const tb = useTranslations("DiaryBook");
   const { user } = useAuth();
   const { arcanum } = useOracle();
   const today = new Date().toISOString().slice(0, 10);
@@ -143,6 +146,13 @@ export function CardDiary() {
           {stats.best && <p className="mt-4 rounded-2xl border border-[color:var(--app-gold)]/40 p-4 text-sm leading-relaxed">{t("bestCard", { card: arcanum(stats.best[0]).title[lang] })}</p>}
         </Gated>
       </section>
+
+      {bookOn && rows && rows.length > 0 && (
+        <DiaryBook
+          labels={{ title: tb("title"), open: tb("open"), close: tb("close"), prev: tb("prev"), next: tb("next"), empty: tb("empty"), page: tb.raw("page") as string }}
+          pages={rows.slice(0, 120).map((r) => { const c = arcanum(r.card); return { day: r.day, date: new Date(`${r.day}T12:00:00`).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" }), title: c.title[lang], numeral: c.mark ?? c.numeral, image: typeof c.image === "string" ? c.image : c.image.src, mood: r.mood ? MOODS[r.mood - 1]! : "", note: r.note }; })}
+        />
+      )}
 
       {rows && rows.length > 0 && (
         <section>

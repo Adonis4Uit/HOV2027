@@ -7,6 +7,8 @@ import { Link } from "@/i18n/navigation";
 import { available } from "@/lib/catalog";
 import { categoryLabel, getCategories } from "@/lib/categories";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
+import { ShopWindow } from "@/components/shop/ShopWindow";
+import { productImage } from "@/lib/media";
 import { PieceOfDay } from "@/components/shop/PieceOfDay";
 import { FlashAuction } from "@/components/shop/FlashAuction";
 import { getSiteImages } from "@/lib/site-media";
@@ -42,6 +44,11 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
     .map((c) => ({ slug: c.slug, label: categoryLabel(c, c.slug, locale), count: products.filter((p) => p.category === c.slug).length }))
     .filter((c) => c.count > 0);
   const initial: Filters = EMPTY_FILTERS;
+  // The window changes every Monday: five pieces with a picture, turning through the whole shop.
+  const tsw = await getTranslations("ShopWindow");
+  const monday = Math.floor((Date.now() / 86_400_000 + 3) / 7);
+  const shown = products.filter((p) => productImage(p));
+  const week = Array.from({ length: Math.min(5, shown.length) }, (_, i) => shown[(monday * 5 + i) % shown.length]!).map((p) => ({ slug: p.slug, title: p.title, price: fmt.format(p.price), detail: [p.year, p.size].filter(Boolean).join(" · ") || p.fabric, image: productImage(p)! }));
 
 
   const heroImg = (await getSiteImages()).pages;
@@ -53,6 +60,7 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
         {st.plus.tools.colours && <Link href="/shop/colours" className={heroBtnGhost}>{tct("title")} →</Link>}
       </PageHero>
       <FlashAuction locale={locale} className="mx-auto mb-6 max-w-[1440px] px-4 sm:px-6" />
+      {st.features.shopWindow !== false && <ShopWindow pieces={week} labels={{ title: tsw("title"), lead: tsw("lead"), open: tsw("open"), close: tsw("close") }} className="mx-auto mb-14 max-w-[1100px] px-4 sm:px-6" />}
       <PieceOfDay locale={locale} className="mx-auto mb-12 max-w-[1440px] px-4 sm:px-6" />
       <div id="pieces" className="scroll-mt-20" />
       <ShopBrowser

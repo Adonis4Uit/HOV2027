@@ -8,6 +8,8 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { ArcanumCard } from "@/components/matrix/ArcanumCard";
 import { CardSheet } from "@/components/matrix/ArcanaRibbon";
 import { useOracle } from "@/components/matrix/OracleProvider";
+import { useFeature } from "@/components/ui/SiteUi";
+import { OracleLantern } from "./OracleLantern";
 import { cn } from "@/lib/cn";
 import { ARCANA, pickLang } from "@/lib/tarot";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
@@ -21,6 +23,7 @@ export function YesNo({ cover }: { cover?: string }) {
   const t = useTranslations("YesNo");
   const { arcanum } = useOracle();
   const lang = pickLang(useLocale());
+  const lantern = useFeature("oracleLantern");
   const [q, setQ] = useState("");
   const [draw, setDraw] = useState<{ n: number; rev: boolean; q: string } | null>(null);
   const [flip, setFlip] = useState(false);
@@ -48,10 +51,11 @@ export function YesNo({ cover }: { cover?: string }) {
     <div className="relative overflow-hidden rounded-3xl bg-[#0C0B0D] text-[#EDE6DA]">
       {cover && <Image src={cover} alt="" fill sizes="100vw" className="object-cover opacity-30" />}
       <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#0C0B0D] via-[#0C0B0D]/85 to-[#0C0B0D]/50" />
+      {lantern && <OracleLantern lit={!!draw || q.trim().length > 0} smoke={!!draw && flip} key={draw ? `s${hist[0]?.at}` : "l"} className="absolute top-0 right-5 z-10 w-16 sm:w-20 lg:right-[min(300px,26%)] lg:w-24" />}
       <div className="relative grid items-center gap-10 p-7 md:p-12 lg:grid-cols-[1fr_auto]">
         <div>
           <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("kicker")}</p>
-          <h2 className="mt-3 font-display text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[0.95]">{t("title")}</h2>
+          <h2 className="mt-3 pr-20 font-display text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[0.95]">{t("title")}</h2>
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#EDE6DA]/75">{t("lead")}</p>
           <form onSubmit={(e) => { e.preventDefault(); go(); }} className="mt-8 flex max-w-lg flex-col gap-3 sm:flex-row">
             <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={140} placeholder={t("ph")} className="h-12 flex-1 border-b border-[#EDE6DA]/40 bg-transparent text-[15px] placeholder:text-[#EDE6DA]/40 focus:border-[#C9A46A] focus:outline-none" />
@@ -59,7 +63,7 @@ export function YesNo({ cover }: { cover?: string }) {
           </form>
           {draw && flip && a && (
             <div className="mt-8 max-w-lg animate-[hov-fade-in_.5s_both]">
-              <p className="font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-none text-[#C9A46A]">{t(`a.${ans}` as "a.yes")}</p>
+              <p key={hist[0]?.at} className={cn("font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-none text-[#C9A46A]", lantern && "hov-smoke")}>{t(`a.${ans}` as "a.yes")}</p>
               {draw.q && <p className="mt-2 text-sm text-[#EDE6DA]/60 italic">“{draw.q}”</p>}
               <p className="mt-4 text-[15px] leading-relaxed"><strong className="font-normal text-[#C9A46A]">{a.mark ?? a.numeral} · {a.title[lang]}{draw.rev ? ` · ${t("reversed")}` : ""}</strong> — {draw.rev ? a.shadow[lang] : a.style[lang]}</p>
             </div>

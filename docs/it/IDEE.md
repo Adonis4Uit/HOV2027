@@ -111,17 +111,17 @@ Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per 
 28. **Abito che cambia con il segno**: un abito 3D sul manichino che cambia taglio e colore quando giri la ruota dello zodiaco.
 29. **Pioggia di stelle** al compleanno: quando entri nel giorno del tuo compleanno, stelle cadenti 3D che formano il tuo nome.
 30. **Sala degli specchi della coppia**: due figure 3D con i colori delle due Veneri; si avvicinano tanto quanto è alta l'affinità.
-31. **Atlante delle Veneri**: un globo terrestre 3D con le città dove in questo momento Venere è all'orizzonte (geografia astrale).
-32. **Il calendario dell'anno come anello**: i 12 mesi su un anello 3D con i transiti di Venere segnati come perle.
-33. **Lanterna dell'oracolo**: una lanterna 3D che si accende quando fai la domanda all'oracolo; la risposta si forma nel fumo.
-34. **Vetrina del negozio 3D**: i pezzi della settimana in una vetrina con luci che si spostano; tocchi e il capo si apre in scheda.
-35. **Cartolina animata 3D**: la cartolina di compleanno con strati che si muovono in profondità quando inclini il telefono (giroscopio).
-36. **Effetto parallasse col giroscopio** su banner e copertine dell'app: inclinando il telefono le stelle e i livelli si muovono.
-37. **Spirale del tempo**: la storia della moda vintage su una spirale 3D che si percorre scorrendo (Journal).
-38. **Pianeti come perle di una collana**: i pianeti del tuo tema infilati in una collana 3D, nell'ordine dei segni; ogni perla con il suo colore.
-39. **Arazzo dei segni**: un arazzo 3D che si srotola e mostra la storia del tuo segno di Venere (pagina di ogni Venere).
-40. **Teatrino del report**: quando il report è pronto, un sipario 3D si apre e appare la copertina.
-41. **Diario 3D**: gli appunti dell'app come un diario di pelle che si apre, con pagine che si sfogliano davvero.
+31. **Atlante delle Veneri**: un globo terrestre 3D con le città dove in questo momento Venere è all'orizzonte (geografia astrale). ✅ **Fatta (21/12, sessione 38).**
+32. **Il calendario dell'anno come anello**: i 12 mesi su un anello 3D con i transiti di Venere segnati come perle. ✅ **Fatta (21/12, sessione 38).**
+33. **Lanterna dell'oracolo**: una lanterna 3D che si accende quando fai la domanda all'oracolo; la risposta si forma nel fumo. ✅ **Fatta (21/12, sessione 38).**
+34. **Vetrina del negozio 3D**: i pezzi della settimana in una vetrina con luci che si spostano; tocchi e il capo si apre in scheda. ✅ **Fatta (21/12, sessione 38).**
+35. **Cartolina animata 3D**: la cartolina di compleanno con strati che si muovono in profondità quando inclini il telefono (giroscopio). ✅ **Fatta (21/12, sessione 38).**
+36. **Effetto parallasse col giroscopio** su banner e copertine dell'app: inclinando il telefono le stelle e i livelli si muovono. ✅ **Fatta (21/12, sessione 38).**
+37. **Spirale del tempo**: la storia della moda vintage su una spirale 3D che si percorre scorrendo (Journal). ✅ **Fatta (21/12, sessione 38).**
+38. **Pianeti come perle di una collana**: i pianeti del tuo tema infilati in una collana 3D, nell'ordine dei segni; ogni perla con il suo colore. ✅ **Fatta (21/12, sessione 38).**
+39. **Arazzo dei segni**: un arazzo 3D che si srotola e mostra la storia del tuo segno di Venere (pagina di ogni Venere). ✅ **Fatta (21/12, sessione 38).**
+40. **Teatrino del report**: quando il report è pronto, un sipario 3D si apre e appare la copertina. ✅ **Fatta (21/12, sessione 38).**
+41. **Diario 3D**: gli appunti dell'app come un diario di pelle che si apre, con pagine che si sfogliano davvero. ✅ **Fatta (21/12, sessione 38).**
 42. **Badge 3D**: i badge dell'app come medaglie d'oro che girano e brillano quando le sblocchi.
 43. **La tua aura**: una nebbia 3D di colori del tuo segno intorno all'avatar del profilo, che respira.
 44. **Mappa delle stagioni**: l'orbita della Terra 3D con i solstizi e gli equinozi e i segni che cambiano lungo l'anno.

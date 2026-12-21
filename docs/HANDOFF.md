@@ -2477,3 +2477,13 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   - PENDING, waiting for the owner's OK in Supabase: `supabase/sql/2026-12-21_admin_test_money_nav_titles.sql` (the
     apply_migration question timed out at 22:5x; do not run it another way). Until then: test money card shows «works after
     the update», «Only for me» menu cannot be saved, `titles` empty. The rest works.
+- 22/12 00:0x done: 3D ideas 31, 32, 33, 34, 37, 38, 39, 41 (so 31–41 are all done). Each has a switch (features.ts) and a
+  novelty. Texts in messages: VenusAtlas, VenusYear, PlanetNecklace, SignTapestry (12 myths), ShopWindow, TimeSpiral (10
+  steps), DiaryBook.
+  - 31 `sky/VenusAtlas.tsx` (three.js, `astro.subPoint()` new in packages/astro, `lib/atlas-cities.ts` 70 cities) → /astrology#atlas.
+  - 32 `sky/VenusYear.tsx` + `lib/venus-year.ts` → /astrology/calendar. 33 `tarot/OracleLantern.tsx` in `YesNo`.
+  - 34 `shop/ShopWindow.tsx` → /shop (5 pieces, new ones every Monday). 37 `journal/TimeSpiral.tsx` → /journal.
+  - 38 `sky/PlanetNecklace.tsx` → /account/profile. 39 `venus/SignTapestry.tsx` → /venus/<sign>. 41 `hovapp/extras/DiaryBook.tsx`.
+  - Checked with Playwright at 390 and 1280 px; necklace and diary only with sample data (they need a login).
+  - In a preserve-3d scene, things behind z=0 are not tappable unless the container has pointer-events none.
+- NEXT: the pending SQL (owner's OK), then `titles` in DecksManager; improve the older 3D pieces; idea 21.

@@ -70,3 +70,15 @@ export function isRetrograde(body: Body, date: Date): boolean {
   const d = ((b - a + 540) % 360) - 180;
   return d < 0;
 }
+
+/**
+ * Where a body stands over the Earth: the place that has it overhead (sub-point, degrees, east positive) and its
+ * declination. From here one gets every horizon: at latitude φ it rises and sets where cos H = −tan φ · tan δ.
+ */
+export function subPoint(body: Body, date: Date): { lat: number; lon: number } {
+  const time = A.MakeTime(date);
+  const eqd = A.RotateVector(A.Rotation_EQJ_EQD(time), A.GeoVector(A.Body[body], time, true));
+  const s = A.SphereFromVector(eqd);
+  const lon = norm360(s.lon - A.SiderealTime(time) * 15);
+  return { lat: s.lat, lon: lon > 180 ? lon - 360 : lon };
+}

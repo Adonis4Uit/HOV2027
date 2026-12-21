@@ -1,3 +1,4 @@
+import { VenusAtlas } from "@/components/sky/VenusAtlas";
 import { LabStrip } from "@/components/lab/LabStrip";
 import { PlanetaryHour } from "@/components/astrology/PlanetaryHour";
 import { HubTiles } from "@/components/ui/HubTiles";
@@ -7,7 +8,7 @@ import { OracleNav } from "@/components/oracle/OracleNav";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale, getMessages } from "next-intl/server";
 import { Icon, ZODIAC_ICONS, type IconName } from "@/components/icons/Icon";
 import { SIGNS } from "@hov/astro/zodiac";
 import { CosmicBackdrop } from "@/components/ui/CosmicBackdrop";
@@ -53,6 +54,7 @@ const TOOLS: { key: SectionKey; href: string; icon: IconName }[] = [
 export default async function AstrologyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const atlas = ((await getMessages()) as unknown as Record<string, unknown>).VenusAtlas;
   const settings = await getSettings();
   if (!settings.sections.astrology) notFound();
   const t = await getTranslations("Astrology");
@@ -266,6 +268,11 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       </section>
 
       {/* ——— Eclipses ——— */}
+      {settings.features.venusAtlas !== false && (
+        <section id="atlas" className="mx-auto max-w-[1440px] scroll-mt-24 px-4 pt-20 sm:px-6 md:pt-28">
+          <VenusAtlas locale={locale} labels={atlas as never} />
+        </section>
+      )}
       <section id="eclipses" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
         <EclipseCalendar list={nextEclipses(8)} signs={signs} />
       </section>

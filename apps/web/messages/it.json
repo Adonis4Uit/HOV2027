@@ -8970,5 +8970,161 @@
     "close": "Chiudi l'armadio",
     "turn": "Gira il capo",
     "view": "Vedi"
+  },
+  "VenusAtlas": {
+    "title": "Atlante delle Veneri",
+    "lead": "La Terra in questo momento, con la linea dei luoghi dove Venere sta sorgendo e quella dove sta tramontando. Il punto luminoso ce l'ha esattamente sopra la testa.",
+    "rising": "Venere sorge",
+    "setting": "Venere tramonta",
+    "overhead": "Venere più in alto nel cielo",
+    "none": "Adesso è sotto l'orizzonte",
+    "now": "Adesso",
+    "hours": "Sposta le ore, da 12 ore fa a tra 12 ore",
+    "hint": "Girala con un dito, tocca una città",
+    "high": "sopra l'orizzonte",
+    "credit": "Mappa: Solar System Scope, CC BY 4.0"
+  },
+  "VenusYear": {
+    "title": "L'anno di Venere",
+    "lead": "Dodici mesi su un anello. Ogni perla è il giorno in cui Venere entra in un nuovo segno; le perle rosa sono i giorni in cui cambia direzione.",
+    "prev": "Perla precedente",
+    "next": "Perla successiva",
+    "today": "oggi",
+    "hint": "Trascina l'anello",
+    "enters": "Venere in {sign}",
+    "rx": "Venere diventa retrograda",
+    "direct": "Venere torna diretta",
+    "kSign": "Un nuovo segno: cambia lo stile in cui ci sentiamo meglio.",
+    "kRx": "Retrogrado: un buon momento per tornare ai capi che hai già.",
+    "kDirect": "Il retrogrado è finito: di nuovo un buon momento per capi nuovi."
+  },
+  "PlanetNecklace": {
+    "title": "La collana dei tuoi pianeti",
+    "lead": "I pianeti del tuo tema natale infilati nell'ordine dei segni, dall'Ariete ai Pesci.",
+    "hint": "Tira la collana o inclina il telefono. Tocca una perla.",
+    "at": "{planet} in {sign}",
+    "roles": {
+      "sun": "Chi sei quando entri in una stanza.",
+      "moon": "Cosa indossi quando nessuno guarda: comodità e ricordi.",
+      "venus": "Il tuo gusto: colori, tessuti e ciò di cui ti innamori.",
+      "mercury": "I dettagli, le stampe e gli accessori con cui parli.",
+      "mars": "Taglio, energia e coraggio.",
+      "ascendant": "La prima impressione che fai."
+    }
+  },
+  "SignTapestry": {
+    "kicker": "L'arazzo della tua Venere",
+    "roll": "Arrotola l'arazzo",
+    "unroll": "Srotola l'arazzo",
+    "fabrics": "Tessuti",
+    "silhouettes": "Linee",
+    "stone": "Pietra e metallo",
+    "story": {
+      "aries": "L'ariete dal vello d'oro portò Frisso sul dorso attraverso il mare. Il suo vello divenne il tessuto più prezioso del mito: gli eroi salparono per averlo.",
+      "taurus": "Zeus prese la forma di un toro bianco, ed Europa gli ornò le corna di fiori prima di salirgli in groppa. È il segno del tatto, dei giardini e delle cose che non si cedono.",
+      "gemini": "Castore e Polluce non vollero separarsi nemmeno dopo la morte: Zeus lasciò che dividessero un'unica immortalità. Per questo i Gemelli amano i capi a due facce.",
+      "cancer": "Un piccolo granchio affrontò Eracle accanto all'Idra. Perse, ma Era lo mise tra le stelle per la sua fedeltà. Sotto il guscio c'è ciò che è più delicato.",
+      "leo": "Nessun'arma trapassava la pelle del leone di Nemea. Eracle poi la portò sulle spalle: il primo mantello che raccontava da solo chi stava arrivando.",
+      "virgo": "Astrea, dea della giustizia, fu l'ultima degli immortali a lasciare la terra e divenne la Vergine con la spiga in mano. Ci ha lasciato l'amore per le cose fatte bene.",
+      "libra": "È l'unico segno che non è un essere vivente: la bilancia di Astrea, dea della giustizia. Misura, pesa e aspetta il punto in cui tutto è in equilibrio.",
+      "scorpio": "Orione si vantava di battere ogni animale, e perse contro un solo scorpione. Da allora in cielo uno tramonta quando l'altro sorge: non si incontrano mai.",
+      "sagittarius": "Metà uomo e metà cavallo, con l'arco puntato lontano. Fu legato a Chirone, il saggio centauro maestro degli eroi. Si veste come se stesse per partire.",
+      "capricorn": "Fuggendo da Tifone, Pan si tuffò nel fiume e divenne per metà pesce. Una capra che sale in vetta e conosce il profondo: abiti per tutta la vita.",
+      "aquarius": "Ganimede, il più bello dei mortali, divenne coppiere degli dei. Versa acqua per tutti e indossa quello che gli altri non hanno ancora visto.",
+      "pisces": "È la storia di Venere stessa: fuggendo da Tifone, Afrodite ed Eros si trasformarono in due pesci e si legarono con un nastro per non perdersi."
+    }
+  },
+  "ShopWindow": {
+    "title": "La vetrina della settimana",
+    "lead": "Cinque capi che cambiano ogni lunedì. Toccane uno e viene avanti.",
+    "open": "Vedi il capo",
+    "close": "Rimettilo a posto"
+  },
+  "TimeSpiral": {
+    "title": "La spirale del tempo",
+    "lead": "Un secolo di moda su una scala a chiocciola. Scorri per salire.",
+    "look": "Cerca:",
+    "skip": "Salta la spirale",
+    "steps": [
+      {
+        "decade": "anni 20",
+        "colour": "#E3C98F",
+        "title": "Abiti che ballano",
+        "text": "La vita scende sui fianchi, l'orlo sale e le perline si muovono a ogni passo. Nel 1926 «Vogue» mostra il tubino nero di Chanel.",
+        "look": "perline cucite a mano; pesano, quindi conserva l'abito in piano."
+      },
+      {
+        "decade": "anni 30",
+        "colour": "#B7C9E2",
+        "title": "Lo sbieco",
+        "text": "Madeleine Vionnet taglia la stoffa in diagonale: la seta smette di stare rigida e scorre sul corpo. La sera, raso e schiene nude.",
+        "look": "cuciture in diagonale e raso che cade a posto senza chiusure."
+      },
+      {
+        "decade": "anni 40",
+        "colour": "#C4574A",
+        "title": "Dalle tessere al New Look",
+        "text": "La guerra raziona i tessuti: giacche corte, spalle forti, niente sprechi. Nel febbraio 1947 Dior risponde con metri di gonna.",
+        "look": "lana robusta e doppie cuciture: questi capi dovevano durare anni."
+      },
+      {
+        "decade": "anni 50",
+        "colour": "#E8B4C8",
+        "title": "La vita al centro",
+        "text": "Gonna ampia o a matita, sempre con la vita segnata. Nel 1955 Chanel lancia la borsa trapuntata con la catena.",
+        "look": "la sottogonna e la cerniera di metallo sul fianco."
+      },
+      {
+        "decade": "anni 60",
+        "colour": "#F2A03D",
+        "title": "Più corto!",
+        "text": "Mary Quant e le strade di Londra accorciano la gonna. Nel 1966 Yves Saint Laurent dà lo smoking alle donne.",
+        "look": "linee ad A, bottoni grandi e nylon accanto alla lana."
+      },
+      {
+        "decade": "anni 70",
+        "colour": "#C98A4B",
+        "title": "Libertà di muoversi",
+        "text": "Zampe, camoscio, stampe dai viaggi. Nel 1974 Diane von Furstenberg presenta l'abito a portafoglio: un nodo ed è fatta.",
+        "look": "camoscio senza zone consumate e jersey che torna ancora in forma."
+      },
+      {
+        "decade": "anni 80",
+        "colour": "#D13F7F",
+        "title": "Le spalle entrano per prime",
+        "text": "La giacca con le spalline va in ufficio e la sera la maglia di Alaïa avvolge il corpo. Colore, bottoni d'oro, contrasto.",
+        "look": "spalline che si tolgono o si cambiano, e bottoni al completo."
+      },
+      {
+        "decade": "anni 90",
+        "colour": "#9FB4C7",
+        "title": "Meno",
+        "text": "Un abito come una sottoveste, una giacca semplice, quasi niente gioielli. Accanto il grunge: flanella e jeans di seconda mano.",
+        "look": "seta senza fili tirati e spalline con i regolatori originali."
+      },
+      {
+        "decade": "anni 00",
+        "colour": "#7FC4C9",
+        "title": "Logo, jeans e internet",
+        "text": "Vita bassa, borse piccole, monogrammi. L'usato si sposta online: nel 2009 a Parigi nasce Vestiaire Collective.",
+        "look": "numeri di serie ed etichette: è qui che i falsi sono più comuni."
+      },
+      {
+        "decade": "♀",
+        "colour": "#C6A15B",
+        "title": "Oggi",
+        "text": "Un capo di seconda mano non è più un ripiego, è una scelta: ce n'è uno solo, ha una storia e aspetta la prossima persona.",
+        "look": "quello che sta bene alla tua Venere. Il resto lascialo a qualcun altro."
+      }
+    ]
+  },
+  "DiaryBook": {
+    "title": "Il mio diario",
+    "open": "Aprilo",
+    "close": "Chiudi",
+    "prev": "Pagina precedente",
+    "next": "Pagina successiva",
+    "empty": "Nessun appunto quel giorno.",
+    "page": "{a} di {b}"
   }
 }
