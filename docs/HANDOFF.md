@@ -2391,3 +2391,10 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   planets: NEXT SESSION = make the planets far more realistic (real texture maps would be best: ask the owner about using
   NASA public-domain maps or Higgsfield-made equirectangular maps), improve all the 3D pieces, then 3D idea 3 (ascendant).
 - Session 37 ends at the owner's 95%.
+
+## Session 38 (2026-12-21 19:48 →) — realignment from session 37, then RIPRESA point 5.0
+- 19:48 owner (this account again): pasted the session-37 closing message; «riallineati perfettamente e ripartiamo da dove
+  eravamo». Repo pulled to 7a1b90e (29 commits after c24c7fc). Rules in CLAUDE.md unchanged (1–17). Order (RIPRESA 5):
+  0. realistic 3D planets (PlanetGlobe.tsx) with real maps — ask the owner first (NASA public domain or Higgsfield);
+  then improve all the 3D pieces of 21/12; a. ask how the 21/12 afternoon/evening fixes went; b. 3D idea 3 (ascendant in
+  the birth sky); c. idea 21 (24 icons); d. ask about ideas 31–120, A/B/C, 3D 11–50.
