@@ -81,10 +81,10 @@ const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w
 /** «provider:model» from what a catalogue gives (some services already put their name in front). */
 const withProv = (prov: string, m: string) => fixModel(m.startsWith(`${prov}:`) ? m : m.includes(":") && AI_PROVIDERS.some((p) => m.startsWith(`${p.k}:`)) ? m : `${prov}:${m}`);
 
-type Stat = { m: string; n: number; ok: number; ms: number; last: string };
+export type Stat = { m: string; n: number; ok: number; ms: number; last: string };
 let statsCache: { at: number; list: Stat[] } | null = null;
 /** How the text models went in the last 30 days (reports, deep readings, assistant): from `vision_calls`. */
-async function modelStats(): Promise<Stat[]> {
+export async function modelStats(): Promise<Stat[]> {
   if (statsCache && Date.now() - statsCache.at < 120_000) return statsCache.list;
   const since = new Date(Date.now() - 30 * 86400_000).toISOString();
   const { data } = await supabaseBrowser().from("vision_calls").select("model, ok, ms, at").or("kind.like.gen:%,kind.like.deep:%,kind.like.chat%,kind.like.assist%").gte("at", since).order("at", { ascending: false }).limit(3000);

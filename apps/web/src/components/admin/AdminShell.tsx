@@ -16,6 +16,7 @@ import { ToastProvider } from "./Toaster";
 import type { NoticeConfig } from "@/lib/notices";
 
 const ICONS: Record<string, IconName> = {
+  aieasy: "star",
   categories: "filter",
   site: "globe",
   menus: "menu",

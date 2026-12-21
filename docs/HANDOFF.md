@@ -2216,3 +2216,15 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   super admin, edit, delete, on/off, source per provider saved in `site_settings.ai.keysrc`, reset = both);
   `AiSettings.keysrc` + `KeySource` in `lib/ai-settings.ts`. Functions deployed on the new commit (hov-gen, hov-ai,
   hov-deep). hov-vision is still the old full-file deploy v12: it does not read pasted keys yet.
+- 14:2x (R5 answered): Gemini 403 = «Your billing account has a payment or verification issue» (Google AI Studio
+  billing). Owner to-do: fix it at https://aistudio.google.com/billing (or remove billing to stay free). Told him.
+- 14:4x done (R17 + R12 + R10): new admin section **AI made simple** (`aieasy`, before AI Venus Mini in `ACCESS`,
+  names in `admin-i18n.ts`, icon in AdminShell), page `app/[locale]/admin/aieasy/page.tsx` (`?tab=` home | reports | keys
+  | terminal | help, `?o=<order>` opens that terminal), component `components/admin/AiEasy.tsx`: Home stats (AI on, reports
+  on, services ready via `aiProviders()`, live jobs, errors 24 h); Reports = per product Automatic / Optimized /
+  My models / Mine + optimized, written to `ai_gen.products[k].policy.models` + marker `ai_gen.simple[k]`
+  (`GenSettings.simple`), with success % per model from `modelStats()` (now exported from GenPolicyEditor);
+  Keys = services with dots + `AiKeysCard`; Terminal = LIVE (gen_orders paid/generating/retry every 4 s, toast + browser
+  Notification on a new job, tap = `OrderDetail`) and ARCHIVE (gen_events + vision_calls, search, errors only); Help
+  explains every mode (the «Optimized» explanation asked in R10). Not seen in a browser (admin needs login): ask the owner.
+  Next: the same live jobs for deep readings and vision scans (only report orders are live now).

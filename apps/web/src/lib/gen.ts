@@ -78,7 +78,7 @@ export function normalizeLook(v: unknown): GenLook {
   };
 }
 
-export type GenSettings = { look: GenLook; on: boolean; showReviews: boolean; launch: boolean; products: Record<string, GenProduct>; /** The house writing rules (Admin › AI › Generators › Rules). */ policy: Partial<GenPolicy>; /** Retries, alerts, refunds (Admin › AI › Generators › Problems). */ recovery?: Record<string, unknown> };
+export type GenSettings = { look: GenLook; on: boolean; showReviews: boolean; launch: boolean; products: Record<string, GenProduct>; /** The house writing rules (Admin › AI › Generators › Rules). */ policy: Partial<GenPolicy>; /** Retries, alerts, refunds (Admin › AI › Generators › Problems). */ recovery?: Record<string, unknown>; /** «AI made simple»: how each report picks its models (auto | opt | custom | mix); the models themselves are in products[k].policy.models. */ simple?: Record<string, "auto" | "opt" | "custom" | "mix"> };
 
 export const GEN_DEFAULT = { ...(DEF as unknown as GenSettings), look: LOOK_DEFAULT } as GenSettings;
 export const GEN_KEYS = Object.keys(GEN_DEFAULT.products);
@@ -90,7 +90,7 @@ export function normalizeGen(v: unknown): GenSettings {
   const products: Record<string, GenProduct> = {};
   for (const [k, d] of Object.entries(GEN_DEFAULT.products)) products[k] = { ...d, ...(saved[k] ?? {}) } as GenProduct;
   for (const [k, p] of Object.entries(saved)) if (!products[k] && p && typeof p === "object") products[k] = { ...GEN_DEFAULT.products.first_letter!, ...p, calc: (p.calc ?? "none") as GenCalc } as GenProduct;
-  return { look: normalizeLook(s.look), on: s.on !== false, showReviews: s.showReviews !== false, launch: s.launch === true, products, policy: s.policy && typeof s.policy === "object" ? s.policy : {}, ...(s.recovery && typeof s.recovery === "object" ? { recovery: s.recovery } : {}) };
+  return { look: normalizeLook(s.look), on: s.on !== false, showReviews: s.showReviews !== false, launch: s.launch === true, products, policy: s.policy && typeof s.policy === "object" ? s.policy : {}, ...(s.recovery && typeof s.recovery === "object" ? { recovery: s.recovery } : {}), ...(s.simple && typeof s.simple === "object" ? { simple: Object.fromEntries(Object.entries(s.simple).filter(([, v]) => ["auto", "opt", "custom", "mix"].includes(String(v)))) as GenSettings["simple"] } : {}) };
 }
 
 export const genList = (g: GenSettings, place: "site" | "app") =>
