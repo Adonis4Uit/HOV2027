@@ -45,6 +45,8 @@ Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa i
   ogni casa** · 27 **glossario illustrato e interattivo** (pagine «strafighe» e complete) · 29 widget «cielo di oggi» per le
   Lettere · 30 podcast / voce del mese con una **sezione admin** che lo accende o lo spegne del tutto.
 - Fatte (20/12 sera): 1 Completa il look · 5 pezzo del giorno (Venus Lab, spento di default) · 6 filtro «firmati» · 8 confronto di due capi (/shop/compare) · 12 consegna rapida (editor prodotto) · 14 guida taglie nell'account · 19 ora planetaria · 20 calendario dei giorni migliori (/astrology/calendar) · 24 ruota delle stagioni · 16 cielo dal vivo in 3D a tutto schermo · 17 cielo di nascita in 3D (Account › Profilo) · 25 pagine dei pianeti · 26 pagine delle case · 27 glossario.
+- Fatte anche (21/12 notte): 2 colori da una foto (/shop/colours) · 3 asta lampo (scorciatoia 24 h + banner in home e shop) · 7 storia della maison (Wikipedia) e **Venus Plus** · 9 avviso nel carrello · 13 recensioni con foto (spente di default) · 18 i tuoi transiti nell'account · 29 immagine «cielo di oggi» per le Lettere · 30 sezione Podcast e voce (spenta di default).
+- Restano: 10 capsula del segno e 15 buono regalo (toccano la cassa), 21 biografie di icone della moda, 23 capsula del compleanno più ricca.
 - Scartate: 4, 11, 22, 28.
 
 ## Da approvare — le 120 del 20/12, numeri 31-120 (Adonis le sta guardando)

@@ -1926,7 +1926,28 @@ background, log in `~/tsccheck/tscNN.log`); push to `main` only after `exit: 0`.
   best days calendar (`lib/best-days.ts`, `/astrology/calendar`), seasons wheel (`components/astrology/SeasonWheel.tsx`),
   **3D sky full screen** (`components/sky/SkyStage.tsx`: live on /astrology, birth sky in Account › Profile).
 
+### Done on 21/12 night (01:20 →)
+- **Venus Plus** admin section `/admin/plus` (`lib/venus-plus.ts`, `components/admin/VenusPlusManager.tsx`, setting
+  `venus_plus` → `settings.plus`): on/off for planets, houses, glossary, calendar, hour, seasons, sky3d, compare, signed,
+  sizeGuide, story, flash, reviewPhotos (off by default), colours. Pages give 404 and links hide when off.
+- **Story of the house** on the piece page (`lib/house-story.ts`, `components/plus/HouseStory.tsx`): Wikipedia REST
+  summary fetched on the server (week cache), page language then fallbacks, fashion-word check, manual maker → title
+  map ("-" = never), CC BY-SA credit, no image (no third-party request from the browser).
+- **Today's sky picture** `/api/sky/card?l=` (next/og 1200×630) + copy-ready HTML in Admin › E-mails › Newsletter
+  (`components/admin/SkyWidget.tsx`).
+- **Your transits** on the account overview (`lib/my-transits.ts`: aspects of Sun…Saturn to the natal Venus and Sun,
+  45 days, ~70 ms).
+- **Podcast & voice** section: `/admin/podcast` (`components/admin/PodcastManager.tsx`), public `/podcast`, setting
+  `podcast` (off by default; episodes with audio upload to `podcast/…`).
+- **Flash auction**: «24 h from now» shortcut in Admin › Extras › Auctions; banner `components/shop/FlashAuction.tsx`
+  on the home (after the hero) and on /shop.
+- **Bag warning** `BagPulse` (other people looking / held by someone else).
+- **Review photos**: `reviews.photo`, storage policies `media/reviews/<uid>/`, form + list + Admin › Salon.
+- **Colours from a photo** `/shop/colours` (`components/shop/ColourTry.tsx`, photo stays in the browser).
+
 ### Next
+- Still open from 1-30: 10 sign capsule bundle and 15 gift voucher (they touch the checkout / payments), 21 fashion
+  icons bios (needs research with sources), 23 richer birthday capsule.
 - Approved 1-30 of the 120 ideas (docs/it/IDEE.md): Venus Plus admin section (tools + sources for «story of the piece»),
   live sky full screen, 3D birth sky, compare two pieces, piece of the day, flash auction, signed-only filter, fast
   delivery label, size guide in the account, gift voucher, planetary hour, best days calendar, podcast/voice section…
