@@ -105,7 +105,7 @@ export function DiscountsManager({ rows, referral, savedLabel, errorLabel, canSe
         <GiftForm t={t} loc={loc} pending={pending} onCreate={(v) => start(async () => {
           const r = await createGift(v);
           if (r.ok && r.code) { toast(`${savedLabel} · ${r.code}`); window.open(`/${loc}/gift/${r.code}`, "_blank"); router.refresh(); }
-          else toast(t.errors[r.error as keyof typeof t.errors] ?? `${errorLabel} (${r.error})`, "error");
+          else { const e = "error" in r ? String(r.error) : ""; toast(t.errors[e as keyof typeof t.errors] ?? `${errorLabel} (${e})`, "error"); }
         })} />
         {canSettings && (
           <Card title={t.ref}>
@@ -178,7 +178,7 @@ function GiftForm({ t, loc, pending, onCreate }: { t: (typeof L)["en"]; loc: str
   const empty: GiftInput = { value: 200, from: "", to: "", sign: "", message: "", ends_at: null, note: "" };
   const [v, setV] = useState<GiftInput>(empty);
   const set = <K extends keyof GiftInput>(k: K, x: GiftInput[K]) => setV((s) => ({ ...s, [k]: x }));
-  const names = SIGN_NAMES[loc] ?? SIGN_NAMES.en;
+  const names = SIGN_NAMES[loc] ?? SIGN_NAMES.en ?? [];
   return (
     <Card title={t.giftTitle}>
       <p className="mb-4 text-xs leading-relaxed text-black/50 dark:text-white/50">{t.giftLead}</p>

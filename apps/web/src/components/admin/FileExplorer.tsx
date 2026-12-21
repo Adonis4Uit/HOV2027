@@ -43,6 +43,7 @@ const T = {
   save: { pl: "Zapisz", en: "Save", it: "Salva" }, saved: { pl: "Zapisano", en: "Saved", it: "Salvato" }, readOnly: { pl: "Tylko odczyt: kod zmienia się przez GitHub.", en: "Read only: the code changes through GitHub.", it: "Sola lettura: il codice si cambia da GitHub." },
   close: { pl: "Zamknij", en: "Close", it: "Chiudi" }, unsaved: { pl: "Niezapisane zmiany. Zamknąć?", en: "Unsaved changes. Close?", it: "Modifiche non salvate. Chiudere?" },
   noPreview: { pl: "Brak podglądu dla tego typu pliku.", en: "No preview for this kind of file.", it: "Nessuna anteprima per questo tipo di file." }, download: { pl: "Pobierz", en: "Download", it: "Scarica" },
+  refresh: { pl: "Odśwież", en: "Refresh", it: "Aggiorna" }, copyPath: { pl: "Kopiuj ścieżkę", en: "Copy path", it: "Copia percorso" },
   settings: { pl: "Ustawienia", en: "Settings", it: "Impostazioni" }, startHere: { pl: "Zaczynaj w tym folderze", en: "Start in this folder", it: "Parti da questa cartella" }, start: { pl: "Folder startowy", en: "Start folder", it: "Cartella di partenza" },
   remember: { pl: "Pamiętaj ostatni widok (źródło, folder, siatka/lista, sortowanie)", en: "Remember the last view (source, folder, grid/list, sort)", it: "Ricorda l’ultima vista (sorgente, cartella, griglia/lista, ordinamento)" },
   reset: { pl: "Przywróć domyślne", en: "Back to default", it: "Torna al predefinito" },
@@ -213,7 +214,7 @@ export function FileExplorer() {
         <a href={`/${loc}/admin/files`} className="text-[10px] tracking-[0.24em] text-[#C6A15B] uppercase">← {T.back[L]}</a>
         <h1 className="mr-2 font-display text-xl">{T.title[L]}</h1>
         <button type="button" onClick={() => setShowTree((s) => !s)} className={btn} aria-pressed={showTree}>☰ {T.tree[L]}</button>
-        <div className="hov-noscrollbar flex min-w-0 flex-1 gap-1 overflow-x-auto rounded-full border border-white/10 p-0.5">
+        <div className="hov-noscrollbar order-last flex w-full min-w-0 basis-full touch-pan-x gap-1 overflow-x-auto overscroll-x-contain rounded-full border border-white/10 p-0.5 lg:order-none lg:w-auto lg:flex-1 lg:basis-auto">
           {SOURCES.map((s) => <button key={s} type="button" onClick={() => go(s, "")} className={pill(v.source === s)}>{T.sources[s][L]}</button>)}
         </div>
         <button type="button" onClick={() => setShowSet((s) => !s)} className={btn} aria-expanded={showSet}>⚙ {T.settings[L]}</button>
@@ -237,6 +238,8 @@ export function FileExplorer() {
           <button type="button" onClick={() => go(v.source, "")} className="shrink-0 rounded px-1.5 py-1 hover:bg-white/10">{T.root[L]}</button>
           {crumbs.map((c, i) => <span key={i} className="flex shrink-0 items-center gap-1"><span className="text-white/30">/</span><button type="button" onClick={() => go(v.source, crumbs.slice(0, i + 1).join("/"))} className="rounded px-1.5 py-1 hover:bg-white/10">{c}</button></span>)}
         </nav>
+        <button type="button" disabled={busy} onClick={() => void load()} className={btn} title={T.refresh[L]}>⟳ <span className="hidden sm:inline">{T.refresh[L]}</span></button>
+        <button type="button" onClick={() => { void navigator.clipboard?.writeText(`${v.source}:/${v.dir}`); toast(T.copied[L], "ok"); }} className={btn} title={T.copyPath[L]}>⧉ <span className="hidden sm:inline">{T.copyPath[L]}</span></button>
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={T.search[L]} className="h-9 min-w-[140px] flex-1 rounded-full border border-white/15 bg-transparent px-3 text-[13px] focus:border-[#C6A15B] focus:outline-none" />
         <select value={v.kind} onChange={(e) => setV((x) => ({ ...x, kind: e.target.value as View["kind"] }))} className="h-9 rounded-full border border-white/15 bg-[#0C0B0D] px-3 text-[12px]">
           {(["all", "image", "video", "audio", "pdf", "text", "other"] as const).map((k) => <option key={k} value={k}>{T.kinds[k][L]}</option>)}
