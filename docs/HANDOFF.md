@@ -2256,3 +2256,11 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   friendship, career, moon_cycle, self_love, wardrobe_reset, family), `/api/natal` (full chart), field type `city`
   (CityField in ReportShop), calc `natal` — NOT YET pushed; the products must also be merged into site_settings ai_gen
   (gen_order reads the saved products) and hov-gen redeployed.
+  31. (14:51) Report header with picture (account/reports/[id]): the title over the picture is unreadable and the picture
+      is cut with a hard edge; make a real fade or new pictures made for each report.
+- 14:5x done: maintenance bar (`components/layout/MaintenanceGate.tsx` StaffBar): when hidden it is `invisible` with no
+  pointer events (an invisible box over the header blocked menu/bell/profile/bag); default shown only at the top of the
+  page, switch `maintBarSticky` keeps it while scrolling. Strip arrow hides 24 px before the end. Novelties added.
+  10 new reports need the owner to press Save in Admin › HOV reports (gen_order reads the SAVED products).
+- **Session 36 end (14:55).** Next session: read docs/it/RIPRESA.md point 5 (R31, R25, R30, R29, R28, R27, report icons,
+  3D ideas 1–10, planet 3D, icons idea 21). Last commit e2453bb.

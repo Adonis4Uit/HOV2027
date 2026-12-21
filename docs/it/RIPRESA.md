@@ -1,7 +1,7 @@
 # Messaggio per riprendere (da incollare in un nuovo account Claude)
 
-> Aggiornato alla fine di ogni sessione. Ultimo: sessione 35, 21/12/2026 ore 12:30.
-> Il sito online è alla versione del commit `4215c4e` (tutto pubblicato, niente in sospeso nel codice).
+> Aggiornato alla fine di ogni sessione. Ultimo: sessione 36, 21/12/2026 ore 14:55.
+> Il sito online è alla versione del commit `e2453bb` (tutto pubblicato, niente in sospeso nel codice).
 
 ```
 Ciao. Sono Adonis (Antonio Gagliardi, adonis.gagliardi@gmail.com), proprietario di House of Venus: negozio di abiti
@@ -36,7 +36,11 @@ sito e della dashboard esiste in polacco (predefinito), inglese e italiano.
   fa in parole semplici; se scade senza risposta, non rilanciarla finché non ti rispondo. SQL salvato in supabase/sql/.
 - Funzioni edge con codice nel repo (hov-gen, hov-ai, hov-deep, hov-mail…): si pubblicano come «stub» che importa il
   file da raw.githubusercontent.com/Adonis4Uit/HOV2027/<commit completo>/supabase/functions/<nome>/index.ts, dopo il push.
-  hov-gen ora è la v9, legata al commit c86c13c828d5976bbb7520341ffde21281ecc34b.
+  Oggi: hov-gen v13 (commit 7169b19c886e0a238447c6fbe245e318fd61d5ee), hov-ai v22 e hov-deep v7 (commit e0ee94c…).
+  hov-vision è ancora la vecchia pubblicazione a file interi (v12): non legge le chiavi incollate.
+- Prova locale possibile: `pnpm build` in apps/web, poi `node .next/standalone/apps/web/server.js` (PORT=3311) e
+  Playwright (`PW=$(npm root -g)/playwright node test.js`); la pagina «Torniamo presto» va tolta nel test. L'admin no (serve login).
+- Controllo funzioni: `npm i -g deno`, copia supabase/functions in /tmp con deno.json {"nodeModulesDir":"auto"}, `deno check`.
 - Mai nominare l'IA nelle funzioni per le clienti (si dice «Report di HOV»); le pagine legali invece sì.
 - Tutto deve essere modificabile dalla dashboard, con «torna al predefinito»; tema chiaro e scuro; campi numerici con NumInput.
 - Immagini e video Higgsfield: solo modelli economici (immagini nano_banana_2, video kling3_0 std 5 s senza audio);
@@ -46,29 +50,38 @@ sito e della dashboard esiste in polacco (predefinito), inglese e italiano.
 - Il browser non c'è nella sandbox: si controlla con il codice, i typecheck e anteprime fatte con Playwright su file
   locali; dillo quando una cosa non l'hai potuta provare dal vivo.
 
-4) A CHE PUNTO SIAMO (sessione 35, 21/12)
-Fatto e online: Admin › Novità (71 voci dal 19/12 con interruttori); capsula del segno nella cassa (spenta finché non
-la accendo in Venus Lab); buono regalo (Admin › Sconti, cartolina /gift/<codice>); scheda «Aspetto» dei report
-(intestazione con immagine, grafico, piccole immagini per tipo di report, «Spiegamelo semplice» con interruttore e
-modello, impaginazione PDF anche per singolo report); Info dettagliate di ogni report (prompt, risposta grezza,
-ragionamento, token); report in scrittura in diretta; errori dei modelli in Problemi; PDF dei report con il testo
-sempre intero e il banner in fondo; ruota dello zodiaco rifatta e tutto nella lingua del report; matrice 3D e cielo 3D
-veri (zoom con le dita, pianeti disegnati, ora giusta); passaporto da stampare completo nero; quadrato di Pitagora
-animato; colori da una foto con due pulsanti; scheda Account › La mia taglia; file manager più comodo sul telefono.
+4) A CHE PUNTO SIAMO (sessione 36, 21/12)
+Fatto e online oggi (dettagli in HANDOFF «Session 36»): regola 17 (documentare mentre si lavora); immagini piccole nei
+report anche nell'app; capsula del compleanno (/birthday#capsule); report più veloci (attesa «prima parola» 25 s, niente
+pausa tra scrittori, tempi in Report HOV › Problemi › Regole di recupero › Tempi, cliente «circa 3–10 minuti»); strisce
+dei tentativi e token nella scheda ordine, Info «Semplice/Tecnica»; Terminale → che apre l'ordine; errore vero di Gemini
+nel registro (=problema di fatturazione Google); passaporto Avanzato/Semplice con anteprima; Stampa report = PDF
+completo, impaginazione avanzata (titoli mai soli), segno di Venere nei dati; report di coppia con la forma dell'altra
+persona; ruote dei segni «Tocca ancora»; freccia «›» attaccata alle strisce (sparisce in fondo); zoom nella sfera
+armillare; cerca dell'admin (lente accanto alla campanella, strumenti con percorso e «i»); chiavi IA da Supabase o
+incollate (tabella ai_keys + Vault); sezione admin «IA semplice» con Terminale dal vivo e Archivio; «Esplora la casa»
+(riquadri) su Venere, segni, Astrologia, Oggi, Oroscopo, Pianeti, Numerologia, Matrice, Tarocchi + «Da qui puoi andare
+anche» nell'app; 10 report nuovi (tema natale completo con /api/natal e città, Domanda a Venere, Scelta, DNA stile,
+Amicizia, Lavoro, Luna, Ritorno a te, Reset guardaroba, Genitore e figlio); barra di manutenzione che non blocca più il
+menu (di serie solo in cima alla pagina). 50 idee 3D in IDEE.md: approvate 1-10.
 
-5) DA FARE ADESSO (in ordine)
-a. Chiedimi l'ok e poi: piccole immagini nel testo dei report anche nell'app HOV (oggi solo sul sito).
-b. Idea 23: capsula del compleanno più ricca. Idea 21: biografie delle icone di stile.
-c. Le mie note sulle idee 31-120 (in docs/it/IDEE.md, «Da approvare»): chiedimi se le ho guardate. Ci sono anche
-   3 proposte nuove del 21/12 (A, B, C).
-d. HOV APP standalone (l'APK con tutta l'interfaccia e sincronizzazione): progetto grande, da fare in una sessione sua.
-In pausa finché non lo chiedo: manichino / camerino / 3D dei capi, il giro delle ~20 novità, l'idea 21 vecchia.
-ADOStudio AI lo segue un altro account: non toccarlo.
+5) DA FARE ADESSO (in ordine) — tutto anche nell'HOV APP con la sua grafica
+a. R31: intestazione con immagine dei report (testo illeggibile, immagine tagliata male): sfumatura vera o immagini
+   nuove fatte apposta per ogni report (Higgsfield economico; chiedimi se servono tante).
+b. R25 Matrix normale: «Read my matrix» deve scorrere alla matrice generata. R30: il 3D (sfera armillare) non deve
+   bloccare lo scorrimento con il dito (touch-action pan-y + pinch con due dita). R29: riempire il riquadro nero
+   «Esplora in 3D» della pagina pianeta con informazioni. R28: link all'anteprima in Report HOV › Aspetto.
+c. R27 scanner (capi in Extra e selfie nel negozio): sopra fotocamera/trascina, sotto «scegli una foto» che apre la galleria.
+d. I report nuovi: dopo che premo Salva in Report HOV, controlla che si ordinino; icone nuove per i 10 report.
+e. R21/R23: idee 3D 1-10 + pianeta 3D per ogni pagina dei pianeti. Idea 21: 24 icone (2 per segno, date da verificare).
+f. Le mie note sulle idee 31-120 e A, B, C: chiedimi se le ho guardate.
+In pausa: HOV APP standalone, manichino/camerino. ADOStudio AI lo segue un altro account: non toccarlo.
 
 6) COSE CHE DEVO FARE IO (ricordamele)
 NIP / REGON e dati aziendali; copiare la cassaforte sul server (serve la mia password); chiavi NanoGPT, Stripe,
 Furgonetka; rendere privato il repository; provare le app native; controllare il video di Venere; tipo di
-pagamento di Gemini; accendere se voglio: capsula del segno, pezzo del giorno, podcast, foto nelle recensioni
+sistemare la fatturazione di Google AI Studio (Gemini dà 403 per un problema di pagamento/verifica); premere
+Salva in Report HOV per attivare i 10 report nuovi; guardare la sezione «IA semplice»; accendere se voglio: capsula del segno, pezzo del giorno, podcast, foto nelle recensioni
 (tutto anche da Admin › Novità); provare buono regalo, PDF di un report, stampa del passaporto, scheda Aspetto.
 
 7) DURANTE E A FINE SESSIONE (sempre, regole fisse 1, 15, 16, 17)

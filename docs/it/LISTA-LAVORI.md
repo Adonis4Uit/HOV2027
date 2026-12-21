@@ -34,6 +34,8 @@
 - R28. (14:44) Admin › Report HOV › Aspetto: link a una pagina di anteprima per vedere cosa si modifica.
 - R29. (14:44) Pagina del pianeta: riempire lo spazio nero sotto «Esplora in 3D» con informazioni sul pianeta.
 - R30. (14:44) Le viste 3D non devono bloccare lo scorrimento della pagina con il dito.
+- R31. (14:51) Intestazione con immagine dei report: il testo si mischia con lo sfondo e l'immagine è tagliata male; sfumatura vera o immagini nuove apposta per ogni report.
+- FATTE oggi: R2, R3, R4, R5 (=fatturazione Google), R6, R7, R8, R9, R10, R11, R12, R14, R17, R18, R20 (prima parte), R22, R24, R26, barra di manutenzione; R1/R13 in gran parte (10 report, manca Salva e icone); R16/R19 in parte.
 - R12. Nuova pagina «IA semplice» per scegliere i modelli dei report in modo facilissimo, sincronizzata con quella avanzata.
 
 ### Fermi per tua scelta (riprendo solo se me lo chiedi)
