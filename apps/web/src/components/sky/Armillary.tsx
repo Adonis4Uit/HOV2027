@@ -275,7 +275,7 @@ export function Armillary({ className, venusLon = 0, signBase = "/venus" }: { cl
       const nry = drag.ry + dx * 0.008;
       v = (nry - ry) * 0.6;
       ry = nry;
-      rx = Math.max(-70 * DEG, Math.min(70 * DEG, drag.rx + (e.clientY - drag.y) * 0.006));
+      if (e.pointerType === "mouse") rx = Math.max(-70 * DEG, Math.min(70 * DEG, drag.rx + (e.clientY - drag.y) * 0.006));
     };
     // A tap (no drag) on a sign: the nearest token under the finger, the front ones first.
     const up = (e: PointerEvent) => {
@@ -319,6 +319,11 @@ export function Armillary({ className, venusLon = 0, signBase = "/venus" }: { cl
       setZoom(zoom * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), cx, cy);
     };
     el.addEventListener("wheel", wheel, { passive: false });
+    // One finger scrolls the page up and down (touch-action pan-y) and turns the sphere sideways; two fingers zoom:
+    // the browser must not zoom the page then.
+    const two = (e: TouchEvent) => { if (e.touches.length > 1) e.preventDefault(); };
+    el.addEventListener("touchstart", two, { passive: false });
+    el.addEventListener("touchmove", two, { passive: false });
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
@@ -328,11 +333,13 @@ export function Armillary({ className, venusLon = 0, signBase = "/venus" }: { cl
       el.removeEventListener("pointerup", up);
       el.removeEventListener("click", click);
       el.removeEventListener("wheel", wheel);
+      el.removeEventListener("touchstart", two);
+      el.removeEventListener("touchmove", two);
     };
   }, [venusLon]);
 
   return (
-    <div ref={host} className={cn("relative aspect-square cursor-grab touch-none select-none overflow-hidden active:cursor-grabbing", className)}>
+    <div ref={host} className={cn("relative aspect-square cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing", className)}>
       {/* A soft violet glow behind the whole sphere. */}
       <span className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgba(150,52,120,.22),rgba(110,31,75,.08)_45%,transparent_70%)] blur-2xl" />
       <canvas ref={back} aria-hidden className="absolute inset-0 z-0 h-full w-full" />

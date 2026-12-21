@@ -75,6 +75,8 @@ export function MatrixExperience({ unlockAll = false }: { /** HOV app: Premium o
             void fw.after({ date, time: "", city: null, name: "" }, { dateOnly: true });
             setSel("core");
             scrollToResult();
+            // Saving to the profile (fw.after) can re-render the page and bring it back to the top: go to the matrix again.
+            window.setTimeout(scrollToResult, 900);
             const u = new URL(window.location.href);
             u.searchParams.set("d", date);
             window.history.replaceState(null, "", u);

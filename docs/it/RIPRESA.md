@@ -68,8 +68,8 @@ menu (di serie solo in cima alla pagina). 50 idee 3D in IDEE.md: approvate 1-10.
 5) DA FARE ADESSO (in ordine) — tutto anche nell'HOV APP con la sua grafica
 a. R31: intestazione con immagine dei report (testo illeggibile, immagine tagliata male): sfumatura vera o immagini
    nuove fatte apposta per ogni report (Higgsfield economico; chiedimi se servono tante).
-b. R25 Matrix normale: «Read my matrix» deve scorrere alla matrice generata. R30: il 3D (sfera armillare) non deve
-   bloccare lo scorrimento con il dito (touch-action pan-y + pinch con due dita). R29: riempire il riquadro nero
+b. Verificare sul telefono R25 (matrice: secondo scorrimento dopo 900 ms) e R30 (sfera: un dito scorre la pagina),
+   fatti a fine sessione 36; applicare lo stesso agli altri 3D. R29: riempire il riquadro nero
    «Esplora in 3D» della pagina pianeta con informazioni. R28: link all'anteprima in Report HOV › Aspetto.
 c. R27 scanner (capi in Extra e selfie nel negozio): sopra fotocamera/trascina, sotto «scegli una foto» che apre la galleria.
 d. I report nuovi: dopo che premo Salva in Report HOV, controlla che si ordinino; icone nuove per i 10 report.

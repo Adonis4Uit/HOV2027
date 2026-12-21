@@ -2264,3 +2264,6 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   10 new reports need the owner to press Save in Admin › HOV reports (gen_order reads the SAVED products).
 - **Session 36 end (14:55).** Next session: read docs/it/RIPRESA.md point 5 (R31, R25, R30, R29, R28, R27, report icons,
   3D ideas 1–10, planet 3D, icons idea 21). Last commit e2453bb.
+- 15:0x done after the end note: R25 `MatrixExperience.tsx` scrolls to the matrix again after 900 ms (the profile save
+  re-rendered the page to the top) — check on a phone; R30 `Armillary.tsx` `touch-pan-y` (one finger scrolls the page and
+  turns sideways, tilt only with a mouse, two fingers zoom without zooming the page). Last commit: see git log.
