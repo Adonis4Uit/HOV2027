@@ -59,7 +59,7 @@ function DeckForm({ deck, d, onCreated }: { deck: Deck; d: AdminDict; onCreated:
   const router = useRouter();
   const isNew = !deck.slug;
   const lng = useLocale() as "pl" | "en" | "it";
-  const [v, setV] = useState<DeckInput>({ slug: deck.slug, name: { ...deck.name }, description: { ...deck.description }, cover: deck.cover, back: deck.back, cards: { ...deck.cards }, active: deck.active || deck.is_default, sort: deck.sort });
+  const [v, setV] = useState<DeckInput>({ slug: deck.slug, name: { ...deck.name }, description: { ...deck.description }, cover: deck.cover, back: deck.back, cards: { ...deck.cards }, titles: { ...(deck.titles ?? {}) }, active: deck.active || deck.is_default, sort: deck.sort });
   const [msg, setMsg] = useState("");
   const [pending, start] = useTransition();
   const toast = useToast();
@@ -127,6 +127,7 @@ function DeckForm({ deck, d, onCreated }: { deck: Deck; d: AdminDict; onCreated:
               })}
             </div>
           )}
+          {deck.slug === "venus" ? <p className="border-t border-black/10 pt-4 text-xs text-black/55 dark:border-white/10 dark:text-white/55">{NAMES_T.house[lng]}</p> : <CardNames value={v.titles ?? {}} onChange={(titles) => setV({ ...v, titles })} lng={lng} />}
         </div>
       </Card>
 
@@ -164,6 +165,43 @@ function DeckForm({ deck, d, onCreated }: { deck: Deck; d: AdminDict; onCreated:
         </Card>
       </div>
     </div>
+  );
+}
+
+const NAMES_T = {
+  title: { pl: "Nazwy kart tej talii", en: "Names of this deck's cards", it: "Nomi delle carte di questo mazzo" },
+  lead: { pl: "Puste pole = nazwa klasyczna (widoczna na szaro). Zmiany działają na całej stronie po zapisaniu.", en: "Empty field = the classic name (shown in grey). Changes apply to the whole site once saved.", it: "Campo vuoto = nome classico (quello in grigio). Le modifiche valgono in tutto il sito dopo «Salva»." },
+  reset: { pl: "Wróć do nazw klasycznych", en: "Back to the classic names", it: "Torna ai nomi classici" },
+  changed: { pl: "zmienione", en: "changed", it: "modificati" },
+  house: { pl: "Nazwy kart talii Wenus zmieniasz w zakładce z kartami, obok ich znaczeń.", en: "The names of the Venus deck are edited in the tab with the cards, next to their meanings.", it: "I nomi delle carte del mazzo di Venere si cambiano nella scheda delle carte, accanto ai significati." },
+} as const;
+
+/** The names of the 22 cards of a deck, one language at a time; an empty field keeps the classic name. */
+function CardNames({ value, onChange, lng }: { value: NonNullable<Deck["titles"]>; onChange: (v: NonNullable<Deck["titles"]>) => void; lng: "pl" | "en" | "it" }) {
+  const [l, setL] = useState<(typeof LANGS)[number]>(lng);
+  const n = Object.values(value).filter((x) => Object.values(x ?? {}).some((y) => y?.trim())).length;
+  return (
+    <details className="border-t border-black/10 pt-4 dark:border-white/10" open={n > 0}>
+      <summary className="cursor-pointer text-[11px] font-medium tracking-[0.08em] text-black/55 uppercase dark:text-white/55">{NAMES_T.title[lng]}{n > 0 && ` · ${n} ${NAMES_T.changed[lng]}`}</summary>
+      <p className="mt-2 text-xs text-black/55 dark:text-white/55">{NAMES_T.lead[lng]}</p>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex gap-1">
+          {LANGS.map((x) => <button key={x} type="button" aria-pressed={l === x} onClick={() => setL(x)} className={cn("h-9 rounded-md px-3 text-xs uppercase", l === x ? "bg-[#B08D57] text-black" : "bg-black/5 dark:bg-white/10")}>{x}</button>)}
+        </div>
+        <button type="button" disabled={!n} onClick={() => onChange({})} className={cn(btnGhost, "disabled:opacity-40")}>↺ {NAMES_T.reset[lng]}</button>
+      </div>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        {ARCANA.map((a) => {
+          const k = String(a.n);
+          return (
+            <label key={a.n} className="flex items-center gap-2">
+              <span className="w-9 shrink-0 text-right font-mono text-[11px] text-black/45 dark:text-white/45">{a.numeral}</span>
+              <input value={value[k]?.[l] ?? ""} maxLength={60} placeholder={a.name[l]} aria-label={`${a.numeral} · ${a.name[l]} · ${l.toUpperCase()}`} onChange={(e) => onChange({ ...value, [k]: { ...value[k], [l]: e.target.value } })} className={inputClass} />
+            </label>
+          );
+        })}
+      </div>
+    </details>
   );
 }
 

@@ -1,4 +1,4 @@
--- PENDING until the owner accepts it in Supabase (see docs/HANDOFF.md, session 38).
+-- APPLIED on 22/12/2026 at 00:05 (approved by the owner; see docs/HANDOFF.md, session 38).
 alter table public.tarot_decks add column if not exists titles jsonb not null default '{}'::jsonb;
 alter table public.admin_prefs add column if not exists nav jsonb;
 alter table public.test_wallets add column if not exists points_unlimited boolean not null default false;

@@ -1562,7 +1562,8 @@
       "mars": "Marte"
     },
     "reduceNote": "I numeri si riducono sommando le cifre (1990 → {example}), mantenendo i numeri maestri 11, 22 e 33.",
-    "fall": "Come nasce il tuo numero"
+    "fall": "Come nasce il tuo numero",
+    "fallAgain": "Di nuovo"
   },
   "AccountMenu": {
     "open": "Menu account",
@@ -3476,7 +3477,10 @@
     "zoomIn": "Ingrandisci",
     "zoomOut": "Rimpicciolisci",
     "zoomReset": "Torna alla grandezza normale",
-    "zoomHint": "Trascina per ruotare · pizzica o + − per ingrandire"
+    "zoomHint": "Trascina per ruotare · pizzica o + − per ingrandire",
+    "sun": "Sole",
+    "moon": "Luna",
+    "venus": "Venere"
   },
   "HovApp": {
     "metaTitle": "HOV · L'app di Venere",
@@ -8097,7 +8101,10 @@
       "lead": "Vista dalla Terra, Venere in otto anni disegna una rosa a cinque petali: i suoi cinque incontri con il Sole formano una stella.",
       "replay": "Di nuovo",
       "meet": "Incontro con il Sole:",
-      "hint": "Tocca un punto d'oro"
+      "hint": "Trascina per girarla · tocca un punto d’oro",
+      "flat": "Dall’alto",
+      "tower": "Torre del tempo",
+      "years": "Anni"
     }
   },
   "Houses": {
@@ -8704,7 +8711,7 @@
     "venus": "Venere",
     "yours": "Hai Venere in questo segno? Guarda il tuo guardaroba",
     "filter": "Tutte",
-    "note": "Date di nascita dalle biografie pubbliche; segni calcolati a mezzogiorno (ora di nascita sconosciuta).",
+    "note": "Date di nascita dalle biografie pubbliche; segni calcolati a mezzogiorno (ora di nascita sconosciuta). Per Givenchy alcune fonti indicano il 20 febbraio: i segni non cambiano.",
     "list": {
       "chanel": {
         "name": "Gabrielle «Coco» Chanel",
@@ -8777,8 +8784,88 @@
         "date": "1949-05-10",
         "role": "stilista",
         "style": "Nylon, «ugly chic» e ironia intellettuale: la bellezza dove non te l’aspetti."
+      },
+      "miyake": {
+        "name": "Issey Miyake",
+        "date": "1938-04-22",
+        "role": "stilista, il poeta delle pieghe",
+        "style": "Pieghe che non si stirano mai e un solo pezzo di stoffa intorno al corpo: vestiti leggeri, da vivere e da ballare."
+      },
+      "baker": {
+        "name": "Joséphine Baker",
+        "date": "1906-06-03",
+        "role": "ballerina e cantante, stella di Parigi",
+        "style": "Piume, perle e capelli lucidi incollati alla fronte: il palcoscenico portato nel guardaroba, con ironia."
+      },
+      "valentino": {
+        "name": "Valentino Garavani",
+        "date": "1932-05-11",
+        "role": "stilista, il maestro del rosso",
+        "style": "Un rosso che porta il suo nome, fiocchi, pizzi e abiti da sera che accarezzano: il romanticismo senza paura."
+      },
+      "loren": {
+        "name": "Sophia Loren",
+        "date": "1934-09-20",
+        "role": "attrice, il volto del cinema italiano",
+        "style": "Vita segnata, scollo generoso, occhi allungati e un foulard in testa: la bellezza curata in ogni dettaglio, mai fredda."
+      },
+      "yamamoto": {
+        "name": "Yohji Yamamoto",
+        "date": "1943-10-03",
+        "role": "stilista, il sarto del nero",
+        "style": "Nero, ampio e asimmetrico: tagli studiati al millimetro che sembrano nati per caso."
+      },
+      "lanvin": {
+        "name": "Jeanne Lanvin",
+        "date": "1867-01-01",
+        "role": "stilista, fondatrice della maison Lanvin",
+        "style": "La «robe de style» dalle gonne ampie, ricami e il suo blu: abiti nati per la figlia e diventati di tutte."
+      },
+      "pucci": {
+        "name": "Emilio Pucci",
+        "date": "1914-11-20",
+        "role": "stilista, il principe delle stampe",
+        "style": "Dalle piste da sci a Capri: jersey leggerissimo, fantasie a vortice e colori di vacanza da mettere in valigia."
+      },
+      "hulanicki": {
+        "name": "Barbara Hulanicki",
+        "date": "1936-12-08",
+        "role": "stilista nata a Varsavia, fondatrice di Biba",
+        "style": "Prugna, malva e toni bruniti a prezzi per tutte: con Biba la moda di Londra ha smesso di essere per poche."
+      },
+      "keaton": {
+        "name": "Diane Keaton",
+        "date": "1946-01-05",
+        "role": "attrice, l’eleganza al maschile",
+        "style": "Gilet, cravatta, cappello e pantaloni larghi: in «Io e Annie» vestiva quasi come nella vita, e il mondo l’ha seguita."
+      },
+      "balenciaga": {
+        "name": "Cristóbal Balenciaga",
+        "date": "1895-01-21",
+        "role": "stilista, l’architetto della couture",
+        "style": "Volumi scolpiti che si staccano dal corpo, cappotti a bozzolo, cuciture invisibili: il futuro tagliato a mano."
+      },
+      "dietrich": {
+        "name": "Marlene Dietrich",
+        "date": "1901-12-27",
+        "role": "attrice e cantante",
+        "style": "Smoking, cilindro e pantaloni quando alle donne non erano concessi: la libertà come vestito da sera."
+      },
+      "givenchy": {
+        "name": "Hubert de Givenchy",
+        "date": "1927-02-21",
+        "role": "stilista, l’amico di Audrey Hepburn",
+        "style": "Linee pure, guanti lunghi e il tubino nero di «Colazione da Tiffany»: la grazia che non alza la voce."
       }
-    }
+    },
+    "signKicker": "Icone di stile",
+    "signTitle": "Chi ha Venere in {sign}",
+    "signLead": "Due nomi dello stile nati con questa Venere. Se è anche la tua, sei in buona compagnia.",
+    "journalTitle": "Ventiquattro icone, dodici Veneri",
+    "journalLead": "Due nomi dello stile per ogni segno di Venere. Questi sono quelli della Venere di oggi, in {sign}.",
+    "all": "Tutte le 24 icone",
+    "jump": "Vai al segno",
+    "venusIn": "Venere in {sign}"
   },
   "Documents": {
     "kicker": "Archivio",

@@ -30,30 +30,27 @@ export function SignWardrobe({ pieces, labels, accent = "#C6A15B", className }: 
         {/* The inside */}
         <div className="relative overflow-hidden rounded-t-[40px] rounded-b-xl border border-[#C6A15B]/40 bg-[radial-gradient(80%_60%_at_50%_0%,#3A2431,#0C0B0D)] px-4 pt-12 pb-8 sm:px-8">
           <div aria-hidden className="absolute inset-x-6 top-9 h-1.5 rounded-full shadow-[0_2px_8px_rgba(0,0,0,.6)]" style={{ background: `linear-gradient(90deg, ${accent}, #F3D58A, ${accent})` }} />
-          <div className="relative grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
+          {/* The lamp turns on when the doors open */}
+          <div aria-hidden className={cn("pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_50%_0%,rgba(255,222,160,.34),transparent_75%)] transition-opacity delay-500 duration-[1600ms] motion-reduce:transition-none", open ? "opacity-100" : "opacity-0")} />
+          <div className="relative flex flex-wrap justify-center gap-x-4 gap-y-8">
             {list.map((p, i) => (
-              <div key={p.slug} className="flex flex-col items-center [perspective:800px]">
+              <div key={p.slug} className={cn("flex w-[calc(50%-0.5rem)] flex-col items-center [perspective:800px]", list.length > 4 ? "sm:w-[calc(33.33%-0.75rem)] lg:w-[calc(16.66%-0.85rem)]" : "sm:w-[190px]")}>
                 <span aria-hidden className="h-6 w-px bg-[#C6A15B]/70" />
-                <button
-                  type="button"
-                  onClick={() => setTurned((x) => (x === p.slug ? null : p.slug))}
-                  aria-label={`${labels.turn}: ${p.title}`}
-                  aria-pressed={turned === p.slug}
-                  className={cn("relative aspect-[3/4] w-full origin-top [transform-style:preserve-3d]", open && "motion-safe:animate-[hov-sway_7s_ease-in-out_infinite]")}
-                  style={{ animationDelay: `${i * 0.6}s` }}
-                >
-                  <span className="absolute inset-0 transition-transform duration-700 [transform-style:preserve-3d]" style={{ transform: turned === p.slug ? "rotateY(180deg)" : "none" }}>
-                    <span className="absolute inset-0 overflow-hidden rounded-lg bg-white/5 shadow-[0_18px_30px_-16px_rgba(0,0,0,.8)] [backface-visibility:hidden]">
-                      {p.image && <Image src={p.image} alt={p.title} fill sizes="(min-width: 1024px) 15vw, 45vw" className="object-cover" />}
-                    </span>
-                    <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-lg border border-[#C6A15B]/50 bg-[#141015] p-3 text-center text-[#EDE6DA] [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                      <span className="font-display text-base leading-tight">{p.title}</span>
-                      {p.fabric && <span className="text-[10px] tracking-[0.16em] text-white/55 uppercase">{p.fabric}</span>}
-                      <span className="text-sm text-[#E6CB91]">{p.price}</span>
-                      <Link href={`/shop/${p.slug}`} onClick={(e) => e.stopPropagation()} className="mt-1 rounded-full border border-[#C6A15B]/60 px-3 py-1.5 text-[9px] tracking-[0.2em] text-[#E6CB91] uppercase hover:bg-[#C6A15B] hover:text-[#0C0B0D]">{labels.view} →</Link>
-                    </span>
-                  </span>
-                </button>
+                {/* Front and back are two separate faces: the link on the back is never inside a button. */}
+                <div className={cn("relative aspect-[3/4] w-full origin-top [transform-style:preserve-3d]", open && turned !== p.slug && "motion-safe:animate-[hov-sway_7s_ease-in-out_infinite]")} style={{ animationDelay: `${i * 0.6}s` }}>
+                  <div className="absolute inset-0 transition-transform duration-700 [transform-style:preserve-3d] motion-reduce:transition-none" style={{ transform: turned === p.slug ? "rotateY(180deg)" : "none" }}>
+                    <button type="button" onClick={() => setTurned(p.slug)} aria-label={`${labels.turn}: ${p.title}`} tabIndex={turned === p.slug ? -1 : 0} className="absolute inset-0 overflow-hidden rounded-lg bg-white/5 shadow-[0_18px_30px_-16px_rgba(0,0,0,.8)] [backface-visibility:hidden]">
+                      {p.image && <Image src={p.image} alt={p.title} fill sizes="(min-width: 640px) 200px, 45vw" className="object-cover" />}
+                    </button>
+                    <div inert={turned !== p.slug} className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-lg border border-[#C6A15B]/50 bg-[#141015] p-3 text-center text-[#EDE6DA] [backface-visibility:hidden] [transform:rotateY(180deg)]">
+                      <button type="button" onClick={() => setTurned(null)} aria-label={`${labels.turn}: ${p.title}`} className="absolute inset-0 rounded-lg" />
+                      <span className="pointer-events-none relative line-clamp-3 font-display text-base leading-tight">{p.title}</span>
+                      {p.fabric && <span className="pointer-events-none relative line-clamp-2 text-[10px] tracking-[0.12em] text-white/60 uppercase">{p.fabric}</span>}
+                      <span className="pointer-events-none relative text-sm text-[#E6CB91]">{p.price}</span>
+                      <Link href={`/shop/${p.slug}`} className="relative mt-1 inline-flex min-h-9 items-center rounded-full border border-[#C6A15B]/60 px-4 text-[10px] tracking-[0.18em] text-[#E6CB91] uppercase hover:bg-[#C6A15B] hover:text-[#0C0B0D]">{labels.view} →</Link>
+                    </div>
+                  </div>
+                </div>
               </div>
             ))}
           </div>

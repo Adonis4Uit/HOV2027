@@ -33,10 +33,11 @@ function ecl(lon: number): V3 {
  * An armillary sphere drawn in real 3D (two canvases, so rings pass behind and in front of the
  * centre): meridians, tropics, the tilted ecliptic with its twelve signs, and at the heart a glowing
  * Venus in violet and bordeaux. The sign Venus walks in now is lit and joined to her by a ray.
+ * The Sun and the Moon stand at their real place of today on the same band (22/12), with their names.
  * It turns by itself; drag or swipe to spin it. A tap on a sign turns it to the front and opens its
  * card (Venus in that sign, its taste and colours, links to its chapter and its pieces). Still for reduced motion.
  */
-export function Armillary({ className, venusLon = 0, signBase = "/venus" }: { className?: string; venusLon?: number; signBase?: string }) {
+export function Armillary({ className, venusLon = 0, sunLon, moonLon, signBase = "/venus" }: { className?: string; venusLon?: number; sunLon?: number; moonLon?: number; signBase?: string }) {
   const host = useRef<HTMLDivElement>(null);
   const back = useRef<HTMLCanvasElement>(null);
   const front = useRef<HTMLCanvasElement>(null);
@@ -51,6 +52,7 @@ export function Armillary({ className, venusLon = 0, signBase = "/venus" }: { cl
   const venusEl = useRef<HTMLSpanElement>(null);
   const [zoomed, setZoomed] = useState(false);
   const tz = useTranslations("Armillary");
+  const nSun = tz("sun"), nMoon = tz("moon"), nVenus = tz("venus");
 
   useEffect(() => {
     const el = host.current, cb = back.current, cf = front.current;
@@ -194,6 +196,37 @@ export function Armillary({ className, venusLon = 0, signBase = "/venus" }: { cl
       vx.arc(vp[0], vp[1], 3.4 * vp[3], 0, Math.PI * 2);
       vx.fill();
       vx.shadowBlur = 0;
+      // The Sun and the Moon of today on the same band, and the three names (fainter when they are behind).
+      const name = (x: CanvasRenderingContext2D, q: [number, number, number, number], text: string, dy: number) => {
+        const a = 0.25 + 0.7 * ((q[2] + 1) / 2);
+        x.font = `500 ${Math.round(10.5 * Math.min(1.5, q[3]))}px ui-sans-serif, system-ui, sans-serif`;
+        x.textAlign = "center";
+        // On a small dark plate, so it reads on light and dark pages alike.
+        const w = x.measureText(text).width + 12, h = 15 * Math.min(1.5, q[3]);
+        x.fillStyle = `rgba(12,11,13,${(a * 0.82).toFixed(2)})`;
+        x.beginPath(); x.roundRect(q[0] - w / 2, q[1] + dy - h * 0.74, w, h, h / 2); x.fill();
+        x.fillStyle = `rgba(255,236,200,${a.toFixed(2)})`; x.fillText(text, q[0], q[1] + dy);
+      };
+      if (sunLon != null) {
+        const q = project(ecl(sunLon * DEG)), x = q[2] < 0 ? bx : fx, r = 6.5 * q[3];
+        const sg = x.createRadialGradient(q[0], q[1], 0, q[0], q[1], r * 2.6);
+        sg.addColorStop(0, "rgba(255,246,214,1)"); sg.addColorStop(0.36, "rgba(255,206,110,.95)"); sg.addColorStop(0.42, "rgba(255,180,80,.4)"); sg.addColorStop(1, "rgba(255,170,70,0)");
+        x.globalAlpha = 0.45 + 0.55 * ((q[2] + 1) / 2);
+        x.fillStyle = sg; x.beginPath(); x.arc(q[0], q[1], r * 2.6, 0, Math.PI * 2); x.fill();
+        x.globalAlpha = 1;
+        name(x, q, nSun, -15 * q[3]);
+      }
+      if (moonLon != null) {
+        const q = project(ecl(moonLon * DEG)), x = q[2] < 0 ? bx : fx, r = 5.2 * q[3];
+        x.globalAlpha = 0.45 + 0.55 * ((q[2] + 1) / 2);
+        x.shadowColor = "rgba(215,225,240,.8)"; x.shadowBlur = 10;
+        x.fillStyle = "#E9EDF3"; x.beginPath(); x.arc(q[0], q[1], r, 0, Math.PI * 2); x.fill();
+        x.shadowBlur = 0; x.strokeStyle = "rgba(60,66,84,.7)"; x.lineWidth = 0.8; x.stroke(); x.fillStyle = "rgba(120,130,150,.45)";
+        x.beginPath(); x.arc(q[0] - r * 0.3, q[1] - r * 0.2, r * 0.24, 0, 7); x.arc(q[0] + r * 0.32, q[1] + r * 0.3, r * 0.18, 0, 7); x.fill();
+        x.globalAlpha = 1;
+        name(x, q, nMoon, 21 * q[3]);
+      }
+      if (sunLon != null) name(vx, vp, nVenus, 20 * vp[3]);
       // Sign tokens: always facing you, smaller and fainter when behind, under Venus when behind.
       SIGNS.forEach((_, i) => {
         const node = tokens.current[i];
@@ -336,7 +369,7 @@ export function Armillary({ className, venusLon = 0, signBase = "/venus" }: { cl
       el.removeEventListener("touchstart", two);
       el.removeEventListener("touchmove", two);
     };
-  }, [venusLon]);
+  }, [venusLon, sunLon, moonLon, nSun, nMoon, nVenus]);
 
   return (
     <div ref={host} className={cn("relative aspect-square cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing", className)}>

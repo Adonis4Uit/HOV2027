@@ -26,7 +26,7 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
         <h1 className="mt-2 font-display text-[clamp(2.4rem,8vw,3.6rem)] leading-[0.95]">{t("title")}</h1>
       </header>
       <div className="mx-auto max-w-[420px]">
-        <Armillary venusLon={venusLon} signBase="/hovapp/venus" />
+        <Armillary venusLon={venusLon} sunLon={eclipticLongitude("Sun", new Date())} moonLon={eclipticLongitude("Moon", new Date())} signBase="/hovapp/venus" />
         <p className="mt-1 text-center text-[10px] tracking-[0.24em] text-[color:var(--app-ink)]/50 uppercase">{t("sphereHint")}</p>
       </div>
       <MyVenus emblems={imgs.emblems} />

@@ -281,7 +281,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       <section className="mx-auto grid max-w-[1440px] items-center gap-12 px-6 pt-20 md:pt-28 lg:grid-cols-[1.4fr_1fr]">
         <div className="min-w-0"><IngressTimeline list={nextSigns} signs={signs} /></div>
         <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-[2rem] p-4">
-          <Armillary venusLon={venusLon} />
+          <Armillary venusLon={venusLon} sunLon={Math.round(eclipticLongitude("Sun", now))} moonLon={Math.round(eclipticLongitude("Moon", now))} />
           <p className="mt-2 text-center text-[10px] tracking-[0.24em] text-muted uppercase">{tm("sphere")}</p>
         </div>
       </section>

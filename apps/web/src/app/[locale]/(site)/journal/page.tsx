@@ -1,4 +1,7 @@
+import { eclipticLongitude, toZodiac } from "@hov/astro";
+import type { Sign } from "@hov/astro/zodiac";
 import { getSettings } from "@/lib/settings";
+import { StyleIconsBlock } from "@/components/venus/StyleIcons";
 import { TimeSpiral, type SpiralStep } from "@/components/journal/TimeSpiral";
 import { sectionOn } from "@/lib/settings";
 import { notFound } from "next/navigation";
@@ -40,7 +43,9 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale);
   const tts = await getTranslations("TimeSpiral");
-  const spiralOn = (await getSettings()).features.timeSpiral !== false;
+  const stgs = await getSettings();
+  const spiralOn = stgs.features.timeSpiral !== false;
+  const venusNow = toZodiac(eclipticLongitude("Venus", new Date())).sign as Sign;
   if (!(await sectionOn("journal"))) notFound();
   const t = await getTranslations("Journal");
   const ta = await getTranslations("ArticleTools");
@@ -111,6 +116,8 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
       <section className="mx-auto mt-24 max-w-[1440px] px-6">
         <JournalBrowser items={items} labels={{ search: t("search"), all: t("all"), minutes: t("minutes", { n: "{n}" }), noResults: t("noResults"), saved: ta("savedList") }} />
       </section>
+
+      {stgs.features.iconsJournal !== false && <StyleIconsBlock journal sign={venusNow} allOn={stgs.plus.tools.icons} className="mt-32" />}
 
       {/* The editorial calendar of Venus */}
       {spiralOn && <TimeSpiral className="mt-32" steps={tts.raw("steps") as SpiralStep[]} labels={{ title: tts("title"), lead: tts("lead"), look: tts("look"), skip: tts("skip") }} />}

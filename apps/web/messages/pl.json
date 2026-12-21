@@ -1562,7 +1562,8 @@
       "mars": "Mars"
     },
     "reduceNote": "Liczby redukujemy, sumując cyfry (1990 → {example}), zachowując liczby mistrzowskie 11, 22 i 33.",
-    "fall": "Jak powstaje twoja liczba"
+    "fall": "Jak powstaje twoja liczba",
+    "fallAgain": "Jeszcze raz"
   },
   "AccountMenu": {
     "open": "Menu konta",
@@ -3476,7 +3477,10 @@
     "zoomIn": "Przybliż",
     "zoomOut": "Oddal",
     "zoomReset": "Wróć do zwykłego rozmiaru",
-    "zoomHint": "Przeciągnij, by obrócić · uszczypnij lub + −, by przybliżyć"
+    "zoomHint": "Przeciągnij, by obrócić · uszczypnij lub + −, by przybliżyć",
+    "sun": "Słońce",
+    "moon": "Księżyc",
+    "venus": "Wenus"
   },
   "HovApp": {
     "metaTitle": "HOV · Aplikacja Wenus",
@@ -8097,7 +8101,10 @@
       "lead": "Widziana z Ziemi, Wenus w osiem lat rysuje różę o pięciu płatkach: jej pięć spotkań ze Słońcem tworzy gwiazdę.",
       "replay": "Jeszcze raz",
       "meet": "Spotkanie ze Słońcem:",
-      "hint": "Dotknij złotego punktu"
+      "hint": "Przeciągnij, aby obrócić · dotknij złotego punktu",
+      "flat": "Z góry",
+      "tower": "Wieża czasu",
+      "years": "Lata"
     }
   },
   "Houses": {
@@ -8704,7 +8711,7 @@
     "venus": "Wenus",
     "yours": "Masz Wenus w tym znaku? Zobacz swoją szafę",
     "filter": "Wszystkie",
-    "note": "Daty urodzenia z publicznych biografii; znaki liczone w południe (godzina urodzenia nieznana).",
+    "note": "Daty urodzenia z ogólnodostępnych biografii; znaki obliczone na południe (godzina urodzenia nieznana). W przypadku Givenchy część źródeł podaje 20 lutego: znaki się nie zmieniają.",
     "list": {
       "chanel": {
         "name": "Gabrielle «Coco» Chanel",
@@ -8777,8 +8784,88 @@
         "date": "1949-05-10",
         "role": "projektantka",
         "style": "Nylon, «ugly chic» i intelektualna przekora: piękno tam, gdzie się go nie spodziewasz."
+      },
+      "miyake": {
+        "name": "Issey Miyake",
+        "date": "1938-04-22",
+        "role": "projektant, poeta plis",
+        "style": "Plisy, których nie trzeba prasować, i jeden kawałek tkaniny wokół ciała: lekkie ubrania do życia i do tańca."
+      },
+      "baker": {
+        "name": "Joséphine Baker",
+        "date": "1906-06-03",
+        "role": "tancerka i śpiewaczka, gwiazda Paryża",
+        "style": "Pióra, perły i lśniące, gładko ułożone włosy: scena przeniesiona do szafy, z humorem."
+      },
+      "valentino": {
+        "name": "Valentino Garavani",
+        "date": "1932-05-11",
+        "role": "projektant, mistrz czerwieni",
+        "style": "Czerwień nosząca jego imię, kokardy, koronki i otulające suknie wieczorowe: romantyzm bez lęku."
+      },
+      "loren": {
+        "name": "Sophia Loren",
+        "date": "1934-09-20",
+        "role": "aktorka, twarz włoskiego kina",
+        "style": "Podkreślona talia, głęboki dekolt, wydłużone oczy i chustka na włosach: piękno dopracowane w każdym szczególe, nigdy chłodne."
+      },
+      "yamamoto": {
+        "name": "Yohji Yamamoto",
+        "date": "1943-10-03",
+        "role": "projektant, krawiec czerni",
+        "style": "Czerń, obszerność i asymetria: cięcia dopracowane co do milimetra, które wyglądają jak dzieło przypadku."
+      },
+      "lanvin": {
+        "name": "Jeanne Lanvin",
+        "date": "1867-01-01",
+        "role": "projektantka, założycielka domu Lanvin",
+        "style": "«Robe de style» z szeroką spódnicą, hafty i jej własny błękit: suknie stworzone dla córki, które pokochały wszystkie."
+      },
+      "pucci": {
+        "name": "Emilio Pucci",
+        "date": "1914-11-20",
+        "role": "projektant, książę wzorów",
+        "style": "Ze stoków narciarskich na Capri: leciutki dżersej, wirujące wzory i wakacyjne kolory gotowe do walizki."
+      },
+      "hulanicki": {
+        "name": "Barbara Hulanicki",
+        "date": "1936-12-08",
+        "role": "projektantka urodzona w Warszawie, założycielka Biby",
+        "style": "Śliwka, fiolet i przydymione tony w cenach dla każdej: dzięki Bibie londyńska moda przestała być dla nielicznych."
+      },
+      "keaton": {
+        "name": "Diane Keaton",
+        "date": "1946-01-05",
+        "role": "aktorka, elegancja po męsku",
+        "style": "Kamizelka, krawat, kapelusz i szerokie spodnie: w «Annie Hall» ubierała się niemal jak na co dzień, a świat poszedł za nią."
+      },
+      "balenciaga": {
+        "name": "Cristóbal Balenciaga",
+        "date": "1895-01-21",
+        "role": "projektant, architekt couture",
+        "style": "Rzeźbione bryły odstające od ciała, płaszcze-kokony, niewidoczne szwy: przyszłość skrojona ręcznie."
+      },
+      "dietrich": {
+        "name": "Marlene Dietrich",
+        "date": "1901-12-27",
+        "role": "aktorka i śpiewaczka",
+        "style": "Smoking, cylinder i spodnie w czasach, gdy kobietom nie wypadało: wolność jako strój wieczorowy."
+      },
+      "givenchy": {
+        "name": "Hubert de Givenchy",
+        "date": "1927-02-21",
+        "role": "projektant, przyjaciel Audrey Hepburn",
+        "style": "Czyste linie, długie rękawiczki i czarna suknia ze «Śniadania u Tiffany’ego»: wdzięk, który nie podnosi głosu."
       }
-    }
+    },
+    "signKicker": "Ikony stylu",
+    "signTitle": "Kto ma Wenus w znaku {sign}",
+    "signLead": "Dwa nazwiska stylu urodzone z tą Wenus. Jeśli to także Twoja Wenus, masz dobre towarzystwo.",
+    "journalTitle": "Dwadzieścia cztery ikony, dwanaście Wenus",
+    "journalLead": "Dwa nazwiska stylu dla każdego znaku Wenus. Te należą do dzisiejszej Wenus, w znaku {sign}.",
+    "all": "Wszystkie 24 ikony",
+    "jump": "Przejdź do znaku",
+    "venusIn": "Wenus w znaku {sign}"
   },
   "Documents": {
     "kicker": "Archiwum",

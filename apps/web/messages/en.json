@@ -1562,7 +1562,8 @@
       "mars": "Mars"
     },
     "reduceNote": "Numbers are reduced by adding their digits (1990 → {example}), keeping the master numbers 11, 22 and 33.",
-    "fall": "How your number comes about"
+    "fall": "How your number comes about",
+    "fallAgain": "Again"
   },
   "AccountMenu": {
     "open": "Account menu",
@@ -3476,7 +3477,10 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "zoomReset": "Back to normal size",
-    "zoomHint": "Drag to turn · pinch or + − to zoom"
+    "zoomHint": "Drag to turn · pinch or + − to zoom",
+    "sun": "Sun",
+    "moon": "Moon",
+    "venus": "Venus"
   },
   "HovApp": {
     "metaTitle": "HOV · The Venus app",
@@ -8097,7 +8101,10 @@
       "lead": "Seen from the Earth, Venus draws a five-petal rose in eight years: its five meetings with the Sun make a star.",
       "replay": "Again",
       "meet": "Meeting with the Sun:",
-      "hint": "Tap a gold point"
+      "hint": "Drag to turn it · tap a gold point",
+      "flat": "From above",
+      "tower": "Tower of time",
+      "years": "Years"
     }
   },
   "Houses": {
@@ -8704,7 +8711,7 @@
     "venus": "Venus",
     "yours": "Is your Venus in this sign? See your wardrobe",
     "filter": "All",
-    "note": "Birth dates from public biographies; signs computed at noon (birth time unknown).",
+    "note": "Birth dates from public biographies; signs computed at noon (birth time unknown). For Givenchy some sources give 20 February: the signs stay the same.",
     "list": {
       "chanel": {
         "name": "Gabrielle «Coco» Chanel",
@@ -8777,8 +8784,88 @@
         "date": "1949-05-10",
         "role": "designer",
         "style": "Nylon, «ugly chic» and intellectual mischief: beauty where you do not expect it."
+      },
+      "miyake": {
+        "name": "Issey Miyake",
+        "date": "1938-04-22",
+        "role": "designer, the poet of pleats",
+        "style": "Pleats that never need ironing and a single piece of cloth around the body: light clothes to live and dance in."
+      },
+      "baker": {
+        "name": "Joséphine Baker",
+        "date": "1906-06-03",
+        "role": "dancer and singer, star of Paris",
+        "style": "Feathers, pearls and glossy hair smoothed to the forehead: the stage brought into the wardrobe, with wit."
+      },
+      "valentino": {
+        "name": "Valentino Garavani",
+        "date": "1932-05-11",
+        "role": "designer, the master of red",
+        "style": "A red that bears his name, bows, lace and caressing evening gowns: romance without fear."
+      },
+      "loren": {
+        "name": "Sophia Loren",
+        "date": "1934-09-20",
+        "role": "actress, the face of Italian cinema",
+        "style": "A marked waist, a generous neckline, winged eyes and a scarf over the hair: beauty cared for in every detail, never cold."
+      },
+      "yamamoto": {
+        "name": "Yohji Yamamoto",
+        "date": "1943-10-03",
+        "role": "designer, the tailor of black",
+        "style": "Black, ample and asymmetric: cuts studied to the millimetre that look as if they happened by chance."
+      },
+      "lanvin": {
+        "name": "Jeanne Lanvin",
+        "date": "1867-01-01",
+        "role": "designer, founder of the house of Lanvin",
+        "style": "The full-skirted «robe de style», embroidery and her own blue: dresses made for her daughter that became everyone’s."
+      },
+      "pucci": {
+        "name": "Emilio Pucci",
+        "date": "1914-11-20",
+        "role": "designer, the prince of prints",
+        "style": "From the ski slopes to Capri: feather-light jersey, swirling prints and holiday colours ready for the suitcase."
+      },
+      "hulanicki": {
+        "name": "Barbara Hulanicki",
+        "date": "1936-12-08",
+        "role": "designer born in Warsaw, founder of Biba",
+        "style": "Plum, mauve and smoky tones at prices for everyone: with Biba, London fashion stopped being for the few."
+      },
+      "keaton": {
+        "name": "Diane Keaton",
+        "date": "1946-01-05",
+        "role": "actress, elegance in menswear",
+        "style": "Waistcoat, tie, hat and wide trousers: in «Annie Hall» she dressed much as she did in life, and the world followed."
+      },
+      "balenciaga": {
+        "name": "Cristóbal Balenciaga",
+        "date": "1895-01-21",
+        "role": "designer, the architect of couture",
+        "style": "Sculpted volumes standing away from the body, cocoon coats, invisible seams: the future, cut by hand."
+      },
+      "dietrich": {
+        "name": "Marlene Dietrich",
+        "date": "1901-12-27",
+        "role": "actress and singer",
+        "style": "Tuxedo, top hat and trousers when women were not meant to wear them: freedom as evening dress."
+      },
+      "givenchy": {
+        "name": "Hubert de Givenchy",
+        "date": "1927-02-21",
+        "role": "designer, the friend of Audrey Hepburn",
+        "style": "Pure lines, long gloves and the black dress of «Breakfast at Tiffany’s»: grace that never raises its voice."
       }
-    }
+    },
+    "signKicker": "Style icons",
+    "signTitle": "Who has Venus in {sign}",
+    "signLead": "Two names of style born with this Venus. If it is yours too, you are in good company.",
+    "journalTitle": "Twenty-four icons, twelve Venuses",
+    "journalLead": "Two names of style for every Venus sign. These belong to today’s Venus, in {sign}.",
+    "all": "All 24 icons",
+    "jump": "Go to the sign",
+    "venusIn": "Venus in {sign}"
   },
   "Documents": {
     "kicker": "Archive",

@@ -2486,4 +2486,21 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   - 38 `sky/PlanetNecklace.tsx` → /account/profile. 39 `venus/SignTapestry.tsx` → /venus/<sign>. 41 `hovapp/extras/DiaryBook.tsx`.
   - Checked with Playwright at 390 and 1280 px; necklace and diary only with sample data (they need a login).
   - In a preserve-3d scene, things behind z=0 are not tappable unless the container has pointer-events none.
-- NEXT: the pending SQL (owner's OK), then `titles` in DecksManager; improve the older 3D pieces; idea 21.
+- 22/12 00:02 owner: «Si rilancia aggiornamento e completa tutto ciò che non hai completato o hai fatto a metà… Se no
+  proseguiamo con tutto. Chiedimi ciò che ti serve che approvo!» → APPROVED the pending SQL.
+- 22/12 00:05 done: migration `2026-12-21_admin_test_money_nav_titles.sql` applied and checked (super admin 1,000,000 PLN /
+  100,000 EUR / unlimited points; other admin 800,000 PLN / 10,000 EUR; anon cannot run `my_test_money`).
+- 22/12 done (second block):
+  - Card names per deck: `CardNames` in `components/admin/DecksManager.tsx`, `titles` in `DeckInput`/`saveDeck` (Admin ›
+    Oracle › Decks; three languages, empty = classic, reset button). The Venus deck stays in the Cards tab. Seen in a preview;
+    saving not tried with a real login.
+  - Older 3D pieces: `VenusRose` rewritten (canvas, drag, years slider, «tower of time»); `ZodiacRing` (momentum, opens from
+    the centre, a drag no longer chooses a card); `SignWardrobe` (no more link inside a button, lamp, centred pieces);
+    `DigitsFall` (starts in view, replay); `Armillary` (`sunLon`, `moonLon`: Sun and Moon of today with names).
+  - Idea 21: 24 style icons, two per Venus sign. Texts `Icons.list` (messages), `lib/style-icons.ts`,
+    `components/venus/StyleIcons.tsx`; page /astrology/icons (short address /icons), on /venus/<sign>, in the Journal (today's
+    Venus). Switches: Venus Plus `icons`, features `iconsVenus`, `iconsJournal`. The 12 new birth dates checked on the web
+    (22/12); Venus does not change sign on any of those days. Givenchy: 20 or 21 February depending on the source, same signs.
+    Diana Vreeland left out: sources disagree (29 July / 29 September), her Sun sign would change. No photos: sign emblems.
+  - Checked with Playwright at 390 and 1280 px: no page errors, no sideways scroll.
+- NEXT: half-done list items (images 2.0, admin at 390 px, fixed server-action key, scanner v2, list clean-up).

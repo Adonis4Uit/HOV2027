@@ -98,7 +98,7 @@ export default async function PlanetPage({ params }: { params: Promise<{ locale:
 
       <div className="mx-auto max-w-[1440px] space-y-6 px-4 pt-12 sm:px-6 md:pt-16">
         {planet === "venus" && feat.venusRose !== false && (
-          <VenusRose locale={locale} labels={{ title: t("rose.title"), lead: t("rose.lead"), replay: t("rose.replay"), meet: t("rose.meet"), hint: t("rose.hint") }} />
+          <VenusRose locale={locale} labels={{ title: t("rose.title"), lead: t("rose.lead"), replay: t("rose.replay"), meet: t("rose.meet"), hint: t("rose.hint"), flat: t("rose.flat"), tower: t("rose.tower"), years: t("rose.years") }} />
         )}
         <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
           <section className={box}>

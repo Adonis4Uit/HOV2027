@@ -110,7 +110,7 @@ export function NumerologyExperience({ signNames }: { signNames: Record<string, 
 
       {n && (
         <div ref={resultRef} key={`${shown?.date}${shown?.name}`} className="mt-16 scroll-mt-[var(--hov-header-h)] space-y-6">
-          {shown && <DigitsFall date={shown.date} result={n.lifePath} title={t("fall")} />}
+          {shown && <DigitsFall date={shown.date} result={n.lifePath} title={t("fall")} replay={t("fallAgain")} />}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <NumberCard k="lifePath" value={n.lifePath} />
             <NumberCard k="birthday" value={n.birthday} />

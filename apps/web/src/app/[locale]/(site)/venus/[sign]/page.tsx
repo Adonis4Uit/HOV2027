@@ -27,6 +27,7 @@ import { Decans } from "@/components/venus/Decans";
 import { ShareButton } from "@/components/ui/ShareButton";
 import { VenusVisit } from "@/components/venus/VenusVisit";
 import { SignTapestry } from "@/components/venus/SignTapestry";
+import { StyleIconsBlock } from "@/components/venus/StyleIcons";
 import { SignWardrobe } from "@/components/venus/SignWardrobe";
 import { productImage } from "@/lib/media";
 
@@ -233,6 +234,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
           labels={{ kicker: tt("kicker"), roll: tt("roll"), unroll: tt("unroll") }}
         />
       )}
+      {stg.features.iconsVenus !== false && <StyleIconsBlock sign={sign as Sign} allOn={stg.plus.tools.icons} className="pt-20 md:pt-28" />}
       {/* Pieces: a rail to drag, then the pieces of the same element (only while the shop is open) */}
       {shopOn && (
       <section id="pieces" className="mx-auto max-w-[1440px] scroll-mt-32 px-6 pt-20 md:pt-28">

@@ -1,4 +1,5 @@
 "use server";
+import type { Deck } from "@/lib/decks";
 import { revalidatePath } from "next/cache";
 import { ALL_ROLES, can, type ACCESS } from "@/lib/admin-i18n";
 import { getSession } from "@/lib/supabase/server";
@@ -384,7 +385,7 @@ export async function savePage(p: { slug: string; title: Record<string, string>;
 }
 
 // Tarot decks ------------------
-export type DeckInput = { slug: string; name: Record<string, string>; description: Record<string, string>; cover: string | null; back: string | null; cards: Record<string, string>; active: boolean; sort: number };
+export type DeckInput = { slug: string; name: Record<string, string>; description: Record<string, string>; cover: string | null; back: string | null; cards: Record<string, string>; titles?: Deck["titles"]; active: boolean; sort: number };
 const okUrl = (u: unknown) => typeof u === "string" && (u.startsWith("/media/") || /^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\//.test(u));
 
 export async function saveDeck(d: DeckInput): Promise<Result> {
@@ -394,6 +395,12 @@ export async function saveDeck(d: DeckInput): Promise<Result> {
   if (slug.length < 2) return { ok: false, error: "slug" };
   const pick = (o: Record<string, string>, n: number) => Object.fromEntries(["pl", "en", "it"].map((l) => [l, str(o?.[l], n)]));
   const cards = Object.fromEntries(Object.entries(d.cards ?? {}).filter(([k, v]) => /^([1-9]|1\d|2[0-2])$/.test(k) && okUrl(v)));
+  // Names of the cards of this deck; an empty one means «the classic name». The house deck is named in the Cards tab.
+  const titles = slug === "venus" ? {} : Object.fromEntries(
+    Object.entries(d.titles ?? {}).filter(([k]) => /^([1-9]|1\d|2[0-2])$/.test(k))
+      .map(([k, v]) => [k, Object.fromEntries(Object.entries(pick((v ?? {}) as Record<string, string>, 60)).filter(([, x]) => x))] as const)
+      .filter(([, v]) => Object.keys(v).length),
+  );
   if (d.active) {
     const { data } = await g.supabase.from("tarot_decks").select("slug, active, is_default");
     const others = (data ?? []).filter((x) => x.slug !== slug && (x.active || x.is_default)).length;
@@ -410,6 +417,7 @@ export async function saveDeck(d: DeckInput): Promise<Result> {
     back: okUrl(d.back) ? d.back : null,
     // The built-in decks keep their own card files.
     ...(existing?.builtin ? {} : { cards }),
+    titles,
     active: !!d.active,
     sort: Math.round(Number(d.sort) || 100),
     updated_at: new Date().toISOString(),
