@@ -18,7 +18,7 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { loadKeys, billingOf, chat, costOf, route, type Sub } from "./providers.ts";
 import { allowedInput, fixModel, modelChain, normalizePolicy, productPolicy, styleRules, type GenPolicy } from "../../../apps/web/src/lib/gen-policy.ts";
-import { cleanReport, langCheck, type GenLang } from "../../../apps/web/src/lib/gen-text.ts";
+import { cleanReport, fixElision, langCheck, type GenLang } from "../../../apps/web/src/lib/gen-text.ts";
 // The default products (the same file the site uses); what the house saved in `ai_gen` goes on top.
 import DEF from "../../../apps/web/src/lib/gen-defaults.json" with { type: "json" };
 
@@ -161,6 +161,7 @@ async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | 
         r = await chat(model, { ...body, max_tokens: 16000 }, wait, "nano", job?.deadline);
       }
       let text = pol.clean ? cleanReport(r.text) : r.text.replace(/\r/g, "").replace(/^```[a-z]*\n?|```$/g, "").replace(/\*\*/g, "").trim();
+      text = fixElision(text, lang);
       if (text.length < need) throw new Error(`short (${text.length} of at least ${need} characters)`);
       let tin = r.tin, tout = r.tout;
       if (pol.langCheck && !langCheck(text, lang).ok) {

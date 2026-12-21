@@ -133,3 +133,12 @@ export function jsonOf<T = unknown>(raw: string): T | null {
 export function cleanField(raw: string, max = 200): string {
   return cleanReport(raw).replace(/^##\s*/gm, "").replace(/^[\w\s]{1,24}:\s+/, "").replace(/^["'«»„”]+|["'«»„”]+$/g, "").replace(/\s+/g, " ").trim().slice(0, max);
 }
+
+/**
+ * Some models now and then write Italian with no apostrophes at all («nell ardore», «l anima»). When an Italian text has
+ * not a single apostrophe, the sure elisions are put back (article / preposition + space + vowel); «un amico» stays.
+ */
+export function fixElision(text: string, lang: string) {
+  if (lang !== "it" || /['’]/.test(text)) return text;
+  return text.replace(/(^|[\s(«"–-])(nell|dell|all|dall|sull|coll|quest|quell|bell|sant|tutt|anch|com|l|c|d|v|n|m|t|s)\s(?=[aeiouàèéìòùAEIOUÀÈÉÌÒÙh])/gi, (_, p: string, w: string) => `${p}${w}’`);
+}
