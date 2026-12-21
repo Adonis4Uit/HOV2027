@@ -2372,3 +2372,7 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   after «Venus now»; feature `zodiacRing`; keys ZodiacRing.*. Checked with Playwright.
 - 20:20 3D idea 8 done: TarotReading shuffle (phase «shuffling», 1.6 s) now 9 cards with `.hov-fly3d` (globals.css, own path
   per card in --fx/--fy/--fz/--fr/--ft, 1.15 s, reduced motion = none).
+- 19:34 owner (screenshot #14): header texts still mixed with the picture → texts on a plate, picture fading top→bottom, all
+  editable. GenLook: headerPic (default 35, 5–100), headerFade, plate, plateColor (#FBF6EE = follows the theme via CSS
+  var --plate), plateAlpha (86), titleColor, kickerColor, logoColor ("" = house), logoAlign, textAlign; Look tab has all of
+  them + «Header with picture: back to default». Files: lib/gen.ts, ReportView.tsx, GenManager.tsx.

@@ -416,6 +416,20 @@ const LK = {
   prevNone: { pl: "Brak gotowego raportu: napisz jeden w zakładce Test.", en: "No finished report yet: write one in the Test tab.", it: "Nessun report pronto: scrivine uno nella scheda Prova." },
   header: { pl: "Nagłówek raportu", en: "Report header", it: "Intestazione del report" },
   headerPic: { pl: "Ile widać obrazu w nagłówku (%)", en: "How much of the picture shows in the header (%)", it: "Quanto si vede l'immagine nell'intestazione (%)" },
+  headerFade: { pl: "Obraz zanika od góry do dołu", en: "The picture fades from the top down", it: "L'immagine sfuma dall'alto verso il basso" },
+  plate: { pl: "Tło pod napisami (prostokąt)", en: "Background under the texts (a plate)", it: "Sfondo sotto le scritte (riquadro)" },
+  plateAlpha: { pl: "Krycie tła pod napisami (%)", en: "Opacity of the plate under the texts (%)", it: "Opacità dello sfondo sotto le scritte (%)" },
+  plateColor: { pl: "Kolor tła pod napisami", en: "Colour of the plate", it: "Colore dello sfondo delle scritte" },
+  titleColor: { pl: "Kolor tytułu", en: "Colour of the title", it: "Colore del titolo" },
+  kickerColor: { pl: "Kolor małej linii nad tytułem", en: "Colour of the small line above the title", it: "Colore della riga piccola sopra il titolo" },
+  logoColor: { pl: "Kolor logo", en: "Colour of the logo", it: "Colore del logo" },
+  houseColour: { pl: "Kolor domu (domyślny)", en: "House colour (default)", it: "Colore della casa (predefinito)" },
+  logoAlign: { pl: "Położenie logo", en: "Where the logo sits", it: "Posizione del logo" },
+  textAlign: { pl: "Położenie napisów", en: "Where the texts sit", it: "Posizione delle scritte" },
+  left: { pl: "Do lewej", en: "Left", it: "A sinistra" },
+  center: { pl: "Na środku", en: "Centre", it: "Al centro" },
+  right: { pl: "Do prawej", en: "Right", it: "A destra" },
+  headerReset: { pl: "Nagłówek z obrazem: domyślne", en: "Header with picture: back to default", it: "Intestazione con immagine: torna al predefinito" },
   headerLogo: { pl: "Logo House of Venus na górze nagłówka", en: "House of Venus logo at the top of the header", it: "Logo House of Venus in alto nell'intestazione" },
   plain: { pl: "Gładki (domyślny, bez obrazu)", en: "Plain (default, no picture)", it: "Semplice (predefinito, senza immagine)" },
   image: { pl: "Rozjaśniony obraz raportu w tle, logo na górze", en: "The report picture lightened in the background, logo on top", it: "Immagine del report schiarita sullo sfondo, logo in alto" },
@@ -477,11 +491,34 @@ function LookEditor({ look, set, onSave, pending }: { look: GenLook; set: (l: Ge
             ))}
           </div>
           {look.header === "image" && (
-            <div className="mt-3 grid gap-2 sm:max-w-md">
+            <div className="mt-3 grid gap-3 rounded-xl border border-black/10 p-3 sm:grid-cols-2 dark:border-white/15">
               <label className="text-xs">{LK.headerPic[L]}
-                <NumInput type="number" className={inputClass} min={5} max={60} value={look.headerPic} onChange={(e) => set({ ...look, headerPic: Math.min(60, Math.max(5, Number(e.target.value) || 22)) })} />
+                <NumInput type="number" className={cn(inputClass, "mt-1")} min={5} max={100} value={look.headerPic} onChange={(e) => set({ ...look, headerPic: Math.min(100, Math.max(5, Number(e.target.value) || 35)) })} />
               </label>
+              <label className="text-xs">{LK.plateAlpha[L]}
+                <NumInput type="number" className={cn(inputClass, "mt-1")} min={0} max={100} value={look.plateAlpha} onChange={(e) => set({ ...look, plateAlpha: Math.min(100, Math.max(0, Number(e.target.value) || 0)) })} />
+              </label>
+              <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={look.headerFade} onChange={(e) => set({ ...look, headerFade: e.target.checked })} />{LK.headerFade[L]}</label>
+              <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={look.plate} onChange={(e) => set({ ...look, plate: e.target.checked })} />{LK.plate[L]}</label>
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={look.headerLogo} onChange={(e) => set({ ...look, headerLogo: e.target.checked })} />{LK.headerLogo[L]}</label>
+              <span />
+              {(["plateColor", "titleColor", "kickerColor", "logoColor"] as const).map((k) => (
+                <div key={k} className="flex items-center justify-between gap-2 text-xs">
+                  <span>{LK[k][L]}</span>
+                  <span className="flex items-center gap-1.5">
+                    <input type="color" value={look[k] || (k === "plateColor" ? "#FBF6EE" : k === "kickerColor" ? "#C6A15B" : "#1A1418")} onChange={(e) => set({ ...look, [k]: e.target.value })} className="h-8 w-10 cursor-pointer rounded border border-black/10 bg-transparent dark:border-white/15" />
+                    <button type="button" className="h-8 rounded-md border border-black/10 px-2 dark:border-white/15" title={LK.houseColour[L]} onClick={() => set({ ...look, [k]: k === "plateColor" ? "#FBF6EE" : "" })}>↺</button>
+                  </span>
+                </div>
+              ))}
+              {(["logoAlign", "textAlign"] as const).map((k) => (
+                <label key={k} className="text-xs">{LK[k][L]}
+                  <select className={cn(inputClass, "mt-1")} value={look[k]} onChange={(e) => set({ ...look, [k]: e.target.value as "left" | "center" | "right" })}>
+                    {(["left", "center", "right"] as const).map((x) => <option key={x} value={x}>{LK[x][L]}</option>)}
+                  </select>
+                </label>
+              ))}
+              <button type="button" className={cn(btnGhost, "sm:col-span-2")} onClick={() => set({ ...look, headerPic: LOOK_DEFAULT.headerPic, headerLogo: LOOK_DEFAULT.headerLogo, headerFade: LOOK_DEFAULT.headerFade, plate: LOOK_DEFAULT.plate, plateColor: LOOK_DEFAULT.plateColor, plateAlpha: LOOK_DEFAULT.plateAlpha, titleColor: "", kickerColor: "", logoColor: "", logoAlign: LOOK_DEFAULT.logoAlign, textAlign: LOOK_DEFAULT.textAlign })}>↺ {LK.headerReset[L]}</button>
             </div>
           )}
         </div>

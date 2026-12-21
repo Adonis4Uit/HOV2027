@@ -176,31 +176,38 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
       </div>
     );
   const name = String(o.gift?.to || "");
+  // The plate behind the texts: the colour of Admin › Look at its % (the app's own dark colour by default in the app).
+  // With the default colour the plate follows the theme (light / dark); a colour chosen in the admin is used as it is.
+  const plateCustom = !!look?.plateColor && look.plateColor !== "#FBF6EE";
+  const plateBg = `color-mix(in srgb, var(--plate) ${look?.plateAlpha ?? 86}%, transparent)`;
   return (
     <article className="space-y-6">
-      <header className={cn("relative isolate overflow-hidden rounded-2xl p-6 sm:p-8", app ? "border border-[color:var(--app-gold)]/35 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.4),rgb(var(--app-deep)/.8))]" : "border border-hairline bg-[linear-gradient(160deg,#fbf6ee,#f3e8f3)] dark:bg-[linear-gradient(160deg,#1c1424,#120d1a)]")}>
-        {/* Admin › Reports › Look › «image»: the report's own picture behind the whole header, lightened (only a hint of
-            it shows, % in the Look tab), with a veil in the header colour so the text always reads, and the House of
-            Venus logo on top in the middle. */}
+      <header style={plateCustom ? ({ ["--plate" as string]: look!.plateColor } as React.CSSProperties) : undefined} className={cn("relative isolate overflow-hidden rounded-2xl p-6 sm:p-8", !plateCustom && (app ? "[--plate:#1A1220]" : "[--plate:#FBF6EE] dark:[--plate:#1C1424]"), app ? "border border-[color:var(--app-gold)]/35 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.4),rgb(var(--app-deep)/.8))]" : "border border-hairline bg-[linear-gradient(160deg,#fbf6ee,#f3e8f3)] dark:bg-[linear-gradient(160deg,#1c1424,#120d1a)]")}>
+        {/* Admin › Reports › Look › «image» (everything editable there): the report's picture behind the header, fading
+            from the top down; the House of Venus logo; the texts on a plate in the colour and % chosen, so they always read. */}
         {pic && (
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={pic} alt="" className="h-full w-full object-cover" style={{ opacity: (look?.headerPic ?? 22) / 100 }} />
-            <div className="absolute inset-0" style={{ background: app ? "linear-gradient(180deg, rgb(var(--app-deep) / .15), rgb(var(--app-deep) / .55))" : "linear-gradient(180deg, rgba(251,246,238,.15), rgba(251,246,238,.6))" }} />
+            <img src={pic} alt="" className="h-full w-full object-cover" style={{ opacity: (look?.headerPic ?? 35) / 100, ...(look?.headerFade !== false ? { maskImage: "linear-gradient(to bottom, #000 0%, #000 25%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 25%, transparent 100%)" } : {}) }} />
           </div>
         )}
         {pic && look?.headerLogo !== false && (
-          <div className={cn("mb-5 flex justify-center", app ? "text-[#E6CB91]" : "text-ink")}>
-            <Logo className="h-9 w-auto sm:h-11" />
+          <div className={cn("mb-5 flex", look?.logoAlign === "left" ? "justify-start" : look?.logoAlign === "right" ? "justify-end" : "justify-center", !look?.logoColor && (app ? "text-[#E6CB91]" : "text-ink"))} style={look?.logoColor ? { color: look.logoColor } : undefined}>
+            <span className="rounded-full px-5 py-2" style={look?.plate !== false ? { background: plateBg } : undefined}><Logo className="h-8 w-auto sm:h-10" /></span>
           </div>
         )}
-        <p className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase">{kicker} · #{o.number}{o.is_test ? ` · ${t("test")}` : ""}</p>
+        <div
+          className={cn(pic && look?.plate !== false && "rounded-xl px-5 py-4 shadow-[0_10px_30px_-18px_rgba(0,0,0,.5)] backdrop-blur-[2px]", pic && "w-fit max-w-full", pic && look?.textAlign === "center" && "mx-auto text-center", pic && look?.textAlign === "right" && "ml-auto text-right")}
+          style={pic && look?.plate !== false ? { background: plateBg } : undefined}
+        >
+        <p className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase" style={pic && look?.kickerColor ? { color: look.kickerColor } : undefined}>{kicker} · #{o.number}{o.is_test ? ` · ${t("test")}` : ""}</p>
         {(() => { const tt = splitTitle(o.title || kicker); return (
-          <h1 className={cn("mt-2", ink)}>
+          <h1 className={cn("mt-2", ink)} style={pic && look?.titleColor ? { color: look.titleColor } : undefined}>
             <span className="block font-display text-[clamp(1.8rem,4.5vw,2.8rem)] leading-[1.05]">{tt.title}</span>
             {tt.name && <span className="mt-1.5 block font-display text-[clamp(1.15rem,2.6vw,1.6rem)] leading-tight text-[#8A6A33] italic dark:text-[#e6c98c]">{tt.name}</span>}
           </h1>
         ); })()}
+        </div>
         {name && <p className={cn("mt-2 text-sm", mute)}><Icon name="gift" className="mr-1 inline h-4 w-4 text-[#C6A15B]" />{t("forGift", { n: name })}</p>}
         <p className={cn("mt-3 inline-flex rounded-full px-3 py-1 text-[11px] tracking-[0.14em] uppercase", o.status === "ready" ? "bg-[#C6A15B]/20 text-[#8A6A33] dark:text-[#e6c98c]" : "bg-current/10", app && "text-[color:var(--app-ink)]")}>{t(`st.${o.status}` as "st.ready")}</p>
       </header>
