@@ -1,6 +1,6 @@
 # Messaggio per riprendere (da incollare in un nuovo account Claude)
 
-> Aggiornato alla fine di ogni sessione. Ultimo: sessione 37, 21/12/2026 ore 19:35.
+> Aggiornato alla fine di ogni sessione. Ultimo: sessione 38 (ancora aperta), 22/12/2026 ore 00:10.
 > Il sito online: vedi l'ultimo commit di `main` (tutto pubblicato; HANDOFF «Session 37» dice cosa è dove).
 
 ```
@@ -53,6 +53,15 @@ sito e della dashboard esiste in polacco (predefinito), inglese e italiano.
   pagina, link all'impostazione, interruttore.
 - Il browser non c'è nella sandbox: si controlla con il codice, i typecheck e anteprime fatte con Playwright su file
   locali; dillo quando una cosa non l'hai potuta provare dal vivo.
+
+3b) NOVITÀ DELLA SESSIONE 38 (leggi «Session 38» in fondo a HANDOFF)
+Fatto e online: pianeti 3D con mappe vere; ascendente nel cielo di nascita; tutte le idee 3D 31–41; colori dalla foto con
+scansione; tarocchi che cambiano mazzo dal vivo con i nomi giusti; sipario del report a tutto schermo; Admin › Lab Test;
+Admin › Editor del pannello; corretti checkout e pagina doppia sopra la dashboard.
+IN ATTESA DEL MIO SÌ in Supabase: supabase/sql/2026-12-21_admin_test_money_nav_titles.sql (soldi e Venus Point di prova
+per gli admin, menu «Solo per me», nomi delle carte per mazzo). Chiedimi conferma prima di rilanciarla.
+DOPO: nomi delle carte in Admin › Oracolo › Mazzi (colonna titles); migliorare i pezzi 3D più vecchi; idea 21 (24 icone di
+moda); chiedermi delle idee 31–120, A/B/C e 3D 11–30 e 42–50.
 
 4) A CHE PUNTO SIAMO (sessioni 36-37, 21/12)
 Sessione 36: report più veloci, passaporto, 10 report nuovi, «Esplora la casa», IA semplice, chiavi IA (dettagli HANDOFF).
