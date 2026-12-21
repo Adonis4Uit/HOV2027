@@ -8901,5 +8901,23 @@
         "d": "The House of Venus assistant."
       }
     }
+  },
+  "VenusSystem": {
+    "title": "Venus's system",
+    "lead": "The Sun, Mercury, Venus and the Earth where they are today.",
+    "play": "▶ Let time run",
+    "pause": "Pause",
+    "today": "Today",
+    "hint": "Drag sideways to turn · tap a planet",
+    "now": "Now in",
+    "retro": "Retrograde",
+    "direct": "Direct",
+    "open": "Open the planet page",
+    "here": "You are here: from the Earth we look at the sky.",
+    "close": "Close",
+    "sun": "Sun",
+    "mercury": "Mercury",
+    "venus": "Venus",
+    "earth": "Earth"
   }
 }

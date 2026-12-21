@@ -27,6 +27,9 @@ import { SkyToday } from "@/components/home/SkyToday";
 import { ReviewsBand } from "@/components/home/ReviewsBand";
 import { WeekAhead } from "@/components/sky/WeekAhead";
 import { VenusNow } from "@/components/sky/VenusNow";
+import { VenusSystem } from "@/components/sky/VenusSystem";
+import { eclipticLongitude, toZodiac } from "@hov/astro";
+import { retrograde } from "@/lib/sky";
 import { ElementQuiz } from "@/components/quiz/ElementQuiz";
 import { venusNow, weekAhead } from "@/lib/sky";
 import { signNames } from "@/lib/i18n-helpers";
@@ -55,7 +58,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   };
   const [{ signs, signsIn }, ui, imgs] = await Promise.all([signNames(), getUiMedia(), getSiteImages()]);
   const vn = venusNow();
+  const tv = await getTranslations("VenusSystem");
+  const signOf = (b: "Sun" | "Mercury" | "Venus") => signs[toZodiac(eclipticLongitude(b, new Date())).sign];
   const blocks: Record<HomeBlockKey, React.ReactNode> = {
+    venusSystem: (
+      <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 md:py-20">
+        <VenusSystem
+          today={{ sun: { sign: signOf("Sun") }, mercury: { sign: signOf("Mercury"), retro: retrograde("Mercury").retro }, venus: { sign: signOf("Venus"), retro: retrograde("Venus").retro } }}
+          labels={{ title: tv("title"), lead: tv("lead"), play: tv("play"), pause: tv("pause"), today: tv("today"), hint: tv("hint"), now: tv("now"), retro: tv("retro"), direct: tv("direct"), open: tv("open"), here: tv("here"), close: tv("close"),
+            names: { sun: tv("sun"), mercury: tv("mercury"), venus: tv("venus"), earth: tv("earth") } }}
+        />
+      </section>
+    ),
     weekAhead: <WeekAhead events={weekAhead()} image={ui["decor.night-window"]} signs={signs} />,
     venusNow: (
       <section className="mx-auto max-w-[1440px] px-6 py-16 md:py-20">

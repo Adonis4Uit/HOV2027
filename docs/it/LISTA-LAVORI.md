@@ -8,6 +8,8 @@
 - Adonis non ha tempo di provare adesso: andare avanti con tutto (finire quello aperto, idee 3D e non 3D, creare immagini e icone).
 - Crediti Higgsfield alle 18:45: **298,63** (piano Plus). **Nota di Adonis:** quando i crediti staranno per finire farà un nuovo
   abbonamento / account e lo collegherà a tutti gli account di Claude. Non vuol dire consumarli adesso: sempre modelli economici.
+- (19:24) Dorso nuovo per il mazzo di Venere in stile House of Venus; quello di oggi resta come scelta. **Fatto 19:35** (3 proposte, messa la n. 1; si cambia in Oracolo › Mazzi).
+- (19:23) Finire l'idea dei tarocchi: **fatto** (gesto per girare la carta). Idea 1 sistema di Venere in Home: **fatta**.
 - Fatto stasera: pianeti 3D con la fase di oggi (idea 3D 2), bordo d'oro delle carte (idea 7, prima parte), cifre che
   cadono in Numerologia (idea 10). Restano le idee 3D 1, 3, 4, 5, 6, 7 (gesto per girare), 8.
 - Icone dei 10 report nuovi: **fatte 18:52** (nano_banana_2, 15 crediti), collegate ai report.

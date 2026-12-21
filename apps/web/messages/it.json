@@ -8901,5 +8901,23 @@
         "d": "L'assistente di House of Venus."
       }
     }
+  },
+  "VenusSystem": {
+    "title": "Il sistema di Venere",
+    "lead": "Il Sole, Mercurio, Venere e la Terra dove sono oggi.",
+    "play": "▶ Fai scorrere il tempo",
+    "pause": "Pausa",
+    "today": "Oggi",
+    "hint": "Trascina di lato per girare · tocca un pianeta",
+    "now": "Ora in",
+    "retro": "Retrogrado",
+    "direct": "Diretto",
+    "open": "Apri la scheda del pianeta",
+    "here": "Sei qui: dalla Terra guardiamo il cielo.",
+    "close": "Chiudi",
+    "sun": "Sole",
+    "mercury": "Mercurio",
+    "venus": "Venere",
+    "earth": "Terra"
   }
 }

@@ -8901,5 +8901,23 @@
         "d": "Asystentka House of Venus."
       }
     }
+  },
+  "VenusSystem": {
+    "title": "System Wenus",
+    "lead": "Słońce, Merkury, Wenus i Ziemia tam, gdzie są dziś.",
+    "play": "▶ Puść czas",
+    "pause": "Pauza",
+    "today": "Dziś",
+    "hint": "Przesuń w bok, aby obrócić · dotknij planety",
+    "now": "Teraz w znaku",
+    "retro": "Retrogradacja",
+    "direct": "Ruch prosty",
+    "open": "Otwórz kartę planety",
+    "here": "Tu jesteś: z Ziemi patrzymy na niebo.",
+    "close": "Zamknij",
+    "sun": "Słońce",
+    "mercury": "Merkury",
+    "venus": "Wenus",
+    "earth": "Ziemia"
   }
 }

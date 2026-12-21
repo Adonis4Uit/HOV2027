@@ -2348,3 +2348,14 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   globals.css (reduced motion = none), shown at the top of the Numerology result; key Numerology.fall.
 - 19:40 pushed to main (tsc90 exit 0). RIPRESA.md rewritten for session 37 (state, next steps, deploy versions).
   Next: 3D ideas 1, 3, 4, 5, 6, 7 (flip gesture), 8; idea 21 (24 icons); ask about 31–120, A/B/C, 3D 11–50.
+- 19:23 owner: go on, also finish the tarot idea (flip gesture). Done: ArcanumCard swipe sideways / round button turns the
+  card over to the deck back (CardBack), a swipe does not open the link.
+- 19:24 owner: the Venus deck back (today drawn in code when `tarot_decks.back` is null) is not nice: keep it as an
+  option and make a new House of Venus back. Higgsfield nano_banana_2 2:3 ×3 (4.5 cr): 0ffb1a5e, 293e0277, 62617a40 →
+  import to media/gen/decks/venus-back-<n>.jpg; presets picker in Admin › Oracle › Decks › back (DecksManager).
+- 19:35 backs imported (response 2520) to Storage media/gen/decks/venus-back-{1,2,3}.png; `tarot_decks.back` of «venus" set
+  to n. 1 by SQL (was null = drawn back). DecksManager: «Ready backs» picker (drawn + the 3, `BACK_PRESETS`).
+- 19:50 3D idea 1 done: `components/sky/VenusSystem.tsx` (SVG in perspective, mean orbital elements + equation of the
+  centre, drag to turn, ▶ time, Today, tap → card with today's sign/retro from the server + link), Home block
+  `venusSystem` (lib/sections.ts, needs «astrology»; label in SectionsManager), keys VenusSystem.*. Checked with
+  Playwright + esbuild (/home/claude/vs).

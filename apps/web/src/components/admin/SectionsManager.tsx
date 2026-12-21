@@ -68,6 +68,7 @@ const B: Record<HomeBlockKey, T3> = {
   zine: { pl: "Pasek zinu (najnowszy numer)", en: "Zine band (latest issue)", it: "Banda della zine (ultimo numero)" },
   reviews: { pl: "Opinie (przewijane)", en: "Reviews (scrolling)", it: "Recensioni (a scorrimento)" },
   weekAhead: { pl: "Najbliższe dwa tygodnie na niebie", en: "The next two weeks in the sky", it: "Le prossime due settimane in cielo" },
+  venusSystem: { pl: "System Wenus 3D (Słońce, Merkury, Wenus, Ziemia dziś; dotknij planety)", en: "Venus's system in 3D (Sun, Mercury, Venus, Earth today; tap a planet)", it: "Il sistema di Venere in 3D (Sole, Mercurio, Venere, Terra oggi; tocca un pianeta)" },
   venusNow: { pl: "Wenus teraz (znak, postęp, następny znak)", en: "Venus now (sign, progress, next sign)", it: "Venere ora (segno, avanzamento, prossimo segno)" },
   quiz: { pl: "Quiz żywiołów", en: "Element quiz", it: "Quiz degli elementi" },
   social: { pl: "Social: podgląd ostatnich postów", en: "Social: preview of the latest posts", it: "Social: anteprima degli ultimi post" },
