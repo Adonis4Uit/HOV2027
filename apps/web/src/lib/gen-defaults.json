@@ -974,7 +974,7 @@
    },
    "image": "",
    "order": 11,
-   "icon": "/media/reports/year.webp",
+   "icon": "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/reports/natal_full.jpg",
    "calc": "natal",
    "title": {
     "pl": "Pełny horoskop urodzeniowy",
@@ -1108,7 +1108,7 @@
    },
    "image": "",
    "order": 12,
-   "icon": "/media/reports/tarot.webp",
+   "icon": "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/reports/venus_question.jpg",
    "calc": "numerology",
    "title": {
     "pl": "Twoje pytanie do Wenus",
@@ -1334,7 +1334,7 @@
    },
    "image": "",
    "order": 13,
-   "icon": "/media/reports/calculators.webp",
+   "icon": "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/reports/decision.jpg",
    "calc": "year",
    "title": {
     "pl": "Decyzja do podjęcia",
@@ -1468,7 +1468,7 @@
    },
    "image": "",
    "order": 14,
-   "icon": "/media/reports/first_letter.webp",
+   "icon": "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/reports/style_dna.jpg",
    "calc": "natal",
    "title": {
     "pl": "DNA twojego stylu",
@@ -1669,7 +1669,7 @@
    },
    "image": "",
    "order": 15,
-   "icon": "/media/reports/couple.webp",
+   "icon": "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/reports/friendship.jpg",
    "calc": "couple",
    "title": {
     "pl": "Raport przyjaźni",
@@ -1788,7 +1788,7 @@
    },
    "image": "",
    "order": 16,
-   "icon": "/media/reports/business.webp",
+   "icon": "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/reports/career.jpg",
    "calc": "matrix",
    "title": {
     "pl": "Praca i talent",
@@ -1926,7 +1926,7 @@
    },
    "image": "",
    "order": 17,
-   "icon": "/media/reports/angel.webp",
+   "icon": "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/reports/moon_cycle.jpg",
    "calc": "natal",
    "title": {
     "pl": "Twój Księżyc",
@@ -2060,7 +2060,7 @@
    },
    "image": "",
    "order": 18,
-   "icon": "/media/reports/energies.webp",
+   "icon": "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/reports/self_love.jpg",
    "calc": "matrix",
    "title": {
     "pl": "Powrót do siebie",
@@ -2198,7 +2198,7 @@
    },
    "image": "",
    "order": 19,
-   "icon": "/media/reports/house.webp",
+   "icon": "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/reports/wardrobe_reset.jpg",
    "calc": "numerology",
    "title": {
     "pl": "Reset szafy",
@@ -2377,7 +2377,7 @@
    },
    "image": "",
    "order": 20,
-   "icon": "/media/reports/baby.webp",
+   "icon": "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/reports/family.jpg",
    "calc": "couple",
    "title": {
     "pl": "Rodzic i dziecko",

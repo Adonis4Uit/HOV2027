@@ -4,6 +4,12 @@
 > riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 21/12/2026 ore 12:30 (sessione 35, fine). Il sito online è al commit 4215c4e.
 
 
+### Richieste del 21/12 ore 18:43 (sessione 37)
+- Adonis non ha tempo di provare adesso: andare avanti con tutto (finire quello aperto, idee 3D e non 3D, creare immagini e icone).
+- Crediti Higgsfield alle 18:45: **298,63** (piano Plus). **Nota di Adonis:** quando i crediti staranno per finire farà un nuovo
+  abbonamento / account e lo collegherà a tutti gli account di Claude. Non vuol dire consumarli adesso: sempre modelli economici.
+- Icone dei 10 report nuovi: in corso (nano_banana_2, 15 crediti).
+
 ### Richieste del 21/12 ore 15:03 (sessione 37)
 - R32. I report nuovi davano «Something went wrong: product» (Reset del guardaroba, La tua Luna). **Fatto 15:08**: i 10 report nuovi
   sono stati aggiunti alle impostazioni salvate (prima c'erano solo i 10 vecchi). Ordine di prova n. 12 in scrittura.
@@ -67,6 +73,8 @@
 9. Provare l'APK, l'app Windows e l'AppImage Linux su dispositivi veri.
 10. Controllare dal telefono il video `n_home` della pagina Venere.
 11. Gemini: scegliere in Costi il tipo (gratuito / credito API), visto che ora l'account ha la fatturazione.
+11b. Higgsfield: quando i crediti stanno per finire (oggi 298,63), nuovo abbonamento / account da collegare a tutti gli account di Claude.
+11c. Quando hai tempo: provare le correzioni del 21/12 pomeriggio (pallino grigio, PDF continuo, intestazione con immagine, schede Extra, spiegazione semplice intera, scanner «Dalla galleria», staff senza limiti).
 
 ### Grandi lavori non iniziati
 12. **HOV APP standalone**: interfaccia dentro l'APK, contenuti sincronizzati dal sito, cache, aggiornamento all'apertura / ogni X ore, impostazioni nell'app e nell'admin.

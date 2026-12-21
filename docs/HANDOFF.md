@@ -2322,3 +2322,11 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - 15:34 deployed: hov-gen v16 (3b87128), hov-vision v13 (now a stub from the repo, 3b87128, includes loadKeys of an earlier
   session), hov-deep v9 (c567d06; v8 had a duplicate `prof` name → boot error for ~1 min, fixed). All three answer.
   Site main = c567d06 (typecheck tsc86 exit 0).
+- 18:43 owner: no time to test now; go on with everything (finish what is open, ideas 3D and not 3D, create images/icons if
+  needed). Higgsfield: 298.63 credits (plan Plus). Owner note: when the credits are near the end he will make another
+  subscription/account and connect it to all the Claude accounts (noted in LISTA-LAVORI, owner to-dos).
+- 18:47 icons of the 10 new reports: Higgsfield nano_banana_2 1:1, 1.5 cr each (15 cr). Jobs: natal_full 0ea9462a,
+  venus_question eed4ba09, decision d5d57a9c, style_dna e9a3e88d, friendship 40511f58, career 9a47c79f, moon_cycle ac77f9a2,
+  self_love 37d2c18d, wardrobe_reset 7858c9d7, family 2d436a39 → import to media/reports/<key>.webp via hov-import.
+- 18:52 icons imported (response 2509, 10/10, 480 px JPEG) to Storage `media/gen/reports/<key>.jpg`; saved
+  `ai_gen.products.<key>.icon` set by SQL only where the borrowed icon was still there; `gen-defaults.json` updated too.
