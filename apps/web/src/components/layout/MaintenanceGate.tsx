@@ -1,4 +1,5 @@
 "use client";
+import { useFeature } from "@/components/ui/SiteUi";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Logo } from "@/components/brand/Logo";
@@ -65,16 +66,19 @@ function StaffBar({ labels, maint }: { labels: Labels; maint: Maintenance }) {
   const [pending, start] = useTransition();
   const router = useRouter();
   const last = useRef(0);
+  // Default: shown only at the top of the page, gone while scrolling. Switch «maintBarSticky» on = always shown.
+  const sticky = useFeature("maintBarSticky");
   useEffect(() => {
     const on = () => {
       const y = window.scrollY;
       if (Math.abs(y - last.current) < 6) return;
-      setAway(y > last.current && y > 80);
+      setAway(!sticky && y > 80);
       last.current = y;
     };
+    on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
-  }, []);
+  }, [sticky]);
   if (hidden) return null;
   return (
     <div
@@ -82,7 +86,8 @@ function StaffBar({ labels, maint }: { labels: Labels; maint: Maintenance }) {
       className={cn(
         "pointer-events-none fixed inset-x-0 z-[60] flex justify-center px-3 transition-[transform,opacity] duration-500 ease-[cubic-bezier(.2,.8,.2,1)]",
         "top-[calc(var(--hov-header-h,64px)+8px)]",
-        away ? "-translate-y-[140%] opacity-0" : "translate-y-0 opacity-100",
+        // Gone = really gone: no invisible box left over the header (it blocked the menu, bell, profile and bag).
+        away ? "invisible -translate-y-[140%] opacity-0 [&_*]:pointer-events-none" : "translate-y-0 opacity-100",
       )}
     >
       <div className="pointer-events-auto relative flex w-full max-w-xl items-center gap-3 overflow-hidden rounded-2xl border border-white/40 bg-[#C6A15B]/70 px-3 py-2 text-[#1A140C] shadow-[0_18px_40px_-20px_rgba(0,0,0,.55)] backdrop-blur-md backdrop-saturate-150">

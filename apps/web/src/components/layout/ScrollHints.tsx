@@ -303,7 +303,8 @@ function StripCues({ path }: { path: string }) {
       const right = Math.max(6, c.host.clientWidth - (el.offsetLeft + el.offsetWidth) + 6);
       c.cue.style.top = `${top}px`;
       c.cue.style.right = `${right}px`;
-      const end = el.hasAttribute("data-at-end") || el.scrollWidth <= el.clientWidth + 8;
+      // At the end (a little margin for snap and padding) or nothing to scroll: hidden.
+      const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 24 || el.scrollWidth <= el.clientWidth + 8;
       c.cue.style.opacity = end ? "0" : "1";
       c.cue.style.pointerEvents = end ? "none" : "auto";
     };
