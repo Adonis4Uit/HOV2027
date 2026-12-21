@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { withDeck, type Deck } from "@/lib/decks";
+import { isReadyCard, withDeck, type Deck } from "@/lib/decks";
 import { meaningIn, NUMBERS } from "@/lib/numbers";
 import type { OracleData } from "@/lib/oracle";
 import { ARCANA, arcanumIn } from "@/lib/tarot";
@@ -25,6 +25,17 @@ export function OracleProvider({ value, children }: { value: OracleData; childre
     } catch {}
   }, []);
   const deck = value.decks.find((d) => d.slug === slug) ?? value.decks[0];
+  // The 22 cards of a deck chosen by the visitor are fetched in advance (our own ready files only), so that the card of the
+  // day, the preview and the whole deck are there at once, wherever the page is.
+  useEffect(() => {
+    if (!slug || !deck) return;
+    const list = withDeck(value.arcana, deck).map((a) => a.image).filter(isReadyCard);
+    let stop = false;
+    const id = window.setTimeout(async () => {
+      for (let i = 0; i < list.length && !stop; i += 4) await Promise.all(list.slice(i, i + 4).map((u) => new Promise<void>((r) => { const im = new window.Image(); im.onload = im.onerror = () => r(); im.src = u; })));
+    }, 150);
+    return () => { stop = true; window.clearTimeout(id); };
+  }, [slug, deck, value.arcana]);
   const ctx = useMemo(() => ({ ...value, arcana: withDeck(value.arcana, deck), deck, setDeck }), [value, deck, setDeck]);
   return <C.Provider value={ctx}>{children}</C.Provider>;
 }

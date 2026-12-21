@@ -79,35 +79,11 @@ export const isClassic = (deck?: { slug: string } | null) => !!deck && CLASSIC_D
 /** Card proportions per deck (width / height). The 1909 cards are narrower than the house cards. */
 export const deckRatio = (deck?: { slug: string } | null) => (deck?.slug === "rws" ? 0.57 : 2 / 3);
 
-/** Public-domain high resolution scans of the 1909 Rider–Waite–Smith deck (Wikimedia Commons). */
-export const RWS_HD: Record<number, string> = {
-  1: "https://upload.wikimedia.org/wikipedia/commons/d/de/RWS_Tarot_01_Magician.jpg",
-  2: "https://upload.wikimedia.org/wikipedia/commons/8/88/RWS_Tarot_02_High_Priestess.jpg",
-  3: "https://upload.wikimedia.org/wikipedia/commons/d/d2/RWS_Tarot_03_Empress.jpg",
-  4: "https://upload.wikimedia.org/wikipedia/commons/c/c3/RWS_Tarot_04_Emperor.jpg",
-  5: "https://upload.wikimedia.org/wikipedia/commons/8/8d/RWS_Tarot_05_Hierophant.jpg",
-  6: "https://upload.wikimedia.org/wikipedia/commons/3/3a/TheLovers.jpg",
-  7: "https://upload.wikimedia.org/wikipedia/commons/9/9b/RWS_Tarot_07_Chariot.jpg",
-  8: "https://upload.wikimedia.org/wikipedia/commons/e/e0/RWS_Tarot_11_Justice.jpg",
-  9: "https://upload.wikimedia.org/wikipedia/commons/4/4d/RWS_Tarot_09_Hermit.jpg",
-  10: "https://upload.wikimedia.org/wikipedia/commons/3/3c/RWS_Tarot_10_Wheel_of_Fortune.jpg",
-  11: "https://upload.wikimedia.org/wikipedia/commons/f/f5/RWS_Tarot_08_Strength.jpg",
-  12: "https://upload.wikimedia.org/wikipedia/commons/2/2b/RWS_Tarot_12_Hanged_Man.jpg",
-  13: "https://upload.wikimedia.org/wikipedia/commons/d/d7/RWS_Tarot_13_Death.jpg",
-  14: "https://upload.wikimedia.org/wikipedia/commons/f/f8/RWS_Tarot_14_Temperance.jpg",
-  15: "https://upload.wikimedia.org/wikipedia/commons/5/55/RWS_Tarot_15_Devil.jpg",
-  16: "https://upload.wikimedia.org/wikipedia/commons/5/53/RWS_Tarot_16_Tower.jpg",
-  17: "https://upload.wikimedia.org/wikipedia/commons/d/db/RWS_Tarot_17_Star.jpg",
-  18: "https://upload.wikimedia.org/wikipedia/commons/7/7f/RWS_Tarot_18_Moon.jpg",
-  19: "https://upload.wikimedia.org/wikipedia/commons/1/17/RWS_Tarot_19_Sun.jpg",
-  20: "https://upload.wikimedia.org/wikipedia/commons/d/dd/RWS_Tarot_20_Judgement.jpg",
-  21: "https://upload.wikimedia.org/wikipedia/commons/f/ff/RWS_Tarot_21_World.jpg",
-  22: "https://upload.wikimedia.org/wikipedia/commons/9/90/RWS_Tarot_00_Fool.jpg",
-};
-/** Local copy used when a remote scan cannot be loaded. */
-export const localCard = (src: string) => {
-  const n = Object.entries(RWS_HD).find(([, u]) => u === src)?.[0];
-  // The local files follow the printed numbers: 8 = Strength, 11 = Justice.
-  const f = n === "8" ? "11" : n === "11" ? "8" : n;
-  return f ? `/media/decks/rws/${f.padStart(2, "0")}.webp` : null;
-};
+/** The 1909 Rider–Waite–Smith cards (public domain, scans from Wikimedia Commons), kept on our own site since 22/12:
+ * the files follow the numbers printed on the cards (8 = Strength, 11 = Justice). */
+const rwsFile = (n: number) => String(n === 8 ? 11 : n === 11 ? 8 : n).padStart(2, "0");
+export const RWS_HD: Record<number, string> = Object.fromEntries(Array.from({ length: 22 }, (_, i) => [i + 1, `/media/decks/rws/hd/${rwsFile(i + 1)}.webp`]));
+/** The smaller copy, used when the large one cannot be loaded. */
+export const localCard = (src: string) => (src.startsWith("/media/decks/rws/hd/") ? src.replace("/hd/", "/") : null);
+/** Ready files of our own: sent as they are, without waiting for the image optimiser. */
+export const isReadyCard = (src: unknown): src is string => typeof src === "string" && src.startsWith("/media/decks/");

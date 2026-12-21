@@ -2504,3 +2504,16 @@ virgo	21.5	Brigitte Bardot	1934-09-28
     Diana Vreeland left out: sources disagree (29 July / 29 September), her Sun sign would change. No photos: sign emblems.
   - Checked with Playwright at 390 and 1280 px: no page errors, no sideways scroll.
 - NEXT: half-done list items (images 2.0, admin at 390 px, fixed server-action key, scanner v2, list clean-up).
+- 22/12 00:19 owner: on /tarot, changing the deck still leaves the other cards as they were at the first load; the first card
+  at the top of the page (card of the day) does not change either («same thing as before, not solved»). His idea: make the
+  cards appear while scrolling, so they can be updated. → TOP PRIORITY.
+- 22/12 00:4x done (deck change): cause = browsers keep the previous picture in an <img> until the new one arrives, and the new
+  ones were slow (Rider–Waite scans from Wikimedia through the image optimiser; card 6 answered 404). Now `CardImage` gives every
+  picture its own <img> (`key`), hides the old one at once, shows ♀ while waiting and turns the new card in (`hov-card-in`);
+  the Rider–Waite scans live in `public/media/decks/rws/hd/` (640 px, public domain); files in /media/decks/ skip the optimiser;
+  `OracleProvider` fetches the 22 cards of the chosen deck in advance. Tested with 1.5 s of delay on every picture: card of the
+  day and whole deck change with all three decks. Not yet confirmed by the owner on his phone.
+- Server actions after a publication: `apps/web/scripts/next-build.mjs` keeps one key in `<site>/private_files/.actions-key`
+  when the build runs on the hosting. Two builds with the same key gave the same action ids. Whether the hosting build can
+  see that folder is not verified (the build log says «action key lasting» or «of this build»).
+- Scanner v2 (AI that looks at the photo) was already done: `askVision("garment")` in `tools/Scanner.tsx`, Admin › AI › vision.
