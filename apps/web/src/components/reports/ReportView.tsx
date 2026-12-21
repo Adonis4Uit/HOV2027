@@ -85,7 +85,7 @@ export function ReportBody({ text, app = false, middle, explain, explainL, pics 
 }
 
 /** The report as PDF: the cover (banner, facts, cards) and the text with its pictures, in the house engine. */
-export async function reportPdf(o: GenOrder, kicker: string, locale: string, banner?: string | null, signs?: Record<string, string>, look?: GenLook, pics: ReportPic[] = []) {
+export async function reportPdf(o: GenOrder, kicker: string, locale: string, banner?: string | null, signs?: Record<string, string>, look?: GenLook, pics: ReportPic[] = [], open: boolean | Window | null = false) {
   const v = reportVisuals(o, locale, signs, kicker, look);
   const ch = v.chart;
   const blocks = splitBlocks(o.body ?? "");
@@ -114,6 +114,7 @@ export async function reportPdf(o: GenOrder, kicker: string, locale: string, ban
     images,
     layout: { ...(look?.pdf ?? {}), ...(lay.pdf ?? {}) },
     closing: v.banner ? { banner: bn } : undefined,
+    open,
   });
 }
 
@@ -221,7 +222,16 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
         <>
           <div className="flex flex-wrap gap-2">
             <button type="button" className={btn} disabled={pdfBusy} onClick={async () => { setPdfBusy(true); try { await reportPdf(o, kicker, locale, banner, signs, look, look?.inText === false ? [] : pics); } finally { setPdfBusy(false); } }}><Icon name="upload" className="h-4 w-4 rotate-180" />{pdfBusy ? "…" : t("pdf")}</button>
-            <button type="button" className={btn} onClick={() => printReport(o.title || kicker, cleanReport(o.body!), kicker, new Date(o.ready_at ?? o.created_at).toLocaleDateString(locale))}><Icon name="journal" className="h-4 w-4" />{t("print")}</button>
+            <button type="button" className={btn} disabled={pdfBusy} onClick={async () => {
+              // «Print»: the same pages as the PDF (cover, every fact, the cards, the pictures), opened to print; the plain
+              // text print stays as a fallback when the PDF cannot be made.
+              setPdfBusy(true);
+              const w = window.open("", "_blank");
+              if (w) w.document.write(`<p style="font:14px sans-serif;padding:24px">…</p>`);
+              try { await reportPdf(o, kicker, locale, banner, signs, look, look?.inText === false ? [] : pics, w ?? true); }
+              catch { w?.close(); printReport(o.title || kicker, cleanReport(o.body!), kicker, new Date(o.ready_at ?? o.created_at).toLocaleDateString(locale)); }
+              finally { setPdfBusy(false); }
+            }}><Icon name="journal" className="h-4 w-4" />{t("print")}</button>
             <button type="button" className={btn} onClick={() => downloadText(`${o.title ?? kicker}\n\n${cleanReport(o.body!)}`, `house-of-venus-${o.number}`)}><Icon name="journal" className="h-4 w-4" />TXT</button>
             <button type="button" className={btn} onClick={async () => { await navigator.clipboard.writeText(`${o.title}\n\n${o.body}`); setCopied(true); window.setTimeout(() => setCopied(false), 1800); }}><Icon name="check" className="h-4 w-4" />{copied ? t("copied") : t("copy")}</button>
             {typeof navigator !== "undefined" && "share" in navigator && <button type="button" className={btn} onClick={() => void navigator.share({ title: o.title ?? "", text: o.body!.slice(0, 600) }).catch(() => {})}><Icon name="social" className="h-4 w-4" />{t("share")}</button>}

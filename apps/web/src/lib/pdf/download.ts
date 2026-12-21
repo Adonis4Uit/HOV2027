@@ -5,11 +5,13 @@ import type { PdfOptions } from "./markdown-pdf";
  * Make a PDF in the browser and save it (or open it): the engine and its fonts load only when needed.
  * For AI texts, reports, admin exports and any document a visitor can download.
  */
-export async function downloadPdf(o: PdfOptions & { file: string; open?: boolean }) {
+/** `open`: true = a new tab; a window opened at the tap (so the browser does not block it) = the PDF goes there. */
+export async function downloadPdf(o: PdfOptions & { file: string; open?: boolean | Window | null }) {
   const { markdownPdf } = await import("./markdown-pdf");
   const bytes = await markdownPdf(o);
   const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: "application/pdf" }));
-  if (o.open) window.open(url, "_blank", "noopener");
+  if (o.open && typeof o.open === "object") o.open.location.href = url;
+  else if (o.open) window.open(url, "_blank", "noopener");
   else {
     const a = document.createElement("a");
     a.href = url;
