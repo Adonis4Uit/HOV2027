@@ -2382,3 +2382,5 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - 20:45 3D idea 6 done: `components/venus/SignWardrobe.tsx` (CSS 3D doors opening on view / tap, up to 6 pieces swaying on
   a gold rail, tap = turn round with name/fabric/price/link), in /venus/[sign] «pieces» section above the rail; feature
   `signWardrobe`; keys SignWardrobe.*. Not checked visually (CSS only).
+- 20:55 tsc95 exit 0, pushed to main. 3D idea 3 left: SkyStage «birth» mode exists; to add: the ascendant on the horizon
+  (needs the birth city / coordinates from the profile). Next after that: idea 21 (24 icons), ask about 31–120, A/B/C, 3D 11–50.

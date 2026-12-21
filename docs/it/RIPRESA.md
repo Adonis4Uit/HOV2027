@@ -31,7 +31,7 @@ sito e della dashboard esiste in polacco (predefinito), inglese e italiano.
   nohup sh -c "cd ~/tsccheck/r && git fetch -q origin tsc && git checkout -q -f FETCH_HEAD && cd apps/web &&
   ../../node_modules/.bin/tsc --noEmit -p tsconfig.json > ~/tsccheck/tscNN.log 2>&1; echo exit: \$? >> ~/tsccheck/tscNN.log" > /dev/null 2>&1 &
   dopo ~70 s `tail ~/tsccheck/tscNN.log` (ogni chiamata dura max 13 s: niente sleep lunghi). Su `main` solo con «exit: 0».
-  L'ultimo log usato è tsc94.
+  L'ultimo log usato è tsc95.
 - Migrazioni Supabase (apply_migration): mi compare una conferma da accettare. AVVISAMI PRIMA di lanciarla, dimmi cosa
   fa in parole semplici; se scade senza risposta, non rilanciarla finché non ti rispondo. SQL salvato in supabase/sql/.
 - Funzioni edge con codice nel repo (hov-gen, hov-ai, hov-deep, hov-mail…): si pubblicano come «stub» che importa il
@@ -70,8 +70,8 @@ Numerologia; n. 9 era già fatta (matrice 3D).
 5) DA FARE ADESSO (in ordine) — tutto anche nell'HOV APP con la sua grafica
 a. Adonis non ha ancora provato le correzioni del pomeriggio del 21/12: chiedigli com'è andata (pallino, PDF,
    intestazione, Extra, pianeti 3D sul telefono).
-b. Idee 3D approvate che restano: 3 cielo di nascita in 3D (SkyStage ne copre una parte: aggiungere ascendente
-   all'orizzonte e trascinamento) e 6 guardaroba dei segni. Fatte il 21/12 sera: 1 sistema di Venere in Home, 2 pianeti
+b. Idea 3D approvata che resta: 3, cielo di nascita in 3D (SkyStage ha già la modalità «nascita»: aggiungere l'ascendente
+   all'orizzonte con la città di nascita del profilo). Fatta anche la 6 (guardaroba 3D nelle pagine dei segni). Fatte il 21/12 sera: 1 sistema di Venere in Home, 2 pianeti
    3D, 4 pentagramma, 5 anello dei segni, 7 carte (bordo d'oro, gesto per girarle), 8 mazzo che si mescola in 3D, 10 cifre.
    Dorso nuovo del mazzo di Venere con il logo ufficiale (gli altri 3 dorsi e quello disegnato si scelgono in Oracolo › Mazzi).
    Intestazione dei report: riquadro dietro alle scritte e tutto regolabile in Report HOV › Aspetto.

@@ -83,7 +83,7 @@ Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per 
 
 1. ✅ (21/12 sera) **Sistema solare di Venere** (Home): Sole, Mercurio, Venere, Terra in 3D con le orbite vere di oggi; tocchi un pianeta e si apre la sua scheda (segno di adesso, retrogrado sì/no).
 2. ✅ (21/12 sera) **Venere che gira** su ogni pagina di pianeta: globo 3D con nuvole che scorrono, luce del Sole dalla parte giusta per la data, fase come la vedi dalla Terra.
-3. **Il tuo cielo di nascita in 3D**: la sfera celeste del momento in cui sei nato, con il tuo ascendente all'orizzonte; trascini e vedi dove stavano i pianeti.
+3. ◐ (c'è già la modalità «nascita» della vista del cielo a schermo intero; manca l'ascendente all'orizzonte, serve la città di nascita del profilo) **Il tuo cielo di nascita in 3D**: la sfera celeste del momento in cui sei nato, con il tuo ascendente all'orizzonte; trascini e vedi dove stavano i pianeti.
 4. ✅ (21/12 sera) **Il pentagramma di Venere**: la rosa a cinque petali che Venere disegna in 8 anni, che si traccia in 3D mentre il tempo scorre; tocchi un petalo e vedi la data della congiunzione.
 5. ✅ (21/12 sera) **Ruota zodiacale da toccare**: dodici segni su un anello 3D di vetro e oro; giri l'anello e il segno davanti mostra colori, tessuti e capi del negozio.
 6. ✅ (21/12 sera) **Guardaroba dei segni**: un armadio 3D che si apre con le ante; dentro i capi del tuo segno di Venere appesi che si girano al tocco.
