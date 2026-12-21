@@ -2014,3 +2014,6 @@ Owner's notes of 21/12 (all from his phone screenshots). Replies to the owner on
 - Idea 23 richer birthday capsule; owner's notes on 31-120; HOV APP standalone.
 - Report page in the HOV APP: small pictures are computed on the server only on the site page (the app loads the
   order in the browser): add them there too if wanted.
+
+- 10:24 owner: What's new now lists every novelty since 19/12 (sessions 25–34), 71 items; toggle kind `feature`
+  (Features switches: aiHelper, heroBack, menuGroups, venusSignGrid, legalBanner, scrollPeek).
