@@ -6,6 +6,7 @@
  * (src/lib/vision-settings.ts); calls are the table `vision_calls`; the work is done by the Supabase
  * Edge Function `hov-vision` with the secrets NANOGPT_API_KEY and ARLIAI_API_KEY_TEXT.
  */
+import { AiKeysCard } from "./AiKeysCard";
 import { useLocale } from "next-intl";
 import { Icon as SIcon } from "@/components/aistudio/Icon";
 import { useEffect, useMemo, useState, useTransition } from "react";
@@ -403,6 +404,7 @@ export function AiManager({ initial, aiInitial, calls, startTab, genInitial }: {
       {tab === "providers" && (
         <>
           <AiProvidersList />
+          <AiKeysCard ai={aiInitial} />
           <Card title={t.keys} action={<button type="button" onClick={loadStatus} className={btnGhost}>{t.recheck}</button>}>
             <ul className="space-y-2">
               {keyRow("NANOGPT_API_KEY", status ? status.keys?.nanogpt ?? false : undefined)}

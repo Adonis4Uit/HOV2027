@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "ai-keys-pasted", date: "2026-12-21", area: "admin", admin: "/admin/ai?tab=providers",
+    title: l("Klucze AI: Supabase albo wklejone", "AI keys: Supabase or pasted", "Chiavi IA: Supabase o incollate"),
+    what: l("Klucz można wkleić w panelu (zapisany zaszyfrowany w Supabase Vault): lista, pokaż, kopiuj, zmień, usuń, włącz/wyłącz. Dla każdej usługi wybierasz: tylko Supabase, tylko wklejone albo oba.", "A key can be pasted in the admin (stored encrypted in Supabase Vault): list, show, copy, edit, delete, on/off. For each service choose: only Supabase, only pasted, or both.", "Una chiave si può incollare nell'admin (salvata cifrata in Supabase Vault): elenco, mostra, copia, modifica, elimina, accesa/spenta. Per ogni servizio scegli: solo Supabase, solo incollate o entrambe."),
+    where: l("AI Venus Mini › Dostawcy i klucze › «Klucze wklejone tutaj».", "AI Venus Mini › Providers & keys › «Keys pasted here».", "AI Venus Mini › Fornitori e chiavi › «Chiavi incollate qui».") },
   { id: "admin-search", date: "2026-12-21", area: "admin", admin: "/admin",
     title: l("Wyszukiwarka całego panelu", "Search the whole admin", "Cerca in tutto l'admin"),
     what: l("Lupa obok dzwonka (i Ctrl K): znajduje sekcje, narzędzia, zakładki, przełączniki, rzeczy, osoby i zamówienia. Każdy wynik pokazuje ścieżkę (Admin › … › …) i przycisk «i», który mówi, co to jest. Przełącznik otwiera się dokładnie na swoim miejscu.", "A magnifier next to the bell (and Ctrl K): finds sections, tools, tabs, switches, pieces, people and orders. Every result shows its path (Admin › … › …) and an «i» button saying what it is. A switch opens right where it is.", "Lente accanto alla campanella (e Ctrl K): trova sezioni, strumenti, schede, interruttori, capi, persone e ordini. Ogni risultato mostra il percorso (Admin › … › …) e un pulsante «i» che dice cos'è. Un interruttore si apre proprio al suo posto."),

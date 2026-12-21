@@ -35,7 +35,11 @@ export type AiSettings = {
   off: string[];
   /** AI Venus Studio itself: its look and the password asked at the entrance. */
   studio: AiStudioLook;
+  /** Where the keys of each provider come from: the Supabase function secrets, the keys pasted in the admin, or both
+   *  (secrets first). Missing = both. Read by the Edge Functions (providers.ts loadKeys). */
+  keysrc?: Record<string, KeySource>;
 };
+export type KeySource = "supabase" | "pasted" | "both";
 /** Skins of AI Venus Studio: ivory (light), duo (plum side bar, light pages), night (the first dark look). */
 export const STUDIO_SKINS = ["ivory", "duo", "night"] as const;
 export type StudioSkin = (typeof STUDIO_SKINS)[number];
@@ -169,6 +173,7 @@ export function normalizeAi(v: unknown): AiSettings {
       : AI_DEFAULT.subs,
     brain: normalizeBrain(o.brain),
     off: Array.isArray(o.off) ? [...new Set((o.off as unknown[]).map((x) => String(x).slice(0, 30)))].slice(0, 40) : [],
+    keysrc: Object.fromEntries(Object.entries((o.keysrc && typeof o.keysrc === "object" ? o.keysrc : {}) as Record<string, unknown>).filter(([k, v]) => /^[a-z0-9_-]{2,40}$/.test(k) && (v === "supabase" || v === "pasted" || v === "both")).slice(0, 60)) as Record<string, KeySource>,
     studio: { skin: (STUDIO_SKINS as readonly string[]).includes(String(o.studio?.skin)) ? (o.studio!.skin as StudioSkin) : AI_STUDIO_DEFAULT.skin, gate: o.studio?.gate !== false },
   };
 }

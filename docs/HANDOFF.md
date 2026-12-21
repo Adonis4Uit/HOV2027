@@ -2211,3 +2211,8 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   default both; without the table nothing changes), `await loadKeys()` at the start of hov-ai/hov-deep/hov-gen/hov-vision
   handlers and in `chat()`. Still to do: the admin UI (list, add, show/copy, edit, delete, choose the source per
   provider) in Admin › AI › Providers & keys, then deploy hov-gen/hov-ai/hov-deep stubs (hov-vision is a full-file deploy).
+- 14:2x done (R14): migration `ai_keys_pasted_in_admin` APPLIED (owner confirmed); vault write/update/delete tested.
+  Admin UI `components/admin/AiKeysCard.tsx` in AI Venus Mini › Providers & keys (list with last 4 chars, show/copy =
+  super admin, edit, delete, on/off, source per provider saved in `site_settings.ai.keysrc`, reset = both);
+  `AiSettings.keysrc` + `KeySource` in `lib/ai-settings.ts`. Functions deployed on the new commit (hov-gen, hov-ai,
+  hov-deep). hov-vision is still the old full-file deploy v12: it does not read pasted keys yet.
