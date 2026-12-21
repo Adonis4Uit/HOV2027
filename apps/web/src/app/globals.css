@@ -151,6 +151,8 @@ footer:hover .hov-orbit { animation-duration: 40s; }
 @keyframes hov-orbit {
   to { transform: rotate(360deg); }
 }
+@keyframes hov-line-draw { to { stroke-dashoffset: 0; } }
+@keyframes hov-line-dot { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1); } }
 @keyframes hov-stage-draw {
   from { stroke-dashoffset: 600; }
   to { stroke-dashoffset: 0; }

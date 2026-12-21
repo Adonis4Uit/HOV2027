@@ -7193,7 +7193,7 @@
     "stagePaths": "Percorsi",
     "stageSheet": "Mostra o nascondi la scheda",
     "stageStyle": "Nello stile",
-    "stageHint": "Trascina per inclinare la matrice; tocca un punto per leggerlo. Esc chiude."
+    "stageHint": "Trascina per girare la matrice in 3D; due dita o la rotella del mouse per lo zoom; tocca un punto per leggerlo. Esc chiude."
   },
   "Angel": {
     "kicker": "Numeri e ore",
@@ -7935,7 +7935,8 @@
         "name": "Temperamento",
         "what": "Diagonale 3-5-7: passione e sensualità."
       }
-    }
+    },
+    "linesHint": "Tocca una di queste voci: vedrai la sua linea nel quadrato e cosa significa."
   },
   "Planets": {
     "kicker": "I pianeti",
@@ -8511,7 +8512,9 @@
       "3600": "1 h/s",
       "86400": "1 giorno/s",
       "604800": "1 sett./s"
-    }
+    },
+    "zoomIn": "Ingrandisci",
+    "zoomOut": "Riduci"
   },
   "HouseStory": {
     "kicker": "La storia della maison",

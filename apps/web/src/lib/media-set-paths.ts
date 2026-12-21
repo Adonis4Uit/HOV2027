@@ -299,7 +299,7 @@ export const SET_PATHS: Record<"d1" | "d2" | "d3", Record<string, string>> = {
   "number.2": "v3/number/2.png",
   "number.22": "v3/number/22.png",
   "number.3": "v3/number/3.png",
-  "number.33": "v3/number/33.png",
+  "number.33": "v3/number/33-b.png",
   "number.4": "v3/number/4.png",
   "number.5": "v3/number/5.png",
   "number.6": "v3/number/6.png",

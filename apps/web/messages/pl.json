@@ -7193,7 +7193,7 @@
     "stagePaths": "Ścieżki",
     "stageSheet": "Pokaż lub ukryj opis",
     "stageStyle": "W stylu",
-    "stageHint": "Przeciągnij, aby obrócić matrycę; dotknij punktu, aby go przeczytać. Esc zamyka."
+    "stageHint": "Przeciągnij, by obrócić matrycę w 3D; dwa palce lub kółko myszy przybliżają; dotknij punktu, by go przeczytać. Esc zamyka."
   },
   "Angel": {
     "kicker": "Liczby i godziny",
@@ -7935,7 +7935,8 @@
         "name": "Temperament",
         "what": "Przekątna 3-5-7: namiętność i zmysłowość."
       }
-    }
+    },
+    "linesHint": "Dotknij jednej z pozycji: zobaczysz jej linię w kwadracie i co mówi."
   },
   "Planets": {
     "kicker": "Planety",
@@ -8511,7 +8512,9 @@
       "3600": "1 h/s",
       "86400": "1 dzień/s",
       "604800": "1 tydz./s"
-    }
+    },
+    "zoomIn": "Przybliż",
+    "zoomOut": "Oddal"
   },
   "HouseStory": {
     "kicker": "Historia domu mody",

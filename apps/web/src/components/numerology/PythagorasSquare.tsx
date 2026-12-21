@@ -55,6 +55,7 @@ export function PythagorasSquare() {
             <p className="mt-6 text-[10px] tracking-[0.24em] text-muted uppercase">{t("work")}</p>
             <p className="mt-2 flex flex-wrap gap-2">{r.work.map((n, i) => <span key={i} className="rounded-full border border-hairline px-3 py-1 font-mono text-sm">{n}</span>)}</p>
             <p className="mt-6 text-[10px] tracking-[0.24em] text-muted uppercase">{t("linesTitle")}</p>
+            <p className="mt-1 flex items-center gap-2 text-xs text-gold"><span aria-hidden className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-gold" />{t("linesHint")}</p>
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {(Object.keys(LINES) as LineKey[]).map((k) => (
                 <button key={k} type="button" onClick={() => setLine((x) => (x === k ? null : k))} aria-pressed={line === k} className={cn("flex min-h-12 items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-[12px] leading-tight transition", line === k ? "border-gold bg-gold/10" : "border-hairline hover:border-ink")}>
@@ -67,17 +68,18 @@ export function PythagorasSquare() {
       </div>
       {r ? (
         <div>
-          <div className="mx-auto grid max-w-[420px] grid-cols-3 gap-2">
+          <div className="relative mx-auto grid max-w-[420px] grid-cols-3 gap-2">
             {GRID.map((d) => {
               const n = r.count[d]!;
               return (
                 <button key={d} type="button" onClick={() => { setCell(d); setLine(null); }} aria-pressed={!line && cell === d} className={cn("relative flex aspect-square flex-col items-center justify-center rounded-2xl border transition duration-300", hot.has(d) ? "border-gold bg-gold/15 shadow-[0_0_30px_-10px_rgba(198,161,91,.8)]" : n ? "border-hairline bg-surface/60 hover:border-ink" : "border-dashed border-hairline text-muted hover:border-ink")}>
                   <span className="absolute top-2 left-2.5 font-mono text-[10px] text-muted">{d}</span>
-                  <span className={cn("font-display leading-none break-all", n > 3 ? "text-xl" : "text-3xl sm:text-4xl")}>{n ? String(d).repeat(n) : "—"}</span>
-                  <span className="mt-1.5 line-clamp-1 px-1 text-[9px] tracking-[0.14em] text-muted uppercase">{t(`cells.${d}.name`)}</span>
+                  <span className={cn("block w-full px-2 text-center font-display leading-none tabular-nums break-all", n > 3 ? "text-lg sm:text-xl" : n > 2 ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl")}>{n ? String(d).repeat(n) : "—"}</span>
+                  <span className="mt-1.5 line-clamp-1 w-full px-1 text-center text-[9px] tracking-[0.14em] text-muted uppercase">{t(`cells.${d}.name`)}</span>
                 </button>
               );
             })}
+            {line && <LineDraw key={line} cells={LINES[line]} />}
           </div>
           <div key={line ?? cell} className="hov-rise mx-auto mt-6 max-w-[420px] rounded-2xl border border-hairline p-5">
             {line ? (
@@ -104,5 +106,21 @@ export function PythagorasSquare() {
         </div>
       )}
     </div>
+  );
+}
+
+/** The chosen row, column or diagonal drawn across the square, from its first cell to its last. */
+function LineDraw({ cells }: { cells: readonly number[] }) {
+  const at = (d: number) => { const i = GRID.indexOf(d); return [50 + (i % 3) * 100, 50 + Math.floor(i / 3) * 100] as const; };
+  const [a, b] = [at(cells[0]!), at(cells[cells.length - 1]!)];
+  const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1, ex = (dx / len) * 34, ey = (dy / len) * 34;
+  const [x1, y1, x2, y2] = [a[0] - ex, a[1] - ey, b[0] + ex, b[1] + ey];
+  const full = Math.hypot(x2 - x1, y2 - y1);
+  return (
+    <svg viewBox="0 0 300 300" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#C6A15B" strokeOpacity="0.25" strokeWidth="14" strokeLinecap="round" strokeDasharray={full} style={{ strokeDashoffset: full, animation: "hov-line-draw 0.9s cubic-bezier(.6,0,.2,1) forwards" }} />
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#C6A15B" strokeWidth="2.5" strokeLinecap="round" strokeDasharray={full} style={{ strokeDashoffset: full, animation: "hov-line-draw 0.9s cubic-bezier(.6,0,.2,1) forwards" }} />
+      {cells.map((d, i) => { const [x, y] = at(d); return <circle key={d} cx={x} cy={y} r="5" fill="#C6A15B" style={{ opacity: 0, transformBox: "fill-box", transformOrigin: "center", animation: `hov-line-dot 0.3s ease-out ${0.25 + i * 0.25}s forwards` }} />; })}
+    </svg>
   );
 }

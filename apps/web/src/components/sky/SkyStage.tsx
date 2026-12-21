@@ -12,11 +12,62 @@ const BODIES: Body[] = ["Moon", "Mercury", "Venus", "Sun", "Mars", "Jupiter", "S
 /** Stylised geocentric rings (not to scale): the Moon closest, Saturn outermost. */
 const RING: Record<Body, number> = { Moon: 0.26, Mercury: 0.38, Venus: 0.5, Sun: 0.62, Mars: 0.74, Jupiter: 0.86, Saturn: 0.98 };
 const COLOUR: Record<Body, string> = { Sun: "#F3C766", Moon: "#E6E3F0", Mercury: "#A9C4B4", Venus: "#F0A8BC", Mars: "#E0613F", Jupiter: "#C9A46A", Saturn: "#B9B2A0" };
-const SIZE: Record<Body, number> = { Sun: 13, Moon: 9, Mercury: 5, Venus: 7, Mars: 6, Jupiter: 10, Saturn: 9 };
+const SIZE: Record<Body, number> = { Sun: 15, Moon: 9, Mercury: 5.5, Venus: 8, Mars: 7, Jupiter: 12, Saturn: 10 };
 const GLYPH: Record<Body, string> = { Sun: "☉", Moon: "☽", Mercury: "☿", Venus: "♀", Mars: "♂", Jupiter: "♃", Saturn: "♄" };
 const ZG: Record<Sign, string> = { aries: "♈", taurus: "♉", gemini: "♊", cancer: "♋", leo: "♌", virgo: "♍", libra: "♎", scorpio: "♏", sagittarius: "♐", capricorn: "♑", aquarius: "♒", pisces: "♓" };
 const SPEEDS = [0, 1, 3600, 86400, 86400 * 7] as const; // seconds of sky per second of screen
 type Pos = Record<Body, { lon: number; retro: boolean }>;
+
+/** Shaded sphere lit from the upper left, in two colours. */
+const sphere = (ctx: CanvasRenderingContext2D, x: number, y: number, r: number, lit: string, dark: string) => {
+  const g = ctx.createRadialGradient(x - r * 0.4, y - r * 0.45, r * 0.08, x, y, r);
+  g.addColorStop(0, lit); g.addColorStop(0.7, dark); g.addColorStop(1, "#050409");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+};
+/** Each body drawn closer to how it looks: the Sun with its corona, Jupiter's bands, Saturn's rings, the Moon's seas. */
+function drawBody(ctx: CanvasRenderingContext2D, b: Body, x: number, y: number, r: number, t: number, tilt: number) {
+  const clip = (fn: () => void) => { ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip(); fn(); ctx.restore(); };
+  const ringBack = () => { ctx.strokeStyle = "rgba(232,221,194,0.55)"; ctx.lineWidth = Math.max(1, r * 0.28); ctx.beginPath(); ctx.ellipse(x, y, r * 2.1, r * 2.1 * tilt, -0.35, Math.PI, Math.PI * 2); ctx.stroke(); };
+  const ringFront = () => { ctx.strokeStyle = "rgba(232,221,194,0.9)"; ctx.lineWidth = Math.max(1, r * 0.28); ctx.beginPath(); ctx.ellipse(x, y, r * 2.1, r * 2.1 * tilt, -0.35, 0, Math.PI); ctx.stroke(); ctx.strokeStyle = "rgba(120,100,70,0.6)"; ctx.lineWidth = Math.max(0.6, r * 0.08); ctx.beginPath(); ctx.ellipse(x, y, r * 1.75, r * 1.75 * tilt, -0.35, 0, Math.PI); ctx.stroke(); };
+  switch (b) {
+    case "Sun": {
+      const c = ctx.createRadialGradient(x, y, r * 0.6, x, y, r * (3.4 + Math.sin(t / 700) * 0.2));
+      c.addColorStop(0, "rgba(255,214,120,0.75)"); c.addColorStop(0.4, "rgba(255,170,60,0.22)"); c.addColorStop(1, "rgba(255,150,40,0)");
+      ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r * 3.6, 0, Math.PI * 2); ctx.fill();
+      const g = ctx.createRadialGradient(x - r * 0.2, y - r * 0.2, 0, x, y, r);
+      g.addColorStop(0, "#FFFBE6"); g.addColorStop(0.55, "#FFD46B"); g.addColorStop(1, "#F08A24");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      return;
+    }
+    case "Moon":
+      sphere(ctx, x, y, r, "#F4F2EC", "#8E8B95");
+      clip(() => { ctx.fillStyle = "rgba(70,68,80,0.35)"; for (const [dx, dy, s] of [[-0.3, -0.1, 0.32], [0.25, 0.2, 0.22], [0.05, -0.4, 0.16], [-0.1, 0.45, 0.14]] as const) { ctx.beginPath(); ctx.arc(x + dx * r, y + dy * r, s * r, 0, Math.PI * 2); ctx.fill(); } });
+      return;
+    case "Mercury": sphere(ctx, x, y, r, "#D8D2C8", "#6E6A66"); return;
+    case "Venus":
+      sphere(ctx, x, y, r, "#FFF1D6", "#C99A5E");
+      clip(() => { ctx.strokeStyle = "rgba(255,250,235,0.12)"; ctx.lineWidth = r * 0.3; for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.ellipse(x, y + i * r * 0.45, r * 1.1, r * 0.22, 0.2, 0, Math.PI * 2); ctx.stroke(); } });
+      return;
+    case "Mars":
+      sphere(ctx, x, y, r, "#F2A070", "#9C3A1E");
+      clip(() => { ctx.fillStyle = "rgba(90,30,15,0.35)"; ctx.beginPath(); ctx.ellipse(x + r * 0.15, y + r * 0.1, r * 0.5, r * 0.25, 0.5, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "rgba(255,255,255,0.7)"; ctx.beginPath(); ctx.ellipse(x, y - r * 0.88, r * 0.35, r * 0.14, 0, 0, Math.PI * 2); ctx.fill(); });
+      return;
+    case "Jupiter":
+      sphere(ctx, x, y, r, "#F1DDB6", "#9A7650");
+      clip(() => {
+        const bands: [number, string][] = [[-0.62, "rgba(150,100,60,0.45)"], [-0.25, "rgba(190,130,80,0.45)"], [0.12, "rgba(140,90,55,0.5)"], [0.5, "rgba(180,125,80,0.4)"]];
+        for (const [o, c] of bands) { ctx.fillStyle = c; ctx.fillRect(x - r, y + o * r, r * 2, r * 0.16); }
+        ctx.fillStyle = "rgba(190,80,50,0.7)"; ctx.beginPath(); ctx.ellipse(x + r * 0.32, y + r * 0.32, r * 0.2, r * 0.11, 0, 0, Math.PI * 2); ctx.fill();
+      });
+      return;
+    case "Saturn":
+      ringBack();
+      sphere(ctx, x, y, r, "#F3E2B8", "#9C8458");
+      clip(() => { ctx.fillStyle = "rgba(150,120,70,0.35)"; ctx.fillRect(x - r, y - r * 0.15, r * 2, r * 0.14); ctx.fillRect(x - r, y + r * 0.3, r * 2, r * 0.1); });
+      ringFront();
+      return;
+  }
+}
 
 /**
  * The sky in 3D, full screen: the zodiac band in the colours of the signs and the seven planets on their rings at their
@@ -24,13 +75,17 @@ type Pos = Record<Body, { lon: number; retro: boolean }>;
  * Time runs live (or faster: one hour, one day, one week per second), with a date picker; «birth» mode shows the sky
  * of a birth date. Tap a planet for its sign and its page. Still for reduced motion.
  */
+/** A birth as «YYYY-MM-DD» or «YYYY-MM-DDTHH:MM» (local time); noon when the hour is unknown. */
+const birthDate = (b: string) => new Date(b.length > 10 ? `${b.slice(0, 16)}:00` : `${b}T12:00:00`);
+
 export function SkyStage({ onClose, birth, signs }: { onClose: () => void; birth?: string | null; signs: Record<string, string> }) {
   const t = useTranslations("SkyStage");
   const tb = useTranslations("Astrology.bodies");
+  const tp = useTranslations("Planets");
   const loc = useLocale();
   const cv = useRef<HTMLCanvasElement>(null);
   const [mode, setMode] = useState<"now" | "birth">(birth ? "birth" : "now");
-  const [when, setWhen] = useState(() => (birth && mode === "birth" ? new Date(`${birth}T12:00:00`) : new Date()));
+  const [when, setWhen] = useState(() => (birth && mode === "birth" ? birthDate(birth) : new Date()));
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
   const [pos, setPos] = useState<Pos | null>(null);
   const [pick, setPick] = useState<Body | null>("Venus");
@@ -120,9 +175,13 @@ export function SkyStage({ onClose, birth, signs }: { onClose: () => void; birth
       }
       // The Earth.
       const e = proj(0, 0);
-      const eg = ctx.createRadialGradient(e.x - 3, e.y - 3, 1, e.x, e.y, 10 * e.f);
-      eg.addColorStop(0, "#9CD3FF"); eg.addColorStop(1, "#1C4F8A");
-      ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(e.x, e.y, 8 * e.f, 0, Math.PI * 2); ctx.fill();
+      { const er = 9 * e.f * v.zoom ** 0.5;
+        const atm = ctx.createRadialGradient(e.x, e.y, er * 0.9, e.x, e.y, er * 1.6); atm.addColorStop(0, "rgba(120,190,255,0.45)"); atm.addColorStop(1, "rgba(120,190,255,0)");
+        ctx.fillStyle = atm; ctx.beginPath(); ctx.arc(e.x, e.y, er * 1.6, 0, Math.PI * 2); ctx.fill();
+        sphere(ctx, e.x, e.y, er, "#9CD3FF", "#1C4F8A");
+        ctx.save(); ctx.beginPath(); ctx.arc(e.x, e.y, er, 0, Math.PI * 2); ctx.clip(); ctx.fillStyle = "rgba(70,140,80,0.75)";
+        const sh = (now / 9000) % 1; for (const [dx, dy, w, h] of [[-0.3, -0.2, 0.45, 0.3], [0.35, 0.15, 0.3, 0.42], [-0.05, 0.5, 0.35, 0.18]] as const) { const xx = e.x + (((dx + sh * 2 + 1) % 2) - 1) * er; ctx.beginPath(); ctx.ellipse(xx, e.y + dy * er, w * er, h * er, 0.4, 0, Math.PI * 2); ctx.fill(); }
+        ctx.restore(); }
       // Planets, far ones first.
       const P = posRef.current;
       const pick = pickRef.current;
@@ -132,11 +191,8 @@ export function SkyStage({ onClose, birth, signs }: { onClose: () => void; birth
         for (const { b, p } of list) {
           const r = SIZE[b] * p.f * (pick === b ? 1.25 : 1);
           ctx.strokeStyle = COLOUR[b] + "55"; ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(p.x, p.y); ctx.stroke(); ctx.setLineDash([]);
-          const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 3.2);
-          glow.addColorStop(0, COLOUR[b] + "AA"); glow.addColorStop(1, COLOUR[b] + "00");
-          ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y, r * 3.2, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = COLOUR[b]; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
-          if (b === "Saturn") { ctx.strokeStyle = "#E8DDC2"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(p.x, p.y, r * 1.9, r * 0.6, -0.4, 0, Math.PI * 2); ctx.stroke(); }
+          if (pick === b) { const glow = ctx.createRadialGradient(p.x, p.y, r, p.x, p.y, r * 2.6); glow.addColorStop(0, COLOUR[b] + "88"); glow.addColorStop(1, COLOUR[b] + "00"); ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.6, 0, Math.PI * 2); ctx.fill(); }
+          drawBody(ctx, b, p.x, p.y, r, now, Math.max(0.18, Math.abs(Math.sin(v.pitch)) * 0.55 + 0.12));
           ctx.font = `${Math.round(12 * p.f)}px serif`; ctx.fillStyle = "#F3ECE0"; ctx.fillText(GLYPH[b] + (P[b].retro ? " ℞" : ""), p.x, p.y - r - 10 * p.f);
           hits.current.push({ b, x: p.x, y: p.y, r: Math.max(18, r * 2) });
         }
@@ -156,19 +212,36 @@ export function SkyStage({ onClose, birth, signs }: { onClose: () => void; birth
     return () => { document.removeEventListener("keydown", key); document.documentElement.style.overflow = o; };
   }, [onClose]);
 
+  const fingers = useRef(new Map<number, { x: number; y: number }>());
+  const pinchAt = useRef<{ d: number; z: number } | null>(null);
   const down = (e: React.PointerEvent<HTMLCanvasElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     const v = view.current;
+    fingers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (fingers.current.size === 2) {
+      const [a, b] = [...fingers.current.values()];
+      pinchAt.current = { d: Math.hypot(a!.x - b!.x, a!.y - b!.y), z: v.zoom };
+      v.drag = null;
+      return;
+    }
     v.drag = { x: e.clientX, y: e.clientY, yaw: v.yaw, pitch: v.pitch };
   };
   const move = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const v = view.current;
+    if (fingers.current.has(e.pointerId)) fingers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinchAt.current && fingers.current.size === 2) {
+      const [a, b] = [...fingers.current.values()];
+      v.zoom = Math.max(0.5, Math.min(3.5, pinchAt.current.z * (Math.hypot(a!.x - b!.x, a!.y - b!.y) / (pinchAt.current.d || 1))));
+      return;
+    }
     if (!v.drag) return;
     v.yaw = v.drag.yaw + (e.clientX - v.drag.x) * 0.008;
     v.pitch = Math.max(-0.1, Math.min(1.45, v.drag.pitch + (e.clientY - v.drag.y) * 0.006));
   };
   const up = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const v = view.current;
+    fingers.current.delete(e.pointerId);
+    if (pinchAt.current) { if (fingers.current.size < 2) pinchAt.current = null; v.drag = null; return; }
     const moved = v.drag ? Math.hypot(e.clientX - v.drag.x, e.clientY - v.drag.y) : 99;
     v.drag = null;
     if (moved < 6) {
@@ -179,15 +252,16 @@ export function SkyStage({ onClose, birth, signs }: { onClose: () => void; birth
     }
   };
   const setNow = useCallback(() => { setMode("now"); setWhen(new Date()); setSpeed(1); }, []);
-  const setBirth = useCallback(() => { if (!birth) return; setMode("birth"); setWhen(new Date(`${birth}T12:00:00`)); setSpeed(0); }, [birth]);
+  const setBirth = useCallback(() => { if (!birth) return; setMode("birth"); setWhen(birthDate(birth)); setSpeed(0); }, [birth]);
   const signOf = (lon: number) => SIGNS[Math.floor((((lon % 360) + 360) % 360) / 30)]!;
-  const dateStr = when.toISOString().slice(0, 16);
+  // The picker shows local time (not UTC), so what you choose is what the title says.
+  const dateStr = new Date(when.getTime() - when.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
   const btn = "inline-flex h-10 shrink-0 items-center rounded-full border border-white/20 px-3 text-[11px] tracking-[0.12em] uppercase transition hover:border-[#C6A15B]";
   const sel = pick && pos ? { b: pick, sign: signOf(pos[pick].lon), deg: Math.floor(pos[pick].lon % 30), retro: pos[pick].retro } : null;
 
   const ui = (
     <div role="dialog" aria-modal="true" aria-label={t("title")} className="fixed inset-0 z-[90] bg-[#06050A] text-[#F3ECE0]">
-      <canvas ref={cv} className="absolute inset-0 h-full w-full touch-none" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => (view.current.drag = null)} onWheel={(e) => { view.current.zoom = Math.max(0.6, Math.min(2.4, view.current.zoom * (e.deltaY < 0 ? 1.08 : 0.93))); }} />
+      <canvas ref={cv} className="absolute inset-0 h-full w-full touch-none" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={(e) => { fingers.current.delete(e.pointerId); pinchAt.current = null; view.current.drag = null; }} onWheel={(e) => { view.current.zoom = Math.max(0.5, Math.min(3.5, view.current.zoom * (e.deltaY < 0 ? 1.08 : 0.93))); }} />
       <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap items-start justify-between gap-2 p-3 sm:p-5">
         <div className="pointer-events-auto">
           <p className="text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{mode === "birth" ? t("birthKicker") : t("liveKicker")}</p>
@@ -197,6 +271,8 @@ export function SkyStage({ onClose, birth, signs }: { onClose: () => void; birth
           <button type="button" onClick={setNow} className={cn(btn, mode === "now" && speed === 1 && "border-[#C6A15B] text-[#C6A15B]")}>● {t("now")}</button>
           {birth && <button type="button" onClick={setBirth} className={cn(btn, mode === "birth" && "border-[#C6A15B] text-[#C6A15B]")}>✦ {t("birth")}</button>}
           <button type="button" onClick={() => (view.current.spin = !view.current.spin)} className={btn}>⟳ {t("turn")}</button>
+          <button type="button" aria-label={t("zoomOut")} onClick={() => (view.current.zoom = Math.max(0.5, view.current.zoom / 1.25))} className={cn(btn, "w-10 justify-center px-0 text-base")}>−</button>
+          <button type="button" aria-label={t("zoomIn")} onClick={() => (view.current.zoom = Math.min(3.5, view.current.zoom * 1.25))} className={cn(btn, "w-10 justify-center px-0 text-base")}>+</button>
           <button type="button" onClick={onClose} className="inline-flex h-10 items-center rounded-full bg-[#F3ECE0] px-4 text-[11px] tracking-[0.14em] text-[#06050A] uppercase">✕ {t("close")}</button>
         </div>
       </div>
@@ -209,6 +285,9 @@ export function SkyStage({ onClose, birth, signs }: { onClose: () => void; birth
           <div className="w-full rounded-2xl border border-white/15 bg-black/50 p-4 backdrop-blur lg:w-80">
             <p className="text-[10px] tracking-[0.24em] uppercase" style={{ color: COLOUR[sel.b] }}>{GLYPH[sel.b]} {tb(sel.b)}{sel.retro ? ` · ℞ ${t("retro")}` : ""}</p>
             <p className="mt-1 font-display text-2xl">{signs[sel.sign]} {sel.deg}°</p>
+            <p className="mt-1 text-[11px] tracking-[0.16em] text-white/55 uppercase">{tp(`${sel.b}.words` as "Venus.words")}</p>
+            <p className="mt-2 line-clamp-4 text-[13px] leading-relaxed text-white/75">{tp(`${sel.b}.meaning` as "Venus.meaning")}</p>
+            {sel.retro && <p className="mt-2 text-[12px] leading-relaxed text-[#F0A8BC]">{tp(`${sel.b}.retro` as "Venus.retro")}</p>}
             <div className="mt-3 flex flex-wrap gap-2 text-[10px] tracking-[0.18em] uppercase">
               <Link href={`/astrology/planets/${sel.b.toLowerCase()}`} className="rounded-full border border-white/20 px-3 py-1.5 hover:border-[#C6A15B]">{t("planetPage")} →</Link>
               <Link href={`/horoscope/${sel.sign}`} className="rounded-full border border-white/20 px-3 py-1.5 hover:border-[#C6A15B]">{signs[sel.sign]} →</Link>

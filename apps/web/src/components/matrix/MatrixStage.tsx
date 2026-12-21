@@ -42,21 +42,25 @@ const LINE_COLOUR: Record<string, string> = { personality: "#E8C547", talent: "#
 const ORDER: ProKey[] = ["E", "A", "B", "C", "D", "F", "G", "H", "I", "A1", "B1", "C1", "D1", "F1", "G1", "H1", "I1", "A2", "B2", "C2", "D2", "F2", "G2", "H2", "I2", "A3", "B3", "C3", "D3", "balance", "money", "love"];
 
 /**
- * The Venus Matrix full screen: a semi-3D octagram you tilt by dragging (or that turns slowly by itself), points
+ * The Venus Matrix full screen: a 3D octagram (real projection, pivot on the centre) you tilt by dragging (or that turns slowly by itself), points
  * that light up one by one, coloured paths (personality, talent, money, karma, love, father, mother, heart, work),
  * the ring of the ages with today marked, and for every point its card, energy and advice. Esc or ✕ closes it.
  */
 export function MatrixStage({ m, date, lang, sel, onSel, onClose }: { m: ProMatrix; date?: string; lang: Lang; sel: ProKey; onSel: (k: ProKey) => void; onClose: () => void }) {
   const t = useTranslations("MatrixPro");
   const { arcanum } = useOracle();
-  const [tilt, setTilt] = useState({ x: 28, y: -8 });
+  // A real 3D view: yaw turns around the vertical axis, pitch tilts it; the centre stays at the centre of the screen.
+  const [view, setView] = useState({ yaw: -18, pitch: 22 });
   const [spin, setSpin] = useState(true);
   const [zoom, setZoom] = useState(1);
   const [path, setPath] = useState<string | null>(null);
   const [lit, setLit] = useState(0);
   const [sheet, setSheet] = useState(true);
-  const drag = useRef<{ x: number; y: number; tx: number; ty: number } | null>(null);
+  const drag = useRef<{ x: number; y: number; yaw: number; pitch: number } | null>(null);
+  const touches = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ d: number; z: number } | null>(null);
   const reduce = useRef(false);
+  const stageRef = useRef<HTMLDivElement>(null);
 
   // Opening animation: the points light up one after the other (all at once with «reduce motion»).
   useEffect(() => {
@@ -66,17 +70,20 @@ export function MatrixStage({ m, date, lang, sel, onSel, onClose }: { m: ProMatr
     const id = setInterval(() => { i += 1; setLit(i); if (i >= ORDER.length) clearInterval(id); }, 55);
     return () => clearInterval(id);
   }, []);
-  // A slow turn while nobody touches it.
+  // A slow sway while nobody touches it: it turns left and right, so the depth shows and the numbers stay readable.
   useEffect(() => {
     if (!spin) return;
-    let raf = 0, last = performance.now();
+    let raf = 0;
+    const t0 = performance.now();
+    const base = view.yaw;
     const step = (now: number) => {
-      const dt = (now - last) / 1000; last = now;
-      setTilt((v) => ({ ...v, y: ((v.y + dt * 6 + 180) % 360) - 180 }));
+      const s = (now - t0) / 1000;
+      setView((v) => ({ ...v, yaw: base + Math.sin(s * 0.35) * 32 }));
       raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [spin]);
   // Esc closes, the page behind does not scroll.
   useEffect(() => {
@@ -86,6 +93,14 @@ export function MatrixStage({ m, date, lang, sel, onSel, onClose }: { m: ProMatr
     document.documentElement.style.overflow = "hidden";
     return () => { document.removeEventListener("keydown", key); document.documentElement.style.overflow = o; };
   }, [onClose]);
+  // The mouse wheel zooms (not the page).
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const wheel = (e: WheelEvent) => { e.preventDefault(); setZoom((z) => Math.min(2.6, Math.max(0.6, z * (e.deltaY > 0 ? 0.92 : 1.08)))); };
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => el.removeEventListener("wheel", wheel);
+  }, []);
 
   const shown = useMemo(() => new Set(ORDER.slice(0, lit)), [lit]);
   const hot = useMemo(() => new Set(path ? LINES[path] ?? [] : Object.values(LINES).find((l) => l.includes(sel)) ?? [sel]), [path, sel]);
@@ -93,29 +108,58 @@ export function MatrixStage({ m, date, lang, sel, onSel, onClose }: { m: ProMatr
     const name = path ?? Object.keys(LINES).find((n) => LINES[n]!.includes(k));
     return name && LINES[name]!.includes(k) ? LINE_COLOUR[name] ?? "#C6A15B" : "#C6A15B";
   };
-  const p = (k: ProKey) => POS[k]!;
-  const ln = (x: ProKey, y: ProKey, o = 1, colour?: string) => <line x1={p(x)[0]} y1={p(x)[1]} x2={p(y)[0]} y2={p(y)[1]} opacity={o} stroke={colour} />;
+  // Projection of a point (x, y around the centre, z toward the viewer) to the 440 × 440 stage.
+  const proj = useCallback((x: number, y: number, z: number) => {
+    const a = (view.yaw * Math.PI) / 180, b = (view.pitch * Math.PI) / 180;
+    const X = x - C, Y = y - C, Z = (z - 60) * 1.25; // the pivot is the centre (E), so it never leaves the middle
+    const x1 = X * Math.cos(a) + Z * Math.sin(a), z1 = -X * Math.sin(a) + Z * Math.cos(a);
+    const y2 = Y * Math.cos(b) - z1 * Math.sin(b), z2 = Y * Math.sin(b) + z1 * Math.cos(b);
+    const f = (900 / (900 - z2 - 40)) * zoom;
+    return { x: C + x1 * f, y: C + y2 * f, z: z2, f };
+  }, [view, zoom]);
+  const P = useMemo(() => Object.fromEntries((Object.keys(POS) as ProKey[]).map((k) => { const [x, y, z] = POS[k]!; return [k, proj(x, y, z)]; })) as Record<ProKey, { x: number; y: number; z: number; f: number }>, [proj]);
+  const ln = (x: ProKey, y: ProKey, o = 1, colour?: string, w?: number) => <line x1={P[x].x} y1={P[x].y} x2={P[y].x} y2={P[y].y} opacity={o} stroke={colour} strokeWidth={w} />;
   const line = useMemo(() => (date ? ageLine(m) : []), [m, date]);
   const age = date ? ageOn(date) : null;
   const now = date && line.length ? ageAt(line, age!).now : null;
   const card = arcanum(m[sel]);
   const role = ROLE[sel];
+  // Ring of the ages and a field of stars, both in 3D.
+  const ring = useMemo(() => Array.from({ length: 97 }, (_, i) => { const a = (i / 96) * Math.PI * 2; const q = proj(C + Math.cos(a) * (R + 26), C + Math.sin(a) * (R + 26), -6); return `${q.x.toFixed(1)},${q.y.toFixed(1)}`; }).join(" "), [proj]);
+  const stars = useMemo(() => Array.from({ length: 70 }, (_, i) => { const r = (n: number) => { const v = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return v - Math.floor(v); }; return [C + (r(1) - 0.5) * 760, C + (r(2) - 0.5) * 760, (r(3) - 0.5) * 260, 0.4 + r(4) * 1.2] as const; }), []);
+  const order = useMemo(() => (Object.keys(POS) as ProKey[]).slice().sort((a, b) => P[a].z - P[b].z), [P]);
 
   const down = useCallback((e: React.PointerEvent) => {
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    drag.current = { x: e.clientX, y: e.clientY, tx: tilt.x, ty: tilt.y };
+    touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     setSpin(false);
-  }, [tilt]);
+    if (touches.current.size === 2) {
+      const [a, b] = [...touches.current.values()];
+      pinch.current = { d: Math.hypot(a!.x - b!.x, a!.y - b!.y), z: zoom };
+      drag.current = null;
+    } else drag.current = { x: e.clientX, y: e.clientY, yaw: view.yaw, pitch: view.pitch };
+  }, [view, zoom]);
   const move = useCallback((e: React.PointerEvent) => {
+    if (touches.current.has(e.pointerId)) touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch.current && touches.current.size === 2) {
+      const [a, b] = [...touches.current.values()];
+      const d = Math.hypot(a!.x - b!.x, a!.y - b!.y);
+      setZoom(Math.min(2.6, Math.max(0.6, pinch.current.z * (d / (pinch.current.d || 1)))));
+      return;
+    }
     const d = drag.current;
     if (!d) return;
-    setTilt({ x: Math.max(-10, Math.min(60, d.tx - (e.clientY - d.y) * 0.25)), y: d.ty + (e.clientX - d.x) * 0.3 });
+    setView({ yaw: d.yaw + (e.clientX - d.x) * 0.35, pitch: Math.max(-70, Math.min(75, d.pitch + (e.clientY - d.y) * 0.3)) });
+  }, []);
+  const up = useCallback((e: React.PointerEvent) => {
+    touches.current.delete(e.pointerId);
+    if (touches.current.size < 2) pinch.current = null;
+    if (!touches.current.size) drag.current = null;
   }, []);
 
   const ui = (
     <div role="dialog" aria-modal="true" aria-label={t("title")} className="fixed inset-0 z-[90] flex flex-col bg-[#07060A] text-[#F3ECE0] lg:flex-row">
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-70" style={{ background: "radial-gradient(60% 60% at 50% 45%, rgba(155,107,255,.18), transparent 70%), radial-gradient(40% 40% at 80% 10%, rgba(198,161,91,.14), transparent 70%)" }} />
-      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(1px_1px_at_20%_30%,#fff,transparent),radial-gradient(1px_1px_at_70%_60%,#fff,transparent),radial-gradient(1px_1px_at_40%_80%,#fff,transparent),radial-gradient(1px_1px_at_85%_25%,#fff,transparent),radial-gradient(1px_1px_at_10%_70%,#fff,transparent)] [background-size:300px_300px]" />
 
       {/* The stage */}
       <div className="relative min-h-0 flex-1">
@@ -123,72 +167,74 @@ export function MatrixStage({ m, date, lang, sel, onSel, onClose }: { m: ProMatr
           <p className="min-w-0 truncate text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{t("kicker")}</p>
           <div className="flex shrink-0 gap-1.5">
             <button type="button" onClick={() => setSpin((s) => !s)} aria-pressed={spin} className={cn("h-10 rounded-full border px-3 text-[10px] tracking-[0.18em] uppercase", spin ? "border-[#C6A15B] text-[#C6A15B]" : "border-white/20")}>{t("stageSpin")}</button>
-            <button type="button" onClick={() => setZoom((z) => Math.max(0.7, +(z - 0.15).toFixed(2)))} aria-label={t("stageZoomOut")} className="h-10 w-10 rounded-full border border-white/20 text-lg">−</button>
-            <button type="button" onClick={() => setZoom((z) => Math.min(1.8, +(z + 0.15).toFixed(2)))} aria-label={t("stageZoomIn")} className="h-10 w-10 rounded-full border border-white/20 text-lg">+</button>
-            <button type="button" onClick={() => { setTilt({ x: 28, y: -8 }); setZoom(1); setPath(null); }} aria-label={t("stageReset")} className="h-10 w-10 rounded-full border border-white/20"><span aria-hidden className="text-base">↺</span></button>
+            <button type="button" onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.2).toFixed(2)))} aria-label={t("stageZoomOut")} className="h-10 w-10 rounded-full border border-white/20 text-lg">−</button>
+            <button type="button" onClick={() => setZoom((z) => Math.min(2.6, +(z + 0.2).toFixed(2)))} aria-label={t("stageZoomIn")} className="h-10 w-10 rounded-full border border-white/20 text-lg">+</button>
+            <button type="button" onClick={() => { setView({ yaw: -18, pitch: 22 }); setZoom(1); setPath(null); }} aria-label={t("stageReset")} className="h-10 w-10 rounded-full border border-white/20"><span aria-hidden className="text-base">↺</span></button>
             <button type="button" onClick={onClose} aria-label={t("stageClose")} className="h-10 w-10 rounded-full bg-[#F3ECE0] text-[#07060A]"><Icon name="close" className="mx-auto h-4 w-4" /></button>
           </div>
         </div>
 
-        <div className="absolute inset-0 flex touch-none items-center justify-center [perspective:1100px]" onPointerDown={down} onPointerMove={move} onPointerUp={() => (drag.current = null)} onPointerCancel={() => (drag.current = null)}>
-          <div className="relative aspect-square w-[min(92vw,78vh)] transition-transform duration-300 ease-out lg:w-[min(62vw,86vh)]" style={{ transform: `scale(${zoom}) rotateX(${tilt.x}deg) rotateZ(${tilt.y * 0.15}deg) rotateY(${Math.sin((tilt.y * Math.PI) / 180) * 18}deg)`, transformStyle: "preserve-3d" }}>
-            {/* Ring of the ages, flat on the «floor». */}
-            <svg viewBox="0 0 440 440" className="absolute inset-0 h-full w-full" aria-hidden>
-              <circle cx={C} cy={C} r={R + 26} fill="none" stroke="#C6A15B" strokeOpacity=".35" strokeDasharray="1 6" />
-              {line.filter((x) => Number.isInteger(x.age) && x.age % 10 === 0).map((x) => {
-                const a = Math.PI + (x.age / 80) * Math.PI * 2;
-                const rx = C + Math.cos(a) * (R + 26), ry = C + Math.sin(a) * (R + 26);
-                return <text key={x.age} x={rx} y={ry} dy="0.35em" textAnchor="middle" fontSize="8" fill="#F3ECE0" fillOpacity=".5">{x.age}</text>;
-              })}
-              {age != null && age <= 80 && (() => {
-                const a = Math.PI + (age / 80) * Math.PI * 2;
-                return <circle cx={C + Math.cos(a) * (R + 26)} cy={C + Math.sin(a) * (R + 26)} r="6" fill="#C6A15B" className="animate-pulse" />;
-              })()}
-              <g fill="none" strokeWidth="0.9" stroke="#C6A15B" className="[stroke-dasharray:600] [animation:hov-stage-draw_1.8s_ease-out_both] motion-reduce:[animation:none]">
-                {ln("A", "B", 0.8)}{ln("B", "C", 0.8)}{ln("C", "D", 0.8)}{ln("D", "A", 0.8)}
-                {ln("F", "G", 0.6)}{ln("G", "H", 0.6)}{ln("H", "I", 0.6)}{ln("I", "F", 0.6)}
-                {ln("A", "C", 0.3)}{ln("B", "D", 0.3)}{ln("F", "H", 0.2)}{ln("G", "I", 0.2)}
-                {ln("C2", "D2", 0.6)}{ln("C2", "money", 0.6)}{ln("D2", "love", 0.6)}
+        <div ref={stageRef} className="absolute inset-0 flex touch-none items-center justify-center pt-14 pb-24" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+          <svg viewBox="0 0 440 440" className="aspect-square h-auto max-h-full w-[min(100vw,100%)] max-w-full overflow-visible lg:w-auto lg:h-full" role="img" aria-label={t("title")}>
+            <defs>
+              <radialGradient id="hov-ms-sun" cx="40%" cy="35%" r="70%"><stop offset="0" stopColor="#FFF4CF" /><stop offset=".45" stopColor="#E8C770" /><stop offset="1" stopColor="#8A6A2E" /></radialGradient>
+              <radialGradient id="hov-ms-halo"><stop offset="0" stopColor="#E8C770" stopOpacity=".55" /><stop offset="1" stopColor="#E8C770" stopOpacity="0" /></radialGradient>
+              <radialGradient id="hov-ms-orb" cx="35%" cy="30%" r="75%"><stop offset="0" stopColor="#2B2536" /><stop offset="1" stopColor="#0B0A10" /></radialGradient>
+            </defs>
+            {stars.map(([x, y, z, r], i) => { const q = proj(x, y, z); return <circle key={i} cx={q.x} cy={q.y} r={r * q.f * 0.6} fill="#fff" opacity={0.25 + 0.4 * ((z + 130) / 260)} />; })}
+            <polyline points={ring} fill="none" stroke="#C6A15B" strokeOpacity=".35" strokeDasharray="1 6" />
+            {line.filter((x) => Number.isInteger(x.age) && x.age % 10 === 0).map((x) => {
+              const a = Math.PI + (x.age / 80) * Math.PI * 2;
+              const q = proj(C + Math.cos(a) * (R + 42), C + Math.sin(a) * (R + 42), -6);
+              return <text key={x.age} x={q.x} y={q.y} dy="0.35em" textAnchor="middle" fontSize={8 * q.f} fill="#F3ECE0" fillOpacity=".5">{x.age}</text>;
+            })}
+            {age != null && age <= 80 && (() => {
+              const a = Math.PI + (age / 80) * Math.PI * 2;
+              const q = proj(C + Math.cos(a) * (R + 26), C + Math.sin(a) * (R + 26), -6);
+              return <circle cx={q.x} cy={q.y} r={6 * q.f} fill="#C6A15B" className="animate-pulse" />;
+            })()}
+            <g fill="none" strokeWidth="0.9" stroke="#C6A15B" className="[stroke-dasharray:600] [animation:hov-stage-draw_1.8s_ease-out_both] motion-reduce:[animation:none]">
+              {ln("A", "B", 0.8)}{ln("B", "C", 0.8)}{ln("C", "D", 0.8)}{ln("D", "A", 0.8)}
+              {ln("F", "G", 0.6)}{ln("G", "H", 0.6)}{ln("H", "I", 0.6)}{ln("I", "F", 0.6)}
+              {(["A", "B", "C", "D", "F", "G", "H", "I"] as ProKey[]).map((k) => <g key={k}>{ln("E", k, 0.28)}</g>)}
+              {ln("C2", "D2", 0.6)}{ln("C2", "money", 0.6)}{ln("D2", "love", 0.6)}
+            </g>
+            {path && (
+              <g fill="none" strokeLinecap="round">
+                {LINES[path]!.slice(1).map((k, i) => <g key={k}>{ln(LINES[path]![i]!, k, 0.95, LINE_COLOUR[path], 2.6)}</g>)}
               </g>
-              {path && (
-                <g fill="none" strokeWidth="2.4" strokeLinecap="round">
-                  {LINES[path]!.slice(1).map((k, i) => <g key={k}>{ln(LINES[path]![i]!, k, 0.95, LINE_COLOUR[path])}</g>)}
-                </g>
-              )}
-            </svg>
-            {/* The points float above the floor, each at its own depth. */}
-            {(Object.keys(POS) as ProKey[]).map((k) => {
-              const [x, y, z] = p(k);
+            )}
+            {/* The points, the nearest drawn last; size and light follow the depth. */}
+            {order.map((k) => {
+              const q = P[k];
               const big = BIG.has(k);
-              const size = k === "E" ? 13 : big ? 10 : 7.2;
+              const r0 = k === "E" ? 26 : big ? 19 : 14;
+              const r = r0 * q.f;
               const on = sel === k;
               const glow = colourOf(k);
+              const isHot = hot.has(k);
+              const fog = Math.max(0.5, Math.min(1, 1 + q.z / 260));
               return (
-                <button
+                <g
                   key={k}
-                  type="button"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${k} · ${m[k]}`}
                   onPointerDown={(e) => e.stopPropagation()}
                   onClick={() => { onSel(k); setSheet(true); }}
-                  aria-label={`${k} · ${m[k]}`}
-                  className={cn("absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full font-mono transition-[opacity,transform,box-shadow] duration-500", shown.has(k) ? "opacity-100" : "scale-50 opacity-0")}
-                  style={{
-                    left: `${(x / 440) * 100}%`,
-                    top: `${(y / 440) * 100}%`,
-                    width: `${size}%`,
-                    height: `${size}%`,
-                    transform: `translate(-50%,-50%) translateZ(${z}px) rotateX(${-tilt.x}deg)`,
-                    background: on ? glow : hot.has(k) ? `${glow}40` : "rgba(12,11,13,.9)",
-                    border: `1px solid ${on || hot.has(k) ? glow : "rgba(198,161,91,.55)"}`,
-                    boxShadow: on ? `0 0 28px ${glow}, 0 0 4px ${glow}` : hot.has(k) ? `0 0 14px ${glow}66` : "none",
-                    color: on ? "#07060A" : "#F3ECE0",
-                    fontSize: k === "E" ? "clamp(14px,2.4vw,22px)" : big ? "clamp(11px,1.7vw,16px)" : "clamp(9px,1.2vw,12px)",
-                  }}
+                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSel(k); setSheet(true); } }}
+                  className="cursor-pointer outline-none transition-opacity duration-500"
+                  style={{ opacity: shown.has(k) ? fog : 0 }}
                 >
-                  {m[k]}
-                </button>
+                  {k === "E" && <circle cx={q.x} cy={q.y} r={r * 2.2} fill="url(#hov-ms-halo)" className="motion-safe:animate-pulse" />}
+                  {(on || isHot) && k !== "E" && <circle cx={q.x} cy={q.y} r={r * 1.55} fill={glow} opacity={on ? 0.35 : 0.16} />}
+                  <circle cx={q.x} cy={q.y} r={r} fill={k === "E" ? "url(#hov-ms-sun)" : on ? glow : "url(#hov-ms-orb)"} stroke={on || isHot ? glow : "rgba(198,161,91,.6)"} strokeWidth={on ? 1.6 : 1} />
+                  {k !== "E" && <ellipse cx={q.x - r * 0.3} cy={q.y - r * 0.38} rx={r * 0.42} ry={r * 0.22} fill="#fff" opacity=".08" />}
+                  <text x={q.x} y={q.y} dy="0.36em" textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize={(k === "E" ? 20 : big ? 13 : 10) * q.f} fill={k === "E" || on ? "#07060A" : "#F3ECE0"} style={{ pointerEvents: "none" }}>{m[k]}</text>
+                </g>
               );
             })}
-          </div>
+          </svg>
         </div>
 
         {/* Paths */}

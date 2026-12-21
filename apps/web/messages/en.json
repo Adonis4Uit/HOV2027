@@ -7193,7 +7193,7 @@
     "stagePaths": "Paths",
     "stageSheet": "Show or hide the text",
     "stageStyle": "In your style",
-    "stageHint": "Drag to tilt the matrix; tap a point to read it. Esc closes."
+    "stageHint": "Drag to turn the matrix in 3D; two fingers or the mouse wheel zoom; tap a point to read it. Esc closes."
   },
   "Angel": {
     "kicker": "Numbers and hours",
@@ -7935,7 +7935,8 @@
         "name": "Temperament",
         "what": "Diagonal 3-5-7: passion and sensuality."
       }
-    }
+    },
+    "linesHint": "Tap one of these: you will see its line in the square and what it says."
   },
   "Planets": {
     "kicker": "The planets",
@@ -8511,7 +8512,9 @@
       "3600": "1 h/s",
       "86400": "1 day/s",
       "604800": "1 week/s"
-    }
+    },
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
   },
   "HouseStory": {
     "kicker": "The story of the house",
