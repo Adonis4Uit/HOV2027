@@ -1561,7 +1561,8 @@
       "saturn": "Saturn",
       "mars": "Mars"
     },
-    "reduceNote": "Numbers are reduced by adding their digits (1990 → {example}), keeping the master numbers 11, 22 and 33."
+    "reduceNote": "Numbers are reduced by adding their digits (1990 → {example}), keeping the master numbers 11, 22 and 33.",
+    "fall": "How your number comes about"
   },
   "AccountMenu": {
     "open": "Account menu",

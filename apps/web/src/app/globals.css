@@ -778,3 +778,8 @@ html[data-hov-sess] .hov-gate-wait { visibility: hidden; }
   .hov-print-bw, .hov-print-bw * { color: #000 !important; background: transparent !important; border-color: #999 !important; }
   .hov-print-bw img { filter: grayscale(1); }
 }
+
+/* Idea 3D n. 10: digits that fall into place (Numerology). */
+@keyframes hov-digit-fall { from { opacity: 0; transform: translateY(-1.4em) translateZ(-120px) rotateX(75deg); } 70% { opacity: 1; } to { opacity: 1; transform: none; } }
+.hov-digit-fall { animation: hov-digit-fall 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.15) both; transform-origin: 50% 0; }
+@media (prefers-reduced-motion: reduce) { .hov-digit-fall { animation: none; } }

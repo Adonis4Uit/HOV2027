@@ -2343,3 +2343,6 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - 19:20 3D idea 7 (first part): `components/matrix/ArcanumCard.tsx` tilt works with the finger too (touch-pan-y), sheen
   driven by `--lit`, a gold edge ring (conic gradient, masked) whose bright spot follows the pointer. Still to do for idea 7:
   the flip gesture to the card back. tsc88 caught a cast in PlanetGlobe (fixed with `as unknown as`).
+- 19:30 3D idea 10 done: `components/matrix/DigitsFall.tsx` (day, month, year lines + sum line, same reduction as
+  lib/numerology `reduce`, masters kept; hidden if the final number disagreed with lifePath), CSS `.hov-digit-fall` in
+  globals.css (reduced motion = none), shown at the top of the Numerology result; key Numerology.fall.

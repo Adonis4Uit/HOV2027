@@ -1561,7 +1561,8 @@
       "saturn": "Saturn",
       "mars": "Mars"
     },
-    "reduceNote": "Liczby redukujemy, sumując cyfry (1990 → {example}), zachowując liczby mistrzowskie 11, 22 i 33."
+    "reduceNote": "Liczby redukujemy, sumując cyfry (1990 → {example}), zachowując liczby mistrzowskie 11, 22 i 33.",
+    "fall": "Jak powstaje twoja liczba"
   },
   "AccountMenu": {
     "open": "Menu konta",

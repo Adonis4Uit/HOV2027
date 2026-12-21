@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "numerology-digits-fall", date: "2026-12-21", area: "astro", page: "/numerology",
+    title: l("Numerologia: cyfry, które spadają i się sumują", "Numerology: digits that fall and add up", "Numerologia: cifre che cadono e si sommano"),
+    what: l("Nad wynikiem cyfry twojej daty spadają w 3D na miejsce: dzień, miesiąc i rok redukowane, potem suma aż do liczby przeznaczenia (liczby mistrzowskie zostają). Przy «ograniczonym ruchu» bez animacji.", "Above the result the digits of your date fall into place in 3D: day, month and year reduced, then the sum down to the number of destiny (master numbers stay). No animation with «reduced motion».", "Sopra il risultato le cifre della tua data cadono al loro posto in 3D: giorno, mese e anno ridotti, poi la somma fino al numero del destino (i numeri maestri restano). Senza animazione con «movimento ridotto»."),
+    where: l("Numerologia › Oblicz.", "Numerology › Calculate.", "Numerologia › Calcola.") },
   { id: "tarot-gold-edge", date: "2026-12-21", area: "astro", page: "/tarot",
     title: l("Karty tarota: złota krawędź łapie światło", "Tarot cards: the gold edge catches the light", "Carte dei tarocchi: il bordo d'oro prende la luce"),
     what: l("Karta pochyla się pod myszą lub palcem, światło przesuwa się po obrazie i po złotej krawędzi. Na telefonie strona dalej się przewija.", "The card tilts under the mouse or the finger, the light slides across the picture and along the gold edge. On phones the page still scrolls.", "La carta si inclina sotto il mouse o il dito, la luce scivola sull'immagine e lungo il bordo d'oro. Sul telefono la pagina continua a scorrere."),

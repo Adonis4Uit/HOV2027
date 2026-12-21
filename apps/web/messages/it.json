@@ -1561,7 +1561,8 @@
       "saturn": "Saturno",
       "mars": "Marte"
     },
-    "reduceNote": "I numeri si riducono sommando le cifre (1990 → {example}), mantenendo i numeri maestri 11, 22 e 33."
+    "reduceNote": "I numeri si riducono sommando le cifre (1990 → {example}), mantenendo i numeri maestri 11, 22 e 33.",
+    "fall": "Come nasce il tuo numero"
   },
   "AccountMenu": {
     "open": "Menu account",
