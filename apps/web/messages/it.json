@@ -8085,6 +8085,11 @@
       "metal": "Piombo",
       "retro": "Saturno retrogrado (circa quattro mesi e mezzo l’anno): rivedi gli impegni e rinforzi le fondamenta.",
       "words": "Tempo · lavoro · limiti · maturità"
+    },
+    "globe": {
+      "zoomIn": "Ingrandisci",
+      "zoomOut": "Rimpicciolisci",
+      "hint": "Giralo con il dito · la luce del Sole di oggi"
     }
   },
   "Houses": {

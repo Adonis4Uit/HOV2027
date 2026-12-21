@@ -8085,6 +8085,11 @@
       "metal": "Ołów",
       "retro": "Retrogradny Saturn (około czterech i pół miesiąca w roku): przeglądasz zobowiązania i wzmacniasz fundamenty.",
       "words": "Czas · praca · granice · dojrzałość"
+    },
+    "globe": {
+      "zoomIn": "Przybliż",
+      "zoomOut": "Oddal",
+      "hint": "Obróć palcem · światło Słońca na dziś"
     }
   },
   "Houses": {

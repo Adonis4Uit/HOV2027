@@ -8085,6 +8085,11 @@
       "metal": "Lead",
       "retro": "Saturn retrograde (about four and a half months a year): you review commitments and strengthen foundations.",
       "words": "Time · work · limits · maturity"
+    },
+    "globe": {
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "hint": "Turn it with a finger · today's sunlight"
     }
   },
   "Houses": {

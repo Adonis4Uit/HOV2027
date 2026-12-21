@@ -2334,3 +2334,9 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   not hold: `cn` is a plain join, the pt-40 did not win). New design, with inline styles: picture behind the whole header at
   `look.headerPic` % opacity (default 22, 5–60) + a veil in the header colour, House of Venus `Logo` on top in the middle
   (`look.headerLogo`, default on); both in Admin › Reports › Look. Files: lib/gen.ts, ReportView.tsx, GenManager.tsx.
+- 19:10 3D idea 2 («Venus that turns», 3D planet per planet page) done: `components/sky/PlanetGlobe.tsx` (three.js, surfaces
+  painted in code: gas bands, craters, Venus clouds layer, Saturn rings, Sun glow; drag sideways / mouse tilt, + / −,
+  ctrl+wheel; reduced motion = still; IntersectionObserver pause; WebGL failure → the old picture), `planetLight()` in
+  `lib/planets.ts` (phase from geocentric longitudes, law of sines, inner planets near/far side from the elongation trend),
+  used in `astrology/planets/[planet]/page.tsx`; feature `planet3d` (default on, lib/features.ts); keys Planets.globe.*.
+  Textures checked locally (Playwright, /home/claude/globe).

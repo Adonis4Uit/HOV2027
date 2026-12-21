@@ -10,7 +10,8 @@ import { Link } from "@/i18n/navigation";
 import { available } from "@/lib/catalog";
 import { priceFormatter, signNames } from "@/lib/i18n-helpers";
 import { productImage } from "@/lib/media";
-import { BODY, COLOURS, GLYPH, isPlanet, pathAhead, PLANETS, RULES } from "@/lib/planets";
+import { BODY, COLOURS, GLYPH, isPlanet, pathAhead, planetLight, PLANETS, RULES } from "@/lib/planets";
+import { PlanetGlobe } from "@/components/sky/PlanetGlobe";
 import { getSettings } from "@/lib/settings";
 import { getUiMedia } from "@/lib/site-media";
 import { retrograde, skyNow } from "@/lib/sky";
@@ -45,6 +46,8 @@ export default async function PlanetPage({ params }: { params: Promise<{ locale:
   const price = priceFormatter(locale);
   const img = ui[`planet.${planet}`];
   const col = COLOURS[planet];
+  const light = planetLight(planet);
+  const feat = settings.features as unknown as Record<string, boolean>;
   const box = "rounded-[24px] border border-hairline p-6 md:p-8";
   return (
     <div className="pb-20">
@@ -64,7 +67,23 @@ export default async function PlanetPage({ params }: { params: Promise<{ locale:
               <span className={`rounded-full px-2.5 py-1 text-[9px] tracking-[0.18em] uppercase ${now.retro ? "bg-[#B4442F] text-white" : "bg-white/10 text-white/70"}`}>{now.retro ? t("retro") : t("direct")}</span>
             </div>
           </div>
-          {img && (
+          {feat.planet3d !== false ? (
+            <PlanetGlobe
+              planet={planet}
+              colours={col}
+              phase={light.phase}
+              east={light.east}
+              className="mx-auto h-72 w-72 md:h-[26rem] md:w-[26rem]"
+              labels={{ zoomIn: t("globe.zoomIn"), zoomOut: t("globe.zoomOut"), hint: t("globe.hint") }}
+              fallback={img ? (
+            <span className="relative mx-auto block h-56 w-56 md:h-80 md:w-80">
+              <span aria-hidden className="absolute inset-[-12%] rounded-full border border-dashed border-[#C6A15B]/30 animate-[spin_60s_linear_infinite]" />
+              <span aria-hidden className="absolute inset-[-24%] rounded-full border border-[#C6A15B]/15 animate-[spin_120s_linear_infinite_reverse]" />
+              <Image src={img} alt={name} fill sizes="320px" priority className="rounded-full object-cover shadow-[0_0_120px_-20px_var(--g)] animate-[spin_240s_linear_infinite] motion-reduce:animate-none" style={{ ["--g" as string]: col[0] }} />
+            </span>
+              ) : null}
+            />
+          ) : img && (
             <span className="relative mx-auto block h-56 w-56 md:h-80 md:w-80">
               <span aria-hidden className="absolute inset-[-12%] rounded-full border border-dashed border-[#C6A15B]/30 animate-[spin_60s_linear_infinite]" />
               <span aria-hidden className="absolute inset-[-24%] rounded-full border border-[#C6A15B]/15 animate-[spin_120s_linear_infinite_reverse]" />

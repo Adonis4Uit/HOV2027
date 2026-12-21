@@ -35,3 +35,26 @@ export function pathAhead(slug: PlanetSlug, from = new Date(), days = 365): { da
   }
   return out;
 }
+
+/** Orbit radius in AU (for the phase seen from the Earth). */
+const ORBIT: Partial<Record<PlanetSlug, number>> = { mercury: 0.387, venus: 0.723, mars: 1.524, jupiter: 5.203, saturn: 9.537 };
+/**
+ * How the Sun lights a planet today, as seen from the Earth: `phase` 0° = fully lit, 180° = dark; `east` = the planet is
+ * east of the Sun (evening sky), so its lit side faces right. Worked out from the geocentric longitudes only (law of
+ * sines in the Sun–Earth–planet triangle; for Mercury and Venus, whether the elongation grows or shrinks tells the far
+ * side from the near side). Good enough for a picture, not for an almanac.
+ */
+export function planetLight(slug: PlanetSlug, date = new Date()): { phase: number; east: boolean } {
+  if (slug === "sun") return { phase: 0, east: true };
+  const elong = (d: Date) => { const e = ((eclipticLongitude(BODY[slug], d) - eclipticLongitude("Sun", d)) % 360 + 540) % 360 - 180; return e; };
+  const e = elong(date);
+  const east = e > 0;
+  const ae = Math.abs(e);
+  if (slug === "moon") return { phase: 180 - ae, east };
+  const r = ORBIT[slug] ?? 1;
+  const base = (Math.asin(Math.min(1, Math.sin((ae * Math.PI) / 180) / r)) * 180) / Math.PI;
+  if (r > 1) return { phase: base, east };
+  const growing = Math.abs(elong(new Date(date.getTime() + 86_400_000))) > ae;
+  const far = (east && growing) || (!east && !growing);
+  return { phase: far ? base : 180 - base, east };
+}
