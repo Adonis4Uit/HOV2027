@@ -118,12 +118,14 @@ export async function reportPdf(o: GenOrder, kicker: string, locale: string, ban
   });
 }
 
-export function ReportView({ id, initial, app = false, kicker, aiLabel = true, banner, signs, look, art, pics: picsIn, picSrc, eta }: { id: string; /** Minutes shown while it is written (Admin › reports › Recovery rules). */ eta?: [number, number]; initial: GenOrder | null; app?: boolean; /** HOV APP: the order is read in the browser, so the small pictures are worked out here from these sources. */ picSrc?: { ui: Record<string, string>; emblems: Record<string, string> }; kicker: string; aiLabel?: boolean; banner?: string | null; signs?: Record<string, string>; look?: GenLook; art?: string | null; pics?: ReportPic[] }) {
+export function ReportView({ id, initial, app = false, kicker, aiLabel = true, banner, signs, look, art, arts, pics: picsIn, picSrc, eta }: { id: string; /** Minutes shown while it is written (Admin › reports › Recovery rules). */ eta?: [number, number]; initial: GenOrder | null; app?: boolean; /** HOV APP: the order is read in the browser, so the small pictures are worked out here from these sources. */ picSrc?: { ui: Record<string, string>; emblems: Record<string, string> }; kicker: string; aiLabel?: boolean; banner?: string | null; signs?: Record<string, string>; look?: GenLook; art?: string | null; /** Product → picture (the HOV APP, which loads the order in the browser). */ arts?: Record<string, string>; pics?: ReportPic[] }) {
   const t = useTranslations("Reports");
   const tl = useTranslations("Legal");
   const locale = useLocale();
   const [o, setO] = useState<GenOrder | null>(initial);
   // Small pictures in the text: given by the site page (worked out on the server), or worked out here in the app.
+  // The header picture (Look › «image»): the product's own picture, on the site and in the HOV APP.
+  const pic = look?.header === "image" && o ? (art ?? arts?.[o.product] ?? null) : null;
   const pics = useMemo<ReportPic[]>(() => picsIn ?? (o && picSrc && look?.inText !== false ? reportPics(o, locale, picSrc.ui, picSrc.emblems, look?.inTextMax) : []), [picsIn, o, picSrc, look, locale]);
   const [copied, setCopied] = useState(false);
   const [pdfBusy, setPdfBusy] = useState(false);
@@ -175,14 +177,15 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
   const name = String(o.gift?.to || "");
   return (
     <article className="space-y-6">
-      <header className={cn("relative isolate overflow-hidden rounded-2xl p-6 sm:p-8", app ? "border border-[color:var(--app-gold)]/35 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.4),rgb(var(--app-deep)/.8))]" : "border border-hairline bg-[linear-gradient(160deg,#fbf6ee,#f3e8f3)] dark:bg-[linear-gradient(160deg,#1c1424,#120d1a)]")}>
+      <header className={cn("relative isolate overflow-hidden rounded-2xl p-6 sm:p-8", pic && "pt-40 sm:pt-8 [&>*:not([aria-hidden])]:sm:max-w-[52%]", app ? "border border-[color:var(--app-gold)]/35 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.4),rgb(var(--app-deep)/.8))]" : "border border-hairline bg-[linear-gradient(160deg,#fbf6ee,#f3e8f3)] dark:bg-[linear-gradient(160deg,#1c1424,#120d1a)]")}>
         {/* Admin › Reports › Look › «image»: the colour fades into the report's own picture on the right. */}
-        {look?.header === "image" && art && !app && (
-          <>
+        {/* Admin › Reports › Look › «image»: the report's own picture fades in (right on computers, a band on top on
+            phones), never under the text. */}
+        {pic && (
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-44 sm:inset-y-0 sm:left-auto sm:h-full sm:w-[56%]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={art} alt="" aria-hidden className="absolute inset-y-0 right-0 -z-10 h-full w-2/3 object-cover" />
-            <span aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#fbf6ee_30%,rgba(251,246,238,.75)_55%,rgba(251,246,238,0))] dark:bg-[linear-gradient(90deg,#1c1424_30%,rgba(28,20,36,.75)_55%,rgba(28,20,36,0))]" />
-          </>
+            <img src={pic} alt="" className="h-full w-full object-cover [mask-image:linear-gradient(to_bottom,#000_40%,transparent)] sm:[mask-image:linear-gradient(to_right,transparent,#000_55%)]" />
+          </div>
         )}
         <p className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase">{kicker} · #{o.number}{o.is_test ? ` · ${t("test")}` : ""}</p>
         {(() => { const tt = splitTitle(o.title || kicker); return (

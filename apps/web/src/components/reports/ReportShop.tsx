@@ -176,7 +176,7 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
               <label key={f.k} className="block">
                 {label(gl(f.l, locale), f.req)}
                 {f.t === "textarea" ? (
-                  <textarea rows={3} value={v[f.k] ?? ""} onChange={(e) => setV({ ...v, [f.k]: e.target.value.slice(0, 1200) })} className={K.field} />
+                  <textarea rows={f.ph ? 5 : 3} placeholder={f.ph ? gl(f.ph, locale) : undefined} value={v[f.k] ?? ""} onChange={(e) => setV({ ...v, [f.k]: e.target.value.slice(0, 1200) })} className={K.field} />
                 ) : f.t === "city" ? (
                   <CityField value={v[f.k] ?? ""} onPick={(name, id) => setV((o) => ({ ...o, [f.k]: name, [`${f.k}Id`]: id ? String(id) : "" }))} className={K.field} />
                 ) : f.t === "select" ? (
@@ -185,8 +185,9 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
                     {(f.o ?? []).map((o) => <option key={o.v} value={o.v}>{gl(o.l, locale)}</option>)}
                   </select>
                 ) : (
-                  <input type={f.t === "date" ? "date" : f.t === "time" ? "time" : f.t === "number" ? "number" : "text"} value={v[f.k] ?? ""} onChange={(e) => setV({ ...v, [f.k]: e.target.value.slice(0, 200) })} className={K.field} />
+                  <input type={f.t === "date" ? "date" : f.t === "time" ? "time" : f.t === "number" ? "number" : "text"} placeholder={f.ph ? gl(f.ph, locale) : undefined} value={v[f.k] ?? ""} onChange={(e) => setV({ ...v, [f.k]: e.target.value.slice(0, 200) })} className={K.field} />
                 )}
+                {f.help && <span className={cn("mt-1.5 block text-[12px] leading-snug", K.mute)}>{gl(f.help, locale)}</span>}
               </label>
             ))}
             <div>

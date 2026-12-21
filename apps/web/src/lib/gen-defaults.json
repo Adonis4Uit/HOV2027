@@ -1027,6 +1027,11 @@
       "pl": "Godzina urodzenia (jeśli znasz)",
       "en": "Time of birth (if you know it)",
       "it": "Ora di nascita (se la sai)"
+     },
+     "help": {
+      "pl": "Jeśli nie znasz godziny, zostaw puste.",
+      "en": "If you don't know the time, leave it empty.",
+      "it": "Se non sai l'ora, lascia vuoto."
      }
     },
     {
@@ -1037,6 +1042,16 @@
       "pl": "Miejsce urodzenia (miasto)",
       "en": "Place of birth (city)",
       "it": "Luogo di nascita (città)"
+     },
+     "ph": {
+      "pl": "Zacznij pisać: Warszawa…",
+      "en": "Start typing: Warsaw…",
+      "it": "Inizia a scrivere: Pescara…"
+     },
+     "help": {
+      "pl": "Wybierz miasto z listy, która się pojawi: służy do ascendentu i domów. Bez godziny i miasta raport opiera się na dacie.",
+      "en": "Pick the city from the list that appears: it gives the ascendant and the houses. Without time and city the report works from the date.",
+      "it": "Scegli la città dall'elenco che compare: serve per l'ascendente e le case. Senza ora e città il report si basa sulla data."
      }
     },
     {
@@ -1047,6 +1062,16 @@
       "pl": "Twoje pytanie lub to, co chcesz zrozumieć (opcjonalnie)",
       "en": "Your question or what you want to understand (optional)",
       "it": "La tua domanda o cosa vuoi capire (facoltativo)"
+     },
+     "ph": {
+      "pl": "Np.: dlaczego ciągle waham się między pracą a miłością?",
+      "en": "E.g.: why do I keep swinging between work and love?",
+      "it": "Es.: perché mi sento sempre in bilico tra lavoro e amore?"
+     },
+     "help": {
+      "pl": "Nieobowiązkowe: jeśli wpiszesz pytanie, raport odpowie także na nie.",
+      "en": "Optional: if you write a question, the report answers it too.",
+      "it": "Facoltativo: se scrivi una domanda, il report risponde anche a quella."
      }
     }
    ],
@@ -1204,6 +1229,16 @@
       "pl": "Twoje pytanie",
       "en": "Your question",
       "it": "La tua domanda"
+     },
+     "ph": {
+      "pl": "Np.: Czy w tym roku uda mi się zmienić pracę?",
+      "en": "E.g.: Will I manage to change job this year?",
+      "it": "Es.: Riuscirò a cambiare lavoro quest'anno?"
+     },
+     "help": {
+      "pl": "Jedno pytanie, jasne i krótkie.",
+      "en": "One question, clear and short.",
+      "it": "Una domanda sola, chiara e breve."
      }
     },
     {
@@ -1214,6 +1249,11 @@
       "pl": "Co się dzieje teraz? (kilka zdań, opcjonalnie)",
       "en": "What is happening now? (a few lines, optional)",
       "it": "Cosa sta succedendo adesso? (qualche riga, facoltativo)"
+     },
+     "ph": {
+      "pl": "Np.: od 5 lat pracuję w tym samym miejscu i…",
+      "en": "E.g.: I have worked in the same place for 5 years and…",
+      "it": "Es.: lavoro da 5 anni nello stesso posto e…"
      }
     },
     {
@@ -1347,6 +1387,11 @@
       "pl": "Pierwsza możliwość",
       "en": "The first option",
       "it": "La prima possibilità"
+     },
+     "ph": {
+      "pl": "Np.: Zostać w Warszawie",
+      "en": "E.g.: Stay in Warsaw",
+      "it": "Es.: Restare a Varsavia"
      }
     },
     {
@@ -1357,6 +1402,11 @@
       "pl": "Druga możliwość",
       "en": "The second option",
       "it": "La seconda possibilità"
+     },
+     "ph": {
+      "pl": "Np.: Przeprowadzić się do Mediolanu",
+      "en": "E.g.: Move to Milan",
+      "it": "Es.: Trasferirmi a Milano"
      }
     },
     {
@@ -1367,6 +1417,11 @@
       "pl": "Co jest dla ciebie najważniejsze?",
       "en": "What matters most to you?",
       "it": "Cosa conta di più per te?"
+     },
+     "ph": {
+      "pl": "Np.: rodzina, pieniądze, wolność",
+      "en": "E.g.: family, money, freedom",
+      "it": "Es.: la famiglia, i soldi, la libertà"
      }
     },
     {
@@ -1466,6 +1521,11 @@
       "pl": "Godzina urodzenia (jeśli znasz)",
       "en": "Time of birth (if you know it)",
       "it": "Ora di nascita (se la sai)"
+     },
+     "help": {
+      "pl": "Jeśli nie znasz godziny, zostaw puste.",
+      "en": "If you don't know the time, leave it empty.",
+      "it": "Se non sai l'ora, lascia vuoto."
      }
     },
     {
@@ -1476,6 +1536,16 @@
       "pl": "Miejsce urodzenia (miasto)",
       "en": "Place of birth (city)",
       "it": "Luogo di nascita (città)"
+     },
+     "ph": {
+      "pl": "Zacznij pisać: Warszawa…",
+      "en": "Start typing: Warsaw…",
+      "it": "Inizia a scrivere: Pescara…"
+     },
+     "help": {
+      "pl": "Wybierz miasto z listy, która się pojawi: służy do ascendentu i domów. Bez godziny i miasta raport opiera się na dacie.",
+      "en": "Pick the city from the list that appears: it gives the ascendant and the houses. Without time and city the report works from the date.",
+      "it": "Scegli la città dall'elenco che compare: serve per l'ascendente e le case. Senza ora e città il report si basa sulla data."
      }
     },
     {
@@ -1486,6 +1556,16 @@
       "pl": "Co lubisz nosić?",
       "en": "What do you love wearing?",
       "it": "Cosa ami indossare?"
+     },
+     "ph": {
+      "pl": "Np.: oversize marynarki, ciemne kolory, jedwabne koszule, botki",
+      "en": "E.g.: oversized blazers, dark colours, silk shirts, ankle boots",
+      "it": "Es.: blazer oversize, colori scuri, camicie di seta, stivaletti"
+     },
+     "help": {
+      "pl": "Kilka słów lub listę: kroje, kolory, tkaniny, ulubione rzeczy.",
+      "en": "A few words or a list: cuts, colours, fabrics, favourite pieces.",
+      "it": "Qualche parola o un elenco: tagli, colori, tessuti, capi preferiti."
      }
     },
     {
@@ -1496,6 +1576,11 @@
       "pl": "Czego nigdy nie nosisz?",
       "en": "What do you never wear?",
       "it": "Cosa non indossi mai?"
+     },
+     "ph": {
+      "pl": "Np.: róż, mini, kwiatowe wzory",
+      "en": "E.g.: pink, mini skirts, floral prints",
+      "it": "Es.: rosa, minigonne, stampe floreali"
      }
     },
     {
@@ -1657,6 +1742,16 @@
       "pl": "Twoje pytanie lub to, co chcesz zrozumieć (opcjonalnie)",
       "en": "Your question or what you want to understand (optional)",
       "it": "La tua domanda o cosa vuoi capire (facoltativo)"
+     },
+     "ph": {
+      "pl": "Np.: dlaczego ciągle waham się między pracą a miłością?",
+      "en": "E.g.: why do I keep swinging between work and love?",
+      "it": "Es.: perché mi sento sempre in bilico tra lavoro e amore?"
+     },
+     "help": {
+      "pl": "Nieobowiązkowe: jeśli wpiszesz pytanie, raport odpowie także na nie.",
+      "en": "Optional: if you write a question, the report answers it too.",
+      "it": "Facoltativo: se scrivi una domanda, il report risponde anche a quella."
      }
     }
    ],
@@ -1746,6 +1841,11 @@
       "pl": "Czym zajmujesz się dziś?",
       "en": "What do you do today?",
       "it": "Di cosa ti occupi oggi?"
+     },
+     "ph": {
+      "pl": "Np.: pracuję w sklepie, lubię kontakt z ludźmi",
+      "en": "E.g.: I work in a shop, I like being with people",
+      "it": "Es.: lavoro in un negozio, mi piace stare con le persone"
      }
     },
     {
@@ -1879,6 +1979,11 @@
       "pl": "Godzina urodzenia (jeśli znasz)",
       "en": "Time of birth (if you know it)",
       "it": "Ora di nascita (se la sai)"
+     },
+     "help": {
+      "pl": "Jeśli nie znasz godziny, zostaw puste.",
+      "en": "If you don't know the time, leave it empty.",
+      "it": "Se non sai l'ora, lascia vuoto."
      }
     },
     {
@@ -1889,6 +1994,16 @@
       "pl": "Miejsce urodzenia (miasto)",
       "en": "Place of birth (city)",
       "it": "Luogo di nascita (città)"
+     },
+     "ph": {
+      "pl": "Zacznij pisać: Warszawa…",
+      "en": "Start typing: Warsaw…",
+      "it": "Inizia a scrivere: Pescara…"
+     },
+     "help": {
+      "pl": "Wybierz miasto z listy, która się pojawi: służy do ascendentu i domów. Bez godziny i miasta raport opiera się na dacie.",
+      "en": "Pick the city from the list that appears: it gives the ascendant and the houses. Without time and city the report works from the date.",
+      "it": "Scegli la città dall'elenco che compare: serve per l'ascendente e le case. Senza ora e città il report si basa sulla data."
      }
     },
     {
@@ -1899,6 +2014,16 @@
       "pl": "Twoje pytanie lub to, co chcesz zrozumieć (opcjonalnie)",
       "en": "Your question or what you want to understand (optional)",
       "it": "La tua domanda o cosa vuoi capire (facoltativo)"
+     },
+     "ph": {
+      "pl": "Np.: dlaczego ciągle waham się między pracą a miłością?",
+      "en": "E.g.: why do I keep swinging between work and love?",
+      "it": "Es.: perché mi sento sempre in bilico tra lavoro e amore?"
+     },
+     "help": {
+      "pl": "Nieobowiązkowe: jeśli wpiszesz pytanie, raport odpowie także na nie.",
+      "en": "Optional: if you write a question, the report answers it too.",
+      "it": "Facoltativo: se scrivi una domanda, il report risponde anche a quella."
      }
     }
    ],
@@ -2032,6 +2157,11 @@
       "pl": "Co chcesz zmienić? (opcjonalnie)",
       "en": "What do you want to change? (optional)",
       "it": "Cosa vuoi cambiare? (facoltativo)"
+     },
+     "ph": {
+      "pl": "Np.: chcę przestać zawsze mówić „tak”",
+      "en": "E.g.: I want to stop always saying yes",
+      "it": "Es.: voglio smettere di dire sempre di sì"
      }
     }
    ],
@@ -2121,6 +2251,16 @@
       "pl": "Co masz w szafie? (najważniejsze rzeczy)",
       "en": "What is in your wardrobe? (the main pieces)",
       "it": "Cosa c'è nel tuo armadio? (i capi principali)"
+     },
+     "ph": {
+      "pl": "Czarna skórzana kurtka (OVS)\nKoszula biało-czarna (Giorgio Armani)\nNiebieskie wąskie dżinsy (Levi's)\nBiałe sneakersy",
+      "en": "Black leather jacket (OVS)\nBlack and white shirt (Giorgio Armani)\nSlim blue jeans (Levi's)\nWhite sneakers",
+      "it": "Giacca di pelle nera (OVS)\nCamicia bianca e nera (Giorgio Armani)\nJeans stretti blu (Levi's)\nSneakers bianche"
+     },
+     "help": {
+      "pl": "Jedna rzecz w linii: co to jest, kolor, marka jeśli znasz. Wystarczy 5–15 rzeczy, tych noszonych najczęściej.",
+      "en": "One piece per line: what it is, its colour, the brand if you know it. 5–15 pieces are enough, the ones you wear most.",
+      "it": "Un capo per riga: cos'è, il colore, la marca se la sai. Bastano 5–15 capi, quelli che usi di più."
      }
     },
     {
@@ -2310,6 +2450,16 @@
       "pl": "Twoje pytanie lub to, co chcesz zrozumieć (opcjonalnie)",
       "en": "Your question or what you want to understand (optional)",
       "it": "La tua domanda o cosa vuoi capire (facoltativo)"
+     },
+     "ph": {
+      "pl": "Np.: dlaczego ciągle waham się między pracą a miłością?",
+      "en": "E.g.: why do I keep swinging between work and love?",
+      "it": "Es.: perché mi sento sempre in bilico tra lavoro e amore?"
+     },
+     "help": {
+      "pl": "Nieobowiązkowe: jeśli wpiszesz pytanie, raport odpowie także na nie.",
+      "en": "Optional: if you write a question, the report answers it too.",
+      "it": "Facoltativo: se scrivi una domanda, il report risponde anche a quella."
      }
     }
    ],

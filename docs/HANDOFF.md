@@ -2267,3 +2267,9 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - 15:0x done after the end note: R25 `MatrixExperience.tsx` scrolls to the matrix again after 900 ms (the profile save
   re-rendered the page to the top) — check on a phone; R30 `Armillary.tsx` `touch-pan-y` (one finger scrolls the page and
   turns sideways, tilt only with a mouse, two fingers zoom without zooming the page). Last commit: see git log.
+
+## Session 37 (2026-12-21 15:02 →) — realignment from session 36, then RIPRESA point 5
+- 15:02 owner (this account again): pasted the session-36 closing message; «allineati e continuiamo con i lavori da fare».
+  Repo reset to origin/main c24c7fc. Order of work (RIPRESA 5): R31 report header with picture → R25/R30 check + same
+  scrolling on the other 3D → R29 planet «Explore in 3D» box → R28 preview link in Look → R27 scanners (gallery) →
+  icons for the 10 new reports → 3D ideas 1–10 + 3D planet per planet page → idea 21 (24 icons) → ask about 31–120, A/B/C.

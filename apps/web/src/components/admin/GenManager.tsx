@@ -194,6 +194,9 @@ function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, on
                 <button type="button" aria-label="up" disabled={!i} className="h-9 w-9 rounded-md border border-black/10 disabled:opacity-30 dark:border-white/10" onClick={() => { const a = [...p.fields]; [a[i - 1], a[i]] = [a[i]!, a[i - 1]!]; setP({ fields: a }); }}>↑</button>
                 <button type="button" aria-label="remove" className="h-9 w-9 rounded-md border border-black/10 text-red-600 dark:border-white/10" onClick={() => setP({ fields: p.fields.filter((_, j) => j !== i) })}>×</button>
               </div>
+              {/* Example inside the field and a help line under it, per language. */}
+              <input className={cn(inputClass, "sm:col-span-2")} placeholder={`${FX[lang].ph} (${lang})`} value={f.ph?.[lang] ?? ""} onChange={(e) => setF(i, { ph: { pl: "", en: "", it: "", ...f.ph, [lang]: e.target.value } })} />
+              <input className={cn(inputClass, "sm:col-span-2")} placeholder={`${FX[lang].help} (${lang})`} value={f.help?.[lang] ?? ""} onChange={(e) => setF(i, { help: { pl: "", en: "", it: "", ...f.help, [lang]: e.target.value } })} />
             </li>
           ))}
         </ul>
@@ -507,3 +510,9 @@ function LiveWriting({ onOpen }: { onOpen: (id: string) => void }) {
     </div>
   );
 }
+
+const FX = {
+  pl: { ph: "Przykład w polu", help: "Podpowiedź pod polem" },
+  en: { ph: "Example inside the field", help: "Help line under the field" },
+  it: { ph: "Esempio dentro il campo", help: "Aiuto sotto il campo" },
+} as const;

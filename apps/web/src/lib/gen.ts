@@ -13,7 +13,8 @@ import { arcana, numerology, personalCycles, reduce, yearArcanum, letters, LETTE
 import { nextPhase } from "./sky";
 
 export type GL = { pl: string; en: string; it: string };
-export type GenField = { k: string; t: "text" | "name" | "date" | "time" | "textarea" | "select" | "number" | "city"; l: GL; req?: boolean; o?: { v: string; l: GL }[] };
+/** `ph` = example shown inside the field, `help` = a line under it telling how to fill it. */
+export type GenField = { k: string; t: "text" | "name" | "date" | "time" | "textarea" | "select" | "number" | "city"; l: GL; req?: boolean; o?: { v: string; l: GL }[]; ph?: GL; help?: GL };
 /** natal = the full birth chart, computed by /api/natal when the order is sent (needs fields date, time?, city?). */
 export type GenCalc = "matrix" | "couple" | "numerology" | "year" | "chinese" | "name" | "natal" | "none";
 export type GenProduct = {
