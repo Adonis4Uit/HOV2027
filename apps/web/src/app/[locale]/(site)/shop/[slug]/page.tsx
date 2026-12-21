@@ -9,6 +9,8 @@ import { VelvetTeaser } from "@/components/velvet/VelvetTeaser";
 import { WishlistButton } from "@/components/bag/WishlistButton";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { CompleteLook } from "@/components/shop/CompleteLook";
+import { HouseStoryCard } from "@/components/plus/HouseStory";
+import { Suspense } from "react";
 import { categoryLabel, getCategories } from "@/lib/categories";
 import { ELEMENT_OF, type Sign as LookSign } from "@hov/astro/zodiac";
 import { Placeholder } from "@/components/ui/Placeholder";
@@ -218,7 +220,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
               </div>
               {p.id && <WishlistButton productId={p.id} />}
             </div>
-            <Link href={`/shop/compare?a=${p.slug}`} className="mt-4 inline-flex min-h-10 items-center gap-2 text-[10px] tracking-[0.22em] text-muted uppercase underline-offset-4 hover:text-ink hover:underline">⇄ {tc("compareWith")}</Link>
+            {siteSettings.plus.tools.compare && <Link href={`/shop/compare?a=${p.slug}`} className="mt-4 inline-flex min-h-10 items-center gap-2 text-[10px] tracking-[0.22em] text-muted uppercase underline-offset-4 hover:text-ink hover:underline">⇄ {tc("compareWith")}</Link>}
             {p.id && !p.sold && !p.reserved && siteSettings.hold.enabled && siteSettings.shopEnabled && <HoldButton productId={p.id} hours={siteSettings.hold.hours} />}
             {!p.sold && <p className="mt-3 text-xs leading-relaxed text-muted">{t("product.reserveNote")}</p>}
             {p.id && !p.sold && siteSettings.shopEnabled && <PiecePulse productId={p.id} from={siteSettings.extras.watchersFrom} />}
@@ -293,6 +295,8 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
       </section>
 
       {(await sectionOn("community")) && p.id && <ProductReviews productId={p.id} />}
+
+      <Suspense fallback={null}><HouseStoryCard maker={p.maker} locale={locale} /></Suspense>
 
       {lab.look && look.length > 0 && (
         <CompleteLook

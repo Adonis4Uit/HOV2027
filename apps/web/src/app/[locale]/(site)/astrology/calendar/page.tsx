@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { getSettings } from "@/lib/settings";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { BestDaysCalendar } from "@/components/astrology/BestDaysCalendar";
@@ -16,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function BestDaysPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ m?: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (!(await getSettings()).plus.tools.calendar) notFound();
   const { m } = await searchParams;
   const { year, month } = parseMonth(m);
   const [t, th, ta, { signs }, fmt] = await Promise.all([getTranslations("BestDays"), getTranslations("Horoscope"), getTranslations("Astrology"), signNames(), getFormatter()]);

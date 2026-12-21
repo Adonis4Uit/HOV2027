@@ -1,3 +1,4 @@
+import { getSettings } from "@/lib/settings";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
@@ -25,6 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function HousePage({ params, searchParams }: { params: Promise<{ locale: string; n: string }>; searchParams: Promise<{ sign?: string }> }) {
   const { locale, n } = await params;
   setRequestLocale(locale);
+  if (!(await getSettings()).plus.tools.houses) notFound();
   const k = num(n);
   if (!k) notFound();
   const { sign: q } = await searchParams;

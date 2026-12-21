@@ -8502,5 +8502,9 @@
       "86400": "1 giorno/s",
       "604800": "1 sett./s"
     }
+  },
+  "HouseStory": {
+    "kicker": "La storia della maison",
+    "source": "Fonte:"
   }
 }

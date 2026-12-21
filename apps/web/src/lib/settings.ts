@@ -1,3 +1,4 @@
+import { normalizePlus, PLUS_DEFAULT, type VenusPlus } from "./venus-plus";
 import { MENU_GROUPS_DEFAULT, normalizeMenuGroups, type MenuGroups } from "./menu-groups";
 import { LEGAL_DEFAULT, normalizeLegal, type LegalSettings } from "./legal";
 import { normalizePageVideos, type PageVideos } from "./page-videos";
@@ -144,6 +145,7 @@ export type SiteSettings = {
   /** AI generators: reports the AI writes on demand, free or paid (Admin › AI › Generators). */
   gen: GenSettings;
   lab: LabSettings;
+  plus: VenusPlus;
   /** Cosmic Hold (Admin › Venus Lab): members keep a piece aside for some hours. */
   hold: { enabled: boolean; hours: number; max: number };
   authProviders: AuthProviders;
@@ -203,6 +205,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   ai: AI_DEFAULT,
   gen: GEN_DEFAULT,
   lab: LAB_DEFAULT,
+  plus: PLUS_DEFAULT,
   hold: { enabled: true, hours: 24, max: 1 },
   authProviders: { google: false, facebook: false, apple: false },
   bottomNav: normalizeBottomNav(null),
@@ -260,6 +263,7 @@ export async function getSettings(): Promise<SiteSettings> {
       ai: normalizeAi(m.ai),
       gen: normalizeGen(m.ai_gen),
       lab: normalizeLab(m.lab),
+      plus: normalizePlus(m.venus_plus),
       hold: normalizeHold(m.hold),
       authProviders: normalizeProviders(m.auth_providers),
       bottomNav: normalizeBottomNav(m.bottom_nav),

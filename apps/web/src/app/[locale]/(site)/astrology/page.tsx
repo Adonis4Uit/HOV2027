@@ -137,7 +137,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
               </p>
               <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.95]" data-reveal="mask">{t("skyTitle")}</h2>
               <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">{t("skyLead")}</p>
-              <SkyStageButton label={tss("open")} signs={signs} className="mt-6 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#0F0C16] px-6 text-[11px] tracking-[0.22em] text-[#F3ECE0] uppercase shadow-[0_18px_40px_-20px_rgba(155,107,255,.8)] transition hover:bg-plum" />
+              {settings.plus.tools.sky3d && <SkyStageButton label={tss("open")} signs={signs} className="mt-6 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#0F0C16] px-6 text-[11px] tracking-[0.22em] text-[#F3ECE0] uppercase shadow-[0_18px_40px_-20px_rgba(155,107,255,.8)] transition hover:bg-plum" />}
             </div>
             {/* Moon phase */}
             <div className="col-span-12 flex items-center gap-6 md:col-span-6 md:col-start-7 md:justify-end">
@@ -196,10 +196,10 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
               <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{th("title1")} {th("title2")}</h2>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Link href="/astrology/planets" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tpl("kicker")} →</Link>
-              <Link href="/astrology/houses" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tho("kicker")} →</Link>
-              <Link href="/astrology/calendar" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tbd("kicker")} →</Link>
-              <Link href="/astrology/glossary" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tgl("kicker")} →</Link>
+              {settings.plus.tools.planets && <Link href="/astrology/planets" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tpl("kicker")} →</Link>}
+              {settings.plus.tools.houses && <Link href="/astrology/houses" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tho("kicker")} →</Link>}
+              {settings.plus.tools.calendar && <Link href="/astrology/calendar" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tbd("kicker")} →</Link>}
+              {settings.plus.tools.glossary && <Link href="/astrology/glossary" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tgl("kicker")} →</Link>}
               <Link href="/horoscope" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{th("allSigns")} →</Link>
             </div>
           </div>
@@ -216,14 +216,18 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       )}
 
       {/* ——— Planetary hour ——— */}
-      <section id="hour" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
-        <PlanetaryHour />
-      </section>
+      {settings.plus.tools.hour && (
+        <section id="hour" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+          <PlanetaryHour />
+        </section>
+      )}
 
       {/* ——— Seasons wheel ——— */}
-      <section id="seasons" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
-        <SeasonWheel />
-      </section>
+      {settings.plus.tools.seasons && (
+        <section id="seasons" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+          <SeasonWheel />
+        </section>
+      )}
 
       {/* ——— Moon calendar ——— */}
       <section id="moon" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">

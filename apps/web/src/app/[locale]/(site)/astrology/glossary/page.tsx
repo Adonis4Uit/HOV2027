@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { getSettings } from "@/lib/settings";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Glossary, type Term } from "@/components/astrology/Glossary";
@@ -13,6 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function GlossaryPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (!(await getSettings()).plus.tools.glossary) notFound();
   const [t, ta] = await Promise.all([getTranslations("Glossary"), getTranslations("Astrology")]);
   const raw = t.raw("terms") as Record<string, Omit<Term, "key">>;
   const terms: Term[] = Object.entries(raw).map(([key, v]) => ({ key, ...v }));

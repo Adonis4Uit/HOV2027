@@ -45,6 +45,7 @@ export function ShopBrowser({
   editorial,
   categories,
   currency = "PLN",
+  signedChip = true,
 }: {
   products: Product[];
   prices: Record<string, string>;
@@ -56,6 +57,8 @@ export function ShopBrowser({
   editorial: { image: StaticImageData | string; quote: string; caption: string };
   categories: { slug: string; label: string; count: number }[];
   currency?: string;
+  /** Venus Plus › «Signed pieces only». */
+  signedChip?: boolean;
 }) {
   const t = useTranslations("Shop");
   const { profile } = useAuth();
@@ -158,7 +161,7 @@ export function ShopBrowser({
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-current" /> {t("sale")} <span className="font-mono text-[9px] opacity-60">{products.filter((p) => p.onSale).length}</span>
               </button>
             )}
-            {products.some((p) => isSigned(p.maker)) && (
+            {signedChip && products.some((p) => isSigned(p.maker)) && (
               <Chip active={!!f.signed} onClick={() => setF((p) => ({ ...p, signed: !p.signed }))}>✦ {t("signed")}</Chip>
             )}
             {categories.map((c) => (

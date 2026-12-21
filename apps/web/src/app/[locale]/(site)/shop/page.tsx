@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ShopPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  if (!(await getSettings()).shopEnabled) return <ShopClosed />;
+  const st = await getSettings();
+  if (!st.shopEnabled) return <ShopClosed />;
   const t = await getTranslations("Shop");
   const tm = await getTranslations("Home.manifesto");
   const { signs, signsIn } = await signNames();
@@ -59,6 +60,7 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
         signsIn={signsIn}
         labels={labels}
         categories={cats}
+        signedChip={st.plus.tools.signed}
         editorial={{ image: (await getSiteImages()).atelier.fitting, quote: `${tm("line1")} ${tm("line2")} ${tm("line3")}`, caption: "House of Venus · Warszawa" }}
       />
       <RecentlyViewed className="mx-auto max-w-[1440px] px-6 pt-20" />

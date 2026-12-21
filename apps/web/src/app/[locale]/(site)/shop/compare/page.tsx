@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ComparePage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ a?: string; b?: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (!(await getSettings()).plus.tools.compare) notFound();
   const settings = await getSettings();
   if (!settings.shopEnabled) notFound();
   const { a, b } = await searchParams;

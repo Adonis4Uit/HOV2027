@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { getSettings } from "@/lib/settings";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HouseWheel } from "@/components/astrology/HouseWheel";
@@ -20,6 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function HousesPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ sign?: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (!(await getSettings()).plus.tools.houses) notFound();
   const { sign: q } = await searchParams;
   const [t, ta, { signs, signsIn }, { profile }] = await Promise.all([getTranslations("Houses"), getTranslations("Astrology"), signNames(), getSession()]);
   const chart = (profile?.chart ?? null) as Record<string, { sign: string } | null> | null;

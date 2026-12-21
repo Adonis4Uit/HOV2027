@@ -1,3 +1,4 @@
+import { getSettings } from "@/lib/settings";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AstroProfileForm } from "@/components/account/AstroProfileForm";
 import { Panel } from "@/components/account/ui";
@@ -19,6 +20,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
   const t = await getTranslations("Account.profile");
   const tmm = await getTranslations("MyMeasures");
   const tss = await getTranslations("SkyStage");
+  const plusOn = (await getSettings()).plus.tools;
   const tfig = await getTranslations("HovApp.figure");
   const ts = await getTranslations("Account.saved");
   const { signs } = await signNames();
@@ -78,11 +80,11 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
       {profile?.birth_date && (
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] bg-[#0F0C16] p-6 text-[#F3ECE0] md:p-8">
           <span><span className="block text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{tss("birthKicker")}</span><span className="mt-1 block font-display text-2xl">{tss("birthTitle")}</span></span>
-          <SkyStageButton label={tss("openBirth")} birth={profile.birth_date} signs={signs} className="inline-flex min-h-12 items-center rounded-full bg-[#C6A15B] px-6 text-[11px] tracking-[0.22em] text-[#0F0C16] uppercase" />
+          {plusOn.sky3d && <SkyStageButton label={tss("openBirth")} birth={profile.birth_date} signs={signs} className="inline-flex min-h-12 items-center rounded-full bg-[#C6A15B] px-6 text-[11px] tracking-[0.22em] text-[#0F0C16] uppercase" />}
         </div>
       )}
       {profile?.birth_date && <BirthdayCard birthDate={profile.birth_date} sun={chart?.sun ?? null} locale={locale} />}
-      <MyMeasures labels={{ title: tmm("title"), lead: tmm("lead"), size: tmm("size"), shop: tmm("shop"), reset: tmm("reset"), saved: tmm("saved"), m: tfig.raw("m") as Record<string, string> }} />
+      {plusOn.sizeGuide && <MyMeasures labels={{ title: tmm("title"), lead: tmm("lead"), size: tmm("size"), shop: tmm("shop"), reset: tmm("reset"), saved: tmm("saved"), m: tfig.raw("m") as Record<string, string> }} />}
       <Panel title={ts("title")}>
         <p className="mb-6 max-w-xl text-[15px] leading-relaxed text-muted">{ts("lead")}</p>
         <SavedCharts charts={(charts ?? []) as SavedChart[]} signNames={signs} cityOf={cityOf} />

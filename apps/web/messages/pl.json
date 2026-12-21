@@ -8502,5 +8502,9 @@
       "86400": "1 dzień/s",
       "604800": "1 tydz./s"
     }
+  },
+  "HouseStory": {
+    "kicker": "Historia domu mody",
+    "source": "Źródło:"
   }
 }

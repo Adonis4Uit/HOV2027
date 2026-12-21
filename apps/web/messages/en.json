@@ -8502,5 +8502,9 @@
       "86400": "1 day/s",
       "604800": "1 week/s"
     }
+  },
+  "HouseStory": {
+    "kicker": "The story of the house",
+    "source": "Source:"
   }
 }
