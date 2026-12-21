@@ -8514,5 +8514,37 @@
     "widgetLead": "Obrazek aktualizuje się co godzinę: wklej ten kod HTML do kampanii (Resend › Broadcasts albo Brevo).",
     "copy": "Kopiuj HTML",
     "copied": "Skopiowano"
+  },
+  "MyTransits": {
+    "title": "Twoje tranzyty",
+    "lead": "Gdy planeta z dzisiejszego nieba dotyka Twojej Wenus lub Słońca z kosmogramu. Teraz i w najbliższych 45 dniach.",
+    "more": "Horoskop miesiąca",
+    "now": "Teraz",
+    "line": "{planet} · {aspect} · {point}",
+    "point": {
+      "venus": "Twoja Wenus",
+      "sun": "Twoje Słońce"
+    },
+    "asp": {
+      "0": "koniunkcja",
+      "60": "sekstyl",
+      "90": "kwadratura",
+      "120": "trygon",
+      "180": "opozycja"
+    },
+    "sym": {
+      "0": "☌ 0°",
+      "60": "✶ 60°",
+      "90": "□ 90°",
+      "120": "△ 120°",
+      "180": "☍ 180°"
+    },
+    "mean": {
+      "0": "Mocny początek: energia planety łączy się z Twoją.",
+      "60": "Okazja: drzwi otwierają się, jeśli po nie sięgniesz.",
+      "90": "Tarcie, które pcha do zmiany: działaj, nie reaguj.",
+      "120": "Łatwy przepływ: dobry czas na przyjemność i styl.",
+      "180": "Lustro: inni pokazują Ci, czego potrzebujesz."
+    }
   }
 }

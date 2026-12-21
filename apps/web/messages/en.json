@@ -8514,5 +8514,37 @@
     "widgetLead": "The picture updates every hour: paste this HTML into the campaign (Resend › Broadcasts or Brevo).",
     "copy": "Copy the HTML",
     "copied": "Copied"
+  },
+  "MyTransits": {
+    "title": "Your transits",
+    "lead": "When a planet of today's sky touches the Venus or the Sun of your birth chart. Now and in the next 45 days.",
+    "more": "Horoscope of the month",
+    "now": "Now",
+    "line": "{planet} · {aspect} · {point}",
+    "point": {
+      "venus": "your Venus",
+      "sun": "your Sun"
+    },
+    "asp": {
+      "0": "conjunction",
+      "60": "sextile",
+      "90": "square",
+      "120": "trine",
+      "180": "opposition"
+    },
+    "sym": {
+      "0": "☌ 0°",
+      "60": "✶ 60°",
+      "90": "□ 90°",
+      "120": "△ 120°",
+      "180": "☍ 180°"
+    },
+    "mean": {
+      "0": "A strong start: the planet's energy merges with yours.",
+      "60": "An opportunity: a door opens if you reach for it.",
+      "90": "Friction that pushes to change: act, don’t react.",
+      "120": "An easy flow: a good time for pleasure and style.",
+      "180": "A mirror: others show you what you need."
+    }
   }
 }

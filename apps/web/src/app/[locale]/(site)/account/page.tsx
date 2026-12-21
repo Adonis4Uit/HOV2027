@@ -32,6 +32,11 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
     supabase.from("app_ledger").select("id, delta, balance, reason, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(8),
   ]);
   const tw = await getTranslations("HovApp.wallet");
+  const tt = await getTranslations("MyTransits");
+  const tbo = await getTranslations("Astrology.bodies");
+  const natal = (profile?.chart ?? null) as { sun?: { longitude?: number }; venus?: { longitude?: number } } | null;
+  const { myTransits } = await import("@/lib/my-transits");
+  const transits = natal ? myTransits({ venus: natal.venus?.longitude, sun: natal.sun?.longitude }).slice(0, 8) : [];
   const vpRows = (vp ?? []) as { id: number; delta: number; balance: number; reason: string; created_at: string }[];
   const birth = profile?.birth_date as string | null;
   const venus = profile?.venus_sign as Sign | null;
@@ -135,6 +140,21 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
           <p className="text-sm text-muted">{t("orders.empty")}</p>
         )}
       </Panel>
+
+      {transits.length > 0 && (
+        <Panel title={tt("title")} className="xl:col-span-2" action={<Link href="/horoscope" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{tt("more")}</Link>}>
+          <p className="mb-4 text-sm text-muted">{tt("lead")}</p>
+          <ul className="grid gap-2 md:grid-cols-2">
+            {transits.map((x) => (
+              <li key={`${x.body}${x.point}${x.aspect}${x.at}`} className={`rounded-2xl border p-4 ${x.now ? "border-gold bg-gold/10" : "border-hairline"}`}>
+                <p className="flex items-center justify-between gap-3 text-[10px] tracking-[0.22em] uppercase"><span className="text-gold">{x.now ? tt("now") : fmt.dateTime(new Date(x.at), { day: "numeric", month: "long" })}</span><span className="font-mono text-muted">{tt(`sym.${x.aspect}` as "sym.0")}</span></p>
+                <p className="mt-1 font-display text-xl leading-tight">{tt("line", { planet: tbo(x.body), aspect: tt(`asp.${x.aspect}` as "asp.0"), point: tt(`point.${x.point}` as "point.venus") })}</p>
+                <p className="mt-1 text-sm text-muted">{tt(`mean.${x.aspect}` as "mean.0")}</p>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      )}
 
       <Panel title={t("overview.vp")} className="xl:col-span-2" action={<Link href="/hovapp" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{t("overview.vpMore")}</Link>}>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">

@@ -8514,5 +8514,37 @@
     "widgetLead": "L’immagine si aggiorna ogni ora: incolla questo HTML nella campagna (Resend › Broadcasts o Brevo).",
     "copy": "Copia l’HTML",
     "copied": "Copiato"
+  },
+  "MyTransits": {
+    "title": "I tuoi transiti",
+    "lead": "Quando un pianeta del cielo di oggi tocca la Venere o il Sole del tuo tema natale. Adesso e nei prossimi 45 giorni.",
+    "more": "Oroscopo del mese",
+    "now": "Adesso",
+    "line": "{planet} · {aspect} · {point}",
+    "point": {
+      "venus": "la tua Venere",
+      "sun": "il tuo Sole"
+    },
+    "asp": {
+      "0": "congiunzione",
+      "60": "sestile",
+      "90": "quadratura",
+      "120": "trigono",
+      "180": "opposizione"
+    },
+    "sym": {
+      "0": "☌ 0°",
+      "60": "✶ 60°",
+      "90": "□ 90°",
+      "120": "△ 120°",
+      "180": "☍ 180°"
+    },
+    "mean": {
+      "0": "Un inizio forte: l’energia del pianeta si fonde con la tua.",
+      "60": "Un’occasione: una porta si apre se la cerchi.",
+      "90": "Un attrito che spinge al cambiamento: agisci, non reagire.",
+      "120": "Un flusso facile: un buon momento per il piacere e lo stile.",
+      "180": "Uno specchio: gli altri ti mostrano ciò di cui hai bisogno."
+    }
   }
 }
