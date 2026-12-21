@@ -7673,7 +7673,9 @@
       }
     },
     "homeTitle": "Esplora l'app",
-    "homeLead": "Strumenti che forse non hai ancora scoperto."
+    "homeLead": "Strumenti che forse non hai ancora scoperto.",
+    "relTitle": "Da qui puoi andare anche",
+    "relMore": "Il resto dell'app"
   },
   "CelticCross": {
     "kicker": "La stesa di dieci carte",

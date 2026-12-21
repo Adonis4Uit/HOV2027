@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { AppRelated } from "@/components/hovapp/AppExplore";
 import { SIGNS, ELEMENT_OF } from "@hov/astro/zodiac";
 import { eclipticLongitude } from "@hov/astro";
 import { MyVenus } from "@/components/hovapp/MyVenus";
@@ -49,6 +50,7 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
       <section id="compat" className="scroll-mt-32 rounded-3xl border border-white/10 bg-white/[0.02] p-2">
         <AppCompat signs={signs} cover={ui["decor.coupes"]} cost={settings.appPlans.costs.compat} />
       </section>
+      <AppRelated cats={["style", "sky"]} here="/hovapp/venus" />
     </div>
   );
 }

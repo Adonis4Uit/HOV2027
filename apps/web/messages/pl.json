@@ -7673,7 +7673,9 @@
       }
     },
     "homeTitle": "Odkrywaj aplikację",
-    "homeLead": "Narzędzia, których może jeszcze nie znasz."
+    "homeLead": "Narzędzia, których może jeszcze nie znasz.",
+    "relTitle": "Stąd możesz też przejść",
+    "relMore": "Reszta aplikacji"
   },
   "CelticCross": {
     "kicker": "Rozkład dziesięciu kart",

@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { AppRelated } from "@/components/hovapp/AppExplore";
 import { AppTarot } from "@/components/hovapp/AppUnlocks";
 import { AppMatrixChapters } from "@/components/hovapp/AppMatrixChapters";
 import { MatrixPro } from "@/components/matrix/MatrixPro";
@@ -42,6 +43,7 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
         <Suspense><NumerologyExperience signNames={signs} /></Suspense>
       </section>
       {angel && <section id="angel" className="scroll-mt-32"><AngelHours /></section>}
+      <AppRelated cats={["oracle"]} here="/hovapp/oracle" />
     </div>
   );
 }

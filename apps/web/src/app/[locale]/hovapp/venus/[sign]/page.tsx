@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { AppRelated } from "@/components/hovapp/AppExplore";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
@@ -59,6 +60,7 @@ export default async function AppSign({ params }: { params: Promise<{ locale: st
         <Link href={`/hovapp/venus/${prev}`} className="flex h-11 items-center gap-2 rounded-full border border-white/15 px-4">← {signs[prev]}</Link>
         <Link href={`/hovapp/venus/${next}`} className="flex h-11 items-center gap-2 rounded-full border border-white/15 px-4">{signs[next]} →</Link>
       </nav>
+      <AppRelated cats={["style", "sky"]} here="/hovapp/venus" />
     </div>
   );
 }

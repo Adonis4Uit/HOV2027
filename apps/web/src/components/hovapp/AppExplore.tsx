@@ -191,3 +191,30 @@ export function AppHubView() {
     </div>
   );
 }
+
+/**
+ * «Related»: at the bottom of an app page, the features of the same rooms (and the others), so the reader always knows
+ * where to go next. Same cards as Home › Explore, without the page itself.
+ */
+export function AppRelated({ cats, here }: { cats: AppCat[]; here: string }) {
+  const t = useTranslations("AppHub");
+  const items = useAppItems().filter((x) => x.href.split("#")[0] !== here);
+  const first = items.filter((x) => cats.includes(x.cat));
+  const rest = items.filter((x) => !cats.includes(x.cat) && x.pic);
+  if (!first.length && !rest.length) return null;
+  return (
+    <section className="space-y-4 pt-4">
+      <div>
+        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
+        <h2 className="mt-1 font-display text-[1.6rem] leading-none">{t("relTitle")}</h2>
+      </div>
+      {first.length > 0 && <Rail label={t("relTitle")}>{first.map((x, i) => <Spot key={x.key} x={x} i={i} />)}</Rail>}
+      {rest.length > 0 && (
+        <>
+          <p className="pt-1 text-[10px] tracking-[0.3em] text-[color:var(--app-ink)]/55 uppercase">{t("relMore")}</p>
+          <Rail label={t("relMore")}>{rest.map((x, i) => <Spot key={x.key} x={x} i={i} />)}</Rail>
+        </>
+      )}
+    </section>
+  );
+}

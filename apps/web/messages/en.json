@@ -7673,7 +7673,9 @@
       }
     },
     "homeTitle": "Explore the app",
-    "homeLead": "Tools you may not have found yet."
+    "homeLead": "Tools you may not have found yet.",
+    "relTitle": "From here you can also go",
+    "relMore": "The rest of the app"
   },
   "CelticCross": {
     "kicker": "The ten-card spread",
