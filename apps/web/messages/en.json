@@ -8595,5 +8595,90 @@
         "text": "Cool and contrasted: black, white, burgundy, sapphire, fuchsia."
       }
     }
+  },
+  "Icons": {
+    "kicker": "Fashion icons",
+    "title": "Style stars and their sky",
+    "lead": "The Sun and Venus signs of the great names of fashion, computed from their birth dates, and what they left in the world’s wardrobe.",
+    "born": "born {date}",
+    "sun": "Sun",
+    "venus": "Venus",
+    "yours": "Is your Venus in this sign? See your wardrobe",
+    "filter": "All",
+    "note": "Birth dates from public biographies; signs computed at noon (birth time unknown).",
+    "list": {
+      "chanel": {
+        "name": "Gabrielle «Coco» Chanel",
+        "date": "1883-08-19",
+        "role": "designer, founder of the house of Chanel",
+        "style": "She freed the female body from the corset: jersey, the little black dress, tweed and pearls worn every day."
+      },
+      "dior": {
+        "name": "Christian Dior",
+        "date": "1905-01-21",
+        "role": "designer, creator of the New Look",
+        "style": "The wasp waist and full skirts of 1947: a return to femininity after the war."
+      },
+      "schiaparelli": {
+        "name": "Elsa Schiaparelli",
+        "date": "1890-09-10",
+        "role": "designer, the surrealist of fashion",
+        "style": "Shocking pink, the shoe hat and insect buttons: fashion as art and wit."
+      },
+      "ysl": {
+        "name": "Yves Saint Laurent",
+        "date": "1936-08-01",
+        "role": "designer",
+        "style": "Le Smoking for women, safari and the Mondrian dress: masculine elegance in the female wardrobe."
+      },
+      "hepburn": {
+        "name": "Audrey Hepburn",
+        "date": "1929-05-04",
+        "role": "actress and style icon",
+        "style": "The little black dress, ballet flats and cigarette trousers: the elegance of simple lines."
+      },
+      "kelly": {
+        "name": "Grace Kelly",
+        "date": "1929-11-12",
+        "role": "actress, Princess of Monaco",
+        "style": "Silk scarves, pearls and cream tones: a cool, flawless chic."
+      },
+      "jackie": {
+        "name": "Jacqueline Kennedy Onassis",
+        "date": "1929-07-28",
+        "role": "style icon",
+        "style": "Pastel suits, the pillbox hat and big sunglasses: classics with character."
+      },
+      "versace": {
+        "name": "Gianni Versace",
+        "date": "1946-12-02",
+        "role": "designer",
+        "style": "Baroque, gold, the Medusa and bold colour: fashion as a show."
+      },
+      "armani": {
+        "name": "Giorgio Armani",
+        "date": "1934-07-11",
+        "role": "designer",
+        "style": "The soft, unstructured jacket and greige: quiet elegance."
+      },
+      "lagerfeld": {
+        "name": "Karl Lagerfeld",
+        "date": "1933-09-10",
+        "role": "designer, creative director of Chanel",
+        "style": "White and black, the high collar and gloves: the archive made new, season after season."
+      },
+      "westwood": {
+        "name": "Vivienne Westwood",
+        "date": "1941-04-08",
+        "role": "designer",
+        "style": "Punk, tartan and corsets: rebellion cut from history."
+      },
+      "prada": {
+        "name": "Miuccia Prada",
+        "date": "1949-05-10",
+        "role": "designer",
+        "style": "Nylon, «ugly chic» and intellectual mischief: beauty where you do not expect it."
+      }
+    }
   }
 }

@@ -62,6 +62,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
   const tgl = await getTranslations("Glossary");
   const tbd = await getTranslations("BestDays");
   const tss = await getTranslations("SkyStage");
+  const tic = await getTranslations("Icons");
   const tm = await getTranslations("MoonCal");
   const tStyle = await getTranslations("Style");
   const archetypes = Object.fromEntries(SIGNS.map((s) => [s, tStyle(`${s}.archetype`)]));
@@ -199,6 +200,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
               {settings.plus.tools.planets && <Link href="/astrology/planets" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tpl("kicker")} →</Link>}
               {settings.plus.tools.houses && <Link href="/astrology/houses" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tho("kicker")} →</Link>}
               {settings.plus.tools.calendar && <Link href="/astrology/calendar" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tbd("kicker")} →</Link>}
+              {settings.plus.tools.icons && <Link href="/astrology/icons" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tic("kicker")} →</Link>}
               {settings.plus.tools.glossary && <Link href="/astrology/glossary" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tgl("kicker")} →</Link>}
               <Link href="/horoscope" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{th("allSigns")} →</Link>
             </div>

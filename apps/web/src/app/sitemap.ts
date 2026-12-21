@@ -33,6 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   paths.push({ p: "/astrology/planets", prio: 0.5, freq: "weekly" }, ...["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn"].map((x) => ({ p: `/astrology/planets/${x}`, prio: 0.5, freq: "weekly" as const })));
   if (settings.podcast?.on) paths.push({ p: "/podcast", prio: 0.5, freq: "weekly" });
   paths.push({ p: "/astrology/calendar", prio: 0.5, freq: "weekly" });
+  paths.push({ p: "/astrology/icons", prio: 0.4, freq: "monthly" });
   paths.push({ p: "/astrology/glossary", prio: 0.4, freq: "monthly" });
   paths.push({ p: "/astrology/houses", prio: 0.5, freq: "monthly" }, ...Array.from({ length: 12 }, (_, i) => ({ p: `/astrology/houses/${i + 1}`, prio: 0.4, freq: "monthly" as const })));
   if (on("tarot")) for (let n = 1; n <= 22; n++) paths.push({ p: `/tarot/${n}`, prio: 0.5, freq: "monthly" });

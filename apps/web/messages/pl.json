@@ -8595,5 +8595,90 @@
         "text": "Chłodna i kontrastowa: czerń, biel, bordo, szafir, fuksja."
       }
     }
+  },
+  "Icons": {
+    "kicker": "Ikony mody",
+    "title": "Gwiazdy stylu i ich niebo",
+    "lead": "Znak Słońca i Wenus wielkich nazwisk mody, policzone z daty urodzenia, i to, co zostawiły w szafie świata.",
+    "born": "ur. {date}",
+    "sun": "Słońce",
+    "venus": "Wenus",
+    "yours": "Masz Wenus w tym znaku? Zobacz swoją szafę",
+    "filter": "Wszystkie",
+    "note": "Daty urodzenia z publicznych biografii; znaki liczone w południe (godzina urodzenia nieznana).",
+    "list": {
+      "chanel": {
+        "name": "Gabrielle «Coco» Chanel",
+        "date": "1883-08-19",
+        "role": "projektantka, założycielka domu Chanel",
+        "style": "Uwolniła kobiece ciało od gorsetu: dżersej, mała czarna, tweed i perły noszone na co dzień."
+      },
+      "dior": {
+        "name": "Christian Dior",
+        "date": "1905-01-21",
+        "role": "projektant, twórca New Look",
+        "style": "Talia osy i szerokie spódnice z 1947 roku: powrót do kobiecości po wojnie."
+      },
+      "schiaparelli": {
+        "name": "Elsa Schiaparelli",
+        "date": "1890-09-10",
+        "role": "projektantka, surrealistka mody",
+        "style": "Róż shocking, kapelusz-but i guziki-owady: moda jako sztuka i żart."
+      },
+      "ysl": {
+        "name": "Yves Saint Laurent",
+        "date": "1936-08-01",
+        "role": "projektant",
+        "style": "Smoking dla kobiet, safari i sukienka Mondriana: męska elegancja w kobiecej garderobie."
+      },
+      "hepburn": {
+        "name": "Audrey Hepburn",
+        "date": "1929-05-04",
+        "role": "aktorka i ikona stylu",
+        "style": "Mała czarna, baleriny i cygaretki: elegancja prostych linii."
+      },
+      "kelly": {
+        "name": "Grace Kelly",
+        "date": "1929-11-12",
+        "role": "aktorka, księżna Monako",
+        "style": "Jedwabne apaszki, perły i kremowe odcienie: chłodny, idealny szyk."
+      },
+      "jackie": {
+        "name": "Jacqueline Kennedy Onassis",
+        "date": "1929-07-28",
+        "role": "ikona stylu",
+        "style": "Kostiumy w pastelach, toczek i wielkie okulary: klasyka z charakterem."
+      },
+      "versace": {
+        "name": "Gianni Versace",
+        "date": "1946-12-02",
+        "role": "projektant",
+        "style": "Barok, złoto, Meduza i odwaga koloru: moda jako spektakl."
+      },
+      "armani": {
+        "name": "Giorgio Armani",
+        "date": "1934-07-11",
+        "role": "projektant",
+        "style": "Miękka, nieustrukturyzowana marynarka i greige: cicha elegancja."
+      },
+      "lagerfeld": {
+        "name": "Karl Lagerfeld",
+        "date": "1933-09-10",
+        "role": "projektant, dyrektor kreatywny Chanel",
+        "style": "Biel i czerń, wysoki kołnierz i rękawiczki: archiwum na nowo, sezon po sezonie."
+      },
+      "westwood": {
+        "name": "Vivienne Westwood",
+        "date": "1941-04-08",
+        "role": "projektantka",
+        "style": "Punk, krata tartan i gorsety: bunt uszyty z historii."
+      },
+      "prada": {
+        "name": "Miuccia Prada",
+        "date": "1949-05-10",
+        "role": "projektantka",
+        "style": "Nylon, «ugly chic» i intelektualna przekora: piękno tam, gdzie się go nie spodziewasz."
+      }
+    }
   }
 }

@@ -1,7 +1,7 @@
 // Venus Plus (Admin › Venus Plus): the switches of the site's tools and the sources of «The story of the house» on the
 // piece page. Setting site_settings.venus_plus. Every tool is ON by default.
 
-export const PLUS_TOOLS = ["planets", "houses", "glossary", "calendar", "hour", "seasons", "sky3d", "compare", "signed", "sizeGuide", "story", "flash", "reviewPhotos", "colours"] as const;
+export const PLUS_TOOLS = ["planets", "houses", "glossary", "calendar", "hour", "seasons", "sky3d", "compare", "signed", "sizeGuide", "story", "flash", "reviewPhotos", "colours", "icons"] as const;
 export type PlusTool = (typeof PLUS_TOOLS)[number];
 export type StorySettings = {
   /** Languages tried in order after the page's own one. */
