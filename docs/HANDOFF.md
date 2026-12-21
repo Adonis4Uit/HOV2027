@@ -2425,3 +2425,11 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   (`SkyPlace` {lat, lon, name, utc, timeKnown}) from the profile (`cityById` + luxon with the city's time zone): birth
   moment in UTC, `ascendant()` → gold horizon line ASC–DSC with sign glyphs, «Rising <sign> N°» under the date; keys
   SkyStage.asc/noTime. The rough midheaven was NOT drawn (not exact). Novelty «birth-sky-asc».
+- 21:0x done: 3D ideas 35, 36, 40. `components/ui/Tilt.tsx` (writes --tx/--ty on its parent from the gyroscope, or the
+  mouse; iPhone asks permission on the first tap) + classes `.hov-px` / `.hov-px-near` in globals.css → PageHero (switch
+  `heroTilt`). `components/ui/TiltCard.tsx` (leans in 3D, sheen, stars) → passport gift postcard, /birthday card,
+  /gift/[code] emblem. `components/reports/Curtain.tsx` (once per report per device, LS `hov_curtain_<id>`, classes
+  `.hov-sipario*` — `.hov-curtain` already exists for the page transitions!) in ReportView, switch `reportCurtain`.
+- 20:20 owner request (screenshots /shop colour-from-photo): the picker does not take the real colours (red hair read
+  as dark red, skin too light). Wants: a «scan» effect first that finds skin and hair by itself, shows the points, asks
+  to confirm or tap to correct; real detection, more precise. → next block.

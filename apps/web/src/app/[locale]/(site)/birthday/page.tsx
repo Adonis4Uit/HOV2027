@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CopyCode } from "@/components/extras/CopyCode";
@@ -91,9 +92,9 @@ export default async function BirthdayPage({ params }: { params: Promise<{ local
           </div>
         </div>
         <div className="grid grid-cols-[110px_1fr] gap-5 rounded-3xl border border-hairline p-6 md:grid-cols-[150px_1fr] md:p-8">
-          <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-ink/5">
+          <TiltCard className="aspect-[2/3]"><div className="relative h-full overflow-hidden rounded-xl bg-ink/5">
             <Image src={card.image} alt={card.name[L]} fill sizes="150px" className="object-cover" />
-          </div>
+          </div></TiltCard>
           <div className="min-w-0">
             <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("cardOf", { year: yearOf })}</p>
             <h2 className="mt-2 font-display text-3xl leading-tight">{card.name[L]}</h2>

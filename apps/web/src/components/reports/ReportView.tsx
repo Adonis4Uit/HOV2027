@@ -15,6 +15,7 @@ import { downloadPdf, downloadText } from "@/lib/pdf/download";
 import { jpegBytes, reportPics, reportVisuals, type ReportPic } from "@/lib/report-visuals";
 import { svgJpeg } from "@/lib/report-chart";
 import { ReportChart, ReportClosing, ReportHero } from "./ReportHero";
+import { Curtain } from "./Curtain";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/brand/Logo";
@@ -119,7 +120,7 @@ export async function reportPdf(o: GenOrder, kicker: string, locale: string, ban
   });
 }
 
-export function ReportView({ id, initial, app = false, kicker, aiLabel = true, banner, signs, look, art, arts, pics: picsIn, picSrc, eta }: { id: string; /** Minutes shown while it is written (Admin › reports › Recovery rules). */ eta?: [number, number]; initial: GenOrder | null; app?: boolean; /** HOV APP: the order is read in the browser, so the small pictures are worked out here from these sources. */ picSrc?: { ui: Record<string, string>; emblems: Record<string, string> }; kicker: string; aiLabel?: boolean; banner?: string | null; signs?: Record<string, string>; look?: GenLook; art?: string | null; /** Product → picture (the HOV APP, which loads the order in the browser). */ arts?: Record<string, string>; pics?: ReportPic[] }) {
+export function ReportView({ id, initial, app = false, kicker, aiLabel = true, banner, signs, look, art, arts, pics: picsIn, picSrc, eta, curtain = true }: { id: string; /** The velvet curtain that opens on the cover the first time (Admin › Features). */ curtain?: boolean; /** Minutes shown while it is written (Admin › reports › Recovery rules). */ eta?: [number, number]; initial: GenOrder | null; app?: boolean; /** HOV APP: the order is read in the browser, so the small pictures are worked out here from these sources. */ picSrc?: { ui: Record<string, string>; emblems: Record<string, string> }; kicker: string; aiLabel?: boolean; banner?: string | null; signs?: Record<string, string>; look?: GenLook; art?: string | null; /** Product → picture (the HOV APP, which loads the order in the browser). */ arts?: Record<string, string>; pics?: ReportPic[] }) {
   const t = useTranslations("Reports");
   const tl = useTranslations("Legal");
   const locale = useLocale();
@@ -256,7 +257,7 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
           {aiLabel && <p className={cn("mb-5 flex items-start gap-2 rounded-xl border px-3 py-2.5 text-[12px] leading-snug", app ? "border-[color:var(--app-ink)]/15 text-[color:var(--app-ink)]/70" : "border-hairline text-muted")}><Icon name="star" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" /><span>{tl("aiLong")} <Link href="/ai" className="underline underline-offset-2 hover:text-gold">{tl("aiMore")}</Link></span></p>}
           {(() => { const v = reportVisuals(o, locale, signs, kicker, look); return (
             <>
-              <ReportHero banner={v.banner ? (banner ?? "") : null} kicker={kicker} facts={v.facts} cards={v.cards} app={app} />
+              <Curtain id={o.id} on={curtain}><ReportHero banner={v.banner ? (banner ?? "") : null} kicker={kicker} facts={v.facts} cards={v.cards} app={app} /></Curtain>
               {v.images.length > 0 && <div className="grid gap-3 sm:grid-cols-2">{v.images.map((im) => <figure key={im.url}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={im.url} alt={im.caption ?? ""} className="w-full rounded-xl object-cover" />{im.caption && <figcaption className="mt-1 text-center text-xs opacity-60">{im.caption}</figcaption>}</figure>)}</div>}
             </>
           ); })()}

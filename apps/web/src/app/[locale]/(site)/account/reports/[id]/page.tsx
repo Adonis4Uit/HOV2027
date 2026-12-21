@@ -35,7 +35,7 @@ export default async function MyReport({ params }: { params: Promise<{ locale: s
       {o.status === "pending" && (
         <PaymentInstructions payment={s.payment} reference={`HOV-AI${o.number}`} amount={fmt.number(Number(o.price), { style: "currency", currency: o.currency, maximumFractionDigits: 0 })} />
       )}
-      <ReportView eta={genEta(s.gen)} id={o.id} initial={o} kicker={kicker} aiLabel={s.legal.aiLabel} banner={ui["report.banner"]} signs={signs} look={look} art={p?.image || p?.icon || null} pics={pics} />
+      <ReportView eta={genEta(s.gen)} id={o.id} initial={o} kicker={kicker} aiLabel={s.legal.aiLabel} banner={ui["report.banner"]} signs={signs} look={look} art={p?.image || p?.icon || null} pics={pics} curtain={s.features.reportCurtain !== false} />
     </div>
   );
 }

@@ -793,3 +793,21 @@ html[data-hov-sess] .hov-gate-wait { visibility: hidden; }
 }
 .hov-fly3d { animation: hov-fly3d 1.15s cubic-bezier(0.45, 0.05, 0.25, 1) both; }
 @media (prefers-reduced-motion: reduce) { .hov-fly3d { animation: none; } }
+
+/* Parallax by tilting (Tilt.tsx): far layers follow the tilt, near layers go the other way. */
+.hov-px { transform: translate3d(calc(var(--tx, 0) * 16px), calc(var(--ty, 0) * 12px), 0) scale(1.05); transition: none; }
+.hov-px-near { transform: translate3d(calc(var(--tx, 0) * -5px), calc(var(--ty, 0) * -4px), 0); }
+@media (prefers-reduced-motion: reduce) { .hov-px, .hov-px-near { transform: none; } }
+.hov-tiltcard { transform: rotateY(calc(var(--tx, 0) * 9deg)) rotateX(calc(var(--ty, 0) * -7deg)); }
+.hov-tiltglare { background: linear-gradient(115deg, transparent 30%, rgba(255, 244, 220, .22) 48%, transparent 62%); background-size: 260% 260%; background-position: calc(50% + var(--tx, 0) * 40%) calc(50% + var(--ty, 0) * 30%); mix-blend-mode: screen; }
+.hov-tiltstars { background-image: radial-gradient(1.4px 1.4px at 12% 18%, #f3e2b8 60%, transparent), radial-gradient(1px 1px at 78% 12%, #fff 60%, transparent), radial-gradient(1.2px 1.2px at 64% 72%, #f3e2b8 60%, transparent), radial-gradient(1px 1px at 22% 82%, #fff 60%, transparent), radial-gradient(1.6px 1.6px at 90% 54%, #e9cf96 60%, transparent), radial-gradient(1px 1px at 40% 40%, #fff 60%, transparent); opacity: .7; transform: translate3d(calc(var(--tx, 0) * -10px), calc(var(--ty, 0) * -8px), 30px); }
+@media (prefers-reduced-motion: reduce) { .hov-tiltcard, .hov-tiltstars { transform: none; } }
+
+/* The report's curtain (Curtain.tsx): two velvet halves hinged on the sides, with folds and a gold fringe. */
+.hov-sipario { position: absolute; top: 0; bottom: 0; width: 51%; background: repeating-linear-gradient(90deg, #3a0f1a 0 14px, #5a1828 14px 22px, #47121f 22px 34px), #4a1320; box-shadow: inset 0 -10px 0 #c6a15b, inset 0 0 60px rgba(0, 0, 0, .55); transition: transform 1.7s cubic-bezier(.55, .05, .25, 1), filter 1.7s; }
+.hov-sipario-l { left: 0; transform-origin: left center; }
+.hov-sipario-r { right: 0; transform-origin: right center; }
+.hov-sipario-l.is-open { transform: rotateY(82deg) scaleX(.35); filter: brightness(.6); }
+.hov-sipario-r.is-open { transform: rotateY(-82deg) scaleX(.35); filter: brightness(.6); }
+.hov-sipario-top { position: absolute; inset: 0 0 auto 0; height: 34px; background: radial-gradient(ellipse at 50% 0, #6a1d30, #3a0f1a 70%); border-bottom: 3px solid #c6a15b; box-shadow: 0 6px 16px rgba(0, 0, 0, .45); transition: transform 1.2s .9s ease-in; }
+.hov-sipario-top.is-open { transform: translateY(-110%); }

@@ -5,6 +5,7 @@ import { pageVideoOf, type PageVideoPage } from "@/lib/page-videos";
 import { getSettings } from "@/lib/settings";
 import { PageVideo } from "./PageVideo";
 import { HeroBack } from "./HeroBack";
+import { Tilt } from "./Tilt";
 
 /**
  * The cinematic page opening shared by the inner pages: a full-bleed editorial picture (replaceable in
@@ -41,9 +42,11 @@ export async function PageHero({
   const st = await getSettings();
   const video = page ? pageVideoOf(st.pageVideos, page, st.videoSet) : null;
   const back = st.features.heroBack !== false;
+  const tilt = st.features.heroTilt !== false;
   return (
     <header className={cn("relative isolate overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]", className)}>
-      <div aria-hidden className="absolute inset-0 -z-10">
+      {tilt && <Tilt />}
+      <div aria-hidden className={cn("absolute inset-0 -z-10", tilt && "hov-px")}>
         <Image src={image} alt="" fill preload sizes="100vw" quality={75} className="hov-kenburns object-cover opacity-75" style={{ objectPosition: focus }} />
         {video && <PageVideo src={video.src} focus={video.focus} opacity={video.opacity} />}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-[#0C0B0D]/55 to-[#0C0B0D]/25" />
@@ -51,7 +54,7 @@ export async function PageHero({
       </div>
       {back && <HeroBack />}
       <div className={cn("mx-auto grid min-h-[min(66svh,720px)] max-w-[1440px] items-end gap-10 px-6 pb-14 md:pb-20", back ? "pt-10 md:pt-16" : "pt-20 md:pt-28", aside ? "lg:grid-cols-[1fr_auto]" : "", center && "justify-items-center text-center")}>
-        <div className={cn(center ? "max-w-[1000px]" : "max-w-[880px]")}>
+        <div className={cn(center ? "max-w-[1000px]" : "max-w-[880px]", tilt && "hov-px-near")}>
           <p className="hov-rise flex items-center gap-3 text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase" style={center ? { justifyContent: "center" } : undefined}>
             <span aria-hidden className="h-px w-8 bg-[#C9A46A]/70" />
             {kicker}

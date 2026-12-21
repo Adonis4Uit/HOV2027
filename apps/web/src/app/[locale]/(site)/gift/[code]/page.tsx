@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { PrintButton } from "@/components/ui/PrintButton";
@@ -41,9 +42,9 @@ export default async function GiftCardPage({ params }: { params: Promise<{ local
             {g.message && <p className="mt-8 max-w-md border-l border-[#C6A15B]/50 pl-5 font-display text-xl leading-snug italic whitespace-pre-line">{g.message}</p>}
           </div>
           {sign && (
-            <div className="relative mx-auto aspect-square w-[200px] md:w-full">
+            <TiltCard className="mx-auto aspect-square w-[200px] md:w-full">
               <Image src={img.emblems[sign]!} alt="" fill sizes="220px" className="object-contain drop-shadow-[0_0_30px_rgba(198,161,91,0.35)]" />
-            </div>
+            </TiltCard>
           )}
         </div>
         <div className="relative mt-10 flex flex-wrap items-end justify-between gap-4 border-t border-[#C6A15B]/25 pt-6">

@@ -11,6 +11,7 @@ import { isSign, nextBirthday, passportQs, signAspect, type PassportCard } from 
 import { PALETTES } from "@/lib/style";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { AffinityRank, BirthdayVideoButton } from "./PassportExtras";
+import { TiltCard } from "@/components/ui/TiltCard";
 
 type Piece = { slug: string; title: string; images: string[] | null; price: number; venus: string[] | null };
 const GLYPH: Record<string, string> = { aries: "♈", taurus: "♉", gemini: "♊", cancer: "♋", leo: "♌", virgo: "♍", libra: "♎", scorpio: "♏", sagittarius: "♐", capricorn: "♑", aquarius: "♒", pisces: "♓" };
@@ -339,7 +340,7 @@ function GiftPostcard({ card, signsIn, emblem, archetype, locale, onClose }: { c
           <button type="button" onClick={onClose} aria-label="×" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline"><Icon name="close" className="h-4 w-4" /></button>
         </div>
         <div className="mt-5 grid gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <div className="overflow-hidden rounded-xl border border-hairline bg-black/20">{url ? <img src={url} alt="" className="w-full" /> : <div className="aspect-[4/5] animate-pulse bg-white/5" />}</div>
+          <TiltCard className="self-start"><div className="overflow-hidden rounded-xl border border-hairline bg-black/20">{url ? <img src={url} alt="" className="w-full" /> : <div className="aspect-[4/5] animate-pulse bg-white/5" />}</div></TiltCard>
           <div className="flex flex-col gap-4">
             <label className="block">
               <span className="text-[10px] tracking-[0.22em] text-muted uppercase">{t("message")}</span>
