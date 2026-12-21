@@ -70,3 +70,20 @@ AI total switch off, generators, reports and every AI feature disappear. Every r
   models tried with their settings and what to change, write again (also with one model), tell the buyer, refund,
   mark handled, and the recovery rules (passes, waits, time, who is told, automatic refund, alert e-mails).
 * Model lists: suggested models with their success %, «Default» and «Optimized», ⚙ settings for each model.
+
+## Look, detailed info, what's being written (from 21/12/2026)
+* **Admin › HOV reports › Look**: the header (plain, or the colour fading into the report's own picture on the right),
+  the big chart in the middle, small pictures in the text chosen by the kind of report (Venus and the sun sign for love,
+  the number medallions for numerology, arcana for the matrix, Jupiter and Saturn for business), how many, the
+  «Explain it simply» button (on/off and its own model; empty = the report's models) and the PDF layout (banner height,
+  card width, title size, picture height). Each report can change the PDF layout and the small pictures in
+  **Orders › Preview and edit › Edit**.
+* The title shows the report name on one line and the person's name below, in another face (page and PDF).
+* Chart, facts and captions follow the **report's language**, not the page's.
+* PDF: pictures are really cut to their frame (nothing covers the text), the closing banner sits at the bottom of the
+  last page above «n / n», the first page is more compact.
+* **Detailed info** (in every order's Info and in Problems): the exact system prompt and prompt sent, the raw answer
+  before the layout, the reasoning when the model sends it, tokens, cost, and every «Explain it simply» call.
+* At the top of HOV reports: the reports **being written now**, live, with a link to their terminal.
+* Problems also lists every failed model call of the last 24 h (also when another model then wrote the report).
+* Under every model list of a report: «Copy to every other report / Copy to…».

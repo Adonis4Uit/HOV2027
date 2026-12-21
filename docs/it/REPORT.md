@@ -64,3 +64,20 @@ Ogni report e lettura profonda si scarica in PDF.
   i modelli provati con le impostazioni e cosa cambiare, rielabora (anche con un solo modello), avvisa il cliente,
   rimborsa, segna come gestito, e le regole di recupero (passaggi, attese, tempo, chi avvisare, rimborso automatico, e-mail).
 * Elenchi dei modelli: consigliati con la % di successo, «Predefinito» e «Ottimizzato», impostazioni ⚙ per ogni modello.
+
+## Aspetto, info dettagliate, report in scrittura (dal 21/12/2026)
+* **Admin › Report di HOV › Aspetto**: l'intestazione (semplice, oppure il colore che sfuma nell'immagine del report a
+  destra), il grafico grande al centro, piccole immagini nel testo scelte per tipo di report (Venere e il segno solare
+  per l'amore, i medaglioni dei numeri per la numerologia, gli arcani per la matrice, Giove e Saturno per il lavoro),
+  quante, il pulsante «Spiegamelo semplice» (acceso/spento e un suo modello; vuoto = i modelli del report) e
+  l'impaginazione del PDF (altezza del banner, larghezza delle carte, grandezza del titolo, altezza delle immagini).
+  Ogni report può cambiare impaginazione e piccole immagini in **Ordini › Anteprima e modifica › Modifica**.
+* Il titolo mostra il nome del report su una riga e il nome della persona sotto, con un altro carattere (pagina e PDF).
+* Grafico, dati e didascalie seguono la **lingua del report**, non quella della pagina.
+* PDF: le immagini vengono ritagliate davvero (niente copre il testo), il banner finale sta in fondo all'ultima pagina
+  sopra «n / n», la prima pagina è più compatta.
+* **Info dettagliate** (nell'Info di ogni ordine e in Problemi): il prompt di sistema e il prompt inviati, la risposta
+  grezza prima dell'impaginazione, il ragionamento se il modello lo manda, i token, il costo e ogni «Spiegamelo semplice».
+* In cima a Report di HOV: i report **in scrittura adesso**, in diretta, con il link al loro terminale.
+* Problemi elenca anche ogni chiamata dei modelli non riuscita nelle ultime 24 ore (anche se poi un altro modello ha scritto il report).
+* Sotto ogni elenco di modelli di un report: «Copia su tutti gli altri report / Copia su…».

@@ -46,7 +46,8 @@ Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa i
   Lettere · 30 podcast / voce del mese con una **sezione admin** che lo accende o lo spegne del tutto.
 - Fatte (20/12 sera): 1 Completa il look · 5 pezzo del giorno (Venus Lab, spento di default) · 6 filtro «firmati» · 8 confronto di due capi (/shop/compare) · 12 consegna rapida (editor prodotto) · 14 guida taglie nell'account · 19 ora planetaria · 20 calendario dei giorni migliori (/astrology/calendar) · 24 ruota delle stagioni · 16 cielo dal vivo in 3D a tutto schermo · 17 cielo di nascita in 3D (Account › Profilo) · 25 pagine dei pianeti · 26 pagine delle case · 27 glossario.
 - Fatte anche (21/12 notte): 2 colori da una foto (/shop/colours) · 3 asta lampo (scorciatoia 24 h + banner in home e shop) · 7 storia della maison (Wikipedia) e **Venus Plus** · 9 avviso nel carrello · 13 recensioni con foto (spente di default) · 18 i tuoi transiti nell'account · 29 immagine «cielo di oggi» per le Lettere · 30 sezione Podcast e voce (spenta di default).
-- Restano: 10 capsula del segno e 15 buono regalo (toccano la cassa), 21 biografie di icone della moda, 23 capsula del compleanno più ricca.
+- Fatte il 21/12: 10 capsula del segno (spenta finché non la accendi in Venus Lab) e 15 buono regalo (Admin › Sconti).
+- Restano: 21 biografie di icone della moda, 23 capsula del compleanno più ricca.
 - Scartate: 4, 11, 22, 28.
 
 ## Da approvare — le 120 del 20/12, numeri 31-120 (Adonis le sta guardando)
@@ -77,8 +78,14 @@ Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa i
   statistiche dell'IA · 119 note del team sugli ordini · 120 backup con un clic.
 
 ## Fatte
+- 21/12: sezione **Admin › Novità** (richiesta di Adonis), aspetto dei report con info dettagliate, passaporto da stampare completo, matrice e cielo 3D veri.
 - 32 diario dei tarocchi · 33 croce celtica · 38 calendario delle eclissi · 39 persone salvate (passaporti, già esistenti)
   · 41 statistiche delle vendite dei report · 49 «spiegamelo semplice» nei report · 50 profilo in PDF · 13 iscrizione alle Lettere da Venere sotto i report gratuiti · 20 case nel tema natale dell'app (sistema a segni interi, con l'ora di nascita).
+
+## Da approvare (proposte del 21/12)
+- A — nell'app HOV anche le piccole immagini nel testo dei report (oggi solo sul sito).
+- B — il buono regalo acquistabile direttamente dal negozio (quando c'è Stripe): pagamento, invio automatico della cartolina via e-mail.
+- C — in Admin › Novità un riquadro «Novità per le clienti» da mostrare sul sito (pagina pubblica delle novità).
 
 ## Da approvare (proposte del 20/12)
 

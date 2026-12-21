@@ -1952,3 +1952,65 @@ background, log in `~/tsccheck/tscNN.log`); push to `main` only after `exit: 0`.
   live sky full screen, 3D birth sky, compare two pieces, piece of the day, flash auction, signed-only filter, fast
   delivery label, size guide in the account, gift voucher, planetary hour, best days calendar, podcast/voice section…
 - Account 22-25 and pages 26-28 of the mega upgrade; owner's notes on 31-120.
+
+## Session 35 (2026-12-21 morning, 09:47 →) — What's new, capsule, gift voucher, reports look, 3D, passport
+Owner's notes of 21/12 (all from his phone screenshots). Replies to the owner only in Italian, also between steps.
+
+### Done (all on main; typecheck tsc71 → tsc78 passed)
+- **Sign capsule live**: migration `sign_capsule` applied (`capsule_discount`, `capsule_quote`, `place_order` with the
+  capsule; `supabase/sql/2026-12-21_sign_capsule.sql`, defaults kept on `p_currency`/`p_code`). Venus Lab card
+  `CapsuleCard` (setting `capsule` {on, percent, min}, guard lab), checkout line from RPC `capsule_quote`
+  (`components/checkout/CheckoutForm.tsx`, message `Checkout.capsule`). Off by default.
+- **Gift voucher**: migration `gift_voucher` (`discount_codes.gift` jsonb, source `gift`, RPC `gift_card(p_code)` for
+  anon; `supabase/sql/2026-12-21_gift_voucher.sql`). Server action `createGift` (GIFT-XXXXXX, fixed, single use) in
+  `lib/actions/admin.ts`; form `GiftForm` + filter «Vouchers» + «Card» link in `components/admin/DiscountsManager.tsx`;
+  card page `/gift/[code]` (`app/[locale]/(site)/gift/[code]/page.tsx`, messages `GiftCard`, printable).
+- **Admin › What's new** (`/admin/news`, ACCESS `news` for all staff, nav label in 3 languages): catalogue
+  `lib/whats-new.ts` (NEWS items: area, date, what, where, page, admin, toggle plus/lab/podcast/capsule/piece_day),
+  `components/admin/NewsManager.tsx` (filters, search, live switches, «new since your last visit» in localStorage
+  `hov-news-seen`). **Add an item to NEWS for every new feature.**
+- Colours from a photo: two buttons (take / choose). Account › My size tab (`/account/size`, hidden when
+  `plus.tools.sizeGuide` is off). Readings page: OracleNav was inside each of the 3 hero cards (the «flash») → one strip.
+  Oracle strip + header menu: horoscope, planets, houses, best days (hidden by their switches).
+- Pythagoras square: hint line, animated line drawn across the square (`LineDraw`, keyframes `hov-line-draw`,
+  `hov-line-dot`), centred digits.
+- Master number 33 medallion of the active picture set (d3) was empty: new `gen/v3/number/33-b.png` (nano_banana_2,
+  job 132ed064-e2e3-4c0d-babe-002141960574, ref 22 of the set) and `lib/media-set-paths.ts` points to it. Also
+  `gen/numbers/33.png` (set d2) redone (job f2f1a5ff-bf7e-4923-90a1-f628f086e614). 2 images, cheap model.
+- **Matrix stage** (`components/matrix/MatrixStage.tsx`): real 3D projection in one SVG, pivot on the centre (E stays in
+  the middle), sway, drag yaw/pitch, pinch and wheel zoom (0.6–2.6), depth-sorted shaded orbs, spokes, 3D ring and stars.
+- **Sky 3D** (`components/sky/SkyStage.tsx`): picker in local time (was UTC → 18:30 showed 19:30), birth hour passed
+  from the profile, painted bodies (`drawBody`: Sun corona, Moon seas, Venus clouds, Mars cap, Jupiter bands and spot,
+  Saturn rings front/back, Earth with atmosphere), pinch zoom, ± buttons, planet card with words/meaning/retro text.
+- File manager: sources row full width and scrollable on phones, «Refresh» and «Copy path».
+- **Printable passport, full (black)**: `fullHtml` in `components/account/PassportExtras.tsx` (one A4: background
+  `passport.<element>`, degrees, decans, place, MRZ, the four placements, archetype, palette); server computes the
+  data (`FullPassport`) in `account/passports/page.tsx`; also on the calculator page. Feature switch `passportFull`
+  (Admin › HOV APP › Features; off = the simple white passport).
+- **Reports**:
+  - `GenSettings.look` (`lib/gen.ts` `GenLook`, `normalizeLook`, `LOOK_DEFAULT`), tab «Look» in GenManager
+    (`LookEditor`); per-report `layout.inText` and `layout.pdf` in Preview › Edit.
+  - Title split (`splitTitle`) on the page, the preview and the PDF (`titleName`).
+  - Header «image» mode (product image fading in).
+  - Small pictures in the text (`reportPics` in `lib/report-visuals.ts`, `picSlots` in ReportView, `#small` in PDF).
+  - Chart and facts in the report language (`SIGN_NAMES` in `lib/report-chart.ts`); zodiac wheel redone.
+  - PDF engine (`lib/pdf/markdown-pdf.ts`): real clipping (`cover()` with pdf-lib clip operators; the old «paper
+    over» covered the last lines → the cut «Consiglio»), closing band at the bottom of the last page, compact hero,
+    `layout` options. Runtime test on the server: ok (49 KB).
+  - `LiveWriting` strip (orders paid/generating/retry, every 5 s).
+  - Problems: «Model errors (24 h)» from `vision_calls` kind `gen:%`.
+  - Models tried as cards; `DetailedInfo` (from gen_events chain/written/explain detail).
+  - `copySlot` under each ModelList (CopyBar).
+  - AI log table: wider, error clamped.
+- **hov-gen v9** (stub → commit c86c13c828d5976bbb7520341ffde21281ecc34b):
+  - the chain event saves `system` and `prompt`;
+  - written saves `raw`, `thinking`, tokens, finish, cost;
+  - explain follows `ai_gen.look.explain` / `explainModel`, writes longer answers (5–9 sentences), and logs to
+    `vision_calls` (kind `gen:<product>:explain`) and to gen_events with part/answer.
+  - Boot checked (401 auth).
+
+### Next
+- Owner to test: capsule (switch on in Venus Lab), voucher (create one), Look tab, PDF of a report, passport print.
+- Idea 23 richer birthday capsule; owner's notes on 31-120; HOV APP standalone.
+- Report page in the HOV APP: small pictures are computed on the server only on the site page (the app loads the
+  order in the browser): add them there too if wanted.
