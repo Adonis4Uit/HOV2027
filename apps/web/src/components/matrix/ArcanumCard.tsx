@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { CardBack } from "./TarotReading";
 import { type Arcanum, type Lang } from "@/lib/tarot";
-import { deckRatio, isClassic } from "@/lib/decks";
+import { deckRatio, isClassic, isPrinted } from "@/lib/decks";
 import { CardImage } from "./CardImage";
 import { useOracle } from "./OracleProvider";
 
@@ -51,11 +51,11 @@ export function ArcanumCard({ a, lang, className, sizes = "300px", priority }: {
     >
       <div className="relative h-full w-full transition-transform duration-700 ease-[cubic-bezier(.3,.9,.3,1.05)] [transform-style:preserve-3d]" style={{ transform: over ? "rotateY(180deg)" : "none" }}>
       <div className="relative h-full w-full overflow-hidden rounded-[10px] [backface-visibility:hidden] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] transition-transform duration-300 ease-out [transform:rotateX(var(--rx,0))_rotateY(var(--ry,0))]">
-        <CardImage src={a.image} alt={`${a.numeral} · ${classic ? a.name.en : a.title[lang]}`} sizes={sizes} priority={priority} fit={classic ? "contain" : "cover"} className={classic ? "bg-[#F3EEE6]" : undefined} />
+        <CardImage src={a.image} alt={`${a.mark ?? a.numeral} · ${a.title[lang]}`} sizes={sizes} priority={priority} fit={classic ? "contain" : "cover"} className={classic ? "bg-[#F3EEE6]" : undefined} />
         <div className="pointer-events-none absolute inset-0 mix-blend-soft-light transition-opacity duration-300 [background:linear-gradient(105deg,transparent_30%,rgba(255,236,190,0.55)_var(--gx,50%),transparent_70%)] [opacity:var(--lit,0)]" />
         {/* The gold edge catching the light: a thin ring whose bright spot follows the pointer. */}
         <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[10px] p-[1.5px] transition-opacity duration-300 [opacity:calc(0.35+var(--lit,0)*0.65)] [background:conic-gradient(from_var(--ga,0deg),rgba(227,201,143,.95),rgba(227,201,143,.15)_25%,rgba(227,201,143,.15)_75%,rgba(227,201,143,.95))] [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)] [-webkit-mask-composite:xor]" />
-        {!classic && (
+        {!isPrinted(deck) && (
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-4 pt-10 pb-4 text-center text-white">
             <p className="font-mono text-[10px] tracking-[0.3em] text-[#E3C98F]">{a.numeral}</p>
             <p className="mt-1 font-display text-lg leading-tight">{a.title[lang]}</p>
@@ -64,15 +64,19 @@ export function ArcanumCard({ a, lang, className, sizes = "300px", priority }: {
       </div>
         <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]"><CardBack src={deck?.back} /></div>
       </div>
-      <button
-        type="button"
+      {/* A span, not a <button>: the card often sits inside a button, and a button inside a button breaks the page's HTML
+          (hydration error, and pieces of the old page left behind when leaving). */}
+      <span
+        role="button"
+        tabIndex={0}
         aria-label={FLIP[lang as keyof typeof FLIP] ?? FLIP.en}
         aria-pressed={over}
         onClick={(e) => { e.preventDefault(); e.stopPropagation(); setOver((v) => !v); }}
-        className="absolute top-2 right-2 z-10 grid h-8 w-8 place-items-center rounded-full border border-[#E3C98F]/50 bg-black/45 text-[#E3C98F] opacity-0 backdrop-blur transition group-hover:opacity-90 hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-70"
+        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); setOver((v) => !v); } }}
+        className="absolute top-2 right-2 z-10 grid h-8 w-8 cursor-pointer place-items-center rounded-full border border-[#E3C98F]/50 bg-black/45 text-[#E3C98F] opacity-0 backdrop-blur transition group-hover:opacity-90 hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-70"
       >
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" /></svg>
-      </button>
+      </span>
     </div>
   );
 }

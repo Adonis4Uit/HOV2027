@@ -1,14 +1,13 @@
 "use client";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { fieldClass, labelClass } from "@/components/auth/AuthShell";
 import { formatMoney, useBag } from "@/components/bag/BagProvider";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { checkDiscount, placeOrder } from "@/lib/actions/shop";
 import { TestPay } from "@/components/sim/TestPay";
-import { useEffect } from "react";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import type { Payment, Shipping } from "@/lib/settings";
@@ -23,6 +22,19 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
   const [pending, start] = useTransition();
   const [error, setError] = useState("");
   const [done, setDone] = useState<{ id: string; number: number; total: number } | null>(null);
+  // The order is placed at the bottom of a long form: bring the «Thank you» into view (the page becomes much shorter).
+  const thanks = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!done) return;
+    const up = () => { const el = thanks.current; if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 220), behavior: "instant" as ScrollBehavior }); };
+    up();
+    const ids = [60, 300, 900].map((ms) => window.setTimeout(up, ms));
+    const stop = () => ids.forEach((x) => window.clearTimeout(x));
+    addEventListener("touchstart", stop, { once: true, passive: true });
+    addEventListener("wheel", stop, { once: true, passive: true });
+    thanks.current?.focus({ preventScroll: true });
+    return () => { stop(); removeEventListener("touchstart", stop); removeEventListener("wheel", stop); };
+  }, [done]);
   const [code, setCode] = useState("");
   const [applied, setApplied] = useState<{ code: string; kind: string; discount: number } | null>(null);
   const [codeMsg, setCodeMsg] = useState("");
@@ -77,7 +89,7 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
 
   if (done)
     return (
-      <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-[1fr_360px]">
+      <div ref={thanks} tabIndex={-1} role="status" className="mt-12 grid grid-cols-1 gap-10 outline-none md:grid-cols-[1fr_360px]">
         <div>
           <Icon name="check" className="h-10 w-10 text-gold" />
           <p className="mt-6 font-display text-4xl leading-tight">{t("thanks", { number: done.number })}</p>

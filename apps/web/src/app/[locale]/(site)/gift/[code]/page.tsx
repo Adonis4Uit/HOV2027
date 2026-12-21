@@ -17,13 +17,15 @@ export default async function GiftCardPage({ params }: { params: Promise<{ local
   const { locale, code } = await params;
   setRequestLocale(locale);
   const { supabase } = await getSession();
-  const { data } = await supabase.rpc("gift_card" as never, { p_code: decodeURIComponent(code) } as never);
+  // /gift/demo: a sample card to see how it looks (Admin › Lab Test). Its code is not a real voucher.
+  const demo = code === "demo";
+  const { data } = demo ? { data: { code: "DEMO", value: 300, from: "House of Venus", to: "Venus", sign: "libra", active: true } } : await supabase.rpc("gift_card" as never, { p_code: decodeURIComponent(code) } as never);
   const g = (data ?? {}) as Gift;
   if (!g.code) notFound();
   const [t, ts, fmt, img] = await Promise.all([getTranslations("GiftCard"), getTranslations("SignsIn"), getFormatter(), getSiteImages()]);
   const sign = g.sign && g.sign in img.emblems ? g.sign : null;
   const amount = fmt.number(Number(g.value ?? 0), { style: "currency", currency: "PLN", maximumFractionDigits: 0 });
-  const state = g.used ? t("used") : !g.active ? t("off") : g.ends_at && Date.parse(g.ends_at) < Date.now() ? t("expired") : null;
+  const state = demo ? "Demo" : g.used ? t("used") : !g.active ? t("off") : g.ends_at && Date.parse(g.ends_at) < Date.now() ? t("expired") : null;
   return (
     <section className="mx-auto max-w-[880px] px-6 py-12 md:py-20">
       <div data-print-area className="relative overflow-hidden rounded-[28px] border border-[#C6A15B]/40 bg-[#0F0C16] p-8 text-[#EDE6DA] shadow-2xl md:p-14 print:rounded-none print:shadow-none">
@@ -42,7 +44,7 @@ export default async function GiftCardPage({ params }: { params: Promise<{ local
             {g.message && <p className="mt-8 max-w-md border-l border-[#C6A15B]/50 pl-5 font-display text-xl leading-snug italic whitespace-pre-line">{g.message}</p>}
           </div>
           {sign && (
-            <TiltCard className="mx-auto aspect-square w-[200px] md:w-full">
+            <TiltCard glare={false} className="mx-auto aspect-square w-[200px] md:w-full">
               <Image src={img.emblems[sign]!} alt="" fill sizes="220px" className="object-contain drop-shadow-[0_0_30px_rgba(198,161,91,0.35)]" />
             </TiltCard>
           )}

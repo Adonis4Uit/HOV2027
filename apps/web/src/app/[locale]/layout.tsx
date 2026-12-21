@@ -6,6 +6,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Providers } from "./providers";
+import { ShellGuard } from "@/components/layout/ShellGuard";
 import "../globals.css";
 
 const bodoni = Bodoni_Moda({ subsets: ["latin", "latin-ext"], style: ["normal", "italic"], variable: "--font-bodoni", display: "swap" });
@@ -48,6 +49,7 @@ export default async function LocaleLayout({
       </head>
       <body>
         <NextIntlClientProvider>
+          <ShellGuard />
           <Providers defaultTheme={siteTheme.mode}>{children}</Providers>
         </NextIntlClientProvider>
       </body>

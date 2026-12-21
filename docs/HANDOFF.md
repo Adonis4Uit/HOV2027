@@ -2460,3 +2460,20 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   N10 bug (1C): from the site to the dashboard, the previous page (tarot) stays above the admin, on every Studio page.
   N11 go on with everything left (3D ideas 31–34, 37–39, 41, etc.).
 
+- 23:0x done (N2 N3 N4 N5 N6 N7 N8 N9 N10; N1 code ready, DB pending):
+  - Tarot: `CardImage` kept the first `src` in state, so pictures never changed with the deck → fixed. `withDeck` now also
+    gives names (house names only for `venus`; other decks: classic names, or `tarot_decks.titles`) and `mark` (number printed
+    on the card: 8→XI, 11→VIII, 22→0). In the ready decks 8 and 11 were swapped: DB `tarot_decks.cards` fixed (SQL run),
+    `localCard` too. `components/matrix/DeckBits.tsx` (DeckFace, DeckText, ArcanaGallery) = client pieces that follow the
+    deck on server pages. Air above the card of the day.
+  - Doubled page over the dashboard: cause = a <button> inside a <button> (flip control in `ArcanumCard`) → broken HTML,
+    hydration error #418 on /tarot. Now a span role=button. Plus `lib/shells.ts` + `components/layout/ShellGuard.tsx`: links
+    between site, admin and app are real page loads; if `main[data-shop]` is found inside /admin the page reloads once.
+  - Report curtain: full screen (`reports/Curtain.tsx`, portal), remembered only once opened, tap to skip, `force`.
+  - Checkout: scrolls to «Thank you» after the order.
+  - `/admin/labtest` (`LabTest.tsx`), `/admin/paneleditor` (`PanelEditor.tsx`, `lib/admin-nav.ts`, `lib/admin-nav-server.ts`,
+    settings key `admin_nav` for all, `admin_prefs.nav` for one), `MyTestMoney.tsx` (also Account › Settings), /gift/demo.
+  - What's new: «Admin › Features» did not exist with that name → «Admin › Extras › Switches», with a button to the switch.
+  - PENDING, waiting for the owner's OK in Supabase: `supabase/sql/2026-12-21_admin_test_money_nav_titles.sql` (the
+    apply_migration question timed out at 22:5x; do not run it another way). Until then: test money card shows «works after
+    the update», «Only for me» menu cannot be saved, `titles` empty. The rest works.

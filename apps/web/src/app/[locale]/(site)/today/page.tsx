@@ -1,3 +1,4 @@
+import { DeckFace, DeckText } from "@/components/matrix/DeckBits";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { HubTiles } from "@/components/ui/HubTiles";
@@ -76,10 +77,10 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
           <div className="space-y-4">
             <TodayMine moon={moon} signs={signs} />
             <div className="flex gap-5 rounded-3xl border border-hairline p-5">
-              <div className="relative aspect-[2/3] w-28 shrink-0 overflow-hidden rounded-xl bg-[#0C0B0D]"><Image src={card.image} alt={card.name[lang]} fill sizes="112px" className="object-cover" /></div>
+              <div className="relative aspect-[2/3] w-28 shrink-0 overflow-hidden rounded-xl bg-[#0C0B0D]"><DeckFace n={card.n} sizes="112px" /></div>
               <div className="min-w-0">
                 <p className="text-[10px] tracking-[0.26em] text-gold uppercase">{t("cardKicker")} · {card.numeral}</p>
-                <p className="mt-2 font-display text-2xl leading-tight">{card.title[lang]}</p>
+                <p className="mt-2 font-display text-2xl leading-tight"><DeckText n={card.n} field="title" /></p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{card.style[lang]}</p>
                 <p className="mt-2 text-xs text-muted">{card.keywords[lang].join(" · ")}</p>
                 <div className="mt-3 flex gap-1.5">{card.palette.map((c) => <span key={c} className="h-5 w-5 rounded-full ring-1 ring-hairline" style={{ background: c }} />)}</div>

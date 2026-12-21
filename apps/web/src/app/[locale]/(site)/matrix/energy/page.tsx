@@ -1,8 +1,8 @@
+import { DeckFace } from "@/components/matrix/DeckBits";
 import type { Metadata } from "next";
 import { OracleNav } from "@/components/oracle/OracleNav";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { CardImage } from "@/components/matrix/CardImage";
 import { ArcanaQuiz } from "@/components/numbers/ArcanaQuiz";
 import { PageHero } from "@/components/ui/PageHero";
 import { Link } from "@/i18n/navigation";
@@ -34,7 +34,7 @@ export default async function EnergiesPage({ params }: { params: Promise<{ local
         {oracle.arcana.map((a) => (
           <Link key={a.n} href={`/matrix/energy/${a.n}`} className="group block">
             <div className="relative aspect-[2/3] overflow-hidden rounded-lg transition duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_24px_50px_-24px_rgba(0,0,0,.6)]">
-              <CardImage src={a.image} alt={a.name[l]} sizes="(min-width:1024px) 200px, 45vw" />
+              <DeckFace n={a.n} sizes="(min-width:1024px) 200px, 45vw" />
               <span className="absolute top-2 left-2 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 font-display text-lg text-white backdrop-blur">{a.n}</span>
             </div>
             <p className="mt-3 font-display text-lg leading-tight">{a.name[l]}</p>

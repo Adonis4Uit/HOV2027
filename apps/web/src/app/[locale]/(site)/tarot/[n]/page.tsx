@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Icon } from "@/components/icons/Icon";
+import { DeckFace, DeckText } from "@/components/matrix/DeckBits";
 import { Link } from "@/i18n/navigation";
 import { available } from "@/lib/catalog";
 import { priceFormatter } from "@/lib/i18n-helpers";
@@ -56,13 +57,13 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
         <div aria-hidden className="absolute inset-0 opacity-60" style={{ background: `radial-gradient(55% 70% at 75% 30%, ${a.palette[1]}, transparent 70%)` }} />
         <div className="relative mx-auto grid max-w-[1200px] items-center gap-10 px-4 py-12 sm:px-6 md:grid-cols-[minmax(0,300px)_1fr] md:py-20">
           <div className="relative mx-auto aspect-[2/3] w-56 overflow-hidden rounded-2xl shadow-[0_40px_80px_-30px_rgba(0,0,0,.9)] ring-1 ring-[#C6A15B]/40 md:w-full">
-            <Image src={a.image} alt={a.name[lang]} fill sizes="300px" className="object-cover" priority />
+            <DeckFace n={k} sizes="300px" priority />
           </div>
           <div className="min-w-0">
             <Link href="/tarot" className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase hover:underline">← {t("back")}</Link>
-            <p className="mt-6 font-mono text-sm tracking-[0.3em] text-white/60">{a.numeral} · {k}</p>
+            <p className="mt-6 font-mono text-sm tracking-[0.3em] text-white/60"><DeckText n={k} field="numeral" /> · {k}</p>
             <h1 className="mt-2 font-display text-[clamp(2.6rem,7vw,4.8rem)] leading-[0.95] break-words">{a.name[lang]}</h1>
-            <p className="mt-3 font-display text-2xl text-[#C6A15B] italic">{a.title[lang]}</p>
+            <p className="mt-3 font-display text-2xl text-[#C6A15B] italic"><DeckText n={k} field="title" hideSame /></p>
             <p className="mt-5 flex flex-wrap gap-2">{a.keywords[lang].map((w) => <span key={w} className="rounded-full border border-white/20 px-3 py-1 text-[11px] tracking-[0.14em] uppercase">{w}</span>)}</p>
             <div className="mt-6 flex items-center gap-2">{a.palette.map((c) => <span key={c} className="h-9 w-9 rounded-full ring-1 ring-white/20" style={{ background: c }} title={c} />)}</div>
           </div>
@@ -116,7 +117,7 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
             {Array.from({ length: 22 }, (_, i) => i + 1).map((x) => (
               <li key={x}>
                 <Link href={`/tarot/${x}`} aria-current={x === k ? "page" : undefined} className={`block overflow-hidden rounded-lg ring-1 transition hover:ring-gold ${x === k ? "ring-2 ring-gold" : "ring-hairline"}`}>
-                  <span className="relative block aspect-[2/3]"><Image src={o.arcanum(x).image} alt={o.arcanum(x).name[lang]} fill sizes="90px" className="object-cover" /></span>
+                  <span className="relative block aspect-[2/3]"><DeckFace n={x} sizes="90px" /></span>
                 </Link>
               </li>
             ))}

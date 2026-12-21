@@ -257,7 +257,8 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
           {aiLabel && <p className={cn("mb-5 flex items-start gap-2 rounded-xl border px-3 py-2.5 text-[12px] leading-snug", app ? "border-[color:var(--app-ink)]/15 text-[color:var(--app-ink)]/70" : "border-hairline text-muted")}><Icon name="star" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" /><span>{tl("aiLong")} <Link href="/ai" className="underline underline-offset-2 hover:text-gold">{tl("aiMore")}</Link></span></p>}
           {(() => { const v = reportVisuals(o, locale, signs, kicker, look); return (
             <>
-              <Curtain id={o.id} on={curtain}><ReportHero banner={v.banner ? (banner ?? "") : null} kicker={kicker} facts={v.facts} cards={v.cards} app={app} /></Curtain>
+              <Curtain id={o.id} on={curtain} title={splitTitle(o.title || kicker).title} kicker={kicker} locale={locale} />
+              <ReportHero banner={v.banner ? (banner ?? "") : null} kicker={kicker} facts={v.facts} cards={v.cards} app={app} />
               {v.images.length > 0 && <div className="grid gap-3 sm:grid-cols-2">{v.images.map((im) => <figure key={im.url}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={im.url} alt={im.caption ?? ""} className="w-full rounded-xl object-cover" />{im.caption && <figcaption className="mt-1 text-center text-xs opacity-60">{im.caption}</figcaption>}</figure>)}</div>}
             </>
           ); })()}

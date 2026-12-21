@@ -1,8 +1,8 @@
+import { DeckFace } from "@/components/matrix/DeckBits";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Icon } from "@/components/icons/Icon";
-import { CardImage } from "@/components/matrix/CardImage";
 import { SiteReportShop } from "@/components/reports/SiteReportShop";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { Link } from "@/i18n/navigation";
@@ -52,7 +52,7 @@ export default async function EnergyPage({ params }: { params: Promise<{ locale:
         <div className="grid gap-10 md:grid-cols-[minmax(0,280px)_1fr] md:items-start">
           <div className="mx-auto w-full max-w-[260px] md:sticky md:top-28">
             <div className="relative aspect-[2/3] overflow-hidden rounded-lg shadow-[0_30px_60px_-30px_rgba(0,0,0,.6)]">
-              <CardImage src={a.image} alt={a.name[l]} sizes="260px" priority />
+              <DeckFace n={a.n} sizes="260px" priority />
             </div>
             <p className="mt-4 text-center font-display text-2xl">{a.numeral} · {a.name[l]}</p>
             <div className="mt-3 flex justify-center gap-2">{a.palette.map((c) => <span key={c} className="h-5 w-5 rounded-full ring-1 ring-black/10" style={{ background: c }} />)}</div>

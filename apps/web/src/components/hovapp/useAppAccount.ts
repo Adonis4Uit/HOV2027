@@ -13,7 +13,7 @@ export type Persona = { id: string; name: string; credits: number; premium_until
 export type UnlockResult = { ok: boolean; cost?: number; credits?: number; need?: "premium"; admin?: boolean };
 
 const SIM_KEY = "hov.app.persona";
-type Store = { uid: string | null; account: AppAccount | null; loading: boolean; tester: boolean; sim: Persona | null; simTried: boolean };
+type Store = { /** Administrators with «unlimited Venus Points» (Admin › Lab Test). */ unlimited?: boolean; uid: string | null; account: AppAccount | null; loading: boolean; tester: boolean; sim: Persona | null; simTried: boolean };
 let store: Store = { uid: null, account: null, loading: false, tester: false, sim: null, simTried: false };
 const subs = new Set<() => void>();
 const set = (s: Partial<Store>) => {
@@ -73,6 +73,10 @@ export function useAppAccount() {
     try { id = localStorage.getItem(SIM_KEY); } catch { /* storage blocked */ }
     void loadSim(id);
   }, [admin]);
+  useEffect(() => {
+    if (!admin || store.unlimited !== undefined) return;
+    void supabaseBrowser().rpc("my_test_money").then(({ data }) => set({ unlimited: (data as { unlimited?: boolean } | null)?.unlimited === true }));
+  }, [admin]);
   const sim = admin ? s.sim : null;
 
   const refresh = useCallback(async () => {
@@ -109,5 +113,5 @@ export function useAppAccount() {
   const realPremium = !!account?.premium_until && new Date(account.premium_until).getTime() > Date.now();
   /** Administrators see every paid thing open, unless they are trying the app as a test profile. */
   const vip = admin && !sim;
-  return { account, premium: realPremium || vip, realPremium, vip, admin, sim, tester: !!user && !sim && s.tester, loading: !!user && s.loading, refresh, unlock, unlocked };
+  return { account, unlimited: vip && s.unlimited === true, premium: realPremium || vip, realPremium, vip, admin, sim, tester: !!user && !sim && s.tester, loading: !!user && s.loading, refresh, unlock, unlocked };
 }

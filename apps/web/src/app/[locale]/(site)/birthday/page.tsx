@@ -1,3 +1,4 @@
+import { DeckFace, DeckText } from "@/components/matrix/DeckBits";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { TiltCard } from "@/components/ui/TiltCard";
@@ -93,12 +94,12 @@ export default async function BirthdayPage({ params }: { params: Promise<{ local
         </div>
         <div className="grid grid-cols-[110px_1fr] gap-5 rounded-3xl border border-hairline p-6 md:grid-cols-[150px_1fr] md:p-8">
           <TiltCard className="aspect-[2/3]"><div className="relative h-full overflow-hidden rounded-xl bg-ink/5">
-            <Image src={card.image} alt={card.name[L]} fill sizes="150px" className="object-cover" />
+            <DeckFace n={card.n} sizes="150px" />
           </div></TiltCard>
           <div className="min-w-0">
             <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("cardOf", { year: yearOf })}</p>
             <h2 className="mt-2 font-display text-3xl leading-tight">{card.name[L]}</h2>
-            <p className="mt-1 text-sm text-muted">{card.title[L]}</p>
+            <p className="mt-1 text-sm text-muted"><DeckText n={card.n} field="title" hideSame /></p>
             <p className="mt-4 text-sm leading-relaxed">{card.style[L]}</p>
             <p className="mt-3 text-xs leading-relaxed text-muted"><b className="font-medium text-ink">{t("shadow")}</b> {card.shadow[L]}</p>
           </div>

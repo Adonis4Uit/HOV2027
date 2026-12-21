@@ -9,6 +9,8 @@ export type Deck = {
   cover: string | null;
   back: string | null;
   cards: Record<string, string>;
+  /** Names of the cards of this deck, by arcanum (empty = the classic name). The house deck keeps its own names. */
+  titles?: Record<string, Partial<Record<"pl" | "en" | "it", string>>> | null;
   builtin: boolean;
   active: boolean;
   is_default: boolean;
@@ -38,11 +40,25 @@ export function pickable(decks: Deck[], limit = MAX_ACTIVE_DECKS) {
   return limit > 0 ? all.slice(0, limit) : all;
 }
 
-/** The deck's images laid over the arcana (cards it lacks keep the house image). */
+/** The house deck: the only one whose cards carry the house names («The Atelier», «The Silk Veil»…). */
+export const isHouse = (deck?: { slug: string } | null) => !deck || deck.slug === "venus";
+/** The ready decks print number and name on the card itself, so nothing is written over the picture. */
+export const isPrinted = (deck?: { slug: string; builtin?: boolean } | null) => !!deck && !isHouse(deck) && (deck.builtin === true || CLASSIC_DECKS.includes(deck.slug));
+/** Numbers printed on the ready decks (1909 order): Justice is XI, Strength VIII, the Fool 0. */
+const PRINTED_MARK: Record<number, string> = { 8: "XI", 11: "VIII", 22: "0" };
+
+/** The chosen deck laid over the arcana: its pictures, the names of its cards and the numbers printed on them. */
 export function withDeck(arcana: Arcanum[], deck: Deck | undefined): Arcanum[] {
-  if (deck?.slug === "rws") return arcana.map((a) => ({ ...a, image: RWS_HD[a.n] ?? deck.cards[String(a.n)] ?? a.image }));
-  if (!deck || !Object.keys(deck.cards ?? {}).length) return arcana;
-  return arcana.map((a) => (deck.cards[String(a.n)] ? { ...a, image: deck.cards[String(a.n)]! } : a));
+  if (!deck) return arcana;
+  const house = isHouse(deck);
+  const printed = isPrinted(deck);
+  return arcana.map((a) => {
+    const own = deck.titles?.[String(a.n)];
+    const base = house ? a.title : a.name;
+    const title = { pl: own?.pl?.trim() || base.pl, en: own?.en?.trim() || base.en, it: own?.it?.trim() || base.it };
+    const image = (deck.slug === "rws" ? RWS_HD[a.n] : undefined) ?? deck.cards?.[String(a.n)] ?? a.image;
+    return { ...a, title, image, mark: printed ? PRINTED_MARK[a.n] : undefined };
+  });
 }
 
 /**
@@ -91,5 +107,7 @@ export const RWS_HD: Record<number, string> = {
 /** Local copy used when a remote scan cannot be loaded. */
 export const localCard = (src: string) => {
   const n = Object.entries(RWS_HD).find(([, u]) => u === src)?.[0];
-  return n ? `/media/decks/rws/${String(n).padStart(2, "0")}.webp` : null;
+  // The local files follow the printed numbers: 8 = Strength, 11 = Justice.
+  const f = n === "8" ? "11" : n === "11" ? "8" : n;
+  return f ? `/media/decks/rws/${f.padStart(2, "0")}.webp` : null;
 };

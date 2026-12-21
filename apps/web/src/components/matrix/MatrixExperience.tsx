@@ -112,7 +112,7 @@ export function MatrixExperience({ unlockAll = false }: { /** HOV app: Premium o
             <div className="hov-rise [animation-delay:120ms]">
               <p className="text-[10px] tracking-[0.28em] text-gold uppercase">{t(`points.${sel}.title`)}</p>
               <h2 className="mt-3 font-display text-4xl leading-none">{card.numeral} · {card.title[lang]}</h2>
-              <p className="mt-2 font-display text-lg text-muted italic">{card.name[lang]}</p>
+              {card.title[lang] !== card.name[lang] && <p className="mt-2 font-display text-lg text-muted italic">{card.name[lang]}</p>}
               <p className="mt-5 text-[15px] leading-relaxed text-muted">{t(`points.${sel}.text`)}</p>
               {isLocked ? (
                 <div className="mt-8 border border-gold/50 bg-gold/5 p-6">

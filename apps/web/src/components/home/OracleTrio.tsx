@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { DeckFace } from "@/components/matrix/DeckBits";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
@@ -43,7 +43,7 @@ export async function OracleTrio() {
                 style={{ transform: `translateX(-50%) rotate(${(i - 1) * 9}deg) translateY(${i === 1 ? -6 : 6}px)` }}
               >
                 <div className="relative aspect-[2/3] transition-transform duration-700 group-hover:scale-105">
-                  <Image src={a.image} alt={a.title[lang]} fill sizes="130px" placeholder="blur" className="object-cover" />
+                  <DeckFace n={a.n} sizes="130px" />
                 </div>
               </div>
             ))}

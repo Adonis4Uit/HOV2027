@@ -61,7 +61,7 @@ export function YesNo({ cover }: { cover?: string }) {
             <div className="mt-8 max-w-lg animate-[hov-fade-in_.5s_both]">
               <p className="font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-none text-[#C9A46A]">{t(`a.${ans}` as "a.yes")}</p>
               {draw.q && <p className="mt-2 text-sm text-[#EDE6DA]/60 italic">“{draw.q}”</p>}
-              <p className="mt-4 text-[15px] leading-relaxed"><strong className="font-normal text-[#C9A46A]">{a.numeral} · {a.title[lang]}{draw.rev ? ` · ${t("reversed")}` : ""}</strong> — {draw.rev ? a.shadow[lang] : a.style[lang]}</p>
+              <p className="mt-4 text-[15px] leading-relaxed"><strong className="font-normal text-[#C9A46A]">{a.mark ?? a.numeral} · {a.title[lang]}{draw.rev ? ` · ${t("reversed")}` : ""}</strong> — {draw.rev ? a.shadow[lang] : a.style[lang]}</p>
             </div>
           )}
           {hist.length > 1 && (

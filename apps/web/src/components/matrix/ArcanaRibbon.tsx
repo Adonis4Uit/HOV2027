@@ -273,7 +273,7 @@ export function CardSheet({ n, lang, onClose, onMove }: { n: number; lang: Lang;
               <ArcanumCard a={a} lang={lang} sizes="300px" priority />
             </div>
             <div>
-              <p className="font-mono text-[11px] tracking-[0.3em] text-gold">{a.numeral} · {a.name[lang]}</p>
+              <p className="font-mono text-[11px] tracking-[0.3em] text-gold">{a.numeral}{a.title[lang] !== a.name[lang] ? ` · ${a.name[lang]}` : ""}</p>
               <h3 className="mt-3 font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.95]">{a.title[lang]}</h3>
               <div className="mt-4 flex flex-wrap gap-2">
                 {a.keywords[lang].map((k) => <span key={k} className="rounded-full border border-hairline px-3 py-1 text-[11px] tracking-[0.12em] uppercase">{k}</span>)}

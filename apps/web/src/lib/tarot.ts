@@ -28,6 +28,8 @@ type T = Record<Lang, string>;
 export type Arcanum = {
   n: number;
   numeral: string;
+  /** The number printed on the card, when the chosen deck prints another one (Strength VIII, Justice XI, the Fool 0). */
+  mark?: string;
   image: StaticImageData | string;
   name: T; // classical name
   title: T; // the house's name for it

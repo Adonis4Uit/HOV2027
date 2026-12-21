@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SettingsForm } from "@/components/account/SettingsForm";
 import { MyData } from "@/components/account/MyData";
 import { Panel } from "@/components/account/ui";
+import { MyTestMoney } from "@/components/admin/MyTestMoney";
 import { getSession } from "@/lib/supabase/server";
 
 export default async function SettingsPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -26,6 +27,11 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
         }}
       />
     </Panel>
+    {profile?.role === "admin" && (
+      <Panel title={{ pl: "Pieniądze i Venus Point do testów", en: "Test money and Venus Points", it: "Soldi e Venus Point di prova" }[locale as "pl"] ?? "Test money"} className="mt-6">
+        <MyTestMoney lang={locale} />
+      </Panel>
+    )}
     <Panel title={tm("title")} className="mt-6">
       <MyData />
     </Panel>

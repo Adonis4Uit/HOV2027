@@ -7,15 +7,18 @@ import { PromptPickerHost } from "@/components/aistudio/PromptVault";
 import { ModelCardHost } from "@/components/aistudio/ModelCard";
 import { useEffect, useState } from "react";
 import { Mark } from "@/components/brand/Logo";
-import { Icon, type IconName } from "@/components/icons/Icon";
+import { Icon, ICON_NAMES, type IconName } from "@/components/icons/Icon";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { setMyLocale } from "@/lib/actions/account";
 import { cn } from "@/lib/cn";
 import { LightboxProvider } from "./Lightbox";
 import { ToastProvider } from "./Toaster";
 import type { NoticeConfig } from "@/lib/notices";
+import { ADMIN_NAV_DEFAULT, navGroups, type AdminNavCfg } from "@/lib/admin-nav";
 
-const ICONS: Record<string, IconName> = {
+export const ADMIN_ICONS: Record<string, IconName> = {
+  labtest: "matrix",
+  paneleditor: "edit",
   aieasy: "star",
   categories: "filter",
   site: "globe",
@@ -54,13 +57,19 @@ const ICONS: Record<string, IconName> = {
 type ShellDict = { nav: Record<string, string>; roles: Record<string, string>; brand: string; backToSite: string };
 
 /** The Studio: dark rail, quiet canvas. Collapses to a drawer on phones. */
-export function AdminShell({ sections, d, lang, user, children, notices, hidden = [], blocked = [] }: { hidden?: string[]; blocked?: string[]; sections: string[]; d: ShellDict; lang: string; user: { name: string; role: string }; children: React.ReactNode; notices?: NoticeConfig }) {
+export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, user, children, notices, hidden = [], blocked = [] }: { hidden?: string[]; blocked?: string[]; /** The menu made in Admin › Admin Panel Editor. */ cfg?: AdminNavCfg; sections: string[]; d: ShellDict; lang: string; user: { name: string; role: string }; children: React.ReactNode; notices?: NoticeConfig }) {
+  const L = (["pl", "en", "it"].includes(lang) ? lang : "en") as "pl" | "en" | "it";
+  // Names and icons chosen in the editor over the original ones, also in the search.
+  const d: ShellDict = { ...dict, nav: { ...dict.nav, ...Object.fromEntries(Object.entries(cfg.labels).filter(([, v]) => v[L]).map(([k, v]) => [k, v[L]!])) } };
+  const ICONS: Record<string, IconName> = { ...ADMIN_ICONS, ...(Object.fromEntries(Object.entries(cfg.icons).filter(([, v]) => (ICON_NAMES as string[]).includes(v))) as Record<string, IconName>) };
+  const groups = navGroups(cfg, sections);
+  const [shut, setShut] = useState<Record<string, boolean>>({});
   const path = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [more, setMore] = useState<boolean | null>(null);
   useEffect(() => setOpen(false), [path]);
-  const href = (s: string) => (s === "overview" ? "/admin" : s === "aistudio" ? "/aistudio" : `/admin/${s}`);
+  const href = (s: string) => (s === "overview" ? (cfg.start !== "overview" ? "/admin?home=1" : "/admin") : s === "aistudio" ? "/aistudio" : `/admin/${s}`);
   // A section turned off in «Master options»: whoever opens its address goes back to the overview.
   const stop = blocked.some((s) => s !== "overview" && (path === href(s) || path.startsWith(href(s) + "/")));
   useEffect(() => {
@@ -71,7 +80,7 @@ export function AdminShell({ sections, d, lang, user, children, notices, hidden 
     router.replace(path, { locale: l });
   };
   const rail = (
-    <div className="flex h-full flex-col bg-[#111014] text-[#EDE8E0]">
+    <div className="flex h-full flex-col text-[#EDE8E0]" style={{ background: cfg.rail }}>
       <div className="flex items-center gap-3 border-b border-white/10 px-6 py-6">
         <Mark className="h-8 w-auto text-[#C6A15B]" />
         <div>
@@ -82,28 +91,43 @@ export function AdminShell({ sections, d, lang, user, children, notices, hidden 
       </div>
       <div className="relative min-h-0 flex-1">
       <nav onScroll={(e) => { const el = e.currentTarget; setMore(el.scrollTop + el.clientHeight < el.scrollHeight - 8); }} ref={(el) => { if (el && more === null) setMore(el.scrollHeight > el.clientHeight + 8); }} className="hov-admin-nav h-full space-y-1 overflow-y-auto px-3 py-6">
-        {sections.map((s) => {
-          const active = s === "overview" ? path === "/admin" : path.startsWith(href(s));
+        {groups.map((g) => {
+          const name = g.name[L] || g.name.en || g.name.pl || g.name.it;
+          const holds = g.items.some((s) => (s === "overview" ? path === "/admin" : path.startsWith(href(s))));
+          const closed = !!name && (shut[g.id] ?? (!!g.closed && !holds));
           return (
-            <Link
-              key={s}
-              href={href(s)}
-              className={cn(
-                "group flex items-center gap-3 rounded-md px-3 py-2.5 text-[13px] transition-colors",
-                active ? "bg-white/10 text-white" : "text-white/60 hover:bg-white/5 hover:text-white",
+            <div key={g.id} className={name ? "pb-3" : undefined}>
+              {name && (
+                <button type="button" aria-expanded={!closed} onClick={() => setShut((x) => ({ ...x, [g.id]: !closed }))} className="flex w-full items-center justify-between px-3 pt-2 pb-1.5 text-left text-[10px] tracking-[0.2em] uppercase opacity-80 hover:opacity-100" style={{ color: cfg.accent }}>
+                  {name}<span aria-hidden className="text-white/40">{closed ? "+" : "−"}</span>
+                </button>
               )}
-            >
-              <Icon name={ICONS[s] ?? "star"} className={cn("h-[18px] w-[18px]", active ? "text-[#C6A15B]" : "text-white/40 group-hover:text-white/70")} />
-              {d.nav[s]}
-              {hidden.includes(s) && <span className="ml-auto rounded-full border border-red-400/40 px-1.5 text-[9px] tracking-wider text-red-300 uppercase">off</span>}
-              {active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#C6A15B]" />}
-            </Link>
+              {!closed && g.items.map((s) => {
+                const active = s === "overview" ? path === "/admin" : path.startsWith(href(s));
+                return (
+                  <Link
+                    key={s}
+                    href={href(s)}
+                    className={cn(
+                      "group flex items-center gap-3 rounded-md px-3 text-[13px] transition-colors",
+                      cfg.compact ? "min-h-9 py-1.5" : "py-2.5",
+                      active ? "bg-white/10 text-white" : "text-white/60 hover:bg-white/5 hover:text-white",
+                    )}
+                  >
+                    {cfg.showIcons && <span className={active ? undefined : "text-white/40 group-hover:text-white/70"} style={active ? { color: cfg.accent } : undefined}><Icon name={ICONS[s] ?? "star"} className="h-[18px] w-[18px]" /></span>}
+                    {d.nav[s] ?? s}
+                    {hidden.includes(s) && <span className="ml-auto rounded-full border border-red-400/40 px-1.5 text-[9px] tracking-wider text-red-300 uppercase">off</span>}
+                    {active && <span className="ml-auto h-1.5 w-1.5 rounded-full" style={{ background: cfg.accent }} />}
+                  </Link>
+                );
+              })}
+            </div>
           );
         })}
         <div className="h-10" aria-hidden />
       </nav>
       {/* More entries below: a gold fade and a hint that moves, until the end of the list is reached. */}
-      <div aria-hidden className={cn("pointer-events-none absolute inset-x-0 bottom-0 flex h-20 items-end justify-center bg-gradient-to-t from-[#111014] via-[#111014]/85 to-transparent pb-2 transition-opacity duration-500", more ? "opacity-100" : "opacity-0")}>
+      <div aria-hidden className={cn("pointer-events-none absolute inset-x-0 bottom-0 flex h-20 items-end justify-center pb-2 transition-opacity duration-500", more ? "opacity-100" : "opacity-0")} style={{ background: `linear-gradient(to top, ${cfg.rail}, ${cfg.rail}D9 40%, transparent)` }}>
         <span className="flex animate-bounce items-center gap-1.5 rounded-full border border-[#C6A15B]/50 bg-[#111014] px-3 py-1 text-[10px] tracking-[0.2em] text-[#C6A15B] uppercase">{d.nav.more ?? "More"} ↓</span>
       </div>
       </div>
@@ -115,13 +139,13 @@ export function AdminShell({ sections, d, lang, user, children, notices, hidden 
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-3">
+        <Link href={sections.includes("labtest") ? "/admin/labtest" : "/admin"} className="flex items-center gap-3 rounded-md hover:bg-white/5">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#C6A15B] font-display text-sm text-[#111014]">{user.name.charAt(0).toUpperCase()}</span>
           <div className="min-w-0">
             <p className="truncate text-sm">{user.name}</p>
             <p className="text-[10px] tracking-[0.2em] text-white/40 uppercase">{d.roles[user.role]}</p>
           </div>
-        </div>
+        </Link>
         <Link href="/" className="flex items-center gap-2 text-[11px] tracking-[0.2em] text-white/50 uppercase hover:text-white">
           <Icon name="external" className="h-4 w-4" /> {d.backToSite}
         </Link>

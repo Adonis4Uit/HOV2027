@@ -17,7 +17,7 @@ export default async function AppReport({ params }: { params: Promise<{ locale: 
   return (
     <div className="space-y-5">
       <Link href="/hovapp/reports" className="inline-flex min-h-11 items-center text-[11px] tracking-[0.2em] text-[color:var(--app-ink)]/60 uppercase">‹ {t("back")}</Link>
-      <ReportView eta={genEta(s.gen)} id={id} initial={null} app kicker={t("kicker")} banner={ui["report.banner"]} signs={signs} look={s.gen.look} arts={Object.fromEntries(Object.entries(s.gen.products).map(([k, p]) => [k, p.image || p.icon || ""]).filter(([, v]) => v))} picSrc={s.gen.look.inText ? { ui, emblems } : undefined} />
+      <ReportView curtain={s.features.reportCurtain !== false} eta={genEta(s.gen)} id={id} initial={null} app kicker={t("kicker")} banner={ui["report.banner"]} signs={signs} look={s.gen.look} arts={Object.fromEntries(Object.entries(s.gen.products).map(([k, p]) => [k, p.image || p.icon || ""]).filter(([, v]) => v))} picSrc={s.gen.look.inText ? { ui, emblems } : undefined} />
     </div>
   );
 }

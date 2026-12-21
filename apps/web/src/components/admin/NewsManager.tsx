@@ -19,6 +19,8 @@ const T = {
   where: { pl: "Gdzie jest", en: "Where it is", it: "Dove si trova" },
   open: { pl: "Otwórz stronę", en: "Open the page", it: "Apri la pagina" },
   settings: { pl: "Ustawienia", en: "Settings", it: "Impostazione" },
+  tryIt: { pl: "Wypróbuj w Lab Test", en: "Try it in Lab Test", it: "Provala nel Lab Test" },
+  sw: { pl: "Przełącznik", en: "Its switch", it: "Il suo interruttore" },
   on: { pl: "Włączone", en: "On", it: "Acceso" },
   off: { pl: "Wyłączone", en: "Off", it: "Spento" },
   always: { pl: "Zawsze aktywne", en: "Always on", it: "Sempre attivo" },
@@ -137,7 +139,8 @@ export function NewsManager({ plus, lab, podcast, capsule, pieceDay, features }:
                   <div className="mt-3 flex flex-wrap gap-2">
                     {page && <a href={page} target="_blank" rel="noreferrer" className={btnGhost}><Icon name="external" className="h-4 w-4" /> {T.open[L]}</a>}
                     {n.page && !page && <span className="inline-flex items-center px-1 font-mono text-[12px] text-black/45 dark:text-white/45">{n.page}</span>}
-                    {n.admin && <a href={`/${L}${n.admin}`} className={btnGhost}><Icon name="settings" className="h-4 w-4" /> {T.settings[L]}</a>}
+                    {n.admin && <a href={`/${L}${n.admin}`} className={btnGhost}><Icon name="settings" className="h-4 w-4" /> {n.admin === "/admin/labtest" ? T.tryIt[L] : T.settings[L]}</a>}
+                    {n.toggle?.set === "feature" && <a href={`/${L}/admin/extras?tab=switches#f-${n.toggle.key}`} className={btnGhost}><Icon name="eye" className="h-4 w-4" /> {T.sw[L]}</a>}
                   </div>
                 </li>
               );

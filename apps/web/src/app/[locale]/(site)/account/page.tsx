@@ -1,3 +1,4 @@
+import { DeckFace, DeckText } from "@/components/matrix/DeckBits";
 import { getOracleHelpers } from "@/lib/oracle";
 import Image from "next/image";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
@@ -105,10 +106,10 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
             {core && (
               <Link href="/matrix" className="group block text-center">
                 <div className="relative mx-auto aspect-[2/3] w-full max-w-[160px] overflow-hidden rounded-[6px] shadow-xl transition-transform duration-700 group-hover:-translate-y-1">
-                  <Image src={core.image} alt={core.title[lang]} fill sizes="160px" className="object-cover" placeholder="blur" />
+                  <DeckFace n={core.n} sizes="160px" />
                 </div>
                 <p className="mt-3 text-[10px] tracking-[0.24em] text-muted uppercase">{t("overview.core")}</p>
-                <p className="font-display text-lg italic">{core.numeral} · {core.title[lang]}</p>
+                <p className="font-display text-lg italic">{core.numeral} · <DeckText n={core.n} field="title" /></p>
               </Link>
             )}
           </div>

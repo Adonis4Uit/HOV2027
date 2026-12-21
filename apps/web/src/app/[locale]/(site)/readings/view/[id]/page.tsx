@@ -1,3 +1,4 @@
+import { DeckFace } from "@/components/matrix/DeckBits";
 import { getOracleHelpers } from "@/lib/oracle";
 import { computeChart } from "@hov/astro";
 import type { Sign } from "@hov/astro/zodiac";
@@ -140,7 +141,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
               const a = arcanum(m[k]);
               return (
                 <div key={k} className="grid grid-cols-[90px_1fr] gap-6 break-inside-avoid md:grid-cols-[120px_1fr]">
-                  <div className="relative aspect-[2/3] overflow-hidden rounded-md"><Image src={a.image} alt="" fill sizes="120px" placeholder="blur" className="object-cover" /></div>
+                  <div className="relative aspect-[2/3] overflow-hidden rounded-md"><DeckFace n={a.n} sizes="120px" /></div>
                   <div>
                     <p className="text-[10px] tracking-[0.24em] text-gold uppercase">{tm(`${k}.title`)} · {a.numeral}</p>
                     <p className="mt-1 font-display text-2xl">{a.title[lang]} <span className="text-base text-muted italic">({a.name[lang]})</span></p>

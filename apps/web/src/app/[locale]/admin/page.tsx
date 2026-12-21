@@ -4,7 +4,8 @@ import { ShopSwitch } from "@/components/admin/ShopSwitch";
 import { Card, PageHead } from "@/components/admin/ui";
 import { StatusBadge } from "@/components/account/ui";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
-import { Link } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
+import { getAdminNav } from "@/lib/admin-nav-server";
 import { getAdmin } from "@/lib/admin";
 import { getSettings } from "@/lib/settings";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
@@ -15,10 +16,16 @@ type Stats = {
   articles_published: number; venus: Record<string, number>; daily: { day: string; orders: number; users: number }[];
 };
 
-export default async function AdminOverview({ params }: { params: Promise<{ locale: string }> }) {
+export default async function AdminOverview({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ home?: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const { supabase, profile, d, allowed } = await getAdmin();
+  // The first page chosen in Admin › Admin Panel Editor («home=1» = the Overview entry of the menu, always the overview).
+  if (!(await searchParams).home) {
+    const n = await getAdminNav();
+    const start = (n.mine ?? n.shared).start;
+    if (start !== "overview" && n.sections.includes(start)) return redirect({ href: start === "aistudio" ? "/aistudio" : `/admin/${start}`, locale });
+  }
   const ts = await getTranslations("Signs");
   const fmt = await getFormatter();
   const since7 = new Date(Date.now() - 6 * 864e5).toISOString().slice(0, 10);

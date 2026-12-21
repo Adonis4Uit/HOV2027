@@ -22,7 +22,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
   const w = useTranslations("HovApp.wallet");
   const locale = useLocale();
   const { user } = useAuth();
-  const { account, realPremium: premium, vip, sim, tester, loading, refresh } = useAppAccount();
+  const { unlimited, account, realPremium: premium, vip, sim, tester, loading, refresh } = useAppAccount();
   const canBuy = plans.payments || tester || !!sim;
   // Simulated checkout: a test profile (admin) or a test account pays with play money, step by step.
   const [simPay, setSimPay] = useState<{ title: string; amount: number; currency: Currency; run: (m: SimMethod, o: SimOutcome) => Promise<SimResult>; order?: number } | null>(null);
@@ -162,7 +162,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
           <>
             <div className="mt-3 grid grid-cols-2 gap-3">
               <div className="rounded-2xl bg-black/25 p-4">
-                <p className="font-display text-4xl text-[color:var(--app-glow)] tabular-nums">{loading || !account ? "·" : account.credits}</p>
+                <p className="font-display text-4xl text-[color:var(--app-glow)] tabular-nums">{loading || !account ? "·" : unlimited ? "∞" : account.credits}</p>
                 <p className="mt-1 text-[9px] tracking-[0.2em] text-[color:var(--app-ink)]/55 uppercase">{t("credits")}</p>
               </div>
               <div className="rounded-2xl bg-black/25 p-4">
