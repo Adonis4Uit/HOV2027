@@ -13,7 +13,7 @@ import { setSetting } from "@/lib/save-setting";
 import { aiModels, aiPing } from "@/lib/ai-client";
 import { AI_PROVIDERS } from "@/lib/ai-settings";
 import { cn } from "@/lib/cn";
-import { GEN_DEFAULT, GEN_STATUS, gl, type GenField, type GenOrder, type GenProduct, type GenSettings, type GL } from "@/lib/gen";
+import { GEN_DEFAULT, GEN_STATUS, LOOK_DEFAULT, gl, type GenLook, type GenField, type GenOrder, type GenProduct, type GenSettings, type GL } from "@/lib/gen";
 import { genChain, genStart, genTest } from "@/lib/gen-client";
 import { DefOpt, GenPolicyEditor, HX, ModelList, ModelPicker, optimizedModels } from "./GenPolicyEditor";
 import { GenProblems, OrderDetail, StatusPill, stale, type Recovery } from "./GenProblems";
@@ -26,9 +26,9 @@ import { NumInput } from "@/components/ui/NumInput";
 
 type Lang = "pl" | "en" | "it";
 const TX = {
-  pl: { lead: "Raporty pisane przez AI dla klientów, na stronie i w aplikacji. Każdy produkt ma własne teksty, ceny, pola formularza, instrukcje i własny łańcuch modeli.", on: "Generatory włączone", reviews: "Pokazuj opinie", launch: "Pokazuj przekreśloną cenę startową", save: "Zapisz", saved: "Zapisano", reset: "Domyślne", resetAll: "Wszystko domyślne", sure: "Na pewno?", tabs: { problems: "Problemy", products: "Produkty", rules: "Zasady AI", orders: "Zamówienia", reviews: "Opinie", stats: "Statystyki", test: "Test" }, add: "Nowy produkt", dup: "Duplikuj", del: "Usuń", active: "Aktywny", place: "Gdzie", site: "Strona", app: "Aplikacja", both: "Oba", order: "Kolejność", access: "Dostęp", free: "Darmowy dla wszystkich", account: "Darmowy z kontem", paid: "Płatny", pricePln: "Cena PLN", priceEur: "Cena EUR", oldPln: "Stara cena PLN", oldEur: "Stara cena EUR", credits: "Venus Point (0 = nie)", perDay: "Limit dziennie na osobę", icon: "Obraz karty (adres)", texts: "Teksty", title: "Tytuł", short: "Opis krótki", bullets: "Co zawiera (jedna linia = jeden punkt)", badge: "Plakietka (np. Nowość)", disclaimer: "Zastrzeżenie", fields: "Pola formularza", addField: "Dodaj pole", key: "Klucz", type: "Typ", req: "Wymagane", label: "Etykieta", calc: "Liczby liczone w przeglądarce", ai: "Instrukcje dla AI (po angielsku działa najlepiej)", brief: "Co ma napisać", sections: "Sekcje (jedna na linię)", words: "Słowa od–do", models: "Modele tego produktu (puste = łańcuch «write»)", addModel: "Dodaj model", catalogue: "Katalog", temp: "Temperatura", maxTok: "Max tokenów", minLen: "Min. znaków (0 = auto)", system: "Własny prompt systemowy (puste = domyślny domu)", toggles: "Przełączniki", gift: "Opcja prezentu", voice: "Wybór formy (ona/on)", pdf: "PDF", email: "E-mail gdy gotowy", show: "Pokaż prompt", run: "Napisz próbny tekst", running: "Piszę…", ping: "Test", status: "Stan", all: "Wszystkie", markPaid: "Opłacone", again: "Napisz ponownie", cancel: "Anuluj", refund: "Zwrot", open: "Tekst", approve: "Zatwierdź", hide: "Ukryj", count: "Zamówienia", ready: "Gotowe", revenue: "Przychód", vp: "Venus Point", fail: "Błędy", input: "Dane próbne (JSON)", lang: "Język", empty: "Brak.", only: "Tylko ten model (opcjonalnie)", custom: "Własny", ownRules: "Zasady pisania tego produktu (puste = jak dom)", rulesLead: "Te zasady obowiązują wszystkie raporty i generacje. Każdy produkt może zmienić tylko to, co chce." },
-  en: { lead: "Reports the AI writes for the clients, on the site and in the app. Every product has its own texts, prices, form fields, instructions and its own model chain.", on: "Generators on", reviews: "Show reviews", launch: "Show the crossed launch price", save: "Save", saved: "Saved", reset: "Default", resetAll: "All to defaults", sure: "Sure?", tabs: { problems: "Problems", products: "Products", rules: "AI rules", orders: "Orders", reviews: "Reviews", stats: "Stats", test: "Test" }, add: "New product", dup: "Duplicate", del: "Delete", active: "Active", place: "Where", site: "Site", app: "App", both: "Both", order: "Order", access: "Access", free: "Free for everyone", account: "Free with an account", paid: "Paid", pricePln: "Price PLN", priceEur: "Price EUR", oldPln: "Old price PLN", oldEur: "Old price EUR", credits: "Venus Point (0 = no)", perDay: "Daily limit per person", icon: "Card picture (address)", texts: "Texts", title: "Title", short: "Short text", bullets: "What's inside (one line = one point)", badge: "Badge (e.g. New)", disclaimer: "Disclaimer", fields: "Form fields", addField: "Add a field", key: "Key", type: "Type", req: "Required", label: "Label", calc: "Numbers computed in the browser", ai: "Instructions for the AI (English works best)", brief: "What to write", sections: "Sections (one per line)", words: "Words from–to", models: "Models of this product (empty = «write» chain)", addModel: "Add a model", catalogue: "Catalogue", temp: "Temperature", maxTok: "Max tokens", minLen: "Min characters (0 = auto)", system: "Own system prompt (empty = the house default)", toggles: "Switches", gift: "Gift option", voice: "Her / him choice", pdf: "PDF", email: "E-mail when ready", show: "Show the prompt", run: "Write a test text", running: "Writing…", ping: "Test", status: "Status", all: "All", markPaid: "Paid", again: "Write again", cancel: "Cancel", refund: "Refund", open: "Text", approve: "Approve", hide: "Hide", count: "Orders", ready: "Ready", revenue: "Revenue", vp: "Venus Point", fail: "Failures", input: "Test data (JSON)", lang: "Language", empty: "None.", only: "Only this model (optional)", custom: "Custom", ownRules: "Writing rules of this product (empty = like the house)", rulesLead: "These rules apply to every report and generation. Each product may change only what it wants." },
-  it: { lead: "Report che l'IA scrive per i clienti, sul sito e nell'app. Ogni prodotto ha i suoi testi, prezzi, campi del modulo, istruzioni e la sua catena di modelli.", on: "Generatori accesi", reviews: "Mostra le recensioni", launch: "Mostra il prezzo di lancio barrato", save: "Salva", saved: "Salvato", reset: "Predefinito", resetAll: "Tutto predefinito", sure: "Sicura?", tabs: { problems: "Problemi", products: "Prodotti", rules: "Regole IA", orders: "Ordini", reviews: "Recensioni", stats: "Statistiche", test: "Prova" }, add: "Nuovo prodotto", dup: "Duplica", del: "Elimina", active: "Attivo", place: "Dove", site: "Sito", app: "App", both: "Entrambi", order: "Ordine", access: "Accesso", free: "Gratis per tutti", account: "Gratis con account", paid: "A pagamento", pricePln: "Prezzo PLN", priceEur: "Prezzo EUR", oldPln: "Prezzo vecchio PLN", oldEur: "Prezzo vecchio EUR", credits: "Venus Point (0 = no)", perDay: "Limite al giorno per persona", icon: "Immagine della scheda (indirizzo)", texts: "Testi", title: "Titolo", short: "Testo breve", bullets: "Cosa contiene (una riga = un punto)", badge: "Etichetta (es. Novità)", disclaimer: "Avvertenza", fields: "Campi del modulo", addField: "Aggiungi campo", key: "Chiave", type: "Tipo", req: "Obbligatorio", label: "Etichetta", calc: "Numeri calcolati nel browser", ai: "Istruzioni per l'IA (in inglese funziona meglio)", brief: "Cosa scrivere", sections: "Sezioni (una per riga)", words: "Parole da–a", models: "Modelli di questo prodotto (vuoto = catena «write»)", addModel: "Aggiungi modello", catalogue: "Catalogo", temp: "Temperatura", maxTok: "Token massimi", minLen: "Caratteri minimi (0 = auto)", system: "Prompt di sistema proprio (vuoto = quello della casa)", toggles: "Interruttori", gift: "Opzione regalo", voice: "Scelta lei / lui", pdf: "PDF", email: "E-mail quando pronto", show: "Mostra il prompt", run: "Scrivi un testo di prova", running: "Scrivo…", ping: "Prova", status: "Stato", all: "Tutti", markPaid: "Pagato", again: "Riscrivi", cancel: "Annulla", refund: "Rimborso", open: "Testo", approve: "Approva", hide: "Nascondi", count: "Ordini", ready: "Pronti", revenue: "Incasso", vp: "Venus Point", fail: "Errori", input: "Dati di prova (JSON)", lang: "Lingua", empty: "Nessuno.", only: "Solo questo modello (facoltativo)", custom: "Personalizzato", ownRules: "Regole di scrittura di questo prodotto (vuoto = come la casa)", rulesLead: "Queste regole valgono per tutti i report e le generazioni. Ogni prodotto può cambiare solo ciò che vuole." },
+  pl: { lead: "Raporty pisane przez AI dla klientów, na stronie i w aplikacji. Każdy produkt ma własne teksty, ceny, pola formularza, instrukcje i własny łańcuch modeli.", on: "Generatory włączone", reviews: "Pokazuj opinie", launch: "Pokazuj przekreśloną cenę startową", save: "Zapisz", saved: "Zapisano", reset: "Domyślne", resetAll: "Wszystko domyślne", sure: "Na pewno?", tabs: { problems: "Problemy", products: "Produkty", rules: "Zasady AI", orders: "Zamówienia", reviews: "Opinie", stats: "Statystyki", test: "Test", look: "Wygląd" }, add: "Nowy produkt", dup: "Duplikuj", del: "Usuń", active: "Aktywny", place: "Gdzie", site: "Strona", app: "Aplikacja", both: "Oba", order: "Kolejność", access: "Dostęp", free: "Darmowy dla wszystkich", account: "Darmowy z kontem", paid: "Płatny", pricePln: "Cena PLN", priceEur: "Cena EUR", oldPln: "Stara cena PLN", oldEur: "Stara cena EUR", credits: "Venus Point (0 = nie)", perDay: "Limit dziennie na osobę", icon: "Obraz karty (adres)", texts: "Teksty", title: "Tytuł", short: "Opis krótki", bullets: "Co zawiera (jedna linia = jeden punkt)", badge: "Plakietka (np. Nowość)", disclaimer: "Zastrzeżenie", fields: "Pola formularza", addField: "Dodaj pole", key: "Klucz", type: "Typ", req: "Wymagane", label: "Etykieta", calc: "Liczby liczone w przeglądarce", ai: "Instrukcje dla AI (po angielsku działa najlepiej)", brief: "Co ma napisać", sections: "Sekcje (jedna na linię)", words: "Słowa od–do", models: "Modele tego produktu (puste = łańcuch «write»)", addModel: "Dodaj model", catalogue: "Katalog", temp: "Temperatura", maxTok: "Max tokenów", minLen: "Min. znaków (0 = auto)", system: "Własny prompt systemowy (puste = domyślny domu)", toggles: "Przełączniki", gift: "Opcja prezentu", voice: "Wybór formy (ona/on)", pdf: "PDF", email: "E-mail gdy gotowy", show: "Pokaż prompt", run: "Napisz próbny tekst", running: "Piszę…", ping: "Test", status: "Stan", all: "Wszystkie", markPaid: "Opłacone", again: "Napisz ponownie", cancel: "Anuluj", refund: "Zwrot", open: "Tekst", approve: "Zatwierdź", hide: "Ukryj", count: "Zamówienia", ready: "Gotowe", revenue: "Przychód", vp: "Venus Point", fail: "Błędy", input: "Dane próbne (JSON)", lang: "Język", empty: "Brak.", only: "Tylko ten model (opcjonalnie)", custom: "Własny", ownRules: "Zasady pisania tego produktu (puste = jak dom)", rulesLead: "Te zasady obowiązują wszystkie raporty i generacje. Każdy produkt może zmienić tylko to, co chce." },
+  en: { lead: "Reports the AI writes for the clients, on the site and in the app. Every product has its own texts, prices, form fields, instructions and its own model chain.", on: "Generators on", reviews: "Show reviews", launch: "Show the crossed launch price", save: "Save", saved: "Saved", reset: "Default", resetAll: "All to defaults", sure: "Sure?", tabs: { problems: "Problems", products: "Products", rules: "AI rules", orders: "Orders", reviews: "Reviews", stats: "Stats", test: "Test", look: "Look" }, add: "New product", dup: "Duplicate", del: "Delete", active: "Active", place: "Where", site: "Site", app: "App", both: "Both", order: "Order", access: "Access", free: "Free for everyone", account: "Free with an account", paid: "Paid", pricePln: "Price PLN", priceEur: "Price EUR", oldPln: "Old price PLN", oldEur: "Old price EUR", credits: "Venus Point (0 = no)", perDay: "Daily limit per person", icon: "Card picture (address)", texts: "Texts", title: "Title", short: "Short text", bullets: "What's inside (one line = one point)", badge: "Badge (e.g. New)", disclaimer: "Disclaimer", fields: "Form fields", addField: "Add a field", key: "Key", type: "Type", req: "Required", label: "Label", calc: "Numbers computed in the browser", ai: "Instructions for the AI (English works best)", brief: "What to write", sections: "Sections (one per line)", words: "Words from–to", models: "Models of this product (empty = «write» chain)", addModel: "Add a model", catalogue: "Catalogue", temp: "Temperature", maxTok: "Max tokens", minLen: "Min characters (0 = auto)", system: "Own system prompt (empty = the house default)", toggles: "Switches", gift: "Gift option", voice: "Her / him choice", pdf: "PDF", email: "E-mail when ready", show: "Show the prompt", run: "Write a test text", running: "Writing…", ping: "Test", status: "Status", all: "All", markPaid: "Paid", again: "Write again", cancel: "Cancel", refund: "Refund", open: "Text", approve: "Approve", hide: "Hide", count: "Orders", ready: "Ready", revenue: "Revenue", vp: "Venus Point", fail: "Failures", input: "Test data (JSON)", lang: "Language", empty: "None.", only: "Only this model (optional)", custom: "Custom", ownRules: "Writing rules of this product (empty = like the house)", rulesLead: "These rules apply to every report and generation. Each product may change only what it wants." },
+  it: { lead: "Report che l'IA scrive per i clienti, sul sito e nell'app. Ogni prodotto ha i suoi testi, prezzi, campi del modulo, istruzioni e la sua catena di modelli.", on: "Generatori accesi", reviews: "Mostra le recensioni", launch: "Mostra il prezzo di lancio barrato", save: "Salva", saved: "Salvato", reset: "Predefinito", resetAll: "Tutto predefinito", sure: "Sicura?", tabs: { problems: "Problemi", products: "Prodotti", rules: "Regole IA", orders: "Ordini", reviews: "Recensioni", stats: "Statistiche", test: "Prova", look: "Aspetto" }, add: "Nuovo prodotto", dup: "Duplica", del: "Elimina", active: "Attivo", place: "Dove", site: "Sito", app: "App", both: "Entrambi", order: "Ordine", access: "Accesso", free: "Gratis per tutti", account: "Gratis con account", paid: "A pagamento", pricePln: "Prezzo PLN", priceEur: "Prezzo EUR", oldPln: "Prezzo vecchio PLN", oldEur: "Prezzo vecchio EUR", credits: "Venus Point (0 = no)", perDay: "Limite al giorno per persona", icon: "Immagine della scheda (indirizzo)", texts: "Testi", title: "Titolo", short: "Testo breve", bullets: "Cosa contiene (una riga = un punto)", badge: "Etichetta (es. Novità)", disclaimer: "Avvertenza", fields: "Campi del modulo", addField: "Aggiungi campo", key: "Chiave", type: "Tipo", req: "Obbligatorio", label: "Etichetta", calc: "Numeri calcolati nel browser", ai: "Istruzioni per l'IA (in inglese funziona meglio)", brief: "Cosa scrivere", sections: "Sezioni (una per riga)", words: "Parole da–a", models: "Modelli di questo prodotto (vuoto = catena «write»)", addModel: "Aggiungi modello", catalogue: "Catalogo", temp: "Temperatura", maxTok: "Token massimi", minLen: "Caratteri minimi (0 = auto)", system: "Prompt di sistema proprio (vuoto = quello della casa)", toggles: "Interruttori", gift: "Opzione regalo", voice: "Scelta lei / lui", pdf: "PDF", email: "E-mail quando pronto", show: "Mostra il prompt", run: "Scrivi un testo di prova", running: "Scrivo…", ping: "Prova", status: "Stato", all: "Tutti", markPaid: "Pagato", again: "Riscrivi", cancel: "Annulla", refund: "Rimborso", open: "Testo", approve: "Approva", hide: "Nascondi", count: "Ordini", ready: "Pronti", revenue: "Incasso", vp: "Venus Point", fail: "Errori", input: "Dati di prova (JSON)", lang: "Lingua", empty: "Nessuno.", only: "Solo questo modello (facoltativo)", custom: "Personalizzato", ownRules: "Regole di scrittura di questo prodotto (vuoto = come la casa)", rulesLead: "Queste regole valgono per tutti i report e le generazioni. Ogni prodotto può cambiare solo ciò che vuole." },
 };
 const TYPES: GenField["t"][] = ["text", "name", "date", "time", "number", "textarea", "select"];
 const CALCS = ["matrix", "couple", "numerology", "year", "chinese", "name", "none"] as const;
@@ -97,6 +97,7 @@ export function GenManager({ initial, banner }: { initial: GenSettings; banner?:
           <button type="button" onClick={() => { if (confirm(t.sure)) { setG(GEN_DEFAULT); save(GEN_DEFAULT); } }} className={btnGhost}>{t.resetAll}</button>
         </div>
       </Card>
+      <LiveWriting onOpen={(id) => { setFocus(id); setTab("problems"); }} />
       {issues > 0 && tab !== "problems" && (
         <button type="button" onClick={() => setTab("problems")} className="flex w-full items-center gap-3 rounded-2xl border border-red-400/50 bg-red-500/[0.07] px-4 py-3 text-left text-sm text-red-800 transition hover:bg-red-500/[0.12] dark:text-red-200">
           <span className="relative flex h-3 w-3 shrink-0"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-60" /><span className="relative inline-flex h-3 w-3 rounded-full bg-red-600" /></span>
@@ -127,7 +128,7 @@ export function GenManager({ initial, banner }: { initial: GenSettings; banner?:
             </ul>
             <button type="button" className={cn(btnGhost, "w-full")} onClick={() => { const k = `custom_${Date.now().toString(36)}`; setG((o) => ({ ...o, products: { ...o.products, [k]: { ...GEN_DEFAULT.products.first_letter!, access: "paid", title: { pl: "Nowy raport", en: "New report", it: "Nuovo report" }, order: keys.length + 1, calc: "none", fields: [] } } })); setSel(k); }}>+ {t.add}</button>
           </div>
-          {p && <ProductEditor k={sel} p={p} setP={setP} others={keys.filter(([x]) => x !== sel).map(([x, v]) => ({ k: x, title: gl(v.title, lang) || x }))} copyTo={(to, patch) => setG((o) => { const prods = { ...o.products }; for (const x of to === "all" ? Object.keys(prods).filter((y) => y !== sel) : to) if (prods[x]) prods[x] = { ...prods[x]!, ...JSON.parse(JSON.stringify(patch)) }; return { ...o, products: prods }; })} lang={lang} setLang={setLang} t={t} onDup={() => { const k = `${sel}_copy${Math.floor(Math.random() * 99)}`; setG((o) => ({ ...o, products: { ...o.products, [k]: { ...p, order: p.order + 0.5 } } })); setSel(k); }} onDel={() => { if (!confirm(t.sure)) return; const n = { ...g.products }; delete n[sel]; setG({ ...g, products: n }); setSel(Object.keys(n)[0] ?? ""); }} onReset={GEN_DEFAULT.products[sel] ? () => setP(GEN_DEFAULT.products[sel]!) : undefined} onSave={() => save()} pending={pending} house={g.policy} onHouse={() => { setTab("rules"); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
+          {p && <ProductEditor k={sel} p={p} setP={setP} others={keys.filter(([x]) => x !== sel).map(([x, v]) => ({ k: x, title: gl(v.title, lang) || x }))} copyTo={(to, patch) => setG((o) => { const prods = { ...o.products }; for (const x of to === "all" ? Object.keys(prods).filter((y) => y !== sel) : to) if (prods[x]) prods[x] = { ...prods[x]!, ...JSON.parse(JSON.stringify(typeof patch === "function" ? patch(prods[x]!) : patch)) }; return { ...o, products: prods }; })} lang={lang} setLang={setLang} t={t} onDup={() => { const k = `${sel}_copy${Math.floor(Math.random() * 99)}`; setG((o) => ({ ...o, products: { ...o.products, [k]: { ...p, order: p.order + 0.5 } } })); setSel(k); }} onDel={() => { if (!confirm(t.sure)) return; const n = { ...g.products }; delete n[sel]; setG({ ...g, products: n }); setSel(Object.keys(n)[0] ?? ""); }} onReset={GEN_DEFAULT.products[sel] ? () => setP(GEN_DEFAULT.products[sel]!) : undefined} onSave={() => save()} pending={pending} house={g.policy} onHouse={() => { setTab("rules"); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
         </div>
       )}
       {tab === "rules" && (
@@ -140,13 +141,14 @@ export function GenManager({ initial, banner }: { initial: GenSettings; banner?:
       {tab === "orders" && <Orders g={g} t={t} banner={banner} />}
       {tab === "reviews" && <Reviews g={g} t={t} />}
       {tab === "stats" && <Stats g={g} t={t} />}
+      {tab === "look" && <LookEditor look={g.look ?? LOOK_DEFAULT} set={(look) => setG((o) => ({ ...o, look }))} onSave={() => save()} pending={pending} />}
       {tab === "test" && p && <TestRun k={sel} p={p} t={t} keys={keys} setSel={setSel} />}
     </div>
   );
 }
 
 type T = (typeof TX)["en"];
-function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, onSave, pending, house, onHouse, others, copyTo }: { others: { k: string; title: string }[]; copyTo: (to: string[] | "all", patch: Partial<GenProduct>) => void; house?: GenSettings["policy"]; onHouse?: () => void; k: string; p: GenProduct; setP: (x: Partial<GenProduct>) => void; lang: Lang; setLang: (l: Lang) => void; t: T; onDup: () => void; onDel: () => void; onReset?: () => void; onSave: () => void; pending: boolean }) {
+function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, onSave, pending, house, onHouse, others, copyTo }: { others: { k: string; title: string }[]; copyTo: (to: string[] | "all", patch: Partial<GenProduct> | ((x: GenProduct) => Partial<GenProduct>)) => void; house?: GenSettings["policy"]; onHouse?: () => void; k: string; p: GenProduct; setP: (x: Partial<GenProduct>) => void; lang: Lang; setLang: (l: Lang) => void; t: T; onDup: () => void; onDel: () => void; onReset?: () => void; onSave: () => void; pending: boolean }) {
   const num = (v: string) => (Number.isFinite(Number(v)) ? Number(v) : 0);
   const setF = (i: number, x: Partial<GenField>) => setP({ fields: p.fields.map((f, j) => (j === i ? { ...f, ...x } : f)) });
   return (
@@ -213,7 +215,8 @@ function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, on
         </div>
       </Card>
       <Card title={t.ownRules}>
-        <GenPolicyEditor own initial={GEN_DEFAULT.products[k]?.policy ?? {}} house={house} onHouse={onHouse} value={p.policy ?? {}} set={(policy) => setP({ policy })} onChain={async () => { const r = await genChain(k, p, undefined); return r.ok ? (r.chain ?? []) : null; }} />
+        <GenPolicyEditor own initial={GEN_DEFAULT.products[k]?.policy ?? {}} house={house} onHouse={onHouse} value={p.policy ?? {}} set={(policy) => setP({ policy })} onChain={async () => { const r = await genChain(k, p, undefined); return r.ok ? (r.chain ?? []) : null; }}
+          copySlot={(f) => <CopyBar others={others} onCopy={(to) => copyTo(to, (x) => ({ policy: { ...(x.policy ?? {}), [f]: [...((p.policy ?? {})[f] ?? [])], ...(f === "models" ? { opts: { ...(x.policy?.opts ?? {}), ...(p.policy?.opts ?? {}) } } : {}) } }))} />} />
         <CopyBar others={others} onCopy={(to) => copyTo(to, { policy: JSON.parse(JSON.stringify(p.policy ?? {})) })} />
       </Card>
       <Card title={t.toggles}>
@@ -395,5 +398,100 @@ function TestRun({ k, p, t, keys, setSel }: { k: string; p: GenProduct; t: T; ke
       </div>
       {out && <pre className="mt-4 max-h-[70vh] overflow-auto rounded-md bg-black/[0.03] p-3 text-xs whitespace-pre-wrap dark:bg-white/5">{out}</pre>}
     </Card>
+  );
+}
+
+const LK = {
+  title: { pl: "Wygląd raportów", en: "Look of the reports", it: "Aspetto dei report" },
+  header: { pl: "Nagłówek raportu", en: "Report header", it: "Intestazione del report" },
+  plain: { pl: "Gładki (domyślny, bez obrazu)", en: "Plain (default, no picture)", it: "Semplice (predefinito, senza immagine)" },
+  image: { pl: "Kolor przechodzący w obraz raportu (z prawej)", en: "Colour fading into the report's picture (on the right)", it: "Colore che sfuma nell'immagine del report (a destra)" },
+  chart: { pl: "Duży wykres w środku (matryca, kwadrat, koło zodiaku)", en: "Big chart in the middle (matrix, square, zodiac wheel)", it: "Grafico grande al centro (matrice, quadrato, ruota dello zodiaco)" },
+  inText: { pl: "Małe obrazy w tekście, dobrane do rodzaju raportu", en: "Small pictures in the text, chosen by the kind of report", it: "Piccole immagini nel testo, scelte in base al tipo di report" },
+  inTextMax: { pl: "Ile obrazów w tekście (maks.)", en: "How many pictures in the text (max)", it: "Quante immagini nel testo (max)" },
+  explain: { pl: "Przycisk „Wyjaśnij prosto” pod sekcjami", en: "«Explain it simply» button under the sections", it: "Pulsante «Spiegamelo semplice» sotto le sezioni" },
+  explainModel: { pl: "Model dla „Wyjaśnij prosto” (puste = te same modele co raport)", en: "Model for «Explain it simply» (empty = the same models as the report)", it: "Modello per «Spiegamelo semplice» (vuoto = gli stessi modelli del report)" },
+  pdf: { pl: "Układ PDF i druku", en: "PDF and print layout", it: "Impaginazione PDF e stampa" },
+  bannerH: { pl: "Wysokość banera na górze (pt)", en: "Top banner height (pt)", it: "Altezza del banner in alto (pt)" },
+  cardW: { pl: "Szerokość kart (pt)", en: "Card width (pt)", it: "Larghezza delle carte (pt)" },
+  titleSize: { pl: "Rozmiar tytułu (pt)", en: "Title size (pt)", it: "Grandezza del titolo (pt)" },
+  imageMaxH: { pl: "Maks. wysokość obrazów w tekście (pt)", en: "Max height of pictures in the text (pt)", it: "Altezza massima delle immagini nel testo (pt)" },
+  save: { pl: "Zapisz", en: "Save", it: "Salva" },
+  reset: { pl: "Przywróć domyślne", en: "Back to default", it: "Torna al predefinito" },
+} as const;
+
+/** Admin › Reports › Look: the header, the pictures, «Explain it simply» and the PDF layout of every report. */
+function LookEditor({ look, set, onSave, pending }: { look: GenLook; set: (l: GenLook) => void; onSave: () => void; pending: boolean }) {
+  const loc = useLocale();
+  const L = (["pl", "en", "it"].includes(loc) ? loc : "en") as "pl" | "en" | "it";
+  const num = (k: keyof GenLook["pdf"], lo: number, hi: number) => (
+    <label className="block text-xs">{LK[k][L]}<NumInput type="number" min={lo} max={hi} value={look.pdf[k]} onChange={(e) => set({ ...look, pdf: { ...look.pdf, [k]: Number(e.target.value) } })} className={cn(inputClass, "mt-1")} /></label>
+  );
+  return (
+    <Card title={LK.title[L]}>
+      <div className="space-y-5">
+        <div>
+          <p className="mb-2 text-xs text-black/55 dark:text-white/55">{LK.header[L]}</p>
+          <div className="flex flex-wrap gap-2">
+            {(["plain", "image"] as const).map((h) => (
+              <button key={h} type="button" onClick={() => set({ ...look, header: h })} className={cn("rounded-xl border px-3 py-2 text-left text-sm", look.header === h ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>
+                <span className={cn("mb-2 block h-10 w-48 rounded-lg", h === "plain" ? "bg-[linear-gradient(160deg,#fbf6ee,#f3e8f3)]" : "bg-[linear-gradient(90deg,#f6eee6_35%,rgba(110,35,64,.55))]")} />
+                {LK[h][L]}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-col gap-2">
+          <Sw on={look.chart} set={(chart) => set({ ...look, chart })} label={LK.chart[L]} />
+          <Sw on={look.inText} set={(inText) => set({ ...look, inText })} label={LK.inText[L]} />
+          {look.inText && <label className="block w-60 text-xs">{LK.inTextMax[L]}<NumInput type="number" min={0} max={6} value={look.inTextMax} onChange={(e) => set({ ...look, inTextMax: Number(e.target.value) })} className={cn(inputClass, "mt-1")} /></label>}
+          <Sw on={look.explain} set={(explain) => set({ ...look, explain })} label={LK.explain[L]} />
+          {look.explain && <label className="block text-xs">{LK.explainModel[L]}<input value={look.explainModel} placeholder="provider:model" onChange={(e) => set({ ...look, explainModel: e.target.value })} className={cn(inputClass, "mt-1 font-mono")} /></label>}
+        </div>
+        <div>
+          <p className="mb-2 text-xs text-black/55 dark:text-white/55">{LK.pdf[L]}</p>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{num("bannerH", 110, 220)}{num("cardW", 50, 120)}{num("titleSize", 18, 34)}{num("imageMaxH", 120, 420)}</div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" disabled={pending} onClick={onSave} className={btnPrimary}>{LK.save[L]}</button>
+          <button type="button" onClick={() => set(LOOK_DEFAULT)} className={btnGhost}>{LK.reset[L]}</button>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+/** At the top of HOV reports: the reports being written right now, live, each with a link to its terminal. */
+function LiveWriting({ onOpen }: { onOpen: (id: string) => void }) {
+  const loc = useLocale();
+  const L = (["pl", "en", "it"].includes(loc) ? loc : "en") as "pl" | "en" | "it";
+  const [rows, setRows] = useState<{ id: string; number: number; product: string; status: string; cur_model: string | null; chain_pos: number; updated_at: string; email: string | null }[]>([]);
+  useEffect(() => {
+    let on = true;
+    const read = async () => {
+      const { data } = await supabaseBrowser().from("gen_orders").select("id, number, product, status, cur_model, chain_pos, updated_at, email").in("status", ["paid", "generating", "retry"]).order("updated_at", { ascending: false }).limit(12);
+      if (on) setRows((data ?? []) as typeof rows);
+    };
+    void read();
+    const id = window.setInterval(() => void read(), 5000);
+    return () => { on = false; window.clearInterval(id); };
+  }, []);
+  if (!rows.length) return null;
+  const T = { title: { pl: "Teraz w pisaniu", en: "Being written now", it: "In scrittura adesso" }, open: { pl: "Terminal", en: "Terminal", it: "Terminale" }, retry: { pl: "nowa próba", en: "new try", it: "nuovo tentativo" } };
+  return (
+    <div className="rounded-2xl border border-[#B08D57]/40 bg-[#B08D57]/[0.06] p-4">
+      <p className="mb-3 flex items-center gap-2 text-[11px] tracking-[0.2em] text-[#8A6A33] uppercase dark:text-[#C6A15B]"><span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#B08D57] opacity-60" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#B08D57]" /></span>{T.title[L]} · {rows.length}</p>
+      <ul className="space-y-2">
+        {rows.map((r) => (
+          <li key={r.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+            <span className="font-mono">#{r.number}</span>
+            <span className="min-w-0 truncate">{r.product}</span>
+            <span className="min-w-0 truncate font-mono text-[11px] text-black/55 dark:text-white/55">{r.status === "retry" ? T.retry[L] : r.cur_model ? `${r.chain_pos + 1}. ${r.cur_model}` : r.status}</span>
+            <span className="text-[11px] text-black/45 dark:text-white/45">{new Date(r.updated_at).toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</span>
+            <button type="button" onClick={() => onOpen(r.id)} className={cn(btnGhost, "ml-auto h-8 px-3 text-xs")}>{T.open[L]} →</button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

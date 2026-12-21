@@ -115,6 +115,7 @@ export function GenProblems({ g, onProduct, onRules, recovery, onRecovery, focus
   const [noTable, setNoTable] = useState(false);
   const [deep, setDeep] = useState<{ at: string; kind: string; model: string; error: string | null; ms: number | null }[]>([]);
   const [today, setToday] = useState<Ev[]>([]);
+  const [aiErr, setAiErr] = useState<{ at: string; kind: string; model: string; error: string | null; ms: number | null }[]>([]);
 
   const load = useCallback(async () => {
     const sb = supabaseBrowser();
@@ -123,6 +124,9 @@ export function GenProblems({ g, onProduct, onRules, recovery, onRecovery, focus
     const since = new Date(Date.now() - 7 * 86400_000).toISOString();
     const { data: dv } = await sb.from("vision_calls").select("at, kind, model, error, ms").like("kind", "deep:%").eq("ok", false).gte("at", since).order("at", { ascending: false }).limit(100);
     setDeep((dv as typeof deep | null) ?? []);
+    // Every failed model call of the reports in the last 24 h, also when another model then wrote the report.
+    const { data: ae } = await sb.from("vision_calls").select("at, kind, model, error, ms").like("kind", "gen:%").eq("ok", false).gte("at", new Date(Date.now() - 86400_000).toISOString()).order("at", { ascending: false }).limit(80);
+    setAiErr((ae as typeof aiErr | null) ?? []);
     const { data: ev, error } = await sb.from("gen_events").select("*").gte("at", new Date(Date.now() - 86400_000).toISOString()).order("at", { ascending: false }).limit(300);
     setNoTable(!!error);
     setToday(((ev as Ev[] | null) ?? []));
@@ -164,6 +168,21 @@ export function GenProblems({ g, onProduct, onRules, recovery, onRecovery, focus
             {shown.map((o) => <ProblemRow key={o.id} o={o} g={g} t={t} x={x} L={L} open={open === o.id} toggle={() => setOpen(open === o.id ? null : o.id)} reload={load} toast={toast} onProduct={onProduct} onRules={onRules} />)}
           </ul>
         ) : <Card><p className="text-sm text-black/55 dark:text-white/55">{t.none}</p></Card>
+      )}
+
+      {(filter === "open" || filter === "all") && aiErr.length > 0 && (
+        <Card title={AE.title[L]}>
+          <p className="mb-3 text-sm text-black/60 dark:text-white/60">{AE.lead[L]}</p>
+          <ul className="space-y-2">
+            {aiErr.map((d, i) => (
+              <li key={i} className="rounded-xl border border-red-400/30 p-3 text-xs">
+                <p className="flex flex-wrap items-center gap-x-3 gap-y-1"><span className="font-mono opacity-60">{new Date(d.at).toLocaleString([], { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</span><b>{d.kind.replace(/^gen:/, "")}</b><code className="break-all">{d.model}</code>{d.ms != null && <span className="opacity-60">{Math.round(d.ms / 100) / 10} s</span>}</p>
+                {d.error && <p className="mt-1 break-words text-red-700 dark:text-red-300">{d.error}</p>}
+                {d.error && <p className="mt-1 text-black/65 dark:text-white/65">→ {hintOf(d.error, L)} <a href={linkFor(d.error)} className="underline">{t.go}</a></p>}
+              </li>
+            ))}
+          </ul>
+        </Card>
       )}
 
       {filter === "deep" && (
@@ -329,26 +348,25 @@ export function OrderDetail({ o, g, reload, onProduct, onRules }: { o: GenOrder;
           {tried.length > 0 && (
             <div>
               <p className="mb-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase">{t.models}</p>
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] text-left text-xs">
-                  <thead className="text-black/50 dark:text-white/50"><tr><th className="py-1 pr-2">{t.th.model}</th><th className="pr-2">{t.th.res}</th><th className="pr-2">{t.th.time}</th><th className="pr-2">{t.th.set}</th><th>{t.th.why}</th></tr></thead>
-                  <tbody>
-                    {tried.map((r, i) => (
-                      <tr key={i} className="border-t border-black/5 align-top dark:border-white/10">
-                        <td className="py-1.5 pr-2 font-mono">{r.model}</td>
-                        <td className={cn("pr-2", r.res === "ok" ? "text-emerald-600" : r.res === "error" ? "text-red-600" : "text-sky-600")}>{r.res === "ok" ? "✓" : r.res === "error" ? `✗ ${r.msg.slice(0, 80)}` : "…"}</td>
-                        <td className="pr-2">{r.ms != null ? `${Math.round(r.ms / 100) / 10} s` : ""}</td>
-                        <td className="pr-2 text-black/60 dark:text-white/60">{r.set}</td>
-                        <td>{r.res === "error" && <>{hintOf(r.msg, L)} <a href={linkFor(r.msg)} className="underline">{t.go}</a></>}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <ul className="space-y-2">
+                {tried.map((r, i) => (
+                  <li key={i} className={cn("rounded-xl border p-3 text-xs", r.res === "ok" ? "border-emerald-500/30" : r.res === "error" ? "border-red-400/40" : "border-sky-400/40")}>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span className={cn("font-semibold", r.res === "ok" ? "text-emerald-600" : r.res === "error" ? "text-red-600" : "text-sky-600")}>{r.res === "ok" ? "✓" : r.res === "error" ? "✗" : "…"}</span>
+                      <span className="min-w-0 font-mono break-all">{r.model}</span>
+                      {r.ms != null && <span className="ml-auto text-black/55 dark:text-white/55">{Math.round(r.ms / 100) / 10} s</span>}
+                    </div>
+                    {r.set && <p className="mt-1 break-words text-black/55 dark:text-white/55">{r.set}</p>}
+                    {r.res === "error" && r.msg && <p className="mt-1 break-words text-red-700 dark:text-red-300">{r.msg.slice(0, 300)}</p>}
+                    {r.res === "error" && <p className="mt-1 text-black/70 dark:text-white/70">→ {hintOf(r.msg, L)} <a href={linkFor(r.msg)} className="underline">{t.go}</a></p>}
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 
           <Terminal evs={evs} t={t} toast={toast} live={o.status === "generating" || o.status === "retry"} />
+          <DetailedInfo evs={evs} L={L} toast={toast} />
 
           <div>
             <p className="mb-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase">{t.go}</p>
@@ -393,3 +411,76 @@ function RecoveryCard({ value, save, t }: { value: Recovery; save: (r: Recovery)
     </Card>
   );
 }
+
+const DI = {
+  title: { pl: "Szczegółowe informacje", en: "Detailed info", it: "Info dettagliate" },
+  lead: { pl: "Co dokładnie wysłano do modelu, co odpowiedział przed ułożeniem w raport, jego rozumowanie (jeśli je wysyła) i tokeny.", en: "What was really sent to the model, what it answered before the layout, its reasoning (when it sends it) and the tokens.", it: "Cosa è stato davvero mandato al modello, cosa ha risposto prima dell'impaginazione, il suo ragionamento (se lo manda) e i token." },
+  system: { pl: "Prompt systemowy", en: "System prompt", it: "Prompt di sistema" },
+  prompt: { pl: "Wysłany prompt (dane osoby i liczby)", en: "Prompt sent (the person's data and numbers)", it: "Prompt inviato (dati della persona e numeri)" },
+  raw: { pl: "Odpowiedź modelu (surowa, przed układem)", en: "Model answer (raw, before the layout)", it: "Risposta del modello (grezza, prima dell'impaginazione)" },
+  thinking: { pl: "Rozumowanie modelu", en: "Model reasoning", it: "Ragionamento del modello" },
+  none: { pl: "Ten model nie wysłał rozumowania.", en: "This model sent no reasoning.", it: "Questo modello non ha mandato il ragionamento." },
+  explain: { pl: "„Wyjaśnij prosto”", en: "«Explain it simply»", it: "«Spiegamelo semplice»" },
+  part: { pl: "Fragment", en: "Part", it: "Parte" },
+  answer: { pl: "Odpowiedź", en: "Answer", it: "Risposta" },
+  copy: { pl: "Kopiuj", en: "Copy", it: "Copia" },
+  copied: { pl: "Skopiowano", en: "Copied", it: "Copiato" },
+  old: { pl: "Brak zapisu: ten raport napisano przed tą funkcją (zapisuje się od 21/12).", en: "Nothing saved: this report was written before this feature (saved from 21/12).", it: "Niente di salvato: questo report è stato scritto prima di questa funzione (si salva dal 21/12)." },
+  tokens: { pl: "Tokeny wej./wyj.", en: "Tokens in/out", it: "Token in/out" },
+  finish: { pl: "Koniec", en: "Finish", it: "Fine" },
+  chars: { pl: "znaków w raporcie", en: "characters in the report", it: "caratteri nel report" },
+} as const;
+
+/** What the writer really sent and received for this order (gen_events «chain», «written», «explain»). */
+function DetailedInfo({ evs, L, toast }: { evs: Ev[]; L: Lang; toast: (s: string) => void }) {
+  const chain = [...evs].reverse().find((e) => e.step === "chain" && e.detail?.prompt);
+  const done = [...evs].reverse().find((e) => e.step === "written" && e.detail?.raw);
+  const ex = evs.filter((e) => e.step === "explain" && e.detail?.answer);
+  const box = (label: string, text: unknown) => {
+    const v = typeof text === "string" ? text : "";
+    return (
+      <details className="rounded-xl border border-black/10 dark:border-white/10">
+        <summary className="flex cursor-pointer items-center justify-between gap-2 px-3 py-2 text-xs font-medium">{label}<span className="font-mono text-[10px] text-black/45 dark:text-white/45">{v.length.toLocaleString()}</span></summary>
+        <div className="border-t border-black/5 p-3 dark:border-white/10">
+          <button type="button" className="mb-2 text-[11px] underline" onClick={() => { void navigator.clipboard?.writeText(v); toast(DI.copied[L]); }}>{DI.copy[L]}</button>
+          <pre className="max-h-[360px] overflow-auto rounded-lg bg-[#0c0910] p-3 font-mono text-[11px] leading-[1.5] whitespace-pre-wrap text-[#d9cfe3]">{v || "—"}</pre>
+        </div>
+      </details>
+    );
+  };
+  return (
+    <div className="rounded-2xl border border-[#B08D57]/30 p-3">
+      <p className="text-[11px] font-semibold tracking-[0.14em] uppercase">{DI.title[L]}</p>
+      <p className="mt-1 mb-3 text-xs text-black/55 dark:text-white/55">{DI.lead[L]}</p>
+      {!chain && !done && !ex.length ? <p className="text-xs text-black/55 dark:text-white/55">{DI.old[L]}</p> : (
+        <div className="space-y-2">
+          {done && (
+            <p className="flex flex-wrap gap-x-4 gap-y-1 rounded-lg bg-black/[0.03] px-3 py-2 font-mono text-[11px] dark:bg-white/5">
+              <span>{done.model}</span>
+              <span>{DI.tokens[L]}: {String(done.detail?.tokensIn ?? "?")} / {String(done.detail?.tokensOut ?? "?")}</span>
+              <span>{DI.finish[L]}: {String(done.detail?.finish ?? "—")}</span>
+              {done.detail?.cost != null && <span>${Number(done.detail.cost).toFixed(4)}</span>}
+              <span>{String(done.detail?.final ?? "")} {DI.chars[L]}</span>
+            </p>
+          )}
+          {chain && box(DI.system[L], chain.detail?.system)}
+          {chain && box(DI.prompt[L], chain.detail?.prompt)}
+          {done && box(DI.raw[L], done.detail?.raw)}
+          {done && (done.detail?.thinking ? box(DI.thinking[L], done.detail.thinking) : <p className="px-1 text-[11px] text-black/45 dark:text-white/45">{DI.thinking[L]}: {DI.none[L]}</p>)}
+          {ex.map((e) => (
+            <div key={e.id} className="space-y-1.5 rounded-xl bg-black/[0.02] p-2 dark:bg-white/[0.03]">
+              <p className="px-1 font-mono text-[11px]">{DI.explain[L]} · {new Date(e.at).toLocaleString()} · {e.model} · {DI.tokens[L]} {String(e.detail?.tokensIn ?? "?")}/{String(e.detail?.tokensOut ?? "?")}</p>
+              {box(DI.part[L], e.detail?.part)}
+              {box(DI.answer[L], e.detail?.answer)}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const AE = {
+  title: { pl: "Błędy modeli (24 h)", en: "Model errors (24 h)", it: "Errori dei modelli (24 h)" },
+  lead: { pl: "Każda nieudana próba modelu przy raportach, także gdy potem napisał go inny model: limit, klucz, za długo, odmowa…", en: "Every failed model attempt on reports, also when another model then wrote it: limit, key, too long, refusal…", it: "Ogni tentativo non riuscito di un modello sui report, anche quando poi l'ha scritto un altro modello: limite, chiave, troppo lungo, rifiuto…" },
+} as const;

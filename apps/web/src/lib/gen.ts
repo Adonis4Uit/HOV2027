@@ -47,9 +47,39 @@ export type GenProduct = {
   /** What this product changes in the house writing rules (empty = like the house). */
   policy?: Partial<GenPolicy>;
 };
-export type GenSettings = { on: boolean; showReviews: boolean; launch: boolean; products: Record<string, GenProduct>; /** The house writing rules (Admin › AI › Generators › Rules). */ policy: Partial<GenPolicy>; /** Retries, alerts, refunds (Admin › AI › Generators › Problems). */ recovery?: Record<string, unknown> };
+/** How reports look (Admin › Reports › Look): header, pictures in the text, «Explain it simply», PDF layout. */
+export type GenLook = {
+  /** «plain»: the soft gradient (default); «image»: the gradient fading into the product's picture on the right. */
+  header: "plain" | "image";
+  /** Small pictures in the text, chosen by the kind of report (sign emblem, planet, number, cards). */
+  inText: boolean;
+  inTextMax: number;
+  /** The big chart in the middle (matrix, square or zodiac wheel). */
+  chart: boolean;
+  explain: boolean;
+  /** Empty = the same models as the report. */
+  explainModel: string;
+  pdf: { bannerH: number; cardW: number; titleSize: number; imageMaxH: number };
+};
+export const LOOK_DEFAULT: GenLook = { header: "plain", inText: true, inTextMax: 3, chart: true, explain: true, explainModel: "", pdf: { bannerH: 150, cardW: 72, titleSize: 26, imageMaxH: 300 } };
+export function normalizeLook(v: unknown): GenLook {
+  const o = (v && typeof v === "object" ? v : {}) as Partial<GenLook>;
+  const n = (x: unknown, d: number, lo: number, hi: number) => (Number.isFinite(Number(x)) ? Math.min(hi, Math.max(lo, Math.round(Number(x)))) : d);
+  const pdf = (o.pdf ?? {}) as Partial<GenLook["pdf"]>;
+  return {
+    header: o.header === "image" ? "image" : "plain",
+    inText: o.inText !== false,
+    inTextMax: n(o.inTextMax, 3, 0, 6),
+    chart: o.chart !== false,
+    explain: o.explain !== false,
+    explainModel: typeof o.explainModel === "string" ? o.explainModel.trim().slice(0, 160) : "",
+    pdf: { bannerH: n(pdf.bannerH, 150, 110, 220), cardW: n(pdf.cardW, 72, 50, 120), titleSize: n(pdf.titleSize, 26, 18, 34), imageMaxH: n(pdf.imageMaxH, 300, 120, 420) },
+  };
+}
 
-export const GEN_DEFAULT = DEF as unknown as GenSettings;
+export type GenSettings = { look: GenLook; on: boolean; showReviews: boolean; launch: boolean; products: Record<string, GenProduct>; /** The house writing rules (Admin › AI › Generators › Rules). */ policy: Partial<GenPolicy>; /** Retries, alerts, refunds (Admin › AI › Generators › Problems). */ recovery?: Record<string, unknown> };
+
+export const GEN_DEFAULT = { ...(DEF as unknown as GenSettings), look: LOOK_DEFAULT } as GenSettings;
 export const GEN_KEYS = Object.keys(GEN_DEFAULT.products);
 
 /** What the house saved, on top of the defaults (new default products appear, deleted custom ones stay deleted). */
@@ -59,7 +89,7 @@ export function normalizeGen(v: unknown): GenSettings {
   const products: Record<string, GenProduct> = {};
   for (const [k, d] of Object.entries(GEN_DEFAULT.products)) products[k] = { ...d, ...(saved[k] ?? {}) } as GenProduct;
   for (const [k, p] of Object.entries(saved)) if (!products[k] && p && typeof p === "object") products[k] = { ...GEN_DEFAULT.products.first_letter!, ...p, calc: (p.calc ?? "none") as GenCalc } as GenProduct;
-  return { on: s.on !== false, showReviews: s.showReviews !== false, launch: s.launch === true, products, policy: s.policy && typeof s.policy === "object" ? s.policy : {}, ...(s.recovery && typeof s.recovery === "object" ? { recovery: s.recovery } : {}) };
+  return { look: normalizeLook(s.look), on: s.on !== false, showReviews: s.showReviews !== false, launch: s.launch === true, products, policy: s.policy && typeof s.policy === "object" ? s.policy : {}, ...(s.recovery && typeof s.recovery === "object" ? { recovery: s.recovery } : {}) };
 }
 
 export const genList = (g: GenSettings, place: "site" | "app") =>

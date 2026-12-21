@@ -7,12 +7,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
-import type { GenOrder } from "@/lib/gen";
+import type { GenLook, GenOrder } from "@/lib/gen";
 import { genExplain, genGet, genStart, printReport } from "@/lib/gen-client";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { cleanReport } from "@/lib/gen-text";
 import { downloadPdf, downloadText } from "@/lib/pdf/download";
-import { jpegBytes, reportVisuals } from "@/lib/report-visuals";
+import { jpegBytes, reportVisuals, type ReportPic } from "@/lib/report-visuals";
 import { svgJpeg } from "@/lib/report-chart";
 import { ReportChart, ReportClosing, ReportHero } from "./ReportHero";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
@@ -23,6 +23,12 @@ export function middleIndex(blocks: string[]): number {
   const heads = blocks.map((b, i) => (b.trim().startsWith("## ") ? i : -1)).filter((i) => i > 0);
   if (heads.length >= 2) return heads[Math.floor(heads.length / 2)]!;
   return blocks.length > 4 ? Math.floor(blocks.length / 2) : -1;
+}
+/** «Love report · Anna Rossi» → the title and the name (shown on their own line, in another face). */
+export function splitTitle(title: string, name?: string): { title: string; name: string } {
+  const i = title.lastIndexOf(" · ");
+  if (i > 0) return { title: title.slice(0, i).trim(), name: title.slice(i + 3).trim() };
+  return { title, name: name ?? "" };
 }
 export const splitBlocks = (text: string) => cleanReport(text).split(/\n{2,}|\n(?=## )/).filter((x) => x.trim());
 
@@ -38,9 +44,18 @@ function Explain({ part, ask, labels, app }: { part: string; ask: (p: string) =>
   );
 }
 
-export function ReportBody({ text, app = false, middle, explain, explainL }: { text: string; app?: boolean; middle?: React.ReactNode; explain?: (part: string) => Promise<{ ok: boolean; text?: string; error?: string }>; explainL?: { btn: string; busy: string; fail: string; limit: string; close: string } }) {
+/** Where the small pictures go: at the start of sections, skipping the first one and the middle picture. */
+export function picSlots(blocks: string[], n: number, mid: number): number[] {
+  const heads = blocks.map((b, i) => (b.trim().startsWith("## ") ? i : -1)).filter((i) => i > 0 && i !== mid);
+  if (!n || !heads.length) return [];
+  const step = heads.length / n;
+  return Array.from({ length: Math.min(n, heads.length) }, (_, k) => heads[Math.min(heads.length - 1, Math.floor(k * step + step / 2))]!).filter((v, i, a) => a.indexOf(v) === i);
+}
+
+export function ReportBody({ text, app = false, middle, explain, explainL, pics = [] }: { text: string; app?: boolean; middle?: React.ReactNode; pics?: ReportPic[]; explain?: (part: string) => Promise<{ ok: boolean; text?: string; error?: string }>; explainL?: { btn: string; busy: string; fail: string; limit: string; close: string } }) {
   const blocks = splitBlocks(text);
   const mid = middle ? middleIndex(blocks) : -1;
+  const slots = picSlots(blocks, pics.length, mid);
   // The end of each section (the block before the next title, or the last one) gets «Explain it simply».
   const isHead = (b?: string) => !!b && b.trim().startsWith("## ");
   const secText = (end: number) => { const out: string[] = []; for (let j = end; j >= 0 && !isHead(blocks[j]); j--) if (!/^!\[/.test(blocks[j]!.trim())) out.unshift(blocks[j]!.trim()); return out.join("\n\n"); };
@@ -50,7 +65,10 @@ export function ReportBody({ text, app = false, middle, explain, explainL }: { t
         const s = p.trim();
         const before = i === mid ? <div key={`m${i}`} className="py-6">{middle}</div> : null;
         let el: React.ReactNode;
-        if (s.startsWith("## ")) el = <h2 key={i} className={cn("pt-5 font-display text-2xl leading-tight", app ? "text-[color:var(--app-ink)]" : "text-ink")}>{s.slice(3)}</h2>;
+        const pic = slots.indexOf(i) >= 0 ? pics[slots.indexOf(i)] : undefined;
+        // eslint-disable-next-line @next/next/no-img-element
+        const fig = pic ? <figure key={`p${i}`} className={cn("float-right mb-2 ml-4 w-28 sm:w-36", slots.indexOf(i) % 2 && "sm:float-left sm:mr-4 sm:ml-0")}><img src={pic.url} alt={pic.caption} loading="lazy" className="aspect-square w-full rounded-2xl border border-gold/30 object-cover shadow-[0_14px_30px_-18px_rgba(0,0,0,.5)]" /><figcaption className="mt-1.5 text-center text-[10.5px] leading-snug opacity-60">{pic.caption}</figcaption></figure> : null;
+        if (s.startsWith("## ")) el = <h2 key={i} className={cn("clear-both pt-5 font-display text-2xl leading-tight", app ? "text-[color:var(--app-ink)]" : "text-ink")}>{s.slice(3)}</h2>;
         else {
           const im = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(s);
           // eslint-disable-next-line @next/next/no-img-element
@@ -59,39 +77,47 @@ export function ReportBody({ text, app = false, middle, explain, explainL }: { t
         const endOfSec = explain && explainL && !s.startsWith("## ") && (i === blocks.length - 1 || isHead(blocks[i + 1]));
         const part = endOfSec ? secText(i) : "";
         const ex = endOfSec && part.length >= 60 ? <Explain key={`x${i}`} part={part.slice(0, 5000)} ask={explain!} labels={explainL!} app={app} /> : null;
-        return [before, el, ex].filter(Boolean);
+        return [before, el, fig, ex].filter(Boolean);
       })}
+      <div className="clear-both" />
     </div>
   );
 }
 
 /** The report as PDF: the cover (banner, facts, cards) and the text with its pictures, in the house engine. */
-export async function reportPdf(o: GenOrder, kicker: string, locale: string, banner?: string | null, signs?: Record<string, string>) {
-  const v = reportVisuals(o, locale, signs, kicker);
+export async function reportPdf(o: GenOrder, kicker: string, locale: string, banner?: string | null, signs?: Record<string, string>, look?: GenLook, pics: ReportPic[] = []) {
+  const v = reportVisuals(o, locale, signs, kicker, look);
   const ch = v.chart;
   const blocks = splitBlocks(o.body ?? "");
   const mi = ch ? middleIndex(blocks) : -1;
-  if (ch && mi >= 0) blocks.splice(mi, 0, `![${ch.caption.replace(/[\]\n]/g, "")}](chart:mid)`);
+  // Small pictures at the start of some sections (before their title), then the big chart in the middle.
+  const lay = (o.layout ?? {}) as { inText?: boolean; pdf?: Record<string, number> };
+  const slots = look?.inText === false || lay.inText === false ? [] : picSlots(blocks, pics.length, mi);
+  [...slots].map((at, k) => [at, k] as const).sort((a, b) => b[0] - a[0]).forEach(([at, k]) => blocks.splice(at, 0, `![${pics[k]!.caption.replace(/[\]\n]/g, "")}](${pics[k]!.url}#small)`));
+  const mi2 = ch ? middleIndex(blocks) : -1;
+  if (ch && mi2 >= 0) blocks.splice(mi2, 0, `![${ch.caption.replace(/[\]\n]/g, "")}](chart:mid)`);
   const body = blocks.join("\n\n");
-  const pics = [...body.matchAll(/^!\[[^\]]*\]\(([^)\s]+)\)$/gm)].map((m) => m[1]!);
+  const pics0 = [...body.matchAll(/^!\[[^\]]*\]\(([^)\s]+)\)$/gm)].map((m) => m[1]!);
   const [bn, cards, imgs] = await Promise.all([
     v.banner && banner ? jpegBytes(banner, 1800) : Promise.resolve(null),
     Promise.all(v.cards.map(async (c) => ({ img: await jpegBytes(c.img, 600), label: c.title }))),
-    Promise.all([...pics, ...v.images.map((i) => i.url)].map(async (u) => [u, await jpegBytes(u, 1400)] as const)),
+    Promise.all([...pics0, ...v.images.map((i) => i.url)].map(async (u) => [u, await jpegBytes(u.replace(/#small$/, ""), u.endsWith("#small") ? 500 : 1400)] as const)),
   ]);
   const images = Object.fromEntries(imgs.filter((x) => x[1]).map(([u, b]) => [u, b!]));
-  if (ch && mi >= 0) { const cj = await svgJpeg(ch.svg); if (cj) images["chart:mid"] = cj; }
+  if (ch && mi2 >= 0) { const cj = await svgJpeg(ch.svg); if (cj) images["chart:mid"] = cj; }
   const extra = v.images.map((i) => `![${i.caption ?? ""}](${i.url})`).join("\n\n");
+  const tt = splitTitle(o.title || kicker, String(o.gift?.to || ""));
   await downloadPdf({
-    title: o.title || kicker, kicker: `House of Venus · ${kicker}`, subtitle: new Date(o.ready_at ?? o.created_at).toLocaleDateString(locale), lang: o.lang, footer: "House of Venus · houseofvenus.pl", file: `house-of-venus-${o.number}`,
+    title: tt.title, titleName: tt.name || undefined, kicker: `House of Venus · ${kicker}`, subtitle: new Date(o.ready_at ?? o.created_at).toLocaleDateString(o.lang || locale), lang: o.lang, footer: "House of Venus · houseofvenus.pl", file: `house-of-venus-${o.number}`,
     body: [extra, body].filter(Boolean).join("\n\n"),
     hero: { banner: v.banner ? bn : null, facts: v.facts.map((f) => [f.label, f.value] as [string, string]), cards: cards.filter((c) => c.img).map((c) => ({ img: c.img!, label: c.label })) },
     images,
+    layout: { ...(look?.pdf ?? {}), ...(lay.pdf ?? {}) },
     closing: v.banner ? { banner: bn } : undefined,
   });
 }
 
-export function ReportView({ id, initial, app = false, kicker, aiLabel = true, banner, signs }: { id: string; initial: GenOrder | null; app?: boolean; kicker: string; aiLabel?: boolean; banner?: string | null; signs?: Record<string, string> }) {
+export function ReportView({ id, initial, app = false, kicker, aiLabel = true, banner, signs, look, art, pics = [] }: { id: string; initial: GenOrder | null; app?: boolean; kicker: string; aiLabel?: boolean; banner?: string | null; signs?: Record<string, string>; look?: GenLook; art?: string | null; pics?: ReportPic[] }) {
   const t = useTranslations("Reports");
   const tl = useTranslations("Legal");
   const locale = useLocale();
@@ -146,9 +172,22 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
   const name = String(o.gift?.to || "");
   return (
     <article className="space-y-6">
-      <header className={cn("rounded-2xl p-6 sm:p-8", app ? "border border-[color:var(--app-gold)]/35 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.4),rgb(var(--app-deep)/.8))]" : "border border-hairline bg-[linear-gradient(160deg,#fbf6ee,#f3e8f3)] dark:bg-[linear-gradient(160deg,#1c1424,#120d1a)]")}>
+      <header className={cn("relative isolate overflow-hidden rounded-2xl p-6 sm:p-8", app ? "border border-[color:var(--app-gold)]/35 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.4),rgb(var(--app-deep)/.8))]" : "border border-hairline bg-[linear-gradient(160deg,#fbf6ee,#f3e8f3)] dark:bg-[linear-gradient(160deg,#1c1424,#120d1a)]")}>
+        {/* Admin › Reports › Look › «image»: the colour fades into the report's own picture on the right. */}
+        {look?.header === "image" && art && !app && (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={art} alt="" aria-hidden className="absolute inset-y-0 right-0 -z-10 h-full w-2/3 object-cover" />
+            <span aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#fbf6ee_30%,rgba(251,246,238,.75)_55%,rgba(251,246,238,0))] dark:bg-[linear-gradient(90deg,#1c1424_30%,rgba(28,20,36,.75)_55%,rgba(28,20,36,0))]" />
+          </>
+        )}
         <p className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase">{kicker} · #{o.number}{o.is_test ? ` · ${t("test")}` : ""}</p>
-        <h1 className={cn("mt-2 font-display text-[clamp(1.8rem,4.5vw,2.8rem)] leading-[1.05]", ink)}>{o.title || kicker}</h1>
+        {(() => { const tt = splitTitle(o.title || kicker); return (
+          <h1 className={cn("mt-2", ink)}>
+            <span className="block font-display text-[clamp(1.8rem,4.5vw,2.8rem)] leading-[1.05]">{tt.title}</span>
+            {tt.name && <span className="mt-1.5 block font-display text-[clamp(1.15rem,2.6vw,1.6rem)] leading-tight text-[#8A6A33] italic dark:text-[#e6c98c]">{tt.name}</span>}
+          </h1>
+        ); })()}
         {name && <p className={cn("mt-2 text-sm", mute)}><Icon name="gift" className="mr-1 inline h-4 w-4 text-[#C6A15B]" />{t("forGift", { n: name })}</p>}
         <p className={cn("mt-3 inline-flex rounded-full px-3 py-1 text-[11px] tracking-[0.14em] uppercase", o.status === "ready" ? "bg-[#C6A15B]/20 text-[#8A6A33] dark:text-[#e6c98c]" : "bg-current/10", app && "text-[color:var(--app-ink)]")}>{t(`st.${o.status}` as "st.ready")}</p>
       </header>
@@ -179,22 +218,22 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
       {o.status === "ready" && o.body && (
         <>
           <div className="flex flex-wrap gap-2">
-            <button type="button" className={btn} disabled={pdfBusy} onClick={async () => { setPdfBusy(true); try { await reportPdf(o, kicker, locale, banner, signs); } finally { setPdfBusy(false); } }}><Icon name="upload" className="h-4 w-4 rotate-180" />{pdfBusy ? "…" : t("pdf")}</button>
+            <button type="button" className={btn} disabled={pdfBusy} onClick={async () => { setPdfBusy(true); try { await reportPdf(o, kicker, locale, banner, signs, look, look?.inText === false ? [] : pics); } finally { setPdfBusy(false); } }}><Icon name="upload" className="h-4 w-4 rotate-180" />{pdfBusy ? "…" : t("pdf")}</button>
             <button type="button" className={btn} onClick={() => printReport(o.title || kicker, cleanReport(o.body!), kicker, new Date(o.ready_at ?? o.created_at).toLocaleDateString(locale))}><Icon name="journal" className="h-4 w-4" />{t("print")}</button>
             <button type="button" className={btn} onClick={() => downloadText(`${o.title ?? kicker}\n\n${cleanReport(o.body!)}`, `house-of-venus-${o.number}`)}><Icon name="journal" className="h-4 w-4" />TXT</button>
             <button type="button" className={btn} onClick={async () => { await navigator.clipboard.writeText(`${o.title}\n\n${o.body}`); setCopied(true); window.setTimeout(() => setCopied(false), 1800); }}><Icon name="check" className="h-4 w-4" />{copied ? t("copied") : t("copy")}</button>
             {typeof navigator !== "undefined" && "share" in navigator && <button type="button" className={btn} onClick={() => void navigator.share({ title: o.title ?? "", text: o.body!.slice(0, 600) }).catch(() => {})}><Icon name="social" className="h-4 w-4" />{t("share")}</button>}
           </div>
           {aiLabel && <p className={cn("mb-5 flex items-start gap-2 rounded-xl border px-3 py-2.5 text-[12px] leading-snug", app ? "border-[color:var(--app-ink)]/15 text-[color:var(--app-ink)]/70" : "border-hairline text-muted")}><Icon name="star" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" /><span>{tl("aiLong")} <Link href="/ai" className="underline underline-offset-2 hover:text-gold">{tl("aiMore")}</Link></span></p>}
-          {(() => { const v = reportVisuals(o, locale, signs, kicker); return (
+          {(() => { const v = reportVisuals(o, locale, signs, kicker, look); return (
             <>
               <ReportHero banner={v.banner ? (banner ?? "") : null} kicker={kicker} facts={v.facts} cards={v.cards} app={app} />
               {v.images.length > 0 && <div className="grid gap-3 sm:grid-cols-2">{v.images.map((im) => <figure key={im.url}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={im.url} alt={im.caption ?? ""} className="w-full rounded-xl object-cover" />{im.caption && <figcaption className="mt-1 text-center text-xs opacity-60">{im.caption}</figcaption>}</figure>)}</div>}
             </>
           ); })()}
-          {(() => { const v = reportVisuals(o, locale, signs, kicker); return (
+          {(() => { const v = reportVisuals(o, locale, signs, kicker, look); return (
             <>
-              <ReportBody text={o.body} app={app} middle={v.chart ? <ReportChart svg={v.chart.svg} caption={v.chart.caption} /> : undefined} explain={(part) => genExplain(o.id, part)} explainL={{ btn: t("explain"), busy: t("explainBusy"), fail: t("explainFail"), limit: t("explainLimit"), close: t("explainClose") }} />
+              <ReportBody text={o.body} app={app} pics={look?.inText === false || (o.layout as { inText?: boolean } | null)?.inText === false ? [] : pics} middle={v.chart ? <ReportChart svg={v.chart.svg} caption={v.chart.caption} /> : undefined} explain={look?.explain === false ? undefined : (part) => genExplain(o.id, part)} explainL={{ btn: t("explain"), busy: t("explainBusy"), fail: t("explainFail"), limit: t("explainLimit"), close: t("explainClose") }} />
               {v.banner && <ReportClosing banner={banner ?? null} />}
               {o.method === "free" && !app && (
                 <div className="mt-8 rounded-2xl border border-gold/40 p-6 text-center">

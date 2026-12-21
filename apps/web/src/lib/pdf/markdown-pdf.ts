@@ -5,7 +5,7 @@
  *   const bytes = await markdownPdf({ title, kicker, body, lang });
  */
 import fontkit from "@pdf-lib/fontkit";
-import { PDFDocument, PDFString, rgb, type PDFFont, type PDFPage } from "pdf-lib";
+import { PDFDocument, PDFString, clip, endPath, popGraphicsState, pushGraphicsState, rectangle, rgb, type PDFFont, type PDFImage, type PDFPage } from "pdf-lib";
 import { PDF_FONTS } from "../pdf-fonts";
 
 export type PdfOptions = {
@@ -27,6 +27,10 @@ export type PdfOptions = {
    * person (label → value) and up to 4 pictures (cards) with a caption. Pictures are JPEG or PNG bytes.
    */
   hero?: { banner?: Uint8Array | null; facts?: [string, string][]; cards?: { img: Uint8Array; label: string }[] };
+  /** Page layout of a report (Admin › Reports › editor): banner height, card width, title size, small pictures. */
+  layout?: { bannerH?: number; cardW?: number; titleSize?: number; imageMaxH?: number };
+  /** Under the title, on its own line in a different face (the name in «Love report · Anna»). */
+  titleName?: string;
   /** Pictures of the body: «![caption](url)» lines are drawn when their bytes are here (JPEG or PNG). */
   images?: Record<string, Uint8Array>;
   /** A closing band at the end: the banner (if any) with «House of Venus» and the astral strip. */
@@ -182,6 +186,14 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
   const embed = async (b: Uint8Array) => {
     try { return b[0] === 0x89 ? await doc.embedPng(b) : await doc.embedJpg(b); } catch { return null; }
   };
+  /** An image that covers the box x, y, w, h and is cut to it (real clipping: nothing around is covered). */
+  const cover = (pg: PDFPage, im: PDFImage, x: number, y0: number, w: number, h: number) => {
+    const r = Math.max(w / im.width, h / im.height);
+    const iw = im.width * r, ih = im.height * r;
+    pg.pushOperators(pushGraphicsState(), rectangle(x, y0, w, h), clip(), endPath());
+    pg.drawImage(im, { x: x - (iw - w) / 2, y: y0 - (ih - h) / 2, width: iw, height: ih });
+    pg.pushOperators(popGraphicsState());
+  };
   const star = (pg: PDFPage, x: number, y0: number, r: number, color = ACC) => pg.drawSvgPath(`M 0 ${-r} L ${r * 0.35} ${-r * 0.35} L ${r} 0 L ${r * 0.35} ${r * 0.35} L 0 ${r} L ${-r * 0.35} ${r * 0.35} L ${-r} 0 L ${-r * 0.35} ${-r * 0.35} Z`, { x, y: y0, color });
   /** The small astral strip: a gold rule with stars and a moon in the middle. */
   const strip = (pg: PDFPage, y0: number, x0 = M.x, x1 = A4.w - M.x) => {
@@ -197,34 +209,35 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
   const hero = o.hero;
   if (hero) {
     const top = A4.h;
-    const H = 196;
+    const H = Math.max(110, Math.min(220, o.layout?.bannerH ?? 150));
     const bn = hero.banner ? await embed(hero.banner) : null;
     if (bn) {
-      const h = Math.max(H, (A4.w / bn.width) * bn.height);
-      page.drawImage(bn, { x: 0, y: top - H - (h - H) / 2, width: A4.w, height: h });
+      cover(page, bn, 0, top - H, A4.w, H);
       page.drawRectangle({ x: 0, y: top - H, width: A4.w, height: H, color: rgb(0.05, 0.03, 0.07), opacity: 0.35 });
     } else {
       page.drawRectangle({ x: 0, y: top - H, width: A4.w, height: H, color: rgb(0.09, 0.06, 0.1) });
     }
-    // The cover may be taller than the picture: paint the paper again under it.
-    page.drawRectangle({ x: 0, y: 0, width: A4.w, height: top - H, color: BG });
     const CREAM = rgb(0.95, 0.91, 0.86);
     const a = "HOUSE OF";
     const b = "VENUS";
+    // The name in the band follows its height.
+    const mid = top - H / 2;
     const aw = width(a, sans, 9) + a.length * 3.2;
     let ax = (A4.w - aw) / 2;
-    for (const ch of a) { draw(page, ch, ax, top - 82, sans, 9, CREAM); ax += width(ch, sans, 9) + 3.2; }
-    draw(page, b, (A4.w - width(b, disp, 46)) / 2, top - 124, disp, 46, CREAM);
-    page.drawLine({ start: { x: A4.w / 2 - 34, y: top - 140 }, end: { x: A4.w / 2 + 34, y: top - 140 }, thickness: 0.8, color: GOLD });
-    star(page, A4.w / 2, top - 140, 3, GOLD);
-    if (o.kicker) { const k = o.kicker.toUpperCase(); draw(page, k, (A4.w - width(k, sans, 7.5)) / 2, top - 160, sans, 7.5, rgb(0.9, 0.79, 0.55)); }
-    strip(page, top - H - 14);
-    y = top - H - 34;
+    for (const ch of a) { draw(page, ch, ax, mid + 28, sans, 9, CREAM); ax += width(ch, sans, 9) + 3.2; }
+    draw(page, b, (A4.w - width(b, disp, 42)) / 2, mid - 10, disp, 42, CREAM);
+    page.drawLine({ start: { x: A4.w / 2 - 34, y: mid - 24 }, end: { x: A4.w / 2 + 34, y: mid - 24 }, thickness: 0.8, color: GOLD });
+    star(page, A4.w / 2, mid - 24, 3, GOLD);
+    if (o.kicker) { const k = o.kicker.toUpperCase(); draw(page, k, (A4.w - width(k, sans, 7.5)) / 2, mid - 42, sans, 7.5, rgb(0.9, 0.79, 0.55)); }
+    strip(page, top - H - 12);
+    y = top - H - 26;
   }
   // Title block.
   if (o.kicker && !hero) { y -= 10; draw(page, o.kicker.toUpperCase(), M.x, y, sans, 8, ACC); }
-  y -= 8;
-  para([{ t: o.title }], { size: 30, lead: 34, face: disp });
+  y -= 6;
+  const ts = Math.max(18, Math.min(34, o.layout?.titleSize ?? 26));
+  para([{ t: o.title }], { size: ts, lead: ts * 1.15, face: disp });
+  if (o.titleName) { y -= 2; para([{ t: o.titleName }], { size: ts * 0.62, lead: ts * 0.8, face: disp, color: ACC }); }
   if (o.subtitle) { y -= 4; para([{ t: o.subtitle }], { size: 8.5, lead: 14, color: MUTED }); }
   y -= 12;
   page.drawLine({ start: { x: M.x, y }, end: { x: M.x + 46, y }, thickness: 1, color: ACC });
@@ -233,45 +246,41 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
     // The person, in two columns of label / value.
     const col = (W - 16) / 2;
     const rows = Math.ceil(hero.facts.length / 2);
-    need(rows * 30 + 16);
-    y -= 6;
+    const RH = 25;
+    need(rows * RH + 16);
+    y -= 4;
     const y0 = y;
-    page.drawRectangle({ x: M.x, y: y0 - rows * 30 - 10, width: W, height: rows * 30 + 12, borderColor: ACC, borderWidth: 0.5, color: dark ? rgb(0.08, 0.07, 0.09) : rgb(0.97, 0.95, 0.92) });
+    page.drawRectangle({ x: M.x, y: y0 - rows * RH - 8, width: W, height: rows * RH + 10, borderColor: ACC, borderWidth: 0.5, color: dark ? rgb(0.08, 0.07, 0.09) : rgb(0.97, 0.95, 0.92) });
     hero.facts.forEach(([k, v], i) => {
       const cx = M.x + 12 + (i % 2) * (col + 16);
-      const cy = y0 - 16 - Math.floor(i / 2) * 30;
+      const cy = y0 - 14 - Math.floor(i / 2) * RH;
       draw(page, k.toUpperCase(), cx, cy, sans, 6.5, MUTED);
-      draw(page, v.length > 46 ? v.slice(0, 45) + "…" : v, cx, cy - 12, bold, 9.5, INK);
+      draw(page, v.length > 46 ? v.slice(0, 45) + "…" : v, cx, cy - 11, bold, 9.5, INK);
     });
-    y = y0 - rows * 30 - 22;
+    y = y0 - rows * RH - 18;
   }
   if (hero?.cards?.length) {
     const cs = hero.cards.slice(0, 4);
     const gap = 12;
-    const cw = Math.min(104, (W - gap * (cs.length - 1)) / cs.length);
+    const cw = Math.min(Math.max(50, Math.min(120, o.layout?.cardW ?? 72)), (W - gap * (cs.length - 1)) / cs.length);
     const ch = cw * 1.5;
-    need(ch + 34);
-    y -= 6;
+    need(ch + 30);
+    y -= 4;
     const total = cs.length * cw + (cs.length - 1) * gap;
     let cx = M.x + (W - total) / 2;
     for (const c of cs) {
       const im = await embed(c.img);
       if (im) {
-        const r = Math.max(cw / im.width, ch / im.height);
-        const iw = im.width * r, ih = im.height * r;
-        page.drawImage(im, { x: cx - (iw - cw) / 2, y: y - ch - (ih - ch) / 2, width: iw, height: ih });
-        // Cover the overflow with the paper colour (pdf-lib has no clipping).
-        if (iw > cw) { page.drawRectangle({ x: cx - (iw - cw) / 2 - 1, y: y - ch - 1, width: (iw - cw) / 2 + 1, height: ch + 2, color: BG }); page.drawRectangle({ x: cx + cw, y: y - ch - 1, width: (iw - cw) / 2 + 1, height: ch + 2, color: BG }); }
-        if (ih > ch) { page.drawRectangle({ x: cx - 1, y: y, width: cw + 2, height: (ih - ch) / 2 + 1, color: BG }); page.drawRectangle({ x: cx - 1, y: y - ch - (ih - ch) / 2 - 1, width: cw + 2, height: (ih - ch) / 2 + 1, color: BG }); }
+        cover(page, im, cx, y - ch, cw, ch);
         page.drawRectangle({ x: cx, y: y - ch, width: cw, height: ch, borderColor: ACC, borderWidth: 0.6 });
       }
       const lb = c.label.length > 26 ? c.label.slice(0, 25) + "…" : c.label;
       draw(page, lb, cx + (cw - width(lb, sans, 7.5)) / 2, y - ch - 12, sans, 7.5, MUTED);
       cx += cw + gap;
     }
-    y -= ch + 26;
+    y -= ch + 22;
     strip(page, y, M.x + W * 0.3, M.x + W * 0.7);
-    y -= 8;
+    y -= 6;
   }
 
   const blocks = o.body.replace(/\r\n/g, "\n").split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
@@ -284,9 +293,10 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
       const bytes = m ? o.images?.[m[2]!] : undefined;
       const im = bytes ? await embed(bytes) : null;
       if (im && m) {
+        const small = m[2]!.endsWith("#small");
         const iw = Math.min(W, im.width);
         const ih = (iw / im.width) * im.height;
-        const h = Math.min(ih, 360);
+        const h = Math.min(ih, small ? 92 : Math.max(120, Math.min(420, o.layout?.imageMaxH ?? 300)));
         const w2 = (h / ih) * iw;
         need(h + (m[1] ? 22 : 10));
         y -= h + 4;
@@ -319,28 +329,23 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
   }
 
   if (o.closing) {
-    const H = 92;
-    need(H + 40);
-    y -= 18;
-    strip(page, y);
-    y -= 14;
+    // The closing band sits at the bottom of the last page, just above the footer line; a new page only if it does not fit.
+    const H = 84;
+    if (y - (H + 34) < M.bottom) newPage();
+    const top = M.bottom + H + 4;
+    strip(page, top + 14);
     const bn = o.closing.banner ? await embed(o.closing.banner) : null;
-    const top = y;
     if (bn) {
-      const w = W, h = Math.max(H, (w / bn.width) * bn.height);
-      page.drawImage(bn, { x: M.x, y: top - H - (h - H) / 2, width: w, height: h });
-      // Paper over the overflow (no clipping in pdf-lib).
-      page.drawRectangle({ x: M.x - 1, y: top, width: W + 2, height: (h - H) / 2 + 2, color: BG });
-      page.drawRectangle({ x: M.x - 1, y: top - H - (h - H) / 2 - 2, width: W + 2, height: (h - H) / 2 + 2, color: BG });
+      cover(page, bn, M.x, top - H, W, H);
       page.drawRectangle({ x: M.x, y: top - H, width: W, height: H, color: rgb(0.05, 0.03, 0.07), opacity: 0.3 });
     } else page.drawRectangle({ x: M.x, y: top - H, width: W, height: H, color: rgb(0.09, 0.06, 0.1) });
     const CREAM = rgb(0.95, 0.91, 0.86);
     const nm = "House of Venus";
-    draw(page, nm, M.x + (W - width(nm, disp, 22)) / 2, top - 46, disp, 22, CREAM);
-    star(page, M.x + W / 2, top - 58, 2.6, GOLD);
+    draw(page, nm, M.x + (W - width(nm, disp, 22)) / 2, top - 40, disp, 22, CREAM);
+    star(page, M.x + W / 2, top - 52, 2.6, GOLD);
     const u = "HOUSEOFVENUS.PL";
-    draw(page, u, M.x + (W - width(u, sans, 7)) / 2, top - 74, sans, 7, rgb(0.9, 0.79, 0.55));
-    y = top - H - 8;
+    draw(page, u, M.x + (W - width(u, sans, 7)) / 2, top - 68, sans, 7, rgb(0.9, 0.79, 0.55));
+    y = M.bottom;
   }
   // Header line and page numbers on every page.
   const n = pages.length;

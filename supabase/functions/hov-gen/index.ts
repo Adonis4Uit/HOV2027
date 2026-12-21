@@ -52,7 +52,7 @@ async function cfg() {
     db.from("site_settings").select("value").eq("key", "ai").maybeSingle(),
     db.from("site_settings").select("value").eq("key", "ai_gen").maybeSingle(),
   ]);
-  return { ai: (a?.value ?? {}) as { on?: boolean; models?: Record<string, string[]>; off?: string[]; subs?: Sub[]; brain?: { on?: boolean; knowledge?: string } }, gen: (g?.value ?? {}) as { on?: boolean; products?: Record<string, Product>; policy?: Partial<GenPolicy>; recovery?: Partial<Recovery> } };
+  return { ai: (a?.value ?? {}) as { on?: boolean; models?: Record<string, string[]>; off?: string[]; subs?: Sub[]; brain?: { on?: boolean; knowledge?: string } }, gen: (g?.value ?? {}) as { on?: boolean; products?: Record<string, Product>; policy?: Partial<GenPolicy>; recovery?: Partial<Recovery>; look?: { explain?: boolean; explainModel?: string } } };
 }
 
 const t = (x: L | undefined, lang: string) => (x ? (x as Record<string, string>)[lang] || x.en || x.pl || "" : "");
@@ -118,7 +118,8 @@ async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | 
   const jid = job?.id ?? null;
   const jkind = `gen:${key}`;
   const log = (model: string, t0: number, extra: Record<string, unknown>) => db.from("vision_calls").insert({ who, user_id: uid, kind: jkind, model, ms: Date.now() - t0, provider: route(model).p, ...extra }).then(() => {}, () => {});
-  if (job) await ev(jid, jkind, "info", "chain", { msg: chain.map((m, i) => `${i + 1}. ${m} (${bill.get(m) ?? "?"})`).join(" · "), detail: { chain: chain.map((m) => ({ m, billing: bill.get(m) ?? "paid" })), from: job.from, minChars: need, maxTokens: maxTok, temperature: Number(p.temperature ?? 0.75), words, policy: { mode: pol.mode, n: pol.n, cost: pol.cost, length: pol.length, fallback: pol.fallback } } });
+  // The exact messages sent to every model of the chain (Admin › Reports › Detailed info).
+  if (job) await ev(jid, jkind, "info", "chain", { msg: chain.map((m, i) => `${i + 1}. ${m} (${bill.get(m) ?? "?"})`).join(" · "), detail: { chain: chain.map((m) => ({ m, billing: bill.get(m) ?? "paid" })), from: job.from, minChars: need, maxTokens: maxTok, temperature: Number(p.temperature ?? 0.75), words, policy: { mode: pol.mode, n: pol.n, cost: pol.cost, length: pol.length, fallback: pol.fallback }, system: system.slice(0, 20000), prompt: prompt.slice(0, 40000) } });
   if (!chain.length) return { ok: false as const, error: "no model (check the policy: models, exclusions, free only)", tried: [] } satisfies WriteOut;
   for (let i = job?.from ?? 0; i < chain.length; i++) {
     const model = chain[i]!;
@@ -164,7 +165,10 @@ async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | 
       }
       const c = await costOf(model, tin, tout, r.cost, subs).catch(() => null);
       await log(model, t0, { ok: true, tokens_in: tin, tokens_out: tout, real_model: r.real, billing: c?.billing ?? null, cost_usd: c?.real ?? null, est_usd: c?.est ?? null });
-      if (job) await ev(jid, jkind, "ok", "written", { model: r.real || model, ms: Date.now() - t0, msg: `${text.length} characters · ${tout ?? "?"} tokens out${c?.real != null ? ` · $${c.real.toFixed(4)}` : ""}` });
+      // What the model really answered, before the house cleaned and laid it out, and its thinking when it sends it.
+      const msg0 = (r.raw as { choices?: { finish_reason?: string; message?: { reasoning?: string; reasoning_content?: string } }[] } | null)?.choices?.[0];
+      const thinking = String(msg0?.message?.reasoning_content ?? msg0?.message?.reasoning ?? "").slice(0, 30000);
+      if (job) await ev(jid, jkind, "ok", "written", { model: r.real || model, ms: Date.now() - t0, msg: `${text.length} characters · ${tout ?? "?"} tokens out${c?.real != null ? ` · $${c.real.toFixed(4)}` : ""}`, detail: { tokensIn: tin, tokensOut: tout, finish: msg0?.finish_reason ?? null, cost: c?.real ?? c?.est ?? null, billing: c?.billing ?? null, raw: String(r.text ?? "").slice(0, 60000), thinking: thinking || null, final: text.length } });
       return { ok: true as const, text, model: r.real || model, ms: Date.now() - t0, cost: c?.real ?? c?.est ?? null, tried: errors } satisfies WriteOut;
     } catch (e) {
       const msg = (e instanceof Error ? e.message : "error").slice(0, 200);
@@ -438,20 +442,26 @@ Deno.serve(async (req) => {
     const since = new Date(Date.now() - 86400_000).toISOString();
     const { count } = await db.from("gen_events").select("id", { count: "exact", head: true }).eq("order_id", o.id).eq("step", "explain").gte("at", since);
     if ((count ?? 0) >= 14 && !staff) return json({ ok: false, error: "limit" });
+    // The switch and the model of «Explain it simply» (Admin › Reports › Look): empty model = like the report.
+    if (gen.look?.explain === false) return json({ ok: false, error: "off" });
     const lang = (["pl", "en", "it"].includes(o.lang) ? o.lang : "pl") as GenLang;
     const subs = Array.isArray(ai.subs) ? ai.subs : [];
+    const own = String(gen.look?.explainModel ?? "").trim();
     const house = Array.isArray(ai.models?.write) ? ai.models!.write.map(fixModel) : [];
-    const cands = [...new Set([...house, ...WRITE])];
+    const cands = own ? [fixModel(own)] : [...new Set([...((o as { cur_model?: string | null }).cur_model ? [String((o as { cur_model?: string | null }).cur_model)] : []), ...house, ...WRITE])];
     const bill = new Map(await Promise.all(cands.map(async (m) => [m, await billingOf(m, subs).catch(() => "paid")] as const)));
     const off = Array.isArray(ai.off) ? ai.off.map(String) : [];
-    const chain = cands.filter((m) => bill.get(m) !== "paid" && !off.some((x) => m === x || m.startsWith(`${x}:`))).sort((a, b) => (bill.get(a) === "free" ? 0 : 1) - (bill.get(b) === "free" ? 0 : 1));
+    const chain = own ? cands : cands.filter((m) => bill.get(m) !== "paid" && !off.some((x) => m === x || m.startsWith(`${x}:`))).sort((a, b) => (bill.get(a) === "free" ? 0 : 1) - (bill.get(b) === "free" ? 0 : 1));
     for (const model of chain.slice(0, 4)) {
       const t0 = Date.now();
       try {
-        const r = await chat(model, { messages: [{ role: "system", content: `You explain astrology, numerology and tarot in very simple words, warm and kind, for someone who knows nothing about it. Write in ${LANG[lang]} only. 3 to 6 short sentences, no titles, no lists, no jargon (or explain each term in a few words), then one practical tip for style or daily life. Keep to what the text says; add no new predictions.` }, { role: "user", content: part }], temperature: 0.5, max_tokens: 700 }, 40, "nano", Date.now() + 60_000);
+        const sys = `You explain astrology, numerology and tarot in very simple words, warm and kind, for someone who knows nothing about it. Write in ${LANG[lang]} only. 5 to 9 sentences in two short paragraphs, no titles, no lists, no jargon (or explain each term in a few words): first what this part says in everyday words, then what it means for the person's daily life and one practical tip for style. Keep to what the text says; add no new predictions.`;
+        const r = await chat(model, { messages: [{ role: "system", content: sys }, { role: "user", content: part }], temperature: 0.5, max_tokens: 1400 }, 40, "nano", Date.now() + 60_000);
         const text = r.text.replace(/\*\*/g, "").replace(/^#+\s*/gm, "").trim();
         if (text.length < 60) throw new Error("short");
-        await ev(o.id, `gen:${o.product}`, "ok", "explain", { model: r.real || model, ms: Date.now() - t0, msg: `${text.length} characters` });
+        const c = await costOf(model, r.tin, r.tout, r.cost, subs).catch(() => null);
+        await db.from("vision_calls").insert({ who: `u:${uid}`, user_id: uid, kind: `gen:${o.product}:explain`, model, ms: Date.now() - t0, provider: route(model).p, ok: true, tokens_in: r.tin, tokens_out: r.tout, real_model: r.real, billing: c?.billing ?? null, cost_usd: c?.real ?? null, est_usd: c?.est ?? null }).then(() => {}, () => {});
+        await ev(o.id, `gen:${o.product}`, "ok", "explain", { model: r.real || model, ms: Date.now() - t0, msg: `${text.length} characters · ${r.tout ?? "?"} tokens out`, detail: { system: sys, part, answer: text, raw: r.text.slice(0, 20000), tokensIn: r.tin, tokensOut: r.tout, cost: c?.real ?? c?.est ?? null } });
         return json({ ok: true, text });
       } catch (e) {
         await ev(o.id, `gen:${o.product}`, "warn", "explain", { model, ms: Date.now() - t0, msg: String((e as Error).message ?? e).slice(0, 160) });

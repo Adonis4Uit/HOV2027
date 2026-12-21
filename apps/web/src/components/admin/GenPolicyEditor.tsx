@@ -319,7 +319,7 @@ export function ModelList({ label, list, set, t, x, max, opts, setOpts, ping, ac
   );
 }
 
-export function GenPolicyEditor({ value, set, own = false, onChain, house, onHouse, initial }: { value: Partial<GenPolicy>; set: (v: Partial<GenPolicy>) => void; own?: boolean; onChain?: () => Promise<{ m: string; billing: string }[] | null>; house?: Partial<GenPolicy>; onHouse?: () => void; /** The first settings of this product (gen-defaults.json): «Default» goes back to them. */ initial?: Partial<GenPolicy> }) {
+export function GenPolicyEditor({ value, set, own = false, onChain, house, onHouse, initial, copySlot }: { /** Under each model list: «Copy to every other report / Copy to…» (product rules only). */ copySlot?: (field: "models" | "exclude") => React.ReactNode; value: Partial<GenPolicy>; set: (v: Partial<GenPolicy>) => void; own?: boolean; onChain?: () => Promise<{ m: string; billing: string }[] | null>; house?: Partial<GenPolicy>; onHouse?: () => void; /** The first settings of this product (gen-defaults.json): «Default» goes back to them. */ initial?: Partial<GenPolicy> }) {
   const lc = useLocale();
   const t = tx((["pl", "en", "it"].includes(lc) ? lc : "en") as Lang);
   const tk = (k: string) => (t as Record<string, string | undefined>)[k] ?? k;
@@ -377,7 +377,9 @@ export function GenPolicyEditor({ value, set, own = false, onChain, house, onHou
           {sel("cost", COSTS, t.cost)}
         </div>
         <ModelList label={t.models} list={value.models ?? []} set={(models) => put({ models })} t={t} x={x} max={(value.mode ?? (own ? hv("mode") : d.mode)) === "single" ? 1 : ["pick", "random"].includes(String(value.mode ?? (own ? hv("mode") : d.mode))) ? get("n") : undefined} opts={value.opts ?? {}} setOpts={(opts) => put({ opts })} />
+        {copySlot?.("models")}
         <ModelList label={t.exclude} list={value.exclude ?? []} set={(exclude) => put({ exclude })} t={t} x={x} />
+        {copySlot?.("exclude")}
         <Sw on={get("fallback")} set={(fallback) => put({ fallback })} label={t.fallback} />
         <Sw on={get("priority") !== false} set={(priority) => put({ priority })} label={t.priority} />
         {onChain && (

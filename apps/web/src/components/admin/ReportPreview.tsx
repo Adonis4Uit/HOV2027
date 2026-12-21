@@ -9,7 +9,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { ReportChart, ReportClosing, ReportHero } from "@/components/reports/ReportHero";
-import { ReportBody, reportPdf } from "@/components/reports/ReportView";
+import { ReportBody, reportPdf, splitTitle } from "@/components/reports/ReportView";
 import { cn } from "@/lib/cn";
 import { SIGNS } from "@hov/astro/zodiac";
 import { gl, type GenOrder, type GenSettings } from "@/lib/gen";
@@ -20,12 +20,13 @@ import { ImageUploader } from "./ImageUploader";
 import { ReportEditor } from "./ReportEditor";
 import { useToast } from "./Toaster";
 import { btnDanger, btnGhost, btnPrimary, inputClass, labelClass } from "./ui";
+import { NumInput } from "@/components/ui/NumInput";
 
 type Lang = "pl" | "en" | "it";
 const TX = {
-  it: { prev: "Anteprima", edit: "Modifica", pdf: "Scarica il PDF", close: "Chiudi", save: "Salva le modifiche", saved: "Salvato: il cliente vede la nuova versione", title: "Titolo", show: "Cosa mostrare", banner: "Banner House of Venus (inizio e fine)", facts: "Dati della persona", cards: "Carte degli arcani", chart: "Grafico in mezzo al testo", pics: "Immagini in più (sotto la copertina)", caption: "Didascalia", restore: "Torna al testo dell’IA", sure: "Sicura? Le modifiche si perdono.", edited: "Modificato", noText: "Questo report non ha ancora un testo.", upload: "Carica", uploading: "Carico…", help: "JPG, PNG o WebP", err: "Errore" },
-  en: { prev: "Preview", edit: "Edit", pdf: "Download the PDF", close: "Close", save: "Save the changes", saved: "Saved: the client sees the new version", title: "Title", show: "What to show", banner: "House of Venus banner (start and end)", facts: "The person's facts", cards: "Arcana cards", chart: "Chart in the middle of the text", pics: "More pictures (under the cover)", caption: "Caption", restore: "Back to the AI text", sure: "Sure? The changes are lost.", edited: "Edited", noText: "This report has no text yet.", upload: "Upload", uploading: "Uploading…", help: "JPG, PNG or WebP", err: "Error" },
-  pl: { prev: "Podgląd", edit: "Edytuj", pdf: "Pobierz PDF", close: "Zamknij", save: "Zapisz zmiany", saved: "Zapisano: klient widzi nową wersję", title: "Tytuł", show: "Co pokazać", banner: "Baner House of Venus (początek i koniec)", facts: "Dane osoby", cards: "Karty arkanów", chart: "Wykres w środku tekstu", pics: "Więcej obrazów (pod okładką)", caption: "Podpis", restore: "Wróć do tekstu AI", sure: "Na pewno? Zmiany przepadną.", edited: "Edytowany", noText: "Ten raport nie ma jeszcze tekstu.", upload: "Prześlij", uploading: "Przesyłam…", help: "JPG, PNG lub WebP", err: "Błąd" },
+  it: { pdfL: "Impaginazione PDF e stampa di questo report (vuoto = come in Aspetto)", bannerH: "Altezza banner", cardW: "Larghezza carte", titleSize: "Grandezza titolo", imageMaxH: "Altezza max immagini", inText: "Piccole immagini nel testo", prev: "Anteprima", edit: "Modifica", pdf: "Scarica il PDF", close: "Chiudi", save: "Salva le modifiche", saved: "Salvato: il cliente vede la nuova versione", title: "Titolo", show: "Cosa mostrare", banner: "Banner House of Venus (inizio e fine)", facts: "Dati della persona", cards: "Carte degli arcani", chart: "Grafico in mezzo al testo", pics: "Immagini in più (sotto la copertina)", caption: "Didascalia", restore: "Torna al testo dell’IA", sure: "Sicura? Le modifiche si perdono.", edited: "Modificato", noText: "Questo report non ha ancora un testo.", upload: "Carica", uploading: "Carico…", help: "JPG, PNG o WebP", err: "Errore" },
+  en: { pdfL: "PDF and print layout of this report (empty = like in Look)", bannerH: "Banner height", cardW: "Card width", titleSize: "Title size", imageMaxH: "Max picture height", inText: "Small pictures in the text", prev: "Preview", edit: "Edit", pdf: "Download the PDF", close: "Close", save: "Save the changes", saved: "Saved: the client sees the new version", title: "Title", show: "What to show", banner: "House of Venus banner (start and end)", facts: "The person's facts", cards: "Arcana cards", chart: "Chart in the middle of the text", pics: "More pictures (under the cover)", caption: "Caption", restore: "Back to the AI text", sure: "Sure? The changes are lost.", edited: "Edited", noText: "This report has no text yet.", upload: "Upload", uploading: "Uploading…", help: "JPG, PNG or WebP", err: "Error" },
+  pl: { pdfL: "Układ PDF i druku tego raportu (puste = jak w Wyglądzie)", bannerH: "Wysokość banera", cardW: "Szerokość kart", titleSize: "Rozmiar tytułu", imageMaxH: "Maks. wysokość obrazów", inText: "Małe obrazy w tekście", prev: "Podgląd", edit: "Edytuj", pdf: "Pobierz PDF", close: "Zamknij", save: "Zapisz zmiany", saved: "Zapisano: klient widzi nową wersję", title: "Tytuł", show: "Co pokazać", banner: "Baner House of Venus (początek i koniec)", facts: "Dane osoby", cards: "Karty arkanów", chart: "Wykres w środku tekstu", pics: "Więcej obrazów (pod okładką)", caption: "Podpis", restore: "Wróć do tekstu AI", sure: "Na pewno? Zmiany przepadną.", edited: "Edytowany", noText: "Ten raport nie ma jeszcze tekstu.", upload: "Prześlij", uploading: "Przesyłam…", help: "JPG, PNG lub WebP", err: "Błąd" },
 } as const;
 
 export function ReportPreview({ o, g, banner, onClose, onSaved }: { o: GenOrder; g: GenSettings; banner?: string | null; onClose: () => void; onSaved?: () => void }) {
@@ -45,7 +46,7 @@ export function ReportPreview({ o, g, banner, onClose, onSaved }: { o: GenOrder;
   useEffect(() => { const k = (e: KeyboardEvent) => e.key === "Escape" && onClose(); window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [onClose]);
 
   const cur: GenOrder = { ...o, title, body, layout: lay };
-  const v = reportVisuals(cur, o.lang, signs, kicker);
+  const v = reportVisuals(cur, o.lang, signs, kicker, g.look);
   const save = async () => {
     setBusy(true);
     const { error } = await supabaseBrowser().rpc("gen_edit", { p_id: o.id, p_title: title, p_body: body, p_layout: lay, p_restore: false });
@@ -68,14 +69,14 @@ export function ReportPreview({ o, g, banner, onClose, onSaved }: { o: GenOrder;
       <div className="flex flex-wrap items-center gap-2 border-b border-black/10 bg-white/80 px-4 py-3 backdrop-blur dark:border-white/10 dark:bg-black/40">
         <b className="mr-auto truncate">#{o.number} · {kicker}{o.edited_at ? <span className="ml-2 rounded-full bg-[#B08D57]/15 px-2 py-0.5 text-[11px] font-normal text-[#8A6A33] dark:text-[#e6c98c]">{t.edited}</span> : null}</b>
         {(["view", "edit"] as const).map((m) => <button key={m} type="button" onClick={() => setMode(m)} className={cn("h-9 rounded-full px-4 text-sm", mode === m ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "border border-black/10 dark:border-white/15")}>{m === "view" ? t.prev : t.edit}</button>)}
-        <button type="button" className={btnGhost} disabled={!body} onClick={() => void reportPdf(cur, kicker, o.lang, v.banner ? bannerUrl : null, signs)}>{t.pdf}</button>
+        <button type="button" className={btnGhost} disabled={!body} onClick={() => void reportPdf(cur, kicker, o.lang, v.banner ? bannerUrl : null, signs, g.look)}>{t.pdf}</button>
         <button type="button" className={btnGhost} onClick={onClose}>{t.close}</button>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
         {mode === "view" ? (
           <article className="mx-auto max-w-3xl space-y-6 px-4 py-8">
             <ReportHero banner={v.banner ? bannerUrl : null} kicker={kicker} facts={v.facts} cards={v.cards} />
-            <h1 className="font-display text-[clamp(1.8rem,4.5vw,2.8rem)] leading-[1.05]">{title || kicker}</h1>
+            {(() => { const tt = splitTitle(title || kicker); return <h1><span className="block font-display text-[clamp(1.8rem,4.5vw,2.8rem)] leading-[1.05]">{tt.title}</span>{tt.name && <span className="mt-1.5 block font-display text-[clamp(1.15rem,2.6vw,1.6rem)] text-[#8A6A33] italic dark:text-[#e6c98c]">{tt.name}</span>}</h1>; })()}
             {v.images.length > 0 && <div className="grid gap-3 sm:grid-cols-2">{v.images.map((im) => <figure key={im.url}><img src={im.url} alt={im.caption ?? ""} className="w-full rounded-xl object-cover" />{im.caption && <figcaption className="mt-1 text-center text-xs opacity-60">{im.caption}</figcaption>}</figure>)}</div>}
             {body ? <ReportBody text={body} middle={v.chart ? <ReportChart svg={v.chart.svg} caption={v.chart.caption} /> : undefined} /> : <p className="text-sm opacity-60">{t.noText}</p>}
             {v.banner && <ReportClosing banner={bannerUrl} />}
@@ -85,7 +86,17 @@ export function ReportPreview({ o, g, banner, onClose, onSaved }: { o: GenOrder;
             <label className="block"><span className={labelClass}>{t.title}</span><input className={inputClass} value={title} onChange={(e) => setTitle(e.target.value)} /></label>
             <div>
               <span className={labelClass}>{t.show}</span>
-              <div className="flex flex-wrap gap-x-6 gap-y-2">{sw("banner", t.banner)}{sw("facts", t.facts)}{sw("cards", t.cards)}{sw("chart", t.chart)}</div>
+              <div className="flex flex-wrap gap-x-6 gap-y-2">{sw("banner", t.banner)}{sw("facts", t.facts)}{sw("cards", t.cards)}{sw("chart", t.chart)}
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 accent-[#B08D57]" checked={lay.inText !== false} onChange={(e) => setLay({ ...lay, inText: e.target.checked })} />{t.inText}</label>
+              </div>
+            </div>
+            <div>
+              <span className={labelClass}>{t.pdfL}</span>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {([["bannerH", 110, 220], ["cardW", 50, 120], ["titleSize", 18, 34], ["imageMaxH", 120, 420]] as const).map(([k, lo, hi]) => (
+                  <label key={k} className="block text-xs">{t[k]}<NumInput type="number" min={lo} max={hi} placeholder={String(g.look?.pdf?.[k] ?? "")} value={lay.pdf?.[k] ?? ""} onChange={(e) => { const n = e.target.value === "" ? undefined : Number(e.target.value); const pdf = { ...(lay.pdf ?? {}) }; if (n == null) delete pdf[k]; else pdf[k] = n; setLay({ ...lay, pdf }); }} className={cn(inputClass, "mt-1")} /></label>
+                ))}
+              </div>
             </div>
             <div>
               <span className={labelClass}>{t.pics}</span>
