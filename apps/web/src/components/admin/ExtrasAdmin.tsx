@@ -51,6 +51,7 @@ const T = {
   currency: { pl: "Waluta", en: "Currency", it: "Valuta" },
   startsAt: { pl: "Początek", en: "Starts", it: "Inizio" },
   endsAt: { pl: "Koniec", en: "Ends", it: "Fine" },
+  flash24: { pl: "⚡ Aukcja błyskawiczna: od teraz przez 24 godziny", en: "⚡ Flash auction: from now for 24 hours", it: "⚡ Asta lampo: da adesso per 24 ore" },
   extend: { pl: "Dogrywka (min, gdy ktoś licytuje na końcu)", en: "Extra time (min, when someone bids at the end)", it: "Recupero (min, se qualcuno rilancia alla fine)" },
   saveDraft: { pl: "Zapisz jako szkic", en: "Save as draft", it: "Salva come bozza" },
   saveLive: { pl: "Zapisz i opublikuj", en: "Save and publish", it: "Salva e pubblica" },
@@ -314,6 +315,7 @@ export function ExtrasAdmin({ initial, features }: { initial: ExtrasSettings; fe
               <Field label={tr(T.startsAt, l)}><input type="datetime-local" className={inputClass} value={af.starts_at} onChange={(e) => setAf({ ...af, starts_at: e.target.value })} /></Field>
               <Field label={tr(T.endsAt, l)}><input type="datetime-local" className={inputClass} value={af.ends_at} onChange={(e) => setAf({ ...af, ends_at: e.target.value })} /></Field>
             </div>
+            <button type="button" className="mt-3 text-xs underline underline-offset-4" onClick={() => setAf({ ...af, starts_at: local(new Date().toISOString()), ends_at: local(new Date(Date.now() + 864e5).toISOString()) })}>{tr(T.flash24, l)}</button>
             <div className="mt-4 flex flex-wrap gap-2">
               <button type="button" className={btnGhost} onClick={() => void saveAuction("draft")}>{tr(T.saveDraft, l)}</button>
               <button type="button" className={btnPrimary} onClick={() => void saveAuction("live")}>{tr(T.saveLive, l)}</button>

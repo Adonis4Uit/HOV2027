@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { FlashAuction } from "@/components/shop/FlashAuction";
 import { InstallStrip } from "@/components/home/InstallStrip";
 import { Arrivals } from "@/components/home/Arrivals";
 import { AtelierBand } from "@/components/home/AtelierBand";
@@ -89,7 +90,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       {ab && <AbBeacon v={ab} />}
       {home.filter((b) => b.visible && on(b.key)).map((b) => (
-        <Fragment key={b.key}>{blocks[b.key]}</Fragment>
+        <Fragment key={b.key}>{blocks[b.key]}{b.key === "hero" && <FlashAuction locale={locale} className="mx-auto max-w-[1440px] px-4 pt-6 sm:px-6" />}</Fragment>
       ))}
       {hovApp.banner && <HovAppBanner image={hovApp.bannerImage || undefined} />}
     </>

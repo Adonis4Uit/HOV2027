@@ -8546,5 +8546,10 @@
       "120": "Łatwy przepływ: dobry czas na przyjemność i styl.",
       "180": "Lustro: inni pokazują Ci, czego potrzebujesz."
     }
+  },
+  "FlashAuction": {
+    "kicker": "Aukcja błyskawiczna",
+    "from": "od {price}",
+    "cta": "Licytuj"
   }
 }

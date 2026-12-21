@@ -8546,5 +8546,10 @@
       "120": "An easy flow: a good time for pleasure and style.",
       "180": "A mirror: others show you what you need."
     }
+  },
+  "FlashAuction": {
+    "kicker": "Flash auction",
+    "from": "from {price}",
+    "cta": "Bid"
   }
 }

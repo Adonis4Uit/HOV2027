@@ -8546,5 +8546,10 @@
       "120": "Un flusso facile: un buon momento per il piacere e lo stile.",
       "180": "Uno specchio: gli altri ti mostrano ciò di cui hai bisogno."
     }
+  },
+  "FlashAuction": {
+    "kicker": "Asta lampo",
+    "from": "da {price}",
+    "cta": "Fai un’offerta"
   }
 }
