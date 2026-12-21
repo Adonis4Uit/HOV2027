@@ -16,9 +16,13 @@ type Labels = {
 
 // Mean elements (J2000): L0 mean longitude, n degrees a day, ϖ perihelion, e eccentricity, a in AU.
 const EL: Record<Key, { L0: number; n: number; w: number; e: number; a: number; col: [string, string]; r: number }> = {
-  mercury: { L0: 252.25, n: 4.092339, w: 77.46, e: 0.2056, a: 0.387, col: ["#E7E1D6", "#6F6960"], r: 7 },
-  venus: { L0: 181.98, n: 1.602131, w: 131.53, e: 0.0068, a: 0.723, col: ["#FFF1C8", "#C79A4E"], r: 12 },
-  earth: { L0: 100.46, n: 0.985609, w: 102.94, e: 0.0167, a: 1, col: ["#BFE3F2", "#2C6B8F"], r: 12 },
+  mercury: { L0: 252.25, n: 4.092339, w: 77.46, e: 0.2056, a: 0.387, col: ["#E7E1D6", "#6F6960"], r: 8 },
+  venus: { L0: 181.98, n: 1.602131, w: 131.53, e: 0.0068, a: 0.723, col: ["#FFF1C8", "#C79A4E"], r: 15 },
+  earth: { L0: 100.46, n: 0.985609, w: 102.94, e: 0.0167, a: 1, col: ["#BFE3F2", "#2C6B8F"], r: 13 },
+};
+/** Real surface maps (Solar System Scope, CC BY 4.0) in Storage, as on the 3D planet pages. */
+const MAPS = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/planets/";
+const SURF: Record<Key | "sun", string> = { mercury: "mercury.jpg", venus: "venus_atmosphere.jpg", earth: "earth.jpg", sun: "sun.jpg"
 };
 const J2000 = Date.UTC(2000, 0, 1, 12);
 /** Fixed scattered stars (a small hash, so server and browser draw the same ones). */
@@ -37,6 +41,9 @@ export function helio(k: Key, t: number) {
 }
 
 export function VenusSystem({ today, labels, className }: { today: Today; labels: Labels; className?: string }) {
+  // «Reduced motion»: the surfaces do not turn.
+  const [still, setStill] = useState(false);
+  useEffect(() => setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
   const [t, setT] = useState(() => Date.now());
   const [view, setView] = useState(-90);
   const [run, setRun] = useState(false);
@@ -87,7 +94,25 @@ export function VenusSystem({ today, labels, className }: { today: Today; labels
   const planet = (b: (typeof bodies)[number]) => (
     <g key={b.k} role="button" tabIndex={0} aria-label={labels.names[b.k]} className="cursor-pointer outline-none" onClick={() => setSel(b.k)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setSel(b.k); }}>
       <circle cx={b.x} cy={b.y} r={b.size + 14} fill="transparent" />
+      {/* A small sphere: the real map turning slowly inside the disc, then the night side away from the Sun. */}
+      <defs>
+        <pattern id={`vs-map-${b.k}`} patternUnits="userSpaceOnUse" x={b.x - b.size} y={b.y - b.size} width={b.size * 4} height={b.size * 2}>
+          <image href={MAPS + SURF[b.k]} width={b.size * 4} height={b.size * 2} preserveAspectRatio="none" />
+          {!still && <animateTransform attributeName="patternTransform" type="translate" from="0 0" to={`${b.size * 4} 0`} dur={`${b.k === "venus" ? 90 : 40}s`} repeatCount="indefinite" />}
+        </pattern>
+        {(() => {
+          const dx = cx - b.x, dy = cy - b.y, d = Math.hypot(dx, dy) || 1;
+          return (
+            <radialGradient id={`vs-sh-${b.k}`} gradientUnits="userSpaceOnUse" cx={b.x + (dx / d) * b.size * 0.55} cy={b.y + (dy / d) * b.size * 0.55} r={b.size * 1.55}>
+              <stop offset="0" stopColor="#000" stopOpacity="0" /><stop offset="0.5" stopColor="#000" stopOpacity="0.12" /><stop offset="0.78" stopColor="#000" stopOpacity="0.7" /><stop offset="1" stopColor="#000" stopOpacity="0.92" />
+            </radialGradient>
+          );
+        })()}
+      </defs>
       <circle cx={b.x} cy={b.y} r={b.size} fill={`url(#vs-${b.k})`} />
+      <circle cx={b.x} cy={b.y} r={b.size} fill={`url(#vs-map-${b.k})`} />
+      <circle cx={b.x} cy={b.y} r={b.size} fill={`url(#vs-sh-${b.k})`} />
+      {b.k === "venus" && <circle cx={b.x} cy={b.y} r={b.size + 1.5} fill="none" stroke="#FFE2A8" strokeOpacity="0.35" strokeWidth="1.5" />}
       {sel === b.k && <circle cx={b.x} cy={b.y} r={b.size + 6} fill="none" stroke="#C6A15B" strokeWidth="1.2" strokeDasharray="3 3" />}
       <text x={b.x} y={b.y + b.size + 16} textAnchor="middle" fontSize="11" letterSpacing="1.6" className="fill-white/60 uppercase">{labels.names[b.k]}</text>
     </g>
@@ -129,7 +154,14 @@ export function VenusSystem({ today, labels, className }: { today: Today; labels
         {bodies.filter((b) => b.y < cy).sort((a, b) => a.depth - b.depth).map(planet)}
         <g role="button" tabIndex={0} aria-label={labels.names.sun} className="cursor-pointer outline-none" onClick={() => setSel("sun")} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setSel("sun"); }}>
           <circle cx={cx} cy={cy} r={58} fill="url(#vs-sun)" />
+          <defs>
+            <pattern id="vs-map-sun" patternUnits="userSpaceOnUse" x={cx - 24} y={cy - 24} width={96} height={48}>
+              <image href={MAPS + SURF.sun} width={96} height={48} preserveAspectRatio="none" />
+              {!still && <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="96 0" dur="120s" repeatCount="indefinite" />}
+            </pattern>
+          </defs>
           <circle cx={cx} cy={cy} r={24} fill="#FFE6A0" />
+          <circle cx={cx} cy={cy} r={24} fill="url(#vs-map-sun)" opacity="0.85" />
         </g>
         {bodies.filter((b) => b.y >= cy).sort((a, b) => a.depth - b.depth).map(planet)}
       </svg>

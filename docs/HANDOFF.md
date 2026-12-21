@@ -2411,3 +2411,6 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   atmosphere rim shader (`AIR`), real ring texture, Saturn tilted 0.38 (rings were exactly side-on = invisible) and camera
   8.6, credit link «Texture: Solar System Scope · CC BY 4.0». Checked with Playwright + SwiftShader WebGL
   (`--use-angle=swiftshader --enable-unsafe-swiftshader`): WebGL DOES work headless this way (note for next sessions).
+- 20:3x done (5.0 part 2): `components/sky/VenusSystem.tsx` planets = small spheres: SVG pattern with the real map
+  (`MAPS`/`SURF`, earth.jpg imported too, response 2532) turning with `animateTransform` (still with reduced motion), a
+  night-side shading gradient pointing away from the Sun, Venus rim, Sun with its map; sizes 8/15/13. Checked (Playwright).
