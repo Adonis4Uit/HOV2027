@@ -156,7 +156,7 @@ const MAP: Record<PlanetSlug, string> = { sun: "sun.jpg", moon: "moon.jpg", merc
 /** The thin glow of the atmosphere seen from space (colour, strength); none for the airless bodies. */
 const AIR: Partial<Record<PlanetSlug, [number, number]>> = { venus: [0xffe2a8, 0.9], mars: [0xff9a6a, 0.45], jupiter: [0xd9c7a8, 0.35], saturn: [0xe8d6a8, 0.3] };
 
-export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, className, zoomable = false }: Props & { zoomable?: boolean }) {
+export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, className, zoomable = false, real = true }: Props & { zoomable?: boolean; /** Real maps (default) or the surfaces painted in code (Admin › Features › «3D planets: painted»). */ real?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   // Far enough that the whole globe always shows (radius 1, field 32°: never closer than 3.9).
   const zoomRef = useRef(4.4);
@@ -193,7 +193,7 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
       // The real map: swap it in when it arrives (the painted one stays if it fails).
       const loader = new THREE.TextureLoader();
       loader.setCrossOrigin("anonymous");
-      loader.load(MAPS_BASE + MAP[planet], (real) => {
+      if (real) loader.load(MAPS_BASE + MAP[planet], (real) => {
         if (stop) { real.dispose(); return; }
         real.colorSpace = THREE.SRGBColorSpace;
         real.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -249,7 +249,7 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
         for (let i = 0; i < pos.count; i++) { v3.fromBufferAttribute(pos, i); uv.setXY(i, (v3.length() - 1.25) / 1, 0.5); }
         const ringMat = new THREE.MeshStandardMaterial({ map: rt, transparent: true, side: THREE.DoubleSide, roughness: 1, depthWrite: false });
         const ring = new THREE.Mesh(rg, ringMat);
-        loader.load(MAPS_BASE + "saturn_ring_alpha.png", (rr) => {
+        if (real) loader.load(MAPS_BASE + "saturn_ring_alpha.png", (rr) => {
           if (stop) { rr.dispose(); return; }
           rr.colorSpace = THREE.SRGBColorSpace;
           ringMat.map = rr;
@@ -268,10 +268,11 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
         gc.width = gc.height = 256;
         const gx = gc.getContext("2d")!;
         const gg = gx.createRadialGradient(128, 128, 40, 128, 128, 128);
-        gg.addColorStop(0, "rgba(255,210,120,.65)"); gg.addColorStop(1, "rgba(255,160,60,0)");
+        gg.addColorStop(0, "rgba(255,210,120,.6)"); gg.addColorStop(0.7, "rgba(255,170,70,.12)"); gg.addColorStop(1, "rgba(255,160,60,0)");
         gx.fillStyle = gg; gx.fillRect(0, 0, 256, 256);
         const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, depthWrite: false }));
-        glow.scale.set(3.4, 3.4, 1);
+        glow.scale.set(2.6, 2.6, 1); // smaller than the view: no square edge
+        zoomRef.current = 5.2; camera.position.z = 5.2;
         scene.add(glow);
       } else {
         // Light from the Sun for today's phase: 0° = from behind the viewer, 180° = from behind the planet.
@@ -294,17 +295,19 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
 
       // Turning by hand: sideways drags turn it, up/down tilts a little; vertical swipes keep scrolling the page.
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let dragging = false, lx = 0, ly = 0, vel = reduce ? 0 : 0.0025, tilt = planet === "saturn" ? 0.38 : 0;
+      let dragging = false, lx = 0, ly = 0, vel = reduce ? 0 : 0.0025, tilt = planet === "saturn" ? 0.38 : 0, dir = 1;
       const down = (e: PointerEvent) => { dragging = true; lx = e.clientX; ly = e.clientY; };
       const move = (e: PointerEvent) => {
         if (!dragging) return;
         const dx = e.clientX - lx, dy = e.clientY - ly;
         lx = e.clientX; ly = e.clientY;
         ball.rotation.y += dx * 0.008;
+        if (Math.abs(dx) > 1) dir = Math.sign(dx);
         vel = reduce ? 0 : Math.max(-0.05, Math.min(0.05, dx * 0.0008)) || vel;
         tilt += dy * 0.008; // all the way round, also up and down
       };
-      const up = () => { dragging = false; if (!reduce && Math.abs(vel) < 0.001) vel = 0.0025; };
+      // After a drag it keeps turning the way the finger went (both ways, all round).
+      const up = () => { dragging = false; if (!reduce && Math.abs(vel) < 0.001) vel = 0.0025 * dir; };
       const minZ = planet === "saturn" ? 7.4 : 3.9;
       const wheel = (e: WheelEvent) => { if (!zoomable || !e.ctrlKey) return; e.preventDefault(); zoomRef.current = Math.max(minZ, Math.min(10, zoomRef.current + e.deltaY * 0.004)); };
       renderer.domElement.addEventListener("pointerdown", down);
@@ -319,7 +322,7 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
       const loop = () => {
         raf = requestAnimationFrame(loop);
         if (!visible) return;
-        if (!dragging) { ball.rotation.y += vel; vel += (Math.sign(vel || 1) * 0.0025 - vel) * 0.02 * (reduce ? 0 : 1); }
+        if (!dragging) { ball.rotation.y += vel; vel += (Math.sign(vel || dir) * 0.0025 - vel) * 0.02 * (reduce ? 0 : 1); }
         if (cloud) cloud.rotation.y += reduce ? 0 : 0.0012;
         spin.rotation.x += (tilt - spin.rotation.x) * 0.15;
         camera.position.z += (zoomRef.current - camera.position.z) * 0.12;
@@ -337,7 +340,7 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
       };
     })();
     return () => { stop = true; cleanup(); };
-  }, [planet, phase, east, colours, zoomable]);
+  }, [planet, phase, east, colours, zoomable, real]);
 
   if (failed) return <>{fallback}</>;
   const zoom = (d: number) => { zoomRef.current = Math.max(planet === "saturn" ? 7.4 : 3.9, Math.min(11, zoomRef.current + d)); };
@@ -350,7 +353,7 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
         <button type="button" aria-label={labels.zoomIn} onClick={() => zoom(-0.8)} className="grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-black/40 text-white/85 backdrop-blur hover:border-[#C6A15B]">+</button>
       </div>}
       <p className="pointer-events-none absolute bottom-1 left-0 text-[10px] tracking-[0.2em] text-white/45 uppercase">{labels.hint}</p>
-      <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer" className="absolute top-0 right-0 text-[9px] tracking-[0.08em] text-white/35 hover:text-white/70">Texture: Solar System Scope · CC BY 4.0</a>
+      {real && <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer" className="absolute top-0 right-0 text-[9px] tracking-[0.08em] text-white/35 hover:text-white/70">Texture: Solar System Scope · CC BY 4.0</a>}
     </div>
   );
 }

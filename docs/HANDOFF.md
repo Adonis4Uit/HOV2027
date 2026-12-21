@@ -2414,3 +2414,9 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - 20:3x done (5.0 part 2): `components/sky/VenusSystem.tsx` planets = small spheres: SVG pattern with the real map
   (`MAPS`/`SURF`, earth.jpg imported too, response 2532) turning with `animateTransform` (still with reduced motion), a
   night-side shading gradient pointing away from the Sun, Venus rim, Sun with its map; sizes 8/15/13. Checked (Playwright).
+- 20:05 owner (screenshots Sun, Saturn, painted version): keep the OLD painted planets as a second choice, realistic by
+  default, with a selector in the admin; fix the painted version: the Sun's glow shows a square, Saturn's rings only show
+  after turning it, and the globe turns only right-to-left (not 360° both ways).
+- 20:2x done: feature `planetPainted` (default off) → `PlanetGlobe real={feat.planetPainted !== true}` (painted surfaces kept
+  as second choice, no maps/credit then); Sun glow sprite 2.6 with a fade to 0 + Sun camera 5.2 (no square); after a drag the
+  globe keeps turning the way the finger went (`dir`), both ways; Saturn starts tilted 0.38 in both versions.

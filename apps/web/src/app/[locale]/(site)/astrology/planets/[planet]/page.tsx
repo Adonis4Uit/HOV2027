@@ -75,6 +75,7 @@ export default async function PlanetPage({ params }: { params: Promise<{ locale:
               phase={light.phase}
               east={light.east}
               zoomable={feat.planetZoom === true}
+              real={feat.planetPainted !== true}
               className="mx-auto h-72 w-72 md:h-[26rem] md:w-[26rem]"
               labels={{ zoomIn: t("globe.zoomIn"), zoomOut: t("globe.zoomOut"), hint: t("globe.hint") }}
               fallback={img ? (
