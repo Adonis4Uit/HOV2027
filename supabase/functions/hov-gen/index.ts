@@ -82,11 +82,14 @@ export type Recovery = {
   /** Give the Venus Point back by itself when it finally fails. */ autoRefund: boolean;
   /** E-mails for the alerts, comma separated (empty = every admin). */ adminEmails: string;
   /** E-mails to the buyer about retries and refunds. */ mailUser: boolean;
+  /** Seconds a model may take to send its first word (stream); 0 = off (wait the whole answer). */ first: number;
+  /** Most seconds one model may write the whole report (a model's own ⚙ «timeout» wins). */ modelWait: number;
+  /** When a writer runs out of time, start the next one at once (otherwise the minute clock does it). */ chainNow: boolean;
 };
-export const RECOVERY: Recovery = { rounds: 4, backoff: [2, 10, 30, 60], budget: 130, warnUser: 1, alertAdmin: 1, autoRefund: true, adminEmails: "", mailUser: true };
+export const RECOVERY: Recovery = { rounds: 4, backoff: [2, 10, 30, 60], budget: 130, warnUser: 1, alertAdmin: 1, autoRefund: true, adminEmails: "", mailUser: true, first: 25, modelWait: 120, chainNow: true };
 const recoveryOf = (g: { recovery?: Partial<Recovery> }): Recovery => {
   const r = { ...RECOVERY, ...(g.recovery ?? {}) };
-  return { ...r, rounds: Math.max(1, Math.min(10, Number(r.rounds) || 4)), budget: Math.max(40, Math.min(380, Number(r.budget) || 130)), backoff: (Array.isArray(r.backoff) && r.backoff.length ? r.backoff : RECOVERY.backoff).map((n) => Math.max(1, Number(n) || 5)) };
+  return { ...r, rounds: Math.max(1, Math.min(10, Number(r.rounds) || 4)), budget: Math.max(40, Math.min(380, Number(r.budget) || 130)), first: Math.max(0, Math.min(90, Number(r.first ?? 25) || 0)), modelWait: Math.max(20, Math.min(140, Number(r.modelWait) || 120)), chainNow: r.chainNow !== false, backoff: (Array.isArray(r.backoff) && r.backoff.length ? r.backoff : RECOVERY.backoff).map((n) => Math.max(1, Number(n) || 5)) };
 };
 
 /** One line of the job's terminal (Admin › Problems). Never throws. */
@@ -96,7 +99,7 @@ function ev(orderId: string | null, job: string, level: "info" | "ok" | "warn" |
 
 type WriteOut = { ok: true; text: string; model: string; ms: number; cost: number | null; tried: string[] } | { ok: false; error: string; timeUp?: boolean; next?: number; tried?: string[] };
 
-async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | "voice" | "gift">, who: string, uid: string | null, ai: Awaited<ReturnType<typeof cfg>>["ai"], only?: string, housePol?: Partial<GenPolicy>, job?: { id: string; from: number; deadline: number }) {
+async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | "voice" | "gift">, who: string, uid: string | null, ai: Awaited<ReturnType<typeof cfg>>["ai"], only?: string, housePol?: Partial<GenPolicy>, job?: { id: string; from: number; deadline: number; first?: number; modelWait?: number }) {
   const pol = productPolicy(normalizePolicy(housePol ?? {}), p.policy);
   const know = pol.know.house && ai.brain?.on !== false && ai.brain?.knowledge?.trim() ? `\nAbout the house:\n${ai.brain.knowledge.trim().slice(0, 2000)}` : "";
   const { system, prompt } = prompts(p, o, know, pol);
@@ -131,13 +134,14 @@ async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | 
     // The model's own settings (Generators › rules › ⚙ next to the model) win over the product's.
     const mo = pol.opts?.[model] ?? {};
     const opts: Record<string, unknown> = { temperature: mo.temperature ?? Number(p.temperature ?? 0.75), max_tokens: mo.maxTokens ?? maxTok, ...(mo.reasoning ? { reasoning_effort: mo.reasoning } : {}) };
-    const wait = Math.max(10, Math.min(150, mo.timeout ?? 150));
-    if (job) await ev(jid, jkind, "info", "try", { model, msg: `${i + 1}/${chain.length} · ${route(model).p} · ${bill.get(model) ?? "?"} · temp ${opts.temperature} · max_tokens ${opts.max_tokens}${mo.reasoning ? ` · thinking ${mo.reasoning}` : ""} · wait ${Math.round(Math.min(wait, left / 1000 - 5))} s`, detail: { ...opts, provider: route(model).p, billing: bill.get(model) ?? null } });
+    const wait = Math.max(10, Math.min(150, mo.timeout ?? job?.modelWait ?? 150));
+    const firstSec = job?.first || undefined;
+    if (job) await ev(jid, jkind, "info", "try", { model, msg: `${i + 1}/${chain.length} · ${route(model).p} · ${bill.get(model) ?? "?"} · temp ${opts.temperature} · max_tokens ${opts.max_tokens}${mo.reasoning ? ` · thinking ${mo.reasoning}` : ""} · wait ${Math.round(Math.min(wait, left / 1000 - 5))} s${firstSec ? ` · first word ${firstSec} s` : ""} · ~${Math.round((system.length + prompt.length) / 4).toLocaleString("en")} tokens in`, detail: { ...opts, provider: route(model).p, billing: bill.get(model) ?? null, promptChars: system.length + prompt.length, tokensInEst: Math.round((system.length + prompt.length) / 4), firstWord: firstSec ?? null } });
     try {
       const body = { messages: [{ role: "system", content: system }, { role: "user", content: prompt }], ...opts };
       let r;
       try {
-        r = await chat(model, body, wait, "nano", job?.deadline);
+        r = await chat(model, body, wait, "nano", job?.deadline, firstSec);
       } catch (e) {
         // A thinking model that used all its tokens to think: once more with more room and little thinking.
         const m = e instanceof Error ? e.message : "";
@@ -273,7 +277,7 @@ async function run(o: Order, p: Product, ai: Awaited<ReturnType<typeof cfg>>["ai
   const name = String(o.gift?.to || o.input.name || o.input.brand || o.input.surname || "").slice(0, 60);
   const title = `${t(p.title, o.lang) || o.product}${name ? ` · ${name}` : ""}`;
   await ev(o.id, jkind, "info", "start", { msg: `writer ${o.tries} · pass ${o.rounds + 1}/${rec.rounds} · from model ${o.chain_pos + 1}${opt.reason ? ` · ${opt.reason}` : ""}${opt.only ? ` · only ${opt.only}` : ""}`, detail: { budget: rec.budget, lang: o.lang, test: o.is_test } });
-  const r = await write(p, o.product, o, o.user_id ? `u:${o.user_id}` : "gen", o.user_id, ai, opt.only, gen.policy, { id: o.id, from: opt.only ? 0 : o.chain_pos, deadline }) as WriteOut;
+  const r = await write(p, o.product, o, o.user_id ? `u:${o.user_id}` : "gen", o.user_id, ai, opt.only, gen.policy, { id: o.id, from: opt.only ? 0 : o.chain_pos, deadline, first: rec.first, modelWait: rec.modelWait }) as WriteOut;
   const now = new Date().toISOString();
   if (r.ok) {
     await db.from("gen_orders").update({ status: "ready", title, body: r.text, model: r.model, error: null, ready_at: now, updated_at: now, next_at: null, cur_model: null, chain_pos: 0, refund_due: false, body_ai: null, edited_at: null, resolved_at: o.alerted_at || o.warned_at ? now : null }).eq("id", o.id);
@@ -284,7 +288,12 @@ async function run(o: Order, p: Product, ai: Awaited<ReturnType<typeof cfg>>["ai
   if (r.timeUp) {
     // Out of time but models are left: the next writer starts in a minute from model r.next.
     await db.from("gen_orders").update({ status: "retry", chain_pos: r.next ?? 0, next_at: now, error: r.error, updated_at: now, cur_model: null }).eq("id", o.id);
-    await ev(o.id, jkind, "warn", "continue", { msg: `time budget used (${rec.budget} s): the next writer goes on from model ${(r.next ?? 0) + 1}` });
+    await ev(o.id, jkind, "warn", "continue", { msg: `time budget used (${rec.budget} s): the next writer goes on from model ${(r.next ?? 0) + 1}${rec.chainNow ? " · starting it now" : ""}` });
+    // Hand over at once instead of waiting for the minute clock (about 50 s saved per writer).
+    if (rec.chainNow) {
+      const { data: k } = await db.rpc("mail_secret", { p_name: "hov_mail_key" });
+      if (k) await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/hov-gen`, { method: "POST", headers: { "Content-Type": "application/json", "x-hov-key": String(k) }, body: JSON.stringify({ op: "sweep" }), signal: AbortSignal.timeout(8000) }).catch(() => {});
+    }
     return;
   }
   await afterPass(o, title, r.error, rec, jkind);

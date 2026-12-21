@@ -16,6 +16,10 @@
 - R9. Scheda dell'ordine: una striscia per ogni tentativo (fallito / riuscito) al posto del solo ultimo errore.
 - R10. Spiegare «Ottimizzato» con i modelli aggiunti; forse modalità Predefinito / Ottimizzato / Personale / Personale + Ottimizzato.
 - R11. Pallino grigio «›» delle righe che scorrono: si muove su e giù scorrendo veloce; nuovo stile di serie, il vecchio come opzione.
+- R13. Tanti report HOV nuovi (idee mie), anche personalizzati e interattivi che chiedono cosa vuoi sapere.
+- R14. (facoltativo) Chiavi delle IA da due fonti: segreti di Supabase oppure chiavi incollate nell'admin (vedere, copiare, modificare, cancellare).
+- R15. (12:46) Passaporto: «Apri passaporto» e «Stampa / PDF» chiedono quale aprire, semplice (il vecchio bianco) o avanzato (nero, predefinito), con anteprima.
+- R16. (12:46) Stampa del report: nel riquadro tutti i campi + segno della Venere prima di «Scritto il» (ultimo); le tre carte di nuovo in stampa (un po' più piccole); più immagini piccole legate al report (Matrix: la propria matrice); impaginazione con il titolo mai da solo in fondo alla pagina; l'impaginazione di oggi resta come opzione, la nuova avanzata è predefinita.
 - R12. Nuova pagina «IA semplice» per scegliere i modelli dei report in modo facilissimo, sincronizzata con quella avanzata.
 
 ### Fermi per tua scelta (riprendo solo se me lo chiedi)

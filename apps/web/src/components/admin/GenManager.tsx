@@ -97,7 +97,7 @@ export function GenManager({ initial, banner }: { initial: GenSettings; banner?:
           <button type="button" onClick={() => { if (confirm(t.sure)) { setG(GEN_DEFAULT); save(GEN_DEFAULT); } }} className={btnGhost}>{t.resetAll}</button>
         </div>
       </Card>
-      <LiveWriting onOpen={(id) => { setFocus(id); setTab("problems"); }} />
+      <LiveWriting onOpen={(id) => { setFocus(null); setTab("problems"); window.setTimeout(() => setFocus(id), 0); }} />
       {issues > 0 && tab !== "problems" && (
         <button type="button" onClick={() => setTab("problems")} className="flex w-full items-center gap-3 rounded-2xl border border-red-400/50 bg-red-500/[0.07] px-4 py-3 text-left text-sm text-red-800 transition hover:bg-red-500/[0.12] dark:text-red-200">
           <span className="relative flex h-3 w-3 shrink-0"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-60" /><span className="relative inline-flex h-3 w-3 rounded-full bg-red-600" /></span>

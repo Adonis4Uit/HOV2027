@@ -7329,7 +7329,7 @@
       "refunded": "Refunded",
       "retry": "Trying again"
     },
-    "writing": "We are writing your report. It usually takes 1–3 minutes; you can leave this page: it will be saved in your account and sent by e-mail.",
+    "writing": "We are writing your report. It usually takes about {min}–{max} minutes; you can leave this page: it will be saved in your account and sent by e-mail.",
     "failed": "The writing did not work. Try again: your payment is kept.",
     "retry": "Try again",
     "print": "Print",

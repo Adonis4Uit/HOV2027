@@ -1,3 +1,4 @@
+import { genEta } from "@/lib/gen";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ReportView } from "@/components/reports/ReportView";
 import { Link } from "@/i18n/navigation";
@@ -16,7 +17,7 @@ export default async function AppReport({ params }: { params: Promise<{ locale: 
   return (
     <div className="space-y-5">
       <Link href="/hovapp/reports" className="inline-flex min-h-11 items-center text-[11px] tracking-[0.2em] text-[color:var(--app-ink)]/60 uppercase">‹ {t("back")}</Link>
-      <ReportView id={id} initial={null} app kicker={t("kicker")} banner={ui["report.banner"]} signs={signs} look={s.gen.look} picSrc={s.gen.look.inText ? { ui, emblems } : undefined} />
+      <ReportView eta={genEta(s.gen)} id={id} initial={null} app kicker={t("kicker")} banner={ui["report.banner"]} signs={signs} look={s.gen.look} picSrc={s.gen.look.inText ? { ui, emblems } : undefined} />
     </div>
   );
 }

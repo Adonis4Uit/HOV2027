@@ -4,7 +4,7 @@ import { PaymentInstructions } from "@/components/account/PaymentInstructions";
 import { Icon } from "@/components/icons/Icon";
 import { ReportView } from "@/components/reports/ReportView";
 import { Link } from "@/i18n/navigation";
-import { gl, type GenOrder } from "@/lib/gen";
+import { genEta, gl, type GenOrder } from "@/lib/gen";
 import { getSettings } from "@/lib/settings";
 import { getSession } from "@/lib/supabase/server";
 import { getSiteImages, getUiMedia } from "@/lib/site-media";
@@ -35,7 +35,7 @@ export default async function MyReport({ params }: { params: Promise<{ locale: s
       {o.status === "pending" && (
         <PaymentInstructions payment={s.payment} reference={`HOV-AI${o.number}`} amount={fmt.number(Number(o.price), { style: "currency", currency: o.currency, maximumFractionDigits: 0 })} />
       )}
-      <ReportView id={o.id} initial={o} kicker={kicker} aiLabel={s.legal.aiLabel} banner={ui["report.banner"]} signs={signs} look={look} art={p?.image || p?.icon || null} pics={pics} />
+      <ReportView eta={genEta(s.gen)} id={o.id} initial={o} kicker={kicker} aiLabel={s.legal.aiLabel} banner={ui["report.banner"]} signs={signs} look={look} art={p?.image || p?.icon || null} pics={pics} />
     </div>
   );
 }

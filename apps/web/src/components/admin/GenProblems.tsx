@@ -19,8 +19,10 @@ import { btnDanger, btnGhost, btnPrimary, Card, inputClass, labelClass } from ".
 import { NumInput } from "@/components/ui/NumInput";
 
 type Lang = "pl" | "en" | "it";
-export type Recovery = { rounds: number; backoff: number[]; budget: number; warnUser: number; alertAdmin: number; autoRefund: boolean; adminEmails: string; mailUser: boolean };
-export const RECOVERY_DEFAULT: Recovery = { rounds: 4, backoff: [2, 10, 30, 60], budget: 130, warnUser: 1, alertAdmin: 1, autoRefund: true, adminEmails: "", mailUser: true };
+/** first = seconds a model may take to send its first word (0 = off); modelWait = most seconds per model; chainNow = the
+ *  next writer starts at once; etaMin/etaMax = the minutes the buyer reads while the report is written. */
+export type Recovery = { rounds: number; backoff: number[]; budget: number; warnUser: number; alertAdmin: number; autoRefund: boolean; adminEmails: string; mailUser: boolean; first: number; modelWait: number; chainNow: boolean; etaMin: number; etaMax: number };
+export const RECOVERY_DEFAULT: Recovery = { rounds: 4, backoff: [2, 10, 30, 60], budget: 130, warnUser: 1, alertAdmin: 1, autoRefund: true, adminEmails: "", mailUser: true, first: 25, modelWait: 120, chainNow: true, etaMin: 3, etaMax: 10 };
 type Ev = { id: number; at: string; order_id: string | null; job: string; level: "info" | "ok" | "warn" | "error"; step: string; model: string | null; ms: number | null; msg: string | null; detail: Record<string, unknown> | null };
 
 const TX = {
@@ -37,7 +39,7 @@ const TX = {
     go: "Dove cambiare", goT: { keys: "Fornitori e chiavi", text: "Modelli di testo (catena «write»)", rules: "Regole IA (modelli, N, costo, ⚙ per modello)", product: "Questo prodotto (modelli, token, lunghezza)", log: "Registro di tutte le chiamate", lab: "Laboratorio di prova" },
     th: { model: "Modello", res: "Esito", time: "Tempo", set: "Impostazioni", why: "Cosa fare" },
     rec: "Regole di recupero", recL: "Valgono per tutti i report. Ogni passaggio prova tutta la catena dei modelli; uno scrittore lavora al massimo «budget» secondi e il successivo riparte dal modello dove si è fermato.",
-    r: { rounds: "Passaggi prima di arrendersi", backoff: "Attese tra i passaggi (minuti, separati da virgola)", budget: "Tempo di uno scrittore (secondi)", warnUser: "Avvisa il cliente dopo N passaggi falliti (0 = mai)", alertAdmin: "Avvisa gli admin dopo N passaggi falliti (0 = mai)", autoRefund: "Rimborso automatico dei Venus Point alla fine", mailUser: "E-mail al cliente (nuovo tentativo, rimborso)", adminEmails: "E-mail per gli avvisi (vuoto = tutti gli admin)" },
+    r: { first: "Attesa della prima parola (secondi, 0 = spento): se il modello non inizia a scrivere entro questo tempo si passa al prossimo", modelWait: "Attesa massima per modello (secondi) per scrivere tutto il report", chainNow: "Quando uno scrittore finisce il suo tempo, fai partire subito il successivo", etaMin: "Tempo mostrato al cliente: da (minuti)", etaMax: "a (minuti)", timesH: "Tempi", rounds: "Passaggi prima di arrendersi", backoff: "Attese tra i passaggi (minuti, separati da virgola)", budget: "Tempo di uno scrittore (secondi)", warnUser: "Avvisa il cliente dopo N passaggi falliti (0 = mai)", alertAdmin: "Avvisa gli admin dopo N passaggi falliti (0 = mai)", autoRefund: "Rimborso automatico dei Venus Point alla fine", mailUser: "E-mail al cliente (nuovo tentativo, rimborso)", adminEmails: "E-mail per gli avvisi (vuoto = tutti gli admin)" },
     save: "Salva le regole", reset: "Predefinito", saved: "Salvato",
     deepL: "Le letture profonde dell’app restituiscono da sole i Venus Point quando tutti i modelli falliscono. Qui vedi quali modelli hanno fallito e perché.",
     migr: "La tabella del terminale non c’è ancora: va applicata la migrazione 2026-12-20_gen_recovery.sql.",
@@ -55,7 +57,7 @@ const TX = {
     go: "Where to change it", goT: { keys: "Providers and keys", text: "Text models («write» chain)", rules: "AI rules (models, N, cost, ⚙ per model)", product: "This product (models, tokens, length)", log: "Log of every call", lab: "Test lab" },
     th: { model: "Model", res: "Result", time: "Time", set: "Settings", why: "What to do" },
     rec: "Recovery rules", recL: "They apply to every report. Each pass tries the whole model chain; one writer works at most «budget» seconds and the next goes on from the model where it stopped.",
-    r: { rounds: "Passes before giving up", backoff: "Waits between passes (minutes, comma separated)", budget: "Time of one writer (seconds)", warnUser: "Tell the buyer after N failed passes (0 = never)", alertAdmin: "Alert the admins after N failed passes (0 = never)", autoRefund: "Give the Venus Point back by itself at the end", mailUser: "E-mails to the buyer (new try, refund)", adminEmails: "E-mails for the alerts (empty = every admin)" },
+    r: { first: "Wait for the first word (seconds, 0 = off): a model that has not started writing by then is skipped", modelWait: "Most seconds per model to write the whole report", chainNow: "When a writer runs out of time, start the next one at once", etaMin: "Time shown to the buyer: from (minutes)", etaMax: "to (minutes)", timesH: "Timing", rounds: "Passes before giving up", backoff: "Waits between passes (minutes, comma separated)", budget: "Time of one writer (seconds)", warnUser: "Tell the buyer after N failed passes (0 = never)", alertAdmin: "Alert the admins after N failed passes (0 = never)", autoRefund: "Give the Venus Point back by itself at the end", mailUser: "E-mails to the buyer (new try, refund)", adminEmails: "E-mails for the alerts (empty = every admin)" },
     save: "Save the rules", reset: "Default", saved: "Saved",
     deepL: "The app's deep readings give the Venus Point back by themselves when every model fails. Here you see which models failed and why.",
     migr: "The terminal table is not there yet: the migration 2026-12-20_gen_recovery.sql must be applied.",
@@ -73,7 +75,7 @@ const TX = {
     go: "Gdzie to zmienić", goT: { keys: "Dostawcy i klucze", text: "Modele tekstu (łańcuch «write»)", rules: "Zasady AI (modele, N, koszt, ⚙ dla modelu)", product: "Ten produkt (modele, tokeny, długość)", log: "Dziennik wszystkich wywołań", lab: "Laboratorium testów" },
     th: { model: "Model", res: "Wynik", time: "Czas", set: "Ustawienia", why: "Co zrobić" },
     rec: "Zasady odzyskiwania", recL: "Dotyczą wszystkich raportów. Każdy przebieg próbuje cały łańcuch modeli; jeden pisarz pracuje najwyżej «budżet» sekund, a następny zaczyna od modelu, na którym tamten skończył.",
-    r: { rounds: "Przebiegi przed poddaniem się", backoff: "Przerwy między przebiegami (minuty, po przecinku)", budget: "Czas jednego pisarza (sekundy)", warnUser: "Powiadom klienta po N nieudanych przebiegach (0 = nigdy)", alertAdmin: "Powiadom adminów po N nieudanych przebiegach (0 = nigdy)", autoRefund: "Automatyczny zwrot Venus Point na końcu", mailUser: "E-maile do klienta (ponowienie, zwrot)", adminEmails: "E-maile do powiadomień (puste = wszyscy admini)" },
+    r: { first: "Czekanie na pierwsze słowo (sekundy, 0 = wył.): model, który do tego czasu nie zacznie pisać, jest pomijany", modelWait: "Najdłuższy czas na model (sekundy) na napisanie raportu", chainNow: "Gdy pisarzowi skończy się czas, od razu uruchom następnego", etaMin: "Czas pokazywany klientowi: od (minut)", etaMax: "do (minut)", timesH: "Czasy", rounds: "Przebiegi przed poddaniem się", backoff: "Przerwy między przebiegami (minuty, po przecinku)", budget: "Czas jednego pisarza (sekundy)", warnUser: "Powiadom klienta po N nieudanych przebiegach (0 = nigdy)", alertAdmin: "Powiadom adminów po N nieudanych przebiegach (0 = nigdy)", autoRefund: "Automatyczny zwrot Venus Point na końcu", mailUser: "E-maile do klienta (ponowienie, zwrot)", adminEmails: "E-maile do powiadomień (puste = wszyscy admini)" },
     save: "Zapisz zasady", reset: "Domyślne", saved: "Zapisano",
     deepL: "Głębokie odczyty aplikacji same zwracają Venus Point, gdy wszystkie modele zawiodą. Tutaj widzisz, które modele zawiodły i dlaczego.",
     migr: "Tabeli terminala jeszcze nie ma: trzeba zastosować migrację 2026-12-20_gen_recovery.sql.",
@@ -119,7 +121,7 @@ export function GenProblems({ g, onProduct, onRules, recovery, onRecovery, focus
 
   const load = useCallback(async () => {
     const sb = supabaseBrowser();
-    const { data } = await sb.from("gen_orders").select("*").or("status.in.(retry,failed,generating),error.not.is.null,refund_due.eq.true").order("updated_at", { ascending: false }).limit(150);
+    const { data } = await sb.from("gen_orders").select("*").or("status.in.(paid,retry,failed,generating),error.not.is.null,refund_due.eq.true").order("updated_at", { ascending: false }).limit(150);
     setRows(((data as GenOrder[] | null) ?? []));
     const since = new Date(Date.now() - 7 * 86400_000).toISOString();
     const { data: dv } = await sb.from("vision_calls").select("at, kind, model, error, ms").like("kind", "deep:%").eq("ok", false).gte("at", since).order("at", { ascending: false }).limit(100);
@@ -132,6 +134,13 @@ export function GenProblems({ g, onProduct, onRules, recovery, onRecovery, focus
     setToday(((ev as Ev[] | null) ?? []));
   }, []);
   useEffect(() => { void load(); const id = window.setInterval(() => void load(), 15000); return () => window.clearInterval(id); }, [load]);
+  // «Terminal →» in Being written now: open that order and bring it into view (also when the tab is already open).
+  useEffect(() => {
+    if (!focus) return;
+    setOpen(focus);
+    const tm = window.setTimeout(() => document.getElementById(`gp-${focus}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 400);
+    return () => window.clearTimeout(tm);
+  }, [focus, rows.length]);
 
   const counts = useMemo(() => ({
     stuck: rows.filter(stale).length,
@@ -140,7 +149,8 @@ export function GenProblems({ g, onProduct, onRules, recovery, onRecovery, focus
     refund: rows.filter((o) => o.refund_due).length,
     deep: deep.length,
   }), [rows, deep]);
-  const shown = filter === "open" ? rows.filter(isOpen) : rows;
+  // The order opened from «Being written now» is always shown, even when it is not a problem.
+  const shown = filter === "open" ? rows.filter((o) => isOpen(o) || o.id === open) : rows;
 
   return (
     <div className="space-y-5">
@@ -233,7 +243,7 @@ function ProblemRow({ o, g, t, x, L, open, toggle, reload, toast, onProduct, onR
   const title = gl(g.products[o.product]?.title, L) || o.product;
   const st = stale(o) ? "stuck" : o.status;
   return (
-    <li className={cn("rounded-2xl border bg-white dark:bg-[#17151A]", o.refund_due || st === "stuck" ? "border-red-400/50" : o.status === "retry" ? "border-amber-400/50" : "border-black/10 dark:border-white/10")}>
+    <li id={`gp-${o.id}`} className={cn("scroll-mt-24 rounded-2xl border bg-white dark:bg-[#17151A]", o.refund_due || st === "stuck" ? "border-red-400/50" : o.status === "retry" ? "border-amber-400/50" : "border-black/10 dark:border-white/10")}>
       <button type="button" onClick={toggle} className="flex w-full flex-wrap items-center gap-2 p-4 text-left">
         <b>#{o.number}</b><span className="min-w-0 truncate">{title}</span>
         <StatusPill o={o} t={t} />
@@ -306,6 +316,17 @@ export function OrderDetail({ o, g, reload, onProduct, onRules }: { o: GenOrder;
     return out;
   }, [evs]);
   const chain = (evs.find((e) => e.step === "chain")?.detail?.chain as { m: string }[] | undefined)?.map((c) => c.m) ?? [];
+  // Tokens: sent to every model tried (estimate from the prompt when the model did not say), received from the ones that wrote.
+  const tok = useMemo(() => {
+    let sent = 0, got = 0, real = 0;
+    for (const e of evs) {
+      const d = (e.detail ?? {}) as Record<string, unknown>;
+      if (e.step === "try") sent += Number(d.tokensInEst) || 0;
+      if (e.step === "written") { real += Number(d.tokensIn) || 0; got += Number(d.tokensOut) || 0; }
+    }
+    return { sent, got, real };
+  }, [evs]);
+  const TK = { pl: ["Tokeny wysłane (wszystkie próby, szac.)", "Tokeny otrzymane", "Próby"], en: ["Tokens sent (all tries, est.)", "Tokens received", "Tries"], it: ["Token inviati (tutti i tentativi, stima)", "Token ricevuti", "Tentativi"] }[L] as [string, string, string];
 
   const fmt = (v?: string | null) => (v ? new Date(v).toLocaleString([], { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "—");
   const took = o.ready_at && o.paid_at ? Math.round((new Date(o.ready_at).getTime() - new Date(o.paid_at).getTime()) / 1000) : null;
@@ -316,6 +337,7 @@ export function OrderDetail({ o, g, reload, onProduct, onRules }: { o: GenOrder;
     [t.d.took, tookTxt ?? (o.status === "generating" ? `${since(o.updated_at)} …` : "—")],
     [t.model, o.model ?? o.cur_model ?? "—"], [t.d.chars, o.body ? `${o.body.length.toLocaleString()}` : "—"],
     [t.tries, `${o.tries ?? 0} · ${t.pass} ${o.rounds ?? 0}`], [t.buyer, o.email ?? "—"],
+    [TK[0], tok.sent ? `~${tok.sent.toLocaleString()}${tok.real ? ` · ${tok.real.toLocaleString()} ✓` : ""}` : "—"], [TK[1], tok.got ? tok.got.toLocaleString() : "—"],
     [t.d.lang, o.lang], [t.d.pay, `${o.method} ${o.method === "credits" ? `${o.credits} VP` : `${o.price} ${o.currency}`}${o.is_test ? " · test" : ""}`],
   ];
   return (
@@ -323,6 +345,22 @@ export function OrderDetail({ o, g, reload, onProduct, onRules }: { o: GenOrder;
           <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-xl bg-black/[0.03] p-3 text-xs sm:grid-cols-4 dark:bg-white/5">
             {facts.map(([k, v]) => <div key={k} className="min-w-0"><dt className="text-[10px] tracking-[0.1em] text-black/50 uppercase dark:text-white/50">{k}</dt><dd className="mt-0.5 truncate font-mono">{v}</dd></div>)}
           </dl>
+          {tried.length > 0 && (
+            <div>
+              <p className="mb-1.5 text-[10px] tracking-[0.1em] text-black/50 uppercase dark:text-white/50">{TK[2]} · {tried.length}</p>
+              <ol className="space-y-1">
+                {tried.map((r, i) => (
+                  <li key={i} className={cn("flex flex-wrap items-baseline gap-x-2 rounded-lg border-l-4 px-3 py-1.5 text-xs", r.res === "ok" ? "border-emerald-500 bg-emerald-500/[0.07]" : r.res === "error" ? "border-red-500 bg-red-500/[0.06]" : "border-amber-500 bg-amber-500/[0.08]")}>
+                    <span className="font-mono text-black/50 dark:text-white/50">{i + 1}.</span>
+                    <span className="min-w-0 truncate font-mono">{r.model}</span>
+                    <span className={cn("font-semibold", r.res === "ok" ? "text-emerald-700 dark:text-emerald-300" : r.res === "error" ? "text-red-700 dark:text-red-300" : "text-amber-800 dark:text-amber-300")}>{r.res === "ok" ? "✓" : r.res === "error" ? "✕" : "…"}</span>
+                    {r.ms != null && <span className="text-black/50 dark:text-white/50">{Math.round(r.ms / 1000)} s</span>}
+                    {r.msg && <span className="w-full break-words text-black/65 dark:text-white/65">{r.msg}</span>}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
           {o.error && <p className="rounded-lg bg-red-500/[0.06] p-3 text-xs break-words text-red-700 dark:text-red-300">{o.error}</p>}
           {!evs.length && <p className="text-xs text-black/55 dark:text-white/55">{t.d.noLog}</p>}
           <div className="flex flex-wrap gap-2">
@@ -386,10 +424,10 @@ export function OrderDetail({ o, g, reload, onProduct, onRules }: { o: GenOrder;
 function RecoveryCard({ value, save, t }: { value: Recovery; save: (r: Recovery) => Promise<void> | void; t: T }) {
   const [v, setV] = useState<Recovery>(value);
   const [bo, setBo] = useState(value.backoff.join(", "));
-  const num = (k: "rounds" | "budget" | "warnUser" | "alertAdmin", label: string, min: number, max: number) => (
+  const num = (k: "rounds" | "budget" | "warnUser" | "alertAdmin" | "first" | "modelWait" | "etaMin" | "etaMax", label: string, min: number, max: number) => (
     <label className="block"><span className={labelClass}>{label}</span><NumInput type="number" min={min} max={max} className={inputClass} value={v[k]} onChange={(e) => setV({ ...v, [k]: Number(e.target.value) })} /></label>
   );
-  const sw = (k: "autoRefund" | "mailUser", label: string) => (
+  const sw = (k: "autoRefund" | "mailUser" | "chainNow", label: string) => (
     <label className="flex items-center gap-3 py-1 text-sm"><input type="checkbox" className="h-4 w-4 accent-[#B08D57]" checked={v[k]} onChange={(e) => setV({ ...v, [k]: e.target.checked })} />{label}</label>
   );
   return (
@@ -399,6 +437,12 @@ function RecoveryCard({ value, save, t }: { value: Recovery; save: (r: Recovery)
         {num("rounds", t.r.rounds, 1, 10)}
         <label className="block"><span className={labelClass}>{t.r.backoff}</span><input className={inputClass} value={bo} onChange={(e) => { setBo(e.target.value); setV({ ...v, backoff: e.target.value.split(/[,;\s]+/).map(Number).filter((n) => n > 0) }); }} /></label>
         {num("budget", t.r.budget, 40, 380)}
+        <p className="pt-2 text-[11px] font-semibold tracking-[0.14em] text-black/50 uppercase sm:col-span-2 dark:text-white/50">{t.r.timesH}</p>
+        {num("first", t.r.first, 0, 90)}
+        {num("modelWait", t.r.modelWait, 20, 140)}
+        <div className="sm:col-span-2">{sw("chainNow", t.r.chainNow)}</div>
+        {num("etaMin", t.r.etaMin, 1, 60)}
+        {num("etaMax", t.r.etaMax, 1, 120)}
         {num("warnUser", t.r.warnUser, 0, 10)}
         {num("alertAdmin", t.r.alertAdmin, 0, 10)}
         <label className="block sm:col-span-2"><span className={labelClass}>{t.r.adminEmails}</span><input className={inputClass} value={v.adminEmails} placeholder="hov@houseofvenus.pl, …" onChange={(e) => setV({ ...v, adminEmails: e.target.value })} /></label>

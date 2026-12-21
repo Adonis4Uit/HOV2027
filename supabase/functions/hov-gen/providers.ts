@@ -45,6 +45,15 @@ export const PROV: Record<string, Prov> = {
   together: { name: "Together AI", url: () => "https://api.together.xyz/v1", envs: ["TOGETHER_API_KEY"], site: "https://api.together.ai/settings/api-keys", kind: "paid" },
 };
 
+/** The provider's own error text. Gemini's OpenAI endpoint answers errors as a list ([{error:{…}}]): read it too, so the
+ *  log shows Google's reason (API not enabled, key restricted, region…) instead of a bare «http 403». */
+export function errText(out: unknown, status: number): string {
+  const o = (Array.isArray(out) ? out[0] : out) as { error?: { message?: string; status?: string } | string; message?: string } | null;
+  const e = o?.error;
+  const msg = typeof e === "string" ? e : e?.message ? `${e.message}${e.status ? ` (${e.status})` : ""}` : o?.message;
+  return String(msg ? `http ${status}: ${msg}` : `http ${status}`).slice(0, 300);
+}
+
 /** Every key of a provider: its secrets in order, then any other secret with one of its prefixes (sorted). */
 export function keysOf(p: string): string[] {
   const P = PROV[p];
@@ -94,7 +103,9 @@ export type ChatOut = { text: string; real: string; tin: number | null; tout: nu
  * quota or refused. Throws Error(message) when nothing answered.
  */
 /** `deadline` (ms since epoch, optional): never wait past it, also across keys (the writer has a time budget). */
-export async function chat(model: string, body: Record<string, unknown>, timeoutSec = 45, fallback = "nano", deadline?: number): Promise<ChatOut> {
+/** `firstSec` (optional): ask for a stream and give up on this model when no first word (text or reasoning) arrives in
+ *  that many seconds — a model that will not answer is dropped in seconds instead of after the whole wait. */
+export async function chat(model: string, body: Record<string, unknown>, timeoutSec = 45, fallback = "nano", deadline?: number, firstSec?: number): Promise<ChatOut> {
   const { p, model: id } = route(model, fallback);
   const P = PROV[p]!;
   if (p === "cloudflare" && !env("CLOUDFLARE_ACCOUNT_ID")) throw new Error("nokey (CLOUDFLARE_ACCOUNT_ID)");
@@ -107,13 +118,58 @@ export async function chat(model: string, body: Record<string, unknown>, timeout
     const left = deadline ? Math.floor((deadline - Date.now()) / 1000) : 9999;
     if (left < 8) { last = last || "timeout"; break; }
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), Math.max(5, Math.min(120, timeoutSec, left)) * 1000);
+    let firstTimedOut = false;
+    const timer = setTimeout(() => ctl.abort(), Math.max(5, Math.min(140, timeoutSec, left)) * 1000);
     try {
       const headers: Record<string, string> = { "Content-Type": "application/json" };
       if (key) Object.assign(headers, P.header ? P.header(key) : { Authorization: `Bearer ${key}` });
       if (p === "openrouter") Object.assign(headers, { "HTTP-Referer": "https://houseofvenus.pl", "X-Title": "House of Venus" });
-      const r = await fetch(`${P.url()}/chat/completions`, { method: "POST", signal: ctl.signal, headers, body: JSON.stringify({ ...body, model: id, ...(p === "nano" || p === "openrouter" ? { usage: { include: true } } : {}) }) });
-      const out = await r.json().catch(() => null);
+      const stream = !!firstSec && firstSec > 0;
+      // The first-word clock starts with the request (some servers send nothing until they write).
+      let first = false;
+      const ft = stream ? setTimeout(() => { if (!first) { firstTimedOut = true; ctl.abort(); } }, Math.max(5, Math.min(firstSec!, timeoutSec)) * 1000) : 0;
+      const r = await fetch(`${P.url()}/chat/completions`, { method: "POST", signal: ctl.signal, headers, body: JSON.stringify({ ...body, model: id, ...(p === "nano" || p === "openrouter" ? { usage: { include: true } } : {}), ...(stream ? { stream: true, stream_options: { include_usage: true } } : {}) }) });
+      // deno-lint-ignore no-explicit-any
+      let out: any = null;
+      if (stream && r.ok && (r.headers.get("content-type") ?? "").includes("event-stream") && r.body) {
+        // Read the stream: no first word within `firstSec` → this model is dropped («no first word»).
+        let content = "", reasoning = "", finish = "", realModel = "";
+        // deno-lint-ignore no-explicit-any
+        let usage: any = null;
+        const rd = r.body.getReader(); const dec = new TextDecoder(); let buf = "";
+        try {
+          for (;;) {
+            const { value, done } = await rd.read();
+            if (done) break;
+            buf += dec.decode(value, { stream: true });
+            let nl: number;
+            while ((nl = buf.indexOf("\n")) >= 0) {
+              const line = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1);
+              if (!line.startsWith("data:")) continue;
+              const data = line.slice(5).trim();
+              if (!data || data === "[DONE]") continue;
+              try {
+                const j = JSON.parse(data);
+                if (j?.model) realModel = String(j.model);
+                if (j?.usage) usage = j.usage;
+                const ch = j?.choices?.[0];
+                const d = ch?.delta ?? {};
+                const piece = typeof d.content === "string" ? d.content : "";
+                const think = typeof d.reasoning_content === "string" ? d.reasoning_content : typeof d.reasoning === "string" ? d.reasoning : "";
+                if (piece || think) first = true;
+                content += piece; reasoning += think;
+                if (ch?.finish_reason) finish = ch.finish_reason;
+              } catch { /* a broken line: skip it */ }
+            }
+          }
+        } finally {
+          clearTimeout(ft);
+        }
+        out = { model: realModel || id, usage, choices: [{ message: { content, reasoning_content: reasoning || undefined }, finish_reason: finish || null }] };
+      } else {
+        if (ft) clearTimeout(ft);
+        out = await r.json().catch(() => null);
+      }
       const msg = out?.choices?.[0]?.message;
       let text = typeof msg?.content === "string" ? msg.content : Array.isArray(msg?.content) ? msg.content.map((c: { text?: string }) => c?.text ?? "").join("") : "";
       text = text.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
@@ -121,10 +177,10 @@ export async function chat(model: string, body: Record<string, unknown>, timeout
         if (k >= 0) lastGood[p] = k;
         return { text, real: String(out?.model ?? id), tin: Number(out?.usage?.prompt_tokens) || null, tout: Number(out?.usage?.completion_tokens) || null, key: k, raw: out, cost: Number.isFinite(Number(out?.usage?.cost)) ? Number(out.usage.cost) : null };
       }
-      last = r.ok ? (out?.choices?.[0]?.finish_reason === "length" ? "too long (more tokens)" : "empty") : String(out?.error?.message ?? out?.error ?? out?.message ?? `http ${r.status}`).slice(0, 220);
+      last = r.ok ? (out?.choices?.[0]?.finish_reason === "length" ? "too long (more tokens)" : "empty") : errText(out, r.status);
       if (r.ok || !RETRY.test(`${r.status} ${last}`)) break;
     } catch (e) {
-      last = e instanceof Error ? (e.name === "AbortError" ? "timeout" : e.message.slice(0, 200)) : "fetch";
+      last = e instanceof Error ? (e.name === "AbortError" ? (firstTimedOut ? `timeout: no first word in ${firstSec} s` : "timeout") : e.message.slice(0, 200)) : "fetch";
       if (last !== "timeout") break;
     } finally {
       clearTimeout(timer);

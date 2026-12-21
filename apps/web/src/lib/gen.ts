@@ -163,3 +163,10 @@ export function genCalc(calc: GenCalc, v: Record<string, string>, now = new Date
 
 export type GenOrder = { id: string; number: number; product: string; status: string; method: string | null; price: number; currency: string; credits: number; title: string | null; body: string | null; created_at: string; ready_at: string | null; lang: string; input: Record<string, unknown>; gift: Record<string, string> | null; is_test: boolean; error: string | null; email?: string | null; user_id?: string | null; model?: string | null; tries?: number; updated_at?: string; next_at?: string | null; rounds?: number; chain_pos?: number; cur_model?: string | null; warned_at?: string | null; alerted_at?: string | null; refund_due?: boolean; refunded_at?: string | null; resolved_at?: string | null; paid_at?: string | null; /** What the house changed in how the report looks (banner, facts, cards, pictures). */ layout?: { banner?: boolean; facts?: boolean; cards?: boolean; chart?: boolean; images?: { url: string; caption?: string }[] } | null; body_ai?: string | null; edited_at?: string | null };
 export const GEN_STATUS = ["pending", "paid", "generating", "retry", "ready", "failed", "cancelled", "refunded"] as const;
+
+/** The «about N–M minutes» the buyer reads while a report is written (Admin › reports › Problems › Recovery rules). */
+export function genEta(g: GenSettings): [number, number] {
+  const r = (g.recovery ?? {}) as { etaMin?: unknown; etaMax?: unknown };
+  const a = Math.max(1, Math.min(60, Number(r.etaMin) || 3));
+  return [a, Math.max(a, Math.min(120, Number(r.etaMax) || 10))];
+}

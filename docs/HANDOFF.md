@@ -2130,3 +2130,26 @@ virgo	21.5	Brigitte Bardot	1934-09-28
       shop filters, OracleNav…): make a better default, keep the current one as an option.
   12. New **«Simple AI settings»** page for HOV reports: choose models / ladder per report in a very easy way, synced
       with the advanced one.
+  13. (12:38) **Many new HOV reports** the owner has not got yet (my ideas), also **personalised / interactive** ones that ask
+      the person what she wants to know.
+  14. (12:40, optional) **AI keys from two sources**: the Supabase secrets (today) or keys pasted in the admin, saved and
+      shown / copied / edited / deleted there; per provider choose which source.
+- 12:4x done so far: `errText()` in every `providers.ts` (hov-gen, hov-ai, hov-deep, hov-vision, _shared) reads Gemini's
+  error list `[{error}]` → the log shows Google's real reason (was a bare «http 403»). Keys of the edge functions come from
+  the Supabase secrets `GEMINI_API_KEY` / `GEMINI_API_KEY_*`, not from the key shown on the site.
+  `chat(…, firstSec)` in `hov-gen/providers.ts`: streaming request, the model is dropped when no first word (text or
+  reasoning) arrives in `firstSec` s («timeout: no first word in N s»); JSON answers still work.
+  15. (12:46) **Passport, simple or advanced**: «Open passport» and «Print / PDF» (profile cards, screenshot 1) ask which
+      passport: the advanced (black, default) or the old simple one (screenshot 2: white A4 with born/Venus/Sun/Moon/
+      Rising, Venus colours, archetype). Each choice with a preview (a small mock or picture). The simple one is not removed.
+  16. (12:46) **Report print / PDF** (screenshot 3, numerology portrait): in the facts box keep every field and add the
+      Venus sign before «Written on», «Written on» last; the three cards (Matrix centre, Arcanum of the year, Life path) all
+      back in the print, a bit smaller; more small pictures in the text, always about that report (Matrix: the person's own
+      matrix chart…); pagination: a heading never alone at the bottom of a page — a heading starts a new page with its
+      text. Keep today's layout as an option, the new «advanced» one is the default. Editable in the dashboard.
+- 12:5x done (not yet deployed at this line): writer timing — `ai_gen.recovery` keys `first` (25 s, first word),
+  `modelWait` (120 s), `chainNow` (true: the next writer starts at once via `op:sweep`, no 50 s wait), `etaMin`/`etaMax`
+  (3/10 min, buyer text `Reports.writing` with {min}/{max}, `genEta()` in `lib/gen.ts`); editor in Admin › HOV reports ›
+  Problems › Recovery rules (`RecoveryCard`, reset = defaults). Try event logs `~N tokens in` + `detail.tokensInEst`.
+  Order card (`OrderDetail`): coloured strip per attempt (green ✓ / red ✕ / amber …) and tokens sent/received.
+  «Terminal →» in Being written now fixed (the order was hidden by the «open» filter and focus was read only on mount).

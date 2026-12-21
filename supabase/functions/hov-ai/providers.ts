@@ -45,6 +45,15 @@ export const PROV: Record<string, Prov> = {
   together: { name: "Together AI", url: () => "https://api.together.xyz/v1", envs: ["TOGETHER_API_KEY"], site: "https://api.together.ai/settings/api-keys", kind: "paid" },
 };
 
+/** The provider's own error text. Gemini's OpenAI endpoint answers errors as a list ([{error:{…}}]): read it too, so the
+ *  log shows Google's reason (API not enabled, key restricted, region…) instead of a bare «http 403». */
+export function errText(out: unknown, status: number): string {
+  const o = (Array.isArray(out) ? out[0] : out) as { error?: { message?: string; status?: string } | string; message?: string } | null;
+  const e = o?.error;
+  const msg = typeof e === "string" ? e : e?.message ? `${e.message}${e.status ? ` (${e.status})` : ""}` : o?.message;
+  return String(msg ? `http ${status}: ${msg}` : `http ${status}`).slice(0, 300);
+}
+
 /** Every key of a provider: its secrets in order, then any other secret with one of its prefixes (sorted). */
 export function keysOf(p: string): string[] {
   const P = PROV[p];
@@ -118,7 +127,7 @@ export async function chat(model: string, body: Record<string, unknown>, timeout
         if (k >= 0) lastGood[p] = k;
         return { text, real: String(out?.model ?? id), tin: Number(out?.usage?.prompt_tokens) || null, tout: Number(out?.usage?.completion_tokens) || null, key: k, raw: out, cost: Number.isFinite(Number(out?.usage?.cost)) ? Number(out.usage.cost) : null };
       }
-      last = r.ok ? (out?.choices?.[0]?.finish_reason === "length" ? "too long (more tokens)" : "empty") : String(out?.error?.message ?? out?.error ?? out?.message ?? `http ${r.status}`).slice(0, 220);
+      last = r.ok ? (out?.choices?.[0]?.finish_reason === "length" ? "too long (more tokens)" : "empty") : errText(out, r.status);
       if (r.ok || !RETRY.test(`${r.status} ${last}`)) break;
     } catch (e) {
       last = e instanceof Error ? (e.name === "AbortError" ? "timeout" : e.message.slice(0, 200)) : "fetch";

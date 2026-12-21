@@ -117,7 +117,7 @@ export async function reportPdf(o: GenOrder, kicker: string, locale: string, ban
   });
 }
 
-export function ReportView({ id, initial, app = false, kicker, aiLabel = true, banner, signs, look, art, pics: picsIn, picSrc }: { id: string; initial: GenOrder | null; app?: boolean; /** HOV APP: the order is read in the browser, so the small pictures are worked out here from these sources. */ picSrc?: { ui: Record<string, string>; emblems: Record<string, string> }; kicker: string; aiLabel?: boolean; banner?: string | null; signs?: Record<string, string>; look?: GenLook; art?: string | null; pics?: ReportPic[] }) {
+export function ReportView({ id, initial, app = false, kicker, aiLabel = true, banner, signs, look, art, pics: picsIn, picSrc, eta }: { id: string; /** Minutes shown while it is written (Admin › reports › Recovery rules). */ eta?: [number, number]; initial: GenOrder | null; app?: boolean; /** HOV APP: the order is read in the browser, so the small pictures are worked out here from these sources. */ picSrc?: { ui: Record<string, string>; emblems: Record<string, string> }; kicker: string; aiLabel?: boolean; banner?: string | null; signs?: Record<string, string>; look?: GenLook; art?: string | null; pics?: ReportPic[] }) {
   const t = useTranslations("Reports");
   const tl = useTranslations("Legal");
   const locale = useLocale();
@@ -197,7 +197,7 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
       {(o.status === "paid" || o.status === "generating") && (
         <div className="space-y-3">
           <div className="h-1.5 overflow-hidden rounded-full bg-current/10"><div className="h-full w-1/3 animate-[hov-deep_1.6s_ease-in-out_infinite] rounded-full bg-[#C6A15B]" /></div>
-          <p className={cn("text-sm leading-relaxed", mute)}>{t("writing")}</p>
+          <p className={cn("text-sm leading-relaxed", mute)}>{t("writing", { min: eta?.[0] ?? 3, max: eta?.[1] ?? 10 })}</p>
         </div>
       )}
       {o.status === "retry" && (

@@ -7329,7 +7329,7 @@
       "refunded": "Zwrócony",
       "retry": "Próbujemy ponownie"
     },
-    "writing": "Piszemy twój raport. To zajmuje zwykle 1–3 minuty, możesz zostawić tę stronę: zapisze się na twoim koncie i przyjdzie e-mailem.",
+    "writing": "Piszemy twój raport. Zwykle trwa to około {min}–{max} minut, możesz zostawić tę stronę: zapisze się na twoim koncie i przyjdzie e-mailem.",
     "failed": "Pisanie się nie udało. Spróbuj jeszcze raz: płatność jest zachowana.",
     "retry": "Spróbuj ponownie",
     "print": "Drukuj",
