@@ -2513,7 +2513,9 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   the Rider–Waite scans live in `public/media/decks/rws/hd/` (640 px, public domain); files in /media/decks/ skip the optimiser;
   `OracleProvider` fetches the 22 cards of the chosen deck in advance. Tested with 1.5 s of delay on every picture: card of the
   day and whole deck change with all three decks. Not yet confirmed by the owner on his phone.
-- Server actions after a publication: `apps/web/scripts/next-build.mjs` keeps one key in `<site>/private_files/.actions-key`
-  when the build runs on the hosting. Two builds with the same key gave the same action ids. Whether the hosting build can
-  see that folder is not verified (the build log says «action key lasting» or «of this build»).
+- Server actions after a publication: `apps/web/scripts/next-build.mjs` keeps one key in `~/hov-files/.actions-key` when
+  the build runs on the hosting (cwd contains /hbuilds/). Two builds with the same key gave the same action ids. The build log
+  says «action key lasting» or «of this build» (first try with <site>/private_files: folder not there, corrected).
 - Scanner v2 (AI that looks at the photo) was already done: `askVision("garment")` in `tools/Scanner.tsx`, Admin › AI › vision.
+- 22/12 01:0x done: all 45 dashboard pages checked at 390 px with a local-only pretend admin (`getSession` patched for one local
+  build, then restored; the database gave empty lists, so long real lists were not seen): no sideways scroll, no page errors.
