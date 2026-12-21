@@ -61,7 +61,10 @@ export function GenManager({ initial, banner }: { initial: GenSettings; banner?:
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     if (q.get("g") === "problems") { setTab("problems"); setFocus(q.get("o")); }
-  }, []);
+    // ?tab=<name> (admin search): open that tab.
+    const tb = q.get("tab");
+    if (tb && ["problems", "products", "rules", "orders", "reviews", "stats", "test", "look"].includes(tb)) setTab(tb as typeof tab);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const count = async () => {
       const sb = supabaseBrowser();

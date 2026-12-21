@@ -4,17 +4,19 @@ import { Icon, type IconName } from "@/components/icons/Icon";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { ADMIN_TOOLS } from "@/lib/admin-index";
+import { FEATURE_DEFS } from "@/lib/features";
 
-type Hit = { kind: "section" | "piece" | "person" | "order" | "article" | "site"; title: string; sub?: string; href: string; icon: IconName; external?: boolean };
+type Hit = { kind: "section" | "tool" | "switch" | "piece" | "person" | "order" | "article" | "site"; title: string; sub?: string; href: string; icon: IconName; external?: boolean; info?: string };
 const T = {
-  pl: { ph: "Szukaj sekcji, rzeczy, osób, zamówień, artykułów…", open: "Szukaj (Ctrl K)", none: "Brak wyników", kinds: { section: "Panel", piece: "Rzecz", person: "Osoba", order: "Zamówienie", article: "Artykuł", site: "Strona" }, hint: "↑↓ wybierz · Enter otwórz · Esc zamknij" },
-  en: { ph: "Search sections, pieces, people, orders, articles…", open: "Search (Ctrl K)", none: "No results", kinds: { section: "Panel", piece: "Piece", person: "Person", order: "Order", article: "Article", site: "Page" }, hint: "↑↓ choose · Enter open · Esc close" },
-  it: { ph: "Cerca sezioni, capi, persone, ordini, articoli…", open: "Cerca (Ctrl K)", none: "Nessun risultato", kinds: { section: "Pannello", piece: "Capo", person: "Persona", order: "Ordine", article: "Articolo", site: "Pagina" }, hint: "↑↓ scegli · Invio apri · Esc chiudi" },
+  pl: { ph: "Szukaj sekcji, narzędzi, ustawień, rzeczy, osób, zamówień…", info: "Co to jest", ex: "Spróbuj: klucze, PDF, serwis, paszport, terminal", open: "Szukaj (Ctrl K)", none: "Brak wyników", kinds: { tool: "Narzędzie", switch: "Przełącznik", section: "Panel", piece: "Rzecz", person: "Osoba", order: "Zamówienie", article: "Artykuł", site: "Strona" }, hint: "↑↓ wybierz · Enter otwórz · Esc zamknij" },
+  en: { ph: "Search sections, tools, settings, pieces, people, orders…", info: "What it is", ex: "Try: keys, PDF, maintenance, passport, terminal", open: "Search (Ctrl K)", none: "No results", kinds: { tool: "Tool", switch: "Switch", section: "Panel", piece: "Piece", person: "Person", order: "Order", article: "Article", site: "Page" }, hint: "↑↓ choose · Enter open · Esc close" },
+  it: { ph: "Cerca sezioni, strumenti, impostazioni, capi, persone, ordini…", info: "Cos'è", ex: "Prova: chiavi, PDF, manutenzione, passaporto, terminale", open: "Cerca (Ctrl K)", none: "Nessun risultato", kinds: { tool: "Strumento", switch: "Interruttore", section: "Pannello", piece: "Capo", person: "Persona", order: "Ordine", article: "Articolo", site: "Pagina" }, hint: "↑↓ scegli · Invio apri · Esc chiudi" },
 };
 const PUBLIC: [string, string][] = [["/", "Home"], ["/shop", "Shop"], ["/journal", "Journal"], ["/zine", "Zine"], ["/help", "Help"], ["/salon", "Salon"], ["/venus", "Venus"], ["/matrix", "Matrix"], ["/tarot", "Tarot"], ["/readings", "Readings"], ["/hovapp", "HOV APP"]];
 
 /** Ctrl/⌘ K anywhere in the admin: jump to any section, piece, person, order or article. */
-export function AdminCommand({ sections, nav, icons, lang, dark }: { sections: string[]; nav: Record<string, string>; icons: Record<string, IconName>; lang: string; dark?: boolean }) {
+export function AdminCommand({ sections, nav, icons, lang, dark, compact, keys = true }: { sections: string[]; nav: Record<string, string>; icons: Record<string, IconName>; lang: string; dark?: boolean; /** A round icon (next to the bell). */ compact?: boolean; /** Ctrl/⌘ K opens this one (only one per page). */ keys?: boolean }) {
   const t = T[lang as keyof typeof T] ?? T.en;
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -22,7 +24,9 @@ export function AdminCommand({ sections, nav, icons, lang, dark }: { sections: s
   const [db, setDb] = useState<Hit[]>([]);
   const [sel, setSel] = useState(0);
   const input = useRef<HTMLInputElement>(null);
+  const [infoOf, setInfoOf] = useState<string | null>(null);
   useEffect(() => {
+    if (!keys) return;
     const k = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -32,7 +36,7 @@ export function AdminCommand({ sections, nav, icons, lang, dark }: { sections: s
     };
     addEventListener("keydown", k);
     return () => removeEventListener("keydown", k);
-  }, []);
+  }, [keys]);
   useEffect(() => {
     if (open) {
       setQ("");
@@ -75,20 +79,34 @@ export function AdminCommand({ sections, nav, icons, lang, dark }: { sections: s
       .filter((x) => !s || `${nav[x] ?? x} ${x}`.toLowerCase().includes(s))
       .map((x) => ({ kind: "section", title: nav[x] ?? x, href: x === "overview" ? "/admin" : x === "aistudio" ? "/aistudio" : `/admin/${x}`, icon: icons[x] ?? "star" }));
     const site: Hit[] = s ? PUBLIC.filter(([h, n]) => `${n} ${h}`.toLowerCase().includes(s)).map(([h, n]) => ({ kind: "site", title: n, sub: h, href: `/${lang}${h === "/" ? "" : h}`, icon: "external", external: true })) : [];
-    return [...sec.slice(0, s ? 8 : 40), ...db, ...site];
-  }, [q, db, sections, nav, icons, lang]);
+    const L = (["pl", "en", "it"].includes(lang) ? lang : "en") as "pl" | "en" | "it";
+    const words = s.split(/\s+/).filter(Boolean);
+    const match = (hay: string) => words.every((w) => hay.includes(w));
+    // Tools and tabs (lib/admin-index.ts), only of the sections this person may open; the path is shown as «A › B».
+    const tools: Hit[] = s ? ADMIN_TOOLS.filter((x) => can(x.sec) && match(`${x.title.pl} ${x.title.en} ${x.title.it} ${x.info[L]} ${x.crumb.map((c) => c[L]).join(" ")} ${x.kw ?? ""}`.toLowerCase())).map((x) => ({ kind: "tool", title: x.title[L], sub: ["Admin", ...x.crumb.map((c) => c[L])].join(" › "), href: x.href, icon: x.icon, info: x.info[L] })) : [];
+    // Every feature switch (Admin › Extras › Switches), opened on that switch.
+    const sw: Hit[] = s && can("extras") ? FEATURE_DEFS.filter((d) => match(`${d.label.pl} ${d.label.en} ${d.label.it} ${d.hint[L]} ${d.key}`.toLowerCase())).slice(0, 8).map((d) => ({ kind: "switch", title: d.label[L], sub: ["Admin", nav.extras ?? "Extras", L === "pl" ? "Przełączniki" : L === "it" ? "Interruttori" : "Switches"].join(" › "), href: `/admin/extras?tab=switches#f-${d.key}`, icon: "settings", info: d.hint[L] })) : [];
+    return [...sec.slice(0, s ? 6 : 40), ...tools.slice(0, 12), ...sw, ...db, ...site];
+  }, [q, db, sections, nav, icons, lang]); // eslint-disable-line react-hooks/exhaustive-deps
   const go = (h?: Hit) => {
     if (!h) return;
     setOpen(false);
     if (h.external) window.open(h.href, "_blank");
+    else if (h.href.includes("#")) window.location.assign(`/${lang}${h.href}`); // a hash: a real load, so the page can scroll to it
     else router.push(h.href);
   };
   return (
     <>
+      {compact ? (
+        <button type="button" onClick={() => setOpen(true)} aria-label={t.open} title={t.open} className={cn("flex h-9 w-9 items-center justify-center rounded-full border", dark ? "border-white/15 text-white/70 hover:bg-white/10" : "border-black/10 text-black/60 hover:bg-black/5 dark:border-white/15 dark:text-white/70")}>
+          <Icon name="search" className="h-4 w-4" />
+        </button>
+      ) : (
       <button type="button" onClick={() => setOpen(true)} className={cn("flex h-10 w-full max-w-md items-center gap-2 rounded-full border px-4 text-left text-xs", dark ? "border-white/10 bg-white/5 text-white/55 hover:bg-white/10" : "border-black/10 bg-white text-black/55 hover:border-black/25 dark:border-white/10 dark:bg-white/5 dark:text-white/55")}>
         <Icon name="search" className="h-4 w-4" />
         <span className="flex-1 truncate">{t.open}</span>
       </button>
+      )}
       {open && (
         <div className="fixed inset-0 z-[80] flex items-start justify-center bg-black/50 p-4 pt-[12vh]" onClick={() => setOpen(false)}>
           <div className="w-full max-w-xl overflow-hidden rounded-2xl bg-white text-[#17151A] shadow-2xl dark:bg-[#18161B] dark:text-[#EDE8E0]" onClick={(e) => e.stopPropagation()}>
@@ -119,17 +137,24 @@ export function AdminCommand({ sections, nav, icons, lang, dark }: { sections: s
             <ul className="max-h-[60vh] overflow-y-auto p-2">
               {hits.map((h, i) => (
                 <li key={h.kind + h.href}>
-                  <button type="button" onMouseEnter={() => setSel(i)} onClick={() => go(h)} className={cn("flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left", i === sel && "bg-[#7A1E4E]/10")}>
-                    <Icon name={h.icon} className="h-4 w-4 shrink-0 opacity-60" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm">{h.title}</span>
-                      {h.sub && <span className="block truncate text-xs opacity-50">{h.sub}</span>}
-                    </span>
-                    <span className="text-[10px] tracking-[0.14em] uppercase opacity-40">{t.kinds[h.kind]}</span>
-                  </button>
+                  <div className={cn("flex items-stretch rounded-lg", i === sel && "bg-[#7A1E4E]/10")} onMouseEnter={() => setSel(i)}>
+                    <button type="button" onClick={() => go(h)} className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2.5 text-left">
+                      <Icon name={h.icon} className="h-4 w-4 shrink-0 opacity-60" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm">{h.title}</span>
+                        {h.sub && <span className="block truncate text-xs opacity-50">{h.sub}</span>}
+                      </span>
+                      <span className="text-[10px] tracking-[0.14em] uppercase opacity-40">{t.kinds[h.kind]}</span>
+                    </button>
+                    {h.info && (
+                      <button type="button" aria-label={t.info} title={t.info} aria-expanded={infoOf === h.href} onClick={() => setInfoOf(infoOf === h.href ? null : h.href)} className={cn("my-2 mr-2 flex w-8 shrink-0 items-center justify-center rounded-full border text-xs italic", infoOf === h.href ? "border-[#7A1E4E] bg-[#7A1E4E] text-white" : "border-black/15 opacity-60 dark:border-white/20")}>i</button>
+                    )}
+                  </div>
+                  {h.info && infoOf === h.href && <p className="mx-3 mb-2 rounded-lg bg-black/[0.04] px-3 py-2 text-xs leading-relaxed dark:bg-white/5">{h.info}</p>}
                 </li>
               ))}
               {!hits.length && <li className="px-3 py-6 text-center text-sm opacity-50">{t.none}</li>}
+              {!q.trim() && <li className="px-3 pt-2 pb-1 text-[11px] opacity-50">{t.ex}</li>}
             </ul>
             <p className="border-t border-black/10 px-4 py-2 text-[11px] opacity-50 dark:border-white/10">{t.hint}</p>
           </div>

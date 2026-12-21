@@ -2197,3 +2197,9 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   default; old `EdgeCues` behind switch `scrollCueFloat`. (R24) `guide/AffinityWheel.tsx`: `armed` sign separate from
   hover/focus (a tap fired focus first = opened at once), «Tap again ↻» pill (`SignPage.wheelAgain`), lines drawn with a
   mask when the wheel enters the view; same first-tap fix in `ui/EmblemWheel.tsx` (Astrology wheel). Tested on Pixel 7.
+- 13:4x done (R18): admin search — index `apps/web/src/lib/admin-index.ts` (`ADMIN_TOOLS`: id, sec, href, icon, title,
+  crumb, info, kw; ADD A LINE FOR EVERY NEW ADMIN TOOL/TAB), `AdminCommand.tsx` searches sections + tools + every feature
+  switch (`FEATURE_DEFS`, opens `/admin/extras?tab=switches#f-<key>`, highlighted with `:target`) + pieces/people/orders/
+  articles; each result shows «Admin › … › …» and an «i» info line; compact magnifier next to the bell (`compact`,
+  `keys={false}`) in the rail and the phone header. Deep links: `?tab=` in GenManager (reports) and ExtrasAdmin; AI page
+  already had `?tab=`.

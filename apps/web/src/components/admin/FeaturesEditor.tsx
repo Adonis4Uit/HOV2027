@@ -1,6 +1,6 @@
 "use client";
 import { useLocale } from "next-intl";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { FEATURE_DEFS, FEATURES_DEFAULT, type FeatureGroup, type Features } from "@/lib/features";
@@ -31,6 +31,11 @@ const T = {
 
 /** Admin › HOV APP › Features: one switch per extra, grouped, with the default shown and a reset. */
 export function FeaturesEditor({ initial }: { initial: Features }) {
+  // #f-<switch> (admin search): bring that switch into view.
+  useEffect(() => {
+    const h = window.location.hash;
+    if (h.startsWith("#f-")) window.setTimeout(() => document.getElementById(h.slice(1))?.scrollIntoView({ behavior: "smooth", block: "center" }), 300);
+  }, []);
   const loc = useLocale();
   const L = (["pl", "en", "it"].includes(loc) ? loc : "en") as Loc;
   const [f, setF] = useState<Features>(initial);
@@ -55,7 +60,7 @@ export function FeaturesEditor({ initial }: { initial: Features }) {
             {FEATURE_DEFS.filter((d) => d.group === g).map((d) => {
               const on = f[d.key];
               return (
-                <label key={d.key} className="flex cursor-pointer items-start justify-between gap-4 border-b border-black/5 py-3 last:border-0 dark:border-white/10">
+                <label key={d.key} id={`f-${d.key}`} className="flex scroll-mt-24 cursor-pointer items-start justify-between gap-4 border-b border-black/5 py-3 last:border-0 target:rounded-lg target:bg-[#C6A15B]/15 target:ring-2 target:ring-[#C6A15B] dark:border-white/10">
                   <span className="min-w-0">
                     <span className="block text-sm font-medium">{d.label[L]}</span>
                     <span className="mt-0.5 block text-xs leading-relaxed text-black/50 dark:text-white/50">{d.hint[L]}</span>

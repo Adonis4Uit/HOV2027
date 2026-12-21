@@ -77,7 +77,7 @@ export function AdminShell({ sections, d, lang, user, children, notices, hidden 
           <p className="font-display text-lg leading-none">House of Venus</p>
           <p className="mt-1 text-[10px] tracking-[0.3em] text-white/40 uppercase">{d.brand}</p>
         </div>
-        <div className="ml-auto"><AdminBell lang={lang} dark /></div>
+        <div className="ml-auto flex items-center gap-1.5"><AdminCommand sections={sections} nav={d.nav} icons={ICONS} lang={lang} dark compact keys={false} /><AdminBell lang={lang} dark /></div>
       </div>
       <div className="relative min-h-0 flex-1">
       <nav onScroll={(e) => { const el = e.currentTarget; setMore(el.scrollTop + el.clientHeight < el.scrollHeight - 8); }} ref={(el) => { if (el && more === null) setMore(el.scrollHeight > el.clientHeight + 8); }} className="hov-admin-nav h-full space-y-1 overflow-y-auto px-3 py-6">
@@ -142,7 +142,7 @@ export function AdminShell({ sections, d, lang, user, children, notices, hidden 
             <Icon name="menu" className="h-6 w-6" />
           </button>
           <p className="font-display text-lg">House of Venus · {d.brand}</p>
-          <div className="ml-auto"><AdminBell lang={lang} /></div>
+          <div className="ml-auto flex items-center gap-1.5"><AdminCommand sections={sections} nav={d.nav} icons={ICONS} lang={lang} compact keys={false} /><AdminBell lang={lang} /></div>
         </header>
         <ModelCardHost />
       <MediaPickerHost />

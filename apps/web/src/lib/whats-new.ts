@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "admin-search", date: "2026-12-21", area: "admin", admin: "/admin",
+    title: l("Wyszukiwarka całego panelu", "Search the whole admin", "Cerca in tutto l'admin"),
+    what: l("Lupa obok dzwonka (i Ctrl K): znajduje sekcje, narzędzia, zakładki, przełączniki, rzeczy, osoby i zamówienia. Każdy wynik pokazuje ścieżkę (Admin › … › …) i przycisk «i», który mówi, co to jest. Przełącznik otwiera się dokładnie na swoim miejscu.", "A magnifier next to the bell (and Ctrl K): finds sections, tools, tabs, switches, pieces, people and orders. Every result shows its path (Admin › … › …) and an «i» button saying what it is. A switch opens right where it is.", "Lente accanto alla campanella (e Ctrl K): trova sezioni, strumenti, schede, interruttori, capi, persone e ordini. Ogni risultato mostra il percorso (Admin › … › …) e un pulsante «i» che dice cos'è. Un interruttore si apre proprio al suo posto."),
+    where: l("Góra panelu, obok dzwonka.", "Top of the admin, next to the bell.", "In alto nell'admin, accanto alla campanella.") },
   { id: "couple-voice2", date: "2026-12-21", area: "astro", page: "/readings", admin: "/admin/reports",
     title: l("Raport dla pary: jak pisać o drugiej osobie", "Couple report: how to refer to the other person", "Report di coppia: come parlare dell'altra persona"),
     what: l("W zamówieniu raportu dla dwóch osób wybierasz także formę drugiej osoby (kobieta, mężczyzna, neutralnie), również dla par jednopłciowych.", "When ordering a report for two, you also choose how to refer to the other person (woman, man, neutral), same-sex couples included.", "Ordinando un report per due scegli anche come parlare dell'altra persona (donna, uomo, neutro), anche per le coppie dello stesso sesso."),

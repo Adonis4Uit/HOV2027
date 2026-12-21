@@ -118,6 +118,12 @@ export function ExtrasAdmin({ initial, features }: { initial: ExtrasSettings; fe
   const toast = useToast();
   const sb = useMemo(() => supabaseBrowser(), []);
   const [tab, setTab] = useState<"usage" | "auctions" | "looks" | "cal" | "settings" | "switches">("usage");
+  // ?tab=<name> (admin search) opens a tab; #f-<switch> opens the switches and shows that switch.
+  useEffect(() => {
+    const tb = new URLSearchParams(window.location.search).get("tab");
+    if (tb && ["usage", "auctions", "looks", "cal", "settings", "switches"].includes(tb)) setTab(tb as typeof tab);
+    else if (window.location.hash.startsWith("#f-")) setTab("switches");
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [sure, setSure] = useState("");
   const twice = (id: string) => { if (sure !== id) { setSure(id); toast(tr(T.sure, l), "ok"); return false; } setSure(""); return true; };
   const fmtDate = (d: string) => new Intl.DateTimeFormat(loc, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(d));
