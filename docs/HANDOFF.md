@@ -2517,10 +2517,11 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   the build runs on the hosting (cwd contains /hbuilds/). Two builds with the same key gave the same action ids. The build log
   says «action key lasting» or «of this build» (first try with <site>/private_files: folder not there, corrected).
 - Scanner v2 (AI that looks at the photo) was already done: `askVision("garment")` in `tools/Scanner.tsx`, Admin › AI › vision.
-- 22/12 01:0x done: all 45 dashboard pages checked at 390 px with a local-only pretend admin (`getSession` patched for one local
+- 22/12 00:36 done: all 45 dashboard pages checked at 390 px with a local-only pretend admin (`getSession` patched for one local
   build, then restored; the database gave empty lists, so long real lists were not seen): no sideways scroll, no page errors.
-- 22/12 01:1x done (Images 2.0): `components/admin/PhotoEffects.tsx` (effects, ready looks, «Save as new» → `uploadImage`
+- 22/12 00:40 done (Images 2.0): `components/admin/PhotoEffects.tsx` (effects, ready looks, «Save as new» → `uploadImage`
   effects/…, «Use it here») inside `SlotInfo` (now a portal) and from ✦ on every picture of `ImageUploader`; `SourceBadge` also in
   MediaLibrary, JournalList, SocialManager, VideoManager, ExtrasAdmin. Tested in a preview with a fake upload, not with a real one.
 - LISTA-LAVORI rewritten: «ADESSO: cosa resta davvero» on top, history below. RIPRESA points 3b and 5 updated.
+- 22/12 00:47: hosting build log of commit 03f928a says «next-build: action key lasting»: the key works there.
 - NEXT: the owner's answers (3D ideas 11–30 and 42–50, ideas 31–120, A/B/C, standalone app), then the account pages 22–25.
