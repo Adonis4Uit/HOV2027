@@ -2187,3 +2187,4 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   Next for R16: check why only one card shows in the owner's print (cards come from `reportVisuals().cards`, fetched by
   `jpegBytes`; a failed fetch drops the card) and make the «Print» button (`printReport` in lib/gen-client.ts, text only)
   print the same cover as the PDF; matrix reports: put the person's own matrix chart in the text.
+  23. (13:03) 3D ideas **1–10 approved** (all of them); 11–50 still being evaluated.

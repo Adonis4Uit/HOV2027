@@ -26,6 +26,7 @@
 - R20. (12:52) Pagine «centro» con tutti gli strumenti collegati: pagina Venere, Astrologia, Numerologia e le altre sezioni hanno poche delle cose che abbiamo creato. Analizzare tutti gli strumenti e le pagine e dare a ogni centro banner e riquadri ben fatti che portano a tutto quello che c'entra, così l'utente ha sempre i punti di riferimento. Sito e HOV APP.
 - R21. (12:54) Più 3D e più interattivo: ogni cosa 3D con tocchi, effetti, animazioni e schede informative che si aprono; ogni pagina di pianeta con il suo pianeta 3D (e un'idea creativa legata a Venere/astrologia).
 - R22. (12:55) «Le 50 idee per robe 3D»: scritte in docs/it/IDEE.md (da approvare).
+- R23. (13:03) Idee 3D 1-10 approvate, tutte (vedi IDEE.md): sistema solare di Venere in Home, Venere 3D sulle pagine dei pianeti, cielo di nascita 3D, pentagramma di Venere, ruota zodiacale di vetro e oro, armadio 3D, tarocchi 3D, mazzo che si mescola, Matrice 3D, numeri che si sommano.
 - R12. Nuova pagina «IA semplice» per scegliere i modelli dei report in modo facilissimo, sincronizzata con quella avanzata.
 
 ### Fermi per tua scelta (riprendo solo se me lo chiedi)

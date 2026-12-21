@@ -3465,7 +3465,7 @@
     "zoomIn": "Przybliż",
     "zoomOut": "Oddal",
     "zoomReset": "Wróć do zwykłego rozmiaru",
-    "zoomHint": "Przeciągnij, by obrócić · dwa palce lub Ctrl + kółko, by przybliżyć"
+    "zoomHint": "Przeciągnij, by obrócić · uszczypnij lub + −, by przybliżyć"
   },
   "HovApp": {
     "metaTitle": "HOV · Aplikacja Wenus",

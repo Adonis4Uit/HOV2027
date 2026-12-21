@@ -3465,7 +3465,7 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "zoomReset": "Back to normal size",
-    "zoomHint": "Drag to turn · two fingers or Ctrl + wheel to zoom"
+    "zoomHint": "Drag to turn · pinch or + − to zoom"
   },
   "HovApp": {
     "metaTitle": "HOV · The Venus app",

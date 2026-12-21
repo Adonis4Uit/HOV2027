@@ -393,7 +393,7 @@ export function Armillary({ className, venusLon = 0, signBase = "/venus" }: { cl
         <button type="button" aria-label={tz("zoomOut")} title={tz("zoomOut")} onClick={() => zoomCtl.current.by(1 / 1.3)} className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 bg-[#0C0B0D]/80 text-lg leading-none text-gold backdrop-blur transition hover:border-gold">−</button>
         {zoomed && <button type="button" aria-label={tz("zoomReset")} title={tz("zoomReset")} onClick={() => zoomCtl.current.reset()} className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 bg-[#0C0B0D]/80 text-gold backdrop-blur transition hover:border-gold"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><circle cx="12" cy="12" r="7" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" /></svg></button>}
       </div>
-      <p data-nozoom className="pointer-events-none absolute bottom-2 left-2 z-[6] max-w-[60%] rounded-full bg-[#0C0B0D]/70 px-3 py-1 text-[10px] leading-snug tracking-[0.08em] text-gold/90 backdrop-blur">{tz("zoomHint")}</p>
+      <p data-nozoom className="pointer-events-none absolute bottom-2 left-2 z-[6] max-w-[70%] animate-[hov-fade-in_.6s_both,hov-hint-out_.8s_7s_forwards] rounded-full bg-[#0C0B0D]/70 px-3 py-1 text-[10px] leading-snug tracking-[0.06em] text-gold/90 backdrop-blur">{tz("zoomHint")}</p>
     </div>
   );
 }

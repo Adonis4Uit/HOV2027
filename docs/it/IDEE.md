@@ -78,7 +78,7 @@ Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa i
   114 centro notifiche · 115 anteprima «come la vede una cliente» · 116 import/export CSV · 117 «controlla tutto» · 118
   statistiche dell'IA · 119 note del team sugli ordini · 120 backup con un clic.
 
-## Da approvare — «Le 50 idee per robe 3D» (21/12, sessione 36)
+## «Le 50 idee per robe 3D» (21/12, sessione 36) — APPROVATE 1-10 (13:03), 11-50 da approvare
 Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per chi ha «movimento ridotto». Si aggiungono alle altre idee.
 
 1. **Sistema solare di Venere** (Home): Sole, Mercurio, Venere, Terra in 3D con le orbite vere di oggi; tocchi un pianeta e si apre la sua scheda (segno di adesso, retrogrado sì/no).

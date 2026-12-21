@@ -12,14 +12,14 @@ import { usePathname } from "@/i18n/navigation";
  */
 const GRABBED = new WeakSet<HTMLElement>();
 
-type Opts = { fades?: boolean; peek?: boolean; swipe?: boolean; arrows?: boolean; cue?: boolean };
+type Opts = { fades?: boolean; peek?: boolean; swipe?: boolean; arrows?: boolean; cue?: boolean; cueFloat?: boolean };
 /** Site and HOV APP: the switches come from Admin › Features (group «Site»). */
 export function ScrollHints() {
-  const o = { fades: useFeature("scrollFades"), peek: useFeature("scrollPeek"), swipe: useFeature("scrollSwipe"), arrows: useFeature("scrollArrows"), cue: useFeature("scrollCue") };
+  const o = { fades: useFeature("scrollFades"), peek: useFeature("scrollPeek"), swipe: useFeature("scrollSwipe"), arrows: useFeature("scrollArrows"), cue: useFeature("scrollCue"), cueFloat: useFeature("scrollCueFloat") };
   return <ScrollHintsCore {...o} />;
 }
 /** Admin (no site context): everything on. */
-export function ScrollHintsCore({ fades = true, peek = true, swipe = true, arrows = true, cue = false }: Opts) {
+export function ScrollHintsCore({ fades = true, peek = true, swipe = true, arrows = true, cue = false, cueFloat = false }: Opts) {
   const path = usePathname();
   useEffect(() => {
     document.documentElement.toggleAttribute("data-hfade-off", !fades);
@@ -143,7 +143,7 @@ export function ScrollHintsCore({ fades = true, peek = true, swipe = true, arrow
     <>
       {arrows && <StripArrows path={path} />}
       {swipe && <SwipeTag path={path} />}
-      {cue && <EdgeCues path={path} />}
+      {cue && (cueFloat ? <EdgeCues path={path} /> : <StripCues path={path} />)}
     </>
   );
 }
@@ -287,4 +287,62 @@ function EdgeCues({ path }: { path: string }) {
       ))}
     </>
   );
+}
+
+/**
+ * Phones (default): the round arrow is placed next to each strip in the page itself (a sibling of the strip), so it moves
+ * with the page while scrolling — no recalculation, no jumping. It hides when the strip reaches its end.
+ */
+function StripCues({ path }: { path: string }) {
+  useEffect(() => {
+    if (!matchMedia("(pointer: coarse)").matches) return;
+    const made = new Map<HTMLElement, { cue: HTMLButtonElement; host: HTMLElement; was: string | null }>();
+    const place = (el: HTMLElement, c: { cue: HTMLButtonElement; host: HTMLElement }) => {
+      // Offsets from the strip's own parent, which is the cue's containing block.
+      const top = el.offsetTop + el.offsetHeight / 2 - 14;
+      const right = Math.max(6, c.host.clientWidth - (el.offsetLeft + el.offsetWidth) + 6);
+      c.cue.style.top = `${top}px`;
+      c.cue.style.right = `${right}px`;
+      const end = el.hasAttribute("data-at-end") || el.scrollWidth <= el.clientWidth + 8;
+      c.cue.style.opacity = end ? "0" : "1";
+      c.cue.style.pointerEvents = end ? "none" : "auto";
+    };
+    const scan = () => {
+      document.querySelectorAll<HTMLElement>("[data-hscroll]").forEach((el) => {
+        if (made.has(el) || el.closest("[data-no-cue],[data-no-hint]") || el.clientHeight < 36 || el.clientWidth < 120) return;
+        const host = el.parentElement;
+        if (!host) return;
+        const cs = getComputedStyle(host);
+        if (cs.display === "contents") return;
+        const was = cs.position === "static" ? host.style.position : null;
+        if (cs.position === "static") host.style.position = "relative";
+        const cue = document.createElement("button");
+        cue.type = "button";
+        cue.tabIndex = -1;
+        cue.setAttribute("aria-hidden", "true");
+        cue.className = "hov-edge-cue absolute z-[5] flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-black/55 text-white shadow-[0_6px_18px_-6px_rgba(0,0,0,.6)] backdrop-blur transition-opacity duration-300";
+        cue.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+        cue.addEventListener("click", () => el.scrollBy({ left: el.clientWidth * 0.7, behavior: "smooth" }));
+        el.after(cue);
+        const c = { cue, host, was };
+        made.set(el, c);
+        place(el, c);
+        el.addEventListener("scroll", () => place(el, c), { passive: true });
+      });
+    };
+    const t1 = window.setTimeout(scan, 700);
+    const t2 = window.setTimeout(scan, 2300);
+    let deb: number | undefined;
+    const mo = new MutationObserver(() => { window.clearTimeout(deb); deb = window.setTimeout(scan, 600); });
+    mo.observe(document.body, { childList: true, subtree: true });
+    const re = () => made.forEach((c, el) => (document.contains(el) ? place(el, c) : (c.cue.remove(), made.delete(el))));
+    window.addEventListener("resize", re);
+    return () => {
+      window.clearTimeout(t1); window.clearTimeout(t2); window.clearTimeout(deb);
+      mo.disconnect();
+      window.removeEventListener("resize", re);
+      made.forEach((c) => { c.cue.remove(); if (c.was !== null) c.host.style.position = c.was; });
+    };
+  }, [path]);
+  return null;
 }
