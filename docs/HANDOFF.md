@@ -2153,3 +2153,37 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   Problems › Recovery rules (`RecoveryCard`, reset = defaults). Try event logs `~N tokens in` + `detail.tokensInEst`.
   Order card (`OrderDetail`): coloured strip per attempt (green ✓ / red ✕ / amber …) and tokens sent/received.
   «Terminal →» in Being written now fixed (the order was hidden by the «open» filter and focus was read only on mount).
+  17. (12:48) **«AI semplice» section** (extends R12), placed ABOVE Venus Mini AI and the advanced AI section in the admin
+      menu: a beginner dashboard with all the general AI settings (models, keys, ladders per report…), with the model info
+      cards already made elsewhere (what kind of model, price, abilities), synced with the advanced pages. Inside it a
+      **Terminal area**: every log and terminal of every job, searchable; a **live** part with notifications of the AIs
+      working now (reports, deep readings, vision…); tapping one opens the live terminal of that job with model in use,
+      tries, tokens, times. Well structured, like a specialist area.
+  18. (12:49) **Admin search**: a search box at the top of the admin, next to the notifications bell: finds sections, tools
+      and settings (also when a thing lives in more than one place), shows the path (breadcrumb: where it is) and an «info»
+      line explaining what each result is/does.
+  19. (12:51) **Zoom on every 3D view** (3D sky / Sky live and the others): zoom in/out, move, rotate with mouse wheel and
+      drag on desktop and pinch / two fingers on phone and tablet, with visible hints and +/− buttons so people know they
+      can. On the site AND in the HOV APP (he says «OAuth» = HOV APP): every change he asks must reach the HOV APP too, in
+      its own look (admin of the app included). Check that nothing is missing there.
+  20. (12:52) **Hub pages with every related tool**: the Venus page, Astrology, Numerology and the other sections people move
+      between miss many things we built. Analyse every tool / page / feature and give each hub well-designed banners and
+      tiles that link to everything related (Venus: passport, wardrobe, capsule, icons, Venus transit, reports…), so the
+      user always has reference points while navigating. Good layout and images. Site and HOV APP.
+  21. (12:54) **More 3D, more interactive**: every 3D thing gets taps, effects, animations and info cards that open; each
+      planet page gets its own 3D planet (with something creative tied to Venus / astrology).
+  22. (12:55) **«Le 50 idee per robe 3D»**: 50 ideas for 3D across site, home and HOV APP, written now in
+      `docs/it/IDEE.md` (section «50 idee 3D», all «da approvare»).
+- 13:0x done: (R15) passport choice — `PassportChoice` (two drawn previews) in `components/account/PassportExtras.tsx`,
+  `PrintPassport` asks when both kinds exist, `OpenPassport` wraps «Open passport» on `/account/passports`
+  (advanced = `/calculator?…`, simple = `simpleHtml()` opened without printing); switch `passportAsk` (lib/features.ts);
+  texts `PassportX.print.{chooseTitle,openTitle,full,simple,default,fullD,simpleD}`. (R16, part) PDF engine
+  `lib/pdf/markdown-pdf.ts` `layout.flow` smart (default) | section | classic, `para(…dry)` measures blocks;
+  `GenLook.pdf.flow` + select in Admin › HOV reports › Look; `inTextMax` default 5 (max 8), `cardW` 66; fact «Venus sign»
+  (`k:"venus"`) before «Written on» in `lib/report-visuals.ts`. Tested in node: smart keeps every section whole.
+  (R19, part) `components/sky/Armillary.tsx` zoom: pinch + pan, Ctrl/⌘+wheel (plain wheel once zoomed), + − reset buttons,
+  double tap resets, hint `Armillary.zoomHint`. SkyStage already had zoom. Functions deployed: hov-gen v10, hov-ai v21,
+  hov-deep v6 (commit 54190a7). hov-vision still full-file v12 (not on errText yet).
+  Next for R16: check why only one card shows in the owner's print (cards come from `reportVisuals().cards`, fetched by
+  `jpegBytes`; a failed fetch drops the card) and make the «Print» button (`printReport` in lib/gen-client.ts, text only)
+  print the same cover as the PDF; matrix reports: put the person's own matrix chart in the text.

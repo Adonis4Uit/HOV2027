@@ -59,9 +59,10 @@ export type GenLook = {
   explain: boolean;
   /** Empty = the same models as the report. */
   explainModel: string;
-  pdf: { bannerH: number; cardW: number; titleSize: number; imageMaxH: number };
+  /** flow: page breaks of the PDF — smart (titles kept with their text, default), section (every title on a new page), classic (as before). */
+  pdf: { bannerH: number; cardW: number; titleSize: number; imageMaxH: number; flow: "smart" | "section" | "classic" };
 };
-export const LOOK_DEFAULT: GenLook = { header: "plain", inText: true, inTextMax: 3, chart: true, explain: true, explainModel: "", pdf: { bannerH: 150, cardW: 72, titleSize: 26, imageMaxH: 300 } };
+export const LOOK_DEFAULT: GenLook = { header: "plain", inText: true, inTextMax: 5, chart: true, explain: true, explainModel: "", pdf: { bannerH: 150, cardW: 66, titleSize: 26, imageMaxH: 300, flow: "smart" } };
 export function normalizeLook(v: unknown): GenLook {
   const o = (v && typeof v === "object" ? v : {}) as Partial<GenLook>;
   const n = (x: unknown, d: number, lo: number, hi: number) => (Number.isFinite(Number(x)) ? Math.min(hi, Math.max(lo, Math.round(Number(x)))) : d);
@@ -69,11 +70,11 @@ export function normalizeLook(v: unknown): GenLook {
   return {
     header: o.header === "image" ? "image" : "plain",
     inText: o.inText !== false,
-    inTextMax: n(o.inTextMax, 3, 0, 6),
+    inTextMax: n(o.inTextMax, 5, 0, 8),
     chart: o.chart !== false,
     explain: o.explain !== false,
     explainModel: typeof o.explainModel === "string" ? o.explainModel.trim().slice(0, 160) : "",
-    pdf: { bannerH: n(pdf.bannerH, 150, 110, 220), cardW: n(pdf.cardW, 72, 50, 120), titleSize: n(pdf.titleSize, 26, 18, 34), imageMaxH: n(pdf.imageMaxH, 300, 120, 420) },
+    pdf: { bannerH: n(pdf.bannerH, 150, 110, 220), cardW: n(pdf.cardW, 66, 50, 120), titleSize: n(pdf.titleSize, 26, 18, 34), imageMaxH: n(pdf.imageMaxH, 300, 120, 420), flow: pdf.flow === "section" || pdf.flow === "classic" ? pdf.flow : "smart" },
   };
 }
 

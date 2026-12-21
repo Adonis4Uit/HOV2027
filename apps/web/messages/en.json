@@ -3461,7 +3461,11 @@
     "here": "Venus is here now",
     "venusIn": "Venus in {sign}",
     "chapter": "Open the chapter",
-    "pieces": "Pieces for this Venus"
+    "pieces": "Pieces for this Venus",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoomReset": "Back to normal size",
+    "zoomHint": "Drag to turn · two fingers or Ctrl + wheel to zoom"
   },
   "HovApp": {
     "metaTitle": "HOV · The Venus app",
@@ -5902,7 +5906,14 @@
       "sun": "Sun",
       "moon": "Moon",
       "asc": "Rising",
-      "palette": "Venus colours"
+      "palette": "Venus colours",
+      "chooseTitle": "Which passport to print?",
+      "openTitle": "Which passport to open?",
+      "full": "Advanced",
+      "simple": "Simple",
+      "default": "default",
+      "fullD": "Black, with the element's background, degrees, decans and MRZ lines.",
+      "simpleD": "A white A4 page: birth data, Venus, Sun, Moon, rising, colours and archetype."
     },
     "video": {
       "button": "Birthday video",

@@ -78,6 +78,60 @@ Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa i
   114 centro notifiche · 115 anteprima «come la vede una cliente» · 116 import/export CSV · 117 «controlla tutto» · 118
   statistiche dell'IA · 119 note del team sugli ordini · 120 backup con un clic.
 
+## Da approvare — «Le 50 idee per robe 3D» (21/12, sessione 36)
+Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per chi ha «movimento ridotto». Si aggiungono alle altre idee.
+
+1. **Sistema solare di Venere** (Home): Sole, Mercurio, Venere, Terra in 3D con le orbite vere di oggi; tocchi un pianeta e si apre la sua scheda (segno di adesso, retrogrado sì/no).
+2. **Venere che gira** su ogni pagina di pianeta: globo 3D con nuvole che scorrono, luce del Sole dalla parte giusta per la data, fase come la vedi dalla Terra.
+3. **Il tuo cielo di nascita in 3D**: la sfera celeste del momento in cui sei nato, con il tuo ascendente all'orizzonte; trascini e vedi dove stavano i pianeti.
+4. **Il pentagramma di Venere**: la rosa a cinque petali che Venere disegna in 8 anni, che si traccia in 3D mentre il tempo scorre; tocchi un petalo e vedi la data della congiunzione.
+5. **Ruota zodiacale da toccare**: dodici segni su un anello 3D di vetro e oro; giri l'anello e il segno davanti mostra colori, tessuti e capi del negozio.
+6. **Guardaroba dei segni**: un armadio 3D che si apre con le ante; dentro i capi del tuo segno di Venere appesi che si girano al tocco.
+7. **Carte dei tarocchi 3D**: le carte si girano con un gesto, con la luce che scivola sul bordo d'oro; nel Tarot e nell'Oracolo.
+8. **Mazzo che si mescola**: per la lettura del giorno le carte volano e si mescolano in 3D, poi ne scegli una con il dito.
+9. **La matrice del destino in 3D**: l'ottagramma della Matrix come struttura di luce che puoi ruotare; tocchi un punto e si accende l'arcano con il significato.
+10. **Numeri che fluttuano** (Numerologia): le cifre della tua data cadono e si sommano davanti a te fino al numero del destino.
+11. **Specchio del camerino**: il manichino 3D davanti a uno specchio che riflette la luce del tuo segno; cambi la luce (giorno, sera, candela).
+12. **Costellazioni che si disegnano**: al passaggio del dito le stelle del tuo segno si uniscono in linee d'oro e appare la figura.
+13. **Planetario della settimana**: «La settimana che viene» come una giostra 3D di sette giorni, ogni giorno con il pianeta che lo governa.
+14. **Luna 3D con le fasi**: la Luna vera con i crateri, la fase di oggi, e un cursore per andare avanti e indietro nel mese (calendario lunare dello shopping).
+15. **Eclissi in 3D**: Sole, Luna e Terra che si allineano per la prossima eclissi, con l'ombra che passa sulla Terra.
+16. **Retrogradi spiegati**: animazione 3D di perché un pianeta sembra tornare indietro, con il tracciato a cappio nel cielo.
+17. **Gioielli dei segni**: dodici pietre preziose 3D (una per segno) che rifrangono la luce; collegate ai gioielli del negozio.
+18. **Profumo della tua Venere**: una boccetta 3D di vetro che si riempie dei colori delle note olfattive del tuo segno.
+19. **Specchio del passaporto**: il passaporto di Venere come libretto 3D che si apre pagina per pagina con l'effetto della carta.
+20. **Capsula del compleanno 3D**: una scatola regalo che si apre e mostra i pezzi della capsula che salgono girando.
+21. **Il pianeta del giorno** in Home: ogni giorno della settimana un pianeta 3D diverso, con la sua frase di stile.
+22. **Tessuti che si muovono**: campioni di seta, velluto, lana in 3D che ondeggiano al tocco (pagina dei materiali e scheda prodotto).
+23. **Mappa dei pianeti nel tuo tema**: le tue case astrologiche come una casa 3D a dodici stanze; entri in ogni stanza e leggi cosa c'è.
+24. **Bussola degli elementi**: fuoco, terra, aria, acqua come quattro sfere 3D animate; la più grande è il tuo elemento dominante.
+25. **Venere stella del mattino e della sera**: orizzonte 3D all'alba e al tramonto, con Venere dove la vedresti oggi dalla tua città.
+26. **Orologio astrale**: un orologio 3D da tavolo con le lancette che segnano ora, segno del Sole e della Luna in tempo reale (widget Home e app).
+27. **Galleria delle icone** (/icons): le 24 icone come cornici 3D in una galleria; ti avvicini e la cornice mostra emblema e biografia.
+28. **Abito che cambia con il segno**: un abito 3D sul manichino che cambia taglio e colore quando giri la ruota dello zodiaco.
+29. **Pioggia di stelle** al compleanno: quando entri nel giorno del tuo compleanno, stelle cadenti 3D che formano il tuo nome.
+30. **Sala degli specchi della coppia**: due figure 3D con i colori delle due Veneri; si avvicinano tanto quanto è alta l'affinità.
+31. **Atlante delle Veneri**: un globo terrestre 3D con le città dove in questo momento Venere è all'orizzonte (geografia astrale).
+32. **Il calendario dell'anno come anello**: i 12 mesi su un anello 3D con i transiti di Venere segnati come perle.
+33. **Lanterna dell'oracolo**: una lanterna 3D che si accende quando fai la domanda all'oracolo; la risposta si forma nel fumo.
+34. **Vetrina del negozio 3D**: i pezzi della settimana in una vetrina con luci che si spostano; tocchi e il capo si apre in scheda.
+35. **Cartolina animata 3D**: la cartolina di compleanno con strati che si muovono in profondità quando inclini il telefono (giroscopio).
+36. **Effetto parallasse col giroscopio** su banner e copertine dell'app: inclinando il telefono le stelle e i livelli si muovono.
+37. **Spirale del tempo**: la storia della moda vintage su una spirale 3D che si percorre scorrendo (Journal).
+38. **Pianeti come perle di una collana**: i pianeti del tuo tema infilati in una collana 3D, nell'ordine dei segni; ogni perla con il suo colore.
+39. **Arazzo dei segni**: un arazzo 3D che si srotola e mostra la storia del tuo segno di Venere (pagina di ogni Venere).
+40. **Teatrino del report**: quando il report è pronto, un sipario 3D si apre e appare la copertina.
+41. **Diario 3D**: gli appunti dell'app come un diario di pelle che si apre, con pagine che si sfogliano davvero.
+42. **Badge 3D**: i badge dell'app come medaglie d'oro che girano e brillano quando le sblocchi.
+43. **La tua aura**: una nebbia 3D di colori del tuo segno intorno all'avatar del profilo, che respira.
+44. **Mappa delle stagioni**: l'orbita della Terra 3D con i solstizi e gli equinozi e i segni che cambiano lungo l'anno.
+45. **Specchio magico per la palette**: un ovale 3D che ti mostra i colori della tua Venere come luce sul viso (con la fotocamera, nel dispositivo).
+46. **Scatola dei ricordi**: le letture passate come lettere in una scatola 3D; ne tiri fuori una e si apre.
+47. **Scacchiera dei pianeti**: gioco 3D leggero per imparare i domicili (porti ogni pianeta sul suo segno).
+48. **Cupola del planetario** in tutto schermo: il cielo di stanotte proiettato su una cupola 3D, con la voce che racconta i pianeti.
+49. **Insegna al neon 3D** di House of Venus per gli eventi e le aste dal vivo, che pulsa quando un'asta sta per chiudere.
+50. **Portale di benvenuto**: al primo accesso un portale 3D a forma di simbolo di Venere che ti porta dentro il sito o l'app.
+
 ## Fatte
 - 21/12: sezione **Admin › Novità** (richiesta di Adonis), aspetto dei report con info dettagliate, passaporto da stampare completo, matrice e cielo 3D veri.
 - 32 diario dei tarocchi · 33 croce celtica · 38 calendario delle eclissi · 39 persone salvate (passaporti, già esistenti)

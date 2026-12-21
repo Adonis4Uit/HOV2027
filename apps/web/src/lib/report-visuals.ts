@@ -15,9 +15,9 @@ export type ReportFact = { k: string; label: string; value: string; sign?: Sign 
 export type ReportCard = { n: number; label: string; title: string; img: string };
 
 const L = {
-  pl: { name: "Dla", birth: "Data urodzenia", sun: "Znak Słońca", life: "Liczba drogi życia", centre: "Centrum matrycy", report: "Raport", ready: "Napisany", personality: "Osobowość", talent: "Talent", year: "Arkan roku", order: "Numer" },
-  en: { name: "For", birth: "Date of birth", sun: "Sun sign", life: "Life path", centre: "Matrix centre", report: "Report", ready: "Written on", personality: "Personality", talent: "Talent", year: "Arcanum of the year", order: "Number" },
-  it: { name: "Per", birth: "Data di nascita", sun: "Segno solare", life: "Numero del destino", centre: "Centro della matrice", report: "Report", ready: "Scritto il", personality: "Personalità", talent: "Talento", year: "Arcano dell’anno", order: "Numero" },
+  pl: { name: "Dla", birth: "Data urodzenia", sun: "Znak Słońca", life: "Liczba drogi życia", centre: "Centrum matrycy", report: "Raport", ready: "Napisany", venus: "Znak Wenus", personality: "Osobowość", talent: "Talent", year: "Arkan roku", order: "Numer" },
+  en: { name: "For", birth: "Date of birth", sun: "Sun sign", life: "Life path", centre: "Matrix centre", report: "Report", ready: "Written on", venus: "Venus sign", personality: "Personality", talent: "Talent", year: "Arcanum of the year", order: "Number" },
+  it: { name: "Per", birth: "Data di nascita", sun: "Segno solare", life: "Numero del destino", centre: "Centro della matrice", report: "Report", ready: "Scritto il", venus: "Segno di Venere", personality: "Personalità", talent: "Talento", year: "Arcano dell’anno", order: "Numero" },
 } as const;
 
 const imgOf = (n: number) => { const a = ARCANA[((n - 1) % 22 + 22) % 22]!; return typeof a.image === "string" ? a.image : a.image.src; };
@@ -45,6 +45,13 @@ export function reportVisuals(o: GenOrder, pageLocale: string, _signs: Record<st
   const centre = pts?.E ?? (typeof calc.destinyMatrixCentre === "number" ? calc.destinyMatrixCentre : null);
   if (centre) facts.push({ k: "centre", label: t.centre, value: `${ARCANA[(centre - 1) % 22]?.numeral ?? centre} · ${ARCANA[(centre - 1) % 22]?.title[lang] ?? ""}` });
   facts.push({ k: "report", label: t.report, value: kicker || o.title || o.product });
+  // The Venus sign of the person (House of Venus is about Venus), just before «Written on», which stays last.
+  if (date) {
+    try {
+      const vs = toZodiac(eclipticLongitude("Venus", new Date(`${date}T12:00:00Z`))).sign as Sign;
+      facts.push({ k: "venus", label: t.venus, value: signs[vs] ?? vs, sign: vs });
+    } catch { /* no sign */ }
+  }
   if (o.ready_at) facts.push({ k: "ready", label: t.ready, value: new Date(o.ready_at).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" }) });
 
   const cards: ReportCard[] = [];

@@ -28,7 +28,10 @@ export type PdfOptions = {
    */
   hero?: { banner?: Uint8Array | null; facts?: [string, string][]; cards?: { img: Uint8Array; label: string }[] };
   /** Page layout of a report (Admin › Reports › editor): banner height, card width, title size, small pictures. */
-  layout?: { bannerH?: number; cardW?: number; titleSize?: number; imageMaxH?: number };
+  layout?: { bannerH?: number; cardW?: number; titleSize?: number; imageMaxH?: number;
+    /** Page breaks: «smart» (default) keeps a title with its text and moves a whole section that fits on one page to a new
+     *  page; «section» starts every «## » title on a new page; «classic» = the old flow (a title needs only a little room). */
+    flow?: "smart" | "section" | "classic" };
   /** Under the title, on its own line in a different face (the name in «Love report · Anna»). */
   titleName?: string;
   /** Pictures of the body: «![caption](url)» lines are drawn when their bytes are here (JPEG or PNG). */
@@ -127,7 +130,7 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
   const W = A4.w - M.x * 2;
 
   /** Wrap mixed runs into lines and draw them; returns nothing, moves y. */
-  const para = (runs: Run[], o2: { size: number; lead: number; face?: Face; indent?: number; color?: ReturnType<typeof rgb>; first?: string }) => {
+  const para = (runs: Run[], o2: { size: number; lead: number; face?: Face; indent?: number; color?: ReturnType<typeof rgb>; first?: string; dry?: boolean }): number => {
     const size = o2.size;
     const x0 = M.x + (o2.indent ?? 0);
     const maxW = W - (o2.indent ?? 0);
@@ -166,6 +169,7 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
       cur.push(wd);
     }
     if (cur.length) lines.push(cur);
+    if (o2.dry) return lines.length * o2.lead;
     lines.forEach((ln, i) => {
       need(o2.lead);
       y -= o2.lead;
@@ -181,6 +185,7 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
         if (wd.space && j < ln.length - 1) x += sp;
       });
     });
+    return lines.length * o2.lead;
   };
 
   const embed = async (b: Uint8Array) => {
@@ -284,7 +289,37 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
   }
 
   const blocks = o.body.replace(/\r\n/g, "\n").split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
-  for (const b of blocks) {
+  const flow = o.layout?.flow ?? "smart";
+  const ROOM = A4.h - M.top - M.bottom;
+  /** About how tall a block will be once drawn (without drawing it). */
+  const hOf = (b: string): number => {
+    const ls = b.split("\n").map((l) => l.trim());
+    if (b === "---") return 24;
+    if (/^!\[/.test(b)) { const m = /^!\[([^\]]*)\]\(([^)\s]+)\)/.exec(b); return m && o.images?.[m[2]!] ? (m[2]!.endsWith("#small") ? 92 : Math.min(420, o.layout?.imageMaxH ?? 300)) + (m[1] ? 26 : 14) : 0; }
+    if (b.startsWith("### ")) return 12 + para(inline(b.slice(4)), { size: 12.5, lead: 17, face: bold, dry: true });
+    if (b.startsWith("## ")) return 20 + para(inline(b.slice(3)), { size: 17, lead: 22, face: disp, dry: true });
+    if (b.startsWith("^ ")) return 10 + para(inline(b.slice(2)), { size: 13, lead: 19, face: disp, dry: true });
+    if (b.startsWith("> ")) return 6 + para(inline(b.replace(/^> ?/gm, "")), { size: 11.5, lead: 17, face: disp, indent: 16, dry: true });
+    if (ls.every((l) => /^[-*] /.test(l)) || ls.every((l) => /^\d+[.)] /.test(l))) return 6 + ls.reduce((a, l) => a + para(inline(l.replace(/^([-*]|\d+[.)]) /, "")), { size: 10, lead: 15, indent: 16, dry: true }), 0);
+    return 7 + ls.reduce((a, l) => a + para(inline(l), { size: 10, lead: 15, dry: true }), 0);
+  };
+  let drawn = 0;
+  for (const [bi, b] of blocks.entries()) {
+    // Before a title: never leave it alone at the bottom of a page.
+    if (flow !== "classic" && (b.startsWith("## ") || b.startsWith("### "))) {
+      const head = hOf(b);
+      const next = blocks[bi + 1] && !blocks[bi + 1]!.startsWith("## ") ? hOf(blocks[bi + 1]!) : 0;
+      if (flow === "section" && b.startsWith("## ") && drawn > 0 && y < A4.h - M.top - 1) newPage();
+      else if (b.startsWith("## ")) {
+        // The whole section, up to the next «## ».
+        let sec = head;
+        for (let j = bi + 1; j < blocks.length && !blocks[j]!.startsWith("## "); j++) sec += hOf(blocks[j]!);
+        const left = y - M.bottom;
+        if (sec <= ROOM * 0.92 && sec > left) newPage(); // fits on one page, not in what is left: start it on a new one
+        else need(head + Math.min(next, 15 * 5 + 7)); // a long section: the title with at least five lines of its text
+      } else need(head + Math.min(next, 15 * 4 + 7));
+    }
+    drawn++;
     const lines = b.split("\n").map((l) => l.trim());
     if (b === "---") { need(24); y -= 16; page.drawLine({ start: { x: A4.w / 2 - 24, y }, end: { x: A4.w / 2 + 24, y }, thickness: 0.8, color: ACC }); y -= 8; continue; }
     if (/^!\[/.test(b)) {

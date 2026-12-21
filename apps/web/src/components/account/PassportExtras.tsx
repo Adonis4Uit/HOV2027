@@ -72,18 +72,38 @@ export function PrintPassport({ card, signs, signsIn, emblem, archetype, essence
   const on = useFeature("passportPdf");
   const fullOn = useFeature("passportFull");
   const media = useSiteUi().media;
+  const [ask, setAsk] = useState(false);
   if (!on) return null;
-  const go = () => {
+  // Both exist: ask which one (the advanced black one first). Only the simple one: print it straight away.
+  const go = () => (fullOn && full ? setAsk(true) : run("simple"));
+  const run = (kind: "simple" | "full", print = true) => {
+    setAsk(false);
     const { display, sans } = fontOf();
     const w = window.open("", "_blank");
     if (!w) return;
-    if (fullOn && full) { w.document.write(fullHtml(card, full, signs ?? signsIn, signsIn, archetype, essence, emblem, media?.[`passport.${full.elementKey}`], display, sans)); w.document.close(); return; }
+    if (kind === "full" && full) { const h = fullHtml(card, full, signs ?? signsIn, signsIn, archetype, essence, emblem, media?.[`passport.${full.elementKey}`], display, sans); w.document.write(print ? h : h.replace(/<script>window\.onload[^<]*<\/script>/, "")); w.document.close(); return; }
+    w.document.write(simpleHtml(card, signsIn, emblem, archetype, essence, display, sans, (k, v) => t(k as "print.title", v as { name: string }), print));
+    w.document.close();
+  };
+  return (
+    <>
+      <button type="button" onClick={go} className={cn("inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[10px] tracking-[0.2em] uppercase transition", className)}>
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z" /></svg>
+        {t("print.button")}
+      </button>
+      {ask && <PassportChoice title={t("print.chooseTitle")} name={card.name} onClose={() => setAsk(false)} onPick={(k) => run(k)} />}
+    </>
+  );
+}
+
+/** The simple passport: white A4, born / Venus / Sun / Moon / Rising, the Venus colours and the archetype. */
+function simpleHtml(card: PassportCard, signsIn: Record<string, string>, emblem: string | undefined, archetype: string | undefined, essence: string | undefined, display: string, sans: string, t: (k: string, v?: Record<string, string>) => string, print: boolean) {
     const v = isSign(card.venus) ? card.venus : null;
     const pal = v ? PALETTES[v] : [];
     const row = (k: string, val: string | null) => (val ? `<tr><th>${k}</th><td>${val}</td></tr>` : "");
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
     const born = new Date(`${card.date}T12:00:00Z`).toLocaleDateString(document.documentElement.lang || undefined, { day: "numeric", month: "long", year: "numeric" });
-    w.document.write(`<!doctype html><html lang="${document.documentElement.lang}"><head><meta charset="utf-8"><title>${esc(t("print.title", { name: card.name }))}</title>
+    return `<!doctype html><html lang="${document.documentElement.lang}"><head><meta charset="utf-8"><title>${esc(t("print.title", { name: card.name }))}</title>
 <style>@page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:0;font-family:${sans};color:#141113;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p{border:1.5px solid #8A6A33;padding:14mm;min-height:265mm;position:relative}.p:after{content:"";position:absolute;inset:4mm;border:.5px solid #C9A46A}
 .k{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#8A6A33}h1{font-family:${display};font-weight:400;font-size:44px;margin:10px 0 4px}
@@ -98,14 +118,73 @@ ${emblem ? `<img class="em" src="${new URL(emblem, location.href).href}" alt="">
 ${pal.length ? `<p class="k" style="margin-top:26px">${esc(t("print.palette"))}</p><div class="sw">${pal.map((h) => `<span style="background:${h}"></span>`).join("")}</div>` : ""}
 ${archetype ? `<p class="ar">${esc(archetype)}</p>` : ""}${essence ? `<p class="es">${esc(essence)}</p>` : ""}
 <div class="f"><span>House of Venus</span><span>houseofvenus.pl</span></div></div>
-<script>window.onload=function(){setTimeout(function(){window.print()},400)}</script></body></html>`);
-    w.document.close();
+${print ? `<script>window.onload=function(){setTimeout(function(){window.print()},400)}</script>` : ""}</body></html>`;
+}
+
+/** «Open passport»: asks advanced (the page as today) or simple (the white A4 page, opened without printing). */
+export function OpenPassport({ href, card, signsIn, emblem, archetype, essence, className, children }: { href: string; card: PassportCard; signsIn: Record<string, string>; emblem?: string; archetype?: string; essence?: string; className?: string; children: React.ReactNode }) {
+  const t = useTranslations("PassportX");
+  const askOn = useFeature("passportAsk");
+  const [ask, setAsk] = useState(false);
+  const [simple, setSimple] = useState(false);
+  if (!askOn) return <a href={href} className={className}>{children}</a>;
+  return (
+    <>
+      <a href={href} className={className} onClick={(e) => { e.preventDefault(); setAsk(true); }}>{children}</a>
+      {ask && <PassportChoice title={t("print.openTitle")} name={card.name} onClose={() => setAsk(false)} onPick={(k) => { setAsk(false); if (k === "full") window.location.href = href; else setSimple(true); }} />}
+      {simple && <SimpleOpen card={card} signsIn={signsIn} emblem={emblem} archetype={archetype} essence={essence} done={() => setSimple(false)} />}
+    </>
+  );
+}
+
+/** Opens the simple passport (white A4) in a new tab without the print dialog. */
+function SimpleOpen(p: { card: PassportCard; signsIn: Record<string, string>; emblem?: string; archetype?: string; essence?: string; done: () => void }) {
+  const t = useTranslations("PassportX");
+  useEffect(() => {
+    const w = window.open("", "_blank");
+    if (w) {
+      const { display, sans } = fontOf();
+      w.document.write(simpleHtml(p.card, p.signsIn, p.emblem, p.archetype, p.essence, display, sans, (k, v) => t(k as "print.title", v as { name: string }), false));
+      w.document.close();
+    }
+    p.done();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return null;
+}
+
+/** Which passport: two drawn previews (black advanced, white simple), each a button. */
+function PassportChoice({ title, name, onPick, onClose }: { title: string; name: string; onPick: (k: "full" | "simple") => void; onClose: () => void }) {
+  const t = useTranslations("PassportX");
+  const tile = (k: "full" | "simple") => {
+    const dark = k === "full";
+    return (
+      <button type="button" onClick={() => onPick(k)} className="group flex min-w-0 flex-1 flex-col items-stretch gap-2 rounded-2xl border border-hairline p-3 text-left transition hover:border-gold">
+        <span aria-hidden className={cn("relative block aspect-[210/297] w-full overflow-hidden rounded-md border p-[9%]", dark ? "border-[#C9A46A]/50 bg-[#0C0B0D]" : "border-[#8A6A33]/60 bg-white")}>
+          <span className={cn("absolute inset-[4%] rounded-sm border", dark ? "border-[#C9A46A]/30" : "border-[#C9A46A]/50")} />
+          <span className={cn("block text-[6px] tracking-[0.25em] uppercase", dark ? "text-[#C9A46A]" : "text-[#8A6A33]")}>{dark ? "Venus · passport" : "Venus passport"}</span>
+          <span className={cn("mt-1 block truncate font-display text-[13px] leading-tight", dark ? "text-[#EDE6DA]" : "text-[#141113]")}>{name}</span>
+          <span className={cn("absolute top-[9%] right-[9%] h-[22%] w-[30%] rounded-full border", dark ? "border-[#C9A46A]/60 bg-[#C9A46A]/15" : "border-[#C9A46A] bg-[#F4ECDD]")} />
+          <span className="mt-[28%] block space-y-[5%]">
+            {Array.from({ length: dark ? 7 : 5 }).map((_, i) => <span key={i} className={cn("block h-[3px] rounded-full", dark ? "bg-[#EDE6DA]/25" : "bg-black/15")} style={{ width: `${88 - (i % 3) * 14}%` }} />)}
+          </span>
+          {dark && <span className="absolute right-[9%] bottom-[8%] left-[9%] block space-y-[3px]"><span className="block h-[3px] bg-[#C9A46A]/40" /><span className="block h-[3px] bg-[#C9A46A]/40" /></span>}
+          {!dark && <span className="absolute bottom-[14%] left-[9%] flex gap-[4px]">{["#1F2A44", "#3A3A3A", "#6B5A45"].map((c) => <span key={c} className="h-[10px] w-[10px] rounded-full" style={{ background: c }} />)}</span>}
+        </span>
+        <span className="text-[11px] tracking-[0.2em] uppercase">{t(dark ? "print.full" : "print.simple")}{dark && <span className="ml-1.5 text-gold">· {t("print.default")}</span>}</span>
+        <span className="text-xs leading-snug text-muted">{t(dark ? "print.fullD" : "print.simpleD")}</span>
+      </button>
+    );
   };
   return (
-    <button type="button" onClick={go} className={cn("inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[10px] tracking-[0.2em] uppercase transition", className)}>
-      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z" /></svg>
-      {t("print.button")}
-    </button>
+    <div role="dialog" aria-modal className="fixed inset-0 z-[90] flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center" onClick={onClose}>
+      <div className="max-h-[94svh] w-full max-w-md overflow-y-auto rounded-2xl border border-hairline bg-bg p-5 text-ink shadow-2xl" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-start justify-between gap-3">
+          <p className="font-display text-2xl leading-tight">{title}</p>
+          <button type="button" onClick={onClose} aria-label="×" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline"><Icon name="close" className="h-4 w-4" /></button>
+        </div>
+        <div className="mt-4 flex gap-3">{tile("full")}{tile("simple")}</div>
+      </div>
+    </div>
   );
 }
 

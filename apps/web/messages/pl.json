@@ -3461,7 +3461,11 @@
     "here": "Wenus jest tu teraz",
     "venusIn": "Wenus w znaku {sign}",
     "chapter": "Otwórz rozdział",
-    "pieces": "Rzeczy dla tej Wenus"
+    "pieces": "Rzeczy dla tej Wenus",
+    "zoomIn": "Przybliż",
+    "zoomOut": "Oddal",
+    "zoomReset": "Wróć do zwykłego rozmiaru",
+    "zoomHint": "Przeciągnij, by obrócić · dwa palce lub Ctrl + kółko, by przybliżyć"
   },
   "HovApp": {
     "metaTitle": "HOV · Aplikacja Wenus",
@@ -5902,7 +5906,14 @@
       "sun": "Słońce",
       "moon": "Księżyc",
       "asc": "Ascendent",
-      "palette": "Kolory Wenus"
+      "palette": "Kolory Wenus",
+      "chooseTitle": "Który paszport wydrukować?",
+      "openTitle": "Który paszport otworzyć?",
+      "full": "Zaawansowany",
+      "simple": "Prosty",
+      "default": "domyślny",
+      "fullD": "Czarny, z tłem żywiołu, stopniami, dekanami i liniami MRZ.",
+      "simpleD": "Biała strona A4: dane urodzenia, Wenus, Słońce, Księżyc, ascendent, kolory i archetyp."
     },
     "video": {
       "button": "Wideo z życzeniami",

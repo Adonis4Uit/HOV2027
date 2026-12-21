@@ -46,6 +46,11 @@ export function Armillary({ className, venusLon = 0, signBase = "/venus" }: { cl
   const openRef = useRef<number | null>(null);
   openRef.current = open;
   const focus = useRef<(i: number) => void>(() => {});
+  // Zoom: pinch (two fingers, also to move), Ctrl/⌘ + wheel or the wheel once zoomed, the + − buttons, double tap to reset.
+  const zoomCtl = useRef<{ by: (f: number) => void; reset: () => void }>({ by: () => {}, reset: () => {} });
+  const venusEl = useRef<HTMLSpanElement>(null);
+  const [zoomed, setZoomed] = useState(false);
+  const tz = useTranslations("Armillary");
 
   useEffect(() => {
     const el = host.current, cb = back.current, cf = front.current;
@@ -92,18 +97,32 @@ export function Armillary({ className, venusLon = 0, signBase = "/venus" }: { cl
     let ry = -35 * DEG, rx = 18 * DEG, v = 0.0022, raf = 0, visible = true, t0 = performance.now();
     let goal: number | null = null;
     let drag: { x: number; y: number; ry: number; rx: number; t: number } | null = null;
+    let zoom = 1, panX = 0, panY = 0;
+    const clampPan = () => { const m = W * 0.45 * Math.max(0, zoom - 0.6); panX = Math.max(-m, Math.min(m, panX)); panY = Math.max(-m, Math.min(m, panY)); };
+    const setZoom = (z: number, cx = W / 2, cy = W / 2) => {
+      const nz = Math.max(0.6, Math.min(3.5, z));
+      // Keep the point under the fingers / cursor where it is.
+      panX = cx - W / 2 - ((cx - W / 2 - panX) * nz) / zoom;
+      panY = cy - W / 2 - ((cy - W / 2 - panY) * nz) / zoom;
+      zoom = nz;
+      if (Math.abs(zoom - 1) < 0.03) { zoom = 1; panX = 0; panY = 0; }
+      clampPan();
+      setZoomed(zoom !== 1);
+    };
+    zoomCtl.current = { by: (f) => setZoom(zoom * f), reset: () => { zoom = 1; panX = 0; panY = 0; setZoomed(false); } };
     const project = (p: V3): [number, number, number, number] => {
       // rotate about Y, then about X
       const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
       const x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy;
       const y2 = p[1] * cx - z1 * sx, z2 = p[1] * sx + z1 * cx;
-      const R = W * 0.4, f = 3.2;
+      const R = W * 0.4 * zoom, f = 3.2;
       const k = f / (f - z2);
-      return [W / 2 + x1 * R * k, W / 2 - y2 * R * k, z2, k];
+      return [W / 2 + panX + x1 * R * k, W / 2 + panY - y2 * R * k, z2, k * Math.sqrt(zoom)];
     };
 
     const draw = (now: number) => {
       const t = (now - t0) / 1000;
+      if (venusEl.current) venusEl.current.style.transform = zoom === 1 ? "" : `translate(${panX.toFixed(1)}px,${panY.toFixed(1)}px) scale(${zoom.toFixed(3)})`;
       for (const [c, x] of [[cb, bx], [cf, fx]] as const) {
         x.setTransform(dpr, 0, 0, dpr, 0, 0);
         x.clearRect(0, 0, c.width, c.height);
@@ -217,13 +236,38 @@ export function Armillary({ className, venusLon = 0, signBase = "/venus" }: { cl
     io.observe(el);
 
     let moved = false;
+    const fingers = new Map<number, { x: number; y: number }>();
+    let pinch: { d: number; z: number; mx: number; my: number; px: number; py: number } | null = null;
+    let lastTap = 0;
+    const local = (x: number, y: number) => { const b = el.getBoundingClientRect(); return [x - b.left, y - b.top] as const; };
     const down = (e: PointerEvent) => {
+      if ((e.target as Element | null)?.closest?.("[data-nozoom]")) return;
+      fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (fingers.size === 2) {
+        const [a, b] = [...fingers.values()];
+        const [mx, my] = local((a!.x + b!.x) / 2, (a!.y + b!.y) / 2);
+        pinch = { d: Math.hypot(a!.x - b!.x, a!.y - b!.y) || 1, z: zoom, mx, my, px: panX, py: panY };
+        drag = null; moved = true;
+        return;
+      }
+      // Double tap / double click: back to the normal size.
+      if (performance.now() - lastTap < 300 && zoom !== 1) { zoomCtl.current.reset(); lastTap = 0; }
+      else lastTap = performance.now();
       drag = { x: e.clientX, y: e.clientY, ry, rx, t: performance.now() };
       moved = false;
       goal = null;
       el.setPointerCapture(e.pointerId);
     };
     const move = (e: PointerEvent) => {
+      if (fingers.has(e.pointerId)) fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pinch && fingers.size >= 2) {
+        const [a, b] = [...fingers.values()];
+        const [mx, my] = local((a!.x + b!.x) / 2, (a!.y + b!.y) / 2);
+        zoom = pinch.z; panX = pinch.px; panY = pinch.py;
+        setZoom(pinch.z * (Math.hypot(a!.x - b!.x, a!.y - b!.y) / pinch.d), pinch.mx, pinch.my);
+        panX += mx - pinch.mx; panY += my - pinch.my; clampPan();
+        return;
+      }
       if (!drag) return;
       const dx = e.clientX - drag.x;
       if (!moved && Math.hypot(dx, e.clientY - drag.y) < 8) return;
@@ -235,6 +279,8 @@ export function Armillary({ className, venusLon = 0, signBase = "/venus" }: { cl
     };
     // A tap (no drag) on a sign: the nearest token under the finger, the front ones first.
     const up = (e: PointerEvent) => {
+      fingers.delete(e.pointerId);
+      if (pinch) { if (fingers.size < 2) pinch = null; drag = null; return; }
       const wasTap = !!drag && !moved;
       drag = null;
       if (!wasTap) return;
@@ -264,7 +310,15 @@ export function Armillary({ className, venusLon = 0, signBase = "/venus" }: { cl
     el.addEventListener("pointerdown", down);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerup", up);
-    el.addEventListener("pointercancel", () => (drag = null));
+    el.addEventListener("pointercancel", (e) => { fingers.delete(e.pointerId); pinch = null; drag = null; });
+    // The wheel zooms with Ctrl/⌘ (or a trackpad pinch), or once already zoomed; otherwise the page scrolls as usual.
+    const wheel = (e: WheelEvent) => {
+      if (!(e.ctrlKey || e.metaKey || zoom !== 1)) return;
+      e.preventDefault();
+      const [cx, cy] = local(e.clientX, e.clientY);
+      setZoom(zoom * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), cx, cy);
+    };
+    el.addEventListener("wheel", wheel, { passive: false });
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
@@ -273,16 +327,17 @@ export function Armillary({ className, venusLon = 0, signBase = "/venus" }: { cl
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerup", up);
       el.removeEventListener("click", click);
+      el.removeEventListener("wheel", wheel);
     };
   }, [venusLon]);
 
   return (
-    <div ref={host} className={cn("relative aspect-square cursor-grab touch-none select-none active:cursor-grabbing", className)} aria-hidden>
+    <div ref={host} className={cn("relative aspect-square cursor-grab touch-none select-none overflow-hidden active:cursor-grabbing", className)}>
       {/* A soft violet glow behind the whole sphere. */}
       <span className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgba(150,52,120,.22),rgba(110,31,75,.08)_45%,transparent_70%)] blur-2xl" />
-      <canvas ref={back} className="absolute inset-0 z-0 h-full w-full" />
+      <canvas ref={back} aria-hidden className="absolute inset-0 z-0 h-full w-full" />
       {/* Venus at the heart: a lit sphere in violet and bordeaux, breathing light, with her sign. */}
-      <span className="absolute top-1/2 left-1/2 z-[2] h-[30%] w-[30%] -translate-x-1/2 -translate-y-1/2">
+      <span ref={venusEl} aria-hidden className="absolute top-1/2 left-1/2 z-[2] h-[30%] w-[30%] -translate-x-1/2 -translate-y-1/2">
         <span className="absolute -inset-[45%] animate-[hov-venus-halo_5s_ease-in-out_infinite] rounded-full bg-[radial-gradient(circle,rgba(214,110,180,.45),rgba(122,30,72,.22)_42%,transparent_68%)]" />
         <span className="absolute -inset-[14%] animate-[hov-venus-ring_9s_linear_infinite] rounded-full border border-[#E7B6D9]/30 [border-top-color:rgba(255,226,170,.8)]" />
         <span className="absolute inset-0 overflow-hidden rounded-full bg-[radial-gradient(circle_at_32%_28%,#FCE3F2_0%,#E39BCB_14%,#B04A8E_36%,#7A1E4E_62%,#3A0A22_84%,#1A0410_100%)] shadow-[inset_-14px_-18px_30px_rgba(20,2,12,.75),inset_6px_8px_18px_rgba(255,220,240,.35),0_0_40px_rgba(196,80,150,.65),0_0_90px_rgba(122,30,72,.55)]">
@@ -332,6 +387,13 @@ export function Armillary({ className, venusLon = 0, signBase = "/venus" }: { cl
           />,
           document.body,
         )}
+      {/* Zoom: buttons, and a hint that fingers and wheel work too. */}
+      <div data-nozoom className="absolute right-2 bottom-2 z-[6] flex flex-col items-center gap-1.5">
+        <button type="button" aria-label={tz("zoomIn")} title={tz("zoomIn")} onClick={() => zoomCtl.current.by(1.3)} className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 bg-[#0C0B0D]/80 text-lg leading-none text-gold backdrop-blur transition hover:border-gold">+</button>
+        <button type="button" aria-label={tz("zoomOut")} title={tz("zoomOut")} onClick={() => zoomCtl.current.by(1 / 1.3)} className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 bg-[#0C0B0D]/80 text-lg leading-none text-gold backdrop-blur transition hover:border-gold">−</button>
+        {zoomed && <button type="button" aria-label={tz("zoomReset")} title={tz("zoomReset")} onClick={() => zoomCtl.current.reset()} className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 bg-[#0C0B0D]/80 text-gold backdrop-blur transition hover:border-gold"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><circle cx="12" cy="12" r="7" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" /></svg></button>}
+      </div>
+      <p data-nozoom className="pointer-events-none absolute bottom-2 left-2 z-[6] max-w-[60%] rounded-full bg-[#0C0B0D]/70 px-3 py-1 text-[10px] leading-snug tracking-[0.08em] text-gold/90 backdrop-blur">{tz("zoomHint")}</p>
     </div>
   );
 }

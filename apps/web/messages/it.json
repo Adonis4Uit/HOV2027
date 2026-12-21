@@ -3461,7 +3461,11 @@
     "here": "Venere è qui ora",
     "venusIn": "Venere in {sign}",
     "chapter": "Apri il capitolo",
-    "pieces": "Capi per questa Venere"
+    "pieces": "Capi per questa Venere",
+    "zoomIn": "Ingrandisci",
+    "zoomOut": "Rimpicciolisci",
+    "zoomReset": "Torna alla grandezza normale",
+    "zoomHint": "Trascina per ruotare · due dita o Ctrl + rotella per ingrandire"
   },
   "HovApp": {
     "metaTitle": "HOV · L'app di Venere",
@@ -5902,7 +5906,14 @@
       "sun": "Sole",
       "moon": "Luna",
       "asc": "Ascendente",
-      "palette": "I colori di Venere"
+      "palette": "I colori di Venere",
+      "chooseTitle": "Quale passaporto stampare?",
+      "openTitle": "Quale passaporto aprire?",
+      "full": "Avanzato",
+      "simple": "Semplice",
+      "default": "predefinito",
+      "fullD": "Nero, con lo sfondo dell'elemento, gradi, decani e righe MRZ.",
+      "simpleD": "Una pagina A4 bianca: dati di nascita, Venere, Sole, Luna, ascendente, colori e archetipo."
     },
     "video": {
       "button": "Video di auguri",
