@@ -22,6 +22,14 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "passport-full", date: "2026-12-21", area: "account", page: "/account/passports", admin: "/admin/hovapp",
+    title: l("Paszport do druku: pełny (czarny)", "Printable passport: full (black)", "Passaporto da stampare: completo (nero)"),
+    what: l("Czarny paszport na jednej stronie A4: tło żywiołu, stopnie, dekany, miejsce, linie MRZ, cztery pozycje, archetyp i paleta. Prosty (biały) zostaje jako druga opcja.", "The black passport on one A4 page: the element's background, degrees, decans, place, MRZ lines, the four placements, archetype and palette. The simple (white) one stays as the other choice.", "Il passaporto nero su un foglio A4: sfondo dell'elemento, gradi, decani, luogo, righe MRZ, le quattro posizioni, archetipo e palette. Quello semplice (bianco) resta come seconda scelta."),
+    where: l("Konto › Paszporty › „Drukuj”, oraz kalkulator Wenus pod paszportem. Wybór: Admin › HOV APP › Funkcje › „Paszport do druku: pełny”.", "Account › Passports › «Print», and the Venus calculator under the passport. Choice: Admin › HOV APP › Features › «Printable passport: full».", "Account › Passaporti › «Stampa», e il calcolatore di Venere sotto il passaporto. Scelta: Admin › HOV APP › Funzioni › «Passaporto da stampare: completo».") },
+  { id: "matrix-3d-v2", date: "2026-12-21", area: "oracle", page: "/matrix",
+    title: l("Matryca 3D: prawdziwa głębia i zoom", "Matrix 3D: real depth and zoom", "Matrice 3D: profondità vera e zoom"),
+    what: l("Środek zawsze na środku, prawdziwa głębia przy obracaniu, zoom dwoma palcami i kółkiem myszy.", "The centre always in the middle, real depth when turning, zoom with two fingers and the mouse wheel.", "Il centro sempre al centro, profondità vera quando giri, zoom con due dita e con la rotella."),
+    where: l("Matryca › Matrix Pro › pełny ekran.", "Matrix › Matrix Pro › full screen.", "Matrice › Matrix Pro › schermo intero.") },
   { id: "gift", date: "2026-12-21", area: "shop", page: "/gift/…", admin: "/admin/discounts",
     title: l("Bon podarunkowy", "Gift voucher", "Buono regalo"),
     what: l("Jednorazowy kod o stałej kwocie z własną kartką w motywie znaku (od kogo, dla kogo, wiadomość). Do druku lub wysłania.", "A single-use code of a fixed amount with its own card in the theme of a sign (from, to, message). To print or send.", "Codice monouso di importo fisso con la sua cartolina nel tema di un segno (da chi, per chi, messaggio). Da stampare o mandare."),

@@ -15,6 +15,7 @@ import { CityField, type CityOption } from "./CityField";
 import { useBirth } from "@/components/auth/useBirth";
 import { ForWhomBar, KeepPassport, useForWhom } from "@/components/auth/ForWhom";
 import { PassportCard } from "./PassportCard";
+import { PrintPassport } from "@/components/account/PassportExtras";
 import { CosmicBackdrop } from "@/components/ui/CosmicBackdrop";
 import { Orbits } from "@/components/ui/Orbits";
 import { PassportImage } from "./PassportImage";
@@ -370,6 +371,29 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
                       file: `venus-passport-${venus}`,
                       label: t("result.png"),
                       done: t("result.pngDone"),
+                    }}
+                  />
+                  <PrintPassport
+                    className="min-h-12 rounded-none border-[#EDE6DA]/40 px-5 text-[11px] tracking-[0.2em] hover:border-[#C9A46A] hover:text-[#C9A46A] sm:tracking-[0.28em]"
+                    card={{ id: "calc", name: result.name || t("result.anonymous"), relation: "me", date: result.date, time: result.time || null, cityId: result.city?.id ?? null, venus, sun: chart.sun.sign, moon: chart.moon.sign, asc: chart.ascendant?.sign ?? null }}
+                    signs={signs}
+                    signsIn={signsIn}
+                    archetype={tStyle(`${venus}.archetype`)}
+                    essence={tStyle(`${venus}.essence`)}
+                    full={{
+                      place: result.city ? `${result.city.name}, ${result.city.country}` : null,
+                      element: elements[chart.dominantElement]!,
+                      elementKey: chart.dominantElement,
+                      venus: { sign: chart.venus.sign, deg: formatDegree(chart.venus.degree), decan: Math.min(3, Math.floor(chart.venus.degree / 10) + 1) },
+                      sun: { sign: chart.sun.sign, deg: formatDegree(chart.sun.degree), decan: Math.min(3, Math.floor(chart.sun.degree / 10) + 1) },
+                      moon: { sign: chart.moon.sign, deg: formatDegree(chart.moon.degree), decan: Math.min(3, Math.floor(chart.moon.degree / 10) + 1) },
+                      asc: chart.ascendant ? { sign: chart.ascendant.sign, deg: formatDegree(chart.ascendant.degree), decan: Math.min(3, Math.floor(chart.ascendant.degree / 10) + 1) } : null,
+                      labels: {
+                        passportTitle: t("result.passportTitle"), holder: t("result.holder"), born: t("result.born"), place: t("result.place"), issued: t("result.issued"),
+                        venus: t("result.venus"), sun: t("result.sun"), moon: t("result.moon"), asc: t("result.ascendant"), element: t("result.element"), timeUnknown: t("result.timeUnknown"),
+                        venusIn: t.raw("result.venusIn") as string, decan: t.raw("result.decan") as string, venusRole: t("result.venusRole"), sunRole: t("result.sunRole"), moonRole: t("result.moonRole"), ascRole: t("result.ascRole"),
+                        archetype: t("result.archetype"), palette: t("result.palette"),
+                      },
                     }}
                   />
                   <button
