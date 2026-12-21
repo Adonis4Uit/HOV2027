@@ -1669,7 +1669,14 @@
       "open": "Explore in 3D",
       "close": "Close",
       "hint": "Drag to turn · scroll or pinch to zoom · hover a planet",
-      "speed": "Time"
+      "speed": "Time",
+      "nowTitle": "The sky right now",
+      "venus": "Venus is in {sign} now.",
+      "retro": "Retrograde now: {list}.",
+      "noRetro": "No planet is retrograde right now.",
+      "next": "Next change: {planet} enters {sign} on {date}.",
+      "how": "Tap the system to open it full screen: turn it with a finger, zoom with two.",
+      "all": "All the planets"
     },
     "wheelHint": "Hover a sign",
     "meLogin": "Sign in",

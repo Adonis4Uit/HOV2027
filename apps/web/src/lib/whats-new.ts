@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 export const NEWS: NewsItem[] = [
+  { id: "planets-3d-tile", date: "2026-12-21", area: "astro", page: "/astrology#planets",
+    title: l("Kafelek 3D planet: niebo w tej chwili", "The 3D planets tile: the sky right now", "Riquadro 3D dei pianeti: il cielo adesso"),
+    what: l("Obok układu słonecznego 3D (Astrologia, siatka planet): gdzie jest Wenus, które planety są retrogradacyjne, następna zmiana znaku i link do wszystkich planet. Bez pustego czarnego miejsca.", "Next to the 3D solar system (Astrology, planets grid): where Venus is, which planets are retrograde, the next change of sign and a link to all the planets. No empty black space.", "Accanto al sistema solare 3D (Astrologia, griglia dei pianeti): dove è Venere, quali pianeti sono retrogradi, il prossimo cambio di segno e il link a tutti i pianeti. Niente spazio nero vuoto."),
+    where: l("Astrologia › Planety teraz › ostatni kafelek.", "Astrology › Planets now › last tile.", "Astrologia › Pianeti adesso › ultimo riquadro.") },
   { id: "extra-pic-veil", date: "2026-12-21", area: "site", page: "/extra", admin: "/admin/extras?tab=settings",
     title: l("Extra ze zdjęciami: tekst zawsze czytelny", "Extra with pictures: the text always reads", "Extra con immagini: il testo si legge sempre"),
     what: l("Zdjęcie kafelka zaczyna się dalej w prawo, a za tekstem jest delikatna zasłona w kolorze kafelka. Oba ustawienia (gdzie zaczyna się zdjęcie, zasłona wł./wył.) z «Domyślne».", "The tile picture starts further right and a soft veil in the tile colour sits behind the text. Both settings (where the picture starts, veil on/off) with «Default».", "L'immagine della scheda parte più a destra e dietro al testo c'è un velo leggero del colore della scheda. Entrambe le impostazioni (da dove parte l'immagine, velo sì/no) con «Predefinito»."),

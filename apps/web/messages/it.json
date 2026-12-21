@@ -1669,7 +1669,14 @@
       "open": "Esplora in 3D",
       "close": "Chiudi",
       "hint": "Trascina per ruotare · rotella o pinch per lo zoom · passa su un pianeta",
-      "speed": "Tempo"
+      "speed": "Tempo",
+      "nowTitle": "Il cielo in questo momento",
+      "venus": "Venere ora è in {sign}.",
+      "retro": "Retrogradi adesso: {list}.",
+      "noRetro": "Nessun pianeta è retrogrado adesso.",
+      "next": "Prossimo cambio: {planet} entra in {sign} il {date}.",
+      "how": "Tocca il sistema per aprirlo a tutto schermo: giralo con un dito, ingrandisci con due.",
+      "all": "Tutti i pianeti"
     },
     "wheelHint": "Passa su un segno",
     "meLogin": "Accedi",

@@ -2299,3 +2299,7 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   (30–75, default 50: picture starts at picStart−14 %, text max picStart % + 1rem) and `extras.picVeil` (default on: veil in
   the tile colour behind the text) in `lib/extras.ts`, `(site)/extra/page.tsx`, Admin › Extras › Settings (with Default).
   Other picture tiles (salon, salon/[slug], about FlipValues) already had a from-bg veil.
+- 15:35 R30 checked: the other 3D views (SkyStage, MatrixStage, Orbits FullSky) are full-screen dialogs, `touch-none` is right
+  there; only Armillary was inline (done in session 36). R29 done: Astrology page, planets grid, last tile now spans 2 columns
+  (sm/lg) with Orbits + «the sky right now» (Venus sign, retrogrades, next ingress, how to use, link to all planets);
+  keys `Astrology.sky3d.{nowTitle,venus,retro,noRetro,next,how,all}` in pl/en/it.

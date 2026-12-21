@@ -1669,7 +1669,14 @@
       "open": "Odkryj w 3D",
       "close": "Zamknij",
       "hint": "Przeciągnij, aby obrócić · kółko lub szczypnięcie, aby przybliżyć · najedź na planetę",
-      "speed": "Czas"
+      "speed": "Czas",
+      "nowTitle": "Niebo w tej chwili",
+      "venus": "Wenus jest teraz w znaku {sign}.",
+      "retro": "Retrogradacja teraz: {list}.",
+      "noRetro": "Żadna planeta nie jest teraz retrogradacyjna.",
+      "next": "Następna zmiana: {planet} wchodzi w {sign}, {date}.",
+      "how": "Dotknij układu, aby otworzyć go na pełnym ekranie: obracaj palcem, przybliżaj dwoma palcami.",
+      "all": "Wszystkie planety"
     },
     "wheelHint": "Najedź na znak",
     "meLogin": "Zaloguj się",

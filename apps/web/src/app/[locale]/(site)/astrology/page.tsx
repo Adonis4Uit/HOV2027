@@ -182,8 +182,29 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
                 <Link href={`/astrology/planets/${p.body.toLowerCase()}`} className="mt-4 inline-flex min-h-9 items-center gap-1 text-[10px] tracking-[0.22em] uppercase underline-offset-4 hover:text-gold hover:underline">{tpl("open")} →</Link>
               </li>
             ))}
-            <li className="bg-[#0C0B0D] p-6 text-[#EDE6DA]">
-              <Orbits className="opacity-90" aspect="aspect-square" interactive names={bodyNames} labels={{ open: t("sky3d.open"), close: t("sky3d.close"), hint: t("sky3d.hint"), speed: t("sky3d.speed") }} />
+            <li className="flex flex-col bg-[#0C0B0D] p-6 text-[#EDE6DA] sm:col-span-2 lg:col-span-2">
+              <div className="grid flex-1 items-center gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+                <Orbits className="opacity-90" aspect="aspect-square" interactive names={bodyNames} labels={{ open: t("sky3d.open"), close: t("sky3d.close"), hint: t("sky3d.hint"), speed: t("sky3d.speed") }} />
+                {/* Under / beside the 3D sky: what the sky is doing now, so the tile is never an empty black box. */}
+                <div className="space-y-4 text-sm leading-relaxed">
+                  <p className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase">{t("sky3d.nowTitle")}</p>
+                  {(() => {
+                    const retro = sky.planets.filter((p) => p.retro).map((p) => t(`bodies.${p.body}`));
+                    const venus = sky.planets.find((p) => p.body === "Venus");
+                    const next = [...nextSigns].sort((a, b) => a.date.localeCompare(b.date))[0];
+                    const day = (iso: string) => new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "long" });
+                    return (
+                      <>
+                        {venus && <p className="font-display text-xl leading-snug">{t("sky3d.venus", { sign: signs[venus.sign] })}</p>}
+                        <p className="text-[#EDE6DA]/75">{retro.length ? t("sky3d.retro", { list: retro.join(", ") }) : t("sky3d.noRetro")}</p>
+                        {next && <p className="text-[#EDE6DA]/75">{t("sky3d.next", { planet: t(`bodies.${next.body}`), sign: signs[next.sign], date: day(next.date) })}</p>}
+                        <p className="text-[#EDE6DA]/55">{t("sky3d.how")}</p>
+                      </>
+                    );
+                  })()}
+                  <Link href="/astrology/planets" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#C6A15B]/50 px-5 text-[10px] tracking-[0.22em] uppercase hover:bg-[#C6A15B] hover:text-[#0C0B0D]">{t("sky3d.all")} →</Link>
+                </div>
+              </div>
             </li>
           </ol>
         </div>
