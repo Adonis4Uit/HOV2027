@@ -922,7 +922,8 @@
       "certificates": "Certyfikaty",
       "club": "Klub żywiołów",
       "passports": "Paszporty Wenus",
-      "reports": "Raporty"
+      "reports": "Raporty",
+      "documents": "Moje dokumenty"
     },
     "planets": {
       "sun": "Słońce",
@@ -8680,5 +8681,17 @@
         "style": "Nylon, «ugly chic» i intelektualna przekora: piękno tam, gdzie się go nie spodziewasz."
       }
     }
+  },
+  "Documents": {
+    "kicker": "Archiwum",
+    "title": "Moje dokumenty",
+    "lead": "Raporty, odczyty i zamówienia (z PDF) w jednym miejscu. Szukaj po nazwie, numerze lub dacie.",
+    "search": "Szukaj…",
+    "all": "Wszystko",
+    "report": "Raport",
+    "reading": "Odczyt",
+    "order": "Zamówienie",
+    "none": "Brak dokumentów.",
+    "open": "Otwórz"
   }
 }

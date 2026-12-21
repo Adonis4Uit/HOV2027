@@ -922,7 +922,8 @@
       "certificates": "Certificati",
       "club": "Club degli elementi",
       "passports": "Passaporti di Venere",
-      "reports": "Report"
+      "reports": "Report",
+      "documents": "I miei documenti"
     },
     "planets": {
       "sun": "Sole",
@@ -8680,5 +8681,17 @@
         "style": "Nylon, «ugly chic» e ironia intellettuale: la bellezza dove non te l’aspetti."
       }
     }
+  },
+  "Documents": {
+    "kicker": "Archivio",
+    "title": "I miei documenti",
+    "lead": "Report, letture e ordini (con il PDF) in un posto solo. Cerca per nome, numero o data.",
+    "search": "Cerca…",
+    "all": "Tutto",
+    "report": "Report",
+    "reading": "Lettura",
+    "order": "Ordine",
+    "none": "Nessun documento.",
+    "open": "Apri"
   }
 }

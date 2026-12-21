@@ -922,7 +922,8 @@
       "certificates": "Certificates",
       "club": "Element club",
       "passports": "Venus Passports",
-      "reports": "Reports"
+      "reports": "Reports",
+      "documents": "My documents"
     },
     "planets": {
       "sun": "Sun",
@@ -8680,5 +8681,17 @@
         "style": "Nylon, «ugly chic» and intellectual mischief: beauty where you do not expect it."
       }
     }
+  },
+  "Documents": {
+    "kicker": "Archive",
+    "title": "My documents",
+    "lead": "Reports, readings and orders (with their PDF) in one place. Search by name, number or date.",
+    "search": "Search…",
+    "all": "All",
+    "report": "Report",
+    "reading": "Reading",
+    "order": "Order",
+    "none": "No documents.",
+    "open": "Open"
   }
 }

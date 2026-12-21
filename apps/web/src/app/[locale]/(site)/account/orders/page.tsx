@@ -69,7 +69,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
     </details>
     <ul className="space-y-6">
       {orders.map((o) => (
-        <li key={o.id} className="border border-hairline">
+        <li key={o.id} id={`o-${o.number}`} className="scroll-mt-28 border border-hairline">
           <header className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline bg-ink/[0.02] px-6 py-4">
             <div className="flex items-center gap-4">
               <p className="font-mono text-sm">#{o.number}</p>
