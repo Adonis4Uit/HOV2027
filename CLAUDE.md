@@ -43,3 +43,10 @@ done and what comes next) before touching anything.
     `docs/it/LISTA-LAVORI.md` (everything still to do, paused, owner to-dos, done today), `docs/it/IDEE.md` (ideas to
     approve / approved / done — new proposals go in «Da approvare») and `docs/it/RIPRESA.md` (the paste-ready message
     for the next account). Send these files to the owner with the final summary.
+16. **Hand-over message at every session end (owner's request 21/12).** The owner works with several Claude accounts.
+    At the end of EVERY session (and whenever he says he is moving to another account): update all the docs above,
+    add the session's novelties to `apps/web/src/lib/whats-new.ts` (Admin › What's new), rewrite
+    `docs/it/RIPRESA.md` as a complete paste-ready message (who he is, where everything is, what to read first, how to
+    work, where we are, what to do next in order, his own to-dos, the end-of-session rule), push, then send him the
+    living lists and RIPRESA.md and write, in Italian, the summary plus the full message for the next account.
+    Every message to the owner, also the short ones between steps, is in Italian.

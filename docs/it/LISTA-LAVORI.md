@@ -1,7 +1,7 @@
 # House of Venus — lista dei lavori
 
 > Aggiornata alla fine di ogni sessione (regola 15 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
-> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 21/12/2026 mattina (sessione 35).
+> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 21/12/2026 ore 12:30 (sessione 35, fine). Il sito online è al commit 4215c4e.
 
 
 ### Fermi per tua scelta (riprendo solo se me lo chiedi)
@@ -35,6 +35,8 @@
 24. Azioni dell'admin oltre al Save: dopo una nuova pubblicazione possono ancora dare «Opening the page again». Serve una chiave fissa nelle variabili di Hostinger.
 
 ## Fatti oggi (21/12, sessione 35)
+- Admin › Novità ora elenca **tutte** le novità dal 19/12 (71 voci, con gli interruttori delle Funzioni).
+- Nuova regola fissa (CLAUDE.md 16): a fine sessione il messaggio completo per il prossimo account in docs/it/RIPRESA.md.
 - **Admin › Novità**: tutte le cose nuove con dove si trovano, link alla pagina e all'impostazione, interruttore.
 - **Capsula del segno** installata nella cassa (spenta finché non la accendi) e **buono regalo** con cartolina `/gift/<codice>`.
 - Colori da una foto con due pulsanti; scheda Account › La mia taglia; niente più lampeggio nella pagina Letture.

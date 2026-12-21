@@ -2017,3 +2017,7 @@ Owner's notes of 21/12 (all from his phone screenshots). Replies to the owner on
 
 - 10:24 owner: What's new now lists every novelty since 19/12 (sessions 25–34), 71 items; toggle kind `feature`
   (Features switches: aiHelper, heroBack, menuGroups, venusSignGrid, legalBanner, scrollPeek).
+- 12:21 owner moves to another account: rule 16 added to CLAUDE.md (hand-over message every session end);
+  `docs/it/RIPRESA.md` rewritten as the complete paste-ready message. Live site = commit 4215c4e, nothing pending in code.
+  Next in order: (a) small pictures in report text inside the HOV APP (ask first), (b) idea 23 birthday capsule and
+  idea 21 style-icon biographies, (c) owner's notes on ideas 31–120 + proposals A/B/C of 21/12, (d) HOV APP standalone.
