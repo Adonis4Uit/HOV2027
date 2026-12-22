@@ -6552,6 +6552,14 @@
         "sky": {
           "t": "Niebo na żywo",
           "s": "Zegar, planetarium i Twoje planety"
+        },
+        "sos": {
+          "t": "Karta SOS",
+          "s": "Nie wiem, co założyć: trzy ruchy"
+        },
+        "plan": {
+          "t": "Trzydzieści dni",
+          "s": "Mały gest stylu dziennie"
         }
       }
     },
@@ -10158,5 +10166,317 @@
     "pair": "Para",
     "energies": "22 energie",
     "lines": "Linie"
+  },
+  "Plan30": {
+    "kicker": "Plan stylu",
+    "title": "Trzydzieści dni Wenus",
+    "lead": "Mały gest dziennie, z tym, co masz już w szafie. Dzień opuszczony? Plan czeka.",
+    "day": "Dzień {n}",
+    "of": "{n} z 30",
+    "done": "Zrobione",
+    "undo": "Cofnij",
+    "tomorrow": "Na dziś wystarczy. Dzień {n} otworzy się jutro.",
+    "next": "Zacznij go już teraz",
+    "yours": "Dla Twojej Wenus · {sign}",
+    "noBirth": "Dodaj datę urodzenia: plan pokaże kolory i tkaniny Twojej Wenus.",
+    "addBirth": "Dodaj datę",
+    "all": "Wszystkie dni",
+    "locked": "Jeszcze zamknięty",
+    "w1": "Patrzeć",
+    "w2": "Kolor i tkanina",
+    "w3": "Linia i gest",
+    "w4": "Podpis",
+    "guest": "Postęp zostaje na tym telefonie. Zaloguj się, aby mieć go wszędzie.",
+    "signIn": "Zaloguj się",
+    "endTitle": "Trzydzieści dni, jedna szafa",
+    "endText": "Plan ukończony. Trzy słowa z dnia 7 są teraz Twoim podpisem.",
+    "again": "Zacznij od nowa",
+    "againSure": "Dotknij jeszcze raz, aby wyczyścić",
+    "off": "Plan jest teraz wyłączony.",
+    "palette": "Kolory",
+    "fabrics": "Tkaniny",
+    "signature": "Rzecz z podpisem",
+    "days": {
+      "1": {
+        "t": "Otwórz szafę",
+        "d": "Patrz na nią trzy minuty, niczego nie dotykając. Co pierwsze rzuca się w oczy?"
+      },
+      "2": {
+        "t": "Pięć ulubionych",
+        "d": "Wyjmij pięć rzeczy, które nosisz najchętniej, i powieś je obok siebie."
+      },
+      "3": {
+        "t": "Pudełko «może»",
+        "d": "Włóż do pudełka trzy rzeczy nienoszone od roku. Zamknij je: decyzja dnia 30."
+      },
+      "4": {
+        "t": "Jeden wieszak, jedna rzecz",
+        "d": "Bez dwóch rzeczy na jednym wieszaku: czego nie widać, tego się nie nosi."
+      },
+      "5": {
+        "t": "Mała naprawa",
+        "d": "Guzik, rąbek, plama: napraw dziś tylko jedną rzecz."
+      },
+      "6": {
+        "t": "Zdjęcie dnia",
+        "d": "Zrób zdjęcie dzisiejszego stroju przy oknie. Tylko dla siebie."
+      },
+      "7": {
+        "t": "Trzy słowa",
+        "d": "Wybierz trzy słowa o tym, jak chcesz się czuć w ubraniu. Zapisz je na drzwiach szafy."
+      },
+      "8": {
+        "t": "Kolor Twojej Wenus",
+        "d": "Załóż dziś jeden kolor swojej palety, choćby skarpetki."
+      },
+      "9": {
+        "t": "Blisko twarzy",
+        "d": "Przymierz do twarzy trzy kolory przed lustrem. Zostaw ten, który daje oczom odpocząć."
+      },
+      "10": {
+        "t": "Ton w ton",
+        "d": "Jeden kolor od stóp do głów, w dwóch, trzech odcieniach."
+      },
+      "11": {
+        "t": "Z zamkniętymi oczami",
+        "d": "Wybierz rzecz tylko dotykiem. Reszta należy do tkaniny."
+      },
+      "12": {
+        "t": "Mat i połysk",
+        "d": "Połącz dwie różne powierzchnie: wełnę i satynę, bawełnę i skórę."
+      },
+      "13": {
+        "t": "Kolor, którego unikasz",
+        "d": "Załóż go w małym miejscu: kolczyk, wstążka, podszewka."
+      },
+      "14": {
+        "t": "Biel obok czerni",
+        "d": "Dziś sam kontrast: dwa wyraźne kolory i nic więcej."
+      },
+      "15": {
+        "t": "Jedna linia",
+        "d": "Wybierz, co podkreślić: ramiona, talię albo biodra. Jedna linia, wyraźna."
+      },
+      "16": {
+        "t": "Luźno i blisko ciała",
+        "d": "Jedna rzecz luźna, jedna dopasowana. Potem zamień."
+      },
+      "17": {
+        "t": "Rękawy",
+        "d": "Podwiń, podciągnij albo zostaw długie: trzy sposoby na tę samą koszulę."
+      },
+      "18": {
+        "t": "Pasek gdzie indziej",
+        "d": "Załóż go na płaszcz, sweter albo sukienkę, nie tam, gdzie zwykle."
+      },
+      "19": {
+        "t": "Najpierw buty",
+        "d": "Zacznij od butów i zbuduj strój w górę."
+      },
+      "20": {
+        "t": "Jedna warstwa więcej",
+        "d": "Dodaj kamizelkę, rozpiętą koszulę, szal. Potem zdejmij to, co ciąży."
+      },
+      "21": {
+        "t": "Gest",
+        "d": "Przejdź się, usiądź, unieś ręce: dzisiejszy strój ma pozwolić na wszystko."
+      },
+      "22": {
+        "t": "Biżuteria na co dzień",
+        "d": "Wybierz jeden drobiazg do noszenia codziennie. Tak zaczyna się podpis."
+      },
+      "23": {
+        "t": "Ubierz się z Księżycem",
+        "d": "Otwórz Rytuały i sprawdź fazę Księżyca: wybierz rzecz, która do niej pasuje."
+      },
+      "24": {
+        "t": "Zapach",
+        "d": "Użyj go przed ubraniem i pozwól mu wybrać nastrój stroju."
+      },
+      "25": {
+        "t": "Rzecz z historią",
+        "d": "Załóż coś, co należało do kogoś innego. Zapytaj, jeśli możesz, skąd pochodzi."
+      },
+      "26": {
+        "t": "Karta decyduje",
+        "d": "Odwróć kartę dnia i ubierz się w jej kolory."
+      },
+      "27": {
+        "t": "Mundur",
+        "d": "Znajdź formułę, która zawsze działa: trzy rzeczy, które założysz bez zastanowienia."
+      },
+      "28": {
+        "t": "Rzecz z podpisem",
+        "d": "Każda Wenus ma swoją. Poszukaj w szafie tej najbliższej."
+      },
+      "29": {
+        "t": "Dla kogoś innego",
+        "d": "Pożycz, podaruj albo poleć rzecz komuś, komu będzie lepiej służyć."
+      },
+      "30": {
+        "t": "Otwórz pudełko",
+        "d": "Czegoś brakowało? Wraca do szafy. Reszta jest gotowa na nowe życie."
+      }
+    }
+  },
+  "Sos": {
+    "kicker": "Karta SOS",
+    "title": "Nie wiem, co założyć",
+    "lead": "Powiedz, co się dzieje, i odwróć kartę: trzy ruchy i można wychodzić.",
+    "pick": "Co się dzieje?",
+    "turn": "Odwróć",
+    "another": "Inna karta",
+    "colour": "Dziś trzymaj się tego koloru",
+    "colourAny": "Zaczep się o jeden kolor, który lubisz",
+    "plan": "Trzydzieści dni Wenus",
+    "planText": "Mały gest dziennie, żeby rzadziej wracać tutaj.",
+    "off": "Karta SOS jest teraz wyłączona.",
+    "cases": {
+      "nothing": {
+        "name": "Nic mi nie pasuje",
+        "c": {
+          "1": {
+            "t": "Wróć do ulubionej",
+            "s": {
+              "1": "Załóż rzecz, którą nosisz najczęściej.",
+              "2": "Zmień tylko buty.",
+              "3": "Odejdź od lustra na dziesięć minut."
+            }
+          },
+          "2": {
+            "t": "Jeden kolor",
+            "s": {
+              "1": "Góra i dół w tym samym kolorze.",
+              "2": "Jedna rzecz z innej tkaniny.",
+              "3": "Nic więcej: linia zrobi resztę."
+            }
+          },
+          "3": {
+            "t": "Odejmij",
+            "s": {
+              "1": "Zdejmij ostatnią rzecz, jaka doszła.",
+              "2": "Podwiń rękawy.",
+              "3": "Zostaw jeden mocny szczegół."
+            }
+          }
+        }
+      },
+      "rush": {
+        "name": "Mam pięć minut",
+        "c": {
+          "1": {
+            "t": "Mundur",
+            "s": {
+              "1": "Ciemne spodnie, jasna koszula.",
+              "2": "Wsuń przód koszuli.",
+              "3": "Płaszcz i jeden pierścionek."
+            }
+          },
+          "2": {
+            "t": "Jeden ruch",
+            "s": {
+              "1": "Sukienka albo kombinezon: jedna rzecz i gotowe.",
+              "2": "Buty, które stoją przy drzwiach.",
+              "3": "Szal w kolorze Twojej palety."
+            }
+          },
+          "3": {
+            "t": "Wczoraj, ale inaczej",
+            "s": {
+              "1": "Weź dół z wczoraj.",
+              "2": "Zmień tylko górę.",
+              "3": "Pasek tam, gdzie go zwykle nie ma."
+            }
+          }
+        }
+      },
+      "important": {
+        "name": "Ważne spotkanie",
+        "c": {
+          "1": {
+            "t": "Znane rzeczy",
+            "s": {
+              "1": "Nic nowego: tylko to, w czym już się poruszasz swobodnie.",
+              "2": "Wyraźna linia ramion.",
+              "3": "Kolor blisko twarzy."
+            }
+          },
+          "2": {
+            "t": "Usiądź na próbę",
+            "s": {
+              "1": "Usiądź i wstań w tym stroju.",
+              "2": "Jeśli coś trzeba poprawiać, zmień to.",
+              "3": "Buty wyczyszczone: widać je pierwsze."
+            }
+          },
+          "3": {
+            "t": "Dwa plus jeden",
+            "s": {
+              "1": "Dwa spokojne kolory.",
+              "2": "Jedna rzecz, o którą ktoś zapyta.",
+              "3": "Telefon wyciszony, plecy proste."
+            }
+          }
+        }
+      },
+      "weather": {
+        "name": "Pogoda szaleje",
+        "c": {
+          "1": {
+            "t": "Cebula",
+            "s": {
+              "1": "Cienka warstwa przy ciele.",
+              "2": "Coś, co łatwo zdjąć.",
+              "3": "Płaszcz, który wszystko zbiera."
+            }
+          },
+          "2": {
+            "t": "Zacznij od butów",
+            "s": {
+              "1": "Buty, które wytrzymają deszcz.",
+              "2": "Spodnie, które nie dotykają ziemi.",
+              "3": "Mocny kolor na górze."
+            }
+          },
+          "3": {
+            "t": "Ciepło w jednym miejscu",
+            "s": {
+              "1": "Szal albo golf: ciepła szyja.",
+              "2": "Reszta może zostać lekka.",
+              "3": "Rękawiczki w kieszeni."
+            }
+          }
+        }
+      },
+      "low": {
+        "name": "Ciężki dzień",
+        "c": {
+          "1": {
+            "t": "Miękko",
+            "s": {
+              "1": "Najmilsza tkanina, jaką masz.",
+              "2": "Nic, co uciska.",
+              "3": "Szklanka wody, potem buty."
+            }
+          },
+          "2": {
+            "t": "Mała rzecz",
+            "s": {
+              "1": "Zmień tylko jedną rzecz: koszulkę, skarpetki.",
+              "2": "Otwórz okno na chwilę.",
+              "3": "Dziś to wystarczy."
+            }
+          },
+          "3": {
+            "t": "Płaszcz jak dom",
+            "s": {
+              "1": "Duży płaszcz albo sweter.",
+              "2": "Prezent od kogoś bliskiego.",
+              "3": "Napisz do tej osoby."
+            }
+          }
+        }
+      }
+    }
   }
 }

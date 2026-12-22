@@ -11,7 +11,7 @@ import { Link } from "@/i18n/navigation";
 import { useLiveSky } from "@/lib/offline/live";
 import { personalCycles } from "@/lib/numerology";
 import { COLOURS } from "@/lib/style";
-import { useUiMedia } from "@/components/ui/SiteUi";
+import { useFeature, useUiMedia } from "@/components/ui/SiteUi";
 import { useAppConfig } from "./AppConfig";
 import { BirthSetup } from "./BirthSetup";
 import { DailyCard } from "./DailyCard";
@@ -169,6 +169,7 @@ export function TodayView({ sky: made }: { sky: TodaySky }) {
             <span className="text-xs text-[color:var(--app-ink)]/60">{t("yourColours", { sign: tin(myVenus) })}</span>
           </div>
         )}
+        <SosLink />
       </section>
 </>
     ),
@@ -214,4 +215,11 @@ export function TodayView({ sky: made }: { sky: TodaySky }) {
       <SiteBanner place="home" />
     </div>
   );
+}
+
+/** «I don't know what to wear»: the way to the SOS card, under the advice of the day. */
+function SosLink() {
+  const t = useTranslations("Sos");
+  if (!useFeature("sosCard")) return null;
+  return <Link href="/hovapp/sos" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-[color:var(--app-gold)]/60 px-5 text-[14px] text-[color:var(--app-glow)]"><span aria-hidden>✦</span>{t("title")} →</Link>;
 }

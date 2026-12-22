@@ -6552,6 +6552,14 @@
         "sky": {
           "t": "The live sky",
           "s": "Clock, planetarium and your planets"
+        },
+        "sos": {
+          "t": "SOS card",
+          "s": "I don't know what to wear: three moves"
+        },
+        "plan": {
+          "t": "Thirty days",
+          "s": "One small style gesture a day"
         }
       }
     },
@@ -10158,5 +10166,317 @@
     "pair": "The couple",
     "energies": "22 energies",
     "lines": "The lines"
+  },
+  "Plan30": {
+    "kicker": "Style plan",
+    "title": "Thirty days of Venus",
+    "lead": "One small gesture a day, with what is already in your wardrobe. Missed a day? The plan waits.",
+    "day": "Day {n}",
+    "of": "{n} of 30",
+    "done": "Done",
+    "undo": "Undo",
+    "tomorrow": "That is enough for today. Day {n} opens tomorrow.",
+    "next": "Start it now",
+    "yours": "For your Venus · {sign}",
+    "noBirth": "Add your birth date: the plan will show the colours and fabrics of your Venus.",
+    "addBirth": "Add the date",
+    "all": "All the days",
+    "locked": "Not open yet",
+    "w1": "Looking",
+    "w2": "Colour and fabric",
+    "w3": "Line and gesture",
+    "w4": "The signature",
+    "guest": "Your progress stays on this phone. Sign in to have it everywhere.",
+    "signIn": "Sign in",
+    "endTitle": "Thirty days, one wardrobe",
+    "endText": "The plan is complete. The three words of day 7 are now your signature.",
+    "again": "Start again",
+    "againSure": "Tap again to clear",
+    "off": "The plan is switched off for now.",
+    "palette": "Colours",
+    "fabrics": "Fabrics",
+    "signature": "Signature piece",
+    "days": {
+      "1": {
+        "t": "Open the wardrobe",
+        "d": "Look at it for three minutes without touching anything. What catches your eye first?"
+      },
+      "2": {
+        "t": "The five you love",
+        "d": "Take out the five pieces you wear most gladly and hang them side by side."
+      },
+      "3": {
+        "t": "The maybe box",
+        "d": "Put three pieces you have not worn for a year in a box. Close it: you decide on day 30."
+      },
+      "4": {
+        "t": "One hanger each",
+        "d": "No more two pieces on one hanger: what you cannot see, you do not wear."
+      },
+      "5": {
+        "t": "The small repair",
+        "d": "A button, a hem, a stain: fix just one piece today."
+      },
+      "6": {
+        "t": "Photo of the day",
+        "d": "Take a picture of today's look by a window. It is only for you."
+      },
+      "7": {
+        "t": "Three words",
+        "d": "Choose three words for how you want to feel in your clothes. Write them inside the door."
+      },
+      "8": {
+        "t": "The colour of your Venus",
+        "d": "Wear one colour of your palette today, even just in your socks."
+      },
+      "9": {
+        "t": "Near the face",
+        "d": "Try three colours under your chin at the mirror. Keep the one that rests your eyes."
+      },
+      "10": {
+        "t": "Tone on tone",
+        "d": "One colour from head to toe, in two or three shades."
+      },
+      "11": {
+        "t": "Eyes closed",
+        "d": "Choose a piece with your fingers only. The fabric decides the rest."
+      },
+      "12": {
+        "t": "Matt and shiny",
+        "d": "Put two different surfaces together: wool and satin, cotton and leather."
+      },
+      "13": {
+        "t": "The colour you avoid",
+        "d": "Wear it in a small place: an earring, a ribbon, the lining."
+      },
+      "14": {
+        "t": "White next to black",
+        "d": "Only contrast today: two clear colours and nothing else."
+      },
+      "15": {
+        "t": "One line only",
+        "d": "Choose where to mark the figure: shoulders, waist or hips. One line, very clear."
+      },
+      "16": {
+        "t": "Wide and narrow",
+        "d": "One loose piece and one fitted. Then swap them."
+      },
+      "17": {
+        "t": "The sleeves",
+        "d": "Roll them, push them up or leave them long: three ways to wear the same shirt."
+      },
+      "18": {
+        "t": "The belt elsewhere",
+        "d": "Put it over the coat, the jumper or the dress, not where it usually goes."
+      },
+      "19": {
+        "t": "Shoes first",
+        "d": "Start from the shoes and build the look upwards."
+      },
+      "20": {
+        "t": "One more layer",
+        "d": "Add a waistcoat, an open shirt, a scarf. Then take off what feels heavy."
+      },
+      "21": {
+        "t": "The gesture",
+        "d": "Walk, sit, raise your arms: today's look must let you do everything."
+      },
+      "22": {
+        "t": "The everyday jewel",
+        "d": "Choose one small thing to wear every day. It is the start of a signature."
+      },
+      "23": {
+        "t": "Dress with the Moon",
+        "d": "Open Rituals and see the phase of the Moon: choose a piece that resembles it."
+      },
+      "24": {
+        "t": "The scent",
+        "d": "Put it on before your clothes and let it choose the mood of the look."
+      },
+      "25": {
+        "t": "A piece with a story",
+        "d": "Wear something that belonged to someone else. Ask, if you can, where it comes from."
+      },
+      "26": {
+        "t": "The card decides",
+        "d": "Turn the card of the day and dress in its colours."
+      },
+      "27": {
+        "t": "The uniform",
+        "d": "Find the formula that always works: three pieces you can put on with your eyes closed."
+      },
+      "28": {
+        "t": "The signature piece",
+        "d": "Every Venus has its own. Look in the wardrobe for the closest one."
+      },
+      "29": {
+        "t": "For someone else",
+        "d": "Lend, give or recommend a piece to someone who would wear it better."
+      },
+      "30": {
+        "t": "Open the box again",
+        "d": "Did you miss anything? It goes back in the wardrobe. The rest is ready for a new life."
+      }
+    }
+  },
+  "Sos": {
+    "kicker": "SOS card",
+    "title": "I don't know what to wear",
+    "lead": "Say what is going on and turn the card: three moves and you are out of the door.",
+    "pick": "What is going on?",
+    "turn": "Turn",
+    "another": "Another card",
+    "colour": "Hold on to this colour today",
+    "colourAny": "Hold on to one colour you like",
+    "plan": "Thirty days of Venus",
+    "planText": "One small gesture a day, to come here less often.",
+    "off": "The SOS card is switched off for now.",
+    "cases": {
+      "nothing": {
+        "name": "Nothing looks right",
+        "c": {
+          "1": {
+            "t": "Back to the favourite",
+            "s": {
+              "1": "Put on the piece you wear most.",
+              "2": "Change only the shoes.",
+              "3": "Leave the mirror for ten minutes."
+            }
+          },
+          "2": {
+            "t": "One colour",
+            "s": {
+              "1": "Top and bottom in the same colour.",
+              "2": "One piece in a different fabric.",
+              "3": "Nothing else: the line does the rest."
+            }
+          },
+          "3": {
+            "t": "Take away",
+            "s": {
+              "1": "Take off the last thing you added.",
+              "2": "Roll up the sleeves.",
+              "3": "Keep one strong detail."
+            }
+          }
+        }
+      },
+      "rush": {
+        "name": "I have five minutes",
+        "c": {
+          "1": {
+            "t": "The uniform",
+            "s": {
+              "1": "Dark trousers, light shirt.",
+              "2": "Tuck in the front of the shirt.",
+              "3": "Coat and one ring."
+            }
+          },
+          "2": {
+            "t": "One move",
+            "s": {
+              "1": "A dress or a jumpsuit: one piece and done.",
+              "2": "The shoes by the door.",
+              "3": "A scarf in a colour of your palette."
+            }
+          },
+          "3": {
+            "t": "Yesterday, but different",
+            "s": {
+              "1": "Take yesterday's bottom half.",
+              "2": "Change only the top.",
+              "3": "A belt where it usually is not."
+            }
+          }
+        }
+      },
+      "important": {
+        "name": "An important meeting",
+        "c": {
+          "1": {
+            "t": "Known pieces",
+            "s": {
+              "1": "Nothing new: only what you already move well in.",
+              "2": "A clear shoulder line.",
+              "3": "Colour near the face."
+            }
+          },
+          "2": {
+            "t": "The sitting test",
+            "s": {
+              "1": "Sit down and stand up in the look.",
+              "2": "If something needs adjusting, change it.",
+              "3": "Clean shoes: they are seen first."
+            }
+          },
+          "3": {
+            "t": "Two plus one",
+            "s": {
+              "1": "Two calm colours.",
+              "2": "One piece someone will ask about.",
+              "3": "Phone on silent, back straight."
+            }
+          }
+        }
+      },
+      "weather": {
+        "name": "The weather is mad",
+        "c": {
+          "1": {
+            "t": "The onion",
+            "s": {
+              "1": "A thin layer on the skin.",
+              "2": "Something easy to take off.",
+              "3": "A coat that holds it together."
+            }
+          },
+          "2": {
+            "t": "Start from the shoes",
+            "s": {
+              "1": "Shoes that can take the rain.",
+              "2": "Trousers that do not touch the ground.",
+              "3": "A strong colour on top."
+            }
+          },
+          "3": {
+            "t": "Warmth in one place",
+            "s": {
+              "1": "A scarf or a polo neck: a warm neck.",
+              "2": "The rest can stay light.",
+              "3": "Gloves in the pocket."
+            }
+          }
+        }
+      },
+      "low": {
+        "name": "A heavy day",
+        "c": {
+          "1": {
+            "t": "Soft",
+            "s": {
+              "1": "The kindest fabric you own.",
+              "2": "Nothing that presses.",
+              "3": "A glass of water, then the shoes."
+            }
+          },
+          "2": {
+            "t": "A small thing",
+            "s": {
+              "1": "Change one thing only: the T-shirt, the socks.",
+              "2": "Open the window for a moment.",
+              "3": "Today that is enough."
+            }
+          },
+          "3": {
+            "t": "A coat like a home",
+            "s": {
+              "1": "A big coat or jumper.",
+              "2": "Something given to you by someone dear.",
+              "3": "Write to that person."
+            }
+          }
+        }
+      }
+    }
   }
 }

@@ -6552,6 +6552,14 @@
         "sky": {
           "t": "Il cielo dal vivo",
           "s": "Orologio, planetario e i tuoi pianeti"
+        },
+        "sos": {
+          "t": "Carta SOS",
+          "s": "Non so cosa mettermi: tre mosse"
+        },
+        "plan": {
+          "t": "Trenta giorni",
+          "s": "Un piccolo gesto di stile al giorno"
         }
       }
     },
@@ -10158,5 +10166,317 @@
     "pair": "La coppia",
     "energies": "22 energie",
     "lines": "Le linee"
+  },
+  "Plan30": {
+    "kicker": "Piano di stile",
+    "title": "Trenta giorni di Venere",
+    "lead": "Un piccolo gesto al giorno, con quello che hai già nell'armadio. Se salti un giorno, il piano aspetta.",
+    "day": "Giorno {n}",
+    "of": "{n} di 30",
+    "done": "Fatto",
+    "undo": "Annulla",
+    "tomorrow": "Per oggi basta così. Il giorno {n} si apre domani.",
+    "next": "Iniziarlo adesso",
+    "yours": "Per la tua Venere · {sign}",
+    "noBirth": "Aggiungi la data di nascita: il piano mostra i colori e i tessuti della tua Venere.",
+    "addBirth": "Aggiungi la data",
+    "all": "Tutti i giorni",
+    "locked": "Non ancora aperto",
+    "w1": "Guardare",
+    "w2": "Colore e tessuto",
+    "w3": "Linea e gesto",
+    "w4": "La firma",
+    "guest": "I progressi restano su questo telefono. Accedi per averli ovunque.",
+    "signIn": "Accedi",
+    "endTitle": "Trenta giorni, un armadio",
+    "endText": "Piano completato. Le tre parole del giorno 7 adesso sono la tua firma.",
+    "again": "Ricomincia",
+    "againSure": "Tocca ancora per azzerare",
+    "off": "Il piano adesso è spento.",
+    "palette": "Colori",
+    "fabrics": "Tessuti",
+    "signature": "Capo firma",
+    "days": {
+      "1": {
+        "t": "Apri l'armadio",
+        "d": "Guardalo per tre minuti senza toccare niente. Che cosa salta agli occhi per primo?"
+      },
+      "2": {
+        "t": "I cinque che ami",
+        "d": "Tira fuori i cinque capi che metti più volentieri e appendili vicini."
+      },
+      "3": {
+        "t": "La scatola del forse",
+        "d": "Metti in una scatola tre capi che non porti da un anno. Chiudila: si decide il giorno 30."
+      },
+      "4": {
+        "t": "Una stampella per capo",
+        "d": "Togli i doppioni dalla stessa stampella: quello che non si vede non si mette."
+      },
+      "5": {
+        "t": "Il piccolo restauro",
+        "d": "Un bottone, un orlo, una macchia: sistema oggi un solo capo."
+      },
+      "6": {
+        "t": "La foto del giorno",
+        "d": "Fotografa il look di oggi alla luce di una finestra. Serve solo a te."
+      },
+      "7": {
+        "t": "Tre parole",
+        "d": "Scegli tre parole per come vuoi sentirti in quello che indossi. Scrivile dentro l'anta."
+      },
+      "8": {
+        "t": "Il colore della tua Venere",
+        "d": "Porta oggi uno dei colori della tua palette, anche solo nelle calze."
+      },
+      "9": {
+        "t": "Vicino al viso",
+        "d": "Prova tre colori sotto il mento, davanti allo specchio. Tieni quello che riposa gli occhi."
+      },
+      "10": {
+        "t": "Tono su tono",
+        "d": "Un solo colore dalla testa ai piedi, in due o tre sfumature."
+      },
+      "11": {
+        "t": "A occhi chiusi",
+        "d": "Scegli un capo solo con le dita. Il tessuto decide il resto."
+      },
+      "12": {
+        "t": "Opaco e lucido",
+        "d": "Metti insieme due superfici diverse: lana e raso, cotone e pelle."
+      },
+      "13": {
+        "t": "Il colore che eviti",
+        "d": "Mettilo in un posto piccolo: un orecchino, un nastro, la fodera."
+      },
+      "14": {
+        "t": "Bianco vicino al nero",
+        "d": "Oggi solo contrasto: due colori netti e nient'altro."
+      },
+      "15": {
+        "t": "Una linea sola",
+        "d": "Scegli dove segnare la figura: spalle, vita o fianchi. Una sola linea, ben chiara."
+      },
+      "16": {
+        "t": "Largo e stretto",
+        "d": "Un capo ampio e uno aderente. Poi scambiali."
+      },
+      "17": {
+        "t": "Le maniche",
+        "d": "Arrotola, spingi su o lascia lunghe: prova tre modi di portare la stessa camicia."
+      },
+      "18": {
+        "t": "La cintura altrove",
+        "d": "Mettila sul cappotto, sul maglione o sul vestito, non dove sta di solito."
+      },
+      "19": {
+        "t": "Scarpe per prime",
+        "d": "Parti dalle scarpe e costruisci il look verso l'alto."
+      },
+      "20": {
+        "t": "Uno strato in più",
+        "d": "Aggiungi un gilet, una camicia aperta, una sciarpa. Poi togli ciò che pesa."
+      },
+      "21": {
+        "t": "Il gesto",
+        "d": "Cammina, siediti, alza le braccia: il look di oggi deve lasciarti fare tutto."
+      },
+      "22": {
+        "t": "Il gioiello di sempre",
+        "d": "Scegli un piccolo oggetto da portare ogni giorno. È l'inizio di una firma."
+      },
+      "23": {
+        "t": "Vestirsi con la Luna",
+        "d": "Apri i Rituali e guarda in che fase è la Luna: scegli un capo che le somigli."
+      },
+      "24": {
+        "t": "Il profumo",
+        "d": "Mettilo prima dei vestiti e lascia che scelga l'umore del look."
+      },
+      "25": {
+        "t": "Un pezzo con una storia",
+        "d": "Indossa qualcosa che è stato di qualcun altro. Chiedi, se puoi, da dove viene."
+      },
+      "26": {
+        "t": "La carta decide",
+        "d": "Gira la carta del giorno e vestiti con i suoi colori."
+      },
+      "27": {
+        "t": "La divisa",
+        "d": "Trova la formula che funziona sempre: tre capi che puoi mettere a occhi chiusi."
+      },
+      "28": {
+        "t": "Il capo firma",
+        "d": "Ogni Venere ha il suo. Cerca nell'armadio quello che gli somiglia di più."
+      },
+      "29": {
+        "t": "Per un'altra persona",
+        "d": "Presta, regala o consiglia un capo a chi lo porterebbe meglio."
+      },
+      "30": {
+        "t": "Riapri la scatola",
+        "d": "Ti è mancato qualcosa? Torna nell'armadio. Il resto è pronto per una nuova vita."
+      }
+    }
+  },
+  "Sos": {
+    "kicker": "Carta SOS",
+    "title": "Non so cosa mettermi",
+    "lead": "Di' che cosa succede e gira la carta: tre mosse e si esce.",
+    "pick": "Che cosa succede?",
+    "turn": "Gira",
+    "another": "Un'altra carta",
+    "colour": "Oggi tieni questo colore",
+    "colourAny": "Tieni un colore che ti piace",
+    "plan": "Trenta giorni di Venere",
+    "planText": "Un piccolo gesto al giorno, per tornare qui meno spesso.",
+    "off": "La carta SOS adesso è spenta.",
+    "cases": {
+      "nothing": {
+        "name": "Niente mi sta bene",
+        "c": {
+          "1": {
+            "t": "Torna al preferito",
+            "s": {
+              "1": "Metti il capo che porti più spesso.",
+              "2": "Cambia solo le scarpe.",
+              "3": "Lascia lo specchio per dieci minuti."
+            }
+          },
+          "2": {
+            "t": "Un colore solo",
+            "s": {
+              "1": "Sopra e sotto dello stesso colore.",
+              "2": "Un pezzo di un tessuto diverso.",
+              "3": "Nient'altro: la linea fa il resto."
+            }
+          },
+          "3": {
+            "t": "Togli",
+            "s": {
+              "1": "Togli l'ultima cosa aggiunta.",
+              "2": "Arrotola le maniche.",
+              "3": "Lascia un solo dettaglio forte."
+            }
+          }
+        }
+      },
+      "rush": {
+        "name": "Ho cinque minuti",
+        "c": {
+          "1": {
+            "t": "La divisa",
+            "s": {
+              "1": "Pantaloni scuri, camicia chiara.",
+              "2": "Infila la camicia solo davanti.",
+              "3": "Cappotto e un anello."
+            }
+          },
+          "2": {
+            "t": "Una mossa",
+            "s": {
+              "1": "Un vestito o una tuta: un pezzo ed è fatta.",
+              "2": "Le scarpe vicino alla porta.",
+              "3": "Una sciarpa di un colore della tua palette."
+            }
+          },
+          "3": {
+            "t": "Ieri, ma diverso",
+            "s": {
+              "1": "Riprendi il pezzo sotto di ieri.",
+              "2": "Cambia solo quello sopra.",
+              "3": "Una cintura dove di solito non c'è."
+            }
+          }
+        }
+      },
+      "important": {
+        "name": "Un incontro importante",
+        "c": {
+          "1": {
+            "t": "Capi conosciuti",
+            "s": {
+              "1": "Niente di nuovo: solo ciò in cui ti muovi già bene.",
+              "2": "Una linea di spalle netta.",
+              "3": "Il colore vicino al viso."
+            }
+          },
+          "2": {
+            "t": "La prova della sedia",
+            "s": {
+              "1": "Siediti e alzati con il look addosso.",
+              "2": "Se qualcosa va sistemato, cambialo.",
+              "3": "Scarpe pulite: si vedono per prime."
+            }
+          },
+          "3": {
+            "t": "Due più uno",
+            "s": {
+              "1": "Due colori tranquilli.",
+              "2": "Un pezzo di cui qualcuno chiederà.",
+              "3": "Telefono silenzioso, schiena dritta."
+            }
+          }
+        }
+      },
+      "weather": {
+        "name": "Il tempo fa i capricci",
+        "c": {
+          "1": {
+            "t": "La cipolla",
+            "s": {
+              "1": "Uno strato sottile sulla pelle.",
+              "2": "Qualcosa che si toglie in un attimo.",
+              "3": "Un cappotto che tiene insieme tutto."
+            }
+          },
+          "2": {
+            "t": "Parti dalle scarpe",
+            "s": {
+              "1": "Scarpe che reggono la pioggia.",
+              "2": "Pantaloni che non toccano terra.",
+              "3": "Un colore deciso sopra."
+            }
+          },
+          "3": {
+            "t": "Il calore in un punto",
+            "s": {
+              "1": "Sciarpa o dolcevita: collo al caldo.",
+              "2": "Il resto può restare leggero.",
+              "3": "Guanti in tasca."
+            }
+          }
+        }
+      },
+      "low": {
+        "name": "Una giornata pesante",
+        "c": {
+          "1": {
+            "t": "Morbido",
+            "s": {
+              "1": "Il tessuto più gentile che hai.",
+              "2": "Niente che stringe.",
+              "3": "Un bicchiere d'acqua, poi le scarpe."
+            }
+          },
+          "2": {
+            "t": "Una cosa piccola",
+            "s": {
+              "1": "Cambia una cosa sola: la maglietta, le calze.",
+              "2": "Apri la finestra un momento.",
+              "3": "Per oggi basta."
+            }
+          },
+          "3": {
+            "t": "Un cappotto come casa",
+            "s": {
+              "1": "Un cappotto o un maglione grande.",
+              "2": "Qualcosa ricevuto da una persona cara.",
+              "3": "Scrivi a quella persona."
+            }
+          }
+        }
+      }
+    }
   }
 }

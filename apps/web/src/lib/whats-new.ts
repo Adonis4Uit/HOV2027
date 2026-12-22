@@ -22,6 +22,14 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "app-plan30", date: "2026-12-22", area: "astro", page: "/hovapp/plan", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "plan30" },
+    title: l("HOV APP: trzydzieści dni Wenus", "HOV APP: thirty days of Venus", "HOV APP: trenta giorni di Venere"),
+    what: l("Jeden mały gest stylu dziennie, z tym, co już jest w szafie. Postęp zapisuje się na koncie.", "One small style gesture a day, with what is already in the wardrobe. Progress is kept in the account.", "Un piccolo gesto di stile al giorno, con quello che c'è già nell'armadio. I progressi restano nell'account."),
+    where: l("Aplikacja › Więcej › Styl.", "App › More › Style.", "App › Altro › Stile.") },
+  { id: "app-sos", date: "2026-12-22", area: "astro", page: "/hovapp/sos", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "sosCard" },
+    title: l("HOV APP: karta SOS", "HOV APP: the SOS card", "HOV APP: la carta SOS"),
+    what: l("«Nie wiem, co założyć»: wybierz, co się dzieje, odwróć kartę i zrób trzy ruchy.", "«I don't know what to wear»: say what is going on, turn the card and make three moves.", "«Non so cosa mettermi»: scegli che cosa succede, gira la carta e fai tre mosse."),
+    where: l("Aplikacja › Więcej › Styl oraz przycisk w «Dziś».", "App › More › Style, and a button in Today.", "App › Altro › Stile, e un pulsante in Oggi.") },
   { id: "birth-once", date: "2026-12-22", area: "astro", page: "/numerology",
     title: l("Datę urodzenia wpisujesz raz", "The birth date is typed once", "La data di nascita si scrive una volta"),
     what: l("Wpisana w jednym narzędziu wypełnia od razu puste pola pozostałych na tej samej stronie.", "Typed in one tool, it fills the empty fields of the others on the same page at once.", "Scritta in uno strumento, riempie subito i campi vuoti degli altri nella stessa pagina."),
