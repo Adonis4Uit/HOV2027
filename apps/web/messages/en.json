@@ -936,7 +936,8 @@
       "documents": "My documents",
       "size": "My size",
       "calendar": "My calendar",
-      "year": "My year"
+      "year": "My year",
+      "sky": "My sky over time"
     },
     "planets": {
       "sun": "Sun",
@@ -9188,6 +9189,10 @@
       "account": {
         "n": "Your account",
         "d": "Orders, passports and wishlist."
+      },
+      "together": {
+        "n": "Two charts together",
+        "d": "All the planets of two people or a group."
       }
     },
     "next": "Go on from here"
@@ -9716,5 +9721,182 @@
     "pieces": "Pieces for the signs of this card",
     "credit": "Illustrations: the Rider–Waite–Smith deck, 1909, drawn by Pamela Colman Smith (public domain).",
     "short": "Minor arcana"
+  },
+  "Together": {
+    "metaTitle": "Two birth charts together",
+    "kicker": "The whole sky, not just the sign",
+    "title": "What your skies say together",
+    "lead": "We compare all the planets of two people, or of a group of up to six. Birth dates are enough; with time and place it is more precise.",
+    "kind": {
+      "label": "What links you",
+      "couple": "Couple",
+      "friends": "Friends",
+      "family": "Family",
+      "work": "Work"
+    },
+    "person": "Person {n}",
+    "name": "Name",
+    "date": "Date of birth",
+    "time": "Time (if you know it)",
+    "city": "Birthplace (optional)",
+    "cityPh": "Type a city",
+    "cityNone": "No city found",
+    "cityHint": "Needed only with the time.",
+    "timeNeedsCity": "The time needs the city too, otherwise we use the date only.",
+    "me": "Me",
+    "saved": "From my passports",
+    "add": "Add a person",
+    "remove": "Remove",
+    "go": "See the result",
+    "wait": "Working it out…",
+    "error": "It could not be worked out. Check the dates and try again.",
+    "private": "Nothing is stored: the data are used only for the calculation.",
+    "minor": "Someone here is under 18: we read talk, everyday life and style, never as a couple.",
+    "area": {
+      "heart": "Heart",
+      "attraction": "Attraction",
+      "talk": "Talk",
+      "everyday": "Everyday life",
+      "style": "Style"
+    },
+    "verdict": {
+      "high": "You flow in the same direction.",
+      "mid": "You complete each other well, with a few differences to get to know.",
+      "low": "Very different skies: you learn from each other."
+    },
+    "contacts": "The strongest meetings",
+    "point": {
+      "sun": "Sun",
+      "moon": "Moon",
+      "mercury": "Mercury",
+      "venus": "Venus",
+      "mars": "Mars",
+      "ascendant": "Ascendant"
+    },
+    "tone": {
+      "blend": "They merge: you feel it at once.",
+      "flow": "It flows on its own, without effort.",
+      "chance": "A good chance: one small step is enough.",
+      "friction": "A friction that keeps things alive: it takes patience.",
+      "mirror": "A mirror: you show each other what you can't see alone."
+    },
+    "toneName": {
+      "blend": "together",
+      "flow": "harmony",
+      "chance": "chance",
+      "friction": "friction",
+      "mirror": "mirror"
+    },
+    "pair": {
+      "sun-sun": "Two personalities, two lights in one room.",
+      "sun-moon": "Who one of you is, and what the other needs.",
+      "sun-mercury": "One shines, the other finds the words for it.",
+      "sun-venus": "Admiration: one simply likes the way the other is.",
+      "sun-mars": "Will and action: a shared engine.",
+      "sun-ascendant": "A first impression that turns out to be true.",
+      "moon-moon": "Moods, habits, the way you rest.",
+      "moon-mercury": "Feelings and words: whether you can talk about them.",
+      "moon-venus": "Tenderness, small gestures, care.",
+      "moon-mars": "The sensitivity of one and the drive of the other.",
+      "moon-ascendant": "Ease: with this person you can take your shoes off.",
+      "mercury-mercury": "Conversation: rhythm, jokes, the way you think.",
+      "mercury-venus": "Kind words and shared taste.",
+      "mercury-mars": "Quick words: a debate that wakes you up.",
+      "mercury-ascendant": "From the first moment you have things to say.",
+      "venus-venus": "Taste: colours, fabrics, the things you both like.",
+      "venus-mars": "Attraction: the charm of one and the initiative of the other.",
+      "venus-ascendant": "One likes the other's style from the doorstep.",
+      "mars-mars": "Energy: the pace at which you act.",
+      "mars-ascendant": "A spark: the presence of one stirs the other.",
+      "ascendant-ascendant": "How you look side by side when you walk in together."
+    },
+    "line": "{pa} ({a}) and {pb} ({b})",
+    "none": "No close meetings: each of you keeps your own sky.",
+    "wheel": "Two charts on one wheel: {a} inside, {b} outside",
+    "inside": "inside",
+    "outside": "outside",
+    "wear": "How to dress together",
+    "wearText": "Each wears the colours of their own Venus, and one shared colour ties the outfits.",
+    "bridge": "Shared colour",
+    "venusIn": "Venus: {sign}",
+    "group": "The whole group",
+    "best": "The closest two",
+    "glue": "Who holds the group together",
+    "elements": "The elements of the group",
+    "missing": "One element is missing: {el}. Bring it in with a colour.",
+    "openPair": "Tap a pair to see the details.",
+    "note": "A game of style and sky, not a verdict on people.",
+    "dateNight": "Dress for an evening together",
+    "matrix": "Affinity in the Matrix"
+  },
+  "SkyLine": {
+    "title": "My sky over time",
+    "lead": "A year of transits, the returns of the Moon and the chapters of life, worked out from your birth chart.",
+    "empty": "Add your birth date and we will show your year in the sky.",
+    "add": "Add your data",
+    "jump": {
+      "year": "Year",
+      "return": "Moon return",
+      "chapters": "Chapters"
+    },
+    "year": "Your twelve months",
+    "yearLead": "The bars are the long passages of Jupiter and Saturn: they set the tone of the year. Below, the days to note, month by month.",
+    "noSlow": "This year Jupiter and Saturn don't touch your points closely: a calm year for your own plans.",
+    "point": {
+      "sun": "your Sun",
+      "moon": "your Moon",
+      "venus": "your Venus",
+      "mars": "your Mars",
+      "ascendant": "your Ascendant"
+    },
+    "line": "{planet} · {aspect} · {point}",
+    "span": "{from} – {to}, strongest on {peak}",
+    "planet": {
+      "Jupiter": "Jupiter makes things bigger: luck, chances, the wish to be seen.",
+      "Saturn": "Saturn puts things in order: what is well made remains.",
+      "Mars": "Mars gives energy: act, without rushing.",
+      "Venus": "Venus softens: a good day for meetings, shopping and beauty."
+    },
+    "quiet": "A quiet month.",
+    "return": "The return of the Moon",
+    "returnLead": "About every 27 days the Moon comes back to where it was when you were born ({sign}). It is your personal new month: a good moment to rest and start again.",
+    "noTime": "Without a birth time the moment can be off by about half a day.",
+    "next": "The next one",
+    "theme": "Theme of the month: {tag}",
+    "venusThen": "Venus: {sign}",
+    "warsaw": "Warsaw time",
+    "chapters": "The chapters of the Moon",
+    "chaptersLead": "By an old method, every day after birth stands for a year of life. Counted this way, the Moon changes sign about every two and a half years and opens a new chapter.",
+    "nowIn": "Now",
+    "moonIn": "Moon: {sign}",
+    "chapter": {
+      "aries": "A new start: you want to decide for yourself and act at once. Style: simple shapes, red, no hesitation.",
+      "taurus": "A time to build: calm, body, things that last. Style: soft fabrics and quality for years.",
+      "gemini": "Curiosity: new people, courses, conversations. Style: mixing prints and small changes every day.",
+      "cancer": "Home and roots: family, memories, a safe place. Style: knits, pearls, pieces with a story.",
+      "leo": "Visibility: creating, playing, heart in the open. Style: gold, colour, one piece that makes an entrance.",
+      "virgo": "Order: health, work, good habits. Style: a perfect cut, fewer pieces, each well kept.",
+      "libra": "Relationships: couples, friendships, beauty and agreement. Style: harmony of colours and something matched with someone.",
+      "scorpio": "Depth: truth, change, closed chapters. Style: black, burgundy, one secret.",
+      "sagittarius": "Horizon: travel, study, freedom. Style: pieces from far away and shoes for walking.",
+      "capricorn": "A goal: responsibility, career, long plans. Style: tailoring and classics that don't fade.",
+      "aquarius": "Freedom: friends, ideas, another road. Style: unusual combinations, without asking permission.",
+      "pisces": "Dreams: art, rest, the end of a great circle. Style: floating layers and sea colours."
+    },
+    "note": "Astrology for pleasure and style, not advice.",
+    "together": "Compare your sky with someone else's"
+  },
+  "LoveYear": {
+    "kicker": "The matrix of the heart",
+    "title": "The year of love",
+    "lead": "Your love point in the Matrix meets the number of the year. The result is a card that tells how to love yourself and others in these months.",
+    "date": "Date of birth",
+    "empty": "Enter your birth date to see your year of love.",
+    "always": "Always: energy {n}",
+    "yearCard": "The card of {year}",
+    "months": "Month by month",
+    "tap": "Tap a month.",
+    "open": "The whole energy {n}",
+    "together": "Compare two birth charts"
   }
 }

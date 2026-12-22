@@ -19,7 +19,7 @@ type Tile = { k: string; href: string; img: string };
 /** The pages of each group, in order (addresses, pictures and switches: lib/page-look.ts and ./tiles.ts). */
 const GROUPS: Record<Hub, TileKey[]> = {
   venus: ["passport", "signs", "quiz", "wardrobe", "colours", "fitting", "birthday", "icons", "dateNight"],
-  sky: ["astrology", "today", "horoscope", "planets", "houses", "calendar", "glossary"],
+  sky: ["astrology", "together", "today", "horoscope", "planets", "houses", "calendar", "glossary"],
   numbers: ["numerology", "matrix", "energies", "tarot", "numbers", "calculators"],
   readings: ["reports", "readings", "scanner"],
 };

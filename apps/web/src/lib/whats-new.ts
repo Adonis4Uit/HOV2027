@@ -22,6 +22,18 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "sky-over-time", date: "2026-12-22", area: "account", page: "/account/sky", admin: "/admin/extras?tab=switches",
+    title: l("Moje niebo w czasie", "My sky over time", "Il mio cielo nel tempo"),
+    what: l("Rok tranzytów na jednej osi, następne powroty Księżyca i rozdziały życia według Księżyca progresywnego, policzone z Twojego kosmogramu.", "A year of transits on one line, the next returns of the Moon and the chapters of life by the progressed Moon, worked out from your birth chart.", "Un anno di transiti su una sola linea, i prossimi ritorni della Luna e i capitoli della vita secondo la Luna progressa, calcolati dal tuo tema natale."),
+    where: l("Konto › Moje niebo w czasie.", "Account › My sky over time.", "Account › Il mio cielo nel tempo.") },
+  { id: "together-charts", date: "2026-12-22", area: "astrology", page: "/astrology/together", admin: "/admin/extras?tab=switches",
+    title: l("Dwa kosmogramy obok siebie, także w grupie", "Two birth charts side by side, also for a group", "Affinità tra due temi natali, anche in gruppo"),
+    what: l("Porównanie wszystkich planet dwóch osób albo grupy do sześciu: serce, rozmowa, codzienność, styl i najmocniejsze spotkania na jednym kole.", "All the planets of two people, or of a group of up to six: heart, talk, everyday life, style and the strongest meetings on one wheel.", "Il confronto di tutti i pianeti di due persone, o di un gruppo fino a sei: cuore, dialogo, vita quotidiana, stile e gli incontri più forti su una sola ruota."),
+    where: l("Astrologia › Dwa kosmogramy.", "Astrology › Two charts compared.", "Astrologia › Affinità tra i temi.") },
+  { id: "love-year", date: "2026-12-22", area: "oracle", page: "/matrix#love", admin: "/admin/extras?tab=switches",
+    title: l("Rok miłości w Matrycy", "The year of love in the Matrix", "L'anno dell'amore nella Matrice"),
+    what: l("Punkt miłości Twojej Matrycy spotyka liczbę roku: jedna karta na rok i jedna na każdy miesiąc.", "Your Matrix's love point meets the number of the year: one card for the year and one for every month.", "Il punto dell'amore della tua Matrice incontra il numero dell'anno: una carta per l'anno e una per ogni mese."),
+    where: l("Matryca › Rok miłości.", "Matrix › The year of love.", "Matrice › L'anno dell'amore.") },
   { id: "minor-arcana", date: "2026-12-22", area: "oracle", page: "/tarot#minor", admin: "/admin/oracle?tab=minor",
     title: l("Wszystkie 78 kart: 56 arkanów mniejszych", "All 78 cards: the 56 minor arcana", "Tutte le 78 carte: i 56 arcani minori"),
     what: l("Każda karta ma swoją stronę: co mówi, jak ją nosić, jaka jest pułapka, które dni roku do niej należą i rzeczy dla jej znaków. Cztery kolory: Kielichy, Buławy, Denary, Miecze.", "Every card has its own page: what it says, how to wear it, its trap, the days of the year that belong to it and the pieces for its signs. Four suits: Cups, Wands, Pentacles, Swords.", "Ogni carta ha la sua pagina: cosa dice, come indossarla, qual è la trappola, quali giorni dell'anno le appartengono e i capi per i suoi segni. Quattro semi: Coppe, Bastoni, Denari, Spade."),

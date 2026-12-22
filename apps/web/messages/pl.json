@@ -936,7 +936,8 @@
       "documents": "Moje dokumenty",
       "size": "Mój rozmiar",
       "calendar": "Mój kalendarz",
-      "year": "Mój rok"
+      "year": "Mój rok",
+      "sky": "Moje niebo w czasie"
     },
     "planets": {
       "sun": "Słońce",
@@ -9188,6 +9189,10 @@
       "account": {
         "n": "Twoje konto",
         "d": "Zamówienia, paszporty i ulubione."
+      },
+      "together": {
+        "n": "Zgodność horoskopów",
+        "d": "Wszystkie planety dwóch osób albo grupy."
       }
     },
     "next": "Co dalej"
@@ -9716,5 +9721,182 @@
     "pieces": "Rzeczy dla znaków tej karty",
     "credit": "Ilustracje: talia Rider–Waite–Smith, 1909, rysunki Pameli Colman Smith (domena publiczna).",
     "short": "Arkana mniejsze"
+  },
+  "Together": {
+    "metaTitle": "Zgodność dwóch horoskopów",
+    "kicker": "Całe niebo, nie tylko znak",
+    "title": "Co mówią wasze nieba, gdy są razem",
+    "lead": "Porównujemy wszystkie planety dwóch osób, albo grupy do sześciu. Wystarczą daty urodzenia; z godziną i miejscem wynik jest dokładniejszy.",
+    "kind": {
+      "label": "Co was łączy",
+      "couple": "Para",
+      "friends": "Przyjaźń",
+      "family": "Rodzina",
+      "work": "Praca"
+    },
+    "person": "Osoba {n}",
+    "name": "Imię",
+    "date": "Data urodzenia",
+    "time": "Godzina (jeśli znasz)",
+    "city": "Miejsce urodzenia (opcjonalnie)",
+    "cityPh": "Wpisz miasto",
+    "cityNone": "Nie znaleziono miasta",
+    "cityHint": "Potrzebne tylko z godziną.",
+    "timeNeedsCity": "Do godziny potrzebne jest też miasto, inaczej liczymy tylko z daty.",
+    "me": "Ja",
+    "saved": "Z moich paszportów",
+    "add": "Dodaj osobę",
+    "remove": "Usuń",
+    "go": "Zobacz wynik",
+    "wait": "Liczymy…",
+    "error": "Nie udało się policzyć. Sprawdź daty i spróbuj ponownie.",
+    "private": "Nic nie zapisujemy: dane zostają w tej przeglądarce tylko na czas obliczenia.",
+    "minor": "Jest tu osoba niepełnoletnia: czytamy rozmowę, codzienność i styl, nigdy jako parę.",
+    "area": {
+      "heart": "Serce",
+      "attraction": "Przyciąganie",
+      "talk": "Rozmowa",
+      "everyday": "Codzienność",
+      "style": "Styl"
+    },
+    "verdict": {
+      "high": "Płyniecie w tym samym kierunku.",
+      "mid": "Dobrze się uzupełniacie, z kilkoma różnicami do poznania.",
+      "low": "Bardzo różne nieba: uczycie się od siebie nawzajem."
+    },
+    "contacts": "Najsilniejsze spotkania",
+    "point": {
+      "sun": "Słońce",
+      "moon": "Księżyc",
+      "mercury": "Merkury",
+      "venus": "Wenus",
+      "mars": "Mars",
+      "ascendant": "Ascendent"
+    },
+    "tone": {
+      "blend": "Stapiają się: czujecie to od razu.",
+      "flow": "Płynie samo, bez wysiłku.",
+      "chance": "Dobra okazja: wystarczy mały krok.",
+      "friction": "Tarcie, które ożywia: potrzebna cierpliwość.",
+      "mirror": "Lustro: pokazujecie sobie to, czego sami nie widzicie."
+    },
+    "toneName": {
+      "blend": "razem",
+      "flow": "harmonia",
+      "chance": "okazja",
+      "friction": "tarcie",
+      "mirror": "lustro"
+    },
+    "pair": {
+      "sun-sun": "Dwie osobowości, dwa światła w jednym pokoju.",
+      "sun-moon": "To, kim jest jedno, i to, czego potrzebuje drugie.",
+      "sun-mercury": "Jedno świeci, drugie znajduje na to słowa.",
+      "sun-venus": "Podziw: jedno lubi to, jakie jest drugie.",
+      "sun-mars": "Wola i działanie: wspólny napęd.",
+      "sun-ascendant": "Pierwsze wrażenie, które zgadza się z prawdą.",
+      "moon-moon": "Nastroje, nawyki, sposób odpoczywania.",
+      "moon-mercury": "Uczucia i słowa: czy umiecie o nich mówić.",
+      "moon-venus": "Czułość, małe gesty, troska.",
+      "moon-mars": "Wrażliwość jednego i zapał drugiego.",
+      "moon-ascendant": "Swoboda: przy tej osobie można zdjąć buty.",
+      "mercury-mercury": "Rozmowa: rytm, żarty, sposób myślenia.",
+      "mercury-venus": "Miłe słowa i wspólny gust.",
+      "mercury-mars": "Szybkie słowa: dyskusja, która budzi.",
+      "mercury-ascendant": "Od pierwszej chwili macie o czym mówić.",
+      "venus-venus": "Gust: kolory, tkaniny, rzeczy, które podobają się wam obojgu.",
+      "venus-mars": "Przyciąganie: urok jednego i inicjatywa drugiego.",
+      "venus-ascendant": "Styl jednego podoba się drugiemu od progu.",
+      "mars-mars": "Energia: tempo, w jakim działacie.",
+      "mars-ascendant": "Iskra: obecność jednego porusza drugie.",
+      "ascendant-ascendant": "Jak wyglądacie obok siebie, gdy wchodzicie razem."
+    },
+    "line": "{pa} ({a}) i {pb} ({b})",
+    "none": "Brak ścisłych spotkań: każde z was zachowuje swoje niebo.",
+    "wheel": "Dwa horoskopy na jednym kole: w środku {a}, na zewnątrz {b}",
+    "inside": "w środku",
+    "outside": "na zewnątrz",
+    "wear": "Jak ubrać się razem",
+    "wearText": "Każde nosi kolory swojej Wenus, a jeden wspólny kolor łączy stylizacje.",
+    "bridge": "Kolor wspólny",
+    "venusIn": "Wenus: {sign}",
+    "group": "Cała grupa",
+    "best": "Najbliższa dwójka",
+    "glue": "Kto łączy grupę",
+    "elements": "Żywioły grupy",
+    "missing": "Brakuje żywiołu: {el}. Wprowadźcie go kolorem.",
+    "openPair": "Dotknij dwójki, aby zobaczyć szczegóły.",
+    "note": "To zabawa ze stylem i niebem, nie wyrok o ludziach.",
+    "dateNight": "Stylizacja na wieczór we dwoje",
+    "matrix": "Zgodność w Matrycy"
+  },
+  "SkyLine": {
+    "title": "Moje niebo w czasie",
+    "lead": "Rok tranzytów, powroty Księżyca i rozdziały życia, policzone z Twojego horoskopu.",
+    "empty": "Dodaj datę urodzenia, a pokażemy Twój rok na niebie.",
+    "add": "Dodaj dane",
+    "jump": {
+      "year": "Rok",
+      "return": "Powrót Księżyca",
+      "chapters": "Rozdziały"
+    },
+    "year": "Twoje dwanaście miesięcy",
+    "yearLead": "Paski to długie przejścia Jowisza i Saturna: to one nadają ton rokowi. Pod spodem ważne dni, miesiąc po miesiącu.",
+    "noSlow": "W tym roku Jowisz i Saturn nie dotykają mocno Twoich punktów: spokojny rok na własne plany.",
+    "point": {
+      "sun": "Twoje Słońce",
+      "moon": "Twój Księżyc",
+      "venus": "Twoja Wenus",
+      "mars": "Twój Mars",
+      "ascendant": "Twój Ascendent"
+    },
+    "line": "{planet} · {aspect} · {point}",
+    "span": "{from} – {to}, najmocniej {peak}",
+    "planet": {
+      "Jupiter": "Jowisz powiększa: szczęście, okazje, chęć, by pokazać się światu.",
+      "Saturn": "Saturn porządkuje: zostaje to, co dobrze uszyte.",
+      "Mars": "Mars daje energię: działaj, ale bez pośpiechu.",
+      "Venus": "Wenus łagodzi: dobry dzień na spotkania, zakupy i urodę."
+    },
+    "quiet": "Spokojny miesiąc.",
+    "return": "Powrót Księżyca",
+    "returnLead": "Co około 27 dni Księżyc wraca na miejsce, w którym był przy Twoich narodzinach ({sign}). To Twój osobisty nów: dobry moment, by odpocząć i zacząć od nowa.",
+    "noTime": "Bez godziny urodzenia moment może się różnić o około pół dnia.",
+    "next": "Najbliższy",
+    "theme": "Temat miesiąca: {tag}",
+    "venusThen": "Wenus: {sign}",
+    "warsaw": "czas warszawski",
+    "chapters": "Rozdziały Księżyca",
+    "chaptersLead": "Według starej metody każdy dzień po narodzinach odpowiada jednemu rokowi życia. Tak liczony Księżyc zmienia znak mniej więcej co dwa i pół roku i otwiera nowy rozdział.",
+    "nowIn": "Teraz",
+    "moonIn": "Księżyc: {sign}",
+    "chapter": {
+      "aries": "Nowy start: chcesz decydować o sobie i działać od razu. Styl: proste formy, czerwień, zero wahania.",
+      "taurus": "Czas budowania: spokój, ciało, rzeczy, które zostają. Styl: miękkie tkaniny i jakość na lata.",
+      "gemini": "Ciekawość: nowe osoby, kursy, rozmowy. Styl: łączenie wzorów i małe zmiany każdego dnia.",
+      "cancer": "Dom i korzenie: rodzina, wspomnienia, bezpieczne miejsce. Styl: dzianiny, perły, rzeczy z historią.",
+      "leo": "Widoczność: tworzenie, zabawa, serce na wierzchu. Styl: złoto, kolor, jedna rzecz, która robi wejście.",
+      "virgo": "Porządek: zdrowie, praca, dobre nawyki. Styl: idealny krój, mniej rzeczy, każda zadbana.",
+      "libra": "Relacje: pary, przyjaźnie, piękno i zgoda. Styl: harmonia kolorów i coś dobranego do kogoś.",
+      "scorpio": "Głębia: prawda, przemiana, zamknięte rozdziały. Styl: czerń, bordo, jedna tajemnica.",
+      "sagittarius": "Horyzont: podróże, nauka, wolność. Styl: rzeczy z daleka i buty do chodzenia.",
+      "capricorn": "Cel: odpowiedzialność, kariera, długie plany. Styl: krawiectwo i klasyka, która nie mija.",
+      "aquarius": "Wolność: przyjaciele, pomysły, inna droga. Styl: nietypowe połączenia, bez pytania o zgodę.",
+      "pisces": "Marzenia: sztuka, odpoczynek, koniec wielkiego koła. Styl: zwiewne warstwy i kolory morza."
+    },
+    "note": "Astrologia dla przyjemności i stylu, nie porada.",
+    "together": "Porównaj swoje niebo z czyimś"
+  },
+  "LoveYear": {
+    "kicker": "Matryca serca",
+    "title": "Rok miłości",
+    "lead": "Twój punkt miłości w Matrycy spotyka liczbę roku. Powstaje karta, która mówi, jak kochać siebie i innych w tych miesiącach.",
+    "date": "Data urodzenia",
+    "empty": "Wpisz datę urodzenia, aby zobaczyć swój rok miłości.",
+    "always": "Zawsze: energia {n}",
+    "yearCard": "Karta roku {year}",
+    "months": "Miesiąc po miesiącu",
+    "tap": "Dotknij miesiąca.",
+    "open": "Cała energia {n}",
+    "together": "Porównaj dwa horoskopy"
   }
 }

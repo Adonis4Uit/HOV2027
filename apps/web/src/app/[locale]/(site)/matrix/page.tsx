@@ -1,3 +1,4 @@
+import { LoveYear } from "@/components/matrix/LoveYear";
 import { getSettings, sectionOn } from "@/lib/settings";
 import { OracleNav } from "@/components/oracle/OracleNav";
 import { HubTiles } from "@/components/ui/HubTiles";
@@ -64,6 +65,11 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
           </div>
         ))}
       </section>
+      {(await getSettings()).features.loveYear !== false && (
+        <section id="love" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
+          <LoveYear />
+        </section>
+      )}
       {/* Two dates, one wardrobe */}
       <section id="pair" className="mx-auto mt-28 max-w-[1440px] scroll-mt-24 hov-x">
         <MatrixCompat />

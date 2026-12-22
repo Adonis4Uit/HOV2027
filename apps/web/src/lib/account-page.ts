@@ -7,6 +7,7 @@ export const ACCOUNT_TABS: { href: string; key: string; icon: IconName; group: A
   { href: "/account/profile", key: "profile", icon: "venus", group: "sky" },
   { href: "/account/passports", key: "passports", icon: "calculator", group: "sky" },
   { href: "/account/calendar", key: "calendar", icon: "moon", group: "sky" },
+  { href: "/account/sky", key: "sky", icon: "sun", group: "sky" },
   { href: "/account/year", key: "year", icon: "star", group: "sky" },
   { href: "/account/reports", key: "reports", icon: "journal", group: "texts" },
   { href: "/account/readings", key: "readings", icon: "reading", group: "texts" },

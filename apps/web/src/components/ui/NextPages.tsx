@@ -8,7 +8,7 @@ import { getSiteImages } from "@/lib/site-media";
 import { openTiles, tilePictures } from "./tiles";
 
 /** Pages whose text sits in the middle width: the tiles keep the same edges. */
-const MID: NextPage[] = ["compare", "auctions", "care", "looks", "birthday", "documents", "podcast", "news", "quiz", "calculators"];
+const MID: NextPage[] = ["together", "compare", "auctions", "care", "looks", "birthday", "documents", "podcast", "news", "quiz", "calculators"];
 
 /**
  * «Go on from here»: three or four linked pages at the bottom of every inner page, so nobody meets a dead end.

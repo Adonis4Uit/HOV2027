@@ -9,7 +9,7 @@ export type NextLook = "pictures" | "simple";
 /** Every page that can be suggested at the bottom of another one: address of each tile (names in the messages, Hub.t). */
 export const TILE_HREF = {
   shop: "/shop", drops: "/drops", sold: "/shop/sold", compare: "/shop/compare", colours: "/shop/colours", auctions: "/auctions", looks: "/looks", gifts: "/gifts", care: "/care", tradein: "/trade-in", velvet: "/velvet", hunt: "/hunt",
-  passport: "/calculator", signs: "/venus", quiz: "/venus-quiz", wardrobe: "/wardrobe", fitting: "/fitting", scanner: "/scanner", birthday: "/birthday", icons: "/astrology/icons", dateNight: "/date-night",
+  passport: "/calculator", signs: "/venus", quiz: "/venus-quiz", wardrobe: "/wardrobe", fitting: "/fitting", scanner: "/scanner", birthday: "/birthday", icons: "/astrology/icons", dateNight: "/date-night", together: "/astrology/together",
   astrology: "/astrology", today: "/today", horoscope: "/horoscope", planets: "/astrology/planets", houses: "/astrology/houses", calendar: "/astrology/calendar", glossary: "/astrology/glossary",
   numerology: "/numerology", matrix: "/matrix", energies: "/matrix/energy", tarot: "/tarot", numbers: "/numbers", calculators: "/calculators", reports: "/reports", readings: "/readings",
   journal: "/journal", zine: "/zine", podcast: "/podcast", salon: "/salon", members: "/salon/members", social: "/social", atelier: "/atelier", about: "/about", help: "/help", shipping: "/shipping", documents: "/documents", extra: "/extra", news: "/whats-new", account: "/account",
@@ -40,6 +40,7 @@ export const NEXT_DEFAULT = {
   scanner: ["colours", "wardrobe", "passport", "shop"],
   birthday: ["passport", "horoscope", "gifts", "calendar"],
   dateNight: ["passport", "signs", "wardrobe", "quiz"],
+  together: ["dateNight", "passport", "matrix", "reports"],
   icons: ["signs", "journal", "wardrobe", "quiz"],
   calendar: ["today", "horoscope", "planets", "glossary"],
   glossary: ["planets", "houses", "astrology", "passport"],

@@ -18,11 +18,12 @@ export default async function AccountLayout({ children, params }: { children: Re
   const set = await getSettings();
   const lab = set.lab;
   // A section switched off in the dashboard has no page: its entry goes away too.
-  const hide = [(!set.shopEnabled || !set.sections.wishlist) && "wishlist", !set.sections.community && "community", !set.sections.community && "messages", !lab.certificate && "certificates", !lab.club && "club", !set.plus.tools.sizeGuide && "size", set.features.myCalendar === false && "calendar", set.features.myYear === false && "year"].filter(Boolean) as string[];
+  const hide = [set.features.skyLine === false && "sky", (!set.shopEnabled || !set.sections.wishlist) && "wishlist", !set.sections.community && "community", !set.sections.community && "messages", !lab.certificate && "certificates", !lab.club && "club", !set.plus.tools.sizeGuide && "size", set.features.myCalendar === false && "calendar", set.features.myYear === false && "year"].filter(Boolean) as string[];
   const ts = await getTranslations("SignsIn");
   const first = (profile?.full_name ?? user.email ?? "").split(" ")[0];
   const venus = profile?.venus_sign as Sign | null;
   const [td, tp, tcal, tclub, tcert, tcom] = await Promise.all([getTranslations("Documents"), getTranslations("Passports"), getTranslations("MyCalendar"), getTranslations("Lab.club"), getTranslations("Lab.certificate"), getTranslations("Community")]);
+  const tsky = await getTranslations("SkyLine");
   const heads = {
     orders: { title: t("nav.orders"), lead: t("leads.orders") },
     readings: { title: t("nav.readings"), lead: t("leads.readings") },
@@ -35,6 +36,7 @@ export default async function AccountLayout({ children, params }: { children: Re
     documents: { title: td("title"), lead: td("lead") },
     passports: { title: tp("title"), lead: tp("lead") },
     calendar: { title: tcal("title"), lead: tcal("lead") },
+    sky: { title: tsky("title"), lead: tsky("lead") },
     club: { title: tclub("title"), lead: tclub("lead") },
     certificates: { title: tcert("mine"), lead: tcert("mineLead") },
     community: { title: tcom("title"), lead: tcom("lead") },

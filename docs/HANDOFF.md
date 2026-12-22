@@ -2706,3 +2706,13 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   When he says «carte pronte»: Higgsfield show_generations (type image) → match the code in the prompt, last one per code → copy with `hov-import`
   (path gen/tarot/minor/<suit>-<nn>.png) → they become the pictures of the house deck, RWS stays for the classic deck.
 - 13:2x «sky» pack started.
+- 13:59–14:02 owner (after his plan renewed): go on with everything; the card prompts must call the reference picture with Higgsfield's tag; HE generates
+  the cards, we do NOT («Perché stai generando tu? Ho detto che devo farlo io»). RULE: never generate the 56 cards, nor anything on Higgsfield, unless he
+  asks for that generation. (Two test cards had been made by us without asking, 3 credits: 199.13 → 196.13; we apologised.)
+- 14:0x prompts version 2: `docs/it/PROMPT-ARCANI-MINORI.md` and the page (same address) now start from the Empress card
+  (https://houseofvenus.pl/media/tarot/03.jpg) as first picture, tag `@[Image 1](image_1)` (the form in Higgsfield's own posts; the page also offers
+  `@Image 1` and `@image1`), position of every object for the right number, no light margin. Sources: `/home/claude/cards/{scenes,place}.txt, build.py`.
+- CARDS ALREADY MADE, to include: HOV-CUPS-01 Ace of Cups = job 916cabdf-aeca-465f-95c3-46cc688e42af (good, right style).
+  NOT to use: 31666a06 (Nine of Cups, 7 goblets), 2aa457c9 (Nine, 8 goblets, no reference), afa5c8b3 (Ace made by him with the old prompt, other style).
+  Still to make: 55 (the page lists only these).
+
