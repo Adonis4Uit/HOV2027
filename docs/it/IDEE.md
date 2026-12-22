@@ -52,7 +52,7 @@ Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa i
 - Scartate: 4, 11, 22, 28.
 
 ## Approvate il 22/12 (01:59)
-- ✅ (22/12) Dalle 120: 61 numero del nome · 77 calendario personale · 85 «il mio anno» · 92 ricerca con anteprime. Anche HOV APP standalone e nuove skin / set di icone (max 40 crediti).
+- ✅ (22/12) Dalle 120: 61 numero del nome · 77 calendario personale · 85 «il mio anno» · 92 ricerca con anteprime. Anche HOV APP senza internet (APK 1.0.2) e 5 skin con sfondo fotografico + 6 set di icone (22 crediti).
 
 ## Da approvare — le 120 del 20/12, numeri 31-120 (Adonis le sta guardando)
 - **Matrice** 31 semi-3D a schermo intero (fatto) · 32 animazione del calcolo · 33 arcano + carta + capo per ogni punto ·
@@ -193,7 +193,7 @@ Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per 
 37. Notifiche intelligenti: luna nuova, eclissi, il tuo Venere che cambia segno.
 38. Armadio digitale: foto dei propri capi e outfit consigliati per il giorno astrale.
 39. Carte del giorno con diario e statistiche personali (quali arcani escono di più).
-40. Modalità offline completa (legata all'app standalone).
+40. ✅ (22/12) Modalità offline completa (legata all'app standalone).
 41. Widget con la carta e il consiglio del giorno (Android).
 42. Chat con Venere (assistente IA della casa) con memoria dei propri dati, a Venus Point.
 43. Sfide del mese (es. «7 giorni di colori del tuo segno»), con premi in Venus Point.

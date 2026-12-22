@@ -11,7 +11,7 @@
 ✅ **FATTO 22/12 (richieste 03:05–03:23):** tessuti 3D rifatti uno per uno con la loro vera trama (72) · pulsante «3D» accanto a ↻ su ogni carta · carte dei tessuti più fluide (da provare sul telefono di Adonis) · rimessi i 4 tessuti che si girano, tolti per errore dal passaporto, ora anche nelle pagine delle Veneri.
 2. ✅ (fatte il 22/12 04:00) Idee: 61 numero del nome · 77 calendario personale · 85 «il mio anno» · 92 ricerca con anteprime · C pagina pubblica delle novità.
 3. ✅ (fatte il 22/12 04:30, 22 crediti) Nuove skin e set di icone: Marmo nero, Madreperla, Seta champagne, Damasco rubino, Lino e salvia (sito e app, con sfondo fotografico) · icone Onice e oro, Madreperla, Ricamo d'oro, Cammei, Gemme, Cipria 3D. **Da fare tu:** sceglierne una in Admin › Tema del sito e in HOV APP › Design.
-4. HOV APP standalone, che funziona anche senza internet.
+4. ✅ (fatta il 22/12 05:20) HOV APP senza internet: copia sul telefono con aggiornamento da solo, cielo ricalcolato, diario che parte dopo; Admin › HOV APP › Senza internet; APK 1.0.2 con la prima copia già dentro. Guida: `docs/it/HOV-APP.md`.
 - Correzioni di Adonis (precedenza): ✅ novità in ordine di data · ✅ perla dell'ascendente con il segno · ✅ ricerca dal menu nero a tutto schermo · ✅ «Apri la pagina» nella stessa finestra e ritorno allo stesso punto.
 
 **Da fare senza aspettare**
@@ -28,6 +28,7 @@
 13. Accendere se vuoi: pezzo del giorno, capsula del segno, podcast, foto nelle recensioni (Admin › Novità).
 
 **Da provare tu sul telefono**
+- **Nuovo (22/12):** installare l'APK 1.0.2 (Releases su GitHub, 47 MB), aprirla una volta in modalità aereo; poi Altro › L'app senza internet. Tessuti: scorrono bene? Pulsante 3D. Scegliere una skin nuova (Admin › Tema del sito; HOV APP › Design).
 14. Tarocchi: cambio del mazzo (corretto il 22/12 00:35, chiudere e riaprire la pagina).
 15. Lab Test (sipario, giroscopio, email, soldi di prova), checkout, collana (Profilo), diario (HOV APP).
 16. Pentagramma 3D, anello dei segni, guardaroba, sfera; effetti delle immagini (✦) con un salvataggio vero.
@@ -133,7 +134,7 @@ energia del giorno via push/email.
 11c. Quando hai tempo: provare le correzioni del 21/12 pomeriggio (pallino grigio, PDF continuo, intestazione con immagine, schede Extra, spiegazione semplice intera, scanner «Dalla galleria», staff senza limiti).
 
 ### Grandi lavori non iniziati
-12. **HOV APP standalone**: interfaccia dentro l'APK, contenuti sincronizzati dal sito, cache, aggiornamento all'apertura / ogni X ore, impostazioni nell'app e nell'admin.
+12. ✅ (22/12) **HOV APP standalone**: interfaccia dentro l'APK, contenuti sincronizzati dal sito, cache, aggiornamento all'apertura / ogni X ore, impostazioni nell'app e nell'admin.
 13. **Mega upgrade pagina per pagina** (IN CORSO): fatti shop (look, Per la mia Venere), astrologia (oroscopo del mese, pianeti, case, glossario), matrice a schermo intero, tarocchi (22 pagine), numerologia (quadrato di Pitagora). Restano: account 22-25, uniformare tutte le pagine (26-28), le idee 1-30 approvate (vedi IDEE.md), le note di Adonis su 31-120.
 14. IN CORSO (sessione 36): 21 biografie di icone della moda — 24 icone, due per segno di Venere, su /venus/<segno>, /icons e nel Journal, ognuno con interruttore. La 23 (capsula del compleanno) è fatta il 21/12. Fatte stanotte: Venus Plus, storia della maison, colori da una foto, asta lampo, avviso nel carrello, recensioni con foto, i tuoi transiti, immagine «cielo di oggi», Podcast e voce.
 14b. Da accendere tu (spenti di default): Pezzo del giorno (Venus Lab), **Capsula del segno (Venus Lab)**, Podcast e voce (sezione nuova), foto nelle recensioni (Venus Plus). Tutto si accende anche da **Admin › Novità**.

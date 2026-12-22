@@ -40,5 +40,6 @@ export default getRequestConfig(async ({ requestLocale }) => {
   // Fabrics and silhouettes of the signs come from Admin › Venus features, everywhere the site names them.
   const over = (ns: string, f: (s: keyof typeof lines) => Tree) => Object.fromEntries(Object.entries(messages[ns] as Tree).map(([k, v]) => [k, k in lines && typeof v === "object" ? { ...v, ...f(k as keyof typeof lines) } : v])) as Tree;
   messages = { ...messages, Style: over("Style", (s) => ({ fabrics: lines[s].fabrics })), GuideSigns: over("GuideSigns", (s) => (lines[s].silhouettes ? { silhouettes: lines[s].silhouettes } : ({} as Tree))) };
-  return { locale, messages };
+  // Dates and hours in Polish (and Italian) time, whatever clock the server has: before, between midnight and one the app still showed yesterday.
+  return { locale, messages, timeZone: "Europe/Warsaw" };
 });

@@ -2618,3 +2618,11 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   off: all 32 pages open, no missing picture, taps on the menu work, three days later the sky and the date are right, a diary entry waits
   and can be changed. Setting `app_offline` (no migration). Not tested: a real member (only a pretend one), a real phone, the sending of
   the waiting diary with a real session. NEXT: APK 1.0.2 with a first copy inside (`native/android/pack.mjs`, `OfflinePack.java`).
+- 22/12 05:20 done, step 4. Web part live (50398d0) and tested on houseofvenus.pl with the network switched off: 32 pages, nothing missing.
+  Apps 1.0.2 (dfa7083): workflow run green, Release `native-v1.0.2`; the published APK (47 MB) was opened and holds 96 pages and 525 files,
+  none missing. The Java code was compiled against the Android library here; NOT tried on a phone.
+- 22/12 05:20 time zone: `i18n/request.ts` now says `Europe/Warsaw`. The hosting clock is UTC, so before the app showed yesterday's date
+  between midnight and one, and hours one hour back.
+- Local dashboard preview (never commit): in `lib/supabase/server.ts` › `getSession`, return a pretend admin when `HOV_LOCAL_PREVIEW=1`
+  (`profile: { role: "admin", locale: "it", … }`), build, start the server with that variable, then put the file back and build again.
+- The approved list of 22/12 01:59 is finished. NEXT: what the owner says after trying; «Mega upgrade» account pages 22–25 and pages 26–28.

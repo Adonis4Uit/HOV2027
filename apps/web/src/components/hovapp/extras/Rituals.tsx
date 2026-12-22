@@ -51,7 +51,7 @@ export function Rituals({ events: all, signs }: { events: MoonEvent[]; signs: Re
             <button key={x.at} type="button" onClick={() => setPick(i)} className={cn("shrink-0 rounded-2xl border px-4 py-3 text-left transition-colors", i === pick ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)]/12" : "border-white/12")}>
               <span className="block text-2xl leading-none">{x.kind === "new" ? "🌑" : "🌕"}</span>
               <span className="mt-1 block text-[10px] tracking-[0.18em] uppercase">{t(x.kind)}</span>
-              <span className="block text-xs opacity-70">{new Date(x.at).toLocaleDateString(locale, { day: "numeric", month: "short" })}</span>
+              <span className="block text-xs opacity-70">{new Date(x.at).toLocaleDateString(locale, { day: "numeric", month: "short", timeZone: "Europe/Warsaw" })}</span>
             </button>
           ))}
         </div>

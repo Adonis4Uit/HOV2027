@@ -1,6 +1,6 @@
 # Messaggio per riprendere (da incollare in un nuovo account Claude)
 
-> Aggiornato alla fine di ogni sessione. Ultimo: sessione 38 (ancora aperta), 22/12/2026 ore 00:10.
+> Aggiornato alla fine di ogni sessione. Ultimo: sessione 38 (ancora aperta), 22/12/2026 ore 05:25.
 > Il sito online: vedi l'ultimo commit di `main` (tutto pubblicato; HANDOFF «Session 37» dice cosa è dove).
 
 ```
@@ -19,7 +19,7 @@ sito e della dashboard esiste in polacco (predefinito), inglese e italiano.
 2) DA LEGGERE PRIMA DI TOCCARE QUALSIASI COSA (in quest'ordine)
 - CLAUDE.md (le regole fisse: lingue, segreti, crediti Higgsfield economici, versioni app native, cookie/legale,
   liste vive, messaggio di fine sessione, documentare DURANTE il lavoro – regola 17).
-- docs/PROJECT.md (cosa esiste e come funziona) e docs/HANDOFF.md: leggi bene le sessioni 35, 36 e 37 (in fondo).
+- docs/PROJECT.md (cosa esiste e come funziona) e docs/HANDOFF.md: leggi bene le sessioni 36, 37 e 38 (in fondo).
 - docs/it/LISTA-LAVORI.md (cosa resta, cosa è in pausa, cose da fare per me), docs/it/IDEE.md (idee approvate e da
   approvare), questo file docs/it/RIPRESA.md.
 - Guide per settore (inglese in docs/, italiano in docs/it/): REPORTS.md / REPORT.md, AI.md / IA.md, FILES.md / FILE.md,
@@ -42,7 +42,7 @@ sito e della dashboard esiste in polacco (predefinito), inglese e italiano.
 - Prova del PDF dei report in locale: copia lib/pdf/markdown-pdf.ts con font standard (vedi HANDOFF 15:23) + pdftoppm.
 - Prova di disegni su canvas: esbuild in /opt/npm-tools/node_modules/esbuild/bin/esbuild + Playwright.
 - Prova locale possibile: `pnpm build` in apps/web, poi `node .next/standalone/apps/web/server.js` (PORT=3311) e
-  Playwright (`PW=$(npm root -g)/playwright node test.js`); la pagina «Torniamo presto» va tolta nel test. L'admin no (serve login).
+  Playwright (`PW=$(npm root -g)/playwright node test.js`); la pagina «Torniamo presto» va tolta nel test. Per l'admin: HANDOFF sessione 38 (finta sessione in locale, mai da pubblicare).
 - Controllo funzioni: `npm i -g deno`, copia supabase/functions in /tmp con deno.json {"nodeModulesDir":"auto"}, `deno check`.
 - Mai nominare l'IA nelle funzioni per le clienti (si dice «Report di HOV»); le pagine legali invece sì.
 - Tutto deve essere modificabile dalla dashboard, con «torna al predefinito»; tema chiaro e scuro; campi numerici con NumInput.
@@ -59,6 +59,11 @@ sipario del report; Admin › Lab Test; Admin › Editor del pannello; checkout 
 (soldi e punti di prova degli admin, menu «Solo per me», nomi delle carte per mazzo); tarocchi che cambiano mazzo subito
 (chiedimi se sul mio telefono ora funziona); 24 icone di stile; pezzi 3D vecchi migliorati; effetti delle immagini con
 «Salva come nuova»; admin controllato a 390 px; chiave fissa delle azioni (scripts/next-build.mjs).
+Nella notte del 22/12 (tutto online): 6 pezzi 3D; idee 61, 77, 85, 92 e pagina pubblica delle novità; EDIZIONE GUARDAROBA (colori,
+fantasie, 6 tessuti vivi per segno, Admin › Caratteristiche delle Veneri con Predefinito / Origine / preset); ogni tessuto in 3D con la
+sua vera trama e il pulsante «3D» sulla carta; scelta del mazzo in cima ai tarocchi; 5 skin con sfondo fotografico per sito e app e 6 set
+di icone (le scelgo io dal pannello); HOV APP SENZA INTERNET (Altro › L'app senza internet; Admin › HOV APP › Senza internet; guida
+docs/it/HOV-APP.md) e APK 1.0.2 con la prima copia dentro; date e ore del sito sempre in ora polacca.
 DOPO: docs/it/LISTA-LAVORI.md, parte «ADESSO: cosa resta davvero».
 
 4) A CHE PUNTO SIAMO (sessioni 36-37, 21/12)
@@ -75,16 +80,17 @@ pagina di pianeta (Funzioni › «Pianeti 3D»), n. 7 prima parte (bordo d'oro d
 Numerologia; n. 9 era già fatta (matrice 3D).
 
 5) DA FARE ADESSO (in ordine) — tutto anche nell'HOV APP con la sua grafica
-a. Chiedimi com'è andata sul telefono: tarocchi (cambio mazzo), Lab Test, checkout, pezzi 3D.
-b. Le idee che approvo tra 3D 11–30 e 42–50, 31–120, A/B/C (IDEE.md).
+a. Chiedimi com'è andata sul telefono: tessuti (scorrono bene?), app senza internet e APK 1.0.2, tarocchi (cambio mazzo), Lab Test,
+   checkout, pezzi 3D.
+b. Le idee che approvo tra le 3D 11–13, 16, 18, 20, 21, 23–30, 43–50, le altre 31–120, A e B (IDEE.md).
 c. Mega upgrade: account (22–25), aspetto uguale per tutte le pagine (26–28).
-In pausa: HOV APP standalone, manichino/camerino. ADOStudio AI lo segue un altro account: non toccarlo.
+In pausa: manichino/camerino. ADOStudio AI lo segue un altro account: non toccarlo.
 
 6) COSE CHE DEVO FARE IO (ricordamele)
 NIP / REGON e dati aziendali; copiare la cassaforte sul server (serve la mia password); chiavi NanoGPT, Stripe,
 Furgonetka; rendere privato il repository; provare le app native; controllare il video di Venere; scegliere il tipo
-di Gemini in Costi (ora l'account ha la fatturazione); guardare la sezione «IA semplice»; Higgsfield: 298,63 crediti
-il 21/12 sera, quando staranno per finire farò un nuovo abbonamento / account da collegare a tutti gli account Claude;
+di Gemini in Costi (ora l'account ha la fatturazione); guardare la sezione «IA semplice»; Higgsfield: circa 203 crediti
+il 22/12 mattina, quando staranno per finire farò un nuovo abbonamento / account da collegare a tutti gli account Claude;
 accendere se voglio: capsula del segno, pezzo del giorno, podcast, foto nelle recensioni
 (tutto anche da Admin › Novità); provare buono regalo, PDF di un report, stampa del passaporto, scheda Aspetto.
 
