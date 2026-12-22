@@ -2596,3 +2596,15 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   3D» for every fabric, «Foto piatta» for photos of your own.
   Checked: pictures of all 72 cloths, phone 390 px and computer, passport, care guide, editor (local preview, no real save).
   Same page in the same slow test browser: old version 16 frames a second, new one 31. NOT checked: a real phone (the owner tells us).
+- 22/12 04:05 pushed (a630619), checked live (flat pictures, Venus pages in it/pl, passport, care, app).
+- 22/12 04:30 done, step 3 of the approved list: skins and icon sets, 22 credits (11 pictures `nano_banana_2`, all good at the first try).
+  Five skins with a photographic background: marble, nacre, champagne (silk), damask, linen. `lib/textures.ts` (names, strength), pictures
+  `public/media/textures/<id>-{light,dark}.webp` (jobs 80a66f1f marble, c1eb8313 nacre, 85b275b8 silk, e21fff85 damask, f32a929f linen).
+  Site: `lib/site-themes.ts` (`Skin.tex/icons`, `SiteTheme.tex {id,k}`, `themeTexture`, one fixed `body::before` in `themeCss`), Admin ›
+  Theme Site: background, strength, «also use the matching icons». App: same five as palettes (`app-skins.ts`, `SKINS_V4`, `skinsV: 4`,
+  switched on for members like the earlier ones), designs and backdrops (`app-brand.ts`, `.hov-app-tex` in globals.css), button «Use these
+  colours» in the design editor. Six picture icon sets of nine icons (seven tabs + mannequin and eye for the app, `FULL_SETS`,
+  `appTabName`): onyx bbe6c657, pearl 784a3163, thread 05ae6d69, cameo ae2069b3, gem 92b2eaec, powder 3213e83d →
+  `public/media/tabs/<set>/`. The look online does not change until the owner chooses one.
+  Checked in a local preview at 390 and 1280 px, light and dark, site and app; not checked: a real save from the dashboard.
+- NEXT: step 4, HOV APP standalone, working offline.

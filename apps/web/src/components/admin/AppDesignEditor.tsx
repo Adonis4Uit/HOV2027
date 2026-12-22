@@ -8,11 +8,12 @@ import { TabIcon, type TabSet } from "@/components/icons/TabIcons";
 import { useRouter } from "@/i18n/navigation";
 import { setSetting } from "@/lib/save-setting";
 import {
-  APP_BGS, APP_BRAND_DEFAULT, APP_SITE_DEFAULT, APP_DESIGNS, APP_DOCKS, APP_FONTS_BODY, APP_FONTS_DISPLAY, APP_HEADERS, APP_HOME_DEFAULT, APP_HOME_LABEL, APP_ICON_SETS, APP_TAB_ICON, APP_TAB_SETKEY, APP_TABS_DEFAULT,
+  APP_BGS, APP_BRAND_DEFAULT, APP_SITE_DEFAULT, APP_DESIGNS, APP_DOCKS, APP_FONTS_BODY, APP_FONTS_DISPLAY, APP_HEADERS, APP_HOME_DEFAULT, APP_HOME_LABEL, APP_ICON_SETS, APP_TAB_ICON, appTabName, APP_TABS_DEFAULT,
   DESIGNS, FONT_CSS, FONT_LABEL, resolveLook, type AppBrand, type AppDesign, type AppTab, type L3,
 } from "@/lib/app-brand";
 import { APP_MATS, APP_SKINS, SKIN_SWATCH, type AppSkin } from "@/lib/app-skins";
 import { cn } from "@/lib/cn";
+import { isTexture, texUrl } from "@/lib/textures";
 import { DevicePreview } from "./DevicePreview";
 import { ImageUploader } from "./ImageUploader";
 import { OpeningEditor } from "./OpeningEditor";
@@ -29,10 +30,10 @@ const T = {
     asSkin: "Come la skin", display: "Carattere dei titoli", body: "Carattere dei testi", dock: "Menu in basso", header: "Testata", bg: "Sfondo", icons: "Icone del menu", radius: "Angoli", labels: "Nomi sotto le icone", stars: "Quantità di stelle", premium: "Pulsante Premium in alto",
     docks: { pill: "Capsula", bar: "Barra piena", float: "Pillola fluttuante", orbit: "Orbita (cerchio sull'attivo)", glass: "Vetro dorato" },
     headers: { glass: "Vetro (logo a sinistra)", solid: "Piena (logo a sinistra)", center: "Logo al centro" },
-    bgs: { stars: "Stelle", aurora: "Aurora", grain: "Grana della carta", velvet: "Velluto", plain: "Sobrio (una luce dall'alto)", mesh: "Sfumatura morbida (per il vetro)", none: "Nessuno" },
+    bgs: { stars: "Stelle", aurora: "Aurora", grain: "Grana della carta", velvet: "Velluto", plain: "Sobrio (una luce dall'alto)", mesh: "Sfumatura morbida (per il vetro)", marble: "Marmo (foto)", nacre: "Madreperla (foto)", silk: "Seta (foto)", damask: "Damasco (foto)", linen: "Lino (foto)", none: "Nessuno" },
     mix: "Mescola le skin", mixLead: "Prendi ogni parte da una skin diversa: per esempio i colori di Vetro artico e il menu di Studio. Vale per tutti quelli che usano l'app; «Come la skin» rimette la parte della skin scelta sopra.", mixColors: "Colori (per tutti, finché non li cambi)", mixMenu: "Menu come", mixHeader: "Testata come", mixBg: "Sfondo come", mixFonts: "Caratteri come", mixIcons: "Icone come", mixShape: "Angoli e nomi come", mixCards: "Schede come", mixMixed: "— misto —", mixAll: "Tutto come la skin scelta",
     mat: "Schede", mats: { std: "Luminose (classiche)", pro: "Pro: piatte e sobrie", glass: "Vetro satinato", couture: "Couture: morbide, bordo luminoso" },
-    setNames: { house: "Della casa", classic: "Linea", celeste: "Celeste", deco: "Déco", solid: "Piene", orbit: "Orbite", duo: "Due toni", gold: "Gioielli d'oro", enamel: "Smalto celeste" },
+    setNames: { house: "Della casa", classic: "Linea", celeste: "Celeste", deco: "Déco", solid: "Piene", orbit: "Orbite", duo: "Due toni", gold: "Gioielli d'oro", enamel: "Smalto celeste", onyx: "Onice e oro", pearl: "Madreperla", thread: "Ricamo d'oro", cameo: "Cammei", gem: "Gemme", powder: "Cipria 3D" },
     on: "Sì", off: "No", brand: "Nome, titolo e icona dell'app", name: "Nome dell'app (logo)", sub: "Sottotitolo del logo", title: "Titolo nella scheda del browser", icon: "Icona dell'app installata (quadrata, 512 px)", iconHelp: "Vale per «Aggiungi a schermata Home». Vuoto: l'icona blu della HOV Venus App.", iconNow: "Icona in uso: quella della HOV Venus App (diversa da quella di House of Venus).", opening: "Apertura dell'app e app installata (HOV Venus App)", empty: "Vuoto = testo predefinito",
     colors: "Colori sopra la tavolozza", colorsLead: "Questi colori si posano sopra qualsiasi colorazione scelta dagli utenti. Vuoto = quelli della colorazione.",
     col: { accent: "Accento (oro)", glow: "Luce", ink: "Testo", bg: "Fondo", panel: "Pannelli" }, clear: "Togli",
@@ -46,10 +47,10 @@ const T = {
     asSkin: "As the skin", display: "Heading font", body: "Text font", dock: "Bottom menu", header: "Header", bg: "Backdrop", icons: "Menu icons", radius: "Corners", labels: "Names under the icons", stars: "Number of stars", premium: "Premium button at the top",
     docks: { pill: "Capsule", bar: "Solid bar", float: "Floating pill", orbit: "Orbit (circle on the active one)", glass: "Golden glass" },
     headers: { glass: "Glass (logo left)", solid: "Solid (logo left)", center: "Logo in the centre" },
-    bgs: { stars: "Stars", aurora: "Aurora", grain: "Paper grain", velvet: "Velvet", plain: "Sober (one light from the top)", mesh: "Soft gradient (for glass)", none: "None" },
+    bgs: { stars: "Stars", aurora: "Aurora", grain: "Paper grain", velvet: "Velvet", plain: "Sober (one light from the top)", mesh: "Soft gradient (for glass)", marble: "Marble (photo)", nacre: "Mother-of-pearl (photo)", silk: "Silk (photo)", damask: "Damask (photo)", linen: "Linen (photo)", none: "None" },
     mix: "Mix the skins", mixLead: "Take each part from a different skin: for example the colours of Arctic glass and the menu of Studio. It applies to everyone who uses the app; “As the skin” puts back the part of the skin chosen above.", mixColors: "Colours (for everyone, until you change them)", mixMenu: "Menu like", mixHeader: "Header like", mixBg: "Backdrop like", mixFonts: "Fonts like", mixIcons: "Icons like", mixShape: "Corners and names like", mixCards: "Cards like", mixMixed: "— mixed —", mixAll: "Everything as the chosen skin",
     mat: "Cards", mats: { std: "Glowing (classic)", pro: "Pro: flat and sober", glass: "Frosted glass", couture: "Couture: soft, glowing edge" },
-    setNames: { house: "The house's", classic: "Line", celeste: "Celestial", deco: "Deco", solid: "Solid", orbit: "Orbits", duo: "Two-tone", gold: "Gold charms", enamel: "Celestial enamel" },
+    setNames: { house: "The house's", classic: "Line", celeste: "Celestial", deco: "Deco", solid: "Solid", orbit: "Orbits", duo: "Two-tone", gold: "Gold charms", enamel: "Celestial enamel", onyx: "Onyx & gold", pearl: "Mother-of-pearl", thread: "Gold embroidery", cameo: "Cameos", gem: "Gemstones", powder: "Powder 3D" },
     on: "Yes", off: "No", brand: "App name, title and icon", name: "App name (logo)", sub: "Logo subtitle", title: "Browser tab title", icon: "Icon of the installed app (square, 512 px)", iconHelp: "Used for “Add to Home screen”. Empty: the blue HOV Venus App icon.", iconNow: "Icon in use: the HOV Venus App one (different from House of Venus).", opening: "App opening and installed app (HOV Venus App)", empty: "Empty = default text",
     colors: "Colours over the palette", colorsLead: "These colours sit on top of whatever palette members choose. Empty = the palette's own.",
     col: { accent: "Accent (gold)", glow: "Light", ink: "Text", bg: "Background", panel: "Panels" }, clear: "Clear",
@@ -63,10 +64,10 @@ const T = {
     asSkin: "Jak skórka", display: "Krój tytułów", body: "Krój tekstu", dock: "Menu na dole", header: "Nagłówek", bg: "Tło", icons: "Ikony menu", radius: "Narożniki", labels: "Nazwy pod ikonami", stars: "Liczba gwiazd", premium: "Przycisk Premium u góry",
     docks: { pill: "Kapsuła", bar: "Pełny pasek", float: "Pływająca pigułka", orbit: "Orbita (koło na aktywnej)", glass: "Złote szkło" },
     headers: { glass: "Szkło (logo z lewej)", solid: "Pełny (logo z lewej)", center: "Logo pośrodku" },
-    bgs: { stars: "Gwiazdy", aurora: "Zorza", grain: "Ziarno papieru", velvet: "Aksamit", plain: "Stonowane (jedno światło z góry)", mesh: "Miękki gradient (do szkła)", none: "Brak" },
+    bgs: { stars: "Gwiazdy", aurora: "Zorza", grain: "Ziarno papieru", velvet: "Aksamit", plain: "Stonowane (jedno światło z góry)", mesh: "Miękki gradient (do szkła)", marble: "Marmur (zdjęcie)", nacre: "Masa perłowa (zdjęcie)", silk: "Jedwab (zdjęcie)", damask: "Adamaszek (zdjęcie)", linen: "Len (zdjęcie)", none: "Brak" },
     mix: "Mieszaj skórki", mixLead: "Weź każdą część z innej skórki: np. kolory Szkła arktycznego i menu Studia. Dotyczy wszystkich korzystających z aplikacji; „Jak skórka” przywraca część skórki wybranej wyżej.", mixColors: "Kolory (dla wszystkich, dopóki ich nie zmienisz)", mixMenu: "Menu jak", mixHeader: "Nagłówek jak", mixBg: "Tło jak", mixFonts: "Kroje jak", mixIcons: "Ikony jak", mixShape: "Narożniki i nazwy jak", mixCards: "Karty jak", mixMixed: "— mieszane —", mixAll: "Wszystko jak wybrana skórka",
     mat: "Karty", mats: { std: "Świetliste (klasyczne)", pro: "Pro: płaskie i stonowane", glass: "Matowe szkło", couture: "Couture: miękkie, świetlista krawędź" },
-    setNames: { house: "Domu", classic: "Linia", celeste: "Niebiańskie", deco: "Deco", solid: "Pełne", orbit: "Orbity", duo: "Dwa tony", gold: "Złote zawieszki", enamel: "Niebiańska emalia" },
+    setNames: { house: "Domu", classic: "Linia", celeste: "Niebiańskie", deco: "Deco", solid: "Pełne", orbit: "Orbity", duo: "Dwa tony", gold: "Złote zawieszki", enamel: "Niebiańska emalia", onyx: "Onyks i złoto", pearl: "Masa perłowa", thread: "Złoty haft", cameo: "Kamee", gem: "Klejnoty", powder: "Pudrowe 3D" },
     on: "Tak", off: "Nie", brand: "Nazwa, tytuł i ikona aplikacji", name: "Nazwa aplikacji (logo)", sub: "Podtytuł logo", title: "Tytuł karty przeglądarki", icon: "Ikona zainstalowanej aplikacji (kwadrat, 512 px)", iconHelp: "Dla „Dodaj do ekranu głównego”. Puste: niebieska ikona HOV Venus App.", iconNow: "Używana ikona: HOV Venus App (inna niż House of Venus).", opening: "Otwarcie aplikacji i zainstalowana aplikacja (HOV Venus App)", empty: "Puste = tekst domyślny",
     colors: "Kolory nad paletą", colorsLead: "Te kolory kładą się na każdej palecie wybranej przez użytkowników. Puste = kolory palety.",
     col: { accent: "Akcent (złoto)", glow: "Światło", ink: "Tekst", bg: "Tło", panel: "Panele" }, clear: "Usuń",
@@ -148,7 +149,10 @@ export function AppDesignEditor({ initial, defaultSkin, inApp = false, fontClass
               <DesignCard key={k} k={k} on={b.design === k} onPick={() => set({ design: k })} locale={L} skin={defaultSkin} />
             ))}
           </div>
-          <p className="mt-3 text-xs text-black/50 dark:text-white/50">{t.suggested}: {DESIGNS[b.design].skin}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-black/50 dark:text-white/50">
+            <span>{t.suggested}: {skinNames?.[DESIGNS[b.design].skin] ?? DESIGNS[b.design].skin}</span>
+            {onPalette && defaultSkin !== DESIGNS[b.design].skin && <button type="button" onClick={() => onPalette(DESIGNS[b.design].skin)} className="rounded-full border border-[#C6A15B] px-3 py-1.5 text-[#8a6a2f] dark:text-[#E3C27E]">{{ pl: "Użyj tych kolorów", en: "Use these colours", it: "Usa questi colori" }[L]}</button>}
+          </div>
         </Card>
 
         {/* Mix the skins */}
@@ -229,7 +233,7 @@ export function AppDesignEditor({ initial, defaultSkin, inApp = false, fontClass
             <span className="text-sm">{t.icons}:</span>
             {(["today", "venus", "oracle", "fitting", "scanner", "me"] as const).map((k) => (
               <span key={k} className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 dark:border-white/15">
-                {look.icons === "house" ? <Icon name={APP_TAB_ICON[k] as IconName} className="h-5 w-5" /> : <TabIcon set={look.icons as TabSet} name={APP_TAB_SETKEY[k]} className="h-5 w-5" />}
+                {look.icons === "house" ? <Icon name={APP_TAB_ICON[k] as IconName} className="h-5 w-5" /> : <TabIcon set={look.icons as TabSet} name={appTabName(look.icons, k)} className="h-5 w-5" />}
               </span>
             ))}
             <label className="ml-auto flex items-center gap-2 text-sm">
@@ -358,7 +362,7 @@ function TabRow({ x, i, n, t, L, up, look, onChange, onMove }: { x: AppTab; i: n
           <button type="button" aria-label="↓" disabled={i === n - 1} onClick={() => onMove(1)} className="px-1 text-xs disabled:opacity-25">▼</button>
         </span>
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/10 dark:border-white/15">
-          {x.img ? <img src={x.img} alt="" className="h-6 w-6 object-contain" /> : x.icon ? <Icon name={x.icon as IconName} className="h-5 w-5" /> : look === "house" ? <Icon name={APP_TAB_ICON[x.key] as IconName} className="h-5 w-5" /> : <TabIcon set={look as TabSet} name={APP_TAB_SETKEY[x.key]} className="h-5 w-5" />}
+          {x.img ? <img src={x.img} alt="" className="h-6 w-6 object-contain" /> : x.icon ? <Icon name={x.icon as IconName} className="h-5 w-5" /> : look === "house" ? <Icon name={APP_TAB_ICON[x.key] as IconName} className="h-5 w-5" /> : <TabIcon set={look as TabSet} name={appTabName(look, x.key)} className="h-5 w-5" />}
         </span>
         <span className="min-w-0 flex-1 text-sm font-medium">{x.label[L] || tabKeyLabel[x.key]![L]}</span>
         <label className="flex items-center gap-2 text-xs">
@@ -397,6 +401,7 @@ function DesignCard({ k, on, onPick, locale, skin }: { k: AppDesign; on: boolean
         {d.bg === "aurora" && <span aria-hidden className="absolute -inset-4 opacity-70 blur-xl" style={{ background: `radial-gradient(40% 30% at 25% 35%, ${w.accent}, transparent 70%), radial-gradient(40% 30% at 75% 25%, ${w.halo}, transparent 70%)` }} />}
         {d.bg === "velvet" && <span aria-hidden className="absolute inset-0" style={{ background: "repeating-linear-gradient(90deg, rgba(0,0,0,.3) 0 6%, rgba(255,255,255,.05) 9%, rgba(0,0,0,.25) 14%)" }} />}
         {d.bg === "mesh" && <span aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(60% 40% at 10% 10%, ${w.halo}, transparent 70%), radial-gradient(55% 40% at 95% 30%, ${w.accent}55, transparent 70%), radial-gradient(70% 45% at 40% 100%, ${w.halo}aa, transparent 70%)` }} />}
+        {isTexture(d.bg) && <span aria-hidden className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${texUrl(d.bg, "dark")})`, opacity: 0.9 }} />}
         {d.bg === "grain" && <span aria-hidden className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,.4) 1px, transparent 1px)", backgroundSize: "3px 3px" }} />}
         <span className={cn("absolute inset-x-0 top-0 flex h-8 items-center gap-1.5 px-2.5", d.header === "solid" && "bg-black/40", d.header === "center" && "justify-center")}>
           <span className="h-4 w-4 rounded-[5px]" style={{ background: `radial-gradient(circle at 30% 25%, #fff, ${w.accent} 55%, ${w.halo})` }} />

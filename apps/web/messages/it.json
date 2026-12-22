@@ -3682,7 +3682,12 @@
         "glassice": "Vetro ghiaccio",
         "glassrose": "Vetro rosa",
         "glasssmoke": "Vetro fumé",
-        "silk": "Seta"
+        "silk": "Seta",
+        "marble": "Marmo",
+        "nacre": "Madreperla",
+        "champagne": "Champagne",
+        "damask": "Damasco",
+        "linen": "Salvia"
       },
       "adminTitle": "Pannello admin HOV APP",
       "adminText": "Aspetto, skin, scanner e tutti i testi dell'app, sincronizzati con il sito.",

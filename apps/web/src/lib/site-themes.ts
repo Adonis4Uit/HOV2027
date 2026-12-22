@@ -1,3 +1,5 @@
+import type { TabSet } from "@/components/icons/TabIcons";
+import { isTexture, TEX_K, texUrl, type TextureId } from "./textures";
 import { normalizeOpening, SITE_OPENING_DEFAULT, type Opening } from "./opening";
 /**
  * Site skins (Admin › Theme Site, settings key "site_theme"). A skin is a full set of colour tokens for the light and
@@ -7,7 +9,7 @@ import { normalizeOpening, SITE_OPENING_DEFAULT, type Opening } from "./opening"
 export const THEME_TOKENS = ["bg", "surface", "ink", "muted", "hairline", "gold", "plum", "celeste", "rose"] as const;
 export type ThemeToken = (typeof THEME_TOKENS)[number];
 export type Palette = Record<ThemeToken, string>;
-export type Skin = { id: string; name: Record<"pl" | "en" | "it", string>; light: Palette; dark: Palette };
+export type Skin = { id: string; name: Record<"pl" | "en" | "it", string>; light: Palette; dark: Palette; /** Its photographic background and the icon set that goes with it (22/12/2026). */ tex?: TextureId; icons?: TabSet };
 
 export const SKINS: Skin[] = [
   {
@@ -64,6 +66,36 @@ export const SKINS: Skin[] = [
     light: { bg: "#F6EFE6", surface: "#EDDFCF", ink: "#24160E", muted: "#7A6656", hairline: "#E0CDB8", gold: "#B4582E", plum: "#6B3A26", celeste: "#9DB2B0", rose: "#D9A38A" },
     dark: { bg: "#120B07", surface: "#21150E", ink: "#F3E7DA", muted: "#AA968A", hairline: "#3B2A1F", gold: "#E28A5C", plum: "#7A3E28", celeste: "#9DB2B0", rose: "#D9A38A" },
   },
+  {
+    id: "marble", tex: "marble", icons: "onyx",
+    name: { pl: "Czarny marmur", en: "Black marble", it: "Marmo nero" },
+    light: { bg: "#F5F4F1", surface: "#E9E7E2", ink: "#111111", muted: "#605D58", hairline: "#D5D2CB", gold: "#A17C34", plum: "#26231F", celeste: "#9AA5AE", rose: "#C2A78F" },
+    dark: { bg: "#0A0A0B", surface: "#151517", ink: "#F1EDE4", muted: "#9B968D", hairline: "#29282A", gold: "#DDBB74", plum: "#3B352C", celeste: "#9AA5AE", rose: "#C9AF97" },
+  },
+  {
+    id: "nacre", tex: "nacre", icons: "pearl",
+    name: { pl: "Masa perłowa", en: "Mother-of-pearl", it: "Madreperla" },
+    light: { bg: "#F7F3F1", surface: "#ECE6E6", ink: "#221C26", muted: "#6D6472", hairline: "#DBD1D4", gold: "#A0705C", plum: "#6C5577", celeste: "#8FAFC9", rose: "#D3A7AE" },
+    dark: { bg: "#100E15", surface: "#1B1822", ink: "#F1ECF2", muted: "#A49BAC", hairline: "#302A39", gold: "#E0C3A8", plum: "#6C5577", celeste: "#A5C3DA", rose: "#DDB2BA" },
+  },
+  {
+    id: "champagne", tex: "silk", icons: "powder",
+    name: { pl: "Jedwab szampański", en: "Champagne silk", it: "Seta champagne" },
+    light: { bg: "#F8F1E7", surface: "#EFE3D3", ink: "#2A1D14", muted: "#746150", hairline: "#E2D2BD", gold: "#A5743E", plum: "#6A4530", celeste: "#A9B4BC", rose: "#D8AE98" },
+    dark: { bg: "#130D09", surface: "#211811", ink: "#F5E9DA", muted: "#AC9985", hairline: "#3A2C20", gold: "#E3BE8C", plum: "#7A5238", celeste: "#A9B4BC", rose: "#DDB5A0" },
+  },
+  {
+    id: "damask", tex: "damask", icons: "thread",
+    name: { pl: "Rubinowy adamaszek", en: "Ruby damask", it: "Damasco rubino" },
+    light: { bg: "#F8EFEE", surface: "#F0DFDE", ink: "#2B0D15", muted: "#7C5D63", hairline: "#E3C9C9", gold: "#9C6B3C", plum: "#7A1633", celeste: "#AFA6BE", rose: "#D99AA0" },
+    dark: { bg: "#14060B", surface: "#230D15", ink: "#F6E6E0", muted: "#B1959A", hairline: "#421C28", gold: "#E3B877", plum: "#8E1D3F", celeste: "#B5ACC4", rose: "#E2A3A9" },
+  },
+  {
+    id: "linen", tex: "linen", icons: "cameo",
+    name: { pl: "Len i szałwia", en: "Linen & sage", it: "Lino e salvia" },
+    light: { bg: "#F3F3EA", surface: "#E5E8DA", ink: "#1B2318", muted: "#5E6756", hairline: "#CFD5C2", gold: "#857338", plum: "#4C6144", celeste: "#93ADA8", rose: "#CDAE98" },
+    dark: { bg: "#0C110B", surface: "#171E15", ink: "#EDEEDF", muted: "#9CA593", hairline: "#2B3527", gold: "#CFC07E", plum: "#55704B", celeste: "#9DB8B3", rose: "#D3B5A0" },
+  },
 ];
 
 /** Site effects (Admin › Theme Site › Effects). Default = the look the site had from the start. */
@@ -85,8 +117,8 @@ export type SiteFx = {
 };
 export const FX_DEFAULT: SiteFx = { nav: "orb", cursor: "off", pointer: "default", sky: "off", curtainColor: "#5a0f22", curtainMark: "♀", curtainLogo: "" };
 
-export type SiteTheme = { skin: string; light: Partial<Palette>; dark: Partial<Palette>; mode: "light" | "dark"; fx: SiteFx; /** Opening screen and installed web app (lib/opening.ts). */ opening: Opening };
-export const THEME_DEFAULT: SiteTheme = { skin: "venus", light: {}, dark: {}, mode: "light", fx: FX_DEFAULT, opening: SITE_OPENING_DEFAULT };
+export type SiteTheme = { skin: string; light: Partial<Palette>; dark: Partial<Palette>; mode: "light" | "dark"; /** Background picture: "" = the skin's own, "none", or one of TEXTURES; k = strength 0–1, null = its default. */ tex: { id: TextureId | "" | "none"; k: number | null }; fx: SiteFx; /** Opening screen and installed web app (lib/opening.ts). */ opening: Opening };
+export const THEME_DEFAULT: SiteTheme = { skin: "venus", light: {}, dark: {}, mode: "light", tex: { id: "", k: null }, fx: FX_DEFAULT, opening: SITE_OPENING_DEFAULT };
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const clean = (o: unknown): Partial<Palette> =>
@@ -95,6 +127,7 @@ const clean = (o: unknown): Partial<Palette> =>
 export function normalizeTheme(v: unknown): SiteTheme {
   const o = (v ?? {}) as Record<string, unknown>;
   const f = (o.fx ?? {}) as Record<string, unknown>;
+  const tx = (o.tex ?? {}) as Record<string, unknown>;
   const fx: SiteFx = {
     nav: NAV_FX.find((x) => x === f.nav) ?? FX_DEFAULT.nav,
     cursor: CURSOR_FX.find((x) => x === f.cursor) ?? FX_DEFAULT.cursor,
@@ -104,7 +137,7 @@ export function normalizeTheme(v: unknown): SiteTheme {
     curtainMark: typeof f.curtainMark === "string" ? f.curtainMark.slice(0, 4) : FX_DEFAULT.curtainMark,
     curtainLogo: typeof f.curtainLogo === "string" && /^(https?:\/\/|\/)/.test(f.curtainLogo) ? f.curtainLogo : "",
   };
-  return { skin: SKINS.some((s) => s.id === o.skin) ? (o.skin as string) : "venus", light: clean(o.light), dark: clean(o.dark), mode: o.mode === "dark" ? "dark" : "light", fx, opening: normalizeOpening(o.opening, SITE_OPENING_DEFAULT) };
+  return { skin: SKINS.some((s) => s.id === o.skin) ? (o.skin as string) : "venus", light: clean(o.light), dark: clean(o.dark), mode: o.mode === "dark" ? "dark" : "light", tex: { id: isTexture(tx.id) ? tx.id : tx.id === "none" ? "none" : "", k: typeof tx.k === "number" && Number.isFinite(tx.k) ? Math.max(0.05, Math.min(1, tx.k)) : null }, fx, opening: normalizeOpening(o.opening, SITE_OPENING_DEFAULT) };
 }
 
 /** The palettes actually worn: the skin, then the owner's overrides. */
@@ -113,10 +146,21 @@ export function themePalettes(t: SiteTheme): { light: Palette; dark: Palette } {
   return { light: { ...s.light, ...t.light }, dark: { ...s.dark, ...t.dark } };
 }
 
+/** The background picture actually worn and its strength in the light and the dark mode; null = none. */
+export function themeTexture(t: SiteTheme): { id: TextureId; k: [number, number] } | null {
+  const own = SKINS.find((x) => x.id === t.skin)?.tex;
+  const id = t.tex?.id === "none" ? undefined : t.tex?.id || own;
+  if (!id) return null;
+  return { id, k: t.tex?.k == null ? TEX_K[id] : [t.tex.k, t.tex.k] };
+}
+
 /** CSS for the html element: beats the base tokens, while inner skins (the HOV APP) keep their own. */
 export function themeCss(t: SiteTheme): string {
-  if (t.skin === "venus" && !Object.keys(t.light).length && !Object.keys(t.dark).length) return "";
+  const tex = themeTexture(t);
+  // One still layer behind everything (sections with a colour of their own cover it); never on paper.
+  const back = tex ? `@media screen{body::before{content:"";position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:url(${texUrl(tex.id, "light")}) center/cover no-repeat;opacity:${tex.k[0]}}html[data-theme="dark"] body::before{background-image:url(${texUrl(tex.id, "dark")});opacity:${tex.k[1]}}}` : "";
+  if (t.skin === "venus" && !Object.keys(t.light).length && !Object.keys(t.dark).length) return back;
   const p = themePalettes(t);
   const decl = (x: Palette) => THEME_TOKENS.map((k) => `--hov-${k}:${x[k]}`).join(";");
-  return `html:root{${decl(p.light)}}html[data-theme="dark"]{${decl(p.dark)}}`;
+  return `html:root{${decl(p.light)}}html[data-theme="dark"]{${decl(p.dark)}}${back}`;
 }

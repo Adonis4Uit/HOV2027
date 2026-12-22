@@ -3682,7 +3682,12 @@
         "glassice": "Szkło lodowe",
         "glassrose": "Szkło różane",
         "glasssmoke": "Szkło dymione",
-        "silk": "Jedwab"
+        "silk": "Jedwab",
+        "marble": "Marmur",
+        "nacre": "Masa perłowa",
+        "champagne": "Szampan",
+        "damask": "Adamaszek",
+        "linen": "Szałwia"
       },
       "adminTitle": "Panel administratora HOV APP",
       "adminText": "Wygląd, skórki, skaner i wszystkie teksty aplikacji, zsynchronizowane ze stroną.",

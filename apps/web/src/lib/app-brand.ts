@@ -6,19 +6,20 @@
  * Client-safe: no server imports.
  */
 import { APP_OPENING_DEFAULT, normalizeOpening, type Opening } from "./opening";
-import { TAB_SETS, type TabSet } from "@/components/icons/TabIcons";
+import { FULL_SETS, TAB_SETS, type TabSet } from "@/components/icons/TabIcons";
+import { TEXTURES } from "./textures";
 import { APP_MATS, isSkin, type AppMat, type AppSkin } from "./app-skins";
 
 export type L3 = { pl: string; en: string; it: string };
 const L = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 const EMPTY: L3 = { pl: "", en: "", it: "" };
 
-export const APP_DESIGNS = ["venere", "maison", "atelier", "neon", "celeste", "boudoir", "minimal", "studio", "executive", "gallery", "frost", "quartz", "smoke"] as const;
+export const APP_DESIGNS = ["venere", "maison", "atelier", "neon", "celeste", "boudoir", "minimal", "studio", "executive", "gallery", "frost", "quartz", "smoke", "marble", "nacre", "champagne", "damask", "linen"] as const;
 export type AppDesign = (typeof APP_DESIGNS)[number];
 export const APP_FONTS_DISPLAY = ["bodoni", "cormorant", "playfair", "cinzel", "italiana", "unbounded", "inter"] as const;
 export const APP_FONTS_BODY = ["inter", "jost", "manrope", "cormorant"] as const;
 export const APP_DOCKS = ["pill", "bar", "float", "orbit", "glass"] as const;
-export const APP_BGS = ["stars", "aurora", "grain", "velvet", "plain", "mesh", "none"] as const;
+export const APP_BGS = ["stars", "aurora", "grain", "velvet", "plain", "mesh", ...TEXTURES, "none"] as const;
 export const APP_HEADERS = ["glass", "solid", "center"] as const;
 export const APP_ICON_SETS = ["house", ...TAB_SETS] as const;
 export type FontDisplay = (typeof APP_FONTS_DISPLAY)[number];
@@ -67,6 +68,11 @@ export const DESIGNS: Record<AppDesign, DesignPreset> = {
   frost: { name: L("Szkło arktyczne", "Arctic glass", "Vetro artico"), desc: L("Matowe szkło na chłodnym gradiencie: lekkie, przejrzyste karty.", "Frosted glass on a cool gradient: light, see-through cards.", "Vetro satinato su una sfumatura fredda: schede leggere e trasparenti."), display: "inter", body: "manrope", dock: "glass", bg: "mesh", header: "glass", icons: "solid", radius: 1.5, labels: true, skin: "glassice", mat: "glass" },
   quartz: { name: L("Różowy kwarc", "Rose quartz", "Quarzo rosa"), desc: L("Szkło na różu i brzoskwini: miękkie i eleganckie, Playfair i Jost.", "Glass on rose and peach: soft and elegant, Playfair and Jost.", "Vetro su rosa e pesca: morbido ed elegante, Playfair e Jost."), display: "playfair", body: "jost", dock: "glass", bg: "mesh", header: "glass", icons: "duo", radius: 1.3, labels: true, skin: "glassrose", mat: "glass" },
   smoke: { name: L("Przydymione szkło", "Smoked glass", "Vetro fumé"), desc: L("Szkło w odcieniach grafitu: nowoczesne, spokojne, menu pływające.", "Glass in shades of graphite: modern and calm, floating menu.", "Vetro nei toni della grafite: moderno e calmo, menu fluttuante."), display: "unbounded", body: "manrope", dock: "float", bg: "mesh", header: "glass", icons: "orbit", radius: 1.2, labels: false, skin: "glasssmoke", mat: "glass" },
+  marble: { name: L("Czarny marmur", "Black marble", "Marmo nero"), desc: L("Marmur ze złotymi żyłkami, tytuły Bodoni, ikony z onyksu.", "Marble with gold veins, Bodoni titles, onyx icons.", "Marmo con venature d'oro, titoli Bodoni, icone di onice."), display: "bodoni", body: "jost", dock: "glass", bg: "marble", header: "glass", icons: "onyx", radius: 0.8, labels: true, skin: "marble", mat: "couture" },
+  nacre: { name: L("Masa perłowa", "Mother-of-pearl", "Madreperla"), desc: L("Wnętrze muszli, matowe szkło, tytuły Cormorant, perłowe ikony.", "The inside of a shell, frosted glass, Cormorant titles, pearl icons.", "L'interno di una conchiglia, vetro satinato, titoli Cormorant, icone di perla."), display: "cormorant", body: "jost", dock: "pill", bg: "nacre", header: "glass", icons: "pearl", radius: 1.35, labels: true, skin: "nacre", mat: "glass" },
+  champagne: { name: L("Jedwab szampański", "Champagne silk", "Seta champagne"), desc: L("Fałdy jedwabiu, tytuły Playfair, miękkie pudrowe ikony 3D.", "Folds of silk, Playfair titles, soft powder 3D icons.", "Pieghe di seta, titoli Playfair, icone 3D morbide color cipria."), display: "playfair", body: "jost", dock: "pill", bg: "silk", header: "center", icons: "powder", radius: 1.25, labels: true, skin: "champagne", mat: "couture" },
+  damask: { name: L("Rubinowy adamaszek", "Ruby damask", "Damasco rubino"), desc: L("Aksamitna tapeta teatru, tytuły Bodoni, ikony haftowane złotem.", "The velvet wallpaper of a theatre, Bodoni titles, icons embroidered in gold.", "La tappezzeria di velluto di un teatro, titoli Bodoni, icone ricamate in oro."), display: "bodoni", body: "inter", dock: "glass", bg: "damask", header: "glass", icons: "thread", radius: 0.6, labels: true, skin: "damask", mat: "couture" },
+  linen: { name: L("Len i szałwia", "Linen & sage", "Lino e salvia"), desc: L("Naturalny len, spokojne karty, tytuły Cormorant, kamee.", "Natural linen, calm cards, Cormorant titles, cameos.", "Lino naturale, schede calme, titoli Cormorant, cammei."), display: "cormorant", body: "manrope", dock: "bar", bg: "linen", header: "center", icons: "cameo", radius: 0.7, labels: true, skin: "linen", mat: "pro" },
 };
 
 export const APP_TAB_KEYS = ["today", "venus", "oracle", "fitting", "scanner", "me"] as const;
@@ -75,6 +81,8 @@ export const APP_TAB_HREF: Record<AppTabKey, string> = { today: "/hovapp", venus
 /** House icon of each tab (Icon.tsx) and its name in the tab-bar sets (TabIcons.tsx). */
 export const APP_TAB_ICON: Record<AppTabKey, string> = { today: "sun", venus: "venus", oracle: "tarot", fitting: "atelier", scanner: "eye", me: "account" };
 export const APP_TAB_SETKEY: Record<AppTabKey, string> = { today: "today", venus: "venus", oracle: "oracle", fitting: "shop", scanner: "extra", me: "profile" };
+/** The name a tab has in an icon set: the newer picture sets have their own mannequin and eye. */
+export const appTabName = (set: string, key: AppTabKey) => (FULL_SETS.includes(set) && (key === "fitting" || key === "scanner") ? key : APP_TAB_SETKEY[key]);
 export type AppTab = { key: AppTabKey; on: boolean; label: L3; icon: string; img: string };
 
 /** Blocks of the app's first screen (Today), in order. */

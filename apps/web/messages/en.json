@@ -3682,7 +3682,12 @@
         "glassice": "Ice glass",
         "glassrose": "Rose glass",
         "glasssmoke": "Smoked glass",
-        "silk": "Silk"
+        "silk": "Silk",
+        "marble": "Marble",
+        "nacre": "Mother-of-pearl",
+        "champagne": "Champagne",
+        "damask": "Damask",
+        "linen": "Sage"
       },
       "adminTitle": "HOV APP admin panel",
       "adminText": "Look, skins, scanner and every text of the app, in sync with the website.",

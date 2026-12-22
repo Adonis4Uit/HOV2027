@@ -8,9 +8,9 @@ import { getSettings } from "@/lib/settings";
 export const dynamic = "force-dynamic";
 
 const LEAD: Record<string, string> = {
-  it: "Sei skin complete per il sito, ognuna con il modo chiaro e il modo scuro. Scegline una, poi cambia qualsiasi colore: vale per tutti i visitatori.",
-  en: "Six complete skins for the site, each with a light and a dark mode. Pick one, then change any colour: it applies to every visitor.",
-  pl: "Sześć pełnych skórek strony, każda z trybem jasnym i ciemnym. Wybierz jedną, potem zmień dowolny kolor: dotyczy wszystkich odwiedzających.",
+  it: "Quattordici skin complete per il sito, ognuna con il modo chiaro e il modo scuro; le ultime cinque hanno anche uno sfondo fotografico e le icone coordinate. Scegline una, poi cambia qualsiasi colore: vale per tutti i visitatori.",
+  en: "Fourteen complete skins for the site, each with a light and a dark mode; the last five also have a photographic background and matching icons. Pick one, then change any colour: it applies to every visitor.",
+  pl: "Czternaście pełnych skórek strony, każda z trybem jasnym i ciemnym; pięć ostatnich ma też fotograficzne tło i pasujące ikony. Wybierz jedną, potem zmień dowolny kolor: dotyczy wszystkich odwiedzających.",
 };
 
 export default async function AdminTheme({ params }: { params: Promise<{ locale: string }> }) {
@@ -22,7 +22,7 @@ export default async function AdminTheme({ params }: { params: Promise<{ locale:
   return (
     <>
       <PageHead title={d.nav.theme ?? "Theme Site"} lead={LEAD[locale] ?? LEAD.en} />
-      <ThemeManager initial={s.siteTheme} />
+      <ThemeManager initial={s.siteTheme} icons={s.bottomIconSet} />
     </>
   );
 }

@@ -7,8 +7,9 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { TabIcon, type TabSet } from "@/components/icons/TabIcons";
 import { Link, usePathname } from "@/i18n/navigation";
-import { APP_TAB_HREF, APP_TAB_ICON, APP_TAB_SETKEY, colorVars, fontVars, resolveLook, say3, type AppTab } from "@/lib/app-brand";
+import { APP_TAB_HREF, APP_TAB_ICON, appTabName, colorVars, DESIGNS, fontVars, resolveLook, say3, type AppTab } from "@/lib/app-brand";
 import { cn } from "@/lib/cn";
+import { isTexture, TEX_K, texUrl } from "@/lib/textures";
 import { AppConfigProvider, useAppConfig, type AppConfigValue } from "./AppConfig";
 import { AreaGate } from "./AreaGate";
 import { PromoRunner } from "./Promo";
@@ -36,7 +37,7 @@ function TabGlyph({ tab, set, className }: { tab: AppTab; set: string; className
   if (tab.img) return <img src={tab.img} alt="" className={cn("object-contain", className)} />;
   if (tab.icon) return <Icon name={tab.icon as IconName} className={className} />;
   if (set === "house") return <Icon name={APP_TAB_ICON[tab.key] as IconName} className={className} />;
-  return <TabIcon set={set as TabSet} name={APP_TAB_SETKEY[tab.key]} className={className} />;
+  return <TabIcon set={set as TabSet} name={appTabName(set, tab.key)} className={className} />;
 }
 
 function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?: string }) {
@@ -89,7 +90,8 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
     >
       {look.bg === "plain" && <div aria-hidden className="hov-app-plain" />}
       {look.bg === "mesh" && <div aria-hidden className="hov-app-mesh"><i /><i /><i /></div>}
-      {look.bg !== "none" && look.bg !== "plain" && look.bg !== "mesh" && <div aria-hidden className="pointer-events-none fixed inset-0 -z-20 bg-[radial-gradient(120%_70%_at_50%_-10%,rgb(var(--app-tint)/.55),transparent_60%),radial-gradient(90%_60%_at_100%_100%,rgb(var(--app-tint2)/.45),transparent_60%),radial-gradient(70%_50%_at_0%_80%,rgb(var(--app-tint3)/.35),transparent_60%)]" />}
+      {isTexture(look.bg) && <><div aria-hidden className="hov-app-tex" data-other={current !== DESIGNS[look.bg === "silk" ? "champagne" : look.bg].skin || undefined} style={{ backgroundImage: `url(${texUrl(look.bg, "dark")})`, opacity: Math.min(1, TEX_K[look.bg][1] * 1.25) }} /><i aria-hidden /></>}
+      {look.bg !== "none" && look.bg !== "plain" && look.bg !== "mesh" && !isTexture(look.bg) && <div aria-hidden className="pointer-events-none fixed inset-0 -z-20 bg-[radial-gradient(120%_70%_at_50%_-10%,rgb(var(--app-tint)/.55),transparent_60%),radial-gradient(90%_60%_at_100%_100%,rgb(var(--app-tint2)/.45),transparent_60%),radial-gradient(70%_50%_at_0%_80%,rgb(var(--app-tint3)/.35),transparent_60%)]" />}
       {look.bg === "aurora" && <div aria-hidden className="hov-app-aurora" />}
       {look.bg === "grain" && <div aria-hidden className="hov-app-grain" />}
       {look.bg === "velvet" && <div aria-hidden className="hov-app-velvet" />}

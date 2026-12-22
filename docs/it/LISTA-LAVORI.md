@@ -10,7 +10,7 @@
 ✅ **FATTO 22/12 03:00 (richiesta 02:29, con le 12 schede «Edycja garderoby»):** (a) Tarocchi: scelta del mazzo in alto, prima della carta, con la nota che vale per tutto il sito · (b) pagina di ogni Venere e passaporto con gli stessi contenuti, link che aprono il punto e il segno giusti · (c) palette e tessuti nuovi dalle schede (6 colori / fantasie, 6 tessuti, silhouette, mix), ovunque · (d) editor in admin per segno, con «predefinito», «Origine» (com'era fino a oggi) e preset con nome (palette, tessuti o insieme) · (e) immagini nuove dei tessuti.
 ✅ **FATTO 22/12 (richieste 03:05–03:23):** tessuti 3D rifatti uno per uno con la loro vera trama (72) · pulsante «3D» accanto a ↻ su ogni carta · carte dei tessuti più fluide (da provare sul telefono di Adonis) · rimessi i 4 tessuti che si girano, tolti per errore dal passaporto, ora anche nelle pagine delle Veneri.
 2. ✅ (fatte il 22/12 04:00) Idee: 61 numero del nome · 77 calendario personale · 85 «il mio anno» · 92 ricerca con anteprime · C pagina pubblica delle novità.
-3. Nuove skin e set di icone: al massimo 40 crediti Higgsfield, solo modelli economici.
+3. ✅ (fatte il 22/12 04:30, 22 crediti) Nuove skin e set di icone: Marmo nero, Madreperla, Seta champagne, Damasco rubino, Lino e salvia (sito e app, con sfondo fotografico) · icone Onice e oro, Madreperla, Ricamo d'oro, Cammei, Gemme, Cipria 3D. **Da fare tu:** sceglierne una in Admin › Tema del sito e in HOV APP › Design.
 4. HOV APP standalone, che funziona anche senza internet.
 - Correzioni di Adonis (precedenza): ✅ novità in ordine di data · ✅ perla dell'ascendente con il segno · ✅ ricerca dal menu nero a tutto schermo · ✅ «Apri la pagina» nella stessa finestra e ritorno allo stesso punto.
 
@@ -139,7 +139,7 @@ energia del giorno via push/email.
 14b. Da accendere tu (spenti di default): Pezzo del giorno (Venus Lab), **Capsula del segno (Venus Lab)**, Podcast e voce (sezione nuova), foto nelle recensioni (Venus Plus). Tutto si accende anche da **Admin › Novità**.
 14c. Da provare tu: crea un buono regalo (Admin › Sconti › Buono regalo), scarica il PDF di un report, stampa il passaporto completo, guarda Admin › Report di HOV › Aspetto.
 14d. ~~Report nell'app HOV: piccole immagini nel testo~~ fatto il 21/12 (sessione 36): da provare nell'app.
-15. Nuove skin del sito, set di icone alternativi (Higgsfield, economico), più effetti.
+15. ✅ Nuove skin del sito e set di icone (22/12). Restano: più effetti.
 
 ### Iniziati ma non finiti
 17. Immagini 2.0: badge della provenienza (server / Supabase) su tutte le immagini rimaste, editor effetti «salva come nuova» nella scheda info, controllo che ogni immagine sia sostituibile.

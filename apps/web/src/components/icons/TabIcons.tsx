@@ -4,9 +4,11 @@
  */
 import type { ReactNode } from "react";
 
-export const TAB_SETS = ["classic", "celeste", "deco", "solid", "orbit", "duo", "gold", "enamel"] as const;
+export const TAB_SETS = ["classic", "celeste", "deco", "solid", "orbit", "duo", "gold", "enamel", "onyx", "pearl", "thread", "cameo", "gem", "powder"] as const;
 /** Picture sets (made with Higgsfield): full-colour icons in /public/media/tabs/<set>/<tab>.webp. */
-export const RASTER_SETS: readonly string[] = ["gold", "enamel"];
+export const RASTER_SETS: readonly string[] = ["gold", "enamel", "onyx", "pearl", "thread", "cameo", "gem", "powder"];
+/** Sets that also have the two tabs only the app has: the fitting room (mannequin) and the scanner (eye). */
+export const FULL_SETS: readonly string[] = ["onyx", "pearl", "thread", "cameo", "gem", "powder"];
 export type TabSet = (typeof TAB_SETS)[number];
 export const TAB_KEYS = ["today", "venus", "oracle", "extra", "readings", "shop", "profile"] as const;
 
@@ -45,7 +47,7 @@ const line: Draw = (k) => ({
   profile: <><path d={P.head} /><path d={P.shoulders} /></>,
 })[k];
 
-const SETS: Record<Exclude<TabSet, "gold" | "enamel">, { draw: Draw; stroke?: number; fill?: boolean; duo?: boolean; ring?: boolean }> = {
+const SETS: Record<Exclude<TabSet, "gold" | "enamel" | "onyx" | "pearl" | "thread" | "cameo" | "gem" | "powder">, { draw: Draw; stroke?: number; fill?: boolean; duo?: boolean; ring?: boolean }> = {
   classic: { draw: line },
   celeste: {
     stroke: 1,
@@ -78,7 +80,11 @@ const SETS: Record<Exclude<TabSet, "gold" | "enamel">, { draw: Draw; stroke?: nu
 };
 
 export function TabIcon({ set, name, className }: { set: TabSet; name: string; className?: string }) {
-  const k = (TAB_KEYS as readonly string[]).includes(name) ? (name as (typeof TAB_KEYS)[number]) : "extra";
+  if (FULL_SETS.includes(set) && (name === "fitting" || name === "scanner")) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={`/media/tabs/${set}/${name}.webp`} alt="" aria-hidden draggable={false} className={`${className ?? ""} object-contain`} />;
+  }
+  const k = (TAB_KEYS as readonly string[]).includes(name) ? (name as (typeof TAB_KEYS)[number]) : name === "fitting" ? "shop" : "extra";
   if (RASTER_SETS.includes(set)) {
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={`/media/tabs/${set}/${k}.webp`} alt="" aria-hidden draggable={false} className={`${className ?? ""} object-contain`} />;
