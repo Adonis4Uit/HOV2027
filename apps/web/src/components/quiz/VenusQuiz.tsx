@@ -6,7 +6,7 @@ import type { Sign } from "@hov/astro/zodiac";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { PALETTES } from "@/lib/style";
+import { COLOURS } from "@/lib/style";
 
 const EL = ["fire", "earth", "air", "water"] as const;
 const MO = ["cardinal", "fixed", "mutable"] as const;
@@ -87,7 +87,7 @@ export function VenusQuiz({ cover, emblems }: { cover?: string; emblems: Record<
             <h3 className="mt-5 font-display text-[clamp(2.2rem,6vw,3.6rem)] leading-[1]">{t("you", { sign: tin(sign) })}</h3>
             <p className="mt-2 font-display text-xl text-[#E8B7C8] italic">{ts(`${sign}.archetype`)}</p>
             <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#EDE6DA]/75">{ts(`${sign}.essence`)}</p>
-            <div className="mt-5 flex justify-center gap-2">{PALETTES[sign].map((h) => <span key={h} className="h-9 w-9 rounded-full border border-white/25" style={{ background: h }} />)}</div>
+            <div className="mt-5 flex justify-center gap-2">{COLOURS[sign].map((h) => <span key={h} className="h-9 w-9 rounded-full border border-white/25" style={{ background: h }} />)}</div>
             <p className="mx-auto mt-5 max-w-md text-xs text-[#EDE6DA]/55">{t("note")}</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <button type="button" onClick={() => void share()} className="inline-flex min-h-12 items-center justify-center bg-[#EDE6DA] px-6 text-[11px] tracking-[0.2em] text-[#0C0B0D] uppercase transition-colors hover:bg-[#C9A46A]">{copied ? t("copied") : t("share")}</button>

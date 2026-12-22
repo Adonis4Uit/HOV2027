@@ -18,3 +18,4 @@ Technical references (English, for developers and Claude):
 * [HANDOFF.md](HANDOFF.md) — what was done in every session and what comes next (newest at the bottom).
 * [ARCHITECTURE.md](ARCHITECTURE.md), [DATABASE.md](DATABASE.md), [ADMIN.md](ADMIN.md), [FEATURES.md](FEATURES.md),
   [BRAND.md](BRAND.md), [emails/README.md](emails/README.md), [media/generated.md](media/generated.md).
+- [Venus features: palettes, fabrics, silhouette](VENUS-FEATURES.md) · [Caratteristiche delle Veneri (IT)](it/CARATTERISTICHE-VENERI.md)

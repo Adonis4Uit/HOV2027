@@ -3,16 +3,17 @@ import { useNotice } from "@/components/ui/Notices";
 import Image from "next/image";
 import { useSiteUi } from "@/components/ui/SiteUi";
 import type { AstroChart } from "@hov/astro";
-import { ELEMENT_OF, type Sign } from "@hov/astro/zodiac";
+import type { Sign } from "@hov/astro/zodiac";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { Icon } from "@/components/icons/Icon";
+import { CapsuleMetals } from "@/components/venus/CapsuleMetals";
+import { SignMore } from "@/components/venus/SignMore";
 import { Orbits } from "@/components/ui/Orbits";
 import { useEmblem } from "@/components/ui/SignGlyph";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { PALETTES } from "@/lib/style";
+import { COLOURS, PALETTES } from "@/lib/style";
 
 type Key = "venus" | "sun" | "moon" | "ascendant";
 
@@ -20,11 +21,10 @@ type Key = "venus" | "sun" | "moon" | "ascendant";
  * The passport's deep reading: a 3D emblem card, the four placements as tabs (archetype, essence,
  * fabrics, palette), a 60/30/10 colour mix to copy, capsule wardrobe, metals, do/avoid and the sky in 3D.
  */
-export function StyleDossier({ chart, names }: { chart: AstroChart; names: Record<string, string> }) {
+export function StyleDossier({ chart, names, shop }: { chart: AstroChart; names: Record<string, string>; shop?: boolean }) {
   const { planets } = useSiteUi();
   const t = useTranslations("Dossier");
   const tStyle = useTranslations("Style");
-  const tDeep = useTranslations("SignDeep");
   const tAstro = useTranslations("Astrology");
   const tIn = useTranslations("SignsIn");
   const keys: Key[] = chart.ascendant ? ["venus", "sun", "moon", "ascendant"] : ["venus", "sun", "moon"];
@@ -34,10 +34,9 @@ export function StyleDossier({ chart, names }: { chart: AstroChart; names: Recor
   const signOf = (k: Key) => (k === "ascendant" ? chart.ascendant!.sign : chart[k].sign) as Sign;
   const s = signOf(tab);
   const venus = chart.venus.sign as Sign;
-  const el = ELEMENT_OF[venus];
   const mix = [
-    ...PALETTES[venus].map((c) => ({ c, w: 20 })),
-    ...PALETTES[(chart.ascendant?.sign ?? chart.sun.sign) as Sign].map((c) => ({ c, w: 10 })),
+    ...COLOURS[venus].map((c) => ({ c, w: 20 })),
+    ...COLOURS[(chart.ascendant?.sign ?? chart.sun.sign) as Sign].map((c) => ({ c, w: 10 })),
     ...PALETTES[chart.moon.sign as Sign].slice(0, 2).map((c) => ({ c, w: 5 })),
   ];
   const copy = async (c: string) => {
@@ -151,51 +150,9 @@ export function StyleDossier({ chart, names }: { chart: AstroChart; names: Recor
         </div>
       </div>
 
-      {/* Capsule, metals, do/avoid */}
-      <div className="mt-20 grid grid-cols-1 gap-6 md:grid-cols-3">
-        <div className="border border-hairline p-6">
-          <p className="text-[11px] tracking-[0.28em] text-muted uppercase">{t("capsule")}</p>
-          <ol className="mt-5 space-y-3" data-stagger>
-            {(t.raw(`capsules.${el}`) as string[]).map((x, i) => (
-              <li key={x} className="flex gap-3 border-b border-hairline pb-3" style={{ ["--i" as string]: i }}>
-                <span className="font-mono text-[10px] text-gold">0{i + 1}</span>
-                <span className="font-display text-lg leading-snug">{x}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="flex flex-col justify-between gap-6 bg-[#0C0B0D] p-6 text-[#EDE6DA]">
-          <div>
-            <p className="text-[11px] tracking-[0.28em] text-[#C9A46A] uppercase">{t("metals")}</p>
-            <p className="mt-5 font-display text-3xl leading-snug">{t(`metalsList.${el}`)}</p>
-          </div>
-          <div className="space-y-3">
-            <p className="text-[10px] tracking-[0.24em] text-[#EDE6DA]/50 uppercase">{tDeep("care")}</p>
-            <p className="text-sm text-[#EDE6DA]/80">{tDeep(`elements.${el}.care`)}</p>
-          </div>
-        </div>
-        <div className="border border-hairline p-6">
-          <p className="text-[11px] tracking-[0.28em] text-muted uppercase">{t("doAvoid")}</p>
-          <ul className="mt-5 space-y-2">
-            {(tDeep.raw(`elements.${el}.do`) as string[]).map((x) => <li key={x} className="flex gap-2 text-sm"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{x}</li>)}
-          </ul>
-          <ul className="mt-5 space-y-2 border-t border-hairline pt-5">
-            {(tDeep.raw(`elements.${el}.avoid`) as string[]).map((x) => <li key={x} className="flex gap-2 text-sm text-muted"><Icon name="close" className="mt-0.5 h-4 w-4 shrink-0" />{x}</li>)}
-          </ul>
-        </div>
-      </div>
+      <CapsuleMetals sign={venus} className="mt-20" />
 
-      {/* Fabric atelier */}
-      <div className="mt-20">
-        <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("fabricsKicker")}</p>
-        <h3 className="mt-3 font-display text-[clamp(2rem,4vw,3.4rem)] leading-[0.95]">{t("fabricsTitle")}</h3>
-        <p className="mt-3 max-w-xl text-sm text-muted">{t("fabricsLead")}</p>
-        <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {(t.raw(`fab.${el}`) as { n: string; t: string; f: string; s: string; k: string }[]).map((f, i) => (
-            <Swatch key={f.n} f={f} color={PALETTES[venus][i % 3] ?? PALETTES[venus][0]} labels={{ feel: t("feel"), season: t("season"), keep: t("keep") }} />
-          ))}
-        </div>
-      </div>
+      <SignMore sign={venus} shop={shop} className="mt-20 md:mt-28" />
 
       {/* The sky in 3D */}
       <div className="mt-20 grid grid-cols-1 items-center gap-8 overflow-hidden bg-[#0C0B0D] p-6 text-[#EDE6DA] md:grid-cols-[1fr_1.4fr] md:p-10">
@@ -244,28 +201,5 @@ function TiltCard({ sign, label, title, role }: { sign: Sign; label: string; tit
         <div className="pointer-events-none absolute inset-0 opacity-60 mix-blend-color-dodge [background:radial-gradient(circle_at_var(--gx,50%)_var(--gy,30%),rgba(255,236,190,0.55),transparent_40%),linear-gradient(115deg,transparent_30%,rgba(180,140,255,0.18)_45%,rgba(120,220,255,0.14)_55%,transparent_70%)]" />
       </div>
     </div>
-  );
-}
-
-/** A fabric swatch that flips in 3D: the texture on the front, feel / season / care on the back. */
-function Swatch({ f, color, labels }: { f: { n: string; t: string; f: string; s: string; k: string }; color: string; labels: { feel: string; season: string; keep: string } }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <button type="button" onClick={() => setOpen((o) => !o)} aria-pressed={open} className="group aspect-[3/4] w-full text-left [perspective:900px]">
-      <span className={cn("relative block h-full w-full transition-transform duration-700 ease-[var(--hov-ease)] [transform-style:preserve-3d]", open && "[transform:rotateY(180deg)]")}>
-        <span className={`hov-fab hov-fab-${f.t} absolute inset-0 flex items-end p-4 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.6)] [backface-visibility:hidden] group-hover:[filter:brightness(1.08)]`} style={{ ["--c" as string]: color }}>
-          <span className="bg-[#0C0B0D]/70 px-3 py-1.5 font-display text-lg text-[#F3E3BC] backdrop-blur-sm">{f.n}</span>
-        </span>
-        <span className="absolute inset-0 flex flex-col justify-center gap-3 border border-hairline bg-surface p-4 [backface-visibility:hidden] [transform:rotateY(180deg)]">
-          <span className="font-display text-xl">{f.n}</span>
-          {[[labels.feel, f.f], [labels.season, f.s], [labels.keep, f.k]].map(([l, v]) => (
-            <span key={l} className="block">
-              <span className="block text-[9px] tracking-[0.22em] text-muted uppercase">{l}</span>
-              <span className="block text-[13px] leading-snug">{v}</span>
-            </span>
-          ))}
-        </span>
-      </span>
-    </button>
   );
 }

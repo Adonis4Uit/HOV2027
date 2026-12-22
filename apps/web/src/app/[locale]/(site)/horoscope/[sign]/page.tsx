@@ -12,7 +12,7 @@ import { brightDays, houseOf, monthKey, monthSky, parseMonth, shiftMonth } from 
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { getSettings } from "@/lib/settings";
 import { getSiteImages } from "@/lib/site-media";
-import { PALETTES } from "@/lib/style";
+import { COLOURS, PALETTES } from "@/lib/style";
 
 const isSign = (s: string): s is Sign => (SIGNS as readonly string[]).includes(s);
 
@@ -153,7 +153,7 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
             <p className="mt-4 text-[15px] leading-relaxed text-white/80">{tst(`${sky.venus}.essence` as "aries.essence")}</p>
             <p className="mt-4 font-display text-xl leading-tight text-[#C6A15B]">{tst(`${sky.venus}.signature` as "aries.signature")}</p>
             <p className="mt-6 text-[10px] tracking-[0.22em] text-white/50 uppercase">{t("palette")}</p>
-            <div className="mt-2 flex gap-2">{PALETTES[sky.venus].map((c) => <span key={c} className="h-9 w-9 rounded-full ring-1 ring-white/15" style={{ background: c }} />)}</div>
+            <div className="mt-2 flex gap-2">{COLOURS[sky.venus].map((c) => <span key={c} className="h-9 w-9 rounded-full ring-1 ring-white/15" style={{ background: c }} />)}</div>
           </div>
           <div className="rounded-[28px] border border-hairline p-6 md:p-10">
             <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("secDays")}</p>

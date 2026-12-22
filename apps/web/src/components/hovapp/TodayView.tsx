@@ -9,7 +9,7 @@ import { Icon, ZODIAC_ICONS, type IconName } from "@/components/icons/Icon";
 import { MoonGlyph } from "@/components/sky/MoonGlyph";
 import { Link } from "@/i18n/navigation";
 import { personalCycles } from "@/lib/numerology";
-import { PALETTES } from "@/lib/style";
+import { COLOURS } from "@/lib/style";
 import { useUiMedia } from "@/components/ui/SiteUi";
 import { useAppConfig } from "./AppConfig";
 import { BirthSetup } from "./BirthSetup";
@@ -153,7 +153,7 @@ export function TodayView({ sky }: { sky: TodaySky }) {
         <p className="mt-2 text-sm text-[color:var(--app-ink)]/65">{t("wearLead", { element: te(ELEMENT_OF[sky.moon.sign]).toLowerCase(), sign: tin(sky.moon.sign) })}</p>
         {myVenus && (
           <div className="mt-5 flex items-center gap-3">
-            {PALETTES[myVenus].map((c) => <span key={c} className="h-10 w-10 rounded-full ring-1 ring-white/20 shadow-[0_6px_20px_-6px_rgba(0,0,0,.8)]" style={{ background: c }} />)}
+            {COLOURS[myVenus].map((c) => <span key={c} className="h-10 w-10 rounded-full ring-1 ring-white/20 shadow-[0_6px_20px_-6px_rgba(0,0,0,.8)]" style={{ background: c }} />)}
             <span className="text-xs text-[color:var(--app-ink)]/60">{t("yourColours", { sign: tin(myVenus) })}</span>
           </div>
         )}

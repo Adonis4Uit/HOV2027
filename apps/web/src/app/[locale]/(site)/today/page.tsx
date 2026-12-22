@@ -17,7 +17,7 @@ import { getOracle } from "@/lib/oracle";
 import { getSettings } from "@/lib/settings";
 import { getUiMedia } from "@/lib/site-media";
 import { skyNow } from "@/lib/sky";
-import { PALETTES } from "@/lib/style";
+import { COLOURS, PALETTES } from "@/lib/style";
 import { pickLang } from "@/lib/tarot";
 
 export const revalidate = 1800;
@@ -68,7 +68,7 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
               <p className="mt-5 text-[15px] leading-relaxed text-white/80">{t(`moon.${el}`)}</p>
               <dl className="mt-7 grid gap-5 sm:grid-cols-2">
                 <div><dt className="text-[10px] tracking-[0.22em] text-white/50 uppercase">{t("fabrics")}</dt><dd className="mt-1.5 text-sm">{ts(`${moon}.fabrics`)}</dd></div>
-                <div><dt className="text-[10px] tracking-[0.22em] text-white/50 uppercase">{t("colours")}</dt><dd className="mt-2 flex gap-2">{PALETTES[moon].map((c) => <span key={c} className="h-9 w-9 rounded-full ring-1 ring-white/15" style={{ background: c }} />)}</dd></div>
+                <div><dt className="text-[10px] tracking-[0.22em] text-white/50 uppercase">{t("colours")}</dt><dd className="mt-2 flex gap-2">{COLOURS[moon].map((c) => <span key={c} className="h-9 w-9 rounded-full ring-1 ring-white/15" style={{ background: c }} />)}</dd></div>
                 <div className="sm:col-span-2"><dt className="text-[10px] tracking-[0.22em] text-white/50 uppercase">{t("piece")}</dt><dd className="mt-1.5 font-display text-2xl leading-tight">{ts(`${moon}.signature`)}</dd></div>
               </dl>
               <p className="mt-6 text-xs leading-relaxed text-white/55">{t(`phaseText.${sky.moon.step < 4 ? "waxing" : sky.moon.step === 4 ? "full" : "waning"}`)}</p>

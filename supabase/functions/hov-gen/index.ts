@@ -16,6 +16,7 @@
 // (Resend key from Vault, like hov-mail) unless the product has `email: false`.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { venusGuide, venusIn } from "../_shared/guide.ts";
 import { loadKeys, billingOf, chat, costOf, route, type Sub } from "./providers.ts";
 import { allowedInput, fixModel, modelChain, normalizePolicy, productPolicy, styleRules, type GenPolicy } from "../../../apps/web/src/lib/gen-policy.ts";
 import { cleanReport, fixElision, langCheck, type GenLang } from "../../../apps/web/src/lib/gen-text.ts";
@@ -108,7 +109,10 @@ type WriteOut = { ok: true; text: string; model: string; ms: number; cost: numbe
 async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | "voice" | "gift">, who: string, uid: string | null, ai: Awaited<ReturnType<typeof cfg>>["ai"], only?: string, housePol?: Partial<GenPolicy>, job?: { id: string; from: number; deadline: number; first?: number; modelWait?: number }) {
   const pol = productPolicy(normalizePolicy(housePol ?? {}), p.policy);
   const know = pol.know.house && ai.brain?.on !== false && ai.brain?.knowledge?.trim() ? `\nAbout the house:\n${ai.brain.knowledge.trim().slice(0, 2000)}` : "";
-  const { system, prompt } = prompts(p, o, know, pol);
+  // Colours and fabrics of the person's Venus sign, as set in the dashboard.
+  const vs = pol.know.house ? venusIn(o.input) : null;
+  const guide = vs ? await venusGuide(vs) : "";
+  const { system, prompt } = prompts(p, o, know + guide, pol);
   const off = Array.isArray(ai.off) ? ai.off.map(String) : [];
   const own = Array.isArray(p.models) ? p.models.filter(Boolean).map(fixModel) : [];
   const house = Array.isArray(ai.models?.write) ? ai.models!.write.map(fixModel) : [];

@@ -26,6 +26,7 @@ import { getSettings } from "@/lib/settings";
 import { getEmblemOverrides, getSiteImages, getUiMedia } from "@/lib/site-media";
 import { getOracle } from "@/lib/oracle";
 import { OracleProvider } from "@/components/matrix/OracleProvider";
+import { tintsOf } from "@/lib/venus-traits-server";
 import { SiteUiProvider } from "@/components/ui/SiteUi";
 import { SearchPalette } from "@/components/search/SearchPalette";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
@@ -74,7 +75,7 @@ export default async function SiteLayout({ children, params }: { children: React
     <Opening cfg={settings.siteTheme.opening} kind="site" locale={locale} />
     {/* The browser's install offer, kept even if it comes before the page is ready (installStore). */}
     <script dangerouslySetInnerHTML={{ __html: `addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__hovBip=e})` }} />
-    <SiteUiProvider value={{ zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets, media: uiMedia, hovApp: { menu: settings.hovApp.menu, account: settings.hovApp.account }, oauth: settings.authProviders, bottomNav: settings.bottomNav.filter((x) => x.on).map((x) => x.key), bottomIcons: Object.fromEntries(settings.bottomNav.filter((x) => x.icon || x.iconUrl).map((x) => [x.key, { icon: x.icon, iconUrl: x.iconUrl }])), bottomSet: settings.bottomIconSet, userMenu: settings.userMenu, features: settings.features }}>
+    <SiteUiProvider value={{ tints: tintsOf(settings.venusTraits), zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets, media: uiMedia, hovApp: { menu: settings.hovApp.menu, account: settings.hovApp.account }, oauth: settings.authProviders, bottomNav: settings.bottomNav.filter((x) => x.on).map((x) => x.key), bottomIcons: Object.fromEntries(settings.bottomNav.filter((x) => x.icon || x.iconUrl).map((x) => [x.key, { icon: x.icon, iconUrl: x.iconUrl }])), bottomSet: settings.bottomIconSet, userMenu: settings.userMenu, features: settings.features }}>
     <OracleProvider value={oracle}>
     <NoticeProvider config={settings.notices}>
     <BagProvider enabled={settings.shopEnabled} eurRate={settings.fx.eur_pln} geo={settings.features.geoCurrency !== false}>

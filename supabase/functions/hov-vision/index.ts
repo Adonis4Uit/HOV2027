@@ -13,6 +13,7 @@
 // `use: "wardrobe"` marks a garment photo from the wardrobe scanner (own switch, logged as kind "wardrobe").
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { venusGuide } from "../_shared/guide.ts";
 import { loadKeys, chat, costOf, keysOf, listModels, PROV, ready, route, type Sub } from "./providers.ts";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
@@ -258,7 +259,7 @@ Deno.serve(async (req) => {
   const offP = (((await aiCfg().catch(() => ({}))) as { off?: string[] }).off ?? []);
   const chain = (me.staff && typeof body.model === "string" && body.model.trim() ? [body.model.trim().slice(0, 120)] : cfg.models).filter((m: string) => !offP.includes(route(m).p));
   if (!chain.length) return json({ ok: false, error: "provider_off" });
-  const house = body.mode === "pure" ? "" : await houseLine().catch(() => "");
+  const house = body.mode === "pure" ? "" : (await houseLine().catch(() => "")) + (kind === "garment" || kind === "outfit" || kind === "venus" ? await venusGuide() : "");
   for (const model of chain) {
     const t0 = Date.now();
     let err = "";

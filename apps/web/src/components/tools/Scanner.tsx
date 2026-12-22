@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
-import { PALETTES } from "@/lib/style";
+import { COLOURS } from "@/lib/style";
 import { askVision, toDataUrl, type VisionGarment } from "@/lib/vision";
 import { ScanRing } from "./ScanRing";
 import { Matches, type ToolProducts } from "./ToolsShared";
@@ -58,7 +58,7 @@ function palette(img: HTMLImageElement, k = 5): { colors: RGB[]; share: number[]
 /** Which Venus palettes the garment's colours are closest to (weighted by how much of each colour). */
 function scoreSigns(colors: RGB[], share: number[]): Sign[] {
   return [...SIGNS]
-    .map((s) => ({ s, d: colors.reduce((acc, c, i) => acc + share[i]! * Math.min(...PALETTES[s].map((h) => dist(c, fromHex(h)))), 0) }))
+    .map((s) => ({ s, d: colors.reduce((acc, c, i) => acc + share[i]! * Math.min(...COLOURS[s].map((h) => dist(c, fromHex(h)))), 0) }))
     .sort((a, b) => a.d - b.d)
     .map((x) => x.s);
 }
@@ -218,7 +218,7 @@ export function Scanner({ data, names, archetypes }: { data: ToolProducts; names
                           <span className="block font-display text-xl leading-tight">{names[s]}</span>
                           <span className="block text-[10px] tracking-[0.2em] text-muted uppercase">{archetypes[s]} · {t(`el.${ELEMENT_OF[s]}`)}</span>
                         </span>
-                        <span className="flex">{PALETTES[s].map((h) => <span key={h} className="-ml-1 h-5 w-5 rounded-full ring-2 ring-bg" style={{ background: h }} />)}</span>
+                        <span className="flex">{COLOURS[s].map((h) => <span key={h} className="-ml-1 h-5 w-5 rounded-full ring-2 ring-bg" style={{ background: h }} />)}</span>
                       </Link>
                     </li>
                   ))}

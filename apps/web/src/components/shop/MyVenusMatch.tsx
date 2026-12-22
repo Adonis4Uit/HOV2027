@@ -4,7 +4,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
 import { ELEMENT_OF, type Sign } from "@hov/astro/zodiac";
-import { PALETTES } from "@/lib/style";
+import { COLOURS } from "@/lib/style";
 
 /** On a piece: tells the signed-in visitor how it meets their own Venus (main sign, also, or elsewhere). */
 export function MyVenusMatch({ venus, signsIn }: { venus: string[]; signsIn: Record<string, string> }) {
@@ -28,7 +28,7 @@ export function MyVenusMatch({ venus, signsIn }: { venus: string[]; signsIn: Rec
         {t(rank === 1 ? "matchMain" : rank === 2 ? "matchAlso" : "matchElement", { sign: signsIn[mine] ?? mine })}
         <span className="mt-2 flex items-center gap-1.5" title={t("matchPalette")}>
           <span className="sr-only">{t("matchPalette")}</span>
-          {PALETTES[mine].map((c) => <span key={c} aria-hidden className="h-4 w-4 rounded-full ring-1 ring-black/10 dark:ring-white/15" style={{ background: c }} />)}
+          {COLOURS[mine].map((c) => <span key={c} aria-hidden className="h-4 w-4 rounded-full ring-1 ring-black/10 dark:ring-white/15" style={{ background: c }} />)}
           <span className="ml-1 text-[10px] tracking-[0.16em] text-muted uppercase">{t("matchPalette")}</span>
         </span>
       </p>

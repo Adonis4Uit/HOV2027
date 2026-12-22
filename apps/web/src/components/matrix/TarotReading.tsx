@@ -147,6 +147,7 @@ export function TarotReading({ onOpen, signs, gate, after }: { onOpen: (a: Arcan
           {decks.length > 1 && (
             <div className="w-full text-center">
               <p className="mb-6 text-[10px] tracking-[0.32em] text-[#C6A15B] uppercase">{t("chooseDeck")}</p>
+              <p className="-mt-3 mb-6 text-[13px] text-white/60">{t("pickHere")}</p>
               <div className="flex flex-wrap items-end justify-center gap-6 md:gap-10">
                 {decks.map((d) => {
                   const on = deck?.slug === d.slug;

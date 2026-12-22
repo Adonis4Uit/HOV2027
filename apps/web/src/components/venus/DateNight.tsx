@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { ELEMENT_OF, type Sign } from "@hov/astro/zodiac";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
-import { PALETTES } from "@/lib/style";
+import { COLOURS, PALETTES } from "@/lib/style";
 import { harmony } from "./VenusCompat";
 
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];
@@ -39,7 +39,7 @@ export function DateNight({ a, b, signs, shop = true }: { a: Sign; b: Sign; sign
         <div>
           <dt className="text-[10px] tracking-[0.22em] text-muted uppercase">{t("colours")}</dt>
           <dd className="mt-2 flex items-center gap-2">
-            {PALETTES[s].slice(0, 3).map((c) => <span key={c} className="h-8 w-8 rounded-full ring-1 ring-hairline" style={{ background: c }} />)}
+            {COLOURS[s].map((c) => <span key={c} className="h-8 w-8 rounded-full ring-1 ring-hairline" style={{ background: c }} />)}
             <span className="text-muted">+</span>
             <span className="h-8 w-8 rounded-full ring-2 ring-gold" style={{ background: bridge }} title={t("bridge")} />
           </dd>

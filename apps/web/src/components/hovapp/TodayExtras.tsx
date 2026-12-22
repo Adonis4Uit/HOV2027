@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { shopDay } from "@/lib/lunar-shop";
 import { markBadge, trackVisit } from "@/lib/app-badges";
-import { PALETTES } from "@/lib/style";
+import { COLOURS } from "@/lib/style";
 import type { TodaySky } from "./TodayView";
 import { useMyChart } from "./useMyChart";
 import { SiteLink } from "@/components/hovapp/SiteLink";
@@ -90,7 +90,7 @@ function VenusChange({ sky }: { sky: TodaySky }) {
         </>
       )}
       <div className="mt-5 grid grid-cols-[auto_1fr] items-start gap-4">
-        <span className="flex flex-col gap-1.5">{PALETTES[sign].map((h) => <span key={h} className="h-7 w-7 rounded-full border border-white/20" style={{ background: h }} />)}</span>
+        <span className="flex flex-col gap-1.5">{COLOURS[sign].map((h) => <span key={h} className="h-7 w-7 rounded-full border border-white/20" style={{ background: h }} />)}</span>
         <div className="min-w-0">
           <p className="font-display text-xl leading-tight">{tst(`${sign}.archetype`)}</p>
           <p className="mt-1 text-sm leading-relaxed text-[color:var(--app-ink)]/75">{tst(`${sign}.essence`)}</p>

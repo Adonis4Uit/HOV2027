@@ -3,7 +3,7 @@ import Image, { type StaticImageData } from "next/image";
 import { useTranslations } from "next-intl";
 import type { Sign } from "@hov/astro/zodiac";
 import { Link } from "@/i18n/navigation";
-import { PALETTES } from "@/lib/style";
+import { COLOURS } from "@/lib/style";
 import { BirthSetup } from "./BirthSetup";
 import { useMyChart } from "./useMyChart";
 
@@ -30,7 +30,7 @@ export function MyVenus({ emblems }: { emblems: Record<string, StaticImageData |
       </div>
       <p className="mt-4 text-sm leading-relaxed text-[color:var(--app-ink)]/75">“{tst(`${s}.essence`)}”</p>
       <div className="mt-4 flex items-center justify-between">
-        <span className="flex gap-2">{PALETTES[s].map((c) => <span key={c} className="h-7 w-7 rounded-full ring-1 ring-white/20" style={{ background: c }} />)}</span>
+        <span className="flex gap-2">{COLOURS[s].map((c) => <span key={c} className="h-7 w-7 rounded-full ring-1 ring-white/20" style={{ background: c }} />)}</span>
         <span className="text-[10px] tracking-[0.22em] text-[color:var(--app-glow)] uppercase">{t("open")} →</span>
       </div>
     </Link>

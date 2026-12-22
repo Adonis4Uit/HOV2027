@@ -8,6 +8,8 @@ import { HERO_KEYS, VIDEO_PICKS, type HeroVideoKey, type VideoPick } from "./her
 import { normalizeUserMenu, USER_MENU_DEFAULT, type UserMenu } from "./user-menu";
 import { NOTICE_DEFAULT, normalizeNotices, type NoticeConfig } from "@/lib/notices";
 import { normalizeTheme, THEME_DEFAULT, type SiteTheme } from "@/lib/site-themes";
+import { setTints, type VenusTraits } from "@/lib/venus-traits";
+import { normalizeTraits, tintsOf, TRAITS_DEFAULT } from "@/lib/venus-traits-server";
 import { FEATURES_DEFAULT, normalizeFeatures, type Features } from "@/lib/features";
 import { EXTRAS_DEFAULT, normalizeExtras, type ExtrasSettings } from "@/lib/extras";
 import { TAB_SETS, type TabSet } from "@/components/icons/TabIcons";
@@ -165,6 +167,8 @@ export type SiteSettings = {
   features: Features;
   /** Settings of the extra features (Admin › Extras). */
   extras: ExtrasSettings;
+  /** Colours, fabrics and silhouette of the twelve Venus signs (Admin › Venus features). */
+  venusTraits: VenusTraits;
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -219,6 +223,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   testMode: { site: false, app: false },
   features: FEATURES_DEFAULT,
   extras: EXTRAS_DEFAULT,
+  venusTraits: TRAITS_DEFAULT,
   contact: { email: "hov@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "https://www.instagram.com/houseofvenus.pl", pinterest: "", tiktok: "https://www.tiktok.com/@houseofvenus.pl", facebook: "https://www.instagram.com/houseofvenus.pl", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
 };
 
@@ -228,6 +233,9 @@ export async function getSettings(): Promise<SiteSettings> {
     const { data, error } = await createPublicClient().from("site_settings").select("key, value");
     if (error || !data) throw error;
     const m = Object.fromEntries(data.map((r: { key: string; value: unknown }) => [r.key, r.value]));
+    // The palettes of the signs, for everything that reads PALETTES and COLOURS on the server.
+    const venusTraits = normalizeTraits(m.venus_traits);
+    setTints(tintsOf(venusTraits));
     return aiGate({
       shopEnabled: m.shop_enabled !== false,
       announcement: (m.announcement as Announcement) ?? DEFAULT_SETTINGS.announcement,
@@ -245,6 +253,7 @@ export async function getSettings(): Promise<SiteSettings> {
       menuGroups: normalizeMenuGroups(m.menu_groups),
       features: normalizeFeatures(m.features),
       extras: normalizeExtras(m.extras),
+      venusTraits,
       appBrand: normalizeAppBrand(m.app_brand),
       contact: { ...DEFAULT_SETTINGS.contact, ...((m.contact as Contact) ?? {}) },
       sections: normalizeSections(m.sections),

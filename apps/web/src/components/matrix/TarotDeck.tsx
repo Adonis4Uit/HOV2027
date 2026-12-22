@@ -7,6 +7,7 @@ import { pickLang, type Arcanum } from "@/lib/tarot";
 import { Link } from "@/i18n/navigation";
 import { ARCANUM_SKY } from "@/lib/decks";
 import { useOracle } from "./OracleProvider";
+import { DeckChooser } from "./DeckChooser";
 import { TarotReading } from "./TarotReading";
 import { ArcanumCard } from "./ArcanumCard";
 
@@ -57,6 +58,7 @@ export function TarotDeck({ signs }: { signs: Record<string, string> }) {
   const sky = ARCANUM_SKY[daily.n];
   return (
     <>
+      <DeckChooser />
       <section className="mx-auto grid max-w-[1100px] grid-cols-1 items-center gap-10 px-6 pt-10 pb-24 md:pt-16 md:grid-cols-[280px_1fr] md:gap-16">
         <button type="button" onClick={() => setOpen(daily)} className="mx-auto w-[240px] md:w-full" data-reveal="rise">
           <ArcanumCard a={daily} lang={lang} sizes="280px" priority />

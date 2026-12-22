@@ -16,7 +16,7 @@ import { toZodiac, type Sign } from "@hov/astro/zodiac";
 import { listProducts } from "@/lib/catalog";
 import { signNames } from "@/lib/i18n-helpers";
 import { productImage } from "@/lib/media";
-import { PALETTES } from "@/lib/style";
+import { COLOURS } from "@/lib/style";
 import { getSession } from "@/lib/supabase/server";
 import { arcanum, pickLang } from "@/lib/tarot";
 
@@ -140,7 +140,7 @@ export default async function BirthdayPage({ params }: { params: Promise<{ local
               <div className="rounded-2xl border border-hairline p-4">
                 <p className="text-[10px] tracking-[0.2em] text-muted uppercase">{t("capPalette")}</p>
                 <div className="mt-2 flex gap-2">
-                  {PALETTES[cap.vr].map((c) => <span key={c} className="h-9 flex-1 rounded-lg border border-black/10" style={{ background: c }} title={c} />)}
+                  {COLOURS[cap.vr].map((c) => <span key={c} className="h-9 flex-1 rounded-lg border border-black/10" style={{ background: c }} title={c} />)}
                 </div>
               </div>
             </div>

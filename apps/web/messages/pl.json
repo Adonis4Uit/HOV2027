@@ -1495,7 +1495,11 @@
     "pickCard": "Karta {n}",
     "yourLook": "Twój odczyt jako look",
     "shopSign": "Rzeczy dla {sign}",
-    "newReading": "Nowy odczyt"
+    "newReading": "Nowy odczyt",
+    "pickTitle": "Wybierz talię, którą chcesz oglądać",
+    "pickNote": "Wybrana talia zmienia karty na tej stronie i na całej stronie House of Venus. Zapamiętamy ją na tym urządzeniu.",
+    "pickDone": "Karty całej strony są teraz z talii «{deck}».",
+    "pickHere": "Wybór zmienia też karty w całej witrynie."
   },
   "Numerology": {
     "metaTitle": "Numerologia Wenus",
@@ -2365,7 +2369,8 @@
     "scanner": "Zeskanuj swoją szafę",
     "wheelHintTouch": "Dotknij znaku, by zobaczyć relację · dotknij ponownie, aby otworzyć",
     "wheelOpen": "Otwórz",
-    "wheelAgain": "Dotknij ponownie"
+    "wheelAgain": "Dotknij ponownie",
+    "icons": "Ikony stylu"
   },
   "Dock": {
     "top": "Wróć na górę",
@@ -9289,6 +9294,128 @@
       "locked": "Do zdobycia",
       "turn": "Obróć ją palcem",
       "new": "Nowa odznaka"
+    }
+  },
+  "Traits": {
+    "kicker": "Edycja garderoby",
+    "palette": "Paleta i wzory",
+    "paletteHint": "Dotknij koloru, aby skopiować jego kod.",
+    "mixes": "Gotowe połączenia",
+    "mixesHint": "Baza, struktura, akcent: trzy kolory na jeden strój.",
+    "fabrics": "Tkaniny",
+    "fabricsHint": "Przesuń palcem, żeby zobaczyć światło. Dotknij, żeby odwrócić.",
+    "silhouette": "Sylwetka",
+    "copied": "Skopiowano",
+    "turn": "odwróć",
+    "back": "wróć",
+    "feel": "W dotyku",
+    "season": "Kiedy",
+    "keep": "Pielęgnacja",
+    "stage": "Zobacz w ruchu 3D",
+    "stageHint": "przesuń palcem po tkaninie",
+    "close": "Zamknij",
+    "shop": "Rzeczy dla tej Wenus",
+    "full": "Pełna strona: Wenus {sign}",
+    "more": "Wszystko o Twojej Wenus",
+    "moreLead": "Każdy kafelek otwiera właściwe miejsce na stronie Twojego znaku.",
+    "yours": "Policz swój paszport",
+    "yoursText": "Ten sam przewodnik, z Twoim Słońcem, Księżycem i Ascendentem.",
+    "kind": {
+      "satin": {
+        "feel": "Chłodny, płynny, łapie każde światło",
+        "season": "Wieczory przez cały rok",
+        "keep": "Ręcznie w chłodnej wodzie, niska para"
+      },
+      "velvet": {
+        "feel": "Gęsty i miękki, głaskany w obie strony",
+        "season": "Jesień, zima",
+        "keep": "Para od lewej, nigdy żelazko"
+      },
+      "sequin": {
+        "feel": "Ciężkie, chłodne, drży przy każdym ruchu",
+        "season": "Wieczory",
+        "keep": "Płasko, na lewej stronie"
+      },
+      "leather": {
+        "feel": "Zwarta, ogrzewa się na ciele",
+        "season": "Jesień, wiosna",
+        "keep": "Odżywiać dwa razy w roku"
+      },
+      "suede": {
+        "feel": "Sucha, aksamitna, ciepła",
+        "season": "Jesień, wiosna",
+        "keep": "Szczotka gumowa, bez wody"
+      },
+      "scales": {
+        "feel": "Gładki w jedną stronę, wyraźny w drugą",
+        "season": "Cały rok",
+        "keep": "Miękka ściereczka, bez słońca"
+      },
+      "sheer": {
+        "feel": "Prawie nic nie waży",
+        "season": "Wiosna, lato, warstwy zimą",
+        "keep": "Ręcznie, suszyć na wieszaku"
+      },
+      "lace": {
+        "feel": "Delikatna, z wyczuwalnym wzorem",
+        "season": "Cały rok",
+        "keep": "Ręcznie, w woreczku"
+      },
+      "knit": {
+        "feel": "Miękka, ciepła, bez wysiłku",
+        "season": "Jesień, zima",
+        "keep": "Ręcznie, suszyć płasko, cedr"
+      },
+      "wool": {
+        "feel": "Zwarta, trzyma linię",
+        "season": "Jesień, zima",
+        "keep": "Wietrzyć i szczotkować"
+      },
+      "crisp": {
+        "feel": "Świeża, chłodna, z charakterem",
+        "season": "Wiosna, lato",
+        "keep": "Pranie 30°, prasować wilgotne"
+      },
+      "denim": {
+        "feel": "Mocny, z czasem mięknie",
+        "season": "Cały rok",
+        "keep": "Prać rzadko, na lewej stronie"
+      },
+      "cord": {
+        "feel": "Prążki, które czuć pod palcami",
+        "season": "Jesień, zima",
+        "keep": "Na lewej stronie, bez żelazka"
+      },
+      "fur": {
+        "feel": "Puszyste, otula jak chmura",
+        "season": "Zima",
+        "keep": "Wietrzyć, przechowywać w chłodzie"
+      },
+      "feather": {
+        "feel": "Lekkie, żyją przy każdym oddechu",
+        "season": "Wieczory",
+        "keep": "Tylko para z daleka"
+      },
+      "brocade": {
+        "feel": "Sztywny, z wypukłym wzorem",
+        "season": "Jesień, zima, uroczystości",
+        "keep": "Pranie chemiczne"
+      },
+      "embroidery": {
+        "feel": "Nitki, które opowiadają pod palcami",
+        "season": "Wiosna, lato",
+        "keep": "Ręcznie, prasować od lewej"
+      },
+      "print": {
+        "feel": "Płynna, z wyraźnym rysunkiem",
+        "season": "Cały rok",
+        "keep": "Chłodna woda, suszyć w cieniu"
+      },
+      "metal": {
+        "feel": "Chłodny, szeleści i odbija światło",
+        "season": "Wieczory, miasto",
+        "keep": "Na wieszaku, nie składać"
+      }
     }
   }
 }

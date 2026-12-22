@@ -1,6 +1,7 @@
 import { getSettings, sectionOn } from "@/lib/settings";
 import { pageVideoOf } from "@/lib/page-videos";
 import { notFound } from "next/navigation";
+import { allLocalTraits } from "@/lib/venus-traits-server";
 import { getSiteImages } from "@/lib/site-media";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -26,6 +27,8 @@ export default async function CalculatorPage({ params }: { params: Promise<{ loc
       video={pageVideoOf((await getSettings()).pageVideos, "calculator", (await getSettings()).videoSet)}
       initial={{ date: "", time: "", cityId: null, name: "" }}
       initialCity={null}
+      traits={allLocalTraits((await getSettings()).venusTraits, locale)}
+      shop={(await getSettings()).shopEnabled}
     />
   );
 }

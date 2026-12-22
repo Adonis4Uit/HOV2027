@@ -1495,7 +1495,11 @@
     "pickCard": "Card {n}",
     "yourLook": "Your reading as a look",
     "shopSign": "Pieces for {sign}",
-    "newReading": "New reading"
+    "newReading": "New reading",
+    "pickTitle": "Choose the deck you want to see",
+    "pickNote": "The deck you choose changes the cards on this page and on the whole House of Venus site. We remember it on this device.",
+    "pickDone": "The cards of the whole site now come from «{deck}».",
+    "pickHere": "Your choice also changes the cards across the site."
   },
   "Numerology": {
     "metaTitle": "Numerology of Venus",
@@ -2365,7 +2369,8 @@
     "scanner": "Scan your wardrobe",
     "wheelHintTouch": "Tap a sign to see the bond · tap again to open it",
     "wheelOpen": "Open",
-    "wheelAgain": "Tap again"
+    "wheelAgain": "Tap again",
+    "icons": "Style icons"
   },
   "Dock": {
     "top": "Back to the top",
@@ -9289,6 +9294,128 @@
       "locked": "Still to win",
       "turn": "Turn it with a finger",
       "new": "New badge"
+    }
+  },
+  "Traits": {
+    "kicker": "Wardrobe edition",
+    "palette": "Palette and patterns",
+    "paletteHint": "Tap a colour to copy its code.",
+    "mixes": "Ready-made mixes",
+    "mixesHint": "Base, structure, accent: three colours for one outfit.",
+    "fabrics": "Fabrics",
+    "fabricsHint": "Slide a finger to see the light. Tap to turn it over.",
+    "silhouette": "Silhouette",
+    "copied": "Copied",
+    "turn": "turn over",
+    "back": "turn back",
+    "feel": "To the touch",
+    "season": "When",
+    "keep": "Care",
+    "stage": "See it move in 3D",
+    "stageHint": "slide a finger over the fabric",
+    "close": "Close",
+    "shop": "Pieces for this Venus",
+    "full": "Full page: Venus in {sign}",
+    "more": "Everything about your Venus",
+    "moreLead": "Each tile opens the right spot on the page of your sign.",
+    "yours": "Calculate your passport",
+    "yoursText": "The same guide, with your Sun, Moon and Ascendant.",
+    "kind": {
+      "satin": {
+        "feel": "Cool, liquid, catches every light",
+        "season": "Evenings, all year",
+        "keep": "Hand wash cool, low steam"
+      },
+      "velvet": {
+        "feel": "Dense and soft, changes when stroked",
+        "season": "Autumn, winter",
+        "keep": "Steam from inside, never iron"
+      },
+      "sequin": {
+        "feel": "Heavy, cool, shivers as you move",
+        "season": "Evenings",
+        "keep": "Store flat, inside out"
+      },
+      "leather": {
+        "feel": "Firm, warms to the body",
+        "season": "Autumn, spring",
+        "keep": "Feed twice a year"
+      },
+      "suede": {
+        "feel": "Dry, velvety, warm",
+        "season": "Autumn, spring",
+        "keep": "Rubber brush, no water"
+      },
+      "scales": {
+        "feel": "Smooth one way, textured the other",
+        "season": "All year",
+        "keep": "Soft cloth, away from the sun"
+      },
+      "sheer": {
+        "feel": "Weighs almost nothing",
+        "season": "Spring, summer, layered in winter",
+        "keep": "Hand wash, dry on a hanger"
+      },
+      "lace": {
+        "feel": "Delicate, you can feel the pattern",
+        "season": "All year",
+        "keep": "By hand, in a mesh bag"
+      },
+      "knit": {
+        "feel": "Soft, warm, effortless",
+        "season": "Autumn, winter",
+        "keep": "By hand, dry flat, cedar"
+      },
+      "wool": {
+        "feel": "Firm, holds its line",
+        "season": "Autumn, winter",
+        "keep": "Air and brush"
+      },
+      "crisp": {
+        "feel": "Fresh, cool, with character",
+        "season": "Spring, summer",
+        "keep": "Wash at 30°, iron damp"
+      },
+      "denim": {
+        "feel": "Sturdy, softens with time",
+        "season": "All year",
+        "keep": "Wash rarely, inside out"
+      },
+      "cord": {
+        "feel": "Ribs you feel under the fingers",
+        "season": "Autumn, winter",
+        "keep": "Inside out, no iron"
+      },
+      "fur": {
+        "feel": "Fluffy, wraps you like a cloud",
+        "season": "Winter",
+        "keep": "Air it, keep it cool"
+      },
+      "feather": {
+        "feel": "Light, alive with every breath",
+        "season": "Evenings",
+        "keep": "Steam from a distance only"
+      },
+      "brocade": {
+        "feel": "Stately, with a raised pattern",
+        "season": "Autumn, winter, occasions",
+        "keep": "Dry clean"
+      },
+      "embroidery": {
+        "feel": "Threads that tell a story by touch",
+        "season": "Spring, summer",
+        "keep": "By hand, iron from the back"
+      },
+      "print": {
+        "feel": "Fluid, with a clear drawing",
+        "season": "All year",
+        "keep": "Cool water, dry in the shade"
+      },
+      "metal": {
+        "feel": "Cool, rustles and mirrors the light",
+        "season": "Evenings, city",
+        "keep": "On a hanger, never folded"
+      }
     }
   }
 }

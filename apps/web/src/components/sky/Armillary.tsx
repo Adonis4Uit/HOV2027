@@ -6,7 +6,7 @@ import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { PALETTES } from "@/lib/style";
+import { COLOURS } from "@/lib/style";
 
 type V3 = [number, number, number];
 const TILT = (23.44 * Math.PI) / 180;
@@ -475,7 +475,7 @@ function SignSheet({ i, base, venusHere, onClose, onMove }: { i: number; base: s
           <p className="mt-2 font-display text-lg text-[#EDE6DA]/70 italic">{tst(`${sign}.archetype`)}</p>
           <p className="mt-4 text-[15px] leading-relaxed text-[#EDE6DA]/80">“{tst(`${sign}.essence`)}”</p>
           <p className="mt-5 flex gap-2">
-            {PALETTES[sign].map((c) => <span key={c} className="h-8 w-8 rounded-full ring-1 ring-white/20" style={{ background: c }} />)}
+            {COLOURS[sign].map((c) => <span key={c} className="h-8 w-8 rounded-full ring-1 ring-white/20" style={{ background: c }} />)}
           </p>
           <div className="mt-7 grid w-full grid-cols-2 gap-2">
             <Link href={`${base}/${sign}`} className="inline-flex h-12 items-center justify-center bg-[#EDE6DA] px-4 text-[10px] tracking-[0.22em] text-[#0C0B0D] uppercase hover:bg-[#C9A46A]">{t("chapter")}</Link>

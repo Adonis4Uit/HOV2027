@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import type { StaticImageData } from "next/image";
-import { PALETTES } from "@/lib/style";
+import { COLOURS } from "@/lib/style";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 /** Per-element studio tones, shown under each portrait while it loads. */
@@ -99,7 +99,7 @@ export function VenusIndex({
                 <p className="font-display text-3xl leading-none italic">{it.name}</p>
                 {it.archetype && <p className="mt-1 text-[10px] tracking-[0.24em] text-white/70 uppercase">{it.archetype}</p>}
                 <p className="mt-3 flex gap-1.5">
-                  {PALETTES[it.sign].map((c) => <span key={c} className="h-4 w-4 rounded-full ring-1 ring-white/40" style={{ background: c }} />)}
+                  {COLOURS[it.sign].map((c) => <span key={c} className="h-4 w-4 rounded-full ring-1 ring-white/40" style={{ background: c }} />)}
                 </p>
               </div>
             </div>

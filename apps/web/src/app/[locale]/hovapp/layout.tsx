@@ -11,6 +11,7 @@ import { TestNotices } from "@/components/legal/TestNotices";
 import { ServiceWorker } from "@/components/layout/InstallApp";
 import { NativeBridge } from "@/components/hovapp/NativeBridge";
 import { OracleProvider } from "@/components/matrix/OracleProvider";
+import { tintsOf } from "@/lib/venus-traits-server";
 import { SiteUiProvider } from "@/components/ui/SiteUi";
 import { getOracle } from "@/lib/oracle";
 import { getSettings } from "@/lib/settings";
@@ -56,7 +57,7 @@ export default async function HovAppLayout({ children, params }: { children: Rea
     <ServiceWorker />
     <NativeBridge />
     <script dangerouslySetInnerHTML={{ __html: `addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__hovBip=e})` }} />
-    <SiteUiProvider value={{ oauth: settings.authProviders, zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets: imgs.planets, media: uiMedia, features: settings.features }}>
+    <SiteUiProvider value={{ tints: tintsOf(settings.venusTraits), oauth: settings.authProviders, zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets: imgs.planets, media: uiMedia, features: settings.features }}>
       <OracleProvider value={oracle}>
         <NoticeProvider config={settings.notices}>
         <AppShell config={{ skins: settings.hovApp.skins, skin: settings.hovApp.skin, skinPicker: settings.hovApp.skinPicker, curtain: settings.hovApp.curtain, curtainTone: settings.hovApp.curtainTone, curtainEvery: settings.hovApp.curtainEvery, logo: settings.hovApp.logo, homeBanner: settings.hovApp.homeBanner, brand: settings.appBrand, scanner: settings.hovApp.scanner, pick, skinRev: settings.hovApp.skinRev, access: { gates: settings.appPlans.gates, scanFree: settings.appPlans.scanFree }, areas: settings.appAreas, promo: settings.appPromo }} fontClass={appFontClass}><div data-shop={settings.shopEnabled ? "on" : "off"} className="contents"><TestNotices cfg={settings.legal} locale={locale} only="app" closeLabel={(await getTranslations("Legal"))("test.close")} />{children}</div></AppShell>

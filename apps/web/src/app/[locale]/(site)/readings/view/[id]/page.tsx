@@ -16,7 +16,7 @@ import { getSiteImages, ph } from "@/lib/site-media";
 
 import { destinyMatrix, numerology, reduce, type MatrixPointKey } from "@/lib/numerology";
 import { getSettings } from "@/lib/settings";
-import { PALETTES } from "@/lib/style";
+import { COLOURS } from "@/lib/style";
 import { getSession } from "@/lib/supabase/server";
 import { pickLang } from "@/lib/tarot";
 import { BackLink } from "@/components/ui/BackLink";
@@ -122,7 +122,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
                       <p className="mt-1 font-display text-2xl">{tst(`${s}.archetype`)}</p>
                       <p className="mt-2 text-[15px] leading-relaxed">{tst(`${s}.essence`)}</p>
                       <p className="mt-2 text-sm text-muted">{tst(`${s}.fabrics`)} · {tst(`${s}.signature`)}</p>
-                      <p className="mt-3 flex gap-2">{PALETTES[s].map((c) => <span key={c} className="h-6 w-6 rounded-full ring-1 ring-hairline" style={{ background: c }} />)}</p>
+                      <p className="mt-3 flex gap-2">{COLOURS[s].map((c) => <span key={c} className="h-6 w-6 rounded-full ring-1 ring-hairline" style={{ background: c }} />)}</p>
                     </div>
                   </div>
                 );

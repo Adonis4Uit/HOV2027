@@ -6,7 +6,7 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { decanOf, decanSign, tensionOf, tensionScore, WHEEL, type WheelKey } from "@/lib/lab";
-import { PALETTES } from "@/lib/style";
+import { COLOURS, PALETTES } from "@/lib/style";
 import { useLabChart } from "./useLabChart";
 
 type Show = { wheel: boolean; tension: boolean; decans: boolean };
@@ -89,7 +89,7 @@ export function WardrobeWheel({ signs, cats, shop, show }: { signs: Record<strin
               </div>
               <div>
                 <dt className="text-[10px] tracking-[0.22em] text-muted uppercase">{t("wheel.palette")}</dt>
-                <dd className="mt-2 flex gap-2">{PALETTES[s].map((c) => <span key={c} className="h-10 w-10 rounded-full ring-1 ring-hairline" style={{ background: c }} title={c} />)}</dd>
+                <dd className="mt-2 flex gap-2">{COLOURS[s].map((c) => <span key={c} className="h-10 w-10 rounded-full ring-1 ring-hairline" style={{ background: c }} title={c} />)}</dd>
               </div>
             </dl>
             {shop && (

@@ -1495,7 +1495,11 @@
     "pickCard": "Carta {n}",
     "yourLook": "La tua lettura come look",
     "shopSign": "Capi per {sign}",
-    "newReading": "Nuova lettura"
+    "newReading": "Nuova lettura",
+    "pickTitle": "Scegli il mazzo che vuoi vedere",
+    "pickNote": "Il mazzo scelto cambia le carte in questa pagina e in tutto il sito House of Venus. Lo ricordiamo su questo dispositivo.",
+    "pickDone": "Ora le carte di tutto il sito sono del mazzo «{deck}».",
+    "pickHere": "La scelta cambia anche le carte in tutto il sito."
   },
   "Numerology": {
     "metaTitle": "Numerologia di Venere",
@@ -2365,7 +2369,8 @@
     "scanner": "Scansiona il tuo guardaroba",
     "wheelHintTouch": "Tocca un segno per vedere il legame · tocca di nuovo per aprirlo",
     "wheelOpen": "Apri",
-    "wheelAgain": "Tocca ancora"
+    "wheelAgain": "Tocca ancora",
+    "icons": "Icone di stile"
   },
   "Dock": {
     "top": "Torna su",
@@ -9289,6 +9294,128 @@
       "locked": "Da conquistare",
       "turn": "Girala con un dito",
       "new": "Nuovo badge"
+    }
+  },
+  "Traits": {
+    "kicker": "Edizione guardaroba",
+    "palette": "Palette e fantasie",
+    "paletteHint": "Tocca un colore per copiarne il codice.",
+    "mixes": "Abbinamenti pronti",
+    "mixesHint": "Base, struttura, accento: tre colori per un look.",
+    "fabrics": "Tessuti",
+    "fabricsHint": "Passa il dito per vedere la luce. Tocca per girarlo.",
+    "silhouette": "Silhouette",
+    "copied": "Copiato",
+    "turn": "gira",
+    "back": "torna indietro",
+    "feel": "Al tatto",
+    "season": "Quando",
+    "keep": "Cura",
+    "stage": "Guardalo muoversi in 3D",
+    "stageHint": "passa il dito sul tessuto",
+    "close": "Chiudi",
+    "shop": "Capi per questa Venere",
+    "full": "Pagina completa: Venere in {sign}",
+    "more": "Tutto sulla tua Venere",
+    "moreLead": "Ogni riquadro apre il punto giusto nella pagina del tuo segno.",
+    "yours": "Calcola il tuo passaporto",
+    "yoursText": "La stessa guida, con il tuo Sole, la Luna e l'Ascendente.",
+    "kind": {
+      "satin": {
+        "feel": "Fresco, fluido, cattura ogni luce",
+        "season": "Sere, tutto l'anno",
+        "keep": "A mano in acqua fredda, vapore basso"
+      },
+      "velvet": {
+        "feel": "Denso e morbido, cambia se lo accarezzi",
+        "season": "Autunno, inverno",
+        "keep": "Vapore dal rovescio, mai ferro"
+      },
+      "sequin": {
+        "feel": "Pesanti, fresche, vibrano a ogni passo",
+        "season": "Sere",
+        "keep": "In piano, al rovescio"
+      },
+      "leather": {
+        "feel": "Compatta, si scalda sul corpo",
+        "season": "Autunno, primavera",
+        "keep": "Nutrire due volte l'anno"
+      },
+      "suede": {
+        "feel": "Asciutto, vellutato, caldo",
+        "season": "Autunno, primavera",
+        "keep": "Spazzola di gomma, niente acqua"
+      },
+      "scales": {
+        "feel": "Liscio in un verso, in rilievo nell'altro",
+        "season": "Tutto l'anno",
+        "keep": "Panno morbido, lontano dal sole"
+      },
+      "sheer": {
+        "feel": "Non pesa quasi nulla",
+        "season": "Primavera, estate, a strati d'inverno",
+        "keep": "A mano, asciugare appeso"
+      },
+      "lace": {
+        "feel": "Delicato, il disegno si sente",
+        "season": "Tutto l'anno",
+        "keep": "A mano, nel sacchetto"
+      },
+      "knit": {
+        "feel": "Morbida, calda, senza sforzo",
+        "season": "Autunno, inverno",
+        "keep": "A mano, asciugare in piano, cedro"
+      },
+      "wool": {
+        "feel": "Compatta, tiene la linea",
+        "season": "Autunno, inverno",
+        "keep": "Arieggiare e spazzolare"
+      },
+      "crisp": {
+        "feel": "Fresco, asciutto, con carattere",
+        "season": "Primavera, estate",
+        "keep": "Lavare a 30°, stirare umido"
+      },
+      "denim": {
+        "feel": "Robusto, si ammorbidisce col tempo",
+        "season": "Tutto l'anno",
+        "keep": "Lavare di rado, al rovescio"
+      },
+      "cord": {
+        "feel": "Coste che si sentono sotto le dita",
+        "season": "Autunno, inverno",
+        "keep": "Al rovescio, niente ferro"
+      },
+      "fur": {
+        "feel": "Soffice, avvolge come una nuvola",
+        "season": "Inverno",
+        "keep": "Arieggiare, conservare al fresco"
+      },
+      "feather": {
+        "feel": "Leggere, vive a ogni respiro",
+        "season": "Sere",
+        "keep": "Solo vapore da lontano"
+      },
+      "brocade": {
+        "feel": "Sostenuto, con il disegno in rilievo",
+        "season": "Autunno, inverno, occasioni",
+        "keep": "Lavaggio a secco"
+      },
+      "embroidery": {
+        "feel": "Fili che raccontano al tatto",
+        "season": "Primavera, estate",
+        "keep": "A mano, stirare dal rovescio"
+      },
+      "print": {
+        "feel": "Fluido, con un disegno deciso",
+        "season": "Tutto l'anno",
+        "keep": "Acqua fredda, asciugare all'ombra"
+      },
+      "metal": {
+        "feel": "Freddo, fruscia e riflette la luce",
+        "season": "Sere, città",
+        "keep": "Appeso, mai piegato"
+      }
     }
   }
 }

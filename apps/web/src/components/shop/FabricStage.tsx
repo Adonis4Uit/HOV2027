@@ -8,11 +8,11 @@ import { mountStage, studioLight } from "@/lib/stage3d";
 import { cn } from "@/lib/cn";
 
 /** Colour, relief and (for lace) holes of a fabric. */
-function weave(THREE: typeof T, f: Fabric) {
+function weave(THREE: typeof T, f: Fabric, colour?: string) {
   const mk = () => { const c = document.createElement("canvas"); c.width = c.height = 256; return c; };
   const a = mk(), b = mk(), x = a.getContext("2d")!, y = b.getContext("2d")!;
   let s = 11; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  x.fillStyle = CLOTH[f].colour; x.fillRect(0, 0, 256, 256);
+  x.fillStyle = colour ?? CLOTH[f].colour; x.fillRect(0, 0, 256, 256);
   y.fillStyle = "#808080"; y.fillRect(0, 0, 256, 256);
   const both = (fn: (c: CanvasRenderingContext2D, light: string, dark: string) => void) => { fn(x, "rgba(255,255,255,.16)", "rgba(0,0,0,.2)"); fn(y, "#c8c8c8", "#383838"); };
   let holes: HTMLCanvasElement | null = null;
@@ -36,12 +36,15 @@ function weave(THREE: typeof T, f: Fabric) {
 
 const NX = 34, NY = 27, WIDE = 2.5, TALL = 2;
 
-export function FabricStage({ fabric, label, hint, className }: { fabric: Fabric; label: string; hint: string; className?: string }) {
+/** `look`: the colour of this very fabric and, for prints and brocades, its photo; `clear` = how much light a veil lets through. */
+export type ClothLook = { colour?: string; photo?: string; clear?: number };
+export function FabricStage({ fabric, label, hint, className, look }: { fabric: Fabric; label: string; hint: string; className?: string; look?: ClothLook }) {
+  const lk = useRef(look);
   const host = useRef<HTMLDivElement>(null);
   const cur = useRef(fabric);
   const dress = useRef<((f: Fabric) => void) | null>(null);
   const [webgl, setWebgl] = useState(true);
-  useEffect(() => { cur.current = fabric; dress.current?.(fabric); }, [fabric]);
+  useEffect(() => { cur.current = fabric; lk.current = look; dress.current?.(fabric); }, [fabric, look]);
   useEffect(() => {
     const el = host.current;
     if (!el) return;
@@ -83,12 +86,19 @@ export function FabricStage({ fabric, label, hint, className }: { fabric: Fabric
       };
       const put = (f: Fabric) => {
         C = CLOTH[f]; tie();
-        const w = weave(THREE, f);
+        const w = weave(THREE, f, lk.current?.colour);
         mat.map?.dispose(); mat.bumpMap?.dispose(); mat.alphaMap?.dispose();
         mat.map = w.map; mat.bumpMap = w.bump; mat.bumpScale = f === "silk" || f === "synthetic" ? 0.2 : f === "fur" ? 5 : 2.4;
         mat.alphaMap = w.alpha; mat.alphaTest = w.alpha ? 0.35 : 0;
         mat.roughness = C.rough; mat.metalness = C.metal ?? 0; mat.sheen = C.sheen; mat.sheenRoughness = f === "velvet" ? 0.3 : 0.5;
-        mat.sheenColor.set(C.colour).lerp(new THREE.Color(0xffffff), 0.45);
+        mat.sheenColor.set(lk.current?.colour ?? C.colour).lerp(new THREE.Color(0xffffff), 0.45);
+        const clear = lk.current?.clear; mat.transparent = !!clear; mat.opacity = clear ?? 1; mat.depthWrite = !clear;
+        const photo = lk.current?.photo;
+        if (photo) new THREE.TextureLoader().setCrossOrigin("anonymous").load(photo, (tx) => {
+          if (lk.current?.photo !== photo) return void tx.dispose();
+          tx.wrapS = tx.wrapT = THREE.MirroredRepeatWrapping; tx.repeat.set(2, 1.2); tx.colorSpace = THREE.SRGBColorSpace;
+          mat.map?.dispose(); mat.map = tx; mat.needsUpdate = true;
+        });
         mat.needsUpdate = true;
         gust = reduce ? 0 : 1;
       };

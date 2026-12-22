@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
-import { PALETTES } from "@/lib/style";
+import { COLOURS } from "@/lib/style";
 import { gname, type Garment } from "@/lib/tryon";
 import { lookFor, lookScore, readPiece, SIGN_FABRICS, swapFor } from "@/lib/venus-wear";
 
@@ -55,7 +55,7 @@ export function VenusAdvice({ wear, all, gender, mine, lead, presets, onWear, on
           <p className="mt-2 text-sm leading-relaxed">{t(`sign.${sign}.loves`)}</p>
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
             {SIGN_FABRICS[sign].map((f) => <span key={f} className="rounded-full border border-hairline px-2.5 py-1 text-[11px]">{tf(f)}</span>)}
-            <span className="ml-1 inline-flex gap-1">{PALETTES[sign].map((c) => <span key={c} className="h-4.5 w-4.5 rounded-full ring-1 ring-black/15" style={{ background: c }} />)}</span>
+            <span className="ml-1 inline-flex gap-1">{COLOURS[sign].map((c) => <span key={c} className="h-4.5 w-4.5 rounded-full ring-1 ring-black/15" style={{ background: c }} />)}</span>
           </div>
         </div>
         <div className="rounded-2xl border border-hairline p-4">

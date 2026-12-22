@@ -2543,3 +2543,27 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   `hovapp/Medal.tsx` (app badges). Texts `Scenes.*`; switches moon3d, eclipse3d, signGem, fabric3d, passportBook, medals3d.
   Checked at 390 px (Moon and stone also at 1280): no page errors. Real phone speed not measured.
 - NEXT: block 2 (ideas 61, 77, 85, 92, C), then skins/icon sets, then HOV APP standalone.
+- 22/12 02:29 owner (voice message + 12 sheets «Edycja garderoby», one per Venus sign, files kept only in the chat): PRIORITY over block 2.
+  (a) TAROT: choosing a deck in the reading area also changes the cards of the page, fine, but nobody understands it → at the
+  top, before the first card, a chooser of the enabled decks with the note that the choice applies to this page and the whole site.
+  (b) VENUS ↔ PASSPORT: what is under the passport result (fabrics, palette…) must also be on /venus/<sign> and the other way
+  round; the Venus page feels empty. Links must open the right part and the right sign, not the top of the page.
+  (c) PALETTES AND FABRICS: take the 12 sheets as the reference: 6 colours / patterns with names, 6 fabrics with names and
+  pictures, silhouette, some colour mixes; used everywhere (site, shop, app, AI tools).
+  (d) ADMIN editor «features of the Venus signs»: palettes and fabrics of every sign editable, reset to the new default, reset to
+  «Origin» (what the site had until today, V4), named presets for palettes, for fabrics or both together.
+  (e) reproduce the same colours and the same kinds of fabric (new pictures, cheap model), tell him the plan.
+- 22/12 02:31 owner: the fabrics must be alive (shiny, moving, like the 4 flip fabrics of the passport), not plain pictures.
+- 22/12 03:00 done (a)–(e). (a) `matrix/DeckChooser.tsx` at the top of /tarot (`#decks`) + a line in `TarotReading`. (b) shared block
+  `venus/VenusTraits.tsx` on /venus/<sign> (`#palette`, `#fabrics`, `#silhouette`, new chapters in the bar), under the passport result
+  and in /hovapp/venus/<sign>; `venus/CapsuleMetals.tsx` (was only in the passport) also on the Venus page; `venus/SignMore.tsx`
+  under the passport = rituals + doors to the right spot of the sign's page (`#wardrobe #gem #icons #affinity #oracle #pieces`).
+  (c) `lib/venus-traits*.ts`; colours read from the owner's sheets with a script; texts rewritten in PL, EN, IT; COLOURS (all plain
+  colours) in every row of dots, PALETTES (dark, middle, light) in backgrounds. (d) Admin › Venus features (`/admin/venustraits`,
+  `VenusTraitsEditor.tsx`, setting `venus_traits`): Default, Origin, named presets. (e) 72 fabrics `public/media/fabrics/<sign>-<n>.webp`
+  and 9 patterns `public/media/patterns/*.webp` cut from 13 Higgsfield sheets (nano_banana_2, 26 credits, jobs f737bf2a, eef03973,
+  4acbf53a, 844c8c69, cd644d7b, 08f1c49a, 09ba6ebe, 409ae707, 1f76ca13, fe304e36, bb1cb610, 0339ceaf, e9b12c54). Living effect
+  `lib/cloth-gl.ts` + `venus/FabricCard.tsx`; `FabricStage` takes the colour and photo of the fabric.
+  AI: `/api/venus-guide`, `supabase/functions/_shared/guide.ts` in hov-gen, hov-deep, hov-vision. Guide: `docs/VENUS-FEATURES.md`.
+  Checked at 390 and 1280 px (no page errors, no sideways scroll, fabrics really move, editor save and presets with a pretend save).
+  Not checked: a real save in the dashboard, speed on a real phone.

@@ -1,3 +1,6 @@
+import { CapsuleMetals } from "@/components/venus/CapsuleMetals";
+import { VenusTraits } from "@/components/venus/VenusTraits";
+import { localTraits } from "@/lib/venus-traits-server";
 import { SignGem } from "@/components/venus/SignGem";
 import { sectionOn } from "@/lib/settings";
 import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
@@ -22,7 +25,7 @@ import { available, forSign } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { getSiteImages, ph } from "@/lib/site-media";
-import { PALETTES } from "@/lib/style";
+import { COLOURS, PALETTES } from "@/lib/style";
 import { BackLink } from "@/components/ui/BackLink";
 import { Decans } from "@/components/venus/Decans";
 import { ShareButton } from "@/components/ui/ShareButton";
@@ -78,6 +81,8 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
   const scenes = await getTranslations("Scenes");
   const tt = await getTranslations("SignTapestry");
   const tapEmblem = (await getSiteImages()).emblems[sign] ?? null;
+  const traits = localTraits(stg.venusTraits, sign, locale);
+  const ttr = await getTranslations("Traits");
   const pieces = (await forSign(sign)).slice(0, 12);
   const kin = SIGNS.filter((x) => x !== sign && ELEMENT_OF[x] === element);
   const also = (await available()).filter((p) => !p.venus.includes(sign) && p.venus.some((v) => kin.includes(v))).slice(0, 8);
@@ -103,6 +108,8 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
   const chapters = [
     { id: "wardrobe", label: tsp("nav.wardrobe") },
     { id: "palette", label: tsp("nav.palette") },
+    { id: "fabrics", label: ttr("fabrics") },
+    { id: "silhouette", label: ttr("silhouette") },
     { id: "rituals", label: tsp("nav.rituals") },
     ...(shopOn ? [{ id: "pieces", label: tsp("nav.pieces") }] : []),
     { id: "oracle", label: tsp("nav.oracle") },
@@ -128,7 +135,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
             <p className="hov-rise font-display text-3xl italic [animation-delay:300ms]">{tStyle(`${sign}.archetype`)}</p>
             <p className="hov-rise max-w-md text-[15px] leading-relaxed text-[#EDE6DA]/75 [animation-delay:380ms]">{tg(`${sign}.intro`)}</p>
             <div className="hov-rise flex flex-wrap items-center gap-4 [animation-delay:440ms]">
-              {PALETTES[sign].map((hex) => (
+              {COLOURS[sign].map((hex) => (
                 <span key={hex} className="h-10 w-10 rounded-full border border-[#EDE6DA]/20 transition-transform duration-500 hover:scale-125" style={{ background: hex }} title={hex} />
               ))}
               <span className="ml-2 flex items-center gap-2 text-[11px] tracking-[0.24em] text-[#EDE6DA]/60 uppercase">
@@ -203,13 +210,20 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* Palette lab */}
-      <section id="palette" className="mx-auto max-w-[1440px] scroll-mt-32 px-6 pb-20 md:pb-28">
-        <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{tsp("paletteKicker")}</p>
-        <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.4rem)] leading-none" data-reveal="mask">{tsp("paletteTitle")}</h2>
+      {/* Wardrobe edition: colours and patterns, mixes, living fabrics, silhouette (the same block as in the passport). */}
+      <div className="mx-auto max-w-[1440px] px-6 pb-16 md:pb-24"><VenusTraits traits={traits} parts={["palette"]} anchors /></div>
+      <section className="mx-auto max-w-[1440px] px-6 pb-20 md:pb-28">
+        <h2 className="font-display text-[clamp(1.8rem,3.4vw,2.8rem)] leading-none" data-reveal="mask">{tsp("paletteTitle")}</h2>
         <p className="mt-4 mb-10 max-w-xl text-sm text-muted">{tsp("paletteLead")}</p>
         <PaletteLab colors={[...PALETTES[sign]]} roles={tsp.raw("roles") as string[]} items={capsule} labels={{ formula: tsp("formula"), shuffle: tsp("shuffle"), copied: tsp("copied") }} />
       </section>
+      <div className="mx-auto max-w-[1440px] px-6 pb-20 md:pb-28">
+        <VenusTraits traits={traits} parts={["fabrics", "silhouette"]} anchors />
+        <CapsuleMetals sign={sign} className="mt-16 md:mt-24" />
+        <Link href="/calculator" className="group mt-10 flex flex-col gap-2 rounded-[18px] border border-gold/50 bg-gold/5 p-6 transition-colors hover:border-gold md:flex-row md:items-center md:justify-between md:p-8">
+          <span><span className="block font-display text-2xl leading-tight">{ttr("yours")} →</span><span className="mt-1 block text-sm text-muted">{ttr("yoursText")}</span></span>
+        </Link>
+      </div>
 
       {/* Rituals */}
       <section id="rituals" className="scroll-mt-32 bg-surface py-20 md:py-28">
@@ -237,7 +251,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
         />
       )}
       {stg.features.signGem !== false && <SignGem sign={sign as Sign} stones={Object.fromEntries(SIGNS.map((s) => [s, tr(`${s}.stone`)]))} signs={signs} signsIn={signsIn} labels={scenes.raw("gem") as never} shop={shopOn} className="pt-20 md:pt-28" />}
-      {stg.features.iconsVenus !== false && <StyleIconsBlock sign={sign as Sign} allOn={stg.plus.tools.icons} className="pt-20 md:pt-28" />}
+      {stg.features.iconsVenus !== false && <div id="icons" className="scroll-mt-32"><StyleIconsBlock sign={sign as Sign} allOn={stg.plus.tools.icons} className="pt-20 md:pt-28" /></div>}
       {/* Pieces: a rail to drag, then the pieces of the same element (only while the shop is open) */}
       {shopOn && (
       <section id="pieces" className="mx-auto max-w-[1440px] scroll-mt-32 px-6 pt-20 md:pt-28">

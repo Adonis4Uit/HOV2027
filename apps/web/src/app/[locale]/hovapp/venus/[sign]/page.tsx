@@ -1,3 +1,5 @@
+import { VenusTraits } from "@/components/venus/VenusTraits";
+import { localTraits } from "@/lib/venus-traits-server";
 import { SignGem } from "@/components/venus/SignGem";
 import { getSettings } from "@/lib/settings";
 import Image from "next/image";
@@ -12,7 +14,7 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { signNames } from "@/lib/i18n-helpers";
 import { getSiteImages } from "@/lib/site-media";
-import { PALETTES } from "@/lib/style";
+import { COLOURS } from "@/lib/style";
 import { SiteLink } from "@/components/hovapp/SiteLink";
 
 export const revalidate = 3600;
@@ -29,7 +31,7 @@ export default async function AppSign({ params }: { params: Promise<{ locale: st
   const [t, tst, te, imgs, { signs, signsIn }] = await Promise.all([getTranslations("HovApp.venus"), getTranslations("Style"), getTranslations("Shop.element"), getSiteImages(), signNames()]);
   const i = SIGNS.indexOf(s);
   const prev = SIGNS[(i + 11) % 12]!, next = SIGNS[(i + 1) % 12]!;
-  const [{ features }, scenes, tr] = await Promise.all([getSettings(), getTranslations("Scenes"), getTranslations("SignRitual")]);
+  const [{ features, venusTraits }, scenes, tr] = await Promise.all([getSettings(), getTranslations("Scenes"), getTranslations("SignRitual")]);
   return (
     <div className="space-y-8">
       <Link href="/hovapp/venus" className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 px-4 text-[10px] tracking-[0.2em] uppercase">← {t("back")}</Link>
@@ -41,18 +43,13 @@ export default async function AppSign({ params }: { params: Promise<{ locale: st
         <h1 className="mt-2 font-display text-[clamp(2.4rem,9vw,3.8rem)] leading-[0.95]">{t("venusIn", { sign: signsIn[s] ?? s })}</h1>
         <p className="mt-2 font-display text-xl text-[color:var(--app-ink)]/75 italic">{tst(`${s}.archetype`)}</p>
         <p className="mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-[color:var(--app-ink)]/80">“{tst(`${s}.essence`)}”</p>
-        <p className="mt-6 flex justify-center gap-3">{PALETTES[s].map((c) => <span key={c} className="h-11 w-11 rounded-full ring-1 ring-white/20 shadow-[0_8px_24px_-8px_rgba(0,0,0,.8)]" style={{ background: c }} />)}</p>
+        <p className="mt-6 flex flex-wrap justify-center gap-2.5">{COLOURS[s].map((c) => <span key={c} className="h-11 w-11 rounded-full ring-1 ring-white/20 shadow-[0_8px_24px_-8px_rgba(0,0,0,.8)]" style={{ background: c }} />)}</p>
       </header>
-      <section className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
-          <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("fabrics")}</p>
-          <p className="mt-2 text-[15px] leading-relaxed text-[color:var(--app-ink)]/85">{tst(`${s}.fabrics`)}</p>
-        </div>
-        <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
-          <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("signature")}</p>
-          <p className="mt-2 text-[15px] leading-relaxed text-[color:var(--app-ink)]/85">{tst(`${s}.signature`)}</p>
-        </div>
-      </section>
+      <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("signature")}</p>
+        <p className="mt-2 text-[15px] leading-relaxed text-[color:var(--app-ink)]/85">{tst(`${s}.signature`)}</p>
+      </div>
+      <VenusTraits app traits={localTraits(venusTraits, s, locale)} className="rounded-3xl border border-white/10 bg-white/[0.03] p-5" />
       {features.signGem !== false && <SignGem sign={s} stones={Object.fromEntries(SIGNS.map((x) => [x, tr(`${x}.stone`)]))} signs={signs} signsIn={signsIn} labels={scenes.raw("gem") as never} shop className="-mx-1 !px-0" />}
       <VenusVisit sign={s} signIn={signsIn[s] ?? s} />
       <Decans sign={s} />

@@ -6,7 +6,7 @@ import { MoonGlyph } from "@/components/sky/MoonGlyph";
 import { useFeature } from "@/components/ui/SiteUi";
 import { Link } from "@/i18n/navigation";
 import { shopDay } from "@/lib/lunar-shop";
-import { PALETTES } from "@/lib/style";
+import { COLOURS } from "@/lib/style";
 import { useMyChart } from "./useMyChart";
 
 const GLYPH: Record<string, string> = { aries: "♈", taurus: "♉", gemini: "♊", cancer: "♋", leo: "♌", virgo: "♍", libra: "♎", scorpio: "♏", sagittarius: "♐", capricorn: "♑", aquarius: "♒", pisces: "♓" };
@@ -39,7 +39,7 @@ export function WidgetView({ venus, degree, moon }: { venus: Sign; degree: numbe
         <p className="mt-2 text-[10px] tracking-[0.24em] text-[color:var(--app-ink)]/60 uppercase">{mine ? t("yours") : t("sky")}</p>
         <h1 className="mt-1 font-display text-4xl leading-tight">{tin(sign)}</h1>
         <p className="mt-1 text-sm text-[color:var(--app-ink)]/70">{tst(`${sign}.archetype`)}</p>
-        <div className="mt-4 flex justify-center gap-2">{PALETTES[sign].map((h) => <span key={h} className="h-8 w-8 rounded-full border border-white/25" style={{ background: h }} />)}</div>
+        <div className="mt-4 flex justify-center gap-2">{COLOURS[sign].map((h) => <span key={h} className="h-8 w-8 rounded-full border border-white/25" style={{ background: h }} />)}</div>
       </section>
       <section className="grid grid-cols-2 gap-3">
         <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-4 text-center">

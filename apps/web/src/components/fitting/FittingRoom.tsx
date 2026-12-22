@@ -10,7 +10,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { readLook } from "@/lib/look";
 import { supabaseBrowser } from "@/lib/supabase/client";
-import { PALETTES } from "@/lib/style";
+import { COLOURS } from "@/lib/style";
 import { gname, MANNEQUIN_PHOTO, type Garment, type Views } from "@/lib/tryon";
 import { FINISHES, FOCUSES, Mannequin3D, MANNEQUIN_STYLES, POSES, type Gender, type MannequinApi, type MannequinFinish, type MannequinPose, type MannequinStyle } from "./Mannequin3D";
 import { FIT_MOTIONS, type FitMotion } from "./engine";
@@ -385,7 +385,7 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
                 {look.signs.slice(0, 3).includes(myVenus) ? (
                   <><span className="text-gold">✦</span> {t("yours", { sign: tin(myVenus) })}</>
                 ) : (
-                  <>{t("notYours", { sign: tin(myVenus) })} <span className="text-muted">{tst(`${myVenus}.signature`)}</span> <span className="ml-1 inline-flex gap-1 align-middle">{PALETTES[myVenus].map((c) => <span key={c} className="inline-block h-3.5 w-3.5 rounded-full ring-1 ring-black/15" style={{ background: c }} />)}</span></>
+                  <>{t("notYours", { sign: tin(myVenus) })} <span className="text-muted">{tst(`${myVenus}.signature`)}</span> <span className="ml-1 inline-flex gap-1 align-middle">{COLOURS[myVenus].map((c) => <span key={c} className="inline-block h-3.5 w-3.5 rounded-full ring-1 ring-black/15" style={{ background: c }} />)}</span></>
                 )}
               </p>
             )}

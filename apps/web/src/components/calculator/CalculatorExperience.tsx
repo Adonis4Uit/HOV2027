@@ -10,7 +10,9 @@ import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 import { useScrollToResult } from "@/lib/useScrollToResult";
 import type { StaticImageData } from "next/image";
-import { PALETTES, formatDegree } from "@/lib/style";
+import { VenusTraits } from "@/components/venus/VenusTraits";
+import type { LocalTraits } from "@/lib/venus-traits";
+import { formatDegree } from "@/lib/style";
 import { CityField, type CityOption } from "./CityField";
 import { useBirth } from "@/components/auth/useBirth";
 import { ForWhomBar, KeepPassport, useForWhom } from "@/components/auth/ForWhom";
@@ -34,7 +36,7 @@ const ELEMENTS: Element[] = ["fire", "earth", "air", "water"];
 const ELEMENT_HUE: Record<Element, string> = { fire: "#B4472E", earth: "#A8834F", air: "#9DB0C3", water: "#7D5A74" };
 const TODAY = new Date().toISOString().slice(0, 10);
 
-export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PORTRAITS, cover, video }: { initial: Initial; initialCity: CityOption | null; portraits: Record<string, StaticImageData | string>; cover?: string; video?: { src: string; focus: string; opacity: number } | null }) {
+export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PORTRAITS, cover, video, traits, shop }: { /** Colours, fabrics and silhouette of every sign (Admin › Venus features). */ traits?: Record<string, LocalTraits>; shop?: boolean; initial: Initial; initialCity: CityOption | null; portraits: Record<string, StaticImageData | string>; cover?: string; video?: { src: string; focus: string; opacity: number } | null }) {
   const t = useTranslations("Calculator");
   const ts = useTranslations("Signs");
   const tsIn = useTranslations("SignsIn");
@@ -487,29 +489,15 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
                 )}
               </div>
 
-              <div className="col-span-12 grid gap-12 md:col-span-6 md:col-start-7">
+              <div className="col-span-12 flex flex-col justify-center gap-10 md:col-span-6 md:col-start-7">
+                <p className="font-display text-[clamp(1.6rem,3vw,2.5rem)] leading-snug italic">“{tStyle(`${venus}.essence`)}”</p>
                 <div>
-                  <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("result.palette")}</p>
-                  <div className="mt-5 grid grid-cols-3">
-                    {PALETTES[venus].map((hex, i) => (
-                      <div key={hex} className="hov-rise" style={{ animationDelay: `${i * 120}ms` }}>
-                        <div className="aspect-[3/4] border border-hairline" style={{ background: hex }} />
-                        <p className="mt-2 font-mono text-[11px] text-muted uppercase">{hex}</p>
-                      </div>
-                    ))}
-                  </div>
+                  <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("result.signature")}</p>
+                  <p className="mt-3 font-display text-2xl leading-snug">{tStyle(`${venus}.signature`)}</p>
                 </div>
-                <dl className="grid gap-8 border-t border-hairline pt-8 sm:grid-cols-2">
-                  <div>
-                    <dt className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("result.fabrics")}</dt>
-                    <dd className="mt-3 font-display text-2xl leading-snug">{tStyle(`${venus}.fabrics`)}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("result.signature")}</dt>
-                    <dd className="mt-3 font-display text-2xl leading-snug italic">{tStyle(`${venus}.signature`)}</dd>
-                  </div>
-                </dl>
               </div>
+
+              {traits?.[venus] && <VenusTraits traits={traits[venus]} anchors className="col-span-12 min-w-0 border-t border-hairline pt-12" />}
 
               <div className="col-span-12 grid gap-10 border-t border-hairline pt-12 md:grid-cols-12">
                 <div className="md:col-span-5">
@@ -541,7 +529,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
               </div>
 
               <div id="dossier" className="col-span-12 scroll-mt-[calc(var(--hov-header-h)+16px)]">
-                <StyleDossier chart={chart} names={signs} />
+                <StyleDossier chart={chart} names={signs} shop={shop} />
               </div>
 
               <div className="col-span-12 flex flex-wrap items-center gap-8 border-t border-hairline pt-12">

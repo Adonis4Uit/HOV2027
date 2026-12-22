@@ -1,6 +1,7 @@
 import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
 import { createPublicClient } from "@/lib/supabase/public";
+import { normalizeTraits, traitLines } from "@/lib/venus-traits-server";
 import { routing } from "./routing";
 
 type Tree = { [k: string]: string | Tree };
@@ -24,8 +25,11 @@ export default getRequestConfig(async ({ requestLocale }) => {
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
   const base = (await import(`../../messages/${locale}.json`)).default as Tree;
   let messages = base;
+  let lines = traitLines(normalizeTraits(null), locale);
   try {
-    const { data } = await createPublicClient().from("site_messages").select("key, value").eq("locale", locale);
+    const db = createPublicClient();
+    const [{ data }, { data: st }] = await Promise.all([db.from("site_messages").select("key, value").eq("locale", locale), db.from("site_settings").select("value").eq("key", "venus_traits").maybeSingle()]);
+    lines = traitLines(normalizeTraits(st?.value), locale);
     if (data?.length) {
       messages = structuredClone(base);
       for (const r of data) setPath(messages, r.key, r.value);
@@ -33,5 +37,8 @@ export default getRequestConfig(async ({ requestLocale }) => {
   } catch {
     /* files only */
   }
+  // Fabrics and silhouettes of the signs come from Admin › Venus features, everywhere the site names them.
+  const over = (ns: string, f: (s: keyof typeof lines) => Tree) => Object.fromEntries(Object.entries(messages[ns] as Tree).map(([k, v]) => [k, k in lines && typeof v === "object" ? { ...v, ...f(k as keyof typeof lines) } : v])) as Tree;
+  messages = { ...messages, Style: over("Style", (s) => ({ fabrics: lines[s].fabrics })), GuideSigns: over("GuideSigns", (s) => (lines[s].silhouettes ? { silhouettes: lines[s].silhouettes } : ({} as Tree))) };
   return { locale, messages };
 });

@@ -8,6 +8,7 @@
 // `vision_calls` (kind "deep:<kind>"), like the other AI calls of the house. Text models: site_settings `ai`.models.write.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { venusGuide, venusIn } from "../_shared/guide.ts";
 import { loadKeys, billingOf, chat, costOf, route, type Sub } from "./providers.ts";
 import { fixModel, modelChain, normalizePolicy, styleRules } from "../../../apps/web/src/lib/gen-policy.ts";
 import { cleanReport, langCheck, type GenLang } from "../../../apps/web/src/lib/gen-text.ts";
@@ -77,7 +78,9 @@ Deno.serve(async (req) => {
 
   const { data: prof } = await db.from("app_profiles").select("display_name, birth_date, sun_sign, moon_sign, venus_sign").eq("id", uid).maybeSingle();
   const know = cfg.brain?.on !== false && cfg.brain?.knowledge?.trim() ? `\nAbout the house:\n${cfg.brain.knowledge.trim().slice(0, 2000)}` : "";
-  const system = `You are the senior astrologer and stylist of House of Venus (houseofvenus.pl), a boutique of one-of-a-kind vintage and couture pieces guided by the natal Venus. You write deep, personal, warm and precise readings for the members of the HOV APP. Write in ${LANG[lang]}, addressing the person as "you". Use only the data given (never invent dates, numbers or placements); where the data is thin, say what it suggests, not more. Structure: a short opening paragraph, then 5–8 sections, each starting with a line "## Title", 2–4 paragraphs each, and a final section with 3–5 concrete suggestions. 900–1400 words. No medical, legal or financial advice; no predictions of death, illness or disasters. Plain text with the "## " headings only (no other markdown, no emojis).${know}`;
+  const vs = venusIn({ venus_sign: prof?.venus_sign }) ?? venusIn(data);
+  const guide = vs ? await venusGuide(vs) : "";
+  const system = `You are the senior astrologer and stylist of House of Venus (houseofvenus.pl), a boutique of one-of-a-kind vintage and couture pieces guided by the natal Venus. You write deep, personal, warm and precise readings for the members of the HOV APP. Write in ${LANG[lang]}, addressing the person as "you". Use only the data given (never invent dates, numbers or placements); where the data is thin, say what it suggests, not more. Structure: a short opening paragraph, then 5–8 sections, each starting with a line "## Title", 2–4 paragraphs each, and a final section with 3–5 concrete suggestions. 900–1400 words. No medical, legal or financial advice; no predictions of death, illness or disasters. Plain text with the "## " headings only (no other markdown, no emojis).${know}${guide}`;
   const prompt = `Write the deep reading of ${WHAT[kind]}.\n${subject ? `Subject: ${subject}\n` : ""}Member: ${JSON.stringify({ name: prof?.display_name ?? null, born: prof?.birth_date ?? null, sun: prof?.sun_sign ?? null, moon: prof?.moon_sign ?? null, venus: prof?.venus_sign ?? null })}\nData of the reading: ${data}`;
 
   const off = Array.isArray(cfg.off) ? cfg.off.map(String) : [];

@@ -20,6 +20,7 @@ import { ADMIN_NAV_DEFAULT, navGroups, type AdminNavCfg } from "@/lib/admin-nav"
 export const ADMIN_ICONS: Record<string, IconName> = {
   labtest: "matrix",
   paneleditor: "edit",
+  venustraits: "venus",
   aieasy: "star",
   categories: "filter",
   site: "globe",

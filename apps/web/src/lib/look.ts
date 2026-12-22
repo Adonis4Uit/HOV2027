@@ -1,5 +1,5 @@
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
-import { PALETTES } from "./style";
+import { COLOURS } from "./style";
 import type { Garment } from "./tryon";
 
 type RGB = [number, number, number];
@@ -13,7 +13,7 @@ const dist = (a: RGB, b: RGB) => {
 export function signsForColor(hex: string): Sign[] {
   if (!/^#[0-9a-f]{6}$/i.test(hex)) return [];
   const c = rgb(hex);
-  return [...SIGNS].map((s) => ({ s, d: Math.min(...PALETTES[s].map((h) => dist(c, rgb(h)))) })).sort((a, b) => a.d - b.d).map((x) => x.s);
+  return [...SIGNS].map((s) => ({ s, d: Math.min(...COLOURS[s].map((h) => dist(c, rgb(h)))) })).sort((a, b) => a.d - b.d).map((x) => x.s);
 }
 
 export type LookReading = { signs: Sign[]; score: Record<string, number>; styles: Record<string, string>[]; colors: string[] };
