@@ -7,7 +7,7 @@ const V = "hov-v2";
 const PACK = "hov-pack";
 const LAB = "hov-lab";
 const KEEP = (k) => k === V || k === PACK || k === LAB || k === "hov-mine" || k.startsWith("hov-docs-");
-const STATIC = /\/_next\/static\/|\/media\/|\/brand\/|\/payments\//;
+const STATIC = /\/_next\/static\/|\/media\/|\/brand\/|\/payments\/|^\/i18n\//;
 const APP = /^\/(?:(pl|en|it)\/)?hovapp(?:\/(?!admin(?:\/|$))|$)/;
 /** The face scanner's own files (they never change under the same address). */
 const LABS = /^https:\/\/(cdn\.jsdelivr\.net\/npm\/@mediapipe\/|storage\.googleapis\.com\/mediapipe-models\/)/;
@@ -34,6 +34,14 @@ async function fromPack(url) {
   for (const r of [raw, raw.replace("/hd/", "/")]) {
     const hit = (await c.match("/__img?u=" + encodeURIComponent(r))) || (await c.match(r));
     if (hit) return hit;
+  }
+  // The texts: a page kept with another version still speaks (the file asked for names the version inside).
+  const m = url.pathname.match(/^\/i18n\/([a-z]{2})-/);
+  if (m) {
+    for (const r of await c.keys()) if (new URL(r.url).pathname.startsWith(`/i18n/${m[1]}-`)) {
+      const js = await (await c.match(r)).text(), v = url.pathname.slice(6, -3);
+      return new Response(js.replace(/\["[a-z]{2}-[0-9a-f]{12}"\]/, `["${v}"]`), { headers: { "Content-Type": "text/javascript; charset=utf-8" } });
+    }
   }
   return caches.match(url.href);
 }

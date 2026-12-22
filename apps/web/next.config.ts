@@ -14,7 +14,11 @@ const config: NextConfig = {
   experimental: { turbopackPluginRuntimeStrategy: "workerThreads" },
   // Browsers that once saw the site always go straight to https (no http step that some show as «not secure»).
   async headers() {
-    return [{ source: "/:path*", headers: [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }] }];
+    return [
+      { source: "/:path*", headers: [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }] },
+      // The drawings of the logo carry a number in their name: a change gets a new file (components/brand/Logo.tsx).
+      { source: "/brand/hov-logo-:n.svg", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    ];
   },
   images: {
     // WebP only: AVIF takes many times longer to encode on a shared server, so first views waited on it.

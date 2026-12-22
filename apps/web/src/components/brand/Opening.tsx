@@ -23,7 +23,7 @@ function Emblem({ kind, logo }: { kind: "site" | "app"; logo: string }) {
     // eslint-disable-next-line @next/next/no-img-element
     <img src={logo} alt="" className="op-logo" />
   ) : (
-    <Mark className="op-svg" />
+    <Mark inline className="op-svg" />
   );
   if (kind === "app" && !logo)
     return (
@@ -53,7 +53,7 @@ function Scene({ style, forWhom, kind, logo, title, tagline }: { style: Exclude<
   if (style === "classic")
     return (
       <div className="op-scene op-classic" data-for={forWhom}>
-        <span className="op-classic__mark">{logo ? <Emblem kind={kind} logo={logo} /> : kind === "app" ? <Emblem kind="app" logo="" /> : <Mark className="op-svg" />}</span>
+        <span className="op-classic__mark">{logo ? <Emblem kind={kind} logo={logo} /> : kind === "app" ? <Emblem kind="app" logo="" /> : <Mark inline className="op-svg" />}</span>
       </div>
     );
   return (

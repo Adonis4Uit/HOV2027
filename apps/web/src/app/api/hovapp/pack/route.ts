@@ -2,11 +2,13 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { NextResponse } from "next/server";
+import { getMessages } from "next-intl/server";
 import { SIGNS } from "@hov/astro/zodiac";
 import { FULL_SETS, RASTER_SETS, TAB_KEYS } from "@/components/icons/TabIcons";
 import { resolveLook } from "@/lib/app-brand";
 import { localCard } from "@/lib/decks";
 import { clothOf } from "@/lib/fabrics";
+import { i18nVersion } from "@/lib/i18n-store";
 import { getOracle } from "@/lib/oracle";
 import { getSettings } from "@/lib/settings";
 import { getEmblemOverrides, getUiMedia } from "@/lib/site-media";
@@ -37,8 +39,8 @@ async function programFiles() {
 export async function GET(req: Request) {
   const l = new URL(req.url).searchParams.get("l") ?? "pl";
   const locale = ["pl", "en", "it"].includes(l) ? l : "pl";
-  const [b, s, oracle, ui, emblems, texts] = await Promise.all([
-    programFiles(), getSettings(), getOracle(), getUiMedia(), getEmblemOverrides(),
+  const [b, i18n, s, oracle, ui, emblems, texts] = await Promise.all([
+    programFiles(), getMessages({ locale }).then((m) => i18nVersion(locale, m as Record<string, unknown>)), getSettings(), getOracle(), getUiMedia(), getEmblemOverrides(),
     createPublicClient().from("site_content").select("updated_at").order("updated_at", { ascending: false }).limit(1).maybeSingle().then((r) => (r.data as { updated_at?: string } | null)?.updated_at ?? "", () => ""),
   ]);
   const off = s.appOffline;
@@ -54,13 +56,13 @@ export async function GET(req: Request) {
   if (off.fabrics) for (const sign of SIGNS) for (const f of localTraits(s.venusTraits, sign, locale).fabrics) { const c = clothOf(f); add(c.flat, c.photo); }
   const raw: string[] = [];
   if (off.fitting && s.hovApp.scan) raw.push(...[s.hovApp.scanFemale, s.hovApp.scanMale].map((u) => u.replace(/^https:\/\/(www\.)?houseofvenus\.pl(?=\/)/, "")));
-  const seen = [b.id, texts, off, s.appBrand, s.hovApp, s.features, s.extras, s.venusTraits, s.appPlans, s.appAreas, s.appPromo, s.sections, s.notices, s.zodiacStyle, s.legal, oracle, ui, emblems];
+  const seen = [b.id, i18n, texts, off, s.appBrand, s.hovApp, s.features, s.extras, s.venusTraits, s.appPlans, s.appAreas, s.appPromo, s.sections, s.notices, s.zodiacStyle, s.legal, oracle, ui, emblems];
   const rev = createHash("sha1").update(JSON.stringify(seen)).digest("hex").slice(0, 16);
   return NextResponse.json(
     {
       rev, build: b.id, locale, hours: off.hours,
       docs: [...PAGES, ...(off.fitting ? ["/fitting"] : [])].map((p) => `/${locale}/hovapp${p}`),
-      files: b.files, pics: [...pics], raw, skip: off.fabrics ? [] : ["/media/fabrics/"],
+      files: [...b.files, `/i18n/${i18n}.js`, "/brand/hov-logo-1.svg"], pics: [...pics], raw, skip: off.fabrics ? [] : ["/media/fabrics/"],
     },
     { headers: { "Cache-Control": "no-store" } },
   );

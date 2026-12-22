@@ -2,8 +2,10 @@ import { getSettings } from "@/lib/settings";
 import { themeCss } from "@/lib/site-themes";
 import { Bodoni_Moda, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { hasLocale } from "next-intl";
+import { getMessages, getTimeZone, setRequestLocale } from "next-intl/server";
+import { I18nProvider } from "@/components/layout/I18nProvider";
+import { i18nVersion } from "@/lib/i18n-store";
 import { routing } from "@/i18n/routing";
 import { Providers } from "./providers";
 import { AdminBack } from "@/components/layout/AdminBack";
@@ -35,12 +37,15 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const { siteTheme } = await getSettings();
+  const [{ siteTheme }, messages, timeZone] = await Promise.all([getSettings(), getMessages(), getTimeZone()]);
+  const texts = i18nVersion(locale, messages as Record<string, unknown>);
   const skinCss = themeCss(siteTheme);
 
   return (
     <html lang={locale} suppressHydrationWarning className={`${bodoni.variable} ${inter.variable} ${mono.variable}`}>
       <head>
+        {/* The texts for the browser, kept for a year (lib/i18n-store.ts). */}
+        <script async src={`/i18n/${texts}.js`} />
         {skinCss && <style id="hov-skin" dangerouslySetInnerHTML={{ __html: skinCss }} />}
         {/* If the page arrives without its stylesheet (it can happen for a few seconds while a new version is being
             published), reload once so the visitor never sees a bare page. */}
@@ -49,11 +54,11 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{ __html: `try{var c=JSON.parse(localStorage.getItem("hov.comfort")||"{}"),h=document.documentElement;if(c.size)h.setAttribute("data-text",c.size);if(c.contrast)h.setAttribute("data-contrast","1");if(c.readable)h.setAttribute("data-readable","1");if(c.links)h.setAttribute("data-links","1");if(c.spacing)h.setAttribute("data-spacing","1");if(c.motion){h.setAttribute("data-calm","1");var m=window.matchMedia;window.matchMedia=function(q){if(/prefers-reduced-motion:\\s*reduce/.test(q))return{matches:true,media:q,onchange:null,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){},dispatchEvent:function(){return false}};return m.call(window,q)}}}catch(e){}` }} />
       </head>
       <body>
-        <NextIntlClientProvider>
+        <I18nProvider locale={locale} v={texts} timeZone={timeZone}>
           <ShellGuard />
           <AdminBack />
           <Providers defaultTheme={siteTheme.mode}>{children}</Providers>
-        </NextIntlClientProvider>
+        </I18nProvider>
       </body>
     </html>
   );

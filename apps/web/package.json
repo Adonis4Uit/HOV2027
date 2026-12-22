@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --port 3000",
-    "build": "node scripts/media-manifest.mjs && node scripts/next-build.mjs && node scripts/app-pack.mjs && node scripts/standalone-assets.mjs",
+    "build": "node scripts/media-manifest.mjs && node scripts/i18n-ns.mjs && node scripts/next-build.mjs && node scripts/app-pack.mjs && node scripts/standalone-assets.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit"
   },
