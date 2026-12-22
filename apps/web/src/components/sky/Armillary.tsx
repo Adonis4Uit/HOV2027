@@ -198,11 +198,11 @@ export function Armillary({ className, venusLon = 0, sunLon, moonLon, signBase =
       vx.shadowBlur = 0;
       // The Sun and the Moon of today on the same band, and the three names (fainter when they are behind).
       const name = (x: CanvasRenderingContext2D, q: [number, number, number, number], text: string, dy: number) => {
-        const a = 0.25 + 0.7 * ((q[2] + 1) / 2);
-        x.font = `500 ${Math.round(10.5 * Math.min(1.5, q[3]))}px ui-sans-serif, system-ui, sans-serif`;
+        const a = 0.62 + 0.38 * ((q[2] + 1) / 2);
+        x.font = `500 ${Math.round(12.5 * Math.min(1.5, q[3]))}px ui-sans-serif, system-ui, sans-serif`;
         x.textAlign = "center";
         // On a small dark plate, so it reads on light and dark pages alike.
-        const w = x.measureText(text).width + 12, h = 15 * Math.min(1.5, q[3]);
+        const w = x.measureText(text).width + 12, h = 18 * Math.min(1.5, q[3]);
         x.fillStyle = `rgba(12,11,13,${(a * 0.82).toFixed(2)})`;
         x.beginPath(); x.roundRect(q[0] - w / 2, q[1] + dy - h * 0.74, w, h, h / 2); x.fill();
         x.fillStyle = `rgba(255,236,200,${a.toFixed(2)})`; x.fillText(text, q[0], q[1] + dy);

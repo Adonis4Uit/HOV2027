@@ -53,7 +53,7 @@ export function VenusYear({ year, days, today, months, pearls, colours, labels: 
             <ellipse rx={R * 0.86} ry={R * 0.36 * 0.86} fill="none" stroke="#C6A15B" strokeOpacity=".22" />
           </svg>
           {months.map((m, i) => { const p = pos(((i + 0.5) / 12) * 360, R * 0.6); return <span key={m} aria-hidden className="absolute -translate-x-1/2 -translate-y-1/2 text-[11px] tracking-[0.12em] uppercase" style={{ transform: `translate(${p.x}px, ${p.y}px) scale(${p.s})`, opacity: 0.25 + (p.z + 1) * 0.36, transition: trans, marginLeft: "-1.4em", marginTop: "-.6em" }}>{m}</span>; })}
-          {today !== null && (() => { const p = pos(at(today), R); return <span aria-hidden className="absolute" style={{ transform: `translate(${p.x}px, ${p.y}px)`, transition: trans, zIndex: Math.round(p.z * 50) + 60 }}><span className="absolute -left-px h-9 w-0.5 -translate-y-full bg-[#9fe8c5]" /><span className="absolute -top-14 -translate-x-1/2 text-[10px] whitespace-nowrap text-[#9fe8c5]">{t.today}</span></span>; })()}
+          {today !== null && (() => { const p = pos(at(today), R); return <span aria-hidden className="absolute" style={{ transform: `translate(${p.x}px, ${p.y}px)`, transition: trans, zIndex: Math.round(p.z * 50) + 60 }}><span className={cn("absolute -left-px h-10 w-0.5 bg-[#9fe8c5]", p.z > 0 ? "top-0" : "-translate-y-full")} /><span className={cn("absolute -translate-x-1/2 rounded-full bg-[#120A14]/80 px-2 text-[13px] whitespace-nowrap text-[#9fe8c5]", p.z > 0 ? "top-10" : "-top-[3.8rem]")}>{t.today}</span></span>; })()}
           {pearls.map((p, i) => {
             const q = pos(at(p.day), R), on = i === cur, size = p.kind === "sign" ? 26 : 18;
             return (

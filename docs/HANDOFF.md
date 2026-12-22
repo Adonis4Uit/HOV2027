@@ -2756,3 +2756,11 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   Next: `docs/it/LISTA-LAVORI.md` (admin pages at 390 px with real data, SOS card and 30-day plan in the app, one report a month in Premium).
 - 14:59 owner (3 screenshots from his phone): improve ALL the 3D pieces, also those of the previous session. (1) Perfume bottle: ugly and its cap is cut off at the top on the phone
   (check the desktop too). (2) The Earth round the Sun: when a sign lights up its glyph is half hidden by the ring: glyphs must stay on top and readable; improve the 3D as well.
+- 15:0x–15:3x 3D REVIEW. All pieces looked at one by one at 390 and 1200 px with the site's own CSS (bench in the Higgsfield sandbox `/home/user/t3`: `node bg.cjs`, then
+  `node sg.cjs <name>:<m|d>:<ms>`; no generation, no credits). New `lib/stage3d-kit.ts`: `fitDistance` (nothing is ever cut, any screen shape), `burningSun`, `litPlanet`, `stars`,
+  `glyphCoin` (glyph on a coin that always faces us), `nameTag`, `goldMaterial`, `contactShadow`; `components/ui/PlayMark.tsx` (play and pause were emoji on some phones).
+  Redone: PerfumeBottle (real glass, enamel label, cap that lifts and sprays at a tap), SeasonOrbit (enamel belt, coins on stems, the lit sign rises), VenusSystem (from drawing to
+  true 3D, names are buttons), Eclipse3D, AstralClock, ElementSpheres, HouseRooms (roof, lamps, an emblem in each room), MirrorRoom, SkyDome, VenusPortal.
+  Small fixes: TimeSpiral (controls no longer over the steps, wooden treads), VenusYear («today»), Armillary (names readable).
+  Looked at and left as they are: Moon3D, PlanetGlobe, VenusAtlas, SignGem, VenusRose, ZodiacRing, SignWardrobe, PlanetNecklace, ShopWindow, SignTapestry, PassportBook, DiaryBook, Medal, OracleLantern.
+  FabricStage could not be judged on the bench (the cloth picture did not load there).
