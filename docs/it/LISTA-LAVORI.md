@@ -29,6 +29,7 @@ Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05�
 13. ✅ Pacchetto pannello (22/12): pagina «Oggi» con da fare, registro delle modifiche con «annulla», salute del sito. Da provare con il tuo account.
 14. ✅ (22/12) Pannello a 390 px con dati veri · carta SOS e «Trenta giorni di Venere» nell'app · un report al mese nel Premium. Da provare: l'ordine di un report con un account Premium vero.
 14d. **ADESSO** (Adonis, 22/12 17:57): continuare con migliorie e idee, ottimizzare il codice, sistemare grafica e 3D; concentrarsi sul sito e portare tutto anche nell'app.
+14g. ✅ (22/12, 18:45) Indice anche nel PDF dei report, con i numeri di pagina. Da provare: scarica il PDF di un report lungo.
 14f. ✅ (22/12, 18:30) «Le quattro vette» in 3D e «Due carte insieme», sul sito e nell'app; immagini e video molto più leggeri. Da provare: il video in testa alle pagine è ancora bello?
 14e. ✅ (22/12 sera) Pagine molto più leggere (sito e app) e scene 3D che non si spengono. Da provare sul telefono: scorrere Astrologia su e giù.
 14c. ✅ (22/12, 16:32 «vai avanti») Stese a tema, numeri di casa / telefono / targa, indice nei report, risposte pronte, file per la contabilità. Da provare con il tuo account: risposte pronte e file.

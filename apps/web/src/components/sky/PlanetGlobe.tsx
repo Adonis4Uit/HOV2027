@@ -353,15 +353,18 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
   if (failed) return <>{fallback}</>;
   const zoom = (d: number) => { zoomRef.current = Math.max(planet === "saturn" ? 7.4 : 3.9, Math.min(11, zoomRef.current + d)); };
   return (
-    <div className={cn("relative", className)}>
+    <div className={cn("relative mb-16", className)}>
       <div ref={box} className="absolute inset-0" />
       {!ready && <div aria-hidden className="absolute inset-[18%] animate-pulse rounded-full" style={{ background: `radial-gradient(circle at 35% 35%, ${colours[1]}, ${colours[2]})` }} />}
       {zoomable && <div className="absolute right-0 bottom-0 flex gap-1.5">
         <button type="button" aria-label={labels.zoomOut} onClick={() => zoom(0.8)} className="grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-black/40 text-white/85 backdrop-blur hover:border-[#C6A15B]">−</button>
         <button type="button" aria-label={labels.zoomIn} onClick={() => zoom(-0.8)} className="grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-black/40 text-white/85 backdrop-blur hover:border-[#C6A15B]">+</button>
       </div>}
-      <p className="pointer-events-none absolute bottom-1 left-0 text-[10px] tracking-[0.2em] text-white/45 uppercase">{labels.hint}</p>
-      {real && <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer" className="absolute top-0 right-0 text-[9px] tracking-[0.08em] text-white/35 hover:text-white/70">Texture: Solar System Scope · CC BY 4.0</a>}
+      {/* Under the globe, never over its edge. */}
+      <div className="absolute inset-x-0 top-full -mx-6 mt-2 text-center">
+        <p className="text-[13px] leading-snug text-white/65">{labels.hint}</p>
+        {real && <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer" className="mt-1 inline-block py-1 text-[12px] text-white/45 hover:text-white/75">Texture: Solar System Scope · CC BY 4.0</a>}
+      </div>
     </div>
   );
 }

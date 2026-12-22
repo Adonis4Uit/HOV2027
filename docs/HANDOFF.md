@@ -2800,3 +2800,9 @@ virgo	21.5	Brigitte Bardot	1934-09-28
       used by `lib/hero-videos.ts` (`LIGHT`). Originals untouched in Storage `media/gen/hero-video/`. (The zip used to move them is in the Higgsfield uploads: `hov-light-videos.zip`, can be deleted.)
     - **The four peaks** (idea 66): `components/numerology/LifePeaks.tsx`, `PeaksStage.tsx` (3D), `lifePeaks()` and `ageOn()` in `lib/numerology.ts`, messages `LifePeaks`, switch `lifePeaks`; /numerology#peaks and app Oracle.
     - **Two cards together** (idea 57): `components/tarot/TwoCards.tsx`, messages `TwoCards`, switch `twoCards`; /tarot#two and app Oracle. Third card = `arcana(a + b)`.
+  - 18:3x–18:45 ONLINE and audited on the live site (28 pages at 390 px, it/pl/en, site and app: no console error, no broken picture, no sideways scroll):
+    - **Index in the report PDF** (leftover of idea 46): option `toc` of `lib/pdf/markdown-pdf.ts` (from four «## » parts up; page numbers and tappable lines), used by `reportPdf`. Checked on a sample PDF, not on a real report.
+    - PlanetGlobe: hint and credits under the globe (the text covered its edge on phones).
+    - `content-visibility` on the sections was tried and gives nothing (layout is not the slow part): not used.
+  Test tools of this session (Higgsfield sandbox, 24 h): `/home/user/site/b.sh` builds the branch `tsc`; `/home/user/live/up.sh` starts it on 127.0.0.1:3100 (`B=` for the other scripts); stop the old server before building again.
+  Next: 3D fabrics judged on a real phone; more ideas from IDEE.md; the 55 cards when Adonis says they are ready.
