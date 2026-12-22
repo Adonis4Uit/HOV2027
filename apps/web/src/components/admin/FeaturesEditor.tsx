@@ -5,7 +5,7 @@ import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { FEATURE_DEFS, FEATURES_DEFAULT, type FeatureGroup, type Features } from "@/lib/features";
 import { useToast } from "./Toaster";
-import { btnGhost, Card } from "./ui";
+import { btnGhost, Card, inputClass } from "./ui";
 
 type Loc = "pl" | "en" | "it";
 const T = {
@@ -16,6 +16,9 @@ const T = {
   on: { pl: "wł.", en: "on", it: "acceso" },
   off: { pl: "wył.", en: "off", it: "spento" },
   saved: { pl: "Zapisano", en: "Saved", it: "Salvato" },
+  find: { pl: "Szukaj przełącznika…", en: "Search a switch…", it: "Cerca un interruttore…" },
+  offOnly: { pl: "Tylko wyłączone", en: "Off only", it: "Solo spenti" },
+  none: { pl: "Nic nie pasuje.", en: "Nothing matches.", it: "Nessun risultato." },
   groups: {
     account: { pl: "Konto w aplikacji", en: "Account in the app", it: "Account nell'app" },
     scanner: { pl: "Skaner kolorów", en: "Colour scanner", it: "Scanner dei colori" },
@@ -31,9 +34,14 @@ const T = {
 
 /** Admin › HOV APP › Features: one switch per extra, grouped, with the default shown and a reset. */
 export function FeaturesEditor({ initial }: { initial: Features }) {
+  // With 120 switches: a search, and on phones one group open at a time (on computers all are open).
+  const [q, setQ] = useState("");
+  const [offOnly, setOffOnly] = useState(false);
+  const [open, setOpen] = useState<FeatureGroup | null>(null);
   // #f-<switch> (admin search): bring that switch into view.
   useEffect(() => {
     const h = window.location.hash;
+    if (h.startsWith("#f-")) setOpen(FEATURE_DEFS.find((d) => d.key === h.slice(3))?.group ?? null);
     if (h.startsWith("#f-")) window.setTimeout(() => document.getElementById(h.slice(1))?.scrollIntoView({ behavior: "smooth", block: "center" }), 300);
   }, []);
   const loc = useLocale();
@@ -50,14 +58,24 @@ export function FeaturesEditor({ initial }: { initial: Features }) {
     });
   };
   const groups: FeatureGroup[] = ["account", "scanner", "app", "astro", "passports", "shop", "community", "site", "admin"];
+  const s = q.trim().toLowerCase(), filtering = !!s || offOnly;
+  const of = (g: FeatureGroup) => FEATURE_DEFS.filter((d) => d.group === g && (!offOnly || !f[d.key]) && (!s || `${d.label[L]} ${d.hint[L]} ${d.key}`.toLowerCase().includes(s)));
   return (
     <Card title={T.title[L]}>
       <p className="mb-5 max-w-3xl text-sm text-black/55 dark:text-white/55">{T.lead[L]}</p>
-      <div className="grid gap-6 lg:grid-cols-2">
-        {groups.map((g) => (
+      <div className="mb-5 flex flex-wrap items-center gap-3">
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={T.find[L]} aria-label={T.find[L]} className={cn(inputClass, "w-full sm:w-80")} />
+        <button type="button" aria-pressed={offOnly} onClick={() => setOffOnly((x) => !x)} className={cn(btnGhost, offOnly && "border-[#B08D57] text-[#8A6A33] dark:text-[#C6A15B]")}>{T.offOnly[L]} ({FEATURE_DEFS.filter((d) => !f[d.key]).length})</button>
+      </div>
+      {filtering && !groups.some((g) => of(g).length) && <p className="mb-5 text-sm text-black/50 dark:text-white/50">{T.none[L]}</p>}
+      <div className="grid gap-3 sm:gap-6 lg:grid-cols-2">
+        {groups.filter((g) => of(g).length).map((g) => (
           <section key={g} className="rounded-xl border border-black/10 p-4 dark:border-white/10">
-            <p className="mb-2 text-[11px] tracking-[0.2em] text-[#8A6A33] uppercase dark:text-[#C6A15B]">{T.groups[g][L]}</p>
-            {FEATURE_DEFS.filter((d) => d.group === g).map((d) => {
+            <button type="button" aria-expanded={filtering || open === g} onClick={() => setOpen(open === g ? null : g)} className="flex min-h-11 w-full items-center justify-between gap-3 text-left text-[13px] font-medium text-[#8A6A33] lg:pointer-events-none lg:mb-2 lg:min-h-0 dark:text-[#C6A15B]">
+              <span>{T.groups[g][L]} <span className="ml-1 font-mono text-[11px] opacity-60">{of(g).length}</span></span>{!filtering && <span aria-hidden className={cn("transition-transform lg:hidden", open === g && "rotate-180")}>⌄</span>}
+            </button>
+            <div className={cn(!filtering && open !== g && "max-lg:hidden")}>
+            {of(g).map((d) => {
               const on = f[d.key];
               return (
                 <label key={d.key} id={`f-${d.key}`} className="flex scroll-mt-24 cursor-pointer items-start justify-between gap-4 border-b border-black/5 py-3 last:border-0 target:rounded-lg target:bg-[#C6A15B]/15 target:ring-2 target:ring-[#C6A15B] dark:border-white/10">
@@ -72,6 +90,7 @@ export function FeaturesEditor({ initial }: { initial: Features }) {
                 </label>
               );
             })}
+            </div>
           </section>
         ))}
       </div>

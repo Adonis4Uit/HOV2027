@@ -26,7 +26,7 @@ export default async function AdminOrders({ params, searchParams }: { params: Pr
         <div className="flex flex-col gap-3 border-b border-black/5 p-4 md:flex-row md:items-center md:justify-between dark:border-white/10">
           <div className="flex flex-wrap gap-1">
             {STATUSES.map((s) => (
-              <Link key={s} href={`/admin/orders${s === "all" ? "" : `?status=${s}`}`} className={cn("rounded-full px-3 py-1.5 text-xs transition", status === s ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 hover:bg-black/5 dark:text-white/60")}>
+              <Link key={s} href={`/admin/orders${s === "all" ? "" : `?status=${s}`}`} className={cn("inline-flex min-h-9 items-center rounded-full px-3 text-xs transition", status === s ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 hover:bg-black/5 dark:text-white/60")}>
                 {s === "all" ? d.common.all : d.status[s as keyof typeof d.status]}
               </Link>
             ))}
@@ -39,7 +39,21 @@ export default async function AdminOrders({ params, searchParams }: { params: Pr
         {!data?.length ? (
           <div className="p-6"><Empty>{d.common.none}</Empty></div>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+          {/* Phones: one card per order, with state, date and total in sight. */}
+          <ul className="divide-y divide-black/5 md:hidden dark:divide-white/10">
+            {data.map((o) => (
+              <li key={o.id}>
+                <Link href={`/admin/orders/${o.id}`} className="block p-4 active:bg-black/[0.03] dark:active:bg-white/[0.04]">
+                  <span className="flex items-center justify-between gap-3"><span className="font-mono text-sm">#{o.number}{o.is_test && <span className="ml-2 rounded bg-amber-400/25 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-amber-700 uppercase dark:text-amber-300">Test</span>}</span><span className="font-mono text-[15px]">{fmt.number(Number(o.total), { style: "currency", currency: o.currency, maximumFractionDigits: 0 })}</span></span>
+                  <span className="mt-1.5 block truncate text-sm">{o.email}</span>
+                  <span className="mt-0.5 block truncate text-[13px] text-black/55 dark:text-white/55">{(o.order_items as { title: string }[]).map((i) => i.title).join(", ")}</span>
+                  <span className="mt-2.5 flex items-center justify-between gap-3"><StatusBadge status={o.status} label={d.status[o.status as keyof typeof d.status]} /><span className="text-[13px] text-black/55 dark:text-white/55">{fmt.dateTime(new Date(o.created_at), { dateStyle: "medium" })}</span></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full min-w-[760px] text-sm">
               <thead className="text-left text-[11px] tracking-[0.12em] text-black/45 uppercase dark:text-white/45">
                 <tr><th className="px-4 py-3 font-medium">{d.orders.number}</th><th className="py-3 font-medium">{d.orders.customer}</th><th className="py-3 font-medium">{d.orders.items}</th><th className="py-3 font-medium">{d.common.status}</th><th className="py-3 font-medium">{d.common.date}</th><th className="px-4 py-3 text-right font-medium">{d.common.total}</th></tr>
@@ -58,6 +72,7 @@ export default async function AdminOrders({ params, searchParams }: { params: Pr
               </tbody>
             </table>
           </div>
+          </>
         )}
       </div>
     </>

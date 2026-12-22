@@ -35,8 +35,11 @@ const T = {
   clLead: { pl: "Publiczna strona z najnowszymi rzeczami (link w stopce, w Extra i w wyszukiwarce). Nowości panelu nigdy się tam nie pojawiają, a wyłączone funkcje znikają same.", en: "A public page with the latest things (linked in the footer, in Extra and in the search). News of the dashboard never appears there, and features switched off leave by themselves.", it: "Una pagina pubblica con le ultime cose (link nel piè di pagina, in Extra e nella ricerca). Le novità del pannello non compaiono mai, e le funzioni spente spariscono da sole." },
   clOpen: { pl: "Zobacz stronę", en: "See the page", it: "Vedi la pagina" }, clCount: { pl: "Ile pokazać", en: "How many to show", it: "Quante mostrarne" }, clHidden: { pl: "ukrytych przez Ciebie", en: "hidden by you", it: "nascoste da te" }, clReset: { pl: "Przywróć domyślne", en: "Back to default", it: "Torna al predefinito" },
   clShow: { pl: "Widoczna dla klientek", en: "Clients see it", it: "Visibile alle clienti" }, clHide: { pl: "Ukryta przed klientkami", en: "Hidden from clients", it: "Nascosta alle clienti" },
+  more: { pl: "Pokaż więcej", en: "Show more", it: "Mostra altre" },
+  det: { pl: "Gdzie jest i ustawienia", en: "Where it is and settings", it: "Dove si trova e impostazioni" },
   count: { pl: "nowości", en: "items", it: "novità" },
 } as const;
+const PAGE = 24;
 const SEEN = "hov-news-seen", VIEW = "hov-news-view";
 
 /** The list of new features, grouped by day, with filters, links and live on/off switches. */
@@ -95,7 +98,11 @@ export function NewsManager({ plus, lab, podcast, capsule, pieceDay, features, c
     return NEWS.filter((n) => (area === "all" || n.area === area) && (only === "all" || (isOn(n) ?? true) === (only === "on")) && (!s || `${n.title[L]} ${n.what[L]} ${n.where[L]} ${n.page ?? ""}`.toLowerCase().includes(s)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [area, q, only, st, L]);
-  const days = useMemo(() => [...new Set(list.map((n) => n.date))], [list]);
+  const [max, setMax] = useState(PAGE);
+  const [open, setOpen] = useState<string | null>(null);
+  useEffect(() => setMax(PAGE), [area, q, only]);
+  const shown = useMemo(() => list.slice(0, max), [list, max]);
+  const days = useMemo(() => [...new Set(shown.map((n) => n.date))], [shown]);
   const dayName = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString(L, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const href = (p: string) => (p.includes("…") ? null : `/${L}${p}`);
   const pill = (on: boolean) => cn("rounded-full px-3.5 py-1.5 text-sm whitespace-nowrap transition", on ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 hover:bg-black/5 dark:text-white/60 dark:hover:bg-white/5");
@@ -138,7 +145,7 @@ export function NewsManager({ plus, lab, podcast, capsule, pieceDay, features, c
         <section key={d}>
           <h2 className="mb-3 text-[11px] tracking-[0.24em] text-[#8A6A33] uppercase first-letter:uppercase dark:text-[#C6A15B]">{dayName(d)}</h2>
           <ul className="grid gap-3 lg:grid-cols-2">
-            {list.filter((n) => n.date === d).map((n) => {
+            {shown.filter((n) => n.date === d).map((n) => {
               const on = isOn(n);
               const page = n.page ? href(n.page) : null;
               const fresh = seen !== null && !seen.includes(n.id);
@@ -162,8 +169,9 @@ export function NewsManager({ plus, lab, podcast, capsule, pieceDay, features, c
                     )}
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-black/70 dark:text-white/70">{n.what[L]}</p>
-                  <p className="mt-3 rounded-lg bg-black/[0.03] px-3 py-2 text-[13px] leading-relaxed dark:bg-white/[0.05]"><span className="mr-1 text-[10px] tracking-[0.18em] text-black/45 uppercase dark:text-white/45">{T.where[L]}:</span>{n.where[L]}</p>
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <button type="button" aria-expanded={open === n.id} onClick={() => setOpen(open === n.id ? null : n.id)} className="mt-1 -mb-2 flex min-h-11 items-center gap-2 text-left text-[13px] text-[#8A6A33] md:hidden dark:text-[#C6A15B]">{T.det[L]} <span aria-hidden className={cn("transition-transform", open === n.id && "rotate-180")}>⌄</span></button>
+                  <p className={cn(open !== n.id && "max-md:hidden", "mt-3 rounded-lg bg-black/[0.03] px-3 py-2 text-[13px] leading-relaxed dark:bg-white/[0.05]")}><span className="mr-1 text-[10px] tracking-[0.18em] text-black/45 uppercase dark:text-white/45">{T.where[L]}:</span>{n.where[L]}</p>
+                  <div className={cn(open !== n.id && "max-md:hidden", "mt-3 flex flex-wrap gap-2")}>
                     {page && <a href={page} onClick={(e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); leaveAdmin(page); }} className={btnGhost}><Icon name="external" className="h-4 w-4" /> {T.open[L]}</a>}
                     {n.page && !page && <span className="inline-flex items-center px-1 font-mono text-[12px] text-black/45 dark:text-white/45">{n.page}</span>}
                     {n.admin && <a href={`/${L}${n.admin}`} className={btnGhost}><Icon name="settings" className="h-4 w-4" /> {n.admin === "/admin/labtest" ? T.tryIt[L] : T.settings[L]}</a>}
@@ -176,6 +184,7 @@ export function NewsManager({ plus, lab, podcast, capsule, pieceDay, features, c
           </ul>
         </section>
       ))}
+      {list.length > max && <p className="text-center"><button type="button" onClick={() => setMax((m) => m + PAGE)} className={btnGhost}>{T.more[L]} ({list.length - max})</button></p>}
     </div>
   );
 }

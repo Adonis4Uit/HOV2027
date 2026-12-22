@@ -55,24 +55,24 @@ export default async function AdminOverview({ params, searchParams }: { params: 
   return (
     <>
       <PageHead title={`${o.title}, ${(profile?.full_name ?? "").split(" ")[0] || ""}`.replace(/, $/, "")} lead={o.lead} />
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
         {kpis.map((k) => {
           const inner = (
             <>
-              <div className="flex items-center justify-between">
-                <p className="text-[11px] font-medium tracking-[0.14em] text-black/45 uppercase dark:text-white/45">{k.label}</p>
-                <span className={`flex h-8 w-8 items-center justify-center rounded-full ${k.alert ? "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300" : "bg-black/[0.04] text-black/50 dark:bg-white/10 dark:text-white/60"}`}>
+              <div className="flex items-start justify-between gap-2">
+                <p className="min-w-0 text-[11px] font-medium tracking-[0.06em] text-black/50 uppercase sm:tracking-[0.14em] dark:text-white/50">{k.label}</p>
+                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${k.alert ? "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300" : "bg-black/[0.04] text-black/50 dark:bg-white/10 dark:text-white/60"}`}>
                   <Icon name={k.icon} className="h-4 w-4" />
                 </span>
               </div>
-              <p className="mt-4 font-display text-4xl">{k.value}</p>
+              <p className="mt-3 font-display text-[1.7rem] leading-tight sm:mt-4 sm:text-4xl">{k.value}</p>
               {k.sub && <p className="mt-1 text-xs text-black/45 dark:text-white/45">{k.sub}</p>}
             </>
           );
           return k.href ? (
-            <Link key={k.label} href={k.href} className="rounded-xl border border-black/[0.06] bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-md dark:border-white/10 dark:bg-white/[0.03]">{inner}</Link>
+            <Link key={k.label} href={k.href} className="max-xl:last:odd:col-span-2 rounded-xl border border-black/[0.06] bg-white p-4 transition sm:p-5 hover:-translate-y-0.5 hover:shadow-md dark:border-white/10 dark:bg-white/[0.03]">{inner}</Link>
           ) : (
-            <div key={k.label} className="rounded-xl border border-black/[0.06] bg-white p-5 dark:border-white/10 dark:bg-white/[0.03]">{inner}</div>
+            <div key={k.label} className="max-xl:last:odd:col-span-2 rounded-xl border border-black/[0.06] bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">{inner}</div>
           );
         })}
       </div>

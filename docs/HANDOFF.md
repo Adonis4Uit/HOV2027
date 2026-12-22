@@ -2767,3 +2767,16 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - 15:36 3D review ONLINE (b67f01f).
 - 15:38 owner: «Miglioriamo ancora tutto ciò che hai fatto sessione precedente e precedente ancora (vedi tu) che potrebbe essere migliorato e andiamo avanti con il resto».
   → visual audit of the live site page by page (390 and 1280 px), fix what is found, then points 14 of LISTA-LAVORI (admin at 390 px, SOS card, 30-day plan, one report a month in Premium).
+- 15:38–17:00 done (session 39, «improve everything, then the rest»):
+  - **Site, small texts**: `app/globals.css` «Small texts (22/12)»: 8–11 px classes get bigger sizes in rem (so «Reading comfort» enlarges them too), tighter letter-spacing on phones,
+    wider touch areas for underlined links and footer lists. Switch `features.readableText` (off = old sizes through CSS variables in `app/[locale]/(site)/layout.tsx`).
+  - **Index strip on long pages**: `components/guide/SignChapterNav.tsx` also on /astrology, /tarot, /numerology, /matrix (messages `PageNav`, switch `features.pageNav`).
+  - **No doubles**: Venus sign page (do/avoid/care and «Venus comes back» were shown twice), Tarot (the 22 cards twice). Home manifesto: words stuck together fixed. React error #418 on the Home fixed
+    (`toLocaleDateString(undefined)` → page locale, also in ProductCard, OrderTimeline, SelfScannerV2).
+  - **Birth date typed once**: `useBirth.ts` sends `hov:birth`, `offerBirth()` on blur in the small tools.
+  - **HOV APP**: `/hovapp/sos` (`extras/SosCard.tsx`, messages `Sos`, switch `sosCard`), `/hovapp/plan` (`extras/Plan30.tsx`, messages `Plan30`, switch `plan30`, progress in `course_progress` course `plan30`,
+    guests in localStorage `hov.plan30`); both in app-catalog, app-areas and the offline pack; button in Today › What to wear.
+  - **One report a month in Premium**: migration `premium_monthly_report` (`supabase/sql/2026-12-22_premium_monthly_report.sql`): RPC `gen_premium()`, method `premium` in `gen_order`; setting `app_plans.reportsPerMonth`
+    (Admin › HOV APP › Prices, 0 = off, default 1). Tested in SQL with a rollback: no Premium → refused, no consent → refused, second in the month → refused, refunded → given back.
+  - **Dashboard at 390 px**: all 43 pages and the tabs of HOV APP, Oracle and AI opened with real data in a local preview: nothing goes out of the screen. Orders, Users, Pieces are cards on phones;
+    switches with a search and closed groups; What's new 24 at a time; overview numbers two by two; report editor fields two by two.

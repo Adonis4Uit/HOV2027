@@ -5,7 +5,8 @@ export function MiniChart({ data, labels }: { data: { day: string; orders: numbe
   const x = (i: number) => P + (i * (W - 2 * P)) / Math.max(1, data.length - 1);
   const y = (v: number) => H - P - (v / max) * (H - 2 * P - 10);
   const path = (k: "orders" | "users") => data.map((d, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(d[k]).toFixed(1)}`).join(" ");
-  const area = `${path("orders")} L${x(data.length - 1)},${H - P} L${x(0)},${H - P} Z`;
+  // No data yet: no line instead of a broken one.
+  const area = !data.length ? "" : `${path("orders")} L${x(data.length - 1)},${H - P} L${x(0)},${H - P} Z`;
   const total = (k: "orders" | "users") => data.reduce((s, d) => s + d[k], 0);
   return (
     <div>

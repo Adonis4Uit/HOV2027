@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "admin-phone", date: "2026-12-22", area: "admin", admin: "/admin/orders",
+    title: l("Panel wygodniejszy na telefonie", "The dashboard is easier on the phone", "Il pannello è più comodo sul telefono"),
+    what: l("Zamówienia, użytkownicy i ubrania to teraz karty ze stanem i ceną na widoku. Przełączniki mają wyszukiwarkę, a Nowości pokazują się po 24.", "Orders, users and pieces are now cards with state and price in sight. The switches have a search, and What's new shows 24 at a time.", "Ordini, utenti e capi adesso sono schede con stato e prezzo in vista. Gli interruttori hanno la ricerca e le Novità si aprono 24 alla volta."),
+    where: l("Admin › Zamówienia, Użytkownicy, Ubrania, Extra › Przełączniki, Nowości.", "Admin › Orders, Users, Pieces, Extra › Switches, What's new.", "Admin › Ordini, Utenti, Capi, Extra › Interruttori, Novità.") },
   { id: "premium-report", date: "2026-12-22", area: "oracle", page: "/hovapp/reports", admin: "/admin/hovapp",
     title: l("Raport w cenie Premium co miesiąc", "A report every month in Premium", "Un report al mese incluso nel Premium"),
     what: l("Kto ma Premium w aplikacji, wybiera co miesiąc jeden raport bez dopłaty, na stronie i w aplikacji.", "Premium members of the app choose one report a month at no extra cost, on the site and in the app.", "Chi ha il Premium dell'app sceglie ogni mese un report senza pagare altro, sul sito e nell'app."),

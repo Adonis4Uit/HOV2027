@@ -94,35 +94,37 @@ export function UsersTable({ users, me, canEdit, d }: { users: U[]; me: string; 
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={d.search} className={`${inputClass} pl-9`} />
           </div>
         </div>
+        <label className="flex min-h-11 items-center gap-3 border-t border-black/5 px-4 text-xs text-black/55 md:hidden dark:border-white/10 dark:text-white/55"><input type="checkbox" checked={allOn} onChange={() => setSel(allOn ? new Set() : new Set(list.map((u) => u.id)))} className="h-4 w-4 accent-[#B08D57]" />{d.all}</label>
         <div className="overflow-x-auto hov-noscrollbar">
-          <table className="w-full min-w-[860px] text-sm">
-            <thead className="text-left text-[11px] tracking-[0.12em] text-black/45 uppercase dark:text-white/45">
+          <table className="block w-full text-sm md:table md:min-w-[860px]">
+            <thead className="hidden text-left md:table-header-group text-[11px] tracking-[0.12em] text-black/45 uppercase dark:text-white/45">
               <tr><th className="w-10 pl-4"><input type="checkbox" aria-label="all" checked={allOn} onChange={() => setSel(allOn ? new Set() : new Set(list.map((u) => u.id)))} className="h-4 w-4 accent-[#B08D57]" /></th><th className="px-4 py-3 font-medium">User</th><th className="py-3 font-medium">{d.venus}</th><th className="py-3 font-medium">{d.orders}</th><th className="py-3 font-medium">{x.status}</th><th className="py-3 font-medium">{d.joined}</th><th className="px-4 py-3 text-right font-medium">Role</th></tr>
             </thead>
-            <tbody className="divide-y divide-black/5 dark:divide-white/10">
+            <tbody className="block divide-y divide-black/5 md:table-row-group dark:divide-white/10">
               {list.map((u) => (
-                <tr key={u.id} className={cn(sel.has(u.id) && "bg-[#B08D57]/[0.06]", u.blocked && "opacity-70")}>
-                  <td className="pl-4"><input type="checkbox" aria-label={u.email} checked={sel.has(u.id)} onChange={() => toggle(u.id)} className="h-4 w-4 accent-[#B08D57]" /></td>
-                  <td className="px-4 py-3">
+                <tr key={u.id} className={cn("flex flex-wrap items-center gap-x-3 gap-y-3 px-4 py-4 md:table-row", sel.has(u.id) && "bg-[#B08D57]/[0.06]", u.blocked && "opacity-70")}>
+                  <td className="md:pl-4"><input type="checkbox" aria-label={u.email} checked={sel.has(u.id)} onChange={() => toggle(u.id)} className="h-4 w-4 accent-[#B08D57]" /></td>
+                  <td className="min-w-0 flex-1 md:px-4 md:py-3">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#B08D57]/15 font-display text-[#8A6A33]">{(u.full_name || u.email).charAt(0).toUpperCase()}</span>
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#B08D57]/15 font-display text-[#8A6A33]">{(u.full_name || u.email).charAt(0).toUpperCase()}</span>
                       <div className="min-w-0">
                         <p className="truncate font-medium"><Link href={`/admin/users/${u.id}`} className="hover:text-[#8A6A33] hover:underline">{u.full_name || "—"}</Link> {u.id === me && <span className="text-xs text-black/40">({d.you})</span>}</p>
                         <p className="truncate text-xs text-black/50 dark:text-white/50">{u.email}</p>
                       </div>
                     </div>
                   </td>
-                  <td className="py-3">{u.venus_sign ? <Icon name={ZODIAC_ICONS[u.venus_sign as Sign]} className="h-4 w-4 text-[#B08D57]" /> : <span className="text-black/30">—</span>}</td>
-                  <td className="py-3 font-mono">{u.orders}</td>
-                  <td className="py-3">
+                  <td className="md:py-3">{u.venus_sign ? <Icon name={ZODIAC_ICONS[u.venus_sign as Sign]} className="h-4 w-4 text-[#B08D57]" /> : <span className="text-black/30">—</span>}</td>
+                  <td className="hidden py-3 font-mono md:table-cell">{u.orders}</td>
+                  <td className="order-last basis-full pl-7 md:py-3 md:pl-0">
                     <span className="flex flex-wrap gap-1">
                       {u.blocked ? <span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] text-red-800 dark:bg-red-500/20 dark:text-red-200">{x.blocked}</span> : <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-200">{x.active}</span>}
                       {u.newsletter && <span className="rounded-full bg-[#B08D57]/15 px-2 py-0.5 text-[11px] text-[#8A6A33]">✉ Newsletter</span>}
                       {u.locale && <span className="rounded-full bg-black/5 px-2 py-0.5 text-[11px] uppercase dark:bg-white/10">{u.locale}</span>}
+                      <span className="rounded-full bg-black/5 px-2 py-0.5 text-[11px] text-black/60 md:hidden dark:bg-white/10 dark:text-white/60">{d.orders}: {u.orders} · {u.created_at.slice(0, 10)}</span>
                     </span>
                   </td>
-                  <td className="py-3 text-black/60 dark:text-white/60">{u.created_at.slice(0, 10)}</td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="hidden py-3 text-black/60 md:table-cell dark:text-white/60">{u.created_at.slice(0, 10)}</td>
+                  <td className="order-last ml-7 md:ml-0 md:px-4 md:py-3 md:text-right">
                     {canEdit && u.id !== me ? (
                       <select
                         value={u.role}
@@ -137,7 +139,7 @@ export function UsersTable({ users, me, canEdit, d }: { users: U[]; me: string; 
                             } else setMsg(r.error);
                           });
                         }}
-                        className={cn("h-8 rounded-full border-0 px-3 text-xs font-medium", ROLE_TONE[u.role])}
+                        className={cn("h-10 rounded-full border-0 px-3 text-xs font-medium md:h-8", ROLE_TONE[u.role])}
                       >
                         {ALL_ROLES.map((r) => <option key={r} value={r}>{d.roles[r]}</option>)}
                       </select>

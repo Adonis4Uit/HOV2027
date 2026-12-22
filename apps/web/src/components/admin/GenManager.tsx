@@ -158,7 +158,7 @@ function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, on
     <div className="min-w-0 space-y-5">
       <Card title={`${gl(p.title, lang) || k} · ${k}`} action={<div className="flex flex-wrap gap-2"><button type="button" onClick={onDup} className={btnGhost}>{t.dup}</button>{onReset && <button type="button" onClick={onReset} className={btnGhost}>{t.reset}</button>}{!onReset && <button type="button" onClick={onDel} className={btnDanger}>{t.del}</button>}</div>}>
         <div className="flex flex-wrap gap-x-8 gap-y-2"><Sw on={p.active} set={(active) => setP({ active })} label={t.active} /></div>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid grid-cols-2 items-end gap-3 sm:gap-4 lg:grid-cols-4">
           <label><span className={labelClass}>{t.place}</span><select className={inputClass} value={p.place} onChange={(e) => setP({ place: e.target.value as GenProduct["place"] })}><option value="both">{t.both}</option><option value="site">{t.site}</option><option value="app">{t.app}</option></select></label>
           <label><span className={labelClass}>{t.access}</span><select className={inputClass} value={p.access} onChange={(e) => setP({ access: e.target.value as GenProduct["access"] })}><option value="paid">{t.paid}</option><option value="account">{t.account}</option><option value="free">{t.free}</option></select></label>
           <label><span className={labelClass}>{t.order}</span><NumInput type="number" className={inputClass} value={p.order} onChange={(e) => setP({ order: num(e.target.value) })} /></label>
@@ -168,7 +168,7 @@ function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, on
           <label><span className={labelClass}>{t.oldPln}</span><NumInput type="number" className={inputClass} value={p.price.oldPln} onChange={(e) => setP({ price: { ...p.price, oldPln: num(e.target.value) } })} /></label>
           <label><span className={labelClass}>{t.oldEur}</span><NumInput type="number" className={inputClass} value={p.price.oldEur} onChange={(e) => setP({ price: { ...p.price, oldEur: num(e.target.value) } })} /></label>
           <label><span className={labelClass}>{t.credits}</span><NumInput type="number" className={inputClass} value={p.credits} onChange={(e) => setP({ credits: Math.max(0, num(e.target.value)) })} /></label>
-          <label className="sm:col-span-2 lg:col-span-3"><span className={labelClass}>{t.icon}</span><input className={inputClass} value={p.icon} onChange={(e) => setP({ icon: e.target.value })} /></label>
+          <label className="col-span-2 lg:col-span-3"><span className={labelClass}>{t.icon}</span><input className={inputClass} value={p.icon} onChange={(e) => setP({ icon: e.target.value })} /></label>
         </div>
       </Card>
       <Card title={t.texts} action={<div className="flex gap-1">{LANGS.map((l) => <button key={l} type="button" onClick={() => setLang(l)} className={cn("h-9 w-11 rounded-md border text-xs uppercase", lang === l ? "border-[#B08D57] bg-[#B08D57] text-white" : "border-black/10 dark:border-white/15")}>{l}</button>)}</div>}>
@@ -233,7 +233,7 @@ function ProductEditor({ k, p, setP, lang, setLang, t, onDup, onDel, onReset, on
           <Sw on={p.email} set={(email) => setP({ email })} label={t.email} />
         </div>
       </Card>
-      <div className="sticky bottom-3 z-10 flex justify-end"><button type="button" disabled={pending} onClick={onSave} className={cn(btnPrimary, "shadow-lg")}>{t.save}</button></div>
+      <div className="sticky bottom-3 z-10 flex justify-end max-sm:justify-center"><button type="button" disabled={pending} onClick={onSave} className={cn(btnPrimary, "shadow-lg max-sm:w-full max-sm:justify-center")}>{t.save}</button></div>
     </div>
   );
 }

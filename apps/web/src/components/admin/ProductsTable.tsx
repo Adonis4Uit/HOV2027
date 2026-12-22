@@ -194,7 +194,7 @@ export function ProductsTable({ rows: initial, d }: { rows: Row[]; d: { search: 
           <p className="p-10 text-center text-sm text-black/45">{d.none}</p>
         ) : (
           <div className="overflow-x-auto hov-noscrollbar">
-            <table className="w-full min-w-[760px] text-sm">
+            <table className="w-full text-sm md:min-w-[760px]">
               <thead>
                 <tr>
                   <th className="w-10 py-2 pl-4 text-left"><input type="checkbox" aria-label="all" checked={allOn} onChange={() => setSel(allOn ? new Set() : new Set(list.map((r) => r.id)))} className="h-4 w-4 accent-[#B08D57]" /></th>
@@ -213,20 +213,25 @@ export function ProductsTable({ rows: initial, d }: { rows: Row[]; d: { search: 
                           <span className={cn("absolute right-0 bottom-0 rounded-tl px-1 font-mono text-[9px] text-white", r.images.length <= 1 ? "bg-amber-600" : "bg-black/60")}>{r.images.length}</span>
                         </div>
                       </td>
-                      <td className="py-3">
+                      <td className="min-w-0 py-3 pl-3 md:pl-0">
                         <Link href={`/admin/products/${r.id}`} className="font-medium hover:text-[#B08D57]">{r.title}</Link>
                         <p className="text-xs text-black/45 dark:text-white/45">{[r.era, d.categories[r.category] ?? r.category, r.size].filter(Boolean).join(" · ")}</p>
+                        <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 md:hidden">
+                          <StatusBadge status={r.status} label={d.status[r.status] ?? r.status} />
+                          <span className={cn("font-mono text-[13px]", sale && "font-semibold text-[#6E2340] dark:text-[#E3B8C9]")}>{Number(sale ? r.sale_price : r.price).toLocaleString("pl-PL")} zł</span>
+                          {!r.venus.length && <span className="text-xs text-amber-600">♀ —</span>}
+                        </p>
                       </td>
-                      <td className="py-3">
+                      <td className="hidden py-3 md:table-cell">
                         <span className="flex gap-1 text-[#B08D57]">
                           {r.venus.length ? r.venus.slice(0, 3).map((s) => <Icon key={s} name={ZODIAC_ICONS[s as Sign] ?? "star"} className="h-4 w-4" />) : <span className="text-xs text-amber-600">—</span>}
                         </span>
                       </td>
-                      <td className="py-3">
+                      <td className="hidden py-3 md:table-cell">
                         <StatusBadge status={r.status} label={d.status[r.status] ?? r.status} />
                         {r.is_new && <span className="ml-2 text-[10px] tracking-wider text-[#B08D57] uppercase">new</span>}
                       </td>
-                      <td className="py-3 text-right font-mono">
+                      <td className="hidden py-3 text-right font-mono md:table-cell">
                         {sale ? (
                           <>
                             <span className="font-semibold text-[#6E2340] dark:text-[#E3B8C9]">{Number(r.sale_price).toLocaleString("pl-PL")} zł</span>
@@ -237,7 +242,7 @@ export function ProductsTable({ rows: initial, d }: { rows: Row[]; d: { search: 
                         )}
                       </td>
                       <td className="py-3 pr-4 text-right">
-                        <Link href={`/admin/products/${r.id}`} className="inline-flex h-8 w-8 items-center justify-center rounded-md text-black/50 hover:bg-black/5 hover:text-black dark:text-white/50">
+                        <Link href={`/admin/products/${r.id}`} className="inline-flex h-10 w-10 items-center justify-center rounded-md text-black/50 md:h-8 md:w-8 hover:bg-black/5 hover:text-black dark:text-white/50">
                           <Icon name="edit" className="h-4 w-4" />
                         </Link>
                       </td>
