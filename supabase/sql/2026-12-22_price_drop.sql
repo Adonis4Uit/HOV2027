@@ -1,0 +1,2 @@
+-- Applied on 22/12/2026 (session 39, night): migration wishlist_price_drop.
+-- wishlist.seen_price, profiles.price_alerts (default true), public.price_drop_tick() and the hourly job «hov-price-drop» (minute 23).

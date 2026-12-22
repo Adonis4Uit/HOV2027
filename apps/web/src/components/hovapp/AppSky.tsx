@@ -15,6 +15,7 @@ import { SeasonOrbit } from "@/components/sky/SeasonOrbit";
 import { SkyDomeButton } from "@/components/sky/SkyDome";
 import { VenusStar } from "@/components/sky/VenusStar";
 import { useFeature } from "@/components/ui/SiteUi";
+import { StainedChart } from "@/components/astrology/StainedChart";
 import { Kaleidoscope } from "@/components/venus/Kaleidoscope";
 import { Constellation } from "@/components/venus/Constellation";
 import { cn } from "@/lib/cn";
@@ -39,7 +40,7 @@ export function AppSky() {
   const tc = useTranslations("Constellation");
   const te = useTranslations("Calculator.elements");
   const board = useTranslations("Scenes2.board");
-  const glass = useFeature("kaleidoscope"), memory = useFeature("signMemory");
+  const glass = useFeature("kaleidoscope"), memory = useFeature("signMemory"), window3d = useFeature("stainedChart");
   const { chart } = useMyChart();
   const [tab, setTab] = useState<Tab>("clock");
   // The sky is read on the phone after the page opens: the saved page may be days old.
@@ -61,6 +62,7 @@ export function AppSky() {
         {tab === "clock" && now && <><AstralClock signsIn={signsIn} first={{ sun: eclipticLongitude("Sun", now), moon: eclipticLongitude("Moon", now), angle: moonPhase(now).angle }} /><SkyDomeButton signs={signs} className="flex min-h-14 w-full items-center justify-center rounded-2xl border border-[color:var(--app-gold)]/60 bg-[color:var(--app-gold)]/10 px-5 text-[15px]" /></>}
         {tab === "venus" && now && year && <VenusStar year={year} from={now.toISOString()} />}
         {tab === "mine" && <>
+          {window3d && <StainedChart />}
           {mine?.elementScores ? <ElementSpheres scores={mine.elementScores} names={{ fire: te("fire"), earth: te("earth"), air: te("air"), water: te("water") }} label={t("elements")} /> : <p className="rounded-2xl border border-white/15 p-5 text-[15px] leading-relaxed">{t("noBirth")}</p>}
           <HouseRooms key={from ?? "none"} rooms={rooms} link={false} labels={{ title: tr("title"), lead: tr("lead"), hint: tr("hint"), mine: tr("mine"), now: tr("now"), house: tr("house"), empty: tr("empty"), open: tr("open") }} />
         </>}

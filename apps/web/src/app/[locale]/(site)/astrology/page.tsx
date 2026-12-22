@@ -1,3 +1,4 @@
+import { StainedChart } from "@/components/astrology/StainedChart";
 import { SignMemory } from "@/components/astrology/SignMemory";
 import { SkyDice } from "@/components/oracle/SkyDice";
 import { Moon3D } from "@/components/sky/Moon3D";
@@ -85,7 +86,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
   const f = settings.features;
   const chapters = ([
     ["sky", true], ["horoscope", settings.lab.horoscope], ["hour", settings.plus.tools.hour], ["clock", f.astralClock !== false], ["seasons", settings.plus.tools.seasons],
-    ["moon", true], ["retro", true], ["venus-star", f.venusStar !== false], ["atlas", f.venusAtlas !== false], ["eclipses", true], ["dice", f.skyDice !== false], ["quiz", true], ["memory", f.signMemory !== false], ["tools", TOOLS.some((x) => settings.sections[x.key])],
+    ["moon", true], ["retro", true], ["venus-star", f.venusStar !== false], ["atlas", f.venusAtlas !== false], ["eclipses", true], ["glass", f.stainedChart !== false], ["dice", f.skyDice !== false], ["quiz", true], ["memory", f.signMemory !== false], ["tools", TOOLS.some((x) => settings.sections[x.key])],
   ] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   const sky = skyNow();
   const now = new Date();
@@ -322,6 +323,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       </section>
 
       {/* ——— Element quiz ——— */}
+      {f.stainedChart !== false && <section id="glass" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><StainedChart /></section>}
       {f.skyDice !== false && <section id="dice" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><SkyDice /></section>}
       {f.signMemory !== false && <section id="memory" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><SignMemory /></section>}
       <section id="quiz" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">

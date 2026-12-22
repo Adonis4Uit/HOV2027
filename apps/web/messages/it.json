@@ -3665,7 +3665,9 @@
         "kind": "Bambini e marchi",
         "scratch": "Gratta la Luna",
         "memory": "Memory",
-        "steps": "I nove gradini"
+        "steps": "I nove gradini",
+        "dome": "La sala",
+        "poster": "Poster della matrice"
       }
     },
     "scanner": {
@@ -6590,7 +6592,8 @@
         "minor": {
           "t": "Arcani minori",
           "s": "Le 56 carte di ogni giorno"
-        }
+        },
+        "suitcase": "La valigia"
       }
     },
     "rituals": {
@@ -10231,7 +10234,10 @@
     "kind": "Bambini e marchi",
     "scratch": "Gratta la Luna",
     "memory": "Memory",
-    "steps": "I nove gradini"
+    "steps": "I nove gradini",
+    "dome": "La sala",
+    "poster": "Poster",
+    "glass": "La vetrata"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -11203,5 +11209,131 @@
       }
     },
     "tap": "Tocca un gradino o gira la scala con il dito"
+  },
+  "CardDome": {
+    "title": "La sala delle 78 carte",
+    "lead": "Entri in una sala rotonda con tutto il mazzo intorno. Gira lo sguardo e tocca la carta che ti chiama.",
+    "enter": "Entra nella sala",
+    "wait": "Dispongo le carte…",
+    "hint": "Muovi il dito per guardarti intorno",
+    "chance": "Lascia scegliere al caso",
+    "back": "Rimettila a posto",
+    "prev": "Carta precedente",
+    "next": "Carta successiva",
+    "page": "La pagina di questa carta",
+    "fail": "La sala adesso è chiusa: non è stato possibile caricare le carte. Riprova tra poco."
+  },
+  "StainedChart": {
+    "title": "La vetrata del tuo tema",
+    "lead": "Dodici vetri nei colori dei segni, i pianeti come gioielli dove stavano alla tua nascita. Dietro il vetro gira il Sole di oggi.",
+    "date": "Data di nascita",
+    "empty": "Scrivi la data di nascita e il vetro si accende.",
+    "fail": "Questo browser non riesce a mostrare la vetrata.",
+    "light": "La luce del {date}: Sole in {sign}.",
+    "save": "Salva come immagine",
+    "p": {
+      "0": "La tua luce: quello che si vede per primo.",
+      "1": "Il tuo rifugio: di cosa hai bisogno per stare bene.",
+      "2": "La tua voce: come pensi e come parli.",
+      "3": "Il tuo gusto: quello che ami e che indossi.",
+      "4": "Il tuo fuoco: come cominci e come lotti.",
+      "5": "La tua generosità: dove cresci senza sforzo.",
+      "6": "La tua misura: quello che resta negli anni."
+    }
+  },
+  "MatrixPoster": {
+    "title": "La tua matrice da appendere",
+    "lead": "Il tuo ottagramma come poster: numeri, arcani, nome e data. Scegli lo stile, scaricalo e fallo stampare.",
+    "poster": "La matrice del destino",
+    "date": "Data di nascita",
+    "name": "Nome sul poster",
+    "look": "Stile",
+    "l": {
+      "night": "Notte",
+      "ivory": "Avorio",
+      "wine": "Vino"
+    },
+    "pdf": "Scarica il PDF",
+    "png": "Scarica l'immagine",
+    "size": "Formato A3, 200 punti per pollice. Sta bene anche in A4.",
+    "empty": "Scrivi una data di nascita e il poster si disegna da solo."
+  },
+  "Suitcase": {
+    "title": "La valigia",
+    "lead": "Di' dove vai e per quanti giorni. I capi si piegano da soli e ti resta la lista da spuntare.",
+    "where": "Dove",
+    "weather": "Tempo",
+    "days": "Quanti giorni",
+    "list": "Da mettere dentro",
+    "count": "{n, plural, one {# cosa} other {# cose}}",
+    "left": "ne mancano {n}",
+    "ready": "tutto pronto",
+    "shut": "Chiudi la valigia",
+    "open": "Apri la valigia",
+    "send": "Mandati la lista",
+    "copied": "Copiata",
+    "listTitle": "Valigia: {place}, giorni: {days}",
+    "place": {
+      "sea": "Mare",
+      "city": "Città",
+      "mountain": "Montagna",
+      "country": "Campagna",
+      "party": "Una festa"
+    },
+    "air": {
+      "warm": "Caldo",
+      "mild": "Mite",
+      "cold": "Freddo"
+    },
+    "item": {
+      "top": "Magliette e camicie",
+      "knit": "Maglioni",
+      "bottom": "Pantaloni e gonne",
+      "dress": "Un abito o un completo",
+      "coat": "Cappotto o giacca",
+      "swim": "Costume da bagno",
+      "shoes": "Scarpe",
+      "night": "Pigiama",
+      "evening": "Abito da sera",
+      "scarf": "Sciarpa e cappello",
+      "linen": "Intimo e calze",
+      "bag": "Borsa da giorno"
+    }
+  },
+  "Loom": {
+    "title": "Il telaio",
+    "lead": "I fili da vicinissimo. Scegli un tessuto, guarda come nasce e muovi il dito per vedere la luce.",
+    "again": "Tessilo di nuovo",
+    "k": {
+      "silk": {
+        "n": "Seta",
+        "t": "Perché scivola",
+        "d": "Nel raso un filo passa sopra quattro e si nasconde solo sotto uno. I tratti lunghi e lisci riflettono la luce e non fanno attrito."
+      },
+      "wool": {
+        "n": "Lana",
+        "t": "Perché scalda",
+        "d": "Le fibre sono arricciate ed escono dal filo. In mezzo resta aria, e l'aria ferma tiene il calore."
+      },
+      "linen": {
+        "n": "Lino",
+        "t": "Perché respira",
+        "d": "La trama è la più semplice: una volta sopra, una sotto. I fili rigidi lasciano finestrelle da cui passa l'aria. Per questo si stropiccia anche."
+      },
+      "velvet": {
+        "n": "Velluto",
+        "t": "Perché cambia colore",
+        "d": "Sul tessuto stanno in piedi migliaia di fili corti, tagliati. Da un lato ne vedi i fianchi e brillano, dall'altro guardi in mezzo ed è scuro."
+      },
+      "denim": {
+        "n": "Denim",
+        "t": "Perché si schiarisce",
+        "d": "Solo il filo sopra è blu, sotto ne corre uno bianco. Il colore sta in superficie e con gli anni se ne va dove ti muovi."
+      }
+    }
+  },
+  "PriceAlert": {
+    "title": "Avvisami quando scende di prezzo",
+    "lead": "Una notifica sul sito e nell'app per i capi di questa lista."
   }
 }

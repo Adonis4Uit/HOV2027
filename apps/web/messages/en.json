@@ -3665,7 +3665,9 @@
         "kind": "Child and brand",
         "scratch": "Scratch the Moon",
         "memory": "Memory",
-        "steps": "The nine steps"
+        "steps": "The nine steps",
+        "dome": "The hall",
+        "poster": "Matrix poster"
       }
     },
     "scanner": {
@@ -6590,7 +6592,8 @@
         "minor": {
           "t": "Minor arcana",
           "s": "The 56 cards of every day"
-        }
+        },
+        "suitcase": "The suitcase"
       }
     },
     "rituals": {
@@ -10231,7 +10234,10 @@
     "kind": "Child and brand",
     "scratch": "Scratch the Moon",
     "memory": "Memory",
-    "steps": "The nine steps"
+    "steps": "The nine steps",
+    "dome": "The hall",
+    "poster": "Poster",
+    "glass": "Stained glass"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -11203,5 +11209,131 @@
       }
     },
     "tap": "Tap a step or turn the staircase with a finger"
+  },
+  "CardDome": {
+    "title": "The hall of the 78 cards",
+    "lead": "You step into a round hall with the whole deck around you. Look about and tap the card that calls you.",
+    "enter": "Step inside",
+    "wait": "Setting out the cards…",
+    "hint": "Move your finger to look around",
+    "chance": "Let chance choose",
+    "back": "Put it back",
+    "prev": "Previous card",
+    "next": "Next card",
+    "page": "The page of this card",
+    "fail": "The hall is closed right now: the cards could not be loaded. Try again in a moment."
+  },
+  "StainedChart": {
+    "title": "Your chart as stained glass",
+    "lead": "Twelve panes in the colours of the signs, the planets as jewels where they stood when you were born. Behind the glass goes the Sun of today.",
+    "date": "Date of birth",
+    "empty": "Enter your date of birth and the glass lights up.",
+    "fail": "This browser cannot show the window.",
+    "light": "The light of {date}: Sun in {sign}.",
+    "save": "Save as a picture",
+    "p": {
+      "0": "Your light: what is seen first.",
+      "1": "Your shelter: what you need to feel well.",
+      "2": "Your voice: how you think and speak.",
+      "3": "Your taste: what you love and wear.",
+      "4": "Your fire: how you begin and how you fight.",
+      "5": "Your generosity: where you grow without effort.",
+      "6": "Your measure: what lasts for years."
+    }
+  },
+  "MatrixPoster": {
+    "title": "Your matrix on the wall",
+    "lead": "Your octagram as a poster: numbers, arcana, name and date. Choose the look, download it and have it printed.",
+    "poster": "The destiny matrix",
+    "date": "Date of birth",
+    "name": "Name on the poster",
+    "look": "Look",
+    "l": {
+      "night": "Night",
+      "ivory": "Ivory",
+      "wine": "Wine"
+    },
+    "pdf": "Download PDF",
+    "png": "Download picture",
+    "size": "A3 format, 200 dots per inch. It also looks good in A4.",
+    "empty": "Enter a date of birth and the poster draws itself."
+  },
+  "Suitcase": {
+    "title": "The suitcase",
+    "lead": "Say where you are going and for how long. The pieces fold themselves and you get a list to tick off.",
+    "where": "Where",
+    "weather": "Weather",
+    "days": "How many days",
+    "list": "To pack",
+    "count": "{n, plural, one {# piece} other {# pieces}}",
+    "left": "{n} left",
+    "ready": "all ready",
+    "shut": "Close the suitcase",
+    "open": "Open the suitcase",
+    "send": "Send yourself the list",
+    "copied": "Copied",
+    "listTitle": "Suitcase: {place}, days: {days}",
+    "place": {
+      "sea": "Sea",
+      "city": "City",
+      "mountain": "Mountains",
+      "country": "Countryside",
+      "party": "A celebration"
+    },
+    "air": {
+      "warm": "Warm",
+      "mild": "Mild",
+      "cold": "Cold"
+    },
+    "item": {
+      "top": "Tops and shirts",
+      "knit": "Knitwear",
+      "bottom": "Trousers and skirts",
+      "dress": "A dress or a suit",
+      "coat": "A coat or a jacket",
+      "swim": "Swimwear",
+      "shoes": "Shoes",
+      "night": "Nightwear",
+      "evening": "Evening wear",
+      "scarf": "Scarf and hat",
+      "linen": "Underwear and socks",
+      "bag": "An everyday bag"
+    }
+  },
+  "Loom": {
+    "title": "The loom",
+    "lead": "Threads from very close. Choose a cloth, watch it being woven and move your finger to see the light.",
+    "again": "Weave it again",
+    "k": {
+      "silk": {
+        "n": "Silk",
+        "t": "Why it slips",
+        "d": "In satin a thread passes over four and hides under only one. The long smooth stretches reflect the light and do not hold you back."
+      },
+      "wool": {
+        "n": "Wool",
+        "t": "Why it warms",
+        "d": "The fibres are curly and stand out from the thread. Air stays between them, and still air keeps the warmth."
+      },
+      "linen": {
+        "n": "Linen",
+        "t": "Why it breathes",
+        "d": "The weave is the simplest: once over, once under. Stiff threads leave little windows for the air. That is also why it creases."
+      },
+      "velvet": {
+        "n": "Velvet",
+        "t": "Why it changes colour",
+        "d": "Thousands of short cut threads stand on the cloth. From one side you see their flanks and they shine, from the other you look into them and it is dark."
+      },
+      "denim": {
+        "n": "Denim",
+        "t": "Why it fades",
+        "d": "Only the thread on top is blue, a white one runs underneath. The colour sits on the surface and with the years it goes where you move."
+      }
+    }
+  },
+  "PriceAlert": {
+    "title": "Tell me when the price goes down",
+    "lead": "A notification on the site and in the app about the pieces of this list."
   }
 }

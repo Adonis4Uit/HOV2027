@@ -6,6 +6,7 @@ import { AstroPalette, ElementSound, LightSim, ScentBar, type LightPiece } from 
 import { SolarReturn } from "@/components/lab/LabAccount";
 import { VenusStory } from "@/components/lab/VenusStory";
 import { WardrobeWheel } from "@/components/lab/WardrobeWheel";
+import { Suitcase } from "@/components/shop/Suitcase";
 import { PageHero } from "@/components/ui/PageHero";
 import { PagePdfButton } from "@/components/ui/PagePdfButton";
 import { available } from "@/lib/catalog";
@@ -52,6 +53,7 @@ export default async function WardrobePage({ params }: { params: Promise<{ local
         {lab.sound && <ElementSound signs={signs} />}
         {lab.light && pieces.length > 0 && <LightSim pieces={pieces} />}
         {lab.story && <VenusStory signs={signs} />}
+        {settings.features.suitcase !== false && <div id="suitcase" className="scroll-mt-32" data-pdf-skip><Suitcase /></div>}
         {lab.birthday && <div id="birthday" className="scroll-mt-32"><SolarReturn signs={signs} shop={settings.shopEnabled} /></div>}
       </div>
       <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-2 hov-x pb-20 text-center" data-pdf-skip>

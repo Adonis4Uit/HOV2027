@@ -25,6 +25,7 @@ export const AREA_DEFS = [
   { key: "course", path: "/hovapp/course", label: { pl: "Kurs", en: "Course", it: "Corso" } },
   { key: "sos", path: "/hovapp/sos", label: { pl: "Karta SOS", en: "SOS card", it: "Carta SOS" } },
   { key: "plan", path: "/hovapp/plan", label: { pl: "Trzydzieści dni", en: "Thirty days", it: "Trenta giorni" } },
+  { key: "suitcase", path: "/hovapp/suitcase", label: { pl: "Walizka", en: "The suitcase", it: "La valigia" } },
   { key: "boards", path: "/hovapp/boards", label: { pl: "Tablice", en: "Boards", it: "Bacheche" } },
   { key: "audio", path: "/hovapp/audio", label: { pl: "Audio tygodnia", en: "Weekly audio", it: "Audio della settimana" } },
   { key: "twin", path: "/hovapp/twin", label: { pl: "Bliźniaczki Wenus", en: "Venus twins", it: "Gemelle di Venere" } },

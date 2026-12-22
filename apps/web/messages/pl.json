@@ -3665,7 +3665,9 @@
         "kind": "Dziecko i marka",
         "scratch": "Zdrap Księżyc",
         "memory": "Memory",
-        "steps": "Dziewięć stopni"
+        "steps": "Dziewięć stopni",
+        "dome": "Sala kart",
+        "poster": "Plakat matrycy"
       }
     },
     "scanner": {
@@ -6590,7 +6592,8 @@
         "minor": {
           "t": "Arkana mniejsze",
           "s": "56 kart codzienności"
-        }
+        },
+        "suitcase": "Walizka"
       }
     },
     "rituals": {
@@ -10231,7 +10234,10 @@
     "kind": "Dziecko i marka",
     "scratch": "Zdrap Księżyc",
     "memory": "Memory",
-    "steps": "Dziewięć stopni"
+    "steps": "Dziewięć stopni",
+    "dome": "Sala kart",
+    "poster": "Plakat",
+    "glass": "Witraż"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -11203,5 +11209,131 @@
       }
     },
     "tap": "Dotknij stopnia albo obróć schody palcem"
+  },
+  "CardDome": {
+    "title": "Sala 78 kart",
+    "lead": "Wchodzisz do okrągłej sali, a cała talia stoi wokół Ciebie. Rozejrzyj się i dotknij karty, która Cię woła.",
+    "enter": "Wejdź do sali",
+    "wait": "Układam karty…",
+    "hint": "Przesuń palcem, by się rozejrzeć",
+    "chance": "Niech wybierze los",
+    "back": "Odłóż na miejsce",
+    "prev": "Poprzednia karta",
+    "next": "Następna karta",
+    "page": "Strona tej karty",
+    "fail": "Sala jest teraz zamknięta: nie udało się wczytać kart. Spróbuj za chwilę."
+  },
+  "StainedChart": {
+    "title": "Witraż Twojego horoskopu",
+    "lead": "Dwanaście szyb w kolorach znaków, planety jak klejnoty w miejscach, w których stały przy Twoich narodzinach. Za szkłem krąży dzisiejsze Słońce.",
+    "date": "Data urodzenia",
+    "empty": "Wpisz datę urodzenia, a szkło się rozświetli.",
+    "fail": "Ta przeglądarka nie potrafi pokazać witrażu.",
+    "light": "Światło z {date}: Słońce w znaku {sign}.",
+    "save": "Zapisz jako obraz",
+    "p": {
+      "0": "Twoje światło: to, co widać najpierw.",
+      "1": "Twoje schronienie: czego potrzebujesz, by czuć się dobrze.",
+      "2": "Twój głos: jak myślisz i jak mówisz.",
+      "3": "Twój gust: co kochasz i co nosisz.",
+      "4": "Twój ogień: jak zaczynasz i jak walczysz.",
+      "5": "Twoja szczodrość: gdzie rośniesz bez wysiłku.",
+      "6": "Twoja miara: co zostaje na lata."
+    }
+  },
+  "MatrixPoster": {
+    "title": "Twoja matryca na ścianie",
+    "lead": "Twój oktagram jako plakat: liczby, arkana, imię i data. Wybierz wygląd, pobierz i oddaj do druku.",
+    "poster": "Matryca przeznaczenia",
+    "date": "Data urodzenia",
+    "name": "Imię na plakacie",
+    "look": "Wygląd",
+    "l": {
+      "night": "Noc",
+      "ivory": "Kość słoniowa",
+      "wine": "Wino"
+    },
+    "pdf": "Pobierz PDF",
+    "png": "Pobierz obraz",
+    "size": "Format A3, 200 punktów na cal. Ładnie wygląda też w A4.",
+    "empty": "Wpisz datę urodzenia, a plakat narysuje się sam."
+  },
+  "Suitcase": {
+    "title": "Walizka",
+    "lead": "Powiedz, dokąd jedziesz i na ile dni. Rzeczy złożą się same, a Ty dostaniesz listę do odhaczenia.",
+    "where": "Dokąd",
+    "weather": "Pogoda",
+    "days": "Ile dni",
+    "list": "Do spakowania",
+    "count": "{n, plural, one {# rzecz} few {# rzeczy} many {# rzeczy} other {# rzeczy}}",
+    "left": "zostało {n}",
+    "ready": "wszystko gotowe",
+    "shut": "Zamknij walizkę",
+    "open": "Otwórz walizkę",
+    "send": "Wyślij sobie listę",
+    "copied": "Skopiowano",
+    "listTitle": "Walizka: {place}, dni: {days}",
+    "place": {
+      "sea": "Morze",
+      "city": "Miasto",
+      "mountain": "Góry",
+      "country": "Wieś",
+      "party": "Uroczystość"
+    },
+    "air": {
+      "warm": "Ciepło",
+      "mild": "Umiarkowanie",
+      "cold": "Zimno"
+    },
+    "item": {
+      "top": "Bluzki i koszule",
+      "knit": "Swetry",
+      "bottom": "Spodnie i spódnice",
+      "dress": "Sukienka lub garnitur",
+      "coat": "Płaszcz lub kurtka",
+      "swim": "Strój kąpielowy",
+      "shoes": "Buty",
+      "night": "Piżama",
+      "evening": "Strój wieczorowy",
+      "scarf": "Szal i czapka",
+      "linen": "Bielizna i skarpetki",
+      "bag": "Torebka na co dzień"
+    }
+  },
+  "Loom": {
+    "title": "Krosno",
+    "lead": "Nitki z bardzo bliska. Wybierz tkaninę, popatrz, jak powstaje, i przesuń palcem, by obejrzeć światło.",
+    "again": "Utkaj od nowa",
+    "k": {
+      "silk": {
+        "n": "Jedwab",
+        "t": "Dlaczego się ślizga",
+        "d": "W satynie nitka przechodzi nad czterema i chowa się tylko pod jedną. Długie, gładkie odcinki odbijają światło i nie stawiają oporu."
+      },
+      "wool": {
+        "n": "Wełna",
+        "t": "Dlaczego grzeje",
+        "d": "Włókna są kręcone i odstają od nitki. Między nimi zostaje powietrze, a nieruchome powietrze trzyma ciepło."
+      },
+      "linen": {
+        "n": "Len",
+        "t": "Dlaczego oddycha",
+        "d": "Splot jest najprostszy: raz nad, raz pod. Sztywne nitki zostawiają małe okienka, przez które przechodzi powietrze. Dlatego też się gniecie."
+      },
+      "velvet": {
+        "n": "Aksamit",
+        "t": "Dlaczego zmienia kolor",
+        "d": "Nad tkaniną stoją tysiące krótkich, przyciętych nitek. Z jednej strony widzisz ich boki i lśnią, z drugiej patrzysz w głąb i jest ciemno."
+      },
+      "denim": {
+        "n": "Dżins",
+        "t": "Dlaczego się przeciera",
+        "d": "Niebieska jest tylko nitka na wierzchu, pod spodem biegnie biała. Kolor siedzi na powierzchni i z latami schodzi tam, gdzie się ruszasz."
+      }
+    }
+  },
+  "PriceAlert": {
+    "title": "Daj znać, gdy cena spadnie",
+    "lead": "Powiadomienie na stronie i w aplikacji o rzeczach z tej listy."
   }
 }
