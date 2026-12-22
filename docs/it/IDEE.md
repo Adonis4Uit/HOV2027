@@ -72,7 +72,7 @@ I10. **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio 
 19. Mappa «dove vivere bene»: i luoghi in cui la tua Venere è forte.
 
 **Tarocchi**
-20. Carta dell'anno, dalla data di nascita.
+20. La carta ombra: quella che ti mette alla prova, e come fartela amica.
 21. Statistiche del diario: quali carte ti escono di più.
 22. Stesa da condividere con un'amica, che la gira dal suo telefono.
 23. «Impara una carta al giorno», con ripasso.
@@ -108,12 +108,12 @@ I10. **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio 
 45. Riepilogo della settimana ogni domenica.
 46. Outfit del giorno composto dai capi del tuo armadio.
 47. Serie di giorni con un giorno di riposo che non la rompe.
-48. Azioni rapide tenendo premuta l'icona dell'app.
+48. Promemoria gentile all'ora che scegli tu, uno al giorno e basta.
 49. Modalità «una mano»: comandi in basso.
 50. Ricerca dentro l'app.
 
 **Pannello**
-51. Note del team sugli ordini e sui clienti, con promemoria.
+51. Note e promemoria sulla scheda di ogni cliente («richiamare il 3 gennaio»).
 52. Ricerca degli errori SEO: titoli, descrizioni e immagini mancanti.
 53. Copia di sicurezza dei testi e delle impostazioni con un clic.
 54. «Guarda come una cliente»: il sito con gli occhi di chi non è del team.
