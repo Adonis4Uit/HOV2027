@@ -2806,3 +2806,5 @@ virgo	21.5	Brigitte Bardot	1934-09-28
     - `content-visibility` on the sections was tried and gives nothing (layout is not the slow part): not used.
   Test tools of this session (Higgsfield sandbox, 24 h): `/home/user/site/b.sh` builds the branch `tsc`; `/home/user/live/up.sh` starts it on 127.0.0.1:3100 (`B=` for the other scripts); stop the old server before building again.
   Next: 3D fabrics judged on a real phone; more ideas from IDEE.md; the 55 cards when Adonis says they are ready.
+- 19:06 owner: «Si continua con le altre idee della lista, fai tutto e intanto scrivimi e aggiorna subito creando altre 25 idee 3D, 10 idee interattive/3D fighe e almeno 50 novità per il sito nuove (per tutte le pagine, sezioni e admin e hov app). Sì fai tutto.»
+  → (1) write at once the new ideas in `docs/it/IDEE.md` (25 + 10 + 50) and send them to him; (2) the ideas still open in the list (31–120 of 20/12 and the 50 proposals of 20/12) are APPROVED by this message: do them in blocks, site and app together.

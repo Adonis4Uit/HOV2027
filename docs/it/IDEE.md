@@ -3,6 +3,127 @@
 > Le **idee da approvare** le propone Claude; Adonis dice sì o no. Le **approvate** passano nella coda di lavoro; le
 > **fatte** restano qui per memoria. Aggiornato alla fine di ogni sessione.
 
+## Idee nuove del 22/12 sera (19:06, chieste da Adonis) — 95 idee
+Tutte in tre lingue, per sito e HOV APP insieme, ognuna con il suo interruttore. Le 3D hanno sempre la versione ferma per chi vuole meno movimento.
+
+### 25 idee 3D (dalla 51 alla 75)
+51. **Il telaio** (pagine dei tessuti): i fili si intrecciano da soli e capisci perché la seta scivola, la lana scalda e il velluto brilla.
+52. **La clessidra d'oro** (aste e drop): la sabbia scende con il tempo vero che manca; negli ultimi minuti brilla.
+53. **La valigia** (shop, app): scegli meta e giorni, i capi si piegano ed entrano nella valigia; esce la lista pronta.
+54. **I dadi del cielo** (Oracolo): tre dadi d'oro, pianeta, segno e casa; li lanci con il dito e leggi la frase.
+55. **Il caleidoscopio del segno**: i colori e i simboli della tua Venere girano nel vetro; lo salvi come sfondo del telefono.
+56. **L'albero della matrice**: le linee del padre e della madre come rami d'oro, con gli arcani come frutti da toccare.
+57. **La scala dei nove anni** (Numerologia): nove gradini, uno per anno personale; tu sei su quello di adesso e vedi il prossimo.
+58. **Il carillon** (pagine dei segni): si apre, la figura del segno gira e suona una melodia breve, spenta finché non tocchi.
+59. **La bilancia di Venere** (scheda prodotto): metti su un piatto «mi serve» e sull'altro «mi piace»; ti aiuta a scegliere bene.
+60. **Il sigillo di ceralacca** (regali e lettere): il tuo segno si stampa nella cera calda e chiude la busta.
+61. **La vetrata**: il tuo tema natale come vetro colorato, con la luce del Sole di oggi che ci passa dentro.
+62. **La marea della Luna**: un mare che sale e scende con la fase di oggi, e la riva dice cosa lasciare andare.
+63. **L'astrolabio**: lo strumento antico che funziona davvero, con il cielo di stasera sopra la tua città.
+64. **La libreria dei report** (Account): ogni report è un libro dorato sullo scaffale; lo tiri fuori e si apre.
+65. **La cupola delle 78 carte**: entri in una sala con tutte le carte intorno, giri lo sguardo e ne tocchi una.
+66. **I pigmenti**: i colori della tua Venere come polveri in ciotole; le mescoli e nasce una tinta nuova con i capi vicini.
+67. **Il lampadario di cristallo**: ogni pianeta del tuo tema è una goccia che rifrange la luce del suo colore.
+68. **Il filo d'oro** (scheda prodotto): il viaggio del capo come un filo nello spazio, dalla prima casa fino a te.
+69. **Il ventaglio delle palette**: dodici stecche, dodici segni; lo apri con un gesto e scegli i colori.
+70. **La via dei tessuti**: un globo con le rotte da cui arrivano seta, cashmere, lino e pizzo.
+71. **Il labirinto**: lo percorri con il dito pensando a una domanda; al centro trovi una frase.
+72. **La fontana dei desideri** (luna nuova): lanci una moneta con un'intenzione, e alla luna piena torna a galla.
+73. **Il libro che si alza**: la storia del tuo segno come un libro illustrato con le scene di carta che si alzano.
+74. **Il giradischi dei pianeti**: un disco per ogni giorno della settimana, con la luce e il ritmo del suo pianeta.
+75. **L'uovo di gioiello** (sorprese): un uovo smaltato che si apre e nasconde un premio, uno sconto o una carta.
+
+### 10 idee interattive
+I1. **Suona il tuo cielo**: i pianeti del tuo tema diventano note su un cerchio; tocchi e nasce la tua melodia.
+I2. **La tua costellazione**: scrivi il nome, le lettere diventano stelle e la salvi come immagine.
+I3. **Gratta la Luna**: ogni giorno una luna d'argento da grattare con il dito, sotto c'è il consiglio del giorno.
+I4. **Soffia sulla candela**: esprimi un desiderio e soffia vicino al microfono; la fiamma si spegne davvero.
+I5. **Il memory dei segni**: trova le coppie fra simbolo e segno, con il tuo record.
+I6. **Il puzzle della carta**: la carta del giorno a pezzi da ricomporre, poi si legge.
+I7. **Il gioco dei colori**: ti mostro tre tinte, tu trovi quella che manca all'outfit; impari ad abbinare.
+I8. **Il quiz a tempo «vero o falso»** su tessuti e cura dei capi: dieci domande, un minuto.
+I9. **La bussola dell'outfit**: giri il telefono e la bussola punta verso colore, forma e tessuto di oggi.
+I10. **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio e nasce il tuo segno personale.
+
+### 60 novità per sito, pannello e app
+**Home**
+1. Saluto secondo l'ora e la Luna, diverso mattina, pomeriggio, sera e notte.
+2. Riga «Cosa è cambiato dall'ultima volta che sei venuta».
+3. Riquadro «In tre minuti»: una cosa da leggere, una da provare, una da guardare.
+4. Il numero del giorno accanto al cielo di oggi.
+5. Vetrina «Ultima possibilità»: i pezzi riservati che tornano liberi.
+
+**Shop**
+6. Filtro per occasione: ufficio, cena, matrimonio, viaggio, casa.
+7. «Quanto mi costa ogni volta che lo indosso»: il prezzo diviso per gli usi.
+8. Fai un'offerta su un capo, con risposta dal pannello.
+9. Prenota una videochiamata per vedere il capo dal vivo.
+10. Misure messe a confronto con un capo che hai già nell'armadio.
+11. Quanta acqua e quanta CO₂ risparmi scegliendo un capo di seconda mano, con la fonte.
+12. Avviso «è sceso di prezzo» per i preferiti.
+13. Scheda del capo da stampare, con foto, misure e cura.
+
+**Venere e astrologia**
+14. «Venere in due minuti»: spiegazione illustrata per chi parte da zero.
+15. Il segno di Venere di persone famose, con ricerca per nome.
+16. Calendario delle retrogradazioni da aggiungere al telefono.
+17. Le date dell'anno in cui Venere torna nel tuo segno.
+18. Pagina di ogni aspetto fra pianeti, con esempi di stile.
+19. Mappa «dove vivere bene»: i luoghi in cui la tua Venere è forte.
+
+**Tarocchi**
+20. Carta dell'anno, dalla data di nascita.
+21. Statistiche del diario: quali carte ti escono di più.
+22. Stesa da condividere con un'amica, che la gira dal suo telefono.
+23. «Impara una carta al giorno», con ripasso.
+24. Confronto fra i mazzi: la stessa carta in tutti gli stili.
+25. Stesa da tre minuti prima di dormire.
+
+**Numerologia e matrice**
+26. Date buone per firmare, partire, sposarsi.
+27. Numeri mancanti nel nome e come compensarli con i colori.
+28. Il numero della tua attività o del tuo marchio.
+29. Matrice dei bambini, con parole dolci per i genitori.
+30. Poster della matrice da stampare.
+31. Mini corso di numerologia in sette lezioni.
+
+**Account**
+32. Livelli del club con vantaggi chiari.
+33. Un diario solo per carte, rituali, note e letture.
+34. Il tuo armadio: capi comprati, quando li hai indossati, cura.
+35. Emblema del segno come foto del profilo.
+36. Notifiche da scegliere una per una.
+37. Accesso con impronta o viso.
+
+**Journal, Extra e pagine generali**
+38. «Salva per dopo» negli articoli.
+39. Citazioni degli articoli come immagini per le Storie.
+40. Ricerca nelle domande frequenti.
+41. Pagina stampa e collaborazioni.
+42. Giro guidato del sito in cinque passi, la prima volta.
+43. Pagina di campagna creata dal pannello in pochi minuti.
+44. Musica d'atmosfera leggera, spenta di partenza.
+
+**HOV APP**
+45. Riepilogo della settimana ogni domenica.
+46. Outfit del giorno composto dai capi del tuo armadio.
+47. Serie di giorni con un giorno di riposo che non la rompe.
+48. Azioni rapide tenendo premuta l'icona dell'app.
+49. Modalità «una mano»: comandi in basso.
+50. Ricerca dentro l'app.
+
+**Pannello**
+51. Note del team sugli ordini e sui clienti, con promemoria.
+52. Ricerca degli errori SEO: titoli, descrizioni e immagini mancanti.
+53. Copia di sicurezza dei testi e delle impostazioni con un clic.
+54. «Guarda come una cliente»: il sito con gli occhi di chi non è del team.
+55. Riepilogo della settimana via email.
+56. Modifica di molti capi insieme: prezzo, categoria, stato.
+57. Etichetta con codice QR per ogni capo in magazzino.
+58. Statistiche delle ricerche: cosa cercano e non trovano.
+59. Centro avvisi unico con «già visto».
+60. Spesa per ogni servizio di IA, mese per mese.
+
 ## Ordine dei lavori approvato da Adonis (22/12 ore 12:15)
 1. ✅ Punti 26, 27, 28 (aspetto uguale per tutte le pagine), fatti il 22/12.
 2. Quello che non va nelle sue prove sul telefono.
@@ -67,7 +188,7 @@ Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa i
 - Dalle 120 (18:30): 57 combinazioni di due carte («Due carte insieme») · 66 pinnacoli e sfide («Le quattro vette», in 3D). Sito e app.
 - Dalle proposte del 20/12: 3 modelli di risposta in tre lingue · 8 file per la contabilità · 46 indice dei report (nella pagina e nel PDF). Già esistente: 21 «perché è per te».
 
-## Da approvare — le 120 del 20/12, numeri 31-120 (Adonis le sta guardando)
+## APPROVATE il 22/12 (19:06, «fai tutto») — le 120 del 20/12, numeri 31-120
 - **Matrice** 31 semi-3D a schermo intero (fatto) · 32 animazione del calcolo · 33 arcano + carta + capo per ogni punto ·
   34 percorsi colorati (fatto nella vista a schermo intero) · 35 matrice di coppia sovrapposta · 36 poster da stampare ·
   37 arcano dell'anno mese per mese · 38 domande guidate salvate nel diario · 39 matrice dei bambini · 40 matrice del
@@ -158,7 +279,7 @@ Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per 
 - B — il buono regalo acquistabile direttamente dal negozio (quando c'è Stripe): pagamento, invio automatico della cartolina via e-mail.
 - C — ✅ (22/12) in Admin › Novità un riquadro «Novità per le clienti» da mostrare sul sito (pagina pubblica delle novità).
 
-## Da approvare (proposte del 20/12)
+## APPROVATE il 22/12 (19:06, «fai tutto») — proposte del 20/12
 
 ### Dashboard admin
 1. Home dell'admin «oggi»: ordini da spedire, report da guardare, letture da scrivere, messaggi, in un'unica lista con priorità.
