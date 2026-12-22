@@ -1,5 +1,5 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { useFeature } from "@/components/ui/SiteUi";
 import { cn } from "@/lib/cn";
@@ -13,6 +13,7 @@ const STEPS: [string, IconName][] = [["pending", "bag"], ["paid", "check"], ["sh
 export function OrderTimeline({ status, labels, deliverOn }: { status: string; labels: Record<string, string>; deliverOn?: string | null }) {
   const on = useFeature("orderTimeline");
   const t = useTranslations("Extras.order");
+  const locale = useLocale();
   const at = Math.max(0, STEPS.findIndex(([s]) => s === status));
   if (!on)
     return (
@@ -43,7 +44,7 @@ export function OrderTimeline({ status, labels, deliverOn }: { status: string; l
           <li key={st} className={cn("min-w-0 truncate px-0.5 text-[10px] tracking-[0.12em] uppercase", at >= i ? "text-ink" : "text-muted")}>{labels[st]}</li>
         ))}
       </ol>
-      <p className="mt-3 text-center text-xs text-muted">{t(`now.${STEPS[at]![0]}`)}{deliverOn ? ` · ${t("gift", { date: new Date(`${deliverOn}T12:00:00`).toLocaleDateString(undefined, { day: "numeric", month: "long" }) })}` : ""}</p>
+      <p className="mt-3 text-center text-xs text-muted">{t(`now.${STEPS[at]![0]}`)}{deliverOn ? ` · ${t("gift", { date: new Date(`${deliverOn}T12:00:00`).toLocaleDateString(locale, { day: "numeric", month: "long" }) })}` : ""}</p>
     </div>
   );
 }

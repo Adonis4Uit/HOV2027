@@ -544,7 +544,7 @@ export function SelfScannerV2(_props: { cost?: number }) {
         <section className="flex flex-wrap items-center gap-4 rounded-[1.5rem] border border-[color:var(--app-gold)]/35 bg-[color:var(--app-gold)]/[0.07] p-4">
           <span aria-hidden className="flex shrink-0 gap-1">{(SEASON_PALETTE[last.reading.season]?.colors ?? []).slice(0, 3).map((c) => <span key={c} className="h-9 w-4 rounded-full ring-1 ring-white/20" style={{ background: c }} />)}</span>
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] tracking-[0.26em] text-[color:var(--app-gold)] uppercase">{t("last.kicker")}{last.at ? ` · ${new Date(last.at).toLocaleDateString(undefined, { day: "numeric", month: "short" })}` : ""}</p>
+            <p className="text-[10px] tracking-[0.26em] text-[color:var(--app-gold)] uppercase">{t("last.kicker")}{last.at ? ` · ${new Date(last.at).toLocaleDateString(locale, { day: "numeric", month: "short" })}` : ""}</p>
             <p className="mt-1 truncate font-display text-lg leading-tight">{t(`nuance.${last.reading.season}.${last.nuance}.name`)}</p>
             <p className="mt-0.5 text-xs text-[color:var(--app-ink)]/60">{last.step ? t("last.leftAt", { n: last.step + 1, all: SCREENS.length }) : t("last.done")}</p>
           </div>

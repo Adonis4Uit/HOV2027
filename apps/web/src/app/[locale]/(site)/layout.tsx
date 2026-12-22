@@ -81,6 +81,7 @@ export default async function SiteLayout({ children, params }: { children: React
     <OracleProvider value={oracle}>
     <NoticeProvider config={settings.notices}>
     <BagProvider enabled={settings.shopEnabled} eurRate={settings.fx.eur_pln} geo={settings.features.geoCurrency !== false}>
+      {settings.features.readableText === false && <style>{":root{--hov-t8:8px;--hov-t9:9px;--hov-t10:10px;--hov-t11:11px;--hov-tr3:.3em;--hov-tr2:.24em;--hov-tr1:.18em}"}</style>}
       {settings.maintenance.enabled && (
         <MaintenanceGate
           message={settings.maintenance[locale as "pl" | "en" | "it"] ?? ""}

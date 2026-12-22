@@ -1,5 +1,6 @@
 import { LoveYear } from "@/components/matrix/LoveYear";
 import { getSettings, sectionOn } from "@/lib/settings";
+import { SignChapterNav } from "@/components/guide/SignChapterNav";
 import { OracleNav } from "@/components/oracle/OracleNav";
 import { HubTiles } from "@/components/ui/HubTiles";
 import { notFound } from "next/navigation";
@@ -34,6 +35,9 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
   const tr = await getTranslations("Readings");
   const te = await getTranslations("Energy");
   const pro = await sectionOn("matrixPro");
+  const tn = await getTranslations("PageNav");
+  const f = (await getSettings()).features;
+  const chapters = ([["calc", true], ["pro", pro], ["year", true], ["love", f.loveYear !== false], ["pair", true], ["energies", await sectionOn("energies")], ["lines", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   return (
     <>
       <PageHero page="matrix" image={heroImg.matrix} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
@@ -42,18 +46,19 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
         {pro && <a href="#pro" className={heroBtnGhost}>{t("proCta")}</a>}
       </PageHero>
       <OracleNav current="/matrix" />
+      {f.pageNav !== false && <SignChapterNav items={chapters} />}
       <ArcanaRibbon locale={locale} className="mt-10" mobileArrows={(await getSettings()).floatDock.ribbonArrows} />
-      <section id="calc" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-8">
+      <section id="calc" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-8">
         <Suspense>
           <MatrixExperience />
         </Suspense>
       </section>
       {pro && (
-        <section id="pro" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
+        <section id="pro" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
           <MatrixPro />
         </section>
       )}
-      <section id="year" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
+      <section id="year" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
         <YearArcanum cover={(await getUiMedia())["decor.year"]} />
       </section>
       <section className="mx-auto mt-28 grid max-w-[1440px] grid-cols-1 gap-6 hov-x md:grid-cols-3">
@@ -66,18 +71,18 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
         ))}
       </section>
       {(await getSettings()).features.loveYear !== false && (
-        <section id="love" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
+        <section id="love" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
           <LoveYear />
         </section>
       )}
       {/* Two dates, one wardrobe */}
-      <section id="pair" className="mx-auto mt-28 max-w-[1440px] scroll-mt-24 hov-x">
+      <section id="pair" className="mx-auto mt-28 max-w-[1440px] scroll-mt-32 hov-x">
         <MatrixCompat />
       </section>
 
       {/* The 22 energies, each with its own page (Admin › Oracle › Energies). */}
       {(await sectionOn("energies")) && (
-        <section id="energies" className="mx-auto mt-24 max-w-[1440px] scroll-mt-24 hov-x">
+        <section id="energies" className="mx-auto mt-24 max-w-[1440px] scroll-mt-32 hov-x">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-[11px] tracking-[0.32em] text-gold uppercase">{te("kicker")}</p>
@@ -94,7 +99,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
       )}
 
       {/* The seven lines of purpose, each with its picture (Admin › Images › Destiny lines). */}
-      <section id="lines" className="mt-28 scroll-mt-24 bg-[#0C0B0D] py-20 text-[#EDE6DA] md:py-28">
+      <section id="lines" className="mt-28 scroll-mt-32 bg-[#0C0B0D] py-20 text-[#EDE6DA] md:py-28">
         <div className="mx-auto max-w-[1440px] hov-x">
           <div className="grid gap-6 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">

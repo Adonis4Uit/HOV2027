@@ -22,6 +22,14 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "page-index", date: "2026-12-22", area: "site", page: "/astrology", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "pageNav" },
+    title: l("Spis treści na długich stronach", "An index on the long pages", "L'indice nelle pagine lunghe"),
+    what: l("Pasek, który zostaje na górze i prowadzi do każdej części strony jednym dotknięciem.", "A strip that stays at the top and leads to every part of the page with one tap.", "Una striscia che resta in alto e porta a ogni parte della pagina con un tocco."),
+    where: l("Astrologia, Tarot, Numerologia, Macierz.", "Astrology, Tarot, Numerology, Matrix.", "Astrologia, Tarocchi, Numerologia, Matrice.") },
+  { id: "readable-text", date: "2026-12-22", area: "site", page: "/", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "readableText" },
+    title: l("Drobne napisy łatwiejsze do czytania", "Small texts easier to read", "Testi piccoli più facili da leggere"),
+    what: l("Najmniejsze napisy są większe na całej stronie, a «Wygoda czytania» powiększa teraz także je.", "The smallest texts are bigger on the whole site, and «Reading comfort» now enlarges them too.", "I testi più piccoli sono più grandi in tutto il sito, e adesso «Comfort di lettura» ingrandisce anche quelli."),
+    where: l("Wszędzie.", "Everywhere.", "Ovunque.") },
   { id: "cross-78", date: "2026-12-22", area: "oracle", page: "/tarot", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "cross78" },
     title: l("Krzyż celtycki z całą talią", "The Celtic cross with the whole deck", "La croce celtica con il mazzo intero"),
     what: l("Rozkład dziesięciu kart może teraz używać wszystkich 78 kart, także 56 arkanów mniejszych.", "The ten-card spread can now use all 78 cards, the 56 minor arcana too.", "La stesa di dieci carte adesso può usare tutte le 78 carte, anche i 56 arcani minori."),

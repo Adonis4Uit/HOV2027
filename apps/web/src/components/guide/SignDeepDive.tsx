@@ -1,6 +1,7 @@
 import { ELEMENT_OF, SIGNS, type Element, type Sign } from "@hov/astro/zodiac";
 import Image from "next/image";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
+import { VenusVisit } from "@/components/venus/VenusVisit";
 import { Icon } from "@/components/icons/Icon";
 import { ArcanumCard } from "@/components/matrix/ArcanumCard";
 import { SignGlyph } from "@/components/ui/SignGlyph";
@@ -10,7 +11,6 @@ import { ARCANUM_SKY } from "@/lib/decks";
 import { getSettings } from "@/lib/settings";
 import { PALETTES } from "@/lib/style";
 import { ARCANA, pickLang } from "@/lib/tarot";
-import { upcomingIngresses, venusNow } from "@/lib/transit";
 import { AffinityWheel } from "./AffinityWheel";
 import { YourVenusBanner } from "./YourVenusBanner";
 import { getUiMedia } from "@/lib/site-media";
@@ -28,16 +28,14 @@ const DIGNITY: Partial<Record<Sign, "domicile" | "exaltation" | "detriment" | "f
 const COMPLEMENT: Record<Element, Element> = { fire: "air", air: "fire", earth: "water", water: "earth" };
 
 /**
- * Everything around one Venus sign: identity card, dignity, palette, how to dress it, compatible
+ * Everything around one Venus sign: identity card, dignity, palette, compatible
  * Venuses, its tarot card, Venus' next visit, Journal stories and a reading, with a personal banner.
  */
-export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: string }) {
+export async function SignDeepDive({ sign, signIn, locale }: { sign: Sign; signIn: string; locale: string }) {
   const t = await getTranslations("SignDeep");
   const ts = await getTranslations("Signs");
-  const tStyle = await getTranslations("Style");
   const tc = await getTranslations("Calculator");
   const tPage = await getTranslations("SignPage");
-  const fmt = await getFormatter();
   const [{ sections }, ui] = await Promise.all([getSettings(), getUiMedia()]);
   const lang = pickLang(locale);
   const names = Object.fromEntries(SIGNS.map((s) => [s, ts(s)])) as Record<Sign, string>;
@@ -48,14 +46,10 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
   const complement = SIGNS.filter((s) => ELEMENT_OF[s] === COMPLEMENT[el] && s !== opposite);
   const dignity = DIGNITY[sign] ?? "peregrine";
   const arcanum = ARCANA.find((a) => ARCANUM_SKY[a.n]?.sign === sign);
-  const now = venusNow();
-  const nextVisit = upcomingIngresses(14).find((x) => x.sign === sign);
   const stories = sections.journal
     ? (await listArticles(80)).filter((a) => a.slug.includes(sign) || tr(a.title, "en").toLowerCase().includes(sign)).slice(0, 3)
     : [];
   const pal = PALETTES[sign];
-  const doList = t.raw(`elements.${el}.do`) as string[];
-  const avoidList = t.raw(`elements.${el}.avoid`) as string[];
 
   return (
     <>
@@ -88,34 +82,6 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
           ))}
         </dl>
         <p className="mt-6 max-w-2xl font-display text-2xl leading-snug italic">{t(`modalities.${MODALITY[sign]}.text`)}</p>
-      </section>
-
-      {/* How to dress it */}
-      <section className="mx-auto mt-20 max-w-[1440px] hov-x">
-        <div className="relative overflow-hidden" style={{ background: `linear-gradient(120deg, ${pal[0]}22, ${pal[1]}22 50%, ${pal[2]}33)` }}>
-          <div className="grid grid-cols-1 gap-10 p-8 md:grid-cols-3 md:p-12">
-            <div>
-              <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("wearKicker")}</p>
-              <p className="mt-4 font-display text-3xl leading-tight">{tStyle(`${sign}.archetype`)}</p>
-              <p className="mt-3 text-sm text-muted">{tStyle(`${sign}.fabrics`)}</p>
-              <p className="mt-6 text-[10px] tracking-[0.24em] text-muted uppercase">{t("care")}</p>
-              <p className="mt-2 text-sm">{t(`elements.${el}.care`)}</p>
-            </div>
-            {[
-              [t("do"), doList, "check"],
-              [t("avoid"), avoidList, "close"],
-            ].map(([title, list, icon]) => (
-              <div key={title as string}>
-                <p className="flex items-center gap-2 text-[11px] tracking-[0.28em] uppercase"><Icon name={icon as "check" | "close"} className="h-4 w-4 text-gold" /> {title as string}</p>
-                <ul className="mt-5 space-y-3" data-stagger>
-                  {(list as string[]).map((x, i) => (
-                    <li key={x} className="border-b border-hairline pb-3 font-display text-xl leading-snug" style={{ ["--i" as string]: i }}>{x}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* Compatibility */}
@@ -160,18 +126,7 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
             </div>
           </Link>
         )}
-        <div className="relative overflow-hidden bg-[#0C0B0D] p-8 text-[#EDE6DA]">
-          <div className="pointer-events-none absolute -right-10 -bottom-10 h-56 w-56 opacity-30"><SignGlyph sign={sign} variant="emblem" className="h-full w-full" /></div>
-          <p className="text-[11px] tracking-[0.28em] text-[#C9A46A] uppercase">{t("transitKicker")}</p>
-          <p className="relative mt-5 max-w-md font-display text-3xl leading-tight">
-            {now.sign === sign
-              ? t("transitNow", { sign: names[sign] })
-              : nextVisit
-                ? t("transitNext", { sign: names[sign], date: fmt.dateTime(new Date(nextVisit.date), { day: "numeric", month: "long", year: "numeric" }) })
-                : names[sign]}
-          </p>
-          {sections.astrology && <Link href="/astrology" className="relative mt-8 inline-block border-b border-[#C9A46A] pb-1 text-[10px] tracking-[0.28em] uppercase">{t("transitKicker")} →</Link>}
-        </div>
+        <VenusVisit sign={sign} signIn={signIn} />
       </section>
 
       {/* Journal and readings */}

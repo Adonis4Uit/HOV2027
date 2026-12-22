@@ -1,4 +1,5 @@
 import { SIGNS } from "@hov/astro/zodiac";
+import { Fragment } from "react";
 import { getTranslations } from "next-intl/server";
 import { signNames } from "@/lib/i18n-helpers";
 import { getSiteImages } from "@/lib/site-media";
@@ -15,9 +16,10 @@ export async function Manifesto() {
   const { looks } = await getSiteImages();
   const words = (s: string, cls?: string, start = 0) =>
     s.split(" ").map((w, k) => (
-      <span key={`${w}-${k}`} className={cls} style={{ ["--i" as string]: start + k }}>
-        {w}{" "}
-      </span>
+      // The space stays outside the inline-block, or the browser drops it and the words stick together.
+      <Fragment key={`${w}-${k}`}>
+        <span className={cls} style={{ ["--i" as string]: start + k }}>{w}</span>{" "}
+      </Fragment>
     ));
   const l1 = t("line1").split(" ").length;
   const l2 = t("line2").split(" ").length;

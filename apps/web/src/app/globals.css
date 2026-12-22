@@ -571,6 +571,28 @@ html[data-readable] .font-display { font-family: Georgia, "Times New Roman", ser
 html[data-links] main a:not([class*="rounded"]):not(:has(img)) { text-decoration: underline; text-underline-offset: 3px; }
 html[data-spacing] p, html[data-spacing] li { line-height: 1.85 !important; letter-spacing: 0.02em; word-spacing: 0.08em; }
 
+/* Small texts (22/12): one readable minimum for the whole site, app and dashboard. Sizes are in rem, so «Reading comfort»
+   enlarges them too. Admin › Extras › switch «readableText» puts back the old sizes (see app/[locale]/(site)/layout.tsx).
+   Elements that already change size by screen width (sm:text-[13px]…) are left alone. */
+@media screen {
+  .text-\[8px\]:not([class*=":text-[1"]):not([class*=":text-sm"]):not([class*=":text-base"]), .text-\[8\.5px\]:not([class*=":text-[1"]):not([class*=":text-sm"]):not([class*=":text-base"]) { font-size: var(--hov-t8, .59375rem); }
+  .text-\[9px\]:not([class*=":text-[1"]):not([class*=":text-sm"]):not([class*=":text-base"]), .text-\[9\.5px\]:not([class*=":text-[1"]):not([class*=":text-sm"]):not([class*=":text-base"]) { font-size: var(--hov-t9, .65625rem); }
+  .text-\[10px\]:not([class*=":text-[1"]):not([class*=":text-sm"]):not([class*=":text-base"]), .text-\[10\.5px\]:not([class*=":text-[1"]):not([class*=":text-sm"]):not([class*=":text-base"]) { font-size: var(--hov-t10, .71875rem); }
+  .text-\[11px\]:not([class*=":text-[1"]):not([class*=":text-sm"]):not([class*=":text-base"]), .text-\[11\.5px\]:not([class*=":text-[1"]):not([class*=":text-sm"]):not([class*=":text-base"]) { font-size: var(--hov-t11, .75rem); }
+}
+/* On phones the widely spaced capitals get closer: bigger letters in the same width. */
+@media screen and (max-width: 640px) {
+  .tracking-\[0\.34em\], .tracking-\[0\.32em\], .tracking-\[0\.3em\], .tracking-\[0\.28em\] { letter-spacing: var(--hov-tr3, .17em); }
+  .tracking-\[0\.26em\], .tracking-\[0\.24em\], .tracking-\[0\.22em\] { letter-spacing: var(--hov-tr2, .13em); }
+  .tracking-\[0\.2em\], .tracking-\[0\.18em\], .tracking-\[0\.16em\] { letter-spacing: var(--hov-tr1, .1em); }
+}
+/* Fingers need room: underlined links and the lists of the footer get a wider touch area, without moving anything. */
+@media (pointer: coarse) {
+  :is(a, button)[class*="border-b"][class*="pb-"]:not(.absolute):not(.flex):not(.grid):not(.block), footer :is(li > a, p > a, a.text-sm, a.font-mono) { position: relative; }
+  :is(a, button)[class*="border-b"][class*="pb-"]:not(.absolute):not(.flex):not(.grid):not(.block)::after { content: ""; position: absolute; inset: -12px -8px; }
+  footer :is(li > a, p > a, a.text-sm, a.font-mono)::after { content: ""; position: absolute; inset: -6px -8px; }
+}
+
 /* Arrows of ArrowStrip: only with a mouse (computers, tablets without touch). */
 @media (hover: hover) and (pointer: fine) { .hov-arrow-strip { display: flex; } }
 

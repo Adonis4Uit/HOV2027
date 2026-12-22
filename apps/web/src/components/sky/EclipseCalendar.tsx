@@ -41,7 +41,7 @@ export function EclipseCalendar({ list, signs }: { list: Eclipse[]; signs: Recor
                 <button type="button" onClick={() => setSel(i)} className={cn("flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition", i === sel ? "border-[#C9A46A]/70 bg-white/[0.06]" : "border-white/10 hover:border-white/30")}>
                   <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full", x.solar ? "bg-[#C9A46A] text-[#17151A]" : "border border-[#C9A46A] text-[#C9A46A]")}><Icon name={x.solar ? "sun" : "moon"} className="h-4 w-4" /></span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm">{t(`kind.${x.kind}`)}</span>
+                    <span className="block text-sm leading-snug">{t(`kind.${x.kind}`)}</span>
                     <span className="block text-[11px] text-[#EDE6DA]/55">{new Date(x.at).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })} · {signs[x.sign]}</span>
                   </span>
                   <span className="shrink-0 font-mono text-[11px] text-[#C9A46A]">{days(x) === 0 ? t("today") : t("in", { n: days(x) })}</span>

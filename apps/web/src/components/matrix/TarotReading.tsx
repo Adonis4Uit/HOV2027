@@ -132,7 +132,7 @@ export function TarotReading({ onOpen, signs, gate, after }: { onOpen: (a: Arcan
   const busy = phase === "shuffling" || phase === "revealing";
 
   return (
-    <section className="relative overflow-hidden bg-[#0E0B10] text-[#EDE6DA]">
+    <section id="table" className="relative scroll-mt-28 overflow-hidden bg-[#0E0B10] text-[#EDE6DA]">
       {/* Starfield and the slow halo behind the table. */}
       <div className="pointer-events-none absolute inset-0 opacity-70 [background:radial-gradient(ellipse_at_50%_0%,rgba(110,35,64,0.55),transparent_60%),radial-gradient(1px_1px_at_10%_20%,#E3C98F,transparent),radial-gradient(1px_1px_at_30%_70%,#E3C98F,transparent),radial-gradient(1.5px_1.5px_at_55%_35%,#fff,transparent),radial-gradient(1px_1px_at_80%_15%,#E3C98F,transparent),radial-gradient(1px_1px_at_90%_80%,#fff,transparent),radial-gradient(1px_1px_at_65%_88%,#E3C98F,transparent)]" />
       <div className="pointer-events-none absolute top-1/2 left-1/2 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 animate-[spin_120s_linear_infinite] rounded-full border border-[#C6A15B]/10" />

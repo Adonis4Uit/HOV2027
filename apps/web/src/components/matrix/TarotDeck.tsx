@@ -44,7 +44,7 @@ function Detail({ a, onClose }: { a: Arcanum; onClose: () => void }) {
   );
 }
 
-/** Card of the day (same for everyone on a given date), a full reading table, and the whole deck. */
+/** Card of the day (same for everyone on a given date), and a full reading table (the 22 cards are in the gallery of the page). */
 export function TarotDeck({ signs }: { signs: Record<string, string> }) {
   const t = useTranslations("Tarot");
   const { arcana: ARCANA, deck } = useOracle();
@@ -59,7 +59,7 @@ export function TarotDeck({ signs }: { signs: Record<string, string> }) {
   return (
     <>
       <DeckChooser />
-      <section className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 hov-x pt-10 pb-24 md:pt-16 md:grid-cols-[280px_1fr] md:gap-16">
+      <section id="daily" className="mx-auto scroll-mt-32 grid max-w-[1200px] grid-cols-1 items-center gap-10 hov-x pt-10 pb-24 md:pt-16 md:grid-cols-[280px_1fr] md:gap-16">
         <button type="button" onClick={() => setOpen(daily)} className="mx-auto w-[240px] md:w-full" data-reveal="rise">
           <ArcanumCard a={daily} lang={lang} sizes="280px" priority />
         </button>
@@ -76,18 +76,6 @@ export function TarotDeck({ signs }: { signs: Record<string, string> }) {
 
       <TarotReading onOpen={setOpen} signs={signs} />
 
-      <section className="mx-auto mt-28 max-w-[1440px] hov-x">
-        <p className="mb-10 text-center text-[11px] tracking-[0.32em] text-muted uppercase">{t("deck")}{deck ? ` · ${deck.name[lang] || deck.name.en}` : ""}</p>
-        <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6" data-stagger>
-          {ARCANA.map((a) => (
-            <button key={a.n} type="button" onClick={() => setOpen(a)} className="text-left" data-cursor="view">
-              <ArcanumCard a={a} lang={lang} sizes="(min-width:1024px) 16vw, (min-width:640px) 30vw, 45vw" />
-              <p className="mt-3 text-center font-display text-base leading-tight">{a.title[lang]}</p>
-              <p className="mt-1 text-center font-mono text-[9px] tracking-[0.2em] text-muted uppercase">{a.mark ?? a.numeral}{a.title[lang] !== a.name[lang] ? ` · ${a.name[lang]}` : ""}</p>
-            </button>
-          ))}
-        </div>
-      </section>
       {open && <Detail a={open} onClose={() => setOpen(null)} />}
     </>
   );

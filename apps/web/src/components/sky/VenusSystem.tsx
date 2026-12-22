@@ -4,6 +4,7 @@
 // real maps: drag to turn it, play lets the days run, «Today» comes back. Tap a planet: its card (sign of today, retrograde
 // or direct, link to its page). Still for «reduced motion» (no running time unless asked).
 import { useEffect, useRef, useState } from "react";
+import { useLocale } from "next-intl";
 import type * as T from "three";
 import { PlayMark } from "@/components/ui/PlayMark";
 import { mountStage, studioLight } from "@/lib/stage3d";
@@ -42,6 +43,7 @@ export function helio(k: Key, t: number) {
 }
 
 export function VenusSystem({ today, labels, className }: { today: Today; labels: Labels; className?: string }) {
+  const locale = useLocale();
   // «Reduced motion»: the surfaces do not turn.
   const [still, setStill] = useState(false);
   useEffect(() => setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
@@ -138,7 +140,7 @@ export function VenusSystem({ today, labels, className }: { today: Today; labels
           <p className="mt-2 max-w-md font-display text-xl leading-snug text-white/85 sm:text-2xl">{labels.lead}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="w-full font-mono text-[13px] text-white/70 sm:w-auto">{day.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</span>
+          <span className="w-full font-mono text-[13px] text-white/70 sm:w-auto">{day.toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Warsaw" })}</span>
           <button type="button" onClick={() => setRun((r) => !r)} className="min-h-11 rounded-full border border-white/25 px-4 text-[13px] hover:border-[#C6A15B]"><span className="inline-flex items-center gap-2"><PlayMark on={run} className="h-3 w-3" />{run ? labels.pause : labels.play}</span></button>
           <button type="button" disabled={isToday && !run} onClick={() => { setRun(false); setT(now0.current); }} className="min-h-11 rounded-full border border-white/25 px-4 text-[13px] hover:border-[#C6A15B] disabled:opacity-40">{labels.today}</button>
         </div>

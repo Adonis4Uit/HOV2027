@@ -33,7 +33,6 @@ import { COLOURS, PALETTES } from "@/lib/style";
 import { BackLink } from "@/components/ui/BackLink";
 import { Decans } from "@/components/venus/Decans";
 import { ShareButton } from "@/components/ui/ShareButton";
-import { VenusVisit } from "@/components/venus/VenusVisit";
 import { SignTapestry } from "@/components/venus/SignTapestry";
 import { StyleIconsBlock } from "@/components/venus/StyleIcons";
 import { SignWardrobe } from "@/components/venus/SignWardrobe";
@@ -323,12 +322,11 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <SignDeepDive sign={sign} locale={locale} />
+      <SignDeepDive sign={sign} signIn={signsIn[sign] ?? sign} locale={locale} />
 
       {/* The three faces of the sign, and a way to send the chapter to someone. */}
       <section className="mx-auto max-w-[1440px] hov-x pt-20 md:pt-28">
-        <VenusVisit sign={sign} signIn={signsIn[sign]} />
-        <VenusPerfume sign={sign as Sign} className="mx-auto mt-16 max-w-xl" />
+        <VenusPerfume sign={sign as Sign} className="mx-auto max-w-xl" />
         <div className="mt-16"><Decans sign={sign} /></div>
         <div className="mt-10 flex justify-center"><ShareButton /></div>
       </section>

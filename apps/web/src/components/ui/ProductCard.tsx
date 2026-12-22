@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { useLocale } from "next-intl";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import type { Product } from "@/lib/catalog";
@@ -40,6 +41,7 @@ export function ProductCard({
   /** Show this Venus sign on the badge (the one the piece was chosen for) instead of its first sign. */
   sign?: Product["venus"][number];
 }) {
+  const locale = useLocale();
   const image = productImage(p);
   const sign = forSign && p.venus.includes(forSign) ? forSign : p.venus[0]!;
   const off = p.onSale && p.was ? Math.round((1 - p.price / p.was) * 100) : 0;
@@ -87,7 +89,7 @@ export function ProductCard({
           </span>
         ) : p.upcomingOff && !p.sold && p.saleStartsAt ? (
           <span className="absolute top-3 right-3 border border-white/40 bg-black/45 px-2.5 py-1 font-mono text-[10px] tracking-wider text-white backdrop-blur">
-            −{p.upcomingOff}% · {new Date(p.saleStartsAt).toLocaleDateString(undefined, { day: "numeric", month: "short" })}
+            −{p.upcomingOff}% · {new Date(p.saleStartsAt).toLocaleDateString(locale, { day: "numeric", month: "short" })}
           </span>
         ) : (
           <span className="absolute top-3 right-3 font-mono text-[10px] tracking-widest text-white/85 uppercase mix-blend-difference">

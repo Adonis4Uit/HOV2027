@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { useTranslations } from "next-intl";
 
-/** Sticky chapter index under the header: jumps to each part of the sign page and follows the scroll. */
+/** Sticky chapter index under the header: jumps to each part of the page (signs, astrology, tarots, numbers) and follows the scroll. */
 export function SignChapterNav({ items }: { items: { id: string; label: string }[] }) {
   const ta = useTranslations("A11y");
   const [active, setActive] = useState(items[0]?.id ?? "");
@@ -29,8 +29,9 @@ export function SignChapterNav({ items }: { items: { id: string; label: string }
   }, []);
   // Keep the active chapter in view on phones.
   useEffect(() => {
-    const el = list.current?.querySelector<HTMLElement>(`[data-id="${active}"]`);
-    el?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    // Only the strip moves, sideways: scrollIntoView could also move the page while someone is reading.
+    const box = list.current, el = box?.querySelector<HTMLElement>(`[data-id="${active}"]`);
+    if (box && el) box.scrollTo({ left: el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2, behavior: "smooth" });
   }, [active]);
   useEffect(() => {
     onScroll();
@@ -71,9 +72,9 @@ export function SignChapterNav({ items }: { items: { id: string; label: string }
                 e.preventDefault();
                 document.getElementById(it.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
-              className={cn("flex items-center gap-2 rounded-full px-3.5 py-2 text-[10px] tracking-[0.22em] uppercase transition-colors duration-300", active === it.id ? "bg-ink text-bg" : "text-muted hover:text-ink")}
+              className={cn("flex items-center gap-2 rounded-full min-h-10 px-3.5 py-2 text-[10px] tracking-[0.22em] uppercase transition-colors duration-300", active === it.id ? "bg-ink text-bg" : "text-muted hover:text-ink")}
             >
-              <span className="font-mono text-[9px] opacity-60">0{i + 1}</span>
+              <span className="font-mono text-[9px] opacity-60">{String(i + 1).padStart(2, "0")}</span>
               {it.label}
             </a>
           </li>

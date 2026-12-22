@@ -1,4 +1,5 @@
 import { sectionOn } from "@/lib/settings";
+import { SignChapterNav } from "@/components/guide/SignChapterNav";
 import { OracleNav } from "@/components/oracle/OracleNav";
 import { HubTiles } from "@/components/ui/HubTiles";
 import { notFound } from "next/navigation";
@@ -40,19 +41,23 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
   const lang = pickLang(locale);
   const { meaning } = await getOracleHelpers();
   const today = dayNumber();
+  const tn = await getTranslations("PageNav");
+  const f = (await getSettings()).features;
+  const chapters = ([["numbers", true], ["angel", await sectionOn("angelHours")], ["name", f.nameNumber !== false], ["couple", true], ["square", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   const todayMeaning = meaning(today);
   return (
     <>
       <PageHero page="numerology" image={heroImg.numerology} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-14" />
       <OracleNav current="/numerology" />
-      <section className="mx-auto max-w-[1440px] hov-x">
+      {f.pageNav !== false && <SignChapterNav items={chapters} />}
+      <section id="numbers" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-10">
         <Suspense>
           <NumerologyExperience signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))} />
         </Suspense>
       </section>
 
       {(await sectionOn("angelHours")) && (
-        <section id="angel" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-24">
+        <section id="angel" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-24">
           <AngelHours />
         </section>
       )}
@@ -72,7 +77,7 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
         </div>
       </section>
 
-      {(await getSettings()).features.nameNumber !== false && <section id="name" className="mx-auto max-w-[1440px] scroll-mt-28 hov-x pt-24 md:pt-32"><NameNumber /></section>}
+      {(await getSettings()).features.nameNumber !== false && <section id="name" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-24 md:pt-32"><NameNumber /></section>}
 
       {/* The letters */}
       <section className="mx-auto max-w-[1440px] hov-x pt-24 md:pt-32">
@@ -81,10 +86,10 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
       <section className="mx-auto max-w-[1440px] hov-x pt-16 md:pt-20">
         <NumberCompat />
       </section>
-      <section id="couple" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-16 md:pt-20">
+      <section id="couple" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-16 md:pt-20">
         <CoupleNumbers />
       </section>
-      <section id="square" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-24 md:pt-32">
+      <section id="square" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-24 md:pt-32">
         <PythagorasSquare />
       </section>
 

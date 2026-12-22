@@ -5,6 +5,7 @@ import { PlanetaryHour } from "@/components/astrology/PlanetaryHour";
 import { HubTiles } from "@/components/ui/HubTiles";
 import { SeasonWheel } from "@/components/astrology/SeasonWheel";
 import { SkyStageButton } from "@/components/sky/SkyStage";
+import { SignChapterNav } from "@/components/guide/SignChapterNav";
 import { OracleNav } from "@/components/oracle/OracleNav";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -78,6 +79,12 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
   const tStyle = await getTranslations("Style");
   const archetypes = Object.fromEntries(SIGNS.map((s) => [s, tStyle(`${s}.archetype`)]));
   const [imgs, ui] = await Promise.all([getSiteImages(), getUiMedia()]);
+  const tn = await getTranslations("PageNav");
+  const f = settings.features;
+  const chapters = ([
+    ["sky", true], ["horoscope", settings.lab.horoscope], ["hour", settings.plus.tools.hour], ["clock", f.astralClock !== false], ["seasons", settings.plus.tools.seasons],
+    ["moon", true], ["retro", true], ["venus-star", f.venusStar !== false], ["atlas", f.venusAtlas !== false], ["eclipses", true], ["quiz", true], ["tools", TOOLS.some((x) => settings.sections[x.key])],
+  ] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   const sky = skyNow();
   const now = new Date();
   const months = [0, 1, 2].map((k) => moonMonth(now.getUTCFullYear() + Math.floor((now.getUTCMonth() + k) / 12), (now.getUTCMonth() + k) % 12));
@@ -137,9 +144,10 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
         </div>
       </header>
       <OracleNav current="/astrology" />
+      {settings.features.pageNav !== false && <SignChapterNav items={chapters} />}
 
       {/* ——— The sky today ——— */}
-      <section id="sky" className="scroll-mt-24 border-b border-hairline">
+      <section id="sky" className="scroll-mt-32 border-b border-hairline">
         <div className="mx-auto max-w-[1440px] hov-x py-20 md:py-28">
           <div className="grid grid-cols-12 gap-6">
             <div className="col-span-12 md:col-span-5">
@@ -171,7 +179,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
 
           <ol className="mt-14 grid grid-cols-1 gap-px overflow-hidden border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4" data-stagger>
             {sky.planets.map((p, i) => (
-              <li key={p.body} className="group relative bg-bg p-6 transition-colors hover:bg-surface" style={{ ["--i" as string]: i }}>
+              <li key={p.body} className={`group relative bg-bg p-6 transition-colors hover:bg-surface ${i === 0 ? "sm:col-span-2" : ""}`} style={{ ["--i" as string]: i }}>
                 <div className="flex items-start justify-between gap-4">
                   {ui[`planet.${p.body.toLowerCase()}`] ? (
                     <span className="relative h-16 w-16 transition-transform duration-700 group-hover:-translate-y-1 group-hover:rotate-6">
@@ -193,7 +201,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
                 <Link href={`/astrology/planets/${p.body.toLowerCase()}`} className="mt-4 inline-flex min-h-9 items-center gap-1 text-[10px] tracking-[0.22em] uppercase underline-offset-4 hover:text-gold hover:underline">{tpl("open")} →</Link>
               </li>
             ))}
-            <li className="flex flex-col bg-[#0C0B0D] p-6 text-[#EDE6DA] sm:col-span-2 lg:col-span-2">
+            <li className="flex flex-col bg-[#0C0B0D] p-6 text-[#EDE6DA] sm:col-span-full">
               <div className="grid flex-1 items-center gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <Orbits className="opacity-90" aspect="aspect-square" interactive names={bodyNames} labels={{ open: t("sky3d.open"), close: t("sky3d.close"), hint: t("sky3d.hint"), speed: t("sky3d.speed") }} />
                 {/* Under / beside the 3D sky: what the sky is doing now, so the tile is never an empty black box. */}
@@ -223,7 +231,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
 
       {/* ——— Monthly horoscope (Admin › Venus Lab › Monthly horoscope) ——— */}
       {settings.lab.horoscope && (
-        <section id="horoscope" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
+        <section id="horoscope" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-xl">
               <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{th("kicker")}</p>
@@ -252,28 +260,28 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
 
       {/* ——— Planetary hour ——— */}
       {settings.plus.tools.hour && (
-        <section id="hour" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
+        <section id="hour" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
           <PlanetaryHour />
         </section>
       )}
 
       {/* ——— The clock of the sky ——— */}
       {settings.features.astralClock !== false && (
-        <section id="clock" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
+        <section id="clock" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
           <AstralClock signsIn={signsIn} first={{ sun: eclipticLongitude("Sun", now), moon: eclipticLongitude("Moon", now), angle: moonPhase(now).angle }} />
         </section>
       )}
 
       {/* ——— Seasons wheel ——— */}
       {settings.plus.tools.seasons && (
-        <section id="seasons" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
+        <section id="seasons" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
           <SeasonWheel />
           {settings.features.seasonOrbit !== false && <SeasonOrbit start={now.toISOString()} signs={signs} signsIn={signsIn} colours={SIGNS.map((s) => PALETTES[s][1])} />}
         </section>
       )}
 
       {/* ——— Moon calendar ——— */}
-      <section id="moon" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
+      <section id="moon" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
         <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{tm("kicker")}</p>
         <h2 className="mt-4 mb-10 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{tm("title")}</h2>
         {settings.features.moon3d !== false && <Moon3D className="mb-12" labels={scenes.moon as never} phases={t.raw("phases") as string[]} signs={signs} />}
@@ -281,24 +289,24 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       </section>
 
       {/* ——— Retrogrades ——— */}
-      <section id="retro" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
+      <section id="retro" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
         <RetroTracker stations={stations} image={ui["decor.orrery"]} signs={signs} loop={settings.features.retroLoop !== false} />
       </section>
 
       {/* ——— Venus, evening and morning star ——— */}
       {settings.features.venusStar !== false && (
-        <section id="venus-star" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
+        <section id="venus-star" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
           <VenusStar year={venusStarYear(now)} from={now.toISOString()} />
         </section>
       )}
 
       {/* ——— Eclipses ——— */}
       {settings.features.venusAtlas !== false && (
-        <section id="atlas" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
+        <section id="atlas" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
           <VenusAtlas locale={locale} labels={atlas as never} />
         </section>
       )}
-      <section id="eclipses" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
+      <section id="eclipses" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
         <EclipseCalendar list={nextEclipses(8)} signs={signs} />
       </section>
 
@@ -312,13 +320,13 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       </section>
 
       {/* ——— Element quiz ——— */}
-      <section id="quiz" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
+      <section id="quiz" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
         <ElementQuiz cover={ui["decor.elements"]} />
       </section>
 
       {/* ——— Tools ——— */}
       {tools.length > 0 && (
-        <section className="mx-auto max-w-[1440px] hov-x py-20 md:py-28">
+        <section id="tools" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x py-20 md:py-28">
           <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{t("toolsKicker")}</p>
           <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.95]" data-reveal="mask">{t("toolsTitle")}</h2>
           <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
