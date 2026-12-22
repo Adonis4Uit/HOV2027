@@ -73,7 +73,7 @@ I10. **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio 
 
 **Tarocchi**
 20. La carta ombra: quella che ti mette alla prova, e come fartela amica.
-21. Statistiche del diario: quali carte ti escono di più.
+21. «La carta che torna»: quando una carta ti esce tre volte in un mese, una lettura speciale.
 22. Stesa da condividere con un'amica, che la gira dal suo telefono.
 23. «Impara una carta al giorno», con ripasso.
 24. Confronto fra i mazzi: la stessa carta in tutti gli stili.
@@ -98,7 +98,7 @@ I10. **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio 
 **Journal, Extra e pagine generali**
 38. «Salva per dopo» negli articoli.
 39. Citazioni degli articoli come immagini per le Storie.
-40. Ricerca nelle domande frequenti.
+40. Risposta «ti è stata utile?» che porta le domande irrisolte nel pannello.
 41. Pagina stampa e collaborazioni.
 42. Giro guidato del sito in cinque passi, la prima volta.
 43. Pagina di campagna creata dal pannello in pochi minuti.

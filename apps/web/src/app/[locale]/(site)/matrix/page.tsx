@@ -1,3 +1,4 @@
+import { KindMatrix } from "@/components/matrix/KindMatrix";
 import { LoveYear } from "@/components/matrix/LoveYear";
 import { getSettings, sectionOn } from "@/lib/settings";
 import { SignChapterNav } from "@/components/guide/SignChapterNav";
@@ -37,7 +38,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
   const pro = await sectionOn("matrixPro");
   const tn = await getTranslations("PageNav");
   const f = (await getSettings()).features;
-  const chapters = ([["calc", true], ["pro", pro], ["year", true], ["love", f.loveYear !== false], ["pair", true], ["energies", await sectionOn("energies")], ["lines", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
+  const chapters = ([["calc", true], ["pro", pro], ["year", true], ["love", f.loveYear !== false], ["pair", true], ["kind", f.kindMatrix !== false], ["energies", await sectionOn("energies")], ["lines", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   return (
     <>
       <PageHero page="matrix" image={heroImg.matrix} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
@@ -81,6 +82,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
       </section>
 
       {/* The 22 energies, each with its own page (Admin › Oracle › Energies). */}
+      {f.kindMatrix !== false && <section id="kind" className="mx-auto mt-24 max-w-[1440px] scroll-mt-32 hov-x"><KindMatrix /></section>}
       {(await sectionOn("energies")) && (
         <section id="energies" className="mx-auto mt-24 max-w-[1440px] scroll-mt-32 hov-x">
           <div className="flex flex-wrap items-end justify-between gap-4">

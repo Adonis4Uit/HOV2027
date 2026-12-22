@@ -13,6 +13,8 @@ import { RetroLoop } from "@/components/sky/RetroLoop";
 import { SeasonOrbit } from "@/components/sky/SeasonOrbit";
 import { SkyDomeButton } from "@/components/sky/SkyDome";
 import { VenusStar } from "@/components/sky/VenusStar";
+import { useFeature } from "@/components/ui/SiteUi";
+import { Kaleidoscope } from "@/components/venus/Kaleidoscope";
 import { Constellation } from "@/components/venus/Constellation";
 import { cn } from "@/lib/cn";
 import { HOUSES, naturalSign, signOfHouse, visitors } from "@/lib/houses";
@@ -22,7 +24,7 @@ import { venusStarYear } from "@/lib/venus-star";
 import { SiteLink } from "./SiteLink";
 import { useMyChart } from "./useMyChart";
 
-const TABS = ["clock", "venus", "mine", "stars", "seasons", "retro", "game"] as const;
+const TABS = ["clock", "venus", "mine", "stars", "glass", "seasons", "retro", "game"] as const;
 type Tab = (typeof TABS)[number];
 type Full = { elementScores?: Record<Element, number>; ascendant?: { sign: Sign } | null } & Partial<Record<PlanetSlug, { sign: Sign }>>;
 
@@ -36,6 +38,7 @@ export function AppSky() {
   const tc = useTranslations("Constellation");
   const te = useTranslations("Calculator.elements");
   const board = useTranslations("Scenes2.board");
+  const glass = useFeature("kaleidoscope");
   const { chart } = useMyChart();
   const [tab, setTab] = useState<Tab>("clock");
   // The sky is read on the phone after the page opens: the saved page may be days old.
@@ -51,7 +54,7 @@ export function AppSky() {
   return (
     <div className="space-y-5">
       <div role="tablist" aria-label={t("title")} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
-        {TABS.map((k) => <button key={k} type="button" role="tab" aria-selected={k === tab} onClick={() => setTab(k)} className={cn("min-h-11 shrink-0 rounded-full border px-4 text-[14px] transition-colors", k === tab ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)] text-[#120C10]" : "border-white/20")}>{t(`tab.${k}`)}</button>)}
+        {TABS.filter((k) => k !== "glass" || glass).map((k) => <button key={k} type="button" role="tab" aria-selected={k === tab} onClick={() => setTab(k)} className={cn("min-h-11 shrink-0 rounded-full border px-4 text-[14px] transition-colors", k === tab ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)] text-[#120C10]" : "border-white/20")}>{t(`tab.${k}`)}</button>)}
       </div>
       <div role="tabpanel" key={tab} className="space-y-5">
         {tab === "clock" && now && <><AstralClock signsIn={signsIn} first={{ sun: eclipticLongitude("Sun", now), moon: eclipticLongitude("Moon", now), angle: moonPhase(now).angle }} /><SkyDomeButton signs={signs} className="flex min-h-14 w-full items-center justify-center rounded-2xl border border-[color:var(--app-gold)]/60 bg-[color:var(--app-gold)]/10 px-5 text-[15px]" /></>}
@@ -61,6 +64,7 @@ export function AppSky() {
           <HouseRooms key={from ?? "none"} rooms={rooms} link={false} labels={{ title: tr("title"), lead: tr("lead"), hint: tr("hint"), mine: tr("mine"), now: tr("now"), house: tr("house"), empty: tr("empty"), open: tr("open") }} />
         </>}
         {tab === "stars" && <Constellation sign={star} name={signs[star] ?? star} labels={{ kicker: tc("kicker"), title: tc("title", { sign: signs[star] ?? star }), lead: tc("lead"), draw: tc("draw"), again: tc("again"), done: tc("done"), count: tc("count") }} />}
+        {tab === "glass" && <Kaleidoscope app sign={star} name={signs[star] ?? star} />}
         {tab === "seasons" && now && <SeasonOrbit start={now.toISOString()} signs={signs} signsIn={signsIn} colours={SIGNS.map((s) => PALETTES[s][1])} />}
         {tab === "retro" && <RetroLoop />}
         {tab === "game" && <PlanetBoard pawns={PLANETS.map((p) => ({ slug: p, name: tb(BODY[p] as "Sun"), glyph: GLYPH[p], colour: COLOURS[p][p === "saturn" ? 1 : 0], homes: RULES[p] }))} signs={signs} labels={{ title: board("title"), lead: board("lead"), pick: board("pick"), put: board("put"), wrong: board.raw("wrong") as string, right: board.raw("right") as string, done: board.raw("done") as string, again: board("again"), moves: board("moves") }} />}

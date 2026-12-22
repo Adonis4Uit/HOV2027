@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { ChangesLog, type LogLine } from "@/components/admin/ChangesLog";
+import { Reminders } from "@/components/admin/Reminders";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { Card, PageHead } from "@/components/admin/ui";
 import { Icon, type IconName } from "@/components/icons/Icon";
@@ -7,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
 import { diffs, type ChangeRow } from "@/lib/admin-changes";
 import type { ACCESS } from "@/lib/admin-i18n";
+import { MORE_TEXT } from "@/lib/admin-more-text";
 import { TODAY_TEXT } from "@/lib/admin-today-text";
 import { cn } from "@/lib/cn";
 import { getSettings } from "@/lib/settings";
@@ -27,17 +29,17 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
   setRequestLocale(locale);
   const { supabase, role, d, allowed } = await getAdmin();
   if (!allowed("today")) return <NoAccess text={d.common.noAccess} />;
-  const t = TODAY_TEXT[locale as "it"] ?? TODAY_TEXT.en, boss = role === "admin";
-  const q = (await searchParams).tab, tab = boss && (q === "log" || q === "health") ? q : "todo";
+  const t = TODAY_TEXT[locale as "it"] ?? TODAY_TEXT.en, boss = role === "admin", more = MORE_TEXT[locale] ?? MORE_TEXT.en!;
+  const q = (await searchParams).tab, tab = boss && (q === "log" || q === "health" || q === "content") ? q : "todo";
   return (
     <>
-      <PageHead title={t.title} lead={t.lead[tab]} />
+      <PageHead title={t.title} lead={tab === "content" ? more.lead : t.lead[tab]} />
       {boss && (
         <nav aria-label={t.title} className="mb-6 flex flex-wrap gap-2">
-          {(["todo", "log", "health"] as const).map((k) => <Link key={k} href={k === "todo" ? "/admin/today" : `/admin/today?tab=${k}`} aria-current={k === tab ? "page" : undefined} className={cn("inline-flex min-h-11 items-center rounded-full border px-5 text-sm transition", k === tab ? "border-[#B08D57] bg-[#B08D57]/15" : "border-black/10 hover:border-[#B08D57] dark:border-white/15")}>{t.tabs[k]}</Link>)}
+          {(["todo", "content", "log", "health"] as const).map((k) => <Link key={k} href={k === "todo" ? "/admin/today" : `/admin/today?tab=${k}`} aria-current={k === tab ? "page" : undefined} className={cn("inline-flex min-h-11 items-center rounded-full border px-5 text-sm transition", k === tab ? "border-[#B08D57] bg-[#B08D57]/15" : "border-black/10 hover:border-[#B08D57] dark:border-white/15")}>{k === "content" ? more.tab : t.tabs[k]}</Link>)}
         </nav>
       )}
-      {tab === "todo" ? <Todo /> : tab === "log" ? <Log /> : <State />}
+      {tab === "todo" ? <Todo /> : tab === "log" ? <Log /> : tab === "content" ? <Content /> : <State />}
     </>
   );
 
@@ -76,10 +78,51 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
     );
     return (
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        {(boss || role === "shop_manager" || role === "moderator") && <Reminders t={more.rem} />}
         <Card title={t.waitTitle}>{wait.length ? <ul className="-my-3 divide-y divide-black/[0.06] dark:divide-white/10">{wait.map(row)}</ul> : <p className="text-[15px]">{t.waitNone}</p>}</Card>
         <Card title={t.careTitle}>{care.length ? <ul className="-my-3 divide-y divide-black/[0.06] dark:divide-white/10">{care.map(row)}</ul> : <p className="text-[15px]">{t.careNone}</p>}</Card>
         {once.length > 0 && <Card title={t.onceTitle}><ul className="space-y-2.5 text-[15px]">{once.map((x) => <li key={x} className="flex gap-3"><span aria-hidden className="mt-1.5 h-3 w-3 shrink-0 rounded-[3px] border border-[#B08D57]" />{x}</li>)}</ul><Link href="/admin/settings" className="mt-5 inline-flex min-h-11 items-center rounded-full border border-black/10 px-5 text-sm hover:border-[#B08D57] dark:border-white/15">{t.onceGo} →</Link></Card>}
         <Card title={t.skyTitle}>{sky.length ? <ul className="space-y-3 text-[15px]">{sky.map((e) => <li key={e.kind + e.date}><span className="block text-xs text-black/50 dark:text-white/50">{fmt.dateTime(new Date(e.date), { weekday: "long", day: "numeric", month: "long" })}</span>{e.kind === "ingress" ? tw("ingress", { body: tb(e.body!), sign: e.sign ? tin(e.sign) : "" }) : `${tw(e.kind)}${e.sign ? ` ${tw("inSign", { sign: tin(e.sign) })}` : ""}`}</li>)}</ul> : <p className="text-[15px]">{t.skyNone}</p>}<p className="mt-4 text-xs text-black/50 dark:text-white/50">{t.skyHint}</p></Card>
+      </div>
+    );
+  }
+
+  /** What is missing in pieces, articles and pages: photos, words, languages. */
+  async function Content() {
+    type L = Record<string, string | null> | null;
+    const LANGS = ["pl", "en", "it"] as const, m = more.miss, has = (v?: string | null) => !!String(v ?? "").trim();
+    const [{ data: ps }, { data: as }, { data: pg }] = await Promise.all([
+      supabase.from("products").select("id, title, slug, note, images, measurements, fabric, venus, status").eq("status", "available").limit(500),
+      supabase.from("articles").select("id, slug, title, excerpt, body, cover, status").eq("status", "published").limit(500),
+      supabase.from("site_pages").select("slug, title, body").limit(200),
+    ]);
+    const say = (s: string, l: (typeof LANGS)[number]) => s.replace("{l}", more.lang[l]);
+    const groups = [
+      { k: "product" as const, list: (ps ?? []).map((p) => ({ name: p.title as string, href: `/admin/products/${p.id}`, miss: [!(p.images as string[] | null)?.length ? m.pic : (p.images as string[]).length === 1 ? m.onePic : "", String(p.note ?? "").trim().length < 40 ? m.desc : "", !has(p.measurements as string) ? m.size : "", !has(p.fabric as string) ? m.fabric : "", !(p.venus as string[] | null)?.length ? m.venus : "", String(p.slug).length > 75 ? m.slug : ""] })) },
+      { k: "article" as const, list: (as ?? []).map((a) => { const ti = a.title as L, bo = a.body as L, ex = a.excerpt as L; return { name: ti?.[locale] || ti?.en || (a.slug as string), href: `/admin/journal/${a.id}`, miss: [!has(a.cover as string) ? m.cover : "", ...LANGS.map((l) => (!has(ti?.[l]) || !has(bo?.[l]) ? say(m.lang, l) : !has(ex?.[l]) ? say(m.excerpt, l) : String(ti?.[l]).length > 70 ? say(m.long, l) : ""))] }; }) },
+      { k: "page" as const, list: (pg ?? []).map((a) => { const ti = a.title as L, bo = a.body as L; return { name: ti?.[locale] || ti?.en || (a.slug as string), href: "/admin/pages", miss: LANGS.map((l) => (!has(ti?.[l]) || !has(bo?.[l]) ? say(m.lang, l) : "")) }; }) },
+    ].map((g) => ({ ...g, list: g.list.map((x) => ({ ...x, miss: x.miss.filter(Boolean) })).filter((x) => x.miss.length) }));
+    const n = groups.reduce((s, g) => s + g.list.length, 0);
+    return (
+      <div className="space-y-4">
+        <Card><p className="flex items-center gap-4 font-display text-2xl leading-tight md:text-3xl"><span aria-hidden className={cn("h-5 w-5 shrink-0 rounded-full", n ? "bg-amber-500" : "bg-emerald-500")} />{n ? more.some.replace("{n}", String(n)) : more.all}</p></Card>
+        {groups.filter((g) => g.list.length).map((g) => (
+          <Card key={g.k} title={`${more.group[g.k]} · ${g.list.length}`}>
+            <ul className="-my-3 divide-y divide-black/[0.06] dark:divide-white/10">
+              {g.list.slice(0, 60).map((x, i) => (
+                <li key={i} className="flex items-center gap-4 py-3">
+                  <div className="min-w-0 flex-1"><p className="truncate text-[15px]">{x.name}</p><p className="mt-0.5 text-[13px] leading-snug text-black/60 dark:text-white/60">{x.miss.join(" · ")}</p></div>
+                  <Link href={x.href} className="inline-flex min-h-11 shrink-0 items-center text-sm underline underline-offset-4">{more.edit}</Link>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        ))}
+        <Card title={more.copy.title}>
+          <p className="max-w-3xl text-[15px] leading-relaxed">{more.copy.text}</p>
+          <a href="/api/admin/backup" download className="mt-4 inline-flex min-h-11 items-center rounded-md bg-[#17151A] px-5 text-sm font-medium text-white hover:bg-[#3B2A3F] dark:bg-[#C6A15B] dark:text-[#111014]">{more.copy.go}</a>
+          <p className="mt-4 max-w-3xl text-[13px] leading-relaxed text-black/55 dark:text-white/55">{more.copy.how}</p>
+        </Card>
       </div>
     );
   }

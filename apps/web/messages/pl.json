@@ -3645,7 +3645,10 @@
         "themes": "Rozkłady na temat",
         "around": "Dom i telefon",
         "peaks": "Szczyty życia",
-        "two": "Dwie karty"
+        "two": "Dwie karty",
+        "dice": "Kości nieba",
+        "dates": "Dobre daty",
+        "kind": "Dziecko i marka"
       }
     },
     "scanner": {
@@ -10138,7 +10141,8 @@
       "stars": "Gwiazdozbiór",
       "seasons": "Pory roku",
       "retro": "Retrogradacje",
-      "game": "Gra"
+      "game": "Gra",
+      "glass": "Kalejdoskop"
     },
     "elements": "Żywioły Twojego kosmogramu",
     "noBirth": "Dodaj datę urodzenia w «Ja», a zobaczysz swoje żywioły i swoje planety w pokojach.",
@@ -10188,7 +10192,10 @@
     "themes": "Rozkłady na temat",
     "around": "Dom i telefon",
     "peaks": "Szczyty życia",
-    "two": "Dwie karty"
+    "two": "Dwie karty",
+    "dice": "Kości nieba",
+    "dates": "Dobre daty",
+    "kind": "Dziecko i marka"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -10790,6 +10797,198 @@
       "20": "Odpowiedz i daj temu drugie życie.",
       "21": "Świętuj, zanim ruszysz dalej.",
       "22": "Zrób krok, nie wiedząc wszystkiego."
+    }
+  },
+  "SkyDice": {
+    "kicker": "Trzy kości, jedno zdanie",
+    "title": "Kości nieba",
+    "lead": "Pomyśl o pytaniu i rzuć. Pierwsza kość mówi, o czym mowa, druga jak, trzecia gdzie w twoim życiu.",
+    "alt": "Trzy złote kości: planeta, znak i dom",
+    "ask": "Pytanie zostaje w twojej głowie: nic nie zapisujemy.",
+    "rolling": "Kości się toczą…",
+    "go": "Rzuć kośćmi",
+    "again": "Rzuć jeszcze raz",
+    "wear": "Kolory tej odpowiedzi",
+    "note": "Dla zabawy i inspiracji.",
+    "p": {
+      "0": "Twoje światło",
+      "1": "Potrzeba domu",
+      "2": "Rozmowa",
+      "3": "Miłość",
+      "4": "Twoja energia",
+      "5": "Szczęśliwy traf",
+      "6": "Odpowiedzialność",
+      "7": "Niespodzianka",
+      "8": "Marzenie",
+      "9": "Głęboka przemiana",
+      "10": "Nowa droga",
+      "11": "Stare przyzwyczajenie"
+    },
+    "s": {
+      "0": "chce ruszyć od razu",
+      "1": "prosi o spokój i o piękno, którego można dotknąć",
+      "2": "potrzebuje słów i lekkości",
+      "3": "szuka schronienia",
+      "4": "domaga się sceny",
+      "5": "prosi o porządek i dbałość o szczegóły",
+      "6": "szuka równowagi i wdzięku",
+      "7": "idzie do samego końca",
+      "8": "patrzy daleko",
+      "9": "buduje cierpliwie",
+      "10": "robi po swojemu",
+      "11": "daje się prowadzić intuicji"
+    },
+    "h": {
+      "0": "w tym, jak się pokazujesz",
+      "1": "w pieniądzach i w tym, co masz",
+      "2": "w słowach i w krótkich podróżach",
+      "3": "w domu i w rodzinie",
+      "4": "w zabawie, flircie i twórczości",
+      "5": "w codziennej pracy i w trosce o siebie",
+      "6": "w związku i w umowach",
+      "7": "w tym, co dzielisz, i w tym, co zostawiasz",
+      "8": "w nauce i w dalekich podróżach",
+      "9": "w karierze i w tym, jak widzi cię świat",
+      "10": "wśród przyjaciół i w planach",
+      "11": "w ciszy i w snach"
+    }
+  },
+  "Kaleidoscope": {
+    "kicker": "Szkło i lustra",
+    "title": "Kalejdoskop: {sign}",
+    "lead": "Kolory tej Wenus obracają się między lustrami. Przesuń palcem, a gdy trafisz na swój obraz, zapisz go jako tapetę telefonu.",
+    "alt": "Kalejdoskop w kolorach znaku {sign}",
+    "mirrors": "Lustra",
+    "save": "Zapisz jako tapetę"
+  },
+  "GoodDates": {
+    "kicker": "Wybór dnia",
+    "title": "Dobre daty",
+    "lead": "Powiedz, co masz do zrobienia: szukamy dni o właściwej liczbie w najbliższych dwóch miesiącach. Z datą urodzenia liczymy też twój dzień osobisty.",
+    "birth": "Data urodzenia (jeśli chcesz)",
+    "day": "Dzień numer {n}:",
+    "mine": "Dla ciebie to dzień {n}.",
+    "fit": "Zgodność: {n} na 5",
+    "note": "Dla zabawy: ważne decyzje podejmuj na podstawie faktów.",
+    "aim": {
+      "sign": "Podpisać umowę",
+      "trip": "Wyjechać",
+      "love": "Ślub i miłość",
+      "begin": "Zacząć coś nowego",
+      "home": "Przeprowadzka i dom",
+      "show": "Pokazać się"
+    },
+    "n": {
+      "1": "nowy początek.",
+      "2": "dwoje, cierpliwość, zgoda.",
+      "3": "radość, słowa, ludzie.",
+      "4": "solidność i fundamenty.",
+      "5": "ruch i swoboda.",
+      "6": "Wenus: miłość, dom, piękno.",
+      "7": "cisza i namysł.",
+      "8": "siła i interesy.",
+      "9": "domknięcia i hojność."
+    }
+  },
+  "PricePerWear": {
+    "title": "Ile kosztuje jedno założenie",
+    "times": "{n, plural, one {Raz w miesiącu} few {# razy w miesiącu} other {# razy w miesiącu}}",
+    "years": "{n, plural, one {Przez rok} few {Przez # lata} other {Przez # lat}}",
+    "result": "To {uses} założeń: {price} za każde."
+  },
+  "KindMatrix": {
+    "kicker": "Nie tylko dla dorosłych",
+    "title": "Matryca dziecka i marki",
+    "note": "Dla zabawy i inspiracji. Data zostaje w przeglądarce.",
+    "child": {
+      "tab": "Dziecko",
+      "lead": "Trzy karty, które pomagają poznać dziecko, a nie je szufladkować: jak przychodzi na świat, jaki niesie dar i czego potrzebuje od ciebie.",
+      "date": "Data urodzenia dziecka",
+      "one": "Jak przychodzi na świat",
+      "two": "Dar, który niesie",
+      "three": "Czego potrzebuje od ciebie",
+      "empty": "Wpisz datę, a trzy karty się odsłonią."
+    },
+    "brand": {
+      "tab": "Marka lub firma",
+      "lead": "Firma też ma swój dzień urodzin: otwarcie, rejestracja albo pierwsza sprzedaż. Trzy karty mówią o jej głosie, sile i obietnicy.",
+      "date": "Dzień narodzin marki",
+      "one": "Głos",
+      "two": "Siła",
+      "three": "Obietnica",
+      "empty": "Wpisz datę otwarcia, a trzy karty się odsłonią."
+    },
+    "gift": {
+      "1": "Umie zacząć samodzielnie, z niczego.",
+      "2": "Zauważa to, czego inni nie mówią.",
+      "3": "Dba, przytula, sprawia, że wszystko rośnie.",
+      "4": "Lubi zasady i broni słabszych.",
+      "5": "Pyta «dlaczego?» i pamięta każdą historię.",
+      "6": "Kocha całym sercem i godzi wszystkich.",
+      "7": "Nie usiedzi: musi iść, biec, wygrywać.",
+      "8": "Ma wielkie poczucie tego, co uczciwe.",
+      "9": "Dobrze się czuje we własnym świecie.",
+      "10": "Przyjmuje zmiany lepiej niż dorośli.",
+      "11": "Ma dużo siły i wielką czułość dla zwierząt.",
+      "12": "Patrzy na rzeczy z innej strony niż wszyscy.",
+      "13": "Szybko wyrasta z ubrań, zabawek i lęków.",
+      "14": "Uspokaja pokój samą obecnością.",
+      "15": "Ma magnetyzm i wie, czego chce.",
+      "16": "Rozkłada wszystko, żeby zobaczyć, jak działa.",
+      "17": "Wnosi nadzieję: wierzy, że będzie dobrze.",
+      "18": "Ma ogromną wyobraźnię i żywe sny.",
+      "19": "Rozświetla dom śmiechem.",
+      "20": "Czuje więź z dziadkami i dawnymi historiami.",
+      "21": "Chce poznać cały świat i wszystkich w nim.",
+      "22": "Jest wolne, wesołe i zawsze ciekawe."
+    },
+    "need": {
+      "1": "Narzędzi i zaufania: pozwól próbować.",
+      "2": "Ciszy i kogoś, kto słucha bez pośpiechu.",
+      "3": "Natury, przytulania i czasu bez planu.",
+      "4": "Jasnych zasad, tych samych każdego dnia.",
+      "5": "Odpowiedzi i rodzinnych rytuałów.",
+      "6": "Wybierania po swojemu, choćby koloru skarpetek.",
+      "7": "Ruchu, sportu i celu do zdobycia.",
+      "8": "Sprawiedliwości: obietnic, których się dotrzymuje.",
+      "9": "Własnego kąta i prawa do samotności.",
+      "10": "Pewności, że mimo zmian ty zostajesz.",
+      "11": "Łagodności: na krzyk odpowiada murem.",
+      "12": "Czasu: nie poganiaj, dojdzie po swojemu.",
+      "13": "Pomocy przy pożegnaniach, nawet małych.",
+      "14": "Równowagi: snu, spokojnych posiłków, miękkiego światła.",
+      "15": "Granic mówionych z miłością.",
+      "16": "Spokoju, gdy coś się zepsuje.",
+      "17": "Kogoś, kto wierzy w jego marzenia.",
+      "18": "Światła w nocy i czułych słów o lękach.",
+      "19": "Publiczności: patrz i bij brawo.",
+      "20": "Poznać, skąd pochodzi: zdjęcia, opowieści.",
+      "21": "Podróży, choćby na drugi koniec miasta.",
+      "22": "Wolności z ręką blisko, na wszelki wypadek."
+    },
+    "brand2": {
+      "1": "Robi, a nie obiecuje: warsztat na pierwszym planie.",
+      "2": "Mówi cicho i przyciąga tych, którzy umieją patrzeć.",
+      "3": "Hojność: klient czuje się gościem.",
+      "4": "Solidność: wiadomo, czego się spodziewać.",
+      "5": "Tradycja i wiedza, którą się dzieli.",
+      "6": "Relacje: sprzedaje się przez sympatię i zaufanie.",
+      "7": "Tempo: pierwsza na rynku, zawsze w ruchu.",
+      "8": "Uczciwość: jasne ceny i jasne słowa.",
+      "9": "Nisza: mało rzeczy, wybranych do perfekcji.",
+      "10": "Zwinność: zmienia się razem z porami roku.",
+      "11": "Spokojna siła, która nie musi krzyczeć w reklamie.",
+      "12": "Inne spojrzenie: robi odwrotnie niż wszyscy i działa.",
+      "13": "Odnowa: daje drugie życie rzeczom i ludziom.",
+      "14": "Umiar: łączy style, które zwykle się kłócą.",
+      "15": "Pożądanie: kupuje się, zanim się pomyśli.",
+      "16": "Przełom: burzy stare schematy branży.",
+      "17": "Inspiracja: ludzie chcą być częścią jej historii.",
+      "18": "Atmosfera: sprzedaje świat, nie tylko rzecz.",
+      "19": "Widoczność: scena, zdjęcia i radość.",
+      "20": "Powołanie: przywraca do życia to, co zapomniane.",
+      "21": "Horyzont: dobrze czuje się także za granicą.",
+      "22": "Wolność: nikt nie wie, co zrobi jutro, i to przyciąga."
     }
   }
 }

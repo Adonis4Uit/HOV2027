@@ -1,3 +1,4 @@
+import { SkyDice } from "@/components/oracle/SkyDice";
 import { Moon3D } from "@/components/sky/Moon3D";
 import { VenusAtlas } from "@/components/sky/VenusAtlas";
 import { LabStrip } from "@/components/lab/LabStrip";
@@ -83,7 +84,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
   const f = settings.features;
   const chapters = ([
     ["sky", true], ["horoscope", settings.lab.horoscope], ["hour", settings.plus.tools.hour], ["clock", f.astralClock !== false], ["seasons", settings.plus.tools.seasons],
-    ["moon", true], ["retro", true], ["venus-star", f.venusStar !== false], ["atlas", f.venusAtlas !== false], ["eclipses", true], ["quiz", true], ["tools", TOOLS.some((x) => settings.sections[x.key])],
+    ["moon", true], ["retro", true], ["venus-star", f.venusStar !== false], ["atlas", f.venusAtlas !== false], ["eclipses", true], ["dice", f.skyDice !== false], ["quiz", true], ["tools", TOOLS.some((x) => settings.sections[x.key])],
   ] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   const sky = skyNow();
   const now = new Date();
@@ -320,6 +321,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       </section>
 
       {/* ——— Element quiz ——— */}
+      {f.skyDice !== false && <section id="dice" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><SkyDice /></section>}
       <section id="quiz" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
         <ElementQuiz cover={ui["decor.elements"]} />
       </section>

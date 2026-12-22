@@ -1,3 +1,4 @@
+import { Hourglass } from "@/components/extras/Hourglass";
 import { NextPages } from "@/components/ui/NextPages";
 import { notFound } from "next/navigation";
 import { ShopClosed } from "@/components/shop/ShopClosed";
@@ -61,9 +62,11 @@ export default async function DropsPage({ params }: { params: Promise<{ locale: 
                 <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted">{td("lead", { sign: signsIn[d.sign] })}</p>
                 <div className="mt-10 border-t border-hairline pt-6">
                   <p className="text-[11px] tracking-[0.28em] text-muted uppercase">{t("opens")} · {fmt.format(new Date(d.date))}</p>
-                  <p className="mt-3 text-3xl md:text-4xl">
-                    <Countdown to={d.date} units={{ d: "d", h: "h", m: "m", s: "s" }} />
-                  </p>
+                  <div className="mt-3 flex items-center gap-5">
+                    {/* Venus stays about four weeks in a sign: the glass empties in that time. */}
+                    {i === 0 && <Hourglass from={new Date(d.date).getTime() - 28 * 864e5} to={d.date} className="-ml-3 h-44 w-28 shrink-0" />}
+                    <p className="text-3xl md:text-4xl"><Countdown to={d.date} units={{ d: "d", h: "h", m: "m", s: "s" }} /></p>
+                  </div>
                   <div className="mt-8 flex flex-wrap items-center gap-3">
                     <Button href={`/venus/${d.sign}`} variant="outline">
                       {signs[d.sign]} · {t("notify")}

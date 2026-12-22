@@ -2,6 +2,9 @@ import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppRelated } from "@/components/hovapp/AppExplore";
 import { AroundNumbers } from "@/components/numerology/AroundNumbers";
+import { SkyDice } from "@/components/oracle/SkyDice";
+import { KindMatrix } from "@/components/matrix/KindMatrix";
+import { GoodDates } from "@/components/numerology/GoodDates";
 import { LifePeaks } from "@/components/numerology/LifePeaks";
 import { TwoCards } from "@/components/tarot/TwoCards";
 import { ThemeSpreads } from "@/components/tarot/ThemeSpreads";
@@ -27,7 +30,8 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
   const [pro, angel] = await Promise.all([sectionOn("matrixPro"), sectionOn("angelHours")]);
   const minor = settings.features.appMinor !== false && settings.sections.tarot;
   const themes = settings.features.themeSpreads !== false && settings.sections.tarot, two = settings.features.twoCards !== false && settings.sections.tarot, around = settings.features.aroundNumbers !== false && settings.sections.numerology, peaks = settings.features.lifePeaks !== false && settings.sections.numerology;
-  const parts = ["tarot", ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), ...(minor ? ["minor"] : []), "yesno", "matrix", ...(pro ? ["pro"] : []), "numbers", ...(peaks ? ["peaks"] : []), ...(around ? ["around"] : []), ...(angel ? ["angel"] : [])] as ("tarot" | "themes" | "two" | "peaks" | "around" | "minor" | "yesno" | "matrix" | "pro" | "numbers" | "angel")[];
+  const dice = settings.features.skyDice !== false, dates = settings.features.goodDates !== false && settings.sections.numerology, kind = settings.features.kindMatrix !== false && settings.sections.matrix;
+  const parts = ["tarot", ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), ...(minor ? ["minor"] : []), "yesno", ...(dice ? ["dice"] : []), "matrix", ...(pro ? ["pro"] : []), ...(kind ? ["kind"] : []), "numbers", ...(peaks ? ["peaks"] : []), ...(dates ? ["dates"] : []), ...(around ? ["around"] : []), ...(angel ? ["angel"] : [])] as ("tarot" | "themes" | "dice" | "dates" | "kind" | "two" | "peaks" | "around" | "minor" | "yesno" | "matrix" | "pro" | "numbers" | "angel")[];
   return (
     <div className="space-y-12 [&>section+section]:relative [&>section+section]:border-t [&>section+section]:border-white/10 [&>section+section]:pt-12 [&>section+section]:before:absolute [&>section+section]:before:-top-[5px] [&>section+section]:before:left-1/2 [&>section+section]:before:h-2.5 [&>section+section]:before:w-2.5 [&>section+section]:before:-translate-x-1/2 [&>section+section]:before:rotate-45 [&>section+section]:before:border [&>section+section]:before:border-[color:var(--app-gold)]/60 [&>section+section]:before:bg-[color:var(--app-bg)] [&>section+section]:before:content-['']">
       <header className="text-center">
@@ -45,16 +49,19 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
       {two && <section id="two" className="scroll-mt-32"><TwoCards /></section>}
       {minor && <section id="minor" className="scroll-mt-32"><AppMinor cards={await minorSheets(pickLang(locale))} lang={pickLang(locale)} /></section>}
       <section id="yesno" className="scroll-mt-32"><YesNo cover={ui["decor.pendulum"]} /></section>
+      {dice && <section id="dice" className="scroll-mt-32"><SkyDice /></section>}
       <section id="matrix" className="scroll-mt-32">
         <h2 className="mb-4 font-display text-3xl">{t("nav.matrix")}</h2>
         <AppMatrixChapters cost={settings.appPlans.costs.matrix} />
       </section>
       {pro && <section id="pro" className="scroll-mt-32"><MatrixPro reportHref="/hovapp/oracle#matrix" /></section>}
+      {kind && <section id="kind" className="scroll-mt-32"><KindMatrix /></section>}
       <section id="numbers" className="scroll-mt-32">
         <h2 className="mb-4 font-display text-3xl">{t("nav.numbers")}</h2>
         <Suspense><NumerologyExperience signNames={signs} /></Suspense>
       </section>
       {peaks && <section id="peaks" className="scroll-mt-32"><LifePeaks /></section>}
+      {dates && <section id="dates" className="scroll-mt-32"><GoodDates /></section>}
       {around && <section id="around" className="scroll-mt-32"><AroundNumbers /></section>}
       {angel && <section id="angel" className="scroll-mt-32"><AngelHours /></section>}
       <AppRelated cats={["oracle"]} here="/hovapp/oracle" />

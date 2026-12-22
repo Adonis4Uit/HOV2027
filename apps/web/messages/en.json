@@ -3645,7 +3645,10 @@
         "themes": "Spreads by theme",
         "around": "Home and phone",
         "peaks": "Life peaks",
-        "two": "Two cards"
+        "two": "Two cards",
+        "dice": "The dice",
+        "dates": "Good dates",
+        "kind": "Child and brand"
       }
     },
     "scanner": {
@@ -10138,7 +10141,8 @@
       "stars": "Constellation",
       "seasons": "Seasons",
       "retro": "Retrogrades",
-      "game": "Game"
+      "game": "Game",
+      "glass": "Kaleidoscope"
     },
     "elements": "The elements of your chart",
     "noBirth": "Add your birth date in «Me» and you will see your elements and your planets in the rooms.",
@@ -10188,7 +10192,10 @@
     "themes": "Spreads by theme",
     "around": "Home and phone",
     "peaks": "Life peaks",
-    "two": "Two cards"
+    "two": "Two cards",
+    "dice": "The dice",
+    "dates": "Good dates",
+    "kind": "Child and brand"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -10790,6 +10797,198 @@
       "20": "Answer, and give it a second life.",
       "21": "Celebrate before you move on.",
       "22": "Take the step without knowing it all."
+    }
+  },
+  "SkyDice": {
+    "kicker": "Three dice, one sentence",
+    "title": "The dice of the sky",
+    "lead": "Think of a question and throw. The first die says what, the second how, the third where in your life.",
+    "alt": "Three golden dice: planet, sign and house",
+    "ask": "The question stays in your mind: we save nothing.",
+    "rolling": "The dice are rolling…",
+    "go": "Throw the dice",
+    "again": "Throw again",
+    "wear": "The colours of this answer",
+    "note": "For play and inspiration.",
+    "p": {
+      "0": "Your light",
+      "1": "The need for a home",
+      "2": "A conversation",
+      "3": "Love",
+      "4": "Your drive",
+      "5": "A stroke of luck",
+      "6": "A responsibility",
+      "7": "A surprise",
+      "8": "A dream",
+      "9": "A deep change",
+      "10": "A new road",
+      "11": "An old habit"
+    },
+    "s": {
+      "0": "wants to set off at once",
+      "1": "asks for calm and for beauty one can touch",
+      "2": "needs words and lightness",
+      "3": "looks for shelter",
+      "4": "claims the stage",
+      "5": "asks for order and care for details",
+      "6": "looks for balance and grace",
+      "7": "goes all the way",
+      "8": "looks far ahead",
+      "9": "builds with patience",
+      "10": "does it its own way",
+      "11": "lets intuition lead"
+    },
+    "h": {
+      "0": "in the way you show yourself",
+      "1": "in money and in what you own",
+      "2": "in words and short trips",
+      "3": "at home and in the family",
+      "4": "in play, flirting and creativity",
+      "5": "in everyday work and in caring for yourself",
+      "6": "in your couple and in agreements",
+      "7": "in what you share and what you leave behind",
+      "8": "in studies and long journeys",
+      "9": "in your career and in how the world sees you",
+      "10": "among friends and in your projects",
+      "11": "in silence and in dreams"
+    }
+  },
+  "Kaleidoscope": {
+    "kicker": "Glass and mirrors",
+    "title": "The kaleidoscope: {sign}",
+    "lead": "The colours of this Venus turn between the mirrors. Move your finger and, when you find your picture, keep it as a wallpaper.",
+    "alt": "A kaleidoscope in the colours of {sign}",
+    "mirrors": "Mirrors",
+    "save": "Save as a wallpaper"
+  },
+  "GoodDates": {
+    "kicker": "Choosing the day",
+    "title": "The good dates",
+    "lead": "Say what you have to do: we look for the days with the right number in the next two months. With your birth date your personal day counts too.",
+    "birth": "Birth date (if you like)",
+    "day": "A number {n} day:",
+    "mine": "For you it is a {n} day.",
+    "fit": "Match: {n} out of 5",
+    "note": "For play: take the important decisions on facts.",
+    "aim": {
+      "sign": "Sign a paper",
+      "trip": "Travel",
+      "love": "Marry, love",
+      "begin": "Begin something",
+      "home": "Move house",
+      "show": "Show yourself"
+    },
+    "n": {
+      "1": "a new beginning.",
+      "2": "two, patience, agreement.",
+      "3": "joy, words, people.",
+      "4": "solid ground.",
+      "5": "movement and freedom.",
+      "6": "Venus: love, home, beauty.",
+      "7": "quiet and thought.",
+      "8": "strength and business.",
+      "9": "closings and generosity."
+    }
+  },
+  "PricePerWear": {
+    "title": "What it costs every time you wear it",
+    "times": "{n, plural, one {Once a month} other {# times a month}}",
+    "years": "{n, plural, one {For one year} other {For # years}}",
+    "result": "That is {uses} times: {price} each."
+  },
+  "KindMatrix": {
+    "kicker": "Not only for grown-ups",
+    "title": "The matrix of a child, or of a brand",
+    "note": "For play and inspiration. The date stays in the browser.",
+    "child": {
+      "tab": "A child",
+      "lead": "Three cards to get to know a child, not to label them: how they come into the world, the gift they bring and what they need from you.",
+      "date": "The child's birth date",
+      "one": "How they come into the world",
+      "two": "The gift they bring",
+      "three": "What they need from you",
+      "empty": "Type the date and the three cards appear."
+    },
+    "brand": {
+      "tab": "A brand or business",
+      "lead": "A business has a birthday too: the opening, the registration or the first sale. Three cards tell its voice, its strength and its promise.",
+      "date": "The day the brand was born",
+      "one": "Its voice",
+      "two": "Its strength",
+      "three": "Its promise",
+      "empty": "Type the opening date and the three cards appear."
+    },
+    "gift": {
+      "1": "Starts things alone, out of nothing.",
+      "2": "Notices what others do not say.",
+      "3": "Cares, hugs, makes things grow.",
+      "4": "Likes rules and defends the weaker.",
+      "5": "Asks «why?» and remembers every story.",
+      "6": "Loves wholeheartedly and makes peace.",
+      "7": "Cannot sit still: must go, run, win.",
+      "8": "Has a great sense of what is fair.",
+      "9": "Is at ease in a world of their own.",
+      "10": "Takes changes better than grown-ups.",
+      "11": "Has much strength and great tenderness for animals.",
+      "12": "Sees things from a side nobody else does.",
+      "13": "Quickly outgrows clothes, toys and fears.",
+      "14": "Calms a room just by being there.",
+      "15": "Is magnetic and knows what they want.",
+      "16": "Takes everything apart to see how it works.",
+      "17": "Brings hope: believes it will be fine.",
+      "18": "Has a huge imagination and vivid dreams.",
+      "19": "Lights up the house with laughter.",
+      "20": "Feels close to grandparents and old stories.",
+      "21": "Wants to know the whole world and everyone in it.",
+      "22": "Is free, cheerful and always curious."
+    },
+    "need": {
+      "1": "Tools and trust: let them try.",
+      "2": "Quiet, and someone who listens without hurry.",
+      "3": "Nature, hugs and time without plans.",
+      "4": "Clear rules, the same every day.",
+      "5": "Answers and family rituals.",
+      "6": "To choose for themselves, even just the socks.",
+      "7": "Movement, sport and a goal to reach.",
+      "8": "Fairness: promises that are kept.",
+      "9": "A corner of their own and the right to be alone.",
+      "10": "The certainty that, whatever changes, you stay.",
+      "11": "Gentleness: shouting meets a wall.",
+      "12": "Time: do not rush, they get there their way.",
+      "13": "Help with goodbyes, even small ones.",
+      "14": "Balance: sleep, calm meals, soft light.",
+      "15": "Limits said with love.",
+      "16": "Calm when something breaks.",
+      "17": "Someone who believes in their dreams.",
+      "18": "A light at night and tender words about fears.",
+      "19": "An audience: watch and clap.",
+      "20": "To know where they come from: photos, stories.",
+      "21": "Journeys, even just across town.",
+      "22": "Freedom, with a hand close by just in case."
+    },
+    "brand2": {
+      "1": "Does, does not promise: craft comes first.",
+      "2": "Speaks softly and draws those who can see.",
+      "3": "Generosity: a client feels like a guest.",
+      "4": "Solidity: one knows what to expect.",
+      "5": "Tradition, and knowledge that is shared.",
+      "6": "Relationships: it sells through warmth and trust.",
+      "7": "Pace: first on the market, always moving.",
+      "8": "Honesty: clear prices and clear words.",
+      "9": "A niche: few things, chosen to perfection.",
+      "10": "Agility: it changes with the seasons.",
+      "11": "A calm strength that need not shout in adverts.",
+      "12": "Another view: it does the opposite, and it works.",
+      "13": "Renewal: a second life for things and people.",
+      "14": "Measure: it blends styles that usually quarrel.",
+      "15": "Desire: people buy before they think.",
+      "16": "Rupture: it tears down old habits of the trade.",
+      "17": "Inspiration: people want to be part of its story.",
+      "18": "Atmosphere: it sells a world, not only a thing.",
+      "19": "Visibility: stage, pictures and joy.",
+      "20": "A calling: it brings back what was forgotten.",
+      "21": "Horizon: at home abroad as well.",
+      "22": "Freedom: nobody knows what it does next, and that attracts."
     }
   }
 }

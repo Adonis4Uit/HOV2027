@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { normalizeReplies } from "@/lib/reply-templates";
 import { ReplyBox } from "@/components/admin/ReplyBox";
+import { Reminders } from "@/components/admin/Reminders";
+import { MORE_TEXT } from "@/lib/admin-more-text";
 import { CustomerNotes } from "@/components/admin/CustomerNotes";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { UserFlags } from "@/components/admin/UserFlags";
@@ -122,6 +124,7 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
         <div className="space-y-4">
           <UserFlags id={id} disabled={id === user?.id} initial={{ blocked: !!p.blocked, reason: p.blocked_reason ?? "", newsletter: !!p.newsletter }} labels={{ title: t.acc, paused: t.paused, active: t.active, pause: t.pause, restore: t.restore, reason: t.reason, newsletter: t.nlSwitch, saved: t.saved, help: t.help }} />
           <CustomerNotes userId={id} initial={{ notes: note?.notes ?? "", tags: note?.tags ?? [] }} labels={{ title: t.notes, save: t.save, saved: d.common.saved, error: d.common.error, placeholder: t.placeholder, tags: t.tags }} />
+          <Reminders customer={id} t={(MORE_TEXT[locale] ?? MORE_TEXT.en!).rem} />
           <Card title={t.astro}>
             <dl className="space-y-2 text-sm">
               <div className="flex justify-between gap-3"><dt className="text-black/50">Venus</dt><dd>{sign(p.venus_sign)}</dd></div>

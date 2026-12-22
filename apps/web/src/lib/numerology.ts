@@ -181,3 +181,17 @@ export function ageOn(date: string, now: Date): number {
   const [y, m, d] = date.split("-").map(Number) as [number, number, number];
   return now.getFullYear() - y - (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d) ? 1 : 0);
 }
+
+/** What each number is good for, when a date is chosen (sign a paper, travel, marry, begin, move house, show oneself). */
+export const DATE_AIMS = { sign: [4, 8, 1], trip: [5, 3, 9], love: [6, 2, 9], begin: [1, 3, 8], home: [4, 6, 2], show: [3, 1, 8] } as const;
+export type DateAim = keyof typeof DATE_AIMS;
+export type GoodDate = { date: Date; day: number; mine: number | null; score: number };
+/** The days that fit an aim in the next `span` days: the number of the day and, with a birth date, the personal day (which counts more). */
+export function goodDates(aim: DateAim, from: Date, birth?: string | null, span = 60): GoodDate[] {
+  const good = DATE_AIMS[aim] as readonly number[], w = (n: number, k: number) => { const i = good.indexOf(n); return i < 0 ? 0 : (3 - i) * k; };
+  return Array.from({ length: span }, (_, i) => {
+    const d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i + 1, 12);
+    const day = reduce(reduce(d.getDate(), false) + reduce(d.getMonth() + 1, false) + reduce(d.getFullYear(), false), false), mine = birth ? personalCycles(birth, d).day : null;
+    return { date: d, day, mine, score: w(day, 1) + (mine ? w(mine, 1.5) : 0) };
+  }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score || +a.date - +b.date);
+}

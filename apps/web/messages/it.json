@@ -3645,7 +3645,10 @@
         "themes": "Stese a tema",
         "around": "Casa e telefono",
         "peaks": "Le quattro vette",
-        "two": "Due carte"
+        "two": "Due carte",
+        "dice": "I dadi",
+        "dates": "Date buone",
+        "kind": "Bambini e marchi"
       }
     },
     "scanner": {
@@ -10138,7 +10141,8 @@
       "stars": "Costellazione",
       "seasons": "Stagioni",
       "retro": "Retrogradi",
-      "game": "Gioco"
+      "game": "Gioco",
+      "glass": "Caleidoscopio"
     },
     "elements": "Gli elementi del tuo tema",
     "noBirth": "Aggiungi la data di nascita in «Io» e vedrai i tuoi elementi e i tuoi pianeti nelle stanze.",
@@ -10188,7 +10192,10 @@
     "themes": "Stese a tema",
     "around": "Casa e telefono",
     "peaks": "Le vette",
-    "two": "Due carte"
+    "two": "Due carte",
+    "dice": "I dadi",
+    "dates": "Date buone",
+    "kind": "Bambini e marchi"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -10790,6 +10797,198 @@
       "20": "Rispondi, e dagli una seconda vita.",
       "21": "Festeggia prima di ripartire.",
       "22": "Fai il passo senza sapere tutto."
+    }
+  },
+  "SkyDice": {
+    "kicker": "Tre dadi, una frase",
+    "title": "I dadi del cielo",
+    "lead": "Pensa a una domanda e lancia. Il primo dado dice di che cosa si parla, il secondo come, il terzo dove nella tua vita.",
+    "alt": "Tre dadi d'oro: pianeta, segno e casa",
+    "ask": "La domanda resta nella tua testa: non salviamo niente.",
+    "rolling": "I dadi stanno rotolando…",
+    "go": "Lancia i dadi",
+    "again": "Lancia di nuovo",
+    "wear": "I colori di questa risposta",
+    "note": "Per gioco e ispirazione.",
+    "p": {
+      "0": "La tua luce",
+      "1": "Il bisogno di casa",
+      "2": "Una conversazione",
+      "3": "L'amore",
+      "4": "La tua energia",
+      "5": "Un colpo di fortuna",
+      "6": "Una responsabilità",
+      "7": "Una sorpresa",
+      "8": "Un sogno",
+      "9": "Un cambiamento profondo",
+      "10": "Una strada nuova",
+      "11": "Un'abitudine antica"
+    },
+    "s": {
+      "0": "vuole partire subito",
+      "1": "chiede calma e bellezza da toccare",
+      "2": "ha bisogno di parole e leggerezza",
+      "3": "cerca protezione",
+      "4": "vuole la scena",
+      "5": "chiede ordine e cura dei dettagli",
+      "6": "cerca equilibrio e grazia",
+      "7": "va fino in fondo",
+      "8": "guarda lontano",
+      "9": "costruisce con pazienza",
+      "10": "fa a modo suo",
+      "11": "si lascia guidare dall'intuito"
+    },
+    "h": {
+      "0": "nel modo in cui ti presenti",
+      "1": "nel denaro e in quello che possiedi",
+      "2": "nelle parole e nei piccoli viaggi",
+      "3": "a casa e in famiglia",
+      "4": "nel gioco, nel corteggiamento e nella creatività",
+      "5": "nel lavoro di ogni giorno e nella cura di te",
+      "6": "nella coppia e negli accordi",
+      "7": "in quello che condividi e in quello che lasci",
+      "8": "negli studi e nei viaggi lunghi",
+      "9": "nella carriera e in come ti vede il mondo",
+      "10": "fra gli amici e nei progetti",
+      "11": "nel silenzio e nei sogni"
+    }
+  },
+  "Kaleidoscope": {
+    "kicker": "Vetro e specchi",
+    "title": "Il caleidoscopio: {sign}",
+    "lead": "I colori di questa Venere girano fra gli specchi. Muovi il dito e, quando trovi la tua immagine, salvala come sfondo del telefono.",
+    "alt": "Un caleidoscopio con i colori di {sign}",
+    "mirrors": "Specchi",
+    "save": "Salva come sfondo"
+  },
+  "GoodDates": {
+    "kicker": "Scegliere il giorno",
+    "title": "Le date buone",
+    "lead": "Dimmi che cosa devi fare: cerchiamo i giorni con il numero giusto nei prossimi due mesi. Con la data di nascita conta anche il tuo giorno personale.",
+    "birth": "Data di nascita (se vuoi)",
+    "day": "Giorno numero {n}:",
+    "mine": "Per te è un giorno {n}.",
+    "fit": "Affinità: {n} su 5",
+    "note": "Per gioco: le decisioni importanti prendile sui fatti.",
+    "aim": {
+      "sign": "Firmare un contratto",
+      "trip": "Partire",
+      "love": "Sposarsi, amare",
+      "begin": "Iniziare qualcosa",
+      "home": "Casa e trasloco",
+      "show": "Farsi vedere"
+    },
+    "n": {
+      "1": "un nuovo inizio.",
+      "2": "due, pazienza, accordo.",
+      "3": "gioia, parole, gente.",
+      "4": "solidità e fondamenta.",
+      "5": "movimento e libertà.",
+      "6": "Venere: amore, casa, bellezza.",
+      "7": "silenzio e riflessione.",
+      "8": "forza e affari.",
+      "9": "chiusure e generosità."
+    }
+  },
+  "PricePerWear": {
+    "title": "Quanto costa ogni volta che lo indossi",
+    "times": "{n, plural, one {Una volta al mese} other {# volte al mese}}",
+    "years": "{n, plural, one {Per un anno} other {Per # anni}}",
+    "result": "Sono {uses} volte: {price} ognuna."
+  },
+  "KindMatrix": {
+    "kicker": "Non solo per i grandi",
+    "title": "La matrice di un bambino, o di un marchio",
+    "note": "Per gioco e ispirazione. La data resta nel browser.",
+    "child": {
+      "tab": "Un bambino",
+      "lead": "Tre carte per conoscere un bambino, non per etichettarlo: come arriva nel mondo, il dono che porta e di che cosa ha bisogno da te.",
+      "date": "Data di nascita del bambino",
+      "one": "Come arriva nel mondo",
+      "two": "Il dono che porta",
+      "three": "Di che cosa ha bisogno da te",
+      "empty": "Scrivi la data e compaiono le tre carte."
+    },
+    "brand": {
+      "tab": "Un marchio o un'attività",
+      "lead": "Anche un'attività ha il suo compleanno: l'apertura, la registrazione o la prima vendita. Tre carte raccontano la sua voce, la sua forza e la sua promessa.",
+      "date": "Il giorno in cui è nato il marchio",
+      "one": "La voce",
+      "two": "La forza",
+      "three": "La promessa",
+      "empty": "Scrivi la data di apertura e compaiono le tre carte."
+    },
+    "gift": {
+      "1": "Sa cominciare da solo, con niente.",
+      "2": "Si accorge di quello che gli altri non dicono.",
+      "3": "Cura, abbraccia, fa crescere le cose.",
+      "4": "Ama le regole e difende i più deboli.",
+      "5": "Chiede «perché?» e ricorda ogni storia.",
+      "6": "Ama con tutto il cuore e mette pace.",
+      "7": "Non sta fermo: deve andare, correre, vincere.",
+      "8": "Ha un grande senso di ciò che è giusto.",
+      "9": "Sta bene nel suo mondo.",
+      "10": "Prende i cambiamenti meglio dei grandi.",
+      "11": "Ha tanta forza e grande tenerezza per gli animali.",
+      "12": "Guarda le cose da un lato che nessuno vede.",
+      "13": "Cresce in fretta: vestiti, giochi, paure.",
+      "14": "Calma una stanza solo entrandoci.",
+      "15": "Ha magnetismo e sa quello che vuole.",
+      "16": "Smonta tutto per vedere come funziona.",
+      "17": "Porta speranza: crede che andrà bene.",
+      "18": "Ha una fantasia enorme e sogni vivissimi.",
+      "19": "Illumina la casa ridendo.",
+      "20": "Sente un legame con i nonni e le storie antiche.",
+      "21": "Vuole conoscere tutto il mondo e chi ci abita.",
+      "22": "È libero, allegro e sempre curioso."
+    },
+    "need": {
+      "1": "Strumenti e fiducia: lascialo provare.",
+      "2": "Silenzio, e qualcuno che ascolta senza fretta.",
+      "3": "Natura, abbracci e tempo senza programmi.",
+      "4": "Regole chiare, uguali ogni giorno.",
+      "5": "Risposte e riti di famiglia.",
+      "6": "Di scegliere, anche solo il colore dei calzini.",
+      "7": "Movimento, sport e una meta da raggiungere.",
+      "8": "Giustizia: promesse che si mantengono.",
+      "9": "Un angolo suo e il diritto di stare solo.",
+      "10": "La certezza che, se tutto cambia, tu resti.",
+      "11": "Dolcezza: se si grida, alza un muro.",
+      "12": "Tempo: non mettergli fretta, arriva a modo suo.",
+      "13": "Aiuto negli addii, anche piccoli.",
+      "14": "Equilibrio: sonno, pasti tranquilli, luce morbida.",
+      "15": "Limiti detti con amore.",
+      "16": "Calma quando qualcosa si rompe.",
+      "17": "Qualcuno che crede nei suoi sogni.",
+      "18": "Una luce la notte e parole tenere sulle paure.",
+      "19": "Un pubblico: guardalo e applaudi.",
+      "20": "Sapere da dove viene: foto, racconti.",
+      "21": "Viaggi, anche solo dall'altra parte della città.",
+      "22": "Libertà, con una mano vicina per ogni caso."
+    },
+    "brand2": {
+      "1": "Fa, non promette: il mestiere prima di tutto.",
+      "2": "Parla piano e attira chi sa guardare.",
+      "3": "Generosità: chi compra si sente ospite.",
+      "4": "Solidità: si sa che cosa aspettarsi.",
+      "5": "Tradizione, e un sapere che si condivide.",
+      "6": "Relazioni: si vende con simpatia e fiducia.",
+      "7": "Ritmo: prima sul mercato, sempre in moto.",
+      "8": "Onestà: prezzi chiari e parole chiare.",
+      "9": "Nicchia: poche cose, scelte alla perfezione.",
+      "10": "Agilità: cambia con le stagioni.",
+      "11": "Una forza calma, che non grida in pubblicità.",
+      "12": "Uno sguardo diverso: fa il contrario di tutti, e funziona.",
+      "13": "Rinnovamento: una seconda vita a cose e persone.",
+      "14": "Misura: unisce stili che di solito litigano.",
+      "15": "Desiderio: si compra prima di pensarci.",
+      "16": "Rottura: abbatte i vecchi schemi del settore.",
+      "17": "Ispirazione: la gente vuole far parte della sua storia.",
+      "18": "Atmosfera: vende un mondo, non solo una cosa.",
+      "19": "Visibilità: palco, foto e gioia.",
+      "20": "Vocazione: riporta in vita ciò che era dimenticato.",
+      "21": "Orizzonte: sta bene anche all'estero.",
+      "22": "Libertà: nessuno sa che farà domani, e questo attira."
     }
   }
 }

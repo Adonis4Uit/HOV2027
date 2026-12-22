@@ -3,6 +3,7 @@ import { NumInput } from "@/components/ui/NumInput";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { Hourglass } from "@/components/extras/Hourglass";
 import { Countdown } from "@/components/home/Countdown";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
@@ -53,6 +54,7 @@ export function AuctionRoom({ id }: { id: string }) {
 
   return (
     <div className="rounded-3xl border border-hairline p-6 md:p-8">
+      {!ended && !notYet && <Hourglass from={s.starts} to={s.ends} className="mx-auto mb-4 h-52 w-36" />}
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="text-[11px] tracking-[0.24em] text-muted uppercase">{s.top == null ? t("startPrice") : t("topBid")}</p>

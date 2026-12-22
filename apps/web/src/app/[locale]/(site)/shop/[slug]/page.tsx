@@ -1,3 +1,4 @@
+import { PricePerWear } from "@/components/shop/PricePerWear";
 import { FabricPicker } from "@/components/shop/FabricStage";
 import { fabricOf } from "@/lib/fabrics";
 import type { Metadata } from "next";
@@ -253,6 +254,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             {siteSettings.features.fabric3d !== false && cloth && <FabricPicker fold className="mt-6" list={[cloth]} names={{ [cloth]: tcare(`f.${cloth}.name`) }} labels={{ hint: tf("hint"), touch: tf("touch"), close: tf("close") }} />}
             <TrackView item={{ slug: p.slug, title: p.title, image: typeof image === "string" ? image : (image?.src ?? null), price: pln.format(p.price) }} />
 
+            {siteSettings.features.pricePerWear !== false && !p.sold && <div className="mt-8 border-b border-hairline"><PricePerWear price={locale === "pl" ? p.price : p.priceEur} currency={locale === "pl" ? "PLN" : "EUR"} /></div>}
             <dl className="mt-10 border-t border-hairline">
               {details.map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[8rem_1fr] gap-4 border-b border-hairline py-3 text-sm">
