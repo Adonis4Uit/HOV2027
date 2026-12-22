@@ -15,7 +15,7 @@ export async function OracleTrio() {
       <SectionHead kicker={t("kicker")} title={t("title")} href="/readings" cta={t("cta")} />
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3" data-stagger>
         <Link href="/matrix" className="group relative flex min-h-[460px] flex-col overflow-hidden bg-ink p-8 text-bg" data-cursor="view">
-          <svg viewBox="0 0 200 200" className="absolute top-8 right-1/2 h-56 w-56 translate-x-1/2 text-[#C6A15B] transition-transform duration-[2000ms] ease-[var(--hov-ease)] group-hover:rotate-45" aria-hidden>
+          <svg viewBox="0 0 200 200" className="absolute top-6 right-1/2 h-48 w-48 md:top-8 md:h-56 md:w-56 translate-x-1/2 text-[#C6A15B] transition-transform duration-[2000ms] ease-[var(--hov-ease)] group-hover:rotate-45" aria-hidden>
             <g fill="none" stroke="currentColor" strokeWidth="0.8">
               <path d="M100 20 180 100 100 180 20 100Z" />
               <path d="M43 43h114v114H43Z" />

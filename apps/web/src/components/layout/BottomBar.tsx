@@ -122,7 +122,7 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }
                 }}
-                data-tab-index={i} aria-current={active ? "page" : undefined} className={cn("relative flex h-full flex-col items-center justify-center gap-1 uppercase transition-[color,transform] duration-200 active:scale-90", small ? "text-[7.5px] tracking-[0.08em]" : "text-[9px] tracking-[0.16em]", active ? "text-ink" : "text-muted")}>
+                data-tab-index={i} aria-current={active ? "page" : undefined} className={cn("relative flex h-full flex-col items-center justify-center gap-1 uppercase transition-[color,transform] duration-200 active:scale-90", small ? "text-[8.5px] tracking-[0.02em]" : "text-[9px] tracking-[0.16em]", active ? "text-ink" : "text-muted")}>
                 <span className="relative">
                   {x.own?.icon || x.own?.iconUrl || ((bottomSet ?? "classic") === "classic" && x.key !== "extra") ? (
                     <NavIcon name={x.own?.icon || x.icon} url={x.own?.iconUrl} className={cn(small ? "h-5 w-5" : "h-[22px] w-[22px]", "transition-transform duration-500 ease-[cubic-bezier(.2,.9,.25,1.4)]", active && "-translate-y-0.5 scale-110 text-gold")} />
@@ -131,7 +131,7 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
                   )}
                   {!!x.badge && <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 animate-[hov-pop_.5s_ease-out] items-center justify-center rounded-full bg-plum px-1 font-mono text-[9px] text-white">{x.badge}</span>}
                 </span>
-                <span className="max-w-full truncate px-1">{x.label}</span>
+                <span className="max-w-full truncate px-0.5">{x.label}</span>
               </Link>
             </li>
           );

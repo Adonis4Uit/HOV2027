@@ -52,25 +52,25 @@ export function VenusIndex({
       }}
       onPointerLeave={() => setActive(null)}
     >
-      <ol className="grid border-t border-hairline md:grid-cols-2 md:gap-x-6">
+      <ol className="grid grid-cols-2 gap-x-4 border-t border-hairline md:gap-x-6">
         {items.map((it, i) => (
           <li key={it.sign} className="border-b border-hairline">
             <Link
               href={`/venus/${it.sign}`}
               onPointerEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
-              className={`group flex items-baseline gap-5 py-5 transition-[opacity,padding] duration-500 md:py-6 ${
+              className={`group flex min-h-16 items-center gap-3 py-3.5 transition-[opacity,padding] duration-500 md:items-baseline md:gap-5 md:py-6 ${
                 active !== null && active !== i ? "opacity-30" : "opacity-100"
               } hover:pl-3`}
             >
-              <span className="relative -my-2 block aspect-[3/4] w-12 shrink-0 self-center overflow-hidden md:hidden" style={{ background: TONE[it.element] }}>
-                {VENUS_PORTRAITS[it.sign] && <Image src={VENUS_PORTRAITS[it.sign]!} alt="" fill sizes="48px" className="object-cover" />}
+              <span className="relative -my-2 block aspect-[3/4] w-9 shrink-0 self-center overflow-hidden md:hidden" style={{ background: TONE[it.element] }}>
+                {VENUS_PORTRAITS[it.sign] && <Image src={VENUS_PORTRAITS[it.sign]!} alt="" fill sizes="36px" className="object-cover" />}
               </span>
               <span className="hidden w-10 font-mono text-[11px] text-muted md:block">{NUMERALS[i]}</span>
-              <span className="font-display text-[clamp(2.2rem,4.2vw,4rem)] leading-none tracking-[-0.02em] transition-[font-style] group-hover:italic">
+              <span className="min-w-0 font-display text-[clamp(1.25rem,5.4vw,1.6rem)] leading-none tracking-[-0.01em] sm:text-[clamp(2rem,4.2vw,4rem)] md:tracking-[-0.02em] transition-[font-style] group-hover:italic">
                 {it.name}
               </span>
-              <span className="ml-auto hidden text-[11px] tracking-[0.2em] text-muted uppercase sm:block">{it.dna}</span>
+              <span className="ml-auto hidden text-[11px] tracking-[0.2em] text-muted uppercase md:block">{it.dna}</span>
             </Link>
           </li>
         ))}

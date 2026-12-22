@@ -102,7 +102,7 @@ export function AppExploreBlock() {
                   <Icon name={c.icon} className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-display text-[1.02rem] leading-tight">{t(`cats.${c.key}.t`)}</span>
+                  <span className="line-clamp-2 font-display text-[1.02rem] leading-tight">{t(`cats.${c.key}.t`)}</span>
                   <span className="block font-mono text-[10px] text-[color:var(--app-ink)]/55">{n}</span>
                 </span>
               </span>

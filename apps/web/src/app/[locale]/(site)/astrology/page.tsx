@@ -177,9 +177,9 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
             </div>
           </div>
 
-          <ol className="mt-14 grid grid-cols-1 gap-px overflow-hidden border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+          <ol className="mt-14 grid grid-cols-2 gap-px overflow-hidden border border-hairline bg-hairline lg:grid-cols-4" data-stagger>
             {sky.planets.map((p, i) => (
-              <li key={p.body} className={`group relative bg-bg p-6 transition-colors hover:bg-surface ${i === 0 ? "sm:col-span-2" : ""}`} style={{ ["--i" as string]: i }}>
+              <li key={p.body} className={`group relative bg-bg p-4 transition-colors hover:bg-surface sm:p-6 ${i === 0 ? "col-span-2" : ""}`} style={{ ["--i" as string]: i }}>
                 <div className="flex items-start justify-between gap-4">
                   {ui[`planet.${p.body.toLowerCase()}`] ? (
                     <span className="relative h-16 w-16 transition-transform duration-700 group-hover:-translate-y-1 group-hover:rotate-6">
@@ -188,20 +188,20 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
                   ) : (
                     <span className={`font-display text-4xl leading-none ${p.body === "Venus" ? "text-gold" : ""}`}>{BODY_GLYPH[p.body]}{"︎"}</span>
                   )}
-                  <Link href={`/venus/${p.sign}`} aria-label={signs[p.sign]} className="flex h-12 w-12 items-center justify-center rounded-full border border-hairline transition-transform duration-700 group-hover:rotate-[30deg] group-hover:border-gold">
+                  <Link href={`/venus/${p.sign}`} aria-label={signs[p.sign]} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline transition-transform duration-700 group-hover:rotate-[30deg] sm:h-12 sm:w-12 group-hover:border-gold">
                     <SignGlyph sign={p.sign} large className="h-8 w-8 text-gold" />
                   </Link>
                 </div>
-                <p className="mt-6 text-[10px] tracking-[0.28em] text-muted uppercase">{t(`bodies.${p.body}`)}</p>
+                <p className="mt-4 text-[10px] tracking-[0.28em] text-muted uppercase sm:mt-6">{t(`bodies.${p.body}`)}</p>
                 <p className="mt-1 font-display text-2xl leading-tight">
                   {signs[p.sign]} <span className="font-mono text-sm text-muted">{p.degree}°{String(p.minutes).padStart(2, "0")}′</span>
                 </p>
                 {p.retro && <p className="mt-2 inline-block border border-plum/40 px-2 py-0.5 font-mono text-[10px] tracking-[0.16em] text-plum uppercase dark:border-gold/40 dark:text-gold">℞ {t("retro")}</p>}
-                <p className="mt-4 text-sm leading-relaxed text-muted">{t(`rules.${p.body}`)}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted sm:mt-4">{t(`rules.${p.body}`)}</p>
                 <Link href={`/astrology/planets/${p.body.toLowerCase()}`} className="mt-4 inline-flex min-h-9 items-center gap-1 text-[10px] tracking-[0.22em] uppercase underline-offset-4 hover:text-gold hover:underline">{tpl("open")} →</Link>
               </li>
             ))}
-            <li className="flex flex-col bg-[#0C0B0D] p-6 text-[#EDE6DA] sm:col-span-full">
+            <li className="flex flex-col bg-[#0C0B0D] p-6 text-[#EDE6DA] col-span-full">
               <div className="grid flex-1 items-center gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <Orbits className="opacity-90" aspect="aspect-square" interactive names={bodyNames} labels={{ open: t("sky3d.open"), close: t("sky3d.close"), hint: t("sky3d.hint"), speed: t("sky3d.speed") }} />
                 {/* Under / beside the 3D sky: what the sky is doing now, so the tile is never an empty black box. */}
