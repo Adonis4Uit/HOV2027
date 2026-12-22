@@ -6593,7 +6593,10 @@
           "t": "Arkana mniejsze",
           "s": "56 kart codzienności"
         },
-        "suitcase": "Walizka"
+        "suitcase": {
+          "t": "Walizka",
+          "s": "Co spakować na wyjazd"
+        }
       }
     },
     "rituals": {

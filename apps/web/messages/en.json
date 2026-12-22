@@ -6593,7 +6593,10 @@
           "t": "Minor arcana",
           "s": "The 56 cards of every day"
         },
-        "suitcase": "The suitcase"
+        "suitcase": {
+          "t": "The suitcase",
+          "s": "What to pack for a trip"
+        }
       }
     },
     "rituals": {

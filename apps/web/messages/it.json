@@ -6593,7 +6593,10 @@
           "t": "Arcani minori",
           "s": "Le 56 carte di ogni giorno"
         },
-        "suitcase": "La valigia"
+        "suitcase": {
+          "t": "La valigia",
+          "s": "Cosa portare in viaggio"
+        }
       }
     },
     "rituals": {
