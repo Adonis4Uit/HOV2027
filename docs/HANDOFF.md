@@ -2735,3 +2735,9 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   messages AstralClock, HouseRooms; three items in whats-new. Next 3D: 20, 27, 29, 30, 43, 45–50.
 - 15:35 pack 2 ONLINE (89177ff), read on /it/astrology and /it/astrology/houses?sign=libra.
 - 14:45 (local time) owner: «Vai avanti e facciamo tutto» → 3D ideas 20, 27, 29, 30, 43, 45–50, then the dashboard pack (Today page, change log with undo, site health).
+- 14:55 3D pack 3 (ideas 20, 27, 29, 30, 43, 45–50), types OK: `components/extras/{GiftBox,BirthdayStars,NeonSign}.tsx` (/birthday, preview `/birthday?stars=1`; /auctions),
+  `components/venus/{IconGallery,MagicMirror}.tsx` (/astrology/icons, /venus/[sign]#mirror: camera on the device only, nothing stored), `components/astrology/{MirrorRoom,PlanetBoard}.tsx`
+  (/astrology/together result, /astrology/planets#game), `components/account/{MemoryBox,VenusPortal}.tsx` (/account/readings; welcome gate in the first hour of an account,
+  preview `/account?portal=1`), `components/ui/Aura.tsx` (AccountHeader, HOV APP › Me), `components/sky/SkyDome.tsx` (/astrology#sky, full screen, phone voice).
+  Switches: giftBox, birthdayStars, iconGallery, mirrorRoom, aura, magicMirror, memoryBox, planetBoard, skyDome, neonSign, venusPortal. Messages Scenes2, SkyDome. Eleven whats-new items.
+  The 50 3D ideas are now all done except the paused 11, 21, 28 (3 = ascendant done in session 38).
