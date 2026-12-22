@@ -94,7 +94,7 @@ export function PerfumeBottle({ sign, notes, label, className }: { sign: Sign; n
         drag: (dx, dy) => { moved += Math.abs(dx) + Math.abs(dy); ry += dx * 0.011; spin = dx * 0.011; idle = 2.5; },
         frame: (dt, t) => {
           // From the table to the lifted cap, with air all round.
-          const d = fitDistance(camera, 2.5, 3.45, 1.04); camera.position.set(0, 1.75, d); camera.lookAt(0, 1.42, 0);
+          const d = fitDistance(camera, 2.5, 3.72, 1.04); camera.position.set(0, 1.8, d); camera.lookAt(0, 1.5, 0);
           if (!reduce) u.t.value = t;
           idle = Math.max(0, idle - dt); spin *= 0.94;
           const sway = reduce || idle ? 0 : Math.sin(t * 0.5) * 0.4;
