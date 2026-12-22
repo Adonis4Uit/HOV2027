@@ -2783,7 +2783,7 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   - **Dashboard at 390 px**: all 43 pages and the tabs of HOV APP, Oracle and AI opened with real data in a local preview: nothing goes out of the screen. Orders, Users, Pieces are cards on phones;
     switches with a search and closed groups; What's new 24 at a time; overview numbers two by two; report editor fields two by two.
 - 16:32 owner: «Vai, intanto vai avanti e poi dopo ti dico tutto quanto, vai.» → go on with the ideas of `docs/it/IDEE.md` that give most (each with its switch), he will comment later.
-  - Done (16:32–17:15): **spreads by theme** (`components/tarot/ThemeSpreads.tsx`, `useFullDeck.ts`, messages `ThemeSpreads`, switch `themeSpreads`; /tarot#themes and the app's Oracle) ·
+  - Done and ONLINE (16:32–16:45, f13c18b, checked on the live site at 390 px; the dashboard parts only in the local preview): **spreads by theme** (`components/tarot/ThemeSpreads.tsx`, `useFullDeck.ts`, messages `ThemeSpreads`, switch `themeSpreads`; /tarot#themes and the app's Oracle) ·
     **numbers around you** (`components/numerology/AroundNumbers.tsx`, messages `AroundNumbers`, switch `aroundNumbers`; /numerology#around and the app) · **index of long reports** (`ReportToc` in `ReportView.tsx`, from 4 parts up) ·
     **ready answers** (`components/admin/ReplyBox.tsx`, `lib/reply-templates.ts`, setting `reply_templates`; order page and user page; nothing is sent, copy or mailto) ·
     **accounting file** (`components/admin/AccountingCsv.tsx`, Admin › Orders; orders, readings, reports and app payments of a month or a year, PLN column, no tests; orders and readings by order date, reports and app by payment date).
