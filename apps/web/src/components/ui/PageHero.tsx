@@ -53,13 +53,13 @@ export async function PageHero({
         <div className={cn("absolute inset-0", center ? "bg-[radial-gradient(ellipse_at_center,rgba(12,11,13,.55),transparent_70%)]" : "bg-gradient-to-r from-[#0C0B0D]/85 via-[#0C0B0D]/35 to-transparent")} />
       </div>
       {back && <HeroBack />}
-      <div className={cn("mx-auto grid min-h-[min(66svh,720px)] max-w-[1440px] items-end gap-10 px-6 pb-14 md:pb-20", back ? "pt-10 md:pt-16" : "pt-20 md:pt-28", aside ? "lg:grid-cols-[1fr_auto]" : "", center && "justify-items-center text-center")}>
+      <div className={cn("mx-auto grid min-h-[min(66svh,720px)] max-w-[1440px] items-end gap-10 hov-x pb-14 md:pb-20", back ? "pt-10 md:pt-16" : "pt-20 md:pt-28", aside ? "lg:grid-cols-[1fr_auto]" : "", center && "justify-items-center text-center")}>
         <div className={cn(center ? "max-w-[1000px]" : "max-w-[880px]", tilt && "hov-px-near")}>
           <p className="hov-rise flex items-center gap-3 text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase" style={center ? { justifyContent: "center" } : undefined}>
             <span aria-hidden className="h-px w-8 bg-[#C9A46A]/70" />
             {kicker}
           </p>
-          <h1 className="mt-6 font-display text-[clamp(3rem,8vw,7.5rem)] leading-[0.88] tracking-[-0.03em] [text-shadow:0_2px_30px_rgba(0,0,0,.35)]">
+          <h1 className="mt-6 font-display hov-h1-cover [text-shadow:0_2px_30px_rgba(0,0,0,.35)]">
             <span className="hov-mask"><span>{title1}</span></span>{" "}
             {title2 && <span className="hov-mask [--d:160ms]"><em className="font-normal text-[#C9A46A]">{title2}</em></span>}
           </h1>

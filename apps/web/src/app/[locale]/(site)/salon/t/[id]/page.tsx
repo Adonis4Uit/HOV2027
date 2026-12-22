@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Actions } from "@/components/salon/Actions";
@@ -49,10 +50,11 @@ export default async function ThreadPage({ params }: { params: Promise<{ locale:
   const posts = (ps ?? []) as unknown as Post[];
   const oracleRoom = c?.slug === "oracle" || c?.slug === "venus-talk";
   return (
-    <div className="mx-auto grid max-w-[1200px] gap-12 px-6 pt-12 pb-24 md:pt-20 lg:grid-cols-[1fr_300px]">
+    <>
+    <div className="mx-auto grid max-w-[1200px] gap-12 hov-x pt-6 md:pt-8 lg:grid-cols-[1fr_300px]">
       <article>
         <BackLink href={c ? `/salon/${c.slug}` : "/salon"}>{c ? tx(c.name, locale) : t("back")}</BackLink>
-        <h1 className="mt-6 font-display text-[clamp(2.2rem,5vw,4rem)] leading-[0.95]">{th.title}</h1>
+        <h1 className="mt-6 font-display hov-h1">{th.title}</h1>
         <div className="mt-6 flex flex-wrap gap-2">
           {th.pinned && <span className="rounded-full bg-gold px-2 py-0.5 text-[9px] tracking-[0.14em] text-black uppercase">{t("pinned")}</span>}
           {th.locked && <span className="rounded-full border border-hairline px-2 py-0.5 text-[9px] tracking-[0.14em] uppercase">{t("locked")}</span>}
@@ -105,5 +107,7 @@ export default async function ThreadPage({ params }: { params: Promise<{ locale:
         <p className="text-[11px] leading-relaxed text-muted">{t("rules")}</p>
       </aside>
     </div>
+      <NextPages page="salon" />
+    </>
   );
 }

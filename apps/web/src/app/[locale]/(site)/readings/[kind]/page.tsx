@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import { eurOf } from "@/lib/money";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -54,7 +55,7 @@ export default async function ReadingDetail({ params }: { params: Promise<{ loca
       </PageHero>
 
       {/* What is inside */}
-      <section className="mx-auto max-w-[1440px] px-6">
+      <section className="mx-auto max-w-[1440px] hov-x">
         <div className="grid gap-12 lg:grid-cols-[1fr_380px]">
           <div>
             <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{d("inside")}</p>
@@ -85,13 +86,13 @@ export default async function ReadingDetail({ params }: { params: Promise<{ loca
       </section>
 
       {/* How it works */}
-      <section className="mx-auto max-w-[1440px] px-6 pt-24">
+      <section className="mx-auto max-w-[1440px] hov-x pt-24">
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{d("how")}</p>
         <Timeline active={0} />
       </section>
 
       {/* Order */}
-      <section className="mx-auto grid max-w-[1440px] gap-12 px-6 pt-24 lg:grid-cols-[1fr_440px]">
+      <section className="mx-auto grid max-w-[1440px] gap-12 hov-x pt-24 lg:grid-cols-[1fr_440px]">
         <div>
           <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[0.95]" data-reveal="mask">{d("faqTitle")}</h2>
           <div className="mt-8 divide-y divide-hairline border-y border-hairline">
@@ -115,7 +116,7 @@ export default async function ReadingDetail({ params }: { params: Promise<{ loca
       </section>
 
       {/* The others */}
-      <section className="mx-auto max-w-[1440px] px-6 pt-24 pb-4 md:pb-10">
+      <section className="mx-auto max-w-[1440px] hov-x pt-24 pb-4 md:pb-10">
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{d("others")}</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-3" data-stagger>
           {READING_KINDS.filter((k) => k !== kind).map((k, i) => (
@@ -131,6 +132,7 @@ export default async function ReadingDetail({ params }: { params: Promise<{ loca
           ))}
         </div>
       </section>
+      <NextPages page="readings" />
     </>
   );
 }

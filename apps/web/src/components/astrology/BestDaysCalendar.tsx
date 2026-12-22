@@ -14,7 +14,7 @@ export function BestDaysCalendar({ days, first, acts, labels, signs, today }: { 
   return (
     <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
       <div>
-        <div className="hov-noscrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
+        <div className="hov-noscrollbar hov-bleed hov-x flex gap-1.5 overflow-x-auto pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
           <button type="button" onClick={() => setAct(null)} className={cn("h-10 shrink-0 rounded-full border px-4 text-[12px]", !act ? "border-ink bg-ink text-bg" : "border-hairline")}>{labels.all}</button>
           {acts.map((a) => <button key={a} type="button" onClick={() => setAct(a === act ? null : a)} className={cn("flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-[12px] whitespace-nowrap", act === a ? "border-gold bg-gold/15" : "border-hairline")}><span className="text-gold">{ICON[a]}</span> {labels.acts[a]}</button>)}
         </div>

@@ -22,7 +22,7 @@ export async function SkyToday() {
   ];
   return (
     <section className="relative overflow-hidden border-y border-hairline bg-[radial-gradient(ellipse_at_top,rgba(201,164,106,.12),transparent_60%)] py-20 md:py-28">
-      <div className="mx-auto max-w-[1440px] px-6">
+      <div className="mx-auto max-w-[1440px] hov-x">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="text-[11px] tracking-[0.32em] text-muted uppercase" data-reveal="rise">{t("kicker")} · {fmt.dateTime(new Date(), { weekday: "long", day: "numeric", month: "long" })}</p>

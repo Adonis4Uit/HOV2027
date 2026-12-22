@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -25,9 +26,10 @@ export default async function DateNightPage({ params }: { params: Promise<{ loca
   return (
     <>
       <PageHero page="date-night" image={ui["lab.datenight"]!} kicker={t("kicker")} title1={t("pageTitle1")} title2={t("pageTitle2")} lead={t("lead")} />
-      <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:py-24">
+      <div className="mx-auto max-w-[1440px] hov-x py-16 md:py-24">
         <DateNightStudio signs={signs} cover={ui["decor.coupes"]} shop={settings.shopEnabled} />
       </div>
+      <NextPages page="dateNight" here="/date-night" tight />
     </>
   );
 }

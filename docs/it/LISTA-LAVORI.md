@@ -16,23 +16,29 @@ Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05�
 6. «Il mio anno» e calendario personale con il tuo account.
 7. App native Windows e Linux; video `n_home` della pagina Venere.
 
-**Prossimi lavori (senza aspettare)**
-8. Mega upgrade: pagine dell'account (22–25) **fatte il 22/12 mattina** (panoramica con «Da fare adesso», menu a gruppi, intestazione unica, blocchi ordinabili in Admin › Sezioni); da provare con il tuo account. Resta l'aspetto uguale per tutte le pagine (26–28): proposta da approvare. Il testo originale dei punti 22–28 non è in nessun documento.
-9. Pagine dell'admin a 390 px con dati veri (con liste vuote sono a posto).
+**Prossimi lavori, nell'ordine approvato il 22/12 alle 12:15** (dettagli in `IDEE.md`)
+8. Punti 26–28: testata unica, margini unici, «Continua da qui» (IN CORSO).
+9. Quello che non va nelle prove qui sopra.
+10. 56 carte dei tarocchi (arcani minori): una pagina per carta.
+11. Pacchetto «cielo»: sinastria vera, gruppo, linea dei transiti, ritorno lunare, Luna progressa, anno dell'amore.
+12. Pacchetto 3D: 12, 13, 16, 24, 25, 44; poi 18, 20, 23, 26, 27, 29, 30, 43, 45–50.
+13. Pacchetto pannello: «Oggi», registro con «annulla», salute del sito.
+14. Pagine dell'admin a 390 px con dati veri · carta SOS e piano di 30 giorni nell'app · un report al mese nel Premium.
+- Fatte il 22/12 mattina: pagine dell'account (22–25), da provare con il tuo account.
 
-**Da fare tu: servono le tue credenziali o un tuo clic**
-10. Dati fiscali veri (NIP / REGON) in Impostazioni.
-11. File manager › privato › «Copia il vault sul server» (password del vault: 7 immagini sono solo su Supabase).
-12. Chiavi: nuova NanoGPT, Stripe (carta), Furgonetka (etichette).
-13. Rendere privato il repository HOV2027.
-14. Gemini: scegliere il tipo in Costi (gratuito / credito API).
-15. Higgsfield: nuovo abbonamento quando i crediti stanno per finire (203 il 22/12).
-16. Accendere se vuoi: pezzo del giorno, capsula del segno, podcast, foto nelle recensioni (Admin › Novità).
+**Da fare tu (te le ricordo sempre)**
+15. Aspettano la partita IVA: NIP / REGON in Impostazioni, conto Stripe (carta), Furgonetka (etichette).
+16. File manager › privato › «Copia il vault sul server» (password del vault: 7 immagini sono solo su Supabase).
+17. NanoGPT: Adonis dice che la chiave è già messa (22/12): da controllare.
+18. Rendere privato il repository HOV2027.
+19. Gemini: scegliere il tipo in Costi (gratuito / credito API).
+20. Higgsfield: nuovo abbonamento quando i crediti stanno per finire (203 il 22/12).
+21. Accendere se vuoi: pezzo del giorno, capsula del segno, podcast, foto nelle recensioni (Admin › Novità).
 
-**Idee da approvare:** 3D 11–13, 16, 18, 20, 21, 23–30, 43–50; le altre 31–120; A e B (`docs/it/IDEE.md`).
+**Idee ancora da approvare:** le altre delle 31–120; A e B (`docs/it/IDEE.md`).
 
-**Fermi per tua scelta**: manichino, camerino e modelli 3D dai packshot · «~20 novità per sezione» · ADOStudio AI (altro account) ·
-energia del giorno via push/email.
+**Fermi per tua scelta**: widget Android · 3D 21 pianeta del giorno · manichino, camerino e modelli 3D dai packshot (3D 11 e 28) ·
+«~20 novità per sezione» · ADOStudio AI (altro account) · energia del giorno via push/email.
 
 ## Fatto il 22/12 (sessione 38, notte)
 - Aggiornamento del database: soldi e punti di prova per gli admin, menu «Solo per me», nomi delle carte.

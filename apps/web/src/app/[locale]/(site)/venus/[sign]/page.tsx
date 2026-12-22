@@ -1,3 +1,4 @@
+import { HeroBackSlot } from "@/components/ui/PageHero";
 import { CapsuleMetals } from "@/components/venus/CapsuleMetals";
 import { FabricAtelier } from "@/components/venus/FabricAtelier";
 import { VenusTraits } from "@/components/venus/VenusTraits";
@@ -123,12 +124,13 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
       {/* Hero: the look, the name, the archetype, the gilded emblem. */}
       <section className="relative overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
         <div aria-hidden className="pointer-events-none absolute -top-40 -left-40 h-[640px] w-[640px] rounded-full opacity-40 blur-3xl" style={{ background: `radial-gradient(circle, ${PALETTES[sign][0]}55, transparent 65%)` }} />
+        <HeroBackSlot />
         <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6">
-          <div className="col-span-12 flex flex-col justify-end gap-8 px-6 pt-16 pb-14 md:col-span-6 md:pt-24 md:pb-20">
+          <div className="col-span-12 flex flex-col justify-end gap-8 px-6 pt-10 pb-14 md:col-span-6 md:pt-16 md:pb-20">
             <p className="hov-rise flex items-center gap-3 font-mono text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">
               <Icon name={ZODIAC_ICONS[sign]} className="h-5 w-5" /> {t("chapter", { n: NUMERALS[i]! })}
             </p>
-            <h1 className="font-display text-[clamp(3.2rem,8vw,8rem)] leading-[0.86] tracking-[-0.035em]">
+            <h1 className="font-display hov-h1-cover">
               <span className="hov-mask"><span>{title1.trim()}</span></span>{" "}
               <span className="hov-mask [--d:160ms]"><em className="font-normal text-[#C9A46A]">{signsIn[sign]}</em></span>
               {title2 && <span className="hov-mask [--d:200ms]"><span>{title2}</span></span>}
@@ -167,7 +169,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
       <SignChapterNav items={chapters} />
 
       {/* The wardrobe: words on the left, a bento of images on the right. */}
-      <section id="wardrobe" className="mx-auto grid max-w-[1440px] scroll-mt-32 grid-cols-12 gap-x-6 gap-y-12 px-6 py-20 md:py-28">
+      <section id="wardrobe" className="mx-auto grid max-w-[1440px] scroll-mt-32 grid-cols-12 gap-x-6 gap-y-12 hov-x py-20 md:py-28">
         <div className="col-span-12 md:col-span-5 md:sticky md:top-40 md:self-start">
           <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("wardrobe")}</p>
           <p className="mt-6 font-display text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.08] italic" data-reveal="mask">
@@ -212,13 +214,13 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* Wardrobe edition: colours and patterns, mixes, living fabrics, silhouette (the same block as in the passport). */}
-      <div className="mx-auto max-w-[1440px] px-6 pb-16 md:pb-24"><VenusTraits traits={traits} parts={["palette"]} anchors /></div>
-      <section className="mx-auto max-w-[1440px] px-6 pb-20 md:pb-28">
+      <div className="mx-auto max-w-[1440px] hov-x pb-16 md:pb-24"><VenusTraits traits={traits} parts={["palette"]} anchors /></div>
+      <section className="mx-auto max-w-[1440px] hov-x pb-20 md:pb-28">
         <h2 className="font-display text-[clamp(1.8rem,3.4vw,2.8rem)] leading-none" data-reveal="mask">{tsp("paletteTitle")}</h2>
         <p className="mt-4 mb-10 max-w-xl text-sm text-muted">{tsp("paletteLead")}</p>
         <PaletteLab colors={[...PALETTES[sign]]} roles={tsp.raw("roles") as string[]} items={capsule} labels={{ formula: tsp("formula"), shuffle: tsp("shuffle"), copied: tsp("copied") }} />
       </section>
-      <div className="mx-auto max-w-[1440px] px-6 pb-20 md:pb-28">
+      <div className="mx-auto max-w-[1440px] hov-x pb-20 md:pb-28">
         <VenusTraits traits={traits} parts={["fabrics", "silhouette"]} anchors />
         <CapsuleMetals sign={sign} className="mt-16 md:mt-24" />
         <FabricAtelier sign={sign} className="mt-16 md:mt-24" />
@@ -229,7 +231,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
 
       {/* Rituals */}
       <section id="rituals" className="scroll-mt-32 bg-surface py-20 md:py-28">
-        <div className="mx-auto max-w-[1440px] px-6">
+        <div className="mx-auto max-w-[1440px] hov-x">
           <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{tsp("ritualsKicker")}</p>
           <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.4rem)] leading-none" data-reveal="mask">{tsp("ritualsTitle")}</h2>
           <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3" data-stagger>
@@ -256,7 +258,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
       {stg.features.iconsVenus !== false && <div id="icons" className="scroll-mt-32"><StyleIconsBlock sign={sign as Sign} allOn={stg.plus.tools.icons} className="pt-20 md:pt-28" /></div>}
       {/* Pieces: a rail to drag, then the pieces of the same element (only while the shop is open) */}
       {shopOn && (
-      <section id="pieces" className="mx-auto max-w-[1440px] scroll-mt-32 px-6 pt-20 md:pt-28">
+      <section id="pieces" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{tsp("piecesKicker")}</p>
@@ -300,7 +302,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
 
       {/* Oracle card */}
       <section id="oracle" className="mt-24 scroll-mt-32 bg-[#0C0B0D] text-[#EDE6DA]">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-6 px-6 py-24 md:py-32">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-6 hov-x py-24 md:py-32">
           <div className="col-span-12 md:col-span-5">
             <p className="text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{t("oracle")}</p>
             <h2 className="mt-6 font-display text-[clamp(2.6rem,5vw,4.6rem)] leading-[0.95]" data-reveal="mask">
@@ -318,7 +320,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
       <SignDeepDive sign={sign} locale={locale} />
 
       {/* The three faces of the sign, and a way to send the chapter to someone. */}
-      <section className="mx-auto max-w-[1440px] px-6 pt-20 md:pt-28">
+      <section className="mx-auto max-w-[1440px] hov-x pt-20 md:pt-28">
         <VenusVisit sign={sign} signIn={signsIn[sign]} />
         <VenusPerfume sign={sign as Sign} className="mx-auto mt-16 max-w-xl" />
         <div className="mt-16"><Decans sign={sign} /></div>
@@ -343,7 +345,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
           </Link>
         ))}
       </nav>
-      <div className="mx-auto max-w-[1440px] px-6 pt-10">
+      <div className="mx-auto max-w-[1440px] hov-x pt-10">
         <BackLink href="/venus">{t("allSigns")}</BackLink>
       </div>
       <HubTiles hub="venus" here={"/venus"} sign={sign} />

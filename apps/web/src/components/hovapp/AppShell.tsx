@@ -85,7 +85,7 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
       data-app-mat={brand.mat || SKIN_MAT[current] || look.mat}
       data-app-bg={look.bg}
       data-app-rs={look.radius !== 1 ? "" : undefined}
-      style={{ ...style, fontFamily: "var(--font-inter-tight), system-ui, sans-serif" }}
+      style={{ ...style, fontFamily: "var(--font-inter-tight), system-ui, sans-serif", ["--hov-x" as string]: "20px" }}
       className={cn("relative isolate min-h-[100svh] bg-[color:var(--app-bg)] text-[color:var(--app-ink)]", fontClass)}
     >
       {look.bg === "plain" && <div aria-hidden className="hov-app-plain" />}

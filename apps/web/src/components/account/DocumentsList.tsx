@@ -1,4 +1,5 @@
 "use client";
+import { EmptyBox } from "@/components/ui/EmptyBox";
 import { useMemo, useState } from "react";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
@@ -25,7 +26,7 @@ export function DocumentsList({ docs, labels }: { docs: Doc[]; labels: { search:
           ))}
         </div>
       </div>
-      {list.length === 0 ? <p className="mt-8 border border-dashed border-hairline p-8 text-center text-muted">{labels.none}</p> : (
+      {list.length === 0 ? <EmptyBox className="mt-8" icon="orders" title={labels.none} /> : (
         <ul className="mt-6 divide-y divide-hairline border-y border-hairline">
           {list.map((d) => (
             <li key={`${d.kind}${d.id}`}>

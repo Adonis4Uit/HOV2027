@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -25,9 +26,12 @@ export default async function LooksPage({ params }: { params: Promise<{ locale: 
   const week = isoWeek(now);
   const mm = String(now.getMonth() + 1).padStart(2, "0");
   return (
-    <div className="pb-24">
-      <ExtrasHead icon="star" kicker={t("kicker")} title={t("title")} lead={t("lead")} />
+    <>
+    <div>
+      <ExtrasHead up={["salon"]} icon="star" kicker={t("kicker")} title={t("title")} lead={t("lead")} />
       <LooksRoom week={week} prev={prevWeek(week)} month={`${now.getFullYear()}-${mm}`} challenge={challengeOf(`${now.getFullYear()}-${mm}`, locale, s.extras)} />
     </div>
+      <NextPages page="looks" here="/looks" />
+    </>
   );
 }

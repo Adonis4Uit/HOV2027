@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { OracleNav } from "@/components/oracle/OracleNav";
 import { notFound } from "next/navigation";
@@ -25,9 +26,10 @@ export default async function NumbersPage({ params, searchParams }: { params: Pr
     <>
       <PageHero image={imgs.pages.numerology} align="center" kicker={t("kicker")} title1={t("title")} lead={t("lead")} />
       <OracleNav current="/numbers" />
-      <section className="px-6 py-14 md:py-20">
+      <section className="hov-x py-14 md:py-20">
         <NumberSearch energies={en} start={(sp.n ?? "").slice(0, 40)} />
       </section>
+      <NextPages page="numbers" here="/numbers" tight />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { InnerHead } from "@/components/ui/InnerHead";
 import { notFound } from "next/navigation";
 import { getSettings } from "@/lib/settings";
 import { HubTiles } from "@/components/ui/HubTiles";
@@ -26,17 +27,15 @@ export default async function PlanetsPage({ params }: { params: Promise<{ locale
   const [t, ta, { signs }, ui] = await Promise.all([getTranslations("Planets"), getTranslations("Astrology"), signNames(), getUiMedia()]);
   const sky = skyNow();
   return (
-    <div className="pb-20">
-      <section className="relative overflow-hidden bg-[#07060A] text-[#F3ECE0]">
-        <div aria-hidden className="absolute inset-0 opacity-60" style={{ background: "radial-gradient(50% 60% at 70% 30%, rgba(198,161,91,.22), transparent 70%), radial-gradient(40% 50% at 20% 80%, rgba(155,107,255,.18), transparent 70%)" }} />
-        <div className="relative mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:py-24">
-          <Link href="/astrology" className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase hover:underline">← {ta("kicker")}</Link>
-          <p className="mt-6 text-[11px] tracking-[0.32em] text-white/60 uppercase">{t("kicker")}</p>
-          <h1 className="mt-3 max-w-3xl font-display text-[clamp(2.4rem,6vw,4.6rem)] leading-[0.95]">{t("title")}</h1>
-          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/75">{t("lead")}</p>
-        </div>
-      </section>
-      <ul className="mx-auto mt-12 grid max-w-[1440px] gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
+    <div>
+      <InnerHead
+        up={["astrology"]}
+        kicker={t("kicker")}
+        title={t("title")}
+        lead={t("lead")}
+        glow={{ light: "radial-gradient(50% 60% at 70% 30%, rgba(198,161,91,.22), transparent 70%), radial-gradient(40% 50% at 20% 80%, rgba(155,107,255,.18), transparent 70%)" }}
+      />
+      <ul className="mx-auto mt-12 grid max-w-[1440px] gap-4 hov-x sm:grid-cols-2 lg:grid-cols-3">
         {PLANETS.map((p, i) => {
           const now = sky.planets.find((x) => x.body === BODY[p])!;
           const img = ui[`planet.${p}`];

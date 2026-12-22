@@ -27,12 +27,12 @@ export function TimeSpiral({ steps, labels: t, className }: { steps: SpiralStep[
       <span className="mt-3 block border-t border-white/15 pt-3 text-[13px] leading-relaxed text-[#F3E2B8]"><span className="text-white/50">{t.look}</span> {s.look}</span>
     </>
   );
-  if (flat) return <section className={cn("bg-[#0F0A14] px-6 py-16 text-[#EDE6DA]", className)}><div className="mx-auto max-w-[1100px]">{head}<ul className="mt-8 grid gap-4 md:grid-cols-2">{steps.map((s) => <li key={s.decade} className="rounded-2xl border border-white/10 p-6">{card(s)}</li>)}</ul></div></section>;
+  if (flat) return <section className={cn("bg-[#0F0A14] px-6 py-16 text-[#EDE6DA]", className)}><div className="mx-auto max-w-[1200px]">{head}<ul className="mt-8 grid gap-4 md:grid-cols-2">{steps.map((s) => <li key={s.decade} className="rounded-2xl border border-white/10 p-6">{card(s)}</li>)}</ul></div></section>;
   return (
     <section ref={box} className={cn("relative bg-[#0F0A14] text-[#EDE6DA]", className)} style={{ height: `${100 + steps.length * 42}svh` }} aria-label={t.title}>
       <div className="sticky top-0 h-svh overflow-hidden">
         <div aria-hidden className="absolute inset-0 transition-[background] duration-500" style={{ background: `radial-gradient(60% 50% at 50% 60%, ${steps[Math.round(p)]!.colour}2b, transparent 70%)` }} />
-        <div className="relative z-10 mx-auto max-w-[1300px] px-6 pt-[calc(var(--hov-header-h,88px)+1.25rem)]">{head}</div>
+        <div className="relative z-10 mx-auto max-w-[1200px] hov-x pt-[calc(var(--hov-header-h,88px)+1.25rem)]">{head}</div>
         <div className="absolute inset-0 top-[16%] [perspective:1100px]">
           {/* The central column */}
           <span aria-hidden className="absolute inset-y-0 left-1/2 w-3 -translate-x-1/2 bg-[linear-gradient(90deg,#3a2812,#c6a15b_45%,#3a2812)] opacity-40 [mask-image:linear-gradient(transparent,#000_30%,#000_70%,transparent)]" />

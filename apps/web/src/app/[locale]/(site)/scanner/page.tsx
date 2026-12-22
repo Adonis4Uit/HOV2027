@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import { SIGNS } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -40,6 +41,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <div className="pt-16">
         <Scanner data={data} names={signs} archetypes={archetypes} />
       </div>
+      <NextPages page="scanner" here="/scanner" />
     </>
   );
 }

@@ -1,3 +1,5 @@
+import { HeroBackSlot } from "@/components/ui/PageHero";
+import { NextPages } from "@/components/ui/NextPages";
 import { ShopClosed } from "@/components/shop/ShopClosed";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -39,10 +41,11 @@ export default async function VelvetPage({ params }: { params: Promise<{ locale:
     <>
       <header className="relative overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
         <CosmicBackdrop wheel="center" tone="plum" />
-        <div className="relative mx-auto max-w-[1100px] px-6 pt-20 pb-20 text-center md:pt-28">
+        <HeroBackSlot />
+        <div className="relative mx-auto max-w-[1200px] hov-x pt-10 pb-20 text-center md:pt-16">
           <span aria-hidden className="hov-velvet-rope mx-auto mb-10 block h-px w-56" />
           <p className="hov-rise text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{t("kicker")}</p>
-          <h1 className="mt-6 font-display text-[clamp(3rem,8vw,7rem)] leading-[0.9] tracking-[-0.03em]">
+          <h1 className="mt-6 font-display hov-h1-cover">
             <span className="hov-mask"><span>{t("title1")}</span></span>{" "}
             <span className="hov-mask [--d:160ms]"><em className="font-normal text-[#C9A46A]">{t("title2")}</em></span>
           </h1>
@@ -54,7 +57,7 @@ export default async function VelvetPage({ params }: { params: Promise<{ locale:
         </div>
       </header>
 
-      <section className="mx-auto max-w-[1440px] px-6 py-16 md:py-24">
+      <section className="mx-auto max-w-[1440px] hov-x py-16 md:py-24">
         {open.length ? (
           <div className="grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
             {open.map((p, i) => {
@@ -82,6 +85,7 @@ export default async function VelvetPage({ params }: { params: Promise<{ locale:
         )}
         {open.length > 0 && closed > 0 && <p className="mt-16 text-center text-sm text-muted">{t("moreClosed", { n: closed })}</p>}
       </section>
+      <NextPages page="velvet" here="/velvet" tight />
     </>
   );
 }

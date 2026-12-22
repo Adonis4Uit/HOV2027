@@ -1,3 +1,5 @@
+import { HeroBackSlot } from "@/components/ui/PageHero";
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -40,10 +42,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* ——— Hero ——— */}
       <header className="relative overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
         <CosmicBackdrop wheel="left" />
-        <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-10 px-6 pt-16 pb-20 md:pt-24 md:pb-28">
+        <HeroBackSlot />
+        <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-10 hov-x pt-10 pb-20 md:pt-16 md:pb-28">
           <div className="col-span-12 lg:col-span-6">
             <p className="hov-rise text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{t("kicker")}</p>
-            <h1 className="mt-6 font-display text-[clamp(3.2rem,8vw,8rem)] leading-[0.88] tracking-[-0.035em]">
+            <h1 className="mt-6 font-display hov-h1-cover">
               <span className="hov-mask"><span>{t("title1")}</span></span>{" "}
               <span className="hov-mask [--d:160ms]"><em className="font-normal text-[#C9A46A]">{t("title2")}</em></span>
             </h1>
@@ -56,7 +59,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </header>
 
       {/* ——— Story: sticky title, chapters scrolling past ——— */}
-      <section className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 px-6 py-24 md:py-32">
+      <section className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 hov-x py-24 md:py-32">
         <div className="col-span-12 mb-12 md:col-span-4 md:mb-0">
           <div className="md:sticky md:top-[calc(var(--hov-header-h)+3rem)]">
             <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{t("storyKicker")}</p>
@@ -82,7 +85,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
       {/* ——— Numbers ——— */}
       <section className="relative overflow-hidden border-y border-hairline bg-surface">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-px px-6 md:grid-cols-4">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-px hov-x md:grid-cols-4">
           {numbers.map((x) => (
             <div key={x.label} className="py-14 text-center md:py-20">
               <CountUp to={x.n} className="font-display text-[clamp(3.6rem,8vw,7rem)] leading-none text-plum dark:text-gold" />
@@ -93,7 +96,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* ——— Values: cards that turn (tap or hover) ——— */}
-      <section className="mx-auto max-w-[1440px] px-6 py-24 md:py-32">
+      <section className="mx-auto max-w-[1440px] hov-x py-24 md:py-32">
         <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{t("valuesKicker")}</p>
         <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.95]" data-reveal="mask">{t("valuesTitle")}</h2>
         <FlipValues values={values} icons={VALUE_ICONS as IconName[]} images={[img.stills.taurus!, img.stills.libra!, img.stills.pisces!, img.atelier.packaging]} hint={t("flipHint")} />
@@ -102,7 +105,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* ——— Process: a gold line drawn through four steps ——— */}
       <section className="relative overflow-hidden bg-[#0C0B0D] py-24 text-[#EDE6DA] md:py-32">
         <CosmicBackdrop wheel="none" tone="gold" />
-        <div className="relative mx-auto max-w-[1440px] px-6">
+        <div className="relative mx-auto max-w-[1440px] hov-x">
           <p className="text-[11px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("processKicker")}</p>
           <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.95]" data-reveal="mask">{t("processTitle")}</h2>
           <ol className="relative mt-16 grid grid-cols-1 gap-10 md:grid-cols-4" data-reveal="rise">
@@ -121,7 +124,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* ——— Timeline of the house ——— */}
-      <section className="mx-auto max-w-[1440px] px-6 pt-24 md:pt-32">
+      <section className="mx-auto max-w-[1440px] hov-x pt-24 md:pt-32">
         <div className="grid items-end gap-10 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{tl("kicker")}</p>
@@ -146,7 +149,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* ——— Questions ——— */}
-      <section className="mx-auto grid max-w-[1440px] gap-12 px-6 pt-24 md:pt-32 lg:grid-cols-[0.9fr_1.1fr]">
+      <section className="mx-auto grid max-w-[1440px] gap-12 hov-x pt-24 md:pt-32 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{tf("kicker")}</p>
           <h2 className="mt-4 font-display text-[clamp(2.4rem,5vw,4.4rem)] leading-[0.95]" data-reveal="mask">{tf("title")}</h2>
@@ -170,7 +173,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* ——— Contact ——— */}
-      <section className="mx-auto grid max-w-[1440px] grid-cols-12 gap-6 px-6 pt-24 md:pt-32">
+      <section className="mx-auto grid max-w-[1440px] grid-cols-12 gap-6 hov-x pt-24 md:pt-32">
         <div className="col-span-12 md:col-span-6">
           <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{t("contactKicker")}</p>
           <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.95]" data-reveal="mask">{t("contactTitle")}</h2>
@@ -196,6 +199,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             ))}
         </dl>
       </section>
+      <NextPages page="about" here="/about" />
     </>
   );
 }

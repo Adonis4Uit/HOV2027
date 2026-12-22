@@ -1,4 +1,5 @@
 "use client";
+import { EmptyBox } from "@/components/ui/EmptyBox";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -95,7 +96,7 @@ export function LooksRoom({ week, prev, month, challenge }: { week: string; prev
   const doneNow = done.includes(month);
 
   return (
-    <div className="mx-auto max-w-[1100px] space-y-14 px-6">
+    <div className="mx-auto max-w-[1200px] space-y-14 hov-x">
       {chOn && (
         <section className="overflow-hidden rounded-3xl bg-[#0C0B0D] text-[#EDE6DA]">
           <div className="grid gap-6 p-6 md:grid-cols-[1.3fr_1fr] md:p-8">
@@ -157,7 +158,7 @@ export function LooksRoom({ week, prev, month, challenge }: { week: string; prev
             {!user && <p className="mt-3 text-sm text-muted"><Link href="/login?next=/looks" className="underline decoration-gold underline-offset-4">{t("signIn")}</Link></p>}
             <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
               {looks === null && Array.from({ length: 4 }).map((_, i) => <div key={i} className="aspect-[3/4] animate-pulse rounded-2xl bg-ink/5" />)}
-              {looks?.length === 0 && <p className="col-span-full rounded-3xl border border-hairline p-8 text-center text-muted">{t("empty")}</p>}
+              {looks?.length === 0 && <EmptyBox className="col-span-full" icon="heart" title={t("empty")} />}
               {looks?.map((l) => (
                 <figure key={l.id} className="group relative overflow-hidden rounded-2xl">
                   <div className="relative aspect-[3/4]"><Image src={l.image} alt={l.caption ?? ""} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover" /></div>

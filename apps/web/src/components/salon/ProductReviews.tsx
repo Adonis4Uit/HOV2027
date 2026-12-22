@@ -14,7 +14,7 @@ export async function ProductReviews({ productId }: { productId: string }) {
   const { avg, n } = summary(list);
   const photos = (await getSettings()).plus.tools.reviewPhotos;
   return (
-    <section id="reviews" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-24">
+    <section id="reviews" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-24">
       <div className="grid gap-10 lg:grid-cols-[320px_1fr]">
         <div>
           <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>

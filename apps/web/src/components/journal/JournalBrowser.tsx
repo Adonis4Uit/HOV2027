@@ -1,4 +1,5 @@
 "use client";
+import { EmptyBox } from "@/components/ui/EmptyBox";
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { readSaved } from "./ArticleTools";
@@ -43,7 +44,7 @@ export function JournalBrowser({ items, labels }: { items: JournalItem[]; labels
         </label>
       </div>
       {list.length === 0 ? (
-        <p className="py-24 text-center font-display text-2xl italic text-muted">{labels.noResults}</p>
+        <EmptyBox className="my-12" icon="journal" title={labels.noResults} />
       ) : (
         <div key={`${cat}-${q}`} className="mt-14 grid grid-cols-1 gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((a, i) => (

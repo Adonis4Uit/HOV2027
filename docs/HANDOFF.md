@@ -2659,3 +2659,16 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - 11:53 live check: commit 9d138ae is the live build (new code found in the live chunks, server restarted, no errors in stderr).
   NOT tested: the account with a real login, a real save in Admin › Sections › «Panoramica dell'account».
   NEXT: the owner's yes/no on 26–28; possible parity: «Da fare adesso» in the HOV APP (components/hovapp/MeView.tsx).
+- 12:11 owner: «procedi con questi punti 26, 27, 28 e poi continuiamo con tutti gli altri lavori» + wants at once a check-up of everything
+  pending (3D, normal ideas, the rest) with my opinion on what to start first, written while I work. Check-up sent 12:2x (order proposed:
+  26–28 → his phone tests → 56 tarot cards → «sky» pack (real synastry, transits line, lunar return, progressed Moon) → seven 3D ideas
+  12, 13, 16, 21, 24, 25, 44 → dashboard pack (Today, change log with undo, site health) → Android widget). The 3D pack and the dashboard
+  pack are PROPOSED, not approved: wait for his answer. Checked in the code: story pictures, spoken week, style course and report editor
+  of the old list of 18/12 already exist.
+- 12:15 owner APPROVED the order: 26–28 → his phone tests → 56 tarot cards → «sky» pack → 3D pack → dashboard pack (Today, change log with
+  undo, site health). 3D approved now: 12 constellations, 13 week carousel, 16 retrogrades, 24 four elements, 25 morning/evening star,
+  44 orbit of the seasons; afterwards the others of «Dopo» (18, 20, 23, 26, 27, 29, 30, 43, 45–50). PAUSED: Android widget, 3D 21 planet of
+  the day in Home. NIP/REGON, Stripe and Furgonetka wait for his VAT number / company (keep reminding him). He believes the NanoGPT key is
+  already set: check it and tell him.
+- 26–28 in progress: `lib/page-look.ts` (setting `page_look`), `components/ui/{Trail,InnerHead,NextPages,EmptyBox}.tsx`, `components/ui/tiles.ts`
+  (pictures and switches of all tiles, shared with HubTiles), CSS `hov-x` / `hov-bleed` / `hov-h1`, messages Hub.next + Hub.t.*.

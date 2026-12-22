@@ -1,3 +1,4 @@
+import { PageTitle } from "@/components/ui/InnerHead";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
@@ -31,11 +32,8 @@ export async function LegalPage({ slug, locale }: { slug: LegalSlug; locale: str
         <div className={`absolute inset-0 bg-gradient-to-b ${s.legal.bannerTone === "dark" ? "from-black/45 via-black/40" : s.legal.bannerTone === "light" ? "from-white/25 via-white/15" : "from-black/10 via-black/10"} to-[var(--color-bg,#0C0B0D)]`} />
       </div>
     )}
-    <article className={`${s.legal.pdfColor === "bw" ? "hov-print-bw " : ""}mx-auto max-w-[820px] px-6 pb-24 ${banner ? "-mt-10 pt-0 md:-mt-16" : "pt-14 md:pt-20"} relative`}>
-      <p className="hov-rise text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>
-      <h1 className="mt-5 font-display text-[clamp(2.4rem,6vw,4.4rem)] leading-[0.98] tracking-[-0.02em]">
-        <span className="hov-mask"><span>{doc.title}</span></span>
-      </h1>
+    <article className={`${s.legal.pdfColor === "bw" ? "hov-print-bw " : ""}mx-auto max-w-[820px] hov-x pb-24 ${banner ? "-mt-10 pt-0 md:-mt-16" : "pt-6 md:pt-8"} relative`}>
+      <PageTitle up={["help", { href: "/documents", label: t("hub") }]} title={doc.title} />
       <p className="mt-5 font-mono text-[10px] tracking-[0.24em] text-muted uppercase">{t("updated")}: {fmt.dateTime(new Date(doc.updated), { dateStyle: "long" })}</p>
 
       {s.legal.pdfButtons && (

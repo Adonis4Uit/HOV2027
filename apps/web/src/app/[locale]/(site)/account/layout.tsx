@@ -40,7 +40,7 @@ export default async function AccountLayout({ children, params }: { children: Re
     community: { title: tcom("title"), lead: tcom("lead") },
   };
   return (
-    <section className="mx-auto max-w-[1440px] px-6 pt-8 md:pt-16">
+    <section className="mx-auto max-w-[1440px] hov-x pt-8 md:pt-16">
       <AccountHeader
         kicker={t("kicker")} hello={t("hello", { name: first })} name={first} venus={venus} venusIn={venus ? t("venusIn", { sign: ts(venus) }) : null} overview={t("nav.overview")} heads={heads}
         groups={{ home: t("groups.home"), sky: t("groups.sky"), texts: t("groups.texts"), shop: t("groups.shop"), people: t("groups.people"), me: t("groups.me") }}

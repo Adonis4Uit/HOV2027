@@ -1,3 +1,5 @@
+import { InnerHead } from "@/components/ui/InnerHead";
+import { NextPages } from "@/components/ui/NextPages";
 import { VenusYear } from "@/components/sky/VenusYear";
 import { venusYear } from "@/lib/venus-year";
 import { PALETTES } from "@/lib/style";
@@ -24,7 +26,7 @@ export default async function BestDaysPage({ params, searchParams }: { params: P
   if (!(await getSettings()).plus.tools.calendar) notFound();
   const { m } = await searchParams;
   const { year, month } = parseMonth(m);
-  const [t, th, ta, { signs, signsIn }, fmt] = await Promise.all([getTranslations("BestDays"), getTranslations("Horoscope"), getTranslations("Astrology"), signNames(), getFormatter()]);
+  const [t, th, { signs, signsIn }, fmt] = await Promise.all([getTranslations("BestDays"), getTranslations("Horoscope"), signNames(), getFormatter()]);
   const days = bestDays(year, month);
   const tv = await getTranslations("VenusYear");
   const yearOn = (await getSettings()).features.venusYear !== false;
@@ -37,16 +39,15 @@ export default async function BestDaysPage({ params, searchParams }: { params: P
   const acts = Object.fromEntries(ACTS.map((a) => [a, t(`acts.${a}` as "acts.shop")])) as Record<Act, string>;
   const why = Object.fromEntries(ACTS.map((a) => [a, t(`why.${a}` as "why.shop")])) as Record<Act, string>;
   return (
-    <div className="mx-auto max-w-[1440px] px-4 pt-10 pb-20 sm:px-6 md:pt-14">
-      <Link href="/astrology" className="text-[10px] tracking-[0.28em] text-gold uppercase hover:underline">← {ta("kicker")}</Link>
-      <p className="mt-6 text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")} · {fmt.dateTime(new Date(Date.UTC(year, month, 15)), { month: "long", year: "numeric" })}</p>
-      <h1 className="mt-3 max-w-3xl font-display text-[clamp(2.2rem,5vw,3.8rem)] leading-[0.95]">{t("title")}</h1>
-      <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">{t("lead")}</p>
-      <nav className="mt-6 flex flex-wrap gap-2">
+    <>
+      <InnerHead up={["astrology"]} kicker={<>{t("kicker")} · {fmt.dateTime(new Date(Date.UTC(year, month, 15)), { month: "long", year: "numeric" })}</>} title={t("title")} lead={t("lead")}>
+        <nav className="flex flex-wrap gap-2">
         <Link href={`/astrology/calendar?m=${monthKey(prev.year, prev.month)}`} className={pill}>← {th("prev")}</Link>
         {today === null && <Link href="/astrology/calendar" className={pill}>{th("now")}</Link>}
         <Link href={`/astrology/calendar?m=${monthKey(next.year, next.month)}`} className={pill}>{th("next")} →</Link>
-      </nav>
+        </nav>
+      </InnerHead>
+      <div className="hov-x mx-auto max-w-[1440px]">
       {yearOn && (
         <VenusYear
           className="mt-8" year={year} days={daysIn} today={now.getUTCFullYear() === year ? (now.getTime() - Date.UTC(year, 0, 1)) / 86_400_000 : null}
@@ -60,6 +61,8 @@ export default async function BestDaysPage({ params, searchParams }: { params: P
         <BestDaysCalendar days={days} first={first} acts={ACTS} today={today} signs={signs} labels={{ all: t("all"), acts, why, week: t.raw("week") as string[], mercuryRx: t("mercuryRx"), venusRx: t("venusRx"), moonIn: t.raw("moonIn") as string, pickDay: t("pickDay"), nothing: t("nothing") }} />
       </div>
       <p className="mt-8 max-w-2xl text-xs leading-relaxed text-muted">{t("note")}</p>
-    </div>
+      </div>
+      <NextPages page="calendar" here="/astrology/calendar" />
+    </>
   );
 }

@@ -145,7 +145,7 @@ export function HeroInteractive({
         </p>
       </div>
 
-      <div className="relative mx-auto flex min-h-[calc(100svh-var(--hov-header-h)-36px)] max-w-[1440px] flex-col justify-end px-6 pt-24 pb-14 md:pb-20">
+      <div className="relative mx-auto flex min-h-[calc(100svh-var(--hov-header-h)-36px)] max-w-[1440px] flex-col justify-end hov-x pt-24 pb-14 md:pb-20">
         {!result ? (
           <div key="intro">
             <p className="hov-rise text-[11px] tracking-[0.32em] text-[#EDE6DA]/60 uppercase">{t.kicker}</p>

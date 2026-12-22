@@ -1,3 +1,5 @@
+import { EmptyBox } from "@/components/ui/EmptyBox";
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
@@ -55,7 +57,7 @@ export default async function Salon({ params, searchParams }: { params: Promise<
         )}
       </PageHero>
 
-      <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-24">
+      <section className="mx-auto max-w-[1440px] hov-x pt-16 md:pt-24">
         <div className="flex items-end justify-between gap-4">
           <h2 className="font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]">{t("rooms")}</h2>
           {user && member && <span className="hidden text-[11px] text-muted md:block">{t("rules")}</span>}
@@ -106,7 +108,7 @@ export default async function Salon({ params, searchParams }: { params: Promise<
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1440px] gap-12 px-6 pt-20 pb-4 md:pb-16 lg:grid-cols-[1fr_360px]">
+      <section className="mx-auto grid max-w-[1440px] gap-12 hov-x pt-20 pb-4 md:pb-16 lg:grid-cols-[1fr_360px]">
         <div>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="font-display text-3xl">{q ? `“${q}”` : t("latest")}</h2>
@@ -116,7 +118,7 @@ export default async function Salon({ params, searchParams }: { params: Promise<
             </form>
           </div>
           <ul className="mt-6 divide-y divide-hairline border-y border-hairline">
-            {!threads.length && <li className="py-10 text-center text-muted">{t("empty")}</li>}
+            {!threads.length && <li className="py-6"><EmptyBox icon="users" title={t("empty")} /></li>}
             {threads.map((th) => (
               <li key={th.id}>
                 <Link href={`/salon/t/${th.id}`} className="group flex items-center gap-4 py-4 transition-colors hover:bg-surface md:px-3">
@@ -149,6 +151,7 @@ export default async function Salon({ params, searchParams }: { params: Promise<
           <Link href="/salon/members" className="mt-6 inline-flex items-center gap-2 border-b border-gold pb-1 text-[11px] tracking-[0.22em] uppercase">{t("allMembers")} →</Link>
         </aside>
       </section>
+      <NextPages page="salon" here="/salon" />
     </>
   );
 }

@@ -1,0 +1,90 @@
+/**
+ * The common look of the inner pages (Admin › Sections › «Inner pages», site_settings «page_look»):
+ * the side margin on phones, the size of the titles and «Go on from here» (the linked pages at the bottom).
+ */
+export type PageMargin = "narrow" | "normal" | "wide";
+export type TitleSize = "small" | "normal" | "large";
+export type NextLook = "pictures" | "simple";
+
+/** Every page that can be suggested at the bottom of another one: address of each tile (names in the messages, Hub.t). */
+export const TILE_HREF = {
+  shop: "/shop", drops: "/drops", sold: "/shop/sold", compare: "/shop/compare", colours: "/shop/colours", auctions: "/auctions", looks: "/looks", gifts: "/gifts", care: "/care", tradein: "/trade-in", velvet: "/velvet", hunt: "/hunt",
+  passport: "/calculator", signs: "/venus", quiz: "/venus-quiz", wardrobe: "/wardrobe", fitting: "/fitting", scanner: "/scanner", birthday: "/birthday", icons: "/astrology/icons", dateNight: "/date-night",
+  astrology: "/astrology", today: "/today", horoscope: "/horoscope", planets: "/astrology/planets", houses: "/astrology/houses", calendar: "/astrology/calendar", glossary: "/astrology/glossary",
+  numerology: "/numerology", matrix: "/matrix", energies: "/matrix/energy", tarot: "/tarot", numbers: "/numbers", calculators: "/calculators", reports: "/reports", readings: "/readings",
+  journal: "/journal", zine: "/zine", podcast: "/podcast", salon: "/salon", members: "/salon/members", social: "/social", atelier: "/atelier", about: "/about", help: "/help", shipping: "/shipping", documents: "/documents", extra: "/extra", news: "/whats-new", account: "/account",
+} as const;
+export type TileKey = keyof typeof TILE_HREF;
+export const TILE_KEYS = Object.keys(TILE_HREF) as TileKey[];
+const isTile = (k: unknown): k is TileKey => typeof k === "string" && k in TILE_HREF;
+
+/** The inner pages with «Go on from here» and what each one suggests. The detail pages follow their list (e.g. every auction → «auctions»). */
+export const NEXT_DEFAULT = {
+  shop: ["looks", "colours", "gifts", "care"],
+  sold: ["shop", "drops", "gifts", "tradein"],
+  compare: ["shop", "care", "colours", "gifts"],
+  colours: ["scanner", "shop", "passport", "wardrobe"],
+  drops: ["shop", "signs", "auctions", "journal"],
+  looks: ["salon", "shop", "colours", "quiz"],
+  auctions: ["shop", "drops", "sold", "care"],
+  gifts: ["shop", "passport", "reports", "birthday"],
+  care: ["shop", "atelier", "tradein", "journal"],
+  tradein: ["shop", "care", "atelier", "help"],
+  atelier: ["care", "shop", "about", "journal"],
+  velvet: ["auctions", "drops", "shop", "account"],
+  hunt: ["shop", "drops", "quiz", "salon"],
+  passport: ["signs", "matrix", "horoscope", "reports"],
+  quiz: ["passport", "signs", "wardrobe", "reports"],
+  wardrobe: ["signs", "colours", "shop", "fitting"],
+  fitting: ["wardrobe", "colours", "scanner", "shop"],
+  scanner: ["colours", "wardrobe", "passport", "shop"],
+  birthday: ["passport", "horoscope", "gifts", "calendar"],
+  dateNight: ["passport", "signs", "wardrobe", "quiz"],
+  icons: ["signs", "journal", "wardrobe", "quiz"],
+  calendar: ["today", "horoscope", "planets", "glossary"],
+  glossary: ["planets", "houses", "astrology", "passport"],
+  houses: ["planets", "glossary", "passport", "reports"],
+  horoscope: ["today", "calendar", "signs", "reports"],
+  tarot: ["tarot", "energies", "readings", "reports"],
+  energies: ["matrix", "tarot", "numerology", "reports"],
+  numbers: ["numerology", "matrix", "energies", "calculators"],
+  calculators: ["passport", "matrix", "numerology", "reports"],
+  readings: ["reports", "passport", "tarot", "matrix"],
+  reports: ["readings", "passport", "matrix", "horoscope"],
+  journal: ["zine", "icons", "podcast", "salon"],
+  zine: ["journal", "icons", "social", "salon"],
+  podcast: ["journal", "zine", "horoscope", "tarot"],
+  salon: ["looks", "journal", "passport", "social"],
+  social: ["salon", "journal", "zine", "looks"],
+  about: ["shop", "atelier", "journal", "help"],
+  help: ["shipping", "documents", "salon", "about"],
+  documents: ["help", "shipping", "about", "shop"],
+  news: ["extra", "shop", "journal", "passport"],
+} satisfies Record<string, TileKey[]>;
+export type NextPage = keyof typeof NEXT_DEFAULT;
+export const NEXT_PAGE_KEYS = Object.keys(NEXT_DEFAULT) as NextPage[];
+/** When a suggested page is switched off, its place goes to the first of these that is on. */
+export const NEXT_SPARE: TileKey[] = ["passport", "journal", "horoscope", "shop", "tarot", "about"];
+
+export type PageLook = { margin: PageMargin; title: TitleSize; next: { on: boolean; look: NextLook; count: 3 | 4; links: Partial<Record<NextPage, TileKey[]>> } };
+export const PAGE_LOOK_DEFAULT: PageLook = { margin: "normal", title: "normal", next: { on: true, look: "pictures", count: 4, links: {} } };
+
+export function normalizePageLook(v: unknown): PageLook {
+  const o = (v && typeof v === "object" ? v : {}) as Partial<PageLook>;
+  const n = (o.next && typeof o.next === "object" ? o.next : {}) as Partial<PageLook["next"]>;
+  const links: PageLook["next"]["links"] = {};
+  for (const k of NEXT_PAGE_KEYS) {
+    const l = (n.links as Record<string, unknown> | undefined)?.[k];
+    if (Array.isArray(l)) links[k] = [...new Set(l.filter(isTile))].slice(0, 4);
+  }
+  return {
+    margin: o.margin === "narrow" || o.margin === "wide" ? o.margin : "normal",
+    title: o.title === "small" || o.title === "large" ? o.title : "normal",
+    next: { on: n.on !== false, look: n.look === "simple" ? "simple" : "pictures", count: n.count === 3 ? 3 : 4, links },
+  };
+}
+
+export const MARGIN_PX: Record<PageMargin, number> = { narrow: 16, normal: 20, wide: 24 };
+const TITLE: Record<TitleSize, string> = { small: "clamp(2rem,4.6vw,3.3rem)", normal: "clamp(2.3rem,5.6vw,4.1rem)", large: "clamp(2.6rem,6.6vw,4.9rem)" };
+/** The two measures as CSS variables, written once in the site's layout. */
+export const pageLookCss = (p: PageLook) => `:root{--hov-x:${MARGIN_PX[p.margin]}px;--hov-h1:${TITLE[p.title]}}@media(min-width:640px){:root{--hov-x:24px}}`;

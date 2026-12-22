@@ -1,3 +1,5 @@
+import { PageTitle } from "@/components/ui/InnerHead";
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -52,17 +54,20 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
     </div>
   );
   return (
-    <div className="pb-20">
+    <div>
       <section className="relative overflow-hidden bg-[#0F0C16] text-[#F3ECE0]">
         <div aria-hidden className="absolute inset-0 opacity-60" style={{ background: `radial-gradient(55% 70% at 75% 30%, ${a.palette[1]}, transparent 70%)` }} />
-        <div className="relative mx-auto grid max-w-[1200px] items-center gap-10 px-4 py-12 sm:px-6 md:grid-cols-[minmax(0,300px)_1fr] md:py-20">
+        <div className="relative mx-auto grid max-w-[1200px] items-center gap-10 hov-x pt-6 pb-12 md:grid-cols-[minmax(0,300px)_1fr] md:pt-10 md:pb-16">
           <div className="relative mx-auto aspect-[2/3] w-56 overflow-hidden rounded-2xl shadow-[0_40px_80px_-30px_rgba(0,0,0,.9)] ring-1 ring-[#C6A15B]/40 md:w-full">
             <DeckFace n={k} sizes="300px" priority />
           </div>
           <div className="min-w-0">
-            <Link href="/tarot" className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase hover:underline">← {t("back")}</Link>
-            <p className="mt-6 font-mono text-sm tracking-[0.3em] text-white/60"><DeckText n={k} field="numeral" /> · {k}</p>
-            <h1 className="mt-2 font-display text-[clamp(2.6rem,7vw,4.8rem)] leading-[0.95] break-words">{a.name[lang]}</h1>
+            <PageTitle
+              tone="dark"
+              up={["tarot"]}
+              kicker={<span className="font-mono text-sm tracking-[0.3em]"><DeckText n={k} field="numeral" /> · {k}</span>}
+              title={a.name[lang]}
+            />
             <p className="mt-3 font-display text-2xl text-[#C6A15B] italic"><DeckText n={k} field="title" hideSame /></p>
             <p className="mt-5 flex flex-wrap gap-2">{a.keywords[lang].map((w) => <span key={w} className="rounded-full border border-white/20 px-3 py-1 text-[11px] tracking-[0.14em] uppercase">{w}</span>)}</p>
             <div className="mt-6 flex items-center gap-2">{a.palette.map((c) => <span key={c} className="h-9 w-9 rounded-full ring-1 ring-white/20" style={{ background: c }} title={c} />)}</div>
@@ -70,7 +75,7 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1200px] space-y-14 px-4 pt-14 sm:px-6">
+      <div className="mx-auto max-w-[1200px] space-y-14 hov-x pt-14">
         <section className="grid gap-6 md:grid-cols-2">
           {field(t("style"), a.style[lang])}
           {field(t("shadow"), a.shadow[lang])}
@@ -124,6 +129,7 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
           </ul>
         </section>
       </div>
+      <NextPages page="tarot" here="/tarot" />
     </div>
   );
 }

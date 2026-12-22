@@ -10,7 +10,7 @@ export async function AtelierBand() {
   const { atelier } = await getSiteImages();
   const imgs = [atelier.repair, atelier.archive, atelier.packaging];
   return (
-    <section className="mx-auto max-w-[1440px] px-6 pt-32">
+    <section className="mx-auto max-w-[1440px] hov-x pt-32">
       <div className="grid grid-cols-12 items-end gap-6">
         <div className="col-span-12 md:col-span-5">
           <p className="flex items-center gap-3 text-[11px] tracking-[0.32em] text-muted uppercase">

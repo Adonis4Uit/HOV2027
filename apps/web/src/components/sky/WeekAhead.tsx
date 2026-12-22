@@ -19,7 +19,7 @@ export async function WeekAhead({ events, image, signs }: { events: SkyEvent[]; 
     <section className="relative overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
       {image && <Image src={image} alt="" fill sizes="100vw" className="object-cover opacity-40" />}
       <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#0C0B0D]/60 via-[#0C0B0D]/80 to-[#0C0B0D]" />
-      <div className="relative mx-auto max-w-[1440px] px-6 py-20 md:py-28">
+      <div className="relative mx-auto max-w-[1440px] hov-x py-20 md:py-28">
         <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("kicker")}</p>
         <h2 className="mt-3 max-w-2xl font-display text-[clamp(2.2rem,5vw,4rem)] leading-[0.95]" data-reveal="mask">{t("title")}</h2>
         <ol className="mt-12 grid gap-3 md:grid-cols-2 lg:grid-cols-3" data-stagger>

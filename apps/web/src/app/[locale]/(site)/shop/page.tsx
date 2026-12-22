@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import { ShopClosed } from "@/components/shop/ShopClosed";
 import { getSettings } from "@/lib/settings";
 import type { Metadata } from "next";
@@ -59,9 +60,9 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
         <Link href="/shop/sold" className={heroBtnGhost}>{t("soldArchive")} →</Link>
         {st.plus.tools.colours && <Link href="/shop/colours" className={heroBtnGhost}>{tct("title")} →</Link>}
       </PageHero>
-      <FlashAuction locale={locale} className="mx-auto mb-6 max-w-[1440px] px-4 sm:px-6" />
-      {st.features.shopWindow !== false && <ShopWindow pieces={week} labels={{ title: tsw("title"), lead: tsw("lead"), open: tsw("open"), close: tsw("close") }} className="mx-auto mb-14 max-w-[1100px] px-4 sm:px-6" />}
-      <PieceOfDay locale={locale} className="mx-auto mb-12 max-w-[1440px] px-4 sm:px-6" />
+      <FlashAuction locale={locale} className="mx-auto mb-6 max-w-[1440px] hov-x" />
+      {st.features.shopWindow !== false && <ShopWindow pieces={week} labels={{ title: tsw("title"), lead: tsw("lead"), open: tsw("open"), close: tsw("close") }} className="mx-auto mb-14 max-w-[1200px] hov-x" />}
+      <PieceOfDay locale={locale} className="mx-auto mb-12 max-w-[1440px] hov-x" />
       <div id="pieces" className="scroll-mt-20" />
       <ShopBrowser
         products={products}
@@ -75,7 +76,8 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
         signedChip={st.plus.tools.signed}
         editorial={{ image: (await getSiteImages()).atelier.fitting, quote: `${tm("line1")} ${tm("line2")} ${tm("line3")}`, caption: "House of Venus · Warszawa" }}
       />
-      <RecentlyViewed className="mx-auto max-w-[1440px] px-6 pt-20" />
+      <RecentlyViewed className="mx-auto max-w-[1440px] hov-x pt-20" />
+      <NextPages page="shop" here="/shop" />
     </>
   );
 }

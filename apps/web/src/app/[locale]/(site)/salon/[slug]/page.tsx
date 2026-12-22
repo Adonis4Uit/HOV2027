@@ -1,3 +1,5 @@
+import { EmptyBox } from "@/components/ui/EmptyBox";
+import { NextPages } from "@/components/ui/NextPages";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
@@ -33,7 +35,8 @@ export default async function Room({ params }: { params: Promise<{ locale: strin
     return body.slice(head.length).replace(/^[\s.,:;!?-]+/, "").trim();
   };
   return (
-    <div className="mx-auto max-w-[1100px] px-6 pt-12 pb-24 md:pt-20">
+    <>
+    <div className="mx-auto max-w-[1200px] hov-x pt-6 md:pt-8">
       <BackLink href="/salon">{t("back")}</BackLink>
       <header className="relative mt-8 overflow-hidden rounded-3xl border border-hairline">
         {cat.image && (
@@ -45,7 +48,7 @@ export default async function Room({ params }: { params: Promise<{ locale: strin
         <div className="relative flex items-start gap-5 p-7 md:p-12">
           <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-gold/50 bg-bg/80 text-gold backdrop-blur"><Icon name={(cat.icon ?? "star") as IconName} className="h-7 w-7" /></span>
           <div>
-            <h1 className="font-display text-[clamp(2.6rem,6vw,4.6rem)] leading-[0.92]">{tx(cat.name, locale)}</h1>
+            <h1 className="font-display hov-h1">{tx(cat.name, locale)}</h1>
             <p className="mt-3 max-w-md text-muted">{tx(cat.description, locale)}</p>
           </div>
         </div>
@@ -66,7 +69,7 @@ export default async function Room({ params }: { params: Promise<{ locale: strin
 
       <div className="mt-8">
         {!threads.length ? (
-          <p className="rounded-2xl border border-dashed border-hairline p-10 text-center text-muted">{t("empty")}</p>
+          <EmptyBox icon="users" title={t("empty")} />
         ) : (
           <ThreadPager
             per={5}
@@ -117,5 +120,7 @@ export default async function Room({ params }: { params: Promise<{ locale: strin
         )}
       </div>
     </div>
+      <NextPages page="salon" />
+    </>
   );
 }

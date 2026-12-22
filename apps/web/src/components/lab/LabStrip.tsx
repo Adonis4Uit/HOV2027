@@ -28,14 +28,14 @@ export async function LabStrip({ className, more = true }: { className?: string;
   if (!tiles.length) return null;
   return (
     <section className={cn("relative", className)}>
-      <div className="mx-auto flex max-w-[1440px] items-end justify-between gap-6 px-6">
+      <div className="mx-auto flex max-w-[1440px] items-end justify-between gap-6 hov-x">
         <div>
           <p className="text-[10px] tracking-[0.34em] text-gold uppercase">{tl("kicker")}</p>
           <h2 className="mt-3 font-display text-[clamp(2rem,4.5vw,3.4rem)] leading-[0.98]">{tl("title")}</h2>
         </div>
         {more && <Link href="/extra" className="hidden shrink-0 items-center gap-2 border-b border-current pb-1 text-[10px] tracking-[0.24em] uppercase hover:text-gold sm:inline-flex">{tl("open")} <Icon name="arrow" className="h-3.5 w-3.5" /></Link>}
       </div>
-      <ul className="hov-noscrollbar mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-6 px-6 pb-4 sm:gap-4 xl:mx-auto xl:max-w-[1440px]" data-lenis-prevent>
+      <ul className="hov-noscrollbar mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-6 hov-x pb-4 sm:gap-4 xl:mx-auto xl:max-w-[1440px]" data-lenis-prevent>
         {tiles.map((c, i) => (
           <li key={c.key} className="w-[72vw] max-w-[300px] shrink-0 snap-start sm:w-[260px]" style={{ animation: `hov-card .7s ${i * 70}ms both` }} {...(c.shop ? { "data-shop-only": "" } : {})}>
             <Link href={c.href} className="group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[22px] border border-hairline bg-[#120d16] p-5 text-[#F3ECE0] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.55)] transition-transform duration-500 ease-[var(--hov-ease)] hover:-translate-y-1">

@@ -42,20 +42,20 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
       </PageHero>
       <OracleNav current="/matrix" />
       <ArcanaRibbon locale={locale} className="mt-10" mobileArrows={(await getSettings()).floatDock.ribbonArrows} />
-      <section id="calc" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-8">
+      <section id="calc" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-8">
         <Suspense>
           <MatrixExperience />
         </Suspense>
       </section>
       {pro && (
-        <section id="pro" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+        <section id="pro" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
           <MatrixPro />
         </section>
       )}
-      <section id="year" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+      <section id="year" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
         <YearArcanum cover={(await getUiMedia())["decor.year"]} />
       </section>
-      <section className="mx-auto mt-28 grid max-w-[1440px] grid-cols-1 gap-6 px-6 md:grid-cols-3">
+      <section className="mx-auto mt-28 grid max-w-[1440px] grid-cols-1 gap-6 hov-x md:grid-cols-3">
         {(["how", "cards", "deep"] as const).map((k, i) => (
           <div key={k} className="border-t border-hairline pt-6" data-reveal="rise" style={{ ["--rd" as string]: `${i * 100}ms` }}>
             <p className="font-mono text-[10px] tracking-[0.3em] text-gold">0{i + 1}</p>
@@ -65,13 +65,13 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
         ))}
       </section>
       {/* Two dates, one wardrobe */}
-      <section id="pair" className="mx-auto mt-28 max-w-[1440px] scroll-mt-24 px-6">
+      <section id="pair" className="mx-auto mt-28 max-w-[1440px] scroll-mt-24 hov-x">
         <MatrixCompat />
       </section>
 
       {/* The 22 energies, each with its own page (Admin › Oracle › Energies). */}
       {(await sectionOn("energies")) && (
-        <section id="energies" className="mx-auto mt-24 max-w-[1440px] scroll-mt-24 px-6">
+        <section id="energies" className="mx-auto mt-24 max-w-[1440px] scroll-mt-24 hov-x">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-[11px] tracking-[0.32em] text-gold uppercase">{te("kicker")}</p>
@@ -89,7 +89,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
 
       {/* The seven lines of purpose, each with its picture (Admin › Images › Destiny lines). */}
       <section id="lines" className="mt-28 scroll-mt-24 bg-[#0C0B0D] py-20 text-[#EDE6DA] md:py-28">
-        <div className="mx-auto max-w-[1440px] px-6">
+        <div className="mx-auto max-w-[1440px] hov-x">
           <div className="grid gap-6 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <p className="text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase" data-reveal="rise">{t("linesKicker")}</p>
@@ -97,7 +97,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
             </div>
             <p className="text-[15px] leading-relaxed text-[#EDE6DA]/70 md:col-span-5" data-reveal="rise">{t("linesLead")}</p>
           </div>
-          <div className="-mx-6 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0 lg:gap-5">
+          <div className="hov-bleed hov-x mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0 lg:gap-5">
             {PURPOSE_KEYS.map((k, i) => (
               <article key={k} className={`group relative w-[72vw] shrink-0 snap-start overflow-hidden bg-black sm:w-[46vw] md:w-auto ${i === 0 ? "md:col-span-2 md:row-span-2" : ""}`} data-reveal="rise" style={{ ["--rd" as string]: `${i * 70}ms` }}>
                 <div className={`relative ${i === 0 ? "aspect-[4/5] md:aspect-auto md:h-full md:min-h-[520px]" : "aspect-[4/5]"}`}>
@@ -118,7 +118,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
           </div>
         </div>
       </section>
-      <div className="mx-auto mt-16 flex max-w-[1440px] flex-wrap gap-4 px-6">
+      <div className="mx-auto mt-16 flex max-w-[1440px] flex-wrap gap-4 hov-x">
         <Link href="/tarot" className="inline-flex h-12 items-center gap-3 border border-ink px-8 text-[11px] tracking-[0.24em] uppercase hover:bg-ink hover:text-bg"><Icon name="tarot" className="h-4 w-4" /> {t("toTarot")}</Link>
         <Link href="/numerology" className="inline-flex h-12 items-center gap-3 border border-ink px-8 text-[11px] tracking-[0.24em] uppercase hover:bg-ink hover:text-bg"><Icon name="numerology" className="h-4 w-4" /> {t("toNumerology")}</Link>
       </div>

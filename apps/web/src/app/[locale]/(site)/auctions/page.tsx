@@ -1,3 +1,5 @@
+import { EmptyBox } from "@/components/ui/EmptyBox";
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -48,10 +50,11 @@ export default async function AuctionsPage({ params }: { params: Promise<{ local
     </Link>
   );
   return (
-    <div className="pb-24">
-      <ExtrasHead kicker={t("kicker")} title={t("pageTitle")} lead={t("lead")} />
-      <section className="mx-auto max-w-[1100px] px-6">
-        {live.length ? <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{live.map((r) => card(r, true))}</div> : <p className="rounded-3xl border border-hairline p-8 text-center text-muted">{t("none")}</p>}
+    <>
+    <div>
+      <ExtrasHead up={["shop"]} kicker={t("kicker")} title={t("pageTitle")} lead={t("lead")} />
+      <section className="mx-auto max-w-[1200px] hov-x">
+        {live.length ? <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{live.map((r) => card(r, true))}</div> : <EmptyBox icon="star" title={t("none")} />}
         {past.length > 0 && (
           <>
             <h2 className="mt-20 text-[11px] tracking-[0.28em] text-muted uppercase">{t("past")}</h2>
@@ -60,5 +63,7 @@ export default async function AuctionsPage({ params }: { params: Promise<{ local
         )}
       </section>
     </div>
+      <NextPages page="auctions" here="/auctions" />
+    </>
   );
 }

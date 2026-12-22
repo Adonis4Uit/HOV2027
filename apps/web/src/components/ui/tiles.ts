@@ -1,0 +1,40 @@
+import { ARCANA } from "@/lib/tarot";
+import { TILE_KEYS, type TileKey } from "@/lib/page-look";
+import type { SectionKey } from "@/lib/sections";
+import { getSettings } from "@/lib/settings";
+import { getZine } from "@/lib/zine-server";
+import type { getSiteImages } from "@/lib/site-media";
+
+export const imgSrc = (x: unknown): string => (typeof x === "string" ? x : (x as { src?: string })?.src ?? "");
+
+/** The picture of every tile, taken from the site images (Admin › Images and video), so the owner can change them. */
+export function tilePictures(im: Awaited<ReturnType<typeof getSiteImages>>, sign = "libra"): Record<TileKey, string> {
+  const P = im.pages as Record<string, string>;
+  const pl = im.planets as Record<string, string>;
+  const of = (r: unknown, k: string) => imgSrc((r as Record<string, unknown>)[k]);
+  return {
+    shop: P.shop!, drops: P.drops!, sold: imgSrc(im.atelier.archive), compare: of(im.looks, "gemini"), colours: of(im.looks, "taurus"), auctions: of(im.drops, "leo"), looks: of(im.looks, "leo"), gifts: P.gifts!, care: imgSrc(im.atelier.repair), tradein: imgSrc(im.atelier.packaging), velvet: of(im.portraits, "scorpio"), hunt: of(im.stills, "gemini"),
+    passport: P.calculator!, signs: of(im.emblems, sign), quiz: of(im.portraits, "pisces"), wardrobe: of(im.stills, sign), fitting: imgSrc(im.atelier.fitting), scanner: P.scanner!, birthday: of(im.drops, sign), icons: of(im.portraits, "leo"), dateNight: of(im.looks, "scorpio"),
+    astrology: P.astrology!, today: pl.moon!, horoscope: pl.sun!, planets: pl.venus!, houses: pl.earth!, calendar: pl.saturn!, glossary: pl.mercury!,
+    numerology: P.numerology!, matrix: P.matrix!, energies: imgSrc(ARCANA[5]!.image), tarot: P.tarot!, numbers: imgSrc(ARCANA[9]!.image), calculators: imgSrc(ARCANA[1]!.image), reports: P.readings!, readings: of(im.oracle, sign),
+    journal: P.journal!, zine: P.newsletter!, podcast: of(im.portraits, "gemini"), salon: P.warsaw!, members: of(im.portraits, "libra"), social: P.social!, atelier: imgSrc(im.atelier.fitting), about: P.mirror!, help: P.account!, shipping: imgSrc(im.atelier.packaging), documents: P.checkout!, extra: of(im.oracle, "aquarius"), news: of(im.stills, "aquarius"), account: P.account!,
+  };
+}
+
+/** Is the page of a tile open to visitors? The same switches the pages themselves look at, so no tile leads to a 404. */
+export async function openTiles(): Promise<(k: TileKey) => boolean> {
+  const [s, zine] = await Promise.all([getSettings(), getZine()]);
+  const sec = (k: SectionKey) => s.sections[k] !== false;
+  const f = s.features as Record<string, boolean>;
+  const lab = s.lab as unknown as Record<string, boolean>;
+  const plus = s.plus.tools;
+  const shop = s.shopEnabled;
+  const off: Partial<Record<TileKey, boolean>> = {
+    shop: !shop, drops: !shop || !sec("drops"), sold: !shop, compare: !shop || !plus.compare, colours: !plus.colours, auctions: !shop || !f.auction, looks: !f.lookOfWeek && !f.challenges, gifts: !sec("gifts") || (!shop && !sec("readings")), care: !f.careGuide, tradein: !lab.tradein, velvet: !shop, hunt: !lab.hunt,
+    passport: !sec("calculator"), signs: !sec("venus"), quiz: !f.quiz, wardrobe: !["wheel", "tension", "decans", "scent", "palette", "sound", "light", "story", "birthday"].some((k) => lab[k]), fitting: !sec("fitting"), scanner: !sec("scanner"), birthday: !f.birthdaySurprise, icons: !plus.icons, dateNight: !lab.datenight,
+    astrology: !sec("astrology"), today: !lab.today, horoscope: !lab.horoscope, planets: !plus.planets, houses: !plus.houses, calendar: !plus.calendar, glossary: !plus.glossary,
+    numerology: !sec("numerology"), matrix: !sec("matrix"), energies: !sec("energies"), tarot: !sec("tarot"), numbers: !sec("numbers"), calculators: !sec("calculators"), reports: !sec("reports"), readings: !sec("readings"),
+    journal: !sec("journal"), zine: !sec("zine") || !zine.enabled, podcast: !s.podcast.on, salon: !sec("community"), members: !sec("community"), social: !sec("social"), atelier: !sec("atelier"), about: !sec("about"), help: !sec("help"), news: !s.clientNews.on,
+  };
+  return (k) => TILE_KEYS.includes(k) && !off[k];
+}

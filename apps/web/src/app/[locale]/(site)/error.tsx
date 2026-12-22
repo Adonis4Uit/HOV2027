@@ -31,7 +31,7 @@ export default function SiteError({ error, reset }: { error: Error & { digest?: 
     }).catch(() => {});
   }, [error]);
   return (
-    <section className="mx-auto flex min-h-[70svh] max-w-xl flex-col items-center justify-center px-6 py-24 text-center">
+    <section className="mx-auto flex min-h-[70svh] max-w-xl flex-col items-center justify-center hov-x py-24 text-center">
       <span aria-hidden className="font-display text-6xl text-gold">♀</span>
       <p className="mt-6 text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>
       <h1 className="mt-4 font-display text-[clamp(2.2rem,6vw,3.6rem)] leading-[0.95]">{auto ? t("reloading") : t("title")}</h1>

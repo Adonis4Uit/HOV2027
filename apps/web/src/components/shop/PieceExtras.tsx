@@ -156,7 +156,7 @@ export function PieceStoryBlock({ story, title }: { story: PieceStory; title: st
   if (!on) return null;
   const tl = (story.timeline ?? []).filter((x) => x.text?.trim());
   return (
-    <section className="mx-auto max-w-[1440px] px-6 pt-24">
+    <section className="mx-auto max-w-[1440px] hov-x pt-24">
       <div className="grid grid-cols-12 gap-x-6 gap-y-10">
         <div className="col-span-12 lg:col-span-5">
           <p className="text-[11px] tracking-[0.32em] text-gold uppercase">{t("kicker")}</p>

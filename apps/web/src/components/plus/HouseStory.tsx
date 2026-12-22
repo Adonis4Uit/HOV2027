@@ -12,7 +12,7 @@ export async function HouseStoryCard({ maker, locale }: { maker: string | null |
   const t = await getTranslations("HouseStory");
   const text = story.extract.length > 700 ? `${story.extract.slice(0, 700).replace(/\s+\S*$/, "")}…` : story.extract;
   return (
-    <section className="mx-auto max-w-[1440px] px-4 pt-20 sm:px-6">
+    <section className="mx-auto max-w-[1440px] hov-x pt-20">
       <div className="grid gap-6 rounded-[28px] border border-hairline p-6 md:grid-cols-[1fr_auto] md:p-10">
         <div className="min-w-0">
           <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("kicker")}</p>

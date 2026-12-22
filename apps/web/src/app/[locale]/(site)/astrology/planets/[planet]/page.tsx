@@ -1,3 +1,4 @@
+import { PageTitle } from "@/components/ui/InnerHead";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { HubTiles } from "@/components/ui/HubTiles";
@@ -51,14 +52,17 @@ export default async function PlanetPage({ params }: { params: Promise<{ locale:
   const feat = settings.features as unknown as Record<string, boolean>;
   const box = "rounded-[24px] border border-hairline p-6 md:p-8";
   return (
-    <div className="pb-20">
+    <div>
       <section className="relative overflow-hidden bg-[#07060A] text-[#F3ECE0]">
         <div aria-hidden className="absolute inset-0 opacity-70" style={{ background: `radial-gradient(55% 70% at 78% 40%, ${col[0]}55, transparent 70%), radial-gradient(40% 50% at 10% 90%, ${col[2]}55, transparent 70%)` }} />
-        <div className="relative mx-auto grid max-w-[1440px] items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1fr_auto] md:py-24">
+        <div className="relative mx-auto grid max-w-[1440px] items-center gap-10 hov-x pt-6 pb-14 md:grid-cols-[1fr_auto] md:pt-8 md:pb-20">
           <div className="min-w-0">
-            <Link href="/astrology/planets" className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase hover:underline">← {t("all")}</Link>
-            <p className="mt-6 font-display text-6xl leading-none text-[#C6A15B]">{GLYPH[planet]}</p>
-            <h1 className="mt-3 font-display text-[clamp(2.8rem,8vw,5.6rem)] leading-[0.92]">{name}</h1>
+            <PageTitle
+              tone="dark"
+              up={["astrology", "planets"]}
+              kicker={<span className="font-display text-6xl leading-none tracking-normal">{GLYPH[planet]}</span>}
+              title={name}
+            />
             <p className="mt-4 max-w-xl font-display text-2xl text-white/85 italic">{k("tag")}</p>
             <p className="mt-4 text-[11px] tracking-[0.2em] text-white/55 uppercase">{k("words")}</p>
             <div className="mt-7 inline-flex flex-wrap items-center gap-3 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 backdrop-blur">
@@ -96,7 +100,7 @@ export default async function PlanetPage({ params }: { params: Promise<{ locale:
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1440px] space-y-6 px-4 pt-12 sm:px-6 md:pt-16">
+      <div className="mx-auto max-w-[1440px] space-y-6 hov-x pt-12 md:pt-16">
         {planet === "venus" && feat.venusRose !== false && (
           <VenusRose locale={locale} labels={{ title: t("rose.title"), lead: t("rose.lead"), replay: t("rose.replay"), meet: t("rose.meet"), hint: t("rose.hint"), flat: t("rose.flat"), tower: t("rose.tower"), years: t("rose.years") }} />
         )}
@@ -158,7 +162,7 @@ export default async function PlanetPage({ params }: { params: Promise<{ locale:
         {pieces.length > 0 && (
           <section className="pt-8">
             <h2 className="font-display text-[clamp(1.8rem,4vw,2.8rem)] leading-none">{t("pieces")}</h2>
-            <ul className="hov-noscrollbar -mx-4 mt-6 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6">
+            <ul className="hov-noscrollbar hov-bleed hov-x mt-6 flex snap-x gap-4 overflow-x-auto pb-2">
               {pieces.map((p) => {
                 const im = productImage(p);
                 return (

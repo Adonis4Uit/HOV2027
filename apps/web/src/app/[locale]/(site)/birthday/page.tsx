@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import { DeckFace, DeckText } from "@/components/matrix/DeckBits";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -36,7 +37,7 @@ export default async function BirthdayPage({ params }: { params: Promise<{ local
     return (
       <div className="pb-24">
         {head}
-        <p className="mx-auto max-w-xl px-6 text-center"><Link href="/login?next=/birthday" className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-6 text-[10px] tracking-[0.2em] text-bg uppercase"><Icon name="lock" className="h-4 w-4" /> {t("signIn")}</Link></p>
+        <p className="mx-auto max-w-xl hov-x text-center"><Link href="/login?next=/birthday" className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-6 text-[10px] tracking-[0.2em] text-bg uppercase"><Icon name="lock" className="h-4 w-4" /> {t("signIn")}</Link></p>
       </div>
     );
   const birth = (profile?.birth_date as string | null) ?? null;
@@ -44,7 +45,7 @@ export default async function BirthdayPage({ params }: { params: Promise<{ local
     return (
       <div className="pb-24">
         {head}
-        <p className="mx-auto max-w-xl px-6 text-center text-muted">{t("noBirth")} <Link href="/account/settings" className="underline decoration-gold underline-offset-4">{t("addBirth")}</Link></p>
+        <p className="mx-auto max-w-xl hov-x text-center text-muted">{t("noBirth")} <Link href="/account/settings" className="underline decoration-gold underline-offset-4">{t("addBirth")}</Link></p>
       </div>
     );
   const now = new Date();
@@ -74,9 +75,10 @@ export default async function BirthdayPage({ params }: { params: Promise<{ local
   })() : null;
   const fmt = (d: Date, time = false) => d.toLocaleString(locale, { day: "numeric", month: "long", year: "numeric", ...(time ? { hour: "2-digit", minute: "2-digit", timeZone: (profile?.birth_tz as string) || "Europe/Warsaw" } : {}) });
   return (
-    <div className="pb-24">
+    <>
+    <div>
       <ExtrasHead icon="gift" kicker={t("kicker")} title={name ? t("titleName", { name }) : t("title")} lead={days > 0 ? t("countdown", { days }) : days > -20 ? t("happy") : t("lead")} />
-      <section className="mx-auto grid max-w-[1100px] gap-6 px-6 md:grid-cols-[1fr_1.2fr]">
+      <section className="mx-auto grid max-w-[1200px] gap-6 hov-x md:grid-cols-[1fr_1.2fr]">
         <div className="rounded-3xl bg-[#0C0B0D] p-6 text-[#EDE6DA] md:p-8">
           <p className="text-[11px] tracking-[0.28em] text-[#C9A46A] uppercase">{t("returnTitle")}</p>
           {ret ? (
@@ -122,7 +124,7 @@ export default async function BirthdayPage({ params }: { params: Promise<{ local
         </div>
       </section>
       {cap && (
-        <section id="capsule" className="mx-auto mt-10 max-w-[1100px] scroll-mt-24 px-6">
+        <section id="capsule" className="mx-auto mt-10 max-w-[1200px] scroll-mt-24 hov-x">
           <div className="rounded-3xl border border-hairline p-6 md:p-10">
             <p className="flex items-center gap-2 text-[11px] tracking-[0.28em] text-gold uppercase"><Icon name="gift" className="h-4 w-4" /> {t("capTitle")}</p>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{t("capLead", { venus: cap.names[cap.vr] ?? cap.vr, moon: cap.names[cap.mr] ?? cap.mr })}</p>
@@ -171,5 +173,7 @@ export default async function BirthdayPage({ params }: { params: Promise<{ local
         </section>
       )}
     </div>
+      <NextPages page="birthday" here="/birthday" />
+    </>
   );
 }

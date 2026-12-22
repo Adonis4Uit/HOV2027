@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import { DeckFace } from "@/components/matrix/DeckBits";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -48,7 +49,7 @@ export default async function EnergyPage({ params }: { params: Promise<{ locale:
         <Link href="/matrix" className={heroBtn}><Icon name="matrix" className="h-4 w-4" />{t("calc")}</Link>
         <Link href="/matrix/energy" className={heroBtnGhost}>{t("all")}</Link>
       </PageHero>
-      <article className="mx-auto max-w-[1180px] px-6 py-14 md:py-20">
+      <article className="mx-auto max-w-[1200px] hov-x py-14 md:py-20">
         <div className="grid gap-10 md:grid-cols-[minmax(0,280px)_1fr] md:items-start">
           <div className="mx-auto w-full max-w-[260px] md:sticky md:top-28">
             <div className="relative aspect-[2/3] overflow-hidden rounded-lg shadow-[0_30px_60px_-30px_rgba(0,0,0,.6)]">
@@ -109,12 +110,13 @@ export default async function EnergyPage({ params }: { params: Promise<{ locale:
         </div>
       </article>
       {s.gen.on && (await sectionOn("reports")) && shop.length > 0 && (
-        <section className="mx-auto max-w-[1440px] px-6 pb-20">
+        <section className="mx-auto max-w-[1440px] hov-x pb-20">
           <h2 className="font-display text-3xl">{t("deep")}</h2>
           <p className="mt-2 max-w-2xl text-muted">{t("deepText")}</p>
           <div className="mt-8"><SiteReportShop items={shop} launch={s.gen.launch} compact /></div>
         </section>
       )}
+      <NextPages page="energies" tight />
     </>
   );
 }

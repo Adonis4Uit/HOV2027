@@ -1,3 +1,5 @@
+import { InnerHead } from "@/components/ui/InnerHead";
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Icon } from "@/components/icons/Icon";
@@ -22,11 +24,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const docs = await Promise.all(LEGAL_SLUGS.map((s) => getLegalDoc(s, locale)));
   const lead = (b: string) => (b.split("\n").find((l) => l.startsWith("^ ")) ?? b.split("\n").find((l) => l && !l.startsWith("#")) ?? "").replace(/^\^ /, "").replace(/\*\*|\[|\]\([^)]*\)/g, "").slice(0, 150);
   return (
-    <section className="mx-auto max-w-[1100px] px-6 pt-14 pb-24 md:pt-20">
-      <p className="hov-rise text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>
-      <h1 className="mt-5 font-display text-[clamp(2.4rem,6vw,4.6rem)] leading-[0.98]"><span className="hov-mask"><span>{t("hub")}</span></span></h1>
-      <p className="hov-rise mt-5 max-w-2xl text-muted [animation-delay:120ms]">{t("hubLead")}</p>
-      <ul className="mt-12 grid gap-4 md:grid-cols-2" data-stagger>
+    <>
+      <InnerHead width="mid" up={["help"]} kicker={t("kicker")} title={t("hub")} lead={t("hubLead")} />
+      <section className="hov-x mx-auto max-w-[1200px]">
+      <ul className="grid gap-4 md:grid-cols-2" data-stagger>
         {docs.map((d) => (
           <li key={d.slug} className="group relative flex flex-col rounded-3xl border border-hairline bg-surface p-6 transition-colors hover:border-gold">
             <Link href={`/${d.slug}`} className="flex items-start gap-4">
@@ -47,6 +48,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         ))}
       </ul>
       <div className="mt-12"><CookieSettingsButton label={t("cookieSettings")} /></div>
-    </section>
+      </section>
+      <NextPages page="documents" here="/documents" />
+    </>
   );
 }

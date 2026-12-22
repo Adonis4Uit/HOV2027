@@ -1,3 +1,6 @@
+import { InnerHead } from "@/components/ui/InnerHead";
+import { NextPages } from "@/components/ui/NextPages";
+import { EmptyBox } from "@/components/ui/EmptyBox";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -22,17 +25,17 @@ export default async function WhatsNewPage({ params }: { params: Promise<{ local
   setRequestLocale(locale);
   const s = await getSettings();
   if (!s.clientNews.on) notFound();
-  const t = await getTranslations("ClientNews");
+  const [t, tn] = await Promise.all([getTranslations("ClientNews"), getTranslations("Nav")]);
   const fmt = await getFormatter();
   const L = (locale === "en" || locale === "it" ? locale : "pl") as "pl" | "en" | "it";
   const list = publicNews(s);
   const days = [...new Set(list.map((n) => n.date))];
   return (
-    <div className="mx-auto max-w-[1100px] px-6 pt-14 pb-24 md:pt-24">
-      <h1 className="font-display text-[clamp(2.8rem,8vw,6rem)] leading-[0.92]">{t("title")}</h1>
-      <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">{t("lead")}</p>
-      {!list.length && <p className="mt-12 text-muted">{t("empty")}</p>}
-      <div className="mt-14 space-y-16">
+    <>
+      <InnerHead width="mid" up={["home"]} title={t("title")} lead={t("lead")} />
+      <div className="hov-x mx-auto max-w-[1200px]">
+      {!list.length && <EmptyBox icon="star" title={t("empty")} href="/shop" cta={tn("shop")} />}
+      <div className="space-y-16">
         {days.map((d) => (
           <section key={d} className="grid gap-5 md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
             <h2 className="font-display text-2xl leading-tight text-gold md:sticky md:top-28 md:self-start">{fmt.dateTime(new Date(`${d}T12:00:00`), { day: "numeric", month: "long", year: "numeric" })}</h2>
@@ -53,6 +56,8 @@ export default async function WhatsNewPage({ params }: { params: Promise<{ local
           </section>
         ))}
       </div>
-    </div>
+      </div>
+      <NextPages page="news" here="/whats-new" />
+    </>
   );
 }

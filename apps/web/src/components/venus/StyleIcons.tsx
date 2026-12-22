@@ -42,7 +42,7 @@ export async function StyleIconsBlock({ sign, journal, allOn, className }: { sig
   if (!two.length) return null;
   const name = signsIn[sign] ?? sign;
   return (
-    <section id="icons" className={cn("mx-auto max-w-[1440px] scroll-mt-32 px-6", className)}>
+    <section id="icons" className={cn("mx-auto max-w-[1440px] scroll-mt-32 hov-x", className)}>
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div className="max-w-2xl">
           <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("signKicker")}</p>

@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { OracleNav } from "@/components/oracle/OracleNav";
 import { notFound } from "next/navigation";
@@ -39,7 +40,7 @@ export default async function ReportsPage({ params }: { params: Promise<{ locale
         <Link href="/account/reports" className="inline-flex min-h-12 items-center gap-2 border border-white/40 px-6 text-[11px] tracking-[0.24em] text-white uppercase backdrop-blur-sm hover:bg-white/10"><Icon name="journal" className="h-4 w-4" />{t("mine")}</Link>
       </PageHero>
       <OracleNav current="/reports" />
-      <section className="mx-auto max-w-[1440px] px-6 py-14 md:py-20">
+      <section className="mx-auto max-w-[1440px] hov-x py-14 md:py-20">
         <ul className="mb-12 grid gap-4 sm:grid-cols-3">
           {why.map(([ic, a, b], i) => (
             <li key={a} className="flex gap-4 border border-hairline p-5">
@@ -64,6 +65,7 @@ export default async function ReportsPage({ params }: { params: Promise<{ locale
           </div>
         )}
       </section>
+      <NextPages page="reports" here="/reports" tight />
     </>
   );
 }

@@ -67,7 +67,7 @@ export function AccountNav({ hide = [] }: { hide?: string[] }) {
         </div>
       )}
     </div>
-    <nav ref={nav} className="-mx-6 overflow-x-auto scroll-smooth px-6 [scrollbar-width:none] lg:mx-0 lg:overflow-visible lg:px-0">
+    <nav ref={nav} className="hov-bleed hov-x overflow-x-auto scroll-smooth [scrollbar-width:none] lg:mx-0 lg:overflow-visible lg:px-0">
       <ul className="flex gap-2 lg:flex-col lg:gap-1">
         {staff && (
           <li className="lg:mb-4">

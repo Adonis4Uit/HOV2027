@@ -45,21 +45,21 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
     <>
       <PageHero page="numerology" image={heroImg.numerology} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-14" />
       <OracleNav current="/numerology" />
-      <section className="mx-auto max-w-[1440px] px-6">
+      <section className="mx-auto max-w-[1440px] hov-x">
         <Suspense>
           <NumerologyExperience signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))} />
         </Suspense>
       </section>
 
       {(await sectionOn("angelHours")) && (
-        <section id="angel" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-24">
+        <section id="angel" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-24">
           <AngelHours />
         </section>
       )}
 
       {/* Number of the day */}
       <section className="mt-28 bg-[#0C0B0D] text-[#EDE6DA]">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 py-20 md:grid-cols-[auto_1fr] md:py-24">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-10 hov-x py-20 md:grid-cols-[auto_1fr] md:py-24">
           <span className="relative mx-auto block h-44 w-44 animate-[hov-float_7s_ease-in-out_infinite] drop-shadow-[0_14px_40px_rgba(201,164,106,.35)] md:h-56 md:w-56">
             {ui[`number.${today}`] && <Image src={ui[`number.${today}`]!} alt={String(today)} fill sizes="224px" className="object-contain" />}
           </span>
@@ -72,28 +72,28 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
         </div>
       </section>
 
-      {(await getSettings()).features.nameNumber !== false && <section id="name" className="mx-auto max-w-[1440px] scroll-mt-28 px-6 pt-24 md:pt-32"><NameNumber /></section>}
+      {(await getSettings()).features.nameNumber !== false && <section id="name" className="mx-auto max-w-[1440px] scroll-mt-28 hov-x pt-24 md:pt-32"><NameNumber /></section>}
 
       {/* The letters */}
-      <section className="mx-auto max-w-[1440px] px-6 pt-24 md:pt-32">
+      <section className="mx-auto max-w-[1440px] hov-x pt-24 md:pt-32">
         <Cycles />
       </section>
-      <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-20">
+      <section className="mx-auto max-w-[1440px] hov-x pt-16 md:pt-20">
         <NumberCompat />
       </section>
-      <section id="couple" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-16 md:pt-20">
+      <section id="couple" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-16 md:pt-20">
         <CoupleNumbers />
       </section>
-      <section id="square" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-24 md:pt-32">
+      <section id="square" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-24 md:pt-32">
         <PythagorasSquare />
       </section>
 
-      <section className="mx-auto max-w-[1440px] px-6 pt-24 md:pt-32">
+      <section className="mx-auto max-w-[1440px] hov-x pt-24 md:pt-32">
         <LetterGrid labels={{ kicker: tx("gridKicker"), title: tx("gridTitle"), lead: tx("gridLead"), ph: tx("gridPh"), total: tx("gridTotal"), vowels: tx("gridVowels"), consonants: tx("gridConsonants") }} />
       </section>
 
       {/* Master numbers and the nine */}
-      <section className="mx-auto max-w-[1440px] px-6 pt-24 md:pt-32 md:pb-10">
+      <section className="mx-auto max-w-[1440px] hov-x pt-24 md:pt-32 md:pb-10">
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{tx("allKicker")}</p>
         <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{tx("allTitle")}</h2>
         <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden border border-hairline bg-hairline sm:grid-cols-3 lg:grid-cols-4" data-stagger>

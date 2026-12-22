@@ -1,3 +1,4 @@
+import { EmptyBox } from "@/components/ui/EmptyBox";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
@@ -17,11 +18,7 @@ export default async function MyReports({ params }: { params: Promise<{ locale: 
   const rows = (data as GenOrder[] | null) ?? [];
   if (!rows.length)
     return (
-      <div className="border border-dashed border-hairline p-12 text-center">
-        <Icon name="journal" className="mx-auto h-8 w-8 text-gold" />
-        <p className="mt-6 font-display text-2xl italic">{t("empty")}</p>
-        <Link href="/reports" className="mt-6 inline-block border-b border-ink pb-1 text-[11px] tracking-[0.24em] uppercase">{t("discover")}</Link>
-      </div>
+      <EmptyBox icon="journal" title={t("empty")} href="/reports" cta={t("discover")} />
     );
   return (
     <ul className="space-y-4">

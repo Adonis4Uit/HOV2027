@@ -18,7 +18,7 @@ export default async function NotFound() {
         <Image src={img} alt="" fill preload sizes="100vw" className="hov-kenburns object-cover opacity-60" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(12,11,13,.35),rgba(12,11,13,.92)_75%)]" />
       </div>
-      <div className="mx-auto flex min-h-[78svh] max-w-[900px] flex-col items-center justify-center px-6 py-24 text-center">
+      <div className="mx-auto flex min-h-[78svh] max-w-[900px] flex-col items-center justify-center hov-x py-24 text-center">
         <p className="hov-rise font-mono text-[11px] tracking-[0.4em] text-[#C9A46A]">404 · {t("kicker")}</p>
         <h1 className="mt-6 font-display text-[clamp(3rem,9vw,7rem)] leading-[0.9] tracking-[-0.03em]">
           <span className="hov-mask"><span>{t("title1")}</span></span>{" "}

@@ -1,4 +1,5 @@
 "use client";
+import { EmptyBox } from "@/components/ui/EmptyBox";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -310,7 +311,7 @@ export function MyCertificates({ empty, open }: { empty: string; open: string })
   const bought = useBought();
   const loc = useLocale();
   if (bought === null) return <p className="text-sm text-muted">…</p>;
-  if (!bought.length) return <p className="rounded-3xl border border-dashed border-hairline p-10 text-center text-sm text-muted">{empty}</p>;
+  if (!bought.length) return <EmptyBox icon="shield" title={empty} />;
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {bought.map((b) => (

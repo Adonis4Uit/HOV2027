@@ -1,3 +1,4 @@
+import { EmptyBox } from "@/components/ui/EmptyBox";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -26,8 +27,8 @@ export default async function SharedWishlist({ params }: { params: Promise<{ loc
   return (
     <div className="pb-24">
       <ExtrasHead icon="gift" kicker={t("pageKicker")} title={w.name ? t("pageTitle", { name: w.name }) : t("pageTitleAnon")} lead={t("pageLead")} />
-      <section className="mx-auto grid max-w-[1100px] grid-cols-2 gap-x-6 gap-y-12 px-6 lg:grid-cols-3">
-        {w.items.length === 0 && <p className="col-span-full rounded-3xl border border-hairline p-8 text-center text-muted">{t("empty")}</p>}
+      <section className="mx-auto grid max-w-[1200px] grid-cols-2 gap-x-6 gap-y-12 hov-x lg:grid-cols-3">
+        {w.items.length === 0 && <EmptyBox className="col-span-full" icon="heart" title={t("empty")} />}
         {w.items.map((p) => (
           <Link key={p.slug} href={`/shop/${p.slug}`} className="group block">
             <div className="relative aspect-[3/4] overflow-hidden bg-ink/5">

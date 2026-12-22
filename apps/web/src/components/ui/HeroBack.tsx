@@ -39,7 +39,7 @@ export function HeroBack() {
   return (
     <div className="pointer-events-none relative z-20">
       {/* In the flow (not floating): it takes its own row above the cover's texts, so it never covers them. */}
-      <div className="mx-auto max-w-[1440px] px-4 pt-4 sm:px-6 md:pt-6">
+      <div className="mx-auto max-w-[1440px] hov-x pt-4 md:pt-6">
         <button type="button" onClick={go} aria-label={t("back")} className="hov-back group pointer-events-auto relative inline-flex h-9 items-center gap-2 overflow-hidden rounded-full border border-[#EDE6DA]/25 bg-[#0C0B0D]/35 py-0 pr-4 pl-1 text-[10px] tracking-[0.26em] whitespace-nowrap text-[#EDE6DA] uppercase backdrop-blur-md transition-[border-color,background-color,box-shadow] duration-500 hover:border-[#C9A46A]/80 hover:bg-[#0C0B0D]/55 hover:shadow-[0_0_24px_-6px_rgba(201,164,106,.7)] focus-visible:outline-2 focus-visible:outline-[#C9A46A]">
           <span aria-hidden className="hov-back-shine pointer-events-none absolute inset-0" />
           <span aria-hidden className="relative grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#EDE6DA]/12 text-[#C9A46A] ring-1 ring-[#C9A46A]/40 transition-colors duration-500 group-hover:bg-[#C9A46A] group-hover:text-[#0C0B0D]">

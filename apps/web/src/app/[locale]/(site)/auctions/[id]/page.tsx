@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -22,13 +23,14 @@ export default async function AuctionPage({ params }: { params: Promise<{ locale
   const img = a.image || p?.images?.[0] || null;
   const note = (a.note as Record<string, string> | null)?.[locale] || (a.note as Record<string, string> | null)?.en || "";
   return (
-    <div className="mx-auto max-w-[1100px] px-6 pt-8 pb-24">
+    <>
+    <div className="mx-auto max-w-[1200px] hov-x pt-8">
       <BackLink href="/auctions">{t("back")}</BackLink>
       <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-2">
         <div className="relative aspect-[4/5] overflow-hidden bg-ink/5">{img && <Image src={img} alt={a.title} fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />}</div>
         <div>
           <p className="text-[11px] tracking-[0.3em] text-gold uppercase">{t("kicker")}</p>
-          <h1 className="mt-3 font-display text-[clamp(2.2rem,5vw,4rem)] leading-[0.95]">{a.title}</h1>
+          <h1 className="mt-3 font-display hov-h1">{a.title}</h1>
           {p && <p className="mt-3 text-[11px] tracking-[0.24em] text-muted uppercase">{[p.era, p.maker, p.size, p.fabric].filter(Boolean).join(" · ")}</p>}
           {note && <p className="mt-6 text-[15px] leading-relaxed whitespace-pre-line text-muted">{note}</p>}
           <div className="mt-8"><AuctionRoom id={a.id} /></div>
@@ -36,5 +38,7 @@ export default async function AuctionPage({ params }: { params: Promise<{ locale
         </div>
       </div>
     </div>
+      <NextPages page="auctions" />
+    </>
   );
 }

@@ -1,3 +1,4 @@
+import { EmptyBox } from "@/components/ui/EmptyBox";
 import { PassportBook } from "@/components/account/PassportBook";
 import type { Sign } from "@hov/astro/zodiac";
 import Image from "next/image";
@@ -87,11 +88,7 @@ export default async function PassportsPage({ params }: { params: Promise<{ loca
       </div>
 
       {cards.length === 0 ? (
-        <div className="border border-dashed border-hairline p-10 text-center">
-          <p className="font-display text-2xl">{t("emptyTitle")}</p>
-          <p className="mx-auto mt-2 max-w-md text-sm text-muted">{t("emptyLead")}</p>
-          <Link href="/calculator" className="mt-6 inline-flex min-h-11 items-center justify-center bg-ink px-6 text-[11px] tracking-[0.2em] text-bg uppercase">{t("mine")}</Link>
-        </div>
+        <EmptyBox icon="calculator" title={t("emptyTitle")} text={t("emptyLead")} href="/calculator" cta={t("mine")} />
       ) : (
         <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {cards.map((c, i) => {

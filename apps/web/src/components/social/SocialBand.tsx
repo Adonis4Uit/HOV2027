@@ -21,7 +21,7 @@ export async function SocialBand() {
         <div className="absolute -top-40 left-1/4 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(110,35,64,.45),transparent_65%)] blur-2xl" />
         <div className="absolute -bottom-40 right-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(201,164,106,.18),transparent_65%)] blur-2xl" />
       </div>
-      <div className="mx-auto grid max-w-[1440px] gap-8 px-6 md:grid-cols-12 md:items-end">
+      <div className="mx-auto grid max-w-[1440px] gap-8 hov-x md:grid-cols-12 md:items-end">
         <div className="md:col-span-7">
           <p className="flex items-center gap-3 text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase" data-reveal="rise">
             <span className="h-px w-8 bg-[#C9A46A]/70" /> {t("bandKicker")} · {ig?.handle ?? "@houseofvenus.pl"}
@@ -92,7 +92,7 @@ function Ribbon({ posts, openLabel }: { posts: SocialPost[]; openLabel: (n: stri
 function Collage({ images, title, lead }: { images: (string | import("next/image").StaticImageData)[]; title: string; lead: string }) {
   const rot = [-7, 4, -2, 6, -4];
   return (
-    <div className="mx-auto mt-14 grid max-w-[1440px] items-center gap-10 px-6 md:grid-cols-12">
+    <div className="mx-auto mt-14 grid max-w-[1440px] items-center gap-10 hov-x md:grid-cols-12">
       <div className="relative h-[300px] md:col-span-7 md:h-[380px]">
         {images.map((src, i) => (
           <div key={i} className="absolute top-1/2 w-[38%] max-w-[210px] -translate-y-1/2 rounded-xl bg-[#EDE6DA] p-2 pb-7 shadow-[0_30px_60px_-25px_rgba(0,0,0,.9)] transition-transform duration-700 hover:z-10 hover:scale-105 md:w-[26%]" style={{ left: `${4 + i * 15}%`, transform: `translateY(-50%) rotate(${rot[i]}deg)`, zIndex: i === 2 ? 5 : i }}>

@@ -50,7 +50,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
   if (r.status !== "paid") {
     const settings = await getSettings();
     return (
-      <section className="mx-auto max-w-2xl px-6 py-24 text-center">
+      <section className="mx-auto max-w-2xl hov-x py-24 text-center">
         <Icon name="lock" className="mx-auto h-10 w-10 text-gold" />
         <h1 className="mt-6 font-display text-4xl">{t(`kinds.${r.kind}.title`)}</h1>
         <p className="mt-4 text-muted">{t("waiting")}</p>
@@ -77,10 +77,10 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
   const [, mm, dd] = (date ?? "2000-01-01").split("-").map(Number) as [number, number, number];
 
   return (
-    <article className="mx-auto max-w-[1100px] px-6 pt-14 pb-10 md:pt-20 print:pt-4">
+    <article className="mx-auto max-w-[1200px] hov-x pt-14 pb-10 md:pt-20 print:pt-4">
       <header className="border-b border-hairline pb-10 text-center">
         <p className="text-[11px] tracking-[0.32em] text-gold uppercase">House of Venus · #{r.number}</p>
-        <h1 className="mt-5 font-display text-[clamp(2.6rem,6vw,5rem)] leading-[0.95]">{t(`kinds.${r.kind}.title`)}</h1>
+        <h1 className="mt-5 font-display hov-h1">{t(`kinds.${r.kind}.title`)}</h1>
         <p className="mt-4 font-display text-xl italic">{subject.name}{date ? ` · ${fmt.dateTime(new Date(`${date}T12:00:00Z`), { dateStyle: "long" })}` : ""}{subject.city ? ` · ${subject.city}` : ""}</p>
         <div className="mt-8 flex justify-center gap-3 print:hidden">
           <PrintButton label={t("print")} />

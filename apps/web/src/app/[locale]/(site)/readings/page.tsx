@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import { eurOf } from "@/lib/money";
 import { OracleNav } from "@/components/oracle/OracleNav";
 import { notFound } from "next/navigation";
@@ -45,11 +46,12 @@ export default async function ReadingsPage({ params }: { params: Promise<{ local
           ))}
         </div>} />
       <OracleNav current="/readings" className="-mt-14 mb-14" />
-      <section className="mx-auto max-w-[1440px] px-6">
+      <section className="mx-auto max-w-[1440px] hov-x">
         <Suspense>
           <ReadingOrder prices={s.readingPrices} payment={s.payment} money={money} initialKind="complete" />
         </Suspense>
       </section>
+      <NextPages page="readings" here="/readings" />
     </>
   );
 }

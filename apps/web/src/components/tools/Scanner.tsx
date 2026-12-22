@@ -126,7 +126,7 @@ export function Scanner({ data, names, archetypes }: { data: ToolProducts; names
   const mood = res ? `${t(res.light > 0.55 ? "light" : res.light < 0.32 ? "dark" : "mid")} · ${t(res.sat > 0.45 ? "vivid" : res.sat < 0.2 ? "soft" : "balanced")}` : "";
 
   return (
-    <div className="mx-auto max-w-[1440px] px-6">
+    <div className="mx-auto max-w-[1440px] hov-x">
       <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-10 md:grid-cols-2">
         <div
           onDragOver={(e) => e.preventDefault()}

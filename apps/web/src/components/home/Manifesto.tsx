@@ -39,7 +39,7 @@ export async function Manifesto() {
         </svg>
       </div>
 
-      <div className="relative mx-auto max-w-[1440px] px-6 py-28 md:py-40">
+      <div className="relative mx-auto max-w-[1440px] hov-x py-28 md:py-40">
         <p className="mx-auto max-w-[22ch] text-center font-display text-[clamp(2.2rem,4.6vw,4.4rem)] leading-[1.08] tracking-[-0.015em]" data-stagger>
           {words(t("line1"), "inline-block")}
           {words(t("line2"), "inline-block italic text-plum dark:text-gold", l1)}

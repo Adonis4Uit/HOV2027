@@ -1,3 +1,5 @@
+import { PageTitle } from "@/components/ui/InnerHead";
+import { NextPages } from "@/components/ui/NextPages";
 import { getSettings } from "@/lib/settings";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -42,14 +44,17 @@ export default async function HousePage({ params, searchParams }: { params: Prom
   const h = (f: string) => t(`h.${k}.${f}` as "h.1.name");
   const prev = k === 1 ? 12 : k - 1, next = k === 12 ? 1 : k + 1;
   return (
-    <div className="pb-20">
+    <div>
       <section className="relative overflow-hidden bg-[#07060A] text-[#F3ECE0]">
         <div aria-hidden className="absolute inset-0 opacity-60" style={{ background: "radial-gradient(50% 60% at 75% 40%, rgba(198,161,91,.22), transparent 70%), radial-gradient(40% 40% at 10% 90%, rgba(155,107,255,.16), transparent 70%)" }} />
-        <div className="relative mx-auto grid max-w-[1440px] items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_minmax(0,460px)] lg:py-20">
+        <div className="relative mx-auto grid max-w-[1440px] items-center gap-10 hov-x pt-6 pb-12 md:pt-8 md:pb-16 lg:grid-cols-[1fr_minmax(0,460px)]">
           <div className="min-w-0">
-            <Link href={`/astrology/houses${qs}`} className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase hover:underline">← {t("all")}</Link>
-            <p className="mt-6 font-display text-[clamp(5rem,14vw,9rem)] leading-[0.8] text-[#C6A15B]">{k}</p>
-            <h1 className="mt-3 font-display text-[clamp(2.2rem,5vw,3.8rem)] leading-[0.95]">{h("name")}</h1>
+            <PageTitle
+              tone="dark"
+              up={["astrology", { href: `/astrology/houses${qs}`, label: t("kicker") }]}
+              kicker={<span className="font-display text-[clamp(3.6rem,10vw,6rem)] leading-[0.8] tracking-normal">{k}</span>}
+              title={h("name")}
+            />
             <p className="mt-3 font-display text-2xl text-white/85 italic">{h("tag")}</p>
             <p className="mt-3 text-[11px] tracking-[0.2em] text-white/55 uppercase">{h("words")}</p>
             <p className="mt-7 mb-3 text-[10px] tracking-[0.24em] text-white/50 uppercase">{t("forSign")}</p>
@@ -59,7 +64,7 @@ export default async function HousePage({ params, searchParams }: { params: Prom
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1440px] space-y-6 px-4 pt-12 sm:px-6">
+      <div className="mx-auto max-w-[1440px] space-y-6 hov-x pt-12">
         <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
           <section className="rounded-[24px] border border-hairline p-6 md:p-8">
             <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("meaning")}</p>
@@ -101,6 +106,7 @@ export default async function HousePage({ params, searchParams }: { params: Prom
           {HOUSES.map((x) => <li key={x}><Link href={`/astrology/houses/${x}${qs}`} aria-current={x === k ? "page" : undefined} className={`flex h-11 items-center justify-center rounded-full border font-mono text-sm ${x === k ? "border-gold bg-gold/15" : "border-hairline hover:border-ink"}`}>{x}</Link></li>)}
         </ul>
       </div>
+      <NextPages page="houses" />
     </div>
   );
 }

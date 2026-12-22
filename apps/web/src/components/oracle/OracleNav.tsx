@@ -38,7 +38,7 @@ export async function OracleNav({ current, className, dark = false }: { current:
   const tools = ORACLE_TOOLS.filter((x) => linkAllowed(x.href, s.sections) && !off.has(x.href));
   return (
     <nav aria-label={t("oracleTools")} className={cn("border-b", dark ? "border-white/10 bg-[#0C0B0D] text-[#EDE6DA]" : "border-hairline bg-bg", className)}>
-      <div data-hscroll className="hov-noscrollbar mx-auto flex max-w-[1440px] gap-2 overflow-x-auto px-4 py-3 md:px-6">
+      <div data-hscroll className="hov-noscrollbar mx-auto flex max-w-[1440px] gap-2 overflow-x-auto hov-x py-3">
         <span className={cn("flex shrink-0 items-center pr-2 font-mono text-[10px] tracking-[0.22em] uppercase", dark ? "text-[#EDE6DA]/55" : "text-muted")}>{t("oracleTools")}</span>
         {tools.map((x) => {
           const on = x.href === current;

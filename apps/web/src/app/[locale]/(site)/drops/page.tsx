@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import { notFound } from "next/navigation";
 import { ShopClosed } from "@/components/shop/ShopClosed";
 import { getSettings, sectionOn } from "@/lib/settings";
@@ -38,7 +39,7 @@ export default async function DropsPage({ params }: { params: Promise<{ locale: 
     <>
       <PageHero page="drops" image={heroImg.drops} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} />
 
-      <div className="mx-auto max-w-[1440px] px-6">
+      <div className="mx-auto max-w-[1440px] hov-x">
         {drops.map((d, i) => {
           const img = dropImgs[d.sign as keyof typeof dropImgs];
           return (
@@ -75,6 +76,7 @@ export default async function DropsPage({ params }: { params: Promise<{ locale: 
           );
         })}
       </div>
+      <NextPages page="drops" here="/drops" />
     </>
   );
 }

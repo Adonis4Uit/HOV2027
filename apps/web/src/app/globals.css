@@ -19,7 +19,15 @@
   --font-mono: var(--font-jetbrains), var(--hov-font-mono);
 }
 
-:root { --hov-header-h: 68px; }
+:root { --hov-header-h: 68px; --hov-x: 20px; --hov-h1: clamp(2.3rem, 5.6vw, 4.1rem); }
+@media (min-width: 640px) { :root { --hov-x: 24px; } }
+
+/* One side margin for every page of the site (Admin › Sections › Inner pages). `hov-x` = the margin inside a container,
+   `hov-bleed` = a strip that runs to the edges of the screen. `hov-h1` = the title of the inner pages. */
+@utility hov-x { padding-inline: var(--hov-x); }
+@utility hov-bleed { margin-inline: calc(var(--hov-x) * -1); }
+@utility hov-h1-cover { font-size: clamp(3rem, 8vw, 7.5rem); line-height: 0.88; letter-spacing: -0.03em; overflow-wrap: break-word; }
+@utility hov-h1 { font-size: var(--hov-h1); line-height: 0.98; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; }
 [data-hov-light] { --hov-bg: #F4EFE6; --hov-surface: #EBE4D8; --hov-ink: #141113; --hov-muted: #6F665C; --hov-hairline: #D6CCBD; --hov-gold: #A8834F; color-scheme: light; }
 [data-hov-light] [data-theme="dark"] { color-scheme: dark; }
 html { background: var(--hov-bg); color: var(--hov-ink); scroll-padding-top: var(--hov-header-h); }

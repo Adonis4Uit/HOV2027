@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -38,13 +39,13 @@ export default async function WardrobePage({ params }: { params: Promise<{ local
     <>
       <PageHero page="wardrobe" image={ui["lab.wardrobe"]!} kicker={t("heroKicker")} title1={t("heroTitle1")} title2={t("heroTitle2")} lead={t("heroLead")} />
       <nav aria-label={t("heroKicker")} className="sticky top-[var(--hov-header-h)] z-20 border-b border-hairline bg-bg/85 backdrop-blur">
-        <ul className="mx-auto flex max-w-[1440px] gap-1 overflow-x-auto px-4 py-2 sm:px-6" data-lenis-prevent>
+        <ul className="mx-auto flex max-w-[1440px] gap-1 overflow-x-auto hov-x py-2" data-lenis-prevent>
           {keys.map((k) => (
             <li key={k}><a href={`#${k}`} className="inline-flex h-10 items-center rounded-full px-4 text-[10px] tracking-[0.2em] whitespace-nowrap uppercase transition hover:bg-ink hover:text-bg">{t(`index.${k}`)}</a></li>
           ))}
         </ul>
       </nav>
-      <div id="hov-wardrobe" className="mx-auto max-w-[1440px] space-y-24 px-4 py-16 sm:px-6 md:py-24 [&_section]:scroll-mt-32">
+      <div id="hov-wardrobe" className="mx-auto max-w-[1440px] space-y-24 hov-x py-16 md:py-24 [&_section]:scroll-mt-32">
         {wheelOn && <WardrobeWheel signs={signs} cats={catNames} shop={settings.shopEnabled} show={{ wheel: lab.wheel, tension: lab.tension, decans: lab.decans }} />}
         {lab.scent && <ScentBar signs={signs} />}
         {lab.palette && <AstroPalette signs={signs} shop={settings.shopEnabled} />}
@@ -53,10 +54,11 @@ export default async function WardrobePage({ params }: { params: Promise<{ local
         {lab.story && <VenusStory signs={signs} />}
         {lab.birthday && <div id="birthday" className="scroll-mt-32"><SolarReturn signs={signs} shop={settings.shopEnabled} /></div>}
       </div>
-      <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-2 px-4 pb-20 text-center sm:px-6" data-pdf-skip>
+      <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-2 hov-x pb-20 text-center" data-pdf-skip>
         <p className="max-w-md text-sm text-muted">{({ pl: "Zapisz swoją astralną garderobę jako PDF: to, co widzisz teraz na stronie (Twój znak, kolory, zapach).", en: "Save your astral wardrobe as a PDF: what you see on the page right now (your sign, colours, scent).", it: "Salva il tuo guardaroba astrale in PDF: quello che vedi ora nella pagina (il tuo segno, i colori, il profumo)." } as Record<string, string>)[locale] ?? ""}</p>
         <PagePdfButton label={({ pl: "Moja garderoba w PDF", en: "My wardrobe as PDF", it: "Il mio guardaroba in PDF" } as Record<string, string>)[locale] ?? "PDF"} title={t("metaTitle")} kicker="House of Venus · Venus Lab" target="hov-wardrobe" lang={locale} file="house-of-venus-wardrobe" />
       </div>
+      <NextPages page="wardrobe" here="/wardrobe" tight />
     </>
   );
 }

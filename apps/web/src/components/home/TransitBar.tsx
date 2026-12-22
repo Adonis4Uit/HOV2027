@@ -16,7 +16,7 @@ export async function TransitBar() {
   const units = { d: "d", h: "h", m: "m", s: "s" };
   return (
     <div className="border-b border-hairline bg-ink text-bg">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-2 text-[9px] tracking-[0.14em] uppercase sm:gap-8 sm:px-6 sm:py-2.5 sm:text-[11px] sm:tracking-[0.2em]">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 hov-x py-2 text-[9px] tracking-[0.14em] uppercase sm:gap-8 sm:py-2.5 sm:text-[11px] sm:tracking-[0.2em]">
         <Link href={`/venus/${v.sign}`} className="flex min-w-0 items-center gap-1.5 hover:opacity-70">
           <span aria-hidden className="text-gold">♀</span>
           <span className="truncate">{t("now", { sign: s(v.sign) })}</span>

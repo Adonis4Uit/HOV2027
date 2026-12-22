@@ -130,7 +130,7 @@ export function SignGem({ sign, stones, signs, signsIn, labels: t, shop, classNa
   const pick = (s: Sign) => { if (s !== sel) { setSel(s); swap.current?.(s); } };
   const g = GEMS[sel];
   return (
-    <section id="gem" className={cn("mx-auto max-w-[1440px] scroll-mt-32 px-4 sm:px-6", className)}>
+    <section id="gem" className={cn("mx-auto max-w-[1440px] scroll-mt-32 hov-x", className)}>
       <div className="grid items-center gap-4 overflow-hidden rounded-[28px] p-6 text-[#EDE6DA] transition-colors duration-700 md:p-10 lg:grid-cols-[1.05fr_1fr]" style={{ background: `radial-gradient(60% 80% at 30% 45%, ${g.deep}99, #0C0B0D 72%), #0C0B0D` }}>
         <div>
           {webgl ? <div ref={host} role="img" aria-label={`${name} · ${signs[sel]}`} className="mx-auto aspect-square w-full max-w-[460px]" /> : <div aria-hidden className="mx-auto h-40 w-40 rotate-45 rounded-3xl" style={{ background: `linear-gradient(135deg, ${g.colour}, ${g.deep})` }} />}

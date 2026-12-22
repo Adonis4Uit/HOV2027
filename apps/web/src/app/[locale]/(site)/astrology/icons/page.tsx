@@ -1,3 +1,5 @@
+import { InnerHead } from "@/components/ui/InnerHead";
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -20,25 +22,17 @@ export default async function IconsPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale);
   if (!(await getSettings()).plus.tools.icons) notFound();
-  const [t, ta, { signs, signsIn }] = await Promise.all([getTranslations("Icons"), getTranslations("Astrology"), signNames()]);
+  const [t, { signs, signsIn }] = await Promise.all([getTranslations("Icons"), signNames()]);
   const list = styleIcons(t.raw("list"));
   return (
-    <div className="pb-20">
-      <section className="relative overflow-hidden bg-[#0F0C16] text-[#F3ECE0]">
-        <div aria-hidden className="absolute inset-0 opacity-60" style={{ background: "radial-gradient(50% 60% at 80% 30%, rgba(198,161,91,.22), transparent 70%)" }} />
-        <div className="relative mx-auto max-w-[1440px] px-4 py-14 sm:px-6 md:py-20">
-          <Link href="/astrology" className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase hover:underline">← {ta("kicker")}</Link>
-          <p className="mt-6 text-[11px] tracking-[0.32em] text-white/60 uppercase">{t("kicker")}</p>
-          <h1 className="mt-3 max-w-3xl font-display text-[clamp(2.4rem,6vw,4.4rem)] leading-[0.95]">{t("title")}</h1>
-          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/75">{t("lead")}</p>
-        </div>
-      </section>
-      <nav aria-label={t("jump")} className="mx-auto mt-8 flex max-w-[1440px] flex-wrap gap-2 px-4 sm:px-6">
+    <div>
+      <InnerHead up={["astrology"]} kicker={t("kicker")} title={t("title")} lead={t("lead")} glow={{ bg: "#0F0C16", light: "radial-gradient(50% 60% at 80% 30%, rgba(198,161,91,.22), transparent 70%)" }} />
+      <nav aria-label={t("jump")} className="mx-auto mt-8 flex max-w-[1440px] flex-wrap gap-2 hov-x">
         {SIGNS.map((s) => (
           <a key={s} href={`#${s}`} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-hairline px-3.5 text-xs hover:border-gold hover:text-gold"><Icon name={ZODIAC_ICONS[s]} className="h-4 w-4 text-gold" /> {signs[s]}</a>
         ))}
       </nav>
-      <div className="mx-auto mt-10 max-w-[1440px] space-y-12 px-4 sm:px-6">
+      <div className="mx-auto mt-10 max-w-[1440px] space-y-12 hov-x">
         {SIGNS.map((s) => {
           const two = list.filter((x) => x.venus === s);
           return two.length > 0 && (
@@ -49,7 +43,8 @@ export default async function IconsPage({ params }: { params: Promise<{ locale: 
           );
         })}
       </div>
-      <p className="mx-auto mt-10 max-w-[1440px] px-4 text-xs text-muted sm:px-6">{t("note")}</p>
+      <p className="mx-auto mt-10 max-w-[1440px] hov-x text-xs text-muted">{t("note")}</p>
+      <NextPages page="icons" here="/astrology/icons" />
     </div>
   );
 }

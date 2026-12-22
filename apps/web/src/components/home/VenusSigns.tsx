@@ -19,11 +19,11 @@ export async function VenusSigns() {
   const archetypes = Object.fromEntries(SIGNS.map((k) => [k, st(`${k}.archetype`)])) as Record<Sign, string>;
   return (
     <section className="pt-32">
-      <div className="mx-auto max-w-[1440px] px-6">
+      <div className="mx-auto max-w-[1440px] hov-x">
         <SectionHead kicker={t("kicker")} title={t("title")} href="/venus" cta={t("cta")} />
       </div>
       <LooksStrip looks={img.looks as Record<Sign, StaticImageData>} signs={signs} archetypes={archetypes} drag={tl("drag")} />
-      <div className="mx-auto mt-16 max-w-[1440px] px-6">
+      <div className="mx-auto mt-16 max-w-[1440px] hov-x">
         <VenusIndex items={items} portraits={img.portraits} />
       </div>
     </section>

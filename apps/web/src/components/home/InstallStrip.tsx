@@ -23,7 +23,7 @@ export function InstallStrip() {
     try { localStorage.setItem(KEY, String(Date.now() + 30 * 86400000)); } catch { /* storage blocked */ }
   };
   return (
-    <section className="mx-auto max-w-[1440px] px-6 py-6">
+    <section className="mx-auto max-w-[1440px] hov-x py-6">
       <div className="relative flex flex-wrap items-center gap-4 border border-gold/40 bg-gold/[0.07] p-4 pr-12 sm:flex-nowrap md:px-6">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/icon-192.png" alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-xl shadow-sm" />

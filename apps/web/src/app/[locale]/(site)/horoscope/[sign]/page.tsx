@@ -1,3 +1,5 @@
+import { PageTitle } from "@/components/ui/InnerHead";
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -72,15 +74,18 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
   const pill = "inline-flex min-h-10 items-center justify-center gap-2 rounded-full border px-4 text-[10px] tracking-[0.2em] uppercase transition-colors";
 
   return (
-    <div className="pb-20">
+    <div>
       <section className="relative overflow-hidden bg-[#0F0C16] text-[#F3ECE0]">
         <div aria-hidden className="absolute inset-0 opacity-60" style={{ background: `radial-gradient(60% 80% at 85% 20%, ${PALETTES[sign][1]}, transparent 65%)` }} />
-        <div className="relative mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1fr_auto] md:py-20">
+        <div className="relative mx-auto grid max-w-[1440px] items-center gap-8 hov-x pt-6 pb-12 md:grid-cols-[1fr_auto] md:pt-8 md:pb-16">
           <div className="min-w-0">
-            <Link href="/horoscope" className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase hover:underline">← {t("allSigns")}</Link>
-            <p className="mt-5 text-[10px] tracking-[0.3em] text-white/60 uppercase">{t("kicker")} · {monthName}</p>
-            <h1 className="mt-3 flex items-center gap-3 font-display text-[clamp(2.6rem,8vw,5rem)] leading-[0.95]"><Icon name={ZODIAC_ICONS[sign]} className="h-[0.7em] w-[0.7em] shrink-0 text-[#C6A15B]" /> <span className="min-w-0 break-words">{signs[sign]}</span></h1>
-            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/80">{t("focus", { n: houseOf(sign, sunSign), theme: theme(sunSign) })}</p>
+            <PageTitle
+              tone="dark"
+              up={["horoscope"]}
+              kicker={<>{t("kicker")} · {monthName}</>}
+              title={<span className="inline-flex items-center gap-3"><Icon name={ZODIAC_ICONS[sign]} className="h-[0.7em] w-[0.7em] shrink-0 text-[#C6A15B]" /> <span className="min-w-0 break-words">{signs[sign]}</span></span>}
+              lead={t("focus", { n: houseOf(sign, sunSign), theme: theme(sunSign) })}
+            />
             <nav className="mt-7 flex flex-wrap gap-2" aria-label={monthName}>
               <Link href={`/horoscope/${sign}?m=${monthKey(prev.year, prev.month)}`} className={`${pill} border-white/25 hover:border-[#C6A15B] hover:text-[#C6A15B]`}>← {t("prev")}</Link>
               {!isNow && <Link href={`/horoscope/${sign}`} className={`${pill} border-white/25 hover:border-[#C6A15B] hover:text-[#C6A15B]`}>{t("now")}</Link>}
@@ -95,7 +100,7 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1440px] space-y-16 px-4 pt-14 sm:px-6 md:pt-20">
+      <div className="mx-auto max-w-[1440px] space-y-16 hov-x pt-14 md:pt-20">
         <section>
           <h2 className="font-display text-[clamp(1.8rem,4vw,2.8rem)] leading-none">{t("secMonth")}</h2>
           <ul className="mt-6 grid gap-3 md:grid-cols-3">
@@ -183,6 +188,7 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
         </section>
         <p className="max-w-2xl text-xs leading-relaxed text-muted">{t("note")}</p>
       </div>
+      <NextPages page="horoscope" />
     </div>
   );
 }

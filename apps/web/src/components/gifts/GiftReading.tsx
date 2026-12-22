@@ -9,7 +9,7 @@ export async function GiftReading() {
   const ui = await getUiMedia();
   const img = ui["decor.voucher"];
   return (
-    <section className="mx-auto max-w-[1440px] px-6 py-20 md:py-28">
+    <section className="mx-auto max-w-[1440px] hov-x py-20 md:py-28">
       <div className="grid overflow-hidden rounded-3xl bg-[#0C0B0D] text-[#EDE6DA] md:grid-cols-2">
         <div className="relative min-h-[260px] md:min-h-[420px]">
           {img && <Image src={img} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />}

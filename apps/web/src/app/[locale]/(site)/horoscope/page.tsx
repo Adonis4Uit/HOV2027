@@ -43,7 +43,7 @@ export default async function HoroscopePage({ params }: { params: Promise<{ loca
           </Link>
         )}
       </PageHero>
-      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 md:py-20">
+      <div className="mx-auto max-w-[1440px] hov-x py-14 md:py-20">
         <div className="max-w-2xl">
           <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{monthName}</p>
           <h2 className="mt-3 font-display text-[clamp(2rem,4.4vw,3.2rem)] leading-[0.98]">{t("pick")}</h2>

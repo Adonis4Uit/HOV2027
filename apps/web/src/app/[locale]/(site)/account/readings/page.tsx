@@ -1,3 +1,4 @@
+import { EmptyBox } from "@/components/ui/EmptyBox";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { PaymentInstructions } from "@/components/account/PaymentInstructions";
 import { StatusBadge } from "@/components/account/ui";
@@ -18,11 +19,7 @@ export default async function MyReadingsPage({ params }: { params: Promise<{ loc
   const { data } = await supabase.from("readings").select("id, number, kind, status, price, currency, created_at").eq("user_id", user?.id ?? "").order("created_at", { ascending: false });
   if (!data?.length)
     return (
-      <div className="border border-dashed border-hairline p-12 text-center">
-        <Icon name="reading" className="mx-auto h-8 w-8 text-gold" />
-        <p className="mt-6 font-display text-2xl italic">{t("readingsEmpty")}</p>
-        <Link href="/readings" className="mt-6 inline-block border-b border-ink pb-1 text-[11px] tracking-[0.24em] uppercase">{t("readingsDiscover")}</Link>
-      </div>
+      <EmptyBox icon="reading" title={t("readingsEmpty")} href="/readings" cta={t("readingsDiscover")} />
     );
   return (
     <ul className="space-y-4">

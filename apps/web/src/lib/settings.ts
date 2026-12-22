@@ -1,3 +1,4 @@
+import { normalizePageLook, PAGE_LOOK_DEFAULT, type PageLook } from "./page-look";
 import { normalizePodcast, PODCAST_DEFAULT, type Podcast } from "./podcast";
 import { normalizePlus, PLUS_DEFAULT, type VenusPlus } from "./venus-plus";
 import { MENU_GROUPS_DEFAULT, normalizeMenuGroups, type MenuGroups } from "./menu-groups";
@@ -130,6 +131,7 @@ export type SiteSettings = {
   home: HomeBlock[];
   /** Blocks of the account overview, in order (Admin › Sections). */
   accountBlocks: AccountBlock[];
+  pageLook: PageLook;
   zodiacStyle: ZodiacStyle;
   mobileNav: "bar" | "menu" | "choice";
   maintenance: Maintenance;
@@ -203,6 +205,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   sections: SECTIONS_DEFAULT,
   home: HOME_DEFAULT,
   accountBlocks: ACCOUNT_BLOCKS_DEFAULT,
+  pageLook: PAGE_LOOK_DEFAULT,
   zodiacStyle: "line",
   mobileNav: "choice",
   maintenance: { enabled: false },
@@ -271,6 +274,7 @@ export async function getSettings(): Promise<SiteSettings> {
       sections: normalizeSections(m.sections),
       home: normalizeHome(m.home_blocks),
       accountBlocks: normalizeAccountBlocks(m.account_page),
+      pageLook: normalizePageLook(m.page_look),
       zodiacStyle: m.zodiac_style === "emblem" ? "emblem" : "line",
       mobileNav: (["bar", "menu", "choice"] as const).find((x) => x === m.mobile_nav) ?? "choice",
       decksLimit: Number.isFinite(Number(m.decks_limit)) && m.decks_limit !== undefined ? Math.max(0, Math.min(50, Math.round(Number(m.decks_limit)))) : 3,

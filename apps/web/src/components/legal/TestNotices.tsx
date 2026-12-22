@@ -34,7 +34,7 @@ export function TestNotices({ cfg, locale, only, closeLabel }: { cfg: LegalSetti
   };
   if (n.style === "card")
     return (
-      <div className="mx-auto max-w-[1440px] px-6 pt-6" role="status">
+      <div className="mx-auto max-w-[1440px] hov-x pt-6" role="status">
         <div className="hov-test-in relative overflow-hidden rounded-3xl border border-gold/60 bg-[#0C0B0D] p-6 pr-14 text-[#EDE6DA] md:p-8 md:pr-16">
           <div aria-hidden className="pointer-events-none absolute -top-20 -left-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(201,164,106,0.35),transparent_65%)]" />
           <p className="relative flex items-center gap-2 text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase"><span className="hov-test-dot" /> Test</p>
@@ -47,7 +47,7 @@ export function TestNotices({ cfg, locale, only, closeLabel }: { cfg: LegalSetti
   return (
     <div className="hov-test-in relative overflow-hidden border-b border-[#C9A46A]/40 bg-[#0C0B0D] text-[#EDE6DA]" role="status">
       <div aria-hidden className="hov-test-sheen pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-3 md:gap-4 md:px-6">
+      <div className="relative mx-auto flex max-w-[1440px] items-center gap-3 hov-x py-3 md:gap-4">
         <span className="flex shrink-0 items-center gap-2 rounded-full border border-[#C9A46A]/60 px-2.5 py-1 text-[9px] tracking-[0.24em] text-[#C9A46A] uppercase"><span className="hov-test-dot" /> Test</span>
         <p className="min-w-0 flex-1 text-[12.5px] leading-snug md:text-[13px]">
           <strong className="font-medium text-[#F3E3BC]">{pickL3(n.title, locale)}.</strong> <span className="text-[#EDE6DA]/75">{pickL3(n.text, locale)}</span>

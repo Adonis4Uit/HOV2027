@@ -57,7 +57,7 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
   return (
     <>
       <PageHero page="today" image={ui["lab.today"]!} kicker={fmt.dateTime(now, { weekday: "long", day: "numeric", month: "long" })} title1={t("title1")} title2={t("title2")} lead={t("lead")} />
-      <div className="mx-auto max-w-[1440px] space-y-20 px-4 py-16 sm:px-6 md:py-24">
+      <div className="mx-auto max-w-[1440px] space-y-20 hov-x py-16 md:py-24">
         <section className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
           <div className="relative overflow-hidden rounded-[28px] bg-[#0F0C16] p-7 text-[#F3ECE0] md:p-12">
             <div aria-hidden className="absolute inset-0 opacity-50" style={{ background: `radial-gradient(70% 90% at 85% 15%, ${PALETTES[moon][1]}, transparent 65%)` }} />

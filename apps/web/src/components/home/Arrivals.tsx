@@ -22,7 +22,7 @@ export async function Arrivals({ locale }: { locale: string }) {
           </span>
         ))}
       </div>
-      <div className="relative mx-auto max-w-[1440px] px-6">
+      <div className="relative mx-auto max-w-[1440px] hov-x">
       <SectionHead kicker={t("kicker")} title={t("title")} href="/shop" cta={t("cta")} />
       <ArrivalsGrid
         pieces={pieces}

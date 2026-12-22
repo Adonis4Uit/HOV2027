@@ -1,3 +1,5 @@
+import { InnerHead } from "@/components/ui/InnerHead";
+import { NextPages } from "@/components/ui/NextPages";
 import { notFound } from "next/navigation";
 import { getSettings } from "@/lib/settings";
 import type { Metadata } from "next";
@@ -24,31 +26,31 @@ export default async function HousesPage({ params, searchParams }: { params: Pro
   setRequestLocale(locale);
   if (!(await getSettings()).plus.tools.houses) notFound();
   const { sign: q } = await searchParams;
-  const [t, ta, { signs, signsIn }, { profile }] = await Promise.all([getTranslations("Houses"), getTranslations("Astrology"), signNames(), getSession()]);
+  const [t, { signs, signsIn }, { profile }] = await Promise.all([getTranslations("Houses"), signNames(), getSession()]);
   const chart = (profile?.chart ?? null) as Record<string, { sign: string } | null> | null;
   const fromProfile = (chart?.ascendant?.sign ?? chart?.sun?.sign ?? null) as Sign | null;
   const sign: Sign | null = isSign(q) ? q : fromProfile;
   const qs = sign ? `?sign=${sign}` : "";
   return (
-    <div className="pb-20">
-      <section className="relative overflow-hidden bg-[#07060A] text-[#F3ECE0]">
-        <div aria-hidden className="absolute inset-0 opacity-60" style={{ background: "radial-gradient(50% 60% at 75% 40%, rgba(198,161,91,.2), transparent 70%)" }} />
-        <div className="relative mx-auto grid max-w-[1440px] items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_minmax(0,520px)] lg:py-20">
-          <div className="min-w-0">
-            <Link href="/astrology" className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase hover:underline">← {ta("kicker")}</Link>
-            <p className="mt-6 text-[11px] tracking-[0.32em] text-white/60 uppercase">{t("kicker")}</p>
-            <h1 className="mt-3 font-display text-[clamp(2.4rem,6vw,4.4rem)] leading-[0.95]">{t("title")}</h1>
-            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/75">{t("lead")}</p>
-            <p className="mt-7 mb-3 text-[10px] tracking-[0.24em] text-white/50 uppercase">{t("forSign")}</p>
-            <SignPicker base="/astrology/houses" sign={sign} signs={signs} dark />
-          </div>
+    <div>
+      <InnerHead
+        up={["astrology"]}
+        kicker={t("kicker")}
+        title={t("title")}
+        lead={t("lead")}
+        glow={{ light: "radial-gradient(50% 60% at 75% 40%, rgba(198,161,91,.2), transparent 70%)" }}
+        asideWidth="minmax(0,520px)"
+        aside={
           <div className="flex flex-col items-center">
             <HouseWheel sign={sign} label={(n) => t("house", { n })} q={qs} />
             <p className="mt-3 text-xs text-white/50">{t("wheelHint")}</p>
           </div>
-        </div>
-      </section>
-      <ul className="mx-auto mt-12 grid max-w-[1440px] gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
+        }
+      >
+        <p className="mb-3 text-[10px] tracking-[0.24em] text-white/50 uppercase">{t("forSign")}</p>
+        <SignPicker base="/astrology/houses" sign={sign} signs={signs} dark />
+      </InnerHead>
+      <ul className="mx-auto mt-12 grid max-w-[1440px] gap-4 hov-x sm:grid-cols-2 lg:grid-cols-3">
         {HOUSES.map((n) => {
           const s = sign ? signOfHouse(sign, n) : naturalSign(n);
           const v = sign ? visitors(s) : [];
@@ -68,7 +70,8 @@ export default async function HousesPage({ params, searchParams }: { params: Pro
           );
         })}
       </ul>
-      {sign && <p className="mx-auto mt-6 max-w-[1440px] px-4 text-xs text-muted sm:px-6">{t("yourHouse", { n: 1, sign: signsIn[sign] })}</p>}
+      {sign && <p className="mx-auto mt-6 max-w-[1440px] hov-x text-xs text-muted">{t("yourHouse", { n: 1, sign: signsIn[sign] })}</p>}
+      <NextPages page="houses" here="/astrology/houses" />
     </div>
   );
 }

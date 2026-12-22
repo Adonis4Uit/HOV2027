@@ -1,3 +1,4 @@
+import { EmptyBox } from "@/components/ui/EmptyBox";
 import { Icon } from "@/components/icons/Icon";
 import Image from "next/image";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
@@ -36,11 +37,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
   const money = (n: number, c: string) => fmt.number(Number(n), { style: "currency", currency: c, maximumFractionDigits: 0 });
   if (!orders.length)
     return (
-      <div className="border border-dashed border-hairline p-12 text-center">
-        <span className="relative mx-auto mb-6 block h-40 w-40 overflow-hidden rounded-full ring-1 ring-hairline"><Image src={(await getUiMedia())["empty.orders"]!} alt="" fill sizes="160px" className="object-cover" /></span>
-        <p className="font-display text-2xl italic">{t("orders.empty")}</p>
-        <Link href="/shop" className="mt-6 inline-block border-b border-ink pb-1 text-[11px] tracking-[0.24em] uppercase">{t("orders.browse")}</Link>
-      </div>
+      <EmptyBox image={(await getUiMedia())["empty.orders"]!} title={t("orders.empty")} href="/shop" cta={t("orders.browse")} />
     );
   const legend = ["pending", "paid", "shipped", "delivered", "cancelled", "refunded"] as const;
   const tl = await getTranslations("Legal");

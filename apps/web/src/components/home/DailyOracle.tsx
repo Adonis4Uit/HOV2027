@@ -47,7 +47,7 @@ export function DailyOracle({
   return (
     <section className="relative mt-32 overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_50%,rgba(94,63,82,.45),transparent_60%)]" />
-      <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-x-6 gap-y-14 px-6 py-24 md:py-32">
+      <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-x-6 gap-y-14 hov-x py-24 md:py-32">
         <div className="col-span-12 md:col-span-5">
           <p className="text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{t.kicker}</p>
           <h2 className="mt-6 font-display text-[clamp(2.6rem,5.4vw,5rem)] leading-[0.95]" data-reveal="mask">{t.title}</h2>

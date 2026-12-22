@@ -39,7 +39,7 @@ export function GiftFinder({ data, archetypes, names }: { data: ToolProducts; ar
   const kin = sign ? [sign, ...SIGNS.filter((s) => s !== sign && ELEMENT_OF[s] === ELEMENT_OF[sign])] : [];
 
   return (
-    <div className="mx-auto max-w-[1440px] px-6">
+    <div className="mx-auto max-w-[1440px] hov-x">
       <form onSubmit={(e) => { e.preventDefault(); void find(); }} className="mx-auto grid max-w-4xl gap-8 border border-hairline bg-surface/40 p-6 md:p-10">
         <div>
           <p className="text-[11px] tracking-[0.28em] text-muted uppercase">{t("who")}</p>

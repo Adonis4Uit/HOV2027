@@ -1,4 +1,6 @@
 "use client";
+import { HeroBack } from "@/components/ui/HeroBack";
+import { useFeature } from "@/components/ui/SiteUi";
 import { StyleDossier } from "@/components/calculator/StyleDossier";
 import type { AstroChart } from "@hov/astro";
 import { SIGNS, type Element, type Sign } from "@hov/astro/zodiac";
@@ -38,6 +40,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 
 export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PORTRAITS, cover, video, traits, shop }: { /** Colours, fabrics and silhouette of every sign (Admin › Venus features). */ traits?: Record<string, LocalTraits>; shop?: boolean; initial: Initial; initialCity: CityOption | null; portraits: Record<string, StaticImageData | string>; cover?: string; video?: { src: string; focus: string; opacity: number } | null }) {
   const t = useTranslations("Calculator");
+  const back = useFeature("heroBack");
   const ts = useTranslations("Signs");
   const tsIn = useTranslations("SignsIn");
   const tStyle = useTranslations("Style");
@@ -226,10 +229,11 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
         <div className="pointer-events-none absolute top-1/2 right-[-30%] w-[110%] -translate-y-1/2 text-[#EDE6DA]/10 md:right-[-12%] md:w-[62%]" aria-hidden>
           <EclipticWheel venusLongitude={wheelLon} activeSign={venus ?? null} labels={signs} className="w-full" />
         </div>
-        <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-14 px-6 pt-16 pb-20 md:pt-24 md:pb-28">
+        {back && <HeroBack />}
+        <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-14 hov-x pt-10 pb-20 md:pt-16 md:pb-28">
           <div className="col-span-12 lg:col-span-5">
             <p className="hov-rise text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{t("kicker")}</p>
-            <h1 className="mt-6 font-display text-[clamp(3.2rem,8vw,7.5rem)] leading-[0.88] tracking-[-0.03em]">
+            <h1 className="mt-6 font-display hov-h1-cover">
               <span className="hov-mask"><span>{t("title1")}</span></span>{" "}
               <span className="hov-mask [--d:160ms]"><em className="font-normal text-[#C9A46A]">{t("title2")}</em></span>
             </h1>
@@ -321,7 +325,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
         <div ref={resultRef} key={`${result.date}-${result.time}-${result.city?.id}`} className="scroll-mt-[var(--hov-header-h)]">
           {/* ——— Passport and positions ——— */}
           <section className="bg-[#0C0B0D] pb-24 text-[#EDE6DA]">
-            <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-12 px-6">
+            <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-12 hov-x">
               <div className="hov-rise col-span-12 border-t border-[#EDE6DA]/15 pt-10">
                 <p className="text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{t("result.kicker")}</p>
               </div>
@@ -466,7 +470,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
 
           {/* ——— Style reading ——— */}
           <section className="bg-bg text-ink">
-            <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-16 px-6 py-24 md:py-32">
+            <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-16 hov-x py-24 md:py-32">
               <div className="col-span-12 md:col-span-5">
                 <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("result.archetype")}</p>
                 <h2 className="mt-6 font-display text-[clamp(2.5rem,10vw,6.5rem)] leading-[0.9] tracking-[-0.03em] [overflow-wrap:anywhere]">
@@ -543,7 +547,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
         </div>
       )}
 
-      <p className="mx-auto max-w-[1440px] px-6 py-6 text-[11px] text-muted">{t("footnote")}</p>
+      <p className="mx-auto max-w-[1440px] hov-x py-6 text-[11px] text-muted">{t("footnote")}</p>
     </>
   );
 }

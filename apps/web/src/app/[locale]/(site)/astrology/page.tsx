@@ -102,10 +102,10 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
           <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-transparent to-transparent" />
         </div>
         <CosmicBackdrop wheel="none" />
-        <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-6 px-6 pt-16 pb-16 md:pt-24 md:pb-24">
+        <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-6 hov-x pt-16 pb-16 md:pt-24 md:pb-24">
           <div className="col-span-12 lg:col-span-7">
             <p className="hov-rise text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{t("kicker")}</p>
-            <h1 className="mt-6 font-display text-[clamp(3.2rem,8.5vw,8.5rem)] leading-[0.86] tracking-[-0.035em]">
+            <h1 className="mt-6 font-display hov-h1-cover">
               <span className="hov-mask"><span>{t("title1")}</span></span>{" "}
               <span className="hov-mask [--d:160ms]"><em className="font-normal text-[#C9A46A]">{t("title2")}</em></span>
             </h1>
@@ -134,7 +134,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
 
       {/* ——— The sky today ——— */}
       <section id="sky" className="scroll-mt-24 border-b border-hairline">
-        <div className="mx-auto max-w-[1440px] px-6 py-20 md:py-28">
+        <div className="mx-auto max-w-[1440px] hov-x py-20 md:py-28">
           <div className="grid grid-cols-12 gap-6">
             <div className="col-span-12 md:col-span-5">
               <p className="flex items-center gap-2 text-[11px] tracking-[0.3em] text-muted uppercase">
@@ -216,7 +216,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
 
       {/* ——— Monthly horoscope (Admin › Venus Lab › Monthly horoscope) ——— */}
       {settings.lab.horoscope && (
-        <section id="horoscope" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+        <section id="horoscope" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-xl">
               <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{th("kicker")}</p>
@@ -245,20 +245,20 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
 
       {/* ——— Planetary hour ——— */}
       {settings.plus.tools.hour && (
-        <section id="hour" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+        <section id="hour" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
           <PlanetaryHour />
         </section>
       )}
 
       {/* ——— Seasons wheel ——— */}
       {settings.plus.tools.seasons && (
-        <section id="seasons" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+        <section id="seasons" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
           <SeasonWheel />
         </section>
       )}
 
       {/* ——— Moon calendar ——— */}
-      <section id="moon" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+      <section id="moon" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
         <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{tm("kicker")}</p>
         <h2 className="mt-4 mb-10 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{tm("title")}</h2>
         {settings.features.moon3d !== false && <Moon3D className="mb-12" labels={scenes.moon as never} phases={t.raw("phases") as string[]} signs={signs} />}
@@ -266,22 +266,22 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       </section>
 
       {/* ——— Retrogrades ——— */}
-      <section id="retro" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+      <section id="retro" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
         <RetroTracker stations={stations} image={ui["decor.orrery"]} signs={signs} />
       </section>
 
       {/* ——— Eclipses ——— */}
       {settings.features.venusAtlas !== false && (
-        <section id="atlas" className="mx-auto max-w-[1440px] scroll-mt-24 px-4 pt-20 sm:px-6 md:pt-28">
+        <section id="atlas" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
           <VenusAtlas locale={locale} labels={atlas as never} />
         </section>
       )}
-      <section id="eclipses" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+      <section id="eclipses" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
         <EclipseCalendar list={nextEclipses(8)} signs={signs} />
       </section>
 
       {/* ——— Coming sign changes + 3D sphere ——— */}
-      <section className="mx-auto grid max-w-[1440px] items-center gap-12 px-6 pt-20 md:pt-28 lg:grid-cols-[1.4fr_1fr]">
+      <section className="mx-auto grid max-w-[1440px] items-center gap-12 hov-x pt-20 md:pt-28 lg:grid-cols-[1.4fr_1fr]">
         <div className="min-w-0"><IngressTimeline list={nextSigns} signs={signs} /></div>
         <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-[2rem] p-4">
           <Armillary venusLon={venusLon} sunLon={Math.round(eclipticLongitude("Sun", now))} moonLon={Math.round(eclipticLongitude("Moon", now))} />
@@ -290,13 +290,13 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       </section>
 
       {/* ——— Element quiz ——— */}
-      <section id="quiz" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
+      <section id="quiz" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
         <ElementQuiz cover={ui["decor.elements"]} />
       </section>
 
       {/* ——— Tools ——— */}
       {tools.length > 0 && (
-        <section className="mx-auto max-w-[1440px] px-6 py-20 md:py-28">
+        <section className="mx-auto max-w-[1440px] hov-x py-20 md:py-28">
           <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{t("toolsKicker")}</p>
           <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.95]" data-reveal="mask">{t("toolsTitle")}</h2>
           <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -330,7 +330,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       {settings.sections.venus && (
         <section className="relative overflow-hidden bg-[#0C0B0D] py-20 text-[#EDE6DA] md:py-28">
           <CosmicBackdrop wheel="none" tone="gold" />
-          <div className="relative mx-auto max-w-[1440px] px-6 text-center">
+          <div className="relative mx-auto max-w-[1440px] hov-x text-center">
             <p className="text-[11px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("wheelKicker")}</p>
             <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.95]" data-reveal="mask">{t("wheelTitle")}</h2>
             <p className="mx-auto mt-5 max-w-md text-[15px] text-[#EDE6DA]/65">{t("wheelLead")}</p>
@@ -340,7 +340,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       )}
 
       {/* ——— Personal ——— */}
-      <section className="mx-auto max-w-[1100px] px-6 pt-20 text-center md:pt-28">
+      <section className="mx-auto max-w-[1200px] hov-x pt-20 text-center md:pt-28">
         <Icon name="venus" className="mx-auto h-10 w-10 text-gold" />
         <MyAstroCard />
       </section>

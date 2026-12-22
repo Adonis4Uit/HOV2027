@@ -60,10 +60,10 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
           <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-transparent to-transparent" />
         </div>
         <CosmicBackdrop wheel="right" />
-        <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 gap-6 px-6 pt-16 pb-14 md:pt-24 md:pb-20">
+        <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 gap-6 hov-x pt-16 pb-14 md:pt-24 md:pb-20">
           <div className="col-span-12 md:col-span-8">
             <p className="hov-rise text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{t("kicker")}</p>
-            <h1 className="mt-6 font-display text-[clamp(3.2rem,8.5vw,8.5rem)] leading-[0.86] tracking-[-0.035em]">
+            <h1 className="mt-6 font-display hov-h1-cover">
               <span className="hov-mask"><span>{t("title1")}</span></span>{" "}
               <span className="hov-mask [--d:160ms]"><em className="font-normal text-[#C9A46A]">{t("title2")}</em></span>
             </h1>
@@ -88,7 +88,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
         </div>
         {/* Twelve signs as a quick rail, drifting slowly; each opens its chapter. */}
         <nav className="relative border-t border-white/10" aria-label={t("kicker")}>
-          <div className={grid ? "mx-auto grid max-w-[1440px] grid-cols-4 gap-x-1 gap-y-4 px-4 py-6 sm:grid-cols-6 md:flex md:justify-between md:px-6 md:py-5" : "hov-noscrollbar mx-auto flex max-w-[1440px] gap-2 overflow-x-auto px-6 py-5 md:justify-between"} data-lenis-prevent>
+          <div className={grid ? "mx-auto grid max-w-[1440px] grid-cols-4 gap-x-1 gap-y-4 hov-x py-6 sm:grid-cols-6 md:flex md:justify-between md:py-5" : "hov-noscrollbar mx-auto flex max-w-[1440px] gap-2 overflow-x-auto hov-x py-5 md:justify-between"} data-lenis-prevent>
             {SIGNS.map((s, i) => (
               <Link key={s} href={`/venus/${s}`} className="group flex min-w-0 shrink-0 flex-col items-center gap-2 px-1 text-[#EDE6DA]/70 md:px-2 transition hover:text-[#C9A46A]" style={{ ["--r" as string]: "0deg", animationDelay: `${i * 0.4}s` }}>
                 <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 transition duration-500 group-hover:scale-110 group-hover:border-[#C9A46A]/60 group-hover:bg-[#C9A46A]/10">
@@ -102,11 +102,11 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
       </header>
       <OracleNav current="/venus" />
 
-      <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-20">
+      <section className="mx-auto max-w-[1440px] hov-x pt-16 md:pt-20">
         <VenusNow v={vn} emblem={imgsV.emblems[vn.sign]} signs={signs} signsIn={signsIn} />
       </section>
       {ringOn && (
-        <section className="mx-auto max-w-[1440px] px-4 pt-16 sm:px-6 md:pt-20">
+        <section className="mx-auto max-w-[1440px] hov-x pt-16 md:pt-20">
           <ZodiacRing
             items={SIGNS.map((s) => ({
               sign: s, name: signs[s], archetype: tStyle(`${s}.archetype`), fabrics: tStyle(`${s}.fabrics`), signature: tStyle(`${s}.signature`),
@@ -117,11 +117,11 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
           />
         </section>
       )}
-      <section id="compat" className="mx-auto max-w-[1440px] scroll-mt-[calc(var(--hov-header-h)+16px)] px-6 pt-16 md:pt-20">
+      <section id="compat" className="mx-auto max-w-[1440px] scroll-mt-[calc(var(--hov-header-h)+16px)] hov-x pt-16 md:pt-20">
         <VenusCompat signs={signs} cover={uiV["decor.coupes"]} />
         <VenusQuizTeaser className="mt-10" />
       </section>
-      <section className="mx-auto max-w-[1440px] px-6 pt-20">
+      <section className="mx-auto max-w-[1440px] hov-x pt-20">
         <ol className="grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
           {SIGNS.map((s, i) => (
             <li key={s}>

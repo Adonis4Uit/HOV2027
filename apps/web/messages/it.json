@@ -63,7 +63,8 @@
     "horoscope": "Oroscopo del mese",
     "planets": "I pianeti",
     "houses": "Le case",
-    "bestDays": "Giorni migliori"
+    "bestDays": "Giorni migliori",
+    "home": "Home"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -569,7 +570,8 @@
     "matchPalette": "La tua palette",
     "signed": "Solo pezzi firmati",
     "fastShip": "Consegna rapida",
-    "fastShipLong": "Consegna rapida: il capo è pronto e parte entro 24 ore."
+    "fastShipLong": "Consegna rapida: il capo è pronto e parte entro 24 ore.",
+    "soldEmpty": "L'archivio è ancora vuoto: i primi pezzi ti aspettano nel negozio."
   },
   "Guide": {
     "metaTitle": "La guida di Venere · Dodici Veneri, dodici guardaroba",
@@ -9000,8 +9002,8 @@
         "d": "I tuoi capi letti con la tua Venere."
       },
       "colours": {
-        "n": "I colori",
-        "d": "Il negozio per colore e palette."
+        "n": "I tuoi colori",
+        "d": "Le tinte che ti donano, da una foto."
       },
       "fitting": {
         "n": "Camerino",
@@ -9086,8 +9088,109 @@
       "ai": {
         "n": "Chiedi alla casa",
         "d": "L'assistente di House of Venus."
+      },
+      "shop": {
+        "n": "Il negozio",
+        "d": "Tutti i pezzi unici, uno per uno."
+      },
+      "drops": {
+        "n": "I drop",
+        "d": "Pezzi nuovi quando Venere cambia segno."
+      },
+      "sold": {
+        "n": "Archivio dei venduti",
+        "d": "I pezzi che hanno già trovato casa."
+      },
+      "compare": {
+        "n": "Confronta due capi",
+        "d": "Taglia, tessuto e prezzo uno accanto all'altro."
+      },
+      "auctions": {
+        "n": "Le aste",
+        "d": "Pezzi rari per chi fa parte della casa."
+      },
+      "looks": {
+        "n": "Look della settimana",
+        "d": "Gli outfit della nostra comunità."
+      },
+      "gifts": {
+        "n": "Trova un regalo",
+        "d": "Poche domande e il pezzo giusto."
+      },
+      "care": {
+        "n": "Cura dei capi",
+        "d": "Come lavare e conservare ogni tessuto."
+      },
+      "tradein": {
+        "n": "Porta un tuo capo",
+        "d": "Una seconda vita per i tuoi vestiti."
+      },
+      "velvet": {
+        "n": "Il cordone di velluto",
+        "d": "Pezzi nascosti, con un codice o con la tua Venere."
+      },
+      "hunt": {
+        "n": "Caccia al tesoro",
+        "d": "Trova i segni nascosti nel sito."
+      },
+      "journal": {
+        "n": "Il Journal",
+        "d": "Storie di moda, tessuti e cielo."
+      },
+      "zine": {
+        "n": "La zine",
+        "d": "La rivista della casa da sfogliare."
+      },
+      "podcast": {
+        "n": "La voce di Venere",
+        "d": "Le puntate da ascoltare."
+      },
+      "salon": {
+        "n": "Il Salotto",
+        "d": "Chiacchiere, consigli e domande."
+      },
+      "members": {
+        "n": "Le persone del Salotto",
+        "d": "La comunità e le sue Veneri."
+      },
+      "social": {
+        "n": "Social",
+        "d": "Le nostre foto e i nostri video."
+      },
+      "atelier": {
+        "n": "L'Atelier",
+        "d": "Riparazioni, prove, archivio."
+      },
+      "about": {
+        "n": "Chi siamo",
+        "d": "Chi c'è dietro House of Venus."
+      },
+      "help": {
+        "n": "Aiuto",
+        "d": "Le risposte alle domande più comuni."
+      },
+      "shipping": {
+        "n": "Spedizioni e resi",
+        "d": "Tempi, costi e come restituire."
+      },
+      "documents": {
+        "n": "I documenti",
+        "d": "Condizioni, privacy, cookie."
+      },
+      "extra": {
+        "n": "Extra",
+        "d": "Tutti gli extra della casa in una pagina."
+      },
+      "news": {
+        "n": "Novità",
+        "d": "Le ultime cose arrivate sul sito."
+      },
+      "account": {
+        "n": "Il tuo account",
+        "d": "Ordini, passaporti e preferiti."
       }
-    }
+    },
+    "next": "Continua da qui"
   },
   "VenusSystem": {
     "title": "Il sistema di Venere",

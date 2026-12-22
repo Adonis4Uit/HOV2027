@@ -69,7 +69,7 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
       <div className={`mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-12 px-6 ${sections.newsletter ? "pt-0" : "pt-10"} pb-14 sm:pt-10 md:pt-10 md:pb-16 lg:pt-12 lg:pb-20`}>
         <div className="col-span-12 lg:col-span-4">
           {sections.newsletter && (
-            <div className="relative isolate -mx-6 overflow-hidden px-6 py-8 sm:mx-0 sm:p-8">
+            <div className="relative isolate hov-bleed hov-x overflow-hidden py-8 sm:mx-0 sm:p-8">
               <div aria-hidden className="absolute inset-0 -z-10 bg-[#0C0B0D]">
                 <Image src={newsletterImg} alt="" fill sizes="(min-width: 1024px) 34vw, 100vw" className="object-cover opacity-55" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-[#0C0B0D]/60 to-[#0C0B0D]/20" />
@@ -102,7 +102,7 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
       </div>
 
       {/* Signature: a turning zodiac seal, the logo at reading size, and a gold rule that draws itself. */}
-      <div className="mx-auto max-w-[1440px] px-6">
+      <div className="mx-auto max-w-[1440px] hov-x">
         <div className="relative flex flex-col items-center gap-8 border-t border-hairline py-16 md:flex-row md:justify-between md:gap-12 md:py-20" data-reveal="rise">
           <div className="order-2 max-w-xs text-center md:order-1 md:text-left">
             <p className="font-display text-2xl leading-snug italic">{t("motto")}</p>
@@ -140,7 +140,7 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
         </div>
       </div>
       {legal?.footerLinks !== false && (
-        <nav aria-label={tl("legalCol")} className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-hairline px-6 py-5 text-[11px] tracking-[0.12em] text-muted uppercase lg:justify-start">
+        <nav aria-label={tl("legalCol")} className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-hairline hov-x py-5 text-[11px] tracking-[0.12em] text-muted uppercase lg:justify-start">
           <Link href="/documents" className="text-ink hover:text-gold">{tl("docs")}</Link>
           {LEGAL_SLUGS.filter((k) => k !== "withdrawal" || legal?.withdrawal.footer !== false).map((k) => (
             <Link key={k} href={`/${k}`} className="hover:text-gold">{legalTemplate(k).title[asLang(locale)]}</Link>
@@ -148,7 +148,7 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
           {legal?.cookies.on !== false && <CookieSettingsButton label={tl("cookieSettings")} className="inline-flex items-center gap-1.5 uppercase tracking-[0.12em] text-gold hover:text-ink" />}
         </nav>
       )}
-      <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 border-t border-hairline px-6 py-6 lg:flex-row">
+      <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 border-t border-hairline hov-x py-6 lg:flex-row">
         <span className="text-center font-mono text-[10px] tracking-wider text-muted uppercase lg:text-left">
           © {new Date().getFullYear()} {contact.company || "House of Venus"} · houseofvenus.pl
           {contact.legal_visible !== false && (contact.nip || contact.regon) && (

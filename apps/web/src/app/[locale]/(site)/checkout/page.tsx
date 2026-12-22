@@ -1,3 +1,4 @@
+import { PageTitle } from "@/components/ui/InnerHead";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CheckoutForm } from "@/components/checkout/CheckoutForm";
@@ -19,11 +20,8 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
   const t = await getTranslations("Checkout");
   const [settings, { user, profile }] = await Promise.all([getSettings(), getSession()]);
   return (
-    <section className="mx-auto max-w-[1200px] px-6 pt-12 md:pt-20">
-      <p className="hov-rise text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>
-      <h1 className="mt-4 font-display text-[clamp(2.6rem,6vw,5rem)] leading-[0.92] tracking-[-0.02em]">
-        <span className="hov-mask"><span>{t("title")}</span></span>
-      </h1>
+    <section className="mx-auto max-w-[1200px] hov-x pt-6 md:pt-8">
+      <PageTitle up={["shop"]} kicker={t("kicker")} title={t("title")} />
       {!settings.shopEnabled ? (
         <p className="mt-10 font-display text-2xl italic">{t("closed")}</p>
       ) : !user ? (

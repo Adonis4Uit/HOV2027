@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import { eclipticLongitude, toZodiac } from "@hov/astro";
 import type { Sign } from "@hov/astro/zodiac";
 import { getSettings } from "@/lib/settings";
@@ -71,7 +72,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
 
       {/* Cover story and the latest */}
       {lead && (
-        <section className="mx-auto grid max-w-[1440px] grid-cols-12 gap-6 px-6">
+        <section className="mx-auto grid max-w-[1440px] grid-cols-12 gap-6 hov-x">
           <Link href={`/journal/${lead.slug}`} className="group col-span-12 lg:col-span-8" data-cursor="view">
             <div className="relative aspect-[4/5] overflow-hidden bg-[#0C0B0D] md:aspect-[16/11]" data-reveal="curtain">
               {coverOf(lead) && <Image src={coverOf(lead)!} alt="" fill preload placeholder={typeof coverOf(lead) === "string" ? "empty" : "blur"} sizes="(min-width: 1024px) 66vw, 100vw" className="object-cover transition-transform duration-[1400ms] ease-[var(--hov-ease)] group-hover:scale-[1.03]" />}
@@ -113,7 +114,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
       )}
 
       {/* Every story */}
-      <section className="mx-auto mt-24 max-w-[1440px] px-6">
+      <section className="mx-auto mt-24 max-w-[1440px] hov-x">
         <JournalBrowser items={items} labels={{ search: t("search"), all: t("all"), minutes: t("minutes", { n: "{n}" }), noResults: t("noResults"), saved: ta("savedList") }} />
       </section>
 
@@ -122,7 +123,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
       {/* The editorial calendar of Venus */}
       {spiralOn && <TimeSpiral className="mt-32" steps={tts.raw("steps") as SpiralStep[]} labels={{ title: tts("title"), lead: tts("lead"), look: tts("look"), skip: tts("skip") }} />}
       <section className="mt-40 bg-[#0C0B0D] text-[#EDE6DA]">
-        <div className="mx-auto max-w-[1440px] px-6 py-24 md:py-28">
+        <div className="mx-auto max-w-[1440px] hov-x py-24 md:py-28">
           <div className="grid grid-cols-12 gap-6">
             <div className="col-span-12 md:col-span-5">
               <p className="text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{t("calendarKicker")}</p>
@@ -149,7 +150,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
       </section>
 
       {/* House guides */}
-      <section className="mx-auto max-w-[1440px] px-6 pt-24 md:pt-32">
+      <section className="mx-auto max-w-[1440px] hov-x pt-24 md:pt-32">
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("guidesKicker")}</p>
         <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{t("guidesTitle")}</h2>
         <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -208,6 +209,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
 /** A guide's picture header (Admin › Images › Journal guides). */
 function GuideCover({ src, n, title }: { src: string; n: string; title: string }) {
   return (
+    <>
     <div className="group relative aspect-[16/8] overflow-hidden bg-[#0C0B0D]" data-reveal="curtain">
       <Image src={src} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover opacity-85 transition-transform duration-[1600ms] ease-[var(--hov-ease)] group-hover:scale-105" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -216,5 +218,7 @@ function GuideCover({ src, n, title }: { src: string; n: string; title: string }
         <h3 className="font-display text-3xl leading-none">{title}</h3>
       </div>
     </div>
+      <NextPages page="journal" here="/journal" />
+    </>
   );
 }

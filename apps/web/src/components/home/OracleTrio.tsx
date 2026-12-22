@@ -11,7 +11,7 @@ export async function OracleTrio() {
   const lang = pickLang(await getLocale());
   const fan = [18, 6, 19].map(arcanum);
   return (
-    <section className="mx-auto max-w-[1440px] px-6 pt-32">
+    <section className="mx-auto max-w-[1440px] hov-x pt-32">
       <SectionHead kicker={t("kicker")} title={t("title")} href="/readings" cta={t("cta")} />
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3" data-stagger>
         <Link href="/matrix" className="group relative flex min-h-[460px] flex-col overflow-hidden bg-ink p-8 text-bg" data-cursor="view">

@@ -22,6 +22,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { Opening } from "@/components/brand/Opening";
 import { MotionRoot } from "@/components/motion/MotionRoot";
+import { pageLookCss } from "@/lib/page-look";
 import { getSettings } from "@/lib/settings";
 import { getEmblemOverrides, getSiteImages, getUiMedia } from "@/lib/site-media";
 import { getOracle } from "@/lib/oracle";
@@ -71,6 +72,7 @@ export default async function SiteLayout({ children, params }: { children: React
   const dock = { ...settings.floatDock, items: settings.hovApp.dock && !dockItems.some((x) => x.href === "/hovapp") ? [...dockItems, { href: "/hovapp", icon: "venus" as const, label: { pl: "HOV APP", en: "HOV APP", it: "HOV APP" } }] : dockItems };
   return (
     <>
+    <style id="hov-page-look" dangerouslySetInnerHTML={{ __html: pageLookCss(settings.pageLook) }} />
     {/* The opening screen comes first in the page, so it covers everything from the first frame. */}
     <Opening cfg={settings.siteTheme.opening} kind="site" locale={locale} />
     {/* The browser's install offer, kept even if it comes before the page is ready (installStore). */}

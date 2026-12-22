@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import { sectionOn } from "@/lib/settings";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -62,6 +63,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
   const tag = (c: string) => (t.has(`tags.${c}`) ? t(`tags.${c}`) : c);
   const seo = await getSeo();
   return (
+    <>
     <article>
       {seo.structured && (
         <JsonLd
@@ -80,10 +82,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
         />
       )}
       <ReadingProgress />
-      <header className="mx-auto max-w-[900px] px-6 pt-16 text-center md:pt-24">
+      <header className="mx-auto max-w-[900px] hov-x pt-6 text-center md:pt-8">
         <BackLink href="/journal">{t("kicker")}</BackLink>
         <p className="hov-rise mt-10 text-[11px] tracking-[0.32em] text-gold uppercase">{tag(a.category)}</p>
-        <h1 className="mt-6 font-display text-[clamp(2.6rem,6vw,5.4rem)] leading-[0.98] tracking-[-0.02em]">
+        <h1 className="mt-6 font-display hov-h1">
           <span className="hov-mask"><span>{tr(a.title, locale)}</span></span>
         </h1>
         {tr(a.excerpt, locale) && <p className="hov-rise mx-auto mt-8 max-w-2xl font-display text-xl leading-relaxed text-muted italic [animation-delay:200ms]">{tr(a.excerpt, locale)}</p>}
@@ -92,7 +94,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
         </p>
       </header>
       {cover && (
-        <div className="mx-auto mt-14 max-w-[1200px] px-6">
+        <div className="mx-auto mt-14 max-w-[1200px] hov-x">
           {/* The whole picture, never cropped: a soft blurred copy fills the frame around it on wide screens. */}
           <div className="relative aspect-[4/5] animate-[hov-settle_1.1s_var(--hov-ease)_both] overflow-hidden bg-[#0C0B0D] sm:aspect-[16/10]">
             <Image src={cover} alt="" fill aria-hidden sizes="400px" quality={40} className="scale-110 object-cover opacity-60 blur-2xl" />
@@ -100,9 +102,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
           </div>
         </div>
       )}
-      <div className="mx-auto mt-10 flex max-w-[1200px] flex-col items-start gap-3 px-6 md:items-center"><ShareBar title={tr(a.title, locale)} labels={{ share: t("share"), copy: t("copyLink"), copied: t("copied") }} /><ArticleTools slug={a.slug} /></div>
+      <div className="mx-auto mt-10 flex max-w-[1200px] flex-col items-start gap-3 hov-x md:items-center"><ShareBar title={tr(a.title, locale)} labels={{ share: t("share"), copy: t("copyLink"), copied: t("copied") }} /><ArticleTools slug={a.slug} /></div>
       {toc.length > 1 && (
-        <nav className="mx-auto mt-12 max-w-[680px] border-y border-hairline px-6 py-6">
+        <nav className="mx-auto mt-12 max-w-[680px] border-y border-hairline hov-x py-6">
           <p className="text-[10px] tracking-[0.28em] text-muted uppercase">{t("toc")}</p>
           <ol className="mt-4 space-y-2">
             {toc.map((h, n) => (
@@ -111,10 +113,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
           </ol>
         </nav>
       )}
-      <div data-article-body className="mx-auto max-w-[680px] px-6 pt-10 text-[17px] leading-[1.8] [&>div>p:first-child]:first-letter:float-left [&>div>p:first-child]:first-letter:mr-3 [&>div>p:first-child]:first-letter:font-display [&>div>p:first-child]:first-letter:text-[4.2rem] [&>div>p:first-child]:first-letter:leading-[0.85] [&>div>p:first-child]:first-letter:text-gold">
+      <div data-article-body className="mx-auto max-w-[680px] hov-x pt-10 text-[17px] leading-[1.8] [&>div>p:first-child]:first-letter:float-left [&>div>p:first-child]:first-letter:mr-3 [&>div>p:first-child]:first-letter:font-display [&>div>p:first-child]:first-letter:text-[4.2rem] [&>div>p:first-child]:first-letter:leading-[0.85] [&>div>p:first-child]:first-letter:text-gold">
         {body ? <Markdown source={body} /> : <p className="mt-6 text-muted">{t("soon")}</p>}
       </div>
-      <div className="mx-auto mt-16 flex max-w-[680px] justify-center px-6"><ShareBar title={tr(a.title, locale)} labels={{ share: t("share"), copy: t("copyLink"), copied: t("copied") }} /></div>
+      <div className="mx-auto mt-16 flex max-w-[680px] justify-center hov-x"><ShareBar title={tr(a.title, locale)} labels={{ share: t("share"), copy: t("copyLink"), copied: t("copied") }} /></div>
 
       {(newer || older) && (
         <nav className="mx-auto mt-20 grid max-w-[1440px] grid-cols-2 border-y border-hairline">
@@ -132,13 +134,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
       )}
 
       {related.length > 0 && (
-        <section className="mx-auto mt-24 max-w-[1440px] px-6">
+        <section className="mx-auto mt-24 max-w-[1440px] hov-x">
           <p className="mb-10 text-[11px] tracking-[0.32em] text-muted uppercase">{t("related")}</p>
           <ArrivalsGrid pieces={related} prices={Object.fromEntries(related.map((p) => [p.slug, fmtP.format(p.price)]))} was={Object.fromEntries(related.filter((p) => p.onSale && p.was).map((p) => [p.slug, fmtP.format(p.was!)]))} signsIn={signsIn} labels={cardLabels} limit={4} />
         </section>
       )}
 
-      <section className="mx-auto mt-24 max-w-[1440px] px-6">
+      <section className="mx-auto mt-24 max-w-[1440px] hov-x">
         <div className="grid grid-cols-1 items-end gap-8 bg-[#0C0B0D] p-8 text-[#EDE6DA] md:grid-cols-2 md:p-14">
           <div>
             <p className="text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">♀ {t("nlTitle")}</p>
@@ -149,7 +151,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
       </section>
 
       {more.length > 0 && (
-        <section className="mx-auto mt-32 max-w-[1440px] border-t border-hairline px-6 pt-16">
+        <section className="mx-auto mt-32 max-w-[1440px] border-t border-hairline hov-x pt-16">
           <p className="mb-10 text-[11px] tracking-[0.32em] text-muted uppercase">{t("more")}</p>
           <div className="grid gap-x-6 gap-y-12 md:grid-cols-3">
             {more.map((m) => {
@@ -168,5 +170,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
         </section>
       )}
     </article>
+      <NextPages page="journal" />
+    </>
   );
 }

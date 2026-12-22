@@ -62,7 +62,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const signOf = (b: "Sun" | "Mercury" | "Venus") => signs[toZodiac(eclipticLongitude(b, new Date())).sign];
   const blocks: Record<HomeBlockKey, React.ReactNode> = {
     venusSystem: (
-      <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 md:py-20">
+      <section className="mx-auto max-w-[1440px] hov-x py-14 md:py-20">
         <VenusSystem
           today={{ sun: { sign: signOf("Sun") }, mercury: { sign: signOf("Mercury"), retro: retrograde("Mercury").retro }, venus: { sign: signOf("Venus"), retro: retrograde("Venus").retro } }}
           labels={{ title: tv("title"), lead: tv("lead"), play: tv("play"), pause: tv("pause"), today: tv("today"), hint: tv("hint"), now: tv("now"), retro: tv("retro"), direct: tv("direct"), open: tv("open"), here: tv("here"), close: tv("close"),
@@ -72,12 +72,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     ),
     weekAhead: <WeekAhead events={weekAhead()} image={ui["decor.night-window"]} signs={signs} />,
     venusNow: (
-      <section className="mx-auto max-w-[1440px] px-6 py-16 md:py-20">
+      <section className="mx-auto max-w-[1440px] hov-x py-16 md:py-20">
         <VenusNow v={vn} emblem={imgs.emblems[vn.sign]} signs={signs} signsIn={signsIn} />
       </section>
     ),
     quiz: (
-      <section className="mx-auto max-w-[1440px] px-6 py-16 md:py-20">
+      <section className="mx-auto max-w-[1440px] hov-x py-16 md:py-20">
         <ElementQuiz cover={ui["decor.elements"]} />
       </section>
     ),
@@ -104,7 +104,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       {ab && <AbBeacon v={ab} />}
       {home.filter((b) => b.visible && on(b.key)).map((b) => (
-        <Fragment key={b.key}>{blocks[b.key]}{b.key === "hero" && <FlashAuction locale={locale} className="mx-auto max-w-[1440px] px-4 pt-6 sm:px-6" />}</Fragment>
+        <Fragment key={b.key}>{blocks[b.key]}{b.key === "hero" && <FlashAuction locale={locale} className="mx-auto max-w-[1440px] hov-x pt-6" />}</Fragment>
       ))}
       {hovApp.banner && <HovAppBanner image={hovApp.bannerImage || undefined} />}
     </>

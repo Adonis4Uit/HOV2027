@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { getSiteImages } from "@/lib/site-media";
 import { notFound } from "next/navigation";
@@ -35,7 +36,7 @@ export default async function HelpPage({ params }: { params: Promise<{ locale: s
         <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: cats.flatMap((c) => c.items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } }))) }} />
       )}
       <PageHero page="help" image={(await getSiteImages()).hero} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={say(help.intro, locale) || t("lead")} />
-      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 md:py-20">
+      <div className="mx-auto max-w-[1440px] hov-x py-14 md:py-20">
         <HelpCentre
           cats={cats}
           labels={{ search: t("search"), all: t("all"), empty: t("empty"), helpful: t("helpful"), yes: t("yes"), no: t("no"), thanks: t("thanks"), copy: t("copy"), copied: t("copied"), results: t("results") }}
@@ -52,6 +53,7 @@ export default async function HelpPage({ params }: { params: Promise<{ locale: s
           </div>
         )}
       </div>
+      <NextPages page="help" here="/help" tight />
     </>
   );
 }

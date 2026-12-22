@@ -63,7 +63,8 @@
     "horoscope": "Monthly horoscope",
     "planets": "The planets",
     "houses": "The houses",
-    "bestDays": "Best days"
+    "bestDays": "Best days",
+    "home": "Home"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -569,7 +570,8 @@
     "matchPalette": "Your palette",
     "signed": "Signed pieces only",
     "fastShip": "Fast delivery",
-    "fastShipLong": "Fast delivery: the piece is ready and leaves within 24 hours."
+    "fastShipLong": "Fast delivery: the piece is ready and leaves within 24 hours.",
+    "soldEmpty": "The archive is still empty: the first pieces are waiting in the shop."
   },
   "Guide": {
     "metaTitle": "The Venus guide · Twelve Venuses, twelve wardrobes",
@@ -9000,8 +9002,8 @@
         "d": "Your clothes read with your Venus."
       },
       "colours": {
-        "n": "Colours",
-        "d": "The shop by colour and palette."
+        "n": "Your colours",
+        "d": "The shades that suit you, from a photo."
       },
       "fitting": {
         "n": "Fitting room",
@@ -9086,8 +9088,109 @@
       "ai": {
         "n": "Ask the house",
         "d": "The House of Venus assistant."
+      },
+      "shop": {
+        "n": "The shop",
+        "d": "Every one-of-a-kind piece."
+      },
+      "drops": {
+        "n": "Drops",
+        "d": "New pieces when Venus changes sign."
+      },
+      "sold": {
+        "n": "Sold archive",
+        "d": "Pieces that already have a new home."
+      },
+      "compare": {
+        "n": "Compare two pieces",
+        "d": "Size, fabric and price side by side."
+      },
+      "auctions": {
+        "n": "Auctions",
+        "d": "Rare pieces for the members of the house."
+      },
+      "looks": {
+        "n": "Look of the week",
+        "d": "Outfits from our community."
+      },
+      "gifts": {
+        "n": "Find a gift",
+        "d": "A few questions and the right piece."
+      },
+      "care": {
+        "n": "Caring for your clothes",
+        "d": "How to wash and store every fabric."
+      },
+      "tradein": {
+        "n": "Trade in a piece",
+        "d": "A second life for your clothes."
+      },
+      "velvet": {
+        "n": "The velvet rope",
+        "d": "Hidden pieces, by code or by your Venus."
+      },
+      "hunt": {
+        "n": "Treasure hunt",
+        "d": "Find the signs hidden on the site."
+      },
+      "journal": {
+        "n": "The Journal",
+        "d": "Stories of fashion, fabrics and sky."
+      },
+      "zine": {
+        "n": "The zine",
+        "d": "The house magazine to leaf through."
+      },
+      "podcast": {
+        "n": "The voice of Venus",
+        "d": "Episodes to listen to."
+      },
+      "salon": {
+        "n": "The Salon",
+        "d": "Chats, advice and questions."
+      },
+      "members": {
+        "n": "People of the Salon",
+        "d": "Meet the community and its Venuses."
+      },
+      "social": {
+        "n": "Social",
+        "d": "Our pictures and videos."
+      },
+      "atelier": {
+        "n": "The Atelier",
+        "d": "Repairs, fittings, archive."
+      },
+      "about": {
+        "n": "About us",
+        "d": "Who is behind House of Venus."
+      },
+      "help": {
+        "n": "Help",
+        "d": "Answers to the usual questions."
+      },
+      "shipping": {
+        "n": "Shipping and returns",
+        "d": "Times, costs and how to return."
+      },
+      "documents": {
+        "n": "Documents",
+        "d": "Terms, privacy, cookies."
+      },
+      "extra": {
+        "n": "Extra",
+        "d": "All the extras of the house on one page."
+      },
+      "news": {
+        "n": "What's new",
+        "d": "The latest things on the site."
+      },
+      "account": {
+        "n": "Your account",
+        "d": "Orders, passports and wishlist."
       }
-    }
+    },
+    "next": "Go on from here"
   },
   "VenusSystem": {
     "title": "Venus's system",

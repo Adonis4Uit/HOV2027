@@ -1,3 +1,4 @@
+import { Trail } from "@/components/ui/Trail";
 import { LabStrip } from "@/components/lab/LabStrip";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ExtraPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, tl, s, ui] = await Promise.all([getTranslations("Extra"), getTranslations("Lab.cards"), getSettings(), getUiMedia()]);
+  const [t, tn, tl, s, ui] = await Promise.all([getTranslations("Extra"), getTranslations("Nav"), getTranslations("Lab.cards"), getSettings(), getUiMedia()]);
   const on = (k: keyof typeof s.sections) => s.sections[k] !== false;
   type Card = { key: string; href: string; icon: IconName; show: boolean; big?: boolean };
   const list: Card[] = [
@@ -45,13 +46,14 @@ export default async function ExtraPage({ params }: { params: Promise<{ locale: 
   const pics = s.extras.theme === "images";
   const FADE = "linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 22%, rgba(0,0,0,.85) 50%, #000 70%)";
   return (
-    <div className="mx-auto max-w-[1440px] px-4 pt-10 pb-24 sm:px-6 md:pt-16">
+    <div className="mx-auto max-w-[1440px] hov-x pt-6 pb-24 md:pt-8">
+      <Trail to={[{ href: "/", label: tn("home") }]} label={tn("back")} className="mb-5" />
       <header className="relative overflow-hidden rounded-[28px] bg-[#170b16] px-7 py-14 text-[#F3ECE0] sm:px-14 sm:py-20">
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_90%_at_85%_10%,#5b1f47_0%,transparent_55%),radial-gradient(90%_80%_at_5%_100%,#6E1F2B_0%,transparent_60%)]" />
         <div aria-hidden className="absolute -right-6 -bottom-24 font-display text-[22rem] leading-none text-[#C6A15B]/10 select-none">+</div>
         <div className="relative max-w-2xl">
           <p className="text-[10px] tracking-[0.34em] text-[#C6A15B] uppercase">{t("kicker")}</p>
-          <h1 className="mt-4 font-display text-[clamp(2.6rem,7vw,5rem)] leading-[0.98]">{t("title")}</h1>
+          <h1 className="mt-4 font-display hov-h1">{t("title")}</h1>
           <p className="mt-5 text-[15px] leading-relaxed text-[#F3ECE0]/75">{t("lead")}</p>
         </div>
       </header>
@@ -79,7 +81,7 @@ export default async function ExtraPage({ params }: { params: Promise<{ locale: 
           </li>
         ))}
       </ul>
-      <LabStrip className="-mx-4 mt-16 sm:-mx-6" more={false} />
+      <LabStrip className="hov-bleed mt-16" more={false} />
     </div>
   );
 }

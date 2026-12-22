@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import { FabricPicker } from "@/components/shop/FabricStage";
 import { FABRICS } from "@/lib/fabrics";
 import type { Metadata } from "next";
@@ -30,11 +31,12 @@ export default async function CarePage({ params }: { params: Promise<{ locale: s
   const month = new Date().getMonth();
   const season = month < 2 || month === 11 ? "winter" : month < 5 ? "spring" : month < 8 ? "summer" : "autumn";
   return (
-    <div className="pb-24">
-      <ExtrasHead icon="atelier" kicker={t("kicker")} title={t("pageTitle")} lead={t("lead")}>
+    <>
+    <div>
+      <ExtrasHead up={["shop"]} icon="atelier" kicker={t("kicker")} title={t("pageTitle")} lead={t("lead")}>
         <CareToggle />
       </ExtrasHead>
-      <section className="mx-auto max-w-[1100px] px-6">
+      <section className="mx-auto max-w-[1200px] hov-x">
         <div className="rounded-3xl bg-[#0C0B0D] p-6 text-[#EDE6DA] md:p-8">
           <p className="text-[11px] tracking-[0.28em] text-[#C9A46A] uppercase">{t("nowTitle")}</p>
           <p className="mt-3 font-display text-2xl leading-snug md:text-3xl">{t(`season.${season}`)}</p>
@@ -78,5 +80,7 @@ export default async function CarePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
     </div>
+      <NextPages page="care" here="/care" />
+    </>
   );
 }

@@ -127,10 +127,10 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
           }}
         />
       )}
-      <nav className="mx-auto max-w-[1440px] px-6 pt-8">
+      <nav className="mx-auto max-w-[1440px] hov-x pt-8">
         <BackLink href="/shop">{t("product.back")}</BackLink>
       </nav>
-      <article className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-12 px-6 pt-8">
+      <article className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-12 hov-x pt-8">
         <div className="col-span-12 lg:col-span-7">
           {gallery.length ? (
             <ProductGallery images={gallery} alt={p.title} badge={p.sold ? t("sold") : t("oneOfOne")} sold={p.sold} of={t("product.photoOf")} zoomLabel={t("product.zoom")} />
@@ -164,7 +164,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             <p className="hov-rise text-[11px] tracking-[0.28em] text-muted uppercase">
               {[p.era, p.maker, p.size].filter(Boolean).join(" · ")}
             </p>
-            <h1 className="mt-4 font-display text-[clamp(2.6rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.02em]">
+            <h1 className="mt-4 font-display hov-h1">
               <span className="hov-mask"><span>{p.title}</span></span>
             </h1>
             <p className="hov-rise mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-2 [animation-delay:200ms]">
@@ -282,7 +282,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
 
       {/* The sign behind the piece. */}
       <section className="mt-28 bg-[#0C0B0D] text-[#EDE6DA]">
-        <Link href={`/venus/${sign}`} className="group mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-6 px-6 py-16 md:py-24" data-cursor="view">
+        <Link href={`/venus/${sign}`} className="group mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-6 hov-x py-16 md:py-24" data-cursor="view">
           <div className="relative col-span-12 aspect-[4/5] overflow-hidden md:col-span-4" data-reveal="curtain">
             <Image src={GUIDE_LOOKS[sign]!} alt="" fill placeholder={ph(GUIDE_LOOKS[sign]!)} sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-[1600ms] ease-[var(--hov-ease)] group-hover:scale-105" />
           </div>
@@ -312,10 +312,10 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
         />
       )}
 
-      <RecentlyViewed exclude={p.slug} className="mx-auto max-w-[1440px] px-6 pt-24" />
+      <RecentlyViewed exclude={p.slug} className="mx-auto max-w-[1440px] hov-x pt-24" />
 
       {related.length > 0 && (
-        <section className="mx-auto max-w-[1440px] px-6 pt-24">
+        <section className="mx-auto max-w-[1440px] hov-x pt-24">
           <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-none" data-reveal="mask">
             {t("product.related", { sign: signsIn[sign] })}
           </h2>

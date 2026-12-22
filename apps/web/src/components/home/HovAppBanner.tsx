@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 export async function HovAppBanner({ image }: { image?: string }) {
   const t = await getTranslations("HovApp");
   return (
-    <section className="px-4 pb-16 sm:px-6 sm:pb-24">
+    <section className="hov-x pb-16 sm:pb-24">
       <div className="relative mx-auto max-w-[1440px] overflow-hidden rounded-[28px] bg-[#170b16] text-[#F3ECE0]">
         {image ? (
           <Image src={image} alt="" fill sizes="100vw" className="object-cover opacity-45" />

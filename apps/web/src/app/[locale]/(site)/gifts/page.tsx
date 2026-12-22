@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import { SIGNS } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -45,6 +46,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </div>
       )}
       {settings.sections.readings !== false && <GiftReading />}
+      <NextPages page="gifts" here="/gifts" />
     </>
   );
 }

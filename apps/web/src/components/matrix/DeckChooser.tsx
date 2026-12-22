@@ -21,7 +21,7 @@ export function DeckChooser({ className }: { className?: string }) {
   if (decks.length < 2) return null;
   const nameOf = (d: (typeof decks)[number]) => d.name[lang] || d.name.en;
   return (
-    <section id="decks" aria-labelledby="deck-choice" className={cn("mx-auto max-w-[1100px] scroll-mt-28 px-6", className)}>
+    <section id="decks" aria-labelledby="deck-choice" className={cn("mx-auto max-w-[1200px] scroll-mt-28 hov-x", className)}>
       <div className="rounded-[24px] border border-hairline bg-surface/60 px-5 py-7 text-center md:px-10 md:py-9">
         <h2 id="deck-choice" className="font-display text-[clamp(1.7rem,3.6vw,2.6rem)] leading-tight">{t("pickTitle")}</h2>
         <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted">{t("pickNote")}</p>

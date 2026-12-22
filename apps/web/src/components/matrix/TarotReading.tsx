@@ -138,7 +138,7 @@ export function TarotReading({ onOpen, signs, gate, after }: { onOpen: (a: Arcan
       <div className="pointer-events-none absolute top-1/2 left-1/2 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 animate-[spin_120s_linear_infinite] rounded-full border border-[#C6A15B]/10" />
       <div className="pointer-events-none absolute top-1/2 left-1/2 h-[640px] w-[640px] -translate-x-1/2 -translate-y-1/2 animate-[spin_90s_linear_infinite_reverse] rounded-full border border-dashed border-[#C6A15B]/10" />
 
-      <div className="relative mx-auto max-w-[1300px] px-6 py-20 md:py-28">
+      <div className="relative mx-auto max-w-[1200px] hov-x py-20 md:py-28">
         <p className="text-center text-[11px] tracking-[0.32em] text-[#C6A15B] uppercase">{t("readingKicker")}</p>
         <h2 className="mx-auto mt-4 max-w-3xl text-center font-display text-[clamp(2.2rem,5vw,4.2rem)] leading-[1]">{t("readingTitle")}</h2>
 
@@ -211,7 +211,7 @@ export function TarotReading({ onOpen, signs, gate, after }: { onOpen: (a: Arcan
           {phase === "picking" && (
             <div>
               <p className="text-center font-display text-2xl italic">{t("pick", { n: need - picked.length })}</p>
-              <div className="relative mx-auto mt-4 mb-14 h-[200px] max-w-[1100px] md:mb-28 md:h-[300px]">
+              <div className="relative mx-auto mt-4 mb-14 h-[200px] max-w-[1200px] md:mb-28 md:h-[300px]">
                 <div className="relative mx-auto h-full w-full">
                   {order.map((cardIdx, i) => {
                     const mid = (order.length - 1) / 2;

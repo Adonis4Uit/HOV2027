@@ -31,7 +31,7 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
   const m = data as Member;
   const isMe = user?.id === m.id;
   if ((!m.visible || m.banned) && !isMe && !staff)
-    return <p className="mx-auto max-w-xl px-6 py-32 text-center font-display text-3xl italic">{t("private")}</p>;
+    return <p className="mx-auto max-w-xl hov-x py-32 text-center font-display text-3xl italic">{t("private")}</p>;
   const [{ data: wall }, { data: threads }, { data: reviews }, { data: bought }] = await Promise.all([
     sb.from("wall_posts").select("id, body, hidden, created_at, author_id, author:community_profiles!wall_posts_author_id_fkey(handle, display_name, avatar_url, venus_sign)").eq("profile_id", m.id).order("created_at", { ascending: false }).limit(60),
     sb.from("forum_threads").select("id, title, reply_count, last_post_at").eq("author_id", m.id).eq("hidden", false).order("created_at", { ascending: false }).limit(20),
@@ -56,14 +56,14 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
         <Image src={cover} alt="" fill preload sizes="100vw" className="hov-kenburns object-cover opacity-70" />
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/10 to-transparent" />
       </header>
-      <div className="mx-auto -mt-20 max-w-[1100px] px-6 md:-mt-24">
+      <div className="mx-auto -mt-20 max-w-[1200px] hov-x md:-mt-24">
         <div className="relative flex flex-col items-center gap-5 text-center md:flex-row md:items-end md:text-left">
           <span className="relative">
             <Avatar src={m.avatar_url} name={m.display_name} size={148} className="ring-4 ring-bg" />
             {sign && <span className="absolute right-1 bottom-1 flex h-11 w-11 items-center justify-center rounded-full bg-bg shadow-lg ring-1 ring-gold/40"><SignGlyph sign={sign} large className="h-8 w-8 text-gold" /></span>}
           </span>
           <div className="min-w-0 flex-1 pb-2">
-            <h1 className="font-display text-[clamp(2.4rem,6vw,4rem)] leading-none">{m.display_name}</h1>
+            <h1 className="font-display hov-h1">{m.display_name}</h1>
             <p className="mt-2 font-mono text-sm text-muted">@{m.handle}{sign ? ` · ${t("venusIn", { sign: tin(sign) })}` : ""}</p>
             <p className="mt-1 text-[11px] tracking-[0.2em] text-muted uppercase">{t("since", { date: fmt.dateTime(new Date(m.created_at), { month: "long", year: "numeric" }) })}</p>
           </div>
@@ -79,7 +79,7 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
         {sg ? <div className="mt-8 flex justify-center md:justify-start"><SkyRow signs={sg as Signs} /></div> : null}
         {m.bio && <p className="mx-auto mt-8 max-w-2xl text-center font-display text-2xl leading-snug italic md:mx-0 md:text-left">{m.bio}</p>}
 
-        <nav className="hov-noscrollbar sticky top-[var(--hov-header-h)] z-20 -mx-6 mt-10 flex gap-2 overflow-x-auto border-y border-hairline bg-bg/95 px-6 py-3 backdrop-blur">
+        <nav className="hov-noscrollbar sticky top-[var(--hov-header-h)] z-20 hov-bleed hov-x mt-10 flex gap-2 overflow-x-auto border-y border-hairline bg-bg/95 py-3 backdrop-blur">
           {tabs.map(([k, label, n]) => (
             <a key={k} href={`#${k}`} className="inline-flex shrink-0 items-center gap-2 rounded-full border border-hairline px-4 py-2 text-[10px] tracking-[0.2em] uppercase hover:border-gold">{label}<span className="font-mono text-muted">{n}</span></a>
           ))}

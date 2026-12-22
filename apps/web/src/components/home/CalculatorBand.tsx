@@ -7,7 +7,7 @@ export async function CalculatorBand() {
   const rows = ["venus", "ascendant", "sun", "moon", "element"] as const;
   return (
     <section className="mt-32 bg-ink text-bg">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-12 px-6 py-24">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-12 hov-x py-24">
         <div className="col-span-12 md:col-span-6">
           <p className="text-[11px] tracking-[0.32em] uppercase opacity-60">{t("kicker")}</p>
           <h2 className="mt-6 font-display text-5xl leading-[1] md:text-7xl">{t("title")}</h2>

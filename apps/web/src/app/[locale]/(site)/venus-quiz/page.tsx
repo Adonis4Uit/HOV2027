@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -21,8 +22,11 @@ export default async function VenusQuizPage({ params }: { params: Promise<{ loca
   if (!s.features.quiz) notFound();
   const emblems = Object.fromEntries(Object.entries(imgs.emblems).map(([k, v]) => [k, typeof v === "string" ? v : v.src]));
   return (
-    <section className="mx-auto max-w-[1100px] px-4 pt-10 pb-24 md:px-6 md:pt-16">
+    <>
+    <section className="mx-auto max-w-[1200px] hov-x pt-10 md:pt-16">
       <VenusQuiz cover={ui["decor.elements"]} emblems={emblems} />
     </section>
+      <NextPages page="quiz" here="/venus-quiz" />
+    </>
   );
 }

@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import { DeckFace } from "@/components/matrix/DeckBits";
 import type { Metadata } from "next";
 import { OracleNav } from "@/components/oracle/OracleNav";
@@ -30,7 +31,7 @@ export default async function EnergiesPage({ params }: { params: Promise<{ local
     <>
       <PageHero image={imgs.pages.matrix} align="center" kicker={t("kicker")} title1={t("idxTitle")} lead={t("lead")} />
       <OracleNav current="/matrix/energy" />
-      <section className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-4 gap-y-10 px-6 py-14 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+      <section className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-4 gap-y-10 hov-x py-14 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
         {oracle.arcana.map((a) => (
           <Link key={a.n} href={`/matrix/energy/${a.n}`} className="group block">
             <div className="relative aspect-[2/3] overflow-hidden rounded-lg transition duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_24px_50px_-24px_rgba(0,0,0,.6)]">
@@ -42,7 +43,8 @@ export default async function EnergiesPage({ params }: { params: Promise<{ local
           </Link>
         ))}
       </section>
-      <section className="px-6 pb-20"><ArcanaQuiz /></section>
+      <section className="hov-x pb-20"><ArcanaQuiz /></section>
+      <NextPages page="energies" here="/matrix/energy" tight />
     </>
   );
 }

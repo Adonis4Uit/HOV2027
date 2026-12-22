@@ -60,7 +60,7 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
   return (
     <>
       {/* Personal line */}
-      <div className="mx-auto max-w-[1440px] px-6 pt-16">
+      <div className="mx-auto max-w-[1440px] hov-x pt-16">
         <YourVenusBanner
           sign={sign}
           names={names}
@@ -69,7 +69,7 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
       </div>
 
       {/* Identity card */}
-      <section className="mx-auto max-w-[1440px] px-6 pt-16">
+      <section className="mx-auto max-w-[1440px] hov-x pt-16">
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("glanceKicker")}</p>
         <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden border border-hairline bg-hairline sm:grid-cols-3 lg:grid-cols-6" data-stagger>
           {[
@@ -91,7 +91,7 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
       </section>
 
       {/* How to dress it */}
-      <section className="mx-auto mt-20 max-w-[1440px] px-6">
+      <section className="mx-auto mt-20 max-w-[1440px] hov-x">
         <div className="relative overflow-hidden" style={{ background: `linear-gradient(120deg, ${pal[0]}22, ${pal[1]}22 50%, ${pal[2]}33)` }}>
           <div className="grid grid-cols-1 gap-10 p-8 md:grid-cols-3 md:p-12">
             <div>
@@ -119,7 +119,7 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
       </section>
 
       {/* Compatibility */}
-      <section id="affinity" className="mx-auto mt-24 max-w-[1440px] scroll-mt-32 px-6">
+      <section id="affinity" className="mx-auto mt-24 max-w-[1440px] scroll-mt-32 hov-x">
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("compatKicker")}</p>
         <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.4rem)] leading-none" data-reveal="mask">{t("compatTitle")}</h2>
         <div className="mt-10">
@@ -147,7 +147,7 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
       </section>
 
       {/* Tarot card and Venus in the sky */}
-      <section className="mx-auto mt-24 grid max-w-[1440px] grid-cols-1 gap-6 px-6 md:grid-cols-2">
+      <section className="mx-auto mt-24 grid max-w-[1440px] grid-cols-1 gap-6 hov-x md:grid-cols-2">
         {arcanum && sections.tarot && (
           <Link href="/tarot" className="group grid grid-cols-[120px_1fr] items-center gap-6 border border-hairline p-6 transition-colors hover:border-gold md:grid-cols-[160px_1fr]">
             <ArcanumCard a={arcanum} lang={lang} sizes="160px" />
@@ -176,7 +176,7 @@ export async function SignDeepDive({ sign, locale }: { sign: Sign; locale: strin
 
       {/* Journal and readings */}
       {(stories.length > 0 || sections.readings) && (
-        <section className="mx-auto mt-24 max-w-[1440px] px-6">
+        <section className="mx-auto mt-24 max-w-[1440px] hov-x">
           {/* Stories on the left, the reading as a wide card that fills the rest of the row (never a half-empty row). */}
           <div className={`grid grid-cols-1 gap-6 ${!sections.readings ? ["", "md:grid-cols-2", "md:grid-cols-2", "md:grid-cols-3"][Math.min(stories.length, 3)] : ["", "md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]", "md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)]", "md:grid-cols-4"][Math.min(stories.length, 3)]}`}>
             {stories.slice(0, 3).map((a) => {

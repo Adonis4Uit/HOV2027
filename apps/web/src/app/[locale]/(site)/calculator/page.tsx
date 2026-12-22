@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import { getSettings, sectionOn } from "@/lib/settings";
 import { pageVideoOf } from "@/lib/page-videos";
 import { notFound } from "next/navigation";
@@ -21,6 +22,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ loc
   setRequestLocale(locale);
   if (!(await sectionOn("calculator"))) notFound();
   return (
+    <>
     <CalculatorExperience
       portraits={(await getSiteImages()).portraits}
       cover={(await getSiteImages()).pages.calculator}
@@ -30,5 +32,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ loc
       traits={allLocalTraits((await getSettings()).venusTraits, locale)}
       shop={(await getSettings()).shopEnabled}
     />
+      <NextPages page="passport" here="/calculator" />
+    </>
   );
 }

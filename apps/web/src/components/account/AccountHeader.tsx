@@ -19,7 +19,7 @@ export function AccountHeader({ kicker, hello, name, venus, venusIn, overview, h
       <header className="flex flex-col gap-6 border-b border-hairline pb-10 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="hov-rise text-[11px] tracking-[0.32em] text-muted uppercase">{kicker}</p>
-          <h1 className="mt-4 font-display text-[clamp(2.6rem,6vw,5rem)] leading-[0.92] tracking-[-0.02em]"><span className="hov-mask"><span>{hello}</span></span></h1>
+          <h1 className="mt-4 font-display hov-h1"><span className="hov-mask"><span>{hello}</span></span></h1>
         </div>
         {venus && <p className="hov-rise flex items-center gap-3 text-[11px] tracking-[0.24em] uppercase">{badge}{venusIn}</p>}
       </header>
@@ -37,7 +37,7 @@ export function AccountHeader({ kicker, hello, name, venus, venusIn, overview, h
         <div className="mt-6 flex items-end justify-between gap-6">
           <div className="min-w-0">
             <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{groups[tab.group]}</p>
-            <h1 className="mt-3 font-display text-[clamp(2.1rem,5vw,3.6rem)] leading-[1.02] tracking-[-0.01em] text-balance">{head.title}</h1>
+            <h1 className="mt-3 font-display hov-h1 text-balance">{head.title}</h1>
             {head.lead && <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">{head.lead}</p>}
           </div>
           {badge && <span className="hidden md:block" title={venusIn ?? undefined}>{badge}</span>}

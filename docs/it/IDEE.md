@@ -3,22 +3,22 @@
 > Le **idee da approvare** le propone Claude; Adonis dice sì o no. Le **approvate** passano nella coda di lavoro; le
 > **fatte** restano qui per memoria. Aggiornato alla fine di ogni sessione.
 
-## Approvate, da fare (dalla lista delle 50 del 18/12)
-- 8 — una pagina per ognuna delle 78 carte (oggi ci sono i 22 arcani maggiori).
-- 9 — oroscopo mensile per segno.
-- 11 — carta SOS + piano di 30 giorni nell'app.
-- 18 — anno dell'amore nella matrice.
-- 22 — sinastria (compatibilità tra due temi).
-- 23 — linea del tempo dei transiti.
-- 24 — ritorno lunare.
-- 25 — Luna progressa.
-- 35 — immagini per le storie (Instagram).
-- 36 — widget Android.
-- 40 — editor dei modelli di report (in parte esiste già, è l'editor del prodotto).
-- 42 — un report al mese incluso nel Premium.
-- 44 — oroscopo in audio.
-- 46 — compatibilità di gruppo.
-- 47 — lezioni del corso.
+## Ordine dei lavori approvato da Adonis (22/12 ore 12:15)
+1. Punti 26, 27, 28 (aspetto uguale per tutte le pagine).
+2. Quello che non va nelle sue prove sul telefono.
+3. Pagine delle altre 56 carte dei tarocchi (oggi ci sono i 22 arcani maggiori).
+4. Pacchetto «cielo»: compatibilità vera tra due temi (sinastria), compatibilità di gruppo, linea del tempo dei transiti, ritorno lunare,
+   Luna progressa, anno dell'amore nella matrice.
+5. Pacchetto 3D: 12 costellazioni, 13 giostra della settimana, 16 retrogradi spiegati, 24 quattro elementi, 25 Venere stella del mattino e
+   della sera, 44 orbita delle stagioni. Dopo: 18, 20, 23, 26, 27, 29, 30, 43, 45–50.
+6. Pacchetto pannello: pagina «Oggi» con tutto quello che c'è da fare, registro delle modifiche con «annulla», salute del sito.
+- **In pausa per sua scelta (22/12):** widget Android · 3D 21 pianeta del giorno in Home · 3D 11 e 28 (manichino).
+
+## Approvate, da fare (dalla lista delle 50 del 18/12, controllate con il codice il 22/12)
+- 8 pagine delle 78 carte (punto 3) · 18 anno dell'amore, 22 sinastria, 23 linea dei transiti, 24 ritorno lunare, 25 Luna progressa,
+  46 compatibilità di gruppo (punto 4) · 11 carta SOS + piano di 30 giorni nell'app · 42 un report al mese incluso nel Premium.
+- Già esistenti (tolte dalla lista): 9 oroscopo del mese · 35 immagini per le storie · 40 editor dei report · 44 oroscopo a voce nell'app ·
+  47 corso di stile. In pausa: 36 widget Android.
 
 ## Approvate il 20/12 sera — mega upgrade pagina per pagina (tutto sì)
 Shop 1-7 · Astrologia 8-11 (+ qualcosa di figo) · Matrice 12-15 + **matrice avanzata a schermo intero, semi-3D,
@@ -29,7 +29,7 @@ principale»; a ogni caricamento due versioni (originale + copia leggera `.light
   con elemento e palette, rail a scatto, due versioni delle immagini, matrice a schermo intero semi-3D, pagine dei 22
   arcani maggiori (/tarot/1-22) con galleria, quadrato di Pitagora interattivo, Mercurio e Marte nei passaporti.
 
-## Da approvare — aspetto uguale per tutte le pagine (26–28, proposta del 22/12)
+## Approvate il 22/12 (12:11–12:15) — aspetto uguale per tutte le pagine (26–28)
 Il testo originale dei punti 26–28 è andato perso; questa è una proposta nuova, fatta guardando il codice di tutte le pagine.
 - 26 **Stessa testata per le pagine interne**: oggi i titoli hanno decine di misure diverse e il link «←» è fatto a mano in modi diversi,
   o manca (guida alla cura, pezzi venduti, podcast). Una testata sola: dove sei, titolo, due righe, torna indietro.
@@ -103,20 +103,20 @@ Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per 
 9. ✅ (sessione 36, matrice a schermo intero) **La matrice del destino in 3D**: l'ottagramma della Matrix come struttura di luce che puoi ruotare; tocchi un punto e si accende l'arcano con il significato.
 10. ✅ (21/12 sera) **Numeri che fluttuano** (Numerologia): le cifre della tua data cadono e si sommano davanti a te fino al numero del destino.
 11. **Specchio del camerino**: il manichino 3D davanti a uno specchio che riflette la luce del tuo segno; cambi la luce (giorno, sera, candela).
-12. **Costellazioni che si disegnano**: al passaggio del dito le stelle del tuo segno si uniscono in linee d'oro e appare la figura.
-13. **Planetario della settimana**: «La settimana che viene» come una giostra 3D di sette giorni, ogni giorno con il pianeta che lo governa.
+12. 👍 (approvata 22/12) **Costellazioni che si disegnano**: al passaggio del dito le stelle del tuo segno si uniscono in linee d'oro e appare la figura.
+13. 👍 (approvata 22/12) **Planetario della settimana**: «La settimana che viene» come una giostra 3D di sette giorni, ogni giorno con il pianeta che lo governa.
 14. ✅ (22/12) **Luna 3D con le fasi**: la Luna vera con i crateri, la fase di oggi, e un cursore per andare avanti e indietro nel mese (calendario lunare dello shopping).
 15. ✅ (22/12) **Eclissi in 3D**: Sole, Luna e Terra che si allineano per la prossima eclissi, con l'ombra che passa sulla Terra.
-16. **Retrogradi spiegati**: animazione 3D di perché un pianeta sembra tornare indietro, con il tracciato a cappio nel cielo.
+16. 👍 (approvata 22/12) **Retrogradi spiegati**: animazione 3D di perché un pianeta sembra tornare indietro, con il tracciato a cappio nel cielo.
 17. ✅ (22/12) **Gioielli dei segni**: dodici pietre preziose 3D (una per segno) che rifrangono la luce; collegate ai gioielli del negozio.
 18. **Profumo della tua Venere**: una boccetta 3D di vetro che si riempie dei colori delle note olfattive del tuo segno.
 19. ✅ (22/12) **Specchio del passaporto**: il passaporto di Venere come libretto 3D che si apre pagina per pagina con l'effetto della carta.
 20. **Capsula del compleanno 3D**: una scatola regalo che si apre e mostra i pezzi della capsula che salgono girando.
-21. **Il pianeta del giorno** in Home: ogni giorno della settimana un pianeta 3D diverso, con la sua frase di stile.
+21. ⏸ (in pausa 22/12) **Il pianeta del giorno** in Home: ogni giorno della settimana un pianeta 3D diverso, con la sua frase di stile.
 22. ✅ (22/12) **Tessuti che si muovono**: campioni di seta, velluto, lana in 3D che ondeggiano al tocco (pagina dei materiali e scheda prodotto).
 23. **Mappa dei pianeti nel tuo tema**: le tue case astrologiche come una casa 3D a dodici stanze; entri in ogni stanza e leggi cosa c'è.
-24. **Bussola degli elementi**: fuoco, terra, aria, acqua come quattro sfere 3D animate; la più grande è il tuo elemento dominante.
-25. **Venere stella del mattino e della sera**: orizzonte 3D all'alba e al tramonto, con Venere dove la vedresti oggi dalla tua città.
+24. 👍 (approvata 22/12) **Bussola degli elementi**: fuoco, terra, aria, acqua come quattro sfere 3D animate; la più grande è il tuo elemento dominante.
+25. 👍 (approvata 22/12) **Venere stella del mattino e della sera**: orizzonte 3D all'alba e al tramonto, con Venere dove la vedresti oggi dalla tua città.
 26. **Orologio astrale**: un orologio 3D da tavolo con le lancette che segnano ora, segno del Sole e della Luna in tempo reale (widget Home e app).
 27. **Galleria delle icone** (/icons): le 24 icone come cornici 3D in una galleria; ti avvicini e la cornice mostra emblema e biografia.
 28. **Abito che cambia con il segno**: un abito 3D sul manichino che cambia taglio e colore quando giri la ruota dello zodiaco.
@@ -135,7 +135,7 @@ Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per 
 41. **Diario 3D**: gli appunti dell'app come un diario di pelle che si apre, con pagine che si sfogliano davvero. ✅ **Fatta (21/12, sessione 38).**
 42. ✅ (22/12) **Badge 3D**: i badge dell'app come medaglie d'oro che girano e brillano quando le sblocchi.
 43. **La tua aura**: una nebbia 3D di colori del tuo segno intorno all'avatar del profilo, che respira.
-44. **Mappa delle stagioni**: l'orbita della Terra 3D con i solstizi e gli equinozi e i segni che cambiano lungo l'anno.
+44. 👍 (approvata 22/12) **Mappa delle stagioni**: l'orbita della Terra 3D con i solstizi e gli equinozi e i segni che cambiano lungo l'anno.
 45. **Specchio magico per la palette**: un ovale 3D che ti mostra i colori della tua Venere come luce sul viso (con la fotocamera, nel dispositivo).
 46. **Scatola dei ricordi**: le letture passate come lettere in una scatola 3D; ne tiri fuori una e si apre.
 47. **Scacchiera dei pianeti**: gioco 3D leggero per imparare i domicili (porti ogni pianeta sul suo segno).

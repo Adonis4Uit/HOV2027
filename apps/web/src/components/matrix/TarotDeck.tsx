@@ -59,7 +59,7 @@ export function TarotDeck({ signs }: { signs: Record<string, string> }) {
   return (
     <>
       <DeckChooser />
-      <section className="mx-auto grid max-w-[1100px] grid-cols-1 items-center gap-10 px-6 pt-10 pb-24 md:pt-16 md:grid-cols-[280px_1fr] md:gap-16">
+      <section className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 hov-x pt-10 pb-24 md:pt-16 md:grid-cols-[280px_1fr] md:gap-16">
         <button type="button" onClick={() => setOpen(daily)} className="mx-auto w-[240px] md:w-full" data-reveal="rise">
           <ArcanumCard a={daily} lang={lang} sizes="280px" priority />
         </button>
@@ -76,7 +76,7 @@ export function TarotDeck({ signs }: { signs: Record<string, string> }) {
 
       <TarotReading onOpen={setOpen} signs={signs} />
 
-      <section className="mx-auto mt-28 max-w-[1440px] px-6">
+      <section className="mx-auto mt-28 max-w-[1440px] hov-x">
         <p className="mb-10 text-center text-[11px] tracking-[0.32em] text-muted uppercase">{t("deck")}{deck ? ` · ${deck.name[lang] || deck.name.en}` : ""}</p>
         <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6" data-stagger>
           {ARCANA.map((a) => (

@@ -18,7 +18,7 @@ export function CompleteLook({ main, pieces, total }: { main: BagItem | null; pi
   const all = [...(main ? [main] : []), ...pieces.map((p) => p.item)];
   const missing = all.filter((i) => !has(i.id));
   return (
-    <section className="mx-auto max-w-[1440px] px-4 pt-24 sm:px-6">
+    <section className="mx-auto max-w-[1440px] hov-x pt-24">
       <div className="rounded-[28px] border border-hairline p-5 md:p-10">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">

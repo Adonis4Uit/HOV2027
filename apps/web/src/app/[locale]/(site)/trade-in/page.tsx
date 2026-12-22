@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -23,7 +24,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <>
       <PageHero page="trade-in" image={ui["lab.tradein"]!} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} />
-      <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:py-24">
+      <div className="mx-auto max-w-[1440px] hov-x py-16 md:py-24">
         <ol className="mb-14 grid gap-4 md:grid-cols-3">
           {[1, 2, 3].map((n) => (
             <li key={n} className="rounded-3xl border border-hairline p-6">
@@ -35,6 +36,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </ol>
         <Requests kind="tradein" />
       </div>
+      <NextPages page="tradein" here="/trade-in" tight />
     </>
   );
 }

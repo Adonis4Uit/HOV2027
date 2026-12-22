@@ -63,7 +63,8 @@
     "horoscope": "Horoskop miesiąca",
     "planets": "Planety",
     "houses": "Domy",
-    "bestDays": "Najlepsze dni"
+    "bestDays": "Najlepsze dni",
+    "home": "Strona główna"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -569,7 +570,8 @@
     "matchPalette": "Twoja paleta",
     "signed": "Tylko z metką projektanta",
     "fastShip": "Szybka wysyłka",
-    "fastShipLong": "Szybka wysyłka: rzecz jest gotowa i wychodzi w ciągu 24 godzin."
+    "fastShipLong": "Szybka wysyłka: rzecz jest gotowa i wychodzi w ciągu 24 godzin.",
+    "soldEmpty": "Archiwum jest jeszcze puste: pierwsze rzeczy czekają w sklepie."
   },
   "Guide": {
     "metaTitle": "Przewodnik Wenus · Dwanaście Wenus, dwanaście garderób",
@@ -9000,8 +9002,8 @@
         "d": "Twoje ubrania czytane przez twoją Wenus."
       },
       "colours": {
-        "n": "Kolory",
-        "d": "Sklep według koloru i palety."
+        "n": "Twoje kolory",
+        "d": "Barwy, które Ci pasują, ze zdjęcia."
       },
       "fitting": {
         "n": "Przymierzalnia",
@@ -9086,8 +9088,109 @@
       "ai": {
         "n": "Zapytaj dom",
         "d": "Asystentka House of Venus."
+      },
+      "shop": {
+        "n": "Sklep",
+        "d": "Wszystkie pojedyncze sztuki, po jednej."
+      },
+      "drops": {
+        "n": "Dropy",
+        "d": "Nowe rzeczy, gdy Wenus zmienia znak."
+      },
+      "sold": {
+        "n": "Archiwum sprzedanych",
+        "d": "Rzeczy, które mają już nowy dom."
+      },
+      "compare": {
+        "n": "Porównaj dwie rzeczy",
+        "d": "Rozmiar, tkanina i cena obok siebie."
+      },
+      "auctions": {
+        "n": "Aukcje",
+        "d": "Rzadkie rzeczy dla członków Domu."
+      },
+      "looks": {
+        "n": "Look tygodnia",
+        "d": "Stylizacje naszej społeczności."
+      },
+      "gifts": {
+        "n": "Znajdź prezent",
+        "d": "Kilka pytań i właściwa rzecz."
+      },
+      "care": {
+        "n": "Pielęgnacja ubrań",
+        "d": "Jak prać i przechowywać każdą tkaninę."
+      },
+      "tradein": {
+        "n": "Oddaj ubranie",
+        "d": "Drugie życie dla Twoich rzeczy."
+      },
+      "velvet": {
+        "n": "Aksamitny sznur",
+        "d": "Ukryte rzeczy, na kod albo na Twoją Wenus."
+      },
+      "hunt": {
+        "n": "Poszukiwanie skarbu",
+        "d": "Znajdź znaki ukryte na stronie."
+      },
+      "journal": {
+        "n": "Journal",
+        "d": "Historie o modzie, tkaninach i niebie."
+      },
+      "zine": {
+        "n": "Zine",
+        "d": "Magazyn Domu do przeglądania."
+      },
+      "podcast": {
+        "n": "Głos Wenus",
+        "d": "Odcinki do posłuchania."
+      },
+      "salon": {
+        "n": "Salon",
+        "d": "Rozmowy, porady i pytania."
+      },
+      "members": {
+        "n": "Osoby w Salonie",
+        "d": "Poznaj społeczność i jej Wenus."
+      },
+      "social": {
+        "n": "Social",
+        "d": "Nasze zdjęcia i filmy."
+      },
+      "atelier": {
+        "n": "Atelier",
+        "d": "Naprawy, przymiarki, archiwum."
+      },
+      "about": {
+        "n": "O nas",
+        "d": "Kto stoi za House of Venus."
+      },
+      "help": {
+        "n": "Pomoc",
+        "d": "Odpowiedzi na najczęstsze pytania."
+      },
+      "shipping": {
+        "n": "Wysyłka i zwroty",
+        "d": "Czas, koszty i jak zwrócić."
+      },
+      "documents": {
+        "n": "Dokumenty",
+        "d": "Regulamin, prywatność, cookies."
+      },
+      "extra": {
+        "n": "Extra",
+        "d": "Wszystkie dodatki Domu na jednej stronie."
+      },
+      "news": {
+        "n": "Co nowego",
+        "d": "Ostatnie nowości na stronie."
+      },
+      "account": {
+        "n": "Twoje konto",
+        "d": "Zamówienia, paszporty i ulubione."
       }
-    }
+    },
+    "next": "Co dalej"
   },
   "VenusSystem": {
     "title": "System Wenus",

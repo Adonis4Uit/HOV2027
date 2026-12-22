@@ -12,7 +12,7 @@ export async function Journal({ locale }: { locale: string }) {
   const tj = await getTranslations("Journal");
   const items = (await listArticles(3)).slice(0, 3);
   return (
-    <section className="mx-auto max-w-[1440px] px-6 pt-32">
+    <section className="mx-auto max-w-[1440px] hov-x pt-32">
       <SectionHead kicker={t("kicker")} title={t("title")} href="/journal" cta={t("cta")} />
       <div className="grid gap-x-6 gap-y-14 md:grid-cols-3">
         {items.map((a, i) => {

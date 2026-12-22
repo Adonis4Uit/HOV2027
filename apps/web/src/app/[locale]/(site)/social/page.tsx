@@ -1,3 +1,4 @@
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -33,7 +34,7 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
   const insta = profiles.find((p) => p.network === "instagram");
   const blocks: Record<SocialBlock, React.ReactNode> = {
     profiles: (
-      <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-24">
+      <section className="mx-auto max-w-[1440px] hov-x pt-16 md:pt-24">
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("profiles")}</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
           {profiles.map((p, i) => (
@@ -53,26 +54,26 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
     ),
     live:
       cfg.tiktokMode === "house" && tiktok && posts.some((p) => p.network === "tiktok" && p.image) ? (
-        <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-24">
+        <section className="mx-auto max-w-[1440px] hov-x pt-16 md:pt-24">
           <SocialStrip network="tiktok" posts={posts.filter((p) => p.network === "tiktok" && p.image)} handle={tiktok.handle} url={tiktok.url} labels={{ title: t("ttHouseTitle"), lead: t("ttHouseLead"), open: t("ttOpen") }} feed={feedLabels} />
         </section>
       ) : cfg.tiktokMode === "live" && cfg.sources.tiktok && tiktok ? (
-        <section className="mx-auto max-w-[1440px] px-6 pt-16 md:pt-24">
+        <section className="mx-auto max-w-[1440px] hov-x pt-16 md:pt-24">
           <TikTokLive handle={tiktok.handle} url={tiktok.url} labels={{ title: t("liveTitle"), lead: t("liveLead"), load: t("liveLoad"), note: t("liveNote") }} />
         </section>
       ) : null,
     liveIg:
       cfg.instagramMode === "house" && insta && posts.some((p) => p.network === "instagram" && p.image) ? (
-        <section className="mx-auto max-w-[1440px] px-6 pt-10 md:pt-14">
+        <section className="mx-auto max-w-[1440px] hov-x pt-10 md:pt-14">
           <SocialStrip network="instagram" posts={posts.filter((p) => p.network === "instagram" && p.image)} handle={insta.handle} url={insta.url} labels={{ title: t("igHouseTitle"), lead: t("igHouseLead"), open: t("igOpen") }} feed={feedLabels} />
         </section>
       ) : cfg.instagramMode === "live" && cfg.sources.instagram && insta ? (
-        <section className="mx-auto max-w-[1440px] px-6 pt-10 md:pt-14">
+        <section className="mx-auto max-w-[1440px] hov-x pt-10 md:pt-14">
           <InstagramLive handle={insta.handle} url={insta.url} embeds={posts.map((p) => igEmbed(p)).filter((x): x is string => !!x)} labels={{ title: t("igTitle"), lead: t("igLead"), load: t("igLoad"), note: t("igNote"), open: t("igOpen"), empty: t("igEmpty") }} />
         </section>
       ) : null,
     feed: (
-      <section className="mx-auto max-w-[1440px] px-6 pt-20 pb-8 md:pt-28">
+      <section className="mx-auto max-w-[1440px] hov-x pt-20 pb-8 md:pt-28">
         <h2 className="font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{t("latest")}</h2>
         {posts.length ? (
           <div className="mt-10">
@@ -92,7 +93,7 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
       </section>
     ),
     tag: (
-      <section className="mx-auto max-w-[1440px] px-6 pt-12 pb-4 md:pb-16">
+      <section className="mx-auto max-w-[1440px] hov-x pt-12 pb-4 md:pb-16">
         <div className="relative overflow-hidden bg-[#0C0B0D] p-8 text-[#EDE6DA] md:p-14">
           <div aria-hidden className="absolute -right-20 -bottom-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(201,164,106,.3),transparent_65%)]" />
           <p className="relative font-display text-3xl md:text-5xl">{t("tagTitle")}</p>
@@ -108,6 +109,7 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
         {second && <a href={second.url} target="_blank" rel="noopener noreferrer" className={heroBtnGhost}><SocialIcon network={second.network} className="h-4 w-4" /> {SOCIAL_NAMES[second.network]}</a>}
       </PageHero>
       {cfg.blocks.filter((b) => b.visible).map((b) => <Fragment key={b.key}>{blocks[b.key]}</Fragment>)}
+      <NextPages page="social" here="/social" />
     </>
   );
 }

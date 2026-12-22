@@ -1,4 +1,5 @@
 "use client";
+import { EmptyBox } from "@/components/ui/EmptyBox";
 import { useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -21,7 +22,7 @@ export function Glossary({ terms, cats, labels }: { terms: Term[]; cats: Record<
   };
   return (
     <div>
-      <div className="sticky top-[var(--hov-header-h)] z-20 -mx-4 border-b border-hairline bg-bg/90 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border sm:px-4">
+      <div className="sticky top-[var(--hov-header-h)] z-20 hov-bleed hov-x border-b border-hairline bg-bg/90 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border sm:px-4">
         <div className="flex gap-2">
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={labels.search} className="h-11 min-w-0 flex-1 rounded-full border border-hairline bg-transparent px-4 text-[15px] focus:border-ink focus:outline-none" />
           <button type="button" onClick={random} className="h-11 shrink-0 rounded-full border border-hairline px-4 text-[11px] tracking-[0.16em] uppercase hover:border-gold">✦ <span className="hidden sm:inline">{labels.random}</span></button>
@@ -33,7 +34,7 @@ export function Glossary({ terms, cats, labels }: { terms: Term[]; cats: Record<
         </div>
       </div>
       <p className="mt-4 text-[11px] tracking-[0.2em] text-muted uppercase">{labels.count.replace("{n}", String(list.length))}</p>
-      {list.length === 0 ? <p className="mt-6 text-sm text-muted">{labels.none}</p> : (
+      {list.length === 0 ? <EmptyBox className="mt-6" icon="search" title={labels.none} /> : (
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((t) => {
             const on = open === t.key;

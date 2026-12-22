@@ -1,4 +1,5 @@
 "use client";
+import { EmptyBox } from "@/components/ui/EmptyBox";
 import { atEnd } from "@/components/layout/ScrollHints";
 import { ArrowStrip } from "@/components/ui/ArrowStrip";
 import { ELEMENT_OF, SIGNS, type Element, type Sign } from "@hov/astro/zodiac";
@@ -149,7 +150,7 @@ export function ShopBrowser({
     <div>
       {/* Sticky bar: categories always at hand, the rest in a panel. */}
       <div className="sticky top-[var(--hov-header-h)] z-30 border-y border-hairline bg-bg/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-6 py-3">
+        <div className="mx-auto flex max-w-[1440px] items-center gap-3 hov-x py-3">
           <ArrowStrip wrap="flex-1" className="-mx-1 flex gap-2 overflow-x-auto scroll-smooth px-1 [scrollbar-width:none]">
             <Chip active={!f.cat} onClick={() => setF((p) => ({ ...p, cat: null }))}>{t("all")}</Chip>
             {myVenus && products.some((p) => p.venus.includes(myVenus)) && (
@@ -193,7 +194,7 @@ export function ShopBrowser({
 
         <div className={cn("grid transition-[grid-template-rows] duration-700 ease-[var(--hov-ease)]", panel ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
           <div className="overflow-hidden">
-            <div className="mx-auto grid max-w-[1440px] gap-8 border-t border-hairline px-6 py-8 md:grid-cols-12">
+            <div className="mx-auto grid max-w-[1440px] gap-8 border-t border-hairline hov-x py-8 md:grid-cols-12">
               <div className="grid gap-6 md:col-span-12 md:grid-cols-12">
                 <label className="relative md:col-span-5">
                   <Icon name="search" className="pointer-events-none absolute top-1/2 left-0 h-4 w-4 -translate-y-1/2 text-muted" />
@@ -285,7 +286,7 @@ export function ShopBrowser({
 
       <ZodiacStrip value={f.venus} onPick={(v) => setF((p) => ({ ...p, venus: v }))} names={signs} allLabel={t("all")} label={t("venus")} />
       {/* Phones: the label above, the four elements on one row of their own, smaller than the signs. */}
-      <div className="mx-auto mt-3 flex max-w-[1440px] flex-wrap items-center gap-x-2 gap-y-2 px-6">
+      <div className="mx-auto mt-3 flex max-w-[1440px] flex-wrap items-center gap-x-2 gap-y-2 hov-x">
         <span className="mr-1 basis-full text-[10px] tracking-[0.28em] text-muted uppercase sm:basis-auto">{t("elements")}</span>
         <div className="grid w-full grid-cols-4 gap-1.5 sm:flex sm:w-auto sm:gap-2">
           {(["fire", "earth", "air", "water"] as const).map((e) => (
@@ -295,7 +296,7 @@ export function ShopBrowser({
           ))}
         </div>
       </div>
-      <div className="mx-auto max-w-[1440px] px-6 pt-10">
+      <div className="mx-auto max-w-[1440px] hov-x pt-10">
         <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase" aria-live="polite">
           {t("results", { n: list.length })}
           {f.venus && <span className="text-gold"> · {labels.forVenus.replace("{sign}", signsIn[f.venus])}</span>}
@@ -318,12 +319,9 @@ export function ShopBrowser({
         )}
 
         {list.length === 0 ? (
-          <div className="flex flex-col items-start gap-6 py-24">
-            <p className="max-w-md font-display text-3xl italic">{t("empty")}</p>
-            <button type="button" onClick={clear} className="border-b border-gold pb-1 text-[11px] tracking-[0.28em] uppercase">
-              {t("clear")}
-            </button>
-          </div>
+          <EmptyBox className="my-12" icon="search" title={t("empty")}>
+            <button type="button" onClick={clear} className="inline-flex min-h-12 items-center bg-ink px-7 text-[11px] tracking-[0.22em] text-bg uppercase transition-colors hover:bg-plum">{t("clear")}</button>
+          </EmptyBox>
         ) : (
           <div key={JSON.stringify(f)} className="mt-8 grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
             {list.map((p, i) => (
@@ -369,7 +367,7 @@ function ZodiacStrip({ value, onPick, names, allLabel, label }: { value: Sign | 
   }, [value]);
   const by = (dir: 1 | -1) => row.current?.scrollBy({ left: dir * row.current.clientWidth * 0.6, behavior: "smooth" });
   return (
-    <div className="mx-auto mt-5 max-w-[1440px] px-6">
+    <div className="mx-auto mt-5 max-w-[1440px] hov-x">
       <p className="mb-2 flex items-center gap-2 text-[10px] tracking-[0.28em] text-muted uppercase"><Icon name="venus" className="h-3.5 w-3.5 text-gold" /> {label}</p>
       <div className="relative">
       {(["prev", "next"] as const).map((k) => (
@@ -387,7 +385,7 @@ function ZodiacStrip({ value, onPick, names, allLabel, label }: { value: Sign | 
           <Icon name="arrow" className={cn("h-4 w-4", k === "prev" && "rotate-180")} />
         </button>
       ))}
-      <div ref={row} onScroll={mark} className="hov-noscrollbar -mx-6 flex gap-2 overflow-x-auto scroll-smooth px-6 pb-2 md:mx-0 md:px-1" data-lenis-prevent data-no-arrows>
+      <div ref={row} onScroll={mark} className="hov-noscrollbar hov-bleed hov-x flex gap-2 overflow-x-auto scroll-smooth pb-2 md:mx-0 md:px-1" data-lenis-prevent data-no-arrows>
         {([null, ...SIGNS] as (Sign | null)[]).map((s) => {
           const on = value === s;
           return (

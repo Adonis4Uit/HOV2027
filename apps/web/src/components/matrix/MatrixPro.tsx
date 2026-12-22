@@ -118,7 +118,7 @@ export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" 
         <div ref={ref} data-print-area className="mt-14 scroll-mt-[var(--hov-header-h)]" key={JSON.stringify(shown)}>
           {name && !pair && <p className="mb-4 text-center font-display text-2xl">{name}</p>}
           {pair && <p className="mx-auto mb-6 max-w-2xl text-center text-sm leading-relaxed text-muted">{t("pairLead")}</p>}
-          <nav className="-mx-6 mb-8 flex justify-start gap-2 overflow-x-auto px-6 [scrollbar-width:none] sm:justify-center">
+          <nav className="hov-bleed hov-x mb-8 flex justify-start gap-2 overflow-x-auto [scrollbar-width:none] sm:justify-center">
             {(["map", "chakra", ...(pair ? [] : ["age"]), "code", "purpose"] as Tab[]).map((k) => (
               <button key={k} type="button" onClick={() => setTab(k)} className={cn("shrink-0 border px-4 py-2 text-[10px] tracking-[0.2em] uppercase transition", tab === k ? "border-gold bg-gold/10" : "border-hairline text-muted hover:text-ink")}>
                 {t(`tab${k[0]!.toUpperCase()}${k.slice(1)}` as "tabMap")}
@@ -296,7 +296,7 @@ function AgeLine({ m, date, onPick }: { m: ProMatrix; date: string; onPick: (n: 
         <div className="border border-gold/60 bg-gold/5 p-4"><p className="text-[10px] tracking-[0.24em] text-gold uppercase">{t("ageNow", { age })}</p><p className="mt-1 font-display text-3xl">{now.n}</p><p className="mt-1 text-xs text-muted">{t(`energy.${now.n}.light`)}</p></div>
         <div className="border border-hairline p-4"><p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("ageNext", { age: Math.ceil(next.age) })}</p><p className="mt-1 font-display text-3xl">{next.n}</p><p className="mt-1 text-xs text-muted">{t(`energy.${next.n}.light`)}</p></div>
       </div>
-      <div ref={box} className="relative -mx-6 overflow-x-auto px-6 pb-3 [scrollbar-width:thin]">
+      <div ref={box} className="relative hov-bleed hov-x overflow-x-auto pb-3 [scrollbar-width:thin]">
         <ol className="flex w-max gap-1.5">
           {line.map((p) => {
             const cur = p === now;

@@ -1,3 +1,5 @@
+import { EmptyBox } from "@/components/ui/EmptyBox";
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { getSiteImages } from "@/lib/site-media";
 import Image from "next/image";
@@ -28,9 +30,9 @@ export default async function ZineArchive({ params }: { params: Promise<{ locale
   return (
     <>
       <PageHero page="zine" image={latest?.cover || (await getSiteImages()).hero} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} />
-      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 md:py-20">
+      <div className="mx-auto max-w-[1440px] hov-x py-14 md:py-20">
         {!latest ? (
-          <p className="text-center text-muted">{t("empty")}</p>
+          <EmptyBox icon="journal" title={t("empty")} />
         ) : (
           <>
             <Link href={`/zine/${latest.slug}`} className="group grid items-center gap-8 md:grid-cols-[minmax(0,420px)_1fr] md:gap-14" data-cursor="view">
@@ -68,6 +70,7 @@ export default async function ZineArchive({ params }: { params: Promise<{ locale
           </>
         )}
       </div>
+      <NextPages page="zine" here="/zine" tight />
     </>
   );
 }

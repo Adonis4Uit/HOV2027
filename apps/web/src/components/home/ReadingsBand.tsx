@@ -21,7 +21,7 @@ export async function ReadingsBand() {
   const cards = [21, 3, 17, 9, 1].map(arcanum);
   return (
     <section className="mt-32 overflow-hidden bg-[#141117] py-20 text-[#EDE8E0] md:py-24">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-6 px-6 md:gap-16 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-6 hov-x md:gap-16 lg:grid-cols-2">
         <div data-reveal="rise">
           <p className="text-[11px] tracking-[0.32em] text-[#C6A15B] uppercase">{t("kicker")}</p>
           <h2 className="mt-6 font-display text-[clamp(2.6rem,5vw,4.8rem)] leading-[0.95] tracking-[-0.02em]">{t("title")}</h2>

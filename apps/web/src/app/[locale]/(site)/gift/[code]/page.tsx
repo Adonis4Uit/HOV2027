@@ -27,7 +27,7 @@ export default async function GiftCardPage({ params }: { params: Promise<{ local
   const amount = fmt.number(Number(g.value ?? 0), { style: "currency", currency: "PLN", maximumFractionDigits: 0 });
   const state = demo ? "Demo" : g.used ? t("used") : !g.active ? t("off") : g.ends_at && Date.parse(g.ends_at) < Date.now() ? t("expired") : null;
   return (
-    <section className="mx-auto max-w-[880px] px-6 py-12 md:py-20">
+    <section className="mx-auto max-w-[880px] hov-x py-12 md:py-20">
       <div data-print-area className="relative overflow-hidden rounded-[28px] border border-[#C6A15B]/40 bg-[#0F0C16] p-8 text-[#EDE6DA] shadow-2xl md:p-14 print:rounded-none print:shadow-none">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(198,161,91,0.22),transparent_60%),radial-gradient(ellipse_at_bottom_left,rgba(110,35,64,0.35),transparent_55%)]" />
         <div className="absolute inset-3 rounded-[22px] border border-[#C6A15B]/25 print:rounded-none" aria-hidden />

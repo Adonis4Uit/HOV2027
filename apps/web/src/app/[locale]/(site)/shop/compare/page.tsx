@@ -1,3 +1,5 @@
+import { InnerHead } from "@/components/ui/InnerHead";
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -51,11 +53,10 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
     </select>
   );
   return (
-    <div className="mx-auto max-w-[1200px] px-4 pt-10 pb-20 sm:px-6 md:pt-14">
-      <Link href="/shop" className="text-[10px] tracking-[0.28em] text-gold uppercase hover:underline">← {t("back")}</Link>
-      <h1 className="mt-6 font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.95]">{t("title")}</h1>
-      <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{t("lead")}</p>
-      <form method="get" className="mt-6 grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
+    <>
+      <InnerHead width="mid" up={["shop"]} title={t("title")} lead={t("lead")} />
+      <div className="hov-x mx-auto max-w-[1200px]">
+      <form method="get" className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
         {select("a", a)}
         {select("b", b)}
         <button type="submit" className="h-12 bg-ink px-6 text-[11px] tracking-[0.22em] text-bg uppercase hover:bg-plum">{t("go")}</button>
@@ -89,6 +90,8 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
           ))}
         </dl>
       )}
-    </div>
+      </div>
+      <NextPages page="compare" here="/shop/compare" />
+    </>
   );
 }

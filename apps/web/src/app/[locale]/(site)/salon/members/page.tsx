@@ -1,10 +1,12 @@
+import { EmptyBox } from "@/components/ui/EmptyBox";
+import { PageTitle } from "@/components/ui/InnerHead";
+import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Avatar } from "@/components/salon/Avatar";
-import { BackLink } from "@/components/ui/BackLink";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
 import { me, type Member } from "@/lib/community";
@@ -39,15 +41,12 @@ export default async function Members({ params, searchParams }: { params: Promis
       <section className="relative overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
         {ui["decor.salon-room"] && <Image src={ui["decor.salon-room"]} alt="" fill priority sizes="100vw" className="hov-kenburns object-cover opacity-50" />}
         <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-[#0C0B0D]/60 to-transparent" />
-        <div className="relative mx-auto max-w-[1440px] px-6 pt-10 pb-16 md:pt-14 md:pb-24">
-          <BackLink href="/salon" tone="dark">{t("back")}</BackLink>
-          <p className="mt-10 text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("kicker")}</p>
-          <h1 className="mt-3 font-display text-[clamp(2.6rem,7vw,5.6rem)] leading-[0.9]">{t("title")}</h1>
-          <p className="mt-4 max-w-xl text-[15px] text-[#EDE6DA]/75">{t("lead", { n: list.length })}</p>
+        <div className="relative mx-auto max-w-[1440px] hov-x pt-6 pb-14 md:pt-8 md:pb-20">
+          <PageTitle tone="dark" up={["salon"]} kicker={t("kicker")} title={t("title")} lead={t("lead", { n: list.length })} />
         </div>
       </section>
-      <section className="mx-auto max-w-[1440px] px-6 pt-10">
-        <div className="hov-noscrollbar -mx-6 flex gap-2 overflow-x-auto px-6 pb-2">
+      <section className="mx-auto max-w-[1440px] hov-x pt-10">
+        <div className="hov-noscrollbar hov-bleed hov-x flex gap-2 overflow-x-auto pb-2">
           <Link href="/salon/members" aria-current={!sign ? "true" : undefined} className={cn("shrink-0 rounded-full border px-4 py-2 text-[10px] tracking-[0.16em] uppercase", !sign ? "border-gold bg-ink text-bg" : "border-hairline text-muted hover:border-ink")}>{t("all")}</Link>
           {SIGNS.map((s) => (
             <Link key={s} href={`/salon/members?venus=${s}`} aria-current={sign === s ? "true" : undefined} className={cn("flex shrink-0 items-center gap-2 rounded-full border px-3 py-2 text-[10px] tracking-[0.16em] uppercase", sign === s ? "border-gold bg-ink text-bg" : "border-hairline text-muted hover:border-ink")}>
@@ -73,9 +72,10 @@ export default async function Members({ params, searchParams }: { params: Promis
             ))}
           </ul>
         ) : (
-          <p className="mt-10 rounded-2xl border border-dashed border-hairline p-10 text-center text-muted">{t("none")}</p>
+          <EmptyBox className="mt-10" icon="users" title={t("none")} />
         )}
       </section>
+      <NextPages page="salon" />
     </>
   );
 }
