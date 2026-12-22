@@ -21,7 +21,8 @@ Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05�
 9. Quello che non va nelle prove qui sopra.
 10. ✅ 56 carte dei tarocchi (22/12): una pagina per carta, galleria per seme, editor in Admin › Oracolo › Arcani minori. Restano: arcani minori nelle stese e nell'HOV APP; disegni nello stile della casa: li genera Adonis in Higgsfield con i prompt di `PROMPT-ARCANI-MINORI.md`; quando scrive «carte pronte» si copiano sul sito.
 11. ✅ Pacchetto «cielo» (22/12): affinità tra due temi e gruppo, il mio cielo nel tempo (transiti di un anno, ritorno della Luna, Luna progressa), anno dell'amore. Restano: le stesse pagine nell'HOV APP; prova con il tuo account.
-12. **IN CORSO** · Pacchetto 3D: ✅ 12, 13, 16, 24, 25, 44 (22/12); **adesso** 18, 20, 23, 26, 27, 29, 30, 43, 45–50.
+12. **IN CORSO** · Pacchetto 3D: ✅ 12, 13, 16, 18, 23, 24, 25, 26, 44 (22/12); **poi** 20, 27, 29, 30, 43, 45–50. Da rifinire: nomi delle città in
+   italiano e polacco (Atlante e Venere stella: oggi in inglese); i pezzi 3D nuovi anche nella HOV APP.
 13. Pacchetto pannello: «Oggi», registro con «annulla», salute del sito.
 14. Pagine dell'admin a 390 px con dati veri · carta SOS e piano di 30 giorni nell'app · un report al mese nel Premium.
 - Fatte il 22/12 mattina: pagine dell'account (22–25), da provare con il tuo account.

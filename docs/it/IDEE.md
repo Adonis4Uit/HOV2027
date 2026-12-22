@@ -109,15 +109,15 @@ Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per 
 15. ✅ (22/12) **Eclissi in 3D**: Sole, Luna e Terra che si allineano per la prossima eclissi, con l'ombra che passa sulla Terra.
 16. ✅ (22/12) **Retrogradi spiegati**: animazione 3D di perché un pianeta sembra tornare indietro, con il tracciato a cappio nel cielo.
 17. ✅ (22/12) **Gioielli dei segni**: dodici pietre preziose 3D (una per segno) che rifrangono la luce; collegate ai gioielli del negozio.
-18. **Profumo della tua Venere**: una boccetta 3D di vetro che si riempie dei colori delle note olfattive del tuo segno.
+18. ✅ (22/12) **Profumo della tua Venere**: una boccetta 3D di vetro che si riempie dei colori delle note olfattive del tuo segno.
 19. ✅ (22/12) **Specchio del passaporto**: il passaporto di Venere come libretto 3D che si apre pagina per pagina con l'effetto della carta.
 20. **Capsula del compleanno 3D**: una scatola regalo che si apre e mostra i pezzi della capsula che salgono girando.
 21. ⏸ (in pausa 22/12) **Il pianeta del giorno** in Home: ogni giorno della settimana un pianeta 3D diverso, con la sua frase di stile.
 22. ✅ (22/12) **Tessuti che si muovono**: campioni di seta, velluto, lana in 3D che ondeggiano al tocco (pagina dei materiali e scheda prodotto).
-23. **Mappa dei pianeti nel tuo tema**: le tue case astrologiche come una casa 3D a dodici stanze; entri in ogni stanza e leggi cosa c'è.
+23. ✅ (22/12) **Mappa dei pianeti nel tuo tema**: le tue case astrologiche come una casa 3D a dodici stanze; entri in ogni stanza e leggi cosa c'è.
 24. ✅ (22/12) **Bussola degli elementi**: fuoco, terra, aria, acqua come quattro sfere 3D animate; la più grande è il tuo elemento dominante.
 25. ✅ (22/12) **Venere stella del mattino e della sera**: orizzonte 3D all'alba e al tramonto, con Venere dove la vedresti oggi dalla tua città.
-26. **Orologio astrale**: un orologio 3D da tavolo con le lancette che segnano ora, segno del Sole e della Luna in tempo reale (widget Home e app).
+26. ✅ (22/12) **Orologio astrale**: un orologio 3D da tavolo con le lancette che segnano ora, segno del Sole e della Luna in tempo reale (widget Home e app).
 27. **Galleria delle icone** (/icons): le 24 icone come cornici 3D in una galleria; ti avvicini e la cornice mostra emblema e biografia.
 28. **Abito che cambia con il segno**: un abito 3D sul manichino che cambia taglio e colore quando giri la ruota dello zodiaco.
 29. **Pioggia di stelle** al compleanno: quando entri nel giorno del tuo compleanno, stelle cadenti 3D che formano il tuo nome.

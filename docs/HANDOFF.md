@@ -2727,4 +2727,9 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   `components/sky/SeasonOrbit.tsx` (/astrology#seasons). Switches in Admin › Extra: `constellation`, `weekRing`, `retroLoop`, `elementSpheres`, `venusStar`,
   `seasonOrbit`. Messages Constellation, WeekRing, RetroLoop, VenusStar, SeasonOrbit. Six items in whats-new.
   Three.js pieces can be looked at in the Higgsfield sandbox (`/home/user/t3`, `node b.cjs`: headless Chromium, no generation, no credits).
-  Not in the HOV APP yet. Next: 18, 20, 23, 26, 27, 29, 30, 43, 45–50.
+  Not in the HOV APP yet.
+- 15:2x pack 1 ONLINE (7c1cbb3); real numbers read on /it/astrology and /it/venus/libra.
+- 15:3x 3D pack 2 (ideas 18, 23, 26), types OK (tsc107): `components/astrology/PerfumeBottle.tsx` (inside VenusPerfume: Venus pages and HOV APP › Today; the colours of
+  the notes are fixed in the file, they do not follow a text changed in Admin), `components/astrology/HouseRooms.tsx` (/astrology/houses#rooms; the visitor's own planets when
+  the profile has the birth time, else those passing now), `components/sky/AstralClock.tsx` (/astrology#clock). Switches `perfume3d`, `houseRooms`, `astralClock`;
+  messages AstralClock, HouseRooms; three items in whats-new. Next 3D: 20, 27, 29, 30, 43, 45–50.
