@@ -68,7 +68,8 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
     const row = (x: { href: string; icon: IconName; n: number; text: string; more?: string }, i: number) => (
       <li key={i}><Link href={x.href} className="group flex min-h-14 items-center gap-4 py-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#B08D57]/15 text-[#8A6A38] dark:text-[#D9B978]"><Icon name={x.icon} className="h-4 w-4" /></span>
-        <span className="min-w-0 flex-1 text-[15px] leading-snug">{x.n > 0 && <b className="font-medium">{x.n} </b>}{x.text}{x.more && <span className="block truncate text-xs text-black/50 dark:text-white/50">{x.more}</span>}</span>
+        <span className="min-w-0 flex-1 text-[15px] leading-snug"><span className="block first-letter:uppercase">{x.text}</span>{x.more && <span className="block truncate text-xs text-black/50 dark:text-white/50">{x.more}</span>}</span>
+        {x.n > 0 && <span className="grid h-8 min-w-8 shrink-0 place-items-center rounded-full bg-[#B08D57] px-2 font-mono text-sm text-white">{x.n}</span>}
         <span aria-hidden className="shrink-0 text-black/35 group-hover:text-[#B08D57] dark:text-white/35">→</span>
       </Link></li>
     );
@@ -95,10 +96,11 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
     const name = new Map((who ?? []).map((w) => [w.id as string, (w.full_name as string) || (w.email as string) || "—"]));
     const title = new Map<string, string>((ps ?? []).map((x) => [x.id as string, x.title as string]));
     for (const a of as ?? []) { const v = a as Record<string, unknown>, ti = v.title; title.set(v.id as string, typeof ti === "string" ? ti : ((ti as Record<string, string> | null)?.[locale] ?? (v[`title_${locale}`] as string) ?? (v.slug as string) ?? "")); }
+    const word = (v: string) => (v === "true" ? t.on : v === "false" ? t.off : v);
     const lines: LogLine[] = rows.map((r) => {
       const { list, more } = r.op === "update" ? diffs(r.before, r.after) : { list: [], more: 0 };
       const old = (r.before ?? r.after) as { title?: unknown } | null;
-      return { id: r.id, when: fmt.dateTime(new Date(r.at), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), who: name.get(r.user_id ?? "") ?? "—", area: t.tbl[r.tbl as keyof typeof t.tbl] ?? r.tbl, what: title.get(r.row_key) || (typeof old?.title === "string" ? old.title : "") || t.keys[r.row_key as keyof typeof t.keys] || r.row_key, op: r.op, undone: !!r.undone_at, list, more };
+      return { id: r.id, when: fmt.dateTime(new Date(r.at), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), who: name.get(r.user_id ?? "") ?? "—", area: t.tbl[r.tbl as keyof typeof t.tbl] ?? r.tbl, what: title.get(r.row_key) || (typeof old?.title === "string" ? old.title : "") || t.keys[r.row_key as keyof typeof t.keys] || r.row_key, op: r.op, undone: !!r.undone_at, list: list.map((x) => ({ ...x, from: word(x.from), to: word(x.to) })), more };
     });
     return <Card>{error ? <p role="alert" className="text-[15px]">{t.fail}</p> : <ChangesLog lines={lines} t={t.log} />}<p className="mt-6 text-xs leading-relaxed text-black/50 dark:text-white/50">{t.logNote}</p></Card>;
   }

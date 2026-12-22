@@ -1,6 +1,8 @@
 /** Texts of Admin › Today (to do, change log, health of the site) in the three languages of the dashboard. */
 const it = {
   "title": "Oggi",
+  "on": "acceso",
+  "off": "spento",
   "lead": {
     "todo": "Tutto quello che ti aspetta, in un posto solo.",
     "log": "Chi ha cambiato cosa e quando. Ogni modifica si può annullare.",
@@ -167,6 +169,8 @@ const it = {
 type Text = typeof it;
 const en: Text = {
   "title": "Today",
+  "on": "on",
+  "off": "off",
   "lead": {
     "todo": "Everything that waits for you, in one place.",
     "log": "Who changed what and when. You can take back every change.",
@@ -332,6 +336,8 @@ const en: Text = {
 };
 const pl: Text = {
   "title": "Dziś",
+  "on": "włączone",
+  "off": "wyłączone",
   "lead": {
     "todo": "Wszystko, co czeka na Ciebie, w jednym miejscu.",
     "log": "Kto co zmienił i kiedy. Każdą zmianę możesz cofnąć.",

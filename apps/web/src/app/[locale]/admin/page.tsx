@@ -83,6 +83,7 @@ export default async function AdminOverview({ params, searchParams }: { params: 
         </Card>
         <Card title={o.quick}>
           <div className="space-y-3">
+            <Link href="/admin/today" className="flex items-center justify-between rounded-lg border border-[#B08D57]/60 bg-[#B08D57]/10 p-4 text-sm font-medium transition hover:border-[#B08D57]">{d.nav.today}<Icon name="check" className="h-4 w-4" /></Link>
             {allowed("settings") && <ShopSwitch initial={settings.shopEnabled} labels={{ on: o.shopOn, off: o.shopOff, action: o.qShop }} />}
             {allowed("products") && (
               <Link href="/admin/products/new" className="flex items-center justify-between rounded-lg border border-black/[0.06] p-4 text-sm font-medium transition hover:border-[#B08D57] dark:border-white/10">
