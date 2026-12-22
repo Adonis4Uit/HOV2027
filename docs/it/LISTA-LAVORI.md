@@ -5,11 +5,12 @@
 
 ## ADESSO: cosa resta davvero
 
-**Aspettano una risposta di Adonis**
-1. Quali idee 3D tra 11–30 e 42–50 (IDEE.md).
-2. Quali idee tra 31–120, e le proposte A, B, C (IDEE.md).
-3. HOV APP standalone: sì o no, e quando.
-4. Nuove skin del sito e nuovi set di icone (costano crediti Higgsfield, modelli economici).
+**Approvati da Adonis il 22/12 ore 01:59 (in corso, in quest'ordine)**
+1. Idee 3D: 14 Luna con le fasi · 15 eclissi · 17 gioielli dei segni · 19 passaporto a libretto · 22 tessuti che si muovono · 42 badge d'oro.
+2. Idee: 61 numero del nome · 77 calendario personale · 85 «il mio anno» · 92 ricerca con anteprime · C pagina pubblica delle novità.
+3. Nuove skin e set di icone: al massimo 40 crediti Higgsfield, solo modelli economici.
+4. HOV APP standalone, che funziona anche senza internet.
+- Adonis manderà delle correzioni: hanno la precedenza.
 
 **Da fare senza aspettare**
 5. Mega upgrade: pagine dell'account (22–25) e aspetto uguale per tutte le pagine (26–28).

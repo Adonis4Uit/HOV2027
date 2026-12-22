@@ -2525,3 +2525,7 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - LISTA-LAVORI rewritten: «ADESSO: cosa resta davvero» on top, history below. RIPRESA points 3b and 5 updated.
 - 22/12 00:47: hosting build log of commit 03f928a says «next-build: action key lasting»: the key works there.
 - NEXT: the owner's answers (3D ideas 11–30 and 42–50, ideas 31–120, A/B/C, standalone app), then the account pages 22–25.
+- 22/12 01:59 owner: «Ok tutti e 4 si. Vai pure. Poi ci sono delle cose da sistemare e correggere ma ti dirò nel durante o più
+  avanti…» → APPROVED: (1) 3D ideas 14, 15, 17, 19, 22, 42; (2) ideas 61, 77, 85, 92 and proposal C; (3) HOV APP standalone
+  (works offline); (4) new skins and icon sets, up to 40 Higgsfield credits, cheap models only. Order: 1 → 2 → 4 → 3, pushing
+  after each block; the owner's corrections come first when he sends them. The other ideas stay «da approvare».
