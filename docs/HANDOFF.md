@@ -2788,3 +2788,4 @@ virgo	21.5	Brigitte Bardot	1934-09-28
     **ready answers** (`components/admin/ReplyBox.tsx`, `lib/reply-templates.ts`, setting `reply_templates`; order page and user page; nothing is sent, copy or mailto) ·
     **accounting file** (`components/admin/AccountingCsv.tsx`, Admin › Orders; orders, readings, reports and app payments of a month or a year, PLN column, no tests; orders and readings by order date, reports and app by payment date).
   - Skipped because they already exist: birthdays of saved people (my calendar), «why it is for you» on the product page (MyVenusMatch).
+- 17:57 owner (he is generating the missing cards, he will say when they are ready and will test everything): go on with the plan: things not done, improvements of what exists, always **code optimisation**, graphics to fix, 3D to improve; focus on the **site**, and whatever is added or improved goes in the **app at the same time**.
