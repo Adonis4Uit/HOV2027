@@ -2698,4 +2698,11 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   days; `saved_charts` has the saved people; `components/auth/ForWhom.tsx` and `calculator/CityField.tsx` are the pickers to reuse. Plan: page
   /astrology/together (two charts, aspects between them, by area of life, group up to 6), Account › sky line (12 months of transits, lunar
   return, progressed Moon), year of love in the matrix.
-
+- 13:05 owner: go on with everything; for the 56 cards in the house style he has unlimited generations on Higgsfield with several models: prepare
+  the PROMPTS (a file), he generates them himself and we find them in Higgsfield (show_generations) → no credits spent by us. Every prompt carries
+  a code (HOV-CUPS-01 …) so the pictures can be matched to the cards.
+- 13:2x done: `docs/it/PROMPT-ARCANI-MINORI.md` (56 prompts with codes) and the page «Prompt arcani minori» with copy buttons
+  (https://claude.ai/artifact/1it2YdWEcCXMkaRb3qTBbh, private to him). One test made by us: HOV-CUPS-09, job 2aa457c9-54b8-4249-88f0-697e8ad6378c.
+  When he says «carte pronte»: Higgsfield show_generations (type image) → match the code in the prompt, last one per code → copy with `hov-import`
+  (path gen/tarot/minor/<suit>-<nn>.png) → they become the pictures of the house deck, RWS stays for the classic deck.
+- 13:2x «sky» pack started.
