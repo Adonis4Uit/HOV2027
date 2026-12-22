@@ -2808,3 +2808,13 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   Next: 3D fabrics judged on a real phone; more ideas from IDEE.md; the 55 cards when Adonis says they are ready.
 - 19:06 owner: «Si continua con le altre idee della lista, fai tutto e intanto scrivimi e aggiorna subito creando altre 25 idee 3D, 10 idee interattive/3D fighe e almeno 50 novità per il sito nuove (per tutte le pagine, sezioni e admin e hov app). Sì fai tutto.»
   → (1) write at once the new ideas in `docs/it/IDEE.md` (25 + 10 + 50) and send them to him; (2) the ideas still open in the list (31–120 of 20/12 and the 50 proposals of 20/12) are APPROVED by this message: do them in blocks, site and app together.
+- 19:06–19:45 (block of the evening). New ideas written first: 25 in 3D (51–75), 10 interactive (I1–I10), 60 for site/app/dashboard, at the top of `docs/it/IDEE.md`, sent to him.
+  - **3D**: dice of the sky (`components/oracle/SkyDice.tsx`, `DiceStage.tsx`, switch `skyDice`; /astrology#dice, app Oracle) · golden hourglass (`components/extras/Hourglass.tsx`, `hourglass`; auction room, next drop) ·
+    kaleidoscope of the sign (`components/venus/Kaleidoscope.tsx`, `kaleidoscope`; /venus/<sign>#kaleidoscope, app › The sky › Kaleidoscope; saves a 1080×1920 wallpaper).
+  - **Oracle**: good dates (`GoodDates.tsx`, `goodDates()`; /numerology#dates) · nine steps (`NineSteps.tsx`; /numerology#steps) · matrix of a child or a brand (`KindMatrix.tsx`; /matrix#kind) ·
+    scratch the Moon (`ScratchMoon.tsx`; /tarot#scratch) · memory of the signs (`SignMemory.tsx`; /astrology#memory, app › The sky › Game). All also in the HOV APP.
+  - **Site**: hello of the Home (`components/home/HomeHello.tsx`) · guided tour (`components/layout/SiteTour.tsx`, elements marked `data-tour`; starts only when asked, saves nothing) · price per wear and
+    «Make an offer» (`components/shop/PricePerWear.tsx`, `MakeOffer.tsx`; the second is OFF: `makeOffer`; rows in `house_requests` kind `offer`) · library of the reports (`components/reports/ReportShelf.tsx`, from two ready reports).
+  - **Dashboard**: `components/admin/Reminders.tsx` (Today and customer page), tab «Contents» of Today, `/api/admin/backup`; texts `lib/admin-more-text.ts`.
+  - **Migrations** (applied, additive): `team_reminders` (table + RLS: admin, shop_manager, moderator), `house_requests_offer` (one more allowed kind). SQL in `supabase/sql/2026-12-22_evening.sql`.
+  - NOT tried with a real login: reminders, contents, safety copy, offers, library of the reports.

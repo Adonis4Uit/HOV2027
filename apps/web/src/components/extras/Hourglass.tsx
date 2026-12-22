@@ -27,7 +27,7 @@ export function Hourglass({ from, to, className }: { from: string | number; to: 
       for (let i = 0; i < 3; i++) { const t = (i / 3) * Math.PI * 2 + 0.4, c = new THREE.Group(); const p: [number, number][] = []; for (let k = 0; k <= 40; k++) { const y = -1.04 + (k / 40) * 2.08; p.push([0.022 + 0.018 * Math.pow(Math.cos(y * 7.2), 2) + (Math.abs(y) < 0.07 ? 0.022 : 0), y]); } c.add(new THREE.Mesh(new THREE.LatheGeometry(p.map(([r, y]) => new THREE.Vector2(r, y)), 16), gold)); c.position.set(Math.cos(t) * 0.6, 0, Math.sin(t) * 0.6); all.add(c); }
       const wall: [number, number][] = Array.from({ length: 81 }, (_, i) => { const y = -1 + i / 40; return [glass(y) + 0.02, y]; });
       const skin = lathe(wall, new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.03, envMap: env, envMapIntensity: 1.5, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1 })); skin.renderOrder = 4;
-      const sand = new THREE.MeshStandardMaterial({ color: 0xe9bd6a, roughness: 0.75, metalness: 0.35, envMap: env, envMapIntensity: 0.55, emissive: 0xffa53a, emissiveIntensity: 0, side: THREE.DoubleSide });
+      const sand = new THREE.MeshStandardMaterial({ color: 0xffd78a, roughness: 0.8, metalness: 0.1, envMap: env, envMapIntensity: 1.1, emissive: 0xffa53a, emissiveIntensity: 0.14, side: THREE.DoubleSide });
       const N = 34, heap = () => { const m = new THREE.Mesh(new THREE.BufferGeometry(), sand); all.add(m); return m; }, top = heap(), low = heap();
       const shape = (m: T.Mesh, p: [number, number][]) => { m.geometry.dispose(); m.geometry = new THREE.LatheGeometry(p.map(([r, y]) => new THREE.Vector2(Math.max(0, r), y)), 56); };
       // The volume of a bulb up to a height, so that the sand goes down at the right pace.
@@ -52,7 +52,7 @@ export function Hourglass({ from, to, className }: { from: string | number; to: 
           const run = left > 0 && now >= a, hot = left > 0 && b - now < 600_000;
           jet.visible = grains.visible = run; jet.scale.y = Math.max(0.01, 0.02 - hill); jet.position.y = (0.02 + hill) / 2;
           const p = grains.geometry.attributes.position!; for (let i = 0; i < G; i++) { const u = (t * 0.9 + i * 0.618) % 1, s = Math.sin(i * 12.9) * 0.5; p.setXYZ(i, s * (0.02 + u * 0.05), 0.02 - u * u * (0.02 - hill) + (u > 0.93 ? (u - 0.93) * 0.9 : 0), Math.cos(i * 7.7) * (0.02 + u * 0.05)); } p.needsUpdate = true;
-          sand.emissiveIntensity = hot ? 0.45 + Math.sin(t * 3) * 0.2 : 0;
+          sand.emissiveIntensity = hot ? 0.6 + Math.sin(t * 3) * 0.25 : 0.14;
           push *= 0.94; turn += push + (reduce ? 0 : dt * 0.22); all.rotation.y = turn;
           const d = fitDistance(camera, 1.55, 2.6); camera.position.set(0, d * 0.13, d); camera.lookAt(0, 0, 0);
         },

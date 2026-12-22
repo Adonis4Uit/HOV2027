@@ -23,3 +23,19 @@ Gli errori subito dopo un aggiornamento sono normali. Se lo stesso ritorna, pass
 ## Risposte pronte e file per la contabilità (22/12)
 * **Risposte pronte**: in un ordine (Admin › Ordini › un ordine) e nella scheda di una persona (Admin › Utenti › una persona). Scegli una delle otto lettere: si apre nella lingua del cliente con nome, numero d'ordine, totale e spedizione già scritti. Un numero che manca appare come `____`. «Copia» oppure «Apri nella posta»: non parte niente da solo. «Cambia i modelli» modifica le tre lingue, ne aggiunge di nuove e torna ai predefiniti (impostazione `reply_templates`).
 * **File per la contabilità**: Admin › Ordini, in alto. Scegli un mese o un anno e scarichi il CSV: ordini, letture, report e pagamenti della HOV APP, con valuta, cambio e importo in PLN. Gli ordini di prova non ci sono; quelli rimborsati compaiono con 0 PLN. Ordini e letture contano nel giorno dell'ordine, report e app nel giorno del pagamento. Controllalo con chi ti tiene la contabilità prima di usarlo la prima volta.
+
+## Promemoria del team (22/12 sera)
+In cima a **Admin › Oggi** c'è il riquadro «Promemoria del team»: scrivi che cosa ricordare, scegli il giorno, **Aggiungi**. I promemoria di oggi e quelli in ritardo sono in rosso.
+Dalla scheda di una persona (Admin › Utenti › nome) il promemoria resta legato a lei e in «Oggi» si apre con un tocco. **Fatto** lo chiude; se hai sbagliato, **Riapri** compare subito sotto.
+Li vedono admin, responsabile dello shop e moderatrice. I clienti non li vedono mai.
+
+## Contenuti: che cosa manca
+**Admin › Oggi › Contenuti** elenca i capi in vendita senza foto, misure, tessuto, descrizione o segni di Venere, e gli articoli e le pagine senza una delle tre lingue. «Correggi» porta al posto giusto.
+
+## Copia di sicurezza
+In fondo a **Contenuti**: «Scarica la copia di oggi». È un file solo con testi, impostazioni, pagine, articoli, capi, mazzi e categorie. Non contiene password, chiavi o dati dei clienti.
+Non si ricarica da solo: serve come riserva. Per rimettere una cosa com'era si usa prima il **Registro delle modifiche**.
+
+## Offerte sui capi (spento)
+Si accende in Admin › Extra › Interruttori › «Fai un'offerta». Le offerte arrivano in **Admin › Venus Lab › Richieste › Offerte**: scegli lo stato (accettata, rifiutata, abbiamo risposto), scrivi la risposta e salva. Chi ha fatto l'offerta la legge nella pagina del capo.
+Accettare un'offerta **non cambia il prezzo da solo**: per vendere a quel prezzo metti il capo in saldo o manda un codice sconto.
