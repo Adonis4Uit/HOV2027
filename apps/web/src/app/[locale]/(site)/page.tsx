@@ -20,6 +20,7 @@ import { cookies } from "next/headers";
 import { AbBeacon } from "@/components/extras/AbBeacon";
 import { abHomeOrder } from "@/lib/extras";
 import { getSettings } from "@/lib/settings";
+import { HomeHello } from "@/components/home/HomeHello";
 import { HOME_BLOCK_NEEDS, type HomeBlockKey } from "@/lib/sections";
 import { SocialBand } from "@/components/social/SocialBand";
 import { ZineBand } from "@/components/zine/ZineBand";
@@ -44,6 +45,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations("Home");
   const ribbon = t.raw("ribbon") as string[];
   const { shopEnabled, sections, home: homeOrder, hovApp, features, extras } = await getSettings();
+  const hello = features.homeHello !== false;
   // A/B test of the home page (switch in Admin › Extras): the browser's lasting bucket decides the version.
   let ab: "a" | "b" | null = null;
   let home = homeOrder;
@@ -104,7 +106,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       {ab && <AbBeacon v={ab} />}
       {home.filter((b) => b.visible && on(b.key)).map((b) => (
-        <Fragment key={b.key}>{blocks[b.key]}{b.key === "hero" && <FlashAuction locale={locale} className="mx-auto max-w-[1440px] hov-x pt-6" />}</Fragment>
+        <Fragment key={b.key}>{blocks[b.key]}{b.key === "hero" && hello && <HomeHello />}{b.key === "hero" && <FlashAuction locale={locale} className="mx-auto max-w-[1440px] hov-x pt-6" />}</Fragment>
       ))}
       {hovApp.banner && <HovAppBanner image={hovApp.bannerImage || undefined} />}
     </>

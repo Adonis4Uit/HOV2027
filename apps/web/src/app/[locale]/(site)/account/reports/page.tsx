@@ -3,6 +3,7 @@ import { EmptyBox } from "@/components/ui/EmptyBox";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
+import { ReportShelf } from "@/components/reports/ReportShelf";
 import { gl, type GenOrder } from "@/lib/gen";
 import { getSettings } from "@/lib/settings";
 import { getSession } from "@/lib/supabase/server";
@@ -14,14 +15,17 @@ export default async function MyReports({ params }: { params: Promise<{ locale: 
   const { supabase, user } = await getSession();
   const t = await getTranslations("Reports");
   const fmt = await getFormatter();
-  const g = (await getSettings()).gen;
+  const settings = await getSettings(), g = settings.gen;
   const { data } = await supabase.from("gen_orders").select("id, number, product, status, price, currency, credits, method, title, created_at, gift").eq("user_id", user?.id ?? "").order("created_at", { ascending: false });
   const rows = (data as GenOrder[] | null) ?? [];
   if (!rows.length)
     return (
       <EmptyBox icon="journal" title={t("empty")} href="/reports" cta={t("discover")} />
     );
+  const books = rows.filter((r) => r.status === "ready").map((r) => ({ id: r.id, title: r.title || gl(g.products[r.product]?.title, locale) || r.product, when: fmt.dateTime(new Date(r.created_at), { dateStyle: "long" }) }));
   return (
+    <>
+    {settings.features.reportShelf !== false && books.length > 1 && <ReportShelf books={books} labels={{ title: t("shelf.title"), hint: t("shelf.hint"), open: t("shelf.open") }} />}
     <ul className="space-y-4">
       {rows.map((r) => {
         const p = g.products[r.product];
@@ -45,5 +49,6 @@ export default async function MyReports({ params }: { params: Promise<{ locale: 
         );
       })}
     </ul>
+    </>
   );
 }

@@ -3648,7 +3648,9 @@
         "two": "Dwie karty",
         "dice": "Kości nieba",
         "dates": "Dobre daty",
-        "kind": "Dziecko i marka"
+        "kind": "Dziecko i marka",
+        "scratch": "Zdrap Księżyc",
+        "memory": "Memory"
       }
     },
     "scanner": {
@@ -7512,7 +7514,12 @@
     "leadTitle": "Spodobał Ci się ten raport?",
     "leadText": "Zapisz się: przy każdym tranzycie Wenus wyślemy Ci krótki list ze stylem na nadchodzące tygodnie i zniżkami na raporty.",
     "refundedPremium": "Zamówienie anulowane: raport w cenie Premium wrócił do Ciebie, jeśli miesiąc jeszcze trwa.",
-    "toc": "W tym raporcie"
+    "toc": "W tym raporcie",
+    "shelf": {
+      "title": "Biblioteka twoich raportów",
+      "hint": "Dotknij grzbietu, aby wyjąć książkę.",
+      "open": "Otwórz"
+    }
   },
   "Energy": {
     "metaTitle": "Energia {n} w Matrycy Przeznaczenia: znaczenie",
@@ -10195,7 +10202,9 @@
     "two": "Dwie karty",
     "dice": "Kości nieba",
     "dates": "Dobre daty",
-    "kind": "Dziecko i marka"
+    "kind": "Dziecko i marka",
+    "scratch": "Zdrap Księżyc",
+    "memory": "Memory"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -10990,5 +10999,112 @@
       "21": "Horyzont: dobrze czuje się także za granicą.",
       "22": "Wolność: nikt nie wie, co zrobi jutro, i to przyciąga."
     }
+  },
+  "HomeHello": {
+    "label": "Dziś w domu Wenus",
+    "moon": "{phase} w znaku: {sign}.",
+    "number": "Liczba dnia: {n}.",
+    "three": "W trzy minuty",
+    "read": "Przeczytaj",
+    "try": "Wypróbuj",
+    "look": "Zobacz",
+    "tour": "Pierwszy raz tutaj? Oprowadzimy cię",
+    "hello": {
+      "morning": "Dzień dobry",
+      "day": "Dzień dobry",
+      "evening": "Dobry wieczór",
+      "night": "Dobrej nocy"
+    },
+    "say": {
+      "0": "Pora na jedno nowe życzenie.",
+      "1": "Zacznij od małego kroku.",
+      "2": "Wybierz i nie oglądaj się za siebie.",
+      "3": "Dopracuj szczegóły.",
+      "4": "Załóż to, co lubisz najbardziej.",
+      "5": "Podziel się tym, co masz.",
+      "6": "Zrób miejsce w szafie.",
+      "7": "Odpocznij, miękko i powoli."
+    },
+    "go": {
+      "journal": "Artykuł z Journala",
+      "horoscope": "Horoskop miesiąca",
+      "care": "Jak dbać o vintage",
+      "astrologyglossary": "Słowniczek nieba",
+      "icons": "Galeria ikon stylu",
+      "astrologyplanets": "Planety, jedna po drugiej",
+      "whatsnew": "Nowości na stronie",
+      "astrologydice": "Rzuć kośćmi nieba",
+      "tarottwo": "Dwie karty razem",
+      "numerologydates": "Dobra data na twój plan",
+      "shopcolours": "Kolory z twojego zdjęcia",
+      "venusquiz": "Jaką jesteś Wenus?",
+      "numerologyaround": "Liczba twojego domu",
+      "matrixcalc": "Twoja matryca",
+      "numerologypeaks": "Cztery szczyty życia",
+      "astrologymoon": "Księżyc w 3D",
+      "astrologyseasons": "Orbita pór roku",
+      "astrologyeclipses": "Następne zaćmienie",
+      "venus": "Pierścień dwunastu znaków",
+      "astrologyclock": "Zegar nieba"
+    }
+  },
+  "SiteTour": {
+    "title": "Zwiedzanie strony",
+    "start": "Oprowadź mnie po stronie",
+    "next": "Dalej",
+    "skip": "Zakończ",
+    "done": "Gotowe",
+    "close": "Zamknij",
+    "hello": {
+      "t": "Witaj w House of Venus",
+      "d": "Pokażemy ci w minutę, gdzie co jest."
+    },
+    "menu": {
+      "t": "Tu jest wszystko",
+      "d": "Menu prowadzi do butiku, dwunastu Wenus, astrologii, tarota i liczb."
+    },
+    "search": {
+      "t": "Szukasz czegoś?",
+      "d": "Wpisz słowo: znajdziesz ubrania, strony, karty i artykuły."
+    },
+    "account": {
+      "t": "Twoje miejsce",
+      "d": "Z kontem zapisujesz datę urodzenia raz, a paszporty, raporty i ulubione zostają z tobą."
+    },
+    "bag": {
+      "t": "Twoja torba",
+      "d": "Każda rzecz jest jedyna w swoim rodzaju: tu czekają te, które wybierasz."
+    },
+    "bar": {
+      "t": "Zawsze pod kciukiem",
+      "d": "Najważniejsze miejsca są na dole, jak w aplikacji."
+    },
+    "dock": {
+      "t": "Szybkie skróty",
+      "d": "Ten kamień otwiera skróty i wraca na górę strony."
+    },
+    "end": {
+      "t": "To wszystko",
+      "d": "Zacznij, skąd chcesz. Ten spacer znajdziesz też w Centrum pomocy."
+    }
+  },
+  "ScratchMoon": {
+    "kicker": "Jeden na dzień",
+    "title": "Zdrap Księżyc",
+    "lead": "Pod srebrem jest karta, liczba i kolory dzisiejszego dnia.",
+    "after": "Jutro srebro wróci, z nową radą.",
+    "number": "Liczba dnia: {n}",
+    "skip": "Pokaż bez zdrapywania"
+  },
+  "SignMemory": {
+    "kicker": "Dla zabawy",
+    "title": "Memory znaków",
+    "lead": "Znajdź osiem par: symbol i jego znak. Po kilku partiach znasz wszystkie dwanaście.",
+    "moves": "Ruchy: {n} · Pary: {k} z 8",
+    "done": "Brawo! Wszystkie pary, ruchy: {n}.",
+    "best": "Najlepszy wynik: {n}",
+    "again": "Nowa partia",
+    "glyph": "Symbol: {sign}",
+    "closed": "Zakryta karta {n}"
   }
 }

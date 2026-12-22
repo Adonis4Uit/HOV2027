@@ -109,7 +109,7 @@ export function MobileMenu({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
+        data-tour="menu" aria-expanded={open}
         aria-controls="hov-mobile-menu"
         aria-label={open ? closeLabel : label}
         className="-ml-2 flex h-11 w-11 flex-col items-center justify-center gap-[5px] xl:hidden"

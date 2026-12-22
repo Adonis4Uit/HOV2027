@@ -3648,7 +3648,9 @@
         "two": "Due carte",
         "dice": "I dadi",
         "dates": "Date buone",
-        "kind": "Bambini e marchi"
+        "kind": "Bambini e marchi",
+        "scratch": "Gratta la Luna",
+        "memory": "Memory"
       }
     },
     "scanner": {
@@ -7512,7 +7514,12 @@
     "leadTitle": "Ti è piaciuto questo report?",
     "leadText": "Iscriviti: a ogni transito di Venere ti mandiamo una breve lettera con lo stile per le settimane in arrivo e sconti sui report.",
     "refundedPremium": "Ordine annullato: il report incluso nel Premium è di nuovo disponibile, se il mese non è finito.",
-    "toc": "In questo report"
+    "toc": "In questo report",
+    "shelf": {
+      "title": "La libreria dei tuoi report",
+      "hint": "Tocca un dorso per tirare fuori il libro.",
+      "open": "Apri"
+    }
   },
   "Energy": {
     "metaTitle": "Energia {n} nella Matrice del Destino: significato",
@@ -10195,7 +10202,9 @@
     "two": "Due carte",
     "dice": "I dadi",
     "dates": "Date buone",
-    "kind": "Bambini e marchi"
+    "kind": "Bambini e marchi",
+    "scratch": "Gratta la Luna",
+    "memory": "Memory"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -10782,7 +10791,7 @@
       "5": "Chiedi a chi questa strada l'ha già fatta.",
       "6": "Scegli quello che ami, non quello che conviene.",
       "7": "Tieni le redini e guarda avanti.",
-      "8": "Cerca di essere giusta, prima di tutto con te.",
+      "8": "Usa un metro giusto, prima di tutto con te.",
       "9": "Datti tempo e meno voci intorno.",
       "10": "Vai con la corrente, lascia la riva.",
       "11": "La dolcezza vince dove l'ostinazione perde.",
@@ -10990,5 +10999,112 @@
       "21": "Orizzonte: sta bene anche all'estero.",
       "22": "Libertà: nessuno sa che farà domani, e questo attira."
     }
+  },
+  "HomeHello": {
+    "label": "Oggi a casa di Venere",
+    "moon": "{phase} in {sign}.",
+    "number": "Il numero del giorno: {n}.",
+    "three": "In tre minuti",
+    "read": "Leggi",
+    "try": "Prova",
+    "look": "Guarda",
+    "tour": "Prima volta qui? Ti facciamo vedere la casa",
+    "hello": {
+      "morning": "Buongiorno",
+      "day": "Buon pomeriggio",
+      "evening": "Buonasera",
+      "night": "Buonanotte"
+    },
+    "say": {
+      "0": "È il momento di un desiderio nuovo.",
+      "1": "Comincia da un passo piccolo.",
+      "2": "Scegli, senza voltarti indietro.",
+      "3": "Cura i dettagli.",
+      "4": "Indossa quello che ami di più.",
+      "5": "Condividi quello che hai.",
+      "6": "Fai spazio nell'armadio.",
+      "7": "Riposa, con calma e tessuti morbidi."
+    },
+    "go": {
+      "journal": "Un articolo del Journal",
+      "horoscope": "L'oroscopo del mese",
+      "care": "Come curare il vintage",
+      "astrologyglossary": "Il glossario del cielo",
+      "icons": "La galleria delle icone",
+      "astrologyplanets": "I pianeti, uno per uno",
+      "whatsnew": "Le novità del sito",
+      "astrologydice": "Lancia i dadi del cielo",
+      "tarottwo": "Due carte insieme",
+      "numerologydates": "Una data buona per il tuo progetto",
+      "shopcolours": "I colori dalla tua foto",
+      "venusquiz": "Che Venere sei?",
+      "numerologyaround": "Il numero di casa tua",
+      "matrixcalc": "La tua matrice",
+      "numerologypeaks": "Le quattro vette della vita",
+      "astrologymoon": "La Luna in 3D",
+      "astrologyseasons": "L'orbita delle stagioni",
+      "astrologyeclipses": "La prossima eclissi",
+      "venus": "L'anello dei dodici segni",
+      "astrologyclock": "L'orologio del cielo"
+    }
+  },
+  "SiteTour": {
+    "title": "Giro del sito",
+    "start": "Fammi fare un giro del sito",
+    "next": "Avanti",
+    "skip": "Esci",
+    "done": "Fatto",
+    "close": "Chiudi",
+    "hello": {
+      "t": "House of Venus ti dà il benvenuto",
+      "d": "In un minuto ti mostriamo dove sono le cose."
+    },
+    "menu": {
+      "t": "Qui c'è tutto",
+      "d": "Il menu porta alla boutique, alle dodici Veneri, all'astrologia, ai tarocchi e ai numeri."
+    },
+    "search": {
+      "t": "Cerchi qualcosa?",
+      "d": "Scrivi una parola: trovi capi, pagine, carte e articoli."
+    },
+    "account": {
+      "t": "Il tuo posto",
+      "d": "Con l'account scrivi la data di nascita una volta sola, e passaporti, report e preferiti restano con te."
+    },
+    "bag": {
+      "t": "La tua borsa",
+      "d": "Ogni capo è unico: qui ti aspettano quelli che scegli."
+    },
+    "bar": {
+      "t": "Sempre sotto il pollice",
+      "d": "I posti principali sono in basso, come in un'app."
+    },
+    "dock": {
+      "t": "Scorciatoie",
+      "d": "Questa pietra apre le scorciatoie e ti riporta in cima."
+    },
+    "end": {
+      "t": "È tutto",
+      "d": "Comincia da dove vuoi. Questo giro lo ritrovi anche nel Centro assistenza."
+    }
+  },
+  "ScratchMoon": {
+    "kicker": "Una al giorno",
+    "title": "Gratta la Luna",
+    "lead": "Sotto l'argento ci sono la carta, il numero e i colori di oggi.",
+    "after": "Domani l'argento torna, con un consiglio nuovo.",
+    "number": "Numero del giorno: {n}",
+    "skip": "Mostra senza grattare"
+  },
+  "SignMemory": {
+    "kicker": "Per gioco",
+    "title": "Il memory dei segni",
+    "lead": "Trova le otto coppie: un simbolo e il suo segno. Dopo qualche partita li sai tutti e dodici.",
+    "moves": "Mosse: {n} · Coppie: {k} su 8",
+    "done": "Fatto! Tutte le coppie, mosse: {n}.",
+    "best": "Record: {n}",
+    "again": "Nuova partita",
+    "glyph": "Simbolo di {sign}",
+    "closed": "Carta coperta {n}"
   }
 }

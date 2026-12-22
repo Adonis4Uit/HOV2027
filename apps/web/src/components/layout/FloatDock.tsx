@@ -79,7 +79,7 @@ export function FloatDock({ dock, labels }: { dock: Dock; labels: { top: string;
           </button>
         )}
         {dock.orbit && (
-          <div className="pointer-events-auto relative h-14 w-14">
+          <div data-tour="dock" className="pointer-events-auto relative h-14 w-14">
             {/* The spheres, on a quarter circle from the left to straight up. */}
             {items.map((it, i) => {
               // rise: a chain of planets on a gentle curve; column: straight up; arc: a quarter circle to the left.

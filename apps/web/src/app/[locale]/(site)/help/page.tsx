@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getSiteImages } from "@/lib/site-media";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { TourButton } from "@/components/layout/SiteTour";
 import { HelpCentre } from "@/components/help/HelpCentre";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
@@ -37,6 +38,7 @@ export default async function HelpPage({ params }: { params: Promise<{ locale: s
       )}
       <PageHero page="help" image={(await getSiteImages()).hero} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={say(help.intro, locale) || t("lead")} />
       <div className="mx-auto max-w-[1440px] hov-x py-14 md:py-20">
+        {settings.features.siteTour !== false && <p className="mb-8 text-center"><TourButton className="min-h-12 rounded-full border border-gold px-7 text-[15px] transition-colors hover:bg-gold/15" /></p>}
         <HelpCentre
           cats={cats}
           labels={{ search: t("search"), all: t("all"), empty: t("empty"), helpful: t("helpful"), yes: t("yes"), no: t("no"), thanks: t("thanks"), copy: t("copy"), copied: t("copied"), results: t("results") }}

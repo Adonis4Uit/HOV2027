@@ -12,6 +12,7 @@ import { skyNow } from "@/lib/sky";
 import { SIGNS } from "@hov/astro/zodiac";
 import { NightMode, SitePointer, SkyBackdrop } from "@/components/layout/SiteFxExtra";
 import { CardCursor } from "@/components/layout/CardCursor";
+import { SiteTour } from "@/components/layout/SiteTour";
 import { ScrollHints } from "@/components/layout/ScrollHints";
 import { FloatDock } from "@/components/layout/FloatDock";
 import { InstallPrompt } from "@/components/layout/InstallPrompt";
@@ -106,6 +107,7 @@ export default async function SiteLayout({ children, params }: { children: React
       {settings.features.nightMode && <NightMode />}
       <CardCursor kind={settings.siteTheme.fx.cursor} />
       <ScrollHints />
+      {settings.features.siteTour !== false && <SiteTour />}
       <MotionRoot viewLabel={t("view")} />
       {note && (
         <div className="bg-ink px-6 py-2.5 text-center text-[11px] tracking-[0.22em] text-bg uppercase">{note}</div>

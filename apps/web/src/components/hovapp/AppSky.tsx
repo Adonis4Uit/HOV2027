@@ -7,6 +7,7 @@ import { SIGNS, type Element, type Sign } from "@hov/astro/zodiac";
 import { eclipticLongitude, moonPhase } from "@hov/astro";
 import { ElementSpheres } from "@/components/astrology/ElementSpheres";
 import { HouseRooms } from "@/components/astrology/HouseRooms";
+import { SignMemory } from "@/components/astrology/SignMemory";
 import { PlanetBoard } from "@/components/astrology/PlanetBoard";
 import { AstralClock } from "@/components/sky/AstralClock";
 import { RetroLoop } from "@/components/sky/RetroLoop";
@@ -38,7 +39,7 @@ export function AppSky() {
   const tc = useTranslations("Constellation");
   const te = useTranslations("Calculator.elements");
   const board = useTranslations("Scenes2.board");
-  const glass = useFeature("kaleidoscope");
+  const glass = useFeature("kaleidoscope"), memory = useFeature("signMemory");
   const { chart } = useMyChart();
   const [tab, setTab] = useState<Tab>("clock");
   // The sky is read on the phone after the page opens: the saved page may be days old.
@@ -68,6 +69,7 @@ export function AppSky() {
         {tab === "seasons" && now && <SeasonOrbit start={now.toISOString()} signs={signs} signsIn={signsIn} colours={SIGNS.map((s) => PALETTES[s][1])} />}
         {tab === "retro" && <RetroLoop />}
         {tab === "game" && <PlanetBoard pawns={PLANETS.map((p) => ({ slug: p, name: tb(BODY[p] as "Sun"), glyph: GLYPH[p], colour: COLOURS[p][p === "saturn" ? 1 : 0], homes: RULES[p] }))} signs={signs} labels={{ title: board("title"), lead: board("lead"), pick: board("pick"), put: board("put"), wrong: board.raw("wrong") as string, right: board.raw("right") as string, done: board.raw("done") as string, again: board("again"), moves: board("moves") }} />}
+        {tab === "game" && memory && <div className="border-t border-white/10 pt-8"><SignMemory /></div>}
       </div>
       <div className="grid gap-2 sm:grid-cols-2">
         <SiteLink href="/account/sky" className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-white/15 px-5 text-[15px]">{t("overTime")} <span aria-hidden>→</span></SiteLink>

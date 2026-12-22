@@ -3648,7 +3648,9 @@
         "two": "Two cards",
         "dice": "The dice",
         "dates": "Good dates",
-        "kind": "Child and brand"
+        "kind": "Child and brand",
+        "scratch": "Scratch the Moon",
+        "memory": "Memory"
       }
     },
     "scanner": {
@@ -7512,7 +7514,12 @@
     "leadTitle": "Did you like this report?",
     "leadText": "Sign up: at every Venus transit we send you a short letter with the style for the weeks ahead and discounts on reports.",
     "refundedPremium": "Order cancelled: your Premium report is available again, if the month is not over.",
-    "toc": "In this report"
+    "toc": "In this report",
+    "shelf": {
+      "title": "The library of your reports",
+      "hint": "Tap a spine to pull the book out.",
+      "open": "Open"
+    }
   },
   "Energy": {
     "metaTitle": "Energy {n} in the Destiny Matrix: meaning",
@@ -10195,7 +10202,9 @@
     "two": "Two cards",
     "dice": "The dice",
     "dates": "Good dates",
-    "kind": "Child and brand"
+    "kind": "Child and brand",
+    "scratch": "Scratch the Moon",
+    "memory": "Memory"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -10990,5 +10999,112 @@
       "21": "Horizon: at home abroad as well.",
       "22": "Freedom: nobody knows what it does next, and that attracts."
     }
+  },
+  "HomeHello": {
+    "label": "Today at the house of Venus",
+    "moon": "{phase} in {sign}.",
+    "number": "The number of the day: {n}.",
+    "three": "In three minutes",
+    "read": "Read",
+    "try": "Try",
+    "look": "Look",
+    "tour": "First time here? Let us show you around",
+    "hello": {
+      "morning": "Good morning",
+      "day": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Good night"
+    },
+    "say": {
+      "0": "Time for one new wish.",
+      "1": "Begin with a small step.",
+      "2": "Choose and do not look back.",
+      "3": "Take care of the details.",
+      "4": "Wear what you love most.",
+      "5": "Share what you have.",
+      "6": "Make room in the wardrobe.",
+      "7": "Rest, softly and slowly."
+    },
+    "go": {
+      "journal": "An article of the Journal",
+      "horoscope": "The month's horoscope",
+      "care": "How to care for vintage",
+      "astrologyglossary": "The glossary of the sky",
+      "icons": "The gallery of style icons",
+      "astrologyplanets": "The planets, one by one",
+      "whatsnew": "What is new on the site",
+      "astrologydice": "Throw the dice of the sky",
+      "tarottwo": "Two cards together",
+      "numerologydates": "A good date for your plan",
+      "shopcolours": "Colours from your photo",
+      "venusquiz": "Which Venus are you?",
+      "numerologyaround": "The number of your home",
+      "matrixcalc": "Your matrix",
+      "numerologypeaks": "The four peaks of life",
+      "astrologymoon": "The Moon in 3D",
+      "astrologyseasons": "The orbit of the seasons",
+      "astrologyeclipses": "The next eclipse",
+      "venus": "The ring of the twelve signs",
+      "astrologyclock": "The clock of the sky"
+    }
+  },
+  "SiteTour": {
+    "title": "A tour of the site",
+    "start": "Show me around the site",
+    "next": "Next",
+    "skip": "Leave",
+    "done": "Done",
+    "close": "Close",
+    "hello": {
+      "t": "Welcome to House of Venus",
+      "d": "In one minute we show you where things are."
+    },
+    "menu": {
+      "t": "Everything is here",
+      "d": "The menu leads to the boutique, the twelve Venuses, astrology, tarot and numbers."
+    },
+    "search": {
+      "t": "Looking for something?",
+      "d": "Type a word: you will find pieces, pages, cards and articles."
+    },
+    "account": {
+      "t": "Your place",
+      "d": "With an account you write your birth date once, and passports, reports and favourites stay with you."
+    },
+    "bag": {
+      "t": "Your bag",
+      "d": "Every piece is one of a kind: here wait those you choose."
+    },
+    "bar": {
+      "t": "Always under your thumb",
+      "d": "The main places are at the bottom, like in an app."
+    },
+    "dock": {
+      "t": "Quick shortcuts",
+      "d": "This stone opens the shortcuts and takes you back to the top."
+    },
+    "end": {
+      "t": "That is all",
+      "d": "Start wherever you like. You will find this tour in the Help centre too."
+    }
+  },
+  "ScratchMoon": {
+    "kicker": "One a day",
+    "title": "Scratch the Moon",
+    "lead": "Under the silver are the card, the number and the colours of today.",
+    "after": "Tomorrow the silver is back, with new advice.",
+    "number": "Number of the day: {n}",
+    "skip": "Show it without scratching"
+  },
+  "SignMemory": {
+    "kicker": "For play",
+    "title": "The memory game of the signs",
+    "lead": "Find eight pairs: a glyph and its sign. After a few games you know all twelve.",
+    "moves": "Moves: {n} · Pairs: {k} of 8",
+    "done": "Well done! All the pairs, moves: {n}.",
+    "best": "Best: {n}",
+    "again": "New game",
+    "glyph": "Glyph of {sign}",
+    "closed": "Closed card {n}"
   }
 }

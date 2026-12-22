@@ -25,7 +25,7 @@ export function DiceStage({ roll, faces, onStop, onThrow, label }: { /** Grows a
       const front = new THREE.Vector3(0, 0, 1);
       const dice = DICE_FACES.map((set, k) => {
         const g = new THREE.Group(), [skin, gold] = SKIN[k]!;
-        g.add(new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: skin, metalness: 0.15, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.15, flatShading: true })));
+        g.add(new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: skin, metalness: 0.1, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.42, envMapIntensity: 0.75, flatShading: true })));
         const edges = new THREE.EdgesGeometry(new THREE.DodecahedronGeometry(R), 10), E = edges.attributes.position!, bar = new THREE.MeshStandardMaterial({ color: 0xd9aa5a, metalness: 1, roughness: 0.22 });
         for (let i = 0; i < E.count; i += 2) { const a = new THREE.Vector3().fromBufferAttribute(E, i), b = new THREE.Vector3().fromBufferAttribute(E, i + 1), m = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, a.distanceTo(b) + 0.012, 8), bar); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); g.add(m); }
         const turns = sides.map((s, f) => {

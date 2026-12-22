@@ -43,6 +43,7 @@ export function AccountMenu() {
   return (
     <div ref={box} className="relative">
       <button
+        data-tour="account"
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}

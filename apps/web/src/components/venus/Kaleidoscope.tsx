@@ -35,20 +35,20 @@ export function Kaleidoscope({ sign, name, app = false, className }: { sign: Sig
             vec2 i = floor(p), f = fract(p); float d1 = 9., d2 = 9.; vec2 id = i;
             for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec2 o = vec2(float(x), float(y)); vec2 q = i + o; vec2 r = o + .5 + .42*sin(t*.35 + 6.283*vec2(h(q), h(q+7.7))) - f; float d = dot(r,r); if(d < d1){ d2 = d1; d1 = d; id = q; } else if(d < d2) d2 = d; }
             lead = smoothstep(.0, .07, sqrt(d2) - sqrt(d1)); float k = h(id*1.7);
-            vec3 c = k < .34 ? c0 : k < .67 ? c1 : c2; c = mix(c, vec3(1.), .16*h(id+3.)); c *= .72 + .55*h(id+9.);
-            return c + (1.-sqrt(d1))*.22*mix(c, vec3(1., .9, .7), .5);
+            vec3 c = k < .34 ? c0 : k < .67 ? c1 : c2; c = mix(vec3(dot(c, vec3(.3,.59,.11))), c, 1.35); c = mix(c, vec3(1.,.95,.85), .10*h(id+3.)); c *= .42 + .95*h(id+9.);
+            return c + (1.-sqrt(d1))*.12*mix(c, vec3(1., .9, .7), .3);
           }
           void main(){
             vec2 p = v; if(asp > 1.) p.x *= asp; else p.y /= asp; p *= zoom;
             float r = length(p), w = 3.14159265/n, ang = atan(p.y, p.x) + a*.35; ang = abs(mod(ang, 2.*w) - w);
             vec2 q = r*vec2(cos(ang), sin(ang));
-            vec2 s = rot(q*3.1 + vec2(sin(t*.11 + a), cos(t*.09 - a*.7))*1.4, a*.6 + t*.03);
+            vec2 s = rot(q*4.6 + vec2(sin(t*.11 + a), cos(t*.09 - a*.7))*1.4, a*.6 + t*.03);
             float lead; vec3 c = mosaic(s, lead);
             c = mix(vec3(.85,.65,.34)*1.05, c, lead);
             // The glyph falls among the glass, more than once.
             for(int i=0;i<3;i++){ float f = float(i); vec2 o = vec2(.42 + .36*f + .05*sin(t*.3+f), .10 + .09*sin(t*.21 + a + f*2.)); vec2 m = rot(q - o, t*.12*(f-1.) + a*.5 + f)/(.2 + .05*f); float k = texture2D(g, m*.5+.5).a * step(abs(m.x),1.)*step(abs(m.y),1.); c = mix(c, vec3(1.,.93,.76), k*.9); }
             float rim = abs(ang/w - .5)*2.; c *= .84 + .16*smoothstep(1., .82, rim);
-            c += vec3(1.,.85,.55)*exp(-r*r*16.)*.5;
+            c += vec3(1.,.85,.55)*exp(-r*r*26.)*.4;
             c *= 1. - .42*smoothstep(.75, 1.75, r);
             gl_FragColor = vec4(pow(clamp(c,0.,1.), vec3(.4545)), 1.);
           }`,

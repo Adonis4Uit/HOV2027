@@ -4,6 +4,7 @@ import { SUITS, type Suit } from "@/lib/minor";
 import { minorFaces } from "@/lib/minor-server";
 import { pickLang } from "@/lib/tarot";
 import { sectionOn } from "@/lib/settings";
+import { ScratchMoon } from "@/components/oracle/ScratchMoon";
 import { TwoCards } from "@/components/tarot/TwoCards";
 import { ThemeSpreads } from "@/components/tarot/ThemeSpreads";
 import { SignChapterNav } from "@/components/guide/SignChapterNav";
@@ -40,16 +41,17 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
   const ta = await getTranslations("ArcanumPage");
   const tmi = await getTranslations("MinorArcana");
   const tn = await getTranslations("PageNav");
-  const f = (await getSettings()).features, themes = f.themeSpreads !== false, two = f.twoCards !== false;
+  const f = (await getSettings()).features, themes = f.themeSpreads !== false, two = f.twoCards !== false, scratch = f.scratchMoon !== false;
   return (
     <>
       <PageHero page="tarot" image={heroImg.tarot} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-16">
         <Link href="/matrix" className={heroBtnGhost}>{t("toMatrix")} →</Link>
       </PageHero>
       <OracleNav current="/tarot" />
-      {(await getSettings()).features.pageNav !== false && <SignChapterNav items={["daily", "table", "yesno", "week", ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), "arcana", "minor", "celtic-cross", "spreads"].map((id) => ({ id, label: tn(id) }))} />}
+      {(await getSettings()).features.pageNav !== false && <SignChapterNav items={["daily", "table", ...(scratch ? ["scratch"] : []), "yesno", "week", ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), "arcana", "minor", "celtic-cross", "spreads"].map((id) => ({ id, label: tn(id) }))} />}
       <TarotDeck signs={signs} />
 
+      {scratch && <section id="scratch" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><ScratchMoon /></section>}
       <section id="yesno" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
         <YesNo cover={uiT["decor.pendulum"]} />
       </section>
