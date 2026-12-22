@@ -31,9 +31,9 @@ export function PerfumeBottle({ sign, notes, label, className }: { sign: Sign; n
       const env = studioLight(THREE, renderer), [low, mid, top] = NOTES[sign];
       // The room: a dark wall with the light of the three notes on it.
       const wall = paint(THREE, 512, 640, (x) => {
-        x.fillStyle = "#17101C"; x.fillRect(0, 0, 512, 640);
+        x.fillStyle = "#2A1D2E"; x.fillRect(0, 0, 512, 640);
         const spot = (cx: number, cy: number, r: number, c: string, o: number) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, c); g.addColorStop(1, "rgba(0,0,0,0)"); x.globalAlpha = o; x.fillStyle = g; x.fillRect(0, 0, 512, 640); x.globalAlpha = 1; };
-        spot(256, 270, 330, "#7A5A74", 0.85); spot(110, 200, 240, top!, 0.36); spot(420, 330, 230, mid!, 0.3); spot(256, 520, 260, low!, 0.22);
+        spot(256, 300, 360, "#C9A3B8", 0.8); spot(110, 200, 240, top!, 0.36); spot(420, 330, 230, mid!, 0.3); spot(256, 520, 260, low!, 0.22);
         for (let i = 0; i < 16; i++) spot((i * 173) % 512, 40 + ((i * 97) % 330), 12 + (i % 4) * 11, i % 2 ? "#FFE2AE" : top!, 0.2);
         const f = x.createLinearGradient(0, 430, 0, 640); f.addColorStop(0, "rgba(10,6,12,0)"); f.addColorStop(1, "rgba(10,6,12,.92)"); x.fillStyle = f; x.fillRect(0, 0, 512, 640);
       });
@@ -58,15 +58,16 @@ export function PerfumeBottle({ sign, notes, label, className }: { sign: Sign; n
       }));
       liquid.position.y = FLOOR; g.add(liquid);
       // Thick glass over everything: it bends what is behind it and catches the studio lights on its polished edges.
-      const glass = new THREE.Mesh(slab(W, H, DEEP, 0.2, 0.085), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 1, thickness: 0.55, ior: 1.46, roughness: 0.015, metalness: 0, envMap: env, envMapIntensity: 1.25, specularIntensity: 1, clearcoat: 1, clearcoatRoughness: 0.02, attenuationColor: new THREE.Color(top), attenuationDistance: 6 }));
+      const glass = new THREE.Mesh(slab(W, H, DEEP, 0.2, 0.085), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 1, thickness: 0.32, ior: 1.4, roughness: 0.015, metalness: 0, envMap: env, envMapIntensity: 1.25, specularIntensity: 1, clearcoat: 1, clearcoatRoughness: 0.02 }));
       g.add(glass);
       // The print on the front: the sign and the name of the house, in gold.
       const print = paint(THREE, 512, 384, (x) => {
-        const l = x.createLinearGradient(0, 0, 512, 384); l.addColorStop(0, "#FFF0C4"); l.addColorStop(0.5, "#D9AE62"); l.addColorStop(1, "#A8792F"); x.fillStyle = l; x.strokeStyle = l; x.textAlign = "center"; x.shadowColor = "rgba(40,16,10,.55)"; x.shadowBlur = 7;
-        x.font = "150px 'Noto Sans Symbols', 'Segoe UI Symbol', serif"; x.textBaseline = "middle"; x.fillText(G[sign] + "\uFE0E", 256, 112);
-        x.font = "500 46px 'Playfair Display', Georgia, serif"; x.fillText("HOUSE OF VENUS", 256, 258); x.lineWidth = 3; x.beginPath(); x.moveTo(150, 310); x.lineTo(362, 310); x.stroke(); x.font = "30px Georgia, serif"; x.fillText("eau de Vénus", 256, 346);
+        const l = x.createLinearGradient(0, 0, 512, 384); l.addColorStop(0, "#FFF0C4"); l.addColorStop(0.5, "#D9AE62"); l.addColorStop(1, "#A8792F"); x.fillStyle = l; x.strokeStyle = l; x.textAlign = "center";
+        x.beginPath(); x.roundRect(6, 6, 500, 372, 26); x.fill(); const e = x.createLinearGradient(0, 0, 0, 384); e.addColorStop(0, "#3B1429"); e.addColorStop(1, "#1E0915"); x.fillStyle = e; x.beginPath(); x.roundRect(16, 16, 480, 352, 20); x.fill(); x.fillStyle = l; x.lineWidth = 2; x.beginPath(); x.roundRect(28, 28, 456, 328, 14); x.stroke();
+        x.font = "150px 'Noto Sans Symbols', 'Segoe UI Symbol', serif"; x.textBaseline = "middle"; x.fillText(G[sign] + "\uFE0E", 256, 122);
+        x.font = "500 46px 'Playfair Display', Georgia, serif"; x.fillText("HOUSE OF VENUS", 256, 258); x.font = "italic 30px Georgia, serif"; x.fillText("eau de Vénus", 256, 314);
       });
-      const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.98, 0.735), new THREE.MeshBasicMaterial({ map: print, transparent: true, depthWrite: false, toneMapped: false })); tag.position.set(0, 0.92, DEEP / 2 + 0.006); tag.renderOrder = 4; g.add(tag);
+      const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.615), new THREE.MeshBasicMaterial({ map: print, transparent: true, depthWrite: false, toneMapped: false })); tag.position.set(0, 0.86, DEEP / 2 + 0.006); tag.renderOrder = 4; g.add(tag);
       // Neck, collar, spray head and the cap that lifts.
       const cyl = (r0: number, r1: number, h: number, y: number, m: T.Material, to: T.Object3D = g) => { const k = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, 56), m); k.position.y = y; to.add(k); return k; };
       cyl(0.25, 0.27, 0.1, H + 0.03, gold); cyl(0.29, 0.29, 0.035, H + 0.1, gold);

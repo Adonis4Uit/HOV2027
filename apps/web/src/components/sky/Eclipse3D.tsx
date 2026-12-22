@@ -4,7 +4,9 @@
 // distances are drawn closer than they are: the scene says so.
 import { useEffect, useRef, useState } from "react";
 import { mountStage, PLANET_MAPS } from "@/lib/stage3d";
+import { burningSun, fitDistance, stars } from "@/lib/stage3d-kit";
 import type { EclipseKind } from "@/lib/eclipses";
+import { PlayMark } from "@/components/ui/PlayMark";
 import { cn } from "@/lib/cn";
 
 type Labels = { play: string; stop: string; slider: string; sun: string; earth: string; moon: string; seen: string; scale: string; hint: string };
@@ -26,29 +28,22 @@ export function Eclipse3D({ kind, labels: t, className }: { kind: EclipseKind; l
     const el = host.current;
     if (!el) return;
     return mountStage(el, ({ THREE, scene, camera }) => {
-      camera.position.set(0, 2.6, 7.2); camera.lookAt(0, 0.12, 0);
       const root = new THREE.Group();
-      scene.add(root);
-      // The Sun, to the left.
-      const cv = document.createElement("canvas"); cv.width = cv.height = 256;
-      const cx = cv.getContext("2d")!, gr = cx.createRadialGradient(128, 128, 0, 128, 128, 128);
-      gr.addColorStop(0, "#FFFDF0"); gr.addColorStop(0.3, "#FFE9A8"); gr.addColorStop(0.42, "rgba(255,190,90,.65)"); gr.addColorStop(1, "rgba(255,150,50,0)");
-      cx.fillStyle = gr; cx.fillRect(0, 0, 256, 256);
-      const sun = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), depthWrite: false }));
-      sun.scale.set(2.9, 2.9, 1); sun.position.set(-3.5, 0, 0); root.add(sun);
+      scene.add(root, stars(THREE, 360, 34, 0.45));
+      const sun = burningSun(THREE, 0.66, 3.3); sun.group.position.set(-3.3, 0, 0); root.add(sun.group);
       const vs = "varying vec3 vn; varying vec3 vp; varying vec2 vu; void main(){ vu = uv; vec4 w = modelMatrix * vec4(position,1.0); vp = (inverse(rootM) * w).xyz; vn = normalize(mat3(inverse(rootM)) * mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }".replace("varying vec3 vn;", "uniform mat4 rootM; varying vec3 vn;");
       const rootM = { value: root.matrixWorld };
       // Sunlight comes along +x. `c` is the body that casts the shadow; its core (umbra) and soft edge (penumbra) are round the line behind it.
       const earthU = { rootM, map: { value: null as unknown }, has: { value: 0 }, c: { value: new THREE.Vector3(9, 9, 9) }, on: { value: 1 }, core: { value: 0.07 }, soft: { value: 0.42 }, deep: { value: 0.97 } };
       const earth = new THREE.Mesh(new THREE.SphereGeometry(EARTH_R, 72, 48), new THREE.ShaderMaterial({
         uniforms: earthU, vertexShader: vs,
-        fragmentShader: "uniform sampler2D map; uniform float has, on, core, soft, deep; uniform vec3 c; varying vec3 vn; varying vec3 vp; varying vec2 vu; void main(){ vec3 col = mix(vec3(.10,.24,.42), texture2D(map, vu).rgb, has); float d = dot(normalize(vn), vec3(-1.,0.,0.)); float day = smoothstep(-.12,.3,d); float r = length(vp.yz - c.yz); float sh = on * (vp.x > c.x ? 1. : 0.) * (deep * (1. - smoothstep(core, core + .035, r)) + (1. - deep) * 0. + .55 * (1. - smoothstep(core, soft, r))); vec3 o = col * (day * 1.35 * (1. - min(.985, sh)) + .05); float rim = pow(1. - abs(d), 3.) * .10; gl_FragColor = vec4(pow(o, vec3(.82)) + rim * vec3(.4,.6,1.) * day, 1.); }",
+        fragmentShader: "uniform sampler2D map; uniform float has, on, core, soft, deep; uniform vec3 c; varying vec3 vn; varying vec3 vp; varying vec2 vu; void main(){ vec3 col = mix(vec3(.10,.24,.42), texture2D(map, vu).rgb, has); float d = dot(normalize(vn), vec3(-1.,0.,0.)); float day = smoothstep(-.12,.3,d); float r = length(vp.yz - c.yz); float sh = on * (vp.x > c.x ? 1. : 0.) * (deep * (1. - smoothstep(core, core + .035, r)) + (1. - deep) * 0. + .55 * (1. - smoothstep(core, soft, r))); vec3 o = col * (day * 1.35 * (1. - min(.985, sh)) + .1); float rim = pow(1. - abs(d), 3.) * .10; gl_FragColor = vec4(pow(o, vec3(.82)) + rim * vec3(.4,.6,1.) * day, 1.); }",
       }));
       const spin = new THREE.Group(); spin.rotation.z = -0.41; spin.add(earth); root.add(spin);
       const moonU = { rootM, map: { value: null as unknown }, has: { value: 0 }, red: { value: 1 } };
       const moon = new THREE.Mesh(new THREE.SphereGeometry(MOON_R, 48, 32), new THREE.ShaderMaterial({
         uniforms: moonU, vertexShader: vs,
-        fragmentShader: "uniform sampler2D map; uniform float has, red; varying vec3 vn; varying vec3 vp; varying vec2 vu; void main(){ vec3 col = mix(vec3(.62,.61,.64), texture2D(map, vu).rgb, has); float d = dot(normalize(vn), vec3(-1.,0.,0.)); float day = smoothstep(-.1,.25,d); float r = length(vp.yz); float um = red * (1. - smoothstep(.44,.50,r)); float pe = red * (1. - smoothstep(.48,.86,r)); vec3 lit = col * (day * 1.12 * (1. - .55*pe) + .05); vec3 cop = col * vec3(1.05,.34,.16) * (day * .85 + .07); gl_FragColor = vec4(mix(lit, cop, um), 1.); }",
+        fragmentShader: "uniform sampler2D map; uniform float has, red; varying vec3 vn; varying vec3 vp; varying vec2 vu; void main(){ vec3 col = mix(vec3(.62,.61,.64), texture2D(map, vu).rgb, has); float d = dot(normalize(vn), vec3(-1.,0.,0.)); float day = smoothstep(-.1,.25,d); float r = length(vp.yz); float um = red * (1. - smoothstep(.44,.50,r)); float pe = red * (1. - smoothstep(.48,.86,r)); vec3 lit = col * (day * 1.12 * (1. - .55*pe) + .12); vec3 cop = col * vec3(1.05,.34,.16) * (day * .85 + .07); gl_FragColor = vec4(mix(lit, cop, um), 1.); }",
       }));
       root.add(moon);
       const tl = new THREE.TextureLoader().setCrossOrigin("anonymous");
@@ -67,9 +62,9 @@ export function Eclipse3D({ kind, labels: t, className }: { kind: EclipseKind; l
       let ry = 0.72, rx = 0;
       return {
         drag: (dx, dy) => { ry += dx * 0.006; rx = Math.max(-0.6, Math.min(0.7, rx + dy * 0.004)); },
-        frame: () => {
-          const far = camera.aspect < 1.2 ? 1.42 : 1.08; // a narrow phone stands further back, so all three fit
-          camera.position.set(0, 2.6 * far, 7.2 * far); camera.lookAt(0, -0.05, 0);
+        frame: (_dt, t) => {
+          const far = fitDistance(camera, 6.9, 4.4, 1.02); // the Sun with its light, the Moon and the Earth always fit
+          camera.position.set(-0.55, far * 0.34, far * 0.94); camera.lookAt(-0.55, -0.12, 0); sun.tick(t);
           const s = st.current, sol = s.kind.endsWith("solar"), a = (s.p - 0.5) * 0.95;
           const mx = sol ? -Math.cos(a) * DIST : Math.cos(a) * DIST, mz = Math.sin(a) * DIST * (sol ? 1 : -1), my = OFF[s.kind];
           moon.position.set(mx, my, mz); path.position.y = my;
@@ -139,7 +134,7 @@ export function Eclipse3D({ kind, labels: t, className }: { kind: EclipseKind; l
         </figure>
       </div>
       <div className="flex items-center gap-3 px-4 pt-2">
-        <button type="button" onClick={() => { if (!play && p >= 1) { st.current.p = 0; setP(0); } setPlay((v) => !v); }} aria-label={play ? t.stop : t.play} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/20 hover:border-[#C9A46A]">{play ? "❚❚" : "▶"}</button>
+        <button type="button" onClick={() => { if (!play && p >= 1) { st.current.p = 0; setP(0); } setPlay((v) => !v); }} aria-label={play ? t.stop : t.play} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/20 hover:border-[#C9A46A]"><PlayMark on={play} /></button>
         <input type="range" min={0} max={1000} value={Math.round(p * 1000)} aria-label={t.slider} onChange={(e) => { setPlay(false); setP(Number(e.target.value) / 1000); }} className="h-9 min-w-0 flex-1 accent-[#C6A15B]" />
       </div>
       <p className="px-4 pt-1 pb-3 text-[10px] leading-snug text-white/45">{t.hint} · {t.scale}</p>

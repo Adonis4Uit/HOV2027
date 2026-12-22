@@ -5,6 +5,7 @@ import { useLocale } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { DirectionalLight, Group } from "three";
 import { mountStage, PLANET_MAPS } from "@/lib/stage3d";
+import { PlayMark } from "@/components/ui/PlayMark";
 import { cn } from "@/lib/cn";
 
 const DAY = 86_400_000;
@@ -110,7 +111,7 @@ export function Moon3D({ labels: t, phases, signs, className }: { labels: Labels
           <input type="range" min={-15} max={30} step={0.1} value={shift} aria-label={t.slider} onChange={(e) => { setPlay(false); setShift(Number(e.target.value)); }} className="mt-3 h-9 w-full accent-[#C6A15B]" />
           <div className="mt-2 flex flex-wrap gap-2">
             <button type="button" onClick={() => { setPlay(false); setShift(0); }} className={cn(pill, shift === 0 ? "border-[#C6A15B] text-[#E3C98F]" : "border-white/20 hover:border-[#C6A15B]")}>{t.today}</button>
-            <button type="button" onClick={() => setPlay((p) => !p)} className={cn(pill, "border-white/20 hover:border-[#C6A15B]")}>{play ? `❚❚ ${t.stop}` : `▶ ${t.play}`}</button>
+            <button type="button" onClick={() => setPlay((p) => !p)} className={cn(pill, "border-white/20 hover:border-[#C6A15B]")}><span className="inline-flex items-center gap-2"><PlayMark on={play} className="h-3.5 w-3.5" />{play ? t.stop : t.play}</span></button>
           </div>
           {base !== null && marks.length > 0 && (
             <div className="mt-5 border-t border-white/12 pt-4">

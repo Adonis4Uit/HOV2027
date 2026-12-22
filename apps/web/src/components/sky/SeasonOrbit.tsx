@@ -4,6 +4,7 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SIGNS } from "@hov/astro/zodiac";
+import { PlayMark } from "@/components/ui/PlayMark";
 import { cn } from "@/lib/cn";
 import { mountStage, PLANET_MAPS, studioLight } from "@/lib/stage3d";
 import { burningSun, fitDistance, glyphCoin, goldMaterial, litPlanet, stars } from "@/lib/stage3d-kit";
@@ -60,7 +61,7 @@ export function SeasonOrbit({ start, signs, signsIn, colours }: { start: string;
       // The road of the Earth with a gold bead at each solstice and equinox.
       const road = new THREE.Mesh(new THREE.TorusGeometry(R, 0.013, 8, 200), new THREE.MeshBasicMaterial({ color: 0x86b4ee, transparent: true, opacity: 0.75 })); road.rotation.x = Math.PI / 2; root.add(road);
       for (const q of [0, 90, 180, 270]) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.055, 18, 12), gold); b.position.set(Math.cos(q * D) * R, 0, -Math.sin(q * D) * R); root.add(b); }
-      const earth = litPlanet(THREE, 0.5, PLANET_MAPS + "earth.jpg", { air: 0x5fa0ff, night: 0.2 }); earth.mesh.renderOrder = 7;
+      const earth = litPlanet(THREE, 0.5, PLANET_MAPS + "earth.jpg", { air: 0x5fa0ff, night: 0.34 }); earth.mesh.renderOrder = 7;
       const tilt = new THREE.Group();
       tilt.rotation.x = -23.44 * D; // the north leans towards −z: with the Sun at 90° the Earth stands at +z, so the north looks at the Sun (June)
       const axis = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.5, 10), gold), pole = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), gold); pole.position.y = 0.76;
@@ -73,8 +74,9 @@ export function SeasonOrbit({ start, signs, signsIn, colours }: { start: string;
       return {
         drag: (dx, dy) => { ry += dx * 0.006; rx = Math.max(-0.3, Math.min(0.6, rx + dy * 0.004)); },
         frame: (dt, time) => {
-          const far = fitDistance(camera, 11.6, 8.6, camera.aspect < 1.2 ? 1.12 : 1.1);
-          camera.position.set(0, far * 0.6, far * 0.8); camera.lookAt(0, 0.25, 0.35);
+          // A phone looks more from above, so the ring fills the square; a wide screen looks from the side.
+          const tall = camera.aspect < 1.2, far = fitDistance(camera, 10.9, tall ? 9.4 : 8.6, 1.08), h = tall ? 0.76 : 0.6;
+          camera.position.set(0, far * h, far * Math.sqrt(1 - h * h)); camera.lookAt(0, 0.2, tall ? 0.15 : 0.35);
           sun.tick(time);
           const a = (live.current.lon + 180) * D; // the Earth stands on the other side of the sign of the Sun
           place.position.set(Math.cos(a) * R, 0, -Math.sin(a) * R);
@@ -118,7 +120,7 @@ export function SeasonOrbit({ start, signs, signsIn, colours }: { start: string;
         <p className="mt-1 text-[15px] text-white/85">{t(`season.${season}`)}. {t("light", { h: Math.floor(light), m: Math.floor((light % 1) * 60) })}</p>
         <p className="mt-4 text-[14px]">{fmt.dateTime(date, { day: "numeric", month: "long", year: "numeric" })}</p>
         <div className="flex items-center gap-3">
-          <button type="button" aria-label={play ? t("stop") : t("play")} onClick={() => setPlay((x) => !x)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/25 hover:border-[#C9A46A]">{play ? "❚❚" : "▶"}</button>
+          <button type="button" aria-label={play ? t("stop") : t("play")} onClick={() => setPlay((x) => !x)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/25 hover:border-[#C9A46A]"><PlayMark on={play} /></button>
           <input type="range" min={0} max={365} value={Math.round(day)} onChange={(e) => go(Number(e.target.value))} aria-label={t("slider")} className="h-9 min-w-0 flex-1 accent-[#C6A15B]" />
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">

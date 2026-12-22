@@ -1,9 +1,13 @@
 "use client";
 // Idea 3D n. 1 (approved 21/12): «Venus's solar system» on the Home — the Sun, Mercury, Venus and the Earth where they
-// really are today (mean orbits + the equation of the centre: within a degree or two), drawn in perspective. Drag
-// sideways to turn the view, ▶ lets the days run, «Today» comes back. Tap a planet: its card (sign of today, retrograde
+// really are today (mean orbits + the equation of the centre: within a degree or two). Since 22/12 a true 3D scene with the
+// real maps: drag to turn it, play lets the days run, «Today» comes back. Tap a planet: its card (sign of today, retrograde
 // or direct, link to its page). Still for «reduced motion» (no running time unless asked).
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type * as T from "three";
+import { PlayMark } from "@/components/ui/PlayMark";
+import { mountStage, studioLight } from "@/lib/stage3d";
+import { burningSun, fitDistance, goldMaterial, litPlanet, softDot, stars } from "@/lib/stage3d-kit";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
@@ -25,11 +29,8 @@ const MAPS = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/
 const SURF: Record<Key | "sun", string> = { mercury: "mercury.jpg", venus: "venus_atmosphere.jpg", earth: "earth.jpg", sun: "sun.jpg"
 };
 const J2000 = Date.UTC(2000, 0, 1, 12);
-/** Fixed scattered stars (a small hash, so server and browser draw the same ones). */
-const STARS: [number, number, number][] = Array.from({ length: 70 }, (_, i) => {
-  const h = (n: number) => { const x = Math.sin(n * 12.9898 + i * 78.233) * 43758.5453; return x - Math.floor(x); };
-  return [h(1), h(2), h(3) > 0.85 ? 1.3 : 0.6];
-});
+/** Drawn sizes, not to scale. */
+const SIZE: Record<Key, number> = { mercury: 0.17, venus: 0.34, earth: 0.32 };
 const rad = (d: number) => (d * Math.PI) / 180;
 /** Heliocentric ecliptic longitude (deg) and distance (AU) on a date. */
 export function helio(k: Key, t: number) {
@@ -45,10 +46,11 @@ export function VenusSystem({ today, labels, className }: { today: Today; labels
   const [still, setStill] = useState(false);
   useEffect(() => setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
   const [t, setT] = useState(() => Date.now());
-  const [view, setView] = useState(-90);
   const [run, setRun] = useState(false);
   const [sel, setSel] = useState<Key | "sun" | null>(null);
-  const drag = useRef<{ x: number; v: number; moved: boolean } | null>(null);
+  const host = useRef<HTMLDivElement>(null);
+  const tags = useRef<Partial<Record<Key | "sun", HTMLButtonElement | null>>>({});
+  const [webgl, setWebgl] = useState(true);
   const now0 = useRef(Date.now());
 
   useEffect(() => {
@@ -59,17 +61,54 @@ export function VenusSystem({ today, labels, className }: { today: Today; labels
     return () => cancelAnimationFrame(raf);
   }, [run]);
 
-  // Orbits: radii by the square root of the real distance so Mercury is not lost next to the Sun.
-  const W = 800, H = 440, cx = W / 2, cy = H / 2 + 10, tilt = 0.36;
-  const R = (a: number) => 70 + Math.sqrt(a) * 250;
-  const bodies = useMemo(() => (Object.keys(EL) as Key[]).map((k) => {
-    const h = helio(k, t);
-    const th = rad(h.lon + view);
-    const rx = R(h.r);
-    const x = cx + rx * Math.cos(th), y = cy + rx * tilt * Math.sin(th);
-    const depth = (Math.sin(th) + 1) / 2; // 0 = far side, 1 = near
-    return { k, x, y, depth, size: EL[k].r * (0.75 + depth * 0.5), lon: h.lon };
-  }), [t, view]);
+  const live = useRef({ t, still }); live.current = { t, still };
+  useEffect(() => {
+    const el = host.current;
+    if (!el) return;
+    return mountStage(el, ({ THREE, scene, camera, renderer }) => {
+      const env = studioLight(THREE, renderer), gold = goldMaterial(THREE, env), root = new THREE.Group();
+      scene.add(root, stars(THREE, 620, 40, 0.55), new THREE.AmbientLight(0xffffff, 0.8));
+      const sun = burningSun(THREE, 0.74, 3.5); root.add(sun.group);
+      // Orbits by the square root of the real distance, so that Mercury is not lost next to the Sun; planets are drawn larger.
+      const far = (a: number) => 0.55 + Math.sqrt(a) * 3.5;
+      const dot = softDot(THREE), list = (Object.keys(EL) as Key[]).map((k) => {
+        const me = k === "venus", path = new THREE.Mesh(new THREE.TorusGeometry(far(EL[k].a), me ? 0.022 : 0.011, 8, 220), me ? gold : new THREE.MeshBasicMaterial({ color: 0x9fb4e6, transparent: true, opacity: 0.5 })); path.rotation.x = Math.PI / 2; root.add(path);
+        const p = litPlanet(THREE, SIZE[k], MAPS + SURF[k], { air: k === "earth" ? 0x5fa0ff : k === "venus" ? 0xffd9a0 : undefined, base: k === "earth" ? 0x2a5180 : 0xb09a7a, night: 0.24 }); root.add(p.group);
+        const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: me ? 0xffd9a0 : 0x7fb0ff, transparent: true, opacity: me ? 0.42 : k === "earth" ? 0.26 : 0, depthWrite: false, blending: THREE.AdditiveBlending })); halo.scale.setScalar(SIZE[k] * 5); halo.renderOrder = -1; p.group.add(halo);
+        // Where it has just been: a fading tail along its road.
+        const n = 46, tail = new THREE.Line(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3)).setAttribute("color", new THREE.Float32BufferAttribute(Array.from({ length: n }, (_, q) => { const f = Math.pow(1 - q / n, 1.6); return [f, f * 0.84, f * 0.55]; }).flat(), 3)), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); tail.frustumCulled = false; root.add(tail);
+        return { k, p, tail, n, at: new THREE.Vector3() };
+      });
+      const put = (k: Key, t: number, v: T.Vector3) => { const h = helio(k, t), a = rad(h.lon), r = far(h.r); return v.set(Math.cos(a) * r, 0, -Math.sin(a) * r); };
+      const v = new THREE.Vector3(), up = new THREE.Vector3();
+      let ry = 0.5, rx = 0;
+      return {
+        drag: (dx, dy) => { ry += dx * 0.006; rx = Math.max(-0.35, Math.min(0.6, rx + dy * 0.004)); },
+        frame: (dt, time) => {
+          const tall = camera.aspect < 1.25, d = fitDistance(camera, 9.4, tall ? 7.4 : 5.4, 1.05), h = tall ? 0.62 : 0.4;
+          camera.position.set(0, d * h, d * Math.sqrt(1 - h * h)); camera.lookAt(0, -0.1, 0);
+          sun.tick(live.current.still ? 0 : time);
+          root.rotation.set(rx, ry, 0); root.updateMatrixWorld(true);
+          list.forEach((b) => {
+            put(b.k, live.current.t, b.p.group.position);
+            if (!live.current.still) b.p.mesh.rotation.y += dt * (b.k === "venus" ? 0.12 : 0.32);
+            b.p.sun.setFromMatrixPosition(sun.group.matrixWorld);
+            const pos = b.tail.geometry.attributes.position!; for (let q = 0; q < b.n; q++) { put(b.k, live.current.t - q * 86_400_000 * (EL.earth.n / EL[b.k].n) * 1.9, v); pos.setXYZ(q, v.x, 0, v.z); } pos.needsUpdate = true;
+          });
+          // The names are real buttons laid over the picture: easy to tap, and readable by a screen reader.
+          const w = el.clientWidth, hh = el.clientHeight;
+          for (const k of ["sun", "mercury", "venus", "earth"] as const) {
+            const tag = tags.current[k]; if (!tag) continue;
+            const o = k === "sun" ? sun.group : list.find((b) => b.k === k)!.p.group, r = k === "sun" ? 0.74 : SIZE[k];
+            o.getWorldPosition(v); up.copy(v); up.y -= r; v.project(camera); up.project(camera);
+            tag.style.transform = `translate(${((v.x + 1) / 2) * w}px, ${((1 - v.y) / 2) * hh}px)`;
+            tag.style.setProperty("--drop", `${Math.max(9, Math.abs(((v.y - up.y) / 2) * hh))}px`);
+          }
+        },
+        dispose: () => env.dispose(),
+      };
+    }, { fov: 32, fail: () => setWebgl(false) });
+  }, []);
   const isToday = Math.abs(t - now0.current) < 86_400_000 / 2;
   const day = new Date(t);
 
@@ -91,33 +130,6 @@ export function VenusSystem({ today, labels, className }: { today: Today; labels
     </div>
   );
 
-  const planet = (b: (typeof bodies)[number]) => (
-    <g key={b.k} role="button" tabIndex={0} aria-label={labels.names[b.k]} className="cursor-pointer outline-none" onClick={() => setSel(b.k)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setSel(b.k); }}>
-      <circle cx={b.x} cy={b.y} r={b.size + 14} fill="transparent" />
-      {/* A small sphere: the real map turning slowly inside the disc, then the night side away from the Sun. */}
-      <defs>
-        <pattern id={`vs-map-${b.k}`} patternUnits="userSpaceOnUse" x={b.x - b.size} y={b.y - b.size} width={b.size * 4} height={b.size * 2}>
-          <image href={MAPS + SURF[b.k]} width={b.size * 4} height={b.size * 2} preserveAspectRatio="none" />
-          {!still && <animateTransform attributeName="patternTransform" type="translate" from="0 0" to={`${b.size * 4} 0`} dur={`${b.k === "venus" ? 90 : 40}s`} repeatCount="indefinite" />}
-        </pattern>
-        {(() => {
-          const dx = cx - b.x, dy = cy - b.y, d = Math.hypot(dx, dy) || 1;
-          return (
-            <radialGradient id={`vs-sh-${b.k}`} gradientUnits="userSpaceOnUse" cx={b.x + (dx / d) * b.size * 0.55} cy={b.y + (dy / d) * b.size * 0.55} r={b.size * 1.55}>
-              <stop offset="0" stopColor="#000" stopOpacity="0" /><stop offset="0.5" stopColor="#000" stopOpacity="0.12" /><stop offset="0.78" stopColor="#000" stopOpacity="0.7" /><stop offset="1" stopColor="#000" stopOpacity="0.92" />
-            </radialGradient>
-          );
-        })()}
-      </defs>
-      <circle cx={b.x} cy={b.y} r={b.size} fill={`url(#vs-${b.k})`} />
-      <circle cx={b.x} cy={b.y} r={b.size} fill={`url(#vs-map-${b.k})`} />
-      <circle cx={b.x} cy={b.y} r={b.size} fill={`url(#vs-sh-${b.k})`} />
-      {b.k === "venus" && <circle cx={b.x} cy={b.y} r={b.size + 1.5} fill="none" stroke="#FFE2A8" strokeOpacity="0.35" strokeWidth="1.5" />}
-      {sel === b.k && <circle cx={b.x} cy={b.y} r={b.size + 6} fill="none" stroke="#C6A15B" strokeWidth="1.2" strokeDasharray="3 3" />}
-      <text x={b.x} y={b.y + b.size + 16} textAnchor="middle" fontSize="11" letterSpacing="1.6" className="fill-white/60 uppercase">{labels.names[b.k]}</text>
-    </g>
-  );
-
   return (
     <section className={cn("relative overflow-hidden rounded-[28px] bg-[#07060A] text-[#F3ECE0]", className)} aria-label={labels.title}>
       <div className="relative z-10 flex flex-wrap items-end justify-between gap-4 px-5 pt-6 sm:px-8 sm:pt-8">
@@ -125,47 +137,22 @@ export function VenusSystem({ today, labels, className }: { today: Today; labels
           <p className="text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{labels.title}</p>
           <p className="mt-2 max-w-md font-display text-xl leading-snug text-white/85 sm:text-2xl">{labels.lead}</p>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-[11px] text-white/55">{day.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</span>
-          <button type="button" onClick={() => setRun((r) => !r)} className="h-9 rounded-full border border-white/20 px-4 text-[10px] tracking-[0.2em] uppercase hover:border-[#C6A15B]">{run ? labels.pause : labels.play}</button>
-          <button type="button" disabled={isToday && !run} onClick={() => { setRun(false); setT(now0.current); }} className="h-9 rounded-full border border-white/20 px-4 text-[10px] tracking-[0.2em] uppercase hover:border-[#C6A15B] disabled:opacity-40">{labels.today}</button>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="w-full font-mono text-[13px] text-white/70 sm:w-auto">{day.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</span>
+          <button type="button" onClick={() => setRun((r) => !r)} className="min-h-11 rounded-full border border-white/25 px-4 text-[13px] hover:border-[#C6A15B]"><span className="inline-flex items-center gap-2"><PlayMark on={run} className="h-3 w-3" />{run ? labels.pause : labels.play}</span></button>
+          <button type="button" disabled={isToday && !run} onClick={() => { setRun(false); setT(now0.current); }} className="min-h-11 rounded-full border border-white/25 px-4 text-[13px] hover:border-[#C6A15B] disabled:opacity-40">{labels.today}</button>
         </div>
       </div>
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        className="block w-full touch-pan-y select-none"
-        onPointerDown={(e) => { drag.current = { x: e.clientX, v: view, moved: false }; }}
-        onPointerMove={(e) => { const d = drag.current; if (!d) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 4) d.moved = true; setView(d.v + dx * 0.5); }}
-        onPointerUp={() => { drag.current = null; }}
-        onPointerLeave={() => { drag.current = null; }}
-      >
-        <defs>
-          <radialGradient id="vs-sun" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#FFF6CF" /><stop offset="0.55" stopColor="#F7B733" /><stop offset="1" stopColor="#E0701C" stopOpacity="0" /></radialGradient>
-          {(Object.keys(EL) as Key[]).map((k) => (
-            <radialGradient key={k} id={`vs-${k}`} cx="35%" cy="35%" r="70%"><stop offset="0" stopColor={EL[k].col[0]} /><stop offset="1" stopColor={EL[k].col[1]} /></radialGradient>
-          ))}
-        </defs>
-        {/* Stars */}
-        {STARS.map(([x, y, r], i) => <circle key={i} cx={x * W} cy={y * H} r={r} className="fill-white/30" />)}
-        {(Object.keys(EL) as Key[]).map((k) => {
-          const rx = R(EL[k].a);
-          return <ellipse key={k} cx={cx} cy={cy} rx={rx} ry={rx * tilt} fill="none" stroke={k === "venus" ? "#C6A15B" : "rgba(255,255,255,.18)"} strokeWidth={k === "venus" ? 1.2 : 0.8} strokeDasharray={k === "venus" ? undefined : "2 5"} />;
-        })}
-        {bodies.filter((b) => b.y < cy).sort((a, b) => a.depth - b.depth).map(planet)}
-        <g role="button" tabIndex={0} aria-label={labels.names.sun} className="cursor-pointer outline-none" onClick={() => setSel("sun")} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setSel("sun"); }}>
-          <circle cx={cx} cy={cy} r={58} fill="url(#vs-sun)" />
-          <defs>
-            <pattern id="vs-map-sun" patternUnits="userSpaceOnUse" x={cx - 24} y={cy - 24} width={96} height={48}>
-              <image href={MAPS + SURF.sun} width={96} height={48} preserveAspectRatio="none" />
-              {!still && <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="96 0" dur="120s" repeatCount="indefinite" />}
-            </pattern>
-          </defs>
-          <circle cx={cx} cy={cy} r={24} fill="#FFE6A0" />
-          <circle cx={cx} cy={cy} r={24} fill="url(#vs-map-sun)" opacity="0.85" />
-        </g>
-        {bodies.filter((b) => b.y >= cy).sort((a, b) => a.depth - b.depth).map(planet)}
-      </svg>
-      <p className="pointer-events-none px-5 pb-5 text-[10px] tracking-[0.2em] text-white/40 uppercase sm:px-8">{labels.hint}</p>
+      <div className="relative">
+        {webgl && <div ref={host} className="aspect-square w-full sm:aspect-[2/1]" />}
+        {(["sun", "mercury", "venus", "earth"] as const).map((k) => (
+          <button key={k} type="button" ref={(n) => { tags.current[k] = n; }} onClick={() => setSel(sel === k ? null : k)} aria-pressed={sel === k} className={cn("group", webgl ? "pointer-events-none absolute top-0 left-0 h-0 w-0" : "m-2 min-h-11 rounded-full border border-white/25 px-4")}>
+            {webgl && <span aria-hidden className={cn("pointer-events-auto absolute h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full border transition-colors", sel === k ? "border-[#E6CB91]" : "border-transparent group-focus-visible:border-white")} />}
+            <span className={cn(webgl && "absolute top-[calc(var(--drop,12px)+3px)] left-0 -translate-x-1/2 text-[13px] whitespace-nowrap [text-shadow:0_1px_6px_#000,0_0_2px_#000]", k === "venus" ? "text-[#F1D9A3]" : "text-white/85")}>{labels.names[k]}</span>
+          </button>
+        ))}
+      </div>
+      <p className="pointer-events-none px-5 pb-5 text-[13px] text-white/55 sm:px-8">{labels.hint}</p>
       {card}
     </section>
   );

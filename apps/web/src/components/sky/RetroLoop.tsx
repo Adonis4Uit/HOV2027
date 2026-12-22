@@ -3,6 +3,7 @@
 // path the planet draws among the stars seen from the Earth: the loop. Nothing turns back, it is a matter of overtaking.
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { PlayMark } from "@/components/ui/PlayMark";
 import { cn } from "@/lib/cn";
 
 const D = Math.PI / 180;
@@ -104,7 +105,7 @@ export function RetroLoop() {
         </figure>
       </div>
       <div className="mt-4 flex items-center gap-3">
-        <button type="button" aria-label={play ? t("stop") : t("play")} onClick={() => { if (!play && n >= N) { pos.current = 0; setN(0); } setPlay((v) => !v); }} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/25 hover:border-[#C9A46A]">{play ? "❚❚" : "▶"}</button>
+        <button type="button" aria-label={play ? t("stop") : t("play")} onClick={() => { if (!play && n >= N) { pos.current = 0; setN(0); } setPlay((v) => !v); }} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/25 hover:border-[#C9A46A]"><PlayMark on={play} /></button>
         <input type="range" min={0} max={N} value={i} aria-label={t("slider")} onChange={(e) => { setPlay(false); setN(Number(e.target.value)); }} className="h-9 min-w-0 flex-1 accent-[#C6A15B]" />
       </div>
       <p className={cn("mt-2 min-h-12 text-[15px] leading-relaxed", retro ? "text-[#F0A9C0]" : "text-[#E3C27E]")}>{retro ? (k === "Mars" ? t("backOuter") : t("backInner", { planet: tb(k) })) : t("forward", { planet: tb(k) })}</p>

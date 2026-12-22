@@ -10,6 +10,7 @@ import { cityName } from "@/lib/city-names";
 import { cn } from "@/lib/cn";
 import { CONSTELLATIONS } from "@/lib/constellations";
 import { mountStage } from "@/lib/stage3d";
+import { GLSL_NOISE, nameTag, softDot } from "@/lib/stage3d-kit";
 import { altAz } from "@/lib/venus-star";
 
 const D = Math.PI / 180;
@@ -59,15 +60,10 @@ function Dome({ signs, onClose }: { signs: Record<string, string>; onClose: () =
     const el = host.current;
     if (!el) return;
     return mountStage(el, ({ THREE, scene, camera, reduce }) => {
-      const sky = new THREE.Mesh(new THREE.SphereGeometry(40, 48, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { sun: { value: -20 } }, vertexShader: "varying float h; void main(){ h = normalize(position).y; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: "uniform float sun; varying float h; void main(){ float d = smoothstep(-14., 6., sun); vec3 top = mix(vec3(.012,.012,.05), vec3(.13,.26,.5), d), low = mix(vec3(.07,.05,.14), vec3(.86,.58,.45), d); gl_FragColor = vec4(mix(low, top, pow(clamp(h,0.,1.), .45)), 1.); }" }));
+      const sky = new THREE.Mesh(new THREE.SphereGeometry(40, 48, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { sun: { value: -20 } }, vertexShader: "varying float h; varying vec3 q; void main(){ q = position; h = normalize(position).y; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: `uniform float sun; varying float h; varying vec3 q; ${GLSL_NOISE} void main(){ float d = smoothstep(-14., 6., sun); vec3 top = mix(vec3(.012,.012,.05), vec3(.13,.26,.5), d), low = mix(vec3(.07,.05,.14), vec3(.86,.58,.45), d); vec3 o = mix(low, top, pow(clamp(h,0.,1.), .45)); vec3 u = normalize(q); float band = exp(-pow(dot(u, normalize(vec3(.62,.38,.68)))*3.4, 2.)); float dust = fb(u*5.), fine = fb(u*17.); o += (1.-d)*band*(.05 + .34*smoothstep(.35,.8,dust)*fine)*vec3(.78,.8,1.); o -= (1.-d)*band*.05*smoothstep(.5,.75,fb(u*8.+4.)); gl_FragColor = vec4(max(o, 0.), 1.); }` }));
       scene.add(sky);
-      const label = (text: string, colour: string, size: number) => {
-        const c = document.createElement("canvas"); c.width = 512; c.height = 96; const x = c.getContext("2d")!;
-        x.font = "44px Georgia, serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.lineWidth = 8; x.strokeStyle = "rgba(5,4,14,.8)"; x.strokeText(text, 256, 48); x.fillStyle = colour; x.fillText(text, 256, 48);
-        const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false })); s.scale.set(size * 5.33, size, 1); return s;
-      };
-      const dot = document.createElement("canvas"); dot.width = dot.height = 64; const dx = dot.getContext("2d")!, dg = dx.createRadialGradient(32, 32, 0, 32, 32, 32); dg.addColorStop(0, "#fff"); dg.addColorStop(0.25, "rgba(255,255,255,.85)"); dg.addColorStop(1, "rgba(255,255,255,0)"); dx.fillStyle = dg; dx.fillRect(0, 0, 64, 64);
-      const spark = new THREE.CanvasTexture(dot);
+      const label = (text: string, colour: string, size: number) => nameTag(THREE, text, size, colour);
+      const spark = softDot(THREE);
       // The quiet stars of the background, the same for everybody.
       const far: number[] = []; let q = 11; const rnd = () => ((q = (q * 16807) % 2147483647) / 2147483647);
       for (let i = 0; i < 1100; i++) { const u = rnd() * 2 - 1, a = rnd() * 360 * D, k = Math.sqrt(1 - u * u); far.push(k * Math.cos(a) * 36, u * 36, k * Math.sin(a) * 36); }
@@ -75,8 +71,10 @@ function Dome({ signs, onClose }: { signs: Record<string, string>; onClose: () =
       const live = new THREE.Group(); scene.add(live);
       // The ground: dark roofs all round, and the four directions.
       const roof: number[] = []; for (let i = 0; i < 180; i++) { const h = 0.5 + rnd() * 1.7, a0 = i * 2 * D, a1 = (i + 1) * 2 * D, r = 24; const A = [Math.sin(a0) * r, -14, -Math.cos(a0) * r], B = [Math.sin(a1) * r, -14, -Math.cos(a1) * r]; roof.push(...A, ...B, B[0]!, h, B[2]!, ...A, B[0]!, h, B[2]!, A[0]!, h, A[2]!); }
+      const lamps: number[] = []; for (let i = 0; i < 130; i++) { const a = rnd() * 6.283; lamps.push(Math.sin(a) * 23.6, -2.6 + rnd() * 2.7, -Math.cos(a) * 23.6); }
+      scene.add(new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(lamps, 3)), new THREE.PointsMaterial({ map: spark, color: 0xffc46a, size: 0.42, transparent: true, opacity: 0.85, depthWrite: false })));
       scene.add(new THREE.Mesh(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(roof, 3)), new THREE.MeshBasicMaterial({ color: 0x07050c, side: THREE.DoubleSide })));
-      (["N", "E", "S", "W"] as const).forEach((k, i) => { const s = label(t(`dir.${k}`), "#C9A46A", 1.1); s.position.set(...point(-1.5, i * 90, 20)); scene.add(s); });
+      (["N", "E", "S", "W"] as const).forEach((k, i) => { const s = label(t(`dir.${k}`), "#F1D08C", 1.5); s.position.set(...point(-1.5, i * 90, 20)); scene.add(s); });
       let yaw = 180, pitch = 24, toY: number | null = null, toP = 24;
       look.current = (az, alt) => { toY = az; toP = Math.max(4, Math.min(78, alt)); };
       set.current = (la, lo, seen) => {
@@ -85,14 +83,14 @@ function Dome({ signs, onClose }: { signs: Record<string, string>; onClose: () =
         const lst = gst(Date.now()) + lo, at = (ra: number, dec: number, r: number) => { const p = altAz(la, dec, lst - ra); return point(p.alt, p.az, r); };
         for (const s of SIGNS) {
           const { stars, lines } = CONSTELLATIONS[s], p = stars.map((x) => at(x[0], x[1], 34));
-          live.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(lines.flatMap(([a, b]) => [...p[a]!, ...p[b]!]), 3)), new THREE.LineBasicMaterial({ color: 0xe3c27e, transparent: true, opacity: 0.4 })));
-          stars.forEach((x, i) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: spark, transparent: true, depthWrite: false })); m.position.set(...p[i]!); m.scale.setScalar(Math.max(0.5, 1.9 - x[2] * 0.3)); live.add(m); });
-          const mid = p.reduce((m, v) => [m[0]! + v[0], m[1]! + v[1], m[2]! + v[2]], [0, 0, 0]).map((v) => v / p.length); const l = label(signs[s] ?? s, "#D9C79C", 1.15); l.position.set(mid[0]!, mid[1]! - 1.6, mid[2]!); live.add(l);
+          live.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(lines.flatMap(([a, b]) => [...p[a]!, ...p[b]!]), 3)), new THREE.LineBasicMaterial({ color: 0xe3c27e, transparent: true, opacity: 0.62 })));
+          stars.forEach((x, i) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: spark, transparent: true, depthWrite: false })); m.position.set(...p[i]!); m.scale.setScalar(Math.max(0.7, 2.7 - x[2] * 0.42)); live.add(m); });
+          const mid = p.reduce((m, v) => [m[0]! + v[0], m[1]! + v[1], m[2]! + v[2]], [0, 0, 0]).map((v) => v / p.length); const l = label(signs[s] ?? s, "#F0DDAE", 1.5); l.position.set(mid[0]!, mid[1]! - 1.6, mid[2]!); live.add(l);
         }
         for (const v of seen) {
           const b = BODIES.find((x) => x[0] === v.body)!, m = new THREE.Mesh(new THREE.SphereGeometry(b[2] * 1.5, 24, 16), new THREE.MeshBasicMaterial({ color: b[1] })); m.position.set(...point(v.alt, v.az, 26)); live.add(m);
-          const g = new THREE.Sprite(new THREE.SpriteMaterial({ map: spark, color: b[1], transparent: true, opacity: 0.6, depthWrite: false })); g.position.copy(m.position); g.scale.setScalar(b[2] * 12); live.add(g);
-          const l = label(tb(v.body as "Sun"), "#FFFFFF", 1.2); l.position.set(...point(v.alt + 3.4, v.az, 26)); live.add(l);
+          const g = new THREE.Sprite(new THREE.SpriteMaterial({ map: spark, color: b[1], transparent: true, opacity: 0.6, depthWrite: false })); g.position.copy(m.position); g.scale.setScalar(b[2] * 15); live.add(g);
+          const l = label(tb(v.body as "Sun"), "#FFFFFF", 1.7); l.position.set(...point(v.alt + 3.4, v.az, 26)); live.add(l);
         }
         const sun = seen.find((x) => x.body === "Sun"); (sky.material as unknown as { uniforms: { sun: { value: number } } }).uniforms.sun.value = sun ? sun.alt : -20;
         const day = sun ? Math.max(0, Math.min(1, (sun.alt + 14) / 20)) : 0; (back.material as { opacity: number }).opacity = 0.55 * (1 - day * 0.85);
