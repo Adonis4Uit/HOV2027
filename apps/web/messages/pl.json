@@ -3505,7 +3505,8 @@
   "A11y": {
     "prev": "Poprzednie",
     "next": "Następne",
-    "chapters": "Rozdziały"
+    "chapters": "Rozdziały",
+    "close": "Zamknij"
   },
   "ErrorPage": {
     "kicker": "Małe zaćmienie",
@@ -3639,7 +3640,8 @@
         "matrix": "Matryca Przeznaczenia",
         "numbers": "Numerologia",
         "pro": "Matryca Pro",
-        "angel": "Liczby anielskie"
+        "angel": "Liczby anielskie",
+        "minor": "Arkana mniejsze"
       }
     },
     "scanner": {
@@ -6560,6 +6562,10 @@
         "plan": {
           "t": "Trzydzieści dni",
           "s": "Mały gest stylu dziennie"
+        },
+        "minor": {
+          "t": "Arkana mniejsze",
+          "s": "56 kart codzienności"
         }
       }
     },

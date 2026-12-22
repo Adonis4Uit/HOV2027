@@ -44,3 +44,13 @@ export async function minorCard(suit: Suit, rank: number, l: Lang) {
     shadow: x?.shadow?.[l]?.trim() || b.shadow,
   };
 }
+
+/** The 56 cards with their short texts, for the HOV APP (the card opens in place, also without internet). */
+export type MinorSheet = MinorFace & { style: string; shadow: string; meaning: string };
+export async function minorSheets(l: Lang): Promise<MinorSheet[]> {
+  const [faces, p] = await Promise.all([minorFaces(l), minorPatches()]);
+  return faces.map((f) => {
+    const b = minorBase(f.suit, f.rank, l), x = p[f.slug];
+    return { ...f, meaning: x?.meaning?.[l]?.trim() || b.meaning, style: x?.style?.[l]?.trim() || b.style, shadow: x?.shadow?.[l]?.trim() || b.shadow };
+  });
+}

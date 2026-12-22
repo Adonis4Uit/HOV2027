@@ -3505,7 +3505,8 @@
   "A11y": {
     "prev": "Precedente",
     "next": "Successivo",
-    "chapters": "Capitoli"
+    "chapters": "Capitoli",
+    "close": "Chiudi"
   },
   "ErrorPage": {
     "kicker": "Una piccola eclissi",
@@ -3639,7 +3640,8 @@
         "matrix": "Matrice del Destino",
         "numbers": "Numerologia",
         "pro": "Matrice Pro",
-        "angel": "Numeri angelici"
+        "angel": "Numeri angelici",
+        "minor": "Arcani minori"
       }
     },
     "scanner": {
@@ -6560,6 +6562,10 @@
         "plan": {
           "t": "Trenta giorni",
           "s": "Un piccolo gesto di stile al giorno"
+        },
+        "minor": {
+          "t": "Arcani minori",
+          "s": "Le 56 carte di ogni giorno"
         }
       }
     },

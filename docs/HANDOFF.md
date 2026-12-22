@@ -2778,5 +2778,6 @@ virgo	21.5	Brigitte Bardot	1934-09-28
     guests in localStorage `hov.plan30`); both in app-catalog, app-areas and the offline pack; button in Today › What to wear.
   - **One report a month in Premium**: migration `premium_monthly_report` (`supabase/sql/2026-12-22_premium_monthly_report.sql`): RPC `gen_premium()`, method `premium` in `gen_order`; setting `app_plans.reportsPerMonth`
     (Admin › HOV APP › Prices, 0 = off, default 1). Tested in SQL with a rollback: no Premium → refused, no consent → refused, second in the month → refused, refunded → given back.
+  - **HOV APP, 56 minor arcana**: `components/hovapp/AppMinor.tsx` in Oracle (#minor), `minorSheets()` in `lib/minor-server.ts`, switch `appMinor`; it takes the owner's cards by itself when they arrive.
   - **Dashboard at 390 px**: all 43 pages and the tabs of HOV APP, Oracle and AI opened with real data in a local preview: nothing goes out of the screen. Orders, Users, Pieces are cards on phones;
     switches with a search and closed groups; What's new 24 at a time; overview numbers two by two; report editor fields two by two.

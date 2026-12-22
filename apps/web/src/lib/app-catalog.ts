@@ -16,6 +16,7 @@ export const APP_CATS: { key: AppCat; icon: IconName; img: string }[] = [
 ];
 export const APP_ITEMS: AppItem[] = [
   { key: "tarot", cat: "oracle", href: "/hovapp/oracle#tarot", icon: "tarot", t: "tools.tarot", img: "kind.astral" },
+  { key: "minor", cat: "oracle", href: "/hovapp/oracle#minor", icon: "tarot", t: "more.minor", feature: "appMinor", img: "decor.letters" },
   { key: "matrix", cat: "oracle", href: "/hovapp/oracle#matrix", icon: "matrix", t: "tools.matrix", img: "kind.matrix", star: true },
   { key: "numbers", cat: "oracle", href: "/hovapp/oracle#numbers", icon: "numerology", t: "tools.numbers", img: "kind.numerology" },
   { key: "reports", cat: "oracle", href: "/hovapp/reports", icon: "journal", t: "more.reports", feature: "appReports", img: "kind.complete", star: true },

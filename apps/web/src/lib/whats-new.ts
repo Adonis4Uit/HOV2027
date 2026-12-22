@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "app-minor", date: "2026-12-22", area: "oracle", page: "/hovapp/oracle#minor", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "appMinor" },
+    title: l("HOV APP: 56 arkanów mniejszych", "HOV APP: the 56 minor arcana", "HOV APP: i 56 arcani minori"),
+    what: l("Cztery kolory i ich karty: dotknij, aby przeczytać znaczenie, styl i pułapkę.", "The four suits and their cards: tap one to read its meaning, its style and its trap.", "I quattro semi e le loro carte: tocca per leggere significato, stile e trappola."),
+    where: l("Aplikacja › Wyrocznia.", "App › Oracle.", "App › Oracolo.") },
   { id: "admin-phone", date: "2026-12-22", area: "admin", admin: "/admin/orders",
     title: l("Panel wygodniejszy na telefonie", "The dashboard is easier on the phone", "Il pannello è più comodo sul telefono"),
     what: l("Zamówienia, użytkownicy i ubrania to teraz karty ze stanem i ceną na widoku. Przełączniki mają wyszukiwarkę, a Nowości pokazują się po 24.", "Orders, users and pieces are now cards with state and price in sight. The switches have a search, and What's new shows 24 at a time.", "Ordini, utenti e capi adesso sono schede con stato e prezzo in vista. Gli interruttori hanno la ricerca e le Novità si aprono 24 alla volta."),

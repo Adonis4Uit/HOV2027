@@ -3505,7 +3505,8 @@
   "A11y": {
     "prev": "Previous",
     "next": "Next",
-    "chapters": "Chapters"
+    "chapters": "Chapters",
+    "close": "Close"
   },
   "ErrorPage": {
     "kicker": "A small eclipse",
@@ -3639,7 +3640,8 @@
         "matrix": "Destiny Matrix",
         "numbers": "Numerology",
         "pro": "Matrix Pro",
-        "angel": "Angel numbers"
+        "angel": "Angel numbers",
+        "minor": "Minor arcana"
       }
     },
     "scanner": {
@@ -6560,6 +6562,10 @@
         "plan": {
           "t": "Thirty days",
           "s": "One small style gesture a day"
+        },
+        "minor": {
+          "t": "Minor arcana",
+          "s": "The 56 cards of every day"
         }
       }
     },

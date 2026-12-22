@@ -28,7 +28,7 @@ Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05�
 12c. ✅ (22/12) Sito controllato pagina per pagina e migliorato: testi piccoli più grandi, indice nelle pagine lunghe, doppioni tolti, data di nascita scritta una volta sola, errore della Home corretto.
 13. ✅ Pacchetto pannello (22/12): pagina «Oggi» con da fare, registro delle modifiche con «annulla», salute del sito. Da provare con il tuo account.
 14. ✅ (22/12) Pannello a 390 px con dati veri · carta SOS e «Trenta giorni di Venere» nell'app · un report al mese nel Premium. Da provare: l'ordine di un report con un account Premium vero.
-14b. Resta: arcani minori nella HOV APP · giudicare i tessuti 3D sul telefono · alleggerire profumo e casa 3D se vanno a scatti.
+14b. ✅ Arcani minori nella HOV APP (22/12). Resta: giudicare i tessuti 3D sul telefono · alleggerire profumo e casa 3D se vanno a scatti.
 - Fatte il 22/12 mattina: pagine dell'account (22–25), da provare con il tuo account.
 
 **Da fare tu (te le ricordo sempre)**
