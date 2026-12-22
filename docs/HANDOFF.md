@@ -2630,3 +2630,14 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   unpublished, no code change since 1c5d314, no new novelty for whats-new. Higgsfield balance 203.63. `docs/it/RIPRESA.md`
   rewritten (checks before pushing = local `pnpm build` + local server with Playwright), «ADESSO» in LISTA-LAVORI tidied.
   NEXT for the new account: the owner's phone tests, then account pages 22–25 and pages 26–28.
+
+## Session 39 (2026-12-22 10:53 →) — realignment from session 38
+- 10:53 owner: worked on the other account, pasted its closing message: «Riallinati su tutto». Repo pulled 7a1b90e → 4d30c9f
+  (28 commits), sessions 37–38, LISTA-LAVORI, IDEE and RIPRESA read. Checked: site code online = 1c5d314 (the only later commit,
+  4d30c9f, is documents; its build was running at 10:55), last reports #12–#15 all «ready», no report errors since 21/12 14:19,
+  Higgsfield 203.63 credits.
+- Note for this account: no node_modules and no package installs in its shell, so no local `pnpm build` / preview here. Type
+  check on the hosting as in session 37 (branch `tsc`, `~/tsccheck`, last log tsc96); the real build is the one on Hostinger.
+- Found: the exact wording of the «mega upgrade» points 22–25 (account) and 26–28 (all pages) is in no document, only the
+  numbers. Before starting: ask the owner for that list or agree a new one with him.
+- NEXT: his phone tests (LISTA-LAVORI 1–7), fix what does not work, then account pages and pages 26–28.
