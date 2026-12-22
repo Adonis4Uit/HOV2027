@@ -30,7 +30,7 @@ type Glow = { bg?: string; /** One or more CSS gradients behind the text. */ lig
  */
 export function InnerHead({ width = "full", glow, aside, asideWidth = "auto", className, extra, ...head }: { width?: keyof typeof WIDTH; glow?: Glow; aside?: React.ReactNode; asideWidth?: string; className?: string; /** Decoration of the dark band. */ extra?: React.ReactNode } & Omit<Parameters<typeof PageTitle>[0], "tone" | "className">) {
   const box = (
-    <div className={cn("hov-x mx-auto", WIDTH[width], glow ? "relative pt-6 pb-12 md:pt-8 md:pb-16" : "pt-6 pb-10 md:pt-8", aside && "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_var(--hov-aside)]", className)} style={aside ? ({ "--hov-aside": asideWidth } as React.CSSProperties) : undefined}>
+    <div className={cn("hov-x mx-auto", WIDTH[width], glow ? "relative pt-6 pb-12 md:pt-8 md:pb-16" : "pt-6 pb-10 md:pt-8", !!aside && "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_var(--hov-aside)]", className)} style={aside ? ({ "--hov-aside": asideWidth } as React.CSSProperties) : undefined}>
       <PageTitle {...head} tone={glow ? "dark" : "light"} />
       {aside}
     </div>

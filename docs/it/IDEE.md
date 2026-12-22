@@ -4,7 +4,7 @@
 > **fatte** restano qui per memoria. Aggiornato alla fine di ogni sessione.
 
 ## Ordine dei lavori approvato da Adonis (22/12 ore 12:15)
-1. Punti 26, 27, 28 (aspetto uguale per tutte le pagine).
+1. ✅ Punti 26, 27, 28 (aspetto uguale per tutte le pagine), fatti il 22/12.
 2. Quello che non va nelle sue prove sul telefono.
 3. Pagine delle altre 56 carte dei tarocchi (oggi ci sono i 22 arcani maggiori).
 4. Pacchetto «cielo»: compatibilità vera tra due temi (sinastria), compatibilità di gruppo, linea del tempo dei transiti, ritorno lunare,

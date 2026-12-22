@@ -7,6 +7,9 @@ import { getSettings } from "@/lib/settings";
 import { getSiteImages } from "@/lib/site-media";
 import { openTiles, tilePictures } from "./tiles";
 
+/** Pages whose text sits in the middle width: the tiles keep the same edges. */
+const MID: NextPage[] = ["compare", "auctions", "care", "looks", "birthday", "documents", "podcast", "news", "quiz", "calculators"];
+
 /**
  * «Go on from here»: three or four linked pages at the bottom of every inner page, so nobody meets a dead end.
  * Which pages, how many and the look are in Admin › Sections › «Inner pages»; switched-off pages are skipped.
@@ -28,7 +31,7 @@ export async function NextPages({ page, here, tight, className }: { page: NextPa
   const pics = tilePictures(im);
   const simple = cfg.look === "simple";
   return (
-    <nav data-noprint aria-labelledby="next-pages" className={cn("hov-x mx-auto max-w-[1440px] pb-8", tight ? "pt-2" : "pt-14 md:pt-20", className)}>
+    <nav data-noprint aria-labelledby="next-pages" className={cn("hov-x mx-auto pb-8", MID.includes(page) ? "max-w-[1200px]" : "max-w-[1440px]", tight ? "pt-2" : "pt-14 md:pt-20", className)}>
       <div className="flex items-center gap-4">
         <h2 id="next-pages" className="font-display text-2xl leading-tight md:text-3xl">{t("next")}</h2>
         <span aria-hidden className="h-px flex-1 bg-hairline" />

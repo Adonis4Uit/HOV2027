@@ -6,7 +6,7 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { notFound } from "next/navigation";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
-import { publicNews } from "@/lib/client-news";
+import { clientText, publicNews } from "@/lib/client-news";
 import { getSettings } from "@/lib/settings";
 import { AREAS, type NewsArea } from "@/lib/whats-new";
 
@@ -46,7 +46,7 @@ export default async function WhatsNewPage({ params }: { params: Promise<{ local
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-hairline text-gold transition-colors group-hover:border-gold"><Icon name={ICON[n.area]} className="h-5 w-5" /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-display text-2xl leading-tight">{n.title[L]}</span>
-                      <span className="mt-2 block max-w-2xl text-[15px] leading-relaxed text-muted">{n.what[L]}</span>
+                      <span className="mt-2 block max-w-2xl text-[15px] leading-relaxed text-muted">{clientText(n.what[L])}</span>
                       <span className="mt-3 block text-sm"><span className="text-muted">{AREAS[n.area][L]} · </span><span className="underline decoration-gold underline-offset-4">{t("open")}</span></span>
                     </span>
                   </Link>

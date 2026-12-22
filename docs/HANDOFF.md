@@ -2672,3 +2672,16 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   already set: check it and tell him.
 - 26–28 in progress: `lib/page-look.ts` (setting `page_look`), `components/ui/{Trail,InnerHead,NextPages,EmptyBox}.tsx`, `components/ui/tiles.ts`
   (pictures and switches of all tiles, shared with HubTiles), CSS `hov-x` / `hov-bleed` / `hov-h1`, messages Hub.next + Hub.t.*.
+- 26–28 written (12:5x), commit follows. What it is:
+  - Setting `page_look` (`lib/page-look.ts`): phone margin 16/20/24, title size, «Go on from here» on/off, pictures/text, 3 or 4, links per page.
+    Editor `components/admin/PageLookEditor.tsx` in Admin › Sections (default button, per-page default). CSS variables `--hov-x`, `--hov-h1` written
+    in `(site)/layout.tsx`; the HOV APP keeps 20 px (`AppShell`).
+  - RULES for new pages: container = `hov-x mx-auto max-w-[1440px]` (or 1200 middle, 820 reading); strips to the edges = `hov-bleed hov-x`; title =
+    `InnerHead` (whole opening, light or dark with `glow`) or `PageTitle` inside an own layout, `up={["astrology", …]}`; covers = `PageHero` or
+    `hov-h1-cover` + `HeroBackSlot`; bottom = `<NextPages page="…" />` (add the page to NEXT_DEFAULT) or `HubTiles`; empty list = `EmptyBox`.
+  - `components/ui/tiles.ts`: `tilePictures`, `openTiles` (which pages are really on: no tile leads to a 404); HubTiles uses them too. The tile
+    «Ask the house» in HubTiles was wrong (it opened the legal page on the use of AI): removed.
+  - Public page /whats-new: sentences about the dashboard are now left out for clients (`clientText`).
+  - NanoGPT checked: the key works (order written by google/gemma-4-31b-it on 21/12 14:20).
+  - Preview: `/home/claude/prev/entry2.tsx` + `shot2.cjs` (15 pages at 390 and 1280 px, no sideways scroll). Calendar, planet, horoscope and tarot
+    card pages cannot be drawn there (ephemeris package missing): look at them live.

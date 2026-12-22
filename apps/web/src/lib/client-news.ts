@@ -26,3 +26,10 @@ export function publicNews(s: SiteSettings): NewsItem[] {
   };
   return NEWS.filter((n) => forClients(n) && !off.has(n.id) && live(n)).slice(0, s.clientNews.count);
 }
+
+/** The text for clients: sentences about the dashboard («change it in the dashboard…») are for the staff only. */
+const STAFF = /\b(pannell|dashboard|panel(u|em)?\b|admin|predefinit|back to default|domyśln)/i;
+export function clientText(text: string): string {
+  const kept = text.split(/(?<=[.!?])\s+/).filter((x) => !STAFF.test(x));
+  return kept.length ? kept.join(" ") : text;
+}

@@ -17,7 +17,7 @@ Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05�
 7. App native Windows e Linux; video `n_home` della pagina Venere.
 
 **Prossimi lavori, nell'ordine approvato il 22/12 alle 12:15** (dettagli in `IDEE.md`)
-8. Punti 26–28: testata unica, margini unici, «Continua da qui» (IN CORSO).
+8. ✅ Punti 26–28 (22/12): testata unica, margini unici, «Continua da qui», riquadro unico per le liste vuote; Admin › Sezioni › Pagine interne. Da guardare sul telefono.
 9. Quello che non va nelle prove qui sopra.
 10. 56 carte dei tarocchi (arcani minori): una pagina per carta.
 11. Pacchetto «cielo»: sinastria vera, gruppo, linea dei transiti, ritorno lunare, Luna progressa, anno dell'amore.
@@ -29,7 +29,7 @@ Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05�
 **Da fare tu (te le ricordo sempre)**
 15. Aspettano la partita IVA: NIP / REGON in Impostazioni, conto Stripe (carta), Furgonetka (etichette).
 16. File manager › privato › «Copia il vault sul server» (password del vault: 7 immagini sono solo su Supabase).
-17. NanoGPT: Adonis dice che la chiave è già messa (22/12): da controllare.
+17. ✅ NanoGPT: controllata il 22/12, la chiave funziona (ha scritto un report il 21/12 alle 14:20).
 18. Rendere privato il repository HOV2027.
 19. Gemini: scegliere il tipo in Costi (gratuito / credito API).
 20. Higgsfield: nuovo abbonamento quando i crediti stanno per finire (203 il 22/12).
