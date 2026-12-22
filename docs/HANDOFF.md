@@ -2642,3 +2642,16 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   numbers. Before starting: ask the owner for that list or agree a new one with him.
 - NEXT: his phone tests (LISTA-LAVORI 1–7), fix what does not work, then account pages and pages 26–28.
 - 10:59 owner: «Vai continuiamo» → start with the account pages; send him the proposal for points 22–28.
+- 11:3x done, account pages (first part of 22–25, chosen by review because the old wording is lost):
+  - `components/account/AccountHeader.tsx`: one heading for all account pages (greeting only on the overview; elsewhere slim back
+    line + title + lead). The pages' own headings were removed. Titles and leads come from `account/layout.tsx` (`heads`).
+  - `lib/account-page.ts`: `ACCOUNT_TABS` in groups (sky, texts, shop, people, me), `accountTab(path)`, overview blocks
+    (`ACCOUNT_BLOCK_KEYS`, setting `account_page`, `settings.accountBlocks`). `AccountNav`: group names on desktop, button «All
+    sections» on phones. Entries of switched-off sections (wishlist, Salon, messages) are hidden (before: a 404).
+  - Overview: «To do now» (orders/readings/reports to pay, reports ready in the last 3 days or being written, shipped orders,
+    unread messages, missing birth time), latest reports beside latest orders, shortcuts, invitation at the bottom; without a birth
+    date «Your sky» comes first. Editor `components/admin/AccountBlocksEditor.tsx` in Admin › Sections (default button).
+  - BUG fixed: orders, readings and documents in the account had no user filter; RLS lets the staff read all rows, so an admin
+    saw every client's orders there (clients always saw only their own). Now `.eq("user_id", …)`. «14 dni · 14 days» translated.
+  - Preview without a build: `/home/claude/prev` (esbuild + tailwindcss from /opt/npm-tools + mocked data, Playwright at 390 and
+    1280 px): real components, real CSS, fake fonts and data. Type check: ~/tsccheck needs `packages/astro` built first (tsc98).

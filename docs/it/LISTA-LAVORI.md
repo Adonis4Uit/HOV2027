@@ -17,7 +17,7 @@ Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05�
 7. App native Windows e Linux; video `n_home` della pagina Venere.
 
 **Prossimi lavori (senza aspettare)**
-8. Mega upgrade: pagine dell'account (22–25) e aspetto uguale per tutte le pagine (26–28).
+8. Mega upgrade: pagine dell'account (22–25) **fatte il 22/12 mattina** (panoramica con «Da fare adesso», menu a gruppi, intestazione unica, blocchi ordinabili in Admin › Sezioni); da provare con il tuo account. Resta l'aspetto uguale per tutte le pagine (26–28): proposta da approvare. Il testo originale dei punti 22–28 non è in nessun documento.
 9. Pagine dell'admin a 390 px con dati veri (con liste vuote sono a posto).
 
 **Da fare tu: servono le tue credenziali o un tuo clic**

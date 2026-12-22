@@ -29,7 +29,7 @@ export default async function MyReports({ params }: { params: Promise<{ locale: 
         const p = g.products[r.product];
         return (
           <li key={r.id}>
-            <Link href={`/account/reports/${r.id}`} className="flex flex-wrap items-center justify-between gap-4 border border-hairline p-5 transition-colors hover:border-gold">
+            <Link href={`/account/reports/${r.id}`} className="group flex items-center justify-between gap-4 border border-hairline p-4 transition-colors hover:border-gold sm:p-5">
               <div className="flex min-w-0 items-center gap-4">
                 {p?.icon ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -37,10 +37,11 @@ export default async function MyReports({ params }: { params: Promise<{ locale: 
                 ) : <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-gold text-gold"><Icon name="journal" className="h-6 w-6" /></span>}
                 <div className="min-w-0">
                   <p className="text-[10px] tracking-[0.24em] text-muted uppercase">#{r.number} · {fmt.dateTime(new Date(r.created_at), { dateStyle: "medium" })}</p>
-                  <p className="mt-1 truncate font-display text-xl">{r.title || gl(p?.title, locale) || r.product}</p>
+                  <p className="mt-1 font-display text-xl leading-tight text-balance">{r.title || gl(p?.title, locale) || r.product}</p>
+                  <p className={`mt-1.5 text-xs ${r.status === "ready" ? "text-gold" : "text-muted"}`}>{t(`st.${r.status}` as "st.ready")}</p>
                 </div>
               </div>
-              <span className="rounded-full border border-hairline px-3 py-1 text-[10px] tracking-[0.16em] uppercase">{t(`st.${r.status}` as "st.ready")}</span>
+              <span aria-hidden className="shrink-0 text-muted group-hover:text-gold">→</span>
             </Link>
           </li>
         );

@@ -141,10 +141,10 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
               <li key={o.id}><Link href={`/account/orders#o-${o.number}`} className="flex items-center justify-between gap-4 py-3 hover:text-gold">
                 <div>
                   <p className="font-mono text-sm">#{o.number}</p>
-                  <p className="text-xs text-muted">{fmt.dateTime(new Date(o.created_at), { dateStyle: "medium" })}</p>
+                  <p className="text-xs whitespace-nowrap text-muted">{fmt.dateTime(new Date(o.created_at), { dateStyle: "medium" })}</p>
                 </div>
                 <StatusBadge status={o.status} label={t(`status.${o.status}`)} />
-                <p className="font-mono text-sm">{money(o.total, o.currency)}</p>
+                <p className="shrink-0 font-mono text-sm">{money(o.total, o.currency)}</p>
               </Link></li>
             ))}
           </ul>
@@ -156,11 +156,11 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
     astro: (
       <Panel title={t("overview.astro")} className="xl:col-span-2" action={<span className="flex items-center gap-4">{profilePdf && <MarkdownPdfButton label="PDF" title={profile?.full_name || t("overview.astro")} kicker={`House of Venus · ${t("overview.astro")}`} subtitle={fmt.dateTime(new Date(`${birth}T12:00:00Z`), { dateStyle: "long" })} body={profilePdf} lang={locale} file="house-of-venus-profile" />}<Link href="/account/profile" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{birth ? t("edit") : t("overview.setUp")}</Link></span>}>
         {birth && venus ? (
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-[180px_1fr_160px] md:items-center">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-[180px_1fr_160px] md:items-center md:gap-8">
             <div className="relative aspect-[3/4] overflow-hidden bg-[#0C0B0D]">
               <Image src={portraits[venus]!} alt="" fill sizes="180px" className="object-cover" placeholder={ph(portraits[venus]!)} />
             </div>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-5">
+            <dl className="order-last col-span-2 grid grid-cols-2 gap-x-6 gap-y-5 md:order-none md:col-span-1">
               {(["sun", "moon", "venus", "ascendant"] as const).map((k) => {
                 const s = profile?.[`${k}_sign`] as Sign | null;
                 return (
@@ -270,7 +270,7 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
       {staff && (
         <Link href="/admin" className="group flex flex-col gap-4 bg-ink p-6 text-bg transition-colors hover:bg-plum md:flex-row md:items-center md:justify-between md:p-8 xl:col-span-2">
           <span className="flex items-center gap-4">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#C6A15B] text-[#C6A15B]"><Icon name="shield" className="h-5 w-5" /></span>
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#C6A15B] text-[#C6A15B]"><Icon name="shield" className="h-5 w-5" /></span>
             <span>
               <span className="block font-display text-2xl">{t("overview.adminTitle")}</span>
               <span className="mt-1 block text-sm text-bg/65">{t("overview.adminText")}</span>
@@ -285,7 +285,8 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
           <Icon name="arrow" className="h-5 w-5 shrink-0 text-[#E3C98F] transition-transform group-hover:translate-x-1" />
         </Link>
       )}
-      {set.accountBlocks.filter((b) => b.visible).map((b) => <Fragment key={b.key}>{blocks[b.key]}</Fragment>)}
+      {/* A new member first meets «Your sky», where the birth date goes. */}
+      {[...set.accountBlocks].filter((b) => b.visible).sort((a, b) => (birth ? 0 : Number(b.key === "astro") - Number(a.key === "astro"))).map((b) => <Fragment key={b.key}>{blocks[b.key]}</Fragment>)}
     </div>
   );
 }
