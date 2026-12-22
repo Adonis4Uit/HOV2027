@@ -6548,6 +6548,10 @@
         "reports": {
           "t": "HOV reports",
           "s": "Matrix, numbers, year, love: reports written for you."
+        },
+        "sky": {
+          "t": "The live sky",
+          "s": "Clock, planetarium and your planets"
         }
       }
     },
@@ -10095,5 +10099,23 @@
       "Jupiter": "It adds breadth: generous cuts, big plans.",
       "Saturn": "It chooses what lasts for years."
     }
+  },
+  "AppSky": {
+    "kicker": "Live",
+    "title": "The sky",
+    "lead": "The clock, the planetarium, your planets and the stars in one room.",
+    "tab": {
+      "clock": "Now",
+      "venus": "Venus",
+      "mine": "My sky",
+      "stars": "Constellation",
+      "seasons": "Seasons",
+      "retro": "Retrogrades",
+      "game": "Game"
+    },
+    "elements": "The elements of your chart",
+    "noBirth": "Add your birth date in «Me» and you will see your elements and your planets in the rooms.",
+    "overTime": "My sky over time",
+    "together": "Two charts compared"
   }
 }

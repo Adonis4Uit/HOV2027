@@ -17,6 +17,7 @@ import { Aura } from "@/components/ui/Aura";
 import { useFeature } from "@/components/ui/SiteUi";
 import { PALETTES } from "@/lib/style";
 import { useMyChart } from "./useMyChart";
+import { AppTodo } from "./AppTodo";
 import { PassportsBlock } from "./PassportsBlock";
 import { InviteCard } from "./Promo";
 import { DeepShelf } from "./DeepReading";
@@ -78,6 +79,7 @@ export function MeView({ plans, readings, pay, moonSign: made, at }: { plans: Wa
         </div>
       </section>
 
+      <AppTodo />
       <Badges />
       <WidgetLink />
       <PassportsBlock moonSign={moonSign} />

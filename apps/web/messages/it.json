@@ -6548,6 +6548,10 @@
         "reports": {
           "t": "Report di HOV",
           "s": "Matrice, numeri, anno, amore: report scritti per te."
+        },
+        "sky": {
+          "t": "Il cielo dal vivo",
+          "s": "Orologio, planetario e i tuoi pianeti"
         }
       }
     },
@@ -10095,5 +10099,23 @@
       "Jupiter": "Aggiunge ampiezza: tagli larghi, grandi progetti.",
       "Saturn": "Sceglie quello che dura negli anni."
     }
+  },
+  "AppSky": {
+    "kicker": "Dal vivo",
+    "title": "Il cielo",
+    "lead": "L'orologio, il planetario, i tuoi pianeti e le stelle in una stanza sola.",
+    "tab": {
+      "clock": "Adesso",
+      "venus": "Venere",
+      "mine": "Il mio cielo",
+      "stars": "Costellazione",
+      "seasons": "Stagioni",
+      "retro": "Retrogradi",
+      "game": "Gioco"
+    },
+    "elements": "Gli elementi del tuo tema",
+    "noBirth": "Aggiungi la data di nascita in «Io» e vedrai i tuoi elementi e i tuoi pianeti nelle stanze.",
+    "overTime": "Il mio cielo nel tempo",
+    "together": "Affinità tra due temi"
   }
 }

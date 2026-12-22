@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type * as T from "three";
 import { ATLAS_CITIES } from "@/lib/atlas-cities";
+import { cityName } from "@/lib/city-names";
 import { cn } from "@/lib/cn";
 
 const EARTH = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/planets/earth.jpg";
@@ -112,7 +113,7 @@ export function VenusAtlas({ locale, labels: t, place, className }: { locale: st
     return () => { stop = true; io0.disconnect(); clean(); };
   }, [place]);
 
-  const cities = useMemo<City[]>(() => (sub ? ATLAS_CITIES.map(([name, country, lat, lon]) => ({ name, country, lat, lon, ...height(lat, lon, sub) })) : []), [sub]);
+  const cities = useMemo<City[]>(() => (sub ? ATLAS_CITIES.map(([name, country, lat, lon]) => ({ name: cityName(name, locale), country, lat, lon, ...height(lat, lon, sub) })) : []), [sub, locale]);
   const near = (up: boolean) => cities.filter((c) => c.up === up && Math.abs(c.alt) < 5).sort((a, b) => Math.abs(a.alt) - Math.abs(b.alt)).slice(0, 6);
   const top = [...cities].sort((a, b) => b.alt - a.alt)[0];
   const region = useMemo(() => { try { return new Intl.DisplayNames([locale], { type: "region" }); } catch { return null; } }, [locale]);

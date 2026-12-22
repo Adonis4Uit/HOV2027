@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { ATLAS_CITIES } from "@/lib/atlas-cities";
+import { cityName } from "@/lib/city-names";
 import { cn } from "@/lib/cn";
 import { CONSTELLATIONS } from "@/lib/constellations";
 import { mountStage } from "@/lib/stage3d";
@@ -129,7 +130,7 @@ function Dome({ signs, onClose }: { signs: Record<string, string>; onClose: () =
     if (talk) { sy.cancel(); setTalk(false); return; }
     setTalk(true); sy.cancel();
     const say = (text: string, go?: Seen) => { const u = new SpeechSynthesisUtterance(text); u.lang = locale === "pl" ? "pl-PL" : locale === "it" ? "it-IT" : "en-GB"; u.rate = 0.92; if (go) u.onstart = () => look.current?.(go.az, go.alt); return u; };
-    const lines = [say(t(night ? "introNight" : "introDay", { town: name })), ...up.filter((x) => x.body !== "Sun" || !night).map((x) => say(t("line", { body: tb(x.body as "Sun"), dir: wind(x.az), sign: tin(x.sign), tip: t(`tip.${x.body}`) }), x)), ...(up.length ? [] : [say(t("none"))])];
+    const lines = [say(t(night ? "introNight" : "introDay", { town: cityName(name, locale) })), ...up.filter((x) => x.body !== "Sun" || !night).map((x) => say(t("line", { body: tb(x.body as "Sun"), dir: wind(x.az), sign: tin(x.sign), tip: t(`tip.${x.body}`) }), x)), ...(up.length ? [] : [say(t("none"))])];
     lines[lines.length - 1]!.onend = () => setTalk(false);
     lines.forEach((u) => sy.speak(u));
   };
@@ -148,7 +149,7 @@ function Dome({ signs, onClose }: { signs: Record<string, string>; onClose: () =
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {voice && <button type="button" onClick={tell} aria-pressed={talk} className={cn("min-h-12 rounded-full px-6 text-[14px]", talk ? "border border-[#E3C27E]" : "bg-[#C9A46A] text-[#120C10]")}>{talk ? t("quiet") : t("tell")}</button>}
-          <select aria-label={t("town")} value={city} onChange={(e) => setCity(Number(e.target.value))} className="min-h-12 min-w-0 flex-1 rounded-full border border-white/30 bg-[#14111D] px-4 text-[14px] sm:max-w-xs">{ATLAS_CITIES.map(([n, c], i) => <option key={`${n}${c}`} value={i}>{n}, {c}</option>)}</select>
+          <select aria-label={t("town")} value={city} onChange={(e) => setCity(Number(e.target.value))} className="min-h-12 min-w-0 flex-1 rounded-full border border-white/30 bg-[#14111D] px-4 text-[14px] sm:max-w-xs">{ATLAS_CITIES.map(([n, c], i) => <option key={`${n}${c}`} value={i}>{cityName(n, locale)}, {c}</option>)}</select>
         </div>
         <p className="mt-2 text-[12px] text-white/55">{t("hint")}</p>
       </div>

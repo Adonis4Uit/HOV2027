@@ -31,6 +31,7 @@ export const APP_ITEMS: AppItem[] = [
   { key: "studio", cat: "style", href: "/hovapp/studio", icon: "upload", t: "more.studio", feature: "storyCards", img: "lab.certificate" },
   { key: "venus", cat: "sky", href: "/hovapp/venus", icon: "venus", t: "hub.venus", img: "planet.venus-pendant" },
   { key: "compat", cat: "sky", href: "/hovapp/venus#compat", icon: "heart", t: "tools.compat", img: "lab.datenight" },
+  { key: "sky3d", cat: "sky", href: "/hovapp/sky", icon: "moon", t: "more.sky", feature: "appSky", img: "decor.orrery", star: true },
   { key: "rituals", cat: "sky", href: "/hovapp/rituals", icon: "moon", t: "more.rituals", feature: "rituals", img: "moon.0", star: true },
   { key: "audio", cat: "sky", href: "/hovapp/audio", icon: "star", t: "more.audio", feature: "weeklyAudio", img: "decor.night-window" },
   { key: "looks", cat: "house", href: "/looks", icon: "users", t: "more.looks", feature: "lookOfWeek", site: true, img: "lab.club" },

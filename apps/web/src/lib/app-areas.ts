@@ -27,6 +27,7 @@ export const AREA_DEFS = [
   { key: "audio", path: "/hovapp/audio", label: { pl: "Audio tygodnia", en: "Weekly audio", it: "Audio della settimana" } },
   { key: "twin", path: "/hovapp/twin", label: { pl: "Bliźniaczki Wenus", en: "Venus twins", it: "Gemelle di Venere" } },
   { key: "solar", path: "/hovapp/solar", label: { pl: "Powrót Słońca", en: "Solar return", it: "Ritorno solare" } },
+  { key: "sky", path: "/hovapp/sky", label: { pl: "Niebo na żywo", en: "The live sky", it: "Il cielo dal vivo" } },
 ] as const;
 export type AreaKey = (typeof AREA_DEFS)[number]["key"];
 

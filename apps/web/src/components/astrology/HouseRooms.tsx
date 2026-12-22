@@ -14,7 +14,7 @@ const CW = 1.3, CH = 1.08, DEEP = 1.15;
 /** Room 1 is at the bottom left; the numbers climb the house floor by floor. */
 const spot = (i: number) => [((i % 4) - 1.5) * CW, (Math.floor(i / 4) - 1) * CH] as const;
 
-export function HouseRooms({ rooms, labels: t, q = "", start = 1, className }: { rooms: Room[]; labels: Labels; q?: string; start?: number; className?: string }) {
+export function HouseRooms({ rooms, labels: t, q = "", start = 1, link = true, className }: { rooms: Room[]; labels: Labels; q?: string; start?: number; /** The card links to the page of the house (site only). */ link?: boolean; className?: string }) {
   const host = useRef<HTMLDivElement>(null);
   const hasMine = rooms.some((r) => r.mine.length);
   const [set, setSet] = useState<"mine" | "now">(hasMine ? "mine" : "now");
@@ -114,7 +114,7 @@ export function HouseRooms({ rooms, labels: t, q = "", start = 1, className }: {
           <p className="font-display text-2xl leading-tight text-[#F1D9A3]">{r.n}. {r.name}</p>
           <p className="mt-1 text-[14px] text-white/80">{r.tag} · {r.sign}</p>
           <ul className="mt-3 flex flex-wrap gap-2 text-[14px]">{list.length ? list.map((p) => <li key={p.name} className="flex items-center gap-2 rounded-full border border-white/20 px-3 py-1.5"><i className="h-2.5 w-2.5 rounded-full" style={{ background: p.colour }} />{p.glyph}{"\uFE0E"} {p.name}</li>) : <li className="text-white/60">{t.empty}</li>}</ul>
-          <Link href={`/astrology/houses/${r.n}${q}`} className="mt-4 inline-flex min-h-11 items-center rounded-full border border-white/25 px-5 text-[14px] hover:border-[#C9A46A]">{t.open} →</Link>
+          {link && <Link href={`/astrology/houses/${r.n}${q}`} className="mt-4 inline-flex min-h-11 items-center rounded-full border border-white/25 px-5 text-[14px] hover:border-[#C9A46A]">{t.open} →</Link>}
         </div>
         <p className="mt-2 text-[12px] text-white/50">{t.hint}</p>
       </div>

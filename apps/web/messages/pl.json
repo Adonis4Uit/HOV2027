@@ -6548,6 +6548,10 @@
         "reports": {
           "t": "Raporty HOV",
           "s": "Matryca, liczby, rok, miłość: raporty pisane dla ciebie."
+        },
+        "sky": {
+          "t": "Niebo na żywo",
+          "s": "Zegar, planetarium i Twoje planety"
         }
       }
     },
@@ -10095,5 +10099,23 @@
       "Jupiter": "Dodaje rozmachu: szerokie kroje, wielkie plany.",
       "Saturn": "Wybiera to, co przetrwa lata."
     }
+  },
+  "AppSky": {
+    "kicker": "Na żywo",
+    "title": "Niebo",
+    "lead": "Zegar, planetarium, Twoje planety i gwiazdy w jednym pokoju.",
+    "tab": {
+      "clock": "Teraz",
+      "venus": "Wenus",
+      "mine": "Moje niebo",
+      "stars": "Gwiazdozbiór",
+      "seasons": "Pory roku",
+      "retro": "Retrogradacje",
+      "game": "Gra"
+    },
+    "elements": "Żywioły Twojego kosmogramu",
+    "noBirth": "Dodaj datę urodzenia w «Ja», a zobaczysz swoje żywioły i swoje planety w pokojach.",
+    "overTime": "Moje niebo w czasie",
+    "together": "Dwa kosmogramy obok siebie"
   }
 }

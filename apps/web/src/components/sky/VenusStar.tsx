@@ -1,9 +1,10 @@
 "use client";
 // 3D idea 25 (approved 22/12): Venus as evening or morning star. The horizon of the visitor's town at dusk or at dawn, with
 // Venus where she really stands that day; the slider walks through the next twelve months.
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useMemo, useState } from "react";
 import { ATLAS_CITIES } from "@/lib/atlas-cities";
+import { cityName } from "@/lib/city-names";
 import { sunTimes } from "@/lib/planetary-hours";
 import { dayAt, STEP, venusStar, type VenusStarDay } from "@/lib/venus-star";
 
@@ -13,6 +14,7 @@ const ROOFS = "M0 440V372h34v-20h26v14h30v-34l18-16 18 16v26h40v-10h22v-30h10v-1
 export function VenusStar({ year, from }: { year: VenusStarDay[]; from: string }) {
   const t = useTranslations("VenusStar");
   const fmt = useFormatter();
+  const locale = useLocale();
   const id = useId();
   const [city, setCity] = useState(0);
   const [mine, setMine] = useState<{ lat: number; lon: number } | null>(null);
@@ -83,11 +85,11 @@ export function VenusStar({ year, from }: { year: VenusStarDay[]; from: string }
         <div className="mt-5 flex flex-wrap items-center gap-2">
           <select aria-label={t("town")} value={mine ? "mine" : city} onChange={(e) => { setMine(null); setCity(Number(e.target.value)); }} className="min-h-11 min-w-0 flex-[1_1_100%] sm:flex-1 rounded-full border border-white/25 bg-[#17151F] px-4 text-[14px]">
             {mine && <option value="mine">{t("here")}</option>}
-            {ATLAS_CITIES.map(([n, c], i) => <option key={`${n}${c}`} value={i}>{n}, {c}</option>)}
+            {ATLAS_CITIES.map(([n, c], i) => <option key={`${n}${c}`} value={i}>{cityName(n, locale)}, {c}</option>)}
           </select>
           <button type="button" onClick={() => navigator.geolocation?.getCurrentPosition((p) => setMine({ lat: p.coords.latitude, lon: p.coords.longitude }), () => {}, { maximumAge: 3_600_000 })} className="min-h-11 rounded-full border border-white/25 px-4 text-[14px] hover:border-[#C9A46A]">{t("useMine")}</button>
         </div>
-        <p className="mt-3 text-[12px] text-white/50">{t("note", { town: mine ? t("here") : name })}</p>
+        <p className="mt-3 text-[12px] text-white/50">{t("note", { town: mine ? t("here") : cityName(name, locale) })}</p>
       </div>
     </div>
   );

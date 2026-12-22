@@ -22,6 +22,14 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "app-sky", date: "2026-12-22", area: "astro", page: "/hovapp/sky", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "appSky" },
+    title: l("HOV APP: pokój «Niebo»", "HOV APP: the room «The sky»", "HOV APP: la stanza «Il cielo»"),
+    what: l("Zegar nieba, planetarium, Wenus nad horyzontem, Twoje żywioły i domy, gwiazdozbiór, pory roku, retrogradacje i gra o planetach.", "The clock of the sky, the planetarium, Venus over the horizon, your elements and houses, the constellation, the seasons, the retrogrades and the game of the planets.", "L'orologio del cielo, il planetario, Venere sull'orizzonte, i tuoi elementi e le tue case, la costellazione, le stagioni, i retrogradi e il gioco dei pianeti."),
+    where: l("HOV APP › Więcej › Niebo na żywo.", "HOV APP › More › The live sky.", "HOV APP › Altro › Il cielo dal vivo.") },
+  { id: "app-todo", date: "2026-12-22", area: "account", page: "/hovapp/me", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "appTodo" },
+    title: l("HOV APP: «Do zrobienia teraz»", "HOV APP: «To do now»", "HOV APP: «Da fare adesso»"),
+    what: l("Zamówienia do opłacenia lub w drodze, gotowe raporty, wiadomości i brakująca godzina urodzenia, na górze profilu.", "Orders to pay or on their way, ready reports, messages and a missing birth time, at the top of the profile.", "Ordini da pagare o in viaggio, report pronti, messaggi e l'ora di nascita che manca, in cima al profilo."),
+    where: l("HOV APP › Ja.", "HOV APP › Me.", "HOV APP › Io.") },
   { id: "admin-today", date: "2026-12-22", area: "admin", admin: "/admin/today",
     title: l("Panel: strona «Dziś»", "Dashboard: the «Today» page", "Pannello: la pagina «Oggi»"),
     what: l("Wszystko, co czeka, w jednym miejscu: zamówienia, prośby, rzeczy bez zdjęć lub wymiarów, brakujące dane firmy i niebo na siedem dni.", "Everything that waits in one place: orders, requests, pieces without photos or measurements, missing company data and the sky for seven days.", "Tutto quello che aspetta in un posto solo: ordini, richieste, capi senza foto o misure, dati dell'azienda che mancano e il cielo dei prossimi sette giorni."),
