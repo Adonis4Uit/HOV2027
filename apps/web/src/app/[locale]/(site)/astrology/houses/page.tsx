@@ -4,13 +4,15 @@ import { notFound } from "next/navigation";
 import { getSettings } from "@/lib/settings";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { HouseRooms } from "@/components/astrology/HouseRooms";
 import { HouseWheel } from "@/components/astrology/HouseWheel";
 import { SignPicker } from "@/components/astrology/SignPicker";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { HOUSES, isSign, naturalSign, signOfHouse, visitors } from "@/lib/houses";
 import { signNames } from "@/lib/i18n-helpers";
-import { GLYPH } from "@/lib/planets";
+import { BODY, COLOURS, GLYPH, PLANETS, type PlanetSlug } from "@/lib/planets";
+import { PALETTES } from "@/lib/style";
 import { getSession } from "@/lib/supabase/server";
 import type { Sign } from "@hov/astro/zodiac";
 
@@ -24,13 +26,22 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function HousesPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ sign?: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  if (!(await getSettings()).plus.tools.houses) notFound();
+  const settings = await getSettings();
+  if (!settings.plus.tools.houses) notFound();
   const { sign: q } = await searchParams;
   const [t, { signs, signsIn }, { profile }] = await Promise.all([getTranslations("Houses"), signNames(), getSession()]);
   const chart = (profile?.chart ?? null) as Record<string, { sign: string } | null> | null;
   const fromProfile = (chart?.ascendant?.sign ?? chart?.sun?.sign ?? null) as Sign | null;
   const sign: Sign | null = isSign(q) ? q : fromProfile;
   const qs = sign ? `?sign=${sign}` : "";
+  // The house with twelve rooms: whole-sign houses from the chosen sign; the planets of the birth chart when the rooms are the visitor's own.
+  const [tr, tb] = await Promise.all([getTranslations("HouseRooms"), getTranslations("Astrology.bodies")]);
+  const asc = (chart?.ascendant?.sign ?? null) as Sign | null;
+  const who = (slugs: PlanetSlug[]) => slugs.map((p) => ({ glyph: GLYPH[p], name: tb(BODY[p]), colour: COLOURS[p][p === "saturn" ? 1 : 0] }));
+  const rooms = HOUSES.map((n) => {
+    const s = sign ? signOfHouse(sign, n) : naturalSign(n);
+    return { n, name: t(`h.${n}.name` as "h.1.name"), tag: t(`h.${n}.tag` as "h.1.tag"), sign: signs[s] ?? s, colour: PALETTES[s][1], mine: asc && asc === sign ? who(PLANETS.filter((p) => chart?.[p]?.sign === s)) : [], now: who(visitors(s).map((x) => x.slug)) };
+  });
   return (
     <div>
       <InnerHead
@@ -50,6 +61,11 @@ export default async function HousesPage({ params, searchParams }: { params: Pro
         <p className="mb-3 text-[10px] tracking-[0.24em] text-white/50 uppercase">{t("forSign")}</p>
         <SignPicker base="/astrology/houses" sign={sign} signs={signs} dark />
       </InnerHead>
+      {settings.features.houseRooms !== false && (
+        <section id="rooms" className="mx-auto mt-12 max-w-[1440px] scroll-mt-28 hov-x">
+          <HouseRooms key={sign ?? "none"} rooms={rooms} q={qs} labels={{ title: tr("title"), lead: tr("lead"), hint: tr("hint"), mine: tr("mine"), now: tr("now"), house: tr("house"), empty: tr("empty"), open: tr("open") }} />
+        </section>
+      )}
       <ul className="mx-auto mt-12 grid max-w-[1440px] gap-4 hov-x sm:grid-cols-2 lg:grid-cols-3">
         {HOUSES.map((n) => {
           const s = sign ? signOfHouse(sign, n) : naturalSign(n);

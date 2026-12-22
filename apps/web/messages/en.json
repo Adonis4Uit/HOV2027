@@ -9987,5 +9987,22 @@
     "stop": "Pause",
     "slider": "Day of the year",
     "note": "Distances and sizes are not to scale. Turn it with a finger."
+  },
+  "AstralClock": {
+    "title": "The clock of the sky",
+    "lead": "Your time in the middle, the twelve signs round the edge, with the Sun and the Moon where they are now.",
+    "sun": "Sun in {at}",
+    "moon": "Moon in {at}",
+    "hint": "Turn it with a finger. The Moon changes sign about every two and a half days."
+  },
+  "HouseRooms": {
+    "title": "The house with twelve rooms",
+    "lead": "Every astrological house is a room in the colour of its sign. Tap a room and see who lives there.",
+    "mine": "My planets",
+    "now": "Who is there now",
+    "house": "House",
+    "empty": "The room is empty: here the sign rules alone.",
+    "open": "Enter this house",
+    "hint": "Turn the house with a finger. With a sign, or a profile with the birth time, the rooms are yours."
   }
 }

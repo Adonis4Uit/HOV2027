@@ -22,6 +22,18 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "sky-clock", date: "2026-12-22", area: "astro", page: "/astrology#clock", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "astralClock" },
+    title: l("Zegar nieba", "The clock of the sky", "L'orologio del cielo"),
+    what: l("Złoty zegar 3D z Twoją godziną, a dookoła znaki ze Słońcem i Księżycem na żywo.", "A gold 3D clock with your time and, round it, the signs with the Sun and the Moon live.", "Un orologio d'oro in 3D con la tua ora e, intorno, i segni con il Sole e la Luna dal vivo."),
+    where: l("Astrologia › Zegar nieba.", "Astrology › The clock of the sky.", "Astrologia › L'orologio del cielo.") },
+  { id: "house-rooms", date: "2026-12-22", area: "astro", page: "/astrology/houses#rooms", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "houseRooms" },
+    title: l("Dom o dwunastu pokojach", "The house with twelve rooms", "La casa a dodici stanze"),
+    what: l("Dwanaście domów horoskopu jako prawdziwy dom 3D: dotykasz pokoju i widzisz swoje planety albo te, które przechodzą teraz.", "The twelve astrological houses as a real 3D house: tap a room and see your planets, or those passing now.", "Le dodici case astrologiche come una vera casa in 3D: tocchi una stanza e vedi i tuoi pianeti, o quelli che passano adesso."),
+    where: l("Astrologia › Domy.", "Astrology › Houses.", "Astrologia › Case.") },
+  { id: "perfume-bottle", date: "2026-12-22", area: "astro", page: "/venus/libra", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "perfume3d" },
+    title: l("Flakon perfum Twojej Wenus", "The perfume bottle of your Venus", "La boccetta di profumo della tua Venere"),
+    what: l("Szklany flakon 3D napełnia się kolorami trzech nut znaku.", "A 3D glass bottle fills up with the colours of the sign's three notes.", "Una boccetta di vetro in 3D si riempie con i colori delle tre note del segno."),
+    where: l("Znaki Wenus › wybrany znak › Perfumy.", "The Venus signs › any sign › Scent.", "I segni di Venere › un segno › Profumo.") },
   { id: "venus-star", date: "2026-12-22", area: "astro", page: "/astrology#venus-star", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "venusStar" },
     title: l("Wenus, gwiazda wieczorna i poranna", "Venus, evening star and morning star", "Venere, stella della sera e del mattino"),
     what: l("Horyzont Twojego miasta z Wenus tam, gdzie naprawdę stoi: o której ją zobaczysz dziś i kiedy wraca w ciągu roku.", "The horizon of your town with Venus where she really stands: at what time you can see her today and when she comes back during the year.", "L'orizzonte della tua città con Venere dove sta davvero: a che ora la vedi oggi e quando torna durante l'anno."),

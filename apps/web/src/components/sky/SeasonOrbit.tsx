@@ -74,7 +74,7 @@ export function SeasonOrbit({ start, signs, signsIn, colours }: { start: string;
       return {
         drag: (dx, dy) => { ry += dx * 0.006; rx = Math.max(-0.35, Math.min(0.75, rx + dy * 0.004)); },
         frame: (_dt, time) => {
-          const far = camera.aspect < 1.2 ? 16.4 : 12.9;
+          const far = camera.aspect < 1.2 ? 16.4 : 14;
           camera.position.set(0, far * 0.64, far * 0.77); camera.lookAt(0, 0, 0);
           const a = (live.current.lon + 180) * D; // the Earth stands on the other side of the sign of the Sun
           place.position.set(Math.cos(a) * R, 0, -Math.sin(a) * R);

@@ -25,8 +25,9 @@ import type { SectionKey } from "@/lib/sections";
 import { getSettings } from "@/lib/settings";
 import { getSiteImages, getUiMedia, ph, type Img } from "@/lib/site-media";
 import { BODY_GLYPH, ingresses, moonMonth, retrograde, skyNow } from "@/lib/sky";
-import { eclipticLongitude } from "@hov/astro";
+import { eclipticLongitude, moonPhase } from "@hov/astro";
 import { MoonCalendar } from "@/components/sky/MoonCalendar";
+import { AstralClock } from "@/components/sky/AstralClock";
 import { SeasonOrbit } from "@/components/sky/SeasonOrbit";
 import { VenusStar } from "@/components/sky/VenusStar";
 import { venusStarYear } from "@/lib/venus-star";
@@ -251,6 +252,13 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       {settings.plus.tools.hour && (
         <section id="hour" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
           <PlanetaryHour />
+        </section>
+      )}
+
+      {/* ——— The clock of the sky ——— */}
+      {settings.features.astralClock !== false && (
+        <section id="clock" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
+          <AstralClock signsIn={signsIn} first={{ sun: eclipticLongitude("Sun", now), moon: eclipticLongitude("Moon", now), angle: moonPhase(now).angle }} />
         </section>
       )}
 

@@ -9987,5 +9987,22 @@
     "stop": "Ferma",
     "slider": "Giorno dell'anno",
     "note": "Distanze e grandezze non sono in scala. Si gira con il dito."
+  },
+  "AstralClock": {
+    "title": "L'orologio del cielo",
+    "lead": "Al centro la tua ora, sul bordo i dodici segni con il Sole e la Luna dove sono adesso.",
+    "sun": "Sole in {at}",
+    "moon": "Luna in {at}",
+    "hint": "Si gira con il dito. La Luna cambia segno circa ogni due giorni e mezzo."
+  },
+  "HouseRooms": {
+    "title": "La casa a dodici stanze",
+    "lead": "Ogni casa astrologica è una stanza del colore del suo segno. Tocca una stanza e guarda chi ci abita.",
+    "mine": "I miei pianeti",
+    "now": "Chi c'è adesso",
+    "house": "Casa",
+    "empty": "La stanza è vuota: qui comanda il segno.",
+    "open": "Entra in questa casa",
+    "hint": "Giri la casa con il dito. Con un segno, o con il profilo e l'ora di nascita, le stanze sono le tue."
   }
 }

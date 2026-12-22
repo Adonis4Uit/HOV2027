@@ -9987,5 +9987,22 @@
     "stop": "Zatrzymaj",
     "slider": "Dzień roku",
     "note": "Odległości i wielkości nie są w skali. Obracasz palcem."
+  },
+  "AstralClock": {
+    "title": "Zegar nieba",
+    "lead": "W środku Twoja godzina, na obrzeżu dwanaście znaków ze Słońcem i Księżycem tam, gdzie są teraz.",
+    "sun": "Słońce w {at}",
+    "moon": "Księżyc w {at}",
+    "hint": "Obracasz palcem. Księżyc zmienia znak mniej więcej co dwa i pół dnia."
+  },
+  "HouseRooms": {
+    "title": "Dom o dwunastu pokojach",
+    "lead": "Każdy dom horoskopu to pokój w kolorze swojego znaku. Dotknij pokoju i zobacz, kto w nim mieszka.",
+    "mine": "Moje planety",
+    "now": "Kto jest teraz",
+    "house": "Dom",
+    "empty": "Pokój jest pusty: tu rządzi sam znak.",
+    "open": "Wejdź do tego domu",
+    "hint": "Obracasz dom palcem. Ze znakiem lub profilem z godziną urodzenia pokoje są Twoje."
   }
 }
