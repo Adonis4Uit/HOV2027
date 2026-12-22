@@ -2529,3 +2529,17 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   avanti…» → APPROVED: (1) 3D ideas 14, 15, 17, 19, 22, 42; (2) ideas 61, 77, 85, 92 and proposal C; (3) HOV APP standalone
   (works offline); (4) new skins and icon sets, up to 40 Higgsfield credits, cheap models only. Order: 1 → 2 → 4 → 3, pushing
   after each block; the owner's corrections come first when he sends them. The other ideas stay «da approvare».
+- 22/12 02:18 owner: What's new showed 21/12 first though the 22/12 items exist → `NEWS` is now always sorted by date. Necklace:
+  «ASC» small with the symbol of the ascendant's sign centred below → done in `PlanetNecklace`.
+- 22/12 02:21 owner (2 screenshots): (a) the search opened from the dark phone menu was squeezed inside it → the menu closes and the
+  search fills the screen (portal in `AdminCommand`, drawer moved with `left` instead of a transform in `AdminShell`); (b) what is
+  «Its switch» → explained, renamed «See it among the switches»; (c) «Open the page» must open in the same window and come back
+  to the same place → `lib/admin-back.ts`, `components/layout/AdminBack.tsx` (pill «Back to the dashboard», same height and
+  filters), all links dashboard → site in the installed app. Tested at 390 px with a local pretend admin: position 1311 → 1311,
+  also with the phone's Back.
+- 22/12 02:30 done, block 1 (3D ideas 14, 15, 17, 19, 22, 42): common base `lib/stage3d.ts`; `sky/Moon3D.tsx` (/astrology#moon3d,
+  /hovapp/venus), `sky/Eclipse3D.tsx` (in EclipseCalendar), `venus/SignGem.tsx` + `lib/gems.ts` (/venus/<sign>#gem, app too),
+  `shop/FabricStage.tsx` + `lib/fabrics.ts` (/care, page of a piece), `account/PassportBook.tsx` (account/passports, app profile),
+  `hovapp/Medal.tsx` (app badges). Texts `Scenes.*`; switches moon3d, eclipse3d, signGem, fabric3d, passportBook, medals3d.
+  Checked at 390 px (Moon and stone also at 1280): no page errors. Real phone speed not measured.
+- NEXT: block 2 (ideas 61, 77, 85, 92, C), then skins/icon sets, then HOV APP standalone.

@@ -9213,5 +9213,82 @@
     "next": "Pagina successiva",
     "empty": "Nessun appunto quel giorno.",
     "page": "{a} di {b}"
+  },
+  "Scenes": {
+    "moon": {
+      "title": "La Luna, com'è adesso",
+      "lead": "La Luna vera con la fase di oggi. Sposta il cursore per vedere come cambia nel mese.",
+      "slider": "Giorni, da 15 fa a tra 30",
+      "today": "Oggi",
+      "next": "Prossime fasi",
+      "lit": "illuminata al {n}%",
+      "play": "Fai scorrere il mese",
+      "stop": "Ferma",
+      "hint": "Girala con un dito",
+      "credit": "Mappa: Solar System Scope, CC BY 4.0",
+      "moonIn": "Luna in"
+    },
+    "eclipse": {
+      "play": "Avvia l'eclissi",
+      "stop": "Ferma",
+      "slider": "Momento dell'eclissi",
+      "sun": "Sole",
+      "earth": "Terra",
+      "moon": "Luna",
+      "seen": "Vista da Terra",
+      "scale": "misure e distanze ravvicinate",
+      "hint": "Trascina per girare la scena"
+    },
+    "gem": {
+      "kicker": "La pietra del segno",
+      "title": "Per chi ha Venere in {sign}",
+      "lead": "Le sue sfaccettature si accendono quando gira. Portala in un anello, in un paio di orecchini o come colore di un accessorio.",
+      "hint": "Trascina per farla brillare",
+      "shop": "I capi per questa Venere",
+      "page": "Venere in {sign}",
+      "others": "Le pietre degli altri segni",
+      "also": "anche {stone}"
+    },
+    "fabric": {
+      "title": "Tocca i tessuti",
+      "lead": "Passa il dito: la seta scappa, il denim resiste, le perline pesano. Ogni tessuto si muove a modo suo.",
+      "hint": "muovilo con il dito",
+      "touch": "Tocca il tessuto",
+      "close": "Chiudi il tessuto"
+    },
+    "book": {
+      "title": "Il passaporto da sfogliare",
+      "lead": "Apri la copertina e gira le pagine.",
+      "cover": "Passaporto di Venere",
+      "open": "Apri il passaporto",
+      "close": "Chiudi",
+      "prev": "Pagina precedente",
+      "next": "Pagina seguente",
+      "tap": "Tocca per aprire",
+      "page": "{a} di {b}",
+      "p1": "Chi sei",
+      "p2": "Il tuo cielo",
+      "p3": "Il tuo guardaroba",
+      "p4": "Visti",
+      "name": "Nome",
+      "born": "Data di nascita",
+      "number": "Numero",
+      "fabrics": "Tessuti",
+      "signature": "La tua firma",
+      "birthday": "{n} anni",
+      "valid": "Valido ovunque ci sia Venere in {sign}",
+      "body": {
+        "venus": "Venere",
+        "sun": "Sole",
+        "moon": "Luna",
+        "asc": "Ascendente"
+      }
+    },
+    "medal": {
+      "won": "Tua",
+      "locked": "Da conquistare",
+      "turn": "Girala con un dito",
+      "new": "Nuovo badge"
+    }
   }
 }

@@ -6,6 +6,7 @@ import { useFeature } from "@/components/ui/SiteUi";
 import { BADGES, earned, streak, type BadgeKey } from "@/lib/app-badges";
 import { cn } from "@/lib/cn";
 import { Link } from "@/i18n/navigation";
+import { Medal } from "./Medal";
 import { useMyChart } from "./useMyChart";
 
 /** HOV app › Me › badges and milestones (switch: Admin › HOV APP › Features › Badges). */
@@ -32,11 +33,22 @@ export function Badges() {
   const [got, setGot] = useState<Record<BadgeKey, string | null> | null>(null);
   const [days, setDays] = useState(0);
   const [open, setOpen] = useState<BadgeKey | null>(null);
+  const [fresh, setFresh] = useState<BadgeKey | null>(null);
+  const medals = useFeature("medals3d");
+  const tm = useTranslations("Scenes.medal");
   useEffect(() => {
     const read = () => { setGot(earned()); setDays(streak()); };
     read();
-    window.addEventListener("hov-badge", read);
-    return () => window.removeEventListener("hov-badge", read);
+    // The newest badge of the last week not yet seen here arrives as a medal.
+    try {
+      const seen = JSON.parse(localStorage.getItem("hov.app.badges.seen") ?? "[]") as string[];
+      const g = earned();
+      const n = BADGES.map((b) => b.key).filter((k) => { const d = Date.parse(g[k] ?? ""); return !seen.includes(k) && d > Date.now() - 7 * 86_400_000; }).sort((a, b) => Date.parse(g[b]!) - Date.parse(g[a]!))[0];
+      if (n) { setFresh(n); setOpen(n); localStorage.setItem("hov.app.badges.seen", JSON.stringify([...seen, n])); }
+    } catch { /* storage blocked */ }
+    const won = (e: Event) => { read(); const k = (e as CustomEvent<BadgeKey>).detail; if (k) { setFresh(k); setOpen(k); } };
+    window.addEventListener("hov-badge", won);
+    return () => window.removeEventListener("hov-badge", won);
   }, []);
   if (!on || !got) return null;
   const has = (k: BadgeKey) => !!got[k] || (k === "chart" && !!chart);
@@ -67,6 +79,7 @@ export function Badges() {
           );
         })}
       </ul>
+      {open && medals && <div className="mt-6 rounded-3xl bg-[radial-gradient(60%_70%_at_50%_35%,rgba(201,164,106,.14),transparent)] py-6"><Medal key={`${open}-${fresh === open}`} icon={BADGES.find((b) => b.key === open)!.icon as IconName} won={has(open)} back={has(open) ? t(`b.${open}.name`) : tm("locked")} celebrate={fresh === open} label={t(`b.${open}.name`)} /><p className="mt-5 text-center text-xs text-[color:var(--app-ink)]/60">{fresh === open ? tm("new") : has(open) ? tm("won") : tm("locked")} · {tm("turn")}</p></div>}
       {open && <p className="mt-4 rounded-2xl border border-white/10 p-3 text-sm text-[color:var(--app-ink)]/80"><strong className="font-normal text-[color:var(--app-glow)]">{t(`b.${open}.name`)}:</strong> {t(`b.${open}.how`)}</p>}
     </section>
   );

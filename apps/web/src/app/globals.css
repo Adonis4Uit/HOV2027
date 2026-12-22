@@ -784,6 +784,9 @@ html[data-hov-sess] .hov-gate-wait { visibility: hidden; }
 .hov-digit-fall { animation: hov-digit-fall 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.15) both; transform-origin: 50% 0; }
 @media (prefers-reduced-motion: reduce) { .hov-digit-fall { animation: none; } }
 
+/* Sparks round a medal just won (3D idea 42). */
+@keyframes hov-medal-spark { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(1.2); } }
+
 /* A new deck: each card turns in with its new picture. */
 @keyframes hov-card-in { from { opacity: 0; transform: perspective(700px) rotateY(-80deg) scale(.94); } to { opacity: 1; transform: none; } }
 .hov-card-in { animation: hov-card-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }

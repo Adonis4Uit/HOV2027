@@ -1,3 +1,4 @@
+import { SignGem } from "@/components/venus/SignGem";
 import { sectionOn } from "@/lib/settings";
 import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
 import { HubTiles } from "@/components/ui/HubTiles";
@@ -74,6 +75,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
   const shopOn = stg.shopEnabled;
   const wardrobeOn = (stg.features as unknown as Record<string, boolean>).signWardrobe !== false;
   const tw = await getTranslations("SignWardrobe");
+  const scenes = await getTranslations("Scenes");
   const tt = await getTranslations("SignTapestry");
   const tapEmblem = (await getSiteImages()).emblems[sign] ?? null;
   const pieces = (await forSign(sign)).slice(0, 12);
@@ -234,6 +236,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
           labels={{ kicker: tt("kicker"), roll: tt("roll"), unroll: tt("unroll") }}
         />
       )}
+      {stg.features.signGem !== false && <SignGem sign={sign as Sign} stones={Object.fromEntries(SIGNS.map((s) => [s, tr(`${s}.stone`)]))} signs={signs} signsIn={signsIn} labels={scenes.raw("gem") as never} shop={shopOn} className="pt-20 md:pt-28" />}
       {stg.features.iconsVenus !== false && <StyleIconsBlock sign={sign as Sign} allOn={stg.plus.tools.icons} className="pt-20 md:pt-28" />}
       {/* Pieces: a rail to drag, then the pieces of the same element (only while the shop is open) */}
       {shopOn && (

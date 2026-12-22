@@ -9213,5 +9213,82 @@
     "next": "Next page",
     "empty": "No note that day.",
     "page": "{a} of {b}"
+  },
+  "Scenes": {
+    "moon": {
+      "title": "The Moon, as it is now",
+      "lead": "The real Moon with today's phase. Move the slider to see it change through the month.",
+      "slider": "Days, from 15 ago to 30 ahead",
+      "today": "Today",
+      "next": "Next phases",
+      "lit": "{n}% lit",
+      "play": "Play the month",
+      "stop": "Stop",
+      "hint": "Turn it with a finger",
+      "credit": "Map: Solar System Scope, CC BY 4.0",
+      "moonIn": "Moon in"
+    },
+    "eclipse": {
+      "play": "Start the eclipse",
+      "stop": "Stop",
+      "slider": "Moment of the eclipse",
+      "sun": "Sun",
+      "earth": "Earth",
+      "moon": "Moon",
+      "seen": "Seen from Earth",
+      "scale": "sizes and distances drawn closer",
+      "hint": "Drag to turn the scene"
+    },
+    "gem": {
+      "kicker": "The stone of the sign",
+      "title": "For those with Venus in {sign}",
+      "lead": "Its facets light up as it turns. Wear it in a ring, a pair of earrings, or as the colour of an accessory.",
+      "hint": "Drag to make it sparkle",
+      "shop": "Pieces for this Venus",
+      "page": "Venus in {sign}",
+      "others": "The stones of the other signs",
+      "also": "also {stone}"
+    },
+    "fabric": {
+      "title": "Touch the fabrics",
+      "lead": "Run a finger over them: silk slips away, denim resists, beads weigh. Every fabric moves its own way.",
+      "hint": "move it with a finger",
+      "touch": "Touch the fabric",
+      "close": "Close the fabric"
+    },
+    "book": {
+      "title": "The passport you can leaf through",
+      "lead": "Open the cover and turn the pages.",
+      "cover": "Venus Passport",
+      "open": "Open the passport",
+      "close": "Close",
+      "prev": "Previous page",
+      "next": "Next page",
+      "tap": "Tap to open",
+      "page": "{a} of {b}",
+      "p1": "Who you are",
+      "p2": "Your sky",
+      "p3": "Your wardrobe",
+      "p4": "Visas",
+      "name": "Name",
+      "born": "Date of birth",
+      "number": "Number",
+      "fabrics": "Fabrics",
+      "signature": "Your signature",
+      "birthday": "Turning {n}",
+      "valid": "Valid wherever Venus is in {sign}",
+      "body": {
+        "venus": "Venus",
+        "sun": "Sun",
+        "moon": "Moon",
+        "asc": "Ascendant"
+      }
+    },
+    "medal": {
+      "won": "Yours",
+      "locked": "Still to win",
+      "turn": "Turn it with a finger",
+      "new": "New badge"
+    }
   }
 }

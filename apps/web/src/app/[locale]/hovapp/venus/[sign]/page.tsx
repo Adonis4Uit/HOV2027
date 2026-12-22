@@ -1,3 +1,5 @@
+import { SignGem } from "@/components/venus/SignGem";
+import { getSettings } from "@/lib/settings";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { AppRelated } from "@/components/hovapp/AppExplore";
@@ -27,6 +29,7 @@ export default async function AppSign({ params }: { params: Promise<{ locale: st
   const [t, tst, te, imgs, { signs, signsIn }] = await Promise.all([getTranslations("HovApp.venus"), getTranslations("Style"), getTranslations("Shop.element"), getSiteImages(), signNames()]);
   const i = SIGNS.indexOf(s);
   const prev = SIGNS[(i + 11) % 12]!, next = SIGNS[(i + 1) % 12]!;
+  const [{ features }, scenes, tr] = await Promise.all([getSettings(), getTranslations("Scenes"), getTranslations("SignRitual")]);
   return (
     <div className="space-y-8">
       <Link href="/hovapp/venus" className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 px-4 text-[10px] tracking-[0.2em] uppercase">← {t("back")}</Link>
@@ -50,6 +53,7 @@ export default async function AppSign({ params }: { params: Promise<{ locale: st
           <p className="mt-2 text-[15px] leading-relaxed text-[color:var(--app-ink)]/85">{tst(`${s}.signature`)}</p>
         </div>
       </section>
+      {features.signGem !== false && <SignGem sign={s} stones={Object.fromEntries(SIGNS.map((x) => [x, tr(`${x}.stone`)]))} signs={signs} signsIn={signsIn} labels={scenes.raw("gem") as never} shop className="-mx-1 !px-0" />}
       <VenusVisit sign={s} signIn={signsIn[s] ?? s} />
       <Decans sign={s} />
       <div className="grid grid-cols-2 gap-3">

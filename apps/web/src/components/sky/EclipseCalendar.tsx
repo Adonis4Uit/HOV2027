@@ -2,7 +2,9 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
+import { useFeature } from "@/components/ui/SiteUi";
 import { cn } from "@/lib/cn";
+import { Eclipse3D } from "./Eclipse3D";
 import { eclipseIcs, type Eclipse } from "@/lib/eclipses";
 import { ELEMENT_OF } from "@hov/astro/zodiac";
 
@@ -10,6 +12,8 @@ import { ELEMENT_OF } from "@hov/astro/zodiac";
 export function EclipseCalendar({ list, signs }: { list: Eclipse[]; signs: Record<string, string> }) {
   const t = useTranslations("Eclipses");
   const locale = useLocale();
+  const ts = useTranslations("Scenes.eclipse");
+  const on3d = useFeature("eclipse3d");
   const [sel, setSel] = useState(0);
   const day = (e: Eclipse) => new Date(e.at).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const days = (e: Eclipse) => Math.max(0, Math.ceil((Date.parse(e.at) - Date.now()) / 86400_000));
@@ -51,6 +55,7 @@ export function EclipseCalendar({ list, signs }: { list: Eclipse[]; signs: Recor
           <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{day(e)}</p>
           <h3 className="mt-3 flex items-center gap-3 font-display text-3xl leading-tight"><Icon name={ZODIAC_ICONS[e.sign]} className="h-7 w-7 text-[#C9A46A]" />{name(e)}</h3>
           <p className="mt-1 text-sm text-[#EDE6DA]/55">~{e.degree}° {signs[e.sign]} · {t(`elName.${ELEMENT_OF[e.sign]}`)}</p>
+          {on3d && <Eclipse3D className="mt-6 -mx-2 sm:mx-0" kind={e.kind} labels={Object.fromEntries(["play", "stop", "slider", "sun", "earth", "moon", "seen", "scale", "hint"].map((k) => [k, ts(k)])) as never} />}
           <p className="mt-5 text-[15px] leading-relaxed">{t(e.solar ? "solar" : "lunar")}</p>
           <p className="mt-3 text-[15px] leading-relaxed text-[#EDE6DA]/80">{t(`el.${ELEMENT_OF[e.sign]}`)}</p>
           <p className="mt-5 rounded-xl bg-[#6E2340]/30 p-4 text-sm leading-relaxed">{t(e.solar ? "doSolar" : "doLunar")}</p>

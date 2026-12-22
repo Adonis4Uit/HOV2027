@@ -21,7 +21,35 @@ export type NewsItem = {
 
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
-export const NEWS: NewsItem[] = [
+const ALL: NewsItem[] = [
+  { id: "admin-back", date: "2026-12-22", area: "admin", admin: "/admin/news",
+    title: l("Z panelu na stronę i z powrotem", "From the dashboard to a page and back", "Dal pannello alla pagina e ritorno"),
+    what: l("Strony otwarte z nowości (a w zainstalowanej aplikacji ze wszystkich części panelu) otwierają się w tym samym oknie, z przyciskiem «Wróć do panelu», który prowadzi w to samo miejsce. Wyszukiwarka na telefonie zajmuje cały ekran.", "Pages opened from What's new (and, with the site installed as an app, from the whole dashboard) open in the same window, with a «Back to the dashboard» button that returns to the same spot. On phones the search fills the screen.", "Le pagine aperte dalle novità (e, con il sito installato come app, da tutto il pannello) si aprono nella stessa finestra, con il pulsante «Torna al pannello» che riporta allo stesso punto. Sul telefono la ricerca è a tutto schermo."),
+    where: l("Panel › każdy link do strony.", "Dashboard › every link to the site.", "Pannello › ogni link verso il sito.") },
+  { id: "moon3d", date: "2026-12-22", area: "astro", page: "/astrology#moon3d", toggle: { set: "feature", key: "moon3d" },
+    title: l("Księżyc 3D z fazami", "The 3D Moon with its phases", "La Luna 3D con le fasi"),
+    what: l("Prawdziwy Księżyc w dzisiejszej fazie; suwak przesuwa go przez miesiąc, a przyciski prowadzą do pełni i nowiu. Także w aplikacji, w zakładce Wenus.", "The real Moon with today's phase; a slider moves it through the month and buttons jump to the full and new Moon. Also in the app, under Venus.", "La Luna vera con la fase di oggi; un cursore la fa scorrere nel mese e i pulsanti portano alla Luna piena e nuova. Anche nell'app, in Venere."),
+    where: l("Astrologia › kalendarz Księżyca.", "Astrology › Moon calendar.", "Astrologia › calendario lunare.") },
+  { id: "eclipse3d", date: "2026-12-22", area: "astro", page: "/astrology#eclipses", toggle: { set: "feature", key: "eclipse3d" },
+    title: l("Zaćmienia w 3D", "Eclipses in 3D", "Eclissi in 3D"),
+    what: l("Słońce, Księżyc i Ziemia ustawiają się w linii, a cień przesuwa się po kuli; w okienku widok z Ziemi. Każdy rodzaj zaćmienia wygląda inaczej.", "Sun, Moon and Earth line up and the shadow crosses the globe; a small window shows the view from Earth. Every kind of eclipse looks different.", "Sole, Luna e Terra si allineano e l'ombra attraversa il globo; in un riquadro la vista da Terra. Ogni tipo di eclissi è diverso."),
+    where: l("Astrologia › Zaćmienia › wybierz jedno.", "Astrology › Eclipses › choose one.", "Astrologia › Eclissi › scegline una.") },
+  { id: "sign-gem", date: "2026-12-22", area: "astro", page: "/venus/capricorn#gem", toggle: { set: "feature", key: "signGem" },
+    title: l("Kamień każdego znaku w 3D", "The stone of every sign in 3D", "La pietra di ogni segno in 3D"),
+    what: l("Dwanaście kamieni ze szlifem i oprawą, które błyszczą w ruchu, z linkiem do rzeczy w sklepie.", "Twelve cut and set stones that sparkle as they turn, with a link to the pieces of the shop.", "Dodici pietre tagliate e montate che brillano quando girano, con il link ai capi del negozio."),
+    where: l("Wenus › każdy znak.", "Venus › every sign.", "Venere › ogni segno.") },
+  { id: "fabric3d", date: "2026-12-22", area: "shop", page: "/care", toggle: { set: "feature", key: "fabric3d" },
+    title: l("Tkaniny, które się poruszają", "Fabrics that move", "Tessuti che si muovono"),
+    what: l("Dwanaście tkanin reaguje na palec, każda po swojemu: jedwab ucieka, denim stawia opór.", "Twelve fabrics answer the finger, each its own way: silk slips away, denim resists.", "Dodici tessuti rispondono al dito, ognuno a modo suo: la seta scappa, il denim resiste."),
+    where: l("Pielęgnacja oraz „Dotknij tkaniny” na stronie rzeczy.", "Care guide, and «Touch the fabric» on the page of a piece.", "Guida alla cura, e «Tocca il tessuto» nella pagina del capo.") },
+  { id: "passport-book", date: "2026-12-22", area: "account", page: "/account/passports", toggle: { set: "feature", key: "passportBook" },
+    title: l("Paszport Wenus jako książeczka", "The Venus passport as a booklet", "Il passaporto di Venere a libretto"),
+    what: l("Okładka się otwiera, strony się przewracają: dane, niebo, szafa i wizy ze stemplami znaków.", "The cover opens and the pages turn: details, sky, wardrobe and visas stamped by the signs.", "La copertina si apre e le pagine si girano: dati, cielo, guardaroba e visti con i timbri dei segni."),
+    where: l("Konto › Paszporty; aplikacja › Profil.", "Account › Passports; app › Profile.", "Account › Passaporti; app › Profilo.") },
+  { id: "medals3d", date: "2026-12-22", area: "account", page: "/hovapp/me", toggle: { set: "feature", key: "medals3d" },
+    title: l("Odznaki jako złote medale", "Badges as gold medals", "Badge come medaglie d'oro"),
+    what: l("Dotknij odznaki: pojawia się medal, który obracasz palcem. Nowa odznaka przylatuje, wirując.", "Tap a badge: a medal appears that you turn with a finger. A new badge arrives spinning.", "Tocchi un badge e appare la medaglia, che giri con il dito. Un badge nuovo arriva ruotando."),
+    where: l("Aplikacja › Profil › Odznaki.", "App › Profile › Badges.", "App › Profilo › Badge.") },
   { id: "venusAtlas-3d", date: "2026-12-21", area: "astro", page: "/astrology#atlas", toggle: { set: "feature", key: "venusAtlas" },
     title: l("Atlas Wenus 3D", "Atlas of the Venuses in 3D", "Atlante delle Veneri 3D"),
     what: l("Kula ziemska z miejscami, gdzie Wenus wschodzi i zachodzi teraz (strona Astrologia).", "The globe with the places where Venus rises and sets now (Astrology page).", "Il globo con i luoghi dove Venere sorge e tramonta adesso (pagina Astrologia)."),
@@ -538,6 +566,8 @@ export const NEWS: NewsItem[] = [
     what: l("„HOV Venus App” na Androida i „House of Venus” na Windows / Linux (instalator, przenośna, AppImage).", "«HOV Venus App» for Android and «House of Venus» for Windows / Linux (installer, portable, AppImage).", "«HOV Venus App» per Android e «House of Venus» per Windows / Linux (installer, portatile, AppImage)."),
     where: l("Wydania na GitHubie (native-v…). Do przetestowania na prawdziwych urządzeniach.", "GitHub releases (native-v…). To test on real devices.", "Release su GitHub (native-v…). Da provare su dispositivi veri.") },
 ];
+/** Always newest first, wherever a line was written in the list (owner, 22/12: the new ones were hidden below the old). */
+export const NEWS: NewsItem[] = ALL.map((x, i) => ({ x, i })).sort((a, b) => b.x.date.localeCompare(a.x.date) || a.i - b.i).map(({ x }) => x);
 
 export const AREAS: Record<NewsArea, L3> = {
   astro: l("Astrologia", "Astrology", "Astrologia"),

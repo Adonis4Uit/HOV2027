@@ -9213,5 +9213,82 @@
     "next": "Następna strona",
     "empty": "Bez notatki tego dnia.",
     "page": "{a} z {b}"
+  },
+  "Scenes": {
+    "moon": {
+      "title": "Księżyc, taki jak teraz",
+      "lead": "Prawdziwy Księżyc w dzisiejszej fazie. Przesuń suwak i zobacz, jak zmienia się w ciągu miesiąca.",
+      "slider": "Dni, od 15 temu do 30 naprzód",
+      "today": "Dziś",
+      "next": "Najbliższe fazy",
+      "lit": "oświetlony w {n}%",
+      "play": "Odtwórz miesiąc",
+      "stop": "Zatrzymaj",
+      "hint": "Obróć go palcem",
+      "credit": "Mapa: Solar System Scope, CC BY 4.0",
+      "moonIn": "Księżyc w znaku"
+    },
+    "eclipse": {
+      "play": "Rozpocznij zaćmienie",
+      "stop": "Zatrzymaj",
+      "slider": "Moment zaćmienia",
+      "sun": "Słońce",
+      "earth": "Ziemia",
+      "moon": "Księżyc",
+      "seen": "Widok z Ziemi",
+      "scale": "rozmiary i odległości pokazane bliżej",
+      "hint": "Przeciągnij, aby obrócić scenę"
+    },
+    "gem": {
+      "kicker": "Kamień znaku",
+      "title": "Dla osób z Wenus w znaku {sign}",
+      "lead": "Jego szlify rozświetlają się w ruchu. Noś go w pierścionku, w kolczykach albo jako kolor dodatku.",
+      "hint": "Przeciągnij, aby zalśnił",
+      "shop": "Rzeczy dla tej Wenus",
+      "page": "Wenus w znaku {sign}",
+      "others": "Kamienie innych znaków",
+      "also": "także {stone}"
+    },
+    "fabric": {
+      "title": "Dotknij tkanin",
+      "lead": "Przesuń palcem: jedwab ucieka, denim stawia opór, koraliki ciążą. Każda tkanina porusza się po swojemu.",
+      "hint": "porusz ją palcem",
+      "touch": "Dotknij tkaniny",
+      "close": "Zamknij tkaninę"
+    },
+    "book": {
+      "title": "Paszport do przeglądania",
+      "lead": "Otwórz okładkę i przewracaj strony.",
+      "cover": "Paszport Wenus",
+      "open": "Otwórz paszport",
+      "close": "Zamknij",
+      "prev": "Poprzednia strona",
+      "next": "Następna strona",
+      "tap": "Dotknij, aby otworzyć",
+      "page": "{a} z {b}",
+      "p1": "Kim jesteś",
+      "p2": "Twoje niebo",
+      "p3": "Twoja szafa",
+      "p4": "Wizy",
+      "name": "Imię",
+      "born": "Data urodzenia",
+      "number": "Numer",
+      "fabrics": "Tkaniny",
+      "signature": "Twój znak rozpoznawczy",
+      "birthday": "{n}. urodziny",
+      "valid": "Ważny wszędzie, gdzie Wenus jest w znaku {sign}",
+      "body": {
+        "venus": "Wenus",
+        "sun": "Słońce",
+        "moon": "Księżyc",
+        "asc": "Ascendent"
+      }
+    },
+    "medal": {
+      "won": "Twoja",
+      "locked": "Do zdobycia",
+      "turn": "Obróć ją palcem",
+      "new": "Nowa odznaka"
+    }
   }
 }

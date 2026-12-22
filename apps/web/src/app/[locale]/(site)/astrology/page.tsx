@@ -1,3 +1,4 @@
+import { Moon3D } from "@/components/sky/Moon3D";
 import { VenusAtlas } from "@/components/sky/VenusAtlas";
 import { LabStrip } from "@/components/lab/LabStrip";
 import { PlanetaryHour } from "@/components/astrology/PlanetaryHour";
@@ -55,6 +56,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
   const { locale } = await params;
   setRequestLocale(locale);
   const atlas = ((await getMessages()) as unknown as Record<string, unknown>).VenusAtlas;
+  const scenes = ((await getMessages()) as unknown as Record<string, unknown>).Scenes as Record<string, unknown>;
   const settings = await getSettings();
   if (!settings.sections.astrology) notFound();
   const t = await getTranslations("Astrology");
@@ -259,6 +261,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       <section id="moon" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pt-20 md:pt-28">
         <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{tm("kicker")}</p>
         <h2 className="mt-4 mb-10 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{tm("title")}</h2>
+        {settings.features.moon3d !== false && <Moon3D className="mb-12" labels={scenes.moon as never} phases={t.raw("phases") as string[]} signs={signs} />}
         <MoonCalendar months={months} image={ui["decor.moon-window"]} signs={signs} />
       </section>
 

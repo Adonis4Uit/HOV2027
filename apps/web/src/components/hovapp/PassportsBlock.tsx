@@ -1,4 +1,5 @@
 "use client";
+import { PassportBook } from "@/components/account/PassportBook";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import type { Sign } from "@hov/astro/zodiac";
@@ -39,6 +40,7 @@ export function PassportsBlock({ moonSign, compact = false }: { moonSign: Sign; 
   ];
   const soon = cards.filter((c) => !c.me).map((c) => ({ c, ...nextBirthday(c.date) })).filter((x) => x.days <= 45).sort((a, b) => a.days - b.days).slice(0, 3);
   return (
+    <>
     <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
@@ -89,5 +91,7 @@ export function PassportsBlock({ moonSign, compact = false }: { moonSign: Sign; 
         </ul>
       )}
     </section>
+    {!compact && <PassportBook cards={cards} dark />}
+    </>
   );
 }

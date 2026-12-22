@@ -1,3 +1,5 @@
+import { FabricPicker } from "@/components/shop/FabricStage";
+import { fabricOf } from "@/lib/fabrics";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -70,6 +72,9 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const siteSettings = await getSettings();
   const houseMail = siteSettings.contact.email;
   const lab = siteSettings.lab;
+  const cloth = fabricOf(p.fabric);
+  const tf = await getTranslations("Scenes.fabric");
+  const tcare = await getTranslations("Extras.care");
   const sign = p.venus[0]!;
   const image = productImage(p);
   const credit = typeof image === "string" ? undefined : PRODUCT_CREDITS[p.slug];
@@ -245,6 +250,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
                 {lab.scent && <FabricScent fabric={p.fabric} />}
               </div>
             )}
+            {siteSettings.features.fabric3d !== false && cloth && <FabricPicker fold className="mt-6" list={[cloth]} names={{ [cloth]: tcare(`f.${cloth}.name`) }} labels={{ hint: tf("hint"), touch: tf("touch"), close: tf("close") }} />}
             <TrackView item={{ slug: p.slug, title: p.title, image: typeof image === "string" ? image : (image?.src ?? null), price: pln.format(p.price) }} />
 
             <dl className="mt-10 border-t border-hairline">

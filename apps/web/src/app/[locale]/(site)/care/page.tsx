@@ -1,3 +1,5 @@
+import { FabricPicker } from "@/components/shop/FabricStage";
+import { FABRICS } from "@/lib/fabrics";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -8,7 +10,6 @@ import { getSettings } from "@/lib/settings";
 
 export const revalidate = 300;
 
-const FABRICS = ["silk", "wool", "cashmere", "linen", "cotton", "velvet", "leather", "fur", "lace", "beads", "denim", "synthetic"] as const;
 const SEASONS = ["spring", "summer", "autumn", "winter"] as const;
 const ROWS = ["wash", "dry", "store", "press", "fix"] as const;
 
@@ -22,7 +23,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function CarePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  if (!(await getSettings()).features.careGuide) notFound();
+  const { features } = await getSettings();
+  if (!features.careGuide) notFound();
+  const tf = await getTranslations("Scenes.fabric");
   const t = await getTranslations("Extras.care");
   const month = new Date().getMonth();
   const season = month < 2 || month === 11 ? "winter" : month < 5 ? "spring" : month < 8 ? "summer" : "autumn";
@@ -36,6 +39,13 @@ export default async function CarePage({ params }: { params: Promise<{ locale: s
           <p className="text-[11px] tracking-[0.28em] text-[#C9A46A] uppercase">{t("nowTitle")}</p>
           <p className="mt-3 font-display text-2xl leading-snug md:text-3xl">{t(`season.${season}`)}</p>
         </div>
+        {features.fabric3d !== false && (
+          <div className="mt-12">
+            <h2 className="font-display text-3xl md:text-4xl">{tf("title")}</h2>
+            <p className="mt-2 mb-5 max-w-xl text-[15px] leading-relaxed text-muted">{tf("lead")}</p>
+            <FabricPicker list={[...FABRICS]} names={Object.fromEntries(FABRICS.map((f) => [f, t(`f.${f}.name`)]))} labels={{ hint: tf("hint"), touch: tf("touch"), close: tf("close") }} />
+          </div>
+        )}
         <nav className="mt-10 flex flex-wrap gap-2" aria-label={t("fabrics")}>
           {FABRICS.map((f) => (
             <a key={f} href={`#${f}`} className="rounded-full border border-hairline px-4 py-2 text-[11px] tracking-[0.16em] uppercase hover:border-gold">{t(`f.${f}.name`)}</a>

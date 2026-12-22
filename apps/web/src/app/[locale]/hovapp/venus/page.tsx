@@ -1,3 +1,4 @@
+import { Moon3D } from "@/components/sky/Moon3D";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppRelated } from "@/components/hovapp/AppExplore";
@@ -18,6 +19,7 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   setRequestLocale(locale);
   const [t, tst, te, imgs, ui, { signs }, settings] = await Promise.all([getTranslations("HovApp.venus"), getTranslations("Style"), getTranslations("Shop.element"), getSiteImages(), getUiMedia(), signNames(), getSettings()]);
+  const [scenes, tas] = await Promise.all([getTranslations("Scenes"), getTranslations("Astrology")]);
   const venusLon = eclipticLongitude("Venus", new Date());
   return (
     <div className="space-y-8">
@@ -29,6 +31,7 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
         <Armillary venusLon={venusLon} sunLon={eclipticLongitude("Sun", new Date())} moonLon={eclipticLongitude("Moon", new Date())} signBase="/hovapp/venus" />
         <p className="mt-1 text-center text-[10px] tracking-[0.24em] text-[color:var(--app-ink)]/50 uppercase">{t("sphereHint")}</p>
       </div>
+      {settings.features.moon3d !== false && <Moon3D labels={scenes.raw("moon") as never} phases={tas.raw("phases") as string[]} signs={signs} />}
       <MyVenus emblems={imgs.emblems} />
       <section>
         <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("twelve")}</p>

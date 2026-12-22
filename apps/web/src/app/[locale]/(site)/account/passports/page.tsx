@@ -1,3 +1,4 @@
+import { PassportBook } from "@/components/account/PassportBook";
 import type { Sign } from "@hov/astro/zodiac";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -140,6 +141,8 @@ export default async function PassportsPage({ params }: { params: Promise<{ loca
           })}
         </ul>
       )}
+
+      <PassportBook cards={cards} emblems={Object.fromEntries(Object.entries(emblems).map(([k, v]) => [k, typeof v === "string" ? v : v.src]))} />
 
       <PassportTools
         cards={cards}

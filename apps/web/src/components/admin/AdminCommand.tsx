@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -16,7 +17,7 @@ const T = {
 const PUBLIC: [string, string][] = [["/", "Home"], ["/shop", "Shop"], ["/journal", "Journal"], ["/zine", "Zine"], ["/help", "Help"], ["/salon", "Salon"], ["/venus", "Venus"], ["/matrix", "Matrix"], ["/tarot", "Tarot"], ["/readings", "Readings"], ["/hovapp", "HOV APP"]];
 
 /** Ctrl/⌘ K anywhere in the admin: jump to any section, piece, person, order or article. */
-export function AdminCommand({ sections, nav, icons, lang, dark, compact, keys = true }: { sections: string[]; nav: Record<string, string>; icons: Record<string, IconName>; lang: string; dark?: boolean; /** A round icon (next to the bell). */ compact?: boolean; /** Ctrl/⌘ K opens this one (only one per page). */ keys?: boolean }) {
+export function AdminCommand({ sections, nav, icons, lang, dark, compact, keys = true, onOpen }: { sections: string[]; nav: Record<string, string>; icons: Record<string, IconName>; lang: string; dark?: boolean; /** Called when the search opens (the phone menu closes itself). */ onOpen?: () => void; /** A round icon (next to the bell). */ compact?: boolean; /** Ctrl/⌘ K opens this one (only one per page). */ keys?: boolean }) {
   const t = T[lang as keyof typeof T] ?? T.en;
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -98,7 +99,7 @@ export function AdminCommand({ sections, nav, icons, lang, dark, compact, keys =
   return (
     <>
       {compact ? (
-        <button type="button" onClick={() => setOpen(true)} aria-label={t.open} title={t.open} className={cn("flex h-9 w-9 items-center justify-center rounded-full border", dark ? "border-white/15 text-white/70 hover:bg-white/10" : "border-black/10 text-black/60 hover:bg-black/5 dark:border-white/15 dark:text-white/70")}>
+        <button type="button" onClick={() => { setOpen(true); onOpen?.(); }} aria-label={t.open} title={t.open} className={cn("flex h-9 w-9 items-center justify-center rounded-full border", dark ? "border-white/15 text-white/70 hover:bg-white/10" : "border-black/10 text-black/60 hover:bg-black/5 dark:border-white/15 dark:text-white/70")}>
           <Icon name="search" className="h-4 w-4" />
         </button>
       ) : (
@@ -107,9 +108,10 @@ export function AdminCommand({ sections, nav, icons, lang, dark, compact, keys =
         <span className="flex-1 truncate">{t.open}</span>
       </button>
       )}
-      {open && (
-        <div className="fixed inset-0 z-[80] flex items-start justify-center bg-black/50 p-4 pt-[12vh]" onClick={() => setOpen(false)}>
-          <div className="w-full max-w-xl overflow-hidden rounded-2xl bg-white text-[#17151A] shadow-2xl dark:bg-[#18161B] dark:text-[#EDE8E0]" onClick={(e) => e.stopPropagation()}>
+      {/* On the page itself (not inside the menu that opened it): the whole screen on a phone, a window on a computer. */}
+      {open && createPortal(
+        <div className="fixed inset-0 z-[80] flex items-start justify-center bg-black/50 sm:p-4 sm:pt-[12vh]" onClick={() => setOpen(false)}>
+          <div role="dialog" aria-label={t.open} className="flex h-dvh w-full flex-col overflow-hidden bg-white sm:h-auto sm:max-w-xl sm:rounded-2xl text-[#17151A] shadow-2xl dark:bg-[#18161B] dark:text-[#EDE8E0]" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center gap-3 border-b border-black/10 px-4 dark:border-white/10">
               <Icon name="search" className="h-5 w-5 opacity-50" />
               <input
@@ -131,10 +133,11 @@ export function AdminCommand({ sections, nav, icons, lang, dark, compact, keys =
                   if (e.key === "Enter") go(hits[sel]);
                 }}
                 placeholder={t.ph}
-                className="h-14 flex-1 bg-transparent text-base outline-none"
+                className="h-14 min-w-0 flex-1 bg-transparent text-base outline-none"
               />
+              <button type="button" onClick={() => setOpen(false)} aria-label="✕" className="-mr-2 grid h-11 w-11 shrink-0 place-items-center text-lg opacity-60 sm:hidden">✕</button>
             </div>
-            <ul className="max-h-[60vh] overflow-y-auto p-2">
+            <ul className="min-h-0 flex-1 overflow-y-auto p-2 sm:max-h-[60vh]">
               {hits.map((h, i) => (
                 <li key={h.kind + h.href}>
                   <div className={cn("flex items-stretch rounded-lg", i === sel && "bg-[#7A1E4E]/10")} onMouseEnter={() => setSel(i)}>
@@ -156,9 +159,10 @@ export function AdminCommand({ sections, nav, icons, lang, dark, compact, keys =
               {!hits.length && <li className="px-3 py-6 text-center text-sm opacity-50">{t.none}</li>}
               {!q.trim() && <li className="px-3 pt-2 pb-1 text-[11px] opacity-50">{t.ex}</li>}
             </ul>
-            <p className="border-t border-black/10 px-4 py-2 text-[11px] opacity-50 dark:border-white/10">{t.hint}</p>
+            <p className="hidden border-t border-black/10 px-4 py-2 text-[11px] sm:block opacity-50 dark:border-white/10">{t.hint}</p>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

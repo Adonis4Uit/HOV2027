@@ -1,5 +1,6 @@
 "use client";
 import { AdminBell } from "./AdminBell";
+import { isInstalled, leaveAdmin } from "@/lib/admin-back";
 import { AdminCommand } from "./AdminCommand";
 import { MediaPickerHost } from "@/components/aistudio/MediaLibrary";
 import { VaultHost } from "@/components/aistudio/Vault";
@@ -75,6 +76,19 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
   useEffect(() => {
     if (stop) router.replace("/admin");
   }, [stop, router]);
+  // Installed as an app, a page of the site opens in this same window, with a button to come back here (lib/admin-back.ts).
+  useEffect(() => {
+    if (!isInstalled()) return;
+    const click = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const a = (e.target as Element | null)?.closest?.("a[target=_blank]") as HTMLAnchorElement | null;
+      if (!a || a.origin !== location.origin || a.hasAttribute("download") || /^\/(api|files|media|_next)\/|\.[a-z0-9]{2,5}$/i.test(a.pathname)) return;
+      e.preventDefault();
+      leaveAdmin(a.pathname + a.search + a.hash);
+    };
+    document.addEventListener("click", click);
+    return () => document.removeEventListener("click", click);
+  }, []);
   const setLang = async (l: string) => {
     await setMyLocale(l);
     router.replace(path, { locale: l });
@@ -87,7 +101,7 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
           <p className="font-display text-lg leading-none">House of Venus</p>
           <p className="mt-1 text-[10px] tracking-[0.3em] text-white/40 uppercase">{d.brand}</p>
         </div>
-        <div className="ml-auto flex items-center gap-1.5"><AdminCommand sections={sections} nav={d.nav} icons={ICONS} lang={lang} dark compact keys={false} /><AdminBell lang={lang} dark /></div>
+        <div className="ml-auto flex items-center gap-1.5"><AdminCommand sections={sections} nav={d.nav} icons={ICONS} lang={lang} dark compact keys={false} onOpen={() => setOpen(false)} /><AdminBell lang={lang} dark /></div>
       </div>
       <div className="relative min-h-0 flex-1">
       <nav onScroll={(e) => { const el = e.currentTarget; setMore(el.scrollTop + el.clientHeight < el.scrollHeight - 8); }} ref={(el) => { if (el && more === null) setMore(el.scrollHeight > el.clientHeight + 8); }} className="hov-admin-nav h-full space-y-1 overflow-y-auto px-3 py-6">
@@ -159,7 +173,7 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 lg:block">{rail}</aside>
       <div className={cn("fixed inset-0 z-50 lg:hidden", open ? "" : "pointer-events-none")}>
         <button type="button" aria-label="Close" onClick={() => setOpen(false)} className={cn("absolute inset-0 bg-black/50 transition-opacity", open ? "opacity-100" : "opacity-0")} />
-        <div className={cn("absolute inset-y-0 left-0 w-72 transition-transform duration-500", open ? "translate-x-0" : "-translate-x-full")}>{rail}</div>
+        <div className={cn(/* moved with «left», not with a transform: windows opened from inside it keep the size of the screen */ "absolute inset-y-0 w-72 transition-[left,visibility] duration-500", open ? "visible left-0" : "invisible -left-72")}>{rail}</div>
       </div>
       <div className="lg:pl-64">
         <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b border-black/5 bg-[#F6F3EE]/90 px-4 backdrop-blur lg:hidden dark:border-white/10 dark:bg-[#0E0D10]/90">

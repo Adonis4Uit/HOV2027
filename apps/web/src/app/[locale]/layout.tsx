@@ -6,6 +6,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Providers } from "./providers";
+import { AdminBack } from "@/components/layout/AdminBack";
 import { ShellGuard } from "@/components/layout/ShellGuard";
 import "../globals.css";
 
@@ -50,6 +51,7 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider>
           <ShellGuard />
+          <AdminBack />
           <Providers defaultTheme={siteTheme.mode}>{children}</Providers>
         </NextIntlClientProvider>
       </body>

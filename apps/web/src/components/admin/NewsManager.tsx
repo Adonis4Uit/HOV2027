@@ -9,6 +9,7 @@ import type { Podcast } from "@/lib/podcast";
 import { setSetting } from "@/lib/save-setting";
 import type { VenusPlus } from "@/lib/venus-plus";
 import { AREAS, NEWS, type NewsArea, type NewsItem } from "@/lib/whats-new";
+import { leaveAdmin } from "@/lib/admin-back";
 import { useToast } from "./Toaster";
 import { btnGhost, inputClass } from "./ui";
 
@@ -20,7 +21,7 @@ const T = {
   open: { pl: "Otwórz stronę", en: "Open the page", it: "Apri la pagina" },
   settings: { pl: "Ustawienia", en: "Settings", it: "Impostazione" },
   tryIt: { pl: "Wypróbuj w Lab Test", en: "Try it in Lab Test", it: "Provala nel Lab Test" },
-  sw: { pl: "Przełącznik", en: "Its switch", it: "Il suo interruttore" },
+  sw: { pl: "Zobacz wśród przełączników", en: "See it among the switches", it: "Vedi tra gli interruttori" },
   on: { pl: "Włączone", en: "On", it: "Acceso" },
   off: { pl: "Wyłączone", en: "Off", it: "Spento" },
   always: { pl: "Zawsze aktywne", en: "Always on", it: "Sempre attivo" },
@@ -31,7 +32,7 @@ const T = {
   offOnly: { pl: "tylko wyłączone", en: "off only", it: "solo spenti" },
   count: { pl: "nowości", en: "items", it: "novità" },
 } as const;
-const SEEN = "hov-news-seen";
+const SEEN = "hov-news-seen", VIEW = "hov-news-view";
 
 /** The list of new features, grouped by day, with filters, links and live on/off switches. */
 export function NewsManager({ plus, lab, podcast, capsule, pieceDay, features }: { plus: VenusPlus; lab: LabSettings; podcast: Podcast; capsule: Record<string, unknown>; pieceDay: Record<string, unknown>; features: Features }) {
@@ -44,12 +45,17 @@ export function NewsManager({ plus, lab, podcast, capsule, pieceDay, features }:
   const [st, setSt] = useState({ plus, lab, podcast, capsule, pieceDay, features });
   const [busy, setBusy] = useState<string | null>(null);
   const [seen, setSeen] = useState<string[] | null>(null);
+  const [back, setBack] = useState(false);
   // What was already seen in this browser: the rest is marked «new», then remembered.
   useEffect(() => {
     let prev: string[] = [];
     try { prev = JSON.parse(localStorage.getItem(SEEN) ?? "[]") as string[]; localStorage.setItem(SEEN, JSON.stringify(NEWS.map((n) => n.id))); } catch { /* storage blocked */ }
     setSeen(prev);
+    // Coming back from a page opened here: the same filters as before.
+    try { const s = JSON.parse(sessionStorage.getItem(VIEW) ?? "null") as { area: NewsArea | "all"; q: string; only: "all" | "on" | "off" } | null; if (s) { setArea(s.area); setQ(s.q); setOnly(s.only); } } catch { /* storage blocked */ }
+    setBack(true);
   }, []);
+  useEffect(() => { if (back) try { sessionStorage.setItem(VIEW, JSON.stringify({ area, q, only })); } catch { /* storage blocked */ } }, [back, area, q, only]);
 
   const isOn = (n: NewsItem): boolean | null => {
     const g = n.toggle;
@@ -137,7 +143,7 @@ export function NewsManager({ plus, lab, podcast, capsule, pieceDay, features }:
                   <p className="mt-2 text-sm leading-relaxed text-black/70 dark:text-white/70">{n.what[L]}</p>
                   <p className="mt-3 rounded-lg bg-black/[0.03] px-3 py-2 text-[13px] leading-relaxed dark:bg-white/[0.05]"><span className="mr-1 text-[10px] tracking-[0.18em] text-black/45 uppercase dark:text-white/45">{T.where[L]}:</span>{n.where[L]}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    {page && <a href={page} target="_blank" rel="noreferrer" className={btnGhost}><Icon name="external" className="h-4 w-4" /> {T.open[L]}</a>}
+                    {page && <a href={page} onClick={(e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); leaveAdmin(page); }} className={btnGhost}><Icon name="external" className="h-4 w-4" /> {T.open[L]}</a>}
                     {n.page && !page && <span className="inline-flex items-center px-1 font-mono text-[12px] text-black/45 dark:text-white/45">{n.page}</span>}
                     {n.admin && <a href={`/${L}${n.admin}`} className={btnGhost}><Icon name="settings" className="h-4 w-4" /> {n.admin === "/admin/labtest" ? T.tryIt[L] : T.settings[L]}</a>}
                     {n.toggle?.set === "feature" && <a href={`/${L}/admin/extras?tab=switches#f-${n.toggle.key}`} className={btnGhost}><Icon name="eye" className="h-4 w-4" /> {T.sw[L]}</a>}
