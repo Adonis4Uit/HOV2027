@@ -275,3 +275,13 @@ Admin › Images chooses the built-in set: «1» modern 2026 (default), «2» th
 `getMediaOverrides()` (`site-media.ts`). «Custom» on = own uploads in `site_media` win. Files live in Storage
 `media/gen/v1/…` and `media/gen/v3/…`, served through `/gen/<path>`. Details and job ids: `docs/media/generated.md`
 and `docs/HANDOFF.md` session 29.
+
+## Weight of the pages (22/12, session 39)
+- **Texts for the browser** are no longer inside every page. `scripts/i18n-ns.mjs` (part of `build`) finds the message groups used by client components → `src/lib/i18n-ns.json`;
+  `src/lib/i18n-store.ts` makes a version `it-<hash>`; `/i18n/it-<hash>.js` (`src/app/i18n/[file]/route.ts`) serves them, cached for a year; `components/layout/I18nProvider.tsx` hands them to next-intl.
+  Texts changed in the dashboard change the hash by themselves. The service worker and the offline pack of the HOV APP keep the file.
+- **Logo**: `public/brand/hov-logo-1.svg` (`#logo`, `#mark`), used with `<use href>` by `components/brand/Logo.tsx`. It is cached for a year: if the drawing changes, save it as `hov-logo-2.svg` and update the name.
+- **Oracle**: the layouts send only the changes made in the dashboard (`patches`), the cards' own texts are in the code.
+- **Videos** at the top of pages: `components/ui/useCalmVideo.ts` (after the load, never on slow or data-saving connections, paused off screen).
+- **3D**: every new scene uses `mountStage` (`lib/stage3d.ts`) or, with its own renderer, `glSeat` of `lib/gl-budget.ts`; reflected rooms are made with `studioLight` or `keepRoom`.
+

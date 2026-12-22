@@ -22,6 +22,14 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "lighter-pages", date: "2026-12-22", area: "site", page: "/",
+    title: l("Strona i aplikacja otwierają się szybciej", "The site and the app open faster", "Il sito e l'app si aprono più in fretta"),
+    what: l("Strony ważą od trzech do dziewięciu razy mniej: teksty i logo pobierają się raz. Filmy ruszają dopiero, gdy strona jest gotowa, i zatrzymują się poza ekranem.", "Pages weigh three to nine times less: texts and logo are downloaded once. Videos start only when the page is ready and stop when off screen.", "Le pagine pesano da tre a nove volte meno: testi e logo si scaricano una volta sola. I video partono solo quando la pagina è pronta e si fermano fuori dallo schermo."),
+    where: l("Na całej stronie i w aplikacji.", "The whole site and the app.", "Tutto il sito e l'app.") },
+  { id: "scenes-awake", date: "2026-12-22", area: "site", page: "/astrology",
+    title: l("Sceny 3D, które nie gasną", "3D scenes that never go blank", "Scene 3D che non si spengono"),
+    what: l("Na stronach z wieloma scenami 3D telefon trzyma włączone tylko te bliskie; pozostałe czekają i wracają, gdy się do nich zbliżasz.", "On pages with many 3D scenes the phone keeps only the near ones running; the others wait and come back as you get close.", "Nelle pagine con tante scene 3D il telefono tiene accese solo quelle vicine; le altre aspettano e tornano quando ti avvicini."),
+    where: l("Astrologia, planety, strony tkanin.", "Astrology, planets, fabric pages.", "Astrologia, pianeti, pagine dei tessuti.") },
   { id: "theme-spreads", date: "2026-12-22", area: "oracle", page: "/tarot#themes", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "themeSpreads" },
     title: l("Rozkłady na temat", "Spreads by theme", "Stese a tema"),
     what: l("Miłość, praca, nów i strój: cztery karty, które odwracasz po jednej. Z 22 arkanami domu albo z całą talią, także w PDF.", "Love, work, new Moon and outfit: four cards to turn one by one. With the house's 22 arcana or the whole deck, in PDF too.", "Amore, lavoro, luna nuova e outfit: quattro carte da girare una alla volta. Con i 22 arcani della casa o il mazzo intero, anche in PDF."),

@@ -2789,3 +2789,7 @@ virgo	21.5	Brigitte Bardot	1934-09-28
     **accounting file** (`components/admin/AccountingCsv.tsx`, Admin › Orders; orders, readings, reports and app payments of a month or a year, PLN column, no tests; orders and readings by order date, reports and app by payment date).
   - Skipped because they already exist: birthdays of saved people (my calendar), «why it is for you» on the product page (MyVenusMatch).
 - 17:57 owner (he is generating the missing cards, he will say when they are ready and will test everything): go on with the plan: things not done, improvements of what exists, always **code optimisation**, graphics to fix, 3D to improve; focus on the **site**, and whatever is added or improved goes in the **app at the same time**.
+  - **LIGHTER PAGES** (commits 2ce02ab, 566a210): measured before → after, compressed HTML: Home 328 → 108 KB, tarot 705 → 74, shop 284 → 64, HOV APP 205 → 30. Details in PROJECT.md «Weight of the pages».
+    Checked on a full build of the site (12 pages at 390 px, menu links, language change it → en → pl on the desktop, light and dark): no error, no missing text, one texts file for the whole visit.
+  - **3D scenes share the graphics card** (a95c0e8): `lib/gl-budget.ts` (`glSeat`, `keepRoom`): at most 4 awake scenes on phones, 8 on computers; far ones sleep and wake 350 px before they are seen.
+    Used by `mountStage`, PlanetGlobe, VenusAtlas. Checked on /it/astrology up and down. NOT tried on a real phone.
