@@ -13,6 +13,8 @@ import { SUPABASE_URL } from "@/lib/supabase/config";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+/** Made after the import to Storage: they live on the site server only (22/12, the centred number medallions). */
+const SERVER_ONLY = /^v[13]\/number\/\d+-c\.png$/;
 const seen = new Map<string, { ok: boolean; at: number }>();
 async function onServer(rel: string) {
   const c = seen.get(rel);
@@ -29,7 +31,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ path: s
   const area = /^(tryon|app)\//.test(rel) ? "app" : "site";
   let to = `${SUPABASE_URL}/storage/v1/object/public/media/gen/${enc}`;
   try {
-    if ((await getSettings()).filesUse[area] !== "supabase" && (await onServer(rel))) to = `${SITE_URL}/files/media/gen/${enc}`;
+    if ((SERVER_ONLY.test(rel) || (await getSettings()).filesUse[area] !== "supabase") && (await onServer(rel))) to = `${SITE_URL}/files/media/gen/${enc}`;
   } catch {
     /* Supabase copy */
   }

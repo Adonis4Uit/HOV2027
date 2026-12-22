@@ -143,27 +143,48 @@ async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | 
     const t0 = Date.now();
     // The model's own settings (Generators › rules › ⚙ next to the model) win over the product's.
     const mo = pol.opts?.[model] ?? {};
-    const opts: Record<string, unknown> = { temperature: mo.temperature ?? Number(p.temperature ?? 0.75), max_tokens: mo.maxTokens ?? maxTok, ...(mo.reasoning ? { reasoning_effort: mo.reasoning } : {}) };
+    const opts: Record<string, unknown> = { temperature: mo.temperature ?? Number(p.temperature ?? 0.75), max_tokens: mo.maxTokens ?? roomFor(model, maxTok), ...(mo.reasoning ? { reasoning_effort: mo.reasoning } : {}) };
     const wait = Math.max(10, Math.min(150, mo.timeout ?? job?.modelWait ?? 150));
     const firstSec = job?.first || undefined;
     if (job) await ev(jid, jkind, "info", "try", { model, msg: `${i + 1}/${chain.length} · ${route(model).p} · ${bill.get(model) ?? "?"} · temp ${opts.temperature} · max_tokens ${opts.max_tokens}${mo.reasoning ? ` · thinking ${mo.reasoning}` : ""} · wait ${Math.round(Math.min(wait, left / 1000 - 5))} s${firstSec ? ` · first word ${firstSec} s` : ""} · ~${Math.round((system.length + prompt.length) / 4).toLocaleString("en")} tokens in`, detail: { ...opts, provider: route(model).p, billing: bill.get(model) ?? null, promptChars: system.length + prompt.length, tokensInEst: Math.round((system.length + prompt.length) / 4), firstWord: firstSec ?? null } });
+    // Every call to the model, one by one, with its tokens (Admin › Reports › info › Tokens): asked, sent, written, thought, cut, thrown away.
+    const passes: Pass[] = [];
+    const call = async (why: Pass["why"], b: Record<string, unknown>, first?: number, sentChars = system.length + prompt.length) => {
+      const t1 = Date.now(), p0: Pass = { n: passes.length + 1, why, max: Number(b.max_tokens) || null, sentEst: Math.round(sentChars / 4), sent: null, out: null, think: null, total: null, finish: null, chars: null, ms: 0, kept: false, error: null, cost: null };
+      passes.push(p0);
+      try {
+        const x = await chat(model, b, wait, "nano", job?.deadline, first);
+        const u = (x.raw as { usage?: { total_tokens?: number; completion_tokens_details?: { reasoning_tokens?: number } }; choices?: { finish_reason?: string }[] } | null) ?? {};
+        Object.assign(p0, { sent: x.tin, out: x.tout, total: Number(u.usage?.total_tokens) || null, finish: u.choices?.[0]?.finish_reason ?? null, chars: x.text.length, ms: Date.now() - t1, cost: x.cost ?? null });
+        // Some providers say how many tokens went into thinking; for others it is what is left of the total.
+        p0.think = Number(u.usage?.completion_tokens_details?.reasoning_tokens) || (p0.total && p0.sent != null && p0.out != null && p0.total - p0.sent - p0.out > 0 ? p0.total - p0.sent - p0.out : null);
+        if (job) await ev(jid, jkind, p0.finish === "length" ? "warn" : "info", "tokens", { model, ms: p0.ms, msg: `call ${p0.n} (${why}) · max ${p0.max ?? "?"} · sent ${p0.sent ?? `~${p0.sentEst}`} · written ${p0.out ?? "?"}${p0.think ? ` · thinking ${p0.think}` : ""}${p0.total ? ` · total ${p0.total}` : ""} · ${p0.chars} characters · end: ${p0.finish ?? "?"}`, detail: { pass: { ...p0 } } });
+        return x;
+      } catch (e) {
+        p0.ms = Date.now() - t1; p0.error = (e instanceof Error ? e.message : "error").slice(0, 200);
+        if (job) await ev(jid, jkind, "warn", "tokens", { model, ms: p0.ms, msg: `call ${p0.n} (${why}) · max ${p0.max ?? "?"} · sent ~${p0.sentEst} · nothing usable: ${p0.error}`, detail: { pass: { ...p0 } } });
+        throw e;
+      }
+    };
     try {
       const body = { messages: [{ role: "system", content: system }, { role: "user", content: prompt }], ...opts };
       let r;
       try {
-        r = await chat(model, body, wait, "nano", job?.deadline, firstSec);
+        r = await call("first", body, firstSec);
       } catch (e) {
         // A thinking model that used all its tokens to think: once more with more room and little thinking.
         const m = e instanceof Error ? e.message : "";
         if (!/exhaust|output token limit|reasoning|too long \(more tokens\)/i.test(m)) throw e;
         if (job) await ev(jid, jkind, "warn", "retry-model", { model, msg: `${m.slice(0, 140)} → again with max_tokens 16000, reasoning low` });
-        r = await chat(model, { ...body, max_tokens: 16000, reasoning_effort: "low" }, wait, "nano", job?.deadline);
+        r = await call("room", { ...body, max_tokens: 16000, reasoning_effort: "low" });
       }
       // Cut at the token limit (the end of the report is missing): once more with all the room there is.
       if ((r.raw as { choices?: { finish_reason?: string }[] } | null)?.choices?.[0]?.finish_reason === "length" && Number(body.max_tokens) < 16000) {
-        if (job) await ev(jid, jkind, "warn", "cut", { model, msg: `stopped at ${body.max_tokens} tokens (text cut): again with 16000` });
-        r = await chat(model, { ...body, max_tokens: 16000 }, wait, "nano", job?.deadline);
+        const c1 = passes[passes.length - 1]!;
+        if (job) await ev(jid, jkind, "warn", "cut", { model, msg: `stopped at ${body.max_tokens} tokens (text cut after ${c1.chars} characters${c1.think ? `, ${c1.think} tokens went into thinking` : ""}): the piece is thrown away, the whole text is written again with 16000`, detail: { cutAt: body.max_tokens, tokensOut: c1.out, thinkingTokens: c1.think, chars: c1.chars, tail: r.text.slice(-400), next: 16000 } });
+        r = await call("cut", { ...body, max_tokens: 16000 });
       }
+      passes[passes.length - 1]!.kept = true;
       let text = pol.clean ? cleanReport(r.text) : r.text.replace(/\r/g, "").replace(/^```[a-z]*\n?|```$/g, "").replace(/\*\*/g, "").trim();
       text = fixElision(text, lang);
       if (text.length < need) throw new Error(`short (${text.length} of at least ${need} characters)`);
@@ -171,29 +192,36 @@ async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | 
       if (pol.langCheck && !langCheck(text, lang).ok) {
         const c0 = langCheck(text, lang);
         if (job) await ev(jid, jkind, "warn", "language", { model, msg: `mixed language (${c0.titles ?? "?"}/${c0.body ?? "?"}): translating once` });
-        const tr = await chat(model, { messages: [{ role: "system", content: `You translate texts into ${LANG[lang]}. Keep every line that starts with "## " as a title line (translate the title). Translate everything, change nothing else, add nothing.` }, { role: "user", content: text }], temperature: 0.2, max_tokens: body.max_tokens }, wait, "nano", job?.deadline);
+        const tr = await call("language", { messages: [{ role: "system", content: `You translate texts into ${LANG[lang]}. Keep every line that starts with "## " as a title line (translate the title). Translate everything, change nothing else, add nothing.` }, { role: "user", content: text }], temperature: 0.2, max_tokens: body.max_tokens }, undefined, text.length + 260);
         const t2 = pol.clean ? cleanReport(tr.text) : tr.text.trim();
         if (!langCheck(t2, lang).ok || t2.length < text.length * 0.6) throw new Error(`language (${c0.titles ?? "?"}/${c0.body ?? "?"} instead of ${lang})`);
         text = t2;
-        tin = (tin ?? 0) + (tr.tin ?? 0);
-        tout = (tout ?? 0) + (tr.tout ?? 0);
+        passes[passes.length - 1]!.kept = true;
       }
-      const c = await costOf(model, tin, tout, r.cost, subs).catch(() => null);
+      // What was really spent: every call, also the ones thrown away.
+      const sum = (k: "sent" | "out" | "think") => passes.reduce((a, x) => a + (x[k] ?? 0), 0);
+      tin = sum("sent") || tin; tout = sum("out") || tout;
+      const c = await costOf(model, tin, tout, passes.some((x) => x.cost != null) ? passes.reduce((a, x) => a + (x.cost ?? 0), 0) : r.cost, subs).catch(() => null);
       await log(model, t0, { ok: true, tokens_in: tin, tokens_out: tout, real_model: r.real, billing: c?.billing ?? null, cost_usd: c?.real ?? null, est_usd: c?.est ?? null });
       // What the model really answered, before the house cleaned and laid it out, and its thinking when it sends it.
       const msg0 = (r.raw as { choices?: { finish_reason?: string; message?: { reasoning?: string; reasoning_content?: string } }[] } | null)?.choices?.[0];
       const thinking = String(msg0?.message?.reasoning_content ?? msg0?.message?.reasoning ?? "").slice(0, 30000);
-      if (job) await ev(jid, jkind, "ok", "written", { model: r.real || model, ms: Date.now() - t0, msg: `${text.length} characters · ${tout ?? "?"} tokens out${c?.real != null ? ` · $${c.real.toFixed(4)}` : ""}`, detail: { tokensIn: tin, tokensOut: tout, finish: msg0?.finish_reason ?? null, cost: c?.real ?? c?.est ?? null, billing: c?.billing ?? null, raw: String(r.text ?? "").slice(0, 60000), thinking: thinking || null, final: text.length } });
+      if (job) await ev(jid, jkind, "ok", "written", { model: r.real || model, ms: Date.now() - t0, msg: `${text.length} characters · ${tout ?? "?"} tokens out${c?.real != null ? ` · $${c.real.toFixed(4)}` : ""}`, detail: { tokensIn: tin, tokensOut: tout, thinkingTokens: sum("think") || null, passes, firstMax: body.max_tokens, finish: msg0?.finish_reason ?? null, cost: c?.real ?? c?.est ?? null, billing: c?.billing ?? null, raw: String(r.text ?? "").slice(0, 60000), thinking: thinking || null, final: text.length } });
       return { ok: true as const, text, model: r.real || model, ms: Date.now() - t0, cost: c?.real ?? c?.est ?? null, tried: errors } satisfies WriteOut;
     } catch (e) {
       const msg = (e instanceof Error ? e.message : "error").slice(0, 200);
       errors.push(`${model}: ${msg}`);
       await log(model, t0, { ok: false, error: msg });
-      if (job) await ev(jid, jkind, "error", "failed", { model, ms: Date.now() - t0, msg, detail: { hint: hintOf(msg) } });
+      if (job) await ev(jid, jkind, "error", "failed", { model, ms: Date.now() - t0, msg, detail: { hint: hintOf(msg), passes } });
     }
   }
   return { ok: false as const, error: errors.join(" · ").slice(0, 900) || "no model (check the policy: models, exclusions, free only)", tried: errors } satisfies WriteOut;
 }
+
+/** One call to a model. why: first · room = it had no room left for the text · cut = the text was cut · language = translated once. */
+type Pass = { n: number; why: "first" | "room" | "cut" | "language"; max: number | null; sentEst: number; sent: number | null; out: number | null; think: number | null; total: number | null; finish: string | null; chars: number | null; ms: number; kept: boolean; error: string | null; cost: number | null };
+/** Thinking models count their thoughts in max_tokens: they get room for both, or the text is always cut (Gemini, 22/12). Unused room costs nothing. */
+const roomFor = (model: string, max: number) => (/gemini|deepseek|qwen-?3|thinking|-r1|gpt-oss|glm-4\.[5-9]|kimi-k2/i.test(model) ? Math.min(16000, max + 8000) : max);
 
 /** What the admin can do about an error (shown in the terminal). */
 function hintOf(msg: string): string {
