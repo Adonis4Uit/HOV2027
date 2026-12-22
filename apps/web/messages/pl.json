@@ -9898,5 +9898,94 @@
     "tap": "Dotknij miesiąca.",
     "open": "Cała energia {n}",
     "together": "Porównaj dwa horoskopy"
+  },
+  "Constellation": {
+    "kicker": "Niebo Twojego znaku",
+    "title": "Gwiazdozbiór: {sign}",
+    "lead": "Przesuń palcem po gwiazdach: połączą się złotą nitką. To prawdziwe gwiazdy, w swoich miejscach na niebie.",
+    "draw": "Narysuj za mnie",
+    "again": "Jeszcze raz",
+    "done": "Gotowe: gwiazdozbiór świeci w całości.",
+    "count": "gwiazd"
+  },
+  "WeekRing": {
+    "label": "Siedem dni, siedem planet",
+    "prev": "Poprzedni dzień",
+    "next": "Następny dzień",
+    "moon": "Księżyc: {sign}",
+    "tip": {
+      "Sun": "Dzień Słońca: pokaż się. Złoto, ulubiona rzecz, śniadanie bez pośpiechu.",
+      "Moon": "Dzień Księżyca: miękko i spokojnie. Dzianina, perła, cicha lista na tydzień.",
+      "Mars": "Dzień Marsa: działaj. Czerwony akcent, mocne buty, trudny telefon z głowy.",
+      "Mercury": "Dzień Merkurego: rozmowy i pomysły. Wzory, chusta, wiadomość, na którą czekają.",
+      "Jupiter": "Dzień Jowisza: myśl szeroko. Obfity krój, granat, prośba o coś większego.",
+      "Venus": "Dzień Wenus: piękno i spotkania. Jedwab, zapach, coś kupionego z miłością.",
+      "Saturn": "Dzień Saturna: porządek. Klasyka, naprawiony guzik, uporządkowana szafa."
+    }
+  },
+  "RetroLoop": {
+    "title": "Dlaczego wydaje się, że się cofa",
+    "lead": "Żadna planeta nie zawraca. To jak wyprzedzanie na autostradzie: wolniejszy samochód przez chwilę wydaje się jechać do tyłu.",
+    "choose": "Wybierz planetę",
+    "earth": "Ziemia",
+    "above": "Orbity widziane z góry",
+    "sky": "Droga na niebie, widziana z Ziemi",
+    "play": "Odtwórz",
+    "stop": "Zatrzymaj",
+    "slider": "Przesuń czas",
+    "forward": "{planet} idzie naprzód wśród gwiazd, jak zwykle.",
+    "backInner": "Retrogradacja: {planet} przechodzi między nami a Słońcem i nas wyprzedza. Na niebie rysuje pętlę do tyłu.",
+    "backOuter": "Retrogradacja: teraz to Ziemia wyprzedza Marsa, a on przez chwilę zostaje w tyle. Na niebie rysuje pętlę.",
+    "note": "Rysunek uproszczony: orbity jako koła, pętla powiększona. Prawdziwe daty są powyżej."
+  },
+  "VenusStar": {
+    "title": "Wenus, gwiazda wieczorna i poranna",
+    "lead": "Przez kilka miesięcy świeci po zachodzie Słońca, potem znika i wraca przed świtem. Tu widzisz ją nad horyzontem Twojego miasta.",
+    "evening": "Gwiazda wieczorna",
+    "morning": "Gwiazda poranna",
+    "hidden": "Schowana w blasku Słońca",
+    "eveningText": "Słońce zachodzi o {sun}, Wenus około {venus}: masz {h} godz. {m} min, żeby ją zobaczyć, nisko nad dachami.",
+    "morningText": "Wenus wschodzi około {venus}, Słońce o {sun}: świeci sama przez {h} godz. {m} min przed świtem.",
+    "hiddenText": "W tych dniach jest zbyt blisko Słońca, żeby ją zobaczyć. Przesuń suwak, a znajdziesz dzień jej powrotu.",
+    "look": "Patrz na {side}",
+    "dir": {
+      "N": "północ",
+      "NE": "północny wschód",
+      "E": "wschód",
+      "SE": "południowy wschód",
+      "S": "południe",
+      "SW": "południowy zachód",
+      "W": "zachód",
+      "NW": "północny zachód"
+    },
+    "slider": "Dzień, przez następny rok",
+    "eveningFrom": "Wieczorem: od {a} do {b}",
+    "morningFrom": "Rano: od {a} do {b}",
+    "town": "Miasto",
+    "here": "Tu, gdzie jestem",
+    "useMine": "Użyj mojego miejsca",
+    "note": "{town}. Godziny w czasie Twojego telefonu, z dokładnością do kilku minut; daty co pięć dni. Położenie zostaje na Twoim urządzeniu."
+  },
+  "SeasonOrbit": {
+    "title": "Ziemia wokół Słońca",
+    "lead": "Oś Ziemi jest pochylona zawsze w tę samą stronę: stąd pory roku. Znak Słońca to ten, który widać za nim.",
+    "sunIn": "Słońce w {sign}",
+    "season": {
+      "spring": "Wiosna na północy",
+      "summer": "Lato na północy",
+      "autumn": "Jesień na północy",
+      "winter": "Zima na północy"
+    },
+    "light": "W Warszawie {h} godz. {m} min światła.",
+    "door": {
+      "spring": "Równonoc wiosenna",
+      "summer": "Przesilenie letnie",
+      "autumn": "Równonoc jesienna",
+      "winter": "Przesilenie zimowe"
+    },
+    "play": "Odtwórz rok",
+    "stop": "Zatrzymaj",
+    "slider": "Dzień roku",
+    "note": "Odległości i wielkości nie są w skali. Obracasz palcem."
   }
 }

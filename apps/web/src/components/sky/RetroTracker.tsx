@@ -3,11 +3,12 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
 import type { Station } from "@/lib/sky";
+import { RetroLoop } from "./RetroLoop";
 import { BODY_GLYPH } from "@/lib/sky";
 import type { Sign } from "@hov/astro/zodiac";
 
 /** Mercury, Venus and Mars: moving forward or backward now, until when, and the next time they turn. */
-export async function RetroTracker({ stations, image, signs }: { stations: Station[]; image?: string; signs: Record<string, string> }) {
+export async function RetroTracker({ stations, image, signs, loop }: { stations: Station[]; image?: string; signs: Record<string, string>; loop?: boolean }) {
   const t = await getTranslations("Retro");
   const tb = await getTranslations("Astrology.bodies");
   const fmt = await getFormatter();
@@ -44,6 +45,7 @@ export async function RetroTracker({ stations, image, signs }: { stations: Stati
             );
           })}
         </div>
+        {loop && <RetroLoop />}
       </div>
     </div>
   );

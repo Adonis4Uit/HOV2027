@@ -1,4 +1,5 @@
 "use client";
+import { ElementSpheres } from "@/components/astrology/ElementSpheres";
 import { HeroBack } from "@/components/ui/HeroBack";
 import { useFeature } from "@/components/ui/SiteUi";
 import { StyleDossier } from "@/components/calculator/StyleDossier";
@@ -41,6 +42,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PORTRAITS, cover, video, traits, shop }: { /** Colours, fabrics and silhouette of every sign (Admin › Venus features). */ traits?: Record<string, LocalTraits>; shop?: boolean; initial: Initial; initialCity: CityOption | null; portraits: Record<string, StaticImageData | string>; cover?: string; video?: { src: string; focus: string; opacity: number } | null }) {
   const t = useTranslations("Calculator");
   const back = useFeature("heroBack");
+  const spheres = useFeature("elementSpheres");
   const ts = useTranslations("Signs");
   const tsIn = useTranslations("SignsIn");
   const tStyle = useTranslations("Style");
@@ -504,6 +506,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
               {traits?.[venus] && <VenusTraits traits={traits[venus]} anchors className="col-span-12 min-w-0 border-t border-hairline pt-12" />}
 
               <div className="col-span-12 grid gap-10 border-t border-hairline pt-12 md:grid-cols-12">
+                {spheres && <ElementSpheres scores={chart.elementScores} names={elements} label={t("result.elementTitle")} className="md:col-span-12" />}
                 <div className="md:col-span-5">
                   <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("result.elementTitle")}</p>
                   <p className="mt-5 font-display text-5xl">{elements[chart.dominantElement]}</p>

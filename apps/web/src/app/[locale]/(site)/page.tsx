@@ -70,7 +70,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         />
       </section>
     ),
-    weekAhead: <WeekAhead events={weekAhead()} image={ui["decor.night-window"]} signs={signs} />,
+    weekAhead: <WeekAhead ring={features.weekRing !== false} events={weekAhead()} image={ui["decor.night-window"]} signs={signs} />,
     venusNow: (
       <section className="mx-auto max-w-[1440px] hov-x py-16 md:py-20">
         <VenusNow v={vn} emblem={imgs.emblems[vn.sign]} signs={signs} signsIn={signsIn} />

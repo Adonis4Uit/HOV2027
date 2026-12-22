@@ -20,12 +20,16 @@ import { EmblemWheel } from "@/components/ui/EmblemWheel";
 import { MyAstroCard } from "@/components/astrology/MyAstroCard";
 import { Link } from "@/i18n/navigation";
 import { signNames } from "@/lib/i18n-helpers";
+import { PALETTES } from "@/lib/style";
 import type { SectionKey } from "@/lib/sections";
 import { getSettings } from "@/lib/settings";
 import { getSiteImages, getUiMedia, ph, type Img } from "@/lib/site-media";
 import { BODY_GLYPH, ingresses, moonMonth, retrograde, skyNow } from "@/lib/sky";
 import { eclipticLongitude } from "@hov/astro";
 import { MoonCalendar } from "@/components/sky/MoonCalendar";
+import { SeasonOrbit } from "@/components/sky/SeasonOrbit";
+import { VenusStar } from "@/components/sky/VenusStar";
+import { venusStarYear } from "@/lib/venus-star";
 import { RetroTracker } from "@/components/sky/RetroTracker";
 import { EclipseCalendar } from "@/components/sky/EclipseCalendar";
 import { nextEclipses } from "@/lib/eclipses";
@@ -60,7 +64,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
   const settings = await getSettings();
   if (!settings.sections.astrology) notFound();
   const t = await getTranslations("Astrology");
-  const { signs } = await signNames();
+  const { signs, signsIn } = await signNames();
   const th = await getTranslations("Horoscope");
   const tpl = await getTranslations("Planets");
   const tho = await getTranslations("Houses");
@@ -254,6 +258,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       {settings.plus.tools.seasons && (
         <section id="seasons" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
           <SeasonWheel />
+          {settings.features.seasonOrbit !== false && <SeasonOrbit start={now.toISOString()} signs={signs} signsIn={signsIn} colours={SIGNS.map((s) => PALETTES[s][1])} />}
         </section>
       )}
 
@@ -267,8 +272,15 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
 
       {/* ——— Retrogrades ——— */}
       <section id="retro" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
-        <RetroTracker stations={stations} image={ui["decor.orrery"]} signs={signs} />
+        <RetroTracker stations={stations} image={ui["decor.orrery"]} signs={signs} loop={settings.features.retroLoop !== false} />
       </section>
+
+      {/* ——— Venus, evening and morning star ——— */}
+      {settings.features.venusStar !== false && (
+        <section id="venus-star" className="mx-auto max-w-[1440px] scroll-mt-24 hov-x pt-20 md:pt-28">
+          <VenusStar year={venusStarYear(now)} from={now.toISOString()} />
+        </section>
+      )}
 
       {/* ——— Eclipses ——— */}
       {settings.features.venusAtlas !== false && (

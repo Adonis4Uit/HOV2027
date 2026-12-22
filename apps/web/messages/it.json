@@ -9898,5 +9898,94 @@
     "tap": "Tocca un mese.",
     "open": "Tutta l'energia {n}",
     "together": "Confronta due temi natali"
+  },
+  "Constellation": {
+    "kicker": "Il cielo del tuo segno",
+    "title": "La costellazione: {sign}",
+    "lead": "Passa il dito sulle stelle: un filo d'oro le unisce. Sono stelle vere, ognuna al suo posto nel cielo.",
+    "draw": "Disegnala per me",
+    "again": "Ancora una volta",
+    "done": "Fatto: tutta la costellazione è accesa.",
+    "count": "stelle"
+  },
+  "WeekRing": {
+    "label": "Sette giorni, sette pianeti",
+    "prev": "Giorno prima",
+    "next": "Giorno dopo",
+    "moon": "Luna: {sign}",
+    "tip": {
+      "Sun": "Il giorno del Sole: fatti vedere. Oro, il tuo capo preferito, una colazione lenta.",
+      "Moon": "Il giorno della Luna: morbido e calmo. Maglia, una perla, la lista della settimana.",
+      "Mars": "Il giorno di Marte: agisci. Un tocco di rosso, scarpe decise, la telefonata difficile fatta.",
+      "Mercury": "Il giorno di Mercurio: discorsi e idee. Fantasie, un foulard, il messaggio che aspettano.",
+      "Jupiter": "Il giorno di Giove: pensa in grande. Un taglio ampio, blu notte, chiedi qualcosa in più.",
+      "Venus": "Il giorno di Venere: bellezza e incontri. Seta, un profumo, qualcosa comprato con amore.",
+      "Saturn": "Il giorno di Saturno: ordine. Classici, un bottone ricucito, l'armadio in ordine."
+    }
+  },
+  "RetroLoop": {
+    "title": "Perché sembra tornare indietro",
+    "lead": "Nessun pianeta torna indietro. È come un sorpasso in autostrada: per un attimo l'auto più lenta sembra andare all'indietro.",
+    "choose": "Scegli il pianeta",
+    "earth": "Terra",
+    "above": "Le orbite viste dall'alto",
+    "sky": "La strada nel cielo, vista dalla Terra",
+    "play": "Avvia",
+    "stop": "Ferma",
+    "slider": "Fai scorrere il tempo",
+    "forward": "{planet} va avanti tra le stelle, come sempre.",
+    "backInner": "Retrogrado: {planet} passa tra noi e il Sole e ci sorpassa. Nel cielo disegna un cappio all'indietro.",
+    "backOuter": "Retrogrado: adesso è la Terra che sorpassa Marte, e lui per un po' resta indietro. Nel cielo disegna un cappio.",
+    "note": "Disegno semplificato: orbite rotonde e cappio ingrandito. Le date vere sono qui sopra."
+  },
+  "VenusStar": {
+    "title": "Venere, stella della sera e del mattino",
+    "lead": "Per qualche mese brilla dopo il tramonto, poi sparisce e torna prima dell'alba. Qui la vedi sull'orizzonte della tua città.",
+    "evening": "Stella della sera",
+    "morning": "Stella del mattino",
+    "hidden": "Nascosta nella luce del Sole",
+    "eveningText": "Il Sole tramonta alle {sun}, Venere verso le {venus}: hai {h} h {m} min per vederla, bassa sopra i tetti.",
+    "morningText": "Venere sorge verso le {venus}, il Sole alle {sun}: brilla da sola per {h} h {m} min prima dell'alba.",
+    "hiddenText": "In questi giorni è troppo vicina al Sole per vederla. Sposta il cursore e trovi il giorno in cui torna.",
+    "look": "Guarda a {side}",
+    "dir": {
+      "N": "nord",
+      "NE": "nord-est",
+      "E": "est",
+      "SE": "sud-est",
+      "S": "sud",
+      "SW": "sud-ovest",
+      "W": "ovest",
+      "NW": "nord-ovest"
+    },
+    "slider": "Giorno, nel prossimo anno",
+    "eveningFrom": "Di sera: dal {a} al {b}",
+    "morningFrom": "Al mattino: dal {a} al {b}",
+    "town": "Città",
+    "here": "Qui, dove sono",
+    "useMine": "Usa la mia posizione",
+    "note": "{town}. Orari del tuo telefono, precisi a qualche minuto; le date vanno di cinque giorni in cinque giorni. La posizione resta sul tuo dispositivo."
+  },
+  "SeasonOrbit": {
+    "title": "La Terra intorno al Sole",
+    "lead": "L'asse della Terra pende sempre dalla stessa parte: da qui le stagioni. Il segno del Sole è quello che gli sta dietro.",
+    "sunIn": "Il Sole in {sign}",
+    "season": {
+      "spring": "Primavera al nord",
+      "summer": "Estate al nord",
+      "autumn": "Autunno al nord",
+      "winter": "Inverno al nord"
+    },
+    "light": "A Varsavia {h} h {m} min di luce.",
+    "door": {
+      "spring": "Equinozio di primavera",
+      "summer": "Solstizio d'estate",
+      "autumn": "Equinozio d'autunno",
+      "winter": "Solstizio d'inverno"
+    },
+    "play": "Avvia l'anno",
+    "stop": "Ferma",
+    "slider": "Giorno dell'anno",
+    "note": "Distanze e grandezze non sono in scala. Si gira con il dito."
   }
 }

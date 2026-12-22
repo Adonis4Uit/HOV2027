@@ -9898,5 +9898,94 @@
     "tap": "Tap a month.",
     "open": "The whole energy {n}",
     "together": "Compare two birth charts"
+  },
+  "Constellation": {
+    "kicker": "The sky of your sign",
+    "title": "The constellation of {sign}",
+    "lead": "Move your finger over the stars: a gold thread joins them. They are real stars, each in its place in the sky.",
+    "draw": "Draw it for me",
+    "again": "Once more",
+    "done": "Done: the whole constellation is shining.",
+    "count": "stars"
+  },
+  "WeekRing": {
+    "label": "Seven days, seven planets",
+    "prev": "Previous day",
+    "next": "Next day",
+    "moon": "Moon: {sign}",
+    "tip": {
+      "Sun": "The Sun's day: show yourself. Gold, your favourite piece, a slow breakfast.",
+      "Moon": "The Moon's day: soft and calm. Knitwear, a pearl, a quiet list for the week.",
+      "Mars": "The day of Mars: act. A red accent, strong shoes, the hard phone call done.",
+      "Mercury": "The day of Mercury: talks and ideas. Prints, a scarf, the message they are waiting for.",
+      "Jupiter": "The day of Jupiter: think big. A generous cut, navy, ask for something more.",
+      "Venus": "The day of Venus: beauty and meetings. Silk, a scent, something bought with love.",
+      "Saturn": "The day of Saturn: order. Classics, a mended button, a tidy wardrobe."
+    }
+  },
+  "RetroLoop": {
+    "title": "Why it seems to go backwards",
+    "lead": "No planet turns back. It is like overtaking on a motorway: for a moment the slower car seems to move backwards.",
+    "choose": "Choose the planet",
+    "earth": "Earth",
+    "above": "The orbits seen from above",
+    "sky": "The path in the sky, seen from the Earth",
+    "play": "Play",
+    "stop": "Pause",
+    "slider": "Move time",
+    "forward": "{planet} moves forward among the stars, as usual.",
+    "backInner": "Retrograde: {planet} passes between us and the Sun and overtakes us. In the sky it draws a loop backwards.",
+    "backOuter": "Retrograde: now it is the Earth that overtakes Mars, and for a while he falls behind. In the sky he draws a loop.",
+    "note": "A simplified drawing: round orbits, the loop enlarged. The real dates are above."
+  },
+  "VenusStar": {
+    "title": "Venus, evening star and morning star",
+    "lead": "For some months she shines after sunset, then she disappears and comes back before dawn. Here she is over the horizon of your town.",
+    "evening": "Evening star",
+    "morning": "Morning star",
+    "hidden": "Hidden in the light of the Sun",
+    "eveningText": "The Sun sets at {sun}, Venus at about {venus}: you have {h} h {m} min to see her, low over the roofs.",
+    "morningText": "Venus rises at about {venus}, the Sun at {sun}: she shines alone for {h} h {m} min before sunrise.",
+    "hiddenText": "These days she is too close to the Sun to be seen. Move the slider to find the day she comes back.",
+    "look": "Look {side}",
+    "dir": {
+      "N": "north",
+      "NE": "north-east",
+      "E": "east",
+      "SE": "south-east",
+      "S": "south",
+      "SW": "south-west",
+      "W": "west",
+      "NW": "north-west"
+    },
+    "slider": "Day, over the next year",
+    "eveningFrom": "In the evening: from {a} to {b}",
+    "morningFrom": "In the morning: from {a} to {b}",
+    "town": "Town",
+    "here": "Here, where I am",
+    "useMine": "Use my place",
+    "note": "{town}. Times are those of your phone, right to a few minutes; dates go by five days. Your position stays on your device."
+  },
+  "SeasonOrbit": {
+    "title": "The Earth round the Sun",
+    "lead": "The Earth's axis always leans the same way: that makes the seasons. The Sun's sign is the one that stands behind it.",
+    "sunIn": "The Sun in {sign}",
+    "season": {
+      "spring": "Spring in the north",
+      "summer": "Summer in the north",
+      "autumn": "Autumn in the north",
+      "winter": "Winter in the north"
+    },
+    "light": "In Warsaw {h} h {m} min of light.",
+    "door": {
+      "spring": "Spring equinox",
+      "summer": "Summer solstice",
+      "autumn": "Autumn equinox",
+      "winter": "Winter solstice"
+    },
+    "play": "Play the year",
+    "stop": "Pause",
+    "slider": "Day of the year",
+    "note": "Distances and sizes are not to scale. Turn it with a finger."
   }
 }
