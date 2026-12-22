@@ -19,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths: { p: string; prio: number; freq: MetadataRoute.Sitemap[number]["changeFrequency"]; mod?: string }[] = [
     { p: "", prio: 1, freq: "daily" },
     { p: "/extra", prio: 0.6, freq: "weekly" },
+    ...(settings.clientNews.on ? [{ p: "/whats-new", prio: 0.4, freq: "weekly" as const }] : []),
     { p: "/today", prio: 0.6, freq: "daily" },
     { p: "/privacy", prio: 0.2, freq: "yearly" }, { p: "/terms", prio: 0.2, freq: "yearly" }, { p: "/shipping", prio: 0.2, freq: "yearly" }, { p: "/ai", prio: 0.2, freq: "yearly" },
   ];

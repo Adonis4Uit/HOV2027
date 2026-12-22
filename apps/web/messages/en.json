@@ -932,7 +932,9 @@
       "passports": "Venus Passports",
       "reports": "Reports",
       "documents": "My documents",
-      "size": "My size"
+      "size": "My size",
+      "calendar": "My calendar",
+      "year": "My year"
     },
     "planets": {
       "sun": "Sun",
@@ -3268,7 +3270,9 @@
       "sign": "Venus signs",
       "article": "Journal",
       "page": "Pages and tools"
-    }
+    },
+    "preview": "Preview",
+    "openIt": "Open"
   },
   "Recent": {
     "title": "Recently viewed",
@@ -3446,7 +3450,8 @@
       "7": "Reflection",
       "8": "Power",
       "9": "Completion"
-    }
+    },
+    "mine": "My calendar"
   },
   "GiftReading": {
     "kicker": "A reading as a gift",
@@ -4977,6 +4982,11 @@
       "kicker": "Your day",
       "title": "Birthday",
       "text": "The exact solar return, the card of your year and a gift from the house."
+    },
+    "news": {
+      "kicker": "News",
+      "title": "What's new",
+      "text": "The latest tools, pages and surprises."
     }
   },
   "DateNight": {
@@ -9417,5 +9427,117 @@
         "keep": "On a hanger, never folded"
       }
     }
+  },
+  "NameNumber": {
+    "title": "The number of your name",
+    "lead": "Type your name, a stage name or a brand. Every letter has a value, and the sum tells how that name sounds to others.",
+    "name": "Name, stage name or brand",
+    "other": "Version {n}",
+    "ph": {
+      "0": "Anna Kowalska",
+      "1": "Ania K.",
+      "2": "A. Kowalska"
+    },
+    "add": "Compare another version",
+    "remove": "Remove",
+    "date": "Birth date, to compare with your life path",
+    "empty": "Type a name and the letters turn into numbers.",
+    "venus": "This is the number of Venus: beauty, harmony, love.",
+    "withYou": "With your life path {n}",
+    "same": "The name says the same as your date: strong and consistent.",
+    "friends": "The name supports your path: it sounds natural.",
+    "challenge": "The name pushes you elsewhere: good for a stage and for change.",
+    "neutral": "Name and path walk side by side, with no tension.",
+    "note": "Letters with accents count as their plain ones.",
+    "deep": "The full reading of the name is in the numerology reading."
+  },
+  "MyCalendar": {
+    "title": "My calendar",
+    "lead": "The Moon, Venus, transits to your chart, personal days and the birthdays of the people in your passports, in one place.",
+    "needBirth": "Add your birth date to see personal days and transits.",
+    "addBirth": "Complete your profile",
+    "prev": "Previous month",
+    "next": "Next month",
+    "month": "This month",
+    "quiet": "A quiet day, nothing in the sky.",
+    "path": "A day in tune with your life path.",
+    "moonIn": "Moon in {sign}",
+    "ics": "Add to the phone",
+    "icsLead": "The next 12 months as a file for your phone's calendar. Added once, it does not update by itself.",
+    "legend": {
+      "new": "new Moon",
+      "full": "full Moon",
+      "venus": "Venus changes sign",
+      "transit": "transits",
+      "birthday": "birthdays",
+      "parcel": "parcel"
+    },
+    "new": {
+      "title": "New Moon in {sign}",
+      "note": "Start softly: one new piece."
+    },
+    "full": {
+      "title": "Full Moon in {sign}",
+      "note": "An evening for the outfit waiting for an occasion."
+    },
+    "venus": {
+      "title": "Venus enters {sign}",
+      "note": "A new taste for the coming weeks."
+    },
+    "transit": {
+      "title": "{planet}: {aspect}, {point}"
+    },
+    "mine": {
+      "title": "Your birthday",
+      "note": "You turn {n}."
+    },
+    "birthday": {
+      "title": "Birthday: {name}",
+      "note": "Turns {n}"
+    },
+    "return": {
+      "title": "Your solar return",
+      "note": "The Sun comes back to where it was when you were born."
+    },
+    "parcel": {
+      "title": "The day of your parcel",
+      "note": "Order #{n}"
+    }
+  },
+  "MyYear": {
+    "title": "My {year}",
+    "lead": "Your year with House of Venus, in a few numbers.",
+    "empty": "This year we are just getting to know each other. Here is the card that goes with it.",
+    "banner": "The recap, the card of the year and a first look at the next.",
+    "shareTitle": "{name}'s year",
+    "share": "Picture for stories",
+    "venusIn": "Venus in {sign}",
+    "path": "life path {n}",
+    "cardOf": "The card of {year}",
+    "nextTitle": "And {year}?",
+    "personal": "Personal year {n}",
+    "needBirth": "Add your birth date to see the card of the year and your personal year.",
+    "addBirth": "Complete your profile",
+    "go": {
+      "tarot": "Draw the card of the day",
+      "passport": "Create a Venus passport"
+    },
+    "f": {
+      "orders": "{n, plural, one {order} other {orders}}",
+      "reports": "{n, plural, one {report} other {reports}}",
+      "readings": "{n, plural, one {reading} other {readings}}",
+      "people": "{n, plural, one {saved passport} other {saved passports}}",
+      "cards": "{n, plural, one {card of the day} other {cards of the day}}",
+      "diary": "{n, plural, one {diary note} other {diary notes}}",
+      "scans": "{n, plural, one {colour scan} other {colour scans}}",
+      "hearts": "{n, plural, one {favourite piece} other {favourite pieces}}",
+      "points": "Venus Points earned"
+    }
+  },
+  "ClientNews": {
+    "title": "What's new",
+    "lead": "New tools, pages and surprises of House of Venus, latest first.",
+    "open": "Take a look",
+    "empty": "News will appear here soon."
   }
 }

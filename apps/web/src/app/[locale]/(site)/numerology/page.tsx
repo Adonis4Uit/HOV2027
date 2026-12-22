@@ -16,6 +16,8 @@ import { PythagorasSquare } from "@/components/numerology/PythagorasSquare";
 import { dayNumber, NUMBER_PLANET } from "@/lib/numerology";
 import { getOracleHelpers } from "@/lib/oracle";
 import { pickLang } from "@/lib/tarot";
+import { NameNumber } from "@/components/numerology/NameNumber";
+import { getSettings } from "@/lib/settings";
 import { Cycles, NumberCompat } from "@/components/numerology/Cycles";
 import { CoupleNumbers } from "@/components/numerology/CoupleNumbers";
 
@@ -69,6 +71,8 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
           </div>
         </div>
       </section>
+
+      {(await getSettings()).features.nameNumber !== false && <section id="name" className="mx-auto max-w-[1440px] scroll-mt-28 px-6 pt-24 md:pt-32"><NameNumber /></section>}
 
       {/* The letters */}
       <section className="mx-auto max-w-[1440px] px-6 pt-24 md:pt-32">

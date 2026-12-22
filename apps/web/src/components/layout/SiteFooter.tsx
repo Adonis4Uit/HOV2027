@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Logo, Mark } from "@/components/brand/Logo";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
-import type { Contact } from "@/lib/settings";
+import { getSettings, type Contact } from "@/lib/settings";
 import { labelOf, type FooterCol, type PaymentMethod } from "@/lib/site-structure";
 import { NewsletterForm } from "./NewsletterForm";
 import { linkAllowed, SECTIONS_DEFAULT, type Sections } from "@/lib/sections";
@@ -49,6 +49,8 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
   const socials = (["instagram", "tiktok", "facebook", "pinterest"] as const).map((n) => [n, contact[n]] as const).filter(([, url]) => url);
   const t = await getTranslations("Footer");
   const tc = await getTranslations("Comfort");
+  const tcn = await getTranslations("ClientNews");
+  const news = (await getSettings()).clientNews.on;
   const [ta, tsg] = await Promise.all([getTranslations("Astrology"), getTranslations("Signs")]);
   const sky = skyNow();
   const tp = ta.raw("phases") as string[];
@@ -122,6 +124,7 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
             {contact.email && <a href={`mailto:${contact.email}`} className="text-sm transition-colors hover:text-gold">{contact.email}</a>}
             {contact.phone && <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="font-mono text-xs text-muted hover:text-ink">{contact.phone}</a>}
             <p className="font-mono text-[10px] tracking-[0.24em] text-muted uppercase">{contact.address || t("signature")}</p>
+            {news && <Link href="/whats-new" className="text-sm transition-colors hover:text-gold">{tcn("title")} →</Link>}
             {sections.comfort !== false && (
               <ComfortButton
                 className="mt-2"

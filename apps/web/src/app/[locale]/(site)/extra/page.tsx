@@ -38,6 +38,7 @@ export default async function ExtraPage({ params }: { params: Promise<{ locale: 
     { key: "care", href: "/care", icon: "atelier", show: s.features.careGuide },
     { key: "birthday", href: "/birthday", icon: "gift", show: s.features.birthdaySurprise },
   ];
+  if (s.clientNews.on) list.push({ key: "news", href: "/whats-new", icon: "star", show: true });
   const cards = list.filter((c) => c.show);
   // «With pictures» theme (Admin › Extra › Settings): each tile's picture (Admin › Images › Extra page) appears from the
   // middle of the tile, fading in from left to right; «classic» keeps the plain tiles.

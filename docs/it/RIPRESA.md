@@ -36,8 +36,7 @@ sito e della dashboard esiste in polacco (predefinito), inglese e italiano.
   fa in parole semplici; se scade senza risposta, non rilanciarla finché non ti rispondo. SQL salvato in supabase/sql/.
 - Funzioni edge con codice nel repo (hov-gen, hov-ai, hov-deep, hov-mail…): si pubblicano come «stub» che importa il
   file da raw.githubusercontent.com/Adonis4Uit/HOV2027/<commit completo>/supabase/functions/<nome>/index.ts, dopo il push.
-  Oggi: hov-gen v16 e hov-vision v13 (commit 3b87128720710df39d9e427e2b2ea21363505917; hov-vision ora è uno stub e
-  legge le chiavi incollate), hov-deep v9 (commit c567d0624100919418b4880ed4e2344e286c25a2), hov-ai v22 (e0ee94c…).
+  Oggi: hov-gen v17, hov-deep v10, hov-vision v14 (tutte sul commit 02f668eaa1cf352a794a22a264154b8bcf9bc610), hov-ai v22 (e0ee94c…).
 - Prodotti dei report: la funzione del database gen_order legge SOLO i prodotti salvati (site_settings ai_gen). Un report
   nuovo messo in lib/gen-defaults.json va unito ai salvati (SQL in HANDOFF sessione 37, 15:08) o non si può ordinare.
 - Prova del PDF dei report in locale: copia lib/pdf/markdown-pdf.ts con font standard (vedi HANDOFF 15:23) + pdftoppm.

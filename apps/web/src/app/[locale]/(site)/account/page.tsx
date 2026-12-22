@@ -8,6 +8,7 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { getSiteImages, ph } from "@/lib/site-media";
 import { destinyMatrix, numerology } from "@/lib/numerology";
+import { getSettings } from "@/lib/settings";
 import { getSession } from "@/lib/supabase/server";
 import { pickLang } from "@/lib/tarot";
 import type { Sign } from "@hov/astro/zodiac";
@@ -46,6 +47,11 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
   const core = matrix ? arcanum(matrix.core) : null;
   const money = (n: number, c: string) => fmt.number(Number(n), { style: "currency", currency: c, maximumFractionDigits: 0 });
 
+  // «My year» invites from December to the end of January.
+  const today = new Date(), mon = today.getMonth();
+  const recapYear = mon === 0 ? today.getFullYear() - 1 : today.getFullYear();
+  const yearOn = (mon === 11 || (mon === 0 && recapYear >= 2026)) && (await getSettings()).features.myYear !== false;
+  const tyr = await getTranslations("MyYear");
   const staff = profile?.role && profile.role !== "customer";
   // «My profile as PDF»: the sky, the numbers and the matrix in one document (idea 50).
   const tst = await getTranslations("Style");
@@ -72,6 +78,12 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
             </span>
           </span>
           <span className="flex items-center gap-3 text-[11px] tracking-[0.24em] uppercase">{t("overview.adminCta")} <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+        </Link>
+      )}
+      {yearOn && (
+        <Link href={`/account/year?y=${recapYear}`} className="group flex items-center justify-between gap-5 rounded-[18px] bg-[linear-gradient(120deg,#3b1d2c,#0C0B0D_70%)] p-6 text-[#F5EEE1] md:p-8 xl:col-span-2">
+          <span><span className="block font-display text-3xl leading-tight">{tyr("title", { year: recapYear })}</span><span className="mt-1 block text-sm text-[#F5EEE1]/75">{tyr("banner")}</span></span>
+          <Icon name="arrow" className="h-5 w-5 shrink-0 text-[#E3C98F] transition-transform group-hover:translate-x-1" />
         </Link>
       )}
       {birth && venus && <div className="xl:col-span-2"><YourDay venus={venus} birthDate={birth} /></div>}

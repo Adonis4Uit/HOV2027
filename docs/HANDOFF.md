@@ -2567,3 +2567,14 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   AI: `/api/venus-guide`, `supabase/functions/_shared/guide.ts` in hov-gen, hov-deep, hov-vision. Guide: `docs/VENUS-FEATURES.md`.
   Checked at 390 and 1280 px (no page errors, no sideways scroll, fabrics really move, editor save and presets with a pretend save).
   Not checked: a real save in the dashboard, speed on a real phone.
+- 22/12 03:15 pushed (02f668e) and checked live. Edge functions redeployed as stubs of commit 02f668eaa1cf352a794a22a264154b8bcf9bc610:
+  hov-gen v17, hov-deep v10, hov-vision v14 (they answer; no real report written with the new guide yet).
+- 22/12 03:20 in progress: block 2 (61 name number, 77 personal calendar, 85 my year, 92 search with previews, C public novelties).
+- 22/12 04:00 done, block 2. 61: `numerology/NameNumber.tsx` (/numerology#name). 77: `lib/my-calendar.ts`, `account/MyCalendar.tsx`,
+  /account/calendar?m=YYYY-MM, file `/api/me/calendar-ics` (12 months, signed-in only). 85: `account/YearRecap.tsx`, /account/year?y=
+  (counts of the member's own rows, test orders left out; card and personal year; picture 1080×1920 drawn in the browser), banner in
+  the overview in December and January. 92: `/api/search-index` (picture, price, colours, text, all the tools) and `SearchPalette`
+  (large preview at the side on computers). C: /whats-new, `lib/client-news.ts`, setting `client_news`, box and «clients see it» in
+  Admin › What's new, link in the footer, Extra and search. Switches: nameNumber, myCalendar, myYear, searchPreview.
+  Tested with a pretend member (no database rows): not tested with a real account, nor the share picture on a phone.
+- NEXT: new skins and icon sets (max 40 Higgsfield credits, cheap models), then the HOV APP standalone offline.

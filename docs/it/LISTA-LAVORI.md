@@ -8,7 +8,7 @@
 **Approvati da Adonis il 22/12 ore 01:59 (in corso, in quest'ordine)**
 1. ✅ (fatte il 22/12 02:30) Idee 3D: 14 Luna con le fasi · 15 eclissi · 17 gioielli dei segni · 19 passaporto a libretto · 22 tessuti che si muovono · 42 badge d'oro.
 ✅ **FATTO 22/12 03:00 (richiesta 02:29, con le 12 schede «Edycja garderoby»):** (a) Tarocchi: scelta del mazzo in alto, prima della carta, con la nota che vale per tutto il sito · (b) pagina di ogni Venere e passaporto con gli stessi contenuti, link che aprono il punto e il segno giusti · (c) palette e tessuti nuovi dalle schede (6 colori / fantasie, 6 tessuti, silhouette, mix), ovunque · (d) editor in admin per segno, con «predefinito», «Origine» (com'era fino a oggi) e preset con nome (palette, tessuti o insieme) · (e) immagini nuove dei tessuti.
-2. Idee: 61 numero del nome · 77 calendario personale · 85 «il mio anno» · 92 ricerca con anteprime · C pagina pubblica delle novità.
+2. ✅ (fatte il 22/12 04:00) Idee: 61 numero del nome · 77 calendario personale · 85 «il mio anno» · 92 ricerca con anteprime · C pagina pubblica delle novità.
 3. Nuove skin e set di icone: al massimo 40 crediti Higgsfield, solo modelli economici.
 4. HOV APP standalone, che funziona anche senza internet.
 - Correzioni di Adonis (precedenza): ✅ novità in ordine di data · ✅ perla dell'ascendente con il segno · ✅ ricerca dal menu nero a tutto schermo · ✅ «Apri la pagina» nella stessa finestra e ritorno allo stesso punto.

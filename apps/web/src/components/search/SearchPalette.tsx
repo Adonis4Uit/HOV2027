@@ -4,12 +4,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Icon, type IconName } from "@/components/icons/Icon";
-import { useSiteUi } from "@/components/ui/SiteUi";
+import { useFeature, useSiteUi } from "@/components/ui/SiteUi";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
-type Item = { type: "piece" | "sign" | "article" | "page"; title: string; sub: string; href: string; image?: string; keys: string };
+type Item = { type: "piece" | "sign" | "article" | "page"; title: string; sub: string; href: string; image?: string; text?: string; price?: string; colours?: string[]; keys: string };
 const RECENT = "hov.search.recent";
 const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").replace(/ł/g, "l").toLowerCase();
 const ICON: Record<Item["type"], IconName> = { piece: "shop", sign: "venus", article: "journal", page: "star" };
@@ -35,6 +35,7 @@ export function SearchPalette() {
   const locale = useLocale();
   const router = useRouter();
   const { media } = useSiteUi();
+  const rich = useFeature("searchPreview");
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [items, setItems] = useState<Item[] | null>(null);
@@ -75,7 +76,7 @@ export function SearchPalette() {
     };
   }, [open, items, locale]);
 
-  const results = useMemo(() => {
+  const found = useMemo(() => {
     if (!items) return [];
     const words = fold(q).split(/\s+/).filter(Boolean);
     if (!words.length) return items.filter((i) => i.type === "page").slice(0, 8);
@@ -91,6 +92,8 @@ export function SearchPalette() {
       .slice(0, 24)
       .map((x) => x.i);
   }, [items, q]);
+  // The order of the arrows is the order on the screen: by group.
+  const results = useMemo(() => (["piece", "sign", "article", "page"] as const).flatMap((g) => found.filter((r) => r.type === g)), [found]);
   useEffect(() => setActive(0), [q]);
 
   const go = (it: Item) => {
@@ -108,10 +111,11 @@ export function SearchPalette() {
   if (!open || typeof document === "undefined") return null;
   const groups = (["piece", "sign", "article", "page"] as const).map((g) => ({ g, list: results.filter((r) => r.type === g) })).filter((x) => x.list.length);
   let idx = -1;
+  const seen = rich ? groups.flatMap((x) => x.list)[active] : undefined;
   return createPortal(
     <div className="fixed inset-0 z-[90] flex items-start justify-center px-3 pt-[8vh] md:pt-[12vh]" role="dialog" aria-modal="true" aria-label={t("open")}>
       <button type="button" aria-label={t("close")} onClick={() => setOpen(false)} className="absolute inset-0 animate-[hov-fade-in_.25s_both] bg-black/50 backdrop-blur-sm" />
-      <div className="relative w-full max-w-2xl animate-[hov-pop_.35s_ease-out] overflow-hidden rounded-3xl border border-hairline bg-bg shadow-[0_40px_120px_-30px_rgba(0,0,0,.6)]">
+      <div className={`relative w-full ${rich ? "max-w-2xl lg:max-w-5xl" : "max-w-2xl"} animate-[hov-pop_.35s_ease-out] overflow-hidden rounded-3xl border border-hairline bg-bg shadow-[0_40px_120px_-30px_rgba(0,0,0,.6)]`}>
         <div className="flex items-center gap-3 border-b border-hairline px-5">
           <Icon name="search" className="h-5 w-5 text-gold" />
           <input
@@ -128,7 +132,8 @@ export function SearchPalette() {
           />
           <kbd className="hidden rounded border border-hairline px-1.5 py-0.5 font-mono text-[10px] text-muted md:block">Esc</kbd>
         </div>
-        <div className="max-h-[60vh] overflow-y-auto p-3">
+        <div className={rich ? "lg:grid lg:grid-cols-[minmax(0,1fr)_380px]" : undefined}>
+        <div className={cn("overflow-y-auto p-3", rich ? "max-h-[72vh] lg:h-[62vh]" : "max-h-[60vh]")}>
           {!items ? (
             <p className="p-6 text-center text-sm text-muted">…</p>
           ) : !q.trim() && recent.length ? (
@@ -153,20 +158,41 @@ export function SearchPalette() {
                 idx += 1;
                 const me = idx;
                 return (
-                  <button key={it.href} type="button" onMouseEnter={() => setActive(me)} onClick={() => go(it)} className={cn("flex w-full items-center gap-4 rounded-2xl px-3 py-2.5 text-left transition-colors", active === me ? "bg-surface" : "")}>
-                    <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-surface text-gold">
-                      {it.image ? <Image src={it.image} alt="" fill sizes="44px" className="object-cover" /> : <Icon name={ICON[it.type]} className="h-5 w-5" />}
+                  <button key={it.href} type="button" onMouseEnter={() => setActive(me)} onFocus={() => setActive(me)} onClick={() => go(it)} className={cn("flex w-full items-center gap-4 rounded-2xl px-3 text-left transition-colors", rich ? "py-2" : "py-2.5", active === me ? "bg-surface" : "")}>
+                    <span className={cn("relative flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-surface text-gold", rich ? (g === "piece" ? "h-[88px] w-[66px]" : "h-[60px] w-[60px]") : "h-11 w-11")}>
+                      {it.image ? <Image src={it.image} alt="" fill sizes="88px" className="object-cover object-top" /> : <Icon name={ICON[it.type]} className="h-5 w-5" />}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[15px]">{it.title}</span>
-                      <span className="block truncate text-xs text-muted">{it.sub}</span>
+                      <span className={cn("block text-[15px] leading-snug", !rich && "truncate")}>{it.title}</span>
+                      <span className={cn("block text-[13px] leading-snug text-muted", rich ? "line-clamp-2" : "truncate")}>{it.sub}</span>
+                      {rich && it.colours && <span aria-hidden className="mt-1.5 flex gap-1">{it.colours.map((c) => <span key={c} className="h-3 w-3 rounded-full ring-1 ring-black/10 dark:ring-white/20" style={{ background: c }} />)}</span>}
                     </span>
-                    {active === me && <span className="text-gold">↵</span>}
+                    {rich && it.price ? <span className="shrink-0 text-[15px]">{it.price}</span> : active === me && <span aria-hidden className="text-gold">↵</span>}
                   </button>
                 );
               })}
             </div>
           ))}
+        </div>
+          {/* On computers: what is behind the chosen result, before opening it. */}
+          {rich && (
+            <aside aria-label={t("preview")} className="hidden h-[62vh] flex-col overflow-hidden border-l border-hairline lg:flex">
+              {seen && (
+                <div key={seen.href} className="flex min-h-0 flex-1 animate-[hov-fade-in_.3s_both] flex-col">
+                  <span className="relative block min-h-0 flex-1 bg-surface">
+                    {seen.image ? <Image src={seen.image} alt="" fill sizes="380px" className="object-cover object-top" /> : <span className="absolute inset-0 grid place-items-center text-gold"><Icon name={ICON[seen.type]} className="h-14 w-14" /></span>}
+                  </span>
+                  <span className="block p-5">
+                    <span className="flex items-baseline justify-between gap-3"><span className="font-display text-2xl leading-tight">{seen.title}</span>{seen.price && <span className="shrink-0 text-lg">{seen.price}</span>}</span>
+                    {seen.sub && seen.sub !== seen.text && <span className="mt-1 block text-sm text-muted">{seen.sub}</span>}
+                    {seen.text && <span className="mt-3 line-clamp-4 text-sm leading-relaxed">{seen.text}</span>}
+                    {seen.colours && <span aria-hidden className="mt-3 flex gap-1.5">{seen.colours.map((c) => <span key={c} className="h-6 w-6 rounded-full ring-1 ring-black/10 dark:ring-white/20" style={{ background: c }} />)}</span>}
+                    <button type="button" onClick={() => go(seen)} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-ink px-6 text-sm text-bg hover:bg-plum">{t("openIt")}</button>
+                  </span>
+                </div>
+              )}
+            </aside>
+          )}
         </div>
         <p className="hidden border-t border-hairline px-5 py-2.5 text-[11px] text-muted md:block">{t("tip")}</p>
       </div>

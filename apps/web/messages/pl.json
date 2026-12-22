@@ -932,7 +932,9 @@
       "passports": "Paszporty Wenus",
       "reports": "Raporty",
       "documents": "Moje dokumenty",
-      "size": "Mój rozmiar"
+      "size": "Mój rozmiar",
+      "calendar": "Mój kalendarz",
+      "year": "Mój rok"
     },
     "planets": {
       "sun": "Słońce",
@@ -3268,7 +3270,9 @@
       "sign": "Znaki Wenus",
       "article": "Journal",
       "page": "Strony i narzędzia"
-    }
+    },
+    "preview": "Podgląd",
+    "openIt": "Otwórz"
   },
   "Recent": {
     "title": "Ostatnio oglądane",
@@ -3446,7 +3450,8 @@
       "7": "Refleksja",
       "8": "Siła",
       "9": "Domknięcie"
-    }
+    },
+    "mine": "Mój kalendarz"
   },
   "GiftReading": {
     "kicker": "Czytanie w prezencie",
@@ -4977,6 +4982,11 @@
       "kicker": "Twój dzień",
       "title": "Urodziny",
       "text": "Dokładny powrót Słońca, karta Twojego roku i prezent od domu."
+    },
+    "news": {
+      "kicker": "Nowości",
+      "title": "Co nowego",
+      "text": "Najnowsze narzędzia, strony i niespodzianki."
     }
   },
   "DateNight": {
@@ -9417,5 +9427,117 @@
         "keep": "Na wieszaku, nie składać"
       }
     }
+  },
+  "NameNumber": {
+    "title": "Liczba Twojego imienia",
+    "lead": "Wpisz imię i nazwisko, pseudonim albo nazwę marki. Każda litera ma swoją wartość, a suma pokazuje, jak to imię brzmi dla innych.",
+    "name": "Imię, pseudonim lub marka",
+    "other": "Wersja {n}",
+    "ph": {
+      "0": "Anna Kowalska",
+      "1": "Ania K.",
+      "2": "A. Kowalska"
+    },
+    "add": "Porównaj z inną wersją",
+    "remove": "Usuń",
+    "date": "Data urodzenia, żeby porównać ze ścieżką życia",
+    "empty": "Wpisz imię, a litery zamienią się w liczby.",
+    "venus": "To liczba Wenus: piękno, harmonia, miłość.",
+    "withYou": "Z Twoją ścieżką życia {n}",
+    "same": "Imię mówi to samo, co Twoja data: silnie i spójnie.",
+    "friends": "Imię wspiera Twoją ścieżkę: brzmi naturalnie.",
+    "challenge": "Imię popycha Cię w inną stronę: dobre na scenę i do zmian.",
+    "neutral": "Imię i ścieżka idą obok siebie, bez napięcia.",
+    "note": "Litery z ogonkami i akcentami liczą się jak podstawowe.",
+    "deep": "Pełna lektura imienia jest w odczycie numerologicznym."
+  },
+  "MyCalendar": {
+    "title": "Mój kalendarz",
+    "lead": "Księżyc, Wenus, tranzyty do Twojego horoskopu, dni osobiste i urodziny osób z Twoich paszportów w jednym miejscu.",
+    "needBirth": "Dodaj datę urodzenia, żeby zobaczyć dni osobiste i tranzyty.",
+    "addBirth": "Uzupełnij profil",
+    "prev": "Poprzedni miesiąc",
+    "next": "Następny miesiąc",
+    "month": "W tym miesiącu",
+    "quiet": "Spokojny dzień, bez wydarzeń na niebie.",
+    "path": "Dzień w zgodzie z Twoją ścieżką życia.",
+    "moonIn": "Księżyc w {sign}",
+    "ics": "Dodaj do telefonu",
+    "icsLead": "Najbliższe 12 miesięcy jako plik do kalendarza telefonu. Dodany raz, nie odświeża się sam.",
+    "legend": {
+      "new": "nów",
+      "full": "pełnia",
+      "venus": "Wenus zmienia znak",
+      "transit": "tranzyty",
+      "birthday": "urodziny",
+      "parcel": "paczka"
+    },
+    "new": {
+      "title": "Nów w {sign}",
+      "note": "Zacznij spokojnie: jedna nowa rzecz."
+    },
+    "full": {
+      "title": "Pełnia w {sign}",
+      "note": "Wieczór na strój, który czeka na okazję."
+    },
+    "venus": {
+      "title": "Wenus wchodzi w {sign}",
+      "note": "Nowy smak na najbliższe tygodnie."
+    },
+    "transit": {
+      "title": "{planet}: {aspect}, {point}"
+    },
+    "mine": {
+      "title": "Twoje urodziny",
+      "note": "Kończysz {n, plural, one {# rok} few {# lata} other {# lat}}."
+    },
+    "birthday": {
+      "title": "Urodziny: {name}",
+      "note": "{n, plural, one {# rok} few {# lata} other {# lat}}"
+    },
+    "return": {
+      "title": "Twoja rewolucja solarna",
+      "note": "Słońce wraca tam, gdzie było w chwili Twoich narodzin."
+    },
+    "parcel": {
+      "title": "Dzień Twojej paczki",
+      "note": "Zamówienie #{n}"
+    }
+  },
+  "MyYear": {
+    "title": "Mój rok {year}",
+    "lead": "Twój rok w House of Venus, w kilku liczbach.",
+    "empty": "W tym roku dopiero się poznajemy. Oto karta, która mu towarzyszy.",
+    "banner": "Podsumowanie, karta roku i pierwsze spojrzenie na następny.",
+    "shareTitle": "Rok: {name}",
+    "share": "Obraz do relacji",
+    "venusIn": "Wenus w {sign}",
+    "path": "ścieżka życia {n}",
+    "cardOf": "Karta roku {year}",
+    "nextTitle": "A w {year}?",
+    "personal": "Rok osobisty {n}",
+    "needBirth": "Dodaj datę urodzenia, a zobaczysz kartę roku i rok osobisty.",
+    "addBirth": "Uzupełnij profil",
+    "go": {
+      "tarot": "Wyciągnij kartę dnia",
+      "passport": "Stwórz paszport Wenus"
+    },
+    "f": {
+      "orders": "{n, plural, one {zamówienie} few {zamówienia} other {zamówień}}",
+      "reports": "{n, plural, one {raport} few {raporty} other {raportów}}",
+      "readings": "{n, plural, one {odczyt} few {odczyty} other {odczytów}}",
+      "people": "{n, plural, one {zapisany paszport} few {zapisane paszporty} other {zapisanych paszportów}}",
+      "cards": "{n, plural, one {karta dnia} few {karty dnia} other {kart dnia}}",
+      "diary": "{n, plural, one {wpis w dzienniku} few {wpisy w dzienniku} other {wpisów w dzienniku}}",
+      "scans": "{n, plural, one {skan kolorów} few {skany kolorów} other {skanów kolorów}}",
+      "hearts": "{n, plural, one {ulubiona rzecz} few {ulubione rzeczy} other {ulubionych rzeczy}}",
+      "points": "zdobytych Venus Point"
+    }
+  },
+  "ClientNews": {
+    "title": "Co nowego",
+    "lead": "Nowe narzędzia, strony i niespodzianki House of Venus, od najświeższych.",
+    "open": "Zobacz",
+    "empty": "Wkrótce pojawią się tu nowości."
   }
 }

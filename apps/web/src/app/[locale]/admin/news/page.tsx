@@ -29,7 +29,7 @@ export default async function AdminNews({ params }: { params: Promise<{ locale: 
   return (
     <>
       <PageHead title={T.title[L]} lead={T.lead[L]} />
-      <NewsManager plus={s.plus} lab={s.lab} podcast={s.podcast} capsule={raw.capsule ?? {}} pieceDay={raw.piece_day ?? {}} features={s.features} />
+      <NewsManager plus={s.plus} lab={s.lab} podcast={s.podcast} capsule={raw.capsule ?? {}} pieceDay={raw.piece_day ?? {}} features={s.features} client={s.clientNews} />
     </>
   );
 }

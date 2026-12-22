@@ -17,7 +17,7 @@ export default async function AccountLayout({ children, params }: { children: Re
   const t = await getTranslations("Account");
   const set = await getSettings();
   const lab = set.lab;
-  const hide = [!lab.certificate && "certificates", !lab.club && "club", !set.plus.tools.sizeGuide && "size"].filter(Boolean) as string[];
+  const hide = [!lab.certificate && "certificates", !lab.club && "club", !set.plus.tools.sizeGuide && "size", set.features.myCalendar === false && "calendar", set.features.myYear === false && "year"].filter(Boolean) as string[];
   const ts = await getTranslations("SignsIn");
   const first = (profile?.full_name ?? user.email ?? "").split(" ")[0];
   const venus = profile?.venus_sign as Sign | null;

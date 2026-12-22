@@ -52,7 +52,7 @@ Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa i
 - Scartate: 4, 11, 22, 28.
 
 ## Approvate il 22/12 (01:59)
-- Dalle 120: 61 numero del nome · 77 calendario personale · 85 «il mio anno» · 92 ricerca con anteprime. Anche HOV APP standalone e nuove skin / set di icone (max 40 crediti).
+- ✅ (22/12) Dalle 120: 61 numero del nome · 77 calendario personale · 85 «il mio anno» · 92 ricerca con anteprime. Anche HOV APP standalone e nuove skin / set di icone (max 40 crediti).
 
 ## Da approvare — le 120 del 20/12, numeri 31-120 (Adonis le sta guardando)
 - **Matrice** 31 semi-3D a schermo intero (fatto) · 32 animazione del calcolo · 33 arcano + carta + capo per ogni punto ·
@@ -143,7 +143,7 @@ Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per 
 ## Da approvare (proposte del 21/12)
 - A — nell'app HOV anche le piccole immagini nel testo dei report (oggi solo sul sito).
 - B — il buono regalo acquistabile direttamente dal negozio (quando c'è Stripe): pagamento, invio automatico della cartolina via e-mail.
-- C — 👍 (approvata 22/12) in Admin › Novità un riquadro «Novità per le clienti» da mostrare sul sito (pagina pubblica delle novità).
+- C — ✅ (22/12) in Admin › Novità un riquadro «Novità per le clienti» da mostrare sul sito (pagina pubblica delle novità).
 
 ## Da approvare (proposte del 20/12)
 

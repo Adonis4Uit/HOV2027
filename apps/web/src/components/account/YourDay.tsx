@@ -3,6 +3,7 @@ import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { MoonGlyph } from "@/components/sky/MoonGlyph";
 import { Link } from "@/i18n/navigation";
 import { personalCycles } from "@/lib/numerology";
+import { getSettings } from "@/lib/settings";
 import { skyNow } from "@/lib/sky";
 
 const ASPECT = ["same", "quiet", "sextile", "square", "trine", "quiet", "opposition"] as const;
@@ -13,6 +14,7 @@ export async function YourDay({ venus, birthDate }: { venus: Sign; birthDate: st
   const ts = await getTranslations("SignsIn");
   const ta = await getTranslations("Astrology");
   const tm = await getTranslations("MoonCal");
+  const mine = (await getSettings()).features.myCalendar !== false;
   const sky = skyNow();
   const moon = sky.planets.find((p) => p.body === "Moon")!;
   const dist = (SIGNS.indexOf(moon.sign) - SIGNS.indexOf(venus) + 12) % 12;
@@ -43,7 +45,7 @@ export async function YourDay({ venus, birthDate }: { venus: Sign; birthDate: st
         </div>
       </div>
       <div className="mt-6 flex flex-wrap gap-4 border-t border-hairline pt-4 text-[10px] tracking-[0.2em] uppercase">
-        <Link href="/astrology#moon" className="text-muted hover:text-ink">{t("calendar")} →</Link>
+        {mine ? <Link href="/account/calendar" className="text-muted hover:text-ink">{t("mine")} →</Link> : <Link href="/astrology#moon" className="text-muted hover:text-ink">{t("calendar")} →</Link>}
         <Link href="/numerology" className="text-muted hover:text-ink">{t("numbers")} →</Link>
       </div>
     </div>

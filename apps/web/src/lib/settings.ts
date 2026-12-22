@@ -8,6 +8,7 @@ import { HERO_KEYS, VIDEO_PICKS, type HeroVideoKey, type VideoPick } from "./her
 import { normalizeUserMenu, USER_MENU_DEFAULT, type UserMenu } from "./user-menu";
 import { NOTICE_DEFAULT, normalizeNotices, type NoticeConfig } from "@/lib/notices";
 import { normalizeTheme, THEME_DEFAULT, type SiteTheme } from "@/lib/site-themes";
+import { CLIENT_NEWS_DEFAULT, normalizeClientNews, type ClientNews } from "@/lib/client-news";
 import { setTints, type VenusTraits } from "@/lib/venus-traits";
 import { normalizeTraits, tintsOf, TRAITS_DEFAULT } from "@/lib/venus-traits-server";
 import { FEATURES_DEFAULT, normalizeFeatures, type Features } from "@/lib/features";
@@ -169,6 +170,8 @@ export type SiteSettings = {
   extras: ExtrasSettings;
   /** Colours, fabrics and silhouette of the twelve Venus signs (Admin › Venus features). */
   venusTraits: VenusTraits;
+  /** Public page of the novelties (Admin › What's new). */
+  clientNews: ClientNews;
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -224,6 +227,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   features: FEATURES_DEFAULT,
   extras: EXTRAS_DEFAULT,
   venusTraits: TRAITS_DEFAULT,
+  clientNews: CLIENT_NEWS_DEFAULT,
   contact: { email: "hov@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "https://www.instagram.com/houseofvenus.pl", pinterest: "", tiktok: "https://www.tiktok.com/@houseofvenus.pl", facebook: "https://www.instagram.com/houseofvenus.pl", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
 };
 
@@ -254,6 +258,7 @@ export async function getSettings(): Promise<SiteSettings> {
       features: normalizeFeatures(m.features),
       extras: normalizeExtras(m.extras),
       venusTraits,
+      clientNews: normalizeClientNews(m.client_news),
       appBrand: normalizeAppBrand(m.app_brand),
       contact: { ...DEFAULT_SETTINGS.contact, ...((m.contact as Contact) ?? {}) },
       sections: normalizeSections(m.sections),
