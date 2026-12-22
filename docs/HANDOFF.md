@@ -2834,3 +2834,16 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   10. List of readings under the box: nicer, with a divider between box and list.
   11. Turn on «Make an offer» (test).
   12. Then go on with the next block and everything else.
+- 20:31 → night, answers to the list (branch `tsc`, then main):
+  1. `components/numerology/NineSteps.tsx` + new `StairsStage.tsx` (three.js spiral staircase; tap, turn, or the nine numbers below).
+  2. Medallions centred and cut round, both sets, on the site server: `~/hov-files/public/media/gen/{v1,v3}/number/N-c.png`; paths in `lib/media-set-paths.ts`; `/gen` route serves them always from the server.
+  3. `components/reports/ReportShelf.tsx` made again (switch `reportShelf`): spines with readable titles, the chosen book comes in front as a 3D volume.
+  4. `components/venus/SignWardrobe.tsx`: hangers on the rail, a rail for every row.
+  5. Table `ai_live` (migration `ai_live`, SQL in `supabase/sql/2026-12-22_ai_live.sql`; staff read only): `whileLive()` in every `providers.ts` writes a row while a model answers. Strip `components/admin/AiStrip.tsx`, page `/admin/ailive` (`AiLive.tsx`, `lib/ai-live.ts`).
+  6. `components/admin/TokenFlow.tsx` (events `tokens`, `passes` in `written`/`failed`, `cut` with detail), terminal with filters, search, .txt. `hov-gen`: thinking models get +8000 tokens (`roomFor`), because Gemini counts its thoughts in max_tokens and the text was always cut at the first call.
+     Functions deployed from commit 04978c10 (branch `fn-gen-39`): hov-gen v19, hov-ai v23, hov-vision v15, hov-deep v11.
+  7. `lib/pdf/markdown-pdf.ts`: the layout is tried again tighter/wider until the last page has at least 20 lines (`FITS`, `LAST_LINES`); compact cover, small index in two columns from 8 parts, text from page 1. Settings `ai_gen.look.pdf` changed to titleSize 24.5, cardW 56.
+  8. `components/account/MemoryBox.tsx` made again: all readings and reports (up to 300), only the front letters are drawn, seal always there, the plate of the box is the button.
+  9. `/readings/view/[id]`: back link top left, one line for the person, `components/readings/ReadingPdfButton.tsx` (with pictures / text only). New block of the PDF engine: `@img`, `@n`, `@k`, `@t`, `@m`, `@c` lines = picture or number beside its words.
+  10. List of readings redone in `/account/readings`.
+  11. `makeOffer` on by default.

@@ -36,6 +36,10 @@ At the top of **Admin › Today**: write what to remember, choose the day, **Add
 ## Safety copy
 At the bottom of **Contents**: one file (`/api/admin/backup`) with texts, settings, pages, articles, pieces, decks and categories; no passwords, keys or customers' data. It is a reserve: it is not loaded back by itself.
 
-## Offers on the pieces (off)
+## AI at work
+In the **Overview**, before the visitors, a thin strip shows up only while the AI is doing something. «Open» leads to **AI at work** (`/admin/ailive`): everything running with model, service, seconds, tokens, for whom; the reports in progress with their technical details; the last 12 finished calls.
+The **technical details of a report** (HOV reports › Orders › Info › Technical) have «Tokens, step by step»: limit, sent, spent thinking, written, not used, cut, thrown away, cost. Reports written before the evening of 22/12 have only part of these numbers.
+
+## Offers on the pieces (on as a trial since 22/12)
 Switch «Make an offer» in Admin › Extras › Switches. Offers arrive in **Admin › Venus Lab › Requests › Offers**: choose the state, write the answer, save; the client reads it on the page of the piece.
 Accepting **does not change the price by itself**: put the piece on sale or send a discount code.

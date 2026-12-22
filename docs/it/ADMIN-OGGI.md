@@ -36,6 +36,10 @@ Li vedono admin, responsabile dello shop e moderatrice. I clienti non li vedono 
 In fondo a **Contenuti**: «Scarica la copia di oggi». È un file solo con testi, impostazioni, pagine, articoli, capi, mazzi e categorie. Non contiene password, chiavi o dati dei clienti.
 Non si ricarica da solo: serve come riserva. Per rimettere una cosa com'era si usa prima il **Registro delle modifiche**.
 
-## Offerte sui capi (spento)
-Si accende in Admin › Extra › Interruttori › «Fai un'offerta». Le offerte arrivano in **Admin › Venus Lab › Richieste › Offerte**: scegli lo stato (accettata, rifiutata, abbiamo risposto), scrivi la risposta e salva. Chi ha fatto l'offerta la legge nella pagina del capo.
+## AI al lavoro
+Nella **Panoramica**, prima dei visitatori, compare una striscia sottile solo quando l'AI sta facendo qualcosa. «Apri» porta alla pagina **AI al lavoro**: ogni cosa in corso con modello, servizio, secondi, token, per chi; i report in lavorazione con i dettagli tecnici; le ultime 12 chiamate finite. Si trova anche con la ricerca del pannello.
+Nei **dettagli tecnici di un report** (Report HOV › Ordini › Info › Tecnica) c'è «Token, passo per passo»: massimo permesso, inviati, usati per ragionare, scritti, non usati, tagliati, scartati, costo. I report scritti prima del 22/12 sera hanno solo una parte di questi numeri.
+
+## Offerte sui capi (acceso in prova dal 22/12)
+Si accende e si spegne in Admin › Extra › Interruttori › «Fai un'offerta». Le offerte arrivano in **Admin › Venus Lab › Richieste › Offerte**: scegli lo stato (accettata, rifiutata, abbiamo risposto), scrivi la risposta e salva. Chi ha fatto l'offerta la legge nella pagina del capo.
 Accettare un'offerta **non cambia il prezzo da solo**: per vendere a quel prezzo metti il capo in saldo o manda un codice sconto.
