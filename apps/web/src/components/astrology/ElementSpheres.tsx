@@ -40,7 +40,7 @@ export function ElementSpheres({ scores, names, label, className }: { scores: Re
           const s = live.current, top = Math.max(1, ...ORDER.map((e) => s[e]));
           // How wide the picture is at the spheres; four side by side, or two and two on a phone.
           const h = 2 * Math.tan((camera.fov / 2) * (Math.PI / 180)) * 9, w = h * camera.aspect;
-          const cw = narrow ? w / 2 : w / 4, ch = narrow ? h / 2 : h, max = Math.min(cw, ch * 0.8) * 0.45;
+          const cw = narrow ? w / 2 : w / 4, ch = narrow ? h / 2 : h, max = Math.min(cw, ch * 0.8) * 0.41;
           balls.forEach((b, i) => {
             const want = max * (0.3 + 0.7 * Math.sqrt(s[b.e] / top));
             b.r = reduce ? want : b.r + (want - b.r) * Math.min(1, dt * 2.6);

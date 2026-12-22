@@ -60,7 +60,7 @@ export function SeasonOrbit({ start, signs, signsIn, colours }: { start: string;
       const earth = new THREE.Mesh(new THREE.SphereGeometry(0.46, 56, 40), new THREE.ShaderMaterial({
         uniforms: u,
         vertexShader: "varying vec3 n; varying vec3 w; varying vec2 vu; void main(){ vu = uv; vec4 p = modelMatrix * vec4(position,1.); w = p.xyz; n = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * p; }",
-        fragmentShader: "uniform sampler2D map; uniform float has; uniform vec3 sun; varying vec3 n; varying vec3 w; varying vec2 vu; void main(){ vec3 c = mix(vec3(.16,.32,.5), texture2D(map, vu).rgb, has); float d = smoothstep(-.1,.3, dot(normalize(n), normalize(sun - w))); gl_FragColor = vec4(pow(c * (d*1.35 + .07), vec3(.82)), 1.); }",
+        fragmentShader: "uniform sampler2D map; uniform float has; uniform vec3 sun; varying vec3 n; varying vec3 w; varying vec2 vu; void main(){ vec3 c = mix(vec3(.16,.32,.5), texture2D(map, vu).rgb, has); float d = smoothstep(-.1,.3, dot(normalize(n), normalize(sun - w))); gl_FragColor = vec4(pow(c * (d*1.2 + .2), vec3(.82)), 1.); }",
       }));
       const tilt = new THREE.Group();
       tilt.rotation.x = -23.44 * D; // the north leans towards −z: with the Sun at 90° the Earth stands at +z, so the north looks at the Sun (June)
@@ -70,17 +70,17 @@ export function SeasonOrbit({ start, signs, signsIn, colours }: { start: string;
       const ray = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineDashedMaterial({ color: 0xe3c27e, transparent: true, opacity: 0.8, dashSize: 0.12, gapSize: 0.1 }));
       root.add(ray);
       new THREE.TextureLoader().setCrossOrigin("anonymous").load(PLANET_MAPS + "earth.jpg", (x) => { u.map.value = x; u.has.value = 1; });
-      let ry = 0, rx = 0;
+      let ry = 0.35, rx = 0;
       return {
         drag: (dx, dy) => { ry += dx * 0.006; rx = Math.max(-0.35, Math.min(0.75, rx + dy * 0.004)); },
         frame: (_dt, time) => {
-          const far = camera.aspect < 1.2 ? 17.6 : 14.2;
-          camera.position.set(0, far * 0.56, far * 0.83); camera.lookAt(0, 0, 0);
+          const far = camera.aspect < 1.2 ? 16.4 : 12.9;
+          camera.position.set(0, far * 0.64, far * 0.77); camera.lookAt(0, 0, 0);
           const a = (live.current.lon + 180) * D; // the Earth stands on the other side of the sign of the Sun
           place.position.set(Math.cos(a) * R, 0, -Math.sin(a) * R);
           earth.rotation.y = time * 0.5;
           const cur = Math.floor(live.current.lon / 30);
-          belts.forEach((b, i) => { b.m.material.opacity = i === cur ? 0.95 : 0.3; b.s.scale.setScalar(i === cur ? 0.86 : 0.58); });
+          belts.forEach((b, i) => { b.m.material.opacity = i === cur ? 1 : 0.45; b.s.scale.setScalar(i === cur ? 0.95 : 0.68); });
           const l = live.current.lon * D, p = ray.geometry.attributes.position!;
           p.setXYZ(0, place.position.x, 0, place.position.z); p.setXYZ(1, Math.cos(l) * RING, 0, -Math.sin(l) * RING); p.needsUpdate = true; ray.geometry.computeBoundingSphere(); ray.computeLineDistances();
           root.rotation.set(rx, ry, 0); root.updateMatrixWorld(true);
@@ -117,7 +117,7 @@ export function SeasonOrbit({ start, signs, signsIn, colours }: { start: string;
           <input type="range" min={0} max={365} value={Math.round(day)} onChange={(e) => go(Number(e.target.value))} aria-label={t("slider")} className="h-9 min-w-0 flex-1 accent-[#C6A15B]" />
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
-          {doors.map((x) => <button key={x.k} type="button" onClick={() => go(x.d)} className={cn("min-h-12 rounded-xl border px-3 py-2 text-left text-[13px] leading-tight transition-colors hover:border-[#C9A46A]", Math.abs(day - x.d) < 1 ? "border-[#C9A46A] bg-[#C9A46A]/15" : "border-white/20")}><span className="block">{t(`door.${x.k}`)}</span><span className="block text-white/60">{fmt.dateTime(new Date(t0 + x.d * DAY), { day: "numeric", month: "long" })}</span></button>)}
+          {doors.map((x) => <button key={x.k} type="button" onClick={() => go(x.d)} className={cn("min-h-12 rounded-xl border px-3 py-2 text-left text-[13px] leading-tight transition-colors hover:border-[#C9A46A]", Math.abs(day - x.d) < 1 ? "border-[#C9A46A] bg-[#C9A46A]/15" : "border-white/20")}><span className="block">{t(`door.${x.k}`)}</span><span className="block text-white/60">{fmt.dateTime(new Date(t0 + x.d * DAY), { day: "numeric", month: "short", year: "numeric" })}</span></button>)}
         </div>
         <p className="mt-3 text-[12px] text-white/50">{t("note")}</p>
       </div>
