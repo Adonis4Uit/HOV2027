@@ -67,7 +67,7 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
         ].map(([k, v]) => (
           <div key={k} className="rounded-xl border border-black/[0.06] bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]">
             <p className="text-[10px] tracking-[0.14em] text-black/45 uppercase dark:text-white/45">{k}</p>
-            <p className="mt-2 font-display text-3xl leading-none">{v}</p>
+            <p className="mt-2 font-display text-2xl leading-none whitespace-nowrap sm:text-3xl">{v}</p>
           </div>
         ))}
       </div>

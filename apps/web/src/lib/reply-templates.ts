@@ -50,5 +50,5 @@ export function normalizeReplies(v: unknown): ReplyTemplate[] {
   });
 }
 export const replyTitle = (x: ReplyTemplate, l: string) => x.title[l as ReplyLang] || x.title.it || x.title.en || x.title.pl || x.id;
-/** Fills the words in braces; a word without a value takes its braces and the space before it away. */
-export const fillReply = (text: string, v: Record<string, string>) => text.replace(/ ?\{(name|number|total|tracking)\}/g, (m, k: string) => (v[k] ? `${m.startsWith(" ") ? " " : ""}${v[k]}` : "")).replace(/ \(\)/g, "");
+/** Fills the words in braces. A missing name disappears with the space before it; any other missing word leaves a line to fill in by hand. */
+export const fillReply = (text: string, v: Record<string, string>) => text.replace(/( ?)\{(name|number|total|tracking)\}/g, (_, sp: string, k: string) => (v[k] ? sp + v[k] : k === "name" ? "" : `${sp}____`));

@@ -21,3 +21,7 @@ Green is fine, yellow is worth a look, red needs fixing: errors seen by visitors
 Errors right after an update are normal. If the same one keeps coming back, pass it on to whoever works on the code.
 
 Technical: table `admin_changes`, functions `admin_undo_change` and `admin_health`, SQL in `supabase/sql/2026-12-22_admin_changes_and_health.sql`.
+
+## Ready answers and the accounting file (22/12)
+* **Ready answers**: on an order (Admin › Orders › an order) and on a person (Admin › Users › a person). Pick one of the eight letters: it opens in the client's language with name, order number, total and tracking filled in. A missing number shows as `____`. «Copy» or «Open in e-mail»: nothing is sent by itself. «Change the templates» edits the three languages, adds new ones, goes back to default (setting `reply_templates`).
+* **File for the accountant**: Admin › Orders, at the top. Choose a month or a year and download the CSV: orders, readings, reports and HOV APP payments, with currency, rate and amount in PLN. Test orders are left out; refunded ones are listed with 0 PLN. Orders and readings count on the day of the order, reports and app on the day of the payment. Check it with the accountant before the first use.
