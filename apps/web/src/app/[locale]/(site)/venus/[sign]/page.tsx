@@ -4,6 +4,7 @@ import { FabricAtelier } from "@/components/venus/FabricAtelier";
 import { VenusTraits } from "@/components/venus/VenusTraits";
 import { localTraits } from "@/lib/venus-traits-server";
 import { Constellation } from "@/components/venus/Constellation";
+import { MagicMirror } from "@/components/venus/MagicMirror";
 import { SignGem } from "@/components/venus/SignGem";
 import { sectionOn } from "@/lib/settings";
 import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
@@ -82,6 +83,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
   const wardrobeOn = (stg.features as unknown as Record<string, boolean>).signWardrobe !== false;
   const tw = await getTranslations("SignWardrobe");
   const scenes = await getTranslations("Scenes");
+  const s2 = await getTranslations("Scenes2");
   const tk = await getTranslations("Constellation");
   const tt = await getTranslations("SignTapestry");
   const tapEmblem = (await getSiteImages()).emblems[sign] ?? null;
@@ -222,6 +224,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
         <p className="mt-4 mb-10 max-w-xl text-sm text-muted">{tsp("paletteLead")}</p>
         <PaletteLab colors={[...PALETTES[sign]]} roles={tsp.raw("roles") as string[]} items={capsule} labels={{ formula: tsp("formula"), shuffle: tsp("shuffle"), copied: tsp("copied") }} />
       </section>
+      {stg.features.magicMirror !== false && <section id="mirror" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pb-20 md:pb-28"><MagicMirror colours={PALETTES[sign]} labels={s2.raw("mirror") as never} /></section>}
       <div className="mx-auto max-w-[1440px] hov-x pb-20 md:pb-28">
         <VenusTraits traits={traits} parts={["fabrics", "silhouette"]} anchors />
         <CapsuleMetals sign={sign} className="mt-16 md:mt-24" />

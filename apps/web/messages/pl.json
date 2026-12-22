@@ -10004,5 +10004,96 @@
     "empty": "Pokój jest pusty: tu rządzi sam znak.",
     "open": "Wejdź do tego domu",
     "hint": "Obracasz dom palcem. Ze znakiem lub profilem z godziną urodzenia pokoje są Twoje."
+  },
+  "Scenes2": {
+    "gift": {
+      "open": "Dotknij pudełka, żeby je otworzyć",
+      "close": "Zamknij pudełko",
+      "hint": "To rzeczy z Twojej kapsuły: dotknij jednej, żeby ją zobaczyć."
+    },
+    "stars": {
+      "wish": "Gwiazdy napisały Twoje imię",
+      "again": "Jeszcze raz"
+    },
+    "gallery": {
+      "label": "Galeria ikon stylu",
+      "prev": "Poprzednia ramka",
+      "next": "Następna ramka",
+      "venus": "Wenus w {sign}",
+      "born": "ur. {date}"
+    },
+    "memory": {
+      "title": "Pudełko wspomnień",
+      "lead": "Twoje czytania i raporty jako listy. Wyjmij jeden.",
+      "open": "Otwórz",
+      "back": "Odłóż"
+    },
+    "neon": {
+      "off": "Następna aukcja wkrótce",
+      "live": "Aukcja na żywo",
+      "last": "Ostatnia godzina"
+    },
+    "board": {
+      "title": "Szachownica planet",
+      "lead": "Każdy znak ma swoją planetę. Postaw planety na ich znakach: pięć z nich rządzi dwoma.",
+      "pick": "Najpierw wybierz planetę.",
+      "put": "Teraz dotknij znaku, którym rządzi.",
+      "wrong": "{planet} tu nie rządzi: {sign} ma inną planetę.",
+      "right": "Tak! {planet} rządzi znakiem {sign}.",
+      "done": "Szachownica pełna w {n} ruchach. Idealnie to 12.",
+      "again": "Od nowa",
+      "moves": "Ruchy"
+    },
+    "mirror": {
+      "title": "Magiczne lustro",
+      "lead": "Zobacz kolory tej Wenus jako światło na swojej twarzy. Wybierz kolor i porównaj.",
+      "on": "Włącz kamerę",
+      "off": "Wyłącz kamerę",
+      "denied": "Kamera się nie włączyła. Sprawdź pozwolenie w ustawieniach telefonu lub przeglądarki.",
+      "compare": "Bez koloru",
+      "power": "Siła światła",
+      "privacy": "Obraz zostaje na Twoim urządzeniu: niczego nie zapisujemy i nie wysyłamy."
+    },
+    "room": {
+      "label": "Bliskość: {n} na 100"
+    },
+    "portal": {
+      "hello": "Witaj w House of Venus",
+      "helloName": "{name}, dom na Ciebie czeka",
+      "text": "Twoje konto jest gotowe: w środku są Twoje niebo, Twoje kolory i Twoje rzeczy.",
+      "enter": "Wejdź",
+      "skip": "Pomiń"
+    }
+  },
+  "SkyDome": {
+    "open": "Wejdź do planetarium",
+    "title": "Planetarium",
+    "night": "Niebo nad Tobą w tej chwili",
+    "day": "Jest jasno: gwiazdy są na swoich miejscach, choć ich nie widać",
+    "close": "Zamknij",
+    "tell": "Opowiedz mi niebo",
+    "quiet": "Cisza",
+    "town": "Miasto",
+    "none": "Teraz żadna planeta nie jest nad horyzontem.",
+    "hint": "Przesuwaj palcem, żeby się rozejrzeć. Dotknij planety na dole, a kopuła się do niej obróci.",
+    "noGl": "Ta przeglądarka nie pokazuje scen 3D.",
+    "dir": {
+      "N": "północ",
+      "E": "wschód",
+      "S": "południe",
+      "W": "zachód"
+    },
+    "introNight": "To niebo nad miastem {town} w tej chwili.",
+    "introDay": "Nad miastem {town} jest jeszcze jasno. Zobacz, co kryje światło.",
+    "line": "{body}: kierunek {dir}, w {sign}. {tip}",
+    "tip": {
+      "Sun": "Dziś daje światło Twojemu stylowi.",
+      "Moon": "Mówi o tym, co miękkie i bliskie skórze.",
+      "Mercury": "Lubi szczegóły, wzory i rozmowy.",
+      "Venus": "To gospodyni tego domu: piękno i uczucie.",
+      "Mars": "Prosi o odwagę i mocny kolor.",
+      "Jupiter": "Dodaje rozmachu: szerokie kroje, wielkie plany.",
+      "Saturn": "Wybiera to, co przetrwa lata."
+    }
   }
 }

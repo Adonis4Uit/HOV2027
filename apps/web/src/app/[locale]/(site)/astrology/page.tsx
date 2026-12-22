@@ -27,6 +27,7 @@ import { getSiteImages, getUiMedia, ph, type Img } from "@/lib/site-media";
 import { BODY_GLYPH, ingresses, moonMonth, retrograde, skyNow } from "@/lib/sky";
 import { eclipticLongitude, moonPhase } from "@hov/astro";
 import { MoonCalendar } from "@/components/sky/MoonCalendar";
+import { SkyDomeButton } from "@/components/sky/SkyDome";
 import { AstralClock } from "@/components/sky/AstralClock";
 import { SeasonOrbit } from "@/components/sky/SeasonOrbit";
 import { VenusStar } from "@/components/sky/VenusStar";
@@ -149,6 +150,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
               <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.95]" data-reveal="mask">{t("skyTitle")}</h2>
               <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">{t("skyLead")}</p>
               {settings.plus.tools.sky3d && <SkyStageButton label={tss("open")} signs={signs} className="mt-6 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#0F0C16] px-6 text-[11px] tracking-[0.22em] text-[#F3ECE0] uppercase shadow-[0_18px_40px_-20px_rgba(155,107,255,.8)] transition hover:bg-plum" />}
+              {settings.features.skyDome !== false && <SkyDomeButton signs={signs} className="mt-3 flex min-h-12 items-center rounded-full border border-hairline px-6 text-[14px] transition-colors hover:border-gold" />}
             </div>
             {/* Moon phase */}
             <div className="col-span-12 flex items-center gap-6 md:col-span-6 md:col-start-7 md:justify-end">

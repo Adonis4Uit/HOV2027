@@ -10004,5 +10004,96 @@
     "empty": "La stanza è vuota: qui comanda il segno.",
     "open": "Entra in questa casa",
     "hint": "Giri la casa con il dito. Con un segno, o con il profilo e l'ora di nascita, le stanze sono le tue."
+  },
+  "Scenes2": {
+    "gift": {
+      "open": "Tocca la scatola per aprirla",
+      "close": "Chiudi la scatola",
+      "hint": "Sono i pezzi della tua capsula: toccane uno per vederlo."
+    },
+    "stars": {
+      "wish": "Le stelle hanno scritto il tuo nome",
+      "again": "Ancora"
+    },
+    "gallery": {
+      "label": "La galleria delle icone di stile",
+      "prev": "Cornice prima",
+      "next": "Cornice dopo",
+      "venus": "Venere in {sign}",
+      "born": "nata il {date}"
+    },
+    "memory": {
+      "title": "La scatola dei ricordi",
+      "lead": "Le tue letture e i tuoi report come lettere. Tirane fuori una.",
+      "open": "Apri",
+      "back": "Rimettila a posto"
+    },
+    "neon": {
+      "off": "La prossima asta arriva presto",
+      "live": "Asta dal vivo",
+      "last": "Ultima ora"
+    },
+    "board": {
+      "title": "La scacchiera dei pianeti",
+      "lead": "Ogni segno ha il suo pianeta. Metti i pianeti sui loro segni: cinque ne governano due.",
+      "pick": "Prima scegli un pianeta.",
+      "put": "Adesso tocca un segno che governa.",
+      "wrong": "{planet} qui non comanda: {sign} ha un altro pianeta.",
+      "right": "Sì! {planet} governa {sign}.",
+      "done": "Scacchiera completa in {n} mosse. Il massimo è farcela in 12.",
+      "again": "Ricomincia",
+      "moves": "Mosse"
+    },
+    "mirror": {
+      "title": "Lo specchio magico",
+      "lead": "Guarda i colori di questa Venere come luce sul tuo viso. Scegli un colore e confronta.",
+      "on": "Accendi la fotocamera",
+      "off": "Spegni la fotocamera",
+      "denied": "La fotocamera non si è accesa. Controlla il permesso nelle impostazioni del telefono o del browser.",
+      "compare": "Senza colore",
+      "power": "Forza della luce",
+      "privacy": "L'immagine resta sul tuo dispositivo: non salviamo e non inviamo niente."
+    },
+    "room": {
+      "label": "Vicinanza: {n} su 100"
+    },
+    "portal": {
+      "hello": "La House of Venus ti aspetta",
+      "helloName": "{name}, la casa ti aspetta",
+      "text": "Il tuo account è pronto: dentro trovi il tuo cielo, i tuoi colori e i tuoi capi.",
+      "enter": "Entra",
+      "skip": "Salta"
+    }
+  },
+  "SkyDome": {
+    "open": "Entra nel planetario",
+    "title": "Il planetario",
+    "night": "Il cielo sopra di te in questo momento",
+    "day": "C'è luce: le stelle sono al loro posto, anche se fuori non si vedono",
+    "close": "Chiudi",
+    "tell": "Raccontami il cielo",
+    "quiet": "Silenzio",
+    "town": "Città",
+    "none": "Adesso nessun pianeta è sopra l'orizzonte.",
+    "hint": "Muovi il dito per guardarti intorno. Tocca un pianeta qui sotto e la cupola si gira verso di lui.",
+    "noGl": "Questo browser non mostra le scene 3D.",
+    "dir": {
+      "N": "nord",
+      "E": "est",
+      "S": "sud",
+      "W": "ovest"
+    },
+    "introNight": "Questo è il cielo sopra {town} in questo momento.",
+    "introDay": "Sopra {town} c'è ancora luce. Guarda cosa nasconde.",
+    "line": "{body}: guarda a {dir}, in {sign}. {tip}",
+    "tip": {
+      "Sun": "Oggi dà luce al tuo stile.",
+      "Moon": "Parla di ciò che è morbido e vicino alla pelle.",
+      "Mercury": "Ama i dettagli, le fantasie e i discorsi.",
+      "Venus": "È la padrona di questa casa: bellezza e affetto.",
+      "Mars": "Chiede coraggio e un colore deciso.",
+      "Jupiter": "Aggiunge ampiezza: tagli larghi, grandi progetti.",
+      "Saturn": "Sceglie quello che dura negli anni."
+    }
   }
 }

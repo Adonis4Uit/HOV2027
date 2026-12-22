@@ -13,6 +13,9 @@ import { SKIN_SWATCH } from "@/lib/app-skins";
 import { useCurrency } from "./useCurrency";
 import { useAppConfig } from "./AppConfig";
 import { AppWallet, type PayInfo, type WalletPlans } from "./AppWallet";
+import { Aura } from "@/components/ui/Aura";
+import { useFeature } from "@/components/ui/SiteUi";
+import { PALETTES } from "@/lib/style";
 import { useMyChart } from "./useMyChart";
 import { PassportsBlock } from "./PassportsBlock";
 import { InviteCard } from "./Promo";
@@ -33,9 +36,11 @@ export function MeView({ plans, readings, pay, moonSign: made, at }: { plans: Wa
   const path = usePathname();
   const { user, profile, signOut } = useAuth();
   const { chart } = useMyChart();
+  const aura = useFeature("aura");
   const { skins, skinPicker, current, setSkin, resetSkin, skin: houseSkin } = useAppConfig();
   const [cur] = useCurrency(plans.geo !== false, !!plans.eur);
   const name = profile?.full_name || t("guest");
+  const face = <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--app-orb1),var(--app-orb2)_60%,var(--app-orb3))] font-display text-2xl text-[color:var(--app-glow)] shadow-[0_0_30px_rgb(var(--app-halo)/.5)]">{name[0]}</span>;
   return (
     <div className="space-y-8">
       <TestReturn variant="card" app />
@@ -43,7 +48,7 @@ export function MeView({ plans, readings, pay, moonSign: made, at }: { plans: Wa
       <AppInstall />
       <section className="rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,rgb(var(--app-tint)/.4),rgb(var(--app-deep)/.7))] p-6">
         <div className="flex items-center gap-4">
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--app-orb1),var(--app-orb2)_60%,var(--app-orb3))] font-display text-2xl text-[color:var(--app-glow)] shadow-[0_0_30px_rgb(var(--app-halo)/.5)]">{name[0]}</span>
+          {aura && chart ? <Aura colours={PALETTES[chart.venus.sign]} size={1.7}>{face}</Aura> : face}
           <div className="min-w-0">
             <p className="font-display text-2xl leading-tight">{name}</p>
             <p className="text-xs text-[color:var(--app-ink)]/60">{user ? profile?.email : t("guestLead")}</p>

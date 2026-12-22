@@ -7,6 +7,8 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CopyCode } from "@/components/extras/CopyCode";
 import { ExtrasHead } from "@/components/extras/ExtrasHead";
+import { GiftBox } from "@/components/extras/GiftBox";
+import { BirthdayStars } from "@/components/extras/BirthdayStars";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { personalCycles, yearArcanum } from "@/lib/numerology";
@@ -25,8 +27,8 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 /** Your birthday at the house: the exact solar return, the card of your new year and the gift code. */
-export default async function BirthdayPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export default async function BirthdayPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ stars?: string }> }) {
+  const [{ locale }, { stars }] = await Promise.all([params, searchParams]);
   setRequestLocale(locale);
   const settings = await getSettings();
   if (!settings.features.birthdaySurprise) notFound();
@@ -59,6 +61,9 @@ export default async function BirthdayPage({ params }: { params: Promise<{ local
   const L = pickLang(locale);
   const pYear = personalCycles(birth, nextBirthday).year;
   const days = Math.ceil((nextBirthday.getTime() - now.getTime()) / 86_400_000);
+  const ts2 = await getTranslations("Scenes2");
+  // The day itself, in Warsaw time.
+  const isToday = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Warsaw" }).format(now).slice(5) === birth.slice(5);
   const inMonth = now.getMonth() + 1 === bm;
   const gift = inMonth ? ((await supabase.rpc("birthday_code")).data as { code: string; percent: number; ends_at: string } | null) : null;
   const name = String(profile?.full_name ?? "").split(" ")[0];
@@ -78,6 +83,7 @@ export default async function BirthdayPage({ params }: { params: Promise<{ local
     <>
     <div>
       <ExtrasHead icon="gift" kicker={t("kicker")} title={name ? t("titleName", { name }) : t("title")} lead={days > 0 ? t("countdown", { days }) : days > -20 ? t("happy") : t("lead")} />
+      {settings.features.birthdayStars !== false && name && (isToday || stars === "1") && <div className="hov-x"><BirthdayStars name={name} wish={ts2("stars.wish")} again={ts2("stars.again")} /></div>}
       <section className="mx-auto grid max-w-[1200px] gap-6 hov-x md:grid-cols-[1fr_1.2fr]">
         <div className="rounded-3xl bg-[#0C0B0D] p-6 text-[#EDE6DA] md:p-8">
           <p className="text-[11px] tracking-[0.28em] text-[#C9A46A] uppercase">{t("returnTitle")}</p>
@@ -148,6 +154,7 @@ export default async function BirthdayPage({ params }: { params: Promise<{ local
             </div>
             <h3 className="mt-8 font-display text-2xl">{t("capPieces")}</h3>
             <p className="mt-1 text-xs text-muted">{t("capPiecesH")}</p>
+            {settings.features.giftBox !== false && cap.pieces.length > 0 && <GiftBox pieces={cap.pieces.map((p) => ({ slug: p.slug, title: p.title, img: productImage(p) ?? undefined }))} colours={[...COLOURS[cap.vr]]} labels={{ open: ts2("gift.open"), close: ts2("gift.close"), hint: ts2("gift.hint") }} />}
             {cap.pieces.length ? (
               <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3">
                 {cap.pieces.map((p) => {

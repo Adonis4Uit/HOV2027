@@ -1,6 +1,9 @@
 "use client";
 import type { Sign } from "@hov/astro/zodiac";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
+import { Aura } from "@/components/ui/Aura";
+import { useFeature } from "@/components/ui/SiteUi";
+import { PALETTES } from "@/lib/style";
 import { Link, usePathname } from "@/i18n/navigation";
 import { accountTab, type AccountGroup } from "@/lib/account-page";
 
@@ -12,8 +15,10 @@ export function AccountHeader({ kicker, hello, name, venus, venusIn, overview, h
   const path = usePathname();
   const tab = accountTab(path);
   const badge = venus && (
-    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold text-gold"><Icon name={ZODIAC_ICONS[venus]} className="h-5 w-5" /></span>
+    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold bg-bg text-gold"><Icon name={ZODIAC_ICONS[venus]} className="h-5 w-5" /></span>
   );
+  const aura = useFeature("aura");
+  const halo = badge && (aura ? <Aura colours={PALETTES[venus!]} className="mr-2">{badge}</Aura> : badge);
   if (tab.key === "overview")
     return (
       <header className="flex flex-col gap-6 border-b border-hairline pb-10 md:flex-row md:items-end md:justify-between">
@@ -21,7 +26,7 @@ export function AccountHeader({ kicker, hello, name, venus, venusIn, overview, h
           <p className="hov-rise text-[11px] tracking-[0.32em] text-muted uppercase">{kicker}</p>
           <h1 className="mt-4 font-display hov-h1"><span className="hov-mask"><span>{hello}</span></span></h1>
         </div>
-        {venus && <p className="hov-rise flex items-center gap-3 text-[11px] tracking-[0.24em] uppercase">{badge}{venusIn}</p>}
+        {venus && <p className="hov-rise flex items-center gap-3 text-[11px] tracking-[0.24em] uppercase">{halo}{venusIn}</p>}
       </header>
     );
   // A single report and «My year» have their own big title: only the slim line here.
@@ -40,7 +45,7 @@ export function AccountHeader({ kicker, hello, name, venus, venusIn, overview, h
             <h1 className="mt-3 font-display hov-h1 text-balance">{head.title}</h1>
             {head.lead && <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">{head.lead}</p>}
           </div>
-          {badge && <span className="hidden md:block" title={venusIn ?? undefined}>{badge}</span>}
+          {badge && <span className="hidden md:block" title={venusIn ?? undefined}>{halo}</span>}
         </div>
       )}
     </header>

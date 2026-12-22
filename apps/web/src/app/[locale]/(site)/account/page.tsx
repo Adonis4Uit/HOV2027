@@ -15,11 +15,12 @@ import { getSettings } from "@/lib/settings";
 import { getSession } from "@/lib/supabase/server";
 import { pickLang } from "@/lib/tarot";
 import type { Sign } from "@hov/astro/zodiac";
+import { VenusPortal } from "@/components/account/VenusPortal";
 import { YourDay } from "@/components/account/YourDay";
 import { MarkdownPdfButton } from "@/components/ui/MarkdownPdfButton";
 
-export default async function AccountOverview({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export default async function AccountOverview({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ portal?: string }> }) {
+  const [{ locale }, { portal }] = await Promise.all([params, searchParams]);
   setRequestLocale(locale);
   const { portraits } = await getSiteImages();
   const { arcanum, meaning } = await getOracleHelpers();
@@ -64,6 +65,8 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
   const recapYear = mon === 0 ? today.getFullYear() - 1 : today.getFullYear();
   const yearOn = (mon === 11 || (mon === 0 && recapYear >= 2026)) && set.features.myYear !== false;
   const tyr = await getTranslations("MyYear");
+  const tpo = await getTranslations("Scenes2.portal");
+  const firstName = String(profile?.full_name ?? "").trim().split(" ")[0];
   const staff = profile?.role && profile.role !== "customer";
   // «My profile as PDF»: the sky, the numbers and the matrix in one document (idea 50).
   const tst = await getTranslations("Style");
@@ -267,6 +270,7 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
   };
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-flow-dense xl:grid-cols-2">
+      {set.features.venusPortal !== false && <VenusPortal created={user.created_at ?? null} force={portal === "1"} labels={{ hello: firstName ? tpo("helloName", { name: firstName }) : tpo("hello"), text: tpo("text"), enter: tpo("enter"), skip: tpo("skip") }} />}
       {staff && (
         <Link href="/admin" className="group flex flex-col gap-4 bg-ink p-6 text-bg transition-colors hover:bg-plum md:flex-row md:items-center md:justify-between md:p-8 xl:col-span-2">
           <span className="flex items-center gap-4">

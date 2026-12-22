@@ -2733,3 +2733,5 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   the notes are fixed in the file, they do not follow a text changed in Admin), `components/astrology/HouseRooms.tsx` (/astrology/houses#rooms; the visitor's own planets when
   the profile has the birth time, else those passing now), `components/sky/AstralClock.tsx` (/astrology#clock). Switches `perfume3d`, `houseRooms`, `astralClock`;
   messages AstralClock, HouseRooms; three items in whats-new. Next 3D: 20, 27, 29, 30, 43, 45–50.
+- 15:35 pack 2 ONLINE (89177ff), read on /it/astrology and /it/astrology/houses?sign=libra.
+- 14:45 (local time) owner: «Vai avanti e facciamo tutto» → 3D ideas 20, 27, 29, 30, 43, 45–50, then the dashboard pack (Today page, change log with undo, site health).

@@ -1,4 +1,6 @@
 "use client";
+import { useFeature } from "@/components/ui/SiteUi";
+import { MirrorRoom } from "./MirrorRoom";
 import { type Element, type Sign } from "@hov/astro/zodiac";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -27,6 +29,8 @@ const EL_COLOUR: Record<Element, string> = { fire: "#C9562B", earth: "#7A8B4F", 
 /** Two charts, or a group of up to six: every planet against every planet, by area of life, and how to dress together. */
 export function Together({ signs, links }: { signs: Record<Sign, string>; links: { dateNight: boolean; matrix: boolean } }) {
   const t = useTranslations("Together");
+  const ts2 = useTranslations("Scenes2.room");
+  const room = useFeature("mirrorRoom");
   const te = useTranslations("Calculator.elements");
   const { user, profile } = useAuth();
   const birth = useBirth();
@@ -132,6 +136,7 @@ export function Together({ signs, links }: { signs: Record<Sign, string>; links:
         <div ref={out} className="scroll-mt-[calc(var(--hov-header-h)+1rem)] pt-14">
           {young && <p className="mb-6 rounded-2xl border border-hairline px-5 py-4 text-[14px] text-muted">{t("minor")}</p>}
           {done.length > 2 && <Group done={done} pairs={pairs} cur={cur} onPick={(i, j) => setPick([i, j])} t={t} te={te} />}
+          {room && <MirrorRoom key={`${cur.i}-${cur.j}`} a={{ name: done[cur.i]!.name, colours: PALETTES[done[cur.i]!.chart.venus!.sign] }} b={{ name: done[cur.j]!.name, colours: PALETTES[done[cur.j]!.chart.venus!.sign] }} score={cur.r.score} label={ts2("label", { n: cur.r.score })} />}
           <Pair key={`${cur.i}-${cur.j}-${eff}`} a={done[cur.i]!} b={done[cur.j]!} r={cur.r} kind={eff} signs={signs} t={t} />
           <div className="mt-10 flex flex-wrap gap-3">
             {eff === "couple" && links.dateNight && <Link href="/date-night" className="inline-flex min-h-11 items-center rounded-full border border-hairline px-5 text-[13px] hover:border-gold">{t("dateNight")} →</Link>}

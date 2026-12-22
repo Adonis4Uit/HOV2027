@@ -46,6 +46,10 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .hov-drift { animation: hov-drift 600s linear infinite; }
 .hov-pulse { transform-box: fill-box; transform-origin: center; animation: hov-pulse 3.2s ease-in-out infinite; }
 /* Hero photo settles in: a slow fade from a slight zoom, like a print coming up in the tray. */
+@keyframes hovGiftTurn { to { transform: rotateY(-360deg); } }
+@keyframes hovNeon { 0%, 100% { opacity: 1; } 45% { opacity: .72; } 55% { opacity: 1; } 62% { opacity: .55; } 68% { opacity: 1; } }
+@keyframes hovAura { 0%, 100% { transform: rotate(0) scale(.94); } 50% { transform: rotate(180deg) scale(1.08); } }
+@keyframes hovShake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
 @keyframes hov-settle { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
 .hov-hero-photo { animation: hov-settle 2.4s var(--hov-ease) both; }
 

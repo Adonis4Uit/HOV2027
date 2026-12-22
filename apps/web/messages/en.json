@@ -10004,5 +10004,96 @@
     "empty": "The room is empty: here the sign rules alone.",
     "open": "Enter this house",
     "hint": "Turn the house with a finger. With a sign, or a profile with the birth time, the rooms are yours."
+  },
+  "Scenes2": {
+    "gift": {
+      "open": "Tap the box to open it",
+      "close": "Close the box",
+      "hint": "These are the pieces of your capsule: tap one to see it."
+    },
+    "stars": {
+      "wish": "The stars have written your name",
+      "again": "Once more"
+    },
+    "gallery": {
+      "label": "The gallery of the style icons",
+      "prev": "Previous frame",
+      "next": "Next frame",
+      "venus": "Venus in {sign}",
+      "born": "born {date}"
+    },
+    "memory": {
+      "title": "The box of memories",
+      "lead": "Your readings and reports as letters. Take one out.",
+      "open": "Open",
+      "back": "Put it back"
+    },
+    "neon": {
+      "off": "The next auction is coming",
+      "live": "Auction live",
+      "last": "Last hour"
+    },
+    "board": {
+      "title": "The board of the planets",
+      "lead": "Every sign has its planet. Put the planets on their signs: five of them rule two.",
+      "pick": "First choose a planet.",
+      "put": "Now tap a sign it rules.",
+      "wrong": "{planet} does not rule here: {sign} has another planet.",
+      "right": "Yes! {planet} rules {sign}.",
+      "done": "The board is full in {n} moves. Perfect is 12.",
+      "again": "Start again",
+      "moves": "Moves"
+    },
+    "mirror": {
+      "title": "The magic mirror",
+      "lead": "See the colours of this Venus as light on your face. Choose a colour and compare.",
+      "on": "Turn on the camera",
+      "off": "Turn off the camera",
+      "denied": "The camera did not start. Check the permission in the settings of your phone or browser.",
+      "compare": "Without colour",
+      "power": "Strength of the light",
+      "privacy": "The picture stays on your device: nothing is saved or sent."
+    },
+    "room": {
+      "label": "Closeness: {n} out of 100"
+    },
+    "portal": {
+      "hello": "Welcome to the House of Venus",
+      "helloName": "{name}, the house is waiting for you",
+      "text": "Your account is ready: inside you find your sky, your colours and your pieces.",
+      "enter": "Come in",
+      "skip": "Skip"
+    }
+  },
+  "SkyDome": {
+    "open": "Enter the planetarium",
+    "title": "The planetarium",
+    "night": "The sky over you right now",
+    "day": "It is light outside: the stars are there, even if you cannot see them",
+    "close": "Close",
+    "tell": "Tell me the sky",
+    "quiet": "Quiet",
+    "town": "Town",
+    "none": "No planet is over the horizon now.",
+    "hint": "Move your finger to look around. Tap a planet below and the dome turns to it.",
+    "noGl": "This browser cannot show 3D scenes.",
+    "dir": {
+      "N": "north",
+      "E": "east",
+      "S": "south",
+      "W": "west"
+    },
+    "introNight": "This is the sky over {town} right now.",
+    "introDay": "It is still light over {town}. See what the light is hiding.",
+    "line": "{body}: look {dir}, in {sign}. {tip}",
+    "tip": {
+      "Sun": "Today it lights up your style.",
+      "Moon": "It speaks of what is soft and close to the skin.",
+      "Mercury": "It loves details, prints and talk.",
+      "Venus": "She is the lady of this house: beauty and affection.",
+      "Mars": "It asks for courage and a strong colour.",
+      "Jupiter": "It adds breadth: generous cuts, big plans.",
+      "Saturn": "It chooses what lasts for years."
+    }
   }
 }

@@ -7,7 +7,8 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { signNames } from "@/lib/i18n-helpers";
-import { BODY, COLOURS, GLYPH, PLANETS } from "@/lib/planets";
+import { PlanetBoard } from "@/components/astrology/PlanetBoard";
+import { BODY, COLOURS, GLYPH, PLANETS, RULES } from "@/lib/planets";
 import { getUiMedia } from "@/lib/site-media";
 import { skyNow } from "@/lib/sky";
 
@@ -23,9 +24,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function PlanetsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  if (!(await getSettings()).plus.tools.planets) notFound();
+  const settings = await getSettings();
+  if (!settings.plus.tools.planets) notFound();
   const [t, ta, { signs }, ui] = await Promise.all([getTranslations("Planets"), getTranslations("Astrology"), signNames(), getUiMedia()]);
   const sky = skyNow();
+  const board = (await getTranslations("Scenes2")).raw("board") as Record<string, string>;
   return (
     <div>
       <InnerHead
@@ -55,6 +58,11 @@ export default async function PlanetsPage({ params }: { params: Promise<{ locale
           );
         })}
       </ul>
+      {settings.features.planetBoard !== false && (
+        <section id="game" className="mx-auto mt-16 max-w-[1440px] scroll-mt-28 hov-x md:mt-24">
+          <PlanetBoard pawns={PLANETS.map((p) => ({ slug: p, name: ta(`bodies.${BODY[p]}` as "bodies.Sun"), glyph: GLYPH[p], colour: COLOURS[p][p === "saturn" ? 1 : 0], homes: RULES[p] }))} signs={signs} labels={board as never} />
+        </section>
+      )}
       <HubTiles hub="sky" here={"/astrology/planets"} />
     </div>
   );
