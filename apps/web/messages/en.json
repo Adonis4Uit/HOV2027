@@ -11338,5 +11338,55 @@
   "PriceAlert": {
     "title": "Tell me when the price goes down",
     "lead": "A notification on the site and in the app about the pieces of this list."
+  },
+  "LifeDiary": {
+    "title": "Your story",
+    "lead": "Cards, readings, reports, saved looks and orders, month by month. Only you can see it.",
+    "all": "All",
+    "more": "Show older ones",
+    "order": "Order no. {n}",
+    "k": {
+      "card": "Card",
+      "reading": "Reading",
+      "report": "Report",
+      "deep": "Deep reading",
+      "save": "Saved",
+      "order": "Shopping"
+    }
+  },
+  "Press": {
+    "kicker": "For media and creators",
+    "title": "Press and collaborations",
+    "lead": "Texts ready to copy, the logos and the address to write to.",
+    "write": "Write to us",
+    "subject": "Press and collaborations",
+    "short": "In two sentences",
+    "shortText": "House of Venus is a Warsaw boutique of vintage and couture clothes, each piece one of a kind. They are chosen by the Venus of the natal chart, the planet that speaks of taste.",
+    "long": "A little longer",
+    "longText": "House of Venus brings second-hand clothes and astrology together. Every piece is the only one, photographed, measured and matched to a Venus sign.\n\nNext to the boutique there is the Oracle: natal chart, tarot, numerology and the Destiny Matrix, read through style. The site and the HOV APP speak Polish, English and Italian.",
+    "copy": "Copy the text",
+    "copied": "Copied",
+    "logos": "The logos",
+    "logosLead": "Please keep the colours and proportions as they are, with some space around.",
+    "together": "What we can do together",
+    "way": {
+      "photo": {
+        "t": "Shoots and styling",
+        "d": "Pieces of the boutique for shoots, covers and film sets."
+      },
+      "brand": {
+        "t": "Brands and makers",
+        "d": "Small series, repairs and remakes, jewellery, scents."
+      },
+      "event": {
+        "t": "Events",
+        "d": "Evenings with the Oracle, shows and second-hand fashion fairs."
+      },
+      "story": {
+        "t": "Talks and stories",
+        "d": "Interviews, podcasts and articles about Venus and clothes with a past."
+      }
+    },
+    "contact": "Write to"
   }
 }

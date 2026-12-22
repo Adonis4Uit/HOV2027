@@ -33,18 +33,18 @@ export function MatrixPoster() {
     let stop = false;
     void document.fonts.ready.then(() => {
       if (stop) return;
-      const x = c.getContext("2d")!, L = LOOK[look], serif = face.current ? getComputedStyle(face.current).fontFamily : "Georgia, serif", m = destinyMatrix(date), cx = W / 2, cy = 1430, R = 800, r = 566;
+      const x = c.getContext("2d")!, L = LOOK[look], serif = face.current ? getComputedStyle(face.current).fontFamily : "Georgia, serif", m = destinyMatrix(date), cx = W / 2, cy = 1490, R = 800, r = 566;
       const bg = x.createRadialGradient(cx, cy, 100, cx, cy, 2300); bg.addColorStop(0, L.a); bg.addColorStop(1, L.b); x.fillStyle = bg; x.fillRect(0, 0, W, H);
       const text = (s: string, px: number, py: number, size: number, col: string, max = 1800, sp = "0px") => { x.fillStyle = col; x.textAlign = "center"; x.textBaseline = "alphabetic"; (x as unknown as { letterSpacing: string }).letterSpacing = sp; let z = size; do { x.font = `400 ${z}px ${serif}`; z -= 2; } while (x.measureText(s).width > max && z > 18); x.fillText(s, px, py); (x as unknown as { letterSpacing: string }).letterSpacing = "0px"; };
       if (look !== "ivory") { let q = 11; const rnd = () => ((q = (q * 16807) % 2147483647) / 2147483647); for (let i = 0; i < 260; i++) { x.globalAlpha = 0.15 + rnd() * 0.5; x.fillStyle = L.ink; x.beginPath(); x.arc(rnd() * W, rnd() * H, 0.8 + rnd() * 2.4, 0, 7); x.fill(); } x.globalAlpha = 1; }
       x.strokeStyle = L.gold; x.lineWidth = 7; x.strokeRect(92, 92, W - 184, H - 184); x.lineWidth = 2; x.strokeRect(118, 118, W - 236, H - 236);
-      text("HOUSE OF VENUS", cx + 12, 268, 46, L.gold, 1800, "22px"); text(t("poster"), cx, 410, 122, L.ink);
+      text("HOUSE OF VENUS", cx + 12, 250, 46, L.gold, 1800, "22px"); text(t("poster"), cx, 392, 118, L.ink);
       const at = (deg: number, k: number): [number, number] => [cx + Math.cos((deg * Math.PI) / 180) * k, cy + Math.sin((deg * Math.PI) / 180) * k];
       const diag = r * Math.SQRT2;
       const P: [MatrixPointKey, number, number, number][] = [["personality", ...at(180, R), 92], ["talent", ...at(270, R), 92], ["material", ...at(0, R), 92], ["karmic", ...at(90, R), 92], ["fatherAncestry", cx - r, cy - r, 74], ["motherAncestry", cx + r, cy - r, 74], ["fatherKarma", cx + r, cy + r, 74], ["motherKarma", cx - r, cy + r, 74], ["love", ...at(45, 330), 62], ["money", ...at(12, 400), 62], ["core", cx, cy, 128]];
       x.strokeStyle = L.gold; const poly = (pts: [number, number][], w: number, al: number) => { x.globalAlpha = al; x.lineWidth = w; x.beginPath(); pts.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.closePath(); x.stroke(); x.globalAlpha = 1; };
-      for (const [k, w, al] of [[1000, 3, 0.8], [972, 1.5, 0.5], [R * 0.52, 1.5, 0.4]] as const) { x.globalAlpha = al; x.lineWidth = w; x.beginPath(); x.arc(cx, cy, k, 0, 7); x.stroke(); } x.globalAlpha = 1;
-      for (let i = 0; i < 72; i++) { const [a, b] = at(i * 5, 972), [c1, d] = at(i * 5, i % 6 ? 984 : 1000); x.globalAlpha = 0.6; x.lineWidth = 2; x.beginPath(); x.moveTo(a, b); x.lineTo(c1, d); x.stroke(); } x.globalAlpha = 1;
+      for (const [k, w, al] of [[966, 3, 0.8], [938, 1.5, 0.5], [R * 0.52, 1.5, 0.4]] as const) { x.globalAlpha = al; x.lineWidth = w; x.beginPath(); x.arc(cx, cy, k, 0, 7); x.stroke(); } x.globalAlpha = 1;
+      for (let i = 0; i < 72; i++) { const [a, b] = at(i * 5, 938), [c1, d] = at(i * 5, i % 6 ? 950 : 966); x.globalAlpha = 0.6; x.lineWidth = 2; x.beginPath(); x.moveTo(a, b); x.lineTo(c1, d); x.stroke(); } x.globalAlpha = 1;
       poly([at(180, R), at(270, R), at(0, R), at(90, R)], 5, 0.95); poly([[cx - r, cy - r], [cx + r, cy - r], [cx + r, cy + r], [cx - r, cy + r]], 5, 0.95);
       poly([at(180, R), at(0, R)], 2, 0.5); poly([at(270, R), at(90, R)], 2, 0.5); poly([at(45, diag), at(225, diag)], 2, 0.4); poly([at(135, diag), at(315, diag)], 2, 0.4);
       for (const [k, px, py, s] of P) {
@@ -53,9 +53,9 @@ export function MatrixPoster() {
         x.fillStyle = core ? "#FFF0D8" : L.ink; x.font = `400 ${s * 1.05}px ${serif}`; x.textAlign = "center"; x.textBaseline = "alphabetic"; const n = String(m[k]), b = x.measureText(n); x.fillText(n, px, py + (b.actualBoundingBoxAscent - b.actualBoundingBoxDescent) / 2);
       }
       // The six main points in words.
-      const six: MatrixPointKey[] = ["core", "personality", "talent", "material", "love", "money"]; six.forEach((k, i) => { const px = cx + ((i % 3) - 1) * 640, py = 2610 + Math.floor(i / 3) * 190, a = arcanum(m[k]); text(`${m[k]} · ${a.title[lang]}`, px, py, 54, L.ink, 600); text(tm(`${k}.title`), px, py + 52, 34, L.soft, 600); });
-      x.strokeStyle = L.gold; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - 420, 2505); x.lineTo(cx + 420, 2505); x.stroke();
-      const day = fmt.dateTime(new Date(`${date}T12:00:00Z`), { dateStyle: "long" }); if (name.trim()) { text(name.trim(), cx, 3040, 92, L.gold, 1700); text(day, cx, 3120, 46, L.soft); } else text(day, cx, 3080, 72, L.gold);
+      const six: MatrixPointKey[] = ["core", "personality", "talent", "material", "love", "money"]; six.forEach((k, i) => { const px = cx + ((i % 3) - 1) * 640, py = 2650 + Math.floor(i / 3) * 190, a = arcanum(m[k]); text(`${m[k]} · ${a.title[lang]}`, px, py, 54, L.ink, 600); text(tm(`${k}.title`), px, py + 52, 34, L.soft, 600); });
+      x.strokeStyle = L.gold; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - 420, 2545); x.lineTo(cx + 420, 2545); x.stroke();
+      const day = fmt.dateTime(new Date(`${date}T12:00:00Z`), { dateStyle: "long" }); if (name.trim()) { text(name.trim(), cx, 3060, 88, L.gold, 1700); text(day, cx, 3136, 46, L.soft); } else text(day, cx, 3080, 72, L.gold);
     });
     return () => { stop = true; };
   }, [ok, date, name, look, lang, arcanum, tm, t, fmt]);

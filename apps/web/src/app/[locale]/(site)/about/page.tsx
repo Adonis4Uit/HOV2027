@@ -27,7 +27,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale);
   const settings = await getSettings();
   if (!settings.sections.about) notFound();
-  const t = await getTranslations("About");
+  const t = await getTranslations("About"), tpr = await getTranslations("Press");
   const img = await getSiteImages();
   const [uiA, tl, tf] = await Promise.all([getUiMedia(), getTranslations("AboutTimeline"), getTranslations("AboutFaq")]);
   const chapters = t.raw("chapters") as { k: string; title: string; text: string }[];
@@ -199,6 +199,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             ))}
         </dl>
       </section>
+      {settings.features.pressPage !== false && <p className="mx-auto max-w-[1440px] hov-x pt-10 text-[15px]"><Link href="/press" className="inline-flex min-h-12 items-center gap-2 border-b border-gold">{tpr("title")} <span aria-hidden>→</span></Link></p>}
       <NextPages page="about" here="/about" />
     </>
   );

@@ -11338,5 +11338,55 @@
   "PriceAlert": {
     "title": "Avvisami quando scende di prezzo",
     "lead": "Una notifica sul sito e nell'app per i capi di questa lista."
+  },
+  "LifeDiary": {
+    "title": "La tua storia",
+    "lead": "Carte, letture, report, look salvati e ordini, mese per mese. La vedi solo tu.",
+    "all": "Tutto",
+    "more": "Mostra i più vecchi",
+    "order": "Ordine n. {n}",
+    "k": {
+      "card": "Carta",
+      "reading": "Lettura",
+      "report": "Report",
+      "deep": "Lettura profonda",
+      "save": "Salvato",
+      "order": "Acquisto"
+    }
+  },
+  "Press": {
+    "kicker": "Per media e creativi",
+    "title": "Stampa e collaborazioni",
+    "lead": "Testi pronti da copiare, i loghi e l'indirizzo a cui scrivere.",
+    "write": "Scrivici",
+    "subject": "Stampa e collaborazioni",
+    "short": "In due frasi",
+    "shortText": "House of Venus è una boutique di Varsavia con abiti vintage e couture, ognuno in un solo esemplare. Li scegliamo seguendo la Venere del tema natale, il pianeta che parla del gusto.",
+    "long": "Un po' più lungo",
+    "longText": "House of Venus unisce i vestiti di seconda mano e l'astrologia. Ogni capo è unico, fotografato, misurato e abbinato a un segno di Venere.\n\nAccanto alla boutique c'è l'Oracolo: tema natale, tarocchi, numerologia e Matrice del destino, letti attraverso lo stile. Il sito e la HOV APP parlano polacco, inglese e italiano.",
+    "copy": "Copia il testo",
+    "copied": "Copiato",
+    "logos": "I loghi",
+    "logosLead": "Per favore non cambiare colori e proporzioni, e lascia un po' di spazio intorno.",
+    "together": "Cosa possiamo fare insieme",
+    "way": {
+      "photo": {
+        "t": "Servizi fotografici e styling",
+        "d": "Capi della boutique per servizi, copertine e set."
+      },
+      "brand": {
+        "t": "Marchi e artigiani",
+        "d": "Piccole serie, riparazioni e rielaborazioni, gioielli, profumi."
+      },
+      "event": {
+        "t": "Eventi",
+        "d": "Serate con l'Oracolo, sfilate e fiere della moda di seconda mano."
+      },
+      "story": {
+        "t": "Interviste e racconti",
+        "d": "Interviste, podcast e articoli su Venere e sui vestiti con una storia."
+      }
+    },
+    "contact": "Scrivi a"
   }
 }

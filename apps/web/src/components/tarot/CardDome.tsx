@@ -63,7 +63,7 @@ export function CardDome({ app = false }: { app?: boolean }) {
             if (c.up > 0.002) { c.m.position.lerpVectors(c.home, front, c.up); c.m.quaternion.slerpQuaternions(c.turn, q, c.up); c.m.renderOrder = 5; } else { c.m.position.copy(c.home); c.m.quaternion.copy(c.turn); c.m.renderOrder = 0; }
             const dim = pick.current != null && !on ? 0.28 : 1; c.mat.color.r += (dim - c.mat.color.r) * k; c.mat.color.g = c.mat.color.b = c.mat.color.r;
           }
-          lamp.position.copy(front).multiplyScalar(1.25); lamp.material.opacity += ((pick.current != null ? 0.8 + (reduce ? 0 : Math.sin(time * 2) * 0.1) : 0) - lamp.material.opacity) * k;
+          lamp.position.copy(front).multiplyScalar(1.25); lamp.material.opacity += ((pick.current != null ? 0.34 + (reduce ? 0 : Math.sin(time * 2) * 0.05) : 0) - lamp.material.opacity) * k;
         },
         drag(dx, dy) { moved += Math.abs(dx) + Math.abs(dy); if (pick.current == null) { vy = -dx * 0.0034; vp = dy * 0.0016; } },
         point(x, y) { at.set(x, y); },

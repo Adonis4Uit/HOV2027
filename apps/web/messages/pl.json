@@ -11338,5 +11338,55 @@
   "PriceAlert": {
     "title": "Daj znać, gdy cena spadnie",
     "lead": "Powiadomienie na stronie i w aplikacji o rzeczach z tej listy."
+  },
+  "LifeDiary": {
+    "title": "Twoja historia",
+    "lead": "Karty, odczyty, raporty, zapisane stylizacje i zamówienia, miesiąc po miesiącu. Widzisz ją tylko Ty.",
+    "all": "Wszystko",
+    "more": "Pokaż starsze",
+    "order": "Zamówienie nr {n}",
+    "k": {
+      "card": "Karta",
+      "reading": "Odczyt",
+      "report": "Raport",
+      "deep": "Głęboki odczyt",
+      "save": "Zapisane",
+      "order": "Zakupy"
+    }
+  },
+  "Press": {
+    "kicker": "Dla mediów i twórców",
+    "title": "Prasa i współpraca",
+    "lead": "Teksty gotowe do skopiowania, logo i adres, pod który warto napisać.",
+    "write": "Napisz do nas",
+    "subject": "Prasa i współpraca",
+    "short": "W dwóch zdaniach",
+    "shortText": "House of Venus to butik z Warszawy z ubraniami vintage i couture, każde w jednym egzemplarzu. Wybieramy je według Wenus z horoskopu urodzeniowego, planety, która mówi o guście.",
+    "long": "Trochę dłużej",
+    "longText": "House of Venus łączy ubrania z drugiego obiegu z astrologią. Każda rzecz jest jedyna, sfotografowana, zmierzona i przypisana do znaku Wenus.\n\nObok butiku działa Wyrocznia: horoskop urodzeniowy, tarot, numerologia i Matryca przeznaczenia, czytane przez pryzmat stylu. Strona i aplikacja HOV APP mówią po polsku, angielsku i włosku.",
+    "copy": "Kopiuj tekst",
+    "copied": "Skopiowano",
+    "logos": "Logo",
+    "logosLead": "Prosimy nie zmieniać kolorów ani proporcji i zostawić wokół trochę miejsca.",
+    "together": "Co możemy zrobić razem",
+    "way": {
+      "photo": {
+        "t": "Sesje i stylizacje",
+        "d": "Rzeczy z butiku na sesje, okładki i plan filmowy."
+      },
+      "brand": {
+        "t": "Marki i rzemieślnicy",
+        "d": "Krótkie serie, naprawy i przeróbki, biżuteria, zapachy."
+      },
+      "event": {
+        "t": "Wydarzenia",
+        "d": "Wieczory z Wyrocznią, pokazy i targi mody z drugiego obiegu."
+      },
+      "story": {
+        "t": "Rozmowy i teksty",
+        "d": "Wywiady, podcasty i artykuły o Wenus i o ubraniach z historią."
+      }
+    },
+    "contact": "Pisz na adres"
   }
 }

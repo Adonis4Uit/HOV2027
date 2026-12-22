@@ -48,13 +48,15 @@ export function Suitcase({ app = false }: { app?: boolean }) {
       leather.wrapS = leather.wrapT = THREE.RepeatWrapping; leather.repeat.set(2, 1);
       const hide = new THREE.MeshStandardMaterial({ map: leather, roughness: 0.52, envMap: env, envMapIntensity: 0.35 });
       const silk = new THREE.MeshPhysicalMaterial({ color: 0xc9a27c, roughness: 0.55, sheen: 1, sheenColor: new THREE.Color(0xffe6c0), side: THREE.DoubleSide });
+      const strap = new THREE.MeshStandardMaterial({ color: 0x4a2114, roughness: 0.6 });
       const W = 3.1, D = 2.05, H = 0.78, T = 0.06;
       const shell = (h: number) => {
         const g = new THREE.Group(), put = (w: number, hh: number, d: number, x: number, y: number, z: number, m: InstanceType<typeof THREE.Material>) => { const k = new THREE.Mesh(new THREE.BoxGeometry(w, hh, d), m); k.position.set(x, y, z); g.add(k); };
         put(W, T, D, 0, T / 2, 0, hide); put(W, h, T, 0, h / 2, D / 2 - T / 2, hide); put(W, h, T, 0, h / 2, -D / 2 + T / 2, hide); put(T, h, D, W / 2 - T / 2, h / 2, 0, hide); put(T, h, D, -W / 2 + T / 2, h / 2, 0, hide);
         put(W - 0.14, 0.02, D - 0.14, 0, T + 0.012, 0, silk); put(W - 0.13, h - 0.08, 0.015, 0, h / 2, D / 2 - T - 0.01, silk); put(W - 0.13, h - 0.08, 0.015, 0, h / 2, -D / 2 + T + 0.01, silk); put(0.015, h - 0.08, D - 0.13, W / 2 - T - 0.01, h / 2, 0, silk); put(0.015, h - 0.08, D - 0.13, -W / 2 + T + 0.01, h / 2, 0, silk);
         for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const c = new THREE.Mesh(new THREE.SphereGeometry(0.13, 18, 14), gold); c.scale.set(1, 0.9, 1); c.position.set(sx * (W / 2 - 0.05), 0.09, sz * (D / 2 - 0.05)); g.add(c); }
-        for (const x of [-0.95, 0.95]) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.15, h + 0.012, D + 0.014), new THREE.MeshStandardMaterial({ color: 0x4a2114, roughness: 0.6 })); s.position.set(x, h / 2 - 0.004, 0); g.add(s); const cut = new THREE.Mesh(new THREE.BoxGeometry(0.17, h, D - 0.13), silk); cut.position.set(x, h / 2 + T + 0.03, 0); cut.visible = false; g.add(cut); }
+        // The straps run only on the outside: under, in front and behind.
+        for (const x of [-0.95, 0.95]) { put(0.15, 0.014, D + 0.03, x, -0.006, 0, strap); put(0.15, h, 0.016, x, h / 2, D / 2 + 0.006, strap); put(0.15, h, 0.016, x, h / 2, -D / 2 - 0.006, strap); }
         return g;
       };
       const base = shell(H); world.add(base);
@@ -84,7 +86,7 @@ export function Suitcase({ app = false }: { app?: boolean }) {
           for (const b of load) { if (time < b.at && !reduce) continue; b.g.visible = true; if (reduce) b.y = b.to.y; else if (b.y > b.to.y || Math.abs(b.v) > 0.05) { b.v -= 15 * dt; b.y += b.v * dt; if (b.y < b.to.y) { b.y = b.to.y; b.v = Math.abs(b.v) > 1.2 ? -b.v * 0.16 : 0; } } b.g.position.y = b.y; const sq = b.y === b.to.y ? 1 : 1.12; b.g.scale.y += (sq - b.g.scale.y) * 0.25; }
           const want = live.current.shut ? 0 : -1.92; lidAng += (want - lidAng) * (reduce ? 1 : Math.min(1, dt * 3.2)); hinge.rotation.x = lidAng;
           push *= 0.93; sx = Math.max(-0.9, Math.min(0.9, sx + push)); world.rotation.y = yaw + sx + (reduce ? 0 : Math.sin(time * 0.35) * 0.06);
-          const far = Math.max(7.6, 6.4 / Math.max(0.45, camera.aspect)); camera.position.set(0, far * 0.62, far * 0.86); camera.lookAt(0, 0.62, -0.25);
+          const far = Math.max(8.4, 7.4 / Math.max(0.45, camera.aspect)), up = 0.55 + Math.min(1, -lidAng / 1.92) * 0.42; camera.position.set(0, far * 0.6, far * 0.84); camera.lookAt(0, up, -0.3);
         },
         drag(dx) { push = dx * 0.0028; },
         dispose() { yaw = 0; },

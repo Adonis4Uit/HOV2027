@@ -42,6 +42,7 @@ const PAGES: Row[] = [
   { path: "/date-night", name: W("Randka (synastria stylu)", "Date night", "Date night"), group: "lab", icon: "star", texts: "Lab", admin: [["/admin/lab", W("Venus Lab", "Venus Lab", "Venus Lab")]] },
   { path: "/hunt", name: W("Poszukiwanie skarbów", "Treasure hunt", "Caccia al tesoro"), group: "lab", icon: "search", texts: "Lab", admin: [["/admin/lab", W("Prośby", "Requests", "Richieste")]] },
   { path: "/trade-in", name: W("Wymiana", "Trade-in", "Permuta"), group: "lab", icon: "orders", texts: "Lab", admin: [["/admin/lab", W("Prośby", "Requests", "Richieste")]] },
+  { path: "/press", name: W("Prasa i współpraca", "Press and collaborations", "Stampa e collaborazioni"), group: "lab", icon: "journal", texts: "Press", admin: [["/admin/extras?tab=switches", W("Przełączniki", "Switches", "Interruttori")]] },
   { path: "/fitting", name: W("Przymierzalnia 3D", "3D fitting room", "Camerino 3D"), group: "lab", icon: "atelier", section: "fitting", texts: "Fitting", admin: [["/admin/hovapp", W("Rzeczy i opcje", "Pieces and options", "Capi e opzioni")]] },
   { path: "/scanner", name: W("Skaner", "Scanner", "Scanner"), group: "lab", icon: "search", section: "scanner", texts: "Scanner" },
   { path: "/hovapp", name: W("HOV APP", "HOV APP", "HOV APP"), group: "app", icon: "venus", texts: "HovApp", admin: [["/admin/hovapp", W("Aplikacja", "The app", "L'app")]] },
