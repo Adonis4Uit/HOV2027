@@ -5,6 +5,7 @@
 // - Drag sideways to turn it (the page still scrolls up and down with a finger), + / − to zoom, it turns by itself
 //   unless the visitor asked for reduced motion; it stops when off screen. Without WebGL the page's picture shows instead.
 import { useEffect, useRef, useState } from "react";
+import { glSeat } from "@/lib/gl-budget";
 import type * as T from "three";
 import { cn } from "@/lib/cn";
 import type { PlanetSlug } from "@/lib/planets";
@@ -322,6 +323,8 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
       let visible = true;
       const io = new IntersectionObserver(([en]) => { visible = !!en?.isIntersecting; });
       io.observe(el);
+      const seat = glSeat(renderer, scene), near = new IntersectionObserver(([en]) => seat.see(!!en?.isIntersecting), { rootMargin: "350px" });
+      near.observe(el);
       let raf = 0;
       const loop = () => {
         raf = requestAnimationFrame(loop);
@@ -339,7 +342,7 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
         ro.disconnect(); io.disconnect();
         window.removeEventListener("pointermove", move);
         window.removeEventListener("pointerup", up);
-        renderer.dispose(); geo.dispose(); tex.dispose();
+        renderer.dispose(); geo.dispose(); tex.dispose(); near.disconnect(); seat.drop(); renderer.forceContextLoss();
         renderer.domElement.remove();
       };
     })();

@@ -4,6 +4,7 @@
  * for less motion: scenes then move only when touched.
  */
 import type * as T from "three";
+import { glSeat, keepRoom } from "./gl-budget";
 
 export type Stage = { THREE: typeof T; scene: T.Scene; camera: T.PerspectiveCamera; renderer: T.WebGLRenderer; el: HTMLElement; reduce: boolean };
 export type StageParts = {
@@ -69,7 +70,12 @@ export function mountStage(el: HTMLElement, build: (s: Stage) => StageParts, o: 
     const io = new IntersectionObserver(([e]) => { vis = !!e?.isIntersecting; if (vis && !raf) { last = 0; raf = requestAnimationFrame(loop); } });
     io.observe(el);
     raf = requestAnimationFrame(loop);
+    // Awake a little before it is seen, so it is never caught empty.
+    const seat = glSeat(renderer, scene);
+    const near = new IntersectionObserver(([e]) => seat.see(!!e?.isIntersecting), { rootMargin: "350px" });
+    near.observe(el);
     clean = () => {
+      near.disconnect(); seat.drop();
       cancelAnimationFrame(raf); vis = false; ro.disconnect(); io.disconnect();
       removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up);
       parts.dispose?.();
@@ -80,6 +86,7 @@ export function mountStage(el: HTMLElement, build: (s: Stage) => StageParts, o: 
         mats.forEach((k) => { for (const v of Object.values(k)) if (v && (v as T.Texture).isTexture) (v as T.Texture).dispose(); k.dispose(); });
       });
       renderer.dispose();
+      renderer.forceContextLoss();
       dom.remove();
     };
   };
@@ -89,7 +96,8 @@ export function mountStage(el: HTMLElement, build: (s: Stage) => StageParts, o: 
 }
 
 /** A small studio of lights to reflect in stones and metals. */
-export function studioLight(THREE: typeof T, renderer: T.WebGLRenderer): T.Texture {
+export const studioLight = (THREE: typeof T, renderer: T.WebGLRenderer): T.Texture => keepRoom(renderer, () => drawStudio(THREE, renderer));
+function drawStudio(THREE: typeof T, renderer: T.WebGLRenderer): T.Texture {
   const room = new THREE.Scene();
   room.background = new THREE.Color(0x0b0a10);
   const lamp = (x: number, y: number, z: number, w: number, h: number, c: number, k: number) => {

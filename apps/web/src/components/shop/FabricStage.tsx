@@ -3,6 +3,7 @@
 // that fabric does. It wears the flat photo of the very fabric, once and without mirrors; the relief is read from the photo; and
 // what a photo cannot give is really built: sequins one by one, fur in layers, feathers, nets you see through, pearls, a buckle.
 import { useEffect, useRef, useState } from "react";
+import { keepRoom } from "@/lib/gl-budget";
 import type * as T from "three";
 import { CARE_CLOTH, DRAPE, type ClothSpec, type Fabric } from "@/lib/fabrics";
 import { mountStage } from "@/lib/stage3d";
@@ -95,7 +96,7 @@ export function FabricStage({ spec, label, hint, className }: { spec: ClothSpec;
     return mountStage(el, ({ THREE, scene, camera, renderer, reduce }) => {
       camera.position.set(0, 0, 5.1);
       renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 0.98;
-      const env = softRoom(THREE, renderer);
+      const env = keepRoom(renderer, () => softRoom(THREE, renderer));
       const key = new THREE.DirectionalLight(0xffffff, 2.7); key.position.set(-3.6, 1.8, 2.5);
       const side = new THREE.DirectionalLight(0xffffff, 0.75); side.position.set(3.4, 0.4, 2.2);
       const soft = new THREE.HemisphereLight(0xffffff, 0x949494, 0.62);

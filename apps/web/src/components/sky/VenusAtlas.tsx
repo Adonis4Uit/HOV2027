@@ -2,6 +2,7 @@
 // 3D idea 31, «Atlas of the Venuses»: the Earth with the line where Venus is rising (gold) and setting (rose) right now,
 // the place that has her overhead, and the cities where she is on the horizon. The slider moves the hours; drag to turn.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { glSeat } from "@/lib/gl-budget";
 import type * as T from "three";
 import { ATLAS_CITIES } from "@/lib/atlas-cities";
 import { cityName } from "@/lib/city-names";
@@ -99,6 +100,8 @@ export function VenusAtlas({ locale, labels: t, place, className }: { locale: st
       renderer.domElement.addEventListener("pointerdown", down); addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up);
       let vis = true, raf = 0;
       const io = new IntersectionObserver(([en]) => { vis = !!en?.isIntersecting; }); io.observe(el);
+      const seat = glSeat(renderer, scene), near = new IntersectionObserver(([en]) => seat.see(!!en?.isIntersecting), { rootMargin: "350px" });
+      near.observe(el);
       const loop = () => {
         raf = requestAnimationFrame(loop);
         if (!vis) return;
@@ -108,7 +111,7 @@ export function VenusAtlas({ locale, labels: t, place, className }: { locale: st
         renderer.render(scene, cam);
       };
       loop();
-      clean = () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); draw.current = null; face.current = null; scene.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose?.(); (m.material as T.Material | undefined)?.dispose?.(); }); renderer.dispose(); renderer.domElement.remove(); };
+      clean = () => { cancelAnimationFrame(raf); near.disconnect(); seat.drop(); ro.disconnect(); io.disconnect(); removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); draw.current = null; face.current = null; scene.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose?.(); (m.material as T.Material | undefined)?.dispose?.(); }); renderer.dispose(); renderer.domElement.remove(); };
     };
     return () => { stop = true; io0.disconnect(); clean(); };
   }, [place]);
