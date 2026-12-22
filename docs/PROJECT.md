@@ -132,6 +132,8 @@ Storage: public bucket `media` (staff upload/update/delete).
 - Site: `lib/lunar-shop.ts`, `components/astrology/VenusPerfume.tsx`, `/venus-quiz` (`components/quiz/VenusQuiz.tsx`),
   `components/layout/SiteFxExtra.tsx` (SitePointer, SkyBackdrop, NightMode, `sunTimes`), `SiteFx` gained pointer, sky,
   curtainColor, curtainMark, curtainLogo.
+- HOV APP without internet: `scripts/app-pack.mjs`, `/api/hovapp/pack`, `lib/offline/*`, `public/sw.js`, setting `app_offline`
+  (details: `docs/HOV-APP.md` › Without internet).
 - Skins with a photographic background: `lib/textures.ts`, pictures in `public/media/textures/`, used by the site (`lib/site-themes.ts`)
   and by the app (`lib/app-brand.ts`, `lib/app-skins.ts`). Each has a matching icon set.
 - Raster menu icon sets in `public/media/tabs/<set>/` (`RASTER_SETS` in `components/icons/TabIcons.tsx`).

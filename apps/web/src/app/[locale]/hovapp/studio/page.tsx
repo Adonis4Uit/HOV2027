@@ -18,7 +18,7 @@ export default async function AppStudio({ params }: { params: Promise<{ locale: 
   return (
     <div className="space-y-6">
       <AppHead kicker={t("kicker")} title={t("title")} lead={t("lead")} />
-      <Studio venus={signOf("Venus")} sun={signOf("Sun")} moonSign={signOf("Moon")} moonStep={sky.moon.step} today={today} />
+      <Studio at={now.toISOString()} venus={signOf("Venus")} sun={signOf("Sun")} moonSign={signOf("Moon")} moonStep={sky.moon.step} today={today} />
     </div>
   );
 }

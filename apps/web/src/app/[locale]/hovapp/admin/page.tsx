@@ -49,7 +49,7 @@ export default async function HovAppAdmin({ params, searchParams }: { params: Pr
       </header>
       {allowed("ai") && <details className="rounded-3xl border border-white/10 bg-white/[0.02] p-4"><summary className="cursor-pointer font-display text-xl">✦ AI · House of Venus</summary><div className="mt-4"><AiQuick ai={s.ai} vision={s.vision} /></div></details>}
       <div className="hov-app-admin">
-        <HovAppManager inApp startTab={tab ?? "design"} fontClass={appFontClass} initial={{ brand: s.appBrand, features: s.features, app: s.hovApp, plans: s.appPlans, areas: s.appAreas, promo: s.appPromo, files: s.files, garments: g.list, saved: g.saved, providers: s.authProviders, testMode: s.testMode, myEmail: profile?.email ?? user?.email ?? "", admin: role === "admin", orders: (o.data ?? []) as AdminAppOrder[], members: (m.data ?? []) as AdminAppMember[] }} savedLabel={d.common.saved} errorLabel={d.common.error} eurRate={s.fx.eur_pln} />
+        <HovAppManager inApp startTab={tab ?? "design"} fontClass={appFontClass} initial={{ brand: s.appBrand, features: s.features, app: s.hovApp, plans: s.appPlans, areas: s.appAreas, promo: s.appPromo, offline: s.appOffline, files: s.files, garments: g.list, saved: g.saved, providers: s.authProviders, testMode: s.testMode, myEmail: profile?.email ?? user?.email ?? "", admin: role === "admin", orders: (o.data ?? []) as AdminAppOrder[], members: (m.data ?? []) as AdminAppMember[] }} savedLabel={d.common.saved} errorLabel={d.common.error} eurRate={s.fx.eur_pln} />
       </div>
     </div>
   );

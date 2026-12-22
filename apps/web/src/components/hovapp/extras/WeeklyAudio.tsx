@@ -5,6 +5,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useFeature } from "@/components/ui/SiteUi";
 import { Link } from "@/i18n/navigation";
+import { isoWeek } from "@/lib/extras";
+import { useLiveSky } from "@/lib/offline/live";
 import { cn } from "@/lib/cn";
 import { track } from "@/lib/track";
 import { Gated } from "../Gate";
@@ -15,7 +17,9 @@ const VOICE: Record<string, string> = { pl: "pl-PL", en: "en-GB", it: "it-IT" };
 const house = (from: Sign, to: Sign) => ((SIGNS.indexOf(to) - SIGNS.indexOf(from) + 12) % 12) + 1;
 
 /** Your week read aloud: the sky of the next seven days seen from your Venus and your Sun. */
-export function WeeklyAudio({ events, venusSign, sunSign, rate, week }: { events: WeekEvent[]; venusSign: Sign; sunSign: Sign; rate: number; week: string }) {
+type Week = { events: WeekEvent[]; venusSign: Sign; sunSign: Sign; week: string };
+export function WeeklyAudio({ rate, at, ...made }: Week & { rate: number; at?: string }) {
+  const { events, venusSign, sunSign, week } = useLiveSky<Week>(made, at, (m, now) => { const s = m.skyNow(now), of = (b: string) => s.planets.find((p) => p.body === b)!.sign; return { events: m.weekAhead(now, 7) as WeekEvent[], venusSign: of("Venus"), sunSign: of("Sun"), week: isoWeek(now) }; });
   const t = useTranslations("Extras.audio");
   const tSign = useTranslations("Signs");
   const tSignIn = useTranslations("SignsIn");

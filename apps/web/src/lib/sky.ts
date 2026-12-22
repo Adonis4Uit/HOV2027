@@ -116,6 +116,9 @@ export function skyNow(now = new Date()) {
   return { planets, moon: { ...phase, step: k }, at: now.toISOString() };
 }
 
+/** Ecliptic longitudes of Venus, Sun and Moon, for the sphere of the app. */
+export const lonsNow = (now = new Date()) => ({ venusLon: eclipticLongitude("Venus", now), sunLon: eclipticLongitude("Sun", now), moonLon: eclipticLongitude("Moon", now) });
+
 /** The next solar return: when the Sun comes back to the degree it held at birth (exact to the minute). */
 export function solarReturn(natalLon: number, from = new Date()): Date {
   const diff = (d: Date) => ((eclipticLongitude("Sun", d) - natalLon + 540) % 360) - 180;

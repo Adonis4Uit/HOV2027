@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { useLiveSky } from "@/lib/offline/live";
 import { cn } from "@/lib/cn";
 import type { Sign } from "@hov/astro/zodiac";
 import { SKIN_SWATCH } from "@/lib/app-skins";
@@ -22,7 +23,8 @@ import { SiteLink } from "@/components/hovapp/SiteLink";
 type Reading = { kind: string; price: string; priceEur?: string };
 
 /** HOV app › Me: your profile and sky, Premium, credit packs, the paid readings, language and the boutique. */
-export function MeView({ plans, readings, pay, moonSign }: { plans: WalletPlans; readings: Reading[]; pay: PayInfo; moonSign: Sign }) {
+export function MeView({ plans, readings, pay, moonSign: made, at }: { plans: WalletPlans; readings: Reading[]; pay: PayInfo; moonSign: Sign; at?: string }) {
+  const moonSign = useLiveSky<Sign>(made, at, (m, now) => m.skyNow(now).planets.find((p) => p.body === "Moon")!.sign);
   const t = useTranslations("HovApp.me");
   const tr = useTranslations("Readings");
   const ts = useTranslations("Signs");

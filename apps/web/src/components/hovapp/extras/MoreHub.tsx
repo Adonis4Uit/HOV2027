@@ -7,6 +7,7 @@ import { useAppConfig } from "../AppConfig";
 import { areaOf } from "@/lib/app-areas";
 import { useFeature } from "@/components/ui/SiteUi";
 import { AppReadingOptions } from "./AppSystem";
+import { OfflineCard } from "./OfflineCard";
 import { AppHubView } from "../AppExplore";
 import type { FeatureKey } from "@/lib/features";
 
@@ -52,6 +53,7 @@ export function MoreHub() {
       <TestReturn variant="card" app />
       <AppHubView />
       <AppReadingOptions />
+      <OfflineCard />
     </div>
   );
 }

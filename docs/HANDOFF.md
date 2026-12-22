@@ -2608,3 +2608,13 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   `public/media/tabs/<set>/`. The look online does not change until the owner chooses one.
   Checked in a local preview at 390 and 1280 px, light and dark, site and app; not checked: a real save from the dashboard.
 - NEXT: step 4, HOV APP standalone, working offline.
+- 22/12 04:55 in progress: step 4, HOV APP without internet. Design (measured: 34 pages of one language, 6.6 MB of program files, ~14 MB of
+  pictures): `apps/web/scripts/app-pack.mjs` lists the program files after the build → `public/app-pack.json` (not in git);
+  `/api/hovapp/pack?l=it` = pages + files + pictures + `rev`; the phone downloads them (`lib/offline/pack.ts`: caches `hov-pack`,
+  `hov-docs-<n>`), `public/sw.js` serves them only when the network fails and only for /hovapp; sky recalculated on the phone
+  (`lib/sky.ts` in the browser), charts too (`computeChart`); account data: last answers kept in `hov-mine`, writes of diary and course
+  sent later (`lib/offline/net.ts`); setting `app_offline` (Admin › HOV APP › «Senza internet»); then the APK 1.0.2 with a copy inside.
+- 22/12 05:05 done, web part of step 4 (files in `docs/HOV-APP.md` › Without internet). Tested in a real browser with the network switched
+  off: all 32 pages open, no missing picture, taps on the menu work, three days later the sky and the date are right, a diary entry waits
+  and can be changed. Setting `app_offline` (no migration). Not tested: a real member (only a pretend one), a real phone, the sending of
+  the waiting diary with a real session. NEXT: APK 1.0.2 with a first copy inside (`native/android/pack.mjs`, `OfflinePack.java`).

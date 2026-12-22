@@ -13,6 +13,7 @@ export default async function AppToday({ params }: { params: Promise<{ locale: s
   const moon = s.planets.find((p) => p.body === "Moon")!;
   const v = venusNow(now);
   const sky: TodaySky = {
+    at: now.toISOString(),
     moon: { sign: moon.sign, angle: s.moon.angle, illumination: s.moon.illumination, step: s.moon.step },
     venus: { sign: v.sign, degree: v.degree, retro: v.retro, next: v.next ? { date: v.next.date, sign: v.next.sign } : null },
     events: weekAhead(now, 21).map((e) => ({ kind: e.kind, date: e.date, body: e.body, sign: e.sign })),

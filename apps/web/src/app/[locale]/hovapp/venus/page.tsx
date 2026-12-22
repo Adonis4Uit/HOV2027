@@ -3,9 +3,9 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppRelated } from "@/components/hovapp/AppExplore";
 import { SIGNS, ELEMENT_OF } from "@hov/astro/zodiac";
-import { eclipticLongitude } from "@hov/astro";
 import { MyVenus } from "@/components/hovapp/MyVenus";
-import { Armillary } from "@/components/sky/Armillary";
+import { AppSphere } from "@/components/hovapp/AppSphere";
+import { lonsNow } from "@/lib/sky";
 import { AppCompat } from "@/components/hovapp/AppUnlocks";
 import { getSettings } from "@/lib/settings";
 import { Link } from "@/i18n/navigation";
@@ -20,7 +20,7 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const [t, tst, te, imgs, ui, { signs }, settings] = await Promise.all([getTranslations("HovApp.venus"), getTranslations("Style"), getTranslations("Shop.element"), getSiteImages(), getUiMedia(), signNames(), getSettings()]);
   const [scenes, tas] = await Promise.all([getTranslations("Scenes"), getTranslations("Astrology")]);
-  const venusLon = eclipticLongitude("Venus", new Date());
+  const now = new Date();
   return (
     <div className="space-y-8">
       <header className="text-center">
@@ -28,7 +28,7 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
         <h1 className="mt-2 font-display text-[clamp(2.4rem,8vw,3.6rem)] leading-[0.95]">{t("title")}</h1>
       </header>
       <div className="mx-auto max-w-[420px]">
-        <Armillary venusLon={venusLon} sunLon={eclipticLongitude("Sun", new Date())} moonLon={eclipticLongitude("Moon", new Date())} signBase="/hovapp/venus" />
+        <AppSphere {...lonsNow(now)} at={now.toISOString()} />
         <p className="mt-1 text-center text-[10px] tracking-[0.24em] text-[color:var(--app-ink)]/50 uppercase">{t("sphereHint")}</p>
       </div>
       {settings.features.moon3d !== false && <Moon3D labels={scenes.raw("moon") as never} phases={tas.raw("phases") as string[]} signs={signs} />}

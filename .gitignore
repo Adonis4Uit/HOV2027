@@ -37,3 +37,6 @@ keystore.properties
 
 # Native apps: build output
 native/desktop/dist/
+
+# Written by the build (scripts/app-pack.mjs)
+apps/web/public/app-pack.json

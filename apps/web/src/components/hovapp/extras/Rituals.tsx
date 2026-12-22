@@ -12,7 +12,10 @@ export type MoonEvent = { at: string; kind: "new" | "full"; sign: string };
 const N = 6;
 
 /** New and full moon rituals for the wardrobe: a checklist per lunation and a reminder on the day. */
-export function Rituals({ events, signs }: { events: MoonEvent[]; signs: Record<string, string> }) {
+export function Rituals({ events: all, signs }: { events: MoonEvent[]; signs: Record<string, string> }) {
+  // A page kept on the phone may be weeks old: moons already gone leave the list.
+  const [events, setEvents] = useState(all);
+  useEffect(() => { const l = all.filter((e) => Date.parse(e.at) > Date.now() - 2 * 86_400_000); if (l.length && l.length !== all.length) setEvents(l); }, [all]);
   const t = useTranslations("Extras.rituals");
   const locale = useLocale();
   const on = useFeature("rituals");

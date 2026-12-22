@@ -53,3 +53,16 @@ funzioni in evidenza; in **Altro** c'è la ricerca, le funzioni in evidenza e tu
 spegne in Admin › HOV APP › Pagina Oggi (blocco «Esplora»). Nuovo design «Venere 2026» (palette Seta, schede
 couture) e nuova icona d'oro su prugna: la vecchia icona resta nella cartella `legacy`, e l'icona si può sempre
 cambiare in Admin › HOV APP › Design.
+
+## Senza internet (dal 22/12/2026)
+Il telefono tiene una copia dell'app: 32 pagine nella lingua scelta, il programma e le immagini (circa 45 MB). **Con la rete si vede sempre
+il sito vero**; la copia si apre solo quando la rete manca o non risponde entro 6 secondi.
+* **Funziona senza rete**: Oggi (cielo, Luna e Venere ricalcolati sul telefono), le dodici Veneri con i tessuti in 3D, tarocchi, sì o no,
+  matrice, numeri, rituali, diario, corso, ruota natale, ritorno solare, audio, studio delle card, profilo com'era l'ultima volta.
+* **Ha bisogno di internet**: report e letture dell'IA, pagamenti, accesso, scanner dei capi, bacheche, gemelle di Venere, camerino (a meno di
+  accenderlo). Lo scanner del viso funziona offline dopo averlo usato una volta con la rete.
+* **Diario, corso e carta del giorno** scritti senza rete restano in attesa e partono da soli.
+* Chi usa l'app la trova in **Altro › L'app senza internet**: scaricare, aggiornare, eliminare, aggiornamento da solo sì o no.
+* **Admin › HOV APP › Senza internet**: chi la riceve da solo (app installata, tutti, nessuno), ogni quante ore controllare, solo Wi-Fi, che
+  cosa contiene, «Torna al predefinito». L'interruttore generale è in Funzioni extra › App offline.
+* All'uscita dall'account i dati personali vengono cancellati dal telefono.

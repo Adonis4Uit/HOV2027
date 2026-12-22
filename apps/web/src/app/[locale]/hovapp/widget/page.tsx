@@ -12,5 +12,5 @@ export default async function AppWidget({ params }: { params: Promise<{ locale: 
   const s = skyNow(now);
   const moon = s.planets.find((p) => p.body === "Moon")!;
   const v = venusNow(now);
-  return <WidgetView venus={v.sign} degree={v.degree} moon={{ sign: moon.sign, step: s.moon.step, angle: s.moon.angle }} />;
+  return <WidgetView at={now.toISOString()} venus={v.sign} degree={v.degree} moon={{ sign: moon.sign, step: s.moon.step, angle: s.moon.angle }} />;
 }

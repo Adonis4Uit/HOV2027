@@ -48,3 +48,25 @@ day per member. Models: the «write» chain of AI settings.
 **More** has a search, the highlighted features and every room. The block is moved or switched off in Admin › HOV APP ›
 Today page (block «Explore»). New design «Venere 2026» (Silk palette, couture cards) and a new gold-on-plum icon: the
 old icon stays in the `legacy` folder, and the icon can always be changed in Admin › HOV APP › Design.
+
+## Without internet (from 22/12/2026)
+The phone keeps a copy of the app: 32 pages in the chosen language, the program and the pictures (about 45 MB). **With a network people
+always see the live site**; the copy opens only when the network is missing or does not answer within 6 seconds.
+* **Works offline**: Today (sky, Moon and Venus calculated on the phone), the twelve Venus signs with the 3D fabrics, tarot, yes or no, matrix,
+  numbers, rituals, diary, course, birth wheel, solar return, audio, card studio, the profile as last seen.
+* **Needs the internet**: AI reports and readings, payments, sign-in, the wardrobe scanner, boards, Venus twins, the fitting room (unless
+  switched on). The face scanner works offline after one use with a network.
+* **Diary, course and card of the day** written offline wait and leave by themselves.
+* Members find it in **More › The app without internet**; the owner in **Admin › HOV APP › Without internet** (who, how often, Wi-Fi only,
+  contents, back to the default). Main switch: Extra features › App offline.
+
+### For developers
+* `apps/web/scripts/app-pack.mjs` (part of `pnpm build`) → `public/app-pack.json`: program files of every /hovapp page and the pictures they
+  carry. `/api/hovapp/pack?l=it`: pages + files + pictures + `rev` (changes with a new publication or an edit in the dashboard).
+* `lib/offline/pack.ts` downloads: caches `hov-pack` (files by address, pictures at `/__img?u=<address>` = `/_next/image` w=640) and
+  `hov-docs-<locale>-<rev>` (pages; the new set is used only when complete). `public/sw.js` serves them (`appPage`, `fromPack`).
+* A new page of the app: add it to `PAGES` in `api/hovapp/pack/route.ts`. If it shows the sky from the server, wrap it in `useLiveSky`
+  (`lib/offline/live.ts`). Charts: `natalChart()` (`lib/offline/chart.ts`), not `fetch("/api/chart")`.
+* Account data: `supabaseBrowser()` uses `appFetch` (`lib/offline/net.ts`): on app pages the last answers are kept in `hov-mine`; writes to
+  the tables in `WAITS` wait in localStorage `hov.outbox`. A new database function that only reads goes in `READS`.
+* Client navigation offline: Next's data request fails and the browser opens the page, which the service worker answers from the copy.

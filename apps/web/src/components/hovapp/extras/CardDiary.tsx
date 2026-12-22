@@ -54,11 +54,12 @@ export function CardDiary() {
     const card = patch.card ?? drawn ?? 1 + Math.floor(Math.random() * 22);
     const sb = supabaseBrowser();
     const row = { user_id: user.id, day: today, card, deck: "house", mood: patch.mood ?? mine?.mood ?? null, note: (patch.note ?? note).trim().slice(0, 500) || null };
-    if (mine?.id) await sb.from("card_diary").update(row).eq("id", mine.id);
-    else await sb.from("card_diary").insert(row);
+    const id = mine?.id ?? crypto.randomUUID();
+    const { error } = mine?.id ? await sb.from("card_diary").update(row).eq("id", id) : await sb.from("card_diary").insert({ id, ...row });
     track("cardDiary");
     setBusy(false);
-    await load();
+    if (!error) setRows((l) => [{ id, day: today, card: row.card, mood: row.mood, note: row.note }, ...(l ?? []).filter((r) => r.day !== today)]);
+    if (navigator.onLine !== false) await load();
   };
 
   const stats = useMemo(() => {

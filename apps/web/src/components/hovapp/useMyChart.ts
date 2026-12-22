@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { Sign } from "@hov/astro/zodiac";
+import { natalChart } from "@/lib/offline/chart";
 import { useBirth } from "@/components/auth/useBirth";
 
 type Pos = { sign: Sign; degree: number; longitude: number };
@@ -20,11 +21,10 @@ export function useMyChart() {
     } catch { /* storage blocked */ }
     setLoading(true);
     const useTime = birth.time && birth.city;
-    fetch("/api/chart", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: birth.date, time: useTime ? birth.time : undefined, cityId: useTime ? birth.city?.id : undefined }) })
-      .then((r) => r.json())
+    natalChart({ date: birth.date, time: useTime ? birth.time : undefined, cityId: useTime ? birth.city?.id : undefined })
       .then((d) => {
         if (!d.chart) return;
-        setChart(d.chart);
+        setChart(d.chart as MyChart);
         try {
           sessionStorage.setItem(key, JSON.stringify(d.chart));
         } catch { /* storage blocked */ }

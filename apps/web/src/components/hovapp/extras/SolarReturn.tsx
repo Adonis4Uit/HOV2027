@@ -6,6 +6,7 @@ import { useFeature } from "@/components/ui/SiteUi";
 import { useOracle } from "@/components/matrix/OracleProvider";
 import { ArcanumCard } from "@/components/matrix/ArcanumCard";
 import { Link } from "@/i18n/navigation";
+import { natalChart } from "@/lib/offline/chart";
 import { cn } from "@/lib/cn";
 import { personalCycles, yearArcanum } from "@/lib/numerology";
 import { solarReturn } from "@/lib/sky";
@@ -50,9 +51,8 @@ export function SolarReturn() {
     const date = `${parts.year}-${parts.month}-${parts.day}`;
     const time = `${parts.hour}:${parts.minute}`;
     const body = birth.city ? { date, time, cityId: birth.city.id } : { date };
-    fetch("/api/chart", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
-      .then((r) => r.json())
-      .then((d) => d.chart && setRc(d.chart))
+    natalChart(body)
+      .then((d) => { if (d.chart) setRc(d.chart as never); })
       .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [retMs, cityId]);

@@ -1,6 +1,7 @@
 "use client";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { useLiveSky } from "@/lib/offline/live";
 import type { Sign } from "@hov/astro/zodiac";
 import { MoonGlyph } from "@/components/sky/MoonGlyph";
 import { useFeature } from "@/components/ui/SiteUi";
@@ -12,7 +13,9 @@ import { useMyChart } from "./useMyChart";
 const GLYPH: Record<string, string> = { aries: "♈", taurus: "♉", gemini: "♊", cancer: "♋", leo: "♌", virgo: "♍", libra: "♎", scorpio: "♏", sagittarius: "♐", capricorn: "♑", aquarius: "♒", pisces: "♓" };
 
 /** One glance: Venus today, your Venus, the Moon and the colours to wear. Refreshes every half hour. */
-export function WidgetView({ venus, degree, moon }: { venus: Sign; degree: number; moon: { sign: Sign; step: number; angle: number } }) {
+type Now = { venus: Sign; degree: number; moon: { sign: Sign; step: number; angle: number } };
+export function WidgetView({ at, ...made }: Now & { at?: string }) {
+  const { venus, degree, moon } = useLiveSky<Now>(made, at, (m, now) => { const s = m.skyNow(now), v = m.venusNow(now); return { venus: v.sign, degree: v.degree, moon: { sign: s.planets.find((p) => p.body === "Moon")!.sign, step: s.moon.step, angle: s.moon.angle } }; });
   const t = useTranslations("HovApp.homeWidget");
   const tin = useTranslations("SignsIn");
   const tst = useTranslations("Style");

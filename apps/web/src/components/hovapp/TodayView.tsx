@@ -8,6 +8,7 @@ import { AppTile } from "./AppTile";
 import { Icon, ZODIAC_ICONS, type IconName } from "@/components/icons/Icon";
 import { MoonGlyph } from "@/components/sky/MoonGlyph";
 import { Link } from "@/i18n/navigation";
+import { useLiveSky } from "@/lib/offline/live";
 import { personalCycles } from "@/lib/numerology";
 import { COLOURS } from "@/lib/style";
 import { useUiMedia } from "@/components/ui/SiteUi";
@@ -26,12 +27,21 @@ export type TodaySky = {
   moon: { sign: Sign; angle: number; illumination: number; step: number };
   venus: { sign: Sign; degree: number; retro: boolean; next: { date: string; sign: Sign } | null };
   events: { kind: string; date: string; body?: string; sign?: Sign }[];
+  /** When it was calculated. */ at?: string;
 };
 const ASPECT = ["same", "quiet", "sextile", "square", "trine", "quiet", "opposition"] as const;
 const BODY_ICON: Record<string, IconName> = { Sun: "sun", Moon: "moon", Venus: "venus", Mercury: "star", Mars: "star" };
 
 /** Today in the app: Venus in the sky, your sky, the card of the day, what to wear and what comes next. */
-export function TodayView({ sky }: { sky: TodaySky }) {
+export function TodayView({ sky: made }: { sky: TodaySky }) {
+  const sky = useLiveSky<TodaySky>(made, made.at, (m, now) => {
+    const s = m.skyNow(now), v = m.venusNow(now), moon = s.planets.find((p) => p.body === "Moon")!;
+    return {
+      moon: { sign: moon.sign, angle: s.moon.angle, illumination: s.moon.illumination, step: s.moon.step },
+      venus: { sign: v.sign, degree: v.degree, retro: v.retro, next: v.next ? { date: v.next.date, sign: v.next.sign } : null },
+      events: m.weekAhead(now, 21).map((e) => ({ kind: e.kind, date: e.date, body: e.body, sign: e.sign })),
+    };
+  });
   const t = useTranslations("HovApp.today");
   const ts = useTranslations("Signs");
   const tin = useTranslations("SignsIn");
@@ -47,7 +57,9 @@ export function TodayView({ sky }: { sky: TodaySky }) {
   const { homeBanner, brand } = useAppConfig();
   const imgScan = useUiMedia("app.self"), imgFit = useUiMedia("app.fitting");
   const [hour, setHour] = useState(12);
-  useEffect(() => setHour(new Date().getHours()), []);
+  // The date of the page, then the date of this moment (a page kept on the phone may be days old).
+  const [now, setNow] = useState(() => new Date(made.at ?? Date.now()));
+  useEffect(() => { const d = new Date(); setHour(d.getHours()); setNow(d); }, [sky]);
   const name = (profile?.full_name ?? "").split(" ")[0];
   const greet = hour < 5 ? "night" : hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
   const myVenus = chart?.venus.sign ?? null;
@@ -56,14 +68,14 @@ export function TodayView({ sky }: { sky: TodaySky }) {
   const day = birth.date ? personalCycles(birth.date).day : null;
   const phases = ta.raw("phases") as string[];
   const tips = tm.raw("phaseTips") as string[];
-  const days = sky.venus.next ? Math.max(1, Math.round((Date.parse(sky.venus.next.date) - Date.now()) / 86_400_000)) : null;
+  const days = sky.venus.next ? Math.max(1, Math.round((Date.parse(sky.venus.next.date) - now.getTime()) / 86_400_000)) : null;
   const blocks: Record<AppHomeKey, React.ReactNode> = {
     venusNow: (
       <>
 {/* Venus in the sky now */}
       <section className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,rgb(var(--app-tint)/.35),rgb(var(--app-deep)/.6))] p-6 pt-8 text-center">
         <p className="text-[11px] tracking-[0.3em] text-[color:var(--app-ink)]/60 uppercase">{t(`greet.${greet}`)}{name ? `, ${name}` : ""}</p>
-        <p className="mt-1 font-display text-3xl">{fmt.dateTime(new Date(), { weekday: "long", day: "numeric", month: "long" })}</p>
+        <p className="mt-1 font-display text-3xl">{fmt.dateTime(now, { weekday: "long", day: "numeric", month: "long" })}</p>
         <VenusOrb className="mx-auto my-10 w-36 sm:w-44" />
         <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("venusNow")}</p>
         <p className="mt-2 font-display text-4xl leading-none">{tin(sky.venus.sign)} <span className="text-2xl text-[color:var(--app-ink)]/60">{sky.venus.degree}°</span></p>

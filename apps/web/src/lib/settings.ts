@@ -22,6 +22,7 @@ import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, normalizeMethods, PAYME
 import { normalizeHome, normalizeSections, SECTIONS_DEFAULT, HOME_DEFAULT, type HomeBlock, type Sections, type ZodiacStyle } from "./sections";
 import { createPublicClient } from "./supabase/public";
 import { ACCESS_DEFAULT, normalizeGates, normalizeScanFree, SCAN_FREE_DEFAULT, type Gate, type ScanScreen } from "./app-access";
+import { APP_OFFLINE_DEFAULT, normalizeAppOffline, type AppOffline } from "./app-offline";
 import { APP_SKINS, DEFAULT_SKIN, isSkin, NEW_SKINS, SKINS_V3, SKINS_V4, type AppSkin } from "./app-skins";
 import { APP_BRAND_DEFAULT, normalizeAppBrand, type AppBrand } from "./app-brand";
 import { APP_AREAS_DEFAULT, normalizeAppAreas, type AppAreas } from "./app-areas";
@@ -139,6 +140,7 @@ export type SiteSettings = {
   appPlans: AppPlans;
   appAreas: AppAreas;
   appPromo: AppPromo;
+  appOffline: AppOffline;
   files: FilesSettings;
   filesUse: FilesUse;
   hovApp: HovAppSettings;
@@ -207,6 +209,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   appPlans: APP_PLANS_DEFAULT,
   appAreas: APP_AREAS_DEFAULT,
   appPromo: APP_PROMO_DEFAULT,
+  appOffline: APP_OFFLINE_DEFAULT,
   files: FILES_DEFAULT,
   filesUse: USE_DEFAULT,
   hovApp: HOV_APP_DEFAULT,
@@ -273,6 +276,7 @@ export async function getSettings(): Promise<SiteSettings> {
       appPlans: normalizeAppPlans(m.app_plans),
       appAreas: normalizeAppAreas(m.app_areas),
       appPromo: normalizeAppPromo(m.app_promo),
+      appOffline: normalizeAppOffline(m.app_offline),
       files: normalizeFiles(m.files),
       filesUse: normalizeUse(m.files_use),
       hovApp: normalizeHovApp(m.hov_app),

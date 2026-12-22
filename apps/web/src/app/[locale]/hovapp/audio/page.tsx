@@ -19,7 +19,7 @@ export default async function AppAudio({ params }: { params: Promise<{ locale: s
   return (
     <div className="space-y-6">
       <AppHead kicker={t("kicker")} title={t("title")} lead={t("lead")} />
-      <WeeklyAudio events={events} venusSign={signOf("Venus")} sunSign={signOf("Sun")} rate={s.extras.audioRate} week={isoWeek(now)} />
+      <WeeklyAudio at={now.toISOString()} events={events} venusSign={signOf("Venus")} sunSign={signOf("Sun")} rate={s.extras.audioRate} week={isoWeek(now)} />
     </div>
   );
 }

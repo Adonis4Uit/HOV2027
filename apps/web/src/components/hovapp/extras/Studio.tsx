@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useOracle } from "@/components/matrix/OracleProvider";
 import { useFeature } from "@/components/ui/SiteUi";
+import { useLiveSky } from "@/lib/offline/live";
 import { cn } from "@/lib/cn";
 import { personalCycles } from "@/lib/numerology";
 import { pickLang } from "@/lib/tarot";
@@ -68,7 +69,9 @@ function moon(g: CanvasRenderingContext2D, x: number, y: number, R: number, step
 }
 
 /** Studio: 9:16 cards for Instagram Stories and the phone wallpaper of the day, made on the phone, nothing uploaded. */
-export function Studio({ venus, sun, moonSign, moonStep, today }: { venus: Sign; sun: Sign; moonSign: Sign; moonStep: number; today: string }) {
+type Day = { venus: Sign; sun: Sign; moonSign: Sign; moonStep: number; today: string };
+export function Studio({ at, ...made }: Day & { at?: string }) {
+  const { venus, sun, moonSign, moonStep, today } = useLiveSky<Day>(made, at, (m, now) => { const s = m.skyNow(now), of = (b: string) => s.planets.find((p) => p.body === b)!.sign; return { venus: of("Venus"), sun: of("Sun"), moonSign: of("Moon"), moonStep: s.moon.step, today: new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Warsaw" }).format(now) }; });
   const t = useTranslations("Extras.studio");
   const tS = useTranslations("SignsIn");
   const loc = useLocale();
