@@ -4,23 +4,23 @@
 > **fatte** restano qui per memoria. Aggiornato alla fine di ogni sessione.
 
 ## Idee nuove del 22/12 sera (19:06, chieste da Adonis) — 95 idee
-Tutte in tre lingue, per sito e HOV APP insieme, ognuna con il suo interruttore. Le 3D hanno sempre la versione ferma per chi vuole meno movimento.
+Tutte in tre lingue, per sito e HOV APP insieme, ognuna con il suo interruttore. ✅ = fatta il 22/12 sera. Le 3D hanno sempre la versione ferma per chi vuole meno movimento.
 
 ### 25 idee 3D (dalla 51 alla 75)
 51. **Il telaio** (pagine dei tessuti): i fili si intrecciano da soli e capisci perché la seta scivola, la lana scalda e il velluto brilla.
-52. **La clessidra d'oro** (aste e drop): la sabbia scende con il tempo vero che manca; negli ultimi minuti brilla.
+52. ✅ **La clessidra d'oro** (aste e drop): la sabbia scende con il tempo vero che manca; negli ultimi minuti brilla.
 53. **La valigia** (shop, app): scegli meta e giorni, i capi si piegano ed entrano nella valigia; esce la lista pronta.
-54. **I dadi del cielo** (Oracolo): tre dadi d'oro, pianeta, segno e casa; li lanci con il dito e leggi la frase.
-55. **Il caleidoscopio del segno**: i colori e i simboli della tua Venere girano nel vetro; lo salvi come sfondo del telefono.
+54. ✅ **I dadi del cielo** (Oracolo): tre dadi d'oro, pianeta, segno e casa; li lanci con il dito e leggi la frase.
+55. ✅ **Il caleidoscopio del segno**: i colori e i simboli della tua Venere girano nel vetro; lo salvi come sfondo del telefono.
 56. **L'albero della matrice**: le linee del padre e della madre come rami d'oro, con gli arcani come frutti da toccare.
-57. **La scala dei nove anni** (Numerologia): nove gradini, uno per anno personale; tu sei su quello di adesso e vedi il prossimo.
+57. ✅ **La scala dei nove anni** (Numerologia): nove gradini, uno per anno personale; tu sei su quello di adesso e vedi il prossimo.
 58. **Il carillon** (pagine dei segni): si apre, la figura del segno gira e suona una melodia breve, spenta finché non tocchi.
 59. **La bilancia di Venere** (scheda prodotto): metti su un piatto «mi serve» e sull'altro «mi piace»; ti aiuta a scegliere bene.
 60. **Il sigillo di ceralacca** (regali e lettere): il tuo segno si stampa nella cera calda e chiude la busta.
 61. **La vetrata**: il tuo tema natale come vetro colorato, con la luce del Sole di oggi che ci passa dentro.
 62. **La marea della Luna**: un mare che sale e scende con la fase di oggi, e la riva dice cosa lasciare andare.
 63. **L'astrolabio**: lo strumento antico che funziona davvero, con il cielo di stasera sopra la tua città.
-64. **La libreria dei report** (Account): ogni report è un libro dorato sullo scaffale; lo tiri fuori e si apre.
+64. ✅ **La libreria dei report** (Account): ogni report è un libro dorato sullo scaffale; lo tiri fuori e si apre.
 65. **La cupola delle 78 carte**: entri in una sala con tutte le carte intorno, giri lo sguardo e ne tocchi una.
 66. **I pigmenti**: i colori della tua Venere come polveri in ciotole; le mescoli e nasce una tinta nuova con i capi vicini.
 67. **Il lampadario di cristallo**: ogni pianeta del tuo tema è una goccia che rifrange la luce del suo colore.
@@ -36,9 +36,9 @@ Tutte in tre lingue, per sito e HOV APP insieme, ognuna con il suo interruttore.
 ### 10 idee interattive
 I1. **Suona il tuo cielo**: i pianeti del tuo tema diventano note su un cerchio; tocchi e nasce la tua melodia.
 I2. **La tua costellazione**: scrivi il nome, le lettere diventano stelle e la salvi come immagine.
-I3. **Gratta la Luna**: ogni giorno una luna d'argento da grattare con il dito, sotto c'è il consiglio del giorno.
+I3. ✅ **Gratta la Luna**: ogni giorno una luna d'argento da grattare con il dito, sotto c'è il consiglio del giorno.
 I4. **Soffia sulla candela**: esprimi un desiderio e soffia vicino al microfono; la fiamma si spegne davvero.
-I5. **Il memory dei segni**: trova le coppie fra simbolo e segno, con il tuo record.
+I5. ✅ **Il memory dei segni**: trova le coppie fra simbolo e segno, con il tuo record.
 I6. **Il puzzle della carta**: la carta del giorno a pezzi da ricomporre, poi si legge.
 I7. **Il gioco dei colori**: ti mostro tre tinte, tu trovi quella che manca all'outfit; impari ad abbinare.
 I8. **Il quiz a tempo «vero o falso»** su tessuti e cura dei capi: dieci domande, un minuto.
@@ -47,16 +47,16 @@ I10. **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio 
 
 ### 60 novità per sito, pannello e app
 **Home**
-1. Saluto secondo l'ora e la Luna, diverso mattina, pomeriggio, sera e notte.
+1. ✅ Saluto secondo l'ora e la Luna, diverso mattina, pomeriggio, sera e notte.
 2. Riga «Cosa è cambiato dall'ultima volta che sei venuta».
-3. Riquadro «In tre minuti»: una cosa da leggere, una da provare, una da guardare.
-4. Il numero del giorno accanto al cielo di oggi.
+3. ✅ Riquadro «In tre minuti»: una cosa da leggere, una da provare, una da guardare.
+4. ✅ Il numero del giorno accanto al cielo di oggi.
 5. Vetrina «Ultima possibilità»: i pezzi riservati che tornano liberi.
 
 **Shop**
 6. Filtro per occasione: ufficio, cena, matrimonio, viaggio, casa.
-7. «Quanto mi costa ogni volta che lo indosso»: il prezzo diviso per gli usi.
-8. Fai un'offerta su un capo, con risposta dal pannello.
+7. ✅ «Quanto mi costa ogni volta che lo indosso»: il prezzo diviso per gli usi.
+8. ✅ Fai un'offerta su un capo, con risposta dal pannello.
 9. Prenota una videochiamata per vedere il capo dal vivo.
 10. Misure messe a confronto con un capo che hai già nell'armadio.
 11. Quanta acqua e quanta CO₂ risparmi scegliendo un capo di seconda mano, con la fonte.
@@ -80,10 +80,10 @@ I10. **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio 
 25. Stesa da tre minuti prima di dormire.
 
 **Numerologia e matrice**
-26. Date buone per firmare, partire, sposarsi.
+26. ✅ Date buone per firmare, partire, sposarsi.
 27. Numeri mancanti nel nome e come compensarli con i colori.
-28. Il numero della tua attività o del tuo marchio.
-29. Matrice dei bambini, con parole dolci per i genitori.
+28. ✅ Il numero della tua attività o del tuo marchio.
+29. ✅ Matrice dei bambini, con parole dolci per i genitori.
 30. Poster della matrice da stampare.
 31. Mini corso di numerologia in sette lezioni.
 
@@ -100,7 +100,7 @@ I10. **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio 
 39. Citazioni degli articoli come immagini per le Storie.
 40. Risposta «ti è stata utile?» che porta le domande irrisolte nel pannello.
 41. Pagina stampa e collaborazioni.
-42. Giro guidato del sito in cinque passi, la prima volta.
+42. ✅ Giro guidato del sito in cinque passi, la prima volta.
 43. Pagina di campagna creata dal pannello in pochi minuti.
 44. Musica d'atmosfera leggera, spenta di partenza.
 
@@ -113,9 +113,9 @@ I10. **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio 
 50. Ricerca dentro l'app.
 
 **Pannello**
-51. Note e promemoria sulla scheda di ogni cliente («richiamare il 3 gennaio»).
-52. Ricerca degli errori SEO: titoli, descrizioni e immagini mancanti.
-53. Copia di sicurezza dei testi e delle impostazioni con un clic.
+51. ✅ Note e promemoria sulla scheda di ogni cliente («richiamare il 3 gennaio»).
+52. ✅ Ricerca degli errori SEO: titoli, descrizioni e immagini mancanti.
+53. ✅ Copia di sicurezza dei testi e delle impostazioni con un clic.
 54. «Guarda come una cliente»: il sito con gli occhi di chi non è del team.
 55. Riepilogo della settimana via email.
 56. Duplica un capo o un articolo con un tocco, per partire da uno già pronto.
@@ -182,6 +182,9 @@ Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa i
 
 ## Approvate il 22/12 (01:59)
 - ✅ (22/12) Dalle 120: 61 numero del nome · 77 calendario personale · 85 «il mio anno» · 92 ricerca con anteprime. Anche HOV APP senza internet (APK 1.0.2) e 5 skin con sfondo fotografico + 6 set di icone (22 crediti).
+
+## Fatte il 22/12 sera (19:06, «fai tutto»)
+- Dalle 120: 39 matrice dei bambini · 40 matrice del brand · 62 date buone · 69 numero del giorno in Home · 91 Home che saluta con ora e Luna · 104 giro guidato · 113 controllo dei contenuti · 119 promemoria del team · 120 copia di sicurezza. Già esistenti: 52 statistiche del diario · 78 livelli del club · 103 domande ricercabili · modifica di molti capi insieme.
 
 ## Fatte il 22/12 pomeriggio («vai avanti», 16:32)
 - Dalle 120: 47 stese amore / carriera / luna nuova · 60 stesa «outfit» · 63 numero della casa · 67 telefono e targa. Già esistenti: 82 compleanni delle persone salvate (calendario personale).
