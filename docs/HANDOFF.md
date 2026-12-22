@@ -2821,3 +2821,16 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   - 19:28 ONLINE (4d439fa). All the new sections answer on the live site (checked from the hosting); the full browser check was done on an identical build in the sandbox (12 pages at 390 px, no error).
     The CDN of Hostinger now answers 403 to the Higgsfield sandbox (too many pages opened in a row): it is only that address, the site is up. Do not go around it: test on the sandbox's own build (`up.sh`) and wait.
   - Next block (approved with «fai tutto»): see 14i in `docs/it/LISTA-LAVORI.md`.
+- 20:31 owner, 12 screenshots after his tests:
+  1. Nine steps: at step 9 the little sun is cut at the top; make the 3D nicer and clearly tappable.
+  2. Numerology, last medallions (9, 11, 22, 33): number and disc are off centre, 33 has a black square. «Fix it for good.»
+  3. Library of reports: must be switchable; books nicer, titles readable; the chosen book must light up and rise in the foreground (now it goes back and is half covered); a second tap opens it, or «Open» below.
+  4. Wardrobe of the signs: threads attached to the rail, a rail for the lower row too; nicer.
+  5. Dashboard overview: before «Visitors today» a NARROW strip only when something of the AI is running («the AI is working · Open») → a new page with everything running now: models, info, links to the technical details.
+  6. Technical info of a report: every step of the tokens in the details (maximum, sent, cut, asked again, partial, total, initial, final), improve terminal and screen.
+  7. Report PDF: NEVER a last page with only the closing band (at least ~20 lines, or reduce the text). Cover: title and name 1–1.5 px smaller, facts box and cards smaller, index higher and smaller, and the text must start on page 1. The facts box on the page of the report must never let the text out.
+  8. Box of memories: it shows only the reports, not the bought readings; redo it: a button that lights up, letters with the seal of Venus also when chosen, letters that can be scrolled (also 100 of them), a good animation.
+  9. Page of a reading: name · date · place on one line; «My readings» (back) at the top left; PDF with a choice like the passport: simple (text, but well made) or graphic (as on the page, with pictures).
+  10. List of readings under the box: nicer, with a divider between box and list.
+  11. Turn on «Make an offer» (test).
+  12. Then go on with the next block and everything else.
