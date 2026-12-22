@@ -2754,3 +2754,5 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   the house's 22, because the minor ones still have the 1909 pictures). Guides `docs/ADMIN-TODAY.md` and `docs/it/ADMIN-OGGI.md`.
   NOT tried: real login (Today page, memory box, welcome gate, «To do now»), a real phone, the camera of the magic mirror, the voice of the planetarium.
   Next: `docs/it/LISTA-LAVORI.md` (admin pages at 390 px with real data, SOS card and 30-day plan in the app, one report a month in Premium).
+- 14:59 owner (3 screenshots from his phone): improve ALL the 3D pieces, also those of the previous session. (1) Perfume bottle: ugly and its cap is cut off at the top on the phone
+  (check the desktop too). (2) The Earth round the Sun: when a sign lights up its glyph is half hidden by the ring: glyphs must stay on top and readable; improve the 3D as well.
