@@ -103,11 +103,11 @@ Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per 
 9. ✅ (sessione 36, matrice a schermo intero) **La matrice del destino in 3D**: l'ottagramma della Matrix come struttura di luce che puoi ruotare; tocchi un punto e si accende l'arcano con il significato.
 10. ✅ (21/12 sera) **Numeri che fluttuano** (Numerologia): le cifre della tua data cadono e si sommano davanti a te fino al numero del destino.
 11. **Specchio del camerino**: il manichino 3D davanti a uno specchio che riflette la luce del tuo segno; cambi la luce (giorno, sera, candela).
-12. 👍 (approvata 22/12) **Costellazioni che si disegnano**: al passaggio del dito le stelle del tuo segno si uniscono in linee d'oro e appare la figura.
-13. 👍 (approvata 22/12) **Planetario della settimana**: «La settimana che viene» come una giostra 3D di sette giorni, ogni giorno con il pianeta che lo governa.
+12. ✅ (22/12) **Costellazioni che si disegnano**: al passaggio del dito le stelle del tuo segno si uniscono in linee d'oro e appare la figura.
+13. ✅ (22/12) **Planetario della settimana**: «La settimana che viene» come una giostra 3D di sette giorni, ogni giorno con il pianeta che lo governa.
 14. ✅ (22/12) **Luna 3D con le fasi**: la Luna vera con i crateri, la fase di oggi, e un cursore per andare avanti e indietro nel mese (calendario lunare dello shopping).
 15. ✅ (22/12) **Eclissi in 3D**: Sole, Luna e Terra che si allineano per la prossima eclissi, con l'ombra che passa sulla Terra.
-16. 👍 (approvata 22/12) **Retrogradi spiegati**: animazione 3D di perché un pianeta sembra tornare indietro, con il tracciato a cappio nel cielo.
+16. ✅ (22/12) **Retrogradi spiegati**: animazione 3D di perché un pianeta sembra tornare indietro, con il tracciato a cappio nel cielo.
 17. ✅ (22/12) **Gioielli dei segni**: dodici pietre preziose 3D (una per segno) che rifrangono la luce; collegate ai gioielli del negozio.
 18. **Profumo della tua Venere**: una boccetta 3D di vetro che si riempie dei colori delle note olfattive del tuo segno.
 19. ✅ (22/12) **Specchio del passaporto**: il passaporto di Venere come libretto 3D che si apre pagina per pagina con l'effetto della carta.
@@ -115,8 +115,8 @@ Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per 
 21. ⏸ (in pausa 22/12) **Il pianeta del giorno** in Home: ogni giorno della settimana un pianeta 3D diverso, con la sua frase di stile.
 22. ✅ (22/12) **Tessuti che si muovono**: campioni di seta, velluto, lana in 3D che ondeggiano al tocco (pagina dei materiali e scheda prodotto).
 23. **Mappa dei pianeti nel tuo tema**: le tue case astrologiche come una casa 3D a dodici stanze; entri in ogni stanza e leggi cosa c'è.
-24. 👍 (approvata 22/12) **Bussola degli elementi**: fuoco, terra, aria, acqua come quattro sfere 3D animate; la più grande è il tuo elemento dominante.
-25. 👍 (approvata 22/12) **Venere stella del mattino e della sera**: orizzonte 3D all'alba e al tramonto, con Venere dove la vedresti oggi dalla tua città.
+24. ✅ (22/12) **Bussola degli elementi**: fuoco, terra, aria, acqua come quattro sfere 3D animate; la più grande è il tuo elemento dominante.
+25. ✅ (22/12) **Venere stella del mattino e della sera**: orizzonte 3D all'alba e al tramonto, con Venere dove la vedresti oggi dalla tua città.
 26. **Orologio astrale**: un orologio 3D da tavolo con le lancette che segnano ora, segno del Sole e della Luna in tempo reale (widget Home e app).
 27. **Galleria delle icone** (/icons): le 24 icone come cornici 3D in una galleria; ti avvicini e la cornice mostra emblema e biografia.
 28. **Abito che cambia con il segno**: un abito 3D sul manichino che cambia taglio e colore quando giri la ruota dello zodiaco.
@@ -135,7 +135,7 @@ Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per 
 41. **Diario 3D**: gli appunti dell'app come un diario di pelle che si apre, con pagine che si sfogliano davvero. ✅ **Fatta (21/12, sessione 38).**
 42. ✅ (22/12) **Badge 3D**: i badge dell'app come medaglie d'oro che girano e brillano quando le sblocchi.
 43. **La tua aura**: una nebbia 3D di colori del tuo segno intorno all'avatar del profilo, che respira.
-44. 👍 (approvata 22/12) **Mappa delle stagioni**: l'orbita della Terra 3D con i solstizi e gli equinozi e i segni che cambiano lungo l'anno.
+44. ✅ (22/12) **Mappa delle stagioni**: l'orbita della Terra 3D con i solstizi e gli equinozi e i segni che cambiano lungo l'anno.
 45. **Specchio magico per la palette**: un ovale 3D che ti mostra i colori della tua Venere come luce sul viso (con la fotocamera, nel dispositivo).
 46. **Scatola dei ricordi**: le letture passate come lettere in una scatola 3D; ne tiri fuori una e si apre.
 47. **Scacchiera dei pianeti**: gioco 3D leggero per imparare i domicili (porti ogni pianeta sul suo segno).

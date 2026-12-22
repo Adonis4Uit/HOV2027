@@ -2720,4 +2720,11 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   `lib/sky-line.ts`: 12 months of transits, Moon returns, progressed Moon), year of love in the Matrix (`components/matrix/LoveYear.tsx`, /matrix#love).
   Switches in Admin › Extra: `together`, `skyLine`, `loveYear`. Messages Together, SkyLine, LoveYear. Numbers checked with the real ephemeris on the
   hosting (Moon return every 27.3 days, Jupiter and Saturn dates). NOT done: the same pages in the HOV APP; not seen with a real login.
-
+- 14:5x «sky» pack ONLINE (commit 5f388f4, checked as `hbuilds/current`).
+- 15:1x 3D pack, first six ideas (12, 13, 16, 24, 25, 44) written, types OK (tsc105): `components/venus/Constellation.tsx` + `lib/constellations.ts` (real star
+  positions, on /venus/[sign]#stars), `components/sky/WeekRing.tsx` (Home, inside WeekAhead), `components/sky/RetroLoop.tsx` (/astrology#retro),
+  `components/astrology/ElementSpheres.tsx` (result of /calculator), `components/sky/VenusStar.tsx` + `lib/venus-star.ts` (/astrology#venus-star),
+  `components/sky/SeasonOrbit.tsx` (/astrology#seasons). Switches in Admin › Extra: `constellation`, `weekRing`, `retroLoop`, `elementSpheres`, `venusStar`,
+  `seasonOrbit`. Messages Constellation, WeekRing, RetroLoop, VenusStar, SeasonOrbit. Six items in whats-new.
+  Three.js pieces can be looked at in the Higgsfield sandbox (`/home/user/t3`, `node b.cjs`: headless Chromium, no generation, no credits).
+  Not in the HOV APP yet. Next: 18, 20, 23, 26, 27, 29, 30, 43, 45–50.
