@@ -25,7 +25,7 @@ export function CardDome({ app = false }: { app?: boolean }) {
   pick.current = n;
   cb.current = (k) => setN(k);
   const enter = async () => { setOpen(true); if (await load()) setReady(true); else setOff(true); };
-  if (ready) srcs.current = Array.from({ length: 78 }, (_, i) => arcanum(i + 1).image);
+  if (ready) srcs.current = Array.from({ length: 78 }, (_, i) => { const im = arcanum(i + 1).image; return typeof im === "string" ? im : im.src; });
   useEffect(() => {
     const el = box.current;
     if (!el || !ready) return;
