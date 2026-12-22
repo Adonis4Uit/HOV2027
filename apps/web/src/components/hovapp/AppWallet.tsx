@@ -12,7 +12,7 @@ import { useCurrency } from "./useCurrency";
 import { reloadSimulation, useAppAccount, type AppEntry, type AppOrder } from "./useAppAccount";
 
 type PriceSet = { monthly: string; yearly: string; num: { monthly: number; yearly: number }; packs: { credits: number; price: string; amount: number }[] };
-export type WalletPlans = { monthly: string; yearly: string; num?: { monthly: number; yearly: number }; packs: { credits: number; price: string; pln?: number }[]; /** The same prices in euro (set by hand or from the rate). */ eur?: PriceSet; /** Outside Poland the app starts in euro. */ geo?: boolean; payments: boolean; welcome: number; premiumCredits: number; costs: Record<string, number> };
+export type WalletPlans = { /** Reports included every month in Premium. */ reportsPerMonth?: number; monthly: string; yearly: string; num?: { monthly: number; yearly: number }; packs: { credits: number; price: string; pln?: number }[]; /** The same prices in euro (set by hand or from the rate). */ eur?: PriceSet; /** Outside Poland the app starts in euro. */ geo?: boolean; payments: boolean; welcome: number; premiumCredits: number; costs: Record<string, number> };
 export type PayInfo = { iban: string; holder: string; blik: string; note: string };
 type Pick = { kind: AppOrder["kind"]; pack?: number; label: string; price: string; amount?: number; currency: Currency };
 
@@ -209,6 +209,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
         <h2 className="mt-2 font-display text-3xl">{t("premiumTitle")}</h2>
         <ul className="mt-4 space-y-2 text-sm text-[color:var(--app-ink)]/80">
           {(t.raw("premiumPerks") as string[]).map((p) => <li key={p} className="flex gap-3"><span className="text-[color:var(--app-glow)]">✦</span>{p}</li>)}
+          {(plans.reportsPerMonth ?? 0) > 0 && <li className="flex gap-3"><span className="text-[color:var(--app-glow)]">✦</span><Link href="/hovapp/reports" className="underline-offset-4 hover:underline">{w("reports", { n: plans.reportsPerMonth! })}</Link></li>}
           {plans.premiumCredits > 0 && <li className="flex gap-3"><span className="text-[color:var(--app-glow)]">✦</span>{w("bonus", { n: plans.premiumCredits })}</li>}
         </ul>
         <div className="mt-5 grid grid-cols-2 gap-3">

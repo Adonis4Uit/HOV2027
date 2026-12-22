@@ -298,7 +298,7 @@ function Orders({ g, t, banner }: { g: GenSettings; t: T; banner?: string }) {
             <div className="flex flex-wrap items-center gap-2">
               <b>#{r.number}</b><span>{gl(g.products[r.product]?.title, "en") || r.product}</span>
               <StatusPill o={r} />
-              <span className="text-xs text-black/50 dark:text-white/50">{r.method} · {r.method === "credits" ? `${r.credits} VP` : `${r.price} ${r.currency}`} · {r.email} · {new Date(r.created_at).toLocaleString()}</span>
+              <span className="text-xs text-black/50 dark:text-white/50">{r.method} · {r.method === "credits" ? `${r.credits} VP` : r.method === "premium" ? "✦" : `${r.price} ${r.currency}`} · {r.email} · {new Date(r.created_at).toLocaleString()}</span>
               {r.is_test && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] text-amber-800">test</span>}
             </div>
             {r.error && <p className="mt-1 text-xs break-words text-red-600">{r.error}</p>}

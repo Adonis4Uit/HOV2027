@@ -27,6 +27,12 @@ export async function genOrder(o: OrderIn): Promise<OrderOut> {
   if (error) return { ok: false, error: error.message.replace(/^.*?:\s*/, "").slice(0, 40) };
   return data as OrderOut;
 }
+/** The reports included in Premium: is it active, how many a month, how many are left this month. */
+export type GenPremium = { active: boolean; per: number; left: number };
+export async function genPremium(): Promise<GenPremium | null> {
+  const { data, error } = await supabaseBrowser().rpc("gen_premium");
+  return error ? null : (data as GenPremium);
+}
 export const genStart = (id: string, again = false, model?: string) => fn<{ ok: boolean; status?: string; error?: string }>({ op: "generate", id, again, model });
 /** The house (Admin › Generators › Problems): tell the buyer, refund (Venus Point at once, money marked done), mark handled. */
 /** «Explain it simply»: a part of the buyer's own report in plain words (14 a day per report). */

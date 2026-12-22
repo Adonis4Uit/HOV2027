@@ -3684,8 +3684,7 @@
       "premiumPerks": [
         "The whole Destiny Matrix, all eleven points",
         "Personal forecasts for every transit of Venus",
-        "The self scanner and the 3D fitting room",
-        "Monthly credits for readings and AI renders"
+        "The full self scan and the 3D fitting room"
       ],
       "best": "Best value",
       "plan": {
@@ -3790,7 +3789,8 @@
       "simText": "You are using the test profile “{name}”: Premium and Venus Points are its own, payments are simulated.",
       "playMoney": "Test balance: {n} zł.",
       "payTest": "Pay with test money",
-      "currency": "Currency"
+      "currency": "Currency",
+      "reports": "HOV reports included every month: {n}"
     },
     "self": {
       "kicker": "Self scanner",
@@ -7422,7 +7422,13 @@
       "other": "the other person",
       "voice2F": "As a woman",
       "voice2M": "As a man",
-      "voice2N": "Neutral"
+      "voice2N": "Neutral",
+      "mPremium": "Included in Premium",
+      "included": "Included in Premium",
+      "premiumLeft": "Reports included in Premium still to use this month: {n}.",
+      "premiumUsed": "This month's Premium report has been used. The next one comes on the first of the month.",
+      "premiumPromo": "With Premium in the app, reports included every month: {n}.",
+      "premiumSee": "See Premium"
     },
     "err": {
       "auth": "Please sign in.",
@@ -7432,7 +7438,8 @@
       "credits": "Not enough Venus Point.",
       "email": "Check the e-mail address.",
       "net": "No connection. Try again.",
-      "generic": "Something went wrong: {e}"
+      "generic": "Something went wrong: {e}",
+      "premium": "There is no Premium report left this month. Choose another way."
     },
     "st": {
       "pending": "Waiting for payment",
@@ -7490,7 +7497,8 @@
     "explainClose": "Close",
     "leadKicker": "Letters from Venus",
     "leadTitle": "Did you like this report?",
-    "leadText": "Sign up: at every Venus transit we send you a short letter with the style for the weeks ahead and discounts on reports."
+    "leadText": "Sign up: at every Venus transit we send you a short letter with the style for the weeks ahead and discounts on reports.",
+    "refundedPremium": "Order cancelled: your Premium report is available again, if the month is not over."
   },
   "Energy": {
     "metaTitle": "Energy {n} in the Destiny Matrix: meaning",

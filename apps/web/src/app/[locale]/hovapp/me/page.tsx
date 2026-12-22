@@ -25,6 +25,7 @@ export default async function AppMe({ params }: { params: Promise<{ locale: stri
     payments: s.appPlans.payments,
     welcome: s.appPlans.welcome,
     premiumCredits: s.appPlans.premiumCredits,
+    reportsPerMonth: s.features.appReports !== false ? s.appPlans.reportsPerMonth : 0,
     costs: s.appPlans.costs,
     geo: s.features.geoCurrency !== false,
     eur: { monthly: fe.format(eurM), yearly: fe.format(eurY), num: { monthly: eurM, yearly: eurY }, packs: ap.packs.map((p) => { const e = eurOf(p.pln, p.eur, rate); return { credits: p.credits, price: fe.format(e), amount: e }; }) },

@@ -12,7 +12,7 @@ import { Icon } from "@/components/icons/Icon";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { genCalc, gl, type GenProduct } from "@/lib/gen";
-import { genOrder, genStart } from "@/lib/gen-client";
+import { genOrder, genPremium, genStart, type GenPremium } from "@/lib/gen-client";
 
 type Item = [string, GenProduct];
 const SITE = {
@@ -117,6 +117,10 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
   const [email, setEmail] = useState("");
   const [method, setMethod] = useState(app && p.credits > 0 ? "credits" : "transfer");
   const [consent, setConsent] = useState(false);
+  // Premium: the reports included this month. Chosen by itself when one is left.
+  const [prem, setPrem] = useState<GenPremium | null>(null);
+  useEffect(() => { if (user && !free) void genPremium().then((x) => { setPrem(x); if (x && x.left > 0) setMethod("premium"); }); }, [user, free]);
+  const included = method === "premium";
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const base = app ? "/hovapp/reports" : "/account/reports";
@@ -144,11 +148,11 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
       calc = await fetch("/api/natal", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: v.date, time: v.time || undefined, cityId: Number(v[`${cf}Id`]) || undefined }) }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
     }
     const input: Record<string, unknown> = { ...v, calc };
-    const r = await genOrder({ product: key, input, lang, voice, gift: gift && p.gift ? g : null, invoice: inv && !free ? iv : null, consent, method: free ? "free" : method, currency, email });
+    const r = await genOrder({ product: key, input, lang, voice, gift: gift && p.gift ? g : null, invoice: inv && !free && !included ? iv : null, consent, method: free ? "free" : method, currency, email });
     if (!r.ok || !r.id) {
       setBusy(false);
       const code = r.need === "credits" ? "credits" : (r.error ?? "");
-      return setErr(["auth", "consent", "limit", "off", "credits", "email", "net"].includes(code) ? t(`err.${code}`) : t("err.generic", { e: code || "?" }));
+      return setErr(["auth", "consent", "limit", "off", "credits", "email", "net", "premium"].includes(code) ? t(`err.${code}`) : t("err.generic", { e: code || "?" }));
     }
     if (r.status === "paid") await genStart(r.id);
     router.push(`${base}/${r.id}`);
@@ -237,12 +241,14 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
                 <div>
                   {label(t("form.method"))}
                   <div className="flex flex-wrap gap-2">
-                    {[...(pr > 0 ? ["transfer", "blik"] : []), ...(p.credits > 0 ? ["credits"] : [])].map((m) => (
-                      <button key={m} type="button" onClick={() => setMethod(m)} className={cn("min-h-10 px-4 text-[12px]", method === m ? K.chipOn : K.chip)}>{t(m === "transfer" ? "form.mTransfer" : m === "blik" ? "form.mBlik" : "form.mCredits")}</button>
+                    {[...(prem && prem.left > 0 ? ["premium"] : []), ...(pr > 0 ? ["transfer", "blik"] : []), ...(p.credits > 0 ? ["credits"] : [])].map((m) => (
+                      <button key={m} type="button" onClick={() => setMethod(m)} className={cn("min-h-10 px-4 text-[12px]", method === m ? K.chipOn : K.chip)}>{t(m === "premium" ? "form.mPremium" : m === "transfer" ? "form.mTransfer" : m === "blik" ? "form.mBlik" : "form.mCredits")}</button>
                     ))}
                   </div>
+                  {prem && prem.per > 0 && (prem.active ? <p className={cn("mt-2 text-[12px] leading-snug", K.mute)}>{prem.left > 0 ? t("form.premiumLeft", { n: prem.left }) : t("form.premiumUsed")}</p>
+                    : <p className={cn("mt-2 text-[12px] leading-snug", K.mute)}>{t("form.premiumPromo", { n: prem.per })} <Link href="/hovapp/me#premium" className="underline underline-offset-4">{t("form.premiumSee")}</Link></p>)}
                 </div>
-                {method !== "credits" && (
+                {method !== "credits" && !included && (
                   <div>
                     <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={inv} onChange={(e) => setInv(e.target.checked)} /> {t("form.invoice")}</label>
                     {inv && (
@@ -261,7 +267,7 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
             {!free && (
               <p className="flex items-baseline justify-between border-t border-current/10 pt-3 text-sm">
                 <span className={K.mute}>{t("form.total")}</span>
-                <span className="font-display text-xl">{method === "credits" ? t("credits", { n: p.credits }) : new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(pr)}</span>
+                <span className="font-display text-xl">{included ? t("form.included") : method === "credits" ? t("credits", { n: p.credits }) : new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(pr)}</span>
               </p>
             )}
             {err && <p className="text-sm text-[#d9477a]" aria-live="polite">{err}</p>}

@@ -3684,8 +3684,7 @@
       "premiumPerks": [
         "La Matrice del Destino completa, tutti gli undici punti",
         "Previsioni personali per ogni transito di Venere",
-        "Lo scanner di te stessa e il camerino 3D",
-        "Crediti mensili per letture e render AI"
+        "Il self scan completo e il camerino 3D"
       ],
       "best": "Più conveniente",
       "plan": {
@@ -3790,7 +3789,8 @@
       "simText": "Stai usando il profilo di prova «{name}»: Premium e Venus Point sono suoi, i pagamenti sono simulati.",
       "playMoney": "Saldo di prova: {n} zł.",
       "payTest": "Paga con i soldi di prova",
-      "currency": "Valuta"
+      "currency": "Valuta",
+      "reports": "Report di HOV inclusi ogni mese: {n}"
     },
     "self": {
       "kicker": "Self scanner",
@@ -7422,7 +7422,13 @@
       "other": "l'altra persona",
       "voice2F": "Come di una donna",
       "voice2M": "Come di un uomo",
-      "voice2N": "In modo neutro"
+      "voice2N": "In modo neutro",
+      "mPremium": "Incluso nel Premium",
+      "included": "Incluso nel Premium",
+      "premiumLeft": "Report inclusi nel Premium ancora da usare questo mese: {n}.",
+      "premiumUsed": "Il report del Premium di questo mese è già stato usato. Il prossimo arriva il primo del mese.",
+      "premiumPromo": "Con il Premium dell'app, report inclusi ogni mese: {n}.",
+      "premiumSee": "Vedi il Premium"
     },
     "err": {
       "auth": "Accedi.",
@@ -7432,7 +7438,8 @@
       "credits": "Venus Point insufficienti.",
       "email": "Controlla l'indirizzo e-mail.",
       "net": "Nessuna connessione. Riprova.",
-      "generic": "Qualcosa è andato storto: {e}"
+      "generic": "Qualcosa è andato storto: {e}",
+      "premium": "Questo mese non ci sono più report inclusi nel Premium. Scegli un altro modo."
     },
     "st": {
       "pending": "In attesa di pagamento",
@@ -7490,7 +7497,8 @@
     "explainClose": "Chiudi",
     "leadKicker": "Lettere da Venere",
     "leadTitle": "Ti è piaciuto questo report?",
-    "leadText": "Iscriviti: a ogni transito di Venere ti mandiamo una breve lettera con lo stile per le settimane in arrivo e sconti sui report."
+    "leadText": "Iscriviti: a ogni transito di Venere ti mandiamo una breve lettera con lo stile per le settimane in arrivo e sconti sui report.",
+    "refundedPremium": "Ordine annullato: il report incluso nel Premium è di nuovo disponibile, se il mese non è finito."
   },
   "Energy": {
     "metaTitle": "Energia {n} nella Matrice del Destino: significato",

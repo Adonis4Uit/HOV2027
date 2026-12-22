@@ -232,7 +232,7 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
         </div>
       )}
       {o.status === "refunded" && (
-        <p className={cn("text-sm leading-relaxed", ink)}>{o.method === "credits" ? t("refundedVp", { n: o.credits }) : t("refundedMoney")}</p>
+        <p className={cn("text-sm leading-relaxed", ink)}>{o.method === "credits" ? t("refundedVp", { n: o.credits }) : o.method === "premium" ? t("refundedPremium") : t("refundedMoney")}</p>
       )}
       {o.status === "pending" && <p className={cn("text-sm", mute)}>{t("pay")}</p>}
 

@@ -3684,8 +3684,7 @@
       "premiumPerks": [
         "Cała Matryca Przeznaczenia, wszystkie jedenaście punktów",
         "Osobiste prognozy na każdy tranzyt Wenus",
-        "Skaner siebie i przymierzalnia 3D",
-        "Miesięczne kredyty na czytania i wizualizacje AI"
+        "Pełny skan siebie i przymierzalnia 3D"
       ],
       "best": "Najlepsza cena",
       "plan": {
@@ -3790,7 +3789,8 @@
       "simText": "Używasz profilu testowego „{name}”: Premium i Venus Point są jego, płatności są symulowane.",
       "playMoney": "Saldo testowe: {n} zł.",
       "payTest": "Zapłać pieniędzmi testowymi",
-      "currency": "Waluta"
+      "currency": "Waluta",
+      "reports": "Raporty HOV w cenie co miesiąc: {n}"
     },
     "self": {
       "kicker": "Self scanner",
@@ -7422,7 +7422,13 @@
       "other": "drugiej osobie",
       "voice2F": "Jako o kobiecie",
       "voice2M": "Jako o mężczyźnie",
-      "voice2N": "Neutralnie"
+      "voice2N": "Neutralnie",
+      "mPremium": "W cenie Premium",
+      "included": "W cenie Premium",
+      "premiumLeft": "Raporty w cenie Premium do wykorzystania w tym miesiącu: {n}.",
+      "premiumUsed": "Raport w cenie Premium na ten miesiąc już wykorzystany. Następny od pierwszego dnia miesiąca.",
+      "premiumPromo": "Z Premium w aplikacji raporty w cenie co miesiąc: {n}.",
+      "premiumSee": "Zobacz Premium"
     },
     "err": {
       "auth": "Zaloguj się.",
@@ -7432,7 +7438,8 @@
       "credits": "Za mało Venus Point.",
       "email": "Sprawdź adres e-mail.",
       "net": "Brak połączenia. Spróbuj ponownie.",
-      "generic": "Coś poszło nie tak: {e}"
+      "generic": "Coś poszło nie tak: {e}",
+      "premium": "W tym miesiącu nie ma już raportu w cenie Premium. Wybierz inny sposób."
     },
     "st": {
       "pending": "Czeka na płatność",
@@ -7490,7 +7497,8 @@
     "explainClose": "Zamknij",
     "leadKicker": "Lettere da Venere",
     "leadTitle": "Spodobał Ci się ten raport?",
-    "leadText": "Zapisz się: przy każdym tranzycie Wenus wyślemy Ci krótki list ze stylem na nadchodzące tygodnie i zniżkami na raporty."
+    "leadText": "Zapisz się: przy każdym tranzycie Wenus wyślemy Ci krótki list ze stylem na nadchodzące tygodnie i zniżkami na raporty.",
+    "refundedPremium": "Zamówienie anulowane: raport w cenie Premium wrócił do Ciebie, jeśli miesiąc jeszcze trwa."
   },
   "Energy": {
     "metaTitle": "Energia {n} w Matrycy Przeznaczenia: znaczenie",
