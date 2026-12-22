@@ -14,6 +14,7 @@ import { gl, type GenOrder, type GenSettings } from "@/lib/gen";
 import { genNotify, genRefund, genResolve, genStart } from "@/lib/gen-client";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { ModelPicker, HX } from "./GenPolicyEditor";
+import { TokenFlow } from "./TokenFlow";
 import { useToast } from "./Toaster";
 import { btnDanger, btnGhost, btnPrimary, Card, inputClass, labelClass } from "./ui";
 import { NumInput } from "@/components/ui/NumInput";
@@ -218,7 +219,14 @@ export function GenProblems({ g, onProduct, onRules, recovery, onRecovery, focus
   );
 }
 
-function Terminal({ evs, t, toast, live }: { evs: Ev[]; t: T; toast: (s: string) => void; live?: boolean }) {
+const TF = { all: { pl: "Wszystko", en: "All", it: "Tutto" }, tokens: { pl: "Tokeny", en: "Tokens", it: "Token" }, bad: { pl: "Problemy", en: "Problems", it: "Problemi" }, find: { pl: "Szukaj w terminalu", en: "Search the terminal", it: "Cerca nel terminale" }, save: { pl: "Zapisz .txt", en: "Save .txt", it: "Salva .txt" } } as const;
+/** The terminal of the writers: filters, search, copy, save; the time since the first line on the right of the clock; every line opens its data. */
+function Terminal({ evs, t, toast, live, lang = "it" }: { evs: Ev[]; t: T; toast: (s: string) => void; live?: boolean; lang?: Lang }) {
+  const [only, setOnly] = useState<"all" | "tokens" | "bad">("all");
+  const [q, setQ] = useState("");
+  const shown = evs.filter((e) => (only === "all" || (only === "bad" ? e.level === "warn" || e.level === "error" : /tokens|cut|try|written|retry-model|language/.test(e.step))) && (!q || `${e.step} ${e.model ?? ""} ${e.msg ?? ""}`.toLowerCase().includes(q.toLowerCase())));
+  const t0 = evs[0] ? new Date(evs[0].at).getTime() : 0;
+  const data = (e: Ev) => { const { hint: _h, raw: _r, prompt: _p, system: _s, thinking: _t, ...d } = (e.detail ?? {}) as Record<string, unknown>; return Object.keys(d).length ? JSON.stringify(d, null, 1) : ""; };
   const text = evs.map((e) => `${fmtT(e.at)} ${e.level.toUpperCase().padEnd(5)} ${e.step}${e.model ? ` [${e.model}]` : ""}${e.ms != null ? ` ${Math.round(e.ms / 100) / 10}s` : ""} ${e.msg ?? ""}`).join("\n");
   return (
     <div>
@@ -226,13 +234,19 @@ function Terminal({ evs, t, toast, live }: { evs: Ev[]; t: T; toast: (s: string)
         <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] uppercase">{t.term}{live && <span className="flex items-center gap-1 text-[10px] font-normal normal-case text-emerald-600 dark:text-emerald-400"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-current" />{t.live}</span>}</p>
         <button type="button" className="text-[11px] underline-offset-2 hover:underline" onClick={() => { void navigator.clipboard?.writeText(text); toast(t.copied); }}>{t.copy}</button>
       </div>
-      <div className="max-h-[420px] overflow-auto rounded-xl bg-[#0c0910] p-3 font-mono text-[11.5px] leading-[1.55] text-[#d9cfe3]">
+      <div className="mb-2 flex flex-wrap items-center gap-1.5">
+        {(["all", "tokens", "bad"] as const).map((k) => <button key={k} type="button" aria-pressed={only === k} onClick={() => setOnly(k)} className={cn("min-h-8 rounded-full border px-3 text-xs", only === k ? "border-[#B08D57] bg-[#B08D57]/15" : "border-black/10 dark:border-white/15")}>{TF[k][lang]}</button>)}
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={TF.find[lang]} aria-label={TF.find[lang]} className="h-8 min-w-0 flex-1 basis-40 rounded-full border border-black/10 bg-transparent px-3 text-xs dark:border-white/15" />
+        <button type="button" className="min-h-8 px-2 text-xs underline-offset-2 hover:underline" onClick={() => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/plain" })); a.download = "house-of-venus-terminal.txt"; a.click(); window.setTimeout(() => URL.revokeObjectURL(a.href), 5000); }}>{TF.save[lang]}</button>
+      </div>
+      <div className="max-h-[520px] overflow-auto rounded-xl bg-[#0c0910] p-3 font-mono text-[11.5px] leading-[1.55] text-[#d9cfe3]">
         {!evs.length && <p className="opacity-50">—</p>}
-        {evs.map((e) => (
-          <p key={e.id} className="break-words whitespace-pre-wrap">
+        {shown.map((e) => (
+          <div key={e.id} className="break-words whitespace-pre-wrap">
             <span className="opacity-50">{fmtT(e.at)}</span> <span className={cn("font-semibold", levelCls[e.level])}>{e.level.toUpperCase().padEnd(5)}</span> <span className="text-[#e6c98c]">{e.step}</span>{e.model ? <span className="text-violet-300"> [{e.model}]</span> : null}{e.ms != null ? <span className="opacity-60"> {Math.round(e.ms / 100) / 10}s</span> : null} {e.msg}
             {typeof e.detail?.hint === "string" ? <span className="block pl-4 text-amber-200/80">↳ {String(e.detail.hint)}</span> : null}
-          </p>
+            {data(e) && <details className="pl-4"><summary className="cursor-pointer text-[11px] text-white/45 hover:text-white/80">+{Math.round((new Date(e.at).getTime() - t0) / 100) / 10} s · {"{…}"}</summary><span className="block pb-1 text-[11px] text-sky-200/75">{data(e)}</span></details>}
+          </div>
         ))}
       </div>
     </div>
@@ -281,7 +295,7 @@ export function StatusPill({ o, t: t0 }: { o: GenOrder; t?: T }) {
  * Everything about one order (also while it is being written): actions, models tried with their settings and why they
  * failed, the live terminal, where to change things. Used by Problems and by the «Info» of every order in Orders.
  */
-export function OrderDetail({ o, g, reload, onProduct, onRules }: { o: GenOrder; g: GenSettings; reload: () => Promise<void> | void; onProduct?: (k: string) => void; onRules?: () => void }) {
+export function OrderDetail({ o, g, reload, onProduct, onRules, tech = false }: { /** Open on «Technical». */ tech?: boolean; o: GenOrder; g: GenSettings; reload: () => Promise<void> | void; onProduct?: (k: string) => void; onRules?: () => void }) {
   const lc = useLocale();
   const L = (["pl", "en", "it"].includes(lc) ? lc : "en") as Lang;
   const t = TX[L];
@@ -292,7 +306,7 @@ export function OrderDetail({ o, g, reload, onProduct, onRules }: { o: GenOrder;
   const [busy, setBusy] = useState(false);
   const [pick, setPick] = useState(false);
   // «Simple» (default): what is happening, in plain words, and the attempts; «Technical»: everything as before.
-  const [view, setView] = useState<"simple" | "tech">("simple");
+  const [view, setView] = useState<"simple" | "tech">(tech ? "tech" : "simple");
   const [kind, setKind] = useState<keyof T["nk"]>(o.refund_due ? "refund_due" : o.status === "retry" ? "retry" : "failed");
   const loadEv = useCallback(async () => {
     const { data } = await supabaseBrowser().from("gen_events").select("*").eq("order_id", o.id).order("at").limit(500);
@@ -428,7 +442,8 @@ export function OrderDetail({ o, g, reload, onProduct, onRules }: { o: GenOrder;
             </div>
           )}
 
-          <Terminal evs={evs} t={t} toast={toast} live={o.status === "generating" || o.status === "retry"} />
+          <TokenFlow evs={evs} lang={L} words={o.body ? o.body.split(/\s+/).filter(Boolean).length : null} />
+          <Terminal evs={evs} t={t} toast={toast} live={o.status === "generating" || o.status === "retry"} lang={L} />
           <DetailedInfo evs={evs} L={L} toast={toast} />
           </>)}
 

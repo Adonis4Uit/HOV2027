@@ -1,4 +1,6 @@
+import { Fragment } from "react";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
+import { AiStrip } from "@/components/admin/AiStrip";
 import { MiniChart } from "@/components/admin/MiniChart";
 import { ShopSwitch } from "@/components/admin/ShopSwitch";
 import { Card, PageHead } from "@/components/admin/ui";
@@ -7,6 +9,7 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link, redirect } from "@/i18n/navigation";
 import { getAdminNav } from "@/lib/admin-nav-server";
 import { getAdmin } from "@/lib/admin";
+import { gl } from "@/lib/gen";
 import { getSettings } from "@/lib/settings";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 
@@ -52,11 +55,14 @@ export default async function AdminOverview({ params, searchParams }: { params: 
     { label: o.newsletter, value: String(st.newsletter ?? 0), sub: `${o.articles}: ${st.articles_published ?? 0}`, href: "/admin/newsletter", icon: "mail" },
     ...(allowed("stats") ? [{ label: VIS[0]!, value: String(cnt("visit", true)), sub: `${cnt("view", true)} ${VIS[1]} · ${cnt("visit")} / ${cnt("view")} ${VIS[2]}`, href: "/admin/stats", icon: "eye" as const }] : []),
   ];
+  const strip = allowed("reports") ? <AiStrip locale={locale} titles={Object.fromEntries(Object.entries(settings.gen.products).map(([k, p]) => [k, gl(p.title, locale) || k]))} /> : null;
   return (
     <>
       <PageHead title={`${o.title}, ${(profile?.full_name ?? "").split(" ")[0] || ""}`.replace(/, $/, "")} lead={o.lead} />
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
-        {kpis.map((k) => {
+        {!kpis.some((k) => k.icon === "eye") && strip}
+        {kpis.map((k, i) => {
+          const wide = i === kpis.length - 1 && kpis.length % 2 ? "max-xl:col-span-2 " : "";
           const inner = (
             <>
               <div className="flex items-start justify-between gap-2">
@@ -69,11 +75,11 @@ export default async function AdminOverview({ params, searchParams }: { params: 
               {k.sub && <p className="mt-1 text-xs text-black/45 dark:text-white/45">{k.sub}</p>}
             </>
           );
-          return k.href ? (
-            <Link key={k.label} href={k.href} className="max-xl:last:odd:col-span-2 rounded-xl border border-black/[0.06] bg-white p-4 transition sm:p-5 hover:-translate-y-0.5 hover:shadow-md dark:border-white/10 dark:bg-white/[0.03]">{inner}</Link>
+          return <Fragment key={k.label}>{k.icon === "eye" && strip}{k.href ? (
+            <Link href={k.href} className={`${wide}rounded-xl border border-black/[0.06] bg-white p-4 transition sm:p-5 hover:-translate-y-0.5 hover:shadow-md dark:border-white/10 dark:bg-white/[0.03]`}>{inner}</Link>
           ) : (
-            <div key={k.label} className="max-xl:last:odd:col-span-2 rounded-xl border border-black/[0.06] bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">{inner}</div>
-          );
+            <div className={`${wide}rounded-xl border border-black/[0.06] bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]`}>{inner}</div>
+          )}</Fragment>;
         })}
       </div>
 
