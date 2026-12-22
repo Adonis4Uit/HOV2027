@@ -30,7 +30,12 @@ https://github.com/Adonis4Uit/HOV2027/releases/latest
   key's SHA-256). Links to `/hovapp` in e-mails open the app too.
 * The site knows it is in the app from the user agent (`HOVApp/<v>` Android, `HOVDesktop/<v>` computer):
   `lib/native.ts`; the «install the app» offers are hidden there (`installStore`, `AppInstall`, `Opening`).
-* Camera permission for the self scanner. Offline page `native/android/www/offline.html` (PL / EN / IT).
+* Camera permission for the self scanner. Offline page `native/android/www/offline.html` (PL / EN / IT), only for pages that are not kept.
+* **Without internet (from 1.0.2).** `native/android/pack.mjs` runs in the build and puts a first copy of the app from the live site in
+  `assets/pack` (32 pages × 3 languages, program, pictures; not in git; about 40 MB more in the APK). `OfflinePack.java` answers from it when
+  the phone has no network, and always for `/_next/static/` (addresses that change with the content: faster start). The newer copy kept by
+  the page (service worker, `docs/HOV-APP.md` › Without internet) comes first. If the site does not answer during the build, the APK is made
+  without the copy, with a warning. On the computer the copy is the service worker's one: it needs one visit with a network.
 
 ## The signing key (important)
 The repository is **public**, so the Android key is never in it (`.gitignore` blocks `*.p12`, `*.jks`,

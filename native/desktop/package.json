@@ -1,7 +1,7 @@
 {
   "name": "house-of-venus-desktop",
   "productName": "House of Venus",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "House of Venus for Windows and Linux: the boutique and the HOV Venus App in their own window.",
   "main": "main.js",
   "author": "AdoniS4U <hov@houseofvenus.pl>",

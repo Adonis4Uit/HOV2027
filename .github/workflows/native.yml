@@ -49,6 +49,8 @@ jobs:
           V=$(cat ../VERSION)
           node -e "const f='capacitor.config.json',c=require('./'+f);c.android.appendUserAgent='HOVApp/$V (Android)';require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
           grep appendUserAgent capacitor.config.json
+      - name: First copy of the app inside the APK (works without internet)
+        run: node pack.mjs
       - name: Copy the config into the Android project
         run: npx cap sync android
       - name: Signing key (from hov-sign, checked with GitHub's OIDC token)

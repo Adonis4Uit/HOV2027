@@ -40,3 +40,6 @@ native/desktop/dist/
 
 # Written by the build (scripts/app-pack.mjs)
 apps/web/public/app-pack.json
+
+# The copy of the app inside the APK (native/android/pack.mjs, made at build time)
+native/android/android/app/src/main/assets/pack/

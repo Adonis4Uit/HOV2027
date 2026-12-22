@@ -3,6 +3,20 @@
 One version for the Android app («HOV Venus App») and the computer app («House of Venus»), from `native/VERSION`.
 The pages are the live site: everything new on houseofvenus.pl is already in the apps without a new version.
 
+## 1.0.2
+**EN** — **Works without internet.** The Android app carries a first copy of the app inside (Polish, English, Italian): Today, the
+twelve Venus signs, oracle, matrix, numbers, rituals, diary, course and more open even the first time without a signal; the sky is
+calculated on the phone. Then a newer copy arrives by itself on Wi-Fi. It also opens faster. On the computer, after one visit with a
+network, the HOV Venus App opens without it too.
+**IT** — **Funziona senza internet.** L'app Android ha dentro una prima copia dell'app (polacco, inglese, italiano): Oggi, le dodici
+Veneri, oracolo, matrice, numeri, rituali, diario, corso e altro si aprono anche la prima volta senza campo; il cielo è calcolato sul
+telefono. Poi una copia più nuova arriva da sola con il Wi-Fi. Si apre anche più in fretta. Sul computer, dopo una visita con la rete,
+anche l'HOV Venus App si apre senza.
+**PL** — **Działa bez internetu.** Aplikacja na Androida ma w sobie pierwszą kopię (polski, angielski, włoski): Dziś, dwanaście znaków
+Wenus, wyrocznia, matryca, liczby, rytuały, dziennik, kurs i inne otwierają się nawet za pierwszym razem bez zasięgu; niebo jest liczone
+w telefonie. Potem nowsza kopia przychodzi sama przez Wi-Fi. Aplikacja otwiera się też szybciej. Na komputerze, po jednej wizycie z
+siecią, HOV Venus App również otwiera się bez niej.
+
 ## 1.0.1
 **EN** — New icon: a gold Venus symbol with its orbit on plum silk (Android, Windows, Linux and the web app). The old
 blue icon is kept in `native/legacy-icons/` and `apps/web/public/brand/legacy/`.

@@ -1,6 +1,6 @@
 {
   "name": "hov-venus-app-android",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "HOV Venus App for Android: the House of Venus astrology app (houseofvenus.pl/hovapp) in its own window. Capacitor 8.",
   "scripts": {

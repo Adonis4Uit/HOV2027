@@ -51,4 +51,7 @@ installa sopra il precedente.
 * Finestra Android: `native/android/capacitor.config.json` e `native/android/android/` (Java, icone, splash).
 * App per computer: `native/desktop/main.js` (menu, testi PL / EN / IT, link), `preload.js`, `offline.html`, icone
   in `native/desktop/build/`.
+* **Senza internet (dalla 1.0.2).** Durante la compilazione `native/android/pack.mjs` prende dal sito una prima copia dell'app (32 pagine × 3
+  lingue, programma, immagini: circa 40 MB in più nell'APK) e `OfflinePack.java` la usa quando il telefono non ha rete. La copia più nuova,
+  tenuta dalla pagina, ha la precedenza (`docs/it/HOV-APP.md` › Senza internet). Sul computer serve prima una visita con la rete.
 * Poi alza `native/VERSION` di 0.0.1, aggiungi la sezione `## x.y.z` in `native/CHANGELOG.md` e fai il push.
