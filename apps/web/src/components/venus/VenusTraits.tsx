@@ -3,16 +3,12 @@ import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { useMemo, useRef, useState } from "react";
 import { useNotice } from "@/components/ui/Notices";
-import type { ClothLook } from "@/components/shop/FabricStage";
 import { cn } from "@/lib/cn";
-import type { Fabric } from "@/lib/fabrics";
-import { swatchStyle, type FabKind, type LocalTraits } from "@/lib/venus-traits";
+import { clothOf } from "@/lib/fabrics";
+import { swatchStyle, type LocalTraits } from "@/lib/venus-traits";
 import { FabricCard } from "./FabricCard";
 
 const FabricStage = dynamic(() => import("@/components/shop/FabricStage").then((m) => m.FabricStage), { ssr: false });
-/** How each fabric behaves on the 3D cloth. */
-const STAGE: Record<FabKind, Fabric> = { satin: "silk", velvet: "velvet", sequin: "beads", leather: "leather", suede: "velvet", scales: "leather", sheer: "silk", lace: "lace", knit: "cashmere", wool: "wool", crisp: "linen", denim: "denim", cord: "wool", fur: "fur", feather: "fur", brocade: "wool", embroidery: "cotton", print: "silk", metal: "synthetic" };
-const WITH_PHOTO: FabKind[] = ["print", "brocade", "embroidery", "scales", "feather", "cord"];
 export type TraitPartKey = "palette" | "fabrics" | "silhouette";
 
 /**
@@ -30,7 +26,8 @@ export function VenusTraits({ traits, parts = ["palette", "fabrics", "silhouette
     try { await navigator.clipboard.writeText(hex); notice("copied", { value: hex }); setCopied(i); setTimeout(() => setCopied(null), 1400); } catch { /* clipboard refused */ }
   };
   const on = stage !== null ? traits.fabrics[stage] : null;
-  const look = useMemo<ClothLook | undefined>(() => (on ? { colour: on.hex, photo: WITH_PHOTO.includes(on.kind) ? on.img : undefined, clear: on.kind === "sheer" ? 0.55 : undefined } : undefined), [on]);
+  const cloth = useMemo(() => (on ? clothOf(on) : undefined), [on]);
+  const hang = (i: number, go = true) => { setStage(i); if (go) setTimeout(() => box.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 80); };
   const h = cn("font-display leading-none", app ? "text-3xl" : "text-[clamp(2rem,4vw,3.4rem)]");
   const sub = "mt-3 max-w-xl text-sm leading-relaxed text-muted";
   const line = app ? "border-white/15" : "border-hairline";
@@ -74,13 +71,22 @@ export function VenusTraits({ traits, parts = ["palette", "fabrics", "silhouette
           <p className={sub}>{traits.fabricText ? `${traits.fabricText} ` : ""}{t("fabricsHint")}</p>
           <div className={cn("mt-8 grid grid-cols-2 gap-3", !app && "sm:grid-cols-3 lg:grid-cols-6 lg:gap-4")}>
             {traits.fabrics.map((f, i) => (
-              <FabricCard key={`${f.name}${i}`} name={f.name} kind={f.kind} img={f.img} hex={f.hex} index={i} stageOn={stage === i} onStage={() => { setStage(i); setTimeout(() => box.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 80); }} />
+              <FabricCard key={`${f.name}${i}`} name={f.name} kind={f.kind} img={f.img} hex={f.hex} index={i} stageOn={stage === i} onStage={() => hang(i)} />
             ))}
           </div>
-          {on && (
-            <div ref={box} className="relative mx-auto mt-6 max-w-2xl">
-              <FabricStage fabric={STAGE[on.kind]} look={look} label={on.name} hint={t("stageHint")} />
-              <button type="button" onClick={() => setStage(null)} aria-label={t("close")} className="absolute top-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-black/45 text-white backdrop-blur-sm">✕</button>
+          {on && cloth && (
+            <div ref={box} className="relative mx-auto mt-6 max-w-2xl scroll-mt-32">
+              <FabricStage spec={cloth} label={on.name} hint={t("stageHint")} />
+              <button type="button" onClick={() => setStage(null)} aria-label={t("close")} className="absolute top-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm">✕</button>
+              {/* The other fabrics, without going back up. */}
+              <div role="group" aria-label={t("fabrics")} className="mt-3 grid grid-cols-6 gap-2">
+                {traits.fabrics.map((f, i) => (
+                  <button key={`${f.name}${i}`} type="button" aria-pressed={stage === i} aria-label={f.name} title={f.name} onClick={() => hang(i, false)} className={cn("relative aspect-square overflow-hidden rounded-[10px] border-2 transition-transform", stage === i ? "scale-105 border-gold" : "border-transparent opacity-80 hover:opacity-100")} style={{ background: f.hex }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {f.img && <img src={f.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
         </section>

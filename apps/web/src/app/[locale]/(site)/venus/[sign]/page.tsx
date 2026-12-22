@@ -1,4 +1,5 @@
 import { CapsuleMetals } from "@/components/venus/CapsuleMetals";
+import { FabricAtelier } from "@/components/venus/FabricAtelier";
 import { VenusTraits } from "@/components/venus/VenusTraits";
 import { localTraits } from "@/lib/venus-traits-server";
 import { SignGem } from "@/components/venus/SignGem";
@@ -220,6 +221,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
       <div className="mx-auto max-w-[1440px] px-6 pb-20 md:pb-28">
         <VenusTraits traits={traits} parts={["fabrics", "silhouette"]} anchors />
         <CapsuleMetals sign={sign} className="mt-16 md:mt-24" />
+        <FabricAtelier sign={sign} className="mt-16 md:mt-24" />
         <Link href="/calculator" className="group mt-10 flex flex-col gap-2 rounded-[18px] border border-gold/50 bg-gold/5 p-6 transition-colors hover:border-gold md:flex-row md:items-center md:justify-between md:p-8">
           <span><span className="block font-display text-2xl leading-tight">{ttr("yours")} →</span><span className="mt-1 block text-sm text-muted">{ttr("yoursText")}</span></span>
         </Link>

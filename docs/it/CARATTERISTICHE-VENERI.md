@@ -11,6 +11,9 @@ pagine delle Veneri, passaporto, negozio, HOV APP, scanner, report e letture del
 2. **Scegli un segno** e modificalo: nome nelle tre lingue (pulsanti PL / EN / IT), colore, tipo (pieno, fantasia da foto, pois, micro
    pois, riflesso, perlato), ordine, i tre colori principali (scuro, medio, chiaro, usati negli sfondi), abbinamenti pronti, testi.
 3. **Tessuti**: nome, effetto (come brilla e si muove), colore, foto (verticale 3:4, solo il tessuto, a tutto riquadro).
+   - **Dettaglio in 3D**: nessuno, filo di perle, cintura con fibbia, metà pelliccia e metà pelle, mohair.
+   - **Foto piatta, per il 3D**: compare quando metti una foto tua. È lo stesso tessuto visto dall'alto, senza pieghe né ombre; senza, il 3D
+     ripulisce la foto della carta. Il pulsante **3D** su ogni carta appende quel tessuto alla barra d'oro.
 4. **Anteprima**, poi **Salva sul sito**. Chi visita non vede nulla prima del salvataggio; salvare un preset non pubblica il resto.
 5. **Ripristina questo segno** riporta un solo segno alla versione in uso.
 

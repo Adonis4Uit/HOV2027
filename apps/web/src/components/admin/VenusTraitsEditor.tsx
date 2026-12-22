@@ -6,7 +6,7 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { VenusTraits as TraitsView } from "@/components/venus/VenusTraits";
 import { cn } from "@/lib/cn";
 import { setSetting } from "@/lib/save-setting";
-import { FAB_KINDS, swatchStyle, type Base, type Fab, type FabKind, type FabricPart, type L3, type Layer, type PalettePart, type Swatch, type SwatchFx, type TraitPreset, type VenusTraits } from "@/lib/venus-traits";
+import { FAB_EXTRAS, FAB_KINDS, swatchStyle, type Base, type Fab, type FabExtra, type FabKind, type FabricPart, type L3, type Layer, type PalettePart, type Swatch, type SwatchFx, type TraitPreset, type VenusTraits } from "@/lib/venus-traits";
 import { fabricOf, localTraits, paletteOf } from "@/lib/venus-traits-server";
 import { ImageUploader } from "./ImageUploader";
 import { useToast } from "./Toaster";
@@ -34,6 +34,8 @@ const T = {
   core: { pl: "Trzy główne kolory", en: "The three main colours", it: "I tre colori principali" }, coreX: { pl: "Używane w tłach i drobnych akcentach strony.", en: "Used in backgrounds and small accents of the site.", it: "Usati negli sfondi e nei piccoli dettagli del sito." }, core3: { pl: ["Ciemny", "Średni", "Jasny"], en: ["Dark", "Middle", "Light"], it: ["Scuro", "Medio", "Chiaro"] },
   mixes: { pl: "Gotowe połączenia", en: "Ready-made mixes", it: "Abbinamenti pronti" }, mixesX: { pl: "Dotykaj kolorów w kolejności: baza, struktura, akcent.", en: "Tap the colours in order: base, structure, accent.", it: "Tocca i colori in ordine: base, struttura, accento." }, addMix: { pl: "Dodaj połączenie", en: "Add a mix", it: "Aggiungi un abbinamento" },
   quote: { pl: "Krótkie zdanie", en: "Short line", it: "Frase breve" }, text: { pl: "Opis palety", en: "Palette text", it: "Testo della palette" }, ftext: { pl: "Opis tkanin", en: "Fabrics text", it: "Testo dei tessuti" }, sil: { pl: "Sylwetka w trzech słowach (oddziel znakiem ·)", en: "Silhouette in three phrases (separate with ·)", it: "Silhouette in tre parole (separa con ·)" }, silText: { pl: "Opis sylwetki", en: "Silhouette text", it: "Testo della silhouette" },
+  flat: { pl: "Zdjęcie na płasko, do 3D (opcjonalnie)", en: "Flat photo, for the 3D (optional)", it: "Foto piatta, per il 3D (facoltativa)" }, flatHelp: { pl: "Ta sama tkanina z góry, bez fałd i cieni. Bez niej 3D oczyszcza zdjęcie karty.", en: "The same fabric from above, no folds or shadows. Without it the 3D cleans the photo of the card.", it: "Lo stesso tessuto dall'alto, senza pieghe né ombre. Se manca, il 3D ripulisce la foto della carta." },
+  extra: { pl: "Detal w 3D", en: "3D detail", it: "Dettaglio in 3D" }, extras: { none: { pl: "Brak", en: "None", it: "Nessuno" }, pearls: { pl: "Sznur pereł", en: "String of pearls", it: "Filo di perle" }, buckle: { pl: "Pasek z klamrą", en: "Belt with buckle", it: "Cintura con fibbia" }, furleather: { pl: "Pół futro, pół skóra", en: "Half fur, half leather", it: "Metà pelliccia, metà pelle" }, mohair: { pl: "Meszek moheru", en: "Mohair fuzz", it: "Pelo di mohair" } },
   upload: { pl: "Wybierz", en: "Choose", it: "Scegli" }, uploading: { pl: "Wysyłam…", en: "Uploading…", it: "Carico…" }, photoHelp: { pl: "Pionowe, 3:4, sama tkanina na całym kadrze", en: "Upright, 3:4, only the fabric, full frame", it: "Verticale, 3:4, solo il tessuto a tutto riquadro" },
 } as const;
 const KIND: Record<FabKind, L3> = {
@@ -220,6 +222,8 @@ export function VenusTraitsEditor({ initial, signs }: { initial: VenusTraits; si
                   <Field label={T.effect[g]}><select value={c.kind} onChange={(e) => fab(i, { kind: e.target.value as FabKind })} className={inputClass}>{FAB_KINDS.map((k) => <option key={k} value={k}>{KIND[k][g]}</option>)}</select></Field>
                   <Colour label={T.colour[g]} value={c.hex} onChange={(x) => fab(i, { hex: x })} />
                   <div><span className={labelClass}>{T.photo[g]}</span><ImageUploader value={c.img ? [c.img] : []} onChange={(x) => fab(i, { img: x[x.length - 1] || undefined })} folder="venus" max={1} labels={up} /></div>
+                  <Field label={T.extra[g]}><select value={c.extra ?? "none"} onChange={(e) => fab(i, { extra: e.target.value === "none" ? undefined : (e.target.value as FabExtra) })} className={inputClass}>{(["none", ...FAB_EXTRAS] as const).map((k) => <option key={k} value={k}>{T.extras[k][g]}</option>)}</select></Field>
+                  {(c.flat || (c.img && !c.img.startsWith("/media/fabrics/"))) && <div><span className={labelClass}>{T.flat[g]}</span><ImageUploader value={c.flat ? [c.flat] : []} onChange={(x) => fab(i, { flat: x[x.length - 1] || undefined })} folder="venus" max={1} labels={{ ...up, help: T.flatHelp[g] }} /></div>}
                 </div>
                 <div className="mt-3 flex justify-end">{tools(i, f.fabrics.length, (a, b) => setF({ fabrics: swap(f.fabrics, a, b) }), () => setF({ fabrics: f.fabrics.filter((_, n) => n !== i) }))}</div>
               </li>

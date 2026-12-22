@@ -2578,3 +2578,21 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   Admin › What's new, link in the footer, Extra and search. Switches: nameNumber, myCalendar, myYear, searchPreview.
   Tested with a pretend member (no database rows): not tested with a real account, nor the share picture on a phone.
 - NEXT: new skins and icon sets (max 40 Higgsfield credits, cheap models), then the HOV APP standalone offline.
+- 22/12 03:05 owner: «you only added, nothing removed, right?» → checked with git: removed by mistake only the 4 flip fabrics of the
+  passport (`Dossier.fab.<element>`, replaced by the 6 new ones) → to put back under the new ones and add to the Venus page.
+- 22/12 03:16 owner (2 screenshots): the 3D cloth does not match the fabrics (mirrored photo = kaleidoscope, generic weaves), lights of
+  the cards burn out on pearls, lace, voile → «better than the best». Plan: flat textures of the 72 fabrics (nano_banana_2, earlier
+  sheets as reference), relief from the photo, real materials (sequin discs, fur, feathers, see-through lace, pearls, buckle).
+- 22/12 03:19 owner (screenshot with red dots): beside the turn arrow of every fabric card a «3D» button that opens its own 3D cloth below, for all fabrics.
+- 22/12 03:23 owner: he loves the moving fabric cards but on his phone they are jerky, not fluid.
+- 22/12 04:02 (Italian time) done, all four points. 72 flat textures `public/media/fabrics/flat/<sign>-<1..6>.webp` (832×560, 13 `nano_banana_2`
+  sheets = 26 credits; jobs, sheets 1–12: 52312fd7, e2a3645e, 3595940d, 6fdcefec, 9f7a3b83, d2f435ff, b679db4a, 97afbe47, 20eeb13d,
+  5d6d88a2, 25dc71c9, 57fc3749; test thrown away 551038d4). Prompt that works: «Material library sheet, flatbed scan, no folds», text
+  only: a folded sheet given as reference brings the folds back. `components/shop/FabricStage.tsx` rewritten (prop `spec: ClothSpec` from
+  `clothOf()` in `lib/fabrics.ts`): photo once, never mirrored; relief from the photo; neutral lamps and `NeutralToneMapping` (colours stay
+  true); velvet edge light; sewn sequins and feathers; fur, mohair and cashmere in shells; lace, net and veils with the ♀ behind; pearls and
+  buckle (`Fab.extra`). `lib/cloth-gl.ts` rewritten for speed. «3D» button beside ↻ on every card, six small fabrics under the stage to
+  change. The 4 fabrics that turn are back: `components/venus/FabricAtelier.tsx`, passport and page of every sign. Editor: «Dettaglio in
+  3D» for every fabric, «Foto piatta» for photos of your own.
+  Checked: pictures of all 72 cloths, phone 390 px and computer, passport, care guide, editor (local preview, no real save).
+  Same page in the same slow test browser: old version 16 frames a second, new one 31. NOT checked: a real phone (the owner tells us).

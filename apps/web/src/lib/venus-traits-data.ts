@@ -2,12 +2,12 @@
 // GUIDE = the owner's wardrobe sheets of 22/12/2026 (colours read from the sheets), the default of the site.
 // ORIGIN = what the site showed until that day (three colours and three fabrics per sign), kept to go back to.
 import type { Sign } from "@hov/astro/zodiac";
-import type { FabKind, FabricPart, Fab, L3, PalettePart, Swatch } from "./venus-traits";
+import type { FabExtra, FabKind, FabricPart, Fab, L3, PalettePart, Swatch } from "./venus-traits";
 
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 const c = (hex: string, pl: string, en: string, it: string, x: Partial<Swatch> = {}): Swatch => ({ hex, name: l(pl, en, it), ...x });
 const pat = (f: string) => ({ img: `/media/patterns/${f}.webp` });
-const f = (sign: Sign) => (n: number, kind: FabKind, hex: string, pl: string, en: string, it: string): Fab => ({ name: l(pl, en, it), kind, hex, img: `/media/fabrics/${sign}-${n}.webp` });
+const f = (sign: Sign) => (n: number, kind: FabKind, hex: string, pl: string, en: string, it: string, extra?: FabExtra): Fab => ({ name: l(pl, en, it), kind, hex, ...(extra ? { extra } : {}), img: `/media/fabrics/${sign}-${n}.webp` });
 
 const ar = f("aries"), ta = f("taurus"), ge = f("gemini"), ca = f("cancer"), le = f("leo"), vi = f("virgo"), li = f("libra"), sc = f("scorpio"), sa = f("sagittarius"), cp = f("capricorn"), aq = f("aquarius"), pi = f("pisces");
 
@@ -106,13 +106,13 @@ export const GUIDE_FABRIC: Record<Sign, FabricPart> = {
     silText: l("Wielka marynarka do mikro mini, szerokie spodnie do małego topu. Zmienia się codziennie, jak Twój nastrój.", "A huge blazer with a micro mini, wide trousers with a tiny top. It changes every day, like your mood.", "Una giacca enorme con la mini, pantaloni larghi con un top minuscolo. Cambia ogni giorno, come il tuo umore."),
   },
   cancer: {
-    fabrics: [ca(1, "satin", "#E8D8CC", "Jedwab i perły", "Silk and pearls", "Seta e perle"), ca(2, "knit", "#B3A294", "Kaszmir", "Cashmere", "Cashmere"), ca(3, "lace", "#EDE4D3", "Koronka vintage", "Vintage lace", "Pizzo vintage"), ca(4, "sheer", "#E9BFB0", "Woal bawełniany", "Cotton voile", "Voile di cotone"), ca(5, "print", "#EFE3D2", "Kwiaty vintage", "Vintage florals", "Fiori vintage"), ca(6, "embroidery", "#F4F1EA", "Haft ręczny", "Hand embroidery", "Ricamo a mano")],
+    fabrics: [ca(1, "satin", "#E8D8CC", "Jedwab i perły", "Silk and pearls", "Seta e perle", "pearls"), ca(2, "knit", "#B3A294", "Kaszmir", "Cashmere", "Cashmere"), ca(3, "lace", "#EDE4D3", "Koronka vintage", "Vintage lace", "Pizzo vintage"), ca(4, "sheer", "#E9BFB0", "Woal bawełniany", "Cotton voile", "Voile di cotone"), ca(5, "print", "#EFE3D2", "Kwiaty vintage", "Vintage florals", "Fiori vintage"), ca(6, "embroidery", "#F4F1EA", "Haft ręczny", "Hand embroidery", "Ricamo a mano")],
     text: l("Delikatne, z historią i przyjemne dla skóry. Jeśli coś drapie albo jest zimne, nie jest Twoje.", "Gentle, storied, kind to the skin. If it scratches or feels cold, it is not yours.", "Delicati, con una storia, gentili sulla pelle. Se punge o è freddo, non è tuo."),
     silhouette: l("Podkreślona talia · Miękkie linie · Romantyczne midi", "Defined waist · Soft lines · Romantic midi", "Vita segnata · Linee morbide · Midi romantico"),
     silText: l("Sukienka kopertowa, spódnica, która faluje, i sweter jak objęcie. Otulona, nigdy ściśnięta.", "A wrap dress, a skirt that sways, a jumper like a hug. Held, never squeezed.", "Un abito a portafoglio, una gonna che ondeggia, un maglione come un abbraccio. Avvolta, mai stretta."),
   },
   leo: {
-    fabrics: [le(1, "velvet", "#7A0F2A", "Aksamit", "Velvet", "Velluto"), le(2, "sequin", "#D39A80", "Cekiny i metalik", "Sequins and metallics", "Paillettes e metallici"), le(3, "satin", "#D9A441", "Jedwab", "Silk", "Seta"), le(4, "brocade", "#9A2430", "Brokat", "Brocade", "Broccato"), le(5, "fur", "#8A6038", "Futro i skóra", "Fur and leather", "Pelliccia e pelle"), le(6, "feather", "#B01E5E", "Pióra", "Feathers", "Piume")],
+    fabrics: [le(1, "velvet", "#7A0F2A", "Aksamit", "Velvet", "Velluto"), le(2, "sequin", "#D39A80", "Cekiny i metalik", "Sequins and metallics", "Paillettes e metallici"), le(3, "satin", "#D9A441", "Jedwab", "Silk", "Seta"), le(4, "brocade", "#9A2430", "Brokat", "Brocade", "Broccato"), le(5, "fur", "#8A6038", "Futro i skóra", "Fur and leather", "Pelliccia e pelle", "furleather"), le(6, "feather", "#B01E5E", "Pióra", "Feathers", "Piume")],
     text: l("Wszystko, co łapie światło, gdy się poruszasz. Aksamit daje dostojność, jedwab lekkość, cekiny całą salę.", "Everything that catches the light as you move. Velvet brings dignity, silk ease, sequins the whole room.", "Tutto ciò che cattura la luce mentre ti muovi. Il velluto dà nobiltà, la seta leggerezza, le paillettes tutta la sala."),
     silhouette: l("Wyrazista · Architektoniczna · Pełna rozmachu", "Bold · Architectural · Sweeping", "Decisa · Architettonica · Grandiosa"),
     silText: l("Mocne ramiona, dekolt, który mówi sam za siebie, i dół, który żyje w ruchu. Stworzona, by ją widziano.", "Strong shoulders, a neckline that speaks for itself, a hem that lives in motion. Made to be seen.", "Spalle importanti, una scollatura che parla da sola e un orlo che vive nel movimento. Fatta per essere vista."),
@@ -142,7 +142,7 @@ export const GUIDE_FABRIC: Record<Sign, FabricPart> = {
     silText: l("Lniana koszula na topie, szerokie spodnie, długi kardigan albo zamszowy płaszcz. Gotowa ruszyć w każdej chwili.", "A linen shirt over a top, wide trousers, a long cardigan or a suede coat. Ready to leave at any moment.", "Una camicia di lino sul top, pantaloni ampi, un lungo cardigan o un cappotto in suede. Pronta a partire in ogni momento."),
   },
   capricorn: {
-    fabrics: [cp(1, "wool", "#46484E", "Wełna garniturowa", "Suiting wool", "Lana da abito"), cp(2, "crisp", "#A8946C", "Strukturalna bawełna", "Structured cotton", "Cotone strutturato"), cp(3, "knit", "#C9A987", "Kaszmir", "Cashmere", "Cashmere"), cp(4, "leather", "#4A2A1E", "Skóra", "Leather", "Pelle"), cp(5, "satin", "#1B1B1E", "Jedwab", "Silk", "Seta"), cp(6, "leather", "#5A3A26", "Detale i sprzączki", "Details and buckles", "Dettagli e fibbie")],
+    fabrics: [cp(1, "wool", "#46484E", "Wełna garniturowa", "Suiting wool", "Lana da abito"), cp(2, "crisp", "#A8946C", "Strukturalna bawełna", "Structured cotton", "Cotone strutturato"), cp(3, "knit", "#C9A987", "Kaszmir", "Cashmere", "Cashmere"), cp(4, "leather", "#4A2A1E", "Skóra", "Leather", "Pelle"), cp(5, "satin", "#1B1B1E", "Jedwab", "Silk", "Seta"), cp(6, "leather", "#5A3A26", "Detale i sprzączki", "Details and buckles", "Dettagli e fibbie", "buckle")],
     text: l("Liczysz koszt jednego założenia, nie cenę. Szlachetne materiały, które starzeją się z godnością.", "You count the cost per wear, not the price. Noble materials that age with dignity.", "Conti il costo per ogni volta che la indossi, non il prezzo. Materiali nobili che invecchiano con dignità."),
     silhouette: l("Strukturalna · Skrojona na miarę · Bez zbędnych detali", "Structured · Tailored · Nothing superfluous", "Strutturata · Sartoriale · Niente di superfluo"),
     silText: l("Garnitur noszony z przekonaniem, mocny płaszcz, spodnie w kant i stabilny but. Klasyka, która rządzi pokojem.", "A suit worn with conviction, a strong coat, pressed trousers and a steady shoe. A classic that runs the room.", "Un completo portato con convinzione, un cappotto deciso, pantaloni con la piega e una scarpa solida. Un classico che comanda la stanza."),
@@ -154,7 +154,7 @@ export const GUIDE_FABRIC: Record<Sign, FabricPart> = {
     silText: l("Asymetria, nieoczywiste warstwy, szerokie spodnie cargo z futurystycznym topem. Zawsze krok przed wszystkimi.", "Asymmetry, unexpected layers, wide cargo trousers with a futuristic top. Always one step ahead.", "Asimmetrie, strati inattesi, cargo ampi con un top futurista. Sempre un passo avanti a tutti."),
   },
   pisces: {
-    fabrics: [pi(1, "sheer", "#A9D6D4", "Szyfon jak mgiełka", "Chiffon like mist", "Chiffon come nebbia"), pi(2, "satin", "#C9C3E0", "Płynny jedwab", "Liquid silk", "Seta liquida"), pi(3, "lace", "#E9DEC8", "Koronka i szydełko", "Lace and crochet", "Pizzo e uncinetto"), pi(4, "sequin", "#E3D7E0", "Opalizujące cekiny", "Iridescent sequins", "Paillettes iridescenti"), pi(5, "fur", "#A8CDD2", "Miękki moher", "Soft mohair", "Mohair morbido"), pi(6, "print", "#D2C6DE", "Rozmyte wzory", "Blurred prints", "Stampe sfumate")],
+    fabrics: [pi(1, "sheer", "#A9D6D4", "Szyfon jak mgiełka", "Chiffon like mist", "Chiffon come nebbia"), pi(2, "satin", "#C9C3E0", "Płynny jedwab", "Liquid silk", "Seta liquida"), pi(3, "lace", "#E9DEC8", "Koronka i szydełko", "Lace and crochet", "Pizzo e uncinetto"), pi(4, "sequin", "#E3D7E0", "Opalizujące cekiny", "Iridescent sequins", "Paillettes iridescenti"), pi(5, "fur", "#A8CDD2", "Miękki moher", "Soft mohair", "Mohair morbido", "mohair"), pi(6, "print", "#D2C6DE", "Rozmyte wzory", "Blurred prints", "Stampe sfumate")],
     text: l("Lekkie, półprzezroczyste, reagujące na najmniejszy podmuch. Ubrania, które zacierają granice.", "Light, half see-through, answering the slightest breeze. Clothes that blur the edges.", "Leggeri, semitrasparenti, sensibili al minimo soffio. Abiti che sfumano i confini."),
     silhouette: l("Eteryczna · Płynna · Bohemijska", "Ethereal · Flowing · Bohemian", "Eterea · Fluida · Bohémien"),
     silText: l("Długie, falujące sukienki, warstwy, bufiaste rękawy i sweter zsuwający się z ramienia. Jak z baśni o świcie.", "Long, floating dresses, layers, full sleeves and a jumper slipping off one shoulder. Like a fairy tale at dawn.", "Abiti lunghi che fluttuano, strati, maniche ampie e un maglione che scivola da una spalla. Come una fiaba all'alba."),

@@ -1,6 +1,6 @@
 // The full features of the signs (server side, and the dashboard editor): bases, checks and the merge with the settings.
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
-import { FAB_KINDS, type Base, type Fab, type FabKind, type FabricPart, type L3, type Layer, type LocalTraits, type PalettePart, type SignTraits, type Swatch, type Tints, type TraitPreset, type VenusTraits } from "./venus-traits";
+import { FAB_EXTRAS, FAB_KINDS, type Base, type Fab, type FabKind, type FabricPart, type L3, type Layer, type LocalTraits, type PalettePart, type SignTraits, type Swatch, type Tints, type TraitPreset, type VenusTraits } from "./venus-traits";
 import { GUIDE_FABRIC, GUIDE_PALETTE, ORIGIN_FABRIC, ORIGIN_PALETTE } from "./venus-traits-data";
 
 export const PALETTE_BASE: Record<Base, Record<Sign, PalettePart>> = { guide: GUIDE_PALETTE, origin: ORIGIN_PALETTE };
@@ -30,8 +30,8 @@ function fabricPart(v: unknown): FabricPart | null {
   const o = obj(v);
   if (!Array.isArray(o.fabrics) || !o.fabrics.length) return null;
   const fabrics = o.fabrics.slice(0, 10).map((x): Fab => {
-    const f = obj(x), img = pic(f.img);
-    return { name: l3(f.name, 60), kind: (FAB_KINDS as readonly string[]).includes(String(f.kind)) ? (f.kind as FabKind) : "wool", hex: hex(f.hex), ...(img ? { img } : {}) };
+    const f = obj(x), img = pic(f.img), flat = pic(f.flat), extra = FAB_EXTRAS.find((k) => k === f.extra);
+    return { name: l3(f.name, 60), kind: (FAB_KINDS as readonly string[]).includes(String(f.kind)) ? (f.kind as FabKind) : "wool", hex: hex(f.hex), ...(img ? { img } : {}), ...(flat ? { flat } : {}), ...(extra ? { extra } : {}) };
   });
   return { fabrics, text: l3(o.text, 900), silhouette: l3(o.silhouette, 200), silText: l3(o.silText, 900) };
 }

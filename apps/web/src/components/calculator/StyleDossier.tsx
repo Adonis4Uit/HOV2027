@@ -7,6 +7,7 @@ import type { Sign } from "@hov/astro/zodiac";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { CapsuleMetals } from "@/components/venus/CapsuleMetals";
+import { FabricAtelier } from "@/components/venus/FabricAtelier";
 import { SignMore } from "@/components/venus/SignMore";
 import { Orbits } from "@/components/ui/Orbits";
 import { useEmblem } from "@/components/ui/SignGlyph";
@@ -151,6 +152,8 @@ export function StyleDossier({ chart, names, shop }: { chart: AstroChart; names:
       </div>
 
       <CapsuleMetals sign={venus} className="mt-20" />
+
+      <FabricAtelier sign={venus} className="mt-20" />
 
       <SignMore sign={venus} shop={shop} className="mt-20 md:mt-28" />
 

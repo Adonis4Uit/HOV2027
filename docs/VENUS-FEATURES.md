@@ -11,6 +11,9 @@ shop, HOV APP, scanner, reports and AI readings.
 2. **Choose a sign** and edit it: name in three languages (PL / EN / IT buttons), colour, type (plain, photo pattern, dots, tiny dots,
    sheen, pearl), order, the three main colours (dark, middle, light, used in backgrounds), ready-made mixes, texts.
 3. **Fabrics**: name, effect (how it shines and moves), colour, photo (upright 3:4, only the fabric, full frame).
+   - **3D detail**: none, string of pearls, belt with buckle, half fur and half leather, mohair.
+   - **Flat photo, for the 3D**: shown when you use a photo of your own. The same fabric from above, without folds or shadows; without it
+     the 3D cleans the photo of the card. The **3D** button on every card hangs that fabric on the gold rail.
 4. **Preview**, then **Save to the site**. Nothing changes for visitors before saving; saving a preset does not publish the rest.
 5. **Reset this sign** brings one sign back to the version in use.
 
@@ -20,5 +23,8 @@ shop, HOV APP, scanner, reports and AI readings.
 - `PALETTES` and `COLOURS` are filled in place by `getSettings()` on the server and by `SiteUiProvider` in the browser: on the server
   read them after `await getSettings()`. `Style.<sign>.fabrics` and `GuideSigns.<sign>.silhouettes` are laid over the text files in
   `i18n/request.ts`, so editing those two in Texts has no effect: use this page.
-- Block: `components/venus/VenusTraits.tsx`; living fabrics: `FabricCard.tsx` + `lib/cloth-gl.ts` (one WebGL canvas for all cards).
+- Block: `components/venus/VenusTraits.tsx`; living fabrics: `FabricCard.tsx` + `lib/cloth-gl.ts` (one WebGL canvas for all cards, handed over with
+  `ImageBitmap`; it lowers its size and lets the cards take turns on slow phones).
+- 3D cloth: `components/shop/FabricStage.tsx`, fed by `clothOf(fab)` / `CARE_CLOTH` in `lib/fabrics.ts`; how each kind hangs is in `DRAPE`.
+  Flat textures: `public/media/fabrics/flat/<sign>-<n>.webp`. The older four fabrics that turn: `components/venus/FabricAtelier.tsx`.
 - AI: `/api/venus-guide` (plain English), read by `supabase/functions/_shared/guide.ts` in hov-gen, hov-deep and hov-vision.

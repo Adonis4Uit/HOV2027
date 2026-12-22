@@ -11,7 +11,11 @@ export type Swatch = { hex: string; name: L3; img?: string; fx?: SwatchFx; hex2?
 export type PalettePart = { colours: Swatch[]; /** Dark, middle and light colour: backgrounds, small accents. */ core: [number, number, number]; mixes: number[][]; quote: L3; text: L3 };
 export const FAB_KINDS = ["satin", "velvet", "sequin", "leather", "suede", "scales", "sheer", "lace", "knit", "wool", "crisp", "denim", "cord", "fur", "feather", "brocade", "embroidery", "print", "metal"] as const;
 export type FabKind = (typeof FAB_KINDS)[number];
-export type Fab = { name: L3; kind: FabKind; hex: string; img?: string };
+/** Something built in 3D on top of the cloth. */
+export const FAB_EXTRAS = ["pearls", "buckle", "furleather", "mohair"] as const;
+export type FabExtra = (typeof FAB_EXTRAS)[number];
+/** `img` = the draped photo of the card; `flat` = the same fabric photographed flat, for the 3D cloth (ours have one already). */
+export type Fab = { name: L3; kind: FabKind; hex: string; img?: string; flat?: string; extra?: FabExtra };
 export type FabricPart = { fabrics: Fab[]; text: L3; silhouette: L3; silText: L3 };
 export type Base = "guide" | "origin";
 export type Layer<T> = { base: Base; signs: Partial<Record<Sign, T>> };
@@ -21,7 +25,7 @@ export type SignTraits = PalettePart & FabricPart;
 
 /** One sign in one language, ready to show. */
 export type LocalSwatch = { hex: string; name: string; img?: string; fx?: SwatchFx; hex2?: string };
-export type LocalTraits = { colours: LocalSwatch[]; mixes: number[][]; quote: string; text: string; fabrics: { name: string; kind: FabKind; hex: string; img?: string }[]; fabricText: string; silhouette: string; silText: string };
+export type LocalTraits = { colours: LocalSwatch[]; mixes: number[][]; quote: string; text: string; fabrics: { name: string; kind: FabKind; hex: string; img?: string; flat?: string; extra?: FabExtra }[]; fabricText: string; silhouette: string; silText: string };
 
 export type Tints = { core: Record<Sign, [string, string, string]>; all: Record<Sign, string[]> };
 
