@@ -2793,3 +2793,10 @@ virgo	21.5	Brigitte Bardot	1934-09-28
     Checked on a full build of the site (12 pages at 390 px, menu links, language change it → en → pl on the desktop, light and dark): no error, no missing text, one texts file for the whole visit.
   - **3D scenes share the graphics card** (a95c0e8): `lib/gl-budget.ts` (`glSeat`, `keepRoom`): at most 4 awake scenes on phones, 8 on computers; far ones sleep and wake 350 px before they are seen.
     Used by `mountStage`, PlanetGlobe, VenusAtlas. Checked on /it/astrology up and down. NOT tried on a real phone.
+  - 18:2x lighter pages ONLINE (61d128c). Then, second block (checked on a full build of the site, 8 pages at 390 px + pieces at 1280 px, no error):
+    - **Pictures in the size they are shown**: `lib/light-img.ts` (`lightImg`, `lightUrl`, `planetMap`) for every plain `<img>` of the site and the app; cards at quality 75. Pictures of a whole visit at 390 px:
+      Home 2.9 → 1.4 MB, HOV APP Today 1.5 MB → 440 KB, Tarot 2.9 → 2.0 MB. The offline pack already knows these addresses.
+    - **Page videos**: 8 light copies made with ffmpeg (no generation, no credits), on the site server `~/hov-files/public/media/gen/hero-video/*.light.mp4` (0.2–0.5 MB instead of 2.5–3.3);
+      used by `lib/hero-videos.ts` (`LIGHT`). Originals untouched in Storage `media/gen/hero-video/`. (The zip used to move them is in the Higgsfield uploads: `hov-light-videos.zip`, can be deleted.)
+    - **The four peaks** (idea 66): `components/numerology/LifePeaks.tsx`, `PeaksStage.tsx` (3D), `lifePeaks()` and `ageOn()` in `lib/numerology.ts`, messages `LifePeaks`, switch `lifePeaks`; /numerology#peaks and app Oracle.
+    - **Two cards together** (idea 57): `components/tarot/TwoCards.tsx`, messages `TwoCards`, switch `twoCards`; /tarot#two and app Oracle. Third card = `arcana(a + b)`.

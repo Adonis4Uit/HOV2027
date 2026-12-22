@@ -64,6 +64,7 @@ Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa i
 
 ## Fatte il 22/12 pomeriggio («vai avanti», 16:32)
 - Dalle 120: 47 stese amore / carriera / luna nuova · 60 stesa «outfit» · 63 numero della casa · 67 telefono e targa. Già esistenti: 82 compleanni delle persone salvate (calendario personale).
+- Dalle 120 (18:30): 57 combinazioni di due carte («Due carte insieme») · 66 pinnacoli e sfide («Le quattro vette», in 3D). Sito e app.
 - Dalle proposte del 20/12: 3 modelli di risposta in tre lingue · 8 file per la contabilità · 46 indice dei report (nella pagina; nel PDF ancora no). Già esistente: 21 «perché è per te».
 
 ## Da approvare — le 120 del 20/12, numeri 31-120 (Adonis le sta guardando)

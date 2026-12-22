@@ -284,4 +284,5 @@ and `docs/HANDOFF.md` session 29.
 - **Oracle**: the layouts send only the changes made in the dashboard (`patches`), the cards' own texts are in the code.
 - **Videos** at the top of pages: `components/ui/useCalmVideo.ts` (after the load, never on slow or data-saving connections, paused off screen).
 - **3D**: every new scene uses `mountStage` (`lib/stage3d.ts`) or, with its own renderer, `glSeat` of `lib/gl-budget.ts`; reflected rooms are made with `studioLight` or `keepRoom`.
-
+- **Pictures in a plain `<img>`**: always `{...lightImg(src, shownWidth)}` (`lib/light-img.ts`); in three.js `planetMap(url)`. A new page video: keep the original, make a `.light.mp4`
+  (`ffmpeg -an -vf scale='min(1280,iw)':-2 -c:v libx264 -crf 24 -preset slow -movflags +faststart`) and name it in `lib/hero-videos.ts`.
