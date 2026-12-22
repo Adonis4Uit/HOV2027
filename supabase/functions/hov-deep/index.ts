@@ -103,7 +103,7 @@ Deno.serve(async (req) => {
     if (deadline - t0 < 25_000) { errors.push(`${model}: no time left`); break; }
     const mo = pol.opts?.[model] ?? {};
     try {
-      const r = await chat(model, { messages: [{ role: "system", content: sys2 }, { role: "user", content: prompt }], temperature: mo.temperature ?? 0.75, max_tokens: mo.maxTokens ?? 3200, ...(mo.reasoning ? { reasoning_effort: mo.reasoning } : {}) }, Math.min(mo.timeout ?? 80, 80), "nano", deadline);
+      const r = await chat(model, { messages: [{ role: "system", content: sys2 }, { role: "user", content: prompt }], temperature: mo.temperature ?? 0.75, max_tokens: mo.maxTokens ?? 3200, ...(mo.reasoning ? { reasoning_effort: mo.reasoning } : {}) }, Math.min(mo.timeout ?? 80, 80), "nano", deadline, { src: "hov-deep", kind: job, uid });
       const text = pol.clean ? cleanReport(r.text) : r.text.replace(/\r/g, "").replace(/^```[a-z]*\n?|```$/g, "").trim();
       if (text.length < 400) throw new Error("short");
       // A text in another language (or titles in one, text in another) goes to the next model; the last one is kept.

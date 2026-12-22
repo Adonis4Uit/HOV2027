@@ -1378,7 +1378,20 @@
       "8": "A year of power: invest in quality and in your image.",
       "9": "A year of closure: edit, give away, make room for the new."
     },
-    "footer": "This reading is a tool for self-knowledge and style, not a prediction or professional advice. With love, House of Venus."
+    "footer": "This reading is a tool for self-knowledge and style, not a prediction or professional advice. With love, House of Venus.",
+    "pdf": {
+      "born": "Born",
+      "place": "Place",
+      "kicker": "Reading no. {n}",
+      "toc": "Contents",
+      "choose": "Which PDF would you like?",
+      "richT": "With pictures",
+      "richD": "Cover, cards and portraits beside the text, as on the page.",
+      "simpleT": "Text only",
+      "simpleD": "Light and easy to read, good for printing.",
+      "busy": "Preparing…",
+      "fail": "The PDF could not be made. Try again."
+    }
   },
   "Matrix": {
     "metaTitle": "Destiny Matrix",
@@ -7518,8 +7531,9 @@
     "toc": "In this report",
     "shelf": {
       "title": "The library of your reports",
-      "hint": "Tap a spine to pull the book out.",
-      "open": "Open"
+      "hint": "Tap a spine: the book comes forward.",
+      "open": "Open",
+      "back": "Put it back"
     }
   },
   "Energy": {
@@ -10066,9 +10080,19 @@
     },
     "memory": {
       "title": "The box of memories",
-      "lead": "Your readings and reports as letters. Take one out.",
-      "open": "Open",
-      "back": "Put it back"
+      "lead": "All your readings and reports, in sealed letters. Tap one and it comes out of the box.",
+      "open": "Open the letter",
+      "back": "Put it back",
+      "take": "Take out a letter",
+      "all": "All",
+      "reading": "Readings",
+      "report": "Reports",
+      "one": "Reading",
+      "oneReport": "Report",
+      "newer": "Newer letters",
+      "older": "Older letters",
+      "browse": "Browse the letters",
+      "list": "Your readings"
     },
     "neon": {
       "off": "The next auction is coming",
@@ -11176,6 +11200,7 @@
         "t": "The closing",
         "d": "You say goodbye to what is over and make room. Pass on the clothes that are no longer you."
       }
-    }
+    },
+    "tap": "Tap a step or turn the staircase with a finger"
   }
 }

@@ -531,7 +531,7 @@ function LookEditor({ look, set, onSave, pending }: { look: GenLook; set: (l: Ge
         </div>
         <div>
           <p className="mb-2 text-xs text-black/55 dark:text-white/55">{LK.pdf[L]}</p>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{num("bannerH", 110, 220)}{num("cardW", 50, 120)}{num("titleSize", 18, 34)}{num("imageMaxH", 120, 420)}{num("stripH", 70, 200)}</div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{num("bannerH", 110, 220)}{num("cardW", 44, 120)}{num("titleSize", 18, 34)}{num("imageMaxH", 120, 420)}{num("stripH", 70, 200)}</div>
           <label className="mt-3 block text-xs">{LK.flow[L]}
             <select value={look.pdf.flow} onChange={(e) => set({ ...look, pdf: { ...look.pdf, flow: e.target.value as GenLook["pdf"]["flow"] } })} className={cn(inputClass, "mt-1")}>
               <option value="linear">{LK.flowLinear[L]}</option><option value="smart">{LK.flowSmart[L]}</option><option value="section">{LK.flowSection[L]}</option><option value="classic">{LK.flowClassic[L]}</option>

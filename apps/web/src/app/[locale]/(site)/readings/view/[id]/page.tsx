@@ -8,11 +8,11 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { PaymentInstructions } from "@/components/account/PaymentInstructions";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { PrintButton } from "@/components/readings/PrintButton";
-import { PagePdfButton } from "@/components/ui/PagePdfButton";
+import { ReadingPdfButton } from "@/components/readings/ReadingPdfButton";
 import { ReportBody } from "@/components/reports/ReportView";
 import { Link, redirect } from "@/i18n/navigation";
 import { cityById } from "@/lib/cities";
-import { getSiteImages, ph } from "@/lib/site-media";
+import { getSiteImages, getUiMedia, ph } from "@/lib/site-media";
 
 import { destinyMatrix, numerology, reduce, type MatrixPointKey } from "@/lib/numerology";
 import { getSettings } from "@/lib/settings";
@@ -76,16 +76,59 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
   const year = new Date().getFullYear();
   const [, mm, dd] = (date ?? "2000-01-01").split("-").map(Number) as [number, number, number];
 
+  const born = date ? fmt.dateTime(new Date(`${date}T12:00:00Z`), { dateStyle: "long" }) : "";
+  // The same reading as text for the PDF: with its pictures (graphic) or only words (simple). Format: lib/pdf/markdown-pdf.ts.
+  const url = (x: unknown) => (typeof x === "string" ? x : (x as { src?: string } | null)?.src ?? "");
+  const out: string[] = [];
+  const card = (x: { img?: unknown; n?: string | number; k?: string; t?: string; m?: string[]; c?: readonly string[]; text?: string }) =>
+    out.push([x.img ? `@img ${url(x.img)}` : "", x.n != null ? `@n ${x.n}` : "", x.k ? `@k ${x.k}` : "", x.t ? `@t ${x.t}` : "", x.text ?? "", ...(x.m ?? []).filter(Boolean).map((l) => `@m ${l}`), x.c ? `@c ${x.c.join(" ")}` : ""].map((l) => l.replace(/\n+/g, " ").trim()).filter(Boolean).join("\n"));
+  if (r.astrologer_note) out.push(`## ${t("note")}`, ...String(r.astrologer_note).split(/\n{2,}/).map((x) => `^ ${x.replace(/\n/g, " ")}`));
+  if ((r as { body?: string | null }).body) out.push(String((r as { body: string }).body));
+  if (chart) {
+    out.push(`## ${t("sections.astral")}`);
+    for (const k of ["venus", "sun", "moon", "ascendant"] as const) {
+      const pos = k === "ascendant" ? chart.ascendant : chart[k];
+      if (!pos) continue;
+      const s = pos.sign as Sign;
+      card({ img: portraits[s], k: `${tp(k)} · ${ts(s)}`, t: tst(`${s}.archetype`), text: tst(`${s}.essence`), m: [`${tst(`${s}.fabrics`)} · ${tst(`${s}.signature`)}`], c: COLOURS[s] });
+    }
+    out.push(`@m ${t(`texts.${k_moonNote(chart.timeKnown)}`)}`);
+  }
+  if (m && show("matrix")) {
+    out.push(`## ${t("sections.matrix")}`);
+    for (const k of POINTS) { const a = arcanum(m[k]); card({ img: a.image, k: `${tm(`${k}.title`)} · ${a.numeral}`, t: a.title[lang] === a.name[lang] ? a.title[lang] : `${a.title[lang]} (${a.name[lang]})`, text: a.style[lang], m: [tm(`${k}.text`), `${t("shadow")}: ${a.shadow[lang]} · ${a.keywords[lang].join(" · ")}`] }); }
+    out.push(`## ${t("sections.purposes")}`);
+    for (const k of PURPOSES) { const a = arcanum(m[k]); card({ img: purposeImgs[k as keyof typeof purposeImgs], k: `${t(`purposes.${k}.title`)} · ${a.numeral}`, t: a.title[lang], text: a.style[lang], m: [t(`purposes.${k}.text`)] }); }
+  }
+  if (nums && show("numerology")) {
+    out.push(`## ${t("sections.numerology")}`);
+    for (const k of ["lifePath", "expression", "soulUrge", "personality", "birthday", "personalYear"] as const) { const v = nums[k]; if (v == null) continue; const x = meaning(v); card({ n: v, k: tn(`${k}.title`), t: x.title[lang], text: x.style[lang], m: [x.essence[lang]] }); }
+    out.push(`## ${t("sections.years")}`);
+    for (const yy of [year, year + 1, year + 2]) { const py = reduce(reduce(dd) + reduce(mm) + reduce(yy), false); card({ n: py, k: String(yy), t: meaning(py).title[lang], text: t(`years.${py}`) }); }
+  }
+  out.push("---", `@m ${t("footer")}`);
+  const facts = [
+    subject.name && [t("name"), subject.name], born && [t("pdf.born"), subject.time && city ? `${born}, ${subject.time}` : born], subject.city && [t("pdf.place"), subject.city],
+    ...(chart ? (["venus", "sun", "moon", "ascendant"] as const).map((k) => { const pos = k === "ascendant" ? chart!.ascendant : chart![k]; return pos ? [tp(k), ts(pos.sign as Sign)] : null; }) : []),
+    nums?.lifePath != null && [tn("lifePath.title"), String(nums.lifePath)],
+  ].filter(Boolean) as [string, string][];
+  const covers = m ? (["core", "personality", "love"] as const).map((k) => ({ img: url(arcanum(m[k]).image), label: arcanum(m[k]).title[lang] })).filter((c, i, l) => l.findIndex((q) => q.img === c.img) === i) : [];
+  const ui = await getUiMedia();
+
   return (
-    <article className="mx-auto max-w-[1200px] hov-x pt-14 pb-10 md:pt-20 print:pt-4">
-      <header className="border-b border-hairline pb-10 text-center">
+    <article className="mx-auto max-w-[1200px] hov-x pt-6 pb-10 md:pt-10 print:pt-4">
+      <BackLink href="/account/readings" className="print:hidden">{t("back")}</BackLink>
+      <header className="mt-6 border-b border-hairline pb-10 text-center md:mt-8">
         <p className="text-[11px] tracking-[0.32em] text-gold uppercase">House of Venus · #{r.number}</p>
         <h1 className="mt-5 font-display hov-h1">{t(`kinds.${r.kind}.title`)}</h1>
-        <p className="mt-4 font-display text-xl italic">{subject.name}{date ? ` · ${fmt.dateTime(new Date(`${date}T12:00:00Z`), { dateStyle: "long" })}` : ""}{subject.city ? ` · ${subject.city}` : ""}</p>
-        <div className="mt-8 flex justify-center gap-3 print:hidden">
+        {/* Always on one line: the letters follow the width of the screen. */}
+        <p className="mt-4 overflow-hidden font-display text-[clamp(11px,3.55vw,1.25rem)] text-ellipsis whitespace-nowrap italic">{[subject.name, born, subject.city].filter(Boolean).join(" · ")}</p>
+        <div className="relative mt-8 flex flex-wrap items-start justify-center gap-3 print:hidden">
           <PrintButton label={t("print")} />
-          <PagePdfButton label="PDF" lang={locale} title={t(`kinds.${r.kind}.title`)} kicker={`House of Venus · #${r.number}`} subtitle={[subject.name, date ? fmt.dateTime(new Date(`${date}T12:00:00Z`), { dateStyle: "long" }) : "", subject.city ?? ""].filter(Boolean).join(" · ")} file={`house-of-venus-reading-${r.number}`} />
-          <BackLink href="/account/readings">{t("back")}</BackLink>
+          <ReadingPdfButton
+            title={t(`kinds.${r.kind}.title`)} kicker={t("pdf.kicker", { n: r.number })} subtitle={[subject.name, born, subject.city].filter(Boolean).join(" · ")} lang={locale} file={`house-of-venus-reading-${r.number}`}
+            body={out.join("\n\n")} facts={facts} cards={covers} banner={ui["report.banner"] ?? null}
+          />
         </div>
       </header>
 

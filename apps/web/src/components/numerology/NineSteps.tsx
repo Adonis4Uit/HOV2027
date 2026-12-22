@@ -1,11 +1,13 @@
 "use client";
-// New idea 57 (22/12): the nine personal years as a staircase in perspective. You stand on this year's step; the next is lit ahead.
+// New idea 57 (22/12): the nine personal years as a spiral staircase. You stand on this year's step; a tap, a turn or the numbers below take you to the others.
 import { useTranslations } from "next-intl";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { offerBirth, useBirth } from "@/components/auth/useBirth";
 import { cn } from "@/lib/cn";
 import { personalCycles } from "@/lib/numerology";
 
+const StairsStage = dynamic(() => import("./StairsStage").then((m) => m.StairsStage), { ssr: false });
 const HUE = ["#B4442F", "#C98A3C", "#E3BE74", "#6F8F5C", "#3F7F8A", "#C57B93", "#5B5C9C", "#7A2A45", "#D9D2C3"];
 
 export function NineSteps() {
@@ -14,11 +16,13 @@ export function NineSteps() {
   const [date, setDate] = useState("");
   const [now, setNow] = useState<Date | null>(null);
   const [pick, setPick] = useState<number | null>(null);
+  const [touched, setTouched] = useState(false);
   useEffect(() => setNow(new Date()), []);
   useEffect(() => { if (birth.ready && birth.date) setDate((d) => d || birth.date); }, [birth.ready, birth.date]);
   const ok = /^(19|20)\d{2}-\d{2}-\d{2}$/.test(date), y = now?.getFullYear() ?? 2026;
   const mine = ok && now ? personalCycles(date, now).year : null, on = pick ?? mine ?? 1;
   const yearOf = (n: number) => (mine ? y + ((n - mine + 9) % 9) : null);
+  const go = (n: number) => { setPick(((n - 1 + 9) % 9) + 1); setTouched(true); };
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:gap-14">
       <div>
@@ -28,31 +32,32 @@ export function NineSteps() {
         <label className="mt-6 block max-w-xs"><span className="block text-sm text-muted">{t("date")}</span>
           <input type="date" min="1900-01-01" value={date} onChange={(e) => { setDate(e.target.value); setPick(null); }} onBlur={(e) => offerBirth(e.target.value)} className="h-12 w-full border-b border-ink bg-transparent text-lg focus:outline-none" />
         </label>
-        <article key={on} aria-live="polite" className="mt-7 animate-[hov-fade-in_.5s_both] border-l-2 pl-5" style={{ borderColor: HUE[on - 1] }}>
-          <p className="text-[14px] text-gold">{t("step", { n: on })}{yearOf(on) ? ` · ${yearOf(on)}` : ""}{mine === on ? ` · ${t("here")}` : ""}</p>
-          <p className="mt-1 font-display text-2xl leading-tight">{t(`y.${on}.t` as "y.1.t")}</p>
-          <p className="mt-2 text-[16px] leading-relaxed">{t(`y.${on}.d` as "y.1.d")}</p>
-        </article>
       </div>
-      <div className="overflow-hidden rounded-[22px] bg-[radial-gradient(80%_70%_at_60%_15%,#2f1b3b,#0C0912)]">
-        <ol className="relative mx-auto h-[430px] w-full max-w-[560px] [perspective:1000px] sm:h-[480px]" aria-label={t("title")}>
+      <div className="overflow-hidden rounded-[22px] bg-[radial-gradient(80%_60%_at_50%_30%,#3a2149,#0C0912)] text-[#F6EBD2]">
+        <div className="relative h-[430px] sm:h-[500px]">
+          <StairsStage hues={HUE} mine={mine} picked={on} onPick={go} label={t("title")} />
+          <p className={cn("pointer-events-none absolute inset-x-0 top-4 text-center text-[14px] transition-opacity duration-700", touched ? "opacity-0" : "opacity-100")}><span className="rounded-full bg-black/45 px-4 py-2 backdrop-blur-sm">{t("tap")}</span></p>
+        </div>
+        <ol className="grid grid-cols-9 gap-1 px-3 sm:gap-2 sm:px-6">
           {HUE.map((c, i) => {
-            const n = i + 1, active = n === on, k = i / 8, w = 74 - k * 34;
+            const n = i + 1, active = n === on;
             return (
-              <li key={n} className="absolute" style={{ width: `${w}%`, left: `${8 + k * 44}%`, bottom: `${4 + k * 78}%`, zIndex: 20 - i }}>
-                <button type="button" onClick={() => setPick(n)} aria-pressed={active} aria-label={t("step", { n })} className="group block w-full text-left">
-                  {/* The tread, seen from above, and the riser under it. */}
-                  <span aria-hidden className="block h-4 origin-bottom transition-[filter] sm:h-5" style={{ background: `linear-gradient(90deg, ${c}, color-mix(in srgb, ${c} 55%, #fff))`, clipPath: "polygon(5% 0, 95% 0, 100% 100%, 0 100%)", filter: active ? "brightness(1.35)" : "brightness(.72)" }} />
-                  <span className="flex h-8 items-center justify-between px-4 sm:h-9" style={{ background: `linear-gradient(color-mix(in srgb, ${c} ${active ? 78 : 42}%, #120b18), color-mix(in srgb, ${c} ${active ? 45 : 20}%, #0b0710))`, boxShadow: active ? `0 0 40px -4px ${c}` : undefined }}>
-                    <span className={cn("font-display leading-none text-white", active ? "text-2xl" : "text-lg opacity-85")}>{n}</span>
-                    <span className="text-[13px] text-white/85">{yearOf(n) ?? ""}</span>
-                  </span>
-                  {mine === n && <span aria-hidden className="absolute -top-11 left-1/2 flex -translate-x-1/2 flex-col items-center"><span className="h-5 w-5 rounded-full bg-[radial-gradient(circle_at_40%_35%,#fffbe8,#ffcf73_55%,#c6892f)] shadow-[0_0_30px_8px_rgba(255,207,115,.55)] motion-safe:animate-[hov-float_4s_ease-in-out_infinite]" /></span>}
+              <li key={n} className="min-w-0">
+                <button type="button" onClick={() => go(n)} aria-pressed={active} aria-label={`${t("step", { n })}${yearOf(n) ? `, ${yearOf(n)}` : ""}${mine === n ? `, ${t("here")}` : ""}`} className="group flex min-h-12 w-full flex-col items-center gap-1">
+                  <span className={cn("grid aspect-square w-full max-w-[42px] place-items-center rounded-full border font-display text-[17px] leading-none transition duration-300 group-hover:brightness-125 group-active:scale-90", active ? "scale-110 border-[#FFE3A3] text-white shadow-[0_0_20px_2px_var(--c)]" : "border-white/25 text-white/85")} style={{ "--c": c, background: active ? c : `color-mix(in srgb, ${c} 38%, #120b18)` } as React.CSSProperties}>{n}</span>
+                  <span className={cn("text-[11px] leading-none tabular-nums", mine === n ? "text-[#FFD98A]" : "text-white/55")}>{yearOf(n) ? `’${String(yearOf(n)).slice(2)}` : ""}</span>
                 </button>
               </li>
             );
           })}
         </ol>
+        <article aria-live="polite" className="mt-4 border-t border-white/10 bg-black/25 px-5 py-5 sm:min-h-[172px] sm:px-8">
+          <div key={on} className="animate-[hov-fade-in_.5s_both]">
+            <p className="text-[14px] text-[#E8C27A]">{t("step", { n: on })}{yearOf(on) ? ` · ${yearOf(on)}` : ""}{mine === on ? ` · ${t("here")}` : ""}</p>
+            <p className="mt-1 font-display text-2xl leading-tight">{t(`y.${on}.t` as "y.1.t")}</p>
+            <p className="mt-2 text-[16px] leading-relaxed text-white/85">{t(`y.${on}.d` as "y.1.d")}</p>
+          </div>
+        </article>
       </div>
     </div>
   );

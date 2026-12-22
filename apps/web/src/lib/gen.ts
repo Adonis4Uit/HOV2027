@@ -78,7 +78,7 @@ export type GenLook = {
   /** flow: page breaks of the PDF — smart (titles kept with their text, default), section (every title on a new page), classic (as before). */
   pdf: { bannerH: number; cardW: number; titleSize: number; imageMaxH: number; stripH: number; flow: "linear" | "smart" | "section" | "classic" };
 };
-export const LOOK_DEFAULT: GenLook = { header: "plain", headerPic: 35, headerLogo: true, headerFade: true, plate: true, plateColor: "#FBF6EE", plateAlpha: 86, titleColor: "", kickerColor: "", logoColor: "", logoAlign: "center", textAlign: "left", inText: true, inTextMax: 5, chart: true, explain: true, explainModel: "", pdf: { bannerH: 150, cardW: 66, titleSize: 26, imageMaxH: 300, stripH: 120, flow: "linear" } };
+export const LOOK_DEFAULT: GenLook = { header: "plain", headerPic: 35, headerLogo: true, headerFade: true, plate: true, plateColor: "#FBF6EE", plateAlpha: 86, titleColor: "", kickerColor: "", logoColor: "", logoAlign: "center", textAlign: "left", inText: true, inTextMax: 5, chart: true, explain: true, explainModel: "", pdf: { bannerH: 150, cardW: 56, titleSize: 24.5, imageMaxH: 300, stripH: 120, flow: "linear" } };
 const hexOr = (v: unknown, d: string) => (typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v) ? v : d);
 export function normalizeLook(v: unknown): GenLook {
   const o = (v && typeof v === "object" ? v : {}) as Partial<GenLook>;
@@ -102,7 +102,7 @@ export function normalizeLook(v: unknown): GenLook {
     chart: o.chart !== false,
     explain: o.explain !== false,
     explainModel: typeof o.explainModel === "string" ? o.explainModel.trim().slice(0, 160) : "",
-    pdf: { bannerH: n(pdf.bannerH, 150, 110, 220), cardW: n(pdf.cardW, 66, 50, 120), titleSize: n(pdf.titleSize, 26, 18, 34), imageMaxH: n(pdf.imageMaxH, 300, 120, 420), stripH: n(pdf.stripH, 120, 70, 200), flow: pdf.flow === "smart" || pdf.flow === "section" || pdf.flow === "classic" ? pdf.flow : "linear" },
+    pdf: { bannerH: n(pdf.bannerH, 150, 110, 220), cardW: n(pdf.cardW, 56, 44, 120), titleSize: n(pdf.titleSize, 24.5, 18, 34), imageMaxH: n(pdf.imageMaxH, 300, 120, 420), stripH: n(pdf.stripH, 120, 70, 200), flow: pdf.flow === "smart" || pdf.flow === "section" || pdf.flow === "classic" ? pdf.flow : "linear" },
   };
 }
 

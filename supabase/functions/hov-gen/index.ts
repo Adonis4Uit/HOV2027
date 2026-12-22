@@ -153,7 +153,7 @@ async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | 
       const t1 = Date.now(), p0: Pass = { n: passes.length + 1, why, max: Number(b.max_tokens) || null, sentEst: Math.round(sentChars / 4), sent: null, out: null, think: null, total: null, finish: null, chars: null, ms: 0, kept: false, error: null, cost: null };
       passes.push(p0);
       try {
-        const x = await chat(model, b, wait, "nano", job?.deadline, first);
+        const x = await chat(model, b, wait, "nano", job?.deadline, first, { src: "hov-gen", kind: `${jkind}${why === "first" ? "" : `:${why}`}`, uid, order: jid });
         const u = (x.raw as { usage?: { total_tokens?: number; completion_tokens_details?: { reasoning_tokens?: number } }; choices?: { finish_reason?: string }[] } | null) ?? {};
         Object.assign(p0, { sent: x.tin, out: x.tout, total: Number(u.usage?.total_tokens) || null, finish: u.choices?.[0]?.finish_reason ?? null, chars: x.text.length, ms: Date.now() - t1, cost: x.cost ?? null });
         // Some providers say how many tokens went into thinking; for others it is what is left of the total.
@@ -416,6 +416,8 @@ Deno.serve(async (req) => {
     const { data: key } = await db.rpc("mail_secret", { p_name: "hov_mail_key" });
     if (!key || hov !== key) return json({ ok: false, error: "key" }, 401);
     if (body.op !== "sweep") return json({ ok: false, error: "op" }, 400);
+    // «AI at work»: rows left by a function that was stopped half way.
+    await db.from("ai_live").delete().lt("at", new Date(Date.now() - 600_000).toISOString()).then(() => {}, () => {});
     const { ai, gen, products } = await loadAll();
     if (ai.on === false || gen.on === false) return json({ ok: true, off: true });
     const rec = recoveryOf(gen);
@@ -507,9 +509,9 @@ Deno.serve(async (req) => {
         const sys = `You explain astrology, numerology and tarot in very simple words, warm and kind, for someone who knows nothing about it. Write in ${LANG[lang]} only. 5 to 9 sentences in two short paragraphs, no titles, no lists, no jargon (or explain each term in a few words): first what this part says in everyday words, then what it means for the person's daily life and one practical tip for style. Keep to what the text says; add no new predictions.`;
         // Thinking models spend part of max_tokens on their reasoning: plenty of room, little thinking; an answer cut at
         // the limit (or not ending a sentence) is never shown, the next model tries.
-        let r = await chat(model, { messages: [{ role: "system", content: sys }, { role: "user", content: part }], temperature: 0.5, max_tokens: 6000 }, 40, "nano", Date.now() + 60_000);
+        let r = await chat(model, { messages: [{ role: "system", content: sys }, { role: "user", content: part }], temperature: 0.5, max_tokens: 6000 }, 40, "nano", Date.now() + 60_000, undefined, { src: "hov-gen", kind: `gen:${o.product}:explain`, uid: o.user_id, order: o.id });
         const cut = () => (r.raw as { choices?: { finish_reason?: string }[] } | null)?.choices?.[0]?.finish_reason === "length";
-        if (cut()) r = await chat(model, { messages: [{ role: "system", content: sys }, { role: "user", content: part }], temperature: 0.5, max_tokens: 12000, reasoning_effort: "low" }, 40, "nano", Date.now() + 60_000);
+        if (cut()) r = await chat(model, { messages: [{ role: "system", content: sys }, { role: "user", content: part }], temperature: 0.5, max_tokens: 12000, reasoning_effort: "low" }, 40, "nano", Date.now() + 60_000, undefined, { src: "hov-gen", kind: `gen:${o.product}:explain`, uid: o.user_id, order: o.id });
         const text = fixElision(r.text.replace(/\*\*/g, "").replace(/^#+\s*/gm, "").trim(), lang);
         if (text.length < 200) throw new Error(`short (${text.length} characters${cut() ? ", cut at the token limit" : ""})`);
         if (cut() || !/[.!?…»”")]\s*$/.test(text)) throw new Error("cut: the answer stops in the middle of a sentence");

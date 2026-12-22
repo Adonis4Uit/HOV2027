@@ -1378,7 +1378,20 @@
       "8": "Un anno di potere: investi nella qualità e nella tua immagine.",
       "9": "Un anno di chiusure: seleziona, regala, fai spazio al nuovo."
     },
-    "footer": "Questa lettura è uno strumento di conoscenza di sé e di stile, non una previsione né una consulenza professionale. Con amore, House of Venus."
+    "footer": "Questa lettura è uno strumento di conoscenza di sé e di stile, non una previsione né una consulenza professionale. Con amore, House of Venus.",
+    "pdf": {
+      "born": "Nascita",
+      "place": "Luogo",
+      "kicker": "Lettura n. {n}",
+      "toc": "Indice",
+      "choose": "Quale PDF vuoi?",
+      "richT": "Con le immagini",
+      "richD": "Copertina, carte e ritratti accanto al testo, come nella pagina.",
+      "simpleT": "Solo testo",
+      "simpleD": "Leggero e facile da leggere, buono da stampare.",
+      "busy": "Lo preparo…",
+      "fail": "Non è stato possibile fare il PDF. Riprova."
+    }
   },
   "Matrix": {
     "metaTitle": "Matrice del destino",
@@ -7518,8 +7531,9 @@
     "toc": "In questo report",
     "shelf": {
       "title": "La libreria dei tuoi report",
-      "hint": "Tocca un dorso per tirare fuori il libro.",
-      "open": "Apri"
+      "hint": "Tocca un dorso: il libro viene in primo piano.",
+      "open": "Apri",
+      "back": "Rimettilo a posto"
     }
   },
   "Energy": {
@@ -10066,9 +10080,19 @@
     },
     "memory": {
       "title": "La scatola dei ricordi",
-      "lead": "Le tue letture e i tuoi report come lettere. Tirane fuori una.",
-      "open": "Apri",
-      "back": "Rimettila a posto"
+      "lead": "Tutte le tue letture e i tuoi report, in lettere sigillate. Toccane una e uscirà dalla scatola.",
+      "open": "Apri la lettera",
+      "back": "Rimettila a posto",
+      "take": "Tira fuori una lettera",
+      "all": "Tutte",
+      "reading": "Letture",
+      "report": "Report",
+      "one": "Lettura",
+      "oneReport": "Report",
+      "newer": "Lettere più recenti",
+      "older": "Lettere più vecchie",
+      "browse": "Sfoglia le lettere",
+      "list": "Le tue letture"
     },
     "neon": {
       "off": "La prossima asta arriva presto",
@@ -11176,6 +11200,7 @@
         "t": "La chiusura",
         "d": "Saluti quello che è finito e fai spazio. Regala i vestiti che non ti somigliano più."
       }
-    }
+    },
+    "tap": "Tocca un gradino o gira la scala con il dito"
   }
 }

@@ -25,7 +25,7 @@ export default async function MyReports({ params }: { params: Promise<{ locale: 
   const books = rows.filter((r) => r.status === "ready").map((r) => ({ id: r.id, title: r.title || gl(g.products[r.product]?.title, locale) || r.product, when: fmt.dateTime(new Date(r.created_at), { dateStyle: "long" }) }));
   return (
     <>
-    {settings.features.reportShelf !== false && books.length > 1 && <ReportShelf books={books} labels={{ title: t("shelf.title"), hint: t("shelf.hint"), open: t("shelf.open") }} />}
+    {settings.features.reportShelf !== false && books.length > 1 && <ReportShelf books={books} labels={{ title: t("shelf.title"), hint: t("shelf.hint"), open: t("shelf.open"), back: t("shelf.back") }} />}
     <ul className="space-y-4">
       {rows.map((r) => {
         const p = g.products[r.product];

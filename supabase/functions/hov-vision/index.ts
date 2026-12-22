@@ -265,7 +265,7 @@ Deno.serve(async (req) => {
     let err = "";
     try {
       const prompt0 = house + prompt(kind, lang, kind === "face" ? String(cfg.extraFace ?? "") : String(cfg.extraGarment ?? ""), String(body.question ?? ""));
-      const r0 = await chat(model, { temperature: kind === "ask" ? 0.5 : 0.2, max_tokens: kind === "ask" ? 2500 : 1600, messages: [{ role: "user", content: [{ type: "text", text: prompt0 }, { type: "image_url", image_url: { url: img } }] }] }, Math.max(8, Math.min(60, Number(cfg.timeout) || 30)));
+      const r0 = await chat(model, { temperature: kind === "ask" ? 0.5 : 0.2, max_tokens: kind === "ask" ? 2500 : 1600, messages: [{ role: "user", content: [{ type: "text", text: prompt0 }, { type: "image_url", image_url: { url: img } }] }] }, Math.max(8, Math.min(60, Number(cfg.timeout) || 30)), "nano", { src: "hov-vision", kind: String(kind), uid: me.user });
       const { text, tin, tout } = r0;
       const subs = await subsOf();
       const cc = await costOf(model, tin, tout, r0.cost, subs).catch(() => null);

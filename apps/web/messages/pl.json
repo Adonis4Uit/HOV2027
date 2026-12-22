@@ -1378,7 +1378,20 @@
       "8": "Rok mocy: inwestuj w jakość i swój wizerunek.",
       "9": "Rok zamknięć: selekcjonuj, oddawaj, zrób miejsce na nowe."
     },
-    "footer": "Ten odczyt to narzędzie samopoznania i stylu, nie przepowiednia ani porada specjalistyczna. Z miłością, House of Venus."
+    "footer": "Ten odczyt to narzędzie samopoznania i stylu, nie przepowiednia ani porada specjalistyczna. Z miłością, House of Venus.",
+    "pdf": {
+      "born": "Data urodzenia",
+      "place": "Miejsce",
+      "kicker": "Odczyt nr {n}",
+      "toc": "Spis treści",
+      "choose": "Jaki PDF chcesz?",
+      "richT": "Z obrazami",
+      "richD": "Okładka, karty i portrety obok tekstu, jak na stronie.",
+      "simpleT": "Sam tekst",
+      "simpleD": "Lekki i czytelny, dobry do druku.",
+      "busy": "Przygotowuję…",
+      "fail": "Nie udało się przygotować PDF. Spróbuj jeszcze raz."
+    }
   },
   "Matrix": {
     "metaTitle": "Matryca przeznaczenia",
@@ -7518,8 +7531,9 @@
     "toc": "W tym raporcie",
     "shelf": {
       "title": "Biblioteka twoich raportów",
-      "hint": "Dotknij grzbietu, aby wyjąć książkę.",
-      "open": "Otwórz"
+      "hint": "Dotknij grzbietu: książka wyjdzie na pierwszy plan.",
+      "open": "Otwórz",
+      "back": "Odłóż"
     }
   },
   "Energy": {
@@ -10066,9 +10080,19 @@
     },
     "memory": {
       "title": "Pudełko wspomnień",
-      "lead": "Twoje czytania i raporty jako listy. Wyjmij jeden.",
-      "open": "Otwórz",
-      "back": "Odłóż"
+      "lead": "Wszystkie Twoje odczyty i raporty, w zapieczętowanych listach. Dotknij jednego, a wysunie się z pudełka.",
+      "open": "Otwórz list",
+      "back": "Odłóż",
+      "take": "Wyjmij list",
+      "all": "Wszystkie",
+      "reading": "Odczyty",
+      "report": "Raporty",
+      "one": "Odczyt",
+      "oneReport": "Raport",
+      "newer": "Nowsze listy",
+      "older": "Starsze listy",
+      "browse": "Przeglądaj listy",
+      "list": "Twoje odczyty"
     },
     "neon": {
       "off": "Następna aukcja wkrótce",
@@ -11176,6 +11200,7 @@
         "t": "Zamknięcie",
         "d": "Żegnasz to, co skończone, i robisz miejsce. Oddaj ubrania, które już nie są twoje."
       }
-    }
+    },
+    "tap": "Dotknij stopnia albo obróć schody palcem"
   }
 }

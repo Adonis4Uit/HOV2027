@@ -36,11 +36,11 @@ export function ReportHero({ banner, kicker, facts, cards, app = false }: { bann
       )}
       <AstralStrip />
       {facts.length > 0 && (
-        <dl className={cn("grid grid-cols-2 gap-x-5 gap-y-4 rounded-2xl border p-5 sm:grid-cols-3", app ? "border-[color:var(--app-gold)]/30" : "border-hairline bg-[#fbf8f3] dark:bg-white/[0.03]")}>
+        <dl className={cn("grid grid-cols-2 gap-x-4 gap-y-3.5 rounded-2xl border p-4 sm:grid-cols-3 sm:gap-x-5 sm:p-5", app ? "border-[color:var(--app-gold)]/30" : "border-hairline bg-[#fbf8f3] dark:bg-white/[0.03]")}>
           {facts.map((f) => (
             <div key={f.k} className="min-w-0">
-              <dt className={cn("text-[9.5px] tracking-[0.2em] uppercase", app ? "text-[color:var(--app-ink)]/55" : "text-muted")}>{f.label}</dt>
-              <dd className={cn("mt-1 flex items-center gap-1.5 truncate font-display text-lg leading-tight", app ? "text-[color:var(--app-ink)]" : "text-ink")}>{f.sign && <Icon name={ZODIAC_ICONS[f.sign]} className="h-4 w-4 shrink-0 text-[#C6A15B]" />}{f.value}</dd>
+              <dt className={cn("text-[9.5px] leading-snug tracking-[0.14em] uppercase [overflow-wrap:anywhere] sm:tracking-[0.2em]", app ? "text-[color:var(--app-ink)]/55" : "text-muted")}>{f.label}</dt>
+              <dd className={cn("mt-1 flex min-w-0 items-start gap-1.5 font-display text-[15px] leading-snug sm:text-[17px]", app ? "text-[color:var(--app-ink)]" : "text-ink")}>{f.sign && <Icon name={ZODIAC_ICONS[f.sign]} className="mt-0.5 h-4 w-4 shrink-0 text-[#C6A15B]" />}<span className="min-w-0 [overflow-wrap:anywhere]">{f.value}</span></dd>
             </div>
           ))}
         </dl>

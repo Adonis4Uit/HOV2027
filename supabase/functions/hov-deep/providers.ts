@@ -133,7 +133,29 @@ export type ChatOut = { text: string; real: string; tin: number | null; tout: nu
  * quota or refused. Throws Error(message) when nothing answered.
  */
 /** `deadline` (ms since epoch, optional): never wait past it, also across keys (the writer has a time budget). */
-export async function chat(model: string, body: Record<string, unknown>, timeoutSec = 45, fallback = "nano", deadline?: number): Promise<ChatOut> {
+export async function chat(model: string, body: Record<string, unknown>, timeoutSec = 45, fallback = "nano", deadline?: number, live?: Live): Promise<ChatOut> {
+  return await whileLive(live, model, { max: body.max_tokens, chars: live ? lettersOf(body) : 0, wait: timeoutSec }, () => chatOnce(model, body, timeoutSec, fallback, deadline));
+}
+
+/** What is running right now (Admin › AI at work): a row in `ai_live` while a model answers. Never slows down or breaks a call. */
+export type Live = { src: string; kind: string; uid?: string | null; order?: string | null };
+const UUID = /^[0-9a-f]{8}-[0-9a-f-]{27}$/i;
+async function liveRow(method: "POST" | "DELETE", query: string, row?: Record<string, unknown>): Promise<void> {
+  const url = env("SUPABASE_URL"), sk = env("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !sk) return;
+  await fetch(`${url}/rest/v1/ai_live${query}`, { method, headers: { apikey: sk, Authorization: `Bearer ${sk}`, "Content-Type": "application/json", Prefer: "return=minimal" }, body: row ? JSON.stringify(row) : undefined, signal: AbortSignal.timeout(3000) }).then((r) => r.body?.cancel(), () => {});
+}
+export async function whileLive<X>(live: Live | undefined, model: string, x: { max?: unknown; chars?: number; wait?: number }, run: () => Promise<X>): Promise<X> {
+  if (!live) return await run();
+  const id = crypto.randomUUID();
+  const begun = liveRow("POST", "", { id, src: live.src.slice(0, 40), kind: live.kind.slice(0, 80), model: model.slice(0, 160), provider: route(model).p, max_tokens: Number(x.max) || null, prompt_chars: x.chars ?? null, wait_s: x.wait ? Math.round(x.wait) : null, user_id: UUID.test(live.uid ?? "") ? live.uid : null, order_id: UUID.test(live.order ?? "") ? live.order : null });
+  try { return await run(); }
+  finally { await begun; await liveRow("DELETE", `?id=eq.${id}`); }
+}
+/** Letters of the messages (pictures are not counted). */
+const lettersOf = (body: Record<string, unknown>) => (JSON.stringify(body.messages ?? "").replace(/data:[^"]{200,}/g, "")).length;
+
+async function chatOnce(model: string, body: Record<string, unknown>, timeoutSec = 45, fallback = "nano", deadline?: number): Promise<ChatOut> {
   await loadKeys();
   const { p, model: id } = route(model, fallback);
   const P = PROV[p]!;

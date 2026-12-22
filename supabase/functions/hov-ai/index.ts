@@ -22,7 +22,7 @@
 // Every call is logged in `vision_calls` (kind = task, "image" or "ping"). The agent only READS the shop.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { loadKeys, arliaiLists, billingOf, chat, costOf, imageCost, imageModels, IMG_PROV, keyNames, keysOf, listModels, makeImages, priceBook, priceOf, PROV, ready, route, type Sub, upscale } from "./providers.ts";
+import { loadKeys, whileLive, arliaiLists, billingOf, chat, costOf, imageCost, imageModels, IMG_PROV, keyNames, keysOf, listModels, makeImages, priceBook, priceOf, PROV, ready, route, type Sub, upscale } from "./providers.ts";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const CORS = {
@@ -637,7 +637,7 @@ Deno.serve(async (req) => {
     for (const model of chain) {
       const t0 = Date.now();
       try {
-        const imgs = await makeImages(model, opts);
+        const imgs = await whileLive({ src: "hov-ai", kind: init ? "image+img" : "image", uid: me.id }, model, { chars: String(opts.prompt ?? "").length, wait: 140 }, () => makeImages(model, opts));
         const [w, h] = size.split("x").map(Number);
         const out = [];
         let real = 0, est: number | null = null, billing = "";
@@ -795,7 +795,7 @@ Deno.serve(async (req) => {
     try {
       let convo = [...msgs];
       for (let round = 0; round < 6; round++) {
-        const r = await chat(model, { messages: convo, ...opts }, cfg.timeout || 45);
+        const r = await chat(model, { messages: convo, ...opts }, cfg.timeout || 45, "nano", { src: "hov-ai", kind: task, uid: me.id });
         tin += r.tin ?? 0;
         tout += r.tout ?? 0;
         if (r.cost != null) paid = (paid ?? 0) + r.cost;
