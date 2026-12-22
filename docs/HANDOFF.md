@@ -2818,3 +2818,6 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   - **Dashboard**: `components/admin/Reminders.tsx` (Today and customer page), tab «Contents» of Today, `/api/admin/backup`; texts `lib/admin-more-text.ts`.
   - **Migrations** (applied, additive): `team_reminders` (table + RLS: admin, shop_manager, moderator), `house_requests_offer` (one more allowed kind). SQL in `supabase/sql/2026-12-22_evening.sql`.
   - NOT tried with a real login: reminders, contents, safety copy, offers, library of the reports.
+  - 19:28 ONLINE (4d439fa). All the new sections answer on the live site (checked from the hosting); the full browser check was done on an identical build in the sandbox (12 pages at 390 px, no error).
+    The CDN of Hostinger now answers 403 to the Higgsfield sandbox (too many pages opened in a row): it is only that address, the site is up. Do not go around it: test on the sandbox's own build (`up.sh`) and wait.
+  - Next block (approved with «fai tutto»): see 14i in `docs/it/LISTA-LAVORI.md`.
