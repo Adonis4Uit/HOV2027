@@ -6,7 +6,7 @@
 ## Ordine dei lavori approvato da Adonis (22/12 ore 12:15)
 1. ✅ Punti 26, 27, 28 (aspetto uguale per tutte le pagine), fatti il 22/12.
 2. Quello che non va nelle sue prove sul telefono.
-3. Pagine delle altre 56 carte dei tarocchi (oggi ci sono i 22 arcani maggiori).
+3. ✅ Pagine delle altre 56 carte dei tarocchi, fatte il 22/12 (con le illustrazioni del 1909).
 4. Pacchetto «cielo»: compatibilità vera tra due temi (sinastria), compatibilità di gruppo, linea del tempo dei transiti, ritorno lunare,
    Luna progressa, anno dell'amore nella matrice.
 5. Pacchetto 3D: 12 costellazioni, 13 giostra della settimana, 16 retrogradi spiegati, 24 quattro elementi, 25 Venere stella del mattino e

@@ -19,8 +19,8 @@ Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05�
 **Prossimi lavori, nell'ordine approvato il 22/12 alle 12:15** (dettagli in `IDEE.md`)
 8. ✅ Punti 26–28 (22/12): testata unica, margini unici, «Continua da qui», riquadro unico per le liste vuote; Admin › Sezioni › Pagine interne. Da guardare sul telefono.
 9. Quello che non va nelle prove qui sopra.
-10. 56 carte dei tarocchi (arcani minori): una pagina per carta.
-11. Pacchetto «cielo»: sinastria vera, gruppo, linea dei transiti, ritorno lunare, Luna progressa, anno dell'amore.
+10. ✅ 56 carte dei tarocchi (22/12): una pagina per carta, galleria per seme, editor in Admin › Oracolo › Arcani minori. Restano: arcani minori nelle stese e nell'HOV APP; disegni nello stile della casa (circa 84 crediti: serve il sì di Adonis).
+11. **PROSSIMO** · Pacchetto «cielo»: sinastria vera, gruppo, linea dei transiti, ritorno lunare, Luna progressa, anno dell'amore.
 12. Pacchetto 3D: 12, 13, 16, 24, 25, 44; poi 18, 20, 23, 26, 27, 29, 30, 43, 45–50.
 13. Pacchetto pannello: «Oggi», registro con «annulla», salute del sito.
 14. Pagine dell'admin a 390 px con dati veri · carta SOS e piano di 30 giorni nell'app · un report al mese nel Premium.

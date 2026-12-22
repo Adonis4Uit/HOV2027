@@ -2685,3 +2685,17 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   - NanoGPT checked: the key works (order written by google/gemma-4-31b-it on 21/12 14:20).
   - Preview: `/home/claude/prev/entry2.tsx` + `shot2.cjs` (15 pages at 390 and 1280 px, no sideways scroll). Calendar, planet, horoscope and tarot
     card pages cannot be drawn there (ephemeris package missing): look at them live.
+- 13:0x 26–28 are live (1fe838c; «Continua da qui» read on https://houseofvenus.pl/it/care).
+- 13:4x the 56 minor arcana (tsc102 exit 0): `/tarot/cups-1` … `/tarot/swords-14` (same route `tarot/[n]`, `components/tarot/MinorPage.tsx`),
+  gallery by suit on /tarot#minor (`MinorGallery.tsx`), data `lib/minor.ts` (names, decans, images), `lib/minor-texts.json` (texts in 3 languages),
+  `lib/minor-server.ts` (texts + owner's changes, site_content `tarot.<suit>-<rank>`), editor `components/admin/MinorEditor.tsx` in Admin › Oracle ›
+  Minor arcana, search index (all 78 cards), sitemap, What's new.
+  Pictures: Rider–Waite–Smith 1909 scans (Wikimedia Commons, public domain) in the server's file storage, NOT in the repo:
+  `~/hov-files/public/decks/rws/{,hd/}<suit>-<nn>.webp` → `/files/decks/rws/…`. Sources and script: `~/rwsminor` on the hosting (conv.js).
+  NOT done: minor arcana in the readings and spreads (they still use the 22), in the HOV APP, and drawn in the house style (56 pictures with
+  nano_banana_2, about 84 credits of 203: ask the owner first).
+- NEXT: «sky» pack. Found: `/api/natal` and `computeChart` give all the longitudes; `lib/my-transits.ts` does transits to Venus and Sun for 45
+  days; `saved_charts` has the saved people; `components/auth/ForWhom.tsx` and `calculator/CityField.tsx` are the pickers to reuse. Plan: page
+  /astrology/together (two charts, aspects between them, by area of life, group up to 6), Account › sky line (12 months of transits, lunar
+  return, progressed Moon), year of love in the matrix.
+
