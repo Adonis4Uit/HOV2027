@@ -60,9 +60,10 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
       drafts ? { href: "/admin/journal", icon: "journal" as IconName, n: drafts, text: t.care.drafts, more: "" } : null,
       ...(auc ?? []).slice(0, 3).map((a) => ({ href: "/admin/extras?tab=auctions", icon: "star" as IconName, n: 0, text: t.care.auction.replace("{title}", a.title as string).replace("{when}", fmt.dateTime(new Date(a.ends_at as string), { weekday: "long", hour: "2-digit", minute: "2-digit" })), more: "" })),
     ].filter((x) => x !== null);
-    const c = settings.contact;
+    // «+48 000 000 000» and «PL0000000000» are placeholders: nothing but zeros after the country code.
+    const c = settings.contact, blank = (v?: string | null) => !/[1-9]/.test(String(v ?? "").replace(/^\s*\+48/, ""));
     const once = allowed("settings") ? [
-      !c.nip && t.once.nip, !c.regon && t.once.regon, !String(c.phone ?? "").replace(/[^1-9]/g, "") && t.once.phone, !settings.payment.iban && t.once.iban, !settings.shopEnabled && t.once.shop,
+      blank(c.nip) && t.once.nip, blank(c.regon) && t.once.regon, blank(c.phone) && t.once.phone, !settings.payment.iban && t.once.iban, !settings.shopEnabled && t.once.shop,
     ].filter((x): x is string => !!x) : [];
     const sky = weekAhead(new Date(), 7);
     const row = (x: { href: string; icon: IconName; n: number; text: string; more?: string }, i: number) => (
