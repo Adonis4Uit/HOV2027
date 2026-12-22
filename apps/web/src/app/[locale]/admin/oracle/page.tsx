@@ -1,3 +1,5 @@
+import { minorSlug, RANKS, SUITS } from "@/lib/minor";
+import { minorBase } from "@/lib/minor-server";
 import { getSettings } from "@/lib/settings";
 import { setRequestLocale } from "next-intl/server";
 import { NoAccess } from "@/components/admin/NoAccess";
@@ -18,10 +20,11 @@ export default async function AdminOracle({ params }: { params: Promise<{ locale
     supabase.from("tarot_decks").select("*").order("sort").order("slug"),
   ]);
   const patches = Object.fromEntries((data ?? []).map((r) => [r.key, r.value as Record<string, unknown>]));
+  const minor = Object.fromEntries(SUITS.flatMap((s) => RANKS.map((r) => [minorSlug(s, r), { pl: minorBase(s, r, "pl"), en: minorBase(s, r, "en"), it: minorBase(s, r, "it") }])));
   return (
     <>
       <PageHead title={d.oracle.title} lead={d.oracle.lead} />
-      <OracleEditor patches={patches} d={d} decks={(decks ?? []) as Deck[]} decksLimit={(await getSettings()).decksLimit} />
+      <OracleEditor patches={patches} minor={minor} d={d} decks={(decks ?? []) as Deck[]} decksLimit={(await getSettings()).decksLimit} />
     </>
   );
 }

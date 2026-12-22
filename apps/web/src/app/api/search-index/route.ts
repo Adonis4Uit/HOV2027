@@ -1,3 +1,5 @@
+import { minorFaces } from "@/lib/minor-server";
+import { getOracle } from "@/lib/oracle";
 import { NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { SIGNS } from "@hov/astro/zodiac";
@@ -41,6 +43,11 @@ export async function GET(req: Request) {
     ["reports", "/reports", P.readings, on("reports")], ["readings", "/readings", src(im.oracle.libra), on("readings")], ["scanner", "/scanner", P.scanner, on("scanner")],
   ];
   for (const [k, href, image, ok] of hub) if (ok) items.push({ type: "page", title: th(`${k}.n`), sub: th(`${k}.d`), text: th(`${k}.d`), href, image, keys: `${th(`${k}.n`)} ${k}` });
+  if (on("tarot")) {
+    const tm = await T("MinorArcana");
+    for (const a of (await getOracle()).arcana) items.push({ type: "page", title: a.name[locale], sub: tn("tarot"), text: a.style[locale], href: `/tarot/${a.n}`, image: src(a.image), keys: `${a.name[locale]} ${a.title[locale]} ${a.keywords[locale].join(" ")} tarot tarocchi` });
+    for (const c of await minorFaces(locale)) items.push({ type: "page", title: c.name, sub: tm("all"), text: c.keywords.join(" · "), href: `/tarot/${c.slug}`, image: c.image, keys: `${c.name} ${c.keywords.join(" ")} tarot tarocchi` });
+  }
   const more: [string, string, string | undefined, boolean, string?][] = [
     ["/shop", tn("shop"), P.shop, s.shopEnabled], ["/drops", tn("drops"), P.drops, s.shopEnabled && on("drops")], ["/gifts", ts("gifts"), P.gifts, on("gifts")], ["/journal", tn("journal"), P.journal, on("journal")],
     ["/social", tn("social"), P.social, on("social")], ["/salon", tn("salon"), undefined, on("community")], ["/about", ts("about"), P.warsaw, on("about")], ["/help", tn("help"), undefined, on("help")], ["/whats-new", tc("title"), undefined, s.clientNews.on, tc("lead")], ["/account/profile", ts("profile"), P.account, true],

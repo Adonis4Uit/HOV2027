@@ -9695,5 +9695,26 @@
     "lead": "Nowe narzędzia, strony i niespodzianki House of Venus, od najświeższych.",
     "open": "Zobacz",
     "empty": "Wkrótce pojawią się tu nowości."
+  },
+  "MinorArcana": {
+    "all": "56 arkanów mniejszych",
+    "kicker": "Codzienne życie w kartach",
+    "lead": "Arkana większe mówią o wielkich etapach, mniejsze o tym, co dzieje się dziś: uczucia, praca, pieniądze, rozmowy. Wybierz kolor i otwórz kartę.",
+    "suit": {
+      "cups": "Kielichy, woda: uczucia, miłość, przyjaźń, intuicja. W szafie: jedwab, perły, kolory morza.",
+      "wands": "Buławy, ogień: energia, pomysły, odwaga, podróże. W szafie: czerwień, skóra, mocne formy.",
+      "pentacles": "Denary, ziemia: praca, pieniądze, ciało, dom. W szafie: wełna, zamsz, zielenie i brązy.",
+      "swords": "Miecze, powietrze: myśli, słowa, decyzje, prawda. W szafie: czyste linie, szarość, biel."
+    },
+    "style": "W szafie",
+    "shadow": "Pułapka",
+    "sky": "Jej miejsce na niebie",
+    "skyDays": "Karta rządzi dziesięcioma dniami roku: mniej więcej od {from} do {to}. Jeśli to Twoje urodziny, to jest Twoja karta.",
+    "skyAce": "As jest ziarnem całego żywiołu ({element}): należy do trzech znaków naraz.",
+    "skyCourt": "Karta dworu to osoba: ktoś bliski albo Ty w tej chwili. Jej żywioł: {element}.",
+    "venusOf": "Wenus: {sign}",
+    "pieces": "Rzeczy dla znaków tej karty",
+    "credit": "Ilustracje: talia Rider–Waite–Smith, 1909, rysunki Pameli Colman Smith (domena publiczna).",
+    "short": "Arkana mniejsze"
   }
 }

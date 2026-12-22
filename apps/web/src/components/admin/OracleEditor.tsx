@@ -1,6 +1,7 @@
 "use client";
+import { MinorEditor, type MinorBase } from "./MinorEditor";
 import Image from "next/image";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { Link, useRouter } from "@/i18n/navigation";
 import { saveContent } from "@/lib/actions/admin";
@@ -21,16 +22,21 @@ type T = Record<Lang, string>;
 type Patch = Record<string, unknown>;
 
 /** Venus Tarot and numbers: images, names and meanings in three languages, over the built-in texts. */
-export function OracleEditor({ patches, d, decks, decksLimit = 3 }: { patches: Record<string, Patch>; d: AdminDict; decks: Deck[]; decksLimit?: number }) {
+export function OracleEditor({ patches, d, decks, decksLimit = 3, minor }: { /** Built-in texts of the 56 minor arcana. */ minor: MinorBase; patches: Record<string, Patch>; d: AdminDict; decks: Deck[]; decksLimit?: number }) {
   const t = d.oracle;
-  const [tab, setTab] = useState<"decks" | "tarot" | "numbers" | "energies" | "matrix">("decks");
+  const [tab, setTab] = useState<"decks" | "tarot" | "minor" | "numbers" | "energies" | "matrix">("decks");
+  // ?tab=<name> (admin search): open that tab.
+  useEffect(() => {
+    const k = new URLSearchParams(window.location.search).get("tab");
+    if (k === "decks" || k === "tarot" || k === "minor" || k === "numbers" || k === "energies" || k === "matrix") setTab(k);
+  }, []);
   const [card, setCard] = useState(1);
   const [num, setNum] = useState(6);
   const [en, setEn] = useState(1);
   return (
     <div className="space-y-4">
       <div className="hov-scroll-x flex gap-1 rounded-full bg-black/5 p-1 text-sm sm:w-fit dark:bg-white/10">
-        {(["decks", "tarot", "numbers", "energies", "matrix"] as const).map((k) => (
+        {(["decks", "tarot", "minor", "numbers", "energies", "matrix"] as const).map((k) => (
           <button key={k} type="button" onClick={() => setTab(k)} className={cn("flex-1 shrink-0 rounded-full px-3 py-1.5 whitespace-nowrap transition sm:flex-none sm:px-4", tab === k ? "bg-white shadow-sm dark:bg-[#2A272E]" : "text-black/55 dark:text-white/55")}>{t[k]}</button>
         ))}
       </div>
@@ -55,6 +61,8 @@ export function OracleEditor({ patches, d, decks, decksLimit = 3 }: { patches: R
           <TarotForm key={card} n={card} patch={patches[`tarot.${card}`] ?? {}} d={d} />
         </>
       )}
+
+      {tab === "minor" && <MinorEditor patches={patches} base={minor} d={d} />}
 
       {tab === "numbers" && (
         <>

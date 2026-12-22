@@ -1,0 +1,1802 @@
+{
+"cups": [
+{
+"pl": {
+"k": [
+"uczucie",
+"początek",
+"otwartość"
+],
+"m": "Nowe uczucie, które przelewa się przez brzeg: miłość, przyjaźń albo powrót do siebie. Serce jest gotowe przyjmować.",
+"s": "Jedna miękka rzecz blisko skóry: jedwab w kolorze wody, perła, zapach. Zacznij od tego, co czujesz.",
+"x": "Czekać, aż ktoś inny napełni kielich."
+},
+"en": {
+"k": [
+"feeling",
+"beginning",
+"openness"
+],
+"m": "A new feeling that spills over the rim: love, friendship or a return to yourself. The heart is ready to receive.",
+"s": "One soft thing close to the skin: water-coloured silk, a pearl, a scent. Start from what you feel.",
+"x": "Waiting for someone else to fill the cup."
+},
+"it": {
+"k": [
+"sentimento",
+"inizio",
+"apertura"
+],
+"m": "Un sentimento nuovo che trabocca: amore, amicizia o un ritorno a sé. Il cuore è pronto a ricevere.",
+"s": "Una cosa morbida a contatto con la pelle: seta color acqua, una perla, un profumo. Parti da quello che senti.",
+"x": "Aspettare che sia un altro a riempire la coppa."
+}
+},
+{
+"pl": {
+"k": [
+"spotkanie",
+"wzajemność",
+"zgoda"
+],
+"m": "Dwie osoby patrzą na siebie na równi. To karta par, umów z serca i pogodzenia.",
+"s": "Dwa kolory, które się dopełniają, albo dwie rzeczy od dwóch różnych osób. Styl w dialogu.",
+"x": "Ubierać się tylko po to, żeby pasować do kogoś."
+},
+"en": {
+"k": [
+"meeting",
+"mutuality",
+"agreement"
+],
+"m": "Two people look at each other as equals. The card of couples, heartfelt agreements and making peace.",
+"s": "Two colours that complete each other, or two pieces from two different people. Style as a conversation.",
+"x": "Dressing only to match someone else."
+},
+"it": {
+"k": [
+"incontro",
+"reciprocità",
+"accordo"
+],
+"m": "Due persone si guardano alla pari. È la carta delle coppie, degli accordi di cuore e della pace fatta.",
+"s": "Due colori che si completano, o due capi arrivati da due persone diverse. Lo stile come dialogo.",
+"x": "Vestirsi solo per andare bene a qualcun altro."
+}
+},
+{
+"pl": {
+"k": [
+"przyjaźń",
+"radość",
+"święto"
+],
+"m": "Śmiech przy wspólnym stole: przyjaciółki, sukces dzielony z innymi, powód do toastu.",
+"s": "Coś, co się rusza, gdy tańczysz: falbana, cekiny, kolczyki. Pożyczcie sobie rzeczy.",
+"x": "Zgubić się w hałasie i zapomnieć, czego chcesz."
+},
+"en": {
+"k": [
+"friendship",
+"joy",
+"celebration"
+],
+"m": "Laughter around a shared table: friends, a success enjoyed together, a reason to raise a glass.",
+"s": "Something that moves when you dance: a ruffle, sequins, earrings. Swap clothes with each other.",
+"x": "Getting lost in the noise and forgetting what you want."
+},
+"it": {
+"k": [
+"amicizia",
+"gioia",
+"festa"
+],
+"m": "Risate intorno a un tavolo: amiche, un successo condiviso, un motivo per brindare.",
+"s": "Qualcosa che si muove mentre balli: una balza, paillettes, orecchini. Scambiatevi i vestiti.",
+"x": "Perdersi nel rumore e dimenticare cosa vuoi tu."
+}
+},
+{
+"pl": {
+"k": [
+"znużenie",
+"pauza",
+"wybór"
+],
+"m": "Ktoś podaje Ci kielich, a Ty go nie widzisz. Nic Cię nie cieszy, bo patrzysz na to, czego brakuje.",
+"s": "Otwórz szafę, jakbyś widziała ją pierwszy raz. Ta zapomniana rzecz jest odpowiedzią.",
+"x": "Mówić „nie mam co na siebie włożyć” przed pełną szafą."
+},
+"en": {
+"k": [
+"boredom",
+"pause",
+"choice"
+],
+"m": "Someone offers you a cup and you don't see it. Nothing pleases you, because you look at what is missing.",
+"s": "Open your wardrobe as if for the first time. The forgotten piece is the answer.",
+"x": "Saying “I have nothing to wear” in front of a full wardrobe."
+},
+"it": {
+"k": [
+"noia",
+"pausa",
+"scelta"
+],
+"m": "Qualcuno ti offre una coppa e tu non la vedi. Niente ti piace, perché guardi quello che manca.",
+"s": "Apri l'armadio come se fosse la prima volta. La risposta è quel capo dimenticato.",
+"x": "Dire «non ho niente da mettermi» davanti a un armadio pieno."
+}
+},
+{
+"pl": {
+"k": [
+"strata",
+"żal",
+"nadzieja"
+],
+"m": "Trzy kielichy się rozlały, dwa stoją za Tobą. Smutek jest prawdziwy, ale nie jest wszystkim.",
+"s": "Ciemny płaszcz, który otula, i jeden ciepły kolor pod spodem. Napraw rzecz, zamiast ją wyrzucać.",
+"x": "Trzymać ubranie po kimś tylko po to, żeby bolało."
+},
+"en": {
+"k": [
+"loss",
+"regret",
+"what remains"
+],
+"m": "Three cups have spilled, two stand behind you. The sadness is real, but it isn't everything.",
+"s": "A dark coat that wraps you, and one warm colour underneath. Mend a piece instead of throwing it away.",
+"x": "Keeping someone's clothes only so that it hurts."
+},
+"it": {
+"k": [
+"perdita",
+"rimpianto",
+"ciò che resta"
+],
+"m": "Tre coppe si sono rovesciate, due sono in piedi dietro di te. La tristezza è vera, ma non è tutto.",
+"s": "Un cappotto scuro che avvolge e, sotto, un colore caldo. Ripara un capo invece di buttarlo.",
+"x": "Tenere i vestiti di qualcuno solo per farsi male."
+}
+},
+{
+"pl": {
+"k": [
+"wspomnienia",
+"czułość",
+"dzieciństwo"
+],
+"m": "Zapach domu, dawny list, ktoś z przeszłości. Czułość, która wraca bez zapowiedzi.",
+"s": "Rzecz z historią: sweter babci, sukienka z drugiej ręki, haft. To karta rzeczy, które już kochano.",
+"x": "Żyć tylko tym, co było."
+},
+"en": {
+"k": [
+"memories",
+"tenderness",
+"childhood"
+],
+"m": "The smell of home, an old letter, someone from the past. A tenderness that comes back unannounced.",
+"s": "A piece with a story: grandmother's jumper, a second-hand dress, embroidery. The card of clothes already loved.",
+"x": "Living only in what used to be."
+},
+"it": {
+"k": [
+"ricordi",
+"tenerezza",
+"infanzia"
+],
+"m": "Il profumo di casa, una vecchia lettera, qualcuno del passato. Una tenerezza che torna senza avvisare.",
+"s": "Un capo con una storia: il maglione della nonna, un vestito di seconda mano, un ricamo. È la carta dei vestiti già amati.",
+"x": "Vivere solo di quello che è stato."
+}
+},
+{
+"pl": {
+"k": [
+"marzenia",
+"złudzenia",
+"za dużo opcji"
+],
+"m": "Siedem kielichów pełnych obietnic, nie wszystkie prawdziwe. Pora wybrać jeden sen i go sprawdzić.",
+"s": "Przymierz trzy rzeczy, zostaw jedną. Fantazja tak, ale w jednym miejscu na raz.",
+"x": "Kupować dla życia, którego nie prowadzisz."
+},
+"en": {
+"k": [
+"dreams",
+"illusions",
+"too many options"
+],
+"m": "Seven cups full of promises, not all of them true. Time to choose one dream and test it.",
+"s": "Try three pieces, keep one. Fantasy, yes, but in one place at a time.",
+"x": "Buying for a life you don't lead."
+},
+"it": {
+"k": [
+"sogni",
+"illusioni",
+"troppe scelte"
+],
+"m": "Sette coppe piene di promesse, non tutte vere. È ora di scegliere un sogno e metterlo alla prova.",
+"s": "Prova tre capi, tienine uno. Fantasia sì, ma in un punto solo alla volta.",
+"x": "Comprare per una vita che non fai."
+}
+},
+{
+"pl": {
+"k": [
+"odejście",
+"poszukiwanie",
+"odwaga"
+],
+"m": "Ktoś zostawia ułożone kielichy i idzie w góry. Odchodzisz od czegoś dobrego, bo chcesz prawdziwego.",
+"s": "Wygodne buty, płaszcz, lekka torba. Oddaj dalej to, co już nie jest Twoje.",
+"x": "Uciekać i nazywać to podróżą."
+},
+"en": {
+"k": [
+"leaving",
+"searching",
+"courage"
+],
+"m": "Someone leaves the stacked cups and walks into the hills. You leave something good because you want something true.",
+"s": "Comfortable shoes, a coat, a light bag. Pass on what is no longer yours.",
+"x": "Running away and calling it a journey."
+},
+"it": {
+"k": [
+"partenza",
+"ricerca",
+"coraggio"
+],
+"m": "Qualcuno lascia le coppe in ordine e va verso i monti. Lasci una cosa buona perché ne vuoi una vera.",
+"s": "Scarpe comode, un cappotto, una borsa leggera. Fai girare quello che non è più tuo.",
+"x": "Scappare e chiamarlo viaggio."
+}
+},
+{
+"pl": {
+"k": [
+"spełnienie",
+"przyjemność",
+"życzenie"
+],
+"m": "Karta spełnionego życzenia. Zadowolenie, które widać po sposobie siedzenia.",
+"s": "Wymarzona rzecz, założona w zwykły dzień. Aksamit, wino, złoto.",
+"x": "Pokazywać szczęście, zamiast je czuć."
+},
+"en": {
+"k": [
+"fulfilment",
+"pleasure",
+"wish"
+],
+"m": "The card of the wish come true. A contentment you can see from the way someone sits.",
+"s": "The piece you dreamed of, worn on an ordinary day. Velvet, wine, gold.",
+"x": "Showing happiness instead of feeling it."
+},
+"it": {
+"k": [
+"appagamento",
+"piacere",
+"desiderio"
+],
+"m": "La carta del desiderio esaudito. Una contentezza che si vede da come ci si siede.",
+"s": "Il capo che sognavi, messo in un giorno qualunque. Velluto, vino, oro.",
+"x": "Mostrare la felicità invece di sentirla."
+}
+},
+{
+"pl": {
+"k": [
+"dom",
+"harmonia",
+"bliskość"
+],
+"m": "Tęcza nad domem: ludzie, przy których możesz być sobą. Szczęście wspólne, nie idealne.",
+"s": "Kolory, które lubią się ze sobą, miękkie dzianiny, rzeczy, które przechodzą z rąk do rąk w rodzinie.",
+"x": "Udawać idealny obrazek."
+},
+"en": {
+"k": [
+"home",
+"harmony",
+"closeness"
+],
+"m": "A rainbow over the house: the people with whom you can be yourself. Shared happiness, not perfect happiness.",
+"s": "Colours that get along, soft knits, pieces handed down in the family.",
+"x": "Posing for a perfect picture."
+},
+"it": {
+"k": [
+"casa",
+"armonia",
+"vicinanza"
+],
+"m": "Un arcobaleno sulla casa: le persone con cui puoi essere te. Felicità condivisa, non perfetta.",
+"s": "Colori che vanno d'accordo, maglie morbide, capi che passano di mano in famiglia.",
+"x": "Mettersi in posa per una foto perfetta."
+}
+},
+{
+"pl": {
+"k": [
+"wrażliwość",
+"wiadomość",
+"zachwyt"
+],
+"m": "Ryba wychyla się z kielicha i coś mówi. Miła wiadomość, pomysł, nieśmiałe wyznanie.",
+"s": "Coś zabawnego i czułego: wzorzysta chusta, kwiat, kolor, którego nigdy nie nosisz.",
+"x": "Obrażać się, zamiast powiedzieć."
+},
+"en": {
+"k": [
+"sensitivity",
+"message",
+"wonder"
+],
+"m": "A fish leans out of the cup and speaks. Kind news, an idea, a shy confession.",
+"s": "Something playful and tender: a printed scarf, a flower, a colour you never wear.",
+"x": "Sulking instead of saying it."
+},
+"it": {
+"k": [
+"sensibilità",
+"messaggio",
+"stupore"
+],
+"m": "Un pesce si affaccia dalla coppa e parla. Una bella notizia, un'idea, una confessione timida.",
+"s": "Qualcosa di giocoso e tenero: un foulard fantasia, un fiore, un colore che non metti mai.",
+"x": "Tenere il broncio invece di dirlo."
+}
+},
+{
+"pl": {
+"k": [
+"romantyzm",
+"propozycja",
+"gest"
+],
+"m": "Rycerz jedzie powoli i niesie kielich, nie miecz. Zaproszenie, oświadczyny, piękny gest.",
+"s": "Biała koszula, poeta, płynąca linia. Coś, co wygląda jak list miłosny.",
+"x": "Zakochać się w pozie."
+},
+"en": {
+"k": [
+"romance",
+"proposal",
+"gesture"
+],
+"m": "The knight rides slowly and carries a cup, not a sword. An invitation, a proposal, a lovely gesture.",
+"s": "A white shirt, a poet, a flowing line. Something that looks like a love letter.",
+"x": "Falling in love with the pose."
+},
+"it": {
+"k": [
+"romanticismo",
+"proposta",
+"gesto"
+],
+"m": "Il cavaliere va piano e porta una coppa, non una spada. Un invito, una dichiarazione, un bel gesto.",
+"s": "Camicia bianca, aria da poeta, una linea che scorre. Qualcosa che sembri una lettera d'amore.",
+"x": "Innamorarsi della posa."
+}
+},
+{
+"pl": {
+"k": [
+"empatia",
+"intuicja",
+"opieka"
+],
+"m": "Królowa patrzy w kielich i słyszy to, czego nikt nie mówi. Czuła, ale z granicami.",
+"s": "Warstwy szyfonu, perłowe odcienie, długi naszyjnik. Rzeczy, które uspokajają.",
+"x": "Nosić emocje wszystkich oprócz swoich."
+},
+"en": {
+"k": [
+"empathy",
+"intuition",
+"care"
+],
+"m": "The queen looks into the cup and hears what nobody says. Tender, with boundaries.",
+"s": "Layers of chiffon, pearly shades, a long necklace. Pieces that calm you.",
+"x": "Wearing everyone's emotions except your own."
+},
+"it": {
+"k": [
+"empatia",
+"intuizione",
+"cura"
+],
+"m": "La regina guarda nella coppa e sente quello che nessuno dice. Tenera, ma con dei confini.",
+"s": "Strati di chiffon, toni perlati, una collana lunga. Capi che calmano.",
+"x": "Indossare le emozioni di tutti tranne le tue."
+}
+},
+{
+"pl": {
+"k": [
+"spokój",
+"dojrzałość",
+"hojność"
+],
+"m": "Król siedzi na tronie pośrodku morza i nie tonie. Uczucia są głębokie, a ręka spokojna.",
+"s": "Granat, dobry kaszmir, pierścień z historią. Elegancja, która nie podnosi głosu.",
+"x": "Mówić „wszystko w porządku”, gdy nie jest."
+},
+"en": {
+"k": [
+"calm",
+"maturity",
+"generosity"
+],
+"m": "The king sits on a throne in the middle of the sea and doesn't sink. Deep feelings, a steady hand.",
+"s": "Navy, good cashmere, a ring with a story. Elegance that doesn't raise its voice.",
+"x": "Saying “I'm fine” when you aren't."
+},
+"it": {
+"k": [
+"calma",
+"maturità",
+"generosità"
+],
+"m": "Il re siede su un trono in mezzo al mare e non affonda. Sentimenti profondi, mano ferma.",
+"s": "Blu notte, un buon cashmere, un anello con una storia. Eleganza che non alza la voce.",
+"x": "Dire «va tutto bene» quando non è vero."
+}
+}
+],
+"wands": [
+{
+"pl": {
+"k": [
+"iskra",
+"zapał",
+"pomysł"
+],
+"m": "Ręka z chmury podaje kwitnący kij: pomysł, który chce wyjść z głowy. Zacznij dziś, choćby od małego kroku.",
+"s": "Jedna rzecz w kolorze ognia. Szminka, pasek, buty: iskra, nie pożar.",
+"x": "Zapalać się i gasnąć tego samego dnia."
+},
+"en": {
+"k": [
+"spark",
+"drive",
+"idea"
+],
+"m": "A hand from a cloud offers a flowering staff: an idea that wants out of your head. Start today, even with a small step.",
+"s": "One piece the colour of fire. Lipstick, belt, shoes: a spark, not a blaze.",
+"x": "Catching fire and going out on the same day."
+},
+"it": {
+"k": [
+"scintilla",
+"slancio",
+"idea"
+],
+"m": "Una mano dalla nuvola porge un bastone fiorito: un'idea che vuole uscire dalla testa. Comincia oggi, anche con un passo piccolo.",
+"s": "Un solo capo color fuoco. Rossetto, cintura, scarpe: una scintilla, non un incendio.",
+"x": "Accendersi e spegnersi lo stesso giorno."
+}
+},
+{
+"pl": {
+"k": [
+"plan",
+"ambicja",
+"horyzont"
+],
+"m": "Świat mieści się w dłoni, a Ty patrzysz z murów w dal. Trzeba wybrać: zostać czy ruszyć.",
+"s": "Mocne ramiona i dobry płaszcz. Ubierz się jak osoba, która ma plan.",
+"x": "Planować wiecznie i nigdy nie wyjść z domu."
+},
+"en": {
+"k": [
+"plan",
+"ambition",
+"horizon"
+],
+"m": "The world fits in your hand while you look out from the walls. You have to choose: stay or set off.",
+"s": "Strong shoulders and a good coat. Dress like someone with a plan.",
+"x": "Planning forever and never leaving the house."
+},
+"it": {
+"k": [
+"piano",
+"ambizione",
+"orizzonte"
+],
+"m": "Il mondo sta in una mano e tu guardi lontano dalle mura. Bisogna scegliere: restare o partire.",
+"s": "Spalle decise e un buon cappotto. Vestiti come chi ha un piano.",
+"x": "Progettare sempre e non uscire mai di casa."
+}
+},
+{
+"pl": {
+"k": [
+"ekspansja",
+"oczekiwanie",
+"wizja"
+],
+"m": "Statki są już na morzu. Swoje już zrobione, teraz przychodzą pierwsze odpowiedzi.",
+"s": "Długa linia, szal na wietrze, kolory ochry. Rzecz z dalekiego kraju, która znalazła Ciebie.",
+"x": "Patrzeć na horyzont i nie widzieć tego, co blisko."
+},
+"en": {
+"k": [
+"expansion",
+"waiting",
+"vision"
+],
+"m": "The ships are already at sea. You did your part; now the first answers arrive.",
+"s": "A long line, a scarf in the wind, ochre tones. A piece from a far country that found you.",
+"x": "Watching the horizon and missing what is near."
+},
+"it": {
+"k": [
+"espansione",
+"attesa",
+"visione"
+],
+"m": "Le navi sono già in mare. Hai fatto la tua parte, ora arrivano le prime risposte.",
+"s": "Una linea lunga, una sciarpa al vento, toni ocra. Un capo da un paese lontano che ha trovato te.",
+"x": "Fissare l'orizzonte e non vedere ciò che è vicino."
+}
+},
+{
+"pl": {
+"k": [
+"święto",
+"dom",
+"stabilna radość"
+],
+"m": "Girlanda między czterema kijami: wesele, przeprowadzka, koniec pracy, który trzeba uczcić.",
+"s": "Kwiaty we włosach, tkanina na święta, kolor zaproszenia. Ubierz się, żeby kogoś przywitać.",
+"x": "Świętować dla zdjęć."
+},
+"en": {
+"k": [
+"celebration",
+"home",
+"steady joy"
+],
+"m": "A garland between four staffs: a wedding, a move, a finished job worth toasting.",
+"s": "Flowers in your hair, a festive fabric, the colour of an invitation. Dress to welcome someone.",
+"x": "Celebrating for the pictures."
+},
+"it": {
+"k": [
+"festa",
+"casa",
+"gioia stabile"
+],
+"m": "Una ghirlanda fra quattro bastoni: un matrimonio, un trasloco, un lavoro finito da festeggiare.",
+"s": "Fiori tra i capelli, un tessuto della festa, il colore di un invito. Vestiti per accogliere qualcuno.",
+"x": "Festeggiare per le foto."
+}
+},
+{
+"pl": {
+"k": [
+"rywalizacja",
+"chaos",
+"energia"
+],
+"m": "Pięć osób macha kijami i nikt nikogo nie słucha. Czasem to zabawa, czasem kłótnia o nic.",
+"s": "Zderz wzory: krata z kwiatem, sport z koronką. Bałagan, ale celowy.",
+"x": "Ubierać się przeciwko komuś."
+},
+"en": {
+"k": [
+"rivalry",
+"chaos",
+"energy"
+],
+"m": "Five people wave their staffs and nobody listens. Sometimes it's play, sometimes a fight about nothing.",
+"s": "Clash your prints: check with floral, sport with lace. A mess, but on purpose.",
+"x": "Dressing against someone."
+},
+"it": {
+"k": [
+"rivalità",
+"caos",
+"energia"
+],
+"m": "Cinque persone agitano i bastoni e nessuno ascolta. A volte è un gioco, a volte una lite per niente.",
+"s": "Fai scontrare le fantasie: quadri e fiori, sport e pizzo. Disordine, ma voluto.",
+"x": "Vestirsi contro qualcuno."
+}
+},
+{
+"pl": {
+"k": [
+"zwycięstwo",
+"uznanie",
+"powrót"
+],
+"m": "Jeździec wraca w wieńcu, a tłum go wita. Ktoś zauważył Twoją pracę.",
+"s": "Czas na mocne wejście: czerwień, złoty guzik, wysoko podniesiona głowa.",
+"x": "Potrzebować oklasków, żeby się sobie podobać."
+},
+"en": {
+"k": [
+"victory",
+"recognition",
+"return"
+],
+"m": "A rider comes home crowned and the crowd cheers. Someone has noticed your work.",
+"s": "Time to make an entrance: red, a gold button, head held high.",
+"x": "Needing applause to like yourself."
+},
+"it": {
+"k": [
+"vittoria",
+"riconoscimento",
+"ritorno"
+],
+"m": "Un cavaliere torna con la corona e la folla lo saluta. Qualcuno si è accorto del tuo lavoro.",
+"s": "È il momento di un'entrata: rosso, un bottone d'oro, la testa alta.",
+"x": "Aver bisogno degli applausi per piacersi."
+}
+},
+{
+"pl": {
+"k": [
+"obrona",
+"odwaga",
+"własne zdanie"
+],
+"m": "Jedna osoba na wzgórzu, sześć kijów od dołu. Masz przewagę, ale musisz jej bronić.",
+"s": "Noś to, co lubisz, nawet gdy nikt nie rozumie. Skóra, ciężkie buty, charakter.",
+"x": "Walczyć z każdym, kto pyta."
+},
+"en": {
+"k": [
+"defence",
+"courage",
+"own opinion"
+],
+"m": "One person on the hill, six staffs from below. You have the advantage, but you must defend it.",
+"s": "Wear what you like, even when no one gets it. Leather, heavy boots, character.",
+"x": "Fighting everyone who asks a question."
+},
+"it": {
+"k": [
+"difesa",
+"coraggio",
+"opinione propria"
+],
+"m": "Una persona sul colle, sei bastoni dal basso. Sei in vantaggio, ma devi difenderlo.",
+"s": "Metti quello che ti piace, anche se nessuno capisce. Pelle, scarponi, carattere.",
+"x": "Combattere chiunque faccia una domanda."
+}
+},
+{
+"pl": {
+"k": [
+"szybkość",
+"wiadomości",
+"ruch"
+],
+"m": "Osiem kijów leci po niebie. Wszystko przyspiesza: odpowiedzi, podróże, decyzje.",
+"s": "Ubrania, w których da się biec: lekkie, proste, gotowe w pięć minut.",
+"x": "Kupować w pośpiechu i żałować powoli."
+},
+"en": {
+"k": [
+"speed",
+"news",
+"movement"
+],
+"m": "Eight staffs fly across the sky. Everything speeds up: answers, trips, decisions.",
+"s": "Clothes you can run in: light, simple, ready in five minutes.",
+"x": "Buying in a hurry and regretting slowly."
+},
+"it": {
+"k": [
+"velocità",
+"notizie",
+"movimento"
+],
+"m": "Otto bastoni volano nel cielo. Tutto accelera: risposte, viaggi, decisioni.",
+"s": "Vestiti con cui puoi correre: leggeri, semplici, pronti in cinque minuti.",
+"x": "Comprare in fretta e pentirsi piano."
+}
+},
+{
+"pl": {
+"k": [
+"wytrwałość",
+"czujność",
+"ostatni wysiłek"
+],
+"m": "Osoba z bandażem na głowie wciąż stoi. Zmęczenie jest duże, ale meta już blisko.",
+"s": "Rzecz, która wiele przeszła i dalej trzyma: dżins, stara skóra, łata z dumą.",
+"x": "Nosić zbroję, gdy wojna już się skończyła."
+},
+"en": {
+"k": [
+"persistence",
+"alertness",
+"last effort"
+],
+"m": "Someone with a bandaged head is still standing. You're tired, but nearly there.",
+"s": "A piece that has been through a lot and still holds: denim, old leather, a proud patch.",
+"x": "Wearing armour when the war is over."
+},
+"it": {
+"k": [
+"resistenza",
+"attenzione",
+"ultimo sforzo"
+],
+"m": "Una persona con la testa fasciata è ancora in piedi. Hai la stanchezza addosso, ma manca poco.",
+"s": "Un capo che ne ha passate tante e tiene ancora: denim, pelle vissuta, una toppa portata con orgoglio.",
+"x": "Portare l'armatura quando la guerra è finita."
+}
+},
+{
+"pl": {
+"k": [
+"ciężar",
+"obowiązki",
+"za dużo"
+],
+"m": "Dziesięć kijów w ramionach zasłania drogę. Nie musisz nieść wszystkiego.",
+"s": "Opróżnij torbę i połowę szafy. Jedna warstwa mniej, jeden oddech więcej.",
+"x": "Chwalić się zmęczeniem."
+},
+"en": {
+"k": [
+"burden",
+"duties",
+"too much"
+],
+"m": "Ten staffs in your arms hide the road. You don't have to carry everything.",
+"s": "Empty your bag and half your wardrobe. One layer less, one breath more.",
+"x": "Being proud of being exhausted."
+},
+"it": {
+"k": [
+"peso",
+"doveri",
+"troppo"
+],
+"m": "Dieci bastoni fra le braccia coprono la strada. Non devi portare tutto.",
+"s": "Svuota la borsa e mezzo armadio. Uno strato in meno, un respiro in più.",
+"x": "Andare fieri della propria stanchezza."
+}
+},
+{
+"pl": {
+"k": [
+"ciekawość",
+"entuzjazm",
+"nowina"
+],
+"m": "Młody posłaniec ogląda swój kij, jakby był całym światem. Dobra wiadomość, nowa pasja.",
+"s": "Pierwszy raz z czymś odważnym: kapelusz, wzór w salamandry, jaskrawa podszewka.",
+"x": "Zaczynać dziesięć rzeczy i nie kończyć żadnej."
+},
+"en": {
+"k": [
+"curiosity",
+"enthusiasm",
+"news"
+],
+"m": "A young messenger studies the staff as if it were the whole world. Good news, a new passion.",
+"s": "A first time with something bold: a hat, a wild print, a bright lining.",
+"x": "Starting ten things and finishing none."
+},
+"it": {
+"k": [
+"curiosità",
+"entusiasmo",
+"novità"
+],
+"m": "Un giovane messaggero guarda il suo bastone come fosse il mondo intero. Una buona notizia, una passione nuova.",
+"s": "La prima volta con qualcosa di audace: un cappello, una fantasia forte, una fodera accesa.",
+"x": "Cominciare dieci cose e non finirne nessuna."
+}
+},
+{
+"pl": {
+"k": [
+"pasja",
+"przygoda",
+"impuls"
+],
+"m": "Koń staje dęba, rycerz rusza bez mapy. Wyjazd, flirt, nagła decyzja.",
+"s": "Kurtka, rozwiane włosy, coś w kolorze pomarańczy. Ubranie do wyjścia, nie do czekania.",
+"x": "Ruszać, zanim wiesz dokąd."
+},
+"en": {
+"k": [
+"passion",
+"adventure",
+"impulse"
+],
+"m": "The horse rears, the knight sets off without a map. A trip, a flirtation, a sudden decision.",
+"s": "A jacket, windswept hair, something orange. Clothes for going, not for waiting.",
+"x": "Leaving before you know where to."
+},
+"it": {
+"k": [
+"passione",
+"avventura",
+"impulso"
+],
+"m": "Il cavallo s'impenna, il cavaliere parte senza mappa. Un viaggio, un flirt, una decisione improvvisa.",
+"s": "Una giacca, i capelli al vento, qualcosa di arancione. Vestiti per andare, non per aspettare.",
+"x": "Partire prima di sapere dove."
+}
+},
+{
+"pl": {
+"k": [
+"pewność siebie",
+"ciepło",
+"magnetyzm"
+],
+"m": "Królowa ze słonecznikiem i czarnym kotem. Zajmuje miejsce i ogrzewa innych.",
+"s": "Złoto, słoneczny żółty, wzór w kwiaty noszony bez przeprosin.",
+"x": "Zawsze musieć świecić najjaśniej w pokoju."
+},
+"en": {
+"k": [
+"confidence",
+"warmth",
+"magnetism"
+],
+"m": "The queen with a sunflower and a black cat. She takes up space and warms the room.",
+"s": "Gold, sunny yellow, florals worn without apology.",
+"x": "Having to be the brightest in every room."
+},
+"it": {
+"k": [
+"sicurezza",
+"calore",
+"magnetismo"
+],
+"m": "La regina con il girasole e il gatto nero. Occupa il suo posto e scalda gli altri.",
+"s": "Oro, giallo sole, fiori portati senza chiedere scusa.",
+"x": "Dover brillare sempre più di tutti nella stanza."
+}
+},
+{
+"pl": {
+"k": [
+"wizja",
+"przywództwo",
+"odwaga"
+],
+"m": "Król patrzy przed siebie i inni idą za nim. Duży projekt, jasny kierunek.",
+"s": "Mocny płaszcz, bordo, jeden znak rozpoznawczy. Styl, który inni zapamiętują.",
+"x": "Rozkazywać zamiast inspirować."
+},
+"en": {
+"k": [
+"vision",
+"leadership",
+"boldness"
+],
+"m": "The king looks ahead and others follow. A big project, a clear direction.",
+"s": "A strong coat, burgundy, one signature detail. A style people remember.",
+"x": "Giving orders instead of inspiring."
+},
+"it": {
+"k": [
+"visione",
+"guida",
+"audacia"
+],
+"m": "Il re guarda avanti e gli altri lo seguono. Un progetto grande, una direzione chiara.",
+"s": "Un cappotto importante, bordeaux, un segno di riconoscimento. Uno stile che gli altri ricordano.",
+"x": "Dare ordini invece di ispirare."
+}
+}
+],
+"pentacles": [
+{
+"pl": {
+"k": [
+"okazja",
+"dostatek",
+"fundament"
+],
+"m": "Dłoń podaje złotą monetę nad ogrodem. Konkretna szansa: praca, pieniądze, zdrowie, dobry zakup.",
+"s": "Inwestuj w jedną rzecz na lata: wełna, skóra, prawdziwe guziki.",
+"x": "Liczyć tylko cenę, a nie wartość."
+},
+"en": {
+"k": [
+"opportunity",
+"plenty",
+"foundation"
+],
+"m": "A hand offers a gold coin above a garden. A concrete chance: work, money, health, a good purchase.",
+"s": "Invest in one piece for years: wool, leather, real buttons.",
+"x": "Counting the price and not the value."
+},
+"it": {
+"k": [
+"occasione",
+"abbondanza",
+"base"
+],
+"m": "Una mano porge una moneta d'oro sopra un giardino. Una possibilità concreta: lavoro, soldi, salute, un buon acquisto.",
+"s": "Investi in un capo che duri anni: lana, pelle, bottoni veri.",
+"x": "Contare il prezzo e non il valore."
+}
+},
+{
+"pl": {
+"k": [
+"równowaga",
+"elastyczność",
+"rytm"
+],
+"m": "Ktoś żongluje dwiema monetami, a w tle kołyszą się statki. Dużo spraw naraz, ale rytm jest Twój.",
+"s": "Rzeczy, które grają kilka ról: marynarka na dzień i na wieczór, szal zamiast biżuterii.",
+"x": "Udawać, że się nic nie chwieje."
+},
+"en": {
+"k": [
+"balance",
+"flexibility",
+"rhythm"
+],
+"m": "Someone juggles two coins while ships roll behind. Many things at once, but the rhythm is yours.",
+"s": "Pieces that play several roles: a jacket for day and night, a scarf instead of jewellery.",
+"x": "Pretending nothing is wobbling."
+},
+"it": {
+"k": [
+"equilibrio",
+"elasticità",
+"ritmo"
+],
+"m": "Qualcuno fa girare due monete mentre le navi ondeggiano. Tante cose insieme, ma il ritmo è tuo.",
+"s": "Capi che fanno più parti: una giacca per il giorno e per la sera, un foulard al posto dei gioielli.",
+"x": "Far finta che non traballi niente."
+}
+},
+{
+"pl": {
+"k": [
+"warsztat",
+"współpraca",
+"mistrzostwo"
+],
+"m": "Rzemieślnik pracuje w katedrze, a inni oglądają projekt. Dobra praca powstaje z kimś.",
+"s": "Zanieś rzecz do krawcowej: poprawka robi różnicę. Szukaj ręcznych szwów.",
+"x": "Nie prosić o pomoc z dumy."
+},
+"en": {
+"k": [
+"craft",
+"teamwork",
+"mastery"
+],
+"m": "A craftsman works in a cathedral while others study the plan. Good work is made with others.",
+"s": "Take a piece to the seamstress: an alteration changes everything. Look for hand stitching.",
+"x": "Not asking for help out of pride."
+},
+"it": {
+"k": [
+"mestiere",
+"collaborazione",
+"maestria"
+],
+"m": "Un artigiano lavora in una cattedrale e altri guardano il disegno. Il buon lavoro si fa insieme.",
+"s": "Porta un capo dalla sarta: una modifica cambia tutto. Cerca le cuciture a mano.",
+"x": "Non chiedere aiuto per orgoglio."
+}
+},
+{
+"pl": {
+"k": [
+"oszczędność",
+"kontrola",
+"bezpieczeństwo"
+],
+"m": "Ktoś ściska monety rękami i stopami. Bezpiecznie, ale nie da się ruszyć.",
+"s": "Załóż wreszcie to, co trzymasz „na specjalną okazję”. Dziś jest okazja.",
+"x": "Trzymać rzeczy z metką ze strachu."
+},
+"en": {
+"k": [
+"saving",
+"control",
+"security"
+],
+"m": "Someone clutches coins with hands and feet. Safe, but unable to move.",
+"s": "Finally wear what you keep “for a special occasion”. Today is the occasion.",
+"x": "Keeping things with the tag on out of fear."
+},
+"it": {
+"k": [
+"risparmio",
+"controllo",
+"sicurezza"
+],
+"m": "Qualcuno stringe le monete con mani e piedi. Al sicuro, ma senza potersi muovere.",
+"s": "Metti finalmente quello che tieni «per un'occasione speciale». L'occasione è oggi.",
+"x": "Tenere i capi con il cartellino per paura."
+}
+},
+{
+"pl": {
+"k": [
+"trudność",
+"chłód",
+"prośba o wsparcie"
+],
+"m": "Dwie osoby idą po śniegu obok oświetlonego okna. Pomoc jest bliżej, niż myślisz.",
+"s": "Ciepło przede wszystkim: gruba dzianina, czapka, czyjś szalik. Kupuj mało i dobrze.",
+"x": "Wstydzić się tego, czego nie masz."
+},
+"en": {
+"k": [
+"hardship",
+"cold",
+"asking for support"
+],
+"m": "Two people walk in the snow past a lit window. Help is closer than you think.",
+"s": "Warmth first: thick knits, a hat, somebody's scarf. Buy little and well.",
+"x": "Being ashamed of what you don't have."
+},
+"it": {
+"k": [
+"difficoltà",
+"freddo",
+"chiedere aiuto"
+],
+"m": "Due persone camminano nella neve accanto a una finestra illuminata. L'aiuto è più vicino di quanto pensi.",
+"s": "Prima il caldo: maglia grossa, un berretto, la sciarpa di qualcuno. Compra poco e bene.",
+"x": "Vergognarsi di quello che non si ha."
+}
+},
+{
+"pl": {
+"k": [
+"hojność",
+"wymiana",
+"sprawiedliwość"
+],
+"m": "Ktoś waży monety i rozdaje je z rozsądkiem. Dawać i brać w równej mierze.",
+"s": "Oddaj jedną rzecz, przyjmij jedną. Ubranie z drugiej ręki to też hojność.",
+"x": "Dawać, żeby ktoś był Ci winien."
+},
+"en": {
+"k": [
+"generosity",
+"exchange",
+"fairness"
+],
+"m": "Someone weighs coins and shares them out with care. Giving and receiving in equal measure.",
+"s": "Give away one piece, accept another. Second-hand clothes are a kind of generosity too.",
+"x": "Giving so that someone owes you."
+},
+"it": {
+"k": [
+"generosità",
+"scambio",
+"equità"
+],
+"m": "Qualcuno pesa le monete e le divide con criterio. Dare e ricevere nella stessa misura.",
+"s": "Regala un capo, accettane un altro. Anche la seconda mano è una forma di generosità.",
+"x": "Dare per avere qualcuno in debito."
+}
+},
+{
+"pl": {
+"k": [
+"cierpliwość",
+"ocena",
+"wzrost"
+],
+"m": "Ogrodnik opiera się o motykę i patrzy na krzew. Rośnie, tylko powoli.",
+"s": "Nie kupuj nic przez tydzień i zobacz, co nosisz naprawdę. Szafa też dojrzewa.",
+"x": "Wyrywać roślinę, żeby sprawdzić korzenie."
+},
+"en": {
+"k": [
+"patience",
+"review",
+"growth"
+],
+"m": "A gardener leans on the hoe and looks at the bush. It is growing, just slowly.",
+"s": "Buy nothing for a week and see what you really wear. A wardrobe ripens too.",
+"x": "Pulling up the plant to check its roots."
+},
+"it": {
+"k": [
+"pazienza",
+"bilancio",
+"crescita"
+],
+"m": "Un giardiniere si appoggia alla zappa e guarda la pianta. Cresce, solo piano.",
+"s": "Non comprare niente per una settimana e guarda cosa metti davvero. Anche l'armadio matura.",
+"x": "Strappare la pianta per controllare le radici."
+}
+},
+{
+"pl": {
+"k": [
+"nauka",
+"precyzja",
+"codzienna praca"
+],
+"m": "Uczeń kuje monetę za monetą, każda trochę lepsza. Mistrzostwo to powtórzenie.",
+"s": "Naucz się jednej rzeczy: przyszyć guzik, wyprasować kołnierz, zadbać o wełnę.",
+"x": "Szlifować bez końca i niczego nie pokazać."
+},
+"en": {
+"k": [
+"learning",
+"precision",
+"daily work"
+],
+"m": "An apprentice strikes coin after coin, each a little better. Mastery is repetition.",
+"s": "Learn one thing: sew a button, press a collar, look after wool.",
+"x": "Polishing forever and never showing anything."
+},
+"it": {
+"k": [
+"apprendistato",
+"precisione",
+"lavoro quotidiano"
+],
+"m": "Un apprendista batte una moneta dopo l'altra, ognuna un po' migliore. La maestria è ripetizione.",
+"s": "Impara una cosa: attaccare un bottone, stirare un colletto, curare la lana.",
+"x": "Limare all'infinito e non mostrare mai niente."
+}
+},
+{
+"pl": {
+"k": [
+"niezależność",
+"elegancja",
+"przyjemność"
+],
+"m": "Kobieta w ogrodzie, w sukni w kwiaty, z sokołem na dłoni. Wszystko, co ma, zbudowała sama.",
+"s": "Karta ulubiona przez Wenus: haftowana suknia, rękawiczki, luksus tylko dla siebie.",
+"x": "Zamykać ogród na klucz."
+},
+"en": {
+"k": [
+"independence",
+"elegance",
+"pleasure"
+],
+"m": "A woman in her garden, in a flowered gown, a falcon on her hand. She built all of it herself.",
+"s": "A card dear to Venus: an embroidered gown, gloves, a luxury just for you.",
+"x": "Locking the garden gate."
+},
+"it": {
+"k": [
+"indipendenza",
+"eleganza",
+"piacere"
+],
+"m": "Una donna nel suo giardino, con l'abito a fiori e un falco sulla mano. Tutto quello che ha se l'è costruito.",
+"s": "Una carta cara a Venere: un abito ricamato, i guanti, un lusso solo per te.",
+"x": "Chiudere il giardino a chiave."
+}
+},
+{
+"pl": {
+"k": [
+"dziedzictwo",
+"rodzina",
+"trwałość"
+],
+"m": "Trzy pokolenia pod jednym łukiem. To, co budujesz, zostanie po Tobie.",
+"s": "Rzeczy do przekazania dalej: dobry płaszcz, zegarek, sukienka, która miała już trzy życia.",
+"x": "Mylić majątek z miłością."
+},
+"en": {
+"k": [
+"heritage",
+"family",
+"permanence"
+],
+"m": "Three generations under one arch. What you build will outlast you.",
+"s": "Pieces to hand on: a good coat, a watch, a dress that has had three lives already.",
+"x": "Confusing wealth with love."
+},
+"it": {
+"k": [
+"eredità",
+"famiglia",
+"durata"
+],
+"m": "Tre generazioni sotto lo stesso arco. Quello che costruisci resterà.",
+"s": "Capi da lasciare a qualcuno: un buon cappotto, un orologio, un vestito che ha già avuto tre vite.",
+"x": "Confondere il patrimonio con l'amore."
+}
+},
+{
+"pl": {
+"k": [
+"ciekawość",
+"nauka",
+"dobra okazja"
+],
+"m": "Młoda osoba trzyma monetę jak skarb. Kurs, pierwszy projekt, mały początek z przyszłością.",
+"s": "Pierwsza porządna rzecz: poszukaj jej w drugim obiegu i poznaj tkaninę dotykiem.",
+"x": "Marzyć o sukcesie bez odrabiania lekcji."
+},
+"en": {
+"k": [
+"curiosity",
+"study",
+"good chance"
+],
+"m": "A young person holds a coin like a treasure. A course, a first project, a small start with a future.",
+"s": "Your first proper piece: look for it second-hand and learn the fabric by touch.",
+"x": "Dreaming of success without doing the homework."
+},
+"it": {
+"k": [
+"curiosità",
+"studio",
+"buona occasione"
+],
+"m": "Una persona giovane tiene la moneta come un tesoro. Un corso, un primo progetto, un piccolo inizio con un futuro.",
+"s": "Il primo capo fatto bene: cercalo di seconda mano e impara a riconoscere il tessuto al tatto.",
+"x": "Sognare il successo senza fare i compiti."
+}
+},
+{
+"pl": {
+"k": [
+"wytrwałość",
+"rutyna",
+"odpowiedzialność"
+],
+"m": "Koń stoi spokojnie, rycerz sprawdza drogę. Powoli, ale na pewno.",
+"s": "Mundur dnia codziennego: te same dobre rzeczy, zawsze czyste, zawsze na miejscu.",
+"x": "Bać się każdej zmiany."
+},
+"en": {
+"k": [
+"steadiness",
+"routine",
+"responsibility"
+],
+"m": "The horse stands still, the knight checks the road. Slowly, but surely.",
+"s": "An everyday uniform: the same good pieces, always clean, always in place.",
+"x": "Fearing every change."
+},
+"it": {
+"k": [
+"costanza",
+"routine",
+"responsabilità"
+],
+"m": "Il cavallo è fermo, il cavaliere controlla la strada. Piano, ma di sicuro.",
+"s": "Un'uniforme per tutti i giorni: gli stessi buoni capi, sempre puliti, sempre al loro posto.",
+"x": "Aver paura di ogni cambiamento."
+}
+},
+{
+"pl": {
+"k": [
+"troska",
+"praktyczność",
+"obfitość"
+],
+"m": "Królowa trzyma monetę na kolanach, wokół kwitnie ogród i biega królik. Dom, w którym jest dobrze.",
+"s": "Naturalne tkaniny, zieleń, brąz, kieszenie. Wygoda, która wygląda bogato.",
+"x": "Dbać o wszystkich, tylko nie o siebie."
+},
+"en": {
+"k": [
+"care",
+"practicality",
+"abundance"
+],
+"m": "The queen holds a coin in her lap; a garden blooms and a rabbit runs by. A home that feels good.",
+"s": "Natural fabrics, green, brown, pockets. Comfort that looks rich.",
+"x": "Looking after everyone but yourself."
+},
+"it": {
+"k": [
+"cura",
+"praticità",
+"abbondanza"
+],
+"m": "La regina tiene la moneta in grembo, intorno fiorisce il giardino e corre un coniglio. Una casa dove si sta bene.",
+"s": "Tessuti naturali, verde, marrone, tasche. Comodità che sembra ricca.",
+"x": "Prendersi cura di tutti tranne che di sé."
+}
+},
+{
+"pl": {
+"k": [
+"stabilność",
+"sukces",
+"zmysłowość"
+],
+"m": "Król w płaszczu z winorośli, zamek za plecami. Dostatek zdobyty pracą.",
+"s": "Ciężkie tkaniny, tłoczona skóra, złoto. Jakość, którą czuć w dłoni.",
+"x": "Mierzyć wszystko pieniędzmi."
+},
+"en": {
+"k": [
+"stability",
+"success",
+"sensuality"
+],
+"m": "The king in a robe of vines, his castle behind him. Plenty earned by work.",
+"s": "Heavy fabrics, embossed leather, gold. Quality you can feel in your hand.",
+"x": "Measuring everything in money."
+},
+"it": {
+"k": [
+"stabilità",
+"successo",
+"sensualità"
+],
+"m": "Il re con il manto di viti e il castello alle spalle. Un benessere guadagnato con il lavoro.",
+"s": "Tessuti pesanti, pelle lavorata, oro. Una qualità che si sente in mano.",
+"x": "Misurare tutto in denaro."
+}
+}
+],
+"swords": [
+{
+"pl": {
+"k": [
+"jasność",
+"prawda",
+"decyzja"
+],
+"m": "Miecz przebija chmury i nosi koronę. Nagle wiesz: jedno zdanie, jedna decyzja, koniec mgły.",
+"s": "Ostra linia, biel i czerń, jeden precyzyjny krój. Wytnij to, co zbędne.",
+"x": "Mówić prawdę, żeby zranić."
+},
+"en": {
+"k": [
+"clarity",
+"truth",
+"decision"
+],
+"m": "A sword breaks through the clouds and wears a crown. Suddenly you know: one sentence, one decision, the fog is gone.",
+"s": "A sharp line, black and white, one precise cut. Cut away what isn't needed.",
+"x": "Telling the truth in order to hurt."
+},
+"it": {
+"k": [
+"chiarezza",
+"verità",
+"decisione"
+],
+"m": "Una spada buca le nuvole e porta una corona. All'improvviso lo sai: una frase, una decisione, la nebbia è finita.",
+"s": "Una linea netta, bianco e nero, un taglio preciso. Elimina quello che non serve.",
+"x": "Dire la verità per ferire."
+}
+},
+{
+"pl": {
+"k": [
+"zawieszenie",
+"wybór",
+"cisza"
+],
+"m": "Osoba z zawiązanymi oczami krzyżuje dwa miecze. Nie wybierasz, bo nie chcesz patrzeć.",
+"s": "Dwie stylizacje na łóżku: załóż pierwszą, po którą sięgnęła ręka.",
+"x": "Nazywać unikanie równowagą."
+},
+"en": {
+"k": [
+"stalemate",
+"choice",
+"silence"
+],
+"m": "A blindfolded figure crosses two swords. You aren't choosing, because you don't want to look.",
+"s": "Two outfits on the bed: wear the first one your hand reached for.",
+"x": "Calling avoidance balance."
+},
+"it": {
+"k": [
+"stallo",
+"scelta",
+"silenzio"
+],
+"m": "Una figura bendata incrocia due spade. Non scegli perché non vuoi guardare.",
+"s": "Due completi sul letto: metti il primo che la mano ha preso.",
+"x": "Chiamare equilibrio quello che è evitare."
+}
+},
+{
+"pl": {
+"k": [
+"ból",
+"prawda",
+"oczyszczenie"
+],
+"m": "Serce, trzy ostrza i deszcz. Boli, ale to deszcz, który oczyszcza.",
+"s": "Miękko i ciemno, bez udawania. Pozwól sobie na zwykły sweter i czas.",
+"x": "Oglądać ranę zamiast ją opatrzyć."
+},
+"en": {
+"k": [
+"heartache",
+"truth",
+"release"
+],
+"m": "A heart, three blades and rain. It hurts, but it is a rain that cleans.",
+"s": "Soft and dark, no pretending. Allow yourself a plain jumper and some time.",
+"x": "Looking at the wound instead of dressing it."
+},
+"it": {
+"k": [
+"dolore",
+"verità",
+"liberazione"
+],
+"m": "Un cuore, tre lame e la pioggia. Fa male, ma è una pioggia che pulisce.",
+"s": "Morbido e scuro, senza fingere. Concediti un maglione semplice e del tempo.",
+"x": "Guardare la ferita invece di medicarla."
+}
+},
+{
+"pl": {
+"k": [
+"odpoczynek",
+"cisza",
+"regeneracja"
+],
+"m": "Rycerz leży spokojnie pod kolorowym oknem. To nie koniec, to przerwa.",
+"s": "Len, bawełna, zero biżuterii. Dzień, w którym ubranie tylko oddycha.",
+"x": "Odpoczywać z poczuciem winy."
+},
+"en": {
+"k": [
+"rest",
+"silence",
+"recovery"
+],
+"m": "A knight lies still beneath a coloured window. It isn't the end, it's a pause.",
+"s": "Linen, cotton, no jewellery. A day when clothes simply breathe.",
+"x": "Resting with a guilty conscience."
+},
+"it": {
+"k": [
+"riposo",
+"silenzio",
+"recupero"
+],
+"m": "Un cavaliere giace tranquillo sotto una vetrata. Non è la fine, è una pausa.",
+"s": "Lino, cotone, niente gioielli. Un giorno in cui i vestiti respirano e basta.",
+"x": "Riposare con il senso di colpa."
+}
+},
+{
+"pl": {
+"k": [
+"konflikt",
+"duma",
+"puste zwycięstwo"
+],
+"m": "Ktoś zbiera miecze i uśmiecha się, inni odchodzą. Wygrana, która kosztuje za dużo.",
+"s": "Odłóż zbroję: mniej ostrych ramion, więcej miękkości.",
+"x": "Mieć rację i zostać z tym samotnie."
+},
+"en": {
+"k": [
+"conflict",
+"pride",
+"hollow victory"
+],
+"m": "Someone gathers the swords and smirks while the others walk off. A win that costs too much.",
+"s": "Put the armour down: fewer sharp shoulders, more softness.",
+"x": "Being right and being alone with it."
+},
+"it": {
+"k": [
+"conflitto",
+"orgoglio",
+"vittoria vuota"
+],
+"m": "Qualcuno raccoglie le spade e sorride, gli altri se ne vanno. Una vittoria che costa troppo.",
+"s": "Posa l'armatura: meno spalle appuntite, più morbidezza.",
+"x": "Avere ragione e restarci da soli."
+}
+},
+{
+"pl": {
+"k": [
+"przejście",
+"podróż",
+"ulga"
+],
+"m": "Łódź płynie ku spokojnej wodzie. Zostawiasz trudny brzeg, choć miecze jadą z Tobą.",
+"s": "Płaszcz podróżny, szarość i błękit, mała walizka. Zabierz tylko to, co lubisz.",
+"x": "Oglądać się za siebie całą drogę."
+},
+"en": {
+"k": [
+"transition",
+"journey",
+"relief"
+],
+"m": "A boat moves towards calm water. You leave a hard shore, even if the swords travel with you.",
+"s": "A travelling coat, grey and blue, a small suitcase. Take only what you love.",
+"x": "Looking back the whole way."
+},
+"it": {
+"k": [
+"passaggio",
+"viaggio",
+"sollievo"
+],
+"m": "Una barca va verso l'acqua calma. Lasci una riva difficile, anche se le spade viaggiano con te.",
+"s": "Un cappotto da viaggio, grigio e azzurro, una valigia piccola. Porta solo ciò che ami.",
+"x": "Guardarsi indietro per tutto il viaggio."
+}
+},
+{
+"pl": {
+"k": [
+"spryt",
+"strategia",
+"tajemnica"
+],
+"m": "Ktoś wymyka się z obozu z mieczami. Czasem trzeba działać po cichu, czasem przestać się ukrywać.",
+"s": "Tajemnica w środku: niespodziewana podszewka, sekretna kieszeń, okulary.",
+"x": "Oszukiwać siebie najlepiej ze wszystkich."
+},
+"en": {
+"k": [
+"cunning",
+"strategy",
+"secret"
+],
+"m": "Someone slips out of the camp with the swords. Sometimes you act quietly, sometimes you stop hiding.",
+"s": "A secret on the inside: an unexpected lining, a hidden pocket, dark glasses.",
+"x": "Fooling yourself better than anyone."
+},
+"it": {
+"k": [
+"astuzia",
+"strategia",
+"segreto"
+],
+"m": "Qualcuno esce di nascosto dal campo con le spade. A volte si agisce in silenzio, a volte è ora di non nascondersi più.",
+"s": "Un segreto dentro: una fodera inattesa, una tasca nascosta, gli occhiali scuri.",
+"x": "Ingannare se stessi meglio di chiunque altro."
+}
+},
+{
+"pl": {
+"k": [
+"ograniczenie",
+"lęk",
+"wyjście"
+],
+"m": "Związana postać między mieczami, ale więzy są luźne. Wyjście istnieje, tylko go nie widzisz.",
+"s": "Zdejmij to, co ściska: pasek, zasadę, „w moim wieku nie wypada”.",
+"x": "Wierzyć każdej własnej wymówce."
+},
+"en": {
+"k": [
+"restriction",
+"fear",
+"way out"
+],
+"m": "A bound figure among swords, but the ropes are loose. There is a way out, you just don't see it.",
+"s": "Take off what squeezes: a belt, a rule, “not at my age”.",
+"x": "Believing every excuse you make."
+},
+"it": {
+"k": [
+"limite",
+"paura",
+"via d'uscita"
+],
+"m": "Una figura legata fra le spade, ma le corde sono lente. L'uscita c'è, solo che non la vedi.",
+"s": "Togli quello che stringe: una cintura, una regola, «alla mia età non si può».",
+"x": "Credere a ogni propria scusa."
+}
+},
+{
+"pl": {
+"k": [
+"niepokój",
+"bezsenność",
+"myśli"
+],
+"m": "Ktoś siedzi na łóżku z twarzą w dłoniach. W nocy wszystko jest większe niż rano.",
+"s": "Kołdra w róże jest na tej karcie nie bez powodu: miękka piżama, ciepłe światło, rozmowa z kimś bliskim.",
+"x": "Zostawać z tym samotnie."
+},
+"en": {
+"k": [
+"worry",
+"sleeplessness",
+"thoughts"
+],
+"m": "Someone sits up in bed, face in hands. At night everything is bigger than in the morning.",
+"s": "The quilt with roses is on this card for a reason: soft pyjamas, warm light, a talk with someone close.",
+"x": "Staying alone with it."
+},
+"it": {
+"k": [
+"ansia",
+"insonnia",
+"pensieri"
+],
+"m": "Qualcuno è seduto sul letto con il viso tra le mani. Di notte tutto è più grande che al mattino.",
+"s": "La coperta con le rose è sulla carta per un motivo: pigiama morbido, luce calda, una chiacchierata con una persona cara.",
+"x": "Restarci in solitudine."
+}
+},
+{
+"pl": {
+"k": [
+"koniec",
+"dno",
+"świt"
+],
+"m": "Najciemniejsza karta ma świt na horyzoncie. Coś się skończyło naprawdę, więc może się zacząć coś innego.",
+"s": "Zamknij rozdział: oddaj ubranie z tamtego czasu. Potem jedna jasna rzecz.",
+"x": "Robić z końca przedstawienie."
+},
+"en": {
+"k": [
+"ending",
+"lowest point",
+"dawn"
+],
+"m": "The darkest card has dawn on the horizon. Something is truly over, so something else can begin.",
+"s": "Close the chapter: let go of the clothes from that time. Then one bright piece.",
+"x": "Turning the ending into a show."
+},
+"it": {
+"k": [
+"fine",
+"punto più basso",
+"alba"
+],
+"m": "La carta più scura ha l'alba all'orizzonte. Qualcosa è finito davvero, quindi può cominciare altro.",
+"s": "Chiudi il capitolo: lascia andare i vestiti di quel periodo. Poi, un capo chiaro.",
+"x": "Fare della fine uno spettacolo."
+}
+},
+{
+"pl": {
+"k": [
+"ciekawość",
+"bystrość",
+"czujność"
+],
+"m": "Młoda osoba z mieczem na wietrze, gotowa na wszystko. Pytania, wiadomości, nowe fakty.",
+"s": "Koszula z podwiniętymi rękawami, krótka kurtka, włosy w nieładzie. Szybko i inteligentnie.",
+"x": "Mówić, zanim się pomyśli."
+},
+"en": {
+"k": [
+"curiosity",
+"sharpness",
+"alertness"
+],
+"m": "A young person with a sword in the wind, ready for anything. Questions, messages, new facts.",
+"s": "A shirt with rolled sleeves, a short jacket, untidy hair. Quick and clever.",
+"x": "Speaking before thinking."
+},
+"it": {
+"k": [
+"curiosità",
+"prontezza",
+"attenzione"
+],
+"m": "Una persona giovane con la spada nel vento, pronta a tutto. Domande, messaggi, fatti nuovi.",
+"s": "Camicia con le maniche arrotolate, giacca corta, capelli in disordine. Rapido e intelligente.",
+"x": "Parlare prima di pensare."
+}
+},
+{
+"pl": {
+"k": [
+"pęd",
+"ambicja",
+"bezpośredniość"
+],
+"m": "Rycerz pędzi pod wiatr z uniesionym mieczem. Decyzja zapadła, teraz tylko prędkość.",
+"s": "Marynarka jak zbroja, spodnie do ruchu, nic, co się plącze.",
+"x": "Przejechać kogoś po drodze."
+},
+"en": {
+"k": [
+"rush",
+"ambition",
+"directness"
+],
+"m": "The knight charges into the wind with raised sword. The decision is made; now it's only speed.",
+"s": "A jacket like armour, trousers for moving, nothing that gets in the way.",
+"x": "Running someone over on the way."
+},
+"it": {
+"k": [
+"slancio",
+"ambizione",
+"franchezza"
+],
+"m": "Il cavaliere corre controvento con la spada alzata. La decisione è presa, ora conta solo la velocità.",
+"s": "Una giacca come un'armatura, pantaloni per muoversi, niente che si impigli.",
+"x": "Travolgere qualcuno lungo la strada."
+}
+},
+{
+"pl": {
+"k": [
+"szczerość",
+"niezależność",
+"doświadczenie"
+],
+"m": "Królowa trzyma miecz prosto i wyciąga dłoń. Mówi, jak jest, i dlatego można jej ufać.",
+"s": "Czysty krój, szarość, jeden mocny detal. Minimalizm z charakterem.",
+"x": "Chować czułość za ironią."
+},
+"en": {
+"k": [
+"honesty",
+"independence",
+"experience"
+],
+"m": "The queen holds her sword upright and offers her hand. She says it as it is, and that's why you can trust her.",
+"s": "A clean cut, grey, one strong detail. Minimalism with character.",
+"x": "Hiding tenderness behind irony."
+},
+"it": {
+"k": [
+"sincerità",
+"indipendenza",
+"esperienza"
+],
+"m": "La regina tiene la spada dritta e tende la mano. Dice le cose come stanno, per questo ci si può fidare.",
+"s": "Un taglio pulito, grigio, un dettaglio forte. Minimalismo con carattere.",
+"x": "Nascondere la tenerezza dietro l'ironia."
+}
+},
+{
+"pl": {
+"k": [
+"logika",
+"autorytet",
+"sprawiedliwość"
+],
+"m": "Król patrzy prosto w oczy i waży słowa. Fakty, zasady, uczciwy osąd.",
+"s": "Garnitur, granat, żadnego przypadku. Ubranie, które kończy dyskusję.",
+"x": "Mieć zasady ważniejsze niż ludzi."
+},
+"en": {
+"k": [
+"logic",
+"authority",
+"fairness"
+],
+"m": "The king looks you in the eye and weighs his words. Facts, principles, a fair judgement.",
+"s": "A suit, navy, nothing left to chance. An outfit that ends the argument.",
+"x": "Putting rules above people."
+},
+"it": {
+"k": [
+"logica",
+"autorevolezza",
+"giustizia"
+],
+"m": "Il re guarda negli occhi e pesa le parole. Fatti, principi, un giudizio onesto.",
+"s": "Un completo, blu scuro, niente lasciato al caso. Un vestito che chiude la discussione.",
+"x": "Mettere le regole sopra le persone."
+}
+}
+]
+}

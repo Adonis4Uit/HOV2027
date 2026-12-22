@@ -1,3 +1,6 @@
+import { MinorPage } from "@/components/tarot/MinorPage";
+import { parseMinor } from "@/lib/minor";
+import { minorCard } from "@/lib/minor-server";
 import { PageTitle } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
@@ -20,6 +23,11 @@ const num = (s: string) => (/^\d{1,2}$/.test(s) && Number(s) >= 1 && Number(s) <
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; n: string }> }): Promise<Metadata> {
   const { locale, n } = await params;
+  const minor = parseMinor(n);
+  if (minor) {
+    const c = await minorCard(minor.suit, minor.rank, pickLang(locale));
+    return { title: `${c.name} · House of Venus`, description: c.meaning };
+  }
   const k = num(n);
   if (!k) return {};
   const o = await getOracleHelpers();
@@ -33,6 +41,8 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
   const { locale, n } = await params;
   setRequestLocale(locale);
   if (!(await sectionOn("tarot"))) notFound();
+  const minor = parseMinor(n);
+  if (minor) return <MinorPage suit={minor.suit} rank={minor.rank} locale={locale} />;
   const k = num(n);
   if (!k) notFound();
   const [o, t, tm, settings] = await Promise.all([getOracleHelpers(), getTranslations("ArcanumPage"), getTranslations("MatrixPro"), getSettings()]);

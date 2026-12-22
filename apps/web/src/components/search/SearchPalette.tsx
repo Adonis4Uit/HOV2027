@@ -160,7 +160,7 @@ export function SearchPalette() {
                 return (
                   <button key={it.href} type="button" onMouseEnter={() => setActive(me)} onFocus={() => setActive(me)} onClick={() => go(it)} className={cn("flex w-full items-center gap-4 rounded-2xl px-3 text-left transition-colors", rich ? "py-2" : "py-2.5", active === me ? "bg-surface" : "")}>
                     <span className={cn("relative flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-surface text-gold", rich ? (g === "piece" ? "h-[88px] w-[66px]" : "h-[60px] w-[60px]") : "h-11 w-11")}>
-                      {it.image ? <Image src={it.image} alt="" fill sizes="88px" className="object-cover object-top" /> : <Icon name={ICON[it.type]} className="h-5 w-5" />}
+                      {it.image ? <Image unoptimized={it.image.startsWith("/files/")} src={it.image} alt="" fill sizes="88px" className="object-cover object-top" /> : <Icon name={ICON[it.type]} className="h-5 w-5" />}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className={cn("block text-[15px] leading-snug", !rich && "truncate")}>{it.title}</span>
@@ -180,7 +180,7 @@ export function SearchPalette() {
               {seen && (
                 <div key={seen.href} className="flex min-h-0 flex-1 animate-[hov-fade-in_.3s_both] flex-col">
                   <span className="relative block min-h-0 flex-1 bg-surface">
-                    {seen.image ? <Image src={seen.image} alt="" fill sizes="380px" className="object-cover object-top" /> : <span className="absolute inset-0 grid place-items-center text-gold"><Icon name={ICON[seen.type]} className="h-14 w-14" /></span>}
+                    {seen.image ? <Image unoptimized={seen.image.startsWith("/files/")} src={seen.image} alt="" fill sizes="380px" className="object-cover object-top" /> : <span className="absolute inset-0 grid place-items-center text-gold"><Icon name={ICON[seen.type]} className="h-14 w-14" /></span>}
                   </span>
                   <span className="block p-5">
                     <span className="flex items-baseline justify-between gap-3"><span className="font-display text-2xl leading-tight">{seen.title}</span>{seen.price && <span className="shrink-0 text-lg">{seen.price}</span>}</span>

@@ -9695,5 +9695,26 @@
     "lead": "New tools, pages and surprises of House of Venus, latest first.",
     "open": "Take a look",
     "empty": "News will appear here soon."
+  },
+  "MinorArcana": {
+    "all": "The 56 minor arcana",
+    "kicker": "Everyday life in the cards",
+    "lead": "The major arcana speak of the great stages of life, the minor ones of what happens today: feelings, work, money, talk. Choose a suit and open a card.",
+    "suit": {
+      "cups": "Cups, water: feelings, love, friendship, intuition. In the wardrobe: silk, pearls, sea colours.",
+      "wands": "Wands, fire: energy, ideas, courage, travel. In the wardrobe: red, leather, strong shapes.",
+      "pentacles": "Pentacles, earth: work, money, body, home. In the wardrobe: wool, suede, greens and browns.",
+      "swords": "Swords, air: thoughts, words, decisions, truth. In the wardrobe: clean lines, grey, white."
+    },
+    "style": "In the wardrobe",
+    "shadow": "The trap",
+    "sky": "Its place in the sky",
+    "skyDays": "The card rules ten days of the year, roughly from {from} to {to}. If your birthday is among them, this is your card.",
+    "skyAce": "The Ace is the seed of the whole element ({element}): it belongs to three signs at once.",
+    "skyCourt": "A court card is a person: someone close to you, or you right now. Its element: {element}.",
+    "venusOf": "Venus: {sign}",
+    "pieces": "Pieces for the signs of this card",
+    "credit": "Illustrations: the Rider–Waite–Smith deck, 1909, drawn by Pamela Colman Smith (public domain).",
+    "short": "Minor arcana"
   }
 }

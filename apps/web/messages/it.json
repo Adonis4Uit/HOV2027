@@ -9695,5 +9695,26 @@
     "lead": "Strumenti, pagine e sorprese nuove di House of Venus, dalle più recenti.",
     "open": "Vai a vedere",
     "empty": "Presto qui troverai le novità."
+  },
+  "MinorArcana": {
+    "all": "I 56 arcani minori",
+    "kicker": "La vita di tutti i giorni nelle carte",
+    "lead": "Gli arcani maggiori parlano delle grandi tappe, i minori di quello che succede oggi: sentimenti, lavoro, soldi, discorsi. Scegli un seme e apri una carta.",
+    "suit": {
+      "cups": "Coppe, acqua: sentimenti, amore, amicizia, intuizione. Nell'armadio: seta, perle, colori del mare.",
+      "wands": "Bastoni, fuoco: energia, idee, coraggio, viaggi. Nell'armadio: rosso, pelle, forme decise.",
+      "pentacles": "Denari, terra: lavoro, soldi, corpo, casa. Nell'armadio: lana, camoscio, verdi e marroni.",
+      "swords": "Spade, aria: pensieri, parole, decisioni, verità. Nell'armadio: linee pulite, grigio, bianco."
+    },
+    "style": "Nel guardaroba",
+    "shadow": "La trappola",
+    "sky": "Il suo posto nel cielo",
+    "skyDays": "La carta governa dieci giorni dell'anno, più o meno dal {from} al {to}. Se compi gli anni in questi giorni, è la tua carta.",
+    "skyAce": "L'Asso è il seme di tutto l'elemento ({element}): appartiene a tre segni insieme.",
+    "skyCourt": "Una figura è una persona: qualcuno vicino a te, oppure tu in questo momento. Il suo elemento: {element}.",
+    "venusOf": "Venere: {sign}",
+    "pieces": "Capi per i segni di questa carta",
+    "credit": "Illustrazioni: mazzo Rider–Waite–Smith, 1909, disegni di Pamela Colman Smith (pubblico dominio).",
+    "short": "Arcani minori"
   }
 }
