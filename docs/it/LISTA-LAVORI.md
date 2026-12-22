@@ -1,38 +1,35 @@
 # House of Venus — lista dei lavori
 
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
-> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 22/12/2026 ore 00:45 (sessione 38, in corso).
+> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 22/12/2026 ore 10:50 (sessione 38 chiusa).
 
 ## ADESSO: cosa resta davvero
 
-**Approvati da Adonis il 22/12 ore 01:59 (in corso, in quest'ordine)**
-1. ✅ (fatte il 22/12 02:30) Idee 3D: 14 Luna con le fasi · 15 eclissi · 17 gioielli dei segni · 19 passaporto a libretto · 22 tessuti che si muovono · 42 badge d'oro.
-✅ **FATTO 22/12 03:00 (richiesta 02:29, con le 12 schede «Edycja garderoby»):** (a) Tarocchi: scelta del mazzo in alto, prima della carta, con la nota che vale per tutto il sito · (b) pagina di ogni Venere e passaporto con gli stessi contenuti, link che aprono il punto e il segno giusti · (c) palette e tessuti nuovi dalle schede (6 colori / fantasie, 6 tessuti, silhouette, mix), ovunque · (d) editor in admin per segno, con «predefinito», «Origine» (com'era fino a oggi) e preset con nome (palette, tessuti o insieme) · (e) immagini nuove dei tessuti.
-✅ **FATTO 22/12 (richieste 03:05–03:23):** tessuti 3D rifatti uno per uno con la loro vera trama (72) · pulsante «3D» accanto a ↻ su ogni carta · carte dei tessuti più fluide (da provare sul telefono di Adonis) · rimessi i 4 tessuti che si girano, tolti per errore dal passaporto, ora anche nelle pagine delle Veneri.
-2. ✅ (fatte il 22/12 04:00) Idee: 61 numero del nome · 77 calendario personale · 85 «il mio anno» · 92 ricerca con anteprime · C pagina pubblica delle novità.
-3. ✅ (fatte il 22/12 04:30, 22 crediti) Nuove skin e set di icone: Marmo nero, Madreperla, Seta champagne, Damasco rubino, Lino e salvia (sito e app, con sfondo fotografico) · icone Onice e oro, Madreperla, Ricamo d'oro, Cammei, Gemme, Cipria 3D. **Da fare tu:** sceglierne una in Admin › Tema del sito e in HOV APP › Design.
-4. ✅ (fatta il 22/12 05:20) HOV APP senza internet: copia sul telefono con aggiornamento da solo, cielo ricalcolato, diario che parte dopo; Admin › HOV APP › Senza internet; APK 1.0.2 con la prima copia già dentro. Guida: `docs/it/HOV-APP.md`.
-- Correzioni di Adonis (precedenza): ✅ novità in ordine di data · ✅ perla dell'ascendente con il segno · ✅ ricerca dal menu nero a tutto schermo · ✅ «Apri la pagina» nella stessa finestra e ritorno allo stesso punto.
+Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05–03:23) è fatto e online. Niente a metà.
 
-**Da fare senza aspettare**
-5. Mega upgrade: pagine dell'account (22–25) e aspetto uguale per tutte le pagine (26–28).
-6. Pagine dell'admin a 390 px con dati veri (le 45 pagine sono state controllate con liste vuote: a posto).
+**Da fare tu: prove sul telefono** (quello che non va si corregge per primo)
+1. APK 1.0.2 (Releases su GitHub, 47 MB): aprirla la prima volta in modalità aereo; poi Altro › L'app senza internet.
+2. Carte dei tessuti: scorrono bene? Pulsante «3D».
+3. Scegliere una skin nuova (Admin › Tema del sito; HOV APP › Design).
+4. Tarocchi: cambio del mazzo. Lab Test, checkout, collana (Profilo), diario nell'HOV APP (anche scritto senza rete).
+5. Pezzi 3D, effetti delle immagini (✦) con un salvataggio vero, un salvataggio in Caratteristiche delle Veneri.
+6. «Il mio anno» e calendario personale con il tuo account.
+7. App native Windows e Linux; video `n_home` della pagina Venere.
 
-**Da fare tu (servono le tue credenziali o un tuo clic)**
-7. Dati fiscali veri (NIP / REGON) in Impostazioni.
-8. File manager › privato › «Copia il vault sul server» (password del vault: 7 immagini sono solo su Supabase).
-9. Chiavi: nuova NanoGPT, Stripe (carta), Furgonetka (etichette).
-10. Rendere privato il repository HOV2027.
-11. Gemini: scegliere il tipo in Costi (gratuito / credito API).
-12. Higgsfield: nuovo abbonamento quando i crediti stanno per finire (circa 280).
-13. Accendere se vuoi: pezzo del giorno, capsula del segno, podcast, foto nelle recensioni (Admin › Novità).
+**Prossimi lavori (senza aspettare)**
+8. Mega upgrade: pagine dell'account (22–25) e aspetto uguale per tutte le pagine (26–28).
+9. Pagine dell'admin a 390 px con dati veri (con liste vuote sono a posto).
 
-**Da provare tu sul telefono**
-- **Nuovo (22/12):** installare l'APK 1.0.2 (Releases su GitHub, 47 MB), aprirla una volta in modalità aereo; poi Altro › L'app senza internet. Tessuti: scorrono bene? Pulsante 3D. Scegliere una skin nuova (Admin › Tema del sito; HOV APP › Design).
-14. Tarocchi: cambio del mazzo (corretto il 22/12 00:35, chiudere e riaprire la pagina).
-15. Lab Test (sipario, giroscopio, email, soldi di prova), checkout, collana (Profilo), diario (HOV APP).
-16. Pentagramma 3D, anello dei segni, guardaroba, sfera; effetti delle immagini (✦) con un salvataggio vero.
-17. App native: APK, Windows, Linux. Video `n_home` della pagina Venere.
+**Da fare tu: servono le tue credenziali o un tuo clic**
+10. Dati fiscali veri (NIP / REGON) in Impostazioni.
+11. File manager › privato › «Copia il vault sul server» (password del vault: 7 immagini sono solo su Supabase).
+12. Chiavi: nuova NanoGPT, Stripe (carta), Furgonetka (etichette).
+13. Rendere privato il repository HOV2027.
+14. Gemini: scegliere il tipo in Costi (gratuito / credito API).
+15. Higgsfield: nuovo abbonamento quando i crediti stanno per finire (203 il 22/12).
+16. Accendere se vuoi: pezzo del giorno, capsula del segno, podcast, foto nelle recensioni (Admin › Novità).
+
+**Idee da approvare:** 3D 11–13, 16, 18, 20, 21, 23–30, 43–50; le altre 31–120; A e B (`docs/it/IDEE.md`).
 
 **Fermi per tua scelta**: manichino, camerino e modelli 3D dai packshot · «~20 novità per sezione» · ADOStudio AI (altro account) ·
 energia del giorno via push/email.

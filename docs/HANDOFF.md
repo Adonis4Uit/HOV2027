@@ -2626,3 +2626,7 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - Local dashboard preview (never commit): in `lib/supabase/server.ts` › `getSession`, return a pretend admin when `HOV_LOCAL_PREVIEW=1`
   (`profile: { role: "admin", locale: "it", … }`), build, start the server with that variable, then put the file back and build again.
 - The approved list of 22/12 01:59 is finished. NEXT: what the owner says after trying; «Mega upgrade» account pages 22–25 and pages 26–28.
+- 22/12 10:49 owner: update the documents, he moves to another Claude account. Session 38 closed: nothing in progress, nothing
+  unpublished, no code change since 1c5d314, no new novelty for whats-new. Higgsfield balance 203.63. `docs/it/RIPRESA.md`
+  rewritten (checks before pushing = local `pnpm build` + local server with Playwright), «ADESSO» in LISTA-LAVORI tidied.
+  NEXT for the new account: the owner's phone tests, then account pages 22–25 and pages 26–28.
