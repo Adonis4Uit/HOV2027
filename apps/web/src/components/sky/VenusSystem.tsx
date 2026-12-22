@@ -73,7 +73,7 @@ export function VenusSystem({ today, labels, className }: { today: Today; labels
       const far = (a: number) => 0.55 + Math.sqrt(a) * 3.5;
       const dot = softDot(THREE), list = (Object.keys(EL) as Key[]).map((k) => {
         const me = k === "venus", path = new THREE.Mesh(new THREE.TorusGeometry(far(EL[k].a), me ? 0.022 : 0.011, 8, 220), me ? gold : new THREE.MeshBasicMaterial({ color: 0x9fb4e6, transparent: true, opacity: 0.5 })); path.rotation.x = Math.PI / 2; root.add(path);
-        const p = litPlanet(THREE, SIZE[k], MAPS + SURF[k], { air: k === "earth" ? 0x5fa0ff : k === "venus" ? 0xffd9a0 : undefined, base: k === "earth" ? 0x2a5180 : 0xb09a7a, night: 0.24 }); root.add(p.group);
+        const p = litPlanet(THREE, SIZE[k], MAPS + SURF[k], { air: k === "earth" ? 0x5fa0ff : k === "venus" ? 0xffd9a0 : undefined, base: k === "earth" ? 0x2a5180 : 0xb09a7a, night: k === "mercury" ? 0.55 : 0.26 }); root.add(p.group);
         const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: me ? 0xffd9a0 : 0x7fb0ff, transparent: true, opacity: me ? 0.42 : k === "earth" ? 0.26 : 0, depthWrite: false, blending: THREE.AdditiveBlending })); halo.scale.setScalar(SIZE[k] * 5); halo.renderOrder = -1; p.group.add(halo);
         // Where it has just been: a fading tail along its road.
         const n = 46, tail = new THREE.Line(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3)).setAttribute("color", new THREE.Float32BufferAttribute(Array.from({ length: n }, (_, q) => { const f = Math.pow(1 - q / n, 1.6); return [f, f * 0.84, f * 0.55]; }).flat(), 3)), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); tail.frustumCulled = false; root.add(tail);
@@ -100,7 +100,7 @@ export function VenusSystem({ today, labels, className }: { today: Today; labels
           for (const k of ["sun", "mercury", "venus", "earth"] as const) {
             const tag = tags.current[k]; if (!tag) continue;
             const o = k === "sun" ? sun.group : list.find((b) => b.k === k)!.p.group, r = k === "sun" ? 0.74 : SIZE[k];
-            o.getWorldPosition(v); up.copy(v); up.y -= r; v.project(camera); up.project(camera);
+            o.getWorldPosition(v); up.copy(v); up.y -= r * 1.3; v.project(camera); up.project(camera);
             tag.style.transform = `translate(${((v.x + 1) / 2) * w}px, ${((1 - v.y) / 2) * hh}px)`;
             tag.style.setProperty("--drop", `${Math.max(9, Math.abs(((v.y - up.y) / 2) * hh))}px`);
           }

@@ -63,7 +63,7 @@ export function MirrorRoom({ a, b, score, label }: { a: Who; b: Who; score: numb
       return {
         drag: (dx) => { ry = Math.max(-0.7, Math.min(0.7, ry + dx * 0.005)); spin += dx * 0.01; },
         frame: (dt, t) => {
-          camera.position.set(0, 0.7, fitDistance(camera, 6.1, 4.3, 1.04) ); camera.lookAt(0, 0.05, 0);
+          camera.position.set(0, 0.7, fitDistance(camera, 6.2, 5, 1.04) ); camera.lookAt(0, 0.05, 0);
           x += (goal - x) * Math.min(1, dt * 0.9);
           figures.forEach((f) => { f.g.position.x = f.s * x; const turn = spin + (reduce ? 0 : Math.sin(t * 0.6 + f.s) * 0.35); f.real.rotation.y = turn; f.floor.rotation.y = turn; f.back.rotation.y = -turn; f.g.rotation.z = reduce ? 0 : -f.s * Math.sin(t * 0.8) * 0.012; });
           (link.material as T.ShaderMaterial).uniforms.k!.value = near * (0.3 + (reduce ? 0.1 : 0.12 * Math.sin(t * 2)));

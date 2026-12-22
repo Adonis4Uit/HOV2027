@@ -89,8 +89,9 @@ function Dome({ signs, onClose }: { signs: Record<string, string>; onClose: () =
         }
         for (const v of seen) {
           const b = BODIES.find((x) => x[0] === v.body)!, m = new THREE.Mesh(new THREE.SphereGeometry(b[2] * 1.5, 24, 16), new THREE.MeshBasicMaterial({ color: b[1] })); m.position.set(...point(v.alt, v.az, 26)); live.add(m);
+          if (v.body === "Saturn") { const ring = new THREE.Mesh(new THREE.RingGeometry(b[2] * 2, b[2] * 3.3, 48), new THREE.MeshBasicMaterial({ color: 0xf0dfae, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })); ring.position.copy(m.position); ring.lookAt(0, 0, 0); ring.rotateX(1.2); live.add(ring); }
           const g = new THREE.Sprite(new THREE.SpriteMaterial({ map: spark, color: b[1], transparent: true, opacity: 0.6, depthWrite: false })); g.position.copy(m.position); g.scale.setScalar(b[2] * 15); live.add(g);
-          const l = label(tb(v.body as "Sun"), "#FFFFFF", 1.7); l.position.set(...point(v.alt + 3.4, v.az, 26)); live.add(l);
+          const l = label(tb(v.body as "Sun"), "#FFFFFF", 1.7); l.position.set(...point(v.alt - 3.6, v.az, 26)); live.add(l);
         }
         const sun = seen.find((x) => x.body === "Sun"); (sky.material as unknown as { uniforms: { sun: { value: number } } }).uniforms.sun.value = sun ? sun.alt : -20;
         const day = sun ? Math.max(0, Math.min(1, (sun.alt + 14) / 20)) : 0; (back.material as { opacity: number }).opacity = 0.55 * (1 - day * 0.85);

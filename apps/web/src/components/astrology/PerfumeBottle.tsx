@@ -26,7 +26,6 @@ export function PerfumeBottle({ sign, notes, label, className }: { sign: Sign; n
     if (!el) return;
     return mountStage(el, ({ THREE, scene, camera, renderer, reduce }) => {
       renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.05;
-      renderer.transmissionResolutionScale = 0.75;
       const cols = NOTES[sign].map((c) => new THREE.Color(c));
       const env = studioLight(THREE, renderer), [low, mid, top] = NOTES[sign];
       // The room: a dark wall with the light of the three notes on it.
