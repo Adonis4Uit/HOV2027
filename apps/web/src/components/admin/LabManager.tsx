@@ -10,7 +10,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { useToast } from "./Toaster";
 import { btnDanger, btnGhost, btnPrimary, Card, inputClass, textareaClass } from "./ui";
 
-export type LabRequest = { id: string; user_id: string; kind: "hunt" | "tradein"; title: string; details: Record<string, string>; status: string; reply: string | null; admin_note: string | null; created_at: string; email?: string | null; name?: string | null };
+export type LabRequest = { id: string; user_id: string; kind: "hunt" | "tradein" | "offer"; title: string; details: Record<string, string>; status: string; reply: string | null; admin_note: string | null; created_at: string; email?: string | null; name?: string | null };
 type L3 = Record<"pl" | "en" | "it", string>;
 const STATUSES = ["open", "found", "offered", "accepted", "declined", "closed"] as const;
 const WHERE: Record<LabKey, string> = { birthdayCapsule: "/birthday#capsule", wheel: "/wardrobe#wheel", tension: "/wardrobe#tension", decans: "/wardrobe#decans", scent: "/wardrobe#scent", palette: "/wardrobe#palette", sound: "/wardrobe#sound", light: "/wardrobe#light", story: "/wardrobe#story", today: "/today", datenight: "/date-night", certificate: "/account/certificates", measures: "/shop/…", hunt: "/hunt", tradein: "/trade-in", club: "/account/club", birthday: "/wardrobe#birthday", horoscope: "/horoscope", look: "/shop/…" };
@@ -46,6 +46,7 @@ const T = {
   all: { pl: "Wszystkie", en: "All", it: "Tutte" },
   hunt: { pl: "Poszukiwania", en: "Treasure hunt", it: "Caccia al tesoro" },
   tradein: { pl: "Wymiany", en: "Trade-in", it: "Permute" },
+  offer: { pl: "Oferty", en: "Offers", it: "Offerte" },
   none: { pl: "Brak próśb.", en: "No requests.", it: "Nessuna richiesta." },
   reply: { pl: "Odpowiedź dla klientki (widzi ją w profilu)", en: "Reply to the member (shown on their page)", it: "Risposta al cliente (la vede nella sua pagina)" },
   note: { pl: "Notatka wewnętrzna", en: "Internal note", it: "Nota interna" },
@@ -67,7 +68,7 @@ export function LabManager({ initial, requests }: { initial: LabSettings; reques
   const router = useRouter();
   const [lab, setLab] = useState(initial);
   const [busy, start] = useTransition();
-  const [kind, setKind] = useState<"all" | "hunt" | "tradein">("all");
+  const [kind, setKind] = useState<"all" | "hunt" | "tradein" | "offer">("all");
   const save = (next: LabSettings) => {
     setLab(next);
     start(async () => {
@@ -117,7 +118,7 @@ export function LabManager({ initial, requests }: { initial: LabSettings; reques
 
       <Card title={`${t("requests")} · ${requests.filter((r) => r.status === "open").length}`} action={
         <div className="flex gap-1 rounded-full bg-black/5 p-0.5 text-xs dark:bg-white/10">
-          {(["all", "hunt", "tradein"] as const).map((k) => <button key={k} type="button" onClick={() => setKind(k)} className={cn("rounded-full px-3 py-1.5", kind === k && "bg-white shadow-sm dark:bg-[#2A272E]")}>{t(k)}</button>)}
+          {(["all", "hunt", "tradein", "offer"] as const).map((k) => <button key={k} type="button" onClick={() => setKind(k)} className={cn("rounded-full px-3 py-1.5", kind === k && "bg-white shadow-sm dark:bg-[#2A272E]")}>{t(k)}</button>)}
         </div>
       }>
         {!list.length ? <p className="text-sm text-black/55 dark:text-white/55">{t("none")}</p> : (

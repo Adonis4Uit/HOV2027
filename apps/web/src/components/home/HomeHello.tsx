@@ -38,7 +38,7 @@ export function HomeHello() {
         </div>
         <div className="min-w-0">
           <p className="hidden font-display text-[clamp(2.2rem,3.6vw,3.4rem)] leading-none md:block">{t(`hello.${part}`)}</p>
-          <p className="text-[16px] leading-relaxed md:mt-3">{t("moon", { phase: ((tp.raw("phases") as string[])[phase] ?? "").toLowerCase(), sign: tin(sign) })} {t(`say.${phase}` as "say.0")} <Link href="/numerology" className="underline decoration-gold/60 underline-offset-4">{t("number", { n })}</Link></p>
+          <p className="text-[16px] leading-relaxed md:mt-3">{t("moon", { phase: (tp.raw("phases") as string[])[phase] ?? "", sign: tin(sign) })} {t(`say.${phase}` as "say.0")} <Link href="/numerology" className="underline decoration-gold/60 underline-offset-4">{t("number", { n })}</Link></p>
           <p className="mt-5 text-[13px] text-muted">{t("three")}</p>
           <ul className="mt-2 grid gap-2 sm:grid-cols-3">
             {three.map(([kind, href]) => <li key={kind}><Link href={href} className="group flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-hairline px-4 py-2.5 transition-colors hover:border-gold"><span className="min-w-0"><span className="block text-[13px] text-gold">{t(kind)}</span><span className="block text-[15px] leading-snug">{t(`go.${href.replace(/[^a-z]/g, "")}` as "go.journal")}</span></span><span aria-hidden className="shrink-0 text-muted transition-transform group-hover:translate-x-1">→</span></Link></li>)}

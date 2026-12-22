@@ -3650,7 +3650,8 @@
         "dates": "Date buone",
         "kind": "Bambini e marchi",
         "scratch": "Gratta la Luna",
-        "memory": "Memory"
+        "memory": "Memory",
+        "steps": "I nove gradini"
       }
     },
     "scanner": {
@@ -10204,7 +10205,8 @@
     "dates": "Date buone",
     "kind": "Bambini e marchi",
     "scratch": "Gratta la Luna",
-    "memory": "Memory"
+    "memory": "Memory",
+    "steps": "I nove gradini"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -11106,5 +11108,74 @@
     "again": "Nuova partita",
     "glyph": "Simbolo di {sign}",
     "closed": "Carta coperta {n}"
+  },
+  "MakeOffer": {
+    "title": "Fai un'offerta",
+    "lead": "Ogni capo è unico, ma ti ascoltiamo volentieri. L'offerta più bassa che possiamo valutare: {least}. Rispondiamo di persona.",
+    "sum": "La tua offerta ({currency})",
+    "note": "Due parole (se vuoi)",
+    "send": "Invia l'offerta",
+    "signIn": "Per fare un'offerta serve un account: lì troverai la risposta.",
+    "login": "Accedi",
+    "yours": "La tua offerta: {sum}.",
+    "withdraw": "Ritira l'offerta",
+    "st": {
+      "open": "in attesa di risposta",
+      "offered": "abbiamo risposto",
+      "accepted": "accettata",
+      "found": "abbiamo risposto"
+    },
+    "msg": {
+      "sent": "Offerta inviata. La risposta comparirà qui.",
+      "low": "Scrivi una cifra da {least} in su, sotto il prezzo.",
+      "many": "Hai già molte richieste aperte: aspetta una risposta.",
+      "error": "Non è stato possibile inviarla. Riprova."
+    }
+  },
+  "NineSteps": {
+    "kicker": "L'anno personale",
+    "title": "I nove gradini",
+    "lead": "Gli anni vanno a nove a nove, come una scala. Scrivi la data di nascita: vedrai su quale gradino sei e che cosa ti aspetta più su.",
+    "date": "Data di nascita",
+    "step": "Anno {n}",
+    "here": "sei qui",
+    "y": {
+      "1": {
+        "t": "L'inizio",
+        "d": "Pianti il seme. Osa una prima volta, anche nei vestiti: una cosa che non indossi mai."
+      },
+      "2": {
+        "t": "L'attesa in due",
+        "d": "Le cose crescono sottoterra. Contano i legami, la pazienza e i tessuti morbidi."
+      },
+      "3": {
+        "t": "La fioritura",
+        "d": "Esci, parli, crei. Un anno di colore e di foto che resteranno."
+      },
+      "4": {
+        "t": "Le fondamenta",
+        "d": "Ordine in casa, nel lavoro e nell'armadio. Compra poco, ma per anni."
+      },
+      "5": {
+        "t": "La svolta",
+        "d": "Il vento cambia: viaggi, incontri, un taglio nuovo. Lascia spazio in valigia."
+      },
+      "6": {
+        "t": "L'anno di Venere",
+        "d": "Amore, casa, bellezza. Ti prendi cura degli altri, ma tieni del tempo anche per te."
+      },
+      "7": {
+        "t": "Il silenzio",
+        "d": "Rallenti e guardi dentro. Blu profondo, libri, meno rumore."
+      },
+      "8": {
+        "t": "Il raccolto",
+        "d": "Lavoro e denaro restituiscono quello che hai messo. Vestiti per il ruolo che vuoi."
+      },
+      "9": {
+        "t": "La chiusura",
+        "d": "Saluti quello che è finito e fai spazio. Regala i vestiti che non ti somigliano più."
+      }
+    }
   }
 }

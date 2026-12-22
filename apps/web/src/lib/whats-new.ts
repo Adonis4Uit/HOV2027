@@ -22,6 +22,14 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "make-offer", date: "2026-12-22", area: "shop", page: "/shop", admin: "/admin/lab", toggle: { set: "feature", key: "makeOffer" },
+    title: l("Zaproponuj cenę (wyłączone)", "Make an offer (off)", "Fai un'offerta (spento)"),
+    what: l("Klientka proponuje cenę rzeczy, a ty przyjmujesz, odmawiasz albo odpisujesz. Najniższa oferta to połowa ceny.", "A client proposes a price for a piece; you accept, decline or write back. The lowest offer is half the price.", "Chi compra propone un prezzo per un capo; tu accetti, rifiuti o rispondi. L'offerta più bassa è metà del prezzo."),
+    where: l("Włącz w Admin › Extra › Przełączniki. Oferty czytasz w Admin › Venus Lab › Prośby.", "Turn it on in Admin › Extras › Switches. You read the offers in Admin › Venus Lab › Requests.", "Si accende in Admin › Extra › Interruttori. Le offerte si leggono in Admin › Venus Lab › Richieste.") },
+  { id: "nine-steps", date: "2026-12-22", area: "oracle", page: "/numerology#steps", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "nineSteps" },
+    title: l("Dziewięć stopni", "The nine steps", "I nove gradini"),
+    what: l("Rok osobisty jako schody: na którym stopniu stoisz, w którym roku będziesz na następnym i jak się na to ubrać.", "The personal year as a staircase: the step you stand on, the year of the next one and how to dress for it.", "L'anno personale come una scala: il gradino su cui sei, l'anno del prossimo e come vestirti."),
+    where: l("Numerologia oraz aplikacja › Wyrocznia.", "Numerology, and app › Oracle.", "Numerologia, e app › Oracolo.") },
   { id: "home-hello", date: "2026-12-22", area: "site", page: "/", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "homeHello" },
     title: l("Strona główna wita się z tobą", "The Home says hello", "La Home ti saluta"),
     what: l("Powitanie zależne od godziny, Księżyc, liczba dnia i trzy pomysły na trzy minuty, codziennie inne.", "A hello that follows the hour, the Moon, the number of the day and three ideas for three minutes, new every day.", "Un saluto secondo l'ora, la Luna, il numero del giorno e tre idee per tre minuti, diverse ogni giorno."),

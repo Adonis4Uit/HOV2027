@@ -88,7 +88,7 @@ I10. **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio 
 31. Mini corso di numerologia in sette lezioni.
 
 **Account**
-32. Livelli del club con vantaggi chiari.
+32. Festa del club: un piccolo regalo quando sali di livello.
 33. Un diario solo per carte, rituali, note e letture.
 34. Il tuo armadio: capi comprati, quando li hai indossati, cura.
 35. Emblema del segno come foto del profilo.
@@ -118,7 +118,7 @@ I10. **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio 
 53. Copia di sicurezza dei testi e delle impostazioni con un clic.
 54. «Guarda come una cliente»: il sito con gli occhi di chi non è del team.
 55. Riepilogo della settimana via email.
-56. Modifica di molti capi insieme: prezzo, categoria, stato.
+56. Duplica un capo o un articolo con un tocco, per partire da uno già pronto.
 57. Etichetta con codice QR per ogni capo in magazzino.
 58. Statistiche delle ricerche: cosa cercano e non trovano.
 59. Centro avvisi unico con «già visto».

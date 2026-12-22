@@ -19,6 +19,7 @@ import { getOracleHelpers } from "@/lib/oracle";
 import { pickLang } from "@/lib/tarot";
 import { AroundNumbers } from "@/components/numerology/AroundNumbers";
 import { GoodDates } from "@/components/numerology/GoodDates";
+import { NineSteps } from "@/components/numerology/NineSteps";
 import { LifePeaks } from "@/components/numerology/LifePeaks";
 import { NameNumber } from "@/components/numerology/NameNumber";
 import { getSettings } from "@/lib/settings";
@@ -46,7 +47,7 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
   const today = dayNumber();
   const tn = await getTranslations("PageNav");
   const f = (await getSettings()).features;
-  const chapters = ([["numbers", true], ["angel", await sectionOn("angelHours")], ["name", f.nameNumber !== false], ["around", f.aroundNumbers !== false], ["peaks", f.lifePeaks !== false], ["dates", f.goodDates !== false], ["couple", true], ["square", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
+  const chapters = ([["numbers", true], ["angel", await sectionOn("angelHours")], ["name", f.nameNumber !== false], ["around", f.aroundNumbers !== false], ["peaks", f.lifePeaks !== false], ["steps", f.nineSteps !== false], ["dates", f.goodDates !== false], ["couple", true], ["square", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   const todayMeaning = meaning(today);
   return (
     <>
@@ -93,6 +94,7 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
       <section className="mx-auto max-w-[1440px] hov-x pt-16 md:pt-20">
         <NumberCompat />
       </section>
+      {f.nineSteps !== false && <section id="steps" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-24 md:pt-32"><NineSteps /></section>}
       {f.goodDates !== false && <section id="dates" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-24 md:pt-32"><GoodDates /></section>}
       <section id="couple" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-16 md:pt-20">
         <CoupleNumbers />

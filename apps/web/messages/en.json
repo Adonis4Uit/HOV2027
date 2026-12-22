@@ -3650,7 +3650,8 @@
         "dates": "Good dates",
         "kind": "Child and brand",
         "scratch": "Scratch the Moon",
-        "memory": "Memory"
+        "memory": "Memory",
+        "steps": "The nine steps"
       }
     },
     "scanner": {
@@ -10204,7 +10205,8 @@
     "dates": "Good dates",
     "kind": "Child and brand",
     "scratch": "Scratch the Moon",
-    "memory": "Memory"
+    "memory": "Memory",
+    "steps": "The nine steps"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -11106,5 +11108,74 @@
     "again": "New game",
     "glyph": "Glyph of {sign}",
     "closed": "Closed card {n}"
+  },
+  "MakeOffer": {
+    "title": "Make an offer",
+    "lead": "Every piece is unique, but we are happy to listen. The lowest offer we can consider: {least}. We answer in person.",
+    "sum": "Your offer ({currency})",
+    "note": "A few words (if you like)",
+    "send": "Send the offer",
+    "signIn": "To make an offer you need an account: the answer will be there.",
+    "login": "Sign in",
+    "yours": "Your offer: {sum}.",
+    "withdraw": "Withdraw the offer",
+    "st": {
+      "open": "waiting for an answer",
+      "offered": "we answered",
+      "accepted": "accepted",
+      "found": "we answered"
+    },
+    "msg": {
+      "sent": "Offer sent. The answer will appear here.",
+      "low": "Write a sum from {least}, below the price.",
+      "many": "You already have many open requests: wait for an answer.",
+      "error": "It could not be sent. Try again."
+    }
+  },
+  "NineSteps": {
+    "kicker": "The personal year",
+    "title": "The nine steps",
+    "lead": "Years go by nines, like a staircase. Type your birth date: you will see the step you stand on and what waits above.",
+    "date": "Birth date",
+    "step": "Year {n}",
+    "here": "you are here",
+    "y": {
+      "1": {
+        "t": "The beginning",
+        "d": "You plant the seed. Dare a first time, in your clothes too: one thing you never wear."
+      },
+      "2": {
+        "t": "Waiting in two",
+        "d": "Things grow under the ground. Bonds, patience and soft fabrics count."
+      },
+      "3": {
+        "t": "The bloom",
+        "d": "You go out, speak, create. A year of colour and of photos that will stay."
+      },
+      "4": {
+        "t": "The foundations",
+        "d": "Order at home, at work and in the wardrobe. Buy little, but for years."
+      },
+      "5": {
+        "t": "The turn",
+        "d": "The wind changes: travels, meetings, a new haircut. Leave room in the suitcase."
+      },
+      "6": {
+        "t": "The year of Venus",
+        "d": "Love, home, beauty. You care for others, but keep some time for yourself."
+      },
+      "7": {
+        "t": "The quiet",
+        "d": "You slow down and look inside. Deep blue, books, less noise."
+      },
+      "8": {
+        "t": "The harvest",
+        "d": "Work and money give back what you put in. Dress for the role you want."
+      },
+      "9": {
+        "t": "The closing",
+        "d": "You say goodbye to what is over and make room. Pass on the clothes that are no longer you."
+      }
+    }
   }
 }

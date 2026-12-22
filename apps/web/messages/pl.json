@@ -3650,7 +3650,8 @@
         "dates": "Dobre daty",
         "kind": "Dziecko i marka",
         "scratch": "Zdrap Księżyc",
-        "memory": "Memory"
+        "memory": "Memory",
+        "steps": "Dziewięć stopni"
       }
     },
     "scanner": {
@@ -10204,7 +10205,8 @@
     "dates": "Dobre daty",
     "kind": "Dziecko i marka",
     "scratch": "Zdrap Księżyc",
-    "memory": "Memory"
+    "memory": "Memory",
+    "steps": "Dziewięć stopni"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -11106,5 +11108,74 @@
     "again": "Nowa partia",
     "glyph": "Symbol: {sign}",
     "closed": "Zakryta karta {n}"
+  },
+  "MakeOffer": {
+    "title": "Zaproponuj cenę",
+    "lead": "Każda rzecz jest jedyna, ale chętnie posłuchamy. Najniższa możliwa oferta: {least}. Odpowiadamy osobiście.",
+    "sum": "Twoja oferta ({currency})",
+    "note": "Kilka słów (jeśli chcesz)",
+    "send": "Wyślij ofertę",
+    "signIn": "Aby złożyć ofertę, potrzebujesz konta: tam znajdziesz odpowiedź.",
+    "login": "Zaloguj się",
+    "yours": "Twoja oferta: {sum}.",
+    "withdraw": "Wycofaj ofertę",
+    "st": {
+      "open": "czeka na odpowiedź",
+      "offered": "mamy odpowiedź",
+      "accepted": "przyjęta",
+      "found": "mamy odpowiedź"
+    },
+    "msg": {
+      "sent": "Oferta wysłana. Odpowiedź pojawi się tutaj.",
+      "low": "Wpisz kwotę od {least}, niższą niż cena.",
+      "many": "Masz już wiele otwartych próśb: poczekaj na odpowiedź.",
+      "error": "Nie udało się wysłać. Spróbuj ponownie."
+    }
+  },
+  "NineSteps": {
+    "kicker": "Rok osobisty",
+    "title": "Dziewięć stopni",
+    "lead": "Lata idą po dziewięć, jak schody. Wpisz datę urodzenia: zobaczysz, na którym stopniu stoisz i co czeka wyżej.",
+    "date": "Data urodzenia",
+    "step": "Rok {n}",
+    "here": "jesteś tutaj",
+    "y": {
+      "1": {
+        "t": "Początek",
+        "d": "Sadzisz ziarno. Odważ się na pierwszy raz, także w stroju: jedna rzecz, której nigdy nie nosisz."
+      },
+      "2": {
+        "t": "Czekanie we dwoje",
+        "d": "Rzeczy rosną pod ziemią. Liczą się więzi, cierpliwość i miękkie tkaniny."
+      },
+      "3": {
+        "t": "Kwitnienie",
+        "d": "Wychodzisz do ludzi, mówisz, tworzysz. Rok koloru i zdjęć, które zostaną."
+      },
+      "4": {
+        "t": "Fundamenty",
+        "d": "Porządek w domu, w pracy i w szafie. Kupuj mało, za to na lata."
+      },
+      "5": {
+        "t": "Zwrot",
+        "d": "Wiatr się zmienia: podróże, spotkania, nowa fryzura. Zostaw miejsce w walizce."
+      },
+      "6": {
+        "t": "Rok Wenus",
+        "d": "Miłość, dom, piękno. Dbasz o innych, ale zarezerwuj czas także dla siebie."
+      },
+      "7": {
+        "t": "Cisza",
+        "d": "Zwalniasz i zaglądasz do środka. Ciemny błękit, książki, mniej hałasu."
+      },
+      "8": {
+        "t": "Zbiory",
+        "d": "Praca i pieniądze oddają to, co włożyłaś. Ubierz się na stanowisko, które chcesz."
+      },
+      "9": {
+        "t": "Zamknięcie",
+        "d": "Żegnasz to, co skończone, i robisz miejsce. Oddaj ubrania, które już nie są twoje."
+      }
+    }
   }
 }

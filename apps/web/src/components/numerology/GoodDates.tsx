@@ -19,7 +19,8 @@ export function GoodDates() {
   useEffect(() => setNow(new Date()), []);
   useEffect(() => { if (birth.ready && birth.date) setDate((d) => d || birth.date); }, [birth.ready, birth.date]);
   const ok = /^(19|20)\d{2}-\d{2}-\d{2}$/.test(date);
-  const list = now ? goodDates(aim, now, ok ? date : null).slice(0, 6) : [];
+  // No more than two days with the same numbers, so that there is a real choice.
+  const seen = new Map<string, number>(), list = (now ? goodDates(aim, now, ok ? date : null) : []).filter((x) => { const k = `${x.day}-${x.mine}`, n = (seen.get(k) ?? 0) + 1; seen.set(k, n); return n <= 2; }).slice(0, 6);
   const top = list[0]?.score ?? 1;
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-12">
