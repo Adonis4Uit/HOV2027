@@ -29,6 +29,14 @@ principale»; a ogni caricamento due versioni (originale + copia leggera `.light
   con elemento e palette, rail a scatto, due versioni delle immagini, matrice a schermo intero semi-3D, pagine dei 22
   arcani maggiori (/tarot/1-22) con galleria, quadrato di Pitagora interattivo, Mercurio e Marte nei passaporti.
 
+## Da approvare — aspetto uguale per tutte le pagine (26–28, proposta del 22/12)
+Il testo originale dei punti 26–28 è andato perso; questa è una proposta nuova, fatta guardando il codice di tutte le pagine.
+- 26 **Stessa testata per le pagine interne**: oggi i titoli hanno decine di misure diverse e il link «←» è fatto a mano in modi diversi,
+  o manca (guida alla cura, pezzi venduti, podcast). Una testata sola: dove sei, titolo, due righe, torna indietro.
+- 27 **Stessi margini**: sul telefono circa 24 pagine hanno il bordo di 16 px e 45 di 24 px. Un margine solo e tre larghezze (lettura, media, piena).
+- 28 **Mai un vicolo cieco**: in fondo alle pagine interne «Continua da qui» con 3–4 pagine collegate (oggi ce l'hanno solo i centri),
+  e lo stesso riquadro quando una lista è vuota.
+
 ## Approvate il 20/12 sera — le 120 nuove (1-30 con le note di Adonis; 31-120 in attesa)
 Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa il look»).
 - 1 Completa il look (fatto, senza IA) · 2 prova colore da foto (pelle e capelli) · 3 asta lampo 24 h con conto alla

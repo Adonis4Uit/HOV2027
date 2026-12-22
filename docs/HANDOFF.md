@@ -2655,3 +2655,7 @@ virgo	21.5	Brigitte Bardot	1934-09-28
     saw every client's orders there (clients always saw only their own). Now `.eq("user_id", …)`. «14 dni · 14 days» translated.
   - Preview without a build: `/home/claude/prev` (esbuild + tailwindcss from /opt/npm-tools + mocked data, Playwright at 390 and
     1280 px): real components, real CSS, fake fonts and data. Type check: ~/tsccheck needs `packages/astro` built first (tsc98).
+- 11:5x proposal for 26–28 written in docs/it/IDEE.md (one inner-page heading, same margins, «go on from here» blocks): waiting for the owner. 9d138ae pushed to main (tsc99 exit 0).
+- 11:53 live check: commit 9d138ae is the live build (new code found in the live chunks, server restarted, no errors in stderr).
+  NOT tested: the account with a real login, a real save in Admin › Sections › «Panoramica dell'account».
+  NEXT: the owner's yes/no on 26–28; possible parity: «Da fare adesso» in the HOV APP (components/hovapp/MeView.tsx).
