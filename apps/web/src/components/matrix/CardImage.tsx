@@ -34,7 +34,7 @@ export function CardImage({ src, alt, sizes, className, fit = "cover", priority 
         sizes={sizes}
         preload={priority && !swapped}
         loading={priority && swapped ? "eager" : undefined}
-        quality={90}
+        quality={75}
         unoptimized={isReadyCard(s)}
         placeholder={swapped ? "empty" : placeholderFor(s)}
         onLoad={() => setLoaded(id)}

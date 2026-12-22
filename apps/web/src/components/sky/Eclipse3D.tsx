@@ -2,6 +2,7 @@
 // 3D idea 15 (approved 22/12): an eclipse seen from space. The Moon crosses the line between the Sun and the Earth (or the shadow
 // of the Earth), the shadow travels over the globe, and a small window shows what we see from the ground. Sizes and
 // distances are drawn closer than they are: the scene says so.
+import { planetMap } from "@/lib/light-img";
 import { useEffect, useRef, useState } from "react";
 import { mountStage, PLANET_MAPS } from "@/lib/stage3d";
 import { burningSun, fitDistance, stars } from "@/lib/stage3d-kit";
@@ -47,8 +48,8 @@ export function Eclipse3D({ kind, labels: t, className }: { kind: EclipseKind; l
       }));
       root.add(moon);
       const tl = new THREE.TextureLoader().setCrossOrigin("anonymous");
-      tl.load(PLANET_MAPS + "earth.jpg", (x) => { earthU.map.value = x; earthU.has.value = 1; });
-      tl.load(PLANET_MAPS + "moon.jpg", (x) => { moonU.map.value = x; moonU.has.value = 1; });
+      tl.load(planetMap(PLANET_MAPS + "earth.jpg"), (x) => { earthU.map.value = x; earthU.has.value = 1; });
+      tl.load(planetMap(PLANET_MAPS + "moon.jpg"), (x) => { moonU.map.value = x; moonU.has.value = 1; });
       // The path of the Moon and the shadow in space.
       const pts: InstanceType<typeof THREE.Vector3>[] = [];
       for (let i = 0; i <= 160; i++) { const a = (i / 160) * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * DIST, 0, Math.sin(a) * DIST)); }

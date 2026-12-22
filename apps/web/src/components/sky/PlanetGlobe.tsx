@@ -4,6 +4,7 @@
 // - The Sun lights it from the right side for today's date (phase as seen from the Earth, worked out on the page).
 // - Drag sideways to turn it (the page still scrolls up and down with a finger), + / − to zoom, it turns by itself
 //   unless the visitor asked for reduced motion; it stops when off screen. Without WebGL the page's picture shows instead.
+import { planetMap } from "@/lib/light-img";
 import { useEffect, useRef, useState } from "react";
 import { glSeat } from "@/lib/gl-budget";
 import type * as T from "three";
@@ -194,7 +195,7 @@ export function PlanetGlobe({ planet, colours, phase, east, fallback, labels, cl
       // The real map: swap it in when it arrives (the painted one stays if it fails).
       const loader = new THREE.TextureLoader();
       loader.setCrossOrigin("anonymous");
-      if (real) loader.load(MAPS_BASE + MAP[planet], (real) => {
+      if (real) loader.load(planetMap(MAPS_BASE + MAP[planet], true), (real) => {
         if (stop) { real.dispose(); return; }
         real.colorSpace = THREE.SRGBColorSpace;
         real.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());

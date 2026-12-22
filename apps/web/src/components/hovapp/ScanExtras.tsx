@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { lightImg } from "@/lib/light-img";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useFeature } from "@/components/ui/SiteUi";
@@ -412,7 +413,7 @@ function PaletteShop({ season, hasScan, pieces }: { season: Season; hasScan: boo
           {list.map((x) => (
             <SiteLink key={x.slug} href={`/shop/${x.slug}`} className="group min-w-0 overflow-hidden rounded-2xl border border-white/10">
               <span className="relative block aspect-[3/4] bg-white/5">
-                {x.img && <img src={x.img} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />}
+                {x.img && <img {...lightImg(x.img, 192)} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />}
                 <span className="absolute top-2 right-2">{sw(x.h, "h-5 w-5")}</span>
               </span>
               <span className="block p-2.5">

@@ -1,3 +1,4 @@
+import { lightImg } from "@/lib/light-img";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getUiMedia } from "@/lib/site-media";
@@ -25,7 +26,7 @@ export default async function AppScanner({ params }: { params: Promise<{ locale:
         {CARDS.map((c, i) => (
           <Link key={c.key} href={c.href} className="group relative block min-h-[15.5rem] overflow-hidden rounded-[2rem] border border-white/10 bg-[color:var(--app-panel)] transition-transform duration-500 hover:-translate-y-0.5 hover:border-[color:var(--app-gold)]/60 sm:min-h-[17rem]" style={{ animation: `hov-app-in .7s ${i * 110}ms backwards` }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={media[c.img]} alt="" loading={i ? "lazy" : "eager"} className="absolute inset-0 h-full w-full object-cover opacity-90 transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]" />
+            <img {...lightImg(media[c.img], 390)} alt="" loading={i ? "lazy" : "eager"} className="absolute inset-0 h-full w-full object-cover opacity-90 transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]" />
             <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(var(--app-deep)/.94)_0%,rgb(var(--app-deep)/.72)_42%,rgb(var(--app-deep)/.1)_100%)]" />
             {c.scan && <span aria-hidden className="pointer-events-none absolute inset-x-0 h-20 animate-[hov-scanline_3.4s_ease-in-out_infinite] bg-[linear-gradient(180deg,transparent,rgb(var(--app-halo)/.35)_85%,var(--app-glow))] mix-blend-screen" style={{ animationDelay: `${i * 0.9}s` }} />}
             <span className="relative flex h-full min-h-[15.5rem] max-w-[19rem] flex-col justify-end p-6 sm:min-h-[17rem] sm:p-8">

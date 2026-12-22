@@ -1,3 +1,4 @@
+import { lightImg } from "@/lib/light-img";
 import { PageTitle } from "@/components/ui/InnerHead";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Icon } from "@/components/icons/Icon";
@@ -28,7 +29,7 @@ export async function LegalPage({ slug, locale }: { slug: LegalSlug; locale: str
     {banner && (
       <div className="hov-legal-banner relative mx-auto h-[clamp(180px,30vw,340px)] max-w-[1440px] overflow-hidden" data-noprint aria-hidden>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={banner} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <img {...lightImg(banner, 828)} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className={`absolute inset-0 bg-gradient-to-b ${s.legal.bannerTone === "dark" ? "from-black/45 via-black/40" : s.legal.bannerTone === "light" ? "from-white/25 via-white/15" : "from-black/10 via-black/10"} to-[var(--color-bg,#0C0B0D)]`} />
       </div>
     )}

@@ -1,3 +1,4 @@
+import { lightImg } from "@/lib/light-img";
 import { EmptyBox } from "@/components/ui/EmptyBox";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Icon } from "@/components/icons/Icon";
@@ -30,7 +31,7 @@ export default async function MyReports({ params }: { params: Promise<{ locale: 
               <div className="flex min-w-0 items-center gap-4">
                 {p?.icon ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.icon} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" />
+                  <img {...lightImg(p.icon, 64)} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" />
                 ) : <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-gold text-gold"><Icon name="journal" className="h-6 w-6" /></span>}
                 <div className="min-w-0">
                   <p className="text-[10px] tracking-[0.24em] text-muted uppercase">#{r.number} · {fmt.dateTime(new Date(r.created_at), { dateStyle: "medium" })}</p>

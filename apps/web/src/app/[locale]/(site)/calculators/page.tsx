@@ -1,3 +1,4 @@
+import { lightImg } from "@/lib/light-img";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { OracleNav } from "@/components/oracle/OracleNav";
@@ -48,7 +49,7 @@ export default async function CalculatorsPage({ params }: { params: Promise<{ lo
           <Link key={k} href={href} className="group flex min-h-40 flex-col overflow-hidden rounded-xl border border-hairline p-6 transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_24px_50px_-30px_rgba(0,0,0,.5)]">
             {PIC[k] && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={`/media/reports/${PIC[k]}.webp`} alt="" loading="lazy" className="-mx-6 -mt-6 mb-5 aspect-[16/9] w-[calc(100%+3rem)] max-w-none rounded-t-xl object-cover transition duration-700 group-hover:scale-[1.02]" />
+              <img {...lightImg(`/media/reports/${PIC[k]}.webp`, 390)} alt="" loading="lazy" className="-mx-6 -mt-6 mb-5 aspect-[16/9] w-[calc(100%+3rem)] max-w-none rounded-t-xl object-cover transition duration-700 group-hover:scale-[1.02]" />
             )}
             <span className="flex items-center justify-between gap-3">
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold/10 text-gold transition group-hover:bg-gold group-hover:text-bg"><Icon name={ic} className="h-6 w-6" /></span>

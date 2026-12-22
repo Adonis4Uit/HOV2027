@@ -1,3 +1,4 @@
+import { lightImg } from "@/lib/light-img";
 import { DeckFace, DeckText } from "@/components/matrix/DeckBits";
 import { getOracleHelpers } from "@/lib/oracle";
 import Image from "next/image";
@@ -122,7 +123,7 @@ export default async function AccountOverview({ params, searchParams }: { params
                 <Link href={`/account/reports/${g.id}`} className="group flex items-center gap-4 py-3">
                   {set.gen.products[g.product]?.icon ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={set.gen.products[g.product]!.icon} alt="" className="h-11 w-11 shrink-0 rounded-lg object-cover" />
+                    <img {...lightImg(set.gen.products[g.product]!.icon, 64)} alt="" className="h-11 w-11 shrink-0 rounded-lg object-cover" />
                   ) : <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline text-gold"><Icon name="journal" className="h-5 w-5" /></span>}
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-display text-lg leading-tight group-hover:text-gold">{label(g)}</span>

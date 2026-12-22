@@ -1,4 +1,5 @@
 "use client";
+import { lightImg } from "@/lib/light-img";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useEffect, useRef, useState } from "react";
 import { emblemSrc } from "@/components/ui/SignGlyph";
@@ -93,7 +94,7 @@ export function AffinityWheel({ sign, harmony, complement, opposite, names, labe
             style={{ left: `${(p.x / 500) * 100}%`, top: `${(p.y / 500) * 100}%`, width: big ? "17%" : "11%", opacity: r === "other" ? 0.35 : 1, filter: big ? "drop-shadow(0 0 18px rgba(201,164,106,.6))" : undefined }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={emblems?.[s] || emblemSrc(s)} alt="" className="aspect-square w-full object-contain" />
+            <img {...lightImg(emblems?.[s] || emblemSrc(s), 128)} alt="" className="aspect-square w-full object-contain" />
             {armed === s && s !== sign && (
               <span aria-hidden className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 animate-[hov-fade-in_.3s_both] rounded-full bg-ink px-2.5 py-1 text-[9px] tracking-[0.16em] whitespace-nowrap text-bg uppercase shadow-lg">{labels.again ?? "Tap again"} ↻</span>
             )}

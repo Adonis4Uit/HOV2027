@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { lightImg } from "@/lib/light-img";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
 import type { ReportCard, ReportFact } from "@/lib/report-visuals";
@@ -23,7 +24,7 @@ export function ReportHero({ banner, kicker, facts, cards, app = false }: { bann
     <div className="space-y-5">
       {banner !== null && (
         <div className="relative overflow-hidden rounded-2xl bg-[#140d18] text-[#F3E9DC]">
-          {banner && <img src={banner} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+          {banner && <img {...lightImg(banner, 828)} alt="" className="absolute inset-0 h-full w-full object-cover" />}
           <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/10 to-black/45" />
           <div className="relative flex min-h-[150px] flex-col items-center justify-center px-6 py-8 text-center sm:min-h-[190px]">
             <p className="text-[10px] tracking-[0.5em] text-[#F3E9DC]/85 uppercase">House of</p>
@@ -48,7 +49,7 @@ export function ReportHero({ banner, kicker, facts, cards, app = false }: { bann
         <div className="flex justify-center gap-3 sm:gap-5">
           {cards.map((c) => (
             <figure key={c.n} className="w-[30%] max-w-[150px] text-center">
-              <div className="relative aspect-[2/3] overflow-hidden rounded-lg shadow-lg ring-1 ring-[#C6A15B]/40"><img src={c.img} alt="" className="h-full w-full object-cover" /></div>
+              <div className="relative aspect-[2/3] overflow-hidden rounded-lg shadow-lg ring-1 ring-[#C6A15B]/40"><img {...lightImg(c.img, 128)} alt="" className="h-full w-full object-cover" /></div>
               <figcaption className={cn("mt-2 text-[9.5px] tracking-[0.16em] uppercase", app ? "text-[color:var(--app-ink)]/60" : "text-muted")}>{c.label}</figcaption>
               <p className={cn("text-xs", app ? "text-[color:var(--app-ink)]" : "text-ink")}>{c.title}</p>
             </figure>
@@ -76,7 +77,7 @@ export function ReportClosing({ banner }: { banner: string | null }) {
     <div className="mt-10 space-y-4">
       <AstralStrip />
       <div className="relative overflow-hidden rounded-2xl bg-[#140d18] text-[#F3E9DC]">
-        {banner && <img src={banner} alt="" className="absolute inset-0 h-full w-full object-cover opacity-80" />}
+        {banner && <img {...lightImg(banner, 828)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-80" />}
         <span aria-hidden className="absolute inset-0 bg-black/35" />
         <div className="relative flex min-h-[110px] flex-col items-center justify-center px-6 py-6 text-center">
           <p className="font-display text-2xl tracking-[0.06em]">House of Venus</p>

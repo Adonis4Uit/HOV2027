@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { lightImg } from "@/lib/light-img";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { ELEMENT_OF, type Sign } from "@hov/astro/zodiac";
@@ -117,7 +118,7 @@ export function PassportTools({ cards, signs, signsIn, emblems, moonSign, locale
                       <li key={p.slug}>
                         <Link href={`/shop/${p.slug}`} className="group block">
                           <span className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-white/5">
-                            {p.images?.[0] && <img src={p.images[0]} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
+                            {p.images?.[0] && <img {...lightImg(p.images[0], 256)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
                             {both && <span className="absolute top-2 left-2 rounded-full bg-[#C9A46A] px-2 py-0.5 text-[8px] tracking-[0.16em] text-[#0C0B0D] uppercase">{t("both")}</span>}
                           </span>
                           <span className="mt-2 block truncate text-[13px]">{p.title}</span>

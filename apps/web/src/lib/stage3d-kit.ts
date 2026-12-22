@@ -2,6 +2,7 @@
  * What the 3D scenes share (22/12, after the owner's notes): a framing that never cuts anything at any screen shape, a real burning
  * Sun, round stars, planets with air around them, gold, glass, and coins for the glyphs that always face the visitor.
  */
+import { planetMap } from "@/lib/light-img";
 import type * as T from "three";
 import type { Stage } from "./stage3d";
 
@@ -64,7 +65,7 @@ export function litPlanet(THREE: Three, r: number, url: string, o: { air?: numbe
     vertexShader: "varying vec3 n; varying vec3 w; varying vec2 vu; void main(){ vu = uv; vec4 p = modelMatrix*vec4(position,1.); w = p.xyz; n = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*viewMatrix*p; }",
     fragmentShader: "uniform sampler2D map; uniform float has, night; uniform vec3 sun, base; varying vec3 n; varying vec3 w; varying vec2 vu; void main(){ vec3 c = mix(base, texture2D(map, vu).rgb, has), N = normalize(n); float d = smoothstep(-.18,.42, dot(N, normalize(sun - w))); float f = pow(1. - max(dot(N, normalize(cameraPosition - w)), 0.), 2.6); vec3 o = pow(c*(d*1.28 + night), vec3(.84)); o += vec3(.38,.62,1.)*f*(.12 + d*.6); gl_FragColor = vec4(o, 1.); }",
   }));
-  new THREE.TextureLoader().setCrossOrigin("anonymous").load(url, (t) => { t.anisotropy = 8; u.map.value = t; u.has.value = 1; });
+  new THREE.TextureLoader().setCrossOrigin("anonymous").load(planetMap(url), (t) => { t.anisotropy = 8; u.map.value = t; u.has.value = 1; });
   const group = new THREE.Group(); group.add(mesh);
   if (o.air) {
     const air = new THREE.Mesh(new THREE.SphereGeometry(r * 1.12, 48, 32), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color(o.air) } }, vertexShader: "varying vec3 n; varying vec3 v; void main(){ n = normalize(normalMatrix*normal); vec4 p = modelViewMatrix*vec4(position,1.); v = normalize(-p.xyz); gl_Position = projectionMatrix*p; }", fragmentShader: "uniform vec3 c; varying vec3 n; varying vec3 v; void main(){ float f = pow(max(dot(-n, v), 0.), 2.2); gl_FragColor = vec4(c, f*1.5); }" }));

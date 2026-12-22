@@ -1,3 +1,4 @@
+import { lightImg } from "@/lib/light-img";
 import { InnerHead } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
@@ -34,7 +35,7 @@ export default async function PodcastPage({ params }: { params: Promise<{ locale
         {eps.map((e, i) => (
           <li key={e.id} className="grid gap-4 rounded-[24px] border border-hairline p-5 sm:grid-cols-[120px_1fr] md:p-6">
             <span className="relative flex aspect-square w-24 items-center justify-center overflow-hidden rounded-2xl bg-[#0F0C16] font-display text-3xl text-[#C6A15B] sm:w-full">
-              {e.cover ? <img src={e.cover} alt="" className="absolute inset-0 h-full w-full object-cover" /> : `${String(eps.length - i).padStart(2, "0")}`}
+              {e.cover ? <img {...lightImg(e.cover, 192)} alt="" className="absolute inset-0 h-full w-full object-cover" /> : `${String(eps.length - i).padStart(2, "0")}`}
             </span>
             <div className="min-w-0">
               <p className="font-mono text-[10px] tracking-[0.18em] text-muted uppercase">{fmt.dateTime(new Date(`${e.date}T12:00:00`), { dateStyle: "long" })}</p>

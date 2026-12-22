@@ -1,4 +1,5 @@
 "use client";
+import { lightImg } from "@/lib/light-img";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { useMemo, useRef, useState } from "react";
@@ -83,7 +84,7 @@ export function VenusTraits({ traits, parts = ["palette", "fabrics", "silhouette
                 {traits.fabrics.map((f, i) => (
                   <button key={`${f.name}${i}`} type="button" aria-pressed={stage === i} aria-label={f.name} title={f.name} onClick={() => hang(i, false)} className={cn("relative aspect-square overflow-hidden rounded-[10px] border-2 transition-transform", stage === i ? "scale-105 border-gold" : "border-transparent opacity-80 hover:opacity-100")} style={{ background: f.hex }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {f.img && <img src={f.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
+                    {f.img && <img {...lightImg(f.img, 256)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
                   </button>
                 ))}
               </div>

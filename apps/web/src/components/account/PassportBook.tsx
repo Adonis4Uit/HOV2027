@@ -1,6 +1,7 @@
 "use client";
 // 3D idea 19 (approved 22/12): the Venus passport as a real booklet. The leather cover opens, the pages turn (tap, swipe, arrows):
 // who you are, your sky, your wardrobe, and the visas stamped by your signs. For your own and for the saved passports.
+import { lightImg } from "@/lib/light-img";
 import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import type { Sign } from "@hov/astro/zodiac";
@@ -44,7 +45,7 @@ export function PassportBook({ cards, emblems = {}, dark, className }: { cards: 
       <div className="mt-4 flex gap-4">
         <span className="grid aspect-[3/4] w-[88px] shrink-0 place-items-center overflow-hidden rounded-md border border-[#B08D57]/60 bg-[#0C0B0D] text-[#D9BC84]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {emblems[v] ? <img src={emblems[v]} alt="" className="h-full w-full object-cover" /> : <Icon name={ZODIAC_ICONS[v]} className="h-10 w-10" />}
+          {emblems[v] ? <img {...lightImg(emblems[v], 128)} alt="" className="h-full w-full object-cover" /> : <Icon name={ZODIAC_ICONS[v]} className="h-10 w-10" />}
         </span>
         <dl className="min-w-0 space-y-2.5">
           {[[t("name"), c.name], [t("born"), born], [t("number"), no]].map(([a, b]) => <div key={a}><dt className="text-[10px] text-[#7A6A5A]">{a}</dt><dd className="text-sm leading-snug font-medium break-words">{b}</dd></div>)}

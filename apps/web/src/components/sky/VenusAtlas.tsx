@@ -1,6 +1,7 @@
 "use client";
 // 3D idea 31, «Atlas of the Venuses»: the Earth with the line where Venus is rising (gold) and setting (rose) right now,
 // the place that has her overhead, and the cities where she is on the horizon. The slider moves the hours; drag to turn.
+import { planetMap } from "@/lib/light-img";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { glSeat } from "@/lib/gl-budget";
 import type * as T from "three";
@@ -56,7 +57,7 @@ export function VenusAtlas({ locale, labels: t, place, className }: { locale: st
       scene.add(globe);
       const mat = new THREE.MeshStandardMaterial({ color: 0x24425e, roughness: 0.95 });
       globe.add(new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), mat));
-      new THREE.TextureLoader().setCrossOrigin("anonymous").load(EARTH, (tx) => { if (stop) return tx.dispose(); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; mat.map = tx; mat.color.set(0xffffff); mat.needsUpdate = true; });
+      new THREE.TextureLoader().setCrossOrigin("anonymous").load(planetMap(EARTH, true), (tx) => { if (stop) return tx.dispose(); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; mat.map = tx; mat.color.set(0xffffff); mat.needsUpdate = true; });
       const rim = new THREE.Mesh(new THREE.SphereGeometry(1.03, 64, 48), new THREE.ShaderMaterial({
         transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
         vertexShader: "varying vec3 n; varying vec3 v; void main(){ n = normalize(normalMatrix * normal); vec4 p = modelViewMatrix * vec4(position,1.0); v = normalize(-p.xyz); gl_Position = projectionMatrix * p; }",

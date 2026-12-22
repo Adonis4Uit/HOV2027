@@ -5,6 +5,7 @@
  * hidden → a closed card. Unlocking an area goes through `app_unlock("area.<key>")`, checked on the server.
  * Administrators see everything open unless they are trying the app as a test profile.
  */
+import { lightImg } from "@/lib/light-img";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -69,7 +70,7 @@ export function AreaGate({ children }: { children: React.ReactNode }) {
       <span aria-hidden className="pointer-events-none absolute -top-16 -right-10 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgb(var(--app-halo)/.35),transparent_70%)]" />
       {r.image && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={r.image} alt="" className="-mx-5 -mt-5 mb-4 h-40 w-[calc(100%+2.5rem)] max-w-none object-cover" />
+        <img {...lightImg(r.image, 390)} alt="" className="-mx-5 -mt-5 mb-4 h-40 w-[calc(100%+2.5rem)] max-w-none object-cover" />
       )}
       <p className="flex items-center gap-2 text-[10px] tracking-[0.26em] text-[color:var(--app-gold)] uppercase">
         <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4"><path fill="none" stroke="currentColor" strokeWidth="1.6" d={closed ? "M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" : "M7 10V7a5 5 0 0 1 10 0v3M5.5 10h13v10h-13z"} /></svg>

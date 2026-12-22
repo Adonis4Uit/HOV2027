@@ -5,6 +5,7 @@
  * next to the languages. Texts, address, picture and switches: Admin › HOV APP › Design › «Link to the site»
  * (app_brand.site); empty texts fall back to the words below. The link opens the site, outside the app.
  */
+import { lightImg } from "@/lib/light-img";
 import { useLocale } from "next-intl";
 import { say3 } from "@/lib/app-brand";
 import { useAppConfig } from "./AppConfig";
@@ -36,7 +37,7 @@ export function SiteBanner({ place }: { place: "profile" | "home" | "link" }) {
   if (place === "profile") {
     return (
       <a {...ext} className="flex min-w-0 items-center gap-3 rounded-2xl border border-[color:var(--app-gold)]/35 bg-[linear-gradient(120deg,rgb(var(--app-tint)/.35),rgb(var(--app-deep)/.6))] px-4 py-3 transition-colors hover:border-[color:var(--app-gold)]">
-        {s.img ? <img src={s.img} alt="" className="h-10 w-10 shrink-0 rounded-xl object-cover" /> : <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[color:var(--app-gold)]/50 font-display text-lg text-[color:var(--app-glow)]">V</span>}
+        {s.img ? <img {...lightImg(s.img, 64)} alt="" className="h-10 w-10 shrink-0 rounded-xl object-cover" /> : <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[color:var(--app-gold)]/50 font-display text-lg text-[color:var(--app-glow)]">V</span>}
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[10px] tracking-[0.2em] text-[color:var(--app-gold)] uppercase">{label}</span>
           <span className="block text-xs leading-snug break-words text-[color:var(--app-ink)]/70">{text}</span>
@@ -47,7 +48,7 @@ export function SiteBanner({ place }: { place: "profile" | "home" | "link" }) {
   }
   return (
     <a {...ext} className="relative block overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.45),rgb(var(--app-deep)/.85))] p-6">
-      {s.img && <img src={s.img} alt="" className="absolute inset-0 h-full w-full object-cover opacity-35" />}
+      {s.img && <img {...lightImg(s.img, 390)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-35" />}
       <span className="relative block">
         <span className="block text-[10px] tracking-[0.26em] text-[color:var(--app-gold)] uppercase">{label}</span>
         <span className="mt-2 block font-display text-3xl leading-tight break-words">{title}</span>

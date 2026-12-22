@@ -5,6 +5,7 @@
  * The numbers of the report are computed here (lib/gen › genCalc) and sent with the order; the AI writes the text on
  * the server (edge function hov-gen) and the reader follows it in /account/reports/<id> (or /hovapp/reports/<id>).
  */
+import { lightImg } from "@/lib/light-img";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -59,7 +60,7 @@ export function ReportShop({ items, currency = "PLN", app = false, launch = true
               <div className="relative aspect-[16/10] overflow-hidden bg-[radial-gradient(circle_at_30%_20%,#3a2350,#120d1a)]">
                 {(p.image || p.icon) && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.image || p.icon} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
+                  <img {...lightImg(p.image || p.icon, 390)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
                 )}
                 {gl(p.badge, locale) && <span className="absolute top-3 left-3 rounded-full bg-[#C6A15B] px-3 py-1 text-[10px] tracking-[0.18em] text-[#1c1424] uppercase">{gl(p.badge, locale)}</span>}
               </div>

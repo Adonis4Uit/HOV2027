@@ -1,6 +1,7 @@
 "use client";
 // 3D idea 14 (approved 22/12): the real Moon with today's phase, and a slider to go through the month. The light comes from the
 // true angle between the Sun and the Moon; the face with the seas always looks at us, as it does in the sky.
+import { planetMap } from "@/lib/light-img";
 import { useLocale } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { DirectionalLight, Group } from "three";
@@ -51,7 +52,7 @@ export function Moon3D({ labels: t, phases, signs, className }: { labels: Labels
       const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), mat);
       ball.rotation.y = -Math.PI / 2; // the middle of the map (the near side) towards us
       g.add(ball); scene.add(g);
-      new THREE.TextureLoader().setCrossOrigin("anonymous").load(PLANET_MAPS + "moon.jpg", (tx) => {
+      new THREE.TextureLoader().setCrossOrigin("anonymous").load(planetMap(PLANET_MAPS + "moon.jpg", true), (tx) => {
         tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
         mat.map = tx; mat.bumpMap = tx; mat.bumpScale = 1.4; mat.color.set(0xffffff); mat.needsUpdate = true;
       });
