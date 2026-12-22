@@ -46,7 +46,7 @@ export function StairsStage({ hues, mine, picked, onPick, label }: { hues: strin
       const top = 8 * RISE;
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, top + 0.9, 40), gold); pole.position.y = top / 2 + 0.05; tower.add(pole);
       const knob = new THREE.Mesh(new THREE.SphereGeometry(0.2, 32, 24), gold); knob.position.y = top + 0.6; tower.add(knob);
-      const floor = new THREE.Mesh(new THREE.CylinderGeometry(1.62, 1.7, 0.1, 72), new THREE.MeshPhysicalMaterial({ color: 0x24132e, roughness: 0.3, clearcoat: 1, envMap: env, envMapIntensity: 0.6 })); floor.position.y = -0.14; tower.add(floor);
+      const floor = new THREE.Mesh(new THREE.CylinderGeometry(1.62, 1.7, 0.1, 72), new THREE.MeshPhysicalMaterial({ color: 0x2a1636, roughness: 0.75, clearcoat: 0.25, clearcoatRoughness: 0.7, envMap: env, envMapIntensity: 0.25 })); floor.position.y = -0.14; tower.add(floor);
       const ring = new THREE.Mesh(new THREE.TorusGeometry(1.64, 0.02, 10, 90), gold); ring.rotation.x = Math.PI / 2; ring.position.y = -0.09; tower.add(ring);
       // The handrail, winding up with the steps.
       const pts = Array.from({ length: 81 }, (_, i) => { const n = (i / 80) * 8, t = n * STEP; return new THREE.Vector3(Math.cos(t) * (R1 - 0.05), n * RISE + 0.62, -Math.sin(t) * (R1 - 0.05)); });
@@ -69,9 +69,9 @@ export function StairsStage({ hues, mine, picked, onPick, label }: { hues: strin
           const goal = near(turn, front(n)); turn += (goal - turn) * k;
           tower.rotation.y = turn + extra + (reduce ? 0 : Math.sin(t * 0.5) * 0.05); sky.rotation.y = t * 0.004;
           const h = (n - 1) * RISE; eye += (h - eye) * k;
-          const far = Math.max(6.3, 4.6 / Math.max(0.4, camera.aspect));
+          const far = Math.max(7.5, 5.7 / Math.max(0.4, camera.aspect));
           // The whole staircase stays in the picture, with room above for the sun of the last step.
-          camera.position.set(0, 2.3 + eye * 0.35, far); camera.lookAt(0, 1.18 + (eye - top / 2) * 0.12, 0);
+          camera.position.set(0, 2.5 + eye * 0.35, far); camera.lookAt(0, 1.36 + (eye - top / 2) * 0.1, 0);
           steps.forEach((s, i) => {
             const w = i + 1 === n ? 1 : 0; s.on += (w - s.on) * (reduce ? 1 : Math.min(1, dt * 6));
             const pull = 0.17 * s.on; s.m.position.x = pull; s.g.children[1]!.position.x = pull; s.plate.position.x = R1 + 0.055 + pull;

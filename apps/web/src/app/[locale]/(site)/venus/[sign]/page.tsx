@@ -276,7 +276,6 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
         {wardrobeOn && pieces.length > 0 && (
           <SignWardrobe
             className="mt-10"
-            accent={PALETTES[sign][0]}
             pieces={pieces.slice(0, 6).map((p) => ({ slug: p.slug, title: p.title, price: fmt.format(p.price), fabric: p.fabric, image: productImage(p) }))}
             labels={{ title: tw("title"), open: tw("open"), close: tw("close"), turn: tw("turn"), view: tw("view") }}
           />

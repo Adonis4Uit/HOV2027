@@ -91,7 +91,7 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
 }
 
 async function layOut(o: PdfOptions, fit: Fit): Promise<{ doc: PDFDocument; pages: number; last: number }> {
-  const LD = fit.lead, SZ = fit.size;
+  const LD = fit.lead, SZ = fit.size, GROW = 1 + (LD - 15) * 0.06;
   // Black and white (Admin › Legal › PDF colour): the gold rules and links become grey.
   const ACC = o.mono ? rgb(0.35, 0.35, 0.35) : GOLD;
   const doc = await PDFDocument.create();
@@ -352,7 +352,7 @@ async function layOut(o: PdfOptions, fit: Fit): Promise<{ doc: PDFDocument; page
   const side = (b: string, dry = false): number => {
     const ls = b.split("\n").map((l) => l.trim()).filter(Boolean);
     const im = pics.get(ls.find((l) => l.startsWith("@img "))?.slice(5) ?? "") ?? null, num = ls.find((l) => l.startsWith("@n "))?.slice(3);
-    const lw = im ? 74 : num ? 46 : 0, lh = im ? Math.min(118, (lw / im.width) * im.height) : num ? 34 : 0, indent = lw ? lw + 16 : 0;
+    const lw = im ? 74 * GROW : num ? 46 : 0, lh = im ? Math.min(118 * GROW, (lw / im.width) * im.height) : num ? 34 : 0, indent = lw ? lw + 16 : 0;
     const put = (l: string, d: boolean): number => {
       if (l.startsWith("@img ") || l.startsWith("@n ")) return 0;
       if (l.startsWith("@k ")) return para([{ t: l.slice(3).toUpperCase() }], { size: 6.8, lead: 11, indent, color: ACC, dry: d });
@@ -364,7 +364,7 @@ async function layOut(o: PdfOptions, fit: Fit): Promise<{ doc: PDFDocument; page
       }
       return para(inline(l), { size: SZ, lead: LD, indent, dry: d });
     };
-    const h = Math.max(ls.reduce((a, l) => a + put(l, true), 0), lh + 4) + 13;
+    const h = Math.max(ls.reduce((a, l) => a + put(l, true), 0), lh + 4) + Math.max(4, 13 + (LD - 15) * 6);
     if (dry) return h;
     clearFloat(); need(h);
     const top = y;
@@ -438,16 +438,17 @@ async function layOut(o: PdfOptions, fit: Fit): Promise<{ doc: PDFDocument; page
     // Before a title: never leave it alone at the bottom of a page.
     if (flow !== "classic" && (b.startsWith("## ") || b.startsWith("### "))) {
       const head = hOf(b);
-      const next = blocks[bi + 1] && !blocks[bi + 1]!.startsWith("## ") ? hOf(blocks[bi + 1]!) : 0;
+      const nb = blocks[bi + 1], next = nb && !nb.startsWith("## ") ? hOf(nb) : 0;
+      const whole = !!nb && /^@/.test(nb); // a picture with its words is never split: the title goes with all of it
       if (flow === "section" && b.startsWith("## ") && drawn > 0 && y < A4.h - M.top - 1) { float = null; newPage(); }
-      else if (flow === "linear") need(head + Math.min(next, LD * 3 + 7)); // the title with at least three lines of its text
+      else if (flow === "linear") need(head + (whole ? next : Math.min(next, LD * 3 + 7))); // the title with at least three lines of its text
       else if (b.startsWith("## ")) {
         // The whole section, up to the next «## ».
         let sec = head;
         for (let j = bi + 1; j < blocks.length && !blocks[j]!.startsWith("## "); j++) sec += hOf(blocks[j]!);
         const left = y - M.bottom;
         if (sec <= ROOM * 0.92 && sec > left) newPage(); // fits on one page, not in what is left: start it on a new one
-        else need(head + Math.min(next, LD * 5 + 7)); // a long section: the title with at least five lines of its text
+        else need(head + (whole ? next : Math.min(next, LD * 5 + 7))); // a long section: the title with at least five lines of its text
       } else need(head + Math.min(next, LD * 4 + 7));
     }
     drawn++;

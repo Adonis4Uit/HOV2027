@@ -53,7 +53,7 @@ export function MemoryBox({ letters }: { letters: Letter[] }) {
           const k = i - at, on = l.id === sel;
           if (!on && (k < -1 || k > SEEN)) return null;
           const [a, b] = PAPER[seed(l.id) % PAPER.length]!, tilt = ((seed(l.id) >> 4) % 5) - 2, hid = k < 0 || k >= SEEN;
-          const y = on ? 78 : k < 0 ? BASE + 90 : BASE - k * GAP + (cur ? 34 : 0);
+          const y = on ? 84 : k < 0 ? BASE + 90 : BASE - k * GAP + (cur ? 20 : 0);
           return (
             <button
               key={l.id} type="button" tabIndex={hid && !on ? -1 : 0} aria-hidden={hid && !on} aria-pressed={on} aria-label={`${l.title}, ${l.date}`}
@@ -62,7 +62,7 @@ export function MemoryBox({ letters }: { letters: Letter[] }) {
               style={{ zIndex: on ? 40 : 20 - Math.max(-1, k), opacity: hid && !on ? 0 : 1, filter: on ? "brightness(1.06)" : cur ? "brightness(.5) saturate(.8)" : `brightness(${1 - Math.max(0, k) * 0.055})`, transform: on ? `translateY(${y}px) scale(1.13)` : `translateY(${y}px) rotate(${tilt * 0.35}deg) scale(${1 - Math.max(0, k) * 0.022})` }}
             >
               {/* The sheet that looks out of the envelope, with its name. */}
-              <span className={cn("absolute inset-x-2 top-0 block h-24 rounded-t-md bg-[linear-gradient(#FFFDF6,#F2E7D2)] px-3 pt-2 shadow-[0_-2px_8px_rgba(0,0,0,.3)] transition-transform duration-700 motion-reduce:transition-none", on && "-translate-y-6")}>
+              <span className={cn("absolute inset-x-2 top-0 block h-24 rounded-t-md bg-[linear-gradient(#FFFDF6,#F2E7D2)] px-3 pt-2 shadow-[0_-2px_8px_rgba(0,0,0,.3)] transition-transform duration-700 motion-reduce:transition-none", on && "-translate-y-9")}>
                 <b className={cn("block font-display text-[15px] leading-tight font-medium", on ? "line-clamp-2" : "truncate")}>{l.title}</b>
                 <span className={cn("block text-[12px] text-[#7A5B45]", on ? "mt-0.5" : "sr-only")}>{t(l.kind === "reading" ? "one" : "oneReport")} · {l.date}</span>
               </span>

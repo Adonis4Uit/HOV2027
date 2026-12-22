@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 
 type Piece = { slug: string; title: string; price: string; fabric?: string; image?: string | StaticImageData | null };
 
-export function SignWardrobe({ pieces, labels, accent = "#C6A15B", className }: { pieces: Piece[]; labels: { title: string; open: string; close: string; turn: string; view: string }; accent?: string; className?: string }) {
+export function SignWardrobe({ pieces, labels, className }: { pieces: Piece[]; labels: { title: string; open: string; close: string; turn: string; view: string }; className?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [turned, setTurned] = useState<string | null>(null);
@@ -38,7 +38,7 @@ export function SignWardrobe({ pieces, labels, accent = "#C6A15B", className }: 
             {list.map((p, i) => (
               <div key={p.slug} className={cn("relative w-[calc(50%-0.5rem)] [perspective:800px]", list.length > 4 ? "sm:w-[calc(33.33%-0.75rem)] lg:w-[calc(16.66%-0.85rem)]" : "sm:w-[190px]")}>
                 {/* Every row has its rail, from wall to wall: each piece draws the same one, so it is there however the row is filled. */}
-                <span aria-hidden className="absolute top-[9px] -right-[100vw] -left-[100vw] h-[7px] shadow-[0_5px_9px_rgba(0,0,0,.55)]" style={{ background: `linear-gradient(#FFF1C4, ${accent} 45%, #6E4B1D)` }} />
+                <span aria-hidden className="absolute top-[9px] -right-[100vw] -left-[100vw] h-[7px] shadow-[0_5px_9px_rgba(0,0,0,.55)]" style={{ background: "linear-gradient(#FFF1C4, #D2A65A 45%, #6E4B1D)" }} />
                 {/* Front and back are two separate faces: the link on the back is never inside a button. */}
                 <div className={cn("relative w-full origin-[50%_12px] [transform-style:preserve-3d]", open && turned !== p.slug && "motion-safe:animate-[hov-sway_7s_ease-in-out_infinite]")} style={{ animationDelay: `${i * 0.6}s` }}>
                   {/* The hanger: its hook closes over the rail, the picture hangs from its two arms. */}
