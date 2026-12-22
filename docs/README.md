@@ -7,6 +7,7 @@
 | AI: photos, Venus Assistant, models and keys — *L'IA* | [AI.md](AI.md) | [it/IA.md](it/IA.md) |
 | Payments and shipping (Stripe, P24, Furgonetka, InPost…) — *Pagamenti e spedizioni* | [PAYMENTS-AND-SHIPPING.md](PAYMENTS-AND-SHIPPING.md) | [it/PAGAMENTI-E-SPEDIZIONI.md](it/PAGAMENTI-E-SPEDIZIONI.md) |
 | HOV APP: areas and levels, deep readings, promotions — *Aree, letture profonde, promozioni* | [HOV-APP.md](HOV-APP.md) | [it/HOV-APP.md](it/HOV-APP.md) |
+| Dashboard › Today: to do, change log with undo, health — *Pannello › Oggi: da fare, registro con «annulla», salute* | [ADMIN-TODAY.md](ADMIN-TODAY.md) | [it/ADMIN-OGGI.md](it/ADMIN-OGGI.md) |
 | File manager, where files are saved, super admin — *Gestione file, dove si salvano, super admin* | [FILES.md](FILES.md) | [it/FILE.md](it/FILE.md) |
 | AI reports and generators, energies 1–22, calculators — *Report IA, generatori, energie, calcolatori* | [REPORTS.md](REPORTS.md) | [it/REPORT.md](it/REPORT.md) |
 | Legal pages, cookie banner, test notices, withdrawal, PDF generator — *Pagine legali, cookie, avvisi di prova, recesso, generatore PDF* | [LEGAL.md](LEGAL.md) | [it/LEGALE.md](it/LEGALE.md) |

@@ -2749,3 +2749,8 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   delete, product (state never put back), text with two keys. Page `/admin/today` (`app/[locale]/admin/today/page.tsx`, tabs todo / log / health; texts `lib/admin-today-text.ts`;
   `components/admin/ChangesLog.tsx`, `lib/admin-changes.ts`, `lib/actions/admin-log.ts`), section `today` in ACCESS, nav, admin search, link in the overview, 3 whats-new items.
   Not tried with a real login. Next: town names in it/pl, room «The sky» in the HOV APP, minor arcana in the spreads, «To do now» in HOV APP › Me.
+- 16:0x HOV APP: room «The sky» `/hovapp/sky` (`components/hovapp/AppSky.tsx`, seven tabs, in PAGES of the offline pack, areas and catalogue; switch `appSky`), «To do now» at the top
+  of Me (`components/hovapp/AppTodo.tsx`, switch `appTodo`); town names in it/pl (`lib/city-names.ts`); Celtic cross with all 78 cards (`/api/minor`, switch `cross78`; default stays
+  the house's 22, because the minor ones still have the 1909 pictures). Guides `docs/ADMIN-TODAY.md` and `docs/it/ADMIN-OGGI.md`.
+  NOT tried: real login (Today page, memory box, welcome gate, «To do now»), a real phone, the camera of the magic mirror, the voice of the planetarium.
+  Next: `docs/it/LISTA-LAVORI.md` (admin pages at 390 px with real data, SOS card and 30-day plan in the app, one report a month in Premium).

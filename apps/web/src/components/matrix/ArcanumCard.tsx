@@ -51,7 +51,7 @@ export function ArcanumCard({ a, lang, className, sizes = "300px", priority, con
     >
       <div className="relative h-full w-full transition-transform duration-700 ease-[cubic-bezier(.3,.9,.3,1.05)] [transform-style:preserve-3d]" style={{ transform: over ? "rotateY(180deg)" : "none" }}>
       <div className="relative h-full w-full overflow-hidden rounded-[10px] [backface-visibility:hidden] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] transition-transform duration-300 ease-out [transform:rotateX(var(--rx,0))_rotateY(var(--ry,0))]">
-        <CardImage src={a.image} alt={`${a.mark ?? a.numeral} · ${a.title[lang]}`} sizes={sizes} priority={priority} fit={classic ? "contain" : "cover"} className={classic ? "bg-[#F3EEE6]" : undefined} />
+        <CardImage src={a.image} alt={[a.mark ?? a.numeral, a.title[lang]].filter(Boolean).join(" · ")} sizes={sizes} priority={priority} fit={classic ? "contain" : "cover"} className={classic ? "bg-[#F3EEE6]" : undefined} />
         <div className="pointer-events-none absolute inset-0 mix-blend-soft-light transition-opacity duration-300 [background:linear-gradient(105deg,transparent_30%,rgba(255,236,190,0.55)_var(--gx,50%),transparent_70%)] [opacity:var(--lit,0)]" />
         {/* The gold edge catching the light: a thin ring whose bright spot follows the pointer. */}
         <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[10px] p-[1.5px] transition-opacity duration-300 [opacity:calc(0.35+var(--lit,0)*0.65)] [background:conic-gradient(from_var(--ga,0deg),rgba(227,201,143,.95),rgba(227,201,143,.15)_25%,rgba(227,201,143,.15)_75%,rgba(227,201,143,.95))] [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)] [-webkit-mask-composite:xor]" />
