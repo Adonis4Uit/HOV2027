@@ -25,6 +25,7 @@ Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05�
    Nella HOV APP: stanza «Il cielo» e «Da fare adesso» in Io (22/12).
 12b. ✅ (Adonis, 22/12 14:59, fatto) Migliorati i pezzi 3D, anche della sessione scorsa: boccetta di profumo (brutta e tagliata in alto), segni sopra
    l'anello nella Terra intorno al Sole, poi tutti gli altri uno per uno, telefono e computer.
+12c. **ADESSO** (Adonis, 22/12 15:38): migliorare ancora le cose fatte nelle ultime sessioni (controllo pagina per pagina del sito vero), poi il resto (punto 14).
 13. ✅ Pacchetto pannello (22/12): pagina «Oggi» con da fare, registro delle modifiche con «annulla», salute del sito. Da provare con il tuo account.
 14. Pagine dell'admin a 390 px con dati veri · carta SOS e piano di 30 giorni nell'app · un report al mese nel Premium.
 - Fatte il 22/12 mattina: pagine dell'account (22–25), da provare con il tuo account.

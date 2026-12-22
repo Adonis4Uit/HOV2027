@@ -2764,3 +2764,6 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   Small fixes: TimeSpiral (controls no longer over the steps, wooden treads), VenusYear («today»), Armillary (names readable).
   Looked at and left as they are: Moon3D, PlanetGlobe, VenusAtlas, SignGem, VenusRose, ZodiacRing, SignWardrobe, PlanetNecklace, ShopWindow, SignTapestry, PassportBook, DiaryBook, Medal, OracleLantern.
   FabricStage could not be judged on the bench (the cloth picture did not load there).
+- 15:36 3D review ONLINE (b67f01f).
+- 15:38 owner: «Miglioriamo ancora tutto ciò che hai fatto sessione precedente e precedente ancora (vedi tu) che potrebbe essere migliorato e andiamo avanti con il resto».
+  → visual audit of the live site page by page (390 and 1280 px), fix what is found, then points 14 of LISTA-LAVORI (admin at 390 px, SOS card, 30-day plan, one report a month in Premium).
