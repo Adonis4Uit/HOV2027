@@ -7,9 +7,9 @@
 Tutte in tre lingue, per sito e HOV APP insieme, ognuna con il suo interruttore. ✅ = fatta il 22/12 sera. Le 3D hanno sempre la versione ferma per chi vuole meno movimento.
 
 ### 25 idee 3D (dalla 51 alla 75)
-51. **Il telaio** (pagine dei tessuti): i fili si intrecciano da soli e capisci perché la seta scivola, la lana scalda e il velluto brilla.
+51. ✅ (22/12) **Il telaio** (pagine dei tessuti): i fili si intrecciano da soli e capisci perché la seta scivola, la lana scalda e il velluto brilla.
 52. ✅ **La clessidra d'oro** (aste e drop): la sabbia scende con il tempo vero che manca; negli ultimi minuti brilla.
-53. **La valigia** (shop, app): scegli meta e giorni, i capi si piegano ed entrano nella valigia; esce la lista pronta.
+53. ✅ (22/12) **La valigia** (shop, app): scegli meta e giorni, i capi si piegano ed entrano nella valigia; esce la lista pronta.
 54. ✅ **I dadi del cielo** (Oracolo): tre dadi d'oro, pianeta, segno e casa; li lanci con il dito e leggi la frase.
 55. ✅ **Il caleidoscopio del segno**: i colori e i simboli della tua Venere girano nel vetro; lo salvi come sfondo del telefono.
 56. **L'albero della matrice**: le linee del padre e della madre come rami d'oro, con gli arcani come frutti da toccare.
@@ -17,11 +17,11 @@ Tutte in tre lingue, per sito e HOV APP insieme, ognuna con il suo interruttore.
 58. **Il carillon** (pagine dei segni): si apre, la figura del segno gira e suona una melodia breve, spenta finché non tocchi.
 59. **La bilancia di Venere** (scheda prodotto): metti su un piatto «mi serve» e sull'altro «mi piace»; ti aiuta a scegliere bene.
 60. **Il sigillo di ceralacca** (regali e lettere): il tuo segno si stampa nella cera calda e chiude la busta.
-61. **La vetrata**: il tuo tema natale come vetro colorato, con la luce del Sole di oggi che ci passa dentro.
+61. ✅ (22/12) **La vetrata**: il tuo tema natale come vetro colorato, con la luce del Sole di oggi che ci passa dentro.
 62. **La marea della Luna**: un mare che sale e scende con la fase di oggi, e la riva dice cosa lasciare andare.
 63. **L'astrolabio**: lo strumento antico che funziona davvero, con il cielo di stasera sopra la tua città.
 64. ✅ **La libreria dei report** (Account): ogni report è un libro dorato sullo scaffale; lo tiri fuori e si apre.
-65. **La cupola delle 78 carte**: entri in una sala con tutte le carte intorno, giri lo sguardo e ne tocchi una.
+65. ✅ (22/12) **La cupola delle 78 carte**: entri in una sala con tutte le carte intorno, giri lo sguardo e ne tocchi una.
 66. **I pigmenti**: i colori della tua Venere come polveri in ciotole; le mescoli e nasce una tinta nuova con i capi vicini.
 67. **Il lampadario di cristallo**: ogni pianeta del tuo tema è una goccia che rifrange la luce del suo colore.
 68. **Il filo d'oro** (scheda prodotto): il viaggio del capo come un filo nello spazio, dalla prima casa fino a te.
@@ -60,7 +60,7 @@ I10. **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio 
 9. Prenota una videochiamata per vedere il capo dal vivo.
 10. Misure messe a confronto con un capo che hai già nell'armadio.
 11. Quanta acqua e quanta CO₂ risparmi scegliendo un capo di seconda mano, con la fonte.
-12. Avviso «è sceso di prezzo» per i preferiti.
+12. ✅ (22/12) Avviso «è sceso di prezzo» per i preferiti.
 13. Scheda del capo da stampare, con foto, misure e cura.
 
 **Venere e astrologia**
@@ -99,7 +99,7 @@ I10. **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio 
 38. «Salva per dopo» negli articoli.
 39. Citazioni degli articoli come immagini per le Storie.
 40. Risposta «ti è stata utile?» che porta le domande irrisolte nel pannello.
-41. Pagina stampa e collaborazioni.
+41. ✅ (22/12) Pagina stampa e collaborazioni.
 42. ✅ Giro guidato del sito in cinque passi, la prima volta.
 43. Pagina di campagna creata dal pannello in pochi minuti.
 44. Musica d'atmosfera leggera, spenta di partenza.

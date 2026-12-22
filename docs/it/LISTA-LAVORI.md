@@ -29,10 +29,12 @@ Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05�
 13. ✅ Pacchetto pannello (22/12): pagina «Oggi» con da fare, registro delle modifiche con «annulla», salute del sito. Da provare con il tuo account.
 14. ✅ (22/12) Pannello a 390 px con dati veri · carta SOS e «Trenta giorni di Venere» nell'app · un report al mese nel Premium. Da provare: l'ordine di un report con un account Premium vero.
 14h. **ADESSO** (Adonis, 22/12 19:06, «fai tutto»): tutte le idee ancora aperte della lista, a blocchi, sito e app insieme. Le 95 idee nuove sono in IDEE.md, in cima.
-14j. **ADESSO** (Adonis, 22/12 20:31, 12 schermate): nove gradini (sole tagliato) · medaglie 9/11/22/33 storte · libreria dei report · armadio con la barra anche sotto · striscia «l'IA sta lavorando» + pagina · tutti i passaggi dei token · PDF dei report (mai l'ultima pagina vuota, copertina più compatta) · scatola dei ricordi · pagina e PDF della lettura · elenco letture · «Fai un'offerta» acceso. Poi il prossimo blocco.
+14j. ✅ (22/12 notte) Le 11 correzioni delle 20:31: scala 3D, medaglie, libreria, armadio, «AI al lavoro», token passo per passo, PDF, scatola dei ricordi, pagina e PDF della lettura, elenco, «Fai un'offerta» acceso.
 14i. ✅ (22/12 sera) Blocco «fai tutto»: dadi del cielo, clessidra, caleidoscopio, nove gradini, date buone, matrice bambini e marchi, gratta la Luna, memory, saluto in Home, giro guidato, prezzo per uso, offerte (spente), libreria dei report; pannello: promemoria, contenuti mancanti, copia di sicurezza.
     Da provare con il tuo account: promemoria, «Contenuti», copia di sicurezza, libreria dei report. Da decidere: accendere «Fai un'offerta»?
-    Prossimo blocco: valigia 3D, telaio dei tessuti, cupola delle 78 carte, vetrata del tema, poster della matrice, avviso «è sceso di prezzo», diario unico, riepilogo della domenica nell'app, pagina stampa.
+    ✅ (22/12 notte) Sala delle 78 carte, vetrata del tema, poster della matrice, valigia, telaio, avviso «è sceso di prezzo», diario unico, pagina stampa.
+    ⏸ **Riepilogo della domenica nell'app**: aspetta il sì di Adonis su Supabase (colonna `profiles.week_recap`, funzione `week_tick`, una riga in più in `hov_daily`). La domanda del 22/12 ore 21:20 è scaduta senza risposta, NON è stato applicato nulla.
+    Prossimo blocco: le altre idee di IDEE.md non ancora segnate con ✅, in ordine.
 14d. ✅ (Adonis, 22/12 17:57): continuare con migliorie e idee, ottimizzare il codice, sistemare grafica e 3D; concentrarsi sul sito e portare tutto anche nell'app.
 14g. ✅ (22/12, 18:45) Indice anche nel PDF dei report, con i numeri di pagina. Da provare: scarica il PDF di un report lungo.
 14f. ✅ (22/12, 18:30) «Le quattro vette» in 3D e «Due carte insieme», sul sito e nell'app; immagini e video molto più leggeri. Da provare: il video in testa alle pagine è ancora bello?

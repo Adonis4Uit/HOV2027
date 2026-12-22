@@ -2847,3 +2847,11 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   9. `/readings/view/[id]`: back link top left, one line for the person, `components/readings/ReadingPdfButton.tsx` (with pictures / text only). New block of the PDF engine: `@img`, `@n`, `@k`, `@t`, `@m`, `@c` lines = picture or number beside its words.
   10. List of readings redone in `/account/readings`.
   11. `makeOffer` on by default.
+  - 21:00 ONLINE (dd1d27f). Looked at one by one on an identical build in the sandbox at 390 px (staircase and wardrobe also at 1280); PDF engine tried on ten texts of different length. NOT tried with a real report: the strip, the token steps.
+  - Bug found on the way: «Day» was missing in Personal cycles (`Cycles.day` is an object): new key `Cycles.dayWord`.
+- 21:05 → next block (each with a switch in `lib/features.ts` and an item in `whats-new.ts`):
+  - `components/tarot/CardDome.tsx` (`cardDome`; /tarot#dome, app › Oracle) · `components/astrology/StainedChart.tsx` (`stainedChart`; /astrology#glass, app › The sky › Mine) · `components/matrix/MatrixPoster.tsx` (`matrixPoster`; /matrix#poster, app › Oracle)
+  - `components/shop/Suitcase.tsx` (`suitcase`; /wardrobe#suitcase, new app page /hovapp/suitcase, in PAGES of the pack) · `components/care/Loom.tsx` (`loom`; /care#loom)
+  - `components/extras/PriceAlert.tsx` (`priceDrop`; wishlist). Migration `wishlist_price_drop` applied: `wishlist.seen_price`, `profiles.price_alerts`, `price_drop_tick()`, job `hov-price-drop` every hour at minute 23.
+  - `components/hovapp/extras/LifeDiary.tsx` (`lifeDiary`; /hovapp/diary) · `/press` (`pressPage`, texts `Press`, link at the bottom of /about).
+  - NOT applied: migration `week_recap` (Sunday recap): the confirmation timed out at 21:20; checked in the database: nothing was changed. Ask the owner, then apply (column `profiles.week_recap` default false, `week_tick()`, one more call in `hov_daily()`), then build `/hovapp/week`.
