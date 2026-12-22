@@ -25,11 +25,7 @@ export function MyCalendar({ days, first, events, today, prev, next, month, hasB
   const arrow = "grid h-11 w-11 shrink-0 place-items-center rounded-full border border-hairline hover:border-gold";
   return (
     <div className="space-y-8">
-      <div>
-        <h2 className="font-display text-[clamp(2rem,4vw,3.2rem)] leading-none">{t("title")}</h2>
-        <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted">{t("lead")}</p>
-        {!hasBirth && <p className="mt-4 rounded-[14px] border border-gold/50 bg-gold/5 p-4 text-sm">{t("needBirth")} <Link href="/account/profile" className="underline underline-offset-4">{t("addBirth")}</Link></p>}
-      </div>
+        {!hasBirth && <p className="rounded-[14px] border border-gold/50 bg-gold/5 p-4 text-sm">{t("needBirth")} <Link href="/account/profile" className="underline underline-offset-4">{t("addBirth")}</Link></p>}
       <div className="grid gap-8 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div>
           <div className="flex items-center justify-between gap-3">

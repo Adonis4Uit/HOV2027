@@ -11,9 +11,6 @@ export default async function CertificatesPage({ params }: { params: Promise<{ l
   const t = await getTranslations("Lab.certificate");
   return (
     <div>
-      <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("kicker")}</p>
-      <h1 className="mt-3 font-display text-4xl leading-none md:text-5xl">{t("mine")}</h1>
-      <p className="mt-3 mb-8 max-w-2xl text-sm leading-relaxed text-muted">{t("mineLead")}</p>
       <MyCertificates empty={t("empty")} open={t("open")} />
     </div>
   );

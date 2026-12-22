@@ -19,8 +19,7 @@ export default async function Messages({ params, searchParams }: { params: Promi
   }
   return (
     <div>
-      <h2 className="font-display text-3xl">{t("messages")}</h2>
-      <div className="mt-8">
+      <div>
         {user && member ? <Inbox me={user.id} initialTo={target && target.id !== user.id ? target : null} /> : (
           <div><p className="mb-4 text-muted">{t("needPage")}</p><SalonJoin /></div>
         )}

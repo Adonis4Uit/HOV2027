@@ -82,7 +82,7 @@ export function YearRecap({ year, name, figures, now, next, venus, colours, path
       <section className="relative overflow-hidden rounded-[24px] bg-[#0C0B0D] p-6 text-[#F5EEE1] md:p-10">
         {colours.slice(0, 3).map((h, i) => <span key={i} aria-hidden className="absolute h-80 w-80 rounded-full opacity-45 blur-3xl" style={{ background: h, left: `${i * 34 - 8}%`, top: `${i % 2 ? 50 : -30}%` }} />)}
         <div className="relative">
-          <h2 className="font-display text-[clamp(2.4rem,6vw,4.6rem)] leading-[0.95]">{t("title", { year })}</h2>
+          <h1 className="font-display text-[clamp(2.4rem,6vw,4.6rem)] leading-[0.95]">{t("title", { year })}</h1>
           <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-[#F5EEE1]/80">{figures.length ? t("lead") : t("empty")}</p>
           {figures.length > 0 && <dl className="mt-8 grid grid-cols-2 gap-x-5 gap-y-7 md:grid-cols-3">{figures.map((f) => <div key={f.k} className="flex flex-col-reverse justify-end"><dt className="mt-1 text-sm leading-snug text-[#F5EEE1]/75">{t(`f.${f.k}`, { n: f.n })}</dt><dd className="font-display text-6xl leading-none text-[#E3C98F]"><Count n={f.n} /></dd></div>)}</dl>}
           {(venus || path) && <p className="mt-8 border-t border-white/15 pt-5 text-sm text-[#F5EEE1]/80">{[venus && `${t("venusIn", { sign: tIn(venus) })}, ${tSt(`${venus}.archetype`)}`, path && t("path", { n: path })].filter(Boolean).join(" · ")}</p>}

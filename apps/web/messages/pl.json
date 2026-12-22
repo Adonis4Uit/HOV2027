@@ -969,7 +969,8 @@
       "vp": "Punkty Wenus",
       "vpMore": "Portfel w HOV APP",
       "vpBalance": "saldo",
-      "vpEmpty": "Jeszcze żadnych ruchów. Punkty zbierasz z zakupami i w HOV APP."
+      "vpEmpty": "Jeszcze żadnych ruchów. Punkty zbierasz z zakupami i w HOV APP.",
+      "lastReports": "Ostatnie raporty"
     },
     "orders": {
       "empty": "Nie masz jeszcze zamówień.",
@@ -999,7 +1000,8 @@
       "pdfPieces": "Rzeczy",
       "pdfStatus": "Stan",
       "pdfMethod": "Dostawa",
-      "pdfNote": "To podsumowanie zamówienia, nie faktura. Fakturę wysyłamy osobno, jeśli o nią poprosisz."
+      "pdfNote": "To podsumowanie zamówienia, nie faktura. Fakturę wysyłamy osobno, jeśli o nią poprosisz.",
+      "days14": "14 dni"
     },
     "profile": {
       "title": "Profil astralny",
@@ -1138,6 +1140,38 @@
       "copyLink": "Kopiuj link",
       "friends": "Osoby, które dołączyły z twoim kodem: {n}",
       "rewards": "Twoje kody nagrody"
+    },
+    "groups": {
+      "all": "Wszystkie sekcje",
+      "home": "Początek",
+      "sky": "Moje niebo",
+      "texts": "Do czytania",
+      "shop": "Butik",
+      "people": "Społeczność",
+      "me": "Moje dane"
+    },
+    "leads": {
+      "orders": "Twoje zakupy: status, przesyłka i podsumowanie w PDF.",
+      "readings": "Odczyty zamówione dla ciebie i dla osób, które kochasz.",
+      "reports": "Raporty napisane dla ciebie: czytaj tutaj albo zapisz w PDF.",
+      "wishlist": "Rzeczy z serduszkiem. Każda jest jedna: gdy ktoś ją kupi, znika.",
+      "settings": "Dane osobowe, adres, język i powiadomienia.",
+      "messages": "Prywatne rozmowy z osobami z Salonu."
+    },
+    "todo": {
+      "title": "Do zrobienia teraz",
+      "payOrder": "Zamówienie #{n} czeka na płatność.",
+      "payReading": "Odczyt „{title}” czeka na płatność.",
+      "payReport": "Raport „{title}” czeka na płatność.",
+      "ready": "Twój raport „{title}” jest gotowy.",
+      "writing": "Piszemy twój raport „{title}”.",
+      "shipped": "Zamówienie #{n} jest w drodze.",
+      "messages": "Nieprzeczytane wiadomości: {n}",
+      "time": "Dodaj godzinę urodzenia: poznasz ascendent.",
+      "pay": "Zapłać",
+      "read": "Czytaj",
+      "follow": "Śledź",
+      "add": "Dodaj"
     }
   },
   "Checkout": {

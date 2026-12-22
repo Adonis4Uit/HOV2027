@@ -1,13 +1,16 @@
 import { DeckFace, DeckText } from "@/components/matrix/DeckBits";
 import { getOracleHelpers } from "@/lib/oracle";
 import Image from "next/image";
+import { Fragment } from "react";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Panel, StatusBadge } from "@/components/account/ui";
 import { ReferralCard } from "@/components/account/ReferralCard";
-import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
+import { Icon, ZODIAC_ICONS, type IconName } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { getSiteImages, ph } from "@/lib/site-media";
 import { destinyMatrix, numerology } from "@/lib/numerology";
+import type { AccountBlockKey } from "@/lib/account-page";
+import { gl } from "@/lib/gen";
 import { getSettings } from "@/lib/settings";
 import { getSession } from "@/lib/supabase/server";
 import { pickLang } from "@/lib/tarot";
@@ -26,13 +29,22 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
   const ts = await getTranslations("Signs");
   const fmt = await getFormatter();
   const lang = pickLang(locale);
-  const [{ data: orders }, { count: wish }, { data: readings }, { data: vp }] = await Promise.all([
-    supabase.from("orders").select("id, number, status, total, currency, created_at").order("created_at", { ascending: false }).limit(3),
-    supabase.from("wishlist").select("product_id", { count: "exact", head: true }),
-    supabase.from("readings").select("id, kind, status").order("created_at", { ascending: false }).limit(5),
+  const set = await getSettings();
+  // Always the member's own rows: the staff may read everybody's, but this is their personal page.
+  const [{ data: ordersD }, { count: wish }, { data: readingsD }, { data: vp }, { data: genD }, { count: unread }] = await Promise.all([
+    supabase.from("orders").select("id, number, status, total, currency, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(20),
+    supabase.from("wishlist").select("product_id", { count: "exact", head: true }).eq("user_id", user.id),
+    supabase.from("readings").select("id, number, kind, status").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50),
     // Venus Points: the last movements of the wallet (shared with the HOV APP).
-    supabase.from("app_ledger").select("id, delta, balance, reason, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(8),
+    supabase.from("app_ledger").select("id, delta, balance, reason, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(5),
+    supabase.from("gen_orders").select("id, number, product, status, title, created_at, ready_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(20),
+    supabase.from("direct_messages").select("id", { count: "exact", head: true }).eq("recipient_id", user.id).is("read_at", null),
   ]);
+  const orders = (ordersD ?? []) as { id: string; number: number; status: string; total: number; currency: string; created_at: string }[];
+  const readings = (readingsD ?? []) as { id: string; number: number; kind: string; status: string }[];
+  const gens = (genD ?? []) as { id: string; number: number; product: string; status: string; title: string | null; created_at: string; ready_at: string | null }[];
+  const tg = await getTranslations("Reports");
+  const tk = await getTranslations("Readings.kinds");
   const tw = await getTranslations("HovApp.wallet");
   const tt = await getTranslations("MyTransits");
   const tbo = await getTranslations("Astrology.bodies");
@@ -50,7 +62,7 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
   // «My year» invites from December to the end of January.
   const today = new Date(), mon = today.getMonth();
   const recapYear = mon === 0 ? today.getFullYear() - 1 : today.getFullYear();
-  const yearOn = (mon === 11 || (mon === 0 && recapYear >= 2026)) && (await getSettings()).features.myYear !== false;
+  const yearOn = (mon === 11 || (mon === 0 && recapYear >= 2026)) && set.features.myYear !== false;
   const tyr = await getTranslations("MyYear");
   const staff = profile?.role && profile.role !== "customer";
   // «My profile as PDF»: the sky, the numbers and the matrix in one document (idea 50).
@@ -66,28 +78,82 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
     matrix ? `## ${({ pl: "Matryca przeznaczenia", en: "Destiny matrix", it: "Matrice del destino" } as Record<string, string>)[locale] ?? "Matrix"}` : "",
     matrix ? (["core", "personality", "talent", "love", "money", "karmic"] as const).map((k) => { const a = arcanum(matrix[k]); return `### ${tm(`${k}.title`)} · ${a.numeral} ${a.title[lang]}\n\n${a.style[lang]}\n\n${a.keywords[lang].join(" · ")}`; }).join("\n\n") : "",
   ].filter(Boolean).join("\n\n") : "";
-  return (
-    <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-      {staff && (
-        <Link href="/admin" className="group flex flex-col gap-4 bg-ink p-6 text-bg transition-colors hover:bg-plum md:flex-row md:items-center md:justify-between md:p-8 xl:col-span-2">
-          <span className="flex items-center gap-4">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#C6A15B] text-[#C6A15B]"><Icon name="shield" className="h-5 w-5" /></span>
-            <span>
-              <span className="block font-display text-2xl">{t("overview.adminTitle")}</span>
-              <span className="mt-1 block text-sm text-bg/65">{t("overview.adminText")}</span>
-            </span>
-          </span>
-          <span className="flex items-center gap-3 text-[11px] tracking-[0.24em] uppercase">{t("overview.adminCta")} <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
-        </Link>
-      )}
-      {yearOn && (
-        <Link href={`/account/year?y=${recapYear}`} className="group flex items-center justify-between gap-5 rounded-[18px] bg-[linear-gradient(120deg,#3b1d2c,#0C0B0D_70%)] p-6 text-[#F5EEE1] md:p-8 xl:col-span-2">
-          <span><span className="block font-display text-3xl leading-tight">{tyr("title", { year: recapYear })}</span><span className="mt-1 block text-sm text-[#F5EEE1]/75">{tyr("banner")}</span></span>
-          <Icon name="arrow" className="h-5 w-5 shrink-0 text-[#E3C98F] transition-transform group-hover:translate-x-1" />
-        </Link>
-      )}
-      {birth && venus && <div className="xl:col-span-2"><YourDay venus={venus} birthDate={birth} /></div>}
-      <div className="xl:col-span-2"><ReferralCard /></div>
+  // «To do now»: only what waits for the member, most urgent first.
+  const label = (r: { title: string | null; product: string; number: number }) => r.title || gl(set.gen.products[r.product]?.title, locale) || `#${r.number}`;
+  const fresh = Date.now() - 3 * 86_400_000;
+  const todo: { icon: IconName; text: string; cta: string; href: string; strong?: boolean }[] = [
+    ...orders.filter((o) => o.status === "pending").map((o) => ({ icon: "bag" as const, text: t("todo.payOrder", { n: String(o.number) }), cta: t("todo.pay"), href: `/account/orders#o-${o.number}`, strong: true })),
+    ...readings.filter((r) => r.status === "pending").map((r) => ({ icon: "reading" as const, text: t("todo.payReading", { title: tk(`${r.kind}.title` as "matrix.title") }), cta: t("todo.pay"), href: "/account/readings", strong: true })),
+    ...gens.filter((g) => g.status === "pending").map((g) => ({ icon: "journal" as const, text: t("todo.payReport", { title: label(g) }), cta: t("todo.pay"), href: `/account/reports/${g.id}`, strong: true })),
+    ...gens.filter((g) => g.status === "ready" && g.ready_at && Date.parse(g.ready_at) > fresh).slice(0, 2).map((g) => ({ icon: "journal" as const, text: t("todo.ready", { title: label(g) }), cta: t("todo.read"), href: `/account/reports/${g.id}` })),
+    ...gens.filter((g) => ["paid", "generating", "retry"].includes(g.status)).map((g) => ({ icon: "journal" as const, text: t("todo.writing", { title: label(g) }), cta: t("todo.follow"), href: `/account/reports/${g.id}` })),
+    ...orders.filter((o) => o.status === "shipped").map((o) => ({ icon: "bag" as const, text: t("todo.shipped", { n: String(o.number) }), cta: t("todo.follow"), href: `/account/orders#o-${o.number}` })),
+    ...(unread && set.sections.community ? [{ icon: "mail" as const, text: t("todo.messages", { n: unread }), cta: t("todo.read"), href: "/account/messages" }] : []),
+    ...(birth && !profile?.birth_time ? [{ icon: "moon" as const, text: t("todo.time"), cta: t("todo.add"), href: "/account/profile" }] : []),
+  ];
+  const paidReadings = readings.filter((r) => r.status === "paid").length;
+  const showWish = set.shopEnabled && set.sections.wishlist;
+  const blocks: Record<AccountBlockKey, React.ReactNode> = {
+    todo: todo.length > 0 && (
+      <Panel title={t("todo.title")} className="border-gold/60 bg-gold/[0.04] xl:col-span-2">
+        <ul className="divide-y divide-hairline">
+          {todo.slice(0, 8).map((x, i) => (
+            <li key={i}>
+              <Link href={x.href} className="group flex items-center gap-4 py-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline text-gold group-hover:border-gold"><Icon name={x.icon} className="h-4 w-4" /></span>
+                <span className="min-w-0 flex-1 text-[15px] leading-snug">{x.text}</span>
+                <span className={`shrink-0 px-4 py-2.5 text-[10px] tracking-[0.2em] uppercase ${x.strong ? "bg-ink text-bg group-hover:bg-plum" : "border border-hairline group-hover:border-gold"}`}>{x.cta}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Panel>
+    ),
+    day: birth && venus && <div className="xl:col-span-2"><YourDay venus={venus} birthDate={birth} /></div>,
+    reports: (gens.length > 0 || (set.gen.on && set.sections.reports)) && (
+      <Panel title={t("overview.lastReports")} action={<Link href={gens.length ? "/account/reports" : "/reports"} className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{gens.length ? t("seeAll") : tg("discover")}</Link>}>
+        {gens.length ? (
+          <ul className="divide-y divide-hairline">
+            {gens.slice(0, 3).map((g) => (
+              <li key={g.id}>
+                <Link href={`/account/reports/${g.id}`} className="group flex items-center gap-4 py-3">
+                  {set.gen.products[g.product]?.icon ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={set.gen.products[g.product]!.icon} alt="" className="h-11 w-11 shrink-0 rounded-lg object-cover" />
+                  ) : <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline text-gold"><Icon name="journal" className="h-5 w-5" /></span>}
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-display text-lg leading-tight group-hover:text-gold">{label(g)}</span>
+                    <span className="mt-0.5 block text-xs text-muted">{fmt.dateTime(new Date(g.created_at), { dateStyle: "medium" })} · {tg(`st.${g.status}` as "st.ready")}</span>
+                  </span>
+                  <span aria-hidden className="shrink-0 text-muted group-hover:text-gold">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : <p className="text-sm text-muted">{tg("empty")}</p>}
+      </Panel>
+    ),
+    orders: (orders.length > 0 || set.shopEnabled) && (
+      <Panel title={t("overview.lastOrders")} action={<Link href="/account/orders" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{t("seeAll")}</Link>}>
+        {orders.length ? (
+          <ul className="divide-y divide-hairline">
+            {orders.slice(0, 3).map((o) => (
+              <li key={o.id}><Link href={`/account/orders#o-${o.number}`} className="flex items-center justify-between gap-4 py-3 hover:text-gold">
+                <div>
+                  <p className="font-mono text-sm">#{o.number}</p>
+                  <p className="text-xs text-muted">{fmt.dateTime(new Date(o.created_at), { dateStyle: "medium" })}</p>
+                </div>
+                <StatusBadge status={o.status} label={t(`status.${o.status}`)} />
+                <p className="font-mono text-sm">{money(o.total, o.currency)}</p>
+              </Link></li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-muted">{t("orders.empty")}</p>
+        )}
+      </Panel>
+    ),
+    astro: (
       <Panel title={t("overview.astro")} className="xl:col-span-2" action={<span className="flex items-center gap-4">{profilePdf && <MarkdownPdfButton label="PDF" title={profile?.full_name || t("overview.astro")} kicker={`House of Venus · ${t("overview.astro")}`} subtitle={fmt.dateTime(new Date(`${birth}T12:00:00Z`), { dateStyle: "long" })} body={profilePdf} lang={locale} file="house-of-venus-profile" />}<Link href="/account/profile" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{birth ? t("edit") : t("overview.setUp")}</Link></span>}>
         {birth && venus ? (
           <div className="grid grid-cols-1 gap-8 md:grid-cols-[180px_1fr_160px] md:items-center">
@@ -134,27 +200,8 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
           </div>
         )}
       </Panel>
-
-      <Panel title={t("overview.lastOrders")} action={<Link href="/account/orders" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{t("seeAll")}</Link>}>
-        {orders?.length ? (
-          <ul className="divide-y divide-hairline">
-            {orders.map((o) => (
-              <li key={o.id} className="flex items-center justify-between gap-4 py-3">
-                <div>
-                  <p className="font-mono text-sm">#{o.number}</p>
-                  <p className="text-xs text-muted">{fmt.dateTime(new Date(o.created_at), { dateStyle: "medium" })}</p>
-                </div>
-                <StatusBadge status={o.status} label={t(`status.${o.status}`)} />
-                <p className="font-mono text-sm">{money(o.total, o.currency)}</p>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-sm text-muted">{t("orders.empty")}</p>
-        )}
-      </Panel>
-
-      {transits.length > 0 && (
+    ),
+    transits: transits.length > 0 && (
         <Panel title={tt("title")} className="xl:col-span-2" action={<Link href="/horoscope" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{tt("more")}</Link>}>
           <p className="mb-4 text-sm text-muted">{tt("lead")}</p>
           <ul className="grid gap-2 md:grid-cols-2">
@@ -167,8 +214,33 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
             ))}
           </ul>
         </Panel>
-      )}
-
+    ),
+    tiles: (
+      <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4 xl:col-span-2">
+        {([
+          ["/account/readings", "reading", String(paidReadings), t("overview.readings"), true],
+          ["/account/wishlist", "heart", String(wish ?? 0), t("overview.wishlist"), showWish],
+          ["/account/calendar", "moon", fmt.dateTime(new Date(), { day: "numeric", month: "short" }), t("nav.calendar"), set.features.myCalendar !== false],
+          ["/account/passports", "calculator", "♀", t("nav.passports"), true],
+        ] as [string, IconName, string, string, boolean][]).filter((x) => x[4]).map(([href, icon, big, name]) => (
+          <Link key={href} href={href} className="group border border-hairline p-5 transition-colors hover:border-gold md:p-7">
+            <Icon name={icon} className="h-6 w-6 text-gold" />
+            <p className="mt-5 font-display text-3xl whitespace-nowrap md:text-4xl">{big}</p>
+            <p className="mt-1 text-[10px] leading-relaxed tracking-[0.2em] text-muted uppercase">{name}</p>
+          </Link>
+        ))}
+        {set.sections.readings && (
+          <Link href="/readings" className="col-span-2 flex items-center justify-between gap-4 bg-ink p-6 text-bg transition-colors hover:bg-plum md:p-8 lg:col-span-4">
+            <span>
+              <span className="block text-[10px] tracking-[0.24em] text-bg/60 uppercase">{t("overview.deepKicker")}</span>
+              <span className="mt-2 block font-display text-2xl italic">{t("overview.deepTitle")}</span>
+            </span>
+            <Icon name="arrow" className="h-5 w-5 shrink-0" />
+          </Link>
+        )}
+      </div>
+    ),
+    points: (
       <Panel title={t("overview.vp")} className="xl:col-span-2" action={<Link href="/hovapp" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{t("overview.vpMore")}</Link>}>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
           <div className="flex shrink-0 items-center gap-4">
@@ -190,26 +262,30 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
           ) : <p className="text-sm text-muted">{t("overview.vpEmpty")}</p>}
         </div>
       </Panel>
-
-      <div className="grid grid-cols-2 gap-6">
-        <Link href="/account/readings" className="group border border-hairline p-6 transition-colors hover:border-gold md:p-8">
-          <Icon name="reading" className="h-6 w-6 text-gold" />
-          <p className="mt-6 font-display text-4xl">{readings?.filter((r) => r.status === "paid").length ?? 0}</p>
-          <p className="mt-1 text-[10px] tracking-[0.24em] text-muted uppercase">{t("overview.readings")}</p>
-        </Link>
-        <Link href="/account/wishlist" className="group border border-hairline p-6 transition-colors hover:border-gold md:p-8">
-          <Icon name="heart" className="h-6 w-6 text-gold" />
-          <p className="mt-6 font-display text-4xl">{wish ?? 0}</p>
-          <p className="mt-1 text-[10px] tracking-[0.24em] text-muted uppercase">{t("overview.wishlist")}</p>
-        </Link>
-        <Link href="/readings" className="col-span-2 flex items-center justify-between gap-4 bg-ink p-6 text-bg transition-colors hover:bg-plum md:p-8">
-          <span>
-            <span className="block text-[10px] tracking-[0.24em] text-bg/60 uppercase">{t("overview.deepKicker")}</span>
-            <span className="mt-2 block font-display text-2xl italic">{t("overview.deepTitle")}</span>
+    ),
+    referral: <div className="xl:col-span-2"><ReferralCard /></div>,
+  };
+  return (
+    <div className="grid grid-cols-1 gap-6 xl:grid-flow-dense xl:grid-cols-2">
+      {staff && (
+        <Link href="/admin" className="group flex flex-col gap-4 bg-ink p-6 text-bg transition-colors hover:bg-plum md:flex-row md:items-center md:justify-between md:p-8 xl:col-span-2">
+          <span className="flex items-center gap-4">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#C6A15B] text-[#C6A15B]"><Icon name="shield" className="h-5 w-5" /></span>
+            <span>
+              <span className="block font-display text-2xl">{t("overview.adminTitle")}</span>
+              <span className="mt-1 block text-sm text-bg/65">{t("overview.adminText")}</span>
+            </span>
           </span>
-          <Icon name="arrow" className="h-5 w-5" />
+          <span className="flex items-center gap-3 text-[11px] tracking-[0.24em] uppercase">{t("overview.adminCta")} <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
         </Link>
-      </div>
+      )}
+      {yearOn && (
+        <Link href={`/account/year?y=${recapYear}`} className="group flex items-center justify-between gap-5 rounded-[18px] bg-[linear-gradient(120deg,#3b1d2c,#0C0B0D_70%)] p-6 text-[#F5EEE1] md:p-8 xl:col-span-2">
+          <span><span className="block font-display text-3xl leading-tight">{tyr("title", { year: recapYear })}</span><span className="mt-1 block text-sm text-[#F5EEE1]/75">{tyr("banner")}</span></span>
+          <Icon name="arrow" className="h-5 w-5 shrink-0 text-[#E3C98F] transition-transform group-hover:translate-x-1" />
+        </Link>
+      )}
+      {set.accountBlocks.filter((b) => b.visible).map((b) => <Fragment key={b.key}>{blocks[b.key]}</Fragment>)}
     </div>
   );
 }

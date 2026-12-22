@@ -80,12 +80,7 @@ export default async function PassportsPage({ params }: { params: Promise<{ loca
   };
   return (
     <div className="space-y-12">
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="max-w-xl">
-          <p className="text-[11px] tracking-[0.32em] text-gold uppercase">{t("kicker")}</p>
-          <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3rem)] leading-[1]">{t("title")}</h2>
-          <p className="mt-3 text-[14px] leading-relaxed text-muted">{t("lead")}</p>
-        </div>
+      <div className="flex sm:justify-end">
         <Link href="/calculator?for=other" className="inline-flex min-h-12 max-w-full shrink-0 items-center justify-center gap-3 bg-ink px-6 py-3 text-center text-[11px] leading-snug tracking-[0.2em] text-balance text-bg uppercase transition-colors hover:bg-plum sm:tracking-[0.24em]">
           <Icon name="plus" className="h-4 w-4 shrink-0" /> {t("new")}
         </Link>

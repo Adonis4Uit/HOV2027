@@ -1,6 +1,7 @@
 import { TabIconSetPicker } from "@/components/admin/TabIconSetPicker";
 import { setRequestLocale } from "next-intl/server";
 import { BottomNavEditor } from "@/components/admin/BottomNavEditor";
+import { AccountBlocksEditor } from "@/components/admin/AccountBlocksEditor";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { SectionsManager } from "@/components/admin/SectionsManager";
 import { PageHead } from "@/components/admin/ui";
@@ -35,6 +36,7 @@ export default async function AdminSections({ params }: { params: Promise<{ loca
       />
       <div className="mt-6">
         <BottomNavEditor initial={s.bottomNav} mode={s.mobileNav} locale={locale} savedLabel={d.common.saved} errorLabel={d.common.error} />
+        <AccountBlocksEditor initial={s.accountBlocks} locale={locale} savedLabel={d.common.saved} errorLabel={d.common.error} />
         <TabIconSetPicker initial={s.bottomIconSet} locale={locale} savedLabel={d.common.saved} />
       </div>
     </>

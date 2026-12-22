@@ -969,7 +969,8 @@
       "vp": "Venus Points",
       "vpMore": "Wallet in the HOV APP",
       "vpBalance": "balance",
-      "vpEmpty": "No movements yet. You collect points with purchases and in the HOV APP."
+      "vpEmpty": "No movements yet. You collect points with purchases and in the HOV APP.",
+      "lastReports": "Latest reports"
     },
     "orders": {
       "empty": "No orders yet.",
@@ -999,7 +1000,8 @@
       "pdfPieces": "Pieces",
       "pdfStatus": "Status",
       "pdfMethod": "Delivery",
-      "pdfNote": "This is an order summary, not an invoice. We send the invoice separately if you ask for one."
+      "pdfNote": "This is an order summary, not an invoice. We send the invoice separately if you ask for one.",
+      "days14": "14 days"
     },
     "profile": {
       "title": "Astral profile",
@@ -1138,6 +1140,38 @@
       "copyLink": "Copy the link",
       "friends": "Friends who joined with your code: {n}",
       "rewards": "Your reward codes"
+    },
+    "groups": {
+      "all": "All sections",
+      "home": "Start",
+      "sky": "My sky",
+      "texts": "To read",
+      "shop": "Boutique",
+      "people": "Community",
+      "me": "My details"
+    },
+    "leads": {
+      "orders": "What you bought: status, parcel and a PDF summary.",
+      "readings": "The readings you ordered, for you and for the people you love.",
+      "reports": "The reports written for you: read them here or keep them as PDF.",
+      "wishlist": "The pieces you marked with a heart. Each is one of a kind: once bought, it is gone.",
+      "settings": "Personal details, address, language and notifications.",
+      "messages": "Private conversations with people from the Salon."
+    },
+    "todo": {
+      "title": "To do now",
+      "payOrder": "Order #{n} is waiting for payment.",
+      "payReading": "The reading “{title}” is waiting for payment.",
+      "payReport": "The report “{title}” is waiting for payment.",
+      "ready": "Your report “{title}” is ready.",
+      "writing": "We are writing your report “{title}”.",
+      "shipped": "Order #{n} is on its way.",
+      "messages": "Unread messages: {n}",
+      "time": "Add your birth time to see your ascendant.",
+      "pay": "Pay",
+      "read": "Read",
+      "follow": "Follow",
+      "add": "Add"
     }
   },
   "Checkout": {

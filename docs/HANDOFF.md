@@ -2641,3 +2641,4 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - Found: the exact wording of the «mega upgrade» points 22–25 (account) and 26–28 (all pages) is in no document, only the
   numbers. Before starting: ask the owner for that list or agree a new one with him.
 - NEXT: his phone tests (LISTA-LAVORI 1–7), fix what does not work, then account pages and pages 26–28.
+- 10:59 owner: «Vai continuiamo» → start with the account pages; send him the proposal for points 22–28.

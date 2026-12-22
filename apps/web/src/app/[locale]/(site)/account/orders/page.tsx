@@ -22,12 +22,14 @@ type Order = {
 export default async function OrdersPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { supabase } = await getSession();
+  const { supabase, user } = await getSession();
   const t = await getTranslations("Account");
   const fmt = await getFormatter();
   const { data } = await supabase
     .from("orders")
     .select("id, number, status, total, subtotal, shipping, currency, created_at, tracking, shipping_method, deliver_on, order_items(id, slug, title, price, image)")
+    // The staff may read every order: here only their own.
+    .eq("user_id", user?.id ?? "")
     .order("created_at", { ascending: false });
   const orders = (data ?? []) as Order[];
   const mail = (await getSettings()).contact.email;
@@ -49,7 +51,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
     {(await getSettings()).legal.withdrawal.on && (
       <Link href="/withdrawal" className="flex items-center justify-between gap-3 border border-hairline px-5 py-4 text-sm transition-colors hover:border-gold">
         <span className="flex items-center gap-3"><Icon name="arrow" className="h-4 w-4 rotate-180 text-gold" />{tl("w.open")}</span>
-        <span className="text-[10px] tracking-[0.2em] text-muted uppercase">14 dni · 14 days</span>
+        <span className="text-[10px] tracking-[0.2em] text-muted uppercase">{t("orders.days14")}</span>
       </Link>
     )}
     {/* What each state means (also in the e-mails sent at every change). */}

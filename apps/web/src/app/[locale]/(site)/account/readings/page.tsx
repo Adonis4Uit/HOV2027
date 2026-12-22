@@ -10,12 +10,12 @@ import { getSession } from "@/lib/supabase/server";
 export default async function MyReadingsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { supabase } = await getSession();
+  const { supabase, user } = await getSession();
   const t = await getTranslations("Account");
   const tr = await getTranslations("Readings.kinds");
   const fmt = await getFormatter();
   const settings = await getSettings();
-  const { data } = await supabase.from("readings").select("id, number, kind, status, price, currency, created_at").order("created_at", { ascending: false });
+  const { data } = await supabase.from("readings").select("id, number, kind, status, price, currency, created_at").eq("user_id", user?.id ?? "").order("created_at", { ascending: false });
   if (!data?.length)
     return (
       <div className="border border-dashed border-hairline p-12 text-center">

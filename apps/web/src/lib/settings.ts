@@ -19,6 +19,7 @@ import { GEN_DEFAULT, normalizeGen, type GenSettings } from "./gen";
 import { normalizeVision, VISION_DEFAULT, type VisionSettings } from "./vision-settings";
 import { AI_DEFAULT, normalizeAi, type AiSettings } from "./ai-settings";
 import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, normalizeMethods, PAYMENT_DEFAULT, type FooterCol, type NavItem, type PaymentMethod } from "./site-structure";
+import { ACCOUNT_BLOCKS_DEFAULT, normalizeAccountBlocks, type AccountBlock } from "./account-page";
 import { normalizeHome, normalizeSections, SECTIONS_DEFAULT, HOME_DEFAULT, type HomeBlock, type Sections, type ZodiacStyle } from "./sections";
 import { createPublicClient } from "./supabase/public";
 import { ACCESS_DEFAULT, normalizeGates, normalizeScanFree, SCAN_FREE_DEFAULT, type Gate, type ScanScreen } from "./app-access";
@@ -127,6 +128,8 @@ export type SiteSettings = {
   appBrand: AppBrand;
   sections: Sections;
   home: HomeBlock[];
+  /** Blocks of the account overview, in order (Admin › Sections). */
+  accountBlocks: AccountBlock[];
   zodiacStyle: ZodiacStyle;
   mobileNav: "bar" | "menu" | "choice";
   maintenance: Maintenance;
@@ -199,6 +202,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   appBrand: APP_BRAND_DEFAULT,
   sections: SECTIONS_DEFAULT,
   home: HOME_DEFAULT,
+  accountBlocks: ACCOUNT_BLOCKS_DEFAULT,
   zodiacStyle: "line",
   mobileNav: "choice",
   maintenance: { enabled: false },
@@ -266,6 +270,7 @@ export async function getSettings(): Promise<SiteSettings> {
       contact: { ...DEFAULT_SETTINGS.contact, ...((m.contact as Contact) ?? {}) },
       sections: normalizeSections(m.sections),
       home: normalizeHome(m.home_blocks),
+      accountBlocks: normalizeAccountBlocks(m.account_page),
       zodiacStyle: m.zodiac_style === "emblem" ? "emblem" : "line",
       mobileNav: (["bar", "menu", "choice"] as const).find((x) => x === m.mobile_nav) ?? "choice",
       decksLimit: Number.isFinite(Number(m.decks_limit)) && m.decks_limit !== undefined ? Math.max(0, Math.min(50, Math.round(Number(m.decks_limit)))) : 3,

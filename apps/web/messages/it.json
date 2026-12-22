@@ -969,7 +969,8 @@
       "vp": "Venus Point",
       "vpMore": "Portafoglio nella HOV APP",
       "vpBalance": "saldo",
-      "vpEmpty": "Ancora nessun movimento. I punti li raccogli con gli acquisti e nella HOV APP."
+      "vpEmpty": "Ancora nessun movimento. I punti li raccogli con gli acquisti e nella HOV APP.",
+      "lastReports": "Ultimi report"
     },
     "orders": {
       "empty": "Nessun ordine.",
@@ -999,7 +1000,8 @@
       "pdfPieces": "Pezzi",
       "pdfStatus": "Stato",
       "pdfMethod": "Consegna",
-      "pdfNote": "Questo è un riepilogo dell’ordine, non una fattura. La fattura la mandiamo a parte se la chiedi."
+      "pdfNote": "Questo è un riepilogo dell’ordine, non una fattura. La fattura la mandiamo a parte se la chiedi.",
+      "days14": "14 giorni"
     },
     "profile": {
       "title": "Profilo astrale",
@@ -1138,6 +1140,38 @@
       "copyLink": "Copia il link",
       "friends": "Amiche arrivate con il tuo codice: {n}",
       "rewards": "I tuoi codici premio"
+    },
+    "groups": {
+      "all": "Tutte le sezioni",
+      "home": "Inizio",
+      "sky": "Il mio cielo",
+      "texts": "Da leggere",
+      "shop": "Boutique",
+      "people": "Community",
+      "me": "I miei dati"
+    },
+    "leads": {
+      "orders": "I tuoi acquisti: stato, pacco e riepilogo in PDF.",
+      "readings": "Le letture ordinate per te e per le persone che ami.",
+      "reports": "I report scritti per te: leggili qui o salvali in PDF.",
+      "wishlist": "I capi a cui hai messo il cuore. Sono pezzi unici: se qualcuno li compra, non tornano.",
+      "settings": "Dati personali, indirizzo, lingua e notifiche.",
+      "messages": "Le conversazioni private con le persone del Salotto."
+    },
+    "todo": {
+      "title": "Da fare adesso",
+      "payOrder": "L'ordine #{n} aspetta il pagamento.",
+      "payReading": "La lettura «{title}» aspetta il pagamento.",
+      "payReport": "Il report «{title}» aspetta il pagamento.",
+      "ready": "Il tuo report «{title}» è pronto.",
+      "writing": "Stiamo scrivendo il tuo report «{title}».",
+      "shipped": "L'ordine #{n} è in viaggio.",
+      "messages": "Messaggi da leggere: {n}",
+      "time": "Aggiungi l'ora di nascita: vedrai il tuo ascendente.",
+      "pay": "Paga",
+      "read": "Leggi",
+      "follow": "Segui",
+      "add": "Aggiungi"
     }
   },
   "Checkout": {
