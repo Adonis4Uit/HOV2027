@@ -13,9 +13,9 @@ import { useOracle } from "./OracleProvider";
  * A sideways swipe (or the small round button, or Enter on the keyboard) turns the card over to its back and again.
  */
 const FLIP = { pl: "Odwróć kartę", en: "Turn the card over", it: "Gira la carta" } as const;
-export function ArcanumCard({ a, lang, className, sizes = "300px", priority }: { a: Arcanum; lang: Lang; className?: string; sizes?: string; priority?: boolean }) {
+export function ArcanumCard({ a, lang, className, sizes = "300px", priority, contain }: { /** The whole picture, for cards of another shape (the 1909 minor arcana). */ contain?: boolean; a: Arcanum; lang: Lang; className?: string; sizes?: string; priority?: boolean }) {
   const { deck } = useOracle();
-  const classic = isClassic(deck);
+  const classic = isClassic(deck) || !!contain;
   const [over, setOver] = useState(false);
   const start = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
@@ -55,7 +55,7 @@ export function ArcanumCard({ a, lang, className, sizes = "300px", priority }: {
         <div className="pointer-events-none absolute inset-0 mix-blend-soft-light transition-opacity duration-300 [background:linear-gradient(105deg,transparent_30%,rgba(255,236,190,0.55)_var(--gx,50%),transparent_70%)] [opacity:var(--lit,0)]" />
         {/* The gold edge catching the light: a thin ring whose bright spot follows the pointer. */}
         <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[10px] p-[1.5px] transition-opacity duration-300 [opacity:calc(0.35+var(--lit,0)*0.65)] [background:conic-gradient(from_var(--ga,0deg),rgba(227,201,143,.95),rgba(227,201,143,.15)_25%,rgba(227,201,143,.15)_75%,rgba(227,201,143,.95))] [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)] [-webkit-mask-composite:xor]" />
-        {!isPrinted(deck) && (
+        {!isPrinted(deck) && !contain && (
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-4 pt-10 pb-4 text-center text-white">
             <p className="font-mono text-[10px] tracking-[0.3em] text-[#E3C98F]">{a.numeral}</p>
             <p className="mt-1 font-display text-lg leading-tight">{a.title[lang]}</p>

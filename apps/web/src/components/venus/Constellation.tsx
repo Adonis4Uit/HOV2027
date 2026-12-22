@@ -64,11 +64,11 @@ export function Constellation({ sign, name, labels: t }: { sign: Sign; name: str
         </svg>
       </div>
       <div>
-        <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{t.kicker}</p>
+        <p className="text-[11px] tracking-[0.3em] uppercase opacity-65">{t.kicker}</p>
         <h2 className="mt-3 font-display text-[clamp(2rem,4.4vw,3.6rem)] leading-[1]">{t.title}</h2>
-        <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">{t.lead}</p>
+        <p className="mt-4 max-w-md text-[15px] leading-relaxed opacity-75">{t.lead}</p>
         <p aria-live="polite" className="mt-5 min-h-6 text-[15px]">{all ? t.done : `${lit.size} / ${stars.length} ${t.count}`}</p>
-        <button type="button" onClick={draw} className="mt-4 inline-flex min-h-12 items-center rounded-full border border-hairline px-6 text-[14px] transition-colors hover:border-gold">{all ? t.again : t.draw}</button>
+        <button type="button" onClick={draw} className="mt-4 inline-flex min-h-12 items-center rounded-full border border-current/30 px-6 text-[14px] transition-colors hover:border-gold">{all ? t.again : t.draw}</button>
       </div>
     </div>
   );

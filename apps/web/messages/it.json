@@ -9940,7 +9940,7 @@
     "forward": "{planet} va avanti tra le stelle, come sempre.",
     "backInner": "Retrogrado: {planet} passa tra noi e il Sole e ci sorpassa. Nel cielo disegna un cappio all'indietro.",
     "backOuter": "Retrogrado: adesso è la Terra che sorpassa Marte, e lui per un po' resta indietro. Nel cielo disegna un cappio.",
-    "note": "Disegno semplificato: orbite rotonde e cappio ingrandito. Le date vere sono qui sopra."
+    "note": "Disegno semplificato: orbite rotonde e cappio ingrandito."
   },
   "VenusStar": {
     "title": "Venere, stella della sera e del mattino",
@@ -10117,5 +10117,12 @@
     "noBirth": "Aggiungi la data di nascita in «Io» e vedrai i tuoi elementi e i tuoi pianeti nelle stanze.",
     "overTime": "Il mio cielo nel tempo",
     "together": "Affinità tra due temi"
+  },
+  "Cross78": {
+    "which": "Quante carte nel mazzo",
+    "major": "I 22 arcani della casa",
+    "all": "Il mazzo intero, 78 carte",
+    "wait": "Mescolo…",
+    "fail": "Non è stato possibile caricare i 56 arcani minori. Riprova tra poco, oppure usa i 22."
   }
 }

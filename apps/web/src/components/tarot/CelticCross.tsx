@@ -5,10 +5,13 @@ import { Icon } from "@/components/icons/Icon";
 import { ArcanumCard } from "@/components/matrix/ArcanumCard";
 import { useOracle } from "@/components/matrix/OracleProvider";
 import { cn } from "@/lib/cn";
-import { pickLang } from "@/lib/tarot";
+import { useFeature } from "@/components/ui/SiteUi";
+import { pickLang, type Arcanum } from "@/lib/tarot";
 
 /** The classic ten-card Celtic cross with the 22 arcana, read for the wardrobe. Draws are kept in a diary (this browser). */
 const DIARY = "hov.tarot.diary";
+/** Name, picture, three words, style, shadow, 1 when the picture is the house's own. */
+type Minor = [string, string, string[], string, string, 0 | 1];
 type Draw = { at: number; q: string; cards: { n: number; rev: boolean }[] };
 // Where each position sits: the cross (3×3) and the staff (column 4, from the bottom up).
 const SPOT: { col: number; row: number }[] = [
@@ -16,15 +19,22 @@ const SPOT: { col: number; row: number }[] = [
   { col: 4, row: 4 }, { col: 4, row: 3 }, { col: 4, row: 2 }, { col: 4, row: 1 },
 ];
 
-function deal(): Draw["cards"] {
-  const pool = Array.from({ length: 22 }, (_, i) => i + 1);
+/** 1–22 the major arcana, 23–78 the minor ones (cups, wands, pentacles, swords). */
+function deal(size: number): Draw["cards"] {
+  const pool = Array.from({ length: size }, (_, i) => i + 1);
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j]!, pool[i]!]; }
   return pool.slice(0, 10).map((n) => ({ n, rev: Math.random() < 0.25 }));
 }
 
 export function CelticCross() {
   const t = useTranslations("CelticCross");
-  const { arcanum } = useOracle();
+  const { arcanum: major } = useOracle();
+  const t78 = useTranslations("Cross78");
+  const on78 = useFeature("cross78");
+  const [size, setSize] = useState<22 | 78>(22);
+  const [minor, setMinor] = useState<Minor[] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [fail, setFail] = useState(false);
   const locale = useLocale();
   const lang = pickLang(locale);
   const [q, setQ] = useState("");
@@ -32,8 +42,23 @@ export function CelticCross() {
   const [shown, setShown] = useState(0);
   const [sel, setSel] = useState(0);
   const [diary, setDiary] = useState<Draw[]>([]);
+  const load = async () => {
+    if (minor) return minor;
+    try { const r = await fetch(`/api/minor?l=${lang}`); if (!r.ok) return null; const d = (await r.json()) as Minor[]; setMinor(d); return d; } catch { return null; }
+  };
+  const same = (x: string) => ({ pl: x, en: x, it: x });
+  const arcanum = (n: number): Arcanum => {
+    if (n <= 22) return major(n);
+    const m = minor?.[n - 23];
+    return { n, numeral: "", image: m?.[1] ?? "", name: same(m?.[0] ?? "…"), title: same(m?.[0] ?? "…"), style: same(m?.[3] ?? ""), shadow: same(m?.[4] ?? ""), keywords: { pl: [], en: [], it: [], [lang]: m?.[2] ?? [] } as unknown as Arcanum["keywords"], palette: ["#6E2340", "#C6A15B", "#F3ECE0"] };
+  };
+  const label = (a: Arcanum) => (a.numeral ? `${a.numeral} · ${a.title[lang]}` : a.title[lang]);
+  const old = (n: number) => n > 22 && !minor?.[n - 23]?.[5];
   const pos = t.raw("pos") as { name: string; hint: string }[];
 
+  // An old spread with minor arcana needs their texts too.
+  const needs = [...(cur?.cards ?? []), ...diary.flatMap((d) => d.cards)].some((x) => x.n > 22);
+  useEffect(() => { if (needs) void load(); }, [needs, lang]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { try { setDiary(JSON.parse(localStorage.getItem(DIARY) ?? "[]")); } catch { /* storage blocked */ } }, []);
   useEffect(() => {
     if (!cur || shown >= 10) return;
@@ -42,8 +67,10 @@ export function CelticCross() {
   }, [cur, shown]);
 
   const save = (next: Draw[]) => { setDiary(next); try { localStorage.setItem(DIARY, JSON.stringify(next)); } catch { /* storage blocked */ } };
-  const lay = () => {
-    const d = { at: Date.now(), q: q.trim(), cards: deal() };
+  const lay = async () => {
+    setFail(false);
+    if (size === 78) { setBusy(true); const m = await load(); setBusy(false); if (!m) return setFail(true); }
+    const d = { at: Date.now(), q: q.trim(), cards: deal(size) };
     setCur(d); setShown(0); setSel(0);
     save([d, ...diary].slice(0, 30));
   };
@@ -52,7 +79,7 @@ export function CelticCross() {
     const { downloadPdf } = await import("@/lib/pdf/download");
     const body = [
       d.q ? `> ${d.q}` : "",
-      ...d.cards.map((c, i) => { const a = arcanum(c.n); return `### ${i + 1}. ${pos[i]?.name ?? ""} — ${a.numeral} · ${a.title[lang]}${c.rev ? ` (${t("reversed")})` : ""}\n\n${pos[i]?.hint ?? ""}\n\n${text(c)}\n\n${a.keywords[lang].join(" · ")}`; }),
+      ...d.cards.map((c, i) => { const a = arcanum(c.n); return `### ${i + 1}. ${pos[i]?.name ?? ""} — ${label(a)}${c.rev ? ` (${t("reversed")})` : ""}\n\n${pos[i]?.hint ?? ""}\n\n${text(c)}\n\n${a.keywords[lang].join(" · ")}`; }),
       "---",
       t("disclaimer"),
     ].filter(Boolean).join("\n\n");
@@ -70,10 +97,12 @@ export function CelticCross() {
           <p className="mt-4 text-[15px] leading-relaxed text-muted">{t("lead")}</p>
         </div>
       </div>
-      <form onSubmit={(e) => { e.preventDefault(); lay(); }} className="mt-8 flex max-w-2xl flex-col gap-3 sm:flex-row">
+      <form onSubmit={(e) => { e.preventDefault(); void lay(); }} className="mt-8 flex max-w-2xl flex-col gap-3 sm:flex-row">
         <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={160} placeholder={t("ph")} className="h-12 flex-1 border-b border-hairline bg-transparent text-[15px] placeholder:text-muted focus:border-gold focus:outline-none" />
-        <button type="submit" className="h-12 bg-ink px-7 text-[11px] tracking-[0.24em] text-bg uppercase transition hover:bg-plum">{cur ? t("again") : t("lay")}</button>
+        <button type="submit" className="h-12 bg-ink px-7 text-[11px] tracking-[0.24em] text-bg uppercase transition hover:bg-plum">{busy ? t78("wait") : cur ? t("again") : t("lay")}</button>
       </form>
+      {on78 && <div role="group" aria-label={t78("which")} className="mt-4 flex flex-wrap gap-2">{([22, 78] as const).map((k) => <button key={k} type="button" aria-pressed={k === size} onClick={() => { setSize(k); setFail(false); if (k === 78) void load(); }} className={cn("min-h-11 rounded-full border px-5 text-[14px] transition-colors", k === size ? "border-gold bg-gold/15" : "border-hairline hover:border-gold")}>{t78(k === 22 ? "major" : "all")}</button>)}</div>}
+      {fail && <p role="alert" className="mt-3 text-[14px]">{t78("fail")}</p>}
 
       {cur && (
         <div className="mt-12 grid items-start gap-10 lg:grid-cols-[minmax(0,560px)_1fr]">
@@ -85,7 +114,7 @@ export function CelticCross() {
                 <button key={i} type="button" onClick={() => setSel(i)} aria-label={`${i + 1}. ${pos[i]?.name} · ${ar.title[lang]}`}
                   className={cn("relative self-center justify-self-center transition-all duration-500", i < shown ? "opacity-100" : "translate-y-3 opacity-0", i === 1 ? "z-10 w-[62%] rotate-90" : "w-full", sel === i && "drop-shadow-[0_0_14px_rgba(201,164,106,0.55)]")}
                   style={{ gridColumn: s.col, gridRow: s.row }}>
-                  <span className={cn("block", x.rev && "[&>div]:rotate-180")}><ArcanumCard a={ar} lang={lang} sizes="140px" /></span>
+                  <span className={cn("block", x.rev && "[&>div]:rotate-180")}><ArcanumCard a={ar} lang={lang} sizes="140px" contain={old(x.n)} /></span>
                   <span className={cn("absolute -top-2 -left-2 flex h-6 w-6 items-center justify-center rounded-full font-mono text-[10px]", sel === i ? "bg-gold text-[#17151A]" : "bg-ink text-bg")}>{i + 1}</span>
                 </button>
               );
@@ -97,7 +126,7 @@ export function CelticCross() {
               <div key={sel} className="animate-[hov-fade-in_.4s_both] border border-hairline p-6">
                 <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{sel + 1} · {pos[sel]?.name}</p>
                 <p className="mt-1 text-sm text-muted">{pos[sel]?.hint}</p>
-                <h3 className="mt-4 font-display text-3xl">{a.numeral} · {a.title[lang]}{c.rev && <span className="ml-2 text-base text-muted italic">({t("reversed")})</span>}</h3>
+                <h3 className="mt-4 font-display text-3xl">{label(a)}{c.rev && <span className="ml-2 text-base text-muted italic">({t("reversed")})</span>}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed">{text(c)}</p>
                 <p className="mt-3 text-xs tracking-[0.12em] text-muted uppercase">{a.keywords[lang].join(" · ")}</p>
                 <div className="mt-6 flex flex-wrap gap-2">

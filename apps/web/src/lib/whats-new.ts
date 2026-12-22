@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "cross-78", date: "2026-12-22", area: "oracle", page: "/tarot", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "cross78" },
+    title: l("Krzyż celtycki z całą talią", "The Celtic cross with the whole deck", "La croce celtica con il mazzo intero"),
+    what: l("Rozkład dziesięciu kart może teraz używać wszystkich 78 kart, także 56 arkanów mniejszych.", "The ten-card spread can now use all 78 cards, the 56 minor arcana too.", "La stesa di dieci carte adesso può usare tutte le 78 carte, anche i 56 arcani minori."),
+    where: l("Tarot › Krzyż celtycki; HOV APP › Wyrocznia.", "Tarot › The Celtic cross; HOV APP › Oracle.", "Tarocchi › La croce celtica; HOV APP › Oracolo.") },
   { id: "app-sky", date: "2026-12-22", area: "astro", page: "/hovapp/sky", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "appSky" },
     title: l("HOV APP: pokój «Niebo»", "HOV APP: the room «The sky»", "HOV APP: la stanza «Il cielo»"),
     what: l("Zegar nieba, planetarium, Wenus nad horyzontem, Twoje żywioły i domy, gwiazdozbiór, pory roku, retrogradacje i gra o planetach.", "The clock of the sky, the planetarium, Venus over the horizon, your elements and houses, the constellation, the seasons, the retrogrades and the game of the planets.", "L'orologio del cielo, il planetario, Venere sull'orizzonte, i tuoi elementi e le tue case, la costellazione, le stagioni, i retrogradi e il gioco dei pianeti."),

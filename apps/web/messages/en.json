@@ -9940,7 +9940,7 @@
     "forward": "{planet} moves forward among the stars, as usual.",
     "backInner": "Retrograde: {planet} passes between us and the Sun and overtakes us. In the sky it draws a loop backwards.",
     "backOuter": "Retrograde: now it is the Earth that overtakes Mars, and for a while he falls behind. In the sky he draws a loop.",
-    "note": "A simplified drawing: round orbits, the loop enlarged. The real dates are above."
+    "note": "A simplified drawing: round orbits, the loop enlarged."
   },
   "VenusStar": {
     "title": "Venus, evening star and morning star",
@@ -10117,5 +10117,12 @@
     "noBirth": "Add your birth date in «Me» and you will see your elements and your planets in the rooms.",
     "overTime": "My sky over time",
     "together": "Two charts compared"
+  },
+  "Cross78": {
+    "which": "How many cards in the deck",
+    "major": "The 22 arcana of the house",
+    "all": "The whole deck, 78 cards",
+    "wait": "Shuffling…",
+    "fail": "The 56 minor arcana could not be loaded. Try again in a moment, or use the 22."
   }
 }

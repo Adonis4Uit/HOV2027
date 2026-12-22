@@ -9940,7 +9940,7 @@
     "forward": "{planet} idzie naprzód wśród gwiazd, jak zwykle.",
     "backInner": "Retrogradacja: {planet} przechodzi między nami a Słońcem i nas wyprzedza. Na niebie rysuje pętlę do tyłu.",
     "backOuter": "Retrogradacja: teraz to Ziemia wyprzedza Marsa, a on przez chwilę zostaje w tyle. Na niebie rysuje pętlę.",
-    "note": "Rysunek uproszczony: orbity jako koła, pętla powiększona. Prawdziwe daty są powyżej."
+    "note": "Rysunek uproszczony: orbity jako koła, pętla powiększona."
   },
   "VenusStar": {
     "title": "Wenus, gwiazda wieczorna i poranna",
@@ -10117,5 +10117,12 @@
     "noBirth": "Dodaj datę urodzenia w «Ja», a zobaczysz swoje żywioły i swoje planety w pokojach.",
     "overTime": "Moje niebo w czasie",
     "together": "Dwa kosmogramy obok siebie"
+  },
+  "Cross78": {
+    "which": "Ile kart w talii",
+    "major": "22 arkana domu",
+    "all": "Cała talia, 78 kart",
+    "wait": "Tasuję…",
+    "fail": "Nie udało się wczytać 56 arkanów mniejszych. Spróbuj za chwilę lub użyj 22 arkanów."
   }
 }
