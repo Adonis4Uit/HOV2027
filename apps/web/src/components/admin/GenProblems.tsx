@@ -381,7 +381,7 @@ export function OrderDetail({ o, g, reload, onProduct, onRules, tech = false }: 
             {view === "simple" && lastErr && o.status !== "ready" && <p className="mt-2 text-xs text-black/70 dark:text-white/70"><b>{SX.why}:</b> {hintOf(lastErr.msg, L)}</p>}
           </div>
           {view === "tech" && <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-xl bg-black/[0.03] p-3 text-xs sm:grid-cols-4 dark:bg-white/5">
-            {facts.map(([k, v]) => <div key={k} className="min-w-0"><dt className="text-[10px] tracking-[0.1em] text-black/50 uppercase dark:text-white/50">{k}</dt><dd className="mt-0.5 truncate font-mono">{v}</dd></div>)}
+            {facts.map(([k, v]) => <div key={k} className="min-w-0"><dt className="text-[10px] tracking-[0.1em] text-black/50 uppercase dark:text-white/50">{k}</dt><dd className="mt-0.5 font-mono [overflow-wrap:anywhere]">{v}</dd></div>)}
           </dl>}
           {tried.length > 0 && (
             <div>

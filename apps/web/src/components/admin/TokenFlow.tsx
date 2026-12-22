@@ -47,7 +47,7 @@ export function TokenFlow({ evs, lang, words }: { evs: Ev[]; lang: L; words?: nu
   const sum = (k: "max" | "sent" | "out" | "think" | "ms") => all.reduce((a, p) => a + ((k === "sent" ? p.sent ?? p.sentEst : p[k]) ?? 0), 0);
   const used = all.filter((p) => p.kept).reduce((a, p) => a + (p.out ?? 0), 0), ok = [...tries].reverse().find((t) => t.res === "ok");
   const facts: [string, string][] = [
-    [x.s.calls, String(all.length)], [x.s.asked, f(sum("max"))], [x.s.sent, f(sum("sent"))], [x.s.think, sum("think") ? f(sum("think")) : "—"], [x.s.out, f(sum("out"))], [x.s.used, f(used)], [x.s.lost, f(Math.max(0, sum("out") - used))],
+    [x.s.calls, String(all.length)], [x.s.asked, f(sum("max"))], [x.s.sent, f(sum("sent"))], [x.s.think, sum("think") ? f(sum("think")) : "—"], [x.s.out, f(sum("out"))], [x.s.used, f(used)], [x.s.lost, f(tries.filter((t) => t.res !== "running").flatMap((t) => t.passes).filter((p) => !p.kept).reduce((a, p) => a + (p.out ?? 0), 0))],
     [x.s.cut, String(all.filter((p) => p.finish === "length").length)], [x.s.time, `${Math.round(sum("ms") / 1000)} s`], [x.s.chars, f(ok?.final)], [x.s.words, words ? f(words) : "—"], [x.s.cost, ok?.cost != null ? `$${ok.cost.toFixed(4)}` : "—"],
   ];
   return (
