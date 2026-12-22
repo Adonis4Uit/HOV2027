@@ -1,7 +1,7 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { useBirth } from "@/components/auth/useBirth";
+import { offerBirth, useBirth } from "@/components/auth/useBirth";
 import { useFeature } from "@/components/ui/SiteUi";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -42,7 +42,7 @@ export function LoveYear() {
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">{t("lead")}</p>
           <label className="mt-7 block max-w-xs">
             <span className="block text-[13px] text-muted">{t("date")}</span>
-            <input type="date" min="1900-01-01" value={date} onChange={(e) => setDate(e.target.value)} className="h-12 w-full border-b border-ink bg-transparent text-lg outline-none focus:border-gold" />
+            <input type="date" min="1900-01-01" value={date} onChange={(e) => setDate(e.target.value)} onBlur={(e) => offerBirth(e.target.value)} className="h-12 w-full border-b border-ink bg-transparent text-lg outline-none focus:border-gold" />
           </label>
           {ok && (
             <div className="mt-6 flex flex-wrap items-center gap-2">

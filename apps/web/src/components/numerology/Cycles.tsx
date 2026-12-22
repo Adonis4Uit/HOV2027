@@ -1,7 +1,7 @@
 "use client";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { useBirth } from "@/components/auth/useBirth";
+import { offerBirth, useBirth } from "@/components/auth/useBirth";
 import { useOracle } from "@/components/matrix/OracleProvider";
 import { cn } from "@/lib/cn";
 import { numberBond, numerology, personalCycles, reduce } from "@/lib/numerology";
@@ -33,7 +33,7 @@ export function Cycles() {
         <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">{t("lead")}</p>
         <label className="mt-6 block max-w-xs">
           <span className="block text-[10px] tracking-[0.24em] text-muted uppercase">{t("date")}</span>
-          <input type="date" min="1900-01-01" value={date} onChange={(e) => setDate(e.target.value)} className="h-12 w-full border-b border-ink bg-transparent text-lg focus:outline-none" />
+          <input type="date" min="1900-01-01" value={date} onChange={(e) => setDate(e.target.value)} onBlur={(e) => offerBirth(e.target.value)} className="h-12 w-full border-b border-ink bg-transparent text-lg focus:outline-none" />
         </label>
         {c && (
           <div className="mt-8 grid grid-cols-3 gap-3">

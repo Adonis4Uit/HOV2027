@@ -110,7 +110,7 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
                   {ui[`number.${n}`] && <Image src={ui[`number.${n}`]!} alt={String(n)} fill sizes="80px" className="object-contain" />}
                 </span>
                 <p className="mt-4 text-[10px] tracking-[0.24em] text-gold uppercase">{n > 9 ? tx("master") : tx("digit")} · {tx(`planet.${NUMBER_PLANET[n] ?? "venus"}` as "planet.venus")}</p>
-                <p className="mt-1 font-display text-2xl">{m.title[lang]}</p>
+                <p className="mt-1 font-display text-2xl">{m.title[lang].replace(/\s*\([^)]*\)$/, "")}</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{m.essence[lang]}</p>
               </div>
             );

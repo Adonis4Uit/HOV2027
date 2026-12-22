@@ -7,6 +7,8 @@ export type BirthData = { date: string; time: string; city: CityOption | null };
 /** v2 = stamped with the account (the old key had no owner and showed one account's date to the next: removed). */
 const KEY = "hov.birth.v2";
 const OLD = "hov.birth";
+/** Sent when a date has just been remembered. */
+const CHANGED = "hov:birth";
 const EMPTY: BirthData = { date: "", time: "", city: null };
 
 /**
@@ -38,9 +40,17 @@ export function rememberBirth(b: Partial<BirthData>) {
     const prev = readLocal();
     const next: BirthData & { u: string } = { u: OWNER, date: b.date, time: b.time ?? (prev.date === b.date ? prev.time : ""), city: b.city ?? (prev.date === b.date ? prev.city : null) };
     localStorage.setItem(KEY, JSON.stringify(next));
+    // The other tools of the page fill their empty date fields at once (see useBirth).
+    window.dispatchEvent(new Event(CHANGED));
   } catch {
     /* storage blocked */
   }
+}
+
+/** A date typed in one of the small tools: remembered only when nothing is known yet, so it is written once per page. */
+export function offerBirth(date: string) {
+  if (!/^(19|20)\d{2}-\d{2}-\d{2}$/.test(date) || readLocal().date) return;
+  rememberBirth({ date });
 }
 
 export function forgetBirth() {
@@ -65,6 +75,9 @@ export function useBirth(): BirthData & { ready: boolean; fromProfile: boolean }
     setBirthOwner(uid);
     setLocal(readLocal());
     setRead(true);
+    const again = () => setLocal(readLocal());
+    window.addEventListener(CHANGED, again);
+    return () => window.removeEventListener(CHANGED, again);
   }, [uid, loading]);
   if (profile?.birth_date) {
     const [name, country = ""] = (profile.birth_city_name ?? "").split(", ");

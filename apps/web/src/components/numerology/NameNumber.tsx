@@ -3,7 +3,7 @@
 // number and what it means, and how it sits with the life path of the birth date.
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { useBirth } from "@/components/auth/useBirth";
+import { offerBirth, useBirth } from "@/components/auth/useBirth";
 import { useOracle } from "@/components/matrix/OracleProvider";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -36,7 +36,7 @@ export function NameNumber() {
             </div>
           ))}
           {names.length < 3 && <button type="button" onClick={() => setNames((l) => [...l, ""])} className="min-h-11 rounded-full border border-hairline px-5 text-sm hover:border-gold">+ {t("add")}</button>}
-          <label className="block max-w-xs"><span className="block text-sm text-muted">{t("date")}</span><input type="date" min="1900-01-01" value={date} onChange={(e) => setDate(e.target.value)} className="h-12 w-full border-b border-ink bg-transparent text-lg focus:outline-none" /></label>
+          <label className="block max-w-xs"><span className="block text-sm text-muted">{t("date")}</span><input type="date" min="1900-01-01" value={date} onChange={(e) => setDate(e.target.value)} onBlur={(e) => offerBirth(e.target.value)} className="h-12 w-full border-b border-ink bg-transparent text-lg focus:outline-none" /></label>
         </div>
       </div>
       <div className="space-y-4" aria-live="polite">

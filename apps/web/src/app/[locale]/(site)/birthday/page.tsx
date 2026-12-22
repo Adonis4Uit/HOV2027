@@ -24,7 +24,10 @@ import { getSession } from "@/lib/supabase/server";
 import { arcanum, pickLang } from "@/lib/tarot";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { robots: { index: false, follow: false } };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const t = await getTranslations({ locale: (await params).locale, namespace: "Extras.birthday" });
+  return { title: `${t("title")} · House of Venus`, robots: { index: false, follow: false } };
+}
 
 /** Your birthday at the house: the exact solar return, the card of your new year and the gift code. */
 export default async function BirthdayPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ stars?: string }> }) {

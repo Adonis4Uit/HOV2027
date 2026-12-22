@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "birth-once", date: "2026-12-22", area: "astro", page: "/numerology",
+    title: l("Datę urodzenia wpisujesz raz", "The birth date is typed once", "La data di nascita si scrive una volta"),
+    what: l("Wpisana w jednym narzędziu wypełnia od razu puste pola pozostałych na tej samej stronie.", "Typed in one tool, it fills the empty fields of the others on the same page at once.", "Scritta in uno strumento, riempie subito i campi vuoti degli altri nella stessa pagina."),
+    where: l("Numerologia, Macierz, Kalkulator.", "Numerology, Matrix, Calculator.", "Numerologia, Matrice, Calcolatore.") },
   { id: "page-index", date: "2026-12-22", area: "site", page: "/astrology", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "pageNav" },
     title: l("Spis treści na długich stronach", "An index on the long pages", "L'indice nelle pagine lunghe"),
     what: l("Pasek, który zostaje na górze i prowadzi do każdej części strony jednym dotknięciem.", "A strip that stays at the top and leads to every part of the page with one tap.", "Una striscia che resta in alto e porta a ogni parte della pagina con un tocco."),

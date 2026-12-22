@@ -13,7 +13,7 @@ export const revalidate = 300;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Extra" });
-  return { title: t("title"), description: t("lead") };
+  return { title: `${t("title").replace(/\.$/, "")} · House of Venus`, description: t("lead") };
 }
 
 /** Extra: the house's special tools in one place (3D fitting room, scanners, the HOV APP, calculators). */
@@ -60,7 +60,7 @@ export default async function ExtraPage({ params }: { params: Promise<{ locale: 
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((c, i) => (
           <li key={c.key} className={c.big ? "sm:col-span-2" : undefined} style={{ animation: `hov-card .7s ${i * 70}ms both` }}>
-            <Link href={c.href} className="group relative flex h-full min-h-52 flex-col justify-between overflow-hidden rounded-[24px] border border-hairline bg-surface/70 p-7 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_30px_60px_-40px_rgba(0,0,0,.5)]">
+            <Link href={c.href} className="group relative flex h-full min-h-48 flex-col justify-between gap-5 overflow-hidden rounded-[24px] border border-hairline bg-surface/70 p-5 transition-[transform,box-shadow,border-color] duration-500 sm:min-h-52 sm:p-7 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_30px_60px_-40px_rgba(0,0,0,.5)]">
               {pics && ui[`extra.${c.key}`] && (
                 <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0" style={{ left: `${Math.max(0, s.extras.picStart - 14)}%`, maskImage: FADE, WebkitMaskImage: FADE }}>
                   <Image src={ui[`extra.${c.key}`]!} alt="" fill sizes="(min-width: 1024px) 30vw, 70vw" className="object-cover transition-transform duration-[1600ms] ease-[var(--hov-ease)] group-hover:scale-105" />
@@ -70,10 +70,10 @@ export default async function ExtraPage({ params }: { params: Promise<{ locale: 
               {pics && s.extras.picVeil && ui[`extra.${c.key}`] && (
                 <span aria-hidden className="pointer-events-none absolute inset-0" style={{ background: `linear-gradient(to right, color-mix(in srgb, var(--color-surface) 78%, transparent) 0%, color-mix(in srgb, var(--color-surface) 72%, transparent) ${s.extras.picStart - 6}%, transparent ${s.extras.picStart + 18}%)` }} />
               )}
-              <span className="relative flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 bg-surface/60 text-gold backdrop-blur-sm transition-transform duration-500 group-hover:scale-110"><Icon name={c.icon} className="h-5 w-5" /></span>
+              <span className="relative flex h-11 w-11 items-center justify-center rounded-full border border-gold/50 bg-surface/60 text-gold backdrop-blur-sm transition-transform duration-500 group-hover:scale-110"><Icon name={c.icon} className="h-5 w-5" /></span>
               <span className="relative" style={pics ? { maxWidth: `calc(${s.extras.picStart}% + 1rem)` } : undefined}>
                 <span className="block text-[10px] tracking-[0.28em] text-gold uppercase">{t(`${c.key}.kicker`)}</span>
-                <span className="mt-2 block font-display text-3xl leading-tight">{t(`${c.key}.title`)}</span>
+                <span className="mt-2 block font-display text-2xl leading-tight sm:text-3xl">{t(`${c.key}.title`)}</span>
                 <span className="mt-2 block text-sm leading-relaxed text-muted">{t(`${c.key}.text`)}</span>
                 <span className="mt-4 inline-flex items-center gap-2 text-[10px] tracking-[0.24em] uppercase">{t("open")} <Icon name="arrow" className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1" /></span>
               </span>
