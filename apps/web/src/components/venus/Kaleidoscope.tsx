@@ -48,7 +48,7 @@ export function Kaleidoscope({ sign, name, app = false, className }: { sign: Sig
             // The glyph falls among the glass, more than once.
             for(int i=0;i<3;i++){ float f = float(i); vec2 o = vec2(.42 + .36*f + .05*sin(t*.3+f), .10 + .09*sin(t*.21 + a + f*2.)); vec2 m = rot(q - o, t*.12*(f-1.) + a*.5 + f)/(.2 + .05*f); float k = texture2D(g, m*.5+.5).a * step(abs(m.x),1.)*step(abs(m.y),1.); c = mix(c, vec3(1.,.93,.76), k*.9); }
             float rim = abs(ang/w - .5)*2.; c *= .84 + .16*smoothstep(1., .82, rim);
-            c += vec3(1.,.85,.55)*exp(-r*r*26.)*.4;
+            c += vec3(1.,.85,.55)*exp(-r*r*34.)*.2;
             c *= 1. - .42*smoothstep(.75, 1.75, r);
             gl_FragColor = vec4(pow(clamp(c,0.,1.), vec3(.4545)), 1.);
           }`,
