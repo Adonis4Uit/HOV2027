@@ -48,7 +48,7 @@ const ALL: NewsItem[] = [
     where: l("Numerologia oraz aplikacja › Wyrocznia.", "Numerology, and app › Oracle.", "Numerologia, e app › Oracolo.") },
   { id: "report-toc", date: "2026-12-22", area: "oracle", page: "/account/reports",
     title: l("Spis treści w raportach", "An index in the reports", "L'indice nei report"),
-    what: l("Długie raporty mają listę części: dotknij, aby przejść do właściwej.", "Long reports have a list of their parts: tap one to go there.", "I report lunghi hanno l'elenco delle parti: tocca per andarci."),
+    what: l("Długie raporty mają listę części: dotknij, aby przejść do właściwej. Także w PDF, z numerami stron.", "Long reports have a list of their parts: tap one to go there. In the PDF too, with page numbers.", "I report lunghi hanno l'elenco delle parti: tocca per andarci. Anche nel PDF, con i numeri di pagina."),
     where: l("Na początku każdego długiego raportu.", "At the start of every long report.", "All'inizio di ogni report lungo.") },
   { id: "admin-replies", date: "2026-12-22", area: "admin", admin: "/admin/orders",
     title: l("Gotowe odpowiedzi dla klientów", "Ready answers for clients", "Risposte pronte per i clienti"),

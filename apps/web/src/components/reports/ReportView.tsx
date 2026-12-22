@@ -129,6 +129,7 @@ export async function reportPdf(o: GenOrder, kicker: string, locale: string, ban
     hero: { banner: v.banner ? bn : null, facts: v.facts.map((f) => [f.label, f.value] as [string, string]), cards: cards.filter((c) => c.img).map((c) => ({ img: c.img!, label: c.label })) },
     images,
     layout: { ...(look?.pdf ?? {}), ...(lay.pdf ?? {}) },
+    toc: ({ pl: "Spis treści", it: "Indice" } as Record<string, string>)[o.lang || locale] ?? "Contents",
     closing: v.banner ? { banner: bn } : undefined,
     open,
   });

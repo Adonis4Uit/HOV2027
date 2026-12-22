@@ -34,6 +34,8 @@ export type PdfOptions = {
     flow?: "linear" | "smart" | "section" | "classic";
     /** Height of the picture strips (banner) in the text, in points. */
     stripH?: number; };
+  /** Title of the index («Contents»): shown before the text when it has at least four «## » parts, with page numbers; a tap goes there. */
+  toc?: string;
   /** Under the title, on its own line in a different face (the name in «Love report · Anna»). */
   titleName?: string;
   /** Pictures of the body: «![caption](url)» lines are drawn when their bytes are here (JPEG or PNG). */
@@ -313,6 +315,28 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
     if (ls.every((l) => /^[-*] /.test(l)) || ls.every((l) => /^\d+[.)] /.test(l))) return 6 + ls.reduce((a, l) => a + para(inline(l.replace(/^([-*]|\d+[.)]) /, "")), { size: 10, lead: 15, indent: 16, dry: true }), 0);
     return 7 + ls.reduce((a, l) => a + para(inline(l), { size: 10, lead: 15, dry: true }), 0);
   };
+  // The index: the lines are written now, the page numbers and the links at the end, when the parts have their place.
+  const index: { row: { page: PDFPage; y: number }; to?: { page: PDFPage; y: number } }[] = [];
+  const heads = o.toc ? blocks.filter((b) => b.startsWith("## ")) : [];
+  if (o.toc && heads.length >= 4) {
+    need(22 + 17 * 4);
+    y -= 18;
+    draw(page, o.toc, M.x, y, disp, 14);
+    y -= 6;
+    for (const h of heads) {
+      need(17);
+      y -= 17;
+      let t = inline(h.split("\n")[0]!.slice(3)).map((x) => x.t).join("");
+      while (width(t, sans, 9.5) > W - 46) t = t.replace(/\s*\S+…?$/, "") + "…";
+      const end = draw(page, t, M.x, y, sans, 9.5);
+      if (end + 8 < A4.w - M.x - 24) page.drawLine({ start: { x: end + 6, y: y + 2 }, end: { x: A4.w - M.x - 22, y: y + 2 }, thickness: 0.5, color: ACC, dashArray: [0.6, 3.2] });
+      index.push({ row: { page, y } });
+    }
+    y -= 20;
+    strip(page, y, M.x + W * 0.3, M.x + W * 0.7);
+    y -= 8;
+  }
+  let part = 0;
   let pending: { im: PDFImage; cap: string } | null = null;
   const FW = 104;
   const placeFloat = () => {
@@ -398,7 +422,7 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
       continue;
     }
     if (b.startsWith("### ")) { need(40); y -= 10; para(inline(b.slice(4)), { size: 12.5, lead: 17, face: bold }); y -= 2; continue; }
-    if (b.startsWith("## ")) { need(56); y -= 16; para(inline(b.slice(3)), { size: 17, lead: 22, face: disp }); y -= 4; continue; }
+    if (b.startsWith("## ")) { need(56); const at = index[part++]; if (at) at.to = { page, y }; y -= 16; para(inline(b.slice(3)), { size: 17, lead: 22, face: disp }); y -= 4; continue; }
     if (b.startsWith("^ ")) { y -= 4; para(inline(b.slice(2)), { size: 13, lead: 19, face: disp }); y -= 6; continue; }
     if (b.startsWith("> ")) {
       const top = y;
@@ -438,6 +462,12 @@ export async function markdownPdf(o: PdfOptions): Promise<Uint8Array> {
     const u = "HOUSEOFVENUS.PL";
     draw(page, u, M.x + (W - width(u, sans, 7)) / 2, top - 68, sans, 7, rgb(0.9, 0.79, 0.55));
     y = M.bottom;
+  }
+  for (const { row, to } of index) {
+    if (!to) continue;
+    const num = String(pages.indexOf(to.page) + 1);
+    draw(row.page, num, A4.w - M.x - width(num, sans, 9.5), row.y, sans, 9.5, ACC);
+    row.page.node.addAnnot(doc.context.register(doc.context.obj({ Type: "Annot", Subtype: "Link", Rect: [M.x, row.y - 5, A4.w - M.x, row.y + 12], Border: [0, 0, 0], Dest: [to.page.ref, "XYZ", null, to.y, null] })));
   }
   // Header line and page numbers on every page.
   const n = pages.length;
