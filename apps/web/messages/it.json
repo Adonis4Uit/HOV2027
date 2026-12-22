@@ -3165,7 +3165,8 @@
       "Ve",
       "Sa",
       "Do"
-    ]
+    ],
+    "dayWord": "Giorno"
   },
   "NumberCompat": {
     "kicker": "Numeri per due",

@@ -39,7 +39,7 @@ export function Cycles() {
           <div className="mt-8 grid grid-cols-3 gap-3">
             {(["year", "month", "day"] as const).map((k, i) => (
               <div key={k} className="animate-[hov-fade-in_.5s_both] rounded-2xl border border-hairline p-4 text-center" style={{ animationDelay: `${i * 90}ms` }}>
-                <p className="text-[9px] tracking-[0.24em] text-muted uppercase">{t(k)}</p>
+                <p className="text-[13px] text-muted">{t(k === "day" ? "dayWord" : k)}</p>
                 <p className="mt-1 font-display text-5xl text-gold">{c[k]}</p>
                 <p className="mt-1 text-[11px] leading-snug">{meaning(c[k]).title[lang]}</p>
               </div>

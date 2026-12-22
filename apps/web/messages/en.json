@@ -3165,7 +3165,8 @@
       "Fr",
       "Sa",
       "Su"
-    ]
+    ],
+    "dayWord": "Day"
   },
   "NumberCompat": {
     "kicker": "Numbers for two",
