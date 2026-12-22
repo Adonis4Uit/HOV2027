@@ -52,7 +52,7 @@ export function moonReturns(natalMoon: number, from: Date, place: { latitude: nu
   const out: MoonReturn[] = [];
   const g = (t: number) => off(eclipticLongitude("Moon", new Date(t)), natalMoon, 0);
   let t = from.getTime(), prev = g(t);
-  for (let i = 0; i < 40 * 5 && out.length < count; i++) {
+  for (let i = 0; i < count * 58 && out.length < count; i++) {
     const n = t + 12 * H, cur = g(n);
     if (prev < 0 && cur >= 0 && cur - prev < 30) {
       let lo = t, hi = n;

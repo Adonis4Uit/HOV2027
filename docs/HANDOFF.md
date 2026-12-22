@@ -2715,4 +2715,9 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - CARDS ALREADY MADE, to include: HOV-CUPS-01 Ace of Cups = job 916cabdf-aeca-465f-95c3-46cc688e42af (good, right style).
   NOT to use: 31666a06 (Nine of Cups, 7 goblets), 2aa457c9 (Nine, 8 goblets, no reference), afa5c8b3 (Ace made by him with the old prompt, other style).
   Still to make: 55 (the page lists only these).
+- 14:3x «sky» pack written: `/astrology/together` (`components/astrology/{Together,PairWheel}.tsx`, `lib/synastry.ts`; two charts or a group up to six,
+  nothing stored, no couple reading when somebody is under 18), Account › My sky over time `/account/sky` (`components/account/SkyLine.tsx`,
+  `lib/sky-line.ts`: 12 months of transits, Moon returns, progressed Moon), year of love in the Matrix (`components/matrix/LoveYear.tsx`, /matrix#love).
+  Switches in Admin › Extra: `together`, `skyLine`, `loveYear`. Messages Together, SkyLine, LoveYear. Numbers checked with the real ephemeris on the
+  hosting (Moon return every 27.3 days, Jupiter and Saturn dates). NOT done: the same pages in the HOV APP; not seen with a real login.
 

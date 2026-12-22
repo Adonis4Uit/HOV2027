@@ -26,7 +26,7 @@ const ALL: NewsItem[] = [
     title: l("Moje niebo w czasie", "My sky over time", "Il mio cielo nel tempo"),
     what: l("Rok tranzytów na jednej osi, następne powroty Księżyca i rozdziały życia według Księżyca progresywnego, policzone z Twojego kosmogramu.", "A year of transits on one line, the next returns of the Moon and the chapters of life by the progressed Moon, worked out from your birth chart.", "Un anno di transiti su una sola linea, i prossimi ritorni della Luna e i capitoli della vita secondo la Luna progressa, calcolati dal tuo tema natale."),
     where: l("Konto › Moje niebo w czasie.", "Account › My sky over time.", "Account › Il mio cielo nel tempo.") },
-  { id: "together-charts", date: "2026-12-22", area: "astrology", page: "/astrology/together", admin: "/admin/extras?tab=switches",
+  { id: "together-charts", date: "2026-12-22", area: "astro", page: "/astrology/together", admin: "/admin/extras?tab=switches",
     title: l("Dwa kosmogramy obok siebie, także w grupie", "Two birth charts side by side, also for a group", "Affinità tra due temi natali, anche in gruppo"),
     what: l("Porównanie wszystkich planet dwóch osób albo grupy do sześciu: serce, rozmowa, codzienność, styl i najmocniejsze spotkania na jednym kole.", "All the planets of two people, or of a group of up to six: heart, talk, everyday life, style and the strongest meetings on one wheel.", "Il confronto di tutti i pianeti di due persone, o di un gruppo fino a sei: cuore, dialogo, vita quotidiana, stile e gli incontri più forti su una sola ruota."),
     where: l("Astrologia › Dwa kosmogramy.", "Astrology › Two charts compared.", "Astrologia › Affinità tra i temi.") },

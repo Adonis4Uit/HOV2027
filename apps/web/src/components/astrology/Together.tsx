@@ -70,7 +70,7 @@ export function Together({ signs, links }: { signs: Record<Sign, string>; links:
         return { name: r.name.trim() || t("person", { n: i + 1 }), date: r.date, chart: d.chart as SynChart };
       }));
       setDone(list); setPick([0, 1]);
-      track("together", { n: list.length, kind });
+      track("together");
       setTimeout(() => out.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }), 60);
     } catch { setError(true); }
     setBusy(false);
@@ -226,7 +226,7 @@ function Group({ done, pairs, cur, onPick, t, te }: { done: Done[]; pairs: { i: 
       </div>
       <p className="mt-8 text-[14px]">{t("elements")}</p>
       <div className="mt-3 flex h-4 overflow-hidden rounded-full">{ELS.filter((e) => el[e]).map((e) => <span key={e} title={te(e)} style={{ width: `${(el[e] / total) * 100}%`, background: EL_COLOUR[e] }} />)}</div>
-      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[13px]">{ELS.filter((e) => el[e]).map((e) => <li key={e} className="inline-flex items-center gap-2"><Icon name={ELEMENT_ICONS[e]} className="h-4 w-4" style={{ color: EL_COLOUR[e] }} /> {te(e)} {Math.round((el[e] / total) * 100)}%</li>)}</ul>
+      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[13px]">{ELS.filter((e) => el[e]).map((e) => <li key={e} className="inline-flex items-center gap-2"><span style={{ color: EL_COLOUR[e] }}><Icon name={ELEMENT_ICONS[e]} className="h-4 w-4" /></span> {te(e)} {Math.round((el[e] / total) * 100)}%</li>)}</ul>
       {missing.length > 0 && <p className="mt-3 text-[15px] text-muted">{t("missing", { el: missing.map((e) => te(e)).join(", ") })}</p>}
       <p className="mt-8 text-[14px] text-muted">{t("openPair")}</p>
       <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">

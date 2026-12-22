@@ -32,7 +32,7 @@ export async function SkyLine({ chart, birth, place, together }: { chart: NatalC
 
   // The same long meeting can come back two or three times (retrograde): one row, more strips.
   const slow = new Map<string, Passage[]>();
-  for (const p of line) if (p.slow) { const k = `${p.body}${p.aspect}${p.point}`; slow.set(k, [...(slow.get(k) ?? []), p]); }
+  for (const p of line) if (p.slow && at(p.to) >= now.getTime() - DAY) { const k = `${p.body}${p.aspect}${p.point}`; slow.set(k, [...(slow.get(k) ?? []), p]); }
   const months = Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + i, 1, 12)));
   const quick = line.filter((p) => !p.slow && at(p.to) >= now.getTime() - DAY);
 
@@ -56,13 +56,13 @@ export async function SkyLine({ chart, birth, place, together }: { chart: NatalC
             <ol aria-hidden className="grid grid-cols-12 border-b border-hairline pb-2 text-center text-[11px] text-muted">
               {months.map((m) => <li key={m.toISOString()}><span className="md:hidden">{fmt.dateTime(m, { month: "narrow", timeZone: "UTC" })}</span><span className="hidden md:inline">{fmt.dateTime(m, { month: "short", timeZone: "UTC" })}</span></li>)}
             </ol>
-            <ul className="relative">
-              <li aria-hidden className="pointer-events-none absolute inset-y-0 w-px bg-ink/40" style={{ left: `${pos(now.getTime())}%` }} />
+            <ul>
               {[...slow.values()].map((l) => (
                 <li key={`${l[0]!.body}${l[0]!.aspect}${l[0]!.point}`} className="border-b border-hairline py-4 last:border-0 last:pb-1">
                   <p className="text-[15px] leading-snug">{say(l[0]!)}</p>
                   <div aria-hidden className="relative mt-2 h-2.5 rounded-full bg-ink/[0.07]">
                     {l.map((p) => { const a = pos(at(p.from)), b = pos(at(p.to)); return <span key={p.from} className="absolute inset-y-0 rounded-full" style={{ left: `${a}%`, width: `${Math.max(1.6, b - a)}%`, background: COL[p.body] }} />; })}
+                    <span className="absolute -inset-y-1 w-0.5 rounded-full bg-ink" style={{ left: `${pos(now.getTime())}%` }} />
                   </div>
                   <p className="mt-2 text-[13px] leading-relaxed text-muted">{l.map((p) => t("span", { from: d(p.from), to: d(p.to), peak: d(p.peak) })).join(" · ")}</p>
                 </li>
@@ -123,7 +123,7 @@ export async function SkyLine({ chart, birth, place, together }: { chart: NatalC
       </section>
 
       <div className="border-t border-hairline pt-6">
-        {together && <Link href="/astrology/together" className="inline-flex min-h-12 items-center rounded-full border border-hairline px-6 text-[14px] hover:border-gold">{t("together")} →</Link>}
+        {together && <Link href="/astrology/together" className="inline-flex min-h-12 items-center rounded-3xl border border-hairline px-6 py-3 text-[14px] leading-snug hover:border-gold">{t("together")} →</Link>}
         <p className="mt-5 text-[13px] text-muted">{t("note")}</p>
       </div>
     </div>

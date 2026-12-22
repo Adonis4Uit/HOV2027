@@ -7,7 +7,7 @@
 1. ✅ Punti 26, 27, 28 (aspetto uguale per tutte le pagine), fatti il 22/12.
 2. Quello che non va nelle sue prove sul telefono.
 3. ✅ Pagine delle altre 56 carte dei tarocchi, fatte il 22/12 (con le illustrazioni del 1909).
-4. Pacchetto «cielo»: compatibilità vera tra due temi (sinastria), compatibilità di gruppo, linea del tempo dei transiti, ritorno lunare,
+4. ✅ (22/12) Pacchetto «cielo»: compatibilità vera tra due temi (sinastria), compatibilità di gruppo, linea del tempo dei transiti, ritorno lunare,
    Luna progressa, anno dell'amore nella matrice.
 5. Pacchetto 3D: 12 costellazioni, 13 giostra della settimana, 16 retrogradi spiegati, 24 quattro elementi, 25 Venere stella del mattino e
    della sera, 44 orbita delle stagioni. Dopo: 18, 20, 23, 26, 27, 29, 30, 43, 45–50.
