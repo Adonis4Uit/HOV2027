@@ -70,7 +70,7 @@ export function ReportBody({ text, app = false, middle, explain, explainL, pics 
         const pic = slots.indexOf(i) >= 0 ? pics[slots.indexOf(i)] : undefined;
         // eslint-disable-next-line @next/next/no-img-element
         const fig = pic ? <figure key={`p${i}`} className={cn("float-right mb-2 ml-4 w-28 sm:w-36", slots.indexOf(i) % 2 === 1 && "sm:float-left sm:mr-4 sm:ml-0")}><img src={pic.url} alt={pic.caption} loading="lazy" className="aspect-square w-full rounded-2xl border border-gold/30 object-cover shadow-[0_14px_30px_-18px_rgba(0,0,0,.5)]" /><figcaption className="mt-1.5 text-center text-[10.5px] leading-snug opacity-60">{pic.caption}</figcaption></figure> : null;
-        if (s.startsWith("## ")) el = <h2 key={i} className={cn("clear-both pt-5 font-display text-2xl leading-tight", app ? "text-[color:var(--app-ink)]" : "text-ink")}>{s.slice(3)}</h2>;
+        if (s.startsWith("## ")) el = <h2 key={i} id={`sec-${i}`} className={cn("scroll-mt-32 clear-both pt-5 font-display text-2xl leading-tight", app ? "text-[color:var(--app-ink)]" : "text-ink")}>{s.slice(3)}</h2>;
         else {
           const im = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(s);
           // eslint-disable-next-line @next/next/no-img-element
@@ -83,6 +83,20 @@ export function ReportBody({ text, app = false, middle, explain, explainL, pics 
       })}
       <div className="clear-both" />
     </div>
+  );
+}
+
+/** Long reports: their parts as a list to tap (idea 46, 22/12). Closed at the start; nothing for short ones. */
+function ReportToc({ text, app, label }: { text: string; app: boolean; label: string }) {
+  const heads = splitBlocks(text).map((b, i) => [b.trim(), i] as const).filter(([b]) => b.startsWith("## "));
+  if (heads.length < 4) return null;
+  return (
+    <details className={cn("group rounded-2xl border", app ? "border-white/15" : "border-hairline")}>
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 text-[15px] [&::-webkit-details-marker]:hidden"><span>{label} <span className="opacity-55">· {heads.length}</span></span><span aria-hidden className="text-[#C6A15B] transition-transform group-open:rotate-180">⌄</span></summary>
+      <ol className={cn("border-t px-2 py-2 sm:columns-2", app ? "border-white/10" : "border-hairline")}>
+        {heads.map(([h, i], k) => <li key={i} className="break-inside-avoid"><a href={`#sec-${i}`} onClick={(e) => { e.preventDefault(); document.getElementById(`sec-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-1.5 text-[14px] leading-snug transition-colors hover:bg-[#C6A15B]/12"><span className="w-5 shrink-0 font-mono text-[12px] text-[#C6A15B]">{k + 1}</span>{h.slice(3)}</a></li>)}
+      </ol>
+    </details>
   );
 }
 
@@ -264,6 +278,7 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
           ); })()}
           {(() => { const v = reportVisuals(o, locale, signs, kicker, look); return (
             <>
+              <ReportToc text={o.body} app={app} label={t("toc")} />
               <ReportBody text={o.body} app={app} pics={look?.inText === false || (o.layout as { inText?: boolean } | null)?.inText === false ? [] : pics} middle={v.chart ? <ReportChart svg={v.chart.svg} caption={v.chart.caption} /> : undefined} explain={look?.explain === false ? undefined : (part) => genExplain(o.id, part)} explainL={{ btn: t("explain"), busy: t("explainBusy"), fail: t("explainFail"), limit: t("explainLimit"), close: t("explainClose") }} />
               {v.banner && <ReportClosing banner={banner ?? null} />}
               {o.method === "free" && !app && (

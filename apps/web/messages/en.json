@@ -3641,7 +3641,9 @@
         "numbers": "Numerology",
         "pro": "Matrix Pro",
         "angel": "Angel numbers",
-        "minor": "Minor arcana"
+        "minor": "Minor arcana",
+        "themes": "Spreads by theme",
+        "around": "Home and phone"
       }
     },
     "scanner": {
@@ -7504,7 +7506,8 @@
     "leadKicker": "Letters from Venus",
     "leadTitle": "Did you like this report?",
     "leadText": "Sign up: at every Venus transit we send you a short letter with the style for the weeks ahead and discounts on reports.",
-    "refundedPremium": "Order cancelled: your Premium report is available again, if the month is not over."
+    "refundedPremium": "Order cancelled: your Premium report is available again, if the month is not over.",
+    "toc": "In this report"
   },
   "Energy": {
     "metaTitle": "Energy {n} in the Destiny Matrix: meaning",
@@ -10179,7 +10182,9 @@
     "love": "Love",
     "pair": "The couple",
     "energies": "22 energies",
-    "lines": "The lines"
+    "lines": "The lines",
+    "themes": "Spreads by theme",
+    "around": "Home and phone"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -10491,6 +10496,175 @@
           }
         }
       }
+    }
+  },
+  "ThemeSpreads": {
+    "kicker": "Spreads by theme",
+    "title": "Four cards, one question",
+    "lead": "Choose a theme, lay four cards and turn them one by one.",
+    "lay": "Lay the cards",
+    "again": "New spread",
+    "turn": "Turn card {n}",
+    "reversed": "reversed",
+    "tap": "Tap the first card.",
+    "wait": "One moment…",
+    "fail": "The deck did not load. We use the house's 22 arcana.",
+    "d22": "The house's 22 arcana",
+    "d78": "The whole deck, 78 cards",
+    "deck": "Deck",
+    "note": "The cards are inspiration and play with style, not a prediction or advice.",
+    "s": {
+      "love": {
+        "t": "Love",
+        "d": "For couples, for wandering hearts and for those just starting.",
+        "p": {
+          "0": {
+            "name": "You",
+            "hint": "What you bring into this story."
+          },
+          "1": {
+            "name": "The other person",
+            "hint": "Who is beside you, or on the way."
+          },
+          "2": {
+            "name": "Between you",
+            "hint": "What joins you and what gets in the way."
+          },
+          "3": {
+            "name": "The next step",
+            "hint": "A small gesture for this week."
+          }
+        }
+      },
+      "work": {
+        "t": "Work",
+        "d": "An interview, a project, a change: four cards before deciding.",
+        "p": {
+          "0": {
+            "name": "Where you are",
+            "hint": "The situation, plainly."
+          },
+          "1": {
+            "name": "Your strength",
+            "hint": "What others already see."
+          },
+          "2": {
+            "name": "The obstacle",
+            "hint": "What takes your energy."
+          },
+          "3": {
+            "name": "The move of the week",
+            "hint": "Where to begin."
+          }
+        }
+      },
+      "moon": {
+        "t": "New Moon",
+        "d": "For the start of a cycle: what to leave, what to sow.",
+        "p": {
+          "0": {
+            "name": "Leave",
+            "hint": "Something that has done its part."
+          },
+          "1": {
+            "name": "Sow",
+            "hint": "The intention for the whole cycle."
+          },
+          "2": {
+            "name": "Who helps",
+            "hint": "A person, a place or a habit."
+          },
+          "3": {
+            "name": "The first gesture",
+            "hint": "To do before the full Moon."
+          }
+        }
+      },
+      "outfit": {
+        "t": "Outfit",
+        "d": "Not sure what to wear? Let four cards dress you.",
+        "p": {
+          "0": {
+            "name": "Top",
+            "hint": "What is seen first."
+          },
+          "1": {
+            "name": "Bottom",
+            "hint": "The line that carries it all."
+          },
+          "2": {
+            "name": "Shoes",
+            "hint": "The step you will enter with."
+          },
+          "3": {
+            "name": "The detail",
+            "hint": "What someone will ask about."
+          }
+        }
+      }
+    }
+  },
+  "AroundNumbers": {
+    "kicker": "The numbers around you",
+    "title": "Home, phone, plate",
+    "lead": "Type the number: digits and letters are added until one number remains. It stays in the browser, nothing is sent.",
+    "k": {
+      "home": {
+        "t": "Home",
+        "ph": "e.g. 12B",
+        "l": "House or flat number"
+      },
+      "phone": {
+        "t": "Phone",
+        "ph": "e.g. 600 100 200",
+        "l": "Phone number"
+      },
+      "car": {
+        "t": "Plate",
+        "ph": "e.g. WA 12345",
+        "l": "Registration plate"
+      }
+    },
+    "tip": {
+      "home": "In a block of flats? The flat number matters most.",
+      "phone": "Without the country code: what counts is the number you give out.",
+      "car": "Letters have a value too, from 1 to 9."
+    },
+    "empty": "Type a number to see what it says.",
+    "master": "Master number: {n} also carries the strength of {m}.",
+    "note": "For fun and inspiration.",
+    "home": {
+      "1": "A home for people who like their own rules. Good for a new start or working for yourself.",
+      "2": "Soft light and two cups on the table. Kind to couples and quiet talks.",
+      "3": "Guests, music, colour. Silence is rare here, ideas are not.",
+      "4": "Solid walls and a tidy wardrobe. A home that helps you save and build.",
+      "5": "A suitcase always at hand. A home of movement, change and curious neighbours.",
+      "6": "The number of Venus: beauty, cooking, loved ones. A home everyone wants to return to.",
+      "7": "Books, silence, a closed door. Great for study and a rest from the world.",
+      "8": "A home of ambition: much work and real results. Remember the sofa.",
+      "9": "Open doors and a big heart. Good for saying goodbye to old things."
+    },
+    "phone": {
+      "1": "A number of initiative: good when you start the conversation.",
+      "2": "A number of confidences: long calls and messages before sleep.",
+      "3": "A sociable number: groups, jokes, voice notes.",
+      "4": "A practical number: appointments, invoices, things done.",
+      "5": "A number of surprises: offers, trips, changed plans.",
+      "6": "The number of Venus: warm messages, dates, heartfelt shopping.",
+      "7": "A discreet number: few calls, all of them important.",
+      "8": "A business number: negotiations go well here.",
+      "9": "A helping number: people call because you listen."
+    },
+    "car": {
+      "1": "It likes to go first. Remember, the road is not a race.",
+      "2": "Best driven in two, with good music.",
+      "3": "A car for trips out of town and singing aloud.",
+      "4": "Reliable and patient: it cares for you if you care for its service.",
+      "5": "New roads, changed plans, a full tank.",
+      "6": "Clean, scented, with a scarf on the back seat. The number of Venus.",
+      "7": "Good for a drive alone, when you need to think.",
+      "8": "Businesslike by nature: it gets there on time.",
+      "9": "It is always giving someone a lift."
     }
   }
 }

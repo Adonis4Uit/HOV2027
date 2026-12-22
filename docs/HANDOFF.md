@@ -2782,3 +2782,4 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   - **HOV APP, 56 minor arcana**: `components/hovapp/AppMinor.tsx` in Oracle (#minor), `minorSheets()` in `lib/minor-server.ts`, switch `appMinor`; it takes the owner's cards by itself when they arrive.
   - **Dashboard at 390 px**: all 43 pages and the tabs of HOV APP, Oracle and AI opened with real data in a local preview: nothing goes out of the screen. Orders, Users, Pieces are cards on phones;
     switches with a search and closed groups; What's new 24 at a time; overview numbers two by two; report editor fields two by two.
+- 16:32 owner: «Vai, intanto vai avanti e poi dopo ti dico tutto quanto, vai.» → go on with the ideas of `docs/it/IDEE.md` that give most (each with its switch), he will comment later.

@@ -3641,7 +3641,9 @@
         "numbers": "Numerologia",
         "pro": "Matryca Pro",
         "angel": "Liczby anielskie",
-        "minor": "Arkana mniejsze"
+        "minor": "Arkana mniejsze",
+        "themes": "Rozkłady na temat",
+        "around": "Dom i telefon"
       }
     },
     "scanner": {
@@ -7504,7 +7506,8 @@
     "leadKicker": "Lettere da Venere",
     "leadTitle": "Spodobał Ci się ten raport?",
     "leadText": "Zapisz się: przy każdym tranzycie Wenus wyślemy Ci krótki list ze stylem na nadchodzące tygodnie i zniżkami na raporty.",
-    "refundedPremium": "Zamówienie anulowane: raport w cenie Premium wrócił do Ciebie, jeśli miesiąc jeszcze trwa."
+    "refundedPremium": "Zamówienie anulowane: raport w cenie Premium wrócił do Ciebie, jeśli miesiąc jeszcze trwa.",
+    "toc": "W tym raporcie"
   },
   "Energy": {
     "metaTitle": "Energia {n} w Matrycy Przeznaczenia: znaczenie",
@@ -10179,7 +10182,9 @@
     "love": "Miłość",
     "pair": "Para",
     "energies": "22 energie",
-    "lines": "Linie"
+    "lines": "Linie",
+    "themes": "Rozkłady na temat",
+    "around": "Dom i telefon"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -10491,6 +10496,175 @@
           }
         }
       }
+    }
+  },
+  "ThemeSpreads": {
+    "kicker": "Rozkłady na temat",
+    "title": "Cztery karty, jedno pytanie",
+    "lead": "Wybierz temat, rozłóż cztery karty i odwracaj je po jednej.",
+    "lay": "Rozłóż karty",
+    "again": "Nowy rozkład",
+    "turn": "Odwróć kartę {n}",
+    "reversed": "odwrócona",
+    "tap": "Dotknij pierwszej karty.",
+    "wait": "Chwileczkę…",
+    "fail": "Nie udało się wczytać talii. Rozkładamy 22 arkana domu.",
+    "d22": "22 arkana domu",
+    "d78": "Cała talia, 78 kart",
+    "deck": "Talia",
+    "note": "Karty to inspiracja i zabawa stylem, nie przepowiednia ani porada.",
+    "s": {
+      "love": {
+        "t": "Miłość",
+        "d": "Dla pary, dla serca w podróży i dla tych, którzy dopiero zaczynają.",
+        "p": {
+          "0": {
+            "name": "Ty",
+            "hint": "Z czym wchodzisz w tę historię."
+          },
+          "1": {
+            "name": "Druga osoba",
+            "hint": "Kto jest obok albo kto nadchodzi."
+          },
+          "2": {
+            "name": "Między wami",
+            "hint": "Co was łączy, a co przeszkadza."
+          },
+          "3": {
+            "name": "Następny krok",
+            "hint": "Mały gest na ten tydzień."
+          }
+        }
+      },
+      "work": {
+        "t": "Praca",
+        "d": "Rozmowa, projekt, zmiana: cztery karty przed decyzją.",
+        "p": {
+          "0": {
+            "name": "Gdzie jesteś",
+            "hint": "Sytuacja bez ozdobników."
+          },
+          "1": {
+            "name": "Twój atut",
+            "hint": "To, co inni już widzą."
+          },
+          "2": {
+            "name": "Przeszkoda",
+            "hint": "Co zabiera ci siłę."
+          },
+          "3": {
+            "name": "Ruch tygodnia",
+            "hint": "Od czego zacząć."
+          }
+        }
+      },
+      "moon": {
+        "t": "Nów",
+        "d": "Na początek cyklu: co zostawić, co zasiać.",
+        "p": {
+          "0": {
+            "name": "Zostaw",
+            "hint": "Rzecz, która już zrobiła swoje."
+          },
+          "1": {
+            "name": "Zasiej",
+            "hint": "Zamiar na cały cykl."
+          },
+          "2": {
+            "name": "Kto pomaga",
+            "hint": "Osoba, miejsce albo nawyk."
+          },
+          "3": {
+            "name": "Pierwszy gest",
+            "hint": "Do zrobienia przed pełnią."
+          }
+        }
+      },
+      "outfit": {
+        "t": "Strój",
+        "d": "Nie wiesz, co założyć? Niech ubiorą cię cztery karty.",
+        "p": {
+          "0": {
+            "name": "Góra",
+            "hint": "To, co widać pierwsze."
+          },
+          "1": {
+            "name": "Dół",
+            "hint": "Linia, która niesie całość."
+          },
+          "2": {
+            "name": "Buty",
+            "hint": "Krok, jakim wejdziesz."
+          },
+          "3": {
+            "name": "Detal",
+            "hint": "To, o co ktoś zapyta."
+          }
+        }
+      }
+    }
+  },
+  "AroundNumbers": {
+    "kicker": "Liczby wokół ciebie",
+    "title": "Dom, telefon, tablica",
+    "lead": "Wpisz numer: dodajemy cyfry i litery, aż zostanie jedna liczba. Zostaje w przeglądarce, nic nie wysyłamy.",
+    "k": {
+      "home": {
+        "t": "Dom",
+        "ph": "np. 12B",
+        "l": "Numer domu lub mieszkania"
+      },
+      "phone": {
+        "t": "Telefon",
+        "ph": "np. 600 100 200",
+        "l": "Numer telefonu"
+      },
+      "car": {
+        "t": "Tablica",
+        "ph": "np. WA 12345",
+        "l": "Tablica rejestracyjna"
+      }
+    },
+    "tip": {
+      "home": "Mieszkasz w bloku? Najważniejszy jest numer mieszkania.",
+      "phone": "Bez prefiksu kraju: liczy się numer, który podajesz.",
+      "car": "Litery też mają wartość, od 1 do 9."
+    },
+    "empty": "Wpisz numer, a zobaczysz, co mówi.",
+    "master": "Liczba mistrzowska: {n} niesie też siłę {m}.",
+    "note": "Dla zabawy i inspiracji.",
+    "home": {
+      "1": "Dom dla kogoś, kto lubi rządzić się po swojemu. Dobry na początek i własną firmę.",
+      "2": "Miękkie światło i dwie filiżanki na stole. Sprzyja parom i spokojnym rozmowom.",
+      "3": "Goście, muzyka, kolory. Trudno tu o ciszę, łatwo o pomysły.",
+      "4": "Solidne ściany i porządek w szafie. Dom, który pomaga oszczędzać i budować.",
+      "5": "Walizka zawsze pod ręką. Dom ruchu, zmian i ciekawych sąsiadów.",
+      "6": "Liczba Wenus: piękno, kuchnia, bliscy. Dom, do którego wszyscy chcą wracać.",
+      "7": "Książki, cisza, zamknięte drzwi. Świetny do nauki i odpoczynku od świata.",
+      "8": "Dom ambicji: dużo pracy i konkretne efekty. Pamiętaj o kanapie.",
+      "9": "Otwarte drzwi i wielkie serce. Dobry do żegnania starych rzeczy."
+    },
+    "phone": {
+      "1": "Numer inicjatywy: dobry, gdy to ty zaczynasz rozmowę.",
+      "2": "Numer zwierzeń: długie rozmowy i wiadomości przed snem.",
+      "3": "Numer towarzyski: grupa, żarty, głosówki.",
+      "4": "Numer konkretów: terminy, faktury, sprawy załatwione.",
+      "5": "Numer niespodzianek: propozycje, wyjazdy, zmiany planów.",
+      "6": "Numer Wenus: ciepłe wiadomości, randki, zakupy z sercem.",
+      "7": "Numer dyskretny: mało połączeń, za to ważnych.",
+      "8": "Numer interesów: negocjacje idą tu dobrze.",
+      "9": "Numer pomocy: dzwonią, bo wiedzą, że wysłuchasz."
+    },
+    "car": {
+      "1": "Lubi jechać pierwszy. Pamiętaj, że trasa to nie wyścig.",
+      "2": "Najlepiej jedzie we dwoje, z dobrą muzyką.",
+      "3": "Auto na wypady za miasto i śpiewanie na głos.",
+      "4": "Pewne i cierpliwe: dba o ciebie, jeśli dbasz o przeglądy.",
+      "5": "Nowe drogi, zmiana planów, pełny bak.",
+      "6": "Czyste, pachnące, z szalem na tylnym siedzeniu. Liczba Wenus.",
+      "7": "Dobre na samotną trasę, kiedy trzeba pomyśleć.",
+      "8": "Służbowe z charakteru: dowozi na czas.",
+      "9": "Zawsze kogoś podwozi."
     }
   }
 }

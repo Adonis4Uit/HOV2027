@@ -1,5 +1,7 @@
 import { getFormatter, setRequestLocale } from "next-intl/server";
 import { StatusBadge } from "@/components/account/ui";
+import { getSettings } from "@/lib/settings";
+import { AccountingCsv } from "@/components/admin/AccountingCsv";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { Empty, PageHead } from "@/components/admin/ui";
 import { Link } from "@/i18n/navigation";
@@ -12,7 +14,7 @@ export default async function AdminOrders({ params, searchParams }: { params: Pr
   const { locale } = await params;
   setRequestLocale(locale);
   const { status = "all", q = "" } = await searchParams;
-  const { supabase, d, allowed } = await getAdmin();
+  const { supabase, d, allowed, role } = await getAdmin();
   if (!allowed("orders")) return <NoAccess text={d.common.noAccess} />;
   const fmt = await getFormatter();
   let query = supabase.from("orders").select("id, number, email, status, total, currency, created_at, shipping_method, is_test, order_items(title)").order("created_at", { ascending: false }).limit(200);
@@ -22,6 +24,7 @@ export default async function AdminOrders({ params, searchParams }: { params: Pr
   return (
     <>
       <PageHead title={d.orders.title} lead={d.orders.lead} />
+      {(role === "admin" || role === "shop_manager") && <AccountingCsv eurRate={(await getSettings()).fx.eur_pln} />}
       <div className="rounded-xl border border-black/[0.06] bg-white dark:border-white/10 dark:bg-white/[0.03]">
         <div className="flex flex-col gap-3 border-b border-black/5 p-4 md:flex-row md:items-center md:justify-between dark:border-white/10">
           <div className="flex flex-wrap gap-1">

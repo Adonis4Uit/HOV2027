@@ -1,6 +1,8 @@
 import type { Sign } from "@hov/astro/zodiac";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { normalizeReplies } from "@/lib/reply-templates";
+import { ReplyBox } from "@/components/admin/ReplyBox";
 import { CustomerNotes } from "@/components/admin/CustomerNotes";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { UserFlags } from "@/components/admin/UserFlags";
@@ -21,7 +23,7 @@ export const dynamic = "force-dynamic";
 export default async function AdminUser({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
-  const { supabase, d, allowed, user } = await getAdmin();
+  const { supabase, d, allowed, user, role } = await getAdmin();
   if (!allowed("users")) return <NoAccess text={d.common.noAccess} />;
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const t = L[(locale in L ? locale : "en") as keyof typeof L];
@@ -37,6 +39,7 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
     supabase.from("wishlist").select("product_id", { count: "exact", head: true }).eq("user_id", id),
   ]);
   if (!p) notFound();
+  const { data: rt } = await supabase.from("site_settings").select("value").eq("key", "reply_templates").maybeSingle();
   const { data: referrer } = p.referred_by ? await supabase.from("profiles").select("id, full_name, email").eq("id", p.referred_by).maybeSingle() : { data: null };
   const paid = (orders ?? []).filter((o) => !["cancelled", "refunded", "pending"].includes(o.status));
   const spent = paid.reduce((s, o) => s + Number(o.total) * (o.currency === "EUR" ? 4.3 : 1), 0);
@@ -128,6 +131,7 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
               <div className="flex justify-between gap-3"><dt className="text-black/50">✦</dt><dd className="font-mono text-xs">{p.birth_date ?? "—"} {p.birth_time ? String(p.birth_time).slice(0, 5) : ""} {p.birth_city_name ?? ""}</dd></div>
             </dl>
           </Card>
+          {p.email && <ReplyBox initial={normalizeReplies(rt?.value)} email={p.email} lang={p.locale ?? "pl"} canEdit={role === "admin"} vars={{ name: (p.full_name ?? "").trim().split(" ")[0] ?? "" }} />}
           <Card title={t.profile}>
             <dl className="space-y-2 text-sm">
               <div className="flex justify-between gap-3"><dt className="text-black/50">{t.joined}</dt><dd>{date(p.created_at)}</dd></div>

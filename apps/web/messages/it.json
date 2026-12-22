@@ -3641,7 +3641,9 @@
         "numbers": "Numerologia",
         "pro": "Matrice Pro",
         "angel": "Numeri angelici",
-        "minor": "Arcani minori"
+        "minor": "Arcani minori",
+        "themes": "Stese a tema",
+        "around": "Casa e telefono"
       }
     },
     "scanner": {
@@ -7504,7 +7506,8 @@
     "leadKicker": "Lettere da Venere",
     "leadTitle": "Ti è piaciuto questo report?",
     "leadText": "Iscriviti: a ogni transito di Venere ti mandiamo una breve lettera con lo stile per le settimane in arrivo e sconti sui report.",
-    "refundedPremium": "Ordine annullato: il report incluso nel Premium è di nuovo disponibile, se il mese non è finito."
+    "refundedPremium": "Ordine annullato: il report incluso nel Premium è di nuovo disponibile, se il mese non è finito.",
+    "toc": "In questo report"
   },
   "Energy": {
     "metaTitle": "Energia {n} nella Matrice del Destino: significato",
@@ -10179,7 +10182,9 @@
     "love": "Amore",
     "pair": "La coppia",
     "energies": "22 energie",
-    "lines": "Le linee"
+    "lines": "Le linee",
+    "themes": "Stese a tema",
+    "around": "Casa e telefono"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -10491,6 +10496,175 @@
           }
         }
       }
+    }
+  },
+  "ThemeSpreads": {
+    "kicker": "Stese a tema",
+    "title": "Quattro carte, una domanda",
+    "lead": "Scegli il tema, stendi quattro carte e girale una alla volta.",
+    "lay": "Stendi le carte",
+    "again": "Nuova stesa",
+    "turn": "Gira la carta {n}",
+    "reversed": "rovesciata",
+    "tap": "Tocca la prima carta.",
+    "wait": "Un momento…",
+    "fail": "Il mazzo non si è caricato. Usiamo i 22 arcani della casa.",
+    "d22": "I 22 arcani della casa",
+    "d78": "Il mazzo intero, 78 carte",
+    "deck": "Mazzo",
+    "note": "Le carte sono ispirazione e gioco con lo stile, non una previsione né un consiglio.",
+    "s": {
+      "love": {
+        "t": "Amore",
+        "d": "Per chi è in coppia, per chi cerca e per chi ha appena iniziato.",
+        "p": {
+          "0": {
+            "name": "Tu",
+            "hint": "Che cosa porti in questa storia."
+          },
+          "1": {
+            "name": "L'altra persona",
+            "hint": "Chi hai accanto, o chi sta arrivando."
+          },
+          "2": {
+            "name": "Tra voi",
+            "hint": "Che cosa unisce e che cosa intralcia."
+          },
+          "3": {
+            "name": "Il prossimo passo",
+            "hint": "Un piccolo gesto per questa settimana."
+          }
+        }
+      },
+      "work": {
+        "t": "Lavoro",
+        "d": "Un colloquio, un progetto, un cambio: quattro carte prima di decidere.",
+        "p": {
+          "0": {
+            "name": "Dove sei",
+            "hint": "La situazione, senza ornamenti."
+          },
+          "1": {
+            "name": "Il tuo punto forte",
+            "hint": "Quello che gli altri vedono già."
+          },
+          "2": {
+            "name": "L'ostacolo",
+            "hint": "Che cosa ti toglie forza."
+          },
+          "3": {
+            "name": "La mossa della settimana",
+            "hint": "Da dove cominciare."
+          }
+        }
+      },
+      "moon": {
+        "t": "Luna nuova",
+        "d": "Per l'inizio di un ciclo: che cosa lasciare, che cosa seminare.",
+        "p": {
+          "0": {
+            "name": "Da lasciare",
+            "hint": "Qualcosa che ha già fatto la sua parte."
+          },
+          "1": {
+            "name": "Da seminare",
+            "hint": "L'intenzione per tutto il ciclo."
+          },
+          "2": {
+            "name": "Chi ti aiuta",
+            "hint": "Una persona, un luogo o un'abitudine."
+          },
+          "3": {
+            "name": "Il primo gesto",
+            "hint": "Da fare prima della Luna piena."
+          }
+        }
+      },
+      "outfit": {
+        "t": "Outfit",
+        "d": "Non sai cosa mettere? Fatti vestire da quattro carte.",
+        "p": {
+          "0": {
+            "name": "Sopra",
+            "hint": "Quello che si vede per primo."
+          },
+          "1": {
+            "name": "Sotto",
+            "hint": "La linea che regge tutto."
+          },
+          "2": {
+            "name": "Scarpe",
+            "hint": "Il passo con cui entrerai."
+          },
+          "3": {
+            "name": "Il dettaglio",
+            "hint": "Quello di cui qualcuno chiederà."
+          }
+        }
+      }
+    }
+  },
+  "AroundNumbers": {
+    "kicker": "I numeri intorno a te",
+    "title": "Casa, telefono, targa",
+    "lead": "Scrivi il numero: sommiamo cifre e lettere finché ne resta uno. Rimane nel browser, non inviamo niente.",
+    "k": {
+      "home": {
+        "t": "Casa",
+        "ph": "es. 12B",
+        "l": "Numero civico o interno"
+      },
+      "phone": {
+        "t": "Telefono",
+        "ph": "es. 333 100 2000",
+        "l": "Numero di telefono"
+      },
+      "car": {
+        "t": "Targa",
+        "ph": "es. AB 123 CD",
+        "l": "Targa dell'auto"
+      }
+    },
+    "tip": {
+      "home": "Abiti in un condominio? Conta di più il numero dell'interno.",
+      "phone": "Senza il prefisso del Paese: conta il numero che dai agli altri.",
+      "car": "Anche le lettere hanno un valore, da 1 a 9."
+    },
+    "empty": "Scrivi un numero e vedi che cosa dice.",
+    "master": "Numero maestro: {n} porta anche la forza del {m}.",
+    "note": "Per gioco e ispirazione.",
+    "home": {
+      "1": "Una casa per chi ama fare a modo suo. Buona per ricominciare o lavorare in proprio.",
+      "2": "Luce morbida e due tazze sul tavolo. Fa bene alle coppie e alle chiacchiere tranquille.",
+      "3": "Ospiti, musica, colori. Il silenzio è raro, le idee no.",
+      "4": "Muri solidi e armadio in ordine. Una casa che aiuta a mettere da parte e costruire.",
+      "5": "La valigia sempre a portata di mano. Casa di movimento, cambi e vicini curiosi.",
+      "6": "Il numero di Venere: bellezza, cucina, persone care. Una casa dove tutti vogliono tornare.",
+      "7": "Libri, silenzio, porta chiusa. Perfetta per studiare e riposare dal mondo.",
+      "8": "Casa di ambizione: tanto lavoro e risultati concreti. Ricordati il divano.",
+      "9": "Porte aperte e cuore grande. Buona per salutare le cose vecchie."
+    },
+    "phone": {
+      "1": "Numero di iniziativa: buono quando sei tu a cominciare.",
+      "2": "Numero di confidenze: telefonate lunghe e messaggi prima di dormire.",
+      "3": "Numero socievole: gruppi, battute, vocali.",
+      "4": "Numero concreto: appuntamenti, fatture, cose fatte.",
+      "5": "Numero di sorprese: proposte, viaggi, cambi di programma.",
+      "6": "Numero di Venere: messaggi affettuosi, appuntamenti, acquisti di cuore.",
+      "7": "Numero discreto: poche chiamate, ma importanti.",
+      "8": "Numero di affari: qui si tratta bene.",
+      "9": "Numero di aiuto: chiamano perché sanno che ascolti."
+    },
+    "car": {
+      "1": "Ama stare davanti. Ricorda che la strada non è una gara.",
+      "2": "Dà il meglio in due, con buona musica.",
+      "3": "Auto da gite fuori porta e canzoni a voce alta.",
+      "4": "Affidabile e paziente: ti cura se curi i tagliandi.",
+      "5": "Strade nuove, programmi che cambiano, pieno fatto.",
+      "6": "Pulita, profumata, con una sciarpa sul sedile dietro. Il numero di Venere.",
+      "7": "Buona per un viaggio da soli, quando serve pensare.",
+      "8": "Da lavoro per carattere: arriva in orario.",
+      "9": "Dà sempre un passaggio a qualcuno."
     }
   }
 }

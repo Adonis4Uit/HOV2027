@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppRelated } from "@/components/hovapp/AppExplore";
+import { AroundNumbers } from "@/components/numerology/AroundNumbers";
+import { ThemeSpreads } from "@/components/tarot/ThemeSpreads";
 import { AppMinor } from "@/components/hovapp/AppMinor";
 import { minorSheets } from "@/lib/minor-server";
 import { pickLang } from "@/lib/tarot";
@@ -22,7 +24,8 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
   const [t, ui, { signs }, settings] = await Promise.all([getTranslations("HovApp.oracle"), getUiMedia(), signNames(), getSettings()]);
   const [pro, angel] = await Promise.all([sectionOn("matrixPro"), sectionOn("angelHours")]);
   const minor = settings.features.appMinor !== false && settings.sections.tarot;
-  const parts = ["tarot", ...(minor ? ["minor"] : []), "yesno", "matrix", ...(pro ? ["pro"] : []), "numbers", ...(angel ? ["angel"] : [])] as ("tarot" | "minor" | "yesno" | "matrix" | "pro" | "numbers" | "angel")[];
+  const themes = settings.features.themeSpreads !== false && settings.sections.tarot, around = settings.features.aroundNumbers !== false && settings.sections.numerology;
+  const parts = ["tarot", ...(themes ? ["themes"] : []), ...(minor ? ["minor"] : []), "yesno", "matrix", ...(pro ? ["pro"] : []), "numbers", ...(around ? ["around"] : []), ...(angel ? ["angel"] : [])] as ("tarot" | "themes" | "around" | "minor" | "yesno" | "matrix" | "pro" | "numbers" | "angel")[];
   return (
     <div className="space-y-12 [&>section+section]:relative [&>section+section]:border-t [&>section+section]:border-white/10 [&>section+section]:pt-12 [&>section+section]:before:absolute [&>section+section]:before:-top-[5px] [&>section+section]:before:left-1/2 [&>section+section]:before:h-2.5 [&>section+section]:before:w-2.5 [&>section+section]:before:-translate-x-1/2 [&>section+section]:before:rotate-45 [&>section+section]:before:border [&>section+section]:before:border-[color:var(--app-gold)]/60 [&>section+section]:before:bg-[color:var(--app-bg)] [&>section+section]:before:content-['']">
       <header className="text-center">
@@ -36,6 +39,7 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
         <h2 className="mb-4 font-display text-3xl">{t("nav.tarot")}</h2>
         <AppTarot signs={signs} cost={settings.appPlans.costs.tarot} />
       </section>
+      {themes && <section id="themes" className="scroll-mt-32"><ThemeSpreads /></section>}
       {minor && <section id="minor" className="scroll-mt-32"><AppMinor cards={await minorSheets(pickLang(locale))} lang={pickLang(locale)} /></section>}
       <section id="yesno" className="scroll-mt-32"><YesNo cover={ui["decor.pendulum"]} /></section>
       <section id="matrix" className="scroll-mt-32">
@@ -47,6 +51,7 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
         <h2 className="mb-4 font-display text-3xl">{t("nav.numbers")}</h2>
         <Suspense><NumerologyExperience signNames={signs} /></Suspense>
       </section>
+      {around && <section id="around" className="scroll-mt-32"><AroundNumbers /></section>}
       {angel && <section id="angel" className="scroll-mt-32"><AngelHours /></section>}
       <AppRelated cats={["oracle"]} here="/hovapp/oracle" />
     </div>

@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { getFormatter, setRequestLocale } from "next-intl/server";
 import { StatusBadge } from "@/components/account/ui";
 import { NoAccess } from "@/components/admin/NoAccess";
+import { normalizeReplies } from "@/lib/reply-templates";
+import { ReplyBox } from "@/components/admin/ReplyBox";
 import { OrderControls } from "@/components/admin/OrderControls";
 import { Card, PageHead } from "@/components/admin/ui";
 import { Link } from "@/i18n/navigation";
@@ -13,7 +15,7 @@ import { getSettings } from "@/lib/settings";
 export default async function AdminOrder({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
-  const { supabase, d, allowed } = await getAdmin();
+  const { supabase, d, allowed, role } = await getAdmin();
   if (!allowed("orders")) return <NoAccess text={d.common.noAccess} />;
   const fmt = await getFormatter();
   const { data: o } = await supabase.from("orders").select("*, order_items(*)").eq("id", id).maybeSingle();
@@ -22,6 +24,8 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
   const a = (o.shipping_address ?? {}) as Record<string, string>;
   const W = (m: Record<string, string>) => m[locale] ?? m.en!;
   const c = (await getSettings()).contact;
+  // Ready answers: in the client's own language, filled in with this order.
+  const [{ data: rt }, { data: who }] = await Promise.all([supabase.from("site_settings").select("value").eq("key", "reply_templates").maybeSingle(), o.user_id ? supabase.from("profiles").select("locale").eq("id", o.user_id).maybeSingle() : Promise.resolve({ data: null })]);
   const items = (o.order_items as { title: string; price: number }[]).map((i) => ({ title: i.title, price: money(i.price) }));
   const pdfO = { number: o.number as number, date: fmt.dateTime(new Date(o.created_at), { dateStyle: "long" }), status: d.status[o.status as keyof typeof d.status] ?? o.status, method: (d.orders.methods[o.shipping_method as keyof typeof d.orders.methods] as string | undefined) ?? o.shipping_method, tracking: o.tracking, items, subtotal: money(o.subtotal), shipping: money(o.shipping), total: money(o.total) };
   const pdfL = { pdf: W({ pl: "PDF zamówienia", en: "Order PDF", it: "PDF ordine" }), title: W({ pl: "Zamówienie", en: "Order", it: "Ordine" }), pieces: d.orders.items, subtotal: "Subtotal", shipping: d.orders.method, total: d.common.total, status: W({ pl: "Stan", en: "Status", it: "Stato" }), method: d.orders.method, tracking: d.orders.tracking, note: "", footer: [c.company || "House of Venus", c.nip ? `NIP ${c.nip}` : "", "houseofvenus.pl"].filter(Boolean).join(" · ") };
@@ -68,6 +72,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
           {o.notes && <Card title={d.orders.notes}><p className="text-sm whitespace-pre-line">{o.notes}</p></Card>}
         </div>
         <div className="h-fit space-y-4 xl:sticky xl:top-6">
+        <ReplyBox initial={normalizeReplies(rt?.value)} email={o.email} lang={(who as { locale?: string } | null)?.locale ?? "pl"} canEdit={role === "admin"} vars={{ name: (a.name ?? "").trim().split(" ")[0] ?? "", number: `#${o.number}`, total: money(o.total), tracking: o.tracking ?? "" }} />
         <Card title="PDF">
           <div className="flex flex-wrap gap-2">
             <OrderPdfButton lang={locale} o={pdfO} L={pdfL} className={pdfBtn} />
