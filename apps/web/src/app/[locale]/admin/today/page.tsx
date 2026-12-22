@@ -1,0 +1,147 @@
+import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
+import { ChangesLog, type LogLine } from "@/components/admin/ChangesLog";
+import { NoAccess } from "@/components/admin/NoAccess";
+import { Card, PageHead } from "@/components/admin/ui";
+import { Icon, type IconName } from "@/components/icons/Icon";
+import { Link } from "@/i18n/navigation";
+import { getAdmin } from "@/lib/admin";
+import { diffs, type ChangeRow } from "@/lib/admin-changes";
+import type { ACCESS } from "@/lib/admin-i18n";
+import { TODAY_TEXT } from "@/lib/admin-today-text";
+import { cn } from "@/lib/cn";
+import { getSettings } from "@/lib/settings";
+import { weekAhead } from "@/lib/sky";
+
+export const dynamic = "force-dynamic";
+type Health = {
+  db: number; storage: Record<string, { n: number; bytes: number }>; errors_day: number; errors_week: number; errors_top: { path: string; message: string; n: number; last: string }[];
+  mail_sent: number; mail_failed: number; mail_last: string | null; reports_wait: number; reports_failed: number; fx_at: string | null;
+  jobs: { name: string; schedule: string; active: boolean; last: string | null; status: string | null; failed: number }[];
+};
+type Light = "ok" | "look" | "bad";
+const GB = 1024 ** 3, FREE_FILES = GB, FREE_DB = 500 * 1024 ** 2;
+
+/** Admin › Today: what waits for the team, the log of the changes with «undo», the health of the site. */
+export default async function AdminToday({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ tab?: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const { supabase, role, d, allowed } = await getAdmin();
+  if (!allowed("today")) return <NoAccess text={d.common.noAccess} />;
+  const t = TODAY_TEXT[locale as "it"] ?? TODAY_TEXT.en, boss = role === "admin";
+  const q = (await searchParams).tab, tab = boss && (q === "log" || q === "health") ? q : "todo";
+  return (
+    <>
+      <PageHead title={t.title} lead={t.lead[tab]} />
+      {boss && (
+        <nav aria-label={t.title} className="mb-6 flex flex-wrap gap-2">
+          {(["todo", "log", "health"] as const).map((k) => <Link key={k} href={k === "todo" ? "/admin/today" : `/admin/today?tab=${k}`} aria-current={k === tab ? "page" : undefined} className={cn("inline-flex min-h-11 items-center rounded-full border px-5 text-sm transition", k === tab ? "border-[#B08D57] bg-[#B08D57]/15" : "border-black/10 hover:border-[#B08D57] dark:border-white/15")}>{t.tabs[k]}</Link>)}
+        </nav>
+      )}
+      {tab === "todo" ? <Todo /> : tab === "log" ? <Log /> : <State />}
+    </>
+  );
+
+  async function Todo() {
+    const [{ data: td }, settings, { data: prod }, { data: arts }, { data: auc }, tw, tb, tin, fmt] = await Promise.all([
+      supabase.rpc("admin_todo"), getSettings(),
+      allowed("products") ? supabase.from("products").select("id, title, images, measurements, status").eq("status", "available") : Promise.resolve({ data: null }),
+      allowed("journal") ? supabase.from("articles").select("id, status") : Promise.resolve({ data: null }),
+      allowed("extras") ? supabase.from("auctions").select("id, title, ends_at").eq("status", "live").gt("ends_at", new Date().toISOString()).order("ends_at") : Promise.resolve({ data: null }),
+      getTranslations("WeekAhead"), getTranslations("Astrology.bodies"), getTranslations("SignsIn"), getFormatter(),
+    ]);
+    const n = (td ?? {}) as Record<string, number>;
+    const WHERE: [string, keyof typeof ACCESS, string, IconName][] = [["orders", "orders", "/admin/orders?status=pending", "orders"], ["readings", "readings", "/admin/readings", "reading"], ["app_orders", "hovapp", "/admin/hovapp", "star"], ["requests", "lab", "/admin/lab", "eye"], ["privacy", "users", "/admin/users", "shield"], ["reviews", "community", "/admin/community", "star"], ["reports", "community", "/admin/community", "shield"], ["holds", "products", "/admin/products", "bag"]];
+    const wait = WHERE.filter(([k, s]) => (n[k] ?? 0) > 0 && allowed(s)).map(([k, , href, icon]) => ({ href, icon, n: n[k]!, text: t.wait[k as keyof typeof t.wait] }));
+    const p = prod ?? [], noPic = p.filter((x) => !(x.images as string[] | null)?.length), noSize = p.filter((x) => !String(x.measurements ?? "").trim());
+    const drafts = (arts ?? []).filter((a) => a.status !== "published").length;
+    const care = [
+      noPic.length ? { href: "/admin/products", icon: "shop" as IconName, n: noPic.length, text: t.care.noPic, more: noPic.slice(0, 3).map((x) => x.title).join(", ") } : null,
+      noSize.length ? { href: "/admin/products", icon: "shop" as IconName, n: noSize.length, text: t.care.noSize, more: noSize.slice(0, 3).map((x) => x.title).join(", ") } : null,
+      drafts ? { href: "/admin/journal", icon: "journal" as IconName, n: drafts, text: t.care.drafts, more: "" } : null,
+      ...(auc ?? []).slice(0, 3).map((a) => ({ href: "/admin/extras?tab=auctions", icon: "star" as IconName, n: 0, text: t.care.auction.replace("{title}", a.title as string).replace("{when}", fmt.dateTime(new Date(a.ends_at as string), { weekday: "long", hour: "2-digit", minute: "2-digit" })), more: "" })),
+    ].filter((x) => x !== null);
+    const c = settings.contact;
+    const once = allowed("settings") ? [
+      !c.nip && t.once.nip, !c.regon && t.once.regon, !String(c.phone ?? "").replace(/[^1-9]/g, "") && t.once.phone, !settings.payment.iban && t.once.iban, !settings.shopEnabled && t.once.shop,
+    ].filter((x): x is string => !!x) : [];
+    const sky = weekAhead(new Date(), 7);
+    const row = (x: { href: string; icon: IconName; n: number; text: string; more?: string }, i: number) => (
+      <li key={i}><Link href={x.href} className="group flex min-h-14 items-center gap-4 py-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#B08D57]/15 text-[#8A6A38] dark:text-[#D9B978]"><Icon name={x.icon} className="h-4 w-4" /></span>
+        <span className="min-w-0 flex-1 text-[15px] leading-snug">{x.n > 0 && <b className="font-medium">{x.n} </b>}{x.text}{x.more && <span className="block truncate text-xs text-black/50 dark:text-white/50">{x.more}</span>}</span>
+        <span aria-hidden className="shrink-0 text-black/35 group-hover:text-[#B08D57] dark:text-white/35">→</span>
+      </Link></li>
+    );
+    return (
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        <Card title={t.waitTitle}>{wait.length ? <ul className="-my-3 divide-y divide-black/[0.06] dark:divide-white/10">{wait.map(row)}</ul> : <p className="text-[15px]">{t.waitNone}</p>}</Card>
+        <Card title={t.careTitle}>{care.length ? <ul className="-my-3 divide-y divide-black/[0.06] dark:divide-white/10">{care.map(row)}</ul> : <p className="text-[15px]">{t.careNone}</p>}</Card>
+        {once.length > 0 && <Card title={t.onceTitle}><ul className="space-y-2.5 text-[15px]">{once.map((x) => <li key={x} className="flex gap-3"><span aria-hidden className="mt-1.5 h-3 w-3 shrink-0 rounded-[3px] border border-[#B08D57]" />{x}</li>)}</ul><Link href="/admin/settings" className="mt-5 inline-flex min-h-11 items-center rounded-full border border-black/10 px-5 text-sm hover:border-[#B08D57] dark:border-white/15">{t.onceGo} →</Link></Card>}
+        <Card title={t.skyTitle}>{sky.length ? <ul className="space-y-3 text-[15px]">{sky.map((e) => <li key={e.kind + e.date}><span className="block text-xs text-black/50 dark:text-white/50">{fmt.dateTime(new Date(e.date), { weekday: "long", day: "numeric", month: "long" })}</span>{e.kind === "ingress" ? tw("ingress", { body: tb(e.body!), sign: e.sign ? tin(e.sign) : "" }) : `${tw(e.kind)}${e.sign ? ` ${tw("inSign", { sign: tin(e.sign) })}` : ""}`}</li>)}</ul> : <p className="text-[15px]">{t.skyNone}</p>}<p className="mt-4 text-xs text-black/50 dark:text-white/50">{t.skyHint}</p></Card>
+      </div>
+    );
+  }
+
+  async function Log() {
+    const fmt = await getFormatter();
+    const { data, error } = await supabase.from("admin_changes").select("id, at, user_id, tbl, row_key, op, before, after, undone_at").order("id", { ascending: false }).limit(150);
+    const rows = (data ?? []) as ChangeRow[];
+    const ids = (tbl: string) => [...new Set(rows.filter((r) => r.tbl === tbl).map((r) => r.row_key))];
+    const [{ data: who }, { data: ps }, { data: as }] = await Promise.all([
+      supabase.from("profiles").select("id, full_name, email").in("id", [...new Set(rows.map((r) => r.user_id).filter((x): x is string => !!x))]),
+      ids("products").length ? supabase.from("products").select("id, title").in("id", ids("products")) : Promise.resolve({ data: [] as { id: string; title: string }[] }),
+      ids("articles").length ? supabase.from("articles").select("*").in("id", ids("articles")) : Promise.resolve({ data: [] as Record<string, unknown>[] }),
+    ]);
+    const name = new Map((who ?? []).map((w) => [w.id as string, (w.full_name as string) || (w.email as string) || "—"]));
+    const title = new Map<string, string>((ps ?? []).map((x) => [x.id as string, x.title as string]));
+    for (const a of as ?? []) { const v = a as Record<string, unknown>, ti = v.title; title.set(v.id as string, typeof ti === "string" ? ti : ((ti as Record<string, string> | null)?.[locale] ?? (v[`title_${locale}`] as string) ?? (v.slug as string) ?? "")); }
+    const lines: LogLine[] = rows.map((r) => {
+      const { list, more } = r.op === "update" ? diffs(r.before, r.after) : { list: [], more: 0 };
+      const old = (r.before ?? r.after) as { title?: unknown } | null;
+      return { id: r.id, when: fmt.dateTime(new Date(r.at), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), who: name.get(r.user_id ?? "") ?? "—", area: t.tbl[r.tbl as keyof typeof t.tbl] ?? r.tbl, what: title.get(r.row_key) || (typeof old?.title === "string" ? old.title : "") || t.keys[r.row_key as keyof typeof t.keys] || r.row_key, op: r.op, undone: !!r.undone_at, list, more };
+    });
+    return <Card>{error ? <p role="alert" className="text-[15px]">{t.fail}</p> : <ChangesLog lines={lines} t={t.log} />}<p className="mt-6 text-xs leading-relaxed text-black/50 dark:text-white/50">{t.logNote}</p></Card>;
+  }
+
+  async function State() {
+    const [{ data, error }, fmt] = await Promise.all([supabase.rpc("admin_health"), getFormatter()]);
+    const h = data as Health | null;
+    if (error || !h) return <Card><p role="alert" className="text-[15px]">{t.fail}</p></Card>;
+    const H = t.health, files = Object.values(h.storage).reduce((s, x) => s + x.bytes, 0), size = (b: number) => (b > GB ? `${fmt.number(b / GB, { maximumFractionDigits: 2 })} GB` : `${Math.round(b / 1048576)} MB`);
+    const pct = (a: number, b: number) => Math.round((a / b) * 100);
+    const late = h.jobs.filter((j) => j.active && (j.failed > 0 || (j.status && j.status !== "succeeded" && j.status !== "running")));
+    const fxOld = !h.fx_at || Date.now() - Date.parse(h.fx_at) > 4 * 864e5;
+    const up = Math.round(process.uptime() / 3600), mem = Math.round(process.memoryUsage().rss / 1048576);
+    const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
+    const rows: { k: string; light: Light; title: string; text: string; href?: string }[] = [
+      { k: "err", light: h.errors_day > 5 ? "bad" : h.errors_week > 0 ? "look" : "ok", title: H.errors, text: h.errors_week ? fill(H.errorsText, { d: h.errors_day, w: h.errors_week }) : H.errorsNone },
+      { k: "mail", light: h.mail_failed > 3 ? "bad" : h.mail_failed ? "look" : "ok", title: H.mail, text: fill(H.mailText, { s: h.mail_sent, f: h.mail_failed }) + (h.mail_last ? ` ${H.mailLast}: ${h.mail_last}` : ""), href: "/admin/emails" },
+      { k: "rep", light: h.reports_failed || h.reports_wait ? "bad" : "ok", title: H.reports, text: h.reports_failed || h.reports_wait ? fill(H.reportsText, { w: h.reports_wait, f: h.reports_failed }) : H.reportsNone, href: "/admin/reports?tab=problems" },
+      { k: "jobs", light: late.length ? "bad" : "ok", title: H.jobs, text: late.length ? `${H.jobsBad}: ${late.map((j) => H.job[j.name as keyof typeof H.job] ?? j.name).join(", ")}` : fill(H.jobsOk, { n: h.jobs.filter((j) => j.active).length }) },
+      { k: "files", light: files > FREE_FILES * 0.9 ? "bad" : files > FREE_FILES * 0.7 ? "look" : "ok", title: H.files, text: fill(H.filesText, { a: size(files), p: pct(files, FREE_FILES) }), href: "/admin/files" },
+      { k: "db", light: h.db > FREE_DB * 0.9 ? "bad" : h.db > FREE_DB * 0.7 ? "look" : "ok", title: H.db, text: fill(H.dbText, { a: size(h.db), p: pct(h.db, FREE_DB) }) },
+      { k: "fx", light: fxOld ? "look" : "ok", title: H.fx, text: h.fx_at ? fill(H.fxText, { d: fmt.dateTime(new Date(h.fx_at), { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) }) : H.fxNone },
+      { k: "srv", light: mem > 1400 ? "look" : "ok", title: H.server, text: fill(H.serverText, { h: up, m: mem }) },
+    ];
+    const worst: Light = rows.some((r) => r.light === "bad") ? "bad" : rows.some((r) => r.light === "look") ? "look" : "ok";
+    const dot = { ok: "bg-emerald-500", look: "bg-amber-500", bad: "bg-red-500" };
+    return (
+      <div className="space-y-4">
+        <Card><p className="flex items-center gap-4 font-display text-2xl leading-tight md:text-3xl"><span aria-hidden className={cn("h-5 w-5 shrink-0 rounded-full", dot[worst])} />{H.all[worst]}</p></Card>
+        <Card>
+          <ul className="-my-3 divide-y divide-black/[0.06] dark:divide-white/10">
+            {rows.map((r) => (
+              <li key={r.k} className="flex items-start gap-4 py-4">
+                <span role="img" aria-label={H.light[r.light]} className={cn("mt-1.5 h-3 w-3 shrink-0 rounded-full", dot[r.light])} />
+                <div className="min-w-0 flex-1"><p className="text-[15px] font-medium">{r.title}</p><p className="mt-0.5 text-[14px] leading-relaxed break-words text-black/65 dark:text-white/65">{r.text}</p></div>
+                {r.href && <Link href={r.href} className="inline-flex min-h-11 shrink-0 items-center text-sm underline underline-offset-4">{H.open}</Link>}
+              </li>
+            ))}
+          </ul>
+        </Card>
+        {h.errors_top.length > 0 && <Card title={H.errorsList}><ul className="space-y-4 text-[14px]">{h.errors_top.map((e, i) => <li key={i}><p className="font-mono text-[13px] break-all">{e.path}</p><p className="mt-0.5 break-words text-black/65 dark:text-white/65">{e.message}</p><p className="mt-0.5 text-xs text-black/50 dark:text-white/50">{e.n}× · {fmt.dateTime(new Date(e.last), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</p></li>)}</ul><p className="mt-5 text-xs leading-relaxed text-black/50 dark:text-white/50">{H.errorsHint}</p></Card>}
+        <Card title={H.jobsList}><ul className="grid gap-x-8 gap-y-3 text-[14px] md:grid-cols-2">{h.jobs.map((j) => <li key={j.name} className="flex items-baseline justify-between gap-4"><span className="min-w-0">{H.job[j.name as keyof typeof H.job] ?? j.name}</span><span className="shrink-0 text-xs text-black/50 dark:text-white/50">{j.last ? fmt.dateTime(new Date(j.last), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : H.never}</span></li>)}</ul></Card>
+      </div>
+    );
+  }
+}

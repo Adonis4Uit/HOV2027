@@ -22,6 +22,18 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "admin-today", date: "2026-12-22", area: "admin", admin: "/admin/today",
+    title: l("Panel: strona «Dziś»", "Dashboard: the «Today» page", "Pannello: la pagina «Oggi»"),
+    what: l("Wszystko, co czeka, w jednym miejscu: zamówienia, prośby, rzeczy bez zdjęć lub wymiarów, brakujące dane firmy i niebo na siedem dni.", "Everything that waits in one place: orders, requests, pieces without photos or measurements, missing company data and the sky for seven days.", "Tutto quello che aspetta in un posto solo: ordini, richieste, capi senza foto o misure, dati dell'azienda che mancano e il cielo dei prossimi sette giorni."),
+    where: l("Panel › Dziś.", "Dashboard › Today.", "Pannello › Oggi.") },
+  { id: "admin-undo", date: "2026-12-22", area: "admin", admin: "/admin/today?tab=log",
+    title: l("Panel: rejestr zmian z «cofnij»", "Dashboard: change log with «undo»", "Pannello: registro delle modifiche con «annulla»"),
+    what: l("Kto co zmienił i kiedy, jak było przedtem i przycisk, który to przywraca.", "Who changed what and when, how it was before and a button that puts it back.", "Chi ha cambiato cosa e quando, com'era prima e un pulsante per tornare indietro."),
+    where: l("Panel › Dziś › Rejestr zmian.", "Dashboard › Today › Change log.", "Pannello › Oggi › Registro delle modifiche.") },
+  { id: "admin-health", date: "2026-12-22", area: "admin", admin: "/admin/today?tab=health",
+    title: l("Panel: zdrowie strony", "Dashboard: health of the site", "Pannello: salute del sito"),
+    what: l("Światła zielone, żółte i czerwone dla błędów, e-maili, raportów, prac automatycznych i miejsca na pliki.", "Green, yellow and red lights for errors, e-mails, reports, automatic jobs and file space.", "Luci verdi, gialle e rosse per errori, email, report, lavori automatici e spazio dei file."),
+    where: l("Panel › Dziś › Zdrowie strony.", "Dashboard › Today › Health of the site.", "Pannello › Oggi › Salute del sito.") },
   { id: "gift-box", date: "2026-12-22", area: "shop", page: "/birthday#capsule", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "giftBox" },
     title: l("Pudełko urodzinowe 3D", "The birthday box in 3D", "La scatola del compleanno in 3D"),
     what: l("Dotykasz pudełka, pokrywa się unosi, a rzeczy wybrane na Twój rok wychodzą i się obracają.", "Tap the box: the lid lifts and the pieces chosen for your year come out, turning.", "Tocchi la scatola: il coperchio si alza e i pezzi scelti per il tuo anno escono girando."),
