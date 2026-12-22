@@ -78,9 +78,9 @@ export function HouseRooms({ rooms, labels: t, q = "", start = 1, link = true, c
         const gr = x.createRadialGradient(256, 90, 8, 256, 150, 340); gr.addColorStop(0, "rgba(255,240,196,.95)"); gr.addColorStop(0.45, "rgba(255,222,150,.26)"); gr.addColorStop(1, "rgba(20,6,20,.42)"); x.fillStyle = gr; x.fillRect(0, 0, 512, 424);
         x.fillStyle = "rgba(58,28,20,.75)"; x.fillRect(0, 392, 512, 32);
         // What the room is about, as a gold drawing on the wall.
-        x.save(); x.translate(256, 218); x.lineWidth = 9; x.lineCap = "round"; x.lineJoin = "round"; x.shadowColor = "rgba(40,14,10,.5)"; x.shadowBlur = 8; x.strokeStyle = "#5A2A1C"; x.globalAlpha = 0.85; EMBLEM[r.n - 1]!(x); x.restore();
-        x.beginPath(); x.arc(62, 62, 40, 0, 7); x.fillStyle = "#F3D798"; x.fill(); x.lineWidth = 5; x.strokeStyle = "#8A5A24"; x.stroke();
-        x.fillStyle = "#3A1A10"; x.font = "700 46px Georgia, serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(r.n), 62, 65);
+        x.save(); x.translate(296, 208); x.lineWidth = 9; x.lineCap = "round"; x.lineJoin = "round"; x.shadowColor = "rgba(40,14,10,.5)"; x.shadowBlur = 8; x.strokeStyle = "#5A2A1C"; x.globalAlpha = 0.85; EMBLEM[r.n - 1]!(x); x.restore();
+        x.beginPath(); x.arc(92, 132, 42, 0, 7); x.fillStyle = "#F3D798"; x.fill(); x.lineWidth = 5; x.strokeStyle = "#8A5A24"; x.stroke();
+        x.fillStyle = "#3A1A10"; x.font = "700 46px Georgia, serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(r.n), 92, 135);
       });
       const walls = rooms.map((r, i) => {
         const [x, y] = spot(i);
@@ -108,7 +108,7 @@ export function HouseRooms({ rooms, labels: t, q = "", start = 1, link = true, c
       };
       fill.current(live.current.set);
       const ray = new THREE.Raycaster(), at = new THREE.Vector2();
-      let ry = -0.3, rx = 0.1, moved = 0;
+      let ry = -0.2, rx = 0.04, moved = 0;
       const tap = (e: PointerEvent) => {
         if (moved > 8) return;
         const b = renderer.domElement.getBoundingClientRect();

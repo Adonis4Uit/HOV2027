@@ -75,7 +75,7 @@ export function AstralClock({ signsIn, first }: { signsIn: Record<string, string
       return {
         drag: (dx, dy) => { ry = Math.max(-1.1, Math.min(1.1, ry + dx * 0.008)); rx = Math.max(-0.6, Math.min(0.6, rx + dy * 0.006)); idle = 3; },
         frame: (dt, time) => {
-          camera.position.set(0, 0.25, fitDistance(camera, 3.9, 4.35, 1.05)); camera.lookAt(0, 0.03, 0);
+          camera.position.set(0, 0.25, fitDistance(camera, 3.95, 4.6, 1.05)); camera.lookAt(0, 0.1, 0);
           const d = new Date(), s = d.getSeconds() + (reduce ? 0 : d.getMilliseconds() / 1000), m = d.getMinutes() + s / 60, h = (d.getHours() % 12) + m / 60;
           hh.rotation.z = -h * 30 * D; mh.rotation.z = -m * 6 * D; sh.rotation.z = -s * 6 * D; sh.visible = !reduce;
           on(sun, live.current.sun); on(halo, live.current.sun); on(moon, live.current.moon); lit.a.value = live.current.angle * D;

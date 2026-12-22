@@ -64,7 +64,7 @@ export function Eclipse3D({ kind, labels: t, className }: { kind: EclipseKind; l
         drag: (dx, dy) => { ry += dx * 0.006; rx = Math.max(-0.6, Math.min(0.7, rx + dy * 0.004)); },
         frame: (_dt, t) => {
           const far = fitDistance(camera, 6.9, 4.4, 1.02); // the Sun with its light, the Moon and the Earth always fit
-          camera.position.set(-0.55, far * 0.34, far * 0.94); camera.lookAt(-0.55, -0.12, 0); sun.tick(t);
+          camera.position.set(-0.55, far * 0.34, far * 0.94); camera.lookAt(-0.55, 0.3, 0); sun.tick(t);
           const s = st.current, sol = s.kind.endsWith("solar"), a = (s.p - 0.5) * 0.95;
           const mx = sol ? -Math.cos(a) * DIST : Math.cos(a) * DIST, mz = Math.sin(a) * DIST * (sol ? 1 : -1), my = OFF[s.kind];
           moon.position.set(mx, my, mz); path.position.y = my;
@@ -108,7 +108,7 @@ export function Eclipse3D({ kind, labels: t, className }: { kind: EclipseKind; l
   const R = 30, mr = kind === "annular-solar" ? 27 : 31, my = kind === "partial-solar" ? -24 : 0;
   const cover = Math.max(0, 1 - Math.hypot(x * 34, my) / 60);
   return (
-    <div className={cn("overflow-hidden rounded-2xl border border-white/10 bg-[#05060B]", className)}>
+    <div className={cn("overflow-hidden rounded-2xl border border-white/10 bg-[#05060B] text-white", className)}>
       <div className="relative">
         {webgl && <div ref={host} role="img" aria-label={`${t.sun} · ${t.moon} · ${t.earth}`} className="aspect-square w-full sm:aspect-[4/3]" />}
         <figure className="absolute right-3 bottom-3 w-[84px] rounded-xl border border-white/15 bg-black/60 p-2 text-center backdrop-blur">
