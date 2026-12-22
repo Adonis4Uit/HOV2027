@@ -1,6 +1,8 @@
 import { SITE_URL } from "./site-url";
 /** Video loops for the home hero (Admin › Site editor › Hero video). Client-safe: no server imports. */
 const GEN = `${SITE_URL}/gen/hero-video`;
+/** Light copies on the site server (0.2–0.5 MB instead of 2.5–3.3; the originals are still in Storage, gen/hero-video). */
+const LIGHT = `${SITE_URL}/files/media/gen/hero-video`;
 
 export type HeroVideoKey = "still" | "halo" | "moon" | "atelier" | "garnet" | "salon" | "garden" | "m_home" | "n_home" | "m_gallery" | "m_terrace" | "m_sofa" | "n_moon" | "n_sphere" | "n_curtain" | "random" | "none";
 /** Picture-set style of a loop: d1 = modern (bright), d2 = classic (the first, darker loops), d3 = modern classic. */
@@ -30,14 +32,14 @@ export const HERO_VIDEOS: HeroVideo[] = [
   { key: "garnet", src: `${GEN}/garnet.mp4`, poster: `${GEN}/garnet.webp`, focus: "50% 40%", label: { pl: "Granaty na mapie nieba", en: "Garnets on a star chart", it: "Granati su una carta del cielo" } },
   { key: "salon", src: `${GEN}/salon.mp4`, poster: `${GEN}/salon.webp`, focus: "40% 25%", label: { pl: "Salon luster i perły", en: "Mirror salon and pearls", it: "Salotto di specchi e perle" } },
   { key: "garden", src: `${GEN}/garden.mp4`, poster: `${GEN}/garden.webp`, focus: "60% 25%", label: { pl: "Szmaragdowy płaszcz wśród planet", en: "Emerald coat among the planets", it: "Cappotto smeraldo tra i pianeti" } },
-  { key: "m_home", set: "d1", src: `${GEN}/m-home.mp4`, poster: `${GEN}/m-home.jpg`, focus: "35% 30%", label: { pl: "Nowoczesna: płaszcz w słońcu", en: "Modern: cream coat in the sun", it: "Moderno: cappotto chiaro al sole" } },
-  { key: "n_home", set: "d3", src: `${GEN}/n-home.mp4`, poster: `${GEN}/n-home.jpg`, focus: "30% 25%", label: { pl: "Nowoczesna klasyka: złota aureola", en: "Modern classic: golden halo", it: "Classico moderno: aureola dorata" } },
-  { key: "m_gallery", set: "d1", src: `${GEN}/p-m1.mp4`, poster: `${GEN}/p-m1.jpg`, focus: "45% 30%", label: { pl: "Nowoczesna: galeria i złota kula", en: "Modern: white gallery, golden sphere", it: "Moderno: galleria bianca e sfera dorata" } },
-  { key: "m_terrace", set: "d1", src: `${GEN}/p-m2.mp4`, poster: `${GEN}/p-m2.jpg`, focus: "60% 30%", label: { pl: "Nowoczesna: taras nad miastem", en: "Modern: rooftop over the city", it: "Moderno: terrazza sulla città" } },
-  { key: "m_sofa", set: "d1", src: `${GEN}/p-m3.mp4`, poster: `${GEN}/p-m3.jpg`, focus: "70% 40%", label: { pl: "Nowoczesna: satyna na sofie", en: "Modern: satin on the sofa", it: "Moderno: raso sul divano" } },
-  { key: "n_moon", set: "d3", src: `${GEN}/p-n1.mp4`, poster: `${GEN}/p-n1.jpg`, focus: "45% 30%", label: { pl: "Nowoczesna klasyka: trencz pod księżycem", en: "Modern classic: trench under the moon", it: "Classico moderno: trench sotto la luna" } },
-  { key: "n_sphere", set: "d3", src: `${GEN}/p-n2.mp4`, poster: `${GEN}/p-n2.jpg`, focus: "60% 30%", label: { pl: "Nowoczesna klasyka: szmaragd i sfera", en: "Modern classic: emerald and sphere", it: "Classico moderno: smeraldo e sfera" } },
-  { key: "n_curtain", set: "d3", src: `${GEN}/p-n3.mp4`, poster: `${GEN}/p-n3.jpg`, focus: "60% 30%", label: { pl: "Nowoczesna klasyka: aksamit i świece", en: "Modern classic: velvet and candles", it: "Classico moderno: velluto e candele" } },
+  { key: "m_home", set: "d1", src: `${LIGHT}/m-home.light.mp4`, poster: `${GEN}/m-home.jpg`, focus: "35% 30%", label: { pl: "Nowoczesna: płaszcz w słońcu", en: "Modern: cream coat in the sun", it: "Moderno: cappotto chiaro al sole" } },
+  { key: "n_home", set: "d3", src: `${LIGHT}/n-home.light.mp4`, poster: `${GEN}/n-home.jpg`, focus: "30% 25%", label: { pl: "Nowoczesna klasyka: złota aureola", en: "Modern classic: golden halo", it: "Classico moderno: aureola dorata" } },
+  { key: "m_gallery", set: "d1", src: `${LIGHT}/p-m1.light.mp4`, poster: `${GEN}/p-m1.jpg`, focus: "45% 30%", label: { pl: "Nowoczesna: galeria i złota kula", en: "Modern: white gallery, golden sphere", it: "Moderno: galleria bianca e sfera dorata" } },
+  { key: "m_terrace", set: "d1", src: `${LIGHT}/p-m2.light.mp4`, poster: `${GEN}/p-m2.jpg`, focus: "60% 30%", label: { pl: "Nowoczesna: taras nad miastem", en: "Modern: rooftop over the city", it: "Moderno: terrazza sulla città" } },
+  { key: "m_sofa", set: "d1", src: `${LIGHT}/p-m3.light.mp4`, poster: `${GEN}/p-m3.jpg`, focus: "70% 40%", label: { pl: "Nowoczesna: satyna na sofie", en: "Modern: satin on the sofa", it: "Moderno: raso sul divano" } },
+  { key: "n_moon", set: "d3", src: `${LIGHT}/p-n1.light.mp4`, poster: `${GEN}/p-n1.jpg`, focus: "45% 30%", label: { pl: "Nowoczesna klasyka: trencz pod księżycem", en: "Modern classic: trench under the moon", it: "Classico moderno: trench sotto la luna" } },
+  { key: "n_sphere", set: "d3", src: `${LIGHT}/p-n2.light.mp4`, poster: `${GEN}/p-n2.jpg`, focus: "60% 30%", label: { pl: "Nowoczesna klasyka: szmaragd i sfera", en: "Modern classic: emerald and sphere", it: "Classico moderno: smeraldo e sfera" } },
+  { key: "n_curtain", set: "d3", src: `${LIGHT}/p-n3.light.mp4`, poster: `${GEN}/p-n3.jpg`, focus: "60% 30%", label: { pl: "Nowoczesna klasyka: aksamit i świece", en: "Modern classic: velvet and candles", it: "Classico moderno: velluto e candele" } },
   { key: "random", src: "", poster: null, focus: "50% 25%", label: { pl: "Za każdym razem inne (losowo)", en: "A different one each visit (shuffle)", it: "Ogni visita uno diverso (a caso)" } },
   { key: "none", src: "", poster: null, focus: "62% 18%", label: { pl: "Tylko zdjęcie, bez wideo", en: "Photo only, no video", it: "Solo foto, senza video" } },
 ];
