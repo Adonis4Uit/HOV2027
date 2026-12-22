@@ -2767,7 +2767,8 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - 15:36 3D review ONLINE (b67f01f).
 - 15:38 owner: «Miglioriamo ancora tutto ciò che hai fatto sessione precedente e precedente ancora (vedi tu) che potrebbe essere migliorato e andiamo avanti con il resto».
   → visual audit of the live site page by page (390 and 1280 px), fix what is found, then points 14 of LISTA-LAVORI (admin at 390 px, SOS card, 30-day plan, one report a month in Premium).
-- 15:38–17:00 done (session 39, «improve everything, then the rest»):
+- 16:25 the cookie button is a small tab on the edge on phones (it covered the text), `components/legal/CookieBanner.tsx`.
+- 15:38–16:20 done (session 39, «improve everything, then the rest»):
   - **Site, small texts**: `app/globals.css` «Small texts (22/12)»: 8–11 px classes get bigger sizes in rem (so «Reading comfort» enlarges them too), tighter letter-spacing on phones,
     wider touch areas for underlined links and footer lists. Switch `features.readableText` (off = old sizes through CSS variables in `app/[locale]/(site)/layout.tsx`).
   - **Index strip on long pages**: `components/guide/SignChapterNav.tsx` also on /astrology, /tarot, /numerology, /matrix (messages `PageNav`, switch `features.pageNav`).

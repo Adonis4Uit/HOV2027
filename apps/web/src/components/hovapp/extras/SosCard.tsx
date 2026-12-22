@@ -50,7 +50,7 @@ export function SosCard() {
           <button type="button" onClick={turn} aria-label={t("turn")} tabIndex={open ? -1 : 0} className={cn(face, "block min-h-[27rem] w-full")}><CardBack label={t("turn")} /></button>
           <article aria-live="polite" aria-hidden={!open} className={cn(face, "flex min-h-[27rem] flex-col overflow-hidden rounded-[10px] border border-[color:var(--app-gold)]/60 bg-[color:var(--app-panel)] [transform:rotateY(180deg)]")}>
             <div className="relative h-32 shrink-0 overflow-hidden">
-              <DeckFace n={arc} sizes="320px" className="object-[50%_22%]" />
+              <DeckFace n={arc} sizes="320px" className="object-[50%_10%]" />
               <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,var(--app-panel))]" />
             </div>
             <div className="flex flex-1 flex-col px-5 pb-5">

@@ -56,7 +56,7 @@ export function AppMinor({ cards, lang }: { cards: MinorSheet[]; lang: Lang }) {
         ))}
       </ul>
       {c && root && createPortal(
-        <div role="dialog" aria-modal="true" aria-label={c.name} onClick={() => setOpen(null)} className="fixed inset-0 z-[90] flex items-end justify-center bg-black/65 backdrop-blur-sm sm:items-center sm:p-6">
+        <div role="dialog" aria-modal="true" aria-label={c.name} onClick={() => setOpen(null)} className="fixed inset-0 z-[140] flex items-end justify-center bg-black/65 backdrop-blur-sm sm:items-center sm:p-6">
           <div onClick={(e) => e.stopPropagation()} className="max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-3xl border border-white/10 bg-[color:var(--app-panel)] p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-[color:var(--app-ink)] sm:rounded-3xl">
             <div className="flex items-center justify-between gap-3">
               <button type="button" onClick={() => go(-1)} aria-label={ta("prev")} className={round}>‹</button>

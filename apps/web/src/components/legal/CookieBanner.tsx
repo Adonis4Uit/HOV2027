@@ -81,9 +81,10 @@ export function CookieBanner({ cfg, locale }: { cfg: LegalSettings; locale: stri
       onClick={() => window.dispatchEvent(new Event("hov:cookie-settings"))}
       aria-label={T("floating")}
       title={T("floating")}
-      className={`fixed z-[65] flex h-10 w-10 items-center justify-center rounded-full bg-[#0C0B0D]/85 text-[#C9A46A] shadow-lg ring-1 ring-[#C9A46A]/40 backdrop-blur transition-transform hover:scale-105 bottom-[calc(env(safe-area-inset-bottom)+84px)] md:bottom-5 ${c.floatSide === "right" ? "right-3 md:right-5" : "left-3 md:left-5"}`}
+      // On phones a small tab on the edge, as wide as the page margin, so it never covers the text; a round button on computers.
+      className={`fixed z-[65] flex h-12 w-5 items-center justify-center bg-[#0C0B0D]/85 text-[#C9A46A] shadow-lg ring-1 ring-[#C9A46A]/40 backdrop-blur transition-transform after:absolute after:-inset-y-1 after:w-9 hover:scale-105 md:h-10 md:w-10 md:rounded-full md:after:hidden bottom-[calc(env(safe-area-inset-bottom)+84px)] md:bottom-5 ${c.floatSide === "right" ? "right-0 rounded-l-xl after:right-0 md:right-5" : "left-0 rounded-r-xl after:left-0 md:left-5"}`}
     >
-      <Icon name="shield" className="h-[17px] w-[17px]" />
+      <Icon name="shield" className="h-3 w-3 md:h-[17px] md:w-[17px]" />
     </button>
   );
   if (!open) return floating || null;
