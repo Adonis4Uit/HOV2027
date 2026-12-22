@@ -2741,3 +2741,11 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   preview `/account?portal=1`), `components/ui/Aura.tsx` (AccountHeader, HOV APP › Me), `components/sky/SkyDome.tsx` (/astrology#sky, full screen, phone voice).
   Switches: giftBox, birthdayStars, iconGallery, mirrorRoom, aura, magicMirror, memoryBox, planetBoard, skyDome, neonSign, venusPortal. Messages Scenes2, SkyDome. Eleven whats-new items.
   The 50 3D ideas are now all done except the paused 11, 21, 28 (3 = ascendant done in session 38).
+- 15:0x 3D pack 3 ONLINE (19e34ba).
+- 15:1x–15:5x DASHBOARD PACK. Supabase migration `20261222135641 admin_changes_log_undo_and_health` (file `supabase/sql/2026-12-22_admin_changes_and_health.sql`): table
+  `admin_changes` (RLS: admins read, nobody writes), trigger `zz_log_changes` on site_settings, site_content, site_media, site_messages, site_pages, product_categories, tarot_decks,
+  articles, products (only changes made by the team, only the columns that changed, never stops a save), functions `admin_undo_change(id, force)` and `admin_health()` (admins only),
+  cron `hov-changes-clean` (keeps 120 days). First attempt got a Bad Gateway and had NOT been applied (checked), second one fine. Undo tested in a rolled-back block: setting,
+  delete, product (state never put back), text with two keys. Page `/admin/today` (`app/[locale]/admin/today/page.tsx`, tabs todo / log / health; texts `lib/admin-today-text.ts`;
+  `components/admin/ChangesLog.tsx`, `lib/admin-changes.ts`, `lib/actions/admin-log.ts`), section `today` in ACCESS, nav, admin search, link in the overview, 3 whats-new items.
+  Not tried with a real login. Next: town names in it/pl, room «The sky» in the HOV APP, minor arcana in the spreads, «To do now» in HOV APP › Me.

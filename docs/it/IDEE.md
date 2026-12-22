@@ -11,7 +11,7 @@
    Luna progressa, anno dell'amore nella matrice.
 5. Pacchetto 3D: 12 costellazioni, 13 giostra della settimana, 16 retrogradi spiegati, 24 quattro elementi, 25 Venere stella del mattino e
    della sera, 44 orbita delle stagioni. Dopo: 18, 20, 23, 26, 27, 29, 30, 43, 45–50.
-6. Pacchetto pannello: pagina «Oggi» con tutto quello che c'è da fare, registro delle modifiche con «annulla», salute del sito.
+6. ✅ (22/12) Pacchetto pannello: pagina «Oggi» con tutto quello che c'è da fare, registro delle modifiche con «annulla», salute del sito.
 - **In pausa per sua scelta (22/12):** widget Android · 3D 21 pianeta del giorno in Home · 3D 11 e 28 (manichino).
 
 ## Approvate, da fare (dalla lista delle 50 del 18/12, controllate con il codice il 22/12)
@@ -162,14 +162,14 @@ Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per 
 4. Calendario editoriale: post, newsletter, drop dello shop, eclissi e lune nuove in un'unica vista.
 5. Scheda cliente a 360°: ordini, report, letture, Venus Point, messaggi, note interne.
 6. Note interne e promemoria su ordini e clienti («richiamare il 3/1»).
-7. Registro delle azioni dell'admin (chi ha cambiato cosa e quando), con «annulla» per le impostazioni.
+7. ✅ (22/12) Registro delle azioni dell'admin (chi ha cambiato cosa e quando), con «annulla» per le impostazioni.
 8. Esportazione CSV / Excel di ordini, report, clienti e Venus Point per la contabilità.
 9. Avvisi in tempo reale (suono + notifica) per un nuovo ordine o un report bloccato.
 10. Prova A/B di testi e immagini della home, con i risultati.
 11. Controllo di qualità dei report: punteggio automatico su lunghezza, lingua e titoli, e segnalazione dei peggiori.
 12. Riscrittura in blocco: rigenerare tutti i report di un prodotto con un modello nuovo (solo i test).
 13. Budget IA mensile con avviso al 80% e stop automatico dei modelli a pagamento.
-14. Pagina «salute del sito»: build, errori dei clienti, email fallite, funzioni Supabase, spazio dei file.
+14. ✅ (22/12) Pagina «salute del sito»: build, errori dei clienti, email fallite, funzioni Supabase, spazio dei file.
 15. Ruoli più fini per collaboratrici (solo letture, solo shop, solo social).
 
 ### Shop e vendite

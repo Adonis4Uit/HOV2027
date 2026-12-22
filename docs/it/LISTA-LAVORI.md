@@ -23,7 +23,7 @@ Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05�
 11. ✅ Pacchetto «cielo» (22/12): affinità tra due temi e gruppo, il mio cielo nel tempo (transiti di un anno, ritorno della Luna, Luna progressa), anno dell'amore. Restano: le stesse pagine nell'HOV APP; prova con il tuo account.
 12. ✅ Pacchetto 3D (22/12): fatte tutte le 50 idee tranne le tre in pausa (11, 21, 28). Da rifinire: nomi delle città in italiano e polacco
    (Atlante, Venere stella, planetario: oggi in inglese); i pezzi 3D nuovi anche nella HOV APP.
-13. Pacchetto pannello: «Oggi», registro con «annulla», salute del sito.
+13. ✅ Pacchetto pannello (22/12): pagina «Oggi» con da fare, registro delle modifiche con «annulla», salute del sito. Da provare con il tuo account.
 14. Pagine dell'admin a 390 px con dati veri · carta SOS e piano di 30 giorni nell'app · un report al mese nel Premium.
 - Fatte il 22/12 mattina: pagine dell'account (22–25), da provare con il tuo account.
 
