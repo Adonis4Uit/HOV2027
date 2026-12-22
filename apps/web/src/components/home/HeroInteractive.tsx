@@ -3,6 +3,7 @@ import type { Sign } from "@hov/astro/zodiac";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { useCalmVideo } from "@/components/ui/useCalmVideo";
 import type { StaticImageData } from "next/image";
 import { CityField, type CityOption } from "@/components/calculator/CityField";
 import { rememberBirth, useBirth } from "@/components/auth/useBirth";
@@ -269,15 +270,11 @@ export function HeroInteractive({
  */
 function HeroVideo({ src, focus }: { src: string; focus?: string }) {
   const [ready, setReady] = useState(false);
-  const [allowed, setAllowed] = useState(false);
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    setAllowed(!reduce && !saveData);
-  }, []);
-  if (!allowed) return null;
+  const { on, ref } = useCalmVideo();
+  if (!on) return null;
   return (
     <video
+      ref={ref}
       src={src}
       autoPlay
       muted

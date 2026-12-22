@@ -1,16 +1,17 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { isReadyCard, withDeck, type Deck } from "@/lib/decks";
-import { meaningIn, NUMBERS } from "@/lib/numbers";
-import type { OracleData } from "@/lib/oracle";
-import { ARCANA, arcanumIn } from "@/lib/tarot";
+import { applyNumberPatches, meaningIn, NUMBERS } from "@/lib/numbers";
+import type { OracleData, OraclePatches } from "@/lib/oracle";
+import { applyArcanaPatches, ARCANA, arcanumIn } from "@/lib/tarot";
 
 type Ctx = OracleData & { deck: Deck | undefined; setDeck: (slug: string) => void };
 const C = createContext<Ctx>({ arcana: ARCANA, numbers: NUMBERS, decks: [], deck: undefined, setDeck: () => {} });
 const KEY = "hov-deck";
 
 /** Hands the edited deck, number meanings and the visitor's chosen tarot deck to the Oracle pages. */
-export function OracleProvider({ value, children }: { value: OracleData; children: React.ReactNode }) {
+export function OracleProvider({ patches, decks, children }: { patches: OraclePatches; decks: Deck[]; children: React.ReactNode }) {
+  const value = useMemo<OracleData>(() => ({ arcana: applyArcanaPatches(patches.tarot), numbers: applyNumberPatches(patches.nums), decks }), [patches, decks]);
   const [slug, setSlug] = useState<string | null>(null);
   useEffect(() => {
     try {

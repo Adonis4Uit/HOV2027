@@ -121,8 +121,8 @@ export function CookieBanner({ cfg, locale }: { cfg: LegalSettings; locale: stri
             <p id="hov-ck-t" className="mt-1.5 font-display text-2xl leading-tight">{T("title")}</p>
             <p id="hov-ck-b" className="mt-2 text-[13px] leading-relaxed text-[#EDE6DA]/75">{T("body")}</p>
             <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
-              <Link href="/cookies" className="text-[#C9A46A] underline-offset-4 hover:underline">{T("policy")}</Link>
-              <Link href="/privacy" className="text-[#C9A46A] underline-offset-4 hover:underline">{T("privacy")}</Link>
+              <Link href="/cookies" prefetch={false} className="text-[#C9A46A] underline-offset-4 hover:underline">{T("policy")}</Link>
+              <Link href="/privacy" prefetch={false} className="text-[#C9A46A] underline-offset-4 hover:underline">{T("privacy")}</Link>
             </p>
             {gpcNote && <p className="mt-2 rounded-xl bg-white/5 px-3 py-2 text-[12px] text-[#EDE6DA]/80">{T("gpc")}</p>}
           </div>

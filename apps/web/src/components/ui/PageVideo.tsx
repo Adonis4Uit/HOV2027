@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useCalmVideo } from "./useCalmVideo";
 
 /**
  * A soft video loop laid over a page header photo (chosen per page in Admin). It fades in once it can
@@ -7,15 +8,11 @@ import { useEffect, useState } from "react";
  */
 export function PageVideo({ src, focus, opacity = 0.6, className }: { src: string; focus?: string; opacity?: number; className?: string }) {
   const [ready, setReady] = useState(false);
-  const [allowed, setAllowed] = useState(false);
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    setAllowed(!reduce && !saveData);
-  }, []);
-  if (!allowed) return null;
+  const { on, ref } = useCalmVideo();
+  if (!on) return null;
   return (
     <video
+      ref={ref}
       src={src}
       autoPlay
       muted

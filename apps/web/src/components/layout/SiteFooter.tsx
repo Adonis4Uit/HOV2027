@@ -89,7 +89,7 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
               <ul className="space-y-3 text-sm">
                 {c.links.map(([href, label]) => (
                   <li key={href + label}>
-                    <Link href={href} {...(/^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group inline-flex items-center gap-2 transition-colors hover:text-gold">
+                    <Link href={href} prefetch={false} {...(/^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group inline-flex items-center gap-2 transition-colors hover:text-gold">
                       <span className="h-px w-0 bg-gold transition-all duration-500 group-hover:w-3" />
                       {label}
                     </Link>
@@ -120,11 +120,11 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
                 </a>
               ))}
             </div>
-            {sections.social !== false && <Link href="/social" className="text-[10px] tracking-[0.28em] text-muted uppercase hover:text-gold">@houseofvenus.pl · Social →</Link>}
+            {sections.social !== false && <Link href="/social" prefetch={false} className="text-[10px] tracking-[0.28em] text-muted uppercase hover:text-gold">@houseofvenus.pl · Social →</Link>}
             {contact.email && <a href={`mailto:${contact.email}`} className="text-sm transition-colors hover:text-gold">{contact.email}</a>}
             {contact.phone && <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="font-mono text-xs text-muted hover:text-ink">{contact.phone}</a>}
             <p className="font-mono text-[10px] tracking-[0.24em] text-muted uppercase">{contact.address || t("signature")}</p>
-            {news && <Link href="/whats-new" className="text-sm transition-colors hover:text-gold">{tcn("title")} →</Link>}
+            {news && <Link href="/whats-new" prefetch={false} className="text-sm transition-colors hover:text-gold">{tcn("title")} →</Link>}
             {sections.comfort !== false && (
               <ComfortButton
                 className="mt-2"
@@ -132,7 +132,7 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
               />
             )}
             {sections.astrology !== false && (
-              <Link href="/astrology#moon" className="mt-2 inline-flex items-center gap-2 rounded-full border border-hairline px-3 py-1.5 text-[10px] tracking-[0.16em] text-muted uppercase transition-colors hover:border-gold hover:text-ink">
+              <Link href="/astrology#moon" prefetch={false} className="mt-2 inline-flex items-center gap-2 rounded-full border border-hairline px-3 py-1.5 text-[10px] tracking-[0.16em] text-muted uppercase transition-colors hover:border-gold hover:text-ink">
                 <MoonGlyph angle={sky.moon.angle} className="h-4 w-4" /> {tp[sky.moon.step]} · ♀ {tsg(venusSign)}
               </Link>
             )}
@@ -141,9 +141,9 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
       </div>
       {legal?.footerLinks !== false && (
         <nav aria-label={tl("legalCol")} className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-hairline hov-x py-5 text-[11px] tracking-[0.12em] text-muted uppercase lg:justify-start">
-          <Link href="/documents" className="text-ink hover:text-gold">{tl("docs")}</Link>
+          <Link href="/documents" prefetch={false} className="text-ink hover:text-gold">{tl("docs")}</Link>
           {LEGAL_SLUGS.filter((k) => k !== "withdrawal" || legal?.withdrawal.footer !== false).map((k) => (
-            <Link key={k} href={`/${k}`} className="hover:text-gold">{legalTemplate(k).title[asLang(locale)]}</Link>
+            <Link key={k} href={`/${k}`} prefetch={false} className="hover:text-gold">{legalTemplate(k).title[asLang(locale)]}</Link>
           ))}
           {legal?.cookies.on !== false && <CookieSettingsButton label={tl("cookieSettings")} className="inline-flex items-center gap-1.5 uppercase tracking-[0.12em] text-gold hover:text-ink" />}
         </nav>

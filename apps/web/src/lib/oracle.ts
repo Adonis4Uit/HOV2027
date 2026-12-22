@@ -4,10 +4,12 @@ import { applyNumberPatches, type NumberMeaning, type NumberPatch } from "./numb
 import { createPublicClient } from "./supabase/public";
 import { applyArcanaPatches, type Arcanum, type ArcanumPatch } from "./tarot";
 
+/** Only what the dashboard changed: the browser already has the built-in texts, so pages do not carry them a second time. */
+export type OraclePatches = { tarot: Record<number, ArcanumPatch>; nums: Record<number, NumberPatch> };
 export type OracleData = { arcana: Arcanum[]; numbers: Record<number, NumberMeaning>; decks: Deck[] };
 
 /** The tarot deck and number meanings with every edit made in the dashboard applied. */
-export async function getOracle(): Promise<OracleData> {
+export async function getOracle(): Promise<OracleData & { patches: OraclePatches }> {
   const tarot: Record<number, ArcanumPatch> = {};
   const nums: Record<number, NumberPatch> = {};
   try {
@@ -20,7 +22,7 @@ export async function getOracle(): Promise<OracleData> {
   } catch {
     /* built-in deck */
   }
-  return { arcana: applyArcanaPatches(tarot), numbers: applyNumberPatches(nums), decks: pickable(await getDecks(), (await getSettings()).decksLimit) };
+  return { arcana: applyArcanaPatches(tarot), numbers: applyNumberPatches(nums), decks: pickable(await getDecks(), (await getSettings()).decksLimit), patches: { tarot, nums } };
 }
 
 /** Lookup helpers over the edited deck, for server pages. */
