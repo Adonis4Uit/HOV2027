@@ -52,8 +52,8 @@ export function PerfumeBottle({ sign, notes, label, className }: { sign: Sign; n
       liquid.position.y = BOTTOM + 0.12; g.add(liquid);
       const glassGeo = box(W * 2, 1.92, 0.9, 0.2);
       const glass = (side: 0 | 1, o: number) => { const m = new THREE.Mesh(glassGeo, new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: o, roughness: 0.03, metalness: 0, envMap: env, envMapIntensity: 1.5, clearcoat: 1, side: side ? THREE.FrontSide : THREE.BackSide, depthWrite: false })); m.position.y = BOTTOM; m.renderOrder = side ? 3 : 1; g.add(m); };
-      glass(0, 0.12); glass(1, 0.17);
-      const gold = new THREE.MeshStandardMaterial({ color: 0xd9b36a, metalness: 1, roughness: 0.2, envMap: env, envMapIntensity: 1.2 });
+      glass(0, 0.16); glass(1, 0.24);
+      const gold = new THREE.MeshStandardMaterial({ color: 0xe3bd74, metalness: 0.85, roughness: 0.3, envMap: env, envMapIntensity: 1.3, emissive: 0x7a5a26, emissiveIntensity: 0.55 });
       const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.27, 0.2, 40), gold); neck.position.y = 1.22; g.add(neck);
       const cap = new THREE.Mesh(box(0.62, 0.5, 0.52, 0.12), gold); cap.position.y = 1.38; g.add(cap);
       const line = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.025, 12, 60), gold); line.rotation.x = Math.PI / 2; line.position.y = 1.14; g.add(line);
@@ -77,8 +77,8 @@ export function PerfumeBottle({ sign, notes, label, className }: { sign: Sign; n
   if (!ok) return null;
   return (
     <figure className={cn("flex flex-col items-center", className)}>
-      <div ref={host} role="img" aria-label={`${label}: ${notes.join(", ")}`} onDoubleClick={() => again.current?.()} className="aspect-[4/5] w-full max-w-[280px]" />
-      <figcaption className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-[14px]">
+      <div ref={host} role="img" aria-label={`${label}: ${notes.join(", ")}`} onDoubleClick={() => again.current?.()} className="aspect-[4/5] w-full max-w-[280px] overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_45%,#4A3547,#150F19)]" />
+      <figcaption className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[14px]">
         {notes.slice(0, 3).map((n, i) => <span key={n} className="flex items-center gap-1.5"><i className="h-3 w-3 rounded-full border border-black/10" style={{ background: NOTES[sign][2 - i] }} />{n}</span>)}
       </figcaption>
     </figure>

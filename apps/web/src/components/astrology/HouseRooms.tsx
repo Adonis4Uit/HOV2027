@@ -47,7 +47,7 @@ export function HouseRooms({ rooms, labels: t, q = "", start = 1, className }: {
         const c = document.createElement("canvas"); c.width = 256; c.height = 212; const x = c.getContext("2d")!;
         x.fillStyle = r.colour; x.fillRect(0, 0, 256, 212);
         const gr = x.createRadialGradient(128, 60, 8, 128, 90, 170); gr.addColorStop(0, "rgba(255,236,190,.85)"); gr.addColorStop(0.5, "rgba(255,220,150,.18)"); gr.addColorStop(1, "rgba(0,0,0,.45)"); x.fillStyle = gr; x.fillRect(0, 0, 256, 212);
-        x.fillStyle = "rgba(20,12,18,.8)"; x.font = "600 46px Georgia, serif"; x.textAlign = "left"; x.fillText(String(r.n), 16, 50);
+        x.fillStyle = "rgba(20,12,18,.8)"; x.font = "600 50px Georgia, serif"; x.textAlign = "left"; x.fillText(String(r.n), 58, 92);
         const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx;
       };
       const walls = rooms.map((r, i) => {
@@ -66,11 +66,11 @@ export function HouseRooms({ rooms, labels: t, q = "", start = 1, className }: {
           const [x, y] = spot(i), list = r[s];
           list.forEach((p, j) => {
             const b = new THREE.Group();
-            b.add(new THREE.Mesh(new THREE.SphereGeometry(0.17, 28, 20), new THREE.MeshStandardMaterial({ color: p.colour, emissive: p.colour, emissiveIntensity: 0.45, roughness: 0.5 })));
+            b.add(new THREE.Mesh(new THREE.SphereGeometry(0.16, 28, 20), new THREE.MeshStandardMaterial({ color: p.colour, emissive: p.colour, emissiveIntensity: 0.45, roughness: 0.5 })));
             const c = document.createElement("canvas"); c.width = c.height = 96; const k = c.getContext("2d")!; k.font = "72px serif"; k.textAlign = "center"; k.textBaseline = "middle"; k.lineWidth = 8; k.strokeStyle = "rgba(20,10,16,.75)"; k.strokeText(p.glyph + "\uFE0E", 48, 52); k.fillStyle = "#fff"; k.fillText(p.glyph + "\uFE0E", 48, 52);
             const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })); sp.scale.setScalar(0.26); sp.renderOrder = 5; b.add(sp);
             const per = Math.min(4, list.length), col = j % 4, row = Math.floor(j / 4);
-            b.position.set(x + (col - (per - 1) / 2) * 0.3, y - 0.2 + row * 0.34, 0.12 + (j % 2) * 0.16); b.userData.y = b.position.y; b.userData.p = j * 1.3 + i;
+            b.position.set(x + (col - (per - 1) / 2) * 0.35, y - 0.2 + row * 0.34, 0.12 + (j % 2) * 0.16); b.userData.y = b.position.y; b.userData.p = j * 1.3 + i;
             guests.add(b);
           });
         });
