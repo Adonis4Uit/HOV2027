@@ -3643,7 +3643,8 @@
         "angel": "Numeri angelici",
         "minor": "Arcani minori",
         "themes": "Stese a tema",
-        "around": "Casa e telefono"
+        "around": "Casa e telefono",
+        "peaks": "Le quattro vette"
       }
     },
     "scanner": {
@@ -10184,7 +10185,8 @@
     "energies": "22 energie",
     "lines": "Le linee",
     "themes": "Stese a tema",
-    "around": "Casa e telefono"
+    "around": "Casa e telefono",
+    "peaks": "Le vette"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -10665,6 +10667,60 @@
       "7": "Buona per un viaggio da soli, quando serve pensare.",
       "8": "Da lavoro per carattere: arriva in orario.",
       "9": "Dà sempre un passaggio a qualcuno."
+    }
+  },
+  "LifePeaks": {
+    "kicker": "La mappa della vita",
+    "title": "Le quattro vette",
+    "lead": "La numerologia divide la vita in quattro grandi fasi. Ognuna ha la sua vetta, la sua prova e il suo modo di vestire. Tocca una montagna per salirci.",
+    "date": "Data di nascita",
+    "sample": "Un esempio: scrivi la tua data per vedere le tue montagne.",
+    "alt": "Una mappa di quattro montagne con i numeri {n}",
+    "range": "{a}–{b} anni",
+    "after": "dai {a} anni",
+    "ord": {
+      "1": "Prima vetta",
+      "2": "Seconda vetta",
+      "3": "Terza vetta",
+      "4": "Quarta vetta"
+    },
+    "master": "Numero maestro: {n} parla più forte del {m} da cui nasce. Chiede di più e dà di più.",
+    "here": "Sei qui, a {n} anni",
+    "test": "La prova di questa fase · {n}",
+    "wear": "Come vestirsi",
+    "note": "Per gioco e ispirazione. La data resta nel browser.",
+    "peak": {
+      "1": "Cammini davanti e apri la strada. Sono anni di prime volte: la tua voce, le tue scelte, la tua firma.",
+      "2": "Una vetta che si sale in due. Contano i legami, la pazienza e quello che si dice a bassa voce.",
+      "3": "Anni leggeri e pieni di gente. Scrivi, parli, crei, e quello che fai per gioia comincia a vedersi.",
+      "4": "Metti le fondamenta: una casa, un mestiere, abitudini che reggono. Si sale piano, ma niente frana.",
+      "5": "Il vento cambia e tu con lui. Viaggi, traslochi, incontri: si impara partendo.",
+      "6": "La vetta di Venere. Amore, famiglia, bellezza: ti prendi cura degli altri e la casa diventa la tua opera migliore.",
+      "7": "Un sentiero più silenzioso. Studi, cerchi, scegli una solitudine che non è vuota. Qui nasce la tua saggezza.",
+      "8": "La vista dall'alto. Lavoro, denaro, responsabilità: raccogli quello che hai costruito e impari a guidarlo.",
+      "9": "La vetta da cui si condivide. Qualcosa si chiude, il cuore si apre e quello che sai passa agli altri."
+    },
+    "trial": {
+      "0": "Zero: nessun ostacolo è scritto prima. La libertà di scegliere è già una prova.",
+      "1": "Fidarti di te quando tutti consigliano altro.",
+      "2": "Non prendere tutto sul personale: la sensibilità è un talento, non una ferita.",
+      "3": "Finire quello che cominci e dire quello che pensi davvero.",
+      "4": "Trovare un ordine che aiuta, non uno che chiude.",
+      "5": "Cambiare perché vuoi andare avanti, non perché ti annoi.",
+      "6": "Amare senza correggere gli altri, né te.",
+      "7": "Aprire la porta, anche quando è più comodo restare per conto tuo.",
+      "8": "Non misurare quanto vali da quanto possiedi."
+    },
+    "look": {
+      "1": "Un solo pezzo forte e basta: un cappotto rosso, spalle decise.",
+      "2": "Tessuti morbidi, toni perla, un gioiello regalato da chi ami.",
+      "3": "Colore, fantasie, qualcosa che diverta prima di tutto te.",
+      "4": "Buona lana, tagli puliti, scarpe che durano anni.",
+      "5": "Strati che stanno in una valigia e un foulard per ogni occasione.",
+      "6": "Seta, rosa e verde, l'abito con cui viene voglia di ricevere ospiti.",
+      "7": "Blu profondo, linee pulite, un solo oggetto antico con una storia.",
+      "8": "Sartoria, colori scuri, un orologio o una cintura che parla per te.",
+      "9": "Capi di epoche diverse portati insieme, e uno da regalare."
     }
   }
 }

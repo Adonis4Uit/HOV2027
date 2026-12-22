@@ -45,7 +45,7 @@ function Spot({ x, i }: { x: ShownItem; i: number }) {
   return (
     <Link href={x.href} className="group relative block h-56 w-[72%] max-w-[17rem] shrink-0 snap-start overflow-hidden rounded-[1.6rem] border border-white/10 bg-[color:var(--app-panel)] sm:w-60" style={{ animation: `hov-app-in .6s ${i * 70}ms backwards` }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {x.pic && <img {...lightImg(x.pic, 390)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]" />}
+      {x.pic && <img {...lightImg(x.pic, 256)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]" />}
       <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(var(--app-deep)/.05)_0%,rgb(var(--app-deep)/.5)_48%,rgb(var(--app-deep)/.95)_100%)]" />
       <span className="relative flex h-full flex-col justify-between p-4">
         <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-black/35 text-[color:var(--app-glow)] ring-1 ring-[color:var(--app-gold)]/40 backdrop-blur">
@@ -96,7 +96,7 @@ export function AppExploreBlock() {
           return (
             <Link key={c.key} href={`/hovapp/more#cat-${c.key}`} className="group relative flex min-h-[5.6rem] items-end overflow-hidden rounded-2xl border border-white/10 bg-[color:var(--app-panel)] p-3 transition-colors hover:border-[color:var(--app-gold)]/55" style={{ animation: `hov-app-in .6s ${i * 60}ms backwards` }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {pic && <img {...lightImg(pic, 390)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-45 transition-transform duration-[1200ms] group-hover:scale-105" />}
+              {pic && <img {...lightImg(pic, 256)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-45 transition-transform duration-[1200ms] group-hover:scale-105" />}
               <span aria-hidden className="absolute inset-0 bg-[linear-gradient(120deg,rgb(var(--app-deep)/.92),rgb(var(--app-deep)/.35))]" />
               <span className="relative flex w-full items-center gap-2.5">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[color:var(--app-gold)]/15 text-[color:var(--app-glow)] ring-1 ring-[color:var(--app-gold)]/30 ring-inset">
@@ -171,7 +171,7 @@ export function AppHubView() {
               <section key={c.key} id={`cat-${c.key}`} className="scroll-mt-32 space-y-3">
                 <div className="relative flex items-center gap-3 overflow-hidden rounded-2xl border border-white/10 p-3.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {pic && <img {...lightImg(pic, 390)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-35" />}
+                  {pic && <img {...lightImg(pic, 256)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-35" />}
                   <span aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgb(var(--app-deep)/.95),rgb(var(--app-deep)/.45))]" />
                   <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[color:var(--app-gold)]/15 text-[color:var(--app-glow)] ring-1 ring-[color:var(--app-gold)]/30 ring-inset">
                     <Icon name={c.icon} className="h-[18px] w-[18px]" />

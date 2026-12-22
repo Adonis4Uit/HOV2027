@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "life-peaks", date: "2026-12-22", area: "oracle", page: "/numerology#peaks", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "lifePeaks" },
+    title: l("Cztery szczyty życia w 3D", "The four peaks of life in 3D", "Le quattro vette della vita in 3D"),
+    what: l("Góry z daty urodzenia: etapy życia, próba każdego z nich, jak się ubrać i światełko tam, gdzie jesteś teraz.", "Mountains from the birth date: the stages of life, the test of each, what to wear and a lamp where you are now.", "Montagne dalla data di nascita: le fasi della vita, la prova di ognuna, come vestirsi e una luce dove sei adesso."),
+    where: l("Numerologia oraz aplikacja › Wyrocznia.", "Numerology, and app › Oracle.", "Numerologia, e app › Oracolo.") },
   { id: "lighter-pages", date: "2026-12-22", area: "site", page: "/",
     title: l("Strona i aplikacja otwierają się szybciej", "The site and the app open faster", "Il sito e l'app si aprono più in fretta"),
     what: l("Strony ważą od trzech do dziewięciu razy mniej: teksty i logo pobierają się raz. Filmy ruszają dopiero, gdy strona jest gotowa, i zatrzymują się poza ekranem.", "Pages weigh three to nine times less: texts and logo are downloaded once. Videos start only when the page is ready and stop when off screen.", "Le pagine pesano da tre a nove volte meno: testi e logo si scaricano una volta sola. I video partono solo quando la pagina è pronta e si fermano fuori dallo schermo."),

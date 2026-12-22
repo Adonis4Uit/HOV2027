@@ -3643,7 +3643,8 @@
         "angel": "Liczby anielskie",
         "minor": "Arkana mniejsze",
         "themes": "Rozkłady na temat",
-        "around": "Dom i telefon"
+        "around": "Dom i telefon",
+        "peaks": "Szczyty życia"
       }
     },
     "scanner": {
@@ -10184,7 +10185,8 @@
     "energies": "22 energie",
     "lines": "Linie",
     "themes": "Rozkłady na temat",
-    "around": "Dom i telefon"
+    "around": "Dom i telefon",
+    "peaks": "Szczyty życia"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -10665,6 +10667,60 @@
       "7": "Dobre na samotną trasę, kiedy trzeba pomyśleć.",
       "8": "Służbowe z charakteru: dowozi na czas.",
       "9": "Zawsze kogoś podwozi."
+    }
+  },
+  "LifePeaks": {
+    "kicker": "Mapa życia",
+    "title": "Cztery szczyty",
+    "lead": "Numerologia dzieli życie na cztery wielkie etapy. Każdy ma swój szczyt, swoją próbę i swój sposób ubierania się. Dotknij góry, żeby na nią wejść.",
+    "date": "Data urodzenia",
+    "sample": "Przykład: wpisz swoją datę, żeby zobaczyć swoje góry.",
+    "alt": "Mapa czterech gór z liczbami {n}",
+    "range": "wiek {a}–{b}",
+    "after": "od {a} lat",
+    "ord": {
+      "1": "Pierwszy szczyt",
+      "2": "Drugi szczyt",
+      "3": "Trzeci szczyt",
+      "4": "Czwarty szczyt"
+    },
+    "master": "Liczba mistrzowska: {n} mówi głośniej niż {m}, z którego się rodzi. Prosi o więcej i więcej daje.",
+    "here": "Jesteś tutaj · wiek: {n}",
+    "test": "Próba tego etapu · {n}",
+    "wear": "Jak się ubrać",
+    "note": "Dla zabawy i inspiracji. Data zostaje w przeglądarce.",
+    "peak": {
+      "1": "Idziesz sama i przecierasz drogę. To lata pierwszych razy: własny głos, własne decyzje, własny podpis.",
+      "2": "Szczyt, na który wchodzi się we dwoje. Liczą się więzi, cierpliwość i to, co mówi się półgłosem.",
+      "3": "Lata lekkie i pełne ludzi. Piszesz, mówisz, tworzysz, i to, co robisz dla radości, zaczyna być widoczne.",
+      "4": "Kładziesz fundamenty: dom, zawód, zwyczaje, które trzymają. Idzie się powoli, ale nic się nie osuwa.",
+      "5": "Wiatr się zmienia i ty razem z nim. Podróże, przeprowadzki, spotkania: uczysz się, ruszając z miejsca.",
+      "6": "Szczyt Wenus. Miłość, rodzina, piękno: dbasz o innych, a dom staje się twoim najlepszym dziełem.",
+      "7": "Cichsza ścieżka. Uczysz się, szukasz, wybierasz samotność, która nie jest pustką. Tu rodzi się twoja mądrość.",
+      "8": "Widok z góry. Praca, pieniądze, odpowiedzialność: zbierasz to, co zbudowałaś, i uczysz się tym kierować.",
+      "9": "Szczyt, z którego się dzieli. Coś się domyka, serce się otwiera, a to, co wiesz, przechodzi na innych."
+    },
+    "trial": {
+      "0": "Zero: żadna przeszkoda nie jest wyznaczona z góry. Wolność wyboru to już dość wymagająca próba.",
+      "1": "Zaufać sobie, gdy wszyscy radzą co innego.",
+      "2": "Nie brać wszystkiego do siebie: wrażliwość to talent, nie rana.",
+      "3": "Skończyć to, co zaczęte, i mówić to, co naprawdę myślisz.",
+      "4": "Znaleźć porządek, który pomaga, a nie taki, który zamyka.",
+      "5": "Zmieniać, bo chcesz iść dalej, a nie dlatego, że coś nudzi.",
+      "6": "Kochać bez poprawiania innych i siebie.",
+      "7": "Otworzyć drzwi, także wtedy, gdy wygodniej jest zostać samej.",
+      "8": "Nie mierzyć swojej wartości tym, ile masz."
+    },
+    "look": {
+      "1": "Jeden mocny element i nic więcej: czerwony płaszcz, wyraźne ramiona.",
+      "2": "Miękkie tkaniny, perłowe tony, biżuteria podarowana przez kogoś bliskiego.",
+      "3": "Kolor, wzory, coś, co rozbawi ciebie jako pierwszą.",
+      "4": "Dobra wełna, proste kroje, buty, które wytrzymają lata.",
+      "5": "Warstwy, które mieszczą się w jednej walizce, i chusta na każdą okazję.",
+      "6": "Jedwab, róż i zieleń, sukienka, w której chce się przyjmować gości.",
+      "7": "Ciemny błękit, czyste linie, jeden stary przedmiot z historią.",
+      "8": "Krawiectwo, ciemne kolory, zegarek albo pasek, który mówi za ciebie.",
+      "9": "Rzeczy z różnych epok noszone razem, i jedna, którą oddasz dalej."
     }
   }
 }

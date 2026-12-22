@@ -3643,7 +3643,8 @@
         "angel": "Angel numbers",
         "minor": "Minor arcana",
         "themes": "Spreads by theme",
-        "around": "Home and phone"
+        "around": "Home and phone",
+        "peaks": "Life peaks"
       }
     },
     "scanner": {
@@ -10184,7 +10185,8 @@
     "energies": "22 energies",
     "lines": "The lines",
     "themes": "Spreads by theme",
-    "around": "Home and phone"
+    "around": "Home and phone",
+    "peaks": "Life peaks"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -10665,6 +10667,60 @@
       "7": "Good for a drive alone, when you need to think.",
       "8": "Businesslike by nature: it gets there on time.",
       "9": "It is always giving someone a lift."
+    }
+  },
+  "LifePeaks": {
+    "kicker": "A map of your life",
+    "title": "The four peaks",
+    "lead": "Numerology divides a life into four great stages. Each has its peak, its test and its way of dressing. Tap a mountain to climb it.",
+    "date": "Birth date",
+    "sample": "An example: type your date to see your own mountains.",
+    "alt": "A map of four mountains with the numbers {n}",
+    "range": "age {a}–{b}",
+    "after": "from age {a}",
+    "ord": {
+      "1": "First peak",
+      "2": "Second peak",
+      "3": "Third peak",
+      "4": "Fourth peak"
+    },
+    "master": "A master number: {n} speaks louder than the {m} it comes from. It asks for more and gives more.",
+    "here": "You are here, at {n}",
+    "test": "The test of this stage · {n}",
+    "wear": "What to wear",
+    "note": "For play and inspiration. The date stays in the browser.",
+    "peak": {
+      "1": "You walk ahead and open the way. Years of first times: your own voice, your own choices, your own signature.",
+      "2": "A peak climbed in two. What counts are bonds, patience and what is said softly.",
+      "3": "Light years, full of people. You write, talk, create, and what you do for joy begins to show.",
+      "4": "You lay foundations: a home, a trade, habits that hold. You climb slowly, but nothing slips.",
+      "5": "The wind changes and you with it. Travels, moves, meetings: you learn by setting off.",
+      "6": "The peak of Venus. Love, family, beauty: you care for others and home becomes your finest work.",
+      "7": "A quieter path. You study, search, choose a solitude that is not empty. Here your wisdom is born.",
+      "8": "The view from the top. Work, money, responsibility: you gather what you built and learn to lead it.",
+      "9": "The peak where you share. Something closes, the heart opens, and what you know passes on to others."
+    },
+    "trial": {
+      "0": "Zero: no obstacle is set in advance. Freedom of choice is test enough.",
+      "1": "To trust yourself when everyone advises something else.",
+      "2": "Not taking everything personally: sensitivity is a talent, not a wound.",
+      "3": "To finish what you start and say what you really think.",
+      "4": "To find an order that helps, not one that locks you in.",
+      "5": "To change because you want to go on, not because you are bored.",
+      "6": "To love without correcting others, or yourself.",
+      "7": "To open the door, even when staying alone is easier.",
+      "8": "Not to measure your worth by what you own."
+    },
+    "look": {
+      "1": "One strong piece and nothing more: a red coat, clear shoulders.",
+      "2": "Soft fabrics, pearl tones, a jewel given by someone dear.",
+      "3": "Colour, prints, something that amuses you first.",
+      "4": "Good wool, clean cuts, shoes that last for years.",
+      "5": "Layers that fit in one suitcase, and a scarf for every occasion.",
+      "6": "Silk, rose and green, the dress you love to have guests in.",
+      "7": "Deep blue, clean lines, one old thing with a story.",
+      "8": "Tailoring, dark colours, a watch or a belt that speaks for you.",
+      "9": "Things from different eras worn together, and one to pass on."
     }
   }
 }

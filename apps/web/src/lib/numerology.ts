@@ -157,3 +157,27 @@ export function numberBond(a: number, b: number): "same" | "friends" | "challeng
   if (Math.abs(x - y) === 1 || x + y === 10) return "challenge";
   return "neutral";
 }
+
+export type Peak = { n: number; test: number; from: number; to: number | null };
+/**
+ * The four peaks (pinnacles) of a life and the test of each one, with the ages. The first ends at 36 minus the life path,
+ * the two after it last nine years each, the last goes on. Peaks keep the master numbers, tests never do (0 = no test).
+ */
+export function lifePeaks(date: string): Peak[] {
+  const [y, m, d] = date.split("-").map(Number) as [number, number, number];
+  const M = reduce(m, false), D = reduce(d, false), Y = reduce(y, false);
+  const a = reduce(M + D), b = reduce(D + Y), end = 36 - reduce(numerology(date).lifePath, false);
+  const c1 = Math.abs(M - D), c2 = Math.abs(D - Y);
+  return [
+    { n: a, test: c1, from: 0, to: end },
+    { n: b, test: c2, from: end + 1, to: end + 9 },
+    { n: reduce(a + b), test: Math.abs(c1 - c2), from: end + 10, to: end + 18 },
+    { n: reduce(M + Y), test: Math.abs(M - Y), from: end + 19, to: null },
+  ];
+}
+
+/** Whole years between a birth date and a day. */
+export function ageOn(date: string, now: Date): number {
+  const [y, m, d] = date.split("-").map(Number) as [number, number, number];
+  return now.getFullYear() - y - (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d) ? 1 : 0);
+}

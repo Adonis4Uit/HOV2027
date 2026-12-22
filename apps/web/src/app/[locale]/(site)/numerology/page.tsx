@@ -18,6 +18,7 @@ import { dayNumber, NUMBER_PLANET } from "@/lib/numerology";
 import { getOracleHelpers } from "@/lib/oracle";
 import { pickLang } from "@/lib/tarot";
 import { AroundNumbers } from "@/components/numerology/AroundNumbers";
+import { LifePeaks } from "@/components/numerology/LifePeaks";
 import { NameNumber } from "@/components/numerology/NameNumber";
 import { getSettings } from "@/lib/settings";
 import { Cycles, NumberCompat } from "@/components/numerology/Cycles";
@@ -44,7 +45,7 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
   const today = dayNumber();
   const tn = await getTranslations("PageNav");
   const f = (await getSettings()).features;
-  const chapters = ([["numbers", true], ["angel", await sectionOn("angelHours")], ["name", f.nameNumber !== false], ["around", f.aroundNumbers !== false], ["couple", true], ["square", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
+  const chapters = ([["numbers", true], ["angel", await sectionOn("angelHours")], ["name", f.nameNumber !== false], ["around", f.aroundNumbers !== false], ["peaks", f.lifePeaks !== false], ["couple", true], ["square", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   const todayMeaning = meaning(today);
   return (
     <>
@@ -81,6 +82,8 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
       {(await getSettings()).features.nameNumber !== false && <section id="name" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-24 md:pt-32"><NameNumber /></section>}
 
       {f.aroundNumbers !== false && <section id="around" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-24 md:pt-32"><AroundNumbers /></section>}
+
+      {f.lifePeaks !== false && <section id="peaks" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-24 md:pt-32"><LifePeaks /></section>}
 
       {/* The letters */}
       <section className="mx-auto max-w-[1440px] hov-x pt-24 md:pt-32">
