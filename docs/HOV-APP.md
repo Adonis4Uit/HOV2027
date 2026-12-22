@@ -70,3 +70,12 @@ always see the live site**; the copy opens only when the network is missing or d
 * Account data: `supabaseBrowser()` uses `appFetch` (`lib/offline/net.ts`): on app pages the last answers are kept in `hov-mine`; writes to
   the tables in `WAITS` wait in localStorage `hov.outbox`. A new database function that only reads goes in `READS`.
 * Client navigation offline: Next's data request fails and the browser opens the page, which the service worker answers from the copy.
+
+## SOS card and thirty days of Venus (22/12)
+* **SOS card** (`/hovapp/sos`): «I don't know what to wear». One picks what is going on (nothing looks right, five minutes, an important meeting, mad weather, a heavy day), turns the card and gets three moves. Also from Today › What to wear. Works without internet.
+* **Thirty days of Venus** (`/hovapp/plan`): one small style gesture a day. The next day opens tomorrow, or at once if one wants. Progress is kept in the account; guests keep it on their phone, and it joins the account when they sign in.
+* Switches: Admin › Extra › Switches («SOS card», «Thirty days of Venus»). Level (free, Premium, Venus Point): Admin › HOV APP › Areas & levels.
+
+## One report a month in Premium (22/12)
+* Admin › HOV APP › Prices and payments › «Reports included every month in Premium» (0 = none, 1 at the start).
+* A Premium member finds «Included in Premium» already chosen in the order of a report, on the site and in the app. The count starts again on the first of the month (Warsaw time). A cancelled or refunded order gives the report back.

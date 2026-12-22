@@ -66,3 +66,12 @@ il sito vero**; la copia si apre solo quando la rete manca o non risponde entro 
 * **Admin › HOV APP › Senza internet**: chi la riceve da solo (app installata, tutti, nessuno), ogni quante ore controllare, solo Wi-Fi, che
   cosa contiene, «Torna al predefinito». L'interruttore generale è in Funzioni extra › App offline.
 * All'uscita dall'account i dati personali vengono cancellati dal telefono.
+
+## Carta SOS e Trenta giorni di Venere (22/12)
+* **Carta SOS** (`/hovapp/sos`): «Non so cosa mettermi». Si sceglie che cosa succede (niente sta bene, cinque minuti, un incontro importante, tempo capriccioso, giornata pesante), si gira la carta e si leggono tre mosse. C'è anche in Oggi › Cosa indossare. Funziona senza internet.
+* **Trenta giorni di Venere** (`/hovapp/plan`): un piccolo gesto di stile al giorno. Il giorno dopo si apre domani, oppure subito se si vuole. I progressi restano nell'account; senza account restano sul telefono e passano nell'account quando si accede.
+* Interruttori: Admin › Extra › Interruttori («Carta SOS», «Trenta giorni di Venere»). Livello (gratis, Premium, Venus Point): Admin › HOV APP › Aree e livelli.
+
+## Un report al mese nel Premium (22/12)
+* Admin › HOV APP › Prezzi e pagamenti › «Report inclusi ogni mese nel Premium» (0 = nessuno, all'inizio 1).
+* Chi ha il Premium trova «Incluso nel Premium» già scelto nell'ordine di un report, sul sito e nell'app. Il conto riparte il primo del mese (ora di Varsavia). Un ordine annullato o rimborsato restituisce il report.
