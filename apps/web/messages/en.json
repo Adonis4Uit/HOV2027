@@ -3644,7 +3644,8 @@
         "minor": "Minor arcana",
         "themes": "Spreads by theme",
         "around": "Home and phone",
-        "peaks": "Life peaks"
+        "peaks": "Life peaks",
+        "two": "Two cards"
       }
     },
     "scanner": {
@@ -10186,7 +10187,8 @@
     "lines": "The lines",
     "themes": "Spreads by theme",
     "around": "Home and phone",
-    "peaks": "Life peaks"
+    "peaks": "Life peaks",
+    "two": "Two cards"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -10721,6 +10723,73 @@
       "7": "Deep blue, clean lines, one old thing with a story.",
       "8": "Tailoring, dark colours, a watch or a belt that speaks for you.",
       "9": "Things from different eras worn together, and one to pass on."
+    }
+  },
+  "TwoCards": {
+    "kicker": "Two cards",
+    "title": "Two cards together",
+    "lead": "One card says a word, two make a sentence. The first tells the moment, the second answers, and from their meeting a third is born.",
+    "first": "First",
+    "second": "Second",
+    "third": "Born of them",
+    "pick": "Choose the card: {w}",
+    "draw": "Draw two",
+    "swap": "Swap them",
+    "strip": "The 22 arcana to choose from",
+    "reading": "What they say together",
+    "born": "From this meeting {name} is born: it is where these two cards lead you.",
+    "twice": "The same card twice: it speaks louder, because it has something important to say.",
+    "order": "The order matters: swap them and read again.",
+    "look": "The palette of the meeting",
+    "note": "For play and inspiration.",
+    "open": "The card's page",
+    "a": {
+      "1": "Something is just taking shape in your hands.",
+      "2": "There is something you know and have not said yet.",
+      "3": "It is a season of plenty: things grow by themselves.",
+      "4": "You need a frame and clear limits.",
+      "5": "Something returns that someone before you taught you.",
+      "6": "The heart stands at a fork in the road.",
+      "7": "Everything sets off and gathers speed.",
+      "8": "Something must be weighed without illusions.",
+      "9": "You step back for a while to see better.",
+      "10": "The wheel turns and changes the order of things.",
+      "11": "Inside there is a strength that does not shout.",
+      "12": "Everything is still, as if waiting for something.",
+      "13": "Something ends to make room.",
+      "14": "Two different things look for one tone.",
+      "15": "Desire is strong and wants to be seen.",
+      "16": "Something has cracked and shows what lay beneath.",
+      "17": "After a hard time the light returns.",
+      "18": "Not everything is what it seems.",
+      "19": "It is warm and bright, and all is in view.",
+      "20": "Something from the past calls you by name.",
+      "21": "The circle closes and you are at its centre.",
+      "22": "The road is open and light."
+    },
+    "b": {
+      "1": "You already have every tool: begin.",
+      "2": "Listen to the silence before you answer.",
+      "3": "Tend it like a garden, with tenderness.",
+      "4": "Set a rule and keep to it.",
+      "5": "Ask someone who has walked this way.",
+      "6": "Choose what you love, not what is expected.",
+      "7": "Hold the reins and look ahead.",
+      "8": "Be fair, first of all with yourself.",
+      "9": "Give yourself time and fewer voices around.",
+      "10": "Go with it, let go of the bank.",
+      "11": "Gentleness wins where stubbornness loses.",
+      "12": "Look at it upside down.",
+      "13": "Let go of what is no longer yours.",
+      "14": "Mix a little at a time and taste.",
+      "15": "Enjoy it, but keep the key yourself.",
+      "16": "Build again, only with what is true.",
+      "17": "Trust, and allow yourself a wish.",
+      "18": "Wait until it gets clearer.",
+      "19": "Show yourself just as you are.",
+      "20": "Answer, and give it a second life.",
+      "21": "Celebrate before you move on.",
+      "22": "Take the step without knowing it all."
     }
   }
 }

@@ -3644,7 +3644,8 @@
         "minor": "Arkana mniejsze",
         "themes": "Rozkłady na temat",
         "around": "Dom i telefon",
-        "peaks": "Szczyty życia"
+        "peaks": "Szczyty życia",
+        "two": "Dwie karty"
       }
     },
     "scanner": {
@@ -10186,7 +10187,8 @@
     "lines": "Linie",
     "themes": "Rozkłady na temat",
     "around": "Dom i telefon",
-    "peaks": "Szczyty życia"
+    "peaks": "Szczyty życia",
+    "two": "Dwie karty"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -10721,6 +10723,73 @@
       "7": "Ciemny błękit, czyste linie, jeden stary przedmiot z historią.",
       "8": "Krawiectwo, ciemne kolory, zegarek albo pasek, który mówi za ciebie.",
       "9": "Rzeczy z różnych epok noszone razem, i jedna, którą oddasz dalej."
+    }
+  },
+  "TwoCards": {
+    "kicker": "Dwie karty",
+    "title": "Dwie karty razem",
+    "lead": "Jedna karta mówi słowo, dwie układają zdanie. Pierwsza opisuje chwilę, druga odpowiada, a z ich spotkania rodzi się trzecia.",
+    "first": "Pierwsza",
+    "second": "Druga",
+    "third": "Rodzi się",
+    "pick": "Wybierz kartę: {w}",
+    "draw": "Wyciągnij dwie",
+    "swap": "Zamień miejscami",
+    "strip": "22 arkana do wyboru",
+    "reading": "Co mówią razem",
+    "born": "Z tego spotkania rodzi się {name}: to tam prowadzą cię te dwie karty.",
+    "twice": "Ta sama karta dwa razy: mówi głośniej, bo ma ci coś ważnego do powiedzenia.",
+    "order": "Kolejność ma znaczenie: zamień je miejscami i przeczytaj jeszcze raz.",
+    "look": "Paleta spotkania",
+    "note": "Dla zabawy i inspiracji.",
+    "open": "Strona karty",
+    "a": {
+      "1": "Coś dopiero powstaje w twoich rękach.",
+      "2": "Jest coś, co wiesz, ale czego jeszcze nie mówisz.",
+      "3": "To pora obfitości: rzeczy rosną same.",
+      "4": "Potrzebujesz oparcia i jasnych granic.",
+      "5": "Wraca coś, czego nauczył cię ktoś przed tobą.",
+      "6": "Serce stoi na rozdrożu.",
+      "7": "Wszystko rusza i nabiera prędkości.",
+      "8": "Trzeba coś zważyć bez złudzeń.",
+      "9": "Odsuwasz się na chwilę, żeby lepiej widzieć.",
+      "10": "Koło się obraca i zmienia układ.",
+      "11": "W środku jest siła, która nie krzyczy.",
+      "12": "Wszystko stoi, jakby na coś czekało.",
+      "13": "Coś się kończy, żeby zrobić miejsce.",
+      "14": "Dwie różne rzeczy szukają wspólnego tonu.",
+      "15": "Pragnienie jest silne i chce być zauważone.",
+      "16": "Coś pękło i widać, co było pod spodem.",
+      "17": "Po trudnym czasie wraca światło.",
+      "18": "Nie wszystko jest tym, na co wygląda.",
+      "19": "Jest ciepło, jasno i wszystko widać.",
+      "20": "Coś z przeszłości woła cię po imieniu.",
+      "21": "Krąg się zamyka, a ty jesteś w środku.",
+      "22": "Droga jest otwarta i lekka."
+    },
+    "b": {
+      "1": "Masz już wszystkie narzędzia: zacznij.",
+      "2": "Posłuchaj ciszy, zanim odpowiesz.",
+      "3": "Zadbaj o to jak o ogród, z czułością.",
+      "4": "Postaw zasadę i trzymaj się jej.",
+      "5": "Zapytaj kogoś, kto już tędy szedł.",
+      "6": "Wybierz to, co kochasz, a nie to, co wypada.",
+      "7": "Trzymaj wodze i patrz przed siebie.",
+      "8": "Bądź uczciwa, najpierw wobec siebie.",
+      "9": "Daj sobie czas i mniej głosów wokół.",
+      "10": "Płyń z tym, nie trzymaj się brzegu.",
+      "11": "Łagodność wygra tam, gdzie upór przegrywa.",
+      "12": "Spójrz na to do góry nogami.",
+      "13": "Puść to, co już nie jest twoje.",
+      "14": "Mieszaj po trochu i próbuj.",
+      "15": "Ciesz się tym, ale sama trzymaj klucz.",
+      "16": "Zbuduj na nowo, tylko z tego, co prawdziwe.",
+      "17": "Zaufaj i pozwól sobie życzyć.",
+      "18": "Poczekaj, aż zrobi się jaśniej.",
+      "19": "Pokaż się taka, jaka jesteś.",
+      "20": "Odpowiedz i daj temu drugie życie.",
+      "21": "Świętuj, zanim ruszysz dalej.",
+      "22": "Zrób krok, nie wiedząc wszystkiego."
     }
   }
 }

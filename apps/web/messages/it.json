@@ -3644,7 +3644,8 @@
         "minor": "Arcani minori",
         "themes": "Stese a tema",
         "around": "Casa e telefono",
-        "peaks": "Le quattro vette"
+        "peaks": "Le quattro vette",
+        "two": "Due carte"
       }
     },
     "scanner": {
@@ -10186,7 +10187,8 @@
     "lines": "Le linee",
     "themes": "Stese a tema",
     "around": "Casa e telefono",
-    "peaks": "Le vette"
+    "peaks": "Le vette",
+    "two": "Due carte"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -10721,6 +10723,73 @@
       "7": "Blu profondo, linee pulite, un solo oggetto antico con una storia.",
       "8": "Sartoria, colori scuri, un orologio o una cintura che parla per te.",
       "9": "Capi di epoche diverse portati insieme, e uno da regalare."
+    }
+  },
+  "TwoCards": {
+    "kicker": "Due carte",
+    "title": "Due carte insieme",
+    "lead": "Una carta dice una parola, due fanno una frase. La prima racconta il momento, la seconda risponde, e dal loro incontro nasce la terza.",
+    "first": "Prima",
+    "second": "Seconda",
+    "third": "Nasce",
+    "pick": "Scegli la carta: {w}",
+    "draw": "Pescane due",
+    "swap": "Scambiale",
+    "strip": "I 22 arcani da scegliere",
+    "reading": "Che cosa dicono insieme",
+    "born": "Da questo incontro nasce {name}: è lì che ti portano queste due carte.",
+    "twice": "La stessa carta due volte: parla più forte, perché ha qualcosa di importante da dirti.",
+    "order": "L'ordine conta: scambiale e rileggi.",
+    "look": "La palette dell'incontro",
+    "note": "Per gioco e ispirazione.",
+    "open": "La pagina della carta",
+    "a": {
+      "1": "Qualcosa sta prendendo forma nelle tue mani.",
+      "2": "C'è qualcosa che sai e che non hai ancora detto.",
+      "3": "È una stagione generosa: le cose crescono da sole.",
+      "4": "Hai bisogno di una struttura e di confini chiari.",
+      "5": "Torna qualcosa che ti ha insegnato chi è venuto prima.",
+      "6": "Il cuore è davanti a un bivio.",
+      "7": "Tutto parte e prende velocità.",
+      "8": "C'è qualcosa da pesare senza illusioni.",
+      "9": "Ti fai da parte un momento per vedere meglio.",
+      "10": "La ruota gira e cambia le carte in tavola.",
+      "11": "Dentro c'è una forza che non grida.",
+      "12": "Tutto è fermo, come in attesa.",
+      "13": "Qualcosa finisce per fare spazio.",
+      "14": "Due cose diverse cercano un tono comune.",
+      "15": "Il desiderio è forte e vuole essere visto.",
+      "16": "Qualcosa si è rotto e si vede che cosa c'era sotto.",
+      "17": "Dopo un tempo difficile torna la luce.",
+      "18": "Non tutto è quello che sembra.",
+      "19": "C'è caldo, c'è luce, si vede tutto.",
+      "20": "Qualcosa del passato ti chiama per nome.",
+      "21": "Il cerchio si chiude e tu sei al centro.",
+      "22": "La strada è aperta e leggera."
+    },
+    "b": {
+      "1": "Hai già tutti gli strumenti: comincia.",
+      "2": "Ascolta il silenzio prima di rispondere.",
+      "3": "Prenditene cura come di un giardino, con tenerezza.",
+      "4": "Metti una regola e rispettala.",
+      "5": "Chiedi a chi questa strada l'ha già fatta.",
+      "6": "Scegli quello che ami, non quello che conviene.",
+      "7": "Tieni le redini e guarda avanti.",
+      "8": "Cerca di essere giusta, prima di tutto con te.",
+      "9": "Datti tempo e meno voci intorno.",
+      "10": "Vai con la corrente, lascia la riva.",
+      "11": "La dolcezza vince dove l'ostinazione perde.",
+      "12": "Prova a guardarlo al contrario.",
+      "13": "Lascia andare quello che non è più tuo.",
+      "14": "Mescola poco alla volta e assaggia.",
+      "15": "Goditelo, ma la chiave tienila tu.",
+      "16": "Ricostruisci, solo con quello che è vero.",
+      "17": "Fidati e concediti un desiderio.",
+      "18": "Aspetta che si faccia più chiaro.",
+      "19": "Fatti vedere così come sei.",
+      "20": "Rispondi, e dagli una seconda vita.",
+      "21": "Festeggia prima di ripartire.",
+      "22": "Fai il passo senza sapere tutto."
     }
   }
 }

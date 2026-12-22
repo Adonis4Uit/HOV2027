@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "two-cards", date: "2026-12-22", area: "oracle", page: "/tarot#two", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "twoCards" },
+    title: l("Dwie karty razem", "Two cards together", "Due carte insieme"),
+    what: l("Wybierasz albo losujesz dwa arkana: układają zdanie, a z ich spotkania rodzi się trzecia karta. Kolejność ma znaczenie.", "Choose or draw two arcana: they make a sentence, and a third card is born from their meeting. The order counts.", "Scegli o peschi due arcani: insieme fanno una frase, e dal loro incontro nasce una terza carta. L'ordine conta."),
+    where: l("Tarot oraz aplikacja › Wyrocznia.", "Tarot, and app › Oracle.", "Tarocchi, e app › Oracolo.") },
   { id: "life-peaks", date: "2026-12-22", area: "oracle", page: "/numerology#peaks", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "lifePeaks" },
     title: l("Cztery szczyty życia w 3D", "The four peaks of life in 3D", "Le quattro vette della vita in 3D"),
     what: l("Góry z daty urodzenia: etapy życia, próba każdego z nich, jak się ubrać i światełko tam, gdzie jesteś teraz.", "Mountains from the birth date: the stages of life, the test of each, what to wear and a lamp where you are now.", "Montagne dalla data di nascita: le fasi della vita, la prova di ognuna, come vestirsi e una luce dove sei adesso."),
