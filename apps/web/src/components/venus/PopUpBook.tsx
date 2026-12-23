@@ -62,11 +62,13 @@ export function PopUpBook({ sign: fixed }: { sign?: Sign }) {
       const G = new THREE.Vector3(), C = new THREE.Vector3(), Z = new THREE.Vector3(), M = new THREE.Vector3(), O = new THREE.Vector3();
       /** Stands the piece between two pages at angles a1 (right) and a2 (left), measured from the right one lying flat. */
       const stand = (q: Pop, a1: number, a2: number) => {
-        const { p } = q, th = Math.max(0.0001, a2 - a1), mid = (a1 + a2) / 2, beta = p.b * D, psi = -Math.atan((Math.cos(beta) / Math.sin(beta)) * Math.cos(th / 2)) + q.wob;
+        const { p } = q, th = Math.max(0.0001, a2 - a1), mid = (a1 + a2) / 2, beta = p.b * D, z0 = p.z * (PD / 2);
+        // It lies down towards the reader when there is room on the page, otherwise towards the back: closed, nothing sticks out.
+        const s = z0 + p.h < PD / 2 - 0.03 ? -1 : 1, psi = -s * Math.atan((Math.cos(beta) / Math.sin(beta)) * Math.cos(th / 2)) + q.wob;
         // The fold: in the plane halfway between the pages, square to both lines of glue.
-        M.set(Math.cos(mid), Math.sin(mid), 0); C.set(M.x * Math.cos(psi), M.y * Math.cos(psi), Math.sin(psi)); O.set(0, 0.012, p.z * (PD / 2));
+        M.set(Math.cos(mid), Math.sin(mid), 0); C.set(M.x * Math.cos(psi), M.y * Math.cos(psi), Math.sin(psi)); O.set(0, 0.012, z0);
         for (const { m, side } of q.halves) {
-          const a = side > 0 ? a1 : a2; G.set(Math.cos(a) * Math.cos(beta), Math.sin(a) * Math.cos(beta), Math.sin(beta));
+          const a = side > 0 ? a1 : a2; G.set(Math.cos(a) * Math.cos(beta), Math.sin(a) * Math.cos(beta), s * Math.sin(beta));
           Z.crossVectors(G, C).normalize(); m.matrix.makeBasis(G, C, Z).setPosition(O);
         }
       };
@@ -93,10 +95,10 @@ export function PopUpBook({ sign: fixed }: { sign?: Sign }) {
       const pops: (Pop[] | null)[] = SCENES.map(() => null), group = SCENES.map(() => { const g = new THREE.Group(); g.visible = false; book.add(g); return g; });
       /** Scenes are cut out when they are needed (and the next one a little before), so the book starts at once. */
       const ready = (i: number) => { if (i < 0 || i >= N || pops[i]) return; pops[i] = scene(SCENES[i]!, stuff).map(make); pops[i]!.forEach((q) => q.halves.forEach((h) => group[i]!.add(h.m))); };
-      img.onload = () => { stuff.photo = img; [0, N - 1].forEach((i) => { if (!pops[i]) return; group[i]!.clear(); pops[i] = null; ready(i); }); last = -9; };
+      img.onload = () => { stuff.photo = img; [0, N - 1].forEach((i) => { if (!pops[i]) return; group[i]!.clear(); pops[i] = null; ready(i); }); };
       img.src = lightUrl(typeof look === "string" ? look : look.src, 640);
       // `pos`: 0 the book is closed, 1…N the scenes. It follows a turn (with its own time) or the finger.
-      let pos = 0, last = -9, from = 0, goal = 0, k = 1, dur = 1, held = false, moved = 0, sayd = -1, kick = 0, swing = 0, hint = 0, mx = 0; let queue = 0;
+      let pos = 0, last = 0, from = 0, goal = 0, k = 1, dur = 1, held = false, moved = 0, sayd = -1, kick = 0, swing = 0, hint = 0, mx = 0; let queue = 0;
       const turnTo = (p: number) => { from = pos; goal = Math.max(0, Math.min(N, p)); k = 0; dur = reduce ? 0.01 : 0.95 + 0.6 * Math.min(2, Math.abs(goal - from)); };
       hands.current = { to: (p) => { const near = Math.round(pos); if (Math.abs(p - near) > 1) { queue = p; turnTo(near + Math.sign(p - near)); } else { queue = 0; turnTo(p); } } };
       const lay = () => {
@@ -119,7 +121,7 @@ export function PopUpBook({ sign: fixed }: { sign?: Sign }) {
         drag(dx) { held = true; moved += Math.abs(dx); hint = 9; k = 1; queue = 0; pos = Math.max(0, Math.min(N, pos - dx / ((el.clientWidth || 400) * 0.62))); },
         point(x) { mx = x; },
         release() {
-          if (moved < 7 && !held) { /* a tap */ } if (moved < 7) { const p = Math.round(pos); hands.current?.to(mx > 0 || p === 0 ? p + 1 : p - 1); hint = 9; } else turnTo(Math.round(pos + Math.sign(pos - Math.round(last)) * 0.18));
+          if (moved < 7) { const p = Math.round(pos); hands.current?.to(mx > 0 || p === 0 ? p + 1 : p - 1); hint = 9; } else turnTo(Math.round(pos + Math.sign(pos - Math.round(last)) * 0.18));
           held = false; moved = 0;
         },
         frame(dt, time) {
