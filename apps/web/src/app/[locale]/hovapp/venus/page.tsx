@@ -5,7 +5,11 @@ import { AppRelated } from "@/components/hovapp/AppExplore";
 import { SIGNS, ELEMENT_OF } from "@hov/astro/zodiac";
 import { MyVenus } from "@/components/hovapp/MyVenus";
 import { AppSphere } from "@/components/hovapp/AppSphere";
-import { lonsNow } from "@/lib/sky";
+import { lonsNow, venusNow } from "@/lib/sky";
+import { PopUpBook } from "@/components/venus/PopUpBook";
+import { VenusStar } from "@/components/sky/VenusStar";
+import { VenusPerfume } from "@/components/astrology/VenusPerfume";
+import { venusStarYear } from "@/lib/venus-star";
 import { AppCompat } from "@/components/hovapp/AppUnlocks";
 import { getSettings } from "@/lib/settings";
 import { Link } from "@/i18n/navigation";
@@ -20,7 +24,7 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const [t, tst, te, imgs, ui, { signs }, settings] = await Promise.all([getTranslations("HovApp.venus"), getTranslations("Style"), getTranslations("Shop.element"), getSiteImages(), getUiMedia(), signNames(), getSettings()]);
   const [scenes, tas] = await Promise.all([getTranslations("Scenes"), getTranslations("Astrology")]);
-  const now = new Date();
+  const now = new Date(), f = settings.features, more = f.venusMore !== false;
   return (
     <div className="space-y-8">
       <header className="text-center">
@@ -33,6 +37,7 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
       </div>
       {settings.features.moon3d !== false && <Moon3D labels={scenes.raw("moon") as never} phases={tas.raw("phases") as string[]} signs={signs} />}
       <MyVenus emblems={imgs.emblems} />
+      {more && f.popUpBook !== false && <PopUpBook />}
       <section>
         <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("twelve")}</p>
         <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
@@ -50,6 +55,8 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
           ))}
         </ul>
       </section>
+      {more && f.venusStar !== false && <VenusStar year={venusStarYear(now)} from={now.toISOString()} />}
+      {more && f.perfume !== false && <VenusPerfume sign={venusNow(now).sign} dark />}
       <section id="compat" className="scroll-mt-32 rounded-3xl border border-white/10 bg-white/[0.02] p-2">
         <AppCompat signs={signs} cover={ui["decor.coupes"]} cost={settings.appPlans.costs.compat} />
       </section>

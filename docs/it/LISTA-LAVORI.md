@@ -1,7 +1,7 @@
 # House of Venus — lista dei lavori
 
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
-> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 22/12/2026 ore 10:50 (sessione 38 chiusa).
+> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 23/12/2026 ore 20:00 (sessione 39 in corso).
 
 ## FATTO (23/12 ore 18:40, richieste di Adonis con 6 screenshot)
 
@@ -12,19 +12,20 @@
 - [x] Vetrata: pianeti come gioielli montati in oro, quello scelto illumina il suo vetro; non è più tagliata in alto
 - [x] Marea della Luna: play con tre velocità, zoom, dito nell'acqua, Luna vera
 - [x] Controllo degli altri 3D delle ultime due sessioni a 470 px: rifatti pietra del segno, telaio, Luna da grattare; più margine per caleidoscopio, scala dei numeri, valigia
-- [ ] (19:03) Sipario del report fluido fino in fondo · lettera che si alza più piano · libro 3D che rientra bene al suo posto
-- [ ] (19:07) Togliere il lampo bianco quando si aprono le pagine (Home e altre)
-- [ ] (19:07) Almeno 6 animazioni di apertura delle pagine, scelte nel Tema del sito e nel design della HOV APP
-- [ ] (19:08) Tema del sito › Effetti: tutti provati uno per uno e insieme (cambio pagina, scintille, puntatore, cielo), senza blocchi
-- [ ] (19:10) Effetti: più scelte per ogni voce, effetti nuovi, «Torna all'originale» anche per ogni singola voce
-- [ ] (19:13) Pagina Venere più ricca: le cose sulla Venere già create, banner piccoli in mezzo alla pagina verso le altre sezioni
-- [ ] (19:15) Astrologia, «Il cielo di oggi»: più in risalto, i due pulsanti fianco a fianco con un piccolo 3D animato e la scritta 3D, divisore House of Venus sotto
-- [ ] (19:17) Planetario, super aggiornamento: realistico, zoom con + e − e due dita, stelle e pianeti da toccare con la loro scheda, invito animato a girare a 360°, più opzioni
-- [ ] (19:29) Difetto: alcuni 3D non partono o si bloccano mentre si scorre (visto sulla pietra del segno)
-- [ ] (19:29) Libro pop-up: più scene, si chiude e si riapre come un libro vero, fluido
-- [ ] (19:29) Papiro che si srotola meglio; titolo e testo sopra il caleidoscopio; divisori sopra e sotto
-- [ ] (19:36) Mazzi dei tarocchi: di base sempre House of Venus in tutto il sito, il mazzo scelto vale solo nella pagina; in Admin si torna a «Old system method»; nelle impostazioni dell'account sezione Tarocchi con scelta animata a ventaglio
-- [ ] Da provare sul telefono vero (fluidità, dito nell'acqua, zoom)
+- [x] (19:03) Sipario del report fluido fino in fondo · lettera che si alza più piano · libro 3D che rientra bene al suo posto
+- [x] (19:07) Togliere il lampo bianco quando si aprono le pagine (Home e altre)
+- [x] (19:07) Almeno 6 animazioni di apertura delle pagine, scelte nel Tema del sito e nel design della HOV APP
+- [x] (19:08) Tema del sito › Effetti: tutti provati uno per uno e insieme (cambio pagina, scintille, puntatore, cielo), senza blocchi
+- [x] (19:10) Effetti: più scelte per ogni voce, effetti nuovi, «Torna all'originale» anche per ogni singola voce
+- [x] (19:13) Pagina Venere più ricca: le cose sulla Venere già create, banner piccoli in mezzo alla pagina verso le altre sezioni
+- [x] (19:15) Astrologia, «Il cielo di oggi»: più in risalto, i due pulsanti fianco a fianco con un piccolo 3D animato e la scritta 3D, divisore House of Venus sotto
+- [x] (19:17) Planetario, super aggiornamento: realistico, zoom con + e − e due dita, stelle e pianeti da toccare con la loro scheda, invito animato a girare a 360°, più opzioni
+- [x] (19:29) Difetto: alcuni 3D non partono o si bloccano mentre si scorre (visto sulla pietra del segno)
+- [x] (19:29) Libro pop-up: più scene, si chiude e si riapre come un libro vero, fluido
+- [x] (19:29) Papiro che si srotola meglio; titolo e testo sopra il caleidoscopio; divisori sopra e sotto
+- [x] (19:36) Mazzi dei tarocchi: di base sempre House of Venus in tutto il sito, il mazzo scelto vale solo nella pagina; in Admin si torna a «Old system method»; nelle impostazioni dell'account sezione Tarocchi con scelta animata a ventaglio
+- [x] (20:00) Errore visto il 21/12 nella pagina Profilo («ora non valida»): sistemato
+- [ ] Da provare sul telefono vero: fluidità, dito nell'acqua, zoom, planetario puntando il telefono verso il cielo, voce del planetario, effetti delle pagine
 
 ## ELENCO NUMERATO (23/12 ore 17:50, controllato nel codice, mandato ad Adonis)
 
