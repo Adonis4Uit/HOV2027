@@ -1,6 +1,6 @@
 "use client";
 import { TestReturn } from "@/components/admin/TestReturn";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Icon, type IconName } from "@/components/icons/Icon";
@@ -17,6 +17,8 @@ import { setMyMobileNav } from "@/lib/actions/account";
 import { useMobileNav } from "./BottomBar";
 import { InstallApp } from "./InstallApp";
 import { MENU_GROUPS_DEFAULT, type MenuGroups } from "@/lib/menu-groups";
+import { MM_DEFAULT, mobileMenuVars, type MMBlock, type MMOpen, type MMRow, type MobileMenuCfg } from "@/lib/mobile-menu";
+import { MenuTree } from "./MenuTree";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
@@ -35,6 +37,8 @@ export function MobileMenu({
   footnote,
   groupNames,
   groupsCfg = MENU_GROUPS_DEFAULT,
+  cfg = MM_DEFAULT,
+  tree = [],
 }: {
   items: Item[];
   secondary: Item[];
@@ -43,8 +47,20 @@ export function MobileMenu({
   closeLabel: string;
   footnote: string;
   groupsCfg?: MenuGroups;
+  cfg?: MobileMenuCfg;
+  tree?: MMRow[];
 }) {
-  const [open, setOpen] = useState(false);
+  const own = cfg.mode === "tree" && tree.length > 0;
+  const [open, setOpenState] = useState(false);
+  // Several opening effects switched on: each opening takes the next one.
+  const [fx, setFx] = useState<MMOpen>(own ? cfg.open[0]! : "fade");
+  const turn = useRef(0);
+  const setOpen = useCallback((v: boolean) => setOpenState(v), []);
+  const openMenu = () => {
+    if (own) setFx(cfg.open[turn.current++ % cfg.open.length]!);
+    // The new effect's starting position first, then the opening.
+    requestAnimationFrame(() => requestAnimationFrame(() => setOpenState(true)));
+  };
   const searchLabel = useTranslations("Search")("ph");
   const { user, profile } = useAuth();
   const tm = useTranslations("AccountMenu");
@@ -90,7 +106,7 @@ export function MobileMenu({
   };
 
   useEffect(() => setMounted(true), []);
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => setOpen(false), [pathname, setOpen]);
   useEffect(() => {
     if (!open) return;
     const html = document.documentElement;
@@ -102,41 +118,17 @@ export function MobileMenu({
       html.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, setOpen]);
 
-  return (
-    <>
+  const go = () => setOpen(false);
+  const pad = own ? { paddingInline: cfg.padX } : undefined;
+  // The pieces of the menu. The owner's menu shows them in the order chosen in the dashboard; the classic one in the first order.
+  const block: Record<MMBlock, React.ReactNode> = {
+    prefs: <PrefsPanel className="shrink-0 border-b border-hairline px-6 pt-4 pb-4" />,
+    /* Not installed yet: «Install House of Venus» comes first, above the search. */
+    installTop: <InstallApp variant="top" className="mx-6 mt-4 shrink-0" />,
+    search: (
       <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        data-tour="menu" aria-expanded={open}
-        aria-controls="hov-mobile-menu"
-        aria-label={open ? closeLabel : label}
-        className="-ml-2 flex h-11 w-11 flex-col items-center justify-center gap-[5px] xl:hidden"
-      >
-        <span className={cn("h-px w-5 bg-ink transition-transform duration-500", open && "translate-y-[3px] rotate-45")} />
-        <span className={cn("h-px w-5 bg-ink transition-transform duration-500", open && "-translate-y-[3px] -rotate-45")} />
-      </button>
-
-      {mounted &&
-        createPortal(
-          <div
-            id="hov-mobile-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label={label}
-            data-lenis-prevent
-            ref={panel}
-            onScroll={check}
-            className={cn(
-              "hov-mm fixed inset-x-0 top-[var(--hov-header-h)] bottom-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-bg text-ink transition-[opacity,visibility] duration-500 xl:hidden",
-              open ? "visible opacity-100" : "invisible opacity-0",
-            )}
-          >
-            <PrefsPanel className="shrink-0 border-b border-hairline px-6 pt-4 pb-4" />
-            {/* Not installed yet: «Install House of Venus» comes first, above the search. */}
-            <InstallApp variant="top" className="mx-6 mt-4 shrink-0" />
-            <button
               type="button"
               onClick={() => {
                 setOpen(false);
@@ -146,7 +138,13 @@ export function MobileMenu({
             >
               <Icon name="search" className="h-4 w-4 text-gold" /> {searchLabel}
             </button>
-            <nav className="flex shrink-0 flex-col px-6 pt-2">
+    ),
+    tree: own ? (
+      <div className="shrink-0 pt-3">
+        <MenuTree rows={tree} cfg={cfg} shown={open} openLabel={label} onChange={check} link={(href, cls, kids, style, tab) => <Link href={href} onClick={go} className={cls} style={style} tabIndex={tab}>{kids}</Link>} />
+      </div>
+    ) : (
+      <nav className="flex shrink-0 flex-col px-6 pt-2">
               {items.map((it, i) => (
                 <Link
                   key={it.href}
@@ -166,9 +164,8 @@ export function MobileMenu({
                 </Link>
               ))}
             </nav>
-
-            <div className="flex shrink-0 flex-col gap-3 px-6 pt-8">
-              {user && (
+    ),
+    account: user && (
                 <div className="hov-um-m flex flex-col gap-2">
                   <TestReturn variant="menu" onDone={() => setOpen(false)} />
                   {staff && um.admin.visible && um.admin.mobile && (
@@ -178,14 +175,14 @@ export function MobileMenu({
                     <UMLink key={it.id} it={it} style={it.style} label={umLabel(it, locale, (k) => tm(k as Parameters<typeof tm>[0]))} href={it.href} onClick={() => setOpen(false)} />
                   ))}
                 </div>
-              )}
-              {hovApp?.menu && (
+              ),
+    hovapp: hovApp?.menu && (
                 <Link href="/hovapp" onClick={() => setOpen(false)} className="flex items-center justify-between gap-3 rounded-full border border-gold/50 bg-gold/10 px-4 py-3 text-[11px] tracking-[0.24em] uppercase">
                   <span className="flex items-center gap-3"><Icon name="venus" className="h-4 w-4 text-gold" /> HOV APP</span>
                   <Icon name="arrow" className="h-3.5 w-3.5 text-gold" />
                 </Link>
-              )}
-              {(() => {
+              ),
+    extra: <div className="flex flex-col gap-3">{(() => {
                 const list = secondary.filter((it) => !(hovApp?.menu && it.href === "/hovapp"));
                 const row = (it: Item) => (
                   <Link key={it.href} href={it.href} onClick={() => setOpen(false)} className="flex min-h-10 items-center gap-3 text-[11px] tracking-[0.24em] text-muted uppercase">
@@ -208,17 +205,65 @@ export function MobileMenu({
                     </details>
                   );
                 });
-              })()}
-            </div>
-
-            <div className="shrink-0 space-y-4 px-6 pt-8 pb-6">
-              <NavChoice />
-              <InstallApp />
-            </div>
-
-            <p className="mt-auto border-t border-hairline px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
+              })()}</div>,
+    navChoice: <NavChoice />,
+    install: <InstallApp />,
+    footnote: (
+      <p className="mt-auto border-t border-hairline px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
               {footnote}
             </p>
+    ),
+  };
+  const inset: MMBlock[] = ["account", "hovapp", "extra", "navChoice", "install"];
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => (open ? setOpen(false) : openMenu())}
+        data-tour="menu" aria-expanded={open}
+        aria-controls="hov-mobile-menu"
+        aria-label={open ? closeLabel : label}
+        className="-ml-2 flex h-11 w-11 flex-col items-center justify-center gap-[5px] xl:hidden"
+      >
+        <span className={cn("h-px w-5 bg-ink transition-transform duration-500", open && "translate-y-[3px] rotate-45")} />
+        <span className={cn("h-px w-5 bg-ink transition-transform duration-500", open && "-translate-y-[3px] -rotate-45")} />
+      </button>
+
+      {mounted &&
+        createPortal(
+          <div
+            id="hov-mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label={label}
+            data-lenis-prevent
+            ref={panel}
+            onScroll={check}
+            data-open={open ? "1" : "0"}
+            data-fx={fx}
+            data-own={own || undefined}
+            data-bg={own ? cfg.bg : "theme"}
+            style={own ? (mobileMenuVars(cfg) as React.CSSProperties) : undefined}
+            className="hov-mm hov-mp fixed inset-x-0 top-[var(--hov-header-h)] bottom-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-bg text-ink xl:hidden"
+          >
+            {own ? cfg.blocks.filter((x) => x.on).map((x) => x.id === "footnote" || x.id === "tree" ? (
+              <Fragment key={x.id}>{block[x.id]}</Fragment>
+            ) : !inset.includes(x.id) ? (
+              <div key={x.id} className="mx-auto flex w-full max-w-[52rem] shrink-0 flex-col empty:hidden">{block[x.id]}</div>
+            ) : block[x.id] ? (
+              <div key={x.id} className="hov-mp-box mx-auto w-full max-w-[52rem] shrink-0 pt-5 empty:hidden" style={pad}>{block[x.id]}</div>
+            ) : null) : (
+              <>
+                {block.prefs}
+                {block.installTop}
+                {block.search}
+                {block.tree}
+                <div className="flex shrink-0 flex-col gap-3 px-6 pt-8">{block.account}{block.hovapp}{block.extra}</div>
+                <div className="shrink-0 space-y-4 px-6 pt-8 pb-6">{block.navChoice}{block.install}</div>
+                {block.footnote}
+              </>
+            )}
           </div>,
           document.body,
         )}

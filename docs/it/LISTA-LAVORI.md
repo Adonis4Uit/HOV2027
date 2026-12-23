@@ -5,10 +5,12 @@
 
 ## DA FARE ADESSO (richieste del 23/12 ore 23:53)
 
-- [ ] Studiare i due siti di Kajka (Pinterest e dantebusimba.com) e dire cosa si può includere
+- [x] (24/12 notte) Studiare i due siti di Kajka (Pinterest e dantebusimba.com) e dire cosa si può includere
 - [ ] Controllare la matrice del destino: lei l'ha studiata in modo diverso
 - [ ] Riorganizzare il sito: Venere del segno, colori, palette, vestire e moda davanti; l'astrologia dopo. Niente si cancella
-- [ ] Menu divisi in due nell'editor: desktop e telefono (hamburger, anche tablet), con sottomenu, 5 effetti di apertura, simbolo che gira, caratteri e misure, parte bassa del menu personalizzabile
+- [x] (24/12 notte) Menu divisi in due nell'editor: desktop e telefono (hamburger, anche tablet), con sottomenu, 5 effetti di apertura, simbolo che gira, caratteri e misure, parte bassa del menu personalizzabile
+- [ ] Scheda di stile della tua Venere: 12 segni × 12 case, con colori, tessuti, fantasie, capi, accessori, trucco, unghie e capelli, da salvare come immagine; «quando vestire la tua Venere»; le tre porte Ascendente, Venere, Medio Cielo
+- [ ] Matrice: seconda scuola per i punti degli antenati (forza della famiglia), con interruttore in Admin
 - [ ] Idee approvate: 19, 20, 21, 27, 28, 30, 33, 37, 41, 42, 44, 45, 46, 47, 50, 51, 52, 53, 55, 56, 57 (le altre aspettano)
 - [ ] Poi finire e rifinire quello che è rimasto a metà
 

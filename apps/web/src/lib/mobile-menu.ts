@@ -1,0 +1,213 @@
+/**
+ * The phone and tablet menu (hamburger, below 1280 px): its entries with sub-menus, its look, its opening effects and
+ * the blocks around the entries. Edited in Admin › Menus › Phone menu (settings key `mobile_menu`). No server imports
+ * here: the menu itself and the dashboard editor both use it. The computer menu is `nav` (lib/site-structure.ts).
+ */
+import type { IconName } from "@/components/icons/Icon";
+import { HEADER_FONTS, fontOf } from "./header-style";
+import type { L, Label } from "./site-structure";
+
+export type MMItem = {
+  id: string; href: string; key?: string; label?: Label; icon?: IconName; iconUrl?: string; visible: boolean; shopOnly?: boolean;
+  /** Sub-menu open the first time a visitor sees it. */ start?: boolean;
+  /** Own size (px) and colour; empty = like the others. */ size?: number; color?: string;
+  children?: MMItem[];
+};
+
+/** Opening of the whole menu. «fade» is how the menu always opened. */
+export const MM_OPEN = ["fade", "curtain", "slide", "iris", "unfold", "mist"] as const;
+/** Opening of a sub-menu. */
+export const MM_SUB = ["ease", "cascade", "fold", "side", "bloom"] as const;
+/** What the symbol at the left does when its entry opens. */
+export const MM_ICON = ["none", "spin", "flip", "pulse", "swing", "glow"] as const;
+export const MM_BLOCKS = ["prefs", "installTop", "search", "tree", "account", "hovapp", "extra", "navChoice", "install", "footnote"] as const;
+export const MM_BG = ["theme", "noir", "plum", "blush"] as const;
+export type MMOpen = (typeof MM_OPEN)[number];
+export type MMSub = (typeof MM_SUB)[number];
+export type MMIcon = (typeof MM_ICON)[number];
+export type MMBlock = (typeof MM_BLOCKS)[number];
+
+export type MMText = { font: string; size: number; weight: number; tracking: number; upper: boolean; italic: boolean; color: string };
+export type MobileMenuCfg = {
+  /** «tree» = own entries with sub-menus; «classic» = the entries of the computer menu one after the other, then the categories. */
+  mode: "tree" | "classic";
+  tree: MMItem[];
+  /** Effects switched on: with more than one, each opening takes the next. */
+  open: MMOpen[]; openMs: number;
+  sub: MMSub[]; subMs: number;
+  icon: MMIcon; iconMs: number;
+  /** Opening one entry closes the others. */
+  single: boolean;
+  /** Find the sub-menus as each visitor left them. */
+  remember: boolean;
+  main: MMText; child: MMText;
+  /** Space above and below each entry (px). */
+  padMain: number; padChild: number;
+  padX: number;
+  columns: 1 | 2;
+  align: "left" | "center";
+  icons: boolean; childIcons: boolean; iconSize: number; iconShape: "circle" | "square" | "none";
+  numerals: boolean; lines: boolean; arrow: "chevron" | "plus";
+  bg: (typeof MM_BG)[number];
+  blocks: { id: MMBlock; on: boolean }[];
+  /** Own small line at the very bottom (empty = the site's). */
+  footnote: Label;
+};
+
+const l = (pl: string, en: string, it: string): Label => ({ pl, en, it });
+const c = (href: string, icon: IconName, label: Label, extra: Partial<MMItem> = {}): MMItem => ({ id: href.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home", href, icon, label, visible: true, ...extra });
+const m = (id: string, href: string, icon: IconName, label: Label, children: MMItem[], extra: Partial<MMItem> = {}): MMItem => ({ id, href, icon, label, visible: true, children, ...extra });
+
+/** Venus and dressing first, then the shop, then the sky (owner's request, 23/12/2026). */
+export const MM_TREE_DEFAULT: MMItem[] = [
+  m("venus", "/venus", "venus", l("Wenus", "Venus", "Venere"), [
+    c("/venus", "venus", l("Twoja Wenus", "Your Venus", "La tua Venere")),
+    c("/calculator", "calculator", l("Oblicz swoją Wenus", "Find your Venus", "Calcola la tua Venere")),
+    c("/venus#signs", "star", l("Dwanaście Wenus", "The twelve Venuses", "Le dodici Veneri")),
+    c("/venus-quiz", "heart", l("Quiz Wenus", "The Venus quiz", "Il quiz di Venere")),
+    c("/astrology/icons", "users", l("Ikony stylu i ich Wenus", "Style icons and their Venus", "Icone di stile e la loro Venere")),
+  ], { start: true }),
+  m("style", "/looks", "heart", l("Styl i kolory", "Style and colours", "Stile e colori"), [
+    c("/looks", "atelier", l("Stylizacje", "Looks", "I look")),
+    c("/shop/colours", "eye", l("Kolory na Tobie", "Colours on you", "I colori su di te"), { shopOnly: true }),
+    c("/wardrobe", "shop", l("Szafa Wenus", "The Venus wardrobe", "Il guardaroba di Venere")),
+    c("/fitting", "camera", l("Przymierzalnia 3D", "3D fitting room", "Camerino 3D")),
+    c("/scanner", "search", l("Skaner", "Scanner", "Scanner")),
+    c("/date-night", "moon", l("Na randkę", "Date night", "Per l'appuntamento")),
+    c("/care", "drops", l("Pielęgnacja tkanin", "Fabric care", "Cura dei tessuti")),
+  ]),
+  m("shop", "/shop", "shop", l("Butik", "Shop", "Shop"), [
+    c("/shop", "shop", l("Wszystkie rzeczy", "All pieces", "Tutti i capi")),
+    c("/drops", "drops", l("Dropy", "Drops", "Drop")),
+    c("/gifts", "gift", l("Znajdź prezent", "Find a gift", "Trova un regalo")),
+    c("/auctions", "chart", l("Aukcje", "Auctions", "Aste")),
+    c("/trade-in", "bag", l("Oddaj rzecz", "Trade in", "Dai indietro un capo")),
+    c("/shop/sold", "sold", l("Już sprzedane", "Already sold", "Già venduti")),
+  ], { shopOnly: true }),
+  m("astrology", "/astrology", "star", l("Astrologia", "Astrology", "Astrologia"), [
+    c("/astrology", "star", l("Niebo dziś", "The sky today", "Il cielo di oggi")),
+    c("/horoscope", "moon", l("Horoskop miesiąca", "Horoscope of the month", "Oroscopo del mese")),
+    c("/astrology/planets", "sun", l("Planety", "The planets", "I pianeti")),
+    c("/astrology/houses", "globe", l("Domy", "The houses", "Le case")),
+    c("/astrology/calendar", "star", l("Najlepsze dni", "Best days", "Giorni migliori")),
+    c("/astrology/together", "heart", l("We dwoje", "The two of you", "In due")),
+    c("/astrology/glossary", "journal", l("Słowniczek", "Glossary", "Glossario")),
+  ]),
+  m("matrix", "/matrix", "matrix", l("Matryca", "Matrix", "Matrice"), [
+    c("/matrix", "matrix", l("Twoja matryca", "Your matrix", "La tua matrice")),
+    c("/matrix/energy", "sun", l("Energie 1–22", "Energies 1–22", "Energie 1–22")),
+  ]),
+  m("numerology", "/numerology", "numerology", l("Numerologia", "Numerology", "Numerologia"), [
+    c("/numerology", "numerology", l("Twoje liczby", "Your numbers", "I tuoi numeri")),
+    c("/numbers", "search", l("Znaczenie liczb", "Meaning of numbers", "Significato dei numeri")),
+  ]),
+  m("tarot", "/tarot", "tarot", l("Tarot", "Tarot", "Tarocchi"), []),
+  m("readings", "/readings", "reading", l("Odczyty", "Readings", "Letture"), [
+    c("/readings", "reading", l("Pogłębione odczyty", "In-depth readings", "Letture approfondite")),
+    c("/reports", "journal", l("Raporty HOV", "HOV reports", "Report di HOV")),
+    c("/calculators", "calculator", l("Kalkulatory", "Calculators", "Calcolatori")),
+  ]),
+  m("house", "/about", "atelier", l("Dom i ludzie", "The house", "La casa"), [
+    c("/about", "heart", l("O nas", "About us", "Chi siamo")),
+    c("/atelier", "atelier", l("Atelier", "Atelier", "Atelier")),
+    c("/journal", "journal", l("Journal", "Journal", "Journal")),
+    c("/zine", "reading", l("Zin", "Zine", "Zine")),
+    c("/social", "social", l("Social", "Social", "Social")),
+    c("/salon", "users", l("Salon", "The salon", "Salotto")),
+    c("/help", "mail", l("Pomoc", "Help", "Aiuto")),
+  ]),
+  m("extra", "/extra", "plus", l("Extra", "Extra", "Extra"), []),
+];
+
+export const MM_DEFAULT: MobileMenuCfg = {
+  mode: "tree",
+  tree: MM_TREE_DEFAULT,
+  open: ["fade"], openMs: 500,
+  sub: ["cascade"], subMs: 420,
+  icon: "spin", iconMs: 700,
+  single: true, remember: false,
+  main: { font: "bodoni", size: 30, weight: 400, tracking: 0, upper: false, italic: false, color: "" },
+  child: { font: "site", size: 14, weight: 400, tracking: 0.01, upper: false, italic: false, color: "" },
+  padMain: 13, padChild: 10, padX: 24,
+  columns: 1, align: "left",
+  icons: true, childIcons: true, iconSize: 42, iconShape: "circle",
+  numerals: false, lines: true, arrow: "chevron",
+  bg: "theme",
+  blocks: MM_BLOCKS.map((id) => ({ id, on: id !== "extra" })),
+  footnote: {},
+};
+
+const num = (v: unknown, d: number, lo: number, hi: number) => (v !== null && v !== "" && Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Number(v))) : d);
+const bool = (v: unknown, d: boolean) => (typeof v === "boolean" ? v : d);
+const one = <T,>(v: unknown, list: readonly T[], d: T): T => (list.includes(v as T) ? (v as T) : d);
+const some = <T,>(v: unknown, list: readonly T[], d: T[]): T[] => { const x = Array.isArray(v) ? list.filter((k) => v.includes(k)) : []; return x.length ? x : d; };
+const colour = (v: unknown) => (typeof v === "string" && /^#[0-9a-f]{3,8}$/i.test(v.trim()) ? v.trim() : "");
+const label = (v: unknown): Label => { const o = (v && typeof v === "object" ? v : {}) as Record<string, unknown>, r: Label = {}; for (const k of ["pl", "en", "it"] as L[]) if (typeof o[k] === "string" && (o[k] as string).trim()) r[k] = (o[k] as string).slice(0, 120); return r; };
+const obj = (v: unknown) => (v && typeof v === "object" ? v : {}) as Record<string, unknown>;
+
+function item(v: unknown, depth: number, seen: Set<string>): MMItem | null {
+  const o = obj(v), href = typeof o.href === "string" ? o.href.trim().slice(0, 300) : "";
+  if (!/^(\/(?!\/)|https:\/\/|#)/.test(href)) return null;
+  let id = (typeof o.id === "string" && o.id.replace(/[^\w-]/g, "").slice(0, 60)) || "item";
+  while (seen.has(`${depth}:${id}`)) id += "x";
+  seen.add(`${depth}:${id}`);
+  const kids = depth === 0 && Array.isArray(o.children) ? (o.children.slice(0, 40).map((x) => item(x, 1, seen)).filter(Boolean) as MMItem[]) : [];
+  return {
+    id, href, label: label(o.label), visible: o.visible !== false,
+    ...(typeof o.key === "string" ? { key: o.key.slice(0, 40) } : {}), ...(typeof o.icon === "string" ? { icon: o.icon.slice(0, 30) as IconName } : {}),
+    ...(typeof o.iconUrl === "string" && /^(https:\/\/|\/)[^\s"'<>()]+$/.test(o.iconUrl) ? { iconUrl: o.iconUrl } : {}),
+    ...(o.shopOnly === true ? { shopOnly: true } : {}), ...(o.start === true ? { start: true } : {}),
+    ...(o.size ? { size: num(o.size, 0, 9, 60) } : {}), ...(colour(o.color) ? { color: colour(o.color) } : {}),
+    ...(kids.length ? { children: kids } : {}),
+  };
+}
+const text = (v: unknown, d: MMText): MMText => { const o = obj(v); return { font: HEADER_FONTS.some((f) => f.id === o.font) ? (o.font as string) : d.font, size: num(o.size, d.size, 9, 60), weight: num(o.weight, d.weight, 100, 900), tracking: num(o.tracking, d.tracking, -0.05, 0.6), upper: bool(o.upper, d.upper), italic: bool(o.italic, d.italic), color: colour(o.color) }; };
+
+export function normalizeMobileMenu(v: unknown): MobileMenuCfg {
+  const o = obj(v), D = MM_DEFAULT, seen = new Set<string>();
+  const tree = Array.isArray(o.tree) ? (o.tree.slice(0, 40).map((x) => item(x, 0, seen)).filter(Boolean) as MMItem[]) : [];
+  const given = Array.isArray(o.blocks) ? o.blocks.map(obj).filter((b, i, a) => (MM_BLOCKS as readonly unknown[]).includes(b.id) && a.findIndex((x) => x.id === b.id) === i) : [];
+  // The entries can never be switched off: a menu without entries would lock visitors out.
+  const blocks = [...given.map((b) => ({ id: b.id as MMBlock, on: b.id === "tree" || b.on !== false })), ...D.blocks.filter((b) => !given.some((g) => g.id === b.id))];
+  return {
+    mode: one(o.mode, ["tree", "classic"] as const, D.mode), tree: tree.length ? tree : D.tree,
+    open: some(o.open, MM_OPEN, D.open), openMs: num(o.openMs, D.openMs, 150, 1500),
+    sub: some(o.sub, MM_SUB, D.sub), subMs: num(o.subMs, D.subMs, 150, 1500),
+    icon: one(o.icon, MM_ICON, D.icon), iconMs: num(o.iconMs, D.iconMs, 150, 2000),
+    single: bool(o.single, D.single), remember: bool(o.remember, D.remember),
+    main: text(o.main, D.main), child: text(o.child, D.child),
+    padMain: num(o.padMain, D.padMain, 4, 32), padChild: num(o.padChild, D.padChild, 4, 28), padX: num(o.padX, D.padX, 10, 48),
+    columns: Number(o.columns) === 2 ? 2 : 1, align: one(o.align, ["left", "center"] as const, D.align),
+    icons: bool(o.icons, D.icons), childIcons: bool(o.childIcons, D.childIcons), iconSize: num(o.iconSize, D.iconSize, 24, 64), iconShape: one(o.iconShape, ["circle", "square", "none"] as const, D.iconShape),
+    numerals: bool(o.numerals, D.numerals), lines: bool(o.lines, D.lines), arrow: one(o.arrow, ["chevron", "plus"] as const, D.arrow),
+    bg: one(o.bg, MM_BG, D.bg), blocks, footnote: label(o.footnote),
+  };
+}
+
+/** The entries as shown: labels in one language, hidden and switched-off pages left out. */
+export type MMRow = { id: string; href: string; label: string; icon?: IconName; iconUrl?: string; start?: boolean; size?: number; color?: string; children: MMRow[] };
+export function resolveTree(tree: MMItem[], locale: string, allowed: (x: MMItem) => boolean, tr?: (k: string) => string): MMRow[] {
+  const name = (x: MMItem) => x.label?.[locale as L]?.trim() || (x.key && tr ? tr(x.key) : "") || x.label?.en || x.label?.pl || x.href;
+  const row = (x: MMItem): MMRow => ({ id: x.id, href: x.href, label: name(x), icon: x.icon, iconUrl: x.iconUrl, start: x.start, size: x.size, color: x.color, children: (x.children ?? []).filter((k) => k.visible !== false && allowed(k)).map(row) });
+  return tree.filter((x) => x.visible !== false && allowed(x)).map(row).map((r) => {
+    // Only its own page inside: no sub-menu needed. Otherwise the entry's page is always in its sub-menu.
+    if (r.children.length === 1 && r.children[0]!.href === r.href) return { ...r, children: [] };
+    if (r.children.length && !r.children.some((k) => k.href === r.href)) return { ...r, children: [{ ...r, id: `${r.id}-own`, size: undefined, color: undefined, children: [] }, ...r.children] };
+    return r;
+  });
+}
+
+/** Stylesheet of the chosen fonts (null when only the site's own are used). */
+export function mobileMenuFonts(s: MobileMenuCfg): string | null {
+  const fams = [...new Set([s.main.font, s.child.font])].map((id) => fontOf(id).google).filter(Boolean);
+  return fams.length ? `/api/gfonts/css?${fams.map((f) => `family=${f}`).join("&")}&display=swap` : null;
+}
+const txt = (p: string, t: MMText): Record<string, string> => ({
+  [`--${p}-f`]: fontOf(t.font).family, [`--${p}-s`]: `${t.size}px`, [`--${p}-w`]: String(t.weight), [`--${p}-t`]: `${t.tracking}em`,
+  [`--${p}-u`]: t.upper ? "uppercase" : "none", [`--${p}-i`]: t.italic ? "italic" : "normal", [`--${p}-c`]: t.color || (p === "mc" ? "color-mix(in srgb,currentColor 72%,transparent)" : "inherit"),
+});
+/** CSS variables read by the `.hov-mt` rules in globals.css. */
+export const mobileMenuVars = (s: MobileMenuCfg): Record<string, string> => ({
+  ...txt("mm", s.main), ...txt("mc", s.child), "--mm-py": `${s.padMain}px`, "--mc-py": `${s.padChild}px`, "--mm-px": `${s.padX}px`,
+  "--mm-ic": `${s.iconSize}px`, "--mm-open": `${s.openMs}ms`, "--mm-sub": `${s.subMs}ms`, "--mm-icon": `${s.iconMs}ms`,
+});

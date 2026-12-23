@@ -50,6 +50,7 @@ export function SiteEditor({
   initial,
   defaults,
   only,
+  menu,
 }: {
   d: AdminDict;
   locale: string;
@@ -57,6 +58,8 @@ export function SiteEditor({
   defaults: Defaults;
   /** Show a single tab without the tab bar (Admin › Menus). */
   only?: Tab;
+  /** Which menu list to show (Admin › Menus keeps the computer menu and the extra phone entries apart). */
+  menu?: "main" | "extra";
 }) {
   const t = d.siteEd;
   const at = AT[(locale in AT ? locale : "en") as keyof typeof AT];
@@ -89,8 +92,8 @@ export function SiteEditor({
 
         {tab === "nav" && (
           <>
-            <ItemsEditor title={t.main} items={initial.nav} fallback={NAV_DEFAULT} defaults={defaults.nav} d={d} pending={pending} onSave={(v) => save("nav", v)} withIcon nested locale={locale} />
-            <ItemsEditor title={t.extra} items={initial.navExtra} fallback={NAV_EXTRA_DEFAULT} defaults={defaults.nav} d={d} pending={pending} onSave={(v) => save("nav_extra", v)} withIcon />
+            {menu !== "extra" && <ItemsEditor title={t.main} items={initial.nav} fallback={NAV_DEFAULT} defaults={defaults.nav} d={d} pending={pending} onSave={(v) => save("nav", v)} withIcon nested locale={locale} />}
+            {menu !== "main" && <ItemsEditor title={t.extra} items={initial.navExtra} fallback={NAV_EXTRA_DEFAULT} defaults={defaults.nav} d={d} pending={pending} onSave={(v) => save("nav_extra", v)} withIcon />}
           </>
         )}
         {tab === "footer" && <FooterEditor cols={initial.footer} defaults={defaults.footer} d={d} pending={pending} onSave={(v) => save("footer", v)} />}
@@ -174,7 +177,7 @@ export function SiteEditor({
 
       {/* Live preview */}
       <aside className="hidden 2xl:sticky 2xl:top-6 2xl:block 2xl:self-start">
-        <DevicePreview src={`/${locale}`} title={t.preview} locale={locale} initial="phone" frameRef={frame} />
+        <DevicePreview src={`/${locale}`} title={t.preview} locale={locale} initial={menu === "main" ? "desktop" : "phone"} frameRef={frame} />
       </aside>
     </div>
   );
@@ -228,9 +231,9 @@ function ItemFields({ item, set, defaults, d, withIcon, locale }: { item: NavIte
 }
 
 const SUB = {
-  it: { add: "Aggiungi una sottovoce", title: "Sottomenu", hint: "Le sottovoci si aprono sotto la voce quando ci passi sopra col mouse (computer); nel menu del telefono restano voci normali, subito dopo la voce madre." },
-  en: { add: "Add a sub-entry", title: "Sub-menu", hint: "Sub-entries open under the entry on hover (computer); in the phone menu they stay ordinary entries, right after their parent." },
-  pl: { add: "Dodaj podpozycję", title: "Podmenu", hint: "Podpozycje otwierają się pod pozycją po najechaniu myszą (komputer); w menu telefonu pozostają zwykłymi pozycjami, zaraz po pozycji nadrzędnej." },
+  it: { add: "Aggiungi una sottovoce", title: "Sottomenu", hint: "Le sottovoci si aprono sotto la voce quando ci passi sopra col mouse (computer); il menu del telefono ha le sue voci, in «Menu telefono e tablet»." },
+  en: { add: "Add a sub-entry", title: "Sub-menu", hint: "Sub-entries open under the entry on hover (computer); the phone menu has its own entries, in «Phone and tablet menu»." },
+  pl: { add: "Dodaj podpozycję", title: "Podmenu", hint: "Podpozycje otwierają się pod pozycją po najechaniu myszą (komputer); menu telefonu ma własne pozycje, w «Menu telefonu i tabletu»." },
 } as const;
 
 function ItemsEditor({ title, items: init, fallback, defaults, d, pending, onSave, withIcon, nested, locale }: { title: string; items: NavItem[]; fallback: NavItem[]; defaults: Record<string, Record<L, string>>; d: AdminDict; pending: boolean; onSave: (v: NavItem[]) => void; withIcon?: boolean; /** Entries may hold a sub-menu. */ nested?: boolean; locale?: string }) {

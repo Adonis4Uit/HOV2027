@@ -16,6 +16,7 @@ import { HeaderScroll } from "./HeaderScroll";
 import { HEADER_DEFAULT, headerCss, headerFontsHref, type HeaderStyle } from "@/lib/header-style";
 import { linkAllowed, SECTIONS_DEFAULT, type Sections } from "@/lib/sections";
 import { getSettings } from "@/lib/settings";
+import { mobileMenuFonts, resolveTree } from "@/lib/mobile-menu";
 import { ORACLE_TOOLS } from "@/components/oracle/OracleNav";
 
 /** Groups of the phone menu's extra entries (Admin › Features › «menuGroups»). */
@@ -48,11 +49,15 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
   }
   const secondary = extra.filter(keep).map((x) => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon, iconUrl: x.iconUrl, group: groupsOn ? (GROUP_OF[x.href] ?? "grpMore") : undefined }));
   const groupNames = { grpOracle: t("grpOracle"), grpBoutique: t("grpBoutique"), grpHouse: t("grpHouse"), grpMore: t("grpMore") };
+  const mm = st.mobileMenu;
+  const tree = resolveTree(mm.tree, locale, (x) => (shopEnabled || !x.shopOnly) && linkAllowed(x.href, sections), tr);
+  const mmFonts = mm.mode === "tree" ? mobileMenuFonts(mm) : null;
   const roomy = nav.length <= 7;
   const fonts = headerFontsHref(look);
   return (
     <header id="hov-header" className="hov-hd sticky top-0 z-50 border-b border-hairline bg-bg">
       {fonts && <link rel="stylesheet" href={fonts} precedence="default" />}
+      {mmFonts && <link rel="stylesheet" href={mmFonts} precedence="default" />}
       <style id="hov-hd-css" dangerouslySetInnerHTML={{ __html: headerCss(look) }} />
       <HeaderScroll />
       <NavTrail />
@@ -67,8 +72,10 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
             groupNames={groupNames}
             label={t("menu")}
             closeLabel={t("close")}
-            footnote={t("menuNote")}
+            footnote={(mm.mode === "tree" && mm.footnote[locale as "pl"]) || t("menuNote")}
             groupsCfg={st.menuGroups}
+            cfg={{ ...mm, tree: [] }}
+            tree={tree}
           />
           <PrefsMenu className="md:hidden" />
           <nav className="hov-hd-nav hidden items-center gap-5 xl:flex 2xl:gap-7">

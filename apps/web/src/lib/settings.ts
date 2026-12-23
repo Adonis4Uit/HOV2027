@@ -2,6 +2,7 @@ import { normalizePageLook, PAGE_LOOK_DEFAULT, type PageLook } from "./page-look
 import { normalizePodcast, PODCAST_DEFAULT, type Podcast } from "./podcast";
 import { normalizePlus, PLUS_DEFAULT, type VenusPlus } from "./venus-plus";
 import { MENU_GROUPS_DEFAULT, normalizeMenuGroups, type MenuGroups } from "./menu-groups";
+import { MM_DEFAULT, normalizeMobileMenu, type MobileMenuCfg } from "./mobile-menu";
 import { LEGAL_DEFAULT, normalizeLegal, type LegalSettings } from "./legal";
 import { normalizePageVideos, type PageVideos } from "./page-videos";
 import { HEADER_DEFAULT, normalizeHeader, type HeaderStyle } from "./header-style";
@@ -125,6 +126,8 @@ export type SiteSettings = {
   pageVideos: PageVideos;
   /** Phone menu groups: open or closed at first (Admin › Menus › Top menu). */
   menuGroups: MenuGroups;
+  /** Phone and tablet menu: entries with sub-menus, look, effects (Admin › Menus › Phone menu). */
+  mobileMenu: MobileMenuCfg;
   /** HOV APP design and brand (admin only). */
   appBrand: AppBrand;
   sections: Sections;
@@ -201,6 +204,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   videoSet: "custom",
   pageVideos: {},
   menuGroups: MENU_GROUPS_DEFAULT,
+  mobileMenu: MM_DEFAULT,
   appBrand: APP_BRAND_DEFAULT,
   sections: SECTIONS_DEFAULT,
   home: HOME_DEFAULT,
@@ -265,6 +269,7 @@ export async function getSettings(): Promise<SiteSettings> {
       videoSet: VIDEO_PICKS.find((x) => x === m.video_set) ?? "custom",
       pageVideos: normalizePageVideos(m.page_videos),
       menuGroups: normalizeMenuGroups(m.menu_groups),
+      mobileMenu: normalizeMobileMenu(m.mobile_menu),
       features: normalizeFeatures(m.features),
       extras: normalizeExtras(m.extras),
       venusTraits,
