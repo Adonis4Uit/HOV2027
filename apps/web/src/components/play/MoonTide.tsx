@@ -28,21 +28,21 @@ export function MoonTide() {
           float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
           float f3(vec2 p){ return n(p)*.55 + n(p*2.1+3.)*.3 + n(p*4.3+7.)*.15; }
           float lamp(){ return .5 - .5*cos(ph); }
-          vec3 sky(vec2 p){
+          vec3 sky(vec2 p, float disc){
             vec3 c = mix(vec3(.10,.13,.27), vec3(.015,.02,.06), smoothstep(-.1, 1., p.y)); c += vec3(.20,.12,.20)*exp(-max(p.y,0.)*7.);
             vec2 g = p*26., id = floor(g); float s = step(.93, h(id)); vec2 o = fract(g)-.5-(vec2(h(id+3.), h(id+9.))-.5)*.6; c += s*smoothstep(.09, 0., length(o))*(.45+.35*sin(t*1.4+h(id)*40.))*smoothstep(.02,.3,p.y);
             vec2 m = p-vec2(0., .52); float R = .165, r = length(m);
             c += vec3(.75,.80,1.)*(.05+.22*lamp())*exp(-max(r-R,0.)*5.);
-            if(r < R){ float z = sqrt(R*R-r*r); vec3 q = vec3(m, z)/R, L = vec3(sin(ph), 0., -cos(ph)); float k = smoothstep(-.06, .16, dot(q, L)); float cr = f3(q.xy*4.+vec2(3.,1.)); vec3 b = mix(vec3(.96,.93,.86), vec3(.62,.62,.66), smoothstep(.42,.68,cr)); c = mix(vec3(.05,.06,.11), b, k)*smoothstep(R, R-.006, r) + c*(1.-smoothstep(R, R-.006, r)); }
+            if(disc > .5 && r < R){ float z = sqrt(R*R-r*r); vec3 q = vec3(m, z)/R, L = vec3(sin(ph), 0., -cos(ph)); float k = smoothstep(-.06, .16, dot(q, L)); float cr = f3(q.xy*4.+vec2(3.,1.)); vec3 b = mix(vec3(.96,.93,.86), vec3(.62,.62,.66), smoothstep(.42,.68,cr)); c = mix(vec3(.05,.06,.11), b, k)*smoothstep(R, R-.006, r) + c*(1.-smoothstep(R, R-.006, r)); }
             return c; }
           void main(){
             vec2 p = vec2(v.x*asp, v.y); float hz = .04; vec3 c;
-            if(p.y > hz) c = sky(p - vec2(0., 0.));
+            if(p.y > hz) c = sky(p, 1.);
             else {
               float z = 1./(hz-p.y+.045), x = p.x*z; // the plane of the sea
               float w = f3(vec2(x*1.1, z*1.9 + t*.55)) + .5*f3(vec2(x*2.7 - t*.22, z*4.1 + t*.8));
               float slope = (w-.72)*.5;
-              vec3 re = sky(vec2(p.x + slope*.35, clamp(2.*hz-p.y + abs(slope)*.55, .06, 1.2)));
+              vec3 re = sky(vec2(p.x + slope*.35, clamp(2.*hz-p.y + abs(slope)*.55, .06, 1.2)), 0.);
               float fr = .25 + .75*exp(-(hz-p.y)*2.6);
               c = mix(vec3(.01,.045,.075), re, fr*.8);
               float path = exp(-pow(p.x/(.06+.42*(hz-p.y)), 2.))*smoothstep(.60,.98,w); c += vec3(1.,.93,.78)*path*(.15+1.25*lamp());
@@ -50,7 +50,7 @@ export function MoonTide() {
               float bank = -.92 + (1.-lv)*.46 + .10*sin(p.x*1.6+.7) + .05*sin(p.x*3.7) + .035*sin(t*.65 + p.x*1.3);
               float e = p.y - bank;
               vec3 sand = mix(vec3(.17,.14,.15), vec3(.36,.30,.27), f3(p*vec2(9.,22.))) * (.55+.65*lamp()); sand *= .75 + .25*n(p*170.);
-              float wet = smoothstep(-.17, 0., e); sand = mix(sand, sand*.5 + sky(vec2(p.x, .35))*.22, wet);
+              float wet = smoothstep(-.17, 0., e); sand = mix(sand, sand*.5 + sky(vec2(p.x, .35), 0.)*.22, wet);
               c = mix(sand, c, smoothstep(-.004, .02, e));
               float foam = smoothstep(.055, 0., abs(e-.012 - (n(vec2(p.x*13., t*.3))-.5)*.05))*smoothstep(.36,.62, f3(vec2(p.x*22., e*46.-t*.25))); c = mix(c, vec3(.88,.92,.98)*(.45+.55*lamp()), foam*.85);
             }

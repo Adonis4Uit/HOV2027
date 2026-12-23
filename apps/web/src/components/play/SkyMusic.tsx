@@ -10,8 +10,12 @@ import { cn } from "@/lib/cn";
 
 const BODY = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"] as const;
 const GLYPH = ["☉", "☽", "☿", "♀", "♂", "♃", "♄"], TINT = ["#FFC94D", "#DDE6FF", "#9FD8C8", "#FF8FB0", "#FF7A5C", "#C9A0FF", "#CDB27A"];
-const STEP = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26], BASE = [57, 69, 69, 64, 52, 45, 45], R = [118, 100, 84, 132, 148, 164, 164], ROUND = 11;
+const STEP = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26], BASE = [57, 69, 69, 64, 52, 45, 45], LANES = [148, 118, 88, 58], ROUND = 11;
 type P = { lon: number; sign: Sign };
+// Counter-clockwise, as in a chart.
+const xy = (lon: number, r: number): [number, number] => { const a = (lon * Math.PI) / 180; return [200 + Math.cos(a) * r, 200 - Math.sin(a) * r]; };
+/** Planets close to each other stand on different rings, so that every one can be seen and tapped. */
+function places(pos: P[]): [number, number][] { const out: [number, number][] = []; for (const p of pos) { const all = LANES.map((r) => xy(p.lon, r)), room = (q: [number, number]) => Math.min(999, ...out.map((o) => Math.hypot(o[0] - q[0], o[1] - q[1]))); out.push(all.find((q) => room(q) > 29) ?? all.sort((a, b) => room(b) - room(a))[0]!); } return out; }
 
 export function SkyMusic() {
   const t = useTranslations("SkyMusic"), tb = useTranslations("Astrology.bodies"), ts = useTranslations("Signs");
@@ -48,17 +52,16 @@ export function SkyMusic() {
     id = requestAnimationFrame(run); return () => cancelAnimationFrame(id);
   }, [play, pos]);
   useEffect(() => { const hush = () => { if (document.hidden) setPlay(false); }; document.addEventListener("visibilitychange", hush); return () => { document.removeEventListener("visibilitychange", hush); void ac.current?.close().catch(() => {}); ac.current = null; }; }, []);
-  // Counter-clockwise from the left, as in a chart.
-  const xy = (lon: number, r: number): [number, number] => { const a = (lon * Math.PI) / 180; return [200 + Math.cos(a) * r, 200 - Math.sin(a) * r]; };
+  const at2 = pos ? places(pos) : [];
   return (
     <div className="grid items-center gap-8 overflow-hidden rounded-[22px] bg-[radial-gradient(70%_80%_at_30%_35%,#1f2a4d,#0A0C18)] p-6 text-[#EDF0FF] md:grid-cols-2 md:p-12">
       <svg viewBox="0 0 400 400" className="mx-auto block w-full max-w-[420px]" role="group" aria-label={t("title")}>
         <circle cx="200" cy="200" r="192" fill="none" stroke="#C9A46A" strokeWidth="1.2" /><circle cx="200" cy="200" r="174" fill="none" stroke="#C9A46A" strokeOpacity=".45" />
         {SIGNS.map((s, i) => { const [a, b] = xy(i * 30, 174), [c, d] = xy(i * 30, 192), [e, f] = xy(i * 30 + 15, 183); return <g key={s} aria-hidden><path d={`M${a} ${b}L${c} ${d}`} stroke="#C9A46A" /><text x={e} y={f + 5} textAnchor="middle" fontSize="13" fill="#E9CF9A">{"♈♉♊♋♌♍♎♏♐♑♒♓"[i]}{"\uFE0E"}</text></g>; })}
-        {[84, 118, 148].map((r) => <circle key={r} cx="200" cy="200" r={r} fill="none" stroke="#fff" strokeOpacity=".08" />)}
+        {LANES.map((r) => <circle key={r} cx="200" cy="200" r={r} fill="none" stroke="#fff" strokeOpacity=".08" />)}
         <g ref={hand} aria-hidden><path d="M200 200H372" stroke="#FFE3A3" strokeWidth="1.6" /><path d="M200 200L370 178A172 172 0 0 1 372 200Z" fill="#FFE3A3" opacity=".1" /></g>
         <circle cx="200" cy="200" r="7" fill="#E9C987" />
-        {pos?.map((p, i) => { const [a, b] = xy(p.lon, R[i]!), on = lit === i; return (
+        {pos?.map((p, i) => { const [a, b] = at2[i]!, on = lit === i; return (
           <g key={BODY[i]} role="button" tabIndex={0} aria-label={`${tb(BODY[i]!)}, ${ts(p.sign)}`} onClick={() => note(i)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); note(i); } }} className="cursor-pointer">
             <circle cx={a} cy={b} r="24" fill="transparent" /><circle cx={a} cy={b} r={on ? 28 : 13} fill={TINT[i]} opacity={on ? 0.28 : 0} style={{ transition: "all .5s ease-out" }} />
             <circle cx={a} cy={b} r="13" fill={on ? TINT[i] : "#141A33"} stroke={TINT[i]} strokeWidth="1.6" /><text x={a} y={b + 5.5} textAnchor="middle" fontSize="15" fill={on ? "#141A33" : TINT[i]}>{GLYPH[i]}{"\uFE0E"}</text>
