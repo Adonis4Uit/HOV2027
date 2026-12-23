@@ -1,6 +1,6 @@
 # Messaggio per riprendere (da incollare in un nuovo account Claude)
 
-> Aggiornato alla fine di ogni sessione. Ultimo: sessione 39, 23/12/2026 ore 20:20.
+> Aggiornato alla fine di ogni sessione. Ultimo: sessione 39, chiusa il 23/12/2026 ore 20:30 (passaggio a un altro account).
 > Il sito online è l'ultimo commit di `main`: tutto pubblicato, niente lasciato a metà.
 
 ```
@@ -55,12 +55,16 @@ Seconda parte della sera (dalle 19:03 alle 19:36 mie richieste, tutte fatte): to
 pagine; effetti rifatti (sette gruppi, 61 scelte, «Torna al predefinito» per ognuno); 3D che non partivano; «Il cielo di
 oggi»; planetario nuovo con zoom, stelle e pianeti da toccare; libro 3D con sette scene; arazzo e caleidoscopio; mazzi
 dei tarocchi (di base sempre House of Venus, scelta nell'account, «Old system method» in Admin); pagina Venere più ricca.
+Alle 20:05–20:07 ho segnalato: striscia sotto il menu che lampeggia (avviso di prova, «Venere in…») e riga chiara
+verticale nella pagina Venere. La riga era dentro la foto (un collage) e la foto è cambiata. Per il lampeggio la causa più
+probabile è la memoria video del telefono: animazioni alleggerite, ma va confermato sul mio telefono.
 Non provato con un accesso vero: «Duplica», stampa su carta, «AI al lavoro» con un report vero, primo avviso di prezzo,
 avviso della domenica, suono e microfono sul telefono, fluidità dei nuovi 3D sul mio telefono,
 planetario puntando il telefono verso il cielo, voce del planetario, scelta del mazzo nell'account.
 
 5) COSA FARE (in ordine) — sempre sito e HOV APP insieme, ogni novità con interruttore e riga in Novità
-a. Chiedimi com'è andata sul telefono e correggi quello che non va.
+a. Chiedimi per prima cosa se la striscia sotto il menu lampeggia ancora e se le pagine si aprono senza lampi. Se sì, i
+   passi successivi sono scritti in HANDOFF, 23/12 20:20. Poi correggi il resto che non va sul telefono.
 b. L'ELENCO NUMERATO in cima a docs/it/LISTA-LAVORI.md: fai SOLO quelle a cui dico sì. Devo ancora rispondere sulla 2 e
    sulle 14–57 (la 31 è già fatta con gli effetti nuovi): chiedimele, NON cominciarle da solo (il 22/12 un «fai tutto» era stato preso come sì a tutto: sbagliato).
 c. Fatto il 23/12 sera: filtro per occasione nel negozio (colonna applicata dopo il mio sì) e tutti i 3D delle ultime due

@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "no-blink", date: "2026-12-23", area: "site", page: "/venus", admin: "/admin/theme",
+    title: l("Telefon: bez migania pod menu", "Phones: no more blinking under the menu", "Telefono: niente più lampeggi sotto il menu"),
+    what: l("Pasek pod menu stoi spokojnie, okładki na telefonie są lżejsze, a animacje poza ekranem odpoczywają. Z okładki strony Wenus zniknęła jasna pionowa smuga.", "The strip under the menu stands still, covers are lighter on phones and animations out of sight rest. The light vertical band is gone from the cover of the Venus page.", "La striscia sotto il menu resta ferma, le copertine sul telefono sono più leggere e le animazioni fuori dallo schermo riposano. Dalla copertina della pagina Venere è sparita la riga chiara verticale."),
+    where: l("Wszystkie strony na telefonie.", "All pages, on phones.", "Tutte le pagine, sul telefono.") },
   { id: "page-fx", date: "2026-12-23", area: "site", page: "/", admin: "/admin/theme",
     title: l("Efekty stron: siedem grup, 61 wyborów", "Page effects: seven groups, 61 choices", "Effetti delle pagine: sette gruppi, 61 scelte"),
     what: l("Zniknął biały błysk przy otwieraniu stron. Nowe: zmiana strony (10), otwarcie strony (11), przewijanie, dotyk palca, iskry, wskaźnik i niebo. Każda grupa ma «Przywróć domyślne», a efekt widać od razu po dotknięciu.", "The white flash when pages opened is gone. New: page change (10), page opening (11), scrolling, touch of the finger, sparkles, pointer and sky. Each group has «Back to the default», and an effect plays as soon as you tap it.", "È sparito il lampo bianco quando si aprono le pagine. Nuovi: passaggio tra le pagine (10), apertura della pagina (11), scorrimento, tocco del dito, scintille, puntatore e cielo. Ogni gruppo ha «Torna al predefinito» e l'effetto parte appena lo tocchi."),

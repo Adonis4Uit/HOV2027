@@ -25,8 +25,10 @@
 - [x] (19:29) Papiro che si srotola meglio; titolo e testo sopra il caleidoscopio; divisori sopra e sotto
 - [x] (19:36) Mazzi dei tarocchi: di base sempre House of Venus in tutto il sito, il mazzo scelto vale solo nella pagina; in Admin si torna a «Old system method»; nelle impostazioni dell'account sezione Tarocchi con scelta animata a ventaglio
 - [x] (20:00) Errore visto il 21/12 nella pagina Profilo («ora non valida»): sistemato
-- [ ] (20:05) La striscia sotto il menu (avviso di prova, «Venere in Scorpione») lampeggia e sparisce quando si apre una pagina; pezzo di foto più chiaro a destra in Letture
-- [ ] (20:07) Pagina Venere, in alto: togliere la striscia chiara verticale in mezzo all'intestazione (c'era da molte sessioni)
+- [x] (20:05, da confermare sul telefono) La striscia sotto il menu (avviso di prova, «Venere in Scorpione») lampeggia e sparisce quando si apre una pagina; pezzo di foto più chiaro a destra in Letture
+- [x] (20:07) Pagina Venere, in alto: togliere la striscia chiara verticale in mezzo all'intestazione (c'era da molte sessioni)
+- [ ] Se il lampeggio c'è ancora: alleggerire la Home (strisce larghe e strati della copertina)
+- [ ] Cercare nelle immagini del set 2 e 3 altri collage con la riga bianca in mezzo, come quello della pagina Venere
 - [ ] Da provare sul telefono vero: fluidità, dito nell'acqua, zoom, planetario puntando il telefono verso il cielo, voce del planetario, effetti delle pagine
 
 ## ELENCO NUMERATO (23/12 ore 17:50, controllato nel codice, mandato ad Adonis)
