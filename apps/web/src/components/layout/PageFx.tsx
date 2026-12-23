@@ -58,12 +58,13 @@ export function EnterLayer({ kind, n }: { kind: EnterFx; n: number }) {
 export function runEnter(kind: EnterFx, back = false, el: HTMLElement | null = Array.from(document.querySelectorAll<HTMLElement>(".hov-page")).pop() ?? null) {
   if (!el?.animate || kind === "none" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const mid = `${Math.round(window.scrollY + window.innerHeight * 0.42)}px`, w = back ? -1 : 1, ease = "cubic-bezier(.2,.75,.2,1)";
-  const [from, ms]: [Keyframe, number] =
-    kind === "zoom" ? [{ transform: "scale(.94)", transformOrigin: `50% ${mid}`, opacity: 0.6 }, 560]
-    : kind === "slide" ? [{ transform: `translate3d(${w * 16}%,0,0)`, opacity: 0.5 }, 520]
-    : kind === "turn" ? [{ transform: `perspective(1500px) rotateY(${w * -24}deg)`, transformOrigin: `${back ? 100 : 0}% ${mid}`, opacity: 0.6 }, 680]
-    : kind === "rise" ? [{ transform: "translate3d(0,26px,0)", opacity: 0.55 }, 520]
-    : [{ transform: "scale(1.015)", transformOrigin: `50% ${mid}` }, 620];
-  const to: Keyframe = { transform: kind === "turn" ? "perspective(1500px) rotateY(0deg)" : kind === "slide" || kind === "rise" ? "translate3d(0,0,0)" : "scale(1)", opacity: 1, ...(from.transformOrigin ? { transformOrigin: from.transformOrigin } : {}) };
-  el.animate([{ ...from, opacity: from.opacity ?? 1 }, to], { duration: ms, easing: ease });
+  // Only movement, no transparency: the colour of the page under it would show for a moment as a flash.
+  const [from, to, ms]: [Keyframe, Keyframe, number] =
+    kind === "zoom" ? [{ transform: "scale(.93)" }, { transform: "scale(1)" }, 560]
+    : kind === "slide" ? [{ transform: `translate3d(${w * 22}%,0,0)` }, { transform: "translate3d(0,0,0)" }, 540]
+    : kind === "turn" ? [{ transform: `perspective(1500px) rotateY(${w * -26}deg)` }, { transform: "perspective(1500px) rotateY(0deg)" }, 700]
+    : kind === "rise" ? [{ transform: "translate3d(0,30px,0)" }, { transform: "translate3d(0,0,0)" }, 540]
+    : [{ transform: "scale(1.02)" }, { transform: "scale(1)" }, 640];
+  const transformOrigin = `${kind === "turn" ? (back ? 100 : 0) : 50}% ${mid}`;
+  el.animate([{ ...from, transformOrigin }, { ...to, transformOrigin }], { duration: ms, easing: ease });
 }

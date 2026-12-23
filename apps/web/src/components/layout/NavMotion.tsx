@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import type { EnterFx, NavFx } from "@/lib/page-fx";
+import { shellOf } from "@/lib/shells";
 import { EnterLayer, NavCover, runEnter, SEE_THROUGH, type CoverLook, type CoverState } from "./PageFx";
 
 const strip = (p: string) => {
@@ -39,22 +40,45 @@ export function NavMotion({ fx = "orb", enter = "rise", look }: { fx?: NavFx; en
   const finish = () => { target.current = null; calmGuard(); open(); setLine((s) => (s === "on" ? "done" : s)); later(() => setLine("idle"), 650); };
 
   useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    /** The link of a click that changes page, or null. */
+    const pageLink = (e: MouseEvent): { a: HTMLAnchorElement; url: URL } | null => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
       const a = (e.target as Element | null)?.closest?.("a");
-      if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+      if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download") || a.hasAttribute("data-nopage")) return null;
       const href = a.getAttribute("href") ?? "";
-      if (!href.startsWith("/") || href.startsWith("//")) return;
+      if (!href.startsWith("/") || href.startsWith("//")) return null;
       const url = new URL(href, location.href);
-      if (url.pathname === location.pathname || NOT_A_PAGE.test(url.pathname)) return;
-      // next/link stops the browser's own loading for every page it opens, so a prevented click is still a page change;
-      // the few links that open something else instead say so with data-nopage, the others stop the click before it gets here.
-      if (a.hasAttribute("data-nopage")) return;
+      return url.pathname === location.pathname || NOT_A_PAGE.test(url.pathname) || shellOf(url.pathname) !== shellOf(location.pathname) ? null : { a, url };
+    };
+    let again = false; // the click we give back once the cover is closed
+    // A full cover first closes on the old page, then the link opens: otherwise a page already in memory would change under
+    // the eyes while the curtain is still closing.
+    const onHold = (e: MouseEvent) => {
+      const { fx: f } = cfg.current;
+      if (again || SEE_THROUGH.has(f) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const l = pageLink(e);
+      if (!l || (e.target as Element).closest("button")) return;
+      e.preventDefault(); e.stopPropagation();
+      clear(); calmGuard(); target.current = null;
+      setLine("on"); setCover("in");
+      later(() => {
+        if (!l.a.isConnected) { location.assign(l.url.href); return; }
+        again = true; l.a.click(); again = false;
+        // The link had something else to do (a swipe, a sheet): the cover opens again on the same page.
+        if (!target.current) { open(); setLine("idle"); }
+      }, CLOSE);
+    };
+    const onClick = (e: MouseEvent) => {
+      const l = pageLink(e);
+      if (!l) return;
+      // Last of all, after every handler of the page. next/link stops the browser's own loading for every page it opens, so a
+      // prevented click is still a page change; the few links that open something else say so with data-nopage, or stop the click.
+      const { a, url } = l;
       const i = a.dataset.tabIndex !== undefined ? Number(a.dataset.tabIndex) : null;
       back.current = i !== null && tab.current !== null && i < tab.current;
       if (i !== null) tab.current = i;
       clear(); calmGuard();
-      target.current = { path: strip(url.pathname), at: performance.now(), hash: !!url.hash };
+      target.current = { path: strip(url.pathname), at: performance.now() - (again ? REST - 140 : 0), hash: !!url.hash };
       setLine("on");
       if (cfg.current.fx !== "none" && !matchMedia("(prefers-reduced-motion: reduce)").matches) setCover("in");
       // A page that takes too long: the cover opens again on the old page and the line goes on for a while.
@@ -63,10 +87,12 @@ export function NavMotion({ fx = "orb", enter = "rise", look }: { fx?: NavFx; en
     const onPop = () => { back.current = true; };
     // Coming back with the browser's own memory of the page: nothing may be left over it.
     const onShow = (e: PageTransitionEvent) => { if (e.persisted) { clear(); calmGuard(); target.current = null; setCover(""); setLine("idle"); } };
-    window.addEventListener("click", onClick); // last of all, after every handler of the page
+    window.addEventListener("click", onHold, true);
+    window.addEventListener("click", onClick);
     window.addEventListener("popstate", onPop);
     window.addEventListener("pageshow", onShow);
     return () => {
+      window.removeEventListener("click", onHold, true);
       window.removeEventListener("click", onClick);
       window.removeEventListener("popstate", onPop);
       window.removeEventListener("pageshow", onShow);
@@ -88,7 +114,7 @@ export function NavMotion({ fx = "orb", enter = "rise", look }: { fx?: NavFx; en
     if (!tgt) { come(); open(); return; }
     // Another address than the one tapped (a redirect): give a later page a moment, then open anyway.
     const wait = Math.max(0, (SEE_THROUGH.has(f) ? SOFT : REST) - (performance.now() - tgt.at)) + (strip(path) === tgt.path ? 0 : 350);
-    if (SEE_THROUGH.has(f)) { come(); later(finish, f === "none" ? 0 : wait); } else later(() => { come(); finish(); }, Math.max(wait, CLOSE - (performance.now() - tgt.at)));
+    if (SEE_THROUGH.has(f)) { come(); later(finish, f === "none" ? 0 : wait); } else later(() => { come(); finish(); }, wait);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path]);
 

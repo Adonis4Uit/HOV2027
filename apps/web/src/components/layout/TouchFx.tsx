@@ -67,8 +67,8 @@ export function TapMark({ kind }: { kind: TapFx }) {
     const layer = layerOf();
     // «click», not «touch»: scrolling with the finger leaves nothing. A key press has no place (detail 0).
     const on = (e: MouseEvent) => { if (e.detail) playTap(layer, kind, e.clientX, e.clientY); };
-    document.addEventListener("click", on, true);
-    return () => { document.removeEventListener("click", on, true); layer.remove(); };
+    window.addEventListener("click", on, true);
+    return () => { window.removeEventListener("click", on, true); layer.remove(); };
   }, [kind]);
   return null;
 }
