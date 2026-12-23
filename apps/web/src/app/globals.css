@@ -456,6 +456,26 @@ html[data-bottombar] .hov-dock { bottom: calc(5rem + env(safe-area-inset-bottom)
 @keyframes hov-ball { to { transform: translate3d(-50%, 0, 0); } }
 @media (prefers-reduced-motion: reduce) { .hov-ball > i { animation: none; } }
 
+/* The planetarium (Planetarium.tsx, lib/planetarium-scene.ts): names over the sky, the ring round what is chosen, the first hint. */
+.hov-dome { touch-action: none; }
+.hov-skytag { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 14px; line-height: 1.1; color: #cfd8f5; text-shadow: 0 0 4px #04030a, 0 0 9px #04030a, 0 1px 2px #04030a; will-change: transform; }
+.hov-skytag[hidden], .hov-skymark[hidden] { display: none; }
+.hov-skytag--body { font-size: 16px; font-weight: 600; color: #fff; }
+.hov-skytag--zodiac { font-family: var(--font-display, serif); font-size: 21px; color: #f0d594; opacity: .95; }
+.hov-skytag--figure { font-family: var(--font-display, serif); font-size: 16px; color: #a9bbea; opacity: .78; }
+.hov-skytag--star { font-size: 13px; color: #e6eaff; opacity: .85; }
+.hov-skytag--dir { font-size: 17px; font-weight: 600; color: #f1d08c; }
+.hov-skymark { position: absolute; left: 0; top: 0; }
+.hov-skymark::before, .hov-skymark::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #f1d08c; }
+.hov-skymark::before { border-color: #f1d08c transparent; animation: hov-spin 5s linear infinite; }
+.hov-skymark::after { animation: hov-skyping 2s ease-out infinite; }
+@keyframes hov-skyping { from { transform: scale(1); opacity: .8; } to { transform: scale(1.55); opacity: 0; } }
+.hov-dome__ring { animation: hov-dome-ring 1.6s linear infinite; }
+@keyframes hov-dome-ring { to { stroke-dashoffset: -22; } }
+.hov-dome__hand { animation: hov-dome-hand 2.8s ease-in-out infinite; }
+@keyframes hov-dome-hand { 0%, 100% { transform: translateX(-34px); } 50% { transform: translateX(34px); } }
+@media (prefers-reduced-motion: reduce) { .hov-skymark::before, .hov-skymark::after, .hov-dome__ring, .hov-dome__hand { animation: none; } }
+
 /* Printing one part of a page (PrintButton): everything else is hidden, colours kept. */
 @media print {
   html.hov-print body * { visibility: hidden !important; }
