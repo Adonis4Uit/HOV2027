@@ -1,3 +1,6 @@
+import { Astrolabe } from "@/components/play/Astrolabe";
+import { PaletteFan } from "@/components/play/PaletteFan";
+import { Pigments } from "@/components/play/Pigments";
 import { ColourGame } from "@/components/play/ColourGame";
 import { MoonTide } from "@/components/play/MoonTide";
 import { SkyMusic } from "@/components/play/SkyMusic";
@@ -89,7 +92,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
   const f = settings.features;
   const chapters = ([
     ["sky", true], ["horoscope", settings.lab.horoscope], ["hour", settings.plus.tools.hour], ["clock", f.astralClock !== false], ["seasons", settings.plus.tools.seasons],
-    ["moon", true], ["retro", true], ["venus-star", f.venusStar !== false], ["atlas", f.venusAtlas !== false], ["eclipses", true], ["tide", f.moonTide !== false], ["glass", f.stainedChart !== false], ["music", f.skyMusic !== false], ["dice", f.skyDice !== false], ["quiz", true], ["memory", f.signMemory !== false], ["colours", f.colourGame !== false], ["tools", TOOLS.some((x) => settings.sections[x.key])],
+    ["moon", true], ["retro", true], ["venus-star", f.venusStar !== false], ["atlas", f.venusAtlas !== false], ["eclipses", true], ["tide", f.moonTide !== false], ["astrolabe", f.astrolabe !== false], ["glass", f.stainedChart !== false], ["music", f.skyMusic !== false], ["dice", f.skyDice !== false], ["quiz", true], ["memory", f.signMemory !== false], ["colours", f.colourGame !== false], ["pigments", f.pigments !== false], ["fan", f.paletteFan !== false], ["tools", TOOLS.some((x) => settings.sections[x.key])],
   ] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   const sky = skyNow();
   const now = new Date();
@@ -327,11 +330,14 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
 
       {/* ——— Element quiz ——— */}
       {f.moonTide !== false && <section id="tide" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><MoonTide /></section>}
+      {f.astrolabe !== false && <section id="astrolabe" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><Astrolabe /></section>}
       {f.stainedChart !== false && <section id="glass" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><StainedChart /></section>}
       {f.skyMusic !== false && <section id="music" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><SkyMusic /></section>}
       {f.skyDice !== false && <section id="dice" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><SkyDice /></section>}
       {f.signMemory !== false && <section id="memory" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><SignMemory /></section>}
       {f.colourGame !== false && <section id="colours" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><ColourGame /></section>}
+      {f.pigments !== false && <section id="pigments" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><Pigments /></section>}
+      {f.paletteFan !== false && <section id="fan" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><PaletteFan /></section>}
       <section id="quiz" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
         <ElementQuiz cover={ui["decor.elements"]} />
       </section>

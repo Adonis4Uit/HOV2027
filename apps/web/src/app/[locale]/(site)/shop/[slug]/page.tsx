@@ -1,3 +1,4 @@
+import { WishBalance } from "@/components/shop/WishBalance";
 import { MakeOffer } from "@/components/shop/MakeOffer";
 import { PricePerWear } from "@/components/shop/PricePerWear";
 import { FabricPicker } from "@/components/shop/FabricStage";
@@ -261,9 +262,10 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             {siteSettings.features.fabric3d !== false && cloth && <FabricPicker fold className="mt-6" list={[cloth]} names={{ [cloth]: tcare(`f.${cloth}.name`) }} labels={{ hint: tf("hint"), touch: tf("touch"), close: tf("close") }} />}
             <TrackView item={{ slug: p.slug, title: p.title, image: typeof image === "string" ? image : (image?.src ?? null), price: pln.format(p.price) }} />
 
-            {!p.sold && (siteSettings.features.pricePerWear !== false || siteSettings.features.makeOffer) && (
+            {!p.sold && (siteSettings.features.pricePerWear !== false || siteSettings.features.wishBalance !== false || siteSettings.features.makeOffer) && (
               <div className="mt-8 border-b border-hairline">
                 {siteSettings.features.pricePerWear !== false && <PricePerWear price={locale === "pl" ? p.price : p.priceEur} currency={locale === "pl" ? "PLN" : "EUR"} />}
+                {siteSettings.features.wishBalance !== false && <WishBalance />}
                 {siteSettings.features.makeOffer && !p.reserved && siteSettings.shopEnabled && <MakeOffer slug={p.slug} title={p.title} price={locale === "pl" ? p.price : p.priceEur} currency={locale === "pl" ? "PLN" : "EUR"} />}
               </div>
             )}

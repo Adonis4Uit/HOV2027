@@ -9,6 +9,12 @@ Idee non ancora costruite, prese dalle 95 del 22/12, dalle 120 e dalle 50 del 20
 un sì a tutte: Adonis invece ricorda di doverle ancora scegliere. Quando dice «togli il N», segnarlo qui e in IDEE.md.
 **Attenzione:** questi numeri valgono solo per questo elenco.
 
+**Risposte di Adonis (23/12 ore 17:37–17:42)**
+- **Sì:** 1 albero, 3 bilancia, 4 astrolabio, 5 pigmenti con tante opzioni, 6 lampadario (pagine dei pianeti), 7 filo d'oro («penso di sì»), 8 ventaglio, 9 globo dei tessuti, 11 libro pop-up. Sì anche ad A: report dell'app con o senza immagini piccole, di base con.
+- **In pausa:** 10 fontana, 12 giradischi (costruito, spento), 13 uovo, B buono regalo dal negozio, 60 look per segno (insieme al camerino), ADOStudio AI.
+- **Incerte (per ora no):** 58 archivio delle sfilate · 59 video lookbook (mancano i crediti).
+- **Aspettano la sua risposta:** 2 carillon e tutte dalla 14 alla 57. La 14 (candela) e la 15 (bussola) sono già costruite ma spente.
+
 ### 3D ancora da costruire (13)**
 
 1. Albero della matrice: rami del padre e della madre, arcani come frutti

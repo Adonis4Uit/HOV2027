@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useOracle } from "@/components/matrix/OracleProvider";
+import { Astrolabe } from "./Astrolabe";
 import { CardPuzzle } from "./CardPuzzle";
 import { ColourGame } from "./ColourGame";
 import { DeckCompare } from "./DeckCompare";
@@ -12,14 +13,20 @@ import { MissingNumbers } from "./MissingNumbers";
 import { MoonTide } from "./MoonTide";
 import { NameStars } from "./NameStars";
 import { NightSpread } from "./NightSpread";
+import { OutfitCompass } from "./OutfitCompass";
+import { PaletteFan } from "./PaletteFan";
+import { Pigments } from "./Pigments";
+import { PlanetRecords } from "./PlanetRecords";
 import { ShadowCard } from "./ShadowCard";
 import { SigilMaker } from "./SigilMaker";
 import { SkyMusic } from "./SkyMusic";
 import { TrueFalse } from "./TrueFalse";
+import { WishCandle } from "./WishCandle";
 import { WaxSeal } from "./WaxSeal";
 
 const ROOM = {
   learn: [LearnCard, "XVII", "#4a2b45,#1a0f1f"], puzzle: [CardPuzzle, "▦", "#5b3a1d,#1d1109"], music: [SkyMusic, "♪", "#25345f,#0b0f1f"], tide: [MoonTide, "☽", "#1c3f55,#08131c"],
+  astrolabe: [Astrolabe, "☌", "#27324f,#0A0D18"], pigments: [Pigments, "❀", "#7a3f2a,#1f0f0a"], fan: [PaletteFan, "❋", "#6b2f55,#1b0c16"], candle: [WishCandle, "✶", "#7a4a12,#140a04"], compass: [OutfitCompass, "✥", "#4a2d40,#19111B"], records: [PlanetRecords, "◉", "#5A3319,#170c06"],
   night: [NightSpread, "☁", "#232a56,#090A16"],
   labyrinth: [Labyrinth, "◎", "#2F4A3C,#0D1713"], colours: [ColourGame, "◐", "#7a3148,#200b13"], shadow: [ShadowCard, "☾", "#35234a,#0C0912"], stars: [NameStars, "✦", "#3A2350,#0d0817"],
   seal: [WaxSeal, "✉", "#8E1426,#25070d"], sigil: [SigilMaker, "✧", "#7A2338,#1d070f"], missing: [MissingNumbers, "9", "#4d4420,#15120a"], compare: [DeckCompare, "❖", "#54401f,#171006"], fabrics: [TrueFalse, "✓", "#6B2A3C,#1C0C13"],

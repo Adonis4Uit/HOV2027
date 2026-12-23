@@ -10273,7 +10273,13 @@
     "colours": "Gioco dei colori",
     "missing": "Numeri mancanti",
     "seal": "Una lettera sigillata",
-    "night": "Tre minuti prima di dormire"
+    "night": "Tre minuti prima di dormire",
+    "pigments": "Pigmenti",
+    "fan": "Ventaglio delle palette",
+    "astrolabe": "Astrolabio",
+    "candle": "Candela",
+    "compass": "Bussola dell'outfit",
+    "records": "Dischi dei pianeti"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -11793,5 +11799,187 @@
       }
     },
     "note": "Lo studio EuRIC è stato commissionato dal settore del riuso tessile. I numeri non descrivono un singolo capo del nostro negozio: dipendono dal tessuto, dal viaggio, dai lavaggi e da quanto spesso lo indossi."
+  },
+  "Pigments": {
+    "title": "La bottega dei pigmenti",
+    "lead": "Le tre polveri della tua Venere e, accanto, bianco, ocra e nero. Aggiungi un cucchiaino alla volta e nel mortaio nasce una tinta nuova.",
+    "sign": "Segno di Venere",
+    "bowls": "Ciotole",
+    "add": "Aggiungi un cucchiaino della polvere {n}",
+    "less": "Togli un cucchiaino della polvere {n}",
+    "near": "È vicina ai colori del segno {sign}.",
+    "empty": "Tocca una ciotola per cominciare. Ci stanno dodici cucchiaini.",
+    "clean": "Pulisci il mortaio",
+    "undo": "Annulla",
+    "luck": "Sorprendimi",
+    "copy": "copia",
+    "copied": "Copiato",
+    "dress": "Un abito nella tua tinta",
+    "cloth": "Tessuto",
+    "c": {
+      "silk": "Seta",
+      "velvet": "Velluto",
+      "wool": "Lana",
+      "leather": "Pelle"
+    },
+    "mates": "Con che cosa portarla",
+    "m": {
+      "0": "per contrasto",
+      "1": "il tono accanto",
+      "2": "uno sfondo calmo"
+    },
+    "name": "Dai un nome alla tinta",
+    "ph": "Vino al tramonto",
+    "mine": "La mia tinta",
+    "save": "Salva l'immagine",
+    "keep": "Mettila sullo scaffale",
+    "saved": "Sullo scaffale",
+    "forget": "Svuota lo scaffale"
+  },
+  "PaletteFan": {
+    "title": "Il ventaglio dei dodici segni",
+    "lead": "Dodici stecche, dodici palette. Aprilo con un dito e scegli un segno.",
+    "tap": "Tocca una stecca per vedere i suoi colori.",
+    "more": "Vedi il segno"
+  },
+  "Astrolabe": {
+    "title": "L'astrolabio",
+    "lead": "L'antico strumento di marinai e astrologi, e funziona davvero: la parte chiara è il cielo sopra la tua città, quella scura sta sotto l'orizzonte. Il sud è in alto.",
+    "city": "Città",
+    "now": "Adesso",
+    "hour": "Ora",
+    "up": "Sopra l'orizzonte: {list}.",
+    "none": "Adesso nessun pianeta è sopra l'orizzonte.",
+    "day": "Il Sole è ancora vicino: le stelle non si vedono.",
+    "stars": "Cerca queste stelle: {list}."
+  },
+  "WishCandle": {
+    "title": "Soffia sulla candela",
+    "lead": "Pensa a un desiderio. Poi soffia verso il telefono, oppure tieni premuto il pulsante.",
+    "hold": "Tieni premuto per soffiare",
+    "mic": "Soffia davvero",
+    "deaf": "Spegni il microfono",
+    "now": "Ti ascolto. Soffia a lungo e con calma, vicino al microfono.",
+    "no": "Il microfono non è disponibile. Usa l'altro pulsante.",
+    "private": "Il microfono si accende solo se dici di sì. Il suono resta sul dispositivo e non viene registrato.",
+    "done": "Il fumo è salito insieme al desiderio. Non dirlo a nessuno.",
+    "again": "Riaccendila"
+  },
+  "OutfitCompass": {
+    "title": "La bussola di oggi",
+    "lead": "Tre anelli: colore, forma e tessuto. Falli girare e si fermano dove indica la giornata.",
+    "find": "Cerca il nord",
+    "colour": "Colore",
+    "shape": "Forma",
+    "fabric": "Tessuto",
+    "turning": "Gira su di te con il telefono: gli anelli ti seguono.",
+    "tomorrow": "Domani indicherà altro.",
+    "shapes": [
+      "dritta",
+      "a trapezio",
+      "a portafoglio",
+      "morbida",
+      "in vita",
+      "lunga",
+      "corta",
+      "a strati"
+    ],
+    "fabrics": [
+      "seta",
+      "lana",
+      "lino",
+      "velluto",
+      "cotone",
+      "pelle",
+      "pizzo",
+      "cashmere"
+    ],
+    "colours": [
+      "ciliegia",
+      "rosa",
+      "miele",
+      "verde bottiglia",
+      "blu notte",
+      "viola",
+      "ecru",
+      "nero"
+    ],
+    "why": [
+      "Un colore che parla per primo. Ne basta poco: un rossetto, un foulard, le scarpe.",
+      "Un giorno dal tono gentile. Mettilo con qualcosa di maschile: è più interessante.",
+      "Calore quando fuori è grigio. Sta bene vicino al viso.",
+      "Calma con carattere. Con nero e oro la sera, con l'ecru di giorno.",
+      "Per quando hai una conversazione importante. Dà fiducia senza gridare.",
+      "Il colore dell'immaginazione. Oggi puoi unire due cose che non hai mai messo insieme.",
+      "Una pagina pulita. Oggi lascia parlare il tessuto, non il colore.",
+      "Linea al posto del colore. Cura il taglio e un solo riflesso di metallo."
+    ]
+  },
+  "PlanetRecords": {
+    "title": "Un disco per ogni giorno",
+    "lead": "Ogni giorno della settimana ha il suo pianeta, e ogni pianeta il suo ritmo. La musica nasce dal vivo, ogni volta diversa.",
+    "pick": "Scegli un disco",
+    "play": "Abbassa la puntina",
+    "stop": "Alza la puntina",
+    "days": [
+      {
+        "d": "Lunedì",
+        "p": "Luna",
+        "say": "Piano e morbido. Comincia la settimana da ciò che è comodo."
+      },
+      {
+        "d": "Martedì",
+        "p": "Marte",
+        "say": "Passo veloce e qualcosa di rosso. Oggi si finisce ciò che era rimandato."
+      },
+      {
+        "d": "Mercoledì",
+        "p": "Mercurio",
+        "say": "Leggero e vivace. Un giorno per messaggi, passeggiate e piccoli scambi."
+      },
+      {
+        "d": "Giovedì",
+        "p": "Giove",
+        "say": "Ampio e generoso. Indossa qualcosa che occupa più spazio."
+      },
+      {
+        "d": "Venerdì",
+        "p": "Venere",
+        "say": "Il suo giorno. Profumo, seta e una cena senza fretta."
+      },
+      {
+        "d": "Sabato",
+        "p": "Saturno",
+        "say": "Profondo e calmo. Anche un armadio in ordine è musica."
+      },
+      {
+        "d": "Domenica",
+        "p": "Sole",
+        "say": "Chiaro e semplice. Esci prima di cambiare idea."
+      }
+    ]
+  },
+  "WishBalance": {
+    "title": "La bilancia di Venere: lo prendo o no?",
+    "lead": "Spunta quello che è vero. Su un piatto «mi serve», sull'altro «mi piace».",
+    "need": "Mi serve",
+    "love": "Mi piace",
+    "q": {
+      "wear": "Ho già tre cose con cui metterlo",
+      "gap": "Nell'armadio non ho niente di simile",
+      "occasion": "Lo indosserò entro un mese",
+      "size": "Le misure corrispondono alle mie",
+      "smile": "Mi fa sorridere quando lo guardo",
+      "me": "Sono davvero io, non è una moda",
+      "touch": "Mi piace questo tessuto sulla pelle",
+      "year": "Fra un anno mi piacerà ancora"
+    },
+    "say": {
+      "none": "Spunta almeno due cose e la bilancia parlerà.",
+      "both": "I due piatti sono pieni. Questo capo lo porterai a lungo.",
+      "good": "L'equilibrio è buono. Ricontrolla le misure e decidi con calma.",
+      "love": "Il cuore pesa di più. Dormici su: se domani ci pensi ancora, è un buon segno.",
+      "need": "La ragione pesa di più. Forse c'è qualcosa che ti serve e ti rende anche felice?"
+    }
   }
 }

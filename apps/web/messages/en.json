@@ -10273,7 +10273,13 @@
     "colours": "Colour game",
     "missing": "Missing numbers",
     "seal": "A sealed letter",
-    "night": "Three minutes before sleep"
+    "night": "Three minutes before sleep",
+    "pigments": "Pigments",
+    "fan": "Fan of palettes",
+    "astrolabe": "Astrolabe",
+    "candle": "Candle",
+    "compass": "Outfit compass",
+    "records": "Planet records"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -11793,5 +11799,187 @@
       }
     },
     "note": "The EuRIC study was commissioned by the textile reuse industry. The figures do not describe a single piece of our shop: they depend on the fabric, the journey, the washing and how often you wear it."
+  },
+  "Pigments": {
+    "title": "The pigment workshop",
+    "lead": "The three powders of your Venus, and beside them white, ochre and black. Add a spoon at a time and a new tint is born in the mortar.",
+    "sign": "Sign of Venus",
+    "bowls": "Bowls",
+    "add": "Add a spoon of powder {n}",
+    "less": "Take away a spoon of powder {n}",
+    "near": "It is closest to the colours of {sign}.",
+    "empty": "Tap a bowl to begin. There is room for twelve spoons.",
+    "clean": "Clean the mortar",
+    "undo": "Undo",
+    "luck": "Surprise me",
+    "copy": "copy",
+    "copied": "Copied",
+    "dress": "A dress in your tint",
+    "cloth": "Fabric",
+    "c": {
+      "silk": "Silk",
+      "velvet": "Velvet",
+      "wool": "Wool",
+      "leather": "Leather"
+    },
+    "mates": "What to wear it with",
+    "m": {
+      "0": "for contrast",
+      "1": "the next tone",
+      "2": "a quiet ground"
+    },
+    "name": "Name your tint",
+    "ph": "Wine at dusk",
+    "mine": "My tint",
+    "save": "Save the picture",
+    "keep": "Put it on the shelf",
+    "saved": "On the shelf",
+    "forget": "Clear the shelf"
+  },
+  "PaletteFan": {
+    "title": "The fan of the twelve signs",
+    "lead": "Twelve ribs, twelve palettes. Open it with a finger and choose a sign.",
+    "tap": "Tap a rib to see its colours.",
+    "more": "See the sign"
+  },
+  "Astrolabe": {
+    "title": "The astrolabe",
+    "lead": "The old instrument of sailors and astrologers, and it really works: the bright part is the sky above your city, the dark one is under the horizon. South is at the top.",
+    "city": "City",
+    "now": "Now",
+    "hour": "Hour",
+    "up": "Above the horizon: {list}.",
+    "none": "No planet is above the horizon now.",
+    "day": "The Sun is still near: the stars cannot be seen.",
+    "stars": "Look for these stars: {list}."
+  },
+  "WishCandle": {
+    "title": "Blow out the candle",
+    "lead": "Think of a wish. Then blow towards the phone, or hold the button.",
+    "hold": "Hold to blow",
+    "mic": "Really blow",
+    "deaf": "Turn off the microphone",
+    "now": "Listening. Blow long and steady, close to the microphone.",
+    "no": "The microphone is not available. Use the other button.",
+    "private": "The microphone turns on only if you say yes. The sound stays on the device and is not recorded.",
+    "done": "The smoke has gone up with your wish. Tell nobody.",
+    "again": "Light it again"
+  },
+  "OutfitCompass": {
+    "title": "The compass of today",
+    "lead": "Three rings: colour, shape and fabric. Set them moving and they stop where the day points.",
+    "find": "Find the north",
+    "colour": "Colour",
+    "shape": "Shape",
+    "fabric": "Fabric",
+    "turning": "Turn round with the phone: the rings follow you.",
+    "tomorrow": "Tomorrow it will point elsewhere.",
+    "shapes": [
+      "straight",
+      "A-line",
+      "wrap",
+      "loose",
+      "waisted",
+      "long",
+      "short",
+      "layers"
+    ],
+    "fabrics": [
+      "silk",
+      "wool",
+      "linen",
+      "velvet",
+      "cotton",
+      "leather",
+      "lace",
+      "cashmere"
+    ],
+    "colours": [
+      "cherry",
+      "pink",
+      "honey",
+      "bottle green",
+      "night blue",
+      "violet",
+      "ecru",
+      "black"
+    ],
+    "why": [
+      "A colour that speaks first. A little is enough: a lipstick, a scarf, shoes.",
+      "A day for a gentle tone. Put it with something masculine, it is more interesting.",
+      "Warmth when it is grey outside. It looks good near the face.",
+      "Calm with character. With black and gold in the evening, with ecru by day.",
+      "For when you have an important talk. It inspires trust without shouting.",
+      "The colour of imagination. Today you can join two things you have never put together.",
+      "A clean page. Let the fabric speak today, not the colour.",
+      "Line instead of colour. Look after the cut and one gleam of metal."
+    ]
+  },
+  "PlanetRecords": {
+    "title": "A record for every day",
+    "lead": "Every day of the week has its planet, and every planet its rhythm. The music is made live, different every time.",
+    "pick": "Choose a record",
+    "play": "Drop the needle",
+    "stop": "Lift the needle",
+    "days": [
+      {
+        "d": "Monday",
+        "p": "Moon",
+        "say": "Slow and soft. Begin the week with what is comfortable."
+      },
+      {
+        "d": "Tuesday",
+        "p": "Mars",
+        "say": "A quick step and something red. Today you finish what was put off."
+      },
+      {
+        "d": "Wednesday",
+        "p": "Mercury",
+        "say": "Light and lively. A day for messages, walks and small exchanges."
+      },
+      {
+        "d": "Thursday",
+        "p": "Jupiter",
+        "say": "Wide and generous. Wear something that takes up more room."
+      },
+      {
+        "d": "Friday",
+        "p": "Venus",
+        "say": "Her own day. Perfume, silk and dinner without hurry."
+      },
+      {
+        "d": "Saturday",
+        "p": "Saturn",
+        "say": "Deep and calm. A tidy wardrobe is music too."
+      },
+      {
+        "d": "Sunday",
+        "p": "Sun",
+        "say": "Bright and simple. Go out before you change your mind."
+      }
+    ]
+  },
+  "WishBalance": {
+    "title": "The scales of Venus: yes or no?",
+    "lead": "Tick what is true. On one pan «I need it», on the other «I love it».",
+    "need": "I need it",
+    "love": "I love it",
+    "q": {
+      "wear": "I already own three things to wear it with",
+      "gap": "I have nothing like it in the wardrobe",
+      "occasion": "I will wear it this month",
+      "size": "The measurements match mine",
+      "smile": "It makes me smile when I look at it",
+      "me": "It is really me, not a fashion",
+      "touch": "I like this fabric on my skin",
+      "year": "I will still like it in a year"
+    },
+    "say": {
+      "none": "Tick at least two things and the scales will speak.",
+      "both": "Both pans are full. You will wear this piece for a long time.",
+      "good": "The balance is good. Check the measurements once more and decide calmly.",
+      "love": "The heart weighs more. Sleep on it: if you still think of it tomorrow, it is a good sign.",
+      "need": "Good sense weighs more. Perhaps there is something that is useful and makes you happy too?"
+    }
   }
 }

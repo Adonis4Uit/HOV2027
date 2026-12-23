@@ -10273,7 +10273,13 @@
     "colours": "Gra kolorów",
     "missing": "Brakujące liczby",
     "seal": "List z pieczęcią",
-    "night": "Trzy minuty przed snem"
+    "night": "Trzy minuty przed snem",
+    "pigments": "Pigmenty",
+    "fan": "Wachlarz palet",
+    "astrolabe": "Astrolabium",
+    "candle": "Świeca",
+    "compass": "Kompas stroju",
+    "records": "Płyty planet"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -11793,5 +11799,187 @@
       }
     },
     "note": "Badanie EuRIC zamówiła branża ponownego użycia tekstyliów. Liczby nie opisują konkretnej rzeczy z naszego sklepu: zależą od tkaniny, drogi, prania i od tego, jak często coś nosisz."
+  },
+  "Pigments": {
+    "title": "Pracownia pigmentów",
+    "lead": "Trzy proszki Twojej Wenus, a obok biel, ochra i czerń. Dodawaj po łyżeczce, a w moździerzu powstanie nowy odcień.",
+    "sign": "Znak Wenus",
+    "bowls": "Miseczki",
+    "add": "Dodaj łyżeczkę proszku {n}",
+    "less": "Odejmij łyżeczkę proszku {n}",
+    "near": "Najbliżej jej do kolorów znaku {sign}.",
+    "empty": "Dotknij miseczki, aby zacząć. Mieści się dwanaście łyżeczek.",
+    "clean": "Umyj moździerz",
+    "undo": "Cofnij",
+    "luck": "Zaskocz mnie",
+    "copy": "kopiuj",
+    "copied": "Skopiowano",
+    "dress": "Sukienka w Twoim odcieniu",
+    "cloth": "Tkanina",
+    "c": {
+      "silk": "Jedwab",
+      "velvet": "Aksamit",
+      "wool": "Wełna",
+      "leather": "Skóra"
+    },
+    "mates": "Z czym ją nosić",
+    "m": {
+      "0": "dla kontrastu",
+      "1": "ton obok",
+      "2": "spokojne tło"
+    },
+    "name": "Nazwij swój odcień",
+    "ph": "Wino o zmierzchu",
+    "mine": "Mój odcień",
+    "save": "Zapisz obraz",
+    "keep": "Odłóż na półkę",
+    "saved": "Na półce",
+    "forget": "Wyczyść półkę"
+  },
+  "PaletteFan": {
+    "title": "Wachlarz dwunastu znaków",
+    "lead": "Dwanaście listków, dwanaście palet. Otwórz go ruchem palca i wybierz znak.",
+    "tap": "Dotknij listka, aby zobaczyć jego kolory.",
+    "more": "Zobacz znak"
+  },
+  "Astrolabe": {
+    "title": "Astrolabium",
+    "lead": "Dawny przyrząd żeglarzy i astrologów, który naprawdę działa: jasna część to niebo nad Twoim miastem, ciemna jest pod horyzontem. Południe jest u góry.",
+    "city": "Miasto",
+    "now": "Teraz",
+    "hour": "Godzina",
+    "up": "Nad horyzontem: {list}.",
+    "none": "Teraz żadna planeta nie jest nad horyzontem.",
+    "day": "Słońce jest jeszcze blisko: gwiazd nie widać.",
+    "stars": "Poszukaj gwiazd: {list}."
+  },
+  "WishCandle": {
+    "title": "Zdmuchnij świecę",
+    "lead": "Pomyśl życzenie. Potem dmuchnij w stronę telefonu albo przytrzymaj przycisk.",
+    "hold": "Przytrzymaj, aby dmuchać",
+    "mic": "Dmuchnij naprawdę",
+    "deaf": "Wyłącz mikrofon",
+    "now": "Słucham. Dmuchnij długo i równo, blisko mikrofonu.",
+    "no": "Mikrofon nie jest dostępny. Użyj przycisku obok.",
+    "private": "Mikrofon włącza się tylko za Twoją zgodą. Dźwięk zostaje na urządzeniu i nie jest nagrywany.",
+    "done": "Dym poleciał w górę razem z życzeniem. Nikomu go nie mów.",
+    "again": "Zapal ponownie"
+  },
+  "OutfitCompass": {
+    "title": "Kompas na dziś",
+    "lead": "Trzy pierścienie: kolor, krój i tkanina. Puść je w ruch, a zatrzymają się tam, gdzie wskazuje dzień.",
+    "find": "Szukaj północy",
+    "colour": "Kolor",
+    "shape": "Krój",
+    "fabric": "Tkanina",
+    "turning": "Obróć się z telefonem: pierścienie idą za Tobą.",
+    "tomorrow": "Jutro wskaże coś innego.",
+    "shapes": [
+      "prosty",
+      "trapez",
+      "kopertowy",
+      "luźny",
+      "w talii",
+      "długi",
+      "krótki",
+      "warstwy"
+    ],
+    "fabrics": [
+      "jedwab",
+      "wełna",
+      "len",
+      "aksamit",
+      "bawełna",
+      "skóra",
+      "koronka",
+      "kaszmir"
+    ],
+    "colours": [
+      "wiśniowy",
+      "różowy",
+      "miodowy",
+      "butelkowa zieleń",
+      "błękit nocy",
+      "fiolet",
+      "ecru",
+      "czerń"
+    ],
+    "why": [
+      "Kolor, który mówi pierwszy. Wystarczy go odrobina: szminka, apaszka, buty.",
+      "Dzień na łagodny ton. Zestaw go z czymś męskim, będzie ciekawiej.",
+      "Ciepło na szaro na dworze. Dobrze wygląda przy twarzy.",
+      "Spokój z charakterem. Z czernią i złotem na wieczór, z ecru w dzień.",
+      "Kiedy masz ważną rozmowę. Budzi zaufanie i nie krzyczy.",
+      "Kolor wyobraźni. Dziś możesz połączyć dwie rzeczy, których nigdy nie łączyłaś.",
+      "Czysta kartka. Niech dziś mówi tkanina, nie kolor.",
+      "Linia zamiast koloru. Zadbaj o krój i jeden błysk metalu."
+    ]
+  },
+  "PlanetRecords": {
+    "title": "Płyta na każdy dzień",
+    "lead": "Każdy dzień tygodnia ma swoją planetę, a każda planeta swój rytm. Muzyka powstaje na żywo, za każdym razem inna.",
+    "pick": "Wybierz płytę",
+    "play": "Opuść igłę",
+    "stop": "Podnieś igłę",
+    "days": [
+      {
+        "d": "Poniedziałek",
+        "p": "Księżyc",
+        "say": "Powoli i miękko. Zacznij tydzień od tego, co wygodne."
+      },
+      {
+        "d": "Wtorek",
+        "p": "Mars",
+        "say": "Szybki krok i coś czerwonego. Dziś kończy się rzeczy odkładane."
+      },
+      {
+        "d": "Środa",
+        "p": "Merkury",
+        "say": "Lekko i ruchliwie. Dzień na wiadomości, spacery i drobne wymiany."
+      },
+      {
+        "d": "Czwartek",
+        "p": "Jowisz",
+        "say": "Szeroko i hojnie. Załóż coś, co zajmuje więcej miejsca."
+      },
+      {
+        "d": "Piątek",
+        "p": "Wenus",
+        "say": "Jej dzień. Perfumy, jedwab i kolacja bez pośpiechu."
+      },
+      {
+        "d": "Sobota",
+        "p": "Saturn",
+        "say": "Głęboko i spokojnie. Porządek w szafie też jest muzyką."
+      },
+      {
+        "d": "Niedziela",
+        "p": "Słońce",
+        "say": "Jasno i prosto. Wyjdź, zanim zdążysz się rozmyślić."
+      }
+    ]
+  },
+  "WishBalance": {
+    "title": "Waga Wenus: wziąć czy nie?",
+    "lead": "Zaznacz to, co jest prawdą. Na jednej szali „potrzebuję”, na drugiej „kocham”.",
+    "need": "Potrzebuję",
+    "love": "Kocham",
+    "q": {
+      "wear": "Mam już trzy rzeczy, z którymi to założę",
+      "gap": "Czegoś takiego w szafie nie mam",
+      "occasion": "Założę to w tym miesiącu",
+      "size": "Wymiary zgadzają się z moimi",
+      "smile": "Uśmiecham się, gdy na to patrzę",
+      "me": "To naprawdę ja, a nie moda",
+      "touch": "Lubię tę tkaninę na skórze",
+      "year": "Za rok też będzie mi się podobać"
+    },
+    "say": {
+      "none": "Zaznacz co najmniej dwie rzeczy, a waga się odezwie.",
+      "both": "Obie szale są pełne. Tę rzecz będziesz nosić długo.",
+      "good": "Równowaga jest dobra. Sprawdź jeszcze raz wymiary i zdecyduj spokojnie.",
+      "love": "Serce waży więcej. Prześpij się z tą myślą: jeśli jutro nadal o tym myślisz, to dobry znak.",
+      "need": "Rozsądek waży więcej. Może jest coś, co i się przyda, i Cię ucieszy?"
+    }
   }
 }
