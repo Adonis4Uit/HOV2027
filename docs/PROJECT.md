@@ -286,3 +286,8 @@ and `docs/HANDOFF.md` session 29.
 - **3D**: every new scene uses `mountStage` (`lib/stage3d.ts`) or, with its own renderer, `glSeat` of `lib/gl-budget.ts`; reflected rooms are made with `studioLight` or `keepRoom`.
 - **Pictures in a plain `<img>`**: always `{...lightImg(src, shownWidth)}` (`lib/light-img.ts`); in three.js `planetMap(url)`. A new page video: keep the original, make a `.light.mp4`
   (`ffmpeg -an -vf scale='min(1280,iw)':-2 -c:v libx264 -crf 24 -preset slow -movflags +faststart`) and name it in `lib/hero-videos.ts`.
+
+## Cards of the house and the playroom (23/12, session 39)
+- **The 56 minor arcana** are files on the site server, not in the repository: `~/hov-files/public/decks/venus/` (`<suit>-NN.webp` 420 px, `hd/` 960 px), address `/files/decks/venus/…`. The 1909 ones stay in `decks/rws/` for who chooses that deck (`lib/minor.ts`).
+- **Playroom**: `components/play/*`, each a section of its own that works on the site and in the app; `PlayRoom.tsx` (`ROOM`) is the wall of tiles of `/hovapp/play`. A new game = a component, a line in `ROOM`, a name in `PageNav`, a switch in `lib/features.ts`, a line in the app page.
+- **Printing from the dashboard**: `lib/admin-print.ts` (labels with QR 70 × 37 mm, sheet of a piece), texts in `lib/admin-print-text.ts`.
