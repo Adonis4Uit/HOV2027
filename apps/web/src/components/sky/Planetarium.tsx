@@ -27,14 +27,23 @@ export function Planetarium({ signs, onClose }: { signs: Record<string, string>;
   const [city, setCity] = useState(0), [born, setBorn] = useState(false), [ok, setOk] = useState(true), [live, setLive] = useState(false), [met, setMet] = useState(false);
   const [sel, setSel] = useState<Target | null>(null), [rows, setRows] = useState<Row[]>([]), [panel, setPanel] = useState<"" | "layers" | "time">(""), [layers, setLayers] = useState<Layers>(LAYERS);
   const [shift, setShift] = useState(0), [run, setRun] = useState(false), [speed, setSpeed] = useState(1), [talk, setTalk] = useState(false), [voice, setVoice] = useState(false), [gyro, setGyro] = useState<"" | "on" | "no">("");
-  const { birth } = useMyChart();
+  const { birth, chart } = useMyChart();
   const clock = useRef({ shift: 0, base: 0, born: false }), [, redraw] = useState(0);
   const [name, , cLat, cLon] = ATLAS_CITIES[city]!;
   // The birth of the visitor, when it is known: the day, the hour (noon without it) and the town.
   const nativity = useMemo(() => {
-    if (!birth.date) return null; const c = birth.city as { lat?: number; lon?: number; name?: string; tz?: string } | null, lon = c?.lon ?? 21;
-    return { lat: c?.lat ?? 52.2, lon, ms: Date.parse(`${birth.date}T${birth.time || "12:00"}:00Z`) - Math.round(lon / 15) * H, town: c?.name ?? "" };
-  }, [birth.date, birth.time, birth.city]);
+    if (!birth.date) return null;
+    // The coordinates of the town arrive with the chart and stay on this device (lib/offline/chart.ts).
+    let c: { latitude: number; longitude: number; timeZone: string } | null = null;
+    try { c = birth.city ? JSON.parse(localStorage.getItem(`hov.city.${birth.city.id}`) ?? "null") : null; } catch { /* storage blocked */ }
+    const tz = c?.timeZone ?? birth.city?.timeZone ?? "Europe/Warsaw", utc = Date.parse(`${birth.date}T${birth.time || "12:00"}:00Z`);
+    if (!Number.isFinite(utc)) return null;
+    // What the clocks of that place showed, brought back to universal time.
+    const shown = (ms: number) => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(ms).map((x) => [x.type, x.value])); return Date.parse(`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:00Z`); };
+    let ms = utc; try { ms = utc - (shown(utc) - utc); ms -= shown(ms) - utc; } catch { /* unknown time zone */ }
+    return { lat: c?.latitude ?? cLat, lon: c?.longitude ?? cLon, ms, tz, town: birth.city?.name ?? "" };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [birth.date, birth.time, birth.city, chart]);
   const place = useMemo(() => (born && nativity ? { lat: nativity.lat, lon: nativity.lon } : { lat: cLat, lon: cLon }), [born, nativity, cLat, cLon]);
   const now = () => (clock.current.born && nativity ? nativity.ms : Date.now()) + clock.current.shift;
   const close = useCallback(() => { window.speechSynthesis?.cancel(); onClose(); }, [onClose]);
@@ -109,15 +118,15 @@ export function Planetarium({ signs, onClose }: { signs: Record<string, string>;
     setGyro("on");
   };
 
-  const wind = (az: number) => t(`wind.${WINDS[Math.round(az / 45) % 8]!}`), at = (ms: number) => new Date(ms).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", ...(born ? { timeZone: "UTC" } : {}) });
+  const wind = (az: number) => t(`wind.${WINDS[Math.round(az / 45) % 8]!}`), at = (ms: number) => new Date(ms).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", ...(born && nativity ? { timeZone: nativity.tz } : {}) });
   const night = (rows.find((x) => x.body === "Sun")?.alt ?? -20) < -6, up = rows.filter((x) => x.alt > 0).sort((a, b) => b.alt - a.alt), low = rows.filter((x) => x.alt <= 0);
   const see = (x: Target) => { setSel(x); setPanel(""); setMet(true); hands.current?.look(x); };
   /** When it rises or sets next, from its declination and the turning of the sky. */
   const nextOf = (x: Target): string => {
     const h = hands.current; if (!h) return ""; const w = h.where(x), f = place.lat * D, c = -Math.tan(f) * Math.tan(w.dec * D);
     if (c <= -1) return t("card.never"); if (c >= 1) return t("card.hidden");
-    const h0 = Math.acos(c) / D, lst = gst(now()) + place.lon, wait = (g: number) => ((((g - lst) % 360) + 360) % 360) / 15.041, off = born ? Math.round(place.lon / 15) * H : 0;
-    return w.alt > 0 ? t("card.sets", { time: at(now() + wait(w.ra + h0) * H + off) }) : t("card.rises", { time: at(now() + wait(w.ra - h0) * H + off) });
+    const h0 = Math.acos(c) / D, lst = gst(now()) + place.lon, wait = (g: number) => ((((g - lst) % 360) + 360) % 360) / 15.041;
+    return w.alt > 0 ? t("card.sets", { time: at(now() + wait(w.ra + h0) * H) }) : t("card.rises", { time: at(now() + wait(w.ra - h0) * H) });
   };
   const card = (() => {
     if (!sel || !hands.current) return null;
@@ -148,7 +157,7 @@ export function Planetarium({ signs, onClose }: { signs: Record<string, string>;
       {/* Title, the moment, and the compass that runs under it. */}
       <div className="pointer-events-none absolute inset-x-0 top-0 bg-[linear-gradient(rgba(4,3,10,.86),rgba(4,3,10,.5)_62%,transparent)] pt-[max(.9rem,env(safe-area-inset-top))] pb-6">
         <div className="flex items-start justify-between gap-3 px-4">
-          <div className="min-w-0"><p className="font-display text-[1.7rem] leading-none">{t("title")}</p><p className="mt-1.5 text-[14px] leading-snug text-white/80">{born ? t("bornSky") : cityName(name, locale)} · {when.toLocaleDateString(locale, { day: "numeric", month: "long", ...(born ? { year: "numeric" } : {}) })}, {at(now() + (born ? Math.round(place.lon / 15) * H : 0))}{!night && <> · {t("light")}</>}</p></div>
+          <div className="min-w-0"><p className="font-display text-[1.7rem] leading-none">{t("title")}</p><p className="mt-1.5 text-[14px] leading-snug text-white/80">{born ? t("bornSky") : cityName(name, locale)} · {when.toLocaleDateString(locale, { day: "numeric", month: "long", ...(born ? { year: "numeric" } : {}) })}, {at(now())}{!night && <> · {t("light")}</>}</p></div>
           <button ref={shut} type="button" onClick={close} aria-label={t("close")} className={cn(round, "pointer-events-auto shrink-0")}><svg viewBox="0 0 24 24" aria-hidden className="h-5 w-5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
         </div>
         <div aria-hidden className="relative mt-3 h-9 overflow-hidden border-y border-white/15 [mask-image:linear-gradient(90deg,transparent,#000_16%_84%,transparent)]">
