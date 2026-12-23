@@ -3,6 +3,89 @@
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
 > riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 22/12/2026 ore 10:50 (sessione 38 chiusa).
 
+## ELENCO NUMERATO (23/12 ore 17:50, controllato nel codice, mandato ad Adonis)
+
+Idee non ancora costruite, prese dalle 95 del 22/12, dalle 120 e dalle 50 del 20/12. Il «fai tutto» del 22/12 alle 19:06 era stato letto come
+un sì a tutte: Adonis invece ricorda di doverle ancora scegliere. Quando dice «togli il N», segnarlo qui e in IDEE.md.
+**Attenzione:** questi numeri valgono solo per questo elenco.
+
+### 3D ancora da costruire (13)**
+
+1. Albero della matrice: rami del padre e della madre, arcani come frutti
+2. Carillon del segno, con la melodia
+3. Bilancia di Venere sulla scheda del capo: «mi serve» contro «mi piace»
+4. Astrolabio che funziona, con il cielo di stasera
+5. Pigmenti da mescolare nei colori della tua Venere
+6. Lampadario di cristallo: una goccia per ogni pianeta
+7. Filo d'oro: il viaggio del capo fino a te
+8. Ventaglio delle palette dei dodici segni
+9. Globo con la via dei tessuti
+10. Fontana dei desideri per la luna nuova
+11. Libro pop-up con la storia del segno
+12. Giradischi dei pianeti, un disco al giorno
+13. Uovo di gioiello con una sorpresa
+
+### Giochi interattivi
+
+14. Soffia sulla candela
+15. Bussola dell'outfit
+
+### Sito e negozio
+
+16. «Cosa è cambiato dall'ultima volta»
+17. Vetrina «Ultima possibilità» per i pezzi che tornano liberi
+18. Filtro per occasione: ufficio, cena, matrimonio, viaggio
+19. Pagina «Venere in due minuti»
+20. Ricerca per nome fra i personaggi famosi
+21. Una pagina per ogni aspetto fra pianeti
+22. Mappa «dove vivere bene»
+23. Stesa di carte condivisa con un'amica
+24. Mini corso di numerologia in sette lezioni
+25. Nome di nascita contro nome attuale
+26. Domande guidate della matrice salvate nel diario
+27. Modalità lezione della matrice
+28. «Chiedi alla carta»
+29. Musica d'atmosfera, spenta di partenza
+30. Popup di benvenuto con il calcolo di Venere
+31. Transizioni più fluide fra le pagine
+32. Pagina eventi e dirette con iscrizione
+33. Lettura dal vivo da prenotare
+34. Email gentile per il carrello abbandonato
+35. «Look completo» a prezzo pacchetto
+
+### Account e app
+
+36. Regalo quando sali di livello nel club
+37. Il tuo armadio: quando hai indossato i capi e come curarli
+38. Emblema del segno come foto del profilo
+39. Accesso con impronta o viso
+40. Tema e carattere personali
+41. Outfit del giorno dai capi del tuo armadio
+42. Promemoria all'ora che scegli tu
+43. Carta del giorno con notifica
+44. Modalità «una mano»
+
+### Report e letture
+
+45. Ascoltare il report a voce
+46. Domande su un paragrafo del report, a Venus Point
+47. Edizione stampata del report
+48. Rifare lo stesso report ogni anno con lo sconto
+49. Statistiche per chi scrive le letture
+
+### Pannello
+
+50. Pagina di campagna in pochi minuti
+51. «Ti è stata utile?» con le domande irrisolte nel pannello
+52. Centro avvisi unico con «già visto»
+53. Ricerca dentro i testi di report e letture
+54. Punteggio automatico di qualità dei report
+55. Rigenerare in blocco i report di prova
+56. Ruoli più fini: solo letture, solo shop, solo social
+57. Scheda del capo compilata dalla foto
+
+In attesa di un suo sì per il database: 18 (colonna «occasioni» sui capi; il tentativo del 23/12 è stato fermato dal controllo automatico).
+
 ## ADESSO: cosa resta davvero
 
 Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05–03:23) è fatto e online. Niente a metà.
