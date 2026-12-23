@@ -60,7 +60,7 @@ export function MemoryBox({ letters }: { letters: Letter[] }) {
           if (!on && (k < -1 || k > SEEN)) return null;
           const [a, b] = PAPER[seed(l.id) % PAPER.length]!, tilt = ((seed(l.id) >> 4) % 5) - 2, hid = k < 0 || k >= SEEN;
           const rest = k < 0 ? BASE + 90 : BASE - k * GAP, out = on && step === 2;
-          const y = out ? 84 : on ? Math.max(-26, rest - 176) : rest + (cur ? 64 : 0);
+          const y = out ? 84 : on ? Math.max(-26, rest - 176) : rest + (cur && k >= 0 ? Math.max(0, Math.min(52, 256 - rest)) : 0);
           return (
             <button
               key={l.id} type="button" tabIndex={hid && !on ? -1 : 0} aria-hidden={hid && !on} aria-pressed={on} aria-label={`${l.title}, ${l.date}`}

@@ -13,6 +13,10 @@
 - [x] Marea della Luna: play con tre velocità, zoom, dito nell'acqua, Luna vera
 - [x] Controllo degli altri 3D delle ultime due sessioni a 470 px: rifatti pietra del segno, telaio, Luna da grattare; più margine per caleidoscopio, scala dei numeri, valigia
 - [ ] (19:03) Sipario del report fluido fino in fondo · lettera che si alza più piano · libro 3D che rientra bene al suo posto
+- [ ] (19:07) Togliere il lampo bianco quando si aprono le pagine (Home e altre)
+- [ ] (19:07) Almeno 6 animazioni di apertura delle pagine, scelte nel Tema del sito e nel design della HOV APP
+- [ ] (19:08) Tema del sito › Effetti: tutti provati uno per uno e insieme (cambio pagina, scintille, puntatore, cielo), senza blocchi
+- [ ] (19:10) Effetti: più scelte per ogni voce, effetti nuovi, «Torna all'originale» anche per ogni singola voce
 - [ ] Da provare sul telefono vero (fluidità, dito nell'acqua, zoom)
 
 ## ELENCO NUMERATO (23/12 ore 17:50, controllato nel codice, mandato ad Adonis)
