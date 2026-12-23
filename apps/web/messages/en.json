@@ -10261,7 +10261,8 @@
     "tide": "The Moon's tide",
     "labyrinth": "Labyrinth",
     "colours": "Colour game",
-    "missing": "Missing numbers"
+    "missing": "Missing numbers",
+    "seal": "A sealed letter"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -11718,6 +11719,17 @@
     "open": "A sentence as a picture",
     "lead": "Pick a sentence, or select your own in the text and open again.",
     "skin": "Look {n}",
+    "save": "Save the picture"
+  },
+  "WaxSeal": {
+    "title": "A letter sealed with wax",
+    "lead": "Write who the letter is for, choose the sign and the wax, then press the seal. You can send the picture with your wishes.",
+    "to": "For whom",
+    "ph": "For Anna",
+    "sign": "Sign on the seal",
+    "wax": "Wax",
+    "paper": "Paper",
+    "press": "Press the seal",
     "save": "Save the picture"
   }
 }

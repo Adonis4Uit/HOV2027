@@ -9,6 +9,7 @@ import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers
 import { getSettings } from "@/lib/settings";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { getSiteImages } from "@/lib/site-media";
+import { WaxSeal } from "@/components/play/WaxSeal";
 import { GiftReading } from "@/components/gifts/GiftReading";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -46,6 +47,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </div>
       )}
       {settings.sections.readings !== false && <GiftReading />}
+      {settings.features.waxSeal !== false && <section id="seal" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><WaxSeal /></section>}
       <NextPages page="gifts" here="/gifts" />
     </>
   );

@@ -15,11 +15,12 @@ import { ShadowCard } from "./ShadowCard";
 import { SigilMaker } from "./SigilMaker";
 import { SkyMusic } from "./SkyMusic";
 import { TrueFalse } from "./TrueFalse";
+import { WaxSeal } from "./WaxSeal";
 
 const ROOM = {
   learn: [LearnCard, "XVII", "#4a2b45,#1a0f1f"], puzzle: [CardPuzzle, "▦", "#5b3a1d,#1d1109"], music: [SkyMusic, "♪", "#25345f,#0b0f1f"], tide: [MoonTide, "☽", "#1c3f55,#08131c"],
   labyrinth: [Labyrinth, "◎", "#2F4A3C,#0D1713"], colours: [ColourGame, "◐", "#7a3148,#200b13"], shadow: [ShadowCard, "☾", "#35234a,#0C0912"], stars: [NameStars, "✦", "#3A2350,#0d0817"],
-  sigil: [SigilMaker, "✧", "#7A2338,#1d070f"], missing: [MissingNumbers, "9", "#4d4420,#15120a"], compare: [DeckCompare, "❖", "#54401f,#171006"], fabrics: [TrueFalse, "✓", "#6B2A3C,#1C0C13"],
+  seal: [WaxSeal, "✉", "#8E1426,#25070d"], sigil: [SigilMaker, "✧", "#7A2338,#1d070f"], missing: [MissingNumbers, "9", "#4d4420,#15120a"], compare: [DeckCompare, "❖", "#54401f,#171006"], fabrics: [TrueFalse, "✓", "#6B2A3C,#1C0C13"],
 } as const;
 export type Game = keyof typeof ROOM;
 

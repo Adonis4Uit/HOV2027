@@ -10261,7 +10261,8 @@
     "tide": "La marea della Luna",
     "labyrinth": "Labirinto",
     "colours": "Gioco dei colori",
-    "missing": "Numeri mancanti"
+    "missing": "Numeri mancanti",
+    "seal": "Una lettera sigillata"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -11718,6 +11719,17 @@
     "open": "Una frase come immagine",
     "lead": "Scegli una frase, oppure selezionane una nel testo e riapri.",
     "skin": "Aspetto {n}",
+    "save": "Salva l'immagine"
+  },
+  "WaxSeal": {
+    "title": "Una lettera chiusa con la ceralacca",
+    "lead": "Scrivi per chi è la lettera, scegli il segno e la cera, poi premi il sigillo. L'immagine puoi mandarla insieme agli auguri.",
+    "to": "Per chi",
+    "ph": "Per Anna",
+    "sign": "Segno sul sigillo",
+    "wax": "Cera",
+    "paper": "Carta",
+    "press": "Premi il sigillo",
     "save": "Salva l'immagine"
   }
 }

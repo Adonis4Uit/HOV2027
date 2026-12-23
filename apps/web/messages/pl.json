@@ -10261,7 +10261,8 @@
     "tide": "Przypływ Księżyca",
     "labyrinth": "Labirynt",
     "colours": "Gra kolorów",
-    "missing": "Brakujące liczby"
+    "missing": "Brakujące liczby",
+    "seal": "List z pieczęcią"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -11718,6 +11719,17 @@
     "open": "Zdanie jako obraz",
     "lead": "Wybierz zdanie albo zaznacz własne w tekście i otwórz ponownie.",
     "skin": "Wygląd {n}",
+    "save": "Zapisz obraz"
+  },
+  "WaxSeal": {
+    "title": "List z woskową pieczęcią",
+    "lead": "Napisz, dla kogo jest list, wybierz znak i wosk, a potem przyłóż pieczęć. Obraz możesz wysłać razem z życzeniami.",
+    "to": "Dla kogo",
+    "ph": "Dla Anny",
+    "sign": "Znak na pieczęci",
+    "wax": "Wosk",
+    "paper": "Papier",
+    "press": "Przyłóż pieczęć",
     "save": "Zapisz obraz"
   }
 }
