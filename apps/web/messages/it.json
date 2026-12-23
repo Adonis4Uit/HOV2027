@@ -533,7 +533,10 @@
       "lookLead": "Capi di altre categorie che stanno bene con questo: stesso segno di Venere o stesso elemento.",
       "lookAll": "Aggiungi tutto il look · {total}",
       "lookIn": "Il look è nel carrello",
-      "lookAdded": "{n} capi (il look)"
+      "lookAdded": "{n} capi (il look)",
+      "video": "Guardalo in video",
+      "videoSubject": "Videochiamata: {title}",
+      "videoBody": "Ciao, vorrei vedere questo capo dal vivo in una breve videochiamata.\n\nCapo: {title}\n{url}\n\nPer me vanno bene (giorno e ora): \nChe cosa voglio vedere da vicino: "
     },
     "closed": {
       "kicker": "La boutique",
@@ -6664,7 +6667,14 @@
       "streak": "Giorni di fila",
       "avgMood": "Umore medio",
       "bestCard": "Ti senti meglio nei giorni della carta «{card}».",
-      "history": "Storico"
+      "history": "Storico",
+      "back": {
+        "title": "La carta che torna",
+        "lead": "{title} è uscita {n} volte in trenta giorni. Quando una carta torna, di solito chiede una cosa precisa.",
+        "gift": "Che cosa vuole darti",
+        "shadow": "Che cosa stai evitando",
+        "ask": "Scrivi oggi nel diario: che cosa è cambiato fra la prima volta e l'ultima?"
+      }
     },
     "solar": {
       "kicker": "Il tuo nuovo anno",
@@ -11755,5 +11765,33 @@
     },
     "end": "Buonanotte. Adesso può dormire anche il telefono.",
     "again": "Dall'inizio"
+  },
+  "SecondLife": {
+    "title": "Una seconda vita pesa meno",
+    "lead": "Che cosa dicono gli studi sui vestiti di seconda mano. Sono valori medi, ognuno con la sua fonte.",
+    "but": "Quello che conta è indossare. Un capo usato che resta nell'armadio può fare peggio di uno nuovo portato per anni.",
+    "f": {
+      "co2": {
+        "n": "3 kg di CO₂",
+        "d": "Più di così si evita quando una buona T-shirt usata prende il posto di una nuova.",
+        "s": "EuRIC Textiles, 2023"
+      },
+      "water": {
+        "n": "0,01%",
+        "d": "L'acqua che serve a una T-shirt di cotone riusata, rispetto a una nuova.",
+        "s": "EuRIC Textiles, 2023"
+      },
+      "climate": {
+        "n": "fino a −42%",
+        "d": "Impatto sul clima più basso a ogni uso, se l'usato prende il posto del nuovo e si porta altrettanto spesso.",
+        "s": "Università di Utrecht, 2024"
+      },
+      "buy": {
+        "n": "3 su 5",
+        "d": "Cinque acquisti di seconda mano ne evitano circa tre nuovi.",
+        "s": "WRAP, Displacement Rates Untangled"
+      }
+    },
+    "note": "Lo studio EuRIC è stato commissionato dal settore del riuso tessile. I numeri non descrivono un singolo capo del nostro negozio: dipendono dal tessuto, dal viaggio, dai lavaggi e da quanto spesso lo indossi."
   }
 }

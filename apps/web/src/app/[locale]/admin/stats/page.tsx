@@ -78,6 +78,7 @@ export default async function AdminStats({ params, searchParams }: { params: Pro
         <List items={pieces} label={t.pieces} />
         <List items={sum("ref")} label={t.refs} />
         <List items={sum("search")} label={t.search} />
+        <List items={sum("miss")} label={{ pl: "Szukane bez wyniku", en: "Searched and not found", it: "Cercato e non trovato" }[locale] ?? "Searched and not found"} />
         <List items={sum("dev")} label={t.devs} fmt={(k) => t.dev[k as keyof typeof t.dev] ?? k} />
         <List items={sum("lang")} label={t.langs} fmt={(k) => k.toUpperCase()} />
       </div>

@@ -23,6 +23,7 @@ export function CardDiary() {
   const lang = pickLang(locale);
   const on = useFeature("cardDiary");
   const bookOn = useFeature("diaryBook");
+  const backOn = useFeature("cardBack");
   const tb = useTranslations("DiaryBook");
   const { user } = useAuth();
   const { arcanum } = useOracle();
@@ -78,7 +79,11 @@ export function CardDiary() {
     const moods = list.filter((r) => r.mood);
     const avg = moods.length ? moods.reduce((s, r) => s + (r.mood ?? 0), 0) / moods.length : 0;
     const best = [...by.entries()].filter(([, v]) => v.m >= 2).sort((a, b) => b[1].mood / b[1].m - a[1].mood / a[1].m)[0];
-    return { top, streak, avg, total: list.length, best };
+    // The card that came up three times or more in the last thirty days.
+    const from = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), month = new Map<number, number>();
+    for (const r of list) if (r.day >= from) month.set(r.card, (month.get(r.card) ?? 0) + 1);
+    const back = [...month.entries()].filter(([, n]) => n > 2).sort((a, b) => b[1] - a[1])[0];
+    return { back, top, streak, avg, total: list.length, best };
   }, [rows]);
 
   if (!on) return <p className="text-center text-sm opacity-70">{t("off")}</p>;
@@ -89,9 +94,17 @@ export function CardDiary() {
         <Link href={appSignIn("/hovapp/diary", "login")} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[color:var(--app-gold)] px-6 text-[10px] tracking-[0.2em] text-[color:var(--app-bg)] uppercase">{t("signInBtn")}</Link>
       </div>
     );
-  const a = drawn ? arcanum(drawn) : null;
+  const a = drawn ? arcanum(drawn) : null, ret = backOn && stats.back ? arcanum(stats.back[0]) : null;
   return (
     <div className="space-y-8">
+      {ret && (
+        <section className="rounded-3xl border border-[color:var(--app-gold)]/40 bg-[color:var(--app-gold)]/[0.07] p-5">
+          <p className="font-display text-2xl leading-tight">{t("back.title")}</p>
+          <p className="mt-2 text-[15px] leading-relaxed">{t("back.lead", { title: ret.title[lang], n: stats.back![1] })}</p>
+          <dl className="mt-4 space-y-3 text-[15px] leading-relaxed"><div><dt className="text-[color:var(--app-gold)]">{t("back.gift")}</dt><dd>{ret.style[lang]}</dd></div><div><dt className="text-[color:var(--app-gold)]">{t("back.shadow")}</dt><dd>{ret.shadow[lang]}</dd></div></dl>
+          <p className="mt-4 text-[15px] leading-relaxed opacity-80">{t("back.ask")}</p>
+        </section>
+      )}
       <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
         <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("today")}</p>
         <div className="mt-4 grid grid-cols-[120px_1fr] items-start gap-5 sm:grid-cols-[150px_1fr]">

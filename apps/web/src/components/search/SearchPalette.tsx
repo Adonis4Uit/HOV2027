@@ -95,6 +95,14 @@ export function SearchPalette() {
   // The order of the arrows is the order on the screen: by group.
   const results = useMemo(() => (["piece", "sign", "article", "page"] as const).flatMap((g) => found.filter((r) => r.type === g)), [found]);
   useEffect(() => setActive(0), [q]);
+  // Words with no result: one line in the statistics of the day (no personal data), when the visitor stops typing.
+  const asked = useRef(new Set<string>()), none = !!items?.length && q.trim().length > 2 && !results.length;
+  useEffect(() => {
+    const w = q.trim().toLowerCase();
+    if (!none || asked.current.has(w)) return;
+    const id = setTimeout(() => { asked.current.add(w); supabaseBrowser().rpc("track_miss" as never, { p_q: w } as never).then(() => {}, () => {}); }, 1800);
+    return () => clearTimeout(id);
+  }, [q, none]);
 
   const go = (it: Item) => {
     if (q.trim()) {

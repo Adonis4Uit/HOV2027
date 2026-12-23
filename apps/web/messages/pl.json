@@ -533,7 +533,10 @@
       "lookLead": "Rzeczy z innych kategorii, które pasują do tej: ten sam znak Wenus albo ten sam żywioł.",
       "lookAll": "Dodaj cały look · {total}",
       "lookIn": "Look jest w torbie",
-      "lookAdded": "{n} rzeczy (look)"
+      "lookAdded": "{n} rzeczy (look)",
+      "video": "Zobacz na wideo",
+      "videoSubject": "Wideorozmowa: {title}",
+      "videoBody": "Dzień dobry, chcę zobaczyć tę rzecz na żywo podczas krótkiej wideorozmowy.\n\nRzecz: {title}\n{url}\n\nPasuje mi (dzień i godzina): \nCo chcę zobaczyć z bliska: "
     },
     "closed": {
       "kicker": "Butik",
@@ -6664,7 +6667,14 @@
       "streak": "Dni z rzędu",
       "avgMood": "Średni nastrój",
       "bestCard": "Najlepiej czujesz się w dni karty „{card}”.",
-      "history": "Historia"
+      "history": "Historia",
+      "back": {
+        "title": "Karta, która wraca",
+        "lead": "{title} wyszła {n} razy w ciągu trzydziestu dni. Kiedy karta wraca, zwykle prosi o jedną konkretną rzecz.",
+        "gift": "Co chce Ci dać",
+        "shadow": "Czego unikasz",
+        "ask": "Zapisz dziś w dzienniku: co się zmieniło między pierwszym a ostatnim razem?"
+      }
     },
     "solar": {
       "kicker": "Twój nowy rok",
@@ -11755,5 +11765,33 @@
     },
     "end": "Dobranoc. Telefon może już spać.",
     "again": "Od początku"
+  },
+  "SecondLife": {
+    "title": "Druga garderoba, mniejszy ślad",
+    "lead": "Co mówią badania o ubraniach z drugiej ręki. To średnie wartości, każda ze swoim źródłem.",
+    "but": "Liczy się noszenie. Rzecz z drugiej ręki, która wisi w szafie, może wypaść gorzej niż nowa noszona przez lata.",
+    "f": {
+      "co2": {
+        "n": "3 kg CO₂",
+        "d": "Ponad tyle mniej, gdy dobrej jakości używany T-shirt zastępuje nowy.",
+        "s": "EuRIC Textiles, 2023"
+      },
+      "water": {
+        "n": "0,01%",
+        "d": "Tyle wody potrzebuje ponownie użyty bawełniany T-shirt w porównaniu z nowym.",
+        "s": "EuRIC Textiles, 2023"
+      },
+      "climate": {
+        "n": "do −42%",
+        "d": "Mniejszy wpływ na klimat przy każdym założeniu, gdy kupuje się używane zamiast nowych i nosi tak samo często.",
+        "s": "Uniwersytet w Utrechcie, 2024"
+      },
+      "buy": {
+        "n": "3 z 5",
+        "d": "Pięć zakupów z drugiej ręki zastępuje mniej więcej trzy nowe.",
+        "s": "WRAP, Displacement Rates Untangled"
+      }
+    },
+    "note": "Badanie EuRIC zamówiła branża ponownego użycia tekstyliów. Liczby nie opisują konkretnej rzeczy z naszego sklepu: zależą od tkaniny, drogi, prania i od tego, jak często coś nosisz."
   }
 }

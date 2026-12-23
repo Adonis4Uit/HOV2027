@@ -533,7 +533,10 @@
       "lookLead": "Pieces of other categories that go with this one: the same Venus sign or the same element.",
       "lookAll": "Add the whole look · {total}",
       "lookIn": "The look is in your bag",
-      "lookAdded": "{n} pieces (the look)"
+      "lookAdded": "{n} pieces (the look)",
+      "video": "See it on video",
+      "videoSubject": "Video call: {title}",
+      "videoBody": "Hello, I would like to see this piece live in a short video call.\n\nPiece: {title}\n{url}\n\nGood times for me (day and hour): \nWhat I want to see up close: "
     },
     "closed": {
       "kicker": "The boutique",
@@ -6664,7 +6667,14 @@
       "streak": "Days in a row",
       "avgMood": "Average mood",
       "bestCard": "You feel best on days of “{card}”.",
-      "history": "History"
+      "history": "History",
+      "back": {
+        "title": "The card that comes back",
+        "lead": "{title} has come up {n} times in thirty days. When a card returns, it usually asks for one precise thing.",
+        "gift": "What it wants to give you",
+        "shadow": "What you are avoiding",
+        "ask": "Write in the diary today: what changed between the first time and the last?"
+      }
     },
     "solar": {
       "kicker": "Your new year",
@@ -11755,5 +11765,33 @@
     },
     "end": "Good night. The phone can sleep now.",
     "again": "From the start"
+  },
+  "SecondLife": {
+    "title": "A second life, a smaller footprint",
+    "lead": "What the studies say about second-hand clothes. These are averages, each with its source.",
+    "but": "What counts is wearing. A second-hand piece left in the wardrobe can do worse than a new one worn for years.",
+    "f": {
+      "co2": {
+        "n": "3 kg of CO₂",
+        "d": "More than this is saved when a good quality used T-shirt takes the place of a new one.",
+        "s": "EuRIC Textiles, 2023"
+      },
+      "water": {
+        "n": "0.01%",
+        "d": "The water a reused cotton T-shirt needs, compared with a new one.",
+        "s": "EuRIC Textiles, 2023"
+      },
+      "climate": {
+        "n": "up to −42%",
+        "d": "Lower climate impact per wear when used clothes replace new ones and are worn just as often.",
+        "s": "Utrecht University, 2024"
+      },
+      "buy": {
+        "n": "3 in 5",
+        "d": "Five second-hand purchases take the place of about three new ones.",
+        "s": "WRAP, Displacement Rates Untangled"
+      }
+    },
+    "note": "The EuRIC study was commissioned by the textile reuse industry. The figures do not describe a single piece of our shop: they depend on the fabric, the journey, the washing and how often you wear it."
   }
 }

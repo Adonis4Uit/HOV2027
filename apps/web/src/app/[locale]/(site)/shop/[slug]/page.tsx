@@ -245,6 +245,12 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
                   {t("product.ask")}
                 </a>
               )}
+              {houseMail && !p.sold && siteSettings.features.videoCall !== false && (
+                <a href={`mailto:${houseMail}?subject=${encodeURIComponent(t("product.videoSubject", { title: p.title }))}&body=${encodeURIComponent(t("product.videoBody", { title: p.title, url: `https://houseofvenus.pl/${locale}/shop/${p.slug}` }))}`} className="inline-flex h-11 items-center gap-2 rounded-full border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-gold hover:text-gold">
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><rect x="3" y="6" width="12" height="12" rx="2" /><path d="m15 11 6-3.5v9L15 13" /></svg>
+                  {t("product.video")}
+                </a>
+              )}
             </div>
             {(lab.measures || lab.scent) && (
               <div className="mt-6 space-y-3">

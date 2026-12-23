@@ -1,3 +1,4 @@
+import { SecondLife } from "@/components/shop/SecondLife";
 import { HeroBackSlot } from "@/components/ui/PageHero";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
@@ -200,6 +201,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </dl>
       </section>
       {settings.features.pressPage !== false && <p className="mx-auto max-w-[1440px] hov-x pt-10 text-[15px]"><Link href="/press" className="inline-flex min-h-12 items-center gap-2 border-b border-gold">{tpr("title")} <span aria-hidden>→</span></Link></p>}
+      {settings.features.secondLife !== false && <SecondLife className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-24 md:pt-32" />}
       <NextPages page="about" here="/about" />
     </>
   );

@@ -2869,3 +2869,5 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   - Found already on the site: 36 (notifications one by one, Account › Settings), 60 (cost of each service, Costs). Idea 11 (water and CO2) waits for the owner: sources in IDEE.md. Idea 58 (what clients search and do not find) needs a new table: ask first.
   - NOT tried with a real login: «Duplicate» in the dashboard, printing on a real printer, sound of SkyMusic on a phone.
   Next: 3D 56, 58, 59, 63, 66–70, 72–75; I4, I9; 2, 5, 6, 9, 10, 14, 15, 18, 19, 21, 22, 31, 32, 34, 35, 37, 40, 43, 44, 46, 48, 49, 55, 58, 59.
+- 23/12 17:33 owner: YES to both open questions (water/CO2 facts with their source; table of the searches on Supabase, no names and no personal data). Go on with everything left, also some of the 3D and of the other ideas. Then a full recap of the updated list: to finish, to start, never started, ideas proposed and not yet accepted. The week is at 89%.
+- 23/12 17:34 owner: wants at once the list of the ideas he has not accepted yet, to look at them while I work.
