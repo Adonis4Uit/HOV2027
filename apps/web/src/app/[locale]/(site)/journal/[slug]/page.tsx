@@ -16,6 +16,7 @@ import { available } from "@/lib/catalog";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { BackLink } from "@/components/ui/BackLink";
 import { ArticleTools } from "@/components/journal/ArticleTools";
+import { QuoteImage } from "@/components/journal/QuoteImage";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { abs } from "@/lib/seo";
 import { getSeo } from "@/lib/seo-server";
@@ -102,7 +103,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
           </div>
         </div>
       )}
-      <div className="mx-auto mt-10 flex max-w-[1200px] flex-col items-start gap-3 hov-x md:items-center"><ShareBar title={tr(a.title, locale)} labels={{ share: t("share"), copy: t("copyLink"), copied: t("copied") }} /><ArticleTools slug={a.slug} /></div>
+      <div className="mx-auto mt-10 flex max-w-[1200px] flex-col items-start gap-3 hov-x md:items-center"><ShareBar title={tr(a.title, locale)} labels={{ share: t("share"), copy: t("copyLink"), copied: t("copied") }} /><ArticleTools slug={a.slug} /><QuoteImage title={tr(a.title, locale)} /></div>
       {toc.length > 1 && (
         <nav className="mx-auto mt-12 max-w-[680px] border-y border-hairline hov-x py-6">
           <p className="text-[10px] tracking-[0.28em] text-muted uppercase">{t("toc")}</p>

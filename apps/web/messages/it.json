@@ -10256,7 +10256,12 @@
     "shadow": "Carta ombra",
     "stars": "Nome tra le stelle",
     "sigil": "Sigillo",
-    "compare": "Mazzi a confronto"
+    "compare": "Mazzi a confronto",
+    "music": "Suona il tuo cielo",
+    "tide": "La marea della Luna",
+    "labyrinth": "Labirinto",
+    "colours": "Gioco dei colori",
+    "missing": "Numeri mancanti"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -11559,6 +11564,160 @@
     "title": "La stanza dei giochi",
     "lead": "Carte, stelle, segni e tessuti: qualche minuto per piacere.",
     "tabs": "Scegli un gioco",
-    "fabrics": "Tessuti"
+    "fabrics": "Tessuti",
+    "all": "Tutti i giochi",
+    "next": "Il prossimo:"
+  },
+  "SkyMusic": {
+    "title": "Suona il tuo cielo",
+    "lead": "I sette pianeti stanno dove erano il giorno della tua nascita. Una lancetta gira nel cielo e ogni pianeta suona la sua nota.",
+    "date": "Data di nascita",
+    "play": "Ascolta",
+    "stop": "Ferma",
+    "hint": "Puoi anche toccare un pianeta.",
+    "today": "Senza data senti il cielo di oggi."
+  },
+  "ColourGame": {
+    "title": "Il gioco dei colori",
+    "lead": "Un outfit nei colori del segno {sign}, ma ne manca uno. Quale ci sta?",
+    "outfit": "Camicetta, gonna e borsa",
+    "choose": "Scegli un colore",
+    "tint": "Colore {n}",
+    "right": "Sì!",
+    "wrong": "Quasi.",
+    "palette": "La palette del segno {sign}:",
+    "next": "Avanti",
+    "finish": "Risultato",
+    "score": "{n} su {of}",
+    "best": "Hai occhio per i colori.",
+    "well": "Bene. Un altro giro e le palette ti verranno da sole.",
+    "try": "Le palette si imparano guardando. Riprova.",
+    "again": "Gioca ancora"
+  },
+  "Labyrinth": {
+    "title": "Il labirinto",
+    "lead": "Pensa a una domanda e guida la luce con il dito. La strada è una sola, non ci si perde. Al centro ti aspetta una frase.",
+    "walk": "Fai camminare la luce",
+    "pause": "Ferma",
+    "restart": "Dall'inizio",
+    "again": "Ancora una volta",
+    "lines": [
+      "La risposta la sai già. Ti serve solo il coraggio di indossarla.",
+      "Prima riposa, poi decidi.",
+      "Chiedi chiaramente. Otterrai più di quanto pensi.",
+      "Scegli quello che ti piacerà ancora fra un anno.",
+      "Non serve che sia tutto pronto per cominciare.",
+      "Quello che ti dispiace dare via non sempre ti serve.",
+      "Qualcuno aspetta un tuo messaggio.",
+      "Meno cose, più spazio.",
+      "Cambia una cosa sola e guarda che cosa fa il resto.",
+      "Di' di no senza giustificarti.",
+      "Si arriva anche andando piano.",
+      "Guarda di nuovo: è una buona strada."
+    ]
+  },
+  "MissingNumbers": {
+    "title": "I numeri che mancano nel nome",
+    "lead": "Ogni lettera ha un numero da 1 a 9. Quelli che non ci sono mostrano che cosa impari con il tempo. Puoi aggiungerli con un colore.",
+    "name": "Nome e cognome",
+    "list": "Mancano: {n}",
+    "none": "Hai tutti e nove i numeri. È raro.",
+    "have": "Il numero {n} è già nel tuo nome.",
+    "wear": "Indossa:",
+    "n": [
+      {
+        "gift": "Il coraggio di cominciare",
+        "miss": "Senza l'uno a volte aspetti che qualcun altro vada per primo.",
+        "colour": "rosso"
+      },
+      {
+        "gift": "Pazienza e ascolto",
+        "miss": "Senza il due è più difficile rallentare e sentire l'altra persona.",
+        "colour": "arancio e pesca"
+      },
+      {
+        "gift": "La gioia di raccontarsi",
+        "miss": "Senza il tre i pensieri belli restano nel cassetto. Mostrane uno al giorno.",
+        "colour": "giallo e oro"
+      },
+      {
+        "gift": "L'ordine che sostiene",
+        "miss": "Senza il quattro l'ordine te lo costruisci: basta una piccola abitudine.",
+        "colour": "verde"
+      },
+      {
+        "gift": "Il gusto del cambiamento",
+        "miss": "Senza il cinque le novità possono mettere a disagio. Cambia un accessorio, non tutto.",
+        "colour": "azzurro"
+      },
+      {
+        "gift": "Cura e casa",
+        "miss": "Senza il sei è facile badare al resto e dimenticarti di te. Comincia da te.",
+        "colour": "rosa"
+      },
+      {
+        "gift": "Silenzio e profondità",
+        "miss": "Senza il sette mancano le pause. Dieci minuti senza telefono sono un buon inizio.",
+        "colour": "viola"
+      },
+      {
+        "gift": "Forza e denaro",
+        "miss": "Senza l'otto è più difficile dire il tuo prezzo. Dillo una volta ad alta voce.",
+        "colour": "marrone e cioccolato"
+      },
+      {
+        "gift": "Generosità e chiusure",
+        "miss": "Senza il nove è difficile salutare quello che è finito. Regala una cosa.",
+        "colour": "bordeaux"
+      }
+    ]
+  },
+  "MoonTide": {
+    "title": "La marea della Luna",
+    "lead": "Con la luna nuova e la luna piena, Sole e Luna tirano l'acqua insieme e la marea è più alta. Sposta il giorno e guarda la riva cambiare.",
+    "today": "Torna a oggi",
+    "day": "Giorno",
+    "tide": "forza della marea {n}%",
+    "lit": "disco illuminato al {n}%",
+    "p": {
+      "new": {
+        "t": "Luna nuova",
+        "d": "Comincia da una cosa piccola. Il mare è alto e scuro: le intenzioni si vedono meglio quando non brilla niente."
+      },
+      "waxingCrescent": {
+        "t": "Falce crescente",
+        "d": "Raccogli: un'idea, un tessuto, una foto. L'onda porta le cose un po' alla volta."
+      },
+      "firstQuarter": {
+        "t": "Primo quarto",
+        "d": "L'acqua è calma, la riva è larga. Decidi che cosa resta nel piano."
+      },
+      "waxingGibbous": {
+        "t": "Gibbosa crescente",
+        "d": "Cura i dettagli: un bottone, una lunghezza, le scarpe. Il mare sta già salendo."
+      },
+      "full": {
+        "t": "Luna piena",
+        "d": "Si vede tutto. Indossa quello che ami di più e ringraziati."
+      },
+      "waningGibbous": {
+        "t": "Gibbosa calante",
+        "d": "Condividi: presta, regala, racconta. L'acqua comincia a ritirarsi."
+      },
+      "lastQuarter": {
+        "t": "Ultimo quarto",
+        "d": "Apri l'armadio e lascia sulla riva una cosa che non metti mai."
+      },
+      "waningCrescent": {
+        "t": "Falce calante",
+        "d": "Riposa. Ripara, lava, metti via. Il resto se lo porta via il mare."
+      }
+    }
+  },
+  "QuoteImage": {
+    "open": "Una frase come immagine",
+    "lead": "Scegli una frase, oppure selezionane una nel testo e riapri.",
+    "skin": "Aspetto {n}",
+    "save": "Salva l'immagine"
   }
 }

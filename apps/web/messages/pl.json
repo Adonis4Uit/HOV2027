@@ -10256,7 +10256,12 @@
     "shadow": "Karta cienia",
     "stars": "Imię w gwiazdach",
     "sigil": "Pieczęć",
-    "compare": "Talie obok siebie"
+    "compare": "Talie obok siebie",
+    "music": "Zagraj swoje niebo",
+    "tide": "Przypływ Księżyca",
+    "labyrinth": "Labirynt",
+    "colours": "Gra kolorów",
+    "missing": "Brakujące liczby"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -11559,6 +11564,160 @@
     "title": "Pokój gier",
     "lead": "Karty, gwiazdy, znaki i tkaniny: kilka minut dla przyjemności.",
     "tabs": "Wybierz grę",
-    "fabrics": "Tkaniny"
+    "fabrics": "Tkaniny",
+    "all": "Wszystkie gry",
+    "next": "Następna:"
+  },
+  "SkyMusic": {
+    "title": "Zagraj swoje niebo",
+    "lead": "Siedem planet stoi tam, gdzie były w dniu Twoich urodzin. Wskazówka krąży po niebie i każda planeta gra swoją nutę.",
+    "date": "Data urodzenia",
+    "play": "Posłuchaj",
+    "stop": "Zatrzymaj",
+    "hint": "Możesz też dotknąć planety.",
+    "today": "Bez daty gra niebo dzisiejsze."
+  },
+  "ColourGame": {
+    "title": "Gra kolorów",
+    "lead": "To strój w kolorach znaku {sign}, ale jednego brakuje. Który pasuje?",
+    "outfit": "Bluzka, spódnica i torebka",
+    "choose": "Wybierz kolor",
+    "tint": "Kolor {n}",
+    "right": "Tak!",
+    "wrong": "Prawie.",
+    "palette": "Paleta znaku {sign}:",
+    "next": "Dalej",
+    "finish": "Wynik",
+    "score": "{n} z {of}",
+    "best": "Masz oko do kolorów.",
+    "well": "Dobrze. Jeszcze jedna runda i palety wejdą Ci w krew.",
+    "try": "Palety poznaje się patrząc. Spróbuj jeszcze raz.",
+    "again": "Zagraj jeszcze raz"
+  },
+  "Labyrinth": {
+    "title": "Labirynt",
+    "lead": "Pomyśl o pytaniu i prowadź światło palcem. Droga jest jedna, nie można się zgubić. W środku czeka zdanie.",
+    "walk": "Idź sam",
+    "pause": "Zatrzymaj",
+    "restart": "Od początku",
+    "again": "Jeszcze raz",
+    "lines": [
+      "Znasz już odpowiedź. Potrzebujesz tylko odwagi, by ją nosić.",
+      "Najpierw odpocznij, potem zdecyduj.",
+      "Zapytaj wprost. Dostaniesz więcej, niż myślisz.",
+      "Wybierz to, co za rok nadal będzie Ci się podobać.",
+      "Nie wszystko musi być gotowe, żeby zacząć.",
+      "To, czego żal Ci oddać, nie zawsze jest Ci potrzebne.",
+      "Ktoś czeka na Twoją wiadomość.",
+      "Mniej rzeczy, więcej miejsca.",
+      "Zmień jedną rzecz i zobacz, co zrobi reszta.",
+      "Powiedz nie bez tłumaczenia się.",
+      "Wolniej też się dochodzi.",
+      "Popatrz jeszcze raz: to dobra droga."
+    ]
+  },
+  "MissingNumbers": {
+    "title": "Liczby, których brakuje w imieniu",
+    "lead": "Każda litera ma liczbę od 1 do 9. Te, których nie ma, pokazują, czego uczysz się z czasem. Możesz je dodać kolorem.",
+    "name": "Imię i nazwisko",
+    "list": "Brakuje: {n}",
+    "none": "Masz wszystkie dziewięć liczb. To rzadkie.",
+    "have": "Liczba {n} jest już w Twoim imieniu.",
+    "wear": "Twój kolor:",
+    "n": [
+      {
+        "gift": "Odwaga, by zacząć",
+        "miss": "Bez jedynki czekasz czasem, aż ktoś pójdzie pierwszy.",
+        "colour": "czerwony"
+      },
+      {
+        "gift": "Cierpliwość i słuchanie",
+        "miss": "Bez dwójki trudniej zwolnić i usłyszeć drugą osobę.",
+        "colour": "pomarańczowy i brzoskwiniowy"
+      },
+      {
+        "gift": "Radość mówienia",
+        "miss": "Bez trójki dobre myśli zostają w szufladzie. Pokaż jedną dziennie.",
+        "colour": "żółty i złoty"
+      },
+      {
+        "gift": "Porządek, który niesie",
+        "miss": "Bez czwórki porządek trzeba sobie zbudować: mała rutyna wystarczy.",
+        "colour": "zielony"
+      },
+      {
+        "gift": "Smak zmiany",
+        "miss": "Bez piątki nowość bywa niewygodna. Zmień jeden dodatek, nie wszystko.",
+        "colour": "błękitny"
+      },
+      {
+        "gift": "Troska i dom",
+        "miss": "Bez szóstki łatwo zapomnieć o sobie, dbając o resztę. Zacznij od siebie.",
+        "colour": "różowy"
+      },
+      {
+        "gift": "Cisza i głębia",
+        "miss": "Bez siódemki brakuje przerw. Dziesięć minut bez telefonu to dobry początek.",
+        "colour": "fioletowy"
+      },
+      {
+        "gift": "Siła i pieniądze",
+        "miss": "Bez ósemki trudniej podać swoją cenę. Powiedz ją raz na głos.",
+        "colour": "brązowy i czekoladowy"
+      },
+      {
+        "gift": "Hojność i zamykanie spraw",
+        "miss": "Bez dziewiątki trudno pożegnać to, co skończone. Oddaj jedną rzecz.",
+        "colour": "bordowy"
+      }
+    ]
+  },
+  "MoonTide": {
+    "title": "Przypływ Księżyca",
+    "lead": "Przy nowiu i pełni Słońce i Księżyc ciągną wodę razem i przypływ jest najwyższy. Przesuń dzień i patrz, jak zmienia się brzeg.",
+    "today": "Wróć do dziś",
+    "day": "Dzień",
+    "tide": "siła przypływu {n}%",
+    "lit": "oświetlone {n}% tarczy",
+    "p": {
+      "new": {
+        "t": "Nów",
+        "d": "Zacznij od jednej małej rzeczy. Morze jest wysokie i ciemne: intencje widać lepiej, gdy nic nie świeci."
+      },
+      "waxingCrescent": {
+        "t": "Sierp przybywający",
+        "d": "Zbieraj: pomysł, tkaninę, zdjęcie. Fala przynosi rzeczy po trochu."
+      },
+      "firstQuarter": {
+        "t": "Pierwsza kwadra",
+        "d": "Woda jest spokojna, brzeg szeroki. Zdecyduj, co zostaje w planie."
+      },
+      "waxingGibbous": {
+        "t": "Księżyc rosnący",
+        "d": "Dopracuj szczegóły: guzik, długość, buty. Morze już się podnosi."
+      },
+      "full": {
+        "t": "Pełnia",
+        "d": "Wszystko widać. Załóż to, co lubisz najbardziej, i podziękuj sobie."
+      },
+      "waningGibbous": {
+        "t": "Księżyc malejący",
+        "d": "Podziel się: pożycz, oddaj, opowiedz. Woda zaczyna się cofać."
+      },
+      "lastQuarter": {
+        "t": "Ostatnia kwadra",
+        "d": "Otwórz szafę i zostaw na brzegu jedną rzecz, której nie nosisz."
+      },
+      "waningCrescent": {
+        "t": "Sierp malejący",
+        "d": "Odpocznij. Napraw, wypierz, odłóż. Morze samo zabierze resztę."
+      }
+    }
+  },
+  "QuoteImage": {
+    "open": "Zdanie jako obraz",
+    "lead": "Wybierz zdanie albo zaznacz własne w tekście i otwórz ponownie.",
+    "skin": "Wygląd {n}",
+    "save": "Zapisz obraz"
   }
 }

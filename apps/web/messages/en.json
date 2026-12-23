@@ -10256,7 +10256,12 @@
     "shadow": "Shadow card",
     "stars": "Name in the stars",
     "sigil": "Seal",
-    "compare": "Decks side by side"
+    "compare": "Decks side by side",
+    "music": "Play your sky",
+    "tide": "The Moon's tide",
+    "labyrinth": "Labyrinth",
+    "colours": "Colour game",
+    "missing": "Missing numbers"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -11559,6 +11564,160 @@
     "title": "The playroom",
     "lead": "Cards, stars, signs and fabrics: a few minutes for pleasure.",
     "tabs": "Choose a game",
-    "fabrics": "Fabrics"
+    "fabrics": "Fabrics",
+    "all": "All the games",
+    "next": "Next:"
+  },
+  "SkyMusic": {
+    "title": "Play your sky",
+    "lead": "The seven planets stand where they were on the day you were born. A hand goes round the sky and each planet plays its note.",
+    "date": "Date of birth",
+    "play": "Listen",
+    "stop": "Stop",
+    "hint": "You can also tap a planet.",
+    "today": "Without a date you hear today's sky."
+  },
+  "ColourGame": {
+    "title": "The colour game",
+    "lead": "An outfit in the colours of {sign}, with one missing. Which one belongs?",
+    "outfit": "Blouse, skirt and bag",
+    "choose": "Choose a colour",
+    "tint": "Colour {n}",
+    "right": "Yes!",
+    "wrong": "Almost.",
+    "palette": "The palette of {sign}:",
+    "next": "Next",
+    "finish": "Result",
+    "score": "{n} out of {of}",
+    "best": "You have an eye for colour.",
+    "well": "Good. One more round and the palettes will come by themselves.",
+    "try": "Palettes are learned by looking. Try again.",
+    "again": "Play again"
+  },
+  "Labyrinth": {
+    "title": "The labyrinth",
+    "lead": "Think of a question and lead the light with your finger. There is only one way, you cannot get lost. A sentence waits at the centre.",
+    "walk": "Let it walk",
+    "pause": "Stop",
+    "restart": "From the start",
+    "again": "Once more",
+    "lines": [
+      "You already know the answer. You only need the courage to wear it.",
+      "Rest first, then decide.",
+      "Ask plainly. You will get more than you think.",
+      "Choose what you will still like in a year.",
+      "Not everything has to be ready before you begin.",
+      "What you are sorry to give away is not always what you need.",
+      "Someone is waiting for your message.",
+      "Fewer things, more room.",
+      "Change one thing and see what the rest does.",
+      "Say no without explaining yourself.",
+      "You also arrive by going slowly.",
+      "Look again: it is a good road."
+    ]
+  },
+  "MissingNumbers": {
+    "title": "The numbers your name leaves out",
+    "lead": "Every letter has a number from 1 to 9. The ones that are not there show what you learn with time. You can add them with a colour.",
+    "name": "First and last name",
+    "list": "Missing: {n}",
+    "none": "You have all nine numbers. That is rare.",
+    "have": "The number {n} is already in your name.",
+    "wear": "Wear:",
+    "n": [
+      {
+        "gift": "The courage to begin",
+        "miss": "Without the one you sometimes wait for somebody else to go first.",
+        "colour": "red"
+      },
+      {
+        "gift": "Patience and listening",
+        "miss": "Without the two it is harder to slow down and hear the other person.",
+        "colour": "orange and peach"
+      },
+      {
+        "gift": "The joy of speaking",
+        "miss": "Without the three good thoughts stay in the drawer. Show one a day.",
+        "colour": "yellow and gold"
+      },
+      {
+        "gift": "Order that carries you",
+        "miss": "Without the four you build your own order: a small routine is enough.",
+        "colour": "green"
+      },
+      {
+        "gift": "A taste for change",
+        "miss": "Without the five new things can feel uneasy. Change one accessory, not everything.",
+        "colour": "light blue"
+      },
+      {
+        "gift": "Care and home",
+        "miss": "Without the six it is easy to look after the rest and forget yourself. Start from you.",
+        "colour": "pink"
+      },
+      {
+        "gift": "Silence and depth",
+        "miss": "Without the seven there are few pauses. Ten minutes without the phone is a good start.",
+        "colour": "violet"
+      },
+      {
+        "gift": "Strength and money",
+        "miss": "Without the eight it is harder to name your price. Say it aloud once.",
+        "colour": "brown and chocolate"
+      },
+      {
+        "gift": "Generosity and endings",
+        "miss": "Without the nine it is hard to say goodbye to what is over. Give one thing away.",
+        "colour": "burgundy"
+      }
+    ]
+  },
+  "MoonTide": {
+    "title": "The Moon's tide",
+    "lead": "At new and full Moon the Sun and the Moon pull the water together and the tide is at its highest. Move the day and watch the shore change.",
+    "today": "Back to today",
+    "day": "Day",
+    "tide": "strength of the tide {n}%",
+    "lit": "{n}% of the disc lit",
+    "p": {
+      "new": {
+        "t": "New Moon",
+        "d": "Begin with one small thing. The sea is high and dark: intentions show better when nothing shines."
+      },
+      "waxingCrescent": {
+        "t": "Waxing crescent",
+        "d": "Gather: an idea, a fabric, a picture. The wave brings things a little at a time."
+      },
+      "firstQuarter": {
+        "t": "First quarter",
+        "d": "The water is calm, the shore is wide. Decide what stays in the plan."
+      },
+      "waxingGibbous": {
+        "t": "Waxing gibbous",
+        "d": "Finish the details: a button, a length, the shoes. The sea is already rising."
+      },
+      "full": {
+        "t": "Full Moon",
+        "d": "Everything can be seen. Wear what you love most, and thank yourself."
+      },
+      "waningGibbous": {
+        "t": "Waning gibbous",
+        "d": "Share: lend, give, tell. The water begins to draw back."
+      },
+      "lastQuarter": {
+        "t": "Last quarter",
+        "d": "Open the wardrobe and leave on the shore one thing you never wear."
+      },
+      "waningCrescent": {
+        "t": "Waning crescent",
+        "d": "Rest. Mend, wash, put away. The sea will take the rest by itself."
+      }
+    }
+  },
+  "QuoteImage": {
+    "open": "A sentence as a picture",
+    "lead": "Pick a sentence, or select your own in the text and open again.",
+    "skin": "Look {n}",
+    "save": "Save the picture"
   }
 }
