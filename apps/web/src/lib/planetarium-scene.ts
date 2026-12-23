@@ -118,7 +118,8 @@ export function buildSky({ THREE, scene, camera, renderer, el, reduce }: Stage, 
   for (const id of BODIES) {
     const r = R * Math.tan(SIZE[id] * D), g = new THREE.Group(), u = { map: { value: null as T.Texture | null }, has: { value: 0 }, sun: { value: new THREE.Vector3(0, 0, 1) }, rim: { value: new THREE.Color(RIM[id]) }, own: { value: id === "Sun" ? 1 : 0 }, soft: { value: id === "Moon" || id === "Mercury" ? 0.05 : 0.2 } };
     const mesh = new THREE.Mesh(new THREE.SphereGeometry(r, 64, 48), new THREE.ShaderMaterial({
-      transparent: true, uniforms: u, // drawn with the sky, after it: a solid one would be painted first and covered vertexShader: "varying vec3 n, w; varying vec2 vu; void main(){ vu = uv; vec4 p = modelMatrix*vec4(position,1.); w = p.xyz; n = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*viewMatrix*p; }",
+      transparent: true, uniforms: u, // drawn with the sky, after it: a solid one would be painted first and covered
+      vertexShader: "varying vec3 n, w; varying vec2 vu; void main(){ vu = uv; vec4 p = modelMatrix*vec4(position,1.); w = p.xyz; n = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*viewMatrix*p; }",
       fragmentShader: "uniform sampler2D map; uniform float has, own, soft; uniform vec3 sun, rim; varying vec3 n, w; varying vec2 vu; void main(){ vec3 N = normalize(n), V = normalize(cameraPosition - w); vec3 c = mix(rim*.7+.08, texture2D(map, vu).rgb, has); float d = smoothstep(-soft, soft+.42, dot(N, normalize(sun - w))), nv = max(dot(N, V), 0.), f = pow(1.-nv, 2.4); vec3 lit = c*(d*1.35+.025) + rim*f*d*.45; vec3 self = c*(.75+.75*nv)*vec3(1.25,1.1,.92) + rim*f*.6; gl_FragColor = vec4(pow(mix(lit, self, own), vec3(.82)), 1.); }",
     }));
     loader.load(planetMap(PLANET_MAPS + MAP[id], id === "Moon"), (t) => { t.anisotropy = 8; u.map.value = t; u.has.value = 1; });
