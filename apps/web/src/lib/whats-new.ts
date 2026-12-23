@@ -120,7 +120,7 @@ const ALL: NewsItem[] = [
     where: l("W artykule Journala, pod przyciskami udostępniania.", "In an article of the Journal, under the share buttons.", "In un articolo del Journal, sotto i pulsanti di condivisione.") },
   { id: "play-room", date: "2026-12-23", area: "oracle", page: "/hovapp/play", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "playRoom" },
     title: l("Pokój gier w aplikacji", "The playroom in the app", "La stanza dei giochi nell'app"),
-    what: l("Czternaście gier na jednej ścianie: karta na dziś, układanka, niebo, które gra, przypływ, labirynt, kolory i inne.", "Fourteen games on one wall: a card to learn, the puzzle, the sky that plays, the tide, the labyrinth, the colours and more.", "Quattordici giochi su una parete: la carta da imparare, il puzzle, il cielo che suona, la marea, il labirinto, i colori e altri."),
+    what: l("Ponad dwadzieścia gier na jednej ścianie: karta na dziś, układanka, niebo, które gra, przypływ, labirynt, kolory i inne.", "More than twenty games on one wall: a card to learn, the puzzle, the sky that plays, the tide, the labyrinth, the colours and more.", "Più di venti giochi su una parete: la carta da imparare, il puzzle, il cielo che suona, la marea, il labirinto, i colori e altri."),
     where: l("HOV APP › Więcej › Pokój gier.", "HOV APP › More › The playroom.", "HOV APP › Altro › La stanza dei giochi.") },
   { id: "learn-card", date: "2026-12-23", area: "oracle", page: "/tarot#learn", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "learnCard" },
     title: l("Jedna karta dziennie", "One card a day", "Una carta al giorno"),

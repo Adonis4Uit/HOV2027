@@ -47,7 +47,7 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 
 4) A CHE PUNTO SIAMO (23/12 sera, sessione 39)
 Online: tutto quello fino al 22/12, le mie 56 carte dei tarocchi, «La tua settimana», «La stanza dei giochi» (/hovapp/play,
-23 giochi accesi, quasi tutti anche sul sito), duplica capo, etichette QR, scheda A4. La sera del 23/12: seconda vita in numeri
+21 giochi accesi, quasi tutti anche sul sito), duplica capo, etichette QR, scheda A4. La sera del 23/12: seconda vita in numeri
 (/about), ricerche senza risultato (Admin › Statistiche), videochiamata per email, carta che torna, scelta report dell'app
 nuovo o vecchio, e i 3D albero, bilancia, astrolabio, pigmenti, lampadario, filo d'oro, ventaglio, globo, libro pop-up.
 Tutto in docs/HANDOFF.md, sezione «Session 39». Giradischi, candela e bussola sono costruiti ma SPENTI: non li ho ancora scelti.
