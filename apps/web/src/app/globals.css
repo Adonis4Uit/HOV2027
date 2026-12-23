@@ -448,6 +448,14 @@ html[data-bottombar] .hov-dock { bottom: calc(5rem + env(safe-area-inset-bottom)
 .hov-rollbtn:not([data-open]) .hov-rollbtn__arrow { rotate: 180deg; }
 @media (prefers-reduced-motion: reduce) { .hov-rollbtn__arrow, .hov-rollbtn__cloth, .hov-rollbtn__roll { animation: none; } }
 
+@keyframes hov-cube { to { transform: rotateX(360deg) rotateY(360deg); } }
+/* A planet that turns inside a round window (SkyToday.tsx): the map is twice as wide as the ball and slides by one length. */
+.hov-ball { border-radius: 50%; overflow: hidden; transform: rotate(-14deg); box-shadow: 0 0 34px 4px rgba(227, 194, 126, .28); }
+.hov-ball > i { position: absolute; inset: 0 auto 0 0; width: 400%; background-size: 50% 100%; background-repeat: repeat-x; animation: hov-ball 16s linear infinite; will-change: transform; }
+.hov-ball::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 34%, rgba(255, 255, 255, .3), transparent 38%), radial-gradient(circle at 34% 40%, transparent 48%, rgba(3, 2, 8, .82) 88%); }
+@keyframes hov-ball { to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .hov-ball > i { animation: none; } }
+
 /* Printing one part of a page (PrintButton): everything else is hidden, colours kept. */
 @media print {
   html.hov-print body * { visibility: hidden !important; }

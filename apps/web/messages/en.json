@@ -2603,7 +2603,13 @@
     "venus": "Venus today",
     "venusIn": "Venus in {sign}",
     "venusText": "The sign that colours everyone's taste these days: see its wardrobe.",
-    "more": "The whole sky"
+    "more": "The whole sky",
+    "live": "Live",
+    "every": "Updated every hour",
+    "stage": "The solar system",
+    "stageText": "Live, full screen",
+    "dome": "The planetarium",
+    "domeText": "Step under the dome of stars"
   },
   "Salon": {
     "metaTitle": "The Salon",

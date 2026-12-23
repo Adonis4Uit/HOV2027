@@ -23,6 +23,7 @@
 - [ ] (19:29) Difetto: alcuni 3D non partono o si bloccano mentre si scorre (visto sulla pietra del segno)
 - [ ] (19:29) Libro pop-up: più scene, si chiude e si riapre come un libro vero, fluido
 - [ ] (19:29) Papiro che si srotola meglio; titolo e testo sopra il caleidoscopio; divisori sopra e sotto
+- [ ] (19:36) Mazzi dei tarocchi: di base sempre House of Venus in tutto il sito, il mazzo scelto vale solo nella pagina; in Admin si torna a «Old system method»; nelle impostazioni dell'account sezione Tarocchi con scelta animata a ventaglio
 - [ ] Da provare sul telefono vero (fluidità, dito nell'acqua, zoom)
 
 ## ELENCO NUMERATO (23/12 ore 17:50, controllato nel codice, mandato ad Adonis)

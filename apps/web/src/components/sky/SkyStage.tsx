@@ -330,11 +330,11 @@ export function SkyStage({ onClose, birth, signs, place }: { onClose: () => void
 }
 
 /** The button that opens the live sky (or a birth sky) full screen. */
-export function SkyStageButton({ label, birth, signs, className, place }: { label: string; birth?: string | null; signs: Record<string, string>; className?: string; place?: SkyPlace | null }) {
+export function SkyStageButton({ label, birth, signs, className, place, children }: { children?: React.ReactNode; label: string; birth?: string | null; signs: Record<string, string>; className?: string; place?: SkyPlace | null }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={className}>{label}</button>
+      <button type="button" onClick={() => setOpen(true)} aria-label={children ? label : undefined} className={className}>{children ?? label}</button>
       {open && <SkyStage onClose={() => setOpen(false)} birth={birth} signs={signs} place={place} />}
     </>
   );

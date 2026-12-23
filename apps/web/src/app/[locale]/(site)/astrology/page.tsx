@@ -1,3 +1,5 @@
+import { SkyToday } from "@/components/sky/SkyToday";
+import { HouseDivider } from "@/components/ui/HouseDivider";
 import { Astrolabe } from "@/components/play/Astrolabe";
 import { PaletteFan } from "@/components/play/PaletteFan";
 import { Pigments } from "@/components/play/Pigments";
@@ -13,7 +15,6 @@ import { LabStrip } from "@/components/lab/LabStrip";
 import { PlanetaryHour } from "@/components/astrology/PlanetaryHour";
 import { HubTiles } from "@/components/ui/HubTiles";
 import { SeasonWheel } from "@/components/astrology/SeasonWheel";
-import { SkyStageButton } from "@/components/sky/SkyStage";
 import { SignChapterNav } from "@/components/guide/SignChapterNav";
 import { OracleNav } from "@/components/oracle/OracleNav";
 import type { Metadata } from "next";
@@ -37,7 +38,6 @@ import { getSiteImages, getUiMedia, ph, type Img } from "@/lib/site-media";
 import { BODY_GLYPH, ingresses, moonMonth, retrograde, skyNow } from "@/lib/sky";
 import { eclipticLongitude, moonPhase } from "@hov/astro";
 import { MoonCalendar } from "@/components/sky/MoonCalendar";
-import { SkyDomeButton } from "@/components/sky/SkyDome";
 import { AstralClock } from "@/components/sky/AstralClock";
 import { SeasonOrbit } from "@/components/sky/SeasonOrbit";
 import { VenusStar } from "@/components/sky/VenusStar";
@@ -157,20 +157,12 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
 
       {/* ——— The sky today ——— */}
       <section id="sky" className="scroll-mt-32 border-b border-hairline">
-        <div className="mx-auto max-w-[1440px] hov-x py-20 md:py-28">
-          <div className="grid grid-cols-12 gap-6">
-            <div className="col-span-12 md:col-span-5">
-              <p className="flex items-center gap-2 text-[11px] tracking-[0.3em] text-muted uppercase">
-                <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-gold" /></span>
-                {t("skyKicker")}
-              </p>
-              <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.95]" data-reveal="mask">{t("skyTitle")}</h2>
-              <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">{t("skyLead")}</p>
-              {settings.plus.tools.sky3d && <SkyStageButton label={tss("open")} signs={signs} className="mt-6 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#0F0C16] px-6 text-[11px] tracking-[0.22em] text-[#F3ECE0] uppercase shadow-[0_18px_40px_-20px_rgba(155,107,255,.8)] transition hover:bg-plum" />}
-              {settings.features.skyDome !== false && <SkyDomeButton signs={signs} className="mt-3 flex min-h-12 items-center rounded-full border border-hairline px-6 text-[14px] transition-colors hover:border-gold" />}
-            </div>
+        <div className="mx-auto max-w-[1440px] hov-x py-12 md:py-20">
+          <SkyToday signs={signs} stage={!!settings.plus.tools.sky3d} dome={settings.features.skyDome !== false} />
+          <HouseDivider className="my-12 px-0 md:my-16" />
+          <div className="flex justify-center">
             {/* Moon phase */}
-            <div className="col-span-12 flex items-center gap-6 md:col-span-6 md:col-start-7 md:justify-end">
+            <div className="flex items-center gap-6">
               {ui[`moon.${sky.moon.step}`] ? (
                 <span className="relative h-24 w-24 shrink-0 animate-[hov-float_8s_ease-in-out_infinite] drop-shadow-[0_10px_30px_rgba(201,164,106,.35)] md:h-28 md:w-28">
                   <Image src={ui[`moon.${sky.moon.step}`]!} alt="" fill sizes="112px" className="object-contain" />
@@ -186,7 +178,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
             </div>
           </div>
 
-          <ol className="mt-14 grid grid-cols-2 gap-px overflow-hidden border border-hairline bg-hairline lg:grid-cols-4" data-stagger>
+          <ol className="mt-12 grid grid-cols-2 gap-px overflow-hidden border border-hairline bg-hairline lg:grid-cols-4" data-stagger>
             {sky.planets.map((p, i) => (
               <li key={p.body} className={`group relative bg-bg p-4 transition-colors hover:bg-surface sm:p-6 ${i === 0 ? "col-span-2" : ""}`} style={{ ["--i" as string]: i }}>
                 <div className="flex items-start justify-between gap-4">

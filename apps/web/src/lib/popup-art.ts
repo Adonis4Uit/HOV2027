@@ -10,7 +10,7 @@ export type Piece = { z: number; b: number; w: number; h: number; draw: (x: Canv
 export type BookStuff = { sign: Sign; glyph: string; c: readonly string[]; photo: HTMLImageElement | null; element: "fire" | "earth" | "air" | "water" };
 export const SCENES = ["essence", "myth", "fabrics", "lines", "colours", "stone", "signature"] as const;
 
-const mix = (a: string, b: string, k: number) => { const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i]! - v) * k)).join(",")})`; };
+const mix = (a: string, b: string, k: number) => { const p = (h: string) => (h[0] === "#" ? [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) : (h.match(/\d+/g) ?? ["0", "0", "0"]).slice(0, 3).map(Number)), A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i]! - v) * k)).join(",")})`; };
 type X = CanvasRenderingContext2D;
 const fillShape = (x: X, fill: string | CanvasGradient, f: () => void) => { x.fillStyle = fill; x.beginPath(); f(); x.fill(); };
 const down = (x: X, H: number, a: string, b: string) => { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, a); g.addColorStop(1, b); return g; };

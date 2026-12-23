@@ -2603,7 +2603,13 @@
     "venus": "Wenus dziś",
     "venusIn": "Wenus w znaku {sign}",
     "venusText": "Znak, który w tych dniach barwi gust wszystkich: zobacz jego garderobę.",
-    "more": "Całe niebo"
+    "more": "Całe niebo",
+    "live": "Na żywo",
+    "every": "Aktualizowane co godzinę",
+    "stage": "Układ Słoneczny",
+    "stageText": "Na żywo, na całym ekranie",
+    "dome": "Planetarium",
+    "domeText": "Wejdź pod kopułę gwiazd"
   },
   "Salon": {
     "metaTitle": "Salon",

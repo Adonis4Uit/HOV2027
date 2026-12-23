@@ -2603,7 +2603,13 @@
     "venus": "Venere oggi",
     "venusIn": "Venere in {sign}",
     "venusText": "Il segno che in questi giorni colora il gusto di tutti: scopri il suo guardaroba.",
-    "more": "Tutto il cielo"
+    "more": "Tutto il cielo",
+    "live": "Dal vivo",
+    "every": "Aggiornato ogni ora",
+    "stage": "Il sistema solare",
+    "stageText": "Dal vivo, a tutto schermo",
+    "dome": "Il planetario",
+    "domeText": "Entra sotto la cupola di stelle"
   },
   "Salon": {
     "metaTitle": "Il Salotto",
