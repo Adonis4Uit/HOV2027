@@ -882,10 +882,11 @@ html[data-spacing] p, html[data-spacing] li { line-height: 1.85 !important; lett
 
 /* Legal: test-phase notices and the cookie banner entrance (Admin › Legal & cookies). */
 @keyframes hov-test-in { from { opacity: 0; transform: translateY(-10px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
-.hov-test-in { animation: hov-test-in .7s cubic-bezier(.2,.9,.25,1) both; }
-.hov-test-dot { display: inline-block; width: 6px; height: 6px; border-radius: 999px; background: #C9A46A; box-shadow: 0 0 0 0 rgba(201,164,106,.7); animation: hov-test-pulse 1.8s ease-out infinite; }
+/* The strip under the header is simply there: with an entrance and lights that never stopped it lived in a layer of its own, and phones short of memory made it blink. */
+.hov-test-in { animation: none; }
+.hov-test-dot { display: inline-block; width: 6px; height: 6px; border-radius: 999px; background: #C9A46A; box-shadow: 0 0 0 0 rgba(201,164,106,.7); }
 @keyframes hov-test-pulse { 0% { box-shadow: 0 0 0 0 rgba(201,164,106,.7); } 70% { box-shadow: 0 0 0 8px rgba(201,164,106,0); } 100% { box-shadow: 0 0 0 0 rgba(201,164,106,0); } }
-.hov-test-sheen { background: linear-gradient(100deg, transparent 30%, rgba(201,164,106,.16) 50%, transparent 70%); background-size: 250% 100%; animation: hov-test-sheen 5s ease-in-out infinite; }
+.hov-test-sheen { background: linear-gradient(100deg, transparent 30%, rgba(201,164,106,.16) 50%, transparent 70%); }
 @keyframes hov-test-sheen { 0% { background-position: 120% 0; } 60%, 100% { background-position: -40% 0; } }
 @keyframes hov-ck-in { 0% { opacity: 0; transform: translateY(28px) scale(.96); filter: blur(6px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; transform: none; } }
 .hov-ck-in { animation: hov-ck-in .9s cubic-bezier(.2,.9,.25,1) both; }
@@ -924,9 +925,11 @@ html[data-bottombar] .hov-mm { bottom: calc(4rem + env(safe-area-inset-bottom));
 @media (min-width: 768px) { html[data-bottombar] .hov-mm { bottom: 0; } }
 html[data-bottombar] .hov-mm-more { bottom: calc(4rem + env(safe-area-inset-bottom)); }
 @media (min-width: 768px) { html[data-bottombar] .hov-mm-more { bottom: 0; } }
-.hov-mm-arrow { animation: hov-mm-bob 1.6s ease-in-out infinite; }
+.hov-mm-more:not([aria-hidden="true"]) .hov-mm-arrow { animation: hov-mm-bob 1.6s ease-in-out infinite; }
 @keyframes hov-mm-bob { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
-.hov-mm-dots i { display: block; width: 4px; height: 4px; border-radius: 9999px; background: var(--color-gold); opacity: .35; animation: hov-mm-dot 1.4s ease-in-out infinite; }
+.hov-mm-dots i { display: block; width: 4px; height: 4px; border-radius: 9999px; background: var(--color-gold); opacity: .35; }
+.hov-mm-more:not([aria-hidden="true"]) .hov-mm-dots i { animation: hov-mm-dot 1.4s ease-in-out infinite; }
+.hov-mm-more[aria-hidden="true"] { visibility: hidden; }
 .hov-mm-dots i:nth-child(2) { animation-delay: .18s; }
 .hov-mm-dots i:nth-child(3) { animation-delay: .36s; }
 @keyframes hov-mm-dot { 0%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(2px); } }
@@ -993,6 +996,16 @@ html[data-hov-sess] .hov-gate-wait { visibility: hidden; }
 .hov-px { transform: translate3d(calc(var(--tx, 0) * 26px), calc(var(--ty, 0) * 20px), 0) scale(1.1); transition: none; }
 .hov-px-near { transform: translate3d(calc(var(--tx, 0) * -10px), calc(var(--ty, 0) * -7px), 0); }
 @media (prefers-reduced-motion: reduce) { .hov-px, .hov-px-near { transform: none; } }
+/* Phones: the covers stand still. Every moving layer puts all that lies over it in the video memory; when that is full,
+   the browser drops pieces and the page blinks (white bands under the header, lighter pieces of a photo). */
+@media (pointer: coarse) and (max-width: 900px) {
+  .hov-px, .hov-px-near { transform: none; }
+  .hov-kenburns { animation: none; will-change: auto; transform: scale(1.02); }
+  .hov-aurora { animation: none; will-change: auto; }
+  .hov-back { animation: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+/* What moves for ever rests while nobody sees it (MotionRoot). */
+[data-rest], [data-rest]::before, [data-rest]::after { animation-name: none !important; will-change: auto !important; }
 .hov-tiltcard { transform: rotateY(calc(var(--tx, 0) * 9deg)) rotateX(calc(var(--ty, 0) * -7deg)); }
 .hov-tiltglare { background: linear-gradient(115deg, transparent 30%, rgba(255, 244, 220, .22) 48%, transparent 62%); background-size: 260% 260%; background-position: calc(50% + var(--tx, 0) * 40%) calc(50% + var(--ty, 0) * 30%); mix-blend-mode: screen; }
 .hov-tiltstars { background-image: radial-gradient(1.4px 1.4px at 12% 18%, #f3e2b8 60%, transparent), radial-gradient(1px 1px at 78% 12%, #fff 60%, transparent), radial-gradient(1.2px 1.2px at 64% 72%, #f3e2b8 60%, transparent), radial-gradient(1px 1px at 22% 82%, #fff 60%, transparent), radial-gradient(1.6px 1.6px at 90% 54%, #e9cf96 60%, transparent), radial-gradient(1px 1px at 40% 40%, #fff 60%, transparent); opacity: .7; transform: translate3d(calc(var(--tx, 0) * -10px), calc(var(--ty, 0) * -8px), 30px); }

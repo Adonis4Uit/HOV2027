@@ -254,7 +254,7 @@ export function headerCss(s: HeaderStyle): string {
   const f = fontOf(s.font).family;
   const css: string[] = [];
   const bg: Record<HeaderBg, string> = {
-    ivory: "background:color-mix(in srgb,var(--color-bg) 97%,transparent);backdrop-filter:blur(4px)",
+    ivory: "background:var(--color-bg);backdrop-filter:none",
     solid: "background:var(--color-bg);backdrop-filter:none",
     glass: "background:color-mix(in srgb,var(--color-bg) 62%,transparent);backdrop-filter:blur(18px) saturate(1.4)",
     noir: "background:#0C0B0D;color:#EDE6DA;backdrop-filter:none",

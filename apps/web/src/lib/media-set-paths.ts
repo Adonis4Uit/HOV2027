@@ -336,7 +336,7 @@ export const SET_PATHS: Record<"d1" | "d2" | "d3", Record<string, string>> = {
   "page.shop": "v3/hero/shop.jpg",
   "page.social": "v3/hero/social.jpg",
   "page.tarot": "v3/hero/tarot.jpg",
-  "page.venus": "v3/hero/venus.jpg",
+  "page.venus": "hero-video/p-n2.jpg",
   "page.warsaw": "v3/hero/warsaw.jpg",
   "planet.ascendant": "v3/planet/ascendant.png",
   "planet.earth": "v3/planet/earth.png",

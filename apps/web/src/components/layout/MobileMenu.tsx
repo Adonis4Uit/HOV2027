@@ -224,7 +224,7 @@ export function MobileMenu({
         )}
       {mounted &&
         createPortal(
-          <div aria-hidden={!more} className={cn("hov-mm-more pointer-events-none fixed inset-x-0 bottom-0 z-[41] h-28 transition-opacity duration-500 xl:hidden", open && more ? "opacity-100" : "opacity-0")}>
+          <div aria-hidden={!more} className={cn("hov-mm-more pointer-events-none fixed inset-x-0 bottom-0 z-[41] h-28 transition-[opacity,visibility] duration-500 xl:hidden", open && more ? "opacity-100" : "opacity-0")}>
             <span className="absolute inset-0 bg-gradient-to-b from-transparent via-bg/80 to-bg" />
             <button
               type="button"

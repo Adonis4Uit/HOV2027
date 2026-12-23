@@ -109,6 +109,23 @@ export function MotionRoot({ viewLabel, cursor: withCursor = true }: { viewLabel
     };
   }, [pathname]);
 
+  // What moves for ever, but is far from the screen, rests: it frees the video memory of phones (a full one makes pages blink).
+  useEffect(() => {
+    const watched = new Set<Element>();
+    const io = new IntersectionObserver((es) => { for (const e of es) e.target.toggleAttribute("data-rest", !e.isIntersecting); }, { rootMargin: "420px 200px" });
+    const look = () => {
+      for (const el of watched) if (!el.isConnected) { io.unobserve(el); watched.delete(el); }
+      for (const a of document.getAnimations?.() ?? []) {
+        const ef = a.effect as KeyframeEffect | null, el = ef?.target;
+        // Shapes inside a drawing and things fixed on the screen are left alone.
+        if (!el || watched.has(el) || ef.getTiming().iterations !== Infinity || !(el instanceof HTMLElement || el instanceof SVGSVGElement) || !(a instanceof CSSAnimation)) continue;
+        watched.add(el); io.observe(el);
+      }
+    };
+    const first = setTimeout(look, 900), again = setInterval(look, 4000);
+    return () => { clearTimeout(first); clearInterval(again); io.disconnect(); for (const el of watched) el.removeAttribute("data-rest"); };
+  }, [pathname]);
+
   // Cursor and magnetic buttons: fine pointers only.
   useEffect(() => {
     const ok = withCursor && matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;

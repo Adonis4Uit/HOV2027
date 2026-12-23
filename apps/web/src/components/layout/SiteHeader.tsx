@@ -51,7 +51,7 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
   const roomy = nav.length <= 7;
   const fonts = headerFontsHref(look);
   return (
-    <header id="hov-header" className="hov-hd sticky top-0 z-50 border-b border-hairline bg-bg/[0.97] backdrop-blur-sm">
+    <header id="hov-header" className="hov-hd sticky top-0 z-50 border-b border-hairline bg-bg">
       {fonts && <link rel="stylesheet" href={fonts} precedence="default" />}
       <style id="hov-hd-css" dangerouslySetInnerHTML={{ __html: headerCss(look) }} />
       <HeaderScroll />
