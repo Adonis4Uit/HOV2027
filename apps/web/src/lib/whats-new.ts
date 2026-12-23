@@ -23,7 +23,7 @@ const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
   { id: "page-fx", date: "2026-12-23", area: "site", page: "/", admin: "/admin/theme",
-    title: l("Efekty stron: siedem grup, 59 wyborów", "Page effects: seven groups, 59 choices", "Effetti delle pagine: sette gruppi, 59 scelte"),
+    title: l("Efekty stron: siedem grup, 61 wyborów", "Page effects: seven groups, 61 choices", "Effetti delle pagine: sette gruppi, 61 scelte"),
     what: l("Zniknął biały błysk przy otwieraniu stron. Nowe: zmiana strony (10), otwarcie strony (11), przewijanie, dotyk palca, iskry, wskaźnik i niebo. Każda grupa ma «Przywróć domyślne», a efekt widać od razu po dotknięciu.", "The white flash when pages opened is gone. New: page change (10), page opening (11), scrolling, touch of the finger, sparkles, pointer and sky. Each group has «Back to the default», and an effect plays as soon as you tap it.", "È sparito il lampo bianco quando si aprono le pagine. Nuovi: passaggio tra le pagine (10), apertura della pagina (11), scorrimento, tocco del dito, scintille, puntatore e cielo. Ogni gruppo ha «Torna al predefinito» e l'effetto parte appena lo tocchi."),
     where: l("Admin › Motyw strony › Efekty. Dla aplikacji: Admin › HOV APP › Wygląd › Efekty.", "Admin › Site theme › Effects. For the app: Admin › HOV APP › Design › Effects.", "Admin › Tema del sito › Effetti. Per l'app: Admin › HOV APP › Design › Effetti.") },
   { id: "planetarium-2", date: "2026-12-23", area: "astro", page: "/astrology#sky", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "skyDome" },

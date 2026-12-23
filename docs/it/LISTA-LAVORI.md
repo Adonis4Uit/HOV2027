@@ -79,7 +79,7 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 28. «Chiedi alla carta»
 29. Musica d'atmosfera, spenta di partenza
 30. Popup di benvenuto con il calcolo di Venere
-31. Transizioni più fluide fra le pagine
+31. ✅ Transizioni più fluide fra le pagine (fatta il 23/12 sera con gli effetti nuovi)
 32. Pagina eventi e dirette con iscrizione
 33. Lettura dal vivo da prenotare
 34. Email gentile per il carrello abbandonato

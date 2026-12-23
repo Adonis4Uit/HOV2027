@@ -1,6 +1,6 @@
 # Messaggio per riprendere (da incollare in un nuovo account Claude)
 
-> Aggiornato alla fine di ogni sessione. Ultimo: sessione 38, chiusa il 22/12/2026 ore 10:50 (passaggio a un altro account).
+> Aggiornato alla fine di ogni sessione. Ultimo: sessione 39, 23/12/2026 ore 20:20.
 > Il sito online è l'ultimo commit di `main`: tutto pubblicato, niente lasciato a metà.
 
 ```
@@ -18,10 +18,10 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 
 2) DA LEGGERE PRIMA DI TOCCARE QUALSIASI COSA (in quest'ordine)
 - CLAUDE.md (regole fisse).
-- docs/PROJECT.md, poi docs/HANDOFF.md: leggi bene le sessioni 37 e 38 (in fondo).
+- docs/PROJECT.md, poi docs/HANDOFF.md: leggi bene la sessione 39 (in fondo) e scorri 37 e 38.
 - docs/it/LISTA-LAVORI.md (parte «ADESSO»), docs/it/IDEE.md, questo docs/it/RIPRESA.md.
 - Guide (inglese in docs/, italiano in docs/it/): HOV-APP, VENUS-FEATURES / CARATTERISTICHE-VENERI, REPORTS / REPORT,
-  AI / IA, FILES / FILE, LEGAL / LEGALE, NATIVE-APPS / APP-NATIVE, PAYMENTS-AND-SHIPPING / PAGAMENTI-E-SPEDIZIONI,
+  EFFECTS / EFFETTI (effetti delle pagine, mazzi, planetario), AI / IA, FILES / FILE, LEGAL / LEGALE, NATIVE-APPS / APP-NATIVE, PAYMENTS-AND-SHIPPING / PAGAMENTI-E-SPEDIZIONI,
   DEPLOY. Indice: docs/README.md.
 
 3) COME SI LAVORA
@@ -51,13 +51,18 @@ Online: tutto quello fino al 22/12, le mie 56 carte dei tarocchi, «La tua setti
 (/about), ricerche senza risultato (Admin › Statistiche), videochiamata per email, carta che torna, scelta report dell'app
 nuovo o vecchio, e i 3D albero, bilancia, astrolabio, pigmenti, lampadario, filo d'oro, ventaglio, globo, libro pop-up.
 Tutto in docs/HANDOFF.md, sezione «Session 39». Giradischi, candela e bussola sono costruiti ma SPENTI: non li ho ancora scelti.
+Seconda parte della sera (dalle 19:03 alle 19:36 mie richieste, tutte fatte): tolto il lampo bianco all'apertura delle
+pagine; effetti rifatti (sette gruppi, 61 scelte, «Torna al predefinito» per ognuno); 3D che non partivano; «Il cielo di
+oggi»; planetario nuovo con zoom, stelle e pianeti da toccare; libro 3D con sette scene; arazzo e caleidoscopio; mazzi
+dei tarocchi (di base sempre House of Venus, scelta nell'account, «Old system method» in Admin); pagina Venere più ricca.
 Non provato con un accesso vero: «Duplica», stampa su carta, «AI al lavoro» con un report vero, primo avviso di prezzo,
-avviso della domenica, suono e microfono sul telefono, fluidità dei nuovi 3D sul mio telefono.
+avviso della domenica, suono e microfono sul telefono, fluidità dei nuovi 3D sul mio telefono,
+planetario puntando il telefono verso il cielo, voce del planetario, scelta del mazzo nell'account.
 
 5) COSA FARE (in ordine) — sempre sito e HOV APP insieme, ogni novità con interruttore e riga in Novità
 a. Chiedimi com'è andata sul telefono e correggi quello che non va.
 b. L'ELENCO NUMERATO in cima a docs/it/LISTA-LAVORI.md: fai SOLO quelle a cui dico sì. Devo ancora rispondere sulla 2 e
-   sulle 14–57: chiedimele, NON cominciarle da solo (il 22/12 un «fai tutto» era stato preso come sì a tutto: sbagliato).
+   sulle 14–57 (la 31 è già fatta con gli effetti nuovi): chiedimele, NON cominciarle da solo (il 22/12 un «fai tutto» era stato preso come sì a tutto: sbagliato).
 c. Fatto il 23/12 sera: filtro per occasione nel negozio (colonna applicata dopo il mio sì) e tutti i 3D delle ultime due
    sessioni rifiniti. Ogni 3D nuovo si inquadra con fitDistance (lib/stage3d-kit.ts) e si guarda anche a 470 px: il mio
    telefono è largo così, e lì si vedevano i tagli.
