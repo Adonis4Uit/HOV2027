@@ -50,7 +50,7 @@ export function AppMinor({ cards, lang }: { cards: MinorSheet[]; lang: Lang }) {
           <li key={x.slug}>
             <button type="button" onClick={() => { setOpen(i); track("appMinor"); }} className="block w-full">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <span className="block aspect-[0.57] overflow-hidden rounded-lg bg-[#F3EEE6] ring-1 ring-white/15"><img {...lightImg(x.image, 96)} alt="" loading="lazy" className="h-full w-full object-cover" /></span>
+              <span className="block aspect-[2/3] overflow-hidden rounded-lg bg-[#F3EEE6] ring-1 ring-white/15"><img {...lightImg(x.image, 96)} alt="" loading="lazy" className="h-full w-full object-cover" /></span>
               <span className="mt-2 block text-center text-[12px] leading-tight">{x.name}</span>
             </button>
           </li>
@@ -65,7 +65,7 @@ export function AppMinor({ cards, lang }: { cards: MinorSheet[]; lang: Lang }) {
               <div className="flex gap-2"><button type="button" onClick={() => go(1)} aria-label={ta("next")} className={round}>›</button><button type="button" onClick={() => setOpen(null)} aria-label={ta("close")} className={round}><Icon name="close" className="h-4 w-4" /></button></div>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img key={c.slug} {...lightImg(c.image, 192)} alt={c.name} className="mx-auto mt-5 aspect-[0.57] w-40 rounded-xl bg-[#F3EEE6] object-cover shadow-[0_20px_50px_-20px_rgba(0,0,0,.9)] [animation:hov-app-in_.4s_backwards]" />
+            <img key={c.slug} {...lightImg(c.image, 240)} alt={c.name} className="mx-auto mt-5 aspect-[2/3] w-56 rounded-xl bg-[#F3EEE6] object-cover shadow-[0_20px_50px_-20px_rgba(0,0,0,.9)] [animation:hov-app-in_.4s_backwards]" />
             <p className="mt-5 flex flex-wrap justify-center gap-2">{c.keywords.map((k) => <span key={k} className="rounded-full border border-white/15 px-3 py-1 text-[12px]">{k}</span>)}</p>
             <p className="mt-5 text-[15px] leading-relaxed">{c.meaning}</p>
             <p className="mt-4 text-[13px] text-[color:var(--app-gold)]">{t("style")}</p><p className="mt-1 font-display text-lg leading-snug">{c.style}</p>

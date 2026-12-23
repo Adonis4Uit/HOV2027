@@ -5,6 +5,8 @@ import { Icon } from "@/components/icons/Icon";
 import { ArcanumCard } from "@/components/matrix/ArcanumCard";
 import { useOracle } from "@/components/matrix/OracleProvider";
 import { cn } from "@/lib/cn";
+import { isClassic } from "@/lib/decks";
+import { minorClassic, RANKS, SUITS } from "@/lib/minor";
 import { useFeature } from "@/components/ui/SiteUi";
 import { pickLang, type Arcanum } from "@/lib/tarot";
 
@@ -28,7 +30,7 @@ function deal(size: number): Draw["cards"] {
 
 export function CelticCross() {
   const t = useTranslations("CelticCross");
-  const { arcanum: major } = useOracle();
+  const { arcanum: major, deck } = useOracle(), rws = isClassic(deck);
   const t78 = useTranslations("Cross78");
   const on78 = useFeature("cross78");
   const [size, setSize] = useState<22 | 78>(22);
@@ -49,11 +51,11 @@ export function CelticCross() {
   const same = (x: string) => ({ pl: x, en: x, it: x });
   const arcanum = (n: number): Arcanum => {
     if (n <= 22) return major(n);
-    const m = minor?.[n - 23];
-    return { n, numeral: "", image: m?.[1] ?? "", name: same(m?.[0] ?? "…"), title: same(m?.[0] ?? "…"), style: same(m?.[3] ?? ""), shadow: same(m?.[4] ?? ""), keywords: { pl: [], en: [], it: [], [lang]: m?.[2] ?? [] } as unknown as Arcanum["keywords"], palette: ["#6E2340", "#C6A15B", "#F3ECE0"] };
+    const i = n - 23, m = minor?.[i], pic = m && rws ? minorClassic(SUITS[Math.floor(i / 14)]!, RANKS[i % 14]!, true) : m?.[1] ?? "";
+    return { n, numeral: "", image: pic, name: same(m?.[0] ?? "…"), title: same(m?.[0] ?? "…"), style: same(m?.[3] ?? ""), shadow: same(m?.[4] ?? ""), keywords: { pl: [], en: [], it: [], [lang]: m?.[2] ?? [] } as unknown as Arcanum["keywords"], palette: ["#6E2340", "#C6A15B", "#F3ECE0"] };
   };
   const label = (a: Arcanum) => (a.numeral ? `${a.numeral} · ${a.title[lang]}` : a.title[lang]);
-  const old = (n: number) => n > 22 && !minor?.[n - 23]?.[5];
+  const old = (n: number) => n > 22 && (rws || !minor?.[n - 23]?.[5]);
   const pos = t.raw("pos") as { name: string; hint: string }[];
 
   // An old spread with minor arcana needs their texts too.

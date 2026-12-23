@@ -33,7 +33,11 @@ export function parseMinor(slug: string): { suit: Suit; rank: number } | null {
 }
 
 /** The 1909 Rider–Waite–Smith cards (public domain, scans from Wikimedia Commons), in the site's own file storage. */
-export const minorImage = (s: Suit, r: number, small = false) => `/files/decks/rws/${small ? "" : "hd/"}${s}-${String(r).padStart(2, "0")}.webp`;
+const file = (deck: "venus" | "rws", s: Suit, r: number, small: boolean) => `/files/decks/${deck}/${small ? "" : "hd/"}${s}-${String(r).padStart(2, "0")}.webp`;
+/** The house's own cards (made by the owner, on the site since 23/12), 2:3. */
+export const minorImage = (s: Suit, r: number, small = false) => file("venus", s, r, small);
+/** The 1909 cards, for who chooses the Rider–Waite–Smith deck. */
+export const minorClassic = (s: Suit, r: number, small = false) => file("rws", s, r, small);
 
 /** Golden Dawn decans: cards 2–10 each hold ten degrees of a sign, with a ruling planet. */
 type Planet = "Sun" | "Moon" | "Mercury" | "Venus" | "Mars" | "Jupiter" | "Saturn";

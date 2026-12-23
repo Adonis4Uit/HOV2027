@@ -8,6 +8,7 @@ import { available } from "@/lib/catalog";
 import { priceFormatter, signNames } from "@/lib/i18n-helpers";
 import { productImage } from "@/lib/media";
 import { minorName, minorSky, minorSlug, SUIT, SUITS, type Suit } from "@/lib/minor";
+import { CardZoom } from "./CardZoom";
 import { minorCard, minorFaces } from "@/lib/minor-server";
 import { getSettings } from "@/lib/settings";
 import { pickLang } from "@/lib/tarot";
@@ -47,8 +48,8 @@ export async function MinorPage({ suit, rank, locale }: { suit: Suit; rank: numb
             <p className="mt-6 flex flex-wrap gap-2">{c.keywords.map((w) => <span key={w} className="rounded-full border border-white/20 px-3 py-1.5 text-[12px]">{w}</span>)}</p>
             <div className="mt-6 flex items-center gap-2" aria-hidden>{S.palette.map((x) => <span key={x} className="h-9 w-9 rounded-full ring-1 ring-white/20" style={{ background: x }} />)}</div>
           </div>
-          <div className="relative mx-auto w-52 overflow-hidden rounded-xl bg-[#F3EEE6] shadow-[0_40px_80px_-30px_rgba(0,0,0,.9)] ring-1 ring-[#C6A15B]/40 md:w-full" style={{ aspectRatio: c.classic ? 0.577 : 2 / 3 }}>
-            <Image src={c.image} alt={c.name} fill sizes="290px" priority unoptimized={c.image.startsWith("/files/")} className="object-cover" />
+          <div className="relative mx-auto w-52 overflow-hidden rounded-xl bg-[#F3EEE6] shadow-[0_40px_80px_-30px_rgba(0,0,0,.9)] ring-1 ring-[#C6A15B]/40 md:w-full" style={{ aspectRatio: 2 / 3 }}>
+            <CardZoom src={c.image} name={c.name} />
           </div>
         </div>
       </section>

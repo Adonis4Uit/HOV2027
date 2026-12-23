@@ -6596,6 +6596,10 @@
         "suitcase": {
           "t": "La valigia",
           "s": "Cosa portare in viaggio"
+        },
+        "week": {
+          "t": "La tua settimana",
+          "s": "Carte, umore e Luna"
         }
       }
     },
@@ -9782,8 +9786,10 @@
     "skyCourt": "Una figura è una persona: qualcuno vicino a te, oppure tu in questo momento. Il suo elemento: {element}.",
     "venusOf": "Venere: {sign}",
     "pieces": "Capi per i segni di questa carta",
-    "credit": "Illustrazioni: mazzo Rider–Waite–Smith, 1909, disegni di Pamela Colman Smith (pubblico dominio).",
-    "short": "Arcani minori"
+    "credit": "Carte del mazzo House of Venus. Se scegli il mazzo del 1909 vedi i disegni di Pamela Colman Smith (pubblico dominio).",
+    "short": "Arcani minori",
+    "zoom": "Vedila in grande",
+    "close": "Chiudi"
   },
   "Together": {
     "metaTitle": "Affinità tra due temi natali",
@@ -11388,5 +11394,22 @@
       }
     },
     "contact": "Scrivi a"
+  },
+  "WeekRecap": {
+    "kicker": "Domenica",
+    "title": "La tua settimana",
+    "lead": "Sette giorni in una pagina: carte, umore e Luna.",
+    "wait": "Raccolgo la tua settimana…",
+    "empty": "Questa settimana non c'è ancora nessuna carta. Pesca quella di oggi e la settimana comincia a riempirsi.",
+    "guest": "Accedi e qui vedrai le tue carte e il tuo umore.",
+    "login": "Accedi",
+    "draw": "La carta di oggi",
+    "cards": "{n, plural, one {# carta} other {# carte}}",
+    "mood": "umore medio {face}",
+    "next": "I prossimi sette giorni",
+    "quiet": "Cielo tranquillo: nessun cambiamento questa settimana.",
+    "diary": "Apri il diario",
+    "remind": "Ricordamelo la domenica",
+    "remindD": "Una notifica al mattino, una volta a settimana."
   }
 }

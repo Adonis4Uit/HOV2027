@@ -22,6 +22,14 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "minor-house", date: "2026-12-23", area: "oracle", page: "/tarot#minor", admin: "/admin/oracle",
+    title: l("56 kart domu", "The 56 cards of the house", "Le 56 carte della casa"),
+    what: l("Małe Arkana mają teraz własne obrazy w stylu talii House of Venus: kielichy, buławy, denary i miecze. Kto wybierze talię z 1909 roku, zobaczy dawne rysunki.", "The minor arcana now have their own pictures in the style of the House of Venus deck: cups, wands, pentacles and swords. Who chooses the 1909 deck sees the old drawings.", "Gli arcani minori hanno ora le loro immagini nello stile del mazzo House of Venus: coppe, bastoni, denari e spade. Chi sceglie il mazzo del 1909 vede i disegni di allora."),
+    where: l("Tarot, strona każdej karty, rozkłady, sala 78 kart i aplikacja › Wyrocznia. Obraz jednej karty zmienisz w Admin › Wyrocznia.", "Tarot, the page of every card, the spreads, the hall of the 78 cards and app › Oracle. Change one picture in Admin › Oracle.", "Tarocchi, pagina di ogni carta, stese, sala delle 78 carte e app › Oracolo. Cambi una singola immagine in Admin › Oracolo.") },
+  { id: "week-recap", date: "2026-12-23", area: "account", page: "/hovapp/week", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "weekRecap" },
+    title: l("Twój tydzień", "Your week", "La tua settimana"),
+    what: l("Karty, nastroje i Księżyc ostatnich siedmiu dni oraz to, co przyniesie następny tydzień. W niedzielę powiadomienie, tylko dla tych, którzy je włączą.", "Cards, moods and the Moon of the last seven days, and what the next week brings. On Sunday a notification, only for who switches it on.", "Carte, umore e Luna degli ultimi sette giorni, e che cosa porta la prossima settimana. La domenica una notifica, solo per chi la accende."),
+    where: l("Aplikacja › Więcej › Twój tydzień.", "App › More › Your week.", "App › Altro › La tua settimana.") },
   { id: "card-dome", date: "2026-12-22", area: "oracle", page: "/tarot#dome", admin: "/admin/extras?tab=switches", toggle: { set: "feature", key: "cardDome" },
     title: l("Sala 78 kart", "The hall of the 78 cards", "La sala delle 78 carte"),
     what: l("Cała talia wokół Ciebie w 3D: rozglądasz się i dotykasz karty, a ona podlatuje.", "The whole deck around you in 3D: look about, tap a card and it comes to you.", "Tutto il mazzo intorno in 3D: giri lo sguardo, tocchi una carta e viene da te."),

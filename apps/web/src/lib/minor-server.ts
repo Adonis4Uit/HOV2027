@@ -36,8 +36,6 @@ export async function minorCard(suit: Suit, rank: number, l: Lang) {
     suit, rank, slug: minorSlug(suit, rank),
     name: x?.name?.[l]?.trim() || minorName(suit, rank)[l],
     image: x?.image || minorImage(suit, rank),
-    /** The 1909 card is narrower than the house's pictures. */
-    classic: !x?.image,
     keywords: x?.keywords?.[l]?.length ? x.keywords[l]! : b.keywords,
     meaning: x?.meaning?.[l]?.trim() || b.meaning,
     style: x?.style?.[l]?.trim() || b.style,

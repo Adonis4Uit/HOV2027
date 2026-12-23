@@ -6596,6 +6596,10 @@
         "suitcase": {
           "t": "Walizka",
           "s": "Co spakować na wyjazd"
+        },
+        "week": {
+          "t": "Twój tydzień",
+          "s": "Karty, nastroje i Księżyc"
         }
       }
     },
@@ -9782,8 +9786,10 @@
     "skyCourt": "Karta dworu to osoba: ktoś bliski albo Ty w tej chwili. Jej żywioł: {element}.",
     "venusOf": "Wenus: {sign}",
     "pieces": "Rzeczy dla znaków tej karty",
-    "credit": "Ilustracje: talia Rider–Waite–Smith, 1909, rysunki Pameli Colman Smith (domena publiczna).",
-    "short": "Arkana mniejsze"
+    "credit": "Karty talii House of Venus. Jeśli wybierzesz talię z 1909 roku, zobaczysz rysunki Pameli Colman Smith (domena publiczna).",
+    "short": "Arkana mniejsze",
+    "zoom": "Zobacz w dużym formacie",
+    "close": "Zamknij"
   },
   "Together": {
     "metaTitle": "Zgodność dwóch horoskopów",
@@ -11388,5 +11394,22 @@
       }
     },
     "contact": "Pisz na adres"
+  },
+  "WeekRecap": {
+    "kicker": "Niedziela",
+    "title": "Twój tydzień",
+    "lead": "Siedem dni na jednej stronie: karty, nastroje i Księżyc.",
+    "wait": "Zbieram Twój tydzień…",
+    "empty": "W tym tygodniu nie ma jeszcze żadnej karty. Wyciągnij dzisiejszą, a tydzień zacznie się zapełniać.",
+    "guest": "Zaloguj się, a zobaczysz tu swoje karty i nastroje.",
+    "login": "Zaloguj się",
+    "draw": "Dzisiejsza karta",
+    "cards": "{n, plural, one {# karta} few {# karty} many {# kart} other {# karty}}",
+    "mood": "średni nastrój {face}",
+    "next": "Następne siedem dni",
+    "quiet": "Spokojne niebo: żadnych zmian w tym tygodniu.",
+    "diary": "Otwórz dziennik",
+    "remind": "Przypomnij mi w niedzielę",
+    "remindD": "Powiadomienie rano, raz w tygodniu."
   }
 }

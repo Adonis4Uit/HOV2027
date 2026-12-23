@@ -6596,6 +6596,10 @@
         "suitcase": {
           "t": "The suitcase",
           "s": "What to pack for a trip"
+        },
+        "week": {
+          "t": "Your week",
+          "s": "Cards, moods and the Moon"
         }
       }
     },
@@ -9782,8 +9786,10 @@
     "skyCourt": "A court card is a person: someone close to you, or you right now. Its element: {element}.",
     "venusOf": "Venus: {sign}",
     "pieces": "Pieces for the signs of this card",
-    "credit": "Illustrations: the Rider–Waite–Smith deck, 1909, drawn by Pamela Colman Smith (public domain).",
-    "short": "Minor arcana"
+    "credit": "Cards of the House of Venus deck. If you choose the 1909 deck you see the drawings of Pamela Colman Smith (public domain).",
+    "short": "Minor arcana",
+    "zoom": "See it large",
+    "close": "Close"
   },
   "Together": {
     "metaTitle": "Two birth charts together",
@@ -11388,5 +11394,22 @@
       }
     },
     "contact": "Write to"
+  },
+  "WeekRecap": {
+    "kicker": "Sunday",
+    "title": "Your week",
+    "lead": "Seven days on one page: cards, moods and the Moon.",
+    "wait": "Gathering your week…",
+    "empty": "No card this week yet. Draw the one of today and the week starts to fill.",
+    "guest": "Sign in and you will see your cards and moods here.",
+    "login": "Sign in",
+    "draw": "The card of today",
+    "cards": "{n, plural, one {# card} other {# cards}}",
+    "mood": "average mood {face}",
+    "next": "The next seven days",
+    "quiet": "A quiet sky: no changes this week.",
+    "diary": "Open the diary",
+    "remind": "Remind me on Sunday",
+    "remindD": "A notification in the morning, once a week."
   }
 }

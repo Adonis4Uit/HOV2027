@@ -1,2 +1,3 @@
 -- Applied on 22/12/2026 (session 39, night): migration wishlist_price_drop.
 -- wishlist.seen_price, profiles.price_alerts (default true), public.price_drop_tick() and the hourly job «hov-price-drop» (minute 23).
+-- Applied on 23/12/2026: migration week_recap. profiles.week_recap (default false), public.week_tick(), called every morning by hov_daily(), works on Sundays.

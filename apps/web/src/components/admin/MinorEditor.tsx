@@ -34,7 +34,7 @@ export function MinorEditor({ patches, base, d }: { patches: Record<string, unkn
           const p = patches[`tarot.${minorSlug(suit, r)}`] as MinorPatch | undefined;
           const img = p?.image || minorImage(suit, r, true);
           return (
-            <button key={r} type="button" onClick={() => setRank(r)} aria-label={minorName(suit, r)[lang]} className={cn("relative aspect-[0.57] w-14 shrink-0 overflow-hidden rounded-md ring-2 transition", rank === r ? "ring-[#B08D57]" : "opacity-70 ring-transparent hover:opacity-100")}>
+            <button key={r} type="button" onClick={() => setRank(r)} aria-label={minorName(suit, r)[lang]} className={cn("relative aspect-[2/3] w-14 shrink-0 overflow-hidden rounded-md ring-2 transition", rank === r ? "ring-[#B08D57]" : "opacity-70 ring-transparent hover:opacity-100")}>
               <Image src={img} alt="" fill sizes="56px" unoptimized={img.startsWith("/files/")} className="object-cover" />
               {p && <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-[#C6A15B]" />}
             </button>
@@ -81,7 +81,7 @@ function MinorForm({ suit, rank, base, patch, lang, d }: { suit: Suit; rank: num
   return (
     <div className="grid gap-4 xl:grid-cols-[260px_minmax(0,1fr)]">
       <Card title={name[lang]}>
-        <div className="relative mx-auto mb-4 aspect-[0.577] w-40 overflow-hidden rounded-lg bg-[#F3EEE6]">
+        <div className="relative mx-auto mb-4 aspect-[2/3] w-40 overflow-hidden rounded-lg bg-[#F3EEE6]">
           <Image src={pic} alt="" fill sizes="160px" unoptimized={pic.startsWith("/files/")} className="object-cover" />
           <ZoomButton images={[pic]} className="absolute top-2 right-2" />
         </div>

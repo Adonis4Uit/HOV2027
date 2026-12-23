@@ -1,6 +1,8 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useOracle } from "@/components/matrix/OracleProvider";
+import { isClassic } from "@/lib/decks";
+import { minorClassic, RANKS, SUITS } from "@/lib/minor";
 import type { Arcanum, Lang } from "@/lib/tarot";
 
 /** Name, picture, three words, style, shadow, 1 when the picture is the house's own (see /api/minor). */
@@ -9,7 +11,7 @@ const memo: Partial<Record<Lang, Minor[]>> = {};
 
 /** The whole deck: 1–22 the major arcana of the chosen deck, 23–78 the minor ones, read only when somebody asks for them. */
 export function useFullDeck(lang: Lang) {
-  const { arcanum: major } = useOracle();
+  const { arcanum: major, deck } = useOracle(), old = isClassic(deck);
   const [minor, setMinor] = useState<Minor[] | null>(memo[lang] ?? null);
   const live = useRef(true);
   useEffect(() => { live.current = true; return () => { live.current = false; }; }, []);
@@ -25,11 +27,11 @@ export function useFullDeck(lang: Lang) {
   }, [lang]);
   const arcanum = (n: number): Arcanum => {
     if (n <= 22) return major(n);
-    const m = minor?.[n - 23], same = (x: string) => ({ pl: x, en: x, it: x });
-    return { n, numeral: "", image: m?.[1] ?? "", name: same(m?.[0] ?? "…"), title: same(m?.[0] ?? "…"), style: same(m?.[3] ?? ""), shadow: same(m?.[4] ?? ""), keywords: { pl: m?.[2] ?? [], en: m?.[2] ?? [], it: m?.[2] ?? [] } } as unknown as Arcanum;
+    const i = n - 23, m = minor?.[i], pic = m && old ? minorClassic(SUITS[Math.floor(i / 14)]!, RANKS[i % 14]!, true) : m?.[1] ?? "", same = (x: string) => ({ pl: x, en: x, it: x });
+    return { n, numeral: "", image: pic, name: same(m?.[0] ?? "…"), title: same(m?.[0] ?? "…"), style: same(m?.[3] ?? ""), shadow: same(m?.[4] ?? ""), keywords: { pl: m?.[2] ?? [], en: m?.[2] ?? [], it: m?.[2] ?? [] } } as unknown as Arcanum;
   };
   /** A 1909 picture: shown whole, it is narrower than the house's cards. */
-  const classic = (n: number) => n > 22 && !minor?.[n - 23]?.[5];
+  const classic = (n: number) => n > 22 && (old || !minor?.[n - 23]?.[5]);
   return { arcanum, classic, load };
 }
 

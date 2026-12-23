@@ -1,16 +1,19 @@
 "use client";
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
 import { Icon, ELEMENT_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { SUIT, SUITS, type Suit } from "@/lib/minor";
+import { useOracle } from "@/components/matrix/OracleProvider";
+import { isClassic } from "@/lib/decks";
+import { lightImg } from "@/lib/light-img";
+import { minorClassic, SUIT, SUITS, type Suit } from "@/lib/minor";
 import type { MinorFace } from "@/lib/minor-server";
 import type { Lang } from "@/lib/tarot";
 
 /** The 56 minor arcana by suit: a tap on the suit shows its fourteen cards, each with its own page. */
 export function MinorGallery({ cards, lang, lead, first = "cups", current }: { cards: MinorFace[]; lang: Lang; /** One line per suit. */ lead: Record<Suit, string>; first?: Suit; current?: string }) {
-  const [suit, setSuit] = useState<Suit>(first);
+  const [suit, setSuit] = useState<Suit>(first), old = isClassic(useOracle().deck);
   return (
     <div>
       <div role="tablist" className="flex flex-wrap gap-2">
@@ -25,8 +28,8 @@ export function MinorGallery({ cards, lang, lead, first = "cups", current }: { c
         {cards.filter((c) => c.suit === suit).map((c) => (
           <li key={c.slug}>
             <Link href={`/tarot/${c.slug}`} aria-current={c.slug === current ? "page" : undefined} className="group block">
-              <span className={cn("relative block aspect-[0.57] overflow-hidden rounded-lg bg-[#F3EEE6] ring-1 transition group-hover:-translate-y-1 group-hover:ring-gold", c.slug === current ? "ring-2 ring-gold" : "ring-hairline")}>
-                <Image src={c.image} alt="" fill sizes="(min-width: 768px) 14vw, 33vw" unoptimized={c.image.startsWith("/files/")} className="object-cover" />
+              <span className={cn("relative block aspect-[2/3] overflow-hidden rounded-lg bg-[#F3EEE6] ring-1 transition group-hover:-translate-y-1 group-hover:ring-gold", c.slug === current ? "ring-2 ring-gold" : "ring-hairline")}>
+                <img {...lightImg(old ? minorClassic(c.suit, c.rank, true) : c.image, 190)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
               </span>
               <span className="mt-2 block text-center text-[12px] leading-tight">{c.name}</span>
             </Link>
