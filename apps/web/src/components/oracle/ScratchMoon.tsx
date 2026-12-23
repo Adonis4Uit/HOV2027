@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useOracle } from "@/components/matrix/OracleProvider";
 import { cn } from "@/lib/cn";
+import { planetMap } from "@/lib/light-img";
+import { PLANET_MAPS } from "@/lib/stage3d";
 import { dayNumber } from "@/lib/numerology";
 import { pickLang } from "@/lib/tarot";
 
@@ -28,13 +30,19 @@ export function ScratchMoon({ className }: { className?: string }) {
     for (let i = 0; i < 9; i++) { const cx = r() * S, cy = r() * S, R = 50 + r() * 90, s = x.createRadialGradient(cx, cy, 0, cx, cy, R); s.addColorStop(0, "rgba(96,92,96,.42)"); s.addColorStop(1, "rgba(96,92,96,0)"); x.fillStyle = s; x.fillRect(cx - R, cy - R, R * 2, R * 2); }
     for (let i = 0; i < 70; i++) { const cx = r() * S, cy = r() * S, R = 3 + Math.pow(r(), 3) * 34; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fillStyle = "rgba(110,106,108,.28)"; x.fill(); x.lineWidth = Math.max(1, R * 0.16); x.strokeStyle = "rgba(255,255,255,.4)"; x.beginPath(); x.arc(cx, cy, R, 0.6, 3.2); x.stroke(); x.strokeStyle = "rgba(60,56,62,.35)"; x.beginPath(); x.arc(cx, cy, R, 3.7, 6.3); x.stroke(); }
     x.restore();
+    // The real face of the Moon, in silver, takes the place of the drawn one as soon as it arrives (if nobody has begun to scratch).
+    let steps = 0; const im = new Image(); im.crossOrigin = "anonymous";
+    im.onload = () => { if (steps) return; const M = document.createElement("canvas"); M.width = 1024; M.height = 512; const m = M.getContext("2d", { willReadFrequently: true })!; m.drawImage(im, 0, 0, 1024, 512); let src: Uint8ClampedArray; try { src = m.getImageData(0, 0, 1024, 512).data; } catch { return; }
+      const out = x.createImageData(S, S), H = S / 2; for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) { const u = (px + 0.5 - H) / H, v = (H - py - 0.5) / H, rr = u * u + v * v; if (rr > 1) continue; const z = Math.sqrt(1 - rr), k = (Math.min(511, Math.floor((0.5 - Math.asin(v) / Math.PI) * 512)) * 1024 + (Math.floor((0.5 + Math.atan2(u, z) / 6.28318) * 1024) & 1023)) * 4, l = 0.5 + 0.62 * Math.max(0, u * -0.42 + v * 0.5 + z * 0.76), g = Math.min(255, 28 + src[k]! * 1.24 * l), i = (py * S + px) * 4; out.data[i] = g * 0.985; out.data[i + 1] = g * 0.99; out.data[i + 2] = Math.min(255, g * 1.04 + 4); out.data[i + 3] = Math.min(255, (1 - Math.sqrt(rr)) * H * 160); }
+      x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, S, S); x.putImageData(out, 0, 0); x.globalCompositeOperation = "destination-out"; };
+    im.src = planetMap(`${PLANET_MAPS}moon.jpg`);
     x.globalCompositeOperation = "destination-out"; x.lineCap = x.lineJoin = "round"; x.lineWidth = 78;
-    let from: [number, number] | null = null, steps = 0;
+    let from: [number, number] | null = null;
     const at = (e: PointerEvent): [number, number] => { const b = c.getBoundingClientRect(); return [((e.clientX - b.left) / b.width) * S, ((e.clientY - b.top) / b.height) * S]; };
     const rub = (p: [number, number]) => { x.beginPath(); x.moveTo(...(from ?? p)); x.lineTo(p[0] + 0.1, p[1]); x.stroke(); from = p; if (++steps % 9 === 0) { const d = x.getImageData(0, 0, S, S).data; let gone = 0, all = 0; for (let i = 3; i < d.length; i += 4 * 97) { all++; if (d[i]! < 90) gone++; } if ((gone / all - 0.215) / 0.785 > 0.42) setOpen(true); } };
     const down = (e: PointerEvent) => { c.setPointerCapture(e.pointerId); from = null; rub(at(e)); }, move = (e: PointerEvent) => { if (from) rub(at(e)); }, up = () => { from = null; };
     c.addEventListener("pointerdown", down); c.addEventListener("pointermove", move); c.addEventListener("pointerup", up); c.addEventListener("pointercancel", up);
-    return () => { c.removeEventListener("pointerdown", down); c.removeEventListener("pointermove", move); c.removeEventListener("pointerup", up); c.removeEventListener("pointercancel", up); };
+    return () => { im.onload = null; c.removeEventListener("pointerdown", down); c.removeEventListener("pointermove", move); c.removeEventListener("pointerup", up); c.removeEventListener("pointercancel", up); };
   }, [open, now]);
   return (
     <div className={cn("overflow-hidden rounded-[22px] bg-[radial-gradient(80%_70%_at_50%_30%,#251a3a,#0B0812)] px-5 py-9 text-center text-[#EDE6DA] md:px-10 md:py-12", className)}>

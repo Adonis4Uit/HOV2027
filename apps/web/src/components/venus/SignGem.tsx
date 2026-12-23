@@ -8,6 +8,7 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { GEMS, type Gem, type GemCut } from "@/lib/gems";
 import { mountStage, studioLight } from "@/lib/stage3d";
+import { cutStone, fitDistance } from "@/lib/stage3d-kit";
 import { cn } from "@/lib/cn";
 
 /** The outline of a cut: distance from the centre at an angle (1 = the widest). */
@@ -79,12 +80,12 @@ function setStone(THREE: typeof T, g: Gem, env: T.Texture): T.Group {
     const ring = new THREE.Mesh(base, metal); ring.position.z = pearl ? -0.62 : -0.05; out.add(ring);
   } else {
     const geo = facets(THREE, g.cut);
-    // The back facets seen through the stone, then the front ones like glass over them: a light way to look cut.
-    out.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: g.deep, emissive: g.deep, emissiveIntensity: 0.25, metalness: 0.85, roughness: 0.08, envMap: env, envMapIntensity: 2.4, side: THREE.BackSide, flatShading: true })));
-    out.add(new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: g.colour, metalness: 0.1, roughness: 0.02, transparent: true, opacity: 0.5, envMap: env, envMapIntensity: 1.7, clearcoat: 1, iridescence: 0.35, iridescenceIOR: 1.8, flatShading: true, depthWrite: false })));
-    // Four claws hold it.
-    const { f } = OUT[g.cut];
-    for (const a of [0.25, 0.75, 1.25, 1.75]) { const [x, y] = f(a * Math.PI); const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.3, 6, 12), metal); m.position.set(x * 0.99, y * 0.99, -0.06); m.rotation.x = Math.PI / 2; out.add(m); }
+    const mat = cutStone(THREE, g.colour, g.deep); mat.side = THREE.DoubleSide; out.add(new THREE.Mesh(geo, mat));
+    // The setting: a band that follows the outline, a second one below, and claws bent over the edge.
+    const { f } = OUT[g.cut], line = (k: number, z: number) => new THREE.CatmullRomCurve3(Array.from({ length: 96 }, (_, i) => { const [x, y] = f((i / 96) * Math.PI * 2); return new THREE.Vector3(x * k, y * k, z); }).filter((p, i, l) => i === 0 || p.distanceTo(l[i - 1]!) > 0.012), true, "catmullrom", 0.1);
+    out.add(new THREE.Mesh(new THREE.TubeGeometry(line(1.035, -0.03), 220, 0.034, 12, true), metal), new THREE.Mesh(new THREE.TubeGeometry(line(0.72, -0.42), 200, 0.024, 10, true), metal));
+    const claws = g.cut === "trillion" ? 3 : g.cut === "step" ? 4 : 6;
+    for (let i = 0; i < claws; i++) { const [x, y] = f(((i + (claws === 3 ? 0.25 : 0.5)) / claws) * Math.PI * 2 + (claws === 3 ? 0 : 0)), P = (k: number, z: number) => new THREE.Vector3(x * k, y * k, z); out.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([P(0.7, -0.44), P(1, -0.2), P(1.07, 0), P(1.01, 0.12), P(0.89, 0.19)]), 26, 0.036, 10), metal)); const tip = new THREE.Mesh(new THREE.SphereGeometry(0.05, 18, 12), metal); tip.position.copy(P(0.88, 0.2)); out.add(tip); }
   }
   return out;
 }
@@ -116,6 +117,7 @@ export function SignGem({ sign, stones, signs, signsIn, labels: t, shop, classNa
         drag: (dx, dy) => { hold = true; ry += dx * 0.01; v = dx * 0.6; rx = Math.max(-1.4, Math.min(1.4, rx + dy * 0.008)); },
         release: () => { hold = false; },
         frame: (dt, time) => {
+          camera.position.z = fitDistance(camera, 2.75, 2.75);
           k = Math.min(1, k + dt / 0.7);
           const e = 1 - (1 - k) ** 3;
           stone.scale.setScalar(Math.max(0.001, e)); stone.rotation.z = (1 - e) * 2;

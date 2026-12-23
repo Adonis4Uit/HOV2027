@@ -69,7 +69,7 @@ export function StairsStage({ hues, mine, picked, onPick, label }: { hues: strin
           const goal = near(turn, front(n)); turn += (goal - turn) * k;
           tower.rotation.y = turn + extra + (reduce ? 0 : Math.sin(t * 0.5) * 0.05); sky.rotation.y = t * 0.004;
           const h = (n - 1) * RISE; eye += (h - eye) * k;
-          const far = Math.max(7.5, 5.7 / Math.max(0.4, camera.aspect));
+          const far = (Math.max(7.5, 5.7 / Math.max(0.4, camera.aspect))) * 1.09;
           // The whole staircase stays in the picture, with room above for the sun of the last step.
           camera.position.set(0, 2.5 + eye * 0.35, far); camera.lookAt(0, 1.36 + (eye - top / 2) * 0.1, 0);
           steps.forEach((s, i) => {

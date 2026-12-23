@@ -107,3 +107,18 @@ export function contactShadow(THREE: Three, w: number, d: number, o = 0.55): T.M
   m.rotation.x = -Math.PI / 2; return m;
 }
 export type { Stage };
+
+/** Cut stone drawn by hand: the light goes in, breaks on the facets of the back and comes out in pieces that change as the stone turns. */
+export const cutStone = (THREE: Three, colour: string, deep: string) => new THREE.ShaderMaterial({
+  uniforms: { c: { value: new THREE.Color(colour) }, d: { value: new THREE.Color(deep) }, t: { value: 0 } },
+  vertexShader: "varying vec3 n, w, o; void main(){ o = position; n = normalize(mat3(modelMatrix)*normal); vec4 p = modelMatrix*vec4(position, 1.); w = p.xyz; gl_Position = projectionMatrix*viewMatrix*p; }",
+  fragmentShader: `varying vec3 n, w, o; uniform vec3 c, d; uniform float t;
+    float hh(vec3 p){ return fract(sin(dot(p, vec3(12.98, 78.23, 37.7)))*43758.5); }
+    float shard(vec3 R, float seg, vec3 N){ vec3 q = o*.95+R*.85; float a = atan(q.y, q.x)/6.28318+.5, k = floor(a*seg), l = floor(length(q.xy)*4.2+step(.5, fract(a*seg))*.5), e = min(fract(a*seg), 1.-fract(a*seg)); float b = .5+.5*sin(k*2.4+l*1.9+dot(N, vec3(13., 9., 5.))+hh(vec3(k, l, 1.))*4.); return b*smoothstep(.0, .05, e)+.10*(1.-smoothstep(.0, .05, e)); }
+    void main(){ vec3 N = normalize(n), V = normalize(cameraPosition-w); if(dot(N, V) < 0.) N = -N; float nv = max(dot(N, V), 0.), rim = pow(1.-nv, 3.);
+      vec3 r1 = refract(-V, N, .42), r2 = refract(-V, N, .46); float a = shard(r1, 16., N), b = shard(r2*1.6, 32., N.yzx), m = a*.62+b*.38;
+      vec3 col = mix(d*d*.55, c*1.05, pow(m, 1.35)); col += c*c*pow(b, 6.)*1.1; col += vec3(1., .98, .95)*pow(a*b, 5.)*1.5;
+      col += (vec3(.5)+.5*cos(6.283*(m*2.2+vec3(0., .33, .67))))*pow(b, 9.)*.35; // the fire of the stone
+      vec3 h1 = reflect(-normalize(vec3(.45, .85, .8)), N), h2 = reflect(-normalize(vec3(-.8, .25, .7)), N); col += vec3(1.)*(pow(max(dot(h1, V), 0.), 60.)*.95+pow(max(dot(h2, V), 0.), 36.)*.4); col += mix(c, vec3(1.), .6)*rim*.42;
+      gl_FragColor = vec4(pow(clamp(col, 0., 1.), vec3(.66)), 1.); }`,
+});

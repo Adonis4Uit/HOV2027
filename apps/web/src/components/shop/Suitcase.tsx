@@ -86,7 +86,7 @@ export function Suitcase({ app = false }: { app?: boolean }) {
           for (const b of load) { if (time < b.at && !reduce) continue; b.g.visible = true; if (reduce) b.y = b.to.y; else if (b.y > b.to.y || Math.abs(b.v) > 0.05) { b.v -= 15 * dt; b.y += b.v * dt; if (b.y < b.to.y) { b.y = b.to.y; b.v = Math.abs(b.v) > 1.2 ? -b.v * 0.16 : 0; } } b.g.position.y = b.y; const sq = b.y === b.to.y ? 1 : 1.12; b.g.scale.y += (sq - b.g.scale.y) * 0.25; }
           const want = live.current.shut ? 0 : -1.92; lidAng += (want - lidAng) * (reduce ? 1 : Math.min(1, dt * 3.2)); hinge.rotation.x = lidAng;
           push *= 0.93; sx = Math.max(-0.9, Math.min(0.9, sx + push)); world.rotation.y = yaw + sx + (reduce ? 0 : Math.sin(time * 0.35) * 0.06);
-          const far = Math.max(8.4, 7.4 / Math.max(0.45, camera.aspect)), up = 0.55 + Math.min(1, -lidAng / 1.92) * 0.42; camera.position.set(0, far * 0.6, far * 0.84); camera.lookAt(0, up, -0.3);
+          const far = Math.max(9.3, 8.4 / Math.max(0.45, camera.aspect)), up = 0.55 + Math.min(1, -lidAng / 1.92) * 0.42; camera.position.set(0, far * 0.6, far * 0.84); camera.lookAt(0, up, -0.3);
         },
         drag(dx) { push = dx * 0.0028; },
         dispose() { yaw = 0; },

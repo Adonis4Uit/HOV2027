@@ -96,9 +96,9 @@ export function StainedChart() {
             vec2 p = v*vec2(max(asp, 1.), max(1./asp, 1.))*K, w = p - vec2(0., up); float r = length(w); vec2 L = vec2(cos(sun), sin(sun));
             vec3 stone = vec3(.052,.04,.07)*(.7 + .6*n(p*7.)) ; vec3 col = stone;
             // The light behind: today's Sun, on its degree of the circle.
+            float shade = 1.; vec4 jw = vec4(0.); if(r < 1.05) jw = jewel(w, shade);
             float beam = .5 + .75*exp(-dot(w-L*.62, w-L*.62)*2.2);
             if(r < 1.){ vec4 g = rose(w); col = g.rgb*g.rgb*beam*1.75 + g.rgb*.10; col += g.rgb*exp(-dot(w-L*.62, w-L*.62)*14.)*.9; col = mix(col, vec3(.035,.028,.04) + vec3(.35,.26,.14)*max(0., dot(normalize(w+1e-4), L))*.35, g.a); }
-            float shade = 1.; vec4 jw = r < 1.05 ? jewel(w, shade) : vec4(0.);
             else { float ring = smoothstep(1.075, 1.06, r); col = mix(col, vec3(.30,.22,.13)*(.45 + .75*max(0., dot(normalize(w), vec2(-.5,.8)))), ring); vec3 halo = rose(normalize(w)*.8).rgb; col += halo*.16*exp(-(r-1.)*4.5); }
             // Shafts of coloured light.
             vec3 ray = vec3(0.); for(int i=1;i<14;i++){ vec2 q = w*(1.-float(i)*.055) + L*float(i)*.012; if(length(q) < .97){ vec4 g = rose(q); ray += g.rgb*(1.-g.a)*(1.-float(i)/14.); } } col += ray*.018*smoothstep(1.5,.2,r);
