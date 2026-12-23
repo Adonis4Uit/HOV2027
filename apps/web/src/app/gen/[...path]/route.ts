@@ -6,6 +6,7 @@
  */
 import { promises as fs } from "node:fs";
 import { abs, clean } from "@/lib/files/store";
+import { SERVER_ONLY } from "@/lib/media-defaults";
 import { getSettings } from "@/lib/settings";
 import { SITE_URL } from "@/lib/site-url";
 import { SUPABASE_URL } from "@/lib/supabase/config";
@@ -13,8 +14,6 @@ import { SUPABASE_URL } from "@/lib/supabase/config";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-/** Made after the import to Storage: they live on the site server only (22/12, the centred number medallions). */
-const SERVER_ONLY = /^v[13]\/number\/\d+-c\.png$/;
 const seen = new Map<string, { ok: boolean; at: number }>();
 async function onServer(rel: string) {
   const c = seen.get(rel);

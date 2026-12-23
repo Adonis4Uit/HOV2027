@@ -1,7 +1,7 @@
 # House of Venus — lista dei lavori
 
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
-> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 23/12/2026 ore 20:00 (sessione 39 in corso).
+> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 23/12/2026, sessione 40 in corso.
 
 ## FATTO (23/12 ore 18:40, richieste di Adonis con 6 screenshot)
 
@@ -28,7 +28,9 @@
 - [x] (20:05, da confermare sul telefono) La striscia sotto il menu (avviso di prova, «Venere in Scorpione») lampeggia e sparisce quando si apre una pagina; pezzo di foto più chiaro a destra in Letture
 - [x] (20:07) Pagina Venere, in alto: togliere la striscia chiara verticale in mezzo all'intestazione (c'era da molte sessioni)
 - [ ] Se il lampeggio c'è ancora: alleggerire la Home (strisce larghe e strati della copertina)
-- [ ] Cercare nelle immagini del set 2 e 3 altri collage con la riga bianca in mezzo, come quello della pagina Venere
+- [x] (sessione 40) Cercare nelle immagini dei set altri collage con la riga bianca: guardate 372 foto, tolte tre foto del set 3 (cassa, misure, carta dell'anno)
+- [x] (sessione 40) Medaglioni dei numeri del set 3 ricentrati: non si vedevano sul sito, ora sì (pagina Numerologia)
+- [ ] Medaglioni di luna, pianeti ed elementi del set 1, e lune 0–4 del set 3: hanno un anello grigio intorno. Oggi non si vedono (sono fissati al set 2). Da ritagliare prima di usarli
 - [ ] Da provare sul telefono vero: fluidità, dito nell'acqua, zoom, planetario puntando il telefono verso il cielo, voce del planetario, effetti delle pagine
 
 ## ELENCO NUMERATO (23/12 ore 17:50, controllato nel codice, mandato ad Adonis)

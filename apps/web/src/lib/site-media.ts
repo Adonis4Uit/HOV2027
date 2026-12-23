@@ -6,7 +6,7 @@ import { ELEMENT_ART } from "./style";
 import { MEDIA, VENUS_PORTRAITS } from "./media";
 import { createPublicClient } from "./supabase/public";
 import { SITE_URL } from "./site-url";
-import { MODERN_PATHS, normalizeMediaDefaults, pathOf, setOf, SET_PATHS } from "./media-defaults";
+import { MODERN_PATHS, normalizeMediaDefaults, pathOf, SERVER_ONLY, setOf, SET_PATHS } from "./media-defaults";
 
 export type Img = StaticImageData | string;
 /** Generated editorial images kept in Storage (bucket media, folder gen/), imported with the hov-import function. */
@@ -128,7 +128,7 @@ export const getMediaOverrides = cache(async function getMediaOverrides(): Promi
     const keys = new Set([...Object.keys(SET_PATHS.d1), ...Object.keys(SET_PATHS.d3), ...Object.keys(SET_PATHS.d2)]);
     const have = await genExisting(sb);
     // A set picture that is not in Storage yet falls back to the classic one (or the slot's original).
-    const ok = (p: string | null | undefined) => !!p && (!have || have.has(p));
+    const ok = (p: string | null | undefined) => !!p && (!have || have.has(p) || SERVER_ONLY.test(p));
     const pick = (k: string) => { const p = pathOf(setOf(d, k), k); if (ok(p)) return p; const c = pathOf("d2", k); return ok(c) ? c : undefined; };
     const modern = Object.fromEntries([...keys].filter((k) => !own[k]).map((k) => [k, pick(k)]).filter(([, p]) => !!p).map(([k, p]) => [k, `${GEN}/${p}`]));
     // «Default 4»: the owner's saved set wins over the built-in sets (slots it doesn't have fall back to «1»).

@@ -2929,3 +2929,11 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   - If the blinking is still there: next steps are `contain: paint` on the big horizontal strips of the Home (4059×424 and 5529×171 px), fewer overlapping layers in `HeroInteractive`, and a look with the phone connected to a computer (chrome://inspect › Layers).
   - Next: look for other collages with a white gutter in sets 2 and 3 (script idea: columns brighter than 205 from top to bottom, narrow, with dark on both sides).
 
+
+## Session 40 (2026-12-23 21:09 →) — realignment from session 39
+- 23/12 21:09 owner: realign with the repository and go on; he pasted the last message of the previous account. Repository and site both at 2e327d5.
+- 21:10 in progress: search of other collages with a white gutter in the picture sets 2 and 3 (step 2 of the hand-over). Waiting for him: does the strip still blink; answers on n. 2 and 14–57.
+- 23/12, done: all 372 pictures of the sets downloaded and checked (detector of uniform light bands + by eye).
+  - Set 3: `v3/hero/checkout.jpg` is a collage with a white gutter, `v3/decor/sizes.jpg` and `v3/decor/year.jpg` have thin light crop lines. Removed `page.checkout`, `decor.sizes`, `decor.year` from d3 in `lib/media-set-paths.ts`: the originals `gen/hero/checkout.png`, `gen/decor/{sizes,year}.png` are used. Nothing generated, no file deleted.
+  - **Bug found**: the centred number medallions `v{1,3}/number/N-c.png` (22/12) never showed. They live only on the site server, `gen_set_files()` lists only Storage, so `getMediaOverrides()` fell back to `gen/numbers/N.png`. `SERVER_ONLY` moved to `lib/media-defaults.ts`, used by the `/gen` route and by `lib/site-media.ts`. Seen on /it/numerology at 470 and 1280.
+  - Not visible today, to do before using them: grey ring (cut too wide) on v1 moon, planet, element, venus-pendant and v3 moon 0-4. Those slots are pinned to d2 in `site_settings.media_defaults`.

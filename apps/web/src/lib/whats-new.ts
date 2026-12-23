@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "clean-pictures", date: "2026-12-23", area: "site", page: "/numerology", admin: "/admin/media",
+    title: l("Czyste zdjęcia i wyśrodkowane liczby", "Clean pictures and centred numbers", "Foto pulite e numeri centrati"),
+    what: l("Medaliony liczb z zestawu 3 są wyśrodkowane i wreszcie widoczne. Trzy zdjęcia z jasnymi liniami (kasa, rozmiary, karta roku) zastąpiły oryginały domu.", "The number medallions of set 3 are centred and finally shown. Three pictures with light lines (checkout, sizes, card of the year) gave way to the originals of the house.", "I medaglioni dei numeri del set 3 sono centrati e finalmente si vedono. Tre foto con righe chiare (cassa, misure, carta dell'anno) hanno lasciato il posto agli originali della casa."),
+    where: l("Numerologia, matryca, przewodnik po rozmiarach.", "Numerology, matrix, size guide.", "Numerologia, matrice, guida alle taglie.") },
   { id: "no-blink", date: "2026-12-23", area: "site", page: "/venus", admin: "/admin/theme",
     title: l("Telefon: bez migania pod menu", "Phones: no more blinking under the menu", "Telefono: niente più lampeggi sotto il menu"),
     what: l("Pasek pod menu stoi spokojnie, okładki na telefonie są lżejsze, a animacje poza ekranem odpoczywają. Z okładki strony Wenus zniknęła jasna pionowa smuga.", "The strip under the menu stands still, covers are lighter on phones and animations out of sight rest. The light vertical band is gone from the cover of the Venus page.", "La striscia sotto il menu resta ferma, le copertine sul telefono sono più leggere e le animazioni fuori dallo schermo riposano. Dalla copertina della pagina Venere è sparita la riga chiara verticale."),

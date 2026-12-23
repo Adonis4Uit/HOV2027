@@ -14,6 +14,8 @@ export type MediaDefaults = { pick: MediaPick; custom: boolean; slots: Record<st
 export const MEDIA_DEFAULTS: MediaDefaults = { pick: "d1", custom: true, slots: {} };
 export const MEDIA_SETS: MediaSet[] = ["d1", "d2", "d3"];
 export { SET_PATHS };
+/** Made after the import to Storage: they live on the site server only (22/12, the centred number medallions). */
+export const SERVER_ONLY = /^v[13]\/number\/\d+-c\.png$/;
 
 /** Slots that have a modern («1») picture, with its path under /gen (kept for older callers). */
 export const MODERN_PATHS: Record<string, string> = SET_PATHS.d1;
