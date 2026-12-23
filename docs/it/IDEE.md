@@ -61,7 +61,7 @@ I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerc
 10. Misure messe a confronto con un capo che hai già nell'armadio.
 11. Quanta acqua e quanta CO₂ risparmi scegliendo un capo di seconda mano, con la fonte. ⏸ *(da decidere con te: dal 27/9/2026 le regole europee sulle frasi «ecologiche» sono severe. Fonti trovate: studio EuRIC 2023 (circa 3 kg di CO₂ in meno per capo riusato) e Università di Utrecht 2024 (fino al 42% di impatto in meno sul clima). Si può mettere solo con la fonte e senza promesse sul singolo capo.)*
 12. ✅ (22/12) Avviso «è sceso di prezzo» per i preferiti.
-13. Scheda del capo da stampare, con foto, misure e cura.
+13. ✅ Scheda del capo da stampare, con foto, misure e cura. *(Admin › Prodotti)*
 
 **Venere e astrologia**
 14. «Venere in due minuti»: spiegazione illustrata per chi parte da zero.
@@ -116,10 +116,10 @@ I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerc
 51. ✅ Note e promemoria sulla scheda di ogni cliente («richiamare il 3 gennaio»).
 52. ✅ Ricerca degli errori SEO: titoli, descrizioni e immagini mancanti.
 53. ✅ Copia di sicurezza dei testi e delle impostazioni con un clic.
-54. «Guarda come una cliente»: il sito con gli occhi di chi non è del team.
+54. ✅ «Guarda come una cliente»: il sito con gli occhi di chi non è del team. *(c'era già)*
 55. Riepilogo della settimana via email.
-56. Duplica un capo o un articolo con un tocco, per partire da uno già pronto.
-57. Etichetta con codice QR per ogni capo in magazzino.
+56. ✅ Duplica un capo o un articolo con un tocco, per partire da uno già pronto. *(Admin › Prodotti)*
+57. ✅ Etichetta con codice QR per ogni capo in magazzino. *(Admin › Prodotti)*
 58. Statistiche delle ricerche: cosa cercano e non trovano.
 59. Centro avvisi unico con «già visto».
 60. Spesa per ogni servizio di IA, mese per mese.

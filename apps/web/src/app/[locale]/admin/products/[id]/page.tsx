@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { NoAccess } from "@/components/admin/NoAccess";
+import { PieceTools } from "@/components/admin/PieceTools";
 import { ProductEditor } from "@/components/admin/ProductEditor";
 import { PageHead } from "@/components/admin/ui";
 import { Link } from "@/i18n/navigation";
@@ -23,7 +24,7 @@ export default async function EditProduct({ params }: { params: Promise<{ locale
     id: data.id, slug: data.slug, title: data.title, maker: n(data.maker), origin: n(data.origin), year: data.year, era: n(data.era) || "90s",
     category: data.category, size: n(data.size) || "M", price: Number(data.price), price_eur: data.price_eur ? Number(data.price_eur) : null,
     fabric: n(data.fabric), color: n(data.color), condition: n(data.condition), measurements: n(data.measurements), venus: data.venus ?? [],
-    tone: data.tone, note: n(data.note), images: data.images ?? [], status: data.status, is_new: data.is_new, sort: data.sort,
+    tone: data.tone, note: n(data.note), images: data.images ?? [], status: data.status, is_new: data.is_new, fast_ship: !!data.fast_ship, sort: data.sort,
     sale_price: data.sale_price == null ? null : Number(data.sale_price), sale_price_eur: data.sale_price_eur == null ? null : Number(data.sale_price_eur), sale_ends_at: data.sale_ends_at ?? null, sale_starts_at: data.sale_starts_at ?? null, sale_label: data.sale_label ?? null,
     velvet: !!data.velvet, velvet_code: data.velvet_code ?? null, velvet_signs: data.velvet_signs ?? [], velvet_until: data.velvet_until ?? null,
     story: data.story ?? null, audio_url: data.audio_url ?? null,
@@ -32,6 +33,7 @@ export default async function EditProduct({ params }: { params: Promise<{ locale
     <>
       <Link href="/admin/products" className="mb-5 inline-flex h-11 items-center gap-2 rounded-full border border-black/10 px-4 text-sm text-black/70 hover:bg-black/[0.04] hover:text-black dark:border-white/15 dark:text-white/70 dark:hover:bg-white/5"><span aria-hidden className="text-base">←</span> {d.products.title}</Link>
       <PageHead title={data.title} lead={d.products.editTitle} />
+      <div className="mb-5"><PieceTools piece={initial} signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))} /></div>
       <ProductEditor eurRate={(await getSettings()).fx.eur_pln} categories={(await getCategories()).map((c) => ({ slug: c.slug, label: categoryLabel(c, c.slug, locale) + (c.visible ? "" : " · —") }))} d={d} initial={initial} signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))} />
     </>
   );

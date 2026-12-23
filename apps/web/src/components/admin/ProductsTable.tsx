@@ -7,6 +7,8 @@ import { StatusBadge } from "@/components/account/ui";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { bulkProducts } from "@/lib/actions/admin";
+import { printLabels } from "@/lib/admin-print";
+import { adminLang, PRINT_TEXT } from "@/lib/admin-print-text";
 import { cn } from "@/lib/cn";
 import { CsvButton } from "./CsvButton";
 import { useToast } from "./Toaster";
@@ -133,6 +135,7 @@ export function ProductsTable({ rows: initial, d }: { rows: Row[]; d: { search: 
             </select>
             <button type="button" disabled={pending} onClick={() => run({ is_new: true }, (r) => ({ ...r, is_new: true }))} className="rounded-md bg-white/10 px-3 py-1.5 hover:bg-white/20">{x.markNew}</button>
             <button type="button" disabled={pending} onClick={() => run({ is_new: false }, (r) => ({ ...r, is_new: false }))} className="rounded-md bg-white/10 px-3 py-1.5 hover:bg-white/20">{x.unmarkNew}</button>
+            <button type="button" onClick={() => { if (!printLabels(rows.filter((r) => sel.has(r.id)), adminLang(loc))) toast(PRINT_TEXT[adminLang(loc)].blocked, "error"); }} className="rounded-md bg-white/10 px-3 py-1.5 hover:bg-white/20">{PRINT_TEXT[adminLang(loc)].labels}</button>
             <CsvButton label="CSV" filename="pieces-selected.csv" rows={rows.filter((r) => sel.has(r.id)).map((r) => ({ title: r.title, slug: r.slug, status: r.status, category: r.category, size: r.size ?? "", price: String(r.price), sale: r.sale_price != null ? String(r.sale_price) : "", photos: String(r.images.length), venus: r.venus.join(" ") }))} />
             <button type="button" onClick={() => setSel(new Set())} className="ml-auto px-3 py-1.5 text-white/60 hover:text-white">{x.clear}</button>
           </div>

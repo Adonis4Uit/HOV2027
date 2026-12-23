@@ -2863,3 +2863,5 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   - **The playroom** (`/hovapp/play`, `components/play/PlayRoom.tsx`, `playRoom`, in PAGES of the pack) with, also on the site: `LearnCard` (/tarot#learn, `learnCard`, list kept in `hov.learn` on the device) · `CardPuzzle` (/tarot#puzzle) · `DeckCompare` (/tarot#compare) ·
     `ShadowCard` (/matrix#shadow) · `NameStars` (/numerology#stars) · `SigilMaker` (/numerology#sigil) · `TrueFalse` (/care#quiz). Online with 0e2b581.
   - Second half (branch `tsc` 6f525df): `MoonTide` (/astrology#tide, 3D 62) · `SkyMusic` (/astrology#music, I1) · `ColourGame` (/astrology#colours, I7) · `Labyrinth` (/tarot#labyrinth, 71) · `MissingNumbers` (/numerology#missing, 27) · `components/journal/QuoteImage.tsx` (articles, 39).
+    Pushed to main as e69a662 (tsc149 exit 0), looked at one by one at 390 px in the sandbox.
+  - Dashboard: `components/admin/PieceTools.tsx` + `lib/admin-print.ts` + `lib/admin-print-text.ts`: duplicate a piece (draft), label with QR (one piece, or the ones ticked in the list), A4 sheet. Bug fixed: the edit page did not read `fast_ship`, so every save switched off «fast delivery».

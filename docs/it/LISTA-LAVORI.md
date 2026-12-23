@@ -37,6 +37,7 @@ Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05�
     ✅ (23/12) **La tua settimana** nell'app (/hovapp/week); avviso della domenica solo per chi lo accende. Da provare domenica con il tuo account.
     ✅ (23/12) **La stanza dei giochi** nell'app (/hovapp/play) e, sul sito: impara una carta, puzzle, carta ombra, mazzi a confronto, nome tra le stelle, sigillo, vero o falso sui tessuti.
     ✅ (23/12) Marea della Luna (3D), suona il tuo cielo, gioco dei colori, labirinto, numeri mancanti nel nome, frase di un articolo come immagine.
+    ✅ (23/12) Pannello: duplica un capo, etichette con QR, scheda A4. Corretto: salvare un capo spegneva la «consegna rapida». Da provare: stampa vera e «Duplica» con il tuo account.
     Prossimo blocco: le altre idee di IDEE.md non ancora segnate con ✅, in ordine.
 14d. ✅ (Adonis, 22/12 17:57): continuare con migliorie e idee, ottimizzare il codice, sistemare grafica e 3D; concentrarsi sul sito e portare tutto anche nell'app.
 14g. ✅ (22/12, 18:45) Indice anche nel PDF dei report, con i numeri di pagina. Da provare: scarica il PDF di un report lungo.
