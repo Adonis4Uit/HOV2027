@@ -156,7 +156,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
         <VenusQuizTeaser className="mt-10" />
       </section>
       {more && f.pigments !== false && <section id="pigments" className={box}><Pigments /></section>}
-      {bridges && (st.shopEnabled || sec.wardrobe !== false) && (
+      {bridges && (st.shopEnabled || st.lab.wheel || st.lab.palette) && (
         <div className={box}>{st.shopEnabled ? <VenusBannerLine href="/shop/colours" title={v("shop.t")} text={v("shop.x")} cta={v("shop.c")} image={GUIDE_LOOKS[vn.sign]} className="mx-auto max-w-3xl" /> : <VenusBannerLine href="/wardrobe" title={v("wardrobe.t")} text={v("wardrobe.x")} cta={v("wardrobe.c")} image={GUIDE_LOOKS[vn.sign]} className="mx-auto max-w-3xl" />}</div>
       )}
       {more && f.perfume !== false && (

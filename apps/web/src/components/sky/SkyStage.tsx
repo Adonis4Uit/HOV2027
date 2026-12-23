@@ -76,7 +76,9 @@ function drawBody(ctx: CanvasRenderingContext2D, b: Body, x: number, y: number, 
  * of a birth date. Tap a planet for its sign and its page. Still for reduced motion.
  */
 /** A birth as «YYYY-MM-DD» or «YYYY-MM-DDTHH:MM» (local time); noon when the hour is unknown. */
-const birthDate = (b: string) => new Date(b.length > 10 ? `${b.slice(0, 16)}:00` : `${b}T12:00:00`);
+/** A date that can always be drawn: an incomplete time counts as noon, an impossible date as today (it used to close the whole page). */
+const sure = (d: Date, other?: Date) => (Number.isNaN(d.getTime()) ? (other && !Number.isNaN(other.getTime()) ? other : new Date()) : d);
+const birthDate = (b: string) => sure(new Date(b.length > 10 ? `${b.slice(0, 16)}:00` : `${b}T12:00:00`), new Date(`${b.slice(0, 10)}T12:00:00`));
 
 /** place: the birth city (coordinates, and the birth moment in UTC worked out with its time zone) → ascendant on the horizon. */
 export type SkyPlace = { lat: number; lon: number; name: string; utc: string; timeKnown: boolean };
@@ -87,7 +89,7 @@ export function SkyStage({ onClose, birth, signs, place }: { onClose: () => void
   const loc = useLocale();
   const cv = useRef<HTMLCanvasElement>(null);
   const [mode, setMode] = useState<"now" | "birth">(birth ? "birth" : "now");
-  const birthAt = useCallback((b: string) => (place?.utc ? new Date(place.utc) : birthDate(b)), [place]);
+  const birthAt = useCallback((b: string) => (place?.utc ? sure(new Date(place.utc), birthDate(b)) : birthDate(b)), [place]);
   const [when, setWhen] = useState(() => (birth && mode === "birth" ? birthAt(birth) : new Date()));
   // The ascendant and midheaven of the birth place, for the birth moment only (ecliptic longitudes in degrees).
   const [axes, setAxes] = useState<{ asc: number; mc: number } | null>(null);
@@ -122,7 +124,7 @@ export function SkyStage({ onClose, birth, signs, place }: { onClose: () => void
     const step = (now: number) => {
       const dt = (now - last) / 1000; last = now;
       if (speed === 1) setWhen((w) => (mode === "now" && Math.abs(w.getTime() - Date.now()) < 5000 ? new Date() : new Date(w.getTime() + dt * 1000)));
-      else setWhen((w) => new Date(w.getTime() + dt * speed * 1000));
+      else setWhen((w) => sure(new Date(w.getTime() + dt * speed * 1000)));
       raf = requestAnimationFrame(step);
     };
     // Live mode needs a new frame only every second or so.
