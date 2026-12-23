@@ -12213,5 +12213,60 @@
     "done": "Da adesso vedi le carte del mazzo «{deck}».",
     "fail": "Il mazzo è attivo su questo dispositivo, ma non è stato salvato nel tuo account. Riprova tra poco.",
     "one": "Adesso è disponibile un solo mazzo: House of Venus."
+  },
+  "VenusPage": {
+    "nav": {
+      "now": "Venere adesso",
+      "ring": "Dodici segni",
+      "book": "Il libro",
+      "star": "Nel cielo",
+      "compat": "Due Veneri",
+      "pigments": "Colori",
+      "scent": "Profumo",
+      "signs": "Pagine dei segni"
+    },
+    "passport": {
+      "k": "Parti da qui",
+      "t": "Dov'era Venere quando sei nata?",
+      "x": "Scrivi la data di nascita: ricevi il tuo segno di Venere, con i colori, i tessuti e le linee.",
+      "c": "Calcola la mia Venere"
+    },
+    "tarot": {
+      "t": "La sua carta nei tarocchi: {card}",
+      "x": "È la carta di Venere: abbondanza, sensi, bellezza che cresce.",
+      "c": "Scopri la carta"
+    },
+    "rose": {
+      "t": "La rosa di Venere",
+      "x": "In otto anni disegna in cielo un fiore a cinque petali.",
+      "c": "Guardala nascere"
+    },
+    "atlas": {
+      "t": "Sopra quale città è adesso?",
+      "x": "Un mappamondo con Venere in questo momento.",
+      "c": "Apri l'atlante"
+    },
+    "shop": {
+      "t": "Capi nei colori di Venere",
+      "x": "Il negozio ordinato per i toni del tuo segno.",
+      "c": "Scegli un colore"
+    },
+    "wardrobe": {
+      "t": "Il guardaroba di Venere",
+      "x": "Ruota dei colori, decani, suono e luce del tuo segno.",
+      "c": "Entra nel guardaroba"
+    },
+    "date": {
+      "t": "Una serata in due",
+      "x": "Due Veneri, un piano: abito, luogo, atmosfera.",
+      "c": "Prepara la serata"
+    },
+    "gifts": {
+      "t": "Un regalo secondo la sua Venere",
+      "x": "Basta il segno: suggeriamo quello che incontra il suo gusto.",
+      "c": "Trova il regalo"
+    },
+    "scentT": "Il profumo della Venere di oggi",
+    "scentX": "Venere adesso è in {sign}: ecco le note che le somigliano."
   }
 }

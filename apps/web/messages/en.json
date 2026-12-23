@@ -12213,5 +12213,60 @@
     "done": "From now on you see the cards of «{deck}».",
     "fail": "The deck works on this device but was not saved in your account. Try again in a moment.",
     "one": "Only one deck is available now: House of Venus."
+  },
+  "VenusPage": {
+    "nav": {
+      "now": "Venus now",
+      "ring": "Twelve signs",
+      "book": "The book",
+      "star": "In the sky",
+      "compat": "Two Venuses",
+      "pigments": "Colours",
+      "scent": "Scent",
+      "signs": "Pages of the signs"
+    },
+    "passport": {
+      "k": "Start here",
+      "t": "Where was Venus when you were born?",
+      "x": "Give your date of birth: you get your Venus sign, its colours, fabrics and shapes.",
+      "c": "Find my Venus"
+    },
+    "tarot": {
+      "t": "Her card in the tarot: {card}",
+      "x": "It is the card of Venus: plenty, the senses, beauty that grows.",
+      "c": "Meet the card"
+    },
+    "rose": {
+      "t": "The rose of Venus",
+      "x": "In eight years she draws a flower with five petals in the sky.",
+      "c": "Watch it grow"
+    },
+    "atlas": {
+      "t": "Which city is she over now?",
+      "x": "A globe with Venus at this very moment.",
+      "c": "Open the atlas"
+    },
+    "shop": {
+      "t": "Clothes in the colours of Venus",
+      "x": "The shop arranged by the shades of your sign.",
+      "c": "Choose a colour"
+    },
+    "wardrobe": {
+      "t": "The wardrobe of Venus",
+      "x": "Colour wheel, decans, sound and light of your sign.",
+      "c": "Step into the wardrobe"
+    },
+    "date": {
+      "t": "An evening for two",
+      "x": "Two Venuses, one plan: clothes, place, mood.",
+      "c": "Plan the evening"
+    },
+    "gifts": {
+      "t": "A gift by her Venus",
+      "x": "The sign is enough: we suggest what will hit her taste.",
+      "c": "Find the gift"
+    },
+    "scentT": "The scent of today's Venus",
+    "scentX": "Venus is in {sign} now: here are the notes that suit her."
   }
 }

@@ -12213,5 +12213,60 @@
     "done": "Od teraz widzisz karty «{deck}».",
     "fail": "Talia działa na tym urządzeniu, ale nie zapisała się na koncie. Spróbuj ponownie za chwilę.",
     "one": "Teraz dostępna jest jedna talia: House of Venus."
+  },
+  "VenusPage": {
+    "nav": {
+      "now": "Wenus dziś",
+      "ring": "Dwanaście znaków",
+      "book": "Książka",
+      "star": "Na niebie",
+      "compat": "Dwie Wenus",
+      "pigments": "Kolory",
+      "scent": "Zapach",
+      "signs": "Strony znaków"
+    },
+    "passport": {
+      "k": "Zacznij stąd",
+      "t": "Gdzie była Wenus, gdy się urodziłaś?",
+      "x": "Podaj datę urodzenia: dostaniesz swój znak Wenus, kolory, tkaniny i kształty.",
+      "c": "Oblicz moją Wenus"
+    },
+    "tarot": {
+      "t": "Jej karta w tarocie: {card}",
+      "x": "To karta Wenus: obfitość, zmysły, piękno, które rośnie.",
+      "c": "Poznaj kartę"
+    },
+    "rose": {
+      "t": "Róża Wenus",
+      "x": "W osiem lat rysuje na niebie kwiat o pięciu płatkach.",
+      "c": "Zobacz, jak rośnie"
+    },
+    "atlas": {
+      "t": "Nad którym miastem jest teraz?",
+      "x": "Kula ziemska z Wenus w tej chwili.",
+      "c": "Otwórz atlas"
+    },
+    "shop": {
+      "t": "Ubrania w kolorach Wenus",
+      "x": "Sklep ułożony według odcieni twojego znaku.",
+      "c": "Wybierz kolor"
+    },
+    "wardrobe": {
+      "t": "Szafa Wenus",
+      "x": "Koło kolorów, dekany, dźwięk i światło twojego znaku.",
+      "c": "Wejdź do szafy"
+    },
+    "date": {
+      "t": "Wieczór we dwoje",
+      "x": "Dwie Wenus, jeden plan: strój, miejsce, nastrój.",
+      "c": "Zaplanuj wieczór"
+    },
+    "gifts": {
+      "t": "Prezent według jej Wenus",
+      "x": "Wystarczy znak: podpowiemy rzecz, która trafi w gust.",
+      "c": "Znajdź prezent"
+    },
+    "scentT": "Zapach dzisiejszej Wenus",
+    "scentX": "Wenus jest teraz w {sign}: oto nuty, które do niej pasują."
   }
 }

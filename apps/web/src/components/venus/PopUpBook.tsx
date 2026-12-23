@@ -105,7 +105,7 @@ export function PopUpBook({ sign: fixed }: { sign?: Sign }) {
         const i = Math.min(N - 1, Math.floor(pos)), f = pos - i, phi = Math.min(Math.PI, f * Math.PI), moving = f > 0.0001 && f < 0.9999, cover = i === 0;
         const thin = 0.008, tr2 = 0.012 + 0.05 * (1 - Math.min(N, pos) / N), tl = 0.012 + 0.05 * (Math.max(0, pos - 1) / N);
         // The front board: closed on the right, then open flat on the left.
-        const open = cover ? phi : Math.PI; front.rotation.z = open; front.position.y = cover ? 0.014 * (1 - f) - 0.027 * f : -0.027; fb.position.y = cover ? -0.002 : 0;
+        const open = cover ? phi : Math.PI; front.rotation.z = open; front.position.y = cover ? 0.048 * (1 - f) - 0.05 * f : -tl - 0.038; // turned over, its thickness is on the other side
         br.scale.y = tr2; br.position.set(PW / 2, 0.0 - tr2 / 2, 0); pr.position.y = 0.002; bl.visible = pl.visible = !cover; bl.scale.y = tl; bl.position.set(-PW / 2, -tl / 2, 0); pl.position.y = 0.002;
         right.position.y = -tr2 - 0.001; spine.position.y = -0.075;
         leaf.visible = moving && !cover || cover && moving; leaf.position.y = thin / 2; if (leaf.visible) bend(cover ? Math.max(0.02, phi - 0.02) : phi);
