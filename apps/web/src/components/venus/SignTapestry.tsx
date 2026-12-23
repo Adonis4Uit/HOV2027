@@ -48,7 +48,13 @@ export function SignTapestry({ name, emblem, palette, story, rows, labels: t, cl
   }, []);
   const open = phase === "open";
   const turn = () => {
-    if (open) { setPhase("shut"); go(0, 1300); return; }
+    if (open) {
+      setPhase("shut"); go(0, 1300);
+      // The eye goes up with the roll: at the end the rod is in view, not hidden above the page.
+      const top = box.current?.getBoundingClientRect().top ?? 0;
+      if (top < 150) window.scrollTo({ top: Math.max(0, scrollY + top - 190), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      return;
+    }
     setPhase("open"); go(1, 1900);
   };
   const [a, b, c] = [palette[0] ?? "#6E2340", palette[1] ?? "#C6A15B", palette[2] ?? "#F3E2B8"];

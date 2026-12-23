@@ -120,7 +120,7 @@ export function Planetarium({ signs, onClose }: { signs: Record<string, string>;
   };
 
   const wind = (az: number) => t(`wind.${WINDS[Math.round(az / 45) % 8]!}`), at = (ms: number) => new Date(ms).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", ...(born && nativity ? { timeZone: nativity.tz } : {}) });
-  const night = (rows.find((x) => x.body === "Sun")?.alt ?? -20) < -6, up = rows.filter((x) => x.alt > 0).sort((a, b) => b.alt - a.alt), low = rows.filter((x) => x.alt <= 0);
+  const sunAlt = rows.find((x) => x.body === "Sun")?.alt ?? -20, night = sunAlt < -6, up = rows.filter((x) => x.alt > 0).sort((a, b) => b.alt - a.alt), low = rows.filter((x) => x.alt <= 0);
   const see = (x: Target) => { setSel(x); setPanel(""); setMet(true); hands.current?.look(x); };
   /** When it rises or sets next, from its declination and the turning of the sky. */
   const nextOf = (x: Target): string => {
@@ -158,7 +158,7 @@ export function Planetarium({ signs, onClose }: { signs: Record<string, string>;
       {/* Title, the moment, and the compass that runs under it. */}
       <div className="pointer-events-none absolute inset-x-0 top-0 bg-[linear-gradient(rgba(4,3,10,.86),rgba(4,3,10,.5)_62%,transparent)] pt-[max(.9rem,env(safe-area-inset-top))] pb-6">
         <div className="flex items-start justify-between gap-3 px-4">
-          <div className="min-w-0"><p className="font-display text-[1.7rem] leading-none">{t("title")}</p><p className="mt-1.5 text-[14px] leading-snug text-white/80">{born ? t("bornSky") : cityName(name, locale)} · {when.toLocaleDateString(locale, { day: "numeric", month: "long", ...(born ? { year: "numeric" } : {}) })}, {at(now())}{!night && <> · {t("light")}</>}</p></div>
+          <div className="min-w-0"><p className="font-display text-[1.7rem] leading-none">{t("title")}</p><p className="mt-1.5 text-[14px] leading-snug text-white/80">{born ? t("bornSky") : cityName(name, locale)} · {when.toLocaleDateString(locale, { day: "numeric", month: "long", ...(born ? { year: "numeric" } : {}) })}, {at(now())}{!night && <> · {t(sunAlt > -0.8 ? "light" : "dusk")}</>}</p></div>
           <button ref={shut} type="button" onClick={close} aria-label={t("close")} className={cn(round, "pointer-events-auto shrink-0")}><svg viewBox="0 0 24 24" aria-hidden className="h-5 w-5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
         </div>
         <div aria-hidden className="relative mt-3 h-9 overflow-hidden border-y border-white/15 [mask-image:linear-gradient(90deg,transparent,#000_16%_84%,transparent)]">

@@ -10289,7 +10289,8 @@
       "y": "Una stella gialla, come il nostro Sole.",
       "o": "Una stella arancione.",
       "r": "Una gigante rossa."
-    }
+    },
+    "dusk": "fuori è il crepuscolo"
   },
   "AppSky": {
     "kicker": "Dal vivo",

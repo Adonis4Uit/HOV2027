@@ -10289,7 +10289,8 @@
       "y": "A yellow star, like our Sun.",
       "o": "An orange star.",
       "r": "A red giant."
-    }
+    },
+    "dusk": "twilight outside"
   },
   "AppSky": {
     "kicker": "Live",
