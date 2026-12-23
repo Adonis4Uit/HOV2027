@@ -50,7 +50,7 @@ export function Loom() {
           weft.forEach((g, j) => { const k = Math.max(0, Math.min(1, done - j)), full = SEG * RAD * 6, c = Math.floor(k * SEG) * RAD * 6; if (j % 2) g.setDrawRange(full - c, c); else g.setDrawRange(0, c); });
           const j = Math.min(N - 1, Math.floor(done)), k = Math.min(1, done - j), dir = j % 2 ? -1 : 1; shuttle.visible = done < N; shuttle.position.set(dir * (-end + k * 2 * end), 0.2, j * GAP - half);
           const last = Math.max(0, Math.min(1, done - N)); if (hair) (hair.material as InstanceType<typeof THREE.LineBasicMaterial>).opacity = last * (kind === "wool" ? 0.5 : 0.3); if (pile) pile.scale.y = Math.max(0.001, last);
-          vx *= 0.92; vy *= 0.92; sx += vx; sy = Math.max(0.35, Math.min(1.35, sy + vy)); const a = sx + (reduce ? 0 : Math.sin(time * 0.25) * 0.16), d = fitDistance(camera, 6.1, 4.3, 1.04) + 0.6;
+          vx *= 0.92; vy *= 0.92; sx += vx; sy = Math.max(0.35, Math.min(1.35, sy + vy)); const a = sx + (reduce ? 0 : Math.sin(time * 0.25) * 0.16), d = fitDistance(camera, 6.7, 5.1, 1.06) + 0.7;
           camera.position.set(Math.sin(a) * Math.cos(sy) * d, Math.sin(sy) * d, Math.cos(a) * Math.cos(sy) * d); camera.lookAt(0, -0.05, 0);
           lamp.position.x += (at.x * 2.6 + (reduce ? 0 : Math.sin(time * 0.8) * 0.7) - lamp.position.x) * 0.06; lamp.position.z += (1.6 - at.y * 1.8 - lamp.position.z) * 0.06;
         },

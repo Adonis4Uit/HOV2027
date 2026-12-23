@@ -17,6 +17,7 @@
 - [ ] (19:07) Almeno 6 animazioni di apertura delle pagine, scelte nel Tema del sito e nel design della HOV APP
 - [ ] (19:08) Tema del sito › Effetti: tutti provati uno per uno e insieme (cambio pagina, scintille, puntatore, cielo), senza blocchi
 - [ ] (19:10) Effetti: più scelte per ogni voce, effetti nuovi, «Torna all'originale» anche per ogni singola voce
+- [ ] (19:13) Pagina Venere più ricca: le cose sulla Venere già create, banner piccoli in mezzo alla pagina verso le altre sezioni
 - [ ] Da provare sul telefono vero (fluidità, dito nell'acqua, zoom)
 
 ## ELENCO NUMERATO (23/12 ore 17:50, controllato nel codice, mandato ad Adonis)
