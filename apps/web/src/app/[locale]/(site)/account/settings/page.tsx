@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SettingsForm } from "@/components/account/SettingsForm";
+import { TarotDeckChoice } from "@/components/account/TarotDeckChoice";
 import { MyData } from "@/components/account/MyData";
 import { Panel } from "@/components/account/ui";
 import { MyTestMoney } from "@/components/admin/MyTestMoney";
@@ -9,7 +10,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
   const { locale } = await params;
   setRequestLocale(locale);
   const { user, profile } = await getSession();
-  const [t, tm] = await Promise.all([getTranslations("Account.settings"), getTranslations("MyData")]);
+  const [t, tm, td] = await Promise.all([getTranslations("Account.settings"), getTranslations("MyData"), getTranslations("DeckChoice")]);
   return (
     <>
     <Panel title={t("title")}>
@@ -32,6 +33,9 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
         <MyTestMoney lang={locale} />
       </Panel>
     )}
+    <div id="tarot" className="scroll-mt-32"><Panel title={td("title")} className="mt-6">
+      <TarotDeckChoice />
+    </Panel></div>
     <Panel title={tm("title")} className="mt-6">
       <MyData />
     </Panel>

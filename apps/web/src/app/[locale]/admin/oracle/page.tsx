@@ -24,7 +24,7 @@ export default async function AdminOracle({ params }: { params: Promise<{ locale
   return (
     <>
       <PageHead title={d.oracle.title} lead={d.oracle.lead} />
-      <OracleEditor patches={patches} minor={minor} d={d} decks={(decks ?? []) as Deck[]} decksLimit={(await getSettings()).decksLimit} />
+      <OracleEditor patches={patches} minor={minor} d={d} decks={(decks ?? []) as Deck[]} decksLimit={(await getSettings()).decksLimit} features={(await getSettings()).features} />
     </>
   );
 }

@@ -82,7 +82,7 @@ export default async function SiteLayout({ children, params }: { children: React
     {/* The browser's install offer, kept even if it comes before the page is ready (installStore). */}
     <script dangerouslySetInnerHTML={{ __html: `addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__hovBip=e})` }} />
     <SiteUiProvider value={{ tints: tintsOf(settings.venusTraits), zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets, media: uiMedia, hovApp: { menu: settings.hovApp.menu, account: settings.hovApp.account }, oauth: settings.authProviders, bottomNav: settings.bottomNav.filter((x) => x.on).map((x) => x.key), bottomIcons: Object.fromEntries(settings.bottomNav.filter((x) => x.icon || x.iconUrl).map((x) => [x.key, { icon: x.icon, iconUrl: x.iconUrl }])), bottomSet: settings.bottomIconSet, userMenu: settings.userMenu, features: settings.features }}>
-    <OracleProvider patches={oracle.patches} decks={oracle.decks}>
+    <OracleProvider patches={oracle.patches} decks={oracle.decks} old={settings.features.deckOldSystem === true}>
     <NoticeProvider config={settings.notices}>
     <BagProvider enabled={settings.shopEnabled} eurRate={settings.fx.eur_pln} geo={settings.features.geoCurrency !== false}>
       {settings.features.readableText === false && <style>{":root{--hov-t8:8px;--hov-t9:9px;--hov-t10:10px;--hov-t11:11px;--hov-tr3:.3em;--hov-tr2:.24em;--hov-tr1:.18em}"}</style>}

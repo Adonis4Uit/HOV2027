@@ -19,7 +19,7 @@ export const LAYERS: Layers = { lines: true, names: true, milky: true, ecliptic:
 export type Target = { kind: "body"; id: Body } | { kind: "star"; id: string; name?: string; mag: number; fig: string } | { kind: "figure"; id: string };
 export type Place = { lat: number; lon: number };
 export type SkyHands = {
-  time: (ms: number, place: Place) => void; layers: (l: Layers) => void; look: (t: Target) => void; pick: (t: Target | null) => void; zoom: (k: number) => void; fov: (f: number) => void; reset: () => void;
+  time: (ms: number, place: Place) => void; layers: (l: Layers) => void; look: (t: Target) => void; pick: (t: Target | null) => void; zoom: (k: number) => void; fov: (f: number) => void; reset: () => void; /** Leaves room at the bottom for a card: what is chosen stays in the upper part of the picture. */ lift: (k: number) => void;
   gyro: (q: [number, number, number, number] | null) => void; heading: () => { az: number; alt: number; fov: number };
   where: (t: Target) => { ra: number; dec: number; alt: number; az: number };
 };
@@ -118,7 +118,7 @@ export function buildSky({ THREE, scene, camera, renderer, el, reduce }: Stage, 
   for (const id of BODIES) {
     const r = R * Math.tan(SIZE[id] * D), g = new THREE.Group(), u = { map: { value: null as T.Texture | null }, has: { value: 0 }, sun: { value: new THREE.Vector3(0, 0, 1) }, rim: { value: new THREE.Color(RIM[id]) }, own: { value: id === "Sun" ? 1 : 0 }, soft: { value: id === "Moon" || id === "Mercury" ? 0.05 : 0.2 } };
     const mesh = new THREE.Mesh(new THREE.SphereGeometry(r, 64, 48), new THREE.ShaderMaterial({
-      uniforms: u, vertexShader: "varying vec3 n, w; varying vec2 vu; void main(){ vu = uv; vec4 p = modelMatrix*vec4(position,1.); w = p.xyz; n = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*viewMatrix*p; }",
+      transparent: true, uniforms: u, // drawn with the sky, after it: a solid one would be painted first and covered vertexShader: "varying vec3 n, w; varying vec2 vu; void main(){ vu = uv; vec4 p = modelMatrix*vec4(position,1.); w = p.xyz; n = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*viewMatrix*p; }",
       fragmentShader: "uniform sampler2D map; uniform float has, own, soft; uniform vec3 sun, rim; varying vec3 n, w; varying vec2 vu; void main(){ vec3 N = normalize(n), V = normalize(cameraPosition - w); vec3 c = mix(rim*.7+.08, texture2D(map, vu).rgb, has); float d = smoothstep(-soft, soft+.42, dot(N, normalize(sun - w))), nv = max(dot(N, V), 0.), f = pow(1.-nv, 2.4); vec3 lit = c*(d*1.35+.025) + rim*f*d*.45; vec3 self = c*(.75+.75*nv)*vec3(1.25,1.1,.92) + rim*f*.6; gl_FragColor = vec4(pow(mix(lit, self, own), vec3(.82)), 1.); }",
     }));
     loader.load(planetMap(PLANET_MAPS + MAP[id], id === "Moon"), (t) => { t.anisotropy = 8; u.map.value = t; u.has.value = 1; });
@@ -127,7 +127,7 @@ export function buildSky({ THREE, scene, camera, renderer, el, reduce }: Stage, 
       const a = r * 1.24, b = r * 2.27, ring = new THREE.RingGeometry(a, b, 128, 1), pos = ring.attributes.position!, uv = ring.attributes.uv!; for (let i = 0; i < pos.count; i++) uv.setXY(i, (Math.hypot(pos.getX(i), pos.getY(i)) - a) / (b - a), 0.5);
       const ru = { map: { value: null as T.Texture | null }, has: { value: 0 } }; loader.load(planetMap(`${PLANET_MAPS}saturn_ring_alpha.png`), (t) => { ru.map.value = t; ru.has.value = 1; });
       const m = new THREE.Mesh(ring, new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, uniforms: ru, vertexShader: "varying vec2 vu; void main(){ vu = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: "uniform sampler2D map; uniform float has; varying vec2 vu; void main(){ vec4 t = texture2D(map, vu); float bands = .55+.45*sin(vu.x*60.)*sin(vu.x*23.); float a = mix(.75*bands, t.a, has)*smoothstep(0.,.03,vu.x)*smoothstep(1.,.97,vu.x); gl_FragColor = vec4(mix(vec3(.88,.79,.60), t.rgb*1.15, has*.7), a); }" }));
-      m.rotation.set(-Math.PI / 2 + 0.36, 0.22, 0, "YXZ"); m.renderOrder = 6; g.add(m);
+      m.rotation.set(-Math.PI / 2 + 0.36, 0.22, 0, "YXZ"); m.renderOrder = 6.5; g.add(m);
     }
     const [tone, k] = GLOW[id], glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: softDot(THREE, [[0, `rgba(${tone},.95)`], [0.12, `rgba(${tone},.55)`], [0.35, `rgba(${tone},.16)`], [1, `rgba(${tone},0)`]]), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending })); glow.scale.setScalar(r * 2 * k); glow.renderOrder = 5; g.add(glow);
     cel.add(g);
@@ -196,7 +196,7 @@ export function buildSky({ THREE, scene, camera, renderer, el, reduce }: Stage, 
   const world = (v: T.Vector3, o: T.Vector3) => o.copy(v).applyMatrix4(M);
 
   // ——— The head: it turns with the finger, runs on a little, goes to what is chosen; two fingers or the wheel bring it closer.
-  let yaw = 180, pitch = 22, fov = 64, toF = 64, vy = 0, vp = 0, goal: { t: Target } | null = null, follow: Target | null = null, picked: Target | null = null, moved = 0, tapX = 0, tapY = 0, idle = 0, free = false; let gq: T.Quaternion | null = null;
+  let yaw = 180, pitch = 22, fov = 64, toF = 64, vy = 0, vp = 0, goal: { t: Target } | null = null, follow: Target | null = null, picked: Target | null = null, moved = 0, lift = 0, tapX = 0, tapY = 0, idle = 0, free = false; let gq: T.Quaternion | null = null;
   const base = () => (camera.aspect < 0.75 ? 68 : 58), clampF = (f: number) => Math.max(4, Math.min(92, f)); fov = toF = base();
   const vec = (t: Target): T.Vector3 => (t.kind === "body" ? balls.get(t.id)!.v : t.kind === "figure" ? figs.get(t.id)!.mid : seen.find((s) => s.t.kind === "star" && s.t.id === t.id)!.v);
   const dirOf = (t: Target) => { const w = world(vec(t), new THREE.Vector3()).normalize(); return { alt: Math.asin(w.y) / D, az: ((Math.atan2(w.x, -w.z) / D) + 360) % 360 }; };
@@ -234,7 +234,7 @@ export function buildSky({ THREE, scene, camera, renderer, el, reduce }: Stage, 
     release() { if (moved < 7 && !two) { free = true; tell.onTouch(); tapAt(tapX, tapY); vy = vp = 0; } moved = 0; },
     frame(dt, time) {
       su.t.value = reduce ? 0 : time; idle += dt;
-      if (goal || follow) { const g = dirOf((goal?.t ?? follow)!), d = ((g.az - yaw + 540) % 360) - 180, k = reduce ? 1 : Math.min(1, dt * (goal ? 3 : 6)); yaw += d * k; pitch += (Math.max(-10, Math.min(88, g.alt)) - pitch) * k; if (goal && Math.abs(d) < 0.25 && Math.abs(g.alt - pitch) < 0.25) { follow = goal.t; goal = null; } }
+      if (goal || follow) { const g0 = dirOf((goal?.t ?? follow)!), g = { az: g0.az, alt: g0.alt - lift * camera.fov }, d = ((g.az - yaw + 540) % 360) - 180, k = reduce ? 1 : Math.min(1, dt * (goal ? 3 : 6)); yaw += d * k; pitch += (Math.max(-14, Math.min(88, g.alt)) - pitch) * k; if (goal && Math.abs(d) < 0.25 && Math.abs(g.alt - pitch) < 0.25) { follow = goal.t; goal = null; } }
       else if (!down.size) { yaw += vy; pitch = Math.max(-14, Math.min(89, pitch + vp)); const f = Math.exp(-dt * 4.2); vy *= f; vp *= f; if (!free && !reduce) yaw += dt * 5; } // until it is touched the dome turns slowly by itself
       fov += (toF - fov) * Math.min(1, dt * 7); if (Math.abs(camera.fov - fov) > 0.002) { camera.fov = fov; camera.updateProjectionMatrix(); }
       camera.position.set(0, 0, 0); if (gq) camera.quaternion.slerp(gq, Math.min(1, dt * 9)); else camera.lookAt(Math.sin(yaw * D) * Math.cos(pitch * D), Math.sin(pitch * D), -Math.cos(yaw * D) * Math.cos(pitch * D));
@@ -258,7 +258,7 @@ export function buildSky({ THREE, scene, camera, renderer, el, reduce }: Stage, 
     time(t, p) { ms = t; if (p.lat !== place.lat || p.lon !== place.lon) place = p; lay(); },
     layers(l) { Object.assign(layer, l); zLines.visible = oLines.visible = l.lines; road.visible = l.ecliptic; net.visible = l.grid; land.visible = l.ground; mw.k.value = l.milky ? 1 : 0; lay(); },
     look(t) { free = true; goal = { t }; vy = vp = 0; show(t); }, pick: show,
-    zoom(k) { free = true; toF = clampF(toF * k); }, fov(f) { toF = clampF(f); }, reset() { toF = base(); follow = null; },
+    zoom(k) { free = true; toF = clampF(toF * k); }, fov(f) { toF = clampF(f); }, lift(v) { lift = v; }, reset() { toF = base(); follow = null; },
     gyro(g) { if (!g) { gq = null; return; } free = true; goal = follow = null; gq ??= new THREE.Quaternion(); gq.set(...g); },
     heading: () => ({ az: ((yaw % 360) + 360) % 360, alt: pitch, fov }),
     where(t) { const v = vec(t).clone().normalize(), d = dirOf(t); return { ra: ((Math.atan2(v.y, v.x) / D) + 360) % 360, dec: Math.asin(v.z) / D, ...d }; },

@@ -1,3 +1,4 @@
+import { SiteDeck } from "@/components/matrix/OracleProvider";
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppRelated } from "@/components/hovapp/AppExplore";
@@ -52,11 +53,11 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
         <h2 className="mb-4 font-display text-3xl">{t("nav.tarot")}</h2>
         <AppTarot signs={signs} cost={settings.appPlans.costs.tarot} />
       </section>
-      {dome && <section id="dome" className="scroll-mt-32"><CardDome app /></section>}
+      {dome && <section id="dome" className="scroll-mt-32"><SiteDeck><CardDome app /></SiteDeck></section>}
       {scratch && <section id="scratch" className="scroll-mt-32"><ScratchMoon /></section>}
       {themes && <section id="themes" className="scroll-mt-32"><ThemeSpreads /></section>}
       {two && <section id="two" className="scroll-mt-32"><TwoCards /></section>}
-      {minor && <section id="minor" className="scroll-mt-32"><AppMinor cards={await minorSheets(pickLang(locale))} lang={pickLang(locale)} /></section>}
+      {minor && <section id="minor" className="scroll-mt-32"><SiteDeck><AppMinor cards={await minorSheets(pickLang(locale))} lang={pickLang(locale)} /></SiteDeck></section>}
       <section id="yesno" className="scroll-mt-32"><YesNo cover={ui["decor.pendulum"]} /></section>
       {dice && <section id="dice" className="scroll-mt-32"><SkyDice /></section>}
       <section id="matrix" className="scroll-mt-32">

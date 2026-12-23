@@ -81,7 +81,7 @@ function Flip({ a, back, flipped, lang, onOpen, delay = 0, ratio = 2 / 3, classi
 export function TarotReading({ onOpen, signs, gate, after }: { onOpen: (a: Arcanum) => void; signs: Record<string, string>; /** Shown under a finished reading (the app adds the deep reading). */ after?: (r: { spread: SpreadKey; cards: Arcanum[]; positions: string[] }) => React.ReactNode; /** Asked before a spread is dealt (the app charges credits for the large one). */ gate?: (spread: "one" | "three" | "five") => Promise<boolean> }) {
   const t = useTranslations("Tarot");
   const lang = pickLang(useLocale());
-  const { arcana, decks, deck, setDeck } = useOracle();
+  const { arcana, decks, deck, setDeck, old } = useOracle();
   const [spread, setSpread] = useState<SpreadKey>("three");
   const [phase, setPhase] = useState<Phase>("idle");
   const [order, setOrder] = useState<number[]>(() => Array.from({ length: 22 }, (_, i) => i));
@@ -147,7 +147,7 @@ export function TarotReading({ onOpen, signs, gate, after }: { onOpen: (a: Arcan
           {decks.length > 1 && (
             <div className="w-full text-center">
               <p className="mb-6 text-[10px] tracking-[0.32em] text-[#C6A15B] uppercase">{t("chooseDeck")}</p>
-              <p className="-mt-3 mb-6 text-[13px] text-white/60">{t("pickHere")}</p>
+              <p className="-mt-3 mb-6 text-[13px] text-white/60">{t(old ? "pickHere" : "readHere")}</p>
               <div className="flex flex-wrap items-end justify-center gap-6 md:gap-10">
                 {decks.map((d) => {
                   const on = deck?.slug === d.slug;

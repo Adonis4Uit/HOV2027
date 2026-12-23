@@ -1564,7 +1564,11 @@
     "pickTitle": "Wybierz talię, którą chcesz oglądać",
     "pickNote": "Wybrana talia zmienia karty na tej stronie i na całej stronie House of Venus. Zapamiętamy ją na tym urządzeniu.",
     "pickDone": "Karty całej strony są teraz z talii «{deck}».",
-    "pickHere": "Wybór zmienia też karty w całej witrynie."
+    "pickHere": "Wybór zmienia też karty w całej witrynie.",
+    "noteHere": "Wybrana talia zmienia karty tylko na tej stronie. Lista ze wszystkimi kartami zostaje w talii House of Venus.",
+    "doneHere": "Karty tej strony są teraz z talii «{deck}».",
+    "readHere": "Wybór dotyczy tylko tego czytania.",
+    "everywhere": "Talia dla całej witryny: w ustawieniach konta"
   },
   "Numerology": {
     "metaTitle": "Numerologia Wenus",
@@ -12199,5 +12203,15 @@
     "swipe": "Przewróć kartkę palcem",
     "auto": "Opowiedz całą historię",
     "stop": "Zatrzymaj"
+  },
+  "DeckChoice": {
+    "title": "Tarot",
+    "lead": "Wybierz karty, które chcesz widzieć w całej witrynie, w aplikacji i w czytaniach. Dotknij talii, a otworzy się jak wachlarz.",
+    "on": "Twoja talia",
+    "tap": "Dotknij, aby wybrać",
+    "back": "Wróć do kart House of Venus",
+    "done": "Od teraz widzisz karty «{deck}».",
+    "fail": "Talia działa na tym urządzeniu, ale nie zapisała się na koncie. Spróbuj ponownie za chwilę.",
+    "one": "Teraz dostępna jest jedna talia: House of Venus."
   }
 }

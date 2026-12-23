@@ -1564,7 +1564,11 @@
     "pickTitle": "Choose the deck you want to see",
     "pickNote": "The deck you choose changes the cards on this page and on the whole House of Venus site. We remember it on this device.",
     "pickDone": "The cards of the whole site now come from «{deck}».",
-    "pickHere": "Your choice also changes the cards across the site."
+    "pickHere": "Your choice also changes the cards across the site.",
+    "noteHere": "The deck you choose changes the cards on this page only. The list with all the cards stays with the House of Venus deck.",
+    "doneHere": "The cards of this page now come from «{deck}».",
+    "readHere": "Your choice counts for this reading only.",
+    "everywhere": "A deck for the whole site: in your account settings"
   },
   "Numerology": {
     "metaTitle": "Numerology of Venus",
@@ -12199,5 +12203,15 @@
     "swipe": "Turn the page with your finger",
     "auto": "Tell the whole story",
     "stop": "Stop"
+  },
+  "DeckChoice": {
+    "title": "Tarot",
+    "lead": "Choose the cards you want to see on the whole site, in the app and in the readings. Tap a deck and it opens like a fan.",
+    "on": "Your deck",
+    "tap": "Tap to choose",
+    "back": "Back to the House of Venus cards",
+    "done": "From now on you see the cards of «{deck}».",
+    "fail": "The deck works on this device but was not saved in your account. Try again in a moment.",
+    "one": "Only one deck is available now: House of Venus."
   }
 }

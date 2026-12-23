@@ -1,43 +1,68 @@
 "use client";
+import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { isReadyCard, withDeck, type Deck } from "@/lib/decks";
 import { applyNumberPatches, meaningIn, NUMBERS } from "@/lib/numbers";
 import type { OracleData, OraclePatches } from "@/lib/oracle";
+import { supabaseBrowser } from "@/lib/supabase/client";
 import { applyArcanaPatches, ARCANA, arcanumIn } from "@/lib/tarot";
 
-type Ctx = OracleData & { deck: Deck | undefined; setDeck: (slug: string) => void };
-const C = createContext<Ctx>({ arcana: ARCANA, numbers: NUMBERS, decks: [], deck: undefined, setDeck: () => {} });
-const KEY = "hov-deck";
+/**
+ * Which tarot deck is seen (owner's request 23/12):
+ *  - everywhere the deck of the house (the default one of the dashboard), or the one the member chose in the account
+ *    (Settings › Tarot: kept in the account and on this device);
+ *  - the deck picked at the top of the tarot page or of a reading changes only that page, until it is left;
+ *  - the lists with the whole deck always show the deck of the site (SiteDeck), never half of another one.
+ * «Old system method» (feature `deckOldSystem`, off): the deck picked on a page changes the whole site, as before.
+ */
+type Ctx = OracleData & { deck: Deck | undefined; setDeck: (slug: string) => void; /** The deck of the whole site, and how to change it (account). */ siteDeck: Deck | undefined; setSiteDeck: (slug: string | null) => Promise<boolean>; /** The arcana without any deck on them. */ plain: OracleData["arcana"]; old: boolean };
+const C = createContext<Ctx>({ arcana: ARCANA, plain: ARCANA, numbers: NUMBERS, decks: [], deck: undefined, setDeck: () => {}, siteDeck: undefined, setSiteDeck: async () => false, old: false });
+const OLD = "hov-deck", OWN = "hov-deck-own";
+const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
+const keep = (k: string, v: string | null) => { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch { /* storage blocked */ } };
 
 /** Hands the edited deck, number meanings and the visitor's chosen tarot deck to the Oracle pages. */
-export function OracleProvider({ patches, decks, children }: { patches: OraclePatches; decks: Deck[]; children: React.ReactNode }) {
+export function OracleProvider({ patches, decks, old = false, children }: { patches: OraclePatches; decks: Deck[]; old?: boolean; children: React.ReactNode }) {
+  const path = usePathname(), { user } = useAuth();
   const value = useMemo<OracleData>(() => ({ arcana: applyArcanaPatches(patches.tarot), numbers: applyNumberPatches(patches.nums), decks }), [patches, decks]);
-  const [slug, setSlug] = useState<string | null>(null);
+  const [slug, setSlug] = useState<string | null>(null), [own, setOwn] = useState<string | null>(null), [here, setHere] = useState<{ slug: string; path: string } | null>(null);
+  const saved = (user?.user_metadata as { tarot_deck?: string | null } | undefined)?.tarot_deck;
   useEffect(() => {
-    try {
-      const s = localStorage.getItem(KEY);
-      if (s && value.decks.some((d) => d.slug === s)) setSlug(s);
-    } catch {}
-  }, [value.decks]);
-  const setDeck = useCallback((s: string) => {
-    setSlug(s);
-    try {
-      localStorage.setItem(KEY, s);
-    } catch {}
-  }, []);
-  const deck = value.decks.find((d) => d.slug === slug) ?? value.decks[0];
+    if (old) setSlug(read(OLD));
+    setOwn(saved ?? read(OWN));
+    if (saved) keep(OWN, saved);
+  }, [old, saved]);
+  const find = useCallback((s: string | null | undefined) => value.decks.find((d) => d.slug === s), [value.decks]);
+  const siteDeck = (old ? find(slug) : undefined) ?? find(own) ?? value.decks[0];
+  const deck = (!old && here?.path === path ? find(here.slug) : undefined) ?? siteDeck;
+  const setDeck = useCallback((s: string) => { if (old) { setSlug(s); keep(OLD, s); } else setHere({ slug: s, path }); }, [old, path]);
+  const setSiteDeck = useCallback(async (s: string | null) => {
+    setOwn(s); keep(OWN, s); setHere(null); if (old) { setSlug(s); keep(OLD, s); }
+    if (!user) return true;
+    const { error } = await supabaseBrowser().auth.updateUser({ data: { tarot_deck: s } });
+    return !error;
+  }, [old, user]);
   // The 22 cards of a deck chosen by the visitor are fetched in advance (our own ready files only), so that the card of the
   // day, the preview and the whole deck are there at once, wherever the page is.
+  const chosen = deck && deck.slug !== value.decks[0]?.slug ? deck : null;
   useEffect(() => {
-    if (!slug || !deck) return;
-    const list = withDeck(value.arcana, deck).map((a) => a.image).filter(isReadyCard);
+    if (!chosen) return;
+    const list = withDeck(value.arcana, chosen).map((a) => a.image).filter(isReadyCard);
     let stop = false;
     const id = window.setTimeout(async () => {
       for (let i = 0; i < list.length && !stop; i += 4) await Promise.all(list.slice(i, i + 4).map((u) => new Promise<void>((r) => { const im = new window.Image(); im.onload = im.onerror = () => r(); im.src = u; })));
     }, 150);
     return () => { stop = true; window.clearTimeout(id); };
-  }, [slug, deck, value.arcana]);
-  const ctx = useMemo(() => ({ ...value, arcana: withDeck(value.arcana, deck), deck, setDeck }), [value, deck, setDeck]);
+  }, [chosen, value.arcana]);
+  const ctx = useMemo<Ctx>(() => ({ ...value, plain: value.arcana, arcana: withDeck(value.arcana, deck), deck, setDeck, siteDeck, setSiteDeck, old }), [value, deck, setDeck, siteDeck, setSiteDeck, old]);
+  return <C.Provider value={ctx}>{children}</C.Provider>;
+}
+
+/** Around the lists with the whole deck: they keep the deck of the site even when the page shows another one. */
+export function SiteDeck({ children }: { children: React.ReactNode }) {
+  const o = useContext(C);
+  const ctx = useMemo<Ctx>(() => (o.deck === o.siteDeck ? o : { ...o, deck: o.siteDeck, arcana: withDeck(o.plain, o.siteDeck) }), [o]);
   return <C.Provider value={ctx}>{children}</C.Provider>;
 }
 

@@ -1,4 +1,5 @@
 "use client";
+import { TarotDeckChoice } from "@/components/account/TarotDeckChoice";
 import { SiteBanner } from "./SiteBanner";
 import { TestReturn } from "@/components/admin/TestReturn";
 import { AppInstall } from "./AppInstall";
@@ -30,7 +31,7 @@ type Reading = { kind: string; price: string; priceEur?: string };
 export function MeView({ plans, readings, pay, moonSign: made, at }: { plans: WalletPlans; readings: Reading[]; pay: PayInfo; moonSign: Sign; at?: string }) {
   const moonSign = useLiveSky<Sign>(made, at, (m, now) => m.skyNow(now).planets.find((p) => p.body === "Moon")!.sign);
   const t = useTranslations("HovApp.me");
-  const tr = useTranslations("Readings");
+  const tr = useTranslations("Readings"), td = useTranslations("DeckChoice");
   const ts = useTranslations("Signs");
   const locale = useLocale();
   const router = useRouter();
@@ -115,6 +116,12 @@ export function MeView({ plans, readings, pay, moonSign: made, at }: { plans: Wa
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* The tarot deck of the member */}
+      <section id="tarot" className="scroll-mt-24">
+        <h2 className="font-display text-3xl">{td("title")}</h2>
+        <div className="mt-3"><TarotDeckChoice app /></div>
       </section>
 
       {/* The look of the app */}

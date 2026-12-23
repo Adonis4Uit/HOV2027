@@ -74,20 +74,21 @@ export function Planetarium({ signs, onClose }: { signs: Record<string, string>;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => { hands.current?.layers(layers); }, [layers, live]);
+  useEffect(() => { hands.current?.lift(sel ? 0.17 : panel ? 0.12 : 0); }, [sel, panel, live]);
 
   // The clock of the dome: real time, moved by the slider, or running.
-  const place0 = useRef(place); place0.current = place;
+  const begun = useRef(false), place0 = useRef(place); place0.current = place;
   useEffect(() => { clock.current.born = born; }, [born]);
   useEffect(() => {
     if (!live) return;
-    let raf = 0, last = performance.now(), told = 0; const look = { first: true };
+    let raf = 0, last = performance.now(), told = 0;
     const list = () => { const a = astro.current; if (!a) return []; const ms = now(), lst = gst(ms) + place0.current.lon, f = place0.current.lat * D; return BODIES.map((body) => { const s = a.subPoint(body, new Date(ms)), h = (lst - (s.lon + gst(ms))) * D, d = s.lat * D, alt = Math.asin(Math.sin(f) * Math.sin(d) + Math.cos(f) * Math.cos(d) * Math.cos(h)), az = Math.atan2(-Math.sin(h) * Math.cos(d), Math.sin(d) * Math.cos(f) - Math.cos(d) * Math.cos(h) * Math.sin(f)); return { body, alt: alt / D, az: (az / D + 360) % 360, sign: a.toZodiac(a.eclipticLongitude(body, new Date(ms))).sign as Sign }; }); };
     const step = (x: number) => {
       raf = requestAnimationFrame(step); const dt = Math.min(100, x - last); last = x;
       if (run) clock.current.shift = Math.max(-12 * H, Math.min(12 * H, clock.current.shift + dt * SPEED[speed]!));
       hands.current?.time(now(), place0.current);
       if (strip.current && hands.current) strip.current.style.transform = `translate3d(${(-(hands.current.heading().az + 360) * PX).toFixed(1)}px,0,0)`;
-      if (x - told > (run ? 180 : 1000)) { told = x; setShift(clock.current.shift); setRows(list()); redraw((n) => n + 1); if (run && clock.current.shift >= 12 * H) setRun(false); if (look.first) { look.first = false; const best = list().filter((r) => r.alt > 8 && r.body !== "Sun").sort((p, q) => q.alt - p.alt)[0]; if (best) hands.current?.look({ kind: "body", id: best.body }), hands.current?.pick(null); setMet(false); } }
+      if (x - told > (run ? 180 : 1000)) { told = x; setShift(clock.current.shift); setRows(list()); redraw((n) => n + 1); if (run && clock.current.shift >= 12 * H) setRun(false); if (!begun.current) { begun.current = true; const best = list().filter((r) => r.alt > 8 && r.body !== "Sun").sort((p, q) => q.alt - p.alt)[0]; if (best) hands.current?.look({ kind: "body", id: best.body }), hands.current?.pick(null); } }
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
@@ -149,7 +150,7 @@ export function Planetarium({ signs, onClose }: { signs: Record<string, string>;
   const reset = () => { clock.current.shift = 0; setShift(0); setRun(false); setBorn(false); hands.current?.reset(); };
   const when = new Date(now()), round = "grid h-13 w-13 place-items-center rounded-full border border-white/35 bg-[#0d0a18]/75 text-[22px] leading-none text-[#F3E6C8] backdrop-blur-sm transition-colors active:bg-white/20", pill = "min-h-11 shrink-0 rounded-full border px-4 text-[15px] whitespace-nowrap";
   return (
-    <div role="dialog" aria-modal="true" aria-label={t("title")} className="hov-dome fixed inset-0 z-[120] overflow-hidden bg-[#04030a] text-[#EDE6DA] select-none">
+    <div role="dialog" aria-modal="true" aria-label={t("title")} data-no-hint="" data-no-arrows="" className="hov-dome fixed inset-0 z-[120] overflow-hidden bg-[#04030a] text-[#EDE6DA] select-none">
       <div ref={host} className="absolute inset-0" />
       <div ref={tags} aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden" />
       {!ok && <p className="absolute inset-0 grid place-items-center p-8 text-center text-[16px]">{t("noGl")}</p>}

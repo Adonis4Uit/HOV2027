@@ -1,3 +1,4 @@
+import { SiteDeck } from "@/components/matrix/OracleProvider";
 import { getDecks } from "@/lib/decks";
 import { getSettings } from "@/lib/settings";
 import { MinorGallery } from "@/components/tarot/MinorGallery";
@@ -58,8 +59,8 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
       {(await getSettings()).features.pageNav !== false && <SignChapterNav items={["daily", "table", ...(learn ? ["learn"] : []), ...(dome ? ["dome"] : []), ...(scratch ? ["scratch"] : []), "yesno", ...(f.labyrinth !== false ? ["labyrinth"] : []), "week", ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), ...(f.nightSpread !== false ? ["night"] : []), ...(puzzle ? ["puzzle"] : []), "arcana", ...(compare ? ["compare"] : []), "minor", "celtic-cross", "spreads"].map((id) => ({ id, label: tn(id) }))} />}
       <TarotDeck signs={signs} />
 
-      {learn && <section id="learn" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><LearnCard /></section>}
-      {dome && <section id="dome" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><CardDome /></section>}
+      {learn && <section id="learn" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><SiteDeck><LearnCard /></SiteDeck></section>}
+      {dome && <section id="dome" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><SiteDeck><CardDome /></SiteDeck></section>}
       {scratch && <section id="scratch" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><ScratchMoon /></section>}
       <section id="yesno" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
         <YesNo cover={uiT["decor.pendulum"]} />
@@ -76,7 +77,7 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
       <section id="arcana" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{ta("galleryKicker")}</p>
         <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{ta("all")}</h2>
-        <ArcanaGallery />
+        <SiteDeck><ArcanaGallery /></SiteDeck>
       </section>
       {compare && <section id="compare" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><DeckCompare /></section>}
       {/* The 56 minor arcana by suit, each with its own page */}
@@ -84,11 +85,11 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{tmi("kicker")}</p>
         <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{tmi("all")}</h2>
         <p className="mt-4 mb-8 max-w-2xl text-[15px] leading-relaxed text-muted">{tmi("lead")}</p>
-        <MinorGallery cards={await minorFaces(pickLang(locale))} lang={pickLang(locale)} lead={Object.fromEntries(SUITS.map((s) => [s, tmi(`suit.${s}`)])) as Record<Suit, string>} />
+        <SiteDeck><MinorGallery cards={await minorFaces(pickLang(locale))} lang={pickLang(locale)} lead={Object.fromEntries(SUITS.map((s) => [s, tmi(`suit.${s}`)])) as Record<Suit, string>} /></SiteDeck>
       </section>
 
       <section id="celtic-cross" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
-        <CelticCross />
+        <SiteDeck><CelticCross /></SiteDeck>
       </section>
 
 
