@@ -24,7 +24,7 @@ export function LearnCard() {
   if (!s || ok === null) return <div className="h-[420px] animate-pulse rounded-[22px] bg-ink/5" />;
   if (!ok) return null;
   const keep = (v: Save) => { setS(v); try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* storage blocked */ } };
-  const learn = () => { if (!card) return; const y = new Date(Date.now() - 864e5).toLocaleDateString("en-CA"); keep({ known: [...s.known, card], last: today(), streak: s.last === y ? s.streak + 1 : 1 }); };
+  const learn = () => { if (!card) return; const back = (d: number) => new Date(Date.now() - d * 864e5).toLocaleDateString("en-CA"); /* a day of rest does not break the row */ keep({ known: [...s.known, card], last: today(), streak: s.last === back(1) || s.last === back(2) ? s.streak + 1 : 1 }); };
   const ask = () => { const n = mix(s.known)[0]!, rest = mix(ORDER.filter((x) => x !== n)).slice(0, 2); setPick(null); setTest({ n, opts: mix([n, ...rest]) }); };
   const a = card ? arcanum(card) : null, q = test ? arcanum(test.n) : null, src = (x: typeof a) => (typeof x?.image === "string" ? x.image : x?.image.src);
   return (

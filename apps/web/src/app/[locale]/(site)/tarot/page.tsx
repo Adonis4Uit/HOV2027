@@ -9,6 +9,7 @@ import { CardDome } from "@/components/tarot/CardDome";
 import { CardPuzzle } from "@/components/play/CardPuzzle";
 import { DeckCompare } from "@/components/play/DeckCompare";
 import { Labyrinth } from "@/components/play/Labyrinth";
+import { NightSpread } from "@/components/play/NightSpread";
 import { LearnCard } from "@/components/play/LearnCard";
 import { ScratchMoon } from "@/components/oracle/ScratchMoon";
 import { TwoCards } from "@/components/tarot/TwoCards";
@@ -54,7 +55,7 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
         <Link href="/matrix" className={heroBtnGhost}>{t("toMatrix")} →</Link>
       </PageHero>
       <OracleNav current="/tarot" />
-      {(await getSettings()).features.pageNav !== false && <SignChapterNav items={["daily", "table", ...(learn ? ["learn"] : []), ...(dome ? ["dome"] : []), ...(scratch ? ["scratch"] : []), "yesno", ...(f.labyrinth !== false ? ["labyrinth"] : []), "week", ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), ...(puzzle ? ["puzzle"] : []), "arcana", ...(compare ? ["compare"] : []), "minor", "celtic-cross", "spreads"].map((id) => ({ id, label: tn(id) }))} />}
+      {(await getSettings()).features.pageNav !== false && <SignChapterNav items={["daily", "table", ...(learn ? ["learn"] : []), ...(dome ? ["dome"] : []), ...(scratch ? ["scratch"] : []), "yesno", ...(f.labyrinth !== false ? ["labyrinth"] : []), "week", ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), ...(f.nightSpread !== false ? ["night"] : []), ...(puzzle ? ["puzzle"] : []), "arcana", ...(compare ? ["compare"] : []), "minor", "celtic-cross", "spreads"].map((id) => ({ id, label: tn(id) }))} />}
       <TarotDeck signs={signs} />
 
       {learn && <section id="learn" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><LearnCard /></section>}
@@ -69,6 +70,7 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
       </section>
       {themes && <section id="themes" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><ThemeSpreads /></section>}
       {two && <section id="two" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><TwoCards /></section>}
+      {f.nightSpread !== false && <section id="night" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><NightSpread /></section>}
       {puzzle && <section id="puzzle" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><CardPuzzle /></section>}
       {/* The 22 major arcana, each with its own page */}
       <section id="arcana" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">

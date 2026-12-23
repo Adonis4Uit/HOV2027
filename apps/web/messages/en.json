@@ -10262,7 +10262,8 @@
     "labyrinth": "Labyrinth",
     "colours": "Colour game",
     "missing": "Missing numbers",
-    "seal": "A sealed letter"
+    "seal": "A sealed letter",
+    "night": "Three minutes before sleep"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -11731,5 +11732,28 @@
     "paper": "Paper",
     "press": "Press the seal",
     "save": "Save the picture"
+  },
+  "NightSpread": {
+    "title": "Three minutes before sleep",
+    "lead": "Three cards, one minute each. Breathe with the circle: in as it grows, out as it shrinks. There is nothing to write.",
+    "start": "Begin",
+    "next": "Next card",
+    "close": "Finish",
+    "stay": "Stay with this one",
+    "go": "Go on",
+    "leave": {
+      "t": "What to leave of today",
+      "d": "Think of one thing of the day that looks like this card. As you breathe out, lay it on the chair like a coat."
+    },
+    "keep": {
+      "t": "What to keep",
+      "d": "A moment, a word, somebody's gesture. Find one good thing of today and hold it for three breaths."
+    },
+    "dream": {
+      "t": "What to fall asleep with",
+      "d": "Look at the picture and solve nothing. Tomorrow will tell you what it is for."
+    },
+    "end": "Good night. The phone can sleep now.",
+    "again": "From the start"
   }
 }

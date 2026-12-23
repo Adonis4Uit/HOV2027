@@ -10262,7 +10262,8 @@
     "labyrinth": "Labirynt",
     "colours": "Gra kolorów",
     "missing": "Brakujące liczby",
-    "seal": "List z pieczęcią"
+    "seal": "List z pieczęcią",
+    "night": "Trzy minuty przed snem"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -11731,5 +11732,28 @@
     "paper": "Papier",
     "press": "Przyłóż pieczęć",
     "save": "Zapisz obraz"
+  },
+  "NightSpread": {
+    "title": "Trzy minuty przed snem",
+    "lead": "Trzy karty, każda na minutę. Oddychaj z kołem: gdy rośnie, wdech, gdy maleje, wydech. Nic nie trzeba pisać.",
+    "start": "Zacznij",
+    "next": "Następna karta",
+    "close": "Zakończ",
+    "stay": "Zostań przy tej",
+    "go": "Idź dalej",
+    "leave": {
+      "t": "Co zostawić z dzisiaj",
+      "d": "Pomyśl o jednej rzeczy z dnia, która przypomina tę kartę. Z wydechem odkładasz ją na krzesło, jak płaszcz."
+    },
+    "keep": {
+      "t": "Co zachować",
+      "d": "Chwila, słowo, czyjś gest. Znajdź jedną dobrą rzecz z dziś i zatrzymaj ją na trzy oddechy."
+    },
+    "dream": {
+      "t": "Z czym zasnąć",
+      "d": "Patrz na obraz i niczego nie rozwiązuj. Jutro sam powie, do czego jest."
+    },
+    "end": "Dobranoc. Telefon może już spać.",
+    "again": "Od początku"
   }
 }

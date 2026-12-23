@@ -10262,7 +10262,8 @@
     "labyrinth": "Labirinto",
     "colours": "Gioco dei colori",
     "missing": "Numeri mancanti",
-    "seal": "Una lettera sigillata"
+    "seal": "Una lettera sigillata",
+    "night": "Tre minuti prima di dormire"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -11731,5 +11732,28 @@
     "paper": "Carta",
     "press": "Premi il sigillo",
     "save": "Salva l'immagine"
+  },
+  "NightSpread": {
+    "title": "Tre minuti prima di dormire",
+    "lead": "Tre carte, un minuto ciascuna. Respira con il cerchio: quando cresce inspira, quando si stringe espira. Non c'è niente da scrivere.",
+    "start": "Comincia",
+    "next": "Carta successiva",
+    "close": "Finisci",
+    "stay": "Resta su questa",
+    "go": "Continua",
+    "leave": {
+      "t": "Che cosa lasciare di oggi",
+      "d": "Pensa a una cosa della giornata che somiglia a questa carta. Espirando, la appoggi sulla sedia come un cappotto."
+    },
+    "keep": {
+      "t": "Che cosa tenere",
+      "d": "Un momento, una parola, il gesto di qualcuno. Trova una cosa buona di oggi e tienila per tre respiri."
+    },
+    "dream": {
+      "t": "Con che cosa addormentarti",
+      "d": "Guarda l'immagine e non risolvere niente. Domani ti dirà lui a che cosa serve."
+    },
+    "end": "Buonanotte. Adesso può dormire anche il telefono.",
+    "again": "Dall'inizio"
   }
 }

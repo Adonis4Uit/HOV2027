@@ -75,6 +75,7 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 @keyframes hov-marquee { to { transform: translateX(-50%); } }
 .hov-marquee { animation: hov-marquee 48s linear infinite; }
 
+@keyframes hov-breathe { 0%, 100% { transform: scale(.78); opacity: .55; } 45%, 55% { transform: scale(1.12); opacity: 1; } }
 @keyframes hov-sigil { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes hov-fade-in { from { opacity: 0; } }
 .hov-fade { animation: hov-fade-in 1.2s ease both; }
