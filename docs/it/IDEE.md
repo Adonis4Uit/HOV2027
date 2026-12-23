@@ -12,37 +12,37 @@ Tutte in tre lingue, per sito e HOV APP insieme, ognuna con il suo interruttore.
 53. ✅ (22/12) **La valigia** (shop, app): scegli meta e giorni, i capi si piegano ed entrano nella valigia; esce la lista pronta.
 54. ✅ **I dadi del cielo** (Oracolo): tre dadi d'oro, pianeta, segno e casa; li lanci con il dito e leggi la frase.
 55. ✅ **Il caleidoscopio del segno**: i colori e i simboli della tua Venere girano nel vetro; lo salvi come sfondo del telefono.
-56. **L'albero della matrice**: le linee del padre e della madre come rami d'oro, con gli arcani come frutti da toccare.
+56. ✅ **L'albero della matrice**: le linee del padre e della madre come rami d'oro, con gli arcani come frutti da toccare. *(Matrice)*
 57. ✅ **La scala dei nove anni** (Numerologia): nove gradini, uno per anno personale; tu sei su quello di adesso e vedi il prossimo.
-58. **Il carillon** (pagine dei segni): si apre, la figura del segno gira e suona una melodia breve, spenta finché non tocchi.
-59. **La bilancia di Venere** (scheda prodotto): metti su un piatto «mi serve» e sull'altro «mi piace»; ti aiuta a scegliere bene.
+58. **Il carillon** (pagine dei segni): si apre, la figura del segno gira e suona una melodia breve, spenta finché non tocchi. ⏸ *(aspetta la sua risposta)*
+59. ✅ **La bilancia di Venere** (scheda prodotto): metti su un piatto «mi serve» e sull'altro «mi piace»; ti aiuta a scegliere bene. *(scheda del capo)*
 60. ✅ **Il sigillo di ceralacca** (regali e lettere): il tuo segno si stampa nella cera calda e chiude la busta. *(Regali)*
 61. ✅ (22/12) **La vetrata**: il tuo tema natale come vetro colorato, con la luce del Sole di oggi che ci passa dentro.
 62. ✅ **La marea della Luna**: un mare che sale e scende con la fase di oggi, e la riva dice cosa lasciare andare. *(Astrologia)*
-63. **L'astrolabio**: lo strumento antico che funziona davvero, con il cielo di stasera sopra la tua città.
+63. ✅ **L'astrolabio**: lo strumento antico che funziona davvero, con il cielo di stasera sopra la tua città. *(Astrologia)*
 64. ✅ **La libreria dei report** (Account): ogni report è un libro dorato sullo scaffale; lo tiri fuori e si apre.
 65. ✅ (22/12) **La cupola delle 78 carte**: entri in una sala con tutte le carte intorno, giri lo sguardo e ne tocchi una.
-66. **I pigmenti**: i colori della tua Venere come polveri in ciotole; le mescoli e nasce una tinta nuova con i capi vicini.
-67. **Il lampadario di cristallo**: ogni pianeta del tuo tema è una goccia che rifrange la luce del suo colore.
-68. **Il filo d'oro** (scheda prodotto): il viaggio del capo come un filo nello spazio, dalla prima casa fino a te.
-69. **Il ventaglio delle palette**: dodici stecche, dodici segni; lo apri con un gesto e scegli i colori.
-70. **La via dei tessuti**: un globo con le rotte da cui arrivano seta, cashmere, lino e pizzo.
+66. ✅ **I pigmenti**: i colori della tua Venere come polveri in ciotole; le mescoli e nasce una tinta nuova con i capi vicini. *(Astrologia)*
+67. ✅ **Il lampadario di cristallo**: ogni pianeta del tuo tema è una goccia che rifrange la luce del suo colore. *(Astrologia › Pianeti)*
+68. ✅ **Il filo d'oro** (scheda prodotto): il viaggio del capo come un filo nello spazio, dalla prima casa fino a te. *(scheda del capo)*
+69. ✅ **Il ventaglio delle palette**: dodici stecche, dodici segni; lo apri con un gesto e scegli i colori. *(Astrologia)*
+70. ✅ **La via dei tessuti**: un globo con le rotte da cui arrivano seta, cashmere, lino e pizzo. *(pagina della cura)*
 71. ✅ **Il labirinto**: lo percorri con il dito pensando a una domanda; al centro trovi una frase. *(Tarocchi)*
-72. **La fontana dei desideri** (luna nuova): lanci una moneta con un'intenzione, e alla luna piena torna a galla.
-73. **Il libro che si alza**: la storia del tuo segno come un libro illustrato con le scene di carta che si alzano.
-74. **Il giradischi dei pianeti**: un disco per ogni giorno della settimana, con la luce e il ritmo del suo pianeta.
-75. **L'uovo di gioiello** (sorprese): un uovo smaltato che si apre e nasconde un premio, uno sconto o una carta.
+72. **La fontana dei desideri** (luna nuova): lanci una moneta con un'intenzione, e alla luna piena torna a galla. ⏸ *(in pausa 23/12)*
+73. ✅ **Il libro che si alza**: la storia del tuo segno come un libro illustrato con le scene di carta che si alzano. *(pagine dei segni)*
+74. **Il giradischi dei pianeti**: un disco per ogni giorno della settimana, con la luce e il ritmo del suo pianeta. ⏸ *(in pausa 23/12: costruito, spento)*
+75. **L'uovo di gioiello** (sorprese): un uovo smaltato che si apre e nasconde un premio, uno sconto o una carta. ⏸ *(in pausa 23/12)*
 
 ### 10 idee interattive
 I1. ✅ **Suona il tuo cielo**: i pianeti del tuo tema diventano note su un cerchio; tocchi e nasce la tua melodia. *(Astrologia)*
 I2. ✅ **La tua costellazione**: scrivi il nome, le lettere diventano stelle e la salvi come immagine. *(Numerologia)*
 I3. ✅ **Gratta la Luna**: ogni giorno una luna d'argento da grattare con il dito, sotto c'è il consiglio del giorno.
-I4. **Soffia sulla candela**: esprimi un desiderio e soffia vicino al microfono; la fiamma si spegne davvero.
+I4. **Soffia sulla candela**: esprimi un desiderio e soffia vicino al microfono; la fiamma si spegne davvero. ⏸ *(costruita, spenta: aspetta la sua risposta)*
 I5. ✅ **Il memory dei segni**: trova le coppie fra simbolo e segno, con il tuo record.
 I6. ✅ **Il puzzle della carta**: la carta del giorno a pezzi da ricomporre, poi si legge. *(Tarocchi)*
 I7. ✅ **Il gioco dei colori**: ti mostro tre tinte, tu trovi quella che manca all'outfit; impari ad abbinare. *(Astrologia)*
 I8. ✅ **Il quiz a tempo «vero o falso»** su tessuti e cura dei capi: dieci domande, un minuto. *(pagina della cura)*
-I9. **La bussola dell'outfit**: giri il telefono e la bussola punta verso colore, forma e tessuto di oggi.
+I9. **La bussola dell'outfit**: giri il telefono e la bussola punta verso colore, forma e tessuto di oggi. ⏸ *(costruita, spenta: aspetta la sua risposta)*
 I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio e nasce il tuo segno personale. *(Numerologia)*
 
 ### 60 novità per sito, pannello e app
@@ -57,9 +57,9 @@ I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerc
 6. Filtro per occasione: ufficio, cena, matrimonio, viaggio, casa.
 7. ✅ «Quanto mi costa ogni volta che lo indosso»: il prezzo diviso per gli usi.
 8. ✅ Fai un'offerta su un capo, con risposta dal pannello.
-9. Prenota una videochiamata per vedere il capo dal vivo.
+9. ✅ Prenota una videochiamata per vedere il capo dal vivo. *(scheda del capo, per email)*
 10. Misure messe a confronto con un capo che hai già nell'armadio.
-11. Quanta acqua e quanta CO₂ risparmi scegliendo un capo di seconda mano, con la fonte. ⏸ *(da decidere con te: dal 27/9/2026 le regole europee sulle frasi «ecologiche» sono severe. Fonti trovate: studio EuRIC 2023 (circa 3 kg di CO₂ in meno per capo riusato) e Università di Utrecht 2024 (fino al 42% di impatto in meno sul clima). Si può mettere solo con la fonte e senza promesse sul singolo capo.)*
+11. ✅ Quanta acqua e quanta CO₂ risparmia l'usato, con la fonte. *(Chi siamo, 23/12: dati generali di EuRIC, Utrecht e WRAP)*
 12. ✅ (22/12) Avviso «è sceso di prezzo» per i preferiti.
 13. ✅ Scheda del capo da stampare, con foto, misure e cura. *(Admin › Prodotti)*
 
@@ -73,7 +73,7 @@ I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerc
 
 **Tarocchi**
 20. ✅ La carta ombra: quella che ti mette alla prova, e come fartela amica. *(Matrice)*
-21. «La carta che torna»: quando una carta ti esce tre volte in un mese, una lettura speciale.
+21. ✅ «La carta che torna»: quando una carta ti esce tre volte in un mese, una lettura speciale. *(app › Diario delle carte)*
 22. Stesa da condividere con un'amica, che la gira dal suo telefono.
 23. ✅ «Impara una carta al giorno», con ripasso. *(Tarocchi)*
 24. ✅ Confronto fra i mazzi: la stessa carta in tutti gli stili. *(Tarocchi)*
@@ -120,7 +120,7 @@ I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerc
 55. Riepilogo della settimana via email.
 56. ✅ Duplica un capo o un articolo con un tocco, per partire da uno già pronto. *(Admin › Prodotti)*
 57. ✅ Etichetta con codice QR per ogni capo in magazzino. *(Admin › Prodotti)*
-58. Statistiche delle ricerche: cosa cercano e non trovano. ⏸ *(serve una nuova tabella su Supabase: aspetta il tuo sì)*
+58. ✅ Statistiche delle ricerche: cosa cercano e non trovano. *(Admin › Statistiche, 23/12)*
 59. Centro avvisi unico con «già visto».
 60. ✅ Spesa per ogni servizio di IA, mese per mese. *(c'era già, in Costi)*
 
@@ -277,10 +277,11 @@ Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per 
 - 32 diario dei tarocchi · 33 croce celtica · 38 calendario delle eclissi · 39 persone salvate (passaporti, già esistenti)
   · 41 statistiche delle vendite dei report · 49 «spiegamelo semplice» nei report · 50 profilo in PDF · 13 iscrizione alle Lettere da Venere sotto i report gratuiti · 20 case nel tema natale dell'app (sistema a segni interi, con l'ora di nascita).
 
-## Da approvare (proposte del 21/12)
-- A — nell'app HOV anche le piccole immagini nel testo dei report (oggi solo sul sito).
-- B — il buono regalo acquistabile direttamente dal negozio (quando c'è Stripe): pagamento, invio automatico della cartolina via e-mail.
-- C — ✅ (22/12) in Admin › Novità un riquadro «Novità per le clienti» da mostrare sul sito (pagina pubblica delle novità).
+## Da approvare, incerte e in pausa (23/12 sera)
+- **Aspettano la risposta di Adonis:** i numeri 2 e 14–57 dell'elenco in cima a `LISTA-LAVORI.md`.
+- **Incerte, per ora no:** archivio delle sfilate (foto con licenza) · video lookbook dei capi (crediti Higgsfield).
+- **In pausa:** B buono regalo dal negozio (serve Stripe) · look pronti per segno e tutto il camerino · fontana dei desideri · giradischi dei pianeti · uovo di gioiello · widget Android · pianeta del giorno in Home · specchio del camerino · abito che cambia · energia del giorno · ~20 novità per sezione · ADOStudio AI.
+- A (piccole immagini nei report dell'app): fatta il 21/12; dal 23/12 si sceglie fra report nuovo e vecchio.
 
 ## APPROVATE il 22/12 (19:06, «fai tutto») — proposte del 20/12
 

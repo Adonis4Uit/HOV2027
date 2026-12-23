@@ -9,6 +9,8 @@ Idee non ancora costruite, prese dalle 95 del 22/12, dalle 120 e dalle 50 del 20
 un sì a tutte: Adonis invece ricorda di doverle ancora scegliere. Quando dice «togli il N», segnarlo qui e in IDEE.md.
 **Attenzione:** questi numeri valgono solo per questo elenco.
 
+Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche tutte quelle senza segno).
+
 **Risposte di Adonis (23/12 ore 17:37–17:42)**
 - **Sì:** 1 albero, 3 bilancia, 4 astrolabio, 5 pigmenti con tante opzioni, 6 lampadario (pagine dei pianeti), 7 filo d'oro («penso di sì»), 8 ventaglio, 9 globo dei tessuti, 11 libro pop-up. Sì anche ad A: report dell'app con o senza immagini piccole, di base con.
 - **In pausa:** 10 fontana, 12 giradischi (costruito, spento), 13 uovo, B buono regalo dal negozio, 60 look per segno (insieme al camerino), ADOStudio AI.
@@ -17,24 +19,24 @@ un sì a tutte: Adonis invece ricorda di doverle ancora scegliere. Quando dice �
 
 ### 3D ancora da costruire (13)**
 
-1. Albero della matrice: rami del padre e della madre, arcani come frutti
-2. Carillon del segno, con la melodia
-3. Bilancia di Venere sulla scheda del capo: «mi serve» contro «mi piace»
-4. Astrolabio che funziona, con il cielo di stasera
-5. Pigmenti da mescolare nei colori della tua Venere
-6. Lampadario di cristallo: una goccia per ogni pianeta
-7. Filo d'oro: il viaggio del capo fino a te
-8. Ventaglio delle palette dei dodici segni
-9. Globo con la via dei tessuti
-10. Fontana dei desideri per la luna nuova
-11. Libro pop-up con la storia del segno
-12. Giradischi dei pianeti, un disco al giorno
-13. Uovo di gioiello con una sorpresa
+1. ✅ Albero della matrice: rami del padre e della madre, arcani come frutti
+2. ❓ Carillon del segno, con la melodia
+3. ✅ Bilancia di Venere sulla scheda del capo: «mi serve» contro «mi piace»
+4. ✅ Astrolabio che funziona, con il cielo di stasera
+5. ✅ Pigmenti da mescolare nei colori della tua Venere
+6. ✅ Lampadario di cristallo: una goccia per ogni pianeta
+7. ✅ Filo d'oro: il viaggio del capo fino a te
+8. ✅ Ventaglio delle palette dei dodici segni
+9. ✅ Globo con la via dei tessuti
+10. ⏸ Fontana dei desideri per la luna nuova
+11. ✅ Libro pop-up con la storia del segno
+12. ⏸ (costruito, spento) Giradischi dei pianeti, un disco al giorno
+13. ⏸ Uovo di gioiello con una sorpresa
 
 ### Giochi interattivi
 
-14. Soffia sulla candela
-15. Bussola dell'outfit
+14. ❓ (costruita, spenta) Soffia sulla candela
+15. ❓ (costruita, spenta) Bussola dell'outfit
 
 ### Sito e negozio
 
@@ -128,7 +130,9 @@ Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05�
     ✅ (23/12) Marea della Luna (3D), suona il tuo cielo, gioco dei colori, labirinto, numeri mancanti nel nome, frase di un articolo come immagine.
     ✅ (23/12) Lettera chiusa con la ceralacca (3D, Regali) e «Tre minuti prima di dormire» (Tarocchi), anche nella stanza dei giochi.
     ✅ (23/12) Pannello: duplica un capo, etichette con QR, scheda A4. Corretto: salvare un capo spegneva la «consegna rapida». Da provare: stampa vera e «Duplica» con il tuo account.
-    **Aspetta il tuo sì:** idea 11 (acqua e CO₂ risparmiate, con la fonte) e idea 58 (che cosa cercano e non trovano: serve una tabella nuova su Supabase).
+    ✅ (23/12 sera) Seconda vita in numeri (Chi siamo), ricerche senza risultato (Admin › Statistiche), videochiamata per un capo (email già scritta), «La carta che torna» (diario dell'app), report dell'app nuovo o vecchio.
+    ✅ (23/12 sera) 3D: albero della matrice, bilancia sul capo, astrolabio, bottega dei pigmenti, lampadario, filo d'oro, ventaglio, globo dei tessuti, libro pop-up.
+    **Aspetta il tuo sì:** colonna «occasioni» sui capi (n. 18), serve un cambio al database.
     Prossimo blocco: le altre idee di IDEE.md non ancora segnate con ✅, in ordine.
 14d. ✅ (Adonis, 22/12 17:57): continuare con migliorie e idee, ottimizzare il codice, sistemare grafica e 3D; concentrarsi sul sito e portare tutto anche nell'app.
 14g. ✅ (22/12, 18:45) Indice anche nel PDF dei report, con i numeri di pagina. Da provare: scarica il PDF di un report lungo.

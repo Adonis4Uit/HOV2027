@@ -13,7 +13,7 @@ import { goldMaterial, softDot } from "@/lib/stage3d-kit";
 const BODY = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"] as const, GL = ["☉", "☽", "☿", "♀", "♂", "♃", "♄"], TINT = ["#FFC23D", "#DCE8FF", "#5FE0BE", "#FF6E9C", "#FF4A33", "#A86BFF", "#D0A85C"], LEN = [0.62, 0.5, 0.4, 0.72, 0.46, 0.66, 0.56];
 
 export function PlanetChandelier() {
-  const t = useTranslations("PlanetChandelier"), tb = useTranslations("Astrology.bodies"), ts = useTranslations("SignsIn"), tp = useTranslations("Planets");
+  const t = useTranslations("PlanetChandelier"), tb = useTranslations("Astrology.bodies"), ts = useTranslations("Signs"), tp = useTranslations("Planets");
   const { chart } = useMyChart();
   const [mine, setMine] = useState(true), [lon, setLon] = useState<number[] | null>(null), [pick, setPick] = useState(3), [off, setOff] = useState(false), own = !!chart && mine;
   useEffect(() => { let stop = false; void import("@hov/astro").then((A) => { if (stop) return; const now = new Date(), c = own ? (chart as unknown as Record<string, { longitude: number } | undefined>) : null; setLon(BODY.map((b) => c?.[b.toLowerCase()]?.longitude ?? A.eclipticLongitude(b, now))); }); return () => { stop = true; }; }, [chart, own]);
@@ -56,7 +56,7 @@ export function PlanetChandelier() {
         <p className="mt-3 max-w-md text-[15px] leading-relaxed text-white/75">{t(own ? "mine" : "today")}</p>
         {chart && <div role="group" className="mt-4 flex gap-2">{[true, false].map((k) => <button key={String(k)} type="button" aria-pressed={mine === k} onClick={() => setMine(k)} className={cn("min-h-11 rounded-full border px-5 text-[14px]", mine === k ? "border-[#E8C27A] text-[#E8C27A]" : "border-white/25")}>{t(k ? "bMine" : "bToday")}</button>)}</div>}
         <div role="group" aria-label={t("pick")} className="mt-5 grid max-w-md grid-cols-7 gap-1.5">{BODY.map((x, i) => <button key={x} type="button" aria-pressed={pick === i} aria-label={tb(x)} onClick={() => setPick(i)} className={cn("grid aspect-square min-h-11 place-items-center rounded-full border text-[18px]", pick === i ? "bg-white/15" : "border-white/20")} style={{ color: TINT[i], borderColor: pick === i ? TINT[i] : undefined }}>{GL[i]}{"\uFE0E"}</button>)}</div>
-        {z && <div key={`${pick}${own}`} aria-live="polite" className="mt-6 min-h-32 animate-[hov-fade-in_.4s_both]"><p className="font-display text-2xl leading-tight">{tb(b)} {ts(z.sign as Sign)}</p><p className="mt-1 text-[14px]" style={{ color: TINT[pick] }}>{t("at", { n: Math.floor(lon![pick]! % 30) })}</p><p className="mt-2 max-w-md text-[16px] leading-relaxed text-white/85">{tp(`${b}.tag` as "Sun.tag")}</p></div>}
+        {z && <div key={`${pick}${own}`} aria-live="polite" className="mt-6 min-h-32 animate-[hov-fade-in_.4s_both]"><p className="font-display text-2xl leading-tight">{tb(b)} · {ts(z.sign as Sign)}</p><p className="mt-1 text-[14px]" style={{ color: TINT[pick] }}>{t("at", { n: Math.floor(lon![pick]! % 30) })}</p><p className="mt-2 max-w-md text-[16px] leading-relaxed text-white/85">{tp(`${b}.tag` as "Sun.tag")}</p></div>}
       </div>
     </div>
   );

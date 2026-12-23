@@ -45,22 +45,23 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 - Ogni novità va in apps/web/src/lib/whats-new.ts (Admin › Novità).
 - Quello che non hai potuto provare dal vivo, dillo.
 
-4) A CHE PUNTO SIAMO (23/12 pomeriggio, sessione 39)
-Online: pannello «Oggi», account, cielo e transiti, 3D quasi tutti fatti, report con «AI al lavoro» e passaggi dei token,
-PDF senza pagine vuote, scatola dei ricordi, avviso «è sceso di prezzo», diario unico, stampa, poster della matrice.
-Oggi (23/12): le mie 56 carte dei tarocchi (sito e app, versioni leggere), «La tua settimana», «La stanza dei giochi»
-(/hovapp/play, 14 giochi, ognuno anche sul sito), frase di un articolo come immagine, lettera con la ceralacca; nel
-pannello: duplica un capo, etichette con QR, scheda A4. Tutto in docs/HANDOFF.md, sezione «Session 39».
-Non provato con un accesso vero: «Duplica», stampa su carta, la striscia «AI al lavoro» con un report vero, il primo
-avviso di prezzo sceso, l'avviso della domenica, il suono di «Suona il tuo cielo» sul telefono.
+4) A CHE PUNTO SIAMO (23/12 sera, sessione 39)
+Online: tutto quello fino al 22/12, le mie 56 carte dei tarocchi, «La tua settimana», «La stanza dei giochi» (/hovapp/play,
+23 giochi accesi, quasi tutti anche sul sito), duplica capo, etichette QR, scheda A4. La sera del 23/12: seconda vita in numeri
+(/about), ricerche senza risultato (Admin › Statistiche), videochiamata per email, carta che torna, scelta report dell'app
+nuovo o vecchio, e i 3D albero, bilancia, astrolabio, pigmenti, lampadario, filo d'oro, ventaglio, globo, libro pop-up.
+Tutto in docs/HANDOFF.md, sezione «Session 39». Giradischi, candela e bussola sono costruiti ma SPENTI: non li ho ancora scelti.
+Non provato con un accesso vero: «Duplica», stampa su carta, «AI al lavoro» con un report vero, primo avviso di prezzo,
+avviso della domenica, suono e microfono sul telefono, fluidità dei nuovi 3D sul mio telefono.
 
 5) COSA FARE (in ordine) — sempre sito e HOV APP insieme, ogni novità con interruttore e riga in Novità
 a. Chiedimi com'è andata sul telefono e correggi quello che non va.
-b. Le idee di docs/it/IDEE.md non ancora segnate con ✅ (le ho approvate tutte il 22/12 alle 19:06 e il 23/12 alle
-   13:44): l'elenco dei numeri è in fondo alla sezione 39 di HANDOFF. Prima controlla nel codice cosa c'è già.
-c. Aspettano il mio sì: idea 11 (acqua e CO₂, con la fonte), idea 58 (ricerche senza risultato: tabella nuova).
-In pausa: widget Android, pianeta del giorno in Home (3D 21), manichino e camerino (3D 11 e 28), «~20 novità per
-sezione», energia del giorno via push/email. ADOStudio AI lo segue un altro account: non toccarlo.
+b. L'ELENCO NUMERATO in cima a docs/it/LISTA-LAVORI.md: fai SOLO quelle a cui dico sì. Devo ancora rispondere sulla 2 e
+   sulle 14–57: chiedimele, NON cominciarle da solo (il 22/12 un «fai tutto» era stato preso come sì a tutto: sbagliato).
+c. Aspetta il mio sì: colonna «occasioni» sui capi (n. 18), cambio al database già scritto in
+   supabase/sql/2026-12-23_search_misses.sql (commentato, NON applicato: il controllo automatico l'ha fermato).
+Incerte, per ora no: archivio delle sfilate, video lookbook. In pausa: vedi IDEE.md, «Da approvare, incerte e in pausa».
+ADOStudio AI è in pausa: ci concentriamo su House of Venus.
 
 6) COSE CHE DEVO FARE IO (ricordamele)
 Partita IVA (NIP / REGON) e telefono nelle Impostazioni, poi Stripe e Furgonetka; copiare il vault sul server; rendere
