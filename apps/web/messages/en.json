@@ -10253,10 +10253,10 @@
     "glass": "Stained glass",
     "learn": "Learn a card",
     "puzzle": "Puzzle",
-    "decks": "Decks side by side",
     "shadow": "Shadow card",
     "stars": "Name in the stars",
-    "sigil": "Seal"
+    "sigil": "Seal",
+    "compare": "Decks side by side"
   },
   "Plan30": {
     "kicker": "Style plan",

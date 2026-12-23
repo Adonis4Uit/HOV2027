@@ -10253,10 +10253,10 @@
     "glass": "Witraż",
     "learn": "Karta na dziś",
     "puzzle": "Układanka",
-    "decks": "Talie obok siebie",
     "shadow": "Karta cienia",
     "stars": "Imię w gwiazdach",
-    "sigil": "Pieczęć"
+    "sigil": "Pieczęć",
+    "compare": "Talie obok siebie"
   },
   "Plan30": {
     "kicker": "Plan stylu",

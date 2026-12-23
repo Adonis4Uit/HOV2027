@@ -9,7 +9,7 @@ export default async function AppPlay({ params }: { params: Promise<{ locale: st
   const { locale } = await params;
   setRequestLocale(locale);
   const f = (await getSettings()).features;
-  const on = ([["learn", f.learnCard], ["puzzle", f.cardPuzzle], ["shadow", f.shadowCard], ["stars", f.nameStars], ["sigil", f.sigilMaker], ["decks", f.deckCompare], ["fabrics", f.trueFalse]] as [Game, boolean | undefined][]).filter(([, v]) => v !== false).map(([k]) => k);
+  const on = ([["learn", f.learnCard], ["puzzle", f.cardPuzzle], ["shadow", f.shadowCard], ["stars", f.nameStars], ["sigil", f.sigilMaker], ["compare", f.deckCompare], ["fabrics", f.trueFalse]] as [Game, boolean | undefined][]).filter(([, v]) => v !== false).map(([k]) => k);
   if (f.playRoom === false || !on.length) notFound();
   const t = await getTranslations("PlayRoom");
   return <div className="space-y-6"><AppHead kicker={t("kicker")} title={t("title")} lead={t("lead")} /><PlayRoom games={on} /></div>;

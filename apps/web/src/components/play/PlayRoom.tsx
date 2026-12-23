@@ -12,14 +12,14 @@ import { ShadowCard } from "./ShadowCard";
 import { SigilMaker } from "./SigilMaker";
 import { TrueFalse } from "./TrueFalse";
 
-export type Game = "learn" | "puzzle" | "shadow" | "stars" | "sigil" | "decks" | "fabrics";
-const VIEW: Record<Game, () => React.ReactNode> = { learn: LearnCard, puzzle: CardPuzzle, shadow: ShadowCard, stars: NameStars, sigil: SigilMaker, decks: DeckCompare, fabrics: TrueFalse };
+export type Game = "learn" | "puzzle" | "shadow" | "stars" | "sigil" | "compare" | "fabrics";
+const VIEW: Record<Game, () => React.ReactNode> = { learn: LearnCard, puzzle: CardPuzzle, shadow: ShadowCard, stars: NameStars, sigil: SigilMaker, compare: DeckCompare, fabrics: TrueFalse };
 
 export function PlayRoom({ games }: { games: Game[] }) {
   const t = useTranslations("PlayRoom"), tn = useTranslations("PageNav");
   const { decks } = useOracle();
   // With a single deck there is nothing to compare.
-  const list = games.filter((g) => g !== "decks" || decks.length > 1);
+  const list = games.filter((g) => g !== "compare" || decks.length > 1);
   const [now, setNow] = useState<Game | undefined>(list[0]);
   useEffect(() => { const h = location.hash.slice(1) as Game; if (games.includes(h)) setNow(h); }, [games]);
   if (!now) return null;

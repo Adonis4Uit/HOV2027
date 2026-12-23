@@ -22,7 +22,7 @@ export function NameStars() {
   useEffect(() => {
     const c = cv.current, x = c?.getContext("2d");
     if (!c || !x) return;
-    const s = sky(name), serif = face.current ? getComputedStyle(face.current).fontFamily : "serif", still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const shown = name.trim() || "Venus", s = sky(shown), serif = face.current ? getComputedStyle(face.current).fontFamily : "serif", still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const paint = (p: number) => {
       const g = x.createRadialGradient(W * 0.5, H * 0.35, 60, W * 0.5, H * 0.4, H * 0.8); g.addColorStop(0, "#3A2350"); g.addColorStop(0.55, "#170E24"); g.addColorStop(1, "#07050C"); x.fillStyle = g; x.fillRect(0, 0, W, H);
       let q = 7; const rnd = () => ((q = (q * 16807) % 2147483647) / 2147483647);
@@ -32,8 +32,8 @@ export function NameStars() {
       P.forEach(([a, b], i) => { if (!i) return x.moveTo(a, b); const f = Math.max(0, Math.min(1, at - i + 1)); if (f > 0) { const [u, v] = P[i - 1]!; x.lineTo(u + (a - u) * f, v + (b - v) * f); } }); x.stroke();
       s.forEach((o, i) => { const f = Math.max(0, Math.min(1, at - i + 1.6)); if (!f) return; const [a, b] = P[i]!, r = 11 * o.r * f, h = x.createRadialGradient(a, b, 0, a, b, r * 6); h.addColorStop(0, "rgba(255,240,205,.95)"); h.addColorStop(0.2, "rgba(255,214,140,.45)"); h.addColorStop(1, "rgba(255,200,110,0)"); x.fillStyle = h; x.beginPath(); x.arc(a, b, r * 6, 0, 7); x.fill();
         x.fillStyle = "#FFF9EA"; x.beginPath(); for (let k = 0; k < 8; k++) { const w = (k * Math.PI) / 4, d = k % 2 ? r * 0.42 : r * 1.7; x.lineTo(a + Math.cos(w) * d, b + Math.sin(w) * d); } x.closePath(); x.fill(); x.globalAlpha = f * 0.8; x.fillStyle = "#E9C987"; x.font = `400 30px ${serif}`; x.textAlign = "center"; x.fillText(o.c, a, b + r * 1.7 + 40); x.globalAlpha = 1; });
-      x.textAlign = "center"; x.fillStyle = "#FFF3D8"; let z = 96; do { x.font = `400 ${z}px ${serif}`; z -= 4; } while (x.measureText(name).width > W - 160 && z > 30); x.fillText(name.trim(), W / 2, H - 210);
-      x.fillStyle = "#C9A46A"; x.font = `400 32px ${serif}`; x.fillText(birth.date ? fmt.dateTime(new Date(`${birth.date}T12:00:00Z`), { dateStyle: "long" }) : t("sub"), W / 2, H - 150); x.font = `400 24px ${serif}`; x.fillText("House of Venus", W / 2, H - 70);
+      x.textAlign = "center"; x.fillStyle = "#FFF3D8"; let z = 96; do { x.font = `400 ${z}px ${serif}`; z -= 4; } while (x.measureText(shown).width > W - 160 && z > 30); x.fillText(shown, W / 2, H - 210);
+      x.fillStyle = "#C9A46A"; x.font = `400 32px ${serif}`; x.fillText(birth.date && name ? fmt.dateTime(new Date(`${birth.date}T12:00:00Z`), { dateStyle: "long" }) : t("sub"), W / 2, H - 150); x.font = `400 24px ${serif}`; x.fillText("House of Venus", W / 2, H - 70);
     };
     draw.current = paint;
     if (still || !s.length) { paint(1); return; }

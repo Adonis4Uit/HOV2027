@@ -10253,10 +10253,10 @@
     "glass": "La vetrata",
     "learn": "Impara una carta",
     "puzzle": "Puzzle",
-    "decks": "Mazzi a confronto",
     "shadow": "Carta ombra",
     "stars": "Nome tra le stelle",
-    "sigil": "Sigillo"
+    "sigil": "Sigillo",
+    "compare": "Mazzi a confronto"
   },
   "Plan30": {
     "kicker": "Piano di stile",
