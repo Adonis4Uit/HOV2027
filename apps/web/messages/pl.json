@@ -12097,9 +12097,19 @@
     "p": {
       "fabrics": "Jej tkaniny",
       "signature": "Jej znak rozpoznawczy",
-      "essence": "Istota"
+      "essence": "Istota",
+      "myth": "Mit",
+      "lines": "Jej sylwetki",
+      "colours": "Jej kolory",
+      "stone": "Jej kamień i metal"
     },
     "prev": "Poprzednia strona",
-    "next": "Następna strona"
+    "next": "Następna strona",
+    "coloursText": "Trzy tony, które zawsze do siebie pasują. Zacznij od jednego, dwa pozostałe dodaj w dodatkach.",
+    "cover": "Otwórz książkę",
+    "coverText": "Siedem scen z papieru, które wstają między kartkami.",
+    "swipe": "Przewróć kartkę palcem",
+    "auto": "Opowiedz całą historię",
+    "stop": "Zatrzymaj"
   }
 }

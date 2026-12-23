@@ -12097,9 +12097,19 @@
     "p": {
       "fabrics": "I suoi tessuti",
       "signature": "Il suo capo firma",
-      "essence": "Essenza"
+      "essence": "Essenza",
+      "myth": "Il mito",
+      "lines": "Le sue linee",
+      "colours": "I suoi colori",
+      "stone": "La sua pietra e il suo metallo"
     },
     "prev": "Pagina precedente",
-    "next": "Pagina successiva"
+    "next": "Pagina successiva",
+    "coloursText": "Tre toni che stanno sempre bene insieme. Parti da uno e aggiungi gli altri due negli accessori.",
+    "cover": "Apri il libro",
+    "coverText": "Sette scene di carta che si alzano tra le pagine.",
+    "swipe": "Gira la pagina con il dito",
+    "auto": "Racconta tutta la storia",
+    "stop": "Ferma"
   }
 }

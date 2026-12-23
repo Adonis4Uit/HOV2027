@@ -12097,9 +12097,19 @@
     "p": {
       "fabrics": "Her fabrics",
       "signature": "Her signature piece",
-      "essence": "Essence"
+      "essence": "Essence",
+      "myth": "The myth",
+      "lines": "Her lines",
+      "colours": "Her colours",
+      "stone": "Her stone and metal"
     },
     "prev": "Previous page",
-    "next": "Next page"
+    "next": "Next page",
+    "coloursText": "Three tones that always go together. Start from one and add the other two as accessories.",
+    "cover": "Open the book",
+    "coverText": "Seven paper scenes that stand up between the pages.",
+    "swipe": "Turn the page with your finger",
+    "auto": "Tell the whole story",
+    "stop": "Stop"
   }
 }
