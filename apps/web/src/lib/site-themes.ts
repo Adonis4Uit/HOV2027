@@ -1,3 +1,4 @@
+import { pickFx, type CursorFx, type EnterFx, type NavFx, type PointerFx, type ScrollFx, type SkyFx, type TapFx } from "./page-fx";
 import type { TabSet } from "@/components/icons/TabIcons";
 import { isTexture, TEX_K, texUrl, type TextureId } from "./textures";
 import { normalizeOpening, SITE_OPENING_DEFAULT, type Opening } from "./opening";
@@ -98,24 +99,21 @@ export const SKINS: Skin[] = [
   },
 ];
 
-/** Site effects (Admin › Theme Site › Effects). Default = the look the site had from the start. */
-export const NAV_FX = ["orb", "curtain", "stars", "none"] as const;
-export const CURSOR_FX = ["off", "stars", "hearts"] as const;
-/** The mouse pointer itself (desktop only). */
-export const POINTER_FX = ["default", "planet", "star", "venus", "moon"] as const;
-/** An animated background on the site (default off). */
-export const SKY_FX = ["off", "stars", "today"] as const;
+/** Site effects (Admin › Theme Site › Effects): lists and names in lib/page-fx.ts. */
 export type SiteFx = {
-  nav: (typeof NAV_FX)[number];
-  cursor: (typeof CURSOR_FX)[number];
-  pointer: (typeof POINTER_FX)[number];
-  sky: (typeof SKY_FX)[number];
+  nav: NavFx;
+  enter: EnterFx;
+  scroll: ScrollFx;
+  tap: TapFx;
+  cursor: CursorFx;
+  pointer: PointerFx;
+  sky: SkyFx;
   /** Curtain: velvet colour, the mark in the middle (text) and an optional logo image instead of it. */
   curtainColor: string;
   curtainMark: string;
   curtainLogo: string;
 };
-export const FX_DEFAULT: SiteFx = { nav: "orb", cursor: "off", pointer: "default", sky: "off", curtainColor: "#5a0f22", curtainMark: "♀", curtainLogo: "" };
+export const FX_DEFAULT: SiteFx = { nav: "orb", enter: "rise", scroll: "rise", tap: "off", cursor: "off", pointer: "default", sky: "off", curtainColor: "#5a0f22", curtainMark: "♀", curtainLogo: "" };
 
 export type SiteTheme = { skin: string; light: Partial<Palette>; dark: Partial<Palette>; mode: "light" | "dark"; /** Background picture: "" = the skin's own, "none", or one of TEXTURES; k = strength 0–1, null = its default. */ tex: { id: TextureId | "" | "none"; k: number | null }; fx: SiteFx; /** Opening screen and installed web app (lib/opening.ts). */ opening: Opening };
 export const THEME_DEFAULT: SiteTheme = { skin: "venus", light: {}, dark: {}, mode: "light", tex: { id: "", k: null }, fx: FX_DEFAULT, opening: SITE_OPENING_DEFAULT };
@@ -129,10 +127,13 @@ export function normalizeTheme(v: unknown): SiteTheme {
   const f = (o.fx ?? {}) as Record<string, unknown>;
   const tx = (o.tex ?? {}) as Record<string, unknown>;
   const fx: SiteFx = {
-    nav: NAV_FX.find((x) => x === f.nav) ?? FX_DEFAULT.nav,
-    cursor: CURSOR_FX.find((x) => x === f.cursor) ?? FX_DEFAULT.cursor,
-    pointer: POINTER_FX.find((x) => x === f.pointer) ?? FX_DEFAULT.pointer,
-    sky: SKY_FX.find((x) => x === f.sky) ?? FX_DEFAULT.sky,
+    nav: pickFx("nav", f.nav, FX_DEFAULT.nav),
+    enter: pickFx("enter", f.enter, FX_DEFAULT.enter),
+    scroll: pickFx("scroll", f.scroll, FX_DEFAULT.scroll),
+    tap: pickFx("tap", f.tap, FX_DEFAULT.tap),
+    cursor: pickFx("cursor", f.cursor, FX_DEFAULT.cursor),
+    pointer: pickFx("pointer", f.pointer, FX_DEFAULT.pointer),
+    sky: pickFx("sky", f.sky, FX_DEFAULT.sky),
     curtainColor: typeof f.curtainColor === "string" && /^#[0-9a-f]{6}$/i.test(f.curtainColor) ? f.curtainColor : FX_DEFAULT.curtainColor,
     curtainMark: typeof f.curtainMark === "string" ? f.curtainMark.slice(0, 4) : FX_DEFAULT.curtainMark,
     curtainLogo: typeof f.curtainLogo === "string" && /^(https?:\/\/|\/)/.test(f.curtainLogo) ? f.curtainLogo : "",

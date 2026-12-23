@@ -130,7 +130,7 @@ export function OpenPassport({ href, card, signsIn, emblem, archetype, essence, 
   if (!askOn) return <a href={href} className={className}>{children}</a>;
   return (
     <>
-      <a href={href} className={className} onClick={(e) => { e.preventDefault(); setAsk(true); }}>{children}</a>
+      <a href={href} data-nopage="" className={className} onClick={(e) => { e.preventDefault(); setAsk(true); }}>{children}</a>
       {ask && <PassportChoice title={t("print.openTitle")} name={card.name} onClose={() => setAsk(false)} onPick={(k) => { setAsk(false); if (k === "full") window.location.href = href; else setSimple(true); }} />}
       {simple && <SimpleOpen card={card} signsIn={signsIn} emblem={emblem} archetype={archetype} essence={essence} done={() => setSimple(false)} />}
     </>

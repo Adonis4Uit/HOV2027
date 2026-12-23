@@ -18,6 +18,8 @@ import { AppLogo } from "./AppLogo";
 import { Starfield } from "./Starfield";
 import { SKIN_MAT } from "@/lib/app-skins";
 import { AppSystem } from "./extras/AppSystem";
+import { NavMotion } from "@/components/layout/NavMotion";
+import { TapMark } from "@/components/layout/TouchFx";
 import { ImpersonateBar } from "@/components/admin/ImpersonateBar";
 
 /**
@@ -85,7 +87,7 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
       data-app-mat={brand.mat || SKIN_MAT[current] || look.mat}
       data-app-bg={look.bg}
       data-app-rs={look.radius !== 1 ? "" : undefined}
-      style={{ ...style, fontFamily: "var(--font-inter-tight), system-ui, sans-serif", ["--hov-x" as string]: "20px" }}
+      style={{ ...style, fontFamily: "var(--font-inter-tight), system-ui, sans-serif", ["--hov-x" as string]: "20px", ["--fx-z" as string]: "39" }}
       className={cn("relative isolate min-h-[100svh] bg-[color:var(--app-bg)] text-[color:var(--app-ink)]", fontClass)}
     >
       {look.bg === "plain" && <div aria-hidden className="hov-app-plain" />}
@@ -118,10 +120,12 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
         <SimBanner />
         <ImpersonateBar app />
       </header>
+      <NavMotion fx={brand.fx.nav} enter={brand.fx.enter} />
+      <TapMark kind={brand.fx.tap} />
       <AppSystem />
       <Suspense fallback={null}><PromoRunner /></Suspense>
 
-      <main key={path} className={cn("mx-auto animate-[hov-app-in_.6s_cubic-bezier(.2,.8,.2,1)_backwards] px-5 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))]", path.startsWith("/hovapp/admin") ? "max-w-6xl" : "max-w-3xl")}>
+      <main key={path} data-enter={brand.fx.enter} data-scrollfx={brand.fx.scroll} className={cn("hov-page mx-auto px-5 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))]", path.startsWith("/hovapp/admin") ? "max-w-6xl" : "max-w-3xl")}>
         <AreaGate>{children}</AreaGate>
       </main>
 

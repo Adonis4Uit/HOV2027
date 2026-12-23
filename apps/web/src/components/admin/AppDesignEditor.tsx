@@ -17,6 +17,8 @@ import { isTexture, texUrl } from "@/lib/textures";
 import { DevicePreview } from "./DevicePreview";
 import { ImageUploader } from "./ImageUploader";
 import { OpeningEditor } from "./OpeningEditor";
+import { FxEditor } from "./FxEditor";
+import { APP_FX_DEFAULT, type AppFx } from "@/lib/page-fx";
 import { APP_OPENING_DEFAULT } from "@/lib/opening";
 import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card, inputClass, labelClass } from "./ui";
@@ -264,6 +266,11 @@ export function AppDesignEditor({ initial, defaultSkin, inApp = false, fontClass
         {/* Opening screen and the installed web app */}
         <Card title={t.opening}>
           <OpeningEditor kind="app" value={b.opening ?? APP_OPENING_DEFAULT} onChange={(v) => set({ opening: v })} />
+        </Card>
+
+        {/* Page changes, openings, scrolling and touch */}
+        <Card title={({ it: "Effetti", en: "Effects", pl: "Efekty" } as Record<string, string>)[L] ?? "Effects"}>
+          <FxEditor groups={["nav", "enter", "scroll", "tap"]} value={b.fx ?? APP_FX_DEFAULT} defaults={APP_FX_DEFAULT} onChange={(v) => set({ fx: { ...(b.fx ?? APP_FX_DEFAULT), ...(v as Partial<AppFx>) } })} />
         </Card>
 
         {/* Colours */}

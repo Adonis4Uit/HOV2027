@@ -1,6 +1,18 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "@/i18n/navigation";
+
+const WAITING = "[data-reveal]:not([data-in]), [data-stagger]:not([data-in])";
+const boxOf = (el: Element) => (el.matches('[data-reveal="curtain"], [data-reveal="mask"]') && el.parentElement) || el;
+const numbered = (el: Element) => {
+  if (!el.hasAttribute("data-stagger")) return;
+  Array.from(el.children).forEach((c, i) => { const st = (c as HTMLElement).style; if (!st.getPropertyValue("--i")) st.setProperty("--i", String(i)); });
+};
+/** Marks as present, without movement, everything on the screen or above it. */
+function settle() {
+  const vh = innerHeight, now = Array.from(document.querySelectorAll(WAITING)).filter((el) => boxOf(el).getBoundingClientRect().top < vh * 0.98);
+  for (const el of now) { numbered(el); el.setAttribute("data-in", "now"); }
+}
 
 /**
  * One client island for the site's motion: scroll reveals ([data-reveal], [data-stagger]),
@@ -8,15 +20,23 @@ import { usePathname } from "@/i18n/navigation";
  * custom cursor (links grow it; [data-cursor="view"] shows a label). Reduced motion and
  * touch screens get the plain site.
  */
-export function MotionRoot({ viewLabel, cursor: withCursor = true }: { viewLabel: string; cursor?: boolean }) {
+export function MotionRoot({ viewLabel, cursor: withCursor = true }: { viewLabel: string; /** The dot with the ring (off when another pointer is chosen). */ cursor?: boolean }) {
   const pathname = usePathname();
   const cursor = useRef<HTMLDivElement>(null);
   const [fine, setFine] = useState(false);
 
+  // What is already on screen stays as it is: marked before the first paint of the page, so nothing that was seen (or is
+  // about to be) turns invisible and comes back. Only what is met later, while scrolling, enters with its movement.
+  const seen = useRef(0);
+  useLayoutEffect(() => {
+    const html = document.documentElement;
+    seen.current = performance.now();
+    settle();
+    html.classList.add("js");
+  }, [pathname]);
+
   // Reveals and parallax, re-scanned on every navigation.
   useEffect(() => {
-    const html = document.documentElement;
-    html.classList.add("js");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // Curtain and mask reveals hide their element with clip-path, and Chrome measures an
@@ -27,7 +47,7 @@ export function MotionRoot({ viewLabel, cursor: withCursor = true }: { viewLabel
       (entries) => {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
-          for (const el of waiting.get(e.target) ?? []) el.classList.add("is-in");
+          for (const el of waiting.get(e.target) ?? []) el.setAttribute("data-in", "1");
           waiting.delete(e.target);
           io.unobserve(e.target);
         }
@@ -35,15 +55,10 @@ export function MotionRoot({ viewLabel, cursor: withCursor = true }: { viewLabel
       { rootMargin: "0px 0px -6% 0px", threshold: 0 },
     );
     const scan = () => {
-      document.querySelectorAll("[data-reveal]:not(.is-in), [data-stagger]:not(.is-in)").forEach((el) => {
-        if (el.hasAttribute("data-stagger"))
-          Array.from(el.children).forEach((c, i) => {
-            const st = (c as HTMLElement).style;
-            if (!st.getPropertyValue("--i")) st.setProperty("--i", String(i));
-          });
-        if (reduced) return el.classList.add("is-in");
-        const clipped = el.matches('[data-reveal="curtain"], [data-reveal="mask"]');
-        const target = (clipped && el.parentElement) || el;
+      document.querySelectorAll(WAITING).forEach((el) => {
+        numbered(el);
+        if (reduced) return el.setAttribute("data-in", "now");
+        const target = boxOf(el);
         const list = waiting.get(target) ?? [];
         if (!list.includes(el)) list.push(el);
         if (!waiting.has(target)) {
@@ -52,15 +67,14 @@ export function MotionRoot({ viewLabel, cursor: withCursor = true }: { viewLabel
         }
       });
     };
-    // Wait for React to hydrate before touching the markup (classes added earlier cause hydration warnings);
-    // streamed content is scanned a beat after it lands.
+    scan();
     let pending = 0;
-    const later = () => {
+    const mo = new MutationObserver(() => {
+      // Parts that land with the page (or right after) are simply there; the later ones enter as they are met.
+      if (performance.now() - seen.current < 1500) settle();
       clearTimeout(pending);
-      pending = window.setTimeout(scan, 220);
-    };
-    later();
-    const mo = new MutationObserver(later);
+      pending = window.setTimeout(scan, 120);
+    });
     mo.observe(document.body, { childList: true, subtree: true });
 
     let raf = 0;
@@ -89,6 +103,7 @@ export function MotionRoot({ viewLabel, cursor: withCursor = true }: { viewLabel
       };
     }
     return () => {
+      clearTimeout(pending);
       io.disconnect();
       mo.disconnect();
     };

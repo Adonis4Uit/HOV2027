@@ -1,84 +1,29 @@
 "use client";
-import { useEffect, useRef } from "react";
-import type { SiteFx } from "@/lib/site-themes";
+import { useEffect } from "react";
+import type { PointerFx } from "@/lib/page-fx";
 
 /* ———————————————————— the mouse pointer (Admin › Theme Site › Effects) ———————————————————— */
 const GOLD = "#C9A46A", DARK = "#141113";
-const SVG: Record<Exclude<SiteFx["pointer"], "default">, (hover: boolean) => string> = {
+const RAY = Array.from({ length: 8 }, (_, i) => { const a = (i * Math.PI) / 4, q = (r: number) => `${(16 + Math.cos(a) * r).toFixed(1)} ${(16 + Math.sin(a) * r).toFixed(1)}`; return `M${q(9.5)}L${q(14)}`; }).join("");
+const SVG: Record<Exclude<PointerFx, "default" | "arrow">, (hover: boolean) => string> = {
   planet: (h) => `<circle cx="16" cy="16" r="${h ? 7.5 : 6}" fill="${GOLD}" stroke="${DARK}" stroke-width="1.2"/><ellipse cx="16" cy="16" rx="${h ? 14 : 12}" ry="${h ? 4.5 : 3.6}" fill="none" stroke="${DARK}" stroke-width="2.6" transform="rotate(-20 16 16)"/><ellipse cx="16" cy="16" rx="${h ? 14 : 12}" ry="${h ? 4.5 : 3.6}" fill="none" stroke="${GOLD}" stroke-width="1.3" transform="rotate(-20 16 16)"/>`,
   star: (h) => `<path d="M16 ${h ? 1 : 3}L19 13L${h ? 31 : 29} 16L19 19L16 ${h ? 31 : 29}L13 19L${h ? 1 : 3} 16L13 13Z" fill="${GOLD}" stroke="${DARK}" stroke-width="1.2" stroke-linejoin="round"/>`,
   venus: (h) => `<g fill="none" stroke-linecap="round"><g stroke="${DARK}" stroke-width="5"><circle cx="16" cy="12" r="${h ? 7.5 : 6.5}"/><path d="M16 19v10M11.5 25h9"/></g><g stroke="${GOLD}" stroke-width="2.4"><circle cx="16" cy="12" r="${h ? 7.5 : 6.5}"/><path d="M16 19v10M11.5 25h9"/></g></g>`,
   moon: (h) => `<path d="M${h ? 21 : 20} 4a12 12 0 1 0 0 24a9.5 9.5 0 0 1 0-24z" fill="${GOLD}" stroke="${DARK}" stroke-width="1.2"/>`,
+  sun: (h) => `<g stroke-linecap="round"><path d="${RAY}" stroke="${DARK}" stroke-width="3.6"/><path d="${RAY}" stroke="${GOLD}" stroke-width="1.8"/></g><circle cx="16" cy="16" r="${h ? 7.4 : 6.2}" fill="${GOLD}" stroke="${DARK}" stroke-width="1.2"/>`,
+  heart: (h) => `<path transform="translate(16 16) scale(${h ? 1.15 : 1}) translate(-16 -16)" d="M16 27C6 19.5 4.5 14 6.5 10.3C8.7 6.4 14 7 16 11C18 7 23.3 6.4 25.5 10.3C27.5 14 26 19.5 16 27Z" fill="#D9587F" stroke="${DARK}" stroke-width="1.3"/>`,
+  needle: (h) => `<path d="M8 8C14 ${h ? 26 : 22} 20 14 29 25" fill="none" stroke="${GOLD}" stroke-width="1.7"/><path d="M2 2L20.5 18.2A1.9 1.9 0 0 1 18.2 20.5Z" fill="#F4F1EA" stroke="${DARK}" stroke-width="1.1" stroke-linejoin="round"/>`,
+  comet: (h) => `<path d="M12 12L30 27M11 15L23 30M15 11L31 21" stroke="${GOLD}" stroke-width="1.6" stroke-linecap="round" opacity=".85"/><path d="M9 ${h ? 0 : 1}L11.4 6.6L18 9L11.4 11.4L9 18L6.6 11.4L0 9L6.6 6.6Z" fill="#FFE9BD" stroke="${DARK}" stroke-width="1.1" stroke-linejoin="round"/>`,
 };
-const url = (k: keyof typeof SVG, h: boolean) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">${SVG[k](h)}</svg>`)}") 16 16`;
+const HOT: Partial<Record<PointerFx, string>> = { needle: "2 2", comet: "9 9" };
+export const pointerSvg = (k: keyof typeof SVG, h = false) => `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">${SVG[k](h)}</svg>`;
+const url = (k: keyof typeof SVG, h: boolean) => `url("data:image/svg+xml,${encodeURIComponent(pointerSvg(k, h)).replace(/'/g, "%27")}") ${HOT[k] ?? "16 16"}`;
 
-/** A custom mouse pointer for the site (planet, star, Venus, Moon). Desktop with a mouse only. */
-export function SitePointer({ kind }: { kind: SiteFx["pointer"] }) {
-  if (kind === "default") return null;
-  const css = `@media (pointer:fine){html,html body{cursor:${url(kind, false)},auto}html a,html button,html [role=button],html label,html summary,html select{cursor:${url(kind, true)},pointer}html input,html textarea{cursor:text}}`;
-  return <style>{css}</style>;
-}
-
-/* ———————————————————— animated sky behind the site ———————————————————— */
-const GLYPH: Record<string, string> = { Sun: "☉", Moon: "☽", Mercury: "☿", Venus: "♀", Mars: "♂", Jupiter: "♃", Saturn: "♄" };
-
-/** Stars (and, with «today», the planets where they really are) drifting slowly behind the pages. */
-export function SkyBackdrop({ kind, planets }: { kind: SiteFx["sky"]; planets?: { body: string; lon: number }[] }) {
-  const cv = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    if (kind === "off") return;
-    const c = cv.current;
-    if (!c) return;
-    const g = c.getContext("2d");
-    if (!g) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let W = 0, H = 0, raf = 0;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const stars = Array.from({ length: 120 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.2 + 0.3, p: Math.random() * 6.28, s: 0.4 + Math.random() }));
-    const size = () => { W = window.innerWidth; H = window.innerHeight; c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    size();
-    window.addEventListener("resize", size);
-    const draw = (ms: number) => {
-      const t = ms / 1000;
-      const dark = document.documentElement.dataset.theme === "dark";
-      const ink = dark ? "237,230,218" : "60,40,52";
-      g.clearRect(0, 0, W, H);
-      for (const s of stars) {
-        g.globalAlpha = (dark ? 0.55 : 0.22) * (0.45 + 0.55 * Math.abs(Math.sin(t * 0.6 * s.s + s.p)));
-        g.fillStyle = `rgb(${ink})`;
-        g.beginPath();
-        g.arc(((s.x + t * 0.002 * s.s) % 1) * W, s.y * H, s.r, 0, 6.29);
-        g.fill();
-      }
-      if (kind === "today" && planets?.length) {
-        // The ecliptic as a gentle wave across the screen; each planet at its real longitude.
-        g.globalAlpha = dark ? 0.16 : 0.1;
-        g.strokeStyle = GOLD;
-        g.lineWidth = 1;
-        g.beginPath();
-        for (let x = 0; x <= W; x += 12) { const y = H * 0.5 + Math.sin((x / W) * Math.PI * 2 + t * 0.03) * H * 0.18; x ? g.lineTo(x, y) : g.moveTo(x, y); }
-        g.stroke();
-        g.font = "22px serif";
-        g.textAlign = "center";
-        g.textBaseline = "middle";
-        for (const p of planets) {
-          const x = ((p.lon / 360 + t * 0.0015) % 1) * W;
-          const y = H * 0.5 + Math.sin((x / W) * Math.PI * 2 + t * 0.03) * H * 0.18;
-          g.globalAlpha = dark ? 0.55 : 0.32;
-          g.fillStyle = p.body === "Venus" ? "#E8B7C8" : GOLD;
-          g.fillText(GLYPH[p.body] ?? "•", x, y);
-        }
-      }
-      g.globalAlpha = 1;
-      if (!still) raf = requestAnimationFrame(draw);
-    };
-    raf = requestAnimationFrame(draw);
-    const vis = () => { if (document.hidden) cancelAnimationFrame(raf); else if (!still) raf = requestAnimationFrame(draw); };
-    document.addEventListener("visibilitychange", vis);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", size); document.removeEventListener("visibilitychange", vis); };
-  }, [kind, planets]);
-  if (kind === "off") return null;
-  return <canvas ref={cv} aria-hidden className="pointer-events-none fixed inset-0 -z-10 h-full w-full" />;
+/** A custom mouse pointer for the site. Desktop with a mouse only; the site's own dot with a ring (MotionRoot) is off then. */
+export function SitePointer({ kind }: { kind: PointerFx }) {
+  if (kind === "default" || kind === "arrow") return null;
+  const css = `@media (pointer:fine){html body,html body *{cursor:${url(kind, false)},auto}html body :is(a,button,label,summary,select,[role=button]),html body :is(a,button,label,summary,select,[role=button]) *{cursor:${url(kind, true)},pointer}html body :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),textarea){cursor:text}}`;
+  return <style dangerouslySetInnerHTML={{ __html: css }} />;
 }
 
 /* ———————————————————— night mode after sunset ———————————————————— */
@@ -110,13 +55,20 @@ export function sunTimes(day: Date, lat: number, lon: number): { rise: number; s
   return { rise: toMs(jt - w / 360), set: toMs(jt + w / 360) };
 }
 
+/**
+ * The same choice made while the page is being read, before anything is painted: without it the page came up light and
+ * turned dark a moment later. Short formula for the Sun, enough to know if it is up.
+ */
+const NIGHT_JS = `(function(){try{if(localStorage.getItem("theme"))return;var Z=${JSON.stringify(TZ)},d=new Date(),p=Z[Intl.DateTimeFormat().resolvedOptions().timeZone]||[50,-d.getTimezoneOffset()/4],r=Math.PI/180,n=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,dec=-23.44*Math.cos(r*360/365*(n+10)),B=r*360/365*(n-81),eq=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),h=(d.getUTCHours()*60+d.getUTCMinutes()+4*p[1]+eq)/4-180,e=Math.asin(Math.sin(p[0]*r)*Math.sin(dec*r)+Math.cos(p[0]*r)*Math.cos(dec*r)*Math.cos(h*r))/r;if(e<-0.83){var R=document.documentElement;R.dataset.nightWas=R.dataset.theme||"light";R.dataset.night="1";R.dataset.theme="dark";R.style.colorScheme="dark"}}catch(x){}})()`;
+export function NightFirst() { return <script dangerouslySetInnerHTML={{ __html: NIGHT_JS }} />; }
+
 /** After sunset in the visitor's city the site turns dark by itself, unless they chose a theme (Admin › HOV APP › Features). */
 export function NightMode() {
   useEffect(() => {
     const root = document.documentElement;
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const [lat, lon] = TZ[tz] ?? [50, -new Date().getTimezoneOffset() / 4];
-    let before: string | null = null;
+    let before: string | null = root.dataset.nightWas ?? null;
     const check = () => {
       let chosen: string | null = null;
       try { chosen = localStorage.getItem("theme"); } catch { /* storage blocked */ }
@@ -124,8 +76,8 @@ export function NightMode() {
       const now = new Date();
       const s = sunTimes(now, lat, lon);
       const night = s ? now.getTime() > s.set || now.getTime() < s.rise : now.getMonth() > 8 || now.getMonth() < 3;
-      if (night && !root.dataset.night) {
-        before = root.dataset.theme ?? "light";
+      if (night && (!root.dataset.night || root.dataset.theme !== "dark")) {
+        if (!root.dataset.night) before = root.dataset.theme ?? "light";
         root.dataset.night = "1";
         root.dataset.theme = "dark";
         root.style.colorScheme = "dark";
@@ -135,9 +87,10 @@ export function NightMode() {
         root.style.colorScheme = before ?? "light";
       }
     };
-    const t0 = window.setTimeout(check, 120);
+    // After the theme provider has written its own choice, still before the paint.
+    queueMicrotask(check);
     const id = window.setInterval(check, 5 * 60_000);
-    return () => { window.clearTimeout(t0); window.clearInterval(id); };
+    return () => window.clearInterval(id);
   }, []);
   return null;
 }

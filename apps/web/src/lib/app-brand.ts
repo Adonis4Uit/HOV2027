@@ -5,6 +5,7 @@
  * Every field can go back to the design's own value ("" or null) and the whole thing back to the default.
  * Client-safe: no server imports.
  */
+import { APP_FX_DEFAULT, normalizeAppFx, type AppFx } from "./page-fx";
 import { APP_OPENING_DEFAULT, normalizeOpening, type Opening } from "./opening";
 import { FULL_SETS, TAB_SETS, type TabSet } from "@/components/icons/TabIcons";
 import { TEXTURES } from "./textures";
@@ -125,6 +126,8 @@ export type AppBrand = {
   stars: number;
   /** Opening screen of the app and name/icon of the installed web app (lib/opening.ts). */
   opening: Opening;
+  /** Page change, page opening, scrolling and touch in the app (lib/page-fx.ts). */
+  fx: AppFx;
   /** The call to the site inside the app: a small banner in Me, a band at the end of Today, the link in Me. */
   site: AppSiteLink;
 };
@@ -138,7 +141,7 @@ export const APP_BRAND_DEFAULT: AppBrand = {
   design: "venere", display: "", body: "", dock: "", bg: "", header: "", icons: "", radius: null, labels: null, mat: "",
   name: { ...EMPTY }, sub: { ...EMPTY }, title: { ...EMPTY }, icon: "",
   colors: { accent: "", glow: "", ink: "", bg: "", panel: "" },
-  tabs: APP_TABS_DEFAULT, home: APP_HOME_DEFAULT, premium: true, stars: 1, opening: APP_OPENING_DEFAULT, site: APP_SITE_DEFAULT,
+  tabs: APP_TABS_DEFAULT, home: APP_HOME_DEFAULT, premium: true, stars: 1, opening: APP_OPENING_DEFAULT, fx: APP_FX_DEFAULT, site: APP_SITE_DEFAULT,
 };
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
@@ -189,6 +192,7 @@ export function normalizeAppBrand(v: unknown): AppBrand {
     colors: { accent: col("accent"), glow: col("glow"), ink: col("ink"), bg: col("bg"), panel: col("panel") },
     tabs, home, premium: o.premium !== false, stars: Number.isFinite(stars) ? Math.max(0, Math.min(2, stars)) : 1,
     opening: normalizeOpening(o.opening, APP_OPENING_DEFAULT),
+    fx: normalizeAppFx(o.fx),
     site: (() => {
       const x = (o.site ?? {}) as Record<string, unknown>;
       const long = (v: unknown): L3 => { const y = (v ?? {}) as Record<string, unknown>; const z = (q: unknown) => (typeof q === "string" ? q.slice(0, 200) : ""); return { pl: z(y.pl), en: z(y.en), it: z(y.it) }; };

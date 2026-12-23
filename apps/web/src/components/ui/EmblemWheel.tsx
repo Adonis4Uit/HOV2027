@@ -42,6 +42,7 @@ export function EmblemWheel({ names, archetypes, center, hint, hintTouch, openLa
                 <Link
                   href={`/venus/${s}`}
                   aria-label={names[s]}
+                  data-nopage=""
                   onMouseEnter={() => !touch && setActive(s)}
                   onFocus={() => setActive(s)}
                   onBlur={() => !touch && setActive(null)}

@@ -10,8 +10,9 @@ import { MaintenanceGate } from "@/components/layout/MaintenanceGate";
 import { NavMotion } from "@/components/layout/NavMotion";
 import { skyNow } from "@/lib/sky";
 import { SIGNS } from "@hov/astro/zodiac";
-import { NightMode, SitePointer, SkyBackdrop } from "@/components/layout/SiteFxExtra";
-import { CardCursor } from "@/components/layout/CardCursor";
+import { NightFirst, NightMode, SitePointer } from "@/components/layout/SiteFxExtra";
+import { SiteSky } from "@/components/layout/SiteSky";
+import { CardSparkles, TapMark } from "@/components/layout/TouchFx";
 import { SiteTour } from "@/components/layout/SiteTour";
 import { ScrollHints } from "@/components/layout/ScrollHints";
 import { FloatDock } from "@/components/layout/FloatDock";
@@ -64,6 +65,7 @@ export default async function SiteLayout({ children, params }: { children: React
   const { locale } = await params;
   setRequestLocale(locale);
   const [t, settings, oracle, tm, emblems, td, seo] = await Promise.all([getTranslations("Nav"), getSettings(), getOracle(), getTranslations("Maintenance"), getEmblemOverrides(), getTranslations("Dock"), getSeo()]);
+  const fx = settings.siteTheme.fx;
   const planets = (await getSiteImages()).planets;
   const uiMedia = await getUiMedia();
   const note = settings.announcement.enabled ? settings.announcement[locale as "en" | "pl" | "it"] : "";
@@ -73,6 +75,7 @@ export default async function SiteLayout({ children, params }: { children: React
   const dock = { ...settings.floatDock, items: settings.hovApp.dock && !dockItems.some((x) => x.href === "/hovapp") ? [...dockItems, { href: "/hovapp", icon: "venus" as const, label: { pl: "HOV APP", en: "HOV APP", it: "HOV APP" } }] : dockItems };
   return (
     <>
+    {settings.features.nightMode && <NightFirst />}
     <style id="hov-page-look" dangerouslySetInnerHTML={{ __html: pageLookCss(settings.pageLook) }} />
     {/* The opening screen comes first in the page, so it covers everything from the first frame. */}
     <Opening cfg={settings.siteTheme.opening} kind="site" locale={locale} />
@@ -101,21 +104,22 @@ export default async function SiteLayout({ children, params }: { children: React
       <Tracker locale={locale} />
       <CookieBanner cfg={settings.legal} locale={locale} />
       <SmoothScroll />
-      <NavMotion fx={settings.siteTheme.fx.nav} curtain={{ color: settings.siteTheme.fx.curtainColor, mark: settings.siteTheme.fx.curtainMark, logo: settings.siteTheme.fx.curtainLogo }} />
-      <SitePointer kind={settings.siteTheme.fx.pointer} />
-      <SkyBackdrop kind={settings.siteTheme.fx.sky} planets={settings.siteTheme.fx.sky === "today" ? skyNow().planets.map((p) => ({ body: p.body, lon: SIGNS.indexOf(p.sign) * 30 + p.degree })) : undefined} />
+      <NavMotion fx={fx.nav} enter={fx.enter} look={{ color: fx.curtainColor, mark: fx.curtainMark, logo: fx.curtainLogo }} />
+      <SitePointer kind={fx.pointer} />
+      <SiteSky kind={fx.sky} moon={fx.sky === "moon" ? skyNow().moon.angle : undefined} planets={fx.sky === "today" ? skyNow().planets.map((p) => ({ body: p.body, lon: SIGNS.indexOf(p.sign) * 30 + p.degree })) : undefined} />
       {settings.features.nightMode && <NightMode />}
-      <CardCursor kind={settings.siteTheme.fx.cursor} />
+      <CardSparkles kind={fx.cursor} />
+      <TapMark kind={fx.tap} />
       <ScrollHints />
       {settings.features.siteTour !== false && <SiteTour />}
-      <MotionRoot viewLabel={t("view")} />
+      <MotionRoot viewLabel={t("view")} cursor={fx.pointer === "default"} />
       {note && (
         <div className="bg-ink px-6 py-2.5 text-center text-[11px] tracking-[0.22em] text-bg uppercase">{note}</div>
       )}
       <ImpersonateBar />
       <SiteHeader shopEnabled={settings.shopEnabled} items={settings.nav} extra={settings.navExtra} locale={locale} sections={settings.sections} look={settings.headerStyle} />
       <TestNotices cfg={settings.legal} locale={locale} closeLabel={td("close")} />
-      <main data-shop={settings.shopEnabled ? "on" : "off"}>{children}</main>
+      <main data-shop={settings.shopEnabled ? "on" : "off"} data-enter={fx.enter} data-scrollfx={fx.scroll}>{children}</main>
       <SiteFooter shopEnabled={settings.shopEnabled} contact={settings.contact} paymentMethods={settings.paymentMethods} columns={settings.footer} locale={locale} sections={settings.sections} legal={settings.legal} />
       <BagDrawer />
       <BagHolds />

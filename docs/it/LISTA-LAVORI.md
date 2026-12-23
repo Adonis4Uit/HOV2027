@@ -18,6 +18,8 @@
 - [ ] (19:08) Tema del sito › Effetti: tutti provati uno per uno e insieme (cambio pagina, scintille, puntatore, cielo), senza blocchi
 - [ ] (19:10) Effetti: più scelte per ogni voce, effetti nuovi, «Torna all'originale» anche per ogni singola voce
 - [ ] (19:13) Pagina Venere più ricca: le cose sulla Venere già create, banner piccoli in mezzo alla pagina verso le altre sezioni
+- [ ] (19:15) Astrologia, «Il cielo di oggi»: più in risalto, i due pulsanti fianco a fianco con un piccolo 3D animato e la scritta 3D, divisore House of Venus sotto
+- [ ] (19:17) Planetario, super aggiornamento: realistico, zoom con + e − e due dita, stelle e pianeti da toccare con la loro scheda, invito animato a girare a 360°, più opzioni
 - [ ] Da provare sul telefono vero (fluidità, dito nell'acqua, zoom)
 
 ## ELENCO NUMERATO (23/12 ore 17:50, controllato nel codice, mandato ad Adonis)
