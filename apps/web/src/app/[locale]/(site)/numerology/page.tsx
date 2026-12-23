@@ -1,3 +1,5 @@
+import { NameStars } from "@/components/play/NameStars";
+import { SigilMaker } from "@/components/play/SigilMaker";
 import { sectionOn } from "@/lib/settings";
 import { SignChapterNav } from "@/components/guide/SignChapterNav";
 import { OracleNav } from "@/components/oracle/OracleNav";
@@ -47,7 +49,7 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
   const today = dayNumber();
   const tn = await getTranslations("PageNav");
   const f = (await getSettings()).features;
-  const chapters = ([["numbers", true], ["angel", await sectionOn("angelHours")], ["name", f.nameNumber !== false], ["around", f.aroundNumbers !== false], ["peaks", f.lifePeaks !== false], ["steps", f.nineSteps !== false], ["dates", f.goodDates !== false], ["couple", true], ["square", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
+  const chapters = ([["numbers", true], ["angel", await sectionOn("angelHours")], ["name", f.nameNumber !== false], ["around", f.aroundNumbers !== false], ["peaks", f.lifePeaks !== false], ["steps", f.nineSteps !== false], ["dates", f.goodDates !== false], ["couple", true], ["square", true], ["stars", f.nameStars !== false], ["sigil", f.sigilMaker !== false]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   const todayMeaning = meaning(today);
   return (
     <>
@@ -106,6 +108,9 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
       <section className="mx-auto max-w-[1440px] hov-x pt-24 md:pt-32">
         <LetterGrid labels={{ kicker: tx("gridKicker"), title: tx("gridTitle"), lead: tx("gridLead"), ph: tx("gridPh"), total: tx("gridTotal"), vowels: tx("gridVowels"), consonants: tx("gridConsonants") }} />
       </section>
+
+      {f.nameStars !== false && <section id="stars" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-24 md:pt-32"><NameStars /></section>}
+      {f.sigilMaker !== false && <section id="sigil" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-24 md:pt-32"><SigilMaker /></section>}
 
       {/* Master numbers and the nine */}
       <section className="mx-auto max-w-[1440px] hov-x pt-24 md:pt-32 md:pb-10">

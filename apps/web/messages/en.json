@@ -6600,6 +6600,10 @@
         "week": {
           "t": "Your week",
           "s": "Cards, moods and the Moon"
+        },
+        "play": {
+          "t": "The playroom",
+          "s": "Cards, stars, fabrics"
         }
       }
     },
@@ -10246,7 +10250,13 @@
     "steps": "The nine steps",
     "dome": "The hall",
     "poster": "Poster",
-    "glass": "Stained glass"
+    "glass": "Stained glass",
+    "learn": "Learn a card",
+    "puzzle": "Puzzle",
+    "decks": "Decks side by side",
+    "shadow": "Shadow card",
+    "stars": "Name in the stars",
+    "sigil": "Seal"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -11411,5 +11421,144 @@
     "diary": "Open the diary",
     "remind": "Remind me on Sunday",
     "remindD": "A notification in the morning, once a week."
+  },
+  "LearnCard": {
+    "title": "One card a day",
+    "count": "You know {n} of 78 cards",
+    "streak": "{n} days in a row",
+    "today": "The card for today",
+    "done": "Done for today. Another one tomorrow.",
+    "know": "I've learned it",
+    "review": "Test yourself",
+    "soon": "The test opens after three cards. Still to go: {n}.",
+    "which": "What does this card say?",
+    "right": "Right!",
+    "wrong": "Not yet.",
+    "again": "Another one",
+    "back": "Back to the card",
+    "all": "You know the whole deck: 78 cards."
+  },
+  "CardPuzzle": {
+    "title": "A card in pieces",
+    "lead": "Tap two pieces and they swap places. When the card is whole, it has something to tell you today.",
+    "piece": "Piece {n}",
+    "moves": "Moves: {n}",
+    "placed": "in place: {n} of 12",
+    "won": "Done. Moves: {n}",
+    "again": "Another card",
+    "other": "Change the card"
+  },
+  "ShadowCard": {
+    "title": "Your shadow card",
+    "lead": "The digits of your birth date give your card. In its family of numbers there is a second one, less comfortable: it shows what puts you to the test.",
+    "date": "Date of birth",
+    "tests": "What tests you",
+    "friend": "How to make friends with it",
+    "mine": "Your card",
+    "name": "The shadow card",
+    "empty": "Type your birth date to see both cards."
+  },
+  "DeckCompare": {
+    "title": "Same card, other decks",
+    "lead": "Pick a card and see it in every deck of the house. Tap the deck you like: from now on it reads for you.",
+    "card": "Card",
+    "prev": "Previous card",
+    "next": "Next card",
+    "yours": "Your deck",
+    "choose": "Choose"
+  },
+  "NameStars": {
+    "title": "Your name in the stars",
+    "lead": "Every letter is a star, the vowels shine brighter. The same name always gives the same constellation.",
+    "name": "Name",
+    "save": "Save the picture",
+    "alt": "The constellation of the name {name}",
+    "sub": "the constellation of a name"
+  },
+  "SigilMaker": {
+    "title": "The seal of a wish",
+    "lead": "Write in a few words what you want. The letters, without repeats, join on the wheel into one sign that is only yours.",
+    "wish": "Your wish",
+    "ph": "I dress for myself",
+    "letters": "Letters of the seal:",
+    "save": "Save the seal",
+    "private": "The wish stays on this device, it is not sent anywhere."
+  },
+  "TrueFalse": {
+    "title": "True or false: fabrics",
+    "lead": "Ten sentences about silk, wool and wardrobes, one minute. At the end, the ones you missed are explained.",
+    "start": "Start",
+    "true": "True",
+    "false": "False",
+    "score": "{n} out of {of}",
+    "best": "Your clothes are in good hands.",
+    "well": "Good. A few more details and your wardrobe will thank you.",
+    "try": "Read the explanations and try again.",
+    "again": "Play again",
+    "q": [
+      {
+        "q": "Silk always has to go to the dry cleaner.",
+        "a": "Many silks can be washed by hand in cold water with a gentle soap. Check the label first."
+      },
+      {
+        "q": "Wool often needs airing, not washing.",
+        "a": "A night in fresh air takes away most smells, and washing less spares the fibre."
+      },
+      {
+        "q": "Viscose is made from oil, like polyester.",
+        "a": "Viscose is made from wood cellulose. It is weaker when wet, so wash it gently."
+      },
+      {
+        "q": "Linen gets softer with every wash.",
+        "a": "The fibres of linen relax with time and washing. Old linen is often the nicest."
+      },
+      {
+        "q": "Moths prefer wool that was worn and not washed.",
+        "a": "The larvae eat the fibre, and sweat or food stains attract them even more. Put things away clean."
+      },
+      {
+        "q": "A piece of cedar in the wardrobe kills all moths.",
+        "a": "At best cedar keeps them away, and the scent fades after some months. Clean clothes and closed covers do more."
+      },
+      {
+        "q": "Jumpers are better folded than hung.",
+        "a": "On a hanger knitwear stretches under its own weight and the shoulders get marked."
+      },
+      {
+        "q": "Velvet is a fibre, like cotton.",
+        "a": "Velvet is a way of weaving, with a short pile on top. It can be silk, cotton or polyester."
+      },
+      {
+        "q": "Silk and wool are made of protein, like our hair.",
+        "a": "That is why chlorine bleach ruins them and ordinary enzyme detergents don't suit them."
+      },
+      {
+        "q": "Vinegar added to chlorine bleach whitens better.",
+        "a": "Never mix them: they release chlorine, a poisonous gas."
+      },
+      {
+        "q": "The slanted lines on denim come from the weave.",
+        "a": "Denim is a twill: the thread moves one step in every row and draws a slanted line."
+      },
+      {
+        "q": "A leather coat is best kept in a closed plastic bag.",
+        "a": "Leather needs to breathe. Plastic traps damp and mould can grow. A cotton cover is better."
+      },
+      {
+        "q": "Cashmere comes from goats.",
+        "a": "It is the soft undercoat of cashmere goats, combed or shorn in spring."
+      },
+      {
+        "q": "Coloured silk is best dried in the sun.",
+        "a": "The sun fades silk and weakens the fibre. Dry it in the shade, flat or on a wide hanger."
+      }
+    ]
+  },
+  "PlayRoom": {
+    "kicker": "Oracle",
+    "title": "The playroom",
+    "lead": "Cards, stars, signs and fabrics: a few minutes for pleasure.",
+    "tabs": "Choose a game",
+    "fabrics": "Fabrics"
   }
 }

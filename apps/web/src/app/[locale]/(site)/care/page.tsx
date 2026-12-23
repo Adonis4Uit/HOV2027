@@ -4,6 +4,7 @@ import { FABRICS } from "@/lib/fabrics";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { TrueFalse } from "@/components/play/TrueFalse";
 import { Loom } from "@/components/care/Loom";
 import { CareToggle } from "@/components/extras/CareToggle";
 import { ExtrasHead } from "@/components/extras/ExtrasHead";
@@ -50,6 +51,7 @@ export default async function CarePage({ params }: { params: Promise<{ locale: s
           </div>
         )}
         {features.loom !== false && <div id="loom" className="mt-12 scroll-mt-28"><Loom /></div>}
+        {features.trueFalse !== false && <div id="quiz" className="mt-12 scroll-mt-28"><TrueFalse /></div>}
         <nav className="mt-10 flex flex-wrap gap-2" aria-label={t("fabrics")}>
           {FABRICS.map((f) => (
             <a key={f} href={`#${f}`} className="rounded-full border border-hairline px-4 py-2 text-[11px] tracking-[0.16em] uppercase hover:border-gold">{t(`f.${f}.name`)}</a>

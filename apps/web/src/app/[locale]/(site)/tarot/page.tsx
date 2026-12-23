@@ -5,6 +5,9 @@ import { minorFaces } from "@/lib/minor-server";
 import { pickLang } from "@/lib/tarot";
 import { sectionOn } from "@/lib/settings";
 import { CardDome } from "@/components/tarot/CardDome";
+import { CardPuzzle } from "@/components/play/CardPuzzle";
+import { DeckCompare } from "@/components/play/DeckCompare";
+import { LearnCard } from "@/components/play/LearnCard";
 import { ScratchMoon } from "@/components/oracle/ScratchMoon";
 import { TwoCards } from "@/components/tarot/TwoCards";
 import { ThemeSpreads } from "@/components/tarot/ThemeSpreads";
@@ -42,16 +45,17 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
   const ta = await getTranslations("ArcanumPage");
   const tmi = await getTranslations("MinorArcana");
   const tn = await getTranslations("PageNav");
-  const f = (await getSettings()).features, themes = f.themeSpreads !== false, two = f.twoCards !== false, scratch = f.scratchMoon !== false, dome = f.cardDome !== false;
+  const f = (await getSettings()).features, themes = f.themeSpreads !== false, two = f.twoCards !== false, scratch = f.scratchMoon !== false, dome = f.cardDome !== false, learn = f.learnCard !== false, puzzle = f.cardPuzzle !== false, compare = f.deckCompare !== false;
   return (
     <>
       <PageHero page="tarot" image={heroImg.tarot} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-16">
         <Link href="/matrix" className={heroBtnGhost}>{t("toMatrix")} →</Link>
       </PageHero>
       <OracleNav current="/tarot" />
-      {(await getSettings()).features.pageNav !== false && <SignChapterNav items={["daily", "table", ...(dome ? ["dome"] : []), ...(scratch ? ["scratch"] : []), "yesno", "week", ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), "arcana", "minor", "celtic-cross", "spreads"].map((id) => ({ id, label: tn(id) }))} />}
+      {(await getSettings()).features.pageNav !== false && <SignChapterNav items={["daily", "table", ...(learn ? ["learn"] : []), ...(dome ? ["dome"] : []), ...(scratch ? ["scratch"] : []), "yesno", "week", ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), ...(puzzle ? ["puzzle"] : []), "arcana", ...(compare ? ["decks"] : []), "minor", "celtic-cross", "spreads"].map((id) => ({ id, label: tn(id) }))} />}
       <TarotDeck signs={signs} />
 
+      {learn && <section id="learn" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><LearnCard /></section>}
       {dome && <section id="dome" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><CardDome /></section>}
       {scratch && <section id="scratch" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><ScratchMoon /></section>}
       <section id="yesno" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
@@ -62,12 +66,14 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
       </section>
       {themes && <section id="themes" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><ThemeSpreads /></section>}
       {two && <section id="two" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><TwoCards /></section>}
+      {puzzle && <section id="puzzle" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><CardPuzzle /></section>}
       {/* The 22 major arcana, each with its own page */}
       <section id="arcana" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{ta("galleryKicker")}</p>
         <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{ta("all")}</h2>
         <ArcanaGallery />
       </section>
+      {compare && <section id="decks" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><DeckCompare /></section>}
       {/* The 56 minor arcana by suit, each with its own page */}
       <section id="minor" className="hov-x mx-auto max-w-[1440px] scroll-mt-32 pt-20 md:pt-28">
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{tmi("kicker")}</p>

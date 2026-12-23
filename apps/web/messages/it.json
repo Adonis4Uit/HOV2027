@@ -6600,6 +6600,10 @@
         "week": {
           "t": "La tua settimana",
           "s": "Carte, umore e Luna"
+        },
+        "play": {
+          "t": "La stanza dei giochi",
+          "s": "Carte, stelle, tessuti"
         }
       }
     },
@@ -10246,7 +10250,13 @@
     "steps": "I nove gradini",
     "dome": "La sala",
     "poster": "Poster",
-    "glass": "La vetrata"
+    "glass": "La vetrata",
+    "learn": "Impara una carta",
+    "puzzle": "Puzzle",
+    "decks": "Mazzi a confronto",
+    "shadow": "Carta ombra",
+    "stars": "Nome tra le stelle",
+    "sigil": "Sigillo"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -11411,5 +11421,144 @@
     "diary": "Apri il diario",
     "remind": "Ricordamelo la domenica",
     "remindD": "Una notifica al mattino, una volta a settimana."
+  },
+  "LearnCard": {
+    "title": "Una carta al giorno",
+    "count": "Conosci {n} carte su 78",
+    "streak": "{n} giorni di fila",
+    "today": "La carta di oggi",
+    "done": "Per oggi fatto. Domani la prossima.",
+    "know": "L'ho imparata",
+    "review": "Mettiti alla prova",
+    "soon": "La prova si apre dopo tre carte. Ne mancano: {n}.",
+    "which": "Che cosa dice questa carta?",
+    "right": "Giusto!",
+    "wrong": "Non ancora.",
+    "again": "Un'altra",
+    "back": "Torna alla carta",
+    "all": "Conosci tutto il mazzo: 78 carte."
+  },
+  "CardPuzzle": {
+    "title": "Una carta a pezzi",
+    "lead": "Tocca due pezzi e si scambiano di posto. Quando la carta è intera, ti dice qualcosa per oggi.",
+    "piece": "Pezzo {n}",
+    "moves": "Mosse: {n}",
+    "placed": "a posto: {n} su 12",
+    "won": "Fatto. Mosse: {n}",
+    "again": "Un'altra carta",
+    "other": "Cambia carta"
+  },
+  "ShadowCard": {
+    "title": "La tua carta ombra",
+    "lead": "Le cifre della data di nascita danno la tua carta. Nella sua famiglia di numeri ce n'è una seconda, meno comoda: mostra che cosa ti mette alla prova.",
+    "date": "Data di nascita",
+    "tests": "Che cosa ti mette alla prova",
+    "friend": "Come fartela amica",
+    "mine": "La tua carta",
+    "name": "La carta ombra",
+    "empty": "Scrivi la data di nascita per vedere le due carte."
+  },
+  "DeckCompare": {
+    "title": "Stessa carta, altri mazzi",
+    "lead": "Scegli una carta e guardala in tutti i mazzi della casa. Tocca il mazzo che ti piace: da quel momento legge per te.",
+    "card": "Carta",
+    "prev": "Carta precedente",
+    "next": "Carta successiva",
+    "yours": "Il tuo mazzo",
+    "choose": "Scegli"
+  },
+  "NameStars": {
+    "title": "Il tuo nome tra le stelle",
+    "lead": "Ogni lettera è una stella, le vocali brillano di più. Lo stesso nome dà sempre la stessa costellazione.",
+    "name": "Nome",
+    "save": "Salva l'immagine",
+    "alt": "La costellazione del nome {name}",
+    "sub": "la costellazione di un nome"
+  },
+  "SigilMaker": {
+    "title": "Il sigillo di un desiderio",
+    "lead": "Scrivi in poche parole che cosa vuoi. Le lettere, senza ripetizioni, si uniscono sulla ruota in un segno solo tuo.",
+    "wish": "Il tuo desiderio",
+    "ph": "Mi vesto per me",
+    "letters": "Lettere del sigillo:",
+    "save": "Salva il sigillo",
+    "private": "Il desiderio resta su questo dispositivo, non viene inviato da nessuna parte."
+  },
+  "TrueFalse": {
+    "title": "Vero o falso: i tessuti",
+    "lead": "Dieci frasi su seta, lana e armadio, un minuto. Alla fine, la spiegazione di quelle sbagliate.",
+    "start": "Comincia",
+    "true": "Vero",
+    "false": "Falso",
+    "score": "{n} su {of}",
+    "best": "I tuoi vestiti sono in buone mani.",
+    "well": "Bene. Ancora qualche dettaglio e l'armadio ti ringrazia.",
+    "try": "Leggi le spiegazioni e riprova.",
+    "again": "Gioca ancora",
+    "q": [
+      {
+        "q": "La seta va sempre portata in lavanderia.",
+        "a": "Molte sete si lavano a mano in acqua fredda con un sapone delicato. Prima controlla l'etichetta."
+      },
+      {
+        "q": "Spesso alla lana basta prendere aria, senza lavarla.",
+        "a": "Una notte all'aria porta via quasi tutti gli odori, e lavare meno risparmia la fibra."
+      },
+      {
+        "q": "La viscosa si ricava dal petrolio, come il poliestere.",
+        "a": "La viscosa nasce dalla cellulosa del legno. Da bagnata è più debole, quindi lavala con delicatezza."
+      },
+      {
+        "q": "Il lino diventa più morbido a ogni lavaggio.",
+        "a": "Le fibre del lino si rilassano con il tempo e i lavaggi. Il lino vecchio è spesso il più piacevole."
+      },
+      {
+        "q": "Le tarme preferiscono la lana usata e non lavata.",
+        "a": "Le larve mangiano la fibra, e sudore o macchie di cibo le attirano ancora di più. Riponi i capi puliti."
+      },
+      {
+        "q": "Un pezzo di cedro nell'armadio uccide tutte le tarme.",
+        "a": "Il cedro al massimo le allontana, e il profumo svanisce dopo qualche mese. Contano di più i capi puliti e le custodie chiuse."
+      },
+      {
+        "q": "I maglioni è meglio piegarli che appenderli.",
+        "a": "Sulla gruccia la maglia si allunga con il suo stesso peso e restano i segni sulle spalle."
+      },
+      {
+        "q": "Il velluto è una fibra, come il cotone.",
+        "a": "Il velluto è un modo di tessere, con un pelo corto in superficie. Può essere di seta, cotone o poliestere."
+      },
+      {
+        "q": "Seta e lana sono fatte di proteine, come i nostri capelli.",
+        "a": "Per questo la candeggina al cloro le rovina e i normali detersivi con enzimi non vanno bene."
+      },
+      {
+        "q": "L'aceto aggiunto alla candeggina sbianca meglio.",
+        "a": "Non mescolarli mai: si libera cloro, un gas tossico."
+      },
+      {
+        "q": "Le righine oblique del denim vengono dalla tessitura.",
+        "a": "Il denim è un tessuto a saia: a ogni riga il filo si sposta di un passo e disegna una linea obliqua."
+      },
+      {
+        "q": "Un cappotto di pelle si conserva bene in un sacco di plastica chiuso.",
+        "a": "La pelle deve respirare. La plastica trattiene l'umidità e può comparire la muffa. Meglio una custodia di cotone."
+      },
+      {
+        "q": "Il cashmere viene dalle capre.",
+        "a": "È il sottopelo morbido delle capre cashmere, pettinato o tosato in primavera."
+      },
+      {
+        "q": "La seta colorata si asciuga meglio al sole.",
+        "a": "Il sole scolorisce la seta e indebolisce la fibra. Asciugala all'ombra, in piano o su una gruccia larga."
+      }
+    ]
+  },
+  "PlayRoom": {
+    "kicker": "Oracolo",
+    "title": "La stanza dei giochi",
+    "lead": "Carte, stelle, segni e tessuti: qualche minuto per piacere.",
+    "tabs": "Scegli un gioco",
+    "fabrics": "Tessuti"
   }
 }

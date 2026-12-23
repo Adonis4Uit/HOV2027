@@ -6600,6 +6600,10 @@
         "week": {
           "t": "Twój tydzień",
           "s": "Karty, nastroje i Księżyc"
+        },
+        "play": {
+          "t": "Pokój gier",
+          "s": "Karty, gwiazdy, tkaniny"
         }
       }
     },
@@ -10246,7 +10250,13 @@
     "steps": "Dziewięć stopni",
     "dome": "Sala kart",
     "poster": "Plakat",
-    "glass": "Witraż"
+    "glass": "Witraż",
+    "learn": "Karta na dziś",
+    "puzzle": "Układanka",
+    "decks": "Talie obok siebie",
+    "shadow": "Karta cienia",
+    "stars": "Imię w gwiazdach",
+    "sigil": "Pieczęć"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -11411,5 +11421,144 @@
     "diary": "Otwórz dziennik",
     "remind": "Przypomnij mi w niedzielę",
     "remindD": "Powiadomienie rano, raz w tygodniu."
+  },
+  "LearnCard": {
+    "title": "Jedna karta dziennie",
+    "count": "Znasz {n} z 78 kart",
+    "streak": "{n} dni z rzędu",
+    "today": "Karta na dziś",
+    "done": "Na dziś gotowe. Jutro następna.",
+    "know": "Zapamiętana",
+    "review": "Sprawdź się",
+    "soon": "Sprawdzian otworzy się po trzech kartach. Brakuje: {n}.",
+    "which": "Co mówi ta karta?",
+    "right": "Dobrze!",
+    "wrong": "Jeszcze nie.",
+    "again": "Następna",
+    "back": "Wróć do karty",
+    "all": "Znasz całą talię: 78 kart."
+  },
+  "CardPuzzle": {
+    "title": "Karta w kawałkach",
+    "lead": "Dotknij dwóch kawałków, a zamienią się miejscami. Gdy karta będzie cała, powie Ci coś na dziś.",
+    "piece": "Kawałek {n}",
+    "moves": "Ruchy: {n}",
+    "placed": "na miejscu: {n} z 12",
+    "won": "Gotowe. Ruchy: {n}",
+    "again": "Jeszcze jedna karta",
+    "other": "Zmień kartę"
+  },
+  "ShadowCard": {
+    "title": "Twoja karta cienia",
+    "lead": "Cyfry daty urodzenia dają Twoją kartę. W jej rodzinie liczb jest jeszcze druga, mniej wygodna: pokazuje, co Cię wystawia na próbę.",
+    "date": "Data urodzenia",
+    "tests": "Co Cię wystawia na próbę",
+    "friend": "Jak się z nią zaprzyjaźnić",
+    "mine": "Twoja karta",
+    "name": "Karta cienia",
+    "empty": "Wpisz datę urodzenia, a zobaczysz obie karty."
+  },
+  "DeckCompare": {
+    "title": "Ta sama karta, inne talie",
+    "lead": "Wybierz kartę i zobacz, jak wygląda w każdej talii domu. Dotknij talii, która Ci się podoba: odtąd wróży Tobie.",
+    "card": "Karta",
+    "prev": "Poprzednia karta",
+    "next": "Następna karta",
+    "yours": "Twoja talia",
+    "choose": "Wybierz"
+  },
+  "NameStars": {
+    "title": "Twoje imię w gwiazdach",
+    "lead": "Każda litera to gwiazda, samogłoski świecą mocniej. To samo imię daje zawsze ten sam gwiazdozbiór.",
+    "name": "Imię",
+    "save": "Zapisz obraz",
+    "alt": "Gwiazdozbiór imienia {name}",
+    "sub": "gwiazdozbiór imienia"
+  },
+  "SigilMaker": {
+    "title": "Pieczęć życzenia",
+    "lead": "Napisz krótko, czego chcesz. Litery bez powtórzeń łączą się na kole w jeden znak, tylko Twój.",
+    "wish": "Twoje życzenie",
+    "ph": "Ubieram się dla siebie",
+    "letters": "Litery pieczęci:",
+    "save": "Zapisz pieczęć",
+    "private": "Życzenie zostaje na tym urządzeniu, nigdzie go nie wysyłamy."
+  },
+  "TrueFalse": {
+    "title": "Prawda czy fałsz: tkaniny",
+    "lead": "Dziesięć zdań o jedwabiu, wełnie i szafie, jedna minuta. Na końcu wyjaśnienie tych, które się nie udały.",
+    "start": "Zaczynamy",
+    "true": "Prawda",
+    "false": "Fałsz",
+    "score": "{n} z {of}",
+    "best": "Twoje ubrania są w dobrych rękach.",
+    "well": "Dobrze. Jeszcze parę szczegółów i szafa Ci podziękuje.",
+    "try": "Przeczytaj wyjaśnienia i spróbuj jeszcze raz.",
+    "again": "Zagraj jeszcze raz",
+    "q": [
+      {
+        "q": "Jedwab zawsze trzeba oddawać do pralni chemicznej.",
+        "a": "Wiele jedwabi można prać ręcznie w zimnej wodzie z delikatnym płynem. Najpierw sprawdź metkę."
+      },
+      {
+        "q": "Wełnę często wystarczy przewietrzyć zamiast prać.",
+        "a": "Noc na świeżym powietrzu usuwa większość zapachów, a rzadsze pranie oszczędza włókno."
+      },
+      {
+        "q": "Wiskoza powstaje z ropy naftowej, jak poliester.",
+        "a": "Wiskoza powstaje z celulozy drzewnej. Mokra jest słabsza, dlatego pierz ją delikatnie."
+      },
+      {
+        "q": "Len z każdym praniem robi się bardziej miękki.",
+        "a": "Włókna lnu rozluźniają się z czasem i z praniem. Stary len bywa najprzyjemniejszy."
+      },
+      {
+        "q": "Mole wolą wełnę noszoną i niewypraną.",
+        "a": "Larwy żywią się włóknem, a pot i resztki jedzenia przyciągają je jeszcze bardziej. Chowaj rzeczy czyste."
+      },
+      {
+        "q": "Kawałek cedru w szafie zabija wszystkie mole.",
+        "a": "Cedr co najwyżej odstrasza, a zapach słabnie po kilku miesiącach. Najwięcej daje czystość i zamknięte pokrowce."
+      },
+      {
+        "q": "Swetry lepiej składać niż wieszać.",
+        "a": "Na wieszaku dzianina rozciąga się pod własnym ciężarem i zostają ślady na ramionach."
+      },
+      {
+        "q": "Aksamit to włókno, tak jak bawełna.",
+        "a": "Aksamit to sposób tkania, z krótkim włosem na wierzchu. Może być z jedwabiu, bawełny albo poliestru."
+      },
+      {
+        "q": "Jedwab i wełna są zbudowane z białek, jak nasze włosy.",
+        "a": "Dlatego niszczy je wybielacz z chlorem i nie lubią zwykłych proszków z enzymami."
+      },
+      {
+        "q": "Ocet dodany do wybielacza z chlorem lepiej wybiela.",
+        "a": "Nigdy ich nie mieszaj: powstaje trujący gaz, chlor."
+      },
+      {
+        "q": "Ukośne prążki na dżinsie to ślad splotu.",
+        "a": "Dżins to splot skośny: nitka przeskakuje o jeden krok w każdym rzędzie i tworzy ukośną linię."
+      },
+      {
+        "q": "Skórzany płaszcz najlepiej trzymać w zamkniętym plastikowym worku.",
+        "a": "Skóra musi oddychać. W plastiku zbiera się wilgoć i może pojawić się pleśń. Lepszy jest pokrowiec z bawełny."
+      },
+      {
+        "q": "Kaszmir pochodzi od kóz.",
+        "a": "To miękki podszerstek kóz kaszmirskich, wyczesywany lub strzyżony na wiosnę."
+      },
+      {
+        "q": "Kolorowy jedwab najlepiej suszyć na słońcu.",
+        "a": "Słońce wybarwia jedwab i osłabia włókno. Susz go w cieniu, na płasko lub na szerokim wieszaku."
+      }
+    ]
+  },
+  "PlayRoom": {
+    "kicker": "Wyrocznia",
+    "title": "Pokój gier",
+    "lead": "Karty, gwiazdy, znaki i tkaniny: kilka minut dla przyjemności.",
+    "tabs": "Wybierz grę",
+    "fabrics": "Tkaniny"
   }
 }
