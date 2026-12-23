@@ -7,7 +7,7 @@ import { lightImg } from "@/lib/light-img";
 import { pickLang } from "@/lib/tarot";
 import { useFullDeck } from "@/components/tarot/useFullDeck";
 
-const KEY = "hov-learn";
+const KEY = "hov.learn";
 type Save = { known: number[]; last: string; streak: number };
 /** The order of the 78 cards: a major, then some minor ones, the same for everybody. */
 const ORDER = (() => { const maj = Array.from({ length: 22 }, (_, i) => i + 1), min = Array.from({ length: 56 }, (_, i) => 23 + ((i * 15) % 56)), out: number[] = []; let a = 0, b = 0; for (let i = 0; i < 78; i++) out.push(i % 7 % 3 === 0 && a < 22 ? maj[a++]! : b < 56 ? min[b++]! : maj[a++]!); return out; })();

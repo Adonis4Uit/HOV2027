@@ -1,3 +1,4 @@
+import { getDecks } from "@/lib/decks";
 import { getSettings } from "@/lib/settings";
 import { MinorGallery } from "@/components/tarot/MinorGallery";
 import { SUITS, type Suit } from "@/lib/minor";
@@ -45,7 +46,7 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
   const ta = await getTranslations("ArcanumPage");
   const tmi = await getTranslations("MinorArcana");
   const tn = await getTranslations("PageNav");
-  const f = (await getSettings()).features, themes = f.themeSpreads !== false, two = f.twoCards !== false, scratch = f.scratchMoon !== false, dome = f.cardDome !== false, learn = f.learnCard !== false, puzzle = f.cardPuzzle !== false, compare = f.deckCompare !== false;
+  const f = (await getSettings()).features, themes = f.themeSpreads !== false, two = f.twoCards !== false, scratch = f.scratchMoon !== false, dome = f.cardDome !== false, learn = f.learnCard !== false, puzzle = f.cardPuzzle !== false, compare = f.deckCompare !== false && (await getDecks()).filter((d) => d.active).length > 1;
   return (
     <>
       <PageHero page="tarot" image={heroImg.tarot} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-16">
