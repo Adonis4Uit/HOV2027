@@ -3,15 +3,17 @@
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
 > riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 22/12/2026 ore 10:50 (sessione 38 chiusa).
 
-## ADESSO (23/12 ore 18:40, richieste di Adonis con 6 screenshot)
+## FATTO (23/12 ore 18:40, richieste di Adonis con 6 screenshot)
 
-- [ ] Colonna «occasioni» su Supabase e filtro nel negozio (n. 18)
-- [ ] Lampadario: cristallo difettoso, si accende quando lo scegli, luci sul pavimento non tagliate
-- [ ] Albero della matrice: tagliato sopra e sotto, più bello
-- [ ] Memory dei segni: retro con il simbolo di Venere e «House of Venus» (la stella resta come seconda scelta in Admin), carte aperte più ricche
-- [ ] Vetrata: pianeti ben visibili, anche quando li scegli
-- [ ] Marea della Luna: tasto play con le velocità, zoom, dito nell'acqua
-- [ ] Controllo di tutti i 3D delle ultime due sessioni: tagli e finiture
+- [x] Colonna «occasioni» su Supabase e filtro nel negozio (n. 18). Si segnano in Admin › Prodotti › un capo › Negozio
+- [x] Lampadario: cristalli separati, quello scelto si accende e viene davanti, luci sul pavimento intere
+- [x] Albero della matrice: si vede tutto, corteccia, foglie, fiori e prato rifatti
+- [x] Memory dei segni: retro con il simbolo di Venere e «House of Venus»; la stella si rimette in Admin («Memory dei segni: retro con la stella»); carte aperte con simbolo, elemento e colori; il gioco si spegne con «Memory dei segni»
+- [x] Vetrata: pianeti come gioielli montati in oro, quello scelto illumina il suo vetro; non è più tagliata in alto
+- [x] Marea della Luna: play con tre velocità, zoom, dito nell'acqua, Luna vera
+- [x] Controllo degli altri 3D delle ultime due sessioni a 470 px: rifatti pietra del segno, telaio, Luna da grattare; più margine per caleidoscopio, scala dei numeri, valigia
+- [ ] (19:03) Sipario del report fluido fino in fondo · lettera che si alza più piano · libro 3D che rientra bene al suo posto
+- [ ] Da provare sul telefono vero (fluidità, dito nell'acqua, zoom)
 
 ## ELENCO NUMERATO (23/12 ore 17:50, controllato nel codice, mandato ad Adonis)
 
@@ -52,7 +54,7 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 
 16. «Cosa è cambiato dall'ultima volta»
 17. Vetrina «Ultima possibilità» per i pezzi che tornano liberi
-18. Filtro per occasione: ufficio, cena, matrimonio, viaggio
+18. ✅ Filtro per occasione: ufficio, cena, matrimonio, viaggio, casa
 19. Pagina «Venere in due minuti»
 20. Ricerca per nome fra i personaggi famosi
 21. Una pagina per ogni aspetto fra pianeti
@@ -102,7 +104,7 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 56. Ruoli più fini: solo letture, solo shop, solo social
 57. Scheda del capo compilata dalla foto
 
-In attesa di un suo sì per il database: 18 (colonna «occasioni» sui capi; il tentativo del 23/12 è stato fermato dal controllo automatico).
+La 18 (occasioni sui capi) ha avuto il suo sì il 23/12 alle 18:40: fatta.
 
 ## ADESSO: cosa resta davvero
 
@@ -142,7 +144,7 @@ Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05�
     ✅ (23/12) Pannello: duplica un capo, etichette con QR, scheda A4. Corretto: salvare un capo spegneva la «consegna rapida». Da provare: stampa vera e «Duplica» con il tuo account.
     ✅ (23/12 sera) Seconda vita in numeri (Chi siamo), ricerche senza risultato (Admin › Statistiche), videochiamata per un capo (email già scritta), «La carta che torna» (diario dell'app), report dell'app nuovo o vecchio.
     ✅ (23/12 sera) 3D: albero della matrice, bilancia sul capo, astrolabio, bottega dei pigmenti, lampadario, filo d'oro, ventaglio, globo dei tessuti, libro pop-up.
-    **Aspetta il tuo sì:** colonna «occasioni» sui capi (n. 18), serve un cambio al database.
+    Colonna «occasioni» sui capi (n. 18): fatta il 23/12 dopo il tuo sì.
     Prossimo blocco: le altre idee di IDEE.md non ancora segnate con ✅, in ordine.
 14d. ✅ (Adonis, 22/12 17:57): continuare con migliorie e idee, ottimizzare il codice, sistemare grafica e 3D; concentrarsi sul sito e portare tutto anche nell'app.
 14g. ✅ (22/12, 18:45) Indice anche nel PDF dei report, con i numeri di pagina. Da provare: scarica il PDF di un report lungo.

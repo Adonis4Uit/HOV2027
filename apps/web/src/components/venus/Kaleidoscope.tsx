@@ -23,7 +23,7 @@ export function Kaleidoscope({ sign, name, app = false, className }: { sign: Sig
     return mountStage(el, ({ THREE, scene, camera, renderer, reduce }) => {
       const glyph = paint(THREE, 256, 256, (x) => { x.fillStyle = "#fff"; x.font = "190px 'Noto Sans Symbols', 'Segoe UI Symbol', 'Apple Symbols', serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(G[SIGNS.indexOf(sign)] + "\uFE0E", 128, 136); });
       const p = PALETTES[sign].map((c) => new THREE.Color(c));
-      const u = { t: { value: 7 }, a: { value: 0 }, asp: { value: 1 }, n: { value: 8 }, g: { value: glyph }, c0: { value: p[0] }, c1: { value: p[1] }, c2: { value: p[2] }, zoom: { value: 1 } };
+      const u = { t: { value: 7 }, a: { value: 0 }, asp: { value: 1 }, n: { value: 8 }, g: { value: glyph }, c0: { value: p[0] }, c1: { value: p[1] }, c2: { value: p[2] }, zoom: { value: 1.07 } };
       const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
         uniforms: u, depthTest: false,
         vertexShader: "varying vec2 v; void main(){ v = position.xy; gl_Position = vec4(position.xy, 0., 1.); }",
@@ -60,7 +60,7 @@ export function Kaleidoscope({ sign, name, app = false, className }: { sign: Sig
         renderer.setPixelRatio(1); renderer.setSize(w, h, false); u.asp.value = w / h; u.zoom.value = 0.78;
         renderer.render(scene, camera);
         let url: string | null = null; try { url = renderer.domElement.toDataURL("image/jpeg", 0.92); } catch { /* the picture cannot be read */ }
-        u.zoom.value = 1; renderer.setPixelRatio(old); renderer.setSize(el.clientWidth || 300, el.clientHeight || 300, false);
+        u.zoom.value = 1.07; renderer.setPixelRatio(old); renderer.setSize(el.clientWidth || 300, el.clientHeight || 300, false);
         return url;
       };
       return {

@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "better-3d", date: "2026-12-23", area: "site", page: "/astrology",
+    title: l("Ładniejsze i nieucięte sceny 3D", "Better 3D scenes, nothing cut off", "Scene 3D più belle e mai tagliate"),
+    what: l("Żyrandol: wybrany kryształ się zapala. Drzewo matrycy widać w całości. Witraż: planety jak klejnoty w złotej oprawie. Przypływ Księżyca: odtwarzanie w trzech prędkościach, zbliżenie i dotykanie wody. Nowy wygląd mają też kamień znaku, krosno i Księżyc do zdrapywania.", "Chandelier: the crystal you choose lights up. The matrix tree is seen whole. Stained glass: the planets are jewels set in gold. Tide of the Moon: play at three speeds, zoom and touch the water. The stone of the sign, the loom and the Moon to scratch have a new look too.", "Lampadario: il cristallo che scegli si accende. L'albero della matrice si vede tutto intero. Vetrata: i pianeti sono gioielli montati in oro. Marea della Luna: play con tre velocità, zoom e dito nell'acqua. Aspetto nuovo anche per la pietra del segno, il telaio e la Luna da grattare."),
+    where: l("Astrologia, Astrologia › Planety, Matryca, strony znaków, Pielęgnacja i Wyrocznia.", "Astrology, Astrology › Planets, Matrix, the pages of the signs, Care and Oracle.", "Astrologia, Astrologia › Pianeti, Matrice, pagine dei segni, Cura e Oracolo.") },
   { id: "minor-house", date: "2026-12-23", area: "oracle", page: "/tarot#minor", admin: "/admin/oracle",
     title: l("56 kart domu", "The 56 cards of the house", "Le 56 carte della casa"),
     what: l("Małe Arkana mają teraz własne obrazy w stylu talii House of Venus: kielichy, buławy, denary i miecze. Kto wybierze talię z 1909 roku, zobaczy dawne rysunki.", "The minor arcana now have their own pictures in the style of the House of Venus deck: cups, wands, pentacles and swords. Who chooses the 1909 deck sees the old drawings.", "Gli arcani minori hanno ora le loro immagini nello stile del mazzo House of Venus: coppe, bastoni, denari e spade. Chi sceglie il mazzo del 1909 vede i disegni di allora."),

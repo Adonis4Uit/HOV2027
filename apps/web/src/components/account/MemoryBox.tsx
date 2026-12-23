@@ -3,7 +3,7 @@
 // The letters stand one behind the other, each a little higher than the one in front. A tap lifts one out, with its seal; the
 // plate of the box becomes the button that opens it. Only the letters near the front are drawn, so a hundred weigh like ten.
 import { useTranslations } from "next-intl";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
@@ -22,10 +22,16 @@ export function MemoryBox({ letters }: { letters: Letter[] }) {
   const [kind, setKind] = useState<"all" | Letter["kind"]>("all");
   const [pos, setPos] = useState(0);
   const [sel, setSel] = useState<string | null>(null);
+  // How the letter moves: 1 it rises straight out of the box, behind the others; 2 it comes forward; 3 it goes up again before it is put back.
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const wait = useRef(0);
+  useEffect(() => () => window.clearTimeout(wait.current), []);
+  const take = (id: string) => { window.clearTimeout(wait.current); setSel(id); setStep(1); wait.current = window.setTimeout(() => setStep(2), 780); };
+  const put = () => { window.clearTimeout(wait.current); setStep(3); wait.current = window.setTimeout(() => setSel(null), 620); };
   const both = letters.some((l) => l.kind === "reading") && letters.some((l) => l.kind === "report");
   const list = useMemo(() => (kind === "all" ? letters : letters.filter((l) => l.kind === kind)), [letters, kind]);
   const max = Math.max(0, list.length - 1), at = Math.min(pos, max), cur = list.find((l) => l.id === sel) ?? null;
-  const move = (d: number) => { setSel(null); setPos(Math.max(0, Math.min(max, at + d))); };
+  const move = (d: number) => { window.clearTimeout(wait.current); setSel(null); setPos(Math.max(0, Math.min(max, at + d))); };
   // A finger moved sideways leafs through the letters.
   const from = useRef<{ x: number; pos: number; went: boolean } | null>(null);
   const BASE = 236, GAP = list.length > 1 ? Math.min(37, 170 / Math.min(SEEN - 1, Math.max(1, max - at))) : 0;
@@ -53,16 +59,17 @@ export function MemoryBox({ letters }: { letters: Letter[] }) {
           const k = i - at, on = l.id === sel;
           if (!on && (k < -1 || k > SEEN)) return null;
           const [a, b] = PAPER[seed(l.id) % PAPER.length]!, tilt = ((seed(l.id) >> 4) % 5) - 2, hid = k < 0 || k >= SEEN;
-          const y = on ? 84 : k < 0 ? BASE + 90 : BASE - k * GAP + (cur ? 20 : 0);
+          const rest = k < 0 ? BASE + 90 : BASE - k * GAP, out = on && step === 2;
+          const y = out ? 84 : on ? Math.max(-26, rest - 176) : rest + (cur ? 64 : 0);
           return (
             <button
               key={l.id} type="button" tabIndex={hid && !on ? -1 : 0} aria-hidden={hid && !on} aria-pressed={on} aria-label={`${l.title}, ${l.date}`}
-              onClick={() => { if (from.current?.went) return; if (on) router.push(l.href); else setSel(l.id); }}
-              className={cn("absolute top-0 left-1/2 -ml-[132px] h-[168px] w-[264px] text-left text-[#3A2418] outline-offset-4 transition-[transform,opacity,filter] duration-[650ms] ease-[cubic-bezier(.22,.8,.25,1)] motion-reduce:transition-none", hid && !on && "pointer-events-none")}
-              style={{ zIndex: on ? 40 : 20 - Math.max(-1, k), opacity: hid && !on ? 0 : 1, filter: on ? "brightness(1.06)" : cur ? "brightness(.5) saturate(.8)" : `brightness(${1 - Math.max(0, k) * 0.055})`, transform: on ? `translateY(${y}px) scale(1.13)` : `translateY(${y}px) rotate(${tilt * 0.35}deg) scale(${1 - Math.max(0, k) * 0.022})` }}
+              onClick={() => { if (from.current?.went) return; if (on) router.push(l.href); else take(l.id); }}
+              className={cn("absolute top-0 left-1/2 -ml-[132px] h-[168px] w-[264px] text-left text-[#3A2418] outline-offset-4 transition-[transform,opacity,filter] duration-[800ms] ease-[cubic-bezier(.45,.05,.25,1)] motion-reduce:transition-none", hid && !on && "pointer-events-none")}
+              style={{ zIndex: on && step > 1 ? 40 : 20 - Math.max(-1, k), opacity: hid && !on ? 0 : 1, filter: on ? "brightness(1.06)" : cur ? "brightness(.5) saturate(.8)" : `brightness(${1 - Math.max(0, k) * 0.055})`, transform: out ? `translateY(${y}px) rotate(0deg) scale(1.13)` : `translateY(${y}px) rotate(${tilt * 0.35}deg) scale(${1 - Math.max(0, k) * 0.022})` }}
             >
               {/* The sheet that looks out of the envelope, with its name. */}
-              <span className={cn("absolute inset-x-2 top-0 block h-24 rounded-t-md bg-[linear-gradient(#FFFDF6,#F2E7D2)] px-3 pt-2 shadow-[0_-2px_8px_rgba(0,0,0,.3)] transition-transform duration-700 motion-reduce:transition-none", on && "-translate-y-9")}>
+              <span className={cn("absolute inset-x-2 top-0 block h-24 rounded-t-md bg-[linear-gradient(#FFFDF6,#F2E7D2)] px-3 pt-2 shadow-[0_-2px_8px_rgba(0,0,0,.3)] transition-transform duration-[900ms] motion-reduce:transition-none", out && "-translate-y-9 delay-300")}>
                 <b className={cn("block font-display text-[15px] leading-tight font-medium", on ? "line-clamp-2" : "truncate")}>{l.title}</b>
                 <span className={cn("block text-[12px] text-[#7A5B45]", on ? "mt-0.5" : "sr-only")}>{t(l.kind === "reading" ? "one" : "oneReport")} · {l.date}</span>
               </span>
@@ -71,7 +78,7 @@ export function MemoryBox({ letters }: { letters: Letter[] }) {
                 <span className="absolute inset-0 [clip-path:polygon(0_0,52%_55%,0_100%)]" style={{ background: `linear-gradient(90deg, ${a}, ${b})` }} />
                 <span className="absolute inset-0 [clip-path:polygon(100%_0,48%_55%,100%_100%)]" style={{ background: `linear-gradient(270deg, ${a}, ${b})` }} />
                 <span className="absolute inset-0 [filter:drop-shadow(0_-2px_3px_rgba(80,45,20,.4))]"><span className="absolute inset-0 [clip-path:polygon(0_100%,50%_44%,100%_100%)]" style={{ background: `linear-gradient(${a}, ${b})` }} /></span>
-                <Seal lit={on} />
+                <Seal lit={out} />
               </span>
             </button>
           );
@@ -83,13 +90,13 @@ export function MemoryBox({ letters }: { letters: Letter[] }) {
             {cur ? (
               <Link href={cur.href} className="relative flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[linear-gradient(#FFEFC4,#E8BE6C_55%,#C08F3E)] px-5 font-display text-[19px] text-[#2A140B] shadow-[0_0_30px_6px_rgba(255,200,105,.5),inset_0_1px_0_#fff] transition-transform hover:scale-[1.03] active:scale-95 motion-safe:animate-[hov-fade-in_.5s_both]">{t("open")}<span aria-hidden>→</span></Link>
             ) : (
-              <button type="button" disabled={!list.length} onClick={() => list[at] && setSel(list[at]!.id)} className="flex min-h-14 w-full items-center justify-center gap-3 rounded-full border-2 border-[#D9B36A] bg-[#2A140B]/85 px-5 text-[15px] text-[#F3DDB0] transition-colors hover:bg-[#3C2012]"><span aria-hidden className="text-lg">♀{"\uFE0E"}</span>{t("take")}</button>
+              <button type="button" disabled={!list.length} onClick={() => list[at] && take(list[at]!.id)} className="flex min-h-14 w-full items-center justify-center gap-3 rounded-full border-2 border-[#D9B36A] bg-[#2A140B]/85 px-5 text-[15px] text-[#F3DDB0] transition-colors hover:bg-[#3C2012]"><span aria-hidden className="text-lg">♀{"\uFE0E"}</span>{t("take")}</button>
             )}
           </div>
         </div>
       </div>
       <div className="mx-auto flex min-h-[92px] max-w-[540px] items-center justify-center gap-3 px-5 py-5">
-        {cur ? <button type="button" onClick={() => setSel(null)} className="min-h-12 rounded-full border border-white/30 px-6 text-[15px] hover:border-[#E8C27A]">{t("back")}</button> : list.length > 1 && (
+        {cur ? <button type="button" onClick={put} className="min-h-12 rounded-full border border-white/30 px-6 text-[15px] hover:border-[#E8C27A]">{t("back")}</button> : list.length > 1 && (
           <>
             <button type="button" disabled={at === 0} onClick={() => move(-1)} aria-label={t("newer")} className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/30 text-lg disabled:opacity-30">←</button>
             <label className="min-w-0 flex-1 text-center"><span className="block text-[14px] text-white/75" aria-live="polite">{list[at]?.date} · {at + 1} / {list.length}</span>

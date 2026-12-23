@@ -78,8 +78,8 @@ export function StainedChart() {
             else { float q = fract(sec*3.); g = mix(vec3(.10,.16,.42), B, .3 + .25*step(.5, fract(sec*1.5))); lead = max(line(min(q,1.-q)*r*.17, .005), line(r-petal, .012)); lead = max(lead, line(r-.925, .009)); if(r > .925) g = mix(vec3(.95,.72,.28), vec3(.5,.08,.16), step(.5, fract(sec*2.))); }
             lead = max(lead, line(min(f,1.-f)*r*.52, .011)*step(inner, r)); lead = max(lead, line(r-.985, .02));
             // The pane of the chosen planet stays lit, the others step back.
-            float home = 0.; for(int i=0;i<7;i++) if(abs(float(i)-on) < .5) home = floor(mod(lon[i]/(2.*PI)*12., 12.)); if(r >= inner) g *= abs(float(id)-home) < .5 ? 1.18 : .50; else g *= .72;
-            float grain = .82 + .32*n(p*26.) + .14*n(p*90.); return vec4(g*grain, lead);
+            float home = 0.; for(int i=0;i<7;i++) if(abs(float(i)-on) < .5) home = floor(mod(lon[i]/(2.*PI)*12., 12.)); if(r >= inner) g *= abs(float(id)-home) < .5 ? 1.22 : .62; else g *= .72;
+            g = max(vec3(0.), mix(vec3(dot(g, vec3(.3,.55,.15))), g, 1.42)); float grain = .82 + .32*n(p*26.) + .14*n(p*90.); return vec4(g*grain, lead);
           }
           // The planets: jewels in a gold setting, with their sign cut in, on a shadow that detaches them from the glass.
           vec4 jewel(vec2 p, out float shade){ vec4 o = vec4(0.); shade = 1.;
@@ -94,14 +94,14 @@ export function StainedChart() {
             return o; }
           void main(){
             vec2 p = v*vec2(max(asp, 1.), max(1./asp, 1.))*K, w = p - vec2(0., up); float r = length(w); vec2 L = vec2(cos(sun), sin(sun));
-            vec3 stone = vec3(.052,.04,.07)*(.7 + .6*n(p*7.)) ; vec3 col = stone;
+            vec3 stone = vec3(.022,.015,.033)*(.7 + .6*n(p*7.)) ; vec3 col = stone;
             // The light behind: today's Sun, on its degree of the circle.
             float shade = 1.; vec4 jw = vec4(0.); if(r < 1.05) jw = jewel(w, shade);
             float beam = .5 + .75*exp(-dot(w-L*.62, w-L*.62)*2.2);
             if(r < 1.){ vec4 g = rose(w); col = g.rgb*g.rgb*beam*1.75 + g.rgb*.10; col += g.rgb*exp(-dot(w-L*.62, w-L*.62)*14.)*.9; col = mix(col, vec3(.035,.028,.04) + vec3(.35,.26,.14)*max(0., dot(normalize(w+1e-4), L))*.35, g.a); }
-            else { float ring = smoothstep(1.075, 1.06, r); col = mix(col, vec3(.30,.22,.13)*(.45 + .75*max(0., dot(normalize(w), vec2(-.5,.8)))), ring); vec3 halo = rose(normalize(w)*.8).rgb; col += halo*.16*exp(-(r-1.)*4.5); }
+            else { float ring = smoothstep(1.075, 1.06, r); float q = (r-1.)/.07, li = dot(normalize(w), vec2(-.5,.86)); float bump = cos((q-.5)*3.1416)*.55 + .45; vec3 au = mix(vec3(.10,.055,.018), vec3(.62,.40,.15), clamp(bump*(.62+.5*li), 0., 1.)); au += vec3(1.,.82,.5)*pow(max(0., 1.-abs(q-.38-.12*li)*3.2), 3.)*(.18+.5*max(0., li)); au *= .7 + .3*smoothstep(.06, .10, abs(q-.78)); col = mix(col, au, ring); vec3 halo = rose(normalize(w)*.8).rgb; col += halo*.16*exp(-(r-1.)*4.5); }
             // Shafts of coloured light.
-            vec3 ray = vec3(0.); for(int i=1;i<14;i++){ vec2 q = w*(1.-float(i)*.055) + L*float(i)*.012; if(length(q) < .97){ vec4 g = rose(q); ray += g.rgb*(1.-g.a)*(1.-float(i)/14.); } } col += ray*.018*smoothstep(1.5,.2,r);
+            vec3 ray = vec3(0.); for(int i=1;i<14;i++){ vec2 q = w*(1.-float(i)*.055) + L*float(i)*.012; if(length(q) < .97){ vec4 g = rose(q); ray += g.rgb*(1.-g.a)*(1.-float(i)/14.); } } col += ray*ray*.0045*smoothstep(1.5,.2,r);
             col = mix(col*shade + jw.rgb*(1.-jw.a), jw.rgb, jw.a);
             // On the floor.
             float fy = p.y - up + 1.10, fl = smoothstep(0., -.06, fy); if(fl > 0.){ vec2 q = vec2(p.x*.95 + fy*L.x*.5, (fy+.4)*2.6); float d = length(q); if(d < 1.){ vec4 g = rose(vec2(q.x, -q.y)); col += g.rgb*(1.-g.a*.8)*.42*fl*smoothstep(1.,.6,d); } col += vec3(.02,.014,.02)*fl; }

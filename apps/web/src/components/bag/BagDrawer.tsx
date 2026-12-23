@@ -48,8 +48,8 @@ export function BagDrawer() {
         aria-modal="true"
         aria-label={t("title")}
         className={cn(
-          "absolute top-0 right-0 flex h-full w-full max-w-[440px] flex-col bg-bg shadow-2xl transition-transform duration-700 ease-[var(--hov-ease)]",
-          open ? "translate-x-0" : "translate-x-full",
+          "absolute top-0 right-0 flex h-full w-full max-w-[440px] flex-col bg-bg transition-transform duration-700 ease-[var(--hov-ease)]",
+          open ? "translate-x-0 shadow-2xl" : "translate-x-full",
         )}
       >
         <header className="flex items-center justify-between border-b border-hairline px-6 py-5">

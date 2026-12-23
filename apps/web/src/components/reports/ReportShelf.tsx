@@ -1,7 +1,7 @@
 "use client";
 // New idea 64 (22/12, made again in the evening): the member's reports as gilded books on a shelf. A tap takes one off the shelf and
 // brings it in front of everything, whole and lit; a tap on the book, or on «Open», opens it.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
@@ -10,15 +10,57 @@ const LEATHER = [["#5a1c33", "#93385a", "#33101d"], ["#1b3160", "#365a9c", "#0f1
 const GOLD = "linear-gradient(90deg,#8a6128,#fff0c2 50%,#8a6128)";
 const seed = (s: string) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
 
+/** Measures of the book in front (px): width of the cover, height, thickness; and how it stands. */
+const WIDE = 176, TALL = 246, DEEP = 34, FRONT = "translate3d(0px, 0px, 0) scale(1, 1) rotateY(24deg) scaleX(1)";
+const size = (id: string) => { const h = seed(id); return { w: 62 + (h % 3) * 5, h: 236 + ((h >> 3) % 5) * 9 }; };
+
+/** The spine, the same on the shelf and on the book in front, so nobody sees the change from one to the other. */
+function Spine({ id, title }: { id: string; title: string }) {
+  const [a, c, e] = LEATHER[seed(id) % LEATHER.length]!;
+  return (
+    <span className="absolute inset-0 overflow-hidden rounded-t-[7px] rounded-b-[2px]" style={{ background: `linear-gradient(90deg, ${e}, ${a} 14%, ${c} 42%, ${a} 80%, ${e})`, boxShadow: "inset 0 7px 8px -5px rgba(255,230,190,.4)" }}>
+      <span aria-hidden className="absolute inset-x-0 top-3 h-[4px]" style={{ background: GOLD }} /><span aria-hidden className="absolute inset-x-0 top-[21px] h-px bg-[#d9b15f]" />
+      <span aria-hidden className="absolute inset-x-0 bottom-[38px] h-px bg-[#d9b15f]" /><span aria-hidden className="absolute inset-x-0 bottom-8 h-[4px]" style={{ background: GOLD }} />
+      <span className="absolute inset-x-1 top-7 bottom-11 flex items-center justify-center overflow-hidden"><span className="line-clamp-2 max-h-full rotate-180 text-center font-display text-[17px] leading-[1.15] font-medium text-[#FFEFC6] [text-shadow:0_1px_2px_rgba(0,0,0,.7)] [writing-mode:vertical-rl]">{title}</span></span>
+      <span aria-hidden className="absolute inset-x-0 bottom-2 text-center text-[13px] text-[#F3DFA9]">♀&#xFE0E;</span>
+    </span>
+  );
+}
+
 export function ReportShelf({ books, labels: t }: { books: ShelfBook[]; labels: { title: string; hint: string; open: string; back: string } }) {
   const [sel, setSel] = useState<string | null>(null);
   const [up, setUp] = useState(false);
-  const row = useRef<HTMLUListElement>(null);
+  const row = useRef<HTMLUListElement>(null), book = useRef<HTMLAnchorElement>(null), busy = useRef(false);
   const cur = books.find((b) => b.id === sel) ?? null;
-  // The book is first drawn small, where it stood, then it comes forward.
-  useEffect(() => { if (!sel) return; const id = requestAnimationFrame(() => requestAnimationFrame(() => setUp(true))); return () => cancelAnimationFrame(id); }, [sel]);
-  const put = () => { setUp(false); window.setTimeout(() => setSel(null), 420); };
-  useEffect(() => { if (!sel) return; const f = (e: KeyboardEvent) => { if (e.key === "Escape") put(); }; addEventListener("keydown", f); return () => removeEventListener("keydown", f); }, [sel]);
+  /** The place of a book on the shelf, seen from the big book: how far it is and how much bigger its spine is. */
+  const slot = () => {
+    const el = book.current, li = row.current?.querySelector<HTMLElement>(`[data-b="${sel}"]`), box = el?.parentElement;
+    if (!el || !li || !box) return null;
+    const a = li.getBoundingClientRect(), b = box.getBoundingClientRect();
+    return { x: a.left + a.width / 2 - b.left - el.offsetLeft - el.offsetWidth / 2, y: a.top + a.height / 2 - b.top - el.offsetTop - el.offsetHeight / 2, sx: a.width / DEEP, sy: a.height / TALL };
+  };
+  type Slot = NonNullable<ReturnType<typeof slot>>;
+  // In its place only the spine is seen, exactly as the others; just above it is a whole book, still turned sideways.
+  const inside = (s: Slot) => `translate3d(${s.x}px, ${s.y}px, 0) scale(${s.sx}, ${s.sy}) rotateY(90deg) scaleX(.02)`;
+  const above = (s: Slot) => `translate3d(${s.x}px, ${s.y - 58}px, -${WIDE / 2}px) scale(${s.sx}, ${s.sy}) rotateY(90deg) scaleX(1)`;
+  const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  useLayoutEffect(() => {
+    if (!sel) return;
+    busy.current = false;
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => setUp(true)));
+    const s = slot();
+    if (s && !calm()) book.current?.animate([{ transform: inside(s), easing: "cubic-bezier(.4,0,.5,1)" }, { transform: above(s), offset: 0.32, easing: "cubic-bezier(.3,.2,.2,1)" }, { transform: FRONT }], { duration: 1150 });
+    return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sel]);
+  // Back to the shelf: it turns its spine to us while it flies above its place, then it slides down between the others.
+  const put = () => {
+    if (busy.current) return;
+    busy.current = true; setUp(false);
+    const s = slot(), a = s && !calm() ? book.current?.animate([{ transform: FRONT, easing: "cubic-bezier(.45,0,.3,1)" }, { transform: above(s), offset: 0.64, easing: "cubic-bezier(.4,0,.35,1)" }, { transform: inside(s) }], { duration: 1250, fill: "forwards" }) : null;
+    if (a) a.onfinish = () => setSel(null); else setSel(null);
+  };
+  useEffect(() => { if (!sel) return; const f = (e: KeyboardEvent) => { if (e.key === "Escape") put(); }; addEventListener("keydown", f); return () => removeEventListener("keydown", f); }); // always the latest «put»
   const [d, l, k] = LEATHER[cur ? seed(cur.id) % LEATHER.length : 0]!;
   return (
     <section className="relative mb-8 overflow-hidden rounded-[22px] bg-[radial-gradient(70%_70%_at_50%_30%,#4a2d2a,#1b1016_80%)] text-[#F3E8D6]">
@@ -27,15 +69,10 @@ export function ReportShelf({ books, labels: t }: { books: ShelfBook[]; labels: 
         <div className="w-max min-w-full">
           <ul ref={row} className="flex items-end gap-[3px] px-6 pt-10 md:px-10">
             {books.map((b) => {
-              const h = seed(b.id), [a, c, e] = LEATHER[h % LEATHER.length]!, tall = 236 + ((h >> 3) % 5) * 9, gone = b.id === sel;
+              const m = size(b.id), gone = b.id === sel;
               return (
-                <li key={b.id} className="shrink-0" style={{ width: 62 + (h % 3) * 5 }}>
-                  <button type="button" aria-pressed={gone} onClick={() => { setUp(false); setSel(b.id); }} className={cn("relative block w-full overflow-hidden rounded-t-[7px] rounded-b-[2px] transition-[transform,opacity,filter] duration-300 hover:-translate-y-2 hover:brightness-125 motion-reduce:transition-none", gone && "-translate-y-6 opacity-0")} style={{ height: tall, background: `linear-gradient(90deg, ${e}, ${a} 14%, ${c} 42%, ${a} 80%, ${e})`, boxShadow: "inset 0 7px 8px -5px rgba(255,230,190,.4), 3px 0 6px rgba(0,0,0,.55)" }}>
-                    <span aria-hidden className="absolute inset-x-0 top-3 h-[4px]" style={{ background: GOLD }} /><span aria-hidden className="absolute inset-x-0 top-[21px] h-px bg-[#d9b15f]" />
-                    <span aria-hidden className="absolute inset-x-0 bottom-[38px] h-px bg-[#d9b15f]" /><span aria-hidden className="absolute inset-x-0 bottom-8 h-[4px]" style={{ background: GOLD }} />
-                    <span className="absolute inset-x-1 top-7 bottom-11 flex items-center justify-center overflow-hidden"><span className="line-clamp-2 max-h-full rotate-180 text-center font-display text-[17px] leading-[1.15] font-medium text-[#FFEFC6] [text-shadow:0_1px_2px_rgba(0,0,0,.7)] [writing-mode:vertical-rl]">{b.title}</span></span>
-                    <span aria-hidden className="absolute inset-x-0 bottom-2 text-center text-[13px] text-[#F3DFA9]">♀&#xFE0E;</span>
-                  </button>
+                <li key={b.id} data-b={b.id} className="shrink-0" style={{ width: m.w, height: m.h }}>
+                  <button type="button" aria-pressed={gone} onClick={() => setSel(b.id)} className={cn("relative block h-full w-full rounded-t-[7px] rounded-b-[2px] shadow-[3px_0_6px_rgba(0,0,0,.55)] transition-[transform,filter] duration-300 hover:-translate-y-2 hover:brightness-125 motion-reduce:transition-none", gone && "opacity-0")}><Spine id={b.id} title={b.title} /></button>
                 </li>
               );
             })}
@@ -49,12 +86,11 @@ export function ReportShelf({ books, labels: t }: { books: ShelfBook[]; labels: 
           <button type="button" aria-label={t.back} onClick={put} className={cn("absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_45%,rgba(90,55,30,.72),rgba(12,6,10,.93))] transition-opacity duration-500", up ? "opacity-100" : "opacity-0")} />
           <div className="pointer-events-none relative flex flex-col items-center [perspective:1100px]">
             <span aria-hidden className={cn("absolute top-1/2 left-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(255,205,120,.55),transparent)] transition-opacity duration-700", up ? "opacity-100" : "opacity-0")} />
-            <Link href={`/account/reports/${cur.id}`} aria-label={`${t.open}: ${cur.title}`} className="pointer-events-auto relative block h-[246px] w-[176px] transition-transform duration-[750ms] ease-[cubic-bezier(.2,.85,.25,1.06)] [transform-style:preserve-3d] motion-reduce:transition-none" style={{ transform: up ? "rotateX(4deg) rotateY(24deg)" : "translateY(70px) scale(.8) rotateY(88deg)" }}>
+            <Link ref={book} href={`/account/reports/${cur.id}`} aria-label={`${t.open}: ${cur.title}`} className="pointer-events-auto relative block h-[246px] w-[176px] [transform-style:preserve-3d]" style={{ transform: FRONT }}>
               {/* Pages, spine and cover of the book */}
               <span aria-hidden className="absolute inset-y-[5px] right-0 left-0 bg-[#efe2c6] [transform:translateZ(-17px)]" />
               <span aria-hidden className="absolute inset-x-0 top-[5px] h-[34px] origin-top bg-[repeating-linear-gradient(#fff6df_0_1px,#d8c49c_1px_3px)] [transform:translateZ(17px)_rotateX(-90deg)]" />
-              <span aria-hidden className="absolute inset-y-0 left-0 w-[34px] origin-left rounded-l-[3px] [transform:translateZ(-17px)_rotateY(-90deg)_translateX(0)]" style={{ background: `linear-gradient(90deg, ${k}, ${d})` }} />
-              <span aria-hidden className="absolute inset-y-0 left-0 w-[34px] origin-left [transform:translateZ(17px)_rotateY(90deg)]" style={{ background: `linear-gradient(90deg, ${l}, ${k})` }}><span className="absolute inset-x-0 top-4 h-1" style={{ background: GOLD }} /><span className="absolute inset-x-0 bottom-9 h-1" style={{ background: GOLD }} /></span>
+              <span aria-hidden className="absolute top-0 left-0 block origin-top-left" style={{ width: size(cur.id).w, height: size(cur.id).h, transform: `translateZ(-${DEEP / 2}px) rotateY(-90deg) scale(${DEEP / size(cur.id).w}, ${TALL / size(cur.id).h})` }}><Spine id={cur.id} title={cur.title} /></span>
               <span className="absolute inset-0 flex flex-col items-center justify-between rounded-r-[5px] px-4 py-5 text-center shadow-[inset_0_0_30px_rgba(0,0,0,.35),0_24px_50px_rgba(0,0,0,.6)] [transform:translateZ(17px)]" style={{ background: `linear-gradient(115deg, ${k}, ${d} 9%, ${l} 48%, ${d})` }}>
                 <span aria-hidden className="absolute inset-2 rounded-[3px] border-2 border-[#E9C987]" /><span aria-hidden className="absolute inset-[13px] rounded-[2px] border border-[#E9C987]/60" />
                 <span aria-hidden className="text-[11px] tracking-[0.2em] text-[#FFE9B8]">House of Venus</span>

@@ -58,8 +58,9 @@ avviso della domenica, suono e microfono sul telefono, fluidità dei nuovi 3D su
 a. Chiedimi com'è andata sul telefono e correggi quello che non va.
 b. L'ELENCO NUMERATO in cima a docs/it/LISTA-LAVORI.md: fai SOLO quelle a cui dico sì. Devo ancora rispondere sulla 2 e
    sulle 14–57: chiedimele, NON cominciarle da solo (il 22/12 un «fai tutto» era stato preso come sì a tutto: sbagliato).
-c. Aspetta il mio sì: colonna «occasioni» sui capi (n. 18), cambio al database già scritto in
-   supabase/sql/2026-12-23_search_misses.sql (commentato, NON applicato: il controllo automatico l'ha fermato).
+c. Fatto il 23/12 sera: filtro per occasione nel negozio (colonna applicata dopo il mio sì) e tutti i 3D delle ultime due
+   sessioni rifiniti. Ogni 3D nuovo si inquadra con fitDistance (lib/stage3d-kit.ts) e si guarda anche a 470 px: il mio
+   telefono è largo così, e lì si vedevano i tagli.
 Incerte, per ora no: archivio delle sfilate, video lookbook. In pausa: vedi IDEE.md, «Da approvare, incerte e in pausa».
 ADOStudio AI è in pausa: ci concentriamo su House of Venus.
 

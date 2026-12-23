@@ -54,7 +54,7 @@ I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerc
 5. Vetrina «Ultima possibilità»: i pezzi riservati che tornano liberi.
 
 **Shop**
-6. Filtro per occasione: ufficio, cena, matrimonio, viaggio, casa.
+6. ✅ Filtro per occasione: ufficio, cena, matrimonio, viaggio, casa. (fatto il 23/12)
 7. ✅ «Quanto mi costa ogni volta che lo indosso»: il prezzo diviso per gli usi.
 8. ✅ Fai un'offerta su un capo, con risposta dal pannello.
 9. ✅ Prenota una videochiamata per vedere il capo dal vivo. *(scheda del capo, per email)*

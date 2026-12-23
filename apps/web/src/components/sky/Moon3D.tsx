@@ -4,7 +4,6 @@
 import { planetMap } from "@/lib/light-img";
 import { useLocale } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { DirectionalLight, Group } from "three";
 import { mountStage, PLANET_MAPS } from "@/lib/stage3d";
 import { PlayMark } from "@/components/ui/PlayMark";
 import { cn } from "@/lib/cn";
@@ -15,7 +14,8 @@ type Labels = { title: string; lead: string; slider: string; today: string; next
 export function Moon3D({ labels: t, phases, signs, className }: { labels: Labels; phases: string[]; signs: Record<string, string>; className?: string }) {
   const locale = useLocale();
   const host = useRef<HTMLDivElement>(null);
-  const light = useRef<{ l: DirectionalLight; g: Group } | null>(null);
+  /** Where the Sun is: read at every frame, so it is right even when the scene starts late. */
+  const sun = useRef<[number, number, number]>([0, 0.35, 6]);
   const [base, setBase] = useState<number | null>(null);
   const [shift, setShift] = useState(0);
   const [play, setPlay] = useState(false);
@@ -58,28 +58,20 @@ export function Moon3D({ labels: t, phases, signs, className }: { labels: Labels
       });
       const l = new THREE.DirectionalLight(0xfff6e6, 3.1);
       scene.add(l, new THREE.AmbientLight(0x8fa3c8, 0.09)); // the ashen light of the dark side
-      light.current = { l, g };
+      l.position.set(...sun.current);
       let ry = 0, rx = 0, hold = false;
       return {
         drag: (dx, dy) => { hold = true; ry += dx * 0.008; rx = Math.max(-0.9, Math.min(0.9, rx + dy * 0.006)); },
         release: () => { hold = false; },
         // Let go and it comes back to the face we always see.
-        frame: (dt) => { if (!hold) { ry -= ry * Math.min(1, dt * 1.6); rx -= rx * Math.min(1, dt * 1.6); } g.rotation.set(rx, ry, 0.05); },
-        dispose: () => { light.current = null; },
+        frame: (dt) => { l.position.set(...sun.current); if (!hold) { ry -= ry * Math.min(1, dt * 1.6); rx -= rx * Math.min(1, dt * 1.6); } g.rotation.set(rx, ry, 0.05); },
       };
     }, { fail: () => setWebgl(false) });
   }, []);
   useEffect(() => {
     if (!sky) return;
-    let n = 0;
-    const id = window.setInterval(() => { // the scene may start a little later than the numbers
-      const x = light.current;
-      if (x) { const a = (sky.angle * Math.PI) / 180; x.l.position.set(Math.sin(a) * 6, 0.35, -Math.cos(a) * 6); }
-      if (x || ++n > 40) window.clearInterval(id);
-    }, 60);
-    const x = light.current;
-    if (x) { const a = (sky.angle * Math.PI) / 180; x.l.position.set(Math.sin(a) * 6, 0.35, -Math.cos(a) * 6); }
-    return () => window.clearInterval(id);
+    const a = (sky.angle * Math.PI) / 180;
+    sun.current = [Math.sin(a) * 6, 0.35, -Math.cos(a) * 6];
   }, [sky]);
   useEffect(() => {
     if (!play) return;

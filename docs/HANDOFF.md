@@ -2887,3 +2887,8 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   4. Stained glass («B1»): the planets get lost on the coloured panes, also when chosen below: make them stand out.
   5. Moon's tide: a PLAY button under the bar with speeds (slow, normal, fast); if possible zoom and touching the water with the finger.
   6. Check and improve all the other 3D of the last two sessions; finish what is not finished.
+- 23/12 19:30 done, block 3 (branch tsc 302a8eb tsc157, 681f8ca tsc158, both exit 0):
+  - Occasions: migration `product_occasions` applied after his yes (column `products.occasions text[]`); `OCCASIONS` in `lib/catalog.ts`, chips in `components/admin/ProductEditor.tsx` (tab Shop) and in `components/shop/ShopBrowser.tsx` (`?occ=`).
+  - 3D: `PlanetChandelier`, `MatrixTree`, `StainedChart`, `MoonTide`, `SignMemory` (new back, `memoryStarBack` off by default) redone; `SignGem` and `Loom` redone with `cutStone` (new in `lib/stage3d-kit.ts`) and twisted yarn; `ScratchMoon` uses the real map of the Moon; wider framing for `Kaleidoscope`, `StairsStage`, `Suitcase`.
+  - Cause of the cuts: his phone is about 470 CSS px wide, only 390 and 1280 had been checked. Always frame with `fitDistance` and look at 470 too.
+- 23/12 19:03 owner (3 screenshots): letters of the reports are fine, but when you tap one the letter comes out at once: slower, so that it is seen rising. **Curtain** of the report: opens, then stops at the edges (top left and right) and disappears suddenly: must be fluid to the end. **3D books**: perfect until the book comes out; when it goes BACK to the shelf the movement is odd: it must really slide into its place. A little more polish if possible.
