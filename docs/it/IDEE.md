@@ -18,7 +18,7 @@ Tutte in tre lingue, per sito e HOV APP insieme, ognuna con il suo interruttore.
 59. **La bilancia di Venere** (scheda prodotto): metti su un piatto «mi serve» e sull'altro «mi piace»; ti aiuta a scegliere bene.
 60. **Il sigillo di ceralacca** (regali e lettere): il tuo segno si stampa nella cera calda e chiude la busta.
 61. ✅ (22/12) **La vetrata**: il tuo tema natale come vetro colorato, con la luce del Sole di oggi che ci passa dentro.
-62. **La marea della Luna**: un mare che sale e scende con la fase di oggi, e la riva dice cosa lasciare andare.
+62. ✅ **La marea della Luna**: un mare che sale e scende con la fase di oggi, e la riva dice cosa lasciare andare. *(Astrologia)*
 63. **L'astrolabio**: lo strumento antico che funziona davvero, con il cielo di stasera sopra la tua città.
 64. ✅ **La libreria dei report** (Account): ogni report è un libro dorato sullo scaffale; lo tiri fuori e si apre.
 65. ✅ (22/12) **La cupola delle 78 carte**: entri in una sala con tutte le carte intorno, giri lo sguardo e ne tocchi una.
@@ -27,23 +27,23 @@ Tutte in tre lingue, per sito e HOV APP insieme, ognuna con il suo interruttore.
 68. **Il filo d'oro** (scheda prodotto): il viaggio del capo come un filo nello spazio, dalla prima casa fino a te.
 69. **Il ventaglio delle palette**: dodici stecche, dodici segni; lo apri con un gesto e scegli i colori.
 70. **La via dei tessuti**: un globo con le rotte da cui arrivano seta, cashmere, lino e pizzo.
-71. **Il labirinto**: lo percorri con il dito pensando a una domanda; al centro trovi una frase.
+71. ✅ **Il labirinto**: lo percorri con il dito pensando a una domanda; al centro trovi una frase. *(Tarocchi)*
 72. **La fontana dei desideri** (luna nuova): lanci una moneta con un'intenzione, e alla luna piena torna a galla.
 73. **Il libro che si alza**: la storia del tuo segno come un libro illustrato con le scene di carta che si alzano.
 74. **Il giradischi dei pianeti**: un disco per ogni giorno della settimana, con la luce e il ritmo del suo pianeta.
 75. **L'uovo di gioiello** (sorprese): un uovo smaltato che si apre e nasconde un premio, uno sconto o una carta.
 
 ### 10 idee interattive
-I1. **Suona il tuo cielo**: i pianeti del tuo tema diventano note su un cerchio; tocchi e nasce la tua melodia.
-I2. **La tua costellazione**: scrivi il nome, le lettere diventano stelle e la salvi come immagine.
+I1. ✅ **Suona il tuo cielo**: i pianeti del tuo tema diventano note su un cerchio; tocchi e nasce la tua melodia. *(Astrologia)*
+I2. ✅ **La tua costellazione**: scrivi il nome, le lettere diventano stelle e la salvi come immagine. *(Numerologia)*
 I3. ✅ **Gratta la Luna**: ogni giorno una luna d'argento da grattare con il dito, sotto c'è il consiglio del giorno.
 I4. **Soffia sulla candela**: esprimi un desiderio e soffia vicino al microfono; la fiamma si spegne davvero.
 I5. ✅ **Il memory dei segni**: trova le coppie fra simbolo e segno, con il tuo record.
-I6. **Il puzzle della carta**: la carta del giorno a pezzi da ricomporre, poi si legge.
-I7. **Il gioco dei colori**: ti mostro tre tinte, tu trovi quella che manca all'outfit; impari ad abbinare.
-I8. **Il quiz a tempo «vero o falso»** su tessuti e cura dei capi: dieci domande, un minuto.
+I6. ✅ **Il puzzle della carta**: la carta del giorno a pezzi da ricomporre, poi si legge. *(Tarocchi)*
+I7. ✅ **Il gioco dei colori**: ti mostro tre tinte, tu trovi quella che manca all'outfit; impari ad abbinare. *(Astrologia)*
+I8. ✅ **Il quiz a tempo «vero o falso»** su tessuti e cura dei capi: dieci domande, un minuto. *(pagina della cura)*
 I9. **La bussola dell'outfit**: giri il telefono e la bussola punta verso colore, forma e tessuto di oggi.
-I10. **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio e nasce il tuo segno personale.
+I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio e nasce il tuo segno personale. *(Numerologia)*
 
 ### 60 novità per sito, pannello e app
 **Home**
@@ -59,45 +59,45 @@ I10. **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio 
 8. ✅ Fai un'offerta su un capo, con risposta dal pannello.
 9. Prenota una videochiamata per vedere il capo dal vivo.
 10. Misure messe a confronto con un capo che hai già nell'armadio.
-11. Quanta acqua e quanta CO₂ risparmi scegliendo un capo di seconda mano, con la fonte.
+11. Quanta acqua e quanta CO₂ risparmi scegliendo un capo di seconda mano, con la fonte. ⏸ *(da decidere con te: dal 27/9/2026 le regole europee sulle frasi «ecologiche» sono severe. Fonti trovate: studio EuRIC 2023 (circa 3 kg di CO₂ in meno per capo riusato) e Università di Utrecht 2024 (fino al 42% di impatto in meno sul clima). Si può mettere solo con la fonte e senza promesse sul singolo capo.)*
 12. ✅ (22/12) Avviso «è sceso di prezzo» per i preferiti.
 13. Scheda del capo da stampare, con foto, misure e cura.
 
 **Venere e astrologia**
 14. «Venere in due minuti»: spiegazione illustrata per chi parte da zero.
 15. Il segno di Venere di persone famose, con ricerca per nome.
-16. Calendario delle retrogradazioni da aggiungere al telefono.
-17. Le date dell'anno in cui Venere torna nel tuo segno.
+16. ✅ Calendario delle retrogradazioni da aggiungere al telefono. *(c'era già, in Astrologia)*
+17. ✅ Le date dell'anno in cui Venere torna nel tuo segno. *(c'era già, pagine dei segni)*
 18. Pagina di ogni aspetto fra pianeti, con esempi di stile.
 19. Mappa «dove vivere bene»: i luoghi in cui la tua Venere è forte.
 
 **Tarocchi**
-20. La carta ombra: quella che ti mette alla prova, e come fartela amica.
+20. ✅ La carta ombra: quella che ti mette alla prova, e come fartela amica. *(Matrice)*
 21. «La carta che torna»: quando una carta ti esce tre volte in un mese, una lettura speciale.
 22. Stesa da condividere con un'amica, che la gira dal suo telefono.
-23. «Impara una carta al giorno», con ripasso.
-24. Confronto fra i mazzi: la stessa carta in tutti gli stili.
+23. ✅ «Impara una carta al giorno», con ripasso. *(Tarocchi)*
+24. ✅ Confronto fra i mazzi: la stessa carta in tutti gli stili. *(Tarocchi)*
 25. Stesa da tre minuti prima di dormire.
 
 **Numerologia e matrice**
 26. ✅ Date buone per firmare, partire, sposarsi.
-27. Numeri mancanti nel nome e come compensarli con i colori.
+27. ✅ Numeri mancanti nel nome e come compensarli con i colori. *(Numerologia)*
 28. ✅ Il numero della tua attività o del tuo marchio.
 29. ✅ Matrice dei bambini, con parole dolci per i genitori.
-30. Poster della matrice da stampare.
+30. ✅ Poster della matrice da stampare. *(Matrice)*
 31. Mini corso di numerologia in sette lezioni.
 
 **Account**
 32. Festa del club: un piccolo regalo quando sali di livello.
-33. Un diario solo per carte, rituali, note e letture.
+33. ✅ Un diario solo per carte, rituali, note e letture. *(app › Diario)*
 34. Il tuo armadio: capi comprati, quando li hai indossati, cura.
 35. Emblema del segno come foto del profilo.
 36. Notifiche da scegliere una per una.
 37. Accesso con impronta o viso.
 
 **Journal, Extra e pagine generali**
-38. «Salva per dopo» negli articoli.
-39. Citazioni degli articoli come immagini per le Storie.
+38. ✅ «Salva per dopo» negli articoli. *(c'era già)*
+39. ✅ Citazioni degli articoli come immagini per le Storie. *(articoli del Journal)*
 40. Risposta «ti è stata utile?» che porta le domande irrisolte nel pannello.
 41. ✅ (22/12) Pagina stampa e collaborazioni.
 42. ✅ Giro guidato del sito in cinque passi, la prima volta.
@@ -105,12 +105,12 @@ I10. **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerchio 
 44. Musica d'atmosfera leggera, spenta di partenza.
 
 **HOV APP**
-45. Riepilogo della settimana ogni domenica.
+45. ✅ Riepilogo della settimana ogni domenica. *(app › La tua settimana)*
 46. Outfit del giorno composto dai capi del tuo armadio.
 47. Serie di giorni con un giorno di riposo che non la rompe.
 48. Promemoria gentile all'ora che scegli tu, uno al giorno e basta.
 49. Modalità «una mano»: comandi in basso.
-50. Ricerca dentro l'app.
+50. ✅ Ricerca dentro l'app. *(c'era già, in Altro)*
 
 **Pannello**
 51. ✅ Note e promemoria sulla scheda di ogni cliente («richiamare il 3 gennaio»).

@@ -1,5 +1,6 @@
 # Prompt per i 56 arcani minori nello stile House of Venus
 
+> ✅ **23/12/2026: tutte le 56 carte sono online** (`~/hov-files/public/decks/venus/`, grandi in `hd/`). I prompt restano qui per rifarne una.
 > 22/12/2026, versione 2 (con immagine di riferimento). **Li genera Adonis** in Higgsfield con le sue generazioni illimitate: Claude non ne genera.
 > Formato 2:3. Prima immagine caricata: `https://houseofvenus.pl/media/tarot/03.jpg` (l'Imperatrice). Nel prompt è richiamata con il tag `@[Image 1](image_1)`; altre forme: `@Image 1`, `@image1`.
 > Il codice tra parentesi quadre serve a ritrovare ogni immagine con `show_generations`; vale l'ultima generata per ogni codice.

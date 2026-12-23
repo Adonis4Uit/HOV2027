@@ -19,7 +19,7 @@ Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05�
 **Prossimi lavori, nell'ordine approvato il 22/12 alle 12:15** (dettagli in `IDEE.md`)
 8. ✅ Punti 26–28 (22/12): testata unica, margini unici, «Continua da qui», riquadro unico per le liste vuote; Admin › Sezioni › Pagine interne. Da guardare sul telefono.
 9. Quello che non va nelle prove qui sopra.
-10. ✅ 56 carte dei tarocchi (22/12): una pagina per carta, galleria per seme, editor in Admin › Oracolo › Arcani minori. Croce celtica con 78 carte: fatta (22/12). Restano: arcani minori nell'HOV APP; disegni nello stile della casa: li genera Adonis in Higgsfield con i prompt di `PROMPT-ARCANI-MINORI.md`; quando scrive «carte pronte» si copiano sul sito.
+10. ✅ 56 carte dei tarocchi (22/12): una pagina per carta, galleria per seme, editor in Admin › Oracolo › Arcani minori. Croce celtica con 78 carte: fatta (22/12). Anche nell'app e con i disegni della casa (23/12).
 11. ✅ Pacchetto «cielo» (22/12): affinità tra due temi e gruppo, il mio cielo nel tempo (transiti di un anno, ritorno della Luna, Luna progressa), anno dell'amore. Restano: le stesse pagine nell'HOV APP; prova con il tuo account.
 12. ✅ Pacchetto 3D (22/12): fatte tutte le 50 idee tranne le tre in pausa (11, 21, 28). Nomi delle città in italiano e polacco: fatto.
    Nella HOV APP: stanza «Il cielo» e «Da fare adesso» in Io (22/12).
@@ -28,12 +28,15 @@ Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05�
 12c. ✅ (22/12) Sito controllato pagina per pagina e migliorato: testi piccoli più grandi, indice nelle pagine lunghe, doppioni tolti, data di nascita scritta una volta sola, errore della Home corretto.
 13. ✅ Pacchetto pannello (22/12): pagina «Oggi» con da fare, registro delle modifiche con «annulla», salute del sito. Da provare con il tuo account.
 14. ✅ (22/12) Pannello a 390 px con dati veri · carta SOS e «Trenta giorni di Venere» nell'app · un report al mese nel Premium. Da provare: l'ordine di un report con un account Premium vero.
-14h. **ADESSO** (Adonis, 22/12 19:06, «fai tutto»): tutte le idee ancora aperte della lista, a blocchi, sito e app insieme. Le 95 idee nuove sono in IDEE.md, in cima.
+14h. **ADESSO** (Adonis, 22/12 19:06 «fai tutto», ripetuto il 23/12 alle 13:44: «continua con tutto da completare e finire»): tutte le idee ancora aperte della lista, a blocchi, sito e app insieme. Le 95 idee nuove sono in IDEE.md, in cima.
 14j. ✅ (22/12 notte) Le 11 correzioni delle 20:31: scala 3D, medaglie, libreria, armadio, «AI al lavoro», token passo per passo, PDF, scatola dei ricordi, pagina e PDF della lettura, elenco, «Fai un'offerta» acceso.
 14i. ✅ (22/12 sera) Blocco «fai tutto»: dadi del cielo, clessidra, caleidoscopio, nove gradini, date buone, matrice bambini e marchi, gratta la Luna, memory, saluto in Home, giro guidato, prezzo per uso, offerte (spente), libreria dei report; pannello: promemoria, contenuti mancanti, copia di sicurezza.
     Da provare con il tuo account: promemoria, «Contenuti», copia di sicurezza, libreria dei report. Da decidere: accendere «Fai un'offerta»?
     ✅ (22/12 notte) Sala delle 78 carte, vetrata del tema, poster della matrice, valigia, telaio, avviso «è sceso di prezzo», diario unico, pagina stampa.
-    ⏸ **Riepilogo della domenica nell'app**: aspetta il sì di Adonis su Supabase (colonna `profiles.week_recap`, funzione `week_tick`, una riga in più in `hov_daily`). La domanda del 22/12 ore 21:20 è scaduta senza risposta, NON è stato applicato nulla.
+    ✅ (23/12) **Le 56 carte della casa online**, sito e app, in versione leggera; tocco = carta grande. Solo l'Otto di Denari aveva 9 monete: ritoccato, nulla da rifare.
+    ✅ (23/12) **La tua settimana** nell'app (/hovapp/week); avviso della domenica solo per chi lo accende. Da provare domenica con il tuo account.
+    ✅ (23/12) **La stanza dei giochi** nell'app (/hovapp/play) e, sul sito: impara una carta, puzzle, carta ombra, mazzi a confronto, nome tra le stelle, sigillo, vero o falso sui tessuti.
+    ✅ (23/12) Marea della Luna (3D), suona il tuo cielo, gioco dei colori, labirinto, numeri mancanti nel nome, frase di un articolo come immagine.
     Prossimo blocco: le altre idee di IDEE.md non ancora segnate con ✅, in ordine.
 14d. ✅ (Adonis, 22/12 17:57): continuare con migliorie e idee, ottimizzare il codice, sistemare grafica e 3D; concentrarsi sul sito e portare tutto anche nell'app.
 14g. ✅ (22/12, 18:45) Indice anche nel PDF dei report, con i numeri di pagina. Da provare: scarica il PDF di un report lungo.
