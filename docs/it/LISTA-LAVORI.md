@@ -3,6 +3,15 @@
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
 > riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 23/12/2026, sessione 40 in corso.
 
+## DA FARE ADESSO (richieste del 23/12 ore 23:53)
+
+- [ ] Studiare i due siti di Kajka (Pinterest e dantebusimba.com) e dire cosa si può includere
+- [ ] Controllare la matrice del destino: lei l'ha studiata in modo diverso
+- [ ] Riorganizzare il sito: Venere del segno, colori, palette, vestire e moda davanti; l'astrologia dopo. Niente si cancella
+- [ ] Menu divisi in due nell'editor: desktop e telefono (hamburger, anche tablet), con sottomenu, 5 effetti di apertura, simbolo che gira, caratteri e misure, parte bassa del menu personalizzabile
+- [ ] Idee approvate: 19, 20, 21, 27, 28, 30, 33, 37, 41, 42, 44, 45, 46, 47, 50, 51, 52, 53, 55, 56, 57 (le altre aspettano)
+- [ ] Poi finire e rifinire quello che è rimasto a metà
+
 ## FATTO (23/12 ore 18:40, richieste di Adonis con 6 screenshot)
 
 - [x] Colonna «occasioni» su Supabase e filtro nel negozio (n. 18). Si segnano in Admin › Prodotti › un capo › Negozio
@@ -73,54 +82,54 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 16. «Cosa è cambiato dall'ultima volta»
 17. Vetrina «Ultima possibilità» per i pezzi che tornano liberi
 18. ✅ Filtro per occasione: ufficio, cena, matrimonio, viaggio, casa
-19. Pagina «Venere in due minuti»
-20. Ricerca per nome fra i personaggi famosi
-21. Una pagina per ogni aspetto fra pianeti
+19. 👍 (sì del 23/12) Pagina «Venere in due minuti»
+20. 👍 (sì del 23/12) Ricerca per nome fra i personaggi famosi
+21. 👍 (sì del 23/12) Una pagina per ogni aspetto fra pianeti
 22. Mappa «dove vivere bene»
 23. Stesa di carte condivisa con un'amica
 24. Mini corso di numerologia in sette lezioni
 25. Nome di nascita contro nome attuale
 26. Domande guidate della matrice salvate nel diario
-27. Modalità lezione della matrice
-28. «Chiedi alla carta»
+27. 👍 (sì del 23/12) Modalità lezione della matrice
+28. 👍 (sì del 23/12) «Chiedi alla carta»
 29. Musica d'atmosfera, spenta di partenza
-30. Popup di benvenuto con il calcolo di Venere
+30. 👍 (sì del 23/12) Popup di benvenuto con il calcolo di Venere
 31. ✅ Transizioni più fluide fra le pagine (fatta il 23/12 sera con gli effetti nuovi)
 32. Pagina eventi e dirette con iscrizione
-33. Lettura dal vivo da prenotare
+33. 👍 (sì del 23/12) Lettura dal vivo da prenotare
 34. Email gentile per il carrello abbandonato
 35. «Look completo» a prezzo pacchetto
 
 ### Account e app
 
 36. Regalo quando sali di livello nel club
-37. Il tuo armadio: quando hai indossato i capi e come curarli
+37. 👍 (sì del 23/12) Il tuo armadio: quando hai indossato i capi e come curarli
 38. Emblema del segno come foto del profilo
 39. Accesso con impronta o viso
 40. Tema e carattere personali
-41. Outfit del giorno dai capi del tuo armadio
-42. Promemoria all'ora che scegli tu
+41. 👍 (sì del 23/12) Outfit del giorno dai capi del tuo armadio
+42. 👍 (sì del 23/12) Promemoria all'ora che scegli tu
 43. Carta del giorno con notifica
-44. Modalità «una mano»
+44. 👍 (sì del 23/12) Modalità «una mano»
 
 ### Report e letture
 
-45. Ascoltare il report a voce
-46. Domande su un paragrafo del report, a Venus Point
-47. Edizione stampata del report
+45. 👍 (sì del 23/12) Ascoltare il report a voce
+46. 👍 (sì del 23/12) Domande su un paragrafo del report, a Venus Point
+47. 👍 (sì del 23/12) Edizione stampata del report
 48. Rifare lo stesso report ogni anno con lo sconto
 49. Statistiche per chi scrive le letture
 
 ### Pannello
 
-50. Pagina di campagna in pochi minuti
-51. «Ti è stata utile?» con le domande irrisolte nel pannello
-52. Centro avvisi unico con «già visto»
-53. Ricerca dentro i testi di report e letture
+50. 👍 (sì del 23/12) Pagina di campagna in pochi minuti
+51. 👍 (sì del 23/12) «Ti è stata utile?» con le domande irrisolte nel pannello
+52. 👍 (sì del 23/12) Centro avvisi unico con «già visto»
+53. 👍 (sì del 23/12) Ricerca dentro i testi di report e letture
 54. Punteggio automatico di qualità dei report
-55. Rigenerare in blocco i report di prova
-56. Ruoli più fini: solo letture, solo shop, solo social
-57. Scheda del capo compilata dalla foto
+55. 👍 (sì del 23/12) Rigenerare in blocco i report di prova
+56. 👍 (sì del 23/12) Ruoli più fini: solo letture, solo shop, solo social
+57. 👍 (sì del 23/12) Scheda del capo compilata dalla foto
 
 La 18 (occasioni sui capi) ha avuto il suo sì il 23/12 alle 18:40: fatta.
 
