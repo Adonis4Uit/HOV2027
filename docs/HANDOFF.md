@@ -2900,3 +2900,8 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - 23/12 19:15 owner (screenshot of /astrology, top): the block «Live · updated every hour / The sky today» must stand out more and be prettier; the button «The live sky full screen» needs something animated that says there is a 3D inside; «Enter the planetarium» is plain and ugly: a small turning planet; both side by side, with «3D» written. Then a real divider in House of Venus style before the Moon and the rest.
 - 23/12 19:17 owner (screenshot of the planetarium, `components/sky/SkyDome.tsx`): nice, but make it MUCH more beautiful and advanced: more realistic, more options, zoom (also + and − buttons), stars, planets and other things can be tapped, very interactive, an animated hint that you can turn 360°. «Un super mega upgrade.»
   Order agreed: 1 white flash and effects, 2 «The sky today», 3 planetarium, 4 Venus page.
+- 23/12 19:29 owner (3 screenshots, /en/venus/gemini):
+  a. The «story teller» (`components/venus/PopUpBook.tsx`): improve and enlarge it a lot; the passage from one scene to the next is ugly: it must open and close like a real pop-up book, fluid, never stuck.
+  b. Above the kaleidoscope there is the papyrus that unrolls (`SignTapestry.tsx`): its opening is not good. The title and the text of the kaleidoscope, now under it, must go ABOVE it; dividers above and below too.
+  c. BUG: some 3D do not start, or start only when scrolling/loading: in the screenshot the stone of the sign (agate) was stuck and could not be touched.
+- 23/12 19:30 owner: under the papyrus, «Roll it up» must be a nice animated sign, with an animated arrow that shows it closes the roll.

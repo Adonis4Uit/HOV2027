@@ -11,7 +11,7 @@ import { PALETTES } from "@/lib/style";
 
 const G = [..."♈♉♊♋♌♍♎♏♐♑♒♓"];
 
-export function Kaleidoscope({ sign, name, app = false, className }: { sign: Sign; name: string; app?: boolean; className?: string }) {
+export function Kaleidoscope({ sign, name, className }: { sign: Sign; name: string; app?: boolean; className?: string }) {
   const t = useTranslations("Kaleidoscope");
   const box = useRef<HTMLDivElement>(null), keep = useRef<(() => string | null) | null>(null), sides = useRef(8);
   const [n, setN] = useState(8);
@@ -74,17 +74,15 @@ export function Kaleidoscope({ sign, name, app = false, className }: { sign: Sig
   if (off) return null;
   const chip = (on: boolean) => cn("min-h-11 min-w-11 rounded-full border px-4 text-[14px] transition-colors", on ? "border-gold bg-gold/15" : "border-hairline hover:border-gold");
   return (
-    <div className={cn("grid items-center gap-8", !app && "md:grid-cols-[minmax(0,520px)_minmax(0,1fr)] md:gap-14", className)}>
-      <div className="relative mx-auto aspect-square w-full max-w-[520px] rounded-full p-[10px] shadow-[0_40px_90px_-40px_rgba(0,0,0,.75)] [background:conic-gradient(from_40deg,#6b4a1e,#f3e2b8,#a9782f,#fff1cc,#8a6128,#f3e2b8,#6b4a1e)]">
+    <div className={cn("mx-auto flex max-w-[760px] flex-col items-center text-center", className)}>
+      <p className="text-[12px] tracking-[0.24em] text-muted uppercase">{t("kicker")}</p>
+      <h2 className="mt-3 font-display text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[0.95]">{t("title", { sign: name })}</h2>
+      <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">{t("lead")}</p>
+      <div role="group" aria-label={t("mirrors")} className="mt-6 flex flex-wrap items-center justify-center gap-2"><span className="mr-1 text-[15px] text-muted">{t("mirrors")}</span>{[6, 8, 12].map((k) => <button key={k} type="button" aria-pressed={n === k} onClick={() => setN(k)} className={chip(n === k)}>{k}</button>)}</div>
+      <div className="relative mt-8 aspect-square w-full max-w-[560px] rounded-full p-[10px] shadow-[0_40px_90px_-40px_rgba(0,0,0,.75)] [background:conic-gradient(from_40deg,#6b4a1e,#f3e2b8,#a9782f,#fff1cc,#8a6128,#f3e2b8,#6b4a1e)]">
         <div ref={box} role="img" aria-label={t("alt", { sign: name })} className="absolute inset-[10px] overflow-hidden rounded-full bg-[#120d18] ring-4 ring-[#1a1320] [&>canvas]:rounded-full" />
       </div>
-      <div>
-        <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>
-        <h2 className="mt-3 font-display text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[0.95]">{t("title", { sign: name })}</h2>
-        <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">{t("lead")}</p>
-        <div role="group" aria-label={t("mirrors")} className="mt-6 flex flex-wrap items-center gap-2"><span className="mr-1 text-[14px] text-muted">{t("mirrors")}</span>{[6, 8, 12].map((k) => <button key={k} type="button" aria-pressed={n === k} onClick={() => setN(k)} className={chip(n === k)}>{k}</button>)}</div>
-        <button type="button" onClick={save} className="mt-5 min-h-12 rounded-full bg-ink px-7 text-[14px] text-bg transition-colors hover:bg-plum hover:text-white">{t("save")}</button>
-      </div>
+      <button type="button" onClick={save} className="mt-8 min-h-12 rounded-full bg-ink px-7 text-[15px] text-bg transition-colors hover:bg-plum hover:text-white">{t("save")}</button>
     </div>
   );
 }

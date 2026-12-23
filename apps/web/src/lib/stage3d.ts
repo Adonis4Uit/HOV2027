@@ -19,20 +19,36 @@ export type StageParts = {
 };
 export const PLANET_MAPS = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/planets/";
 
+type Job = { el: HTMLElement; since: number; run: () => Promise<void> };
+const jobs = new Set<Job>();
+let moved = -1e9, busy = false, timer = 0;
+if (typeof window !== "undefined") addEventListener("scroll", () => { moved = performance.now(); }, { passive: true, capture: true });
+/** Starts the waiting scene closest to the middle of the screen, when the page is still (or it has waited long enough). */
+function next() {
+  if (busy || !jobs.size) return;
+  window.clearTimeout(timer);
+  const now = performance.now(), mid = innerHeight / 2, far = (j: Job) => { const b = j.el.getBoundingClientRect(); return Math.max(0, b.top - mid, mid - b.bottom); };
+  const j = [...jobs].sort((a, b) => far(a) - far(b))[0]!;
+  if (now - moved < 110 && now - j.since < 700) { timer = window.setTimeout(next, 60); return; }
+  jobs.delete(j); busy = true;
+  void j.run().catch(() => {}).finally(() => { busy = false; timer = window.setTimeout(next, 40); });
+}
+
 export function mountStage(el: HTMLElement, build: (s: Stage) => StageParts, o: { fov?: number; z?: number; touch?: "pan-y" | "none"; fail?: () => void } = {}): () => void {
   let stop = false, clean = () => {};
+  el.classList.add("hov-3dwait"); // a small turning ring until the first picture is there
   const start = async () => {
     let THREE: typeof T, renderer: T.WebGLRenderer;
     try {
       THREE = await import("three");
       if (stop) return;
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    } catch { o.fail?.(); return; }
+    } catch { el.classList.remove("hov-3dwait"); o.fail?.(); return; }
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     const dom = renderer.domElement;
-    dom.className = "block h-full w-full cursor-grab active:cursor-grabbing";
+    dom.className = "hov-3dcanvas block h-full w-full cursor-grab active:cursor-grabbing";
     dom.style.touchAction = o.touch ?? "pan-y";
     el.appendChild(dom);
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(o.fov ?? 32, 1, 0.1, 100);
@@ -59,19 +75,21 @@ export function mountStage(el: HTMLElement, build: (s: Stage) => StageParts, o: 
     const up = () => { if (!down) return; down = false; parts.release?.(); };
     dom.addEventListener("pointerdown", press);
     addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up);
-    let vis = true, raf = 0, last = 0, total = 0;
+    let vis = true, raf = 0, last = 0, total = 0, shown = false, look = 0;
     const loop = (now: number) => {
       raf = vis ? requestAnimationFrame(loop) : 0;
       const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
       last = now; total += dt;
       parts.frame?.(dt, total);
       renderer.render(scene, camera);
+      if (!shown) { shown = true; el.classList.remove("hov-3dwait"); dom.classList.add("is-on"); }
+      if (now - look > 900) { look = now; seat.check(); }
     };
     const io = new IntersectionObserver(([e]) => { vis = !!e?.isIntersecting; if (vis && !raf) { last = 0; raf = requestAnimationFrame(loop); } });
     io.observe(el);
+    // Awake a little before it is seen, so it is never caught empty. If the card cannot be had back, the scene is built again.
+    const seat = glSeat(renderer, scene, () => { if (stop) return; clean(); clean = () => {}; el.classList.add("hov-3dwait"); wait(); });
     raf = requestAnimationFrame(loop);
-    // Awake a little before it is seen, so it is never caught empty.
-    const seat = glSeat(renderer, scene);
     const near = new IntersectionObserver(([e]) => seat.see(!!e?.isIntersecting), { rootMargin: "350px" });
     near.observe(el);
     clean = () => {
@@ -90,9 +108,17 @@ export function mountStage(el: HTMLElement, build: (s: Stage) => StageParts, o: 
       dom.remove();
     };
   };
-  const first = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { first.disconnect(); void start(); } }, { rootMargin: "250px" });
-  first.observe(el);
-  return () => { stop = true; first.disconnect(); clean(); };
+  // Its turn: scenes start one at a time, not while the page is running under the finger, and only if they are still near.
+  let job: Job | null = null, first: IntersectionObserver | null = null;
+  const wait = () => {
+    first = new IntersectionObserver(([e]) => {
+      if (e?.isIntersecting) { job ??= { el, since: performance.now(), run: () => { job = null; first?.disconnect(); first = null; return stop ? Promise.resolve() : start(); } }; jobs.add(job); next(); }
+      else if (job) { jobs.delete(job); job = null; }
+    }, { rootMargin: "250px" });
+    first.observe(el);
+  };
+  wait();
+  return () => { stop = true; if (job) jobs.delete(job); first?.disconnect(); el.classList.remove("hov-3dwait"); clean(); };
 }
 
 /** A small studio of lights to reflect in stones and metals. */

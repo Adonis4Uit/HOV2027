@@ -20,6 +20,9 @@
 - [ ] (19:13) Pagina Venere più ricca: le cose sulla Venere già create, banner piccoli in mezzo alla pagina verso le altre sezioni
 - [ ] (19:15) Astrologia, «Il cielo di oggi»: più in risalto, i due pulsanti fianco a fianco con un piccolo 3D animato e la scritta 3D, divisore House of Venus sotto
 - [ ] (19:17) Planetario, super aggiornamento: realistico, zoom con + e − e due dita, stelle e pianeti da toccare con la loro scheda, invito animato a girare a 360°, più opzioni
+- [ ] (19:29) Difetto: alcuni 3D non partono o si bloccano mentre si scorre (visto sulla pietra del segno)
+- [ ] (19:29) Libro pop-up: più scene, si chiude e si riapre come un libro vero, fluido
+- [ ] (19:29) Papiro che si srotola meglio; titolo e testo sopra il caleidoscopio; divisori sopra e sotto
 - [ ] Da provare sul telefono vero (fluidità, dito nell'acqua, zoom)
 
 ## ELENCO NUMERATO (23/12 ore 17:50, controllato nel codice, mandato ad Adonis)

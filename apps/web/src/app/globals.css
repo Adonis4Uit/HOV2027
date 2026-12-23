@@ -431,6 +431,23 @@ html[data-bottombar] .hov-dock { bottom: calc(5rem + env(safe-area-inset-bottom)
 /* The bottom bar is its own layer: it never moves or blinks while pages change under it. */
 .hov-bottombar { transform: translateZ(0); contain: layout paint; }
 
+/* A 3D scene that is getting ready (lib/stage3d.ts): a small gold ring turns until the first picture, which then comes up softly. */
+.hov-3dwait::after { content: ""; position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px; border-radius: 50%; border: 2px solid rgba(201, 164, 106, .25); border-top-color: #c9a46a; animation: hov-spin .9s linear infinite; pointer-events: none; }
+.hov-3dwait:not(.absolute, .relative, .fixed, .sticky) { position: relative; }
+.hov-3dcanvas { opacity: 0; transition: opacity .45s ease-out; }
+.hov-3dcanvas.is-on { opacity: 1; }
+
+/* The button of the tapestry (SignTapestry.tsx): a small roll that closes (arrow up) or opens (arrow down), over and over. */
+@keyframes hov-roll-arrow { 0%, 15% { transform: translateY(7px); opacity: 0; } 35% { opacity: 1; } 75% { transform: translateY(-6px); opacity: 1; } 92%, 100% { transform: translateY(-9px); opacity: 0; } }
+@keyframes hov-roll-cloth { 0%, 18% { transform: scaleY(1); } 78%, 90% { transform: scaleY(.22); } 100% { transform: scaleY(1); } }
+@keyframes hov-roll-bar { 0%, 18% { transform: translateY(0); } 78%, 90% { transform: translateY(-25px); } 100% { transform: translateY(0); } }
+.hov-rollbtn__arrow { transform-origin: 36px 36px; animation: hov-roll-arrow 2.6s ease-in-out infinite; }
+.hov-rollbtn__cloth { transform-origin: 36px 20px; animation: hov-roll-cloth 2.6s cubic-bezier(.45, .05, .3, 1) infinite; }
+.hov-rollbtn__roll { animation: hov-roll-bar 2.6s cubic-bezier(.45, .05, .3, 1) infinite; }
+.hov-rollbtn:not([data-open]) :is(.hov-rollbtn__cloth, .hov-rollbtn__roll) { animation-direction: reverse; }
+.hov-rollbtn:not([data-open]) .hov-rollbtn__arrow { rotate: 180deg; }
+@media (prefers-reduced-motion: reduce) { .hov-rollbtn__arrow, .hov-rollbtn__cloth, .hov-rollbtn__roll { animation: none; } }
+
 /* Printing one part of a page (PrintButton): everything else is hidden, colours kept. */
 @media print {
   html.hov-print body * { visibility: hidden !important; }

@@ -4,6 +4,7 @@ import { CapsuleMetals } from "@/components/venus/CapsuleMetals";
 import { FabricAtelier } from "@/components/venus/FabricAtelier";
 import { VenusTraits } from "@/components/venus/VenusTraits";
 import { localTraits } from "@/lib/venus-traits-server";
+import { HouseDivider } from "@/components/ui/HouseDivider";
 import { Kaleidoscope } from "@/components/venus/Kaleidoscope";
 import { Constellation } from "@/components/venus/Constellation";
 import { MagicMirror } from "@/components/venus/MagicMirror";
@@ -261,7 +262,11 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
           labels={{ kicker: tt("kicker"), roll: tt("roll"), unroll: tt("unroll") }}
         />
       )}
-      {stg.features.kaleidoscope !== false && <section id="kaleidoscope" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><Kaleidoscope sign={sign as Sign} name={signs[sign] ?? sign} /></section>}
+      {stg.features.kaleidoscope !== false && <>
+        <HouseDivider className="pt-20 md:pt-28" />
+        <section id="kaleidoscope" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x py-14 md:py-20"><Kaleidoscope sign={sign as Sign} name={signs[sign] ?? sign} /></section>
+        <HouseDivider />
+      </>}
       {stg.features.constellation !== false && <section id="stars" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><Constellation sign={sign as Sign} name={signs[sign] ?? sign} labels={{ kicker: tk("kicker"), title: tk("title", { sign: signs[sign] ?? sign }), lead: tk("lead"), draw: tk("draw"), again: tk("again"), done: tk("done"), count: tk("count") }} /></section>}
       {stg.features.signGem !== false && <SignGem sign={sign as Sign} stones={Object.fromEntries(SIGNS.map((s) => [s, tr(`${s}.stone`)]))} signs={signs} signsIn={signsIn} labels={scenes.raw("gem") as never} shop={shopOn} className="pt-20 md:pt-28" />}
       {stg.features.iconsVenus !== false && <div id="icons" className="scroll-mt-32"><StyleIconsBlock sign={sign as Sign} allOn={stg.plus.tools.icons} className="pt-20 md:pt-28" /></div>}
