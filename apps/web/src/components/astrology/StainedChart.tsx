@@ -8,11 +8,17 @@ import { offerBirth } from "@/components/auth/useBirth";
 import { useMyChart } from "@/components/hovapp/useMyChart";
 import { cn } from "@/lib/cn";
 import { mountStage } from "@/lib/stage3d";
+import { paint } from "@/lib/stage3d-kit";
 import { PALETTES } from "@/lib/style";
 
 const BODY = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"] as const;
 const GLYPH = ["☉", "☽", "☿", "♀", "♂", "♃", "♄"], TINT = ["#FFC94D", "#DDE6FF", "#9FD8C8", "#FF8FB0", "#FF5A3C", "#C08BFF", "#B59A62"];
 type P = { lon: number; sign: Sign; degree: number };
+/** Every planet on a ring of its own when two are close, so that none covers another. */
+const LANES = [0.66, 0.46, 0.84, 0.3];
+function rings(pos: P[]): number[] { const at = (l: number, r: number) => [Math.cos((l * Math.PI) / 180) * r, Math.sin((l * Math.PI) / 180) * r] as const, put: (readonly [number, number])[] = []; return pos.map((p) => { const room = (r: number) => { const [x, y] = at(p.lon, r); return Math.min(9, ...put.map(([a, b]) => Math.hypot(a - x, b - y))); }, r = LANES.find((k) => room(k) > 0.24) ?? [...LANES].sort((a, b) => room(b) - room(a))[0]!; put.push(at(p.lon, r)); return r; }); }
+/** The whole window and a strip of floor always fit, whatever the shape of the box. */
+const frame = (asp: number) => { const W = Math.max(asp, 1), H = Math.max(1 / asp, 1), K = Math.max(1.13 / W, 1.3 / H); return { K, up: Math.min(0.34, H * K - 1.13) }; };
 
 export function StainedChart() {
   const t = useTranslations("StainedChart");
@@ -44,15 +50,16 @@ export function StainedChart() {
     const el = box.current;
     if (!el || !pos) return;
     return mountStage(el, ({ THREE, scene, camera, renderer, reduce }) => {
-      const col = (h: string) => new THREE.Color(h), sat = (c: InstanceType<typeof THREE.Color>) => { const h = { h: 0, s: 0, l: 0 }; c.getHSL(h); return c.setHSL(h.h, Math.min(1, h.s * 1.35 + 0.1), Math.min(0.62, Math.max(0.24, h.l))); };
+      const rad = rings(pos), col = (h: string) => new THREE.Color(h), sat = (c: InstanceType<typeof THREE.Color>) => { const h = { h: 0, s: 0, l: 0 }; c.getHSL(h); return c.setHSL(h.h, Math.min(1, h.s * 1.35 + 0.1), Math.min(0.62, Math.max(0.24, h.l))); };
       const u = {
         asp: { value: 1 }, t: { value: 0 }, sun: { value: 0 }, turn: { value: 0 }, on: { value: 3 },
         a: { value: SIGNS.map((s) => sat(col(PALETTES[s][0]))) }, b: { value: SIGNS.map((s) => sat(col(PALETTES[s][1]))) }, c: { value: SIGNS.map((s) => sat(col(PALETTES[s][2] ?? PALETTES[s][0]))) },
-        lon: { value: pos.map((p) => (p.lon * Math.PI) / 180) }, tint: { value: TINT.map(col) },
+        lon: { value: pos.map((p) => (p.lon * Math.PI) / 180) }, tint: { value: TINT.map(col) }, rad: { value: rad }, K: { value: 1.2 }, up: { value: 0.12 },
+        gl: { value: paint(THREE, 1792, 256, (x) => { x.clearRect(0, 0, 1792, 256); x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "bold 190px 'Noto Sans Symbols', 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Apple Symbols', serif"; GLYPH.forEach((g, i) => x.fillText(`${g}\uFE0E`, i * 256 + 128, 136)); }) },
       };
       const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
         uniforms: u, depthTest: false, vertexShader: "varying vec2 v; void main(){ v = position.xy; gl_Position = vec4(position.xy, 0., 1.); }",
-        fragmentShader: `varying vec2 v; uniform float asp, t, sun, turn, on; uniform vec3 a[12], b[12], c[12], tint[7]; uniform float lon[7];
+        fragmentShader: `varying vec2 v; uniform float asp, t, sun, turn, on, K, up; uniform float rad[7]; uniform sampler2D gl; uniform vec3 a[12], b[12], c[12], tint[7]; uniform float lon[7];
           const float PI = 3.14159265;
           float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1)))*43758.5); }
           float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
@@ -70,23 +77,34 @@ export function StainedChart() {
             else if(r < petal){ g = mix(A, B, smoothstep(mid, petal, r)); float dia = abs(f-.5)*r*1.05 + abs(r-.6)*.62; if(dia < .066) g = C; lead = max(line(dia-.066, .007), line(side*r*.52, .0055)); lead = max(lead, line(r-petal, .012)); }
             else { float q = fract(sec*3.); g = mix(vec3(.10,.16,.42), B, .3 + .25*step(.5, fract(sec*1.5))); lead = max(line(min(q,1.-q)*r*.17, .005), line(r-petal, .012)); lead = max(lead, line(r-.925, .009)); if(r > .925) g = mix(vec3(.95,.72,.28), vec3(.5,.08,.16), step(.5, fract(sec*2.))); }
             lead = max(lead, line(min(f,1.-f)*r*.52, .011)*step(inner, r)); lead = max(lead, line(r-.985, .02));
-            // The planets: jewels on their degree.
-            for(int i=0;i<7;i++){ float k = float(i), rr = .335 + .052*mod(k*3., 4.) + (k > 3. ? .19 : 0.); vec2 o = rr*vec2(cos(lon[i]+turn), sin(lon[i]+turn)), d = p-o; float big = abs(k-on) < .5 ? .066 : .05, m = length(d);
-              if(m < big){ g = tint[i]*(1.25 - .5*m/big) + vec3(1.)*pow(max(0., 1.-length(d+vec2(.018,-.02))/.03), 2.)*.8; lead = 0.; } lead = max(lead, line(m-big, .011)); }
+            // The pane of the chosen planet stays lit, the others step back.
+            float home = 0.; for(int i=0;i<7;i++) if(abs(float(i)-on) < .5) home = floor(mod(lon[i]/(2.*PI)*12., 12.)); if(r >= inner) g *= abs(float(id)-home) < .5 ? 1.18 : .50; else g *= .72;
             float grain = .82 + .32*n(p*26.) + .14*n(p*90.); return vec4(g*grain, lead);
           }
+          // The planets: jewels in a gold setting, with their sign cut in, on a shadow that detaches them from the glass.
+          vec4 jewel(vec2 p, out float shade){ vec4 o = vec4(0.); shade = 1.;
+            for(int j=0;j<8;j++){ int i = j; float k = float(j); if(j == 7){ i = int(on); k = on; } else if(abs(k-on) < .5) continue; // the chosen one is drawn last, on top
+              vec3 T = vec3(1.); float l = 0., R = .5; for(int q=0;q<7;q++) if(q==i){ T = tint[q]; l = lon[q]; R = rad[q]; }
+              float sel = abs(k-on) < .5 ? 1. : 0., big = mix(.072, .108 + .005*sin(t*3.2), sel); vec2 d = p - R*vec2(cos(l+turn), sin(l+turn)); float m = length(d);
+              shade *= 1. - .78*smoothstep(big+.085, big+.01, m); if(sel > .5){ float w = fract(t*.45); o.rgb += T*exp(-pow((m-big-.02-w*.16)/.012, 2.))*(1.-w)*1.3; o.rgb += T*.75*exp(-max(m-big, 0.)*13.); }
+              if(m < big+.02){ float e = smoothstep(big+.02, big+.014, m); vec3 gold = mix(vec3(.62,.40,.13), vec3(1.6,1.25,.72), .5+.5*dot(normalize(d), vec2(-.55,.83))); vec3 c = gold; 
+                if(m < big){ float z = sqrt(max(0., 1.-m*m/(big*big))); c = T*T*(.34 + .95*z) + T*.12; c += vec3(1.)*pow(max(0., 1.-length(d-big*vec2(-.34,.40))/(big*.42)), 2.)*.85; c += T*pow(max(0., 1.-length(d-big*vec2(.3,-.45))/(big*.7)), 2.)*.6; c *= mix(1., .55, smoothstep(.86, 1., m/big)); c *= mix(1., 1.35, sel);
+                  vec2 uv = d/(big*1.55)+.5; if(uv.x > 0. && uv.x < 1. && uv.y > 0. && uv.y < 1.){ float a = texture2D(gl, vec2((float(i)+uv.x)/7., uv.y)).a; c = mix(c, vec3(.028,.012,.04), a*.93); } }
+                o = mix(o, vec4(c, 1.), e); } }
+            return o; }
           void main(){
-            float K = asp < 1. ? 1.07 : 1.26, up = asp < 1. ? .12 : .2;
             vec2 p = v*vec2(max(asp, 1.), max(1./asp, 1.))*K, w = p - vec2(0., up); float r = length(w); vec2 L = vec2(cos(sun), sin(sun));
             vec3 stone = vec3(.052,.04,.07)*(.7 + .6*n(p*7.)) ; vec3 col = stone;
             // The light behind: today's Sun, on its degree of the circle.
             float beam = .5 + .75*exp(-dot(w-L*.62, w-L*.62)*2.2);
             if(r < 1.){ vec4 g = rose(w); col = g.rgb*g.rgb*beam*1.75 + g.rgb*.10; col += g.rgb*exp(-dot(w-L*.62, w-L*.62)*14.)*.9; col = mix(col, vec3(.035,.028,.04) + vec3(.35,.26,.14)*max(0., dot(normalize(w+1e-4), L))*.35, g.a); }
+            float shade = 1.; vec4 jw = r < 1.05 ? jewel(w, shade) : vec4(0.);
             else { float ring = smoothstep(1.075, 1.06, r); col = mix(col, vec3(.30,.22,.13)*(.45 + .75*max(0., dot(normalize(w), vec2(-.5,.8)))), ring); vec3 halo = rose(normalize(w)*.8).rgb; col += halo*.16*exp(-(r-1.)*4.5); }
             // Shafts of coloured light.
             vec3 ray = vec3(0.); for(int i=1;i<14;i++){ vec2 q = w*(1.-float(i)*.055) + L*float(i)*.012; if(length(q) < .97){ vec4 g = rose(q); ray += g.rgb*(1.-g.a)*(1.-float(i)/14.); } } col += ray*.018*smoothstep(1.5,.2,r);
+            col = mix(col*shade + jw.rgb*(1.-jw.a), jw.rgb, jw.a);
             // On the floor.
-            float fy = p.y - up + 1.09, fl = smoothstep(0., -.06, fy); if(fl > 0.){ vec2 q = vec2(p.x*.95 + fy*L.x*.5, (fy+.4)*2.6); float d = length(q); if(d < 1.){ vec4 g = rose(vec2(q.x, -q.y)); col += g.rgb*(1.-g.a*.8)*.42*fl*smoothstep(1.,.6,d); } col += vec3(.02,.014,.02)*fl; }
+            float fy = p.y - up + 1.10, fl = smoothstep(0., -.06, fy); if(fl > 0.){ vec2 q = vec2(p.x*.95 + fy*L.x*.5, (fy+.4)*2.6); float d = length(q); if(d < 1.){ vec4 g = rose(vec2(q.x, -q.y)); col += g.rgb*(1.-g.a*.8)*.42*fl*smoothstep(1.,.6,d); } col += vec3(.02,.014,.02)*fl; }
             col *= 1. - .35*smoothstep(1.1, 2., length(p*vec2(.8, 1.)));
             gl_FragColor = vec4(pow(clamp(col, 0., 1.), vec3(.4545)), 1.);
           }`,
@@ -94,12 +112,12 @@ export function StainedChart() {
       quad.frustumCulled = false; scene.add(quad);
       let v0 = 0, moved = 0; const at = { x: 0, y: 0 };
       u.sun.value = (today.current * Math.PI) / 180;
-      keep.current = () => { const old = renderer.getPixelRatio(); renderer.setPixelRatio(1); renderer.setSize(1080, 1350, false); u.asp.value = 0.8; renderer.render(scene, camera); let url: string | null = null; try { url = renderer.domElement.toDataURL("image/jpeg", 0.93); } catch { /* cannot be read */ } renderer.setPixelRatio(old); renderer.setSize(el.clientWidth || 300, el.clientHeight || 300, false); return url; };
+      keep.current = () => { const old = renderer.getPixelRatio(); renderer.setPixelRatio(1); renderer.setSize(1080, 1350, false); u.asp.value = 0.8; { const q = frame(0.8); u.K.value = q.K; u.up.value = q.up; } renderer.render(scene, camera); let url: string | null = null; try { url = renderer.domElement.toDataURL("image/jpeg", 0.93); } catch { /* cannot be read */ } renderer.setPixelRatio(old); renderer.setSize(el.clientWidth || 300, el.clientHeight || 300, false); return url; };
       return {
-        frame(dt, time) { u.asp.value = camera.aspect; u.on.value = on.current; v0 *= 0.95; u.turn.value += v0; u.sun.value = (today.current * Math.PI) / 180 + u.turn.value + (reduce ? 0 : Math.sin(time * 0.35) * 0.5); },
+        frame(dt, time) { u.asp.value = camera.aspect; { const q = frame(camera.aspect); u.K.value = q.K; u.up.value = q.up; } u.t.value = reduce ? 0.5 : time; u.on.value = on.current; v0 *= 0.95; u.turn.value += v0; u.sun.value = (today.current * Math.PI) / 180 + u.turn.value + (reduce ? 0 : Math.sin(time * 0.35) * 0.5); },
         drag(dx, dy) { v0 = (dx * 0.6 - dy * 0.3) * 0.006; moved += Math.abs(dx) + Math.abs(dy); },
         point(x, y) { at.x = x; at.y = y; },
-        release() { if (moved < 7) { const asp = camera.aspect, K = asp < 1 ? 1.07 : 1.26, px = at.x * Math.max(asp, 1) * K, py = at.y * Math.max(1 / asp, 1) * K - (asp < 1 ? 0.12 : 0.2); let b = -1, best = 0.16; pos.forEach((p, i) => { const rr = 0.335 + 0.052 * ((i * 3) % 4) + (i > 3 ? 0.19 : 0), th = (p.lon * Math.PI) / 180 + u.turn.value, d = Math.hypot(px - rr * Math.cos(th), py - rr * Math.sin(th)); if (d < best) { best = d; b = i; } }); if (b >= 0) cb.current(b); } moved = 0; },
+        release() { if (moved < 7) { const asp = camera.aspect, { K, up } = frame(asp), px = at.x * Math.max(asp, 1) * K, py = at.y * Math.max(1 / asp, 1) * K - up; let b = -1, best = 0.16; pos.forEach((p, i) => { const rr = rad[i]!, th = (p.lon * Math.PI) / 180 + u.turn.value, d = Math.hypot(px - rr * Math.cos(th), py - rr * Math.sin(th)); if (d < best) { best = d; b = i; } }); if (b >= 0) cb.current(b); } moved = 0; },
         dispose() { keep.current = null; },
       };
     }, { fail: () => setOff(true) });
@@ -109,7 +127,7 @@ export function StainedChart() {
   const save = () => { const url = keep.current?.(); if (!url) return; const a = document.createElement("a"); a.href = url; a.download = "house-of-venus-window.jpg"; a.click(); };
   return (
     <div className="overflow-hidden rounded-[22px] bg-[#0B0811] text-[#F6EBD2] lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-      <div className="relative h-[440px] bg-[radial-gradient(70%_60%_at_50%_45%,#24152f,#0B0811)] sm:h-[560px]">
+      <div className="relative h-[460px] bg-[radial-gradient(70%_60%_at_50%_45%,#24152f,#0B0811)] sm:h-[560px]">
         {pos && !off ? <div ref={box} role="img" aria-label={t("title")} className="absolute inset-0" /> : <p className="absolute inset-0 grid place-items-center px-8 text-center text-[15px] text-white/70">{off ? t("fail") : t("empty")}</p>}
       </div>
       <div className="flex flex-col justify-center px-5 py-7 md:px-10">

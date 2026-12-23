@@ -6,6 +6,14 @@ import { createPublicClient } from "./supabase/public";
 /** A category slug; the list lives in the database (see lib/categories). */
 export type Category = string;
 export type Era = string;
+export const OCCASIONS = ["office", "dinner", "wedding", "party", "travel", "weekend", "home"] as const;
+export type Occasion = (typeof OCCASIONS)[number];
+/** Names for the dashboard (the shop has its own, in messages › Shop.occasions). */
+export const OCCASION_NAMES: Record<"pl" | "en" | "it", Record<Occasion, string>> = {
+  pl: { office: "Biuro", dinner: "Kolacja", wedding: "Wesele", party: "Przyjęcie", travel: "Podróż", weekend: "Weekend", home: "Dom" },
+  en: { office: "Office", dinner: "Dinner", wedding: "Wedding", party: "Party", travel: "Travel", weekend: "Weekend", home: "Home" },
+  it: { office: "Ufficio", dinner: "Cena", wedding: "Matrimonio", party: "Festa", travel: "Viaggio", weekend: "Weekend", home: "Casa" },
+};
 export type Tone = "plum" | "ink" | "gold" | "celeste";
 export type ProductStatus = "draft" | "available" | "reserved" | "sold";
 
@@ -37,6 +45,8 @@ export interface Product {
   isNew?: boolean;
   /** «Fast delivery»: ready to leave, ships within 24 hours. */
   fastShip?: boolean;
+  /** When it is good to wear (see OCCASIONS), chosen in the editor of the piece. */
+  occasions?: Occasion[];
   /** On sale: `price`/`priceEur` hold the sale price, `was`/`wasEur` the original. */
   onSale?: boolean;
   was?: number;
@@ -69,7 +79,7 @@ type Row = {
   id: string; slug: string; title: string; maker: string | null; origin: string | null; year: number | null;
   era: string | null; category: string; size: string | null; price: number | string; price_eur: number | string | null;
   fabric: string | null; color: string | null; condition: string | null; measurements: string | null; venus: string[];
-  tone: string; note: string | null; images: string[]; status: ProductStatus; is_new: boolean; fast_ship?: boolean | null; sort: number;
+  tone: string; note: string | null; images: string[]; status: ProductStatus; is_new: boolean; fast_ship?: boolean | null; occasions?: string[] | null; sort: number;
   sale_price?: number | string | null; sale_price_eur?: number | string | null; sale_ends_at?: string | null;
   sale_starts_at?: string | null; sale_label?: string | null;
   velvet?: boolean; velvet_code?: string | null; velvet_signs?: string[] | null; velvet_until?: string | null;
@@ -101,6 +111,7 @@ export const fromRow = (r: Row): Product => ({
   reserved: r.status === "reserved",
   isNew: r.is_new,
   fastShip: !!r.fast_ship,
+  occasions: (r.occasions ?? []).filter((o): o is Occasion => (OCCASIONS as readonly string[]).includes(o)),
   salePrice: r.sale_price == null ? null : Number(r.sale_price),
   salePriceEur: r.sale_price_eur == null ? null : Number(r.sale_price_eur),
   saleEndsAt: r.sale_ends_at ?? null,

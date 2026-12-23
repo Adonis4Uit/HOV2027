@@ -10,11 +10,11 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { ProductCard, type ProductCardLabels } from "@/components/ui/ProductCard";
 import { Link } from "@/i18n/navigation";
-import { ERAS, SIZES, type Product } from "@/lib/catalog";
+import { ERAS, OCCASIONS, SIZES, type Occasion, type Product } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 
-export type Filters = { cat: string | null; era: string | null; venus: Sign | null; size: string | null; sort: "new" | "asc" | "desc" | "old" | "young" | "mine"; q: string; min: number | null; max: number | null; isNew: boolean; sale?: boolean; element?: Element | null; signed?: boolean };
-export const EMPTY_FILTERS: Filters = { cat: null, era: null, venus: null, size: null, sort: "new", q: "", min: null, max: null, isNew: false, sale: false };
+export type Filters = { occ?: Occasion | null; cat: string | null; era: string | null; venus: Sign | null; size: string | null; sort: "new" | "asc" | "desc" | "old" | "young" | "mine"; q: string; min: number | null; max: number | null; isNew: boolean; sale?: boolean; element?: Element | null; signed?: boolean };
+export const EMPTY_FILTERS: Filters = { cat: null, era: null, venus: null, size: null, sort: "new", q: "", min: null, max: null, isNew: false, sale: false, occ: null };
 
 /** A piece with a real maker (a fashion house or a designer), not «unknown» or an empty field. */
 const isSigned = (m: string | null | undefined) => !!m && m.trim().length > 1 && !/^(—|-|n\/?a|brak|unknown|sconosciut[oa]|nieznan[ay]|bez metki|no label|senza etichetta)$/i.test(m.trim());
@@ -86,6 +86,7 @@ export function ShopBrowser({
       isNew: q.get("new") === "1" || cur.isNew,
       sale: q.get("sale") === "1" || cur.sale,
       signed: q.get("signed") === "1" || cur.signed,
+      occ: OCCASIONS.find((o) => o === q.get("occ")) ?? cur.occ ?? null,
       element: (["fire", "earth", "air", "water"] as const).find((e) => e === q.get("el")) ?? cur.element ?? null,
     }));
     setReady(true);
@@ -107,6 +108,7 @@ export function ShopBrowser({
     if (f.sale) q.set("sale", "1");
     if (f.signed) q.set("signed", "1");
     if (f.element) q.set("el", f.element);
+    if (f.occ) q.set("occ", f.occ);
     const qs = q.toString();
     history.replaceState(null, "", `${location.pathname}${qs ? `?${qs}` : ""}`);
   }, [f, ready]);
@@ -119,6 +121,7 @@ export function ShopBrowser({
         (!f.venus || p.venus.includes(f.venus)) &&
         (!f.element || p.venus.some((s) => ELEMENT_OF[s] === f.element)) &&
         (!f.size || p.size === f.size) &&
+        (!f.occ || p.occasions?.includes(f.occ)) &&
         (!f.isNew || p.isNew) &&
         (!f.sale || p.onSale) &&
         (!f.signed || isSigned(p.maker)) &&
@@ -139,7 +142,7 @@ export function ShopBrowser({
   }, [products, f, myVenus]);
 
   const set = <K extends keyof Filters>(k: K, v: Filters[K]) => setF((prev) => ({ ...prev, [k]: prev[k] === v ? (k === "sort" ? "new" : null) : v }));
-  const active = [f.era, f.venus, f.size, f.q, f.isNew].filter(Boolean).length + (f.sort !== "new" ? 1 : 0) + (f.min != null || f.max != null ? 1 : 0);
+  const active = [f.era, f.venus, f.size, f.q, f.isNew, f.occ].filter(Boolean).length + (f.sort !== "new" ? 1 : 0) + (f.min != null || f.max != null ? 1 : 0);
   const clear = () => setF(EMPTY_FILTERS);
   const eras = ERAS.filter((e) => products.some((p) => p.era === e));
   const sizes = [...new Set([...SIZES.filter((s) => products.some((p) => p.size === s)), ...products.map((p) => p.size).filter(Boolean)])];
@@ -163,6 +166,8 @@ export function ShopBrowser({
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-current" /> {t("sale")} <span className="font-mono text-[9px] opacity-60">{products.filter((p) => p.onSale).length}</span>
               </button>
             )}
+            {/* Occasions: only those that some piece really has. */}
+            {OCCASIONS.filter((o) => products.some((p) => p.occasions?.includes(o))).map((o) => <Chip key={o} active={f.occ === o} onClick={() => setF((p) => ({ ...p, occ: p.occ === o ? null : o }))}>{t(`occasions.${o}`)}</Chip>)}
             {signedChip && products.some((p) => isSigned(p.maker)) && (
               <Chip active={!!f.signed} onClick={() => setF((p) => ({ ...p, signed: !p.signed }))}>✦ {t("signed")}</Chip>
             )}

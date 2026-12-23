@@ -13,5 +13,5 @@ end $f$;
 revoke all on function public.track_miss(text) from public;
 grant execute on function public.track_miss(text) to anon, authenticated;
 
--- NOT applied (23/12 17:40: waits for the owner's yes): occasions of a piece, idea 6.
--- alter table public.products add column if not exists occasions text[] not null default '{}';
+-- Applied on 23/12/2026 at 18:42, after the owner's yes: migration product_occasions (idea 6, filter by occasion).
+alter table public.products add column if not exists occasions text[] not null default '{}';

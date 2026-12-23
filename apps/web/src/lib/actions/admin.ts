@@ -1,4 +1,5 @@
 "use server";
+import { OCCASIONS } from "@/lib/catalog";
 import type { Deck } from "@/lib/decks";
 import { revalidatePath } from "next/cache";
 import { ALL_ROLES, can, type ACCESS } from "@/lib/admin-i18n";
@@ -59,7 +60,7 @@ export async function refreshFx(): Promise<Result & { rate?: number }> {
 export type ProductInput = {
   id?: string; slug?: string; title: string; maker: string; origin: string; year: number | null; era: string; category: string; size: string;
   price: number; price_eur: number | null; fabric: string; color: string; condition: string; measurements: string; venus: string[];
-  tone: string; note: string; images: string[]; status: string; is_new: boolean; fast_ship?: boolean; sort: number;
+  tone: string; note: string; images: string[]; status: string; is_new: boolean; fast_ship?: boolean; occasions?: string[]; sort: number;
   sale_price?: number | null; sale_price_eur?: number | null; sale_ends_at?: string | null; sale_starts_at?: string | null; sale_label?: string | null;
   velvet?: boolean; velvet_code?: string | null; velvet_signs?: string[]; velvet_until?: string | null;
   story?: { intro?: string; restorations?: string; before?: string; after?: string; timeline?: { year: string; text: string }[] } | null;
@@ -105,6 +106,7 @@ export async function saveProduct(p: ProductInput): Promise<Result> {
     status: ["draft", "available", "reserved", "sold"].includes(p.status) ? p.status : "draft",
     is_new: !!p.is_new,
     fast_ship: !!p.fast_ship,
+    occasions: [...new Set(p.occasions ?? [])].filter((o) => (OCCASIONS as readonly string[]).includes(o)),
     sort: Number.isFinite(p.sort) ? Math.round(p.sort) : 0,
     sale_price: p.sale_price != null && Number(p.sale_price) > 0 && Number(p.sale_price) < Number(p.price) ? Math.round(Number(p.sale_price) * 100) / 100 : null,
     sale_price_eur: p.sale_price != null && p.sale_price_eur != null && Number(p.sale_price_eur) > 0 ? Math.round(Number(p.sale_price_eur) * 100) / 100 : null,

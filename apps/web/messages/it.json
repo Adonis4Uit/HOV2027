@@ -574,7 +574,17 @@
     "signed": "Solo pezzi firmati",
     "fastShip": "Consegna rapida",
     "fastShipLong": "Consegna rapida: il capo è pronto e parte entro 24 ore.",
-    "soldEmpty": "L'archivio è ancora vuoto: i primi pezzi ti aspettano nel negozio."
+    "soldEmpty": "L'archivio è ancora vuoto: i primi pezzi ti aspettano nel negozio.",
+    "occasions": {
+      "office": "Ufficio",
+      "dinner": "Cena",
+      "wedding": "Matrimonio",
+      "party": "Festa",
+      "travel": "Viaggio",
+      "weekend": "Weekend",
+      "home": "Casa"
+    },
+    "occasion": "Occasione"
   },
   "Guide": {
     "metaTitle": "La guida di Venere · Dodici Veneri, dodici guardaroba",
@@ -11734,7 +11744,16 @@
         "t": "Falce calante",
         "d": "Riposa. Ripara, lava, metti via. Il resto se lo porta via il mare."
       }
-    }
+    },
+    "touch": "Tocca l'acqua: ti risponde.",
+    "in": "Avvicina",
+    "out": "Allontana",
+    "play": "Fai scorrere il mese",
+    "pause": "Pausa",
+    "speed": "Velocità",
+    "slow": "Piano",
+    "normal": "Normale",
+    "fast": "Veloce"
   },
   "QuoteImage": {
     "open": "Una frase come immagine",

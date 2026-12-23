@@ -574,7 +574,17 @@
     "signed": "Tylko z metką projektanta",
     "fastShip": "Szybka wysyłka",
     "fastShipLong": "Szybka wysyłka: rzecz jest gotowa i wychodzi w ciągu 24 godzin.",
-    "soldEmpty": "Archiwum jest jeszcze puste: pierwsze rzeczy czekają w sklepie."
+    "soldEmpty": "Archiwum jest jeszcze puste: pierwsze rzeczy czekają w sklepie.",
+    "occasions": {
+      "office": "Biuro",
+      "dinner": "Kolacja",
+      "wedding": "Wesele",
+      "party": "Przyjęcie",
+      "travel": "Podróż",
+      "weekend": "Weekend",
+      "home": "Dom"
+    },
+    "occasion": "Okazja"
   },
   "Guide": {
     "metaTitle": "Przewodnik Wenus · Dwanaście Wenus, dwanaście garderób",
@@ -11734,7 +11744,16 @@
         "t": "Sierp malejący",
         "d": "Odpocznij. Napraw, wypierz, odłóż. Morze samo zabierze resztę."
       }
-    }
+    },
+    "touch": "Dotknij wody: odpowie.",
+    "in": "Przybliż",
+    "out": "Oddal",
+    "play": "Odtwórz miesiąc",
+    "pause": "Pauza",
+    "speed": "Szybkość",
+    "slow": "Wolno",
+    "normal": "Normalnie",
+    "fast": "Szybko"
   },
   "QuoteImage": {
     "open": "Zdanie jako obraz",

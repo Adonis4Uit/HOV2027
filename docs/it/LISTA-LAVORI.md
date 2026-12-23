@@ -3,6 +3,16 @@
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
 > riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 22/12/2026 ore 10:50 (sessione 38 chiusa).
 
+## ADESSO (23/12 ore 18:40, richieste di Adonis con 6 screenshot)
+
+- [ ] Colonna «occasioni» su Supabase e filtro nel negozio (n. 18)
+- [ ] Lampadario: cristallo difettoso, si accende quando lo scegli, luci sul pavimento non tagliate
+- [ ] Albero della matrice: tagliato sopra e sotto, più bello
+- [ ] Memory dei segni: retro con il simbolo di Venere e «House of Venus» (la stella resta come seconda scelta in Admin), carte aperte più ricche
+- [ ] Vetrata: pianeti ben visibili, anche quando li scegli
+- [ ] Marea della Luna: tasto play con le velocità, zoom, dito nell'acqua
+- [ ] Controllo di tutti i 3D delle ultime due sessioni: tagli e finiture
+
 ## ELENCO NUMERATO (23/12 ore 17:50, controllato nel codice, mandato ad Adonis)
 
 Idee non ancora costruite, prese dalle 95 del 22/12, dalle 120 e dalle 50 del 20/12. Il «fai tutto» del 22/12 alle 19:06 era stato letto come

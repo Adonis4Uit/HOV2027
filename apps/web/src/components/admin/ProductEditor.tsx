@@ -6,7 +6,8 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link, useRouter } from "@/i18n/navigation";
 import { deleteProduct, notifyVenusMatches, saveProduct, venusMatchCount, type ProductInput } from "@/lib/actions/admin";
 import type { AdminDict } from "@/lib/admin-i18n";
-import { ERAS, SIZES } from "@/lib/catalog";
+import { adminLang } from "@/lib/admin-print-text";
+import { ERAS, OCCASIONS, OCCASION_NAMES, SIZES } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 import { ImageUploader } from "./ImageUploader";
 import { PieceStoryCard } from "./PieceStoryCard";
@@ -35,7 +36,7 @@ export function ProductEditor({
   const [eurManual, setEurManual] = useState(initial.price_eur != null);
   const [msg, setMsg] = useState("");
   const [pending, start] = useTransition();
-  const router = useRouter();
+  const router = useRouter(), occLang = useLocale();
   const toast = useToast();
   const f = d.products.fields;
   const t = d.products;
@@ -219,6 +220,7 @@ export function ProductEditor({
               <span className="flex items-center gap-2"><Icon name="truck" className="h-4 w-4 text-[#B08D57]" /> {f.fastShip}</span>
               <input type="checkbox" checked={!!p.fast_ship} onChange={(e) => set("fast_ship", e.target.checked)} className="h-5 w-5 accent-[#B08D57]" />
             </label>
+            <div><p className="mb-2 text-sm">{{ pl: "Na jaką okazję", en: "Good for", it: "Per quale occasione" }[adminLang(occLang)]}</p><div className="flex flex-wrap gap-1.5">{OCCASIONS.map((o) => { const on = (p.occasions ?? []).includes(o); return <button key={o} type="button" aria-pressed={on} onClick={() => set("occasions", on ? (p.occasions ?? []).filter((x) => x !== o) : [...(p.occasions ?? []), o])} className={cn("min-h-10 rounded-full border px-4 text-sm", on ? "border-[#B08D57] bg-[#B08D57]/15" : "border-black/10 dark:border-white/15")}>{OCCASION_NAMES[adminLang(occLang)][o]}</button>; })}</div></div>
             <Field label={f.slug} help={t.slugHelp}><input value={p.slug ?? ""} onChange={(e) => set("slug", e.target.value)} className={cn(inputClass, "font-mono text-xs")} /></Field>
             <div className="grid grid-cols-2 gap-3">
               <Field label={f.sort}><NumInput type="number" value={p.sort} onChange={(e) => set("sort", Number(e.target.value))} className={inputClass} /></Field>

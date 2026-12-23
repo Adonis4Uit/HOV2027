@@ -2,8 +2,10 @@
 // New idea I5 (22/12): find the pairs, a glyph and its sign. A light game to learn the twelve symbols.
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { SIGNS, type Sign } from "@hov/astro/zodiac";
+import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
+import { Logo, Mark } from "@/components/brand/Logo";
+import { useFeature } from "@/components/ui/SiteUi";
 import { cn } from "@/lib/cn";
 import { PALETTES } from "@/lib/style";
 
@@ -13,7 +15,9 @@ const deal = (): Tile[] => mix(mix([...SIGNS]).slice(0, 8).flatMap((sign, i) => 
 
 export function SignMemory() {
   const t = useTranslations("SignMemory");
-  const ts = useTranslations("Signs");
+  const ts = useTranslations("Signs"), te = useTranslations("Shop.element");
+  // Admin › Extra: the back with the star of the first version instead of the one with the symbol of Venus.
+  const star = useFeature("memoryStarBack");
   const [tiles, setTiles] = useState<Tile[] | null>(null);
   const [up, setUp] = useState<number[]>([]);
   const [won, setWon] = useState<Sign[]>([]);
@@ -41,13 +45,21 @@ export function SignMemory() {
       </div>
       <ul className="grid grid-cols-4 gap-2 sm:gap-3 [perspective:1000px]">
         {(tiles ?? Array.from({ length: 16 }, (_, i): Tile => ({ id: -i - 1, sign: "aries", glyph: true }))).map((x, i) => {
-          const found = won.includes(x.sign), on = up.includes(x.id) || found, [dark, , light] = PALETTES[x.sign];
+          const found = won.includes(x.sign), on = up.includes(x.id) || found, [dark, mid, light] = PALETTES[x.sign];
           return (
             <li key={x.id}>
               <button type="button" disabled={x.id < 0} onClick={() => turn(x)} aria-label={on ? (x.glyph ? t("glyph", { sign: ts(x.sign) }) : ts(x.sign)) : t("closed", { n: i + 1 })} className={cn("relative block aspect-[3/4] w-full transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none", on ? "[transform:rotateY(180deg)]" : "hover:-translate-y-0.5")}>
-                <span className="absolute inset-0 grid place-items-center rounded-xl border border-[#C6A15B]/50 bg-[radial-gradient(circle_at_50%_35%,#3b2a4d,#150d1f)] font-display text-2xl text-[#C6A15B] [backface-visibility:hidden]">✦</span>
-                <span className={cn("absolute inset-0 grid place-items-center overflow-hidden rounded-xl border-2 px-1 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]", found ? "border-[#E3BE74]" : "border-transparent")} style={{ background: dark, color: light }}>
-                  {on && (x.glyph ? <Icon name={ZODIAC_ICONS[x.sign]} className="h-9 w-9 sm:h-12 sm:w-12" /> : <span className="font-display text-[13px] leading-tight break-words sm:text-lg">{ts(x.sign)}</span>)}
+                <span className="absolute inset-0 grid place-items-center rounded-xl border border-[#C6A15B]/50 bg-[radial-gradient(circle_at_50%_35%,#3b2a4d,#150d1f)] font-display text-2xl text-[#C6A15B] [backface-visibility:hidden]">{star ? "✦" : <><span aria-hidden className="absolute inset-[5%] rounded-[8px] border border-[#C6A15B]/35" /><span aria-hidden className="absolute inset-[9%] rounded-[6px] border border-[#C6A15B]/15" /><span className="flex h-full w-full flex-col items-center justify-center gap-[7%] pt-[4%]"><Mark className="h-[46%] w-auto" /><Logo className="w-[58%]" title="" /></span></>}</span>
+                <span className={cn("absolute inset-0 overflow-hidden rounded-xl border-2 text-center [backface-visibility:hidden] [transform:rotateY(180deg)] transition-shadow duration-500", found ? "border-[#E3BE74] shadow-[0_0_18px_rgba(227,190,116,.65)]" : "border-[#E3BE74]/45")} style={{ background: `radial-gradient(95% 70% at 50% 30%, color-mix(in srgb, ${mid} 62%, ${dark}), ${dark} 78%)`, color: "#FFF4DC" }}>
+                  {on && <>
+                    <span aria-hidden className="absolute inset-[5%] rounded-[8px] border border-[#E3BE74]/55" />
+                    {x.glyph ? (
+                      <span className="absolute inset-0 grid place-items-center"><span className="relative grid aspect-square w-[66%] place-items-center rounded-full border border-[#E3BE74]/80 bg-black/25"><span aria-hidden className="absolute inset-[8%] rounded-full border border-dashed border-[#E3BE74]/45" /><Icon name={ZODIAC_ICONS[x.sign]} className="h-[58%] w-[58%] text-[#FBE3AE]" /></span></span>
+                    ) : (
+                      <span className="absolute inset-0 flex flex-col items-center justify-center gap-[5%] px-[6%]"><Icon name={ZODIAC_ICONS[x.sign]} className="h-[24%] w-auto text-[#FBE3AE]" /><span className="font-display text-[clamp(12px,3.5vw,20px)] leading-[1.05] [text-shadow:0_1px_4px_rgba(0,0,0,.6)]">{ts(x.sign)}</span><span className="text-[clamp(9px,2.3vw,12px)] leading-none opacity-85">{te(ELEMENT_OF[x.sign])}</span></span>
+                    )}
+                    <span aria-hidden className="absolute inset-x-0 bottom-[8%] flex justify-center gap-1">{[dark, mid, light].map((c, k) => <span key={k} className="h-1.5 w-1.5 rounded-full ring-1 ring-white/50" style={{ background: c }} />)}</span>
+                  </>}
                 </span>
               </button>
             </li>
