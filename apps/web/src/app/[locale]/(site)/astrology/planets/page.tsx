@@ -1,3 +1,4 @@
+import { PlanetChandelier } from "@/components/astrology/PlanetChandelier";
 import { InnerHead } from "@/components/ui/InnerHead";
 import { notFound } from "next/navigation";
 import { getSettings } from "@/lib/settings";
@@ -58,6 +59,7 @@ export default async function PlanetsPage({ params }: { params: Promise<{ locale
           );
         })}
       </ul>
+      {settings.features.planetChandelier !== false && <section id="chandelier" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><PlanetChandelier /></section>}
       {settings.features.planetBoard !== false && (
         <section id="game" className="mx-auto mt-16 max-w-[1440px] scroll-mt-28 hov-x md:mt-24">
           <PlanetBoard pawns={PLANETS.map((p) => ({ slug: p, name: ta(`bodies.${BODY[p]}` as "bodies.Sun"), glyph: GLYPH[p], colour: COLOURS[p][p === "saturn" ? 1 : 0], homes: RULES[p] }))} signs={signs} labels={board as never} />

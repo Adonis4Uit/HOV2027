@@ -10279,7 +10279,11 @@
     "astrolabe": "Astrolabe",
     "candle": "Candle",
     "compass": "Outfit compass",
-    "records": "Planet records"
+    "records": "Planet records",
+    "tree": "Matrix tree",
+    "globe": "Ways of the fabrics",
+    "chandelier": "Planet chandelier",
+    "book": "Pop-up book"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -11981,5 +11985,102 @@
       "love": "The heart weighs more. Sleep on it: if you still think of it tomorrow, it is a good sign.",
       "need": "Good sense weighs more. Perhaps there is something that is useful and makes you happy too?"
     }
+  },
+  "MatrixTree": {
+    "title": "The tree of your matrix",
+    "lead": "On the left the branches of your father, on the right those of your mother, in the middle you. Tap a card to hear what it carries. Turn the tree with a finger.",
+    "date": "Date of birth",
+    "empty": "Type your birth date and the tree will put out its leaves.",
+    "careful": "Careful:",
+    "g": {
+      "father": "Branch of the father",
+      "mother": "Branch of the mother",
+      "trunk": "The trunk: what is yours"
+    },
+    "s": {
+      "father": "Father",
+      "mother": "Mother",
+      "trunk": "You"
+    }
+  },
+  "PlanetChandelier": {
+    "title": "The crystal chandelier",
+    "mine": "Every drop hangs where its planet stood when you were born.",
+    "today": "Every drop hangs where its planet stands today.",
+    "bMine": "My sky",
+    "bToday": "Today",
+    "pick": "Choose a planet",
+    "at": "{n}° of the sign"
+  },
+  "GoldThread": {
+    "title": "The gold thread of this piece",
+    "now": "Now",
+    "you": "The next knot is you.",
+    "prev": "Previous stop",
+    "next": "Next stop",
+    "stop": "Stop {n}"
+  },
+  "FabricGlobe": {
+    "title": "The ways of the fabrics",
+    "lead": "Where the great fabrics come from, all the way to Warsaw. Choose one and turn the globe with a finger.",
+    "pick": "Choose a fabric",
+    "w": {
+      "silk": {
+        "n": "Silk",
+        "p": "Suzhou, China",
+        "d": "Silkworms have been raised here for thousands of years. One cocoon gives several hundred metres of a single thread."
+      },
+      "cashmere": {
+        "n": "Cashmere",
+        "p": "The steppes of Mongolia",
+        "d": "The soft undercoat of goats that live through winters below −30°. It is combed out in spring."
+      },
+      "wool": {
+        "n": "Merino wool",
+        "p": "New South Wales, Australia",
+        "d": "The finest of wools: it does not itch, and keeps warm even when a little damp."
+      },
+      "cotton": {
+        "n": "Cotton",
+        "p": "The Nile delta, Egypt",
+        "d": "Long fibres make a smooth, strong thread. That is why a good shirt grows old with grace."
+      },
+      "linen": {
+        "n": "Linen",
+        "p": "Normandy, France",
+        "d": "The damp wind from the sea is good for flax: France grows more of it than anyone."
+      },
+      "lace": {
+        "n": "Lace",
+        "p": "Koniaków, Poland",
+        "d": "With a crochet hook, from memory, with no pattern on paper. In this mountain village they have done so for generations."
+      },
+      "velvet": {
+        "n": "Velvet",
+        "p": "Venice, Italy",
+        "d": "On hand looms, the richest patterns still grow here by some tens of centimetres a day."
+      },
+      "leather": {
+        "n": "Leather",
+        "p": "Santa Croce sull'Arno, Tuscany",
+        "d": "Tanning with bark and plants takes weeks, and with time the leather takes on a warm colour."
+      },
+      "tweed": {
+        "n": "Tweed",
+        "p": "Isle of Harris, Scotland",
+        "d": "True Harris Tweed must be woven by hand in the homes of the islanders. The law says so."
+      }
+    }
+  },
+  "PopUpBook": {
+    "title": "{sign}: the book that stands up",
+    "sign": "Sign",
+    "p": {
+      "fabrics": "Her fabrics",
+      "signature": "Her signature piece",
+      "essence": "Essence"
+    },
+    "prev": "Previous page",
+    "next": "Next page"
   }
 }

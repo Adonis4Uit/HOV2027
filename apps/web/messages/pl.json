@@ -10279,7 +10279,11 @@
     "astrolabe": "Astrolabium",
     "candle": "Świeca",
     "compass": "Kompas stroju",
-    "records": "Płyty planet"
+    "records": "Płyty planet",
+    "tree": "Drzewo matrycy",
+    "globe": "Szlaki tkanin",
+    "chandelier": "Żyrandol planet",
+    "book": "Książka pop-up"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -11981,5 +11985,102 @@
       "love": "Serce waży więcej. Prześpij się z tą myślą: jeśli jutro nadal o tym myślisz, to dobry znak.",
       "need": "Rozsądek waży więcej. Może jest coś, co i się przyda, i Cię ucieszy?"
     }
+  },
+  "MatrixTree": {
+    "title": "Drzewo Twojej matrycy",
+    "lead": "Po lewej gałęzie ojca, po prawej matki, w środku Ty. Dotknij karty, żeby usłyszeć, co niesie. Drzewo obracasz palcem.",
+    "date": "Data urodzenia",
+    "empty": "Wpisz datę urodzenia, a drzewo wypuści liście.",
+    "careful": "Uwaga:",
+    "g": {
+      "father": "Gałąź ojca",
+      "mother": "Gałąź matki",
+      "trunk": "Pień: to, co Twoje"
+    },
+    "s": {
+      "father": "Ojciec",
+      "mother": "Matka",
+      "trunk": "Ty"
+    }
+  },
+  "PlanetChandelier": {
+    "title": "Kryształowy żyrandol",
+    "mine": "Każda kropla wisi tam, gdzie stała jej planeta w chwili Twoich narodzin.",
+    "today": "Każda kropla wisi tam, gdzie dziś stoi jej planeta.",
+    "bMine": "Moje niebo",
+    "bToday": "Dziś",
+    "pick": "Wybierz planetę",
+    "at": "{n}° znaku"
+  },
+  "GoldThread": {
+    "title": "Złota nić tej rzeczy",
+    "now": "Teraz",
+    "you": "Następny węzeł to Ty.",
+    "prev": "Poprzedni przystanek",
+    "next": "Następny przystanek",
+    "stop": "Przystanek {n}"
+  },
+  "FabricGlobe": {
+    "title": "Szlaki tkanin",
+    "lead": "Skąd przyjeżdżają wielkie tkaniny, aż do Warszawy. Wybierz jedną i obracaj globus palcem.",
+    "pick": "Wybierz tkaninę",
+    "w": {
+      "silk": {
+        "n": "Jedwab",
+        "p": "Suzhou, Chiny",
+        "d": "Tu od tysięcy lat hoduje się jedwabniki. Z jednego kokonu wychodzi kilkaset metrów jednej nitki."
+      },
+      "cashmere": {
+        "n": "Kaszmir",
+        "p": "Stepy Mongolii",
+        "d": "Miękki podszerstek kóz, które znoszą zimy poniżej −30°. Wyczesuje się go wiosną."
+      },
+      "wool": {
+        "n": "Wełna merino",
+        "p": "Nowa Południowa Walia, Australia",
+        "d": "Najcieńsza z wełen: nie gryzie i trzyma ciepło nawet lekko wilgotna."
+      },
+      "cotton": {
+        "n": "Bawełna",
+        "p": "Delta Nilu, Egipt",
+        "d": "Długie włókna dają gładką, mocną nić. Dlatego dobra koszula starzeje się z klasą."
+      },
+      "linen": {
+        "n": "Len",
+        "p": "Normandia, Francja",
+        "d": "Wilgotny wiatr znad morza służy lnowi: Francja uprawia go najwięcej na świecie."
+      },
+      "lace": {
+        "n": "Koronka",
+        "p": "Koniaków, Polska",
+        "d": "Szydełkiem, z głowy, bez wzoru na papierze. W beskidzkiej wsi robi się tak od pokoleń."
+      },
+      "velvet": {
+        "n": "Aksamit",
+        "p": "Wenecja, Włochy",
+        "d": "Na ręcznych krosnach powstaje tu kilkadziesiąt centymetrów dziennie najbogatszych wzorów."
+      },
+      "leather": {
+        "n": "Skóra",
+        "p": "Santa Croce sull'Arno, Toskania",
+        "d": "Garbowanie korą i roślinami trwa tygodnie, a skóra z czasem łapie ciepły kolor."
+      },
+      "tweed": {
+        "n": "Tweed",
+        "p": "Wyspa Harris, Szkocja",
+        "d": "Prawdziwy Harris Tweed musi być tkany ręcznie w domach mieszkańców wysp. Tak mówi prawo."
+      }
+    }
+  },
+  "PopUpBook": {
+    "title": "{sign}: książka, która wstaje",
+    "sign": "Znak",
+    "p": {
+      "fabrics": "Jej tkaniny",
+      "signature": "Jej znak rozpoznawczy",
+      "essence": "Istota"
+    },
+    "prev": "Poprzednia strona",
+    "next": "Następna strona"
   }
 }

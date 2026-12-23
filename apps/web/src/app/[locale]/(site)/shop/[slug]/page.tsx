@@ -1,3 +1,4 @@
+import { GoldThread } from "@/components/shop/GoldThread";
 import { WishBalance } from "@/components/shop/WishBalance";
 import { MakeOffer } from "@/components/shop/MakeOffer";
 import { PricePerWear } from "@/components/shop/PricePerWear";
@@ -294,6 +295,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
         </div>
       </article>
 
+      {siteSettings.features.goldThread !== false && siteSettings.features.pieceStory !== false && (p.story?.timeline ?? []).filter((x) => x.text?.trim()).length > 1 && <section className="mx-auto max-w-[1440px] hov-x pt-20 md:pt-28"><GoldThread stops={p.story!.timeline!} /></section>}
       {hasStory(p.story) && <PieceStoryBlock story={p.story} title={p.title} />}
 
       {/* The sign behind the piece. */}

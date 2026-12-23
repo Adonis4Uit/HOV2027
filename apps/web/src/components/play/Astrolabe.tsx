@@ -35,17 +35,17 @@ export function Astrolabe() {
         </defs>
         <circle cx="200" cy="8" r="9" fill="none" stroke="url(#al-b)" strokeWidth="4" transform="translate(0 2)" />
         <circle cx="200" cy="210" r="199" fill="url(#al-b)" /><g transform="translate(0 10)">
-          {Array.from({ length: 24 }, (_, i) => { const a = i * 15 * D, x = 200 + Math.sin(a) * 192.6, y = 200 - Math.cos(a) * 192.6; return <text key={i} x={x} y={y + 3} textAnchor="middle" fontSize="8" fontFamily="Georgia, serif" fill="#3a2508" transform={`rotate(${i * 15} ${x} ${y})`}>{(i + 12) % 24}</text>; })}
+          {Array.from({ length: 24 }, (_, i) => { const a = i * 15 * D, x = 200 + Math.sin(a) * 192.6, y = 200 - Math.cos(a) * 192.6; return <text key={i} x={x} y={y + 3.6} textAnchor="middle" fontSize="10.5" fontFamily="Georgia, serif" fill="#3a2508" transform={`rotate(${i * 15} ${x} ${y})`}>{(i + 12) % 24}</text>; })}
           <g clipPath="url(#al-c)">
             <rect width="400" height="400" fill="url(#al-d)" /><rect width="400" height="400" fill="#05070F" opacity=".62" mask="url(#al-n)" />
             {plate.map((c) => <circle key={c.alt} cx="200" cy={c.cy} r={c.r} fill="none" stroke="#E9C987" strokeWidth={c.alt ? 0.6 : 2} opacity={c.alt ? 0.42 : 0.95} />)}
             {[rho(90 - EPS), EQ].map((r) => <circle key={r} cx="200" cy="200" r={r} fill="none" stroke="#fff" strokeOpacity=".2" strokeDasharray="3 4" />)}
             <path d="M200 0V400M0 200H400" stroke="#E9C987" strokeOpacity=".25" />
             <g transform={`rotate(${lst} 200 200)`} style={{ transition: "transform .5s ease-out" }}>
-              <path d={ecl} fill="none" stroke="url(#al-b)" strokeWidth="11" /><path d={ecl} fill="none" stroke="#2a1a06" strokeOpacity=".35" strokeWidth=".7" />
-              {SG.map((g, i) => { const [a, b] = xy(...equ(i * 30 + 15)); return <text key={g} x={a} y={b + 3.6} textAnchor="middle" fontSize="10" fill="#3a2508" transform={upright(a, b)}>{g}{"\uFE0E"}</text>; })}
-              {STAR.map(([s, r, d]) => { const [a, b] = xy(r, d), on = high(r, d) > 0; return <g key={s} opacity={on ? 1 : 0.3}><path d={`M${a} ${b - 6}l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z`} fill="#FFF6DC" /><text x={a} y={b + 14} textAnchor="middle" fontSize="7.5" fill="#FFF6DC" transform={upright(a, b)}>{s}</text></g>; })}
-              {pl.map(({ i, p: [a, b], up }) => <g key={i} transform={upright(a, b)} opacity={up > 0 ? 1 : 0.5}><circle cx={a} cy={b} r="10" fill="#10162C" stroke={TINT[i]} strokeWidth="1.6" /><text x={a} y={b + 4.6} textAnchor="middle" fontSize="12.5" fill={TINT[i]}>{GL[i]}{"\uFE0E"}</text></g>)}
+              <path d={ecl} fill="none" stroke="url(#al-b)" strokeWidth="14" /><path d={ecl} fill="none" stroke="#2a1a06" strokeOpacity=".35" strokeWidth=".7" />
+              {SG.map((g, i) => { const [a, b] = xy(...equ(i * 30 + 15)); return <text key={g} x={a} y={b + 4.6} textAnchor="middle" fontSize="13" fill="#3a2508" transform={upright(a, b)}>{g}{"\uFE0E"}</text>; })}
+              {STAR.map(([s, r, d]) => { const [a, b] = xy(r, d), on = high(r, d) > 0; return <g key={s} opacity={on ? 1 : 0.3}><path d={`M${a} ${b - 6}l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z`} fill="#FFF6DC" /><text x={a} y={b + 16} textAnchor="middle" fontSize="10.5" fill="#FFF6DC" transform={upright(a, b)}>{s}</text></g>; })}
+              {pl.map(({ i, p: [a, b], up }) => <g key={i} transform={upright(a, b)} opacity={up > 0 ? 1 : 0.5}><circle cx={a} cy={b} r="12" fill="#10162C" stroke={TINT[i]} strokeWidth="1.6" /><text x={a} y={b + 5.2} textAnchor="middle" fontSize="15" fill={TINT[i]}>{GL[i]}{"\uFE0E"}</text></g>)}
             </g>
           </g>
           <circle cx="200" cy="200" r={OUT} fill="none" stroke="#6d4a18" strokeWidth="1.4" /><circle cx="200" cy="200" r="6" fill="url(#al-b)" stroke="#5a3a12" />

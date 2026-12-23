@@ -1,3 +1,4 @@
+import { FabricGlobe } from "@/components/play/FabricGlobe";
 import { NextPages } from "@/components/ui/NextPages";
 import { FabricPicker } from "@/components/shop/FabricStage";
 import { FABRICS } from "@/lib/fabrics";
@@ -50,6 +51,7 @@ export default async function CarePage({ params }: { params: Promise<{ locale: s
             <FabricPicker list={[...FABRICS]} names={Object.fromEntries(FABRICS.map((f) => [f, t(`f.${f}.name`)]))} labels={{ hint: tf("hint"), touch: tf("touch"), close: tf("close") }} />
           </div>
         )}
+        {features.fabricGlobe !== false && <div id="globe" className="mt-12 scroll-mt-28"><FabricGlobe /></div>}
         {features.loom !== false && <div id="loom" className="mt-12 scroll-mt-28"><Loom /></div>}
         {features.trueFalse !== false && <div id="quiz" className="mt-12 scroll-mt-28"><TrueFalse /></div>}
         <nav className="mt-10 flex flex-wrap gap-2" aria-label={t("fabrics")}>

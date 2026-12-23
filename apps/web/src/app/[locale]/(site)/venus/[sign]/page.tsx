@@ -1,3 +1,4 @@
+import { PopUpBook } from "@/components/venus/PopUpBook";
 import { HeroBackSlot } from "@/components/ui/PageHero";
 import { CapsuleMetals } from "@/components/venus/CapsuleMetals";
 import { FabricAtelier } from "@/components/venus/FabricAtelier";
@@ -235,6 +236,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
       </div>
 
       {/* Rituals */}
+      {stg.features.popUpBook !== false && <section id="book" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pb-20 md:pb-28"><PopUpBook sign={sign as Sign} /></section>}
       <section id="rituals" className="scroll-mt-32 bg-surface py-20 md:py-28">
         <div className="mx-auto max-w-[1440px] hov-x">
           <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{tsp("ritualsKicker")}</p>

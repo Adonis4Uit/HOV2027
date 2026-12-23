@@ -3,10 +3,14 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useOracle } from "@/components/matrix/OracleProvider";
+import { PlanetChandelier } from "@/components/astrology/PlanetChandelier";
+import { MatrixTree } from "@/components/matrix/MatrixTree";
+import { PopUpBook } from "@/components/venus/PopUpBook";
 import { Astrolabe } from "./Astrolabe";
 import { CardPuzzle } from "./CardPuzzle";
 import { ColourGame } from "./ColourGame";
 import { DeckCompare } from "./DeckCompare";
+import { FabricGlobe } from "./FabricGlobe";
 import { Labyrinth } from "./Labyrinth";
 import { LearnCard } from "./LearnCard";
 import { MissingNumbers } from "./MissingNumbers";
@@ -26,6 +30,7 @@ import { WaxSeal } from "./WaxSeal";
 
 const ROOM = {
   learn: [LearnCard, "XVII", "#4a2b45,#1a0f1f"], puzzle: [CardPuzzle, "▦", "#5b3a1d,#1d1109"], music: [SkyMusic, "♪", "#25345f,#0b0f1f"], tide: [MoonTide, "☽", "#1c3f55,#08131c"],
+  tree: [MatrixTree, "❦", "#3a4a2d,#0f1409"], chandelier: [PlanetChandelier, "❉", "#4a2a44,#0f070d"], globe: [FabricGlobe, "◍", "#1b3557,#070b14"], book: [PopUpBook, "❏", "#7d5630,#22150a"],
   astrolabe: [Astrolabe, "☌", "#27324f,#0A0D18"], pigments: [Pigments, "❀", "#7a3f2a,#1f0f0a"], fan: [PaletteFan, "❋", "#6b2f55,#1b0c16"], candle: [WishCandle, "✶", "#7a4a12,#140a04"], compass: [OutfitCompass, "✥", "#4a2d40,#19111B"], records: [PlanetRecords, "◉", "#5A3319,#170c06"],
   night: [NightSpread, "☁", "#232a56,#090A16"],
   labyrinth: [Labyrinth, "◎", "#2F4A3C,#0D1713"], colours: [ColourGame, "◐", "#7a3148,#200b13"], shadow: [ShadowCard, "☾", "#35234a,#0C0912"], stars: [NameStars, "✦", "#3A2350,#0d0817"],
@@ -43,7 +48,7 @@ export function PlayRoom({ games }: { games: Game[] }) {
   const go = (g: Game | null) => { setNow(g); history.replaceState(history.state, "", g ? `#${g}` : location.pathname + location.search); top.current?.scrollIntoView({ block: "start" }); };
   const name = (g: Game) => (g === "fabrics" ? t("fabrics") : tn(g));
   if (now) {
-    const View = ROOM[now][0], next = list[(list.indexOf(now) + 1) % list.length]!, pill = "min-h-11 rounded-full border border-[color:var(--app-ink)]/25 px-5 text-[14px]";
+    const View = ROOM[now][0] as () => React.ReactNode, next = list[(list.indexOf(now) + 1) % list.length]!, pill = "min-h-11 rounded-full border border-[color:var(--app-ink)]/25 px-5 text-[14px]";
     return (
       <div ref={top} className="scroll-mt-24">
         <button type="button" onClick={() => go(null)} className={pill}>← {t("all")}</button>

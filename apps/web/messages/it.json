@@ -10279,7 +10279,11 @@
     "astrolabe": "Astrolabio",
     "candle": "Candela",
     "compass": "Bussola dell'outfit",
-    "records": "Dischi dei pianeti"
+    "records": "Dischi dei pianeti",
+    "tree": "Albero della matrice",
+    "globe": "La via dei tessuti",
+    "chandelier": "Lampadario dei pianeti",
+    "book": "Libro pop-up"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -11981,5 +11985,102 @@
       "love": "Il cuore pesa di più. Dormici su: se domani ci pensi ancora, è un buon segno.",
       "need": "La ragione pesa di più. Forse c'è qualcosa che ti serve e ti rende anche felice?"
     }
+  },
+  "MatrixTree": {
+    "title": "L'albero della tua matrice",
+    "lead": "A sinistra i rami del padre, a destra quelli della madre, al centro ci sei tu. Tocca una carta per sentire che cosa porta. L'albero si gira con il dito.",
+    "date": "Data di nascita",
+    "empty": "Scrivi la data di nascita e l'albero metterà le foglie.",
+    "careful": "Attenzione:",
+    "g": {
+      "father": "Ramo del padre",
+      "mother": "Ramo della madre",
+      "trunk": "Il tronco: quello che è tuo"
+    },
+    "s": {
+      "father": "Padre",
+      "mother": "Madre",
+      "trunk": "Tu"
+    }
+  },
+  "PlanetChandelier": {
+    "title": "Il lampadario di cristallo",
+    "mine": "Ogni goccia pende dove stava il suo pianeta il giorno della tua nascita.",
+    "today": "Ogni goccia pende dove sta oggi il suo pianeta.",
+    "bMine": "Il mio cielo",
+    "bToday": "Oggi",
+    "pick": "Scegli un pianeta",
+    "at": "{n}° del segno"
+  },
+  "GoldThread": {
+    "title": "Il filo d'oro di questo capo",
+    "now": "Adesso",
+    "you": "Il prossimo nodo sei tu.",
+    "prev": "Tappa precedente",
+    "next": "Tappa successiva",
+    "stop": "Tappa {n}"
+  },
+  "FabricGlobe": {
+    "title": "La via dei tessuti",
+    "lead": "Da dove arrivano i grandi tessuti, fino a Varsavia. Scegline uno e gira il globo con il dito.",
+    "pick": "Scegli un tessuto",
+    "w": {
+      "silk": {
+        "n": "Seta",
+        "p": "Suzhou, Cina",
+        "d": "Qui si allevano bachi da seta da migliaia di anni. Un solo bozzolo dà centinaia di metri di un unico filo."
+      },
+      "cashmere": {
+        "n": "Cashmere",
+        "p": "Steppe della Mongolia",
+        "d": "Il sottopelo morbido di capre che passano inverni sotto i −30°. Si pettina in primavera."
+      },
+      "wool": {
+        "n": "Lana merino",
+        "p": "Nuovo Galles del Sud, Australia",
+        "d": "La più fine delle lane: non pizzica e tiene caldo anche se è un po' umida."
+      },
+      "cotton": {
+        "n": "Cotone",
+        "p": "Delta del Nilo, Egitto",
+        "d": "Le fibre lunghe danno un filo liscio e forte. Per questo una buona camicia invecchia bene."
+      },
+      "linen": {
+        "n": "Lino",
+        "p": "Normandia, Francia",
+        "d": "Il vento umido del mare fa bene al lino: la Francia è il paese che ne coltiva di più."
+      },
+      "lace": {
+        "n": "Pizzo",
+        "p": "Koniaków, Polonia",
+        "d": "All'uncinetto, a memoria, senza disegno su carta. In questo paese di montagna si fa così da generazioni."
+      },
+      "velvet": {
+        "n": "Velluto",
+        "p": "Venezia, Italia",
+        "d": "Sui telai a mano i disegni più ricchi crescono ancora di poche decine di centimetri al giorno."
+      },
+      "leather": {
+        "n": "Pelle",
+        "p": "Santa Croce sull'Arno, Toscana",
+        "d": "La concia con cortecce e piante dura settimane, e con il tempo la pelle prende un colore caldo."
+      },
+      "tweed": {
+        "n": "Tweed",
+        "p": "Isola di Harris, Scozia",
+        "d": "Il vero Harris Tweed va tessuto a mano nelle case degli abitanti delle isole. Lo dice la legge."
+      }
+    }
+  },
+  "PopUpBook": {
+    "title": "{sign}: il libro che si alza",
+    "sign": "Segno",
+    "p": {
+      "fabrics": "I suoi tessuti",
+      "signature": "Il suo capo firma",
+      "essence": "Essenza"
+    },
+    "prev": "Pagina precedente",
+    "next": "Pagina successiva"
   }
 }

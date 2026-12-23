@@ -1,3 +1,4 @@
+import { MatrixTree } from "@/components/matrix/MatrixTree";
 import { MatrixPoster } from "@/components/matrix/MatrixPoster";
 import { KindMatrix } from "@/components/matrix/KindMatrix";
 import { LoveYear } from "@/components/matrix/LoveYear";
@@ -40,7 +41,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
   const pro = await sectionOn("matrixPro");
   const tn = await getTranslations("PageNav");
   const f = (await getSettings()).features;
-  const chapters = ([["calc", true], ["pro", pro], ["year", true], ["love", f.loveYear !== false], ["pair", true], ["kind", f.kindMatrix !== false], ["shadow", f.shadowCard !== false], ["poster", f.matrixPoster !== false], ["energies", await sectionOn("energies")], ["lines", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
+  const chapters = ([["calc", true], ["pro", pro], ["year", true], ["love", f.loveYear !== false], ["pair", true], ["kind", f.kindMatrix !== false], ["tree", f.matrixTree !== false], ["shadow", f.shadowCard !== false], ["poster", f.matrixPoster !== false], ["energies", await sectionOn("energies")], ["lines", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   return (
     <>
       <PageHero page="matrix" image={heroImg.matrix} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
@@ -85,6 +86,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
 
       {/* The 22 energies, each with its own page (Admin › Oracle › Energies). */}
       {f.kindMatrix !== false && <section id="kind" className="mx-auto mt-24 max-w-[1440px] scroll-mt-32 hov-x"><KindMatrix /></section>}
+      {f.matrixTree !== false && <section id="tree" className="mx-auto mt-28 max-w-[1440px] scroll-mt-32 hov-x"><MatrixTree /></section>}
       {f.shadowCard !== false && <section id="shadow" className="mx-auto mt-28 max-w-[1440px] scroll-mt-32 hov-x"><ShadowCard /></section>}
       {f.matrixPoster !== false && <section id="poster" className="mx-auto mt-28 max-w-[1440px] scroll-mt-32 hov-x"><MatrixPoster /></section>}
       {(await sectionOn("energies")) && (

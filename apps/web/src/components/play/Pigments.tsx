@@ -10,7 +10,7 @@ import { mountStage, studioLight } from "@/lib/stage3d";
 import { contactShadow } from "@/lib/stage3d-kit";
 import { PALETTES } from "@/lib/style";
 
-const EXTRA = ["#F2EBDD", "#D9A441", "#1D1A22"];
+const EXTRA = ["#E9E1D0", "#D9A441", "#1D1A22"];
 const lin = (h: string) => [1, 3, 5].map((i) => Math.max(0.004, (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2));
 const hex = (c: number[]) => `#${c.map((v) => Math.round(Math.min(1, v) ** (1 / 2.2) * 255).toString(16).padStart(2, "0")).join("")}`;
 /** Pigments absorb light: the mean of the logarithms, weighted by the spoons. */
@@ -39,8 +39,8 @@ export function Pigments() {
   useEffect(() => {
     const el = box.current; if (!el) return;
     return mountStage(el, ({ THREE, scene, camera, renderer, reduce }) => {
-      scene.environment = studioLight(THREE, renderer); const key = new THREE.DirectionalLight("#fff1da", 2.6); key.position.set(-2.5, 5, 3); scene.add(key);
-      const all = new THREE.Group(); scene.add(all); camera.position.set(0, 3.5, 4.1); camera.lookAt(0, -0.1, 0.05);
+      scene.environment = studioLight(THREE, renderer); const key = new THREE.DirectionalLight("#fff1da", 1.7); key.position.set(-2.5, 5, 3); scene.add(key);
+      const all = new THREE.Group(); scene.add(all); let was = 0; const wide = () => { const k = Math.max(1, 1.24 / Math.max(0.6, camera.aspect)); camera.position.set(0, 3.5 * k, 4.1 * k); camera.lookAt(0, -0.1, 0.05); };
       const clay = new THREE.MeshPhysicalMaterial({ color: "#efe4d3", roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.35, side: THREE.DoubleSide }), stone = new THREE.MeshStandardMaterial({ color: "#5b5560", roughness: 0.75, side: THREE.DoubleSide });
       const bowl = (r: number, h: number, m: T.Material) => new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [0.42, 0], [0.5, 0.05], [0.82, 0.45], [0.98, 0.92], [1, 1], [0.94, 1], [0.9, 0.9], [0.74, 0.46], [0.4, 0.16], [0, 0.12]].map(([a, b]) => new THREE.Vector2(a! * r, b! * h)), 56), m);
       // The heap: a cone of powder, softened and grainy.
@@ -54,6 +54,7 @@ export function Pigments() {
       const throwDust = (i: number) => { const s = spots[i]!.g.position; let k = 0; for (const p of dust) if (p.userData.t > 1 && k++ < 14) { p.userData = { t: -Math.random() * 0.18, x: s.x, z: s.z, dx: (Math.random() - 0.5) * 0.5, dz: (Math.random() - 0.5) * 0.4, h: 0.7 + Math.random() * 0.4 }; (p.material as T.MeshStandardMaterial).color.copy(spots[i]!.m.color); } spin = 1.5; };
       return {
         frame: (dt, now) => {
+          if (camera.aspect !== was) { was = camera.aspect; wide(); }
           const L = live.current; L.list.forEach((c, i) => spots[i]!.m.color.lerp(goal.set(c), Math.min(1, dt * 5)));
          
           const on = Math.min(1, L.total / 5); mh.scale.set(1, 0.25 + on * 0.85, 1); mh.position.y = 0.17 + on * 0.1; goal.set(L.out ?? "#4b4650"); mm.color.lerp(goal, Math.min(1, dt * 2.2));
