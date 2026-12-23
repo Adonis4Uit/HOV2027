@@ -39,7 +39,8 @@ export function VenusStar({ year, from }: { year: VenusStarDay[]; from: string }
   const ev = v?.side !== "morning";
   const st = sunTimes(date, lat, lon);
   const hm = (d: Date) => fmt.dateTime(d, { hour: "2-digit", minute: "2-digit" });
-  const dm = (n: number) => fmt.dateTime(new Date(Date.parse(from) + n * 864e5), { day: "numeric", month: "long" });
+  // The day with its year when it is not this year's; the end of the last season is not known yet, so it stays open.
+  const dm = (n: number) => { const d = new Date(Date.parse(from) + n * 864e5); return fmt.dateTime(d, { day: "numeric", month: "long", ...(d.getFullYear() !== new Date(from).getFullYear() ? { year: "numeric" as const } : {}) }); };
   // The view looks at the point between the Sun and Venus.
   const wrap = (x: number) => ((x + 540) % 360) - 180;
   const mid = v ? v.sun.az + wrap(v.v.az - v.sun.az) / 2 : 270;
@@ -81,7 +82,7 @@ export function VenusStar({ year, from }: { year: VenusStarDay[]; from: string }
         <label className="mt-4 block text-[14px]" htmlFor={`${id}d`}>{fmt.dateTime(date, { day: "numeric", month: "long", year: "numeric" })}</label>
         <input id={`${id}d`} type="range" min={0} max={max} value={day} onChange={(e) => setDay(Number(e.target.value))} aria-label={t("slider")} className="h-9 w-full accent-[#C6A15B]" />
         <div aria-hidden className="flex h-2 gap-px overflow-hidden rounded-full">{seasons.map((s) => <span key={s.a} style={{ flexGrow: s.b - s.a + STEP, background: colour[s.side] }} />)}</div>
-        <ul className="mt-3 space-y-1 text-[13px] text-white/70">{seasons.filter((s) => s.side !== "none" && s.b > s.a).map((s) => <li key={s.a} className="flex items-center gap-2"><i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: colour[s.side] }} />{t(s.side === "evening" ? "eveningFrom" : "morningFrom", { a: dm(s.a), b: dm(s.b) })}</li>)}</ul>
+        <ul className="mt-3 space-y-1 text-[13px] text-white/70">{seasons.filter((s) => s.side !== "none" && s.b > s.a).map((s) => <li key={s.a} className="flex items-center gap-2"><i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: colour[s.side] }} />{t(s.side === "evening" ? "eveningFrom" : "morningFrom", { a: dm(s.a), b: s === seasons.at(-1) ? "…" : dm(s.b) })}</li>)}</ul>
         <div className="mt-5 flex flex-wrap items-center gap-2">
           <select aria-label={t("town")} value={mine ? "mine" : city} onChange={(e) => { setMine(null); setCity(Number(e.target.value)); }} className="min-h-11 min-w-0 flex-[1_1_100%] sm:flex-1 rounded-full border border-white/25 bg-[#17151F] px-4 text-[14px]">
             {mine && <option value="mine">{t("here")}</option>}

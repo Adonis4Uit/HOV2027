@@ -132,7 +132,7 @@ export function PopUpBook({ sign: fixed }: { sign?: Sign }) {
           const say = Math.round(pos); if (say !== sayd) { sayd = say; told.current(say); if (say < N) window.setTimeout(() => ready(say), 500); }
           // Closed, the book lies in the middle; open, the spine does.
           const o = Math.min(1, pos), s = o * o * (3 - 2 * o); book.position.x = -(PW / 2) * (1 - s); book.rotation.y = (1 - s) * 0.16 + (reduce ? 0 : Math.sin(time * 0.4) * 0.018);
-          const d = fitDistance(camera, 3.35 - 0.9 * (1 - s), 2.75, 1.03), el2 = (34 + 14 * (1 - s)) * D; camera.position.set(mx * 0.12, D0.y + Math.sin(el2) * d, D0.z + Math.cos(el2) * d); camera.lookAt(0, D0.y, D0.z);
+          const d = fitDistance(camera, 3.75 - 1.2 * (1 - s), 2.75, 1.03), el2 = (34 + 14 * (1 - s)) * D; camera.position.set(mx * 0.12, D0.y + Math.sin(el2) * d, D0.z + Math.cos(el2) * d); camera.lookAt(0, D0.y, D0.z);
         },
         dispose() { hands.current = null; img.onload = null; },
       };

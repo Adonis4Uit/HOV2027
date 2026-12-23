@@ -10062,8 +10062,8 @@
       "NW": "północny zachód"
     },
     "slider": "Dzień, przez następny rok",
-    "eveningFrom": "Wieczorem: od {a} do {b}",
-    "morningFrom": "Rano: od {a} do {b}",
+    "eveningFrom": "Wieczorem: {a} – {b}",
+    "morningFrom": "Rano: {a} – {b}",
     "town": "Miasto",
     "here": "Tu, gdzie jestem",
     "useMine": "Użyj mojego miejsca",
@@ -12227,7 +12227,7 @@
     },
     "passport": {
       "k": "Zacznij stąd",
-      "t": "Gdzie była Wenus, gdy się urodziłaś?",
+      "t": "Gdzie była Wenus w dniu twoich narodzin?",
       "x": "Podaj datę urodzenia: dostaniesz swój znak Wenus, kolory, tkaniny i kształty.",
       "c": "Oblicz moją Wenus"
     },

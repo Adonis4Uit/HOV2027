@@ -10062,8 +10062,8 @@
       "NW": "north-west"
     },
     "slider": "Day, over the next year",
-    "eveningFrom": "In the evening: from {a} to {b}",
-    "morningFrom": "In the morning: from {a} to {b}",
+    "eveningFrom": "In the evening: {a} – {b}",
+    "morningFrom": "In the morning: {a} – {b}",
     "town": "Town",
     "here": "Here, where I am",
     "useMine": "Use my place",
@@ -12227,7 +12227,7 @@
     },
     "passport": {
       "k": "Start here",
-      "t": "Where was Venus when you were born?",
+      "t": "Where was Venus on the day you were born?",
       "x": "Give your date of birth: you get your Venus sign, its colours, fabrics and shapes.",
       "c": "Find my Venus"
     },

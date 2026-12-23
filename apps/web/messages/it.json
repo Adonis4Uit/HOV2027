@@ -10062,8 +10062,8 @@
       "NW": "nord-ovest"
     },
     "slider": "Giorno, nel prossimo anno",
-    "eveningFrom": "Di sera: dal {a} al {b}",
-    "morningFrom": "Al mattino: dal {a} al {b}",
+    "eveningFrom": "Di sera: {a} – {b}",
+    "morningFrom": "Al mattino: {a} – {b}",
     "town": "Città",
     "here": "Qui, dove sono",
     "useMine": "Usa la mia posizione",
@@ -12227,7 +12227,7 @@
     },
     "passport": {
       "k": "Parti da qui",
-      "t": "Dov'era Venere quando sei nata?",
+      "t": "Dov'era Venere il giorno della tua nascita?",
       "x": "Scrivi la data di nascita: ricevi il tuo segno di Venere, con i colori, i tessuti e le linee.",
       "c": "Calcola la mia Venere"
     },

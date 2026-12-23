@@ -26,7 +26,7 @@ export function TarotDeckChoice({ app = false }: { app?: boolean }) {
         {decks.map((d) => {
           const on = siteDeck?.slug === d.slug, fan = shown === d.slug, all = withDeck(plain, d), face = (n: number) => all.find((a) => a.n === n)!;
           // Closed: a small pile. Open: the back on the left, two cards of the deck beside it.
-          const at = [["rotate(-19deg) translate(-62%, 6%)", "rotate(-3deg)"], ["rotate(0deg) translateY(-7%)", "rotate(1.5deg) translate(1%,-1%)"], ["rotate(19deg) translate(62%, 6%)", "rotate(4deg) translate(2%,-2%)"]] as const;
+          const at = [["rotate(-15deg) translate(-60%, -4%)", "rotate(-3deg)"], ["rotate(0deg) translateY(-7%)", "rotate(1.5deg) translate(1%,-1%)"], ["rotate(15deg) translate(60%, -4%)", "rotate(4deg) translate(2%,-2%)"]] as const;
           return (
             <button key={d.slug} type="button" role="radio" aria-checked={on} onClick={() => void pick(d)} className={cn("group flex flex-col items-center rounded-[22px] border px-3 pt-8 pb-5 transition-colors", on ? "border-[#C9A46A] bg-[#C9A46A]/10" : app ? "border-white/15" : "border-hairline hover:border-gold")}>
               <span className="relative block w-[34%] max-w-[118px] [perspective:900px]" style={{ aspectRatio: deckRatio(d) }}>
@@ -34,7 +34,7 @@ export function TarotDeckChoice({ app = false }: { app?: boolean }) {
                   <span key={i} aria-hidden className="absolute inset-0 overflow-hidden rounded-[9px] shadow-[0_14px_28px_-12px_rgba(0,0,0,.75)] ring-1 ring-black/15 transition-transform duration-700 ease-[cubic-bezier(.2,1.25,.35,1)] motion-reduce:transition-none" style={{ transform: at[i]![fan ? 0 : 1], transitionDelay: `${fan ? i * 70 : (2 - i) * 40}ms`, zIndex: fan ? (i === 1 ? 3 : i === 0 ? 1 : 2) : 3 - i }}>{card}</span>
                 ))}
               </span>
-              <span className="mt-9 font-display text-[1.35rem] leading-tight">{nameOf(d)}</span>
+              <span className="mt-10 font-display text-[1.35rem] leading-tight">{nameOf(d)}</span>
               <span className={cn("mt-2 min-h-6 text-[14px]", on ? "text-[#A8782F] dark:text-[#E3C98F]" : app ? "text-white/60" : "text-muted")}>{on ? `✓ ${t("on")}` : t("tap")}</span>
             </button>
           );

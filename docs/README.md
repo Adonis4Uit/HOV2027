@@ -11,6 +11,7 @@
 | File manager, where files are saved, super admin — *Gestione file, dove si salvano, super admin* | [FILES.md](FILES.md) | [it/FILE.md](it/FILE.md) |
 | AI reports and generators, energies 1–22, calculators — *Report IA, generatori, energie, calcolatori* | [REPORTS.md](REPORTS.md) | [it/REPORT.md](it/REPORT.md) |
 | Legal pages, cookie banner, test notices, withdrawal, PDF generator — *Pagine legali, cookie, avvisi di prova, recesso, generatore PDF* | [LEGAL.md](LEGAL.md) | [it/LEGALE.md](it/LEGALE.md) |
+| Page effects, tarot decks, planetarium — *Effetti delle pagine, mazzi dei tarocchi, planetario* | [EFFECTS.md](EFFECTS.md) | [it/EFFETTI.md](it/EFFETTI.md) |
 | Native apps: Android APK, Windows / Linux — *App native: APK Android, Windows / Linux* | [NATIVE-APPS.md](NATIVE-APPS.md) | [it/APP-NATIVE.md](it/APP-NATIVE.md) |
 
 Technical references (English, for developers and Claude):
