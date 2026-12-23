@@ -57,7 +57,7 @@ export function WaxSeal() {
               float hot = 1.-ease((T-1.2)/2.6), d = max(dot(N, L), 0.), V = max(dot(reflect(-L, N), vec3(0.,0.,1.)), 0.);
               vec3 L2 = normalize(vec3(-li.x*.7, -.6, .7)); float d2 = max(dot(N, L2), 0.);
               vec3 m = wax*(.30 + .95*d + .16*d2) + wax*wax*.35*(1.-N.z);
-              m += vec3(1.,.93,.86)*(pow(V, 38.)*.62 + pow(V, 9.)*.13)*(1.+hot*.6); m += wax*hot*.22; m *= .94 + .10*n(q*42.);
+              m += vec3(1.,.93,.86)*(pow(V, 38.)*.62 + pow(V, 9.)*.07)*(1.+hot*.6); m += wax*hot*.22; m *= .94 + .10*n(q*42.);
               c = mix(c, m, smoothstep(0., .006, e)); }
             // The brass stamp, seen from above.
             float down = ease((T-1.35)/.5), lift = ease((T-2.45)/.55), z = (1.-down) + lift, vis = step(1.35, T)*(1.-step(3., T));

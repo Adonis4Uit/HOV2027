@@ -16,7 +16,7 @@ Tutte in tre lingue, per sito e HOV APP insieme, ognuna con il suo interruttore.
 57. ✅ **La scala dei nove anni** (Numerologia): nove gradini, uno per anno personale; tu sei su quello di adesso e vedi il prossimo.
 58. **Il carillon** (pagine dei segni): si apre, la figura del segno gira e suona una melodia breve, spenta finché non tocchi.
 59. **La bilancia di Venere** (scheda prodotto): metti su un piatto «mi serve» e sull'altro «mi piace»; ti aiuta a scegliere bene.
-60. **Il sigillo di ceralacca** (regali e lettere): il tuo segno si stampa nella cera calda e chiude la busta.
+60. ✅ **Il sigillo di ceralacca** (regali e lettere): il tuo segno si stampa nella cera calda e chiude la busta. *(Regali)*
 61. ✅ (22/12) **La vetrata**: il tuo tema natale come vetro colorato, con la luce del Sole di oggi che ci passa dentro.
 62. ✅ **La marea della Luna**: un mare che sale e scende con la fase di oggi, e la riva dice cosa lasciare andare. *(Astrologia)*
 63. **L'astrolabio**: lo strumento antico che funziona davvero, con il cielo di stasera sopra la tua città.
@@ -77,7 +77,7 @@ I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerc
 22. Stesa da condividere con un'amica, che la gira dal suo telefono.
 23. ✅ «Impara una carta al giorno», con ripasso. *(Tarocchi)*
 24. ✅ Confronto fra i mazzi: la stessa carta in tutti gli stili. *(Tarocchi)*
-25. Stesa da tre minuti prima di dormire.
+25. ✅ Stesa da tre minuti prima di dormire. *(Tarocchi)*
 
 **Numerologia e matrice**
 26. ✅ Date buone per firmare, partire, sposarsi.
@@ -92,7 +92,7 @@ I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerc
 33. ✅ Un diario solo per carte, rituali, note e letture. *(app › Diario)*
 34. Il tuo armadio: capi comprati, quando li hai indossati, cura.
 35. Emblema del segno come foto del profilo.
-36. Notifiche da scegliere una per una.
+36. ✅ Notifiche da scegliere una per una. *(c'era già, Account › Impostazioni)*
 37. Accesso con impronta o viso.
 
 **Journal, Extra e pagine generali**
@@ -120,9 +120,9 @@ I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerc
 55. Riepilogo della settimana via email.
 56. ✅ Duplica un capo o un articolo con un tocco, per partire da uno già pronto. *(Admin › Prodotti)*
 57. ✅ Etichetta con codice QR per ogni capo in magazzino. *(Admin › Prodotti)*
-58. Statistiche delle ricerche: cosa cercano e non trovano.
+58. Statistiche delle ricerche: cosa cercano e non trovano. ⏸ *(serve una nuova tabella su Supabase: aspetta il tuo sì)*
 59. Centro avvisi unico con «già visto».
-60. Spesa per ogni servizio di IA, mese per mese.
+60. ✅ Spesa per ogni servizio di IA, mese per mese. *(c'era già, in Costi)*
 
 ## Ordine dei lavori approvato da Adonis (22/12 ore 12:15)
 1. ✅ Punti 26, 27, 28 (aspetto uguale per tutte le pagine), fatti il 22/12.

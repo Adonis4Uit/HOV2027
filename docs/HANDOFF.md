@@ -2865,3 +2865,7 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   - Second half (branch `tsc` 6f525df): `MoonTide` (/astrology#tide, 3D 62) · `SkyMusic` (/astrology#music, I1) · `ColourGame` (/astrology#colours, I7) · `Labyrinth` (/tarot#labyrinth, 71) · `MissingNumbers` (/numerology#missing, 27) · `components/journal/QuoteImage.tsx` (articles, 39).
     Pushed to main as e69a662 (tsc149 exit 0), looked at one by one at 390 px in the sandbox.
   - Dashboard: `components/admin/PieceTools.tsx` + `lib/admin-print.ts` + `lib/admin-print-text.ts`: duplicate a piece (draft), label with QR (one piece, or the ones ticked in the list), A4 sheet. Bug fixed: the edit page did not read `fast_ship`, so every save switched off «fast delivery».
+  - `WaxSeal` (/gifts#seal, 3D 60; saves a 1080×1350 picture) and `NightSpread` (/tarot#night, 25), both also in the playroom. Print pages checked as PDF (2 sheets of labels, 1 sheet of the piece). `LearnCard`: one day of rest does not break the row of days.
+  - Found already on the site: 36 (notifications one by one, Account › Settings), 60 (cost of each service, Costs). Idea 11 (water and CO2) waits for the owner: sources in IDEE.md. Idea 58 (what clients search and do not find) needs a new table: ask first.
+  - NOT tried with a real login: «Duplicate» in the dashboard, printing on a real printer, sound of SkyMusic on a phone.
+  Next: 3D 56, 58, 59, 63, 66–70, 72–75; I4, I9; 2, 5, 6, 9, 10, 14, 15, 18, 19, 21, 22, 31, 32, 34, 35, 37, 40, 43, 44, 46, 48, 49, 55, 58, 59.
