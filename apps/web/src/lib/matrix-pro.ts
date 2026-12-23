@@ -61,12 +61,21 @@ export function matrixPro(date: string): ProMatrix {
   return build({ A, B, C, D, E });
 }
 
+/**
+ * Two schools for the small circles between the ancestral corners and the middle (F1, F2 … I1, I2). «centre» (most books and
+ * calculators): corner + centre E. «family»: corner + strength of the family, the sum of the four corners. Everything else is
+ * the same in both. Chosen in Admin › HOV APP › Features (matrixFamily); set by getSettings on the server and SiteUiProvider.
+ */
+let SCHOOL: "centre" | "family" = "centre";
+export const setMatrixSchool = (family: boolean | undefined) => { SCHOOL = family ? "family" : "centre"; };
+
 /** The whole matrix from its five pillars (also used by the couple matrix, where the pillars are sums). */
 export function build({ A, B, C, D, E }: { A: number; B: number; C: number; D: number; E: number }): ProMatrix {
   const line = (X: number) => { const x2 = arcana(X + E); return { x1: arcana(X + x2), x2, x3: arcana(x2 + E) }; };
   const a = line(A), b = line(B), c = line(C), d = line(D);
   const F = arcana(A + B), G = arcana(B + C), H = arcana(C + D), I = arcana(D + A);
-  const corner = (X: number) => { const x2 = arcana(X + E); return { x1: arcana(X + x2), x2 }; };
+  const mid = SCHOOL === "family" ? arcana(F + G + H + I) : E;
+  const corner = (X: number) => { const x2 = arcana(X + mid); return { x1: arcana(X + x2), x2 }; };
   const f = corner(F), g = corner(G), h = corner(H), i = corner(I);
   const balance = arcana(c.x2 + d.x2);
   const sky = arcana(B + D), earth = arcana(A + C), personal = arcana(sky + earth);

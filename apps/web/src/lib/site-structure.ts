@@ -8,20 +8,36 @@ export type NavItem = { href: string; key?: string; label?: Label; icon?: IconNa
 export type FooterCol = { key?: string; title?: Label; links: NavItem[]; visible: boolean; shopOnly?: boolean };
 export type PaymentMethod = { name: string; image?: string; visible: boolean };
 
+/** Computer menu: Venus and style first, then the shop, then the sky (owner's request, 23/12/2026). */
 export const NAV_DEFAULT: NavItem[] = [
-  { href: "/shop", key: "shop", icon: "shop", visible: true, shopOnly: true },
-  { href: "/venus", key: "venus", icon: "venus", visible: true },
+  { href: "/venus", key: "venus", icon: "venus", visible: true, children: [
+    { href: "/venus/style", icon: "atelier", visible: true, label: { pl: "Karta stylu", en: "Style sheet", it: "La scheda di stile" } },
+    { href: "/calculator", key: "calculator", icon: "calculator", visible: true },
+    { href: "/venus-quiz", icon: "heart", visible: true, label: { pl: "Quiz Wenus", en: "The Venus quiz", it: "Il quiz di Venere" } },
+    { href: "/astrology/icons", icon: "users", visible: true, label: { pl: "Ikony stylu", en: "Style icons", it: "Icone di stile" } },
+  ] },
+  { href: "/looks", icon: "heart", visible: true, label: { pl: "Styl", en: "Style", it: "Stile" }, children: [
+    { href: "/looks", icon: "atelier", visible: true, label: { pl: "Stylizacje", en: "Looks", it: "I look" } },
+    { href: "/shop/colours", icon: "eye", visible: true, shopOnly: true, label: { pl: "Kolory na Tobie", en: "Colours on you", it: "I colori su di te" } },
+    { href: "/wardrobe", icon: "shop", visible: true, label: { pl: "Szafa Wenus", en: "The Venus wardrobe", it: "Il guardaroba di Venere" } },
+    { href: "/fitting", key: "fitting", icon: "camera", visible: true },
+    { href: "/scanner", key: "scanner", icon: "search", visible: true },
+    { href: "/care", icon: "drops", visible: true, label: { pl: "Pielęgnacja tkanin", en: "Fabric care", it: "Cura dei tessuti" } },
+  ] },
+  { href: "/shop", key: "shop", icon: "shop", visible: true, shopOnly: true, children: [
+    { href: "/drops", key: "drops", icon: "drops", visible: true, shopOnly: true },
+    { href: "/gifts", key: "gifts", icon: "gift", visible: true },
+  ] },
   { href: "/astrology", key: "astrology", icon: "star", visible: true, children: [
     { href: "/matrix", key: "matrix", icon: "matrix", visible: true },
     { href: "/numerology", key: "numerology", icon: "numerology", visible: true },
   ] },
-  { href: "/extra", key: "extra", icon: "plus", visible: true },
-  { href: "/drops", key: "drops", icon: "drops", visible: true, shopOnly: true },
-  { href: "/atelier", key: "atelier", icon: "atelier", visible: true },
-  { href: "/journal", key: "journal", icon: "journal", visible: true },
-  { href: "/social", key: "social", icon: "social", visible: true, children: [
+  { href: "/journal", key: "journal", icon: "journal", visible: true, children: [
+    { href: "/atelier", key: "atelier", icon: "atelier", visible: true },
+    { href: "/social", key: "social", icon: "social", visible: true },
     { href: "/salon", key: "salon", icon: "users", visible: true },
   ] },
+  { href: "/extra", key: "extra", icon: "plus", visible: true },
 ];
 
 export const NAV_EXTRA_DEFAULT: NavItem[] = [

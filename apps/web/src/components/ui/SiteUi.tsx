@@ -2,6 +2,7 @@
 import type { UserMenu } from "@/lib/user-menu";
 import { createContext, useContext } from "react";
 import type { Sections, ZodiacStyle } from "@/lib/sections";
+import { setMatrixSchool } from "@/lib/matrix-pro";
 import { setTints, type Tints } from "@/lib/venus-traits";
 import { FEATURES_DEFAULT, type FeatureKey, type Features } from "@/lib/features";
 
@@ -15,6 +16,7 @@ export const useFeature = (k: FeatureKey | "ai" | "aiReports") => (useContext(Ct
 export function SiteUiProvider({ value, children }: { value: SiteUi; children: React.ReactNode }) {
   // Before anything below draws: the palettes chosen in the dashboard.
   setTints(value.tints);
+  setMatrixSchool(value.features?.matrixFamily);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

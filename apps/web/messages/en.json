@@ -2404,6 +2404,7 @@
     "focus": "Where to put the accent",
     "dayText": "{day}: the day of {planet}, ruler of the sign.",
     "nav": {
+      "sheet": "Style sheet",
       "wardrobe": "Wardrobe",
       "palette": "Palette",
       "rituals": "Rituals",
@@ -6627,6 +6628,10 @@
         "play": {
           "t": "The playroom",
           "s": "Cards, stars, fabrics"
+        },
+        "sheet": {
+          "t": "Style sheet",
+          "s": "Colours, fabrics and pieces for your Venus"
         }
       }
     },
@@ -12217,6 +12222,7 @@
   },
   "VenusPage": {
     "nav": {
+      "sheet": "Style sheet",
       "now": "Venus now",
       "ring": "Twelve signs",
       "book": "The book",
@@ -12269,5 +12275,230 @@
     },
     "scentT": "The scent of today's Venus",
     "scentX": "Venus is in {sign} now: here are the notes that suit her."
+  },
+  "Sheet": {
+    "metaTitle": "The style sheet of your Venus: sign and house",
+    "kicker": "Style sheet",
+    "title": "How your Venus dresses",
+    "lead": "The sign of Venus says what you love to wear. Its house says where and when. Together they make 144 different sheets: colours, fabrics, patterns, pieces, accessories, make-up.",
+    "doorRising": "Rising",
+    "doorVenus": "Venus",
+    "doorMc": "Midheaven",
+    "doorRisingText": "for every day",
+    "doorVenusText": "beauty and attraction",
+    "doorMcText": "work and image",
+    "lensRising": "The Rising sign is your everyday wardrobe: take the calm colours of the sheet and keep the strong one for a single piece.",
+    "lensMc": "The Midheaven is your image at work: the dark colour of the sheet, clear structure and one signature.",
+    "pickSign": "Sign",
+    "pickHouse": "House of Venus",
+    "houseN": "house {n}",
+    "anyHouse": "I don't know the house",
+    "heading": "{placement} in {sign}",
+    "colours": "Colours",
+    "fabrics": "Fabrics",
+    "patterns": "Patterns",
+    "pieces": "Pieces",
+    "shoes": "Shoes",
+    "jewels": "Jewels and accessories",
+    "makeup": "Make-up",
+    "nails": "Nails",
+    "hair": "Hair",
+    "when": "When to wear it",
+    "tip": "Try it today",
+    "rising": "With Venus here your Rising sign is usually {sign}.",
+    "save": "Save as a picture",
+    "share": "Share",
+    "saving": "Preparing…",
+    "full": "The whole chapter of this Venus",
+    "calc": "Don't know your sign and house? Find them",
+    "mine": "My Venus",
+    "shop": "Pieces for this Venus",
+    "whenTitle": "When to dress as your Venus",
+    "whenLead": "On ordinary days your Rising sign leads. You put on Venus when you want to show your most beautiful side, and the house suggests the occasion.",
+    "open": "Open the sheet",
+    "signs": {
+      "aries": {
+        "patterns": "zebra and leopard, racing check, bold stripes",
+        "pieces": "biker jacket, red mini dress, sharp-shouldered blazer, leather trousers",
+        "shoes": "block-heel boots, sporty trainers, pointed heels",
+        "jewels": "one strong earring, a signet ring, metal with clean lines",
+        "makeup": "red lips or a sharp eyeliner, never both at once",
+        "nails": "short, in car-paint red",
+        "hair": "high ponytail, a short cut, the wet look"
+      },
+      "taurus": {
+        "patterns": "leaves and branches, soft check, tone-on-tone embroidery",
+        "pieces": "cashmere jumper, full skirt, beige coat, silk shirt",
+        "shoes": "suede boots, leather loafers, sandals on a steady heel",
+        "jewels": "chunky gold, amber, a bag that ages beautifully",
+        "makeup": "warm skin, blush, terracotta lips",
+        "nails": "almond-shaped, in beige or olive green",
+        "hair": "natural waves, a soft bun, shine instead of hairspray"
+      },
+      "gemini": {
+        "patterns": "polka dots, coloured stripes, geometry and two prints at once",
+        "pieces": "striped shirt, cropped jacket, pleated skirt, cut-out top",
+        "shoes": "two-tone ballet flats, trainers, tasselled loafers",
+        "jewels": "mismatched earrings, thin bracelets, glasses with character",
+        "makeup": "coloured eyeliner, clear gloss, freckles left showing",
+        "nails": "each one a different colour",
+        "hair": "a bob, two braids, a fringe for today"
+      },
+      "cancer": {
+        "patterns": "tiny flowers, lace, a pearly sheen",
+        "pieces": "buttoned cardigan, slip dress, puff-sleeve blouse, long wrap coat",
+        "shoes": "ballet flats, satin pumps, soft boots",
+        "jewels": "pearls, a locket, something inherited",
+        "makeup": "luminous skin, pink lips, soft eyes",
+        "nails": "milky or pearly",
+        "hair": "soft curls, a ribbon, a low bun"
+      },
+      "leo": {
+        "patterns": "brocade with gold thread, leopard, suns and baroque",
+        "pieces": "a dress that makes an entrance, a blazer with gold buttons, satin shirt, a cape-like coat",
+        "shoes": "gold sandals, stilettos, over-the-knee boots",
+        "jewels": "large gold hoops, a collar necklace, film-star sunglasses",
+        "makeup": "bronze and gold on the lids, wine-coloured lips",
+        "nails": "long, with a touch of gold",
+        "hair": "volume, waves, a mane"
+      },
+      "virgo": {
+        "patterns": "small check, herringbone, pinstripe",
+        "pieces": "white shirt, creased trousers, trench coat, pencil skirt",
+        "shoes": "Oxfords, low-heeled pumps, leather flats",
+        "jewels": "a watch, a thin chain, a good belt",
+        "makeup": "clean skin, groomed brows, lips one shade deeper",
+        "nails": "short, clear or skin-coloured",
+        "hair": "a sleek bun, straight hair, a centre parting"
+      },
+      "libra": {
+        "patterns": "watercolour flowers, fine stripes, tulle",
+        "pieces": "wrap dress, silk blouse with a bow, fitted jacket, midi skirt",
+        "shoes": "slingbacks, strappy sandals, ballet flats",
+        "jewels": "a matching set of earrings and necklace, rose gold, a small bag",
+        "makeup": "the same pink on cheeks, lips and lids",
+        "nails": "a French manicure or powder pink",
+        "hair": "polished waves, half-up, symmetry"
+      },
+      "scorpio": {
+        "patterns": "snakeskin, lace on skin, embossed velvet",
+        "pieces": "close-fitting black dress, corset, leather coat, a suit worn on bare skin",
+        "shoes": "pointed stilettos, heeled ankle boots, slim boots",
+        "jewels": "dark stones, a ring with a story, a choker",
+        "makeup": "smoky eyes, blood-red or wine lips",
+        "nails": "dark, pointed",
+        "hair": "sleek and shining, swept to one side"
+      },
+      "sagittarius": {
+        "patterns": "ikat, paisley, folk embroidery",
+        "pieces": "suede jacket, long skirt, high-waisted jeans, poncho",
+        "shoes": "cowboy boots, leather sandals, comfortable ankle boots",
+        "jewels": "turquoise, charms brought from travels, a big bag",
+        "makeup": "sun-kissed skin, bronzer, lip balm",
+        "nails": "natural or clay-coloured",
+        "hair": "windswept, a side braid, a hat"
+      },
+      "capricorn": {
+        "patterns": "herringbone, pinstripe, Prince of Wales check",
+        "pieces": "tailored suit, long coat, roll-neck, wool pencil skirt",
+        "shoes": "tall boots, loafers, block-heel pumps",
+        "jewels": "a classic watch, one good gold piece, a structured bag",
+        "makeup": "matt skin, clear contour, brown lips",
+        "nails": "short, dark, flawless",
+        "hair": "low ponytail, straight parting, order"
+      },
+      "aquarius": {
+        "patterns": "graphics, tie-dye, metallic print",
+        "pieces": "jumpsuit, metallic skirt, asymmetric top, oversized jacket",
+        "shoes": "platforms, silver trainers, boots with an odd heel",
+        "jewels": "silver, plexiglass, one thing from the future",
+        "makeup": "silver in the corner of the eye, cobalt eyeliner",
+        "nails": "chrome or electric blue",
+        "hair": "an asymmetric cut, a coloured streak"
+      },
+      "pisces": {
+        "patterns": "ombré, waves, an iridescent sheen",
+        "pieces": "chiffon dress, sheer blouse, long cardigan, mermaid skirt",
+        "shoes": "sandals with crystals, satin flats, soft boots",
+        "jewels": "shells, pearls, an anklet",
+        "makeup": "iridescent lids, a dewy glow, blurred lips",
+        "nails": "opal or sea green",
+        "hair": "long waves, hair fresh from the sea"
+      }
+    },
+    "houses": {
+      "1": {
+        "area": "You and the first impression",
+        "when": "birthdays, photos, a day of your own",
+        "adds": "Venus shows from the doorway: your style is your face.",
+        "tip": "Wear the strongest colour of the palette close to your face."
+      },
+      "2": {
+        "area": "Worth and quality",
+        "when": "shopping, talks about money, a good dinner",
+        "adds": "You like things that last: the cloth matters more than the cut.",
+        "tip": "Buy one piece of the best quality instead of three."
+      },
+      "3": {
+        "area": "The city and talk",
+        "when": "coffee, errands, a course, a short trip",
+        "adds": "A light, moving style: layers, small accessories, changes on the go.",
+        "tip": "Change one accessory during the day: scarf, earrings, glasses."
+      },
+      "4": {
+        "area": "Home and roots",
+        "when": "an evening in, a family lunch, guests",
+        "adds": "Softness and memory: grandmother's things, knitwear, the scent of home.",
+        "tip": "Mix a new outfit with one piece that has a family story."
+      },
+      "5": {
+        "area": "Play and flirting",
+        "when": "a date, a concert, dancing, a party",
+        "adds": "Venus steps on stage: shine, colour, a little theatre.",
+        "tip": "Let one thing be too much. Only one."
+      },
+      "6": {
+        "area": "Work and daily life",
+        "when": "the office, study, the gym, an ordinary Tuesday",
+        "adds": "Beauty that works: comfortable, clean, well cut.",
+        "tip": "Make five outfits for the week from the same six pieces."
+      },
+      "7": {
+        "area": "The other person",
+        "when": "a first date, an anniversary, a wedding, a client meeting",
+        "adds": "Style in dialogue: harmony, proportion, an elegance that invites.",
+        "tip": "Borrow one colour from the person you are meeting."
+      },
+      "8": {
+        "area": "What is hidden",
+        "when": "the night, a deep talk, a moment of change",
+        "adds": "Magnetism: the darker tones of the palette, touch, lingerie as a secret.",
+        "tip": "Wear something beautiful that only you know about."
+      },
+      "9": {
+        "area": "Travel and curiosity",
+        "when": "a journey, a museum, a lecture, new people",
+        "adds": "A passport instead of a label: cloth from afar, embroidery, pieces with a tale.",
+        "tip": "Add one thing brought back from a journey to a plain outfit."
+      },
+      "10": {
+        "area": "Career and image",
+        "when": "an interview, a presentation, a promotion, a speech",
+        "adds": "Venus with authority: structure, the dark colour of the palette, one signature.",
+        "tip": "Choose one signature and wear it whenever you are on show."
+      },
+      "11": {
+        "area": "Friends and tomorrow",
+        "when": "a night with the group, an event, networking",
+        "adds": "A style a little ahead of its time: a classic with a detail everyone asks about.",
+        "tip": "Swap a piece with a friend for a week."
+      },
+      "12": {
+        "area": "Dream and rest",
+        "when": "meditation, a walk alone, a day without plans",
+        "adds": "Something ethereal: flowing cloth, blurred colours, nothing that presses.",
+        "tip": "Keep one outfit only for the moments when nobody is watching."
+      }
+    }
   }
 }

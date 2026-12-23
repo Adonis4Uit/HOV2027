@@ -21,6 +21,7 @@ import { AbBeacon } from "@/components/extras/AbBeacon";
 import { abHomeOrder } from "@/lib/extras";
 import { getSettings } from "@/lib/settings";
 import { HomeHello } from "@/components/home/HomeHello";
+import { StyleSheetBand } from "@/components/home/StyleSheetBand";
 import { HOME_BLOCK_NEEDS, type HomeBlockKey } from "@/lib/sections";
 import { SocialBand } from "@/components/social/SocialBand";
 import { ZineBand } from "@/components/zine/ZineBand";
@@ -83,6 +84,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <ElementQuiz cover={ui["decor.elements"]} />
       </section>
     ),
+    styleSheet: <StyleSheetBand />,
     transit: <TransitBar />,
     hero: <Hero />,
     skyToday: <SkyToday />,

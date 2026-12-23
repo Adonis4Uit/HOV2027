@@ -2404,6 +2404,7 @@
     "focus": "Gdzie postawić akcent",
     "dayText": "{day}: dzień planety {planet}, władcy znaku.",
     "nav": {
+      "sheet": "Karta stylu",
       "wardrobe": "Garderoba",
       "palette": "Paleta",
       "rituals": "Rytuały",
@@ -6627,6 +6628,10 @@
         "play": {
           "t": "Pokój gier",
           "s": "Karty, gwiazdy, tkaniny"
+        },
+        "sheet": {
+          "t": "Karta stylu",
+          "s": "Kolory, tkaniny i rzeczy na Twoją Wenus"
         }
       }
     },
@@ -12217,6 +12222,7 @@
   },
   "VenusPage": {
     "nav": {
+      "sheet": "Karta stylu",
       "now": "Wenus dziś",
       "ring": "Dwanaście znaków",
       "book": "Książka",
@@ -12269,5 +12275,230 @@
     },
     "scentT": "Zapach dzisiejszej Wenus",
     "scentX": "Wenus jest teraz w {sign}: oto nuty, które do niej pasują."
+  },
+  "Sheet": {
+    "metaTitle": "Karta stylu Twojej Wenus: znak i dom",
+    "kicker": "Karta stylu",
+    "title": "Jak ubiera się Twoja Wenus",
+    "lead": "Znak Wenus mówi, co lubisz nosić. Dom mówi, gdzie i kiedy. Razem dają 144 różne karty: kolory, tkaniny, wzory, rzeczy, dodatki, makijaż.",
+    "doorRising": "Ascendent",
+    "doorVenus": "Wenus",
+    "doorMc": "Medium Coeli",
+    "doorRisingText": "na co dzień",
+    "doorVenusText": "uroda i przyciąganie",
+    "doorMcText": "praca i wizerunek",
+    "lensRising": "Ascendent to Twoja codzienna szafa: weź spokojne kolory karty, a mocny zostaw na jeden element.",
+    "lensMc": "Medium Coeli to Twój wizerunek w pracy: ciemny kolor karty, wyraźna konstrukcja i jeden znak rozpoznawczy.",
+    "pickSign": "Znak",
+    "pickHouse": "Dom Wenus",
+    "houseN": "dom {n}",
+    "anyHouse": "Nie znam domu",
+    "heading": "{placement} w znaku {sign}",
+    "colours": "Kolory",
+    "fabrics": "Tkaniny",
+    "patterns": "Wzory",
+    "pieces": "Rzeczy",
+    "shoes": "Buty",
+    "jewels": "Biżuteria i dodatki",
+    "makeup": "Makijaż",
+    "nails": "Paznokcie",
+    "hair": "Włosy",
+    "when": "Kiedy ją założyć",
+    "tip": "Spróbuj dziś",
+    "rising": "Z Wenus w tym miejscu Twój Ascendent to zwykle {sign}.",
+    "save": "Zapisz jako obraz",
+    "share": "Udostępnij",
+    "saving": "Przygotowuję…",
+    "full": "Cały rozdział tej Wenus",
+    "calc": "Nie znasz znaku i domu? Oblicz je",
+    "mine": "Moja Wenus",
+    "shop": "Rzeczy dla tej Wenus",
+    "whenTitle": "Kiedy ubierać się jak Twoja Wenus",
+    "whenLead": "Na co dzień prowadzi Ascendent. Wenus zakładasz, kiedy chcesz pokazać swoją najpiękniejszą stronę, a dom podpowiada okazję.",
+    "open": "Otwórz kartę",
+    "signs": {
+      "aries": {
+        "patterns": "zebra i pantera, wyścigowa krata, mocne pasy",
+        "pieces": "ramoneska, czerwona sukienka mini, marynarka z ostrym ramieniem, spodnie ze skóry",
+        "shoes": "botki na słupku, sneakersy sportowe, szpilki w szpic",
+        "jewels": "jeden mocny kolczyk, sygnet, metal o czystej linii",
+        "makeup": "czerwone usta albo ostra kreska, nigdy oba naraz",
+        "nails": "krótkie, w czerwieni lakieru samochodowego",
+        "hair": "wysoki kucyk, krótkie cięcie, efekt mokrych włosów"
+      },
+      "taurus": {
+        "patterns": "liście i gałązki, miękka krata, haft ton w ton",
+        "pieces": "kaszmirowy sweter, spódnica z koła, płaszcz w kolorze beżu, jedwabna koszula",
+        "shoes": "zamszowe kozaki, skórzane loafersy, sandały na stabilnym obcasie",
+        "jewels": "grube złoto, bursztyn, torebka, która starzeje się pięknie",
+        "makeup": "ciepła skóra, róż na policzkach, usta w kolorze terakoty",
+        "nails": "migdałowe, w beżu albo zieleni oliwkowej",
+        "hair": "naturalne fale, miękki kok, blask zamiast lakieru"
+      },
+      "gemini": {
+        "patterns": "grochy, kolorowe paski, geometria i dwa wzory naraz",
+        "pieces": "koszula w paski, krótka marynarka, spódnica z zaszewkami, top z rozcięciem",
+        "shoes": "dwukolorowe balerinki, sneakersy, mokasyny z frędzlem",
+        "jewels": "kolczyki nie do pary, cienkie bransoletki, okulary z charakterem",
+        "makeup": "kolorowa kreska, przezroczysty błyszczyk, piegi na wierzchu",
+        "nails": "każdy w innym kolorze",
+        "hair": "bob, dwa warkocze, grzywka na dziś"
+      },
+      "cancer": {
+        "patterns": "drobne kwiaty, koronka, perłowy połysk",
+        "pieces": "kardigan z guziczkami, sukienka na ramiączkach, bluzka z bufkami, długi szlafrokowy płaszcz",
+        "shoes": "baletki, satynowe czółenka, miękkie kozaki",
+        "jewels": "perły, medalion, coś odziedziczonego",
+        "makeup": "rozświetlona skóra, różowe usta, miękkie oczy",
+        "nails": "mleczne albo perłowe",
+        "hair": "miękkie loki, wstążka, niski kok"
+      },
+      "leo": {
+        "patterns": "żakard ze złotą nicią, pantera, słońca i barok",
+        "pieces": "suknia, która robi wejście, marynarka ze złotymi guzikami, satynowa koszula, płaszcz jak peleryna",
+        "shoes": "złote sandały, szpilki, kozaki za kolano",
+        "jewels": "duże złote koła, naszyjnik jak obroża, okulary gwiazdy",
+        "makeup": "brąz i złoto na powiekach, usta w kolorze wina",
+        "nails": "długie, z odrobiną złota",
+        "hair": "objętość, fale, grzywa"
+      },
+      "virgo": {
+        "patterns": "drobna krata, jodełka, prążek",
+        "pieces": "biała koszula, spodnie w kant, trencz, spódnica ołówkowa",
+        "shoes": "oksfordy, czółenka na niskim obcasie, baletki ze skóry",
+        "jewels": "zegarek, cienki łańcuszek, pasek w dobrym gatunku",
+        "makeup": "czysta skóra, uczesane brwi, usta o ton ciemniejsze",
+        "nails": "krótkie, przezroczyste albo w kolorze skóry",
+        "hair": "gładki kok, proste włosy, przedziałek pośrodku"
+      },
+      "libra": {
+        "patterns": "akwarelowe kwiaty, delikatne prążki, tiul",
+        "pieces": "sukienka kopertowa, jedwabna bluzka z kokardą, dopasowany żakiet, spódnica midi",
+        "shoes": "czółenka z odkrytą piętą, sandały na cienkich paskach, baletki",
+        "jewels": "komplet: kolczyki i naszyjnik, różowe złoto, mała torebka",
+        "makeup": "róż na policzkach, ustach i powiekach w jednym odcieniu",
+        "nails": "francuski manicure albo pudrowy róż",
+        "hair": "wygładzone fale, półupięcie, symetria"
+      },
+      "scorpio": {
+        "patterns": "wąż, koronka na skórze, wytłaczany aksamit",
+        "pieces": "czarna sukienka przy ciele, gorset, skórzany płaszcz, garnitur na gołą skórę",
+        "shoes": "szpilki w szpic, botki na obcasie, kozaki przy nodze",
+        "jewels": "ciemne kamienie, pierścień z historią, naszyjnik przy szyi",
+        "makeup": "przydymione oko, usta w kolorze krwi albo wina",
+        "nails": "ciemne, w szpic",
+        "hair": "gładkie i lśniące, na jedną stronę"
+      },
+      "sagittarius": {
+        "patterns": "ikat, paisley, etniczne hafty",
+        "pieces": "zamszowa kurtka, długa spódnica, dżinsy z wysokim stanem, poncho",
+        "shoes": "kowbojki, sandały rzemykowe, wygodne botki",
+        "jewels": "turkus, amulety z podróży, duża torba",
+        "makeup": "skóra muśnięta słońcem, brąz, balsam na ustach",
+        "nails": "naturalne albo w kolorze gliny",
+        "hair": "rozwiane, warkocz z boku, kapelusz"
+      },
+      "capricorn": {
+        "patterns": "jodełka, prążek, krata księcia Walii",
+        "pieces": "garnitur, długi płaszcz, golf, ołówkowa spódnica z wełny",
+        "shoes": "wysokie kozaki, loafersy, czółenka na słupku",
+        "jewels": "klasyczny zegarek, jedno dobre złoto, sztywna torba",
+        "makeup": "matowa skóra, wyraźny kontur, brązowe usta",
+        "nails": "krótkie, ciemne, bez skazy",
+        "hair": "niski kucyk, prosty przedziałek, porządek"
+      },
+      "aquarius": {
+        "patterns": "grafika, tie-dye, metaliczny nadruk",
+        "pieces": "kombinezon, metaliczna spódnica, asymetryczny top, kurtka oversize",
+        "shoes": "platformy, srebrne sneakersy, botki o dziwnym obcasie",
+        "jewels": "srebro, plexi, jeden element z przyszłości",
+        "makeup": "srebrny błysk w kąciku oka, kobaltowa kreska",
+        "nails": "chrom albo elektryczny błękit",
+        "hair": "asymetryczne cięcie, kolorowe pasmo"
+      },
+      "pisces": {
+        "patterns": "ombré, fale, opalizujący połysk",
+        "pieces": "sukienka z szyfonu, przezroczysta bluzka, długi kardigan, spódnica jak syrena",
+        "shoes": "sandały z kryształkami, satynowe baletki, miękkie botki",
+        "jewels": "muszle, perły, łańcuszek na kostce",
+        "makeup": "opalizujące powieki, mokry połysk, rozmyte usta",
+        "nails": "opal albo morska zieleń",
+        "hair": "długie fale, włosy jak po morzu"
+      }
+    },
+    "houses": {
+      "1": {
+        "area": "Ty i pierwsze wrażenie",
+        "when": "urodziny, zdjęcia, dzień tylko dla Ciebie",
+        "adds": "Wenus widać od progu: Twój styl jest Twoją twarzą.",
+        "tip": "Załóż najmocniejszy kolor palety najbliżej twarzy."
+      },
+      "2": {
+        "area": "Wartości i jakość",
+        "when": "zakupy, spotkania o pieniądzach, dobra kolacja",
+        "adds": "Lubisz rzeczy, które zostają: tkanina jest ważniejsza niż krój.",
+        "tip": "Kup jedną rzecz w najlepszym gatunku zamiast trzech."
+      },
+      "3": {
+        "area": "Miasto i rozmowy",
+        "when": "kawa, sprawy na mieście, kurs, krótki wyjazd",
+        "adds": "Styl lekki i ruchliwy: warstwy, drobne dodatki, zmiana w biegu.",
+        "tip": "Zmieniaj dodatek w ciągu dnia: chustka, kolczyki, okulary."
+      },
+      "4": {
+        "area": "Dom i korzenie",
+        "when": "wieczór w domu, rodzinny obiad, goście",
+        "adds": "Miękkość i pamięć: rzeczy po babci, dzianina, zapach domu.",
+        "tip": "Połącz nowy strój z jedną rzeczą, która ma historię w rodzinie."
+      },
+      "5": {
+        "area": "Zabawa i flirt",
+        "when": "randka, koncert, taniec, przyjęcie",
+        "adds": "Wenus wychodzi na scenę: połysk, kolor, odrobina teatru.",
+        "tip": "Jeden element ma być przesadny. Tylko jeden."
+      },
+      "6": {
+        "area": "Praca i codzienność",
+        "when": "biuro, uczelnia, trening, zwykły wtorek",
+        "adds": "Piękno, które działa: wygodne, czyste, dobrze skrojone.",
+        "tip": "Ułóż pięć zestawów na tydzień z tych samych sześciu rzeczy."
+      },
+      "7": {
+        "area": "Druga osoba",
+        "when": "pierwsza randka, rocznica, ślub, spotkanie z klientem",
+        "adds": "Styl w dialogu: harmonia, proporcja, elegancja, która zaprasza.",
+        "tip": "Weź jeden kolor od osoby, z którą się spotykasz."
+      },
+      "8": {
+        "area": "To, co ukryte",
+        "when": "noc, ważna rozmowa, moment przemiany",
+        "adds": "Magnetyzm: ciemniejsze tony palety, dotyk, bielizna jako sekret.",
+        "tip": "Załóż coś pięknego, o czym wiesz tylko Ty."
+      },
+      "9": {
+        "area": "Podróż i ciekawość",
+        "when": "wyjazd, muzeum, wykład, nowi ludzie",
+        "adds": "Paszport zamiast metki: tkaniny z daleka, haft, rzeczy z opowieścią.",
+        "tip": "Do prostego stroju dodaj jedną rzecz przywiezioną z drogi."
+      },
+      "10": {
+        "area": "Kariera i wizerunek",
+        "when": "rozmowa o pracę, prezentacja, awans, wystąpienie",
+        "adds": "Wenus z autorytetem: konstrukcja, ciemny kolor palety, jeden podpis.",
+        "tip": "Wybierz jeden znak rozpoznawczy i noś go zawsze, gdy występujesz."
+      },
+      "11": {
+        "area": "Przyjaciele i jutro",
+        "when": "spotkanie z grupą, impreza, sieć kontaktów",
+        "adds": "Styl trochę przed czasem: klasyk z dodatkiem, o który wszyscy pytają.",
+        "tip": "Wymień się rzeczą z przyjaciółką na tydzień."
+      },
+      "12": {
+        "area": "Marzenie i odpoczynek",
+        "when": "medytacja, samotny spacer, dzień bez planu",
+        "adds": "Eteryczność: płynne tkaniny, rozmyte kolory, nic, co uciska.",
+        "tip": "Zostaw jeden strój tylko na chwile, gdy nikt nie patrzy."
+      }
+    }
   }
 }

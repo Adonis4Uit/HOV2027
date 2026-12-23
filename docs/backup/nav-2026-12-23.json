@@ -1,0 +1,74 @@
+[
+ {
+  "key": "venus",
+  "href": "/venus",
+  "icon": "venus",
+  "visible": true
+ },
+ {
+  "key": "astrology",
+  "href": "/astrology",
+  "icon": "star",
+  "visible": true,
+  "children": [
+   {
+    "key": "matrix",
+    "href": "/matrix",
+    "icon": "matrix",
+    "visible": true
+   },
+   {
+    "key": "numerology",
+    "href": "/numerology",
+    "icon": "numerology",
+    "visible": true
+   }
+  ]
+ },
+ {
+  "key": "shop",
+  "href": "/shop",
+  "icon": "shop",
+  "visible": true,
+  "shopOnly": true
+ },
+ {
+  "key": "extra",
+  "href": "/extra",
+  "icon": "plus",
+  "visible": true
+ },
+ {
+  "key": "drops",
+  "href": "/drops",
+  "icon": "drops",
+  "visible": true,
+  "shopOnly": true
+ },
+ {
+  "key": "atelier",
+  "href": "/atelier",
+  "icon": "atelier",
+  "visible": true
+ },
+ {
+  "key": "journal",
+  "href": "/journal",
+  "icon": "journal",
+  "visible": true
+ },
+ {
+  "key": "social",
+  "href": "/social",
+  "icon": "social",
+  "visible": true,
+  "children": [
+   {
+    "key": "salon",
+    "href": "/salon",
+    "icon": "users",
+    "visible": true
+   }
+  ]
+ }
+]

@@ -20,6 +20,8 @@ import { available } from "@/lib/catalog";
 import { productImage } from "@/lib/media";
 import { PALETTES } from "@/lib/style";
 import { VenusCompat } from "@/components/venus/VenusCompat";
+import { VenusSheet } from "@/components/venus/VenusSheet";
+import { sheetData } from "@/lib/venus-sheet";
 import { VenusSelf } from "@/components/venus/VenusSelf";
 import { venusNow } from "@/lib/sky";
 import { SignChapterNav } from "@/components/guide/SignChapterNav";
@@ -64,7 +66,8 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
   // The richer page (23/12): what is about Venus elsewhere in the house, and small bridges between one block and the next.
   const f = st.features, v = await getTranslations("VenusPage"), sec = st.sections, more = f.venusMore !== false, bridges = f.venusBridges !== false, day = new Date();
   const empress = bridges && sec.tarot ? applyArcanaPatches((await getOracle()).patches.tarot).find((a) => a.n === 3) : null;
-  const chapters = ["now", ...(ringOn ? ["ring"] : []), ...(more && f.popUpBook !== false ? ["book"] : []), ...(more && f.venusStar !== false ? ["star"] : []), "compat", ...(more && f.pigments !== false ? ["pigments"] : []), ...(more && f.perfume !== false ? ["scent"] : []), "signs"].map((id) => ({ id, label: v(`nav.${id}` as "nav.now") }));
+  const sheetOn = f.styleSheet !== false, [sd, tsh] = await Promise.all([sheetOn ? sheetData(locale) : null, getTranslations("Sheet")]);
+  const chapters = [...(sheetOn ? ["sheet"] : []), "signs", ...(more && f.pigments !== false ? ["pigments"] : []), ...(ringOn ? ["ring"] : []), ...(more && f.perfume !== false ? ["scent"] : []), "now", ...(more && f.popUpBook !== false ? ["book"] : []), "compat", ...(more && f.venusStar !== false ? ["star"] : [])].map((id) => ({ id, label: v(`nav.${id}` as "nav.now") }));
   const box = "mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-16 md:pt-24";
   return (
     <>
@@ -120,56 +123,14 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
       <OracleNav current="/venus" />
       {f.pageNav !== false && <SignChapterNav items={chapters} />}
 
-      <section id="now" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-14 md:pt-20">
-        <VenusNow v={vn} emblem={imgsV.emblems[vn.sign]} signs={signs} signsIn={signsIn} />
-      </section>
-      {bridges && sec.calculator && (
-        <div className={box}><VenusBannerBig href="/calculator" kicker={v("passport.k")} title={v("passport.t")} text={v("passport.x")} cta={v("passport.c")} art={<TurningBall map="venus_atmosphere.jpg" seconds={26} className="w-40 sm:w-56" />} /></div>
-      )}
-      {ringOn && (
-        <section id="ring" className={box}>
-          <ZodiacRing
-            items={SIGNS.map((s) => ({
-              sign: s, name: signs[s], archetype: tStyle(`${s}.archetype`), fabrics: tStyle(`${s}.fabrics`), signature: tStyle(`${s}.signature`),
-              palette: PALETTES[s], emblem: imgsV.emblems[s] as string | import("next/image").StaticImageData | undefined,
-              pieces: pieces.filter((p) => p.venus[0] === s).concat(pieces.filter((p) => p.venus[0] !== s && p.venus.includes(s))).slice(0, 3).map((p) => ({ slug: p.slug, title: p.title, image: productImage(p) })),
-            }))}
-            labels={{ title: tr("title"), lead: tr("lead"), prev: tr("prev"), next: tr("next"), colours: tr("colours"), fabrics: tr("fabrics"), signature: tr("signature"), pieces: tr("pieces"), open: tr("open"), hint: tr("hint") }}
-          />
+      {/* Venus and dressing first (owner's request, 23/12): the style sheet, the twelve looks, the colours; then the sky. */}
+      {sheetOn && sd && (
+        <section id="sheet" className="mx-auto max-w-[1200px] scroll-mt-32 hov-x pt-12 md:pt-20">
+          <h2 className="font-display text-[clamp(2.3rem,6vw,4.4rem)] leading-[0.96]">{tsh("title")}</h2>
+          <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-muted">{tsh("lead")}</p>
+          <VenusSheet className="mt-8" traits={sd.traits} pics={sd.pics} signs={signs} signsIn={signsIn} shop={st.shopEnabled} />
+          <Link href="/venus/style" className="mt-6 inline-flex min-h-11 items-center text-[15px] text-gold underline underline-offset-4">{tsh("whenTitle")} →</Link>
         </section>
-      )}
-      {more && f.popUpBook !== false && <>
-        <HouseDivider className="pt-16 md:pt-24" />
-        <section id="book" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-12 md:pt-16"><PopUpBook /></section>
-      </>}
-      {empress && <div className={box}><VenusBannerLine href="/tarot/3" title={v("tarot.t", { card: empress.title[pickLang(locale)] })} text={v("tarot.x")} cta={v("tarot.c")} image={empress.image} tall className="mx-auto max-w-3xl" /></div>}
-      {more && f.venusStar !== false && <section id="star" className={box}><VenusStar year={venusStarYear(day)} from={day.toISOString()} /></section>}
-      {bridges && sec.astrology && (
-        <div className={`${box} grid grid-cols-2 gap-3 !pt-5 sm:gap-5`}>
-          <VenusBannerTile href="/astrology/planets/venus" title={v("rose.t")} text={v("rose.x")} cta={v("rose.c")} image={uiV["planet.venus"]} badge />
-          <VenusBannerTile href="/astrology#atlas" title={v("atlas.t")} text={v("atlas.x")} cta={v("atlas.c")} image={uiV["decor.orrery"]} badge />
-        </div>
-      )}
-      <HouseDivider className="pt-16 md:pt-24" />
-      <section id="compat" className="mx-auto max-w-[1440px] scroll-mt-[calc(var(--hov-header-h)+16px)] hov-x pt-16 md:pt-20">
-        <VenusCompat signs={signs} cover={uiV["decor.coupes"]} />
-        <VenusQuizTeaser className="mt-10" />
-      </section>
-      {more && f.pigments !== false && <section id="pigments" className={box}><Pigments /></section>}
-      {bridges && (st.shopEnabled || st.lab.wheel || st.lab.palette) && (
-        <div className={box}>{st.shopEnabled ? <VenusBannerLine href="/shop/colours" title={v("shop.t")} text={v("shop.x")} cta={v("shop.c")} image={GUIDE_LOOKS[vn.sign]} className="mx-auto max-w-3xl" /> : <VenusBannerLine href="/wardrobe" title={v("wardrobe.t")} text={v("wardrobe.x")} cta={v("wardrobe.c")} image={GUIDE_LOOKS[vn.sign]} className="mx-auto max-w-3xl" />}</div>
-      )}
-      {more && f.perfume !== false && (
-        <section id="scent" className={`${box} grid items-center gap-8 md:grid-cols-2 md:gap-14`}>
-          <div><h2 className="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[0.98]">{v("scentT")}</h2><p className="mt-4 max-w-md text-[16px] leading-relaxed text-muted">{v("scentX", { sign: signsIn[vn.sign] ?? "" })}</p></div>
-          <VenusPerfume sign={vn.sign} className="mx-auto w-full max-w-xl" />
-        </section>
-      )}
-      {bridges && (
-        <div className={`${box} grid grid-cols-2 gap-3 sm:gap-5`}>
-          <VenusBannerTile href="/date-night" title={v("date.t")} text={v("date.x")} cta={v("date.c")} image={uiV["decor.coupes"]} />
-          <VenusBannerTile href="/gifts" title={v("gifts.t")} text={v("gifts.x")} cta={v("gifts.c")} image={GUIDE_LOOKS.libra} />
-        </div>
       )}
       <HouseDivider className="pt-16 md:pt-24" />
       <section id="signs" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-14">
@@ -194,6 +155,57 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
           ))}
         </ol>
       </section>
+      {more && f.pigments !== false && <section id="pigments" className={box}><Pigments /></section>}
+      {bridges && (st.shopEnabled || st.lab.wheel || st.lab.palette) && (
+        <div className={box}>{st.shopEnabled ? <VenusBannerLine href="/shop/colours" title={v("shop.t")} text={v("shop.x")} cta={v("shop.c")} image={GUIDE_LOOKS[vn.sign]} className="mx-auto max-w-3xl" /> : <VenusBannerLine href="/wardrobe" title={v("wardrobe.t")} text={v("wardrobe.x")} cta={v("wardrobe.c")} image={GUIDE_LOOKS[vn.sign]} className="mx-auto max-w-3xl" />}</div>
+      )}
+      {ringOn && (
+        <section id="ring" className={box}>
+          <ZodiacRing
+            items={SIGNS.map((s) => ({
+              sign: s, name: signs[s], archetype: tStyle(`${s}.archetype`), fabrics: tStyle(`${s}.fabrics`), signature: tStyle(`${s}.signature`),
+              palette: PALETTES[s], emblem: imgsV.emblems[s] as string | import("next/image").StaticImageData | undefined,
+              pieces: pieces.filter((p) => p.venus[0] === s).concat(pieces.filter((p) => p.venus[0] !== s && p.venus.includes(s))).slice(0, 3).map((p) => ({ slug: p.slug, title: p.title, image: productImage(p) })),
+            }))}
+            labels={{ title: tr("title"), lead: tr("lead"), prev: tr("prev"), next: tr("next"), colours: tr("colours"), fabrics: tr("fabrics"), signature: tr("signature"), pieces: tr("pieces"), open: tr("open"), hint: tr("hint") }}
+          />
+        </section>
+      )}
+      {bridges && sec.calculator && (
+        <div className={box}><VenusBannerBig href="/calculator" kicker={v("passport.k")} title={v("passport.t")} text={v("passport.x")} cta={v("passport.c")} art={<TurningBall map="venus_atmosphere.jpg" seconds={26} className="w-40 sm:w-56" />} /></div>
+      )}
+      {more && f.perfume !== false && (
+        <section id="scent" className={`${box} grid items-center gap-8 md:grid-cols-2 md:gap-14`}>
+          <div><h2 className="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[0.98]">{v("scentT")}</h2><p className="mt-4 max-w-md text-[16px] leading-relaxed text-muted">{v("scentX", { sign: signsIn[vn.sign] ?? "" })}</p></div>
+          <VenusPerfume sign={vn.sign} className="mx-auto w-full max-w-xl" />
+        </section>
+      )}
+      {bridges && (
+        <div className={`${box} grid grid-cols-2 gap-3 sm:gap-5`}>
+          <VenusBannerTile href="/date-night" title={v("date.t")} text={v("date.x")} cta={v("date.c")} image={uiV["decor.coupes"]} />
+          <VenusBannerTile href="/gifts" title={v("gifts.t")} text={v("gifts.x")} cta={v("gifts.c")} image={GUIDE_LOOKS.libra} />
+        </div>
+      )}
+      <HouseDivider className="pt-16 md:pt-24" />
+      <section id="now" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-14 md:pt-20">
+        <VenusNow v={vn} emblem={imgsV.emblems[vn.sign]} signs={signs} signsIn={signsIn} />
+      </section>
+      {more && f.popUpBook !== false && <>
+        <HouseDivider className="pt-16 md:pt-24" />
+        <section id="book" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-12 md:pt-16"><PopUpBook /></section>
+      </>}
+      {empress && <div className={box}><VenusBannerLine href="/tarot/3" title={v("tarot.t", { card: empress.title[pickLang(locale)] })} text={v("tarot.x")} cta={v("tarot.c")} image={empress.image} tall className="mx-auto max-w-3xl" /></div>}
+      <section id="compat" className="mx-auto max-w-[1440px] scroll-mt-[calc(var(--hov-header-h)+16px)] hov-x pt-16 md:pt-20">
+        <VenusCompat signs={signs} cover={uiV["decor.coupes"]} />
+        <VenusQuizTeaser className="mt-10" />
+      </section>
+      {more && f.venusStar !== false && <section id="star" className={box}><VenusStar year={venusStarYear(day)} from={day.toISOString()} /></section>}
+      {bridges && sec.astrology && (
+        <div className={`${box} grid grid-cols-2 gap-3 !pt-5 sm:gap-5`}>
+          <VenusBannerTile href="/astrology/planets/venus" title={v("rose.t")} text={v("rose.x")} cta={v("rose.c")} image={uiV["planet.venus"]} badge />
+          <VenusBannerTile href="/astrology#atlas" title={v("atlas.t")} text={v("atlas.x")} cta={v("atlas.c")} image={uiV["decor.orrery"]} badge />
+        </div>
+      )}
       <LabStrip className="py-16 md:py-24" />
       <HubTiles hub="venus" here={"/venus"} />
     </>

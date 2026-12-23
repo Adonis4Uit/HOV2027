@@ -1116,3 +1116,8 @@ html[data-hov-sess] .hov-gate-wait { visibility: hidden; }
 .hov-mp[data-bg="plum"] { background: #2A0F22; color: #F3E9DD; --color-bg: #2A0F22; --color-ink: #F3E9DD; --color-muted: rgba(243, 233, 221, .66); --color-hairline: rgba(243, 233, 221, .18); }
 .hov-mp[data-bg="blush"] { background: #F6E6E4; color: #2B1420; --color-bg: #F6E6E4; --color-ink: #2B1420; --color-muted: rgba(43, 20, 32, .64); --color-hairline: rgba(43, 20, 32, .14); }
 @media (prefers-reduced-motion: reduce) { .hov-mp, .hov-mt-li, .hov-mt-sub, .hov-mt-sub li, .hov-mt-a { transition-duration: 1ms !important; transition-delay: 0s !important; } .hov-mt-g { animation: none !important; } }
+
+/* The style sheet of a Venus (components/venus/VenusSheet.tsx): it comes in like a page laid on the table. */
+.hov-sheet { animation: hov-sheet-in .7s var(--hov-ease, ease) both; transform-origin: 50% 0; }
+@keyframes hov-sheet-in { from { opacity: 0; transform: translateY(18px) rotate(-.6deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hov-sheet { animation: none; } }

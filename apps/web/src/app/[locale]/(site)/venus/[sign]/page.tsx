@@ -2,6 +2,8 @@ import { PopUpBook } from "@/components/venus/PopUpBook";
 import { HeroBackSlot } from "@/components/ui/PageHero";
 import { CapsuleMetals } from "@/components/venus/CapsuleMetals";
 import { FabricAtelier } from "@/components/venus/FabricAtelier";
+import { VenusSheet } from "@/components/venus/VenusSheet";
+import { sheetData } from "@/lib/venus-sheet";
 import { VenusTraits } from "@/components/venus/VenusTraits";
 import { localTraits } from "@/lib/venus-traits-server";
 import { HouseDivider } from "@/components/ui/HouseDivider";
@@ -113,7 +115,9 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
     { k: "day", title: tsp("day"), text: tsp("dayText", { day: weekday.charAt(0).toUpperCase() + weekday.slice(1), planet: tsd(`planets.${rd.planet}`) }), icon: "calculator" },
     { k: "focus", title: tsp("focus"), text: tr(`${sign}.focus`), icon: "eye" },
   ];
+  const sheetOn = stg.features.styleSheet !== false, sd = sheetOn ? await sheetData(locale) : null;
   const chapters = [
+    ...(sheetOn ? [{ id: "sheet", label: tsp("nav.sheet") }] : []),
     { id: "wardrobe", label: tsp("nav.wardrobe") },
     { id: "palette", label: tsp("nav.palette") },
     { id: "fabrics", label: ttr("fabrics") },
@@ -173,6 +177,12 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
       </section>
 
       <SignChapterNav items={chapters} />
+
+      {sd && (
+        <section className="mx-auto max-w-[1200px] scroll-mt-32 hov-x pt-14 md:pt-20" id="style">
+          <VenusSheet fixedSign start={sign as Sign} traits={sd.traits} pics={sd.pics} signs={signs} signsIn={signsIn} shop={shopOn} />
+        </section>
+      )}
 
       {/* The wardrobe: words on the left, a bento of images on the right. */}
       <section id="wardrobe" className="mx-auto grid max-w-[1440px] scroll-mt-32 grid-cols-12 gap-x-6 gap-y-12 hov-x py-20 md:py-28">

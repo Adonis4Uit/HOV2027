@@ -2404,6 +2404,7 @@
     "focus": "Dove mettere l'accento",
     "dayText": "{day}: il giorno di {planet}, sovrano del segno.",
     "nav": {
+      "sheet": "Scheda di stile",
       "wardrobe": "Guardaroba",
       "palette": "Palette",
       "rituals": "Rituali",
@@ -6627,6 +6628,10 @@
         "play": {
           "t": "La stanza dei giochi",
           "s": "Carte, stelle, tessuti"
+        },
+        "sheet": {
+          "t": "Scheda di stile",
+          "s": "Colori, tessuti e capi per la tua Venere"
         }
       }
     },
@@ -12217,6 +12222,7 @@
   },
   "VenusPage": {
     "nav": {
+      "sheet": "Scheda di stile",
       "now": "Venere adesso",
       "ring": "Dodici segni",
       "book": "Il libro",
@@ -12269,5 +12275,230 @@
     },
     "scentT": "Il profumo della Venere di oggi",
     "scentX": "Venere adesso è in {sign}: ecco le note che le somigliano."
+  },
+  "Sheet": {
+    "metaTitle": "La scheda di stile della tua Venere: segno e casa",
+    "kicker": "Scheda di stile",
+    "title": "Come si veste la tua Venere",
+    "lead": "Il segno di Venere dice che cosa ami indossare. La casa dice dove e quando. Insieme fanno 144 schede diverse: colori, tessuti, fantasie, capi, accessori, trucco.",
+    "doorRising": "Ascendente",
+    "doorVenus": "Venere",
+    "doorMc": "Medio Cielo",
+    "doorRisingText": "per tutti i giorni",
+    "doorVenusText": "bellezza e attrazione",
+    "doorMcText": "lavoro e immagine",
+    "lensRising": "L'Ascendente è il tuo guardaroba di ogni giorno: prendi i colori calmi della scheda e lascia quello forte a un solo capo.",
+    "lensMc": "Il Medio Cielo è la tua immagine nel lavoro: il colore scuro della scheda, una struttura netta e una firma sola.",
+    "pickSign": "Segno",
+    "pickHouse": "Casa di Venere",
+    "houseN": "casa {n}",
+    "anyHouse": "Non so la casa",
+    "heading": "{placement} in {sign}",
+    "colours": "Colori",
+    "fabrics": "Tessuti",
+    "patterns": "Fantasie",
+    "pieces": "Capi",
+    "shoes": "Scarpe",
+    "jewels": "Gioielli e accessori",
+    "makeup": "Trucco",
+    "nails": "Unghie",
+    "hair": "Capelli",
+    "when": "Quando indossarla",
+    "tip": "Prova oggi",
+    "rising": "Con Venere qui il tuo Ascendente di solito è {sign}.",
+    "save": "Salva come immagine",
+    "share": "Condividi",
+    "saving": "Preparo…",
+    "full": "Tutto il capitolo di questa Venere",
+    "calc": "Non sai segno e casa? Calcolali",
+    "mine": "La mia Venere",
+    "shop": "Capi per questa Venere",
+    "whenTitle": "Quando vestirti come la tua Venere",
+    "whenLead": "Nei giorni normali guida l'Ascendente. Venere la indossi quando vuoi mostrare il tuo lato più bello, e la casa ti suggerisce l'occasione.",
+    "open": "Apri la scheda",
+    "signs": {
+      "aries": {
+        "patterns": "zebra e maculato, scacchi da corsa, righe decise",
+        "pieces": "chiodo, mini abito rosso, giacca con la spalla netta, pantaloni di pelle",
+        "shoes": "stivaletti con tacco largo, sneaker sportive, décolleté a punta",
+        "jewels": "un orecchino forte, un anello a sigillo, metallo dalla linea pulita",
+        "makeup": "labbra rosse o una riga netta sugli occhi, mai tutt'e due",
+        "nails": "corte, rosso carrozzeria",
+        "hair": "coda alta, taglio corto, effetto bagnato"
+      },
+      "taurus": {
+        "patterns": "foglie e rami, quadri morbidi, ricamo tono su tono",
+        "pieces": "maglione di cashmere, gonna ampia, cappotto beige, camicia di seta",
+        "shoes": "stivali di camoscio, mocassini di pelle, sandali con tacco stabile",
+        "jewels": "oro spesso, ambra, una borsa che invecchia bene",
+        "makeup": "pelle calda, blush, labbra color terracotta",
+        "nails": "a mandorla, beige o verde oliva",
+        "hair": "onde naturali, chignon morbido, lucentezza al posto della lacca"
+      },
+      "gemini": {
+        "patterns": "pois, righe colorate, geometrie e due stampe insieme",
+        "pieces": "camicia a righe, giacca corta, gonna a pieghe, top con intaglio",
+        "shoes": "ballerine bicolori, sneaker, mocassini con nappina",
+        "jewels": "orecchini spaiati, bracciali sottili, occhiali di carattere",
+        "makeup": "eyeliner colorato, gloss trasparente, lentiggini in vista",
+        "nails": "ognuna di un colore diverso",
+        "hair": "caschetto, due trecce, una frangia per oggi"
+      },
+      "cancer": {
+        "patterns": "fiorellini, pizzo, riflesso perlato",
+        "pieces": "cardigan con i bottoncini, abito sottoveste, camicetta con maniche a sbuffo, lungo cappotto a vestaglia",
+        "shoes": "ballerine, décolleté di raso, stivali morbidi",
+        "jewels": "perle, un medaglione, qualcosa di ereditato",
+        "makeup": "pelle luminosa, labbra rosa, occhi sfumati",
+        "nails": "latte o perla",
+        "hair": "ricci morbidi, un nastro, chignon basso"
+      },
+      "leo": {
+        "patterns": "broccato con filo d'oro, maculato, soli e barocco",
+        "pieces": "un abito che fa il suo ingresso, blazer con bottoni dorati, camicia di raso, cappotto a mantella",
+        "shoes": "sandali dorati, tacchi a spillo, stivali sopra il ginocchio",
+        "jewels": "grandi cerchi d'oro, collana a collare, occhiali da diva",
+        "makeup": "bronzo e oro sulle palpebre, labbra color vino",
+        "nails": "lunghe, con un tocco d'oro",
+        "hair": "volume, onde, una criniera"
+      },
+      "virgo": {
+        "patterns": "quadretti, spigato, gessato",
+        "pieces": "camicia bianca, pantaloni con la piega, trench, gonna a matita",
+        "shoes": "oxford, décolleté con tacco basso, ballerine di pelle",
+        "jewels": "un orologio, una catenina, una buona cintura",
+        "makeup": "pelle pulita, sopracciglia in ordine, labbra di un tono più scure",
+        "nails": "corte, trasparenti o color pelle",
+        "hair": "chignon liscio, capelli dritti, riga in mezzo"
+      },
+      "libra": {
+        "patterns": "fiori ad acquerello, righe sottili, tulle",
+        "pieces": "abito a portafoglio, camicetta di seta con fiocco, giacca sagomata, gonna midi",
+        "shoes": "slingback, sandali con listini sottili, ballerine",
+        "jewels": "una parure di orecchini e collana, oro rosa, una borsetta",
+        "makeup": "lo stesso rosa su guance, labbra e palpebre",
+        "nails": "french o rosa cipria",
+        "hair": "onde curate, mezzo raccolto, simmetria"
+      },
+      "scorpio": {
+        "patterns": "pitone, pizzo sulla pelle, velluto goffrato",
+        "pieces": "abito nero aderente, corsetto, cappotto di pelle, completo sulla pelle nuda",
+        "shoes": "décolleté a punta, tronchetti con tacco, stivali aderenti",
+        "jewels": "pietre scure, un anello con una storia, un girocollo",
+        "makeup": "occhi fumosi, labbra rosso sangue o vino",
+        "nails": "scure, a punta",
+        "hair": "lisci e lucidi, portati da un lato"
+      },
+      "sagittarius": {
+        "patterns": "ikat, paisley, ricami folk",
+        "pieces": "giacca di camoscio, gonna lunga, jeans a vita alta, poncho",
+        "shoes": "stivali da cowboy, sandali di cuoio, stivaletti comodi",
+        "jewels": "turchese, amuleti di viaggio, una borsa grande",
+        "makeup": "pelle baciata dal sole, terra, balsamo sulle labbra",
+        "nails": "naturali o color argilla",
+        "hair": "al vento, treccia di lato, un cappello"
+      },
+      "capricorn": {
+        "patterns": "spigato, gessato, principe di Galles",
+        "pieces": "completo sartoriale, cappotto lungo, dolcevita, gonna a matita di lana",
+        "shoes": "stivali alti, mocassini, décolleté con tacco largo",
+        "jewels": "un orologio classico, un solo oro buono, una borsa rigida",
+        "makeup": "pelle opaca, contorno netto, labbra marroni",
+        "nails": "corte, scure, perfette",
+        "hair": "coda bassa, riga dritta, ordine"
+      },
+      "aquarius": {
+        "patterns": "grafiche, tie-dye, stampa metallica",
+        "pieces": "tuta intera, gonna metallizzata, top asimmetrico, giacca oversize",
+        "shoes": "platform, sneaker argento, stivaletti con un tacco strano",
+        "jewels": "argento, plexiglas, una cosa che viene dal futuro",
+        "makeup": "argento all'angolo dell'occhio, riga cobalto",
+        "nails": "cromo o blu elettrico",
+        "hair": "taglio asimmetrico, una ciocca colorata"
+      },
+      "pisces": {
+        "patterns": "sfumature, onde, riflessi cangianti",
+        "pieces": "abito di chiffon, camicetta trasparente, cardigan lungo, gonna a sirena",
+        "shoes": "sandali con cristalli, ballerine di raso, stivaletti morbidi",
+        "jewels": "conchiglie, perle, una cavigliera",
+        "makeup": "palpebre cangianti, pelle rugiadosa, labbra sfumate",
+        "nails": "opale o verde mare",
+        "hair": "onde lunghe, capelli come dopo il mare"
+      }
+    },
+    "houses": {
+      "1": {
+        "area": "Tu e la prima impressione",
+        "when": "compleanni, fotografie, un giorno tutto tuo",
+        "adds": "Venere si vede dalla soglia: il tuo stile è la tua faccia.",
+        "tip": "Porta il colore più forte della palette vicino al viso."
+      },
+      "2": {
+        "area": "Valore e qualità",
+        "when": "acquisti, incontri di soldi, una buona cena",
+        "adds": "Ami le cose che restano: il tessuto conta più del taglio.",
+        "tip": "Compra un capo della qualità migliore al posto di tre."
+      },
+      "3": {
+        "area": "La città e le parole",
+        "when": "un caffè, commissioni, un corso, una gita",
+        "adds": "Uno stile leggero e in movimento: strati, piccoli accessori, cambi al volo.",
+        "tip": "Cambia un accessorio durante il giorno: foulard, orecchini, occhiali."
+      },
+      "4": {
+        "area": "Casa e radici",
+        "when": "una sera in casa, un pranzo in famiglia, ospiti",
+        "adds": "Morbidezza e memoria: le cose della nonna, la maglia, il profumo di casa.",
+        "tip": "Unisci a un look nuovo un capo che ha una storia di famiglia."
+      },
+      "5": {
+        "area": "Gioco e seduzione",
+        "when": "un appuntamento, un concerto, ballare, una festa",
+        "adds": "Venere sale sul palco: brillantezza, colore, un po' di teatro.",
+        "tip": "Una cosa dev'essere esagerata. Una sola."
+      },
+      "6": {
+        "area": "Lavoro e ogni giorno",
+        "when": "ufficio, studio, palestra, un martedì qualunque",
+        "adds": "Una bellezza che funziona: comoda, pulita, ben tagliata.",
+        "tip": "Componi cinque look per la settimana con gli stessi sei capi."
+      },
+      "7": {
+        "area": "L'altra persona",
+        "when": "primo appuntamento, anniversario, matrimonio, un cliente",
+        "adds": "Lo stile in dialogo: armonia, proporzione, un'eleganza che invita.",
+        "tip": "Prendi un colore dalla persona che incontri."
+      },
+      "8": {
+        "area": "Ciò che è nascosto",
+        "when": "la notte, una conversazione profonda, un momento di svolta",
+        "adds": "Magnetismo: i toni più scuri della palette, il tatto, la lingerie come segreto.",
+        "tip": "Indossa qualcosa di bello che sai soltanto tu."
+      },
+      "9": {
+        "area": "Viaggio e curiosità",
+        "when": "un viaggio, un museo, una lezione, gente nuova",
+        "adds": "Un passaporto al posto dell'etichetta: tessuti lontani, ricami, capi che raccontano.",
+        "tip": "A un look semplice aggiungi una cosa portata da un viaggio."
+      },
+      "10": {
+        "area": "Carriera e immagine",
+        "when": "un colloquio, una presentazione, una promozione, un discorso",
+        "adds": "Venere con autorità: struttura, il colore scuro della palette, una firma sola.",
+        "tip": "Scegli un segno di riconoscimento e portalo ogni volta che ti mostri."
+      },
+      "11": {
+        "area": "Amici e domani",
+        "when": "una serata in gruppo, un evento, conoscenze nuove",
+        "adds": "Uno stile un po' in anticipo: un classico con un dettaglio di cui tutti chiedono.",
+        "tip": "Scambia un capo con un'amica per una settimana."
+      },
+      "12": {
+        "area": "Sogno e riposo",
+        "when": "meditazione, una passeggiata da sola, un giorno senza piani",
+        "adds": "Qualcosa di etereo: tessuti fluidi, colori sfumati, niente che stringa.",
+        "tip": "Tieni un look solo per i momenti in cui nessuno guarda."
+      }
+    }
   }
 }

@@ -41,6 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   paths.push({ p: "/astrology/houses", prio: 0.5, freq: "monthly" }, ...Array.from({ length: 12 }, (_, i) => ({ p: `/astrology/houses/${i + 1}`, prio: 0.4, freq: "monthly" as const })));
   if (on("tarot")) for (let n = 1; n <= 22; n++) paths.push({ p: `/tarot/${n}`, prio: 0.5, freq: "monthly" });
   if (on("tarot")) for (const s of SUITS) for (const r of RANKS) paths.push({ p: `/tarot/${minorSlug(s, r)}`, prio: 0.4, freq: "monthly" });
+  if (on("venus")) paths.push({ p: "/venus/style", prio: 0.8, freq: "monthly" });
   if (on("venus")) for (const s of SIGNS) paths.push({ p: `/venus/${s}`, prio: 0.7, freq: "monthly" });
   if (on("readings")) for (const k of READING_KINDS) paths.push({ p: `/readings/${k}`, prio: 0.6, freq: "monthly" });
   if (settings.shopEnabled) {

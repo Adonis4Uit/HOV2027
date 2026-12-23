@@ -2,6 +2,7 @@ import { normalizePageLook, PAGE_LOOK_DEFAULT, type PageLook } from "./page-look
 import { normalizePodcast, PODCAST_DEFAULT, type Podcast } from "./podcast";
 import { normalizePlus, PLUS_DEFAULT, type VenusPlus } from "./venus-plus";
 import { MENU_GROUPS_DEFAULT, normalizeMenuGroups, type MenuGroups } from "./menu-groups";
+import { setMatrixSchool } from "./matrix-pro";
 import { MM_DEFAULT, normalizeMobileMenu, type MobileMenuCfg } from "./mobile-menu";
 import { LEGAL_DEFAULT, normalizeLegal, type LegalSettings } from "./legal";
 import { normalizePageVideos, type PageVideos } from "./page-videos";
@@ -254,6 +255,7 @@ export async function getSettings(): Promise<SiteSettings> {
     // The palettes of the signs, for everything that reads PALETTES and COLOURS on the server.
     const venusTraits = normalizeTraits(m.venus_traits);
     setTints(tintsOf(venusTraits));
+    setMatrixSchool((m.features as Record<string, unknown> | undefined)?.matrixFamily === true);
     return aiGate({
       shopEnabled: m.shop_enabled !== false,
       announcement: (m.announcement as Announcement) ?? DEFAULT_SETTINGS.announcement,
