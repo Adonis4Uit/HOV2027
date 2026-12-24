@@ -3191,11 +3191,13 @@ why some numbers differ, where our calculation comes from, a check against that 
 - **24/12 19:35 — security, found with the Supabase advisors:** the internal functions `notify` and `admin_event` could be called from outside with the public key (the right had been taken from `anon` but not from `public`): made-up messages among a member's notifications. None was found. The fix is at the end of `supabase/sql/2026-12-24_piece_texts_i18n.sql` (one file for the owner; the version sent at 19:37 replaces the first one; tried twice in PGlite). **When he has run it:** `select has_function_privilege('anon','public.notify(uuid,text,jsonb,jsonb,text,text)','execute')` must be false. All the other functions open to guests were read: they check the role or give only public things.
 
 - 24/12 19:38 — **hov-mail v19** deployed from commit 00c38cc (names, towns and the sale price in the language of the letter; it works also before the SQL). It answers.
-- **24/12 20:05 — one way of searching (N44).** Found while checking live: the Help centre did not find «spedizioni» when «spedizione» was typed, the shop
+- **24/12 19:50 — one way of searching (N44).** Found while checking live: the Help centre did not find «spedizioni» when «spedizione» was typed, the shop
   found nothing with two words («abito seta»), accents counted, and in the glossary of the Journal nobody could type more than one letter (every letter
   replaced the one before). New `lib/find.ts` (`finder(q)` → test of a text, `findParts` → pieces to highlight, `flatText`): accents and capitals do not
   count, any order, root of the word at the start of a word. New `lib/piece-words.ts` (`pieceKeys`): kind, fabric and Venus signs of a garment in the three
   languages, shared by the shop and by `/api/search-index`. Used in: SearchPalette, ShopBrowser, HelpCentre (ranked answers, marks), JournalBrowser, the two
   Glossaries, TarotExtras, AppExplore. **A new search box uses `finder`, never `toLowerCase().includes`.** `globals.css`: thin «clear» cross in `type=search`.
-- 24/12 20:35 — live check of 341ac7c (build completed, 0 missing): searches right in it/pl. Added the adjectives of the fabrics in Polish («lniane»,
+- 24/12 19:58 — live check of 341ac7c (build completed, 0 missing): searches right in it/pl. Added the adjectives of the fabrics in Polish («lniane»,
   «skórzany») and four-letter words that change the last letter («nera» → «nero»). Same search in the Documents of the account.
+- **24/12 evening, dialog with the ten waiting ideas:** the owner chose **43 card of the day with a notification** (N45) and **16 «what changed since last time»**
+  (N46). The question on games and 3D (2 carillon, 14 candle, 15 compass, 29 music) was skipped: not a yes. 22, 23, 32, 39 not chosen: do NOT start.

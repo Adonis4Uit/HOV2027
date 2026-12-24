@@ -12,6 +12,71 @@
 29 musica d'atmosfera, spenta di partenza · 32 pagina eventi e dirette con iscrizione · 39 accesso con impronta o viso ·
 43 carta del giorno con notifica.
 
+## 50 idee nuove del 24/12 sera (chieste da Adonis alle 20:06, senza 3D e senza giochi): aspettano la sua risposta
+Numeri di QUESTA lista, da 1 a 50. ⭐ = consigliate da Claude. Nessuna va iniziata senza il suo sì.
+
+**Negozio e vintage**
+1. ⭐ **Passaggio di mano**: quando un capo cambia proprietaria, il certificato passa con lui e mostra tutta la sua storia.
+2. **Paga in 2 o 3 volte**: il capo resta riservato finché completi (serve Stripe).
+3. **Una spedizione sola**: compri più capi in due settimane e partono insieme.
+4. **La sarta consiglia**: su ogni capo che cosa si può accorciare o stringere, con il costo indicativo.
+5. ⭐ **Dress code tradotto**: scrivi «black tie» o «cocktail» e vedi che cosa vuol dire, con i capi adatti.
+6. ⭐ **Di che anno è?** Etichetta, zip e cuciture: rispondi e scopri il decennio di un capo che hai a casa.
+7. **Pronto soccorso macchie**: scegli tessuto e macchia, ricevi i passi giusti e gli errori da evitare.
+8. **Filtri per i dettagli**: maniche, scollo, lunghezza, fodera.
+9. ⭐ **Il cielo dell'anno del capo**: dov'era Venere nel 1985 e che carattere dà a quell'abito.
+10. **Il regalo come vuoi tu**: carta, nastro e biglietto scelti nella borsa.
+11. **La scatola che torna**: rimandi la scatola e ricevi Venus Points.
+12. **Vieni a provarlo**: prenoti giorno e ora per vedere i capi a Varsavia.
+
+**Venere, stile e astrologia**
+13. ⭐ **La tua Luna**: dodici pagine su comfort, casa e vestiti che ti calmano.
+14. **Il ritorno di Saturno**: quando arriva per te (verso i 29 e i 58 anni) e che cosa chiede.
+15. **Lilith e Chirone** nel tuo tema: il lato ribelle e il punto delicato, anche nello stile.
+16. **Il ritorno di Venere**: ogni anno il tema del giorno in cui torna al suo posto, con il gusto dell'anno.
+17. ⭐ **Perché oggi mi sento così?** Scegli l'umore e vedi quali pianeti lo spiegano.
+18. **Eclissi su di te**: in quale casa del tuo tema cadono le prossime.
+19. **Luna vuota**: le ore in cui è meglio non comprare e non firmare.
+20. **Scegli il tuo oroscopo**: dal Sole, dall'Ascendente o da Venere.
+21. **Oroscopo a due**: la settimana della coppia o di due amiche.
+22. **Il fiore del tuo mese**: fiore di nascita, colori e profumo.
+23. **Zodiaco cinese e Venere**: il tuo animale e il suo stile.
+24. ⭐ **La mappa delle stelle di una notte**: nascita, incontro o nozze, in un poster da stampare.
+
+**Tarocchi, numeri e matrice**
+25. ⭐ **Com'è andata?** Un mese dopo una lettura ti chiediamo se si è avverata, e il diario lo ricorda.
+26. **La domanda giusta**: ti aiuta a scrivere meglio la domanda prima di girare le carte.
+27. **La stesa della stagione**: quattro volte l'anno, confrontata con quella di prima.
+28. **I numeri che ti seguono**: segni ogni volta che vedi 11:11 e scopri quando tornano.
+29. ⭐ **La linea delle donne**: nonna, mamma e te nella stessa matrice.
+30. **La matrice dei prossimi dodici mesi**: un'energia e un consiglio per ogni mese.
+31. **Lavorare insieme**: due date di nascita, come vi capite sul lavoro.
+32. **Il tema del tuo animale**: segno, Venere e numero del tuo gatto o cane.
+
+**Account e HOV APP**
+33. ⭐ **Il tuo anno con Venere**: carte, letture, colori e capi dell'anno in immagini per le Storie.
+34. ⭐ **Lettera a te stessa**: la scrivi oggi e arriva al compleanno o alla luna nuova che scegli.
+35. **Il libro del mio anno**: diario, carte e letture in un PDF impaginato.
+36. **Con che voce ti parliamo**: dolce, diretta o ironica, negli oroscopi e nella lettura del giorno.
+37. ⭐ **Quale metto?** Carichi due look, mandi il link alle amiche e loro votano.
+38. **Codice di blocco**: un PIN prima di diario e letture.
+39. ⭐ **Che cosa manca nel tuo armadio**: i buchi veri e i capi del negozio che li riempiono.
+40. **Un anno senza metterlo**: i capi mai indossati, con un'idea per usarli o rivenderli alla casa.
+41. **Tutti i miei salvati**: capi, articoli, carte e look in un posto solo, a cartelle.
+
+**Salotto e Journal**
+42. **La domanda della settimana** nel Salotto.
+43. **Le Veneri di HOV**: brevi interviste alle clienti, con il loro capo e il loro segno.
+44. **Vintage vicino a te**: guida a negozi, mercatini e sarte in Polonia.
+45. **Percorsi di lettura**: cinque articoli in fila, con il segno di dove sei arrivata.
+
+**Pannello**
+46. ⭐ **Ordini e messaggi sul tuo telefono**: una notifica vera anche con il sito chiuso.
+47. ⭐ **Quanto guadagno**: acquisto, restauro e margine di ogni capo e di ogni mese.
+48. **Fermi in vetrina**: i capi che nessuno guarda, con un consiglio (foto, prezzo, storia).
+49. **Modalità mercatino**: vendi di persona leggendo il QR; il capo sparisce subito dal sito.
+50. ⭐ **Vetrina su Google e Pinterest**: i capi escono anche lì, aggiornati da soli.
+
 ## Idee nuove del 22/12 sera (19:06, chieste da Adonis) — 95 idee
 Tutte in tre lingue, per sito e HOV APP insieme, ognuna con il suo interruttore. ✅ = fatta il 22/12 sera. Le 3D hanno sempre la versione ferma per chi vuole meno movimento.
 

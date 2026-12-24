@@ -1,7 +1,7 @@
 # House of Venus — lista dei lavori
 
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
-> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 24/12/2026 ore 20:05, sessione 41 aperta.
+> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 24/12/2026 ore 20:06, sessione 41 aperta.
 
 
 ## ADESSO (sessione 41, 24/12 dalle 16:25)
@@ -24,9 +24,12 @@
 - [x] N41. (24/12 19:15, trovato nel registro di pubblicazione) Astrologia › Due oroscopi a confronto: al posto di «Coppia, Amicizia, Famiglia, Lavoro» uscivano nomi in codice dal pomeriggio del 24/12. Corretto, con un controllo automatico nuovo da fare prima di ogni pubblicazione.
 - [ ] N42. (24/12 19:35, trovato controllando la sicurezza) Due funzioni interne del database si potevano chiamare da fuori: qualcuno avrebbe potuto mettere un messaggio finto tra le notifiche di un'iscritta. Nessun caso trovato. La correzione è **nello stesso file SQL di N39** (la versione delle 19:37 sostituisce la prima).
 - [x] N43. (24/12 19:33) Giro di tutte le 354 pagine del sito in cerca di errori: corretto il Centro assistenza (la riga «Risposte trovate»), i conti alla rovescia («g» per i giorni in italiano, niente «0d»), gli articoli davanti alle percentuali («l'8%»); nella borsa la riga «Con lo sconto»; pagine subito pronte anche se il database non risponde; copertina della Home più leggera sul telefono.
-- [x] N44. (24/12 20:05, trovato controllando il sito) Ricerche: ora «spedizione» trova «spedizioni», «abito seta» trova gli abiti di seta nelle tre lingue, gli accenti non contano; nel glossario del Giornale non si riusciva a scrivere più di una lettera
+- [x] N44. (24/12 19:50, trovato controllando il sito) Ricerche: ora «spedizione» trova «spedizioni», «abito seta» trova gli abiti di seta nelle tre lingue, gli accenti non contano; nel glossario del Giornale non si riusciva a scrivere più di una lettera
+- [ ] N45. (sì di Adonis 24/12 ore 20:05) **43 Carta del giorno con notifica**: all'ora che sceglie la cliente, sito e HOV APP
+- [ ] N46. (sì di Adonis 24/12) **16 «Cosa è cambiato dall'ultima volta»**: una riga in Home con capi, articoli e cielo nuovi
+- [x] N47. (richiesta di Adonis 24/12 ore 20:06) Altre 50 idee per tutto il sito e la HOV APP, escluse le cose 3D e i giochi: scritte in `docs/it/IDEE.md`, **aspettano i suoi sì**
 
-**Non scelte, restano in attesa:** 2, 14, 15, 16, 22, 23, 29, 32, 39, 43
+**Non scelte, restano in attesa** (chieste di nuovo il 24/12 sera: giochi 2, 14, 15, 29 senza risposta; 22, 23, 32, 39 non scelte)
 
 **Da provare (Adonis, con il suo accesso o il telefono)** — guida: `docs/it/NEGOZIO-E-CLUB.md`
 - [ ] Account › Club: i regali di livello (codice e Venus Points); Account › Impostazioni: tema, carattere, emblema del segno come foto
