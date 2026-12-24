@@ -6632,6 +6632,10 @@
         "sheet": {
           "t": "Style sheet",
           "s": "Colours, fabrics and pieces for your Venus"
+        },
+        "aspects": {
+          "t": "Aspects of the planets",
+          "s": "What the planets tell each other, Venus first"
         }
       }
     },
@@ -10393,7 +10397,8 @@
     "chandelier": "Planet chandelier",
     "book": "Pop-up book",
     "ask": "Ask the card",
-    "lesson": "Lesson"
+    "lesson": "Lesson",
+    "aspects": "Aspects"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -12680,5 +12685,182 @@
     "hint": "A small handle at the side brings the top of the page down to your thumb.",
     "pull": "Bring the top down",
     "back": "Put it back"
+  },
+  "Aspects": {
+    "kicker": "Aspects",
+    "title": "When planets talk",
+    "lead": "An aspect is the angle between two planets. Choose a pair, starting with Venus: see what it means in love, in character and in the wardrobe.",
+    "name": "{a} {asp} {b}",
+    "venusFirst": "The conversations of Venus",
+    "others": "The other pairs",
+    "means": "What it means",
+    "wear": "How to wear it",
+    "mine": "Do you have this aspect?",
+    "mineHint": "Type your date of birth. We work it out at once and keep nothing.",
+    "check": "Check",
+    "checking": "Working it out…",
+    "yes": "Yes, you have it: {orb}° from the exact angle.",
+    "other": "For you this pair makes another aspect: {asp}.",
+    "none": "For you these two planets make no major aspect. Each goes its own way.",
+    "open": "See its page",
+    "err": "It did not work. Try again.",
+    "moon": "The Moon moves about 13 degrees a day, so without the birth time the result is approximate.",
+    "sky": "The next times in the sky",
+    "rare": "It will not happen in the sky in the next years.",
+    "same": "The same pair, other angles",
+    "only": "Seen from the Earth these two never move further apart, so they make no other major aspects.",
+    "all": "All the aspects",
+    "pick": "Choose a planet",
+    "dial": "{a} and {b}, an angle of {deg} degrees",
+    "a": {
+      "conjunction": {
+        "link": "conjunct",
+        "name": "Conjunction",
+        "what": "Two planets in the same place in the sky. They speak at the same time, with one voice."
+      },
+      "sextile": {
+        "link": "sextile",
+        "name": "Sextile",
+        "what": "60 degrees: a polite invitation. The talent is there, you reach out for it."
+      },
+      "square": {
+        "link": "square",
+        "name": "Square",
+        "what": "90 degrees: a friction that makes you act. This is where you learn most."
+      },
+      "trine": {
+        "link": "trine",
+        "name": "Trine",
+        "what": "120 degrees: it flows by itself. So natural that it is easy not to notice."
+      },
+      "opposition": {
+        "link": "opposite",
+        "name": "Opposition",
+        "what": "180 degrees: the planets face each other across the sky. Balance comes through other people."
+      }
+    },
+    "p": {
+      "sunVenus": {
+        "m": "Venus shines with the Sun: charm and identity are one thing. To be liked here means simply being yourself.",
+        "w": "One colour from head to toe, warm and sure, and one gold-coloured piece near the face."
+      },
+      "moonVenus": {
+        "m": "Tenderness and taste live in the same room. Love shows itself through care, home and softness.",
+        "e": "What you feel and what you like agree. You create warmth easily, and people feel at ease around you.",
+        "t": "The heart wants safety while taste wants something new. At times you give too much to earn a tenderness you already deserve.",
+        "w": "Knits, silk, old lace: fabrics that remember somebody's hands. A pearl instead of a diamond."
+      },
+      "mercuryVenus": {
+        "m": "Words have grace. Flirting starts with a good conversation, and taste with curiosity.",
+        "e": "You know how to say a kind thing at the right moment. A gift for writing, colours and combinations.",
+        "w": "A small print, a scarf tied your own way, jewellery that makes someone ask."
+      },
+      "venusMars": {
+        "m": "Desire and charm move together. When you like something, it shows at once.",
+        "e": "You can attract and you can make the first move, without effort. In a couple it is a warmth that lasts.",
+        "t": "What excites and what soothes are two different people, or two different days. The spark is strong, it only needs a rhythm.",
+        "w": "Contrast: a soft dress with a sharp jacket, silk with leather, pink with red."
+      },
+      "venusJupiter": {
+        "m": "A generous heart and a large appetite for beauty. Here joy likes company.",
+        "e": "Luck in meetings, good humour, a light hand with gifts. Beautiful things find you by themselves.",
+        "t": "Too much sweetness at once: shopping, promises, dessert before dinner. Choose one thing and really enjoy it.",
+        "w": "A wide skirt, a generous sleeve, the colour of wine. One grand piece, the rest quiet."
+      },
+      "venusSaturn": {
+        "m": "A love that takes itself seriously. Few words, much presence, a taste that does not go out of fashion.",
+        "e": "Loyalty comes naturally. You build relationships and a wardrobe the same way: slowly, for years.",
+        "t": "At times tenderness seems to be something to earn. It is an old lesson: you may receive, not only deserve.",
+        "w": "A good coat, a clean line, black, graphite, bottle green. A second-hand piece that has already lived one life."
+      },
+      "sunMoon": {
+        "m": "What you want and what you need start from the same place. A new beginning, a gathered energy.",
+        "e": "Will and feelings support each other. It is easier to rest without guilt and to act without wearing yourself out.",
+        "t": "The head goes one way, the gut another. Much strength comes from this tension, if both are heard.",
+        "w": "Gold with silver, day with evening: a blazer over a satin top."
+      },
+      "sunMercury": {
+        "m": "Thought and personality speak with one voice. You tell who you are even when you talk about the weather.",
+        "w": "A white shirt, a good watch, glasses with character."
+      },
+      "sunMars": {
+        "m": "Will and action are one. Plenty of energy, little patience for waiting.",
+        "e": "You start and you finish. Courage is calm here, it has nothing to prove.",
+        "t": "Every obstacle looks like a challenge. Good energy for sport and hard projects, less good for quarrels over little things.",
+        "w": "Red in one place, strong shoes, a defined shoulder."
+      },
+      "sunJupiter": {
+        "m": "The trust with which one walks into a room. You think big and others catch it.",
+        "e": "Doors open more easily because you believe they are open. Good for study, travel and new plans.",
+        "t": "Too many plans for one week. Optimism is a gift, and so is a calendar.",
+        "w": "Sapphire, violet, a print from a journey. A piece that enters first."
+      },
+      "sunSaturn": {
+        "m": "A serious identity, built step by step. What you achieve is truly yours.",
+        "e": "Discipline does not weigh, it holds you up. People trust you because you keep your word.",
+        "t": "The inner judge speaks loudly. In time it learns to speak softly, and you keep the strength it gave.",
+        "w": "A suit, navy, a straight line. Quality you can feel in the hand."
+      },
+      "moonMercury": {
+        "m": "Thoughts have moods, and moods have words. A good memory for details and voices.",
+        "e": "You can name what you feel. That is why people like to confide in you.",
+        "t": "The mind explains a feeling before it has spoken. Feel first, tell later.",
+        "w": "A cardigan with a pocket for a notebook, pale greys, a small earring with a story."
+      },
+      "moonMars": {
+        "m": "Feelings act at once. You defend your people without thinking twice.",
+        "e": "Instinct and courage agree: you know when to move. Emotion turns into action.",
+        "t": "It lights quickly and goes out quickly. A walk before answering changes the conversation.",
+        "w": "Soft below, strong above: denim, leather, something raspberry."
+      },
+      "moonJupiter": {
+        "m": "A big heart, a big table. Feelings do not like small rooms here.",
+        "e": "Natural kindness and the belief that tomorrow will be fine. Your presence alone gives comfort.",
+        "t": "Emotion grows before you can measure it. Eat something, sleep on it, then decide.",
+        "w": "A roomy coat, layers, cream and sea green."
+      },
+      "moonSaturn": {
+        "m": "Feelings with a backbone. You show little and carry a lot.",
+        "e": "A calm others can rely on. On a hard day people look to you.",
+        "t": "It is easy to say «I can manage» and hard to ask for help. Asking is maturity too.",
+        "w": "Cashmere under a plain coat: a warmth only you know about."
+      },
+      "mercuryMars": {
+        "m": "A quick tongue, a quick mind. Discussion is a sport here.",
+        "e": "You speak clearly and to the point. Good for negotiations, exams and difficult calls.",
+        "t": "The word flies out before you check it. A message sent tomorrow often sounds better.",
+        "w": "Checks, zips, comfortable shoes for a long stride."
+      },
+      "mercuryJupiter": {
+        "m": "Curiosity without borders. One book leads to ten more.",
+        "e": "You can explain hard things simply and with humour. Good for teaching and writing.",
+        "t": "The big picture is wonderful, while the detail lies under the table. Check the date, the time and the small print.",
+        "w": "A map print, a large bag for books, a touch of yellow."
+      },
+      "mercurySaturn": {
+        "m": "A mind that likes foundations. You say little, but it is remembered.",
+        "e": "Focus, order, a good memory. A plan that really works.",
+        "t": "Doubt arrives before the sentence. Say it anyway: it is usually better than you think.",
+        "w": "A roll neck, tweed, a well-bound notebook."
+      },
+      "marsJupiter": {
+        "m": "Momentum. When you set off, you take others along.",
+        "e": "Courage with a lucky hand. Good for starting something bigger.",
+        "t": "A little too fast, a little too much. Keep some strength for the way back.",
+        "w": "A sporty jacket with embroidery, tall boots, orange or purple."
+      },
+      "marsSaturn": {
+        "m": "Strength under control. A slow start, and then nothing stops it.",
+        "e": "The stamina of a craftsman: step, pause, step. What you make lasts.",
+        "t": "One foot on the accelerator, one on the brake. Split the task into smaller parts and it moves.",
+        "w": "A work jacket, heavy seams, leather that ages well."
+      },
+      "jupiterSaturn": {
+        "m": "Once in about twenty years, dream and rule meet at one point. It is the mark of a whole generation.",
+        "e": "You know how to grow at the right pace: a dream with a plan, a plan with a dream.",
+        "t": "One day everything seems possible, another day nothing. The truth usually lies in the next small step.",
+        "w": "A classic with one bold detail: a lining in a colour nobody expects."
+      }
+    }
   }
 }

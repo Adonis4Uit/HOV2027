@@ -86,7 +86,7 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 18. ✅ Filtro per occasione: ufficio, cena, matrimonio, viaggio, casa
 19. ✅ (24/12) Pagina «Venere in due minuti»
 20. ✅ (24/12) Ricerca per nome fra i personaggi famosi
-21. 👍 (sì del 23/12) Una pagina per ogni aspetto fra pianeti
+21. ✅ (fatto 24/12) Una pagina per ogni aspetto fra pianeti
 22. Mappa «dove vivere bene»
 23. Stesa di carte condivisa con un'amica
 24. Mini corso di numerologia in sette lezioni

@@ -1,3 +1,4 @@
+import { allAspects } from "@/lib/aspects";
 import { minorSlug, RANKS, SUITS } from "@/lib/minor";
 import type { MetadataRoute } from "next";
 import { SIGNS } from "@hov/astro/zodiac";
@@ -35,6 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   paths.push({ p: "/astrology/planets", prio: 0.5, freq: "weekly" }, ...["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn"].map((x) => ({ p: `/astrology/planets/${x}`, prio: 0.5, freq: "weekly" as const })));
   if (settings.podcast?.on) paths.push({ p: "/podcast", prio: 0.5, freq: "weekly" });
   if (settings.features.pressPage !== false) paths.push({ p: "/press", prio: 0.4, freq: "monthly" });
+  if (on("astrology") && settings.features.aspectPages !== false) paths.push({ p: "/astrology/aspects", prio: 0.6, freq: "weekly" }, ...allAspects().map((x) => ({ p: `/astrology/aspects/${x}`, prio: 0.4, freq: "monthly" as const })));
   paths.push({ p: "/astrology/calendar", prio: 0.5, freq: "weekly" });
   paths.push({ p: "/astrology/icons", prio: 0.4, freq: "monthly" });
   paths.push({ p: "/astrology/glossary", prio: 0.4, freq: "monthly" }, { p: "/astrology/together", prio: 0.6, freq: "monthly" });

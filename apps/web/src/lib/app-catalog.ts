@@ -36,6 +36,7 @@ export const APP_ITEMS: AppItem[] = [
   { key: "plan30", cat: "style", href: "/hovapp/plan", icon: "check", t: "more.plan", feature: "plan30", img: "app.wardrobe", star: true },
   { key: "suitcase", cat: "style", href: "/hovapp/suitcase", icon: "shop", t: "more.suitcase", feature: "suitcase", img: "decor.trunk" },
   { key: "studio", cat: "style", href: "/hovapp/studio", icon: "upload", t: "more.studio", feature: "storyCards", img: "lab.certificate" },
+  { key: "aspects", cat: "sky", href: "/hovapp/aspects", icon: "star", t: "more.aspects", feature: "aspectPages", img: "decor.orrery" },
   { key: "venus", cat: "sky", href: "/hovapp/venus", icon: "venus", t: "hub.venus", img: "planet.venus-pendant" },
   { key: "compat", cat: "sky", href: "/hovapp/venus#compat", icon: "heart", t: "tools.compat", img: "lab.datenight" },
   { key: "sky3d", cat: "sky", href: "/hovapp/sky", icon: "moon", t: "more.sky", feature: "appSky", img: "decor.orrery", star: true },

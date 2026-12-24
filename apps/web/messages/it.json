@@ -6632,6 +6632,10 @@
         "sheet": {
           "t": "Scheda di stile",
           "s": "Colori, tessuti e capi per la tua Venere"
+        },
+        "aspects": {
+          "t": "Aspetti dei pianeti",
+          "s": "Che cosa si dicono i pianeti, Venere per prima"
         }
       }
     },
@@ -10393,7 +10397,8 @@
     "chandelier": "Lampadario dei pianeti",
     "book": "Libro pop-up",
     "ask": "Chiedi alla carta",
-    "lesson": "Lezione"
+    "lesson": "Lezione",
+    "aspects": "Aspetti"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -12680,5 +12685,182 @@
     "hint": "Una piccola maniglia sul lato porta giù la parte alta della pagina, a portata di pollice.",
     "pull": "Porta giù la parte alta",
     "back": "Rimetti a posto"
+  },
+  "Aspects": {
+    "kicker": "Aspetti",
+    "title": "Quando i pianeti si parlano",
+    "lead": "Un aspetto è l'angolo fra due pianeti. Scegli una coppia, a cominciare da Venere: vedi che cosa vuol dire in amore, nel carattere e nell'armadio.",
+    "name": "{a} {asp} {b}",
+    "venusFirst": "Le conversazioni di Venere",
+    "others": "Le altre coppie",
+    "means": "Che cosa significa",
+    "wear": "Come si porta",
+    "mine": "Ce l'hai anche tu?",
+    "mineHint": "Scrivi la data di nascita. Calcoliamo subito e non conserviamo nulla.",
+    "check": "Controlla",
+    "checking": "Calcolo…",
+    "yes": "Sì, ce l'hai: {orb}° dall'angolo esatto.",
+    "other": "In te questa coppia forma un altro aspetto: {asp}.",
+    "none": "Nel tuo cielo questi due pianeti non formano un aspetto maggiore. Ognuno va per la sua strada.",
+    "open": "Vedi la sua pagina",
+    "err": "Il calcolo non è riuscito. Riprova.",
+    "moon": "La Luna si sposta di circa 13 gradi al giorno: senza l'ora di nascita il risultato è indicativo.",
+    "sky": "Le prossime volte in cielo",
+    "rare": "Nei prossimi anni non accadrà in cielo.",
+    "same": "La stessa coppia, altri angoli",
+    "only": "Visti dalla Terra questi due non si allontanano mai di più, quindi non formano altri aspetti maggiori.",
+    "all": "Tutti gli aspetti",
+    "pick": "Scegli un pianeta",
+    "dial": "{a} e {b}, un angolo di {deg} gradi",
+    "a": {
+      "conjunction": {
+        "link": "congiunzione",
+        "name": "Congiunzione",
+        "what": "Due pianeti nello stesso punto del cielo. Parlano insieme, con una voce sola."
+      },
+      "sextile": {
+        "link": "sestile",
+        "name": "Sestile",
+        "what": "60 gradi: un invito gentile. Il talento c'è, basta allungare la mano."
+      },
+      "square": {
+        "link": "quadrato",
+        "name": "Quadrato",
+        "what": "90 gradi: un attrito che fa agire. È qui che si impara di più."
+      },
+      "trine": {
+        "link": "trigono",
+        "name": "Trigono",
+        "what": "120 gradi: scorre da solo. Così naturale che è facile non accorgersene."
+      },
+      "opposition": {
+        "link": "opposizione",
+        "name": "Opposizione",
+        "what": "180 gradi: i pianeti si guardano dai due lati del cielo. L'equilibrio arriva attraverso gli altri."
+      }
+    },
+    "p": {
+      "sunVenus": {
+        "m": "Venere brilla con il Sole: fascino e identità sono una cosa sola. Piacere, qui, vuol dire soltanto essere se stessi.",
+        "w": "Un colore solo dalla testa ai piedi, caldo e deciso, e un pezzo color oro vicino al viso."
+      },
+      "moonVenus": {
+        "m": "Tenerezza e gusto abitano la stessa stanza. L'amore passa dalla cura, dalla casa, dalla morbidezza.",
+        "e": "Quello che senti e quello che ti piace vanno d'accordo. Crei calore con facilità e gli altri stanno bene con te.",
+        "t": "Il cuore vuole sicurezza, il gusto vuole novità. A volte dai troppo per meritare una tenerezza che ti spetta già.",
+        "w": "Maglia, seta, pizzo antico: tessuti che ricordano le mani di qualcuno. Una perla al posto del brillante."
+      },
+      "mercuryVenus": {
+        "m": "Le parole hanno grazia. Il corteggiamento comincia da una bella conversazione, il gusto dalla curiosità.",
+        "e": "Sai dire la cosa gentile al momento giusto. C'è talento per la scrittura, i colori, gli abbinamenti.",
+        "w": "Una fantasia minuta, un foulard annodato a modo tuo, un gioiello che fa nascere una domanda."
+      },
+      "venusMars": {
+        "m": "Desiderio e fascino si muovono insieme. Quando qualcosa ti piace, si vede subito.",
+        "e": "Sai attirare e sai fare il primo passo, senza sforzo. In coppia è un calore che dura.",
+        "t": "Ciò che accende e ciò che calma sono due persone diverse, o due giorni diversi. La scintilla è forte, chiede solo un ritmo.",
+        "w": "Contrasto: abito morbido e giacca tagliente, seta e pelle, rosa e rosso."
+      },
+      "venusJupiter": {
+        "m": "Un cuore generoso e un grande appetito di bellezza. Qui la gioia ama la compagnia.",
+        "e": "Fortuna negli incontri, buonumore, mano leggera nei regali. Le cose belle ti trovano da sole.",
+        "t": "Troppa dolcezza tutta insieme: acquisti, promesse, dolce prima di cena. Scegli una cosa sola e godila davvero.",
+        "w": "Gonna ampia, manica generosa, color vino. Un solo pezzo grande, il resto tranquillo."
+      },
+      "venusSaturn": {
+        "m": "Un amore che si prende sul serio. Poche parole, molta presenza, un gusto che non passa di moda.",
+        "e": "La fedeltà viene naturale. Costruisci i legami come il guardaroba: piano, e per anni.",
+        "t": "A volte la tenerezza sembra da guadagnare. È una lezione antica: puoi ricevere, non solo meritare.",
+        "w": "Un buon cappotto, linea pulita, nero, grafite, verde bottiglia. Un capo di seconda mano che ha già vissuto una vita."
+      },
+      "sunMoon": {
+        "m": "Quello che vuoi e quello di cui hai bisogno partono dallo stesso punto. Un inizio nuovo, energia raccolta.",
+        "e": "Volontà ed emozioni si sostengono. È più facile riposare senza colpa e agire senza consumarsi.",
+        "t": "La testa va da una parte, la pancia dall'altra. Da questa tensione nasce molta forza, se dai voce a tutte e due.",
+        "w": "Oro con argento, giorno con sera: un blazer sopra un top di raso."
+      },
+      "sunMercury": {
+        "m": "Pensiero e personalità parlano con una voce sola. Racconti chi sei anche quando parli del tempo.",
+        "w": "Camicia bianca, un buon orologio, occhiali di carattere."
+      },
+      "sunMars": {
+        "m": "Volontà e azione sono una cosa sola. Molta energia, poca pazienza per le attese.",
+        "e": "Cominci e finisci. Il coraggio qui è tranquillo, non deve dimostrare niente.",
+        "t": "Ogni ostacolo sembra una sfida. Energia ottima per lo sport e i progetti difficili, meno per litigare sulle piccolezze.",
+        "w": "Il rosso in un punto solo, scarpe forti, la linea delle spalle."
+      },
+      "sunJupiter": {
+        "m": "La fiducia con cui si entra in una stanza. Pensi in grande e contagi gli altri.",
+        "e": "Le porte si aprono più facilmente, perché ci credi. Bene per studio, viaggi, progetti nuovi.",
+        "t": "Troppi progetti per una settimana. L'ottimismo è un dono, anche l'agenda lo è.",
+        "w": "Zaffiro, viola, una fantasia portata da un viaggio. Un capo che entra per primo."
+      },
+      "sunSaturn": {
+        "m": "Un'identità seria, costruita un passo alla volta. Quello che raggiungi è davvero tuo.",
+        "e": "La disciplina non pesa, sostiene. Le persone si fidano perché mantieni la parola.",
+        "t": "Il giudice interiore parla forte. Col tempo impara ad abbassare la voce, e a te resta la forza che ti ha dato.",
+        "w": "Tailleur, blu notte, linea dritta. Una qualità che si sente al tatto."
+      },
+      "moonMercury": {
+        "m": "I pensieri hanno umori e gli umori hanno parole. Buona memoria per i dettagli e per le voci.",
+        "e": "Sai dare un nome a quello che senti. Per questo le persone si confidano volentieri.",
+        "t": "La testa spiega l'emozione prima che parli. Prima senti, poi racconta.",
+        "w": "Un cardigan con la tasca per il taccuino, grigi chiari, un piccolo orecchino con una storia."
+      },
+      "moonMars": {
+        "m": "Le emozioni agiscono subito. Difendi le tue persone senza pensarci.",
+        "e": "Istinto e coraggio d'accordo: sai quando muoverti. L'emozione diventa azione.",
+        "t": "Si accende in fretta e si spegne in fretta. Una passeggiata prima di rispondere cambia la conversazione.",
+        "w": "Morbido sotto, forte sopra: denim, pelle, qualcosa color lampone."
+      },
+      "moonJupiter": {
+        "m": "Cuore grande, tavola grande. Le emozioni qui non amano le stanze strette.",
+        "e": "Gentilezza naturale e la fiducia che domani andrà bene. Conforti già solo con la presenza.",
+        "t": "L'emozione cresce prima che tu la misuri. Mangia qualcosa, dormici su, poi decidi.",
+        "w": "Cappotto ampio, strati, crema e verde mare."
+      },
+      "moonSaturn": {
+        "m": "Emozioni con la schiena dritta. Mostri poco, porti molto.",
+        "e": "Una calma su cui contare. In una giornata difficile gli altri guardano te.",
+        "t": "È facile dire «ce la faccio» e difficile chiedere aiuto. Anche chiedere è maturità.",
+        "w": "Cachemire sotto un cappotto semplice: un calore che conosci solo tu."
+      },
+      "mercuryMars": {
+        "m": "Lingua veloce, pensiero veloce. La discussione qui è uno sport.",
+        "e": "Parli chiaro e vai al punto. Bene per trattative, esami, telefonate difficili.",
+        "t": "La parola parte prima del controllo. Un messaggio inviato domani spesso suona meglio.",
+        "w": "Quadri, zip, scarpe comode per il passo lungo."
+      },
+      "mercuryJupiter": {
+        "m": "Curiosità senza confini. Un libro ne porta altri dieci.",
+        "e": "Sai spiegare le cose difficili con semplicità e umorismo. Bene per insegnare e scrivere.",
+        "t": "Il quadro grande è meraviglioso, il dettaglio è finito sotto il tavolo. Controlla data, ora e clausole piccole.",
+        "w": "Una stampa come una mappa, una borsa grande per i libri, un tocco di giallo."
+      },
+      "mercurySaturn": {
+        "m": "Un pensiero che ama le fondamenta. Dici poco, ma resta.",
+        "e": "Concentrazione, ordine, buona memoria. Un piano che funziona davvero.",
+        "t": "Il dubbio arriva prima della frase. Dilla lo stesso: di solito è migliore di quanto credi.",
+        "w": "Dolcevita, tweed, un taccuino rilegato bene."
+      },
+      "marsJupiter": {
+        "m": "Slancio. Quando parti, ti porti dietro gli altri.",
+        "e": "Coraggio con la mano fortunata. Bene per cominciare qualcosa di più grande.",
+        "t": "Un po' troppo veloce, un po' troppo. Tieni da parte le forze per la via del ritorno.",
+        "w": "Giacca sportiva ricamata, stivali alti, arancio o porpora."
+      },
+      "marsSaturn": {
+        "m": "Forza sotto controllo. Partenza lenta, poi non si ferma più.",
+        "e": "La costanza dell'artigiano: passo, pausa, passo. Quello che fai resta.",
+        "t": "Un piede sull'acceleratore, uno sul freno. Dividi il compito in parti più piccole e si muove.",
+        "w": "Giacca da lavoro, cuciture spesse, pelle che invecchia bene."
+      },
+      "jupiterSaturn": {
+        "m": "Una volta ogni vent'anni circa, sogno e regola si incontrano in un punto. È il segno di una generazione intera.",
+        "e": "Sai crescere al ritmo giusto: un sogno con un piano, un piano con un sogno.",
+        "t": "Un giorno tutto sembra possibile, un altro niente. La verità di solito sta nel prossimo piccolo passo.",
+        "w": "Un classico con un dettaglio audace: la fodera di un colore che nessuno si aspetta."
+      }
+    }
   }
 }

@@ -2970,3 +2970,8 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 - 44 `components/layout/HandMode.tsx`: choice in Reading comfort (`hov.hand` in localStorage, only after the visitor picks it), CSS `data-pulled`. No feature switch: off until chosen.
 - Tried at 390 and 1280 px without page errors. NOT tried: the spoken voice (the test browser has none), a real phone.
 - Next: 21 (pages of the aspects), then the ideas that need the database (ask the owner first): 33, 42, 46, 51, 52, 56.
+
+**24/12 — idea 21, aspects between planets (no database change).** `lib/aspects.ts` (21 pairs, 94 real aspects: Sun–Mercury, Sun–Venus and
+Mercury–Venus make only the angles possible from the Earth), `lib/aspect-dates.ts` (next dates in the sky), `components/aspects/*`,
+pages `/astrology/aspects` and `/astrology/aspects/<a>-<b>-<kind>`, app `/hovapp/aspects`, texts `Aspects`, switch `aspectPages`, sitemap.
+Checked: 390/1280 px, 0 errors, dates against known ones (Jupiter–Saturn 31.10.2040, Venus–Sun 12.08.2027).

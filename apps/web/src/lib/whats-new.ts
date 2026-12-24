@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "aspects", date: "2026-12-24", area: "astro", page: "/astrology/aspects", toggle: { set: "feature", key: "aspectPages" },
+    title: l("Aspekty planet", "Aspects of the planets", "Aspetti dei pianeti"),
+    what: l("94 strony, Wenus na początku: rysunek kąta, znaczenie, jak to nosić, najbliższe daty na niebie i sprawdzenie, czy masz ten aspekt.", "94 pages, Venus first: the drawing of the angle, the meaning, how to wear it, the next dates in the sky and a check whether you have it.", "94 pagine, Venere per prima: il disegno dell'angolo, il significato, come si porta, le prossime date in cielo e il controllo per sapere se ce l'hai."),
+    where: l("Astrologia › Aspekty; HOV APP › Więcej › Niebo.", "Astrology › Aspects; HOV APP › More › Sky.", "Astrologia › Aspetti; HOV APP › Altro › Cielo.") },
   { id: "matrix-lesson", date: "2026-12-24", area: "oracle", page: "/matrix#lesson", toggle: { set: "feature", key: "matrixLesson" },
     title: l("Lekcja matrycy krok po kroku", "Matrix lesson step by step", "Lezione della matrice passo passo"),
     what: l("Dziesięć kroków z własną datą: zasada, rachunek i znaczenie, na podświetlonym rysunku.", "Ten steps with your own date: rule, sum and meaning, on a drawing that lights up.", "Dieci passi con la propria data: regola, conto e significato, sul disegno che si illumina."),

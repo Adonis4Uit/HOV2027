@@ -80,6 +80,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
   const th = await getTranslations("Horoscope");
   const tpl = await getTranslations("Planets");
   const tho = await getTranslations("Houses");
+  const tas = await getTranslations("Aspects");
   const tgl = await getTranslations("Glossary");
   const tbd = await getTranslations("BestDays");
   const tss = await getTranslations("SkyStage");
@@ -241,6 +242,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
             <div className="flex flex-wrap gap-2">
               {settings.plus.tools.planets && <Link href="/astrology/planets" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tpl("kicker")} →</Link>}
               {settings.plus.tools.houses && <Link href="/astrology/houses" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tho("kicker")} →</Link>}
+              {settings.features.aspectPages !== false && <Link href="/astrology/aspects" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tas("kicker")} →</Link>}
               {settings.plus.tools.calendar && <Link href="/astrology/calendar" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tbd("kicker")} →</Link>}
               {settings.plus.tools.icons && <Link href="/astrology/icons" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tic("kicker")} →</Link>}
               {settings.plus.tools.glossary && <Link href="/astrology/glossary" className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-ink">{tgl("kicker")} →</Link>}
