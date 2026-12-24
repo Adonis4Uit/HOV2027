@@ -6655,6 +6655,10 @@
         "portrait": {
           "t": "Your portrait",
           "s": "Ascendant, Venus and Midheaven in one look, even without the time of birth."
+        },
+        "venuslooks": {
+          "t": "Looks of Venus",
+          "s": "Occasions, seasons, a capsule of 12, accessories, for him."
         }
       }
     },
@@ -13400,7 +13404,8 @@
       "lab": "The astral wardrobe: wheel, scent, colours",
       "world": "The whole world of Venus",
       "twin": "Who has a Venus like yours",
-      "portrait": "The portrait: Ascendant, Venus and Midheaven"
+      "portrait": "The portrait: Ascendant, Venus and Midheaven",
+      "looks": "The looks: occasions, seasons, capsule of 12"
     },
     "emptyT": "First, your date of birth",
     "emptyX": "With it we work out the sign of your Venus. The time and the city are welcome, but not needed.",
@@ -13824,6 +13829,611 @@
       "talk": "A light structure over a fluid fabric. Write down the three things to say first.",
       "call": "Sea green or lilac, soft light, no small patterns that flicker.",
       "trap": "Staying out of focus: one sharp outline, even just your glasses, makes you clear."
+    }
+  },
+  "VenusLooks": {
+    "metaTitle": "The looks of Venus, sign by sign",
+    "metaDescription": "How to dress your Venus: every occasion, the four seasons, accessories, a capsule of 12 pieces, at 20, 40 and 60, for him too.",
+    "title": "The looks of your Venus",
+    "lead": "The sign tells what you love. Here is how to really wear it: at work, on a date, in winter, in a suitcase.",
+    "pick": "Choose your Venus",
+    "mine": "Your Venus: {sign}",
+    "of": "The looks of Venus in {sign}",
+    "other": "Another Venus",
+    "occT": "For every occasion",
+    "occ": {
+      "day": "Every day",
+      "work": "Work",
+      "date": "A date",
+      "party": "A party",
+      "travel": "Travel",
+      "wedding": "A wedding, as a guest"
+    },
+    "volT": "How loud do you want to speak?",
+    "volX": "The same Venus, three volumes. Move the slider.",
+    "vol": {
+      "quiet": "In a whisper",
+      "normal": "Normal",
+      "loud": "Out loud"
+    },
+    "capT": "The capsule: 12 pieces",
+    "capX": "These twelve dress you for months. Mark the ones you have: the others are your list.",
+    "have": "I have it",
+    "miss": "Missing",
+    "count": "{n} of 12",
+    "inCloset": "In your wardrobe",
+    "only": "Show only the missing ones",
+    "all": "Show all",
+    "done": "You have them all: the capsule is complete.",
+    "find": "Look in the shop",
+    "closet": "Open your wardrobe",
+    "seaT": "The four seasons",
+    "sea": {
+      "spring": "Spring",
+      "summer": "Summer",
+      "autumn": "Autumn",
+      "winter": "Winter"
+    },
+    "accT": "Accessories",
+    "acc": {
+      "bags": "Bags",
+      "glasses": "Glasses",
+      "belts": "Belts",
+      "hats": "Hats",
+      "hose": "Hosiery",
+      "scarves": "Scarves"
+    },
+    "ageT": "At 20, 40 and 60",
+    "ageX": "The same Venus, three moments.",
+    "age": {
+      "a20": "At 20",
+      "a40": "At 40",
+      "a60": "At 60"
+    },
+    "himT": "For him",
+    "himX": "Venus is not only for women: here is the same Venus in menswear.",
+    "him": {
+      "wear": "The pieces",
+      "colour": "The colours",
+      "detail": "The detail"
+    },
+    "aesT": "Aesthetics close to it",
+    "aesX": "The styles everyone talks about, read through Venus.",
+    "aesAll": "All the aesthetics",
+    "aesFor": "Close Venuses",
+    "deeper": "Everything about this Venus",
+    "sheet": "The style sheet"
+  },
+  "LooksOf": {
+    "aries": {
+      "occ": {
+        "day": "white vest, red trousers, trainers",
+        "work": "a sharp-shouldered jacket, a black knit, pointed shoes",
+        "date": "a dark red mini, a big coat, glossy lips",
+        "party": "metal on you, bare legs, a heel you can dance in",
+        "travel": "biker jacket, T-shirt, one rucksack",
+        "wedding": "an elegant ruby jumpsuit, no frills"
+      },
+      "vol": {
+        "quiet": "one small red: nails, socks or a lining",
+        "normal": "red in one piece, the rest black or cream",
+        "loud": "red from head to toe, important shoulders"
+      },
+      "sea": {
+        "spring": "a light bomber and straight jeans",
+        "summer": "short, one bare shoulder, flat sandals",
+        "autumn": "black leather and a rust knit",
+        "winter": "a short coat, ankle boots, a red scarf"
+      },
+      "acc": {
+        "bags": "small, firm, worn short across the body",
+        "glasses": "a sporty mask, dark lens",
+        "belts": "high and black, a plain buckle",
+        "hats": "a beret or a helmet: no wide brims",
+        "hose": "opaque black, or bare legs",
+        "scarves": "a bandana on the wrist or on the bag"
+      },
+      "him": {
+        "wear": "biker jacket, white T-shirt, dark denim",
+        "colour": "black, white, a shot of red",
+        "detail": "a short cut and a sports watch"
+      },
+      "age": {
+        "a20": "try everything, keep only what makes you move",
+        "a40": "one well-made biker jacket instead of three",
+        "a60": "pure red near the face: it lights you up more than a cream"
+      }
+    },
+    "taurus": {
+      "occ": {
+        "day": "a heavy cotton jumper, a full skirt, clogs",
+        "work": "a caramel blazer, cream silk, loafers",
+        "date": "green velvet, a soft neckline, scent on the skin",
+        "party": "heavy satin and thick gold",
+        "travel": "a long cardigan, linen, a big leather bag",
+        "wedding": "a long sage dress, a shawl, steady sandals"
+      },
+      "vol": {
+        "quiet": "cream on cream, beautiful cloth only",
+        "normal": "forest green and leather, one gold jewel",
+        "loud": "velvet all over and big gold"
+      },
+      "sea": {
+        "spring": "washed cotton and small flowers",
+        "summer": "natural linen and nearly bare feet",
+        "autumn": "suede, wool, the colours of leaves",
+        "winter": "cashmere on cashmere and lined boots"
+      },
+      "acc": {
+        "bags": "soft, roomy, leather that ages",
+        "glasses": "tortoiseshell, round",
+        "belts": "wide leather, on the true waist",
+        "hats": "straw in summer, felt in winter",
+        "hose": "wool and cashmere, cocoa brown",
+        "scarves": "silk with leaves, knotted at the neck"
+      },
+      "him": {
+        "wear": "a chunky jumper, corduroy trousers",
+        "colour": "green, honey, brown",
+        "detail": "one leather belt for a lifetime"
+      },
+      "age": {
+        "a20": "buy less, touch everything first",
+        "a40": "a wool coat that stays",
+        "a60": "real jewels and warm cloth: this is your moment"
+      }
+    },
+    "gemini": {
+      "occ": {
+        "day": "a striped shirt, cropped jeans, ballet flats",
+        "work": "a short jacket, a coloured shirt, a pen on show",
+        "date": "a pleated skirt and a knit that slips off one shoulder",
+        "party": "two prints together, odd earrings",
+        "travel": "light layers, pockets everywhere, headphones",
+        "wedding": "a polka-dot sheath with short gloves"
+      },
+      "vol": {
+        "quiet": "a thin stripe or a funny sock",
+        "normal": "two colours in conversation, two-tone shoes",
+        "loud": "three prints, one shared colour"
+      },
+      "sea": {
+        "spring": "a short trench and a scarf",
+        "summer": "a man's shirt and shorts",
+        "autumn": "a waistcoat over the shirt",
+        "winter": "coloured tights and a straight coat"
+      },
+      "acc": {
+        "bags": "small, with two compartments",
+        "glasses": "a coloured frame, more than one pair",
+        "belts": "thin, in another colour",
+        "hats": "a beret or a painter's cap",
+        "hose": "striped, dotted, never plain",
+        "scarves": "two scarves knotted together"
+      },
+      "him": {
+        "wear": "an open shirt, a T-shirt, cropped trousers",
+        "colour": "sky blue, butter yellow, navy",
+        "detail": "a sock that has nothing to do with it"
+      },
+      "age": {
+        "a20": "mix everything: you are learning your own language",
+        "a40": "choose one print to be your signature",
+        "a60": "important glasses and a perfect shirt"
+      }
+    },
+    "cancer": {
+      "occ": {
+        "day": "a soft knit, a fluid skirt, ballet flats",
+        "work": "an ivory blouse, wide trousers, a pearl",
+        "date": "a slip dress with a cardigan on the shoulders",
+        "party": "moon-coloured satin, a veiled back",
+        "travel": "a big shawl, light denim, beautiful house shoes",
+        "wedding": "a pale blue dress and a family jewel"
+      },
+      "vol": {
+        "quiet": "milk white and one pearl",
+        "normal": "mother-of-pearl, grey, pale blue together",
+        "loud": "liquid silver and ruffles"
+      },
+      "sea": {
+        "spring": "ribbed cotton and faded flowers",
+        "summer": "a gauze dress and flat sandals",
+        "autumn": "wide jumpers and long skirts",
+        "winter": "a wool robe and white layers"
+      },
+      "acc": {
+        "bags": "a soft pouch that closes",
+        "glasses": "round, a light lens",
+        "belts": "hidden, or a ribbon",
+        "hats": "a cloche or a knitted hat",
+        "hose": "sheer and pale, or thick wool",
+        "scarves": "one from somebody who loves you"
+      },
+      "him": {
+        "wear": "a crew-neck knit, soft trousers, a robe jacket",
+        "colour": "off-white, blue, pearl grey",
+        "detail": "a fine chain that never comes off"
+      },
+      "age": {
+        "a20": "keep something of your grandmother's",
+        "a40": "one beautiful cardigan to wear everywhere",
+        "a60": "pearls with denim: tenderness with character"
+      }
+    },
+    "leo": {
+      "occ": {
+        "day": "a satin shirt, jeans, gold earrings",
+        "work": "a camel suit, gold buttons",
+        "date": "a draped dress, hair down",
+        "party": "lamé, and that is enough",
+        "travel": "big glasses, a cape coat",
+        "wedding": "a long amber dress, one enormous jewel"
+      },
+      "vol": {
+        "quiet": "gold at the ears, the rest neutral",
+        "normal": "one warm colour all over",
+        "loud": "liquid gold from head to toe"
+      },
+      "sea": {
+        "spring": "sun yellow and white",
+        "summer": "a kaftan and gold sandals",
+        "autumn": "orange velvet and boots",
+        "winter": "faux fur and red lips"
+      },
+      "acc": {
+        "bags": "with a chain or a gold clasp",
+        "glasses": "huge, like a diva's",
+        "belts": "with a jewel buckle",
+        "hats": "wide-brimmed, always",
+        "hose": "sheer with a thread of light",
+        "scarves": "silk with animals, worn over the hair"
+      },
+      "him": {
+        "wear": "an open shirt, a camel jacket",
+        "colour": "gold, white, burgundy",
+        "detail": "a signet ring"
+      },
+      "age": {
+        "a20": "dare the volume, the photos will stay",
+        "a40": "an entrance dress that is only yours",
+        "a60": "gold by the face and straight shoulders: you reign better than before"
+      }
+    },
+    "virgo": {
+      "occ": {
+        "day": "a white shirt, creased trousers, loafers",
+        "work": "a trench, a pencil skirt, a tidy bag",
+        "date": "tea-coloured silk, one more button open",
+        "party": "plain black with a perfect back",
+        "travel": "packing cubes, three colours, no ironing",
+        "wedding": "a sage midi dress, made to measure"
+      },
+      "vol": {
+        "quiet": "beige and white, perfect hems",
+        "normal": "a small check or a stripe",
+        "loud": "sharp contrast: all white, a black belt"
+      },
+      "sea": {
+        "spring": "fresh cotton and a trench",
+        "summer": "ironed linen and clean sandals",
+        "autumn": "fine tweed and a thin knit",
+        "winter": "a straight coat and gloves"
+      },
+      "acc": {
+        "bags": "structured, with compartments",
+        "glasses": "thin, in metal",
+        "belts": "thin, leather-coloured",
+        "hats": "a small straw hat",
+        "hose": "natural sheer, never laddered",
+        "scarves": "folded flat, inside the collar"
+      },
+      "him": {
+        "wear": "a shirt, tailored trousers, polished shoes",
+        "colour": "white, sand, navy",
+        "detail": "an ironed handkerchief"
+      },
+      "age": {
+        "a20": "learn to sew a hem",
+        "a40": "three perfect shirts",
+        "a60": "the simplicity of someone who knows: nothing more"
+      }
+    },
+    "libra": {
+      "occ": {
+        "day": "a wrap dress and ballet flats",
+        "work": "a soft suit, silk at the neck",
+        "date": "a powder-pink dress, light shoulders",
+        "party": "a corset and a skirt that spins",
+        "travel": "everything in two colours, a scarf in the bag",
+        "wedding": "a peach midi, shoes in the same tone"
+      },
+      "vol": {
+        "quiet": "the faintest hint of pink",
+        "normal": "a suit in two close shades",
+        "loud": "a full-skirted dress and a big bow"
+      },
+      "sea": {
+        "spring": "light silk and pastels",
+        "summer": "a floating dress and thin sandals",
+        "autumn": "a mauve fitted jacket",
+        "winter": "a pink coat and pale gloves"
+      },
+      "acc": {
+        "bags": "small, elegant, carried by hand",
+        "glasses": "cat-eye, light",
+        "belts": "marks the waist, always",
+        "hats": "a headband or a small hat",
+        "hose": "sheer, with a back seam at night",
+        "scarves": "your accessory: a new one every day"
+      },
+      "him": {
+        "wear": "a soft jacket, a pale shirt, loafers",
+        "colour": "sky blue, pale pink, grey",
+        "detail": "a scarf in place of the tie"
+      },
+      "age": {
+        "a20": "try pink in every shade",
+        "a40": "one silk wrap dress",
+        "a60": "light colours by the face and clean lines"
+      }
+    },
+    "scorpio": {
+      "occ": {
+        "day": "a black roll-neck, dark jeans, ankle boots",
+        "work": "a black suit, no shirt in sight",
+        "date": "lace under the jacket",
+        "party": "a velvet dress with a slit",
+        "travel": "a long coat, glasses, all black",
+        "wedding": "a plum dress, high neck, bare back"
+      },
+      "vol": {
+        "quiet": "matte black, one beautiful cloth",
+        "normal": "black and burgundy, leather and silk",
+        "loud": "velvet, lace and leather together"
+      },
+      "sea": {
+        "spring": "a black trench and silk",
+        "summer": "a black slip and sandals",
+        "autumn": "leather and a plum knit",
+        "winter": "a man's coat and long gloves"
+      },
+      "acc": {
+        "bags": "black, closed, with a secret inside",
+        "glasses": "a very dark lens",
+        "belts": "a corset belt, or a chain",
+        "hats": "a soft brim, over the eyes",
+        "hose": "fine fishnet or opaque",
+        "scarves": "black, close at the throat"
+      },
+      "him": {
+        "wear": "a roll-neck, a long coat, boots",
+        "colour": "black, burgundy, petrol",
+        "detail": "a dark ring"
+      },
+      "age": {
+        "a20": "find your own black",
+        "a40": "a well-made corset, under the jacket",
+        "a60": "silver hair and absolute black: nobody forgets"
+      }
+    },
+    "sagittarius": {
+      "occ": {
+        "day": "high-waisted jeans, a loose shirt, boots",
+        "work": "an easy blazer and dark denim",
+        "date": "a long skirt that opens as you walk",
+        "party": "embroidery, fringe, laughter",
+        "travel": "a shirt, a pocket waistcoat, a hat",
+        "wedding": "a long blue dress with elegant boots"
+      },
+      "vol": {
+        "quiet": "one travel detail and plenty of denim",
+        "normal": "spice colours, real boots",
+        "loud": "prints from three continents"
+      },
+      "sea": {
+        "spring": "light suede and flowers",
+        "summer": "a long dress and a hat",
+        "autumn": "a poncho and corduroy",
+        "winter": "shearling and tall boots"
+      },
+      "acc": {
+        "bags": "across the body, to keep your hands free",
+        "glasses": "aviator, drop-shaped",
+        "belts": "wide, with a story",
+        "hats": "wide-brimmed: it is yours",
+        "hose": "long socks inside boots",
+        "scarves": "printed, bought far away"
+      },
+      "him": {
+        "wear": "a suede jacket, jeans, boots",
+        "colour": "leather, blue, burnt orange",
+        "detail": "a belt bought on a trip"
+      },
+      "age": {
+        "a20": "travel and bring cloth home",
+        "a40": "boots to resole, not to throw away",
+        "a60": "every piece tells a story: wear them with pride"
+      }
+    },
+    "capricorn": {
+      "occ": {
+        "day": "a fine knit, straight trousers, a watch",
+        "work": "a dark suit, a long coat",
+        "date": "black velvet and a straight back",
+        "party": "a tuxedo, and nothing else",
+        "travel": "a blazer that does not crease, one suitcase",
+        "wedding": "a dark green sheath and grey pearls"
+      },
+      "vol": {
+        "quiet": "grey on grey, a perfect cut",
+        "normal": "a full suit and one warm note",
+        "loud": "big shoulders and a deep dark colour"
+      },
+      "sea": {
+        "spring": "a classic trench",
+        "summer": "dark linen and a shirt",
+        "autumn": "tweed and leather",
+        "winter": "an important coat, always"
+      },
+      "acc": {
+        "bags": "firm, carried by hand",
+        "glasses": "dark tortoiseshell, squared",
+        "belts": "black leather, a small buckle",
+        "hats": "felt, sober",
+        "hose": "opaque, of the best quality",
+        "scarves": "fine wool, folded twice"
+      },
+      "him": {
+        "wear": "a suit, a roll-neck, a coat",
+        "colour": "charcoal, bottle green, leather",
+        "detail": "somebody's old watch"
+      },
+      "age": {
+        "a20": "invest in one coat",
+        "a40": "a tailor you trust",
+        "a60": "now you can play: add a red"
+      }
+    },
+    "aquarius": {
+      "occ": {
+        "day": "a jumpsuit, pale trainers",
+        "work": "a collarless jacket, technical trousers",
+        "date": "an asymmetric top and bare skin",
+        "party": "metallics, wet hair",
+        "travel": "a light puffer, hidden pockets",
+        "wedding": "an ice-coloured suit instead of the dress"
+      },
+      "vol": {
+        "quiet": "one strange detail, the rest grey",
+        "normal": "electric blue in one piece only",
+        "loud": "silver and plastic, without fear"
+      },
+      "sea": {
+        "spring": "a transparent raincoat",
+        "summer": "optical white and technical sandals",
+        "autumn": "an oversized jacket and a metallic skirt",
+        "winter": "a sculptural puffer"
+      },
+      "acc": {
+        "bags": "geometric, in a strange material",
+        "glasses": "a visor, or frameless",
+        "belts": "in plastic or metal",
+        "hats": "a technical bucket hat",
+        "hose": "electric colours",
+        "scarves": "tubular, no bows"
+      },
+      "him": {
+        "wear": "an oversized jacket, technical trousers",
+        "colour": "ice, silver, electric blue",
+        "detail": "one design jewel"
+      },
+      "age": {
+        "a20": "buy from fashion students",
+        "a40": "one designer piece a year",
+        "a60": "white hair and electric blue: you are the future"
+      }
+    },
+    "pisces": {
+      "occ": {
+        "day": "a soft dress, a long cardigan, flat shoes",
+        "work": "a fluid jacket over silk",
+        "date": "layered chiffon, light shoulders",
+        "party": "sequins like scales",
+        "travel": "veils, comfortable shoes, a beautiful blanket",
+        "wedding": "a sea-green dress that moves"
+      },
+      "vol": {
+        "quiet": "faded lilac and thin cloth",
+        "normal": "two sheer layers together",
+        "loud": "mermaid: shiny, long, wet with light"
+      },
+      "sea": {
+        "spring": "gauze and water flowers",
+        "summer": "long linen and bare feet",
+        "autumn": "a long knit and silk",
+        "winter": "mohair and violet velvet"
+      },
+      "acc": {
+        "bags": "soft, a sack or a net",
+        "glasses": "a pale coloured lens",
+        "belts": "a scarf knotted at the waist",
+        "hats": "a floppy brim, or a veil",
+        "hose": "pearly",
+        "scarves": "long, light, always with you"
+      },
+      "him": {
+        "wear": "a wide linen shirt, a thin knit",
+        "colour": "sea green, lilac, sand",
+        "detail": "a thread bracelet"
+      },
+      "age": {
+        "a20": "veils and layers: invent your worlds",
+        "a40": "one long mohair cardigan",
+        "a60": "fluid silk and silver: light, never fragile"
+      }
+    }
+  },
+  "Aesthetics": {
+    "oldmoney": {
+      "name": "Quiet luxury",
+      "line": "Beautiful cloth, calm colours, no brand on show.",
+      "wear": "a navy blazer, a cashmere jumper, loafers"
+    },
+    "coquette": {
+      "name": "Coquette",
+      "line": "Bows, lace, pink: feminine and a little ironic.",
+      "wear": "a short cardigan, a full skirt, a ribbon in the hair"
+    },
+    "boho": {
+      "name": "Boho",
+      "line": "Free layers, embroidery, fringe, an air of travel.",
+      "wear": "a long skirt, an embroidered shirt, suede boots"
+    },
+    "academia": {
+      "name": "Dark academia",
+      "line": "A library in winter: tweed, books, dark colours.",
+      "wear": "a tweed jacket, a roll-neck, a wool skirt"
+    },
+    "minimal": {
+      "name": "Minimal",
+      "line": "Few lines, few colours, perfect cuts.",
+      "wear": "a white shirt, black trousers, a straight coat"
+    },
+    "romantic": {
+      "name": "Romantic",
+      "line": "Flowers, veils, puffed sleeves.",
+      "wear": "a floral dress, a blouse, ballet flats"
+    },
+    "goth": {
+      "name": "Dark romantic",
+      "line": "Black, velvet, lace and a little mystery.",
+      "wear": "a black dress, a corset, lace-up boots"
+    },
+    "sporty": {
+      "name": "Sporty chic",
+      "line": "Sports pieces worn with something elegant.",
+      "wear": "a tracksuit, a long coat, clean trainers"
+    },
+    "paris": {
+      "name": "Parisian",
+      "line": "Three right things and hair that is not too tidy.",
+      "wear": "a striped top, jeans, a trench"
+    },
+    "western": {
+      "name": "Western",
+      "line": "Denim, leather, boots, a buckle that counts.",
+      "wear": "a denim shirt, a wide belt, boots"
+    },
+    "glam": {
+      "name": "Old Hollywood",
+      "line": "Satin, red lips, an entrance.",
+      "wear": "a satin dress, gloves, faux fur"
+    },
+    "avant": {
+      "name": "Avant-garde",
+      "line": "Unusual shapes and new materials.",
+      "wear": "an asymmetric top, a metallic skirt, sculptural shoes"
     }
   }
 }

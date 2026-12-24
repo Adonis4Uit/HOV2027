@@ -6655,6 +6655,10 @@
         "portrait": {
           "t": "Il tuo ritratto",
           "s": "Ascendente, Venere e Medio Cielo in un look solo, anche senza l'ora di nascita."
+        },
+        "venuslooks": {
+          "t": "I look di Venere",
+          "s": "Occasioni, stagioni, capsula di 12 capi, accessori, per lui."
         }
       }
     },
@@ -13400,7 +13404,8 @@
       "lab": "Il guardaroba astrale: ruota, profumo, colori",
       "world": "Tutto il mondo di Venere",
       "twin": "Chi ha una Venere come la tua",
-      "portrait": "Il ritratto: Ascendente, Venere e Medio Cielo"
+      "portrait": "Il ritratto: Ascendente, Venere e Medio Cielo",
+      "looks": "I look: occasioni, stagioni, capsula di 12 capi"
     },
     "emptyT": "Prima la data di nascita",
     "emptyX": "Con quella calcoliamo il segno della tua Venere. Ora e città sono benvenute, ma non necessarie.",
@@ -13824,6 +13829,611 @@
       "talk": "Una struttura leggera sopra un tessuto fluido. Scrivi prima le tre cose da dire.",
       "call": "Verde acqua o lilla, luce morbida, niente disegni piccoli che tremano.",
       "trap": "Restare sfocato: un contorno netto, anche solo gli occhiali, ti mette a fuoco."
+    }
+  },
+  "VenusLooks": {
+    "metaTitle": "I look di Venere, segno per segno",
+    "metaDescription": "Come vestire la tua Venere: ogni occasione, le quattro stagioni, gli accessori, la capsula di 12 capi, a 20, 40 e 60 anni, anche per lui.",
+    "title": "I look della tua Venere",
+    "lead": "Il segno dice che cosa ami. Qui trovi come portarlo davvero: al lavoro, a un appuntamento, d'inverno, in valigia.",
+    "pick": "Scegli la tua Venere",
+    "mine": "La tua Venere: {sign}",
+    "of": "I look di Venere in {sign}",
+    "other": "Un'altra Venere",
+    "occT": "Per ogni occasione",
+    "occ": {
+      "day": "Ogni giorno",
+      "work": "Lavoro",
+      "date": "Appuntamento",
+      "party": "Festa",
+      "travel": "Viaggio",
+      "wedding": "Matrimonio, da ospite"
+    },
+    "volT": "Quanto forte vuoi parlare?",
+    "volX": "La stessa Venere, tre volumi. Sposta il cursore.",
+    "vol": {
+      "quiet": "Sottovoce",
+      "normal": "Normale",
+      "loud": "A voce alta"
+    },
+    "capT": "La capsula: 12 capi",
+    "capX": "Con questi dodici ti vesti per mesi. Segna quelli che hai: gli altri sono la tua lista.",
+    "have": "Ce l'ho",
+    "miss": "Mi manca",
+    "count": "{n} su 12",
+    "inCloset": "Nel tuo armadio",
+    "only": "Mostra solo quelli che mancano",
+    "all": "Mostra tutti",
+    "done": "Ce li hai tutti: la capsula è completa.",
+    "find": "Cerca nel negozio",
+    "closet": "Apri il tuo armadio",
+    "seaT": "Le quattro stagioni",
+    "sea": {
+      "spring": "Primavera",
+      "summer": "Estate",
+      "autumn": "Autunno",
+      "winter": "Inverno"
+    },
+    "accT": "Gli accessori",
+    "acc": {
+      "bags": "Borse",
+      "glasses": "Occhiali",
+      "belts": "Cinture",
+      "hats": "Cappelli",
+      "hose": "Calze",
+      "scarves": "Foulard"
+    },
+    "ageT": "A 20, 40 e 60 anni",
+    "ageX": "La stessa Venere, tre momenti.",
+    "age": {
+      "a20": "20 anni",
+      "a40": "40 anni",
+      "a60": "60 anni"
+    },
+    "himT": "Per lui",
+    "himX": "Venere non è solo per le donne: ecco la stessa Venere al maschile.",
+    "him": {
+      "wear": "I capi",
+      "colour": "I colori",
+      "detail": "Il dettaglio"
+    },
+    "aesT": "Le estetiche vicine",
+    "aesX": "Gli stili di cui parlano tutti, letti con Venere.",
+    "aesAll": "Tutte le estetiche",
+    "aesFor": "Veneri vicine",
+    "deeper": "Tutto su questa Venere",
+    "sheet": "La scheda di stile"
+  },
+  "LooksOf": {
+    "aries": {
+      "occ": {
+        "day": "canotta bianca, pantalone rosso, sneaker",
+        "work": "giacca con le spalle nette, maglia nera, scarpe a punta",
+        "date": "mini rosso scuro, giaccone, bocca lucida",
+        "party": "metallo addosso, gambe scoperte, tacco comodo per ballare",
+        "travel": "chiodo, maglietta, uno zaino solo",
+        "wedding": "tuta elegante rosso rubino, niente fronzoli"
+      },
+      "vol": {
+        "quiet": "un solo rosso piccolo: unghie, calze o fodera",
+        "normal": "rosso in un capo, il resto nero o crema",
+        "loud": "rosso da capo a piedi, spalle importanti"
+      },
+      "sea": {
+        "spring": "bomber leggero e jeans dritti",
+        "summer": "corto, spalla scoperta, sandali bassi",
+        "autumn": "pelle nera e maglia ruggine",
+        "winter": "cappotto corto, stivaletto, sciarpa rossa"
+      },
+      "acc": {
+        "bags": "piccola, rigida, a tracolla corta",
+        "glasses": "mascherina sportiva, lente scura",
+        "belts": "alta e nera, fibbia semplice",
+        "hats": "berretto o casco: niente tese larghe",
+        "hose": "coprenti nere, oppure gamba nuda",
+        "scarves": "bandana al polso o sulla borsa"
+      },
+      "him": {
+        "wear": "chiodo, maglietta bianca, denim scuro",
+        "colour": "nero, bianco, un colpo di rosso",
+        "detail": "taglio corto e un orologio sportivo"
+      },
+      "age": {
+        "a20": "prova tutto, tieni solo ciò che ti fa muovere",
+        "a40": "un chiodo fatto bene, al posto di tre giacche",
+        "a60": "rosso puro vicino al viso: accende più di una crema"
+      }
+    },
+    "taurus": {
+      "occ": {
+        "day": "maglia di cotone spesso, gonna ampia, zoccoli",
+        "work": "blazer caramello, seta crema, mocassini",
+        "date": "velluto verde, scollo morbido, profumo sulla pelle",
+        "party": "raso pesante e oro spesso",
+        "travel": "cardigan lungo, lino, borsa di pelle grande",
+        "wedding": "abito lungo color salvia, scialle, sandali fermi"
+      },
+      "vol": {
+        "quiet": "crema su crema, solo stoffe belle",
+        "normal": "verde bosco e cuoio, un gioiello d'oro",
+        "loud": "velluto intero e oro grande"
+      },
+      "sea": {
+        "spring": "cotone lavato e fiori piccoli",
+        "summer": "lino naturale e piedi quasi nudi",
+        "autumn": "camoscio, lana, colori di foglie",
+        "winter": "cashmere su cashmere e stivali foderati"
+      },
+      "acc": {
+        "bags": "morbida, capiente, pelle che invecchia",
+        "glasses": "tartaruga, forma tonda",
+        "belts": "cuoio largo, sulla vita vera",
+        "hats": "paglia d'estate, feltro d'inverno",
+        "hose": "lana e cashmere, color cacao",
+        "scarves": "seta con foglie, annodata al collo"
+      },
+      "him": {
+        "wear": "maglione grosso, pantalone di velluto a coste",
+        "colour": "verde, miele, marrone",
+        "detail": "una cintura di cuoio per tutta la vita"
+      },
+      "age": {
+        "a20": "compra meno, tocca tutto prima",
+        "a40": "un cappotto di lana che resta",
+        "a60": "gioielli veri e stoffe calde: sei nel tuo momento"
+      }
+    },
+    "gemini": {
+      "occ": {
+        "day": "camicia a righe, jeans corti, ballerine",
+        "work": "giacca corta, camicia colorata, penna in vista",
+        "date": "gonna a pieghe e maglia che lascia vedere una spalla",
+        "party": "due stampe insieme, orecchini spaiati",
+        "travel": "strati leggeri, tasche ovunque, cuffie",
+        "wedding": "tubino a pois con guanti corti"
+      },
+      "vol": {
+        "quiet": "una riga sottile o un calzino buffo",
+        "normal": "due colori che dialogano, scarpe bicolore",
+        "loud": "tre stampe, un solo colore in comune"
+      },
+      "sea": {
+        "spring": "trench corto e foulard",
+        "summer": "camicia da uomo e shorts",
+        "autumn": "gilet sopra la camicia",
+        "winter": "collant colorati e cappotto dritto"
+      },
+      "acc": {
+        "bags": "piccola, a due scomparti",
+        "glasses": "montatura colorata, più di un paio",
+        "belts": "sottile, di un altro colore",
+        "hats": "basco o cappellino da pittore",
+        "hose": "a righe, a pois, mai banali",
+        "scarves": "due foulard annodati insieme"
+      },
+      "him": {
+        "wear": "camicia aperta, maglietta, pantalone corto",
+        "colour": "azzurro, giallo burro, blu",
+        "detail": "un calzino che non c'entra"
+      },
+      "age": {
+        "a20": "mescola tutto: stai imparando la tua lingua",
+        "a40": "scegli una stampa che sia la tua firma",
+        "a60": "occhiali importanti e una camicia perfetta"
+      }
+    },
+    "cancer": {
+      "occ": {
+        "day": "maglia morbida, gonna fluida, ballerine",
+        "work": "blusa avorio, pantalone largo, perla",
+        "date": "abito sottoveste con cardigan sulle spalle",
+        "party": "raso color luna, schiena velata",
+        "travel": "scialle grande, denim chiaro, scarpe da casa bella",
+        "wedding": "abito celeste e un gioiello di famiglia"
+      },
+      "vol": {
+        "quiet": "bianco latte e una perla",
+        "normal": "madreperla, grigio, celeste insieme",
+        "loud": "argento liquido e volant"
+      },
+      "sea": {
+        "spring": "cotone a costine e fiori sbiaditi",
+        "summer": "abito di garza e sandali piatti",
+        "autumn": "maglioni larghi e gonne lunghe",
+        "winter": "vestaglia di lana e strati bianchi"
+      },
+      "acc": {
+        "bags": "a sacchetto, morbida, chiusa",
+        "glasses": "tonda, lente chiara",
+        "belts": "nascosta, o un nastro",
+        "hats": "a cloche o di maglia",
+        "hose": "velate chiare, o di lana spessa",
+        "scarves": "di chi ti vuole bene"
+      },
+      "him": {
+        "wear": "maglia girocollo, pantalone morbido, giacca a vestaglia",
+        "colour": "bianco sporco, blu, grigio perla",
+        "detail": "una catenina che non si toglie mai"
+      },
+      "age": {
+        "a20": "conserva qualcosa della nonna",
+        "a40": "un cardigan bellissimo, da portare ovunque",
+        "a60": "perle con il denim: la tenerezza con carattere"
+      }
+    },
+    "leo": {
+      "occ": {
+        "day": "camicia di raso, jeans, orecchini d'oro",
+        "work": "completo color cammello, bottoni dorati",
+        "date": "abito drappeggiato, capelli sciolti",
+        "party": "lamé, e basta quello",
+        "travel": "occhiali grandi, cappotto a mantella",
+        "wedding": "abito lungo ambra, un gioiello enorme"
+      },
+      "vol": {
+        "quiet": "oro alle orecchie, il resto neutro",
+        "normal": "un colore caldo intero",
+        "loud": "oro liquido dalla testa ai piedi"
+      },
+      "sea": {
+        "spring": "giallo sole e bianco",
+        "summer": "caftano e sandali dorati",
+        "autumn": "velluto arancio e stivali",
+        "winter": "ecopelliccia e labbra rosse"
+      },
+      "acc": {
+        "bags": "con catena o chiusura dorata",
+        "glasses": "enorme, da diva",
+        "belts": "con fibbia gioiello",
+        "hats": "a tesa larga, sempre",
+        "hose": "velate con un filo di luce",
+        "scarves": "seta con animali, portata sui capelli"
+      },
+      "him": {
+        "wear": "camicia aperta, giacca color cammello",
+        "colour": "oro, bianco, bordeaux",
+        "detail": "un anello con sigillo"
+      },
+      "age": {
+        "a20": "osa il volume, le foto resteranno",
+        "a40": "un abito da ingresso solo tuo",
+        "a60": "oro sul viso e spalle dritte: regni meglio di prima"
+      }
+    },
+    "virgo": {
+      "occ": {
+        "day": "camicia bianca, pantalone con la piega, mocassini",
+        "work": "trench, gonna a matita, borsa ordinata",
+        "date": "seta color tè, un bottone aperto in più",
+        "party": "nero semplice con una schiena perfetta",
+        "travel": "cubi per valigia, tre colori, niente stiro",
+        "wedding": "abito midi color salvia, cucito su misura"
+      },
+      "vol": {
+        "quiet": "beige e bianco, orli perfetti",
+        "normal": "un quadretto o una riga",
+        "loud": "contrasto netto: bianco intero, cintura nera"
+      },
+      "sea": {
+        "spring": "cotone fresco e trench",
+        "summer": "lino stirato e sandali puliti",
+        "autumn": "tweed fine e maglia sottile",
+        "winter": "cappotto dritto e guanti"
+      },
+      "acc": {
+        "bags": "strutturata, con scomparti",
+        "glasses": "sottile, di metallo",
+        "belts": "sottile, color cuoio",
+        "hats": "cappello di paglia piccolo",
+        "hose": "velate naturali, mai smagliate",
+        "scarves": "piegato piatto, dentro il colletto"
+      },
+      "him": {
+        "wear": "camicia, pantalone sartoriale, scarpe lucidate",
+        "colour": "bianco, sabbia, blu",
+        "detail": "un fazzoletto stirato"
+      },
+      "age": {
+        "a20": "impara a fare un orlo",
+        "a40": "tre camicie perfette",
+        "a60": "la semplicità di chi sa: niente di più"
+      }
+    },
+    "libra": {
+      "occ": {
+        "day": "abito a portafoglio e ballerine",
+        "work": "tailleur morbido, seta al collo",
+        "date": "abito rosa cipria, spalle leggere",
+        "party": "corsetto e gonna che gira",
+        "travel": "tutto in due colori, foulard in borsa",
+        "wedding": "midi color pesca, scarpe dello stesso tono"
+      },
+      "vol": {
+        "quiet": "un rosa appena accennato",
+        "normal": "completo di due toni vicini",
+        "loud": "abito a corolla e fiocco grande"
+      },
+      "sea": {
+        "spring": "seta leggera e pastelli",
+        "summer": "abito fluttuante e sandali sottili",
+        "autumn": "giacca avvitata color malva",
+        "winter": "cappotto rosa e guanti chiari"
+      },
+      "acc": {
+        "bags": "piccola, elegante, a mano",
+        "glasses": "a gatto, leggera",
+        "belts": "segna la vita, sempre",
+        "hats": "cerchietto o cappello piccolo",
+        "hose": "velate, con la riga dietro la sera",
+        "scarves": "il tuo accessorio: ogni giorno uno"
+      },
+      "him": {
+        "wear": "giacca morbida, camicia chiara, mocassini",
+        "colour": "azzurro, rosa pallido, grigio",
+        "detail": "un foulard al posto della cravatta"
+      },
+      "age": {
+        "a20": "prova il rosa in ogni tono",
+        "a40": "un abito a portafoglio di seta",
+        "a60": "colori chiari vicino al viso e linee pulite"
+      }
+    },
+    "scorpio": {
+      "occ": {
+        "day": "dolcevita nero, jeans scuri, stivaletti",
+        "work": "completo nero, niente camicia in vista",
+        "date": "pizzo sotto la giacca",
+        "party": "abito di velluto con spacco",
+        "travel": "cappotto lungo, occhiali, tutto nero",
+        "wedding": "abito prugna, collo alto, schiena nuda"
+      },
+      "vol": {
+        "quiet": "nero opaco, una stoffa bella",
+        "normal": "nero e bordeaux, pelle e seta",
+        "loud": "velluto, pizzo e pelle insieme"
+      },
+      "sea": {
+        "spring": "trench nero e seta",
+        "summer": "sottoveste nera e sandali",
+        "autumn": "cuoio e maglia prugna",
+        "winter": "cappotto maschile e guanti lunghi"
+      },
+      "acc": {
+        "bags": "nera, chiusa, con un segreto dentro",
+        "glasses": "lente molto scura",
+        "belts": "a corsetto, o una catena",
+        "hats": "a falda morbida, sugli occhi",
+        "hose": "a rete fine o coprenti",
+        "scarves": "nero, stretto alla gola"
+      },
+      "him": {
+        "wear": "dolcevita, cappotto lungo, stivali",
+        "colour": "nero, bordeaux, petrolio",
+        "detail": "un anello scuro"
+      },
+      "age": {
+        "a20": "trova il tuo nero",
+        "a40": "un corsetto fatto bene, sotto la giacca",
+        "a60": "capelli d'argento e nero assoluto: nessuno dimentica"
+      }
+    },
+    "sagittarius": {
+      "occ": {
+        "day": "jeans a vita alta, camicia larga, stivali",
+        "work": "blazer comodo e denim scuro",
+        "date": "gonna lunga che si apre camminando",
+        "party": "ricami, frange, risate",
+        "travel": "camicia, gilet con tasche, cappello",
+        "wedding": "abito blu lungo con stivali eleganti"
+      },
+      "vol": {
+        "quiet": "un dettaglio di viaggio e tanto denim",
+        "normal": "colori di spezie, stivali veri",
+        "loud": "stampe di tre continenti"
+      },
+      "sea": {
+        "spring": "camoscio leggero e fiori",
+        "summer": "abito lungo e cappello",
+        "autumn": "poncho e velluto a coste",
+        "winter": "montone e stivali alti"
+      },
+      "acc": {
+        "bags": "a tracolla, per avere le mani libere",
+        "glasses": "goccia, da pilota",
+        "belts": "larga, con una storia",
+        "hats": "a tesa larga: è il tuo",
+        "hose": "calzettoni negli stivali",
+        "scarves": "stampato, comprato lontano"
+      },
+      "him": {
+        "wear": "giacca di camoscio, jeans, stivali",
+        "colour": "cuoio, blu, arancio bruciato",
+        "detail": "una cintura comprata in viaggio"
+      },
+      "age": {
+        "a20": "viaggia e porta a casa stoffe",
+        "a40": "stivali da risuolare, non da buttare",
+        "a60": "ogni pezzo racconta: indossali con orgoglio"
+      }
+    },
+    "capricorn": {
+      "occ": {
+        "day": "maglia fine, pantalone dritto, orologio",
+        "work": "completo scuro, cappotto lungo",
+        "date": "velluto nero e schiena dritta",
+        "party": "smoking, e niente altro",
+        "travel": "blazer che non si sgualcisce, una valigia sola",
+        "wedding": "tubino verde scuro e perle grigie"
+      },
+      "vol": {
+        "quiet": "grigio su grigio, taglio perfetto",
+        "normal": "un completo intero e una nota calda",
+        "loud": "spalle grandi e colore scuro pieno"
+      },
+      "sea": {
+        "spring": "trench classico",
+        "summer": "lino scuro e camicia",
+        "autumn": "tweed e cuoio",
+        "winter": "cappotto importante, sempre"
+      },
+      "acc": {
+        "bags": "rigida, da mano",
+        "glasses": "tartaruga scura, squadrata",
+        "belts": "cuoio nero, fibbia piccola",
+        "hats": "di feltro, sobrio",
+        "hose": "coprenti, di ottima qualità",
+        "scarves": "lana fine, piegata due volte"
+      },
+      "him": {
+        "wear": "completo, dolcevita, cappotto",
+        "colour": "carbone, verde bottiglia, cuoio",
+        "detail": "l'orologio di qualcuno"
+      },
+      "age": {
+        "a20": "investi in un cappotto",
+        "a40": "un sarto di fiducia",
+        "a60": "adesso puoi giocare: aggiungi un rosso"
+      }
+    },
+    "aquarius": {
+      "occ": {
+        "day": "tuta intera, sneaker chiare",
+        "work": "giacca senza collo, pantalone tecnico",
+        "date": "top asimmetrico e pelle nuda",
+        "party": "metallizzato, capelli bagnati",
+        "travel": "piumino leggero, tasche nascoste",
+        "wedding": "completo color ghiaccio al posto dell'abito"
+      },
+      "vol": {
+        "quiet": "un dettaglio strano, il resto grigio",
+        "normal": "blu elettrico in un capo solo",
+        "loud": "argento e plastica, senza paura"
+      },
+      "sea": {
+        "spring": "impermeabile trasparente",
+        "summer": "bianco ottico e sandali tecnici",
+        "autumn": "giacca oversize e gonna metallizzata",
+        "winter": "piumino scultura"
+      },
+      "acc": {
+        "bags": "geometrica, di un materiale strano",
+        "glasses": "a visiera, o senza montatura",
+        "belts": "di plastica o di metallo",
+        "hats": "da pescatore, tecnico",
+        "hose": "colorate elettriche",
+        "scarves": "tubolare, senza fiocchi"
+      },
+      "him": {
+        "wear": "giacca oversize, pantalone tecnico",
+        "colour": "ghiaccio, argento, blu elettrico",
+        "detail": "un gioiello di design"
+      },
+      "age": {
+        "a20": "compra dagli studenti di moda",
+        "a40": "un capo d'autore all'anno",
+        "a60": "capelli bianchi e blu elettrico: il futuro sei tu"
+      }
+    },
+    "pisces": {
+      "occ": {
+        "day": "abito morbido, cardigan lungo, scarpe piatte",
+        "work": "giacca fluida sopra la seta",
+        "date": "chiffon a strati, spalle leggere",
+        "party": "paillettes come squame",
+        "travel": "veli, scarpe comode, una coperta bella",
+        "wedding": "abito verde acqua che si muove"
+      },
+      "vol": {
+        "quiet": "lilla sbiadito e tessuti sottili",
+        "normal": "due trasparenze sovrapposte",
+        "loud": "sirena: lucido, lungo, bagnato di luce"
+      },
+      "sea": {
+        "spring": "garza e fiori d'acqua",
+        "summer": "lino lungo e piedi nudi",
+        "autumn": "maglia lunga e seta",
+        "winter": "mohair e velluto viola"
+      },
+      "acc": {
+        "bags": "morbida, a sacca o di rete",
+        "glasses": "lente colorata chiara",
+        "belts": "una sciarpa annodata in vita",
+        "hats": "a tesa molle, o un velo",
+        "hose": "perlate",
+        "scarves": "lungo, leggero, sempre con te"
+      },
+      "him": {
+        "wear": "camicia larga di lino, maglia sottile",
+        "colour": "verde acqua, lilla, sabbia",
+        "detail": "un braccialetto di filo"
+      },
+      "age": {
+        "a20": "veli e strati: inventa i tuoi mondi",
+        "a40": "un cardigan lungo di mohair",
+        "a60": "seta fluida e argento: leggera, mai fragile"
+      }
+    }
+  },
+  "Aesthetics": {
+    "oldmoney": {
+      "name": "Ricchezza silenziosa",
+      "line": "Stoffe belle, colori calmi, nessun marchio in vista.",
+      "wear": "blazer blu, maglia di cashmere, mocassini"
+    },
+    "coquette": {
+      "name": "Coquette",
+      "line": "Fiocchi, pizzo, rosa: femminile e un po' ironica.",
+      "wear": "cardigan corto, gonna a ruota, nastro nei capelli"
+    },
+    "boho": {
+      "name": "Boho",
+      "line": "Strati liberi, ricami, frange, aria di viaggio.",
+      "wear": "gonna lunga, camicia ricamata, stivali di camoscio"
+    },
+    "academia": {
+      "name": "Dark academia",
+      "line": "Biblioteca d'inverno: tweed, libri, colori scuri.",
+      "wear": "giacca di tweed, dolcevita, gonna di lana"
+    },
+    "minimal": {
+      "name": "Minimal",
+      "line": "Poche linee, pochi colori, tagli perfetti.",
+      "wear": "camicia bianca, pantalone nero, cappotto dritto"
+    },
+    "romantic": {
+      "name": "Romantica",
+      "line": "Fiori, veli, maniche a sbuffo.",
+      "wear": "abito a fiori, camicetta, ballerine"
+    },
+    "goth": {
+      "name": "Dark romantica",
+      "line": "Nero, velluto, pizzo e un po' di mistero.",
+      "wear": "abito nero, corsetto, stivali stringati"
+    },
+    "sporty": {
+      "name": "Sporty chic",
+      "line": "Capi sportivi portati con un pezzo elegante.",
+      "wear": "tuta, cappotto lungo, sneaker pulite"
+    },
+    "paris": {
+      "name": "Parigina",
+      "line": "Tre cose giuste e i capelli non troppo a posto.",
+      "wear": "maglia a righe, jeans, trench"
+    },
+    "western": {
+      "name": "Western",
+      "line": "Denim, cuoio, stivali, una fibbia che conta.",
+      "wear": "camicia di jeans, cintura larga, stivali"
+    },
+    "glam": {
+      "name": "Vecchia Hollywood",
+      "line": "Raso, labbra rosse, un'entrata.",
+      "wear": "abito di raso, guanti, ecopelliccia"
+    },
+    "avant": {
+      "name": "Avanguardia",
+      "line": "Forme insolite e materiali nuovi.",
+      "wear": "top asimmetrico, gonna metallizzata, scarpe scultura"
     }
   }
 }

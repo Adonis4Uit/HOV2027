@@ -1,7 +1,9 @@
+import { pageOn } from "@/lib/places";
 import { PopUpBook } from "@/components/venus/PopUpBook";
 import { HeroBackSlot } from "@/components/ui/PageHero";
 import { CapsuleMetals } from "@/components/venus/CapsuleMetals";
 import { FabricAtelier } from "@/components/venus/FabricAtelier";
+import { LooksDoor } from "@/components/venus/VenusLooks";
 import { VenusSheet } from "@/components/venus/VenusSheet";
 import { sheetData } from "@/lib/venus-sheet";
 import { VenusTraits } from "@/components/venus/VenusTraits";
@@ -183,6 +185,8 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
           <VenusSheet fixedSign start={sign as Sign} traits={sd.traits} pics={sd.pics} signs={signs} signsIn={signsIn} shop={shopOn} />
         </section>
       )}
+
+      {pageOn("/venus/looks", stg.features, stg.placeOff) && <LooksDoor sign={sign as Sign} className="mx-auto max-w-[1200px] hov-x pt-12 md:pt-16" />}
 
       {/* The wardrobe: words on the left, a bento of images on the right. */}
       <section id="wardrobe" className="mx-auto grid max-w-[1440px] scroll-mt-32 grid-cols-12 gap-x-6 gap-y-12 hov-x py-20 md:py-28">

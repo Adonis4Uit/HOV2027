@@ -1,5 +1,7 @@
 import { VenusTraits } from "@/components/venus/VenusTraits";
 import { localTraits } from "@/lib/venus-traits-server";
+import { LooksDoor } from "@/components/venus/VenusLooks";
+import { pageOn } from "@/lib/places";
 import { SignGem } from "@/components/venus/SignGem";
 import { getSettings } from "@/lib/settings";
 import Image from "next/image";
@@ -51,6 +53,7 @@ export default async function AppSign({ params }: { params: Promise<{ locale: st
       </div>
       <VenusTraits app traits={localTraits(venusTraits, s, locale)} className="rounded-3xl border border-white/10 bg-white/[0.03] p-5" />
       {features.signGem !== false && <SignGem sign={s} stones={Object.fromEntries(SIGNS.map((x) => [x, tr(`${x}.stone`)]))} signs={signs} signsIn={signsIn} labels={scenes.raw("gem") as never} shop className="-mx-1 !px-0" />}
+      {pageOn("/hovapp/venus/looks", features) && <LooksDoor app sign={s} />}
       <VenusVisit sign={s} signIn={signsIn[s] ?? s} />
       <Decans sign={s} />
       <div className="grid grid-cols-2 gap-3">

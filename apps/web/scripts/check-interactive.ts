@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, normalize } from "node:path";
 import { INTERACTIVE } from "../src/lib/interactive";
-import { PLACES } from "../src/lib/places";
+import { pageOn, PLACES } from "../src/lib/places";
 
 const src = new Map<string, string>();
 const walk = (d: string) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (/\.tsx?$/.test(f)) src.set(p, readFileSync(p, "utf8")); } };
@@ -19,7 +19,9 @@ for (const x of INTERACTIVE) {
   const uses = [...src].filter(([f, s]) => !f.startsWith("src/lib/") && !f.includes("/admin") && new RegExp(`(\\.|useFeature\\(")${x.toggle.key}\\b`).test(s)).map(([f]) => f);
   for (const s of x.spots) {
     const r = pages.get(s.place)!, by = uses.filter((u) => r.has(u));
-    if (!by.length) say(`${x.id}: the switch is not read in ${s.place}`);
+    // A whole page can hang on its switch (PAGE_SWITCH in lib/places.ts).
+    const pl = PLACES.find((q) => q.id === s.place)!, whole = !pageOn((pl as { link?: string }).link ?? pl.route, { [x.toggle.key]: false });
+    if (!by.length && !whole) say(`${x.id}: the switch is not read in ${s.place}`);
     const page = fileOf(PLACES.find((p) => p.id === s.place)!.route);
     if (by.length && by.every((u) => u === page) && !src.get(page)!.includes(`getSettings("${s.place}")`)) say(`${x.id}: ${s.place} does not ask getSettings("${s.place}")`);
     const hash = s.href.split("#")[1];

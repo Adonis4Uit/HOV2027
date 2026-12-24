@@ -6655,6 +6655,10 @@
         "portrait": {
           "t": "Twój portret",
           "s": "Ascendent, Wenus i Medium Coeli w jednym looku, nawet bez godziny urodzenia."
+        },
+        "venuslooks": {
+          "t": "Looki Wenus",
+          "s": "Okazje, pory roku, kapsuła 12 rzeczy, dodatki, dla niego."
         }
       }
     },
@@ -13400,7 +13404,8 @@
       "lab": "Astralna garderoba: koło, zapach, kolory",
       "world": "Cały świat Wenus",
       "twin": "Czyja Wenus jest taka jak Twoja",
-      "portrait": "Portret: Ascendent, Wenus i Medium Coeli"
+      "portrait": "Portret: Ascendent, Wenus i Medium Coeli",
+      "looks": "Looki: okazje, pory roku, kapsuła 12 rzeczy"
     },
     "emptyT": "Najpierw data urodzenia",
     "emptyX": "Z nią policzymy, w jakim znaku jest Twoja Wenus. Godzina i miasto są mile widziane, ale niekonieczne.",
@@ -13824,6 +13829,611 @@
       "talk": "Lekka konstrukcja na zwiewnej tkaninie. Najpierw zapisz trzy rzeczy do powiedzenia.",
       "call": "Morska zieleń albo lila, miękkie światło, żadnych drobnych, migoczących wzorów.",
       "trap": "Pozostawanie nieostrym: jeden wyraźny kontur, choćby okulary, przywraca ostrość."
+    }
+  },
+  "VenusLooks": {
+    "metaTitle": "Looki Wenus, znak po znaku",
+    "metaDescription": "Jak ubrać swoją Wenus: każda okazja, cztery pory roku, dodatki, kapsuła 12 rzeczy, w wieku 20, 40 i 60 lat, także dla niego.",
+    "title": "Looki Twojej Wenus",
+    "lead": "Znak mówi, co kochasz. Tu zobaczysz, jak to naprawdę nosić: w pracy, na randce, zimą, w walizce.",
+    "pick": "Wybierz swoją Wenus",
+    "mine": "Twoja Wenus: {sign}",
+    "of": "Looki Wenus w znaku {sign}",
+    "other": "Inna Wenus",
+    "occT": "Na każdą okazję",
+    "occ": {
+      "day": "Na co dzień",
+      "work": "Praca",
+      "date": "Randka",
+      "party": "Impreza",
+      "travel": "Podróż",
+      "wedding": "Wesele, jako gość"
+    },
+    "volT": "Jak głośno chcesz mówić?",
+    "volX": "Ta sama Wenus, trzy głośności. Przesuń suwak.",
+    "vol": {
+      "quiet": "Szeptem",
+      "normal": "Normalnie",
+      "loud": "Na cały głos"
+    },
+    "capT": "Kapsuła: 12 rzeczy",
+    "capX": "W tych dwunastu ubierasz się miesiącami. Zaznacz to, co masz: reszta to Twoja lista.",
+    "have": "Mam",
+    "miss": "Brakuje",
+    "count": "{n} z 12",
+    "inCloset": "W Twojej szafie",
+    "only": "Pokaż tylko to, czego brakuje",
+    "all": "Pokaż wszystkie",
+    "done": "Masz wszystko: kapsuła jest gotowa.",
+    "find": "Szukaj w butiku",
+    "closet": "Otwórz szafę",
+    "seaT": "Cztery pory roku",
+    "sea": {
+      "spring": "Wiosna",
+      "summer": "Lato",
+      "autumn": "Jesień",
+      "winter": "Zima"
+    },
+    "accT": "Dodatki",
+    "acc": {
+      "bags": "Torebki",
+      "glasses": "Okulary",
+      "belts": "Paski",
+      "hats": "Kapelusze",
+      "hose": "Rajstopy i skarpetki",
+      "scarves": "Apaszki"
+    },
+    "ageT": "W wieku 20, 40 i 60 lat",
+    "ageX": "Ta sama Wenus, trzy momenty.",
+    "age": {
+      "a20": "20 lat",
+      "a40": "40 lat",
+      "a60": "60 lat"
+    },
+    "himT": "Dla niego",
+    "himX": "Wenus nie jest tylko dla kobiet: oto ta sama Wenus w męskiej szafie.",
+    "him": {
+      "wear": "Rzeczy",
+      "colour": "Kolory",
+      "detail": "Szczegół"
+    },
+    "aesT": "Bliskie estetyki",
+    "aesX": "Style, o których wszyscy mówią, czytane przez Wenus.",
+    "aesAll": "Wszystkie estetyki",
+    "aesFor": "Bliskie Wenus",
+    "deeper": "Wszystko o tej Wenus",
+    "sheet": "Karta stylu"
+  },
+  "LooksOf": {
+    "aries": {
+      "occ": {
+        "day": "biały top, czerwone spodnie, sneakersy",
+        "work": "marynarka z ostrym ramieniem, czarna dzianina, szpiczaste buty",
+        "date": "ciemnoczerwona mini, duży płaszcz, lśniące usta",
+        "party": "metaliczny połysk, gołe nogi, obcas do tańca",
+        "travel": "ramoneska, T-shirt, jeden plecak",
+        "wedding": "elegancki rubinowy kombinezon, bez ozdób"
+      },
+      "vol": {
+        "quiet": "jedna mała czerwień: paznokcie, skarpetki albo podszewka",
+        "normal": "czerwień w jednej rzeczy, reszta czarna lub kremowa",
+        "loud": "czerwień od stóp do głów, mocne ramiona"
+      },
+      "sea": {
+        "spring": "lekka bomberka i proste dżinsy",
+        "summer": "krótko, odkryte ramię, płaskie sandały",
+        "autumn": "czarna skóra i rdzawa dzianina",
+        "winter": "krótki płaszcz, botki, czerwony szalik"
+      },
+      "acc": {
+        "bags": "mała, sztywna, krótko przez ramię",
+        "glasses": "sportowa maska, ciemne szkła",
+        "belts": "wysoki, czarny, prosta klamra",
+        "hats": "beret albo kask: żadnych szerokich rond",
+        "hose": "kryjące czarne albo gołe nogi",
+        "scarves": "bandana na nadgarstku lub przy torebce"
+      },
+      "him": {
+        "wear": "ramoneska, biały T-shirt, ciemny denim",
+        "colour": "czerń, biel, uderzenie czerwieni",
+        "detail": "krótkie włosy i sportowy zegarek"
+      },
+      "age": {
+        "a20": "próbuj wszystkiego, zostaw to, co daje ruch",
+        "a40": "jedna porządna ramoneska zamiast trzech",
+        "a60": "czysta czerwień przy twarzy: rozświetla lepiej niż krem"
+      }
+    },
+    "taurus": {
+      "occ": {
+        "day": "gruby bawełniany sweter, szeroka spódnica, chodaki",
+        "work": "karmelowa marynarka, kremowy jedwab, mokasyny",
+        "date": "zielony aksamit, miękki dekolt, zapach na skórze",
+        "party": "ciężka satyna i grube złoto",
+        "travel": "długi kardigan, len, duża skórzana torba",
+        "wedding": "długa szałwiowa suknia, szal, stabilne sandały"
+      },
+      "vol": {
+        "quiet": "krem na kremie, same piękne tkaniny",
+        "normal": "leśna zieleń i skóra, jeden złoty klejnot",
+        "loud": "aksamit w całości i duże złoto"
+      },
+      "sea": {
+        "spring": "sprana bawełna i drobne kwiaty",
+        "summer": "naturalny len i prawie bose stopy",
+        "autumn": "zamsz, wełna, kolory liści",
+        "winter": "kaszmir na kaszmirze i ocieplane buty"
+      },
+      "acc": {
+        "bags": "miękka, pojemna, ze skóry, która się starzeje",
+        "glasses": "szylkretowe, okrągłe",
+        "belts": "szeroki, skórzany, w prawdziwej talii",
+        "hats": "latem słoma, zimą filc",
+        "hose": "wełna i kaszmir, kolor kakao",
+        "scarves": "jedwab w liście, związany przy szyi"
+      },
+      "him": {
+        "wear": "gruby sweter, sztruksowe spodnie",
+        "colour": "zieleń, miód, brąz",
+        "detail": "jeden skórzany pasek na całe życie"
+      },
+      "age": {
+        "a20": "kupuj mniej, najpierw wszystkiego dotknij",
+        "a40": "wełniany płaszcz, który zostaje",
+        "a60": "prawdziwa biżuteria i ciepłe tkaniny: to Twój czas"
+      }
+    },
+    "gemini": {
+      "occ": {
+        "day": "koszula w paski, krótsze dżinsy, baleriny",
+        "work": "krótka marynarka, kolorowa koszula, pióro na widoku",
+        "date": "plisowana spódnica i sweter zsuwający się z ramienia",
+        "party": "dwa wzory naraz, kolczyki nie do pary",
+        "travel": "lekkie warstwy, wszędzie kieszenie, słuchawki",
+        "wedding": "dopasowana sukienka w groszki i krótkie rękawiczki"
+      },
+      "vol": {
+        "quiet": "cienki prążek albo zabawna skarpetka",
+        "normal": "dwa kolory w rozmowie, dwubarwne buty",
+        "loud": "trzy wzory, jeden wspólny kolor"
+      },
+      "sea": {
+        "spring": "krótki trencz i apaszka",
+        "summer": "męska koszula i szorty",
+        "autumn": "kamizelka na koszuli",
+        "winter": "kolorowe rajstopy i prosty płaszcz"
+      },
+      "acc": {
+        "bags": "mała, z dwiema przegródkami",
+        "glasses": "kolorowe oprawki, więcej niż jedna para",
+        "belts": "cienki, w innym kolorze",
+        "hats": "beret albo malarska czapka",
+        "hose": "w paski, w groszki, nigdy zwykłe",
+        "scarves": "dwie apaszki związane razem"
+      },
+      "him": {
+        "wear": "rozpięta koszula, T-shirt, krótsze spodnie",
+        "colour": "błękit, maślana żółć, granat",
+        "detail": "skarpetka zupełnie od czapy"
+      },
+      "age": {
+        "a20": "mieszaj wszystko: uczysz się własnego języka",
+        "a40": "wybierz jeden wzór na swój podpis",
+        "a60": "wyraziste okulary i idealna koszula"
+      }
+    },
+    "cancer": {
+      "occ": {
+        "day": "miękki sweter, zwiewna spódnica, baleriny",
+        "work": "bluzka w kolorze kości, szerokie spodnie, perła",
+        "date": "sukienka halka z kardiganem na ramionach",
+        "party": "satyna w kolorze księżyca, zasłonięte tiulem plecy",
+        "travel": "duży szal, jasny denim, piękne domowe buty",
+        "wedding": "błękitna suknia i rodzinna biżuteria"
+      },
+      "vol": {
+        "quiet": "mleczna biel i jedna perła",
+        "normal": "masa perłowa, szarość i błękit razem",
+        "loud": "płynne srebro i falbany"
+      },
+      "sea": {
+        "spring": "prążkowana bawełna i wyblakłe kwiaty",
+        "summer": "sukienka z gazy i płaskie sandały",
+        "autumn": "szerokie swetry i długie spódnice",
+        "winter": "wełniany szlafrokowy płaszcz i białe warstwy"
+      },
+      "acc": {
+        "bags": "miękki, zamykany woreczek",
+        "glasses": "okrągłe, jasne szkła",
+        "belts": "ukryty albo wstążka",
+        "hats": "kapelusz typu cloche albo czapka z dzianiny",
+        "hose": "jasne, cienkie albo z grubej wełny",
+        "scarves": "od kogoś, kto Cię kocha"
+      },
+      "him": {
+        "wear": "sweter pod szyję, miękkie spodnie, szlafrokowy żakiet",
+        "colour": "złamana biel, błękit, perłowa szarość",
+        "detail": "łańcuszek, którego się nie zdejmuje"
+      },
+      "age": {
+        "a20": "zachowaj coś po babci",
+        "a40": "jeden piękny kardigan na wszystko",
+        "a60": "perły do denimu: czułość z charakterem"
+      }
+    },
+    "leo": {
+      "occ": {
+        "day": "satynowa koszula, dżinsy, złote kolczyki",
+        "work": "garnitur w kolorze camel, złote guziki",
+        "date": "drapowana sukienka, rozpuszczone włosy",
+        "party": "złota lama, i to wystarczy",
+        "travel": "duże okulary, płaszcz peleryna",
+        "wedding": "długa bursztynowa suknia, jeden ogromny klejnot"
+      },
+      "vol": {
+        "quiet": "złoto w uszach, reszta neutralna",
+        "normal": "jeden ciepły kolor w całości",
+        "loud": "płynne złoto od stóp do głów"
+      },
+      "sea": {
+        "spring": "słoneczna żółć i biel",
+        "summer": "kaftan i złote sandały",
+        "autumn": "pomarańczowy aksamit i wysokie buty",
+        "winter": "sztuczne futro i czerwone usta"
+      },
+      "acc": {
+        "bags": "z łańcuchem albo złotym zapięciem",
+        "glasses": "ogromne, jak u diwy",
+        "belts": "z klamrą jak klejnot",
+        "hats": "zawsze z szerokim rondem",
+        "hose": "cienkie, z nitką blasku",
+        "scarves": "jedwab w zwierzęta, noszony na włosach"
+      },
+      "him": {
+        "wear": "rozpięta koszula, marynarka camel",
+        "colour": "złoto, biel, burgund",
+        "detail": "sygnet"
+      },
+      "age": {
+        "a20": "odważ się na objętość, zdjęcia zostaną",
+        "a40": "jedna suknia na wejście, tylko Twoja",
+        "a60": "złoto przy twarzy i proste ramiona: panujesz lepiej niż kiedyś"
+      }
+    },
+    "virgo": {
+      "occ": {
+        "day": "biała koszula, spodnie w kant, mokasyny",
+        "work": "trencz, ołówkowa spódnica, uporządkowana torba",
+        "date": "jedwab w kolorze herbaty, o jeden guzik więcej",
+        "party": "prosta czerń z idealnymi plecami",
+        "travel": "organizery, trzy kolory, zero prasowania",
+        "wedding": "szałwiowa sukienka midi, szyta na miarę"
+      },
+      "vol": {
+        "quiet": "beż i biel, idealne brzegi",
+        "normal": "drobna krata albo prążek",
+        "loud": "ostry kontrast: cała biel, czarny pasek"
+      },
+      "sea": {
+        "spring": "świeża bawełna i trencz",
+        "summer": "wyprasowany len i czyste sandały",
+        "autumn": "cienki tweed i cienka dzianina",
+        "winter": "prosty płaszcz i rękawiczki"
+      },
+      "acc": {
+        "bags": "sztywna, z przegródkami",
+        "glasses": "cienkie, metalowe",
+        "belts": "cienki, w kolorze skóry",
+        "hats": "mały słomkowy kapelusz",
+        "hose": "naturalne, cienkie, nigdy z oczkiem",
+        "scarves": "złożona płasko, pod kołnierzykiem"
+      },
+      "him": {
+        "wear": "koszula, spodnie od krawca, wypastowane buty",
+        "colour": "biel, piasek, granat",
+        "detail": "wyprasowana poszetka"
+      },
+      "age": {
+        "a20": "naucz się podwijać brzeg",
+        "a40": "trzy idealne koszule",
+        "a60": "prostota kogoś, kto wie: nic więcej"
+      }
+    },
+    "libra": {
+      "occ": {
+        "day": "kopertowa sukienka i baleriny",
+        "work": "miękki garnitur, jedwab przy szyi",
+        "date": "pudrowa sukienka, lekkie ramiona",
+        "party": "gorset i wirująca spódnica",
+        "travel": "wszystko w dwóch kolorach, apaszka w torbie",
+        "wedding": "brzoskwiniowe midi, buty w tym samym tonie"
+      },
+      "vol": {
+        "quiet": "ledwie zaznaczony róż",
+        "normal": "komplet w dwóch bliskich odcieniach",
+        "loud": "rozkloszowana suknia i duża kokarda"
+      },
+      "sea": {
+        "spring": "lekki jedwab i pastele",
+        "summer": "zwiewna sukienka i cienkie sandały",
+        "autumn": "taliowany żakiet w kolorze malwy",
+        "winter": "różowy płaszcz i jasne rękawiczki"
+      },
+      "acc": {
+        "bags": "mała, elegancka, do ręki",
+        "glasses": "kocie, lekkie",
+        "belts": "zawsze zaznacza talię",
+        "hats": "opaska albo mały kapelusz",
+        "hose": "cienkie, wieczorem ze szwem",
+        "scarves": "Twój dodatek: codziennie inna"
+      },
+      "him": {
+        "wear": "miękka marynarka, jasna koszula, mokasyny",
+        "colour": "błękit, blady róż, szarość",
+        "detail": "apaszka zamiast krawata"
+      },
+      "age": {
+        "a20": "wypróbuj róż w każdym odcieniu",
+        "a40": "jedna kopertowa sukienka z jedwabiu",
+        "a60": "jasne kolory przy twarzy i czyste linie"
+      }
+    },
+    "scorpio": {
+      "occ": {
+        "day": "czarny golf, ciemne dżinsy, botki",
+        "work": "czarny garnitur, bez widocznej koszuli",
+        "date": "koronka pod marynarką",
+        "party": "aksamitna sukienka z rozcięciem",
+        "travel": "długi płaszcz, okulary, wszystko czarne",
+        "wedding": "śliwkowa suknia, wysoka stójka, nagie plecy"
+      },
+      "vol": {
+        "quiet": "matowa czerń, jedna piękna tkanina",
+        "normal": "czerń i burgund, skóra i jedwab",
+        "loud": "aksamit, koronka i skóra razem"
+      },
+      "sea": {
+        "spring": "czarny trencz i jedwab",
+        "summer": "czarna halka i sandały",
+        "autumn": "skóra i śliwkowa dzianina",
+        "winter": "męski płaszcz i długie rękawiczki"
+      },
+      "acc": {
+        "bags": "czarna, zamknięta, z sekretem w środku",
+        "glasses": "bardzo ciemne szkła",
+        "belts": "gorsetowy albo łańcuch",
+        "hats": "miękkie rondo nad oczami",
+        "hose": "drobna siateczka albo kryjące",
+        "scarves": "czarna, ciasno przy szyi"
+      },
+      "him": {
+        "wear": "golf, długi płaszcz, wysokie buty",
+        "colour": "czerń, burgund, petrol",
+        "detail": "ciemny pierścionek"
+      },
+      "age": {
+        "a20": "znajdź swoją czerń",
+        "a40": "jeden porządny gorset, pod marynarkę",
+        "a60": "srebrne włosy i absolutna czerń: nikt nie zapomni"
+      }
+    },
+    "sagittarius": {
+      "occ": {
+        "day": "dżinsy z wysokim stanem, luźna koszula, kozaki",
+        "work": "wygodna marynarka i ciemny denim",
+        "date": "długa spódnica, która otwiera się w ruchu",
+        "party": "hafty, frędzle, śmiech",
+        "travel": "koszula, kamizelka z kieszeniami, kapelusz",
+        "wedding": "długa niebieska suknia i eleganckie kozaki"
+      },
+      "vol": {
+        "quiet": "jeden szczegół z podróży i dużo denimu",
+        "normal": "kolory przypraw, prawdziwe buty",
+        "loud": "wzory z trzech kontynentów"
+      },
+      "sea": {
+        "spring": "lekki zamsz i kwiaty",
+        "summer": "długa sukienka i kapelusz",
+        "autumn": "ponczo i sztruks",
+        "winter": "kożuch i wysokie buty"
+      },
+      "acc": {
+        "bags": "przez ramię, żeby mieć wolne ręce",
+        "glasses": "pilotki",
+        "belts": "szeroki, z historią",
+        "hats": "szerokie rondo: to Twój znak",
+        "hose": "długie skarpety w kozakach",
+        "scarves": "wzorzysta, kupiona daleko"
+      },
+      "him": {
+        "wear": "zamszowa kurtka, dżinsy, kozaki",
+        "colour": "skóra, błękit, palony pomarańcz",
+        "detail": "pasek kupiony w podróży"
+      },
+      "age": {
+        "a20": "podróżuj i przywoź tkaniny",
+        "a40": "buty do podzelowania, nie do wyrzucenia",
+        "a60": "każda rzecz ma historię: noś je z dumą"
+      }
+    },
+    "capricorn": {
+      "occ": {
+        "day": "cienka dzianina, proste spodnie, zegarek",
+        "work": "ciemny garnitur, długi płaszcz",
+        "date": "czarny aksamit i proste plecy",
+        "party": "smoking i nic więcej",
+        "travel": "marynarka, która się nie gniecie, jedna walizka",
+        "wedding": "ciemnozielona dopasowana suknia i szare perły"
+      },
+      "vol": {
+        "quiet": "szarość na szarości, idealny krój",
+        "normal": "pełny garnitur i jedna ciepła nuta",
+        "loud": "duże ramiona i głęboki ciemny kolor"
+      },
+      "sea": {
+        "spring": "klasyczny trencz",
+        "summer": "ciemny len i koszula",
+        "autumn": "tweed i skóra",
+        "winter": "ważny płaszcz, zawsze"
+      },
+      "acc": {
+        "bags": "sztywna, do ręki",
+        "glasses": "ciemny szylkret, kwadratowe",
+        "belts": "czarna skóra, mała klamra",
+        "hats": "filcowy, stonowany",
+        "hose": "kryjące, najlepszej jakości",
+        "scarves": "cienka wełna, złożona na pół dwa razy"
+      },
+      "him": {
+        "wear": "garnitur, golf, płaszcz",
+        "colour": "grafit, butelkowa zieleń, skóra",
+        "detail": "czyjś stary zegarek"
+      },
+      "age": {
+        "a20": "zainwestuj w jeden płaszcz",
+        "a40": "zaufany krawiec",
+        "a60": "teraz możesz się bawić: dodaj czerwień"
+      }
+    },
+    "aquarius": {
+      "occ": {
+        "day": "kombinezon, jasne sneakersy",
+        "work": "żakiet bez kołnierza, techniczne spodnie",
+        "date": "asymetryczny top i naga skóra",
+        "party": "metaliczne tkaniny, mokre włosy",
+        "travel": "lekka puchówka, ukryte kieszenie",
+        "wedding": "lodowy garnitur zamiast sukni"
+      },
+      "vol": {
+        "quiet": "jeden dziwny szczegół, reszta szara",
+        "normal": "elektryczny błękit w jednej rzeczy",
+        "loud": "srebro i plastik, bez strachu"
+      },
+      "sea": {
+        "spring": "przezroczysty płaszcz przeciwdeszczowy",
+        "summer": "optyczna biel i techniczne sandały",
+        "autumn": "marynarka oversize i metaliczna spódnica",
+        "winter": "puchówka jak rzeźba"
+      },
+      "acc": {
+        "bags": "geometryczna, z dziwnego materiału",
+        "glasses": "maska albo bez oprawek",
+        "belts": "z plastiku lub metalu",
+        "hats": "techniczny kapelusz rybacki",
+        "hose": "w elektrycznych kolorach",
+        "scarves": "tunelowa, bez kokard"
+      },
+      "him": {
+        "wear": "marynarka oversize, techniczne spodnie",
+        "colour": "lód, srebro, elektryczny błękit",
+        "detail": "jeden designerski klejnot"
+      },
+      "age": {
+        "a20": "kupuj od studentów mody",
+        "a40": "jedna autorska rzecz w roku",
+        "a60": "białe włosy i elektryczny błękit: przyszłość to Ty"
+      }
+    },
+    "pisces": {
+      "occ": {
+        "day": "miękka sukienka, długi kardigan, płaskie buty",
+        "work": "płynny żakiet na jedwabiu",
+        "date": "warstwy szyfonu, lekkie ramiona",
+        "party": "cekiny jak łuski",
+        "travel": "chusty, wygodne buty, piękny koc",
+        "wedding": "suknia w morskiej zieleni, która płynie"
+      },
+      "vol": {
+        "quiet": "wyblakła lila i cienkie tkaniny",
+        "normal": "dwie przezroczystości jedna na drugiej",
+        "loud": "syrena: lśniąco, długo, mokro od światła"
+      },
+      "sea": {
+        "spring": "gaza i wodne kwiaty",
+        "summer": "długi len i bose stopy",
+        "autumn": "długa dzianina i jedwab",
+        "winter": "moher i fioletowy aksamit"
+      },
+      "acc": {
+        "bags": "miękka, worek albo siatka",
+        "glasses": "jasne kolorowe szkła",
+        "belts": "szal związany w talii",
+        "hats": "miękkie rondo albo woalka",
+        "hose": "perłowe",
+        "scarves": "długa, lekka, zawsze przy Tobie"
+      },
+      "him": {
+        "wear": "szeroka lniana koszula, cienka dzianina",
+        "colour": "morska zieleń, lila, piasek",
+        "detail": "bransoletka z nitki"
+      },
+      "age": {
+        "a20": "woale i warstwy: wymyślaj swoje światy",
+        "a40": "jeden długi moherowy kardigan",
+        "a60": "płynny jedwab i srebro: lekko, nigdy krucho"
+      }
+    }
+  },
+  "Aesthetics": {
+    "oldmoney": {
+      "name": "Ciche bogactwo",
+      "line": "Piękne tkaniny, spokojne kolory, żadnej marki na widoku.",
+      "wear": "granatowa marynarka, kaszmirowy sweter, mokasyny"
+    },
+    "coquette": {
+      "name": "Coquette",
+      "line": "Kokardy, koronka, róż: kobieco i z lekką ironią.",
+      "wear": "krótki kardigan, rozkloszowana spódnica, wstążka we włosach"
+    },
+    "boho": {
+      "name": "Boho",
+      "line": "Swobodne warstwy, hafty, frędzle, powiew podróży.",
+      "wear": "długa spódnica, haftowana koszula, zamszowe kozaki"
+    },
+    "academia": {
+      "name": "Dark academia",
+      "line": "Biblioteka zimą: tweed, książki, ciemne kolory.",
+      "wear": "tweedowa marynarka, golf, wełniana spódnica"
+    },
+    "minimal": {
+      "name": "Minimalizm",
+      "line": "Mało linii, mało kolorów, idealne kroje.",
+      "wear": "biała koszula, czarne spodnie, prosty płaszcz"
+    },
+    "romantic": {
+      "name": "Romantyczny",
+      "line": "Kwiaty, woale, bufiaste rękawy.",
+      "wear": "sukienka w kwiaty, bluzka, baleriny"
+    },
+    "goth": {
+      "name": "Mroczny romantyzm",
+      "line": "Czerń, aksamit, koronka i odrobina tajemnicy.",
+      "wear": "czarna sukienka, gorset, sznurowane buty"
+    },
+    "sporty": {
+      "name": "Sportowa elegancja",
+      "line": "Sportowe rzeczy z jedną elegancką.",
+      "wear": "dres, długi płaszcz, czyste sneakersy"
+    },
+    "paris": {
+      "name": "Paryski",
+      "line": "Trzy właściwe rzeczy i włosy nie za bardzo ułożone.",
+      "wear": "bluzka w paski, dżinsy, trencz"
+    },
+    "western": {
+      "name": "Western",
+      "line": "Denim, skóra, kowbojki, klamra, która się liczy.",
+      "wear": "dżinsowa koszula, szeroki pas, kowbojki"
+    },
+    "glam": {
+      "name": "Stare Hollywood",
+      "line": "Satyna, czerwone usta, wielkie wejście.",
+      "wear": "satynowa suknia, rękawiczki, sztuczne futro"
+    },
+    "avant": {
+      "name": "Awangarda",
+      "line": "Nietypowe formy i nowe materiały.",
+      "wear": "asymetryczny top, metaliczna spódnica, buty jak rzeźba"
     }
   }
 }
