@@ -8,7 +8,8 @@ import type { LabSettings } from "@/lib/lab";
 import type { Podcast } from "@/lib/podcast";
 import { setSetting } from "@/lib/save-setting";
 import type { VenusPlus } from "@/lib/venus-plus";
-import { AREAS, NEWS, type NewsArea, type NewsItem } from "@/lib/whats-new";
+import { NEWS_ALL as NEWS, placesOf, type Place } from "@/lib/news-all";
+import { AREAS, type NewsArea, type NewsItem } from "@/lib/whats-new";
 import { CLIENT_NEWS_DEFAULT, forClients, type ClientNews } from "@/lib/client-news";
 import { leaveAdmin } from "@/lib/admin-back";
 import { useToast } from "./Toaster";
@@ -28,18 +29,29 @@ const T = {
   always: { pl: "Zawsze aktywne", en: "Always on", it: "Sempre attivo" },
   isNew: { pl: "Nowe od ostatniej wizyty", en: "New since your last visit", it: "Nuovo dall'ultima visita" },
   saved: { pl: "Zapisano", en: "Saved", it: "Salvato" },
-  status: { pl: "Pokaż", en: "Show", it: "Mostra" },
-  onOnly: { pl: "tylko włączone", en: "on only", it: "solo accesi" },
-  offOnly: { pl: "tylko wyłączone", en: "off only", it: "solo spenti" },
   cl: { pl: "Nowości dla klientek", en: "News for clients", it: "Novità per le clienti" },
   clLead: { pl: "Publiczna strona z najnowszymi rzeczami (link w stopce, w Extra i w wyszukiwarce). Nowości panelu nigdy się tam nie pojawiają, a wyłączone funkcje znikają same.", en: "A public page with the latest things (linked in the footer, in Extra and in the search). News of the dashboard never appears there, and features switched off leave by themselves.", it: "Una pagina pubblica con le ultime cose (link nel piè di pagina, in Extra e nella ricerca). Le novità del pannello non compaiono mai, e le funzioni spente spariscono da sole." },
   clOpen: { pl: "Zobacz stronę", en: "See the page", it: "Vedi la pagina" }, clCount: { pl: "Ile pokazać", en: "How many to show", it: "Quante mostrarne" }, clHidden: { pl: "ukrytych przez Ciebie", en: "hidden by you", it: "nascoste da te" }, clReset: { pl: "Przywróć domyślne", en: "Back to default", it: "Torna al predefinito" },
   clShow: { pl: "Widoczna dla klientek", en: "Clients see it", it: "Visibile alle clienti" }, clHide: { pl: "Ukryta przed klientkami", en: "Hidden from clients", it: "Nascosta alle clienti" },
   more: { pl: "Pokaż więcej", en: "Show more", it: "Mostra altre" },
   det: { pl: "Gdzie jest i ustawienia", en: "Where it is and settings", it: "Dove si trova e impostazioni" },
+  when: { pl: "Kiedy dodano", en: "When it was added", it: "Quando è stato aggiunto" },
+  today: { pl: "Dziś", en: "Today", it: "Oggi" }, d3: { pl: "3 dni", en: "3 days", it: "3 giorni" }, d7: { pl: "7 dni", en: "7 days", it: "7 giorni" }, range: { pl: "Wybierz daty", en: "Choose the dates", it: "Scegli le date" }, from: { pl: "Od", en: "From", it: "Dal" }, to: { pl: "Do", en: "To", it: "Al" },
+  place: { pl: "Miejsce", en: "Place", it: "Dove" }, pSite: { pl: "Na stronie", en: "On the site", it: "Sul sito" }, pApp: { pl: "W HOV APP", en: "In the HOV APP", it: "Nella HOV APP" }, pAdmin: { pl: "W panelu", en: "In the dashboard", it: "Nel pannello" },
+  sws: { pl: "Przełącznik", en: "Switch", it: "Interruttore" }, swOn: { pl: "Włączone", en: "On", it: "Accesi" }, swOff: { pl: "Wyłączone", en: "Off", it: "Spenti" }, swAny: { pl: "Da się wyłączyć", en: "Can be switched off", it: "Si possono spegnere" }, swNo: { pl: "Zawsze aktywne", en: "Always on", it: "Sempre attivi" },
+  sort: { pl: "Kolejność", en: "Order", it: "Ordine" }, sNew: { pl: "Od najnowszych", en: "Newest first", it: "Dal più nuovo" }, sOld: { pl: "Od najstarszych", en: "Oldest first", it: "Dal più vecchio" }, sAz: { pl: "Od A do Z", en: "From A to Z", it: "Dalla A alla Z" },
+  fresh: { pl: "Tylko nowe od ostatniej wizyty", en: "Only new since my last visit", it: "Solo nuovi dalla mia ultima visita" }, setg: { pl: "Tylko z ustawieniami", en: "Only with settings", it: "Solo con impostazioni" }, hid: { pl: "Tylko ukryte przed klientkami", en: "Only hidden from clients", it: "Solo nascosti alle clienti" },
+  filters: { pl: "Filtry", en: "Filters", it: "Filtri" }, clear: { pl: "Wyczyść filtry", en: "Clear the filters", it: "Togli i filtri" }, none: { pl: "Nic nie pasuje do tych filtrów.", en: "Nothing matches these filters.", it: "Nessuna novità con questi filtri." }, added: { pl: "Dodano", en: "Added", it: "Aggiunto il" },
   count: { pl: "nowości", en: "items", it: "novità" },
 } as const;
 const PAGE = 24;
+type Sw = "all" | "on" | "off" | "any" | "no";
+type F = { area: NewsArea | "all"; q: string; when: "all" | "0" | "2" | "6" | "range"; from: string; to: string; place: Place | "all"; sw: Sw; sort: "new" | "old" | "az"; fresh: boolean; set: boolean; hid: boolean };
+const F0: F = { area: "all", q: "", when: "all", from: "", to: "", place: "all", sw: "all", sort: "new", fresh: false, set: false, hid: false };
+const PLACES = new Map(NEWS.map((n) => [n.id, placesOf(n)]));
+/** Without accents and case, so «citta» finds «città» and «zolta» finds «żółta». */
+const plain = (x: string) => x.toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const dayAgo = (n: number) => new Date(Date.now() - n * 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Warsaw" });
 const SEEN = "hov-news-seen", VIEW = "hov-news-view";
 
 /** The list of new features, grouped by day, with filters, links and live on/off switches. */
@@ -47,9 +59,8 @@ export function NewsManager({ plus, lab, podcast, capsule, pieceDay, features, c
   const loc = useLocale();
   const L = (["pl", "en", "it"].includes(loc) ? loc : "en") as L;
   const toast = useToast();
-  const [area, setArea] = useState<NewsArea | "all">("all");
-  const [q, setQ] = useState("");
-  const [only, setOnly] = useState<"all" | "on" | "off">("all");
+  const [f, setF] = useState<F>(F0), [more, setMore] = useState(false);
+  const put = (x: Partial<F>) => setF((o) => ({ ...o, ...x }));
   const [st, setSt] = useState({ plus, lab, podcast, capsule, pieceDay, features });
   const [busy, setBusy] = useState<string | null>(null);
   const [cn2, setCn2] = useState(client);
@@ -62,10 +73,10 @@ export function NewsManager({ plus, lab, podcast, capsule, pieceDay, features, c
     try { prev = JSON.parse(localStorage.getItem(SEEN) ?? "[]") as string[]; localStorage.setItem(SEEN, JSON.stringify(NEWS.map((n) => n.id))); } catch { /* storage blocked */ }
     setSeen(prev);
     // Coming back from a page opened here: the same filters as before.
-    try { const s = JSON.parse(sessionStorage.getItem(VIEW) ?? "null") as { area: NewsArea | "all"; q: string; only: "all" | "on" | "off" } | null; if (s) { setArea(s.area); setQ(s.q); setOnly(s.only); } } catch { /* storage blocked */ }
+    try { const s = JSON.parse(sessionStorage.getItem(VIEW) ?? "null") as Partial<F> | null; if (s) setF({ ...F0, ...s }); if (innerWidth >= 768) setMore(true); } catch { /* storage blocked */ }
     setBack(true);
   }, []);
-  useEffect(() => { if (back) try { sessionStorage.setItem(VIEW, JSON.stringify({ area, q, only })); } catch { /* storage blocked */ } }, [back, area, q, only]);
+  useEffect(() => { if (back) try { sessionStorage.setItem(VIEW, JSON.stringify(f)); } catch { /* storage blocked */ } }, [back, f]);
 
   const isOn = (n: NewsItem): boolean | null => {
     const g = n.toggle;
@@ -93,16 +104,27 @@ export function NewsManager({ plus, lab, podcast, capsule, pieceDay, features, c
     toast(r.ok ? T.saved[L] : (r.error ?? "error"), r.ok ? "ok" : "error");
   };
 
+  const pass = (n: NewsItem, skipArea = false) => {
+    const on = isOn(n), since = f.when === "all" || f.when === "range" ? f.from : dayAgo(Number(f.when)), until = f.when === "range" ? f.to : "";
+    if (!skipArea && f.area !== "all" && n.area !== f.area) return false;
+    if (f.when !== "all" && ((since && n.date < since) || (until && n.date > until))) return false;
+    if (f.place !== "all" && !PLACES.get(n.id)!.includes(f.place)) return false;
+    if (f.sw !== "all" && !(f.sw === "no" ? on === null : f.sw === "any" ? on !== null : on === (f.sw === "on"))) return false;
+    if ((f.fresh && (seen === null || seen.includes(n.id))) || (f.set && !n.admin && !n.toggle) || (f.hid && !cn2.hide.includes(n.id))) return false;
+    const words = plain(f.q).split(/\s+/).filter(Boolean), hay = words.length ? plain(`${n.title[L]} ${n.what[L]} ${n.where[L]} ${n.title.en} ${n.page ?? ""} ${n.admin ?? ""} ${n.date} ${n.toggle && "key" in n.toggle ? n.toggle.key : ""}`) : "";
+    return words.every((w) => hay.includes(w));
+  };
+  const near = useMemo(() => NEWS.filter((n) => pass(n, true)), [f, st, L, seen, cn2]); // eslint-disable-line react-hooks/exhaustive-deps
   const list = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    return NEWS.filter((n) => (area === "all" || n.area === area) && (only === "all" || (isOn(n) ?? true) === (only === "on")) && (!s || `${n.title[L]} ${n.what[L]} ${n.where[L]} ${n.page ?? ""}`.toLowerCase().includes(s)));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [area, q, only, st, L]);
+    const x = f.area === "all" ? near : near.filter((n) => n.area === f.area);
+    return f.sort === "new" ? x : f.sort === "old" ? [...x].sort((a, b) => a.date.localeCompare(b.date)) : [...x].sort((a, b) => a.title[L].localeCompare(b.title[L], L));
+  }, [near, f.area, f.sort, L]);
+  const set = JSON.stringify({ ...f, q: "", area: "all", sort: "new" }) !== JSON.stringify(F0), nSet = [f.when !== "all", f.place !== "all", f.sw !== "all", f.fresh, f.set, f.hid].filter(Boolean).length;
   const [max, setMax] = useState(PAGE);
   const [open, setOpen] = useState<string | null>(null);
-  useEffect(() => setMax(PAGE), [area, q, only]);
+  useEffect(() => setMax(PAGE), [f]);
   const shown = useMemo(() => list.slice(0, max), [list, max]);
-  const days = useMemo(() => [...new Set(shown.map((n) => n.date))], [shown]);
+  const days = useMemo(() => (f.sort === "az" ? [""] : [...new Set(shown.map((n) => n.date))]), [shown, f.sort]);
   const dayName = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString(L, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const href = (p: string) => (p.includes("…") ? null : `/${L}${p}`);
   const pill = (on: boolean) => cn("rounded-full px-3.5 py-1.5 text-sm whitespace-nowrap transition", on ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 hover:bg-black/5 dark:text-white/60 dark:hover:bg-white/5");
@@ -124,28 +146,34 @@ export function NewsManager({ plus, lab, podcast, capsule, pieceDay, features, c
         )}
       </section>
       <div className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <input type="search" value={f.q} onChange={(e) => put({ q: e.target.value })} placeholder={T.search[L]} aria-label={T.search[L]} className={cn(inputClass, "h-11 min-w-0 flex-1 text-base")} />
+          <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className={cn(btnGhost, "h-11 md:hidden", nSet > 0 && "border-[#B08D57]")}>{T.filters[L]}{nSet > 0 ? ` (${nSet})` : ""}</button>
+        </div>
         <div className="hov-noscrollbar -mx-1 flex gap-1 overflow-x-auto px-1">
-          <button type="button" onClick={() => setArea("all")} className={pill(area === "all")}>{T.all[L]} <span className="ml-1 font-mono text-[10px] opacity-60">{NEWS.length}</span></button>
+          <button type="button" onClick={() => put({ area: "all" })} className={pill(f.area === "all")}>{T.all[L]} <span className="ml-1 font-mono text-[11px] opacity-60">{near.length}</span></button>
           {(Object.keys(AREAS) as NewsArea[]).map((a) => (
-            <button key={a} type="button" onClick={() => setArea(a)} className={pill(area === a)}>{AREAS[a][L]} <span className="ml-1 font-mono text-[10px] opacity-60">{NEWS.filter((n) => n.area === a).length}</span></button>
+            <button key={a} type="button" onClick={() => put({ area: a })} className={pill(f.area === a)}>{AREAS[a][L]} <span className="ml-1 font-mono text-[11px] opacity-60">{near.filter((n) => n.area === a).length}</span></button>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={T.search[L]} className={cn(inputClass, "w-full sm:w-72")} />
-          <select value={only} onChange={(e) => setOnly(e.target.value as typeof only)} className={cn(inputClass, "w-auto")}>
-            <option value="all">{T.status[L]}: {T.all[L]}</option>
-            <option value="on">{T.status[L]}: {T.onOnly[L]}</option>
-            <option value="off">{T.status[L]}: {T.offOnly[L]}</option>
-          </select>
-          <span className="text-xs text-black/45 dark:text-white/45">{list.length} {T.count[L]}</span>
-        </div>
+        {more && (
+          <div className="grid grid-cols-2 gap-3 rounded-xl border border-black/10 p-4 text-sm sm:gap-4 xl:grid-cols-4 dark:border-white/10">
+            <label className="block"><span className="mb-1.5 block text-black/60 dark:text-white/60">{T.when[L]}</span><select value={f.when} onChange={(e) => put({ when: e.target.value as F["when"], ...(e.target.value !== "range" && { from: "", to: "" }) })} className={cn(inputClass, "w-full")}><option value="all">{T.all[L]}</option><option value="0">{T.today[L]}</option><option value="2">{T.d3[L]}</option><option value="6">{T.d7[L]}</option><option value="range">{T.range[L]}</option></select></label>
+            <label className="block"><span className="mb-1.5 block text-black/60 dark:text-white/60">{T.place[L]}</span><select value={f.place} onChange={(e) => put({ place: e.target.value as F["place"] })} className={cn(inputClass, "w-full")}><option value="all">{T.all[L]}</option><option value="site">{T.pSite[L]}</option><option value="app">{T.pApp[L]}</option><option value="admin">{T.pAdmin[L]}</option></select></label>
+            <label className="block"><span className="mb-1.5 block text-black/60 dark:text-white/60">{T.sws[L]}</span><select value={f.sw} onChange={(e) => put({ sw: e.target.value as Sw })} className={cn(inputClass, "w-full")}><option value="all">{T.all[L]}</option><option value="on">{T.swOn[L]}</option><option value="off">{T.swOff[L]}</option><option value="any">{T.swAny[L]}</option><option value="no">{T.swNo[L]}</option></select></label>
+            <label className="block"><span className="mb-1.5 block text-black/60 dark:text-white/60">{T.sort[L]}</span><select value={f.sort} onChange={(e) => put({ sort: e.target.value as F["sort"] })} className={cn(inputClass, "w-full")}><option value="new">{T.sNew[L]}</option><option value="old">{T.sOld[L]}</option><option value="az">{T.sAz[L]}</option></select></label>
+            {f.when === "range" && <div className="grid grid-cols-2 gap-3 col-span-2 xl:col-span-4 xl:max-w-md">{(["from", "to"] as const).map((k) => <label key={k} className="block min-w-0"><span className="mb-1.5 block text-black/60 dark:text-white/60">{T[k][L]}</span><input type="date" value={f[k]} min={NEWS[NEWS.length - 1]!.date} onChange={(e) => put({ [k]: e.target.value })} className={cn(inputClass, "w-full min-w-0")} /></label>)}</div>}
+            <div className="flex flex-wrap gap-x-6 gap-y-1 col-span-2 xl:col-span-4">{([["fresh", T.fresh], ["set", T.setg], ["hid", T.hid]] as const).map(([k, w]) => <label key={k} className="flex min-h-10 cursor-pointer items-center gap-2"><input type="checkbox" checked={f[k]} onChange={(e) => put({ [k]: e.target.checked })} className="h-5 w-5 accent-[#B08D57]" />{w[L]}</label>)}</div>
+          </div>
+        )}
+        <p role="status" className="flex min-h-10 flex-wrap items-center gap-3 text-sm text-black/60 dark:text-white/60">{list.length ? `${list.length} ${T.count[L]}` : T.none[L]}{(set || f.q || f.area !== "all") && <button type="button" onClick={() => setF({ ...F0, sort: f.sort })} className="min-h-10 underline underline-offset-4">{T.clear[L]}</button>}</p>
       </div>
 
       {days.map((d) => (
         <section key={d}>
-          <h2 className="mb-3 text-[11px] tracking-[0.24em] text-[#8A6A33] uppercase first-letter:uppercase dark:text-[#C6A15B]">{dayName(d)}</h2>
+          {d && <h2 className="mb-3 font-display text-xl text-[#8A6A33] first-letter:uppercase dark:text-[#C6A15B]">{dayName(d)}</h2>}
           <ul className="grid gap-3 lg:grid-cols-2">
-            {shown.filter((n) => n.date === d).map((n) => {
+            {shown.filter((n) => !d || n.date === d).map((n) => {
               const on = isOn(n);
               const page = n.page ? href(n.page) : null;
               const fresh = seen !== null && !seen.includes(n.id);
@@ -153,8 +181,8 @@ export function NewsManager({ plus, lab, podcast, capsule, pieceDay, features, c
                 <li key={n.id} className="flex flex-col rounded-xl border border-black/[0.06] bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]">
                   <div className="flex items-start gap-3">
                     <div className="min-w-0 flex-1">
-                      <p className="flex flex-wrap items-center gap-2 text-[10px] tracking-[0.2em] text-black/45 uppercase dark:text-white/45">
-                        {AREAS[n.area][L]}
+                      <p className="flex flex-wrap items-center gap-2 text-[11px] tracking-[0.14em] text-black/55 uppercase dark:text-white/55">
+                        {AREAS[n.area][L]}{!d && <span className="tracking-normal normal-case">{T.added[L]} {new Date(`${n.date}T12:00:00`).toLocaleDateString(L)}</span>}
                         {fresh && <span className="rounded-full bg-[#6E2340] px-2 py-0.5 tracking-[0.12em] text-white">{T.isNew[L]}</span>}
                       </p>
                       <h3 className="mt-1 text-[15px] font-medium leading-snug">{n.title[L]}</h3>

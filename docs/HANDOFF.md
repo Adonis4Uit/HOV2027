@@ -2983,3 +2983,9 @@ Checked: 390/1280 px, 0 errors, dates against known ones (Jupiter–Saturn 31.10
 - App Oracle: sections `ask` and `lesson`.
 - Tried with sample data at 390 and 1280 px. NOT tried: real saving with the owner's account, a real answer of the vision AI, a real regeneration.
 - Left, all waiting for the owner's yes on the database: 33 and 47 (new kinds in `house_requests`: its check allows only hunt/tradein/offer), 37, 41, 42, 46, 51, 52, 56.
+
+**24/12 02:30 — owner's answer:** yes to everything: new database spaces for 33, 47, 37, 41, 42, 46, 51, 52 and the three narrow roles (56), 1 Venus Point
+per question on a report (46). New request: Admin › What's new must hold EVERYTHING new (also what cannot be switched off), with where it is and when it
+was added, plus search and filters (date added and other useful ones).
+**24/12 02:33 — owner:** Higgsfield rule changed (CLAUDE.md rule 11): allowed again, always telling him first; for few things an artifact with ready prompts, he generates with the unlimited models.
+- N12 done: `lib/news-all.ts` (hand-written + every switch by itself + main parts of the site, 373 lines) and filters in `NewsManager.tsx`.

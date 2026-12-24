@@ -23,11 +23,13 @@ done and what comes next) before touching anything.
    pages, oracle, decks, categories, payment marks).
 10. Before pushing: `pnpm build` in `apps/web` must pass (typecheck included). Pushing to `main`
     deploys automatically to Hostinger in ~1.5 min.
-11. **Higgsfield credits: always the cheap models.** Graphics, icons, banners, animations and video are made with the
-    economical models (images `nano_banana_2`, video `kling3_0` standard, 5 s, no audio). A more advanced or more
-    expensive model (or many credits for one thing) is used only after proposing it to the owner and getting a yes
-    (say what, why and how many credits). The same rule holds for the HOV APP and for every other repository of the
-    owner (ADOStudio AI, NOVAdonis).
+11. **Higgsfield: together with the owner, always the cheap models (rule changed by the owner on 24/12/2026).** New graphics, icons,
+    banners, animations and videos may be made when they are needed, but ALWAYS tell him first (what, why, how many, how many
+    credits) and decide together. Few things (or when he prefers): do not generate; publish an **artifact with the prompts ready
+    to copy** (one block for each picture: prompt, format, size, reference pictures, file name, where it goes on the site) and he makes them
+    himself on the Higgsfield site with the unlimited models, then sends them back. When Claude generates: images
+    `nano_banana_2`, video `kling3_0` standard, 5 s, no audio; anything dearer only after a separate yes. The same rule holds
+    for the HOV APP and for every other repository of the owner (ADOStudio AI, NOVAdonis).
 12. **Native apps (`native/`): version rule.** The Android APK («HOV Venus App») and the Windows / Linux app
     («House of Venus») share `native/VERSION`, which started at **1.0.0 and always goes up by 0.0.1**, never jumps.
     Every release builds the APK, the Windows installer + portable and the Linux AppImage

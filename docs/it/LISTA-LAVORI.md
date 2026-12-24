@@ -3,6 +3,15 @@
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
 > riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 23/12/2026, sessione 40 in corso.
 
+
+## ADESSO (sì di Adonis del 24/12 ore 02:30)
+
+- [x] (24/12) N12. Admin › Novità: ricerca e filtri (data di aggiunta, zona, si può spegnere o no, acceso/spento, dove) e dentro TUTTO il nuovo, anche ciò che non si spegne.
+- [ ] 33 e 47: richieste di lettura dal vivo e di report stampato (prezzo e tipografia li decide Adonis).
+- [ ] 37 e 41: quando hai indossato un capo, cura, outfit del giorno.
+- [ ] 42: ora scelta per i promemoria. [ ] 46: domanda su un paragrafo del report (1 Venus Point).
+- [ ] 51 e 52: «Ti è stata utile?» e centro avvisi con «già visto». [ ] 56: ruoli solo letture, solo shop, solo social (per ultima).
+
 ## DA FARE ADESSO (richieste del 23/12 ore 23:53)
 
 - [x] (24/12 notte) Studiare i due siti di Kajka (Pinterest e dantebusimba.com) e dire cosa si può includere

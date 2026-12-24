@@ -1,7 +1,7 @@
 // Admin › What's new: every new page and tool added to the site, with where it is, how to get there, links and its
 // switch. Add a line here for every new feature (owner's request, 21/12). Newest first.
 export type L3 = { pl: string; en: string; it: string };
-export type NewsArea = "astro" | "oracle" | "shop" | "account" | "site" | "admin";
+export type NewsArea = "astro" | "oracle" | "shop" | "account" | "app" | "site" | "admin";
 /** Which switch turns it on/off: a Venus Plus tool, a Venus Lab key, or a setting with an «on» field. */
 export type NewsToggle = { set: "plus"; key: string } | { set: "lab"; key: string } | { set: "feature"; key: string } | { set: "podcast" } | { set: "capsule" } | { set: "piece_day" };
 export type NewsItem = {
@@ -22,6 +22,14 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "news-filters", date: "2026-12-24", area: "admin", admin: "/admin/news",
+    title: l("Nowości: szukanie i filtry", "What's new: search and filters", "Novità: ricerca e filtri"),
+    what: l("Szukaj po słowie i filtruj po dacie dodania, dziale, miejscu, tym, czy da się wyłączyć, i stanie. Lista zawiera teraz każdy przełącznik, także te z pierwszych dni, i główne działy strony.", "Search by word and filter by date added, area, place, whether it can be switched off, and state. The list now holds every switch, those of the first days too, and the main parts of the site.", "Cerca per parola e filtra per data di aggiunta, zona, posto, se si può spegnere e stato. L'elenco contiene ora ogni interruttore, anche quelli dei primi giorni, e le parti principali del sito."),
+    where: l("Admin › Nowości.", "Admin › What's new.", "Admin › Novità.") },
+  { id: "venus-first", date: "2026-12-24", area: "site", page: "/venus", admin: "/admin/sections",
+    title: l("Najpierw Wenus, kolory i moda", "Venus, colours and fashion first", "Prima Venere, colori e moda"),
+    what: l("Strona główna, strona Wenus i menu ułożone na nowo: styl, palety i ubrania na początku, astrologia dalej. Nic nie zniknęło.", "Home page, Venus page and menu in a new order: style, palettes and clothes first, astrology after. Nothing was removed.", "Home, pagina Venere e menu in un ordine nuovo: stile, palette e abiti all'inizio, l'astrologia dopo. Niente è stato tolto."),
+    where: l("Strona główna i /venus. Kolejność: Admin › Sekcje i Admin › Menu.", "Home and /venus. Order: Admin › Sections and Admin › Menus.", "Home e /venus. Ordine: Admin › Sezioni e Admin › Menu.") },
   { id: "campaigns", date: "2026-12-24", area: "admin", admin: "/admin/pages?tab=campaigns",
     title: l("Strona kampanii w kilka minut", "A campaign page in minutes", "Pagina di campagna in pochi minuti"),
     what: l("Pięć szablonów z tekstami w trzech językach: zdjęcie, tytuł, przycisk, odliczanie i rzeczy dobrane same (nowe, w promocji, dla znaku, z kategorii). Szkic widzi tylko zespół.", "Five templates with texts in three languages: picture, title, button, countdown and pieces chosen by themselves (new, on sale, for a sign, from a category). A draft is seen only by the team.", "Cinque modelli con i testi nelle tre lingue: foto, titolo, pulsante, conto alla rovescia e capi scelti da soli (nuovi, in saldo, per un segno, di una categoria). La bozza la vede solo il team."),
@@ -846,7 +854,7 @@ const ALL: NewsItem[] = [
     title: l("Paszport: zaawansowany czy prosty", "Passport: advanced or simple", "Passaporto: avanzato o semplice"),
     what: l("«Otwórz paszport» i «Drukuj / PDF» pytają, który paszport: zaawansowany (czarny, domyślny) czy prosty (biała strona A4), z podglądem każdego.", "«Open passport» and «Print / PDF» ask which passport: advanced (black, default) or simple (a white A4 page), with a preview of each.", "«Apri passaporto» e «Stampa / PDF» chiedono quale passaporto: avanzato (nero, predefinito) o semplice (pagina A4 bianca), con l'anteprima di ciascuno."),
     where: l("Profil › Paszporty Wenus. Wł./wył.: Admin › Extra › «Paszport: pytaj, który otworzyć».", "Profile › Venus Passports. On/off: Admin › Extra › «Passport: ask which one to open».", "Profilo › Passaporti di Venere. On/off: Admin › Extra › «Passaporto: chiedi quale aprire».") },
-  { id: "report-pdf-flow", date: "2026-12-21", area: "astro", admin: "/admin/reports",
+  { id: "report-pdf-breaks", date: "2026-12-21", area: "astro", admin: "/admin/reports",
     title: l("PDF raportów: lepszy podział stron", "Report PDF: better page breaks", "PDF dei report: cambi pagina migliori"),
     what: l("Tytuł nigdy nie zostaje sam na dole strony; sekcja, która mieści się na jednej stronie, zaczyna się na nowej. W danych raportu znak Wenus przed «Napisany» (ostatni). Do 5 małych obrazków w tekście, karty nieco mniejsze.", "A title is never left alone at the bottom of a page; a section that fits on one page starts on a new one. In the report facts the Venus sign before «Written on» (last). Up to 5 small pictures in the text, cards a little smaller.", "Un titolo non resta mai da solo in fondo alla pagina; una sezione che sta in una pagina parte su una pagina nuova. Nei dati del report il segno della Venere prima di «Scritto il» (ultimo). Fino a 5 immagini piccole nel testo, carte un po' più piccole."),
     where: l("Admin › Raporty HOV › Wygląd › «Podział stron w PDF»: zaawansowany (domyślny), każdy tytuł od nowej strony, klasyczny.", "Admin › HOV reports › Look › «Page breaks in the PDF»: advanced (default), every title on a new page, classic.", "Admin › Report HOV › Aspetto › «Cambi pagina nel PDF»: avanzato (predefinito), ogni titolo su una pagina nuova, classico.") },
@@ -1158,6 +1166,7 @@ export const AREAS: Record<NewsArea, L3> = {
   oracle: l("Wyrocznia", "Oracle", "Oracolo"),
   shop: l("Sklep", "Shop", "Negozio"),
   account: l("Konto", "Account", "Account"),
+  app: l("HOV APP", "HOV APP", "HOV APP"),
   site: l("Strona", "Site", "Sito"),
   admin: l("Admin", "Dashboard", "Dashboard"),
 };

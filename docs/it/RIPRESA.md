@@ -40,8 +40,9 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
   PAGES in api/hovapp/pack/route.ts, altrimenti senza internet non si aprono.
 - Mai nominare l'IA nelle funzioni per le clienti (si dice «Report di HOV»).
 - Tutto modificabile dalla dashboard, con «torna al predefinito»; tema chiaro e scuro.
-- Higgsfield: NON generare niente se non te lo chiedo io (22/12). Quando te lo chiedo: solo modelli economici
-  (nano_banana_2, kling3_0 std 5 s senza audio); per altro chiedimi prima.
+- Higgsfield (regola nuova del 24/12): si può usare, ma avvisami SEMPRE prima e valutiamo insieme; solo modelli economici
+  (immagini nano_banana_2, video kling3_0 std 5 s senza audio). Se sono poche cose, preparami un artifact con i prompt pronti
+  da copiare: le genero io dal sito con i modelli unlimited.
 - Ogni novità va in apps/web/src/lib/whats-new.ts (Admin › Novità).
 - Quello che non hai potuto provare dal vivo, dillo.
 

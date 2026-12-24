@@ -11,7 +11,7 @@ import { getSettings } from "@/lib/settings";
 import { AREAS, type NewsArea } from "@/lib/whats-new";
 
 export const revalidate = 300;
-const ICON: Record<NewsArea, IconName> = { astro: "venus", oracle: "tarot", shop: "shop", account: "account", site: "star", admin: "star" };
+const ICON: Record<NewsArea, IconName> = { astro: "venus", oracle: "tarot", shop: "shop", account: "account", app: "star", site: "star", admin: "star" };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
