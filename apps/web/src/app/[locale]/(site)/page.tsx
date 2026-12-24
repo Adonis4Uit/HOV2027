@@ -21,6 +21,7 @@ import { AbBeacon } from "@/components/extras/AbBeacon";
 import { abHomeOrder } from "@/lib/extras";
 import { getSettings } from "@/lib/settings";
 import { HomeHello } from "@/components/home/HomeHello";
+import { SinceLast } from "@/components/home/SinceLast";
 import { StyleSheetBand } from "@/components/home/StyleSheetBand";
 import { HOME_BLOCK_NEEDS, type HomeBlockKey } from "@/lib/sections";
 import { SocialBand } from "@/components/social/SocialBand";
@@ -108,7 +109,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       {ab && <AbBeacon v={ab} />}
       {home.filter((b) => b.visible && on(b.key)).map((b) => (
-        <Fragment key={b.key}>{blocks[b.key]}{b.key === "hero" && hello && <HomeHello />}{b.key === "hero" && <FlashAuction locale={locale} className="mx-auto max-w-[1440px] hov-x pt-6" />}</Fragment>
+        <Fragment key={b.key}>{blocks[b.key]}{b.key === "hero" && hello && <HomeHello />}{b.key === "hero" && <SinceLast />}{b.key === "hero" && <FlashAuction locale={locale} className="mx-auto max-w-[1440px] hov-x pt-6" />}</Fragment>
       ))}
       {hovApp.banner && <HovAppBanner image={hovApp.bannerImage || undefined} />}
     </>

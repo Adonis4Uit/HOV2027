@@ -15744,5 +15744,37 @@
       "max": "Masz już dwanaście przypomnień: usuń jedno.",
       "err": "Nie udało się zapisać. Spróbuj ponownie."
     }
+  },
+  "Since": {
+    "title": "Od ostatniej wizyty",
+    "close": "Zamknij do następnej wizyty",
+    "piece": "W sklepie: {title}",
+    "pieces": "{n, plural, one {# nowa rzecz} few {# nowe rzeczy} many {# nowych rzeczy} other {# nowej rzeczy}} w sklepie",
+    "article": "Nowy artykuł: {title}",
+    "articles": "{n, plural, one {# nowy artykuł} few {# nowe artykuły} many {# nowych artykułów} other {# artykułu}} w Dzienniku",
+    "sky": {
+      "Sun": {
+        "ingress": "Słońce weszło w znak {sign}"
+      },
+      "Mercury": {
+        "ingress": "Merkury wszedł w znak {sign}",
+        "retro": "Merkury zaczął się cofać",
+        "direct": "Merkury znów idzie do przodu"
+      },
+      "Venus": {
+        "ingress": "Wenus weszła w znak {sign}",
+        "retro": "Wenus zaczęła się cofać",
+        "direct": "Wenus znów idzie do przodu"
+      },
+      "Mars": {
+        "ingress": "Mars wszedł w znak {sign}",
+        "retro": "Mars zaczął się cofać",
+        "direct": "Mars znów idzie do przodu"
+      },
+      "Moon": {
+        "new": "Był nów w znaku {sign}",
+        "full": "Była pełnia w znaku {sign}"
+      }
+    }
   }
 }

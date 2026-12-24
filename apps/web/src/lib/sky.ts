@@ -102,6 +102,31 @@ export function weekAhead(from = new Date(), days = 14): SkyEvent[] {
 }
 
 
+export type SkyChange = { kind: "ingress" | "retro" | "direct" | "new" | "full"; body: "Sun" | "Mercury" | "Venus" | "Mars" | "Moon"; sign: Sign; date: string };
+const WEIGHT = (c: SkyChange) => (c.body === "Venus" ? (c.kind === "ingress" ? 9 : 10) : c.kind === "retro" || c.kind === "direct" ? 7 : { full: 6, new: 6, ingress: { Mars: 5, Sun: 4, Mercury: 3 }[c.body as "Mars"] ?? 1 }[c.kind as "full"]);
+/** What changed in the sky between two moments (at most the last 45 days), the most important first: one line for each planet, the latest one. */
+export function skyBetween(from: Date, to = new Date()): SkyChange[] {
+  const out = new Map<string, SkyChange>(), end = to.getTime(), start = Math.max(from.getTime(), end - 45 * DAY);
+  const sign = (b: Body, t: number) => toZodiac(eclipticLongitude(b, new Date(t))).sign;
+  /** The hour of the change, between two moments with a different answer. */
+  const when = (same: (t: number) => boolean, a: number, b: number) => { while (b - a > 600_000) { const m = (a + b) / 2; if (same(m)) a = m; else b = m; } return b; };
+  for (let a = start; a < end; a += DAY) {
+    const b = Math.min(a + DAY, end);
+    for (const body of ["Sun", "Mercury", "Venus", "Mars"] as const) {
+      const s = sign(body, a), s2 = sign(body, b);
+      if (s !== s2) out.set(body, { kind: "ingress", body, sign: s2, date: new Date(when((t) => sign(body, t) === s, a, b)).toISOString() });
+      if (body === "Sun") continue;
+      const r = isRetrograde(body, new Date(a)), r2 = isRetrograde(body, new Date(b));
+      if (r !== r2) out.set(`${body}.r`, { kind: r2 ? "retro" : "direct", body, sign: s2, date: new Date(b).toISOString() });
+    }
+    for (const [kind, target] of [["new", 0], ["full", 180]] as const) {
+      const d = (t: number) => ((moonPhase(new Date(t)).angle - target + 540) % 360) - 180;
+      if (d(a) < 0 && d(b) >= 0 && d(b) - d(a) < 90) { const t = when((x) => d(x) < 0, a, b); out.set("Moon", { kind, body: "Moon", sign: sign("Moon", t), date: new Date(t).toISOString() }); }
+    }
+  }
+  return [...out.values()].sort((x, y) => WEIGHT(y) - WEIGHT(x) || y.date.localeCompare(x.date));
+}
+
 export const SKY_BODIES: Body[] = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"];
 export const BODY_GLYPH: Record<Body, string> = { Sun: "☉", Moon: "☽", Mercury: "☿", Venus: "♀", Mars: "♂", Jupiter: "♃", Saturn: "♄" };
 

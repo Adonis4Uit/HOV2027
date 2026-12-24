@@ -3213,3 +3213,7 @@ why some numbers differ, where our calculation comes from, a check against that 
   dashboard: written as B1–B50 in `docs/it/IDEE.md`, waiting for his numbers.
 - 20:35 N45 finished in code: fixed Polish «w znaku …» with the genitive of the signs (13 texts), headline of the Venus card in the app in the nominative, native apps 1.0.3 with
   `@capacitor/local-notifications` 8.3.2 (channel `reminders`, icon `ic_stat_hov`). Service worker push + click tried in Chromium with a real push message (DevTools): notice shown, tap opens the card.
+- **20:50 — N46 «What has changed» done.** `components/home/SinceLast.tsx` (Home under the greeting, top of Today in the app), `components/layout/VisitKeeper.tsx`,
+  `lib/visit.ts` (localStorage `hov.visit` {p,a,x}, only with the consent to preferences, four quiet hours = a new visit), `/api/since` (last pieces and articles with
+  their date, the same answer for everybody: the date of her visit never leaves the browser), `skyBetween()` in `lib/sky.ts`, `Product.addedAt`. Switch `sinceLast`.
+

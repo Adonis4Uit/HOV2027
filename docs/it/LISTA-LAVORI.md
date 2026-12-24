@@ -26,7 +26,7 @@
 - [x] N43. (24/12 19:33) Giro di tutte le 354 pagine del sito in cerca di errori: corretto il Centro assistenza (la riga «Risposte trovate»), i conti alla rovescia («g» per i giorni in italiano, niente «0d»), gli articoli davanti alle percentuali («l'8%»); nella borsa la riga «Con lo sconto»; pagine subito pronte anche se il database non risponde; copertina della Home più leggera sul telefono.
 - [x] N44. (24/12 19:50, trovato controllando il sito) Ricerche: ora «spedizione» trova «spedizioni», «abito seta» trova gli abiti di seta nelle tre lingue, gli accenti non contano; nel glossario del Giornale non si riusciva a scrivere più di una lettera
 - [ ] N45. (sì di Adonis 24/12 ore 20:05) **43 Carta del giorno con notifica**: all'ora che sceglie la cliente, sito e HOV APP
-- [ ] N46. (sì di Adonis 24/12) **16 «Cosa è cambiato dall'ultima volta»**: una riga in Home con capi, articoli e cielo nuovi
+- [x] N46. (sì di Adonis 24/12, fatto alle 20:50) **16 «Cosa è cambiato dall'ultima volta»**: una scheda in Home e in HOV APP › Oggi con capi, articoli e cielo nuovi
 - [x] N47. (richiesta di Adonis 24/12 ore 20:06) Altre 50 idee, escluse le cose 3D e i giochi: scritte in `docs/it/IDEE.md`. **Risposta alle 20:32: 28 sì, 22 indecise.**
 - [ ] N48. (sì di Adonis 24/12 ore 20:32) **28 idee approvate** (numeri della prima lista del 24/12), sito e HOV APP, tre lingue, ognuna con il suo interruttore:
   - [ ] 7. Pronto soccorso macchie

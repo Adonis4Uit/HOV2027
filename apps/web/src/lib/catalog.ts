@@ -73,6 +73,8 @@ export interface Product {
   i18n?: PieceI18n | null;
   /** Its names in every language, for the search. */
   words?: string;
+  /** When it came into the shop. */
+  addedAt?: string | null;
 }
 
 export type PieceStory = { intro?: string; restorations?: string; before?: string; after?: string; timeline?: { year: string; text: string }[] };
@@ -89,6 +91,7 @@ type Row = {
   sale_starts_at?: string | null; sale_label?: string | null;
   velvet?: boolean; velvet_code?: string | null; velvet_signs?: string[] | null; velvet_until?: string | null;
   story?: PieceStory | null; audio_url?: string | null; i18n?: PieceI18n | null;
+  created_at?: string | null; published_at?: string | null;
 };
 
 export const fromRow = (r: Row): Product => ({
@@ -129,6 +132,7 @@ export const fromRow = (r: Row): Product => ({
   story: r.story && typeof r.story === "object" ? r.story : null,
   audioUrl: r.audio_url ?? null,
   i18n: r.i18n && typeof r.i18n === "object" ? r.i18n : null,
+  addedAt: r.published_at ?? r.created_at ?? null,
 });
 
 /** A Velvet Rope piece still behind the rope (its public date not reached). */

@@ -12,6 +12,7 @@ import { TestNotices } from "@/components/legal/TestNotices";
 import { ServiceWorker } from "@/components/layout/InstallApp";
 import { NativeBridge } from "@/components/hovapp/NativeBridge";
 import { PushKeeper } from "@/components/notifications/PushKeeper";
+import { VisitKeeper } from "@/components/layout/VisitKeeper";
 import { OracleProvider } from "@/components/matrix/OracleProvider";
 import { tintsOf } from "@/lib/venus-traits-server";
 import { SiteUiProvider } from "@/components/ui/SiteUi";
@@ -64,6 +65,7 @@ export default async function HovAppLayout({ children, params }: { children: Rea
         <NoticeProvider config={settings.notices}>
         <MyLook allowed={settings.memberLook} />
         {settings.features.phonePush !== false && <PushKeeper app />}
+        {settings.features.sinceLast !== false && <VisitKeeper />}
         <AppShell config={{ skins: settings.hovApp.skins, skin: settings.hovApp.skin, skinPicker: settings.hovApp.skinPicker, curtain: settings.hovApp.curtain, curtainTone: settings.hovApp.curtainTone, curtainEvery: settings.hovApp.curtainEvery, logo: settings.hovApp.logo, homeBanner: settings.hovApp.homeBanner, brand: settings.appBrand, scanner: settings.hovApp.scanner, pick, skinRev: settings.hovApp.skinRev, access: { gates: settings.appPlans.gates, scanFree: settings.appPlans.scanFree }, areas: settings.appAreas, promo: settings.appPromo, offline: settings.appOffline }} fontClass={appFontClass}><div data-shop={settings.shopEnabled ? "on" : "off"} className="contents"><TestNotices cfg={settings.legal} locale={locale} only="app" closeLabel={(await getTranslations("Legal"))("test.close")} />{children}</div></AppShell>
         <CookieBanner cfg={settings.legal} locale={locale} />
         <ScrollHints />

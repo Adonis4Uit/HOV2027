@@ -21,6 +21,7 @@ import { VenusOrb } from "./VenusOrb";
 import { VenusTodayWidget } from "./VenusTodayWidget";
 import { PassportsBlock } from "./PassportsBlock";
 import { TodayExtras } from "./TodayExtras";
+import { SinceLast } from "@/components/home/SinceLast";
 import { AppExploreBlock } from "./AppExplore";
 import type { AppHomeKey } from "@/lib/app-brand";
 
@@ -211,6 +212,7 @@ export function TodayView({ sky: made }: { sky: TodaySky }) {
   };
   return (
     <div className="space-y-6">
+      <SinceLast app />
       {brand.home.filter((b) => b.on).map((b) => <Fragment key={b.key}>{blocks[b.key]}</Fragment>)}
       <TodayExtras sky={sky} />
       <SiteBanner place="home" />

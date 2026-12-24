@@ -15744,5 +15744,37 @@
       "max": "You already have twelve reminders: delete one.",
       "err": "It was not saved. Try again."
     }
+  },
+  "Since": {
+    "title": "Since your last visit",
+    "close": "Close until the next visit",
+    "piece": "In the shop: {title}",
+    "pieces": "{n, plural, one {# new piece} other {# new pieces}} in the shop",
+    "article": "New article: {title}",
+    "articles": "{n, plural, one {# new article} other {# new articles}} in the Journal",
+    "sky": {
+      "Sun": {
+        "ingress": "The Sun entered {sign}"
+      },
+      "Mercury": {
+        "ingress": "Mercury entered {sign}",
+        "retro": "Mercury turned retrograde",
+        "direct": "Mercury moves forward again"
+      },
+      "Venus": {
+        "ingress": "Venus entered {sign}",
+        "retro": "Venus turned retrograde",
+        "direct": "Venus moves forward again"
+      },
+      "Mars": {
+        "ingress": "Mars entered {sign}",
+        "retro": "Mars turned retrograde",
+        "direct": "Mars moves forward again"
+      },
+      "Moon": {
+        "new": "There was a new Moon in {sign}",
+        "full": "There was a full Moon in {sign}"
+      }
+    }
   }
 }

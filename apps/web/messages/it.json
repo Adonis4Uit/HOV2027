@@ -15744,5 +15744,37 @@
       "max": "Hai già dodici promemoria: eliminane uno.",
       "err": "Salvataggio non riuscito. Riprova."
     }
+  },
+  "Since": {
+    "title": "Dall'ultima visita",
+    "close": "Chiudi fino alla prossima visita",
+    "piece": "In negozio: {title}",
+    "pieces": "{n, plural, one {# capo nuovo} other {# capi nuovi}} in negozio",
+    "article": "Nuovo articolo: {title}",
+    "articles": "{n, plural, one {# articolo nuovo} other {# articoli nuovi}} nel Journal",
+    "sky": {
+      "Sun": {
+        "ingress": "Il Sole è entrato in {sign}"
+      },
+      "Mercury": {
+        "ingress": "Mercurio è entrato in {sign}",
+        "retro": "Mercurio è diventato retrogrado",
+        "direct": "Mercurio va di nuovo in avanti"
+      },
+      "Venus": {
+        "ingress": "Venere è entrata in {sign}",
+        "retro": "Venere è diventata retrograda",
+        "direct": "Venere va di nuovo in avanti"
+      },
+      "Mars": {
+        "ingress": "Marte è entrato in {sign}",
+        "retro": "Marte è diventato retrogrado",
+        "direct": "Marte va di nuovo in avanti"
+      },
+      "Moon": {
+        "new": "C'è stata la luna nuova in {sign}",
+        "full": "C'è stata la luna piena in {sign}"
+      }
+    }
   }
 }
