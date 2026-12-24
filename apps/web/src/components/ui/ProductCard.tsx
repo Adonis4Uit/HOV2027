@@ -93,7 +93,7 @@ export function ProductCard({
             −{p.upcomingOff}% · {new Date(p.saleStartsAt).toLocaleDateString(locale, { day: "numeric", month: "short" })}
           </span>
         ) : (
-          <span className="absolute top-3 right-3 font-mono text-[10px] tracking-widest text-white/85 uppercase mix-blend-difference">
+          <span className="absolute top-3 right-3 max-w-[calc(100%-5rem)] truncate bg-bg/90 px-2 py-1 font-mono text-[10px] leading-[14px] tracking-wider text-ink uppercase">
             {p.sold ? labels.sold : p.isNew ? labels.isNew : labels.oneOfOne}
           </span>
         )}
