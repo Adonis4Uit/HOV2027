@@ -11,15 +11,15 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { pieceName } from "@/lib/closet-names";
 import { CLOSET_TYPES, type ClosetItem, FABRIC_GROUPS } from "@/lib/closet";
+import { lookRef, type MachineLook, useKept } from "@/lib/my-saved";
 import { capsuleReels, closetReels, type Ink, isDark, lookPicture, moodOf, type Piece } from "@/lib/look-machine";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { swatchStyle } from "@/lib/venus-traits";
 import { Garment } from "./Garment";
 
-const KEY = "hov.looks.v1", MAX = 12;
-type Saved = { s: Sign; own?: boolean; p: string[] };
-const readSaved = (): Saved[] => { try { const x = JSON.parse(localStorage.getItem(KEY) ?? "[]") as Saved[]; return Array.isArray(x) ? x.filter((y) => Array.isArray(y.p) && y.p.length === 3) : []; } catch { return []; } };
+const MAX = 12;
 const calm = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+type Saved = MachineLook & { s: Sign };
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 const TYPES = new Set<string>(Object.values(CLOSET_TYPES).flat()), FABRICS = new Set<string>([...Object.values(FABRIC_GROUPS).flat(), "other"]);
 
@@ -72,9 +72,9 @@ export function LookMachine({ colours, signs, signsIn, shop, app }: { colours: R
   const lc = useLocale(), t = useTranslations("LookMachine"), tc = useTranslations("Closet"), { user } = useAuth(), { chart } = useMyChart();
   const [sign, setSign] = useState<Sign>("libra"), [chosen, setChosen] = useState(false), [own, setOwn] = useState(false), [items, setItems] = useState<ClosetItem[] | null>(null);
   const [to, setTo] = useState([0, 0, 0]), [ms, setMs] = useState([0, 0, 0]), [hold, setHold] = useState([false, false, false]), [run, setRun] = useState([false, false, false]), [pull, setPull] = useState(false), [spun, setSpun] = useState(false);
-  const [saved, setSaved] = useState<Saved[]>([]), [busy, setBusy] = useState(false), [canShare, setCanShare] = useState(false), head = useRef<HTMLHeadingElement>(null);
+  const kept = useKept<Saved>("look"), saved = useMemo(() => (kept.items ?? []).map((x) => x.data), [kept.items]), [busy, setBusy] = useState(false), [canShare, setCanShare] = useState(false), head = useRef<HTMLHeadingElement>(null);
 
-  useEffect(() => { setSaved(readSaved()); setCanShare(!!navigator.canShare && navigator.canShare({ files: [new File(["x"], "x.png", { type: "image/png" })] })); const q = new URLSearchParams(location.search).get("sign") as Sign | null; if (q && SIGNS.includes(q)) { setSign(q); setChosen(true); } }, []);
+  useEffect(() => { setCanShare(!!navigator.canShare && navigator.canShare({ files: [new File(["x"], "x.png", { type: "image/png" })] })); const q = new URLSearchParams(location.search).get("sign") as Sign | null; if (q && SIGNS.includes(q)) { setSign(q); setChosen(true); } }, []);
   useEffect(() => { if (!chosen && chart?.venus.sign) setSign(chart.venus.sign as Sign); }, [chart, chosen]);
   useEffect(() => { if (!user) { setItems(null); setOwn(false); return; } void supabaseBrowser().from("closet_items" as never).select("id,name,kind,type,colors,fabric,thumb").then(({ data }) => setItems((data as unknown as ClosetItem[] | null) ?? [])); }, [user]);
 
@@ -97,10 +97,16 @@ export function LookMachine({ colours, signs, signsIn, shop, app }: { colours: R
   const stop = (i: number) => { setRun((r) => { if (!r[i]) return r; const n = [...r]; n[i] = false; return n; }); if (run[i]) try { navigator.vibrate?.(10); } catch { /* not there */ } };
   const nudge = (i: number, v: number) => { setRun((r) => r.map((x, j) => (j === i ? false : x))); setMs((m) => m.map((x, j) => (j === i ? 340 : x))); setTo((a) => a.map((x, j) => (j === i ? (v === x ? v + 1e-6 : v) : x))); };
   const pick = (s: Sign) => { setChosen(true); setOwn(false); setSign(s); setHold([false, false, false]); setRun([false, false, false]); setMs([0, 0, 0]); setTo([0, 0, 0]); setSpun(false); };
-  const store = (n: Saved[]) => { setSaved(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* storage blocked */ } };
-  const keep = () => store(isSaved ? saved.filter((x) => !(x.s === sign && !!x.own === own && x.p.join() === look.map((p) => p.id).join())) : [{ s: sign, ...(own ? { own: true } : {}), p: look.map((p) => p.id) }, ...saved].slice(0, MAX));
+  const keep = () => { const x: Saved = { s: sign, ...(own ? { own: true } : {}), p: look.map((p) => p.id) }; void kept.toggle(lookRef(x), x); if (!isSaved) saved.slice(MAX - 1).forEach((y) => void kept.drop(lookRef(y))); };
   const piecesOf = (x: Saved) => { const r = x.own ? mine : capsuleReels(x.s, colours[x.s]); const p = x.p.map((id, i) => r[i]?.find((y) => y.id === id)); return p.every(Boolean) ? (p as Piece[]) : null; };
   const wear = (x: Saved) => { const r = x.own ? mine : capsuleReels(x.s, colours[x.s]); setChosen(true); setSign(x.s); setOwn(!!x.own); setHold([false, false, false]); setMs([0, 0, 0]); setSpun(true); setTo(x.p.map((id, i) => Math.max(0, r[i]!.findIndex((y) => y.id === id)))); head.current?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" }); };
+  // «My saved things» opens a look here: ?look=… puts it on the wheels.
+  const asked = useRef(false);
+  useEffect(() => {
+    const ref = asked.current ? null : new URLSearchParams(location.search).get("look"), x = ref ? kept.items?.find((y) => y.ref === ref)?.data : undefined;
+    if (!x || (x.own && !items) || !piecesOf(x)) return;
+    asked.current = true; wear(x);
+  });
   const picture = async (share: boolean) => {
     setBusy(true);
     try {
@@ -152,8 +158,8 @@ export function LookMachine({ colours, signs, signsIn, shop, app }: { colours: R
       <div className="mt-6 flex flex-wrap gap-x-9 gap-y-1">{shop && !own && <Link href={`/shop?venus=${sign}`} className={quiet}>{t("shop")}<Icon name="arrow" className="h-4 w-4 text-gold" /></Link>}<Link href={`${app ? "/hovapp" : ""}/venus/${sign}/looks#capsule`} className={quiet}>{t("capsule", { sign: signsIn[sign]! })}<Icon name="arrow" className="h-4 w-4 text-gold" /></Link></div>
 
       {saved.some(piecesOf) && <section className="mt-14 md:mt-20"><h2 className="font-display text-[clamp(2rem,5.6vw,3.2rem)] leading-[1]">{t("savedT")}</h2><p className="mt-3 text-[17px] opacity-75">{t("savedX")}</p>
-        <ul className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5">{saved.map((x, i) => { const ps = piecesOf(x); return ps ? (
-          <li key={`${x.s}-${x.p.join()}`} className="relative"><button type="button" onClick={() => wear(x)} className={cn("block w-full rounded-[22px] border p-4 pt-12 text-left transition-colors hover:border-gold", line)}><span className="grid grid-cols-2 items-center gap-x-2">{ps.map((p, j) => <Garment key={j} p={p} className={cn("aspect-square w-full", j === 2 && "col-span-2 mx-auto !w-1/2")} />)}</span><span className="mt-4 block font-display text-[20px] leading-tight">{x.own ? t("mine") : signs[x.s]}</span><span className="mt-1 block text-[14.5px] leading-snug opacity-70">{ps.map(nameOf).join(", ")}</span></button>{!x.own && <SignGlyph sign={x.s} variant="line" className="pointer-events-none absolute top-4 left-4 h-5 w-5 text-gold" />}<button type="button" aria-label={t("remove")} title={t("remove")} onClick={() => store(saved.filter((_, j) => j !== i))} className="absolute top-0.5 right-0.5 grid h-11 w-11 place-items-center opacity-65 hover:opacity-100"><Icon name="close" className="h-4 w-4" /></button></li>
+        <ul className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5">{saved.map((x) => { const ps = piecesOf(x); return ps ? (
+          <li key={`${x.s}-${x.p.join()}`} className="relative"><button type="button" onClick={() => wear(x)} className={cn("block w-full rounded-[22px] border p-4 pt-12 text-left transition-colors hover:border-gold", line)}><span className="grid grid-cols-2 items-center gap-x-2">{ps.map((p, j) => <Garment key={j} p={p} className={cn("aspect-square w-full", j === 2 && "col-span-2 mx-auto !w-1/2")} />)}</span><span className="mt-4 block font-display text-[20px] leading-tight">{x.own ? t("mine") : signs[x.s]}</span><span className="mt-1 block text-[14.5px] leading-snug opacity-70">{ps.map(nameOf).join(", ")}</span></button>{!x.own && <SignGlyph sign={x.s} variant="line" className="pointer-events-none absolute top-4 left-4 h-5 w-5 text-gold" />}<button type="button" aria-label={t("remove")} title={t("remove")} onClick={() => void kept.drop(lookRef(x))} className="absolute top-0.5 right-0.5 grid h-11 w-11 place-items-center opacity-65 hover:opacity-100"><Icon name="close" className="h-4 w-4" /></button></li>
         ) : null; })}</ul></section>}
     </div>
   );

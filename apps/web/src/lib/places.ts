@@ -77,6 +77,9 @@ export const PLACES = [
   { id: "acc-report", group: "account", name: l("Konto › otwarty raport", "Account › an open report", "Account › un report aperto"), route: "/account/reports/[id]", link: "/account/reports" },
   { id: "acc-closet", group: "account", name: l("Konto › Moja szafa", "Account › My wardrobe", "Account › Il mio armadio"), route: "/account/closet" },
   { id: "acc-sky", group: "account", name: l("Konto › Moje niebo w czasie", "Account › My sky over time", "Account › Il mio cielo nel tempo"), route: "/account/sky" },
+  { id: "acc-year", group: "account", name: l("Konto › Mój rok", "Account › My year", "Account › Il mio anno"), route: "/account/year" },
+  { id: "acc-saved", group: "account", name: l("Konto › Zapisane", "Account › Saved", "Account › Salvati"), route: "/account/saved" },
+  { id: "acc-settings", group: "account", name: l("Konto › Ustawienia", "Account › Settings", "Account › Impostazioni"), route: "/account/settings" },
   { id: "app", group: "app", name: l("HOV APP › Dziś", "HOV APP › Today", "HOV APP › Oggi"), route: "/hovapp" },
   { id: "app-venus", group: "app", name: l("HOV APP › Wenus", "HOV APP › Venus", "HOV APP › Venere"), route: "/hovapp/venus" },
   { id: "app-looks", group: "app", name: l("HOV APP › Looki Wenus", "HOV APP › Looks of Venus", "HOV APP › I look di Venere"), route: "/hovapp/venus/looks" },
@@ -115,6 +118,8 @@ export const PLACES = [
   { id: "app-suitcase", group: "app", name: l("HOV APP › Walizka", "HOV APP › Suitcase", "HOV APP › Valigia"), route: "/hovapp/suitcase" },
   { id: "app-sheet", group: "app", name: l("HOV APP › Karta stylu", "HOV APP › Style sheet", "HOV APP › Scheda di stile"), route: "/hovapp/sheet" },
   { id: "app-closet", group: "app", name: l("HOV APP › Moja szafa", "HOV APP › My wardrobe", "HOV APP › Il mio armadio"), route: "/hovapp/closet" },
+  { id: "app-year", group: "app", name: l("HOV APP › Mój rok", "HOV APP › My year", "HOV APP › Il mio anno"), route: "/hovapp/year" },
+  { id: "app-saved", group: "app", name: l("HOV APP › Zapisane", "HOV APP › Saved", "HOV APP › Salvati"), route: "/hovapp/saved" },
   { id: "app-report", group: "app", name: l("HOV APP › otwarty raport", "HOV APP › an open report", "HOV APP › un report aperto"), route: "/hovapp/reports/[id]", link: "/hovapp/reports" },
 ] as const satisfies readonly Def[];
 export type PlaceId = (typeof PLACES)[number]["id"];
@@ -139,6 +144,7 @@ export function atPlace<T extends object>(values: T, set: PlaceSet, off: PlaceOf
 const PAGE_SWITCH: Record<string, string> = {
   "/venus/style": "styleSheet", "/venus/famous": "famousVenus", "/venus/two-minutes": "twoMinutes", "/venus-quiz": "quiz", "/astrology/together": "together", "/press": "pressPage", "/care": "careGuide", "/live": "liveReading", "/auctions": "auction",
   "/account/venus": "myVenus", "/hovapp/venus/mine": "myVenus", "/portrait": "portrait", "/hovapp/portrait": "portrait", "/venus/looks": "venusLooks", "/hovapp/venus/looks": "venusLooks", "/venus/machine": "lookMachine", "/hovapp/venus/machine": "lookMachine", "/venus/lookbook": "venusLookbook", "/hovapp/venus/lookbook": "venusLookbook", "/venus/beauty": "venusBeauty", "/venus/school": "venusSchool", "/numerology/course": "numbersCourse", "/hovapp/course/numbers": "numbersCourse", "/hovapp/venus/school": "venusSchool", "/hovapp/venus/beauty": "venusBeauty", "/account/closet": "closet", "/hovapp/closet": "closet", "/hovapp/sheet": "styleSheet", "/hovapp/suitcase": "suitcase", "/hovapp/play": "playRoom", "/hovapp/sky": "appSky",
+  "/account/saved": "savedAll", "/hovapp/saved": "savedAll", "/account/year": "myYear", "/hovapp/year": "myYear",
   "/tarot/after": "cameTrue", "/hovapp/after": "cameTrue", "/tarot/season": "seasonSpread", "/hovapp/season": "seasonSpread", "/numerology/diary": "numberDiary", "/hovapp/numbers": "numberDiary", "/hovapp/months": "twelveMonths",
   "/astrology/moon": "moonSign", "/hovapp/moon": "moonSign", "/astrology/returns": "planetReturns", "/hovapp/returns": "planetReturns", "/astrology/lilith": "lilithChiron", "/hovapp/lilith": "lilithChiron", "/astrology/chinese": "chineseVenus", "/hovapp/animal": "chineseVenus",
   "/astrology/pet": "petChart", "/hovapp/pet": "petChart", "/astrology/star-map": "starMap", "/hovapp/starmap": "starMap", "/astrology/flower": "birthFlower", "/hovapp/flower": "birthFlower",

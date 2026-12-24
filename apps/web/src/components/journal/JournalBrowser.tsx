@@ -1,12 +1,12 @@
 "use client";
 import { EmptyBox } from "@/components/ui/EmptyBox";
 import Image, { type StaticImageData } from "next/image";
-import { useEffect, useMemo, useState } from "react";
-import { readSaved } from "./ArticleTools";
+import { useMemo, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { finder } from "@/lib/find";
+import { useKept } from "@/lib/my-saved";
 
 export type JournalItem = { slug: string; title: string; excerpt: string; category: string; catLabel: string; cover: StaticImageData | string | null; minutes: number; date: string };
 
@@ -14,9 +14,8 @@ export type JournalItem = { slug: string; title: string; excerpt: string; catego
 export function JournalBrowser({ items, labels }: { items: JournalItem[]; labels: { search: string; all: string; minutes: string; noResults: string; saved?: string } }) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string | null>(null);
-  // Articles kept with "Save" (this browser): a chip of their own.
-  const [saved, setSaved] = useState<string[]>([]);
-  useEffect(() => setSaved(readSaved()), []);
+  // Articles kept with "Save": a chip of their own.
+  const { items: kept } = useKept("article"), saved = useMemo(() => (kept ?? []).map((x) => x.ref).filter((r) => items.some((i) => i.slug === r)), [kept, items]);
   const cats = useMemo(() => {
     const m = new Map<string, { label: string; n: number }>();
     for (const i of items) m.set(i.category, { label: i.catLabel, n: (m.get(i.category)?.n ?? 0) + 1 });

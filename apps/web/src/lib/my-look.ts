@@ -4,7 +4,11 @@
  */
 import type { L3 } from "@/lib/app-brand";
 
-export type MyLook = { skin?: string; font?: string };
+export type MyLook = { skin?: string; font?: string; voice?: Voice };
+/** Idea 36: how the horoscope and the card of the day speak to her (texts: namespace `Voice`). Nothing chosen = the voice of the house. */
+export const VOICES = ["soft", "direct", "wry"] as const;
+export type Voice = (typeof VOICES)[number];
+export const isVoice = (v: unknown): v is Voice => VOICES.includes(v as Voice);
 export type MemberLook = { /** null = all of them */ skins: string[] | null; fonts: string[] | null };
 export const MEMBER_LOOK: MemberLook = { skins: null, fonts: null };
 
@@ -26,12 +30,13 @@ export const normalizeMemberLook = (v: unknown): MemberLook => {
 };
 export const normalizeMyLook = (v: unknown): MyLook => {
   const o = (v && typeof v === "object" ? v : {}) as Record<string, unknown>, id = (x: unknown) => (typeof x === "string" && /^[a-z0-9-]{1,24}$/.test(x) ? x : undefined);
-  return { ...(id(o.skin) ? { skin: id(o.skin) } : {}), ...(id(o.font) ? { font: id(o.font) } : {}) };
+  return { ...(id(o.skin) ? { skin: id(o.skin) } : {}), ...(id(o.font) ? { font: id(o.font) } : {}), ...(isVoice(o.voice) ? { voice: o.voice } : {}) };
 };
 /** Only what the house still offers. */
 export const allowedLook = (m: MyLook, a: MemberLook): MyLook => ({
   ...(m.skin && (!a.skins || a.skins.includes(m.skin)) ? { skin: m.skin } : {}),
   ...(m.font && MY_FONTS.some((f) => f.id === m.font) && (!a.fonts || a.fonts.includes(m.font)) ? { font: m.font } : {}),
+  ...(m.voice ? { voice: m.voice } : {}),
 });
 export const myFontVars = (id?: string): Record<string, string> | null => {
   const f = MY_FONTS.find((x) => x.id === id);

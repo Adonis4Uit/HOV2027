@@ -115,15 +115,15 @@ Numeri di QUESTA lista. 🟢 = sì di Adonis il 24/12 alle 20:32 (lavori N48 in 
 32. ✅ **Il tema del tuo animale**: segno, Venere e numero del tuo gatto o cane.
 
 **Account e HOV APP**
-33. 🟢 ⭐ **Il tuo anno con Venere**: carte, letture, colori e capi dell'anno in immagini per le Storie.
+33. ✅ ⭐ **Il tuo anno con Venere**: carte, letture, colori e capi dell'anno in immagini per le Storie.
 34. ❔ ⭐ **Lettera a te stessa**: la scrivi oggi e arriva al compleanno o alla luna nuova che scegli.
-35. 🟢 **Il libro del mio anno**: diario, carte e letture in un PDF impaginato.
-36. 🟢 **Con che voce ti parliamo**: dolce, diretta o ironica, negli oroscopi e nella lettura del giorno.
+35. ✅ **Il libro del mio anno**: diario, carte e letture in un PDF impaginato.
+36. ✅ **Con che voce ti parliamo**: dolce, diretta o ironica, negli oroscopi e nella lettura del giorno.
 37. ❔ ⭐ **Quale metto?** Carichi due look, mandi il link alle amiche e loro votano.
 38. ❔ **Codice di blocco**: un PIN prima di diario e letture.
 39. ❔ ⭐ **Che cosa manca nel tuo armadio**: i buchi veri e i capi del negozio che li riempiono.
 40. ❔ **Un anno senza metterlo**: i capi mai indossati, con un'idea per usarli o rivenderli alla casa.
-41. 🟢 **Tutti i miei salvati**: capi, articoli, carte e look in un posto solo, a cartelle.
+41. ✅ **Tutti i miei salvati**: capi, articoli, carte e look in un posto solo, a cartelle.
 
 **Salotto e Journal**
 42. 🟢 **La domanda della settimana** nel Salotto.

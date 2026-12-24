@@ -112,7 +112,7 @@ export async function setMyLook(look: unknown): Promise<Result> {
   const { supabase, user } = await me();
   if (!user) return { ok: false, error: "auth" };
   const n = normalizeMyLook(look);
-  const { error } = await supabase.from("profiles").update({ look: n.skin || n.font ? n : null } as never).eq("id", user.id);
+  const { error } = await supabase.from("profiles").update({ look: n.skin || n.font || n.voice ? n : null } as never).eq("id", user.id);
   return error ? { ok: false, error: "save" } : { ok: true };
 }
 

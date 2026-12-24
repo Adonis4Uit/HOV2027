@@ -953,7 +953,8 @@
       "sky": "My sky over time",
       "closet": "My wardrobe",
       "reminders": "Reminders",
-      "venus": "My Venus"
+      "venus": "My Venus",
+      "saved": "Saved"
     },
     "planets": {
       "sun": "Sun",
@@ -6745,7 +6746,9 @@
         "months": {
           "t": "Twelve months",
           "s": "One energy and one advice a month"
-        }
+        },
+        "year": "My year",
+        "saved": "Saved"
       }
     },
     "rituals": {
@@ -16819,5 +16822,388 @@
     "pdf": "PDF",
     "icsTitle": "{card}: the energy of the month",
     "next": "The months after"
+  },
+  "Voice": {
+    "horo": {
+      "newTxt": {
+        "soft": "Sow something small here. It does not have to show yet: it is enough that you know.",
+        "direct": "Start. One thing, this week, in this area.",
+        "wry": "The universe has turned the light green. Yes, it means you. You may go."
+      },
+      "fullTxt": {
+        "soft": "Something you have looked after for a long time comes to light. Let yourself notice.",
+        "direct": "Something here ends or comes out. Take it, then decide what is next.",
+        "wry": "The full Moon turns the light on. You can see the dust too, but mostly the results."
+      },
+      "backTxt": {
+        "soft": "The planet goes back a step and so may you. Mending is also a way forward.",
+        "direct": "Go back to what you left half done. New things can wait.",
+        "wry": "The planet forgot something and is going back. While it is there, check what you forgot."
+      },
+      "retroTxt": {
+        "soft": "You may slow down without feeling guilty. Read again, rest, mend one thing.",
+        "direct": "Do not sign in a hurry. Read twice, confirm the dates.",
+        "wry": "Not everything is the fault of the retrograde. Still, read the message before you send it."
+      },
+      "eclSTxt": {
+        "soft": "A new door opens. You may stand on the threshold for a while.",
+        "direct": "A new chapter. Decide what you are not taking with you.",
+        "wry": "The Sun goes out for a moment so that you stop looking at the same spot."
+      },
+      "eclLTxt": {
+        "soft": "Something says goodbye to you gently. Thank it and let it go.",
+        "direct": "This is closing. Do not force it open.",
+        "wry": "End of the episode. The credits are rolling, you can put the remote down."
+      },
+      "marsTxt": {
+        "soft": "Here you have more strength than you think. Use it a little at a time.",
+        "direct": "Act right here. The rest can wait until the end of the month.",
+        "wry": "Here you have fuel for the whole month. Brakes are included too."
+      },
+      "daysLead": {
+        "soft": "Days when the Moon is on your side. Leave some room for pleasure in them.",
+        "direct": "On these days make dates, choose and buy. On the others gather information.",
+        "wry": "Days when even the mirror cooperates. Worth using."
+      },
+      "noRetro": {
+        "soft": "The sky walks straight ahead. You can walk calmly with it.",
+        "direct": "Nothing goes back. Get on with it.",
+        "wry": "No planet is going back. You will need another excuse."
+      },
+      "noIngress": {
+        "soft": "The planets stay at home. A good month to be at home a little too.",
+        "direct": "No changes. Finish what is begun.",
+        "wry": "The planets are not going anywhere. Slippers are allowed."
+      },
+      "gift": {
+        "Sun": {
+          "soft": "For a month this place is warmer. Sit in it for a while.",
+          "direct": "Your energy goes here for a month. Write down one goal.",
+          "wry": "The spotlight is here. You may wave."
+        },
+        "Mercury": {
+          "soft": "Kind words come more easily here. Write to somebody you think of.",
+          "direct": "Get the talks, mails and dates of this area done.",
+          "wry": "Many messages. Not all of them need an answer at midnight."
+        },
+        "Venus": {
+          "soft": "Here it becomes prettier and calmer. Take a compliment without explaining yourself.",
+          "direct": "Choose what you like, not what is expected.",
+          "wry": "Venus has moved in here and is already shifting the furniture. She is right."
+        },
+        "Mars": {
+          "soft": "Courage can be quiet. One step a day is enough.",
+          "direct": "Be the first to move. Just not in anger.",
+          "wry": "Energy for a marathon, patience for a lift. Take the stairs."
+        },
+        "Jupiter": {
+          "soft": "Here you grow all year. Nobody needs to hurry to grow.",
+          "direct": "Ask for more. This is the year to ask.",
+          "wry": "Luck is registered at this address for a year. Let it in before you check the bills."
+        },
+        "Saturn": {
+          "soft": "Slowly and well. What you build here will stay with you.",
+          "direct": "Set a rule and keep it. The result will come.",
+          "wry": "Saturn is checking the homework. Luckily you may correct it."
+        }
+      }
+    },
+    "day": {
+      "same": {
+        "soft": "Today your taste is like an old friend. Listen to her.",
+        "direct": "Take the first piece you reach for. Choosing is over.",
+        "wry": "The first idea in front of the wardrobe is the best one today. The second only makes a mess."
+      },
+      "sextile": {
+        "soft": "A small change is enough to feel lighter: a scarf, earrings, a colour.",
+        "direct": "Change one thing in what you always wear. One.",
+        "wry": "A new scarf and you already look as if you had a plan."
+      },
+      "square": {
+        "soft": "If something pinches today, it is not your fault. Take it off and put on a favourite.",
+        "direct": "It does not work? Change the shoes or the belt and go out.",
+        "wry": "The mirror has opinions today. You may have yours."
+      },
+      "trine": {
+        "soft": "Everything falls into place. You may play a little today.",
+        "direct": "A good day for the bold outfit. Wear it today, not on Saturday.",
+        "wry": "Today even what does not match matches. Use it, it is rare."
+      },
+      "opposition": {
+        "soft": "Other people's eyes may weigh more today. Dress as if nobody were looking.",
+        "direct": "Do not ask anybody. Dress for yourself.",
+        "wry": "Everybody has an opinion on your coat today. The coat keeps them all in its pocket."
+      },
+      "quiet": {
+        "soft": "A day as calm as your favourite jumper. Put it on.",
+        "direct": "No experiments. A tried outfit and off you go.",
+        "wry": "The sky has nothing to say today. The jumper asks no questions either."
+      }
+    },
+    "card": {
+      "1": {
+        "soft": "Your hands can do more than you remember. Make one thing your way today.",
+        "direct": "Stop preparing. Make the first version today.",
+        "wry": "You already have all the tools. A new notebook is not necessary."
+      },
+      "2": {
+        "soft": "What you feel is enough. You do not have to explain everything at once.",
+        "direct": "Keep quiet for a day before you answer.",
+        "wry": "You know that you know. Asking five more people will not change it."
+      },
+      "3": {
+        "soft": "Give yourself something soft today: a cloth, a tea, a free afternoon.",
+        "direct": "Look after yourself before the others. In this order, today.",
+        "wry": "You can buy flowers for yourself. Nobody checks the receipt."
+      },
+      "4": {
+        "soft": "You can be strong and still ask for help. One does not rule out the other.",
+        "direct": "Set a limit. In one sentence, without an introduction.",
+        "wry": "A jacket with shoulders does half of the talking today."
+      },
+      "5": {
+        "soft": "In you there is the wisdom of the women before you. Ask one of them.",
+        "direct": "Ask somebody who has done it already. Then do the same.",
+        "wry": "Classics exist so that nobody has to think in the morning. Use them."
+      },
+      "6": {
+        "soft": "Choose the one that lets you breathe more calmly.",
+        "direct": "Choose one. Today, not after the weekend.",
+        "wry": "The heart says yes, the head says yes, only the calendar hesitates."
+      },
+      "7": {
+        "soft": "You do not have to run. It is enough to walk your own way.",
+        "direct": "Go. You can correct the direction on the way.",
+        "wry": "Shoes for the distance, not for the photo. All right, for the photo too."
+      },
+      "8": {
+        "soft": "Fairness begins with how you talk to yourself.",
+        "direct": "Tell the truth and check the numbers. In this order.",
+        "wry": "If it pinches, it is not your size. It works for people too."
+      },
+      "9": {
+        "soft": "A moment alone is a present today, not a punishment.",
+        "direct": "Turn the phone off for an hour. The answer will come.",
+        "wry": "You are not difficult, you are selective. It is a difference and a virtue."
+      },
+      "10": {
+        "soft": "The wheel turns. If it is low today, tomorrow it goes up.",
+        "direct": "Something is changing. Adapt the plan, do not fight it.",
+        "wry": "Everything comes back. Wide trousers too, so do not throw them away."
+      },
+      "11": {
+        "soft": "Gentleness is a strength. Today it works better than loud words.",
+        "direct": "Do not raise your voice. Say the same thing again, calmly.",
+        "wry": "You stroke a lion, you do not read it the rules."
+      },
+      "12": {
+        "soft": "You do not have to hurry anything today. Rest works too.",
+        "direct": "Do not decide today. Look at it from the other side.",
+        "wry": "The upside-down view is sometimes better. The wardrobe agrees."
+      },
+      "13": {
+        "soft": "You can say goodbye to who you were with tenderness. She did what she could.",
+        "direct": "Give away what you do not wear. Today, in a bag, by the door.",
+        "wry": "The jeans from school are not coming back. Good: neither is school."
+      },
+      "14": {
+        "soft": "You do not have to choose between the two. Pour slowly and see.",
+        "direct": "Half of this, half of that. No extremes.",
+        "wry": "A little coffee, a little patience. The proportions are up to you."
+      },
+      "15": {
+        "soft": "Wanting is not a sin. Only ask what you are really missing.",
+        "direct": "Do you want it, or do you just not have it? Check before you pay.",
+        "wry": "The devil dresses well and knows your size. Hold on to your purse."
+      },
+      "16": {
+        "soft": "If something falls apart, you are still here. Begin with one calm breath.",
+        "direct": "Let what was shaking fall. Then clean up.",
+        "wry": "Raw edges are in fashion. Mondays included."
+      },
+      "17": {
+        "soft": "There is a small light for you today. Look at it a little longer.",
+        "direct": "Write down one wish and the first step towards it.",
+        "wry": "Sequins before noon? Today, yes. Signed: the sky."
+      },
+      "18": {
+        "soft": "Not everything has to be clear today. The night guides too.",
+        "direct": "Do not guess. Ask straight out, or wait until tomorrow.",
+        "wry": "The Moon adds drama. You can take half of it away."
+      },
+      "19": {
+        "soft": "Let yourself be warmed today. Joy needs no reason.",
+        "direct": "Show yourself. Go out, call, wear a colour.",
+        "wry": "Yellow does not bite. At worst somebody will smile."
+      },
+      "20": {
+        "soft": "Something in you is waking up again. Welcome it calmly.",
+        "direct": "Go back to the matter you put aside. It is ready now.",
+        "wry": "Grandmother's coat has more style than the whole mall. And pockets."
+      },
+      "21": {
+        "soft": "Look how much you have already done. Today you may be proud of it.",
+        "direct": "Close one matter for good. Then celebrate.",
+        "wry": "A full wardrobe and at last something to wear. Note the date."
+      },
+      "22": {
+        "soft": "A road does not have to be known to be yours.",
+        "direct": "Jump. A small step counts as a jump too.",
+        "wry": "Suitcase packed, no plan at all. The best trips look like this."
+      }
+    },
+    "title": "The voice we speak to you with",
+    "lead": "The horoscope and the card of the day can sound the way you like. The change works at once.",
+    "name": {
+      "house": "Voice of the house",
+      "soft": "Gentle",
+      "direct": "Direct",
+      "wry": "Ironic"
+    },
+    "sample": {
+      "house": "Calm and to the point, as until now.",
+      "soft": "You may slow down without feeling guilty.",
+      "direct": "Start. One thing, this week.",
+      "wry": "No planet is going back. You will need another excuse."
+    },
+    "saved": "Saved in your account.",
+    "error": "Not saved. Try again.",
+    "device": "It stays in this browser. With an account you have this voice everywhere.",
+    "ask": "How shall we say it?",
+    "today": "For today"
+  },
+  "YearStories": {
+    "pageTitle": "My year",
+    "pageLead": "Your year with House of Venus: pictures for your stories and a book to keep.",
+    "which": "Choose the year",
+    "title": "The year in pictures",
+    "lead": "The cards that kept coming back, your colours, the pieces you loved. Tall pictures, ready for your stories.",
+    "wait": "Gathering your year…",
+    "empty": "This year is still being written. Lay the cards or keep something you like, and there will be more pictures.",
+    "guest": "Your year goes here: the cards, the readings and the things you keep. Start with the cards.",
+    "begin": "Lay the cards",
+    "of": "{name}: my year",
+    "mine": "My year",
+    "venusIn": "Venus in {sign}",
+    "card": "The card that came back most",
+    "cardYear": "My card for {year}",
+    "times": "{n, plural, one {once} other {# times}}",
+    "readings": "{n, plural, one {reading of the cards} other {readings of the cards}}",
+    "days": "{n, plural, one {card of the day} other {cards of the day}}",
+    "true": "Came true: {yes} of {all}",
+    "with": "The ones that came back",
+    "colours": "My colours",
+    "pieces": "The pieces that stopped me",
+    "more": "{n, plural, one {and one more} other {and # more}}",
+    "number": "The number that followed me",
+    "next": "And {year}?",
+    "personal": "Personal year {n}",
+    "one": "Download",
+    "all": "{n, plural, one {Download the picture} other {Download all # pictures}}",
+    "busy": "Getting them ready…",
+    "private": "The pictures are made on your device. Your questions and notes are never on them.",
+    "alt": {
+      "cover": "The cover of the year",
+      "card": "The card that came back most",
+      "readings": "The readings of the year",
+      "colours": "The colours of the year",
+      "pieces": "The pieces of the year",
+      "number": "The number that came back",
+      "next": "The card of next year"
+    }
+  },
+  "YearBook": {
+    "title": "The book of my year",
+    "lead": "The diary, the cards, the readings and the pieces of this year, month by month. One PDF to read, print or put away.",
+    "wait": "Gathering your year…",
+    "empty": "The book needs a first page: a card of the day, a reading or something you kept.",
+    "inside": "What goes in",
+    "part": {
+      "cards": "Cards of the day and diary",
+      "readings": "Readings of the cards",
+      "texts": "Reports and readings you ordered",
+      "numbers": "Numbers",
+      "pieces": "Pieces"
+    },
+    "words": "A dedication on the first page (if you like)",
+    "wordsPh": "For example: to me, a year from now",
+    "make": "Download the book as a PDF",
+    "busy": "Binding the book…",
+    "bad": "The book was not made. Please try again.",
+    "private": "Your questions and notes are in it. It is made on your device and we never send it anywhere.",
+    "bookTitle": "My {year}",
+    "toc": "Contents",
+    "days": "Cards of the day:",
+    "daysMore": "The other days:",
+    "reading": "A reading of the cards",
+    "paid": "a reading you ordered",
+    "texts": "Texts:",
+    "seasons": "The four seasons",
+    "times": "{n, plural, one {once} other {# times}}",
+    "bought": "Bought",
+    "loved": "On the wishlist",
+    "next": "And {year}?",
+    "mood": {
+      "1": "A hard day",
+      "2": "A grey day",
+      "3": "An ordinary day",
+      "4": "A good day",
+      "5": "A beautiful day"
+    }
+  },
+  "Saved": {
+    "title": "Saved",
+    "lead": "The pieces, articles, cards and looks you want close at hand. Put them in folders, your way.",
+    "cardOff": "Keep this card",
+    "cardOn": "Card kept",
+    "see": "See what you saved",
+    "wait": "Looking for what you saved…",
+    "sold": "Already sold",
+    "reading": "A reading of the cards",
+    "lookMine": "A look from my wardrobe",
+    "lookOf": "A look for Venus in {sign}",
+    "board": "Board",
+    "tryon": "From the fitting room",
+    "scan": "Colour scan",
+    "empty": "Nothing here yet",
+    "emptyText": "The heart on a piece, «Save» on an article, «Keep this card» in the tarot: it all comes here.",
+    "toShop": "The shop",
+    "toJournal": "The journal",
+    "toCards": "The tarot cards",
+    "toLooks": "The look machine",
+    "type": {
+      "piece": "Pieces",
+      "article": "Articles",
+      "card": "Cards and readings",
+      "look": "Looks"
+    },
+    "one": {
+      "piece": "Piece",
+      "article": "Article",
+      "card": "Card",
+      "reading": "Reading",
+      "look": "Look"
+    },
+    "all": "Everything",
+    "search": "Search what you saved",
+    "none": "Nothing matches.",
+    "folderEmpty": "This folder is empty. Tap the bookmark on a picture and put the first thing in.",
+    "manage": "Folders and removal: {x}",
+    "folders": "Folders",
+    "n": "{n, plural, one {# thing} other {# things}}",
+    "newFolder": "New folder",
+    "folderName": "Name of the folder",
+    "folderPh": "For example: for Ola's wedding",
+    "save": "Save",
+    "cancel": "Cancel",
+    "rename": "Rename",
+    "removeFolder": "Delete the folder",
+    "removeSure": "Really delete it?",
+    "removeNote": "Only the folder goes. What is in it stays among your saved things.",
+    "backAll": "Back to everything",
+    "putIn": "In which folders?",
+    "noFolders": "You have no folders yet.",
+    "drop": "Remove from saved",
+    "close": "Close"
   }
 }

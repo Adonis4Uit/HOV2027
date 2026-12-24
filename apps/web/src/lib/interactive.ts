@@ -181,6 +181,10 @@ petChart|tool|type choose save|sky|pet app-pet
 starMap|tool|choose type save|sky|star-map app-starmap
 birthFlower|tool|birth tap save|sky|flower birthday app-flower
 voidMoon|tool|live|sky|astrology calendar app-sky
+myVoice|tool|choose save|sky|horoscope-sign acc-settings#voice app-me#voice app account
+yearStories|tool|auto save|account|acc-year#stories app-year#stories
+yearBook|tool|choose save|account|acc-year#book app-year#book
+savedAll|tool|choose save|account|acc-saved app-saved app
 horoscopeThree|tool|birth choose|sky|horoscope horoscope-sign app-horoscope
 coupleWeek|tool|birth live|sky|together
 tiltCards|3d|tilt|look|venus-sign#icons icons acc-passports birthday gift journal

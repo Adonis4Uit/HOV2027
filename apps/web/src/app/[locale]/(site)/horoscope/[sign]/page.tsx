@@ -7,6 +7,7 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { eclipticLongitude, toZodiac } from "@hov/astro";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { HoroThree } from "@/components/cycles/HoroThree";
+import { Say, VoiceSwitch } from "@/components/mine/Voice";
 import { PiecesRail } from "@/components/guide/PiecesRail";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: `${t("forSign", { sign: s(sign) })} · House of Venus`, description: t("lead") };
 }
 
-type Ev = { at: string; key: string; icon: "moon" | "star" | "sun" | "planet"; title: string; text: string; sign: Sign };
+type Ev = { at: string; key: string; icon: "moon" | "star" | "sun" | "planet"; title: string; text: string; /** The same sentence in the voice she chose (namespace Voice). */ say: string; sign: Sign };
 
 /** The horoscope of one sign for one month: moons, planets changing sign, retrogrades, eclipses, style and bright days. */
 export default async function HoroscopeSign({ params, searchParams }: { params: Promise<{ locale: string; sign: string }>; searchParams: Promise<{ m?: string }> }) {
@@ -54,9 +55,9 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
   const houseChip = (s: Sign) => t("house", { n: houseOf(sign, s), theme: theme(s) });
 
   const events: Ev[] = [
-    ...sky.lunations.map((l) => ({ at: l.date, key: `${l.kind}${l.date}`, icon: "moon" as const, title: t(l.kind === "new" ? "newT" : "fullT", { sign: signsIn[l.sign] }), text: t(l.kind === "new" ? "newTxt" : "fullTxt"), sign: l.sign })),
-    ...sky.eclipses.map((e) => ({ at: e.at, key: `ecl${e.at}`, icon: "sun" as const, title: t(e.solar ? "eclS" : "eclL", { sign: signsIn[e.sign] }), text: t(e.solar ? "eclSTxt" : "eclLTxt"), sign: e.sign })),
-    ...sky.ingresses.map((i) => ({ at: i.date, key: `${i.body}${i.date}`, icon: (i.body === "Sun" ? "sun" : "planet") as Ev["icon"], title: t(i.back ? "backT" : "ingT", { planet: planet(i.body), sign: signsIn[i.sign] }), text: i.back ? t("backTxt") : t(`gift.${i.body}` as "gift.Sun"), sign: i.sign })),
+    ...sky.lunations.map((l) => ({ at: l.date, key: `${l.kind}${l.date}`, icon: "moon" as const, title: t(l.kind === "new" ? "newT" : "fullT", { sign: signsIn[l.sign] }), text: t(l.kind === "new" ? "newTxt" : "fullTxt"), say: `horo.${l.kind === "new" ? "newTxt" : "fullTxt"}`, sign: l.sign })),
+    ...sky.eclipses.map((e) => ({ at: e.at, key: `ecl${e.at}`, icon: "sun" as const, title: t(e.solar ? "eclS" : "eclL", { sign: signsIn[e.sign] }), text: t(e.solar ? "eclSTxt" : "eclLTxt"), say: `horo.${e.solar ? "eclSTxt" : "eclLTxt"}`, sign: e.sign })),
+    ...sky.ingresses.map((i) => ({ at: i.date, key: `${i.body}${i.date}`, icon: (i.body === "Sun" ? "sun" : "planet") as Ev["icon"], title: t(i.back ? "backT" : "ingT", { planet: planet(i.body), sign: signsIn[i.sign] }), text: i.back ? t("backTxt") : t(`gift.${i.body}` as "gift.Sun"), say: i.back ? "horo.backTxt" : `horo.gift.${i.body}`, sign: i.sign })),
   ].sort((a, b) => a.at.localeCompare(b.at));
 
   const sunSign = toZodiac(eclipticLongitude("Sun", new Date(Date.UTC(year, month, 15)))).sign;
@@ -105,12 +106,13 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
         <HoroThree signs={signs} here={sign} />
         <section>
           <h2 className="font-display text-[clamp(1.8rem,4vw,2.8rem)] leading-none">{t("secMonth")}</h2>
+          <VoiceSwitch className="mt-6" />
           <ul className="mt-6 grid gap-3 md:grid-cols-3">
-            {([["Sun", sunSign, t("gift.Sun")], ["Venus", sky.venus, t("gift.Venus")], ["Mars", sky.mars, t("marsTxt")]] as const).map(([b, s, txt]) => (
+            {([["Sun", sunSign, t("gift.Sun"), "horo.gift.Sun"], ["Venus", sky.venus, t("gift.Venus"), "horo.gift.Venus"], ["Mars", sky.mars, t("marsTxt"), "horo.marsTxt"]] as const).map(([b, s, txt, say]) => (
               <li key={b} className="rounded-2xl border border-hairline p-5">
                 <p className="text-[10px] tracking-[0.26em] text-gold uppercase">{planet(b)} · {signs[s]}</p>
                 <p className="mt-2 font-display text-xl leading-tight">{houseChip(s)}</p>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{txt}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted"><Say k={say}>{txt}</Say></p>
               </li>
             ))}
           </ul>
@@ -119,7 +121,7 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
         <section>
           <h2 className="font-display text-[clamp(1.8rem,4vw,2.8rem)] leading-none">{t("secPlanets")}</h2>
           {events.length === 0 ? (
-            <p className="mt-5 text-sm text-muted">{t("noIngress")}</p>
+            <p className="mt-5 text-sm text-muted"><Say k="horo.noIngress">{t("noIngress")}</Say></p>
           ) : (
             <ol className="mt-6 space-y-3 border-l border-hairline pl-5">
               {events.map((e) => (
@@ -128,7 +130,7 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
                   <p className="font-mono text-[10px] tracking-[0.16em] text-muted uppercase">{day(e.at)}</p>
                   <p className="mt-1 flex items-start gap-2 font-display text-[1.35rem] leading-tight"><Icon name={e.icon === "planet" ? "star" : e.icon} className="mt-1 h-4 w-4 shrink-0 text-gold" /> <span className="min-w-0">{e.title}</span></p>
                   <p className="mt-2 inline-flex max-w-full rounded-full bg-gold/10 px-3 py-1 text-[11px] leading-snug text-[#6E5420] dark:text-[#E3C98F]">{houseChip(e.sign)}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{e.text}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted"><Say k={e.say}>{e.text}</Say></p>
                 </li>
               ))}
             </ol>
@@ -138,7 +140,7 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
         <section>
           <h2 className="font-display text-[clamp(1.8rem,4vw,2.8rem)] leading-none">{t("secRetro")}</h2>
           {sky.retro.length === 0 ? (
-            <p className="mt-5 text-sm text-muted">{t("noRetro")}</p>
+            <p className="mt-5 text-sm text-muted"><Say k="horo.noRetro">{t("noRetro")}</Say></p>
           ) : (
             <ul className="mt-6 grid gap-3 md:grid-cols-2">
               {sky.retro.map((r) => (
@@ -146,7 +148,7 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
                   <p className="font-mono text-[10px] tracking-[0.16em] text-muted uppercase">{day(r.start)} – {day(r.end)}</p>
                   <p className="mt-1 font-display text-[1.35rem] leading-tight">{t("retroT", { planet: planet(r.body), sign: signsIn[r.sign] })}</p>
                   <p className="mt-2 inline-flex max-w-full rounded-full bg-gold/10 px-3 py-1 text-[11px] leading-snug text-[#6E5420] dark:text-[#E3C98F]">{houseChip(r.sign)}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{t("retroTxt")}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted"><Say k="horo.retroTxt">{t("retroTxt")}</Say></p>
                 </li>
               ))}
             </ul>
@@ -164,7 +166,7 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
           </div>
           <div className="rounded-[28px] border border-hairline p-6 md:p-10">
             <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("secDays")}</p>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{t("daysLead")}</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted"><Say k="horo.daysLead">{t("daysLead")}</Say></p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {bright.map((b) => (
                 <li key={b.day} className={`flex min-w-16 flex-col items-center rounded-2xl border px-3 py-2 ${b.own ? "border-gold bg-gold/10" : "border-hairline"}`}>

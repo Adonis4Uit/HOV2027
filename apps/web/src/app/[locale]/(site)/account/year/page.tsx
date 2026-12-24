@@ -2,6 +2,8 @@ import type { Sign } from "@hov/astro/zodiac";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { YearRecap, type YearFigure } from "@/components/account/YearRecap";
+import { SiteDeck } from "@/components/matrix/OracleProvider";
+import { YearRoom } from "@/components/mine/YearRoom";
 import { Link } from "@/i18n/navigation";
 import { numerology, personalCycles, yearArcanum } from "@/lib/numerology";
 import { getOracleHelpers } from "@/lib/oracle";
@@ -14,7 +16,7 @@ import { pickLang } from "@/lib/tarot";
 export default async function YearPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ y?: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  if ((await getSettings()).features.myYear === false) notFound();
+  if ((await getSettings("acc-year")).features.myYear === false) notFound();
   const { supabase, user, profile } = await getSession();
   if (!user) return null;
   const t = await getTranslations("MyYear");
@@ -52,6 +54,7 @@ export default async function YearPage({ params, searchParams }: { params: Promi
       {now > joined && <div className="flex flex-wrap gap-2">{Array.from({ length: now - joined + 1 }, (_, i) => now - i).map((yy) => <Link key={yy} href={`/account/year?y=${yy}`} aria-current={yy === y ? "page" : undefined} className={`rounded-full border px-5 py-2 text-sm ${yy === y ? "border-gold bg-gold/15" : "border-hairline"}`}>{yy}</Link>)}</div>}
       <YearRecap year={y} name={((profile?.full_name as string | null) ?? "").split(" ")[0] ?? ""} figures={figures} now={look(y)} next={look(y + 1)} venus={venus} colours={venus ? [...PALETTES[venus]] : ["#0C0B0D", "#6E2340", "#C9A46A"]} path={birth ? numerology(birth).lifePath : null} />
       {!birth && <p className="rounded-[14px] border border-gold/50 bg-gold/5 p-4 text-sm">{t("needBirth")} <Link href="/account/profile" className="underline underline-offset-4">{t("addBirth")}</Link></p>}
+      <div className="pt-12 md:pt-16"><SiteDeck><YearRoom year={y} /></SiteDeck></div>
     </div>
   );
 }

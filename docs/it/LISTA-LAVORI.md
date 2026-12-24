@@ -47,10 +47,10 @@
   - [x] 28. I numeri che ti seguono
   - [x] 30. La matrice dei prossimi dodici mesi
   - [x] 32. Il tema del tuo animale
-  - [ ] 33. Il tuo anno con Venere, immagini per le Storie
-  - [ ] 35. Il libro del mio anno in PDF
-  - [ ] 36. Con che voce ti parliamo
-  - [ ] 41. Tutti i miei salvati, a cartelle
+  - [x] 33. Il tuo anno con Venere, immagini per le Storie
+  - [x] 35. Il libro del mio anno in PDF
+  - [x] 36. Con che voce ti parliamo
+  - [x] 41. Tutti i miei salvati, a cartelle
   - [ ] 42. La domanda della settimana nel Salotto
   - [ ] 44. Vintage vicino a te, guida per la Polonia
   - [ ] 45. Percorsi di lettura nel Journal

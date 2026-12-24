@@ -8,6 +8,8 @@ import { useOracle } from "@/components/matrix/OracleProvider";
 import { dayCard, dayKey } from "@/lib/day-card";
 import { pickLang } from "@/lib/tarot";
 import { useFeature } from "@/components/ui/SiteUi";
+import { SaveCard } from "@/components/mine/SaveCard";
+import { CardVoice } from "@/components/mine/Voice";
 import { Flip3D } from "./extras/Flip3D";
 import { MorningCard } from "./MorningCard";
 
@@ -77,6 +79,7 @@ export function DailyCard({ seed }: { seed: string }) {
               <p className="font-mono text-[11px] text-[color:var(--app-gold)]">{a.numeral}</p>
               <p className="mt-1 font-display text-2xl leading-tight">{a.title[lang]}</p>
               <p className="mt-3 text-sm leading-relaxed text-[color:var(--app-ink)]/75">{a.style[lang]}</p>
+              <CardVoice n={n} className="mt-3 border-t border-white/15 pt-3 font-display text-[1.15rem] leading-snug text-[color:var(--app-glow)]" />
               <p className="mt-3 flex flex-wrap gap-1.5">{a.keywords[lang].slice(0, 3).map((k) => <span key={k} className="rounded-full border border-white/15 px-2.5 py-1 text-[9px] tracking-[0.16em] uppercase">{k}</span>)}</p>
             </div>
           ) : (
@@ -87,6 +90,7 @@ export function DailyCard({ seed }: { seed: string }) {
           )}
         </div>
       </div>
+      {open && <SaveCard n={n} app className="mt-5" />}
       {morning && phone && bells && <div className="mt-5 border-t border-white/10 pt-2"><MorningCard born={!profile?.birth_date && seed !== "guest" ? seed : undefined} /></div>}
     </section>
   );

@@ -2,28 +2,20 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
+import { useKept } from "@/lib/my-saved";
 
-export const SAVED = "hov.journal.saved";
-export const readSaved = (): string[] => {
-  try {
-    return JSON.parse(localStorage.getItem(SAVED) ?? "[]");
-  } catch {
-    return [];
-  }
-};
 const LANG: Record<string, string> = { pl: "pl-PL", en: "en-GB", it: "it-IT" };
 
 /** Keep the article for later, have it read aloud, and choose the text size. */
 export function ArticleTools({ slug }: { slug: string }) {
   const t = useTranslations("ArticleTools");
   const locale = useLocale();
-  const [saved, setSaved] = useState(false);
+  const kept = useKept("article"), saved = kept.has(slug);
   const [speaking, setSpeaking] = useState<"off" | "on" | "paused">("off");
   const [canSpeak, setCanSpeak] = useState(false);
   const [size, setSize] = useState(17);
   const utter = useRef<SpeechSynthesisUtterance | null>(null);
   useEffect(() => {
-    setSaved(readSaved().includes(slug));
     setCanSpeak("speechSynthesis" in window);
     const s = Number(localStorage.getItem("hov.journal.size"));
     if (s >= 15 && s <= 23) setSize(s);
@@ -36,14 +28,6 @@ export function ArticleTools({ slug }: { slug: string }) {
       localStorage.setItem("hov.journal.size", String(size));
     } catch { /* storage blocked */ }
   }, [size]);
-  const toggleSave = () => {
-    const list = readSaved();
-    const next = list.includes(slug) ? list.filter((x) => x !== slug) : [slug, ...list];
-    try {
-      localStorage.setItem(SAVED, JSON.stringify(next));
-    } catch { /* storage blocked */ }
-    setSaved(next.includes(slug));
-  };
   const listen = () => {
     const sy = window.speechSynthesis;
     if (speaking === "on") return (sy.pause(), setSpeaking("paused"));
@@ -63,7 +47,7 @@ export function ArticleTools({ slug }: { slug: string }) {
   const btn = "inline-flex h-10 items-center gap-2 border px-4 text-[10px] tracking-[0.2em] uppercase transition-colors";
   return (
     <div className="flex flex-wrap items-center justify-start gap-2 md:justify-center">
-      <button type="button" onClick={toggleSave} aria-pressed={saved} className={cn(btn, saved ? "border-gold bg-gold/15" : "border-hairline hover:border-gold")}>
+      <button type="button" onClick={() => void kept.toggle(slug, {})} aria-pressed={saved} className={cn(btn, saved ? "border-gold bg-gold/15" : "border-hairline hover:border-gold")}>
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.4" aria-hidden><path d="M6 3h12v18l-6-4-6 4z" /></svg>
         {saved ? t("saved") : t("save")}
       </button>

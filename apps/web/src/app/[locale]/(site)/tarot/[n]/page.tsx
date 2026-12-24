@@ -7,6 +7,7 @@ import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { SaveCard } from "@/components/mine/SaveCard";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Icon } from "@/components/icons/Icon";
 import { DeckFace, DeckText } from "@/components/matrix/DeckBits";
@@ -80,6 +81,7 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
             <p className="mt-3 font-display text-2xl text-[#C6A15B] italic"><DeckText n={k} field="title" hideSame /></p>
             <p className="mt-5 flex flex-wrap gap-2">{a.keywords[lang].map((w) => <span key={w} className="rounded-full border border-white/20 px-3 py-1 text-[11px] tracking-[0.14em] uppercase">{w}</span>)}</p>
             <div className="mt-6 flex items-center gap-2">{a.palette.map((c) => <span key={c} className="h-9 w-9 rounded-full ring-1 ring-white/20" style={{ background: c }} title={c} />)}</div>
+            <SaveCard n={k} className="mt-7" />
           </div>
         </div>
       </section>

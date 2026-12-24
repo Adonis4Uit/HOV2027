@@ -1,6 +1,7 @@
 "use client";
 import { FacePicker } from "@/components/account/FacePicker";
 import { MyFace } from "@/components/ui/Face";
+import { VoiceChoice } from "@/components/mine/Voice";
 import { MyLookChoice } from "@/components/account/MyLookChoice";
 import type { MemberLook } from "@/lib/my-look";
 import { TarotDeckChoice } from "@/components/account/TarotDeckChoice";
@@ -35,7 +36,7 @@ type Reading = { kind: string; price: string; priceEur?: string };
 export function MeView({ plans, readings, pay, moonSign: made, at, memberLook }: { memberLook?: MemberLook; plans: WalletPlans; readings: Reading[]; pay: PayInfo; moonSign: Sign; at?: string }) {
   const moonSign = useLiveSky<Sign>(made, at, (m, now) => m.skyNow(now).planets.find((p) => p.body === "Moon")!.sign);
   const t = useTranslations("HovApp.me");
-  const tr = useTranslations("Readings"), td = useTranslations("DeckChoice"), tl = useTranslations("MyLook"), fontsOn = useFeature("personalLook");
+  const tr = useTranslations("Readings"), td = useTranslations("DeckChoice"), tl = useTranslations("MyLook"), fontsOn = useFeature("personalLook"), tv = useTranslations("Voice"), voiceOn = useFeature("myVoice");
   const ts = useTranslations("Signs");
   const locale = useLocale();
   const router = useRouter();
@@ -163,6 +164,14 @@ export function MeView({ plans, readings, pay, moonSign: made, at, memberLook }:
         <section id="font" className="scroll-mt-24">
           <h2 className="font-display text-3xl">{tl("titleApp")}</h2>
           <div className="mt-3"><MyLookChoice app allowed={memberLook} /></div>
+        </section>
+      )}
+
+      {/* The voice of the horoscope and of the card of the day (idea 36) */}
+      {voiceOn && (
+        <section id="voice" className="scroll-mt-24">
+          <h2 className="font-display text-3xl">{tv("title")}</h2>
+          <div className="mt-3"><VoiceChoice app /></div>
         </section>
       )}
 

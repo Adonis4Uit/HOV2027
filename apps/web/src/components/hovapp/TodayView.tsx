@@ -1,4 +1,5 @@
 "use client";
+import { Say } from "@/components/mine/Voice";
 import { lightImg } from "@/lib/light-img";
 import { SiteBanner } from "./SiteBanner";
 import { useFormatter, useTranslations } from "next-intl";
@@ -137,7 +138,7 @@ export function TodayView({ sky: made }: { sky: TodaySky }) {
                 <div>
                   <p className="text-[10px] tracking-[0.2em] text-[color:var(--app-ink)]/50 uppercase">{ty("moonIn", { sign: tin(sky.moon.sign) })} · {phases[sky.moon.step]}</p>
                   <p className="mt-1 font-display text-xl">{ty(`aspect.${aspect}.title`)}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-[color:var(--app-ink)]/70">{ty(`aspect.${aspect}.text`)}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-[color:var(--app-ink)]/70"><Say k={`day.${aspect}`}>{ty(`aspect.${aspect}.text`)}</Say></p>
                 </div>
               </div>
             </>

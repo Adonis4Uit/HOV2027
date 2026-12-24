@@ -953,7 +953,8 @@
       "sky": "Il mio cielo nel tempo",
       "closet": "Il mio armadio",
       "reminders": "Promemoria",
-      "venus": "La mia Venere"
+      "venus": "La mia Venere",
+      "saved": "Salvati"
     },
     "planets": {
       "sun": "Sole",
@@ -6745,7 +6746,9 @@
         "months": {
           "t": "I prossimi dodici mesi",
           "s": "Un'energia e un consiglio al mese"
-        }
+        },
+        "year": "Il mio anno",
+        "saved": "Salvati"
       }
     },
     "rituals": {
@@ -16819,5 +16822,388 @@
     "pdf": "PDF",
     "icsTitle": "{card}: l'energia del mese",
     "next": "I mesi dopo"
+  },
+  "Voice": {
+    "horo": {
+      "newTxt": {
+        "soft": "Semina qui una cosa piccola. Non deve vedersi subito: basta che lo sappia tu.",
+        "direct": "Comincia. Una cosa sola, questa settimana, in quest'area.",
+        "wry": "L'universo ha messo il verde. Sì, dice a te. Puoi partire."
+      },
+      "fullTxt": {
+        "soft": "Una cosa che curi da tempo viene alla luce. Concediti di accorgertene.",
+        "direct": "Qui qualcosa finisce o viene fuori. Prendine atto e decidi cosa fare dopo.",
+        "wry": "La Luna piena accende la luce. Si vede anche la polvere, ma soprattutto i risultati."
+      },
+      "backTxt": {
+        "soft": "Il pianeta torna di un passo e puoi farlo anche tu. Anche sistemare è andare avanti.",
+        "direct": "Torna su ciò che hai lasciato a metà. Le cose nuove aspettano.",
+        "wry": "Il pianeta ha dimenticato qualcosa e torna indietro. Già che c'è, guarda cosa hai dimenticato tu."
+      },
+      "retroTxt": {
+        "soft": "Puoi rallentare senza sentirti in colpa. Rileggi, riposa, ripara una cosa sola.",
+        "direct": "Non firmare di fretta. Leggi due volte, conferma le date.",
+        "wry": "Non è sempre colpa del retrogrado. Però il messaggio rileggilo prima di mandarlo."
+      },
+      "eclSTxt": {
+        "soft": "Si apre una porta nuova. Puoi restare un po' sulla soglia.",
+        "direct": "Capitolo nuovo. Decidi che cosa non ti porti dietro.",
+        "wry": "Il Sole si spegne un attimo, così smetti di guardare sempre lo stesso punto."
+      },
+      "eclLTxt": {
+        "soft": "Qualcosa ti saluta con dolcezza. Ringrazia e lascia andare.",
+        "direct": "Questa cosa si chiude. Non riaprirla per forza.",
+        "wry": "Fine della puntata. Scorrono i titoli di coda, puoi posare il telecomando."
+      },
+      "marsTxt": {
+        "soft": "Qui hai più forza di quanto pensi. Usala un po' alla volta.",
+        "direct": "Agisci proprio qui. Il resto può aspettare la fine del mese.",
+        "wry": "Qui hai carburante per tutto il mese. I freni sono compresi nel prezzo."
+      },
+      "daysLead": {
+        "soft": "I giorni in cui la Luna sta dalla tua parte. Lasciaci un po' di spazio per il piacere.",
+        "direct": "In questi giorni fissa, scegli e compra. Negli altri raccogli informazioni.",
+        "wry": "I giorni in cui collabora perfino lo specchio. Conviene approfittarne."
+      },
+      "noRetro": {
+        "soft": "Il cielo va dritto. Puoi camminare tranquilla insieme a lui.",
+        "direct": "Niente torna indietro. Vai avanti con le tue cose.",
+        "wry": "Nessun pianeta torna indietro. Ci vorrà un'altra scusa."
+      },
+      "noIngress": {
+        "soft": "I pianeti restano a casa loro. È un buon mese per stare un po' a casa anche tu.",
+        "direct": "Nessun cambio. Finisci quello che hai iniziato.",
+        "wry": "I pianeti non vanno da nessuna parte. Le pantofole sono ammesse."
+      },
+      "gift": {
+        "Sun": {
+          "soft": "Per un mese questo posto è più caldo. Siediti lì un momento.",
+          "direct": "Per un mese l'energia va qui. Scrivi un obiettivo.",
+          "wry": "Il riflettore è qui. Puoi salutare con la mano."
+        },
+        "Mercury": {
+          "soft": "Qui le parole buone arrivano più facili. Scrivi a una persona che hai in mente.",
+          "direct": "Sbriga colloqui, mail e scadenze di quest'area.",
+          "wry": "Tanti messaggi. Non a tutti si deve rispondere a mezzanotte."
+        },
+        "Venus": {
+          "soft": "Qui tutto si fa più bello e più calmo. Accetta un complimento senza giustificarti.",
+          "direct": "Scegli quello che ti piace, non quello che si dovrebbe.",
+          "wry": "Venere si è trasferita qui e sposta già i mobili. Ha ragione lei."
+        },
+        "Mars": {
+          "soft": "Il coraggio può essere silenzioso. Basta un passo al giorno.",
+          "direct": "Fai tu la prima mossa. Ma non con rabbia.",
+          "wry": "Energia da maratona, pazienza da ascensore. Meglio le scale."
+        },
+        "Jupiter": {
+          "soft": "Qui cresci per tutto l'anno. Per crescere non serve correre.",
+          "direct": "Chiedi di più. È l'anno giusto per chiedere.",
+          "wry": "La fortuna ha la residenza qui per un anno. Falla entrare prima di controllare le bollette."
+        },
+        "Saturn": {
+          "soft": "Piano e bene. Quello che costruisci qui resta con te.",
+          "direct": "Datti una regola e tienila. Il risultato arriva.",
+          "wry": "Saturno controlla i compiti. Per fortuna si può correggere."
+        }
+      }
+    },
+    "day": {
+      "same": {
+        "soft": "Oggi il tuo gusto è come un'amica di sempre. Dalle retta.",
+        "direct": "Prendi il primo capo che tocchi. Scelta finita.",
+        "wry": "Oggi davanti all'armadio vince la prima idea. La seconda fa solo disordine."
+      },
+      "sextile": {
+        "soft": "Basta un piccolo cambio per sentirti più leggera: un foulard, gli orecchini, un colore.",
+        "direct": "Cambia una cosa in quello che metti sempre. Una.",
+        "wry": "Un foulard nuovo e sembri già una che ha un piano."
+      },
+      "square": {
+        "soft": "Se oggi qualcosa stringe, non è colpa tua. Toglilo e metti un capo del cuore.",
+        "direct": "Non funziona? Cambia scarpe o cintura ed esci.",
+        "wry": "Oggi lo specchio ha le sue opinioni. Tu puoi tenerti le tue."
+      },
+      "trine": {
+        "soft": "Tutto va a posto da solo. Oggi puoi giocare un po'.",
+        "direct": "Buona giornata per l'abbinamento audace. Mettilo oggi, non sabato.",
+        "wry": "Oggi sta bene anche quello che non sta bene. Approfittane, è raro."
+      },
+      "opposition": {
+        "soft": "Oggi gli sguardi degli altri possono pesare di più. Vestiti come se non guardasse nessuno.",
+        "direct": "Non chiedere pareri. Vestiti per te.",
+        "wry": "Oggi tutti hanno un'opinione sul tuo cappotto. Il cappotto se le mette in tasca."
+      },
+      "quiet": {
+        "soft": "Una giornata calma come il tuo maglione preferito. Mettilo.",
+        "direct": "Niente esperimenti. Un abbinamento collaudato e via.",
+        "wry": "Oggi il cielo non dice niente. Neanche il maglione fa domande."
+      }
+    },
+    "card": {
+      "1": {
+        "soft": "Le tue mani sanno fare più di quanto ricordi. Oggi fai una cosa a modo tuo.",
+        "direct": "Smetti di prepararti. Fai oggi la prima versione.",
+        "wry": "Gli attrezzi li hai già tutti. Il quaderno nuovo non è indispensabile."
+      },
+      "2": {
+        "soft": "Quello che senti basta. Non devi spiegare tutto subito.",
+        "direct": "Stai in silenzio un giorno prima di rispondere.",
+        "wry": "Lo sai che lo sai. Chiederlo ad altre cinque persone non cambia niente."
+      },
+      "3": {
+        "soft": "Regalati qualcosa di morbido: un tessuto, un tè, un pomeriggio libero.",
+        "direct": "Prima ti occupi di te, poi degli altri. Oggi in quest'ordine.",
+        "wry": "I fiori puoi comprarteli da sola. Nessuno controlla lo scontrino."
+      },
+      "4": {
+        "soft": "Puoi essere forte e chiedere aiuto lo stesso. Una cosa non toglie l'altra.",
+        "direct": "Metti un limite. In una frase, senza introduzione.",
+        "wry": "Oggi una giacca con le spalle fa metà della conversazione."
+      },
+      "5": {
+        "soft": "Dentro di te c'è la saggezza di chi è venuta prima. Chiedi a una di loro.",
+        "direct": "Chiedi a chi l'ha già fatto. Poi fai lo stesso.",
+        "wry": "I classici esistono per non dover pensare al mattino. Usali."
+      },
+      "6": {
+        "soft": "Scegli quello che ti fa respirare meglio.",
+        "direct": "Scegline una. Oggi, non dopo il weekend.",
+        "wry": "Il cuore dice sì, la testa dice sì, è solo l'agenda che esita."
+      },
+      "7": {
+        "soft": "Non devi correre. Basta che cammini dalla tua parte.",
+        "direct": "Parti. La direzione la correggi per strada.",
+        "wry": "Scarpe per la distanza, non per la foto. Va bene, anche per la foto."
+      },
+      "8": {
+        "soft": "La giustizia comincia da come parli a te stessa.",
+        "direct": "Di' la verità e controlla i conti. In quest'ordine.",
+        "wry": "Se stringe, non è la tua taglia. Vale anche per le persone."
+      },
+      "9": {
+        "soft": "Un momento da sola oggi è un regalo, non una punizione.",
+        "direct": "Spegni il telefono per un'ora. La risposta arriva.",
+        "wry": "Non sei difficile, sei selettiva. È diverso, ed è un pregio."
+      },
+      "10": {
+        "soft": "La ruota gira. Se oggi è in basso, domani sale.",
+        "direct": "Qualcosa cambia. Adatta il piano, non combatterlo.",
+        "wry": "Tutto torna. Anche i pantaloni larghi, quindi non buttarli."
+      },
+      "11": {
+        "soft": "La dolcezza è una forza. Oggi funziona meglio delle parole forti.",
+        "direct": "Non alzare la voce. Ripeti la stessa cosa, con calma.",
+        "wry": "Il leone si accarezza, non gli si legge il regolamento."
+      },
+      "12": {
+        "soft": "Oggi non devi accelerare niente. Anche il riposo lavora.",
+        "direct": "Oggi non decidere. Guarda la cosa dall'altro lato.",
+        "wry": "A testa in giù a volte si vede meglio. L'armadio è d'accordo."
+      },
+      "13": {
+        "soft": "Puoi salutare la te di prima con tenerezza. Ha fatto quello che poteva.",
+        "direct": "Dai via quello che non metti. Oggi, in un sacchetto, alla porta.",
+        "wry": "I jeans del liceo non torneranno. Meglio così: nemmeno il liceo."
+      },
+      "14": {
+        "soft": "Non devi scegliere tra l'una e l'altra. Versa piano e guarda.",
+        "direct": "Metà di questo, metà di quello. Niente estremi.",
+        "wry": "Un po' di caffè, un po' di pazienza. Le dosi decidile tu."
+      },
+      "15": {
+        "soft": "Desiderare non è una colpa. Chiediti solo che cosa ti manca davvero.",
+        "direct": "Lo vuoi o solo non ce l'hai? Controlla prima di pagare.",
+        "wry": "Il diavolo si veste bene e sa la tua taglia. Tieni stretto il portafoglio."
+      },
+      "16": {
+        "soft": "Se qualcosa si sgretola, tu resti. Comincia da un respiro calmo.",
+        "direct": "Lascia cadere quello che già traballava. Poi riordina.",
+        "wry": "Gli orli grezzi sono di moda. Vale anche per i lunedì."
+      },
+      "17": {
+        "soft": "Oggi c'è una piccola luce per te. Guardala un po' più a lungo.",
+        "direct": "Scrivi un desiderio e il primo passo per arrivarci.",
+        "wry": "Paillettes prima di mezzogiorno? Oggi sì. Firmato: il cielo."
+      },
+      "18": {
+        "soft": "Oggi non deve essere tutto chiaro. Anche la notte guida.",
+        "direct": "Non tirare a indovinare. Chiedi chiaro o aspetta domani.",
+        "wry": "La Luna aggiunge dramma. Puoi togliere metà."
+      },
+      "19": {
+        "soft": "Oggi lasciati scaldare. La gioia non ha bisogno di un motivo.",
+        "direct": "Fatti vedere. Esci, telefona, metti un colore.",
+        "wry": "Il giallo non morde. Al massimo qualcuno sorride."
+      },
+      "20": {
+        "soft": "Qualcosa in te si risveglia. Dagli il benvenuto con calma.",
+        "direct": "Torna sulla cosa che avevi messo da parte. Adesso è pronta.",
+        "wry": "Il cappotto della nonna ha più stile di tutto il centro commerciale. E le tasche."
+      },
+      "21": {
+        "soft": "Guarda quanta strada hai fatto. Oggi puoi esserne fiera.",
+        "direct": "Chiudi una cosa fino in fondo. Poi festeggia.",
+        "wry": "Armadio pieno e finalmente qualcosa da mettere. Segnati la data."
+      },
+      "22": {
+        "soft": "Una strada non deve essere nota per essere la tua.",
+        "direct": "Salta. Anche un piccolo passo vale come salto.",
+        "wry": "Valigia pronta, nessun piano. I viaggi migliori cominciano così."
+      }
+    },
+    "title": "Con che voce ti parliamo",
+    "lead": "L'oroscopo e la carta del giorno possono avere il tono che preferisci. Il cambio è immediato.",
+    "name": {
+      "house": "Voce della casa",
+      "soft": "Dolce",
+      "direct": "Diretta",
+      "wry": "Ironica"
+    },
+    "sample": {
+      "house": "Calma e concreta, come finora.",
+      "soft": "Puoi rallentare senza sentirti in colpa.",
+      "direct": "Comincia. Una cosa sola, questa settimana.",
+      "wry": "Nessun pianeta torna indietro. Ci vorrà un'altra scusa."
+    },
+    "saved": "Salvato nel tuo account.",
+    "error": "Non salvato. Riprova.",
+    "device": "Resta in questo browser. Con un account hai questa voce ovunque.",
+    "ask": "Come te lo diciamo?",
+    "today": "Per oggi"
+  },
+  "YearStories": {
+    "pageTitle": "Il mio anno",
+    "pageLead": "Il tuo anno con House of Venus: le immagini per le storie e un libro da tenere.",
+    "which": "Scegli l'anno",
+    "title": "L'anno in immagini",
+    "lead": "Le carte che sono tornate, i tuoi colori, i capi che ti sono piaciuti. Immagini verticali, pronte per le storie.",
+    "wait": "Raccogliamo il tuo anno…",
+    "empty": "Quest'anno si sta ancora scrivendo. Stendi le carte o tieni qualcosa che ti piace, e le immagini aumentano.",
+    "guest": "Qui trovi il tuo anno: le carte, le letture e le cose che tieni. Comincia dalle carte.",
+    "begin": "Stendi le carte",
+    "of": "{name}: il mio anno",
+    "mine": "Il mio anno",
+    "venusIn": "Venere in {sign}",
+    "card": "La carta tornata più spesso",
+    "cardYear": "La mia carta del {year}",
+    "times": "{n, plural, one {# volta} other {# volte}}",
+    "readings": "{n, plural, one {lettura delle carte} other {letture delle carte}}",
+    "days": "{n, plural, one {carta del giorno} other {carte del giorno}}",
+    "true": "Andate così: {yes} su {all}",
+    "with": "Quelle che sono tornate",
+    "colours": "I miei colori",
+    "pieces": "I capi che mi hanno fermata",
+    "more": "{n, plural, one {e un altro} other {e altri #}}",
+    "number": "Il numero che mi ha seguita",
+    "next": "E il {year}?",
+    "personal": "Anno personale {n}",
+    "one": "Scarica",
+    "all": "{n, plural, one {Scarica l'immagine} other {Scarica tutte le # immagini}}",
+    "busy": "Le prepariamo…",
+    "private": "Le immagini nascono sul tuo dispositivo. Le tue domande e le tue note non ci sono mai.",
+    "alt": {
+      "cover": "La copertina dell'anno",
+      "card": "La carta tornata più spesso",
+      "readings": "Le letture dell'anno",
+      "colours": "I colori dell'anno",
+      "pieces": "I capi dell'anno",
+      "number": "Il numero che è tornato",
+      "next": "La carta dell'anno prossimo"
+    }
+  },
+  "YearBook": {
+    "title": "Il libro del mio anno",
+    "lead": "Il diario, le carte, le letture e i capi di quest'anno, mese per mese. Un solo PDF da leggere, stampare o mettere via.",
+    "wait": "Raccogliamo il tuo anno…",
+    "empty": "Al libro serve la prima pagina: una carta del giorno, una lettura o qualcosa che hai tenuto.",
+    "inside": "Che cosa ci mettiamo",
+    "part": {
+      "cards": "Carte del giorno e diario",
+      "readings": "Letture delle carte",
+      "texts": "Report e letture ordinate",
+      "numbers": "Numeri",
+      "pieces": "Capi"
+    },
+    "words": "Una dedica sulla prima pagina (se vuoi)",
+    "wordsPh": "Per esempio: a me, fra un anno",
+    "make": "Scarica il libro in PDF",
+    "busy": "Rileghiamo il libro…",
+    "bad": "Il libro non è riuscito. Riprova.",
+    "private": "Dentro ci sono le tue domande e le tue note. Nasce sul tuo dispositivo e non lo mandiamo da nessuna parte.",
+    "bookTitle": "Il mio {year}",
+    "toc": "Indice",
+    "days": "Carte del giorno:",
+    "daysMore": "Gli altri giorni:",
+    "reading": "Lettura delle carte",
+    "paid": "lettura ordinata",
+    "texts": "Testi:",
+    "seasons": "Le quattro stagioni",
+    "times": "{n, plural, one {# volta} other {# volte}}",
+    "bought": "Acquistato",
+    "loved": "Nella lista dei desideri",
+    "next": "E il {year}?",
+    "mood": {
+      "1": "Una giornata difficile",
+      "2": "Una giornata grigia",
+      "3": "Una giornata normale",
+      "4": "Una bella giornata",
+      "5": "Una giornata splendida"
+    }
+  },
+  "Saved": {
+    "title": "Salvati",
+    "lead": "I capi, gli articoli, le carte e i look che vuoi avere a portata di mano. Mettili nelle cartelle come preferisci.",
+    "cardOff": "Tieni questa carta",
+    "cardOn": "Carta tenuta",
+    "see": "Vedi i salvati",
+    "wait": "Cerchiamo le cose salvate…",
+    "sold": "Già venduto",
+    "reading": "Lettura delle carte",
+    "lookMine": "Look dal mio armadio",
+    "lookOf": "Look per Venere in {sign}",
+    "board": "Bacheca",
+    "tryon": "Dal camerino",
+    "scan": "Scansione dei colori",
+    "empty": "Qui non c'è ancora niente",
+    "emptyText": "Il cuore su un capo, «Salva» su un articolo, «Tieni questa carta» nei tarocchi: arriva tutto qui.",
+    "toShop": "Il negozio",
+    "toJournal": "Il magazine",
+    "toCards": "Le carte dei tarocchi",
+    "toLooks": "La macchina dei look",
+    "type": {
+      "piece": "Capi",
+      "article": "Articoli",
+      "card": "Carte e letture",
+      "look": "Look"
+    },
+    "one": {
+      "piece": "Capo",
+      "article": "Articolo",
+      "card": "Carta",
+      "reading": "Lettura",
+      "look": "Look"
+    },
+    "all": "Tutto",
+    "search": "Cerca tra i salvati",
+    "none": "Niente corrisponde.",
+    "folderEmpty": "Questa cartella è vuota. Tocca il segnalibro su un'immagine e metti dentro la prima cosa.",
+    "manage": "Cartelle ed eliminazione: {x}",
+    "folders": "Cartelle",
+    "n": "{n, plural, one {# cosa} other {# cose}}",
+    "newFolder": "Nuova cartella",
+    "folderName": "Nome della cartella",
+    "folderPh": "Per esempio: per il matrimonio di Ola",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "rename": "Rinomina",
+    "removeFolder": "Elimina la cartella",
+    "removeSure": "Eliminare davvero?",
+    "removeNote": "Sparisce solo la cartella. Quello che c'è dentro resta tra i salvati.",
+    "backAll": "Torna a tutti",
+    "putIn": "In quali cartelle?",
+    "noFolders": "Non hai ancora cartelle.",
+    "drop": "Togli dai salvati",
+    "close": "Chiudi"
   }
 }

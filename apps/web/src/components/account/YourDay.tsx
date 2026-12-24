@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
+import { Say } from "@/components/mine/Voice";
 import { MoonGlyph } from "@/components/sky/MoonGlyph";
 import { Link } from "@/i18n/navigation";
 import { personalCycles } from "@/lib/numerology";
@@ -36,7 +37,7 @@ export async function YourDay({ venus, birthDate }: { venus: Sign; birthDate: st
         <div className="min-w-0">
           <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("withVenus", { sign: ts(venus) })}</p>
           <p className="mt-2 font-display text-xl leading-snug">{t(`aspect.${aspect}.title`)}</p>
-          <p className="mt-1 text-sm leading-relaxed text-muted">{t(`aspect.${aspect}.text`)}</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted"><Say k={`day.${aspect}`}>{t(`aspect.${aspect}.text`)}</Say></p>
         </div>
         <div className="min-w-0">
           <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("personalDay")}</p>

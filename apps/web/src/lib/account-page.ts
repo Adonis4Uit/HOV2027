@@ -15,6 +15,7 @@ export const ACCOUNT_TABS: { href: string; key: string; icon: IconName; group: A
   { href: "/account/documents", key: "documents", icon: "orders", group: "texts" },
   { href: "/account/orders", key: "orders", icon: "bag", group: "shop" },
   { href: "/account/closet", key: "closet", icon: "shop", group: "shop" },
+  { href: "/account/saved", key: "saved", icon: "filter", group: "texts" },
   { href: "/account/wishlist", key: "wishlist", icon: "heart", group: "shop" },
   { href: "/account/size", key: "size", icon: "atelier", group: "shop" },
   { href: "/account/certificates", key: "certificates", icon: "shield", group: "shop" },

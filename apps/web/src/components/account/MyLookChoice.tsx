@@ -71,7 +71,7 @@ export function MyLookChoice({ allowed, house, app }: { allowed: MemberLook; /**
         </div>
       )}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        {(app ? look.font : look.skin || look.font) && <button type="button" onClick={() => void pick(app ? { ...look, font: undefined } : {})} className={cn("min-h-11 border-b border-current text-[15px]", app ? "text-[color:var(--app-glow)]" : "text-gold")}>{t("reset")}</button>}
+        {(app ? look.font : look.skin || look.font) && <button type="button" onClick={() => void pick(app ? { ...look, font: undefined } : { voice: look.voice })} className={cn("min-h-11 border-b border-current text-[15px]", app ? "text-[color:var(--app-glow)]" : "text-gold")}>{t("reset")}</button>}
         <p role="status" className={cn("text-[15px]", quiet)}>{msg}</p>
       </div>
     </div>

@@ -1,4 +1,5 @@
 "use client";
+import { Say } from "@/components/mine/Voice";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { Sign } from "@hov/astro/zodiac";
@@ -64,7 +65,7 @@ export function VenusTodayWidget({ venusSign, moonSign }: { venusSign: Sign; moo
           <p className="mt-1 truncate text-[11px]">{tin(moonSign)}</p>
         </div>
       </div>
-      <p className="relative mt-3 text-[12px] leading-relaxed text-[color:var(--app-ink)]/65"><span className="text-[color:var(--app-gold)]">☽</span> {ty(`aspect.${moon}.text` as "aspect.same.text")}</p>
+      <p className="relative mt-3 text-[12px] leading-relaxed text-[color:var(--app-ink)]/65"><span className="text-[color:var(--app-gold)]">☽</span> <Say k={`day.${moon}`}>{ty(`aspect.${moon}.text` as "aspect.same.text")}</Say></p>
       <div className="relative mt-4 flex flex-wrap gap-2">
         <button type="button" onClick={share} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[color:var(--app-gold)] px-4 text-[10px] tracking-[0.18em] text-[color:var(--app-bg)] uppercase">
           <Icon name="external" className="h-3.5 w-3.5" /> {shared ? t("shared") : t("share")}
