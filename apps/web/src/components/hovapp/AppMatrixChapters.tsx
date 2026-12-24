@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { ArcanumCard } from "@/components/matrix/ArcanumCard";
-import { MatrixDiagram } from "@/components/matrix/MatrixDiagram";
+import { MatrixMap } from "@/components/matrix/MatrixFull";
 import { useOracle } from "@/components/matrix/OracleProvider";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -115,7 +115,7 @@ export function AppMatrixChapters({ cost }: { cost: number }) {
               <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("mapKicker")}</p>
               <p className="text-[10px] tracking-[0.16em] text-[color:var(--app-ink)]/55 uppercase">{t("openCount", { n: all ? CHAPTERS.length : CHAPTERS.filter((c) => c.free).length, total: CHAPTERS.length })}</p>
             </div>
-            <div className="mx-auto mt-2 max-w-[21rem] text-[color:var(--app-ink)]"><MatrixDiagram m={m} selected={sel} onSelect={jump} locked={new Set(DIAGRAM.filter((k) => locked.has(k)))} /></div>
+            <div className="-mx-3 mt-3 text-[color:var(--app-ink)]"><MatrixMap date={shown} m={m} selected={sel} onSelect={jump} locked={new Set(DIAGRAM.filter((k) => locked.has(k)))} /></div>
             <p className="mt-1 text-center text-[11px] text-[color:var(--app-ink)]/50">{t("mapHint")}</p>
           </div>
 

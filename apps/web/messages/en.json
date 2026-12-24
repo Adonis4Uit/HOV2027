@@ -13102,5 +13102,14 @@
     "guest": "We read every question. If you want an answer, sign in before you send it.",
     "thanks": "Thank you. A person of the house will read it.",
     "err": "It could not be sent. Try again."
+  },
+  "MatrixFull": {
+    "full": "Complete",
+    "classic": "Classic",
+    "look": "Look of the matrix",
+    "health": "Health card",
+    "hint": "Tap a circle for its meaning, or a number on the rim for the age it rules.",
+    "ageRange": "From {a} to {b} years",
+    "ageToday": "Now, at {n} (from {a} to {b} years)"
   }
 }

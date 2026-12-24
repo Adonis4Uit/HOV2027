@@ -10,7 +10,9 @@ import { pickLang } from "@/lib/tarot";
 import { useScrollToResult } from "@/lib/useScrollToResult";
 import { ArcanumCard } from "./ArcanumCard";
 import { useOracle } from "./OracleProvider";
+import { MatrixFull, MatrixHealth, MatrixLookSwitch } from "./MatrixFull";
 import { MatrixStage } from "./MatrixStage";
+import { useMatrixLook } from "@/lib/matrix-look";
 
 const C = 220;
 const R = 180;
@@ -35,8 +37,6 @@ const POS: Partial<Record<ProKey, [number, number]>> = (() => {
   }
   const c2 = p.C2!, d2 = p.D2!;
   const bal: [number, number] = [(c2[0] + d2[0]) / 2 + 18, (c2[1] + d2[1]) / 2 + 18];
-  // The strength of the family and the common strength, beside the centre.
-  p.family = [C + 33, C]; p.common = [C + 53, C];
   p.balance = bal;
   p.money = [(c2[0] + bal[0]) / 2 + 22, (c2[1] + bal[1]) / 2 - 4];
   p.love = [(d2[0] + bal[0]) / 2 - 4, (d2[1] + bal[1]) / 2 + 22];
@@ -62,6 +62,7 @@ export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" 
   const [sel, setSel] = useState<ProKey>("E");
   const [tab, setTab] = useState<Tab>("map");
   const [stage, setStage] = useState(false);
+  const { look } = useMatrixLook();
   const [ref, scroll] = useScrollToResult<HTMLDivElement>();
   useEffect(() => {
     if (birth.ready && birth.date) setA((d) => d || birth.date);
@@ -131,8 +132,8 @@ export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" 
           {tab === "map" && (
             <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.1fr_1fr]">
               <div className="flex flex-col items-center">
-                <Octagram m={m} sel={sel} onSel={setSel} />
-                <p className="mt-3 text-xs text-muted">{t("tapHint")}</p>
+                <MatrixLookSwitch className="mb-5" />
+                {look === "full" ? <MatrixFull m={m} date={pair ? undefined : shown.a} sel={sel} onSel={setSel} /> : <><Octagram m={m} sel={sel} onSel={setSel} /><p className="mt-3 text-xs text-muted">{t("tapHint")}</p></>}
                 <button type="button" onClick={() => setStage(true)} className="group mt-5 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#0F0C16] px-6 text-[11px] tracking-[0.22em] text-[#F3ECE0] uppercase shadow-[0_18px_40px_-20px_rgba(155,107,255,.8)] transition hover:bg-plum">
                   <span aria-hidden className="relative flex h-5 w-5 items-center justify-center"><span className="absolute inset-0 animate-ping rounded-full bg-[#9B6BFF]/40" /><Icon name="matrix" className="relative h-4 w-4 text-[#C6A15B]" /></span>
                   {t("stageOpen")}
@@ -142,6 +143,7 @@ export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" 
             </div>
           )}
 
+          {tab === "map" && look === "full" && <MatrixHealth m={m} onSel={(k) => { setSel(k); scroll(); }} />}
           {tab === "chakra" && <ChakraTable m={m} />}
           {tab === "age" && !pair && <AgeLine m={m} date={shown.a} onPick={(n) => { const k = (Object.keys(m) as ProKey[]).find((x) => m[x] === n); if (k) { setSel(k); setTab("map"); } }} />}
           {tab === "code" && <CodeView m={m} />}
@@ -203,7 +205,7 @@ function Octagram({ m, sel, onSel }: { m: ProMatrix; sel: ProKey; onSel: (k: Pro
       {(Object.keys(POS) as ProKey[]).map((k) => {
         const [x, y] = p(k);
         const big = BIG.has(k);
-        const r = k === "E" ? 22 : big ? 16 : k === "family" || k === "common" ? 9.5 : 11;
+        const r = k === "E" ? 22 : big ? 16 : 11;
         const on = sel === k;
         return (
           <g key={k} role="button" tabIndex={0} aria-label={`${k} ${m[k]}`} onClick={() => onSel(k)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onSel(k)} className="cursor-pointer outline-none">

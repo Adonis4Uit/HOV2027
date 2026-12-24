@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "matrix-full", date: "2026-12-24", area: "astro", page: "/matrix", admin: "/admin/extras?tab=switches#f-matrixClassic", toggle: { set: "feature", key: "matrixChoice" },
+    title: l("Nowa pełna matryca", "The new complete matrix", "La nuova matrice completa"),
+    what: l("Emaliowana tarcza ze wszystkimi punktami, wiekiem dookoła od 0 do 80 lat, kolorami czakr, liniami rodu, pieniędzmi i miłością, a pod nią karta zdrowia. Ten sam wygląd w wersji podstawowej, Pro, 3D i w aplikacji. Poprzedni rysunek został jako «klasyczny».", "An enamel disc with every point, the ages from 0 to 80 all around, the colours of the chakras, the lines of the family, money and love, with the health card below. Same look for basic, Pro, 3D and app. The drawing of before stays as «classic».", "Un disco smaltato con tutti i punti, le età da 0 a 80 tutto intorno, i colori dei chakra, le linee di famiglia, denaro e amore, e sotto la carta della salute. Stesso aspetto per base, Pro, 3D e app. Il disegno di prima resta come «classica»."),
+    where: l("Menu › Astrologia › Matryca; HOV APP › Wyrocznia.", "Menu › Astrology › Matrix; HOV APP › Oracle.", "Menu › Astrologia › Matrice; HOV APP › Oracolo.") },
   { id: "matrix-fix", date: "2026-12-24", area: "astro", page: "/matrix",
     title: l("Matryca: poprawione obliczenia", "Matrix: calculation corrected", "Matrice: calcolo corretto"),
     what: l("Poprawione punkty miłości i pieniędzy w matrycy podstawowej oraz arkan roku w Matrix Pro; nowe punkty: siła rodu i siła wspólna. Sprawdzone liczba po liczbie z matrix-destiny.com.", "Love and money points corrected in the basic matrix, and the arcanum of the year in Matrix Pro; two new points: strength of the family and common strength. Checked number by number with matrix-destiny.com.", "Corretti i punti amore e denaro nella matrice base e l'arcano dell'anno in Matrix Pro; due punti nuovi: forza della famiglia e forza comune. Controllata numero per numero con matrix-destiny.com."),

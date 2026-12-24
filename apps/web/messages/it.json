@@ -13102,5 +13102,14 @@
     "guest": "Leggiamo ogni domanda. Se vuoi una risposta, accedi prima di inviarla.",
     "thanks": "Grazie. La leggerà una persona della casa.",
     "err": "Invio non riuscito. Riprova."
+  },
+  "MatrixFull": {
+    "full": "Completa",
+    "classic": "Classica",
+    "look": "Aspetto della matrice",
+    "health": "Carta della salute",
+    "hint": "Tocca un cerchio per il suo significato, o un numero sul bordo per vedere a che età corrisponde.",
+    "ageRange": "Da {a} a {b} anni",
+    "ageToday": "Adesso, a {n} anni (da {a} a {b})"
   }
 }

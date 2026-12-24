@@ -7,6 +7,8 @@ import { cn } from "@/lib/cn";
 import { ageAt, ageLine, ageOn, LINES, ROLE, type ProKey, type ProMatrix } from "@/lib/matrix-pro";
 import type { Lang } from "@/lib/tarot";
 import { ArcanumCard } from "./ArcanumCard";
+import { useMatrixLook } from "@/lib/matrix-look";
+import { inkOn, TONE } from "./MatrixFull";
 import { useOracle } from "./OracleProvider";
 
 const C = 220, R = 180, D = R * Math.SQRT1_2;
@@ -30,7 +32,7 @@ const POS: Partial<Record<ProKey, [number, number, number]>> = (() => {
   }
   const c2 = p.C2!, d2 = p.D2!;
   const bal: [number, number, number] = [(c2[0] + d2[0]) / 2 + 18, (c2[1] + d2[1]) / 2 + 18, 34];
-  p.family = [C + 33, C, 46]; p.common = [C + 53, C, 44];
+  p.family = [C + 46, C, 50]; p.common = [C + 74, C, 46];
   p.balance = bal;
   p.money = [(c2[0] + bal[0]) / 2 + 22, (c2[1] + bal[1]) / 2 - 4, 30];
   p.love = [(d2[0] + bal[0]) / 2 - 4, (d2[1] + bal[1]) / 2 + 22, 30];
@@ -50,6 +52,9 @@ const ORDER: ProKey[] = ["E", "family", "common", "A", "B", "C", "D", "F", "G", 
 export function MatrixStage({ m, date, lang, sel, onSel, onClose }: { m: ProMatrix; date?: string; lang: Lang; sel: ProKey; onSel: (k: ProKey) => void; onClose: () => void }) {
   const t = useTranslations("MatrixPro");
   const { arcanum } = useOracle();
+  // The complete look: colours of the chakras, the 64 numbers of the ages, the two strengths beside the centre.
+  const full = useMatrixLook().look === "full";
+  const has = (k: ProKey) => (full ? k !== "C3" && k !== "D3" : k !== "family" && k !== "common");
   // A real 3D view: yaw turns around the vertical axis, pitch tilts it; the centre stays at the centre of the screen.
   const [view, setView] = useState({ yaw: -18, pitch: 22 });
   const [spin, setSpin] = useState(true);
@@ -128,7 +133,7 @@ export function MatrixStage({ m, date, lang, sel, onSel, onClose }: { m: ProMatr
   // Ring of the ages and a field of stars, both in 3D.
   const ring = useMemo(() => Array.from({ length: 97 }, (_, i) => { const a = (i / 96) * Math.PI * 2; const q = proj(C + Math.cos(a) * (R + 26), C + Math.sin(a) * (R + 26), -6); return `${q.x.toFixed(1)},${q.y.toFixed(1)}`; }).join(" "), [proj]);
   const stars = useMemo(() => Array.from({ length: 70 }, (_, i) => { const r = (n: number) => { const v = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return v - Math.floor(v); }; return [C + (r(1) - 0.5) * 760, C + (r(2) - 0.5) * 760, (r(3) - 0.5) * 260, 0.4 + r(4) * 1.2] as const; }), []);
-  const order = useMemo(() => (Object.keys(POS) as ProKey[]).slice().sort((a, b) => P[a].z - P[b].z), [P]);
+  const order = useMemo(() => (Object.keys(POS) as ProKey[]).filter((k) => (full ? k !== "C3" && k !== "D3" : k !== "family" && k !== "common")).sort((a, b) => P[a].z - P[b].z), [P, full]);
 
   const down = useCallback((e: React.PointerEvent) => {
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
@@ -184,6 +189,10 @@ export function MatrixStage({ m, date, lang, sel, onSel, onClose }: { m: ProMatr
             </defs>
             {stars.map(([x, y, z, r], i) => { const q = proj(x, y, z); return <circle key={i} cx={q.x} cy={q.y} r={r * q.f * 0.6} fill="#fff" opacity={0.25 + 0.4 * ((z + 130) / 260)} />; })}
             <polyline points={ring} fill="none" stroke="#C6A15B" strokeOpacity=".35" strokeDasharray="1 6" />
+            {full && line.filter((x) => x.age % 10 !== 0).map((x) => {
+              const a = Math.PI + (x.age / 80) * Math.PI * 2, q = proj(C + Math.cos(a) * (R + 42), C + Math.sin(a) * (R + 42), -6);
+              return <text key={`n${x.age}`} x={q.x} y={q.y} dy="0.35em" textAnchor="middle" fontSize={(x.age % 5 ? 9.5 : 11.5) * q.f} fill={x.age % 5 ? "#F3ECE0" : "#E8C770"} fillOpacity={x.age % 5 ? 0.7 : 1}>{x.n}</text>;
+            })}
             {line.filter((x) => Number.isInteger(x.age) && x.age % 10 === 0).map((x) => {
               const a = Math.PI + (x.age / 80) * Math.PI * 2;
               const q = proj(C + Math.cos(a) * (R + 42), C + Math.sin(a) * (R + 42), -6);
@@ -202,7 +211,7 @@ export function MatrixStage({ m, date, lang, sel, onSel, onClose }: { m: ProMatr
             </g>
             {path && (
               <g fill="none" strokeLinecap="round">
-                {LINES[path]!.slice(1).map((k, i) => <g key={k}>{ln(LINES[path]![i]!, k, 0.95, LINE_COLOUR[path], 2.6)}</g>)}
+                {LINES[path]!.slice(1).filter((k, i) => has(k) && has(LINES[path]![i]!)).map((k, i) => <g key={k}>{ln(LINES[path]![i]!, k, 0.95, LINE_COLOUR[path], 2.6)}</g>)}
               </g>
             )}
             {/* The points, the nearest drawn last; size and light follow the depth. */}
@@ -229,9 +238,9 @@ export function MatrixStage({ m, date, lang, sel, onSel, onClose }: { m: ProMatr
                 >
                   {k === "E" && <circle cx={q.x} cy={q.y} r={r * 2.2} fill="url(#hov-ms-halo)" className="motion-safe:animate-pulse" />}
                   {(on || isHot) && k !== "E" && <circle cx={q.x} cy={q.y} r={r * 1.55} fill={glow} opacity={on ? 0.35 : 0.16} />}
-                  <circle cx={q.x} cy={q.y} r={r} fill={k === "E" ? "url(#hov-ms-sun)" : on ? glow : "url(#hov-ms-orb)"} stroke={on || isHot ? glow : "rgba(198,161,91,.6)"} strokeWidth={on ? 1.6 : 1} />
+                  <circle cx={q.x} cy={q.y} r={r} fill={k === "E" ? "url(#hov-ms-sun)" : on ? glow : full && TONE[k] ? TONE[k] : "url(#hov-ms-orb)"} stroke={on || isHot ? glow : "rgba(198,161,91,.6)"} strokeWidth={on ? 1.6 : 1} />
                   {k !== "E" && <ellipse cx={q.x - r * 0.3} cy={q.y - r * 0.38} rx={r * 0.42} ry={r * 0.22} fill="#fff" opacity=".08" />}
-                  <text x={q.x} y={q.y} dy="0.36em" textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize={(k === "E" ? 20 : big ? 13 : 10) * q.f} fill={k === "E" || on ? "#07060A" : "#F3ECE0"} style={{ pointerEvents: "none" }}>{m[k]}</text>
+                  <text x={q.x} y={q.y} dy="0.36em" textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize={(k === "E" ? 20 : big ? 13 : 10) * q.f} fill={k === "E" || on ? "#07060A" : full ? inkOn(TONE[k]) : "#F3ECE0"} style={{ pointerEvents: "none" }}>{m[k]}</text>
                 </g>
               );
             })}

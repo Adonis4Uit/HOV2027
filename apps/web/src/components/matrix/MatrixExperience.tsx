@@ -13,7 +13,7 @@ import { pickLang } from "@/lib/tarot";
 import { useOracle } from "./OracleProvider";
 import { ArcanumCard } from "./ArcanumCard";
 import { MatrixChapters } from "./MatrixChapters";
-import { MatrixDiagram } from "./MatrixDiagram";
+import { MatrixMap } from "./MatrixFull";
 import { PrintButton } from "@/components/ui/PrintButton";
 import { useScrollToResult } from "@/lib/useScrollToResult";
 
@@ -95,7 +95,7 @@ export function MatrixExperience({ unlockAll = false }: { /** HOV app: Premium o
       {m && card && (
         <div ref={resultRef} data-print-area className="mt-16 grid scroll-mt-[var(--hov-header-h)] grid-cols-1 items-start gap-12 lg:grid-cols-[1.1fr_1fr]" key={shown}>
           <div className="flex flex-col items-center">
-            <MatrixDiagram m={m} selected={sel} onSelect={setSel} locked={locked} />
+            <MatrixMap date={shown} m={m} selected={sel} onSelect={setSel} locked={locked} />
             <div className="mt-8 flex flex-wrap justify-center gap-2">
               {ALL.map((k) => (
                 <button key={k} type="button" onClick={() => setSel(k)} className={`flex items-center gap-2 border px-3 py-1.5 text-[10px] tracking-[0.18em] uppercase transition-colors ${sel === k ? "border-gold bg-gold/10" : "border-hairline text-muted hover:text-ink"}`}>

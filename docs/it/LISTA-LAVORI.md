@@ -6,6 +6,7 @@
 
 ## ADESSO (sì di Adonis del 24/12 ore 02:30)
 
+- [ ] N17. (24/12 03:11) Dashboard › «Palette e texture di Venere»: modelli di palette (fino a 5) per tutti i segni. Modello 1 = come oggi, salvato; modello 2 = rivisto (Gemelli B, Acquario ammorbidito) e predefinito; mix per segno e per parte, anteprime belle, tutto modificabile.
 - [ ] N16. (24/12 03:07) Dashboard: tutte le opzioni e gli interruttori in un posto solo, con ricerca e gruppi.
 - [ ] N15. (24/12 03:07) Matrice nuova e completa (età intorno, colori dei chakra, linee, denaro e amore, carta della salute) nel nostro stile per base, Pro e 3D; quelle di prima restano come «classica» con interruttore.
 - [ ] N14. (24/12 03:00) Matrice: confronto con matrix-destiny.com (30/04/1978) e altre 10–20 fonti, spiegare le differenze, correggere; pagina matrice più completa.

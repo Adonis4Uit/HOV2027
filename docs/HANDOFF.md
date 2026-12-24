@@ -3020,3 +3020,11 @@ why some numbers differ, where our calculation comes from, a check against that 
 - **24/12 03:07 — owner:** explain everything about the matrix (what we had, sources, schools, why numbers differ). Build a NEW matrix in the style of the screenshot, nicer and complete with
   all its details, in our style (basic, Pro, 3D); it replaces the present ones, which stay as the «classic» look, with a switch in the options. Also: the options in the dashboard must be easier to find
   (search), not only from What's new.
+
+- **24/12 03:11 — owner on the palettes:** Gemini = **B**; soften Aquarius' electric blue and neon too. New entry in the dashboard menu, «Palettes and textures of Venus»: for each sign every colour
+  thing shown on the site and used by the tools (small and big palettes, textures, 3D fabrics), all editable, with beautiful previews (stripes like those in the comparison). **Models of palettes for all the signs, up to 5**:
+  model 1 = everything as it is today (saved untouched); model 2 = the revised palettes (Gemini B, Aquarius softened, a review of all the signs with the research we have, without turning things upside down) and it is
+  the DEFAULT for all the signs; 3–5 free for new ones. A sign can MIX: e.g. Sagittarius palette from model 1, texture from model 2. «It must be perfect, it is very important.»
+- In progress: new complete matrix (`components/matrix/MatrixFull.tsx`, `lib/matrix-look.ts`, switches `matrixClassic` off / `matrixChoice` on); then the palettes; then Admin › Options.
+- 24/12 03:20, **new complete matrix DONE**: `components/matrix/MatrixFull.tsx` (disc, `MatrixHealth`, `MatrixLookSwitch`, `MatrixMap` = short version for site and app), `lib/matrix-look.ts`, chakra colours and
+  64 ages also in `MatrixStage.tsx` (3D); classic look untouched (`matrixClassic`). Looked at 390 and 1280 px with 30.04.1978, no errors. HOV APP version uses the same component, NOT looked at signed in.
