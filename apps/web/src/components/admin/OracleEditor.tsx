@@ -12,7 +12,7 @@ import { CHAKRA_NAME, ENERGY_DEFAULT, ENERGY_FIELDS } from "@/lib/energies";
 import { ARCANA, placeholderFor, type Lang } from "@/lib/tarot";
 import type { Deck } from "@/lib/decks";
 import { DecksManager } from "./DecksManager";
-import { DeckMode } from "./DeckMode";
+import { BackMode, DeckMode } from "./DeckMode";
 import type { Features } from "@/lib/features";
 import { ImageUploader } from "./ImageUploader";
 import { ZoomButton } from "./Lightbox";
@@ -24,7 +24,7 @@ type T = Record<Lang, string>;
 type Patch = Record<string, unknown>;
 
 /** Venus Tarot and numbers: images, names and meanings in three languages, over the built-in texts. */
-export function OracleEditor({ patches, d, decks, decksLimit = 3, minor, features }: { features?: Features; /** Built-in texts of the 56 minor arcana. */ minor: MinorBase; patches: Record<string, Patch>; d: AdminDict; decks: Deck[]; decksLimit?: number }) {
+export function OracleEditor({ patches, d, decks, decksLimit = 3, minor, features, cardBack = "own" }: { cardBack?: "own" | "stripes" | "frame"; features?: Features; /** Built-in texts of the 56 minor arcana. */ minor: MinorBase; patches: Record<string, Patch>; d: AdminDict; decks: Deck[]; decksLimit?: number }) {
   const t = d.oracle;
   const [tab, setTab] = useState<"decks" | "tarot" | "minor" | "numbers" | "energies" | "matrix">("decks");
   // ?tab=<name> (admin search): open that tab.
@@ -43,7 +43,7 @@ export function OracleEditor({ patches, d, decks, decksLimit = 3, minor, feature
         ))}
       </div>
 
-      {tab === "decks" && <>{features && <DeckMode features={features} />}<DecksManager decks={decks} d={d} limit={decksLimit} /></>}
+      {tab === "decks" && <>{features && <DeckMode features={features} />}<BackMode value={cardBack} own={decks.find((x) => x.is_default)?.back ?? null} /><DecksManager decks={decks} d={d} limit={decksLimit} /></>}
 
       {tab === "tarot" && (
         <>

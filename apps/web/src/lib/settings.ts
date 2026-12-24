@@ -143,6 +143,8 @@ export type SiteSettings = {
   maintenance: Maintenance;
   /** Active tarot decks visitors can choose from (0 = no limit). */
   decksLimit: number;
+  /** The back of the cards face down: each deck its own, or one for all. */
+  cardBack: "own" | "stripes" | "frame";
   /** Floating buttons: back to top and the orbit menu (Admin › Sections). */
   floatDock: FloatDock;
   /** Look of the site header (Admin › Menus › Header look). */
@@ -220,6 +222,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   mobileNav: "choice",
   maintenance: { enabled: false },
   decksLimit: 3,
+  cardBack: "own",
   floatDock: DOCK_DEFAULT,
   headerStyle: HEADER_DEFAULT,
   userMenu: USER_MENU_DEFAULT,
@@ -299,6 +302,7 @@ async function readSettings(): Promise<SiteSettings> {
       pageLook: normalizePageLook(m.page_look),
       zodiacStyle: m.zodiac_style === "emblem" ? "emblem" : "line",
       mobileNav: (["bar", "menu", "choice"] as const).find((x) => x === m.mobile_nav) ?? "choice",
+      cardBack: m.card_back === "stripes" || m.card_back === "frame" ? m.card_back : "own",
       decksLimit: Number.isFinite(Number(m.decks_limit)) && m.decks_limit !== undefined ? Math.max(0, Math.min(50, Math.round(Number(m.decks_limit)))) : 3,
       maintenance: { ...((m.maintenance as Maintenance) ?? {}), enabled: (m.maintenance as Maintenance | undefined)?.enabled === true, roles: Array.isArray((m.maintenance as Maintenance | undefined)?.roles) ? (m.maintenance as Maintenance).roles!.filter((r) => typeof r === "string").slice(0, 8) : ["admin"] },
       floatDock: normalizeDock(m.float_dock),

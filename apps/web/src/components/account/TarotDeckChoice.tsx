@@ -3,7 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { CardImage } from "@/components/matrix/CardImage";
 import { useOracle } from "@/components/matrix/OracleProvider";
-import { CardBack } from "@/components/matrix/TarotReading";
+import { CardBack } from "@/components/matrix/CardBack";
 import { deckRatio, isClassic, withDeck, type Deck } from "@/lib/decks";
 import { cn } from "@/lib/cn";
 import { pickLang } from "@/lib/tarot";

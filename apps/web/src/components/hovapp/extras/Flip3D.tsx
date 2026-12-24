@@ -1,4 +1,5 @@
 "use client";
+import { DeckBack } from "@/components/matrix/CardBack";
 import { useEffect, useState } from "react";
 import { ArcanumCard } from "@/components/matrix/ArcanumCard";
 import { useFeature } from "@/components/ui/SiteUi";
@@ -6,15 +7,9 @@ import { chime } from "@/lib/chime";
 import { cn } from "@/lib/cn";
 import type { Arcanum, Lang } from "@/lib/tarot";
 
-/** The back of a house card (the ♀ seal). */
+/** The back of the deck in use, with the line that says to turn it. */
 export function CardBack({ label }: { label?: string }) {
-  return (
-    <span className="relative block h-full w-full overflow-hidden rounded-[10px] border border-[color:var(--app-gold)]/50 bg-[radial-gradient(circle_at_50%_40%,#7A1E4E,#2A0B1D_70%)] shadow-[0_20px_50px_-20px_rgba(0,0,0,.9)]">
-      <span className="absolute inset-2 rounded-[6px] border border-[color:var(--app-gold)]/40" />
-      <span className="absolute inset-0 flex items-center justify-center font-display text-5xl text-[color:var(--app-glow)] drop-shadow-[0_0_12px_rgba(255,226,170,.7)]">♀</span>
-      {label && <span className="absolute inset-x-0 bottom-3 animate-pulse text-center text-[9px] tracking-[0.3em] text-[color:var(--app-glow)]/80 uppercase">{label}</span>}
-    </span>
-  );
+  return <span className="relative block h-full w-full rounded-[10px]"><DeckBack label={label} className="rounded-[10px]" /></span>;
 }
 
 /**

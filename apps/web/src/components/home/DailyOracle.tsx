@@ -1,4 +1,5 @@
 "use client";
+import { DeckBack } from "@/components/matrix/CardBack";
 import type { Sign } from "@hov/astro/zodiac";
 import Image, { type StaticImageData } from "next/image";
 import { useState } from "react";
@@ -85,11 +86,7 @@ export function DailyOracle({
             style={{ transform: `rotateY(${open ? 180 : 0}deg)` }}
           >
             {/* Back */}
-            <span className="absolute inset-0 grid place-items-center border border-[#C9A46A]/50 bg-[radial-gradient(ellipse_at_50%_40%,#3b2734,#0C0B0D_75%)] [backface-visibility:hidden]">
-              <span className="absolute inset-3 border border-[#C9A46A]/25" />
-              <span className="absolute inset-6 rounded-t-full border border-[#C9A46A]/20" />
-              <Mark className="h-24 w-24 text-[#C9A46A]" />
-            </span>
+            <span className="absolute inset-0 border border-[#C9A46A]/50 [backface-visibility:hidden]"><DeckBack className="rounded-none" /></span>
             {/* Front */}
             <span key={spin} className="absolute inset-0 overflow-hidden border border-[#C9A46A]/50 bg-[#0C0B0D] [backface-visibility:hidden] [transform:rotateY(180deg)]">
               <Image src={cards[sign]} alt="" fill sizes="360px" className="object-cover" />

@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { cn } from "@/lib/cn";
-import { CardBack } from "./TarotReading";
+import { CardBack } from "./CardBack";
 import { type Arcanum, type Lang } from "@/lib/tarot";
 import { deckRatio, isClassic, isPrinted } from "@/lib/decks";
 import { CardImage } from "./CardImage";

@@ -1,4 +1,5 @@
 "use client";
+import { DeckBack } from "@/components/matrix/CardBack";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
@@ -81,9 +82,7 @@ export function YesNo({ cover }: { cover?: string }) {
         </div>
         <div className="mx-auto w-[min(60vw,240px)] [perspective:1000px]">
           <div className={cn("relative aspect-[2/3] transition-transform duration-700 [transform-style:preserve-3d]", flip && "[transform:rotateY(180deg)]", draw && !flip && "animate-[hov-pop_.6s_ease-out]")}>
-            <div className="absolute inset-0 flex items-center justify-center rounded-[12px] border border-[#C9A46A]/60 bg-[radial-gradient(circle_at_50%_40%,#3A1525,#0C0B0D)] [backface-visibility:hidden]">
-              <span className="font-display text-6xl text-[#C9A46A]">♀</span>
-            </div>
+            <div className="absolute inset-0 [backface-visibility:hidden]"><DeckBack className="rounded-[12px]" /></div>
             <div className={cn("absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]", draw?.rev && "[&>div]:rotate-180")}>
               {a && <ArcanumCard a={a} lang={lang} sizes="240px" />}
             </div>

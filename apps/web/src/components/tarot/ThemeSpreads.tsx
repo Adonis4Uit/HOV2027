@@ -1,6 +1,7 @@
 "use client";
 // Ideas 47 and 60 (22/12): four spreads of four cards (love, work, new Moon, outfit). The cards lie face down and are turned one by one;
 // each opens its reading beside its place. With the house's 22 arcana or the whole deck. Site (/tarot#themes) and HOV APP (Oracle).
+import { DeckBack } from "@/components/matrix/CardBack";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { CardImage } from "@/components/matrix/CardImage";
@@ -68,7 +69,7 @@ export function ThemeSpreads() {
             <li key={`${theme}${i}`} className={cn("flex gap-4 rounded-[20px] border p-4 transition-colors xl:flex-col xl:p-5", up ? "border-gold/60" : "border-hairline")}>
               <div className="w-[112px] shrink-0 [perspective:900px] xl:mx-auto xl:w-[170px]">
                 <div className={cn("grid transition-transform duration-700 [transform-style:preserve-3d] motion-reduce:transition-none", !cards && "opacity-45")} style={{ transform: up ? "rotateY(180deg)" : "none" }}>
-                  <button type="button" disabled={!c || up} onClick={() => setOpen((o) => [...o, i])} aria-label={t("turn", { n: i + 1 })} className={cn("col-start-1 row-start-1 flex aspect-[2/3] w-full items-center justify-center rounded-[10px] border border-[#C9A46A]/60 bg-[radial-gradient(circle_at_50%_40%,#3A1525,#0C0B0D)] font-display text-4xl text-[#C9A46A] [backface-visibility:hidden]", c && !up && "animate-[hov-pop_.5s_backwards]")} style={{ animationDelay: `${i * 110}ms` }}>{i + 1}</button>
+                  <button type="button" disabled={!c || up} onClick={() => setOpen((o) => [...o, i])} aria-label={t("turn", { n: i + 1 })} className={cn("relative col-start-1 row-start-1 block aspect-[2/3] w-full rounded-[10px] [backface-visibility:hidden]", c && !up && "animate-[hov-pop_.5s_backwards]")} style={{ animationDelay: `${i * 110}ms` }}><DeckBack mark={i + 1} /></button>
                   <div aria-hidden={!up} className={cn("col-start-1 row-start-1 [backface-visibility:hidden] [transform:rotateY(180deg)]", c?.rev && "[&>div]:rotate-180")}>{a && up && <div className="relative aspect-[2/3] overflow-hidden rounded-[10px] bg-[#F3EEE6] shadow-[0_16px_36px_-18px_rgba(0,0,0,.6)] ring-1 ring-[#C9A46A]/50"><CardImage src={a.image} alt={a.title[lang]} sizes="170px" fit={classic(a.n) ? "contain" : "cover"} /></div>}</div>
                 </div>
               </div>

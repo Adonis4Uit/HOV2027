@@ -13,7 +13,7 @@ import { ImageUploader } from "./ImageUploader";
 import { useLightbox } from "./Lightbox";
 import { useToast } from "./Toaster";
 import { useLocale } from "next-intl";
-import { CardBack } from "@/components/matrix/TarotReading";
+import { CardBack } from "@/components/matrix/CardBack";
 import { btnGhost, btnPrimary, Card, Field, inputClass, textareaClass } from "./ui";
 import { SourceBadge } from "./SourceBadge";
 
@@ -134,17 +134,14 @@ function DeckForm({ deck, d, onCreated }: { deck: Deck; d: AdminDict; onCreated:
       <div className="space-y-4 xl:sticky xl:top-6 xl:self-start">
         <Card title={t.cover}><ImageUploader value={one(v.cover)} onChange={(x) => setV({ ...v, cover: x[0] ?? null })} folder="decks/covers" max={1} labels={{ upload: d.common.upload, uploading: d.common.uploading, help: "2:3" }} /></Card>
         <Card title={t.back}>
-          <ImageUploader value={one(v.back)} onChange={(x) => setV({ ...v, back: x[0] ?? null })} folder="decks/backs" max={1} labels={{ upload: d.common.upload, uploading: d.common.uploading, help: "2:3" }} />
+          <ImageUploader value={v.back?.startsWith("#") ? [] : one(v.back)} onChange={(x) => setV({ ...v, back: x[0] ?? null })} folder="decks/backs" max={1} labels={{ upload: d.common.upload, uploading: d.common.uploading, help: "2:3" }} />
           {/* Ready backs of the house + the one drawn in code (no picture). Pick one, then Save. */}
           <p className="mt-4 mb-2 text-xs opacity-60">{BACKS_T.pick[lng]}</p>
-          <div className="grid grid-cols-5 gap-2">
-            <button type="button" onClick={() => setV({ ...v, back: null })} className={cn("relative aspect-[2/3] overflow-hidden rounded-md border-2", !v.back ? "border-[#B08D57]" : "border-transparent")} title={BACKS_T.drawn[lng]}>
-              <CardBack />
-              <span className="absolute inset-x-0 bottom-0 bg-black/60 py-0.5 text-center text-[9px] text-white">{BACKS_T.drawn[lng]}</span>
-            </button>
-            {BACK_PRESETS.map((u, i) => (
-              <button key={u} type="button" onClick={() => setV({ ...v, back: u })} className={cn("relative aspect-[2/3] overflow-hidden rounded-md border-2", v.back === u ? "border-[#B08D57]" : "border-transparent")} title={`${BACKS_T.house[lng]} ${i + 1}`}>
-                <CardBack src={u} />
+          <div className="grid grid-cols-4 gap-x-2 gap-y-3">
+            {[...(ownBack(deck.slug) ? [[ownBack(deck.slug), BACKS_T.own[lng]] as const] : []), [null, BACKS_T.stripes[lng]] as const, ["#frame", BACKS_T.frame[lng]] as const, ...BACK_PRESETS.filter((u) => u !== ownBack(deck.slug)).map((u, i) => [u, `${BACKS_T.house[lng]} ${i + 1}`] as const)].map(([u, name]) => (
+              <button key={u ?? "stripes"} type="button" aria-pressed={(v.back ?? null) === u} onClick={() => setV({ ...v, back: u })} className="text-left">
+                <span className={cn("relative block aspect-[2/3] overflow-hidden rounded-[11px] border-2", (v.back ?? null) === u ? "border-[#B08D57]" : "border-transparent")}><CardBack src={u} /></span>
+                <span className="mt-1 block text-[12px] leading-tight">{name}</span>
               </button>
             ))}
           </div>
@@ -236,8 +233,12 @@ export const BACK_PRESETS = [
   "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/decks/venus-back-hov.png#logo",
   ...[1, 2, 3].map((n) => `https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/decks/venus-back-${n}.png`),
 ];
+/** The back made for a ready deck: what «its own» brings back. */
+const ownBack = (slug: string) => (slug === "venus" ? BACK_PRESETS[0]! : ["angels", "atelier-sketch", "celeste", "noir-deco", "rose-baroque"].includes(slug) ? `/media/decks/${slug}/back.webp` : null);
 const BACKS_T = {
   pick: { pl: "Gotowe rewersy (kliknij, potem Zapisz)", en: "Ready backs (click, then Save)", it: "Dorsi pronti (clicca, poi Salva)" },
-  drawn: { pl: "Rysowany", en: "Drawn", it: "Disegnato" },
+  own: { pl: "Swój", en: "Its own", it: "Il suo" },
+  stripes: { pl: "W paski z ♀", en: "Striped with ♀", it: "A righe con ♀" },
+  frame: { pl: "Złota ramka", en: "Gold frame", it: "Cornice d'oro" },
   house: { pl: "Rewers", en: "Back", it: "Dorso" },
 } as const;

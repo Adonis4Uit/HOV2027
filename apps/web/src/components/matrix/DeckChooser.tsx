@@ -7,7 +7,7 @@ import { deckRatio, isClassic } from "@/lib/decks";
 import { pickLang } from "@/lib/tarot";
 import { CardImage } from "./CardImage";
 import { useOracle } from "./OracleProvider";
-import { CardBack } from "./TarotReading";
+import { CardBack } from "./CardBack";
 
 /**
  * «Which deck do you want to see?», before the first card (owner's request 22/12): the decks switched on in the dashboard,

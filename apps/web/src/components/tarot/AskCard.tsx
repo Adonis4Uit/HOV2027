@@ -1,6 +1,7 @@
 "use client";
 // «Ask the card» (idea 28): one arcanum, as many questions as you like. The answers are the card's own texts (Admin › Oracle and
 // the 22 energies), chosen by the subject of the question. Everything happens in the browser: questions are not sent anywhere.
+import { DeckBack } from "@/components/matrix/CardBack";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { DeckFace } from "@/components/matrix/DeckBits";
@@ -33,7 +34,7 @@ export function AskCard({ talk }: { talk: CardTalk }) {
         <div className="mx-auto w-full max-w-[230px] md:max-w-none">
           <button type="button" onClick={draw} aria-label={n ? t("again") : t("draw")} className="group block w-full [perspective:1100px]">
             <span key={n} className={cn("relative block aspect-[2/3] overflow-hidden rounded-2xl border border-[#C9A46A]/50 shadow-[0_30px_60px_-20px_rgba(0,0,0,.8)] transition-transform duration-500 group-hover:-translate-y-1", n > 0 && "hov-askcard")}>
-              {a ? <DeckFace n={n} sizes="300px" className="absolute inset-0" /> : <span className="absolute inset-0 grid place-items-center bg-[repeating-linear-gradient(45deg,#4a1a3a_0_10px,#3d1530_10px_20px)]"><span className="font-display text-7xl text-[#E3C287]">♀</span></span>}
+              {a ? <DeckFace n={n} sizes="300px" className="absolute inset-0" /> : <DeckBack className="rounded-none" />}
             </span>
           </button>
           <button type="button" onClick={draw} className="mt-5 min-h-12 w-full rounded-full bg-[#C9A46A] px-6 text-[15px] text-[#1A0A14] hover:bg-[#d8b67e]">{n ? t("again") : t("draw")}</button>

@@ -22,7 +22,9 @@ export async function getOracle(): Promise<OracleData & { patches: OraclePatches
   } catch {
     /* built-in deck */
   }
-  return { arcana: applyArcanaPatches(tarot), numbers: applyNumberPatches(nums), decks: pickable(await getDecks(), (await getSettings()).decksLimit), patches: { tarot, nums } };
+  const s = await getSettings(), all = s.cardBack === "own" ? undefined : s.cardBack === "frame" ? "#frame" : null;
+  const decks = pickable(await getDecks(), s.decksLimit).map((d) => (all === undefined ? d : { ...d, back: all }));
+  return { arcana: applyArcanaPatches(tarot), numbers: applyNumberPatches(nums), decks, patches: { tarot, nums } };
 }
 
 /** Lookup helpers over the edited deck, for server pages. */
