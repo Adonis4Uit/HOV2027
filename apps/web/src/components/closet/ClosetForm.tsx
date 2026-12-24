@@ -8,6 +8,7 @@ import { useBought } from "@/components/lab/LabAccount";
 import { allYear, CLOSET_KINDS, CLOSET_OCCASIONS, CLOSET_TYPES, FABRIC_GROUPS, hueIndex, SEASONS, shrink, SWATCHES, type ClosetItem, type ClosetKind } from "@/lib/closet";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { Garment } from "@/components/venus/Garment";
 import { ColourPicker } from "./ColourPicker";
 
 export type Draft = Omit<ClosetItem, "id" | "worn" | "cared_at" | "created_at"> & { id?: string };
@@ -16,11 +17,12 @@ const FABRICS = new Set<string>(Object.values(FABRIC_GROUPS).flat()), HEX = /^#[
 const known = (o: string) => (CLOSET_OCCASIONS as readonly string[]).includes(o);
 export const typeName = (t: ReturnType<typeof useTranslations<"Closet">>, x: { kind: ClosetKind; type?: string | null }) => (!x.type ? t(`kinds.${x.kind}`) : CLOSET_TYPES[x.kind].includes(x.type) ? t(`types.${x.type}` as "types.coat") : x.type);
 
-export function Pic({ x, className }: { x: Pick<ClosetItem, "thumb" | "name" | "colors">; className?: string }) {
+/** The photo of a piece; without one, our drawing of that garment in its first colour, with all its colours as dots. */
+export function Pic({ x, className }: { x: Pick<ClosetItem, "thumb" | "name" | "colors"> & Partial<Pick<ClosetItem, "kind" | "type">>; className?: string }) {
   return (
     <span className={cn("relative block overflow-hidden rounded-2xl bg-current/[0.06]", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {x.thumb ? <img src={x.thumb} alt={x.name} className="absolute inset-0 h-full w-full object-cover" /> : <span aria-hidden className="absolute inset-0 flex">{(x.colors.length ? x.colors : ["#b9b6b1"]).map((c) => <span key={c} className="h-full flex-1" style={{ background: c }} />)}</span>}
+      {x.thumb ? <img src={x.thumb} alt={x.name} className="absolute inset-0 h-full w-full object-cover" /> : <span aria-hidden className="absolute inset-0 grid place-items-center bg-[#F4ECDF]"><Garment p={{ id: x.name, kind: x.kind ?? "other", type: x.type ?? null, fabric: null, ink: { hex: x.colors[0] ?? "#B9B6B1" } }} className="aspect-square w-3/5 max-w-full" />{x.colors.length > 1 && <span className="absolute inset-x-0 bottom-[6%] flex justify-center gap-1.5">{x.colors.slice(0, 5).map((c) => <span key={c} className="h-3 w-3 rounded-full ring-1 ring-black/15" style={{ background: c }} />)}</span>}</span>}
     </span>
   );
 }

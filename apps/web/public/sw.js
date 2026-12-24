@@ -21,6 +21,10 @@ self.addEventListener("activate", (e) => {
   );
 });
 
+/** The page as it is now: the browser's own copy is only used after asking the site («304, nothing new»). Without this a returning
+    visitor saw the page of her last visit, even after a publication. */
+const live = (req) => fetch(req, { cache: "no-cache" }).catch((x) => { if (x && x.name === "TypeError" && self.navigator.onLine !== false) return fetch(req); throw x; });
+
 const packMeta = () => caches.open(PACK).then((c) => c.match("/__pack/meta")).then((r) => (r ? r.json() : null)).catch(() => null);
 /** Asked by a page of the app. A picture of another address hides its page: without a network any of them may be. */
 const fromApp = (req) => self.navigator.onLine === false || askedByApp(req);
@@ -77,7 +81,7 @@ async function appDoc(url, meta) {
 /** A page of the app: the live one; the copy when the network fails or has not answered after six seconds. */
 async function appPage(req, url) {
   const meta = await packMeta();
-  const net = fetch(req).then((res) => {
+  const net = live(req).then((res) => {
     if (res.ok && res.type === "basic") {
       const copy = res.clone();
       caches.open(V).then((c) => c.put(url.pathname, copy)).catch(() => undefined);
@@ -137,7 +141,7 @@ self.addEventListener("fetch", (e) => {
   }
   if (req.mode === "navigate") {
     e.respondWith(
-      fetch(req)
+      live(req)
         .then((res) => {
           if (res.ok) {
             const copy = res.clone();

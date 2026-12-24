@@ -1,6 +1,6 @@
 "use client";
 import type { Sign } from "@hov/astro/zodiac";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useMyChart } from "@/components/hovapp/useMyChart";
@@ -10,6 +10,8 @@ import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { type CapsulePiece, volumeColours, VOLUMES } from "@/lib/venus-looks";
 import { type SwatchFx, swatchStyle } from "@/lib/venus-traits";
+import { pieceName } from "@/lib/closet-names";
+import { Garment } from "./Garment";
 
 type C = { hex: string; name?: string; img?: string; fx?: SwatchFx; hex2?: string };
 
@@ -40,7 +42,7 @@ const read = (): Record<string, string[]> => { try { return (JSON.parse(localSto
 
 /** Twelve pieces of a Venus, «I have it» / «missing»: ticks stay in this browser, what is already in the member's wardrobe is ticked by itself. */
 export function Capsule({ sign, pieces, colours, shop, app }: { sign: Sign; pieces: CapsulePiece[]; colours: C[]; shop: boolean; app?: boolean }) {
-  const t = useTranslations("VenusLooks"), tc = useTranslations("Closet"), { user } = useAuth(), [mine, setMine] = useState<string[]>([]), [closet, setCloset] = useState<Set<string>>(new Set()), [only, setOnly] = useState(false);
+  const lc = useLocale(), t = useTranslations("VenusLooks"), tc = useTranslations("Closet"), { user } = useAuth(), [mine, setMine] = useState<string[]>([]), [closet, setCloset] = useState<Set<string>>(new Set()), [only, setOnly] = useState(false);
   useEffect(() => setMine(read()[sign] ?? []), [sign]);
   useEffect(() => { if (!user) return; void supabaseBrowser().from("closet_items" as never).select("type").then(({ data }) => setCloset(new Set(((data as unknown as { type: string | null }[] | null) ?? []).map((x) => x.type ?? "")))); }, [user]);
   const has = useMemo(() => new Set(pieces.filter((p) => mine.includes(p.type) || closet.has(p.type)).map((p) => p.type)), [pieces, mine, closet]);
@@ -53,8 +55,8 @@ export function Capsule({ sign, pieces, colours, shop, app }: { sign: Sign; piec
       {has.size === 12 && <p className="mt-5 font-display text-2xl">{t("done")}</p>}
       <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{list.map((p) => { const c = colours[p.colour % colours.length]!, yes = has.has(p.type), auto = closet.has(p.type); return (
         <li key={p.type}><button type="button" aria-pressed={yes} disabled={auto} onClick={() => flip(p.type)} className={cn("grid h-full min-h-[88px] w-full grid-cols-[4rem_minmax(0,1fr)_1.75rem] items-center gap-4 rounded-[18px] border p-3 text-left transition-colors", yes ? "border-gold bg-gold/10" : cn(line, "hover:border-gold"))}>
-          <span className={cn("h-16 w-16 rounded-xl border", line)} style={swatchStyle(c)} />
-          <span className="min-w-0"><span className="block text-[14px] opacity-65">{tc(`kinds.${p.kind}`)}</span><span className="block font-display text-[21px] leading-tight">{cap(tc(`types.${p.type}` as "types.shirt").split(",")[0]!)}</span><span className="mt-0.5 block text-[14.5px] leading-snug opacity-75">{[c.name, tc(`fabrics.${p.fabric}` as "fabrics.silk").split(",")[0]!.toLowerCase()].filter(Boolean).join(", ")}</span><span className={cn("mt-1 block text-[14px]", yes ? "text-gold" : "opacity-60")}>{auto ? t("inCloset") : yes ? t("have") : t("miss")}</span></span>
+          <span className="grid h-20 w-16 place-items-center rounded-xl bg-[#F4ECDF]"><Garment p={{ id: p.type, kind: p.kind, type: p.type, fabric: p.fabric, ink: c }} className="h-14 w-14" /></span>
+          <span className="min-w-0"><span className="block text-[14px] opacity-65">{tc(`kinds.${p.kind}`)}</span><span className="block font-display text-[21px] leading-tight">{cap(pieceName(lc, p.type, tc(`types.${p.type}` as "types.shirt").split(",")[0]!))}</span><span className="mt-0.5 block text-[14.5px] leading-snug opacity-75">{[c.name, tc(`fabrics.${p.fabric}` as "fabrics.silk").split(",")[0]!.toLowerCase()].filter(Boolean).join(", ")}</span><span className={cn("mt-1 block text-[14px]", yes ? "text-gold" : "opacity-60")}>{auto ? t("inCloset") : yes ? t("have") : t("miss")}</span></span>
           <span aria-hidden className={cn("grid h-7 w-7 place-items-center rounded-full border", yes ? "border-gold bg-[#C9A46A] text-[#1A0A14]" : line)}>{yes && <Icon name="check" className="h-4 w-4" />}</span>
         </button></li>
       ); })}</ul>

@@ -1,7 +1,7 @@
 "use client";
 // Idea V18: the outfit machine. Three real cylinders in CSS 3D with the capsule of a Venus (or the member's own wardrobe): lever, button, finger, arrows; one piece can be held.
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useMyChart } from "@/components/hovapp/useMyChart";
@@ -9,11 +9,12 @@ import { Icon } from "@/components/icons/Icon";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { pieceName } from "@/lib/closet-names";
 import { CLOSET_TYPES, type ClosetItem, FABRIC_GROUPS } from "@/lib/closet";
-import { garmentOf, maskOf } from "@/lib/garments";
 import { capsuleReels, closetReels, type Ink, isDark, lookPicture, moodOf, type Piece } from "@/lib/look-machine";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { swatchStyle } from "@/lib/venus-traits";
+import { Garment } from "./Garment";
 
 const KEY = "hov.looks.v1", MAX = 12;
 type Saved = { s: Sign; own?: boolean; p: string[] };
@@ -21,14 +22,6 @@ const readSaved = (): Saved[] => { try { const x = JSON.parse(localStorage.getIt
 const calm = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 const TYPES = new Set<string>(Object.values(CLOSET_TYPES).flat()), FABRICS = new Set<string>([...Object.values(FABRIC_GROUPS).flat(), "other"]);
-
-/** A garment drawn by us and filled with the real fabric of the sign; a piece of the wardrobe shows its own photo. */
-export function Garment({ p, className }: { p: Piece; className?: string }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  if (p.thumb) return <img src={p.thumb} alt="" draggable={false} className={cn("rounded-[14%] object-cover", className)} />;
-  const d = garmentOf(p.type, p.kind), m = maskOf(d);
-  return <span aria-hidden className={cn("relative block", className)}><span className="absolute inset-0" style={{ ...swatchStyle(p.ink), maskImage: m, WebkitMaskImage: m, maskSize: "100% 100%", WebkitMaskSize: "100% 100%" }} /><svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={d.b} stroke="rgba(20,10,16,.32)" strokeWidth=".7" /><path d={d.l} stroke={isDark(p.ink.hex) ? "rgba(255,255,255,.6)" : "rgba(20,10,16,.5)"} strokeWidth="1.2" /></svg></span>;
-}
 
 /** One cylinder. `to` is the step it must reach (it only grows or shrinks; the piece in front is step mod number of pieces). */
 function Reel({ list, to, ms, onStop, onNudge, label, up, down }: { list: Piece[]; to: number; ms: number; onStop: () => void; onNudge: (to: number) => void; label: string; up: string; down: string }) {
@@ -76,7 +69,7 @@ function Reel({ list, to, ms, onStop, onNudge, label, up, down }: { list: Piece[
 
 const DARK = "bg-[radial-gradient(120%_90%_at_85%_0%,#3a1230_0%,#160d14_60%)] text-[#F3E9DD]";
 export function LookMachine({ colours, signs, signsIn, shop, app }: { colours: Record<Sign, Ink[]>; signs: Record<string, string>; signsIn: Record<string, string>; shop: boolean; app?: boolean }) {
-  const t = useTranslations("LookMachine"), tc = useTranslations("Closet"), { user } = useAuth(), { chart } = useMyChart();
+  const lc = useLocale(), t = useTranslations("LookMachine"), tc = useTranslations("Closet"), { user } = useAuth(), { chart } = useMyChart();
   const [sign, setSign] = useState<Sign>("libra"), [chosen, setChosen] = useState(false), [own, setOwn] = useState(false), [items, setItems] = useState<ClosetItem[] | null>(null);
   const [to, setTo] = useState([0, 0, 0]), [ms, setMs] = useState([0, 0, 0]), [hold, setHold] = useState([false, false, false]), [run, setRun] = useState([false, false, false]), [pull, setPull] = useState(false), [spun, setSpun] = useState(false);
   const [saved, setSaved] = useState<Saved[]>([]), [busy, setBusy] = useState(false), [canShare, setCanShare] = useState(false), head = useRef<HTMLHeadingElement>(null);
@@ -88,7 +81,7 @@ export function LookMachine({ colours, signs, signsIn, shop, app }: { colours: R
   const mine = useMemo(() => closetReels(items ?? []), [items]), ready = mine.every((r) => r.length > 0), reels = useMemo(() => (own && ready ? mine : capsuleReels(sign, colours[sign])), [own, ready, mine, sign, colours]);
   const at = reels.map((r, i) => mod(Math.round(to[i]!), r.length)), look = reels.map((r, i) => r[at[i]!]!) as [Piece, Piece, Piece], total = reels.reduce((a, r) => a * r.length, 1), number = at[0]! + at[1]! * reels[0]!.length + at[2]! * reels[0]!.length * reels[1]!.length + 1, moving = run.some(Boolean);
   const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1), first = (x: string) => x.split(",")[0]!;
-  const nameOf = (p: Piece) => p.name || (p.type ? (TYPES.has(p.type) ? cap(first(tc(`types.${p.type}` as "types.shirt"))) : cap(p.type)) : tc(`kinds.${p.kind}`));
+  const nameOf = (p: Piece) => p.name || (p.type ? (TYPES.has(p.type) ? cap(pieceName(lc, p.type, first(tc(`types.${p.type}` as "types.shirt")))) : cap(p.type)) : tc(`kinds.${p.kind}`));
   const infoOf = (p: Piece) => [p.ink.name, p.fabric ? (FABRICS.has(p.fabric) ? first(tc(`fabrics.${p.fabric}` as "fabrics.silk")).toLowerCase() : p.fabric) : ""].filter(Boolean).join(", ");
   const mood = moodOf(look.map((p) => p.ink.hex)), dress = look[1].kind === "dress", note = dress ? (look[0].kind === "outer" ? "dressOuter" : "dressTop") : look[0].kind === "outer" ? "outer" : null;
   const isSaved = saved.some((x) => x.s === sign && !!x.own === own && x.p.join() === look.map((p) => p.id).join());
