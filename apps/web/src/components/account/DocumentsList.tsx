@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { finder } from "@/lib/find";
 
 export type Doc = { id: string; kind: "report" | "reading" | "order"; title: string; number: string; date: string; dateLabel: string; href: string; status: string };
 const ICON: Record<Doc["kind"], IconName> = { report: "journal", reading: "reading", order: "orders" };
@@ -13,8 +14,8 @@ export function DocumentsList({ docs, labels }: { docs: Doc[]; labels: { search:
   const [q, setQ] = useState("");
   const [k, setK] = useState<Doc["kind"] | null>(null);
   const list = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    return docs.filter((d) => (!k || d.kind === k) && (!s || `${d.title} ${d.number} ${d.dateLabel}`.toLowerCase().includes(s)));
+    const hit = finder(q);
+    return docs.filter((d) => (!k || d.kind === k) && (!hit || hit(`${d.title} ${d.number} ${d.dateLabel}`)));
   }, [docs, q, k]);
   return (
     <div>

@@ -1,7 +1,7 @@
 import { fabricOf } from "./fabrics";
 
 /** Words that find a garment in the three languages also when nobody has translated it: its fabric and its kind. */
-const FABRIC: Record<string, string> = { silk: "seta jedwab silk", wool: "lana wełna wool", cashmere: "cashmere kaszmir", linen: "lino len linen", cotton: "cotone bawełna cotton", velvet: "velluto aksamit velvet", leather: "pelle cuoio skóra leather", fur: "pelliccia futro fur", lace: "pizzo koronka lace", beads: "paillettes perline cekiny koraliki sequins beads", denim: "denim jeans", synthetic: "metallico metalik metallic" };
+const FABRIC: Record<string, string> = { silk: "seta jedwab jedwabny silk", wool: "lana wełna wełniany wool woollen", cashmere: "cashmere kaszmir kaszmirowy", linen: "lino len lniany linen", cotton: "cotone bawełna bawełniany cotton", velvet: "velluto aksamit aksamitny velvet", leather: "pelle cuoio skóra skórzany leather", fur: "pelliccia futro futrzany fur", lace: "pizzo koronka koronkowy lace", beads: "paillettes perline cekiny koraliki sequins beads", denim: "denim jeans jeansowy dżins", synthetic: "metallico metalik metaliczny metallic" };
 const KIND: Record<string, string> = {
   dresses: "abito abiti vestito vestiti sukienka sukienki suknia suknie dress dresses gown", coats: "cappotto cappotti giaccone soprabito płaszcz płaszcze coat coats outerwear", tailoring: "giacca giacche blazer completo tailleur marynarka żakiet garnitur jacket suit tailoring",
   tops: "top camicia camicie blusa bluse maglia bluzka bluzki koszula koszule shirt blouse", knitwear: "maglione maglioni maglieria cardigan sweter swetry dzianina sweater knitwear jumper", accessories: "accessorio accessori akcesorium akcesoria dodatki accessory accessories",

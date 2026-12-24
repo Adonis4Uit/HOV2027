@@ -3197,3 +3197,5 @@ why some numbers differ, where our calculation comes from, a check against that 
   count, any order, root of the word at the start of a word. New `lib/piece-words.ts` (`pieceKeys`): kind, fabric and Venus signs of a garment in the three
   languages, shared by the shop and by `/api/search-index`. Used in: SearchPalette, ShopBrowser, HelpCentre (ranked answers, marks), JournalBrowser, the two
   Glossaries, TarotExtras, AppExplore. **A new search box uses `finder`, never `toLowerCase().includes`.** `globals.css`: thin «clear» cross in `type=search`.
+- 24/12 20:35 — live check of 341ac7c (build completed, 0 missing): searches right in it/pl. Added the adjectives of the fabrics in Polish («lniane»,
+  «skórzany») and four-letter words that change the last letter («nera» → «nero»). Same search in the Documents of the account.
