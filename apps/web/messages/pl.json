@@ -9913,7 +9913,13 @@
     "kicker": "Całe niebo, nie tylko znak",
     "title": "Co mówią wasze nieba, gdy są razem",
     "lead": "Porównujemy wszystkie planety dwóch osób, albo grupy do sześciu. Wystarczą daty urodzenia; z godziną i miejscem wynik jest dokładniejszy.",
-    "kind": "Cena całego looku",
+    "kind": {
+      "label": "Co was łączy",
+      "couple": "Para",
+      "friends": "Przyjaźń",
+      "family": "Rodzina",
+      "work": "Praca"
+    },
     "person": "Osoba {n}",
     "name": "Imię",
     "date": "Data urodzenia",
@@ -9925,7 +9931,7 @@
     "timeNeedsCity": "Do godziny potrzebne jest też miasto, inaczej liczymy tylko z daty.",
     "me": "Ja",
     "saved": "Z moich paszportów",
-    "add": "Razem {price} zamiast {was}",
+    "add": "Dodaj osobę",
     "remove": "Usuń",
     "go": "Zobacz wynik",
     "wait": "Liczymy…",
@@ -9990,7 +9996,7 @@
       "mars-ascendant": "Iskra: obecność jednego porusza drugie.",
       "ascendant-ascendant": "Jak wyglądacie obok siebie, gdy wchodzicie razem."
     },
-    "line": "Cały look · {n} różne rodzaje · −{p}%",
+    "line": "{pa} ({a}) i {pb} ({b})",
     "none": "Brak ścisłych spotkań: każde z was zachowuje swoje niebo.",
     "wheel": "Dwa horoskopy na jednym kole: w środku {a}, na zewnątrz {b}",
     "inside": "w środku",
@@ -10007,8 +10013,7 @@
     "openPair": "Dotknij dwójki, aby zobaczyć szczegóły.",
     "note": "To zabawa ze stylem i niebem, nie wyrok o ludziach.",
     "dateNight": "Stylizacja na wieczór we dwoje",
-    "matrix": "Zgodność w Matrycy",
-    "soon": "{n, plural, one {Jeszcze jedna rzecz innego rodzaju} few {Jeszcze # rzeczy innego rodzaju} other {Jeszcze # rzeczy innego rodzaju}} i cały look kosztuje {p}% mniej."
+    "matrix": "Zgodność w Matrycy"
   },
   "SkyLine": {
     "title": "Moje niebo w czasie",
@@ -15671,5 +15676,11 @@
     "saved": "Zapisano na Twoim koncie.",
     "error": "Nie zapisano. Spróbuj ponownie.",
     "reset": "Wróć do wyglądu domu"
+  },
+  "LookPrice": {
+    "kind": "Cena całego looku",
+    "add": "Razem {price} zamiast {was}",
+    "line": "Cały look · {n} różne rodzaje · −{p}%",
+    "soon": "{n, plural, one {Jeszcze jedna rzecz innego rodzaju} few {Jeszcze # rzeczy innego rodzaju} other {Jeszcze # rzeczy innego rodzaju}} i cały look kosztuje {p}% mniej."
   }
 }

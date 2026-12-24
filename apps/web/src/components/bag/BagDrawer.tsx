@@ -19,7 +19,7 @@ export function BagDrawer() {
   const t = useTranslations("Bag");
   const locale = useLocale();
   const { items, open, setOpen, remove, currency, priceOf, itemPrice } = useBag();
-  const [mounted, setMounted] = useState(false), keep = useBagKeep(), tt = useTranslations("Together"), tc = useTranslations("Checkout"), ts = useTranslations("SignsIn");
+  const [mounted, setMounted] = useState(false), keep = useBagKeep(), tt = useTranslations("LookPrice"), tc = useTranslations("Checkout"), ts = useTranslations("SignsIn");
   const joined = useTogether(items.map((i) => i.id), currency, open);
   const pathname = usePathname();
   useEffect(() => setMounted(true), []);

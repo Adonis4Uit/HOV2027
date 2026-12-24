@@ -13,7 +13,7 @@ export type LookPiece = { item: BagItem; price: React.ReactNode; category: strin
 /** «Complete the look»: the piece of the page and two or three pieces of other categories that go with it, one tap for all. */
 export function CompleteLook({ main, pieces }: { main: BagItem | null; pieces: LookPiece[] }) {
   const t = useTranslations("Shop.product");
-  const { add, has, setOpen, enabled, currency, itemPrice } = useBag(), locale = useLocale(), tt = useTranslations("Together");
+  const { add, has, setOpen, enabled, currency, itemPrice } = useBag(), locale = useLocale(), tt = useTranslations("LookPrice");
   const notice = useNotice();
   const all = [...(main ? [main] : []), ...pieces.map((p) => p.item)], q = useTogether(all.map((i) => i.id), currency, enabled && all.length > 1), off = q && q.kind !== "soon" ? q.amount : 0, sum = all.reduce((s, i) => s + itemPrice(i), 0);
   if (!pieces.length) return null;

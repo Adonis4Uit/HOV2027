@@ -9913,7 +9913,13 @@
     "kicker": "Tutto il cielo, non solo il segno",
     "title": "Cosa dicono i vostri cieli insieme",
     "lead": "Confrontiamo tutti i pianeti di due persone, o di un gruppo fino a sei. Bastano le date di nascita; con ora e luogo è più preciso.",
-    "kind": "Prezzo del look completo",
+    "kind": {
+      "label": "Cosa vi lega",
+      "couple": "Coppia",
+      "friends": "Amicizia",
+      "family": "Famiglia",
+      "work": "Lavoro"
+    },
     "person": "Persona {n}",
     "name": "Nome",
     "date": "Data di nascita",
@@ -9925,7 +9931,7 @@
     "timeNeedsCity": "Con l'ora serve anche la città, altrimenti usiamo solo la data.",
     "me": "Io",
     "saved": "Dai miei passaporti",
-    "add": "Insieme {price} invece di {was}",
+    "add": "Aggiungi una persona",
     "remove": "Togli",
     "go": "Guarda il risultato",
     "wait": "Calcolo in corso…",
@@ -9990,7 +9996,7 @@
       "mars-ascendant": "Una scintilla: la presenza di uno smuove l'altro.",
       "ascendant-ascendant": "Come apparite insieme quando entrate."
     },
-    "line": "Look completo · {n} tipi diversi · −{p}%",
+    "line": "{pa} ({a}) e {pb} ({b})",
     "none": "Nessun incontro stretto: ognuno tiene il suo cielo.",
     "wheel": "Due temi su una sola ruota: dentro {a}, fuori {b}",
     "inside": "dentro",
@@ -10007,8 +10013,7 @@
     "openPair": "Tocca una coppia di nomi per vedere i dettagli.",
     "note": "È un gioco di stile e di cielo, non un giudizio sulle persone.",
     "dateNight": "Vestirsi per una serata insieme",
-    "matrix": "Affinità nella Matrice",
-    "soon": "{n, plural, one {Ancora un capo di un altro tipo} other {Ancora # capi di altri tipi}} e il look completo costa il {p}% in meno."
+    "matrix": "Affinità nella Matrice"
   },
   "SkyLine": {
     "title": "Il mio cielo nel tempo",
@@ -15671,5 +15676,11 @@
     "saved": "Salvato nel tuo account.",
     "error": "Non salvato. Riprova.",
     "reset": "Torna all'aspetto della casa"
+  },
+  "LookPrice": {
+    "kind": "Prezzo del look completo",
+    "add": "Insieme {price} invece di {was}",
+    "line": "Look completo · {n} tipi diversi · −{p}%",
+    "soon": "{n, plural, one {Ancora un capo di un altro tipo} other {Ancora # capi di altri tipi}} e il look completo costa il {p}% in meno."
   }
 }

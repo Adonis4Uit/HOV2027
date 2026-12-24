@@ -21,6 +21,7 @@
 
 - [ ] N39. (sì di Adonis 24/12 18:58) Testi dei capi in tre lingue: **codice pronto il 24/12 alle 19:40**; manca un passo di Adonis: lanciare in Supabase › SQL Editor il file `supabase/sql/2026-12-24_piece_texts_i18n.sql` e scrivere «fatto». Poi rileggere le traduzioni polacche e italiane dei 15 capi (Admin › Capi › «Testi da completare»). Guida: `docs/it/NEGOZIO-E-CLUB.md`.
 - [x] N40. (24/12, trovato lavorando a N39) «Visti di recente» si cancellava da solo quando il cliente accettava le statistiche; nelle email «un capo per la tua Venere» e «promemoria della borsa» usciva il prezzo pieno anche con il saldo.
+- [x] N41. (24/12 19:15, trovato nel registro di pubblicazione) Astrologia › Due oroscopi a confronto: al posto di «Coppia, Amicizia, Famiglia, Lavoro» uscivano nomi in codice dal pomeriggio del 24/12. Corretto, con un controllo automatico nuovo da fare prima di ogni pubblicazione.
 
 **Non scelte, restano in attesa:** 2, 14, 15, 16, 22, 23, 29, 32, 39, 43
 

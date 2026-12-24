@@ -64,7 +64,7 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
   const capsuleOff = capsule ? Math.min(capsule.amount, Math.max(subtotal - codeOff, 0)) : 0;
   const discount = codeOff + capsuleOff;
   const total = Math.max(subtotal - discount, 0) + ship;
-  const tsg = useTranslations("SignsIn"), tt = useTranslations("Together");
+  const tsg = useTranslations("SignsIn"), tt = useTranslations("LookPrice");
   const apply = () =>
     startCheck(async () => {
       setCodeMsg("");
