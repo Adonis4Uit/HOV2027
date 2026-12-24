@@ -63,6 +63,7 @@ export const APP_ITEMS: AppItem[] = [
   { key: "flower", cat: "sky", href: "/hovapp/flower", icon: "gift", t: "more.flower", feature: "birthFlower", img: "decor.coupes", star: true },
   { key: "rituals", cat: "sky", href: "/hovapp/rituals", icon: "moon", t: "more.rituals", feature: "rituals", img: "moon.0", star: true },
   { key: "audio", cat: "sky", href: "/hovapp/audio", icon: "star", t: "more.audio", feature: "weeklyAudio", img: "decor.night-window" },
+  { key: "stains", cat: "style", href: "/hovapp/stains", icon: "drops", t: "more.stains", feature: "stainAid", img: "guide.care", star: true },
   { key: "question", cat: "house", href: "/hovapp/question", icon: "users", t: "more.question", feature: "weekQuestion", img: "decor.salon-room", star: true },
   { key: "vintage", cat: "house", href: "/hovapp/vintage", icon: "search", t: "more.vintage", feature: "vintageNear", img: "decor.trunk", star: true },
   { key: "paths", cat: "house", href: "/hovapp/paths", icon: "journal", t: "more.paths", feature: "readingPaths", img: "decor.letters", star: true },

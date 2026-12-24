@@ -30,6 +30,8 @@ export function guessCurrency(): Currency {
 
 /** The visitor's own choice, or the guess when they have not chosen (and the guess is switched on). */
 export function startCurrency(geo: boolean): Currency {
+  // From Google or Pinterest: the price shown there is the price shown here.
+  try { const q = new URLSearchParams(window.location.search).get("currency"); if (q === "EUR" || q === "PLN") { if (!localStorage.getItem(CUR_KEY)) localStorage.setItem(CUR_KEY, q); return q; } } catch {}
   try {
     const c = localStorage.getItem(CUR_KEY);
     if (c === "EUR" || c === "PLN") return c;

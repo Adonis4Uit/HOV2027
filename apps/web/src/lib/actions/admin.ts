@@ -207,6 +207,16 @@ export async function setOrderStatus(id: string, status: string, tracking?: stri
   return { ok: true };
 }
 
+/** Market mode: a sale in person. The order is written as delivered and the piece leaves the site at once. */
+export async function marketSale(x: { product: string; price: number; currency: "PLN" | "EUR"; method: string; email?: string; note?: string }): Promise<Result> {
+  const g = await guard("orders");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const { data, error } = await g.supabase.rpc("market_sale" as never, { p_product: str(x.product, 40), p_price: Math.round(Number(x.price) * 100) / 100, p_currency: x.currency === "EUR" ? "EUR" : "PLN", p_method: str(x.method, 12), p_email: str(x.email, 120) || null, p_note: str(x.note, 200) || null } as never);
+  if (error) return { ok: false, error: error.message };
+  refresh();
+  return { ok: true, id: (data as { order?: string } | null)?.order };
+}
+
 /** Send one of the house e-mails again (order, reading or app order): the database checks the caller is staff. */
 export async function resendMail(event: string, ref: string): Promise<Result> {
   const g = await guard(event.startsWith("reading_") ? "readings" : event === "app_order_paid" ? "hovapp" : "orders");

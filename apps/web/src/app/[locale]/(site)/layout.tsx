@@ -60,6 +60,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title,
     description,
     keywords: pick(seo.keywords, locale).split(",").map((x) => x.trim()).filter(Boolean),
+    verification: seo.verify.google || seo.verify.pinterest ? { google: seo.verify.google || undefined, other: seo.verify.pinterest ? { "p:domain_verify": seo.verify.pinterest } : undefined } : undefined,
     robots: seo.noindex ? { index: false, follow: false } : undefined,
     openGraph: { siteName: "House of Venus", type: "website", locale: { pl: "pl_PL", en: "en_GB", it: "it_IT" }[locale] ?? "pl_PL", title, description, images: image ? [{ url: image, width: 1200, height: 630 }] : undefined },
     twitter: { card: "summary_large_image", site: seo.twitter ? `@${seo.twitter}` : undefined, title, description, images: image ? [image] : undefined },

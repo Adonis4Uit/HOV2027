@@ -83,7 +83,7 @@ Numeri di QUESTA lista. 🟢 = sì di Adonis il 24/12 alle 20:32 (lavori N48 in 
 4. ❔ **La sarta consiglia**: su ogni capo che cosa si può accorciare o stringere, con il costo indicativo.
 5. ❔ ⭐ **Dress code tradotto**: scrivi «black tie» o «cocktail» e vedi che cosa vuol dire, con i capi adatti.
 6. ❔ ⭐ **Di che anno è?** Etichetta, zip e cuciture: rispondi e scopri il decennio di un capo che hai a casa.
-7. 🟢 **Pronto soccorso macchie**: scegli tessuto e macchia, ricevi i passi giusti e gli errori da evitare.
+7. ✅ **Pronto soccorso macchie**: scegli tessuto e macchia, ricevi i passi giusti e gli errori da evitare.
 8. ❔ **Filtri per i dettagli**: maniche, scollo, lunghezza, fodera.
 9. ❔ ⭐ **Il cielo dell'anno del capo**: dov'era Venere nel 1985 e che carattere dà a quell'abito.
 10. ❔ **Il regalo come vuoi tu**: carta, nastro e biglietto scelti nella borsa.
@@ -132,11 +132,11 @@ Numeri di QUESTA lista. 🟢 = sì di Adonis il 24/12 alle 20:32 (lavori N48 in 
 45. ✅ **Percorsi di lettura**: cinque articoli in fila, con il segno di dove sei arrivata.
 
 **Pannello**
-46. 🟢 ⭐ **Ordini e messaggi sul tuo telefono**: una notifica vera anche con il sito chiuso.
+46. ✅ ⭐ **Ordini e messaggi sul tuo telefono**: una notifica vera anche con il sito chiuso.
 47. ❔ ⭐ **Quanto guadagno**: acquisto, restauro e margine di ogni capo e di ogni mese.
-48. 🟢 **Fermi in vetrina**: i capi che nessuno guarda, con un consiglio (foto, prezzo, storia).
-49. 🟢 **Modalità mercatino**: vendi di persona leggendo il QR; il capo sparisce subito dal sito.
-50. 🟢 ⭐ **Vetrina su Google e Pinterest**: i capi escono anche lì, aggiornati da soli.
+48. ✅ **Fermi in vetrina**: i capi che nessuno guarda, con un consiglio (foto, prezzo, storia).
+49. ✅ **Modalità mercatino**: vendi di persona leggendo il QR; il capo sparisce subito dal sito.
+50. ✅ ⭐ **Vetrina su Google e Pinterest**: i capi escono anche lì, aggiornati da soli.
 
 ## Idee nuove del 22/12 sera (19:06, chieste da Adonis) — 95 idee
 Tutte in tre lingue, per sito e HOV APP insieme, ognuna con il suo interruttore. ✅ = fatta il 22/12 sera. Le 3D hanno sempre la versione ferma per chi vuole meno movimento.

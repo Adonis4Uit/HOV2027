@@ -74,6 +74,7 @@ export const MM_TREE_DEFAULT: MMItem[] = [
     c("/scanner", "search", l("Skaner", "Scanner", "Scanner")),
     c("/date-night", "moon", l("Na randkę", "Date night", "Per l'appuntamento")),
     c("/care", "drops", l("Pielęgnacja tkanin", "Fabric care", "Cura dei tessuti")),
+    c("/care/stains", "water", l("Pierwsza pomoc na plamy", "First aid for stains", "Pronto soccorso macchie")),
   ]),
   m("shop", "/shop", "shop", l("Butik", "Shop", "Shop"), [
     c("/shop", "shop", l("Wszystkie rzeczy", "All pieces", "Tutti i capi")),

@@ -5776,7 +5776,8 @@
       "report": "Report",
       "club": "The 4 Elements club",
       "price_drop": "New price",
-      "request": "Request"
+      "request": "Request",
+      "staff": "For the team"
     },
     "phone": "Reminders and phone"
   },
@@ -6769,6 +6770,10 @@
         "paths": {
           "t": "Reading paths",
           "s": "Five stories in a row"
+        },
+        "stains": {
+          "t": "First aid for stains",
+          "s": "The right steps for the stain and the fabric"
         }
       }
     },
@@ -9504,6 +9509,10 @@
       "weekQuestion": {
         "n": "The question of the week",
         "d": "One question for the whole Salon."
+      },
+      "stains": {
+        "n": "First aid for stains",
+        "d": "The stain and the fabric: the right steps."
       }
     },
     "next": "Go on from here"
@@ -17328,5 +17337,92 @@
     "minutes": "{n} min read",
     "all": "All the paths",
     "none": "New paths are being made."
+  },
+  "Stains": {
+    "metaTitle": "First aid for stains",
+    "title": "First aid for stains",
+    "lead": "Choose the stain and the fabric. You get the right steps in order, and what is better not to do.",
+    "which": "What happened?",
+    "on": "On which fabric?",
+    "when": "When the stain was made",
+    "fresh": "Just now",
+    "dry": "Already dry",
+    "heading": "{stain} on {fabric}",
+    "alt": "{fabric} with a stain: {stain}",
+    "out": {
+      "good": "It usually goes away completely if you start at once.",
+      "maybe": "It often goes away, though not always the first time. Be patient.",
+      "pro": "Here only the first step is for home. The rest is better left to good hands."
+    },
+    "neverTitle": "What not to do",
+    "test": "Try it first on an inside seam: one drop, five minutes, a white cloth. If the colour comes off, stop and go to the cleaner. The label always comes first.",
+    "near": "Menders near you",
+    "guide": "How to care for this fabric",
+    "door": "A stain? Choose it and the fabric, and we tell you what to do.",
+    "open": "Open first aid",
+    "stain": {
+      "wine": "Red wine",
+      "coffee": "Coffee and tea",
+      "oil": "Oil and grease",
+      "makeup": "Foundation",
+      "lipstick": "Lipstick",
+      "blood": "Blood",
+      "sweat": "Sweat and deodorant",
+      "tomato": "Tomato and sauces",
+      "ink": "Ballpoint pen",
+      "wax": "Candle wax",
+      "mud": "Mud",
+      "yellow": "Old yellow marks"
+    },
+    "steps": {
+      "blot": "Lay a clean white cloth on it and let it drink, from the edge to the centre. Move to a clean part when it takes colour.",
+      "soften": "Soften a dry stain first: leave a cloth wet with cold water on it for ten minutes.",
+      "scrape": "Lift what sits on top with the edge of a spoon. Do not press.",
+      "cold": "Rinse with cold water from the back, so that the stain leaves the way it came in.",
+      "coldDab": "Dab with a cloth wet with cold water, then with a dry one. A little at a time, several times.",
+      "vinegar": "A spoon of white vinegar in a glass of water: dab it on, wait five minutes, rinse.",
+      "oxygen": "Soak in water with an oxygen stain remover, as the packet says. Only whites and colours that do not run.",
+      "powder": "Cover it with cornflour or talc, leave it for a few hours and brush it off softly.",
+      "dish": "A drop of clear washing-up liquid: work it in with your fingers, wait ten minutes, rinse.",
+      "soft": "A few drops of detergent for silk and wool in a glass of cold water: dab it on, wait five minutes, rinse.",
+      "salt": "Soak for half an hour in cold water with a spoon of salt.",
+      "enzyme": "Wash with an enzyme detergent, at 30 degrees.",
+      "soda": "A paste of baking soda and a little water: half an hour on the mark, then rinse.",
+      "alcohol": "An absorbent cloth underneath, cotton wool with clear alcohol on top. Dab from the edge to the centre and change the cotton wool often.",
+      "harden": "Wait until the wax is hard. A bag of ice helps. Then break it off piece by piece.",
+      "iron": "Paper takes the rest: put the mark between two sheets of kitchen paper and pass a warm iron without steam. Change the paper.",
+      "ironLow": "Paper takes the rest: the mark between two sheets of kitchen paper, a cotton cloth on top, the iron at its lowest and only for a moment.",
+      "dryMud": "Wait until the mud is completely dry and brush it away softly.",
+      "wash": "Wash the whole piece as the label says, at 30 degrees at most.",
+      "hand": "Wash the whole piece by hand in cold water with a detergent for silk and wool. Do not wring it. This way no ring is left.",
+      "soak": "Soak the whole piece in cold water with a detergent for silk and wool, for an hour at most. Change the water when it turns yellow.",
+      "check": "Dry it in the air and look at it in daylight. If you still see something, start again before any iron or dryer.",
+      "pro": "Take it to the cleaner within two days. Show the place and say what the stain is and what you have already tried.",
+      "damp": "Pass a barely damp cloth over it and dry it at once.",
+      "cream": "When the leather is dry, rub in a thin layer of leather cream. No cream on suede: just brush it.",
+      "proLeather": "If a mark is left, go to a workshop that cleans leather. Home stain removers take the colour away.",
+      "tips": "Touch only the tips of the hair with a damp cloth. The water must not reach the skin underneath.",
+      "proFur": "Leave the rest to a furrier. Faux fur can go to a good cleaner.",
+      "steam": "A little steam from the back and a soft brush lift the pile again."
+    },
+    "never": {
+      "rub": "Rubbing. The stain spreads and the fibre roughens.",
+      "hot": "Hot water. It sets colour and protein.",
+      "heat": "The iron and the dryer before the stain is gone. Heat bakes it in.",
+      "chlorine": "Chlorine bleach. It yellows silk and wool and weakens old fibres.",
+      "enzymes": "Everyday detergent with enzymes. The enzymes that eat protein eat silk and wool too.",
+      "soda": "Baking soda. It is too harsh for silk and wool and takes their shine away.",
+      "salt": "Salt on silk. It scratches and can leave a mark.",
+      "waterOil": "Water first. Grease does not dissolve in it, it only goes deeper.",
+      "waterInk": "Water on ballpoint ink. It spreads it wider.",
+      "spray": "Hairspray. Today it leaves a second stain next to the first.",
+      "acetone": "Acetone. It can dissolve some man-made fabrics.",
+      "wetMud": "Cleaning wet mud. You push it into the cloth.",
+      "wetPile": "Wetting and pressing. The pile lies down and the mark stays.",
+      "dryLeather": "The radiator and the hairdryer. Leather hardens and cracks.",
+      "wetFur": "Wetting it down to the skin. When it dries it turns stiff and tears.",
+      "beads": "Alcohol, vinegar and heat near sequins. They lose their colour and bend.",
+      "hotWax": "Scraping warm wax. It only smears."
+    }
   }
 }

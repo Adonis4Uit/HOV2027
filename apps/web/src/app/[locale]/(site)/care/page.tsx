@@ -10,6 +10,7 @@ import { Loom } from "@/components/care/Loom";
 import { CareToggle } from "@/components/extras/CareToggle";
 import { ExtrasHead } from "@/components/extras/ExtrasHead";
 import { Icon } from "@/components/icons/Icon";
+import { Link } from "@/i18n/navigation";
 import { getSettings } from "@/lib/settings";
 
 export const revalidate = 300;
@@ -29,7 +30,7 @@ export default async function CarePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const { features } = await getSettings("care");
   if (!features.careGuide) notFound();
-  const tf = await getTranslations("Scenes.fabric");
+  const [tf, ts] = await Promise.all([getTranslations("Scenes.fabric"), getTranslations("Stains")]);
   const t = await getTranslations("Extras.care");
   const month = new Date().getMonth();
   const season = month < 2 || month === 11 ? "winter" : month < 5 ? "spring" : month < 8 ? "summer" : "autumn";
@@ -44,6 +45,12 @@ export default async function CarePage({ params }: { params: Promise<{ locale: s
           <p className="text-[11px] tracking-[0.28em] text-[#C9A46A] uppercase">{t("nowTitle")}</p>
           <p className="mt-3 font-display text-2xl leading-snug md:text-3xl">{t(`season.${season}`)}</p>
         </div>
+        {features.stainAid !== false && (
+          <Link href="/care/stains" className="group mt-6 flex flex-wrap items-center justify-between gap-x-10 gap-y-6 rounded-3xl bg-[radial-gradient(120%_160%_at_100%_0%,#6E2340_0%,#2a1120_60%,#190c14_100%)] p-6 pt-8 text-[#F3E9DD] md:p-10">
+            <span className="block max-w-xl"><span className="block font-display text-[clamp(2rem,5.4vw,3.2rem)] leading-[1.02] text-balance">{ts("title")}</span><span className="mt-3 block text-[17px] leading-relaxed text-white/80">{ts("door")}</span></span>
+            <span className="inline-flex min-h-13 items-center gap-2.5 rounded-full bg-[#C9A46A] px-7 text-[16.5px] text-[#1A0A14]">{ts("open")}<span aria-hidden className="transition-transform group-hover:translate-x-1">→</span></span>
+          </Link>
+        )}
         {features.fabric3d !== false && (
           <div className="mt-12">
             <h2 className="font-display text-3xl md:text-4xl">{tf("title")}</h2>

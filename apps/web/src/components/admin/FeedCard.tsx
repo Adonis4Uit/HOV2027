@@ -1,0 +1,49 @@
+"use client";
+// Admin › Site map and SEO › Google and Pinterest (idea 50): the addresses to give them, what is in, what is left out and why, and the two codes that prove the site is ours.
+import { useLocale } from "next-intl";
+import { useState, useTransition } from "react";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
+import { setSetting } from "@/lib/save-setting";
+import { normalizeSeo, type SeoSettings } from "@/lib/seo";
+import type { FeedGap } from "@/lib/product-feed";
+import { useToast } from "./Toaster";
+import { btnGhost, btnPrimary, Card, Field, inputClass } from "./ui";
+
+export type FeedPiece = { id: string; title: string; gaps: FeedGap[]; out: boolean };
+const T = {
+  it: { title: "Vetrina su Google e Pinterest", lead: "I tuoi capi possono comparire anche nella scheda Shopping di Google e su Pinterest, gratis. Loro vengono a prendere l'elenco da soli ogni giorno: un capo venduto sparisce, un prezzo nuovo si aggiorna.", off: "L'elenco è spento in Opzioni, oppure il negozio è chiuso.", in: "Capi nell'elenco", outT: "Capi rimasti fuori", weakT: "Dentro, ma con un testo troppo corto", copy: "Copia", copied: "Copiato", open: "Apri", why: { photo: "manca la foto", color: "manca il colore", size: "manca la taglia", text: "testo corto", stock: "" }, langs: { pl: "Polonia, prezzi in złoty", en: "Unione Europea, prezzi in euro", it: "Italia, prezzi in euro" }, sample: "Prima di collegarli, togli i capi di prova: Google chiude i negozi che mostrano cose che non si possono comprare davvero.", g: "Google", gs: ["Entra in Google Merchant Center con il tuo account Google e crea il negozio House of Venus.", "Alla verifica del sito scegli «Tag HTML», copia il codice e incollalo qui sotto, poi Salva.", "Torna su Google e premi Verifica.", "Prodotti › Aggiungi prodotti › da un file: incolla l'indirizzo della Polonia, aggiornamento ogni giorno.", "Per l'Italia e l'Europa aggiungi gli altri due indirizzi."], p: "Pinterest", ps: ["Apri un account business su Pinterest (è gratis).", "Impostazioni › Account rivendicati › Siti web: scegli il tag HTML, incolla qui sotto e salva.", "Torna su Pinterest e conferma.", "Annunci › Cataloghi: incolla lo stesso indirizzo della Polonia."], gc: "Codice di verifica di Google", pc: "Codice di verifica di Pinterest", ch: "Puoi incollare tutto il tag oppure solo il codice.", save: "Salva i codici", saved: "Codici salvati", gl: "Apri Google Merchant Center", pl: "Apri Pinterest business" },
+  en: { title: "Window on Google and Pinterest", lead: "Your pieces can also appear in Google's Shopping tab and on Pinterest, for free. They come and take the list by themselves every day: a sold piece disappears, a new price is updated.", off: "The list is switched off in Options, or the shop is closed.", in: "Pieces in the list", outT: "Pieces left out", weakT: "In, but with too short a text", copy: "Copy", copied: "Copied", open: "Open", why: { photo: "no photo", color: "no colour", size: "no size", text: "short text", stock: "" }, langs: { pl: "Poland, prices in złoty", en: "European Union, prices in euro", it: "Italy, prices in euro" }, sample: "Before you connect them, remove the sample pieces: Google closes shops that show things nobody can really buy.", g: "Google", gs: ["Enter Google Merchant Center with your Google account and create the shop House of Venus.", "When it asks to verify the site choose «HTML tag», copy the code and paste it below, then Save.", "Go back to Google and press Verify.", "Products › Add products › from a file: paste the address for Poland, updated every day.", "For Italy and Europe add the other two addresses."], p: "Pinterest", ps: ["Open a business account on Pinterest (it is free).", "Settings › Claimed accounts › Websites: choose the HTML tag, paste it below and save.", "Go back to Pinterest and confirm.", "Ads › Catalogues: paste the same address for Poland."], gc: "Google verification code", pc: "Pinterest verification code", ch: "You can paste the whole tag or only the code.", save: "Save the codes", saved: "Codes saved", gl: "Open Google Merchant Center", pl: "Open Pinterest business" },
+  pl: { title: "Witryna w Google i na Pintereście", lead: "Twoje rzeczy mogą pojawiać się też w zakładce Zakupy Google i na Pintereście, za darmo. Same pobierają listę każdego dnia: sprzedana rzecz znika, nowa cena się aktualizuje.", off: "Lista jest wyłączona w Opcjach albo sklep jest zamknięty.", in: "Rzeczy na liście", outT: "Rzeczy pominięte", weakT: "Na liście, ale ze zbyt krótkim opisem", copy: "Kopiuj", copied: "Skopiowano", open: "Otwórz", why: { photo: "brak zdjęcia", color: "brak koloru", size: "brak rozmiaru", text: "krótki opis", stock: "" }, langs: { pl: "Polska, ceny w złotych", en: "Unia Europejska, ceny w euro", it: "Włochy, ceny w euro" }, sample: "Zanim je połączysz, usuń rzeczy próbne: Google zamyka sklepy, które pokazują coś, czego nie da się naprawdę kupić.", g: "Google", gs: ["Wejdź do Google Merchant Center na swoje konto Google i utwórz sklep House of Venus.", "Przy weryfikacji strony wybierz «Tag HTML», skopiuj kod i wklej go poniżej, potem Zapisz.", "Wróć do Google i naciśnij Zweryfikuj.", "Produkty › Dodaj produkty › z pliku: wklej adres dla Polski, aktualizacja codziennie.", "Dla Włoch i Europy dodaj dwa pozostałe adresy."], p: "Pinterest", ps: ["Załóż konto firmowe na Pintereście (jest bezpłatne).", "Ustawienia › Potwierdzone konta › Strony: wybierz tag HTML, wklej go poniżej i zapisz.", "Wróć na Pinterest i potwierdź.", "Reklamy › Katalogi: wklej ten sam adres dla Polski."], gc: "Kod weryfikacyjny Google", pc: "Kod weryfikacyjny Pinterest", ch: "Możesz wkleić cały tag albo tylko kod.", save: "Zapisz kody", saved: "Kody zapisane", gl: "Otwórz Google Merchant Center", pl: "Otwórz Pinterest business" },
+};
+
+export function FeedCard({ seo, on, pieces, sample, site }: { seo: SeoSettings; on: boolean; pieces: FeedPiece[]; /** Sample pieces are still in the shop. */ sample: boolean; site: string }) {
+  const loc = useLocale() as keyof typeof T, t = T[loc] ?? T.en, toast = useToast(), [pending, start] = useTransition(), [v, setV] = useState(seo.verify), [ok, setOk] = useState("");
+  const inside = pieces.filter((p) => !p.out), left = pieces.filter((p) => p.out), weak = inside.filter((p) => p.gaps.length);
+  const copy = async (u: string) => { try { await navigator.clipboard.writeText(u); setOk(u); setTimeout(() => setOk(""), 1800); } catch { /* the address can be selected by hand */ } };
+  const list = (ps: FeedPiece[], title: string) => ps.length > 0 && <div className="mt-6"><h3 className="text-sm font-medium">{title} ({ps.length})</h3><ul className="mt-2 divide-y divide-black/8 text-sm dark:divide-white/10">{ps.slice(0, 40).map((p) => <li key={p.id}><Link href={`/admin/products/${p.id}`} className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 py-1.5 hover:underline"><span>{p.title}</span><span className="text-black/60 dark:text-white/60">{p.gaps.map((g) => t.why[g]).join(", ")}</span></Link></li>)}</ul></div>;
+  const steps = (name: string, s: string[], href: string, go: string) => <div className="min-w-0"><h3 className="font-display text-2xl">{name}</h3><ol className="mt-3 space-y-2.5 text-sm leading-relaxed">{s.map((x, i) => <li key={x} className="grid grid-cols-[1.4rem_minmax(0,1fr)]"><span className="text-[#8A6A38] tabular-nums dark:text-[#D9B978]">{i + 1}</span><span>{x}</span></li>)}</ol><a href={href} target="_blank" rel="noopener noreferrer" className={cn(btnGhost, "mt-4")}>{go}</a></div>;
+  return (
+    <Card title={t.title}>
+      <p className="max-w-3xl text-sm leading-relaxed text-black/65 dark:text-white/65">{t.lead}</p>
+      {!on ? <p className="mt-5 text-[15px]">{t.off}</p> : (
+        <>
+          <p className="mt-6 flex items-baseline gap-3"><span className="font-display text-5xl leading-none">{inside.length}</span><span className="text-[15px]">{t.in}</span></p>
+          <ul className="mt-5 divide-y divide-black/8 border-y border-black/8 dark:divide-white/10 dark:border-white/10">
+            {(["pl", "en", "it"] as const).map((l) => { const u = `${site}/feeds/${l}.xml`; return (
+              <li key={l} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3 text-sm"><span className="min-w-52 flex-1"><span className="block">{t.langs[l]}</span><code className="block break-all text-[13px] text-black/60 select-all dark:text-white/60">{u}</code></span><span className="flex gap-2"><button type="button" onClick={() => void copy(u)} className={btnGhost}>{ok === u ? t.copied : t.copy}</button><a href={u} target="_blank" rel="noopener noreferrer" className={btnGhost}>{t.open}</a></span></li>
+            ); })}
+          </ul>
+          {sample && <p className="mt-5 rounded-xl bg-amber-500/12 p-4 text-sm leading-relaxed">{t.sample}</p>}
+          {list(left, t.outT)}{list(weak, t.weakT)}
+          <div className="mt-9 grid gap-x-12 gap-y-9 md:grid-cols-2">{steps(t.g, t.gs, "https://merchants.google.com/", t.gl)}{steps(t.p, t.ps, "https://business.pinterest.com/", t.pl)}</div>
+          <div className="mt-8 grid gap-4 border-t border-black/10 pt-6 md:grid-cols-2 dark:border-white/12">
+            <Field label={t.gc} help={t.ch}><input value={v.google} maxLength={400} onChange={(e) => setV({ ...v, google: e.target.value })} className={inputClass} /></Field>
+            <Field label={t.pc} help={t.ch}><input value={v.pinterest} maxLength={400} onChange={(e) => setV({ ...v, pinterest: e.target.value })} className={inputClass} /></Field>
+          </div>
+          <button type="button" disabled={pending} onClick={() => start(async () => { const next = normalizeSeo({ ...seo, verify: v }), r = await setSetting("seo", next); if (r.ok) setV(next.verify); toast(r.ok ? t.saved : (r.error ?? "error"), r.ok ? "ok" : "error"); })} className={cn(btnPrimary, "mt-4")}>{t.save}</button>
+        </>
+      )}
+    </Card>
+  );
+}

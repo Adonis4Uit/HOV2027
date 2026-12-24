@@ -85,6 +85,8 @@ async function one(d: Device, note: Note, k: Keys, ttl: number) {
   return false;
 }
 
+/** Asked for one by one: they ring on every device of hers. «staff» = orders and messages for the team (Admin › Notifications). */
+const ALWAYS = ["reminder", "staff"];
 const FIELDS = "id, user_id, endpoint, p256dh, auth, locale, everything, fails";
 
 async function send(ids: number[]) {
@@ -94,7 +96,7 @@ async function send(ids: number[]) {
   const { data: devs } = await db.from("push_devices").select(FIELDS).in("user_id", [...new Set(rows.map((x) => x.user_id))]);
   const k = await keys(), jobs: (() => Promise<boolean>)[] = [];
   for (const n of rows) {
-    const mine = ((devs ?? []) as Device[]).filter((d) => d.user_id === n.user_id && (d.everything || n.kind === "reminder"));
+    const mine = ((devs ?? []) as Device[]).filter((d) => d.user_id === n.user_id && (d.everything || ALWAYS.includes(n.kind)));
     const show = n.icon === "card" && /[?&]card=open/.test(n.href ?? "");
     const cards = new Map<L, Partial<Note> | null>();
     if (show) for (const l of new Set(mine.map((d) => d.locale))) cards.set(l, await cardNote(n.user_id, l));

@@ -5776,7 +5776,8 @@
       "report": "Report",
       "club": "Club «I 4 Elementi»",
       "price_drop": "Nuovo prezzo",
-      "request": "Richiesta"
+      "request": "Richiesta",
+      "staff": "Per il team"
     },
     "phone": "Promemoria e telefono"
   },
@@ -6769,6 +6770,10 @@
         "paths": {
           "t": "Percorsi di lettura",
           "s": "Cinque articoli in fila"
+        },
+        "stains": {
+          "t": "Pronto soccorso macchie",
+          "s": "I passi giusti per macchia e tessuto"
         }
       }
     },
@@ -9504,6 +9509,10 @@
       "weekQuestion": {
         "n": "La domanda della settimana",
         "d": "Una domanda per tutto il Salotto."
+      },
+      "stains": {
+        "n": "Pronto soccorso macchie",
+        "d": "La macchia e il tessuto: i passi giusti."
       }
     },
     "next": "Continua da qui"
@@ -17328,5 +17337,92 @@
     "minutes": "{n} min di lettura",
     "all": "Tutti i percorsi",
     "none": "Nuovi percorsi in arrivo."
+  },
+  "Stains": {
+    "metaTitle": "Pronto soccorso macchie",
+    "title": "Pronto soccorso macchie",
+    "lead": "Scegli la macchia e il tessuto. Trovi i passi giusti, in ordine, e quello che è meglio non fare.",
+    "which": "Che cosa è successo?",
+    "on": "Su quale tessuto?",
+    "when": "Quando si è fatta la macchia",
+    "fresh": "Adesso",
+    "dry": "È già asciutta",
+    "heading": "{stain} su {fabric}",
+    "alt": "{fabric} con una macchia: {stain}",
+    "out": {
+      "good": "Di solito va via del tutto, se cominci subito.",
+      "maybe": "Spesso va via, ma non sempre al primo colpo. Ci vuole pazienza.",
+      "pro": "Qui a casa si fa solo il primo passo. Il resto è meglio lasciarlo a mani esperte."
+    },
+    "neverTitle": "Che cosa non fare",
+    "test": "Prima una prova su una cucitura interna: una goccia, cinque minuti, un panno bianco. Se il colore si trasferisce, fermati e vai in lavanderia. L'etichetta viene sempre prima di tutto.",
+    "near": "Sartorie e riparazioni vicino a te",
+    "guide": "Come curare questo tessuto",
+    "door": "Una macchia? Scegli lei e il tessuto, ti diciamo che cosa fare.",
+    "open": "Apri il pronto soccorso",
+    "stain": {
+      "wine": "Vino rosso",
+      "coffee": "Caffè e tè",
+      "oil": "Olio e grasso",
+      "makeup": "Fondotinta",
+      "lipstick": "Rossetto",
+      "blood": "Sangue",
+      "sweat": "Sudore e deodorante",
+      "tomato": "Pomodoro e salse",
+      "ink": "Penna",
+      "wax": "Cera di candela",
+      "mud": "Fango",
+      "yellow": "Vecchi segni gialli"
+    },
+    "steps": {
+      "blot": "Appoggia un panno bianco pulito e lascialo bere, dal bordo verso il centro. Cambia punto quando si colora.",
+      "soften": "Una macchia asciutta va prima ammorbidita: lasciaci sopra per dieci minuti un panno bagnato di acqua fredda.",
+      "scrape": "Raccogli quello che sta sopra con il bordo di un cucchiaio, senza premere.",
+      "cold": "Sciacqua con acqua fredda dal rovescio, così la macchia esce da dove è entrata.",
+      "coldDab": "Tampona con un panno bagnato di acqua fredda, poi con uno asciutto. Poco per volta, più volte.",
+      "vinegar": "Un cucchiaio di aceto bianco in un bicchiere d'acqua: tampona, aspetta cinque minuti, sciacqua.",
+      "oxygen": "Metti in ammollo con uno smacchiatore all'ossigeno, come dice la confezione. Solo bianchi e colori che non stingono.",
+      "powder": "Coprila con amido di mais o talco, lascia qualche ora e togli tutto con una spazzola morbida.",
+      "dish": "Una goccia di detersivo per i piatti trasparente: massaggiala con le dita, aspetta dieci minuti, sciacqua.",
+      "soft": "Qualche goccia di detergente per seta e lana in un bicchiere di acqua fredda: tampona, aspetta cinque minuti, sciacqua.",
+      "salt": "Metti in ammollo mezz'ora in acqua fredda con un cucchiaio di sale.",
+      "enzyme": "Lava con un detersivo agli enzimi, a 30 gradi.",
+      "soda": "Una pasta di bicarbonato e poca acqua: mezz'ora sul segno, poi sciacqua.",
+      "alcohol": "Sotto un panno assorbente, sopra un batuffolo con alcol incolore. Tampona dal bordo verso il centro e cambia spesso batuffolo.",
+      "harden": "Aspetta che la cera sia dura. Un sacchetto di ghiaccio aiuta. Poi staccala pezzo per pezzo.",
+      "iron": "Il resto lo prende la carta: metti il segno tra due fogli di carta da cucina e passa il ferro tiepido senza vapore. Cambia i fogli.",
+      "ironLow": "Il resto lo prende la carta: il segno tra due fogli di carta da cucina, sopra un panno di cotone, ferro al minimo e solo un attimo.",
+      "dryMud": "Aspetta che il fango sia del tutto asciutto e portalo via con una spazzola morbida.",
+      "wash": "Lava tutto il capo come dice l'etichetta, al massimo a 30 gradi.",
+      "hand": "Lava tutto il capo a mano in acqua fredda con un detergente per seta e lana. Senza torcere. Così non resta l'alone.",
+      "soak": "Metti tutto il capo in ammollo in acqua fredda con un detergente per seta e lana, un'ora al massimo. Cambia l'acqua quando ingiallisce.",
+      "check": "Asciuga all'aria e guarda alla luce del giorno. Se si vede ancora, ricomincia prima di ferro e asciugatrice.",
+      "pro": "Portalo in lavanderia entro due giorni. Indica il punto e racconta che macchia è e che cosa hai già provato.",
+      "damp": "Passa un panno appena umido e asciuga subito.",
+      "cream": "Quando la pelle è asciutta, stendi un velo di crema per pelle. Sullo scamosciato niente crema: solo una spazzola.",
+      "proLeather": "Se resta il segno, vai da chi pulisce la pelle di mestiere. Gli smacchiatori di casa portano via il colore.",
+      "tips": "Con un panno umido tocca solo la punta del pelo. L'acqua non deve arrivare alla pelle sotto.",
+      "proFur": "Il resto lascialo a un pellicciaio. L'ecopelliccia può andare in una buona lavanderia.",
+      "steam": "Un po' di vapore dal rovescio e una spazzola morbida rialzano il pelo."
+    },
+    "never": {
+      "rub": "Strofinare. La macchia si allarga e la fibra si rovina.",
+      "hot": "L'acqua calda. Fissa il colore e le proteine.",
+      "heat": "Il ferro e l'asciugatrice prima che sia sparita. Il calore la cuoce nel tessuto.",
+      "chlorine": "La candeggina. Ingiallisce seta e lana e indebolisce le fibre vecchie.",
+      "enzymes": "Il detersivo comune con enzimi. Quelli che sciolgono le proteine consumano anche seta e lana.",
+      "soda": "Il bicarbonato. Per seta e lana è troppo forte e toglie la lucentezza.",
+      "salt": "Il sale sulla seta. La graffia e può lasciare il segno.",
+      "waterOil": "L'acqua per prima. Il grasso non si scioglie, va solo più a fondo.",
+      "waterInk": "L'acqua sull'inchiostro della penna. Lo allarga.",
+      "spray": "La lacca per capelli. Oggi lascia una seconda macchia accanto alla prima.",
+      "acetone": "L'acetone. Può sciogliere alcuni tessuti sintetici.",
+      "wetMud": "Pulire il fango bagnato. Lo spingi dentro il tessuto.",
+      "wetPile": "Bagnare e premere. Il pelo si schiaccia e il segno resta.",
+      "dryLeather": "Il termosifone e il phon. La pelle si indurisce e si spacca.",
+      "wetFur": "Bagnarla fino alla pelle. Quando asciuga diventa rigida e si strappa.",
+      "beads": "Alcol, aceto e calore vicino alle paillettes. Perdono il colore e si piegano.",
+      "hotWax": "Raschiare la cera calda. Si spalma e basta."
+    }
   }
 }

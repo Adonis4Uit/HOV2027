@@ -126,7 +126,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             material: p.fabric || undefined,
             itemCondition: "https://schema.org/UsedCondition",
             offers: siteSettings.shopEnabled
-              ? { "@type": "Offer", url: `${SITE_URL}/${locale}/shop/${p.slug}`, priceCurrency: "PLN", price: p.price, itemCondition: "https://schema.org/UsedCondition", availability: p.sold || p.status === "sold" ? "https://schema.org/SoldOut" : p.status === "reserved" ? "https://schema.org/LimitedAvailability" : "https://schema.org/InStock" }
+              ? { "@type": "Offer", url: `${SITE_URL}/${locale}/shop/${p.slug}`, priceCurrency: locale === "pl" ? "PLN" : "EUR", price: locale === "pl" ? p.price : p.priceEur, itemCondition: "https://schema.org/UsedCondition", availability: p.sold || p.status === "sold" ? "https://schema.org/SoldOut" : p.status === "reserved" ? "https://schema.org/LimitedAvailability" : "https://schema.org/InStock" }
               : undefined,
           }}
         />

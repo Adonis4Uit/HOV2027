@@ -14,6 +14,7 @@ import { TODAY_TEXT } from "@/lib/admin-today-text";
 import { cn } from "@/lib/cn";
 import { getSettings } from "@/lib/settings";
 import { weekAhead } from "@/lib/sky";
+import { type Interest, stillPieces, type StillRow } from "@/lib/still-pieces";
 
 export const dynamic = "force-dynamic";
 type Health = {
@@ -22,6 +23,7 @@ type Health = {
   jobs: { name: string; schedule: string; active: boolean; last: string | null; status: string | null; failed: number }[];
 };
 type Light = "ok" | "look" | "bad";
+const STILL = { pl: "rzeczy, których nikt nie ogląda", en: "pieces nobody looks at", it: "capi che nessuno guarda" };
 const GB = 1024 ** 3, FREE_FILES = GB, FREE_DB = 500 * 1024 ** 2;
 
 /** Admin › Today: what waits for the team, the log of the changes with «undo», the health of the site. */
@@ -47,11 +49,13 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
   async function Todo() {
     const [{ data: td }, settings, { data: prod }, { data: arts }, { data: auc }, tw, tb, tin, fmt] = await Promise.all([
       supabase.rpc("admin_todo"), getSettings(),
-      allowed("products") ? supabase.from("products").select("id, title, images, measurements, status").eq("status", "available") : Promise.resolve({ data: null }),
+      allowed("products") ? supabase.from("products").select("*").eq("status", "available") : Promise.resolve({ data: null }),
       allowed("journal") ? supabase.from("articles").select("id, status") : Promise.resolve({ data: null }),
       allowed("extras") ? supabase.from("auctions").select("id, title, ends_at").eq("status", "live").gt("ends_at", new Date().toISOString()).order("ends_at") : Promise.resolve({ data: null }),
       getTranslations("WeekAhead"), getTranslations("Astrology.bodies"), getTranslations("SignsIn"), getFormatter(),
     ]);
+    const looks = allowed("products") && settings.features.stillPieces !== false ? await supabase.rpc("piece_interest" as never, { p_days: 30 } as never) : null;
+    const still = looks?.data ? stillPieces((prod ?? []) as StillRow[], looks.data as unknown as Interest[], () => false).filter((x) => x.still) : [];
     const n = (td ?? {}) as Record<string, number>;
     const WHERE: [string, keyof typeof ACCESS, string, IconName][] = [["orders", "orders", "/admin/orders?status=pending", "orders"], ["readings", "readings", "/admin/readings", "reading"], ["app_orders", "hovapp", "/admin/hovapp", "star"], ["requests", "lab", "/admin/lab", "eye"], ["privacy", "users", "/admin/users", "shield"], ["reviews", "community", "/admin/community", "star"], ["reports", "community", "/admin/community", "shield"], ["holds", "products", "/admin/products", "bag"]];
     const wait = WHERE.filter(([k, s]) => (n[k] ?? 0) > 0 && allowed(s)).map(([k, , href, icon]) => ({ href, icon, n: n[k]!, text: t.wait[k as keyof typeof t.wait] }));
@@ -60,6 +64,7 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
     const care = [
       noPic.length ? { href: "/admin/products", icon: "shop" as IconName, n: noPic.length, text: t.care.noPic, more: noPic.slice(0, 3).map((x) => x.title).join(", ") } : null,
       noSize.length ? { href: "/admin/products", icon: "shop" as IconName, n: noSize.length, text: t.care.noSize, more: noSize.slice(0, 3).map((x) => x.title).join(", ") } : null,
+      still.length ? { href: "/admin/products/still", icon: "eye" as IconName, n: still.length, text: STILL[locale as "it"] ?? STILL.en, more: still.slice(0, 3).map((x) => x.title).join(", ") } : null,
       drafts ? { href: "/admin/journal", icon: "journal" as IconName, n: drafts, text: t.care.drafts, more: "" } : null,
       ...(auc ?? []).slice(0, 3).map((a) => ({ href: "/admin/extras?tab=auctions", icon: "star" as IconName, n: 0, text: t.care.auction.replace("{title}", a.title as string).replace("{when}", fmt.dateTime(new Date(a.ends_at as string), { weekday: "long", hour: "2-digit", minute: "2-digit" })), more: "" })),
     ].filter((x) => x !== null);

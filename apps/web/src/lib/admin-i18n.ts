@@ -37,7 +37,7 @@ const it = {
   },
   orders: {
     title: "Ordini", lead: "Segui pagamenti e spedizioni.", number: "Ordine", customer: "Cliente", items: "Capi", address: "Indirizzo", method: "Spedizione", notes: "Note cliente", adminNotes: "Note interne", tracking: "Numero di tracking", setStatus: "Cambia stato", reference: "Causale",
-    methods: { pl: "Polonia", eu: "UE", pickup: "Ritiro in atelier" },
+    methods: { pl: "Polonia", eu: "UE", pickup: "Ritiro in atelier", market: "Venduto di persona" },
     statusHelp: "Pagato, spedito o consegnato segnano i capi come venduti. Annullato o rimborsato li rimette in vendita.",
   },
   readings: {
@@ -114,7 +114,7 @@ const en: Dict = {
   },
   orders: {
     title: "Orders", lead: "Follow payments and shipping.", number: "Order", customer: "Customer", items: "Pieces", address: "Address", method: "Shipping", notes: "Customer notes", adminNotes: "Internal notes", tracking: "Tracking number", setStatus: "Change status", reference: "Reference",
-    methods: { pl: "Poland", eu: "EU", pickup: "Atelier pick-up" },
+    methods: { pl: "Poland", eu: "EU", pickup: "Atelier pick-up", market: "Sold in person" },
     statusHelp: "Paid, shipped or delivered mark the pieces sold. Cancelled or refunded put them back on sale.",
   },
   readings: {
@@ -189,7 +189,7 @@ const pl: Dict = {
   },
   orders: {
     title: "Zamówienia", lead: "Śledź płatności i wysyłki.", number: "Zamówienie", customer: "Klientka", items: "Rzeczy", address: "Adres", method: "Dostawa", notes: "Uwagi klientki", adminNotes: "Notatki wewnętrzne", tracking: "Numer przesyłki", setStatus: "Zmień status", reference: "Tytuł przelewu",
-    methods: { pl: "Polska", eu: "UE", pickup: "Odbiór w atelier" },
+    methods: { pl: "Polska", eu: "UE", pickup: "Odbiór w atelier", market: "Sprzedane na żywo" },
     statusHelp: "Opłacone, wysłane lub dostarczone oznaczają rzeczy jako sprzedane. Anulowane lub zwrócone wracają do sprzedaży.",
   },
   readings: {

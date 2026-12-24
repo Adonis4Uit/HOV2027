@@ -35,6 +35,7 @@ export const PLACES = [
   { id: "piece", group: "site", name: l("Strona każdej rzeczy", "The page of every piece", "La pagina di ogni capo"), route: "/shop/[slug]", link: "/shop" },
   { id: "wardrobe", group: "site", name: l("Astralna garderoba", "Astral wardrobe", "Guardaroba astrale"), route: "/wardrobe" },
   { id: "fitting", group: "site", name: l("Przymierzalnia", "Fitting room", "Camerino"), route: "/fitting" },
+  { id: "care-stains", group: "site", name: l("Pielęgnacja › Plamy", "Fabric care › Stains", "Cura dei tessuti › Macchie"), route: "/care/stains" },
   { id: "care", group: "site", name: l("Pielęgnacja tkanin", "Fabric care", "Cura dei tessuti"), route: "/care" },
   { id: "gifts", group: "site", name: l("Prezenty", "Gifts", "Regali"), route: "/gifts" },
   { id: "gift", group: "site", name: l("Karta podarunkowa otwarta z linku", "A gift card opened from its link", "La carta regalo aperta dal link"), route: "/gift/[code]", link: "/gifts" },
@@ -125,6 +126,7 @@ export const PLACES = [
   { id: "app-question", group: "app", name: l("HOV APP › Pytanie tygodnia", "HOV APP › The question of the week", "HOV APP › La domanda della settimana"), route: "/hovapp/question" },
   { id: "app-vintage", group: "app", name: l("HOV APP › Vintage blisko Ciebie", "HOV APP › Vintage near you", "HOV APP › Vintage vicino a te"), route: "/hovapp/vintage" },
   { id: "app-paths", group: "app", name: l("HOV APP › Ścieżki czytania", "HOV APP › Reading paths", "HOV APP › Percorsi di lettura"), route: "/hovapp/paths" },
+  { id: "app-stains", group: "app", name: l("HOV APP › Pierwsza pomoc na plamy", "HOV APP › First aid for stains", "HOV APP › Pronto soccorso macchie"), route: "/hovapp/stains" },
   { id: "app-year", group: "app", name: l("HOV APP › Mój rok", "HOV APP › My year", "HOV APP › Il mio anno"), route: "/hovapp/year" },
   { id: "app-saved", group: "app", name: l("HOV APP › Zapisane", "HOV APP › Saved", "HOV APP › Salvati"), route: "/hovapp/saved" },
   { id: "app-report", group: "app", name: l("HOV APP › otwarty raport", "HOV APP › an open report", "HOV APP › un report aperto"), route: "/hovapp/reports/[id]", link: "/hovapp/reports" },
@@ -151,6 +153,7 @@ export function atPlace<T extends object>(values: T, set: PlaceSet, off: PlaceOf
 const PAGE_SWITCH: Record<string, string> = {
   "/venus/style": "styleSheet", "/venus/famous": "famousVenus", "/venus/two-minutes": "twoMinutes", "/venus-quiz": "quiz", "/astrology/together": "together", "/press": "pressPage", "/care": "careGuide", "/live": "liveReading", "/auctions": "auction",
   "/account/venus": "myVenus", "/hovapp/venus/mine": "myVenus", "/portrait": "portrait", "/hovapp/portrait": "portrait", "/venus/looks": "venusLooks", "/hovapp/venus/looks": "venusLooks", "/venus/machine": "lookMachine", "/hovapp/venus/machine": "lookMachine", "/venus/lookbook": "venusLookbook", "/hovapp/venus/lookbook": "venusLookbook", "/venus/beauty": "venusBeauty", "/venus/school": "venusSchool", "/numerology/course": "numbersCourse", "/hovapp/course/numbers": "numbersCourse", "/hovapp/venus/school": "venusSchool", "/hovapp/venus/beauty": "venusBeauty", "/account/closet": "closet", "/hovapp/closet": "closet", "/hovapp/sheet": "styleSheet", "/hovapp/suitcase": "suitcase", "/hovapp/play": "playRoom", "/hovapp/sky": "appSky",
+  "/care/stains": "stainAid", "/hovapp/stains": "stainAid",
   "/salon/question": "weekQuestion", "/hovapp/question": "weekQuestion", "/journal/vintage": "vintageNear", "/hovapp/vintage": "vintageNear", "/journal/paths": "readingPaths", "/hovapp/paths": "readingPaths",
   "/account/saved": "savedAll", "/hovapp/saved": "savedAll", "/account/year": "myYear", "/hovapp/year": "myYear",
   "/tarot/after": "cameTrue", "/hovapp/after": "cameTrue", "/tarot/season": "seasonSpread", "/hovapp/season": "seasonSpread", "/numerology/diary": "numberDiary", "/hovapp/numbers": "numberDiary", "/hovapp/months": "twelveMonths",

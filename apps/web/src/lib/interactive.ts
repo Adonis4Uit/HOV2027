@@ -169,6 +169,7 @@ playRoom|game|tap|look|app-play
 timeSpiral|3d|scroll|look|journal
 birthdayStars|motion|auto birth|look|birthday
 valueCards|3d|tap|look|about#values
+stainAid|tool|choose tap|journal|care care-stains app-stains
 weekQuestion|tool|type|journal|salon week-question app-question app
 vintageNear|tool|choose live|journal|journal vintage-near app-vintage
 readingPaths|tool|tap|journal|journal article reading-paths app-paths

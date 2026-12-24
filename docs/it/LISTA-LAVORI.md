@@ -29,8 +29,8 @@
 - [x] N45. (database fatto da Adonis il 24/12 alle 21:07, controllato sul sito vero) (sì di Adonis 24/12 ore 20:05) **43 Carta del giorno con notifica**: all'ora che sceglie la cliente, sito e HOV APP
 - [x] N46. (sì di Adonis 24/12, fatto alle 20:50) **16 «Cosa è cambiato dall'ultima volta»**: una scheda in Home e in HOV APP › Oggi con capi, articoli e cielo nuovi
 - [x] N47. (richiesta di Adonis 24/12 ore 20:06) Altre 50 idee, escluse le cose 3D e i giochi: scritte in `docs/it/IDEE.md`. **Risposta alle 20:32: 28 sì, 22 indecise.**
-- [ ] N48. (sì di Adonis 24/12 ore 20:32) **28 idee approvate** (numeri della prima lista del 24/12), sito e HOV APP, tre lingue, ognuna con il suo interruttore:
-  - [ ] 7. Pronto soccorso macchie
+- [x] N48. (sì di Adonis 24/12 ore 20:32) **28 idee approvate** (numeri della prima lista del 24/12), sito e HOV APP, tre lingue, ognuna con il suo interruttore:
+  - [x] 7. Pronto soccorso macchie
   - [x] 13. La tua Luna, dodici pagine
   - [x] 14. Il ritorno di Saturno
   - [x] 15. Lilith e Chirone nel tema
@@ -54,10 +54,10 @@
   - [x] 42. La domanda della settimana nel Salotto
   - [x] 44. Vintage vicino a te, guida per la Polonia
   - [x] 45. Percorsi di lettura nel Journal
-  - [ ] 46. Ordini e messaggi sul telefono (pannello)
-  - [ ] 48. Fermi in vetrina (pannello)
-  - [ ] 49. Modalità mercatino (pannello)
-  - [ ] 50. Vetrina su Google e Pinterest
+  - [x] 46. Ordini e messaggi sul telefono (pannello)
+  - [x] 48. Fermi in vetrina (pannello)
+  - [x] 49. Modalità mercatino (pannello)
+  - [x] 50. Vetrina su Google e Pinterest
 - [x] N49. (richiesta di Adonis 24/12 ore 20:32) Altre 50 idee su Venere, astrologia, area utente e pannello: in `docs/it/IDEE.md`, numeri B1–B50, **aspettano i suoi sì**. Le 22 non scelte della prima lista sono «indecise».
 
 **Non scelte, restano in attesa** (chieste di nuovo il 24/12 sera: giochi 2, 14, 15, 29 senza risposta; 22, 23, 32, 39 non scelte)

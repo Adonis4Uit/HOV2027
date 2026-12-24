@@ -1,0 +1,44 @@
+import { useFormatter } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
+import { lightImg } from "@/lib/light-img";
+import { STILL_DAYS, type StillPiece, type StillTip } from "@/lib/still-pieces";
+import { btnGhost, Card } from "./ui";
+
+type Txt = { title: string; lead: string; all: string; last: string; days: string; still: string; none: string; rest: string; views: string; hearts: string; alerts: string; since: string; fresh: string; edit: string; see: string; tips: Record<StillTip, string>; note: string };
+export const STILL_TEXT: Record<"pl" | "en" | "it", Txt> = {
+  it: { title: "Fermi in vetrina", lead: "Quanto viene guardato ogni capo e che cosa conviene provare per primo.", all: "Tutti i capi", last: "Ultimi {n} giorni", days: "{n} giorni in negozio", still: "Da muovere", none: "Nessun capo fermo: ognuno ha almeno un cuore, oppure è arrivato da poco.", rest: "Gli altri, dal meno guardato", views: "sguardi", hearts: "cuori", alerts: "avvisi richiesti", since: "in negozio da", fresh: "Arrivato da poco: aspetta due settimane prima di giudicare.", edit: "Apri il capo", see: "Vedi sul sito", note: "Gli sguardi sono le pagine aperte da chi ha accettato le statistiche, senza sapere chi è: quelli veri sono di più. Se guardi il sito con le statistiche accettate, contano anche i tuoi.", tips: { photo: "Manca la foto: senza, quasi nessuna lo apre.", photos: "Ha poche foto. Aggiungi il retro, un dettaglio da vicino e, se puoi, il capo indossato.", price: "Lo guardano ma nessuna mette il cuore: di solito è il prezzo. Prova {p} per due settimane.", sale: "Piace a qualcuna che non si decide. Un prezzo speciale di {p} le avvisa da solo.", front: "Lo vedono in poche. Portalo più in alto nell'ordine dello shop, mettilo in un look o nella prossima newsletter.", measures: "Mancano le misure: chi compra vintage online le cerca prima di tutto.", words: "Il testo è corto. Racconta com'è addosso, quanto pesa, per quale occasione.", story: "Non ha una storia. Bastano due righe: dove l'hai trovato e perché ti ha fermata.", langs: "Il testo manca in almeno una lingua.", warm: "È un tessuto estivo: proponilo per i viaggi al caldo, oppure rimettilo avanti da marzo.", cold: "È un tessuto invernale: rimettilo avanti da settembre." } },
+  en: { title: "Still in the window", lead: "How much every piece is looked at, and what is worth trying first.", all: "All pieces", last: "Last {n} days", days: "{n} days in the shop", still: "To be moved", none: "No piece stands still: each one has a heart at least, or has just arrived.", rest: "The others, from the least looked at", views: "looks", hearts: "hearts", alerts: "alerts asked", since: "in the shop for", fresh: "Just arrived: wait two weeks before judging.", edit: "Open the piece", see: "See it on the site", note: "Looks are pages opened by people who accepted the statistics, without knowing who they are: the real ones are more. If you look at the site with the statistics accepted, yours count too.", tips: { photo: "The photo is missing: without one hardly anybody opens it.", photos: "It has few photos. Add the back, a close detail and, if you can, the piece worn.", price: "They look but nobody leaves a heart: usually it is the price. Try {p} for two weeks.", sale: "Somebody likes it and does not decide. A special price of {p} tells them by itself.", front: "Few see it. Move it up in the order of the shop, put it in a look or in the next newsletter.", measures: "The measurements are missing: who buys vintage online looks for them first.", words: "The text is short. Tell how it feels worn, how heavy it is, for which occasion.", story: "It has no story. Two lines are enough: where you found it and why it stopped you.", langs: "The text is missing in one language at least.", warm: "It is a summer fabric: offer it for trips to the sun, or bring it forward from March.", cold: "It is a winter fabric: bring it forward from September." } },
+  pl: { title: "Zastały w witrynie", lead: "Jak często ogląda się każdą rzecz i czego warto spróbować najpierw.", all: "Wszystkie rzeczy", last: "Ostatnie {n} dni", days: "{n} dni w sklepie", still: "Do ruszenia", none: "Nic nie stoi: każda rzecz ma choć jedno serduszko albo dopiero przyszła.", rest: "Pozostałe, od najrzadziej oglądanej", views: "spojrzeń", hearts: "serduszek", alerts: "próśb o powiadomienie", since: "w sklepie od", fresh: "Dopiero przyszła: poczekaj dwa tygodnie z oceną.", edit: "Otwórz rzecz", see: "Zobacz na stronie", note: "Spojrzenia to strony otwarte przez osoby, które zgodziły się na statystyki, bez wiedzy, kim są: prawdziwych jest więcej. Jeśli oglądasz stronę ze zgodą na statystyki, Twoje też się liczą.", tips: { photo: "Brakuje zdjęcia: bez niego prawie nikt jej nie otwiera.", photos: "Ma mało zdjęć. Dodaj tył, zbliżenie detalu i, jeśli możesz, rzecz na sobie.", price: "Oglądają, ale nikt nie daje serduszka: zwykle chodzi o cenę. Spróbuj {p} przez dwa tygodnie.", sale: "Komuś się podoba, ale się waha. Cena specjalna {p} sama je powiadomi.", front: "Mało kto ją widzi. Przesuń ją wyżej w sklepie, dodaj do stylizacji albo do następnego newslettera.", measures: "Brakuje wymiarów: kto kupuje vintage w sieci, szuka ich najpierw.", words: "Opis jest krótki. Napisz, jak się ją nosi, ile waży, na jaką okazję.", story: "Nie ma historii. Wystarczą dwa zdania: gdzie ją znalazłaś i czym Cię zatrzymała.", langs: "Brakuje opisu w co najmniej jednym języku.", warm: "To letnia tkanina: zaproponuj ją na wyjazd w ciepłe kraje albo wysuń ją od marca.", cold: "To zimowa tkanina: wysuń ją od września." } },
+};
+
+
+/** Admin › Pieces › Still in the window: the pieces nobody looks at first, each one with what to try. */
+export function StillList({ all, span, locale }: { all: StillPiece[]; span: 30 | 90; locale: string }) {
+  const t = STILL_TEXT[locale as "it"] ?? STILL_TEXT.en, fmt = useFormatter(), groups = [all.filter((p) => p.still), all.filter((p) => !p.still)] as const;
+  const money = (n: number) => fmt.number(n, { style: "currency", currency: "PLN", currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 });
+  const row = (p: (typeof all)[number]) => {
+    return (
+      <li key={p.id} className="grid grid-cols-[76px_minmax(0,1fr)] gap-x-5 py-6 md:grid-cols-[96px_minmax(0,4fr)_minmax(0,6fr)] md:gap-x-8">
+        <span className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-black/8 dark:bg-white/10">{p.image && /* eslint-disable-next-line @next/next/no-img-element */ <img {...lightImg(p.image, 96)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}</span>
+        <div className="min-w-0">
+          <h3 className="font-display text-2xl leading-tight">{p.title}</h3>
+          <p className="mt-1.5 text-[15px] text-black/65 dark:text-white/65">{money(p.price)}, {t.days.replace("{n}", String(p.days))}</p>
+          <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1">{([["views", p.views], ["hearts", p.hearts], ["alerts", p.alerts]] as const).map(([k, n]) => <div key={k} className={cn("flex items-baseline gap-1.5", !n && "opacity-50")}><dt className="order-2 text-sm">{t[k]}</dt><dd className="font-display text-2xl leading-none">{n}</dd></div>)}</dl>
+        </div>
+        <div className="col-span-2 mt-4 md:col-span-1 md:mt-0">
+          <ul className="space-y-2 text-[15px] leading-relaxed">{p.days < STILL_DAYS && <li>{t.fresh}</li>}{p.tips.map((k) => <li key={k} className="grid grid-cols-[1rem_minmax(0,1fr)]"><span aria-hidden className="mt-[9px] h-1.5 w-1.5 rounded-full bg-[#B08D57]" /><span>{t.tips[k].replace("{p}", p.tryPrice ? money(p.tryPrice) : "")}</span></li>)}</ul>
+          <div className="mt-4 flex flex-wrap gap-2"><Link href={`/admin/products/${p.id}`} className={btnGhost}>{t.edit}</Link><Link href={`/shop/${p.slug}`} target="_blank" className={btnGhost}>{t.see}</Link></div>
+        </div>
+      </li>
+    );
+  };
+  return (
+    <>
+      <div className="mb-6 flex flex-wrap gap-2">{[30, 90].map((n) => <Link key={n} href={`/admin/products/still${n === 30 ? "" : "?d=90"}`} aria-current={span === n ? "page" : undefined} className={cn("inline-flex min-h-10 items-center rounded-full px-4 text-sm", span === n ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "border border-black/10 dark:border-white/15")}>{t.last.replace("{n}", String(n))}</Link>)}</div>
+      <Card title={`${t.still}${groups[0].length ? ` (${groups[0].length})` : ""}`}>{groups[0].length ? <ul className="-my-3 divide-y divide-black/8 dark:divide-white/10">{groups[0].map(row)}</ul> : <p className="text-[15px]">{t.none}</p>}</Card>
+      {groups[1].length > 0 && <Card title={t.rest} className="mt-6"><ul className="-my-3 divide-y divide-black/8 dark:divide-white/10">{groups[1].map(row)}</ul></Card>}
+      <p className="mt-6 max-w-3xl text-sm leading-relaxed text-black/55 dark:text-white/55">{t.note}</p>
+    </>
+  );
+}

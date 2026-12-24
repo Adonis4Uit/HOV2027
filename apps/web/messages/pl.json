@@ -5776,7 +5776,8 @@
       "report": "Raport",
       "club": "Klub 4 Żywiołów",
       "price_drop": "Nowa cena",
-      "request": "Prośba"
+      "request": "Prośba",
+      "staff": "Dla zespołu"
     },
     "phone": "Przypomnienia i telefon"
   },
@@ -6769,6 +6770,10 @@
         "paths": {
           "t": "Ścieżki czytania",
           "s": "Pięć artykułów po kolei"
+        },
+        "stains": {
+          "t": "Pierwsza pomoc na plamy",
+          "s": "Właściwe kroki dla plamy i tkaniny"
         }
       }
     },
@@ -9504,6 +9509,10 @@
       "weekQuestion": {
         "n": "Pytanie tygodnia",
         "d": "Jedno pytanie dla całego Salonu."
+      },
+      "stains": {
+        "n": "Pierwsza pomoc na plamy",
+        "d": "Plama i tkanina: właściwe kroki."
       }
     },
     "next": "Co dalej"
@@ -17328,5 +17337,92 @@
     "minutes": "{n} min czytania",
     "all": "Wszystkie ścieżki",
     "none": "Nowe ścieżki już się układają."
+  },
+  "Stains": {
+    "metaTitle": "Pierwsza pomoc na plamy",
+    "title": "Pierwsza pomoc na plamy",
+    "lead": "Wybierz plamę i tkaninę. Dostaniesz właściwe kroki po kolei i to, czego lepiej nie robić.",
+    "which": "Co się stało?",
+    "on": "Na jakiej tkaninie?",
+    "when": "Kiedy powstała plama",
+    "fresh": "Przed chwilą",
+    "dry": "Już wyschła",
+    "heading": "{stain}, {fabric}",
+    "alt": "{fabric}, plama: {stain}",
+    "out": {
+      "good": "Zwykle schodzi całkiem, jeśli zaczniesz od razu.",
+      "maybe": "Często schodzi, ale nie zawsze za pierwszym razem. Cierpliwości.",
+      "pro": "Tu w domu robi się tylko pierwszy krok. Resztę lepiej oddać w dobre ręce."
+    },
+    "neverTitle": "Czego nie robić",
+    "test": "Najpierw próba na szwie od środka: kropla, pięć minut, biała ściereczka. Jeśli puszcza kolor, przestań i idź do pralni. Metka ma zawsze pierwszeństwo.",
+    "near": "Pracownie i naprawy blisko Ciebie",
+    "guide": "Jak dbać o tę tkaninę",
+    "door": "Plama? Wybierz ją i tkaninę, a powiemy, co robić.",
+    "open": "Otwórz pierwszą pomoc",
+    "stain": {
+      "wine": "Czerwone wino",
+      "coffee": "Kawa i herbata",
+      "oil": "Olej i tłuszcz",
+      "makeup": "Podkład",
+      "lipstick": "Szminka",
+      "blood": "Krew",
+      "sweat": "Pot i dezodorant",
+      "tomato": "Pomidor i sosy",
+      "ink": "Długopis",
+      "wax": "Wosk ze świecy",
+      "mud": "Błoto",
+      "yellow": "Stare żółte ślady"
+    },
+    "steps": {
+      "blot": "Przyłóż czystą białą ściereczkę i pozwól jej pić, od brzegu do środka. Zmieniaj miejsce, gdy się zabarwi.",
+      "soften": "Zaschniętą plamę najpierw zmiękcz: połóż na niej na dziesięć minut ściereczkę zmoczoną zimną wodą.",
+      "scrape": "Zbierz to, co leży na wierzchu, brzegiem łyżki. Nie wciskaj.",
+      "cold": "Przepłucz zimną wodą od lewej strony, żeby plama wyszła tam, którędy weszła.",
+      "coldDab": "Przykładaj ściereczkę zmoczoną zimną wodą, a potem suchą. Po trochu, kilka razy.",
+      "vinegar": "Łyżka białego octu na szklankę wody: przyłóż, odczekaj pięć minut, wypłucz.",
+      "oxygen": "Namocz w wodzie z odplamiaczem tlenowym, tak jak podaje opakowanie. Tylko biel i kolory, które nie puszczają.",
+      "powder": "Posyp skrobią kukurydzianą albo talkiem, zostaw na kilka godzin i zdejmij miękką szczotką.",
+      "dish": "Kropla przezroczystego płynu do naczyń: wmasuj palcami, odczekaj dziesięć minut, wypłucz.",
+      "soft": "Kilka kropli płynu do jedwabiu i wełny w szklance zimnej wody: przyłóż, odczekaj pięć minut, wypłucz.",
+      "salt": "Namocz pół godziny w zimnej wodzie z łyżką soli.",
+      "enzyme": "Wypierz w płynie z enzymami, w 30 stopniach.",
+      "soda": "Pasta z sody oczyszczonej i odrobiny wody: na pół godziny na plamę, potem wypłucz.",
+      "alcohol": "Pod spód chłonna ściereczka, na wierzch wacik z bezbarwnym alkoholem. Przykładaj od brzegu do środka i często zmieniaj wacik.",
+      "harden": "Poczekaj, aż wosk stwardnieje. Pomoże woreczek z lodem. Potem odłam go kawałek po kawałku.",
+      "iron": "Resztę zabierze papier: połóż plamę między dwoma ręcznikami papierowymi i przejedź ciepłym żelazkiem bez pary. Zmieniaj papier.",
+      "ironLow": "Resztę zabierze papier: plama między dwoma ręcznikami papierowymi, na wierzch bawełniana ściereczka, żelazko na najniższym stopniu i tylko na chwilę.",
+      "dryMud": "Poczekaj, aż błoto całkiem wyschnie, i wyczesz je miękką szczotką.",
+      "wash": "Wypierz całość tak, jak każe metka, najwyżej w 30 stopniach.",
+      "hand": "Wypierz całość ręcznie w zimnej wodzie, w płynie do jedwabiu i wełny. Bez wykręcania. Tak nie zostanie zaciek.",
+      "soak": "Namocz całość w zimnej wodzie z płynem do jedwabiu i wełny, najwyżej godzinę. Wymień wodę, gdy zżółknie.",
+      "check": "Wysusz na powietrzu i obejrzyj w dziennym świetle. Jeśli coś jeszcze widać, zacznij od nowa przed żelazkiem i suszarką.",
+      "pro": "Zanieś do pralni w ciągu dwóch dni. Pokaż miejsce i powiedz, co to za plama i czego już próbowałaś.",
+      "damp": "Przetrzyj ledwo wilgotną ściereczką i od razu wytrzyj do sucha.",
+      "cream": "Gdy skóra wyschnie, wetrzyj cienką warstwę kremu do skóry. Zamszu nie kremuj, tylko wyszczotkuj.",
+      "proLeather": "Jeśli ślad został, idź do pracowni, która czyści skóry. Domowe odplamiacze zabierają kolor.",
+      "tips": "Wilgotną ściereczką dotknij tylko końców włosa. Woda nie może dojść do skóry pod spodem.",
+      "proFur": "Resztę zostaw kuśnierzowi. Sztuczne futro przyjmie dobra pralnia.",
+      "steam": "Odrobina pary od lewej strony i miękka szczotka podniosą włos."
+    },
+    "never": {
+      "rub": "Tarcie. Plama się rozchodzi, a włókno się mechaci.",
+      "hot": "Gorąca woda. Utrwala kolor i białko.",
+      "heat": "Żelazko i suszarka, zanim plama zniknie. Ciepło ją zapieka.",
+      "chlorine": "Wybielacz z chlorem. Żółci jedwab i wełnę i osłabia stare włókna.",
+      "enzymes": "Zwykły proszek z enzymami. Enzymy, które trawią białko, trawią też jedwab i wełnę.",
+      "soda": "Soda oczyszczona. Dla jedwabiu i wełny jest za ostra, odbiera im blask.",
+      "salt": "Sól na jedwabiu. Rysuje go i może zostawić ślad.",
+      "waterOil": "Woda jako pierwsza. Tłuszcz się nie rozpuści, tylko wejdzie głębiej.",
+      "waterInk": "Woda na tuszu z długopisu. Rozlewa go szerzej.",
+      "spray": "Lakier do włosów. Dziś zostawia drugą plamę obok pierwszej.",
+      "acetone": "Aceton. Może rozpuścić część sztucznych tkanin.",
+      "wetMud": "Czyszczenie mokrego błota. Wcierasz je w tkaninę.",
+      "wetPile": "Moczenie i dociskanie. Włos się kładzie i zostaje ślad.",
+      "dryLeather": "Kaloryfer i suszarka do włosów. Skóra twardnieje i pęka.",
+      "wetFur": "Moczenie do samej skóry. Po wyschnięciu sztywnieje i się rwie.",
+      "beads": "Alkohol, ocet i ciepło przy cekinach. Tracą kolor i się wyginają.",
+      "hotWax": "Zdrapywanie ciepłego wosku. Rozsmarowuje się."
+    }
   }
 }

@@ -45,6 +45,7 @@ export const AREA_DEFS = [
   { key: "months", path: "/hovapp/months", label: { pl: "Dwanaście miesięcy", en: "Twelve months", it: "I prossimi dodici mesi" } },
   { key: "year", path: "/hovapp/year", label: { pl: "Mój rok", en: "My year", it: "Il mio anno" } },
   { key: "saved", path: "/hovapp/saved", label: { pl: "Zapisane", en: "Saved", it: "Salvati" } },
+  { key: "stains", path: "/hovapp/stains", label: { pl: "Pierwsza pomoc na plamy", en: "First aid for stains", it: "Pronto soccorso macchie" } },
   { key: "question", path: "/hovapp/question", label: { pl: "Pytanie tygodnia", en: "The question of the week", it: "La domanda della settimana" } },
   { key: "vintage", path: "/hovapp/vintage", label: { pl: "Vintage blisko Ciebie", en: "Vintage near you", it: "Vintage vicino a te" } },
   { key: "paths", path: "/hovapp/paths", label: { pl: "Ścieżki czytania", en: "Reading paths", it: "Percorsi di lettura" } },
