@@ -158,3 +158,17 @@ export function venusVisit(sign: Sign, from = new Date()): Visit {
   }
   return { here: false, enter: null, leave: null };
 }
+
+export type RetroSpan = { from: string; to: string; signs: [Sign, Sign] };
+/** Venus retrograde with its real dates: the last time (or the one going on) and the next ones. */
+export function venusRetro(now = new Date(), ahead = 4): { on: boolean; last: RetroSpan | null; next: RetroSpan[] } {
+  const d0 = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()), at = (i: number) => new Date(d0 + i * 86400_000), rx = (i: number) => isRetrograde("Venus", at(i));
+  const sign = (i: number) => toZodiac(eclipticLongitude("Venus", at(i))).sign, spans: RetroSpan[] = [], day = (i: number) => at(i).toISOString().slice(0, 10);
+  for (let i = -640; i < 365 * 9 && spans.filter((s) => s.from > day(0)).length < ahead; i += 10) {
+    if (!rx(i)) continue;
+    let a = i, b = i; while (rx(a - 1)) a--; while (rx(b + 1)) b++;
+    spans.push({ from: day(a), to: day(b), signs: [sign(a), sign(b)] }); i = b;
+  }
+  const today = day(0);
+  return { on: rx(0), last: spans.filter((s) => s.from <= today).at(-1) ?? null, next: spans.filter((s) => s.from > today) };
+}

@@ -6663,6 +6663,10 @@
         "venusbeauty": {
           "t": "Uroda i prezencja",
           "s": "Punkt ciała, który warto pokazać, makijaż w pięć minut, włosy, paznokcie, pozy do zdjęć i jak wejść do pokoju."
+        },
+        "venusschool": {
+          "t": "Szkoła Wenus",
+          "s": "Osiem krótkich lekcji o Wenus i stylu: test szafy, dwie Wenus obok siebie, łowy w second-handach, pierwsza pomoc dla stylizacji, Wenus w retrogradacji, sztuka i moda, pytania i odpowiedzi."
         }
       }
     },
@@ -13410,7 +13414,8 @@
       "twin": "Czyja Wenus jest taka jak Twoja",
       "portrait": "Portret: Ascendent, Wenus i Medium Coeli",
       "looks": "Looki: okazje, pory roku, kapsuła 12 rzeczy",
-      "beauty": "Uroda i prezencja: makijaż, zdjęcia, Twój punkt ciała"
+      "beauty": "Uroda i prezencja: makijaż, zdjęcia, Twój punkt ciała",
+      "school": "Szkoła Wenus: test, porównanie, second-handy, daty"
     },
     "emptyT": "Najpierw data urodzenia",
     "emptyX": "Z nią policzymy, w jakim znaku jest Twoja Wenus. Godzina i miasto są mile widziane, ale niekonieczne.",
@@ -14766,6 +14771,378 @@
       "day": "piękny sandał i krótki brzeg",
       "night": "bose stopy pod długą suknią",
       "quiet": "satynowe baleriny do dżinsów"
+    }
+  },
+  "VenusSchool": {
+    "metaTitle": "Szkoła Wenus",
+    "metaDescription": "Osiem krótkich lekcji o Wenus i stylu: test szafy, dwie Wenus obok siebie, łowy w second-handach, pierwsza pomoc dla stylizacji, Wenus w retrogradacji, sztuka i moda, pytania i odpowiedzi.",
+    "title": "Szkoła Wenus",
+    "lead": "Osiem krótkich lekcji. Czyta się je na stojąco, przed szafą.",
+    "all": "Wszystkie lekcje",
+    "next": "Następna lekcja",
+    "topic": {
+      "test": {
+        "t": "Na ile Twoja szafa przypomina Ciebie?",
+        "x": "Dziesięć pytań, jedna minuta."
+      },
+      "compare": {
+        "t": "Dwie Wenus obok siebie",
+        "x": "Kolory, tkaniny i miejsce, w którym się spotykają."
+      },
+      "planets": {
+        "t": "Wenus i inne planety",
+        "x": "Jak zmienia się Twój styl, gdy Wenus nie jest sama."
+      },
+      "secondhand": {
+        "t": "Łowy w second-handach",
+        "x": "Czego szukać, co sprawdzić, jak czytać metkę."
+      },
+      "firstaid": {
+        "t": "Pierwsza pomoc dla stylizacji",
+        "x": "Dziesięć problemów, dziesięć szybkich ratunków."
+      },
+      "retrograde": {
+        "t": "Wenus w retrogradacji i szafa",
+        "x": "Prawdziwe daty i co robić."
+      },
+      "art": {
+        "t": "Wenus w sztuce i modzie",
+        "x": "Od marmuru po wybieg."
+      },
+      "faq": {
+        "t": "Pytania i odpowiedzi",
+        "x": "Krótko i bez krążenia wokół tematu."
+      }
+    },
+    "test": {
+      "yes": "Tak",
+      "some": "Czasami",
+      "no": "Nie",
+      "of": "Pytanie {n} z 10",
+      "back": "Wstecz",
+      "again": "Zrób test jeszcze raz",
+      "score": "{n} na 20",
+      "looks": "Zobacz looki swojej Wenus",
+      "q": [
+        "Czy dziś rano wybór ubrań zajął mniej niż dziesięć minut?",
+        "Czy w ostatnim roku nosisz przynajmniej połowę szafy?",
+        "Czy jest kolor, z którym ludzie Cię kojarzą?",
+        "Czy uśmiechasz się do lustra przed wyjściem?",
+        "Czy tkaniny, które nosisz, są też miłe w dotyku?",
+        "Czy masz rzecz, którą da się założyć i do pracy, i na kolację?",
+        "Czy kupujesz, bo potrzebujesz albo naprawdę Ci się podoba, a nie dlatego, że tanio?",
+        "Czy masz biżuterię lub dodatek, który nosisz prawie zawsze?",
+        "Gdyby ktoś zobaczył tylko Twoją szafę, wiedziałby, kim jesteś?",
+        "Czy oddajesz rzeczy, które już do Ciebie nie pasują?"
+      ],
+      "r": [
+        {
+          "t": "Dwie osoby w jednej szafie",
+          "x": "Ty i Twoje ubrania jeszcze się nie znacie. Dobra wiadomość: niewiele trzeba. Zacznij od kolorów swojej Wenus i odejmuj, zanim coś kupisz."
+        },
+        {
+          "t": "Jesteś w połowie drogi",
+          "x": "Część rzeczy mówi o Tobie, część o kimś innym. Te pierwsze trzymaj przez miesiąc z przodu: reszta sama zauważy, że jest jej za dużo."
+        },
+        {
+          "t": "Dobrze się rozumiecie",
+          "x": "Twoja szafa wie, kim jesteś. Brakuje podpisu: koloru, kształtu albo biżuterii, która zawsze wraca."
+        },
+        {
+          "t": "To Ty, równo na wieszakach",
+          "x": "Niewielu tu dochodzi. Teraz możesz się bawić: dodaj jedną rzecz, której trochę się boisz."
+        }
+      ]
+    },
+    "cmp": {
+      "a": "Pierwsza Wenus",
+      "b": "Druga Wenus",
+      "mine": "Twoja",
+      "colours": "Kolory",
+      "fabrics": "Tkaniny",
+      "pieces": "Rzeczy",
+      "jewels": "Biżuteria",
+      "meet": "Gdzie się spotykają",
+      "bridge": "Most",
+      "date": "Wieczór dla dwojga"
+    },
+    "fa": [
+      [
+        "Czuję się jak w cudzym ubraniu",
+        "Zdejmuj po jednej rzeczy, aż wrócisz do siebie. Zwykle to ta ostatnio kupiona."
+      ],
+      [
+        "Cała czerń i twarz gaśnie",
+        "Daj swój kolor przy twarzy: apaszka, kolczyki albo szminka."
+      ],
+      [
+        "Sukienka jest piękna, ale nie leży",
+        "Zaznacz talię paskiem albo zmień buty. Jeśli to nie wystarczy, krawiec."
+      ],
+      [
+        "Za dużo kolorów naraz",
+        "Zostaw najmocniejszy, a resztę zamień na neutralne."
+      ],
+      [
+        "Zbyt elegancko na tę okazję",
+        "Dodaj coś swobodnego: denim, czyste sneakersy, rozpuszczone włosy."
+      ],
+      [
+        "Zbyt zwyczajnie na tę okazję",
+        "Duże kolczyki i usta: dwie minuty i inny strój."
+      ],
+      [
+        "Proporcje się nie zgadzają",
+        "Jedno szerokie, jedno wąskie: nigdy oba takie same."
+      ],
+      [
+        "Zimno mi, a nie chcę puchówki",
+        "Cienka warstwa wełny lub jedwabiu pod spodem, niewidoczna."
+      ],
+      [
+        "Plama w ostatniej chwili",
+        "Broszka, apaszka albo marynarka na wierzch. Pranie jutro."
+      ],
+      [
+        "Nie mam się w co ubrać",
+        "Masz dużo, ale wszystko podobne. Wybierz jeden kolor swojej Wenus i zacznij od niego."
+      ]
+    ],
+    "fal": {
+      "p": "Problem",
+      "r": "Ratunek"
+    },
+    "re": {
+      "now": "Wenus jest teraz w retrogradacji",
+      "direct": "Wenus idzie teraz do przodu",
+      "until": "Do {date}.",
+      "next": "Następnym razem",
+      "from": "Od {from} do {to}",
+      "last": "Ostatnim razem",
+      "list": "Kolejne, z prawdziwymi datami",
+      "what": "Mniej więcej co dziewiętnaście miesięcy Wenus przez sześć tygodni zdaje się cofać po niebie. To efekt perspektywy, widziany z Ziemi. W astrologii to czas, by przemyśleć gusta, miłości i zakupy.",
+      "doT": "Co robić",
+      "do": [
+        "Przymierz ubrania, których nie nosisz od roku.",
+        "Oddaj rzeczy do naprawy, skrócenia, podzelowania.",
+        "Szukaj w second-handach i rodzinnych szafach.",
+        "Obejrzyj stare zdjęcia: w czym naprawdę było Ci dobrze?",
+        "Zamknij sprawy z dawną miłością albo z dawnym stylem."
+      ],
+      "dontT": "Co odłożyć",
+      "dont": [
+        "Drastyczne cięcia i skrajne kolory włosów.",
+        "Drogie zakupy pod wpływem chwili.",
+        "Suknię ślubną, jeśli możesz wybrać datę.",
+        "Wyrzucanie: włóż do pudełka i zdecyduj później."
+      ]
+    },
+    "art": [
+      [
+        "IV wiek p.n.e.",
+        "Afrodyta z Knidos",
+        "Praksyteles rzeźbi ją nagą, naturalnej wielkości: dla Greków to rewolucja. Poza z dłonią z przodu wraca przez dwa tysiące lat."
+      ],
+      [
+        "II wiek p.n.e.",
+        "Wenus z Milo",
+        "Znaleziona w 1820 roku na greckiej wyspie, bez ramion. Tkanina zsuwająca się z bioder to pierwsza słynna spódnica z niskim stanem."
+      ],
+      [
+        "Około 1485",
+        "Narodziny Wenus",
+        "Botticelli sprowadza ją na muszli, we Florencji. Włosy, róże, morze: tu rodzi się paleta Wenus."
+      ],
+      [
+        "1538",
+        "Wenus z Urbino",
+        "Tycjan umieszcza ją w prawdziwym domu, z bransoletką, pierścionkiem i perłowym kolczykiem: gdy nie masz nic innego, biżuteria się liczy."
+      ],
+      [
+        "1647–1651",
+        "Wenus z lustrem",
+        "Velázquez maluje ją od tyłu. Lustro pokazuje rozmytą twarz: każdy widzi w niej, kogo chce."
+      ],
+      [
+        "1936",
+        "Szuflady Dalego",
+        "Dalí otwiera szuflady w Wenus z Milo; w tym samym roku Elsa Schiaparelli szyje z nim kostium z kieszeniami jak szuflady."
+      ],
+      [
+        "1949",
+        "Suknia „Venus” Diora",
+        "Szary tiul, płatki w kształcie muszli, cekiny: morska piana zamienia się w suknię balową. Jest w Metropolitan Museum w Nowym Jorku."
+      ],
+      [
+        "1995",
+        "Mugler otwiera muszlę",
+        "Na dwudzieste urodziny domu mody satynowa suknia otwiera się jak muszla. W 2019 roku Cardi B zakłada ją na galę Grammy."
+      ],
+      [
+        "2022",
+        "Wenus w sądzie",
+        "Jean Paul Gaultier drukuje Botticellego na ubraniach, a Uffizi go pozywa: o Wenus wciąż się mówi."
+      ]
+    ],
+    "faq": [
+      [
+        "Czym jest Wenus w horoskopie urodzeniowym?",
+        "To miejsce, w którym planeta Wenus była w chwili Twojego urodzenia. W astrologii opowiada o guście, o tym, jak kochasz i jak przyciągasz."
+      ],
+      [
+        "Czy mój znak Wenus jest taki sam jak znak Słońca?",
+        "Czasami. Wenus nigdy nie oddala się bardzo od Słońca, więc może być w tym samym znaku albo najwyżej dwa znaki przed nim lub za nim."
+      ],
+      [
+        "Czy potrzebuję godziny urodzenia?",
+        "Do znaku Wenus prawie nigdy: wystarczy data. Godzina jest potrzebna do domu Wenus, Ascendentu i Medium Coeli."
+      ],
+      [
+        "Dlaczego ubierać się według Wenus, a nie Słońca?",
+        "Słońce mówi, kim jesteś, Wenus, co lubisz. Ubrania mówią o guście, więc Wenus jest najwygodniejszą przewodniczką."
+      ],
+      [
+        "A jeśli nie lubię kolorów swojej Wenus?",
+        "Używaj ich w małych dawkach: podszewka, paznokieć, apaszka. Albo spójrz na Ascendent: może to on Cię prowadzi."
+      ],
+      [
+        "Jak długo Wenus zostaje w jednym znaku?",
+        "Zwykle trzy, cztery tygodnie. W retrogradacji może zostać na miesiące."
+      ],
+      [
+        "Czy Wenus dotyczy też mężczyzn?",
+        "Tak. Opowiada o guście i sposobie kochania każdego człowieka. Każda z naszych Wenus ma część dla niego."
+      ],
+      [
+        "Co znaczy „wywyższona” albo „na wygnaniu”?",
+        "To dawne określenia tego, czy Wenus czuje się w znaku swobodnie. W Rybach jest wywyższona, w Byku i Wadze u siebie, a w Pannie, Baranie i Skorpionie musi sobie radzić."
+      ],
+      [
+        "Czy zmieniać styl, gdy Wenus zmienia znak na niebie?",
+        "Twój znak urodzeniowy się nie zmienia. Dzisiejsze niebo to podpowiedź na tydzień, a nie nowa szafa."
+      ],
+      [
+        "Czy astrologia jest nauką?",
+        "Nie. Pozycje planet, które pokazujemy, są dokładnie obliczone; znaczenie to tradycja i zabawa. Korzystaj, jeśli Cię inspiruje."
+      ]
+    ],
+    "planets": {
+      "yours": "Na Twoim niebie",
+      "none": "Twoja Wenus nie dotyka z bliska innych planet: jej znak mówi bez zakłóceń.",
+      "need": "Z datą urodzenia powiemy Ci, które planety dotykają Twojej Wenus.",
+      "add": "Zrób portret",
+      "easy": "Gdy się zgadzają",
+      "hard": "Gdy się ścierają",
+      "wear": "Jedna rzecz na równowagę",
+      "kind": {
+        "conjunction": "razem",
+        "sextile": "pomagają sobie",
+        "square": "ścierają się",
+        "trine": "w zgodzie",
+        "opposition": "twarzą w twarz"
+      },
+      "body": {
+        "Sun": [
+          "Gust i charakter się pokrywają: ubierasz się tak, jak żyjesz.",
+          "Trudno Ci oddzielić to, kim jesteś, od tego, jak wyglądasz.",
+          "Jeden pełny kolor, sam."
+        ],
+        "Moon": [
+          "Styl idzie w parze z wygodą: umiesz się rozpieszczać.",
+          "Chcesz się podobać i chcesz piżamy, w tej samej chwili.",
+          "Jedwab pod swetrem."
+        ],
+        "Mercury": [
+          "Dobrze mówisz o ubraniach i łączysz je z ironią.",
+          "Zmieniasz zdanie przed lustrem.",
+          "Dodatek, który coś opowiada."
+        ],
+        "Mars": [
+          "Przyciągasz bez wysiłku: miękkość i pazur razem.",
+          "Czasem za słodko, czasem za ostro: nigdy pośrodku.",
+          "Lekka sukienka z ciężkimi butami."
+        ],
+        "Jupiter": [
+          "Hojność: szerokie kolory, obszerne płaszcze, śmiech.",
+          "Kupujesz za dużo i wszystko naraz.",
+          "Jedna duża rzecz, reszta cicho."
+        ],
+        "Saturn": [
+          "Elegancja, która trwa: mało, dobrze, na zawsze.",
+          "Ubierasz się z obowiązku i mało sobie pozwalasz.",
+          "Kolorowa podszewka w surowym płaszczu."
+        ],
+        "Uranus": [
+          "Gust pod prąd: odkrywasz rzeczy przed innymi.",
+          "Nagle zmieniasz styl, a potem żałujesz.",
+          "Dziwny krój w spokojnym kolorze."
+        ],
+        "Neptune": [
+          "Urok jak ze snu: woale, przezroczystości, zapach.",
+          "Gubisz się w cudzym obrazie.",
+          "Wyraźny pasek na zwiewnej sukience."
+        ],
+        "Pluto": [
+          "Magnetyzm: wystarczy jedna dobrze dobrana czerń.",
+          "Używasz ubrań, żeby się ukryć albo rządzić.",
+          "Czerń z jednym odsłonięciem."
+        ]
+      },
+      "names": {
+        "Venus": "Wenus",
+        "Sun": "Słońce",
+        "Moon": "Księżyc",
+        "Mercury": "Merkury",
+        "Mars": "Mars",
+        "Jupiter": "Jowisz",
+        "Saturn": "Saturn",
+        "Uranus": "Uran",
+        "Neptune": "Neptun",
+        "Pluto": "Pluton"
+      }
+    },
+    "hunt": {
+      "lookT": "Czego szukać ze swoją Wenus",
+      "look": {
+        "aries": "Skórzane ramoneski, czerwone żakiety, solidne botki.",
+        "taurus": "Gruba wełna, kaszmir, skórzane torby, jedwab.",
+        "gemini": "Wzorzyste koszule, apaszki, okulary, plisowane spódnice.",
+        "cancer": "Koronki, halki, kardigany, haftowana bielizna.",
+        "leo": "Złote guziki, lama, peleryny, duża sztuczna biżuteria.",
+        "virgo": "Koszule z gęstej bawełny, trencze, spodnie w kant.",
+        "libra": "Kopertowe sukienki, jedwabne bluzki, sztywne torebki.",
+        "scorpio": "Czarna skóra, aksamit, gorsety, długie rękawiczki.",
+        "sagittarius": "Zamsz, prawdziwy denim, kozaki, tkaniny z podróży.",
+        "capricorn": "Krawieckie płaszcze, garnitury, zegarki, tweed.",
+        "aquarius": "Autorskie kroje, metaliczne i techniczne tkaniny.",
+        "pisces": "Szyfon, cekiny, kimona, moherowe swetry."
+      },
+      "checkT": "Osiem kontroli w dwie minuty",
+      "check": [
+        "Obejrzyj pachy i kołnierzyk: plamy stamtąd rzadko schodzą.",
+        "Delikatnie pociągnij za szwy: jeśli się rozchodzą, poproś o rabat.",
+        "Podnieś rzecz pod światło: tak widać dziury po molach.",
+        "Powąchaj: dym się spierze, pleśń prawie nigdy.",
+        "Sprawdź zamek dwa razy, w górę i w dół.",
+        "Policz guziki i poszukaj zapasowego w środku.",
+        "Dotknij podszewki: da się wymienić, ale kosztuje.",
+        "Zawsze przymierz: dawne rozmiary są mniejsze."
+      ],
+      "labelT": "Jak czytać metkę",
+      "label": [
+        "Brak instrukcji prania: często sprzed lat siedemdziesiątych (w USA są obowiązkowe od 1971 roku).",
+        "Znak Woolmark istnieje od 1964 roku: jeśli jest, rzecz nie jest starsza.",
+        "Metalowy zamek w sukience sugeruje czas przed końcem lat sześćdziesiątych, ale mógł być wymieniony.",
+        "Związkowa metka ILGWU oznacza amerykańską rzecz sprzed 1995 roku.",
+        "Jedna wskazówka to za mało: złóż trzy."
+      ],
+      "saveT": "Co da się uratować, a czego nie",
+      "save": [
+        "Da się: brzeg, guziki, podszewka, za szeroka talia, zmechacenia.",
+        "Da się u krawca: za szerokie ramiona, za długie rękawy.",
+        "Nie da się: jedwab, który sam się drze, łuszcząca się skóra, stare plamy."
+      ],
+      "shop": "Rzeczy z naszego domu"
     }
   }
 }

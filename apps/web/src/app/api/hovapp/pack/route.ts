@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { NextResponse } from "next/server";
 import { getMessages } from "next-intl/server";
 import { SIGNS } from "@hov/astro/zodiac";
+import { LESSONS } from "@/lib/venus-school";
 import { FULL_SETS, RASTER_SETS, TAB_KEYS } from "@/components/icons/TabIcons";
 import { resolveLook } from "@/lib/app-brand";
 import { localCard } from "@/lib/decks";
@@ -19,7 +20,7 @@ import { isTexture, texUrl } from "@/lib/textures";
 export const dynamic = "force-dynamic";
 
 /** The pages of the app that work without internet (after the language and /hovapp). */
-const PAGES = ["", "/venus", "/venus/mine", "/portrait", "/venus/looks", "/venus/beauty", ...SIGNS.flatMap((s) => [`/venus/${s}`, `/venus/${s}/looks`, `/venus/${s}/beauty`]), "/sheet", "/aspects", "/closet", "/oracle", "/me", "/more", "/rituals", "/diary", "/course", "/sos", "/plan", "/suitcase", "/week", "/play", "/wheel", "/audio", "/boards", "/solar", "/sky", "/widget", "/twin", "/scanner", "/scanner/wardrobe", "/self", "/studio", "/reports", "/login"];
+const PAGES = ["", "/venus", "/venus/mine", "/portrait", "/venus/looks", "/venus/beauty", "/venus/school", ...LESSONS.map((x) => `/venus/school/${x}`), ...SIGNS.flatMap((s) => [`/venus/${s}`, `/venus/${s}/looks`, `/venus/${s}/beauty`]), "/sheet", "/aspects", "/closet", "/oracle", "/me", "/more", "/rituals", "/diary", "/course", "/sos", "/plan", "/suitcase", "/week", "/play", "/wheel", "/audio", "/boards", "/solar", "/sky", "/widget", "/twin", "/scanner", "/scanner/wardrobe", "/self", "/studio", "/reports", "/login"];
 
 let build: { id: string; files: string[]; pics?: string[]; bytes: number } | null = null;
 async function programFiles() {

@@ -16,6 +16,7 @@ export const VENUS_MAIN: VenusLink[] = [
   { href: "/portrait", icon: "ascendant", label: l("Portret: Ascendent, Wenus, Medium Coeli", "Portrait: Ascendant, Venus, Midheaven", "Ritratto: Ascendente, Venere, Medio Cielo") },
   { href: "/venus/looks", icon: "shop", label: l("Looki: okazje, pory roku, kapsuła", "Looks: occasions, seasons, capsule", "I look: occasioni, stagioni, capsula") },
   { href: "/venus/beauty", icon: "eye", label: l("Uroda, zdjęcia, Twój punkt ciała", "Beauty, photos, your point of the body", "Bellezza, foto, il tuo punto del corpo") },
+  { href: "/venus/school", icon: "journal", label: l("Szkoła Wenus: osiem krótkich lekcji", "The school of Venus: eight short lessons", "La scuola di Venere: otto lezioni brevi") },
   { href: "/venus/style", icon: "atelier", label: l("Karta stylu Wenus", "Style sheet of your Venus", "La scheda di stile") },
   { href: "/venus#signs", icon: "star", label: l("Dwanaście Wenus", "The twelve Venuses", "Le dodici Veneri") },
 ];

@@ -28,6 +28,7 @@ export const APP_ITEMS: AppItem[] = [
   { key: "readings", cat: "oracle", href: "/hovapp/me#readings", icon: "reading", t: "tools.readings", img: "kind.astral" },
   { key: "venuslooks", cat: "style", href: "/hovapp/venus/looks", icon: "shop", t: "more.venuslooks", feature: "venusLooks", img: "planet.venus", star: true },
   { key: "venusbeauty", cat: "style", href: "/hovapp/venus/beauty", icon: "eye", t: "more.venusbeauty", feature: "venusBeauty", img: "planet.venus", star: true },
+  { key: "venusschool", cat: "style", href: "/hovapp/venus/school", icon: "journal", t: "more.venusschool", feature: "venusSchool", img: "planet.venus", star: true },
   { key: "portrait", cat: "style", href: "/hovapp/portrait", icon: "ascendant", t: "more.portrait", feature: "portrait", img: "planet.venus", star: true },
   { key: "myvenus", cat: "style", href: "/hovapp/venus/mine", icon: "venus", t: "more.myvenus", feature: "myVenus", img: "planet.venus", star: true },
   { key: "sheet", cat: "style", href: "/hovapp/sheet", icon: "venus", t: "more.sheet", feature: "styleSheet", img: "app.wardrobe", star: true },

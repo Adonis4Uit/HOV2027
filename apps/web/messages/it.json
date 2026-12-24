@@ -6663,6 +6663,10 @@
         "venusbeauty": {
           "t": "Bellezza e presenza",
           "s": "Il punto del corpo da mostrare, il trucco in cinque minuti, capelli, unghie, pose per le foto e come entrare in una stanza."
+        },
+        "venusschool": {
+          "t": "La scuola di Venere",
+          "s": "Otto lezioni brevi su Venere e stile: il test dell'armadio, due Veneri a confronto, caccia all'usato, pronto soccorso look, Venere retrograda, arte e moda, domande frequenti."
         }
       }
     },
@@ -13410,7 +13414,8 @@
       "twin": "Chi ha una Venere come la tua",
       "portrait": "Il ritratto: Ascendente, Venere e Medio Cielo",
       "looks": "I look: occasioni, stagioni, capsula di 12 capi",
-      "beauty": "Bellezza e presenza: trucco, foto, il tuo punto del corpo"
+      "beauty": "Bellezza e presenza: trucco, foto, il tuo punto del corpo",
+      "school": "La scuola di Venere: test, confronto, usato, date"
     },
     "emptyT": "Prima la data di nascita",
     "emptyX": "Con quella calcoliamo il segno della tua Venere. Ora e città sono benvenute, ma non necessarie.",
@@ -14766,6 +14771,378 @@
       "day": "sandalo bellissimo e orlo corto",
       "night": "piedi nudi sotto un abito lungo",
       "quiet": "ballerine di raso con i jeans"
+    }
+  },
+  "VenusSchool": {
+    "metaTitle": "La scuola di Venere",
+    "metaDescription": "Otto lezioni brevi su Venere e stile: il test dell'armadio, due Veneri a confronto, caccia all'usato, pronto soccorso look, Venere retrograda, arte e moda, domande frequenti.",
+    "title": "La scuola di Venere",
+    "lead": "Otto lezioni brevi. Si leggono in piedi, davanti all'armadio.",
+    "all": "Tutte le lezioni",
+    "next": "La prossima lezione",
+    "topic": {
+      "test": {
+        "t": "Quanto ti somiglia il tuo armadio?",
+        "x": "Dieci domande, un minuto."
+      },
+      "compare": {
+        "t": "Due Veneri a confronto",
+        "x": "Colori, tessuti e il punto d'incontro."
+      },
+      "planets": {
+        "t": "Venere e gli altri pianeti",
+        "x": "Come cambia il tuo stile quando Venere non è sola."
+      },
+      "secondhand": {
+        "t": "Caccia all'usato",
+        "x": "Che cosa cercare, che cosa controllare, come leggere un'etichetta."
+      },
+      "firstaid": {
+        "t": "Pronto soccorso look",
+        "x": "Dieci problemi, dieci rimedi veloci."
+      },
+      "retrograde": {
+        "t": "Venere retrograda e l'armadio",
+        "x": "Le date vere e che cosa fare."
+      },
+      "art": {
+        "t": "Venere nell'arte e nella moda",
+        "x": "Dal marmo alla passerella."
+      },
+      "faq": {
+        "t": "Domande frequenti",
+        "x": "Risposte corte, senza giri di parole."
+      }
+    },
+    "test": {
+      "yes": "Sì",
+      "some": "A volte",
+      "no": "No",
+      "of": "Domanda {n} di 10",
+      "back": "Indietro",
+      "again": "Rifai il test",
+      "score": "{n} su 20",
+      "looks": "Vedi i look della tua Venere",
+      "q": [
+        "Stamattina hai scelto i vestiti in meno di dieci minuti?",
+        "Almeno metà dell'armadio l'hai messa nell'ultimo anno?",
+        "Hai un colore che le persone associano a te?",
+        "Quando ti guardi allo specchio prima di uscire, sorridi?",
+        "Le stoffe che porti ti piacciono anche al tatto?",
+        "Hai un capo che metteresti sia al lavoro sia a cena?",
+        "Compri perché ti serve o ti piace davvero, e non perché costa poco?",
+        "Hai un gioiello o un accessorio che porti quasi sempre?",
+        "Se qualcuno vedesse solo il tuo armadio, capirebbe chi sei?",
+        "Hai buttato o regalato qualcosa che non ti somigliava più?"
+      ],
+      "r": [
+        {
+          "t": "Due persone nello stesso armadio",
+          "x": "Tu e i tuoi vestiti non vi siete ancora presentati. Buona notizia: basta poco. Comincia dai colori della tua Venere e togli, prima di comprare."
+        },
+        {
+          "t": "Ci sei a metà",
+          "x": "Alcuni capi parlano di te, altri di qualcun altro. Tieni i primi davanti per un mese: gli altri si accorgeranno da soli di essere di troppo."
+        },
+        {
+          "t": "Vi capite bene",
+          "x": "Il tuo armadio sa chi sei. Ti manca una firma: un colore, una forma o un gioiello che torna sempre."
+        },
+        {
+          "t": "Sei tu, in ordine sulle grucce",
+          "x": "Pochi arrivano fin qui. Adesso puoi giocare: aggiungi un pezzo che ti fa un po' paura."
+        }
+      ]
+    },
+    "cmp": {
+      "a": "La prima Venere",
+      "b": "La seconda Venere",
+      "mine": "La tua",
+      "colours": "Colori",
+      "fabrics": "Tessuti",
+      "pieces": "Capi",
+      "jewels": "Gioielli",
+      "meet": "Dove si incontrano",
+      "bridge": "Il ponte",
+      "date": "Una serata per due"
+    },
+    "fa": [
+      [
+        "Mi sembra di avere i vestiti di qualcun altro",
+        "Togli un capo alla volta finché torni tu. Di solito è l'ultimo comprato."
+      ],
+      [
+        "Tutto nero e il viso si spegne",
+        "Metti il tuo colore vicino al viso: foulard, orecchini o rossetto."
+      ],
+      [
+        "Il vestito è bello ma non mi sta",
+        "Segna la vita con una cintura o cambia le scarpe. Se non basta, il sarto."
+      ],
+      [
+        "Troppi colori insieme",
+        "Tieni il più forte e fai diventare neutri tutti gli altri."
+      ],
+      [
+        "Troppo elegante per l'occasione",
+        "Aggiungi una cosa comoda: denim, sneaker pulite, capelli sciolti."
+      ],
+      [
+        "Troppo semplice per l'occasione",
+        "Orecchini grandi e labbra: due minuti, un altro vestito."
+      ],
+      [
+        "Le proporzioni non tornano",
+        "Uno largo e uno stretto: mai tutti e due uguali."
+      ],
+      [
+        "Ho freddo e non voglio il piumino",
+        "Strato sottile di lana o seta sotto, invisibile."
+      ],
+      [
+        "Una macchia all'ultimo momento",
+        "Spilla, foulard o giacca sopra. Domani si lava."
+      ],
+      [
+        "Non ho niente da mettermi",
+        "Hai molto, ma tutto uguale. Scegli un colore della tua Venere e parti da lì."
+      ]
+    ],
+    "fal": {
+      "p": "Il problema",
+      "r": "Il rimedio"
+    },
+    "re": {
+      "now": "Venere è retrograda adesso",
+      "direct": "Venere adesso va avanti",
+      "until": "Fino al {date}.",
+      "next": "La prossima volta",
+      "from": "Dal {from} al {to}",
+      "last": "L'ultima volta",
+      "list": "Le prossime, con le date vere",
+      "what": "Circa ogni diciannove mesi Venere sembra tornare indietro nel cielo per sei settimane. È un effetto di prospettiva, visto dalla Terra. In astrologia è il tempo per ripensare a gusti, amori e acquisti.",
+      "doT": "Che cosa fare",
+      "do": [
+        "Riprova i vestiti che non metti da un anno.",
+        "Fai riparare, accorciare, risuolare.",
+        "Cerca nell'usato e negli armadi di famiglia.",
+        "Riguarda vecchie foto: che cosa ti stava bene davvero?",
+        "Chiudi i conti in sospeso con un vecchio amore, o con un vecchio stile."
+      ],
+      "dontT": "Che cosa rimandare",
+      "dont": [
+        "Tagli di capelli drastici e colori estremi.",
+        "Acquisti costosi d'impulso.",
+        "L'abito da sposa, se puoi scegliere la data.",
+        "Buttare via: mettilo in una scatola e decidi dopo."
+      ]
+    },
+    "art": [
+      [
+        "IV secolo a.C.",
+        "L'Afrodite di Cnido",
+        "Prassitele la scolpisce nuda, a grandezza naturale: per i Greci è una rivoluzione. La posa con la mano davanti torna per duemila anni."
+      ],
+      [
+        "II secolo a.C.",
+        "La Venere di Milo",
+        "Trovata nel 1820 su un'isola greca, senza braccia. Il panno che le scivola sui fianchi è la prima gonna a vita bassa famosa."
+      ],
+      [
+        "1485 circa",
+        "La nascita di Venere",
+        "Botticelli la fa arrivare su una conchiglia, a Firenze. Capelli, rosa, mare: la palette di Venere nasce qui."
+      ],
+      [
+        "1538",
+        "La Venere di Urbino",
+        "Tiziano la mette in una casa vera, con un bracciale, un anello, un orecchino di perla: quando non hai altro, i gioielli contano."
+      ],
+      [
+        "1647–1651",
+        "La Venere allo specchio",
+        "Velázquez la dipinge di spalle. Lo specchio mostra un viso sfocato: ognuno ci vede chi vuole."
+      ],
+      [
+        "1936",
+        "I cassetti di Dalí",
+        "Dalí apre dei cassetti nella Venere di Milo; lo stesso anno Elsa Schiaparelli cuce con lui un tailleur con tasche a cassetto."
+      ],
+      [
+        "1949",
+        "L'abito «Venus» di Dior",
+        "Tulle grigio, petali a forma di conchiglia, paillettes: la schiuma del mare diventa un abito da ballo. È al Metropolitan di New York."
+      ],
+      [
+        "1995",
+        "Mugler apre la conchiglia",
+        "Per i vent'anni della maison, un abito di raso si apre come una conchiglia. Nel 2019 Cardi B lo porta ai Grammy."
+      ],
+      [
+        "2022",
+        "Una Venere in tribunale",
+        "Jean Paul Gaultier stampa Botticelli sui vestiti e gli Uffizi gli fanno causa: Venere fa ancora parlare."
+      ]
+    ],
+    "faq": [
+      [
+        "Che cos'è Venere nel tema natale?",
+        "È il punto dove si trovava il pianeta Venere alla tua nascita. In astrologia racconta il gusto, il modo di amare e di piacere."
+      ],
+      [
+        "Il mio segno di Venere è uguale al segno del Sole?",
+        "A volte. Venere non si allontana mai molto dal Sole, quindi può essere nello stesso segno o al massimo due segni prima o dopo."
+      ],
+      [
+        "Mi serve l'ora di nascita?",
+        "Quasi mai per il segno di Venere: basta la data. L'ora serve per la casa di Venere, l'Ascendente e il Medio Cielo."
+      ],
+      [
+        "Perché vestirmi con Venere e non con il Sole?",
+        "Il Sole dice chi sei, Venere che cosa ti piace. I vestiti parlano di gusto, quindi Venere è la guida più comoda."
+      ],
+      [
+        "E se i colori della mia Venere non mi piacciono?",
+        "Usali piccoli: una fodera, un'unghia, un foulard. Oppure guarda l'Ascendente: potrebbe essere lui a guidarti."
+      ],
+      [
+        "Quanto resta Venere in un segno?",
+        "Di solito tre o quattro settimane. Quando diventa retrograda può restarci mesi."
+      ],
+      [
+        "Venere vale anche per gli uomini?",
+        "Sì. Racconta il gusto e il modo di amare di chiunque. Ognuna delle nostre Veneri ha una parte per lui."
+      ],
+      [
+        "Che cosa significa «esaltata» o «in esilio»?",
+        "Sono modi antichi per dire se Venere è a suo agio in un segno. In Pesci è esaltata, in Toro e Bilancia è a casa, in Vergine, Ariete e Scorpione deve ingegnarsi."
+      ],
+      [
+        "Posso cambiare stile se Venere cambia segno nel cielo?",
+        "Il tuo segno di nascita non cambia. Il cielo di oggi è un suggerimento per la settimana, non un nuovo guardaroba."
+      ],
+      [
+        "L'astrologia è una scienza?",
+        "No. Le posizioni dei pianeti che mostriamo sono calcolate con precisione; il significato è tradizione e gioco. Usalo se ti ispira."
+      ]
+    ],
+    "planets": {
+      "yours": "Nel tuo cielo",
+      "none": "La tua Venere non tocca altri pianeti da vicino: il suo segno parla senza interferenze.",
+      "need": "Con la data di nascita ti diciamo quali pianeti toccano la tua Venere.",
+      "add": "Fai il ritratto",
+      "easy": "Quando vanno d'accordo",
+      "hard": "Quando si sfidano",
+      "wear": "Un capo per trovare l'equilibrio",
+      "kind": {
+        "conjunction": "insieme",
+        "sextile": "si aiutano",
+        "square": "si sfidano",
+        "trine": "d'accordo",
+        "opposition": "faccia a faccia"
+      },
+      "body": {
+        "Sun": [
+          "Gusto e carattere coincidono: ti vesti come sei.",
+          "Fatichi a separare chi sei da come appari.",
+          "Un colore pieno, da solo."
+        ],
+        "Moon": [
+          "Stile e comodità vanno insieme: sai coccolarti.",
+          "Vuoi piacere e vuoi stare in pigiama, nello stesso momento.",
+          "Seta sotto un maglione."
+        ],
+        "Mercury": [
+          "Parli bene di vestiti e li abbini con ironia.",
+          "Cambi idea davanti allo specchio.",
+          "Un accessorio che racconta qualcosa."
+        ],
+        "Mars": [
+          "Attiri senza sforzo: morbidezza e grinta insieme.",
+          "A volte troppa dolcezza, a volte troppa durezza: mai una via di mezzo.",
+          "Un abito leggero con stivali pesanti."
+        ],
+        "Jupiter": [
+          "Generosità: colori larghi, cappotti ampi, risate.",
+          "Compri troppo, e tutto insieme.",
+          "Un solo pezzo grande, il resto quieto."
+        ],
+        "Saturn": [
+          "Eleganza che dura: poco, buono, per sempre.",
+          "Ti vesti di dovere e ti concedi poco.",
+          "Una fodera colorata in un cappotto severo."
+        ],
+        "Uranus": [
+          "Gusto fuori dal coro: scopri le cose prima degli altri.",
+          "Cambi stile di colpo e poi ti penti.",
+          "Un taglio strano in un colore calmo."
+        ],
+        "Neptune": [
+          "Fascino da sogno: veli, trasparenze, profumo.",
+          "Ti perdi nell'immagine di qualcun altro.",
+          "Una cintura netta su un abito fluido."
+        ],
+        "Pluto": [
+          "Magnetismo: basta un nero ben scelto.",
+          "Usi i vestiti per nasconderti o per comandare.",
+          "Il nero con una sola apertura."
+        ]
+      },
+      "names": {
+        "Venus": "Venere",
+        "Sun": "Sole",
+        "Moon": "Luna",
+        "Mercury": "Mercurio",
+        "Mars": "Marte",
+        "Jupiter": "Giove",
+        "Saturn": "Saturno",
+        "Uranus": "Urano",
+        "Neptune": "Nettuno",
+        "Pluto": "Plutone"
+      }
+    },
+    "hunt": {
+      "lookT": "Che cosa cercare con la tua Venere",
+      "look": {
+        "aries": "Chiodi di pelle, giacche rosse, stivaletti robusti.",
+        "taurus": "Lana pesante, cashmere, borse di cuoio, seta.",
+        "gemini": "Camicie stampate, foulard, occhiali, gonne a pieghe.",
+        "cancer": "Pizzi, sottovesti, cardigan, biancheria ricamata.",
+        "leo": "Bottoni dorati, lamé, mantelle, bigiotteria grande.",
+        "virgo": "Camicie di cotone fitto, trench, pantaloni con la piega.",
+        "libra": "Abiti a portafoglio, bluse di seta, borsette rigide.",
+        "scorpio": "Pelle nera, velluto, corsetti, guanti lunghi.",
+        "sagittarius": "Camoscio, denim vero, stivali, tessuti di viaggio.",
+        "capricorn": "Cappotti sartoriali, completi, orologi, tweed.",
+        "aquarius": "Tagli d'autore, metallizzati, tessuti tecnici.",
+        "pisces": "Chiffon, paillettes, kimono, maglie di mohair."
+      },
+      "checkT": "Otto controlli in due minuti",
+      "check": [
+        "Guarda le ascelle e il collo: gli aloni raramente vanno via.",
+        "Tira piano le cuciture: se si aprono, chiedi lo sconto.",
+        "Alza il capo contro la luce: i buchi delle tarme si vedono così.",
+        "Annusa: il fumo si lava, la muffa quasi mai.",
+        "Prova la cerniera due volte, su e giù.",
+        "Conta i bottoni e cerca quello di scorta all'interno.",
+        "Tocca la fodera: si rifà, ma costa.",
+        "Prova sempre: le taglie di una volta sono più piccole."
+      ],
+      "labelT": "Leggere un'etichetta",
+      "label": [
+        "Niente istruzioni di lavaggio: spesso è precedente agli anni Settanta (negli Stati Uniti sono obbligatorie dal 1971).",
+        "Il marchio Woolmark esiste dal 1964: se c'è, il capo non è più vecchio.",
+        "Una cerniera di metallo in un abito fa pensare a prima della fine degli anni Sessanta, ma può essere stata cambiata.",
+        "Un'etichetta sindacale ILGWU indica un capo americano fatto prima del 1995.",
+        "Un solo indizio non basta: mettine insieme tre."
+      ],
+      "saveT": "Che cosa si salva e che cosa no",
+      "save": [
+        "Si salva: orlo, bottoni, fodera, vita larga, pallini di lana.",
+        "Si salva con un sarto: spalle troppo grandi, maniche lunghe.",
+        "Non si salva: seta che si strappa da sola, pelle screpolata a scaglie, aloni vecchi."
+      ],
+      "shop": "I pezzi della House"
     }
   }
 }

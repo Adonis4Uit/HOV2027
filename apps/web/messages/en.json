@@ -6663,6 +6663,10 @@
         "venusbeauty": {
           "t": "Beauty and presence",
           "s": "The point of the body to show, make-up in five minutes, hair, nails, poses for photos and how to walk into a room."
+        },
+        "venusschool": {
+          "t": "The school of Venus",
+          "s": "Eight short lessons on Venus and style: the wardrobe test, two Venuses compared, second-hand hunting, look first aid, Venus retrograde, art and fashion, questions and answers."
         }
       }
     },
@@ -13410,7 +13414,8 @@
       "twin": "Who has a Venus like yours",
       "portrait": "The portrait: Ascendant, Venus and Midheaven",
       "looks": "The looks: occasions, seasons, capsule of 12",
-      "beauty": "Beauty and presence: make-up, photos, your point of the body"
+      "beauty": "Beauty and presence: make-up, photos, your point of the body",
+      "school": "The school of Venus: test, comparison, second-hand, dates"
     },
     "emptyT": "First, your date of birth",
     "emptyX": "With it we work out the sign of your Venus. The time and the city are welcome, but not needed.",
@@ -14766,6 +14771,378 @@
       "day": "a beautiful sandal and a short hem",
       "night": "bare feet under a long dress",
       "quiet": "satin ballet flats with jeans"
+    }
+  },
+  "VenusSchool": {
+    "metaTitle": "The school of Venus",
+    "metaDescription": "Eight short lessons on Venus and style: the wardrobe test, two Venuses compared, second-hand hunting, look first aid, Venus retrograde, art and fashion, questions and answers.",
+    "title": "The school of Venus",
+    "lead": "Eight short lessons. Read them standing up, in front of the wardrobe.",
+    "all": "All the lessons",
+    "next": "The next lesson",
+    "topic": {
+      "test": {
+        "t": "How much does your wardrobe look like you?",
+        "x": "Ten questions, one minute."
+      },
+      "compare": {
+        "t": "Two Venuses compared",
+        "x": "Colours, fabrics and where they meet."
+      },
+      "planets": {
+        "t": "Venus and the other planets",
+        "x": "How your style changes when Venus is not alone."
+      },
+      "secondhand": {
+        "t": "Second-hand hunting",
+        "x": "What to look for, what to check, how to read a label."
+      },
+      "firstaid": {
+        "t": "Look first aid",
+        "x": "Ten problems, ten quick remedies."
+      },
+      "retrograde": {
+        "t": "Venus retrograde and the wardrobe",
+        "x": "The real dates and what to do."
+      },
+      "art": {
+        "t": "Venus in art and fashion",
+        "x": "From marble to the runway."
+      },
+      "faq": {
+        "t": "Questions and answers",
+        "x": "Short answers, no detours."
+      }
+    },
+    "test": {
+      "yes": "Yes",
+      "some": "Sometimes",
+      "no": "No",
+      "of": "Question {n} of 10",
+      "back": "Back",
+      "again": "Take the test again",
+      "score": "{n} of 20",
+      "looks": "See the looks of your Venus",
+      "q": [
+        "Did you choose your clothes in under ten minutes this morning?",
+        "Have you worn at least half of your wardrobe in the last year?",
+        "Is there a colour people associate with you?",
+        "When you look in the mirror before going out, do you smile?",
+        "Do you like the feel of the fabrics you wear?",
+        "Do you own a piece you would wear both to work and to dinner?",
+        "Do you buy because you need it or truly like it, and not because it is cheap?",
+        "Is there a jewel or an accessory you almost always wear?",
+        "If someone saw only your wardrobe, would they understand who you are?",
+        "Have you given away something that no longer looked like you?"
+      ],
+      "r": [
+        {
+          "t": "Two people in one wardrobe",
+          "x": "You and your clothes have not been introduced yet. Good news: it takes little. Start from the colours of your Venus and remove before you buy."
+        },
+        {
+          "t": "You are halfway there",
+          "x": "Some pieces speak about you, others about someone else. Keep the first at the front for a month: the others will notice they are too many."
+        },
+        {
+          "t": "You understand each other",
+          "x": "Your wardrobe knows who you are. What is missing is a signature: a colour, a shape or a jewel that always comes back."
+        },
+        {
+          "t": "It is you, hung in order",
+          "x": "Few get this far. Now you can play: add one piece that scares you a little."
+        }
+      ]
+    },
+    "cmp": {
+      "a": "The first Venus",
+      "b": "The second Venus",
+      "mine": "Yours",
+      "colours": "Colours",
+      "fabrics": "Fabrics",
+      "pieces": "Pieces",
+      "jewels": "Jewellery",
+      "meet": "Where they meet",
+      "bridge": "The bridge",
+      "date": "An evening for two"
+    },
+    "fa": [
+      [
+        "I feel dressed as someone else",
+        "Take off one piece at a time until you come back. It is usually the last one you bought."
+      ],
+      [
+        "All black and I look tired",
+        "Put your colour near the face: a scarf, earrings or lipstick."
+      ],
+      [
+        "The dress is beautiful but it does not suit me",
+        "Mark the waist with a belt or change the shoes. If that is not enough, the tailor."
+      ],
+      [
+        "Too many colours together",
+        "Keep the strongest and turn all the others neutral."
+      ],
+      [
+        "Too dressed up for the occasion",
+        "Add something easy: denim, clean trainers, loose hair."
+      ],
+      [
+        "Too plain for the occasion",
+        "Big earrings and lips: two minutes, another outfit."
+      ],
+      [
+        "The proportions do not work",
+        "One wide and one narrow: never both the same."
+      ],
+      [
+        "I am cold and don't want a puffer",
+        "A thin layer of wool or silk underneath, invisible."
+      ],
+      [
+        "A stain at the last moment",
+        "A brooch, a scarf or a jacket on top. It gets washed tomorrow."
+      ],
+      [
+        "I have nothing to wear",
+        "You have a lot, but all the same. Choose one colour of your Venus and start there."
+      ]
+    ],
+    "fal": {
+      "p": "The problem",
+      "r": "The remedy"
+    },
+    "re": {
+      "now": "Venus is retrograde now",
+      "direct": "Venus is moving forward now",
+      "until": "Until {date}.",
+      "next": "The next time",
+      "from": "From {from} to {to}",
+      "last": "The last time",
+      "list": "The next ones, with the real dates",
+      "what": "About every nineteen months Venus seems to travel backwards in the sky for six weeks. It is an effect of perspective, seen from Earth. In astrology it is a time to think again about tastes, loves and purchases.",
+      "doT": "What to do",
+      "do": [
+        "Try on the clothes you have not worn for a year.",
+        "Have things mended, shortened, resoled.",
+        "Search second-hand shops and family wardrobes.",
+        "Look at old photos: what truly suited you?",
+        "Close an open account with an old love, or an old style."
+      ],
+      "dontT": "What to postpone",
+      "dont": [
+        "Drastic haircuts and extreme colours.",
+        "Expensive impulse purchases.",
+        "The wedding dress, if you can choose the date.",
+        "Throwing away: put it in a box and decide later."
+      ]
+    },
+    "art": [
+      [
+        "4th century BC",
+        "The Aphrodite of Knidos",
+        "Praxiteles carves her naked and life-size: for the Greeks it is a revolution. The pose with a hand in front comes back for two thousand years."
+      ],
+      [
+        "2nd century BC",
+        "The Venus de Milo",
+        "Found in 1820 on a Greek island, without arms. The cloth sliding down her hips is the first famous low-waisted skirt."
+      ],
+      [
+        "About 1485",
+        "The Birth of Venus",
+        "Botticelli lands her on a shell, in Florence. Hair, roses, sea: the palette of Venus is born here."
+      ],
+      [
+        "1538",
+        "The Venus of Urbino",
+        "Titian puts her in a real house with a bracelet, a ring, a pearl earring: when you wear nothing else, jewels count."
+      ],
+      [
+        "1647–1651",
+        "Venus at her mirror",
+        "Velázquez paints her from behind. The mirror shows a blurred face: everyone sees who they like."
+      ],
+      [
+        "1936",
+        "Dalí's drawers",
+        "Dalí opens drawers in the Venus de Milo; the same year Elsa Schiaparelli makes a suit with him, with pockets like desk drawers."
+      ],
+      [
+        "1949",
+        "Dior's «Venus» gown",
+        "Grey tulle, shell-shaped petals, sequins: sea foam becomes a ball gown. It is in the Metropolitan Museum in New York."
+      ],
+      [
+        "1995",
+        "Mugler opens the shell",
+        "For the twentieth birthday of the house, a satin gown opens like a shell. In 2019 Cardi B wears it to the Grammys."
+      ],
+      [
+        "2022",
+        "A Venus in court",
+        "Jean Paul Gaultier prints Botticelli on clothes and the Uffizi takes him to court: Venus is still talked about."
+      ]
+    ],
+    "faq": [
+      [
+        "What is Venus in the birth chart?",
+        "It is where the planet Venus was when you were born. In astrology it tells about taste, the way you love and the way you attract."
+      ],
+      [
+        "Is my Venus sign the same as my Sun sign?",
+        "Sometimes. Venus never strays far from the Sun, so it can be in the same sign or at most two signs before or after."
+      ],
+      [
+        "Do I need the time of birth?",
+        "Hardly ever for the sign of Venus: the date is enough. The time is needed for the house of Venus, the Ascendant and the Midheaven."
+      ],
+      [
+        "Why dress with Venus and not with the Sun?",
+        "The Sun says who you are, Venus what you like. Clothes speak about taste, so Venus is the handiest guide."
+      ],
+      [
+        "What if I don't like the colours of my Venus?",
+        "Use them small: a lining, a nail, a scarf. Or look at your Ascendant: it may be the one leading you."
+      ],
+      [
+        "How long does Venus stay in a sign?",
+        "Usually three or four weeks. When it turns retrograde it can stay for months."
+      ],
+      [
+        "Does Venus count for men too?",
+        "Yes. It tells about anyone's taste and way of loving. Each of our Venuses has a part for him."
+      ],
+      [
+        "What do «exalted» or «in exile» mean?",
+        "They are ancient ways to say whether Venus is at ease in a sign. In Pisces she is exalted, in Taurus and Libra at home, in Virgo, Aries and Scorpio she has to be resourceful."
+      ],
+      [
+        "Should I change style when Venus changes sign in the sky?",
+        "Your birth sign does not change. Today's sky is a suggestion for the week, not a new wardrobe."
+      ],
+      [
+        "Is astrology a science?",
+        "No. The positions of the planets we show are calculated precisely; the meaning is tradition and play. Use it if it inspires you."
+      ]
+    ],
+    "planets": {
+      "yours": "In your sky",
+      "none": "Your Venus does not touch other planets closely: her sign speaks without interference.",
+      "need": "With your date of birth we tell you which planets touch your Venus.",
+      "add": "Make the portrait",
+      "easy": "When they get along",
+      "hard": "When they challenge each other",
+      "wear": "One piece to find the balance",
+      "kind": {
+        "conjunction": "together",
+        "sextile": "helping each other",
+        "square": "challenging each other",
+        "trine": "in agreement",
+        "opposition": "face to face"
+      },
+      "body": {
+        "Sun": [
+          "Taste and character match: you dress as you are.",
+          "You find it hard to separate who you are from how you look.",
+          "One full colour, on its own."
+        ],
+        "Moon": [
+          "Style and comfort go together: you know how to pamper yourself.",
+          "You want to be liked and you want pyjamas, at the same moment.",
+          "Silk under a jumper."
+        ],
+        "Mercury": [
+          "You talk well about clothes and match them with irony.",
+          "You change your mind in front of the mirror.",
+          "An accessory that tells something."
+        ],
+        "Mars": [
+          "You attract without effort: softness and grit together.",
+          "Sometimes too sweet, sometimes too hard: never in between.",
+          "A light dress with heavy boots."
+        ],
+        "Jupiter": [
+          "Generosity: wide colours, ample coats, laughter.",
+          "You buy too much, and all at once.",
+          "One single big piece, the rest quiet."
+        ],
+        "Saturn": [
+          "Elegance that lasts: little, good, for ever.",
+          "You dress out of duty and allow yourself little.",
+          "A coloured lining in a severe coat."
+        ],
+        "Uranus": [
+          "A taste of your own: you find things before the others.",
+          "You change style suddenly and then regret it.",
+          "A strange cut in a calm colour."
+        ],
+        "Neptune": [
+          "Dreamlike charm: veils, sheer cloth, scent.",
+          "You lose yourself in someone else's image.",
+          "A sharp belt on a fluid dress."
+        ],
+        "Pluto": [
+          "Magnetism: one well-chosen black is enough.",
+          "You use clothes to hide or to rule.",
+          "Black, with a single opening."
+        ]
+      },
+      "names": {
+        "Venus": "Venus",
+        "Sun": "Sun",
+        "Moon": "Moon",
+        "Mercury": "Mercury",
+        "Mars": "Mars",
+        "Jupiter": "Jupiter",
+        "Saturn": "Saturn",
+        "Uranus": "Uranus",
+        "Neptune": "Neptune",
+        "Pluto": "Pluto"
+      }
+    },
+    "hunt": {
+      "lookT": "What to look for with your Venus",
+      "look": {
+        "aries": "Leather biker jackets, red jackets, sturdy ankle boots.",
+        "taurus": "Heavy wool, cashmere, leather bags, silk.",
+        "gemini": "Printed shirts, scarves, glasses, pleated skirts.",
+        "cancer": "Lace, slips, cardigans, embroidered linen.",
+        "leo": "Gold buttons, lamé, capes, big costume jewellery.",
+        "virgo": "Dense cotton shirts, trench coats, creased trousers.",
+        "libra": "Wrap dresses, silk blouses, structured little bags.",
+        "scorpio": "Black leather, velvet, corsets, long gloves.",
+        "sagittarius": "Suede, real denim, boots, cloth from journeys.",
+        "capricorn": "Tailored coats, suits, watches, tweed.",
+        "aquarius": "Designer cuts, metallics, technical fabrics.",
+        "pisces": "Chiffon, sequins, kimonos, mohair knits."
+      },
+      "checkT": "Eight checks in two minutes",
+      "check": [
+        "Look at the underarms and the collar: stains there rarely go.",
+        "Pull the seams gently: if they open, ask for a discount.",
+        "Hold the piece up to the light: that is how moth holes show.",
+        "Smell it: smoke washes out, mould almost never.",
+        "Try the zip twice, up and down.",
+        "Count the buttons and look for the spare one inside.",
+        "Touch the lining: it can be redone, but it costs.",
+        "Always try it on: old sizes run smaller."
+      ],
+      "labelT": "Reading a label",
+      "label": [
+        "No washing instructions: often made before the seventies (in the United States they have been required since 1971).",
+        "The Woolmark has existed since 1964: if it is there, the piece is no older.",
+        "A metal zip in a dress suggests before the end of the sixties, but it may have been replaced.",
+        "An ILGWU union label means an American piece made before 1995.",
+        "One clue is not enough: put three together."
+      ],
+      "saveT": "What can be saved and what cannot",
+      "save": [
+        "Can be saved: hems, buttons, linings, a loose waist, pilling.",
+        "Can be saved by a tailor: shoulders too wide, sleeves too long.",
+        "Cannot be saved: silk that tears by itself, leather flaking off, old stains."
+      ],
+      "shop": "The pieces of the House"
     }
   }
 }

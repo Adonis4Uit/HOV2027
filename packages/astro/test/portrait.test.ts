@@ -31,3 +31,10 @@ describe("portrait", () => {
     expect(computePortrait({ date: "1990-07-15", time: "10:00", place: Napoli }).points.Moon.turns).toBeNull();
   });
 });
+
+describe("what touches Venus", () => {
+  it("never puts Venus far from the Sun or Mercury, and keeps the nearest first", () => {
+    for (let y = 1960; y < 2010; y += 3) { const v = computePortrait({ date: `${y}-06-11`, time: "12:00", place: Lublin }).venus; for (const x of v) { if (x.body === "Sun") expect(x.type).toBe("conjunction"); if (x.body === "Mercury") expect(["conjunction", "sextile"]).toContain(x.type); } expect([...v].sort((a, b) => a.orb - b.orb)).toEqual(v); }
+  });
+  it("finds the conjunction of Venus and Jupiter of 27 August 2016", () => { expect(computePortrait({ date: "2016-08-27", time: "22:00", place: Lublin }).venus[0]).toMatchObject({ body: "Jupiter", type: "conjunction" }); });
+});

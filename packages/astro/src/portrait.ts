@@ -28,6 +28,8 @@ export interface Portrait {
   ruler: Body | null;
   first: Body[];
   element: Element;
+  /** What touches Venus closely, the nearest first (Uranus, Neptune and Pluto too). */
+  venus: { body: string; type: "conjunction" | "sextile" | "square" | "trine" | "opposition"; orb: number }[];
 }
 
 const BODIES: Body[] = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"];
@@ -63,13 +65,17 @@ export function computePortrait(q: PortraitInput): Portrait {
     for (let t = t0 + step; t <= t1; t += step) { const s = sign(new Date(t)); if (s === now) continue; const m = turn(sign, t - step, t); add(m); from = m; now = s; }
     if (t1 - from > 60_000) add(t1);
   }
+  const vl = eclipticLongitude("Venus", when), ASPECTS = [["conjunction", 0, 7], ["sextile", 60, 4], ["square", 90, 6], ["trine", 120, 6], ["opposition", 180, 7]] as const;
+  const venus = (["Sun", "Moon", "Mercury", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto"] as unknown as Body[])
+    // Without the time the Moon may be anywhere in thirteen degrees: left out.
+    .filter((b) => b !== "Moon" || Boolean(q.time)).flatMap((body) => { const d = Math.abs(((eclipticLongitude(body, when) - vl + 540) % 360) - 180); return ASPECTS.filter(([, angle, orb]) => Math.abs(d - angle) <= orb).map(([type, angle]) => ({ body: body as string, type, orb: Math.round(Math.abs(d - angle) * 10) / 10 })); }).sort((x, y) => x.orb - y.orb);
   const score: Record<Element, number> = { fire: 0, earth: 0, air: 0, water: 0 };
   for (const body of BODIES) score[ELEMENT_OF[points[body].sign]] += WEIGHT[body] ?? 1;
   if (asc) score[ELEMENT_OF[asc.sign]] += 3;
   if (mc) score[ELEMENT_OF[mc.sign]] += 1;
   const element = (Object.keys(score) as Element[]).reduce((x, e) => (score[e] > score[x] ? e : x), ELEMENT_OF[points.Venus.sign]);
   return {
-    exact, points, options, element,
+    exact, points, options, element, venus,
     ascendant: asc && { sign: asc.sign, degree: asc.degree }, midheaven: mc && { sign: mc.sign, degree: mc.degree },
     ruler: asc ? RULER_OF[asc.sign] : null, first: asc ? BODIES.filter((x) => points[x].house === 1) : [],
   };
