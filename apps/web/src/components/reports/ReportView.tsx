@@ -3,8 +3,11 @@
  * One report of the member (gen_orders row): follows the writing (the page reads the row again every few seconds),
  * shows the text with its "## " headings, saves it as PDF, copies or shares it, and asks for a review when ready.
  */
+import { useAuth } from "@/components/auth/AuthProvider";
 import { useFeature } from "@/components/ui/SiteUi";
 import { ReportListen } from "./ReportListen";
+import { AskPart, AskScope } from "./AskPart";
+import { PrintAsk } from "@/components/lab/HouseAsk";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -56,7 +59,7 @@ export function picSlots(blocks: string[], n: number, mid: number): number[] {
   return Array.from({ length: Math.min(n, heads.length) }, (_, k) => heads[Math.min(heads.length - 1, Math.floor(k * step + step / 2))]!).filter((v, i, a) => a.indexOf(v) === i);
 }
 
-export function ReportBody({ text, app = false, middle, explain, explainL, pics = [] }: { text: string; app?: boolean; middle?: React.ReactNode; pics?: ReportPic[]; explain?: (part: string) => Promise<{ ok: boolean; text?: string; error?: string }>; explainL?: { btn: string; busy: string; fail: string; limit: string; close: string } }) {
+export function ReportBody({ text, ask, app = false, middle, explain, explainL, pics = [] }: { text: string; /** Shows «Ask about this part» (inside an AskScope). */ ask?: boolean; app?: boolean; middle?: React.ReactNode; pics?: ReportPic[]; explain?: (part: string) => Promise<{ ok: boolean; text?: string; error?: string }>; explainL?: { btn: string; busy: string; fail: string; limit: string; close: string } }) {
   const blocks = splitBlocks(text);
   const mid = middle ? middleIndex(blocks) : -1;
   const slots = picSlots(blocks, pics.length, mid);
@@ -78,10 +81,11 @@ export function ReportBody({ text, app = false, middle, explain, explainL, pics 
           // eslint-disable-next-line @next/next/no-img-element
           el = im ? <figure key={i} className="my-6"><img src={im[2]} alt={im[1]} className="mx-auto max-h-[480px] rounded-xl object-contain" />{im[1] && <figcaption className="mt-2 text-center text-xs opacity-60">{im[1]}</figcaption>}</figure> : <p key={i} className="whitespace-pre-line">{s}</p>;
         }
-        const endOfSec = explain && explainL && !s.startsWith("## ") && (i === blocks.length - 1 || isHead(blocks[i + 1]));
+        const endOfSec = (ask || (explain && explainL)) && !s.startsWith("## ") && (i === blocks.length - 1 || isHead(blocks[i + 1]));
         const part = endOfSec ? secText(i) : "";
-        const ex = endOfSec && part.length >= 60 ? <Explain key={`x${i}`} part={part.slice(0, 5000)} ask={explain!} labels={explainL!} app={app} /> : null;
-        return [before, el, fig, ex].filter(Boolean);
+        const ex = endOfSec && explain && explainL && part.length >= 60 ? <Explain key={`x${i}`} part={part.slice(0, 5000)} ask={explain!} labels={explainL!} app={app} /> : null;
+        const qu = endOfSec && ask && part.length >= 60 ? <AskPart key={`q${i}`} part={part} app={app} /> : null;
+        return [before, el, fig, ex, qu].filter(Boolean);
       })}
       <div className="clear-both" />
     </div>
@@ -137,9 +141,9 @@ export async function reportPdf(o: GenOrder, kicker: string, locale: string, ban
   });
 }
 
-export function ReportView({ id, initial, app = false, kicker, aiLabel = true, banner, signs, look, art, arts, pics: picsIn, picSrc, eta, curtain = true }: { id: string; /** The velvet curtain that opens on the cover the first time (Admin › Features). */ curtain?: boolean; /** Minutes shown while it is written (Admin › reports › Recovery rules). */ eta?: [number, number]; initial: GenOrder | null; app?: boolean; /** HOV APP: the order is read in the browser, so the small pictures are worked out here from these sources. */ picSrc?: { ui: Record<string, string>; emblems: Record<string, string> }; kicker: string; aiLabel?: boolean; banner?: string | null; signs?: Record<string, string>; look?: GenLook; art?: string | null; /** Product → picture (the HOV APP, which loads the order in the browser). */ arts?: Record<string, string>; pics?: ReportPic[] }) {
+export function ReportView({ id, initial, app = false, kicker, aiLabel = true, banner, signs, look, art, arts, pics: picsIn, picSrc, eta, curtain = true, askCost = 1 }: { id: string; /** The velvet curtain that opens on the cover the first time (Admin › Features). */ curtain?: boolean; /** Venus Points for one question about the report. */ askCost?: number; /** Minutes shown while it is written (Admin › reports › Recovery rules). */ eta?: [number, number]; initial: GenOrder | null; app?: boolean; /** HOV APP: the order is read in the browser, so the small pictures are worked out here from these sources. */ picSrc?: { ui: Record<string, string>; emblems: Record<string, string> }; kicker: string; aiLabel?: boolean; banner?: string | null; signs?: Record<string, string>; look?: GenLook; art?: string | null; /** Product → picture (the HOV APP, which loads the order in the browser). */ arts?: Record<string, string>; pics?: ReportPic[] }) {
   const t = useTranslations("Reports");
-  const tl = useTranslations("Legal"), listen = useFeature("reportListen");
+  const tl = useTranslations("Legal"), listen = useFeature("reportListen"), asks = useFeature("reportAsk"), print = useFeature("reportPrint"), { user } = useAuth();
   const locale = useLocale();
   const [o, setO] = useState<GenOrder | null>(initial);
   // Small pictures in the text: given by the site page (worked out on the server), or worked out here in the app.
@@ -283,7 +287,7 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
             <>
               {listen && <ReportListen blocks={splitBlocks(o.body)} lang={o.lang || locale} app={app} />}
               <ReportToc text={o.body} app={app} label={t("toc")} />
-              <ReportBody text={o.body} app={app} pics={look?.inText === false || (o.layout as { inText?: boolean } | null)?.inText === false ? [] : pics} middle={v.chart ? <ReportChart svg={v.chart.svg} caption={v.chart.caption} /> : undefined} explain={look?.explain === false ? undefined : (part) => genExplain(o.id, part)} explainL={{ btn: t("explain"), busy: t("explainBusy"), fail: t("explainFail"), limit: t("explainLimit"), close: t("explainClose") }} />
+              <AskScope order={o.id} cost={askCost} on={asks && !!user && (o as { user_id?: string | null }).user_id === user.id}><ReportBody ask={asks} text={o.body} app={app} pics={look?.inText === false || (o.layout as { inText?: boolean } | null)?.inText === false ? [] : pics} middle={v.chart ? <ReportChart svg={v.chart.svg} caption={v.chart.caption} /> : undefined} explain={look?.explain === false ? undefined : (part) => genExplain(o.id, part)} explainL={{ btn: t("explain"), busy: t("explainBusy"), fail: t("explainFail"), limit: t("explainLimit"), close: t("explainClose") }} /></AskScope>
               {v.banner && <ReportClosing banner={banner ?? null} />}
               {o.method === "free" && !app && (
                 <div className="mt-8 rounded-2xl border border-gold/40 p-6 text-center">
@@ -295,6 +299,7 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
               )}
             </>
           ); })()}
+          {print && !!user && (o as { user_id?: string | null }).user_id === user.id && <PrintAsk order={o.id} number={o.number} title={splitTitle(o.title || kicker).title} />}
           <Review id={o.id} app={app} />
         </>
       )}

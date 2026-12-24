@@ -10,7 +10,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { useToast } from "./Toaster";
 import { btnDanger, btnGhost, btnPrimary, Card, inputClass, textareaClass } from "./ui";
 
-export type LabRequest = { id: string; user_id: string; kind: "hunt" | "tradein" | "offer"; title: string; details: Record<string, string>; status: string; reply: string | null; admin_note: string | null; created_at: string; email?: string | null; name?: string | null };
+export type LabRequest = { id: string; user_id: string; kind: "hunt" | "tradein" | "offer" | "live" | "print"; title: string; details: Record<string, string>; status: string; reply: string | null; admin_note: string | null; created_at: string; email?: string | null; name?: string | null };
 type L3 = Record<"pl" | "en" | "it", string>;
 const STATUSES = ["open", "found", "offered", "accepted", "declined", "closed"] as const;
 const WHERE: Record<LabKey, string> = { birthdayCapsule: "/birthday#capsule", wheel: "/wardrobe#wheel", tension: "/wardrobe#tension", decans: "/wardrobe#decans", scent: "/wardrobe#scent", palette: "/wardrobe#palette", sound: "/wardrobe#sound", light: "/wardrobe#light", story: "/wardrobe#story", today: "/today", datenight: "/date-night", certificate: "/account/certificates", measures: "/shop/…", hunt: "/hunt", tradein: "/trade-in", club: "/account/club", birthday: "/wardrobe#birthday", horoscope: "/horoscope", look: "/shop/…" };
@@ -45,6 +45,7 @@ const T = {
   requests: { pl: "Prośby do domu", en: "Requests to the house", it: "Richieste alla maison" },
   all: { pl: "Wszystkie", en: "All", it: "Tutte" },
   hunt: { pl: "Poszukiwania", en: "Treasure hunt", it: "Caccia al tesoro" },
+  live: { pl: "Na żywo", en: "Live reading", it: "Dal vivo" }, print: { pl: "Wydruk raportu", en: "Printed report", it: "Report stampato" },
   tradein: { pl: "Wymiany", en: "Trade-in", it: "Permute" },
   offer: { pl: "Oferty", en: "Offers", it: "Offerte" },
   none: { pl: "Brak próśb.", en: "No requests.", it: "Nessuna richiesta." },
@@ -68,7 +69,7 @@ export function LabManager({ initial, requests }: { initial: LabSettings; reques
   const router = useRouter();
   const [lab, setLab] = useState(initial);
   const [busy, start] = useTransition();
-  const [kind, setKind] = useState<"all" | "hunt" | "tradein" | "offer">("all");
+  const [kind, setKind] = useState<"all" | LabRequest["kind"]>("all");
   const save = (next: LabSettings) => {
     setLab(next);
     start(async () => {
@@ -117,8 +118,8 @@ export function LabManager({ initial, requests }: { initial: LabSettings; reques
       </Card>
 
       <Card title={`${t("requests")} · ${requests.filter((r) => r.status === "open").length}`} action={
-        <div className="flex gap-1 rounded-full bg-black/5 p-0.5 text-xs dark:bg-white/10">
-          {(["all", "hunt", "tradein", "offer"] as const).map((k) => <button key={k} type="button" onClick={() => setKind(k)} className={cn("rounded-full px-3 py-1.5", kind === k && "bg-white shadow-sm dark:bg-[#2A272E]")}>{t(k)}</button>)}
+        <div className="flex flex-wrap gap-1 rounded-2xl bg-black/5 p-0.5 text-xs dark:bg-white/10">
+          {(["all", "hunt", "tradein", "offer", "live", "print"] as const).map((k) => <button key={k} type="button" onClick={() => setKind(k)} className={cn("rounded-full px-3 py-1.5", kind === k && "bg-white shadow-sm dark:bg-[#2A272E]")}>{t(k)}</button>)}
         </div>
       }>
         {!list.length ? <p className="text-sm text-black/55 dark:text-white/55">{t("none")}</p> : (
@@ -129,7 +130,7 @@ export function LabManager({ initial, requests }: { initial: LabSettings; reques
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium"><span className="mr-2 rounded-full bg-black/5 px-2 py-0.5 text-[10px] tracking-[0.08em] uppercase dark:bg-white/10">{t(r.kind)}</span>{r.title}</p>
                     <p className="mt-1 text-xs text-black/55 dark:text-white/55">{r.name || "—"} · {r.email || r.user_id.slice(0, 8)} · {fmt.format(new Date(r.created_at))}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-black/65 dark:text-white/65">{Object.entries(r.details).map(([k, v]) => `${k}: ${v}`).join(" · ")}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-black/65 dark:text-white/65">{Object.entries(r.details).filter(([k]) => k !== "order").map(([k, v]) => `${k}: ${v}`).join(" · ")}</p>
                   </div>
                   <select defaultValue={r.status} onChange={(e) => void patch(r.id, { status: e.target.value })} className={cn(inputClass, "w-auto")}>
                     {STATUSES.map((s) => <option key={s} value={s}>{ST[s][lang]}</option>)}

@@ -950,7 +950,9 @@
       "size": "La mia taglia",
       "calendar": "Il mio calendario",
       "year": "Il mio anno",
-      "sky": "Il mio cielo nel tempo"
+      "sky": "Il mio cielo nel tempo",
+      "closet": "Il mio armadio",
+      "reminders": "Promemoria"
     },
     "planets": {
       "sun": "Sole",
@@ -3811,7 +3813,9 @@
         "premium": "Regalo Premium",
         "unlock": "Aperto nell'app",
         "grant": "Da House of Venus",
-        "other": "Movimento"
+        "other": "Movimento",
+        "ask": "Domanda su un report",
+        "refund": "Restituito"
       },
       "buy": "Stai acquistando",
       "method": {
@@ -6638,6 +6642,10 @@
         "aspects": {
           "t": "Aspetti dei pianeti",
           "s": "Che cosa si dicono i pianeti, Venere per prima"
+        },
+        "closet": {
+          "t": "Il mio armadio",
+          "s": "L'outfit del giorno con i tuoi vestiti"
         }
       }
     },
@@ -10400,7 +10408,8 @@
     "book": "Libro pop-up",
     "ask": "Chiedi alla carta",
     "lesson": "Lezione",
-    "aspects": "Aspetti"
+    "aspects": "Aspetti",
+    "live": "Lettura dal vivo"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -12874,5 +12883,216 @@
     "s": "s",
     "see": "Guarda",
     "draft": "Bozza: questa pagina la vede solo il team."
+  },
+  "Closet": {
+    "title": "Il mio armadio",
+    "lead": "I tuoi vestiti in un posto solo: che cosa mettere oggi, quando li hai indossati e come curarli. Li vedi solo tu.",
+    "tabs": {
+      "today": "Oggi",
+      "all": "Armadio",
+      "care": "Cura"
+    },
+    "add": "Aggiungi un capo",
+    "edit": "Modifica",
+    "del": "Elimina",
+    "sure": "Togliere questo capo dall'armadio?",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "empty": "L'armadio è ancora vuoto. Aggiungi un abito, oppure un sopra, un sotto e le scarpe, e componiamo il primo outfit.",
+    "few": "Per un outfit mancano ancora: {what}.",
+    "needBody": "un abito, oppure un sopra e un sotto",
+    "bought": "Dai tuoi acquisti",
+    "full": "L'armadio contiene al massimo 200 capi.",
+    "err": "Salvataggio non riuscito. Riprova.",
+    "name": "Nome",
+    "namePh": "es. il cappotto verde della nonna",
+    "photo": "Foto",
+    "take": "Scatta o scegli una foto",
+    "photoHint": "La rimpiccioliamo sul tuo dispositivo. I colori li segniamo noi, puoi correggerli.",
+    "kind": "Tipo",
+    "kinds": {
+      "top": "Sopra",
+      "bottom": "Sotto",
+      "dress": "Abito",
+      "outer": "Capospalla",
+      "shoes": "Scarpe",
+      "bag": "Borsa",
+      "accessory": "Accessorio"
+    },
+    "colors": "Colori (fino a tre)",
+    "fabric": "Tessuto",
+    "fabrics": {
+      "cotton": "Cotone",
+      "linen": "Lino",
+      "wool": "Lana",
+      "knit": "Maglia, cashmere",
+      "silk": "Seta",
+      "velvet": "Velluto",
+      "denim": "Denim",
+      "leather": "Pelle",
+      "suede": "Scamosciato",
+      "fur": "Pelliccia, eco-pelliccia",
+      "synthetic": "Sintetico, viscosa",
+      "other": "Altro"
+    },
+    "seasons": "Per quale stagione",
+    "season": {
+      "spring": "Primavera",
+      "summer": "Estate",
+      "autumn": "Autunno",
+      "winter": "Inverno"
+    },
+    "allYear": "Lascia vuoto se va bene tutto l'anno.",
+    "occasions": "Per quale occasione",
+    "for": "Oggi fa",
+    "feel": {
+      "cold": "Freddo",
+      "mild": "Mite",
+      "warm": "Caldo"
+    },
+    "any": "Qualsiasi occasione",
+    "shuffle": "Un altro outfit",
+    "wear": "Lo metto",
+    "worn": "Segnato. Buona giornata!",
+    "undo": "Annulla",
+    "why": {
+      "venus": "I colori vanno d'accordo con la tua Venere in {sign}.",
+      "sky": "Oggi Venere è in {sign}: un colore dell'outfit è un omaggio a lei.",
+      "rest": "{name} aspetta da {n} giorni.",
+      "never": "{name}: mai indossato finora.",
+      "calm": "I colori sono tranquilli e stanno bene insieme."
+    },
+    "last": "L'ultima volta: {date}",
+    "neverWorn": "Mai indossato",
+    "times": "Indossato {n} volte",
+    "today": "Lo metto oggi",
+    "onDay": "Aggiungi un giorno",
+    "sleeping": "Fermo da tanto",
+    "stats": "{n} capi · {worn} indossati questo mese",
+    "careLead": "Contiamo quante volte un capo è stato indossato dall'ultima cura. L'etichetta viene sempre prima.",
+    "due": "Adesso ha bisogno di te",
+    "fine": "Tutto a posto",
+    "since": "{n} volte dall'ultima cura",
+    "cared": "Curato",
+    "nothing": "Nessun capo ha bisogno di cure oggi.",
+    "care": {
+      "cotton": "Lavaggio a 30–40 °C con colori simili, si stira ancora un po' umido.",
+      "linen": "Lavaggio a 30–40 °C, poca centrifuga. Stiralo umido, o lascia le pieghe: sono il suo bello.",
+      "wool": "Prima aria e spazzola. Lavaggio raro, a freddo, con il programma lana. Su una gruccia larga.",
+      "knit": "A mano in acqua fresca, ad asciugare in piano. Si conserva piegata, non appesa.",
+      "silk": "A mano in acqua fresca con un sapone delicato, senza strizzare, lontano dal sole. Le sete antiche in lavanderia.",
+      "velvet": "Vapore da lontano e spazzola morbida nel verso del pelo. Mai il ferro sul dritto.",
+      "denim": "Di rado, al rovescio, a 30 °C. Tra un lavaggio e l'altro basta l'aria.",
+      "leather": "Un panno umido, poi un velo di balsamo per pelle. Lontano dai termosifoni.",
+      "suede": "Spazzola per scamosciato a secco e spray protettivo prima della pioggia.",
+      "fur": "Scuotila, falle prendere aria, mai calore. Si conserva in una custodia che respira.",
+      "synthetic": "Lavaggio a 30 °C, delicato, senza asciugatrice. Ferro tiepido.",
+      "other": "Guarda l'etichetta. Se non c'è: acqua fresca, a mano, e prima una prova dove non si vede.",
+      "shoes": "Togli la polvere, riempile di carta, passa la crema giusta e lasciale riposare un giorno."
+    },
+    "private": "Le foto restano nel tuo account, molto piccole. Si cancellano insieme al capo."
+  },
+  "Remind": {
+    "title": "Promemoria",
+    "lead": "Scegli che cosa ricordarti e a che ora. Arrivano nella campanella, sul sito e nell'app.",
+    "add": "Aggiungi un promemoria",
+    "what": "Che cosa",
+    "kinds": {
+      "card": "Carta del giorno",
+      "outfit": "Outfit del giorno",
+      "venus": "Dov'è Venere",
+      "diary": "Diario",
+      "care": "Cura dei vestiti",
+      "own": "Parole mie"
+    },
+    "words": "Le tue parole (facoltative)",
+    "wordsReq": "Che cosa ti scriviamo?",
+    "time": "Ora",
+    "days": "Giorni",
+    "every": "Ogni giorno",
+    "on": "Acceso",
+    "off": "Spento",
+    "del": "Elimina",
+    "save": "Salva",
+    "none": "Non hai ancora promemoria.",
+    "max": "Al massimo dodici promemoria.",
+    "err": "Salvataggio non riuscito. Riprova.",
+    "tz": "Orari del fuso: {tz}",
+    "bell": "Li vedi quando apri il sito o l'app: il telefono non suona da solo.",
+    "pick": "Scegli almeno un giorno"
+  },
+  "Live": {
+    "title": "Lettura dal vivo",
+    "lead": "Una conversazione con una persona della casa: Venere, matrice, carte o stile. Proponi due momenti e ti rispondiamo con il prezzo e il link. Paghi solo quando sei d'accordo.",
+    "topic": "Di che cosa parliamo",
+    "topics": {
+      "venus": "La mia Venere e lo stile",
+      "matrix": "La matrice",
+      "tarot": "Tarocchi",
+      "couple": "Per due"
+    },
+    "how": "Come",
+    "hows": {
+      "video": "Video",
+      "phone": "Telefono",
+      "place": "Di persona"
+    },
+    "first": "Prima scelta",
+    "second": "Seconda scelta",
+    "lang": "Lingua",
+    "note": "Che cosa vuoi chiedere (facoltativo)",
+    "send": "Invia la richiesta",
+    "past": "Scegli un momento nel futuro.",
+    "answer": "La risposta arriva qui e nella campanella."
+  },
+  "PrintAsk": {
+    "title": "Edizione stampata",
+    "lead": "Questo report su carta, rilegato. Dicci come lo vuoi e ti rispondiamo con il prezzo prima di ordinare.",
+    "open": "Chiedi l'edizione stampata",
+    "cover": "Copertina",
+    "covers": {
+      "soft": "Morbida",
+      "hard": "Rigida"
+    },
+    "copies": "Copie",
+    "gift": "Confezione regalo",
+    "city": "Città e paese di consegna",
+    "note": "Dedica o note (facoltative)",
+    "send": "Invia la richiesta",
+    "sent": "Inviata. Ti rispondiamo qui con il prezzo."
+  },
+  "AskReport": {
+    "open": "Fai una domanda su questa parte",
+    "more": "Fai un'altra domanda",
+    "label": "La tua domanda",
+    "ph": "es. Come si vede questo nel mio lavoro?",
+    "send": "Chiedi",
+    "close": "Chiudi",
+    "writing": "Scriviamo la risposta…",
+    "free": "Per te senza Venus Point",
+    "cost": "Costa {n} Venus Point. Ne hai {have}.",
+    "back": "Questa volta non siamo riusciti a rispondere. Il Venus Point è tornato a te.",
+    "later": "La risposta sta arrivando: comparirà qui.",
+    "err": {
+      "credits": "Non hai abbastanza Venus Point per questa domanda.",
+      "limit": "Per oggi sono già venti domande. Torna domani.",
+      "join": "Apri una volta la HOV APP per creare il tuo portafoglio di Venus Point.",
+      "question": "Scrivi un po' di più, al massimo 400 caratteri.",
+      "off": "Le domande per ora sono spente.",
+      "other": "La domanda non è partita. Riprova."
+    }
+  },
+  "Useful": {
+    "q": "Ti è stata utile questa pagina?",
+    "yes": "Sì",
+    "no": "No",
+    "missing": "Che cosa mancava? Facci la tua domanda.",
+    "glad": "Ci fa piacere. Vuoi chiederci qualcosa?",
+    "ph": "La tua domanda",
+    "send": "Invia",
+    "bell": "Ti rispondiamo nella campanella.",
+    "guest": "Leggiamo ogni domanda. Se vuoi una risposta, accedi prima di inviarla.",
+    "thanks": "Grazie. La leggerà una persona della casa.",
+    "err": "Invio non riuscito. Riprova."
   }
 }

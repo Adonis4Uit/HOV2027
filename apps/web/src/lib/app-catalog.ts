@@ -27,6 +27,7 @@ export const APP_ITEMS: AppItem[] = [
   { key: "week", cat: "oracle", href: "/hovapp/week", icon: "moon", t: "more.week", feature: "weekRecap", img: "moon.4" },
   { key: "readings", cat: "oracle", href: "/hovapp/me#readings", icon: "reading", t: "tools.readings", img: "kind.astral" },
   { key: "sheet", cat: "style", href: "/hovapp/sheet", icon: "venus", t: "more.sheet", feature: "styleSheet", img: "app.wardrobe", star: true },
+  { key: "closet", cat: "style", href: "/hovapp/closet", icon: "shop", t: "more.closet", feature: "closet", img: "lab.wardrobe", star: true },
   { key: "scanner", cat: "style", href: "/hovapp/scanner", icon: "eye", t: "tools.scanner", img: "app.self", star: true },
   { key: "fitting", cat: "style", href: "/hovapp/fitting", icon: "users", t: "hub.fitting", img: "app.fitting" },
   { key: "twin", cat: "style", href: "/hovapp/twin", icon: "venus", t: "more.twin", feature: "venusTwin", img: "planet.venus", star: true },

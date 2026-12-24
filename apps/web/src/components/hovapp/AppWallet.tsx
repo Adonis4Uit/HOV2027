@@ -268,7 +268,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
               <ul className="mt-3 divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03] px-4">
                 {ledger.map((e) => (
                   <li key={e.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
-                    <span className="min-w-0 truncate">{w(`reason.${["welcome", "order", "premium", "unlock", "grant"].includes(e.reason) ? e.reason : "other"}`)}<span className="ml-2 text-[11px] text-[color:var(--app-ink)]/45">{date(e.created_at)}</span></span>
+                    <span className="min-w-0 truncate">{w(`reason.${["welcome", "order", "premium", "unlock", "grant", "ask", "refund"].includes(e.reason) ? e.reason : "other"}`)}<span className="ml-2 text-[11px] text-[color:var(--app-ink)]/45">{date(e.created_at)}</span></span>
                     <span className={cn("shrink-0 font-mono tabular-nums", e.delta < 0 ? "text-[color:var(--app-ink)]/70" : "text-[color:var(--app-glow)]")}>{e.delta > 0 ? "+" : ""}{e.delta}</span>
                   </li>
                 ))}

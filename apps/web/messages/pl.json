@@ -950,7 +950,9 @@
       "size": "Mój rozmiar",
       "calendar": "Mój kalendarz",
       "year": "Mój rok",
-      "sky": "Moje niebo w czasie"
+      "sky": "Moje niebo w czasie",
+      "closet": "Moja szafa",
+      "reminders": "Przypomnienia"
     },
     "planets": {
       "sun": "Słońce",
@@ -3811,7 +3813,9 @@
         "premium": "Prezent Premium",
         "unlock": "Otwarte w aplikacji",
         "grant": "Od House of Venus",
-        "other": "Operacja"
+        "other": "Operacja",
+        "ask": "Pytanie o raport",
+        "refund": "Zwrot"
       },
       "buy": "Kupujesz",
       "method": {
@@ -6638,6 +6642,10 @@
         "aspects": {
           "t": "Aspekty planet",
           "s": "Co mówią do siebie planety, Wenus pierwsza"
+        },
+        "closet": {
+          "t": "Moja szafa",
+          "s": "Strój dnia z Twoich ubrań"
         }
       }
     },
@@ -10400,7 +10408,8 @@
     "book": "Książka pop-up",
     "ask": "Zapytaj kartę",
     "lesson": "Lekcja",
-    "aspects": "Aspekty"
+    "aspects": "Aspekty",
+    "live": "Czytanie na żywo"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -12874,5 +12883,216 @@
     "s": "s",
     "see": "Zobacz",
     "draft": "Szkic: tę stronę widzi tylko zespół."
+  },
+  "Closet": {
+    "title": "Moja szafa",
+    "lead": "Twoje ubrania w jednym miejscu: co założyć dziś, kiedy je nosiłaś i jak o nie dbać. Widzisz je tylko Ty.",
+    "tabs": {
+      "today": "Dziś",
+      "all": "Szafa",
+      "care": "Pielęgnacja"
+    },
+    "add": "Dodaj ubranie",
+    "edit": "Zmień",
+    "del": "Usuń",
+    "sure": "Usunąć to ubranie z szafy?",
+    "save": "Zapisz",
+    "cancel": "Anuluj",
+    "empty": "Szafa jest jeszcze pusta. Dodaj sukienkę albo górę, dół i buty, a ułożymy pierwszy strój.",
+    "few": "Do stroju brakuje jeszcze: {what}.",
+    "needBody": "sukienki albo góry i dołu",
+    "bought": "Z Twoich zakupów",
+    "full": "Szafa mieści 200 ubrań.",
+    "err": "Nie udało się zapisać. Spróbuj ponownie.",
+    "name": "Nazwa",
+    "namePh": "np. zielony płaszcz po babci",
+    "photo": "Zdjęcie",
+    "take": "Zrób lub wybierz zdjęcie",
+    "photoHint": "Zmniejszamy je na Twoim urządzeniu. Kolory zaznaczamy sami, możesz je poprawić.",
+    "kind": "Rodzaj",
+    "kinds": {
+      "top": "Góra",
+      "bottom": "Dół",
+      "dress": "Sukienka",
+      "outer": "Okrycie",
+      "shoes": "Buty",
+      "bag": "Torebka",
+      "accessory": "Dodatek"
+    },
+    "colors": "Kolory (do trzech)",
+    "fabric": "Tkanina",
+    "fabrics": {
+      "cotton": "Bawełna",
+      "linen": "Len",
+      "wool": "Wełna",
+      "knit": "Dzianina, kaszmir",
+      "silk": "Jedwab",
+      "velvet": "Aksamit",
+      "denim": "Dżins",
+      "leather": "Skóra",
+      "suede": "Zamsz",
+      "fur": "Futro, sztuczne futro",
+      "synthetic": "Syntetyk, wiskoza",
+      "other": "Inna"
+    },
+    "seasons": "Na jaką porę roku",
+    "season": {
+      "spring": "Wiosna",
+      "summer": "Lato",
+      "autumn": "Jesień",
+      "winter": "Zima"
+    },
+    "allYear": "Nic nie zaznaczaj, jeśli na cały rok.",
+    "occasions": "Na jaką okazję",
+    "for": "Dzisiaj jest",
+    "feel": {
+      "cold": "Zimno",
+      "mild": "Umiarkowanie",
+      "warm": "Ciepło"
+    },
+    "any": "Dowolna okazja",
+    "shuffle": "Inny strój",
+    "wear": "Założę to",
+    "worn": "Zapisane. Pięknego dnia!",
+    "undo": "Cofnij",
+    "why": {
+      "venus": "Kolory pasują do Twojej Wenus w znaku {sign}.",
+      "sky": "Dziś Wenus jest w znaku {sign}: jeden kolor stroju jest jej ukłonem.",
+      "rest": "{name} czeka od {n} dni.",
+      "never": "{name} nie była jeszcze noszona.",
+      "calm": "Kolory są spokojne i zgodne ze sobą."
+    },
+    "last": "Ostatnio: {date}",
+    "neverWorn": "Jeszcze nienoszone",
+    "times": "Noszone {n} razy",
+    "today": "Noszę dziś",
+    "onDay": "Dodaj dzień",
+    "sleeping": "Śpi od dawna",
+    "stats": "{n} ubrań · {worn} noszonych w tym miesiącu",
+    "careLead": "Liczymy, ile razy rzecz była noszona od ostatniej pielęgnacji. Metka ma zawsze pierwszeństwo.",
+    "due": "Teraz potrzebuje uwagi",
+    "fine": "Wszystko w porządku",
+    "since": "{n} razy od ostatniej pielęgnacji",
+    "cared": "Zadbane",
+    "nothing": "Żadne ubranie nie potrzebuje dziś pielęgnacji.",
+    "care": {
+      "cotton": "Pranie w 30–40 °C z podobnymi kolorami, prasowanie, gdy jest lekko wilgotna.",
+      "linen": "Pranie w 30–40 °C, mało wirowania. Prasuj wilgotny albo zostaw zagniecenia, są jego urokiem.",
+      "wool": "Najpierw wietrzenie i szczotka. Pranie rzadko, na zimno, programem do wełny. Na wieszaku o szerokich ramionach.",
+      "knit": "Pranie ręczne w chłodnej wodzie, suszenie na płasko. Przechowuj złożoną, nie na wieszaku.",
+      "silk": "Ręcznie w chłodnej wodzie z delikatnym środkiem, bez wykręcania, z dala od słońca. Stare jedwabie oddaj do pralni.",
+      "velvet": "Para z daleka i miękka szczotka zgodnie z włosem. Nigdy żelazkiem po wierzchu.",
+      "denim": "Rzadko, na lewej stronie, w 30 °C. Między praniami wystarczy wietrzenie.",
+      "leather": "Wilgotna ściereczka, potem odrobina balsamu do skóry. Z dala od kaloryfera.",
+      "suede": "Szczotka do zamszu na sucho i spray ochronny przed deszczem.",
+      "fur": "Strząśnij, wywietrz, nie susz ciepłem. Przechowuj w przewiewnym pokrowcu.",
+      "synthetic": "Pranie w 30 °C, delikatnie, bez suszarki. Prasowanie letnim żelazkiem.",
+      "other": "Sprawdź metkę. Bez metki: chłodna woda, ręcznie, najpierw próba w niewidocznym miejscu.",
+      "shoes": "Usuń kurz, wypełnij papierem, posmaruj odpowiednim kremem i daj im dzień odpoczynku."
+    },
+    "private": "Zdjęcia zapisujemy na Twoim koncie, bardzo małe. Usuniesz je razem z ubraniem."
+  },
+  "Remind": {
+    "title": "Przypomnienia",
+    "lead": "Wybierz, o czym i o której godzinie mamy Ci przypomnieć. Przychodzą do dzwonka na stronie i w aplikacji.",
+    "add": "Dodaj przypomnienie",
+    "what": "O czym",
+    "kinds": {
+      "card": "Karta dnia",
+      "outfit": "Strój dnia",
+      "venus": "Gdzie jest Wenus",
+      "diary": "Dziennik",
+      "care": "Pielęgnacja ubrań",
+      "own": "Własne słowa"
+    },
+    "words": "Twoje słowa (opcjonalnie)",
+    "wordsReq": "Co mamy napisać?",
+    "time": "Godzina",
+    "days": "Dni",
+    "every": "Codziennie",
+    "on": "Włączone",
+    "off": "Wyłączone",
+    "del": "Usuń",
+    "save": "Zapisz",
+    "none": "Nie masz jeszcze przypomnień.",
+    "max": "Najwyżej dwanaście przypomnień.",
+    "err": "Nie udało się zapisać. Spróbuj ponownie.",
+    "tz": "Godziny według strefy: {tz}",
+    "bell": "Zobaczysz je, gdy otworzysz stronę lub aplikację: telefon sam nie zadzwoni.",
+    "pick": "Wybierz choć jeden dzień"
+  },
+  "Live": {
+    "title": "Czytanie na żywo",
+    "lead": "Rozmowa z osobą z domu: Wenus, matryca, karty albo styl. Zaproponuj dwa terminy, a odpiszemy z ceną i linkiem. Płacisz dopiero, gdy się zgodzisz.",
+    "topic": "O czym porozmawiamy",
+    "topics": {
+      "venus": "Moja Wenus i styl",
+      "matrix": "Matryca",
+      "tarot": "Tarot",
+      "couple": "Dla dwojga"
+    },
+    "how": "Jak",
+    "hows": {
+      "video": "Wideo",
+      "phone": "Telefon",
+      "place": "Na miejscu"
+    },
+    "first": "Pierwszy termin",
+    "second": "Drugi termin",
+    "lang": "Język rozmowy",
+    "note": "O co chcesz zapytać (opcjonalnie)",
+    "send": "Wyślij prośbę",
+    "past": "Wybierz termin w przyszłości.",
+    "answer": "Odpowiedź przyjdzie tutaj i do dzwonka."
+  },
+  "PrintAsk": {
+    "title": "Drukowane wydanie",
+    "lead": "Ten raport na papierze, oprawiony. Powiedz nam, jaki ma być, a odpiszemy z ceną, zanim cokolwiek zamówisz.",
+    "open": "Zapytaj o wydruk",
+    "cover": "Okładka",
+    "covers": {
+      "soft": "Miękka",
+      "hard": "Twarda"
+    },
+    "copies": "Egzemplarze",
+    "gift": "Zapakuj na prezent",
+    "city": "Miasto i kraj wysyłki",
+    "note": "Dedykacja lub uwagi (opcjonalnie)",
+    "send": "Wyślij prośbę",
+    "sent": "Wysłane. Odpowiemy tutaj z ceną."
+  },
+  "AskReport": {
+    "open": "Zapytaj o tę część",
+    "more": "Zapytaj o coś jeszcze",
+    "label": "Twoje pytanie",
+    "ph": "np. Jak to widać w mojej pracy?",
+    "send": "Zapytaj",
+    "close": "Zamknij",
+    "writing": "Piszemy odpowiedź…",
+    "free": "Dla Ciebie bez Venus Pointów",
+    "cost": "Koszt: {n} Venus Point. Masz {have}.",
+    "back": "Tym razem nie udało się odpowiedzieć. Venus Point wrócił do Ciebie.",
+    "later": "Odpowiedź jest w drodze: pojawi się tutaj.",
+    "err": {
+      "credits": "Brakuje Ci Venus Pointów na to pytanie.",
+      "limit": "Na dziś to już dwadzieścia pytań. Wróć jutro.",
+      "join": "Otwórz raz HOV APP, aby założyć portfel Venus Pointów.",
+      "question": "Napisz trochę więcej, najwyżej 400 znaków.",
+      "off": "Pytania są teraz wyłączone.",
+      "other": "Nie udało się wysłać pytania. Spróbuj ponownie."
+    }
+  },
+  "Useful": {
+    "q": "Czy ta strona była pomocna?",
+    "yes": "Tak",
+    "no": "Nie",
+    "missing": "Czego zabrakło? Zadaj nam pytanie.",
+    "glad": "Cieszymy się. Chcesz o coś zapytać?",
+    "ph": "Twoje pytanie",
+    "send": "Wyślij",
+    "bell": "Odpowiemy w Twoim dzwonku.",
+    "guest": "Czytamy każde pytanie. Jeśli chcesz odpowiedzi, zaloguj się przed wysłaniem.",
+    "thanks": "Dziękujemy. Przeczyta to osoba z domu.",
+    "err": "Nie udało się wysłać. Spróbuj ponownie."
   }
 }

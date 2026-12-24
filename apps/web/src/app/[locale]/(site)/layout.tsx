@@ -1,3 +1,4 @@
+import { UsefulBox } from "@/components/layout/UsefulBox";
 import { HandMode } from "@/components/layout/HandMode";
 import { WelcomeVenus } from "@/components/venus/WelcomeVenus";
 import { NoticeProvider } from "@/components/ui/Notices";
@@ -124,6 +125,7 @@ export default async function SiteLayout({ children, params }: { children: React
       <SiteHeader shopEnabled={settings.shopEnabled} items={settings.nav} extra={settings.navExtra} locale={locale} sections={settings.sections} look={settings.headerStyle} />
       <TestNotices cfg={settings.legal} locale={locale} closeLabel={td("close")} />
       <main data-shop={settings.shopEnabled ? "on" : "off"} data-enter={fx.enter} data-scrollfx={fx.scroll}>{children}</main>
+      {settings.features.usefulBox !== false && <UsefulBox />}
       <SiteFooter shopEnabled={settings.shopEnabled} contact={settings.contact} paymentMethods={settings.paymentMethods} columns={settings.footer} locale={locale} sections={settings.sections} legal={settings.legal} />
       <BagDrawer />
       <BagHolds />

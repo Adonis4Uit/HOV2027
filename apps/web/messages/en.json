@@ -950,7 +950,9 @@
       "size": "My size",
       "calendar": "My calendar",
       "year": "My year",
-      "sky": "My sky over time"
+      "sky": "My sky over time",
+      "closet": "My wardrobe",
+      "reminders": "Reminders"
     },
     "planets": {
       "sun": "Sun",
@@ -3811,7 +3813,9 @@
         "premium": "Premium gift",
         "unlock": "Opened in the app",
         "grant": "From the House",
-        "other": "Movement"
+        "other": "Movement",
+        "ask": "Question about a report",
+        "refund": "Given back"
       },
       "buy": "You are buying",
       "method": {
@@ -6638,6 +6642,10 @@
         "aspects": {
           "t": "Aspects of the planets",
           "s": "What the planets tell each other, Venus first"
+        },
+        "closet": {
+          "t": "My wardrobe",
+          "s": "The outfit of the day from your clothes"
         }
       }
     },
@@ -10400,7 +10408,8 @@
     "book": "Pop-up book",
     "ask": "Ask the card",
     "lesson": "Lesson",
-    "aspects": "Aspects"
+    "aspects": "Aspects",
+    "live": "A live reading"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -12874,5 +12883,216 @@
     "s": "s",
     "see": "See",
     "draft": "Draft: only the team can see this page."
+  },
+  "Closet": {
+    "title": "My wardrobe",
+    "lead": "Your clothes in one place: what to wear today, when you last wore them and how to care for them. Only you can see them.",
+    "tabs": {
+      "today": "Today",
+      "all": "Wardrobe",
+      "care": "Care"
+    },
+    "add": "Add a piece",
+    "edit": "Edit",
+    "del": "Delete",
+    "sure": "Remove this piece from the wardrobe?",
+    "save": "Save",
+    "cancel": "Cancel",
+    "empty": "The wardrobe is still empty. Add a dress, or a top, a bottom and shoes, and we will put together the first outfit.",
+    "few": "For an outfit we still need: {what}.",
+    "needBody": "a dress, or a top and a bottom",
+    "bought": "From your purchases",
+    "full": "The wardrobe holds 200 pieces.",
+    "err": "It could not be saved. Try again.",
+    "name": "Name",
+    "namePh": "e.g. grandmother's green coat",
+    "photo": "Photo",
+    "take": "Take or choose a photo",
+    "photoHint": "It is made smaller on your device. We mark the colours, you can correct them.",
+    "kind": "Type",
+    "kinds": {
+      "top": "Top",
+      "bottom": "Bottom",
+      "dress": "Dress",
+      "outer": "Outerwear",
+      "shoes": "Shoes",
+      "bag": "Bag",
+      "accessory": "Accessory"
+    },
+    "colors": "Colours (up to three)",
+    "fabric": "Fabric",
+    "fabrics": {
+      "cotton": "Cotton",
+      "linen": "Linen",
+      "wool": "Wool",
+      "knit": "Knit, cashmere",
+      "silk": "Silk",
+      "velvet": "Velvet",
+      "denim": "Denim",
+      "leather": "Leather",
+      "suede": "Suede",
+      "fur": "Fur, faux fur",
+      "synthetic": "Synthetic, viscose",
+      "other": "Other"
+    },
+    "seasons": "For which season",
+    "season": {
+      "spring": "Spring",
+      "summer": "Summer",
+      "autumn": "Autumn",
+      "winter": "Winter"
+    },
+    "allYear": "Leave empty if it is for the whole year.",
+    "occasions": "For which occasion",
+    "for": "Today it is",
+    "feel": {
+      "cold": "Cold",
+      "mild": "Mild",
+      "warm": "Warm"
+    },
+    "any": "Any occasion",
+    "shuffle": "Another outfit",
+    "wear": "I am wearing this",
+    "worn": "Noted. Have a beautiful day!",
+    "undo": "Undo",
+    "why": {
+      "venus": "The colours suit your Venus in {sign}.",
+      "sky": "Today Venus is in {sign}: one colour of the outfit is a bow to her.",
+      "rest": "{name} has been waiting for {n} days.",
+      "never": "{name}: not worn yet.",
+      "calm": "The colours are calm and agree with each other."
+    },
+    "last": "Last worn: {date}",
+    "neverWorn": "Not worn yet",
+    "times": "Worn {n} times",
+    "today": "Wearing it today",
+    "onDay": "Add a day",
+    "sleeping": "Resting for a long time",
+    "stats": "{n} pieces · {worn} worn this month",
+    "careLead": "We count how often a piece was worn since its last care. The label always comes first.",
+    "due": "Needs attention now",
+    "fine": "All is well",
+    "since": "{n} wears since the last care",
+    "cared": "Done",
+    "nothing": "No piece needs care today.",
+    "care": {
+      "cotton": "Wash at 30–40 °C with similar colours, iron while slightly damp.",
+      "linen": "Wash at 30–40 °C, little spinning. Iron damp, or leave the creases: they are its charm.",
+      "wool": "Air and brush first. Wash rarely, cold, on the wool programme. Hang on wide shoulders.",
+      "knit": "Hand wash in cool water, dry flat. Keep it folded, not on a hanger.",
+      "silk": "By hand in cool water with a gentle soap, no wringing, away from the sun. Take old silks to a cleaner.",
+      "velvet": "Steam from a distance and a soft brush along the pile. Never iron the right side.",
+      "denim": "Rarely, inside out, at 30 °C. Airing is enough between washes.",
+      "leather": "A damp cloth, then a little leather balm. Away from radiators.",
+      "suede": "A dry suede brush, and a protective spray before the rain.",
+      "fur": "Shake, air, never dry with heat. Keep it in a breathable cover.",
+      "synthetic": "Wash at 30 °C, gently, no dryer. Iron cool.",
+      "other": "Check the label. Without one: cool water, by hand, first a test where it does not show.",
+      "shoes": "Dust them, fill with paper, use the right cream and give them a day of rest."
+    },
+    "private": "The photos are kept in your account, very small. They are deleted with the piece."
+  },
+  "Remind": {
+    "title": "Reminders",
+    "lead": "Choose what we should remind you of and at what time. They arrive in the bell, on the site and in the app.",
+    "add": "Add a reminder",
+    "what": "About what",
+    "kinds": {
+      "card": "Card of the day",
+      "outfit": "Outfit of the day",
+      "venus": "Where Venus is",
+      "diary": "Diary",
+      "care": "Care of clothes",
+      "own": "My own words"
+    },
+    "words": "Your words (optional)",
+    "wordsReq": "What should it say?",
+    "time": "Time",
+    "days": "Days",
+    "every": "Every day",
+    "on": "On",
+    "off": "Off",
+    "del": "Delete",
+    "save": "Save",
+    "none": "You have no reminders yet.",
+    "max": "Twelve reminders at most.",
+    "err": "It could not be saved. Try again.",
+    "tz": "Times in the zone: {tz}",
+    "bell": "You see them when you open the site or the app: the phone does not ring by itself.",
+    "pick": "Choose at least one day"
+  },
+  "Live": {
+    "title": "A live reading",
+    "lead": "A conversation with a person of the house: Venus, matrix, cards or style. Suggest two times and we answer with the price and the link. You pay only once you agree.",
+    "topic": "What we will talk about",
+    "topics": {
+      "venus": "My Venus and style",
+      "matrix": "The matrix",
+      "tarot": "Tarot",
+      "couple": "For two"
+    },
+    "how": "How",
+    "hows": {
+      "video": "Video",
+      "phone": "Phone",
+      "place": "In person"
+    },
+    "first": "First choice",
+    "second": "Second choice",
+    "lang": "Language",
+    "note": "What you want to ask (optional)",
+    "send": "Send the request",
+    "past": "Choose a time in the future.",
+    "answer": "The answer comes here and in the bell."
+  },
+  "PrintAsk": {
+    "title": "Printed edition",
+    "lead": "This report on paper, bound. Tell us how you want it and we answer with the price before you order anything.",
+    "open": "Ask for the printed edition",
+    "cover": "Cover",
+    "covers": {
+      "soft": "Soft",
+      "hard": "Hard"
+    },
+    "copies": "Copies",
+    "gift": "Wrap it as a gift",
+    "city": "Town and country for the delivery",
+    "note": "Dedication or notes (optional)",
+    "send": "Send the request",
+    "sent": "Sent. We will answer here with the price."
+  },
+  "AskReport": {
+    "open": "Ask about this part",
+    "more": "Ask something else",
+    "label": "Your question",
+    "ph": "e.g. How does this show in my work?",
+    "send": "Ask",
+    "close": "Close",
+    "writing": "Writing the answer…",
+    "free": "No Venus Points for you",
+    "cost": "Cost: {n} Venus Point. You have {have}.",
+    "back": "We could not answer this time. The Venus Point is back with you.",
+    "later": "The answer is on its way: it will appear here.",
+    "err": {
+      "credits": "You do not have enough Venus Points for this question.",
+      "limit": "That is twenty questions for today. Come back tomorrow.",
+      "join": "Open the HOV APP once to create your Venus Point wallet.",
+      "question": "Write a little more, 400 characters at most.",
+      "off": "Questions are switched off for now.",
+      "other": "The question could not be sent. Try again."
+    }
+  },
+  "Useful": {
+    "q": "Was this page useful?",
+    "yes": "Yes",
+    "no": "No",
+    "missing": "What was missing? Ask us your question.",
+    "glad": "We are glad. Anything you want to ask?",
+    "ph": "Your question",
+    "send": "Send",
+    "bell": "We will answer in your bell.",
+    "guest": "We read every question. If you want an answer, sign in before you send it.",
+    "thanks": "Thank you. A person of the house will read it.",
+    "err": "It could not be sent. Try again."
   }
 }

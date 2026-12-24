@@ -7,10 +7,10 @@
 ## ADESSO (sì di Adonis del 24/12 ore 02:30)
 
 - [x] (24/12) N12. Admin › Novità: ricerca e filtri (data di aggiunta, zona, si può spegnere o no, acceso/spento, dove) e dentro TUTTO il nuovo, anche ciò che non si spegne.
-- [ ] 33 e 47: richieste di lettura dal vivo e di report stampato (prezzo e tipografia li decide Adonis).
-- [ ] 37 e 41: quando hai indossato un capo, cura, outfit del giorno.
-- [ ] 42: ora scelta per i promemoria. [ ] 46: domanda su un paragrafo del report (1 Venus Point).
-- [ ] 51 e 52: «Ti è stata utile?» e centro avvisi con «già visto». [ ] 56: ruoli solo letture, solo shop, solo social (per ultima).
+- [x] (24/12) 33 e 47: richieste di lettura dal vivo e di report stampato (prezzo e tipografia li decide Adonis).
+- [x] (24/12) 37 e 41: quando hai indossato un capo, cura, outfit del giorno.
+- [x] (24/12) 42: ora scelta per i promemoria. [x] 46: domanda su un paragrafo del report (1 Venus Point).
+- [x] (24/12) 51 e 52: «Ti è stata utile?» e centro avvisi con «già visto». [ ] 56: ruoli solo letture, solo shop, solo social (per ultima).
 
 ## DA FARE ADESSO (richieste del 23/12 ore 23:53)
 
@@ -107,35 +107,35 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 30. ✅ (24/12) Popup di benvenuto con il calcolo di Venere
 31. ✅ Transizioni più fluide fra le pagine (fatta il 23/12 sera con gli effetti nuovi)
 32. Pagina eventi e dirette con iscrizione
-33. 👍 (sì del 23/12) Lettura dal vivo da prenotare
+33. ✅ (fatto 24/12) Lettura dal vivo da prenotare
 34. Email gentile per il carrello abbandonato
 35. «Look completo» a prezzo pacchetto
 
 ### Account e app
 
 36. Regalo quando sali di livello nel club
-37. 👍 (sì del 23/12) Il tuo armadio: quando hai indossato i capi e come curarli
+37. ✅ (fatto 24/12) Il tuo armadio: quando hai indossato i capi e come curarli
 38. Emblema del segno come foto del profilo
 39. Accesso con impronta o viso
 40. Tema e carattere personali
-41. 👍 (sì del 23/12) Outfit del giorno dai capi del tuo armadio
-42. 👍 (sì del 23/12) Promemoria all'ora che scegli tu
+41. ✅ (fatto 24/12) Outfit del giorno dai capi del tuo armadio
+42. ✅ (fatto 24/12) Promemoria all'ora che scegli tu
 43. Carta del giorno con notifica
 44. ✅ (fatto 24/12) Modalità «una mano»
 
 ### Report e letture
 
 45. ✅ (fatto 24/12) Ascoltare il report a voce
-46. 👍 (sì del 23/12) Domande su un paragrafo del report, a Venus Point
-47. 👍 (sì del 23/12) Edizione stampata del report
+46. ✅ (fatto 24/12) Domande su un paragrafo del report, a Venus Point
+47. ✅ (fatto 24/12) Edizione stampata del report
 48. Rifare lo stesso report ogni anno con lo sconto
 49. Statistiche per chi scrive le letture
 
 ### Pannello
 
 50. ✅ (fatto 24/12) Pagina di campagna in pochi minuti
-51. 👍 (sì del 23/12) «Ti è stata utile?» con le domande irrisolte nel pannello
-52. 👍 (sì del 23/12) Centro avvisi unico con «già visto»
+51. ✅ (fatto 24/12) «Ti è stata utile?» con le domande irrisolte nel pannello
+52. ✅ (fatto 24/12) Centro avvisi unico con «già visto»
 53. ✅ (24/12, in tutti i testi del sito e del pannello) Ricerca dentro i testi di report e letture
 54. Punteggio automatico di qualità dei report
 55. ✅ (fatto 24/12) Rigenerare in blocco i report di prova

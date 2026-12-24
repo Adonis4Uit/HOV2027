@@ -38,6 +38,7 @@ export const ACCESS_DEFS = [
   { kind: "deep.tarot", group: "deep", label: { pl: "Głęboki odczyt kart", en: "Deep tarot reading", it: "Lettura profonda dei tarocchi" }, def: { mode: "credits", cost: 8, per: "use" } },
   { kind: "deep.solar", group: "deep", label: { pl: "Głęboki odczyt Powrotu Słońca", en: "Deep solar return reading", it: "Lettura profonda del ritorno solare" }, def: { mode: "credits", cost: 12, per: "use" } },
   { kind: "deep.scan", group: "deep", label: { pl: "Głęboki odczyt skanu", en: "Deep scan reading", it: "Lettura profonda dello scan" }, def: { mode: "credits", cost: 10, per: "use" } },
+  { kind: "ask.report", group: "deep", label: { pl: "Pytanie o część raportu", en: "Question about a part of a report", it: "Domanda su una parte del report" }, def: { mode: "credits", cost: 1, per: "use" } },
   { kind: "boards", group: "extras", label: { pl: "Moje tablice", en: "My boards", it: "Le mie bacheche" }, def: { mode: "free", cost: 0, per: "once" } },
 ] as const satisfies readonly Def[];
 

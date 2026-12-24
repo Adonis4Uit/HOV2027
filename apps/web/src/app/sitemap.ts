@@ -37,6 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (settings.podcast?.on) paths.push({ p: "/podcast", prio: 0.5, freq: "weekly" });
   if (settings.features.pressPage !== false) paths.push({ p: "/press", prio: 0.4, freq: "monthly" });
   if (on("astrology") && settings.features.aspectPages !== false) paths.push({ p: "/astrology/aspects", prio: 0.6, freq: "weekly" }, ...allAspects().map((x) => ({ p: `/astrology/aspects/${x}`, prio: 0.4, freq: "monthly" as const })));
+  if (on("readings") && settings.features.liveReading !== false) paths.push({ p: "/live", prio: 0.5, freq: "monthly" });
   paths.push({ p: "/astrology/calendar", prio: 0.5, freq: "weekly" });
   paths.push({ p: "/astrology/icons", prio: 0.4, freq: "monthly" });
   paths.push({ p: "/astrology/glossary", prio: 0.4, freq: "monthly" }, { p: "/astrology/together", prio: 0.6, freq: "monthly" });

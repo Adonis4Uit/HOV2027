@@ -13,12 +13,14 @@ export const ACCOUNT_TABS: { href: string; key: string; icon: IconName; group: A
   { href: "/account/readings", key: "readings", icon: "reading", group: "texts" },
   { href: "/account/documents", key: "documents", icon: "orders", group: "texts" },
   { href: "/account/orders", key: "orders", icon: "bag", group: "shop" },
+  { href: "/account/closet", key: "closet", icon: "shop", group: "shop" },
   { href: "/account/wishlist", key: "wishlist", icon: "heart", group: "shop" },
   { href: "/account/size", key: "size", icon: "atelier", group: "shop" },
   { href: "/account/certificates", key: "certificates", icon: "shield", group: "shop" },
   { href: "/account/messages", key: "messages", icon: "mail", group: "people" },
   { href: "/account/community", key: "community", icon: "users", group: "people" },
   { href: "/account/club", key: "club", icon: "fire", group: "people" },
+  { href: "/account/reminders", key: "reminders", icon: "moon", group: "me" },
   { href: "/account/settings", key: "settings", icon: "settings", group: "me" },
 ];
 export const ACCOUNT_GROUPS: AccountGroup[] = ["home", "sky", "texts", "shop", "people", "me"];

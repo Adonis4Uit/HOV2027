@@ -2989,3 +2989,15 @@ per question on a report (46). New request: Admin › What's new must hold EVERY
 was added, plus search and filters (date added and other useful ones).
 **24/12 02:33 — owner:** Higgsfield rule changed (CLAUDE.md rule 11): allowed again, always telling him first; for few things an artifact with ready prompts, he generates with the unlimited models.
 - N12 done: `lib/news-all.ts` (hand-written + every switch by itself + main parts of the site, 373 lines) and filters in `NewsManager.tsx`.
+
+**24/12 — ideas 33, 37, 41, 42, 46, 47, 51, 52 (database: `supabase/sql/2026-12-24_requests_closet_reminders_questions.sql`, applied).**
+- New tables: `closet_items`, `member_reminders`, `gen_questions`, `page_feedback`, `admin_seen`. `house_requests.kind` also `live`, `print`. New cron
+  `hov-reminders` (every 5 min). RPC: `gen_ask` (takes the Venus Points), `send_feedback`, `answer_feedback`. Trigger `notify_request`.
+- 33 `/live` + 47 inside the report: `components/lab/HouseAsk.tsx`; the team answers in Admin › Venus Lab › Requests. Prices are given in the answer.
+- 37/41 `lib/closet.ts` (outfit, care limits, colours of the photo on the device), `components/closet/Closet.tsx`, `/account/closet`, `/hovapp/closet`.
+- 42 `components/account/Reminders.tsx`, `/account/reminders`: they arrive in the bell only (no push).
+- 46 `components/reports/AskPart.tsx` + Edge Function `hov-ask` (self-contained, free or subscription services only; gives the point back when it fails).
+  Price: Admin › HOV APP › Access and prices, kind `ask.report` (1).
+- 51 `components/layout/UsefulBox.tsx`, Admin › Help `?tab=questions`. 52 `lib/admin-inbox.ts`, `components/admin/InboxCentre.tsx`, `/admin/inbox`, linked from the bell.
+- Checked: SQL in a rolled-back transaction as a client; all the screens with a simulated database at 390 and 1280 px, 0 errors.
+  NOT checked: a real question answered by hov-ask (needs a member's session), real photos from a phone.
