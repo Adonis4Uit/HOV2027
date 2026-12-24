@@ -1,7 +1,7 @@
 # House of Venus — lista dei lavori
 
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
-> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 24/12/2026 ore 23:30, sessione 41 aperta.
+> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 24/12/2026 ore 23:24, sessione 41 aperta.
 
 
 ## ADESSO (sessione 41, 24/12 dalle 16:25)

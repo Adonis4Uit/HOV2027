@@ -1,6 +1,6 @@
 # Messaggio per riprendere (da incollare in un nuovo account Claude)
 
-> Aggiornato alla fine di ogni sessione. Ultimo: sessione 41, 24/12/2026 ore 23:30 (sessione ancora aperta).
+> Aggiornato alla fine di ogni sessione. Ultimo: sessione 41, 24/12/2026 ore 23:24 (sessione ancora aperta).
 > Il sito online è l'ultimo commit di `main`: tutto pubblicato, niente lasciato a metà.
 
 ```
@@ -54,7 +54,7 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 - Ogni novità va in apps/web/src/lib/whats-new.ts (Admin › Novità).
 - Quello che non hai potuto provare dal vivo, dillo.
 
-4) A CHE PUNTO SIAMO (24/12 ore 23:30, sessione 41). Tutto pubblicato, niente codice lasciato a metà.
+4) A CHE PUNTO SIAMO (24/12 ore 23:24, sessione 41). Tutto pubblicato, niente codice lasciato a metà.
 Fatto stasera (28 idee su 50, le mie scelte delle 20:32), sito e HOV APP, ognuna con il suo interruttore:
 - Astrologia: la tua Luna, ritorno di Saturno e di Venere, Lilith e Chirone, Luna vuota, oroscopo a tua scelta, oroscopo a due,
   fiore del mese, zodiaco cinese e Venere, poster delle stelle, tema del tuo animale.
