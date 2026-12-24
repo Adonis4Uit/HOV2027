@@ -55,6 +55,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("venus") && settings.features.lookMachine !== false) paths.push({ p: "/venus/machine", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusLookbook !== false) paths.push({ p: "/venus/lookbook", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusBeauty !== false) paths.push({ p: "/venus/beauty", prio: 0.7, freq: "monthly" }, ...SIGNS.map((s) => ({ p: `/venus/${s}/beauty`, prio: 0.6, freq: "monthly" as const })));
+  if (on("tarot")) for (const [k, p] of [["seasonSpread", "season"], ["cameTrue", "after"]] as const) if (settings.features[k] !== false) paths.push({ p: `/tarot/${p}`, prio: 0.6, freq: "monthly" });
+  if (on("numerology") && settings.features.numberDiary !== false) paths.push({ p: "/numerology/diary", prio: 0.6, freq: "monthly" });
   if (on("numerology") && settings.features.numbersCourse !== false) paths.push({ p: "/numerology/course", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusSchool !== false) paths.push({ p: "/venus/school", prio: 0.7, freq: "monthly" }, ...LESSONS.map((x) => ({ p: `/venus/school/${x}`, prio: 0.6, freq: "monthly" as const })));
   if (settings.features.portrait !== false) paths.push({ p: "/portrait", prio: 0.8, freq: "monthly" }, ...["rising", "midheaven"].flatMap((x) => SIGNS.map((s) => ({ p: `/portrait/${x}/${s}`, prio: 0.6, freq: "monthly" as const }))));

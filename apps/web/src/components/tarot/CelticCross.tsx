@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { ArcanumCard } from "@/components/matrix/ArcanumCard";
 import { useOracle } from "@/components/matrix/OracleProvider";
+import { KeepReading } from "@/components/mine/KeepReading";
 import { cn } from "@/lib/cn";
 import { isClassic } from "@/lib/decks";
 import { minorClassic, RANKS, SUITS } from "@/lib/minor";
@@ -142,6 +143,8 @@ export function CelticCross() {
           </div>
         </div>
       )}
+
+      {cur && shown >= 10 && <KeepReading key={cur.at} className="mt-10" kind="cross" question={cur.q} cards={cur.cards} pos={pos.map((p) => p.name)} />}
 
       {diary.length > 0 && (
         <details className="group mt-14 border-t border-hairline pt-6">

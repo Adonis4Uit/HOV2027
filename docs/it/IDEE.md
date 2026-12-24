@@ -105,12 +105,12 @@ Numeri di QUESTA lista. 🟢 = sì di Adonis il 24/12 alle 20:32 (lavori N48 in 
 24. ✅ ⭐ **La mappa delle stelle di una notte**: nascita, incontro o nozze, in un poster da stampare.
 
 **Tarocchi, numeri e matrice**
-25. 🟢 ⭐ **Com'è andata?** Un mese dopo una lettura ti chiediamo se si è avverata, e il diario lo ricorda.
-26. 🟢 **La domanda giusta**: ti aiuta a scrivere meglio la domanda prima di girare le carte.
-27. 🟢 **La stesa della stagione**: quattro volte l'anno, confrontata con quella di prima.
-28. 🟢 **I numeri che ti seguono**: segni ogni volta che vedi 11:11 e scopri quando tornano.
+25. ✅ ⭐ **Com'è andata?** Un mese dopo una lettura ti chiediamo se si è avverata, e il diario lo ricorda.
+26. ✅ **La domanda giusta**: ti aiuta a scrivere meglio la domanda prima di girare le carte.
+27. ✅ **La stesa della stagione**: quattro volte l'anno, confrontata con quella di prima.
+28. ✅ **I numeri che ti seguono**: segni ogni volta che vedi 11:11 e scopri quando tornano.
 29. ❔ ⭐ **La linea delle donne**: nonna, mamma e te nella stessa matrice.
-30. 🟢 **La matrice dei prossimi dodici mesi**: un'energia e un consiglio per ogni mese.
+30. ✅ **La matrice dei prossimi dodici mesi**: un'energia e un consiglio per ogni mese.
 31. ❔ **Lavorare insieme**: due date di nascita, come vi capite sul lavoro.
 32. ✅ **Il tema del tuo animale**: segno, Venere e numero del tuo gatto o cane.
 

@@ -3699,7 +3699,8 @@
         "lesson": "Lezione",
         "course": "Corso",
         "change": "Due nomi",
-        "questions": "Domande"
+        "questions": "Domande",
+        "question": "La domanda giusta"
       }
     },
     "scanner": {
@@ -6728,6 +6729,22 @@
         "flower": {
           "t": "Il fiore del tuo mese",
           "s": "Significato, profumo e colori"
+        },
+        "after": {
+          "t": "Com'è andata?",
+          "s": "Le tue letture, un mese dopo"
+        },
+        "season": {
+          "t": "La stesa della stagione",
+          "s": "Quattro carte per tre mesi"
+        },
+        "numberdiary": {
+          "t": "I numeri che ti seguono",
+          "s": "Segna 11:11 e scopri quando torna"
+        },
+        "months": {
+          "t": "I prossimi dodici mesi",
+          "s": "Un'energia e un consiglio al mese"
         }
       }
     },
@@ -9439,6 +9456,18 @@
       "flower": {
         "n": "Il fiore del mese",
         "d": "Significato, profumo e colori."
+      },
+      "season": {
+        "n": "La stesa della stagione",
+        "d": "Quattro carte per tre mesi."
+      },
+      "after": {
+        "n": "Com'è andata?",
+        "d": "Le letture delle carte, un mese dopo."
+      },
+      "numberDiary": {
+        "n": "I numeri che ti seguono",
+        "d": "Segna 11:11 e scopri quando torna."
       }
     },
     "next": "Continua da qui"
@@ -10538,7 +10567,9 @@
     "live": "Lettura dal vivo",
     "course": "Corso",
     "change": "Due nomi",
-    "questions": "Domande"
+    "questions": "Domande",
+    "question": "La domanda giusta",
+    "months": "Dodici mesi"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -16585,5 +16616,208 @@
         "wear": "Lana color panna, verde agrifoglio, una cosa rossa"
       }
     }
+  },
+  "Mine": {
+    "account": "Le vedi solo tu.",
+    "visitor": "Resta tutto su questo dispositivo. Con un account lo ritrovi ovunque.",
+    "device": "Per ora resta su questo dispositivo.",
+    "signIn": "Entra",
+    "remove": "Elimina",
+    "sure": "Eliminare davvero?",
+    "failed": "Non siamo riusciti a salvare. Riprova."
+  },
+  "RightQuestion": {
+    "title": "La domanda giusta",
+    "lead": "Le carte rispondono meglio a una domanda aperta. Scrivila come ti viene: ti aiutiamo a girarla verso di te.",
+    "label": "La tua domanda",
+    "ph": "Per esempio: tornerà da me?",
+    "points": {
+      "open": "Comincia con «che cosa» o «come»",
+      "you": "Parla di te",
+      "one": "Riguarda una cosa sola",
+      "kind": "Senza «mai» e senza «sempre»"
+    },
+    "why": {
+      "closed": "A questa domanda una carta può dire solo sì o no. A un «che cosa» o a un «come» ha qualcosa da raccontare.",
+      "when": "Le carte non danno date. Chiedi che cosa può avvicinarti a quel momento.",
+      "short": "Aggiungi qualche parola: che cosa vuoi capire davvero?",
+      "other": "Le carte vedono te, non i pensieri di un'altra persona. Prova a chiedere della tua parte.",
+      "two": "Qui ci sono due domande. Scegli quella che pesa di più, l'altra può aspettare.",
+      "never": "«Mai» e «sempre» chiudono la risposta prima che tu giri la carta."
+    },
+    "try": "Prova così",
+    "use": "Usa questa domanda: {q}",
+    "ready": "È una buona domanda. Tienila in mente mentre scegli le carte.",
+    "go": "Vai alle carte",
+    "clear": "Scrivine un'altra",
+    "local": "La domanda resta a te, non la mandiamo da nessuna parte.",
+    "s": {
+      "love": [
+        "Che cosa mi aiuta a stare bene in questa storia?",
+        "Come posso dire quello che provo?",
+        "Di che cosa ho bisogno in amore adesso?"
+      ],
+      "work": [
+        "Che cosa mi aiuta a crescere nel lavoro?",
+        "Quale mia forza non sto ancora usando?",
+        "Come posso dare valore a quello che so fare?"
+      ],
+      "choice": [
+        "Che cosa mi può dare la prima strada?",
+        "Che cosa mi può dare la seconda strada?",
+        "Che cosa conta davvero per me in questa scelta?"
+      ],
+      "home": [
+        "Di che cosa ha bisogno la mia casa per essere in pace?",
+        "Come posso stare vicino alla mia famiglia e restare me stessa?",
+        "Che cosa posso lasciare andare in casa?"
+      ],
+      "me": [
+        "Che cosa ho bisogno di vedere adesso?",
+        "Che cosa posso fare questa settimana per stare meglio?",
+        "Quale parte di me chiede attenzione?"
+      ]
+    }
+  },
+  "AfterReading": {
+    "metaTitle": "Com'è andata?",
+    "metaDescription": "Tieni una lettura delle carte e torna dopo un mese: dici tu se è andata così.",
+    "title": "Com'è andata?",
+    "lead": "Tieni una lettura delle carte e rileggila un mese dopo. Sei tu a dire se è andata così.",
+    "keep": "Andrà così?",
+    "keepText": "Tieni questa lettura. Fra trenta giorni ti chiediamo com'è andata.",
+    "q": "La tua domanda (se vuoi)",
+    "btn": "Tieni la lettura",
+    "kept": "Tenuta. La riapriamo insieme: {date}.",
+    "mine": "Le tue letture",
+    "due": "È passato un mese",
+    "ask": "È andata così?",
+    "yes": "Sì, è andata così",
+    "part": "In parte",
+    "no": "No, è andata in un altro modo",
+    "note": "Che cosa è successo davvero?",
+    "save": "Salva la risposta",
+    "wait": "Aspettano il loro giorno",
+    "open": "La riapriamo: {date}",
+    "early": "Rispondi già adesso",
+    "done": "Le tue risposte",
+    "change": "Cambia la risposta",
+    "noQ": "Lettura senza domanda",
+    "sum": "{yes, plural, one {# lettura è andata così} other {# letture sono andate così}}, in parte: {part}, su {all}.",
+    "top": "La carta che torna nelle letture andate così: {card}",
+    "empty": "Qui non c'è ancora nessuna lettura",
+    "emptyText": "Stendi le carte, leggile, poi tocca «Tieni la lettura».",
+    "toCards": "Stendi le carte"
+  },
+  "SeasonSpread": {
+    "metaTitle": "La stesa della stagione",
+    "metaDescription": "Quattro carte per tre mesi, quattro volte all'anno, accanto a quelle di prima.",
+    "title": "La stesa della stagione",
+    "lead": "Quattro volte all'anno, quattro carte per i tre mesi che vengono. Poi le leggi accanto a quelle di prima.",
+    "n": {
+      "1": "Primavera",
+      "2": "Estate",
+      "3": "Autunno",
+      "4": "Inverno"
+    },
+    "year": "{season} {year}",
+    "p": {
+      "0": {
+        "n": "Che cosa si chiude",
+        "h": "Quello che la stagione passata porta via con sé."
+      },
+      "1": {
+        "n": "Che cosa si apre",
+        "h": "Quello che arriva in questi tre mesi."
+      },
+      "2": {
+        "n": "Di che cosa avere cura",
+        "h": "Qualcosa di delicato che chiede tempo."
+      },
+      "3": {
+        "n": "Come vestire la stagione",
+        "h": "Stile, colori e modo di stare."
+      }
+    },
+    "lay": "Stendi quattro carte",
+    "tap": "Pensa ai tre mesi che hai davanti e gira le carte una alla volta.",
+    "turn": "Gira la carta: {name}",
+    "until": "Fino a: {date}",
+    "note": "Una frase per questi tre mesi",
+    "notePh": "A che cosa vuoi tenerti stretta?",
+    "save": "Salva la frase",
+    "saved": "Salvata",
+    "again": "Stendile di nuovo",
+    "compare": "Prima e adesso",
+    "same": "La stessa carta è tornata: {card}.",
+    "noPrev": "Quando comincia la prossima stagione vedrai qui le due stese, una accanto all'altra.",
+    "old": "Le stagioni di prima",
+    "said": "La tua frase: {note}",
+    "element": "Adesso c'è soprattutto: {element}.",
+    "el": {
+      "fire": "fuoco, cioè coraggio e movimento",
+      "earth": "terra, cioè corpo, casa e denaro",
+      "air": "aria, cioè parole e idee",
+      "water": "acqua, cioè sentimenti e intuito"
+    }
+  },
+  "NumberDiary": {
+    "metaTitle": "I numeri che ti seguono",
+    "metaDescription": "Segna ogni 11:11 e scopri quando tornano i tuoi numeri.",
+    "title": "I numeri che ti seguono",
+    "lead": "Segna ogni volta che vedi 11:11 o un altro numero. Dopo un po' scopri quando tornano.",
+    "what": "Che numero vedi?",
+    "ph": "11:11 oppure 444",
+    "note": "A che cosa stai pensando?",
+    "notePh": "Se vuoi",
+    "when": "Quando",
+    "add": "Segna",
+    "added": "Segnato: {n}, {time}",
+    "bad": "Scrivi un'ora, per esempio 11:11, o un numero fino a 6 cifre.",
+    "says": "Che cosa dice {n}",
+    "saw": "Lo vedo adesso",
+    "diary": "Il tuo diario dei numeri",
+    "most": "Torna più di tutti",
+    "times": "{n, plural, one {# volta} other {# volte}}",
+    "clock": "Quando li vedi",
+    "clockText": "Ogni punto è un incontro, alla sua ora del giorno.",
+    "part": {
+      "night": "Soprattutto di notte",
+      "morning": "Soprattutto al mattino",
+      "day": "Soprattutto di giorno",
+      "evening": "Soprattutto la sera"
+    },
+    "weekday": "Più di tutti: {day}",
+    "gap": "{n} torna circa ogni {days, plural, one {giorno} other {# giorni}}.",
+    "soon": "Segnane ancora qualcuno: dal terzo incontro si comincia a vedere il ritmo.",
+    "list": "Gli ultimi incontri",
+    "empty": "Il primo numero ti aspetta",
+    "emptyText": "Quando lo vedi, tocca uno di questi o scrivi il tuo.",
+    "more": "Mostra tutti ({n})",
+    "noted": "Segnato"
+  },
+  "TwelveMonths": {
+    "title": "I dodici mesi davanti a te",
+    "lead": "La matrice dà a ogni mese un'energia e un consiglio. Torna qui quando un mese comincia.",
+    "go": "Mostra i miei mesi",
+    "now": "Adesso",
+    "advice": "Il consiglio",
+    "pm": "Mese personale {n}: {text}",
+    "p": {
+      "1": "comincia qualcosa di nuovo",
+      "2": "aspetta e ascolta",
+      "3": "fatti vedere e parla",
+      "4": "metti in ordine e costruisci",
+      "5": "cambia una cosa",
+      "6": "pensa all'amore e alla casa",
+      "7": "rallenta e rifletti",
+      "8": "pensa al lavoro e al denaro",
+      "9": "concludi e lascia andare"
+    },
+    "how": "L'arcano dell'anno e il numero del mese, sommati e riportati a 22. Il mese personale si conta come in numerologia, da 1 a 9.",
+    "ics": "Nel calendario",
+    "pdf": "PDF",
+    "icsTitle": "{card}: l'energia del mese",
+    "next": "I mesi dopo"
   }
 }

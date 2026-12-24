@@ -23,6 +23,7 @@
 - [x] N40. (24/12, trovato lavorando a N39) «Visti di recente» si cancellava da solo quando il cliente accettava le statistiche; nelle email «un capo per la tua Venere» e «promemoria della borsa» usciva il prezzo pieno anche con il saldo.
 - [x] N41. (24/12 19:15, trovato nel registro di pubblicazione) Astrologia › Due oroscopi a confronto: al posto di «Coppia, Amicizia, Famiglia, Lavoro» uscivano nomi in codice dal pomeriggio del 24/12. Corretto, con un controllo automatico nuovo da fare prima di ogni pubblicazione.
 - [x] N42. (database fatto da Adonis il 24/12 alle 21:07, controllato sul sito vero) (24/12 19:35, trovato controllando la sicurezza) Due funzioni interne del database si potevano chiamare da fuori: qualcuno avrebbe potuto mettere un messaggio finto tra le notifiche di un'iscritta. Nessun caso trovato. La correzione è **nello stesso file SQL di N39** (la versione delle 19:37 sostituisce la prima).
+- [x] N49. (Adonis 24/12 21:54) Database delle idee approvate lanciato da lui e controllato sul sito vero. **Regola nuova:** le modifiche al database si chiedono qui in chat (richiesta di Supabase da accettare), non più con il file da incollare a mano.
 - [x] N43. (24/12 19:33) Giro di tutte le 354 pagine del sito in cerca di errori: corretto il Centro assistenza (la riga «Risposte trovate»), i conti alla rovescia («g» per i giorni in italiano, niente «0d»), gli articoli davanti alle percentuali («l'8%»); nella borsa la riga «Con lo sconto»; pagine subito pronte anche se il database non risponde; copertina della Home più leggera sul telefono.
 - [x] N44. (24/12 19:50, trovato controllando il sito) Ricerche: ora «spedizione» trova «spedizioni», «abito seta» trova gli abiti di seta nelle tre lingue, gli accenti non contano; nel glossario del Giornale non si riusciva a scrivere più di una lettera
 - [x] N45. (database fatto da Adonis il 24/12 alle 21:07, controllato sul sito vero) (sì di Adonis 24/12 ore 20:05) **43 Carta del giorno con notifica**: all'ora che sceglie la cliente, sito e HOV APP
@@ -40,11 +41,11 @@
   - [x] 22. Il fiore del tuo mese
   - [x] 23. Zodiaco cinese e Venere
   - [x] 24. La mappa delle stelle di una notte, poster
-  - [ ] 25. Com'è andata? un mese dopo una lettura
-  - [ ] 26. La domanda giusta
-  - [ ] 27. La stesa della stagione
-  - [ ] 28. I numeri che ti seguono
-  - [ ] 30. La matrice dei prossimi dodici mesi
+  - [x] 25. Com'è andata? un mese dopo una lettura
+  - [x] 26. La domanda giusta
+  - [x] 27. La stesa della stagione
+  - [x] 28. I numeri che ti seguono
+  - [x] 30. La matrice dei prossimi dodici mesi
   - [x] 32. Il tema del tuo animale
   - [ ] 33. Il tuo anno con Venere, immagini per le Storie
   - [ ] 35. Il libro del mio anno in PDF

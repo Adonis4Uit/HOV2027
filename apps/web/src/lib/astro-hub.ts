@@ -69,6 +69,7 @@ export const AREAS: Area[] = [
     media: ["numbers", "purposes"],
     pages: [
       p("/numerology", l("Numerologia", "Numerology", "Numerologia"), "Numerology NumerologyMore NumberCompat Cycles ArcanaQuiz Angel Square NameNumber NameChange NineSteps LifePeaks AroundNumbers GoodDates CoupleNumbers MissingNumbers NameStars SigilMaker"),
+      p("/numerology/diary", l("Liczby, które za Tobą chodzą", "The numbers that follow you", "I numeri che ti seguono"), "NumberDiary"),
       p("/numerology/course", l("Kurs w siedmiu lekcjach", "The course in seven lessons", "Il corso in sette lezioni"), "NumbersCourse"),
       p("/matrix", l("Matryca przeznaczenia", "Destiny Matrix", "Matrice del destino"), "Matrix MatrixPro MatrixFull MatrixCompat MatrixLesson MatrixPoster MatrixTree KindMatrix LoveYear YearArcanum ShadowCard"),
       p("/matrix/energy", l("22 energie", "The 22 energies", "Le 22 energie"), "Energy"), p("/numbers", l("Znaczenie dowolnej liczby", "Meaning of any number", "Significato di qualsiasi numero"), "NumberSearch"), p("/calculators", l("Wszystkie kalkulatory", "All the calculators", "Tutti i calcolatori"), "Calculators"),
@@ -87,7 +88,8 @@ export const AREAS: Area[] = [
     ],
     media: ["oracle"],
     pages: [
-      p("/tarot", l("Tarot", "Tarot", "Tarocchi"), "Tarot TarotGuide AskCard YesNo ArcanaGrid CardOfWeek ThemeSpreads TwoCards CelticCross Cross78 CardDome LearnCard CardPuzzle DeckCompare NightSpread ScratchMoon Labyrinth MinorArcana"),
+      p("/tarot", l("Tarot", "Tarot", "Tarocchi"), "Tarot TarotGuide RightQuestion AskCard YesNo ArcanaGrid CardOfWeek ThemeSpreads TwoCards CelticCross Cross78 CardDome LearnCard CardPuzzle DeckCompare NightSpread ScratchMoon Labyrinth MinorArcana"),
+      p("/tarot/season", l("Rozkład na porę roku", "The spread of the season", "La stesa della stagione"), "SeasonSpread"), p("/tarot/after", l("Sprawdziło się?", "Did it come true?", "Com'è andata?"), "AfterReading Mine"),
       p("/tarot/3", l("Strona każdej karty", "The page of every card", "La pagina di ogni carta"), "ArcanumPage"), p("/account/settings", l("Konto › wybór talii", "Account › choice of the deck", "Account › scelta del mazzo"), "DeckChoice"),
       p("/hovapp/oracle", l("HOV APP › Wyrocznia", "HOV APP › Oracle", "HOV APP › Oracolo"), "HovApp", true), p("/hovapp/play", l("HOV APP › Pokój gier", "HOV APP › The playroom", "HOV APP › La stanza dei giochi"), "PlayRoom WishCandle", true), p("/hovapp/diary", l("HOV APP › Dziennik kart", "HOV APP › Card diary", "HOV APP › Diario delle carte"), "DiaryBook", true), p("/hovapp/sos", l("HOV APP › Karta SOS", "HOV APP › SOS card", "HOV APP › Carta SOS"), "Sos", true),
     ],
@@ -125,6 +127,12 @@ VoidMoon|Pusty Księżyc|The void Moon|La Luna vuota
 HoroThree|Wybierz swój horoskop|Choose your horoscope|Scegli il tuo oroscopo
 CoupleWeek|Tydzień dla dwojga|The week for two|La settimana a due
 BirthFlower|Kwiat miesiąca urodzenia|The flower of the birth month|Il fiore del mese di nascita
+RightQuestion|Dobre pytanie do kart|The right question for the cards|La domanda giusta per le carte
+AfterReading|Sprawdziło się? (czytania po miesiącu)|Did it come true? (readings after a month)|Com'è andata? (letture dopo un mese)
+Mine|Gdzie zostają zapisane rzeczy|Where the saved things stay|Dove restano le cose salvate
+SeasonSpread|Rozkład na porę roku|The spread of the season|La stesa della stagione
+NumberDiary|Dziennik liczb|The diary of numbers|Il diario dei numeri
+TwelveMonths|Dwanaście miesięcy matrycy|Twelve months of the matrix|I dodici mesi della matrice
 MoonCal|Kalendarz Księżyca|Moon calendar|Calendario della Luna
 Retro|Retrogradacje|Retrogrades|Retrogradi
 Ingress|Planety zmieniają znak|Planets changing sign|Pianeti che cambiano segno

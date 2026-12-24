@@ -39,6 +39,10 @@ export const AREA_DEFS = [
   { key: "pet", path: "/hovapp/pet", label: { pl: "Horoskop zwierzaka", en: "The chart of your pet", it: "Il tema del tuo animale" } },
   { key: "starmap", path: "/hovapp/starmap", label: { pl: "Mapa gwiazd", en: "Star map", it: "Mappa delle stelle" } },
   { key: "flower", path: "/hovapp/flower", label: { pl: "Kwiat Twojego miesiąca", en: "The flower of your month", it: "Il fiore del tuo mese" } },
+  { key: "after", path: "/hovapp/after", label: { pl: "Sprawdziło się?", en: "Did it come true?", it: "Com'è andata?" } },
+  { key: "season", path: "/hovapp/season", label: { pl: "Rozkład na porę roku", en: "The spread of the season", it: "La stesa della stagione" } },
+  { key: "numberdiary", path: "/hovapp/numbers", label: { pl: "Liczby, które za Tobą chodzą", en: "The numbers that follow you", it: "I numeri che ti seguono" } },
+  { key: "months", path: "/hovapp/months", label: { pl: "Dwanaście miesięcy", en: "Twelve months", it: "I prossimi dodici mesi" } },
   { key: "sky", path: "/hovapp/sky", label: { pl: "Niebo na żywo", en: "The live sky", it: "Il cielo dal vivo" } },
 ] as const;
 export type AreaKey = (typeof AREA_DEFS)[number]["key"];

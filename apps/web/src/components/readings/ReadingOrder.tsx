@@ -8,7 +8,8 @@ import { ForWhomBar, useForWhom } from "@/components/auth/ForWhom";
 import { useBag } from "@/components/bag/BagProvider";
 import { CityField, type CityOption } from "@/components/calculator/CityField";
 import { Icon } from "@/components/icons/Icon";
-import { useSiteUi } from "@/components/ui/SiteUi";
+import { useFeature, useSiteUi } from "@/components/ui/SiteUi";
+import { QuestionHints } from "@/components/mine/RightQuestion";
 import { Link } from "@/i18n/navigation";
 import { orderReading } from "@/lib/actions/shop";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -54,7 +55,7 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
   const [city, setCity] = useState<CityOption | null>(null);
   const [lang, setLang] = useState(locale);
   const [email, setEmail] = useState("");
-  const [note, setNote] = useState("");
+  const [note, setNote] = useState(""), hints = useFeature("rightQuestion");
   const [done, setDone] = useState<{ id: string; number: number } | null>(null);
   // The confirmation replaces the form: bring the page to its top once it is drawn (not before: it would miss it).
   useEffect(() => {
@@ -272,6 +273,7 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
                 <label className="block">
                   <span className={labelClass}>{to("note")} · {tc("optional")}</span>
                   <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={1000} rows={3} placeholder={to("notePh")} className="mt-2 w-full resize-y border border-hairline bg-transparent p-3 text-sm focus:border-gold focus:outline-none" />
+                  {hints && note.includes("?") && <QuestionHints q={note} onUse={setNote} className="mt-5" />}
                 </label>
                 <button type="button" onClick={check2} className="inline-flex h-12 w-full items-center justify-center gap-3 bg-ink text-[11px] tracking-[0.24em] text-bg uppercase hover:bg-plum">{to("review")} →</button>
               </div>

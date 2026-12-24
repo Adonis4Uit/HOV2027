@@ -5,6 +5,7 @@ import { LoveYear } from "@/components/matrix/LoveYear";
 import { getSettings, sectionOn } from "@/lib/settings";
 import { MatrixDiary } from "@/components/matrix/MatrixDiary";
 import { MatrixLesson } from "@/components/matrix/MatrixLesson";
+import { SiteDeck } from "@/components/matrix/OracleProvider";
 import { SignChapterNav } from "@/components/guide/SignChapterNav";
 import { ShadowCard } from "@/components/play/ShadowCard";
 import { OracleNav } from "@/components/oracle/OracleNav";
@@ -21,6 +22,7 @@ import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { getSiteImages, PURPOSE_KEYS } from "@/lib/site-media";
 import Image from "next/image";
 import { MatrixCompat } from "@/components/matrix/MatrixCompat";
+import { TwelveMonths } from "@/components/mine/TwelveMonths";
 import { YearArcanum } from "@/components/matrix/YearArcanum";
 import { MatrixPro } from "@/components/matrix/MatrixPro";
 import { getUiMedia } from "@/lib/site-media";
@@ -44,7 +46,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
   const tn = await getTranslations("PageNav");
   const f = (await getSettings("matrix")).features;
   const questions = f.matrixDiary !== false;
-  const chapters = ([["calc", true], ["pro", pro], ["lesson", f.matrixLesson !== false], ["questions", questions], ["year", true], ["love", f.loveYear !== false], ["pair", true], ["kind", f.kindMatrix !== false], ["tree", f.matrixTree !== false], ["shadow", f.shadowCard !== false], ["poster", f.matrixPoster !== false], ["energies", await sectionOn("energies")], ["lines", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
+  const chapters = ([["calc", true], ["pro", pro], ["lesson", f.matrixLesson !== false], ["questions", questions], ["year", true], ["months", f.twelveMonths !== false], ["love", f.loveYear !== false], ["pair", true], ["kind", f.kindMatrix !== false], ["tree", f.matrixTree !== false], ["shadow", f.shadowCard !== false], ["poster", f.matrixPoster !== false], ["energies", await sectionOn("energies")], ["lines", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   return (
     <>
       <PageHero page="matrix" image={heroImg.matrix} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
@@ -70,6 +72,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
       <section id="year" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
         <YearArcanum cover={(await getUiMedia())["decor.year"]} />
       </section>
+      {f.twelveMonths !== false && <section id="months" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><SiteDeck><TwelveMonths /></SiteDeck></section>}
       <section className="mx-auto mt-28 grid max-w-[1440px] grid-cols-1 gap-6 hov-x md:grid-cols-3">
         {(["how", "cards", "deep"] as const).map((k, i) => (
           <div key={k} className="border-t border-hairline pt-6" data-reveal="rise" style={{ ["--rd" as string]: `${i * 100}ms` }}>

@@ -3699,7 +3699,8 @@
         "lesson": "Lesson",
         "course": "Course",
         "change": "Two names",
-        "questions": "Questions"
+        "questions": "Questions",
+        "question": "The right question"
       }
     },
     "scanner": {
@@ -6728,6 +6729,22 @@
         "flower": {
           "t": "The flower of your month",
           "s": "Meaning, scent and colours"
+        },
+        "after": {
+          "t": "Did it come true?",
+          "s": "Your readings, a month later"
+        },
+        "season": {
+          "t": "The spread of the season",
+          "s": "Four cards for three months"
+        },
+        "numberdiary": {
+          "t": "The numbers that follow you",
+          "s": "Note 11:11 and see when it comes back"
+        },
+        "months": {
+          "t": "Twelve months",
+          "s": "One energy and one advice a month"
         }
       }
     },
@@ -9439,6 +9456,18 @@
       "flower": {
         "n": "Flower of the month",
         "d": "Meaning, scent and colours."
+      },
+      "season": {
+        "n": "The spread of the season",
+        "d": "Four cards for three months."
+      },
+      "after": {
+        "n": "Did it come true?",
+        "d": "Readings of the cards, a month later."
+      },
+      "numberDiary": {
+        "n": "The numbers that follow you",
+        "d": "Note 11:11 and see when it comes back."
       }
     },
     "next": "Go on from here"
@@ -10538,7 +10567,9 @@
     "live": "A live reading",
     "course": "Course",
     "change": "Two names",
-    "questions": "Questions"
+    "questions": "Questions",
+    "question": "The right question",
+    "months": "Twelve months"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -16585,5 +16616,208 @@
         "wear": "Cream wool, holly green, one red thing"
       }
     }
+  },
+  "Mine": {
+    "account": "Only you can see this.",
+    "visitor": "Everything stays on this device. With an account you find it everywhere.",
+    "device": "For now this stays on this device.",
+    "signIn": "Sign in",
+    "remove": "Remove",
+    "sure": "Remove it for good?",
+    "failed": "We could not save it. Please try again."
+  },
+  "RightQuestion": {
+    "title": "The right question",
+    "lead": "Cards answer an open question better. Write it as it comes: we help you turn it towards you.",
+    "label": "Your question",
+    "ph": "For example: will he come back to me?",
+    "points": {
+      "open": "It begins with “what” or “how”",
+      "you": "It is about you",
+      "one": "It is about one thing",
+      "kind": "No “never”, no “always”"
+    },
+    "why": {
+      "closed": "A card can only answer yes or no to this. To a “what” or a “how” it has something to tell.",
+      "when": "Cards give no dates. Ask what can bring you closer to that moment.",
+      "short": "Add a few words: what do you really want to understand?",
+      "other": "The cards see you, not what somebody else thinks. Try asking about your side.",
+      "two": "There are two questions here. Choose the one that weighs more, the other can wait.",
+      "never": "“Never” and “always” close the answer before you turn the card."
+    },
+    "try": "Try it like this",
+    "use": "Use this question: {q}",
+    "ready": "This is a good question. Keep it in mind while you choose the cards.",
+    "go": "To the cards",
+    "clear": "Write another one",
+    "local": "The question stays with you, we do not send it anywhere.",
+    "s": {
+      "love": [
+        "What helps me to feel good in this relationship?",
+        "How can I say what I feel?",
+        "What do I need in love now?"
+      ],
+      "work": [
+        "What helps me to grow at work?",
+        "Which strength am I not using yet?",
+        "How can I give value to what I do well?"
+      ],
+      "choice": [
+        "What can the first road give me?",
+        "What can the second road give me?",
+        "What really matters to me in this choice?"
+      ],
+      "home": [
+        "What does my home need to be at peace?",
+        "How can I be close to my family and still be myself?",
+        "What can I let go of at home?"
+      ],
+      "me": [
+        "What do I need to see now?",
+        "What can I do this week to feel better?",
+        "Which part of me is asking for attention?"
+      ]
+    }
+  },
+  "AfterReading": {
+    "metaTitle": "Did it come true?",
+    "metaDescription": "Keep a reading of the cards and come back after a month: you say if it went that way.",
+    "title": "Did it come true?",
+    "lead": "Keep a reading of the cards and read it again a month later. You are the one who says if it went that way.",
+    "keep": "Will it come true?",
+    "keepText": "Keep this reading. In thirty days we will ask you how it went.",
+    "q": "Your question (if you like)",
+    "btn": "Keep the reading",
+    "kept": "Kept. We open it together: {date}.",
+    "mine": "Your readings",
+    "due": "A month has passed",
+    "ask": "Did it go that way?",
+    "yes": "Yes, it did",
+    "part": "Partly",
+    "no": "No, it went differently",
+    "note": "What really happened?",
+    "save": "Save the answer",
+    "wait": "Waiting for their day",
+    "open": "We open it: {date}",
+    "early": "Answer now",
+    "done": "Your answers",
+    "change": "Change the answer",
+    "noQ": "A reading without a question",
+    "sum": "{yes, plural, one {# reading came true} other {# readings came true}}, partly: {part}, out of {all}.",
+    "top": "The card that comes back in the readings that came true: {card}",
+    "empty": "There is no reading here yet",
+    "emptyText": "Lay the cards, read them, then press “Keep the reading”.",
+    "toCards": "Lay the cards"
+  },
+  "SeasonSpread": {
+    "metaTitle": "The spread of the season",
+    "metaDescription": "Four cards for three months, four times a year, next to the ones before.",
+    "title": "The spread of the season",
+    "lead": "Four times a year, four cards for the next three months. Then you read them next to the ones before.",
+    "n": {
+      "1": "Spring",
+      "2": "Summer",
+      "3": "Autumn",
+      "4": "Winter"
+    },
+    "year": "{season} {year}",
+    "p": {
+      "0": {
+        "n": "What is closing",
+        "h": "What the last season takes away with it."
+      },
+      "1": {
+        "n": "What is opening",
+        "h": "What arrives in these three months."
+      },
+      "2": {
+        "n": "What to look after",
+        "h": "Something delicate that asks for time."
+      },
+      "3": {
+        "n": "How to wear the season",
+        "h": "Style, colours and a way of being."
+      }
+    },
+    "lay": "Lay four cards",
+    "tap": "Think of the three months ahead and turn the cards one at a time.",
+    "turn": "Turn the card: {name}",
+    "until": "Until: {date}",
+    "note": "One sentence for these three months",
+    "notePh": "What do you want to hold on to?",
+    "save": "Save the sentence",
+    "saved": "Saved",
+    "again": "Lay them again",
+    "compare": "Before and now",
+    "same": "The same card has come back: {card}.",
+    "noPrev": "When the next season begins you will see the two spreads here, side by side.",
+    "old": "The seasons before",
+    "said": "Your sentence: {note}",
+    "element": "What you have most of now: {element}.",
+    "el": {
+      "fire": "fire, which is courage and movement",
+      "earth": "earth, which is body, home and money",
+      "air": "air, which is words and ideas",
+      "water": "water, which is feelings and intuition"
+    }
+  },
+  "NumberDiary": {
+    "metaTitle": "The numbers that follow you",
+    "metaDescription": "Note every 11:11 and discover when your numbers come back.",
+    "title": "The numbers that follow you",
+    "lead": "Note it every time you see 11:11 or another number. After a while you see when they come back.",
+    "what": "Which number do you see?",
+    "ph": "11:11 or 444",
+    "note": "What are you thinking about?",
+    "notePh": "If you like",
+    "when": "When",
+    "add": "Note it",
+    "added": "Noted: {n}, {time}",
+    "bad": "Write a time, for example 11:11, or a number of up to 6 digits.",
+    "says": "What {n} says",
+    "saw": "I see it now",
+    "diary": "Your diary of numbers",
+    "most": "Comes back most",
+    "times": "{n, plural, one {# time} other {# times}}",
+    "clock": "When you see them",
+    "clockText": "Each dot is one meeting, at its hour of the day.",
+    "part": {
+      "night": "Mostly at night",
+      "morning": "Mostly in the morning",
+      "day": "Mostly during the day",
+      "evening": "Mostly in the evening"
+    },
+    "weekday": "Most of all: {day}",
+    "gap": "{n} comes back about every {days, plural, one {day} other {# days}}.",
+    "soon": "Note a few more: from the third meeting the rhythm begins to show.",
+    "list": "The last meetings",
+    "empty": "The first number is waiting",
+    "emptyText": "When you see it, tap one of these or write your own.",
+    "more": "Show all ({n})",
+    "noted": "Noted"
+  },
+  "TwelveMonths": {
+    "title": "The twelve months ahead",
+    "lead": "The matrix gives each month one energy and one piece of advice. Come back when a month begins.",
+    "go": "Show my months",
+    "now": "Now",
+    "advice": "Advice",
+    "pm": "Personal month {n}: {text}",
+    "p": {
+      "1": "begin something new",
+      "2": "wait and listen",
+      "3": "show yourself and speak",
+      "4": "tidy up and build",
+      "5": "change one thing",
+      "6": "look after love and home",
+      "7": "slow down and think",
+      "8": "think of work and money",
+      "9": "finish and let go"
+    },
+    "how": "The arcanum of the year and the number of the month, added and brought down to 22. The personal month is counted as in numerology, from 1 to 9.",
+    "ics": "Add to calendar",
+    "pdf": "PDF",
+    "icsTitle": "{card}: the energy of the month",
+    "next": "The months after"
   }
 }

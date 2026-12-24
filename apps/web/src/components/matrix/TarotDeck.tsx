@@ -45,7 +45,7 @@ function Detail({ a, onClose }: { a: Arcanum; onClose: () => void }) {
 }
 
 /** Card of the day (same for everyone on a given date), and a full reading table (the 22 cards are in the gallery of the page). */
-export function TarotDeck({ signs }: { signs: Record<string, string> }) {
+export function TarotDeck({ signs, before }: { signs: Record<string, string>; /** Between the card of the day and the table (the question for the cards). */ before?: React.ReactNode }) {
   const t = useTranslations("Tarot");
   const { arcana: ARCANA, deck } = useOracle();
   const lang = pickLang(useLocale());
@@ -74,6 +74,7 @@ export function TarotDeck({ signs }: { signs: Record<string, string> }) {
         </div>
       </section>
 
+      {before}
       <TarotReading onOpen={setOpen} signs={signs} />
 
       {open && <Detail a={open} onClose={() => setOpen(null)} />}

@@ -28,6 +28,9 @@ export const PLACES = [
   { id: "matrix", group: "site", name: l("Matryca", "Matrix", "Matrice"), route: "/matrix" },
   { id: "numerology", group: "site", name: l("Numerologia", "Numerology", "Numerologia"), route: "/numerology" },
   { id: "numbers-course", group: "site", name: l("Numerologia › Kurs", "Numerology › The course", "Numerologia › Il corso"), route: "/numerology/course" },
+  { id: "reading-after", group: "site", name: l("Tarot › Sprawdziło się?", "Tarot › Did it come true?", "Tarocchi › Com'è andata?"), route: "/tarot/after" },
+  { id: "season-spread", group: "site", name: l("Tarot › Rozkład na porę roku", "Tarot › The spread of the season", "Tarocchi › La stesa della stagione"), route: "/tarot/season" },
+  { id: "number-diary", group: "site", name: l("Numerologia › Dziennik liczb", "Numerology › Diary of numbers", "Numerologia › Il diario dei numeri"), route: "/numerology/diary" },
   { id: "shop", group: "site", name: l("Sklep", "Shop", "Negozio"), route: "/shop" },
   { id: "piece", group: "site", name: l("Strona każdej rzeczy", "The page of every piece", "La pagina di ogni capo"), route: "/shop/[slug]", link: "/shop" },
   { id: "wardrobe", group: "site", name: l("Astralna garderoba", "Astral wardrobe", "Guardaroba astrale"), route: "/wardrobe" },
@@ -84,6 +87,10 @@ export const PLACES = [
   { id: "app-sign-beauty", group: "app", name: l("HOV APP › Uroda jednego znaku", "HOV APP › Beauty of one sign", "HOV APP › Bellezza di un segno"), route: "/hovapp/venus/[sign]/beauty", link: "/hovapp/venus/leo/beauty" },
   { id: "app-school", group: "app", name: l("HOV APP › Szkoła Wenus", "HOV APP › The school of Venus", "HOV APP › La scuola di Venere"), route: "/hovapp/venus/school" },
   { id: "app-lesson", group: "app", name: l("HOV APP › Szkoła Wenus, lekcja", "HOV APP › School of Venus, a lesson", "HOV APP › Scuola di Venere, una lezione"), route: "/hovapp/venus/school/[topic]", link: "/hovapp/venus/school/test" },
+  { id: "app-after", group: "app", name: l("HOV APP › Sprawdziło się?", "HOV APP › Did it come true?", "HOV APP › Com'è andata?"), route: "/hovapp/after" },
+  { id: "app-season", group: "app", name: l("HOV APP › Rozkład na porę roku", "HOV APP › The spread of the season", "HOV APP › La stesa della stagione"), route: "/hovapp/season" },
+  { id: "app-numbers", group: "app", name: l("HOV APP › Dziennik liczb", "HOV APP › Diary of numbers", "HOV APP › Il diario dei numeri"), route: "/hovapp/numbers" },
+  { id: "app-months", group: "app", name: l("HOV APP › Dwanaście miesięcy", "HOV APP › Twelve months", "HOV APP › I dodici mesi"), route: "/hovapp/months" },
   { id: "app-moon", group: "app", name: l("HOV APP › Twój Księżyc", "HOV APP › Your Moon", "HOV APP › La tua Luna"), route: "/hovapp/moon" },
   { id: "app-returns", group: "app", name: l("HOV APP › Powroty Wenus i Saturna", "HOV APP › Returns of Venus and Saturn", "HOV APP › Ritorni di Venere e Saturno"), route: "/hovapp/returns" },
   { id: "app-lilith", group: "app", name: l("HOV APP › Lilith i Chiron", "HOV APP › Lilith and Chiron", "HOV APP › Lilith e Chirone"), route: "/hovapp/lilith" },
@@ -132,6 +139,7 @@ export function atPlace<T extends object>(values: T, set: PlaceSet, off: PlaceOf
 const PAGE_SWITCH: Record<string, string> = {
   "/venus/style": "styleSheet", "/venus/famous": "famousVenus", "/venus/two-minutes": "twoMinutes", "/venus-quiz": "quiz", "/astrology/together": "together", "/press": "pressPage", "/care": "careGuide", "/live": "liveReading", "/auctions": "auction",
   "/account/venus": "myVenus", "/hovapp/venus/mine": "myVenus", "/portrait": "portrait", "/hovapp/portrait": "portrait", "/venus/looks": "venusLooks", "/hovapp/venus/looks": "venusLooks", "/venus/machine": "lookMachine", "/hovapp/venus/machine": "lookMachine", "/venus/lookbook": "venusLookbook", "/hovapp/venus/lookbook": "venusLookbook", "/venus/beauty": "venusBeauty", "/venus/school": "venusSchool", "/numerology/course": "numbersCourse", "/hovapp/course/numbers": "numbersCourse", "/hovapp/venus/school": "venusSchool", "/hovapp/venus/beauty": "venusBeauty", "/account/closet": "closet", "/hovapp/closet": "closet", "/hovapp/sheet": "styleSheet", "/hovapp/suitcase": "suitcase", "/hovapp/play": "playRoom", "/hovapp/sky": "appSky",
+  "/tarot/after": "cameTrue", "/hovapp/after": "cameTrue", "/tarot/season": "seasonSpread", "/hovapp/season": "seasonSpread", "/numerology/diary": "numberDiary", "/hovapp/numbers": "numberDiary", "/hovapp/months": "twelveMonths",
   "/astrology/moon": "moonSign", "/hovapp/moon": "moonSign", "/astrology/returns": "planetReturns", "/hovapp/returns": "planetReturns", "/astrology/lilith": "lilithChiron", "/hovapp/lilith": "lilithChiron", "/astrology/chinese": "chineseVenus", "/hovapp/animal": "chineseVenus",
   "/astrology/pet": "petChart", "/hovapp/pet": "petChart", "/astrology/star-map": "starMap", "/hovapp/starmap": "starMap", "/astrology/flower": "birthFlower", "/hovapp/flower": "birthFlower",
 };
@@ -143,6 +151,7 @@ const LINK_SWITCH: Record<string, string> = {
   "/wardrobe#sound": "lab:sound", "/wardrobe#light": "lab:light", "/wardrobe#story": "lab:story", "/wardrobe#birthday": "lab:birthday", "/wardrobe#suitcase": "feature:suitcase",
   "/today": "lab:today", "/date-night": "lab:datenight", "/horoscope": "lab:horoscope", "/hunt": "lab:hunt", "/trade-in": "lab:tradein", "/account/club": "lab:club", "/account/certificates": "lab:certificate",
   "/venus#sheet": "feature:styleSheet", "/venus#compat": "feature:coupleCompat", "/venus#ring": "feature:zodiacRing", "/venus#pigments": "feature:venusMore feature:pigments", "/venus#scent": "feature:venusMore feature:perfume", "/venus#book": "feature:venusMore feature:popUpBook", "/venus#star": "feature:venusMore feature:venusStar",
+  "/matrix#months": "feature:twelveMonths", "/tarot#question": "feature:rightQuestion",
   "/astrology/planets": "plus:planets", "/astrology/houses": "plus:houses", "/astrology/glossary": "plus:glossary", "/astrology/calendar": "plus:calendar", "/astrology/icons": "plus:icons", "/shop/colours": "plus:colours",
 };
 /** Is the thing behind a link on? Its page (pageOn), the part of the page it points to, the switches of Venus Lab and Venus Plus, also when off only there. */

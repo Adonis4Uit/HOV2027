@@ -9,6 +9,7 @@ import { useFeature } from "@/components/ui/SiteUi";
 import { cn } from "@/lib/cn";
 import { pickLang } from "@/lib/tarot";
 import { track } from "@/lib/track";
+import { KeepReading } from "@/components/mine/KeepReading";
 import { drawCards, useFullDeck } from "./useFullDeck";
 
 const THEMES = ["love", "work", "moon", "outfit"] as const;
@@ -88,6 +89,7 @@ export function ThemeSpreads() {
           );
         })}
       </ol>
+      {done && cards && <KeepReading className="mt-8" kind={`theme.${theme}`} cards={cards} pos={pos.map((p) => p.name)} />}
       <p className="mt-5 text-[13px] text-muted">{t("note")}</p>
     </div>
   );

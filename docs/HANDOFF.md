@@ -3226,3 +3226,9 @@ why some numbers differ, where our calculation comes from, a check against that 
   minor). Code: `components/cycles/*` (`kit.tsx` = dark opening + birth form + cards, `save.ts` = card as picture), `lib/born.ts` (birth data of the visitor), `lib/sky-data.ts` (stars, lines and Milky
   Way of d3-celestial, BSD), `lib/star-map.ts` (poster, PNG and A3 PDF), `lib/flower-art.ts` (12 flowers drawn in SVG). Switches: moonSign, planetReturns, lilithChiron, chineseVenus, petChart, starMap,
   birthFlower, voidMoon, horoscopeThree, coupleWeek. Also fixed: `I18nProvider` (React warning «use() …» on every page). No database change.
+- **21:54 — the owner ran the SQL of N48 («fatto»).** Checked on the live DB: `member_items` and `week_answers` (RLS on), 9 functions, 3 triggers, policies, cron `hov-readings` active, `feature_on` answers.
+  New rule of his (CLAUDE.md n. 19): database changes are asked IN THE CHAT with `apply_migration`; never again a file to paste by hand unless the request does not reach him.
+- **22:15 — N48 block B done (25, 26, 27, 28, 30).** Pages `/tarot/after`, `/tarot/season`, `/numerology/diary`, `/matrix#months`, `/hovapp/{after,season,numbers,months}`; `components/mine/*` (`kit`, `Doors`,
+  `RightQuestion` + `QuestionHints`, `KeepReading`, `AfterReading`, `SeasonSpread`, `NumberDiary`, `TwelveMonths`), `lib/my-items.ts` (`useItems(kind)`: account table `member_items`, or this phone for a visitor),
+  `lib/right-question.ts`, `lib/my-question.ts` (the question, in memory only), `lib/season-of.ts`. «Tieni la lettura» sits under the table, the themed spreads and the Celtic cross; «Lo vedo adesso» under the angel numbers;
+  the hints under the note of a paid reading. Switches: cameTrue, rightQuestion, seasonSpread, numberDiary, twelveMonths.

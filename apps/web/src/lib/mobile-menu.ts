@@ -101,14 +101,20 @@ export const MM_TREE_DEFAULT: MMItem[] = [
   ]),
   m("matrix", "/matrix", "matrix", l("Matryca", "Matrix", "Matrice"), [
     c("/matrix", "matrix", l("Twoja matryca", "Your matrix", "La tua matrice")),
+    c("/matrix#months", "star", l("Dwanaście miesięcy przed Tobą", "The twelve months ahead", "I dodici mesi davanti a te")),
     c("/matrix/energy", "sun", l("Energie 1–22", "Energies 1–22", "Energie 1–22")),
   ]),
   m("numerology", "/numerology", "numerology", l("Numerologia", "Numerology", "Numerologia"), [
     c("/numerology", "numerology", l("Twoje liczby", "Your numbers", "I tuoi numeri")),
     c("/numerology/course", "journal", l("Kurs w siedmiu lekcjach", "Course in seven lessons", "Corso in sette lezioni")),
+    c("/numerology/diary", "star", l("Liczby, które za Tobą chodzą", "The numbers that follow you", "I numeri che ti seguono")),
     c("/numbers", "search", l("Znaczenie liczb", "Meaning of numbers", "Significato dei numeri")),
   ]),
-  m("tarot", "/tarot", "tarot", l("Tarot", "Tarot", "Tarocchi"), []),
+  m("tarot", "/tarot", "tarot", l("Tarot", "Tarot", "Tarocchi"), [
+    c("/tarot", "tarot", l("Karty i rozkłady", "Cards and spreads", "Carte e stese")),
+    c("/tarot/season", "star", l("Rozkład na porę roku", "The spread of the season", "La stesa della stagione")),
+    c("/tarot/after", "journal", l("Sprawdziło się?", "Did it come true?", "Com'è andata?")),
+  ]),
   m("readings", "/readings", "reading", l("Odczyty", "Readings", "Letture"), [
     c("/readings", "reading", l("Pogłębione odczyty", "In-depth readings", "Letture approfondite")),
     c("/reports", "journal", l("Raporty HOV", "HOV reports", "Report di HOV")),

@@ -69,3 +69,6 @@ done and what comes next) before touching anything.
 18. **Uploading a picture: always two buttons (owner's rule, 24/12/2026).** «Take a photo» (opens the camera) and «Choose a photo» (opens the
     gallery / file manager), never one button for both. On a computer only «Choose a photo». Use `components/ui/PhotoButtons.tsx`. Same rule for the
     HOV APP and the owner's other apps.
+19. **Database changes: ask in the chat, never send him to do it by hand (owner's rule, 24/12/2026, 21:54).** Say in plain words what changes, then send the
+    migration with the Supabase connector (`apply_migration`) so that he only has to accept in the chat; the SQL is saved in `supabase/sql/` as always. The
+    file to paste in the SQL editor is the last resort: only when the request really does not reach him, and saying so.

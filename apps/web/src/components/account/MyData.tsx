@@ -13,7 +13,7 @@ const OWN: [string, string][] = [
   ["reviews", "author_id"], ["forum_threads", "author_id"], ["forum_posts", "author_id"], ["wall_posts", "author_id"],
   ["direct_messages", "sender_id"], ["salon_likes", "user_id"], ["app_orders", "user_id"], ["app_saves", "user_id"],
   ["app_ledger", "user_id"], ["app_daily_cards", "user_id"], ["discount_redemptions", "user_id"], ["privacy_requests", "user_id"],
-  ["closet_items", "user_id"], ["member_reminders", "user_id"], ["push_devices", "user_id"], ["gen_questions", "user_id"],
+  ["closet_items", "user_id"], ["member_reminders", "user_id"], ["push_devices", "user_id"], ["gen_questions", "user_id"], ["member_items", "user_id"], ["week_answers", "author_id"],
 ];
 
 /** Account › Settings › Your data: download everything the house keeps about you, ask to correct or delete it. */

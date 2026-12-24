@@ -27,6 +27,8 @@ import { ArcanaGallery } from "@/components/matrix/DeckBits";
 import { TarotDeck } from "@/components/matrix/TarotDeck";
 import { Link } from "@/i18n/navigation";
 import { signNames } from "@/lib/i18n-helpers";
+import { TarotDoors } from "@/components/mine/Doors";
+import { RightQuestion } from "@/components/mine/RightQuestion";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { getSiteImages } from "@/lib/site-media";
 import { CardOfWeek, YesNo } from "@/components/tarot/TarotExtras";
@@ -58,8 +60,9 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
         <Link href="/matrix" className={heroBtnGhost}>{t("toMatrix")} →</Link>
       </PageHero>
       <OracleNav current="/tarot" />
-      {(await getSettings("tarot")).features.pageNav !== false && <SignChapterNav items={["daily", ...(f.askCard !== false ? ["ask"] : []), "table", ...(learn ? ["learn"] : []), ...(dome ? ["dome"] : []), ...(scratch ? ["scratch"] : []), ...(f.yesNo !== false ? ["yesno"] : []), ...(f.labyrinth !== false ? ["labyrinth"] : []), "week", ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), ...(f.nightSpread !== false ? ["night"] : []), ...(puzzle ? ["puzzle"] : []), "arcana", ...(compare ? ["compare"] : []), "minor", "celtic-cross", "spreads"].map((id) => ({ id, label: tn(id) }))} />}
-      <TarotDeck signs={signs} />
+      {(await getSettings("tarot")).features.pageNav !== false && <SignChapterNav items={["daily", ...(f.rightQuestion !== false ? ["question"] : []), ...(f.askCard !== false ? ["ask"] : []), "table", ...(learn ? ["learn"] : []), ...(dome ? ["dome"] : []), ...(scratch ? ["scratch"] : []), ...(f.yesNo !== false ? ["yesno"] : []), ...(f.labyrinth !== false ? ["labyrinth"] : []), "week", ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), ...(f.nightSpread !== false ? ["night"] : []), ...(puzzle ? ["puzzle"] : []), "arcana", ...(compare ? ["compare"] : []), "minor", "celtic-cross", "spreads"].map((id) => ({ id, label: tn(id) }))} />}
+      <TarotDeck signs={signs} before={f.rightQuestion !== false ? <section id="question" className="mx-auto max-w-[1200px] scroll-mt-32 hov-x pb-20 md:pb-28"><RightQuestion /></section> : null} />
+      {(f.seasonSpread !== false || f.cameTrue !== false) && <section className="mx-auto max-w-[1440px] hov-x pt-14 md:pt-20"><TarotDoors /></section>}
       {f.askCard !== false && <section id="ask" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><AskCard talk={await cardTalk(locale)} /></section>}
 
       {learn && <section id="learn" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><LearnCard /></section>}

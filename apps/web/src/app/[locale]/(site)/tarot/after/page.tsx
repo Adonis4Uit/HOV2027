@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { SiteDeck } from "@/components/matrix/OracleProvider";
+import { AfterReading } from "@/components/mine/AfterReading";
+import { HubTiles } from "@/components/ui/HubTiles";
+import { pageOn } from "@/lib/places";
+import { getSettings } from "@/lib/settings";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params, t = await getTranslations({ locale, namespace: "AfterReading" });
+  return { title: `${t("metaTitle")} · House of Venus`, description: t("metaDescription") };
+}
+
+/** /tarot/after: readings kept, asked about after a month (idea 25, switch «cameTrue»). */
+export default async function AfterReadingPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const s = await getSettings("reading-after");
+  if (!s.sections.tarot || !pageOn("/tarot/after", s.features, s.placeOff)) notFound();
+  return (
+    <>
+      <div className="mx-auto max-w-[1200px] hov-x pt-6 md:pt-10"><SiteDeck><AfterReading /></SiteDeck></div>
+      <HubTiles hub="numbers" here="/tarot/after" />
+    </>
+  );
+}

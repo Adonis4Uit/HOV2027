@@ -168,6 +168,11 @@ playRoom|game|tap|look|app-play
 timeSpiral|3d|scroll|look|journal
 birthdayStars|motion|auto birth|look|birthday
 valueCards|3d|tap|look|about#values
+cameTrue|tool|choose type|tarot|reading-after app-after tarot#table app-oracle#tarot
+rightQuestion|tool|type live|tarot|tarot#question app-oracle#question
+seasonSpread|3d tool|tap type|tarot|season-spread app-season
+numberDiary|tool|type tap|numbers|number-diary app-numbers numerology#angel app-oracle#angel
+twelveMonths|tool|birth save|matrix|matrix#months app-months
 moonSign|tool|birth tap save|sky|moon moon-sign app-moon
 planetReturns|tool|birth live|sky|returns app-returns
 lilithChiron|tool|birth tap|sky|lilith app-lilith

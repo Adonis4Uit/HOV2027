@@ -3,7 +3,10 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { useOracle } from "@/components/matrix/OracleProvider";
+import { useFeature } from "@/components/ui/SiteUi";
+import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { newRef, useItems } from "@/lib/my-items";
 import { arcana } from "@/lib/numerology";
 import { pickLang } from "@/lib/tarot";
 
@@ -22,6 +25,8 @@ export function AngelHours() {
   const tm = useTranslations("MatrixPro");
   const lang = pickLang(useLocale());
   const { arcanum } = useOracle();
+  const td = useTranslations("NumberDiary"), diaryOn = useFeature("numberDiary"), app = usePathname().startsWith("/hovapp"), { items: seen, put } = useItems<{ n: string }>("number"), [noted, setNoted] = useState("");
+  const note = async (n: string) => { if (await put(newRef(), { n }, new Date().toISOString())) setNoted(n); };
   const [tab, setTab] = useState<"angel" | "mirror">("angel");
   const [q, setQ] = useState("");
   const [shown, setShown] = useState("1111");
@@ -78,6 +83,10 @@ export function AngelHours() {
         <ul className="mt-2 flex flex-wrap gap-2">
           {[...new Set(digits.split(""))].map((d) => <li key={d} className="border border-hairline px-3 py-1.5 text-xs"><b className="font-mono">{d}</b> · {t(`digit.${d}`)}</li>)}
         </ul>
+        {diaryOn && <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-gold/30 pt-5 text-[16px]">
+          <button type="button" disabled={!seen || noted === shown} onClick={() => void note(shown)} className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#C9A46A] px-6 text-[#1A0A14] transition-colors hover:bg-[#d8b67e] disabled:opacity-70"><Icon name={noted === shown ? "check" : "plus"} className="h-4 w-4" />{noted === shown ? td("noted") : td("saw")}</button>
+          <Link href={app ? "/hovapp/numbers" : "/numerology/diary"} className="inline-flex min-h-12 items-center gap-2 underline underline-offset-[6px] hover:text-gold">{td("diary")}<Icon name="arrow" className="h-4 w-4" /></Link>
+        </div>}
       </article>
 
       <div className="mx-auto mt-10 flex w-fit gap-1 rounded-full border border-hairline p-1">

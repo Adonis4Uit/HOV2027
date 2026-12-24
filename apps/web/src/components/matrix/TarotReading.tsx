@@ -9,6 +9,8 @@ import { ARCANUM_SKY, deckRatio, isClassic } from "@/lib/decks";
 import { CardBack } from "./CardBack";
 import { CardImage } from "./CardImage";
 import { pickLang, placeholderFor, type Arcanum } from "@/lib/tarot";
+import { KeepReading } from "@/components/mine/KeepReading";
+import { useQuestion } from "@/lib/my-question";
 import { useOracle } from "./OracleProvider";
 
 type SpreadKey = "one" | "three" | "five";
@@ -48,6 +50,7 @@ function Flip({ a, back, flipped, lang, onOpen, delay = 0, ratio = 2 / 3, classi
 export function TarotReading({ onOpen, signs, gate, after }: { onOpen: (a: Arcanum) => void; signs: Record<string, string>; /** Shown under a finished reading (the app adds the deep reading). */ after?: (r: { spread: SpreadKey; cards: Arcanum[]; positions: string[] }) => React.ReactNode; /** Asked before a spread is dealt (the app charges credits for the large one). */ gate?: (spread: "one" | "three" | "five") => Promise<boolean> }) {
   const t = useTranslations("Tarot");
   const lang = pickLang(useLocale());
+  const asked = useQuestion().trim();
   const { arcana, decks, deck, setDeck, old } = useOracle();
   const [spread, setSpread] = useState<SpreadKey>("three");
   const [phase, setPhase] = useState<Phase>("idle");
@@ -171,7 +174,7 @@ export function TarotReading({ onOpen, signs, gate, after }: { onOpen: (a: Arcan
               <button type="button" onClick={start} disabled={phase === "shuffling"} className="mt-10 inline-flex h-12 items-center gap-3 border border-[#C6A15B] px-8 text-[11px] tracking-[0.28em] text-[#E3C98F] uppercase transition hover:bg-[#C6A15B] hover:text-[#111014] disabled:opacity-60">
                 <Icon name="star" className={cn("h-4 w-4", phase === "shuffling" && "animate-spin")} /> {phase === "shuffling" ? t("shuffling") : t("shuffle")}
               </button>
-              <p className="mt-4 max-w-sm text-center font-display text-lg text-white/60 italic">{t("intention")}</p>
+              <p className="mt-4 max-w-sm text-center font-display text-lg text-white/60 italic">{asked.length > 3 ? `“${asked}”` : t("intention")}</p>
             </div>
           )}
 
@@ -260,6 +263,7 @@ export function TarotReading({ onOpen, signs, gate, after }: { onOpen: (a: Arcan
                 </button>
               </div>
             </div>
+            <KeepReading dark kind={`table.${spread}`} cards={cards.map((c) => ({ n: c.n }))} pos={positions.slice(0, cards.length)} />
             {after?.({ spread, cards, positions })}
           </div>
         )}

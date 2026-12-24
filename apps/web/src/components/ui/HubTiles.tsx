@@ -20,7 +20,7 @@ type Tile = { k: string; href: string; img: string };
 const GROUPS: Record<Hub, TileKey[]> = {
   venus: ["passport", "signs", "quiz", "wardrobe", "colours", "fitting", "birthday", "icons", "dateNight"],
   sky: ["astrology", "together", "today", "horoscope", "moonSign", "starMap", "returns", "lilith", "chinese", "flower", "pet", "planets", "houses", "calendar", "glossary"],
-  numbers: ["numerology", "matrix", "energies", "tarot", "numbers", "calculators"],
+  numbers: ["numerology", "matrix", "energies", "tarot", "season", "after", "numbers", "numberDiary", "calculators"],
   readings: ["reports", "readings", "scanner"],
 };
 
