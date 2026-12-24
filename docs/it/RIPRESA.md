@@ -1,6 +1,6 @@
 # Messaggio per riprendere (da incollare in un nuovo account Claude)
 
-> Aggiornato alla fine di ogni sessione. Ultimo: sessione 41, 24/12/2026 ore 18:20.
+> Aggiornato alla fine di ogni sessione. Ultimo: sessione 41, 24/12/2026 ore 23:30 (sessione ancora aperta).
 > Il sito online è l'ultimo commit di `main`: tutto pubblicato, niente lasciato a metà.
 
 ```
@@ -18,12 +18,12 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 - Connettori da usare (mai token in chat): GitHub, Supabase, Hostinger, Higgsfield, Unsplash, Resend.
 
 2) DA LEGGERE PRIMA DI TOCCARE QUALSIASI COSA (in quest'ordine)
-- CLAUDE.md (regole fisse, 18).
+- CLAUDE.md (regole fisse, 19).
 - docs/PROJECT.md (anche la parte «The world of Venus and the portrait»), poi docs/HANDOFF.md: leggi bene «Session 41»
   (in fondo), scorri la 40.
 - docs/it/LISTA-LAVORI.md (la parte «ADESSO» in cima e l'elenco numerato), docs/it/IDEE.md, questo docs/it/RIPRESA.md.
 - Guide (inglese in docs/, italiano in docs/it/), indice docs/README.md. Le più utili ora: GUIDA-VENERE / VENUS-GUIDE,
-  CARATTERISTICHE-VENERI, HOV-APP, REPORT, NEGOZIO-E-CLUB / SHOP-CLUB, NOTIFICHE / NOTIFICATIONS, EFFETTI, IA, FILE, LEGALE, APP-NATIVE, PAGAMENTI-E-SPEDIZIONI, DEPLOY.
+  CARATTERISTICHE-VENERI, HOV-APP, REPORT, NEGOZIO-E-CLUB / SHOP-CLUB, NOTIFICHE / NOTIFICATIONS, VENDERE / SELLING, EFFETTI, IA, FILE, LEGALE, APP-NATIVE, PAGAMENTI-E-SPEDIZIONI, DEPLOY.
 
 3) COME SI LAVORA
 - Prima di pubblicare: `pnpm build` in apps/web deve passare. In un clone nuovo, prima `pnpm build` in packages/astro
@@ -31,12 +31,13 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
   controlla sul sito il contenuto vero: per qualche minuto può rispondere ancora la versione vecchia.
 - Guarda ogni pagina a 390 e 1280 px, tema chiaro e scuro, nelle tre lingue, sul sito e nella HOV APP. «Graficamente
   perfetto e layout perfetto, sempre.»
-- Migrazioni Supabase: AVVISAMI PRIMA, dimmi cosa fanno in parole semplici; se la conferma scade non rilanciarle finché
-  non rispondo. SQL salvato in supabase/sql/. Dal telefono la finestra di conferma non mi appare: per le modifiche al
-  database dammi il file SQL e i passi, lo lancio io nell'editor di Supabase.
+- Database Supabase (regola 19): dimmi in parole semplici cosa cambia e manda la richiesta QUI in chat con il connettore
+  (`apply_migration`), così io la accetto. Se scade non rilanciarla finché non rispondo. SQL salvato in supabase/sql/. Il file da
+  incollare a mano è solo l'ultima possibilità.
 - Funzioni edge: si pubblicano come «stub» che importa il file da raw.githubusercontent.com/Adonis4Uit/HOV2027/<commit
   completo>/supabase/functions/<nome>/index.ts, dopo il push. Oggi: hov-gen v20, hov-ask v2 (commit 904c128),
-  hov-ai v23, hov-vision v15, hov-deep v11, hov-import v13, hov-mail v18 (commit c0e305d).
+  hov-ai v23, hov-vision v15, hov-deep v11, hov-import v13, hov-mail v19 (commit 00c38cc),
+  hov-push v2 (commit cd6758c; hov-mail e hov-push senza verify_jwt).
 - Immagini: mai l'indirizzo di Supabase nel codice, sempre /gen/… (piano gratuito: 5 GB di traffico al mese).
 - Prezzi: sempre <Price pln eur />, che segue la moneta scelta da chi visita.
 - Pagina nuova: la lista dei file da toccare è in PROJECT.md e HANDOFF (places, features, option-topics, app-catalog,
@@ -53,7 +54,15 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 - Ogni novità va in apps/web/src/lib/whats-new.ts (Admin › Novità).
 - Quello che non hai potuto provare dal vivo, dillo.
 
-4) A CHE PUNTO SIAMO (24/12 ore 18:20, sessione 41). Tutto pubblicato, niente codice lasciato a metà.
+4) A CHE PUNTO SIAMO (24/12 ore 23:30, sessione 41). Tutto pubblicato, niente codice lasciato a metà.
+Fatto stasera (28 idee su 50, le mie scelte delle 20:32), sito e HOV APP, ognuna con il suo interruttore:
+- Astrologia: la tua Luna, ritorno di Saturno e di Venere, Lilith e Chirone, Luna vuota, oroscopo a tua scelta, oroscopo a due,
+  fiore del mese, zodiaco cinese e Venere, poster delle stelle, tema del tuo animale.
+- Tarocchi e numeri: «com'è andata?», la domanda giusta, stesa della stagione, numeri che ti seguono, matrice dei 12 mesi.
+- Account: il tuo anno con Venere in immagini e in PDF, con che voce ti parliamo, tutti i salvati a cartelle.
+- Salotto e Journal: domanda della settimana, vintage vicino a te, percorsi di lettura; macchie sui tessuti.
+- Pannello: notifiche vere per il team, capi fermi, mercatino con QR, elenchi per Google e Pinterest (guida VENDERE).
+Prima, sempre oggi: testi dei capi in tre lingue, carta del giorno con notifica, «cosa è cambiato», ricerche migliori.
 Fatto e online nella sessione 41 (tutte le idee a cui ho detto sì):
 - Lookbook di Venere con 36 foto di stock (Pexels); slot dell'outfit (/venus/machine).
 - Negozio: vetrina «Di nuovo in vetrina», look completo −8% con 3 capi di tipi diversi, promemoria della borsa per email
@@ -72,7 +81,7 @@ report, «una mano», manichino 3D sul telefono).
 5) COSA FARE (in ordine) — sempre sito e HOV APP insieme
 a. Correggi quello che non va nelle mie prove (punto 4).
 b. Dopo il 15 gennaio controlla l'uso di Supabase.
-c. ELENCO NUMERATO in docs/it/LISTA-LAVORI.md: restano in attesa 2, 14, 15, 16, 22, 23, 29, 32, 39, 43 (non le ho scelte).
+c. IDEE in docs/it/IDEE.md: 22 della prima lista sono «indecise», e le 50 nuove (B1–B50) aspettano i miei numeri.
    Fai SOLO quelle a cui dico sì: non cominciarle da solo.
 In pausa o incerte: vedi IDEE.md, «Da approvare, incerte e in pausa». ADOStudio AI è in pausa.
 
@@ -80,7 +89,7 @@ In pausa o incerte: vedi IDEE.md, «Da approvare, incerte e in pausa». ADOStudi
 Partita IVA (NIP / REGON) e telefono nelle Impostazioni, poi Stripe e Furgonetka; copiare il vault sul server; decidere se
 rendere privato il repository (ATTENZIONE: le funzioni edge leggono il codice da raw.githubusercontent.com, con il repo
 privato smetterebbero di funzionare: prima vanno ripubblicate intere); scegliere il tipo di Gemini in Costi; provare le app
-native; nuovo abbonamento Higgsfield quando i crediti stanno per finire.
+native (1.0.3); togliere i 15 capi di prova prima di collegare Google; collegare Google Merchant Center e Pinterest (guida VENDERE); nuovo abbonamento Higgsfield quando i crediti stanno per finire.
 
 7) DURANTE E A FINE SESSIONE (regole 1, 15, 16, 17)
 Apri subito la tua sezione in docs/HANDOFF.md («Session 42»), scrivi ogni mia richiesta appena arriva (anche dagli

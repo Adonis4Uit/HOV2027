@@ -1,7 +1,7 @@
 # House of Venus — lista dei lavori
 
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
-> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 24/12/2026 ore 20:36, sessione 41 aperta.
+> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 24/12/2026 ore 23:30, sessione 41 aperta.
 
 
 ## ADESSO (sessione 41, 24/12 dalle 16:25)
@@ -62,7 +62,12 @@
 
 **Non scelte, restano in attesa** (chieste di nuovo il 24/12 sera: giochi 2, 14, 15, 29 senza risposta; 22, 23, 32, 39 non scelte)
 
-**Da provare (Adonis, con il suo accesso o il telefono)** — guida: `docs/it/NEGOZIO-E-CLUB.md`
+**Da provare (Adonis, con il suo accesso o il telefono)** — guide: `docs/it/VENDERE.md`, `docs/it/NEGOZIO-E-CLUB.md`
+- [ ] Admin › Notifiche: attiva il telefono, «Prova adesso», poi un ordine di prova deve suonare
+- [ ] Admin › Capi › Mercatino: inquadra un'etichetta stampata, segna un capo come venduto e poi annulla
+- [ ] Admin › Capi › Fermi in vetrina: i consigli hanno senso?
+- [ ] Togliere i 15 capi di prova, poi collegare Google e Pinterest (Admin › Mappa del sito e SEO)
+- [ ] Il tuo anno con Venere (immagini e PDF), salvati a cartelle, domanda della settimana: con il tuo account
 - [ ] Account › Club: i regali di livello (codice e Venus Points); Account › Impostazioni: tema, carattere, emblema del segno come foto
 - [ ] Borsa: la casella «ricordamelo per email» (con l'accesso)
 - [x] (24/12, provato dal vivo in tre lingue) Borsa: il look completo con tre capi di tipo diverso, −8%

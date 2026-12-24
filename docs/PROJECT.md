@@ -330,3 +330,14 @@ New 3D / interactive thing: switch in `features.ts`, subject in `option-topics.t
 - **The card of the day is one**: `lib/day-card.ts` (`dayCard(day, seed)`); `scripts/check-push.ts` compares it with the function's copy: run it after touching either.
 - Reminders: `member_reminders.opts` {show, born}; `run_member_reminders()` writes the notice with `reminder_text()` (words in `site_settings.reminder_texts`, defaults in `lib/reminder-texts.ts` and in SQL: change both).
 - Picture of the card in the notice: `/api/hovapp/card/image`. Signing out removes the device (`pushOff`).
+
+## The 28 ideas of 24/12 (N48, session 41)
+- Guide for the owner: [SELLING.md](SELLING.md). SQL: `supabase/sql/2026-12-24_n48_ideas.sql`. What each idea is made of (files, switches): HANDOFF, «Session 41», blocks A–E.
+- **What a member keeps**: table `member_items(user_id, kind, ref, data)`, one for all the small things (diary of numbers, readings to check, saved folders…). In the browser always `useItems(kind)` from `lib/my-items.ts`: account when signed in, this phone for a visitor. A new thing = a new `kind`, no new table.
+- **Sky of the cycles**: `packages/astro/src/cycles.ts` (Saturn and Venus returns, void Moon, Lilith, Chiron). Dates shown in client components come from the server as text (`dateTimeRange` differs between server and browser).
+- **Question of the week**: `lib/week-question.ts`, table `week_answers` (moderated like the Salon), own questions in `site_settings.week_questions`.
+- **Lists edited in Admin › Journal**: `vintage_places`, `reading_paths` (defaults in `lib/`, «back to default»).
+- **Sold in person**: rpc `market_sale` (staff only, checks and locks the piece) writes a delivered order with `shipping_method = 'market'`; `mail_on_order` skips it. Undo = `set_order_status(..., 'cancelled')`. QR reading: `BarcodeDetector`, else `jsqr` loaded only when the camera opens.
+- **Feeds**: `app/feeds/[file]/route.ts` + `lib/product-feed.ts`, always from `listProducts()` (so never drafts or Velvet Rope pieces). When the pieces come from the offline fallback (no `id`) the answer is 503, because an empty or invented list would make Google drop or show wrong products. `?currency=PLN|EUR` on a link sets the currency of the first visit (`startCurrency`).
+- **Team alerts**: `admin_prefs.push text[]` → trigger `staff_push` on `admin_events` → notification kind `staff` → `hov-push` rings on every device of that person (list `ALWAYS`).
+- **Interest in a piece**: rpc `piece_interest(days)`; advice in `lib/still-pieces.ts` (compared with the other pieces, so it holds for a quiet site too).

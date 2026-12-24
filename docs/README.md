@@ -15,6 +15,7 @@
 | The world of Venus: new pages, lookbook, menus, decks, options — *Il mondo di Venere: pagine nuove, lookbook, menu, mazzi, opzioni* | [VENUS-GUIDE.md](VENUS-GUIDE.md) | [it/GUIDA-VENERE.md](it/GUIDA-VENERE.md) |
 | Whole look, bag reminder, club presents, own theme, matrix diary — *Look completo, promemoria, regali del club, tema personale, diario* | [SHOP-CLUB.md](SHOP-CLUB.md) | [it/NEGOZIO-E-CLUB.md](it/NEGOZIO-E-CLUB.md) |
 | Notifications on the phone and card of the day — *Notifiche sul telefono e carta del giorno* | [NOTIFICATIONS.md](NOTIFICATIONS.md) | [it/NOTIFICHE.md](it/NOTIFICHE.md) |
+| Selling: market mode, still pieces, Google and Pinterest, team alerts — *Vendere: mercatino, capi fermi, Google e Pinterest, avvisi del team* | [SELLING.md](SELLING.md) | [it/VENDERE.md](it/VENDERE.md) |
 | Native apps: Android APK, Windows / Linux — *App native: APK Android, Windows / Linux* | [NATIVE-APPS.md](NATIVE-APPS.md) | [it/APP-NATIVE.md](it/APP-NATIVE.md) |
 
 Technical references (English, for developers and Claude):
