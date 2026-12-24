@@ -16,7 +16,7 @@
 - [x] (24/12) 33 e 47: richieste di lettura dal vivo e di report stampato (prezzo e tipografia li decide Adonis).
 - [x] (24/12) 37 e 41: quando hai indossato un capo, cura, outfit del giorno.
 - [x] (24/12) 42: ora scelta per i promemoria. [x] 46: domanda su un paragrafo del report (1 Venus Point).
-- [x] (24/12) 51 e 52: «Ti è stata utile?» e centro avvisi con «già visto». [ ] 56: ruoli solo letture, solo shop, solo social (per ultima).
+- [x] (24/12) 51 e 52: «Ti è stata utile?» e centro avvisi con «già visto». [x] ✅ 56: ruoli solo letture, solo shop, solo social.
 
 ## DA FARE ADESSO (richieste del 23/12 ore 23:53)
 
@@ -145,7 +145,7 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 53. ✅ (24/12, in tutti i testi del sito e del pannello) Ricerca dentro i testi di report e letture
 54. Punteggio automatico di qualità dei report
 55. ✅ (fatto 24/12) Rigenerare in blocco i report di prova
-56. 👍 (sì del 23/12) Ruoli più fini: solo letture, solo shop, solo social
+56. ✅ (24/12) Ruoli più fini: solo letture, solo shop, solo social
 57. ✅ (fatto 24/12) Scheda del capo compilata dalla foto
 
 La 18 (occasioni sui capi) ha avuto il suo sì il 23/12 alle 18:40: fatta.
