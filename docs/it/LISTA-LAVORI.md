@@ -15,7 +15,7 @@
 - [x] N18c. Lookbook: 36 foto di STOCK (fatte da Pexels, online il 24/12)
 
 - [x] N36. (24/12 17:50) Supabase oltre il limite gratuito (traffico delle immagini): causa trovata e corretta, le immagini partono dal server del sito. Da ricontrollare dopo il 15 gennaio (scadenza di Supabase: 22 gennaio 2027)
-- [ ] N37. Alone grigio attorno ai medaglioni delle serie 1 e 3 (ritagliare prima di usarli)
+- [x] N37. Alone grigio attorno ai medaglioni delle serie 1 e 3: ritagliati e centrati, 26 immagini (24/12 ore 18:15)
 
 **Non scelte, restano in attesa:** 2, 14, 15, 16, 22, 23, 29, 32, 39, 43
 
@@ -90,7 +90,7 @@
 - [ ] Se il lampeggio c'è ancora: alleggerire la Home (strisce larghe e strati della copertina)
 - [x] (sessione 40) Cercare nelle immagini dei set altri collage con la riga bianca: guardate 372 foto, tolte tre foto del set 3 (cassa, misure, carta dell'anno)
 - [x] (sessione 40) Medaglioni dei numeri del set 3 ricentrati: non si vedevano sul sito, ora sì (pagina Numerologia)
-- [ ] Medaglioni di luna, pianeti ed elementi del set 1, e lune 0–4 del set 3: hanno un anello grigio intorno. Oggi non si vedono (sono fissati al set 2). Da ritagliare prima di usarli
+- [x] Medaglioni di luna, pianeti ed elementi del set 1, e lune 0–4 del set 3: anello grigio tolto (24/12), ora si possono scegliere in Admin › Immagini e video
 - [ ] Da provare sul telefono vero: fluidità, dito nell'acqua, zoom, planetario puntando il telefono verso il cielo, voce del planetario, effetti delle pagine
 
 ## ELENCO NUMERATO (23/12 ore 17:50, controllato nel codice, mandato ad Adonis)
