@@ -3216,4 +3216,8 @@ why some numbers differ, where our calculation comes from, a check against that 
 - **20:50 — N46 «What has changed» done.** `components/home/SinceLast.tsx` (Home under the greeting, top of Today in the app), `components/layout/VisitKeeper.tsx`,
   `lib/visit.ts` (localStorage `hov.visit` {p,a,x}, only with the consent to preferences, four quiet hours = a new visit), `/api/since` (last pieces and articles with
   their date, the same answer for everybody: the date of her visit never leaves the browser), `skyBetween()` in `lib/sky.ts`, `Product.addedAt`. Switch `sinceLast`.
-
+- **21:07 — the owner ran the SQL file («fatto»).** Checked: `products.i18n` with pl and it for 15 of 15 pieces, `push_keys`/`push_devices` and the trigger exist, `notify` closed to
+  anon and authenticated, `hov-push` answers with the key (made at the first call), live shop in pl/it with the translated names, build 5681ce2 completed, Release `native-v1.0.3` out.
+  N39, N42, N45 closed. Still to be tried by the owner: a real notification («Prova adesso»), the pl/it texts of the pieces.
+- 21:05 N48 block A started: `packages/astro/src/cycles.ts` (returns of Saturn and Venus, void Moon, mean Lilith, Chiron 1920–2050 from `chiron-data.ts`, Chinese new year; 4 tests),
+  export `@hov/astro/cycles`. Chiron: one state vector of NASA JPL Horizons + gravity simulation, checked on the known dates of its changes of sign.

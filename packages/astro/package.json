@@ -13,6 +13,10 @@
     "./zodiac": {
       "types": "./dist/zodiac.d.ts",
       "default": "./dist/zodiac.js"
+    },
+    "./cycles": {
+      "types": "./dist/cycles.d.ts",
+      "default": "./dist/cycles.js"
     }
   },
   "scripts": {
